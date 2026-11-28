@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dashboard — Upgrade 2026-11-28 (staged)</title>
+<!-- DASHBOARD UPGRADE 2026-11-28 — staged only, nothing live.
+  Base: live nayanet.app/dashboard 2,246,458 B sha 6b1ca84c…ad01c (FULL-INVENTORY.md).
+  UPGRADE not rebuild: live frame/functions kept, Element Family pieces swapped in literally.
+  SCALE DECISION (maker, captain to confirm — inventory Q7): gauge keeps the LIVE 0–500 scale.
+  Family GAU-06 face is 0–100; this build does NOT claim a 0–100 gauge is the live 0–500 dial.
+  The 0–500 numerals/ticks are placed by the live formula angle=135+(v/500)*270.
+  DATA: honest 0s — no live ledger connected in this staged file, so every stat reads 0, never faked.
+  NOT BUILT (flags, not faked): the memory bar of item 18 (0 matches live), the greeting of item 80 (0),
+  SUN 22–SAT 28 day strip (0), the caps Hub row text of item 82 (live row reads "Post to Hub").
+  Innovations look ref: cannot tell from sources in scope — Calendar/Walkthrough framing used.
+  N tap (Q1, maker decision): opens the Smart Score stats in-screen. Circling on orb tap (Q2): ADDED.
+  Bottom-bar destinations are the LIVE ones (Q4): MAIL→rooms/mail, ACTIVITY→#/hub/feed-activity,
+  WORLDS→/space, ECOSYSTEM→#/hub, CONNECT→rooms/connections — NOT the brief's Contacts/Calendar/Joins/Reports. -->
+<style>
+/* ===== LITERAL HARVEST — family GAU-06 gauge CSS, byte-identical slice =====
+   Source: element-family-vault/NayaNET-Element-Family-Locked-20261128.html
+   char offsets 152207–155612, sha256 73866a298a2a3245f4e0d8360542428d9f3e710be8bcf54deee195b5fffa0e50 (see harvest-log-upgrade.json) */
+.gauge{
+        --gs:min(320px,78vw); position:relative; width:var(--gs); height:var(--gs); border-radius:50%; flex:none;
+        /* The shell only carries the cast shadow now — the aluminium itself
+           lives on .gauge-bezel, a separate layer that TURNS. */
+        background:#0a0a0f;
+        box-shadow: 0 22px 40px rgba(0,0,0,.65), 0 0 0 1px rgba(0,0,0,.75);
+        display:grid; place-items:center;
+      }
+      /* THE OUTER RING TURNS — the bezel is no longer a static background.
+         It is its own layer, spinning slowly COUNTER-clockwise at exactly
+         the orb rim's pace (spinCCW 120s), with the same solid machined
+         checker and the same diamond facets as every ball's rim — so the
+         gauge's outside moves like every other outside in the family and
+         the whole instrument turns as one object. Only the bezel layer
+         rotates; the face, scale, needle and N inside stay steady, like
+         a real rim turning around a fixed dial. */
+      .gauge-bezel{
+        position:absolute; inset:0; border-radius:50%; pointer-events:none;
+        animation:spinCCW 120s linear infinite; will-change:transform;
+        background:
+          repeating-conic-gradient(from 0deg, #eef0f3 0deg 5deg, #6e7178 5deg 10deg),
+          repeating-conic-gradient(from 0deg, rgba(255,255,255,.18) 0deg 1deg, rgba(0,0,0,.18) 1deg 2deg),
+          conic-gradient(from 210deg,#ffffff,#7c7f8a 28%,#ffffff 46%,#3a3c44 64%,#e8e9ee 84%,#ffffff);
+        background-blend-mode:normal, overlay, normal;
+        box-shadow: inset 0 2px 3px rgba(255,255,255,.95), inset 0 -4px 8px rgba(0,0,0,.65), inset 0 0 0 1px rgba(255,255,255,.25), inset 2px 0 3px rgba(255,255,255,.5), inset -2px 0 3px rgba(0,0,0,.5);
+      }
+      .gauge-bezel::before{ /* diamond facets at the check joints — same as the rim */
+        content:""; position:absolute; inset:0; border-radius:50%;
+        background:repeating-conic-gradient(from 2.5deg, rgba(255,255,255,.85) 0deg .7deg, transparent .7deg 10deg);
+        -webkit-mask:radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 2px));
+                mask:radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 2px));
+        opacity:.55;
+      }
+      .gauge::before{ /* outer CCW current, in the bezel — original, untouched */
+        content:""; position:absolute; inset:-3.2%; border-radius:50%; pointer-events:none;
+        background:conic-gradient(from 0deg, transparent 0deg, rgba(214,218,224,.9) 50deg, #fff 64deg, transparent 104deg, transparent 190deg, rgba(214,218,224,.9) 238deg, transparent 276deg);
+        -webkit-mask:radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+                mask:radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+        animation:spinCCW 72s linear infinite; opacity:.8; mix-blend-mode:screen;
+      }
+      /* THE VERY-OUTSIDE GRAPHIC RING IS GONE — per Shawn's eye: the full
+         unbroken ring of light that sat outside the bezel at -5.8% was a
+         fake graphic layer, not a real part of the instrument. Removed
+         entirely. The outermost real thing now is the aluminium bezel
+         itself, and it TURNS (see .gauge-bezel). The thin white current
+         in ::before stays — it is the same moving light current the
+         balls carry, not a static graphic. */
+      
+/* ===== end literal family gauge CSS ===== */
+:root{--black:#050607;--white:#fff;--purple:#8e24aa;--blue:#0f52ba;--green:#07925f;--gold:#d4a017;--orange:#c2410c;--red:#c62828}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#000}
+body{font-family:Georgia,'Times New Roman',serif;color:#fff;display:flex;justify-content:center}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400}
+button{font:inherit;color:#fff;background:none;border:0;cursor:pointer}
+a{color:#fff;text-decoration:none}
+/* SHL-09 shell + BRD-03 board (item 1): outer graphite board, inner board, flowing edge light */
+.frame{position:relative;width:min(430px,100vw);height:100dvh;max-height:844px;margin:auto;background:#050607;border-radius:22px;overflow:hidden;
+  box-shadow:0 0 0 1px #2a2d33,0 24px 60px rgba(0,0,0,.8)}
+.frame::before{content:"";position:absolute;inset:0;border-radius:22px;padding:2px;
+  background:conic-gradient(from 0deg,#8e24aa,#0f52ba,#07925f,#d4a017,#c2410c,#c62828,#8e24aa);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+  animation:edgeflow 24s linear infinite;pointer-events:none;z-index:5}
+@keyframes edgeflow{to{filter:hue-rotate(360deg)}}
+.inner{position:absolute;inset:10px;border-radius:18px;background:#050607;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 10px 30px rgba(0,0,0,.6);overflow:hidden}
+.screen{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding:12px 12px 86px;overflow:hidden;background:#050607}
+.screen[hidden]{display:none}
+.board{background:#0a0a0f;border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:14px;box-shadow:0 8px 24px rgba(0,0,0,.6);width:100%}
+.board p{font-size:17px;line-height:1.45}
+.honest{font-size:17px;color:#fff;opacity:.85}
+/* top bar (59) */
+.topbar{display:flex;gap:6px;width:100%;justify-content:center;flex-wrap:wrap}
+.topbar a,.topbar button{font-size:17px;padding:6px 10px;border-radius:999px;border:1.5px solid rgba(255,255,255,.25);background:#0a0a0f}
+.topbar a:hover,.topbar button:hover{border-color:#fff;transform:translateY(-1px)}
+.topbar .on{border-color:var(--purple);box-shadow:0 0 12px rgba(142,36,170,.6)}
+/* gauge area (3-10) */
+.gauge-stage{position:relative;width:390px;height:390px;flex:none;margin-top:4px}
+.gauge{--gs:300px;margin:45px auto}
+.gauge-face{position:absolute;inset:9%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#1a1a20,#050607 70%);overflow:hidden}
+.g-num{position:absolute;font-size:17px;color:#fff;text-shadow:0 1px 2px #000;transform:translate(-50%,-50%)}
+.g-tick{position:absolute;background:#fff;opacity:.7;transform-origin:50% 0}
+.g-needle{position:absolute;left:50%;top:50%;width:4px;height:118px;background:linear-gradient(#fff,#d4a017);transform-origin:50% 100%;transform:translate(-50%,-100%) rotate(-135deg);border-radius:2px;transition:transform 1.3s ease;box-shadow:0 0 8px rgba(255,255,255,.6);z-index:3}
+.g-gears{position:absolute;left:50%;top:50%;width:120px;height:120px;transform:translate(-50%,-50%);border-radius:50%;border:2px dashed rgba(255,255,255,.25);animation:spinCW 90s linear infinite;z-index:1}
+.g-gears::after{content:"";position:absolute;inset:18px;border-radius:50%;border:2px dashed rgba(255,255,255,.18);animation:spinCCW 60s linear infinite}
+@keyframes spinCW{to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes spinCCW{to{transform:rotate(-360deg)}}
+/* centre N ball (8) — ORB-01 marble N, gematria N=1 red #ff5e6c */
+.nball{position:absolute;left:50%;top:50%;width:64px;height:64px;transform:translate(-50%,-50%);border-radius:50%;z-index:4;
+  background:radial-gradient(circle at 35% 30%,#fff,#cfd2d8 40%,#6e7178 75%,#3a3c44);color:#ff5e6c;
+  display:grid;place-items:center;font-size:25px;font-weight:700;
+  box-shadow:0 6px 16px rgba(0,0,0,.7),inset 0 2px 3px rgba(255,255,255,.9);transition:transform .1s}
+.nball:active{transform:translate(-50%,-50%) scale(.93)}
+.nball.lit{box-shadow:0 0 0 3px rgba(142,36,170,.9),0 0 28px rgba(142,36,170,.9)}
+.comet{position:absolute;left:50%;top:50%;width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 12px #fff;z-index:2}
+/* digital readout (9) + big number (10) + truth meter (11) */
+.digital{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);background:#0a0a0f;border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:4px 12px;font-size:19px;z-index:4}
+.digital small{display:block;font-size:17px;letter-spacing:2px}
+.bignum{font-size:25px;text-align:center;margin-top:2px}
+.bignum .tile{font-size:25px}
+.tile{display:inline-block;background:#0a0a0f;border:1.5px solid rgba(255,255,255,.35);border-radius:8px;padding:2px 8px;color:#fff;box-shadow:0 2px 6px rgba(0,0,0,.6)}
+.truth{font-size:17px;display:flex;gap:6px;align-items:center}
+.truth i{width:10px;height:10px;border-radius:50%;background:#d4a017;display:inline-block}
+.truth.live i{background:#07925f}
+.derive{font-size:17px;text-align:center;max-width:340px}
+.derive button{color:#fff;text-decoration:underline}
+/* mode buttons — LIVE MARKUP VERBATIM (19-21), live CSS below keeps them the standard */
+.os-pts-toggle{display:flex;gap:8px;justify-content:center;margin:8px 0}
+.os-pts-btn{background:#0a0a0f;border:1.5px solid rgba(255,255,255,.3);border-radius:999px;padding:8px 16px;font-size:19px;font-weight:700;color:#fff}
+.os-pts-btn.active[data-mode="pts"]{border-color:#8e24aa;box-shadow:0 0 14px rgba(142,36,170,.7)}
+.os-pts-btn.active[data-mode="pct"]{border-color:#0f52ba;box-shadow:0 0 14px rgba(15,82,186,.7)}
+.os-pts-btn.active[data-mode="money"]{border-color:#07925f;box-shadow:0 0 14px rgba(7,146,95,.7)}
+.os-pts-btn:active{transform:scale(.97)}
+/* time pills (13) */
+.pills{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.pills button{background:#0a0a0f;border:1.5px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 12px;font-size:17px}
+.pills button.on{border-color:#fff;box-shadow:0 0 10px rgba(255,255,255,.4)}
+/* orbs (23-34) — ORB-01 living balls in a ring (32); family dock NOT used */
+.ring{position:absolute;inset:0;pointer-events:none}
+.ring.circling{animation:circle 0.9s ease}
+@keyframes circle{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+.orb{position:absolute;width:62px;height:62px;border-radius:50%;pointer-events:auto;display:grid;place-items:center;
+  background:radial-gradient(circle at 35% 30%,#2a2d33,#050607 70%);border:2px solid var(--oc);
+  box-shadow:0 6px 14px rgba(0,0,0,.7),0 0 12px color-mix(in srgb,var(--oc) 45%,transparent)}
+.orb:hover{transform:scale(1.08)}
+.orb:active{transform:scale(.95)}
+.orb-rim{position:absolute;inset:-4px;border-radius:50%;border:2px dashed color-mix(in srgb,var(--oc) 70%,#fff);animation:spinCCW 120s linear infinite}
+.orb-glyph{font-size:25px;line-height:1}
+.orb-num{position:absolute;bottom:-8px;left:50%;transform:translateX(-50%)}
+.orb-num .tile{font-size:17px;padding:0 6px}
+.orb-lbl{position:absolute;top:100%;left:50%;transform:translateX(-50%);font-size:17px;white-space:nowrap;margin-top:10px}
+/* featured panel (15) */
+.feat{width:100%;text-align:center;font-size:17px;border:1px solid #a06bff;border-radius:14px;padding:8px}
+.feat b{color:#fff}
+/* bottom bar — LIVE MARKUP VERBATIM (35-41); family skin via CSS below */
+#os-bottom3{position:absolute;left:0;right:0;bottom:0;z-index:20;background:#050607;border-top:1px solid rgba(255,255,255,.15);padding:6px 4px 10px}
+#os-bottom3 .notif-row{display:flex;justify-content:space-around}
+#os-bottom3 .notif-seg{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:17px;width:54px}
+#os-bottom3 .notif-tile{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#2a2d33,#050607 70%);border:2px solid var(--nc);box-shadow:0 4px 10px rgba(0,0,0,.7)}
+#os-bottom3 .notif-tile svg{width:24px;height:24px;color:#fff}
+#os-bottom3 .notif-count{position:absolute;font-size:17px;background:#c62828;border-radius:999px;padding:0 5px;margin:-14px 0 0 22px}
+#os-bottom3 .notif-seg:hover .notif-tile{transform:translateY(-2px);box-shadow:0 0 14px var(--nc)}
+/* drills (44-58) */
+.drill-head{display:flex;gap:10px;align-items:center;width:100%}
+.drill-head h2{font-size:25px;flex:1;text-align:center}
+.x{width:40px;height:40px;border-radius:50%;border:1.5px solid rgba(255,255,255,.4);background:#0a0a0f;font-size:19px}
+.mini-gauge{width:180px;height:180px;border-radius:50%;border:2px solid rgba(255,255,255,.3);margin:10px auto;position:relative;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#1a1a20,#050607 70%)}
+.mini-needle{position:absolute;left:50%;top:50%;width:3px;height:70px;background:#fff;transform-origin:50% 100%;transform:translate(-50%,-100%) rotate(-90deg);transition:transform 1s ease}
+.mini-num{font-size:25px;z-index:2}
+.chart-switch{display:flex;gap:8px;justify-content:center;margin:6px 0}
+.chart-switch button{border:1.5px solid rgba(255,255,255,.3);border-radius:999px;padding:6px 12px;font-size:17px;background:#0a0a0f}
+.chart-switch button.on{border-color:#fff;box-shadow:0 0 10px rgba(255,255,255,.4)}
+.chart-area{width:100%;min-height:64px;border:1px solid rgba(255,255,255,.15);border-radius:14px;display:grid;place-items:center;font-size:19px;padding:10px}
+.sub-orbs{display:flex;gap:8px;justify-content:center;margin:10px 0;flex-wrap:wrap}
+.sub-orb{width:84px;border:1.5px solid var(--oc);border-radius:14px;padding:8px 4px;background:#0a0a0f;display:flex;flex-direction:column;gap:2px;font-size:17px}
+.sub-orb b{font-size:17px}
+.back{margin-top:auto;border:1.5px solid rgba(255,255,255,.4);border-radius:999px;padding:10px 18px;font-size:19px;background:#0a0a0f}
+.ledger-trace{font-size:17px;text-decoration:underline;margin:6px 0}
+.pill{border:1.5px solid #8e24aa;border-radius:999px;padding:10px 18px;font-size:19px;background:#0a0a0f;margin:4px}
+input{font-size:17px;color:#fff;background:#0a0a0f;border:1.5px solid rgba(255,255,255,.3);border-radius:10px;padding:8px;margin:4px;width:90%}
+ul{list-style:none;width:100%}
+ul li{border:1px solid rgba(255,255,255,.15);border-radius:10px;padding:8px;margin:6px 0;font-size:17px}
+.stat-list{display:flex;flex-direction:column;gap:6px;width:100%}
+.stat-list button{border:1.5px solid rgba(255,255,255,.25);border-radius:14px;padding:10px;font-size:19px;text-align:left;background:#0a0a0f}
+.rail-row{display:flex;gap:8px;align-items:center;width:100%;border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:10px;font-size:19px;background:#0a0a0f;margin:4px 0;text-align:left}
+.plus-row{display:flex;gap:8px;justify-content:center;margin:6px 0}
+.plus-row button{width:44px;height:44px;border-radius:50%;border:2px solid #8e24aa;background:#0a0a0f;font-size:25px}
+.menu{position:absolute;left:12px;right:12px;bottom:90px;z-index:30;background:#0a0a0f;border:1.5px solid #8e24aa;border-radius:18px;padding:14px;box-shadow:0 16px 40px rgba(0,0,0,.8)}
+.menu[hidden]{display:none}
+.menu button{display:block;width:100%;text-align:left;font-size:19px;padding:10px;border-bottom:1px solid rgba(255,255,255,.12)}
+.ghost{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:120px;height:120px;border-radius:50%;border:3px solid rgba(255,255,255,.25);border-top-color:#fff;animation:spinCCW 2s linear infinite}
+@media (min-width:600px){.frame{max-height:900px}}
+</style></head>
+<body>
+<div class="frame" id="frame"><div class="inner">
+<!-- ============ GAUGE SCREEN #dashboard (items 1-22, 59-63) ============ -->
+<section class="screen" id="screen-dashboard" data-os-view="dashboard">
+  <nav class="topbar" id="nsbTopstack" aria-label="App sections">
+    <a href="#dashboard" class="on">DASHBOARD</a><a href="https://nayanet.app/#/hub">HUB</a><a href="https://nayanet.app/personal">PERSONAL</a><a href="https://nayanet.app/business">BUSINESS</a><a href="https://nayanet.app/space">SPACE</a>
+    <button data-open-screen="screen-settings" aria-label="Settings">⚙ Settings</button>
+    <button data-open-screen="screen-rails-left" aria-label="Where you go">☰ Where you go</button>
+    <button data-open-screen="screen-rails-right" aria-label="Your worlds">◈ Worlds</button>
+  </nav>
+  <div class="bignum" id="os-score-elegant"><span id="os-se-num" class="tile">0</span><div style="font-size:17px;letter-spacing:2px">YOUR SMART SCORE</div></div>
+  <div class="truth" id="tn-truth-meter"><i></i><span id="truth-txt">Stale — no live ledger in this staged build</span></div>
+  <div class="gauge-stage" id="os-constellation">
+    <div id="os-ld-loading" class="ghost" aria-label="Loading"></div>
+    <div class="gauge" id="gaugeEl" role="img" aria-label="Dashboard gauge: marble face, machined aluminium bezel, numbers 0 to 500, needle, marble N ball at the centre">
+      <span class="gauge-bezel" aria-hidden="true"></span>
+      <div class="gauge-face"><div class="g-gears" aria-hidden="true"></div>
+        <div id="gauge-nums"></div>
+        <div class="g-needle" id="needle"></div>
+        <span class="comet" id="comet12" style="transform:translate(-50%,-50%) translateY(-138px)"></span>
+        <span class="comet" id="comet6" style="transform:translate(-50%,-50%) translateY(138px)"></span>
+        <button class="nball" id="nball" aria-label="N — open Smart Score stats">N</button>
+        <div class="digital"><span id="gaugeValue">0</span><small id="gaugeDigitalValue">SMART SCORE · 0–500</small></div>
+      </div>
+    </div>
+    <div class="ring" id="os-ld-nodes"><button class="orb os-ld-node" data-node="sales" data-angle="-90" style="--oc:#00b4d8" aria-label="Clicks — open detail" title="Clicks">
+    <span class="orb-rim"></span><span class="orb-glyph" style="color:#00b4d8">★</span>
+    <span class="orb-num"><span class="tile" data-orb-num="sales">0</span></span>
+    <span class="orb-lbl">CLICKS</span></button>
+<button class="orb os-ld-node" data-node="joins" data-angle="-50" style="--oc:#40d3bb" aria-label="Joins — open detail" title="Joins">
+    <span class="orb-rim"></span><span class="orb-glyph" style="color:#40d3bb">○</span>
+    <span class="orb-num"><span class="tile" data-orb-num="joins">0</span></span>
+    <span class="orb-lbl">JOINS</span></button>
+<button class="orb os-ld-node" data-node="notes" data-angle="-10" style="--oc:#3a5bff" aria-label="Smart notes — open detail" title="Smart notes">
+    <span class="orb-rim"></span><span class="orb-glyph" style="color:#3a5bff">✦</span>
+    <span class="orb-num"><span class="tile" data-orb-num="notes">0</span></span>
+    <span class="orb-lbl">SMART NOTES</span></button>
+<button class="orb os-ld-node" data-node="invs" data-angle="30" style="--oc:#7fd4ff" aria-label="Invites — open detail" title="Invites">
+    <span class="orb-rim"></span><span class="orb-glyph" style="color:#7fd4ff">▲</span>
+    <span class="orb-num"><span class="tile" data-orb-num="invs">0</span></span>
+    <span class="orb-lbl">INVITES</span></button>
+<button class="orb os-ld-node" data-node="posts" data-angle="70" style="--oc:#ff9a5a" aria-label="Creations — open detail" title="Creations">
+    <span class="orb-rim"></span><span class="orb-glyph" style="color:#ff9a5a">◆</span>
+    <span class="orb-num"><span class="tile" data-orb-num="posts">0</span></span>
+    <span class="orb-lbl">CREATIONS</span></button>
+<button class="orb os-ld-node" data-node="shares" data-angle="110" style="--oc:#2fe89e" aria-label="Shares — open detail" title="Shares">
+    <span class="orb-rim"></span><span class="orb-glyph" style="color:#2fe89e">⇄</span>
+    <span class="orb-num"><span class="tile" data-orb-num="shares">0</span></span>
+    <span class="orb-lbl">SHARES</span></button>
+<button class="orb os-ld-node" data-node="comments" data-angle="150" style="--oc:#a06bff" aria-label="Comments — open detail" title="Comments">
+    <span class="orb-rim"></span><span class="orb-glyph" style="color:#a06bff">✎</span>
+    <span class="orb-num"><span class="tile" data-orb-num="comments">0</span></span>
+    <span class="orb-lbl">COMMENTS</span></button>
+<button class="orb os-ld-node" data-node="likes" data-angle="190" style="--oc:#ff5e6c" aria-label="Likes — open detail" title="Likes">
+    <span class="orb-rim"></span><span class="orb-glyph" style="color:#ff5e6c">♥</span>
+    <span class="orb-num"><span class="tile" data-orb-num="likes">0</span></span>
+    <span class="orb-lbl">LIKES</span></button>
+<button class="orb os-ld-node" data-node="saves" data-angle="230" style="--oc:#ff4fd8" aria-label="Saves — open detail" title="Saves">
+    <span class="orb-rim"></span><span class="orb-glyph" style="color:#ff4fd8">☆</span>
+    <span class="orb-num"><span class="tile" data-orb-num="saves">0</span></span>
+    <span class="orb-lbl">SAVES</span></button></div>
+  </div>
+  <!-- LIVE MODE BUTTONS — verbatim markup (char 522488–522906 live file) -->
+  <div class="os-pts-toggle" id="os-pts-toggle">
+  <button class="os-pts-btn primo active" data-mode="pts" aria-pressed="true"><span class="os-mode-ico">◆</span>PTS</button>
+  <button class="os-pts-btn primo" data-mode="pct" aria-pressed="false"><span class="os-mode-ico">%</span>%</button>
+  <button class="os-pts-btn primo" data-mode="money" aria-pressed="false"><span class="os-mode-ico">$</span>MONEY</button>
+</div>
+  <div class="pills" id="os-ld-timepills">
+    <button data-ldtw="daily">Day</button><button data-ldtw="weekly">Week</button><button data-ldtw="monthly">Month</button><button data-ldtw="all" class="on">All</button>
+  </div>
+  <p class="derive" id="os-score-derive-below">Score derivation: <button data-derive-part="sales">Clicks 0</button> · <button data-derive-part="joins">Joins 0</button> · <button data-derive-part="notes">Smart notes 0</button> — tap a part and its orb opens. <span id="os-since-visit">Since you looked: nothing new in this staged build.</span></p>
+  <div class="feat" id="os-feat-panel"><span id="os-feat-marker">◆</span> <b id="os-feat-name">Ambassador link — the headliner</b><br><span id="os-feat-stats">nayanet.app/joinus · 0 clicks · 0 joins</span> <span id="os-feat-scope">· featured on gauge</span> <button id="os-feat-back" data-close-screen>← back</button></div>
+  <div class="plus-row">
+    <button id="os-rooms-plus" aria-label="Add to rooms" data-plus="rooms">+</button>
+    <button id="os-eco-plus" aria-label="Add to ecosystem" data-plus="eco">+</button>
+    <button id="os-lib-add" aria-label="Add to library" data-plus="library">+</button>
+    <button id="os-list-add" aria-label="Add to list" data-plus="list">+</button>
+  </div>
+  <button class="pill" data-open-screen="screen-stats">Open the stats →</button>
+</section>
+
+<!-- ============ DRILLS (44-53) ============ -->
+
+<section class="screen drill" id="os-sales-view" role="dialog" aria-label="CLICKS detail" data-drill="sales" hidden>
+  <div class="drill-head"><button class="x" id="os-sales-x" data-close-drill aria-label="Close">✕</button>
+  <h2 style="--sc:#00b4d8">CLICKS</h2><span class="drill-dot" style="background:#00b4d8"></span></div>
+  <div class="mini-gauge" id="os-sales-gauge"><div class="mini-needle" id="os-sales-needle"></div><div class="mini-num" id="os-sales-total-n">0</div><div class="mini-lbl">Clicks total</div></div>
+  <div class="chart-switch os-chart-switch" id="os-sales-switch" data-drill="sales">
+    <button data-chart="gauge" class="on" aria-label="Gauge chart">◉</button><button data-chart="bars" aria-label="Bars chart">▮▮</button><button data-chart="donut" aria-label="Donut chart">◍</button><button data-chart="bignum" aria-label="Big number">123</button></div>
+  <div class="chart-area" id="os-sales-chart" data-view="gauge"><div class="chart-gauge-view">Gauge · <b class="tile" data-chart-num="sales">0</b></div></div>
+  <div class="pills drill-pills" id="os-sales-pills">
+    <button data-sw="hour">Hour</button><button data-sw="day">Day</button><button data-sw="week">Week</button><button data-sw="month">Month</button><button data-sw="all" class="on">All</button></div>
+  <div class="sub-orbs" id="os-sales-orbs"><button class="sub-orb" data-sub="sales:0" style="--oc:#00b4d8"><span>★</span><b>Top link</b><i>0</i></button><button class="sub-orb" data-sub="sales:1" style="--oc:#00b4d8"><span>★</span><b>All links</b><i>0</i></button><button class="sub-orb" data-sub="sales:2" style="--oc:#00b4d8"><span>★</span><b>Best day</b><i>0</i></button></div>
+  <p class="drill-total">Total <b class="tile" data-total="sales">0</b> · <span class="honest">Honest 0 — no live ledger connected in this staged build.</span></p>
+  <button class="ledger-trace" data-goto-ledger="1" data-stat="sales">trace in ledger ⌗ — prove this number</button>
+  <button class="back os-drill-back" id="os-sales-back" data-close-drill>← Back to stats</button>
+</section>
+
+<section class="screen drill" id="os-joins-view" role="dialog" aria-label="JOINS detail" data-drill="joins" hidden>
+  <div class="drill-head"><button class="x" id="os-joins-x" data-close-drill aria-label="Close">✕</button>
+  <h2 style="--sc:#40d3bb">JOINS</h2><span class="drill-dot" style="background:#40d3bb"></span></div>
+  <div class="mini-gauge" id="os-joins-gauge"><div class="mini-needle" id="os-joins-needle"></div><div class="mini-num" id="os-joins-total-n">0</div><div class="mini-lbl">Joins total</div></div>
+  <div class="chart-switch os-chart-switch" id="os-joins-switch" data-drill="joins">
+    <button data-chart="gauge" class="on" aria-label="Gauge chart">◉</button><button data-chart="bars" aria-label="Bars chart">▮▮</button><button data-chart="donut" aria-label="Donut chart">◍</button><button data-chart="bignum" aria-label="Big number">123</button></div>
+  <div class="chart-area" id="os-joins-chart" data-view="gauge"><div class="chart-gauge-view">Gauge · <b class="tile" data-chart-num="joins">0</b></div></div>
+  <div class="pills drill-pills" id="os-joins-pills">
+    <button data-sw="hour">Hour</button><button data-sw="day">Day</button><button data-sw="week">Week</button><button data-sw="month">Month</button><button data-sw="all" class="on">All</button></div>
+  <div class="sub-orbs" id="os-joins-orbs"><button class="sub-orb" data-sub="joins:0" style="--oc:#40d3bb"><span>○</span><b>New joins</b><i>0</i></button><button class="sub-orb" data-sub="joins:1" style="--oc:#40d3bb"><span>○</span><b>Invited joins</b><i>0</i></button><button class="sub-orb" data-sub="joins:2" style="--oc:#40d3bb"><span>○</span><b>This week</b><i>0</i></button></div>
+  <p class="drill-total">Total <b class="tile" data-total="joins">0</b> · <span class="honest">Honest 0 — no live ledger connected in this staged build.</span></p>
+  <button class="ledger-trace" data-goto-ledger="1" data-stat="joins">trace in ledger ⌗ — prove this number</button>
+  <button class="back os-drill-back" id="os-joins-back" data-close-drill>← Back to stats</button>
+</section>
+
+<section class="screen drill" id="os-notes-view" role="dialog" aria-label="NOTES detail" data-drill="notes" hidden>
+  <div class="drill-head"><button class="x" id="os-notes-x" data-close-drill aria-label="Close">✕</button>
+  <h2 style="--sc:#3a5bff">NOTES</h2><span class="drill-dot" style="background:#3a5bff"></span></div>
+  <div class="mini-gauge" id="os-notes-gauge"><div class="mini-needle" id="os-notes-needle"></div><div class="mini-num" id="os-notes-total-n">0</div><div class="mini-lbl">Smart notes total</div></div>
+  <div class="chart-switch os-chart-switch" id="os-notes-switch" data-drill="notes">
+    <button data-chart="gauge" class="on" aria-label="Gauge chart">◉</button><button data-chart="bars" aria-label="Bars chart">▮▮</button><button data-chart="donut" aria-label="Donut chart">◍</button><button data-chart="bignum" aria-label="Big number">123</button></div>
+  <div class="chart-area" id="os-notes-chart" data-view="gauge"><div class="chart-gauge-view">Gauge · <b class="tile" data-chart-num="notes">0</b></div></div>
+  <div class="pills drill-pills" id="os-notes-pills">
+    <button data-sw="hour">Hour</button><button data-sw="day">Day</button><button data-sw="week">Week</button><button data-sw="month">Month</button><button data-sw="all" class="on">All</button></div>
+  <div class="sub-orbs" id="os-notes-orbs"><button class="sub-orb" data-sub="notes:0" style="--oc:#3a5bff"><span>✦</span><b>Saved</b><i>0</i></button><button class="sub-orb" data-sub="notes:1" style="--oc:#3a5bff"><span>✦</span><b>This week</b><i>0</i></button><button class="sub-orb" data-sub="notes:2" style="--oc:#3a5bff"><span>✦</span><b>Distilled</b><i>0</i></button></div>
+  <p class="drill-total">Total <b class="tile" data-total="notes">0</b> · <span class="honest">Honest 0 — no live ledger connected in this staged build.</span></p>
+  <button class="ledger-trace" data-goto-ledger="1" data-stat="notes">trace in ledger ⌗ — prove this number</button>
+  <button class="back os-drill-back" id="os-notes-back" data-close-drill>← Back to stats</button>
+</section>
+
+<section class="screen drill" id="os-invites-view" role="dialog" aria-label="INVITES detail" data-drill="invs" hidden>
+  <div class="drill-head"><button class="x" id="os-invs-x" data-close-drill aria-label="Close">✕</button>
+  <h2 style="--sc:#7fd4ff">INVITES</h2><span class="drill-dot" style="background:#7fd4ff"></span></div>
+  <div class="mini-gauge" id="os-invs-gauge"><div class="mini-needle" id="os-invs-needle"></div><div class="mini-num" id="os-invs-total-n">0</div><div class="mini-lbl">Invites total</div></div>
+  <div class="chart-switch os-chart-switch" id="os-invs-switch" data-drill="invs">
+    <button data-chart="gauge" class="on" aria-label="Gauge chart">◉</button><button data-chart="bars" aria-label="Bars chart">▮▮</button><button data-chart="donut" aria-label="Donut chart">◍</button><button data-chart="bignum" aria-label="Big number">123</button></div>
+  <div class="chart-area" id="os-invs-chart" data-view="gauge"><div class="chart-gauge-view">Gauge · <b class="tile" data-chart-num="invs">0</b></div></div>
+  <div class="pills drill-pills" id="os-invs-pills">
+    <button data-sw="hour">Hour</button><button data-sw="day">Day</button><button data-sw="week">Week</button><button data-sw="month">Month</button><button data-sw="all" class="on">All</button></div>
+  <div class="sub-orbs" id="os-invs-orbs"><button class="sub-orb" data-sub="invs:0" style="--oc:#7fd4ff"><span>▲</span><b>Sent</b><i>0</i></button><button class="sub-orb" data-sub="invs:1" style="--oc:#7fd4ff"><span>▲</span><b>Accepted</b><i>0</i></button><button class="sub-orb" data-sub="invs:2" style="--oc:#7fd4ff"><span>▲</span><b>Pending</b><i>0</i></button></div>
+  <p class="drill-total">Total <b class="tile" data-total="invs">0</b> · <span class="honest">Honest 0 — no live ledger connected in this staged build.</span></p>
+  <button class="ledger-trace" data-goto-ledger="1" data-stat="invs">trace in ledger ⌗ — prove this number</button>
+  <button class="back os-drill-back" id="os-invs-back" data-close-drill>← Back to stats</button>
+</section>
+
+<section class="screen drill" id="os-creations-view" role="dialog" aria-label="CREATIONS detail" data-drill="posts" hidden>
+  <div class="drill-head"><button class="x" id="os-posts-x" data-close-drill aria-label="Close">✕</button>
+  <h2 style="--sc:#ff9a5a">CREATIONS</h2><span class="drill-dot" style="background:#ff9a5a"></span></div>
+  <div class="mini-gauge" id="os-posts-gauge"><div class="mini-needle" id="os-posts-needle"></div><div class="mini-num" id="os-posts-total-n">0</div><div class="mini-lbl">Creations total</div></div>
+  <div class="chart-switch os-chart-switch" id="os-posts-switch" data-drill="posts">
+    <button data-chart="gauge" class="on" aria-label="Gauge chart">◉</button><button data-chart="bars" aria-label="Bars chart">▮▮</button><button data-chart="donut" aria-label="Donut chart">◍</button><button data-chart="bignum" aria-label="Big number">123</button></div>
+  <div class="chart-area" id="os-posts-chart" data-view="gauge"><div class="chart-gauge-view">Gauge · <b class="tile" data-chart-num="posts">0</b></div></div>
+  <div class="pills drill-pills" id="os-posts-pills">
+    <button data-sw="hour">Hour</button><button data-sw="day">Day</button><button data-sw="week">Week</button><button data-sw="month">Month</button><button data-sw="all" class="on">All</button></div>
+  <div class="sub-orbs" id="os-posts-orbs"><button class="sub-orb" data-sub="posts:0" style="--oc:#ff9a5a"><span>◆</span><b>Posts</b><i>0</i></button><button class="sub-orb" data-sub="posts:1" style="--oc:#ff9a5a"><span>◆</span><b>Pages</b><i>0</i></button><button class="sub-orb" data-sub="posts:2" style="--oc:#ff9a5a"><span>◆</span><b>This week</b><i>0</i></button></div>
+  <p class="drill-total">Total <b class="tile" data-total="posts">0</b> · <span class="honest">Honest 0 — no live ledger connected in this staged build.</span></p>
+  <button class="ledger-trace" data-goto-ledger="1" data-stat="posts">trace in ledger ⌗ — prove this number</button>
+  <button class="back os-drill-back" id="os-posts-back" data-close-drill>← Back to stats</button>
+</section>
+
+<section class="screen drill" id="os-shares-view" role="dialog" aria-label="SHARES detail" data-drill="shares" hidden>
+  <div class="drill-head"><button class="x" id="os-shares-x" data-close-drill aria-label="Close">✕</button>
+  <h2 style="--sc:#2fe89e">SHARES</h2><span class="drill-dot" style="background:#2fe89e"></span></div>
+  <div class="mini-gauge" id="os-shares-gauge"><div class="mini-needle" id="os-shares-needle"></div><div class="mini-num" id="os-shares-total-n">0</div><div class="mini-lbl">Shares total</div></div>
+  <div class="chart-switch os-chart-switch" id="os-shares-switch" data-drill="shares">
+    <button data-chart="gauge" class="on" aria-label="Gauge chart">◉</button><button data-chart="bars" aria-label="Bars chart">▮▮</button><button data-chart="donut" aria-label="Donut chart">◍</button><button data-chart="bignum" aria-label="Big number">123</button></div>
+  <div class="chart-area" id="os-shares-chart" data-view="gauge"><div class="chart-gauge-view">Gauge · <b class="tile" data-chart-num="shares">0</b></div></div>
+  <div class="pills drill-pills" id="os-shares-pills">
+    <button data-sw="hour">Hour</button><button data-sw="day">Day</button><button data-sw="week">Week</button><button data-sw="month">Month</button><button data-sw="all" class="on">All</button></div>
+  <div class="sub-orbs" id="os-shares-orbs"><button class="sub-orb" data-sub="shares:0" style="--oc:#2fe89e"><span>⇄</span><b>Shared</b><i>0</i></button><button class="sub-orb" data-sub="shares:1" style="--oc:#2fe89e"><span>⇄</span><b>Re-shared</b><i>0</i></button><button class="sub-orb" data-sub="shares:2" style="--oc:#2fe89e"><span>⇄</span><b>Reach</b><i>0</i></button></div>
+  <p class="drill-total">Total <b class="tile" data-total="shares">0</b> · <span class="honest">Honest 0 — no live ledger connected in this staged build.</span></p>
+  <button class="ledger-trace" data-goto-ledger="1" data-stat="shares">trace in ledger ⌗ — prove this number</button>
+  <button class="back os-drill-back" id="os-shares-back" data-close-drill>← Back to stats</button>
+</section>
+
+<section class="screen drill" id="os-comments-view" role="dialog" aria-label="COMMENTS detail" data-drill="comments" hidden>
+  <div class="drill-head"><button class="x" id="os-comments-x" data-close-drill aria-label="Close">✕</button>
+  <h2 style="--sc:#a06bff">COMMENTS</h2><span class="drill-dot" style="background:#a06bff"></span></div>
+  <div class="mini-gauge" id="os-comments-gauge"><div class="mini-needle" id="os-comments-needle"></div><div class="mini-num" id="os-comments-total-n">0</div><div class="mini-lbl">Comments total</div></div>
+  <div class="chart-switch os-chart-switch" id="os-comments-switch" data-drill="comments">
+    <button data-chart="gauge" class="on" aria-label="Gauge chart">◉</button><button data-chart="bars" aria-label="Bars chart">▮▮</button><button data-chart="donut" aria-label="Donut chart">◍</button><button data-chart="bignum" aria-label="Big number">123</button></div>
+  <div class="chart-area" id="os-comments-chart" data-view="gauge"><div class="chart-gauge-view">Gauge · <b class="tile" data-chart-num="comments">0</b></div></div>
+  <div class="pills drill-pills" id="os-comments-pills">
+    <button data-sw="hour">Hour</button><button data-sw="day">Day</button><button data-sw="week">Week</button><button data-sw="month">Month</button><button data-sw="all" class="on">All</button></div>
+  <div class="sub-orbs" id="os-comments-orbs"><button class="sub-orb" data-sub="comments:0" style="--oc:#a06bff"><span>✎</span><b>New</b><i>0</i></button><button class="sub-orb" data-sub="comments:1" style="--oc:#a06bff"><span>✎</span><b>Replies</b><i>0</i></button><button class="sub-orb" data-sub="comments:2" style="--oc:#a06bff"><span>✎</span><b>This week</b><i>0</i></button></div>
+  <p class="drill-total">Total <b class="tile" data-total="comments">0</b> · <span class="honest">Honest 0 — no live ledger connected in this staged build.</span></p>
+  <button class="ledger-trace" data-goto-ledger="1" data-stat="comments">trace in ledger ⌗ — prove this number</button>
+  <button class="back os-drill-back" id="os-comments-back" data-close-drill>← Back to stats</button>
+</section>
+
+<section class="screen drill" id="os-likes-view" role="dialog" aria-label="LIKES detail" data-drill="likes" hidden>
+  <div class="drill-head"><button class="x" id="os-likes-x" data-close-drill aria-label="Close">✕</button>
+  <h2 style="--sc:#ff5e6c">LIKES</h2><span class="drill-dot" style="background:#ff5e6c"></span></div>
+  <div class="mini-gauge" id="os-likes-gauge"><div class="mini-needle" id="os-likes-needle"></div><div class="mini-num" id="os-likes-total-n">0</div><div class="mini-lbl">Likes total</div></div>
+  <div class="chart-switch os-chart-switch" id="os-likes-switch" data-drill="likes">
+    <button data-chart="gauge" class="on" aria-label="Gauge chart">◉</button><button data-chart="bars" aria-label="Bars chart">▮▮</button><button data-chart="donut" aria-label="Donut chart">◍</button><button data-chart="bignum" aria-label="Big number">123</button></div>
+  <div class="chart-area" id="os-likes-chart" data-view="gauge"><div class="chart-gauge-view">Gauge · <b class="tile" data-chart-num="likes">0</b></div></div>
+  <div class="pills drill-pills" id="os-likes-pills">
+    <button data-sw="hour">Hour</button><button data-sw="day">Day</button><button data-sw="week">Week</button><button data-sw="month">Month</button><button data-sw="all" class="on">All</button></div>
+  <div class="sub-orbs" id="os-likes-orbs"><button class="sub-orb" data-sub="likes:0" style="--oc:#ff5e6c"><span>♥</span><b>New likes</b><i>0</i></button><button class="sub-orb" data-sub="likes:1" style="--oc:#ff5e6c"><span>♥</span><b>This week</b><i>0</i></button><button class="sub-orb" data-sub="likes:2" style="--oc:#ff5e6c"><span>♥</span><b>Top post</b><i>0</i></button></div>
+  <p class="drill-total">Total <b class="tile" data-total="likes">0</b> · <span class="honest">Honest 0 — no live ledger connected in this staged build.</span></p>
+  <button class="ledger-trace" data-goto-ledger="1" data-stat="likes">trace in ledger ⌗ — prove this number</button>
+  <button class="back os-drill-back" id="os-likes-back" data-close-drill>← Back to stats</button>
+</section>
+
+<section class="screen drill" id="os-saves-view" role="dialog" aria-label="SAVES detail" data-drill="saves" hidden>
+  <div class="drill-head"><button class="x" id="os-saves-x" data-close-drill aria-label="Close">✕</button>
+  <h2 style="--sc:#ff4fd8">SAVES</h2><span class="drill-dot" style="background:#ff4fd8"></span></div>
+  <div class="mini-gauge" id="os-saves-gauge"><div class="mini-needle" id="os-saves-needle"></div><div class="mini-num" id="os-saves-total-n">0</div><div class="mini-lbl">Saves total</div></div>
+  <div class="chart-switch os-chart-switch" id="os-saves-switch" data-drill="saves">
+    <button data-chart="gauge" class="on" aria-label="Gauge chart">◉</button><button data-chart="bars" aria-label="Bars chart">▮▮</button><button data-chart="donut" aria-label="Donut chart">◍</button><button data-chart="bignum" aria-label="Big number">123</button></div>
+  <div class="chart-area" id="os-saves-chart" data-view="gauge"><div class="chart-gauge-view">Gauge · <b class="tile" data-chart-num="saves">0</b></div></div>
+  <div class="pills drill-pills" id="os-saves-pills">
+    <button data-sw="hour">Hour</button><button data-sw="day">Day</button><button data-sw="week">Week</button><button data-sw="month">Month</button><button data-sw="all" class="on">All</button></div>
+  <div class="sub-orbs" id="os-saves-orbs"><button class="sub-orb" data-sub="saves:0" style="--oc:#ff4fd8"><span>☆</span><b>Saved</b><i>0</i></button><button class="sub-orb" data-sub="saves:1" style="--oc:#ff4fd8"><span>☆</span><b>Lists</b><i>0</i></button><button class="sub-orb" data-sub="saves:2" style="--oc:#ff4fd8"><span>☆</span><b>This week</b><i>0</i></button></div>
+  <p class="drill-total">Total <b class="tile" data-total="saves">0</b> · <span class="honest">Honest 0 — no live ledger connected in this staged build.</span></p>
+  <button class="ledger-trace" data-goto-ledger="1" data-stat="saves">trace in ledger ⌗ — prove this number</button>
+  <button class="back os-drill-back" id="os-saves-back" data-close-drill>← Back to stats</button>
+</section>
+
+<!-- Smart Links dialog (53) -->
+<section class="screen drill" id="os-smartlink-view" role="dialog" aria-label="All Smart Links" data-drill="smartlink" hidden>
+  <div class="drill-head"><button class="x" id="os-smartlink-x" data-close-drill aria-label="Close">✕</button><h2>ALL SMART LINKS</h2></div>
+  <p id="os-smartlink-summary">0 links · 0 clicks · 0 joins</p>
+  <ul id="os-smartlink-list"><li>No links yet in this staged build.</li></ul>
+  <button class="back os-drill-back" data-close-drill>← Back to stats</button>
+</section>
+
+<!-- Smart Score stats in-screen — N destination (Q1 maker decision) -->
+<section class="screen" id="screen-score" role="dialog" aria-label="Smart Score stats" hidden>
+  <div class="drill-head"><button class="x" data-close-screen aria-label="Close">✕</button><h2>SMART SCORE</h2></div>
+  <div class="board"><p>Your Smart Score, in one screen. Needle, digital boxes and derivation all answer together.</p>
+  <p>Score <b class="tile" id="score-big">0</b> of 500 · <span id="score-pct">0%</span></p>
+  <p id="os-score-next-below">Next move: share a link — the first real click moves this number.</p>
+  <button class="ledger-trace" data-goto-ledger="1" data-stat="score">trace in ledger ⌗ — prove this number</button></div>
+  <button class="back" data-close-screen>← Back to gauge</button>
+</section>
+
+<!-- Stats hub (66-79 entry) -->
+<section class="screen" id="screen-stats" role="dialog" aria-label="Stats" hidden>
+  <div class="drill-head"><button class="x" data-close-screen aria-label="Close">✕</button><h2>STATS</h2></div>
+  <div class="stat-list">
+    <button data-open-screen="screen-smartlinks">Smart Links →</button>
+    <button data-open-screen="screen-metricstrip">Metric strip →</button>
+    <button data-open-screen="screen-funnel">Funnel →</button>
+    <button data-open-screen="screen-links">Links list →</button>
+    <button data-open-screen="screen-reports">Reports →</button>
+    <button data-open-screen="screen-feed">Running feed →</button>
+    <button data-open-screen="screen-worlds">World boards →</button>
+    <button data-open-screen="screen-today">Today →</button>
+    <button data-open-screen="screen-timeline">Timeline →</button>
+    <button data-open-screen="screen-notes">Note capture →</button>
+    <button data-open-screen="screen-library">Library →</button>
+    <button data-open-screen="screen-invite">Invite →</button>
+    <button data-open-screen="screen-about">About →</button>
+    <button data-open-screen="screen-ledger">Smart Ledger →</button>
+    <button data-open-screen="screen-inbox">Inbox →</button>
+  </div>
+  <button class="back" data-close-screen>← Back to gauge</button>
+</section>
+
+
+<section class="screen" id="screen-smartlinks" role="dialog" aria-label="Smart Links" hidden>
+  <div class="drill-head"><button class="x" data-close-screen aria-label="Close">✕</button><h2>SMART LINKS</h2></div>
+  <div class="board" id="os-sl-card"><p>Total links 0 · total clicks 0 · total joins 0 · conversions 0. Claim a link below — saved on this page only.</p>
+  <p>Links <b class="tile" id="os-sl-total-links">0</b> · Clicks <b class="tile" id="os-sl-total-clicks">0</b> · Joins <b class="tile" id="os-sl-total-joins">0</b> · Conversions <b class="tile" id="os-sl-conv">0</b></p>
+  <label>Claim a link <input id="os-sl-name" placeholder="name" aria-label="Link name"></label>
+  <label>URL <input id="os-sl-url" placeholder="https://…" aria-label="Link URL"></label>
+  <button class="pill" id="os-sl-claim">Claim link</button><button class="pill" id="os-sl-newcreate">Create row</button>
+  <ul id="os-sl-list"></ul><p id="os-sl-status">Status: ready.</p>
+  
+  
+  
+  
+  </div>
+  <button class="back" data-close-screen>← Back to gauge</button>
+</section>
+
+<section class="screen" id="screen-metricstrip" role="dialog" aria-label="Metric strip" hidden>
+  <div class="drill-head"><button class="x" data-close-screen aria-label="Close">✕</button><h2>METRIC STRIP</h2></div>
+  <div class="board" id="os-metric-strip"><p>Headline metrics under the gauge — all honest 0s in this staged build.</p>
+  
+  
+  
+  
+  
+  </div>
+  <button class="back" data-close-screen>← Back to gauge</button>
+</section>
+
+<section class="screen" id="screen-funnel" role="dialog" aria-label="Funnel" hidden>
+  <div class="drill-head"><button class="x" data-close-screen aria-label="Close">✕</button><h2>FUNNEL</h2></div>
+  <div class="board" id="os-dash-funnel"><p>Clicks → joins flow. No live funnel data in this staged build — 0 shown, not faked.</p>
+  
+  
+  
+  
+  
+  </div>
+  <button class="back" data-close-screen>← Back to gauge</button>
+</section>
+
+<section class="screen" id="screen-links" role="dialog" aria-label="Links list" hidden>
+  <div class="drill-head"><button class="x" data-close-screen aria-label="Close">✕</button><h2>LINKS LIST</h2></div>
+  <div class="board" id="os-dash-links"><p>Your links with per-link stats — empty in this staged build.</p>
+  
+  
+  
+  
+  
+  </div>
+  <button class="back" data-close-screen>← Back to gauge</button>
+</section>
+
+<section class="screen" id="screen-reports" role="dialog" aria-label="Reports" hidden>
+  <div class="drill-head"><button class="x" data-close-screen aria-label="Close">✕</button><h2>REPORTS</h2></div>
+  <div class="board" id="os-reports-board"><p>Donut: where it comes from. Week bars, totals, busiest day, today, faces. All 0 / empty in this staged build.</p>
+  
+  
+  
+  <p>Donut <b id="os-rep-donut">—</b> · Week <b id="os-rep-week">—</b> · Total <b id="os-rep-total">0</b> · Busiest day <b id="os-rep-busiest">—</b> · Today <b id="os-rep-today">0</b></p><p id="os-rep-status">Reports read from the live ledger when connected; 0 in this staged build.</p>
+  
+  </div>
+  <button class="back" data-close-screen>← Back to gauge</button>
+</section>
+
+<section class="screen" id="screen-feed" role="dialog" aria-label="Running feed" hidden>
+  <div class="drill-head"><button class="x" data-close-screen aria-label="Close">✕</button><h2>RUNNING FEED</h2></div>
+  <div class="board" id="os-feed-board"><p>Live feed of real activity — newest first. No feed backend in this staged build, so the list is empty, not faked.</p>
+  
+  
+  
+  
+  
+  </div>
+  <button class="back" data-close-screen>← Back to gauge</button>
+</section>
+
+<section class="screen" id="screen-worlds" role="dialog" aria-label="World boards" hidden>
+  <div class="drill-head"><button class="x" data-close-screen aria-label="Close">✕</button><h2>WORLD BOARDS</h2></div>
+  <div class="board" id="os-world-boards"><p>Your worlds and pages as boards — empty in this staged build.</p>
+  
+  
+  
+  
+  
+  </div>
+  <button class="back" data-close-screen>← Back to gauge</button>
+</section>
+
+<section class="screen" id="screen-today" role="dialog" aria-label="Today" hidden>
+  <div class="drill-head"><button class="x" data-close-screen aria-label="Close">✕</button><h2>TODAY</h2></div>
+  <div class="board" id="os-today-brief"><p>Today, the latest real activity — newest first, live. Empty in this staged build.</p>
+  
+  
+  
+  
+  <p id="os-today-date"></p><p id="os-today-pulse">Reading…</p><ul id="os-today-list"></ul><p id="os-today-faces">Faces: none yet.</p>
+  </div>
+  <button class="back" data-close-screen>← Back to gauge</button>
+</section>
+
+<section class="screen" id="screen-timeline" role="dialog" aria-label="Timeline" hidden>
+  <div class="drill-head"><button class="x" data-close-screen aria-label="Close">✕</button><h2>TIMELINE</h2></div>
+  <div class="board" id="os-timeline"><p>The day timeline. Empty in this staged build.</p>
+  
+  
+  
+  
+  
+  </div>
+  <button class="back" data-close-screen>← Back to gauge</button>
+</section>
+
+<section class="screen" id="screen-notes" role="dialog" aria-label="Note capture" hidden>
+  <div class="drill-head"><button class="x" data-close-screen aria-label="Close">✕</button><h2>NOTE CAPTURE</h2></div>
+  <div class="board" id="os-note-capture"><p>Capture a smart note — saved on this page only in this staged build.</p>
+  
+  <input id="os-note-input" placeholder="Smart note this…" aria-label="Smart note"><button class="pill" id="os-note-capture-btn">Save note</button><ul id="os-note-list"></ul><p id="os-note-saved"></p>
+  
+  
+  
+  </div>
+  <button class="back" data-close-screen>← Back to gauge</button>
+</section>
+
+<section class="screen" id="screen-library" role="dialog" aria-label="Library" hidden>
+  <div class="drill-head"><button class="x" data-close-screen aria-label="Close">✕</button><h2>LIBRARY</h2></div>
+  <div class="board" id="os-lib-list"><p>Your library — add and list on this page only in this staged build.</p>
+  
+  
+  
+  
+  
+  </div>
+  <button class="back" data-close-screen>← Back to gauge</button>
+</section>
+
+<section class="screen" id="screen-invite" role="dialog" aria-label="Invite" hidden>
+  <div class="drill-head"><button class="x" data-close-screen aria-label="Close">✕</button><h2>INVITE</h2></div>
+  <div class="board" id="os-invite-list"><p>Invite people — copy the invite link or invite by email / name. No send backend in this staged build.</p>
+  
+  
+  <input id="os-inv-name" placeholder="Name" aria-label="Invite name"><input id="os-inv-email" placeholder="Email" aria-label="Invite email"><button class="pill" id="os-inv-btn">Invite</button><button class="pill" id="os-inv-copy">Copy invite link</button><p id="os-inv-status"></p><ul id="os-invite-list"></ul>
+  
+  
+  </div>
+  <button class="back" data-close-screen>← Back to gauge</button>
+</section>
+
+<section class="screen" id="screen-about" role="dialog" aria-label="About" hidden>
+  <div class="drill-head"><button class="x" data-close-screen aria-label="Close">✕</button><h2>ABOUT</h2></div>
+  <div class="board" id="os-about"><p>Motto · vision · mission · goals · love · don't — editable in place on this page. <span id="os-sec-motto-text">Motto</span> <span id="os-sec-vision-text">Vision</span> <span id="os-sec-mission-text">Mission</span> <span id="os-sec-goals-text">Goals</span> <span id="os-sec-love-text">Love</span> <span id="os-sec-dont-text">Don't</span> <button id="os-sec-motto-edit">Edit motto</button> <span id="os-sec-motto-status"></span></p>
+  
+  
+  
+  
+  
+  </div>
+  <button class="back" data-close-screen>← Back to gauge</button>
+</section>
+
+<section class="screen" id="screen-ledger" role="dialog" aria-label="Smart Ledger" hidden>
+  <div class="drill-head"><button class="x" data-close-screen aria-label="Close">✕</button><h2>SMART LEDGER</h2></div>
+  <div class="board" id="os-ledger"><p>Smart Ledger is one with the Dashboard. The ledger trace lands here. No live ledger in this staged build — nothing faked.</p>
+  
+  
+  
+  
+  
+  </div>
+  <button class="back" data-close-screen>← Back to gauge</button>
+</section>
+
+<section class="screen" id="screen-inbox" role="dialog" aria-label="Inbox" hidden>
+  <div class="drill-head"><button class="x" data-close-screen aria-label="Close">✕</button><h2>INBOX</h2></div>
+  <div class="board" id="os-inbox-list"><p>Mail inbox list inside the Dashboard. Empty in this staged build; the MAIL badge counts only live unseen threads (0).</p>
+  
+  
+  
+  
+  
+  </div>
+  <button class="back" data-close-screen>← Back to gauge</button>
+</section>
+
+<!-- Rails (60-61) -->
+<section class="screen" id="screen-rails-left" role="dialog" aria-label="Where you go" hidden>
+  <div class="drill-head"><button class="x" data-close-screen aria-label="Close">✕</button><h2>WHERE YOU GO</h2></div>
+  <div class="board" id="os-dash-rails"><p>Left rail — Personal subs. On phone it lives behind this tap, inside the frame (Q6 maker decision).</p>
+  <button class="rail-row" data-open-screen="screen-stats">● Dashboard</button><button class="rail-row" data-open-screen="screen-stats">● Personal</button><button class="rail-row" data-open-screen="screen-stats">● Business</button><button class="rail-row" data-open-screen="screen-stats">● Space</button><button class="rail-row" data-open-screen="screen-stats">● Smart Factory</button><button class="rail-row" data-open-screen="screen-stats">● Growth</button><button class="rail-row" data-open-screen="screen-stats">● Lists</button><button class="rail-row" data-open-screen="screen-stats">● Reports</button><button class="rail-row" data-open-screen="screen-stats">● Settings</button></div>
+  <button class="back" data-close-screen>← Back to gauge</button>
+</section>
+<section class="screen" id="screen-rails-right" role="dialog" aria-label="Your worlds and NayaNET" hidden>
+  <div class="drill-head"><button class="x" data-close-screen aria-label="Close">✕</button><h2>YOUR WORLDS &amp; NAYANET</h2></div>
+  <div class="board"><button class="rail-row" data-open-screen="screen-worlds">◆ My Worlds</button><button class="rail-row" data-open-screen="screen-worlds">◆ Favorite Worlds</button><button class="rail-row" data-open-screen="screen-worlds">◆ Leaderboards</button><button class="rail-row" data-open-screen="screen-worlds">◆ Naya Academy</button><button class="rail-row" data-open-screen="screen-worlds">◆ AI Masterclass</button><button class="rail-row" data-open-screen="screen-worlds">◆ Fast Action Club</button><button class="rail-row" data-open-screen="screen-worlds">◆ Maxis AI Score</button><button class="rail-row" data-open-screen="screen-worlds">◆ About Us</button><button class="rail-row" data-open-screen="screen-worlds">◆ White Paper</button><button class="rail-row" data-open-screen="screen-worlds">◆ Pricing</button></div>
+  <button class="back" data-close-screen>← Back to gauge</button>
+</section>
+
+<!-- Settings (62) + install (64) -->
+<section class="screen" id="screen-settings" role="dialog" aria-label="Settings" hidden>
+  <div class="drill-head"><button class="x" data-close-screen aria-label="Close">✕</button><h2>SETTINGS</h2></div>
+  <div class="board" id="settings-panel">
+    <p><label><input type="checkbox" id="os-set-dark" style="width:auto"> Dark</label></p><p><label><input type="checkbox" id="os-set-drift" style="width:auto"> Drift</label></p><p><label><input type="checkbox" id="os-set-motion" style="width:auto"> Motion</label></p><p><label><input type="checkbox" id="os-set-notif" style="width:auto"> Notifications</label></p><p><label><input type="checkbox" id="os-set-refresh" style="width:auto"> Refresh</label></p>
+    <p id="os-set-status">Status: ready.</p></div>
+  <div class="board" id="os-install-card"><p>Install app</p><p id="os-install-state">Not installed.</p><button class="pill" id="os-install-btn">Install app</button></div>
+  <button class="back" data-close-screen>← Back to gauge</button>
+</section>
+
+<!-- Centre drawer fallback (33) -->
+<section class="screen" id="os-ld-drawer" role="dialog" aria-label="Detail" hidden>
+  <div class="drill-head"><button class="x" id="os-ld-drawer-x" data-close-screen aria-label="Close">✕</button><h2 id="drawer-title">DETAIL</h2></div>
+  <div class="board"><p id="drawer-body">Detail for this stat.</p></div>
+  <button class="back" data-close-screen>← Back to gauge</button>
+</section>
+
+<!-- ADD — Which feed? (43) -->
+<div class="menu" id="hubPlusPost" role="menu" aria-label="Which feed?" hidden>
+  <p style="font-size:19px">Which feed?</p>
+  <button data-hub-plus="post-personal" data-feed="personal">Post to Personal</button>
+  <button data-hub-plus="post-business" data-feed="business">Post to Business</button>
+  <button data-hub-plus="post-space" data-feed="space">Post to Space</button>
+  <button data-hub-plus="post-hub" data-feed="hub">Post to Hub</button>
+  <button data-close-menu>Cancel</button>
+</div>
+<!-- Post composer (on-page; post ends on-page, no feed backend claimed) -->
+<section class="screen" id="screen-post" role="dialog" aria-label="Make a post" hidden>
+  <div class="drill-head"><button class="x" data-close-screen aria-label="Close">✕</button><h2 id="post-title">MAKE A POST</h2></div>
+  <div class="board"><p id="post-where">Posting to Hub.</p>
+  <textarea id="post-text" rows="4" style="width:100%;font-size:17px;background:#0a0a0f;color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:10px;padding:8px" placeholder="Say it in plain words…"></textarea>
+  <button class="pill" id="post-pill">POST</button><p id="post-done"></p></div>
+  <button class="back" id="viewport-back" data-close-screen>✕ Back to full view</button>
+</section>
+
+<!-- LIVE BOTTOM BAR — verbatim markup (char 2102048–2105188 live file) -->
+<nav id="os-bottom3" class="os-bottom3 notif-six notif-bar" aria-label="Dashboard"><div class="notif-row"><a class="notif-seg" data-notif="plus" style="--nc:#8e24aa" href="https://nayanet.app/personal" aria-label="ADD — open" title="ADD"><span class="notif-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="notif-count">0</span></span><span class="notif-lbl">ADD</span></a><a class="notif-seg" data-notif="mail" style="--nc:#0f52ba" href="https://nayanet.app/rooms/mail" aria-label="MAIL — open" title="MAIL"><span class="notif-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span class="notif-count">0</span></span><span class="notif-lbl">MAIL</span></a><a class="notif-seg" data-notif="activity" style="--nc:#07925f" href="https://nayanet.app/#/hub/feed-activity" aria-label="ACTIVITY — open" title="ACTIVITY"><span class="notif-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2.5-6 4 12 2.5-6H21"/></svg><span class="notif-count">0</span></span><span class="notif-lbl">ACTIVITY</span></a><a class="notif-seg" data-notif="spaces" style="--nc:#d4a017" href="https://nayanet.app/space" aria-label="WORLDS — open" title="WORLDS"><span class="notif-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.6 4 5.7 4 9s-1.4 6.4-4 9c-2.6-2.6-4-5.7-4-9s1.4-6.4 4-9z"/></svg><span class="notif-count">0</span></span><span class="notif-lbl">WORLDS</span></a><a class="notif-seg" data-notif="eco" style="--nc:#c2410c" href="https://nayanet.app/#/hub" aria-label="ECOSYSTEM — open" title="ECOSYSTEM"><span class="notif-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg><span class="notif-count">0</span></span><span class="notif-lbl">ECOSYSTEM</span></a><a class="notif-seg" data-notif="plusR" style="--nc:#c62828" href="https://nayanet.app/rooms/connections" aria-label="CONNECT — open" title="CONNECT"><span class="notif-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.4"/><path d="M3.5 19.5c.7-3.4 2.9-5.2 5.5-5.2s4.8 1.8 5.5 5.2"/><circle cx="17" cy="9" r="2.7"/><path d="M16.2 14.6c2.5-.2 4.1 1.4 4.6 3.9"/></svg><span class="notif-count">0</span></span><span class="notif-lbl">CONNECT</span></a></div></nav>
+</div></div>
+<script>
+(function(){
+"use strict";
+var DATA={sales:0,joins:0,notes:0,invs:0,posts:0,shares:0,comments:0,likes:0,saves:0,score:0};
+var MODE='pts'; try{MODE=localStorage.getItem('dashPctMode')||'pts';}catch(e){}
+var WINDOW='all';
+function $(s){return document.querySelector(s)} function $$(s){return Array.prototype.slice.call(document.querySelectorAll(s))}
+function fmt(k){ if(MODE==='pct'){return Math.round(DATA[k]/5)+'%';} if(MODE==='money'){return k==='joins'?'$'+DATA[k]:'$0';} return ''+DATA[k]; }
+function countUp(el,to){ var t0=null; function step(t){ if(!t0)t0=t; var p=Math.min(1,(t-t0)/1600); el.textContent=(MODE==='pct'&&el.dataset.orbNum)?Math.round(to/5)+'%':''+Math.round(to*p); if(p<1)requestAnimationFrame(step);} requestAnimationFrame(step); }
+/* gauge numerals 0-500 (item 4): angle=135+(v/500)*270; ticks every 10 minor / 50 major (5) */
+var nums=$('#gauge-nums'); var html='';
+for(var v=0;v<=500;v+=10){ var a=(135+(v/500)*270)*Math.PI/180; var r=v%50===0?118:124; var x=50+ (r/300*100)*Math.cos(a), y=50+(r/300*100)*Math.sin(a);
+  html+='<span class="g-tick" style="left:'+x+'%;top:'+y+'%;width:2px;height:'+(v%50===0?12:7)+'px;transform:translate(-50%,-50%) rotate('+(135+(v/500)*270)+'deg)"></span>';
+  if(v%50===0){ var rn=98; var nx=50+(rn/300*100)*Math.cos(a), ny=50+(rn/300*100)*Math.sin(a); html+='<span class="g-num" style="left:'+nx+'%;top:'+ny+'%">'+v+'</span>'; } }
+nums.innerHTML=html;
+function setNeedle(frac){ $('#needle').style.transform='translate(-50%,-100%) rotate('+(-135+270*frac)+'deg)'; }
+function render(){ var score=DATA.score; $('#os-se-num').textContent=fmt('score'); $('#gaugeValue').textContent=fmt('score'); $('#score-big').textContent=fmt('score'); $('#score-pct').textContent=Math.round(score/5)+'%';
+  $$('[data-orb-num]').forEach(function(el){ el.textContent=fmt(el.dataset.orbNum); });
+  $$('[data-chart-num]').forEach(function(el){ el.textContent=fmt(el.dataset.chartNum); });
+  $$('[data-total]').forEach(function(el){ el.textContent=fmt(el.dataset.total); });
+  setNeedle(score/500); }
+function syncMode(){ $$('#os-pts-toggle .os-pts-btn').forEach(function(b){ var on=b.dataset.mode===MODE; b.classList.toggle('active',on); b.setAttribute('aria-pressed',on); }); render(); }
+$$('#os-pts-toggle .os-pts-btn').forEach(function(b){ b.addEventListener('click',function(){ MODE=b.dataset.mode; try{localStorage.setItem('dashPctMode',MODE);}catch(e){} syncMode(); }); });
+/* orb ring layout (32): angles [-90,-50,-10,30,70,110,150,190,230], radius follows measured dial */
+function layoutOrbs(){ var stage=$('#os-constellation'); var R=Math.min(168, stage.clientWidth/2-8); var cx=195, cy=195;
+  $$('#os-ld-nodes .orb').forEach(function(o){ var a=+o.dataset.angle*Math.PI/180; o.style.left=(cx+R*Math.cos(a)-31)+'px'; o.style.top=(cy+R*Math.sin(a)-31)+'px'; }); }
+window.addEventListener('resize',layoutOrbs); layoutOrbs();
+/* screens: one frame at a time, no scroll (1-2) */
+var current='screen-dashboard';
+function show(id, push){ $$('.screen').forEach(function(s){ s.hidden = s.id!==id; }); current=id; if(id==='screen-dashboard'){ layoutOrbs(); } if(push!==false && id!=='screen-dashboard'){ try{history.pushState({screen:id},'','#'+id.replace('screen-',''));}catch(e){} } window.scrollTo(0,0); }
+function toGauge(){ show('screen-dashboard', false); try{history.pushState({screen:'screen-dashboard'},'','#dashboard');}catch(e){} }
+$$('[data-open-screen]').forEach(function(b){ b.addEventListener('click',function(){ show(b.dataset.openScreen); }); });
+$$('[data-close-screen]').forEach(function(b){ b.addEventListener('click',function(){ toGauge(); }); });
+$$('[data-close-drill]').forEach(function(b){ b.addEventListener('click',function(){ toGauge(); }); });
+/* drills (33,44-53): one tap features + circles + opens (16,23-31) */
+var DRILLS={sales:'os-sales-view',joins:'os-joins-view',notes:'os-notes-view',invs:'os-invites-view',posts:'os-creations-view',shares:'os-shares-view',comments:'os-comments-view',likes:'os-likes-view',saves:'os-saves-view',smartlink:'os-smartlink-view'};
+function openDrill(key, push){ var id=DRILLS[key]; if(!id){ $('#drawer-title').textContent=key.toUpperCase(); $('#drawer-body').textContent='Detail for '+key+' — honest 0 in this staged build.'; show('os-ld-drawer', false); return; }
+  show(id, false); if(push!==false){ try{history.pushState({osDrill:key},'','#drill-'+key);}catch(e){} } }
+$$('#os-ld-nodes .orb').forEach(function(o){ o.addEventListener('click',function(){
+  var key=o.dataset.node; /* feature the metric: gauge answers it (16) */
+  var ring=$('#os-ld-nodes'); ring.classList.add('circling'); /* [ADD] circling on tap (Q2) */
+  setTimeout(function(){ ring.classList.remove('circling'); openDrill(key); }, 700); }); });
+$$('[data-derive-part]').forEach(function(b){ b.addEventListener('click',function(){ var k=b.dataset.derivePart; var orb=document.querySelector('[data-node="'+k+'"]'); if(orb) orb.click(); }); });
+/* N ball (8): press → Smart Score stats in-screen (Q1 maker decision) */
+$('#nball').addEventListener('click',function(){ var n=$('#nball'); n.classList.add('lit'); setTimeout(function(){n.classList.remove('lit');},900); show('screen-score'); });
+/* chart switch (54) */
+$$('.chart-switch').forEach(function(sw){ sw.addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b)return; sw.querySelectorAll('button').forEach(function(x){x.classList.remove('on')}); b.classList.add('on');
+  var area=sw.parentElement.querySelector('.chart-area'); var k=sw.dataset.drill; var t=b.dataset.chart;
+  var val=fmt(k);
+  area.innerHTML = t==='gauge' ? 'Gauge · <b class="tile">'+val+'</b>' : t==='bars' ? 'Bars · <b class="tile">'+val+'</b> — bars rise from 0 in this staged build' : t==='donut' ? 'Donut · <b class="tile">'+val+'</b> — one slice, 100%' : 'Big number · <b class="tile" style="font-size:25px">'+val+'</b>'; }); });
+/* drill time pills (55) + gauge time pills (13) */
+$$('.drill-pills, #os-ld-timepills').forEach(function(p){ p.addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b)return; p.querySelectorAll('button').forEach(function(x){x.classList.remove('on')}); b.classList.add('on'); WINDOW=b.dataset.sw||b.dataset.ldtw; render(); }); });
+/* sub-orbs (56): tap → that stat's drill (one level deeper = the drill itself, named) */
+$$('.sub-orb').forEach(function(b){ b.addEventListener('click',function(){ var k=b.dataset.sub.split(':')[0]; openDrill(k); }); });
+/* ADD (36,43): intercepted — never navigates to /personal while this runs */
+var plus=document.querySelector('[data-notif="plus"]');
+if(plus) plus.addEventListener('click',function(e){ e.preventDefault(); $('#hubPlusPost').hidden=false; });
+$$('#hubPlusPost [data-feed]').forEach(function(b){ b.addEventListener('click',function(){ $('#hubPlusPost').hidden=true; $('#post-title').textContent='MAKE A POST — '+b.dataset.feed.toUpperCase(); $('#post-where').textContent='Posting to '+b.dataset.feed.charAt(0).toUpperCase()+b.dataset.feed.slice(1)+'.'; $('#post-pill').style.display=''; $('#post-done').textContent=''; show('screen-post'); }); });
+$$('[data-close-menu]').forEach(function(b){ b.addEventListener('click',function(){ $('#hubPlusPost').hidden=true; }); });
+/* POST pill gone after post, no re-post; back destination-based (posted → gauge) */
+$('#post-pill').addEventListener('click',function(){ var t=$('#post-text').value.trim(); if(!t){ $('#post-done').textContent='Write something first.'; return; }
+  $('#post-pill').style.display='none'; $('#post-done').textContent='Posted on this page. (No feed backend in this staged build — the post ends here, on-page.)'; setTimeout(toGauge,1200); });
+/* plus buttons (63): open their add screen */
+$$('[data-plus]').forEach(function(b){ b.addEventListener('click',function(){ var k=b.dataset.plus; if(k==='library'){show('screen-library');} else if(k==='list'){show('screen-stats');} else if(k==='rooms'){show('screen-rails-left');} else {show('screen-rails-right');} }); });
+/* settings toggles (62) + install (64) */
+$$('#settings-panel input[type=checkbox]').forEach(function(c){ c.addEventListener('change',function(){ $('#os-set-status').textContent='Status: '+c.id+' '+(c.checked?'on':'off')+'.'; }); });
+$('#os-install-btn').addEventListener('click',function(){ $('#os-install-state').textContent='Install offered — no app store in this staged build.'; });
+/* Smart Links claim (65) + note capture (74) + invite (76) */
+$('#os-sl-claim') && $('#os-sl-claim').addEventListener('click',function(){ var n=$('#os-sl-name').value.trim()||'link'; var u=$('#os-sl-url').value.trim()||'https://nayanet.app/joinus'; var li=document.createElement('li'); li.textContent=n+' — '+u+' · 0 clicks · 0 joins'; $('#os-sl-list').appendChild(li); $('#os-sl-status').textContent='Status: claimed on this page.'; });
+$('#os-sl-newcreate') && $('#os-sl-newcreate').addEventListener('click',function(){ var li=document.createElement('li'); li.textContent='New row — 0 clicks · 0 joins'; $('#os-sl-list').appendChild(li); });
+$('#os-note-capture-btn') && $('#os-note-capture-btn').addEventListener('click',function(){ var v=$('#os-note-input').value.trim(); if(!v)return; var li=document.createElement('li'); li.textContent=v; $('#os-note-list').appendChild(li); $('#os-note-saved').textContent='Saved on this page.'; $('#os-note-input').value=''; });
+$('#os-inv-btn') && $('#os-inv-btn').addEventListener('click',function(){ var li=document.createElement('li'); li.textContent='Invite to '+($('#os-inv-name').value||'friend')+' — queued on this page (no send backend).'; $('#os-invite-list').appendChild(li); $('#os-inv-status').textContent='Invite queued on this page.'; });
+$('#os-inv-copy') && $('#os-inv-copy').addEventListener('click',function(){ $('#os-inv-status').textContent='Invite link: https://nayanet.app/joinus — copied if the browser allowed it.'; try{navigator.clipboard.writeText('https://nayanet.app/joinus');}catch(e){} });
+/* ledger trace (78): visible on every drill + gauge screen — opens the Ledger in-screen */
+$$('[data-goto-ledger]').forEach(function(b){ b.addEventListener('click',function(){ show('screen-ledger'); }); });
+/* truth meter (11): staged build has no live ledger → stale, honest */
+$('#truth-txt').textContent='Stale — no live ledger in this staged build';
+/* today date (72) */
+try{ $('#os-today-date').textContent=new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'}); }catch(e){}
+/* boot: #dashboard → gauge; #drill-<key> deep-link OPENS the drill on fresh load [ADD] (§0.1) */
+function boot(){ var h=(location.hash||'').replace('#','');
+  if(h.indexOf('drill-')===0){ var k=h.slice(6); if(DRILLS[k]){ openDrill(k,false); } }
+  else if(h==='dashboard'||h===''){ show('screen-dashboard',false); }
+  else { show('screen-dashboard',false); }
+  var ld=$('#os-ld-loading'); if(ld) setTimeout(function(){ld.remove();},600);
+  syncMode(); render(); setNeedle(0); setTimeout(function(){setNeedle(DATA.score/500);},300); }
+window.addEventListener('popstate',function(e){ if(e.state && e.state.osDrill){ openDrill(e.state.osDrill,false); } else { show('screen-dashboard',false); } });
+window.addEventListener('hashchange',boot);
+boot();
+})();
+</script>
+</body></html>
