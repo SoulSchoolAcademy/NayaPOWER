@@ -1,0 +1,46 @@
+=== LOCAL BUILD ===
+cd07a03e6d5c9aff763c70dfa13892cb0a0a90c5f5793216ca1628ec5bdfd404  portal.html
+d83c77d381bc96dd8cc6f5b71099e7f86607b4c71bbe4b49f23caa45d1a9c2d7  worker-consolidated.js
+47415783 portal.html
+47751082 worker-consolidated.js
+95166865 total
+=== STAGED READ-BACK ===
+cd07a03e6d5c9aff763c70dfa13892cb0a0a90c5f5793216ca1628ec5bdfd404  /tmp/walk-fix1.html
+58574945f837c9e21c4d9767dce62911d0733ff588452924ad7e2b8242c594e1  /tmp/walk-fix1-cert.html
+47415783 /tmp/walk-fix1.html
+  306117 /tmp/walk-fix1-cert.html
+47721900 total
+=== STAGED FIX GREPS (count) ===
+pricing-sheet/showPricing refs: 0
+nayaGoHub refs: 8
+naya_walkthrough_identity refs: 2
+Hub R23 refs: 4
+live-Hub location.href: 0
+hero preload: 1
+hero retry: 1
+onRevealExit refs: 5
+bd-has-fields refs: 8
+=== IMAGE ROUTES (all 23, curl) ===
+/agmt-b00.jpg: HTTP 200 484837B
+/agmt-b01.jpg: HTTP 200 485788B
+/agmt-b02.jpg: HTTP 200 539020B
+/agmt-b03.jpg: HTTP 200 409073B
+/agmt-b04.jpg: HTTP 200 458400B
+/agmt-b05.jpg: HTTP 200 452655B
+/agmt-b06.png: HTTP 200 2054581B
+/agmt-b07.jpg: HTTP 200 486536B
+/agmt-b08.jpg: HTTP 200 247635B
+/agmt-b09.jpg: HTTP 200 267983B
+/agmt-b10.jpg: HTTP 200 233220B
+/agmt-b11.jpg: HTTP 200 278673B
+/agmt-b12.jpg: HTTP 200 526689B
+/agmt-logo.jpg: HTTP 200 387675B
+/agmt-top.jpg: HTTP 200 528214B
+/agmt-unfold-00.jpg: HTTP 200 310452B
+/agmt-unfold-01.jpg: HTTP 200 426606B
+/agmt-unfold-11.jpg: HTTP 200 395357B
+/agmt-unfold-13.jpg: HTTP 200 424340B
+/agmt-unfold-15.jpg: HTTP 200 451447B
+/agmt-unfold-16.jpg: HTTP 200 598704B
+/agmt-unfold-20.jpg: HTTP 200 488118B
+/naya-emblem-cut.png: HTTP 200 2592251B

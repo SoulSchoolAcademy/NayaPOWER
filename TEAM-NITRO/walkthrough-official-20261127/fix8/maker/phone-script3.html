@@ -32,8 +32,19 @@
    set as the --ball CSS var — the Settings N, same setup, same ball.
    The picture is a full-bleed layer BEHIND the input (position absolute,
    never layout space) — the separation law.
-   NO POP-UPS, ever: the I guide, the end Info guide and the pricing
-   sheet are all full-screen views INSIDE the phone frame. */
+   NO POP-UPS, ever: the I guide and the end Info guide are full-screen
+   views INSIDE the phone frame.
+   FIX1 (walkthrough alignment 2026-11-28): the pricing sheet is GONE —
+   "See my world" goes straight to the staged Hub, never through a plan
+   modal (pricing comes later, on Shawn's settled D19 delay in the Hub).
+   The example's X exits FOR REAL now: it closes the reveal AND advances
+   to the next step (window.bdPhone.onRevealExit, set by the walk engine),
+   instead of only hiding the overlay.
+   window.nayaGoHub() (below) is the ONE Hub door for this file: it
+   carries the claimed identity into the staged Hub R23 — query params
+   AND localStorage naya_walkthrough_identity — so every Hub tap in the
+   walkthrough (See my world, Smart hub, Jump back in) lands staged,
+   never live, with the citizen's real answers attached. */
 window.BD_PICS = /*__BD_PICS__*/;
 window.BD_BALL = /*__BD_BALL__*/;
 (function(){
@@ -47,6 +58,59 @@ window.BD_BALL = /*__BD_BALL__*/;
   }
   tick();
   setInterval(tick, 15000);
+  /* FIX1 (walkthrough alignment 2026-11-28) — THE ONE HUB DOOR.
+     Every Hub tap in this file goes through window.nayaGoHub(): "See my
+     world", "Smart hub", and Jump back in. It lands on the STAGED Hub R23
+     (never the live Hub) and carries the claimed identity both ways the
+     Hub maker reads: query params AND localStorage.
+     Identity sources, in order — nothing is invented, nothing is
+     hardcoded: name/alias from the walk URL (?name=&alias=) or the
+     stored Smart Identity (nayanet_smart_name / nayanet_smart_alias);
+     answers from the walk's own saved state (naya_welcome_right_v1,
+     saved as you go); cert from ?cert=, a stored
+     naya_walkthrough_cert, or the saved walk state — the certificate
+     itself hands the walk ?name=&alias= only, so until the certificate
+     handoff carries a cert number, cert is "" and the &cert= param is
+     left off the URL rather than faked. The walk's live Supabase write
+     path (complete() POSTs answers to the walkthrough-15 staging
+     backend) is untouched — this handoff rides on top of it. */
+  var HUB_R23_URL = 'https://naya-proof-host.nayapower.workers.dev/?file=TEAM-NITRO%2Fhub-unified-20261124%2Fr23%2Fhub-unified-R23-CANDIDATE.html&ref=hub-unified-20261124-r23&cb=b946e00b86f66b76e7dc8f9f81e82bc204fedb25';
+  window.nayaGoHub = function(){
+    var q = {};
+    try { var _p = new URLSearchParams(window.location.search); ['name','alias','cert'].forEach(function(k){ var v = _p.get(k); if (v) q[k] = v; }); } catch(e){}
+    var ls = function(k){ try { return localStorage.getItem(k) || ''; } catch(e){ return ''; } };
+    var saved = null;
+    try { saved = JSON.parse(ls('naya_welcome_right_v1') || 'null'); } catch(e){}
+    var a = (saved && saved.answers) || {};
+    var fullName = q.name || ls('nayanet_smart_name') || '';
+    var firstName = fullName.split(/\s+/).filter(Boolean)[0] || '';
+    var alias = q.alias || ls('nayanet_smart_alias') || (saved && saved.alias) || '';
+    var cert = q.cert || ls('naya_walkthrough_cert') || (saved && saved.cert) || (saved && saved.reveal && saved.reveal.cert_no) || '';
+    cert = String(cert == null ? '' : cert);
+    function str(v){ return (v == null ? '' : String(v)).trim(); }
+    function list(){ var out = []; for (var i = 0; i < arguments.length; i++){ var v = arguments[i]; if (Array.isArray(v)) { v.forEach(function(x){ if (str(x) && out.indexOf(str(x)) < 0) out.push(str(x)); }); } else if (str(v) && out.indexOf(str(v)) < 0) out.push(str(v)); } return out; }
+    var identity = {
+      name: firstName,
+      alias: alias,
+      cert: cert,
+      answers: {
+        country: str(a.country),
+        ageRange: str(a.age),
+        gender: str(a.gender),
+        faith: str(a.faith),
+        ethnicity: str(a.ethnicity),
+        language: str(a.language),
+        loves: list(a.brand, a.music, a.artists, a.hobby, a.loveelse),
+        skills: list(a.industry, a.skills, a.skillselse),
+        goal: str(a.goal)
+      }
+    };
+    try { localStorage.setItem('naya_walkthrough_identity', JSON.stringify(identity)); } catch(e){}
+    if (cert) { try { localStorage.setItem('naya_walkthrough_cert', cert); } catch(e){} }
+    var url = HUB_R23_URL + '&name=' + encodeURIComponent(firstName) + '&alias=' + encodeURIComponent(alias);
+    if (cert) url += '&cert=' + encodeURIComponent(cert);
+    window.location.href = url;
+  };
   /* FIX5 — battery FULL and green, always, by design. No number in the
      corner. (The old navigator.getBattery read is gone: a real device
      level is not the look — FULL green bars are.) */
@@ -65,7 +129,10 @@ window.BD_BALL = /*__BD_BALL__*/;
   function buildPhone(step, n, total){
     var uid = 'P' + n;
     var d = document.createElement('div');
-    d.className = 'bd-phone';
+    /* FIX1 — field steps get the compact card (see phone-style3.html):
+       the face, the gaps and the inputs run tighter so the last field
+       sits fully in view instead of arriving half-clipped. */
+    d.className = 'bd-phone' + (step.fields ? ' bd-has-fields' : '');
     d.setAttribute('data-step', String(n));
     d.setAttribute('data-key', step.key);
     var picSrc = (step.pic && window.BD_PICS && window.BD_PICS[step.pic]) ? window.BD_PICS[step.pic] : '';
@@ -96,11 +163,18 @@ window.BD_BALL = /*__BD_BALL__*/;
     if (infoBtn && guide) infoBtn.addEventListener('click', function(){ guide.hidden = false; });
     var guideX = d.querySelector('.bd-guide-x');
     if (guideX && guide) guideX.addEventListener('click', function(){ guide.hidden = true; });
-    /* FIX5 — the example's X closes back to the picture (pic phase) or
-       back to the input (input phase) — reveal() only ever ADDS the
-       overlay; the X only ever removes it. */
+    /* FIX1 (alignment 2026-11-28) — the example's X exits FOR REAL: it
+       closes the reveal AND advances to the next step (the walk engine
+       sets window.bdPhone.onRevealExit to advance(), which collects the
+       phone's answers first). Before this the X only hid the overlay,
+       so the eye had to Next through every remaining example slide.
+       Without an engine hook (e.g. a standalone render) it falls back
+       to the old close-only behaviour. */
     var revX = d.querySelector('.bd-reveal-x');
-    if (revX) revX.addEventListener('click', function(){ d.classList.remove('bd-revealed'); });
+    if (revX) revX.addEventListener('click', function(){
+      d.classList.remove('bd-revealed');
+      if (window.bdPhone && window.bdPhone.onRevealExit) window.bdPhone.onRevealExit(d, step, n);
+    });
     return d;
   }
   function reveal(phone, q, answer, def, note){
@@ -132,19 +206,12 @@ window.BD_BALL = /*__BD_BALL__*/;
     var e = $('bdEndPhone'); if (e) e.hidden = false;
     /* The ball stays on the end screen — the foot is never hollow. */
   }
-  /* FIX5 — the pricing sheet jumps up IN FRAME as soon as they tap
-     "See my world": full-screen inside the end phone, never a pop-up.
-     "Continue to my world" takes them right into the Hub; "See plans &
-     pricing" opens the pricing page. */
-  function showPricing(){
-    var sheet = $('fpWalkPricingSheet');
-    if (sheet) sheet.hidden = false;
-  }
-  function hidePricing(){
-    var sheet = $('fpWalkPricingSheet');
-    if (sheet) sheet.hidden = true;
-  }
-  window.bdPhone = { buildPhone: buildPhone, reveal: reveal, unreveal: unreveal, showEnd: showEnd, showPricing: showPricing, hidePricing: hidePricing, tick: tick, onBall: null };
+  /* FIX1 (alignment 2026-11-28) — the pricing sheet is REMOVED: there are
+     no pricing-sheet functions any more. "See my world" goes straight to
+     the staged Hub via window.nayaGoHub(); "Choose plan" still opens the
+     pricing page on its own button. Pricing itself is not shown here —
+     it comes later, on Shawn's settled D19 delay in the Hub. */
+  window.bdPhone = { buildPhone: buildPhone, reveal: reveal, unreveal: unreveal, showEnd: showEnd, tick: tick, onBall: null, onRevealExit: null };
   var endBall = $('fpWalkEnter');
   if (endBall) endBall.addEventListener('click', function(){
     endBall.classList.remove('bd-spun'); void endBall.offsetWidth; endBall.classList.add('bd-spun');
@@ -171,12 +238,6 @@ window.BD_BALL = /*__BD_BALL__*/;
   if (endInfo && endGuide) endInfo.addEventListener('click', function(){ endGuide.hidden = false; });
   var endGuideX = $('fpWalkEndGuideX');
   if (endGuideX && endGuide) endGuideX.addEventListener('click', function(){ endGuide.hidden = true; });
-  /* FIX5 — the pricing sheet's buttons. */
-  var sheetClose = $('fpWalkSheetX');
-  if (sheetClose) sheetClose.addEventListener('click', hidePricing);
-  var sheetWorld = $('fpWalkSheetWorld');
-  if (sheetWorld) sheetWorld.addEventListener('click', function(){ window.location.href = 'https://nayanet.app/hub'; });
-  var sheetPlans = $('fpWalkSheetPlans');
-  if (sheetPlans) sheetPlans.addEventListener('click', function(){ window.location.href = (window.PRICING_URL || 'https://naya-model-pricing.nayapower.workers.dev/'); });
+  /* FIX1 — the pricing sheet's buttons are gone with the sheet. */
 })();
 </script>

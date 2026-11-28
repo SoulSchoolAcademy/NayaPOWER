@@ -334,4 +334,25 @@
 .bd-micbtn:active{transform:scale(.97)}
 .bd-micbtn.on{border-color:#c62828;box-shadow:0 6px 14px rgba(0,0,0,.5),0 0 18px rgba(198,40,40,.7)}
 .bd-microw{display:flex;justify-content:flex-end;margin-top:8px}
+/* FIX1 (walkthrough alignment 2026-11-28) — FIELD STEPS RUN TIGHTER.
+   Q4 "What do you love?" arrives with four fields showing (the artists
+   cascade stays hidden until a music genre is picked) under the face
+   and the question, and at the 852px phone cap the last field — "What
+   else you love, in your own words" — arrived half-clipped at the
+   bottom of the card's scroll area. The card still scrolls if a step
+   ever needs it; these rules buy the room back so the last field sits
+   fully in view on arrival at desktop width. Measured savings on a
+   four-field step: face 64->48 (-22), card padding 18->14 (-8),
+   field gaps 14->10 (-12), field inner gap 6->4 (-8), input padding
+   12->10 (-16), multisel box padding 12->10 (-4), mic 36->30 (-24):
+   ~94px against ~72px of overflow at the 852px cap. No sizes, colours
+   or text change anywhere else; the frame, the ball and the foot are
+   untouched. */
+.bd-phone.bd-has-fields .bd-face{width:48px;height:48px;margin-bottom:6px}
+.bd-phone.bd-has-fields .bd-card{padding:14px 16px}
+.bd-phone.bd-has-fields .bd-fields{gap:10px}
+.bd-phone.bd-has-fields .bd-field{gap:4px}
+.bd-phone.bd-has-fields .bd-field input[type=text],.bd-phone.bd-has-fields .bd-field select{padding:10px 14px}
+.bd-phone.bd-has-fields .bd-multisel-box{padding:10px 40px 10px 14px}
+.bd-phone.bd-has-fields .bd-field-head .bd-micbtn{width:30px;height:30px}
 </style>
