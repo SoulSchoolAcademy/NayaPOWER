@@ -5357,6 +5357,13 @@ try {
    function edited. Runs last, after the fix5 payload. */
 (function(){
   'use strict';
+  /* (5b) Report-day strip taps throw "rpRenderSection is not defined": the
+     fix3 week-bar handler calls rpRenderSection() bare, but the function is
+     declared inside the fix6 IIFE, so no global exists. The visible
+     navigation already succeeded before the throw (renderSlide's own fix6
+     wrap paints the board), so a global no-op is the exact repair — it only
+     serves the outside caller and never shadows the real one inside fix6. */
+  try { if (typeof rpRenderSection === 'undefined') { window.rpRenderSection = function(){}; } } catch(e){}
   /* (1) Board/N tap steps the section and opens nothing. The ROUND 7.5 IIFE's
      main click listener is anonymous and advanceFromTap is closure-local, so
      the path is killed at its single choke point: advanceFromTap's only
