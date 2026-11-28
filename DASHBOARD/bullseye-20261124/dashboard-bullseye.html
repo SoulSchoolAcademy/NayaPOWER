@@ -33234,8 +33234,8 @@ body.os-framed.os-frame-0 #os-se-num{font-size:64px !important;}
 body.os-framed.os-frame-0 #os-se-num .window{height:64px !important;}
 body.os-framed.os-frame-0 #os-se-num .rd{height:64px !important;line-height:64px !important;font-size:64px !important;}
 body.os-framed.os-frame-0 #os-se-cap{font-size:19px !important;letter-spacing:.2em !important;margin:4px auto 0 !important;}
-body.os-framed.os-frame-0 #os-block-gauge{flex:1 1 auto !important;min-height:0 !important;height:auto !important;transform:none !important;display:flex !important;flex-direction:column !important;justify-content:center !important;overflow:hidden !important;padding:0 !important;}
-body.os-framed.os-frame-0 #os-constellation{flex:1 1 auto !important;min-height:0 !important;height:100% !important;}
+body.os-framed.os-frame-0 #os-block-gauge{flex:1 1 0% !important;min-height:0 !important;height:auto !important;transform:none !important;display:flex !important;flex-direction:column !important;justify-content:center !important;overflow:hidden !important;padding:0 !important;}
+body.os-framed.os-frame-0 #os-constellation{flex:1 1 0% !important;min-height:0 !important;height:100% !important;}
 body.os-framed #os-constellation .os-ld-node{width:76px !important;height:76px !important;}
 @media(min-width:561px){body.os-framed #os-constellation .os-ld-node{width:88px !important;height:88px !important;}}
 /* D1b — ORB CONTENT SHRUNK (framed only): with live data the orb digit
@@ -33259,14 +33259,22 @@ body.os-framed #os-constellation .os-ld-node .os-ld-lbl{white-space:normal !impo
    viewport, zero the dash/org padding that pushes the frame 40px down,
    hide the stamp in the framed view. Fixed bars/overlays escape overflow. */
 body.os-framed #os-dash{padding:0 !important;height:100svh !important;overflow:hidden !important;}
-body.os-framed .dash-shell,body.os-framed .dash-main,body.os-framed .ph-main{height:100svh !important;overflow:hidden !important;}
+body.os-framed .dash-shell,body.os-framed .dash-main,body.os-framed .ph-main{height:100svh !important;overflow:hidden !important;padding:0 !important;margin:0 !important;}
+body.os-framed .os-frame-on{margin-top:0 !important;}
+/* D2c — the base body carries 170px of bottom padding (bar clearance) and
+   that alone makes the document scroll 170px past the viewport at both
+   widths. In framed mode the frame's own bottom padding reserves the bar,
+   so the body padding goes. Closed drill views are display:none in framed
+   mode (they are fixed + visibility:hidden and must not hold layout). */
+body.os-framed{padding-bottom:0 !important;}
+body.os-framed .os-sales-view:not(.open),body.os-framed .os-invites-view:not(.open),body.os-framed .os-shares-view:not(.open),body.os-framed .os-joins-view:not(.open),body.os-framed .os-notes-view:not(.open),body.os-framed .os-comments-view:not(.open),body.os-framed .os-likes-view:not(.open),body.os-framed .os-creations-view:not(.open),body.os-framed .os-saves-view:not(.open),body.os-framed .os-smartlink-view:not(.open){display:none !important;}
 body.os-framed .ph-sec[data-os-view="dashboard"]{padding:0 !important;margin:0 !important;}
 body.os-framed #os-ld-org{padding:0 !important;margin:0 !important;}
 body.os-framed .os-v6-stamp{display:none !important;}
 body.os-framed.os-frame-0 #os-ld-timepills{flex:none !important;margin:8px auto 0 !important;}
 body.os-framed.os-frame-0 #os-ld-timepills button{min-height:40px !important;padding:6px 14px !important;}
 /* The PTS/%/MONEY toggle, compact: one row, 48px tall, capped width. */
-body.os-framed.os-frame-0 #os-pts-toggle{flex:none !important;display:flex !important;gap:8px !important;max-width:560px !important;width:100% !important;margin:8px auto 0 !important;}
+body.os-framed.os-frame-0 #os-pts-toggle{order:0 !important;flex:none !important;display:flex !important;gap:8px !important;max-width:560px !important;width:100% !important;margin:8px auto 0 !important;}
 body.os-framed.os-frame-0 #os-pts-toggle > *{flex:1 1 0 !important;min-width:0 !important;min-height:48px !important;padding:8px 4px !important;font-size:19px !important;}
 body.os-framed.os-frame-0 #os-pts-toggle button{flex:1 1 0 !important;min-width:0 !important;min-height:48px !important;padding:8px 4px !important;font-size:19px !important;}
 /* D2 — STATS FRAME: one-row scrolling day strip, tiles without sub-lines. */
