@@ -284,7 +284,7 @@
         display: grid; grid-template-columns: repeat(7, 1fr); gap: clamp(5px, 0.9vmin, 10px);
         padding: 0 2px clamp(5px, 1vmin, 10px);
       }
-      .weekrow > span {
+      .weekrow > .wk-col {
         /* THE WORD IS THE OBJECT (Shawn, 2026-11-17, from his "Sun"
            mockup): each letter is the object — a dark obsidian letter
            body, the day's own colour as rim + glow around the letter.
@@ -318,7 +318,7 @@
          file; this file's own .wk-ico is the harvested base — see report). */
       .weekrow .wk-ico::before{content:"";position:absolute;top:2px;left:3px;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.9),rgba(255,255,255,.25) 55%,transparent 75%);pointer-events:none}
       .weekrow .wk-ico::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1.5px solid transparent;border-top-color:color-mix(in srgb,var(--dc) 70%,#ffffff);border-right-color:color-mix(in srgb,var(--dc) 22%,transparent);animation:orbitspin 90s linear infinite;pointer-events:none}
-      .weekrow>span:nth-child(even) .wk-ico::after{animation-duration:120s;animation-direction:reverse}
+      .weekrow>.wk-col:nth-child(even) .wk-ico::after{animation-duration:120s;animation-direction:reverse}
       /* CALENDAR FIX 2 — DAY FOLLOW-ON (F2): the round-2 press rule targeted
          .wk, a class the day weekrow never uses (its cells are <span
          class="wk-col">), so it matched NOTHING — and the day file had no
@@ -349,14 +349,14 @@
           0 0 16px color-mix(in srgb, var(--dc) 20%, transparent),
           0 3px 6px rgba(0,0,0,.8);
       }
-      .weekrow > span.today-col .wk-l {
+      .weekrow > .wk-col.today-col .wk-l {
         /* Today is known from this word — same dark letters, stronger glow */
         text-shadow:
           0 0 10px color-mix(in srgb, var(--dc) 55%, transparent),
           0 0 22px color-mix(in srgb, var(--dc) 35%, transparent),
           0 3px 6px rgba(0,0,0,.8);
       }
-      .weekrow > span.today-col .wk-ico {
+      .weekrow > .wk-col.today-col .wk-ico {
         box-shadow:
           0 0 12px color-mix(in srgb, var(--dc) 45%, transparent),
           inset 0 1px 0 rgba(255,255,255,.28),
@@ -1551,7 +1551,7 @@
            discs go compact so icon + word fit the phone column */
         .weekrow .wk-ico { width: 26px; height: 26px; }
         .weekrow .wk-ico svg { width: 15px; height: 15px; }
-        .weekrow > span { padding: 6px 1px 4px; }
+        .weekrow > .wk-col { padding: 6px 1px 4px; }
         /* The tile clock goes compact at phone width — same blocks,
            smaller, so the clock row fits the plaque's inner width */
         .clocknum .os-mini-tile { width: 24px; border-radius: 5px; }
@@ -1597,7 +1597,7 @@
         /* The abbreviations fit lying down at phone width too — Sun
            through Sat, whole letters at the official 17, straight
            words in a row. No vertical plaques, nothing clipped */
-        .weekrow span { letter-spacing: 0.06em; text-indent: 0.06em; }
+        .weekrow .wk-col { letter-spacing: 0.06em; text-indent: 0.06em; }
       }
       @media (prefers-reduced-motion: reduce) {
         * { animation: none !important; transition: none !important; }
@@ -2694,7 +2694,7 @@ html::-webkit-scrollbar-thumb{background:var(--dc,#3fb8ff);border-radius:999px;b
 .twinblock .ink-input:focus{outline:none!important;border-color:var(--dc,#3fb8ff)!important;box-shadow:inset 0 2px 8px rgba(0,0,0,.6),0 0 22px color-mix(in srgb,var(--dc,#3fb8ff) 45%,transparent)!important}
 /* (13) WEEKDAY LABEL ↔ ICON GAP — a marginal increase only: 6px → 8px
    on the week row, 3px → 8px at phone. Nothing else moves. */
-.weekrow>span{gap:8px!important}
+.weekrow>.wk-col{gap:8px!important}
 @media(max-width:560px){.weekrow .wk-col{gap:8px!important}}
 /* (14) HEADER — November and Thursday in the certificate script face
    (Great Vibes, harvested from the wisdom quote — the same treatment as
@@ -3229,6 +3229,59 @@ html::-webkit-scrollbar-thumb{background:var(--dc,#3fb8ff);border-radius:999px;b
    scroll reveals it. Laws §6: a board that slices text mid-glyph is broken. */
 .smart-block[aria-label="Journal"] .ink-timeline{flex:none!important;max-height:none!important;overflow-y:visible!important}
 
+/* ===== SHARED DAY-ICON SET — NAYA-DAY-ICON (2026-11-28) =====
+   HARVEST START (CSS) — with the JS block marked HARVEST START/END,
+   this is the whole set. Selector: button.naya-day-icon (.wk-col here).
+   Silver ring = brushed aluminum at 135deg (Playbook). Black marble
+   centre, top-left specular. Two slow orbit arcs in the day colour —
+   90s / 120s, alternating per column, the N-ball pace: inside flow
+   slow, outside almost slow motion. Nothing pulses (the Intelligence
+   Report's pulsing-glow mistake is not repeated). Short form is a real
+   object: on desktop an elevated obsidian plaque with the day colour
+   as rim + glow and the letters in the day colour (dark-body + stroke,
+   the page's own harvested word-object language, so the deep colours
+   stay readable); on phones the plaque goes bare — letters only — so
+   the 17px floor still fits the 40px column. Subtitle in the day
+   colour lightened toward white; hidden on phones (measured: it cannot
+   fit — see the JS block). Today reads from a stronger glow, never a
+   fill (laws §7). */
+.weekrow{gap:0 5px!important}
+.weekrow .wk-col{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:8px!important;min-width:0!important;padding:8px 2px 6px!important;background:transparent!important;border:0!important;cursor:pointer!important;font:inherit!important;-webkit-tap-highlight-color:transparent;transition:transform .18s ease!important}
+.weekrow .wk-col:hover{transform:translateY(-2px)!important}
+.weekrow .wk-col:active{transform:scale(.97)!important}
+.weekrow .wk-col:focus-visible{outline:2px solid var(--dc)!important;outline-offset:2px!important}
+.di-ring{position:relative!important;flex:none!important;width:56px!important;height:56px!important;border-radius:50%!important;background:linear-gradient(135deg,#f2f4f7 0%,#c8ccd6 25%,#7a7e88 50%,#dfe3ea 75%,#9a9ea8 100%)!important;padding:2px!important;box-shadow:0 0 10px color-mix(in srgb,var(--dc) 35%,transparent),0 6px 14px rgba(0,0,0,.55)!important;display:grid!important;place-items:center!important;transition:box-shadow .18s ease!important}
+.weekrow .wk-col:hover .di-ring{box-shadow:0 0 18px color-mix(in srgb,var(--dc) 55%,transparent),0 8px 18px rgba(0,0,0,.6)!important}
+.di-core{position:relative!important;width:100%!important;height:100%!important;border-radius:50%!important;background:radial-gradient(circle at 32% 28%,#3d4256 0%,#171a26 45%,#050607 100%)!important;display:grid!important;place-items:center!important;color:#fff!important;box-shadow:inset 0 2px 3px rgba(255,255,255,.35),inset 0 -8px 12px rgba(0,0,0,.6)!important}
+.di-core svg{width:30px!important;height:30px!important;filter:drop-shadow(0 2px 2px rgba(0,0,0,.7)) drop-shadow(0 0 6px rgba(255,255,255,.35))!important}
+.di-core::before{content:"";position:absolute;top:3px;left:5px;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.9),rgba(255,255,255,.25) 55%,transparent 75%);pointer-events:none}
+.di-arc{position:absolute;border-radius:50%;border:1.5px solid transparent;pointer-events:none}
+.di-arc-a{inset:-6px;border-top-color:color-mix(in srgb,var(--dc) 75%,#ffffff);border-right-color:color-mix(in srgb,var(--dc) 30%,transparent);animation:orbitspin 90s linear infinite}
+.di-arc-b{inset:-11px;border-top-color:color-mix(in srgb,var(--dc) 45%,transparent);border-left-color:color-mix(in srgb,var(--dc) 22%,transparent);animation:orbitspin 120s linear infinite reverse}
+.weekrow>.wk-col:nth-child(even) .di-arc-a{animation-duration:120s;animation-direction:reverse}
+.weekrow>.wk-col:nth-child(even) .di-arc-b{animation-duration:90s;animation-direction:normal}
+.di-short{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-width:0!important;padding:3px 6px!important;border-radius:7px!important;background:linear-gradient(180deg,#1b1b28,#08080d)!important;border:1.5px solid color-mix(in srgb,var(--dc) 65%,#ffffff 10%)!important;box-shadow:0 0 8px color-mix(in srgb,var(--dc) 30%,transparent),inset 0 1px 0 rgba(255,255,255,.3),0 4px 8px rgba(0,0,0,.5)!important}
+.weekrow .wk-col:hover .di-short{box-shadow:0 0 14px color-mix(in srgb,var(--dc) 50%,transparent),inset 0 1px 0 rgba(255,255,255,.35),0 6px 12px rgba(0,0,0,.55)!important}
+.weekrow .wk-word{display:inline-flex!important;align-items:baseline!important;gap:1px!important}
+.weekrow .wk-l{font-size:25px!important;line-height:1!important;-webkit-text-stroke-width:1.5px!important}
+.di-sub{display:block!important;font-family:"Archivo",system-ui,sans-serif!important;font-size:17px!important;font-weight:700!important;letter-spacing:.04em!important;line-height:1.2!important;text-align:center!important;color:color-mix(in srgb,var(--dc) 55%,#ffffff)!important;text-shadow:0 1px 2px rgba(0,0,0,.8)!important}
+.weekrow>.wk-col.today-col .di-ring{box-shadow:0 0 0 1.5px color-mix(in srgb,var(--dc) 80%,#ffffff),0 0 18px color-mix(in srgb,var(--dc) 65%,transparent),0 6px 14px rgba(0,0,0,.55)!important}
+.weekrow>.wk-col.today-col .di-short{border-color:color-mix(in srgb,var(--dc) 85%,#ffffff 15%)!important;box-shadow:0 0 14px color-mix(in srgb,var(--dc) 50%,transparent),inset 0 1px 0 rgba(255,255,255,.35),0 4px 8px rgba(0,0,0,.5)!important}
+@media(max-width:560px){
+  .weekrow{gap:0 2px!important}
+  .weekrow .wk-col{gap:5px!important;padding:6px 1px 4px!important;letter-spacing:0!important;text-indent:0!important}
+  .weekrow .wk-word{gap:0!important}
+  .di-ring{width:30px!important;height:30px!important}
+  .di-core svg{width:16px!important;height:16px!important}
+  .di-core::before{top:2px!important;left:3px!important;width:8px!important;height:8px!important}
+  .di-arc-a{inset:-3px!important}
+  .di-arc-b{inset:-6px!important}
+  .weekrow .wk-l{font-size:17px!important;-webkit-text-stroke-width:1px!important}
+  .di-short{padding:2px 0!important;border-radius:6px!important;background:transparent!important;border-color:transparent!important;box-shadow:none!important}
+  .di-sub{display:none!important}
+}
+/* ===== SHARED DAY-ICON SET — HARVEST END (CSS) ===== */
+
 </style>
   </head>
   <body>
@@ -3255,7 +3308,7 @@ html::-webkit-scrollbar-thumb{background:var(--dc,#3fb8ff);border-radius:999px;b
             </button>
           </div>
         </header>
-        <div class="weekrow" id="weekRow" aria-hidden="true"></div>
+        <div class="weekrow" id="weekRow"></div>
         <div class="grid" id="grid" role="grid" aria-label="Days of the month"></div>
       </section>
 
@@ -3381,7 +3434,9 @@ html::-webkit-scrollbar-thumb{background:var(--dc,#3fb8ff);border-radius:999px;b
           crown: icon('<path d="M4 17.5 3 8.5l4.6 2.8L12 5l4.4 6.3L21 8.5 20 17.5z"/><path d="M5 20.5h14"/>'),
           moon: icon('<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>'),
           sun: icon('<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5 5l1.8 1.8M17.2 17.2 19 19M19 5l-1.8 1.8M6.8 17.2 5 19"/>'),
-          waves: icon('<circle cx="4" cy="12" r="1.3" fill="currentColor" stroke="none"/><path d="M8.5 9.5a4 4 0 0 1 0 5M12 7a7.5 7.5 0 0 1 0 10M15.5 4.5a11 11 0 0 1 0 15"/>'),
+          /* Wed is the SAPPHIRE WAVE from his 2026-11-28 image — two flowing
+             lines, not the old sound arcs. Same stroke language as every icon here */
+          waves: icon('<path d="M3 9c2-2.4 4-2.4 6 0s4 2.4 6 0 3-1.9 6 0"/><path d="M3 15c2-2.4 4-2.4 6 0s4 2.4 6 0 3-1.9 6 0"/>'),
           heart: icon('<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>'),
           mountain: icon('<path d="M3 19.5 9.5 8l3.5 5.5 3-4.5 5 10.5z"/>'),
           eye: icon('<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>'),
@@ -3883,34 +3938,69 @@ html::-webkit-scrollbar-thumb{background:var(--dc,#3fb8ff);border-radius:999px;b
           return d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth() && d.getDate() === now.getDate();
         }
 
-        /* Weekday header — THE WORD IS THE OBJECT (Shawn, 2026-11-17,
-           from his "Sun" mockup): each abbreviation is dark obsidian
-           letters, the day's own colour as rim + glow around each
-           letter, with the day's own icon above the word — one unique
-           icon per day, for what the day represents (its chakra +
-           frequency + colour, laws §3.3). Sun crown 963 Hz (his
-           anchor) · Mon moon 417 Hz sacral, water, the Moon's day ·
-           Tue sun 528 Hz solar plexus · Wed waves 741 Hz throat, the
-           voice · Thu heart 639 Hz heart, love · Fri mountain 396 Hz
-           root, the ground · Sat eye 852 Hz third eye, inner sight.
-           The Wed–Sat icons are derived from the day's chakra and
-           frequency, named here and in the maker report — never
-           guessed silently. The little diamonds above the words and
-           the rule below are gone. The full name rides as the title */
+        /* ===== SHARED DAY-ICON SET — NAYA-DAY-ICON (2026-11-28) =====
+           HARVEST START — the whole set lives between the HARVEST START /
+           HARVEST END markers in this file (this JS block + the matching
+           CSS block before </style>). Intel Today and Daily Reports take
+           it byte for byte: DAY_ICON_COLORS + DAY_ICON_SHORT +
+           DAY_ICON_NAMES + WEEKDAY_ICONS + dayIconHTML. Selector:
+           button.naya-day-icon (also .wk-col on this page).
+           Shawn's image (2026-11-28 ~09:49 MST): Sun violet crown ·
+           Mon amber moon · Tue golden sun · Wed sapphire wave · Thu
+           emerald heart · Fri ruby peak · Sat indigo eye. Each icon:
+           silver ring, black marble centre, white glyph, the day's
+           colour as rim glow. Short form below the icon, subtitle
+           below that. Colours are the task's deep Gematria set (laws
+           §3.1) — SCOPED to this component only. DAY_COLORS (the
+           page's 2026-11-18 live-word brights) is untouched everywhere
+           else, so no other part of the page changes colour.
+           The strip was measured broken at 390 before this round: the
+           7 columns are 39px wide but the old row layout (16px icon +
+           word) needed ~66px, so the words bled 21–27px past their
+           columns and the letters of neighbouring days stood 1px
+           apart. The fix is the image's own vertical stack (ring
+           above, short form below) — a 30px ring + 17px short form
+           fits the 40px column with room. The subtitle cannot fit a
+           40px column at the 17px floor ("Sapphire wave" is ~105px),
+           so on phones it stays in the markup + title/aria-label and
+           shows only at desktop width — a measured decision, not a
+           silent drop. Tapping a day opens that weekday of the week
+           holding the day on screen (sel, else today). */
+        var DAY_ICON_COLORS = ["#8e24aa", "#c2410c", "#d4a017", "#0f52ba", "#07925f", "#c62828", "#3f51b5"];
+        var DAY_ICON_SHORT = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
+        var DAY_ICON_NAMES = ["Violet crown", "Amber moon", "Golden sun", "Sapphire wave", "Emerald heart", "Ruby peak", "Indigo eye"];
         var WEEKDAY_ICONS = ["crown", "moon", "sun", "waves", "heart", "mountain", "eye"];
+        function dayIconHTML(i) {
+          var letters = DAY_ICON_SHORT[i].split("").map(function (ch) { return '<span class="wk-l">' + ch + "</span>"; }).join("");
+          return '<button type="button" class="wk-col naya-day-icon" data-day="' + i + '" style="--dc:' + DAY_ICON_COLORS[i] + '" title="' + WEEKDAYS[i] + " \u2014 " + DAY_ICON_NAMES[i] + '" aria-label="' + WEEKDAYS[i] + ", " + DAY_ICON_NAMES[i] + ", " + DAY_FREQ[i] + ' Hz">' +
+            '<span class="di-ring"><span class="di-core">' + ICONS[WEEKDAY_ICONS[i]] + '</span><span class="di-arc di-arc-a" aria-hidden="true"></span><span class="di-arc di-arc-b" aria-hidden="true"></span></span>' +
+            '<span class="di-short"><span class="wk-word">' + letters + "</span></span>" +
+            '<span class="di-sub">' + DAY_ICON_NAMES[i] + "</span></button>";
+        }
+        function dateForWeekday(i) {
+          var base = sel || now;
+          var d = new Date(base.getFullYear(), base.getMonth(), base.getDate());
+          d.setDate(d.getDate() + (i - d.getDay()));
+          return d;
+        }
         function renderWeekRow() {
-          weekRow.innerHTML = WEEKDAY_ABBR.map(function (s, i) {
-            var letters = s.split("").map(function (ch) { return '<span class="wk-l">' + ch + "</span>"; }).join("");
-            return '<span class="wk-col" style="--dc:' + DAY_COLORS[i] + '" title="' + WEEKDAYS[i] + '">' +
-              '<span class="wk-ico">' + ICONS[WEEKDAY_ICONS[i]] + "</span>" +
-              '<span class="wk-word">' + letters + "</span></span>";
-          }).join("");
+          var html = "";
+          for (var i = 0; i < 7; i++) html += dayIconHTML(i);
+          if (weekRow._dayIconsHTML !== html) { weekRow.innerHTML = html; weekRow._dayIconsHTML = html; }
           var viewingNow = viewY === now.getFullYear() && viewM === now.getMonth();
           weekRow.querySelectorAll(".wk-col").forEach(function (s, i) {
             s.classList.toggle("today-col", viewingNow && i === now.getDay());
           });
         }
         renderWeekRow();
+        weekRow.addEventListener("click", function (e) {
+          var b = e.target && e.target.closest ? e.target.closest(".wk-col") : null;
+          if (!b) return;
+          var i = parseInt(b.getAttribute("data-day"), 10);
+          if (isNaN(i)) return;
+          openDay(dateForWeekday(i));
+        });
+        /* ===== SHARED DAY-ICON SET — HARVEST END (JS) ===== */
         window.addEventListener("resize", renderWeekRow);
 
         function renderMonth() {
