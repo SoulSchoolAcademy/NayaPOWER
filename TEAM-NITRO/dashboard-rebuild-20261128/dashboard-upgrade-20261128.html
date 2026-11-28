@@ -12,6 +12,7 @@
   NOT BUILT (flags, not faked): the memory bar of item 18 (0 matches live), the greeting of item 80 (0),
   SUN 22–SAT 28 day strip (0), the caps Hub row text of item 82 (live row reads "Post to Hub").
   Innovations look ref: cannot tell from sources in scope — Calendar/Walkthrough framing used.
+  FIX1 2026-11-28 (staged only): D1 gauge screen fits its frame at 390x844 AND 1440x900 (gauge 200px, stage 370x360, orbs 48px, derivation moved to the score screen, tighter rows; screen scrollHeight == clientHeight, every control reachable, no scroll trap). D2 orb labels clear of gauge/frame (top label above its orb, SMART NOTES shortened to NOTES) + bottom-bar labels hidden (live hides them below 640px; frame is 430px at both widths). D3 circling completes the full 0.9s turn before the drill opens (1050ms). D4 every rail row has its own destination (real in-screen, real live link, or honest drawer stop — see MAKER-REPORT-FULL-FIX1.md). D5 every sub-orb opens its own deeper detail (Smart Links dialog for Top/All links, drawer detail for the rest). D6 comets orbit CCW on a 60s carrier, at 12 and 6. D7 red N kept (gematria N=1=red wins over laws §2.2; recorded, not changed).
   N tap (Q1, maker decision): opens the Smart Score stats in-screen. Circling on orb tap (Q2): ADDED.
   Bottom-bar destinations are the LIVE ones (Q4): MAIL→rooms/mail, ACTIVITY→#/hub/feed-activity,
   WORLDS→/space, ECOSYSTEM→#/hub, CONNECT→rooms/connections — NOT the brief's Contacts/Calendar/Joins/Reports. -->
@@ -84,39 +85,42 @@ a{color:#fff;text-decoration:none}
   animation:edgeflow 24s linear infinite;pointer-events:none;z-index:5}
 @keyframes edgeflow{to{filter:hue-rotate(360deg)}}
 .inner{position:absolute;inset:10px;border-radius:18px;background:#050607;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 10px 30px rgba(0,0,0,.6);overflow:hidden}
-.screen{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding:12px 12px 86px;overflow:hidden;background:#050607}
+.screen{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding:10px 12px 70px;overflow:hidden;background:#050607}
 .screen[hidden]{display:none}
 .board{background:#0a0a0f;border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:14px;box-shadow:0 8px 24px rgba(0,0,0,.6);width:100%}
 .board p{font-size:17px;line-height:1.45}
 .honest{font-size:17px;color:#fff;opacity:.85}
 /* top bar (59) */
-.topbar{display:flex;gap:6px;width:100%;justify-content:center;flex-wrap:wrap}
-.topbar a,.topbar button{font-size:17px;padding:6px 10px;border-radius:999px;border:1.5px solid rgba(255,255,255,.25);background:#0a0a0f}
+.topbar{display:flex;gap:4px;width:100%;justify-content:center;flex-wrap:wrap}
+.topbar a,.topbar button{font-size:17px;padding:4px 8px;border-radius:999px;border:1.5px solid rgba(255,255,255,.25);background:#0a0a0f}
 .topbar a:hover,.topbar button:hover{border-color:#fff;transform:translateY(-1px)}
 .topbar .on{border-color:var(--purple);box-shadow:0 0 12px rgba(142,36,170,.6)}
 /* gauge area (3-10) */
-.gauge-stage{position:relative;width:390px;height:390px;flex:none;margin-top:4px}
-.gauge{--gs:300px;margin:45px auto}
+.gauge-stage{position:relative;width:min(370px,100%);height:360px;flex:none;margin-top:2px;display:grid;place-items:center}
+.gauge{--gs:200px;margin:0}
 .gauge-face{position:absolute;inset:9%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#1a1a20,#050607 70%);overflow:hidden}
 .g-num{position:absolute;font-size:17px;color:#fff;text-shadow:0 1px 2px #000;transform:translate(-50%,-50%)}
 .g-tick{position:absolute;background:#fff;opacity:.7;transform-origin:50% 0}
-.g-needle{position:absolute;left:50%;top:50%;width:4px;height:118px;background:linear-gradient(#fff,#d4a017);transform-origin:50% 100%;transform:translate(-50%,-100%) rotate(-135deg);border-radius:2px;transition:transform 1.3s ease;box-shadow:0 0 8px rgba(255,255,255,.6);z-index:3}
+.g-needle{position:absolute;left:50%;top:50%;width:4px;height:42%;background:linear-gradient(#fff,#d4a017);transform-origin:50% 100%;transform:translate(-50%,-100%) rotate(-135deg);border-radius:2px;transition:transform 1.3s ease;box-shadow:0 0 8px rgba(255,255,255,.6);z-index:3}
 .g-gears{position:absolute;left:50%;top:50%;width:120px;height:120px;transform:translate(-50%,-50%);border-radius:50%;border:2px dashed rgba(255,255,255,.25);animation:spinCW 90s linear infinite;z-index:1}
 .g-gears::after{content:"";position:absolute;inset:18px;border-radius:50%;border:2px dashed rgba(255,255,255,.18);animation:spinCCW 60s linear infinite}
 @keyframes spinCW{to{transform:translate(-50%,-50%) rotate(360deg)}}
 @keyframes spinCCW{to{transform:rotate(-360deg)}}
 /* centre N ball (8) — ORB-01 marble N, gematria N=1 red #ff5e6c */
-.nball{position:absolute;left:50%;top:50%;width:64px;height:64px;transform:translate(-50%,-50%);border-radius:50%;z-index:4;
+.nball{position:absolute;left:50%;top:50%;width:48px;height:48px;transform:translate(-50%,-50%);border-radius:50%;z-index:4;
   background:radial-gradient(circle at 35% 30%,#fff,#cfd2d8 40%,#6e7178 75%,#3a3c44);color:#ff5e6c;
   display:grid;place-items:center;font-size:25px;font-weight:700;
   box-shadow:0 6px 16px rgba(0,0,0,.7),inset 0 2px 3px rgba(255,255,255,.9);transition:transform .1s}
 .nball:active{transform:translate(-50%,-50%) scale(.93)}
 .nball.lit{box-shadow:0 0 0 3px rgba(142,36,170,.9),0 0 28px rgba(142,36,170,.9)}
-.comet{position:absolute;left:50%;top:50%;width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 12px #fff;z-index:2}
+.comet-orbit{position:absolute;inset:4%;border-radius:50%;animation:spinCCW 60s linear infinite;z-index:2;pointer-events:none}
+.comet{position:absolute;width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 12px #fff}
+#comet12{left:50%;top:0;transform:translate(-50%,-50%)}
+#comet6{left:50%;bottom:0;transform:translate(-50%,50%)}
 /* digital readout (9) + big number (10) + truth meter (11) */
-.digital{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);background:#0a0a0f;border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:4px 12px;font-size:19px;z-index:4}
-.digital small{display:block;font-size:17px;letter-spacing:2px}
-.bignum{font-size:25px;text-align:center;margin-top:2px}
+.digital{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);background:#0a0a0f;border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:3px 10px;font-size:19px;z-index:4;white-space:nowrap}
+.digital small{display:inline;font-size:17px;letter-spacing:2px}
+.bignum{font-size:25px;text-align:center;margin-top:0;display:flex;gap:8px;align-items:center;justify-content:center}
 .bignum .tile{font-size:25px}
 .tile{display:inline-block;background:#0a0a0f;border:1.5px solid rgba(255,255,255,.35);border-radius:8px;padding:2px 8px;color:#fff;box-shadow:0 2px 6px rgba(0,0,0,.6)}
 .truth{font-size:17px;display:flex;gap:6px;align-items:center}
@@ -125,21 +129,21 @@ a{color:#fff;text-decoration:none}
 .derive{font-size:17px;text-align:center;max-width:340px}
 .derive button{color:#fff;text-decoration:underline}
 /* mode buttons — LIVE MARKUP VERBATIM (19-21), live CSS below keeps them the standard */
-.os-pts-toggle{display:flex;gap:8px;justify-content:center;margin:8px 0}
-.os-pts-btn{background:#0a0a0f;border:1.5px solid rgba(255,255,255,.3);border-radius:999px;padding:8px 16px;font-size:19px;font-weight:700;color:#fff}
+.os-pts-toggle{display:flex;gap:8px;justify-content:center;margin:4px 0}
+.os-pts-btn{background:#0a0a0f;border:1.5px solid rgba(255,255,255,.3);border-radius:999px;padding:6px 14px;font-size:19px;font-weight:700;color:#fff}
 .os-pts-btn.active[data-mode="pts"]{border-color:#8e24aa;box-shadow:0 0 14px rgba(142,36,170,.7)}
 .os-pts-btn.active[data-mode="pct"]{border-color:#0f52ba;box-shadow:0 0 14px rgba(15,82,186,.7)}
 .os-pts-btn.active[data-mode="money"]{border-color:#07925f;box-shadow:0 0 14px rgba(7,146,95,.7)}
 .os-pts-btn:active{transform:scale(.97)}
 /* time pills (13) */
 .pills{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
-.pills button{background:#0a0a0f;border:1.5px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 12px;font-size:17px}
+.pills button{background:#0a0a0f;border:1.5px solid rgba(255,255,255,.25);border-radius:999px;padding:4px 10px;font-size:17px}
 .pills button.on{border-color:#fff;box-shadow:0 0 10px rgba(255,255,255,.4)}
 /* orbs (23-34) — ORB-01 living balls in a ring (32); family dock NOT used */
 .ring{position:absolute;inset:0;pointer-events:none}
 .ring.circling{animation:circle 0.9s ease}
 @keyframes circle{from{transform:rotate(0)}to{transform:rotate(360deg)}}
-.orb{position:absolute;width:62px;height:62px;border-radius:50%;pointer-events:auto;display:grid;place-items:center;
+.orb{position:absolute;width:48px;height:48px;border-radius:50%;pointer-events:auto;display:grid;place-items:center;
   background:radial-gradient(circle at 35% 30%,#2a2d33,#050607 70%);border:2px solid var(--oc);
   box-shadow:0 6px 14px rgba(0,0,0,.7),0 0 12px color-mix(in srgb,var(--oc) 45%,transparent)}
 .orb:hover{transform:scale(1.08)}
@@ -149,8 +153,9 @@ a{color:#fff;text-decoration:none}
 .orb-num{position:absolute;bottom:-8px;left:50%;transform:translateX(-50%)}
 .orb-num .tile{font-size:17px;padding:0 6px}
 .orb-lbl{position:absolute;top:100%;left:50%;transform:translateX(-50%);font-size:17px;white-space:nowrap;margin-top:10px}
+.orb[data-angle="-90"] .orb-lbl,.orb[data-angle="-50"] .orb-lbl,.orb[data-angle="230"] .orb-lbl{top:auto;bottom:100%;margin-top:0;margin-bottom:6px}
 /* featured panel (15) */
-.feat{width:100%;text-align:center;font-size:17px;border:1px solid #a06bff;border-radius:14px;padding:8px}
+.feat{width:100%;text-align:center;font-size:17px;border:1px solid #a06bff;border-radius:14px;padding:6px}
 .feat b{color:#fff}
 /* bottom bar — LIVE MARKUP VERBATIM (35-41); family skin via CSS below */
 #os-bottom3{position:absolute;left:0;right:0;bottom:0;z-index:20;background:#050607;border-top:1px solid rgba(255,255,255,.15);padding:6px 4px 10px}
@@ -160,6 +165,8 @@ a{color:#fff;text-decoration:none}
 #os-bottom3 .notif-tile svg{width:24px;height:24px;color:#fff}
 #os-bottom3 .notif-count{position:absolute;font-size:17px;background:#c62828;border-radius:999px;padding:0 5px;margin:-14px 0 0 22px}
 #os-bottom3 .notif-seg:hover .notif-tile{transform:translateY(-2px);box-shadow:0 0 14px var(--nc)}
+/* FIX1 D2 — bar labels hidden: frame 430px at both widths, 17px labels need ~600px (ECOSYSTEM 101px vs 62px pitch); live hides .notif-lbl below 640px viewport (live line 31820), same rule here at every width. Tiles keep aria-labels/titles; hrefs unchanged. */
+#os-bottom3 .notif-lbl{display:none}
 /* drills (44-58) */
 .drill-head{display:flex;gap:10px;align-items:center;width:100%}
 .drill-head h2{font-size:25px;flex:1;text-align:center}
@@ -176,14 +183,14 @@ a{color:#fff;text-decoration:none}
 .sub-orb b{font-size:17px}
 .back{margin-top:auto;border:1.5px solid rgba(255,255,255,.4);border-radius:999px;padding:10px 18px;font-size:19px;background:#0a0a0f}
 .ledger-trace{font-size:17px;text-decoration:underline;margin:6px 0}
-.pill{border:1.5px solid #8e24aa;border-radius:999px;padding:10px 18px;font-size:19px;background:#0a0a0f;margin:4px}
+.pill{border:1.5px solid #8e24aa;border-radius:999px;padding:8px 18px;font-size:19px;background:#0a0a0f;margin:4px}
 input{font-size:17px;color:#fff;background:#0a0a0f;border:1.5px solid rgba(255,255,255,.3);border-radius:10px;padding:8px;margin:4px;width:90%}
 ul{list-style:none;width:100%}
 ul li{border:1px solid rgba(255,255,255,.15);border-radius:10px;padding:8px;margin:6px 0;font-size:17px}
-.stat-list{display:flex;flex-direction:column;gap:6px;width:100%}
-.stat-list button{border:1.5px solid rgba(255,255,255,.25);border-radius:14px;padding:10px;font-size:19px;text-align:left;background:#0a0a0f}
+.stat-list{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%}
+.stat-list button{border:1.5px solid rgba(255,255,255,.25);border-radius:14px;padding:8px;font-size:17px;text-align:left;background:#0a0a0f}
 .rail-row{display:flex;gap:8px;align-items:center;width:100%;border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:10px;font-size:19px;background:#0a0a0f;margin:4px 0;text-align:left}
-.plus-row{display:flex;gap:8px;justify-content:center;margin:6px 0}
+.plus-row{display:flex;gap:8px;justify-content:center;margin:4px 0}
 .plus-row button{width:44px;height:44px;border-radius:50%;border:2px solid #8e24aa;background:#0a0a0f;font-size:25px}
 .menu{position:absolute;left:12px;right:12px;bottom:90px;z-index:30;background:#0a0a0f;border:1.5px solid #8e24aa;border-radius:18px;padding:14px;box-shadow:0 16px 40px rgba(0,0,0,.8)}
 .menu[hidden]{display:none}
@@ -198,10 +205,8 @@ ul li{border:1px solid rgba(255,255,255,.15);border-radius:10px;padding:8px;marg
   <nav class="topbar" id="nsbTopstack" aria-label="App sections">
     <a href="#dashboard" class="on">DASHBOARD</a><a href="https://nayanet.app/#/hub">HUB</a><a href="https://nayanet.app/personal">PERSONAL</a><a href="https://nayanet.app/business">BUSINESS</a><a href="https://nayanet.app/space">SPACE</a>
     <button data-open-screen="screen-settings" aria-label="Settings">⚙ Settings</button>
-    <button data-open-screen="screen-rails-left" aria-label="Where you go">☰ Where you go</button>
-    <button data-open-screen="screen-rails-right" aria-label="Your worlds">◈ Worlds</button>
   </nav>
-  <div class="bignum" id="os-score-elegant"><span id="os-se-num" class="tile">0</span><div style="font-size:17px;letter-spacing:2px">YOUR SMART SCORE</div></div>
+  <div class="bignum" id="os-score-elegant"><span id="os-se-num" class="tile">0</span><span style="font-size:17px;letter-spacing:2px">YOUR SMART SCORE</span></div>
   <div class="truth" id="tn-truth-meter"><i></i><span id="truth-txt">Stale — no live ledger in this staged build</span></div>
   <div class="gauge-stage" id="os-constellation">
     <div id="os-ld-loading" class="ghost" aria-label="Loading"></div>
@@ -210,10 +215,9 @@ ul li{border:1px solid rgba(255,255,255,.15);border-radius:10px;padding:8px;marg
       <div class="gauge-face"><div class="g-gears" aria-hidden="true"></div>
         <div id="gauge-nums"></div>
         <div class="g-needle" id="needle"></div>
-        <span class="comet" id="comet12" style="transform:translate(-50%,-50%) translateY(-138px)"></span>
-        <span class="comet" id="comet6" style="transform:translate(-50%,-50%) translateY(138px)"></span>
+        <span class="comet-orbit" aria-hidden="true"><span class="comet" id="comet12"></span><span class="comet" id="comet6"></span></span>
         <button class="nball" id="nball" aria-label="N — open Smart Score stats">N</button>
-        <div class="digital"><span id="gaugeValue">0</span><small id="gaugeDigitalValue">SMART SCORE · 0–500</small></div>
+        <div class="digital"><span id="gaugeValue">0</span></div>
       </div>
     </div>
     <div class="ring" id="os-ld-nodes"><button class="orb os-ld-node" data-node="sales" data-angle="-90" style="--oc:#00b4d8" aria-label="Clicks — open detail" title="Clicks">
@@ -227,7 +231,7 @@ ul li{border:1px solid rgba(255,255,255,.15);border-radius:10px;padding:8px;marg
 <button class="orb os-ld-node" data-node="notes" data-angle="-10" style="--oc:#3a5bff" aria-label="Smart notes — open detail" title="Smart notes">
     <span class="orb-rim"></span><span class="orb-glyph" style="color:#3a5bff">✦</span>
     <span class="orb-num"><span class="tile" data-orb-num="notes">0</span></span>
-    <span class="orb-lbl">SMART NOTES</span></button>
+    <span class="orb-lbl">NOTES</span></button>
 <button class="orb os-ld-node" data-node="invs" data-angle="30" style="--oc:#7fd4ff" aria-label="Invites — open detail" title="Invites">
     <span class="orb-rim"></span><span class="orb-glyph" style="color:#7fd4ff">▲</span>
     <span class="orb-num"><span class="tile" data-orb-num="invs">0</span></span>
@@ -262,13 +266,14 @@ ul li{border:1px solid rgba(255,255,255,.15);border-radius:10px;padding:8px;marg
   <div class="pills" id="os-ld-timepills">
     <button data-ldtw="daily">Day</button><button data-ldtw="weekly">Week</button><button data-ldtw="monthly">Month</button><button data-ldtw="all" class="on">All</button>
   </div>
-  <p class="derive" id="os-score-derive-below">Score derivation: <button data-derive-part="sales">Clicks 0</button> · <button data-derive-part="joins">Joins 0</button> · <button data-derive-part="notes">Smart notes 0</button> — tap a part and its orb opens. <span id="os-since-visit">Since you looked: nothing new in this staged build.</span></p>
   <div class="feat" id="os-feat-panel"><span id="os-feat-marker">◆</span> <b id="os-feat-name">Ambassador link — the headliner</b><br><span id="os-feat-stats">nayanet.app/joinus · 0 clicks · 0 joins</span> <span id="os-feat-scope">· featured on gauge</span> <button id="os-feat-back" data-close-screen>← back</button></div>
   <div class="plus-row">
     <button id="os-rooms-plus" aria-label="Add to rooms" data-plus="rooms">+</button>
     <button id="os-eco-plus" aria-label="Add to ecosystem" data-plus="eco">+</button>
     <button id="os-lib-add" aria-label="Add to library" data-plus="library">+</button>
     <button id="os-list-add" aria-label="Add to list" data-plus="list">+</button>
+    <button id="os-rails-left-btn" data-open-screen="screen-rails-left" aria-label="Where you go" title="Where you go">☰</button>
+    <button id="os-rails-right-btn" data-open-screen="screen-rails-right" aria-label="Your worlds" title="Your worlds">◈</button>
   </div>
   <button class="pill" data-open-screen="screen-stats">Open the stats →</button>
 </section>
@@ -423,6 +428,7 @@ ul li{border:1px solid rgba(255,255,255,.15);border-radius:10px;padding:8px;marg
   <div class="drill-head"><button class="x" data-close-screen aria-label="Close">✕</button><h2>SMART SCORE</h2></div>
   <div class="board"><p>Your Smart Score, in one screen. Needle, digital boxes and derivation all answer together.</p>
   <p>Score <b class="tile" id="score-big">0</b> of 500 · <span id="score-pct">0%</span></p>
+  <p class="derive" id="os-score-derive-below">Score derivation: <button data-derive-part="sales">Clicks 0</button> · <button data-derive-part="joins">Joins 0</button> · <button data-derive-part="notes">Smart notes 0</button> — tap a part and its orb opens. <span id="os-since-visit">Since you looked: nothing new in this staged build.</span></p>
   <p id="os-score-next-below">Next move: share a link — the first real click moves this number.</p>
   <button class="ledger-trace" data-goto-ledger="1" data-stat="score">trace in ledger ⌗ — prove this number</button></div>
   <button class="back" data-close-screen>← Back to gauge</button>
@@ -640,12 +646,12 @@ ul li{border:1px solid rgba(255,255,255,.15);border-radius:10px;padding:8px;marg
 <section class="screen" id="screen-rails-left" role="dialog" aria-label="Where you go" hidden>
   <div class="drill-head"><button class="x" data-close-screen aria-label="Close">✕</button><h2>WHERE YOU GO</h2></div>
   <div class="board" id="os-dash-rails"><p>Left rail — Personal subs. On phone it lives behind this tap, inside the frame (Q6 maker decision).</p>
-  <button class="rail-row" data-open-screen="screen-stats">● Dashboard</button><button class="rail-row" data-open-screen="screen-stats">● Personal</button><button class="rail-row" data-open-screen="screen-stats">● Business</button><button class="rail-row" data-open-screen="screen-stats">● Space</button><button class="rail-row" data-open-screen="screen-stats">● Smart Factory</button><button class="rail-row" data-open-screen="screen-stats">● Growth</button><button class="rail-row" data-open-screen="screen-stats">● Lists</button><button class="rail-row" data-open-screen="screen-stats">● Reports</button><button class="rail-row" data-open-screen="screen-stats">● Settings</button></div>
+  <button class="rail-row" data-open-screen="screen-dashboard">● Dashboard</button><button class="rail-row" data-rail="personal">● Personal</button><button class="rail-row" data-rail="business">● Business</button><button class="rail-row" data-rail="space">● Space</button><button class="rail-row" data-rail="factory">● Smart Factory</button><button class="rail-row" data-rail="growth">● Growth</button><button class="rail-row" data-rail="lists">● Lists</button><button class="rail-row" data-open-screen="screen-reports">● Reports</button><button class="rail-row" data-open-screen="screen-settings">● Settings</button></div>
   <button class="back" data-close-screen>← Back to gauge</button>
 </section>
 <section class="screen" id="screen-rails-right" role="dialog" aria-label="Your worlds and NayaNET" hidden>
   <div class="drill-head"><button class="x" data-close-screen aria-label="Close">✕</button><h2>YOUR WORLDS &amp; NAYANET</h2></div>
-  <div class="board"><button class="rail-row" data-open-screen="screen-worlds">◆ My Worlds</button><button class="rail-row" data-open-screen="screen-worlds">◆ Favorite Worlds</button><button class="rail-row" data-open-screen="screen-worlds">◆ Leaderboards</button><button class="rail-row" data-open-screen="screen-worlds">◆ Naya Academy</button><button class="rail-row" data-open-screen="screen-worlds">◆ AI Masterclass</button><button class="rail-row" data-open-screen="screen-worlds">◆ Fast Action Club</button><button class="rail-row" data-open-screen="screen-worlds">◆ Maxis AI Score</button><button class="rail-row" data-open-screen="screen-worlds">◆ About Us</button><button class="rail-row" data-open-screen="screen-worlds">◆ White Paper</button><button class="rail-row" data-open-screen="screen-worlds">◆ Pricing</button></div>
+  <div class="board"><button class="rail-row" data-open-screen="screen-worlds">◆ My Worlds</button><button class="rail-row" data-rail="favworlds">◆ Favorite Worlds</button><button class="rail-row" data-rail="leaderboards">◆ Leaderboards</button><button class="rail-row" data-rail="academy">◆ Naya Academy</button><button class="rail-row" data-rail="masterclass">◆ AI Masterclass</button><button class="rail-row" data-rail="fastaction">◆ Fast Action Club</button><button class="rail-row" data-open-screen="screen-score">◆ Maxis AI Score</button><button class="rail-row" data-open-screen="screen-about">◆ About Us</button><button class="rail-row" data-rail="whitepaper">◆ White Paper</button><button class="rail-row" data-rail="pricing">◆ Pricing</button></div>
   <button class="back" data-close-screen>← Back to gauge</button>
 </section>
 
@@ -663,7 +669,7 @@ ul li{border:1px solid rgba(255,255,255,.15);border-radius:10px;padding:8px;marg
 <section class="screen" id="os-ld-drawer" role="dialog" aria-label="Detail" hidden>
   <div class="drill-head"><button class="x" id="os-ld-drawer-x" data-close-screen aria-label="Close">✕</button><h2 id="drawer-title">DETAIL</h2></div>
   <div class="board"><p id="drawer-body">Detail for this stat.</p></div>
-  <button class="back" data-close-screen>← Back to gauge</button>
+  <button class="back" id="drawer-back">← Back to gauge</button>
 </section>
 
 <!-- ADD — Which feed? (43) -->
@@ -698,7 +704,7 @@ function fmt(k){ if(MODE==='pct'){return Math.round(DATA[k]/5)+'%';} if(MODE==='
 function countUp(el,to){ var t0=null; function step(t){ if(!t0)t0=t; var p=Math.min(1,(t-t0)/1600); el.textContent=(MODE==='pct'&&el.dataset.orbNum)?Math.round(to/5)+'%':''+Math.round(to*p); if(p<1)requestAnimationFrame(step);} requestAnimationFrame(step); }
 /* gauge numerals 0-500 (item 4): angle=135+(v/500)*270; ticks every 10 minor / 50 major (5) */
 var nums=$('#gauge-nums'); var html='';
-for(var v=0;v<=500;v+=10){ var a=(135+(v/500)*270)*Math.PI/180; var r=v%50===0?118:124; var x=50+ (r/300*100)*Math.cos(a), y=50+(r/300*100)*Math.sin(a);
+for(var v=0;v<=500;v+=10){ var a=(135+(v/500)*270)*Math.PI/180; var r=v%50===0?128:130; var x=50+ (r/300*100)*Math.cos(a), y=50+(r/300*100)*Math.sin(a);
   html+='<span class="g-tick" style="left:'+x+'%;top:'+y+'%;width:2px;height:'+(v%50===0?12:7)+'px;transform:translate(-50%,-50%) rotate('+(135+(v/500)*270)+'deg)"></span>';
   if(v%50===0){ var rn=98; var nx=50+(rn/300*100)*Math.cos(a), ny=50+(rn/300*100)*Math.sin(a); html+='<span class="g-num" style="left:'+nx+'%;top:'+ny+'%">'+v+'</span>'; } }
 nums.innerHTML=html;
@@ -711,8 +717,8 @@ function render(){ var score=DATA.score; $('#os-se-num').textContent=fmt('score'
 function syncMode(){ $$('#os-pts-toggle .os-pts-btn').forEach(function(b){ var on=b.dataset.mode===MODE; b.classList.toggle('active',on); b.setAttribute('aria-pressed',on); }); render(); }
 $$('#os-pts-toggle .os-pts-btn').forEach(function(b){ b.addEventListener('click',function(){ MODE=b.dataset.mode; try{localStorage.setItem('dashPctMode',MODE);}catch(e){} syncMode(); }); });
 /* orb ring layout (32): angles [-90,-50,-10,30,70,110,150,190,230], radius follows measured dial */
-function layoutOrbs(){ var stage=$('#os-constellation'); var R=Math.min(168, stage.clientWidth/2-8); var cx=195, cy=195;
-  $$('#os-ld-nodes .orb').forEach(function(o){ var a=+o.dataset.angle*Math.PI/180; o.style.left=(cx+R*Math.cos(a)-31)+'px'; o.style.top=(cy+R*Math.sin(a)-31)+'px'; }); }
+function layoutOrbs(){ var stage=$('#os-constellation'); var cx=stage.clientWidth/2, cy=stage.clientHeight/2; var R=Math.min(140, cx-47, cy-50);
+  $$('#os-ld-nodes .orb').forEach(function(o){ var a=+o.dataset.angle*Math.PI/180; o.style.left=(cx+R*Math.cos(a)-24)+'px'; o.style.top=(cy+R*Math.sin(a)-24)+'px'; }); }
 window.addEventListener('resize',layoutOrbs); layoutOrbs();
 /* screens: one frame at a time, no scroll (1-2) */
 var current='screen-dashboard';
@@ -723,12 +729,13 @@ $$('[data-close-screen]').forEach(function(b){ b.addEventListener('click',functi
 $$('[data-close-drill]').forEach(function(b){ b.addEventListener('click',function(){ toGauge(); }); });
 /* drills (33,44-53): one tap features + circles + opens (16,23-31) */
 var DRILLS={sales:'os-sales-view',joins:'os-joins-view',notes:'os-notes-view',invs:'os-invites-view',posts:'os-creations-view',shares:'os-shares-view',comments:'os-comments-view',likes:'os-likes-view',saves:'os-saves-view',smartlink:'os-smartlink-view'};
-function openDrill(key, push){ var id=DRILLS[key]; if(!id){ $('#drawer-title').textContent=key.toUpperCase(); $('#drawer-body').textContent='Detail for '+key+' — honest 0 in this staged build.'; show('os-ld-drawer', false); return; }
+function openDrill(key, push){ var id=DRILLS[key]; if(!id){ $('#drawer-title').textContent=key.toUpperCase(); $('#drawer-body').textContent='Detail for '+key+' — honest 0 in this staged build.'; var db0=$('#drawer-back'); if(db0){ db0.textContent='← Back to gauge'; db0.onclick=function(){ toGauge(); }; } show('os-ld-drawer', false); return; }
   show(id, false); if(push!==false){ try{history.pushState({osDrill:key},'','#drill-'+key);}catch(e){} } }
 $$('#os-ld-nodes .orb').forEach(function(o){ o.addEventListener('click',function(){
   var key=o.dataset.node; /* feature the metric: gauge answers it (16) */
-  var ring=$('#os-ld-nodes'); ring.classList.add('circling'); /* [ADD] circling on tap (Q2) */
-  setTimeout(function(){ ring.classList.remove('circling'); openDrill(key); }, 700); }); });
+  var ring=$('#os-ld-nodes'); if(ring.classList.contains('circling')) return; ring.classList.add('circling'); /* [ADD] circling on tap (Q2) — FIX1 D3: the full 0.9s turn completes before the drill opens */
+  ring.dataset.turn=''; function onEnd(){ ring.dataset.turn='complete-360'; ring.removeEventListener('animationend', onEnd); } ring.addEventListener('animationend', onEnd);
+  setTimeout(function(){ ring.classList.remove('circling'); openDrill(key); }, 1050); }); });
 $$('[data-derive-part]').forEach(function(b){ b.addEventListener('click',function(){ var k=b.dataset.derivePart; var orb=document.querySelector('[data-node="'+k+'"]'); if(orb) orb.click(); }); });
 /* N ball (8): press → Smart Score stats in-screen (Q1 maker decision) */
 $('#nball').addEventListener('click',function(){ var n=$('#nball'); n.classList.add('lit'); setTimeout(function(){n.classList.remove('lit');},900); show('screen-score'); });
@@ -739,8 +746,55 @@ $$('.chart-switch').forEach(function(sw){ sw.addEventListener('click',function(e
   area.innerHTML = t==='gauge' ? 'Gauge · <b class="tile">'+val+'</b>' : t==='bars' ? 'Bars · <b class="tile">'+val+'</b> — bars rise from 0 in this staged build' : t==='donut' ? 'Donut · <b class="tile">'+val+'</b> — one slice, 100%' : 'Big number · <b class="tile" style="font-size:25px">'+val+'</b>'; }); });
 /* drill time pills (55) + gauge time pills (13) */
 $$('.drill-pills, #os-ld-timepills').forEach(function(p){ p.addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b)return; p.querySelectorAll('button').forEach(function(x){x.classList.remove('on')}); b.classList.add('on'); WINDOW=b.dataset.sw||b.dataset.ldtw; render(); }); });
-/* sub-orbs (56): tap → that stat's drill (one level deeper = the drill itself, named) */
-$$('.sub-orb').forEach(function(b){ b.addEventListener('click',function(){ var k=b.dataset.sub.split(':')[0]; openDrill(k); }); });
+/* FIX1 D5/D4 — openDrawer: one detail screen, distinct content per opener. A sub-orb opens ITS OWN deeper detail (never a re-open of its drill); a rail row with no traced live destination opens its own honest stop. */
+function openDrawer(title, bodyHtml, returnKey, returnLabel){ $('#drawer-title').textContent=title; $('#drawer-body').innerHTML=bodyHtml; var db=$('#drawer-back'); if(db){ if(returnKey){ db.textContent='← Back to '+returnLabel; db.onclick=function(){ openDrill(returnKey,false); }; } else { db.textContent='← Back to gauge'; db.onclick=function(){ toGauge(); }; } } show('os-ld-drawer'); }
+var SUBDETAIL={
+'sales:2':['CLICKS — BEST DAY','Best day so far: 0 clicks. The single day with the most clicks, from the live ledger when connected — honest 0 in this staged build.'],
+'joins:0':['JOINS — NEW JOINS','New joins: 0. People who joined new in this window, from the live ledger when connected — honest 0 in this staged build.'],
+'joins:1':['JOINS — INVITED JOINS','Invited joins: 0. Joins that came from an invite, from the live ledger when connected — honest 0 in this staged build.'],
+'joins:2':['JOINS — THIS WEEK','Joins this week: 0. The week’s joins, from the live ledger when connected — honest 0 in this staged build.'],
+'notes:0':['NOTES — SAVED','Saved smart notes: 0. Notes you saved to your vault, from the live ledger when connected — honest 0 in this staged build.'],
+'notes:1':['NOTES — THIS WEEK','Smart notes this week: 0. The week’s notes, from the live ledger when connected — honest 0 in this staged build.'],
+'notes:2':['NOTES — DISTILLED','Distilled notes: 0. Notes distilled to essence, from the live ledger when connected — honest 0 in this staged build.'],
+'invs:0':['INVITES — SENT','Invites sent: 0. Invites you sent, from the live ledger when connected — honest 0 in this staged build.'],
+'invs:1':['INVITES — ACCEPTED','Invites accepted: 0. Invites that turned into joins, from the live ledger when connected — honest 0 in this staged build.'],
+'invs:2':['INVITES — PENDING','Invites pending: 0. Invites still waiting for an answer, from the live ledger when connected — honest 0 in this staged build.'],
+'posts:0':['CREATIONS — POSTS','Posts: 0. Posts you created, from the live ledger when connected — honest 0 in this staged build.'],
+'posts:1':['CREATIONS — PAGES','Pages: 0. Pages you created, from the live ledger when connected — honest 0 in this staged build.'],
+'posts:2':['CREATIONS — THIS WEEK','Creations this week: 0. The week’s posts and pages, from the live ledger when connected — honest 0 in this staged build.'],
+'shares:0':['SHARES — SHARED','Shares: 0. Times your work was shared, from the live ledger when connected — honest 0 in this staged build.'],
+'shares:1':['SHARES — RE-SHARED','Re-shares: 0. Times a share was shared again, from the live ledger when connected — honest 0 in this staged build.'],
+'shares:2':['SHARES — REACH','Reach: 0. People reached by shares, from the live ledger when connected — honest 0 in this staged build.'],
+'comments:0':['COMMENTS — NEW','New comments: 0. Comments that arrived new, from the live ledger when connected — honest 0 in this staged build.'],
+'comments:1':['COMMENTS — REPLIES','Replies: 0. Replies to comments, from the live ledger when connected — honest 0 in this staged build.'],
+'comments:2':['COMMENTS — THIS WEEK','Comments this week: 0. The week’s comments, from the live ledger when connected — honest 0 in this staged build.'],
+'likes:0':['LIKES — NEW LIKES','New likes: 0. Likes that arrived new, from the live ledger when connected — honest 0 in this staged build.'],
+'likes:1':['LIKES — THIS WEEK','Likes this week: 0. The week’s likes, from the live ledger when connected — honest 0 in this staged build.'],
+'likes:2':['LIKES — TOP POST','Top post likes: 0. Likes on your most-liked post, from the live ledger when connected — honest 0 in this staged build.'],
+'saves:0':['SAVES — SAVED','Saved: 0. Things saved, from the live ledger when connected — honest 0 in this staged build.'],
+'saves:1':['SAVES — LISTS','Saves in lists: 0. Saves filed into smart lists, from the live ledger when connected — honest 0 in this staged build.'],
+'saves:2':['SAVES — THIS WEEK','Saves this week: 0. The week’s saves, from the live ledger when connected — honest 0 in this staged build.']};
+var DRILL_LABEL={sales:'CLICKS',joins:'JOINS',notes:'NOTES',invs:'INVITES',posts:'CREATIONS',shares:'SHARES',comments:'COMMENTS',likes:'LIKES',saves:'SAVES'};
+/* sub-orbs (56): Top link + All links open the Smart Links dialog (inventory 53: Found opens its OWN detail — the Smart Links dialog); every other sub-orb opens its own deeper detail in the drawer. */
+$$('.sub-orb').forEach(function(b){ b.addEventListener('click',function(){ var sub=b.dataset.sub, k=sub.split(':')[0]; if(sub==='sales:0'||sub==='sales:1'){ openDrill('smartlink'); return; } var d=SUBDETAIL[sub]; if(d) openDrawer(d[0], d[1], k, DRILL_LABEL[k]); }); });
+/* rails (60-61): rows with no traced live destination open their own honest drawer stop — nothing guessed. Personal/Business/Space carry their real live link inside the drawer (a row tap must not navigate the staged page away). */
+var RAILDEST={
+'personal':['PERSONAL','Your Personal world lives at nayanet.app/personal. <a href="https://nayanet.app/personal">Open Personal →</a>'],
+'business':['BUSINESS','Your Business world lives at nayanet.app/business. <a href="https://nayanet.app/business">Open Business →</a>'],
+'space':['SPACE','Your Space world lives at nayanet.app/space. <a href="https://nayanet.app/space">Open Space →</a>'],
+'factory':['SMART FACTORY','Smart Factory — no live destination traced in the inventory (FULL-INVENTORY.md Q4/Q8); no URL in the live bytes searched. Nothing guessed; this screen is the honest stop until the captain names it.'],
+'growth':['GROWTH','Growth is a live Dashboard view (VIEWS includes “growth”). No staged Growth screen exists yet; this is the honest stop until one is built.'],
+'lists':['LISTS','Lists is a live Dashboard view (VIEWS includes “lists”). No staged Lists screen exists yet; this is the honest stop until one is built.'],
+'favworlds':['FAVORITE WORLDS','Your favorite worlds — no live destination traced in the inventory; no staged Favorites screen yet. This is the honest stop.'],
+'leaderboards':['LEADERBOARDS','Leaderboards — no live destination traced in the inventory; no staged screen yet. This is the honest stop.'],
+'academy':['NAYA ACADEMY','Naya Academy — no live destination traced in the inventory; no staged screen yet. This is the honest stop.'],
+'masterclass':['AI MASTERCLASS','AI Masterclass — no live destination traced in the inventory; no staged screen yet. This is the honest stop.'],
+'fastaction':['FAST ACTION CLUB','Fast Action Club — no live destination traced in the inventory; no staged screen yet. This is the honest stop.'],
+'whitepaper':['WHITE PAPER','White Paper — no live destination traced in the inventory; no staged screen yet. This is the honest stop.'],
+'pricing':['PRICING','Pricing is named in the top bar (HUB · DASHBOARD · PERSONAL · BUSINESS · SPACE · SMART FACTORY · SEARCH · PRICING · APPS) but no pricing URL was traced in the live bytes searched. This is the honest stop.']};
+$$('[data-rail]').forEach(function(b){ b.addEventListener('click',function(){ var d=RAILDEST[b.dataset.rail]; if(d) openDrawer(d[0], d[1], null, null); }); });
+/* drawer back defaults to gauge (openDrawer overwrites it per opener) */
+(function(){ var db=$('#drawer-back'); if(db) db.onclick=function(){ toGauge(); }; })();
 /* ADD (36,43): intercepted — never navigates to /personal while this runs */
 var plus=document.querySelector('[data-notif="plus"]');
 if(plus) plus.addEventListener('click',function(e){ e.preventDefault(); $('#hubPlusPost').hidden=false; });
