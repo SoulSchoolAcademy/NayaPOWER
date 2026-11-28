@@ -1,0 +1,13 @@
+{
+ "destination": "https://official-walkthrough-staging.nayapower.workers.dev/?walk=1&name=fix2b7c&alias=fix2b7c&cert=936",
+ "cert-origin-after-back": {
+  "url": "https://portal-frontpage-fix-20261125-r6-staging.nayapower.workers.dev/identity.html?name=fix2b7c&alias=fix2b7c",
+  "storedCert": "000936",
+  "storedName": "fix2b7c",
+  "storedAlias": "fix2b7c",
+  "certNoShown": "000936",
+  "regaliaHidden": false,
+  "heroName": "fix2b7c"
+ },
+ "entry-url": "https://official-walkthrough-staging.nayapower.workers.dev/?walk=1&name=fix2b7c&alias=fix2b7c&cert=000936"
+}

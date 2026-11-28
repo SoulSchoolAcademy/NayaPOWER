@@ -1,0 +1,25 @@
+staged / 13978847 B sha e35336327ccfbd44c2c1c4ec1537c99165898cbffeab8f8379ccdd3643ad7d35
+staged /identity.html 392603 B sha ccecbd705d6c4de280c2d1f516117099663890e367c296a092fde97658808610
+staged /sw.js 567 B sha abac2ab507fc162788d9bdcd60f895049222e125d1445a4870be71342625d6a3
+staged /agreement 22941242 B sha 1e154f5a3a35c7070854fbac117a5cfd5031eb4b29b538d3346f1208788103e7
+PASS staged portal == lane portal-fix2.html (bytes + sha)
+PASS staged identity == lane identity-fix2.html (bytes + sha)
+PASS staged sw.js == lane sw-base.js (bytes + sha)
+PASS staged /agreement == lane agreement-fix2.html (bytes + sha)
+PASS D1: staged portal has zero live-hub navigations
+PASS D1: staged portal carries staged Hub R23 URL + builder
+PASS CAPTION: staged portal has no visible caption span
+PASS D8: staged portal greeting falls back to alias
+PASS CORNERS: staged portal corners bottom-anchored
+PASS 7a: staged identity walkthroughEntryUrl passes &cert=
+PASS 7a: staged identity stores nayanet_smart_cert
+PASS FAMILY: staged portal has family orb CSS + factory JS
+PASS FAMILY: staged portal red N wiring (makeOrb 56 crimson)
+PASS FAMILY: staged portal two btn-obs enter buttons
+PASS FAMILY: staged identity ENTER is enter-btn with orb
+PASS READ-AGREEMENT: staged portal link present, href /agreement
+PASS AGREEMENT: staged /agreement has ONE footer link (toggle) + 12 hidden
+PASS AGREEMENT: staged /agreement has desktop fit rules
+PASS AGREEMENT: staged /agreement has no bridge page
+PASS AGREEMENT: staged /agreement LET'S GO enters deck at slide 0
+PASS kept: staged identity has no Jump back in / INSTALL APP

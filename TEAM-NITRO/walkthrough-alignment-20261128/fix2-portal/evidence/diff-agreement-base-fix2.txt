@@ -1,0 +1,56 @@
+--- agreement-base.html	2026-11-28 22:50:01.680898660 +0000
++++ agreement-fix2.html	2026-11-28 23:21:02.097963875 +0000
+@@ -461,6 +461,33 @@
+ #screen-cover .side-actions{margin-top:0}
+ #screen-cover .deck-ctl .hbtn{width:44px;height:44px;flex-basis:44px}
+ }
++
++/* WALKTHROUGH ALIGNMENT 2026-11-28 (FIX2, agreement video page) —
++   Shawn's call ~16:08 MST. (b) FOOTER: the 12 legal links no longer all
++   show — one "agreement" link shows, click to see all. The nav's own
++   display:flex would override the hidden attribute, so the [hidden]
++   rule is explicit. The toggle reuses .fp-legal-link, so it looks like
++   the links it guards. (a) FIT: the video + audio were cut off at the
++   edges — desktop .promax ran to 969 in an 800 viewport, mobile to
++   851 in 844. Same technique as the file's own ROUND 6f D5a phone
++   compact: trim the cover stack until the whole player fits. Desktop
++   saves ~240px (frame 377->260, saying 42->28px, cover-N 84->56,
++   orb-wrap 184->140, paddings); mobile saves ~8px (bottom paddings).
++   LET'S GO and the deck are untouched. */
++.legalbar .fp-legal-links[hidden]{display:none}
++@media (min-width:641px){
++  #screen-cover .pm-art-frame{max-height:260px}
++  #screen-cover .cover-saying{font-size:28px;margin-top:6px}
++  #screen-cover .cover-n{width:56px;height:56px;margin-top:6px}
++  #screen-cover .pm-side .orb-wrap{width:140px;height:140px}
++  #screen-cover .pm-main{padding-top:6px;padding-bottom:6px}
++  #screen-cover .pm-side{padding-top:8px;padding-bottom:8px}
++  #screen-cover .pm-cap{padding-top:6px}
++}
++@media (max-width:640px){
++  #screen-cover .pm-main{padding-bottom:2px}
++  #screen-cover .pm-side{padding-bottom:4px}
++}
+ </style>
+ </head>
+ <body>
+@@ -582,7 +609,7 @@
+ </div>
+ 
+ <footer class="legalbar" id="legalBar">
+-  <nav class="fp-legal-links" aria-label="Legal pages"><button class="fp-legal-link" type="button" data-legal-open="terms">Terms of Service</button><button class="fp-legal-link" type="button" data-legal-open="privacy">Privacy Policy</button><button class="fp-legal-link" type="button" data-legal-open="cookies">Cookie Policy</button><button class="fp-legal-link" type="button" data-legal-open="refunds">Refund Policy</button><button class="fp-legal-link" type="button" data-legal-open="acceptable">Acceptable Use</button><button class="fp-legal-link" type="button" data-legal-open="guidelines">Community Guidelines</button><button class="fp-legal-link" type="button" data-legal-open="copyright">Copyright / DMCA</button><button class="fp-legal-link" type="button" data-legal-open="ambassador">Ambassador Terms</button><button class="fp-legal-link" type="button" data-legal-open="membership">Membership &amp; Billing</button><button class="fp-legal-link" type="button" data-legal-open="young">Young Citizens</button><button class="fp-legal-link" type="button" data-legal-open="accessibility">Accessibility Statement</button><button class="fp-legal-link" type="button" data-legal-open="disclaimer">Disclaimer</button></nav>
++  <button class="fp-legal-link fp-legal-toggle" id="legalToggle" type="button" aria-expanded="false">agreement</button><nav class="fp-legal-links" id="legalLinks" aria-label="Legal pages" hidden><button class="fp-legal-link" type="button" data-legal-open="terms">Terms of Service</button><button class="fp-legal-link" type="button" data-legal-open="privacy">Privacy Policy</button><button class="fp-legal-link" type="button" data-legal-open="cookies">Cookie Policy</button><button class="fp-legal-link" type="button" data-legal-open="refunds">Refund Policy</button><button class="fp-legal-link" type="button" data-legal-open="acceptable">Acceptable Use</button><button class="fp-legal-link" type="button" data-legal-open="guidelines">Community Guidelines</button><button class="fp-legal-link" type="button" data-legal-open="copyright">Copyright / DMCA</button><button class="fp-legal-link" type="button" data-legal-open="ambassador">Ambassador Terms</button><button class="fp-legal-link" type="button" data-legal-open="membership">Membership &amp; Billing</button><button class="fp-legal-link" type="button" data-legal-open="young">Young Citizens</button><button class="fp-legal-link" type="button" data-legal-open="accessibility">Accessibility Statement</button><button class="fp-legal-link" type="button" data-legal-open="disclaimer">Disclaimer</button></nav>
+ </footer>
+ 
+ <script>
+@@ -1277,5 +1304,10 @@
+     <button class="fp-final-close" id="fpFinalClose" type="button">Close &#9670;</button>
+   </div>
+ </div>
++<script>/* FIX2 (agreement footer): one "agreement" link guards the 12
++   legal links — click toggles them open/closed. The 12 buttons and
++   their data-legal-open handlers are untouched. */
++(function(){var t=document.getElementById('legalToggle'),n=document.getElementById('legalLinks');if(!t||!n)return;t.addEventListener('click',function(){var open=n.hidden;n.hidden=!open;t.setAttribute('aria-expanded',String(open));});})();
++</script>
+ </body>
+ </html>

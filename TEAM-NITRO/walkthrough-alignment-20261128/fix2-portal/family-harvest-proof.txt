@@ -1,0 +1,85 @@
+ELEMENT FAMILY HARVEST — byte-exact slices of the locked vault
+vault: NayaNET-Element-Family-Locked-20261128.html
+vault sha256: 8a25720d4a73e3a528aa0321e116d9fd0728a35f1ffc8a7de165d5944a4a8971
+vault bytes: 436400
+Each line: piece name | vault byte offset | length | sha256 of the vault slice
+The harvested copy of each piece hashes to the same sha (verified by re-slicing).
+
+fonts-links (preconnect x2 + Cinzel/Manrope/Marcellus stylesheet) | offset 322 | len 308 | sha256 e4f306d7c346abdc08023723e2d888f0008b68b44583c8f9b7fa7118eb37ac25
+:root vars (orb material: --accent/--glow/--core-*/--glyph-ink/--rim-*/--under) | offset 757 | len 604 | sha256 429c766ba662fdb37a54a15854ca3fe6797538b1124654a0a09844bb5016eaf1
+css rule .orb | offset 4319 | len 390 | sha256 f1f926d912b7905aa295c7cfd87d4a72f220f03a0ef9cf1a806c26e20f482e25
+css rule .orb .cast | offset 4781 | len 306 | sha256 4bbd52c76ea194b3d3294a041641e22292ee0f205a204a9ae9114f83b9b449c4
+css rule .orb .halo | offset 5094 | len 528 | sha256 b87991a859aae0de6bcac7ac74cf76ace8ddc64b7eee7b5ee9a21270d94d310a
+css rule .orb .ring | offset 5629 | len 302 | sha256 4095d65519b72d8c02ece5cf86447e6365caad49eb938685216c60dedffb5fe4
+css rule .orb .ring-outer | offset 6253 | len 1059 | sha256 f5164c7f0a862c73b5410cdc598fcd8a0108b757406ed3d1fe6fa8b94a0568f9
+css rule .orb .ring-outer .comet-spill | offset 7535 | len 1396 | sha256 954c7f3499503248068c3aff0863c77f4ca34d5ce2703ee13ce3e49060065b74
+css rule .orb .ring-outer .comet-tail | offset 8938 | len 1234 | sha256 f81fa9c4951a9e9b138ba0510ad35914aee3ddaf9344f556cb7a08201c9a1a39
+css rule .orb .ring-outer .comet-filament | offset 10179 | len 982 | sha256 ae5d15481a1b60e82c12cb07d37c6f3a25c1512e866a7966e9c2b687fcf900e0
+css rule .orb .ring-outer .comet-head | offset 11168 | len 1282 | sha256 557b1f1208a9f62d54c535a7ca0235924ce1f03b3ce18133d25e28f1be997ffc
+css rule .orb .ring-outer .comet-head::before | offset 12457 | len 593 | sha256 3ec97e8297bbaafcb071a218b40ba753d7f0c7d95931d313b79cce370704c738
+css rule .orb .ring-outer .comet-head::after | offset 13057 | len 683 | sha256 593775d9b8250f6d8f31cbe220c109c58002fa20cb8ec112ec397ba60c6d2dbe
+css rule .orb .ring-outer .head-a | offset 14230 | len 80 | sha256 69f53f037458f5dbbf4ae48a7c450cfcc546c61d84f2d3e5d018abbf8438bb75
+css rule .orb .ring-outer .head-b | offset 14354 | len 80 | sha256 e37e7a4c2261b588f451479831d657975959d71153b669cc4e84d8b331e9d406
+css rule .orb .ring-inner | offset 14564 | len 399 | sha256 207291d1a54790255d4730b829afbe0827c886d9348303a53a4ca78093d11b12
+css rule .orb .step | offset 15222 | len 119 | sha256 860d7b65cdbc517e69b288404324ba7ff8eb62c33088dff51c5668cd8a2ebe82
+css rule .orb .step-3 | offset 15348 | len 345 | sha256 5aea9e24083850c105974c3e523ba24d0ef86fb812a9fe2c91f20fa0a9f440c8
+css rule .orb .step-2 | offset 15700 | len 436 | sha256 273564009edf541c3019897d7b6b67b1401da9d94412de76beab4a9b02bde22b
+css rule .orb .rim | offset 16466 | len 1252 | sha256 feb2bb303a91be9d3e93c943c6575ae547228c578e0a6cbf7f7a6b588cd49667
+css rule .orb .rim::before | offset 17725 | len 522 | sha256 d3f70e93813e5d39dfa1d1e5d5923a0e328693f7a53a80d4f089d5648dd759db
+css rule .orb .rim::after | offset 18254 | len 405 | sha256 e0e1734feae1b579d6cfd1fe9e322746cba633f27b0eb79caf4069b463170c60
+css rule .orb .segs | offset 18666 | len 140 | sha256 16484c676f41276602c16612c7ffac28e639cbd799607bfad1e7531e254c278e
+css rule .orb .arc | offset 19031 | len 740 | sha256 b330cdc4720a38c63050712670d495e2c3e3edf2bdbfa3efe1d5217537b3e6c7
+css rule .orb .core | offset 20203 | len 507 | sha256 f472565e72bc0284e62a020f91f5a49a33698660e5a4269261a2f5c5ebeee813
+css rule .orb .marble | offset 20717 | len 52796 | sha256 762c66e86af8b6d9a0b23a03b34902f54602ffdaa0554ef558efdb157d511526
+css rule .orb .core-shade | offset 73618 | len 515 | sha256 80197b2afc36159e6bf850ee8a7e8bd4db5b0a8c18c4a6a900cda82b56ee592d
+css rule .orb .core::before | offset 74623 | len 350 | sha256 7fe1e3dd0baa566f0327f2cac57b0fa7123e1eb05d3a602ec9ca89385b29b30c
+css rule .orb .core::after | offset 75242 | len 384 | sha256 d89638d37c221e801bc5b75f321320ef947eebcd9abbc6dc308bbfcc83634d8d
+css rule .orb .sheen | offset 75867 | len 281 | sha256 638787cf9aa7b69c67669aaaecf75d89198110cf37a1994899df2def4cd24401
+css rule .orb .glyph | offset 76155 | len 234 | sha256 45613844cc32a0da157c04eb264a7fd12f2d56ff90d643bc6ec1881162fe688f
+css rule .orb .glyph svg | offset 76396 | len 58 | sha256 7106da84f16714bbc5c8ea47df2dd9f48c484907bc88f3cfa90d161b73d99b4a
+css rule .orb .n-letter | offset 77457 | len 1006 | sha256 9ccf59dfedef80f764c6dca0db8ecdd58258f6cf1068a050f00896f5e80fd90c
+css rule .orb.tiny .ring-outer, .orb.tiny .ring-inner, .orb.tiny .arc, .orb.tiny .sheen, .orb.tiny .halo | offset 79286 | len 112 | sha256 3351a5420887e9bc5418e74352001921a1b4209f752e864cdd3cc7894cd15d07
+css rule .orb.tiny .rim::before | offset 79405 | len 39 | sha256 57201ce57ab25be3fcc2ee421f06b501c89e5a49d19a46f469bd9c0aaa3aa521
+css rule .orb.tiny .glyph | offset 79451 | len 42 | sha256 27b6b15af05c1e27aa0edd31dc2cab75c2f45388c34da7bb1f5a1cd2da815bf0
+css rule .orb.tiny .glyph svg | offset 79500 | len 41 | sha256 39b457aa5bc676f5bafb5105fe85f0385c290c25edf09b9be97f39e167e5c268
+css rule .orb.tiny .marble | offset 79548 | len 45 | sha256 89a55e9b57513157cc7e94afdc135e40a43337279bc13fd1709ea94d461084ef
+css rule @keyframes spinCW | offset 79600 | len 52 | sha256 344114b8f1654c4891cdb6178f93eccb53a888cd76a328c18dd749983a74dcbc
+css rule @keyframes spinCCW | offset 79659 | len 54 | sha256 2d9b8cf8effca1e518d8f083a46a723620043f3d3a6bc30b7345672f9ec50d32
+css rule @keyframes breatheGlow | offset 79720 | len 69 | sha256 acb184fa97220925702c0a20e5bc22a5dc78c95832058c6742b86c10bab469ae
+css rule .orb .under | offset 80095 | len 341 | sha256 6bf0a4ec89fd8a90323e07ed1b5eeae4fc4910159fa7e496ce0736a5f4aa49c5
+css rule .orb .ring-white | offset 80600 | len 44 | sha256 4d632a853a61f6e14b1865c4ec7d9623b5396d1b4b7127ab327ae2ab2ad5c2a5
+css rule .enter-btn | offset 145467 | len 408 | sha256 6e3880418a68fcb663a35bbc9a8c549d537aee6d696182c7ccb6bab4bc01422f
+css rule .enter-btn .orb | offset 145882 | len 38 | sha256 30321dbfa5aa035d5fbb72e363150ded580d25ebf0e149e503cbe163f1657eb2
+css rule .btn-obs | offset 149495 | len 781 | sha256 643214e6b972d329e4e700a5851941a504899bdee99d6ca4a1e7abe9f64317ee
+css rule .btn-obs .orb | offset 150283 | len 26 | sha256 107445f89cf00d605171883cd135dbe5ba9853a017544cd0eaf98a58dd9bf7d9
+css rule .btn-obs:hover | offset 150316 | len 292 | sha256 b99682ee7b2d6f3416e97daaf9f582603a17a0accc958b8fbd6a80a7644efbd7
+css rule .btn-obs:active | offset 150615 | len 56 | sha256 ba01f074fe86ab7cad2943a4ca6d7da9b2051062ccb92f3ceabe86704b00c9e3
+css rule .orb .back | offset 228596 | len 491 | sha256 64a6ff147354a37f90933bd5ca63fe1de9ee1ba9cd47d427f7191bbe0655ada4
+css rule .orb.surging .back | offset 229094 | len 70 | sha256 784d466443ccb1faa0bf5633d59968b28608cbe7bdf79e8a795ee349e3aeb76d
+css rule .orb .under | offset 229171 | len 46 | sha256 156b1d88b0083d861ce437242e11578df6cc78f4ba3c4bf2f28ead7f86d30588
+css rule .orb.surging .under | offset 229224 | len 46 | sha256 aa331f60bcd74cc075c17e09dc1bf92cf8cab9898e62aa1ff0727e064d343d98
+css rule .orb.pressing, .orb-btn:hover .orb.pressing | offset 229367 | len 206 | sha256 4891bcb4754757b5f0fafe4da333013b37f77ef2538f09acd5b819e3a8555286
+css rule .orb.pressing .cast | offset 229580 | len 57 | sha256 993545c921b287caa0fd0cf08bc08b523fa4c7e1e14c293021ec2128a8e948c2
+css rule .orb-btn:hover .orb | offset 229644 | len 45 | sha256 788fbd9e361c17848df186b8640daf268fd91c66ce75cd2b14b8b89dd0deb971
+css rule .orb-btn:hover .orb .halo | offset 229696 | len 41 | sha256 800bfaaafb83a42b933cc973640421aa878cc5ce54f29d375945f11b5f6646b4
+css rule .orb.surging .halo | offset 231594 | len 34 | sha256 626d85264f5a23ff097a31d1b60b42c320a2c1b87e4b483ddc7a19dc230c4ca3
+css rule .orb.surging .ring-outer | offset 231635 | len 50 | sha256 58519881f0606bdbf62a26d085f8e3201f39b872e25f01110efc64db9f433bb6
+css rule .orb.surging .ring-inner | offset 231692 | len 51 | sha256 4b98fff5081d8228812e1f6edee051623b55adbca000f595dafc85ba9de694b4
+css rule .orb.surging .core::before | offset 231750 | len 53 | sha256 213b3e9d6565712f4a0bec96478243c4c12f711880962bd9df18c36feb13edbd
+css rule .orb .ripple | offset 231810 | len 163 | sha256 80f9131f1678246ea77fcab57aec44828d3a8b3a398d07373cb6311a660a1db5
+css rule .orb.rippling .ripple | offset 231980 | len 58 | sha256 e86034a52f38c87d309243e3b24ee55d77382c1e6e5223f7621317b135414712
+css rule @keyframes rippleOut | offset 232045 | len 127 | sha256 c2cef3409b8dfee6dc14f52ae4d9c0067b0030e854fd0d40dae45f6af7178162
+css rule .orb-btn:focus-visible, button:focus-visible | offset 232280 | len 120 | sha256 ff76f7055d24e307b4ff29adee66e3667ce0aac76550b2b7534aeed6afadcda8
+css rule .orb | offset 232407 | len 61 | sha256 182e3a60d8ba06b9ec8186ac4ae9375c68fb3e8e66cc757f0dd5151d3ffa02cf
+js function svgFor | offset 393981 | len 219 | sha256 98939d21f3d6abf410a4bce92ef1b17d76f7594271d6b690087bbf9500629371
+js function orbHTML | offset 394924 | len 861 | sha256 c1adc29392fc0d918c405a5f9818caab7441855b506862dcfa2829917cb97fe0
+js function fillOrb | offset 395792 | len 222 | sha256 c612c4b84aa6815cd883785080a26b6f430ad85c15639fe491d088cd6d7c3f69
+js function makeOrb | offset 396021 | len 297 | sha256 a77b9cf687828f745db491e228b993f8c3b89b671f0e5d579837cdd4cbb0fb5b
+js function bindTilt | offset 396410 | len 608 | sha256 4e43257a0459f7e406437473ec46899ba5683b661ac12deb11a4e109639d6e56
+js function surge | offset 397025 | len 139 | sha256 312a8e63c74c293b9e6fe0da3b3cac94b5eb48e63d7e6444ee8e928a3adbf31c
+js function bindSurge | offset 397171 | len 555 | sha256 2dd384b138d534101fe3a28d0b2e3051afb0a889515eac3a0f57542b993ba433
+js function hexA | offset 426200 | len 205 | sha256 1098ef917e4028718cdf154f3e79d679d8d45bcd366035b52b2bf90a4fcefe35
+js function paintOrb | offset 400851 | len 167 | sha256 4ac149231d1977a5d8923a3e696effd8425f88948277fab8873b23798dfa8314
+js var GLYPHS | offset 388107 | len 5867 | sha256 91b3682b726abca847b05d210ca9962b16a3a301eaadaf3cbdbe659cf7a423ff
+js COLOR_FOR | offset 428565 | len 755 | sha256 e5fb78c52daea5df407c0d9a73cd9248cb618c2835f52c7e2fa827a9f15bb225
+js data-orb fill loop | offset 429327 | len 705 | sha256 7c9118a553bc918a7e74129604b2948fc6d77d6e4fcce18f0c588b49455255db

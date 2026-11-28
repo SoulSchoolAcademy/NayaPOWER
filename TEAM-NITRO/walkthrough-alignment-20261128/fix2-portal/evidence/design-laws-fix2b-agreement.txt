@@ -1,0 +1,28 @@
+FAIL agreement-fix2.html:14: GRAY (§2.2 no gray text): --bg:#000; --ink:#f2f4fa; --muted:#c3c9da; --dim:#8f97ad;
+FAIL agreement-fix2.html:81: GRAY (§2.2 no gray text): .slot .cap{font-size:11px;letter-spacing:.3em;color:var(--dim);text-transform:uppercase;white-space:nowrap}
+FAIL agreement-fix2.html:81: SIZE (§2.3 below 17px): font-size:11px
+FAIL agreement-fix2.html:103: SIZE (§2.3 below 17px): font-size:10px
+FAIL agreement-fix2.html:104: SIZE (§2.3 below 17px): font-size:10px
+FAIL agreement-fix2.html:113: SIZE (§2.3 below 17px): font-size:13px
+FAIL agreement-fix2.html:128: SIZE (§2.3 below 17px): font-size:13px
+FAIL agreement-fix2.html:129: SIZE (§2.3 below 17px): font-size:11px
+FAIL agreement-fix2.html:139: SIZE (§2.3 below 17px): font-size:11px
+FAIL agreement-fix2.html:148: SIZE (§2.3 below 17px): font-size:12px
+FAIL agreement-fix2.html:149: SIZE (§2.3 below 17px): font-size:11px
+FAIL agreement-fix2.html:158: SIZE (§2.3 below 17px): font-size:14px
+FAIL agreement-fix2.html:159: SIZE (§2.3 below 17px): font-size:9px
+FAIL agreement-fix2.html:166: SIZE (§2.3 below 17px): font-size:11px
+FAIL agreement-fix2.html:170: SIZE (§2.3 below 17px): font-size:10px
+FAIL agreement-fix2.html:182: SIZE (§2.3 below 17px): font-size:15px
+FAIL agreement-fix2.html:191: SIZE (§2.3 below 17px): font-size:15px
+FAIL agreement-fix2.html:239: SIZE (§2.3 below 17px): font-size:12px
+FAIL agreement-fix2.html:245: SIZE (§2.3 below 17px): font-size:14.5px
+FAIL agreement-fix2.html:249: SIZE (§2.3 below 17px): font-size:14px
+FAIL agreement-fix2.html:251: SIZE (§2.3 below 17px): font-size:15px
+FAIL agreement-fix2.html:258: SIZE (§2.3 below 17px): font-size:12.5px
+FAIL agreement-fix2.html:260: SIZE (§2.3 below 17px): font-size:16.5px
+FAIL agreement-fix2.html:273: SIZE (§2.3 below 17px): font-size:13px
+FAIL agreement-fix2.html:278: SIZE (§2.3 below 17px): font-size:12.5px
+FAIL agreement-fix2.html:304: SIZE (§2.3 below 17px): font-size:8.5px
+FAIL agreement-fix2.html:308: SIZE (§2.3 below 17px): font-size:11.5px
+27 violation(s), 0 warning(s) — fix the FAILs, do not ship.

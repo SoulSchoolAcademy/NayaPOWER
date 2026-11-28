@@ -1,0 +1,271 @@
+{
+ "portal-390": {
+  "url": "https://portal-frontpage-fix-20261125-r6-staging.nayapower.workers.dev/",
+  "scrollH": 844,
+  "vh": 844,
+  "greeting": "Welcome back, eyewalk1129.",
+  "greetFont": "Marcellus, Georgia, serif",
+  "captionVisible": false,
+  "redN": {
+   "orbPresent": true,
+   "orbSpans": 20,
+   "nLetter": true,
+   "orbSize": 56,
+   "imgHidden": true,
+   "imgSrcSet": "data:image/webp;base64,UklGRqz"
+  },
+  "enterBtns": [
+   {
+    "id": "(submit)",
+    "text": "Enter NayaNET \u2192",
+    "cls": "enter btn-obs",
+    "borderColor": "rgba(240, 238, 248, 0.55)",
+    "background": "radial-gradient(90% 120% at 32% 18%, rgba(255, 255, 255, 0.1",
+    "orbPresent": true,
+    "orbSpans": 19,
+    "glyphSvg": true,
+    "rect": {
+     "top": 0,
+     "bottom": 0,
+     "left": 0,
+     "right": 0
+    }
+   },
+   {
+    "id": "jumpBackIn",
+    "text": "Jump back in \u2192",
+    "cls": "enter btn-obs",
+    "borderColor": "rgb(47, 232, 158)",
+    "background": "rgba(0, 0, 0, 0) radial-gradient(circle at 50% 0%, rgb(42, 7",
+    "orbPresent": true,
+    "orbSpans": 19,
+    "glyphSvg": true,
+    "rect": {
+     "top": 393,
+     "bottom": 439,
+     "left": 91,
+     "right": 299
+    }
+   }
+  ],
+  "thisIsMe": {
+   "hidden": false,
+   "visible": false,
+   "text": "This is me \u2014 it\u2019s my name \u2192"
+  },
+  "corners": [
+   {
+    "cls": "ncorner ncorner-left",
+    "top": 792,
+    "bottom": 836,
+    "onPage": true
+   },
+   {
+    "cls": "ncorner ncorner-right",
+    "top": 792,
+    "bottom": 836,
+    "onPage": true
+   }
+  ],
+  "readAgree": {
+   "text": "Read the agreement \u2726",
+   "href": "/agreement",
+   "top": 809,
+   "bottom": 832,
+   "visible": true
+  }
+ },
+ "agreement-390": {
+  "url": "https://portal-frontpage-fix-20261125-r6-staging.nayapower.workers.dev/agreement",
+  "vh": 844,
+  "scrollH": 901,
+  "promax": {
+   "top": 137,
+   "bottom": 843,
+   "left": 25,
+   "right": 365
+  },
+  "btnStart": {
+   "top": 784,
+   "bottom": 836,
+   "left": 50,
+   "right": 340
+  },
+  "legalBar": {
+   "top": 844,
+   "bottom": 889,
+   "left": 16,
+   "right": 374
+  },
+  "toggle": {
+   "text": "agreement",
+   "visible": true,
+   "expanded": "false"
+  },
+  "navHidden": true,
+  "legalVisible": 0,
+  "legalTotal": 12,
+  "coverActive": true,
+  "slideActive": false,
+  "slideDisplay": "none",
+  "station": "THE OLD WAY",
+  "posterSrc": "data:image/jpeg;base64,/9j/4AAQSkZJRgABA",
+  "posterNat": 1000
+ },
+ "deck-390": {
+  "url": "https://portal-frontpage-fix-20261125-r6-staging.nayapower.workers.dev/agreement",
+  "vh": 844,
+  "scrollH": 901,
+  "promax": {
+   "top": 0,
+   "bottom": 0,
+   "left": 0,
+   "right": 0
+  },
+  "btnStart": {
+   "top": 0,
+   "bottom": 0,
+   "left": 0,
+   "right": 0
+  },
+  "legalBar": {
+   "top": 844,
+   "bottom": 889,
+   "left": 16,
+   "right": 374
+  },
+  "toggle": {
+   "text": "agreement",
+   "visible": true,
+   "expanded": "false"
+  },
+  "navHidden": true,
+  "legalVisible": 0,
+  "legalTotal": 12,
+  "coverActive": false,
+  "slideActive": true,
+  "slideDisplay": "flex",
+  "station": "THE OLD WAY",
+  "posterSrc": "data:image/jpeg;base64,/9j/4AAQSkZJRgABA",
+  "posterNat": 1000
+ },
+ "footer-toggle-390": {
+  "navHidden": false,
+  "visible": 12,
+  "expanded": "true"
+ },
+ "jump-url": "https://naya-proof-host.nayapower.workers.dev/?file=TEAM-NITRO%2Fhub-unified-20261124%2Fr23%2Fhub-unified-R23-CANDIDATE.html&ref=hub-unified-20261124-r23&cb=5a1dfdec45ec66a704fe324b7d8a1ba8986304cd&name=eyewalk1129&alias=eyewalk1129&cert=000932",
+ "portal-1280": {
+  "url": "https://portal-frontpage-fix-20261125-r6-staging.nayapower.workers.dev/",
+  "scrollH": 800,
+  "vh": 800,
+  "greeting": "Welcome back, eyewalk1129.",
+  "greetFont": "Marcellus, Georgia, serif",
+  "captionVisible": false,
+  "redN": {
+   "orbPresent": true,
+   "orbSpans": 20,
+   "nLetter": true,
+   "orbSize": 56,
+   "imgHidden": true,
+   "imgSrcSet": "data:image/webp;base64,UklGRqz"
+  },
+  "enterBtns": [
+   {
+    "id": "(submit)",
+    "text": "Enter NayaNET \u2192",
+    "cls": "enter btn-obs",
+    "borderColor": "rgba(240, 238, 248, 0.55)",
+    "background": "radial-gradient(90% 120% at 32% 18%, rgba(255, 255, 255, 0.1",
+    "orbPresent": true,
+    "orbSpans": 19,
+    "glyphSvg": true,
+    "rect": {
+     "top": 0,
+     "bottom": 0,
+     "left": 0,
+     "right": 0
+    }
+   },
+   {
+    "id": "jumpBackIn",
+    "text": "Jump back in \u2192",
+    "cls": "enter btn-obs",
+    "borderColor": "rgb(47, 232, 158)",
+    "background": "rgba(0, 0, 0, 0) radial-gradient(circle at 50% 0%, rgb(42, 7",
+    "orbPresent": true,
+    "orbSpans": 19,
+    "glyphSvg": true,
+    "rect": {
+     "top": 438,
+     "bottom": 484,
+     "left": 536,
+     "right": 744
+    }
+   }
+  ],
+  "thisIsMe": {
+   "hidden": false,
+   "visible": false,
+   "text": "This is me \u2014 it\u2019s my name \u2192"
+  },
+  "corners": [
+   {
+    "cls": "ncorner ncorner-left",
+    "top": 736,
+    "bottom": 792,
+    "onPage": true
+   },
+   {
+    "cls": "ncorner ncorner-right",
+    "top": 736,
+    "bottom": 792,
+    "onPage": true
+   }
+  ],
+  "readAgree": {
+   "text": "Read the agreement \u2726",
+   "href": "/agreement",
+   "top": 765,
+   "bottom": 788,
+   "visible": true
+  }
+ },
+ "agreement-1280": {
+  "url": "https://portal-frontpage-fix-20261125-r6-staging.nayapower.workers.dev/agreement",
+  "vh": 800,
+  "scrollH": 861,
+  "promax": {
+   "top": 173,
+   "bottom": 744,
+   "left": 81,
+   "right": 1199
+  },
+  "btnStart": {
+   "top": 676,
+   "bottom": 728,
+   "left": 821,
+   "right": 1156
+  },
+  "legalBar": {
+   "top": 800,
+   "bottom": 845,
+   "left": 64,
+   "right": 1216
+  },
+  "toggle": {
+   "text": "agreement",
+   "visible": true,
+   "expanded": "false"
+  },
+  "navHidden": true,
+  "legalVisible": 0,
+  "legalTotal": 12,
+  "coverActive": true,
+  "slideActive": false,
+  "slideDisplay": "none",
+  "station": "THE OLD WAY",
+  "posterSrc": "data:image/jpeg;base64,/9j/4AAQSkZJRgABA",
+  "posterNat": 1000
+ }
+}

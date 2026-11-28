@@ -1,0 +1,24 @@
+{
+ "cert-fresh-after": {
+  "url": "https://official-walkthrough-staging.nayapower.workers.dev/?walk=1&name=fix2b7a&alias=fix2b7a&cert=933",
+  "storedCert": null,
+  "storedName": null,
+  "storedAlias": null,
+  "certNoShown": null,
+  "aliasStatus": null,
+  "aliasState": null,
+  "hubNoteHidden": null
+ },
+ "cert-fresh-destination": "https://official-walkthrough-staging.nayapower.workers.dev/?walk=1&name=fix2b7a&alias=fix2b7a&cert=933",
+ "supabase-calls": [
+  {
+   "url": "https://dahisasgpfvziswqvmvm.supabase.co/rest/v1/nayanet_identities",
+   "status": 201
+  },
+  {
+   "url": "https://dahisasgpfvziswqvmvm.supabase.co/rest/v1/nayanet_identities?alias=eq.fix2b7a&select=alias,name,device_",
+   "status": 200
+  }
+ ],
+ "pageerrors": []
+}
