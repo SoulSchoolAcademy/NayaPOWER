@@ -1,0 +1,142 @@
+D1 GEO 390: {
+ "corner": {
+  "top": 763,
+  "bottom": 807,
+  "h": 44,
+  "w": 44
+ },
+ "bottomN": {
+  "top": 786,
+  "bottom": 830,
+  "h": 44,
+  "w": 44
+ },
+ "left": {
+  "top": 763,
+  "bottom": 807,
+  "h": 44,
+  "w": 44
+ },
+ "cornerSrcBall": true,
+ "bottomSrcSameAsCorner": true,
+ "leftIsJpeg": true,
+ "circleSrcSameAsCorner": true,
+ "botbar": {
+  "top": 724,
+  "bottom": 844,
+  "h": 120,
+  "w": 390
+ },
+ "docH": 844,
+ "innerH": 844
+}
+PASS D1 right corner N is the original ball (data URI prefix match) | {'corner': {'top': 763, 'bottom': 807, 'h': 44, 'w': 44}, 'bottomN': {'top': 786, 'bottom': 830, 'h': 44, 'w': 44}, 'left': {'top': 763, 'bottom': 807, 'h': 44, 'w': 44}, 'cornerSrcBall': True, 'bottomSrcSameAsCorner': True, 'leftIsJpeg': T
+PASS D1 bottom N underneath, same bytes as the corner | {'top': 786, 'bottom': 830, 'h': 44, 'w': 44}
+PASS D1 left corner untouched (still the jpeg N)
+PASS D1 circle N follows the corner (same src, by construction)
+PASS D1 bottom N sits at the bottom of the page (inside the footer, above the fold) | {'top': 786, 'bottom': 830, 'h': 44, 'w': 44}
+URL after portal Enter: https://official-walkthrough-staging.nayapower.workers.dev/identity.html?name=Shawn
+PASS D2 portal -> SAME-HOST certificate | https://official-walkthrough-staging.nayapower.workers.dev/identity.html?name=Shawn
+URL after cert Enter: https://official-walkthrough-staging.nayapower.workers.dev/?walk=1&name=Shawn&alias=fix7probe4
+PASS D2 certificate Enter -> SAME-HOST walkthrough phones | https://official-walkthrough-staging.nayapower.workers.dev/?walk=1&name=Shawn&alias=fix7probe4
+PASS D2 walkthrough phones landed (step 1 is live) | live
+PASS D2 first three steps walkable (live -> age_lang -> gender)
+PASS D2 reached gender (3rd step) by real ball taps | gender
+page errors so far (390 D1+D2): []
+native SpeechRecognition in this Chromium: True
+PASS reached favorites | favorites
+FAVORITES FIELDS: [
+ {
+  "label": "Favorite brand",
+  "select": true,
+  "multisel": false,
+  "checks": 0,
+  "mic": true
+ },
+ {
+  "label": "Favorite music \u2014 pick all you love",
+  "select": false,
+  "multisel": true,
+  "checks": 10,
+  "mic": true
+ },
+ {
+  "label": "Example artists",
+  "select": true,
+  "multisel": false,
+  "checks": 0,
+  "mic": true
+ },
+ {
+  "label": "Favorite hobby",
+  "select": true,
+  "multisel": false,
+  "checks": 0,
+  "mic": true
+ },
+ {
+  "label": "What else you love, in your own words",
+  "select": false,
+  "multisel": false,
+  "checks": 0,
+  "mic": true
+ }
+]
+PASS D3 no buttons visible on favourites at rest (music is a dropdown, panel closed) | [{'label': 'Favorite brand', 'select': True, 'multisel': False, 'checks': 0, 'mic': True}, {'label': 'Favorite music — pick all you love', 'select': False, 'multisel': True, 'checks': 10, 'mic': True}, {'label': 'Example artists', 'select':
+PASS D3 brand + hobby are dropdowns | [{'label': 'Favorite brand', 'select': True, 'multisel': False, 'checks': 0, 'mic': True}, {'label': 'Favorite music — pick all you love', 'select': False, 'multisel': True, 'checks': 10, 'mic': True}, {'label': 'Example artists', 'select':
+PASS D5 mic on every favourites field | [{'label': 'Favorite brand', 'select': True, 'multisel': False, 'checks': 0, 'mic': True}, {'label': 'Favorite music — pick all you love', 'select': False, 'multisel': True, 'checks': 10, 'mic': True}, {'label': 'Example artists', 'select':
+PASS D3 artists dropdown hidden until music is picked
+PASS D3 music dropdown opens (panel visible)
+filter 'ro' shows: ['Rock', 'Electronic']
+PASS D3 type-in filters the music list (substring: ro -> Rock + Electronic) | ['Rock', 'Electronic']
+PASS D3 multi-select picks Rock + Jazz, summary shows both | Rock, Jazz
+ARTISTS: {
+ "hidden": false,
+ "opts": [
+  "Choose\u2026"
+ ]
+}
+FAIL D3 Example artists dropdown appears after picking music | {'hidden': False, 'opts': ['Choose…']}
+Traceback (most recent call last):
+  File "/home/hatch/workspace/team-nitro/walkthrough-official-20261127/fix7/maker/evidence/probe-fix7.py", line 172, in <module>
+    pp2.select_option("#bdSingle [data-fid='artists']", "queen"); pp2.wait_for_timeout(300)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/playwright/sync_api/_generated.py", line 20364, in select_option
+    self._sync(
+  File "/usr/local/lib/python3.12/dist-packages/playwright/_impl/_sync_base.py", line 124, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/playwright/_impl/page.py", line 1465, in select_option
+    return await self._main_frame.select_option(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/playwright/_impl/frame.py", line 1051, in select_option
+    await self._channel.selectOption(
+  File "/usr/local/lib/python3.12/dist-packages/playwright/_impl/channel_owner.py", line 398, in _mapped
+    return mapper(await awaitable)
+                  ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/playwright/_impl/channel_owner.py", line 387, in finish
+    raise e from None
+  File "/usr/local/lib/python3.12/dist-packages/playwright/_impl/channel_owner.py", line 352, in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/playwright/_impl/utils/zones.py", line 58, in run_async
+    return await func()
+           ^^^^^^^^^^^^
+playwright._impl._errors.TimeoutError: Page.select_option: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator("#bdSingle [data-fid='artists']")
+    - locator resolved to <select hidden="" data-fid="artists">…</select>
+  - attempting select option action
+    2 × waiting for element to be visible and enabled
+      - element is not visible
+    - retrying select option action
+    - waiting 20ms
+    2 × waiting for element to be visible and enabled
+      - element is not visible
+    - retrying select option action
+      - waiting 100ms
+    51 × waiting for element to be visible and enabled
+       - element is not visible
+     - retrying select option action
+       - waiting 500ms
+

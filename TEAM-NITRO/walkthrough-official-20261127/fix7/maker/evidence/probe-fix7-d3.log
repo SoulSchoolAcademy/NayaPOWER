@@ -1,0 +1,13 @@
+PASS reached favorites | favorites
+AT REST: {'panelHidden': True, 'visibleChecks': 0}
+PASS D3 no buttons visible at rest (panel closed, 0 visible check pills) | {'panelHidden': True, 'visibleChecks': 0}
+PASS D3 music dropdown opens
+filter 'ro' shows: ['Rock', 'Electronic']
+PASS D3 filter 'ro' matches Rock + Electronic (substring) | ['Rock', 'Electronic']
+PASS D3 filter 'rock' narrows to Rock alone | ['Rock']
+PASS D3 multi-select Rock + Jazz, summary shows both | Rock, Jazz
+ARTISTS: {"hidden": false, "opts": ["Choose\u2026", "Queen", "The Beatles", "Led Zeppelin", "U2", "Miles Davis", "Ella Fitzgerald", "Louis Armstrong", "John Coltrane", "Other\u2026"]}
+PASS D3 Example artists dropdown appears with Queen + Miles Davis | {'hidden': False, 'opts': ['Choose…', 'Queen', 'The Beatles', 'Led Zeppelin', 'U2', 'Miles Davis', 'Ella Fitzgerald', 'Louis Armstrong', 'John Coltrane', 'Other…']}
+PASS D3 artist selectable
+PASS 0 page errors (D3 re-probe) | []
+FAILS: NONE
