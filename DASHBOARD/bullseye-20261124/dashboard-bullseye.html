@@ -33319,6 +33319,12 @@ body.os-framed #os-sl-stats .os-sl-stat{padding:6px 4px !important;}
    which is the tap target ("tap the card to see them all"). Both go. */
 body.os-framed #os-dash-links-head{display:none !important;}
 body.os-framed #os-dash-links .os-link-side{display:none !important;}
+/* D2h — SMART LINKS, still 880 at 390 (40 over): the gauges container
+   carries ~37px of padding and the stats/links blocks carry margins.
+   Zero them; no content is hidden and no dial is resized. */
+body.os-framed #os-dash-links .os-sl-gauges{padding:4px !important;margin:0 !important;}
+body.os-framed #os-dash-links > *{margin-top:0 !important;margin-bottom:0 !important;}
+body.os-framed #os-sl-stats{margin:0 !important;}
 /* D2f — WORLDS FRAME, measured: 1996px at 390 (4 boards × 411–536). Each
    board is a header + a gauges grid + a note + an "Open the stats" button.
    Compact board = name + one row of the two counted stats (LINK CLICKS,
@@ -33331,8 +33337,13 @@ body.os-framed #os-boards-list .os-world-board .os-note{display:none !important;
 body.os-framed #os-boards-list .os-world-board .os-wb-side{display:none !important;}
 body.os-framed #os-boards-list .os-world-board .os-sl-gauge:nth-child(3),body.os-framed #os-boards-list .os-world-board .os-sl-gauge:nth-child(4){display:none !important;}
 body.os-framed #os-boards-list .os-world-board .os-sl-gauge{flex:1 1 0 !important;min-width:0 !important;padding:0 !important;gap:0 !important;}
-body.os-framed #os-boards-list .os-world-board .os-sl-gauge-num{height:auto !important;padding:0 !important;margin:0 !important;}
+body.os-framed #os-boards-list .os-world-board .os-sl-gauge-num{height:auto !important;min-height:0 !important;padding:0 !important;margin:0 !important;}
 body.os-framed #os-boards-list .os-world-board .os-sl-gauge-lab{line-height:1.1 !important;margin:0 !important;}
+/* D2h — WORLDS, still 930 at 390 (90 over): the num carries a 67px
+   min-height (its tiles are only 38) and the gauges container carries
+   20/16px padding + a 12px top margin. Zero all three: the cell drops
+   91→62 and each board drops ~69px. */
+body.os-framed #os-boards-list .os-world-board .os-sl-gauges{padding:4px !important;margin:0 !important;}
 body.os-framed #os-boards-list .os-sl-gauge-dial{display:none !important;}
 body.os-framed #os-boards-list .os-board{padding:10px 12px !important;}
 /* D2f — REPORTS FRAME, measured: 1515px at 390. The gauges grid holds 4
