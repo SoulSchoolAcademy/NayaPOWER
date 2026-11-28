@@ -1,0 +1,19 @@
+PASS staged portal == lane portal-fix1.html (bytes + sha)
+portal 13889724 B sha256 3fbc641a2050c29c305d41e6eebc4d830201b9f8ef86fabb4e000272920d61b0
+PASS staged identity == lane identity-base.html (bytes + sha, UNCHANGED)
+identity 305033 B sha256 846c41c980804b124c68725bb8dd593634f74ea00b6aee2643345f287e0ba743
+PASS staged sw.js == lane sw-base.js
+/agreement 22939256 B sha256 48420f964efa21ee900e4d2b8ae59917b4a4519bb53c2759a15cce0753399fb7
+PASS /agreement UNCHANGED by this round (48420f96...)
+PASS D1: zero live-agreement URLs in staged portal
+PASS D1: 4 relative navigations + orb on /agreement
+PASS D5a: deed sentence never hidden
+PASS D5b: phone move guard fixed, reader inserts guarded
+PASS D5c: visible label under the ball (exact text, once)
+PASS D5c: label CSS white 17px
+PASS D5: stage intro still shows The agreement
+PASS kept: CERT-FIX1 D5d + ALIGN1 redirect + staged cert links
+PASS kept: certificate finish inputs intact (identity unchanged)
+PASS kept: completion flag on BOTH Agree paths
+PASS all 10 inline portal scripts compile
+VERIFY-FIX1 DONE

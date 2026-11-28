@@ -1,0 +1,92 @@
+--- portal-base.html (staged 4249c7d5)
++++ portal-fix1.html (3fbc641a)
+@@ -2224,5 +2224,5 @@
+   #entryForm .enter{margin-top:6px;height:37px}
+   #entryForm .input{height:39px}
+-  body:not(.fp-returning) #fpDeedSentence{margin-top:2px;display:flex;justify-content:center}
++  body:not(.fp-returning) #fpDeedSentence{margin-top:2px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+   #fpDeedReader{max-width:360px;margin:10px auto 0}
+   /* PORTAL LOGIN MOBILE FIX 2026-11-24 (fix 3) — the returning stack
+@@ -2514,5 +2514,5 @@
+             <button class="enter" type="submit">Enter NayaNET →</button>
+           </form>
+-          <p class="fp-deed-sentence" id="fpDeedSentence"><button class="fp-deed-info fp-circle-n" id="fpCircleN" type="button" aria-label="The Collective Agreement — the red N"><img id="fpCircleNImg" alt="The red N — a raised glass ball with a gold N"><span class="ncorner-gloss" aria-hidden="true"></span></button></p>
++          <p class="fp-deed-sentence" id="fpDeedSentence"><button class="fp-deed-info fp-circle-n" id="fpCircleN" type="button" aria-label="The Collective Agreement — the red N"><img id="fpCircleNImg" alt="The red N — a raised glass ball with a gold N"><span class="ncorner-gloss" aria-hidden="true"></span></button><span class="fp-circle-n-label">The Collective Agreement — the red N</span></p>
+           
+ <style>
+@@ -2522,4 +2522,5 @@
+ .fp-deed-sentence{max-width:560px;margin:14px auto 0;padding:0 16px;text-align:center;color:#fff;font-size:17px;line-height:1.55}
+ .fp-deed-info{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1.5px solid #fff;background:#050507;color:#fff;font-size:17px;line-height:1;cursor:pointer;vertical-align:-5px}
++.fp-circle-n-label{display:block;margin-top:6px;color:#fff;font-size:17px;line-height:1.4;text-align:center}
+ .fp-deed-reader{max-width:560px;margin:12px auto 0;padding:16px 18px;text-align:center;background:#050507;border:1.5px solid rgba(142,36,170,.6);border-radius:18px;box-shadow:0 8px 24px rgba(0,0,0,.6),0 0 18px rgba(142,36,170,.25)}
+ .fp-deed-para{color:#fff;font-size:17px;line-height:1.6;margin:0 0 12px}
+@@ -2546,5 +2547,8 @@
+      and the old guard returned early, leaving the deed in the circle. The
+      narrow path never needs it; the widen path looks it up lazily. */
+-  if (!stage || !portal || !content || !sentence || !reader) return;
++  /* FIX1 (D5b) — #fpDeedReader does not exist in the markup (0 elements),
++     so gating on it killed place() and the sentence never moved under
++     the portal at phone width. The reader inserts below are null-guarded. */
++  if (!stage || !portal || !content || !sentence) return;
+   function place(){
+     var narrow = window.matchMedia('(max-width:480px)').matches;
+@@ -2552,5 +2556,5 @@
+       if (sentence.parentElement !== stage){
+         stage.insertBefore(sentence, portal.nextSibling);
+-        stage.insertBefore(reader, sentence.nextSibling);
++        if (reader) stage.insertBefore(reader, sentence.nextSibling);
+       }
+     } else {
+@@ -2558,5 +2562,5 @@
+       if (returning && sentence.parentElement !== content){
+         content.insertBefore(sentence, returning);
+-        content.insertBefore(reader, returning);
++        if (reader) content.insertBefore(reader, returning);
+       }
+     }
+@@ -3740,5 +3744,9 @@
+   form.hidden=true; view.hidden=false;
+   document.body.classList.add('fp-returning');
+-  var _deed=document.getElementById('fpDeedSentence'); if(_deed) _deed.hidden=true;
++  /* FIX1 (D5a) — the red-N agreement entry is NEVER hidden: hiding it
++      here (returning branch) removed the portal's only agreement entry
++      for every citizen with a stored alias — i.e. everyone who has
++      walked the chain once — so later loads showed no entry. The
++      returning view is otherwise untouched. */
+   var _dr=document.getElementById('fpDeedReader'); if(_dr) _dr.hidden=true;
+   var _greet=document.getElementById('returningGreet');
+@@ -4187,5 +4195,5 @@
+   var cDeck=q('#fpChoiceDeck'), cLetter=q('#fpChoiceLetter');
+   if(cDeck){cDeck.addEventListener('click',function(){if(S.view==='intro')goResume();});}
+-  if(cLetter){cLetter.addEventListener('click',function(){if(S.view==='intro')window.location.href='https://nayanet.app/agreement';});}
++  if(cLetter){cLetter.addEventListener('click',function(){if(S.view==='intro')window.location.href='/agreement';});}
+    /* BRIDGE PAGE (2026-11-17) — four groups, then the final page, then the
+       two choices. The Continue buttons mirror fpWelcomeMore1/2 exactly. */
+@@ -4198,5 +4206,5 @@
+    if(bMore4&&bFin){bMore4.addEventListener('click',function(){bFin.hidden=false;bMore4.hidden=true;});}
+    if(bDeck){bDeck.addEventListener('click',function(){if(S.view==='bridge')goResume();});}
+-   if(bLetter){bLetter.addEventListener('click',function(){if(S.view==='bridge')window.location.href='https://nayanet.app/agreement';});}
++   if(bLetter){bLetter.addEventListener('click',function(){if(S.view==='bridge')window.location.href='/agreement';});}
+   /* AGREEMENT MERGE (2026-11-17) - 'Back to the login' lives in the flow
+      now (bridge final + footer), never in the fixed bar over the footer. */
+@@ -4600,5 +4608,5 @@
+     if(b){var pid=b.getAttribute('data-legal-open');var lp=q('#legal-'+pid);var lbs=lp?legalBeatsOf(lp):[];var ll=lastShown(lbs);/* EYE FOLLOW-ON F4 (2026-11-17) - the legal links open from EVERY stage view, not intro only. In the bridge view the old intro-only gate returned early, so the click did nothing visible: wireLegal only flips panel.hidden, and the stage CSS keeps every .fp-legal-page display:none until render() sets fp-view-page + fp-now. A bridge opening remembers to return to the bridge on close; every other view keeps the existing footer return. */window.__fpLegalReturn=(S.view==='bridge')?'bridge':null;S.view='legal';S.legalId=pid;S.legal=ll>=0?ll:0;S.all=null;render();}
+   });
+-  if(nextBtn2)nextBtn2.addEventListener('click',function(){if(S.view==='intro'){window.location.href='https://nayanet.app/agreement';}else if(S.view==='deck'&&S.deck===deckBeats.length-1){window.location.href='https://nayanet.app/agreement';}else if(S.view==='letter'||S.view==='letterPage'){if(window.__fpOpenStory)window.__fpOpenStory(0);}});
++  if(nextBtn2)nextBtn2.addEventListener('click',function(){if(S.view==='intro'){window.location.href='/agreement';}else if(S.view==='deck'&&S.deck===deckBeats.length-1){window.location.href='/agreement';}else if(S.view==='letter'||S.view==='letterPage'){if(window.__fpOpenStory)window.__fpOpenStory(0);}});
+   if(letterPageAgree)letterPageAgree.addEventListener('click',function(){agreeFromLetterPage();});
+   if(letterPageBack)letterPageBack.addEventListener('click',function(){S.view='bridge';S.all=null;render();});
+@@ -4901,5 +4909,5 @@
+   /* ROUND 6e — ONE ENTRY (Shawn's correction 2026-11-26 09:14:29 MST): the
+      red N orb dead center at the top is the only agreement entry. Click it
+-     and you go STRAIGHT to https://nayanet.app/agreement — the real
++     and you go STRAIGHT to /agreement — the real
+      collective agreement itself, no preview, no intermediate, no pop-up.
+      The corner Ns are plain links (home), not entries; the bottom
+@@ -4908,5 +4916,5 @@
+   window.__fpOpenStory = openStory;
+   var circleN = document.getElementById('fpCircleN');
+-  if (circleN) circleN.addEventListener('click', function () { window.location.href = 'https://nayanet.app/agreement'; });
++  if (circleN) circleN.addEventListener('click', function () { window.location.href = '/agreement'; });
+   backBtn.addEventListener('click', function () {
+     if (current > 0) { current--; render(); }

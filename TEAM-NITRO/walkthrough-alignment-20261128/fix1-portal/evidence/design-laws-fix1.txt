@@ -1,0 +1,86 @@
+FAIL portal-fix1.html:727: SIZE (§2.3 below 17px): font-size:12px
+FAIL portal-fix1.html:821: SIZE (§2.3 below 17px): font-size:12px
+FAIL portal-fix1.html:834: SIZE (§2.3 below 17px): font-size:12px
+FAIL portal-fix1.html:837: SIZE (§2.3 below 17px): font-size:12px
+FAIL portal-fix1.html:889: SIZE (§2.3 below 17px): font-size:15px
+FAIL portal-fix1.html:896: SIZE (§2.3 below 17px): font-size:15px
+FAIL portal-fix1.html:898: SIZE (§2.3 below 17px): font-size:15px
+FAIL portal-fix1.html:910: SIZE (§2.3 below 17px): font-size:15px
+FAIL portal-fix1.html:921: SIZE (§2.3 below 17px): font-size:14px
+FAIL portal-fix1.html:922: SIZE (§2.3 below 17px): font-size:14px
+FAIL portal-fix1.html:924: SIZE (§2.3 below 17px): font-size:14px
+FAIL portal-fix1.html:926: SIZE (§2.3 below 17px): font-size:14px
+FAIL portal-fix1.html:929: SIZE (§2.3 below 17px): font-size:13px
+FAIL portal-fix1.html:935: SIZE (§2.3 below 17px): font-size:13.5px
+FAIL portal-fix1.html:937: SIZE (§2.3 below 17px): font-size:14px
+FAIL portal-fix1.html:947: SIZE (§2.3 below 17px): font-size:14px
+FAIL portal-fix1.html:954: SIZE (§2.3 below 17px): font-size:11px
+FAIL portal-fix1.html:969: SIZE (§2.3 below 17px): font-size:13px
+FAIL portal-fix1.html:971: SIZE (§2.3 below 17px): font-size:16px
+FAIL portal-fix1.html:979: SIZE (§2.3 below 17px): font-size:16.5px
+FAIL portal-fix1.html:1001: SIZE (§2.3 below 17px): font-size:14.5px
+FAIL portal-fix1.html:1008: SIZE (§2.3 below 17px): font-size:15px
+FAIL portal-fix1.html:1009: SIZE (§2.3 below 17px): font-size:16px
+FAIL portal-fix1.html:1011: SIZE (§2.3 below 17px): font-size:14px
+FAIL portal-fix1.html:1020: SIZE (§2.3 below 17px): font-size:14px
+FAIL portal-fix1.html:1025: SIZE (§2.3 below 17px): font-size:15.5px
+FAIL portal-fix1.html:1039: SIZE (§2.3 below 17px): font-size:14px
+FAIL portal-fix1.html:1040: SIZE (§2.3 below 17px): font-size:12.5px
+FAIL portal-fix1.html:1056: SIZE (§2.3 below 17px): font-size:16.5px
+FAIL portal-fix1.html:1115: SIZE (§2.3 below 17px): font-size: 13px
+FAIL portal-fix1.html:1116: SIZE (§2.3 below 17px): font-size: 13px
+FAIL portal-fix1.html:1118: SIZE (§2.3 below 17px): font-size: 12px
+FAIL portal-fix1.html:1135: SIZE (§2.3 below 17px): font-size: 16px
+FAIL portal-fix1.html:1190: SIZE (§2.3 below 17px): font-size: 11px
+FAIL portal-fix1.html:1231: SIZE (§2.3 below 17px): font-size: 11px
+FAIL portal-fix1.html:1252: SIZE (§2.3 below 17px): font-size: 11px
+FAIL portal-fix1.html:1257: SIZE (§2.3 below 17px): font-size: 12.5px
+FAIL portal-fix1.html:1268: SIZE (§2.3 below 17px): font-size: 11px
+FAIL portal-fix1.html:1301: SIZE (§2.3 below 17px): font-size: 16px
+FAIL portal-fix1.html:1308: SIZE (§2.3 below 17px): font-size: 16px
+FAIL portal-fix1.html:1312: SIZE (§2.3 below 17px): font-size: 14px
+FAIL portal-fix1.html:1315: SIZE (§2.3 below 17px): font-size: 16px
+FAIL portal-fix1.html:1318: SIZE (§2.3 below 17px): font-size: 12.5px
+FAIL portal-fix1.html:1322: SIZE (§2.3 below 17px): font-size: 16px
+FAIL portal-fix1.html:1345: SIZE (§2.3 below 17px): font-size:15px
+FAIL portal-fix1.html:1358: SIZE (§2.3 below 17px): font-size:14px
+FAIL portal-fix1.html:1374: SIZE (§2.3 below 17px): font-size:14px
+FAIL portal-fix1.html:1375: SIZE (§2.3 below 17px): font-size:12.5px
+FAIL portal-fix1.html:1381: SIZE (§2.3 below 17px): font-size:16.5px
+FAIL portal-fix1.html:1449: SIZE (§2.3 below 17px): font-size: 13px
+FAIL portal-fix1.html:1477: SIZE (§2.3 below 17px): font-size: 12.5px
+FAIL portal-fix1.html:1506: SIZE (§2.3 below 17px): font-size:15px
+FAIL portal-fix1.html:1517: SIZE (§2.3 below 17px): font-size:13px
+FAIL portal-fix1.html:1519: SIZE (§2.3 below 17px): font-size:15px
+FAIL portal-fix1.html:1523: SIZE (§2.3 below 17px): font-size:16px
+FAIL portal-fix1.html:1526: SIZE (§2.3 below 17px): font-size:15px
+FAIL portal-fix1.html:1527: SIZE (§2.3 below 17px): font-size:13px
+FAIL portal-fix1.html:1529: SIZE (§2.3 below 17px): font-size:13px
+FAIL portal-fix1.html:1531: SIZE (§2.3 below 17px): font-size:12.5px
+FAIL portal-fix1.html:1560: SIZE (§2.3 below 17px): font-size:14px
+FAIL portal-fix1.html:1563: SIZE (§2.3 below 17px): font-size:14px
+FAIL portal-fix1.html:1570: SIZE (§2.3 below 17px): font-size:14px
+FAIL portal-fix1.html:1572: SIZE (§2.3 below 17px): font-size:15px
+FAIL portal-fix1.html:1578: SIZE (§2.3 below 17px): font-size:12.5px
+FAIL portal-fix1.html:1593: SIZE (§2.3 below 17px): font-size:16px
+FAIL portal-fix1.html:1594: SIZE (§2.3 below 17px): font-size:15px
+FAIL portal-fix1.html:1595: SIZE (§2.3 below 17px): font-size:14px
+FAIL portal-fix1.html:1643: SIZE (§2.3 below 17px): font-size:13px
+FAIL portal-fix1.html:1645: SIZE (§2.3 below 17px): font-size:11px
+FAIL portal-fix1.html:1652: SIZE (§2.3 below 17px): font-size:16px
+FAIL portal-fix1.html:1655: SIZE (§2.3 below 17px): font-size:13px
+FAIL portal-fix1.html:1677: SIZE (§2.3 below 17px): font-size:14px
+FAIL portal-fix1.html:1687: SIZE (§2.3 below 17px): font-size:15px
+FAIL portal-fix1.html:1779: SIZE (§2.3 below 17px): font-size:12px
+FAIL portal-fix1.html:1811: SIZE (§2.3 below 17px): font-size:16px
+FAIL portal-fix1.html:1846: SIZE (§2.3 below 17px): font-size:13px
+FAIL portal-fix1.html:1848: SIZE (§2.3 below 17px): font-size:13px
+FAIL portal-fix1.html:1954: SIZE (§2.3 below 17px): font-size:13px
+FAIL portal-fix1.html:1995: SIZE (§2.3 below 17px): font-size:13px
+FAIL portal-fix1.html:2211: SIZE (§2.3 below 17px): font-size:15px
+FAIL portal-fix1.html:2658: SIZE (§2.3 below 17px): font-size:15px
+WARN portal-fix1.html:729: TEXT-COLOR? (§2.2 check by eye): color:rgba(255,255,255,.85)
+WARN portal-fix1.html:929: TEXT-COLOR? (§2.2 check by eye): color:rgba(232,232,236,.75)
+WARN portal-fix1.html:986: TEXT-COLOR? (§2.2 check by eye): color:transparent
+WARN portal-fix1.html:1995: TEXT-COLOR? (§2.2 check by eye): color:rgba(255,255,255,.78)
+81 violation(s), 4 warning(s) — fix the FAILs, do not ship.
