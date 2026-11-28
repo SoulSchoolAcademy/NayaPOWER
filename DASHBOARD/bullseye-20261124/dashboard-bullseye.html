@@ -31899,188 +31899,7 @@ body:not(.os-bottom-hidden):not(.os-bottom-off) .dash-shell .rail.left{padding-b
    AFTER the script - so both queries returned null and the if() guards
    silently skipped the bindings. The left x (HTML L5005, before the script)
    did bind, exactly as the byte order predicts. This block sits after ALL
-   rail HTML (just before <style id="inner-frames-fix11-20261128-css">
-/* ================= FIX11 2026-11-28 — frame-by-frame, fit first. Staged only. ================= */
-/* D2+D3 — EVERY FRAME FITS ITS VIEWPORT, NAV OWNS ITS ROW.
-   The frame is a 100svh flex column; the nav is moved INTO the active frame
-   by the fix11 script (last child, margin-top:auto) so it is a real row,
-   never a fixed overlay colliding with content. Bottom padding reserves only
-   the fixed bottom bar. */
-body.os-framed .os-frame-on{display:flex !important;flex-direction:column !important;height:100svh !important;min-height:100svh !important;max-height:100svh !important;overflow:hidden !important;box-sizing:border-box !important;padding:12px 12px 104px !important;}
-@media(min-width:561px){body.os-framed .os-frame-on{padding:12px 16px 140px !important;}}
-body.os-framed #os-frame-nav{position:static !important;left:auto !important;right:auto !important;bottom:auto !important;order:200 !important;flex:none !important;margin:auto 0 0 !important;padding:8px 0 0 !important;background:transparent !important;pointer-events:auto !important;}
-body.os-framed #os-frame-nav button{flex:0 0 auto !important;min-width:0 !important;padding:10px 14px !important;}
-body.os-framed #os-frame-label{flex:1 1 auto !important;min-width:0 !important;overflow:hidden !important;text-overflow:ellipsis !important;white-space:nowrap !important;}
-/* D1 — FRAME 1 RE-COMPOSED: the big gauge alone, NO scale-to-fit.
-   In-flow chrome, compact: score (one 0 tile + label), gauge flexes to fill,
-   pills, toggle, nav row. The constellation is 100% of the gauge area; the
-   orbit is sized by ldLayoutNodes' framed branch (no fitGauge, frozen). */
-body.os-framed.os-frame-0 #os-hero-fit{padding:0 !important;}
-body.os-framed.os-frame-0 #os-score-elegant{flex:none !important;margin:0 auto !important;text-align:center !important;}
-body.os-framed.os-frame-0 #os-score-elegant .os-se-val{border:none !important;background:none !important;box-shadow:none !important;padding:0 !important;}
-body.os-framed.os-frame-0 #os-se-num{font-size:64px !important;}
-body.os-framed.os-frame-0 #os-se-num .window{height:64px !important;}
-body.os-framed.os-frame-0 #os-se-num .rd{height:64px !important;line-height:64px !important;font-size:64px !important;}
-body.os-framed.os-frame-0 #os-se-cap{font-size:19px !important;letter-spacing:.2em !important;margin:4px auto 0 !important;}
-body.os-framed.os-frame-0 #os-block-gauge{flex:1 1 auto !important;min-height:0 !important;height:auto !important;transform:none !important;display:flex !important;flex-direction:column !important;justify-content:center !important;overflow:hidden !important;padding:0 !important;}
-body.os-framed.os-frame-0 #os-constellation{flex:1 1 auto !important;min-height:0 !important;height:100% !important;}
-body.os-framed #os-constellation .os-ld-node{width:76px !important;height:76px !important;}
-@media(min-width:561px){body.os-framed #os-constellation .os-ld-node{width:88px !important;height:88px !important;}}
-body.os-framed.os-frame-0 #os-ld-timepills{flex:none !important;margin:8px auto 0 !important;}
-body.os-framed.os-frame-0 #os-ld-timepills button{min-height:40px !important;padding:6px 14px !important;}
-/* The PTS/%/MONEY toggle, compact: one row, 48px tall, capped width. */
-body.os-framed.os-frame-0 #os-pts-toggle{flex:none !important;display:flex !important;gap:8px !important;max-width:560px !important;width:100% !important;margin:8px auto 0 !important;}
-body.os-framed.os-frame-0 #os-pts-toggle > *{flex:1 1 0 !important;min-width:0 !important;min-height:48px !important;padding:8px 4px !important;font-size:19px !important;}
-body.os-framed.os-frame-0 #os-pts-toggle button{flex:1 1 0 !important;min-width:0 !important;min-height:48px !important;padding:8px 4px !important;font-size:19px !important;}
-/* D2 — STATS FRAME: one-row scrolling day strip, tiles without sub-lines. */
-body.os-framed #os-stats-frame h3{flex:none !important;}
-body.os-framed .os-day-strip{flex:none !important;flex-wrap:nowrap !important;overflow-x:auto !important;justify-content:flex-start !important;}
-body.os-framed .os-day-strip button{flex:none !important;}
-body.os-framed .os-stats-day{flex:none !important;margin:0 0 8px !important;}
-body.os-framed .os-stats-grid{flex:none !important;gap:6px !important;}
-body.os-framed .os-stat{padding:8px 4px !important;}
-body.os-framed .os-stat-s{display:none !important;}
-body.os-framed .os-stats-note{flex:none !important;margin:8px auto 0 !important;}
-/* D2 — FEATURED FRAME: ambassador stats as one 3-col row, why-lines cut,
-   so the Power Memory bar sits above the fold at 390 (D4 at 390). */
-body.os-framed #os-feat-panel h3{flex:none !important;}
-body.os-framed #os-feat-stats{display:grid !important;grid-template-columns:repeat(3,1fr) !important;gap:8px !important;flex:none !important;}
-body.os-framed #os-feat-stats .os-sl-why{display:none !important;}
-body.os-framed #os-feat-panel #os-power-memory{flex:none !important;margin:12px 0 0 !important;}
-/* D2 — SMART LINKS FRAME: funnel as one row, link list capped at 3 rows. */
-body.os-framed #os-ld-org > .ph-card.os-sl-board .os-funnel{flex-direction:row !important;gap:8px !important;}
-body.os-framed #os-ld-org > .ph-card.os-sl-board .os-funnel > *{flex:1 1 0 !important;min-width:0 !important;}
-body.os-framed #os-dash-links .os-link-row:nth-child(n+4){display:none !important;}
-/* D2 — WORLDS FRAME: boards without their mini-gauges (the hero gauge is the
-   gauge; the tiles carry the numbers), compact rows. */
-body.os-framed #os-boards-list{display:grid !important;gap:8px !important;flex:none !important;}
-body.os-framed #os-boards-list .os-sl-gauge-dial{display:none !important;}
-body.os-framed #os-boards-list .os-board{padding:10px 12px !important;}
-/* D2 — REPORTS FRAME: mini gauges capped, "Newest first" line cut. */
-body.os-framed #os-reports-board .os-sl-gauge-dial{max-width:110px !important;}
-body.os-framed #os-reports-board p:not(.os-reports-cta){display:none !important;}
-/* D6 — MAIL OVERLAY FULL-SCREEN AT 1440: the 860px cap is what made it a
-   left panel. Full viewport, opaque, children full width. */
-body.os-mail-open #os-mail-board{max-width:none !important;width:100% !important;width:100vw !important;left:0 !important;right:0 !important;margin:0 !important;border-radius:0 !important;background:#050607 !important;}
-body.os-mail-open #os-mail-board > *:not(.os-feed-x){max-width:none !important;width:100% !important;}
-/* D5 — DRILL: the view itself is the viewport (fixed, inset 0, own scroll);
-   the total is first + sticky (fix10) so it is in view on open at 1440;
-   the X is visibly the X itself, never visibility:hidden. */
-body.os-framed .os-sales-view,body.os-framed .os-invites-view,body.os-framed .os-shares-view,body.os-framed .os-joins-view,body.os-framed .os-notes-view,body.os-framed .os-comments-view,body.os-framed .os-likes-view,body.os-framed .os-creations-view,body.os-framed .os-saves-view,body.os-framed .os-smartlink-view{position:fixed !important;inset:0 !important;overflow-y:auto !important;}
-body.os-framed .os-sales-view.open .os-sales-x,body.os-framed .os-invites-view.open .os-invites-x,body.os-framed .os-shares-view.open .os-shares-x,body.os-framed .os-joins-view.open .os-joins-x,body.os-framed .os-notes-view.open .os-notes-x,body.os-framed .os-comments-view.open .os-comments-x,body.os-framed .os-likes-view.open .os-likes-x,body.os-framed .os-creations-view.open .os-creations-x,body.os-framed .os-saves-view.open .os-saves-x,body.os-framed .os-smartlink-view.open .os-smartlink-x{visibility:visible !important;opacity:1 !important;display:block !important;}
-/* D7 — staged toast for intercepted live destinations. */
-#os-fix11-toast{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:150px;z-index:12000;max-width:340px;background:#050607;color:#fff;font-size:17px;font-weight:700;text-align:center;padding:12px 16px;border-radius:14px;border:1.5px solid #8e24aa;box-shadow:0 12px 32px rgba(0,0,0,.8);}
-#os-fix11-toast.show{display:block;}
-
-</style>
-
-<script id="inner-frames-fix11-20261128-js">
-/* FIX11 2026-11-28 — frame-by-frame fix-back on fix10. Staged only. */
-(function(){
-'use strict';
-/* D1 — honest no-data score: a missing number shows 0 in digit tiles, never
-   dashes (Design Laws §4). Only the all-dash skeleton is replaced; real
-   digits are never touched. */
-function fixScore(){
-  try{
-    var n = document.getElementById('os-se-num'); if (!n) return;
-    var t = (n.textContent || '').replace(/[\s ]/g, '');
-    if (t !== '' && /^[\u2014\u2013-]+$/.test(t)) {
-      n.innerHTML = '<span class="os-skel-tile">0</span>';
-    }
-  }catch(e){}
-}
-setTimeout(fixScore, 800); setTimeout(fixScore, 2000); setTimeout(fixScore, 5000);
-try{
-  var _sn = document.getElementById('os-se-num');
-  if (_sn) new MutationObserver(function(){ setTimeout(fixScore, 60); }).observe(_sn, {childList:true, subtree:true, characterData:true});
-}catch(e){}
-/* D2 — the joins note, shortened so the Stats frame fits (same meaning). */
-try{
-  var _nt = document.querySelector('.os-stats-note');
-  if (_nt) _nt.textContent = 'Joins are connections — per-world counts above. A dash means no live source counts it yet.';
-}catch(e){}
-/* D3 — the frame nav owns its row: move it INTO the active frame whenever
-   the frame changes (fix10's showFrame is closure-private, so watch the
-   body class it sets). The nav is the flex column's last child. */
-var nav = document.getElementById('os-frame-nav');
-function moveNav(){
-  try{
-    if (!nav) return;
-    var on = document.querySelector('.os-frame-on');
-    if (on && nav.parentNode !== on) on.appendChild(nav);
-  }catch(e){}
-}
-moveNav();
-try{
-  new MutationObserver(function(){ setTimeout(moveNav, 30); }).observe(document.body, {attributes:true, attributeFilter:['class']});
-}catch(e){}
-/* D5 — drill total in view on open: when any drill opens, reset its scroll. */
-try{
-  var _dvs = document.querySelectorAll('.os-sales-view,.os-invites-view,.os-shares-view,.os-joins-view,.os-notes-view,.os-comments-view,.os-likes-view,.os-creations-view,.os-saves-view,.os-smartlink-view');
-  var _dObs = new MutationObserver(function(muts){
-    muts.forEach(function(m){
-      var v = m.target;
-      if (v.classList && v.classList.contains('open')) {
-        try{ v.scrollTop = 0; var st = v.querySelector('[class*="-stage"]'); if (st) st.scrollTop = 0; window.scrollTo(0,0); }catch(e){}
-      }
-    });
-  });
-  _dvs.forEach(function(view){ _dObs.observe(view, {attributes:true, attributeFilter:['class']}); });
-}catch(e){}
-/* D7 — bottom bar + every live link stays in the staged build, every run.
-   Capture phase, before any other handler: MAIL/ACTIVITY belong to fix10's
-   overlay handler (skip them); WORLDS jumps to the in-frame Worlds frame;
-   every other bottom segment and every absolute http(s) link shows a toast
-   instead of navigating. Runtime href removal backs the build-time removal. */
-var toast = document.createElement('div');
-toast.id = 'os-fix11-toast'; toast.setAttribute('role', 'status');
-document.body.appendChild(toast);
-var _toastT = null;
-function showToast(msg){
-  try{
-    toast.textContent = msg; toast.classList.add('show');
-    if (_toastT) clearTimeout(_toastT);
-    _toastT = setTimeout(function(){ toast.classList.remove('show'); }, 2600);
-  }catch(e){}
-}
-window._osFix11Toast = showToast;
-function closeOverlays(){
-  try{ document.body.classList.remove('os-feed-open'); document.body.classList.remove('os-mail-open'); }catch(e){}
-}
-document.addEventListener('click', function(e){
-  var t = e.target;
-  if (!t || !t.closest) return;
-  var seg = t.closest('#os-bottom3 [data-notif]');
-  if (seg) {
-    var k = seg.getAttribute('data-notif');
-    if (k === 'mail' || k === 'activity') return; /* fix10 owns these */
-    e.preventDefault(); e.stopPropagation();
-    var lbl = (seg.querySelector('.notif-lbl') || {}).textContent || k || 'This';
-    lbl = String(lbl).trim();
-    if (k === 'spaces') { closeOverlays(); if (typeof window._osShowFrame === 'function') window._osShowFrame(4); }
-    else { closeOverlays(); showToast('Staged preview — ' + lbl + ' opens on the live Dashboard.'); }
-    return;
-  }
-  var ext = t.closest('a[href^="http"]');
-  if (ext) { e.preventDefault(); e.stopPropagation(); showToast('Staged preview — links open on the live Dashboard.'); }
-}, true);
-['plus','mail','activity','spaces','eco','plusR'].forEach(function(k){
-  try{
-    var seg = document.querySelector('#os-bottom3 [data-notif="'+k+'"]');
-    if (!seg) return;
-    seg.removeAttribute('href');
-    seg.setAttribute('role','button'); seg.setAttribute('tabindex','0');
-  }catch(e){}
-});
-/* Re-run the orbit layout now the flex box exists (ldLayoutNodes re-runs on
-   its own ticks too; the resize nudge covers the first paint). */
-setTimeout(function(){ try{ window.dispatchEvent(new Event('resize')); }catch(e){} }, 600);
-setTimeout(function(){ try{ window.dispatchEvent(new Event('resize')); }catch(e){} }, 2000);
-})();
-</script>
-
-</body>), so both controls exist when it runs.
+   rail HTML (just before </body>), so both controls exist when it runs.
    Scoped to ONLY these two controls, handler bodies harvested verbatim
    from L10955 (x) and L10976 (Settings row). A re-run of the whole closers
    IIFE would double-bind the left x, expanders, eco-plus and rail links
@@ -33391,4 +33210,197 @@ try{
 })();
 
 </script>
+<style id="inner-frames-fix11-20261128-css">
+/* ================= FIX11 2026-11-28 — frame-by-frame, fit first. Staged only. ================= */
+/* D2+D3 — EVERY FRAME FITS ITS VIEWPORT, NAV OWNS ITS ROW.
+   The frame is a 100svh flex column; the nav is moved INTO the active frame
+   by the fix11 script (last child, margin-top:auto) so it is a real row,
+   never a fixed overlay colliding with content. Bottom padding reserves only
+   the fixed bottom bar. */
+body.os-framed .os-frame-on{display:flex !important;flex-direction:column !important;height:100svh !important;min-height:100svh !important;max-height:100svh !important;overflow:hidden !important;box-sizing:border-box !important;padding:12px 12px 104px !important;}
+@media(min-width:561px){body.os-framed .os-frame-on{padding:12px 16px 140px !important;}}
+body.os-framed #os-frame-nav{position:static !important;left:auto !important;right:auto !important;bottom:auto !important;order:200 !important;flex:none !important;margin:auto 0 0 !important;padding:8px 0 0 !important;background:transparent !important;pointer-events:auto !important;}
+body.os-framed #os-frame-nav button{flex:0 0 auto !important;min-width:0 !important;padding:10px 14px !important;}
+body.os-framed #os-frame-label{flex:1 1 auto !important;min-width:0 !important;overflow:hidden !important;text-overflow:ellipsis !important;white-space:nowrap !important;}
+/* D1 — FRAME 1 RE-COMPOSED: the big gauge alone, NO scale-to-fit.
+   In-flow chrome, compact: score (one 0 tile + label), gauge flexes to fill,
+   pills, toggle, nav row. The constellation is 100% of the gauge area; the
+   orbit is sized by ldLayoutNodes' framed branch (no fitGauge, frozen). */
+body.os-framed.os-frame-0 #os-hero-fit{padding:0 !important;}
+body.os-framed.os-frame-0 #os-score-elegant{flex:none !important;margin:0 auto !important;text-align:center !important;}
+body.os-framed.os-frame-0 #os-score-elegant .os-se-val{border:none !important;background:none !important;box-shadow:none !important;padding:0 !important;}
+body.os-framed.os-frame-0 #os-se-num{font-size:64px !important;}
+body.os-framed.os-frame-0 #os-se-num .window{height:64px !important;}
+body.os-framed.os-frame-0 #os-se-num .rd{height:64px !important;line-height:64px !important;font-size:64px !important;}
+body.os-framed.os-frame-0 #os-se-cap{font-size:19px !important;letter-spacing:.2em !important;margin:4px auto 0 !important;}
+body.os-framed.os-frame-0 #os-block-gauge{flex:1 1 auto !important;min-height:0 !important;height:auto !important;transform:none !important;display:flex !important;flex-direction:column !important;justify-content:center !important;overflow:hidden !important;padding:0 !important;}
+body.os-framed.os-frame-0 #os-constellation{flex:1 1 auto !important;min-height:0 !important;height:100% !important;}
+body.os-framed #os-constellation .os-ld-node{width:76px !important;height:76px !important;}
+@media(min-width:561px){body.os-framed #os-constellation .os-ld-node{width:88px !important;height:88px !important;}}
+/* D1b — ORB CONTENT SHRUNK (framed only): with live data the orb digit
+   tiles ("1 872") are ~125px wide and overflow the 76px disc, clipping at
+   the viewport edges and piling onto the dial. 26px digits + 20px tiles keep
+   the widest honest content inside the disc, so the ring reads whole. */
+body.os-framed #os-constellation .os-ld-node .os-mini-num.orbnum{gap:2px !important;}
+body.os-framed #os-constellation .os-ld-node .os-mini-num.orbnum .os-mini-tile{width:20px !important;border-radius:5px !important;}
+body.os-framed #os-constellation .os-ld-node .os-mini-num.orbnum .os-mini-tile .rd{height:30px !important;line-height:30px !important;font-size:26px !important;}
+body.os-framed #os-constellation .os-ld-node .os-mini-num.orbnum .os-mini-tile .cap{height:4px !important;}
+body.os-framed #os-constellation .os-ld-node .os-mini-num.orbnum .os-mini-tile.dot{width:8px !important;}
+body.os-framed #os-constellation .os-ld-node .os-mini-num.orbnum .os-mini-gap{width:4px !important;}
+body.os-framed #os-constellation .os-ld-node .os-ld-lbl{font-size:11px !important;}
+body.os-framed #os-constellation .os-ld-node .os-ld-n{font-size:17px !important;}
+body.os-framed.os-frame-0 #os-ld-timepills{flex:none !important;margin:8px auto 0 !important;}
+body.os-framed.os-frame-0 #os-ld-timepills button{min-height:40px !important;padding:6px 14px !important;}
+/* The PTS/%/MONEY toggle, compact: one row, 48px tall, capped width. */
+body.os-framed.os-frame-0 #os-pts-toggle{flex:none !important;display:flex !important;gap:8px !important;max-width:560px !important;width:100% !important;margin:8px auto 0 !important;}
+body.os-framed.os-frame-0 #os-pts-toggle > *{flex:1 1 0 !important;min-width:0 !important;min-height:48px !important;padding:8px 4px !important;font-size:19px !important;}
+body.os-framed.os-frame-0 #os-pts-toggle button{flex:1 1 0 !important;min-width:0 !important;min-height:48px !important;padding:8px 4px !important;font-size:19px !important;}
+/* D2 — STATS FRAME: one-row scrolling day strip, tiles without sub-lines. */
+body.os-framed #os-stats-frame h3{flex:none !important;}
+body.os-framed .os-day-strip{flex:none !important;flex-wrap:nowrap !important;overflow-x:auto !important;justify-content:flex-start !important;}
+body.os-framed .os-day-strip button{flex:none !important;}
+body.os-framed .os-stats-day{flex:none !important;margin:0 0 8px !important;}
+body.os-framed .os-stats-grid{flex:none !important;gap:6px !important;}
+body.os-framed .os-stat{padding:8px 4px !important;}
+body.os-framed .os-stat-s{display:none !important;}
+body.os-framed .os-stats-note{flex:none !important;margin:8px auto 0 !important;}
+/* D2 — FEATURED FRAME: ambassador stats as one 3-col row, why-lines cut,
+   so the Power Memory bar sits above the fold at 390 (D4 at 390). */
+body.os-framed #os-feat-panel h3{flex:none !important;}
+body.os-framed #os-feat-stats{display:grid !important;grid-template-columns:repeat(3,1fr) !important;gap:8px !important;flex:none !important;}
+body.os-framed #os-feat-stats .os-sl-why{display:none !important;}
+body.os-framed #os-feat-panel #os-power-memory{flex:none !important;margin:12px 0 0 !important;}
+/* D2 — SMART LINKS FRAME: funnel as one row, link list capped at 3 rows. */
+body.os-framed #os-ld-org > .ph-card.os-sl-board .os-funnel{flex-direction:row !important;gap:8px !important;}
+body.os-framed #os-ld-org > .ph-card.os-sl-board .os-funnel > *{flex:1 1 0 !important;min-width:0 !important;}
+body.os-framed #os-dash-links .os-link-row:nth-child(n+4){display:none !important;}
+/* D2 — WORLDS FRAME: boards without their mini-gauges (the hero gauge is the
+   gauge; the tiles carry the numbers), compact rows. */
+body.os-framed #os-boards-list{display:grid !important;gap:8px !important;flex:none !important;}
+body.os-framed #os-boards-list .os-sl-gauge-dial{display:none !important;}
+body.os-framed #os-boards-list .os-board{padding:10px 12px !important;}
+/* D2 — REPORTS FRAME: mini gauges capped, "Newest first" line cut. */
+body.os-framed #os-reports-board .os-sl-gauge-dial{max-width:110px !important;}
+body.os-framed #os-reports-board p:not(.os-reports-cta){display:none !important;}
+/* D6 — MAIL OVERLAY FULL-SCREEN AT 1440: the 860px cap is what made it a
+   left panel. Full viewport, opaque, children full width. */
+body.os-mail-open #os-mail-board{max-width:none !important;width:100% !important;width:100vw !important;left:0 !important;right:0 !important;margin:0 !important;border-radius:0 !important;background:#050607 !important;}
+body.os-mail-open #os-mail-board > *:not(.os-feed-x){max-width:none !important;width:100% !important;}
+/* D5 — DRILL: the view itself is the viewport (fixed, inset 0, own scroll);
+   the total is first + sticky (fix10) so it is in view on open at 1440;
+   the X is visibly the X itself, never visibility:hidden. */
+body.os-framed .os-sales-view,body.os-framed .os-invites-view,body.os-framed .os-shares-view,body.os-framed .os-joins-view,body.os-framed .os-notes-view,body.os-framed .os-comments-view,body.os-framed .os-likes-view,body.os-framed .os-creations-view,body.os-framed .os-saves-view,body.os-framed .os-smartlink-view{position:fixed !important;inset:0 !important;overflow-y:auto !important;}
+body.os-framed .os-sales-view.open .os-sales-x,body.os-framed .os-invites-view.open .os-invites-x,body.os-framed .os-shares-view.open .os-shares-x,body.os-framed .os-joins-view.open .os-joins-x,body.os-framed .os-notes-view.open .os-notes-x,body.os-framed .os-comments-view.open .os-comments-x,body.os-framed .os-likes-view.open .os-likes-x,body.os-framed .os-creations-view.open .os-creations-x,body.os-framed .os-saves-view.open .os-saves-x,body.os-framed .os-smartlink-view.open .os-smartlink-x{visibility:visible !important;opacity:1 !important;display:block !important;}
+/* D7 — staged toast for intercepted live destinations. */
+#os-fix11-toast{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:150px;z-index:12000;max-width:340px;background:#050607;color:#fff;font-size:17px;font-weight:700;text-align:center;padding:12px 16px;border-radius:14px;border:1.5px solid #8e24aa;box-shadow:0 12px 32px rgba(0,0,0,.8);}
+#os-fix11-toast.show{display:block;}
+
+</style>
+
+<script id="inner-frames-fix11-20261128-js">
+/* FIX11 2026-11-28 — frame-by-frame fix-back on fix10. Staged only. */
+(function(){
+'use strict';
+/* D1 — honest no-data score: a missing number shows 0 in digit tiles, never
+   dashes (Design Laws §4). Only the all-dash skeleton is replaced; real
+   digits are never touched. */
+function fixScore(){
+  try{
+    var n = document.getElementById('os-se-num'); if (!n) return;
+    var t = (n.textContent || '').replace(/[\s ]/g, '');
+    if (t !== '' && /^[\u2014\u2013-]+$/.test(t)) {
+      n.innerHTML = '<span class="os-skel-tile">0</span>';
+    }
+  }catch(e){}
+}
+setTimeout(fixScore, 800); setTimeout(fixScore, 2000); setTimeout(fixScore, 5000);
+try{
+  var _sn = document.getElementById('os-se-num');
+  if (_sn) new MutationObserver(function(){ setTimeout(fixScore, 60); }).observe(_sn, {childList:true, subtree:true, characterData:true});
+}catch(e){}
+/* D2 — the joins note, shortened so the Stats frame fits (same meaning). */
+try{
+  var _nt = document.querySelector('.os-stats-note');
+  if (_nt) _nt.textContent = 'Joins are connections — per-world counts above. A dash means no live source counts it yet.';
+}catch(e){}
+/* D3 — the frame nav owns its row: move it INTO the active frame whenever
+   the frame changes (fix10's showFrame is closure-private, so watch the
+   body class it sets). The nav is the flex column's last child. */
+var nav = document.getElementById('os-frame-nav');
+function moveNav(){
+  try{
+    if (!nav) return;
+    var on = document.querySelector('.os-frame-on');
+    if (on && nav.parentNode !== on) on.appendChild(nav);
+  }catch(e){}
+}
+moveNav();
+try{
+  new MutationObserver(function(){ setTimeout(moveNav, 30); }).observe(document.body, {attributes:true, attributeFilter:['class']});
+}catch(e){}
+/* D5 — drill total in view on open: when any drill opens, reset its scroll. */
+try{
+  var _dvs = document.querySelectorAll('.os-sales-view,.os-invites-view,.os-shares-view,.os-joins-view,.os-notes-view,.os-comments-view,.os-likes-view,.os-creations-view,.os-saves-view,.os-smartlink-view');
+  var _dObs = new MutationObserver(function(muts){
+    muts.forEach(function(m){
+      var v = m.target;
+      if (v.classList && v.classList.contains('open')) {
+        try{ v.scrollTop = 0; var st = v.querySelector('[class*="-stage"]'); if (st) st.scrollTop = 0; window.scrollTo(0,0); }catch(e){}
+      }
+    });
+  });
+  _dvs.forEach(function(view){ _dObs.observe(view, {attributes:true, attributeFilter:['class']}); });
+}catch(e){}
+/* D7 — bottom bar + every live link stays in the staged build, every run.
+   Capture phase, before any other handler: MAIL/ACTIVITY belong to fix10's
+   overlay handler (skip them); WORLDS jumps to the in-frame Worlds frame;
+   every other bottom segment and every absolute http(s) link shows a toast
+   instead of navigating. Runtime href removal backs the build-time removal. */
+var toast = document.createElement('div');
+toast.id = 'os-fix11-toast'; toast.setAttribute('role', 'status');
+document.body.appendChild(toast);
+var _toastT = null;
+function showToast(msg){
+  try{
+    toast.textContent = msg; toast.classList.add('show');
+    if (_toastT) clearTimeout(_toastT);
+    _toastT = setTimeout(function(){ toast.classList.remove('show'); }, 2600);
+  }catch(e){}
+}
+window._osFix11Toast = showToast;
+function closeOverlays(){
+  try{ document.body.classList.remove('os-feed-open'); document.body.classList.remove('os-mail-open'); }catch(e){}
+}
+document.addEventListener('click', function(e){
+  var t = e.target;
+  if (!t || !t.closest) return;
+  var seg = t.closest('#os-bottom3 [data-notif]');
+  if (seg) {
+    var k = seg.getAttribute('data-notif');
+    if (k === 'mail' || k === 'activity') return; /* fix10 owns these */
+    e.preventDefault(); e.stopPropagation();
+    var lbl = (seg.querySelector('.notif-lbl') || {}).textContent || k || 'This';
+    lbl = String(lbl).trim();
+    if (k === 'spaces') { closeOverlays(); if (typeof window._osShowFrame === 'function') window._osShowFrame(4); }
+    else { closeOverlays(); showToast('Staged preview — ' + lbl + ' opens on the live Dashboard.'); }
+    return;
+  }
+  var ext = t.closest('a[href^="http"]');
+  if (ext) { e.preventDefault(); e.stopPropagation(); showToast('Staged preview — links open on the live Dashboard.'); }
+}, true);
+['plus','mail','activity','spaces','eco','plusR'].forEach(function(k){
+  try{
+    var seg = document.querySelector('#os-bottom3 [data-notif="'+k+'"]');
+    if (!seg) return;
+    seg.removeAttribute('href');
+    seg.setAttribute('role','button'); seg.setAttribute('tabindex','0');
+  }catch(e){}
+});
+/* Re-run the orbit layout now the flex box exists (ldLayoutNodes re-runs on
+   its own ticks too; the resize nudge covers the first paint). */
+setTimeout(function(){ try{ window.dispatchEvent(new Event('resize')); }catch(e){} }, 600);
+setTimeout(function(){ try{ window.dispatchEvent(new Event('resize')); }catch(e){} }, 2000);
+})();
+</script>
+
 </body></html>
