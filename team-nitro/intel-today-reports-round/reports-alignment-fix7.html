@@ -5407,6 +5407,35 @@ try {
       };
     }
   } catch(e){}
+  /* (7b) The strip above is too late on its own: the browser fires the
+     broken request the moment the image enters the DOM, before the render
+     returns. So the undefined source is stopped BEFORE it renders — any
+     image descriptor without a source becomes a transparent 1x1 pixel
+     (no request, blank slot, nothing invented). Two producers are wrapped:
+     depthThirdsFor (its picture fallback is undefined when the day has no
+     pictures) and imgForImgThird (its fall-through returns the
+     descriptor's own undefined source). */
+  try {
+    var __rp7PX = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+    if (typeof depthThirdsFor === 'function') {
+      var __rp7DTF = depthThirdsFor;
+      depthThirdsFor = function(){
+        var t = __rp7DTF.apply(this, arguments);
+        if (t && t.length) for (var i = 0; i < t.length; i++) {
+          var d = t[i];
+          if (d && (d.kind === 'img' || d.kind === 'dimg') && !d.src) d.src = __rp7PX;
+        }
+        return t;
+      };
+    }
+    if (typeof imgForImgThird === 'function') {
+      var __rp7IIT = imgForImgThird;
+      imgForImgThird = function(){
+        var s = __rp7IIT.apply(this, arguments);
+        return s ? s : __rp7PX;
+      };
+    }
+  } catch(e){}
   /* (Keeper) Footer pill for Nov 27 — the footer listed only Nov 22/23/24.
      Ruby is Friday's colour (laws §3.3). The fix5 capture listener routes
      the day click in place, no reload. */
