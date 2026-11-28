@@ -13,10 +13,10 @@
    https://naya-proof-host.nayapower.workers.dev/?file=TEAM-NITRO%2Fofficial-template-20261123%2Fbusiness-finish-20261123%2Fsettings-2%2Fbusiness-settings2.html&ref=settings-fix13-20261127
    (sha 5d06172f...), never redesigned:
    - .bd-phone = Settings .stage (FIX7.1): width min(430px,100vw-48px),
-     height min(852px,100dvh-52px), aspect-ratio 393/852, margin 40px auto
+     height min(852px,100vh-52px), aspect-ratio 393/852, margin 40px auto
      12px, radius 58px, shadow 0 40px 90px + 0 12px 32px; ::before is the
      Dynamic Island (104x22, camera dot at 86%), ::after the home bar
-     (120x5 white .85). Phone width: margin 0, 100vw x 100dvh, aspect auto.
+     (120x5 white .85). Phone width: margin 0, 100vw x 100vh, aspect auto.
    - .bd-inner = Settings .inner: chrome border via padding-box/border-box
      linear-gradient(135deg,#f4f6f9 0%,#c7ccd6 16%,#787d88 34%,#eef1f5 52%,
      #969ca7 70%,#dfe3ea 86%,#6d727c 100%), border-width 11px, top 28px,
@@ -25,17 +25,19 @@
    - .bd-foot = Settings .sr-q-foot graphite board: repeating 45deg/-45deg
      weave + linear-gradient(135deg,#3a3a3a,#0a0a0a 40%,#2c2c2c), radius
      20px, inset top light + inset bottom shade.
-   - .bd-ball = Settings .sr-q-n + .sr-gem: brushed aluminum conic ring
-     (from 210deg,#fdfdfd,#9a9a9a,#e8e8e8,#5a5a5a,#d5d5d5,#8a8a8a,#fdfdfd),
-     black marble centre (radial at 32% 26%, #55555f/#232329/#0b0b11/
-     #050607), the REAL marble-sphere image as the spin layer
-     (var(--ball), harvested webp, 512x512, sha d5890238...), white
-     Marcellus N 62px, gloss ellipse, ENTER label 17px .34em, 48px arrows
-     (.sr-q-arrow verbatim). Inside light stays, slowed (spin 24s, orbit
-     180s, arc 240s counter-rotating, edge energy eased).
-   - The diamond in the middle is the real faceted mini-diamond SVG on the
-     orbit and on the end jewel divider (the ball's own centre is the real
-     marble image now — the Settings N — which supersedes the SVG facets).
+   - .bd-ball = THE FAMILY ORB (FIX2, 2026-11-28): the NayaNET Element
+     Family ball, taken verbatim from the locked vault — the same marble
+     stone (byte-identical to the Settings fix13 webp, sha d5890238...),
+     one checkered rim flowing counter-clockwise, white flow clockwise,
+     fixed N glyph, cast shadow + white halo. The old Settings ring /
+     spin layer / orbit jewel construction is superseded whole.
+   - The end-grid buttons are the family's ONE BUTTON (.btn-obs, obsidian,
+     32px N orb set in); the I button is the family info orb, the share
+     button the family plus orb, the foot arrows the family chevR orb.
+     The boards (.bd-card/.bd-reveal-card/.bd-guide-card) carry the
+     family's graphite + flowing edge + board-within-a-board.
+   - The diamond in the middle is the real faceted mini-diamond SVG on
+     the end jewel divider only (the orbit jewel went with the old ball).
    Laws: one light top-left 135deg, shadows down-right, inside board black
    #050607, no glow inside, text Marcellus white 25/19/17, no gray text,
    deep palette only, press = scale .97, alive on hover/touch. No pink
@@ -54,7 +56,14 @@
 #fpWalk{max-width:480px;padding:0 0 16px;margin:0 auto}
 /* FIX4 — THE PHONE, Settings .stage verbatim. Alive on touch: the whole
    phone lifts on hover and presses in on tap, like a real thing. */
-.bd-phone{position:relative;display:flex;flex-direction:column;width:min(430px,calc(100vw - 48px));height:min(852px,calc(100dvh - 52px));aspect-ratio:393/852;margin:40px auto 12px;border-radius:58px;box-shadow:0 40px 90px rgba(0,0,0,.85),0 12px 32px rgba(0,0,0,.6);transition:transform .3s ease,box-shadow .3s ease}
+/* FIX2 (walkthrough alignment 2026-11-28) — DETERMINISTIC FRAME.
+   The phone height used the dynamic viewport-height unit: on a phone
+   the URL bar showing/hiding changes it between loads at the same
+   window size, so Q4's last field was fully in view on some loads
+   and below the fold on others. 100vh is the stable layout viewport
+   — same window, same height, every load. Both phone-height rules
+   (desktop + phone-width) use vh now; nothing else changes. */
+.bd-phone{position:relative;display:flex;flex-direction:column;width:min(430px,calc(100vw - 48px));height:min(852px,calc(100vh - 52px));aspect-ratio:393/852;margin:40px auto 12px;border-radius:58px;box-shadow:0 40px 90px rgba(0,0,0,.85),0 12px 32px rgba(0,0,0,.6);transition:transform .3s ease,box-shadow .3s ease}
 .bd-phone:hover{transform:translateY(-4px);box-shadow:0 48px 100px rgba(0,0,0,.85),0 16px 36px rgba(0,0,0,.6),0 0 40px rgba(142,36,170,.25)}
 .bd-phone:active{transform:scale(.985)}
 .bd-phone::before{content:"";position:absolute;left:50%;transform:translateX(-50%);top:5px;width:104px;height:22px;border-radius:999px;z-index:60;pointer-events:none;background:radial-gradient(circle at 86% 50%,#16263f 0 4px,#050607 5px),#000;box-shadow:inset 0 0 0 1px rgba(255,255,255,.09),0 2px 6px rgba(0,0,0,.6)}
@@ -65,7 +74,11 @@
 .bd-inner::before{content:"";position:absolute;right:1px;top:170px;width:3px;height:88px;border-radius:3px;z-index:5;pointer-events:none;background:linear-gradient(135deg,#f4f6f9,#787d88 50%,#dfe3ea);box-shadow:0 2px 8px rgba(0,0,0,.7),0 0 6px rgba(255,255,255,.35)}
 .bd-inner::after{content:"";position:absolute;left:1px;top:150px;width:3px;height:56px;border-radius:3px;z-index:5;pointer-events:none;background:linear-gradient(135deg,#f4f6f9,#787d88 50%,#dfe3ea);box-shadow:0 72px 0 0 #c7ccd6,0 2px 8px rgba(0,0,0,.7)}
 .bd-bgpic{position:absolute;inset:0;z-index:0;opacity:0;transition:opacity .45s ease;pointer-events:none}
-.bd-bgpic img{display:block;width:100%;height:100%;object-fit:cover}
+/* FIX2 — the poster reads WHOLE: object-fit:cover cropped the picture's
+   baked-in text at the right edge ("ONLY YOU HO[LD] THE KEY",
+   "ANSWERS CON…"). contain shows the whole poster, letterboxed on the
+   stage's own black — nothing is cut. */
+.bd-bgpic img{display:block;width:100%;height:100%;object-fit:contain}
 .bd-phone.bd-revealed .bd-bgpic,.bd-phone.bd-peeking .bd-bgpic{opacity:1}
 .bd-statusbar{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:14px 20px 6px;color:#fff;font-size:17px}
 /* FIX1 D5 — slide header, on every walk step: his emblem top-left, Naya's
@@ -105,17 +118,22 @@
    INSIDE the phone, never a pop-up. */
 .bd-phone.bd-phase-pic .bd-input{display:none}
 .bd-phone.bd-phase-pic .bd-bgpic{opacity:1}
-/* FIX6 D6 — the picture's baked-in kicker ("HOW SMART MATCH WOR[KS]")
-   sat under the top-right I button. In the pic phase the picture now
-   starts 120px lower, so its top text clears the I button and reads
-   whole; the I button itself stays top-right, where it belongs. */
-.bd-phone.bd-phase-pic .bd-bgpic{transform:translateY(120px)}
+/* FIX2 — SUPERSEDES FIX6 D6's translateY(120px): with the poster shown
+   whole (object-fit:contain above), shoving the picture down 120px
+   pushed portrait posters out the bottom. Instead the picture's box
+   starts 48px down — just below the top-right I button (8px + 36px) —
+   so the poster's baked-in kicker clears the button AND the whole
+   poster still reads, top to bottom, inside the stage. */
+.bd-phone.bd-phase-pic .bd-bgpic{top:48px}
 .bd-face{display:block;width:64px;height:64px;margin:2px auto 10px;object-fit:cover;border-radius:50%;border:2px solid #8e24aa;box-shadow:0 0 16px rgba(142,36,170,.55),0 4px 10px rgba(0,0,0,.6)}
 .bd-info-text{font-family:Marcellus,Georgia,serif;font-size:19px;line-height:1.6;color:#fff;margin:12px 0;text-align:center}
 .bd-info-text[hidden]{display:none!important}
-.bd-info-btn{position:absolute;top:8px;right:12px;z-index:6;width:36px;height:36px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#3a3a42,#050607 70%);border:1.5px solid rgba(255,255,255,.9);color:#fff;font-family:Georgia,serif;font-style:italic;font-weight:700;font-size:20px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 14px rgba(0,0,0,.65),0 0 14px rgba(255,255,255,.35),inset 0 1px 0 rgba(255,255,255,.4);transition:transform .1s,box-shadow .3s ease}
-.bd-info-btn:hover{transform:translateY(-2px);box-shadow:0 8px 16px rgba(0,0,0,.65),0 0 20px rgba(255,255,255,.5),inset 0 1px 0 rgba(255,255,255,.4)}
-.bd-info-btn:active{transform:scale(.95)}
+/* FIX2 FAMILY — the I button is the family info orb (data-orb="info"):
+   the same ball as the N, 36px, carrying the info glyph. The old italic-i
+   disc is gone; the press lives on the family orb (bindSurge), never on
+   a :hover/:active rule of its own. */
+.bd-info-btn{position:absolute;top:8px;right:12px;z-index:6;width:36px;height:36px;border:none;background:none;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.bd-info-btn .orb{--s:36px}
 .bd-guide{position:absolute;inset:0;z-index:8;display:flex;flex-direction:column;justify-content:center;padding:20px;background:rgba(2,3,10,.97)}
 .bd-guide[hidden]{display:none!important}
 .bd-guide-card{position:relative;background:linear-gradient(135deg,#0d0d13,#050607 55%);border-radius:22px;padding:24px 20px;box-shadow:0 18px 36px rgba(0,0,0,.75),0 0 0 1.5px rgba(255,255,255,.85),0 0 28px rgba(255,255,255,.25);text-align:center;max-height:100%;overflow-y:auto}
@@ -180,12 +198,19 @@
 .bd-video-fallback{font-size:17px;margin:8px 0 0;text-align:center}
 .bd-video-fallback a{color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.9)}
 .bd-has-video .bd-kicker,.bd-has-video .fp-walk-q,.bd-has-video .fp-walk-progress,.bd-has-video .fp-walk-hint{text-shadow:0 2px 8px rgba(0,0,0,.9)}
-.bd-reveal{position:absolute;inset:0;z-index:3;display:none;flex-direction:column;justify-content:flex-end;padding:12px 16px 14px;pointer-events:none}
+.bd-reveal{position:absolute;inset:0;z-index:9;display:none;flex-direction:column;justify-content:flex-end;padding:12px 16px 14px;pointer-events:none}
 .bd-phone.bd-revealed .bd-reveal{display:flex}
 /* FIX5 — the reveal card is obsidian black with white writing now, like
    every board — no white card, no dark text, no pink kicker. */
 /* FIX8 R1 — the reveal card was a flex column with justify-content:center + overflow-y:auto: with overflowing content the flex centring pushed the head above the scrollable area (Promise heading at y=-67, scrollTop=0 could not reach it). The guide card is a plain block with overflow-y:auto and starts at the top — the reveal now does the same: block layout, content anchored to the top, long text scrolls from the top. */ .bd-reveal-card{position:relative;pointer-events:auto;max-height:64%;overflow-y:auto;background:linear-gradient(135deg,#0d0d13,#050607 55%);border-radius:22px;padding:20px 18px;box-shadow:0 16px 32px rgba(0,0,0,.6),0 0 0 1.5px rgba(255,255,255,.85),0 0 28px rgba(255,255,255,.25);text-align:center}
-.bd-reveal-x{position:absolute;top:10px;right:12px;width:36px;height:36px;border-radius:50%;background:#050607;border:1.5px solid rgba(255,255,255,.85);color:#fff;font-size:22px;line-height:1;cursor:pointer;box-shadow:0 6px 14px rgba(0,0,0,.6)}
+/* FIX2 — the X stays VISIBLE on every example slide: it was
+   position:absolute inside the scrolling reveal card, so on long
+   examples it scrolled away with the content, and the overlay sat
+   under the I button's layer (z-index 3 vs 6). It is position:sticky
+   now — pinned to the card's top while the text scrolls beneath it —
+   on a solid obsidian disc with a white ring, above the I button
+   (the reveal itself is z-index 9 now). */
+.bd-reveal-x{position:sticky;top:10px;display:flex;align-items:center;justify-content:center;margin:0 0 0 auto;z-index:5;width:36px;height:36px;border-radius:50%;background:#050607;border:1.5px solid rgba(255,255,255,.85);color:#fff;font-size:22px;line-height:1;cursor:pointer;box-shadow:0 6px 14px rgba(0,0,0,.6),0 0 0 1.5px rgba(255,255,255,.85)}
 .bd-reveal.bd-anim .bd-reveal-card{animation:bdUnfold .6s ease both}
 @keyframes bdUnfold{from{transform:perspective(900px) rotateX(-68deg) scale(.92);opacity:0}to{transform:perspective(900px) rotateX(0) scale(1);opacity:1}}
 .bd-reveal-kicker{font-size:17px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:#fff;margin:0 0 10px;padding-right:44px}
@@ -201,37 +226,26 @@
 .bd-foot{position:relative;z-index:2;flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:6px;margin:0 12px 12px;background-color:#0a0a0a;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.08) 0 2px,transparent 2px 8px),repeating-linear-gradient(-45deg,rgba(255,255,255,.06) 0 2px,transparent 2px 8px),linear-gradient(135deg,#55555a,#1c1c1f 28%,#3f3f44 52%,#0a0a0a 78%,#4a4a4f);border-radius:20px;padding:12px 12px 10px;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 -8px 16px rgba(0,0,0,.7)}
 .bd-chin-label{font-size:17px;font-weight:800;letter-spacing:.18em;white-space:nowrap;color:#fff}
 .bd-foot-arrows{display:flex;align-items:center;justify-content:space-between;width:100%;max-width:280px}
-.bd-arrow{flex:0 0 auto;width:48px;height:48px;min-width:0;padding:0;border-radius:50%;background:#050607;border:1.5px solid rgba(255,255,255,.65);color:#fff;font-size:28px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.6);transition:transform .1s,box-shadow .3s ease,border-color .3s ease}
-.bd-arrow:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(0,0,0,.6),0 0 22px rgba(142,36,170,.55);border-color:#8e24aa}
-.bd-arrow:active{transform:scale(.97)}
-/* FIX4 — THE BALL, Settings .sr-q-n + .sr-gem verbatim: brushed aluminum
-   ring, black marble centre, the REAL marble-sphere image spinning slow
-   (var(--ball), 24s), white Marcellus N, gloss. The purple arc flowing
-   around the edge is the second ring (::before, 240s counter-rotating)
-   and the orbit ring with the real mini-diamond jewel — edge energy eased
-   a little, inside light kept and slowed, never killed. */
-.bd-ball{flex:0 0 auto;width:132px;height:132px;min-width:0;max-width:none;padding:6px;border:none;border-radius:50%;background:conic-gradient(from 210deg,#fdfdfd,#9a9a9a,#e8e8e8,#5a5a5a,#d5d5d5,#8a8a8a,#fdfdfd);box-shadow:0 14px 28px rgba(0,0,0,.75),0 0 26px rgba(142,36,170,.5),inset 0 2px 4px rgba(255,255,255,.9);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;position:relative;transition:transform .1s,box-shadow .3s ease;animation:bdFloaty 5.5s ease-in-out infinite}
+/* FIX2 FAMILY — the foot arrows are the family chevR orb (36px): the same
+   ball, the chevron glyph. Back mirrors it (scaleX(-1)) — the family
+   carries chevR only, and the mirror is the standard back use. The press
+   lives on the family orb (bindSurge). */
+.bd-arrow{flex:0 0 auto;width:48px;height:48px;min-width:0;padding:0;border:none;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.bd-arrow .orb{--s:36px}
+.bd-chev-flip .orb .glyph svg{transform:scaleX(-1)}
+/* FIX2 FAMILY — THE BALL IS THE FAMILY ORB (family-orb.css, taken
+   verbatim from the locked vault). The Settings fix13 construction it
+   replaces — brushed aluminum conic ring, spin layer, Marcellus N, orbit
+   ring + mini-diamond jewel — is superseded whole: the family's orb
+   carries the SAME marble (byte-identical stone, see the extraction
+   proof), the one checkered rim flowing counter-clockwise, the white
+   flow clockwise, the fixed N glyph. The press lives on the family orb
+   (bindSurge: .pressing + ripple), never on a rule of this button's own.
+   The gentle float stays, on the BUTTON — the family's orb owns its own
+   transform, so the float and the press never fight. */
+.bd-ball{flex:0 0 auto;min-width:0;max-width:none;cursor:pointer;position:relative;animation:bdFloaty 5.5s ease-in-out infinite}
+.bd-ball .orb{--s:132px}
 @keyframes bdFloaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
-.bd-ball::before{content:"";position:absolute;inset:-11px;border-radius:50%;padding:1.5px;background:conic-gradient(from 0deg,transparent 0deg,rgba(142,36,170,.85) 40deg,transparent 90deg,transparent 180deg,rgba(142,36,170,.4) 220deg,transparent 270deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;animation:bdOrbit2 240s linear infinite reverse;pointer-events:none}
-@keyframes bdOrbit2{from{transform:rotate(0)}to{transform:rotate(360deg)}}
-.bd-ball:hover{transform:translateY(-2px);box-shadow:0 18px 32px rgba(0,0,0,.75),0 0 36px rgba(142,36,170,.65),inset 0 2px 4px rgba(255,255,255,.9)}
-.bd-ball:active{transform:scale(.97)}
-/* FIX5 — fix4 D1: the float animation owns the ball's transform, so :active
-   on the ball never rendered. The press now lives on the inner jewel,
-   which the animation does not own — the ball visibly depresses. */
-.bd-ball:active .bd-ball-jewel{transform:scale(.96)}
-.bd-ball-jewel{transition:transform .1s ease}
-.bd-orbit{position:absolute;inset:-5px;border-radius:50%;border:1.5px solid rgba(142,36,170,.38);animation:bdOrbit 180s linear infinite;pointer-events:none}
-.bd-orbit-jewel{position:absolute;top:-7px;left:50%;margin-left:-7px;width:14px;height:14px;filter:drop-shadow(0 0 6px rgba(142,36,170,.9))}
-.bd-orbit-jewel svg{display:block;width:14px;height:14px}
-@keyframes bdOrbit{from{transform:rotate(0)}to{transform:rotate(360deg)}}
-.bd-ball-jewel{width:120px;height:120px;border-radius:50%;position:relative;overflow:hidden;display:block;background:radial-gradient(circle at 32% 26%,#55555f 0%,#232329 30%,#0b0b11 58%,#050607 100%);box-shadow:0 0 0 2px rgba(255,255,255,.25),0 14px 28px rgba(0,0,0,.7)}
-.bd-ball-spin{position:absolute;inset:-25%;border-radius:50%;background-color:#050607;background-image:var(--ball);background-size:cover;background-position:center;background-repeat:no-repeat;animation:bdGemSpin 24s linear infinite}
-@keyframes bdGemSpin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
-.bd-ball-jewel::after{content:"";position:absolute;z-index:3;top:11%;left:15%;width:36%;height:22%;border-radius:50%;pointer-events:none;transform:rotate(-24deg);background:radial-gradient(ellipse at center,rgba(255,255,255,.6),rgba(255,255,255,0) 68%)}
-.bd-ball-n{font-family:Marcellus,Georgia,serif;font-weight:700;font-size:62px;line-height:1;color:#fff;position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;text-shadow:0 2px 0 rgba(255,255,255,.28),0 5px 12px rgba(0,0,0,.85);cursor:pointer}
-.bd-ball.bd-spun .bd-ball-jewel{animation:bdSpin .6s ease}
-@keyframes bdSpin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
 .bd-enter-label{font-size:17px;font-weight:700;letter-spacing:.34em;color:#fff;text-transform:uppercase}
 /* FIX3 — ENDS OVERHAUL (carried into fix4). The end phone is a real
    object now: faint purple vignette, title with depth, a real faceted
@@ -264,29 +278,27 @@
 .fp-walk-linkrow{font-size:17px;color:#fff;margin:0 0 8px;display:flex;align-items:center;justify-content:center;gap:12px}
 /* FIX5 — the plus / share button beside their link: a real object, the
    way to share it on social media. */
-.fp-walk-share{flex:0 0 auto;width:44px;height:44px;border-radius:50%;background:#050607;border:1.5px solid rgba(255,255,255,.85);color:#fff;font-family:Marcellus,Georgia,serif;font-size:26px;line-height:1;cursor:pointer;box-shadow:0 8px 18px rgba(0,0,0,.6),0 0 14px rgba(255,255,255,.3),inset 0 1.5px 0 rgba(255,255,255,.25);transition:transform .1s,box-shadow .3s ease}
-.fp-walk-share:hover{transform:translateY(-2px);box-shadow:0 12px 22px rgba(0,0,0,.6),0 0 22px rgba(255,255,255,.45),inset 0 1.5px 0 rgba(255,255,255,.25)}
-.fp-walk-share:active{transform:scale(.95)}
+/* FIX2 FAMILY — the share button is the family plus orb (data-orb="plus",
+   36px): the same ball, the plus glyph. The old "+" disc is gone; the
+   press lives on the family orb (bindSurge). */
+.fp-walk-share{flex:0 0 auto;width:44px;height:44px;border:none;background:none;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.fp-walk-share .orb{--s:36px}
+.fp-walk-share.bd-shared .orb{filter:brightness(1.7)}
 .fp-walk-link{color:#fff}
 .fp-walk-copy{font-family:Marcellus,Georgia,serif;font-size:17px;color:#fff;background:#050607;border:1.5px solid rgba(142,36,170,.85);border-radius:999px;padding:8px 16px;cursor:pointer;box-shadow:0 8px 18px rgba(0,0,0,.6),0 0 14px rgba(142,36,170,.35),inset 0 1.5px 0 rgba(255,255,255,.25);transition:transform .1s,box-shadow .3s ease}
 .fp-walk-copy:hover{transform:translateY(-2px);box-shadow:0 12px 22px rgba(0,0,0,.6),0 0 22px rgba(142,36,170,.55),inset 0 1.5px 0 rgba(255,255,255,.25)}
 .fp-walk-copy:active{transform:scale(.97)}
 .fp-walk-endgrid{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:4px}
 .fp-walk-endgrid .fp-walk-endgrid-wide{grid-column:1/-1}
-.fp-walk-endgrid .fp-walk-enter,.fp-walk-endgrid .fp-walk-navbtn{font-family:Marcellus,Georgia,serif;font-size:17px;line-height:1.4;color:#fff;background:#050607;border:1.5px solid var(--ec,rgba(255,255,255,.65));border-radius:999px;padding:6px 8px;cursor:pointer;min-width:0;width:100%;white-space:normal;overflow-wrap:break-word;box-shadow:0 10px 22px rgba(0,0,0,.65),0 0 14px var(--eg,rgba(142,36,170,.35)),inset 0 1.5px 0 rgba(255,255,255,.25),inset 0 -6px 12px rgba(0,0,0,.6);animation:bdEndPulse 8s ease-in-out infinite;transition:transform .1s,box-shadow .3s ease}
-@keyframes bdEndPulse{0%,100%{box-shadow:0 10px 22px rgba(0,0,0,.65),0 0 12px var(--eg,rgba(142,36,170,.35)),inset 0 1.5px 0 rgba(255,255,255,.25),inset 0 -6px 12px rgba(0,0,0,.6)}50%{box-shadow:0 10px 22px rgba(0,0,0,.65),0 0 26px var(--eg,rgba(142,36,170,.55)),inset 0 1.5px 0 rgba(255,255,255,.25),inset 0 -6px 12px rgba(0,0,0,.6)}}
-#fpWalkWorld{--ec:#8e24aa;--eg:rgba(142,36,170,.5);background:radial-gradient(circle at 50% 0%,#3d1050,#05060a)}
-#fpWalkHub{--ec:#07925f;--eg:rgba(7,146,95,.5)}
-#fpWalkPricing{--ec:#0f52ba;--eg:rgba(15,82,186,.5)}
-#fpWalkDash{--ec:#d4a017;--eg:rgba(212,160,23,.5)}
-#fpWalkBiz{--ec:#c2410c;--eg:rgba(194,65,12,.5)}
-#fpWalkSpace{--ec:#c62828;--eg:rgba(198,40,40,.5)}
-#fpWalkRetry{--ec:#8e24aa;--eg:rgba(142,36,170,.5)}
-/* FIX6 D1 — the Info button is a grid button now (beside Dashboard),
-   in deep violet so it never repeats a neighbour's colour. */
-#fpWalkInfoBtn{--ec:#6d28d9;--eg:rgba(109,40,217,.5)}
-.fp-walk-endgrid .fp-walk-enter:hover,.fp-walk-endgrid .fp-walk-navbtn:hover{transform:translateY(-2px);box-shadow:0 14px 26px rgba(0,0,0,.65),0 0 28px var(--eg,rgba(142,36,170,.55)),inset 0 1.5px 0 rgba(255,255,255,.25),inset 0 -6px 12px rgba(0,0,0,.6)}
-.fp-walk-endgrid .fp-walk-enter:active,.fp-walk-endgrid .fp-walk-navbtn:active{transform:scale(.97)}
+/* FIX2 FAMILY — SUPERSEDES FIX3's per-button spectrum colours + the
+   energy pulse: the family rules ONE BUTTON ONLY, obsidian
+   black — no purple version, no green version, no colour versions at
+   all. The grid buttons take .btn-obs (family-orb.css, verbatim) with a
+   32px N orb set into each. Their LABELS, ORDER and DESTINATIONS stay
+   exactly as they were; only the construction changes. (The button label
+   renders at the family's 13.5px Manrope — the family's button text —
+   while every other walkthrough text keeps the 25/19/17 scale.) */
+.fp-walk-endgrid .fp-walk-enter,.fp-walk-endgrid .fp-walk-navbtn{width:100%;min-width:0}
 #fpWalkEnd .fp-walk-enter[hidden]{display:none!important}
 @media (max-width:860px){
   /* FIX5 — the frame STAYS visible at phone width (fix4 D2): the phone
@@ -297,13 +309,12 @@
      the end screen has room), so the affiliate note + Info stay above
      the foot. */
   .bd-endphone .fp-walk-endjewel{display:none}
-  .bd-phone{margin:12px auto;width:min(393px,calc(100vw - 24px));height:min(852px,calc(100dvh - 24px));aspect-ratio:393/852;border-radius:48px}
+  .bd-phone{margin:12px auto;width:min(393px,calc(100vw - 24px));height:min(852px,calc(100vh - 24px));aspect-ratio:393/852;border-radius:48px}
   .bd-phone::before{top:4px}
   .bd-phone::after{bottom:6px}
   .bd-inner{border-width:3px;border-top-width:30px;border-bottom-width:20px;border-radius:30px}
-  .bd-ball{width:124px;height:124px}
-  .bd-ball-jewel{width:112px;height:112px}
-  .bd-ball-n{font-size:58px}
+  /* FIX2 FAMILY — the ball sizes by the orb's --s now, not width/height. */
+  .bd-ball .orb{--s:124px}
 }
 @media (max-width:640px){
   #fpWalk{padding:0}

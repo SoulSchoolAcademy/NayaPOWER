@@ -1,0 +1,138 @@
+FAMILY DIFF PROOF — vault source vs taken lines
+Vault sha256 8a25720d4a73e3a528aa0321e116d9fd0728a35f1ffc8a7de165d5944a4a8971
+
+## orb-core (vault L91-474) — VERBATIM
+byte-identical to vault slice: YES
+
+## orb-surge-press (vault L1120-1135) — VERBATIM
+byte-identical to vault slice: YES
+
+## orb-btn-reset-focus (vault L1177-1179) — VERBATIM
+byte-identical to vault slice: YES
+
+## orb-reduced-motion (vault L1479-1485) — VERBATIM
+byte-identical to vault slice: YES
+
+## btn-obs (vault L736-774) — VERBATIM
+byte-identical to vault slice: YES
+
+## btnset-scaffolding-removed (vault L737-739) — SELECTOR ADAPTED, declarations verbatim
+--- vault source ---
+      .btnset{ display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+      .btnset-label{ width:100%; font-size:11px; letter-spacing:.15em; text-transform:uppercase; color:var(--ink-faint); font-weight:800; margin-top:6px; }
+      .btnset-label:first-child{ margin-top:0; }
+--- taken ---
+(removed: .btnset, .btnset-label, .btnset-label:first-child — showcase captions, no matching markup in the walkthrough; the .btn-obs button itself is verbatim)
+
+## boards-comment (vault L1035-1050) — VERBATIM
+byte-identical to vault slice: YES
+
+## graphite-vars (vault L1051-1065) — VERBATIM
+byte-identical to vault slice: YES
+
+## edge-property-keyframes (vault L1066-1067) — VERBATIM
+byte-identical to vault slice: YES
+
+## board-graphite-bg (vault L1068-1074) — SELECTOR ADAPTED, declarations verbatim
+--- vault source ---
+      .board, .panel, .detail, .world-card, .system-card, .fam-cell, .day-cell, .layer-card, .score-card{
+        background:var(--graphite);
+        background-size:var(--graphite-size);
+        background-blend-mode:var(--graphite-blend);
+        border-color:#3d3a4c;
+        position:relative;
+      }
+--- taken ---
+.bd-card, .bd-reveal-card, .bd-guide-card {
+        background:var(--graphite);
+        background-size:var(--graphite-size);
+        background-blend-mode:var(--graphite-blend);
+        border-color:#3d3a4c;
+        position:relative;
+      }
+
+## board-inner-base (vault L1030-1030) — SELECTOR ADAPTED, declarations verbatim
+--- vault source ---
+      .board::before{ content:""; position:absolute; inset:9px; border-radius:18px; border:1px solid rgba(255,255,255,.07); pointer-events:none; box-shadow:inset 0 8px 18px rgba(0,0,0,.45); }
+--- taken ---
+.bd-card::before, .bd-reveal-card::before, .bd-guide-card::before { content:""; position:absolute; inset:9px; border-radius:18px; border:1px solid rgba(255,255,255,.07); pointer-events:none; box-shadow:inset 0 8px 18px rgba(0,0,0,.45); }
+
+## board-inner-board (vault L1085-1089) — SELECTOR ADAPTED, declarations verbatim
+--- vault source ---
+      .board::before{
+        background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(0,0,0,.30));
+        border:1px solid rgba(255,255,255,.09);
+        box-shadow: inset 0 1px 0 rgba(255,255,255,.11), inset 0 -12px 22px rgba(0,0,0,.45), 0 8px 16px rgba(0,0,0,.40);
+      }
+--- taken ---
+.bd-card::before, .bd-reveal-card::before, .bd-guide-card::before {
+        background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(0,0,0,.30));
+        border:1px solid rgba(255,255,255,.09);
+        box-shadow: inset 0 1px 0 rgba(255,255,255,.11), inset 0 -12px 22px rgba(0,0,0,.45), 0 8px 16px rgba(0,0,0,.40);
+      }
+
+## board-flowing-edge (vault L1091-1106) — SELECTOR ADAPTED, declarations verbatim
+--- vault source ---
+      .board::after, .panel::after, .detail::after, .world-card::after, .system-card::after,
+      .fam-cell::after, .day-cell::after, .layer-card::after, .score-card::after,
+      .bottombar-demo::after, .stage::after{
+        content:""; position:absolute; inset:0; border-radius:inherit; padding:1.5px;
+        pointer-events:none; z-index:3; mix-blend-mode:screen; opacity:.85;
+        background:conic-gradient(from var(--edge-a),
+          transparent 0deg, transparent 92deg,
+          rgba(255,255,255,.14) 114deg, rgba(255,255,255,.85) 134deg, #ffffff 142deg, transparent 156deg,
+          transparent 272deg,
+          rgba(255,255,255,.14) 294deg, rgba(255,255,255,.85) 314deg, #ffffff 322deg, transparent 336deg);
+        -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+        -webkit-mask-composite:xor;
+                mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+                mask-composite:exclude;
+        animation:edgeFlow 16s linear infinite;
+      }
+--- taken ---
+.bd-card::after, .bd-reveal-card::after, .bd-guide-card::after {
+        content:""; position:absolute; inset:0; border-radius:inherit; padding:1.5px;
+        pointer-events:none; z-index:3; mix-blend-mode:screen; opacity:.85;
+        background:conic-gradient(from var(--edge-a),
+          transparent 0deg, transparent 92deg,
+          rgba(255,255,255,.14) 114deg, rgba(255,255,255,.85) 134deg, #ffffff 142deg, transparent 156deg,
+          transparent 272deg,
+          rgba(255,255,255,.14) 294deg, rgba(255,255,255,.85) 314deg, #ffffff 322deg, transparent 336deg);
+        -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+        -webkit-mask-composite:xor;
+                mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+                mask-composite:exclude;
+        animation:edgeFlow 16s linear infinite;
+      }
+
+## board-edge-reduced-motion (vault L1113-1117) — SELECTOR ADAPTED, declarations verbatim
+--- vault source ---
+      @media (prefers-reduced-motion: reduce){
+        .board::after, .panel::after, .detail::after, .world-card::after, .system-card::after,
+        .fam-cell::after, .day-cell::after, .layer-card::after, .score-card::after,
+        .bottombar-demo::after, .stage::after{ animation-duration:240s; }
+      }
+--- taken ---
+      @media (prefers-reduced-motion: reduce){
+        .bd-card::after, .bd-reveal-card::after, .bd-guide-card::after{ animation-duration:240s; }
+      }
+
+## GLYPHS (vault L1916-1963) — VERBATIM
+byte-identical to vault slice: YES
+
+## svgFor (vault L1964-1966) — VERBATIM
+byte-identical to vault slice: YES
+
+## orb-builder (vault L1968-2034) — VERBATIM
+byte-identical to vault slice: YES
+
+## paintOrb (vault L2084-2088) — VERBATIM
+byte-identical to vault slice: YES
+
+## hexA (vault L2434-2437) — VERBATIM
+byte-identical to vault slice: YES
+
+## COLOR_FOR (vault L2481-2492) — VERBATIM
+byte-identical to vault slice: YES
+
+Marble stone: vault .marble base64 IS ball-n.webp base64 (39,360 B, sha d5890238d4093db9a0455c92b328c7d3cd79c03c7084841adb8f3b6ee3e6b477)

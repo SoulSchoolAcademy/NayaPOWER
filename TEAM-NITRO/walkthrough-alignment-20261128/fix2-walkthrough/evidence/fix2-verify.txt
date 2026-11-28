@@ -1,0 +1,25 @@
+FIX2 verify — built portal.html (local, pre-staging)
+portal.html:
+-rw-rw---- 1 root nogroup 47424650 Nov 28 23:00 /home/hatch/workspace/team-nitro/walkthrough-official-20261127/fix8/maker/portal.html
+f1f52e0bf36f4c1394ee24f06eece218adf8f1577bb6c7aa4784eecfcbcf9fca  /home/hatch/workspace/team-nitro/walkthrough-official-20261127/fix8/maker/portal.html
+worker-consolidated.js:
+-rw-rw---- 1 root nogroup 47760053 Nov 28 23:00 /home/hatch/workspace/team-nitro/walkthrough-official-20261127/fix8/maker/worker-consolidated.js
+633d07f6c7b1900d6937dd886027a0b9fdd805ed6b43e90d691ddc21eb6247d3  /home/hatch/workspace/team-nitro/walkthrough-official-20261127/fix8/maker/worker-consolidated.js
+counts on built portal.html:
+b946e00b86f66b76e7dc8f9f81e82bc204fedb25 => 0
+5a1dfdec45ec66a704fe324b7d8a1ba8986304cd => 3
+100dvh => 0
+onRevealExit => 0
+nayanet.app/hub => 1
+nayanet.app/dashboard => 1
+dashboard-rebuild-20261128 => 1
+nayaHubFallback => 4
+nayaGoHub => 10
+fpWalkCertLine => 2
+fx2=1 => 1
+object-fit:contain => 11
+position:sticky => 2
+location.href live-hub =>
+0
+location.href live-dashboard =>
+0

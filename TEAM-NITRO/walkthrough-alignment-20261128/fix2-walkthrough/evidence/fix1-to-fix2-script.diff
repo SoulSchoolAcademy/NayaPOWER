@@ -1,0 +1,193 @@
+--- fix1-inputs/phone-script3.html	2026-11-28 23:29:06.708263732 +0000
++++ /home/hatch/workspace/team-nitro/walkthrough-official-20261127/fix8/maker/phone-script3.html	2026-11-28 23:15:42.784952682 +0000
+@@ -27,9 +27,9 @@
+    ball just moves on. Clock ticks live; battery is FULL green by design.
+    Pictures: window.BD_PICS maps pic keys to data URIs, harvested verbatim
+    from workspace/user/media_library/image/ (injected by build-official.mjs).
+-   The ball: window.BD_BALL is the REAL marble-sphere image harvested
+-   verbatim from Settings fix13 (--ball webp, 512x512, sha d5890238...),
+-   set as the --ball CSS var — the Settings N, same setup, same ball.
++   The ball is the FAMILY ORB (family-orb.js): the same marble-sphere
++   image, byte-identical to the Settings fix13 stone (sha d5890238...),
++   carried inside the family's .marble rule — no ball var any more.
+    The picture is a full-bleed layer BEHIND the input (position absolute,
+    never layout space) — the separation law.
+    NO POP-UPS, ever: the I guide and the end Info guide are full-screen
+@@ -37,18 +37,21 @@
+    FIX1 (walkthrough alignment 2026-11-28): the pricing sheet is GONE —
+    "See my world" goes straight to the staged Hub, never through a plan
+    modal (pricing comes later, on Shawn's settled D19 delay in the Hub).
+-   The example's X exits FOR REAL now: it closes the reveal AND advances
+-   to the next step (window.bdPhone.onRevealExit, set by the walk engine),
+-   instead of only hiding the overlay.
++   The example's X exits the carousel: it closes the reveal and stays
++   on the step, back to the picture (FIX2 supersedes FIX1's
++   close+advance, which trapped the citizen in the carousel).
+    window.nayaGoHub() (below) is the ONE Hub door for this file: it
+    carries the claimed identity into the staged Hub R23 — query params
+    AND localStorage naya_walkthrough_identity — so every Hub tap in the
+    walkthrough (See my world, Smart hub, Jump back in) lands staged,
+-   never live, with the citizen's real answers attached. */
++   never live, with the citizen's real answers attached.
++   FIX2 (walkthrough alignment 2026-11-28): the Hub URL carries the
++   CURRENT FIX1 cb (5a1dfdec…), and the answers ride in the URL too —
++   the Hub runs on another origin and cannot read this page's
++   localStorage, so the stored key alone never reaches it in a real
++   browser. */
+ window.BD_PICS = /*__BD_PICS__*/;
+-window.BD_BALL = /*__BD_BALL__*/;
+ (function(){
+-  try { document.documentElement.style.setProperty('--ball', 'url(' + window.BD_BALL + ')'); } catch(e){}
+   function $(id){ return document.getElementById(id); }
+   function tick(){
+     var d = new Date();
+@@ -74,7 +77,7 @@
+      left off the URL rather than faked. The walk's live Supabase write
+      path (complete() POSTs answers to the walkthrough-15 staging
+      backend) is untouched — this handoff rides on top of it. */
+-  var HUB_R23_URL = 'https://naya-proof-host.nayapower.workers.dev/?file=TEAM-NITRO%2Fhub-unified-20261124%2Fr23%2Fhub-unified-R23-CANDIDATE.html&ref=hub-unified-20261124-r23&cb=b946e00b86f66b76e7dc8f9f81e82bc204fedb25';
++  var HUB_R23_URL = 'https://naya-proof-host.nayapower.workers.dev/?file=TEAM-NITRO%2Fhub-unified-20261124%2Fr23%2Fhub-unified-R23-CANDIDATE.html&ref=hub-unified-20261124-r23&cb=5a1dfdec45ec66a704fe324b7d8a1ba8986304cd';
+   window.nayaGoHub = function(){
+     var q = {};
+     try { var _p = new URLSearchParams(window.location.search); ['name','alias','cert'].forEach(function(k){ var v = _p.get(k); if (v) q[k] = v; }); } catch(e){}
+@@ -109,18 +112,42 @@
+     if (cert) { try { localStorage.setItem('naya_walkthrough_cert', cert); } catch(e){} }
+     var url = HUB_R23_URL + '&name=' + encodeURIComponent(firstName) + '&alias=' + encodeURIComponent(alias);
+     if (cert) url += '&cert=' + encodeURIComponent(cert);
++    /* FIX2 — the answers ride in the URL too, not only in localStorage:
++       the Hub runs on another origin (naya-proof-host) and can never
++       read this page's localStorage, so the stored key alone never
++       reaches it in a real browser — that is why the eye saw no answers
++       arrive. The Hub reader already takes name/alias/cert from the
++       URL; it must read these answer params the same way (Hub lane:
++       parse &country=&age=&gender=&faith=&ethnicity=&language=&loves=
++       &skills=&goal=, comma-joined lists, same names as the stored
++       answers object). The localStorage write above is unchanged. */
++    if (str(a.country)) url += '&country=' + encodeURIComponent(str(a.country));
++    if (str(a.age)) url += '&age=' + encodeURIComponent(str(a.age));
++    if (str(a.gender)) url += '&gender=' + encodeURIComponent(str(a.gender));
++    if (str(a.faith)) url += '&faith=' + encodeURIComponent(str(a.faith));
++    if (str(a.ethnicity)) url += '&ethnicity=' + encodeURIComponent(str(a.ethnicity));
++    if (str(a.language)) url += '&language=' + encodeURIComponent(str(a.language));
++    var _loves = list(a.brand, a.music, a.artists, a.hobby, a.loveelse);
++    if (_loves.length) url += '&loves=' + encodeURIComponent(_loves.join(', '));
++    var _skills = list(a.industry, a.skills, a.skillselse);
++    if (_skills.length) url += '&skills=' + encodeURIComponent(_skills.join(', '));
++    if (str(a.goal)) url += '&goal=' + encodeURIComponent(str(a.goal));
+     window.location.href = url;
+   };
+   /* FIX5 — battery FULL and green, always, by design. No number in the
+      corner. (The old navigator.getBattery read is gone: a real device
+      level is not the look — FULL green bars are.) */
+-  /* FIX3/FIX4 — the orbit jewel and the end jewel are real faceted mini
+-     diamonds (SVG), never a flat glyph. FIX5: deep purples only — the
+-     light-lavender facet that read pink is gone. */
+-  var ORBIT_JEWEL = '<svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="5,3 12,3 12,9 3,9" fill="#8e24aa"/><polygon points="12,3 19,3 21,9 12,9" fill="#6d28d9"/><polygon points="3,9 12,9 12,21" fill="#7e22ce"/><polygon points="12,9 21,9 12,21" fill="#4c1d95"/><polygon points="5,3 19,3 21,9 3,9" fill="none" stroke="rgba(255,255,255,.5)" stroke-width=".6"/></svg>';
++  /* FIX2 FAMILY — the orbit jewel is gone with the old ball: the ball is
++     the family orb now (no gem, no diamond on top of any ball, per the
++     family law). The END jewel divider is a separate inline SVG in the
++     section markup and stays untouched. */
+   function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
++  /* FIX2 FAMILY — the ball IS the family orb: <span class="orb"
++     data-orb="n">, filled by the family builder (family-orb.js) with the
++     cast shadow, white flow, one checkered rim, spinning marble (the same
++     stone, byte-identical) and the fixed N glyph. */
+   function ballHTML(){
+-    return '<button class="fp-walk-enter bd-ball" type="button" aria-label="Enter"><span class="bd-orbit" aria-hidden="true"><span class="bd-orbit-jewel">' + ORBIT_JEWEL + '</span></span><span class="bd-ball-jewel"><span class="bd-ball-spin" aria-hidden="true"></span><span class="bd-ball-n">N</span></span></button>';
++    return '<button class="fp-walk-enter bd-ball orb-btn" type="button" aria-label="Enter"><span class="orb" data-orb="n"></span></button>';
+   }
+   function guideHTML(step){
+     var ex = step.def || step.info || '';
+@@ -141,13 +168,14 @@
+     d.innerHTML = '<div class="bd-inner">' + bg +
+       '<div class="bd-statusbar"><span class="bd-clock">9:41</span><span class="bd-status-right"><span class="bd-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="bd-5g">5G</span><svg class="bd-wifi" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#fff" d="M12 18.5c.8 0 1.5.7 1.5 1.5s-.7 1.5-1.5 1.5-1.5-.7-1.5-1.5.7-1.5 1.5-1.5zm0-4.2c1.9 0 3.6.8 4.9 2l-1.5 1.6c-.9-.9-2.1-1.4-3.4-1.4s-2.5.5-3.4 1.4L7.1 16.3c1.3-1.2 3-2 4.9-2zm0-4.3c3 0 5.8 1.2 7.8 3.2l-1.5 1.6c-1.6-1.6-3.8-2.6-6.3-2.6s-4.7 1-6.3 2.6L4.2 13.2C6.2 11.2 9 10 12 10z"/></svg><span class="bd-batt" aria-hidden="true"><i class="bd-batt-fill"></i></span></span></div>' +
+       '<div class="bd-walkhead"><img class="bd-walkhead-logo" src="/naya-emblem-cut.png" alt="NayaNET emblem"></div>' +
+-      '<div class="bd-stage"><button class="bd-info-btn" type="button" aria-label="How this works">i</button><div class="bd-input">' + body + '</div>' +
++      '<div class="bd-stage"><button class="bd-info-btn orb-btn" type="button" aria-label="How this works"><span class="orb" data-orb="info"></span></button><div class="bd-input">' + body + '</div>' +
+       '<div class="bd-reveal"><div class="bd-reveal-card"><button class="bd-reveal-x" type="button" aria-label="Close the example">×</button><p class="bd-reveal-kicker">Our example</p><h2 class="bd-reveal-q"></h2><p class="bd-reveal-a"></p><p class="bd-reveal-ex"></p></div><p class="bd-reveal-note">Tap the ball to go in and enter.</p></div></div>' +
+-      '<div class="bd-foot">' + ballHTML() + '<div class="bd-foot-arrows"><button class="fp-walk-navbtn bd-arrow" id="fpWalkBack" type="button" aria-label="Back">&lsaquo;</button><button class="bd-arrow bd-next" id="fpWalkNext" type="button" aria-label="Next">&rsaquo;</button></div></div>' + guideHTML(step) +
++      '<div class="bd-foot">' + ballHTML() + '<div class="bd-foot-arrows"><button class="fp-walk-navbtn bd-arrow bd-chev-flip orb-btn" id="fpWalkBack" type="button" aria-label="Back"><span class="orb" data-orb="chevR"></span></button><button class="bd-arrow bd-next orb-btn" id="fpWalkNext" type="button" aria-label="Next"><span class="orb" data-orb="chevR"></span></button></div></div>' + guideHTML(step) +
+       '</div>';
+     var ball = d.querySelector('.bd-ball');
+-    var nEl = d.querySelector('.bd-ball-n');
+-    /* Tap the N peeks the picture (hold to peek); tap the ball enters. */
++    var nEl = d.querySelector('.bd-ball .orb');
++    /* FIX2 FAMILY — hold the ball peeks the picture; tap the ball enters.
++       The press itself is the family's (bindSurge: surge + ripple). */
+     if (nEl) {
+       nEl.addEventListener('pointerdown', function(e){ e.stopPropagation(); d.classList.add('bd-peeking'); });
+       ['pointerup','pointerleave','pointercancel'].forEach(function(ev){ nEl.addEventListener(ev, function(){ d.classList.remove('bd-peeking'); }); });
+@@ -155,7 +183,6 @@
+     if (ball) ball.addEventListener('click', function(){
+       d.classList.remove('bd-peeking');
+       if (window.bdPhone && window.bdPhone.onBall) window.bdPhone.onBall(d, step, n);
+-      ball.classList.remove('bd-spun'); void ball.offsetWidth; ball.classList.add('bd-spun');
+     });
+     /* FIX5 — the I button: full-screen guide INSIDE the phone. */
+     var infoBtn = d.querySelector('.bd-info-btn');
+@@ -163,18 +190,26 @@
+     if (infoBtn && guide) infoBtn.addEventListener('click', function(){ guide.hidden = false; });
+     var guideX = d.querySelector('.bd-guide-x');
+     if (guideX && guide) guideX.addEventListener('click', function(){ guide.hidden = true; });
+-    /* FIX1 (alignment 2026-11-28) — the example's X exits FOR REAL: it
+-       closes the reveal AND advances to the next step (the walk engine
+-       sets window.bdPhone.onRevealExit to advance(), which collects the
+-       phone's answers first). Before this the X only hid the overlay,
+-       so the eye had to Next through every remaining example slide.
+-       Without an engine hook (e.g. a standalone render) it falls back
+-       to the old close-only behaviour. */
++    /* FIX2 (alignment 2026-11-28) — SUPERSEDES FIX1's close+advance:
++       the example's X EXITS the carousel — it closes the reveal and
++       stays on this step, back to the picture, so the citizen can go
++       in and enter. FIX1 made X advance to the next step, so tapping
++       X only ever showed the next example 2.2s later: the carousel
++       never exited, and only the N ball moved the walk on. Advancing
++       is the ball's job, never the X's. */
+     var revX = d.querySelector('.bd-reveal-x');
+     if (revX) revX.addEventListener('click', function(){
+       d.classList.remove('bd-revealed');
+-      if (window.bdPhone && window.bdPhone.onRevealExit) window.bdPhone.onRevealExit(d, step, n);
+     });
++    /* FIX2 FAMILY — fill this phone's family orbs (ball, info, arrows)
++       and let the ball's specular follow the pointer (bindTilt — the
++       family's hero pattern). The family script runs before this one, so
++       window.NayaOrb exists by now. */
++    if (window.NayaOrb) {
++      window.NayaOrb.buildOrbs(d);
++      var _orb = d.querySelector('.bd-ball .orb');
++      if (_orb && ball) window.NayaOrb.bindTilt(ball, _orb);
++    }
+     return d;
+   }
+   function reveal(phone, q, answer, def, note){
+@@ -211,11 +246,15 @@
+      the staged Hub via window.nayaGoHub(); "Choose plan" still opens the
+      pricing page on its own button. Pricing itself is not shown here —
+      it comes later, on Shawn's settled D19 delay in the Hub. */
+-  window.bdPhone = { buildPhone: buildPhone, reveal: reveal, unreveal: unreveal, showEnd: showEnd, tick: tick, onBall: null, onRevealExit: null };
++  window.bdPhone = { buildPhone: buildPhone, reveal: reveal, unreveal: unreveal, showEnd: showEnd, tick: tick, onBall: null };
++  /* FIX2 FAMILY — the end ball is the family orb: its press is bindSurge
++     (wired by the family init loop at load) and its specular follows the
++     pointer (bindTilt, the family's hero pattern). No spin class any more. */
+   var endBall = $('fpWalkEnter');
+-  if (endBall) endBall.addEventListener('click', function(){
+-    endBall.classList.remove('bd-spun'); void endBall.offsetWidth; endBall.classList.add('bd-spun');
+-  });
++  if (endBall && window.NayaOrb) {
++    var endOrb = endBall.querySelector('.orb');
++    if (endOrb) window.NayaOrb.bindTilt(endBall, endOrb);
++  }
+   /* FIX5 — the share-plus button beside their link: share it on social
+      media (native share sheet where the phone offers it), else copy the
+      link. No "copy my answers" button, no copy button beside the link. */
+@@ -226,7 +265,9 @@
+       var linkEl = $('fpWalkLink');
+       real = (linkEl && linkEl.getAttribute('data-real')) || (linkEl ? linkEl.textContent : '');
+     } catch(e){}
+-    function done(){ var t = shareBtn.textContent; shareBtn.textContent = 'Shared'; setTimeout(function(){ shareBtn.textContent = t; }, 1200); }
++    /* FIX2 FAMILY — the button is the family plus orb now: NEVER write
++       textContent here (that would destroy the orb). Flash it bright. */
++    function done(){ shareBtn.classList.add('bd-shared'); shareBtn.setAttribute('aria-label', 'Shared!'); setTimeout(function(){ shareBtn.classList.remove('bd-shared'); shareBtn.setAttribute('aria-label', 'Share your link'); }, 1200); }
+     if (navigator.share && real) { navigator.share({url: real}).then(done, function(){ done(); }); }
+     else if (navigator.clipboard && navigator.clipboard.writeText && real) { navigator.clipboard.writeText(real).then(done, done); }
+     else { done(); }

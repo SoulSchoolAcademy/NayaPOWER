@@ -670,11 +670,11 @@
     /* Tap in the input phase: move to the next input. */
     advance();
   };
-  /* FIX1 (alignment 2026-11-28) — the example's X exits FOR REAL: it
-     closes the reveal AND advances to the next step, instead of only
-     hiding the overlay. advance() collects the phone's answers first,
-     so nothing answered is lost. */
-  if (window.bdPhone) window.bdPhone.onRevealExit = function(phone, step, n){ advance(); };
+  /* FIX2 (alignment 2026-11-28) — SUPERSEDES FIX1: there is no exit
+     hook any more. The example's X only closes the reveal
+     (see phone-script3.html); advancing is the ball's job. FIX1's
+     close+advance trapped the citizen in the carousel: every X tap
+     showed the next example 2.2s later, so the carousel never exited. */
   /* NO SKIP — his ~10:41 count: no skip button anywhere. They click forward
      to advance, enter or not. The fpWalkSkip element stays in the DOM hidden
      (finish() still touches it); there is no skip handler and no skip pill. */

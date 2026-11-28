@@ -1,0 +1,56 @@
+--- fix1-inputs/phone-section3.html	2026-11-28 23:29:04.139980773 +0000
++++ /home/hatch/workspace/team-nitro/walkthrough-official-20261127/fix8/maker/phone-section3.html	2026-11-28 23:12:07.811945146 +0000
+@@ -50,28 +50,34 @@
+             <!-- FIX3 — real faceted diamond jewel dividing title from lines. -->
+             <div class="fp-walk-endjewel" aria-hidden="true"><svg viewBox="0 0 24 24"><polygon points="5,3 12,3 12,9 3,9" fill="#8e24aa"/><polygon points="12,3 19,3 21,9 12,9" fill="#6d28d9"/><polygon points="3,9 12,9 12,21" fill="#7e22ce"/><polygon points="12,9 21,9 12,21" fill="#4c1d95"/><polygon points="5,3 19,3 21,9 3,9" fill="none" stroke="rgba(255,255,255,.5)" stroke-width=".6"/></svg></div>
+             <p class="fp-walk-endline" id="fpWalkProgress" hidden>You&rsquo;re hired</p>
++            <!-- FIX2 — the certificate number, when the walk was handed
++                 one: "Certificate Nº 000932". Hidden unless a cert is
++                 known — no cert value is ever invented here. Set by
++                 finish() in the walk script (see the FIX2 cert-line
++                 patch in build-official.mjs). -->
++            <p class="fp-walk-endline" id="fpWalkCertLine" hidden></p>
+             <p class="fp-walk-endline" id="fpWalkReadyLine">You&rsquo;re hired &mdash; and it doesn&rsquo;t cost you anything, and you&rsquo;re not obligated to anything. Yes, it&rsquo;s for real: you get 50% of the revenue from anybody you invite. Naya is free for everybody, forever. Naya Power, Naya Pro and Naya Max plug in your AI &mdash; nine-day free trial. Try the Bugatti before you buy it &mdash; keep her even if you don&rsquo;t love her.</p>
+             <p class="fp-walk-endline" id="fpWalkFailLine" hidden></p>
+             <!-- FIX6 D1 — the "Your own personal branded Smart Link" label
+                  line is gone: the link + share button below it say it on
+                  their own, and the line cost a row the full hired message
+                  now needs. The link itself is unchanged. -->
+-            <p class="fp-walk-linkrow" id="fpWalkLinkRow"><span class="fp-walk-link" id="fpWalkLink"></span> <button class="fp-walk-share" id="fpWalkShare" type="button" aria-label="Share your link">+</button></p>
++            <p class="fp-walk-linkrow" id="fpWalkLinkRow"><span class="fp-walk-link" id="fpWalkLink"></span> <button class="fp-walk-share orb-btn" id="fpWalkShare" type="button" aria-label="Share your link"><span class="orb" data-orb="plus"></span></button></p>
+             <div class="fp-walk-endgrid">
+-              <button class="fp-walk-enter fp-walk-endgrid-wide" id="fpWalkWorld" type="button">See my world &rarr;</button>
++              <button class="fp-walk-enter fp-walk-endgrid-wide btn-obs" id="fpWalkWorld" type="button"><span class="orb" data-orb="n"></span>See my world &rarr;</button>
+               <!-- FIX1 — end sequence: "See my world" goes straight to the
+                    staged Hub R23 (no pricing sheet first). Smart Hub goes
+                    UNDER Choose plan. Personal only — no Business, no
+                    Space, no extra buttons. -->
+-              <button class="fp-walk-navbtn" id="fpWalkPricing" type="button">Choose plan &rarr;</button>
+-              <button class="fp-walk-enter" id="fpWalkHub" type="button">Smart hub &rarr;</button>
+-              <button class="fp-walk-enter" id="fpWalkRetry" type="button" hidden>Try again &rarr;</button>
+-              <button class="fp-walk-navbtn" id="fpWalkDash" type="button">Dashboard &rarr;</button>
++              <button class="fp-walk-navbtn btn-obs" id="fpWalkPricing" type="button"><span class="orb" data-orb="n"></span>Choose plan &rarr;</button>
++              <button class="fp-walk-enter btn-obs" id="fpWalkHub" type="button"><span class="orb" data-orb="n"></span>Smart hub &rarr;</button>
++              <button class="fp-walk-enter btn-obs" id="fpWalkRetry" type="button" hidden><span class="orb" data-orb="n"></span>Try again &rarr;</button>
++              <button class="fp-walk-navbtn btn-obs" id="fpWalkDash" type="button"><span class="orb" data-orb="n"></span>Dashboard &rarr;</button>
+               <!-- FIX6 D1 — the Info button lives IN the grid, beside
+                    Dashboard, so it sits above the foot and is tappable at
+                    390: it used to sit below the affiliate note, under the
+                    ball, untappable. Same button, same guide. -->
+-              <button class="fp-walk-navbtn" id="fpWalkInfoBtn" type="button">Info</button>
++              <button class="fp-walk-navbtn btn-obs" id="fpWalkInfoBtn" type="button"><span class="orb" data-orb="n"></span>Info</button>
+             </div>
+             <!-- FIX5 eye fix: the affiliate note sits BELOW the grid, so the
+                  grid (See my world, Choose plan, Smart hub) is visible
+@@ -82,10 +88,7 @@
+           </div>
+         </div>
+         <div class="bd-foot">
+-          <button class="fp-walk-enter bd-ball" id="fpWalkEnter" type="button" aria-label="Enter">
+-            <span class="bd-orbit" aria-hidden="true"><span class="bd-orbit-jewel"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="5,3 12,3 12,9 3,9" fill="#8e24aa"/><polygon points="12,3 19,3 21,9 12,9" fill="#6d28d9"/><polygon points="3,9 12,9 12,21" fill="#7e22ce"/><polygon points="12,9 21,9 12,21" fill="#4c1d95"/><polygon points="5,3 19,3 21,9 3,9" fill="none" stroke="rgba(255,255,255,.5)" stroke-width=".6"/></svg></span></span>
+-            <span class="bd-ball-jewel"><span class="bd-ball-spin" aria-hidden="true"></span><span class="bd-ball-n">N</span></span>
+-          </button>
++          <button class="fp-walk-enter bd-ball orb-btn" id="fpWalkEnter" type="button" aria-label="Enter"><span class="orb" data-orb="n"></span></button>
+         </div>
+         <!-- FIX5 — the end Info guide: full screen INSIDE the phone. -->
+         <div class="bd-guide" id="fpWalkEndGuide" hidden><div class="bd-guide-card"><button class="bd-guide-x" id="fpWalkEndGuideX" type="button" aria-label="Close">×</button><p class="bd-guide-kicker">What just happened</p><h2 class="bd-guide-q">Congratulations, you&rsquo;re hired.</h2><ol class="bd-guide-steps"><li>You&rsquo;re not obligated to anything.</li><li>It doesn&rsquo;t cost you anything.</li><li>Yes, it&rsquo;s for real.</li></ol><p class="bd-guide-ex"><strong>How it works: </strong>You get 50% of the revenue from anybody you invite. Naya is free for everybody, forever. Naya Power, Naya Pro and Naya Max are where you plug in your AI — you get a nine-day free trial. Try the Bugatti before you buy it — and even if you don&rsquo;t like the Bugatti, you can still keep her, you just don&rsquo;t have the power of the Bugatti. Your link is synced to your profile: if anybody joins from your profile and clicks to join Naya, you will be paid. Tap the + beside your link to share it.</p></div></div>
