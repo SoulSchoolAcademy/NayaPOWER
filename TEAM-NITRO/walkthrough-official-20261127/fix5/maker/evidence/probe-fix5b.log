@@ -1,0 +1,82 @@
+PASS walk section visible
+PASS ONE phone only, no trio
+PASS step 1 is live | live
+PASS no BLACK DIAMOND SERIES / ENTER label / YOUR WALKTHROUGH / counters / hint text | 9:41
+5G
+i
+“Where do you live?”
+Country
+Choose…
+Canada
+United States
+United Kingdom
+Australia
+New Zealand
+Ireland
+India
+Nigeria
+South Africa
+Germany
+France
+Other
+PASS her picture dead centre above the headline
+PASS frame visible at phone width (not full-bleed)
+PASS battery FULL green, no number
+PASS battery fill is green
+PASS phone is 393/852-shaped
+PASS ball carries the real marble image
+PASS province hidden until country chosen
+PASS province revealed, Ontario present
+PASS city revealed as SELECT with Toronto + many Ontario cities
+PASS lit sequence purple -> blue -> green | ['rgb(142, 36, 170)', 'rgb(15, 82, 186)', 'rgb(7, 146, 95)']
+PASS ball jewel visibly depresses on press | matrix(0.96, 0, 0, 0.96, 0, 0)
+PASS step 2 is age_lang | age_lang
+PASS language is a dropdown with a type-in option
+PASS step 3 is gender | gender
+PASS faith + ethnicity are dropdowns, no (optional) anywhere
+PASS step 4 is favorites | favorites
+PASS music is multi-select checkboxes
+PASS music multi-pick saved (Rock + Jazz)
+PASS step 5 is the sports split (sport + team, own slide) | sports
+PASS step 6 is skills | skills
+PASS skills hidden until industry chosen
+PASS skills dropdown shows ONLY technology skills | ['Choose…', 'AI', 'Video editing', 'System design', 'Coding', 'Web design', 'Data', 'Other…']
+PASS 'or enter other skills' box at the bottom
+PASS step 7 is connect (own board, after skills) | connect
+PASS connect opens on the PICTURE alone (input hidden)
+PASS example rises over the picture after a couple of seconds
+PASS X closes the example back to the picture
+PASS I button opens the full-screen in-frame guide
+PASS guide shows simple steps first, then the example
+PASS ball takes you IN to enter (input phase)
+PASS connect fields: own words, dropdown, categories dropdown
+PASS category picked from dropdown, subs appear
+PASS step 8 is motto | motto
+PASS motto example rises (own clean board)
+PASS gift headline is 'What is your gift?'
+PASS education headline is 'What is your education?'
+PASS values_stand input reached (pic -> input phase)
+PASS walked vision..values_stand in order, no video step | ['motto', 'vision', 'goal', 'mission', 'love', 'dontlove', 'thing', 'promise', 'gift', 'benefit', 'unique', 'work', 'education', 'experience', 'achievements', 'values_stand']
+PASS step 24 is nayanet1 | nayanet1
+PASS nayanet1: Naya Nano node, simplest words
+PASS step 25 is nayanet2 | nayanet2
+PASS nayanet2: Naya IS the AI net, nine-day trial, no Neo
+PASS end screen reached (complete() verified)
+PASS end title is 'Congratulations, you're hired' | Congratulations, you’re hired
+
+You’re hired — and it doesn’t cost you anything, and you’re not obligated to anything. Ye
+PASS hired message on screen: 50%, free forever
+PASS See my world visible without scrolling (grid above the fold)
+PASS affiliate note on screen
+PASS link + share-plus button, NO copy buttons
+PASS Smart Hub UNDER Choose plan in DOM order
+PASS answers saved (many keys) | 45
+PASS pricing page jumps up IN FRAME on 'See my world'
+PASS pricing sheet closes with X
+PASS end Info button opens the in-frame guide
+PASS Info guide carries the full hired message (Bugatti, nine-day trial)
+PASS 0 page errors at 390 | []
+console errors at 390: 4 ['Failed to load resource: the server responded with a status of 503 ()', 'Failed to load resource: the server responded with a status of 503 ()', 'Failed to load resource: the server responded with a status of 503 ()', 'Failed to load resource: the server responded with a status of 503 ()']
+PASS end reached at 1440 (arrow walk)
+PASS 0 page errors at 1440 | []
+FAILS: []
