@@ -1,8 +1,8 @@
 {
   "schema": "naya.brain.real_tree.v1",
-  "generated_at": "2026-11-24",
-  "receipt_basis_commit": "cd10ea9a00f3e9058f1a413692b3298ab84e9744",
-  "inventory_file_count": 5719,
+  "generated_at": "2026-11-28",
+  "receipt_basis_commit": "30dd9a41cd198310e9dfdfd2bde6c8174f3c8b37",
+  "inventory_file_count": 5763,
   "domain_counts": {
     "00-ACTIVATION": 19,
     "00-ARCHITECTURE": 5,
@@ -11,7 +11,7 @@
     "02-ARCHITECTURE": 5,
     "03-KERNEL": 30,
     "04-INTELLIGENCE": 49,
-    "05-MEMORY": 4672,
+    "05-MEMORY": 4716,
     "06-PROOF": 13,
     "07-LEARNING": 9,
     "08-SUCCESSION": 2,
@@ -23742,6 +23742,36 @@
       "size": 4419
     },
     {
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/22/DESIGN/SN-4672/IB-SMART-NOTE-20261122-sn4672-mockup-inspection-why.md",
+      "blob_sha": "0253af2b0253bb426f6d8ae8b6b9f5bd91e4318d",
+      "size": 4406
+    },
+    {
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/22/DESIGN/SN-4673/IB-SMART-NOTE-20261122-sn4673-three-boards-rewrite-text.md",
+      "blob_sha": "4bdb79ebc36e61ebf47b159d1f3e40055ae94171",
+      "size": 4678
+    },
+    {
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/22/DESIGN/SN-4676/IB-SMART-NOTE-20261122-sn4676-round-7-feels-solid-make-the-text-bigger.md",
+      "blob_sha": "63e0fe0ea34c00c3fb86701d76fa24493f1cf1e0",
+      "size": 4090
+    },
+    {
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/22/DESIGN/SN-4677/IB-SMART-NOTE-20261122-sn4677-text-sizes-are-probably-ok.md",
+      "blob_sha": "4baf825e0aa4c742bc56c12b86b2ebce846dcb5c",
+      "size": 5945
+    },
+    {
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/22/DESIGN/SN-4678/IB-SMART-NOTE-20261122-sn4678-one-button-agreement.md",
+      "blob_sha": "c1467e81b2548b8958eb7940963efc816db2d225",
+      "size": 4900
+    },
+    {
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/22/DESIGN/SN-4679/IB-SMART-NOTE-20261122-sn4679-slow-white-twelve-names.md",
+      "blob_sha": "3d547c48af65d69e98ee6ec3cfe64d56a974181a",
+      "size": 5130
+    },
+    {
       "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/22/HUB/SN-4644/IB-SMART-NOTE-20261122-sn4644-the-collective-hub-and-the-smart-feeds.md",
       "blob_sha": "75a745389a9ebdb869f237007a7e71e05ddc8eaf",
       "size": 2897
@@ -23785,6 +23815,26 @@
       "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/22/LAW/SN-4639/IB-SMART-NOTE-20261122-sn4639-the-code-of-naya.md",
       "blob_sha": "e1886362e63efb2faeaee7719b5ceaea40f68007",
       "size": 2822
+    },
+    {
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/22/LAW/SN-4680/IB-SMART-NOTE-20261122-sn4680-i-am-naya.md",
+      "blob_sha": "b7935080df0b3f6ced061b4278bb0688a11f49e2",
+      "size": 4465
+    },
+    {
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/22/LAW/SN-4681/IB-SMART-NOTE-20261122-sn4681-front-door-first.md",
+      "blob_sha": "02adca64ade193e2bf7144e2aa3ef92027aac4ae",
+      "size": 5342
+    },
+    {
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/22/LAW/SN-4682/IB-SMART-NOTE-20261122-sn4682-our-not-your.md",
+      "blob_sha": "b037d4f77595ab01a241f42e5fa43f5f11f0d290",
+      "size": 6318
+    },
+    {
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/22/LAW/SN-4683/IB-SMART-NOTE-20261122-sn4683-board-fits-whole.md",
+      "blob_sha": "6c3eb8d116550ffbec60c19417f13b8c0e61b4b5",
+      "size": 5385
     },
     {
       "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/22/LESSON/SN-4612/IB-SMART-NOTE-20261122-sn4612-the-whole.md",
@@ -23947,6 +23997,21 @@
       "size": 4690
     },
     {
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/22/SYSTEM/SN-4671/IB-SMART-NOTE-20261122-sn4671-sn4590-cure-lesson.md",
+      "blob_sha": "dd79ada5d1bcd80800b7ae236ab098c4dbacc3d2",
+      "size": 4153
+    },
+    {
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/22/SYSTEM/SN-4674/IB-SMART-NOTE-20261122-sn4674-points-are-reputation.md",
+      "blob_sha": "efed002bee0ed495b60ada6cbb57852a54ec8b43",
+      "size": 4903
+    },
+    {
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/22/SYSTEM/SN-4675/IB-SMART-NOTE-20261122-sn4675-twelve-elements-approved.md",
+      "blob_sha": "9850ca27f47d0e7f10cdb4039868fd9a69e5509c",
+      "size": 5944
+    },
+    {
       "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/23/DESIGN/SN-4707/IB-SMART-NOTE-20261123-sn4707-take-the-real-parts.md",
       "blob_sha": "3661a5c5da12ac69ebc430adae99b26b5939010e",
       "size": 6339
@@ -24005,6 +24070,161 @@
       "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/23/VISION/SN-4709/IB-SMART-NOTE-20261123-sn4709-one-mind-one-living-system.md",
       "blob_sha": "17825776a23684fd5957bd97d32170d12516110f",
       "size": 6816
+    },
+    {
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/DESIGN/SN-4717/IB-SMART-NOTE-20261124-sn4717-one-piece-at-a-time.md",
+      "blob_sha": "6d2b913b0a063abebe3fe847e5b46806e5c0f445",
+      "size": 4712
+    },
+    {
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/DESIGN/SN-4719/IB-SMART-NOTE-20261124-sn4719-personal-decided.md",
+      "blob_sha": "4cac32066a8e78d0004fe7b8df9923e815b5bd45",
+      "size": 5500
+    },
+    {
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/DESIGN/SN-4720/IB-SMART-NOTE-20261124-sn4720-anatomy-of-a-smart-app.md",
+      "blob_sha": "d228017c402acc093383869ee4cc49068a88a9cd",
+      "size": 5764
+    },
+    {
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/DESIGN/SN-4721/IB-SMART-NOTE-20261124-sn4721-right-first-time.md",
+      "blob_sha": "409a277f6cfcf011d7b51886c49e9886fa21cb34",
+      "size": 6138
+    },
+    {
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/DESIGN/SN-4724/IB-SMART-NOTE-20261124-sn4724-caught-by-the-walk.md",
+      "blob_sha": "e10e6034b7c5bc0f5bd626c6c18c6bd43c53b718",
+      "size": 5836
+    },
+    {
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/DESIGN/SN-4730/IB-SMART-NOTE-20261124-sn4730-the-day-designed-whole.md",
+      "blob_sha": "2167095932335680e99c5a304ad104bea030cc57",
+      "size": 5830
+    },
+    {
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/DESIGN/SN-4732/IB-SMART-NOTE-20261124-sn4732-as-his-eye-settles-it.md",
+      "blob_sha": "2e45c8633e4eceac9c603d1ab5aa08af2ec14a6a",
+      "size": 5725
+    },
+    {
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/DESIGN/SN-4733/IB-SMART-NOTE-20261124-sn4733-the-standard-is-a-thing.md",
+      "blob_sha": "3f0afc04bb723e4fe2073f804dc8a014c9c50ec9",
+      "size": 5783
+    },
+    {
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/DESIGN/SN-4734/IB-SMART-NOTE-20261124-sn4734-the-fold-and-the-jewel.md",
+      "blob_sha": "171811c0473a3481fb742c6501e22ecc93b4971e",
+      "size": 5874
+    },
+    {
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/DESIGN/SN-4736/IB-SMART-NOTE-20261124-sn4736-one-family-taken-verbatim.md",
+      "blob_sha": "0e69d710712d13e787de10ca6456e17f219bc991",
+      "size": 6500
+    },
+    {
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/DESIGN/SN-4737/IB-SMART-NOTE-20261124-sn4737-the-surface-serves-the-human.md",
+      "blob_sha": "187a6c1aa52bbd5b5ccfa61f6b348b45398ea382",
+      "size": 4425
+    },
+    {
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/DESIGN/SN-4738/IB-SMART-NOTE-20261124-sn4738-extraordinary-all-the-way-through.md",
+      "blob_sha": "4baba182771f3891a09962813a29770b5777223f",
+      "size": 4469
+    },
+    {
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/DESIGN/SN-4739/IB-SMART-NOTE-20261124-sn4739-the-object-must-be-touchable.md",
+      "blob_sha": "4bbe38c5279b094bac7c7658d9e0a0e975270765",
+      "size": 4495
+    },
+    {
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/DESIGN/SN-4740/IB-SMART-NOTE-20261124-sn4740-every-page-to-ten.md",
+      "blob_sha": "422fbee40469418828c962cea0bb8f6031dd86dd",
+      "size": 4818
+    },
+    {
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/DESIGN/SN-4742/IB-SMART-NOTE-20261124-sn4742-he-has-to-see-it.md",
+      "blob_sha": "1baafb512531350cc176c28ce60322f3ef5bd4d8",
+      "size": 4973
+    },
+    {
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/DESIGN/SN-4744/IB-SMART-NOTE-20261124-sn4744-every-cell-inspected.md",
+      "blob_sha": "ebd661f9d59f90ddb0e41b2a637f936f61f4e07f",
+      "size": 4860
+    },
+    {
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/DESIGN/SN-4745/IB-SMART-NOTE-20261124-sn4745-the-eye-must-read.md",
+      "blob_sha": "04e275fe2ba3454396cf19b3efaa2da0f683434b",
+      "size": 5039
+    },
+    {
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/GOVERNANCE/SN-4716/IB-SMART-NOTE-20261124-sn4716-a-chain-with-no-head-verifies-nothing.md",
+      "blob_sha": "94343f9207330048162274bb362207ef1e1efff8",
+      "size": 10148
+    },
+    {
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/GOVERNANCE/SN-4723/IB-SMART-NOTE-20261124-sn4723-plain-words-his-word.md",
+      "blob_sha": "f5d9c6ad2ea828a5b037f56d5e47e1922fae2043",
+      "size": 6393
+    },
+    {
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/GOVERNANCE/SN-4726/IB-SMART-NOTE-20261124-sn4726-confirmed-by-his-corrections.md",
+      "blob_sha": "707b228fb9cde95fbcd6d13fdfd59739a0f1ff0f",
+      "size": 6939
+    },
+    {
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/LAW/SN-4729/IB-SMART-NOTE-20261124-sn4729-law-landed-everywhere.md",
+      "blob_sha": "89375bc967a9053406532a7b475f092467c1a183",
+      "size": 5506
+    },
+    {
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/LAW/SN-4731/IB-SMART-NOTE-20261124-sn4731-shown-not-claimed.md",
+      "blob_sha": "36b5302b8630effcf96d001cc6c9bc9b6fe4f040",
+      "size": 5697
+    },
+    {
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/LAW/SN-4735/IB-SMART-NOTE-20261124-sn4735-done-means-live.md",
+      "blob_sha": "36ed4777e8e5ff49bfd5e860e279125e6525d183",
+      "size": 6181
+    },
+    {
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/LAW/SN-4743/IB-SMART-NOTE-20261124-sn4743-the-vault-holds-the-gold.md",
+      "blob_sha": "e003407e384f13c5efec9ce1f9ff879444f72bf1",
+      "size": 5110
+    },
+    {
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/LAW/SN-4746/IB-SMART-NOTE-20261124-sn4746-follow-the-word.md",
+      "blob_sha": "174476ad60bb65a554dfa89c67cfcd8e5fc6458b",
+      "size": 5767
+    },
+    {
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/LESSON/SN-4727/IB-SMART-NOTE-20261124-sn4727-the-brief-carries-the-want.md",
+      "blob_sha": "af1cf058eecfcc5a5120d5240b5cf1c29ad25ce9",
+      "size": 5034
+    },
+    {
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/LESSON/SN-4728/IB-SMART-NOTE-20261124-sn4728-one-system-settles.md",
+      "blob_sha": "a10ea4b1877492eeb6042a6676f1615e5c96a57f",
+      "size": 5248
+    },
+    {
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/OPERATIONS/SN-4741/IB-SMART-NOTE-20261124-sn4741-learn-fast-own-it-all.md",
+      "blob_sha": "2e0ad97958d905dfe66f25c0544fafae937d2320",
+      "size": 5204
+    },
+    {
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SYSTEM/SN-4718/IB-SMART-NOTE-20261124-sn4718-test-what-is-real.md",
+      "blob_sha": "9cca9f131497a9a6f9071a08d425a562fec61ded",
+      "size": 4932
+    },
+    {
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SYSTEM/SN-4725/IB-SMART-NOTE-20261124-sn4725-one-system-one-language.md",
+      "blob_sha": "3c3d6125cadfe82f88648b05187b053e7c1c50f5",
+      "size": 6106
+    },
+    {
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/VISION/SN-4722/IB-SMART-NOTE-20261124-sn4722-every-layer-great.md",
+      "blob_sha": "0a4fbfec681b21c8de74f71cf3a194ca6fd56987",
+      "size": 6221
     },
     {
       "path": "BRAIN/05-MEMORY/SPECS/2026/11/04/MEMBERSHIP-PORTAL-SPEC-2026-11-04.md",
@@ -30920,97 +31140,6 @@
       ]
     },
     {
-      "sn": "SN-4672",
-      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/22/DESIGN/SN-4672/IB-SMART-NOTE-20261122-sn4672-mockup-inspection-why.md",
-      "reasons": [
-        "NO_ENTRY"
-      ]
-    },
-    {
-      "sn": "SN-4673",
-      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/22/DESIGN/SN-4673/IB-SMART-NOTE-20261122-sn4673-three-boards-rewrite-text.md",
-      "reasons": [
-        "NO_ENTRY"
-      ]
-    },
-    {
-      "sn": "SN-4676",
-      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/22/DESIGN/SN-4676/IB-SMART-NOTE-20261122-sn4676-round-7-feels-solid-make-the-text-bigger.md",
-      "reasons": [
-        "NO_ENTRY"
-      ]
-    },
-    {
-      "sn": "SN-4677",
-      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/22/DESIGN/SN-4677/IB-SMART-NOTE-20261122-sn4677-text-sizes-are-probably-ok.md",
-      "reasons": [
-        "NO_ENTRY"
-      ]
-    },
-    {
-      "sn": "SN-4678",
-      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/22/DESIGN/SN-4678/IB-SMART-NOTE-20261122-sn4678-one-button-agreement.md",
-      "reasons": [
-        "NO_ENTRY"
-      ]
-    },
-    {
-      "sn": "SN-4679",
-      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/22/DESIGN/SN-4679/IB-SMART-NOTE-20261122-sn4679-slow-white-twelve-names.md",
-      "reasons": [
-        "NO_ENTRY"
-      ]
-    },
-    {
-      "sn": "SN-4680",
-      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/22/LAW/SN-4680/IB-SMART-NOTE-20261122-sn4680-i-am-naya.md",
-      "reasons": [
-        "NO_ENTRY"
-      ]
-    },
-    {
-      "sn": "SN-4681",
-      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/22/LAW/SN-4681/IB-SMART-NOTE-20261122-sn4681-front-door-first.md",
-      "reasons": [
-        "NO_ENTRY"
-      ]
-    },
-    {
-      "sn": "SN-4682",
-      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/22/LAW/SN-4682/IB-SMART-NOTE-20261122-sn4682-our-not-your.md",
-      "reasons": [
-        "NO_ENTRY"
-      ]
-    },
-    {
-      "sn": "SN-4683",
-      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/22/LAW/SN-4683/IB-SMART-NOTE-20261122-sn4683-board-fits-whole.md",
-      "reasons": [
-        "NO_ENTRY"
-      ]
-    },
-    {
-      "sn": "SN-4671",
-      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/22/SYSTEM/SN-4671/IB-SMART-NOTE-20261122-sn4671-sn4590-cure-lesson.md",
-      "reasons": [
-        "NO_ENTRY"
-      ]
-    },
-    {
-      "sn": "SN-4674",
-      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/22/SYSTEM/SN-4674/IB-SMART-NOTE-20261122-sn4674-points-are-reputation.md",
-      "reasons": [
-        "NO_ENTRY"
-      ]
-    },
-    {
-      "sn": "SN-4675",
-      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/22/SYSTEM/SN-4675/IB-SMART-NOTE-20261122-sn4675-twelve-elements-approved.md",
-      "reasons": [
-        "NO_ENTRY"
-      ]
-    },
-    {
       "sn": "SN-4710",
       "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/23/LAW/SN-4710/IB-SMART-NOTE-20261123-sn4710-daily-project-intelligence-report-20261123.md",
       "reasons": [
@@ -31034,6 +31163,1091 @@
     {
       "sn": "SN-4715",
       "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/23/REPORT/SN-4715/IB-SMART-NOTE-20261123-sn4715-daily-intelligence-report-2026-11-23.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4840",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/GOVERNANCE/SN-4840/IB-SMART-NOTE-20261124-sn4840-collective-skills-vault-permission.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4853",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/LESSON/SN-4853/IB-SMART-NOTE-20261124-sn4853-prove-it-where-it-lives.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4854",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/LESSON/SN-4854/IB-SMART-NOTE-20261124-sn4854-a-decision-lands-everywhere.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4855",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/LESSON/SN-4855/IB-SMART-NOTE-20261124-sn4855-real-parts-judged-by-the-touch.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4856",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/LESSON/SN-4856/IB-SMART-NOTE-20261124-sn4856-prove-it-live-judge-it-like-a-human.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4857",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/LESSON/SN-4857/IB-SMART-NOTE-20261124-sn4857-one-list-whole-to-zero.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4858",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/LESSON/SN-4858/IB-SMART-NOTE-20261124-sn4858-declare-first-prove-it-live.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4859",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/LESSON/SN-4859/IB-SMART-NOTE-20261124-sn4859-answer-it-do-it-right-prove-it-live.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4860",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/LESSON/SN-4860/IB-SMART-NOTE-20261124-sn4860-compose-from-proven-parts-prove-from-evidence.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4861",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/LESSON/SN-4861/IB-SMART-NOTE-20261124-sn4861-one-catalog-one-scale-phone-first.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4862",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/LESSON/SN-4862/IB-SMART-NOTE-20261124-sn4862-one-pattern-whole-page-plain-words.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4863",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/LESSON/SN-4863/IB-SMART-NOTE-20261124-sn4863-live-parallel-short-and-scored-on-proof.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4864",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/LESSON/SN-4864/IB-SMART-NOTE-20261124-sn4864-fifteen-questions-three-views-two-vaults.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4865",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/LESSON/SN-4865/IB-SMART-NOTE-20261124-sn4865-every-kind-of-gold-proved-live.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4866",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/REPORT/SN-4866/IB-SMART-NOTE-20261124-sn4866-daily-intelligence-report-2026-11-24.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4755",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/BUILD/SN-4755/IB-SMART-NOTE-20261124-sn4755-harvest-first-connect-dont-create.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4763",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/BUILD/SN-4763/IB-SMART-NOTE-20261124-sn4763-frame-library-one-build-law.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4764",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/BUILD/SN-4764/IB-SMART-NOTE-20261124-sn4764-no-redesign-law.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4788",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/BUILD/SN-4788/IB-SMART-NOTE-20261124-sn4788-compose-never-create.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4789",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/BUILD/SN-4789/IB-SMART-NOTE-20261124-sn4789-mirror-success.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4790",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/BUILD/SN-4790/IB-SMART-NOTE-20261124-sn4790-inventory-law.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4791",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/BUILD/SN-4791/IB-SMART-NOTE-20261124-sn4791-debug-by-evidence.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4792",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/BUILD/SN-4792/IB-SMART-NOTE-20261124-sn4792-swap-standard.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4793",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/BUILD/SN-4793/IB-SMART-NOTE-20261124-sn4793-verify-every-write-by-size-and-sha.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4794",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/BUILD/SN-4794/IB-SMART-NOTE-20261124-sn4794-relay-discipline.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4752",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/DESIGN/SN-4752/IB-SMART-NOTE-20261124-sn4752-real-object-law.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4759",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/DESIGN/SN-4759/IB-SMART-NOTE-20261124-sn4759-intelligent-block-anatomy.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4767",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/DESIGN/SN-4767/IB-SMART-NOTE-20261124-sn4767-awesome-law.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4769",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/DESIGN/SN-4769/IB-SMART-NOTE-20261124-sn4769-design-laws-activation-habit.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4795",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/DESIGN/SN-4795/IB-SMART-NOTE-20261124-sn4795-deep-palette-spectrum-flow.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4796",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/DESIGN/SN-4796/IB-SMART-NOTE-20261124-sn4796-text-laws.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4797",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/DESIGN/SN-4797/IB-SMART-NOTE-20261124-sn4797-minimum-text-speak-in-icons.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4798",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/DESIGN/SN-4798/IB-SMART-NOTE-20261124-sn4798-object-anatomy-catalog.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4799",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/DESIGN/SN-4799/IB-SMART-NOTE-20261124-sn4799-emblem-is-the-standard.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4800",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/DESIGN/SN-4800/IB-SMART-NOTE-20261124-sn4800-glow-law.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4801",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/DESIGN/SN-4801/IB-SMART-NOTE-20261124-sn4801-unfold-slideshow.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4802",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/DESIGN/SN-4802/IB-SMART-NOTE-20261124-sn4802-auto-optimization-viewport.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4803",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/DESIGN/SN-4803/IB-SMART-NOTE-20261124-sn4803-mobile-first-premium-mobile-app-first.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4804",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/DESIGN/SN-4804/IB-SMART-NOTE-20261124-sn4804-every-page-guides-like-a-best-friend.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4805",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/DESIGN/SN-4805/IB-SMART-NOTE-20261124-sn4805-fit-perfect-no-scroll.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4806",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/DESIGN/SN-4806/IB-SMART-NOTE-20261124-sn4806-prime-real-estate-one-area.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4807",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/DESIGN/SN-4807/IB-SMART-NOTE-20261124-sn4807-the-mirror-pattern.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4808",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/DESIGN/SN-4808/IB-SMART-NOTE-20261124-sn4808-the-literal-law-3d-ultra-realism.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4809",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/DESIGN/SN-4809/IB-SMART-NOTE-20261124-sn4809-the-chapter-method.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4810",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/DESIGN/SN-4810/IB-SMART-NOTE-20261124-sn4810-the-headlights-principle.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4811",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/DESIGN/SN-4811/IB-SMART-NOTE-20261124-sn4811-the-queens-voice.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4812",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/DESIGN/SN-4812/IB-SMART-NOTE-20261124-sn4812-plain-words-child-and-grandma-clear.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4813",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/DESIGN/SN-4813/IB-SMART-NOTE-20261124-sn4813-the-cube.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4814",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/DESIGN/SN-4814/IB-SMART-NOTE-20261124-sn4814-the-one-bar.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4815",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/DESIGN/SN-4815/IB-SMART-NOTE-20261124-sn4815-the-standard-of-three.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4816",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/DESIGN/SN-4816/IB-SMART-NOTE-20261124-sn4816-the-intelligent-library.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4747",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/IDENTITY-AND-DECISION/SN-4747/IB-SMART-NOTE-20261124-sn4747-the-five-gates.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4753",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/IDENTITY-AND-DECISION/SN-4753/IB-SMART-NOTE-20261124-sn4753-the-wise-one.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4754",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/IDENTITY-AND-DECISION/SN-4754/IB-SMART-NOTE-20261124-sn4754-the-sense-check.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4761",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/IDENTITY-AND-DECISION/SN-4761/IB-SMART-NOTE-20261124-sn4761-scorecarding.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4765",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/IDENTITY-AND-DECISION/SN-4765/IB-SMART-NOTE-20261124-sn4765-the-captain-decides.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4772",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/IDENTITY-AND-DECISION/SN-4772/IB-SMART-NOTE-20261124-sn4772-declare-who-you-are.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4773",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/IDENTITY-AND-DECISION/SN-4773/IB-SMART-NOTE-20261124-sn4773-the-oath-and-the-max-declaration.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4774",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/IDENTITY-AND-DECISION/SN-4774/IB-SMART-NOTE-20261124-sn4774-a-lesson-counts-only-when-a-future-decision-changes.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4775",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/IDENTITY-AND-DECISION/SN-4775/IB-SMART-NOTE-20261124-sn4775-the-drift-line.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4776",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/IDENTITY-AND-DECISION/SN-4776/IB-SMART-NOTE-20261124-sn4776-answer-your-own-questions.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4777",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/IDENTITY-AND-DECISION/SN-4777/IB-SMART-NOTE-20261124-sn4777-when-i-speak-its-law.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4778",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/IDENTITY-AND-DECISION/SN-4778/IB-SMART-NOTE-20261124-sn4778-how-you-do-it-is-the-law.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4779",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/IDENTITY-AND-DECISION/SN-4779/IB-SMART-NOTE-20261124-sn4779-take-initiative-dont-wait-to-be-told.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4780",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/IDENTITY-AND-DECISION/SN-4780/IB-SMART-NOTE-20261124-sn4780-the-broken-system-law.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4781",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/IDENTITY-AND-DECISION/SN-4781/IB-SMART-NOTE-20261124-sn4781-ai-builds-the-os.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4782",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/IDENTITY-AND-DECISION/SN-4782/IB-SMART-NOTE-20261124-sn4782-the-balanced-machine.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4783",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/IDENTITY-AND-DECISION/SN-4783/IB-SMART-NOTE-20261124-sn4783-see-it-fix-it-write-it-down-share-it.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4756",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/OPERATIONS/SN-4756/IB-SMART-NOTE-20261124-sn4756-checklist-law-one-list-worked-to-zero.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4757",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/OPERATIONS/SN-4757/IB-SMART-NOTE-20261124-sn4757-whole-page-rule.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4758",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/OPERATIONS/SN-4758/IB-SMART-NOTE-20261124-sn4758-continuous-cycle-law-nothing-sits.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4762",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/OPERATIONS/SN-4762/IB-SMART-NOTE-20261124-sn4762-layered-context-law-brief-replaces-context.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4768",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/OPERATIONS/SN-4768/IB-SMART-NOTE-20261124-sn4768-live-loop-live-first-law.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4770",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/OPERATIONS/SN-4770/IB-SMART-NOTE-20261124-sn4770-flywheel.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4817",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/OPERATIONS/SN-4817/IB-SMART-NOTE-20261124-sn4817-live-sequence.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4818",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/OPERATIONS/SN-4818/IB-SMART-NOTE-20261124-sn4818-parallel-law.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4819",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/OPERATIONS/SN-4819/IB-SMART-NOTE-20261124-sn4819-one-lane-one-round.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4820",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/OPERATIONS/SN-4820/IB-SMART-NOTE-20261124-sn4820-score-verified-completions-per-hour.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4821",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/OPERATIONS/SN-4821/IB-SMART-NOTE-20261124-sn4821-fail-fast.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4822",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/OPERATIONS/SN-4822/IB-SMART-NOTE-20261124-sn4822-lean-operation.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4823",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/OPERATIONS/SN-4823/IB-SMART-NOTE-20261124-sn4823-captains-status.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4824",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/OPERATIONS/SN-4824/IB-SMART-NOTE-20261124-sn4824-dictation-rule.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4825",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/OPERATIONS/SN-4825/IB-SMART-NOTE-20261124-sn4825-word-perfect-before-public.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4826",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/OPERATIONS/SN-4826/IB-SMART-NOTE-20261124-sn4826-no-counting-law.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4827",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/OPERATIONS/SN-4827/IB-SMART-NOTE-20261124-sn4827-name-rule.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4828",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/OPERATIONS/SN-4828/IB-SMART-NOTE-20261124-sn4828-star-level-names.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4748",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/PROOF/SN-4748/IB-SMART-NOTE-20261124-sn4748-his-eye-is-the-final-gate.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4749",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/PROOF/SN-4749/IB-SMART-NOTE-20261124-sn4749-prove-it-before-you-report-it.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4750",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/PROOF/SN-4750/IB-SMART-NOTE-20261124-sn4750-verify-the-rendered-experience.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4751",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/PROOF/SN-4751/IB-SMART-NOTE-20261124-sn4751-the-link-law.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4760",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/PROOF/SN-4760/IB-SMART-NOTE-20261124-sn4760-done-proven-reporting.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4784",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/PROOF/SN-4784/IB-SMART-NOTE-20261124-sn4784-self-check-law-captain-double-checks.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4785",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/PROOF/SN-4785/IB-SMART-NOTE-20261124-sn4785-live-before-delivery.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4786",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/PROOF/SN-4786/IB-SMART-NOTE-20261124-sn4786-three-tries-max.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4787",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/PROOF/SN-4787/IB-SMART-NOTE-20261124-sn4787-own-your-mistakes-in-public.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4852",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/PROOF/SN-4852/IB-SMART-NOTE-20261124-sn4852-test-prove-one-note-live-end-to-end.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4766",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/SYSTEM-AND-BUSINESS/SN-4766/IB-SMART-NOTE-20261124-sn4766-the-privacy-law.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4771",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/SYSTEM-AND-BUSINESS/SN-4771/IB-SMART-NOTE-20261124-sn4771-distillation-100-notes-down-to-10.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4829",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/SYSTEM-AND-BUSINESS/SN-4829/IB-SMART-NOTE-20261124-sn4829-the-fifteen-universal-page-creation.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4830",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/SYSTEM-AND-BUSINESS/SN-4830/IB-SMART-NOTE-20261124-sn4830-the-universal-system-first.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4831",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/SYSTEM-AND-BUSINESS/SN-4831/IB-SMART-NOTE-20261124-sn4831-three-views-only.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4832",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/SYSTEM-AND-BUSINESS/SN-4832/IB-SMART-NOTE-20261124-sn4832-the-day-menu-doors-calendar-as-cockpit.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4833",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/SYSTEM-AND-BUSINESS/SN-4833/IB-SMART-NOTE-20261124-sn4833-two-vaults-personal-and-collective.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4834",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/SYSTEM-AND-BUSINESS/SN-4834/IB-SMART-NOTE-20261124-sn4834-smart-notes-as-skills.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4835",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/SYSTEM-AND-BUSINESS/SN-4835/IB-SMART-NOTE-20261124-sn4835-the-money-law-money-joins-only.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4836",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/SYSTEM-AND-BUSINESS/SN-4836/IB-SMART-NOTE-20261124-sn4836-membership-and-payments.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4837",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/SYSTEM-AND-BUSINESS/SN-4837/IB-SMART-NOTE-20261124-sn4837-auto-match.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4838",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/SYSTEM-AND-BUSINESS/SN-4838/IB-SMART-NOTE-20261124-sn4838-the-publishing-law.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4839",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/SYSTEM-AND-BUSINESS/SN-4839/IB-SMART-NOTE-20261124-sn4839-four-kinds-of-gold.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4842",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/TEMPLATES/SN-4842/IB-SMART-NOTE-20261124-sn4842-learning-something-new.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4843",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/TEMPLATES/SN-4843/IB-SMART-NOTE-20261124-sn4843-starting-a-business.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4844",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/TEMPLATES/SN-4844/IB-SMART-NOTE-20261124-sn4844-building-an-app.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4845",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/TEMPLATES/SN-4845/IB-SMART-NOTE-20261124-sn4845-health-and-fitness.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4846",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/TEMPLATES/SN-4846/IB-SMART-NOTE-20261124-sn4846-money.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4847",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/TEMPLATES/SN-4847/IB-SMART-NOTE-20261124-sn4847-writing-a-book.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4848",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/TEMPLATES/SN-4848/IB-SMART-NOTE-20261124-sn4848-family-and-home.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4849",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/TEMPLATES/SN-4849/IB-SMART-NOTE-20261124-sn4849-career.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4850",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/TEMPLATES/SN-4850/IB-SMART-NOTE-20261124-sn4850-a-community.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4851",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/TEMPLATES/SN-4851/IB-SMART-NOTE-20261124-sn4851-a-cause.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4841",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/VAULT/SN-4841/IB-SMART-NOTE-20261124-sn4841-the-vault-organizes-itself.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4867",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/25/REPORT/SN-4867/IB-SMART-NOTE-20261125-sn4867-daily-intelligence-report-2026-11-25.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4872",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/26/REPORT/SN-4872/IB-SMART-NOTE-20261126-sn4872-daily-intelligence-report-2026-11-26.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4882",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/26/SKILLS/PROOF/SN-4882/IB-SMART-NOTE-20261126-sn4882-test-one-flow-skills-six-categories.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4868",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/26/VISION/SN-4868/IB-SMART-NOTE-20261126-sn4868-the-most-useful-not-the-most-intelligent.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4869",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/26/VISION/SN-4869/IB-SMART-NOTE-20261126-sn4869-ten-star-wisdom-humans-and-nayas-wiser-together.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4870",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/26/VISION/SN-4870/IB-SMART-NOTE-20261126-sn4870-the-rubiks-cube-and-the-picture.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4871",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/26/VISION/SN-4871/IB-SMART-NOTE-20261126-sn4871-the-picture-turns-useful-first-wiser-together.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4873",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/26/VISION/SN-4873/IB-SMART-NOTE-20261126-sn4873-naya-nano-technology.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4892",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/27/DESIGN/SN-4892/IB-SMART-NOTE-20261127-sn4892-the-ten-laws-in-ten-lines.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4893",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/27/DESIGN/SN-4893/IB-SMART-NOTE-20261127-sn4893-nothing-flat-nothing-dead.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4894",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/27/DESIGN/SN-4894/IB-SMART-NOTE-20261127-sn4894-white-text-or-jewel-bright.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4895",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/27/DESIGN/SN-4895/IB-SMART-NOTE-20261127-sn4895-one-deep-colour-per-object.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4896",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/27/DESIGN/SN-4896/IB-SMART-NOTE-20261127-sn4896-harvest-never-invent.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4897",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/27/DESIGN/SN-4897/IB-SMART-NOTE-20261127-sn4897-the-one-build-law.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4898",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/27/DESIGN/SN-4898/IB-SMART-NOTE-20261127-sn4898-prove-it-then-say-it.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4899",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/27/DESIGN/SN-4899/IB-SMART-NOTE-20261127-sn4899-the-room-law-everything-within-the-box.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4900",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/27/DESIGN/SN-4900/IB-SMART-NOTE-20261127-sn4900-naya-design-one-language.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4901",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/27/DESIGN/SN-4901/IB-SMART-NOTE-20261127-sn4901-design-walk-six-pages.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4903",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/27/DESIGN/SN-4903/IB-SMART-NOTE-20261127-sn4903-smart-tabs-one-flow.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4905",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/27/DESIGN/SN-4905/IB-SMART-NOTE-20261127-sn4905-hub-r24-eye-goes-back.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4909",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/27/DESIGN/SN-4909/IB-SMART-NOTE-20261127-sn4909-one-language-one-family-one-vault.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4908",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/27/REPORT/SN-4908/IB-SMART-NOTE-20261127-sn4908-daily-intelligence-report-2026-11-27.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4883",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/27/VISION/SN-4883/IB-SMART-NOTE-20261127-sn4883-the-wise-one.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4884",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/27/VISION/SN-4884/IB-SMART-NOTE-20261127-sn4884-the-five-gates.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4885",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/27/VISION/SN-4885/IB-SMART-NOTE-20261127-sn4885-the-protocol-in-one-note.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4886",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/27/VISION/SN-4886/IB-SMART-NOTE-20261127-sn4886-the-three-systems-and-the-one-flow.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4887",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/27/VISION/SN-4887/IB-SMART-NOTE-20261127-sn4887-privacy-by-default.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4888",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/27/VISION/SN-4888/IB-SMART-NOTE-20261127-sn4888-the-membership-ladder.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4889",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/27/VISION/SN-4889/IB-SMART-NOTE-20261127-sn4889-the-money-law.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4890",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/27/VISION/SN-4890/IB-SMART-NOTE-20261127-sn4890-the-room-of-real-objects.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4891",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/27/VISION/SN-4891/IB-SMART-NOTE-20261127-sn4891-the-checklist-law.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4902",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/27/VISION/SN-4902/IB-SMART-NOTE-20261127-sn4902-alignment-order-one-brand.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4904",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/27/VISION/SN-4904/IB-SMART-NOTE-20261127-sn4904-walkthrough-round4-garbage.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4906",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/27/VISION/SN-4906/IB-SMART-NOTE-20261127-sn4906-collective-vault-law.md",
+      "reasons": [
+        "NO_ENTRY"
+      ]
+    },
+    {
+      "sn": "SN-4907",
+      "path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/27/VISION/SN-4907/IB-SMART-NOTE-20261127-sn4907-the-nanoverse-collective-chain-one-big-box.md",
       "reasons": [
         "NO_ENTRY"
       ]
