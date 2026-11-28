@@ -1496,7 +1496,7 @@ button.ib-n{transition:transform .18s ease,box-shadow .18s ease,filter .18s ease
 #intelViewer{position:fixed;inset:0;z-index:30;background:#050607;display:flex;flex-direction:column;overflow:hidden;padding:calc(var(--bw) + 12px) calc(var(--bw) + 12px) calc(14px + 12px)}
 #intelViewer[hidden]{display:none}
 .intel-matrix{width:100%;max-width:720px;margin:0 auto;flex:1 1 auto;min-height:0;display:flex;flex-direction:column;align-self:center}
-#intelViewerBody{flex:1 1 auto;min-height:0;overflow-y:auto}
+#intelViewerBody{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden} /* FIX15 (F1): no horizontal scrollbar under the board, ever. */
 .intel-matrix h2,.intel-matrix .intel-dayline,.intel-matrix .intel-actions,.intel-controls,.intel-progress,.intel-endhint{flex:0 0 auto}
 .intel-matrix h2{font-family:Marcellus,serif;font-size:25px;line-height:1.25;color:#fff;text-align:center;margin:8px 0 4px}
 .intel-matrix .intel-dayline{font-size:18px;color:#fff;text-align:center;margin:0 0 16px}
@@ -1574,17 +1574,19 @@ body.intel-goin #screen-slide .pm-art{display:none}
 /* FIX11 (b) — while the viewer is open the background page's day strip is hidden outright, so no second strip can ever show through behind the viewer's own strip. */
 body.intel-viewer-open .daybar{visibility:hidden}
 /* FIX9 D7 — showcase buttons sit above every overlay in the slide boards. */
-#screen-slide .fs-btn{position:relative;z-index:6}
+#screen-slide .fs-btn{position:relative;z-index:60} /* FIX15 (F6): the fullscreen button sits above the cover sticky header, the day strip and the slide chrome — nothing may cover it. */
+#screen-cover .fs-btn{position:relative;z-index:60}
 #screen-slide .ib-n{position:relative;z-index:6}
 
 .intel-viewtop{width:100%;max-width:720px;margin:0 auto 12px;flex:0 0 auto;align-self:center}
 .intel-viewtop .intel-daybar{margin-bottom:10px}
 /* FIX10 AMENDMENT — no picker anywhere (Shawn, voice call 2026-11-27 ~19:49 MST): the selectrow and the select are gone; the arrows move between the day's notes. */
-.intel-sec{aspect-ratio:16/9;display:flex;flex-direction:column;min-height:0}
+/* FIX15 (F1) — the board body must WRAP at every width: aspect-ratio:16/9 with height:100% sized the section WIDTH from its height (543px tall -> 966px wide) inside the 720px matrix, so lines wrapped past the visible edge and were cut mid-sentence with a horizontal scrollbar under the board (captain eye walk fix14, desktop). The ratio goes; the board keeps height:100% of its port and fills the port width, like it already did at phone widths (aspect-ratio:auto there). */
+.intel-sec{aspect-ratio:auto;display:flex;flex-direction:column;min-height:0}
 /* FIX14 (A) — the section fills its scrollport exactly: height:100% of #intelViewerBody (which already has min-height:0 and overflow-y:auto), margin-bottom 0 so its margin box cannot overflow the port by 16px. The <p> already has flex:1 1 auto + min-height:0 + overflow-y:auto, so long text scrolls INSIDE the <p> while the section, the body and the viewer all stay at scrollTop 0. The N is a separate flex row below the <p>, so it can never cover text at any width or height — it sits in its own space, at the same bottom-anchored spot on every board. */
-.intel-sec{height:100%;margin-bottom:0}
+.intel-sec{height:100%;margin-bottom:0;max-width:100%} /* FIX15 (F1): the section can never exceed its port. */
 .intel-sec h3{flex:0 0 auto}
-.intel-sec p{flex:1 1 auto;min-height:0;overflow-y:auto}
+.intel-sec p{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-wrap:break-word} /* FIX15 (F1): a long token wraps instead of running off the edge. */
 /* FIX2 refinement (Shawn, voice call ~14:51 MST): Intel Today is STRICTLY TEXT,
    like an intelligent block. No image treatment inside the board — the board
    renders only the section label + text (both escaped); if a note ever carried
@@ -1635,13 +1637,15 @@ body.intel-viewer-open .daybar{visibility:hidden}
 .intel-viewtop .intel-dayicon svg{width:13px;height:13px}
 .intel-viewtop .intel-daynum .dt{min-width:17px;height:20px} /* FIX14 (E): short-height tile keeps room for the 19px digit */
 .intel-matrix h2{margin:0}
-.intel-matrix .intel-dayline{margin-bottom:2px}
-.intel-matrix .intel-actions{margin-bottom:4px}
-.intel-matrix .intel-actions .naya-btn,.intel-controls .naya-btn{height:44px;min-height:44px}
-.intel-controls{padding:2px 8px;margin-bottom:0}
-.intel-sec{min-height:180px !important;padding-bottom:8px}
-.intel-sec .intel-nwalk{margin:8px 0 4px}
-.intel-nwalk{width:76px !important;height:76px !important;min-height:76px !important;font-size:36px !important}
+.intel-matrix .intel-dayline{margin-bottom:0} /* FIX15 (F5): chrome compaction buys the port room for the N. */
+.intel-matrix .intel-actions{margin-bottom:2px} /* FIX15 (F5) */
+.intel-matrix .intel-actions .naya-btn,.intel-controls .naya-btn{height:40px;min-height:40px} /* FIX15 (F5): 4px per row back to the port. */
+.intel-controls{padding:0 8px;margin-bottom:0} /* FIX15 (F5) */
+.intel-endhint{display:none} /* FIX15 (F2/F5) — see note above: at short heights the end-hint row steals the port and clips the last section's N invisible. */
+.intel-sec{min-height:0 !important;padding:8px 12px 4px} /* FIX15 (F5): at short heights the 180px min-height forced the section taller than its ~85-110px port and pushed the N below the fold. Height:100% of the port rules now, so the whole board fits without scrolling. */
+.intel-sec .intel-nwalk{margin:4px 0 2px}
+.intel-sec h3{margin-bottom:4px} /* FIX15 (F5): tighter board at short heights. */
+.intel-nwalk{width:40px !important;height:40px !important;min-height:40px !important;font-size:20px !important} /* FIX15 (F5): the N shrinks to 40px at short heights so heading + text + N fit the port whole — a 76px N alone with its margins could never fit beside the heading in ~100px. Same construction, same rings, smaller. */
 /* FIX12 (D3) — short-height progress margin goes with the caption. */
 }
 </style>
@@ -2099,7 +2103,9 @@ function renderSlide(){
 function goToPortal(){ showEnd(); }
 /* FIX14 (B) — SUPERSEDES FIX5A/FIX5E's Back/Forward pair: the outer Back and Forward buttons are gone, on Shawn's order — only the middle ‹ › pair steps between notes. The cover still moves forward (intelCoverForward, above); the deck's N returns to the viewer; the end board still begins again via beginAgain. */
 /* FIX14 (B) — the outer Back/Forward buttons are gone (Shawn's order: only the middle ‹ › pair steps). What Forward did from the cover — open the viewer on the cover day's first note — lives on as intelCoverForward, reached by the cover N, a cover tap, and ArrowRight. */
-function intelCoverForward(){var d=window.__intelCoverDay||(typeof GROUPS!=='undefined'&&GROUPS[current]&&GROUPS[current].day)||'2026-11-25';var sn=(window.__intelFirstNoteOfDay?window.__intelFirstNoteOfDay(d):0);if(sn&&window.__intelOpenViewer){window.__intelOpenViewer(sn);return;} current = 0; renderSlide(); show('slide');}
+/* FIX15 (F7) — THE COVER IS THE SOURCE OF TRUTH: the dialog must open the note the cover is showing. The cover shows GROUPS[current]; the old code opened the first note of window.__intelCoverDay, which goes stale the moment the reader steps to another day in the viewer — then the cover showed one note and the dialog opened another. Prefer the cover group's own note, else the first note of its day, else the cover day's first note. */
+function intelCoverNoteSn(){var g=(typeof GROUPS!=='undefined')?GROUPS[current]:null;if(g&&g.sn)return g.sn;if(g&&g.day&&window.__intelFirstNoteOfDay){var sn=window.__intelFirstNoteOfDay(g.day);if(sn)return sn;}var d=window.__intelCoverDay||'2026-11-25';if(window.__intelFirstNoteOfDay)return window.__intelFirstNoteOfDay(d)||0;return 0;}
+function intelCoverForward(){var sn=intelCoverNoteSn(); /* FIX15 (F7): forward opens the note the cover is showing. */ if(sn&&window.__intelOpenViewer){window.__intelOpenViewer(sn);return;} current = 0; renderSlide(); show('slide');}
 /* FIX14 (B) — btnBack removed with the outer Back/Forward pair: the slide steps only via the viewer's middle ‹ › pair, and the deck's N returns to the viewer. */
 /* FIX14 (B) — btnForward removed with the outer Back/Forward pair (same as btnBack above). */
 document.addEventListener('keydown', function(e){
@@ -2838,15 +2844,15 @@ function openDepth(boardIdx){
 document.getElementById('coverN').addEventListener('click', function(e){
   e.stopPropagation();
   /* FIX9 D4: the cover N lands on the cover day's first note in the viewer — never the empty cover slide. On the November 25 cover that is SN-4747 The Five Gates, In a nutshell. */
-  var d=window.__intelCoverDay||((typeof GROUPS!=='undefined')&&GROUPS[current]&&GROUPS[current].day)||'2026-11-25'; /* FIX11 (a)(d)(h): the cover N lands on the COVER day's first note — the day the cover is showing, never a stale current. On the November 25 cover that is SN-4747 The Five Gates, In a nutshell. */
-  if(d&&window.__intelFirstNoteOfDay&&window.__intelOpenViewer){var sn=window.__intelFirstNoteOfDay(d);if(sn){window.__intelOpenViewer(sn);return;}}
+  var sn=intelCoverNoteSn(); /* FIX15 (F7): the cover N opens the note the cover is showing — never the stale cover day's first note. */
+  if(sn&&window.__intelOpenViewer){window.__intelOpenViewer(sn);return;}
   current = 0; renderSlide(); show('slide');
 });
 /* FIX11 (h): ONE N on the cover does ONE thing. The big ball on the right is the same N as the small one in the middle — it opens the viewer on the cover day's first note, exactly like #coverN. It is not a second, different door into the deck. */
 document.getElementById('coverImgR').addEventListener('click', function(e){
   e.stopPropagation();
-  var d=window.__intelCoverDay||((typeof GROUPS!=='undefined')&&GROUPS[current]&&GROUPS[current].day)||'2026-11-25';
-  if(d&&window.__intelFirstNoteOfDay&&window.__intelOpenViewer){var sn=window.__intelFirstNoteOfDay(d);if(sn){window.__intelOpenViewer(sn);return;}}
+  var sn=intelCoverNoteSn(); /* FIX15 (F7): the big ball opens the note the cover is showing. */
+  if(sn&&window.__intelOpenViewer){window.__intelOpenViewer(sn);return;}
   current = 0; renderSlide(); show('slide');
 });
 function depthSlotHTML(boardIdx, slotIdx){
@@ -3594,13 +3600,13 @@ function intelRenderSection(push){
   var nw=intelBoardN(); /* FIX10 AMENDMENT: capture the N BEFORE innerHTML detaches it. */
   vBody.innerHTML='<section class="intel-sec" style="--sc:'+color+'"><h3>'+esc(sec.label)+'</h3><p'+(sec.src==='missing'?' class="intel-missing"':'')+'>'+esc(sec.text||'')+'</p></section>';
   var secEl=vBody.querySelector('.intel-sec');
-  if(nw&&secEl){secEl.appendChild(nw);nw.hidden=false;nw.disabled=vSec>=vWalk.length-1;} /* FIX10 AMENDMENT: THE N IN THE MIDDLE of the one board — the way IN. Disabled on the last section, where there is nowhere further in. */
+  if(nw&&secEl){secEl.appendChild(nw);nw.hidden=false;nw.disabled=false;} /* FIX15 (F2): the N is NEVER disabled on a real note — on the last section it stops being "go deeper" and becomes "Back to the beginning" (below); a disabled N on "What's in it for you" sat dead in the captain's eye walk. */
   var notes=intelNotesOfDay(day);
   var ni=-1;for(var i=0;i<notes.length;i++){if(notes[i].sn===currentSn)ni=i;}
   /* FIX14 (C) — no visible count/caption under the board, and no count in the aria-label either. */
   if(secEl)secEl.setAttribute('aria-label',sec.label); /* FIX14 (C) — no count/label anywhere: the visible caption went in FIX12, but the aria-label still carried the same "Note X of Y today · Section N of 8" text. The label is the section name only. */
   var deeper=document.getElementById('intelDeeper');
-  if(deeper)deeper.disabled=vSec>=vWalk.length-1;
+  if(deeper)deeper.disabled=intelDeckIndex(currentSn)<0; /* FIX15 (F3): GO DEEPER opens the depth view, so it is live on every section of a note that has a deck slide — never disabled mid-walk. (The empty-day render still disables it, below.) */
   /* FIX12b (09:42 — ONE ‹ › PAIR): the PREV/NEXT NOTE buttons are gone, so the step state is computed here once and drives the chevrons directly. Same midnight crossings, same last-day rule as the old button code. */
   var __lastDay2='2026-11-30';
   var __hasNext=(ni>=0&&ni<notes.length-1)||(day&&day!==__lastDay2);
@@ -3609,11 +3615,12 @@ function intelRenderSection(push){
   if(ni>0){__hasPrev=true;}
   else{var __dys=window.__INTEL_DAYS__||[];for(var k=0;k<__dys.length;k++){if(__dys[k].date===day){for(var m=k-1;m>=0;m--){if(intelNotesOfDay(__dys[m].date).length){__hasPrev=true;break;}}break;}}}
   var hint=document.getElementById('intelEndHint');
-  if(hint){hint.hidden=vSec<vWalk.length-1;if(vSec>=vWalk.length-1){if(!__hasNext)hint.textContent='That\u2019s the whole note \u2014 tap \u2039 for the previous one.';else if(__nextDay)hint.textContent='That\u2019s the whole note \u2014 tap \u203a for the next day.';else hint.textContent='That\u2019s the whole note \u2014 tap \u203a for the next one.';}}
+  if(hint){hint.hidden=vSec<vWalk.length-1;if(vSec>=vWalk.length-1){if(!__hasNext)hint.textContent='That\u2019s the whole note \u2014 tap \u2039 for the previous one.';else if(__nextDay)hint.textContent='That\u2019s the whole note \u2014 tap \u203a for the next day.';else hint.textContent='That\u2019s the whole note \u2014 tap \u203a for the next one, or tap the N to go back to the beginning.'; /* FIX15 (F2) */}}
   /* FIX11 (c) — THE END BOARD: the walk ends on the last note of the last day (Mon Nov 30, note 13 of 13) at section 8. There is no second panel (Amendment 1: one board) — the last board IS the end board: its N stops being "go deeper" and becomes "Back to the beginning", enabled and fully visible, and the hint says so. */
   var __lastDay=(window.__INTEL_DAYS__||[]).slice(-1)[0];var __lastDate=__lastDay?__lastDay.date:'2026-11-30';
   var __walkEnd=(day===__lastDate&&ni===notes.length-1&&vSec>=vWalk.length-1);window.__intelWalkEnd=__walkEnd;
-  if(nw&&secEl){if(__walkEnd){nw.disabled=false;nw.classList.add('intel-end-n');nw.setAttribute('aria-label','Back to the beginning \u2014 tap to return to the cover');}else{nw.classList.remove('intel-end-n');nw.setAttribute('aria-label','Go deeper with the N \u2014 tap to go in');nw.disabled=vSec>=vWalk.length-1;}}
+  var __secEnd=vSec>=vWalk.length-1;window.__intelSecEnd=__secEnd; /* FIX15 (F2): EVERY last section is an end board. */
+  if(nw&&secEl){if(__secEnd){nw.disabled=false;nw.classList.add('intel-end-n');nw.setAttribute('aria-label','Back to the beginning \u2014 tap to return to the cover');}else{nw.classList.remove('intel-end-n');nw.setAttribute('aria-label','Go deeper with the N \u2014 tap to go in');nw.disabled=false;}}
   if(__walkEnd){var __hh=document.getElementById('intelEndHint');if(__hh){__hh.hidden=false;__hh.textContent='That\u2019s the whole week \u2014 tap the N to go back to the beginning.';}}
   var __cp=document.getElementById('intelChevPrev');if(__cp)__cp.disabled=!__hasPrev; /* FIX12b: chevron state from the computed step state, not from the removed buttons. */
   var __cn=document.getElementById('intelChevNext');if(__cn)__cn.disabled=!__hasNext;
@@ -3728,7 +3735,7 @@ function intelStepPrev(){if(!currentSn)return;var day=intelDayOf(currentSn);var 
 function intelStepNext(){if(!currentSn)return;var day=intelDayOf(currentSn);var notes=intelNotesOfDay(day);var ni=-1;for(var i=0;i<notes.length;i++){if(notes[i].sn===currentSn)ni=i;}if(ni>=0&&ni<notes.length-1){intelGoNote(notes[ni+1].sn,true);return;}var days=window.__INTEL_DAYS__||[];for(var j=0;j<days.length-1;j++){if(days[j].date===day){var nxt=intelNotesOfDay(days[j+1].date);if(nxt.length){intelGoNote(nxt[0].sn,true);}return;}}}
 /* FIX12 (D5) — GO IN helpers: the deck slide index for a note, and the door itself. GROUPS is the deck's groups (window.__INTEL_GROUPS__); a note group carries its sn. On failure the viewer re-opens on the same note, so the reader is never stranded. */
 function intelDeckIndex(sn){var gs=window.__INTEL_GROUPS__||[];for(var i=0;i<gs.length;i++){if(gs[i]&&gs[i].sn===sn)return i;}return -1;}
-function intelGoIn(){if(!currentSn)return;var gi=intelDeckIndex(currentSn);if(gi<0)return;var day=intelDayOf(currentSn);try{closeViewer();document.body.classList.add('intel-goin'); /* FIX14 (C) — the deck opens in one-board mode (see the FIX14 CSS below). */ current=gi;intelSetCoverDay(day);if(typeof renderSlide==='function')renderSlide();if(typeof show==='function')show('slide');}catch(err){openViewer(currentSn);}}
+function intelGoIn(){if(!currentSn)return;var gi=intelDeckIndex(currentSn);if(gi<0)return;var day=intelDayOf(currentSn);try{document.body.classList.add('intel-goin'); /* FIX14 (C) — the deck opens in one-board mode (see the FIX14 CSS below). */ current=gi;intelSetCoverDay(day);if(typeof renderSlide==='function')renderSlide();if(typeof show==='function')show('slide'); /* FIX15 (F4): the deck is rendered and shown BEFORE the viewer closes, and the slide must be active before the viewer goes away — the old order (close first, then render) could strand the reader on the cover if the render failed. */ if(!document.getElementById('screen-slide').classList.contains('active'))throw new Error('intelGoIn: slide did not activate');closeViewer();document.body.classList.add('intel-goin'); /* FIX14 (C) — closeViewer clears one-board mode; the deck needs it back. */ }catch(err){document.body.classList.remove('intel-goin');if(viewer.hidden)openViewer(currentSn);}}
 window.__intelStepPrev=intelStepPrev;window.__intelStepNext=intelStepNext;
 /* FIX2 wiring — day bars (slide view + viewer), fold defeat, two-axis controls. */
 (function(){
@@ -3783,11 +3790,12 @@ window.__intelStepPrev=intelStepPrev;window.__intelStepNext=intelStepNext;
   var deeper=document.getElementById('intelDeeper');
   if(deeper)deeper.addEventListener('click',function(){
     var m=MATRIX[currentSn];if(!m)return;
-    if(vSec<vWalk.length-1){vSec++;intelRenderSection(true);}
+    var gi=intelDeckIndex(currentSn);if(gi<0)return; /* FIX15 (F3): GO DEEPER opens the real depth view for this note — it never advances the walk (that is the N's job). The depth view sits above the viewer (z-50) and its Back returns here. */
+    if(typeof openDepth==='function')openDepth(gi);
   });
   var nwalk=document.getElementById('intelNWalk'); /* FIX9 D2c: clicking with the N walks the whole block, going IN — the same step as GO DEEPER, in Shawn's order. */
   if(nwalk)nwalk.addEventListener('click',function(){
-    if(window.__intelWalkEnd){window.__intelBackToBeginning();return;} /* FIX11 (c): at the end of the whole walk the N is the way back to the beginning. */
+    if(window.__intelWalkEnd||window.__intelSecEnd){window.__intelBackToBeginning();return;} /* FIX15 (F2): at the end of ANY note's walk ("What's in it for you") the N is the way back to the beginning — FIX11 (c) extended from the last note of the week to every note's last section. */
     var m=MATRIX[currentSn];if(!m)return;
     if(vSec<vWalk.length-1){vSec++;intelRenderSection(true);}
   });
