@@ -1,0 +1,95 @@
+<!-- BLACK DIAMOND PHONE v5 2026-11-28 — ONE PHONE PER SCREEN, THE SETTINGS
+     PHONE CLONED VERBATIM (Shawn's voice calls 2026-11-27 ~21:11-21:18 MST:
+     "take the whole concept from the Settings page and just use it").
+     FIX5 (Shawn's voice call 2026-11-28 ~08:18-09:00 MST, ultra priority):
+     no series chin label, no enter label, no counters, no hint text.
+     The end screen is rebuilt to his end sequence: "Congratulations, you're hired" with the
+     whole message; their link with a plus / share button beside it (NO
+     copy button, NO "copy my answers"); the affiliate note; Smart Hub
+     UNDER Choose plan; Personal only — no Business, no Space, no extra
+     buttons. "See my world" takes them into the Hub — and the pricing
+     page jumps up first, as a full-screen view INSIDE the phone (the
+     pricing sheet, never a pop-up). The end page gets an Info button too,
+     opening the same in-frame guide pattern as the I button.
+     IDs kept so the portal's kept walk code keeps working: fpWalk,
+     fpWalkQ, fpWalkProgress, fpWalkAnswer, fpWalkBack, fpWalkEnter (the
+     ball, in the end phone), fpWalkSkip (kept in the DOM, hidden — NO SKIP
+     on the page), fpWalkEnd, fpWalkLinkRow, fpWalkLink, fpWalkReadyLine,
+     fpWalkFailLine, fpWalkWorld, fpWalkPricing, fpWalkRetry, fpWalkHub,
+     fpWalkDash, fpWalkNext. New: bdSingle (the one phone, built per step
+     by window.bdPhone.buildPhone(step, n, total) in phone-script3.html),
+     bdEndPhone (the payoff phone, same frame), fpWalkShare (the plus /
+     share button), fpWalkInfoBtn + fpWalkEndGuide (the end Info guide),
+     fpWalkPricingSheet (the pricing sheet that jumps up on "See my world").
+     REMOVED this round: fpWalkCopy, fpWalkCopyAll, fpWalkBiz, fpWalkSpace
+     (the v1 listeners for them are neutralised by the build's once-patches,
+     or the page would throw on load). Phones are built by one template,
+     cloned, never rebuilt. -->
+<section id="fpWalk" hidden>
+  <div id="bdSingle"></div>
+  <div class="bd-endphone" id="bdEndPhone" hidden>
+    <div class="bd-phone">
+      <div class="bd-inner">
+        <div class="bd-statusbar">
+          <span class="bd-clock">9:41</span>
+          <span class="bd-status-right">
+            <span class="bd-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <span class="bd-5g">5G</span>
+            <svg class="bd-wifi" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#fff" d="M12 18.5c.8 0 1.5.7 1.5 1.5s-.7 1.5-1.5 1.5-1.5-.7-1.5-1.5.7-1.5 1.5-1.5zm0-4.2c1.9 0 3.6.8 4.9 2l-1.5 1.6c-.9-.9-2.1-1.4-3.4-1.4s-2.5.5-3.4 1.4L7.1 16.3c1.3-1.2 3-2 4.9-2zm0-4.3c3 0 5.8 1.2 7.8 3.2l-1.5 1.6c-1.6-1.6-3.8-2.6-6.3-2.6s-4.7 1-6.3 2.6L4.2 13.2C6.2 11.2 9 10 12 10z"/></svg>
+            <span class="bd-batt" aria-hidden="true"><i class="bd-batt-fill"></i></span>
+          </span>
+        </div>
+        <!-- FIX1 D5 — slide header on the end screen too: emblem left, Naya right. -->
+        <div class="bd-walkhead"><img class="bd-walkhead-logo" src="/naya-emblem-cut.png" alt="NayaNET emblem"><img class="bd-walkhead-naya" src="/agmt-b06.png" alt="Naya"></div>
+        <div class="bd-stage bd-stage-end">
+          <div id="fpWalkEnd" hidden>
+            <h2 class="fp-walk-endtitle" id="fpWalkQ">Congratulations, you&rsquo;re hired</h2>
+            <!-- FIX3 — real faceted diamond jewel dividing title from lines. -->
+            <div class="fp-walk-endjewel" aria-hidden="true"><svg viewBox="0 0 24 24"><polygon points="5,3 12,3 12,9 3,9" fill="#8e24aa"/><polygon points="12,3 19,3 21,9 12,9" fill="#6d28d9"/><polygon points="3,9 12,9 12,21" fill="#7e22ce"/><polygon points="12,9 21,9 12,21" fill="#4c1d95"/><polygon points="5,3 19,3 21,9 3,9" fill="none" stroke="rgba(255,255,255,.5)" stroke-width=".6"/></svg></div>
+            <p class="fp-walk-endline" id="fpWalkProgress" hidden>You&rsquo;re hired</p>
+            <p class="fp-walk-endline" id="fpWalkReadyLine">You&rsquo;re hired &mdash; and it doesn&rsquo;t cost you anything, and you&rsquo;re not obligated to anything. Yes, it&rsquo;s for real: you get 50% of the revenue from anybody you invite. Naya is free for everybody, forever. Naya Power, Naya Pro and Naya Max plug in your AI &mdash; nine-day free trial. Try the Bugatti before you buy it &mdash; keep her even if you don&rsquo;t love her.</p>
+            <p class="fp-walk-endline" id="fpWalkFailLine" hidden></p>
+            <!-- FIX6 D1 — the "Your own personal branded Smart Link" label
+                 line is gone: the link + share button below it say it on
+                 their own, and the line cost a row the full hired message
+                 now needs. The link itself is unchanged. -->
+            <p class="fp-walk-linkrow" id="fpWalkLinkRow"><span class="fp-walk-link" id="fpWalkLink"></span> <button class="fp-walk-share" id="fpWalkShare" type="button" aria-label="Share your link">+</button></p>
+            <div class="fp-walk-endgrid">
+              <button class="fp-walk-enter fp-walk-endgrid-wide" id="fpWalkWorld" type="button">See my world &rarr;</button>
+              <!-- FIX5 — end sequence: answers -> pricing -> Hub. Smart Hub
+                   goes UNDER Choose plan. Personal only — no Business, no
+                   Space, no extra buttons. -->
+              <button class="fp-walk-navbtn" id="fpWalkPricing" type="button">Choose plan &rarr;</button>
+              <button class="fp-walk-enter" id="fpWalkHub" type="button">Smart hub &rarr;</button>
+              <button class="fp-walk-enter" id="fpWalkRetry" type="button" hidden>Try again &rarr;</button>
+              <button class="fp-walk-navbtn" id="fpWalkDash" type="button">Dashboard &rarr;</button>
+              <!-- FIX6 D1 — the Info button lives IN the grid, beside
+                   Dashboard, so it sits above the foot and is tappable at
+                   390: it used to sit below the affiliate note, under the
+                   ball, untappable. Same button, same guide. -->
+              <button class="fp-walk-navbtn" id="fpWalkInfoBtn" type="button">Info</button>
+            </div>
+            <!-- FIX5 eye fix: the affiliate note sits BELOW the grid, so the
+                 grid (See my world, Choose plan, Smart hub) is visible
+                 without scrolling. The full hired message lives in the
+                 Info guide, one tap away. -->
+            <p class="fp-walk-endline fp-walk-affil">By the way, this is synced to your profile. If anybody joins from your profile and clicks to join Naya, you will be paid.</p>
+            <textarea class="fp-walk-answer bd-answer" id="fpWalkAnswer" rows="2" hidden></textarea>
+          </div>
+        </div>
+        <div class="bd-foot">
+          <button class="fp-walk-enter bd-ball" id="fpWalkEnter" type="button" aria-label="Enter">
+            <span class="bd-orbit" aria-hidden="true"><span class="bd-orbit-jewel"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="5,3 12,3 12,9 3,9" fill="#8e24aa"/><polygon points="12,3 19,3 21,9 12,9" fill="#6d28d9"/><polygon points="3,9 12,9 12,21" fill="#7e22ce"/><polygon points="12,9 21,9 12,21" fill="#4c1d95"/><polygon points="5,3 19,3 21,9 3,9" fill="none" stroke="rgba(255,255,255,.5)" stroke-width=".6"/></svg></span></span>
+            <span class="bd-ball-jewel"><span class="bd-ball-spin" aria-hidden="true"></span><span class="bd-ball-n">N</span></span>
+          </button>
+        </div>
+        <!-- FIX5 — the end Info guide: full screen INSIDE the phone. -->
+        <div class="bd-guide" id="fpWalkEndGuide" hidden><div class="bd-guide-card"><button class="bd-guide-x" id="fpWalkEndGuideX" type="button" aria-label="Close">×</button><p class="bd-guide-kicker">What just happened</p><h2 class="bd-guide-q">Congratulations, you&rsquo;re hired.</h2><ol class="bd-guide-steps"><li>You&rsquo;re not obligated to anything.</li><li>It doesn&rsquo;t cost you anything.</li><li>Yes, it&rsquo;s for real.</li></ol><p class="bd-guide-ex"><strong>How it works: </strong>You get 50% of the revenue from anybody you invite. Naya is free for everybody, forever. Naya Power, Naya Pro and Naya Max are where you plug in your AI — you get a nine-day free trial. Try the Bugatti before you buy it — and even if you don&rsquo;t like the Bugatti, you can still keep her, you just don&rsquo;t have the power of the Bugatti. Your link is synced to your profile: if anybody joins from your profile and clicks to join Naya, you will be paid. Tap the + beside your link to share it.</p></div></div>
+        <!-- FIX5 — the pricing sheet: jumps up IN FRAME when they tap
+             "See my world", before they go into the Hub. -->
+        <div class="bd-guide" id="fpWalkPricingSheet" hidden><div class="bd-guide-card"><button class="bd-guide-x" id="fpWalkSheetX" type="button" aria-label="Close">×</button><p class="bd-guide-kicker">Choose your plan</p><h2 class="bd-guide-q">Plug in your AI.</h2><p class="bd-guide-ex">Naya is free for everybody, forever. Naya Power, Naya Pro and Naya Max are where you plug in your AI — with a nine-day free trial. Try the Bugatti before you buy it.</p><p class="fp-walk-endline"><button class="fp-walk-copy" id="fpWalkSheetPlans" type="button">See plans &amp; pricing &rarr;</button></p><p class="fp-walk-endline"><button class="fp-walk-copy" id="fpWalkSheetWorld" type="button">Continue to my world &rarr;</button></p></div></div>
+      </div>
+    </div>
+  </div>
+  <button class="fp-walk-skip" id="fpWalkSkip" type="button" hidden>Skip this question &rarr;</button>
+</section>

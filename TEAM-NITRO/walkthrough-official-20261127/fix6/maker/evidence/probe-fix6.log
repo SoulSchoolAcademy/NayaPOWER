@@ -1,0 +1,124 @@
+PASS walk section visible, step 1 is live
+PASS D4 city type-in lights GOLD after typing | rgb(212, 160, 23)
+PASS keeper lit sequence purple -> blue -> green on selects | ['rgb(142, 36, 170)', 'rgb(15, 82, 186)', 'rgb(7, 146, 95)']
+PASS keeper cascade Canada -> Ontario -> Toronto option present
+PASS keeper battery FULL green, no number
+PASS keeper frame visible at 390
+FAIL keeper ball jewel depresses on press | matrix(1, 0, 0, 1, 0, 0)
+PASS D6 pic phase: picture shifted down so kicker clears I button (bgpic translate 120px, I top-right) | matrix(1, 0, 0, 1, 0, 120)
+PASS D3 gift guide names ability / talent / gift to the world |  her gift to the world. In a way that's what we're doing when we're building Naya. We're sculpting her into something beautiful. Your gift shapes the world the same way — one careful stroke at a time.
+PASS D2 education guide: school, college, courses, self-education | xample.
+Fill in your answer.
+Tap the ball to go on to the next one.
+
+Our example: Whatever you did in school, college, courses — whatever your thing is — what are you educated on? It can even be self-education. Enter it.
+PASS 25 steps walked in order, end reached | ['live', 'age_lang', 'gender', 'favorites', 'sports', 'skills', 'connect', 'motto', 'vision', 'goal', 'mission', 'love', 'dontlove', 'thing', 'promise', 'gift', 'benefit', 'unique', 'work', 'education', 'experience', 'achievements', 'values_stand', 'nayanet1',
+PASS keeper no video step anywhere
+PASS end reached at 390
+END GEO 390: {
+ "affil": {
+  "top": 581,
+  "bottom": 652,
+  "h": 71
+ },
+ "info": {
+  "top": 543,
+  "bottom": 581,
+  "h": 38
+ },
+ "foot": {
+  "top": 672,
+  "bottom": 804,
+  "h": 132
+ },
+ "ball": {
+  "top": 676,
+  "bottom": 800,
+  "h": 124
+ },
+ "grid": {
+  "top": 439,
+  "bottom": 581,
+  "h": 142
+ },
+ "world": {
+  "top": 439,
+  "bottom": 487,
+  "h": 48
+ },
+ "stage": {
+  "sh": 576,
+  "ch": 576,
+  "top": 96,
+  "bottom": 672
+ },
+ "ready": "You\u2019re hired \u2014 and it doesn\u2019t cost you anything, and you\u2019re not obligated to anything. Yes, it\u2019s for real: you get 50% of the revenue from anybody you invite. Naya is free for everybody, forever. Naya Power, Naya Pro and Naya Max plug in your AI \u2014 nine-day free trial. Try the Bugatti before you buy it \u2014 keep her even if you don\u2019t love her.",
+ "title": "Congratulations, you\u2019re hired"
+}
+PASS D5 end screen carries full hired message (hired, 50%, free forever, Power/Pro/Max, nine-day trial, Bugatti) | You’re hired — and it doesn’t cost you anything, and you’re not obligated to anything. Yes, it’s for real: you get 50% of the revenue from anybody you invite. Naya is free for everybody, forever. Naya Power, Naya Pro and Naya Max plug in your AI — nine-day fre
+PASS D1 affiliate note fully above the foot | affil bottom 652 vs foot top 672
+PASS D1 Info button fully above the foot (in grid, beside Dashboard) | info {'top': 543, 'bottom': 581, 'h': 38} vs foot top 672
+PASS D1 grid fits without scrolling (See my world visible) | grid bottom 581 stage bottom 672
+INFO HIT-TEST: {'hits': 12, 'cx': 278, 'cy': 562}
+PASS D1 Info button hit-testable (elementFromPoint) | {'hits': 12, 'cx': 278, 'cy': 562}
+PASS D1 REAL tap on Info button opens the end guide
+STAGE SCROLL: {'sh': 576, 'ch': 576, 'set60': 0, 'before': 0}
+PASS D1 end stage scrolls if it needs to (overflow-y auto; scrollTop settable when content overflows, or no overflow at 390) | {'sh': 576, 'ch': 576, 'set60': 0, 'before': 0}
+ANSWER KEYS: 45 ['achievements', 'age', 'age_lang', 'benefit', 'brand', 'cats', 'cats_subs', 'city', 'connect', 'connectown', 'country', 'dontlove', 'education', 'ethnicity', 'experience', 'faith', 'favorites', 'gender', 'gift', 'goal', 'hobby', 'industry', 'language', 'live', 'love', 'loveelse', 'mission', 'motto', 'music', 'nayanet1', 'nayanet2', 'promise', 'province', 'skills', 'skillselse', 'sport', 'sports', 'stand', 'team', 'thing', 'unique', 'values', 'values_stand', 'vision', 'work']
+PASS keeper answers saved + persist on reload | 45
+PASS keeper cascade answers persist after reload (Canada/Ontario/Toronto)
+PASS 0 page errors at 390 | []
+PASS end reached at 1440
+END GEO 1440: {
+ "affil": {
+  "top": 586,
+  "bottom": 658
+ },
+ "info": {
+  "top": 548,
+  "bottom": 586
+ },
+ "foot": {
+  "top": 720,
+  "bottom": 860
+ },
+ "grid": {
+  "top": 444,
+  "bottom": 586
+ },
+ "ready": "You\u2019re hired \u2014 and it doesn\u2019t cost you anything, and you\u2019re not obligated to anything. Yes, it\u2019s for real: you get 50% of the revenue from anybody you invite. Naya is free for everybody, forever. Naya Power, Naya Pro and Naya Max plug in your AI \u2014 nine-day free trial. Try the Bugatti before you buy it \u2014 keep her even if you don\u2019t love her."
+}
+PASS 1440: affiliate + Info above the foot, grid fits | {'affil': {'top': 586, 'bottom': 658}, 'info': {'top': 548, 'bottom': 586}, 'foot': {'top': 720, 'bottom': 860}, 'grid': {'top': 444, 'bottom': 586}, 'ready': 'You’re hired — and it doesn’t cost you anything, and you’re not obligated to anything. Yes, it’s for
+PASS 1440: full hired message on screen
+PASS keeper pricing sheet jumps up in frame on See my world
+Traceback (most recent call last):
+  File "/home/hatch/workspace/team-nitro/walkthrough-official-20261127/fix6/maker/evidence/probe-fix6.py", line 182, in <module>
+    with pp2.expect_navigation(timeout=15000):
+  File "/usr/local/lib/python3.12/dist-packages/playwright/_impl/_sync_base.py", line 89, in __exit__
+    self._event.value
+  File "/usr/local/lib/python3.12/dist-packages/playwright/_impl/_sync_base.py", line 54, in value
+    raise exception
+  File "/usr/local/lib/python3.12/dist-packages/playwright/_impl/channel_owner.py", line 387, in finish
+    raise e from None
+  File "/usr/local/lib/python3.12/dist-packages/playwright/_impl/channel_owner.py", line 352, in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/playwright/_impl/utils/zones.py", line 58, in run_async
+    return await func()
+           ^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/playwright/_impl/frame.py", line 297, in rest
+    await waiter.wait_for_event(
+  File "/usr/local/lib/python3.12/dist-packages/playwright/_impl/waiter.py", line 201, in wait_for_promise
+    raise rewrite_error_message(
+  File "/usr/local/lib/python3.12/dist-packages/playwright/_impl/waiter.py", line 184, in wait_for_promise
+    result = await race([promise, *self._failures])
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/playwright/_impl/utils/tasks.py", line 131, in race
+    return winner.result()
+           ^^^^^^^^^^^^^^^
+playwright._impl._errors.TimeoutError: Page.expect_navigation: Timeout 15000ms exceeded.
+=========================== logs ===========================
+waiting for navigation until "load"
+  navigated to "https://nayanet.app/hub"
+  "networkidle" event fired
+============================================================
