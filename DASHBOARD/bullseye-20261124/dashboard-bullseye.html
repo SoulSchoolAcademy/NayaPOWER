@@ -33313,6 +33313,12 @@ body.os-framed #os-dash-links .os-link-row:nth-child(n+4){display:none !importan
 body.os-framed #os-dash-funnel,body.os-framed #os-metric-strip,body.os-framed #os-sync-liveness,body.os-framed #os-sl-conv{display:none !important;}
 body.os-framed #os-dash-links .os-sl-gauges > :nth-child(2){display:none !important;}
 body.os-framed #os-sl-stats .os-sl-stat{padding:6px 4px !important;}
+/* D2g — SMART LINKS, still 950 at 390 after the above (110 over): the
+   "Every link out in the world" head note duplicates the card text below
+   it, and the "See every link" side button duplicates the card itself,
+   which is the tap target ("tap the card to see them all"). Both go. */
+body.os-framed #os-dash-links-head{display:none !important;}
+body.os-framed #os-dash-links .os-link-side{display:none !important;}
 /* D2f — WORLDS FRAME, measured: 1996px at 390 (4 boards × 411–536). Each
    board is a header + a gauges grid + a note + an "Open the stats" button.
    Compact board = name + one row of the two counted stats (LINK CLICKS,
@@ -33320,12 +33326,13 @@ body.os-framed #os-sl-stats .os-sl-stat{padding:6px 4px !important;}
    TOTAL VIEWS cell goes (it reads "Not counted yet" — no live source), as
    do the per-board note and button; the counts stay. */
 body.os-framed #os-boards-list{display:grid !important;gap:8px !important;flex:none !important;}
-body.os-framed #os-boards-list .os-world-board{padding:8px 10px !important;}
+body.os-framed #os-boards-list .os-world-board{padding:4px 10px !important;}
 body.os-framed #os-boards-list .os-world-board .os-note{display:none !important;}
 body.os-framed #os-boards-list .os-world-board .os-wb-side{display:none !important;}
 body.os-framed #os-boards-list .os-world-board .os-sl-gauge:nth-child(3),body.os-framed #os-boards-list .os-world-board .os-sl-gauge:nth-child(4){display:none !important;}
-body.os-framed #os-boards-list .os-world-board .os-sl-gauge{flex:1 1 0 !important;min-width:0 !important;padding:2px 0 !important;}
-body.os-framed #os-boards-list .os-world-board .os-sl-gauge-num{height:auto !important;}
+body.os-framed #os-boards-list .os-world-board .os-sl-gauge{flex:1 1 0 !important;min-width:0 !important;padding:0 !important;gap:0 !important;}
+body.os-framed #os-boards-list .os-world-board .os-sl-gauge-num{height:auto !important;padding:0 !important;margin:0 !important;}
+body.os-framed #os-boards-list .os-world-board .os-sl-gauge-lab{line-height:1.1 !important;margin:0 !important;}
 body.os-framed #os-boards-list .os-sl-gauge-dial{display:none !important;}
 body.os-framed #os-boards-list .os-board{padding:10px 12px !important;}
 /* D2f — REPORTS FRAME, measured: 1515px at 390. The gauges grid holds 4
@@ -33355,7 +33362,13 @@ body.os-mail-open #os-mail-board > *:not(.os-feed-x){max-width:none !important;w
    bar; the whole drill then fits 900px without scrolling. Mobile is
    untouched — the drill already fits at 390. */
 body.os-framed .os-sales-view,body.os-framed .os-invites-view,body.os-framed .os-shares-view,body.os-framed .os-joins-view,body.os-framed .os-notes-view,body.os-framed .os-comments-view,body.os-framed .os-likes-view,body.os-framed .os-creations-view,body.os-framed .os-saves-view,body.os-framed .os-smartlink-view{position:fixed !important;inset:0 !important;overflow-y:auto !important;}
-@media(min-width:561px){body.os-framed #os-sales-view .os-sales-stage{transform:scale(.58) !important;transform-origin:top center !important;height:340px !important;margin-bottom:-230px !important;}}
+@media(min-width:561px){body.os-framed #os-sales-view .os-sales-stage{transform:scale(.58) !important;transform-origin:top center !important;height:340px !important;}}
+   /* D5g — the −230px negative margin pulled the total UP OVER the stage's
+   own bottom orbs (5944 CLICKS / 1 JOINS), hiding them behind the total and
+   found boxes. With the stage's layout height already cut to 340 the total
+   lands at ~528 on its own — no negative margin; the total, the found box
+   and all four orbs are all visible, the found box reachable by scrolling
+   the drill if needed. */
 body.os-framed .os-sales-view.open .os-sales-x,body.os-framed .os-invites-view.open .os-invites-x,body.os-framed .os-shares-view.open .os-shares-x,body.os-framed .os-joins-view.open .os-joins-x,body.os-framed .os-notes-view.open .os-notes-x,body.os-framed .os-comments-view.open .os-comments-x,body.os-framed .os-likes-view.open .os-likes-x,body.os-framed .os-creations-view.open .os-creations-x,body.os-framed .os-saves-view.open .os-saves-x,body.os-framed .os-smartlink-view.open .os-smartlink-x{visibility:visible !important;opacity:1 !important;display:block !important;}
 /* D7 — staged toast for intercepted live destinations. */
 #os-fix11-toast{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:150px;z-index:12000;max-width:340px;background:#050607;color:#fff;font-size:17px;font-weight:700;text-align:center;padding:12px 16px;border-radius:14px;border:1.5px solid #8e24aa;box-shadow:0 12px 32px rgba(0,0,0,.8);}
