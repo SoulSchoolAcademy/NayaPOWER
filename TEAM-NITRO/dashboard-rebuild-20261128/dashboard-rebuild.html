@@ -23,6 +23,7 @@
   --orange:#c2410c; --red:#c62828; --magenta:#a21caf; --indigo:#3f51b5;
   --cyan:#0e7490; --violet:#6d28d9; --white:#ffffff;
   --silver1:#e8e8ec; --silver2:#9a9aa2;
+  --soul:#d9a521; --ease:cubic-bezier(.16,.84,.22,1); /* live :root values (harvest) */
 }
 html,body{height:100%}
 body{
@@ -96,6 +97,7 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:var(--w
 .gauge:has(.nbtn:hover) .npulse{opacity:.9}
 .gauge:has(.nbtn:active) .npulse{opacity:.9}
 .gauge:has(.nbtn:focus-visible) .npulse{opacity:.9}
+.gauge.n-lit .npulse{opacity:.9} /* FIX4: JS-driven highlight (mouse/focus/press on the N) — same rule as :has, deterministic */
 .gnum{fill:#fff; font-family:'Marcellus',Georgia,serif; font-size:21px; text-anchor:middle}
 .glabel{fill:#fff; font-family:'Marcellus',Georgia,serif; font-size:17px; text-anchor:middle; letter-spacing:.18em}
 /* digital percentage box under the gauge — digit tiles */
@@ -110,22 +112,147 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:var(--w
 }
 .digit.pct{border-color:var(--blue)}
 .digibox .mode-word{font-size:19px; letter-spacing:.12em; color:var(--white); text-shadow:0 2px 0 #000}
-/* ---------- mode pills: the Dashboard PTS / % / MONEY standard ---------- */
-.pills{flex:0 0 auto; display:flex; gap:12px; justify-content:center; margin-top:8px}
-.pill{
-  min-width:104px; padding:10px 20px; border-radius:999px;
-  background:radial-gradient(135deg,#1a1b1f 0%,var(--black) 60%);
-  font-size:19px; letter-spacing:.1em; color:var(--white); text-shadow:0 2px 0 #000;
-  box-shadow:0 6px 16px rgba(0,0,0,.7); transition:transform .3s ease, box-shadow .3s ease;
+/* ---------- mode pills: HARVESTED LIVE BUTTONS (FIX4, Shawn's correction) ----------
+   The Dashboard PTS / % / MONEY buttons are the OLD live Dashboard buttons,
+   harvested BYTE-FOR-BYTE from https://nayanet.app/dashboard
+   (2,246,458 B, sha256 6b1ca84c… — live bytes verified fresh 2026-11-28).
+   Blocks A–E below are verbatim live bytes (offsets in maker-fix4/harvest/):
+   A .primo canonical NAYA-BTN-005 (live 49511–51199)
+   B .os-pts-toggle container (live 568302–568943)
+   C .os-pts-btn PASS-9 + phone @media (live 569471–574142)
+   D INSIDE FIX 2026-11-14 radius-14 override + .os-mode-ico (live 642106–642777)
+   E followup own-colour borders + active double glow (live 2135459–2137689)
+   Live rendered truth (measured 2026-11-28, Chromium): 40px/800 labels,
+   padding 38x56, radius 14px, own bright border (pts #a06bff, % #3fb8ff,
+   MONEY #2fe89e), obsidian gloss gradient, active burns 40px+96px.
+   Phone (<=768px): 30px labels, padding 24x12, same radius/borders.
+   INTEGRATION (positioning context only — the buttons themselves are
+   untouched): the live hero scales its whole hero (fit 0.43 desktop /
+   0.65 phone) so the buttons render ~58px tall desktop / ~60px phone.
+   This rebuild has no hero fit, so the ROW carries that same live fit
+   scale (.pills-fit, --pill-scale) and the layout box is the scaled
+   height — the buttons render at the live rendered size. The container's
+   live absolute positioning is replaced by in-flow centring (same reason:
+   no hero-fit parent exists here). Bright mode colours are live bytes;
+   they predate the Deep Palette — Shawn's harvest order governs (§11).
+   The old rebuild .pill rules are GONE (only #postBtn keeps a primo
+   button, below, via the same harvested classes). */
+/* ============ STANDARD — .primo ============ */
+.primo { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; font-weight: 800; font-size:17px; letter-spacing: .08em; color: #F8F7FB; padding: 16px 32px; border-radius: 999px; border: 1.5px solid rgba(248,247,251,.9);
+  background: linear-gradient(180deg, #1a1a22 0%, #0a0a0f 45%, #050607 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.35), inset 0 2px 6px rgba(255,255,255,.15), inset 0 -8px 16px rgba(0,0,0,.8), 0 0 24px rgba(248,247,251,.45), 0 0 48px rgba(248,247,251,.15), 0 12px 32px rgba(0,0,0,.65);
+  transition: transform .22s var(--ease), box-shadow .22s var(--ease); --glow: var(--soul); position: relative; overflow: hidden; }
+.primo::before { content:''; position:absolute; inset:0; border-radius:inherit; background:linear-gradient(105deg, transparent 40%, rgba(255,255,255,.18) 50%, transparent 60%); transform:translateX(-100%); animation:primo-sheen 3.5s ease-in-out infinite; pointer-events:none; }
+@keyframes primo-sheen { 0%,60%{transform:translateX(-100%)} 100%{transform:translateX(100%)} }
+
+.primo:hover { transform: translateY(-2px); border-color: var(--glow); box-shadow: inset 0 0 0 1.5px var(--glow), inset 0 2px 5px rgba(255,255,255,.28), inset 0 -6px 14px rgba(0,0,0,.65), 0 0 36px var(--glow), 0 14px 36px rgba(0,0,0,.65); }
+
+.primo:active { transform: translateY(1px) scale(.985); }
+
+.primo.theme-magenta { --glow: var(--magenta); }
+ .primo.theme-purple { --glow: var(--purple); }
+
+.primo.theme-blue { --glow: var(--blue); }
+ .primo.theme-green { --glow: var(--green); }
+ .primo.theme-gold { --glow: var(--gold); }
+
+.primo:disabled { opacity: .6; cursor: default; transform: none; }
+body.has-orbs .os-pts-toggle{
+  /* HERO FIX 2026-11-09 (g): THREE SEPARATE ICONS, not one flat bar. The pill
+     container is gone — the three modes float as their own obsidian chips. */
+  display:flex; gap:20px; justify-content:center; margin:0;
+  width:fit-content; border:none; border-radius:0; overflow:visible;
+  background:transparent;
+  /* FIX 5 FIX 4: the PTS/%/MONEY bar sits at the VERY VERY BOTTOM of the
+     hero, just above the fold — pinned to the hero-fit's bottom edge, no
+     longer in the flow under the gauge. */
+  position:absolute; left:50%; bottom:0; transform:translateX(-50%); z-index:100;
+  pointer-events:auto;
 }
-.pill.pts{border:2px solid var(--purple)}
-.pill.pct{border:2px solid var(--blue)}
-.pill.mon{border:2px solid var(--green)}
-.pill:active{transform:scale(.97)}
-.pill:hover{transform:translateY(-2px)}
-.pill.on.pts{box-shadow:0 6px 16px rgba(0,0,0,.7),0 0 22px rgba(142,36,170,.75)}
-.pill.on.pct{box-shadow:0 6px 16px rgba(0,0,0,.7),0 0 22px rgba(15,82,186,.75)}
-.pill.on.mon{box-shadow:0 6px 16px rgba(0,0,0,.7),0 0 22px rgba(7,146,95,.75)}
+/* PASS-9 2026-11-10 — THE TOGGLE IS NOW FEATURE BUTTONS. Shawn's eye: PTS
+   / % / MONEY were "barely visible" (14px font, 21px visual at desktop).
+   The three buttons now wear .primo (STANDARD, NAYA-BTN-005 — the canonical
+   obsidian gloss button, already in this file with its sheen) at feature
+   size: 40px labels, 38px/56px padding, ~124px tall natural, so they read
+   ≥48px tall with ≥16px pure-white labels after the fit scale at every
+   width. Each mode keeps its own glow (PTS purple, % blue, MONEY green);
+   the active one burns brighter. The size override lives here, not in
+   .primo, so the standard stays untouched for every other button. */
+.os-pts-btn{
+  padding:38px 56px; font-size:40px; font-weight:800; letter-spacing:.08em;
+  color:#fff; background:linear-gradient(180deg,#1a1a22 0%,#0a0a0f 45%,#050607 100%); border:1.5px solid rgba(248,247,251,.9); border-radius:999px; cursor:pointer; font-family:inherit;
+  transition:transform .22s, box-shadow .22s;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35), inset 0 2px 6px rgba(255,255,255,.15), inset 0 -8px 16px rgba(0,0,0,.8), 0 0 24px rgba(248,247,251,.45), 0 0 48px rgba(248,247,251,.15), 0 12px 32px rgba(0,0,0,.65);
+}
+.os-pts-btn[data-mode="pts"]{ --glow:#a06bff; box-shadow:inset 0 1px 0 rgba(255,255,255,.35), inset 0 2px 6px rgba(255,255,255,.15), inset 0 -8px 16px rgba(0,0,0,.8), 0 0 24px rgba(248,247,251,.45), 0 0 48px rgba(248,247,251,.15), 0 12px 32px rgba(0,0,0,.65), 0 0 18px rgba(160,107,255,.5); }
+.os-pts-btn[data-mode="pct"]{ --glow:#3fb8ff; box-shadow:inset 0 1px 0 rgba(255,255,255,.35), inset 0 2px 6px rgba(255,255,255,.15), inset 0 -8px 16px rgba(0,0,0,.8), 0 0 24px rgba(248,247,251,.45), 0 0 48px rgba(248,247,251,.15), 0 12px 32px rgba(0,0,0,.65), 0 0 18px rgba(63,184,255,.5); }
+.os-pts-btn[data-mode="money"]{ --glow:#2fe89e; box-shadow:inset 0 1px 0 rgba(255,255,255,.35), inset 0 2px 6px rgba(255,255,255,.15), inset 0 -8px 16px rgba(0,0,0,.8), 0 0 24px rgba(248,247,251,.45), 0 0 48px rgba(248,247,251,.15), 0 12px 32px rgba(0,0,0,.65), 0 0 18px rgba(47,232,158,.5); }
+.os-pts-btn[data-mode="pts"].active{
+  color:#fff; border-color:rgba(255,255,255,.9); background:linear-gradient(180deg,#1a1a22 0%,#0a0a0f 45%,#050607 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35), inset 0 2px 6px rgba(255,255,255,.15), inset 0 -8px 16px rgba(0,0,0,.8), 0 0 36px rgba(160,107,255,.7), 0 12px 32px rgba(0,0,0,.65);
+}
+.os-pts-btn[data-mode="pct"].active{
+  color:#fff; border-color:rgba(255,255,255,.9); background:linear-gradient(180deg,#1a1a22 0%,#0a0a0f 45%,#050607 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35), inset 0 2px 6px rgba(255,255,255,.15), inset 0 -8px 16px rgba(0,0,0,.8), 0 0 36px rgba(63,184,255,.7), 0 12px 32px rgba(0,0,0,.65);
+}
+.os-pts-btn[data-mode="money"].active{
+  color:#fff; border-color:rgba(255,255,255,.9); background:linear-gradient(180deg,#1a1a22 0%,#0a0a0f 45%,#050607 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35), inset 0 2px 6px rgba(255,255,255,.15), inset 0 -8px 16px rgba(0,0,0,.8), 0 0 36px rgba(47,232,158,.7), 0 12px 32px rgba(0,0,0,.65);
+}
+.os-pts-btn:not(.active):hover{ color:#fff; transform:translateY(-2px); }
+/* PASS-9 2026-11-10 — PHONE FEATURE BUTTONS. At phone widths the desktop
+   feature size (40px labels, 56px side padding) makes the three-button row
+   670px natural — wider than the hero — so the fit scale came out too big
+   and the PTS/MONEY labels were cut at the viewport edges (measured: toggle
+   -38 to 428 on a 390 viewport). Phones get the same primo button, sized
+   down (32px labels, 36px side padding): the row is ~436px natural, the
+   buttons still read ~72px tall with ~24px labels after the fit, and the
+   orb digits keep their ~28px. */
+/* 2026-11-18 CLUSTER-FOLLOWON (AMENDMENT — phone sweep 01:17Z): the
+   ▼ chevron overlapped the $ MONEY pill by 34px at 390. The pill row is
+   centered and 436px natural at phone size — wider than the viewport —
+   so its right edge reaches 374px at tall phone heights, inside the
+   chevron's column (340-378), and at ~768px tall the boxes truly meet
+   (7x7 measured in the base; the true boxes never intersect — the
+   chevron sits ~63px below the pill at 390x932 — the sweep measured
+   the x-projection). The row narrows here (30px labels, 12px side
+   padding) and the chevron moves to right:8px at phone widths:
+   measured gaps 40/28/15/6/0 after the 16px cut at 390x700/768/844/
+   900/932 — this cut plus the 4px nudge clears 932 with margin.
+   The buttons stay big primo
+   buttons (~55-60px tall after the fit); desktop is untouched. */
+@media (max-width:768px){
+  .os-pts-btn{ padding:24px 12px; font-size:30px; }
+}
+/* INSIDE FIX 2026-11-14 (3): the PTS / % / MONEY buttons wear the same
+   toggle-tile style — icon + label, gold selected outline. Size and place
+   stay (the hero toggle); only the tile and the selected ring change. */
+.os-pts-btn{border-radius:14px !important;border:1.5px solid rgba(255,255,255,.18) !important;}
+.os-pts-btn.active{border:2px solid #d9a521 !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 2px 6px rgba(255,255,255,.15),inset 0 -8px 16px rgba(0,0,0,.8),0 0 20px rgba(217,165,33,.6),0 12px 32px rgba(0,0,0,.65) !important;}
+.os-mode-ico{display:block;font-size:20px;line-height:1;color:#fff;text-shadow:0 0 12px rgba(255,255,255,.5);}
+
+/* (4) PTS purple / % blue / MONEY green — .primo obsidian buttons.
+   ROUND 6 (Fix 5): at rest a pill wears its own-colour BORDER and an
+   obsidian face — no halo — so the mode is readable but no pill looks
+   active. The ACTIVE pill alone burns: the double outer glow
+   (40px + 96px) reads through the hero fit scale (0.43 desktop, 0.65 phone).
+   The competing white outer glow is gone — white is what made them read flat. */
+#os-pts-toggle .os-pts-btn[data-mode="pts"]{ --glow:#a06bff; border:2.5px solid #a06bff !important; box-shadow:inset 0 1px 0 rgba(255,255,255,.35), inset 0 2px 6px rgba(255,255,255,.15), inset 0 -8px 16px rgba(0,0,0,.8), 0 12px 32px rgba(0,0,0,.65) !important; }
+#os-pts-toggle .os-pts-btn[data-mode="pct"]{ --glow:#3fb8ff; border:2.5px solid #3fb8ff !important; box-shadow:inset 0 1px 0 rgba(255,255,255,.35), inset 0 2px 6px rgba(255,255,255,.15), inset 0 -8px 16px rgba(0,0,0,.8), 0 12px 32px rgba(0,0,0,.65) !important; }
+#os-pts-toggle .os-pts-btn[data-mode="money"]{ --glow:#2fe89e; border:2.5px solid #2fe89e !important; box-shadow:inset 0 1px 0 rgba(255,255,255,.35), inset 0 2px 6px rgba(255,255,255,.15), inset 0 -8px 16px rgba(0,0,0,.8), 0 12px 32px rgba(0,0,0,.65) !important; }
+#os-pts-toggle .os-pts-btn[data-mode="pts"].active{ border-color:#a06bff !important; box-shadow:inset 0 1px 0 rgba(255,255,255,.35), inset 0 2px 6px rgba(255,255,255,.15), inset 0 -8px 16px rgba(0,0,0,.8), 0 0 40px rgba(160,107,255,.95), 0 0 96px rgba(160,107,255,.55), 0 12px 32px rgba(0,0,0,.65) !important; }
+#os-pts-toggle .os-pts-btn[data-mode="pct"].active{ border-color:#3fb8ff !important; box-shadow:inset 0 1px 0 rgba(255,255,255,.35), inset 0 2px 6px rgba(255,255,255,.15), inset 0 -8px 16px rgba(0,0,0,.8), 0 0 40px rgba(63,184,255,.95), 0 0 96px rgba(63,184,255,.55), 0 12px 32px rgba(0,0,0,.65) !important; }
+#os-pts-toggle .os-pts-btn[data-mode="money"].active{ border-color:#2fe89e !important; box-shadow:inset 0 1px 0 rgba(255,255,255,.35), inset 0 2px 6px rgba(255,255,255,.15), inset 0 -8px 16px rgba(0,0,0,.8), 0 0 40px rgba(47,232,158,.95), 0 0 96px rgba(47,232,158,.55), 0 12px 32px rgba(0,0,0,.65) !important; }
+#os-pts-toggle .os-pts-btn:hover{ transform:translateY(-2px) !important; }
+/* FIX4 integration — container in-flow, live fit scale on the row: */
+#os-pts-toggle{position:static; left:auto; bottom:auto; transform:scale(var(--pill-scale,.47)); transform-origin:top center; margin:0 auto; width:max-content; max-width:none}
+.pills-fit{flex:0 0 auto; display:flex; justify-content:center; align-items:flex-start; height:58px; margin-top:8px; overflow:visible} /* FIX4: align-items:flex-start — the wrapper must not stretch the toggle (stretch + scale shrank the buttons) */
+.pills-fit[hidden]{display:none} /* FIX4: same [hidden] trap as FIX3 — display:flex beats the UA hidden rule */
+.pills-fit .os-pts-btn{flex:0 0 auto}
+@media (max-width:768px){
+  #os-pts-toggle{--pill-scale:.65}
+  .pills-fit{height:60px}
+}
 /* ---------- ledger strip: one source of truth, four tiles ---------- */
 .ledger{flex:0 0 auto; display:flex; gap:10px; justify-content:center; margin-top:10px; width:100%}
 .ltile{
@@ -167,6 +294,7 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:var(--w
   box-shadow:0 6px 16px rgba(0,0,0,.7); transition:transform .3s ease;
 }
 .back:active{transform:scale(.97)}
+.back:hover{transform:translateY(-2px)}
 .stat{flex:1; min-height:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; width:100%; text-align:center}
 .stat h2{font-size:25px; font-weight:400; letter-spacing:.1em; color:var(--white); text-shadow:0 2px 0 #000,0 0 18px rgba(255,255,255,.25)}
 .stat .big{font-size:25px; color:var(--white)}
@@ -237,6 +365,18 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:var(--w
   border:2px solid var(--green); box-shadow:0 8px 18px rgba(0,0,0,.7)}
 .posted h3{font-size:19px; font-weight:400; letter-spacing:.12em; color:var(--white); text-align:center}
 .posted p{font-size:19px; color:var(--white); line-height:1.45; margin-top:10px; text-align:center; white-space:pre-wrap; word-break:break-word}
+@media (min-width:768px){
+  /* FIX4 defect 6: in-screens fill the frame at desktop — wider centred
+     content, not a middle band. Phone rules below are untouched. */
+  .view{padding:8px 48px 8px}
+  .stat{gap:20px; max-width:860px; justify-content:space-evenly} /* FIX4: spread the few elements across the frame height instead of one centred band */
+  .stat p{max-width:780px}
+  .stat .fine{max-width:780px}
+  .stat .bignum{padding:18px 34px}
+  .days{gap:12px}
+  .day{width:88px; padding:14px 4px}
+  .composer,.posted{max-width:720px}
+}
 @media (max-width:480px){
   .head{padding:8px 12px 2px}
   .head h1{font-size:25px}
@@ -249,7 +389,7 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:var(--w
 }
 </style>
 </head>
-<body>
+<body class="has-orbs"><!-- FIX4: has-orbs activates the harvested live B rule (body.has-orbs .os-pts-toggle) so the toggle container is live, not dead code; position/transform are overridden by the FIX4 integration rule below it. -->
 <div class="frame">
   <div class="stage">
     <div class="frame-light" aria-hidden="true"></div>
@@ -302,32 +442,30 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:var(--w
               <circle cx="200" cy="200" r="192" fill="none" stroke="#2a2d33" stroke-width="14"/>
               <circle cx="200" cy="200" r="192" fill="none" stroke="#f5f5f5" stroke-width="14" stroke-dasharray="10 30.1" opacity=".85"/>
               <circle cx="200" cy="200" r="192" fill="none" stroke="#c9ccd2" stroke-width="2" stroke-dasharray="2 10" opacity=".7"/>
-              <circle cx="200" cy="200" r="178" fill="none" stroke="#3a3d44" stroke-width="3"/>
-              <circle cx="200" cy="200" r="168" fill="none" stroke="#8f939b" stroke-width="1.5" opacity=".8"/>
             </g>
 
             <!-- numbers 0–100 around the outside, exact by formula angle = -135 + (v/100)*270 -->
-            <text class="gnum" x="69.9" y="69.9">0</text>
-            <text class="gnum" x="143.1" y="25.0">10</text>
-            <text class="gnum" x="228.8" y="18.3">20</text>
-            <text class="gnum" x="308.2" y="51.1">30</text>
-            <text class="gnum" x="363.9" y="116.5">40</text>
-            <text class="gnum" x="384.0" y="200.0">50</text>
-            <text class="gnum" x="363.9" y="283.5">60</text>
-            <text class="gnum" x="308.2" y="348.9">70</text>
-            <text class="gnum" x="228.8" y="381.7">80</text>
-            <text class="gnum" x="143.1" y="375.0">90</text>
-            <text class="gnum" x="69.9" y="330.1">100</text>
+            <text class="gnum" x="79.8" y="79.8">0</text>
+            <text class="gnum" x="147.5" y="38.3">10</text>
+            <text class="gnum" x="226.6" y="32.1">20</text>
+            <text class="gnum" x="299.9" y="62.5">30</text>
+            <text class="gnum" x="351.5" y="122.8">40</text>
+            <text class="gnum" x="370.0" y="200.0">50</text>
+            <text class="gnum" x="351.5" y="277.2">60</text>
+            <text class="gnum" x="299.9" y="337.5">70</text>
+            <text class="gnum" x="226.6" y="367.9">80</text>
+            <text class="gnum" x="147.5" y="361.7">90</text>
+            <text class="gnum" x="79.8" y="320.2">100</text>
 
-            <!-- WHITE-LIGHT COMETS — two, at 12 and 6. Group spins CLOCKWISE (60s); each arc is drawn to the COUNTER-CLOCKWISE side of its head, so the head leads and the trail follows behind; each gradient is brightest at the head, faintest at the tail tip. -->
+            <!-- WHITE-LIGHT COMETS — two, at 12 and 6 (FIX4). Group spins COUNTER-CLOCKWISE (60s, steady linear); each arc is drawn to the CLOCKWISE side of its head, so the head leads and the trail follows behind for CCW travel; each gradient is brightest at the head, faintest at the tail tip. Orbit r=140, clear of the numerals (r=170) and the core rim (r=122). -->
             <g>
-              <animateTransform attributeName="transform" type="rotate" from="0 200 200" to="360 200 200" dur="60s" repeatCount="indefinite"/>
-              <path d="M 200 44 A 156 156 0 0 0 70 110" fill="none" stroke="url(#cometFade)" stroke-width="5" stroke-linecap="round"/>
-              <circle cx="200" cy="44" r="8" fill="#ffffff"/>
-              <circle cx="200" cy="44" r="13" fill="#ffffff" opacity=".25"/>
-              <path d="M 200 356 A 156 156 0 0 0 330 290" fill="none" stroke="url(#cometFade2)" stroke-width="5" stroke-linecap="round"/>
-              <circle cx="200" cy="356" r="8" fill="#ffffff"/>
-              <circle cx="200" cy="356" r="13" fill="#ffffff" opacity=".25"/>
+              <animateTransform attributeName="transform" type="rotate" from="0 200 200" to="-360 200 200" dur="60s" repeatCount="indefinite"/>
+              <path d="M 200 60 A 140 140 0 0 1 314.7 119.7" fill="none" stroke="url(#cometFade2)" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="200" cy="60" r="8" fill="#ffffff"/>
+              <circle cx="200" cy="60" r="13" fill="#ffffff" opacity=".25"/>
+              <path d="M 200 340 A 140 140 0 0 1 85.3 280.3" fill="none" stroke="url(#cometFade)" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="200" cy="340" r="8" fill="#ffffff"/>
+              <circle cx="200" cy="340" r="13" fill="#ffffff" opacity=".25"/>
             </g>
 
             <!-- MARBLE CORE — harvested Settings fix13 N ball, spinning clockwise, alive -->
@@ -337,7 +475,7 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:var(--w
             </g>
             <circle cx="200" cy="200" r="118" fill="url(#marbleShade)"/>
             <circle cx="200" cy="200" r="118" fill="none" stroke="#e8e8ec" stroke-width="2" opacity=".8"/>
-            <circle cx="200" cy="200" r="122" fill="none" stroke="#8e24aa" stroke-width="1.5" opacity=".55"/>
+            <circle class="npulse" cx="200" cy="200" r="122" fill="none" stroke="#8e24aa" stroke-width="1.5" opacity=".55"/>
 
             <!-- little machined gears behind the N — skinny layered rings -->
             <g opacity=".95">
@@ -350,11 +488,14 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:var(--w
               <circle cx="200" cy="200" r="58" fill="none" stroke="#b9bdc6" stroke-width="6" stroke-dasharray="4 5.6"/>
             </g>
 
-            <!-- CENTRE N — the pivot. Brushed aluminium, layered, object on object. Tap for your stats. -->
+            <!-- CENTRE N — the pivot. Tap for your stats.
+                 FIX4 gematria (GEMATRIA-COLOUR-CODE.md): N = 1 = red #ff5e6c.
+                 The initial takes its gematria colour; the aluminium ring
+                 around it is unchanged. -->
             <g class="nbtn" id="nBtn" role="button" aria-label="See all your stats" tabindex="0">
               <circle cx="200" cy="200" r="46" fill="#050607" stroke="url(#alu)" stroke-width="3"/>
               <circle cx="200" cy="200" r="46" fill="none" stroke="#ffffff" stroke-width="1" opacity=".5"/>
-              <text x="200" y="222" text-anchor="middle" font-family="Marcellus, Georgia, serif" font-size="58" fill="url(#alu)" style="text-shadow:0 2px 0 #000">N</text>
+              <text x="200" y="222" text-anchor="middle" font-family="Marcellus, Georgia, serif" font-size="58" fill="#ff5e6c" style="text-shadow:0 2px 0 #000">N</text>
             </g>
           </svg>
         </div>
@@ -364,11 +505,7 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:var(--w
           <span class="mode-word" id="modeWord">OF 100</span>
         </div>
 
-        <div class="pills" role="group" aria-label="Gauge mode">
-          <button class="pill pts" data-mode="pts">PTS</button>
-          <button class="pill pct on" data-mode="pct">%</button>
-          <button class="pill mon" data-mode="mon">MONEY</button>
-        </div>
+        <div class="pills-fit"><div class="os-pts-toggle" id="os-pts-toggle" role="group" aria-label="Gauge mode">   <button class="os-pts-btn primo" data-mode="pts" aria-pressed="false"><span class="os-mode-ico">&#9670;</span>PTS</button>   <button class="os-pts-btn primo active" data-mode="pct" aria-pressed="true"><span class="os-mode-ico">%</span>%</button>   <button class="os-pts-btn primo" data-mode="money" aria-pressed="false"><span class="os-mode-ico">$</span>MONEY</button> </div></div>
 
         <div class="ledger" role="group" aria-label="Ledger totals">
           <button class="ltile c1" data-open="sales"><b id="tSales">$0</b><span>SALES</span></button>
@@ -487,8 +624,8 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:var(--w
             <label for="postText">Write your post below.</label>
             <textarea id="postText" rows="5"></textarea>
           </div>
-          <div class="row" id="postBtnRow" style="margin-top:12px">
-            <button class="pill pts" id="postBtn">POST</button>
+          <div class="pills-fit" id="postBtnRow" style="margin-top:12px">
+            <button class="os-pts-btn primo" id="postBtn" data-mode="pts">POST</button>
           </div>
           <div class="posted" id="postedBox" hidden>
             <h3 id="postedHead">YOUR POST — PERSONAL</h3>
@@ -517,10 +654,16 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:var(--w
 var LEDGER = { pts: 0, pct: 0, money: 0, sales: 0, clicks: 0, joins: 0, contacts: 0 };
 var MODE = 'pct';
 var VIEWS = ['gauge','stats','sales','clicks','joins','contacts','calendar','reports','post','compose'];
-var stack = ['gauge'];
-
+var current = 'gauge';
+/* FIX4 defect 1 — Back is DESTINATION-based, never a history stack.
+   Posted board -> gauge directly. Any bottom-bar screen (reports, joins,
+   calendar, contacts) and any stats drill (sales, clicks) -> STATS.
+   Stats -> gauge. Compose while writing -> the feed chooser; once posted
+   the board's Back goes straight to the gauge, as its note promises. */
+var BACK_TARGET = {stats:'gauge', sales:'stats', clicks:'stats', joins:'stats',
+  contacts:'stats', calendar:'stats', reports:'stats', post:'gauge'};
 function show(id){
-  if(stack[stack.length-1] !== id) stack.push(id);
+  current = id;
   render(id);
 }
 function render(id){
@@ -530,8 +673,11 @@ function render(id){
   });
 }
 function back(){
-  if(stack.length > 1){ stack.pop(); render(stack[stack.length-1]); }
-  else render('gauge');
+  var dest;
+  if(current==='compose' && !document.getElementById('postedBox').hidden) dest = 'gauge';
+  else if(current==='compose') dest = 'post';
+  else dest = BACK_TARGET[current] || 'gauge';
+  show(dest);
 }
 document.querySelectorAll('[data-back]').forEach(function(b){
   b.addEventListener('click', back);
@@ -549,16 +695,20 @@ nBtn.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ 
 /* Gauge modes — PTS / % / MONEY. The gauge follows the number. */
 function setMode(m){
   MODE = m;
-  document.querySelectorAll('.pill').forEach(function(p){
-    p.classList.toggle('on', p.getAttribute('data-mode')===m);
+  /* Live toggle behaviour (harvested): one writer — .active + aria-pressed
+     on the row's pills together, so pill, state and display never disagree. */
+  document.querySelectorAll('#os-pts-toggle .os-pts-btn').forEach(function(p){
+    var on = p.getAttribute('data-mode')===m;
+    p.classList.toggle('active', on);
+    p.setAttribute('aria-pressed', on ? 'true' : 'false');
   });
   var d0 = document.getElementById('d0'), d1 = document.getElementById('d1'),
       w = document.getElementById('modeWord');
   if(m==='pts'){ d0.textContent = LEDGER.pts; d1.textContent = 'PTS'; w.textContent = 'POINTS'; }
   if(m==='pct'){ d0.textContent = LEDGER.pct; d1.textContent = '%'; w.textContent = 'OF 100'; }
-  if(m==='mon'){ d0.textContent = '$' + LEDGER.money; d1.textContent = ''; w.textContent = 'EARNED'; }
+  if(m==='money'){ d0.textContent = '$' + LEDGER.money; d1.textContent = ''; w.textContent = 'EARNED'; }
 }
-document.querySelectorAll('.pill').forEach(function(p){
+document.querySelectorAll('#os-pts-toggle .os-pts-btn').forEach(function(p){
   p.addEventListener('click', function(){ setMode(p.getAttribute('data-mode')); });
 });
 
@@ -627,6 +777,14 @@ document.getElementById('bbMail').addEventListener('click', function(){ show('co
 document.getElementById('bbAct').addEventListener('click', function(){ show('calendar'); });
 document.getElementById('bbWorlds').addEventListener('click', function(){ show('joins'); });
 document.getElementById('bbEco').addEventListener('click', function(){ show('reports'); });
+
+/* FIX4 defect 3 — N highlight drives the glow (JS, deterministic): */
+var gaugeEl = document.getElementById('gauge');
+nBtn.addEventListener('mouseenter', function(){ gaugeEl.classList.add('n-lit'); });
+nBtn.addEventListener('mouseleave', function(){ gaugeEl.classList.remove('n-lit'); });
+nBtn.addEventListener('focus', function(){ gaugeEl.classList.add('n-lit'); });
+nBtn.addEventListener('blur', function(){ gaugeEl.classList.remove('n-lit'); });
+nBtn.addEventListener('pointerdown', function(){ gaugeEl.classList.add('n-lit'); });
 
 /* Press the N button: in, out, then go — the button springs back first. */
 nBtn.addEventListener('pointerdown', function(){
