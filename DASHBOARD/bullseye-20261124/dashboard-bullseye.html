@@ -33223,11 +33223,21 @@ body.os-framed .os-frame-on{display:flex !important;flex-direction:column !impor
 body.os-framed #os-frame-nav{position:static !important;left:auto !important;right:auto !important;bottom:auto !important;order:200 !important;flex:none !important;margin:auto 0 0 !important;padding:8px 0 0 !important;background:transparent !important;pointer-events:auto !important;}
 body.os-framed #os-frame-nav button{flex:0 0 auto !important;min-width:0 !important;padding:10px 14px !important;}
 body.os-framed #os-frame-label{flex:1 1 auto !important;min-width:0 !important;overflow:hidden !important;text-overflow:ellipsis !important;white-space:nowrap !important;}
+/* D3b — FRAME TITLES CLEAR THE CORNER + BUTTONS (framed only): the + buttons
+   sit in the top corners (y12–60) and every frame's title runs under them
+   ("aNET network stats", "Your Reports" losing its Y). The first child of
+   each frame (its title) gets 60px of side room. Frame 0 is exempt — its
+   first child is the centred score. */
+body.os-framed:not(.os-frame-0) .os-frame-on > :first-child{padding-left:60px !important;padding-right:60px !important;box-sizing:border-box !important;}
 /* D1 — FRAME 1 RE-COMPOSED: the big gauge alone, NO scale-to-fit.
    In-flow chrome, compact: score (one 0 tile + label), gauge flexes to fill,
    pills, toggle, nav row. The constellation is 100% of the gauge area; the
-   orbit is sized by ldLayoutNodes' framed branch (no fitGauge, frozen). */
-body.os-framed.os-frame-0 #os-hero-fit{padding:0 !important;}
+   orbit is sized by ldLayoutNodes' framed branch (no fitGauge, frozen).
+   NOTE (fix11f): an earlier line zeroed #os-hero-fit's padding here — that
+   rule beat the frame padding above (ID beats class) and put the nav, the
+   toggle and the pills under the fixed bottom bar at both widths. It is
+   deleted, not moved: the frame's own 12/12/104 (140 desktop) padding is
+   the bar reserve. */
 body.os-framed.os-frame-0 #os-score-elegant{flex:none !important;margin:0 auto !important;text-align:center !important;}
 body.os-framed.os-frame-0 #os-score-elegant .os-se-val{border:none !important;background:none !important;box-shadow:none !important;padding:0 !important;}
 body.os-framed.os-frame-0 #os-se-num{font-size:64px !important;}
@@ -33292,26 +33302,60 @@ body.os-framed #os-feat-panel h3{flex:none !important;}
 body.os-framed #os-feat-stats{display:grid !important;grid-template-columns:repeat(3,1fr) !important;gap:8px !important;flex:none !important;}
 body.os-framed #os-feat-stats .os-sl-why{display:none !important;}
 body.os-framed #os-feat-panel #os-power-memory{flex:none !important;margin:12px 0 0 !important;}
-/* D2 — SMART LINKS FRAME: funnel as one row, link list capped at 3 rows. */
+/* D2f — SMART LINKS FRAME, measured: ~1500px of content at 390, dominated
+   by a 737px gauges grid inside the one summary row (a clicks gauge + a $0
+   revenue gauge). Cut the funnel/metric/sync strips and the conversion line,
+   hide the revenue gauge (its value is $0 — no live source) and tighten the
+   stat cells; the clicks gauge, the stats and "See every link" stay. */
 body.os-framed #os-ld-org > .ph-card.os-sl-board .os-funnel{flex-direction:row !important;gap:8px !important;}
 body.os-framed #os-ld-org > .ph-card.os-sl-board .os-funnel > *{flex:1 1 0 !important;min-width:0 !important;}
 body.os-framed #os-dash-links .os-link-row:nth-child(n+4){display:none !important;}
-/* D2 — WORLDS FRAME: boards without their mini-gauges (the hero gauge is the
-   gauge; the tiles carry the numbers), compact rows. */
+body.os-framed #os-dash-funnel,body.os-framed #os-metric-strip,body.os-framed #os-sync-liveness,body.os-framed #os-sl-conv{display:none !important;}
+body.os-framed #os-dash-links .os-sl-gauges > :nth-child(2){display:none !important;}
+body.os-framed #os-sl-stats .os-sl-stat{padding:6px 4px !important;}
+/* D2f — WORLDS FRAME, measured: 1996px at 390 (4 boards × 411–536). Each
+   board is a header + a gauges grid + a note + an "Open the stats" button.
+   Compact board = name + one row of the two counted stats (LINK CLICKS,
+   JOINS). The JOIN RATE cell goes (keeper: no join rate anywhere) and the
+   TOTAL VIEWS cell goes (it reads "Not counted yet" — no live source), as
+   do the per-board note and button; the counts stay. */
 body.os-framed #os-boards-list{display:grid !important;gap:8px !important;flex:none !important;}
+body.os-framed #os-boards-list .os-world-board{padding:8px 10px !important;}
+body.os-framed #os-boards-list .os-world-board .os-note{display:none !important;}
+body.os-framed #os-boards-list .os-world-board .os-wb-side{display:none !important;}
+body.os-framed #os-boards-list .os-world-board .os-sl-gauge:nth-child(3),body.os-framed #os-boards-list .os-world-board .os-sl-gauge:nth-child(4){display:none !important;}
+body.os-framed #os-boards-list .os-world-board .os-sl-gauge{flex:1 1 0 !important;min-width:0 !important;padding:2px 0 !important;}
+body.os-framed #os-boards-list .os-world-board .os-sl-gauge-num{height:auto !important;}
 body.os-framed #os-boards-list .os-sl-gauge-dial{display:none !important;}
 body.os-framed #os-boards-list .os-board{padding:10px 12px !important;}
-/* D2 — REPORTS FRAME: mini gauges capped, "Newest first" line cut. */
+/* D2f — REPORTS FRAME, measured: 1515px at 390. The gauges grid holds 4
+   cells in 2 columns (two 338px report gauges, a Messages cell, a fourth
+   gauge) and the funnel strip is 375px. Three columns put the kept cells
+   on one row; the funnel, the "Join this world" button, the empty
+   join-status line and the fourth gauge go. The "Reports room →" link
+   stays, so the older reports are one tap away. */
 body.os-framed #os-reports-board .os-sl-gauge-dial{max-width:110px !important;}
 body.os-framed #os-reports-board p:not(.os-reports-cta){display:none !important;}
+body.os-framed #os-reports-funnel{display:none !important;}
+body.os-framed #os-reports-board .ph-actions{display:none !important;}
+body.os-framed #os-join-status{display:none !important;}
+body.os-framed #os-reports-gauges{display:grid !important;grid-template-columns:repeat(3,1fr) !important;gap:8px !important;}
+body.os-framed #os-reports-gauges > :nth-child(4){display:none !important;}
 /* D6 — MAIL OVERLAY FULL-SCREEN AT 1440: the 860px cap is what made it a
    left panel. Full viewport, opaque, children full width. */
 body.os-mail-open #os-mail-board{max-width:none !important;width:100% !important;width:100vw !important;left:0 !important;right:0 !important;margin:0 !important;border-radius:0 !important;background:#050607 !important;}
 body.os-mail-open #os-mail-board > *:not(.os-feed-x){max-width:none !important;width:100% !important;}
 /* D5 — DRILL: the view itself is the viewport (fixed, inset 0, own scroll);
    the total is first + sticky (fix10) so it is in view on open at 1440;
-   the X is visibly the X itself, never visibility:hidden. */
+   the X is visibly the X itself, never visibility:hidden.
+   D5f — measured at 1440, the CLICKS drill's stage is 570px tall (a 337px
+   centre gauge + four px-positioned orbs), so the total lands at y850–983,
+   below the viewport. At desktop width the stage is scaled to 58% with its
+   layout height cut to match, pulling the total up to y~620–753, above the
+   bar; the whole drill then fits 900px without scrolling. Mobile is
+   untouched — the drill already fits at 390. */
 body.os-framed .os-sales-view,body.os-framed .os-invites-view,body.os-framed .os-shares-view,body.os-framed .os-joins-view,body.os-framed .os-notes-view,body.os-framed .os-comments-view,body.os-framed .os-likes-view,body.os-framed .os-creations-view,body.os-framed .os-saves-view,body.os-framed .os-smartlink-view{position:fixed !important;inset:0 !important;overflow-y:auto !important;}
+@media(min-width:561px){body.os-framed #os-sales-view .os-sales-stage{transform:scale(.58) !important;transform-origin:top center !important;height:340px !important;margin-bottom:-230px !important;}}
 body.os-framed .os-sales-view.open .os-sales-x,body.os-framed .os-invites-view.open .os-invites-x,body.os-framed .os-shares-view.open .os-shares-x,body.os-framed .os-joins-view.open .os-joins-x,body.os-framed .os-notes-view.open .os-notes-x,body.os-framed .os-comments-view.open .os-comments-x,body.os-framed .os-likes-view.open .os-likes-x,body.os-framed .os-creations-view.open .os-creations-x,body.os-framed .os-saves-view.open .os-saves-x,body.os-framed .os-smartlink-view.open .os-smartlink-x{visibility:visible !important;opacity:1 !important;display:block !important;}
 /* D7 — staged toast for intercepted live destinations. */
 #os-fix11-toast{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:150px;z-index:12000;max-width:340px;background:#050607;color:#fff;font-size:17px;font-weight:700;text-align:center;padding:12px 16px;border-radius:14px;border:1.5px solid #8e24aa;box-shadow:0 12px 32px rgba(0,0,0,.8);}
@@ -33359,14 +33403,26 @@ try{
    the frame changes (fix10's showFrame is closure-private, so watch the
    body class it sets). The nav is the flex column's last child. */
 var nav = document.getElementById('os-frame-nav');
+/* D3b — the nav label "Frame N of 6 — Name" truncates to "Feat…" at 390.
+   Shorten it to "N of 6 — Name" whenever the frame changes (fix10's
+   showFrame sets the label; this observer runs after it returns). */
+function shortNavLabel(){
+  try{
+    var l = document.getElementById('os-frame-label'); if (!l) return;
+    var t = (l.textContent || '').trim();
+    var m = t.match(/^Frame\s+(\d+)\s+of\s+(\d+)\s+[—-]\s*(.+)$/);
+    if (m) l.textContent = m[1] + ' of ' + m[2] + ' — ' + m[3];
+  }catch(e){}
+}
 function moveNav(){
   try{
     if (!nav) return;
     var on = document.querySelector('.os-frame-on');
     if (on && nav.parentNode !== on) on.appendChild(nav);
+    shortNavLabel();
   }catch(e){}
 }
-moveNav();
+moveNav(); shortNavLabel();
 try{
   new MutationObserver(function(){ setTimeout(moveNav, 30); }).observe(document.body, {attributes:true, attributeFilter:['class']});
 }catch(e){}
