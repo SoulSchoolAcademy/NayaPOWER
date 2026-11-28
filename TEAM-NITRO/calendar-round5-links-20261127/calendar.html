@@ -114,7 +114,7 @@
         height: 100dvh;
         display: flex;
         flex-direction: column;
-        padding: 0; /* FIX1 D5 — was clamp(8px,1.6vmin,18px): it stacked on the .screen's own frame margin (96px) and pushed every screen 16px low, so the month's 6th row slid under the ornate frame. The frame margin already is the inset. */
+        padding: 0; /* FIX1B D5 — was clamp(8px,1.6vmin,18px): it stacked on the .screen's own frame margin (96px) and pushed every screen 16px low, so the month's 6th row slid under the ornate frame. The frame margin already is the inset. */
       }
       .screen { display: flex; flex-direction: column; flex: 1; min-height: 0; }
       .hidden { display: none !important; }
@@ -211,8 +211,12 @@
          the middle at every width. The month being browsed is named
          only in the grid's aria-label, for screen readers, never on
          screen — the date is said once, in the plaque */
+      /* FIX1B arrows — the monthbar is one centred unit now, not a 3-column
+         grid with the arrows parked at the far edges beside the date pill:
+         the two existing .navbtn buttons flank the month name instead
+         (‹ NOVEMBER 2026 ›), the day view's own stepper pattern. */
       .monthbar {
-        display: grid; grid-template-columns: auto 1fr auto; align-items: center;
+        display: flex; justify-content: center; align-items: center;
         gap: 12px; padding: 2px 4px clamp(6px, 1.4vmin, 14px);
       }
       .navcluster { display: flex; gap: 8px; align-items: center; min-width: 96px; }
@@ -284,7 +288,7 @@
         display: grid; grid-template-columns: repeat(7, 1fr); gap: clamp(5px, 0.9vmin, 10px);
         padding: 0 2px clamp(5px, 1vmin, 10px);
       }
-      .weekrow > .wk-col {
+      .weekrow > span {
         /* THE WORD IS THE OBJECT (Shawn, 2026-11-17, from his "Sun"
            mockup): each letter is the object — a dark obsidian letter
            body, the day's own colour as rim + glow around the letter.
@@ -318,7 +322,7 @@
          file; this file's own .wk-ico is the harvested base — see report). */
       .weekrow .wk-ico::before{content:"";position:absolute;top:2px;left:3px;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.9),rgba(255,255,255,.25) 55%,transparent 75%);pointer-events:none}
       .weekrow .wk-ico::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1.5px solid transparent;border-top-color:color-mix(in srgb,var(--dc) 70%,#ffffff);border-right-color:color-mix(in srgb,var(--dc) 22%,transparent);animation:orbitspin 90s linear infinite;pointer-events:none}
-      .weekrow>.wk-col:nth-child(even) .wk-ico::after{animation-duration:120s;animation-direction:reverse}
+      .weekrow>span:nth-child(even) .wk-ico::after{animation-duration:120s;animation-direction:reverse}
       /* CALENDAR FIX 2 — DAY FOLLOW-ON (F2): the round-2 press rule targeted
          .wk, a class the day weekrow never uses (its cells are <span
          class="wk-col">), so it matched NOTHING — and the day file had no
@@ -349,14 +353,14 @@
           0 0 16px color-mix(in srgb, var(--dc) 20%, transparent),
           0 3px 6px rgba(0,0,0,.8);
       }
-      .weekrow > .wk-col.today-col .wk-l {
+      .weekrow > span.today-col .wk-l {
         /* Today is known from this word — same dark letters, stronger glow */
         text-shadow:
           0 0 10px color-mix(in srgb, var(--dc) 55%, transparent),
           0 0 22px color-mix(in srgb, var(--dc) 35%, transparent),
           0 3px 6px rgba(0,0,0,.8);
       }
-      .weekrow > .wk-col.today-col .wk-ico {
+      .weekrow > span.today-col .wk-ico {
         box-shadow:
           0 0 12px color-mix(in srgb, var(--dc) 45%, transparent),
           inset 0 1px 0 rgba(255,255,255,.28),
@@ -428,7 +432,7 @@
         box-shadow: none;
         cursor: default;
       }
-      /* TODAY READS INSTANTLY (Amendment #3; FIX1 D4: the border is the
+      /* TODAY READS INSTANTLY (Amendment #3; FIX1B D4: the border is the
          day's own colour now, not white — today reads in its day colour,
          border included): today's cell wears a 2px border + a 2px ring
          in the day's own colour + a 24px glow
@@ -438,7 +442,7 @@
          glance. (Before: NO special cell at all — today was invisible
          on the grid.) */
       .cell.today {
-        border: 2px solid var(--dc); /* FIX1 D4 — the border is the day colour too, not white */
+        border: 2px solid var(--dc); /* FIX1B D4 — the border is the day colour too, not white */
         box-shadow:
           0 0 0 2px var(--dc),
           0 0 24px color-mix(in srgb, var(--dc) 75%, transparent),
@@ -1507,7 +1511,7 @@
         .stats-btn { justify-self: center; }
       }
       @media (max-width: 560px) {
-        #app { padding: 0; } /* FIX1 D5 — phone half of the same double-count (was 8px) */
+        #app { padding: 0; } /* FIX1B D5 — phone half of the same double-count (was 8px) */
         .nblock { min-height: 156px; }
         .plus-tile { width: 40px; }
         .plus-tile .cap { height: 7px; }
@@ -1553,7 +1557,7 @@
            discs go compact so icon + word fit the phone column */
         .weekrow .wk-ico { width: 26px; height: 26px; }
         .weekrow .wk-ico svg { width: 15px; height: 15px; }
-        .weekrow > .wk-col { padding: 6px 1px 4px; }
+        .weekrow > span { padding: 6px 1px 4px; }
         /* The tile clock goes compact at phone width — same blocks,
            smaller, so the clock row fits the plaque's inner width */
         .clocknum .os-mini-tile { width: 24px; border-radius: 5px; }
@@ -1599,7 +1603,7 @@
         /* The abbreviations fit lying down at phone width too — Sun
            through Sat, whole letters at the official 17, straight
            words in a row. No vertical plaques, nothing clipped */
-        .weekrow .wk-col { letter-spacing: 0.06em; text-indent: 0.06em; }
+        .weekrow span { letter-spacing: 0.06em; text-indent: 0.06em; }
       }
       @media (prefers-reduced-motion: reduce) {
         * { animation: none !important; transition: none !important; }
@@ -2162,6 +2166,238 @@ html::-webkit-scrollbar-thumb{background:var(--dc,#3fb8ff);border-radius:999px;b
       .monthcentre{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
       .monthname{margin:0;font-family:"Marcellus",serif;font-weight:400;font-size:var(--type-headline);letter-spacing:.14em;text-transform:uppercase;color:#fff;text-shadow:0 -1px 0 rgba(255,255,255,.28),0 2px 3px rgba(0,0,0,.85),0 0 14px color-mix(in srgb,var(--dc,#3fb8ff) 45%,transparent);white-space:nowrap}
       .navbtn.off{opacity:.38;pointer-events:none}
+/* ===== DAY ICONS — HARVESTED COMPONENT CSS (NAYA-DAY-ICON · naya-icon-family) =====
+   Verbatim from ~/workspace/ts-spaces/naya-icon-family/index.html
+   (sha256 bfdbdd5eea2710d058cba2351199f09d0c63549d518715790921201115e313b6): .orb core lines 78-253, press/surge 548-568,
+   ripple 605-616. Class names kept (.orb, .halo, .ring, .rim, .segs,
+   .core, .glyph, .under, .ring-white, .back, .ripple) so the part is
+   the part — nothing renamed, nothing redrawn. The .arc / .gem rules
+   ride along as part of the block (hero-only; no such element here). */
+      /* ============ THE OBJECT (one component, every size) ============ */
+      .orb{
+        --s:96px;
+        position:relative; width:var(--s); height:var(--s); flex:none;
+        border-radius:50%;
+        display:grid; place-items:center;
+        isolation:isolate;
+        -webkit-tap-highlight-color:transparent;
+      }
+      .orb .halo{
+        position:absolute; inset:-22%; border-radius:50%; z-index:-1;
+        background:radial-gradient(circle, var(--glow) 0%, transparent 62%);
+        opacity:.55; transition:opacity .35s ease;
+        pointer-events:none;
+      }
+      /* energy rings — outer flows clockwise, inner counter-clockwise */
+      .orb .ring{
+        position:absolute; border-radius:50%; pointer-events:none;
+        -webkit-mask:radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2.5px));
+                mask:radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2.5px));
+      }
+      .orb .ring-outer{
+        inset:-7.5%;
+        background:conic-gradient(from 0deg,
+          transparent 0deg, var(--accent) 42deg, var(--accent-hot) 58deg, transparent 96deg,
+          transparent 180deg, var(--accent) 222deg, var(--accent-hot) 238deg, transparent 276deg);
+        animation:spinCW 64s linear infinite;
+        opacity:.95;
+      }
+      .orb .ring-inner{
+        inset:3.5%;
+        background:conic-gradient(from 120deg,
+          transparent 0deg, var(--accent-hot) 26deg, transparent 60deg,
+          transparent 200deg, var(--accent) 232deg, transparent 268deg);
+        animation:spinCCW 52s linear infinite;
+        opacity:.8;
+      }
+      /* layered graphite rim — stacked edges so it reads like a machined ball */
+      .orb .rim{
+        position:absolute; inset:0; border-radius:50%;
+        background:
+          repeating-conic-gradient(rgba(255,255,255,.05) 0deg 1.5deg, transparent 1.5deg 3.5deg),
+          radial-gradient(circle at 32% 26%, rgba(255,255,255,.5), transparent 42%),
+          conic-gradient(from 210deg, var(--rim-lo), var(--rim-mid) 18%, var(--rim-hi) 26%, var(--rim-mid) 38%, var(--rim-lo) 55%, var(--rim-mid) 74%, var(--rim-hi) 82%, var(--rim-lo) 100%);
+        box-shadow:
+          inset 0 2px 3px rgba(255,255,255,.55),
+          inset 0 -3px 6px rgba(0,0,0,.75),
+          inset 2px 0 5px rgba(255,255,255,.14),
+          inset -2px 0 5px rgba(0,0,0,.5),
+          0 10px 22px rgba(0,0,0,.6);
+      }
+      .orb .rim::after{ /* machined groove lines */
+        content:""; position:absolute; inset:5.5%; border-radius:50%;
+        border:1px solid rgba(255,255,255,.16);
+        box-shadow: inset 0 0 0 3px rgba(0,0,0,.28), 0 0 0 1px rgba(0,0,0,.35);
+      }
+      /* the segmented silver ring — alternating machined blocks, like the Settings N */
+      .orb .segs{
+        position:absolute; inset:0; border-radius:50%; pointer-events:none; z-index:1;
+        background:repeating-conic-gradient(from 6deg,
+          rgba(255,255,255,.38) 0deg 13deg, rgba(8,6,14,.32) 13deg 15deg,
+          rgba(140,134,160,.16) 15deg 28deg, rgba(8,6,14,.32) 28deg 30deg);
+        -webkit-mask:radial-gradient(farthest-side, transparent calc(100% - 10px), #000 calc(100% - 9px));
+                mask:radial-gradient(farthest-side, transparent calc(100% - 10px), #000 calc(100% - 9px));
+      }
+      /* the purple arc — one calm sweep of violet light travelling the rim */
+      .orb .arc{
+        position:absolute; inset:-1.6%; border-radius:50%; pointer-events:none; z-index:1;
+        background:conic-gradient(from 130deg,
+          transparent 0deg, rgba(168,85,247,.15) 24deg, #a855f7 58deg, #e9d5ff 74deg, transparent 112deg);
+        -webkit-mask:radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
+                mask:radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
+        animation:spinCW 90s linear infinite;
+        filter:drop-shadow(0 0 7px rgba(168,85,247,.85));
+      }
+      /* the core — obsidian glass / black marble stone, veins running through it */
+      .orb .core{
+        position:absolute; inset:9.5%; border-radius:50%; overflow:hidden;
+        background:
+          radial-gradient(ellipse 58% 16% at 74% 68%, rgba(232,226,248,.13), transparent 62%),
+          radial-gradient(ellipse 30% 48% at 22% 32%, rgba(198,188,232,.09), transparent 62%),
+          linear-gradient(112deg, transparent 40%, rgba(238,234,255,.07) 47%, transparent 55%),
+          linear-gradient(64deg, transparent 58%, rgba(238,234,255,.05) 63%, transparent 70%),
+          radial-gradient(circle at 34% 26%, var(--core-hi) 0%, var(--core-mid) 46%, var(--core-lo) 100%);
+        box-shadow:
+          inset 0 3px 8px rgba(0,0,0,.55),
+          inset 0 -6px 12px rgba(255,255,255,.06),
+          0 0 0 1px rgba(0,0,0,.6);
+      }
+      html[data-variant="marble"] .orb .core{
+        background:
+          radial-gradient(ellipse 70% 34% at 78% 66%, rgba(90,80,110,.28), transparent 60%),
+          radial-gradient(ellipse 46% 60% at 20% 30%, rgba(120,110,140,.20), transparent 60%),
+          radial-gradient(circle at 34% 26%, var(--core-hi) 0%, var(--core-mid) 55%, var(--core-lo) 100%);
+        box-shadow:
+          inset 0 3px 8px rgba(60,50,90,.18),
+          inset 0 -6px 12px rgba(255,255,255,.5),
+          0 0 0 1px rgba(0,0,0,.35);
+      }
+      /* light flowing INSIDE the core */
+      .orb .core::before{
+        content:""; position:absolute; inset:-30%;
+        background:conic-gradient(from 0deg,
+          transparent 0deg, rgba(255,255,255,.14) 40deg, transparent 90deg,
+          transparent 190deg, var(--glow) 235deg, transparent 285deg);
+        animation:spinCCW 80s linear infinite;
+      }
+      html[data-variant="marble"] .orb .core::before{
+        background:conic-gradient(from 0deg,
+          transparent 0deg, rgba(109,40,217,.12) 40deg, transparent 90deg,
+          transparent 190deg, rgba(109,40,217,.16) 235deg, transparent 285deg);
+      }
+      .orb .core::after{ /* specular dome */
+        content:""; position:absolute; left:16%; top:7%; width:52%; height:30%;
+        border-radius:50%;
+        background:radial-gradient(ellipse, rgba(255,255,255,.34), transparent 70%);
+        transform:rotate(-14deg);
+      }
+      html[data-variant="marble"] .orb .core::after{
+        background:radial-gradient(ellipse, rgba(255,255,255,.75), transparent 70%);
+      }
+      .orb .glyph{
+        position:relative; z-index:2; display:grid; place-items:center;
+        width:58%; height:58%; color:var(--glyph-ink);
+        filter:drop-shadow(0 0 6px var(--glow)) drop-shadow(0 2px 3px rgba(0,0,0,.5));
+      }
+      .orb .glyph svg{ width:100%; height:100%; display:block; }
+      .orb .n-letter{
+        font-family:"Cinzel", serif; font-weight:700; line-height:1;
+        font-size:calc(var(--s) * .52);
+        background:linear-gradient(100deg, #fdfcff 20%, #b9b3d6 38%, #ffffff 50%, #a49cc4 64%, #fdfcff 82%);
+        background-size:220% 100%;
+        -webkit-background-clip:text; background-clip:text; color:transparent;
+        animation:nShine 30s ease-in-out infinite;
+        filter:drop-shadow(0 0 10px var(--glow)) drop-shadow(0 3px 4px rgba(0,0,0,.55));
+      }
+      html[data-variant="marble"] .orb .n-letter{
+        background:linear-gradient(100deg, #241c38 20%, #6d28d9 45%, #17131f 60%, #4c1d95 78%, #241c38 90%);
+        background-size:220% 100%;
+        -webkit-background-clip:text; background-clip:text;
+      }
+      @keyframes nShine{ 0%,100%{ background-position:110% 0; } 50%{ background-position:-10% 0; } }
+      @keyframes spinCW{ to{ transform:rotate(360deg); } }
+      @keyframes spinCCW{ to{ transform:rotate(-360deg); } }
+
+      /* purple underglow — light pooling beneath the object */
+      .orb .under{
+        position:absolute; left:6%; right:6%; bottom:-14%; height:30%;
+        border-radius:50%; z-index:-1; pointer-events:none;
+        background:radial-gradient(ellipse, var(--under) 0%, transparent 68%);
+        filter:blur(3px);
+      }
+      /* THE white ring — a band of pure light circling the rim */
+      .orb .ring-white{
+        inset:-2.4%;
+        background:conic-gradient(from 210deg,
+          #ffffff 0deg, #c6c3d4 55deg, #ffffff 120deg, #a09cb4 190deg,
+          #ffffff 250deg, #cfccdd 300deg, #ffffff 360deg);
+        animation:spinCW 110s linear infinite;
+        filter:drop-shadow(0 0 5px rgba(255,255,255,.5));
+        opacity:.96;
+      }
+      /* the purple diamond, set into the crown of the hero */
+      .orb .gem{
+        position:absolute; top:-4.5%; left:50%; z-index:4;
+        width:15%; height:15%; transform:translateX(-50%) rotate(45deg);
+        border-radius:20%;
+        background:radial-gradient(circle at 34% 30%, #f3e8ff, #a855f7 45%, #4c1d95 100%);
+        border:1.5px solid #ece9f7;
+        box-shadow:0 0 16px rgba(168,85,247,.85), inset 0 0 7px rgba(255,255,255,.55);
+      }
+      .orb .gem::before, .orb .gem::after{
+        content:""; position:absolute; background:rgba(255,255,255,.45);
+      }
+      .orb .gem::before{ left:50%; top:8%; bottom:8%; width:1px; }
+      .orb .gem::after{ top:50%; left:8%; right:8%; height:1px; }
+      .orb .back{
+        position:absolute; inset:-48%; z-index:-2; border-radius:50%; pointer-events:none;
+        opacity:0; transform:scale(.6) rotate(0deg);
+        background:repeating-conic-gradient(from 0deg, var(--glow) 0deg 5deg, transparent 5deg 17deg);
+        -webkit-mask:radial-gradient(circle, #000 26%, transparent 66%);
+                mask:radial-gradient(circle, #000 26%, transparent 66%);
+        transition:opacity .45s ease, transform .65s cubic-bezier(.2,.7,.3,1);
+      }
+      .orb.surging .back{ opacity:.8; transform:scale(1.06) rotate(26deg); }
+      .orb .under{ transition:opacity .35s ease, transform .35s ease; opacity:.85; }
+      .orb.surging .under{ opacity:1; transform:scaleX(1.22); }
+      /* the physical press: IN fast, OUT with a spring */
+      .orb.pressing, .orb-btn:hover .orb.pressing{ transform:scale(.92) translateY(1.5px); transition:transform .07s ease-out; }
+      .orb.pressing .rim{ box-shadow:
+        inset 0 1px 2px rgba(255,255,255,.4),
+        inset 0 -2px 4px rgba(0,0,0,.8),
+        inset 3px 0 6px rgba(0,0,0,.35),
+        inset -3px 0 6px rgba(0,0,0,.6),
+        0 3px 8px rgba(0,0,0,.65); }
+      .orb-btn:hover .orb{ transform:scale(1.035); }
+      .orb-btn:hover .orb .halo{ opacity:.9; }
+      .orb .ripple{
+        position:absolute; inset:-4.5%; border-radius:50%; pointer-events:none;
+        border:2px solid var(--accent); opacity:0; z-index:3;
+      }
+      .orb.rippling .ripple{ animation:rippleOut .8s ease-out; }
+      @keyframes rippleOut{
+        0%{ transform:scale(.96); opacity:.9; }
+        100%{ transform:scale(1.45); opacity:0; }
+      }
+      button.orb, .orb-btn{ cursor:pointer; border:none; background:none; padding:0; font:inherit; }
+      .orb-btn:focus-visible, button:focus-visible{ outline:2px solid var(--accent); outline-offset:3px; border-radius:12px; }
+      .orb{ transition:transform .5s cubic-bezier(.34,1.7,.64,1); }
+/* FIX1B layout — the icon BESIDE the date, in the cell (Shawn 2026-11-28
+   ~10:32 MST): desktop, the orb sits right of the digit tiles; phone
+   (42px column), the digits take the row and the orb takes its own
+   centred row under them — still a full object in the cell, never a
+   shrunken strip at the bottom. Hover lifts the orb the way the
+   showcase's .orb-btn does; the press itself is wired in JS below. */
+.monthnav{display:flex;align-items:center;gap:14px}
+.cell-day-icon{display:inline-flex;flex:none;margin-left:10px}
+.cell .orb{--s:40px}
+.cell:hover .cell-day-icon .orb{transform:scale(1.035)}
+.cell:hover .cell-day-icon .orb .halo{opacity:.9}
+@media(max-width:560px){
+.cell{flex-wrap:wrap!important}
+.cell-day-icon{flex:0 0 100%!important;display:flex!important;justify-content:center!important;margin:8px 0 0!important}
+.cell .orb{--s:26px}
+}
       .weekrow{margin-top:4px}
       #screen-month .grid{padding-bottom:12px}
       .hl-left{flex-direction:column;align-items:flex-start;gap:2px}
@@ -2696,7 +2932,7 @@ html::-webkit-scrollbar-thumb{background:var(--dc,#3fb8ff);border-radius:999px;b
 .twinblock .ink-input:focus{outline:none!important;border-color:var(--dc,#3fb8ff)!important;box-shadow:inset 0 2px 8px rgba(0,0,0,.6),0 0 22px color-mix(in srgb,var(--dc,#3fb8ff) 45%,transparent)!important}
 /* (13) WEEKDAY LABEL ↔ ICON GAP — a marginal increase only: 6px → 8px
    on the week row, 3px → 8px at phone. Nothing else moves. */
-.weekrow>.wk-col{gap:8px!important}
+.weekrow>span{gap:8px!important}
 @media(max-width:560px){.weekrow .wk-col{gap:8px!important}}
 /* (14) HEADER — November and Thursday in the certificate script face
    (Great Vibes, harvested from the wisdom quote — the same treatment as
@@ -2955,11 +3191,9 @@ html::-webkit-scrollbar-thumb{background:var(--dc,#3fb8ff);border-radius:999px;b
   #dayScroll:has(.worlds-slide.on){overflow-y:auto!important}
   #dayScroll:has(.worlds-slide.on)>.cover-change{position:static!important;order:10!important;align-self:flex-end!important;flex:none!important;margin:12px 16px 0 auto!important}
 }
-/* FIX1 D6 — the Intel frame block ends at its content when on, as wisdom
-   does (its flex:none lives in the phone media block; this one is OUTSIDE
-   it so it holds at every width): the deck below the two link cards shows
-   the day's cover instead of empty black panel, and the cover is no longer
-   a 30px sliver. */
+/* FIX1B D6 — the Intel frame block ends at its content when on, as wisdom
+   does: the deck below the two link cards shows the day's cover instead of
+   empty black panel, and the cover is no longer a 30px sliver. */
 #dayScroll:has(.smart-block[aria-label="Intel Today · Daily Reports"].on){overflow-y:auto!important}
 #dayScroll:has(.smart-block[aria-label="Intel Today · Daily Reports"].on) .smart-block[aria-label="Intel Today · Daily Reports"]{flex:none!important;max-height:100%!important}
 
@@ -3238,93 +3472,6 @@ html::-webkit-scrollbar-thumb{background:var(--dc,#3fb8ff);border-radius:999px;b
    scroll reveals it. Laws §6: a board that slices text mid-glyph is broken. */
 .smart-block[aria-label="Journal"] .ink-timeline{flex:none!important;max-height:none!important;overflow-y:visible!important}
 
-/* ===== SHARED DAY-ICON SET — NAYA-DAY-ICON (2026-11-28) =====
-   HARVEST START (CSS) — with the JS block marked HARVEST START/END,
-   this is the whole set. Selector: span.cell-day-icon > span.di-ring — the
-   per-date icon inside each date cell (re-brief 2026-11-28: the strip is
-   gone; the icon sits beside its date). The .wk-col / .di-short / .di-sub
-   rules below are the retired strip's furniture, kept only so the block
-   still reads whole; nothing in the DOM matches them anymore.
-   Silver ring = brushed aluminum at 135deg (Playbook). Black marble
-   centre, top-left specular. Two slow orbit arcs in the day colour —
-   90s / 120s, alternating per column, the N-ball pace: inside flow
-   slow, outside almost slow motion. Nothing pulses (the Intelligence
-   Report's pulsing-glow mistake is not repeated). Short form is a real
-   object: on desktop an elevated obsidian plaque with the day colour
-   as rim + glow and the letters in the day colour (dark-body + stroke,
-   the page's own harvested word-object language, so the deep colours
-   stay readable); on phones the plaque goes bare — letters only — so
-   the 17px floor still fits the 40px column. Subtitle in the day
-   colour lightened toward white; hidden on phones (measured: it cannot
-   fit — see the JS block). Today reads from a stronger glow, never a
-   fill (laws §7). */
-.weekrow{gap:0 5px!important}
-.weekrow .wk-col{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:8px!important;min-width:0!important;padding:8px 2px 6px!important;background:transparent!important;border:0!important;cursor:pointer!important;font:inherit!important;-webkit-tap-highlight-color:transparent;transition:transform .18s ease!important}
-.weekrow .wk-col:hover{transform:translateY(-2px)!important}
-.weekrow .wk-col:active{transform:scale(.97)!important}
-.weekrow .wk-col:focus-visible{outline:2px solid var(--dc)!important;outline-offset:2px!important}
-.di-ring{position:relative!important;flex:none!important;width:56px!important;height:56px!important;border-radius:50%!important;background:linear-gradient(135deg,#f2f4f7 0%,#c8ccd6 25%,#7a7e88 50%,#dfe3ea 75%,#9a9ea8 100%)!important;padding:2px!important;box-shadow:0 0 10px color-mix(in srgb,var(--dc) 35%,transparent),0 6px 14px rgba(0,0,0,.55)!important;display:grid!important;place-items:center!important;transition:box-shadow .18s ease!important}
-.weekrow .wk-col:hover .di-ring{box-shadow:0 0 18px color-mix(in srgb,var(--dc) 55%,transparent),0 8px 18px rgba(0,0,0,.6)!important}
-.di-core{position:relative!important;width:100%!important;height:100%!important;border-radius:50%!important;background:radial-gradient(circle at 32% 28%,#3d4256 0%,#171a26 45%,#050607 100%)!important;display:grid!important;place-items:center!important;color:#fff!important;box-shadow:inset 0 2px 3px rgba(255,255,255,.35),inset 0 -8px 12px rgba(0,0,0,.6)!important}
-.di-core svg{width:30px!important;height:30px!important;filter:drop-shadow(0 2px 2px rgba(0,0,0,.7)) drop-shadow(0 0 6px rgba(255,255,255,.35))!important}
-.di-core::before{content:"";position:absolute;top:3px;left:5px;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.9),rgba(255,255,255,.25) 55%,transparent 75%);pointer-events:none}
-.di-arc{position:absolute;border-radius:50%;border:3px solid transparent;pointer-events:none}
-.di-arc-a{inset:-6px;border-top-color:color-mix(in srgb,var(--dc) 85%,#ffffff);border-right-color:color-mix(in srgb,var(--dc) 45%,transparent);animation:orbitspin 90s linear infinite}
-/* FIX1 D1 — the flow, visible: one bright jewel rides arc-a's leading edge
-   (12 o'clock of the arc circle) so the slow orbit reads to the eye within
-   seconds; the arcs themselves go 1.5px -> 3px in stronger day colour. The
-   jewel is the moving object, not a second light: white core, day-colour glow. */
-.di-arc-a::after{content:"";position:absolute;top:-3px;left:calc(50% - 4px);width:8px;height:8px;border-radius:50%;background:#ffffff;box-shadow:0 0 8px var(--dc),0 0 3px #ffffff,0 0 12px color-mix(in srgb,var(--dc) 70%,transparent)}
-.di-arc-b{inset:-11px;border-top-color:color-mix(in srgb,var(--dc) 60%,transparent);border-left-color:color-mix(in srgb,var(--dc) 35%,transparent);animation:orbitspin 120s linear infinite reverse}
-.weekrow>.wk-col:nth-child(even) .di-arc-a{animation-duration:120s;animation-direction:reverse}
-.weekrow>.wk-col:nth-child(even) .di-arc-b{animation-duration:90s;animation-direction:normal}
-.di-short{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-width:0!important;padding:3px 6px!important;border-radius:7px!important;background:linear-gradient(180deg,#1b1b28,#08080d)!important;border:1.5px solid color-mix(in srgb,var(--dc) 65%,#ffffff 10%)!important;box-shadow:0 0 8px color-mix(in srgb,var(--dc) 30%,transparent),inset 0 1px 0 rgba(255,255,255,.3),0 4px 8px rgba(0,0,0,.5)!important}
-.weekrow .wk-col:hover .di-short{box-shadow:0 0 14px color-mix(in srgb,var(--dc) 50%,transparent),inset 0 1px 0 rgba(255,255,255,.35),0 6px 12px rgba(0,0,0,.55)!important}
-.weekrow .wk-word{display:inline-flex!important;align-items:baseline!important;gap:1px!important}
-.weekrow .wk-l{font-size:25px!important;line-height:1!important;-webkit-text-stroke-width:1.5px!important}
-.di-sub{display:block!important;font-family:"Archivo",system-ui,sans-serif!important;font-size:17px!important;font-weight:700!important;letter-spacing:.04em!important;line-height:1.2!important;text-align:center!important;color:color-mix(in srgb,var(--dc) 55%,#ffffff)!important;text-shadow:0 1px 2px rgba(0,0,0,.8)!important}
-.weekrow>.wk-col.today-col .di-ring{box-shadow:0 0 0 1.5px color-mix(in srgb,var(--dc) 80%,#ffffff),0 0 18px color-mix(in srgb,var(--dc) 65%,transparent),0 6px 14px rgba(0,0,0,.55)!important}
-.weekrow>.wk-col.today-col .di-short{border-color:color-mix(in srgb,var(--dc) 85%,#ffffff 15%)!important;box-shadow:0 0 14px color-mix(in srgb,var(--dc) 50%,transparent),inset 0 1px 0 rgba(255,255,255,.35),0 4px 8px rgba(0,0,0,.5)!important}
-@media(max-width:560px){
-  .weekrow{gap:0 2px!important}
-  .weekrow .wk-col{gap:5px!important;padding:6px 1px 4px!important;letter-spacing:0!important;text-indent:0!important}
-  .weekrow .wk-word{gap:0!important}
-  .di-ring{width:30px!important;height:30px!important}
-  .di-core svg{width:16px!important;height:16px!important}
-  .di-core::before{top:2px!important;left:3px!important;width:8px!important;height:8px!important}
-  .di-arc{border-width:2.5px!important}
-  .di-arc-a{inset:-3px!important}
-  .di-arc-a::after{width:6px!important;height:6px!important;top:-2px!important;left:calc(50% - 3px)!important}
-  .di-arc-b{inset:-6px!important}
-  .weekrow .wk-l{font-size:17px!important;-webkit-text-stroke-width:1px!important}
-  .di-short{padding:2px 0!important;border-radius:6px!important;background:transparent!important;border-color:transparent!important;box-shadow:none!important}
-  .di-sub{display:none!important}
-}
-/* FIX1 — the icon BESIDE the date, in the cell (Shawn 2026-11-28 ~10:32 MST):
-   the strip is gone; each date cell carries its weekday's icon next to the
-   number. Desktop: the icon sits right of the digit tiles in the top row.
-   Phone (42px column): the digits take the row, so the icon takes its own
-   centred row under them — still a full object in the cell, never a shrunken
-   strip at the bottom. The cell itself stays the tap target. */
-.cell-day-icon{display:inline-flex;flex:none;margin-left:10px}
-.cell .di-ring{width:40px!important;height:40px!important;flex:none!important}
-.cell .di-core svg{width:22px!important;height:22px!important}
-.cell .di-core::before{top:2px!important;left:3px!important;width:11px!important;height:11px!important}
-.cell .di-arc-a{inset:-5px!important}
-.cell .di-arc-b{inset:-9px!important}
-.cell .di-arc-a::after{width:7px!important;height:7px!important;top:-3px!important;left:calc(50% - 3.5px)!important}
-@media(max-width:560px){
-.cell{flex-wrap:wrap!important}
-.cell-day-icon{flex:0 0 100%!important;display:flex!important;justify-content:center!important;margin:8px 0 0!important}
-.cell .di-ring{width:26px!important;height:26px!important}
-.cell .di-core svg{width:14px!important;height:14px!important}
-.cell .di-core::before{top:1px!important;left:2px!important;width:7px!important;height:7px!important}
-.cell .di-arc-a{inset:-3px!important}
-.cell .di-arc-b{inset:-6px!important}
-.cell .di-arc-a::after{width:6px!important;height:6px!important;top:-2px!important;left:calc(50% - 3px)!important}
-}
-/* ===== SHARED DAY-ICON SET — HARVEST END (CSS) ===== */
-
 </style>
   </head>
   <body>
@@ -3332,22 +3479,20 @@ html::-webkit-scrollbar-thumb{background:var(--dc,#3fb8ff);border-radius:999px;b
       <!-- MONTH — the whole screen is the calendar -->
       <section id="screen-month" class="screen" aria-label="Month calendar">
         <header class="monthbar">
-          <div class="navcluster">
-            <button class="navbtn" id="prevMonth" aria-label="Previous month">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
-            </button>
-          </div>
           <div class="monthcentre">
-            <h1 class="monthname" id="monthName">November 2026</h1>
+            <div class="monthnav">
+              <button class="navbtn" id="prevMonth" aria-label="Previous month">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+              </button>
+              <h1 class="monthname" id="monthName">November 2026</h1>
+              <button class="navbtn" id="nextMonth" aria-label="Next month">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+              </button>
+            </div>
             <button type="button" class="nowplaque" id="nowPlaque" aria-label="Today's date and your local time — tap to open today">
               <span class="live-dot" id="nowDot" style="--sc:#d4a017"></span>
               <span class="now-date" id="nowDate"></span>
               <span class="now-time" id="nowTime"></span>
-            </button>
-          </div>
-          <div class="navcluster right">
-            <button class="navbtn" id="nextMonth" aria-label="Next month">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
             </button>
           </div>
         </header>
@@ -3476,9 +3621,7 @@ html::-webkit-scrollbar-thumb{background:var(--dc,#3fb8ff);border-radius:999px;b
           crown: icon('<path d="M4 17.5 3 8.5l4.6 2.8L12 5l4.4 6.3L21 8.5 20 17.5z"/><path d="M5 20.5h14"/>'),
           moon: icon('<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>'),
           sun: icon('<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5 5l1.8 1.8M17.2 17.2 19 19M19 5l-1.8 1.8M6.8 17.2 5 19"/>'),
-          /* Wed is the SAPPHIRE WAVE from his 2026-11-28 image — two flowing
-             lines, not the old sound arcs. Same stroke language as every icon here */
-          waves: icon('<path d="M3 9c2-2.4 4-2.4 6 0s4 2.4 6 0 3-1.9 6 0"/><path d="M3 15c2-2.4 4-2.4 6 0s4 2.4 6 0 3-1.9 6 0"/>'),
+          waves: icon('<circle cx="4" cy="12" r="1.3" fill="currentColor" stroke="none"/><path d="M8.5 9.5a4 4 0 0 1 0 5M12 7a7.5 7.5 0 0 1 0 10M15.5 4.5a11 11 0 0 1 0 15"/>'),
           heart: icon('<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>'),
           mountain: icon('<path d="M3 19.5 9.5 8l3.5 5.5 3-4.5 5 10.5z"/>'),
           eye: icon('<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>'),
@@ -3980,56 +4123,79 @@ html::-webkit-scrollbar-thumb{background:var(--dc,#3fb8ff);border-radius:999px;b
           return d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth() && d.getDate() === now.getDate();
         }
 
-        /* ===== SHARED DAY-ICON SET — NAYA-DAY-ICON (2026-11-28) =====
-           HARVEST START — the whole set lives between the HARVEST START /
-           HARVEST END markers in this file (this JS block + the matching
-           CSS block before </style>). Intel Today and Daily Reports take
-           it byte for byte: DAY_ICON_COLORS + DAY_ICON_SHORT +
-           DAY_ICON_NAMES + WEEKDAY_ICONS + dayIconHTML. Selector:
-           button.naya-day-icon (also .wk-col on this page).
-           Shawn's image (2026-11-28 ~09:49 MST): Sun violet crown ·
-           Mon amber moon · Tue golden sun · Wed sapphire wave · Thu
-           emerald heart · Fri ruby peak · Sat indigo eye. Each icon:
-           silver ring, black marble centre, white glyph, the day's
-           colour as rim glow. Short form below the icon, subtitle
-           below that. Colours are the task's deep Gematria set (laws
-           §3.1) — SCOPED to this component only. DAY_COLORS (the
-           page's 2026-11-18 live-word brights) is untouched everywhere
-           else, so no other part of the page changes colour.
-           The strip was measured broken at 390 before this round: the
-           7 columns are 39px wide but the old row layout (16px icon +
-           word) needed ~66px, so the words bled 21–27px past their
-           columns and the letters of neighbouring days stood 1px
-           apart. The fix is the image's own vertical stack (ring
-           above, short form below) — a 30px ring + 17px short form
-           fits the 40px column with room. The subtitle cannot fit a
-           40px column at the 17px floor ("Sapphire wave" is ~105px),
-           so on phones it stays in the markup + title/aria-label and
-           shows only at desktop width — a measured decision, not a
-           silent drop. Tapping a day opens that weekday of the week
-           holding the day on screen (sel, else today). */
-        var DAY_ICON_COLORS = ["#8e24aa", "#c2410c", "#d4a017", "#0f52ba", "#07925f", "#c62828", "#3f51b5"];
-        var DAY_ICON_SHORT = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
-        var DAY_ICON_NAMES = ["Violet crown", "Amber moon", "Golden sun", "Sapphire wave", "Emerald heart", "Ruby peak", "Indigo eye"];
-        var WEEKDAY_ICONS = ["crown", "moon", "sun", "waves", "heart", "mountain", "eye"];
-        /* FIX1 re-brief (Shawn 2026-11-28 ~10:32 MST) — the icon BESIDE the
-           date: one shared component, the per-date icon. The cell itself is
-           the tap target (it already opens the day), so the icon is a span,
-           never a nested button. Same ring / marble / glyph / arcs / jewel
-           as the strip set — only the strip furniture (button, short-form
-           plaque, subtitle) is gone with the strip. Harvesters take this
-           function + the .di-* CSS below, byte for byte. */
+        /* Weekday header — THE WORD IS THE OBJECT (Shawn, 2026-11-17,
+           from his "Sun" mockup): each abbreviation is dark obsidian
+           letters, the day's own colour as rim + glow around each
+           letter, with the day's own icon above the word — one unique
+           icon per day, for what the day represents (its chakra +
+           frequency + colour, laws §3.3). Sun crown 963 Hz (his
+           anchor) · Mon moon 417 Hz sacral, water, the Moon's day ·
+           Tue sun 528 Hz solar plexus · Wed waves 741 Hz throat, the
+           voice · Thu heart 639 Hz heart, love · Fri mountain 396 Hz
+           root, the ground · Sat eye 852 Hz third eye, inner sight.
+           The Wed–Sat icons are derived from the day's chakra and
+           frequency, named here and in the maker report — never
+           guessed silently. The little diamonds above the words and
+           the rule below are gone. The full name rides as the title */
+        /* ===== DAY ICONS — HARVESTED COMPONENT (NAYA-DAY-ICON · naya-icon-family) =====
+           The official six-element icon, verbatim from the showcase
+           artifact ~/workspace/ts-spaces/naya-icon-family/index.html
+           (sha256 bfdbdd5eea2710d058cba2351199f09d0c63549d518715790921201115e313b6; harvest manifest in proof/).
+           Harvested: .orb CSS lines 78-253 + 548-568 + 605-616; GLYPHS
+           crown/moon/sun/wave/heart/peak/eye lines 1214-1220; svgFor
+           1245-1247; orbHTML 1250-1262; day table 1399-1405. The component
+           rules are verbatim — only per-instance variables are set here
+           (--accent/--glow/--under from the day row; --s by .cell .orb
+           in the CSS below; rim/core/glyph defaults are the showcase's
+           own :root values, set per orb so nothing global is touched).
+           NOTE: the showcase's day colours are the authority now — they
+           replace the strip's set. The cell's digit tiles keep the base's
+           own DAY_COLORS (near-identical hues, same family per day); the
+           orb wears the showcase colour. Nothing else in the file moves. */
+        var DAY_ORBS = [
+          { id:'crown', day:'Sunday',    short:'Sun', jewel:'Violet crown',   color:'#a78bfa', glow:'rgba(167,139,250,.55)', deep:'#6d28d9' },
+          { id:'moon',  day:'Monday',    short:'Mon', jewel:'Amber moon',     color:'#fb923c', glow:'rgba(251,146,60,.5)',  deep:'#c2410c' },
+          { id:'sun',   day:'Tuesday',   short:'Tue', jewel:'Golden sun',     color:'#fbbf24', glow:'rgba(251,191,36,.5)',  deep:'#b45309' },
+          { id:'wave',  day:'Wednesday', short:'Wed', jewel:'Sapphire wave',  color:'#38bdf8', glow:'rgba(56,189,248,.5)',  deep:'#0369a1' },
+          { id:'heart', day:'Thursday',  short:'Thu', jewel:'Emerald heart',  color:'#34d399', glow:'rgba(52,211,153,.5)',  deep:'#047857' },
+          { id:'peak',  day:'Friday',    short:'Fri', jewel:'Ruby peak',      color:'#fb4d5e', glow:'rgba(251,77,94,.5)',   deep:'#991b2e' },
+          { id:'eye',   day:'Saturday',  short:'Sat', jewel:'Indigo eye',     color:'#818cf8', glow:'rgba(129,140,248,.5)', deep:'#4338ca' }
+        ];
+        var GLYPHS = {
+          crown: '<path d="M4 17 3 8.5 8 12l4-6.5L16 12l5-3.5L20 17z"/><path d="M4.5 20.5h15"/>',
+          moon: '<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/>',
+          sun: '<circle cx="12" cy="12" r="4"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M18.4 5.6l-1.8 1.8M7.4 16.6l-1.8 1.8"/>',
+          wave: '<path d="M2 9.5c2.5-3 5-3 7.5 0s5 3 7.5 0c1.4-1.7 3.2-2.3 5-1.4"/><path d="M2 15.5c2.5-3 5-3 7.5 0s5 3 7.5 0c1.4-1.7 3.2-2.3 5-1.4"/>',
+          heart: '<path d="M12 20.5S4 15.2 4 9.7C4 6.9 6 5 8.4 5c1.5 0 2.9.8 3.6 2 .7-1.2 2.1-2 3.6-2C18 5 20 6.9 20 9.7c0 5.5-8 10.8-8 10.8z"/>',
+          peak: '<path d="M3 19.5 9 9.5l4 5.8 2.8-3.8L21 19.5z"/><path d="M9 9.5 7.8 12h2.6z"/>',
+          eye: '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',
+        };
+              function svgFor(name){
+                return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + GLYPHS[name] + '</svg>';
+              }
+              function orbHTML(inner){
+                return '<span class="back"></span>' +
+                       '<span class="under"></span>' +
+                       '<span class="halo"></span>' +
+                       '<span class="rim"></span>' +
+                       '<span class="segs"></span>' +
+                       '<span class="ring ring-white"></span>' +
+                       '<span class="ring ring-outer"></span>' +
+                       '<span class="core"></span>' +
+                       '<span class="ring ring-inner"></span>' +
+                       '<span class="glyph">' + inner + '</span>' +
+                       '<span class="ripple"></span>';
+              }
+        /* FIX1B — the icon BESIDE the date: one shared component, the
+           per-date icon, rendered by the same dayIconHTML every harvester
+           takes. The cell itself is the tap target (it already opens the
+           day), so the icon is a span, never a nested button. */
         function dayIconHTML(i) {
-          return '<span class="cell-day-icon" role="img" aria-label="' + WEEKDAYS[i] + ", " + DAY_ICON_NAMES[i] + ", " + DAY_FREQ[i] + ' Hz">' +
-            '<span class="di-ring" style="--dc:' + DAY_ICON_COLORS[i] + '"><span class="di-core">' + ICONS[WEEKDAY_ICONS[i]] + '</span><span class="di-arc di-arc-a" aria-hidden="true"></span><span class="di-arc di-arc-b" aria-hidden="true"></span></span></span>';
+          var d = DAY_ORBS[i];
+          return '<span class="cell-day-icon" role="img" aria-label="' + d.day + ", " + d.jewel + ", " + DAY_FREQ[i] + ' Hz">' +
+            '<span class="orb" style="--accent:' + d.color + ';--accent-hot:#ffffff;--accent-deep:' + d.deep + ';--glow:' + d.glow + ';--under:' + d.glow + ';--core-hi:#3a3548;--core-mid:#14111d;--core-lo:#050408;--glyph-ink:#ffffff;--rim-hi:#e8e6f2;--rim-mid:#8f8aa5;--rim-lo:#17141f">' +
+            orbHTML(svgFor(d.id)) + '</span></span>';
         }
-        function dateForWeekday(i) {
-          var base = sel || now;
-          var d = new Date(base.getFullYear(), base.getMonth(), base.getDate());
-          d.setDate(d.getDate() + (i - d.getDay()));
-          return d;
-        }
-        /* ===== SHARED DAY-ICON SET — HARVEST END (JS) ===== */
 
         function renderMonth() {
           /* The browsed month is named for screen readers only — the
@@ -4573,10 +4739,12 @@ html::-webkit-scrollbar-thumb{background:var(--dc,#3fb8ff);border-radius:999px;b
           }
           normalizeDayNavs();
           var sc = $("dayScroll"); if (sc) sc.scrollTop = 0;
-          /* FIX1 D2 — a new day ALWAYS opens on block 1 (Wisdom). The old
-             FIX12 item 2 kept the slide across days (same slide, new day),
-             so every later day tap landed straight on block 3. Only a return
-             to the SAME day from its own door keeps the slide (opts.keepSlide). */
+          /* FIX12 item 2 — the day opens on the slide the citizen was
+             on (same slide, new day), never back at the start. */
+          /* FIX1B D2 — a new day ALWAYS opens on block 1 (Wisdom). The old
+             line kept the slide across days (same slide, new day), so every
+             later day tap landed straight on block 3. Only a return to the
+             SAME day from its own door keeps the slide (opts.keepSlide). */
           if (opts && opts.keepSlide) { dayBlock = Math.min(__lastSlide, dayBlocks().length - 1); }
           else { dayBlock = 0; __lastSlide = 0; }
           dayShow(dayBlock);
@@ -5574,6 +5742,34 @@ html::-webkit-scrollbar-thumb{background:var(--dc,#3fb8ff);border-radius:999px;b
         }
 
         /* Wiring */
+        /* FIX1B press — the orb presses in and out like the showcase's
+           bindSurge: pointerdown adds .pressing/.surging (the back rays
+           and underglow surge), release removes them and fires the ripple.
+           Delegated on #grid because renderMonth rebuilds the cells. */
+        grid.addEventListener("pointerdown", function (ev) {
+          var c = ev.target && ev.target.closest ? ev.target.closest(".cell") : null;
+          if (!c) return;
+          var o = c.querySelector(".orb");
+          if (o) { o.classList.add("surging"); o.classList.add("pressing"); }
+        });
+        grid.addEventListener("pointerup", function (ev) {
+          var c = ev.target && ev.target.closest ? ev.target.closest(".cell") : null;
+          if (!c) return;
+          var o = c.querySelector(".orb");
+          if (o) {
+            o.classList.remove("pressing");
+            o.classList.remove("rippling"); void o.offsetWidth; o.classList.add("rippling");
+            setTimeout(function () { o.classList.remove("surging"); }, 200);
+          }
+        });
+        ["pointerleave", "pointercancel"].forEach(function (t) {
+          grid.addEventListener(t, function (ev) {
+            var c = ev.target && ev.target.closest ? ev.target.closest(".cell") : null;
+            if (!c) return;
+            var o = c.querySelector(".orb");
+            if (o) { o.classList.remove("pressing"); setTimeout(function () { o.classList.remove("surging"); }, 200); }
+          });
+        });
         grid.addEventListener("click", function (ev) {
           var cell = ev.target.closest(".cell");
           if (!cell) return;
