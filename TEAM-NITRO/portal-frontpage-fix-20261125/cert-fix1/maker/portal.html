@@ -2689,6 +2689,13 @@ button.fp-circle-n:active{transform:scale(.97)}
   if (!walk) return;
   var params = new URLSearchParams(window.location.search);
   if (params.get('walk') !== '1') return; /* the walk presents only on entry */
+  /* WALKTHROUGH ALIGNMENT (2026-11-28): the 15-question walk below is
+     superseded — the real walkthrough is the official one on its own
+     staging host. Never serve the old walk from this portal again: hand
+     the citizen straight to it, keeping name + alias. The old walk code
+     stays in this file, untouched, as the record. */
+  (function(){ var u = 'https://official-walkthrough-staging.nayapower.workers.dev/?walk=1'; var n = params.get('name'); var a = params.get('alias'); if (n) u += '&name=' + encodeURIComponent(n); if (a) u += '&alias=' + encodeURIComponent(a); window.location.replace(u); })();
+  return; /* the old walk below never presents; the official walkthrough has the citizen now */
   var login = document.querySelector('.fp-login');
   if (login) login.hidden = true;
   walk.hidden = false;
@@ -3672,10 +3679,11 @@ button.fp-circle-n:active{transform:scale(.97)}
   sync();
 })();
 
-/* STAGING WIRING (walk-entry-identity-fix 2026-11-12): the live file
-   carries no submit handler — on staging, Enter carries the typed name
-   to the staging certificate (/identity.html?name=...). Relative path
-   only; no live URL. */
+/* STAGING WIRING (walk-entry-identity-fix 2026-11-12; ALIGN1 2026-11-28):
+   the live file carries no submit handler — on staging, Enter carries
+   the typed name to the staging certificate (/identity.html?name=...).
+   Relative path only; no live URL. The alignment round found BOTH
+   handlers still pointing at the LIVE certificate and fixed them. */
 (function(){
   var f=document.getElementById('entryForm');
   var n=document.getElementById('userName');
@@ -3683,7 +3691,7 @@ button.fp-circle-n:active{transform:scale(.97)}
   f.addEventListener('submit',function(e){
     e.preventDefault();
     var v=(n.value||'').trim();
-    window.location.href='https://nayanet.app/identity.html'+(v?'?name='+encodeURIComponent(v):'');
+    window.location.href='/identity.html'+(v?'?name='+encodeURIComponent(v):'');
   });
 })();
 
@@ -3739,7 +3747,7 @@ function fpJumpToHub(){
     fpJumpToHub();
   });
   var _tim=document.getElementById('thisIsMeLine');
-  if(_tim){ _tim.addEventListener('click',function(){ window.location.href='https://nayanet.app/identity.html'; }); }
+  if(_tim){ _tim.addEventListener('click',function(){ window.location.href='/identity.html'; }); }
   fresh.addEventListener('click',function(){
     view.hidden=true; form.hidden=false;
     document.body.classList.remove('fp-returning');

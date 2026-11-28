@@ -1215,7 +1215,7 @@
        scrubs it from the address bar.
        ========================================================= */
     var HUB_APP_URL = 'https://nayanet.app/hub';              /* the real Hub */
-    var WALKTHROUGH_URL = '/?walk=1';   /* WHOLE-SYSTEM CONNECTION 2026-11-24 (item 69): the portal walk — identity hands off here, the walk hands off to the Hub. /welcome is dead; the certificate lives on nayanet.app, never a workers.dev address. */
+    var WALKTHROUGH_URL = 'https://official-walkthrough-staging.nayapower.workers.dev/?walk=1';   /* WALKTHROUGH ALIGNMENT 2026-11-28: the official walkthrough lives on its own staging host — the portal's built-in 15-question walk is superseded and never serves again. The handoff carries ?name=...&alias=... (the ONLY identity that crosses the origin; localStorage does not cross hosts). The walk hands off to the Hub. */
     var HUB_APP_PLACEHOLDER = 'https://nayanet.app/';    /* the old homepage default; the honesty guard keys off this */
     var SB_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRhaGlzYXNncGZ2emlzd3F2bXZtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc2MjM3ODgsImV4cCI6MjEwMzE5OTc4OH0.zX2r3T23sKebUMBdNg-4Noxos8JFOHaK2rRwqAVXU_s';  /* injected at deploy time by deploy-entrance.py — never a real key in this file */
 
@@ -1265,9 +1265,10 @@ function clearPendingRoute() {
       return url;
     }
 
-    /* The walkthrough lives on the portal (/?walk=1) on this same origin,
-       so the Smart Identity in localStorage carries over — the query
-       handoff is belt and suspenders for the walk's own ingest. */
+    /* WALKTHROUGH ALIGNMENT 2026-11-28: the walkthrough lives on its own
+       staging host, so localStorage does NOT carry over — the ?name=...&
+       alias=... query handoff is the whole handoff, not belt and
+       suspenders. walkthroughEntryUrl appends both, every time. */
     function walkthroughEntryUrl(name, alias) {
       var url = WALKTHROUGH_URL;
       url += (url.indexOf('?') === -1 ? '?' : '&') +
@@ -1678,7 +1679,7 @@ function clearPendingRoute() {
              amendment): an existing member's own name must never
              dead-end. The message goes GREEN + bigger + unmissable,
              and This-is-me sets the device-local walk identity and
-             opens the portal walk. */
+             opens the official walkthrough. */
           note.classList.add('fp-taken-green');
           note.appendChild(document.createElement('br'));
           var _tim = document.createElement('button');
@@ -1689,7 +1690,7 @@ function clearPendingRoute() {
             var _nm = rawName || prettyName(finalAlias);
             try { localStorage.setItem('nayanet_smart_name', _nm);
                  localStorage.setItem('nayanet_smart_alias', finalAlias); } catch(e){}
-            window.location.href = '/?walk=1&name=' + encodeURIComponent(_nm)
+            window.location.href = 'https://official-walkthrough-staging.nayapower.workers.dev/?walk=1&name=' + encodeURIComponent(_nm)
               + '&alias=' + encodeURIComponent(finalAlias);
           });
           note.appendChild(_tim);

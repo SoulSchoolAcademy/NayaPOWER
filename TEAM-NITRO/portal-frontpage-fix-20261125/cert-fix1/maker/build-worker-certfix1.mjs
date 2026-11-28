@@ -18,6 +18,12 @@ const main = `// portal-frontpage-fix-20261125-r6-staging — STAGED ONLY. CERT-
 //   Agreement end slide (KV key agreement-v25-r6f.html): last slide only,
 //   the stage grows to its content and the panel stops clipping, so the
 //   body text + franchise image are visible on arrival.
+//   ALIGN1 (2026-11-28, walkthrough alignment): portal name-entry + "This
+//   is me" go to the same-host certificate (/identity.html, no live URL);
+//   ?walk=1 redirects to the official walkthrough staging host; the cert
+//   hands off there too; agreement end-slide nav sticks to the viewport
+//   bottom, show() lands at the top, goToPortal() goes to this same host
+//   and its hold is tappable with a 5s re-assign safety.
 //   R6f carried forward: ONE entry (orb -> exact URL), no bottom button,
 //   agreement opens on the welcome player, 27 slides in order, end slide
 //   verbatim deed + Agree + 8 links, no re-prompt, NEW certificate.

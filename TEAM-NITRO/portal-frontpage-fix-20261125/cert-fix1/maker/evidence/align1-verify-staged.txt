@@ -1,0 +1,33 @@
+PASS staged identity == lane identity.html (bytes + sha)
+identity 305033 B sha256 846c41c980804b124c68725bb8dd593634f74ea00b6aee2643345f287e0ba743
+PASS staged portal == lane portal.html (bytes + sha)
+portal 13889125 B sha256 4249c7d5ae7053cbfb46700e3469bedc9115924141c0fa580341c8507397a417
+PASS staged /agreement == lane agreement-certfix1.html (bytes + sha)
+/agreement 22939256 B sha256 48420f964efa21ee900e4d2b8ae59917b4a4519bb53c2759a15cce0753399fb7
+PASS staged sw.js == lane sw.js
+PASS P1: zero live identity URLs in staged portal
+PASS P1: relative /identity.html in both staged handlers
+PASS P2: staged portal ?walk=1 redirects to the official walkthrough host
+PASS P2: staged cert WALKTHROUGH_URL is the official walkthrough host
+PASS P2: no same-host /?walk=1 handoff left in staged cert
+PASS 4a: sticky end-slide nav in staged agreement
+PASS 4c: show() scrolls window to top in staged agreement
+PASS 4b: goToPortal goes same-host in staged agreement
+PASS 4b: hold tappable + 5s safety in staged agreement
+PASS 4d: "Read the full agreement" 0 times in staged agreement
+PASS 4d: "Read the full agreement" 0 times in staged portal
+PASS 4d: "Read the full agreement" 0 times in staged cert
+PASS KEEP D1: Jump back in gone from staged cert
+PASS KEEP D2: Install App gone from staged cert
+PASS KEEP D3: live-date block in staged cert
+PASS KEEP D3: name font untouched
+PASS KEEP: certificate standard in staged cert
+PASS KEEP D5d: R6f deed-scroll gone from staged portal
+PASS KEEP D5d: fp-last art widening in staged portal
+PASS KEEP D5c: is-end toggle in staged agreement
+PASS KEEP D5c: slide-end stage rule in staged agreement
+PASS KEEP D5c: panel ::before hidden on the last slide
+PASS KEEP D6: agreement present on the same host root
+PASS KEEP D6: portal agreement entries on the exact URL (4 of 4)
+PASS KEEP: old 15-question walk code preserved in staged portal
+VERIFY DONE

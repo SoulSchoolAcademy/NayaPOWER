@@ -62,6 +62,12 @@
      sideways and mobile Chrome expands the layout viewport to 498px.
      Hide it on the last slide only (the panel keeps its own gradient). */
   #screen-slide.is-end .panel-body::before{display:none}
+  /* WALKTHROUGH ALIGNMENT (4a) — END-SLIDE NAV: the D5c growth makes the
+     stage taller than the viewport on the last slide, so the Back/Forward
+     bar sat below the fold on desktop. On the last slide only, the bar
+     sticks to the viewport bottom while the end slide scrolls — same
+     buttons, same place in the flow, always reachable. */
+  #screen-slide.is-end .floatnav{position:sticky;bottom:0;background:linear-gradient(180deg,#060b18,#02030a);box-shadow:0 -12px 30px rgba(0,0,0,.65)}
   .inner{flex:1;min-height:0;min-width:0;border:1px solid rgba(164,120,255,.6);box-shadow:0 0 0 1px rgba(0,0,0,.9),0 0 34px rgba(91,61,240,.28),inset 0 0 70px rgba(20,60,120,.12);background:#02030a;display:flex;flex-direction:column}
 
   /* ============ THE BAR ============ */
@@ -674,6 +680,12 @@ function scheduleFold(){
 }
 function show(name){
   for (var k in screens) screens[k].classList.toggle('active', k === name);
+  /* WALKTHROUGH ALIGNMENT (4c) — every screen switch lands at the top:
+     the cover is tall, so arriving from a scrolled cover left the first
+     slide landing wherever the cover had been scrolled to — a different
+     spot every time. The panel scroll was already reset; the window was
+     not. */
+  try { window.scrollTo(0, 0); } catch (e) {}
   if (name === 'cover') barForCover();
   if (name === 'slide') barForSlide();
   resetPanelScroll(name);
@@ -800,10 +812,18 @@ function goToPortal(){
      name box, then the Hub. Never a new tab, never back to the bridge. */
   var hold = document.createElement('div');
   hold.id = 'fpNHold';
-  hold.style.cssText = 'position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#02030a';
+  hold.style.cssText = 'position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#02030a;cursor:pointer';
   hold.innerHTML = '<img src="' + EMBED.ball + '" alt="Naya" style="width:180px;height:180px" /><p style="color:#fff;font-size:19px;font-weight:800;margin:0">Welcome home.</p>';
   document.body.appendChild(hold);
-  setTimeout(function(){ window.location.href = 'https://nayanet.app/?from=agreement#userName'; }, 2000);
+  /* WALKTHROUGH ALIGNMENT (4b) — the hold used to sail to the LIVE portal:
+     the black "Welcome home" screen with just the red N that never went
+     anywhere. It now goes to this same staging host's portal root, the
+     hold itself is tappable to go now, and a 5-second re-assign covers a
+     swallowed navigation — the hold can no longer strand the citizen. */
+  var goHome = function(){ window.location.href = '/?from=agreement#userName'; };
+  hold.addEventListener('click', goHome);
+  setTimeout(goHome, 2000);
+  setTimeout(goHome, 5000);
 }
 /* TWO buttons only: Back and Forward. Back steps to the previous
    slide (from the first slide, back to the cover). Forward steps

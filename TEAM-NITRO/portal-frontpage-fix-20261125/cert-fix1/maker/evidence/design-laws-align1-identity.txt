@@ -1,0 +1,3 @@
+FAIL identity.html:235: GRAY (§2.2 no gray text): .top-system-bar .naya-btn { border-color: rgba(245,241,232,0.32); }
+FAIL identity.html:881: GRAY (§2.2 no gray text): .activate-btn.dim { border-color: rgba(160,107,255,0.52);
+2 violation(s), 0 warning(s) — fix the FAILs, do not ship.
