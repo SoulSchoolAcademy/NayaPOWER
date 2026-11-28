@@ -1556,7 +1556,7 @@ button.ib-n{transition:transform .18s ease,box-shadow .18s ease,filter .18s ease
 .intel-nwalk::before{content:"";position:absolute;inset:-14px;border-radius:50%;border:2px solid rgba(255,255,255,.55);box-shadow:0 0 18px rgba(255,255,255,.35),inset 0 0 18px rgba(255,255,255,.18);pointer-events:none}
 .intel-nwalk::after{content:"";position:absolute;inset:-14px;border-radius:50%;border:2px solid transparent;border-top-color:#a855f7;border-right-color:#8e24aa;opacity:1;box-shadow:none;animation:fix9orbit 90s linear infinite;pointer-events:none}
 #intelViewer .intel-nwalk:active{transform:scale(.93) !important}
-/* FIX14 (A) — the N is sticky EXCEPT at short heights, where it is static (see the max-height:560px block): a sticky N floats over the heading (16px) and the first line (52px) whenever the board is taller than a short scrollport (573x349, on every board). At 390x844 and 1440x900 the board fits the port, the sticky N sits below the text exactly as before, and the 8-section walk works with scrollTop 0 — so sticky stays there. */ .intel-sec .intel-nwalk{align-self:center;margin:16px 0 4px;position:sticky;bottom:8px;z-index:3}
+/* FIX14 (A) — the N is static, in its own flex row below the text: the section now fills its scrollport (see the FIX14 note at .intel-sec), so the N is always visible at the bottom of the board and the <p> scrolls internally. A sticky N floated over body text whenever the board was taller than its port — at 573x349 it covered the heading (16px) and first line (52px) on every board, and at 390x844 it covered up to 96px of body text on the long sections (WHAT IT MEANS, HOW TO APPLY). Static, it can never cover text at any width or height. */ .intel-sec .intel-nwalk{align-self:center;margin:16px 0 4px;position:static}
 /* FIX14 (C) — GO IN shows ONE board at a time, like the walk: when the viewer opens the deck, only the main board (slot A) shows. The count board (slot B, "Skill N of M today · SN-… · N of 93 in all") and the centre art column (slot C, "In a nutshell — …") are hidden, so no count and no prefix can appear. TOP LEVEL — must not sit inside any @media block, or wide viewports lose it. */
 body.intel-goin #screen-slide #slideBoardsB{display:none}
 body.intel-goin #screen-slide .pm-art{display:none}
@@ -1581,6 +1581,8 @@ body.intel-viewer-open .daybar{visibility:hidden}
 .intel-viewtop .intel-daybar{margin-bottom:10px}
 /* FIX10 AMENDMENT — no picker anywhere (Shawn, voice call 2026-11-27 ~19:49 MST): the selectrow and the select are gone; the arrows move between the day's notes. */
 .intel-sec{aspect-ratio:16/9;display:flex;flex-direction:column;min-height:0}
+/* FIX14 (A) — the section fills its scrollport exactly: height:100% of #intelViewerBody (which already has min-height:0 and overflow-y:auto), margin-bottom 0 so its margin box cannot overflow the port by 16px. The <p> already has flex:1 1 auto + min-height:0 + overflow-y:auto, so long text scrolls INSIDE the <p> while the section, the body and the viewer all stay at scrollTop 0. The N is a separate flex row below the <p>, so it can never cover text at any width or height — it sits in its own space, at the same bottom-anchored spot on every board. */
+.intel-sec{height:100%;margin-bottom:0}
 .intel-sec h3{flex:0 0 auto}
 .intel-sec p{flex:1 1 auto;min-height:0;overflow-y:auto}
 /* FIX2 refinement (Shawn, voice call ~14:51 MST): Intel Today is STRICTLY TEXT,
@@ -1638,7 +1640,7 @@ body.intel-viewer-open .daybar{visibility:hidden}
 .intel-matrix .intel-actions .naya-btn,.intel-controls .naya-btn{height:44px;min-height:44px}
 .intel-controls{padding:2px 8px;margin-bottom:0}
 .intel-sec{min-height:180px !important;padding-bottom:8px}
-.intel-sec .intel-nwalk{margin:8px 0 4px;position:static} /* FIX14 (A) — at short heights ONLY the N is static, never sticky: in an 84px scrollport a sticky N floats over the heading and first line on every board. Static, it sits below the text in the flow and can never cover it; the body scrolls to it (scrollH 224 vs clientH 84 at 573x349) and a real tap after a body scroll advances the walk. */
+.intel-sec .intel-nwalk{margin:8px 0 4px}
 .intel-nwalk{width:76px !important;height:76px !important;min-height:76px !important;font-size:36px !important}
 /* FIX12 (D3) — short-height progress margin goes with the caption. */
 }
