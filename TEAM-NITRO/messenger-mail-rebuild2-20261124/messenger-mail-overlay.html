@@ -16233,7 +16233,7 @@ function paintOrb(orb, color){
       return null;
     }
     var lab = ((host.getAttribute('aria-label') || '') + ' ' + (host.textContent || '')).toLowerCase();
-    if (/love|\u2764/.test(lab)) return {g:'heart', c:'#c62828'};
+    if (/love|\u2764|\u2665/.test(lab)) return {g:'heart', c:'#c62828'};
     if (/like|\uD83D\uDC4D/.test(lab)) return {g:'thumb', c:'#0f52ba'};
     if (/favor|\u2605|\u2b50/.test(lab)) return {g:'star', c:'#d4a017'};
     return null; /* e.g. the check reaction — no check glyph in the family; kept as-is */
