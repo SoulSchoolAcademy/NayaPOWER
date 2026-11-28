@@ -1550,6 +1550,7 @@ button.ib-n{transition:transform .18s ease,box-shadow .18s ease,filter .18s ease
 .intel-daybtn:nth-child(even) .intel-dayicon::after{animation-direction:reverse}
 @keyframes fix9orbit{to{transform:rotate(360deg)}}
 .intel-dayname{font-size:17px;line-height:1.1;color:var(--dc,#8e24aa);letter-spacing:.02em} /* FIX12c: the SUN/MON short form in the day colour, as in his set */
+.intel-daybtn .intel-dayname{color:var(--dc,#8e24aa);font-size:17px} /* FIX13 D1: the day colour must beat .intel-daybtn span (0,1,1) — this is (0,2,0), so SUN/MON/TUE/WED/THU/FRI/SAT render in their day colour at 17px, not white at 18px. */
 .intel-daynum{display:flex;gap:2px;justify-content:center}
 .intel-daynum .dt{min-width:17px;height:22px;padding:0 2px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#17171f,#050607 70%);border:1.5px solid var(--dtc,#fff);border-radius:5px;color:#fff;font-size:17px;line-height:1;font-weight:700;box-shadow:0 2px 6px rgba(0,0,0,.5)}
 /* FIX10 AMENDMENT — THE N IN THE MIDDLE OF THE BOARD (Shawn, voice call 2026-11-27 ~19:47 MST): the locked Settings N — black marble centre, brushed aluminum ring, purple arc/flow around the edge, on the graphite board; middle glow toned down a tad; one more layer behind it, the iconic logo frame, so it reads as real jewelry. Harvested, not invented: the brushed-aluminum conic ring is this file's own .orb-wrap.jewel::before gradient verbatim; the obsidian ball (radial top-left light, white rim, purple glow) is the settings file's .pc-hub-orb verbatim; the purple flow arc spins on this file's own fix9orbit. One N only — it is moved into the section board on every render and is disabled on the last section, where there is nowhere further in. */
@@ -1617,13 +1618,21 @@ body.intel-viewer-open .daybar{visibility:hidden}
 }
 @media (max-height:560px){
 /* FIX11 (e) — short viewports (e.g. 573x349): the chrome shrinks so the board gets room, and the N shrinks with it; with the sticky N above, the N is reachable without scrolling the body. Text stays 17/18/25 — nothing shrinks below the law. */
-#intelViewer{padding:calc(var(--bw) + 4px) calc(var(--bw) + 4px) calc(14px + 4px)} /* FIX12 (D1): short heights keep the frame inset */
-.intel-viewtop{margin-bottom:6px}
-.intel-matrix h2{margin:4px 0 2px}
-.intel-matrix .intel-dayline{margin-bottom:8px}
-.intel-matrix .intel-actions{margin-bottom:12px}
-.intel-controls{padding:6px 8px;margin-bottom:4px}
-.intel-sec{min-height:180px !important}
+/* FIX13 D2 — ROOT CAUSE (proven by geometry probe on fix12 at 573x349): the fixed chrome above #intelViewerBody consumed the whole viewport — viewtop 101 + h2 37 + dayline 34 + actions 64 + controls 68 = 304 of the 311px content height — leaving the body scrollport exactly 1px tall (clientHeight 1, scrollHeight 244). The N lives inside that 1px scrollport, so no scroll method can ever paint it or tap it: body-scroll puts its layout rect over the chrome (hit-test .intel-matrix), scrollIntoView centres it on a 1px sliver (hit-test N, painted nowhere, tap does nothing). The fix12 reframe's frame padding is NOT the cause by itself — the cause is the chrome total. So at short heights only, compact the chrome until the body is ~85px tall: the day strip compacts (smaller jewel, tighter padding), the two button rows go 52px to 44px, margins/padding collapse, bottom frame inset trims to 8px — top/side frame inset stays, text stays 17/18/25, the N stays 76px, the sticky N and the frame are untouched. With the body ~85px the sticky N (76px + 8px stick) sits almost whole in the scrollport after a body scroll, and a real tap on its centre advances §1→§2. */
+#intelViewer{padding:calc(var(--bw) + 4px) calc(var(--bw) + 4px) 8px} /* FIX13 D2: bottom frame inset trims to 8px; top/sides keep the fix12 frame inset */
+.intel-viewtop{margin-bottom:2px}
+.intel-viewtop .intel-daybtn{padding:2px 1px}
+.intel-viewtop .intel-daybtn .dl{gap:2px}
+.intel-viewtop .intel-dayicon{width:18px;height:18px}
+.intel-viewtop .intel-dayicon svg{width:13px;height:13px}
+.intel-viewtop .intel-daynum .dt{min-width:17px;height:18px}
+.intel-matrix h2{margin:0}
+.intel-matrix .intel-dayline{margin-bottom:2px}
+.intel-matrix .intel-actions{margin-bottom:4px}
+.intel-matrix .intel-actions .naya-btn,.intel-controls .naya-btn{height:44px;min-height:44px}
+.intel-controls{padding:2px 8px;margin-bottom:0}
+.intel-sec{min-height:180px !important;padding-bottom:8px}
+.intel-sec .intel-nwalk{margin:8px 0 4px}
 .intel-nwalk{width:76px !important;height:76px !important;min-height:76px !important;font-size:36px !important}
 /* FIX12 (D3) — short-height progress margin goes with the caption. */
 }
