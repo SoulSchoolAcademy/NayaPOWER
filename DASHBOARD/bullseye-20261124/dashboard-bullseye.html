@@ -20610,7 +20610,7 @@ function ldLayoutNodes(){
   /* 2026-11-01 — Shawn: smaller orbs in normal mode (80px), full size in hero (104px). */
   /* FIX 5 FIX 3: orbs a LOT bigger — hero 104 -> 132 desktop, 60 -> 68 phone; non-hero 76 -> 88. */
   var nd = isMobile ? 140 : (isHero ? 160 : 275);
-  if (document.body.classList.contains('os-framed')) { nd = isMobile ? 88 : 112; } /* PASS-9 2026-11-10: desktop 210 -> 275 (the 72px tiles need the room; the widest honest content "1 293" is ~247px). Phone 96 -> 140 (the 44px tiles need the room; "1 293" is ~132px) — the orbit cap below is now the VIEWPORT, not the constellation, so the phone gauge does not collapse. */ /* PASS-8 2026-11-10: desktop 135 -> 210, the bigger orb tiles need the room. */ /* PASS-6 2026-11-10: phone orbs 64/66 -> 96 — the 40px number needs the room (widest content ~99px). Desktop 135 -> 210 (PASS-8: the 46px tiles need the room; the widest content "1 293" is ~165px). FIX 6 — PHONE ORBIT CLEARANCE (measured live at 390: orb inner edge sits ~14px
+  if (document.body.classList.contains('os-framed')) { nd = isMobile ? 76 : 100; } /* PASS-9 2026-11-10: desktop 210 -> 275 (the 72px tiles need the room; the widest honest content "1 293" is ~247px). Phone 96 -> 140 (the 44px tiles need the room; "1 293" is ~132px) — the orbit cap below is now the VIEWPORT, not the constellation, so the phone gauge does not collapse. */ /* PASS-8 2026-11-10: desktop 135 -> 210, the bigger orb tiles need the room. */ /* PASS-6 2026-11-10: phone orbs 64/66 -> 96 — the 40px number needs the room (widest content ~99px). Desktop 135 -> 210 (PASS-8: the 46px tiles need the room; the widest content "1 293" is ~165px). FIX 6 — PHONE ORBIT CLEARANCE (measured live at 390: orb inner edge sits ~14px
      ONTO the dial rim — orbit centre distance 98.7px vs dial radius 82px, orb radius 30.5px.
      The orbit is width-capped, so the clearance comes from the orbs: nd 84->74 grows the cap
      by 5 AND moves the inner edge out by 5 (10 layout px ≈ 7 visual) plus the cap margin
@@ -20682,6 +20682,7 @@ function ldLayoutNodes(){
   var _vwNat = (_mS > 0) ? (window.innerWidth / _mS) : ((_fitS > 0) ? (window.innerWidth / _fitS) : W);
   var _cap = _vwNat/2 - nd/2 - (isMobile ? 0 : 10);
   if (document.body.classList.contains('os-framed')) { var _hc = constel.clientHeight/2 - nd/2 - 4; if (_hc > 40 && _hc < _cap) _cap = _hc; }
+  if (document.body.classList.contains('os-framed')) { var _vc = window.innerWidth/2 - nd/2 - 8; if (_vc > 40 && _vc < _cap) _cap = _vc; }
   if (_orbNeed > _cap) {
     var _maxGaugeR = Math.max(40, _cap - nd/2 - gap - 6);
     var _gd2 = _gm ? _gm.querySelector('svg.tn-tacho-dial') : null;
@@ -33247,7 +33248,21 @@ body.os-framed #os-constellation .os-ld-node .os-mini-num.orbnum .os-mini-tile .
 body.os-framed #os-constellation .os-ld-node .os-mini-num.orbnum .os-mini-tile .cap{height:4px !important;}
 body.os-framed #os-constellation .os-ld-node .os-mini-num.orbnum .os-mini-tile.dot{width:8px !important;}
 body.os-framed #os-constellation .os-ld-node .os-mini-num.orbnum .os-mini-gap{width:4px !important;}
-/* (Orb labels stay at the base 17px — no sub-17px text is introduced here.)
+/* (Orb labels stay at the base 17px — no sub-17px text is introduced here.) */
+/* D1c — ORB LABELS WRAP (framed only): the base label is nowrap, so
+   "SMART NOTES" runs past the disc and clips at the viewport edge. Wrap it
+   inside the disc; font stays at the base size. */
+body.os-framed #os-constellation .os-ld-node .os-ld-lbl{white-space:normal !important;max-width:70px !important;text-align:center !important;}
+/* D2b — THE SHELL IS THE VIEWPORT (framed only): .dash-shell/.dash-main/
+   .ph-main run ~1048px tall with a version stamp below the org, so the
+   document scrolls even though every frame fits. Cap the shell to the
+   viewport, zero the dash/org padding that pushes the frame 40px down,
+   hide the stamp in the framed view. Fixed bars/overlays escape overflow. */
+body.os-framed #os-dash{padding:0 !important;height:100svh !important;overflow:hidden !important;}
+body.os-framed .dash-shell,body.os-framed .dash-main,body.os-framed .ph-main{height:100svh !important;overflow:hidden !important;}
+body.os-framed .ph-sec[data-os-view="dashboard"]{padding:0 !important;margin:0 !important;}
+body.os-framed #os-ld-org{padding:0 !important;margin:0 !important;}
+body.os-framed .os-v6-stamp{display:none !important;}
 body.os-framed.os-frame-0 #os-ld-timepills{flex:none !important;margin:8px auto 0 !important;}
 body.os-framed.os-frame-0 #os-ld-timepills button{min-height:40px !important;padding:6px 14px !important;}
 /* The PTS/%/MONEY toggle, compact: one row, 48px tall, capped width. */
@@ -33321,6 +33336,16 @@ try{
 try{
   var _nt = document.querySelector('.os-stats-note');
   if (_nt) _nt.textContent = 'Joins are connections — per-world counts above. A dash means no live source counts it yet.';
+}catch(e){}
+/* D1d — the PTS/%/MONEY toggle is NOT inside the hero in the base DOM, so
+   it floats at the top of the page above the score. Move it into the hero
+   flow, right after the pills — before moveNav runs, so the nav stays last. */
+try{
+  var _tog = document.getElementById('os-pts-toggle');
+  var _hero = document.getElementById('os-hero-fit');
+  var _pills = document.getElementById('os-ld-timepills');
+  if (_tog && _hero && _pills && _pills.parentNode === _hero) _hero.insertBefore(_tog, _pills.nextSibling);
+  else if (_tog && _hero && _tog.parentNode !== _hero) _hero.appendChild(_tog);
 }catch(e){}
 /* D3 — the frame nav owns its row: move it INTO the active frame whenever
    the frame changes (fix10's showFrame is closure-private, so watch the
