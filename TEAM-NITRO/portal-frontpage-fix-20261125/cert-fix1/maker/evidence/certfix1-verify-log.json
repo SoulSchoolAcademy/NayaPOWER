@@ -1,0 +1,429 @@
+{
+ "pageerrors": [
+  "phone console.error Failed to load resource: the server responded with a status of 404 ()",
+  "desk console.error Failed to load resource: the server responded with a status of 404 ()"
+ ],
+ "failed": [],
+ "phone": {
+  "identity": {
+   "winH": 844,
+   "winW": 390,
+   "jumpCount": 0,
+   "jumpText": 0,
+   "installCount": 0,
+   "installText": 0,
+   "installVeil": 0,
+   "liveDate": {
+    "rect": {
+     "top": 330,
+     "bottom": 444,
+     "h": 114,
+     "vis": true
+    },
+    "day": "SATURDAY",
+    "date": "NOVEMBER 28, 2026",
+    "time": "19:30:54",
+    "dayColor": "#3f51b5",
+    "tiles": 6,
+    "centred": 195
+   },
+   "plaque": {
+    "top": 50,
+    "bottom": 758,
+    "h": 708,
+    "vis": true
+   },
+   "privacy": {
+    "top": 582,
+    "bottom": 618,
+    "h": 35,
+    "vis": true
+   },
+   "benefit": {
+    "top": 542,
+    "bottom": 580,
+    "h": 38,
+    "vis": true
+   },
+   "claim": {
+    "top": 493,
+    "bottom": 540,
+    "h": 48,
+    "vis": true
+   },
+   "enterBtn": {
+    "top": 429,
+    "bottom": 487,
+    "h": 58,
+    "vis": true
+   },
+   "footer": {
+    "top": 794,
+    "bottom": 844,
+    "h": 50,
+    "vis": true
+   },
+   "sysClockText": "Saturday, November 28 \u00b7 19:30:54"
+  },
+  "identity_t2": {
+   "time": "19:30:54",
+   "sys": "Saturday, November 28 \u00b7 19:30:54"
+  },
+  "identity_t3": {
+   "time": "19:30:56",
+   "sys": "Saturday, November 28 \u00b7 19:30:56"
+  },
+  "certified": {
+   "winH": 844,
+   "plaque": {
+    "top": 50,
+    "bottom": 758,
+    "h": 708
+   },
+   "privacy": {
+    "top": 0,
+    "bottom": 0,
+    "h": 0
+   },
+   "benefit": {
+    "top": 0,
+    "bottom": 0,
+    "h": 0
+   },
+   "claim": {
+    "top": 0,
+    "bottom": 0,
+    "h": 0
+   },
+   "enterBtn": {
+    "top": 622,
+    "bottom": 680,
+    "h": 58
+   },
+   "lines": {
+    "top": 457,
+    "bottom": 563,
+    "h": 106
+   },
+   "regalia": {
+    "top": 568,
+    "bottom": 620,
+    "h": 52
+   },
+   "liveDate": {
+    "top": 278,
+    "bottom": 380,
+    "h": 102
+   },
+   "faceH": 706,
+   "faceClientH": 706
+  },
+  "endslide": {
+   "winH": 1078,
+   "winW": 498,
+   "scrollY": 0,
+   "stageH": 1240,
+   "stageCls": "stage slide-end",
+   "secCls": "screen active is-end",
+   "screen": {
+    "top": 129,
+    "bottom": 1255,
+    "h": 1127
+   },
+   "panel": {
+    "clientH": 549,
+    "scrollH": 549
+   },
+   "deedRow": {
+    "top": 678,
+    "bottom": 984,
+    "h": 307
+   },
+   "linksBar": {
+    "top": 1052,
+    "bottom": 1255,
+    "h": 203
+   },
+   "nav": {
+    "top": 984,
+    "bottom": 1052,
+    "h": 68
+   },
+   "agree": {
+    "top": 914,
+    "bottom": 978,
+    "h": 64
+   },
+   "station": "YOUR FRANCHISE",
+   "panelTexts": [
+    {
+     "t": "YOUR FRANCHISE",
+     "top": 0,
+     "bottom": 0,
+     "inView": true
+    },
+    {
+     "t": "Your Franchise",
+     "top": 253,
+     "bottom": 283,
+     "inView": true
+    },
+    {
+     "t": "Move in, and own it. It\u2019s yours.",
+     "top": 365,
+     "bottom": 410,
+     "inView": true
+    }
+   ],
+   "panelImgs": [
+    {
+     "h": 150,
+     "top": 508,
+     "bottom": 658,
+     "inView": true
+    },
+    {
+     "h": 80,
+     "top": 163,
+     "bottom": 243,
+     "inView": true
+    },
+    {
+     "h": 52,
+     "top": 428,
+     "bottom": 480,
+     "inView": true
+    }
+   ]
+  }
+ },
+ "desk": {
+  "identity": {
+   "winH": 900,
+   "winW": 1440,
+   "jumpCount": 0,
+   "jumpText": 0,
+   "installCount": 0,
+   "installText": 0,
+   "installVeil": 0,
+   "liveDate": {
+    "rect": {
+     "top": 342,
+     "bottom": 456,
+     "h": 114,
+     "vis": true
+    },
+    "day": "SATURDAY",
+    "date": "NOVEMBER 28, 2026",
+    "time": "19:32:00",
+    "dayColor": "#3f51b5",
+    "tiles": 6,
+    "centred": 720
+   },
+   "plaque": {
+    "top": 52,
+    "bottom": 850,
+    "h": 798,
+    "vis": true
+   },
+   "privacy": {
+    "top": 680,
+    "bottom": 717,
+    "h": 37,
+    "vis": true
+   },
+   "benefit": {
+    "top": 627,
+    "bottom": 671,
+    "h": 44,
+    "vis": true
+   },
+   "claim": {
+    "top": 562,
+    "bottom": 620,
+    "h": 58,
+    "vis": true
+   },
+   "enterBtn": {
+    "top": 488,
+    "bottom": 546,
+    "h": 58,
+    "vis": true
+   },
+   "footer": {
+    "top": 850,
+    "bottom": 900,
+    "h": 50,
+    "vis": true
+   },
+   "sysClockText": "Saturday, November 28 \u00b7 19:32:00"
+  },
+  "identity_t2": {
+   "time": "19:32:00",
+   "sys": "Saturday, November 28 \u00b7 19:32:00"
+  },
+  "identity_t3": {
+   "time": "19:32:02",
+   "sys": "Saturday, November 28 \u00b7 19:32:02"
+  },
+  "certified": {
+   "winH": 900,
+   "plaque": {
+    "top": 52,
+    "bottom": 850,
+    "h": 798
+   },
+   "privacy": {
+    "top": 0,
+    "bottom": 0,
+    "h": 0
+   },
+   "benefit": {
+    "top": 0,
+    "bottom": 0,
+    "h": 0
+   },
+   "claim": {
+    "top": 0,
+    "bottom": 0,
+    "h": 0
+   },
+   "enterBtn": {
+    "top": 731,
+    "bottom": 789,
+    "h": 58
+   },
+   "lines": {
+    "top": 555,
+    "bottom": 697,
+    "h": 142
+   },
+   "regalia": {
+    "top": 703,
+    "bottom": 721,
+    "h": 18
+   },
+   "liveDate": {
+    "top": 342,
+    "bottom": 456,
+    "h": 114
+   },
+   "faceH": 796,
+   "faceClientH": 796
+  },
+  "endslide": {
+   "winH": 900,
+   "winW": 1440,
+   "scrollY": 0,
+   "stageH": 1072,
+   "stageCls": "stage slide-end",
+   "secCls": "screen active is-end",
+   "screen": {
+    "top": 175,
+    "bottom": 1135,
+    "h": 960
+   },
+   "panel": {
+    "clientH": 608,
+    "scrollH": 1947
+   },
+   "deedRow": {
+    "top": 783,
+    "bottom": 968,
+    "h": 185
+   },
+   "linksBar": {
+    "top": 1036,
+    "bottom": 1135,
+    "h": 99
+   },
+   "nav": {
+    "top": 968,
+    "bottom": 1036,
+    "h": 68
+   },
+   "agree": {
+    "top": 898,
+    "bottom": 962,
+    "h": 64
+   },
+   "station": "YOUR FRANCHISE",
+   "panelTexts": [
+    {
+     "t": "YOUR FRANCHISE",
+     "top": 633,
+     "bottom": 651,
+     "inView": true
+    },
+    {
+     "t": "Your Franchise",
+     "top": 389,
+     "bottom": 435,
+     "inView": true
+    },
+    {
+     "t": "Move in, and own it. It\u2019s yours.",
+     "top": 598,
+     "bottom": 629,
+     "inView": true
+    }
+   ],
+   "panelImgs": [
+    {
+     "h": 413,
+     "top": 199,
+     "bottom": 612,
+     "inView": true
+    },
+    {
+     "h": 160,
+     "top": 219,
+     "bottom": 379,
+     "inView": true
+    },
+    {
+     "h": 80,
+     "top": 649,
+     "bottom": 729,
+     "inView": true
+    }
+   ]
+  },
+  "story_open": "via-api",
+  "storyend": {
+   "winH": 900,
+   "winW": 1440,
+   "board": {
+    "clientH": 608,
+    "scrollH": 646,
+    "scrollTop": 0
+   },
+   "boardRect": {
+    "top": 76,
+    "bottom": 688,
+    "h": 612
+   },
+   "titles": [
+    {
+     "t": "Your Franchise",
+     "top": 200,
+     "bottom": 231,
+     "h": 31
+    }
+   ],
+   "deed": {
+    "top": 504,
+    "bottom": 640,
+    "h": 136
+   },
+   "franchise": {
+    "top": 364,
+    "bottom": 486,
+    "h": 122
+   },
+   "artFlex": "0.7 1 0px",
+   "deedWhole": true,
+   "titleWhole": true
+  }
+ }
+}

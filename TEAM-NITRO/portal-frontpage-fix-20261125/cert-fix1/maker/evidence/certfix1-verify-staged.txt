@@ -1,0 +1,21 @@
+PASS staged identity == lane identity.html (bytes + sha)
+identity 304725 B sha256 73d427b8e73be536bd826a0061ee03908e759cd048916fa47cf4986dc01939b3
+PASS staged portal == lane portal.html (bytes + sha)
+portal 13888330 B sha256 afaffe6bdbab33acd92d30802750a76779f2a82edf10a5098c441300bc57faad
+PASS staged /agreement == lane agreement-certfix1.html (bytes + sha)
+/agreement 22937936 B sha256 4ea96b340f8f3a0071f0febd8eaa3c3f50105f1cd0791ec2088844230f3ab959
+PASS staged sw.js == lane sw.js
+PASS D1: Jump back in gone from staged cert
+PASS D2: Install App gone from staged cert
+PASS D3: live-date block in staged cert
+PASS D3: name font untouched
+PASS KEEP: certificate standard in staged cert
+PASS D5d: R6f deed-scroll gone from staged portal
+PASS D5d: fp-last art widening in staged portal
+PASS D5c: is-end toggle in staged agreement
+PASS D5c: slide-end stage rule in staged agreement
+PASS D5c: panel ::before hidden on the last slide
+PASS D6: agreement present on the same host root
+PASS D6: portal agreement entries on the exact URL (4 of 4)
+PASS KEEP: portal links to the live certificate
+VERIFY DONE

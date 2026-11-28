@@ -1,0 +1,28 @@
+FAIL agreement-certfix1.html:14: GRAY (§2.2 no gray text): --bg:#000; --ink:#f2f4fa; --muted:#c3c9da; --dim:#8f97ad;
+FAIL agreement-certfix1.html:70: GRAY (§2.2 no gray text): .slot .cap{font-size:11px;letter-spacing:.3em;color:var(--dim);text-transform:uppercase;white-space:nowrap}
+FAIL agreement-certfix1.html:70: SIZE (§2.3 below 17px): font-size:11px
+FAIL agreement-certfix1.html:92: SIZE (§2.3 below 17px): font-size:10px
+FAIL agreement-certfix1.html:93: SIZE (§2.3 below 17px): font-size:10px
+FAIL agreement-certfix1.html:102: SIZE (§2.3 below 17px): font-size:13px
+FAIL agreement-certfix1.html:117: SIZE (§2.3 below 17px): font-size:13px
+FAIL agreement-certfix1.html:118: SIZE (§2.3 below 17px): font-size:11px
+FAIL agreement-certfix1.html:128: SIZE (§2.3 below 17px): font-size:11px
+FAIL agreement-certfix1.html:137: SIZE (§2.3 below 17px): font-size:12px
+FAIL agreement-certfix1.html:138: SIZE (§2.3 below 17px): font-size:11px
+FAIL agreement-certfix1.html:147: SIZE (§2.3 below 17px): font-size:14px
+FAIL agreement-certfix1.html:148: SIZE (§2.3 below 17px): font-size:9px
+FAIL agreement-certfix1.html:155: SIZE (§2.3 below 17px): font-size:11px
+FAIL agreement-certfix1.html:159: SIZE (§2.3 below 17px): font-size:10px
+FAIL agreement-certfix1.html:171: SIZE (§2.3 below 17px): font-size:15px
+FAIL agreement-certfix1.html:180: SIZE (§2.3 below 17px): font-size:15px
+FAIL agreement-certfix1.html:228: SIZE (§2.3 below 17px): font-size:12px
+FAIL agreement-certfix1.html:234: SIZE (§2.3 below 17px): font-size:14.5px
+FAIL agreement-certfix1.html:238: SIZE (§2.3 below 17px): font-size:14px
+FAIL agreement-certfix1.html:240: SIZE (§2.3 below 17px): font-size:15px
+FAIL agreement-certfix1.html:247: SIZE (§2.3 below 17px): font-size:12.5px
+FAIL agreement-certfix1.html:249: SIZE (§2.3 below 17px): font-size:16.5px
+FAIL agreement-certfix1.html:262: SIZE (§2.3 below 17px): font-size:13px
+FAIL agreement-certfix1.html:267: SIZE (§2.3 below 17px): font-size:12.5px
+FAIL agreement-certfix1.html:293: SIZE (§2.3 below 17px): font-size:8.5px
+FAIL agreement-certfix1.html:297: SIZE (§2.3 below 17px): font-size:11.5px
+27 violation(s), 0 warning(s) — fix the FAILs, do not ship.

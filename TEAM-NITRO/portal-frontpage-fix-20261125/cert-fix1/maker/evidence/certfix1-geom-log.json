@@ -1,0 +1,586 @@
+{
+ "pageerrors": [
+  "phone console.error Failed to load resource: the server responded with a status of 404 ()",
+  "desk console.error Failed to load resource: the server responded with a status of 404 ()"
+ ],
+ "failed": [],
+ "phone": {
+  "identity": {
+   "winH": 844,
+   "winW": 390,
+   "docH": 844,
+   "bodyScrollH": 844,
+   "plaque": {
+    "top": 50,
+    "bottom": 758,
+    "left": 0,
+    "right": 390,
+    "h": 708,
+    "vis": true
+   },
+   "stage": {
+    "top": 50,
+    "bottom": 794,
+    "left": 0,
+    "right": 390,
+    "h": 744,
+    "vis": true
+   },
+   "sysClock": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0,
+    "h": 0,
+    "vis": false
+   },
+   "sysClockText": "Saturday, November 28 \u00b7 19:17:41",
+   "installBtn": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0,
+    "h": 0,
+    "vis": false
+   },
+   "installBtnText": "Install App",
+   "jumpBtn": {
+    "top": 533,
+    "bottom": 588,
+    "left": 19,
+    "right": 371,
+    "h": 55,
+    "vis": true
+   },
+   "jumpText": "Jump back in \u2192",
+   "claim": {
+    "top": 594,
+    "bottom": 641,
+    "left": 19,
+    "right": 371,
+    "h": 48,
+    "vis": true
+   },
+   "benefit": {
+    "top": 643,
+    "bottom": 681,
+    "left": 19,
+    "right": 371,
+    "h": 38,
+    "vis": true
+   },
+   "privacy": {
+    "top": 683,
+    "bottom": 719,
+    "left": 19,
+    "right": 371,
+    "h": 35,
+    "vis": true
+   },
+   "hubNote": {
+    "top": 501,
+    "bottom": 522,
+    "left": 106,
+    "right": 284,
+    "h": 21,
+    "vis": true
+   },
+   "enterBtn": {
+    "top": 429,
+    "bottom": 487,
+    "left": 19,
+    "right": 371,
+    "h": 58,
+    "vis": true
+   },
+   "aliasStatus": {
+    "top": 427,
+    "bottom": 427,
+    "left": 195,
+    "right": 195,
+    "h": 0,
+    "vis": true
+   },
+   "certTitle": {
+    "top": 253,
+    "bottom": 281,
+    "left": 19,
+    "right": 371,
+    "h": 28,
+    "vis": true
+   },
+   "certifies": {
+    "top": 297,
+    "bottom": 318,
+    "left": 133,
+    "right": 257,
+    "h": 21,
+    "vis": true
+   },
+   "footer": {
+    "top": 794,
+    "bottom": 844,
+    "left": 0,
+    "right": 390,
+    "h": 50,
+    "vis": true
+   },
+   "topbar": {
+    "top": 0,
+    "bottom": 50,
+    "left": 0,
+    "right": 390,
+    "h": 50,
+    "vis": true
+   },
+   "faceHead": {
+    "top": 73,
+    "bottom": 318,
+    "left": 19,
+    "right": 371,
+    "h": 245,
+    "vis": true
+   },
+   "faceCenter": {
+    "top": 370,
+    "bottom": 427,
+    "left": 19,
+    "right": 371,
+    "h": 57,
+    "vis": true
+   },
+   "faceFoot": {
+    "top": 427,
+    "bottom": 719,
+    "left": 19,
+    "right": 371,
+    "h": 292,
+    "vis": true
+   },
+   "identityFace": {
+    "top": 51,
+    "bottom": 757,
+    "left": 1,
+    "right": 389,
+    "h": 706,
+    "vis": true
+   },
+   "claimText": "Claim your Smart Name \u2014 yours alone: one person, one route, forever.",
+   "benefitText": "Your alias is your Smart Link route \u2014 alias.nayanet.app \u2014 your Smart Mail, and your identity in NayaNET.",
+   "privacyText": "Your name is never shared. Your alias is your identity in NayaNET \u2014 private by default."
+  },
+  "endslide": {
+   "winH": 844,
+   "winW": 390,
+   "screen": {
+    "top": 129,
+    "bottom": 829,
+    "left": 17,
+    "right": 373,
+    "h": 700
+   },
+   "screenH": 700,
+   "screenStyleH": "700.25px",
+   "pm": {
+    "clientH": 533,
+    "scrollH": 533,
+    "scrollTop": 0
+   },
+   "panelTag": "panel-body",
+   "panelClientH": 123,
+   "panelScrollH": 549,
+   "deedRow": {
+    "top": 251,
+    "bottom": 558,
+    "left": 17,
+    "right": 373,
+    "h": 307
+   },
+   "linksBar": {
+    "top": 626,
+    "bottom": 829,
+    "left": 17,
+    "right": 373,
+    "h": 203
+   },
+   "nav": {
+    "top": 558,
+    "bottom": 626,
+    "left": 17,
+    "right": 373,
+    "h": 68
+   },
+   "agree": {
+    "top": 488,
+    "bottom": 552,
+    "left": 95,
+    "right": 295,
+    "h": 64
+   },
+   "station": "YOUR FRANCHISE",
+   "panelTexts": [
+    {
+     "t": "YOUR FRANCHISE",
+     "top": 0,
+     "bottom": 0,
+     "inView": true,
+     "cls": "station",
+     "tag": "DIV"
+    },
+    {
+     "t": "Your Franchise",
+     "top": 253,
+     "bottom": 283,
+     "inView": true,
+     "cls": "b-script",
+     "tag": "DIV"
+    },
+    {
+     "t": "Move in, and own it. It\u2019s yours.",
+     "top": 365,
+     "bottom": 410,
+     "inView": true,
+     "cls": "",
+     "tag": "STRONG"
+    }
+   ],
+   "panelImgs": [
+    {
+     "src": "8qCMPsJl+VyIMunJYL5V9Uf25N+5r6nRwIKf/9k=",
+     "top": 508,
+     "bottom": 658,
+     "inView": true,
+     "h": 150
+    },
+    {
+     "src": "raits/Warm_Caramel-Haired_Portrait-4.jpg",
+     "top": 163,
+     "bottom": 243,
+     "inView": true,
+     "h": 80
+    },
+    {
+     "src": "eG1wbWV0YT48P3hwYWNrZXQgZW5kPSJ3Ij8+AA==",
+     "top": 428,
+     "bottom": 480,
+     "inView": true,
+     "h": 52
+    }
+   ]
+  }
+ },
+ "desk": {
+  "identity": {
+   "winH": 900,
+   "winW": 1440,
+   "docH": 900,
+   "bodyScrollH": 900,
+   "plaque": {
+    "top": 52,
+    "bottom": 850,
+    "left": 0,
+    "right": 1440,
+    "h": 798,
+    "vis": true
+   },
+   "stage": {
+    "top": 52,
+    "bottom": 850,
+    "left": 0,
+    "right": 1440,
+    "h": 798,
+    "vis": true
+   },
+   "sysClock": {
+    "top": 20,
+    "bottom": 32,
+    "left": 641,
+    "right": 906,
+    "h": 12,
+    "vis": true
+   },
+   "sysClockText": "Saturday, November 28 \u00b7 19:19:45",
+   "installBtn": {
+    "top": 5,
+    "bottom": 47,
+    "left": 1264,
+    "right": 1412,
+    "h": 42,
+    "vis": true
+   },
+   "installBtnText": "Install App",
+   "jumpBtn": {
+    "top": 592,
+    "bottom": 647,
+    "left": 73,
+    "right": 1367,
+    "h": 55,
+    "vis": true
+   },
+   "jumpText": "Jump back in \u2192",
+   "claim": {
+    "top": 663,
+    "bottom": 721,
+    "left": 490,
+    "right": 950,
+    "h": 58,
+    "vis": true
+   },
+   "benefit": {
+    "top": 728,
+    "bottom": 772,
+    "left": 490,
+    "right": 950,
+    "h": 44,
+    "vis": true
+   },
+   "privacy": {
+    "top": 781,
+    "bottom": 819,
+    "left": 490,
+    "right": 950,
+    "h": 37,
+    "vis": true
+   },
+   "hubNote": {
+    "top": 560,
+    "bottom": 581,
+    "left": 631,
+    "right": 809,
+    "h": 21,
+    "vis": true
+   },
+   "enterBtn": {
+    "top": 488,
+    "bottom": 546,
+    "left": 490,
+    "right": 950,
+    "h": 58,
+    "vis": true
+   },
+   "aliasStatus": {
+    "top": 478,
+    "bottom": 478,
+    "left": 720,
+    "right": 720,
+    "h": 0,
+    "vis": true
+   },
+   "certTitle": {
+    "top": 274,
+    "bottom": 291,
+    "left": 388,
+    "right": 1052,
+    "h": 17,
+    "vis": true
+   },
+   "certifies": {
+    "top": 308,
+    "bottom": 330,
+    "left": 652,
+    "right": 788,
+    "h": 22,
+    "vis": true
+   },
+   "footer": {
+    "top": 850,
+    "bottom": 900,
+    "left": 0,
+    "right": 1440,
+    "h": 50,
+    "vis": true
+   },
+   "topbar": {
+    "top": 0,
+    "bottom": 52,
+    "left": 0,
+    "right": 1440,
+    "h": 52,
+    "vis": true
+   },
+   "faceHead": {
+    "top": 77,
+    "bottom": 330,
+    "left": 73,
+    "right": 1367,
+    "h": 253,
+    "vis": true
+   },
+   "faceCenter": {
+    "top": 421,
+    "bottom": 478,
+    "left": 73,
+    "right": 1367,
+    "h": 57,
+    "vis": true
+   },
+   "faceFoot": {
+    "top": 478,
+    "bottom": 819,
+    "left": 73,
+    "right": 1367,
+    "h": 340,
+    "vis": true
+   },
+   "identityFace": {
+    "top": 53,
+    "bottom": 849,
+    "left": 1,
+    "right": 1439,
+    "h": 796,
+    "vis": true
+   },
+   "claimText": "Claim your Smart Name \u2014 yours alone: one person, one route, forever.",
+   "benefitText": "Your alias is your Smart Link route \u2014 alias.nayanet.app \u2014 your Smart Mail, and your identity in NayaNET.",
+   "privacyText": "Your name is never shared. Your alias is your identity in NayaNET \u2014 private by default."
+  },
+  "endslide": {
+   "winH": 900,
+   "winW": 1440,
+   "screen": {
+    "top": 175,
+    "bottom": 885,
+    "left": 65,
+    "right": 1375,
+    "h": 710
+   },
+   "screenH": 710,
+   "screenStyleH": "710px",
+   "pm": {
+    "clientH": 583,
+    "scrollH": 583,
+    "scrollTop": 0
+   },
+   "panelTag": "panel-body",
+   "panelClientH": 358,
+   "panelScrollH": 2062,
+   "deedRow": {
+    "top": 533,
+    "bottom": 718,
+    "left": 290,
+    "right": 1150,
+    "h": 185
+   },
+   "linksBar": {
+    "top": 786,
+    "bottom": 885,
+    "left": 65,
+    "right": 1375,
+    "h": 99
+   },
+   "nav": {
+    "top": 718,
+    "bottom": 786,
+    "left": 65,
+    "right": 1375,
+    "h": 68
+   },
+   "agree": {
+    "top": 648,
+    "bottom": 712,
+    "left": 620,
+    "right": 820,
+    "h": 64
+   },
+   "station": "YOUR FRANCHISE",
+   "panelTexts": [
+    {
+     "t": "YOUR FRANCHISE",
+     "top": 633,
+     "bottom": 651,
+     "inView": true,
+     "cls": "station",
+     "tag": "DIV"
+    },
+    {
+     "t": "Your Franchise",
+     "top": 389,
+     "bottom": 435,
+     "inView": true,
+     "cls": "b-script",
+     "tag": "DIV"
+    },
+    {
+     "t": "Move in, and own it. It\u2019s yours.",
+     "top": 598,
+     "bottom": 629,
+     "inView": true,
+     "cls": "",
+     "tag": "STRONG"
+    }
+   ],
+   "panelImgs": [
+    {
+     "src": "8qCMPsJl+VyIMunJYL5V9Uf25N+5r6nRwIKf/9k=",
+     "top": 199,
+     "bottom": 612,
+     "inView": true,
+     "h": 413
+    },
+    {
+     "src": "eG1wbWV0YT48P3hwYWNrZXQgZW5kPSJ3Ij8+AA==",
+     "top": 676,
+     "bottom": 756,
+     "inView": true,
+     "h": 80
+    },
+    {
+     "src": "raits/Warm_Caramel-Haired_Portrait-4.jpg",
+     "top": 219,
+     "bottom": 379,
+     "inView": true,
+     "h": 160
+    }
+   ]
+  },
+  "story_open": "via-api",
+  "storyend": {
+   "winH": 900,
+   "winW": 1440,
+   "storyVisible": true,
+   "board": {
+    "clientH": 608,
+    "scrollH": 824,
+    "scrollTop": 0
+   },
+   "boardRect": {
+    "top": 76,
+    "bottom": 688,
+    "left": 815,
+    "right": 1254,
+    "h": 612
+   },
+   "titles": [
+    {
+     "t": "Your Franchise",
+     "top": 216,
+     "bottom": 247,
+     "left": 839,
+     "right": 1230,
+     "h": 31
+    }
+   ],
+   "deed": {
+    "top": 606,
+    "bottom": 818,
+    "left": 839,
+    "right": 1230,
+    "h": 212
+   },
+   "franchise": {
+    "top": 405,
+    "bottom": 588,
+    "left": 839,
+    "right": 1230,
+    "h": 183
+   },
+   "face": {
+    "top": 102,
+    "bottom": 206,
+    "left": 839,
+    "right": 1230,
+    "h": 104
+   }
+  }
+ }
+}
