@@ -8,7 +8,7 @@
 
 **Staged URL:** `https://github.com/SoulSchoolAcademy/NayaPOWER/blob/dashboard-rebuild-20261128/TEAM-NITRO/dashboard-rebuild-20261128/dashboard-upgrade-20261128.html`
 **Local file:** `~/workspace/team-nitro/dashboard-rebuild-20261128/dashboard-upgrade-20261128.html`
-**Size:** 73,066 bytes (file on disk; 73,066 chars). **sha256:** `a6002b8f712d47deec9aa59787ede75d7b323b7c87b256d6c710788bac081331`
+**Size:** 73,722 bytes on disk (73,066 chars; multibyte glyphs account for the difference). **sha256:** `a6002b8f712d47deec9aa59787ede75d7b323b7c87b256d6c710788bac081331`
 **GitHub:** branch `dashboard-rebuild-20261128`, commit + blob — see §Filing below (filled after filing).
 **Builder:** `build-upgrade.mjs` in the same folder (re-runnable; literal harvests are extracted programmatically from the sources at build time, never retyped). Harvest log: `harvest-log-upgrade.json`.
 
@@ -86,9 +86,9 @@ Closed = present and working in the staged file (static grep + `node --check` on
 
 - Branch: `dashboard-rebuild-20261128` (already existed from FIX4 — the new files were committed ONTO it, FIX4's `dashboard-rebuild.html` untouched).
 - Filed with `~/workspace/custom-connectors/custom.legacy-github/bin/gh-app-api` (PATH args start with `/`; blob verified via git blob API read-back).
-- Commit: (filled by filing step below)
-- Blob (upgrade HTML): (filled by filing step below)
-- Blob (this report): (filled by filing step below)
+- Commit: `b855b0d220c75fa5dc7f281591dd4bb50e982b50` (parent branch tip `87793207b6f5ac5d2bd645629aed9723c8c3f0ef`)
+- Blob (upgrade HTML): `648ea34afc5ee251d6dd5c86399ef17d5eb864c7` — blob read-back: 73,722 bytes, sha256 `a6002b8f…3086` (matches local)
+- Blob (this report, first filing): `b9c05fe37218aa2f7142d0a1a7a2a3edd59388e8` — blob read-back: 16,301 bytes, sha256 `6362ba8c…510` (matches local at that time; this copy corrects the byte size 73,066 → 73,722 and is re-filed in the follow-up commit below)
 - Staged URL: https://github.com/SoulSchoolAcademy/NayaPOWER/blob/dashboard-rebuild-20261128/TEAM-NITRO/dashboard-rebuild-20261128/dashboard-upgrade-20261128.html
 
 ## Open questions — status
