@@ -20609,7 +20609,8 @@ function ldLayoutNodes(){
   var isMobile = W < 768;
   /* 2026-11-01 — Shawn: smaller orbs in normal mode (80px), full size in hero (104px). */
   /* FIX 5 FIX 3: orbs a LOT bigger — hero 104 -> 132 desktop, 60 -> 68 phone; non-hero 76 -> 88. */
-  var nd = isMobile ? 140 : (isHero ? 160 : 275); /* PASS-9 2026-11-10: desktop 210 -> 275 (the 72px tiles need the room; the widest honest content "1 293" is ~247px). Phone 96 -> 140 (the 44px tiles need the room; "1 293" is ~132px) — the orbit cap below is now the VIEWPORT, not the constellation, so the phone gauge does not collapse. */ /* PASS-8 2026-11-10: desktop 135 -> 210, the bigger orb tiles need the room. */ /* PASS-6 2026-11-10: phone orbs 64/66 -> 96 — the 40px number needs the room (widest content ~99px). Desktop 135 -> 210 (PASS-8: the 46px tiles need the room; the widest content "1 293" is ~165px). FIX 6 — PHONE ORBIT CLEARANCE (measured live at 390: orb inner edge sits ~14px
+  var nd = isMobile ? 140 : (isHero ? 160 : 275);
+  if (document.body.classList.contains('os-framed')) { nd = isMobile ? 88 : 112; } /* PASS-9 2026-11-10: desktop 210 -> 275 (the 72px tiles need the room; the widest honest content "1 293" is ~247px). Phone 96 -> 140 (the 44px tiles need the room; "1 293" is ~132px) — the orbit cap below is now the VIEWPORT, not the constellation, so the phone gauge does not collapse. */ /* PASS-8 2026-11-10: desktop 135 -> 210, the bigger orb tiles need the room. */ /* PASS-6 2026-11-10: phone orbs 64/66 -> 96 — the 40px number needs the room (widest content ~99px). Desktop 135 -> 210 (PASS-8: the 46px tiles need the room; the widest content "1 293" is ~165px). FIX 6 — PHONE ORBIT CLEARANCE (measured live at 390: orb inner edge sits ~14px
      ONTO the dial rim — orbit centre distance 98.7px vs dial radius 82px, orb radius 30.5px.
      The orbit is width-capped, so the clearance comes from the orbs: nd 84->74 grows the cap
      by 5 AND moves the inner edge out by 5 (10 layout px ≈ 7 visual) plus the cap margin
@@ -20647,7 +20648,8 @@ function ldLayoutNodes(){
       }
     } catch(_me){}
   } catch(e){}
-  var gap = isMobile ? 28 : 48; /* PASS-9 2026-11-10: phones 32 -> 28 — the bigger orbs (nd 140) pushed the side orbs 1.8px past the viewport edges (measured: likes -1.8, notes 391.8 on a 390 viewport). 4px back on the orbit radius pulls both rims inside; the dial-rim clearance is still gap + 6 = 34px, far above the 16px that used to graze. Desktop keeps 48px. PASS-6 2026-11-10: phones 40 -> 32 — the bigger orbs (nd 96) eat orbit room, so the gap gives 8px back to the gauge. Desktop keeps 48px. PASS-3 (ninth): phones get a 40px gap — 26px let the bottom orbs sit on the gauge's lapline text at 390. HERO FIX 2026-11-09 (f): 16px left the
+  var gap = isMobile ? 28 : 48;
+  if (document.body.classList.contains('os-framed')) { gap = 16; } /* PASS-9 2026-11-10: phones 32 -> 28 — the bigger orbs (nd 140) pushed the side orbs 1.8px past the viewport edges (measured: likes -1.8, notes 391.8 on a 390 viewport). 4px back on the orbit radius pulls both rims inside; the dial-rim clearance is still gap + 6 = 34px, far above the 16px that used to graze. Desktop keeps 48px. PASS-6 2026-11-10: phones 40 -> 32 — the bigger orbs (nd 96) eat orbit room, so the gap gives 8px back to the gauge. Desktop keeps 48px. PASS-3 (ninth): phones get a 40px gap — 26px let the bottom orbs sit on the gauge's lapline text at 390. HERO FIX 2026-11-09 (f): 16px left the
      bottom orbs' mini-mount corners grazing the dial rim at 390/360 (probe8 rim
      sample: div.tn-mini-mount at 210°/270°/330°; the 6px float bob + the mini's
      rectangular corners eat ~10px of the nominal gap, so 16px read as touching
@@ -20679,6 +20681,7 @@ function ldLayoutNodes(){
      so a stale fit scale can never shrink the orbit onto the rim. */
   var _vwNat = (_mS > 0) ? (window.innerWidth / _mS) : ((_fitS > 0) ? (window.innerWidth / _fitS) : W);
   var _cap = _vwNat/2 - nd/2 - (isMobile ? 0 : 10);
+  if (document.body.classList.contains('os-framed')) { var _hc = constel.clientHeight/2 - nd/2 - 4; if (_hc > 40 && _hc < _cap) _cap = _hc; }
   if (_orbNeed > _cap) {
     var _maxGaugeR = Math.max(40, _cap - nd/2 - gap - 6);
     var _gd2 = _gm ? _gm.querySelector('svg.tn-tacho-dial') : null;
@@ -20719,11 +20722,11 @@ function ldLayoutNodes(){
   var neededH = orbitH;
   var mountTrusted = mountH > 100;
   if (mountTrusted) neededH = Math.max(orbitH, mountH + 8);
-  if (!isHero && mountTrusted) {
+  if (!isHero && mountTrusted && !document.body.classList.contains('os-framed')) {
     constel.style.height = neededH + 'px';
     H = neededH;
     cy = H/2;
-  } else if (neededH > H) {
+  } else if (neededH > H && !document.body.classList.contains('os-framed')) {
     constel.style.height = neededH + 'px';
     H = neededH;
     cy = H/2;
@@ -30768,7 +30771,7 @@ body.viewport-focus #viewport-back{
 <div class="fc-plusitem" role="menuitem" data-hub-plus="post-space" data-hub-href="https://nayanet.app/space#home/post" style="--mc:#d4a017"><span class="fc-pi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12L4 7.5M12 12v9"/></svg></span>Post to Space</div>
 <div class="fc-plusitem" role="menuitem" data-hub-plus="post-hub" data-hub-post-composer="hub" style="--mc:#c2189b"><span class="fc-pi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(-20 12 12)"/><circle cx="19.5" cy="8.5" r="1.6" fill="currentColor" stroke="none"/></svg></span>Post to Hub</div>
 </div>
-<nav id="os-bottom3" class="os-bottom3 notif-six notif-bar" aria-label="Dashboard"><div class="notif-row"><a class="notif-seg" data-notif="plus" style="--nc:#8e24aa" href="https://nayanet.app/personal" aria-label="ADD — open" title="ADD"><span class="notif-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="notif-count">0</span></span><span class="notif-lbl">ADD</span></a><a class="notif-seg" data-notif="mail" style="--nc:#0f52ba" aria-label="MAIL — open" title="MAIL"><span class="notif-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span class="notif-count">0</span></span><span class="notif-lbl">MAIL</span></a><a class="notif-seg" data-notif="activity" style="--nc:#07925f" aria-label="ACTIVITY — open" title="ACTIVITY"><span class="notif-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2.5-6 4 12 2.5-6H21"/></svg><span class="notif-count">0</span></span><span class="notif-lbl">ACTIVITY</span></a><a class="notif-seg" data-notif="spaces" style="--nc:#d4a017" href="https://nayanet.app/space" aria-label="WORLDS — open" title="WORLDS"><span class="notif-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.6 4 5.7 4 9s-1.4 6.4-4 9c-2.6-2.6-4-5.7-4-9s1.4-6.4 4-9z"/></svg><span class="notif-count">0</span></span><span class="notif-lbl">WORLDS</span></a><a class="notif-seg" data-notif="eco" style="--nc:#c2410c" href="https://nayanet.app/#/hub" aria-label="ECOSYSTEM — open" title="ECOSYSTEM"><span class="notif-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg><span class="notif-count">0</span></span><span class="notif-lbl">ECOSYSTEM</span></a><a class="notif-seg" data-notif="plusR" style="--nc:#c62828" href="https://nayanet.app/rooms/connections" aria-label="CONNECT — open" title="CONNECT"><span class="notif-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.4"/><path d="M3.5 19.5c.7-3.4 2.9-5.2 5.5-5.2s4.8 1.8 5.5 5.2"/><circle cx="17" cy="9" r="2.7"/><path d="M16.2 14.6c2.5-.2 4.1 1.4 4.6 3.9"/></svg><span class="notif-count">0</span></span><span class="notif-lbl">CONNECT</span></a></div></nav>
+<nav id="os-bottom3" class="os-bottom3 notif-six notif-bar" aria-label="Dashboard"><div class="notif-row"><a class="notif-seg" data-notif="plus" style="--nc:#8e24aa" aria-label="ADD — open" title="ADD"><span class="notif-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="notif-count">0</span></span><span class="notif-lbl">ADD</span></a><a class="notif-seg" data-notif="mail" style="--nc:#0f52ba" aria-label="MAIL — open" title="MAIL"><span class="notif-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span class="notif-count">0</span></span><span class="notif-lbl">MAIL</span></a><a class="notif-seg" data-notif="activity" style="--nc:#07925f" aria-label="ACTIVITY — open" title="ACTIVITY"><span class="notif-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2.5-6 4 12 2.5-6H21"/></svg><span class="notif-count">0</span></span><span class="notif-lbl">ACTIVITY</span></a><a class="notif-seg" data-notif="spaces" style="--nc:#d4a017" aria-label="WORLDS — open" title="WORLDS"><span class="notif-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.6 4 5.7 4 9s-1.4 6.4-4 9c-2.6-2.6-4-5.7-4-9s1.4-6.4 4-9z"/></svg><span class="notif-count">0</span></span><span class="notif-lbl">WORLDS</span></a><a class="notif-seg" data-notif="eco" style="--nc:#c2410c" aria-label="ECOSYSTEM — open" title="ECOSYSTEM"><span class="notif-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg><span class="notif-count">0</span></span><span class="notif-lbl">ECOSYSTEM</span></a><a class="notif-seg" data-notif="plusR" style="--nc:#c62828" aria-label="CONNECT — open" title="CONNECT"><span class="notif-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.4"/><path d="M3.5 19.5c.7-3.4 2.9-5.2 5.5-5.2s4.8 1.8 5.5 5.2"/><circle cx="17" cy="9" r="2.7"/><path d="M16.2 14.6c2.5-.2 4.1 1.4 4.6 3.9"/></svg><span class="notif-count">0</span></span><span class="notif-lbl">CONNECT</span></a></div></nav>
 <script>
 /* RENDER FIX 2026-11-21 — ADD opens the "Which feed?" post flow (Eleven Laws law 4; Personal R5 menu harvested above). ADD never navigates to /personal while this script runs; the anchor href stays as Personal's own static fallback. Rows: Personal/Business/Space go to their harvested data-hub-href; Hub goes to the Hub composer (hub#home/post — the direct parallel of the three harvested hrefs, named in MAKER-REPORT.md). */
 (function(){
@@ -31896,7 +31899,188 @@ body:not(.os-bottom-hidden):not(.os-bottom-off) .dash-shell .rail.left{padding-b
    AFTER the script - so both queries returned null and the if() guards
    silently skipped the bindings. The left x (HTML L5005, before the script)
    did bind, exactly as the byte order predicts. This block sits after ALL
-   rail HTML (just before </body>), so both controls exist when it runs.
+   rail HTML (just before <style id="inner-frames-fix11-20261128-css">
+/* ================= FIX11 2026-11-28 — frame-by-frame, fit first. Staged only. ================= */
+/* D2+D3 — EVERY FRAME FITS ITS VIEWPORT, NAV OWNS ITS ROW.
+   The frame is a 100svh flex column; the nav is moved INTO the active frame
+   by the fix11 script (last child, margin-top:auto) so it is a real row,
+   never a fixed overlay colliding with content. Bottom padding reserves only
+   the fixed bottom bar. */
+body.os-framed .os-frame-on{display:flex !important;flex-direction:column !important;height:100svh !important;min-height:100svh !important;max-height:100svh !important;overflow:hidden !important;box-sizing:border-box !important;padding:12px 12px 104px !important;}
+@media(min-width:561px){body.os-framed .os-frame-on{padding:12px 16px 140px !important;}}
+body.os-framed #os-frame-nav{position:static !important;left:auto !important;right:auto !important;bottom:auto !important;order:200 !important;flex:none !important;margin:auto 0 0 !important;padding:8px 0 0 !important;background:transparent !important;pointer-events:auto !important;}
+body.os-framed #os-frame-nav button{flex:0 0 auto !important;min-width:0 !important;padding:10px 14px !important;}
+body.os-framed #os-frame-label{flex:1 1 auto !important;min-width:0 !important;overflow:hidden !important;text-overflow:ellipsis !important;white-space:nowrap !important;}
+/* D1 — FRAME 1 RE-COMPOSED: the big gauge alone, NO scale-to-fit.
+   In-flow chrome, compact: score (one 0 tile + label), gauge flexes to fill,
+   pills, toggle, nav row. The constellation is 100% of the gauge area; the
+   orbit is sized by ldLayoutNodes' framed branch (no fitGauge, frozen). */
+body.os-framed.os-frame-0 #os-hero-fit{padding:0 !important;}
+body.os-framed.os-frame-0 #os-score-elegant{flex:none !important;margin:0 auto !important;text-align:center !important;}
+body.os-framed.os-frame-0 #os-score-elegant .os-se-val{border:none !important;background:none !important;box-shadow:none !important;padding:0 !important;}
+body.os-framed.os-frame-0 #os-se-num{font-size:64px !important;}
+body.os-framed.os-frame-0 #os-se-num .window{height:64px !important;}
+body.os-framed.os-frame-0 #os-se-num .rd{height:64px !important;line-height:64px !important;font-size:64px !important;}
+body.os-framed.os-frame-0 #os-se-cap{font-size:19px !important;letter-spacing:.2em !important;margin:4px auto 0 !important;}
+body.os-framed.os-frame-0 #os-block-gauge{flex:1 1 auto !important;min-height:0 !important;height:auto !important;transform:none !important;display:flex !important;flex-direction:column !important;justify-content:center !important;overflow:hidden !important;padding:0 !important;}
+body.os-framed.os-frame-0 #os-constellation{flex:1 1 auto !important;min-height:0 !important;height:100% !important;}
+body.os-framed #os-constellation .os-ld-node{width:76px !important;height:76px !important;}
+@media(min-width:561px){body.os-framed #os-constellation .os-ld-node{width:88px !important;height:88px !important;}}
+body.os-framed.os-frame-0 #os-ld-timepills{flex:none !important;margin:8px auto 0 !important;}
+body.os-framed.os-frame-0 #os-ld-timepills button{min-height:40px !important;padding:6px 14px !important;}
+/* The PTS/%/MONEY toggle, compact: one row, 48px tall, capped width. */
+body.os-framed.os-frame-0 #os-pts-toggle{flex:none !important;display:flex !important;gap:8px !important;max-width:560px !important;width:100% !important;margin:8px auto 0 !important;}
+body.os-framed.os-frame-0 #os-pts-toggle > *{flex:1 1 0 !important;min-width:0 !important;min-height:48px !important;padding:8px 4px !important;font-size:19px !important;}
+body.os-framed.os-frame-0 #os-pts-toggle button{flex:1 1 0 !important;min-width:0 !important;min-height:48px !important;padding:8px 4px !important;font-size:19px !important;}
+/* D2 — STATS FRAME: one-row scrolling day strip, tiles without sub-lines. */
+body.os-framed #os-stats-frame h3{flex:none !important;}
+body.os-framed .os-day-strip{flex:none !important;flex-wrap:nowrap !important;overflow-x:auto !important;justify-content:flex-start !important;}
+body.os-framed .os-day-strip button{flex:none !important;}
+body.os-framed .os-stats-day{flex:none !important;margin:0 0 8px !important;}
+body.os-framed .os-stats-grid{flex:none !important;gap:6px !important;}
+body.os-framed .os-stat{padding:8px 4px !important;}
+body.os-framed .os-stat-s{display:none !important;}
+body.os-framed .os-stats-note{flex:none !important;margin:8px auto 0 !important;}
+/* D2 — FEATURED FRAME: ambassador stats as one 3-col row, why-lines cut,
+   so the Power Memory bar sits above the fold at 390 (D4 at 390). */
+body.os-framed #os-feat-panel h3{flex:none !important;}
+body.os-framed #os-feat-stats{display:grid !important;grid-template-columns:repeat(3,1fr) !important;gap:8px !important;flex:none !important;}
+body.os-framed #os-feat-stats .os-sl-why{display:none !important;}
+body.os-framed #os-feat-panel #os-power-memory{flex:none !important;margin:12px 0 0 !important;}
+/* D2 — SMART LINKS FRAME: funnel as one row, link list capped at 3 rows. */
+body.os-framed #os-ld-org > .ph-card.os-sl-board .os-funnel{flex-direction:row !important;gap:8px !important;}
+body.os-framed #os-ld-org > .ph-card.os-sl-board .os-funnel > *{flex:1 1 0 !important;min-width:0 !important;}
+body.os-framed #os-dash-links .os-link-row:nth-child(n+4){display:none !important;}
+/* D2 — WORLDS FRAME: boards without their mini-gauges (the hero gauge is the
+   gauge; the tiles carry the numbers), compact rows. */
+body.os-framed #os-boards-list{display:grid !important;gap:8px !important;flex:none !important;}
+body.os-framed #os-boards-list .os-sl-gauge-dial{display:none !important;}
+body.os-framed #os-boards-list .os-board{padding:10px 12px !important;}
+/* D2 — REPORTS FRAME: mini gauges capped, "Newest first" line cut. */
+body.os-framed #os-reports-board .os-sl-gauge-dial{max-width:110px !important;}
+body.os-framed #os-reports-board p:not(.os-reports-cta){display:none !important;}
+/* D6 — MAIL OVERLAY FULL-SCREEN AT 1440: the 860px cap is what made it a
+   left panel. Full viewport, opaque, children full width. */
+body.os-mail-open #os-mail-board{max-width:none !important;width:100% !important;width:100vw !important;left:0 !important;right:0 !important;margin:0 !important;border-radius:0 !important;background:#050607 !important;}
+body.os-mail-open #os-mail-board > *:not(.os-feed-x){max-width:none !important;width:100% !important;}
+/* D5 — DRILL: the view itself is the viewport (fixed, inset 0, own scroll);
+   the total is first + sticky (fix10) so it is in view on open at 1440;
+   the X is visibly the X itself, never visibility:hidden. */
+body.os-framed .os-sales-view,body.os-framed .os-invites-view,body.os-framed .os-shares-view,body.os-framed .os-joins-view,body.os-framed .os-notes-view,body.os-framed .os-comments-view,body.os-framed .os-likes-view,body.os-framed .os-creations-view,body.os-framed .os-saves-view,body.os-framed .os-smartlink-view{position:fixed !important;inset:0 !important;overflow-y:auto !important;}
+body.os-framed .os-sales-view.open .os-sales-x,body.os-framed .os-invites-view.open .os-invites-x,body.os-framed .os-shares-view.open .os-shares-x,body.os-framed .os-joins-view.open .os-joins-x,body.os-framed .os-notes-view.open .os-notes-x,body.os-framed .os-comments-view.open .os-comments-x,body.os-framed .os-likes-view.open .os-likes-x,body.os-framed .os-creations-view.open .os-creations-x,body.os-framed .os-saves-view.open .os-saves-x,body.os-framed .os-smartlink-view.open .os-smartlink-x{visibility:visible !important;opacity:1 !important;display:block !important;}
+/* D7 — staged toast for intercepted live destinations. */
+#os-fix11-toast{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:150px;z-index:12000;max-width:340px;background:#050607;color:#fff;font-size:17px;font-weight:700;text-align:center;padding:12px 16px;border-radius:14px;border:1.5px solid #8e24aa;box-shadow:0 12px 32px rgba(0,0,0,.8);}
+#os-fix11-toast.show{display:block;}
+
+</style>
+
+<script id="inner-frames-fix11-20261128-js">
+/* FIX11 2026-11-28 — frame-by-frame fix-back on fix10. Staged only. */
+(function(){
+'use strict';
+/* D1 — honest no-data score: a missing number shows 0 in digit tiles, never
+   dashes (Design Laws §4). Only the all-dash skeleton is replaced; real
+   digits are never touched. */
+function fixScore(){
+  try{
+    var n = document.getElementById('os-se-num'); if (!n) return;
+    var t = (n.textContent || '').replace(/[\s ]/g, '');
+    if (t !== '' && /^[\u2014\u2013-]+$/.test(t)) {
+      n.innerHTML = '<span class="os-skel-tile">0</span>';
+    }
+  }catch(e){}
+}
+setTimeout(fixScore, 800); setTimeout(fixScore, 2000); setTimeout(fixScore, 5000);
+try{
+  var _sn = document.getElementById('os-se-num');
+  if (_sn) new MutationObserver(function(){ setTimeout(fixScore, 60); }).observe(_sn, {childList:true, subtree:true, characterData:true});
+}catch(e){}
+/* D2 — the joins note, shortened so the Stats frame fits (same meaning). */
+try{
+  var _nt = document.querySelector('.os-stats-note');
+  if (_nt) _nt.textContent = 'Joins are connections — per-world counts above. A dash means no live source counts it yet.';
+}catch(e){}
+/* D3 — the frame nav owns its row: move it INTO the active frame whenever
+   the frame changes (fix10's showFrame is closure-private, so watch the
+   body class it sets). The nav is the flex column's last child. */
+var nav = document.getElementById('os-frame-nav');
+function moveNav(){
+  try{
+    if (!nav) return;
+    var on = document.querySelector('.os-frame-on');
+    if (on && nav.parentNode !== on) on.appendChild(nav);
+  }catch(e){}
+}
+moveNav();
+try{
+  new MutationObserver(function(){ setTimeout(moveNav, 30); }).observe(document.body, {attributes:true, attributeFilter:['class']});
+}catch(e){}
+/* D5 — drill total in view on open: when any drill opens, reset its scroll. */
+try{
+  var _dvs = document.querySelectorAll('.os-sales-view,.os-invites-view,.os-shares-view,.os-joins-view,.os-notes-view,.os-comments-view,.os-likes-view,.os-creations-view,.os-saves-view,.os-smartlink-view');
+  var _dObs = new MutationObserver(function(muts){
+    muts.forEach(function(m){
+      var v = m.target;
+      if (v.classList && v.classList.contains('open')) {
+        try{ v.scrollTop = 0; var st = v.querySelector('[class*="-stage"]'); if (st) st.scrollTop = 0; window.scrollTo(0,0); }catch(e){}
+      }
+    });
+  });
+  _dvs.forEach(function(view){ _dObs.observe(view, {attributes:true, attributeFilter:['class']}); });
+}catch(e){}
+/* D7 — bottom bar + every live link stays in the staged build, every run.
+   Capture phase, before any other handler: MAIL/ACTIVITY belong to fix10's
+   overlay handler (skip them); WORLDS jumps to the in-frame Worlds frame;
+   every other bottom segment and every absolute http(s) link shows a toast
+   instead of navigating. Runtime href removal backs the build-time removal. */
+var toast = document.createElement('div');
+toast.id = 'os-fix11-toast'; toast.setAttribute('role', 'status');
+document.body.appendChild(toast);
+var _toastT = null;
+function showToast(msg){
+  try{
+    toast.textContent = msg; toast.classList.add('show');
+    if (_toastT) clearTimeout(_toastT);
+    _toastT = setTimeout(function(){ toast.classList.remove('show'); }, 2600);
+  }catch(e){}
+}
+window._osFix11Toast = showToast;
+function closeOverlays(){
+  try{ document.body.classList.remove('os-feed-open'); document.body.classList.remove('os-mail-open'); }catch(e){}
+}
+document.addEventListener('click', function(e){
+  var t = e.target;
+  if (!t || !t.closest) return;
+  var seg = t.closest('#os-bottom3 [data-notif]');
+  if (seg) {
+    var k = seg.getAttribute('data-notif');
+    if (k === 'mail' || k === 'activity') return; /* fix10 owns these */
+    e.preventDefault(); e.stopPropagation();
+    var lbl = (seg.querySelector('.notif-lbl') || {}).textContent || k || 'This';
+    lbl = String(lbl).trim();
+    if (k === 'spaces') { closeOverlays(); if (typeof window._osShowFrame === 'function') window._osShowFrame(4); }
+    else { closeOverlays(); showToast('Staged preview — ' + lbl + ' opens on the live Dashboard.'); }
+    return;
+  }
+  var ext = t.closest('a[href^="http"]');
+  if (ext) { e.preventDefault(); e.stopPropagation(); showToast('Staged preview — links open on the live Dashboard.'); }
+}, true);
+['plus','mail','activity','spaces','eco','plusR'].forEach(function(k){
+  try{
+    var seg = document.querySelector('#os-bottom3 [data-notif="'+k+'"]');
+    if (!seg) return;
+    seg.removeAttribute('href');
+    seg.setAttribute('role','button'); seg.setAttribute('tabindex','0');
+  }catch(e){}
+});
+/* Re-run the orbit layout now the flex box exists (ldLayoutNodes re-runs on
+   its own ticks too; the resize nudge covers the first paint). */
+setTimeout(function(){ try{ window.dispatchEvent(new Event('resize')); }catch(e){} }, 600);
+setTimeout(function(){ try{ window.dispatchEvent(new Event('resize')); }catch(e){} }, 2000);
+})();
+</script>
+
+</body>), so both controls exist when it runs.
    Scoped to ONLY these two controls, handler bodies harvested verbatim
    from L10955 (x) and L10976 (Settings row). A re-run of the whole closers
    IIFE would double-bind the left x, expanders, eco-plus and rail links
@@ -33082,7 +33266,7 @@ jumpMenu.querySelector('.os-frame-menu-x').addEventListener('click', function(){
    the bottom bar. It measures the real union of dial + orbs, so it stays
    right as the orbs land. */
 function fitGauge(){
-  try{
+  return; try{
     if (!document.body.classList.contains('os-frame-0')) return;
     var g = document.getElementById('os-block-gauge'); if (!g) return;
     var c = document.getElementById('os-constellation'); if (!c) return;
