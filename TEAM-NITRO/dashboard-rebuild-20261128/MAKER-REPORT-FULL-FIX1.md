@@ -88,7 +88,7 @@ CSS: stage 370×360 + centred gauge; gauge `--gs` 200 px; needle 42% of face; N 
 
 - Branch: `dashboard-rebuild-20261128` (existing; FIX4's `dashboard-rebuild.html` untouched).
 - Filed with `~/workspace/custom-connectors/custom.legacy-github/bin/gh-app-api` (PATH args start with `/`; blob verified via git blob API read-back).
-- Commit: [TO BE FILLED — filed after this report is written]
-- Blob (upgrade HTML): [TO BE FILLED]
-- Blob (this report): [TO BE FILLED]
+- Commit: `7fea5362ca8969be805eabb8c49d7f81d53202bc` (parent branch tip `10c62d32222decc4e99f8194ef0dd59e0bd91a58`)
+- Blob (upgrade HTML): `8056c5dd501a8f2cfc5e7ed71ab7f560048cf3e6` — blob read-back: 83,090 bytes, sha256 `624fb239…464624` (matches local)
+- Blob (this report, first filing): `775147336379a10f14b09f5d300c94a87f20fb56` — blob read-back: 15,783 bytes, sha256 `fdf87b7e…52bc7` (matches local at that time; this copy fills in the commit/blob lines and is re-filed in the follow-up commit below)
 - Staged URL: https://naya-proof-host.nayapower.workers.dev/?file=TEAM-NITRO%2Fdashboard-rebuild-20261128%2Fdashboard-upgrade-20261128.html&ref=dashboard-rebuild-20261128&cb=624fb239532f6f318102184e7f321adca967639c2739f8bf5460d5ec97464624
