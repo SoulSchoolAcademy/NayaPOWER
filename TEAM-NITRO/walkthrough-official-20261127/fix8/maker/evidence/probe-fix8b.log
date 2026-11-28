@@ -1,0 +1,17 @@
+PASS at live step | live
+LIVE SELECTS: [{'id': '', 'name': '', 'fid': 'age', 'opts': ['', 'u18', '18-24', '25-34', '35-44', '45-54']}, {'id': '', 'name': '', 'fid': 'language', 'opts': ['', 'english', 'french', 'spanish', 'mandarin', 'hindi']}]
+CITY: None
+CITY LIT: {'found': False}
+FAIL City type-in lights GOLD | {'found': False}
+PASS reached favorites | favorites
+FAV PHASE: bd-phone bd-phase-input
+PASS D3 at rest: 0 visible check pills | visible=0
+FAIL D3 brand + hobby are native selects | brand=other hobby=other
+PASS D3 filter 'ro' -> Rock + Electronic | ['Rock', 'Electronic']
+PASS D3 filter 'rock' -> Rock alone | ['Rock']
+PASS D3 Rock+Jazz multi-select summary | Rock, Jazz
+ARTISTS: None
+FAIL D3 artists cascade has Queen + Miles Davis
+PASS D5 mic buttons present on favourites (5 fields) | mics=5
+PASS 0 page errors (probe B)
+TOTAL B: 8 PASS / 3 FAIL

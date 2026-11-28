@@ -1,0 +1,13 @@
+PASS at live step | live
+LIVE PHASE: bd-phone bd-phase-input
+LIVE SELECTS: [{'fid': 'country', 'n': 13}, {'fid': 'province', 'n': 1}, {'fid': 'city', 'n': 1}]
+CITY: {'val': '__other', 'other': '__other', 'opts': ['', 'toronto', 'ottawa', 'mississauga']}
+CITY LIT: {'found': False}
+FAIL City type-in lights GOLD | {'found': False}
+PASS reached favorites | favorites
+FAV FIELDS: ['brand:?', 'brand-other:?', 'music:input', 'music-other:?', 'artists:?', 'artists-other:?', 'hobby:?', 'hobby-other:?', 'loveelse:?']
+FAIL D3 brand + hobby are native selects | ['brand:?', 'brand-other:?', 'music:input', 'music-other:?', 'artists:?', 'artists-other:?', 'hobby:?', 'hobby-other:?', 'loveelse:?']
+ARTISTS: no-select
+FAIL D3 artists cascade has Queen + Miles Davis | no-select
+PASS 0 page errors (probe C)
+TOTAL C: 3 PASS / 3 FAIL

@@ -1,0 +1,56 @@
+PASS D2 portal -> same-host cert | https://official-walkthrough-staging.nayapower.workers.dev/identity.html?name=Shawn
+FAIL D2 cert Enter -> same-host walk | https://official-walkthrough-staging.nayapower.workers.dev/identity.html?name=Shawn
+walk phone never built: Page.wait_for_selector: Timeout 15000ms exceeded.
+Call log:
+  - waiting for locator("#bdSingle .bd-phone[data-key]") to be visible
+    - waiting for "https://official-walkthrough-staging.nayapower.workers.dev/?walk=1&name=Shawn&alias=fix8probe2" navigation to finish...
+    - navigated to "https://official-walkthrough-staging.nayapower.workers.dev/?walk=1&name=Shawn&alias=fix8probe2"
+    - locator resolved to visible <div data-step="1" data-key="live" class="bd-phone bd-phase-input">…</div>
+
+PASS D2 walk step 1 is live | live
+ORDER: ['live', 'age_lang', 'gender', 'favorites', 'sports', 'skills', 'connect', 'motto', 'vision', 'goal', 'mission', 'love', 'dontlove', 'thing', 'promise', 'gift', 'benefit', 'unique', 'work', 'education', 'experience', 'achievements', 'values_stand', 'usefor', 'nayanet1', 'nayanet2']
+PASS D10 26 steps in order | n=26
+PASS D10 usefor index 23 | 23
+PASS R1 promise card block layout (no flex centring) | display=block justify=normal
+PASS R1 promise kicker top >= card top | kicker={'top': 274, 'bottom': 294, 'h': 20} card={'top': 254, 'bottom': 550, 'h': 296}
+PASS R1 promise heading fully inside card at scrollTop 0 | q={'top': 304, 'bottom': 337, 'h': 33} card={'top': 254, 'bottom': 550, 'h': 296}
+PASS R1 promise scrollTop 0 on reveal | scrollTop=0
+PASS R1 promise tail reachable: ex bottom <= card bottom at max scroll | ex_bottom=530 card_bottom=550
+PASS R1 promise last line above the Tap-the-ball note | ex_bottom=530 note_top=560
+PASS R1 unique card block layout (no flex centring) | display=block justify=normal
+PASS R1 unique kicker top >= card top | kicker={'top': 274, 'bottom': 294, 'h': 20} card={'top': 254, 'bottom': 550, 'h': 296}
+PASS R1 unique heading fully inside card at scrollTop 0 | q={'top': 304, 'bottom': 369, 'h': 65} card={'top': 254, 'bottom': 550, 'h': 296}
+PASS R1 unique scrollTop 0 on reveal | scrollTop=0
+PASS R1 unique tail reachable: ex bottom <= card bottom at max scroll | ex_bottom=530 card_bottom=550
+PASS R1 unique last line above the Tap-the-ball note | ex_bottom=530 note_top=560
+PASS R1 benefit card block layout (no flex centring) | display=block justify=normal
+PASS R1 benefit kicker top >= card top | kicker={'top': 274, 'bottom': 294, 'h': 20} card={'top': 254, 'bottom': 550, 'h': 296}
+PASS R1 benefit heading fully inside card at scrollTop 0 | q={'top': 304, 'bottom': 337, 'h': 33} card={'top': 254, 'bottom': 550, 'h': 296}
+PASS R1 benefit scrollTop 0 on reveal | scrollTop=0
+PASS R1 benefit tail reachable: ex bottom <= card bottom at max scroll | ex_bottom=530 card_bottom=550
+PASS R1 benefit last line above the Tap-the-ball note | ex_bottom=530 note_top=560
+PASS R1 goal short text clean (heading inside card) | q={'top': 304, 'bottom': 337, 'h': 33} card={'top': 254, 'bottom': 550, 'h': 296}
+PASS R1 gift short text clean (heading inside card) | q={'top': 304, 'bottom': 337, 'h': 33} card={'top': 254, 'bottom': 550, 'h': 296}
+PASS R1 work short text clean (heading inside card) | q={'top': 304, 'bottom': 337, 'h': 33} card={'top': 254, 'bottom': 550, 'h': 296}
+PASS R1 promise full example text present | et Naya Power, Naya Pro or Naya Max, you earn 50% of the income if you power up.
+PASS R1 benefit last line present | n have a 100% success rate. That's the whole point. You win.
+PASS R1 unique heading + tail present | “What makes you unique?”
+PASS R2 goal reveal: into what you're into
+PASS R2 goal reveal: old phrase gone
+PASS R3 goal reveal: D7 line present
+PASS R3 old false line gone from goal
+PASS R2 goal guide: into what you're into
+PASS R3 goal guide: D7 line present
+PASS R3 goal guide: old false line gone
+END: {"hired": {"top": 98, "bottom": 160}, "aff": {"top": 8, "bottom": 828}, "foot": {"top": 668, "bottom": 800}, "hiredText": "Congratulations, you\u2019re hired", "affText": "7:37\n5G\nCongratulations, you\u2019re hired\n\nYou\u2019re hired \u2014 and it doesn\u2019t cost you an"}
+PASS Keeper end screen hired visible above foot | hired={'top': 98, 'bottom': 160} foot={'top': 668, 'bottom': 800}
+FAIL Keeper end screen affiliate visible above foot | aff={'top': 8, 'bottom': 828} foot={'top': 668, 'bottom': 800}
+PASS 0 page errors at 390
+FAILED RESPONSES 390: [(503, 'https://official-walkthrough-staging.nayapower.workers.dev/agmt-b07.jpg'), (503, 'https://official-walkthrough-staging.nayapower.workers.dev/agmt-b12.jpg'), (503, 'https://official-walkthrough-staging.nayapower.workers.dev/agmt-b11.jpg'), (503, 'https://official-walkthrough-staging.nayapower.workers.dev/agmt-b00.jpg')]
+PASS No video in walk DOM at 390
+ORDER1440: ['live', 'age_lang', 'gender', 'favorites', 'sports', 'skills', 'connect', 'motto', 'vision', 'goal', 'mission', 'love', 'dontlove', 'thing', 'promise', 'gift', 'benefit', 'unique', 'work', 'education', 'experience', 'achievements', 'values_stand', 'usefor', 'nayanet1', 'nayanet2']
+PASS 1440 26 steps in order | n=26
+PASS 0 page errors at 1440
+FAILED RESPONSES 1440: []
+PASS No video in walk DOM at 1440
+TOTAL: 41 PASS / 2 FAIL

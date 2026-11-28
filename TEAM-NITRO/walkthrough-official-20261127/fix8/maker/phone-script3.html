@@ -1,0 +1,182 @@
+<script>
+/* BLACK DIAMOND PHONE 2026-11-28 — phone chrome logic, no walk state. v5:
+   ONE PHONE PER SCREEN, THE SETTINGS PHONE CLONED VERBATIM.
+   FIX5 (Shawn's voice call 2026-11-28 ~08:18-09:00 MST, ultra priority):
+   - PINK OUT: all writing white; outer boards lit WHITE around the edge;
+     inner boxes light in their own colour going down (purple, blue,
+     green, gold). No pink text, no pink ring, nowhere.
+   - REMOVED on every step: the series chin label, the enter label, the
+     kicker, step counters, the answer hint. Her picture
+     sits dead centre above the headline instead of the counter.
+   - PICTURE FIRST: a step with a picture opens on the picture alone; the
+     example rises over it after a couple of seconds, with an X to close
+     back to the picture; the I button reopens it; tap the ball to go in
+     and enter. (Replaces fix4's tap-1-flash / tap-2-advance.)
+   - I BUTTON, top right on every board: a real object, not a flat "i".
+     Tap it and the guide opens FULL SCREEN INSIDE THE PHONE (in frame,
+     never a pop-up): the easy steps first, then the example.
+   - VIDEO OUT entirely: no video step, no video site, no in-phone video.
+   - PHONE: battery FULL and green, no number in the corner; real
+     graphite foot; the ball press now lives on the inner jewel, so the
+     float animation can no longer swallow it (fix4 D1).
+   Runs BEFORE the harvested walk script. The walk engine calls
+   window.bdPhone.buildPhone(step, n, total) once per step, .reveal(phone,
+   q, answer, def, note) to raise the example, and .showEnd() on finish.
+   The ball IS Enter: in the pic/example phase it takes you in to enter;
+   in the input phase it moves you on. Info steps have no input — the
+   ball just moves on. Clock ticks live; battery is FULL green by design.
+   Pictures: window.BD_PICS maps pic keys to data URIs, harvested verbatim
+   from workspace/user/media_library/image/ (injected by build-official.mjs).
+   The ball: window.BD_BALL is the REAL marble-sphere image harvested
+   verbatim from Settings fix13 (--ball webp, 512x512, sha d5890238...),
+   set as the --ball CSS var — the Settings N, same setup, same ball.
+   The picture is a full-bleed layer BEHIND the input (position absolute,
+   never layout space) — the separation law.
+   NO POP-UPS, ever: the I guide, the end Info guide and the pricing
+   sheet are all full-screen views INSIDE the phone frame. */
+window.BD_PICS = /*__BD_PICS__*/;
+window.BD_BALL = /*__BD_BALL__*/;
+(function(){
+  try { document.documentElement.style.setProperty('--ball', 'url(' + window.BD_BALL + ')'); } catch(e){}
+  function $(id){ return document.getElementById(id); }
+  function tick(){
+    var d = new Date();
+    var h = d.getHours() % 12 || 12;
+    var m = ('0' + d.getMinutes()).slice(-2);
+    document.querySelectorAll('.bd-clock').forEach(function(c){ c.textContent = h + ':' + m; });
+  }
+  tick();
+  setInterval(tick, 15000);
+  /* FIX5 — battery FULL and green, always, by design. No number in the
+     corner. (The old navigator.getBattery read is gone: a real device
+     level is not the look — FULL green bars are.) */
+  /* FIX3/FIX4 — the orbit jewel and the end jewel are real faceted mini
+     diamonds (SVG), never a flat glyph. FIX5: deep purples only — the
+     light-lavender facet that read pink is gone. */
+  var ORBIT_JEWEL = '<svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="5,3 12,3 12,9 3,9" fill="#8e24aa"/><polygon points="12,3 19,3 21,9 12,9" fill="#6d28d9"/><polygon points="3,9 12,9 12,21" fill="#7e22ce"/><polygon points="12,9 21,9 12,21" fill="#4c1d95"/><polygon points="5,3 19,3 21,9 3,9" fill="none" stroke="rgba(255,255,255,.5)" stroke-width=".6"/></svg>';
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function ballHTML(){
+    return '<button class="fp-walk-enter bd-ball" type="button" aria-label="Enter"><span class="bd-orbit" aria-hidden="true"><span class="bd-orbit-jewel">' + ORBIT_JEWEL + '</span></span><span class="bd-ball-jewel"><span class="bd-ball-spin" aria-hidden="true"></span><span class="bd-ball-n">N</span></span></button>';
+  }
+  function guideHTML(step){
+    var ex = step.def || step.info || '';
+    return '<div class="bd-guide" hidden><div class="bd-guide-card"><button class="bd-guide-x" type="button" aria-label="Close">×</button><p class="bd-guide-kicker">How this one works</p><h2 class="bd-guide-q">This is the easiest one:</h2><ol class="bd-guide-steps"><li>Tap the ball to see the example.</li><li>Fill in your answer.</li><li>Tap the ball to go on to the next one.</li></ol>' + (ex ? '<p class="bd-guide-ex"><strong>Our example: </strong>' + esc(ex) + '</p>' : '') + '</div></div>';
+  }
+  function buildPhone(step, n, total){
+    var uid = 'P' + n;
+    var d = document.createElement('div');
+    d.className = 'bd-phone';
+    d.setAttribute('data-step', String(n));
+    d.setAttribute('data-key', step.key);
+    var picSrc = (step.pic && window.BD_PICS && window.BD_PICS[step.pic]) ? window.BD_PICS[step.pic] : '';
+    var bg = picSrc ? '<div class="bd-bgpic"><img alt="" src="' + picSrc + '"></div>' : '<div class="bd-bgpic"></div>';
+    var body = '<div class="bd-card"><img class="bd-face" src="/agmt-b06.png" alt="Naya"><h1 class="fp-walk-q">\u201C' + esc(step.q) + '\u201D</h1><div class="bd-info-text" hidden></div><textarea class="fp-walk-answer bd-answer" rows="4"></textarea><div class="bd-fields" hidden></div></div>';
+    d.innerHTML = '<div class="bd-inner">' + bg +
+      '<div class="bd-statusbar"><span class="bd-clock">9:41</span><span class="bd-status-right"><span class="bd-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="bd-5g">5G</span><svg class="bd-wifi" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#fff" d="M12 18.5c.8 0 1.5.7 1.5 1.5s-.7 1.5-1.5 1.5-1.5-.7-1.5-1.5.7-1.5 1.5-1.5zm0-4.2c1.9 0 3.6.8 4.9 2l-1.5 1.6c-.9-.9-2.1-1.4-3.4-1.4s-2.5.5-3.4 1.4L7.1 16.3c1.3-1.2 3-2 4.9-2zm0-4.3c3 0 5.8 1.2 7.8 3.2l-1.5 1.6c-1.6-1.6-3.8-2.6-6.3-2.6s-4.7 1-6.3 2.6L4.2 13.2C6.2 11.2 9 10 12 10z"/></svg><span class="bd-batt" aria-hidden="true"><i class="bd-batt-fill"></i></span></span></div>' +
+      '<div class="bd-walkhead"><img class="bd-walkhead-logo" src="/naya-emblem-cut.png" alt="NayaNET emblem"></div>' +
+      '<div class="bd-stage"><button class="bd-info-btn" type="button" aria-label="How this works">i</button><div class="bd-input">' + body + '</div>' +
+      '<div class="bd-reveal"><div class="bd-reveal-card"><button class="bd-reveal-x" type="button" aria-label="Close the example">×</button><p class="bd-reveal-kicker">Our example</p><h2 class="bd-reveal-q"></h2><p class="bd-reveal-a"></p><p class="bd-reveal-ex"></p></div><p class="bd-reveal-note">Tap the ball to go in and enter.</p></div></div>' +
+      '<div class="bd-foot">' + ballHTML() + '<div class="bd-foot-arrows"><button class="fp-walk-navbtn bd-arrow" id="fpWalkBack" type="button" aria-label="Back">&lsaquo;</button><button class="bd-arrow bd-next" id="fpWalkNext" type="button" aria-label="Next">&rsaquo;</button></div></div>' + guideHTML(step) +
+      '</div>';
+    var ball = d.querySelector('.bd-ball');
+    var nEl = d.querySelector('.bd-ball-n');
+    /* Tap the N peeks the picture (hold to peek); tap the ball enters. */
+    if (nEl) {
+      nEl.addEventListener('pointerdown', function(e){ e.stopPropagation(); d.classList.add('bd-peeking'); });
+      ['pointerup','pointerleave','pointercancel'].forEach(function(ev){ nEl.addEventListener(ev, function(){ d.classList.remove('bd-peeking'); }); });
+    }
+    if (ball) ball.addEventListener('click', function(){
+      d.classList.remove('bd-peeking');
+      if (window.bdPhone && window.bdPhone.onBall) window.bdPhone.onBall(d, step, n);
+      ball.classList.remove('bd-spun'); void ball.offsetWidth; ball.classList.add('bd-spun');
+    });
+    /* FIX5 — the I button: full-screen guide INSIDE the phone. */
+    var infoBtn = d.querySelector('.bd-info-btn');
+    var guide = d.querySelector('.bd-guide');
+    if (infoBtn && guide) infoBtn.addEventListener('click', function(){ guide.hidden = false; });
+    var guideX = d.querySelector('.bd-guide-x');
+    if (guideX && guide) guideX.addEventListener('click', function(){ guide.hidden = true; });
+    /* FIX5 — the example's X closes back to the picture (pic phase) or
+       back to the input (input phase) — reveal() only ever ADDS the
+       overlay; the X only ever removes it. */
+    var revX = d.querySelector('.bd-reveal-x');
+    if (revX) revX.addEventListener('click', function(){ d.classList.remove('bd-revealed'); });
+    return d;
+  }
+  function reveal(phone, q, answer, def, note){
+    if (!phone) return;
+    var qEl = phone.querySelector('.bd-reveal-q'), aEl = phone.querySelector('.bd-reveal-a'), exEl = phone.querySelector('.bd-reveal-ex'), nEl = phone.querySelector('.bd-reveal-note');
+    if (qEl) qEl.textContent = '\u201C' + q + '\u201D';
+    if (aEl) { aEl.textContent = answer || ''; aEl.hidden = !answer; }
+    if (exEl) {
+      exEl.textContent = '';
+      if (def) {
+        var s = document.createElement('strong');
+        s.textContent = 'Our example: ';
+        exEl.appendChild(s);
+        exEl.appendChild(document.createTextNode(def));
+        exEl.hidden = false;
+      } else { exEl.hidden = true; }
+    }
+    if (nEl && note) nEl.textContent = note;
+    /* FIX8 R1 — every reveal starts at the top: scrollTop 0 = heading visible. */
+    var card = phone.querySelector('.bd-reveal-card'); if (card) card.scrollTop = 0;
+    phone.classList.add('bd-revealed');
+    var r = phone.querySelector('.bd-reveal');
+    if (r) { r.classList.remove('bd-anim'); void r.offsetWidth; r.classList.add('bd-anim'); }
+  }
+  function unreveal(phone){ if (phone) phone.classList.remove('bd-revealed'); }
+  function showEnd(){
+    document.querySelectorAll('#bdSingle video').forEach(function(v){ try { v.pause(); v.removeAttribute('src'); v.load(); } catch(e){} });
+    var w = $('bdSingle'); if (w) w.hidden = true;
+    var e = $('bdEndPhone'); if (e) e.hidden = false;
+    /* The ball stays on the end screen — the foot is never hollow. */
+  }
+  /* FIX5 — the pricing sheet jumps up IN FRAME as soon as they tap
+     "See my world": full-screen inside the end phone, never a pop-up.
+     "Continue to my world" takes them right into the Hub; "See plans &
+     pricing" opens the pricing page. */
+  function showPricing(){
+    var sheet = $('fpWalkPricingSheet');
+    if (sheet) sheet.hidden = false;
+  }
+  function hidePricing(){
+    var sheet = $('fpWalkPricingSheet');
+    if (sheet) sheet.hidden = true;
+  }
+  window.bdPhone = { buildPhone: buildPhone, reveal: reveal, unreveal: unreveal, showEnd: showEnd, showPricing: showPricing, hidePricing: hidePricing, tick: tick, onBall: null };
+  var endBall = $('fpWalkEnter');
+  if (endBall) endBall.addEventListener('click', function(){
+    endBall.classList.remove('bd-spun'); void endBall.offsetWidth; endBall.classList.add('bd-spun');
+  });
+  /* FIX5 — the share-plus button beside their link: share it on social
+     media (native share sheet where the phone offers it), else copy the
+     link. No "copy my answers" button, no copy button beside the link. */
+  var shareBtn = $('fpWalkShare');
+  if (shareBtn) shareBtn.addEventListener('click', function(){
+    var real = '';
+    try {
+      var linkEl = $('fpWalkLink');
+      real = (linkEl && linkEl.getAttribute('data-real')) || (linkEl ? linkEl.textContent : '');
+    } catch(e){}
+    function done(){ var t = shareBtn.textContent; shareBtn.textContent = 'Shared'; setTimeout(function(){ shareBtn.textContent = t; }, 1200); }
+    if (navigator.share && real) { navigator.share({url: real}).then(done, function(){ done(); }); }
+    else if (navigator.clipboard && navigator.clipboard.writeText && real) { navigator.clipboard.writeText(real).then(done, done); }
+    else { done(); }
+  });
+  /* FIX5 — the end page's Info button: the same full-screen in-frame
+     guide pattern as the I button — it explains it all. */
+  var endInfo = $('fpWalkInfoBtn');
+  var endGuide = $('fpWalkEndGuide');
+  if (endInfo && endGuide) endInfo.addEventListener('click', function(){ endGuide.hidden = false; });
+  var endGuideX = $('fpWalkEndGuideX');
+  if (endGuideX && endGuide) endGuideX.addEventListener('click', function(){ endGuide.hidden = true; });
+  /* FIX5 — the pricing sheet's buttons. */
+  var sheetClose = $('fpWalkSheetX');
+  if (sheetClose) sheetClose.addEventListener('click', hidePricing);
+  var sheetWorld = $('fpWalkSheetWorld');
+  if (sheetWorld) sheetWorld.addEventListener('click', function(){ window.location.href = 'https://nayanet.app/hub'; });
+  var sheetPlans = $('fpWalkSheetPlans');
+  if (sheetPlans) sheetPlans.addEventListener('click', function(){ window.location.href = (window.PRICING_URL || 'https://naya-model-pricing.nayapower.workers.dev/'); });
+})();
+</script>
