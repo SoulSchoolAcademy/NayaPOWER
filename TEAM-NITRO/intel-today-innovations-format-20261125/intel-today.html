@@ -905,12 +905,6 @@ button.ib-n{transition:transform .18s ease,box-shadow .18s ease,filter .18s ease
 }
 @media(max-width:900px){
 #screen-cover .pm-side-b{position:static}
-/* FIX14 (C) — GO IN shows ONE board at a time, like the walk: when the viewer opens the deck, only the main board (slot A) shows. The count board (slot B, "Skill N of M today · SN-… · N of 93 in all") and the centre art column (slot C, "In a nutshell — …") are hidden, so no count and no prefix can appear. */
-body.intel-goin #screen-slide #slideBoardsB{display:none}
-body.intel-goin #screen-slide .pm-art{display:none}
-/* FIX14 (F) — the cover must not scroll into emptiness, and its header stays: the cover panel never scrolls, and the INTEL TODAY header sticks to the top of the panel. */
-#screen-cover .panel-body{overflow-y:hidden}
-#screen-cover .pm-top{position:sticky;top:0;z-index:6}
 #screen-cover .pm-side-b .side-actions{position:absolute;top:28px;left:50%;transform:translateX(-50%);z-index:7;margin:0}
 }
 
@@ -1562,7 +1556,15 @@ body.intel-goin #screen-slide .pm-art{display:none}
 .intel-nwalk::before{content:"";position:absolute;inset:-14px;border-radius:50%;border:2px solid rgba(255,255,255,.55);box-shadow:0 0 18px rgba(255,255,255,.35),inset 0 0 18px rgba(255,255,255,.18);pointer-events:none}
 .intel-nwalk::after{content:"";position:absolute;inset:-14px;border-radius:50%;border:2px solid transparent;border-top-color:#a855f7;border-right-color:#8e24aa;opacity:1;box-shadow:none;animation:fix9orbit 90s linear infinite;pointer-events:none}
 #intelViewer .intel-nwalk:active{transform:scale(.93) !important}
-/* FIX14 (A) — the N is in-flow, never sticky: a sticky N floats over the heading and the first line whenever the board is taller than a short scrollport (573x349: 16px over the heading, 52px over the first line, on every board). Static, it sits below the text in the flow at every width and height — the reader scrolls the body to it, and it can never cover text. At 390x844 and 1440x900 the board fits, so the N sits in exactly the same place as before. */ .intel-sec .intel-nwalk{align-self:center;margin:16px 0 4px;position:static}
+/* FIX14 (A) — the N is sticky EXCEPT at short heights, where it is static (see the max-height:560px block): a sticky N floats over the heading (16px) and the first line (52px) whenever the board is taller than a short scrollport (573x349, on every board). At 390x844 and 1440x900 the board fits the port, the sticky N sits below the text exactly as before, and the 8-section walk works with scrollTop 0 — so sticky stays there. */ .intel-sec .intel-nwalk{align-self:center;margin:16px 0 4px;position:sticky;bottom:8px;z-index:3}
+/* FIX14 (C) — GO IN shows ONE board at a time, like the walk: when the viewer opens the deck, only the main board (slot A) shows. The count board (slot B, "Skill N of M today · SN-… · N of 93 in all") and the centre art column (slot C, "In a nutshell — …") are hidden, so no count and no prefix can appear. TOP LEVEL — must not sit inside any @media block, or wide viewports lose it. */
+body.intel-goin #screen-slide #slideBoardsB{display:none}
+body.intel-goin #screen-slide .pm-art{display:none}
+/* FIX14 (E) — the active button's ".intel-daybtn.active span{font-weight:700}" (0,2,1) beats the digit rule (0,2,0), so the selected tile's digit stayed 700. This (0,3,1) restores the 800 weight on the selected digit too. */
+.intel-daybtn.active .intel-daynum .dt{font-weight:800}
+/* FIX14 (F) — the cover must not scroll into emptiness, and its header stays: the cover panel never scrolls, and the INTEL TODAY header sticks to the top of the panel. TOP LEVEL — must not sit inside any @media block. */
+#screen-cover .panel-body{overflow-y:hidden}
+#screen-cover .pm-top{position:sticky;top:0;z-index:6}
 /* FIX11 (a) — the ‹ › arrows live IN the frame: two chevron buttons, direct children of #intelViewer, mid-height at the left/right edges, above the board, wired to the same note-stepping as the ‹ › chevrons. The deck's bottom arrows sit behind the viewer; these are the arrows the reader can reach for the whole walk. */
 #intelViewer .intel-chev{position:absolute;top:50%;z-index:6;width:52px;height:52px;min-height:52px;padding:0;border-radius:50%;font-size:30px;line-height:1;color:#fff;border:2px solid var(--sc,#8e24aa);background:linear-gradient(135deg,#17171f,#050607 70%);box-shadow:0 8px 18px rgba(0,0,0,.6),0 0 16px -2px var(--sc,#8e24aa);transform:translateY(-50%)}
 #intelViewer .intel-chev--prev{left:calc(var(--bw) + 8px)} /* FIX12 (D1): inside the frame, clear of the ornate side border */
@@ -1636,8 +1638,7 @@ body.intel-viewer-open .daybar{visibility:hidden}
 .intel-matrix .intel-actions .naya-btn,.intel-controls .naya-btn{height:44px;min-height:44px}
 .intel-controls{padding:2px 8px;margin-bottom:0}
 .intel-sec{min-height:180px !important;padding-bottom:8px}
-.intel-sec .intel-nwalk{margin:8px 0 4px}
-/* FIX14 (A) — the N is static now (see the FIX14 note at the .intel-nwalk rule): no stick, so it can never float over the heading or first line at short heights; the body scrolls to it. */
+.intel-sec .intel-nwalk{margin:8px 0 4px;position:static} /* FIX14 (A) — at short heights ONLY the N is static, never sticky: in an 84px scrollport a sticky N floats over the heading and first line on every board. Static, it sits below the text in the flow and can never cover it; the body scrolls to it (scrollH 224 vs clientH 84 at 573x349) and a real tap after a body scroll advances the walk. */
 .intel-nwalk{width:76px !important;height:76px !important;min-height:76px !important;font-size:36px !important}
 /* FIX12 (D3) — short-height progress margin goes with the caption. */
 }
