@@ -1512,7 +1512,7 @@ button.ib-n{transition:transform .18s ease,box-shadow .18s ease,filter .18s ease
    (the frame's own .daybar header, filled with the six Intel days, fold
    defeated in JS + CSS so it stays up); the Hub viewer board as ONE 16:9
    board, one section at a time, going IN; a dropdown top-right for the day's
-   notes; two obvious controls — GO DEEPER (in) and NEXT NOTE (across). */
+   notes; two obvious controls — GO DEEPER (in) and the ‹ › chevrons (across). */
 .daybar .official-headliner{display:none}
 .daybar{max-height:none}
 .daybar.folded{max-height:none !important;padding:10px 16px 11px !important;opacity:1 !important;transform:none !important;pointer-events:auto !important;border-bottom-color:rgba(87,182,255,.5) !important}
@@ -1549,7 +1549,7 @@ button.ib-n{transition:transform .18s ease,box-shadow .18s ease,filter .18s ease
 .intel-dayicon::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1.5px solid transparent;border-top-color:var(--dc,#8e24aa);border-right-color:var(--dc,#8e24aa);animation:fix9orbit 90s linear infinite}
 .intel-daybtn:nth-child(even) .intel-dayicon::after{animation-direction:reverse}
 @keyframes fix9orbit{to{transform:rotate(360deg)}}
-.intel-dayname{font-size:17px;line-height:1.1;color:#fff;letter-spacing:.02em}
+.intel-dayname{font-size:17px;line-height:1.1;color:var(--dc,#8e24aa);letter-spacing:.02em} /* FIX12c: the SUN/MON short form in the day colour, as in his set */
 .intel-daynum{display:flex;gap:2px;justify-content:center}
 .intel-daynum .dt{min-width:17px;height:22px;padding:0 2px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#17171f,#050607 70%);border:1.5px solid var(--dtc,#fff);border-radius:5px;color:#fff;font-size:17px;line-height:1;font-weight:700;box-shadow:0 2px 6px rgba(0,0,0,.5)}
 /* FIX10 AMENDMENT — THE N IN THE MIDDLE OF THE BOARD (Shawn, voice call 2026-11-27 ~19:47 MST): the locked Settings N — black marble centre, brushed aluminum ring, purple arc/flow around the edge, on the graphite board; middle glow toned down a tad; one more layer behind it, the iconic logo frame, so it reads as real jewelry. Harvested, not invented: the brushed-aluminum conic ring is this file's own .orb-wrap.jewel::before gradient verbatim; the obsidian ball (radial top-left light, white rim, purple glow) is the settings file's .pc-hub-orb verbatim; the purple flow arc spins on this file's own fix9orbit. One N only — it is moved into the section board on every render and is disabled on the last section, where there is nowhere further in. */
@@ -1558,7 +1558,7 @@ button.ib-n{transition:transform .18s ease,box-shadow .18s ease,filter .18s ease
 .intel-nwalk::after{content:"";position:absolute;inset:-14px;border-radius:50%;border:2px solid transparent;border-top-color:#a855f7;border-right-color:#8e24aa;opacity:1;box-shadow:none;animation:fix9orbit 90s linear infinite;pointer-events:none}
 #intelViewer .intel-nwalk:active{transform:scale(.93) !important}
 .intel-sec .intel-nwalk{align-self:center;margin:16px 0 4px;position:sticky;bottom:8px;z-index:3}
-/* FIX11 (a) — the ‹ › arrows live IN the frame: two chevron buttons, direct children of #intelViewer, mid-height at the left/right edges, above the board, wired to the same note-stepping as PREV/NEXT NOTE. The deck's bottom arrows sit behind the viewer; these are the arrows the reader can reach for the whole walk. */
+/* FIX11 (a) — the ‹ › arrows live IN the frame: two chevron buttons, direct children of #intelViewer, mid-height at the left/right edges, above the board, wired to the same note-stepping as the ‹ › chevrons. The deck's bottom arrows sit behind the viewer; these are the arrows the reader can reach for the whole walk. */
 #intelViewer .intel-chev{position:absolute;top:50%;z-index:6;width:52px;height:52px;min-height:52px;padding:0;border-radius:50%;font-size:30px;line-height:1;color:#fff;border:2px solid var(--sc,#8e24aa);background:linear-gradient(135deg,#17171f,#050607 70%);box-shadow:0 8px 18px rgba(0,0,0,.6),0 0 16px -2px var(--sc,#8e24aa);transform:translateY(-50%)}
 #intelViewer .intel-chev--prev{left:calc(var(--bw) + 8px)} /* FIX12 (D1): inside the frame, clear of the ornate side border */
 #intelViewer .intel-chev--next{right:calc(var(--bw) + 8px)} /* FIX12 (D1): inside the frame, clear of the ornate side border */
@@ -3493,16 +3493,15 @@ current = 0; renderSlide(); show('cover');
       <button class="naya-btn" id="intelShare" type="button" aria-label="Share this note">SHARE</button>
       <button class="naya-btn" id="intelSave" type="button" aria-pressed="false">SAVE</button>
     </div>
+    <!-- FIX12b (09:42 — FOUR BACK/FORWARD BUTTONS GO): the viewer had two Back/Forward pairs — the PREV/NEXT NOTE buttons AND the middle ‹ › chevrons. The outer pair goes; ONLY the middle ‹ › pair steps between notes now. GO DEEPER (go in), GO IN (the deck door) and Close stay — they are not Back/Forward. -->
     <div class="intel-controls">
-      <button class="naya-btn" id="intelBack" type="button">← PREV NOTE</button>
       <button class="naya-btn" id="intelDeeper" type="button">GO DEEPER ▾</button>
-      <button class="naya-btn" id="intelNext" type="button">NEXT NOTE →</button>
       <button class="naya-btn" id="intelGoIn" type="button" aria-label="Go in — the full presentation behind this board">GO IN ▸</button>
       <button class="naya-btn intel-close" id="intelClose" type="button">Close</button>
     </div>
     <div id="intelViewerBody"><button class="naya-btn intel-nwalk" id="intelNWalk" type="button" aria-label="Go deeper with the N — tap to go in">N</button></div>
     <!-- FIX12 (D3): the visible count/caption line ("Note X of Y today · Section N of 8 — In a nutshell") is gone — it sat below the board. One board, In a nutshell readable on it, nothing else cluttering it. The position lives only in the board's aria-label. -->
-    <p class="intel-endhint" id="intelEndHint" hidden>That’s the whole note — tap NEXT NOTE for the next one.</p>
+    <p class="intel-endhint" id="intelEndHint" hidden>That’s the whole note — tap › for the next one.</p> <!-- FIX12b: the hint names the ‹ › pair now — there is no NEXT NOTE button any more. -->
   </div>
 </div>
 <script>
@@ -3600,30 +3599,22 @@ function intelRenderSection(push){
   if(secEl)secEl.setAttribute('aria-label','Note '+(ni+1)+' of '+notes.length+' today · Section '+(vSec+1)+' of '+vWalk.length+' — '+sec.label);
   var deeper=document.getElementById('intelDeeper');
   if(deeper)deeper.disabled=vSec>=vWalk.length-1;
-  var next=document.getElementById('intelNext');
-  if(next){
-    var lastDay='2026-11-30';
-    if(ni>=0&&ni<notes.length-1){next.disabled=false;next.textContent='NEXT NOTE →';}
-    else if(day&&day!==lastDay){next.disabled=false;next.textContent='NEXT DAY →';}
-    else{next.disabled=true;next.textContent='NEXT NOTE →';}
-  }
+  /* FIX12b (09:42 — ONE ‹ › PAIR): the PREV/NEXT NOTE buttons are gone, so the step state is computed here once and drives the chevrons directly. Same midnight crossings, same last-day rule as the old button code. */
+  var __lastDay2='2026-11-30';
+  var __hasNext=(ni>=0&&ni<notes.length-1)||(day&&day!==__lastDay2);
+  var __nextDay=(ni<0||ni>=notes.length-1)&&(day&&day!==__lastDay2);
+  var __hasPrev=false;
+  if(ni>0){__hasPrev=true;}
+  else{var __dys=window.__INTEL_DAYS__||[];for(var k=0;k<__dys.length;k++){if(__dys[k].date===day){for(var m=k-1;m>=0;m--){if(intelNotesOfDay(__dys[m].date).length){__hasPrev=true;break;}}break;}}}
   var hint=document.getElementById('intelEndHint');
-  if(hint){hint.hidden=vSec<vWalk.length-1;if(vSec>=vWalk.length-1){var __nx=document.getElementById('intelNext');if(__nx&&__nx.disabled)hint.textContent='That\u2019s the whole note \u2014 tap PREV NOTE for the previous one.';else if(__nx&&__nx.textContent.indexOf('DAY')>=0)hint.textContent='That\u2019s the whole note \u2014 tap NEXT DAY for the next day.';else hint.textContent='That\u2019s the whole note \u2014 tap NEXT NOTE for the next one.';}}
-  var backBtn=document.getElementById('intelBack'); /* FIX10 AMENDMENT: the arrows step between notes — BACK is PREV NOTE (PREV DAY when it crosses to the previous day's last note), disabled when there is no earlier note anywhere. */
-  if(backBtn){
-    var hasPrev=false, prevDay=false;
-    if(ni>0){hasPrev=true;}
-    else{var dys=window.__INTEL_DAYS__||[];for(var k=0;k<dys.length;k++){if(dys[k].date===day){for(var m=k-1;m>=0;m--){if(intelNotesOfDay(dys[m].date).length){hasPrev=true;prevDay=true;break;}}break;}}}
-    backBtn.disabled=!hasPrev;
-    backBtn.textContent=prevDay?'← PREV DAY':'← PREV NOTE';
-  }
+  if(hint){hint.hidden=vSec<vWalk.length-1;if(vSec>=vWalk.length-1){if(!__hasNext)hint.textContent='That\u2019s the whole note \u2014 tap \u2039 for the previous one.';else if(__nextDay)hint.textContent='That\u2019s the whole note \u2014 tap \u203a for the next day.';else hint.textContent='That\u2019s the whole note \u2014 tap \u203a for the next one.';}}
   /* FIX11 (c) — THE END BOARD: the walk ends on the last note of the last day (Mon Nov 30, note 13 of 13) at section 8. There is no second panel (Amendment 1: one board) — the last board IS the end board: its N stops being "go deeper" and becomes "Back to the beginning", enabled and fully visible, and the hint says so. */
   var __lastDay=(window.__INTEL_DAYS__||[]).slice(-1)[0];var __lastDate=__lastDay?__lastDay.date:'2026-11-30';
   var __walkEnd=(day===__lastDate&&ni===notes.length-1&&vSec>=vWalk.length-1);window.__intelWalkEnd=__walkEnd;
   if(nw&&secEl){if(__walkEnd){nw.disabled=false;nw.classList.add('intel-end-n');nw.setAttribute('aria-label','Back to the beginning \u2014 tap to return to the cover');}else{nw.classList.remove('intel-end-n');nw.setAttribute('aria-label','Go deeper with the N \u2014 tap to go in');nw.disabled=vSec>=vWalk.length-1;}}
   if(__walkEnd){var __hh=document.getElementById('intelEndHint');if(__hh){__hh.hidden=false;__hh.textContent='That\u2019s the whole week \u2014 tap the N to go back to the beginning.';}}
-  var __cp=document.getElementById('intelChevPrev');if(__cp)__cp.disabled=!!(backBtn&&backBtn.disabled);
-  var __cn=document.getElementById('intelChevNext');if(__cn)__cn.disabled=!!(next&&next.disabled);
+  var __cp=document.getElementById('intelChevPrev');if(__cp)__cp.disabled=!__hasPrev; /* FIX12b: chevron state from the computed step state, not from the removed buttons. */
+  var __cn=document.getElementById('intelChevNext');if(__cn)__cn.disabled=!__hasNext;
   var __gi=document.getElementById('intelGoIn');if(__gi)__gi.disabled=intelDeckIndex(currentSn)<0; /* FIX12 (D5): GO IN is live only when this note has a deck slide to go to. */
   intelDayBarSync();
   updateChrome();
@@ -3665,10 +3656,7 @@ function intelShowEmptyDay(date){
   saveBtn.textContent='SAVE';saveBtn.setAttribute('aria-pressed','false');saveBtn.setAttribute('aria-label','Save to your Smart List');
   var deeper=document.getElementById('intelDeeper');
   if(deeper)deeper.disabled=true;
-  var next=document.getElementById('intelNext');
-  if(next){next.disabled=true;next.textContent='NEXT NOTE \u2192';}
-  var back0=document.getElementById('intelBack');
-  if(back0){back0.disabled=true;back0.textContent='← PREV NOTE';} /* FIX10 AMENDMENT: an empty day has no notes — both arrows disabled. */
+  /* FIX12b: the PREV/NEXT NOTE lines go with the buttons — on an empty day the chevrons below are disabled and GO IN is disabled. */
   var __cp0=document.getElementById('intelChevPrev');if(__cp0)__cp0.disabled=true;
   var __cn0=document.getElementById('intelChevNext');if(__cn0)__cn0.disabled=true; /* FIX11 (a): the in-frame chevrons mirror the arrows — disabled on a no-note day. */
   var __gi0=document.getElementById('intelGoIn');if(__gi0)__gi0.disabled=true; /* FIX12 (D5): an empty day has no note, nowhere to go in to. */
@@ -3732,7 +3720,7 @@ document.addEventListener('click',function(e){
   if(g.day){var ns=intelNotesOfDay(g.day);if(ns.length){openViewer(ns[0].sn);return;}}
 },true);
 /* FIX11 (g) — the matrix-button click handler is gone with the button: it opened the note dialog, not a matrix. */
-/* FIX11 (a) — ONE step implementation. The PREV/NEXT NOTE buttons, the in-frame ‹ › chevrons and the ← → keys all call these two functions, so the arrows can never disagree with the buttons again. Copied verbatim from the fix10 amendment handlers (same midnight crossings, same In-a-nutshell landings). */
+/* FIX11 (a) — ONE step implementation. The in-frame ‹ › chevrons and the ← → keys all call these two functions, so the arrows can never disagree with the buttons again. Copied verbatim from the fix10 amendment handlers (same midnight crossings, same In-a-nutshell landings). */
 function intelStepPrev(){if(!currentSn)return;var day=intelDayOf(currentSn);var notes=intelNotesOfDay(day);var ni=-1;for(var i=0;i<notes.length;i++){if(notes[i].sn===currentSn)ni=i;}if(ni>0){intelGoNote(notes[ni-1].sn,true);return;}var days=window.__INTEL_DAYS__||[];for(var j=days.length-1;j>0;j--){if(days[j].date===day){var prv=intelNotesOfDay(days[j-1].date);if(prv.length){intelGoNote(prv[prv.length-1].sn,true);}return;}}}
 function intelStepNext(){if(!currentSn)return;var day=intelDayOf(currentSn);var notes=intelNotesOfDay(day);var ni=-1;for(var i=0;i<notes.length;i++){if(notes[i].sn===currentSn)ni=i;}if(ni>=0&&ni<notes.length-1){intelGoNote(notes[ni+1].sn,true);return;}var days=window.__INTEL_DAYS__||[];for(var j=0;j<days.length-1;j++){if(days[j].date===day){var nxt=intelNotesOfDay(days[j+1].date);if(nxt.length){intelGoNote(nxt[0].sn,true);}return;}}}
 /* FIX12 (D5) — GO IN helpers: the deck slide index for a note, and the door itself. GROUPS is the deck's groups (window.__INTEL_GROUPS__); a note group carries its sn. On failure the viewer re-opens on the same note, so the reader is never stranded. */
@@ -3743,7 +3731,8 @@ window.__intelStepPrev=intelStepPrev;window.__intelStepNext=intelStepNext;
 (function(){
   var WD=['SUN','MON','TUE','WED','THU','FRI','SAT'];var WDF=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];var WC=['#8e24aa','#c2410c','#d4a017','#0f52ba','#07925f','#c62828','#3f51b5'];
   /* FIX9 D3 — THE WEEKDAY ICON SET, one shared component (same markup/CSS in Intel Today, the calendar, and Daily Reports — take it verbatim, never a different icon per page). One jewel per day, flowing energy around it (the orbit ring in CSS), each its own glyph: Sun = sun, Mon = crescent moon, Tue = Mars arrow, Wed = messenger wings, Thu = hammer, Fri = heart, Sat = ringed planet. */
-  var DAY_ICONS=['<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></g></svg>','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13.5A8.5 8.5 0 1 1 10.5 4 6.8 6.8 0 0 0 20 13.5Z" fill="currentColor"/></svg>','<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="15" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13.5 10.5 21 3M16 3h5v5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>','<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="14" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7.5 11.5 2 7v4l4 2M16.5 11.5 22 7v4l-4 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v6H3zM10.5 10h3v9a1.5 1.5 0 0 1-3 0z" fill="currentColor"/></svg>','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C7 16.5 2.5 13 2.5 8.8 2.5 5.9 4.8 4 7.4 4c1.9 0 3.5 1 4.6 2.6C13.1 5 14.7 4 16.6 4c2.6 0 4.9 1.9 4.9 4.8 0 4.2-4.5 7.7-9.5 12.2Z" fill="currentColor"/></svg>','<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5.5" fill="currentColor"/><ellipse cx="12" cy="12" rx="10" ry="3.2" fill="none" stroke="currentColor" stroke-width="2" transform="rotate(-18 12 12)"/></svg>'];
+  /* FIX12c (09:49-09:51 — DAY ICONS, THE SET HE SHOWED): Sun violet crown · Mon amber moon · Tue golden sun · Wed sapphire wave · Thu emerald heart · Fri ruby peak · Sat indigo eye. White line glyphs in the file's own 24x24 stroke style; the disc, rim, orbit and digit tiles are untouched. */
+  var DAY_ICONS=['<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16.5 5.5 9 9.5 12.5 12 7 14.5 12.5 18.5 9 20 16.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13.5A8.5 8.5 0 1 1 10.5 4 6.8 6.8 0 0 0 20 13.5Z" fill="currentColor"/></svg>','<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></g></svg>','<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3.5 9.5Q6 7 8.5 9.5T13.5 9.5T18.5 9.5"/><path d="M3.5 14.5Q6 12 8.5 14.5T13.5 14.5T18.5 14.5"/></g></svg>','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C7 16.5 2.5 13 2.5 8.8 2.5 5.9 4.8 4 7.4 4c1.9 0 3.5 1 4.6 2.6C13.1 5 14.7 4 16.6 4c2.6 0 4.9 1.9 4.9 4.8 0 4.2-4.5 7.7-9.5 12.2Z" fill="currentColor"/></svg>','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 17.5 9 7.5l3.5 5 2.5-3 5.5 8Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12C5.5 7.5 8.5 6 12 6s6.5 1.5 9.5 6c-3 4.5-6 6-9.5 6S5.5 16.5 2.5 12Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.8" fill="none" stroke="currentColor" stroke-width="2"/></svg>'];
   var DIGIT_COLORS={'0':'#ffffff','1':'#c62828','2':'#c2410c','3':'#d4a017','4':'#07925f','5':'#0e7490','6':'#3f51b5','7':'#8e24aa','8':'#6d28d9','9':'#a21caf'}; /* FIX9 D1c — the digit-tile colours (§4 law: a digit's colour is its digit's colour). */
   function buildBar(host){
     if(!host)return;
@@ -3787,8 +3776,7 @@ window.__intelStepPrev=intelStepPrev;window.__intelStepNext=intelStepNext;
     if(b)intelGoDay(b.getAttribute('data-date'));
   });
   /* FIX10 AMENDMENT (Shawn, voice call 2026-11-27 ~19:49 MST — SIMPLIFICATION): the arrows go back and forth through the day's smart notes, viewing the In a nutshells one by one. BACK is the previous note of the day at its In a nutshell; at the first note of a day it steps to the previous day's last note. The N is the only way IN — BACK never walks sections, and closing the viewer is the Close button's job. */
-  var back=document.getElementById('intelBack');
-  if(back)back.addEventListener('click',function(){intelStepPrev();}); /* FIX11 (a): one step implementation — the button, the chevrons and the keyboard all call it. */
+  /* FIX12b: the PREV NOTE button handler goes with the button — the ‹ chevron and the ← key are the only step-back paths now. */
   var deeper=document.getElementById('intelDeeper');
   if(deeper)deeper.addEventListener('click',function(){
     var m=MATRIX[currentSn];if(!m)return;
@@ -3800,17 +3788,16 @@ window.__intelStepPrev=intelStepPrev;window.__intelStepNext=intelStepNext;
     var m=MATRIX[currentSn];if(!m)return;
     if(vSec<vWalk.length-1){vSec++;intelRenderSection(true);}
   });
-  var next=document.getElementById('intelNext');
-  if(next)next.addEventListener('click',function(){intelStepNext();}); /* FIX11 (a): one step implementation — the button, the chevrons and the keyboard all call it. */
+  /* FIX12b: the NEXT NOTE button handler goes with the button — the › chevron and the → key are the only step-forward paths now. */
   var goIn=document.getElementById('intelGoIn');
   if(goIn)goIn.addEventListener('click',function(){intelGoIn();}); /* FIX12 (D5): GO IN inside the dialog — the deck slide behind this board. */
-  /* FIX12 (D5) — the chevrons step on POINTERDOWN, so the step happens at the press no matter where the release lands. The click handler stays for keyboard/AT activation and is deduped within 600ms, so one press steps exactly once. */
-  var __chevSteppedAt=0;
-  function intelChevStep(dir,ev){if(ev&&ev.preventDefault)ev.preventDefault();var now=Date.now();if(now-__chevSteppedAt<600)return;__chevSteppedAt=now;if(dir>0)intelStepNext();else intelStepPrev();}
+  /* FIX12b — chevron dedupe WITHOUT a time window (probe: 40 taps at ~250ms apart stepped only 21 times under the 600ms window). Exact flag: a pointerdown step sets it; the click that follows the SAME press swallows itself once and clears it; a 1000ms backstop clears a stale flag when no click follows. Keyboard/AT clicks (no pointerdown) always step. */
+  var __chevStepped=false;
+  function intelChevStep(dir,ev,fromPointer){if(ev&&ev.preventDefault)ev.preventDefault();if(fromPointer){if(__chevStepped)return;__chevStepped=true;setTimeout(function(){__chevStepped=false;},1000);}else if(__chevStepped){__chevStepped=false;return;}if(dir>0)intelStepNext();else intelStepPrev();}
   var chevP=document.getElementById('intelChevPrev');
-  if(chevP){chevP.addEventListener('pointerdown',function(e){intelChevStep(-1,e);});chevP.addEventListener('click',function(e){intelChevStep(-1,e);});}
+  if(chevP){chevP.addEventListener('pointerdown',function(e){intelChevStep(-1,e,true);});chevP.addEventListener('click',function(e){intelChevStep(-1,e,false);});}
   var chevN=document.getElementById('intelChevNext');
-  if(chevN){chevN.addEventListener('pointerdown',function(e){intelChevStep(1,e);});chevN.addEventListener('click',function(e){intelChevStep(1,e);});}
+  if(chevN){chevN.addEventListener('pointerdown',function(e){intelChevStep(1,e,true);});chevN.addEventListener('click',function(e){intelChevStep(1,e,false);});}
   /* FIX11 (a): while the viewer is open the ← → keys step notes too. Capture phase, so the deck's own key handler (which would advance the slide deck behind the viewer) never fires while the dialog is the frame. */
   document.addEventListener('keydown',function(e){
     if(viewer.hidden)return;
