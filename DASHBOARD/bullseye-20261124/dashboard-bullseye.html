@@ -33229,15 +33229,14 @@ body.os-framed #os-frame-label{flex:1 1 auto !important;min-width:0 !important;o
    each frame (its title) gets 60px of side room. Frame 0 is exempt — its
    first child is the centred score. */
 body.os-framed:not(.os-frame-0) .os-frame-on > :first-child{padding-left:60px !important;padding-right:60px !important;box-sizing:border-box !important;}
-/* D1 — FRAME 1 RE-COMPOSED: the big gauge alone, NO scale-to-fit.
-   In-flow chrome, compact: score (one 0 tile + label), gauge flexes to fill,
-   pills, toggle, nav row. The constellation is 100% of the gauge area; the
-   orbit is sized by ldLayoutNodes' framed branch (no fitGauge, frozen).
-   NOTE (fix11f): an earlier line zeroed #os-hero-fit's padding here — that
-   rule beat the frame padding above (ID beats class) and put the nav, the
-   toggle and the pills under the fixed bottom bar at both widths. It is
-   deleted, not moved: the frame's own 12/12/104 (140 desktop) padding is
-   the bar reserve. */
+/* D1k — SCORE AS AN OVERLAY (framed only): the score sits in-flow above
+   the gauge, costing 91px of gauge height; at 1440 that caps the ring so
+   the dial is only ~221px and the orb labels crowd onto neighbouring
+   tiles. Floating the score over the gauge's empty top (the top orb sits
+   ~80px below it at both widths) gives the gauge the full column: the
+   ring spreads, the dial grows, the labels clear. z-index keeps the
+   score above the gauge board. */
+body.os-framed.os-frame-0 #os-score-elegant{position:absolute !important;top:12px !important;left:50% !important;transform:translateX(-50%) !important;z-index:10 !important;margin:0 !important;}
 body.os-framed.os-frame-0 #os-score-elegant{flex:none !important;margin:0 auto !important;text-align:center !important;}
 body.os-framed.os-frame-0 #os-score-elegant .os-se-val{border:none !important;background:none !important;box-shadow:none !important;padding:0 !important;}
 body.os-framed.os-frame-0 #os-se-num{font-size:64px !important;}
