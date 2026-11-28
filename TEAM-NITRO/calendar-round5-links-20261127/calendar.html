@@ -114,7 +114,7 @@
         height: 100dvh;
         display: flex;
         flex-direction: column;
-        padding: clamp(8px, 1.6vmin, 18px);
+        padding: 0; /* FIX1 D5 — was clamp(8px,1.6vmin,18px): it stacked on the .screen's own frame margin (96px) and pushed every screen 16px low, so the month's 6th row slid under the ornate frame. The frame margin already is the inset. */
       }
       .screen { display: flex; flex-direction: column; flex: 1; min-height: 0; }
       .hidden { display: none !important; }
@@ -428,15 +428,17 @@
         box-shadow: none;
         cursor: default;
       }
-      /* TODAY READS INSTANTLY (Amendment #3): today's cell wears a 2px
-         white border + a 2px ring in the day's own colour + a 24px glow
+      /* TODAY READS INSTANTLY (Amendment #3; FIX1 D4: the border is the
+         day's own colour now, not white — today reads in its day colour,
+         border included): today's cell wears a 2px border + a 2px ring
+         in the day's own colour + a 24px glow
          in the day's colour — the month file's .tile.today mechanism,
          in this grid's language. The weekday column above it burns
          brighter and the plaque names the date; the cell itself is the
          glance. (Before: NO special cell at all — today was invisible
          on the grid.) */
       .cell.today {
-        border: 2px solid #ffffff;
+        border: 2px solid var(--dc); /* FIX1 D4 — the border is the day colour too, not white */
         box-shadow:
           0 0 0 2px var(--dc),
           0 0 24px color-mix(in srgb, var(--dc) 75%, transparent),
@@ -1505,7 +1507,7 @@
         .stats-btn { justify-self: center; }
       }
       @media (max-width: 560px) {
-        #app { padding: 8px; }
+        #app { padding: 0; } /* FIX1 D5 — phone half of the same double-count (was 8px) */
         .nblock { min-height: 156px; }
         .plus-tile { width: 40px; }
         .plus-tile .cap { height: 7px; }
@@ -2953,6 +2955,13 @@ html::-webkit-scrollbar-thumb{background:var(--dc,#3fb8ff);border-radius:999px;b
   #dayScroll:has(.worlds-slide.on){overflow-y:auto!important}
   #dayScroll:has(.worlds-slide.on)>.cover-change{position:static!important;order:10!important;align-self:flex-end!important;flex:none!important;margin:12px 16px 0 auto!important}
 }
+/* FIX1 D6 — the Intel frame block ends at its content when on, as wisdom
+   does (its flex:none lives in the phone media block; this one is OUTSIDE
+   it so it holds at every width): the deck below the two link cards shows
+   the day's cover instead of empty black panel, and the cover is no longer
+   a 30px sliver. */
+#dayScroll:has(.smart-block[aria-label="Intel Today · Daily Reports"].on){overflow-y:auto!important}
+#dayScroll:has(.smart-block[aria-label="Intel Today · Daily Reports"].on) .smart-block[aria-label="Intel Today · Daily Reports"]{flex:none!important;max-height:100%!important}
 
 /* ============ FIX16 — calendar day follow-on, nav pills whole at rest (2026-11-20) ============ */
 /* ROOT CAUSE (measured on the fix-15 bytes, Firefox + Chromium, 1920 and 390):
@@ -3231,7 +3240,11 @@ html::-webkit-scrollbar-thumb{background:var(--dc,#3fb8ff);border-radius:999px;b
 
 /* ===== SHARED DAY-ICON SET — NAYA-DAY-ICON (2026-11-28) =====
    HARVEST START (CSS) — with the JS block marked HARVEST START/END,
-   this is the whole set. Selector: button.naya-day-icon (.wk-col here).
+   this is the whole set. Selector: span.cell-day-icon > span.di-ring — the
+   per-date icon inside each date cell (re-brief 2026-11-28: the strip is
+   gone; the icon sits beside its date). The .wk-col / .di-short / .di-sub
+   rules below are the retired strip's furniture, kept only so the block
+   still reads whole; nothing in the DOM matches them anymore.
    Silver ring = brushed aluminum at 135deg (Playbook). Black marble
    centre, top-left specular. Two slow orbit arcs in the day colour —
    90s / 120s, alternating per column, the N-ball pace: inside flow
@@ -3255,9 +3268,14 @@ html::-webkit-scrollbar-thumb{background:var(--dc,#3fb8ff);border-radius:999px;b
 .di-core{position:relative!important;width:100%!important;height:100%!important;border-radius:50%!important;background:radial-gradient(circle at 32% 28%,#3d4256 0%,#171a26 45%,#050607 100%)!important;display:grid!important;place-items:center!important;color:#fff!important;box-shadow:inset 0 2px 3px rgba(255,255,255,.35),inset 0 -8px 12px rgba(0,0,0,.6)!important}
 .di-core svg{width:30px!important;height:30px!important;filter:drop-shadow(0 2px 2px rgba(0,0,0,.7)) drop-shadow(0 0 6px rgba(255,255,255,.35))!important}
 .di-core::before{content:"";position:absolute;top:3px;left:5px;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.9),rgba(255,255,255,.25) 55%,transparent 75%);pointer-events:none}
-.di-arc{position:absolute;border-radius:50%;border:1.5px solid transparent;pointer-events:none}
-.di-arc-a{inset:-6px;border-top-color:color-mix(in srgb,var(--dc) 75%,#ffffff);border-right-color:color-mix(in srgb,var(--dc) 30%,transparent);animation:orbitspin 90s linear infinite}
-.di-arc-b{inset:-11px;border-top-color:color-mix(in srgb,var(--dc) 45%,transparent);border-left-color:color-mix(in srgb,var(--dc) 22%,transparent);animation:orbitspin 120s linear infinite reverse}
+.di-arc{position:absolute;border-radius:50%;border:3px solid transparent;pointer-events:none}
+.di-arc-a{inset:-6px;border-top-color:color-mix(in srgb,var(--dc) 85%,#ffffff);border-right-color:color-mix(in srgb,var(--dc) 45%,transparent);animation:orbitspin 90s linear infinite}
+/* FIX1 D1 — the flow, visible: one bright jewel rides arc-a's leading edge
+   (12 o'clock of the arc circle) so the slow orbit reads to the eye within
+   seconds; the arcs themselves go 1.5px -> 3px in stronger day colour. The
+   jewel is the moving object, not a second light: white core, day-colour glow. */
+.di-arc-a::after{content:"";position:absolute;top:-3px;left:calc(50% - 4px);width:8px;height:8px;border-radius:50%;background:#ffffff;box-shadow:0 0 8px var(--dc),0 0 3px #ffffff,0 0 12px color-mix(in srgb,var(--dc) 70%,transparent)}
+.di-arc-b{inset:-11px;border-top-color:color-mix(in srgb,var(--dc) 60%,transparent);border-left-color:color-mix(in srgb,var(--dc) 35%,transparent);animation:orbitspin 120s linear infinite reverse}
 .weekrow>.wk-col:nth-child(even) .di-arc-a{animation-duration:120s;animation-direction:reverse}
 .weekrow>.wk-col:nth-child(even) .di-arc-b{animation-duration:90s;animation-direction:normal}
 .di-short{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-width:0!important;padding:3px 6px!important;border-radius:7px!important;background:linear-gradient(180deg,#1b1b28,#08080d)!important;border:1.5px solid color-mix(in srgb,var(--dc) 65%,#ffffff 10%)!important;box-shadow:0 0 8px color-mix(in srgb,var(--dc) 30%,transparent),inset 0 1px 0 rgba(255,255,255,.3),0 4px 8px rgba(0,0,0,.5)!important}
@@ -3274,11 +3292,36 @@ html::-webkit-scrollbar-thumb{background:var(--dc,#3fb8ff);border-radius:999px;b
   .di-ring{width:30px!important;height:30px!important}
   .di-core svg{width:16px!important;height:16px!important}
   .di-core::before{top:2px!important;left:3px!important;width:8px!important;height:8px!important}
+  .di-arc{border-width:2.5px!important}
   .di-arc-a{inset:-3px!important}
+  .di-arc-a::after{width:6px!important;height:6px!important;top:-2px!important;left:calc(50% - 3px)!important}
   .di-arc-b{inset:-6px!important}
   .weekrow .wk-l{font-size:17px!important;-webkit-text-stroke-width:1px!important}
   .di-short{padding:2px 0!important;border-radius:6px!important;background:transparent!important;border-color:transparent!important;box-shadow:none!important}
   .di-sub{display:none!important}
+}
+/* FIX1 — the icon BESIDE the date, in the cell (Shawn 2026-11-28 ~10:32 MST):
+   the strip is gone; each date cell carries its weekday's icon next to the
+   number. Desktop: the icon sits right of the digit tiles in the top row.
+   Phone (42px column): the digits take the row, so the icon takes its own
+   centred row under them — still a full object in the cell, never a shrunken
+   strip at the bottom. The cell itself stays the tap target. */
+.cell-day-icon{display:inline-flex;flex:none;margin-left:10px}
+.cell .di-ring{width:40px!important;height:40px!important;flex:none!important}
+.cell .di-core svg{width:22px!important;height:22px!important}
+.cell .di-core::before{top:2px!important;left:3px!important;width:11px!important;height:11px!important}
+.cell .di-arc-a{inset:-5px!important}
+.cell .di-arc-b{inset:-9px!important}
+.cell .di-arc-a::after{width:7px!important;height:7px!important;top:-3px!important;left:calc(50% - 3.5px)!important}
+@media(max-width:560px){
+.cell{flex-wrap:wrap!important}
+.cell-day-icon{flex:0 0 100%!important;display:flex!important;justify-content:center!important;margin:8px 0 0!important}
+.cell .di-ring{width:26px!important;height:26px!important}
+.cell .di-core svg{width:14px!important;height:14px!important}
+.cell .di-core::before{top:1px!important;left:2px!important;width:7px!important;height:7px!important}
+.cell .di-arc-a{inset:-3px!important}
+.cell .di-arc-b{inset:-6px!important}
+.cell .di-arc-a::after{width:6px!important;height:6px!important;top:-2px!important;left:calc(50% - 3px)!important}
 }
 /* ===== SHARED DAY-ICON SET — HARVEST END (CSS) ===== */
 
@@ -3308,7 +3351,6 @@ html::-webkit-scrollbar-thumb{background:var(--dc,#3fb8ff);border-radius:999px;b
             </button>
           </div>
         </header>
-        <div class="weekrow" id="weekRow"></div>
         <div class="grid" id="grid" role="grid" aria-label="Days of the month"></div>
       </section>
 
@@ -3673,7 +3715,7 @@ html::-webkit-scrollbar-thumb{background:var(--dc,#3fb8ff);border-radius:999px;b
         var curDoor = null;
 
         var $ = function (id) { return document.getElementById(id); };
-        var grid = $("grid"), weekRow = $("weekRow");
+        var grid = $("grid");
 
         function keyOf(d) {
           return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
@@ -3970,12 +4012,16 @@ html::-webkit-scrollbar-thumb{background:var(--dc,#3fb8ff);border-radius:999px;b
         var DAY_ICON_SHORT = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
         var DAY_ICON_NAMES = ["Violet crown", "Amber moon", "Golden sun", "Sapphire wave", "Emerald heart", "Ruby peak", "Indigo eye"];
         var WEEKDAY_ICONS = ["crown", "moon", "sun", "waves", "heart", "mountain", "eye"];
+        /* FIX1 re-brief (Shawn 2026-11-28 ~10:32 MST) — the icon BESIDE the
+           date: one shared component, the per-date icon. The cell itself is
+           the tap target (it already opens the day), so the icon is a span,
+           never a nested button. Same ring / marble / glyph / arcs / jewel
+           as the strip set — only the strip furniture (button, short-form
+           plaque, subtitle) is gone with the strip. Harvesters take this
+           function + the .di-* CSS below, byte for byte. */
         function dayIconHTML(i) {
-          var letters = DAY_ICON_SHORT[i].split("").map(function (ch) { return '<span class="wk-l">' + ch + "</span>"; }).join("");
-          return '<button type="button" class="wk-col naya-day-icon" data-day="' + i + '" style="--dc:' + DAY_ICON_COLORS[i] + '" title="' + WEEKDAYS[i] + " \u2014 " + DAY_ICON_NAMES[i] + '" aria-label="' + WEEKDAYS[i] + ", " + DAY_ICON_NAMES[i] + ", " + DAY_FREQ[i] + ' Hz">' +
-            '<span class="di-ring"><span class="di-core">' + ICONS[WEEKDAY_ICONS[i]] + '</span><span class="di-arc di-arc-a" aria-hidden="true"></span><span class="di-arc di-arc-b" aria-hidden="true"></span></span>' +
-            '<span class="di-short"><span class="wk-word">' + letters + "</span></span>" +
-            '<span class="di-sub">' + DAY_ICON_NAMES[i] + "</span></button>";
+          return '<span class="cell-day-icon" role="img" aria-label="' + WEEKDAYS[i] + ", " + DAY_ICON_NAMES[i] + ", " + DAY_FREQ[i] + ' Hz">' +
+            '<span class="di-ring" style="--dc:' + DAY_ICON_COLORS[i] + '"><span class="di-core">' + ICONS[WEEKDAY_ICONS[i]] + '</span><span class="di-arc di-arc-a" aria-hidden="true"></span><span class="di-arc di-arc-b" aria-hidden="true"></span></span></span>';
         }
         function dateForWeekday(i) {
           var base = sel || now;
@@ -3983,25 +4029,7 @@ html::-webkit-scrollbar-thumb{background:var(--dc,#3fb8ff);border-radius:999px;b
           d.setDate(d.getDate() + (i - d.getDay()));
           return d;
         }
-        function renderWeekRow() {
-          var html = "";
-          for (var i = 0; i < 7; i++) html += dayIconHTML(i);
-          if (weekRow._dayIconsHTML !== html) { weekRow.innerHTML = html; weekRow._dayIconsHTML = html; }
-          var viewingNow = viewY === now.getFullYear() && viewM === now.getMonth();
-          weekRow.querySelectorAll(".wk-col").forEach(function (s, i) {
-            s.classList.toggle("today-col", viewingNow && i === now.getDay());
-          });
-        }
-        renderWeekRow();
-        weekRow.addEventListener("click", function (e) {
-          var b = e.target && e.target.closest ? e.target.closest(".wk-col") : null;
-          if (!b) return;
-          var i = parseInt(b.getAttribute("data-day"), 10);
-          if (isNaN(i)) return;
-          openDay(dateForWeekday(i));
-        });
         /* ===== SHARED DAY-ICON SET — HARVEST END (JS) ===== */
-        window.addEventListener("resize", renderWeekRow);
 
         function renderMonth() {
           /* The browsed month is named for screen readers only — the
@@ -4015,12 +4043,6 @@ html::-webkit-scrollbar-thumb{background:var(--dc,#3fb8ff);border-radius:999px;b
           var pm = $("prevMonth"), nm = $("nextMonth");
           if (pm) { pm.classList.toggle("off", viewIdx <= nowIdx - 12); pm.setAttribute("aria-disabled", viewIdx <= nowIdx - 12 ? "true" : "false"); }
           if (nm) { nm.classList.toggle("off", viewIdx >= nowIdx + 12); nm.setAttribute("aria-disabled", viewIdx >= nowIdx + 12 ? "true" : "false"); }
-          /* Today's weekday plaque fills with its color — only while the
-             month on screen is the month that holds today */
-          var viewingNow = viewY === now.getFullYear() && viewM === now.getMonth();
-          weekRow.querySelectorAll(".wk-col").forEach(function (s, i) {
-            s.classList.toggle("today-col", viewingNow && i === now.getDay());
-          });
           var first = new Date(viewY, viewM, 1);
           var startDay = first.getDay();
           var start = new Date(viewY, viewM, 1 - startDay);
@@ -4056,7 +4078,7 @@ html::-webkit-scrollbar-thumb{background:var(--dc,#3fb8ff);border-radius:999px;b
                         (isToday(d) ? " — today" : "") + (na ? " — " + na + (na === 1 ? " appointment" : " appointments") : "");
             html += '<button type="button" role="gridcell" class="cell' + (isToday(d) ? ' today' : '') + '" style="--dc:' + dc + '" data-y="' + d.getFullYear() +
                     '" data-m="' + d.getMonth() + '" data-d="' + d.getDate() + '" aria-label="' + label + '">' +
-                    dayDigitsHTML(d.getDate(), dc) +
+                    dayDigitsHTML(d.getDate(), dc) + dayIconHTML(dow) +
                     dots + jewelSVG() + "</button>";
           }
           grid.innerHTML = html;
@@ -4551,9 +4573,13 @@ html::-webkit-scrollbar-thumb{background:var(--dc,#3fb8ff);border-radius:999px;b
           }
           normalizeDayNavs();
           var sc = $("dayScroll"); if (sc) sc.scrollTop = 0;
-          /* FIX12 item 2 — the day opens on the slide the citizen was
-             on (same slide, new day), never back at the start. */
-          dayBlock = Math.min(__lastSlide, dayBlocks().length - 1); dayShow(dayBlock);
+          /* FIX1 D2 — a new day ALWAYS opens on block 1 (Wisdom). The old
+             FIX12 item 2 kept the slide across days (same slide, new day),
+             so every later day tap landed straight on block 3. Only a return
+             to the SAME day from its own door keeps the slide (opts.keepSlide). */
+          if (opts && opts.keepSlide) { dayBlock = Math.min(__lastSlide, dayBlocks().length - 1); }
+          else { dayBlock = 0; __lastSlide = 0; }
+          dayShow(dayBlock);
           show("screen-day");
           /* The whole place slides in the direction of travel when the
              day changes from inside the day (stepper, swipe, keys) —
@@ -5605,7 +5631,7 @@ html::-webkit-scrollbar-thumb{background:var(--dc,#3fb8ff);border-radius:999px;b
             return;
           }
           var kp = ev.target.closest("[data-keep]");
-          if (kp && sel) openDay(sel);
+          if (kp && sel) openDay(sel, { keepSlide: true });
         });
         /* FIX11 item 2 — a timeline slot opens the book-a-time flow for
            that hour. Wired once on the document (the timeline is
@@ -5867,7 +5893,7 @@ html::-webkit-scrollbar-thumb{background:var(--dc,#3fb8ff);border-radius:999px;b
             mcRenderCal(); mcRenderForm();
           });
           var dn = $("r2Done");
-          if (dn) dn.addEventListener("click", function () { __mc.confirmed = null; openDay(sel); });
+          if (dn) dn.addEventListener("click", function () { __mc.confirmed = null; openDay(sel, { keepSlide: true }); });
         }
         function mcCancelIdx(idx) {
           if (!sel) return;
@@ -5880,7 +5906,7 @@ html::-webkit-scrollbar-thumb{background:var(--dc,#3fb8ff);border-radius:999px;b
           }
           saveStores();
           renderMonth();
-          openDay(sel);
+          openDay(sel, { keepSlide: true });
         }
         function eliteApptsHTML(dc, apptRows, tl) {
           /* ROUND2 item 2 — the slide at rest presents booking as a real thing: the day's booked tiles,
@@ -5999,7 +6025,7 @@ html::-webkit-scrollbar-thumb{background:var(--dc,#3fb8ff);border-radius:999px;b
         /* Amendment #3 — the plaque is the door into today */
         $("nowPlaque").addEventListener("click", function () { openDay(new Date()); });
         $("backToMonth").addEventListener("click", function () { stopMeet(); renderMonth(); document.documentElement.style.setProperty("--dc", DAY_COLORS[new Date().getDay()]); document.documentElement.setAttribute("data-day-theme", WEEKDAYS[new Date().getDay()].toLowerCase()); show("screen-month"); });
-        $("backToDay").addEventListener("click", function () { if (sel) openDay(sel); });
+        $("backToDay").addEventListener("click", function () { if (sel) openDay(sel, { keepSlide: true }); });
         /* FIX3 items 11 + 17 — one delegated tap handler: the world-clock
            button opens its city chooser, a zone pill sets the time, and
            any [data-backmonth] walks back to the month. */
@@ -6023,7 +6049,7 @@ html::-webkit-scrollbar-thumb{background:var(--dc,#3fb8ff);border-radius:999px;b
           }
           if (ev.key !== "Escape") return;
           var cm = $("clockMenu"); if (cm && !cm.classList.contains("hidden")) { closeClockMenu(); return; }
-          if (!$("screen-door").classList.contains("hidden")) { if (sel) openDay(sel); }
+          if (!$("screen-door").classList.contains("hidden")) { if (sel) openDay(sel, { keepSlide: true }); }
           else if (!$("screen-day").classList.contains("hidden")) { stopMeet(); renderMonth(); show("screen-month"); }
         });
 
