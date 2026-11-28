@@ -1494,7 +1494,8 @@ button.ib-n{transition:transform .18s ease,box-shadow .18s ease,filter .18s ease
 #screen-slide.intel-strip #slideTextCenter .ib-layer-body{justify-content:center}
 }
 /* HIGHLIGHTED VIEWER — the matrix version of the intelligent notes */
-#intelViewer{position:fixed;inset:0;z-index:9999;background:#050607;display:flex;flex-direction:column;overflow:hidden;padding:24px 16px}
+/* FIX12 (D1) — WORK WITHIN THE FRAME: the viewer sits UNDER the royal-frame overlay (z-index 40), so the Innovations frame — ornate border, winged N, white inner rim — wraps the whole walk. No new frame; the frame was already here, the viewer was escaping it. Padding clears the frame footprint (var(--bw) top/sides, 14px bottom), the way .stage does. */
+#intelViewer{position:fixed;inset:0;z-index:30;background:#050607;display:flex;flex-direction:column;overflow:hidden;padding:calc(var(--bw) + 12px) calc(var(--bw) + 12px) calc(14px + 12px)}
 #intelViewer[hidden]{display:none}
 .intel-matrix{width:100%;max-width:720px;margin:0 auto;flex:1 1 auto;min-height:0;display:flex;flex-direction:column;align-self:center}
 #intelViewerBody{flex:1 1 auto;min-height:0;overflow-y:auto}
@@ -1503,7 +1504,7 @@ button.ib-n{transition:transform .18s ease,box-shadow .18s ease,filter .18s ease
 .intel-matrix .intel-dayline{font-size:18px;color:#fff;text-align:center;margin:0 0 16px}
 .intel-matrix .intel-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:0 0 24px}
 .intel-sec{background:linear-gradient(135deg,#17171f,#0a0a10);border:2px solid var(--sc,#8e24aa);border-radius:18px;box-shadow:0 14px 30px rgba(0,0,0,.56),0 0 34px -8px var(--sc);padding:20px 24px;margin:0 0 16px;text-align:center}
-.intel-sec h3{font-size:20px;color:#fff;margin:0 0 8px;letter-spacing:.06em;text-transform:uppercase}
+.intel-sec h3{font-family:Marcellus,serif;font-size:19px;color:#fff;margin:0 0 8px;letter-spacing:.06em;text-transform:uppercase} /* FIX12 (D2): the nutshell label in the board, in the frame's own treatment — Marcellus, white, 19 */
 .intel-sec p{font-size:18px;line-height:1.55;color:#fff;margin:0}
 .intel-sec p.intel-missing{font-style:italic}
 .intel-close{display:block;margin:24px auto 0}
@@ -1559,8 +1560,8 @@ button.ib-n{transition:transform .18s ease,box-shadow .18s ease,filter .18s ease
 .intel-sec .intel-nwalk{align-self:center;margin:16px 0 4px;position:sticky;bottom:8px;z-index:3}
 /* FIX11 (a) — the ‹ › arrows live IN the frame: two chevron buttons, direct children of #intelViewer, mid-height at the left/right edges, above the board, wired to the same note-stepping as PREV/NEXT NOTE. The deck's bottom arrows sit behind the viewer; these are the arrows the reader can reach for the whole walk. */
 #intelViewer .intel-chev{position:absolute;top:50%;z-index:6;width:52px;height:52px;min-height:52px;padding:0;border-radius:50%;font-size:30px;line-height:1;color:#fff;border:2px solid var(--sc,#8e24aa);background:linear-gradient(135deg,#17171f,#050607 70%);box-shadow:0 8px 18px rgba(0,0,0,.6),0 0 16px -2px var(--sc,#8e24aa);transform:translateY(-50%)}
-#intelViewer .intel-chev--prev{left:6px}
-#intelViewer .intel-chev--next{right:6px}
+#intelViewer .intel-chev--prev{left:calc(var(--bw) + 8px)} /* FIX12 (D1): inside the frame, clear of the ornate side border */
+#intelViewer .intel-chev--next{right:calc(var(--bw) + 8px)} /* FIX12 (D1): inside the frame, clear of the ornate side border */
 #intelViewer .intel-chev:active{transform:translateY(-50%) scale(.93)}
 #intelViewer .intel-chev:disabled{opacity:.35;cursor:default}
 /* FIX11 (b) — while the viewer is open the background page's day strip is hidden outright, so no second strip can ever show through behind the viewer's own strip. */
@@ -1581,7 +1582,7 @@ body.intel-viewer-open .daybar{visibility:hidden}
    an image it would show as a COVER, the way in, never inside the board.
    This guard makes text-only true in the bytes, not just by construction. */
 #intelViewer .intel-sec img,#intelViewer .intel-sec svg,#intelViewer .intel-sec video,#intelViewer .intel-sec iframe,#intelViewer .intel-sec picture{display:none !important}
-.intel-progress{text-align:center;font-size:18px;color:#fff;margin:12px 0 8px}
+/* FIX12 (D3) — the .intel-progress caption rule goes with the caption. */
 .intel-controls{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:0 0 8px}
 .intel-controls .naya-btn{min-height:48px;font-size:18px}
 .intel-controls .naya-btn:disabled{opacity:.45;cursor:default}
@@ -1616,7 +1617,7 @@ body.intel-viewer-open .daybar{visibility:hidden}
 }
 @media (max-height:560px){
 /* FIX11 (e) — short viewports (e.g. 573x349): the chrome shrinks so the board gets room, and the N shrinks with it; with the sticky N above, the N is reachable without scrolling the body. Text stays 17/18/25 — nothing shrinks below the law. */
-#intelViewer{padding:8px 8px}
+#intelViewer{padding:calc(var(--bw) + 4px) calc(var(--bw) + 4px) calc(14px + 4px)} /* FIX12 (D1): short heights keep the frame inset */
 .intel-viewtop{margin-bottom:6px}
 .intel-matrix h2{margin:4px 0 2px}
 .intel-matrix .intel-dayline{margin-bottom:8px}
@@ -1624,7 +1625,7 @@ body.intel-viewer-open .daybar{visibility:hidden}
 .intel-controls{padding:6px 8px;margin-bottom:4px}
 .intel-sec{min-height:180px !important}
 .intel-nwalk{width:76px !important;height:76px !important;min-height:76px !important;font-size:36px !important}
-.intel-progress{margin:6px 0 4px}
+/* FIX12 (D3) — short-height progress margin goes with the caption. */
 }
 </style>
 </head>
@@ -3496,10 +3497,11 @@ current = 0; renderSlide(); show('cover');
       <button class="naya-btn" id="intelBack" type="button">← PREV NOTE</button>
       <button class="naya-btn" id="intelDeeper" type="button">GO DEEPER ▾</button>
       <button class="naya-btn" id="intelNext" type="button">NEXT NOTE →</button>
+      <button class="naya-btn" id="intelGoIn" type="button" aria-label="Go in — the full presentation behind this board">GO IN ▸</button>
       <button class="naya-btn intel-close" id="intelClose" type="button">Close</button>
     </div>
     <div id="intelViewerBody"><button class="naya-btn intel-nwalk" id="intelNWalk" type="button" aria-label="Go deeper with the N — tap to go in">N</button></div>
-    <div class="intel-progress" id="intelProgress"></div>
+    <!-- FIX12 (D3): the visible count/caption line ("Note X of Y today · Section N of 8 — In a nutshell") is gone — it sat below the board. One board, In a nutshell readable on it, nothing else cluttering it. The position lives only in the board's aria-label. -->
     <p class="intel-endhint" id="intelEndHint" hidden>That’s the whole note — tap NEXT NOTE for the next one.</p>
   </div>
 </div>
@@ -3594,8 +3596,8 @@ function intelRenderSection(push){
   if(nw&&secEl){secEl.appendChild(nw);nw.hidden=false;nw.disabled=vSec>=vWalk.length-1;} /* FIX10 AMENDMENT: THE N IN THE MIDDLE of the one board — the way IN. Disabled on the last section, where there is nowhere further in. */
   var notes=intelNotesOfDay(day);
   var ni=-1;for(var i=0;i<notes.length;i++){if(notes[i].sn===currentSn)ni=i;}
-  var prog=document.getElementById('intelProgress');
-  if(prog)prog.textContent='Note '+(ni+1)+' of '+notes.length+' today · Section '+(vSec+1)+' of '+vWalk.length+' — '+sec.label;
+  /* FIX12 (D3) — no visible count/caption under the board. The position lives only in the board's aria-label, never as visible text. */
+  if(secEl)secEl.setAttribute('aria-label','Note '+(ni+1)+' of '+notes.length+' today · Section '+(vSec+1)+' of '+vWalk.length+' — '+sec.label);
   var deeper=document.getElementById('intelDeeper');
   if(deeper)deeper.disabled=vSec>=vWalk.length-1;
   var next=document.getElementById('intelNext');
@@ -3622,6 +3624,7 @@ function intelRenderSection(push){
   if(__walkEnd){var __hh=document.getElementById('intelEndHint');if(__hh){__hh.hidden=false;__hh.textContent='That\u2019s the whole week \u2014 tap the N to go back to the beginning.';}}
   var __cp=document.getElementById('intelChevPrev');if(__cp)__cp.disabled=!!(backBtn&&backBtn.disabled);
   var __cn=document.getElementById('intelChevNext');if(__cn)__cn.disabled=!!(next&&next.disabled);
+  var __gi=document.getElementById('intelGoIn');if(__gi)__gi.disabled=intelDeckIndex(currentSn)<0; /* FIX12 (D5): GO IN is live only when this note has a deck slide to go to. */
   intelDayBarSync();
   updateChrome();
   viewer.hidden=false;document.body.classList.add('intel-viewer-open');intelDayBarSync();
@@ -3655,8 +3658,7 @@ function intelShowEmptyDay(date){
   vDay.textContent=date;
   intelBoardN(); /* FIX10 AMENDMENT: capture the N before innerHTML detaches it — the empty board shows no N, but the reference must survive for the next real note. */
   vBody.innerHTML='<section class="intel-sec" style="--sc:'+color+'"><p>Nothing yet for this day \u2014 check back soon</p></section>';
-  var prog=document.getElementById('intelProgress');
-  if(prog)prog.textContent=label;
+  /* FIX12 (D3) — no caption line on the empty-day board either: the title already carries the date, the board says only "Nothing yet for this day". */
   /* FIX10 D1a: a day with no notes shows ONE board that says only that — nothing to share or save for another note, so the actions row hides and the stale labels are cleared (updateChrome early-returns with no current note, so the previous note's labels would otherwise stand). There is no picker anywhere (FIX10 AMENDMENT), so there is no picker row to hide. */
   var ar=document.querySelector('.intel-actions');if(ar)ar.style.display='none';
   shareBtn.setAttribute('aria-label','Share this note');
@@ -3669,6 +3671,7 @@ function intelShowEmptyDay(date){
   if(back0){back0.disabled=true;back0.textContent='← PREV NOTE';} /* FIX10 AMENDMENT: an empty day has no notes — both arrows disabled. */
   var __cp0=document.getElementById('intelChevPrev');if(__cp0)__cp0.disabled=true;
   var __cn0=document.getElementById('intelChevNext');if(__cn0)__cn0.disabled=true; /* FIX11 (a): the in-frame chevrons mirror the arrows — disabled on a no-note day. */
+  var __gi0=document.getElementById('intelGoIn');if(__gi0)__gi0.disabled=true; /* FIX12 (D5): an empty day has no note, nowhere to go in to. */
   var hint=document.getElementById('intelEndHint');
   if(hint)hint.hidden=true;
   intelDayBarSync();updateChrome();
@@ -3691,7 +3694,11 @@ window.__intelCloseViewer=closeViewer; /* FIX6 D2: showEnd() closes the viewer *
 window.__intelOpenViewer=openViewer;
 window.__intelFirstNoteOfDay=function(date){var ns=intelNotesOfDay(date);return ns.length?ns[0].sn:0;}; /* FIX9 D4: the cover N asks the viewer for the cover day's first note. */
 closeBtn.addEventListener('click',closeViewer);
-viewer.addEventListener('click',function(e){if(e.target===viewer)closeViewer();});
+/* FIX12 (D5) — backdrop-close press guard: a press that begins on a viewer control (chevron, button, board, strip) but whose release lands off it must never close the viewer. Only a press that began on empty viewer background closes it. */
+var __intelPressOnControl=false;
+viewer.addEventListener('pointerdown',function(e){var t=e.target;__intelPressOnControl=!!(t&&t.closest&&t.closest('button, .intel-sec, .intel-daybar, #intelViewerBody, .intel-controls, .intel-actions'));},true);
+viewer.addEventListener('pointerup',function(){setTimeout(function(){__intelPressOnControl=false;},350);});
+viewer.addEventListener('click',function(e){if(e.target===viewer&&!__intelPressOnControl)closeViewer();__intelPressOnControl=false;});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!viewer.hidden)closeViewer();});
 shareBtn.addEventListener('click',function(){
   if(!currentNote)return;
@@ -3728,6 +3735,9 @@ document.addEventListener('click',function(e){
 /* FIX11 (a) — ONE step implementation. The PREV/NEXT NOTE buttons, the in-frame ‹ › chevrons and the ← → keys all call these two functions, so the arrows can never disagree with the buttons again. Copied verbatim from the fix10 amendment handlers (same midnight crossings, same In-a-nutshell landings). */
 function intelStepPrev(){if(!currentSn)return;var day=intelDayOf(currentSn);var notes=intelNotesOfDay(day);var ni=-1;for(var i=0;i<notes.length;i++){if(notes[i].sn===currentSn)ni=i;}if(ni>0){intelGoNote(notes[ni-1].sn,true);return;}var days=window.__INTEL_DAYS__||[];for(var j=days.length-1;j>0;j--){if(days[j].date===day){var prv=intelNotesOfDay(days[j-1].date);if(prv.length){intelGoNote(prv[prv.length-1].sn,true);}return;}}}
 function intelStepNext(){if(!currentSn)return;var day=intelDayOf(currentSn);var notes=intelNotesOfDay(day);var ni=-1;for(var i=0;i<notes.length;i++){if(notes[i].sn===currentSn)ni=i;}if(ni>=0&&ni<notes.length-1){intelGoNote(notes[ni+1].sn,true);return;}var days=window.__INTEL_DAYS__||[];for(var j=0;j<days.length-1;j++){if(days[j].date===day){var nxt=intelNotesOfDay(days[j+1].date);if(nxt.length){intelGoNote(nxt[0].sn,true);}return;}}}
+/* FIX12 (D5) — GO IN helpers: the deck slide index for a note, and the door itself. GROUPS is the deck's groups (window.__INTEL_GROUPS__); a note group carries its sn. On failure the viewer re-opens on the same note, so the reader is never stranded. */
+function intelDeckIndex(sn){var gs=window.__INTEL_GROUPS__||[];for(var i=0;i<gs.length;i++){if(gs[i]&&gs[i].sn===sn)return i;}return -1;}
+function intelGoIn(){if(!currentSn)return;var gi=intelDeckIndex(currentSn);if(gi<0)return;var day=intelDayOf(currentSn);try{closeViewer();current=gi;intelSetCoverDay(day);if(typeof renderSlide==='function')renderSlide();if(typeof show==='function')show('slide');}catch(err){openViewer(currentSn);}}
 window.__intelStepPrev=intelStepPrev;window.__intelStepNext=intelStepNext;
 /* FIX2 wiring — day bars (slide view + viewer), fold defeat, two-axis controls. */
 (function(){
@@ -3792,10 +3802,15 @@ window.__intelStepPrev=intelStepPrev;window.__intelStepNext=intelStepNext;
   });
   var next=document.getElementById('intelNext');
   if(next)next.addEventListener('click',function(){intelStepNext();}); /* FIX11 (a): one step implementation — the button, the chevrons and the keyboard all call it. */
+  var goIn=document.getElementById('intelGoIn');
+  if(goIn)goIn.addEventListener('click',function(){intelGoIn();}); /* FIX12 (D5): GO IN inside the dialog — the deck slide behind this board. */
+  /* FIX12 (D5) — the chevrons step on POINTERDOWN, so the step happens at the press no matter where the release lands. The click handler stays for keyboard/AT activation and is deduped within 600ms, so one press steps exactly once. */
+  var __chevSteppedAt=0;
+  function intelChevStep(dir,ev){if(ev&&ev.preventDefault)ev.preventDefault();var now=Date.now();if(now-__chevSteppedAt<600)return;__chevSteppedAt=now;if(dir>0)intelStepNext();else intelStepPrev();}
   var chevP=document.getElementById('intelChevPrev');
-  if(chevP)chevP.addEventListener('click',function(){intelStepPrev();}); /* FIX11 (a): the in-frame ‹ chevron steps to the previous note, In a nutshell. */
+  if(chevP){chevP.addEventListener('pointerdown',function(e){intelChevStep(-1,e);});chevP.addEventListener('click',function(e){intelChevStep(-1,e);});}
   var chevN=document.getElementById('intelChevNext');
-  if(chevN)chevN.addEventListener('click',function(){intelStepNext();}); /* FIX11 (a): the in-frame › chevron steps to the next note, In a nutshell. */
+  if(chevN){chevN.addEventListener('pointerdown',function(e){intelChevStep(1,e);});chevN.addEventListener('click',function(e){intelChevStep(1,e);});}
   /* FIX11 (a): while the viewer is open the ← → keys step notes too. Capture phase, so the deck's own key handler (which would advance the slide deck behind the viewer) never fires while the dialog is the frame. */
   document.addEventListener('keydown',function(e){
     if(viewer.hidden)return;
