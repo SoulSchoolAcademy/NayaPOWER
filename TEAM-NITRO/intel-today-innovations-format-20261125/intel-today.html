@@ -329,8 +329,6 @@
   .floatnav .naya-btn{width:68px;height:48px;min-height:48px;padding:0;flex:none}
   /* The faint white swish of light moving across the obsidian — forward on Forward, back on Back */
   .floatnav .naya-btn::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:1;pointer-events:none;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.16) 50%,transparent 58%);transform:translateX(-110%)}
-  #btnForward::before,#btnForwardCover::before{animation:navSwishF 7s ease-in-out infinite}
-  #btnBack::before,#btnBackCover::before{animation:navSwishB 7s ease-in-out infinite}
   @keyframes navSwishF{0%,55%{transform:translateX(-110%)}88%,100%{transform:translateX(110%)}}
   @keyframes navSwishB{0%,55%{transform:translateX(110%)}88%,100%{transform:translateX(-110%)}}
 
@@ -473,7 +471,7 @@
   }
   @media(prefers-reduced-motion:reduce){
     .panel-body::before{animation:none !important}
-    .promax,.promax::after,.pm-art-frame::before,.slide-frame::after,.ib-layer,.ib-layer::after,.orb-wrap.jewel,.slot .orb3d,.side-actions .naya-btn.view-btn,.pm-play-disc,#btnForward,#btnForward::after,#btnForward::before,#btnBack::before,#btnForwardCover::before,#btnBackCover::before,#screen-legal .ib-jewel,#screen-legal .letter-beat.reveal{animation:none !important}
+    .promax,.promax::after,.pm-art-frame::before,.slide-frame::after,.ib-layer,.ib-layer::after,.orb-wrap.jewel,.slot .orb3d,.side-actions .naya-btn.view-btn,.pm-play-disc,#screen-legal .ib-jewel,#screen-legal .letter-beat.reveal{animation:none !important}
     .hero-eq span,.onair-dot,.deck-status.live::before{animation:none}
     .daybar{transition:none}
     .screen.active{animation:none}
@@ -907,6 +905,12 @@ button.ib-n{transition:transform .18s ease,box-shadow .18s ease,filter .18s ease
 }
 @media(max-width:900px){
 #screen-cover .pm-side-b{position:static}
+/* FIX14 (C) — GO IN shows ONE board at a time, like the walk: when the viewer opens the deck, only the main board (slot A) shows. The count board (slot B, "Skill N of M today · SN-… · N of 93 in all") and the centre art column (slot C, "In a nutshell — …") are hidden, so no count and no prefix can appear. */
+body.intel-goin #screen-slide #slideBoardsB{display:none}
+body.intel-goin #screen-slide .pm-art{display:none}
+/* FIX14 (F) — the cover must not scroll into emptiness, and its header stays: the cover panel never scrolls, and the INTEL TODAY header sticks to the top of the panel. */
+#screen-cover .panel-body{overflow-y:hidden}
+#screen-cover .pm-top{position:sticky;top:0;z-index:6}
 #screen-cover .pm-side-b .side-actions{position:absolute;top:28px;left:50%;transform:translateX(-50%);z-index:7;margin:0}
 }
 
@@ -1552,13 +1556,13 @@ button.ib-n{transition:transform .18s ease,box-shadow .18s ease,filter .18s ease
 .intel-dayname{font-size:17px;line-height:1.1;color:var(--dc,#8e24aa);letter-spacing:.02em} /* FIX12c: the SUN/MON short form in the day colour, as in his set */
 .intel-daybtn .intel-dayname{color:var(--dc,#8e24aa);font-size:17px} /* FIX13 D1: the day colour must beat .intel-daybtn span (0,1,1) — this is (0,2,0), so SUN/MON/TUE/WED/THU/FRI/SAT render in their day colour at 17px, not white at 18px. */
 .intel-daynum{display:flex;gap:2px;justify-content:center}
-.intel-daynum .dt{min-width:17px;height:22px;padding:0 2px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#17171f,#050607 70%);border:1.5px solid var(--dtc,#fff);border-radius:5px;color:#fff;font-size:17px;line-height:1;font-weight:700;box-shadow:0 2px 6px rgba(0,0,0,.5)}
+/* FIX14 (E) — the digit must read: the single-digit "1" painted as a ~3px hairline (24 bright px at 390, 6 at 573) and read as no number at all. Same harvested tile, digits 17px to 19px and weight 700 to 800, so every digit — one or two — fills its tile and reads. */ .intel-daynum .dt{min-width:17px;height:22px;padding:0 2px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#17171f,#050607 70%);border:1.5px solid var(--dtc,#fff);border-radius:5px;color:#fff;font-size:19px;line-height:1;font-weight:800;box-shadow:0 2px 6px rgba(0,0,0,.5)}
 /* FIX10 AMENDMENT — THE N IN THE MIDDLE OF THE BOARD (Shawn, voice call 2026-11-27 ~19:47 MST): the locked Settings N — black marble centre, brushed aluminum ring, purple arc/flow around the edge, on the graphite board; middle glow toned down a tad; one more layer behind it, the iconic logo frame, so it reads as real jewelry. Harvested, not invented: the brushed-aluminum conic ring is this file's own .orb-wrap.jewel::before gradient verbatim; the obsidian ball (radial top-left light, white rim, purple glow) is the settings file's .pc-hub-orb verbatim; the purple flow arc spins on this file's own fix9orbit. One N only — it is moved into the section board on every render and is disabled on the last section, where there is nowhere further in. */
 .intel-nwalk{position:relative;box-sizing:border-box !important;overflow:visible !important;width:96px !important;height:96px !important;min-height:96px !important;border-radius:50% !important;padding:0 !important;font-family:Marcellus,serif !important;font-size:44px !important;font-weight:700 !important;color:#ffd75e !important;border:7px solid transparent !important;background:radial-gradient(circle at 32% 28%,#3a3a48 0%,#0a0a0f 70%) padding-box,conic-gradient(from 210deg,#f4f4f8,#7c7f8a 22%,#ffffff 40%,#55565e 58%,#d9d9e0 76%,#f4f4f8) border-box !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -4px 8px rgba(0,0,0,.6),0 0 16px -2px #8e24aa,0 10px 24px rgba(0,0,0,.6) !important;flex:none;cursor:pointer}
 .intel-nwalk::before{content:"";position:absolute;inset:-14px;border-radius:50%;border:2px solid rgba(255,255,255,.55);box-shadow:0 0 18px rgba(255,255,255,.35),inset 0 0 18px rgba(255,255,255,.18);pointer-events:none}
 .intel-nwalk::after{content:"";position:absolute;inset:-14px;border-radius:50%;border:2px solid transparent;border-top-color:#a855f7;border-right-color:#8e24aa;opacity:1;box-shadow:none;animation:fix9orbit 90s linear infinite;pointer-events:none}
 #intelViewer .intel-nwalk:active{transform:scale(.93) !important}
-.intel-sec .intel-nwalk{align-self:center;margin:16px 0 4px;position:sticky;bottom:8px;z-index:3}
+/* FIX14 (A) — the N is in-flow, never sticky: a sticky N floats over the heading and the first line whenever the board is taller than a short scrollport (573x349: 16px over the heading, 52px over the first line, on every board). Static, it sits below the text in the flow at every width and height — the reader scrolls the body to it, and it can never cover text. At 390x844 and 1440x900 the board fits, so the N sits in exactly the same place as before. */ .intel-sec .intel-nwalk{align-self:center;margin:16px 0 4px;position:static}
 /* FIX11 (a) — the ‹ › arrows live IN the frame: two chevron buttons, direct children of #intelViewer, mid-height at the left/right edges, above the board, wired to the same note-stepping as the ‹ › chevrons. The deck's bottom arrows sit behind the viewer; these are the arrows the reader can reach for the whole walk. */
 #intelViewer .intel-chev{position:absolute;top:50%;z-index:6;width:52px;height:52px;min-height:52px;padding:0;border-radius:50%;font-size:30px;line-height:1;color:#fff;border:2px solid var(--sc,#8e24aa);background:linear-gradient(135deg,#17171f,#050607 70%);box-shadow:0 8px 18px rgba(0,0,0,.6),0 0 16px -2px var(--sc,#8e24aa);transform:translateY(-50%)}
 #intelViewer .intel-chev--prev{left:calc(var(--bw) + 8px)} /* FIX12 (D1): inside the frame, clear of the ornate side border */
@@ -1625,7 +1629,7 @@ body.intel-viewer-open .daybar{visibility:hidden}
 .intel-viewtop .intel-daybtn .dl{gap:2px}
 .intel-viewtop .intel-dayicon{width:18px;height:18px}
 .intel-viewtop .intel-dayicon svg{width:13px;height:13px}
-.intel-viewtop .intel-daynum .dt{min-width:17px;height:18px}
+.intel-viewtop .intel-daynum .dt{min-width:17px;height:20px} /* FIX14 (E): short-height tile keeps room for the 19px digit */
 .intel-matrix h2{margin:0}
 .intel-matrix .intel-dayline{margin-bottom:2px}
 .intel-matrix .intel-actions{margin-bottom:4px}
@@ -1633,6 +1637,7 @@ body.intel-viewer-open .daybar{visibility:hidden}
 .intel-controls{padding:2px 8px;margin-bottom:0}
 .intel-sec{min-height:180px !important;padding-bottom:8px}
 .intel-sec .intel-nwalk{margin:8px 0 4px}
+/* FIX14 (A) — the N is static now (see the FIX14 note at the .intel-nwalk rule): no stick, so it can never float over the heading or first line at short heights; the body scrolls to it. */
 .intel-nwalk{width:76px !important;height:76px !important;min-height:76px !important;font-size:36px !important}
 /* FIX12 (D3) — short-height progress margin goes with the caption. */
 }
@@ -1675,11 +1680,7 @@ body.intel-viewer-open .daybar{visibility:hidden}
           </section>
         </div>
       </div>
-      <div class="floatnav">
-        <button class="naya-btn naya-btn--secondary" id="btnBackCover" aria-label="Back" disabled><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.5 4.5 7 12l7.5 7.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 4.5 12 12l7.5 7.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity=".5"/></svg></button>
-        <button class="naya-btn naya-btn--secondary" id="btnForwardCover" aria-label="Forward"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9.5 4.5 17 12l-7.5 7.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.5 4.5 12 12l-7.5 7.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity=".5"/></svg></button>
-      </div>
-    </section>
+          </section>
 
     <!-- ======= THREE 9:16 BOARDS — text board (Board A) · image · text board (Board B) ======= -->
     <section class="screen" id="screen-slide">
@@ -1710,11 +1711,7 @@ body.intel-viewer-open .daybar{visibility:hidden}
           </section>
         </div>
       </div>
-      <div class="floatnav">
-        <button class="naya-btn naya-btn--secondary" id="btnBack" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.5 4.5 7 12l7.5 7.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 4.5 12 12l7.5 7.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity=".5"/></svg></button>
-        <button class="naya-btn naya-btn--secondary" id="btnForward" aria-label="Forward"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9.5 4.5 17 12l-7.5 7.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.5 4.5 12 12l-7.5 7.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity=".5"/></svg></button>
-      </div>
-    </section>
+          </section>
 
     <script>
 /* INTEL TODAY — data + builder (harvested live 2026-11-25 ~18:40 MST).
@@ -2097,30 +2094,17 @@ function renderSlide(){
    because the board-tap script guards on it (typeof goToPortal); any
    call now lands on the in-page end board. */
 function goToPortal(){ showEnd(); }
-/* FIX5A + FIX5E — TWO buttons only: Back and Forward. Back steps to the
-   previous slide — from the first slide, back returns to the COVER
-   (eye-verdict fix5: the cover is the landing, so there IS a cover
-   behind level 1). Forward steps to the next slide — from the last
-   slide, on to the end board, never out of the page. */
-document.getElementById('btnForwardCover').addEventListener('click', function(){ /* FIX11 (a)(d): Forward from the cover opens the viewer on the cover day's first note, In a nutshell — never the deck, never another day. The deck stays reachable via ?day=. */ var d=window.__intelCoverDay||(typeof GROUPS!=='undefined'&&GROUPS[current]&&GROUPS[current].day)||'2026-11-25';var sn=(window.__intelFirstNoteOfDay?window.__intelFirstNoteOfDay(d):0);if(sn&&window.__intelOpenViewer){window.__intelOpenViewer(sn);return;} current = 0; renderSlide(); show('slide'); });
-document.getElementById('btnBack').addEventListener('click', function(){
-  if (typeof END_MODE !== 'undefined' && END_MODE){ END_MODE = false; current = TOTAL - 1; renderSlide(); return; } /* FIX5E: back from the end board returns to The template */
-  if (current > 0){ if(GROUPS[current-1]&&GROUPS[current-1].kind==='cover'){ show('cover'); } else { current--; renderSlide(); } }
-  else { show('cover'); } /* FIX5A: back from Chapter 1 returns to the cover */
-});
-document.getElementById('btnForward').addEventListener('click', function(){
-  if (typeof END_MODE !== 'undefined' && END_MODE){ beginAgain(); return; } /* FIX5E: forward from the end board begins again */
-  if (current < TOTAL - 1){ current++; renderSlide(); }
-  else { showEnd(); } /* FIX5E: forward past the last slide lands on the end board, never out of the page */
-});
+/* FIX14 (B) — SUPERSEDES FIX5A/FIX5E's Back/Forward pair: the outer Back and Forward buttons are gone, on Shawn's order — only the middle ‹ › pair steps between notes. The cover still moves forward (intelCoverForward, above); the deck's N returns to the viewer; the end board still begins again via beginAgain. */
+/* FIX14 (B) — the outer Back/Forward buttons are gone (Shawn's order: only the middle ‹ › pair steps). What Forward did from the cover — open the viewer on the cover day's first note — lives on as intelCoverForward, reached by the cover N, a cover tap, and ArrowRight. */
+function intelCoverForward(){var d=window.__intelCoverDay||(typeof GROUPS!=='undefined'&&GROUPS[current]&&GROUPS[current].day)||'2026-11-25';var sn=(window.__intelFirstNoteOfDay?window.__intelFirstNoteOfDay(d):0);if(sn&&window.__intelOpenViewer){window.__intelOpenViewer(sn);return;} current = 0; renderSlide(); show('slide');}
+/* FIX14 (B) — btnBack removed with the outer Back/Forward pair: the slide steps only via the viewer's middle ‹ › pair, and the deck's N returns to the viewer. */
+/* FIX14 (B) — btnForward removed with the outer Back/Forward pair (same as btnBack above). */
 document.addEventListener('keydown', function(e){
-  if (screens.cover.classList.contains('active')){ /* FIX5A: arrows work on the cover too */
-    if (e.key === 'ArrowRight') document.getElementById('btnForwardCover').click();
+  if (screens.cover.classList.contains('active')){ /* FIX14 (B): ArrowRight on the cover still moves forward — into the viewer, via intelCoverForward, not via a button. */
+    if (e.key === 'ArrowRight') intelCoverForward();
     return;
   }
-  if (!screens.slide.classList.contains('active')) return;
-  if (e.key === 'ArrowRight') document.getElementById('btnForward').click();
-  if (e.key === 'ArrowLeft') document.getElementById('btnBack').click();
+  /* FIX14 (B): the slide's Arrow keys went with the Back/Forward buttons — the GO IN deck shows one board, and its N returns to the viewer. */
 });
 /* FIX5E — END BOARD (harvested verbatim from the fix4 delta build,
    FIX3H, eye-walk item 5; only the marker changed). The book ends inside
@@ -2290,7 +2274,7 @@ daybarEl().addEventListener('mouseleave', function(){ scheduleFold(); });
    only forward path was the » button, and "Let's Go" sat below the fold. This is the
    board tap's sibling (the ROUND 7.5 tap script above): one tap anywhere on the cover
    that is not on a genuinely interactive element advances to slide 1 (chapter 1),
-   exactly like btnStart / btnForwardCover (current = 0; renderSlide(); show('slide')).
+   exactly like btnStart / intelCoverForward (FIX14: the Forward button is gone; ArrowRight and the cover N use intelCoverForward).
    Same guard as the board tap: taps on buttons, links, inputs, audio, video and
    [data-legal-open] do their own thing — « » still navigate. The cover red N IS
    interactive (first-two-boards fix, 2026-11-24): tapping it opens the welcome
@@ -3535,14 +3519,20 @@ var currentSn=0,currentNote=null;
 var SMARTLIST_KEY='nayanet.today.smartlist.v1';
 var smartList=[];
 try{var raw=localStorage.getItem(SMARTLIST_KEY);if(raw)smartList=JSON.parse(raw).filter(function(x){return typeof x==='string';});}catch(err){smartList=[];}
+/* FIX14 (G) — clear wrongly-seeded save state: the stored list must hold only ids of real notes in this build. Anything else (a stale id from an earlier build, a foreign id) can never have been saved by the citizen for a note on this page, so it is dropped and the list is re-saved. A real note's id is never dropped: the keep-set holds both the snapshot id and the fallback 'IB-SMART-NOTE-'+sn form. Runs only when the snapshot is already present; otherwise it does nothing. */
+try{var __snaps14=window.__INTEL_SNAPSHOT__||[];if(__snaps14.length){var __ok14={};for(var __i14=0;__i14<__snaps14.length;__i14++){if(__snaps14[__i14]){if(__snaps14[__i14].id)__ok14[__snaps14[__i14].id]=1;if(__snaps14[__i14].sn)__ok14['IB-SMART-NOTE-'+__snaps14[__i14].sn]=1;}}var __clean14=smartList.filter(function(x){return __ok14[x];});if(__clean14.length!==smartList.length){smartList=__clean14;persistSmartList();}}}catch(err){}
 function persistSmartList(){try{localStorage.setItem(SMARTLIST_KEY,JSON.stringify(smartList));}catch(err){}}
 function updateChrome(){
-  if(!currentNote)return;
-  var isOn=smartList.indexOf(currentNote.id)>=0;
+  /* FIX14 (G) — the save label is always derived from the note actually displayed: the id comes from the snapshot for currentSn first, so a stale cached currentNote can never mark the wrong note saved. Nothing shows saved unless that note's id is in the stored list. */
+  var __id=null;
+  if(currentSn){var __sn14=(window.__INTEL_SNAPSHOT__||[]).filter(function(n){return n.sn===currentSn;})[0];if(__sn14&&__sn14.id)__id=__sn14.id;else if(__sn14&&__sn14.sn)__id='IB-SMART-NOTE-'+__sn14.sn;}
+  if(!__id&&currentNote)__id=currentNote.id;
+  if(!__id)return;
+  var isOn=smartList.indexOf(__id)>=0;
   saveBtn.textContent=isOn?'\u2605 SAVED':'SAVE';
   saveBtn.setAttribute('aria-pressed',isOn?'true':'false');
-  saveBtn.setAttribute('aria-label',(isOn?'Remove from your Smart List: ':'Save to your Smart List: ')+(currentNote.title||''));
-  shareBtn.setAttribute('aria-label','Share: '+(currentNote.title||''));
+  saveBtn.setAttribute('aria-label',(isOn?'Remove from your Smart List: ':'Save to your Smart List: ')+((currentNote&&currentNote.title)||''));
+  shareBtn.setAttribute('aria-label','Share: '+((currentNote&&currentNote.title)||''));
 }
 /* FIX2 — the viewer is ONE Hub board, 16:9, one section at a time, going IN.
    Two axes, both obvious: the N (in the middle of the board) and GO DEEPER
@@ -3604,8 +3594,8 @@ function intelRenderSection(push){
   if(nw&&secEl){secEl.appendChild(nw);nw.hidden=false;nw.disabled=vSec>=vWalk.length-1;} /* FIX10 AMENDMENT: THE N IN THE MIDDLE of the one board — the way IN. Disabled on the last section, where there is nowhere further in. */
   var notes=intelNotesOfDay(day);
   var ni=-1;for(var i=0;i<notes.length;i++){if(notes[i].sn===currentSn)ni=i;}
-  /* FIX12 (D3) — no visible count/caption under the board. The position lives only in the board's aria-label, never as visible text. */
-  if(secEl)secEl.setAttribute('aria-label','Note '+(ni+1)+' of '+notes.length+' today · Section '+(vSec+1)+' of '+vWalk.length+' — '+sec.label);
+  /* FIX14 (C) — no visible count/caption under the board, and no count in the aria-label either. */
+  if(secEl)secEl.setAttribute('aria-label',sec.label); /* FIX14 (C) — no count/label anywhere: the visible caption went in FIX12, but the aria-label still carried the same "Note X of Y today · Section N of 8" text. The label is the section name only. */
   var deeper=document.getElementById('intelDeeper');
   if(deeper)deeper.disabled=vSec>=vWalk.length-1;
   /* FIX12b (09:42 — ONE ‹ › PAIR): the PREV/NEXT NOTE buttons are gone, so the step state is computed here once and drives the chevrons directly. Same midnight crossings, same last-day rule as the old button code. */
@@ -3657,7 +3647,7 @@ function intelShowEmptyDay(date){
   vTitle.textContent=label;
   vDay.textContent=date;
   intelBoardN(); /* FIX10 AMENDMENT: capture the N before innerHTML detaches it — the empty board shows no N, but the reference must survive for the next real note. */
-  vBody.innerHTML='<section class="intel-sec" style="--sc:'+color+'"><p>Nothing yet for this day \u2014 check back soon</p></section>';
+  vBody.innerHTML='<section class="intel-sec" style="--sc:'+color+'"><p>Nothing yet for this day</p></section>';
   /* FIX12 (D3) — no caption line on the empty-day board either: the title already carries the date, the board says only "Nothing yet for this day". */
   /* FIX10 D1a: a day with no notes shows ONE board that says only that — nothing to share or save for another note, so the actions row hides and the stale labels are cleared (updateChrome early-returns with no current note, so the previous note's labels would otherwise stand). There is no picker anywhere (FIX10 AMENDMENT), so there is no picker row to hide. */
   var ar=document.querySelector('.intel-actions');if(ar)ar.style.display='none';
@@ -3678,12 +3668,13 @@ function intelShowEmptyDay(date){
   viewer.scrollTop=0;intelCentreStrip();
 }
 function openViewer(sn,keepHist){
+  document.body.classList.remove('intel-goin'); /* FIX14 (C) — leaving the deck ends one-board mode. */
   var m=MATRIX[sn];if(!m)return;
   currentSn=sn;vSec=0;
   if(!keepHist)vHistory=[];
   intelRenderSection(true);
 }
-function closeViewer(){vEmptyDay=null;viewer.hidden=true;document.body.style.overflow='';document.body.classList.remove('intel-viewer-open');window.__intelWalkEnd=false;}
+function closeViewer(){document.body.classList.remove('intel-goin'); /* FIX14 (C) — leaving the deck ends one-board mode. */ vEmptyDay=null;viewer.hidden=true;document.body.style.overflow='';document.body.classList.remove('intel-viewer-open');window.__intelWalkEnd=false;}
 /* FIX11 (c) — Back to the beginning: close the viewer and return to the cover, in-page, with the cover day reset to the first day (Nov 25) — the literal beginning. */
 function intelBackToBeginning(){closeViewer();window.__intelCoverDay='2026-11-25';intelCoverDay='2026-11-25';if(typeof beginAgain==='function'){try{beginAgain();}catch(e){}}else if(typeof show==='function'){try{show('cover');}catch(e2){}}}
 window.__intelBackToBeginning=intelBackToBeginning;
@@ -3734,7 +3725,7 @@ function intelStepPrev(){if(!currentSn)return;var day=intelDayOf(currentSn);var 
 function intelStepNext(){if(!currentSn)return;var day=intelDayOf(currentSn);var notes=intelNotesOfDay(day);var ni=-1;for(var i=0;i<notes.length;i++){if(notes[i].sn===currentSn)ni=i;}if(ni>=0&&ni<notes.length-1){intelGoNote(notes[ni+1].sn,true);return;}var days=window.__INTEL_DAYS__||[];for(var j=0;j<days.length-1;j++){if(days[j].date===day){var nxt=intelNotesOfDay(days[j+1].date);if(nxt.length){intelGoNote(nxt[0].sn,true);}return;}}}
 /* FIX12 (D5) — GO IN helpers: the deck slide index for a note, and the door itself. GROUPS is the deck's groups (window.__INTEL_GROUPS__); a note group carries its sn. On failure the viewer re-opens on the same note, so the reader is never stranded. */
 function intelDeckIndex(sn){var gs=window.__INTEL_GROUPS__||[];for(var i=0;i<gs.length;i++){if(gs[i]&&gs[i].sn===sn)return i;}return -1;}
-function intelGoIn(){if(!currentSn)return;var gi=intelDeckIndex(currentSn);if(gi<0)return;var day=intelDayOf(currentSn);try{closeViewer();current=gi;intelSetCoverDay(day);if(typeof renderSlide==='function')renderSlide();if(typeof show==='function')show('slide');}catch(err){openViewer(currentSn);}}
+function intelGoIn(){if(!currentSn)return;var gi=intelDeckIndex(currentSn);if(gi<0)return;var day=intelDayOf(currentSn);try{closeViewer();document.body.classList.add('intel-goin'); /* FIX14 (C) — the deck opens in one-board mode (see the FIX14 CSS below). */ current=gi;intelSetCoverDay(day);if(typeof renderSlide==='function')renderSlide();if(typeof show==='function')show('slide');}catch(err){openViewer(currentSn);}}
 window.__intelStepPrev=intelStepPrev;window.__intelStepNext=intelStepNext;
 /* FIX2 wiring — day bars (slide view + viewer), fold defeat, two-axis controls. */
 (function(){
