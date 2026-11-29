@@ -18548,21 +18548,38 @@ function fx34AnchorRest(){
     } else { __fx34StableN++; }
   }catch(e){}
 }
+/* --- M14 tap routing: the contacts browser (#fx23-mid, position:fixed, z-index:40)
+   opens at load and the base never closes it on a tempo switch, so it sits OVER
+   the mail stage and swallows the first thread tap (probe34-mail4: a tap on the
+   thread's live rect hit SPAN.ov-compose-label, and only dismissed the panel).
+   MAIL must show mail: hide the panel the base's own way (mid.hidden=true, the
+   base's close path; #fx23-mid[hidden]{display:none!important} beats its flex).
+   Mail tempo only — the panel is a chat-tempo feature and is never touched there. */
+function fx34CloseContactsOnMail(){
+  try{
+    var tog=q('.nm-toggle');
+    if(!tog||tog.getAttribute('data-tempo')!=='mail') return;
+    var mid=q('#fx23-mid'); if(!mid||mid.hidden) return;
+    mid.hidden=true;
+    var vs=mid.querySelectorAll('.fx23-view');
+    for(var i=0;i<vs.length;i++){ vs[i].hidden=true; }
+  }catch(e){}
+}
 document.addEventListener('click',function(ev){
   try{
     var b=ev.target&&ev.target.closest?ev.target.closest('.nm-toggle-btn[data-tempo="mail"]'):null;
-    if(b){ __fx34StableN=0; setTimeout(fx34AnchorRest,800); setTimeout(fx34AnchorRest,1800); }
+    if(b){ __fx34StableN=0; setTimeout(fx34AnchorRest,800); setTimeout(fx34AnchorRest,1800); setTimeout(fx34CloseContactsOnMail,50); setTimeout(fx34CloseContactsOnMail,600); }
   }catch(e){}
 },true);
 /* --- boot + watchers --- */
 function fx34(){
-  try{ fx34WrapScroll(); fx34WrapScrollIntoView(); fx34ConvertBalls(); fx34RestoreReacts(); fx34SyncReadClass(); fx34AnchorRest(); }catch(e){}
+  try{ fx34WrapScroll(); fx34WrapScrollIntoView(); fx34ConvertBalls(); fx34RestoreReacts(); fx34SyncReadClass(); fx34AnchorRest(); fx34CloseContactsOnMail(); }catch(e){}
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fx34);
 fx34();
-setInterval(function(){ try{ fx34ConvertBalls(); fx34RestoreReacts(); fx34SyncReadClass(); fx34AnchorRest(); }catch(e){} },200);
+setInterval(function(){ try{ fx34ConvertBalls(); fx34RestoreReacts(); fx34SyncReadClass(); fx34AnchorRest(); fx34CloseContactsOnMail(); }catch(e){} },200);
 try{new MutationObserver(function(){ fx34ConvertBalls(); fx34RestoreReacts(); fx34SyncReadClass(); }).observe(document.body,{childList:true,subtree:true});}catch(e){}
-try{window.__fx34={version:'fix34-20261129c',gem:{1:'#ff5e6c',2:'#ff9a5a',3:'#ffbf3d',4:'#2fe89e',5:'#40d3bb',6:'#6675ff',7:'#a06bff'},want:function(){return __fx34Want;}};}catch(e){}
+try{window.__fx34={version:'fix34-20261129d',gem:{1:'#ff5e6c',2:'#ff9a5a',3:'#ffbf3d',4:'#2fe89e',5:'#40d3bb',6:'#6675ff',7:'#a06bff'},want:function(){return __fx34Want;}};}catch(e){}
 })();
 </script>
 
