@@ -17435,7 +17435,7 @@ document.addEventListener('click',function(ev){
     var c=ev.target&&ev.target.closest?ev.target.closest('[data-fx23-contact]'):null;
     if(c){ __fx32LastContactTap=Date.now(); __fx32LastContact=c.getAttribute('data-fx23-contact')||''; }
     var th=ev.target&&ev.target.closest?ev.target.closest('.ml-thread'):null;
-    if(th){ __fx32MailTapAt=Date.now(); setTimeout(fx32ShowRead,450); setTimeout(fx32ShowRead,1200); }
+    if(th){ __fx32MailTapAt=Date.now(); __fx32LiftUntil=0; setTimeout(fx32ShowRead,450); setTimeout(fx32ShowRead,1200); }
   }catch(e){}
 },true);
 /* after a contact tap, if no bubbles appeared, drive the real open */
