@@ -2,7 +2,7 @@
 
 **Round:** FIX6 (maker) · **Date:** 2026-11-29 · **Dispatched:** 01:08:59 MST · **Reported:** ~02:45 MST (over the one-hour max — the build + two full probe runs + 1440 pass took longer; the work is complete, the filing is the one item left open)
 **Staged:** https://official-walkthrough-staging.nayapower.workers.dev/
-**Branch:** `walkthrough-official-20261127` · **Dispatch commit:** `2fbe827b4d76fd91287af90f2ea876bdc0cb3fcb`
+**Branch:** `walkthrough-official-20261127` · **Dispatch commit:** `2fbe827b4d76fd91287af90f2ea876bdc0cb3fcb` · **FIX6 commit (filed):** `f7bda3d60273a61add28a0afed420ee402f6f4d2` (parent = dispatch commit; branch head verified via API after filing)
 **Staged portal.html:** 47,474,318 B · sha256 `bafd21ce9341b2affc1f5d2e313557b405c4196dcc14633fc27fd0a41583d7f8` (verified staged == local build bytes, curl 200)
 **Staged identity.html:** 307,363 B · sha256 `2ed6ae994e7b372ad00b6865ae4f78ca087080ef11b3c1dad76ad8328885d4a2` (staged == local byte-identical — see D3)
 
@@ -96,10 +96,11 @@ The FIX5 report's 306,864 B was the error; the checker's 307,363 B is correct. M
 
 ## What remains (numbered)
 
-1. **Branch filing not done this round.** The staged worker carries the FIX6 build; the build inputs + report + evidence are not yet filed to `walkthrough-official-20261127`. (Time: the round ran past its hour on the build + two probe passes + 1440 pass.) Filing pattern: adapt `fix4-walkthrough/evidence/commit-fix4.py` (gh-app-api blobs; portal.html / worker-consolidated.js at 47MB are NOT filed — the blobs API 422s them — only build inputs + report + evidence). Do not claim it filed until the commit lands.
-2. **Independent checker re-probe required** (fresh eyes on D1/D2/D4, at both viewports).
-3. **Captain's eye walk on a real phone required** (his eye is the final gate; a 390×844 Chromium viewport is not his phone).
-4. **NOT live-ready.** Staged only. Nothing goes live without Shawn's tap.
+1. **Independent checker re-probe required** (fresh eyes on D1/D2/D4, at both viewports).
+2. **Captain's eye walk on a real phone required** (his eye is the final gate; a 390×844 Chromium viewport is not his phone).
+3. **NOT live-ready.** Staged only. Nothing goes live without Shawn's tap.
+
+Branch filing is DONE (commit `f7bda3d60273a61add28a0afed420ee402f6f4d2`, 23 blobs: build inputs + report + evidence; portal.html / worker-consolidated.js not filed — blobs API 422s 47MB files, rebuildable from the filed inputs).
 
 ## Out of scope, noted not fixed
 
