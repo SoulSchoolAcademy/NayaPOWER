@@ -17270,9 +17270,9 @@ body .nm-toggle .nm-toggle-btn[data-tempo="mail"]:hover{
   border-color:#0f52ba!important;
   box-shadow:0 0 18px -4px rgba(15,82,186,.8),0 8px 24px rgba(0,0,0,.5)!important;}
 .ml-filters{display:flex!important;flex-wrap:wrap!important;gap:8px!important;}
-/* --- D5: the two top + orbs — family black balls, distinct rims, visible captions --- */
+/* --- D5: the two top + orbs — family black balls; rims are set by JS
+   (MENU sapphire, WORLDS gold) so the two never match --- */
 .nm-plus-ball{background:#050607!important;background-image:none!important;border:2px solid #ffffff!important;}
-.naya-corner-btn{border-color:#0f52ba!important;}
 .fx32-cap{display:block!important;font-size:11px!important;font-weight:800!important;
   letter-spacing:.14em!important;color:#ffffff!important;text-align:center!important;
   margin-top:4px!important;line-height:1.2!important;white-space:nowrap!important;}
@@ -17301,18 +17301,30 @@ body .nm-toggle .nm-toggle-btn[data-tempo="mail"]:hover{
   margin-right:48px!important;margin-left:0!important;
   box-shadow:0 12px 30px rgba(0,0,0,.6),0 0 24px -6px rgba(255,255,255,.25)!important;}
 #nmReader #nmMsgList .nm-bubble p{color:#ffffff!important;}
-/* --- D8: reactions — 36px circles, heart RED, thumbs BLUE, star YELLOW; no pink --- */
-.fx23-react{display:flex!important;gap:8px!important;align-items:center!important;margin:10px 0 0!important;flex-wrap:wrap!important;}
-.fx23-react button{
-  width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;
-  padding:0!important;border-radius:50%!important;background:#050607!important;background-image:none!important;
-  display:inline-grid!important;place-items:center!important;font-size:19px!important;line-height:1!important;
+/* --- D8: reactions — the jewel orbs stay (family design, accents already
+   RED #c62828 / BLUE #0f52ba / GOLD #d4a017). What fix32 must add, ID-scoped
+   so it beats L13806 (2,1,1, 44px oval, white border): square 40x40,
+   per-reaction BORDER + accent, so each reaction reads in its color. --- */
+#nmReader #nmMsgList .fx23-react{display:flex!important;gap:10px!important;align-items:center!important;margin:10px 0 0!important;flex-wrap:wrap!important;}
+#nmReader #nmMsgList .fx23-react button{
+  width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;
+  padding:0!important;border-radius:50%!important;background-color:#050607!important;
+  display:inline-grid!important;place-items:center!important;font-size:0!important;line-height:1!important;
   border:1.5px solid #ffffff!important;color:#ffffff!important;cursor:pointer!important;
-  box-shadow:0 6px 16px rgba(0,0,0,.5)!important;}
-.fx23-react button[aria-label^="Love"]{--rc:#dc2626!important;border-color:#dc2626!important;color:#dc2626!important;}
-.fx23-react button[aria-label^="Like"]{--rc:#0f52ba!important;border-color:#0f52ba!important;color:#0f52ba!important;}
-.fx23-react button[aria-label^="Favorite"]{--rc:#d4a017!important;border-color:#d4a017!important;color:#d4a017!important;}
-.fx23-react button.on{box-shadow:0 0 0 2px #ffffff,0 8px 18px rgba(0,0,0,.55),0 0 18px -2px var(--rc,#d4a017)!important;}
+  box-shadow:0 6px 16px rgba(0,0,0,.5)!important;flex:none!important;}
+#nmReader #nmMsgList .fx23-react button[aria-label^="Love"]{border-color:#dc2626!important;color:#dc2626!important;}
+#nmReader #nmMsgList .fx23-react button[aria-label^="Like"]{border-color:#0f52ba!important;color:#0f52ba!important;}
+#nmReader #nmMsgList .fx23-react button[aria-label^="Favorite"]{border-color:#d4a017!important;color:#d4a017!important;}
+#nmReader #nmMsgList .fx23-react button[aria-label^="Love"]:hover{border-color:#dc2626!important;}
+#nmReader #nmMsgList .fx23-react button[aria-label^="Like"]:hover{border-color:#0f52ba!important;}
+#nmReader #nmMsgList .fx23-react button[aria-label^="Favorite"]:hover{border-color:#d4a017!important;}
+#nmReader #nmMsgList .fx23-react button .orb{--s:40px!important;}
+#nmReader #nmMsgList .fx23-react button.fx26-react-heart .orb{--accent:#dc2626!important;--glow:rgba(220,38,38,.55)!important;}
+#nmReader #nmMsgList .fx23-react button.fx26-react-thumb .orb{--accent:#0f52ba!important;--glow:rgba(15,82,186,.55)!important;}
+#nmReader #nmMsgList .fx23-react button.fx26-react-star .orb{--accent:#d4a017!important;--glow:rgba(212,160,23,.55)!important;}
+#nmReader #nmMsgList .nm-bubble .fx23-react button[aria-label^="Love"].on{border-color:#dc2626!important;transform:scale(1.12)!important;box-shadow:0 0 0 2px #ffffff,0 8px 18px rgba(0,0,0,.55),0 0 18px -2px #dc2626!important;}
+#nmReader #nmMsgList .nm-bubble .fx23-react button[aria-label^="Like"].on{border-color:#0f52ba!important;transform:scale(1.12)!important;box-shadow:0 0 0 2px #ffffff,0 8px 18px rgba(0,0,0,.55),0 0 18px -2px #0f52ba!important;}
+#nmReader #nmMsgList .nm-bubble .fx23-react button[aria-label^="Favorite"].on{border-color:#d4a017!important;transform:scale(1.12)!important;box-shadow:0 0 0 2px #ffffff,0 8px 18px rgba(0,0,0,.55),0 0 18px -2px #d4a017!important;}
 body .nm-react[data-nm-react="♥"]{--rc:#dc2626!important;border-color:#dc2626!important;color:#dc2626!important;}
 body .nm-react[data-nm-react="👍"]{--rc:#0f52ba!important;border-color:#0f52ba!important;color:#0f52ba!important;}
 body .nm-react[data-nm-react="★"]{--rc:#d4a017!important;border-color:#d4a017!important;color:#d4a017!important;}
@@ -17474,24 +17486,48 @@ function fx32RestoreReacts(){
     });
   }catch(e){}
 }
-/* --- D5: visible captions on the two top + orbs --- */
+/* --- D5: visible captions on the two top + orbs, by TRUE function (proven
+   by real taps: left opens the left drawer "WHERE YOU GO" = MENU; right
+   opens the right drawer "YOUR WORLDS & NAYANET" = WORLDS. fx31 mislabeled
+   both as Compose — corrected here). --- */
 function fx32Caps(){
   try{
-    qa('button').forEach(function(b){
-      var r=b.getBoundingClientRect();
-      if(!b.querySelector('.nm-plus-ball')) return;
-      if(r.top>140||r.width<20) return; /* only the top-corner orbs */
-      if(b.querySelector('.fx32-cap')) return;
-      var lab=(b.getAttribute('aria-label')||b.getAttribute('title')||'').toLowerCase();
-      var word=lab.indexOf('compose')>-1?'COMPOSE':lab.indexOf('add')>-1?'ADD':'NEW';
-      var cap=document.createElement('span');
-      cap.className='fx32-cap'; cap.textContent=word;
+    var orbs=qa('button.naya-corner-btn').filter(function(b){ return b.querySelector('.nm-plus-ball'); });
+    orbs.sort(function(a,b){ return a.getBoundingClientRect().left-b.getBoundingClientRect().left; });
+    orbs.forEach(function(b,i){
+      var isLeft=(i===0);
+      var word=isLeft?'MENU':'WORLDS';
+      var rim=isLeft?SAPPHIRE:'#d4a017';
+      var lab=isLeft?'Menu — where you go':'Worlds — your worlds and NayaNET';
+      b.setAttribute('aria-label',lab); b.setAttribute('title',lab);
+      var cap=b.querySelector('.fx32-cap');
+      if(!cap){ cap=document.createElement('span'); cap.className='fx32-cap'; b.appendChild(cap); }
+      if(cap.textContent!==word) cap.textContent=word;
       b.classList.add('fx32-capbtn');
-      b.appendChild(cap);
-      b.style.setProperty('border-color',word==='COMPOSE'?SAPPHIRE:'#d4a017','important');
+      b.style.setProperty('border-color',rim,'important');
     });
   }catch(e){}
 }
+/* --- D8: bubbles — the jewel layer writes INLINE !important border/background
+   per sender, which beats every stylesheet. Rewrite it inline, per side:
+   mine (Naya) sapphire cloud, theirs (Shawn) white cloud. --- */
+function fx32Bubbles(){
+  try{
+    qa('.nm-bubble').forEach(function(bb){
+      var mine=bb.classList.contains('mine');
+      bb.style.setProperty('border','1.5px solid '+(mine?'#0f52ba':'#ffffff'),'important');
+      bb.style.setProperty('background',mine?'linear-gradient(135deg,#0a1a33 0%,#050607 55%,#0a1a33 100%)':'linear-gradient(135deg,#1a1a20 0%,#0b0b10 55%,#1a1a20 100%)','important');
+      bb.style.setProperty('box-shadow',mine?'0 12px 30px rgba(0,0,0,.6),0 0 24px -6px rgba(15,82,186,.6)':'0 12px 30px rgba(0,0,0,.6),0 0 24px -6px rgba(255,255,255,.25)','important');
+      bb.style.setProperty('border-radius',mine?'22px 22px 6px 22px':'22px 22px 22px 6px','important');
+    });
+  }catch(e){}
+}
+/* --- land at the top: the boot's auto-open scrolls the page ~800px down,
+   hiding the orbs + second row. Come back once, before any user tap. --- */
+var __fx32Tapped=false;
+document.addEventListener('pointerdown',function(){ __fx32Tapped=true; },true);
+setTimeout(function(){ try{ if(!__fx32Tapped) window.scrollTo(0,0); }catch(e){} },3500);
+setTimeout(function(){ try{ if(!__fx32Tapped) window.scrollTo(0,0); }catch(e){} },6000);
 /* --- D6: SELECT joins the filter chips; placeholder stays full --- */
 function fx32Select(){
   try{
@@ -17543,6 +17579,7 @@ function fx32(){
     fx32Toggle();
     fx32Caps();
     fx32Select();
+    fx32Bubbles();
     fx32RestoreReacts();
     fx32EnsureDMs();
   }catch(e){}
@@ -17550,7 +17587,7 @@ function fx32(){
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fx32);
 fx32();
 var __fx32n=0;var __fx32iv=setInterval(function(){ fx32(); if(++__fx32n>60)clearInterval(__fx32iv); },500);
-try{new MutationObserver(function(){ fx32Toggle(); fx32Caps(); fx32Select(); fx32RestoreReacts(); }).observe(document.body,{childList:true,subtree:true});}catch(e){}
+try{new MutationObserver(function(){ fx32Toggle(); fx32Caps(); fx32Select(); fx32Bubbles(); fx32RestoreReacts(); }).observe(document.body,{childList:true,subtree:true});}catch(e){}
 try{new MutationObserver(function(){ fx32ShowRead(); }).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});}catch(e){}
 })();
 </script>
