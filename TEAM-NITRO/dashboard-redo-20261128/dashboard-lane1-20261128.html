@@ -4916,6 +4916,40 @@ a.deck-next{text-decoration:none;text-align:center}
    below the face centre and its bottom reaches the digital box. The separate
    `translate` property composes with the scale/breathe transform and centres it. */
 .fam-gauge-overlay .gauge-hub{translate:-50% -50%!important;}
+/* FIX3 (lane1 fix round, 2026-11-29) — adapter-only seams. No live bytes,
+   no family bytes, no GAU-06 face change. */
+/* D2b — the ring is a circle centred on the dial (orbR ~215 natural px), so
+   its top reaches ~46 natural px above the TOTAL SCORE caption bottom: the
+   Clicks orb covers the caption full-height at 390. The hero scale is
+   dial-centre-bound (sTop 0.8162), so pushing the whole hero down would
+   shrink the face below 137.9px — instead the three top orbs drop in place.
+   The separate `translate` property composes with the float animation's
+   transform (fix2c precedent) and survives the rAF tick, which rewrites
+   left/top only; the connector lines paint behind the discs, so a line
+   simply ends at the moved rim. Sales +60: caption clears by ~15 rendered
+   px at bob 0 (~10 at bob top), gauge gap stays >=14.5 rendered px.
+   Joins/Saves +20: their 1.3px caption graze clears by ~10 rendered px
+   even at bob top; their gauge gaps stay >=36 rendered px. Phone only. */
+@media (max-width:560px){
+.fam-gauge #os-block-gauge .os-ld-node[data-node="sales"]{translate:0 60px!important;}
+.fam-gauge #os-block-gauge .os-ld-node[data-node="joins"]{translate:0 20px!important;}
+.fam-gauge #os-block-gauge .os-ld-node[data-node="saves"]{translate:0 20px!important;}
+}
+/* F2 — the live page-settings gear (phone top:140, x334-374) paints over the
+   drill All pill (centre/right hit the gear, not the pill). While a drill
+   is open (body.viewport-focus) the gear parks at top:76 in its own corner:
+   bottom 116 clears the pills row top (128) by 12px, clear of the centred X
+   (x167-223) and title (x140-249). The two + buttons nudge down 12px
+   (170->182) so the pills bottom edge (172) clears them by 10px. Dashboard
+   (no drill open) is untouched; the panel re-anchors to the gear live.
+   Scoped to <=640px (all standard phones): at 641-700 the + buttons sit at
+   top:84, where the parked gear would collide with eco-plus — that band
+   stays a named residual. */
+@media (max-width:640px){
+body.viewport-focus #page-settings{right:16px!important;left:auto!important;top:76px!important;}
+body.viewport-focus #os-eco-plus{top:182px!important;}
+body.viewport-focus #os-rooms-plus{top:182px!important;}
+}
 </style></head><body class="os-bottom-hidden">
 <!-- 2026-11-01 — Shawn: HERO MODE ON. The constellation layout is correct.
      Fixed the exit paths so you are never trapped. -->
