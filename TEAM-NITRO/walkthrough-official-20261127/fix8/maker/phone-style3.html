@@ -156,12 +156,17 @@
    the same ball as the N, 36px, carrying the info glyph. The old italic-i
    disc is gone; the press lives on the family orb (bindSurge), never on
    a :hover/:active rule of its own. */
-.bd-info-btn{position:absolute;top:auto;right:auto;left:50%;bottom:10px;transform:translateX(-50%);z-index:6;width:36px;height:36px;border:none;background:none;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.bd-info-btn{position:absolute;top:auto;right:auto;left:50%;bottom:6px;transform:translateX(-50%);z-index:6;width:48px;height:48px;border:none;background:none;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center} /* FIX13 — TINY I OUT: 36 -> 48px, so the bottom-centre I reads as an I, not a tiny unreadable orb in the middle below the dropdown box. */
 /* FIX10 D3 — the I button is dead centre in the middle at the bottom, never tucked in a corner under the time. The stage keeps a clear 56px band for it (padding-bottom below). */
-.bd-info-btn .orb{--s:36px}
+.bd-info-btn .orb{--s:48px}
+/* FIX13 — the I glyph itself goes legible: bigger glyph (62%) with a bold stroke (3), so the I inside the circle reads clearly at phone width. The family orb bytes are untouched — this is a lane override on the button only. */
+.bd-info-btn .orb .glyph{width:62%;height:62%}
+.bd-info-btn .orb .glyph svg{stroke-width:3}
+.bd-phone.bd-long-ex.bd-phase-input .bd-info-btn,.bd-phone.bd-long-info.bd-phase-input .bd-info-btn{width:44px;height:44px;bottom:4px}
+.bd-phone.bd-long-ex.bd-phase-input .bd-info-btn .orb,.bd-phone.bd-long-info.bd-phase-input .bd-info-btn .orb{--s:44px}
 .bd-guide{position:absolute;inset:0;z-index:8;display:flex;flex-direction:column;justify-content:center;padding:20px;background:rgba(2,3,10,.97)}
 .bd-guide[hidden]{display:none!important}
-.bd-guide-card{position:relative;background:linear-gradient(135deg,#0d0d13,#050607 55%);border-radius:22px;padding:24px 20px;box-shadow:0 18px 36px rgba(0,0,0,.75),0 0 0 1.5px rgba(255,255,255,.85),0 0 28px rgba(255,255,255,.25);text-align:center;max-height:100%;overflow-y:auto}
+.bd-guide-card{position:relative;background:var(--graphite);background-size:var(--graphite-size);background-blend-mode:var(--graphite-blend); /* FIX13d — real graphite, harvested: the family's own --graphite (crystalline flakes, mineral grain, travelling sheen), already in this build from the locked vault */border-radius:22px;padding:24px 20px;box-shadow:0 18px 36px rgba(0,0,0,.75),0 0 0 1.5px rgba(255,255,255,.85),0 0 28px rgba(255,255,255,.25);text-align:center;max-height:100%;overflow-y:auto}
 .bd-guide-x{position:absolute;top:10px;right:12px;width:36px;height:36px;border-radius:50%;background:#050607;border:1.5px solid rgba(255,255,255,.85);color:#fff;font-size:22px;line-height:1;cursor:pointer;box-shadow:0 6px 14px rgba(0,0,0,.6)}
 .bd-guide-kicker{font-size:17px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:#fff;margin:0 0 10px;padding-right:44px}
 .bd-guide-q{font-family:Marcellus,Georgia,serif;font-size:25px;line-height:1.3;color:#fff;margin:0 0 12px}
@@ -172,7 +177,7 @@
    Labels white; placeholder jewel-light purple (never gray). Every
    input/select is itself a raised obsidian object. Alive: the card lifts
    and lights whole on hover, presses in on touch. */
-.bd-card{flex:0 1 auto;max-height:100%;min-height:0;overflow-y:auto;display:flex;flex-direction:column;background:linear-gradient(135deg,#0d0d13,#050607 55%);border-radius:22px;padding:18px;box-shadow:0 18px 36px rgba(0,0,0,.75),0 0 0 1.5px rgba(255,255,255,.85),0 0 28px rgba(255,255,255,.25),inset 0 1px 0 rgba(255,255,255,.14);text-align:left;transition:transform .3s ease,box-shadow .3s ease}
+.bd-card{flex:0 1 auto;max-height:100%;min-height:0;overflow-y:auto;display:flex;flex-direction:column;background:var(--graphite);background-size:var(--graphite-size);background-blend-mode:var(--graphite-blend); /* FIX13d — real graphite, harvested: the family's own --graphite (crystalline flakes, mineral grain, travelling sheen), already in this build from the locked vault */border-radius:22px;padding:18px;box-shadow:0 18px 36px rgba(0,0,0,.75),0 0 0 1.5px rgba(255,255,255,.85),0 0 28px rgba(255,255,255,.25),inset 0 1px 0 rgba(255,255,255,.14);text-align:left;transition:transform .3s ease,box-shadow .3s ease}
 .bd-card:hover{transform:translateY(-2px);box-shadow:0 22px 40px rgba(0,0,0,.75),0 0 0 1.5px rgba(255,255,255,1),0 0 36px rgba(255,255,255,.35),inset 0 1px 0 rgba(255,255,255,.14)}
 .bd-card:active{transform:scale(.99)}
 .bd-card .fp-walk-answer{flex:1;min-height:72px;width:100%;box-sizing:border-box;border-radius:14px;padding:14px 16px;background:#050607;color:#fff;border:1.5px solid rgba(255,255,255,.35);font-family:Marcellus,Georgia,serif;font-size:19px;line-height:1.5;resize:none;box-shadow:inset 0 2px 6px rgba(0,0,0,.8),0 4px 10px rgba(0,0,0,.5)}
@@ -191,17 +196,11 @@
 .bd-field-box>.bd-field>label{margin-bottom:2px}
 .bd-check{position:relative}
 .bd-check input{position:absolute;opacity:0;pointer-events:none}
-.bd-check span{display:inline-block;padding:10px 16px;border-radius:999px;background:#050607;color:#fff;border:1.5px solid rgba(255,255,255,.4);font-size:17px;font-family:Marcellus,Georgia,serif;cursor:pointer;transition:transform .1s,background .2s ease,color .2s ease,border-color .2s ease;box-shadow:0 4px 10px rgba(0,0,0,.5)}
-/* FIX5 — each option lights in ITS OWN colour on hover and when picked —
-   never all one colour. The colour rides on --lit by position in the row:
-   purple, blue, green, gold. */
-.bd-checks .bd-check:nth-child(4n+1){--lit:#8e24aa;--litg:rgba(142,36,170,.55)}
-.bd-checks .bd-check:nth-child(4n+2){--lit:#0f52ba;--litg:rgba(15,82,186,.55)}
-.bd-checks .bd-check:nth-child(4n+3){--lit:#07925f;--litg:rgba(7,146,95,.55)}
-.bd-checks .bd-check:nth-child(4n+4){--lit:#d4a017;--litg:rgba(212,160,23,.55)}
-.bd-check span:hover{transform:translateY(-2px);border-color:var(--lit,#8e24aa);box-shadow:0 4px 10px rgba(0,0,0,.5),0 0 16px var(--litg,rgba(142,36,170,.5))}
+/* FIX13 — the pill rule is DELETED (superseded by the FIX13 dropdown-row block below): no 999px radius, no colour fill. */
+/* FIX13 — the per-option colour cycle is GONE (it is what made Pop read pink when picked: a solid purple fill). One lit colour for every option row: royal purple #8e24aa. */
+/* FIX13 — old var(--lit) hover deleted; the FIX13 block below defines hover in one purple. */
 .bd-check span:active{transform:scale(.97)}
-.bd-check input:checked+span{background:var(--lit,#8e24aa);color:#fff;border-color:var(--lit,#8e24aa);box-shadow:0 0 16px var(--litg,rgba(142,36,170,.5))}
+/* FIX13 — old colour-FILL on picked deleted (the fill is what read as pink); the FIX13 block below keeps the picked row obsidian with a purple rim + purple check square. */
 .bd-check input:focus-visible+span{outline:2px solid #8e24aa;outline-offset:2px}
 .bd-subs{margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.18)}
 .bd-subs-label{font-size:17px;font-weight:800;color:#fff;margin:0 0 8px}
@@ -230,7 +229,7 @@
 .bd-phone.bd-revealed .bd-reveal{top:-84px}
 /* FIX5 — the reveal card is obsidian black with white writing now, like
    every board — no white card, no dark text, no pink kicker. */
-/* FIX8 R1 — the reveal card was a flex column with justify-content:center + overflow-y:auto: with overflowing content the flex centring pushed the head above the scrollable area (Promise heading at y=-67, scrollTop=0 could not reach it). The guide card is a plain block with overflow-y:auto and starts at the top — the reveal now does the same: block layout, content anchored to the top, long text scrolls from the top. */ .bd-reveal-card{position:relative;pointer-events:auto;max-height:none;flex:1 1 auto;min-height:0;overflow-y:auto; /* FIX12 D12/D13 — the card fills the overlay (was 82% cap) so the whole example fits at first paint. */ /* FIX10 D12 — the example must be VISIBLE whole: the card runs taller (64% -> 82%) and scrolls from the top when a long example still needs it. */background:linear-gradient(135deg,#0d0d13,#050607 55%);border-radius:22px;padding:20px 18px 28px; /* FIX11 D13 — the last line (Q26 "with the nine-day free trial.") was cut in half on the card's bottom edge; 28px of clearance below the last line. */box-shadow:0 16px 32px rgba(0,0,0,.6),0 0 0 1.5px rgba(255,255,255,.85),0 0 28px rgba(255,255,255,.25);text-align:center}
+/* FIX8 R1 — the reveal card was a flex column with justify-content:center + overflow-y:auto: with overflowing content the flex centring pushed the head above the scrollable area (Promise heading at y=-67, scrollTop=0 could not reach it). The guide card is a plain block with overflow-y:auto and starts at the top — the reveal now does the same: block layout, content anchored to the top, long text scrolls from the top. */ .bd-reveal-card{position:relative;pointer-events:auto;max-height:none;flex:1 1 auto;min-height:0;overflow-y:auto; /* FIX12 D12/D13 — the card fills the overlay (was 82% cap) so the whole example fits at first paint. */ /* FIX10 D12 — the example must be VISIBLE whole: the card runs taller (64% -> 82%) and scrolls from the top when a long example still needs it. */background:var(--graphite);background-size:var(--graphite-size);background-blend-mode:var(--graphite-blend); /* FIX13d — real graphite, harvested: the family's own --graphite (crystalline flakes, mineral grain, travelling sheen), already in this build from the locked vault */border-radius:22px;padding:20px 18px 28px; /* FIX11 D13 — the last line (Q26 "with the nine-day free trial.") was cut in half on the card's bottom edge; 28px of clearance below the last line. */box-shadow:0 16px 32px rgba(0,0,0,.6),0 0 0 1.5px rgba(255,255,255,.85),0 0 28px rgba(255,255,255,.25);text-align:center}
 /* FIX2 — the X stays VISIBLE on every example slide: it was
    position:absolute inside the scrolling reveal card, so on long
    examples it scrolled away with the content, and the overlay sat
@@ -380,9 +379,21 @@
 .bd-multisel-box{width:100%;box-sizing:border-box;border-radius:14px;padding:12px 40px 12px 14px;background-color:#050607;color:#fff;border:1.5px solid var(--lit,rgba(255,255,255,.35));font-family:Marcellus,Georgia,serif;font-size:19px;line-height:1.4;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:inset 0 2px 6px rgba(0,0,0,.8),0 4px 10px rgba(0,0,0,.5);cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,#8e24aa 50%),linear-gradient(135deg,#8e24aa 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 15px) 50%;background-size:5px 5px;background-repeat:no-repeat}
 .bd-multisel-box:active{transform:scale(.97)}
 .bd-field.bd-chosen .bd-multisel-box{border-color:var(--lit,#8e24aa);box-shadow:inset 0 2px 6px rgba(0,0,0,.8),0 0 0 2px var(--lit,#8e24aa),0 10px 22px rgba(0,0,0,.65),0 0 26px var(--litg,rgba(142,36,170,.6));transform:translateY(-2px)}
-.bd-multisel-panel{position:absolute;top:calc(100% + 6px);left:0;right:0;z-index:40;max-height:264px;overflow-y:auto;background:linear-gradient(135deg,#0d0d13,#050607 55%);border:1.5px solid var(--lit,rgba(255,255,255,.35));border-radius:14px;padding:10px;box-shadow:0 14px 28px rgba(0,0,0,.75),0 0 26px var(--litg,rgba(142,36,170,.6))}
+.bd-multisel-panel{position:absolute;top:calc(100% + 6px);left:0;right:0;z-index:40;max-height:264px;overflow-y:auto;background:var(--graphite);background-size:var(--graphite-size);background-blend-mode:var(--graphite-blend); /* FIX13d — real graphite, harvested: the family's own --graphite (crystalline flakes, mineral grain, travelling sheen), already in this build from the locked vault */border:1.5px solid var(--lit,rgba(255,255,255,.35));border-radius:14px;padding:10px;box-shadow:0 14px 28px rgba(0,0,0,.75),0 0 26px var(--litg,rgba(142,36,170,.6))}
 .bd-multisel-filter{width:100%;box-sizing:border-box;border-radius:10px;padding:10px 12px;background:#050607;color:#fff;border:1.5px solid rgba(255,255,255,.35);font-family:Marcellus,Georgia,serif;font-size:17px;margin-bottom:8px}
 .bd-multisel-panel .bd-checks{display:flex;flex-wrap:wrap;gap:8px}
+/* FIX13 — PINK BUTTONS OUT, ENTIRELY. The favourites/music options (and the connect step's picked-category + sub-choice rows, the same .bd-check pills) are no longer pill buttons: each option is a full-width dropdown-list ROW in the lane's own family select language — obsidian row, white Marcellus text, a square check box on the left, ONE lit colour (royal purple #8e24aa) on the rim + check square when picked. No pill shape (no 999px radius), no colour fill on any row (a picked row keeps its obsidian ground — the solid fill is what read as pink), no per-option colours. The multisel box, panel, type-in filter and type-it-in box are untouched; the mechanics are untouched. */
+.bd-checks{display:flex;flex-direction:column;gap:8px}
+.bd-multisel-panel .bd-checks{display:flex;flex-direction:column;gap:8px}
+.bd-check{display:block}
+.bd-check span{display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;padding:12px 14px;border-radius:10px;background:#050607;color:#fff;border:1.5px solid rgba(255,255,255,.35);font-size:17px;font-family:Marcellus,Georgia,serif;text-align:left;cursor:pointer;transition:transform .1s,border-color .2s ease,box-shadow .3s ease;box-shadow:0 4px 10px rgba(0,0,0,.5)}
+.bd-check span::before{content:"";flex:0 0 auto;width:20px;height:20px;box-sizing:border-box;border-radius:6px;border:2px solid rgba(255,255,255,.7);background:#050607;display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px;line-height:1}
+.bd-checks .bd-check{--lit:#8e24aa;--litg:rgba(142,36,170,.55)}
+.bd-check span:hover{transform:translateY(-2px);border-color:#8e24aa;box-shadow:0 4px 10px rgba(0,0,0,.5),0 0 16px rgba(142,36,170,.5)}
+.bd-check span:active{transform:scale(.97)}
+.bd-check input:checked+span{background:#050607;color:#fff;border-color:#8e24aa;box-shadow:0 0 0 2px #8e24aa,0 0 16px rgba(142,36,170,.55)}
+.bd-check input:checked+span::before{content:"\2713";background:#8e24aa;border-color:#8e24aa}
+.bd-check input:focus-visible+span{outline:2px solid #8e24aa;outline-offset:2px}
 .bd-multisel-panel input[data-fid$="-other"]{margin-top:8px}
 /* FIX7 D5 — dictation mic, harvested from Settings fix13 .sr-micbtn:
    obsidian circle, white rim, white mic glyph, slow ring, red .on. */

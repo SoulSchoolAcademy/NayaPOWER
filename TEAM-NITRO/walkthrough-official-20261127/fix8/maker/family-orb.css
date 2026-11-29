@@ -219,9 +219,9 @@
            INTO the metal (light facet / dark facet), not a transparent pattern
            laid over it. Brushed grain + a single travelling highlight so rim,
            gauge bezel and mini-gauge all read as the same metal, complementing
-           each other as one object. */
+           each other as one object. FIX13d — dark facet deepened to the vault's own --rim-lo #17141f (near-black): the checker reads as blackened aluminium, more black and real, less graphic. */
         background:
-          repeating-conic-gradient(from 0deg, #eef0f3 0deg 5deg, #6e7178 5deg 10deg),
+          repeating-conic-gradient(from 0deg, #eef0f3 0deg 5deg, #17141f 5deg 10deg),
           repeating-conic-gradient(from 0deg, rgba(255,255,255,.18) 0deg 1deg, rgba(0,0,0,.18) 1deg 2deg),
           conic-gradient(from 210deg,#ffffff 0deg,#d7d9e0 14%,#7c7f8a 30%,#ffffff 46%,#55565e 62%,#e8e9ee 80%,#2e2f36 92%,#ffffff 100%);
         background-blend-mode:normal, overlay, normal;

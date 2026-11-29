@@ -1,0 +1,1518 @@
+[
+ {
+  "ev": "A_entrance",
+  "core": {
+   "top": 231,
+   "bottom": 488,
+   "left": 67,
+   "right": 323,
+   "w": 257,
+   "h": 257
+  },
+  "portal": {
+   "top": 219,
+   "bottom": 500,
+   "left": 55,
+   "right": 335,
+   "w": 281,
+   "h": 281
+  },
+  "enterBtn": {
+   "top": 428,
+   "bottom": 465,
+   "left": 103,
+   "right": 287,
+   "w": 183,
+   "h": 37
+  },
+  "enterWholeInCore": true,
+  "enterOverlapPx": -23,
+  "nameVal": "",
+  "circleN": {
+   "top": 491,
+   "bottom": 569,
+   "left": 156,
+   "right": 234,
+   "w": 79,
+   "h": 79
+  },
+  "circleNInCore": false,
+  "deedParent": "stage",
+  "deedInStageFlow": true,
+  "mainN": {
+   "top": 264,
+   "bottom": 357,
+   "left": 135,
+   "right": 255,
+   "w": 120,
+   "h": 93
+  },
+  "balls": 0
+ },
+ {
+  "ev": "A_typed",
+  "saved": "Fix Thirteen"
+ },
+ {
+  "ev": "A_restore",
+  "attempt": 1,
+  "value": "Fix Thirteen",
+  "saved": "Fix Thirteen"
+ },
+ {
+  "ev": "A_restore",
+  "attempt": 2,
+  "value": "Fix Thirteen",
+  "saved": "Fix Thirteen"
+ },
+ {
+  "ev": "A_restore",
+  "attempt": 3,
+  "value": "Fix Thirteen",
+  "saved": "Fix Thirteen"
+ },
+ {
+  "ev": "A_errors",
+  "pageerrors": []
+ },
+ {
+  "ev": "A_entrance_1440",
+  "core": {
+   "top": 206,
+   "bottom": 641,
+   "left": 503,
+   "right": 938,
+   "w": 435,
+   "h": 435
+  },
+  "portal": {
+   "top": 194,
+   "bottom": 653,
+   "left": 491,
+   "right": 950,
+   "w": 459,
+   "h": 459
+  },
+  "enterBtn": {
+   "top": 461,
+   "bottom": 502,
+   "left": 605,
+   "right": 835,
+   "w": 229,
+   "h": 41
+  },
+  "enterWholeInCore": true,
+  "enterOverlapPx": -139,
+  "nameVal": "Fix Thirteen",
+  "circleN": {
+   "top": 513,
+   "bottom": 575,
+   "left": 689,
+   "right": 751,
+   "w": 62,
+   "h": 62
+  },
+  "circleNInCore": true,
+  "deedParent": "content",
+  "deedInStageFlow": false,
+  "mainN": {
+   "top": 282,
+   "bottom": 376,
+   "left": 660,
+   "right": 780,
+   "w": 120,
+   "h": 93
+  },
+  "balls": 0
+ },
+ {
+  "ev": "B_country_rest",
+  "it": 0,
+  "key": "live",
+  "step": "1",
+  "revealed": false,
+  "phaseInput": true,
+  "longEx": false,
+  "longInfo": false,
+  "face": {
+   "rect": {
+    "top": 124,
+    "bottom": 204,
+    "left": 155,
+    "right": 235,
+    "w": 80,
+    "h": 80
+   },
+   "visible": true,
+   "src": "nayapic-naya-narzan.webp"
+  },
+  "card": {
+   "rect": {
+    "top": 210,
+    "bottom": 345,
+    "left": 31,
+    "right": 359,
+    "w": 328,
+    "h": 135
+   },
+   "scrollH": 135,
+   "clientH": 135,
+   "scrollable": false
+  },
+  "infoText": null,
+  "infoWholeInCard": false,
+  "ta": {
+   "visible": false,
+   "rect": null,
+   "placeholder": null
+  },
+  "taWholeInCard": false,
+  "reveal": null,
+  "clocks": [
+   "9:32"
+  ],
+  "liveClock": "9:32",
+  "countryEdge": {
+   "border": "rgba(255, 255, 255, 0.35)",
+   "boxShadow": "rgba(0, 0, 0, 0.8) 0px 2px 6px 0px inset, rgba(0, 0, 0, 0.5)"
+  },
+  "endVisible": false
+ },
+ {
+  "ev": "B_country_lit",
+  "it": 0,
+  "key": "live",
+  "step": "1",
+  "revealed": false,
+  "phaseInput": true,
+  "longEx": false,
+  "longInfo": false,
+  "face": {
+   "rect": {
+    "top": 124,
+    "bottom": 204,
+    "left": 155,
+    "right": 235,
+    "w": 80,
+    "h": 80
+   },
+   "visible": true,
+   "src": "nayapic-naya-narzan.webp"
+  },
+  "card": {
+   "rect": {
+    "top": 210,
+    "bottom": 426,
+    "left": 31,
+    "right": 359,
+    "w": 328,
+    "h": 216
+   },
+   "scrollH": 216,
+   "clientH": 216,
+   "scrollable": false
+  },
+  "infoText": null,
+  "infoWholeInCard": false,
+  "ta": {
+   "visible": false,
+   "rect": null,
+   "placeholder": null
+  },
+  "taWholeInCard": false,
+  "reveal": null,
+  "clocks": [
+   "9:32"
+  ],
+  "liveClock": "9:32",
+  "countryEdge": {
+   "border": "rgba(255, 255, 255, 0.35)",
+   "boxShadow": "rgba(0, 0, 0, 0.8) 0px 2px 6px 0px inset, rgb(142, 36, 170) "
+  },
+  "endVisible": false
+ },
+ {
+  "ev": "B_music_closed",
+  "it": 3,
+  "key": "favorites",
+  "iButton": {
+   "rect": {
+    "top": 602,
+    "bottom": 650,
+    "left": 171,
+    "right": 219,
+    "w": 48,
+    "h": 48
+   },
+   "orbS": "48px",
+   "centreX": 195,
+   "glyphStroke": "3px",
+   "rimBgHasBlack": true
+  },
+  "graphite": {
+   "bgImgHasGrain": true,
+   "blend": "normal, normal, normal, normal, normal, normal, soft-light, normal, normal, normal",
+   "bgImgLen": 1507
+  },
+  "music": {
+   "boxText": "Choose\u2026",
+   "panelHidden": true,
+   "nRows": 10,
+   "rows": [
+    {
+     "label": "Pop",
+     "radius": "10px",
+     "w": 0,
+     "bg": "rgb(5, 6, 7)",
+     "border": "rgba(255, 255, 255, 0.35)",
+     "checked": false
+    },
+    {
+     "label": "Rock",
+     "radius": "10px",
+     "w": 0,
+     "bg": "rgb(5, 6, 7)",
+     "border": "rgba(255, 255, 255, 0.35)",
+     "checked": false
+    },
+    {
+     "label": "Hip-hop",
+     "radius": "10px",
+     "w": 0,
+     "bg": "rgb(5, 6, 7)",
+     "border": "rgba(255, 255, 255, 0.35)",
+     "checked": false
+    },
+    {
+     "label": "R&B",
+     "radius": "10px",
+     "w": 0,
+     "bg": "rgb(5, 6, 7)",
+     "border": "rgba(255, 255, 255, 0.35)",
+     "checked": false
+    }
+   ],
+   "pillRows": 0,
+   "fullWidthRows": 0
+  }
+ },
+ {
+  "ev": "B_music_open",
+  "it": 3,
+  "key": "favorites",
+  "iButton": {
+   "rect": {
+    "top": 602,
+    "bottom": 650,
+    "left": 171,
+    "right": 219,
+    "w": 48,
+    "h": 48
+   },
+   "orbS": "48px",
+   "centreX": 195,
+   "glyphStroke": "3px",
+   "rimBgHasBlack": true
+  },
+  "graphite": {
+   "bgImgHasGrain": true,
+   "blend": "normal, normal, normal, normal, normal, normal, soft-light, normal, normal, normal",
+   "bgImgLen": 1507
+  },
+  "music": {
+   "boxText": "Choose\u2026",
+   "panelHidden": false,
+   "nRows": 10,
+   "rows": [
+    {
+     "label": "Pop",
+     "radius": "10px",
+     "w": 274,
+     "bg": "rgb(5, 6, 7)",
+     "border": "rgba(255, 255, 255, 0.35)",
+     "checked": false
+    },
+    {
+     "label": "Rock",
+     "radius": "10px",
+     "w": 274,
+     "bg": "rgb(5, 6, 7)",
+     "border": "rgba(255, 255, 255, 0.35)",
+     "checked": false
+    },
+    {
+     "label": "Hip-hop",
+     "radius": "10px",
+     "w": 274,
+     "bg": "rgb(5, 6, 7)",
+     "border": "rgba(255, 255, 255, 0.35)",
+     "checked": false
+    },
+    {
+     "label": "R&B",
+     "radius": "10px",
+     "w": 274,
+     "bg": "rgb(5, 6, 7)",
+     "border": "rgba(255, 255, 255, 0.35)",
+     "checked": false
+    }
+   ],
+   "pillRows": 0,
+   "fullWidthRows": 0
+  }
+ },
+ {
+  "ev": "B_music_picked",
+  "it": 3,
+  "key": "favorites",
+  "iButton": {
+   "rect": {
+    "top": 602,
+    "bottom": 650,
+    "left": 171,
+    "right": 219,
+    "w": 48,
+    "h": 48
+   },
+   "orbS": "48px",
+   "centreX": 195,
+   "glyphStroke": "3px",
+   "rimBgHasBlack": true
+  },
+  "graphite": {
+   "bgImgHasGrain": true,
+   "blend": "normal, normal, normal, normal, normal, normal, soft-light, normal, normal, normal",
+   "bgImgLen": 1507
+  },
+  "music": {
+   "boxText": "Rock, Jazz",
+   "panelHidden": false,
+   "nRows": 10,
+   "rows": [
+    {
+     "label": "Pop",
+     "radius": "10px",
+     "w": 274,
+     "bg": "rgb(5, 6, 7)",
+     "border": "rgba(255, 255, 255, 0.35)",
+     "checked": false
+    },
+    {
+     "label": "Rock",
+     "radius": "10px",
+     "w": 274,
+     "bg": "rgb(5, 6, 7)",
+     "border": "rgb(142, 36, 170)",
+     "checked": true
+    },
+    {
+     "label": "Hip-hop",
+     "radius": "10px",
+     "w": 274,
+     "bg": "rgb(5, 6, 7)",
+     "border": "rgba(255, 255, 255, 0.35)",
+     "checked": false
+    },
+    {
+     "label": "R&B",
+     "radius": "10px",
+     "w": 274,
+     "bg": "rgb(5, 6, 7)",
+     "border": "rgba(255, 255, 255, 0.35)",
+     "checked": false
+    }
+   ],
+   "pillRows": 0,
+   "fullWidthRows": 0
+  }
+ },
+ {
+  "ev": "B_music_filter_jaz",
+  "visible": [
+   "Jazz"
+  ]
+ },
+ {
+  "ev": "B_music_typein",
+  "it": 3,
+  "key": "favorites",
+  "iButton": {
+   "rect": {
+    "top": 602,
+    "bottom": 650,
+    "left": 171,
+    "right": 219,
+    "w": 48,
+    "h": 48
+   },
+   "orbS": "48px",
+   "centreX": 195,
+   "glyphStroke": "3px",
+   "rimBgHasBlack": true
+  },
+  "graphite": {
+   "bgImgHasGrain": true,
+   "blend": "normal, normal, normal, normal, normal, normal, soft-light, normal, normal, normal",
+   "bgImgLen": 1507
+  },
+  "music": {
+   "boxText": "Rock, Jazz, Klezmer",
+   "panelHidden": false,
+   "nRows": 10,
+   "rows": [
+    {
+     "label": "Pop",
+     "radius": "10px",
+     "w": 274,
+     "bg": "rgb(5, 6, 7)",
+     "border": "rgba(255, 255, 255, 0.35)",
+     "checked": false
+    },
+    {
+     "label": "Rock",
+     "radius": "10px",
+     "w": 274,
+     "bg": "rgb(5, 6, 7)",
+     "border": "rgb(142, 36, 170)",
+     "checked": true
+    },
+    {
+     "label": "Hip-hop",
+     "radius": "10px",
+     "w": 274,
+     "bg": "rgb(5, 6, 7)",
+     "border": "rgba(255, 255, 255, 0.35)",
+     "checked": false
+    },
+    {
+     "label": "R&B",
+     "radius": "10px",
+     "w": 274,
+     "bg": "rgb(5, 6, 7)",
+     "border": "rgba(255, 255, 255, 0.35)",
+     "checked": false
+    }
+   ],
+   "pillRows": 0,
+   "fullWidthRows": 0
+  }
+ },
+ {
+  "ev": "B_i_guide",
+  "it": 3,
+  "guide": true,
+  "hidden": false,
+  "guideRect": {
+   "top": 30,
+   "bottom": 808,
+   "left": 15,
+   "right": 375
+  },
+  "insidePhone": true,
+  "text": "\u00d7How this one worksThis is the easiest one:Tap the ball to see the example.Fill in your answer.Tap the ball to go on to "
+ },
+ {
+  "ev": "B_i_guide_closed",
+  "it": 3,
+  "hidden": true
+ },
+ {
+  "ev": "B_connect_match",
+  "it": 6,
+  "when": "after-wait",
+  "exText": "Our example: You \u2022 Fix \u2014 Fix12 answer \u2022 Canada. People near you in Canada who do Technology \u2014 matched on what you just told Naya. Tap CONNECT to say hello.",
+  "conn": "NCONNECT \u2192"
+ },
+ {
+  "ev": "B_example_reveal",
+  "it": 10,
+  "key": "vision",
+  "step": "9",
+  "revealed": true,
+  "phaseInput": false,
+  "longEx": true,
+  "longInfo": false,
+  "face": {
+   "rect": {
+    "top": 112,
+    "bottom": 208,
+    "left": 147,
+    "right": 243,
+    "w": 96,
+    "h": 96
+   },
+   "visible": true,
+   "src": "nayapic-terra.png"
+  },
+  "card": {
+   "rect": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0,
+    "w": 0,
+    "h": 0
+   },
+   "scrollH": 0,
+   "clientH": 0,
+   "scrollable": false
+  },
+  "infoText": null,
+  "infoWholeInCard": false,
+  "ta": {
+   "visible": false,
+   "rect": null,
+   "placeholder": "Type it in your own words"
+  },
+  "taWholeInCard": false,
+  "reveal": {
+   "rect": {
+    "top": 30,
+    "bottom": 606,
+    "left": 27,
+    "right": 363,
+    "w": 336,
+    "h": 576
+   },
+   "scrollH": 576,
+   "clientH": 576,
+   "scrollable": false,
+   "exTail": "e people like you. First it'll be 100. Then 1,000. Then 10,000. And then one day no child will know a world without her."
+  },
+  "clocks": [
+   "9:33"
+  ],
+  "liveClock": "9:33",
+  "countryEdge": null,
+  "endVisible": false
+ },
+ {
+  "ev": "B_i_vision_longex",
+  "it": 10,
+  "key": "vision",
+  "iButton": {
+   "rect": {
+    "top": 602,
+    "bottom": 650,
+    "left": 171,
+    "right": 219,
+    "w": 48,
+    "h": 48
+   },
+   "orbS": "48px",
+   "centreX": 195,
+   "glyphStroke": "3px",
+   "rimBgHasBlack": true
+  },
+  "graphite": {
+   "bgImgHasGrain": true,
+   "blend": "normal, normal, normal, normal, normal, normal, soft-light, normal, normal, normal",
+   "bgImgLen": 1507
+  }
+ },
+ {
+  "ev": "B_example_input",
+  "it": 11,
+  "key": "vision",
+  "step": "9",
+  "revealed": false,
+  "phaseInput": true,
+  "longEx": true,
+  "longInfo": false,
+  "face": {
+   "rect": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0,
+    "w": 0,
+    "h": 0
+   },
+   "visible": false,
+   "src": "nayapic-terra.png"
+  },
+  "card": {
+   "rect": {
+    "top": 110,
+    "bottom": 608,
+    "left": 31,
+    "right": 359,
+    "w": 328,
+    "h": 498
+   },
+   "scrollH": 498,
+   "clientH": 498,
+   "scrollable": false
+  },
+  "infoText": {
+   "rect": {
+    "top": 171,
+    "bottom": 415,
+    "left": 47,
+    "right": 343,
+    "w": 296,
+    "h": 245
+   },
+   "bottom": 415,
+   "text": "Our example: What if everybody could win? That's our vision for you. A new internet where you win \u2014 your notes, your peo",
+   "tail": "hen 1,000. Then 10,000. And then one day no child will know a world without her."
+  },
+  "infoWholeInCard": true,
+  "ta": {
+   "visible": true,
+   "rect": {
+    "top": 423,
+    "bottom": 554,
+    "left": 47,
+    "right": 343,
+    "w": 296,
+    "h": 131
+   },
+   "placeholder": "Type it in your own words"
+  },
+  "taWholeInCard": true,
+  "reveal": null,
+  "clocks": [
+   "9:33"
+  ],
+  "liveClock": "9:33",
+  "countryEdge": null,
+  "endVisible": false
+ },
+ {
+  "ev": "B_example_input2",
+  "it": 11,
+  "key": "vision",
+  "step": "9",
+  "revealed": false,
+  "phaseInput": true,
+  "longEx": true,
+  "longInfo": false,
+  "face": {
+   "rect": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0,
+    "w": 0,
+    "h": 0
+   },
+   "visible": false,
+   "src": "nayapic-terra.png"
+  },
+  "card": {
+   "rect": {
+    "top": 110,
+    "bottom": 608,
+    "left": 31,
+    "right": 359,
+    "w": 328,
+    "h": 498
+   },
+   "scrollH": 498,
+   "clientH": 498,
+   "scrollable": false
+  },
+  "infoText": {
+   "rect": {
+    "top": 171,
+    "bottom": 415,
+    "left": 47,
+    "right": 343,
+    "w": 296,
+    "h": 245
+   },
+   "bottom": 415,
+   "text": "Our example: What if everybody could win? That's our vision for you. A new internet where you win \u2014 your notes, your peo",
+   "tail": "hen 1,000. Then 10,000. And then one day no child will know a world without her."
+  },
+  "infoWholeInCard": true,
+  "ta": {
+   "visible": true,
+   "rect": {
+    "top": 423,
+    "bottom": 554,
+    "left": 47,
+    "right": 343,
+    "w": 296,
+    "h": 131
+   },
+   "placeholder": "Type it in your own words"
+  },
+  "taWholeInCard": true,
+  "reveal": null,
+  "clocks": [
+   "9:33"
+  ],
+  "liveClock": "9:33",
+  "countryEdge": null,
+  "endVisible": false
+ },
+ {
+  "ev": "B_example_reveal",
+  "it": 12,
+  "key": "goal",
+  "step": "10",
+  "revealed": true,
+  "phaseInput": false,
+  "longEx": true,
+  "longInfo": false,
+  "face": {
+   "rect": {
+    "top": 112,
+    "bottom": 208,
+    "left": 147,
+    "right": 243,
+    "w": 96,
+    "h": 96
+   },
+   "visible": true,
+   "src": "nayapic-naya.jpg"
+  },
+  "card": {
+   "rect": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0,
+    "w": 0,
+    "h": 0
+   },
+   "scrollH": 0,
+   "clientH": 0,
+   "scrollable": false
+  },
+  "infoText": null,
+  "infoWholeInCard": false,
+  "ta": {
+   "visible": false,
+   "rect": null,
+   "placeholder": "Type it in your own words"
+  },
+  "taWholeInCard": false,
+  "reveal": {
+   "rect": {
+    "top": 30,
+    "bottom": 606,
+    "left": 27,
+    "right": 363,
+    "w": 336,
+    "h": 576
+   },
+   "scrollH": 576,
+   "clientH": 576,
+   "scrollable": false,
+   "exTail": "aya. I am intelligence. Therefore I think before I act and I choose to do the best for you, in every action that I take."
+  },
+  "clocks": [
+   "9:33"
+  ],
+  "liveClock": "9:33",
+  "countryEdge": null,
+  "endVisible": false
+ },
+ {
+  "ev": "B_example_input",
+  "it": 13,
+  "key": "goal",
+  "step": "10",
+  "revealed": false,
+  "phaseInput": true,
+  "longEx": true,
+  "longInfo": false,
+  "face": {
+   "rect": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0,
+    "w": 0,
+    "h": 0
+   },
+   "visible": false,
+   "src": "nayapic-naya.jpg"
+  },
+  "card": {
+   "rect": {
+    "top": 110,
+    "bottom": 608,
+    "left": 31,
+    "right": 359,
+    "w": 328,
+    "h": 498
+   },
+   "scrollH": 498,
+   "clientH": 498,
+   "scrollable": false
+  },
+  "infoText": {
+   "rect": {
+    "top": 171,
+    "bottom": 470,
+    "left": 47,
+    "right": 343,
+    "w": 296,
+    "h": 299
+   },
+   "bottom": 470,
+   "text": "Our example: A 100% success rate \u2014 for you. Push-button simple. Create, learn, grow, earn \u2014 together. Instead of 99% of ",
+   "tail": "k before I act and I choose to do the best for you, in every action that I take."
+  },
+  "infoWholeInCard": true,
+  "ta": {
+   "visible": true,
+   "rect": {
+    "top": 478,
+    "bottom": 554,
+    "left": 47,
+    "right": 343,
+    "w": 296,
+    "h": 76
+   },
+   "placeholder": "Type it in your own words"
+  },
+  "taWholeInCard": true,
+  "reveal": null,
+  "clocks": [
+   "9:33"
+  ],
+  "liveClock": "9:33",
+  "countryEdge": null,
+  "endVisible": false
+ },
+ {
+  "ev": "B_example_input2",
+  "it": 13,
+  "key": "goal",
+  "step": "10",
+  "revealed": false,
+  "phaseInput": true,
+  "longEx": true,
+  "longInfo": false,
+  "face": {
+   "rect": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0,
+    "w": 0,
+    "h": 0
+   },
+   "visible": false,
+   "src": "nayapic-naya.jpg"
+  },
+  "card": {
+   "rect": {
+    "top": 110,
+    "bottom": 608,
+    "left": 31,
+    "right": 359,
+    "w": 328,
+    "h": 498
+   },
+   "scrollH": 498,
+   "clientH": 498,
+   "scrollable": false
+  },
+  "infoText": {
+   "rect": {
+    "top": 171,
+    "bottom": 470,
+    "left": 47,
+    "right": 343,
+    "w": 296,
+    "h": 299
+   },
+   "bottom": 470,
+   "text": "Our example: A 100% success rate \u2014 for you. Push-button simple. Create, learn, grow, earn \u2014 together. Instead of 99% of ",
+   "tail": "k before I act and I choose to do the best for you, in every action that I take."
+  },
+  "infoWholeInCard": true,
+  "ta": {
+   "visible": true,
+   "rect": {
+    "top": 478,
+    "bottom": 554,
+    "left": 47,
+    "right": 343,
+    "w": 296,
+    "h": 76
+   },
+   "placeholder": "Type it in your own words"
+  },
+  "taWholeInCard": true,
+  "reveal": null,
+  "clocks": [
+   "9:33"
+  ],
+  "liveClock": "9:33",
+  "countryEdge": null,
+  "endVisible": false
+ },
+ {
+  "ev": "B_example_input",
+  "it": 38,
+  "key": "nayanet2",
+  "step": "26",
+  "revealed": false,
+  "phaseInput": true,
+  "longEx": false,
+  "longInfo": true,
+  "face": {
+   "rect": {
+    "top": 112,
+    "bottom": 160,
+    "left": 171,
+    "right": 219,
+    "w": 48,
+    "h": 48
+   },
+   "visible": true,
+   "src": "nayapic-naya-profile-3.jpg"
+  },
+  "card": {
+   "rect": {
+    "top": 166,
+    "bottom": 594,
+    "left": 31,
+    "right": 359,
+    "w": 328,
+    "h": 428
+   },
+   "scrollH": 428,
+   "clientH": 428,
+   "scrollable": false
+  },
+  "infoText": {
+   "rect": {
+    "top": 223,
+    "bottom": 576,
+    "left": 47,
+    "right": 343,
+    "w": 296,
+    "h": 353
+   },
+   "bottom": 576,
+   "text": "Simply put, plug in your AI to NayaNET and have her operate it for you. How powerful is a computer not connected to the ",
+   "tail": " want to plug in your AI there's a monthly charge, with the nine-day free trial."
+  },
+  "infoWholeInCard": true,
+  "ta": {
+   "visible": false,
+   "rect": null,
+   "placeholder": null
+  },
+  "taWholeInCard": false,
+  "reveal": null,
+  "clocks": [
+   "9:35"
+  ],
+  "liveClock": "9:35",
+  "countryEdge": null,
+  "endVisible": false
+ },
+ {
+  "ev": "B_example_input2",
+  "it": 38,
+  "key": "nayanet2",
+  "step": "26",
+  "revealed": false,
+  "phaseInput": true,
+  "longEx": false,
+  "longInfo": true,
+  "face": {
+   "rect": {
+    "top": 112,
+    "bottom": 160,
+    "left": 171,
+    "right": 219,
+    "w": 48,
+    "h": 48
+   },
+   "visible": true,
+   "src": "nayapic-naya-profile-3.jpg"
+  },
+  "card": {
+   "rect": {
+    "top": 166,
+    "bottom": 594,
+    "left": 31,
+    "right": 359,
+    "w": 328,
+    "h": 428
+   },
+   "scrollH": 428,
+   "clientH": 428,
+   "scrollable": false
+  },
+  "infoText": {
+   "rect": {
+    "top": 223,
+    "bottom": 576,
+    "left": 47,
+    "right": 343,
+    "w": 296,
+    "h": 353
+   },
+   "bottom": 576,
+   "text": "Simply put, plug in your AI to NayaNET and have her operate it for you. How powerful is a computer not connected to the ",
+   "tail": " want to plug in your AI there's a monthly charge, with the nine-day free trial."
+  },
+  "infoWholeInCard": true,
+  "ta": {
+   "visible": false,
+   "rect": null,
+   "placeholder": null
+  },
+  "taWholeInCard": false,
+  "reveal": null,
+  "clocks": [
+   "9:35"
+  ],
+  "liveClock": "9:35",
+  "countryEdge": null,
+  "endVisible": false
+ },
+ {
+  "ev": "B_walk_end_visible",
+  "it": 39
+ },
+ {
+  "ev": "B_walk_done",
+  "questions_seen": [
+   "live",
+   "age_lang",
+   "gender",
+   "favorites",
+   "sports",
+   "skills",
+   "connect",
+   "motto",
+   "vision",
+   "goal",
+   "mission",
+   "love",
+   "dontlove",
+   "thing",
+   "promise",
+   "gift",
+   "benefit",
+   "unique",
+   "work",
+   "education",
+   "experience",
+   "achievements",
+   "values_stand",
+   "usefor",
+   "nayanet1",
+   "nayanet2"
+  ],
+  "n": 26
+ },
+ {
+  "ev": "B_saved_answers",
+  "entries": [
+   {
+    "k": "naya_welcome_right_v1:fix13m1",
+    "v": "{\"alias\":\"fix13m1\",\"answers\":{\"province\":\"\",\"city\":\"\",\"country\":\"Canada\",\"live\":\"Country: Canada\",\"age\":\"Under 18\",\"language\":\"English\",\"age_lang\":\"Age group \u2014 never a specific age: Under 18\\nWhat language do you dream in?: English\",\"gender\":\"Male\",\"faith\":\"Christianity\",\"ethnicity\":\"Black\",\"artists\":\"Queen\",\"brand\":\"Nike\",\"music\":[\"Rock\",\"Jazz\",\"Klezmer\"],\"hobby\":\"Reading\",\"loveelse\":\"Fix12 answer\",\"favorites\":\"Favorite brand: Nike\\nFavorite music \u2014 pick all you love: Rock, Jazz, Klezmer\\nExample artists: Queen\\nFavorite hobby: Reading\\nWhat else you love, in your own words: Fix12 answer\",\"sport\":\"Football\",\"team\":\"Toronto FC\",\"sports\":\"Favorite sport \u2014 the type: Football\\nFavorite sports team: Toronto FC\",\"skills\":\"\",\"industry\":\"Technology\",\"skillselse\":\"Fix12 answer\",\"connectown\":\"Fix12 answer\",\"connect\":\"Builders\",\"cats\":[\"Music\"],\"cats_subs\":[],\"motto\":\"Fix12 answer\",\"vision\":\"Fix12 answer\",\"goal\":\"Fix12 answer\",\"mission\":\"Fix12 answer\",\"love\":\"Fix12 answer\",\"dontlove\":\"Fix12 answer\",\"thing\":\"Fix12 answer\",\"promise\":\"Fix12 answer\",\"gift\":\"Fix12 answer\",\"benefit\":\"\",\"unique\":\"Fix12 answer\",\"work\":\"Fix12 answer\",\"education\":\"Fix12 answer\",\"experience\":\"Fix12 answer\",\"achievements\":\"Fix12 answer\",\"values\":\"Fix12 answer\",\"stand\":\"Fix12 answer\",\"values_stand\":\"What do you value \u2014 what do you stand for?: Fix12 answer\\nWhere you stand: Fix12 answer\",\"usefor\":\"Fix12 answer\",\"nayanet1\":\"\",\"nayanet2\":\"\"},\"topics\":[],\"reveal\":null,\"idx\":25}"
+   }
+  ]
+ },
+ {
+  "ev": "B_end_390",
+  "endVisible": true,
+  "title": "Congratulations, you\u2019re hired",
+  "readyHidden": false,
+  "failHidden": true,
+  "failText": "",
+  "endFace": {
+   "rect": {
+    "top": 88,
+    "bottom": 184,
+    "left": 147,
+    "right": 243,
+    "w": 96,
+    "h": 96
+   },
+   "src": "nayapic-sophia.png"
+  },
+  "stage": {
+   "rect": {
+    "top": 80,
+    "bottom": 672,
+    "left": 15,
+    "right": 375,
+    "w": 360,
+    "h": 592
+   },
+   "scrollH": 592,
+   "clientH": 592
+  },
+  "footTop": 672,
+  "affil": {
+   "rect": {
+    "top": 442,
+    "bottom": 507,
+    "left": 31,
+    "right": 359,
+    "w": 328,
+    "h": 65
+   },
+   "text": "By the way, this is synced to your profile. If anybody joins from your profile and clicks to join Naya, you will be paid",
+   "wholeAboveFoot": true,
+   "wholeInStage": true
+  },
+  "world": {
+   "rect": {
+    "top": 346,
+    "bottom": 394,
+    "left": 31,
+    "right": 359,
+    "w": 328,
+    "h": 48
+   },
+   "visible": true
+  },
+  "pricing": {
+   "rect": {
+    "top": 396,
+    "bottom": 442,
+    "left": 31,
+    "right": 359,
+    "w": 328,
+    "h": 46
+   },
+   "visible": true
+  },
+  "docScrollH": 844,
+  "scrollable": false,
+  "viewport": {
+   "w": 390,
+   "h": 844
+  },
+  "url": "https://official-walkthrough-fix13.nayapower.workers.dev/?walk=1&name=Fix%20Thirteen&alias=fix13m1"
+ },
+ {
+  "ev": "B_errors",
+  "pageerrors": [],
+  "net": [
+   "RESP 404 https://naya-walkthrough-15-staging.nayapower.workers.dev/api/welcome/complete",
+   "RESP 201 https://dahisasgpfvziswqvmvm.supabase.co/rest/v1/nayanet_identities",
+   "RESP 200 https://naya-walkthrough-15-staging.nayapower.workers.dev/api/welcome/complete",
+   "RESP 200 https://naya-walkthrough-15-staging.nayapower.workers.dev/api/welcome/complete",
+   "RESP 200 https://naya-walkthrough-15-staging.nayapower.workers.dev/api/welcome/complete",
+   "RESP 200 https://naya-walkthrough-15-staging.nayapower.workers.dev/api/welcome/complete"
+  ]
+ },
+ {
+  "ev": "B_end_751",
+  "endVisible": true,
+  "title": "Congratulations, you\u2019re hired",
+  "readyHidden": false,
+  "failHidden": true,
+  "failText": "",
+  "endFace": {
+   "rect": {
+    "top": 96,
+    "bottom": 192,
+    "left": 328,
+    "right": 424,
+    "w": 96,
+    "h": 96
+   },
+   "src": "nayapic-sophia.png"
+  },
+  "stage": {
+   "rect": {
+    "top": 88,
+    "bottom": 624,
+    "left": 182,
+    "right": 569,
+    "w": 387,
+    "h": 536
+   },
+   "scrollH": 536,
+   "clientH": 536
+  },
+  "footTop": 624,
+  "affil": {
+   "rect": {
+    "top": 549,
+    "bottom": 614,
+    "left": 202,
+    "right": 549,
+    "w": 347,
+    "h": 65
+   },
+   "text": "By the way, this is synced to your profile. If anybody joins from your profile and clicks to join Naya, you will be paid",
+   "wholeAboveFoot": true,
+   "wholeInStage": true
+  },
+  "world": {
+   "rect": {
+    "top": 453,
+    "bottom": 501,
+    "left": 202,
+    "right": 549,
+    "w": 347,
+    "h": 48
+   },
+   "visible": true
+  },
+  "pricing": {
+   "rect": {
+    "top": 503,
+    "bottom": 549,
+    "left": 202,
+    "right": 549,
+    "w": 347,
+    "h": 46
+   },
+   "visible": true
+  },
+  "docScrollH": 804,
+  "scrollable": true,
+  "viewport": {
+   "w": 751,
+   "h": 445
+  },
+  "url": "https://official-walkthrough-fix13.nayapower.workers.dev/?walk=1&name=Fix%20Thirteen&alias=fix13m1"
+ },
+ {
+  "ev": "B_end_751_scrolled",
+  "scrolled": true,
+  "endVisible": true,
+  "title": "Congratulations, you\u2019re hired",
+  "readyHidden": false,
+  "failHidden": true,
+  "failText": "",
+  "endFace": {
+   "rect": {
+    "top": -159,
+    "bottom": -63,
+    "left": 328,
+    "right": 424,
+    "w": 96,
+    "h": 96
+   },
+   "src": "nayapic-sophia.png"
+  },
+  "stage": {
+   "rect": {
+    "top": -167,
+    "bottom": 369,
+    "left": 182,
+    "right": 569,
+    "w": 387,
+    "h": 536
+   },
+   "scrollH": 536,
+   "clientH": 536
+  },
+  "footTop": 369,
+  "affil": {
+   "rect": {
+    "top": 294,
+    "bottom": 359,
+    "left": 202,
+    "right": 549,
+    "w": 347,
+    "h": 65
+   },
+   "text": "By the way, this is synced to your profile. If anybody joins from your profile and clicks to join Naya, you will be paid",
+   "wholeAboveFoot": true,
+   "wholeInStage": true
+  },
+  "world": {
+   "rect": {
+    "top": 198,
+    "bottom": 246,
+    "left": 202,
+    "right": 549,
+    "w": 347,
+    "h": 48
+   },
+   "visible": true
+  },
+  "pricing": {
+   "rect": {
+    "top": 248,
+    "bottom": 294,
+    "left": 202,
+    "right": 549,
+    "w": 347,
+    "h": 46
+   },
+   "visible": true
+  },
+  "docScrollH": 804,
+  "scrollable": true,
+  "viewport": {
+   "w": 751,
+   "h": 445
+  },
+  "url": "https://official-walkthrough-fix13.nayapower.workers.dev/?walk=1&name=Fix%20Thirteen&alias=fix13m1"
+ },
+ {
+  "ev": "B_reload_hired",
+  "endVisible": true,
+  "title": "Congratulations, you\u2019re hired",
+  "readyHidden": false,
+  "failHidden": true,
+  "failText": "",
+  "endFace": {
+   "rect": {
+    "top": 100,
+    "bottom": 196,
+    "left": 147,
+    "right": 243,
+    "w": 96,
+    "h": 96
+   },
+   "src": "nayapic-sophia.png"
+  },
+  "stage": {
+   "rect": {
+    "top": 92,
+    "bottom": 684,
+    "left": 15,
+    "right": 375,
+    "w": 360,
+    "h": 592
+   },
+   "scrollH": 637,
+   "clientH": 592
+  },
+  "footTop": 684,
+  "affil": {
+   "rect": {
+    "top": 606,
+    "bottom": 671,
+    "left": 31,
+    "right": 359,
+    "w": 328,
+    "h": 65
+   },
+   "text": "By the way, this is synced to your profile. If anybody joins from your profile and clicks to join Naya, you will be paid",
+   "wholeAboveFoot": true,
+   "wholeInStage": true
+  },
+  "world": {
+   "rect": {
+    "top": 510,
+    "bottom": 558,
+    "left": 31,
+    "right": 359,
+    "w": 328,
+    "h": 48
+   },
+   "visible": true
+  },
+  "pricing": {
+   "rect": {
+    "top": 560,
+    "bottom": 606,
+    "left": 31,
+    "right": 359,
+    "w": 328,
+    "h": 46
+   },
+   "visible": true
+  },
+  "docScrollH": 844,
+  "scrollable": false,
+  "viewport": {
+   "w": 390,
+   "h": 844
+  },
+  "url": "https://official-walkthrough-fix13.nayapower.workers.dev/?walk=1&name=Fix%20Thirteen&alias=fix13m1"
+ },
+ {
+  "ev": "B_end_1440",
+  "endVisible": true,
+  "title": "Congratulations, you\u2019re hired",
+  "readyHidden": false,
+  "failHidden": true,
+  "failText": "",
+  "endFace": {
+   "rect": {
+    "top": 126,
+    "bottom": 222,
+    "left": 672,
+    "right": 768,
+    "w": 96,
+    "h": 96
+   },
+   "src": "nayapic-sophia.png"
+  },
+  "stage": {
+   "rect": {
+    "top": 118,
+    "bottom": 736,
+    "left": 516,
+    "right": 924,
+    "w": 408,
+    "h": 618
+   },
+   "scrollH": 618,
+   "clientH": 618
+  },
+  "footTop": 736,
+  "affil": {
+   "rect": {
+    "top": 613,
+    "bottom": 678,
+    "left": 536,
+    "right": 904,
+    "w": 368,
+    "h": 65
+   },
+   "text": "By the way, this is synced to your profile. If anybody joins from your profile and clicks to join Naya, you will be paid",
+   "wholeAboveFoot": true,
+   "wholeInStage": true
+  },
+  "world": {
+   "rect": {
+    "top": 517,
+    "bottom": 565,
+    "left": 536,
+    "right": 904,
+    "w": 368,
+    "h": 48
+   },
+   "visible": true
+  },
+  "pricing": {
+   "rect": {
+    "top": 567,
+    "bottom": 613,
+    "left": 536,
+    "right": 904,
+    "w": 368,
+    "h": 46
+   },
+   "visible": true
+  },
+  "docScrollH": 900,
+  "scrollable": false,
+  "viewport": {
+   "w": 1440,
+   "h": 900
+  },
+  "url": "https://official-walkthrough-fix13.nayapower.workers.dev/?walk=1&name=Fix%20Thirteen&alias=fix13m1"
+ },
+ {
+  "ev": "C_hub",
+  "url": "https://naya-proof-host.nayapower.workers.dev/?file=TEAM-NITRO%2Fhub-unified-20261124%2Fr23%2Fhub-unified-R23-CANDIDATE.html&ref=hub-unified-20261124-r23&cb=5a1dfdec45ec66a704fe324b7d8a1ba8986304cd&name=Fix%20Thirteen&alias=fix13m1&country=Canada&age=Under%2018&gender=Male&faith=Christianity&ethnici"
+ },
+ {
+  "ev": "C_hub_inner_ERR",
+  "label": "About",
+  "err": "Locator.click: Timeout 8000ms exceeded.\nCall log:\n  - waiting for locator(\"text=About\").first\n    - locator resolved to <button id=\"aboutbtn\" type=\"button\" class=\"up-act\" data-uh-fam=\"1\" data-uh-wired"
+ },
+ {
+  "ev": "C_hub_inner_ERR",
+  "label": "Settings",
+  "err": "Locator.click: Timeout 8000ms exceeded.\nCall log:\n  - waiting for locator(\"text=Settings\").first\n    - locator resolved to <button id=\"setbtn\" type=\"button\" class=\"up-act\" data-uh-fam=\"1\" data-uh-wire"
+ }
+]

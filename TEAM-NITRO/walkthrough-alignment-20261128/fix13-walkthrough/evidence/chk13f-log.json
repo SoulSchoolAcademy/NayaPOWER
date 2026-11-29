@@ -1,0 +1,1410 @@
+[
+ {
+  "ev": "F1_skip_window",
+  "note_seen": true,
+  "enter_disabled_early": true,
+  "returning_ever_visible": false,
+  "polls": 11,
+  "first": {
+   "note": null,
+   "enterDisabled": null,
+   "returningHidden": null,
+   "returningVisible": null,
+   "walkHidden": null,
+   "phone": false,
+   "bdPhone": false
+  },
+  "last": {
+   "note": null,
+   "enterDisabled": false,
+   "returningHidden": true,
+   "returningVisible": false,
+   "walkHidden": false,
+   "phone": true,
+   "bdPhone": true
+  }
+ },
+ {
+  "ev": "F5_portrait_first_paint",
+  "step": "1",
+  "key": "live",
+  "face": {
+   "rect": {
+    "top": 124,
+    "bottom": 204,
+    "left": 155,
+    "right": 235,
+    "w": 80,
+    "h": 80
+   },
+   "visible": true,
+   "complete": true,
+   "natW": 1600,
+   "src": "nayapic-naya-narzan.webp"
+  }
+ },
+ {
+  "ev": "F_step",
+  "it": 0,
+  "key": "live",
+  "step": "1",
+  "face": {
+   "rect": {
+    "top": 124,
+    "bottom": 204,
+    "left": 155,
+    "right": 235,
+    "w": 80,
+    "h": 80
+   },
+   "visible": true,
+   "complete": true,
+   "natW": 1600,
+   "src": "nayapic-naya-narzan.webp"
+  }
+ },
+ {
+  "ev": "F_input_first",
+  "it": 0,
+  "key": "live",
+  "ta": {
+   "visible": false,
+   "rect": null,
+   "wholeInCard": false,
+   "wholeInPhone": false
+  },
+  "card": {
+   "rect": {
+    "top": 210,
+    "bottom": 345,
+    "left": 31,
+    "right": 359,
+    "w": 328,
+    "h": 135
+   },
+   "scrollH": 135,
+   "clientH": 135
+  }
+ },
+ {
+  "ev": "F_step",
+  "it": 1,
+  "key": "age_lang",
+  "step": "2",
+  "face": {
+   "rect": {
+    "top": 112,
+    "bottom": 192,
+    "left": 155,
+    "right": 235,
+    "w": 80,
+    "h": 80
+   },
+   "visible": true,
+   "complete": true,
+   "natW": 1408,
+   "src": "nayapic-naya-power.jpg"
+  }
+ },
+ {
+  "ev": "F_input_first",
+  "it": 1,
+  "key": "age_lang",
+  "ta": {
+   "visible": false,
+   "rect": null,
+   "wholeInCard": false,
+   "wholeInPhone": false
+  },
+  "card": {
+   "rect": {
+    "top": 198,
+    "bottom": 519,
+    "left": 31,
+    "right": 359,
+    "w": 328,
+    "h": 321
+   },
+   "scrollH": 321,
+   "clientH": 321
+  }
+ },
+ {
+  "ev": "F_step",
+  "it": 2,
+  "key": "gender",
+  "step": "3",
+  "face": {
+   "rect": {
+    "top": 112,
+    "bottom": 192,
+    "left": 155,
+    "right": 235,
+    "w": 80,
+    "h": 80
+   },
+   "visible": true,
+   "complete": true,
+   "natW": 1408,
+   "src": "nayapic-naya-profile-2.jpg"
+  }
+ },
+ {
+  "ev": "F_input_first",
+  "it": 2,
+  "key": "gender",
+  "ta": {
+   "visible": false,
+   "rect": null,
+   "wholeInCard": false,
+   "wholeInPhone": false
+  },
+  "card": {
+   "rect": {
+    "top": 198,
+    "bottom": 527,
+    "left": 31,
+    "right": 359,
+    "w": 328,
+    "h": 329
+   },
+   "scrollH": 329,
+   "clientH": 329
+  }
+ },
+ {
+  "ev": "F_step",
+  "it": 3,
+  "key": "favorites",
+  "step": "4",
+  "face": {
+   "rect": {
+    "top": 112,
+    "bottom": 192,
+    "left": 155,
+    "right": 235,
+    "w": 80,
+    "h": 80
+   },
+   "visible": true,
+   "complete": false,
+   "natW": 0,
+   "src": "nayapic-naya-profile-3.jpg"
+  }
+ },
+ {
+  "ev": "F_input_first",
+  "it": 3,
+  "key": "favorites",
+  "ta": {
+   "visible": false,
+   "rect": null,
+   "wholeInCard": false,
+   "wholeInPhone": false
+  },
+  "card": {
+   "rect": {
+    "top": 198,
+    "bottom": 600,
+    "left": 31,
+    "right": 359,
+    "w": 328,
+    "h": 402
+   },
+   "scrollH": 419,
+   "clientH": 402
+  }
+ },
+ {
+  "ev": "F_step",
+  "it": 4,
+  "key": "sports",
+  "step": "5",
+  "face": {
+   "rect": {
+    "top": 112,
+    "bottom": 192,
+    "left": 155,
+    "right": 235,
+    "w": 80,
+    "h": 80
+   },
+   "visible": true,
+   "complete": false,
+   "natW": 0,
+   "src": "nayapic-naya-profile-4.jpg"
+  }
+ },
+ {
+  "ev": "F_input_first",
+  "it": 4,
+  "key": "sports",
+  "ta": {
+   "visible": false,
+   "rect": null,
+   "wholeInCard": false,
+   "wholeInPhone": false
+  },
+  "card": {
+   "rect": {
+    "top": 198,
+    "bottom": 446,
+    "left": 31,
+    "right": 359,
+    "w": 328,
+    "h": 248
+   },
+   "scrollH": 248,
+   "clientH": 248
+  }
+ },
+ {
+  "ev": "F_step",
+  "it": 5,
+  "key": "skills",
+  "step": "6",
+  "face": {
+   "rect": {
+    "top": 112,
+    "bottom": 192,
+    "left": 155,
+    "right": 235,
+    "w": 80,
+    "h": 80
+   },
+   "visible": true,
+   "complete": false,
+   "natW": 0,
+   "src": "nayapic-naya-profile-7.jpg"
+  }
+ },
+ {
+  "ev": "F_input_first",
+  "it": 5,
+  "key": "skills",
+  "ta": {
+   "visible": false,
+   "rect": null,
+   "wholeInCard": false,
+   "wholeInPhone": false
+  },
+  "card": {
+   "rect": {
+    "top": 198,
+    "bottom": 414,
+    "left": 31,
+    "right": 359,
+    "w": 328,
+    "h": 216
+   },
+   "scrollH": 216,
+   "clientH": 216
+  }
+ },
+ {
+  "ev": "F_step",
+  "it": 6,
+  "key": "connect",
+  "step": "7",
+  "face": {
+   "rect": {
+    "top": 112,
+    "bottom": 192,
+    "left": 155,
+    "right": 235,
+    "w": 80,
+    "h": 80
+   },
+   "visible": true,
+   "complete": false,
+   "natW": 0,
+   "src": "nayapic-naya-profile-black-face-zoom.jpg"
+  }
+ },
+ {
+  "ev": "F_input_first",
+  "it": 7,
+  "key": "connect",
+  "ta": {
+   "visible": false,
+   "rect": null,
+   "wholeInCard": false,
+   "wholeInPhone": false
+  },
+  "card": {
+   "rect": {
+    "top": 198,
+    "bottom": 600,
+    "left": 31,
+    "right": 359,
+    "w": 328,
+    "h": 402
+   },
+   "scrollH": 410,
+   "clientH": 402
+  }
+ },
+ {
+  "ev": "F_step",
+  "it": 8,
+  "key": "motto",
+  "step": "8",
+  "face": {
+   "rect": {
+    "top": 112,
+    "bottom": 208,
+    "left": 147,
+    "right": 243,
+    "w": 96,
+    "h": 96
+   },
+   "visible": true,
+   "complete": false,
+   "natW": 0,
+   "src": "nayapic-sophia.png"
+  }
+ },
+ {
+  "ev": "F_input_first",
+  "it": 9,
+  "key": "motto",
+  "ta": {
+   "visible": true,
+   "rect": {
+    "top": 260,
+    "bottom": 404,
+    "left": 47,
+    "right": 343,
+    "w": 296,
+    "h": 144
+   },
+   "wholeInCard": true,
+   "wholeInPhone": true
+  },
+  "card": {
+   "rect": {
+    "top": 110,
+    "bottom": 458,
+    "left": 31,
+    "right": 359,
+    "w": 328,
+    "h": 348
+   },
+   "scrollH": 348,
+   "clientH": 348
+  }
+ },
+ {
+  "ev": "F_step",
+  "it": 10,
+  "key": "vision",
+  "step": "9",
+  "face": {
+   "rect": {
+    "top": 112,
+    "bottom": 208,
+    "left": 147,
+    "right": 243,
+    "w": 96,
+    "h": 96
+   },
+   "visible": true,
+   "complete": false,
+   "natW": 0,
+   "src": "nayapic-terra.png"
+  }
+ },
+ {
+  "ev": "F_input_first",
+  "it": 11,
+  "key": "vision",
+  "ta": {
+   "visible": true,
+   "rect": {
+    "top": 423,
+    "bottom": 554,
+    "left": 47,
+    "right": 343,
+    "w": 296,
+    "h": 131
+   },
+   "wholeInCard": true,
+   "wholeInPhone": true
+  },
+  "card": {
+   "rect": {
+    "top": 110,
+    "bottom": 608,
+    "left": 31,
+    "right": 359,
+    "w": 328,
+    "h": 498
+   },
+   "scrollH": 498,
+   "clientH": 498
+  }
+ },
+ {
+  "ev": "F_step",
+  "it": 12,
+  "key": "goal",
+  "step": "10",
+  "face": {
+   "rect": {
+    "top": 112,
+    "bottom": 208,
+    "left": 147,
+    "right": 243,
+    "w": 96,
+    "h": 96
+   },
+   "visible": true,
+   "complete": false,
+   "natW": 0,
+   "src": "nayapic-naya.jpg"
+  }
+ },
+ {
+  "ev": "F_input_first",
+  "it": 13,
+  "key": "goal",
+  "ta": {
+   "visible": true,
+   "rect": {
+    "top": 478,
+    "bottom": 554,
+    "left": 47,
+    "right": 343,
+    "w": 296,
+    "h": 76
+   },
+   "wholeInCard": true,
+   "wholeInPhone": true
+  },
+  "card": {
+   "rect": {
+    "top": 110,
+    "bottom": 608,
+    "left": 31,
+    "right": 359,
+    "w": 328,
+    "h": 498
+   },
+   "scrollH": 498,
+   "clientH": 498
+  }
+ },
+ {
+  "ev": "F_step",
+  "it": 14,
+  "key": "mission",
+  "step": "11",
+  "face": {
+   "rect": {
+    "top": 112,
+    "bottom": 208,
+    "left": 147,
+    "right": 243,
+    "w": 96,
+    "h": 96
+   },
+   "visible": true,
+   "complete": false,
+   "natW": 0,
+   "src": "nayapic-astraea.jpg"
+  }
+ },
+ {
+  "ev": "F_input_first",
+  "it": 15,
+  "key": "mission",
+  "ta": {
+   "visible": true,
+   "rect": {
+    "top": 369,
+    "bottom": 513,
+    "left": 47,
+    "right": 343,
+    "w": 296,
+    "h": 144
+   },
+   "wholeInCard": true,
+   "wholeInPhone": true
+  },
+  "card": {
+   "rect": {
+    "top": 110,
+    "bottom": 567,
+    "left": 31,
+    "right": 359,
+    "w": 328,
+    "h": 457
+   },
+   "scrollH": 457,
+   "clientH": 457
+  }
+ },
+ {
+  "ev": "F_step",
+  "it": 16,
+  "key": "love",
+  "step": "12",
+  "face": {
+   "rect": {
+    "top": 112,
+    "bottom": 208,
+    "left": 147,
+    "right": 243,
+    "w": 96,
+    "h": 96
+   },
+   "visible": true,
+   "complete": true,
+   "natW": 1600,
+   "src": "nayapic-naya-narzan.webp"
+  }
+ },
+ {
+  "ev": "F_input_first",
+  "it": 17,
+  "key": "love",
+  "ta": {
+   "visible": true,
+   "rect": {
+    "top": 342,
+    "bottom": 486,
+    "left": 47,
+    "right": 343,
+    "w": 296,
+    "h": 144
+   },
+   "wholeInCard": true,
+   "wholeInPhone": true
+  },
+  "card": {
+   "rect": {
+    "top": 110,
+    "bottom": 540,
+    "left": 31,
+    "right": 359,
+    "w": 328,
+    "h": 430
+   },
+   "scrollH": 430,
+   "clientH": 430
+  }
+ },
+ {
+  "ev": "F_step",
+  "it": 18,
+  "key": "dontlove",
+  "step": "13",
+  "face": {
+   "rect": {
+    "top": 112,
+    "bottom": 208,
+    "left": 147,
+    "right": 243,
+    "w": 96,
+    "h": 96
+   },
+   "visible": true,
+   "complete": true,
+   "natW": 1408,
+   "src": "nayapic-naya-power.jpg"
+  }
+ },
+ {
+  "ev": "F_input_first",
+  "it": 19,
+  "key": "dontlove",
+  "ta": {
+   "visible": true,
+   "rect": {
+    "top": 314,
+    "bottom": 458,
+    "left": 47,
+    "right": 343,
+    "w": 296,
+    "h": 144
+   },
+   "wholeInCard": true,
+   "wholeInPhone": true
+  },
+  "card": {
+   "rect": {
+    "top": 110,
+    "bottom": 512,
+    "left": 31,
+    "right": 359,
+    "w": 328,
+    "h": 402
+   },
+   "scrollH": 402,
+   "clientH": 402
+  }
+ },
+ {
+  "ev": "F_step",
+  "it": 20,
+  "key": "thing",
+  "step": "14",
+  "face": {
+   "rect": {
+    "top": 112,
+    "bottom": 208,
+    "left": 147,
+    "right": 243,
+    "w": 96,
+    "h": 96
+   },
+   "visible": true,
+   "complete": true,
+   "natW": 1408,
+   "src": "nayapic-naya-profile-2.jpg"
+  }
+ },
+ {
+  "ev": "F_input_first",
+  "it": 21,
+  "key": "thing",
+  "ta": {
+   "visible": true,
+   "rect": {
+    "top": 423,
+    "bottom": 554,
+    "left": 47,
+    "right": 343,
+    "w": 296,
+    "h": 131
+   },
+   "wholeInCard": true,
+   "wholeInPhone": true
+  },
+  "card": {
+   "rect": {
+    "top": 110,
+    "bottom": 608,
+    "left": 31,
+    "right": 359,
+    "w": 328,
+    "h": 498
+   },
+   "scrollH": 498,
+   "clientH": 498
+  }
+ },
+ {
+  "ev": "F_step",
+  "it": 22,
+  "key": "promise",
+  "step": "15",
+  "face": {
+   "rect": {
+    "top": 112,
+    "bottom": 208,
+    "left": 147,
+    "right": 243,
+    "w": 96,
+    "h": 96
+   },
+   "visible": true,
+   "complete": true,
+   "natW": 1408,
+   "src": "nayapic-naya-profile-3.jpg"
+  }
+ },
+ {
+  "ev": "F_input_first",
+  "it": 23,
+  "key": "promise",
+  "ta": {
+   "visible": true,
+   "rect": {
+    "top": 1130,
+    "bottom": 1202,
+    "left": 47,
+    "right": 343,
+    "w": 296,
+    "h": 72
+   },
+   "wholeInCard": false,
+   "wholeInPhone": false
+  },
+  "card": {
+   "rect": {
+    "top": 110,
+    "bottom": 608,
+    "left": 31,
+    "right": 359,
+    "w": 328,
+    "h": 498
+   },
+   "scrollH": 1146,
+   "clientH": 498
+  }
+ },
+ {
+  "ev": "F_step",
+  "it": 24,
+  "key": "gift",
+  "step": "16",
+  "face": {
+   "rect": {
+    "top": 113,
+    "bottom": 209,
+    "left": 147,
+    "right": 243,
+    "w": 96,
+    "h": 96
+   },
+   "visible": true,
+   "complete": true,
+   "natW": 1408,
+   "src": "nayapic-naya-profile-4.jpg"
+  }
+ },
+ {
+  "ev": "F_input_first",
+  "it": 25,
+  "key": "gift",
+  "ta": {
+   "visible": true,
+   "rect": {
+    "top": 423,
+    "bottom": 554,
+    "left": 47,
+    "right": 343,
+    "w": 296,
+    "h": 131
+   },
+   "wholeInCard": true,
+   "wholeInPhone": true
+  },
+  "card": {
+   "rect": {
+    "top": 110,
+    "bottom": 608,
+    "left": 31,
+    "right": 359,
+    "w": 328,
+    "h": 498
+   },
+   "scrollH": 498,
+   "clientH": 498
+  }
+ },
+ {
+  "ev": "F_step",
+  "it": 26,
+  "key": "benefit",
+  "step": "17",
+  "face": {
+   "rect": {
+    "top": 112,
+    "bottom": 208,
+    "left": 147,
+    "right": 243,
+    "w": 96,
+    "h": 96
+   },
+   "visible": true,
+   "complete": true,
+   "natW": 1408,
+   "src": "nayapic-naya-profile-7.jpg"
+  }
+ },
+ {
+  "ev": "F_step",
+  "it": 27,
+  "key": "unique",
+  "step": "18",
+  "face": {
+   "rect": {
+    "top": 113,
+    "bottom": 209,
+    "left": 147,
+    "right": 243,
+    "w": 96,
+    "h": 96
+   },
+   "visible": true,
+   "complete": true,
+   "natW": 1408,
+   "src": "nayapic-naya-profile-black-face-zoom.jpg"
+  }
+ },
+ {
+  "ev": "F_input_first",
+  "it": 28,
+  "key": "unique",
+  "ta": {
+   "visible": true,
+   "rect": {
+    "top": 483,
+    "bottom": 555,
+    "left": 47,
+    "right": 343,
+    "w": 296,
+    "h": 72
+   },
+   "wholeInCard": true,
+   "wholeInPhone": true
+  },
+  "card": {
+   "rect": {
+    "top": 110,
+    "bottom": 608,
+    "left": 31,
+    "right": 359,
+    "w": 328,
+    "h": 498
+   },
+   "scrollH": 499,
+   "clientH": 498
+  }
+ },
+ {
+  "ev": "F3_double_tap",
+  "still_on_unique": false,
+  "still_input_phase": true,
+  "key_after": "work"
+ },
+ {
+  "ev": "F3_after_deliberate_tap",
+  "key": "education",
+  "advanced": true
+ },
+ {
+  "ev": "F_step",
+  "it": 29,
+  "key": "education",
+  "step": "20",
+  "face": {
+   "rect": {
+    "top": 112,
+    "bottom": 208,
+    "left": 147,
+    "right": 243,
+    "w": 96,
+    "h": 96
+   },
+   "visible": true,
+   "complete": true,
+   "natW": 1254,
+   "src": "nayapic-terra.png"
+  }
+ },
+ {
+  "ev": "F_input_first",
+  "it": 29,
+  "key": "education",
+  "ta": {
+   "visible": true,
+   "rect": {
+    "top": 465,
+    "bottom": 538,
+    "left": 49,
+    "right": 341,
+    "w": 292,
+    "h": 73
+   },
+   "wholeInCard": true,
+   "wholeInPhone": true
+  },
+  "card": {
+   "rect": {
+    "top": 216,
+    "bottom": 600,
+    "left": 31,
+    "right": 359,
+    "w": 328,
+    "h": 384
+   },
+   "scrollH": 384,
+   "clientH": 384
+  }
+ },
+ {
+  "ev": "F_step",
+  "it": 30,
+  "key": "experience",
+  "step": "21",
+  "face": {
+   "rect": {
+    "top": 112,
+    "bottom": 208,
+    "left": 147,
+    "right": 243,
+    "w": 96,
+    "h": 96
+   },
+   "visible": true,
+   "complete": true,
+   "natW": 1254,
+   "src": "nayapic-naya.jpg"
+  }
+ },
+ {
+  "ev": "F_input_first",
+  "it": 30,
+  "key": "experience",
+  "ta": {
+   "visible": true,
+   "rect": {
+    "top": 438,
+    "bottom": 538,
+    "left": 49,
+    "right": 341,
+    "w": 292,
+    "h": 100
+   },
+   "wholeInCard": true,
+   "wholeInPhone": true
+  },
+  "card": {
+   "rect": {
+    "top": 216,
+    "bottom": 600,
+    "left": 31,
+    "right": 359,
+    "w": 328,
+    "h": 384
+   },
+   "scrollH": 384,
+   "clientH": 384
+  }
+ },
+ {
+  "ev": "F_step",
+  "it": 31,
+  "key": "achievements",
+  "step": "22",
+  "face": {
+   "rect": {
+    "top": 112,
+    "bottom": 208,
+    "left": 147,
+    "right": 243,
+    "w": 96,
+    "h": 96
+   },
+   "visible": true,
+   "complete": true,
+   "natW": 689,
+   "src": "nayapic-astraea.jpg"
+  }
+ },
+ {
+  "ev": "F_input_first",
+  "it": 31,
+  "key": "achievements",
+  "ta": {
+   "visible": true,
+   "rect": {
+    "top": 411,
+    "bottom": 538,
+    "left": 49,
+    "right": 341,
+    "w": 292,
+    "h": 127
+   },
+   "wholeInCard": true,
+   "wholeInPhone": true
+  },
+  "card": {
+   "rect": {
+    "top": 216,
+    "bottom": 600,
+    "left": 31,
+    "right": 359,
+    "w": 328,
+    "h": 384
+   },
+   "scrollH": 384,
+   "clientH": 384
+  }
+ },
+ {
+  "ev": "F_step",
+  "it": 32,
+  "key": "values_stand",
+  "step": "23",
+  "face": {
+   "rect": {
+    "top": 116,
+    "bottom": 196,
+    "left": 155,
+    "right": 235,
+    "w": 80,
+    "h": 80
+   },
+   "visible": true,
+   "complete": true,
+   "natW": 1600,
+   "src": "nayapic-naya-narzan.webp"
+  }
+ },
+ {
+  "ev": "F_input_first",
+  "it": 33,
+  "key": "values_stand",
+  "ta": {
+   "visible": false,
+   "rect": null,
+   "wholeInCard": false,
+   "wholeInPhone": false
+  },
+  "card": {
+   "rect": {
+    "top": 198,
+    "bottom": 480,
+    "left": 31,
+    "right": 359,
+    "w": 328,
+    "h": 282
+   },
+   "scrollH": 282,
+   "clientH": 282
+  }
+ },
+ {
+  "ev": "F7_values_placeholders",
+  "inputs": [
+   {
+    "ph": "Your values, in your own words",
+    "rect": {
+     "top": 327,
+     "bottom": 376,
+     "left": 47,
+     "right": 343,
+     "w": 296
+    },
+    "font": "19px Marcellus, Georgia, serif",
+    "scrollW": 266,
+    "clientW": 266
+   },
+   {
+    "ph": "Where you stand, in your own words",
+    "rect": {
+     "top": 420,
+     "bottom": 468,
+     "left": 47,
+     "right": 343,
+     "w": 296
+    },
+    "font": "19px Marcellus, Georgia, serif",
+    "scrollW": 266,
+    "clientW": 266
+   }
+  ]
+ },
+ {
+  "ev": "F_step",
+  "it": 34,
+  "key": "usefor",
+  "step": "24",
+  "face": {
+   "rect": {
+    "top": 112,
+    "bottom": 208,
+    "left": 147,
+    "right": 243,
+    "w": 96,
+    "h": 96
+   },
+   "visible": true,
+   "complete": true,
+   "natW": 1408,
+   "src": "nayapic-naya-power.jpg"
+  }
+ },
+ {
+  "ev": "F_input_first",
+  "it": 34,
+  "key": "usefor",
+  "ta": {
+   "visible": true,
+   "rect": {
+    "top": 411,
+    "bottom": 538,
+    "left": 49,
+    "right": 341,
+    "w": 292,
+    "h": 127
+   },
+   "wholeInCard": true,
+   "wholeInPhone": true
+  },
+  "card": {
+   "rect": {
+    "top": 216,
+    "bottom": 600,
+    "left": 31,
+    "right": 359,
+    "w": 328,
+    "h": 384
+   },
+   "scrollH": 384,
+   "clientH": 384
+  }
+ },
+ {
+  "ev": "F_step",
+  "it": 35,
+  "key": "nayanet1",
+  "step": "25",
+  "face": {
+   "rect": {
+    "top": 112,
+    "bottom": 160,
+    "left": 171,
+    "right": 219,
+    "w": 48,
+    "h": 48
+   },
+   "visible": true,
+   "complete": true,
+   "natW": 1408,
+   "src": "nayapic-naya-profile-2.jpg"
+  }
+ },
+ {
+  "ev": "F_input_first",
+  "it": 35,
+  "key": "nayanet1",
+  "ta": {
+   "visible": false,
+   "rect": null,
+   "wholeInCard": false,
+   "wholeInPhone": false
+  },
+  "card": {
+   "rect": {
+    "top": 166,
+    "bottom": 567,
+    "left": 31,
+    "right": 359,
+    "w": 328,
+    "h": 401
+   },
+   "scrollH": 401,
+   "clientH": 401
+  }
+ },
+ {
+  "ev": "F_step",
+  "it": 36,
+  "key": "nayanet2",
+  "step": "26",
+  "face": {
+   "rect": {
+    "top": 116,
+    "bottom": 164,
+    "left": 171,
+    "right": 219,
+    "w": 48,
+    "h": 48
+   },
+   "visible": true,
+   "complete": true,
+   "natW": 1408,
+   "src": "nayapic-naya-profile-3.jpg"
+  }
+ },
+ {
+  "ev": "F_input_first",
+  "it": 36,
+  "key": "nayanet2",
+  "ta": {
+   "visible": false,
+   "rect": null,
+   "wholeInCard": false,
+   "wholeInPhone": false
+  },
+  "card": {
+   "rect": {
+    "top": 170,
+    "bottom": 598,
+    "left": 31,
+    "right": 359,
+    "w": 328,
+    "h": 428
+   },
+   "scrollH": 428,
+   "clientH": 428
+  }
+ },
+ {
+  "ev": "F4_final_tap",
+  "end_visible_after_s": 0.8,
+  "ready_first": {
+   "vis": true,
+   "ready": "Finishing your world \u2014 saving your answers\u2026",
+   "readyHidden": false,
+   "failHidden": true
+  }
+ },
+ {
+  "ev": "F4_finish_settled",
+  "ready": "You\u2019re hired \u2014 and it doesn\u2019t cost you anything, and you\u2019re not obligated to anything. Yes, it\u2019s for real: you get 50% of the revenue from anybody you invite. Naya is free for everybody, forever. Naya",
+  "readyHidden": false,
+  "failHidden": true,
+  "fail": "",
+  "title": "Congratulations, you\u2019re hired"
+ },
+ {
+  "ev": "F_walk_done",
+  "keys_seen": [
+   "live",
+   "age_lang",
+   "gender",
+   "favorites",
+   "sports",
+   "skills",
+   "connect",
+   "motto",
+   "vision",
+   "goal",
+   "mission",
+   "love",
+   "dontlove",
+   "thing",
+   "promise",
+   "gift",
+   "benefit",
+   "unique",
+   "education",
+   "experience",
+   "achievements",
+   "values_stand",
+   "usefor",
+   "nayanet1",
+   "nayanet2"
+  ],
+  "n_keys": 25,
+  "input_seen": [
+   "achievements",
+   "age_lang",
+   "connect",
+   "dontlove",
+   "education",
+   "experience",
+   "favorites",
+   "gender",
+   "gift",
+   "goal",
+   "live",
+   "love",
+   "mission",
+   "motto",
+   "nayanet1",
+   "nayanet2",
+   "promise",
+   "skills",
+   "sports",
+   "thing",
+   "unique",
+   "usefor",
+   "values_stand",
+   "vision"
+  ],
+  "n_input": 24,
+  "revealed_seen": []
+ },
+ {
+  "ev": "F_saved_state_ERR",
+  "err": "Page.evaluate: SyntaxError: Unexpected end of input\n    at eval (<anonymous>)\n    at UtilityScript.evaluate (<anonymous>:370:30)\n    at UtilityScript."
+ },
+ {
+  "ev": "F9_end_buttons",
+  "fpWalkWorld": {
+   "text": "NSee my world \u2192",
+   "rect": {
+    "top": 506,
+    "bottom": 554,
+    "left": 31,
+    "right": 359,
+    "w": 328,
+    "h": 48
+   },
+   "bg": "radial-gradient(90% 120% at 32% 18%, rgba(255, 255, 255, 0.14), rgba(0, 0, 0, 0) 55%), linear-gradient(rgb(29, 25, 43), ",
+   "bgColor": "rgba(0, 0, 0, 0)",
+   "shadow": "rgba(255, 255, 255, 0.4) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.75) 0px -3px 7px 0px inset, rgba(0, 0, 0, 0.65) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0.55) 0px 1",
+   "color": "rgb(255, 255, 255)",
+   "border": "1px solid rgba(240, 238, 248, 0.55)"
+  },
+  "fpWalkPricing": {
+   "text": "NChoose plan \u2192",
+   "rect": {
+    "top": 556,
+    "bottom": 602,
+    "left": 31,
+    "right": 359,
+    "w": 328,
+    "h": 46
+   },
+   "bg": "radial-gradient(90% 120% at 32% 18%, rgba(255, 255, 255, 0.14), rgba(0, 0, 0, 0) 55%), linear-gradient(rgb(29, 25, 43), ",
+   "bgColor": "rgba(0, 0, 0, 0)",
+   "shadow": "rgba(255, 255, 255, 0.4) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.75) 0px -3px 7px 0px inset, rgba(0, 0, 0, 0.65) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0.55) 0px 1",
+   "color": "rgb(255, 255, 255)",
+   "border": "1px solid rgba(240, 238, 248, 0.55)"
+  }
+ },
+ {
+  "ev": "F_errors",
+  "pageerrors": []
+ },
+ {
+  "ev": "F_reload_hired",
+  "endVisible": true,
+  "title": "Congratulations, you\u2019re hired"
+ },
+ {
+  "ev": "F6_desktop_input",
+  "it": 0,
+  "key": "live",
+  "ta": {
+   "visible": false,
+   "rect": null,
+   "wholeInCard": false,
+   "wholeInPhone": false
+  }
+ },
+ {
+  "ev": "F8_identity_750",
+  "nameEls": [],
+  "walkerEls": [],
+  "certifies": [
+   {
+    "tag": "P",
+    "cls": "cert-certifies",
+    "text": "This certifies that",
+    "rect": {
+     "top": 304,
+     "bottom": 326,
+     "left": 307,
+     "right": 443,
+     "w": 137,
+     "h": 22
+    }
+   },
+   {
+    "tag": "SCRIPT",
+    "cls": "",
+    "text": "/* =========================================================\n       ENTRY-FLOW C",
+    "rect": {
+     "top": 0,
+     "bottom": 0,
+     "left": 0,
+     "right": 0,
+     "w": 0,
+     "h": 0
+    }
+   }
+  ],
+  "aliasEls": [],
+  "heads": [],
+  "bodyText": "SOVEREIGN IDENTITY\nSUNDAY, NOVEMBER 29 \u00b7 21:28:13\nCERTIFICATE OF THE COLLECTIVE AGREEMENT\n\nThis certifies that\n\nSUNDAY\n2\n9\nNOV\n2\n0\n2\n6\n\u00a0\u00b7\u00a0\n2\n1\n:\n2\n8\n:\n1\n3\nENTER\n\nClaim your Smart Name \u2014 yours alone: one person, one route, forever.\n\nYour alias is your Smart Link route \u2014 alias.nayanet.app \u2014 your Smart Mail, and your identity in NayaNET.\n\nYour photo, your real name and your identity are private by default, public by choice \u2014 shared by consent. Your alias is your identity in NayaNET.\n\nNAYANET PRIVATE NETWORK \u2014 PROTECTED SOVEREIGN KEY"
+ }
+]

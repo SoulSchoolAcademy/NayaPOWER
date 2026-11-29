@@ -95,7 +95,7 @@ window.NAYA_PICS = ['/nayapic-naya-narzan.webp','/nayapic-naya-power.jpg','/naya
     function str(v){ return (v == null ? '' : String(v)).trim(); }
     function list(){ var out = []; for (var i = 0; i < arguments.length; i++){ var v = arguments[i]; if (Array.isArray(v)) { v.forEach(function(x){ if (str(x) && out.indexOf(str(x)) < 0) out.push(str(x)); }); } else if (str(v) && out.indexOf(str(v)) < 0) out.push(str(v)); } return out; }
     var identity = {
-      name: firstName,
+      name: fullName,
       alias: alias,
       cert: cert,
       answers: {
@@ -107,12 +107,34 @@ window.NAYA_PICS = ['/nayapic-naya-narzan.webp','/nayapic-naya-power.jpg','/naya
         language: str(a.language),
         loves: list(a.brand, a.music, a.artists, a.hobby, a.loveelse),
         skills: list(a.industry, a.skills, a.skillselse),
-        goal: str(a.goal)
+        goal: str(a.goal),
+        motto: str(a.motto),
+        vision: str(a.vision),
+        mission: str(a.mission),
+        love: str(a.love),
+        dontlove: str(a.dontlove),
+        thing: str(a.thing),
+        promise: str(a.promise),
+        gift: str(a.gift),
+        benefit: str(a.benefit),
+        unique: str(a.unique),
+        work: str(a.work),
+        education: str(a.education),
+        experience: str(a.experience),
+        achievements: str(a.achievements),
+        values: str(a.values),
+        stand: str(a.stand),
+        usefor: str(a.usefor),
+        province: str(a.province),
+        city: str(a.city),
+        sport: str(a.sport),
+        team: str(a.team),
+        connect: list(a.connect, a.connectown, a.cats)
       }
     };
     try { localStorage.setItem('naya_walkthrough_identity', JSON.stringify(identity)); } catch(e){}
     if (cert) { try { localStorage.setItem('naya_walkthrough_cert', cert); } catch(e){} }
-    var url = HUB_R23_URL + '&name=' + encodeURIComponent(firstName) + '&alias=' + encodeURIComponent(alias);
+    var url = HUB_R23_URL + '&name=' + encodeURIComponent(fullName) + '&alias=' + encodeURIComponent(alias);
     if (cert) url += '&cert=' + encodeURIComponent(cert);
     /* FIX2 — the answers ride in the URL too, not only in localStorage:
        the Hub runs on another origin (naya-proof-host) and can never
@@ -133,7 +155,31 @@ window.NAYA_PICS = ['/nayapic-naya-narzan.webp','/nayapic-naya-power.jpg','/naya
     if (_loves.length) url += '&loves=' + encodeURIComponent(_loves.join(', '));
     var _skills = list(a.industry, a.skills, a.skillselse);
     if (_skills.length) url += '&skills=' + encodeURIComponent(_skills.join(', '));
+    /* FIX13f — the full answer set rides in the URL too (Hub lane: the Hub reader must read these params the same way it reads &goal=). */
     if (str(a.goal)) url += '&goal=' + encodeURIComponent(str(a.goal));
+    if (str(a.province)) url += '&province=' + encodeURIComponent(str(a.province));
+    if (str(a.city)) url += '&city=' + encodeURIComponent(str(a.city));
+    if (str(a.motto)) url += '&motto=' + encodeURIComponent(str(a.motto));
+    if (str(a.vision)) url += '&vision=' + encodeURIComponent(str(a.vision));
+    if (str(a.mission)) url += '&mission=' + encodeURIComponent(str(a.mission));
+    if (str(a.love)) url += '&love=' + encodeURIComponent(str(a.love));
+    if (str(a.dontlove)) url += '&dontlove=' + encodeURIComponent(str(a.dontlove));
+    if (str(a.thing)) url += '&thing=' + encodeURIComponent(str(a.thing));
+    if (str(a.promise)) url += '&promise=' + encodeURIComponent(str(a.promise));
+    if (str(a.gift)) url += '&gift=' + encodeURIComponent(str(a.gift));
+    if (str(a.benefit)) url += '&benefit=' + encodeURIComponent(str(a.benefit));
+    if (str(a.unique)) url += '&unique=' + encodeURIComponent(str(a.unique));
+    if (str(a.work)) url += '&work=' + encodeURIComponent(str(a.work));
+    if (str(a.education)) url += '&education=' + encodeURIComponent(str(a.education));
+    if (str(a.experience)) url += '&experience=' + encodeURIComponent(str(a.experience));
+    if (str(a.achievements)) url += '&achievements=' + encodeURIComponent(str(a.achievements));
+    if (str(a.values)) url += '&values=' + encodeURIComponent(str(a.values));
+    if (str(a.stand)) url += '&stand=' + encodeURIComponent(str(a.stand));
+    if (str(a.usefor)) url += '&usefor=' + encodeURIComponent(str(a.usefor));
+    if (str(a.sport)) url += '&sport=' + encodeURIComponent(str(a.sport));
+    if (str(a.team)) url += '&team=' + encodeURIComponent(str(a.team));
+    var _connect = list(a.connect, a.connectown, a.cats);
+    if (_connect.length) url += '&connect=' + encodeURIComponent(_connect.join(', '));
     window.location.href = url;
   };
   /* FIX5 — battery FULL and green, always, by design. No number in the

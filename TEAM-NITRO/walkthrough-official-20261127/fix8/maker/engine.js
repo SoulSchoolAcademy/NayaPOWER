@@ -627,6 +627,7 @@
   }
   function enterInput(phone){
     if (!phone) return;
+    phone.__bdEnteredAt = Date.now();
     phone.classList.remove('bd-revealed');
     phone.classList.remove('bd-phase-pic');
     phone.classList.add('bd-phase-input');
@@ -635,6 +636,13 @@
     var step = QUESTIONS[idx];
     collectPhone(currentPhone(), step);
     if (idx < QUESTIONS.length - 1) { idx++; render(true); return; }
+    /* FIX13f — the final tap must VISIBLY advance on the first tap: complete() takes up to 10s (POST + verifyWorld race), and until it resolves the citizen stares at the same screen. Show the end phone at once with a finishing line; finish() fills the link/cert lines and corrects the state if the world no longer verifies. (Mirrors the proven FIX4-RESUME pattern: show the end phone, verify in the background.) */
+    try {
+      var __end = document.getElementById('fpWalkEnd'); if (__end) __end.hidden = false;
+      var __r = document.getElementById('fpWalkReadyLine'); if (__r) { __r.textContent = 'Finishing your world — saving your answers…'; __r.hidden = false; }
+      var __f = document.getElementById('fpWalkFailLine'); if (__f) __f.hidden = true;
+      if (window.bdPhone) window.bdPhone.showEnd();
+    } catch(e){}
     complete();
   }
   function goBack(){
@@ -704,6 +712,8 @@
   }
   if (window.bdPhone) window.bdPhone.onBall = function(phone, step, n){
     if (step.video) return;
+    /* FIX13f — a ball tap landing <700ms after the input card appears is a double-tap echo, not a deliberate advance without an answer; ignore it so no question is ever skipped by a double tap. */
+    if (phone.classList.contains('bd-phase-input') && phone.__bdEnteredAt && (Date.now() - phone.__bdEnteredAt) < 700) { return; }
     if (step.info) { advance(); return; }
     if (step.pic && !phone.classList.contains('bd-phase-input')) {
       /* Tap in the pic / example phase: go IN to enter. */

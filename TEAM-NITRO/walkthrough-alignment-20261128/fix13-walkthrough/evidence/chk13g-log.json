@@ -1,0 +1,203 @@
+[
+ {
+  "ev": "G1_guard",
+  "still_on_motto": true,
+  "still_input_phase": true,
+  "key_after": "motto"
+ },
+ {
+  "ev": "G1_after_fill_tap",
+  "key": "vision",
+  "advanced": true
+ },
+ {
+  "ev": "G5_placeholders",
+  "placeholders": [
+   "Your values, in your own words",
+   "In your own words"
+  ]
+ },
+ {
+  "ev": "G_walk_end_visible",
+  "it": 38
+ },
+ {
+  "ev": "G_walk_done",
+  "keys_seen": [
+   "live",
+   "age_lang",
+   "gender",
+   "favorites",
+   "sports",
+   "skills",
+   "connect",
+   "motto",
+   "vision",
+   "goal",
+   "mission",
+   "love",
+   "dontlove",
+   "thing",
+   "promise",
+   "gift",
+   "benefit",
+   "unique",
+   "work",
+   "education",
+   "experience",
+   "achievements",
+   "values_stand",
+   "usefor",
+   "nayanet1",
+   "nayanet2"
+  ],
+  "n_keys": 26
+ },
+ {
+  "ev": "G2_saved_answers",
+  "entries": [
+   {
+    "k": "naya_welcome_right_v1:fix13g1",
+    "v": "{\"alias\":\"fix13g1\",\"answers\":{\"province\":\"\",\"city\":\"\",\"country\":\"\",\"live\":\"\",\"age\":\"Under 18\",\"language\":\"English\",\"age_lang\":\"Age group \u2014 never a specific age: Under 18\\nWhat language do you dream in?: English\",\"gender\":\"Male\",\"faith\":\"Christianity\",\"ethnicity\":\"Black\",\"artists\":\"\",\"brand\":\"Nike\",\"music\":[],\"hobby\":\"Reading\",\"loveelse\":\"Fix13g answer\",\"favorites\":\"Favorite brand: Nike\\nFavorite hobby: Reading\\nWhat else you love, in your own words: Fix13g answer\",\"sport\":\"Football\",\"team\":\"Toronto FC\",\"sports\":\"Favorite sport \u2014 the type: Football\\nFavorite sports team: Toronto FC\",\"skills\":\"\",\"industry\":\"Technology\",\"skillselse\":\"Fix13g answer\",\"connectown\":\"Fix13g answer\",\"connect\":\"Builders\",\"cats\":[\"Music\"],\"cats_subs\":[],\"motto\":\"Fix13g answer\",\"vision\":\"Fix13g answer\",\"goal\":\"Fix13g answer\",\"mission\":\"Fix13g answer\",\"love\":\"Fix13g answer\",\"dontlove\":\"Fix13g answer\",\"thing\":\"Fix13g answer\",\"promise\":\"Fix13g answer\",\"gift\":\"Fix13g answer\",\"benefit\":\"\",\"unique\":\"Fix13g answer\",\"work\":\"Fix13g answer\",\"education\":\"Fix13g answer\",\"experience\":\"Fix13g answer\",\"achievements\":\"Fix13g answer\",\"values\":\"Fix13g answer\",\"stand\":\"Fix13g answer\",\"values_stand\":\"What do you value \u2014 what do you stand for?: Fix13g answer\\nWhere you stand: Fix13g answer\",\"usefor\":\"Fix13g answer\",\"nayanet1\":\"\",\"nayanet2\":\"\"},\"topics\":[],\"reveal\":null,\"idx\":25}"
+   }
+  ]
+ },
+ {
+  "ev": "G_end",
+  "endVisible": true
+ },
+ {
+  "ev": "G_errors",
+  "pageerrors": []
+ },
+ {
+  "ev": "G3_desktop_reveal_MISSED",
+  "step_no": 0
+ },
+ {
+  "ev": "G3_desktop_reveal_MISSED",
+  "step_no": 1
+ },
+ {
+  "ev": "G3_desktop_reveal_MISSED",
+  "step_no": 2
+ },
+ {
+  "ev": "G4_identity",
+  "viewport": "750x700",
+  "cert": [
+   {
+    "text": "This certifies that",
+    "rect": {
+     "top": 282,
+     "bottom": 304,
+     "left": 307,
+     "right": 443,
+     "w": 137,
+     "h": 22
+    }
+   }
+  ],
+  "heads": [],
+  "aliasBox": [
+   {
+    "ph": "Your name",
+    "value": "Fix Thirteen G",
+    "rect": {
+     "top": 308,
+     "bottom": 333,
+     "left": 236,
+     "right": 514,
+     "w": 278,
+     "h": 25
+    }
+   },
+   {
+    "ph": "Enter alias",
+    "value": "",
+    "rect": {
+     "top": 349,
+     "bottom": 374,
+     "left": 164,
+     "right": 586,
+     "w": 422,
+     "h": 25
+    }
+   }
+  ],
+  "dateBits": [
+   {
+    "cls": "cert-date",
+    "text": "",
+    "rect": {
+     "top": 0,
+     "bottom": 0,
+     "left": 0,
+     "right": 0,
+     "w": 0,
+     "h": 0
+    }
+   }
+  ],
+  "overlapCertDate": false
+ },
+ {
+  "ev": "G4_identity",
+  "viewport": "768x800",
+  "cert": [
+   {
+    "text": "This certifies that",
+    "rect": {
+     "top": 288,
+     "bottom": 310,
+     "left": 316,
+     "right": 452,
+     "w": 137,
+     "h": 22
+    }
+   }
+  ],
+  "heads": [],
+  "aliasBox": [
+   {
+    "ph": "Your name",
+    "value": "Fix Thirteen G",
+    "rect": {
+     "top": 359,
+     "bottom": 384,
+     "left": 245,
+     "right": 523,
+     "w": 278,
+     "h": 25
+    }
+   },
+   {
+    "ph": "Enter alias",
+    "value": "",
+    "rect": {
+     "top": 400,
+     "bottom": 425,
+     "left": 173,
+     "right": 595,
+     "w": 422,
+     "h": 25
+    }
+   }
+  ],
+  "dateBits": [
+   {
+    "cls": "cert-date",
+    "text": "",
+    "rect": {
+     "top": 0,
+     "bottom": 0,
+     "left": 0,
+     "right": 0,
+     "w": 0,
+     "h": 0
+    }
+   }
+  ],
+  "overlapCertDate": false
+ }
+]
