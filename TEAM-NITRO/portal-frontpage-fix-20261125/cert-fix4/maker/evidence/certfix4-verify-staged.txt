@@ -1,0 +1,22 @@
+PASS staged identity == lane identity.html (bytes + sha)
+identity 357972 B sha256 d1671868f668312b82e277585fe794b6dae68c331929d5eca699cbca3460e84e
+PASS staged portal == lane portal.html (bytes + sha)
+portal 13978933 B sha256 6284d8bac7b5454cb31d4848ba2361c57d30750d30de20f7b9805433e5dd8489
+PASS staged /agreement == lane agreement (bytes + sha)
+/agreement 22941242 B sha256 1e154f5a3a35c7070854fbac117a5cfd5031eb4b29b538d3346f1208788103e7
+PASS staged sw.js == lane sw.js
+PASS 1: body date/time gone from staged cert
+PASS 1: no digit tiles in staged cert body
+PASS 1: chrome clock kept in staged cert
+PASS 2: heading white 25px Marcellus in staged cert
+PASS 3: seal orb + foot orb in staged cert
+PASS 3: purple flow 60s in staged cert
+PASS 4: ENTER green #07925f in staged cert
+PASS 4: one input style in staged cert
+PASS 5: I button + in-frame privacy in staged cert
+PASS 5: privacy paragraph NOT printed on staged cert
+PASS 7: "already claimed" registry-driven in staged cert
+PASS KEEP: certificate standard in staged cert
+PASS KEEP: portal untouched (FIX3 sha)
+PASS KEEP: agreement untouched (FIX3 sha)
+VERIFY DONE

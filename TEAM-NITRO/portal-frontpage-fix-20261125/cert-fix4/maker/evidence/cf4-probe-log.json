@@ -1,0 +1,359 @@
+{
+  "phone": {
+    "liveDate": 0,
+    "dtile": 0,
+    "certTitle": {
+      "x": 19,
+      "y": 231,
+      "w": 352,
+      "h": 68,
+      "cx": 195,
+      "color": "rgb(255, 255, 255)",
+      "fontSize": "25px",
+      "borderColor": "rgb(255, 255, 255)",
+      "display": "block"
+    },
+    "seal": {
+      "x": 159,
+      "y": 99,
+      "w": 72,
+      "h": 72,
+      "cx": 195,
+      "color": "rgb(255, 255, 255)",
+      "fontSize": "16px",
+      "borderColor": "rgb(255, 255, 255)",
+      "display": "block"
+    },
+    "orbKids": 12,
+    "orbGlyph": "N",
+    "orbRim": true,
+    "orbMarble": true,
+    "orbFlow": true,
+    "orbS": "72px",
+    "sysClock": "Sunday, November 29 \u00b7 15:58:27",
+    "enterBtn": {
+      "x": 19,
+      "y": 447,
+      "w": 352,
+      "h": 69,
+      "cx": 195,
+      "color": "rgb(255, 255, 255)",
+      "fontSize": "14px",
+      "borderColor": "rgb(7, 146, 95)",
+      "display": "flex"
+    },
+    "aliasWrap": {
+      "x": 19,
+      "y": 370,
+      "w": 352,
+      "h": 57,
+      "cx": 195,
+      "color": "rgb(255, 255, 255)",
+      "fontSize": "16px",
+      "borderColor": "rgba(255, 255, 255, 0.85)",
+      "display": "flex"
+    },
+    "infoBtn": {
+      "x": 205,
+      "y": 534,
+      "w": 44,
+      "h": 44,
+      "cx": 227,
+      "color": "rgb(255, 255, 255)",
+      "fontSize": "25px",
+      "borderColor": "rgb(255, 255, 255)",
+      "display": "block"
+    },
+    "footRow": {
+      "x": 141,
+      "y": 532,
+      "w": 108,
+      "h": 48,
+      "cx": 195,
+      "color": "rgb(255, 255, 255)",
+      "fontSize": "16px",
+      "borderColor": "rgb(255, 255, 255)",
+      "display": "flex"
+    },
+    "footOrb": {
+      "w": 48,
+      "kids": 12
+    },
+    "claimP": 0,
+    "benefitP": 0,
+    "privacyP": 0,
+    "privacyHidden": true,
+    "scrollW": 390,
+    "clientW": 390,
+    "faceText": "N\nCERTIFICATE OF THE COLLECTIVE AGREEMENT\n\nThis certifies that\n\nENTER\nN\ni",
+    "pageErrors": [
+      "Failed to load resource: net::ERR_CERT_AUTHORITY_INVALID",
+      "Failed to load resource: the server responded with a status of 404 ()",
+      "Failed to load resource: net::ERR_CERT_AUTHORITY_INVALID"
+    ],
+    "failedReqs": [
+      "https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=Marcellu",
+      "https://dahisasgpfvziswqvmvm.supabase.co/rest/v1/nayanet_identities?alias=eq.shawn&select=alias,name,device_key,created_"
+    ],
+    "typing": {
+      "displayName": {
+        "x": 19,
+        "y": 301,
+        "w": 352,
+        "h": 52,
+        "cx": 195,
+        "text": "Shawn",
+        "hidden": false
+      },
+      "nameText": "Shawn",
+      "sealTyping": {
+        "w": 64,
+        "h": 64
+      },
+      "orbSTyping": "64px",
+      "nameVisible": true,
+      "status": {
+        "x": 195,
+        "y": 420,
+        "w": 0,
+        "h": 0,
+        "cx": 195,
+        "text": "",
+        "hidden": false
+      },
+      "linkLine": {
+        "x": 19,
+        "y": 422,
+        "w": 352,
+        "h": 42,
+        "cx": 195,
+        "text": "Smart Linkshawn.nayanet.app",
+        "hidden": false
+      },
+      "mailLine": {
+        "x": 19,
+        "y": 466,
+        "w": 352,
+        "h": 42,
+        "cx": 195,
+        "text": "Secure Smart Mail IDshawn",
+        "hidden": false
+      },
+      "aliasWrap": {
+        "x": 19,
+        "y": 363,
+        "w": 352,
+        "h": 57,
+        "cx": 195,
+        "text": "\n          \n        ",
+        "hidden": false
+      },
+      "enterBtn": {
+        "x": 19,
+        "y": 508,
+        "w": 352,
+        "h": 69,
+        "cx": 195,
+        "text": "\n          \n          \n            ENTER\n          \n        ",
+        "hidden": false
+      },
+      "plaque": {
+        "x": 0,
+        "y": 50,
+        "w": 390,
+        "h": 708
+      },
+      "viewport": {
+        "w": 390,
+        "h": 844
+      }
+    },
+    "privacyOpen": {
+      "hidden": false,
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "text": "Your alias is your Smart Link, your Smart Mail, and your identity in NayaNET. It\u2019s private by default, shared only by your consent. We don\u2019t sell your data, we don\u2019t read your messages, we don\u2019t listen to your calls, and we don\u2019t keep your data. This is a truly private, secure collective intelligence network.\n\n\u00d7"
+    },
+    "privacyClosedHidden": true
+  },
+  "desk": {
+    "liveDate": 0,
+    "dtile": 0,
+    "certTitle": {
+      "x": 402,
+      "y": 260,
+      "w": 636,
+      "h": 34,
+      "cx": 720,
+      "color": "rgb(255, 255, 255)",
+      "fontSize": "25px",
+      "borderColor": "rgb(255, 255, 255)",
+      "display": "block"
+    },
+    "seal": {
+      "x": 669,
+      "y": 91,
+      "w": 102,
+      "h": 102,
+      "cx": 720,
+      "color": "rgb(255, 255, 255)",
+      "fontSize": "16px",
+      "borderColor": "rgb(255, 255, 255)",
+      "display": "block"
+    },
+    "orbKids": 12,
+    "orbGlyph": "N",
+    "orbRim": true,
+    "orbMarble": true,
+    "orbFlow": true,
+    "orbS": "102px",
+    "sysClock": "Sunday, November 29 \u00b7 15:58:34",
+    "enterBtn": {
+      "x": 490,
+      "y": 498,
+      "w": 460,
+      "h": 69,
+      "cx": 720,
+      "color": "rgb(255, 255, 255)",
+      "fontSize": "14px",
+      "borderColor": "rgb(7, 146, 95)",
+      "display": "flex"
+    },
+    "aliasWrap": {
+      "x": 490,
+      "y": 421,
+      "w": 460,
+      "h": 57,
+      "cx": 720,
+      "color": "rgb(255, 255, 255)",
+      "fontSize": "16px",
+      "borderColor": "rgba(255, 255, 255, 0.85)",
+      "display": "flex"
+    },
+    "infoBtn": {
+      "x": 730,
+      "y": 585,
+      "w": 44,
+      "h": 44,
+      "cx": 752,
+      "color": "rgb(255, 255, 255)",
+      "fontSize": "25px",
+      "borderColor": "rgb(255, 255, 255)",
+      "display": "block"
+    },
+    "footRow": {
+      "x": 666,
+      "y": 583,
+      "w": 108,
+      "h": 48,
+      "cx": 720,
+      "color": "rgb(255, 255, 255)",
+      "fontSize": "16px",
+      "borderColor": "rgb(255, 255, 255)",
+      "display": "flex"
+    },
+    "footOrb": {
+      "w": 48,
+      "kids": 12
+    },
+    "claimP": 0,
+    "benefitP": 0,
+    "privacyP": 0,
+    "privacyHidden": true,
+    "scrollW": 1440,
+    "clientW": 1440,
+    "faceText": "N\nCERTIFICATE OF THE COLLECTIVE AGREEMENT\n\nThis certifies that\n\nENTER\nN\ni",
+    "pageErrors": [
+      "Failed to load resource: net::ERR_CERT_AUTHORITY_INVALID",
+      "Failed to load resource: net::ERR_CERT_AUTHORITY_INVALID"
+    ],
+    "failedReqs": [
+      "https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=Marcellu",
+      "https://dahisasgpfvziswqvmvm.supabase.co/rest/v1/nayanet_identities?alias=eq.shawn&select=alias,name,device_key,created_"
+    ],
+    "typing": {
+      "displayName": {
+        "x": 260,
+        "y": 340,
+        "w": 920,
+        "h": 64,
+        "cx": 720,
+        "text": "Shawn",
+        "hidden": false
+      },
+      "nameText": "Shawn",
+      "sealTyping": {
+        "w": 72,
+        "h": 72
+      },
+      "orbSTyping": "72px",
+      "nameVisible": true,
+      "status": {
+        "x": 720,
+        "y": 474,
+        "w": 0,
+        "h": 0,
+        "cx": 720,
+        "text": "",
+        "hidden": false
+      },
+      "linkLine": {
+        "x": 490,
+        "y": 480,
+        "w": 460,
+        "h": 50,
+        "cx": 720,
+        "text": "Smart Linkshawn.nayanet.app",
+        "hidden": false
+      },
+      "mailLine": {
+        "x": 490,
+        "y": 534,
+        "w": 460,
+        "h": 50,
+        "cx": 720,
+        "text": "Secure Smart Mail IDshawn",
+        "hidden": false
+      },
+      "aliasWrap": {
+        "x": 490,
+        "y": 415,
+        "w": 460,
+        "h": 57,
+        "cx": 720,
+        "text": "\n          \n        ",
+        "hidden": false
+      },
+      "enterBtn": {
+        "x": 490,
+        "y": 586,
+        "w": 460,
+        "h": 69,
+        "cx": 720,
+        "text": "\n          \n          \n            ENTER\n          \n        ",
+        "hidden": false
+      },
+      "plaque": {
+        "x": 0,
+        "y": 52,
+        "w": 1440,
+        "h": 798
+      },
+      "viewport": {
+        "w": 1440,
+        "h": 900
+      }
+    },
+    "privacyOpen": {
+      "hidden": false,
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "text": "Your alias is your Smart Link, your Smart Mail, and your identity in NayaNET. It\u2019s private by default, shared only by your consent. We don\u2019t sell your data, we don\u2019t read your messages, we don\u2019t listen to your calls, and we don\u2019t keep your data. This is a truly private, secure collective intelligence network.\n\n\u00d7"
+    },
+    "privacyClosedHidden": true
+  }
+}

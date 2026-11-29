@@ -1,0 +1,43 @@
+// CERT-FIX4 verifier: re-fetch the STAGED worker routes and re-check them
+// against the lane files + the 1-8 assertions. Nothing on trust.
+import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+const sha = b => createHash('sha256').update(b).digest('hex');
+const LANE = new URL('./', import.meta.url).pathname;
+const BASE = 'https://portal-frontpage-fix-20261125-r6-staging.nayapower.workers.dev';
+const get = async (p) => {
+  const r = await fetch(BASE + p, {headers: {'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/120 Safari/537.36'}});
+  if (!r.ok) throw new Error(p + ' HTTP ' + r.status);
+  return Buffer.from(await r.arrayBuffer());
+};
+const assert = (name, ok) => { console.log((ok ? 'PASS ' : 'FAIL ') + name); if (!ok) process.exitCode = 1; };
+const stagedIdent = await get('/identity.html');
+const laneIdent = readFileSync(LANE + 'identity.html');
+assert('staged identity == lane identity.html (bytes + sha)', stagedIdent.equals(laneIdent));
+console.log('identity', stagedIdent.length, 'B sha256', sha(stagedIdent));
+const stagedPortal = await get('/');
+const lanePortal = readFileSync(LANE + 'portal.html');
+assert('staged portal == lane portal.html (bytes + sha)', stagedPortal.equals(lanePortal));
+console.log('portal', stagedPortal.length, 'B sha256', sha(stagedPortal));
+const stagedAgr = await get('/agreement');
+const laneAgr = readFileSync(LANE + 'agreement-certfix1.html');
+assert('staged /agreement == lane agreement (bytes + sha)', stagedAgr.equals(laneAgr));
+console.log('/agreement', stagedAgr.length, 'B sha256', sha(stagedAgr));
+const stagedSw = await get('/sw.js');
+assert('staged sw.js == lane sw.js', stagedSw.equals(readFileSync(LANE + 'sw.js')));
+const i = stagedIdent.toString('utf8');
+assert('1: body date/time gone from staged cert', !i.includes('certLiveDate') && !i.includes('paintLiveDate') && !i.includes('cert-live-date') && !i.includes('liveDay'));
+assert('1: no digit tiles in staged cert body', !i.includes('dtile'));
+assert('1: chrome clock kept in staged cert', i.includes("getElementById('sysClock')"));
+assert('2: heading white 25px Marcellus in staged cert', i.includes(".cert-title { font-family: 'Marcellus'") && i.includes('font-size: 25px'));
+assert('3: seal orb + foot orb in staged cert', (i.match(/data-orb="n"/g) || []).length === 2 && i.includes('id="certOrb"'));
+assert('3: purple flow 60s in staged cert', i.includes('rgba(142,36,170') && i.includes('animation-duration: 60s'));
+assert('4: ENTER green #07925f in staged cert', i.includes('.activate-btn { border-color: #07925f'));
+assert('4: one input style in staged cert', i.includes('.alias-field-wrapper, .cert-line, .activate-btn { width: 100%; max-width: 460px'));
+assert('5: I button + in-frame privacy in staged cert', i.includes('id="certInfoBtn"') && i.includes('id="certPrivacyView"') && i.includes('shared only by your consent'));
+assert('5: privacy paragraph NOT printed on staged cert', !i.includes('Your name is never shared'));
+assert('7: "already claimed" registry-driven in staged cert', i.includes("setAliasState('taken'"));
+assert('KEEP: certificate standard in staged cert', i.includes('Certificate of the Collective Agreement') && i.includes('Secure Smart Mail ID') && i.includes('>ENTER<') && i.includes('NayaNET Private Network'));
+assert('KEEP: portal untouched (FIX3 sha)', sha(stagedPortal) === '6284d8bac7b5454cb31d4848ba2361c57d30750d30de20f7b9805433e5dd8489');
+assert('KEEP: agreement untouched (FIX3 sha)', sha(stagedAgr) === '1e154f5a3a35c7070854fbac117a5cfd5031eb4b29b538d3346f1208788103e7');
+console.log('VERIFY DONE');
