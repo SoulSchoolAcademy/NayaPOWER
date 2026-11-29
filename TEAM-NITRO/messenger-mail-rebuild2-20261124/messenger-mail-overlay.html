@@ -17028,4 +17028,145 @@ document.addEventListener('keydown', function(ev){
 });
 })();
 </script>
+<style id="fx31">
+/* ============ FIX31 (2026-11-29) — final override layer, staged only ============
+   Why a last layer: fix30's own layers fight each other — the toggle fix at
+   ~L8988 is beaten by later layers (~L4709, ~L15119, ~L16328) that re-paint
+   the ACTIVE toggle with purple/blue radial fills. This layer sits LAST and
+   wins by order + !important. Sidebar .ml-folder tabs NOT touched. */
+/* --- D1: toggle — obsidian middle ALWAYS, edge glow only, sliding pill --- */
+.nm-toggle .nm-toggle-btn,.nm-onebar .nm-toggle .nm-toggle-btn,.nm-toggle-dock .nm-toggle .nm-toggle-btn,
+.nm-toggle-btn[aria-pressed="true"][data-tempo="chat"],.nm-toggle-btn[aria-pressed="true"][data-tempo="mail"],
+.nm-toggle-dock .nm-toggle .nm-toggle-btn[aria-pressed="true"][data-tempo="chat"],
+.nm-toggle-dock .nm-toggle .nm-toggle-btn[aria-pressed="true"][data-tempo="mail"]{
+  background:#050607!important;background-image:none!important;border-color:transparent!important;
+  box-shadow:none!important;color:#ffffff!important;}
+.nm-toggle{background:#050607!important;}
+.nm-toggle::after,.nm-onebar .nm-toggle::after,.nm-toggle-dock .nm-toggle::after,
+.mail-stage[data-tempo="chat"] .nm-toggle::after,.mail-stage[data-tempo="mail"] .nm-toggle::after{
+  content:"";background:#050607!important;background-image:none!important;
+  transition:left .35s cubic-bezier(.4,0,.2,1),border-color .35s ease,box-shadow .35s ease!important;
+  pointer-events:none!important;}
+.nm-toggle[data-tempo="chat"]::after,.mail-stage[data-tempo="chat"] .nm-toggle::after{
+  left:8px!important;width:calc(50% - 12px)!important;border:1.5px solid #07925f!important;
+  box-shadow:0 10px 24px rgba(0,0,0,.75),0 0 28px -4px rgba(7,146,95,.85)!important;}
+.nm-toggle[data-tempo="mail"]::after,.mail-stage[data-tempo="mail"] .nm-toggle::after,
+.nm-onebar .nm-toggle[data-tempo="mail"]::after{
+  left:calc(50% + 4px)!important;width:calc(50% - 12px)!important;border:1.5px solid #0f52ba!important;
+  box-shadow:0 10px 24px rgba(0,0,0,.75),0 0 28px -4px rgba(15,82,186,.85)!important;}
+.nm-toggle-btn[data-tempo="chat"]:hover{background:#050607!important;border-color:#07925f!important;
+  box-shadow:0 0 24px -4px rgba(7,146,95,.65),0 8px 24px rgba(0,0,0,.5)!important;}
+.nm-toggle-btn[data-tempo="mail"]:hover{background:#050607!important;border-color:#0f52ba!important;
+  box-shadow:0 0 24px -4px rgba(15,82,186,.65),0 8px 24px rgba(0,0,0,.5)!important;}
+.nm-toggle-btn:active{transform:scale(.97)!important;}
+/* --- D2: PINNED section + overlaid pin buttons go --- */
+.fx17-pinned,.fx17-pinned-row,[data-nm-pin-conv],.nm-act[data-nm-pin-conv]{display:none!important;}
+/* --- D3: ONE button family everywhere (sidebar .ml-folder untouched) --- */
+.fx31-fam,.fx15-topic,.fx15-group-btn,.fx15-lv-btn,.ml-btn,.nm-btn,.nm-act,.nm-chip,.ml-chip,
+.fx15-member-acts .fx15-act,.nm-plus-item,.mlx-to-pick,.nm-side-hub{
+  background:#050607!important;background-image:none!important;color:#ffffff!important;
+  border:1.5px solid rgba(255,255,255,.4)!important;border-radius:999px!important;
+  box-shadow:0 8px 24px rgba(0,0,0,.5)!important;font-family:inherit!important;}
+.fx31-fam:hover,.fx15-topic:hover,.fx15-group-btn:hover,.fx15-lv-btn:hover,.ml-btn:hover,.nm-btn:hover,
+.nm-act:hover,.nm-plus-item:hover{transform:translateY(-2px)!important;
+  box-shadow:0 0 24px -4px rgba(142,36,170,.65),0 8px 24px rgba(0,0,0,.5)!important;}
+.fx31-fam:active,.ml-btn:active,.nm-btn:active{transform:scale(.97)!important;}
+.ml-compose-top{background:#050607!important;background-image:none!important;border:2px solid #0f52ba!important;
+  box-shadow:0 12px 30px rgba(0,0,0,.65),0 0 26px -4px rgba(15,82,186,.75)!important;color:#ffffff!important;}
+.ml-compose-top:hover{transform:translateY(-2px)!important;}
+.ml-compose-top::after{display:none!important;}
+.mlx-to-pick[aria-pressed="true"]{border-color:#ffffff!important;
+  box-shadow:0 0 14px -4px rgba(142,36,170,.85),0 6px 14px rgba(0,0,0,.5)!important;}
+.nm-side-hub{border-color:#8e24aa!important;
+  box-shadow:0 0 26px -2px rgba(142,36,170,.9),0 10px 24px rgba(0,0,0,.6)!important;}
+/* --- D4: contact balls — marble to the edge, no ball-in-ball, no white ring border --- */
+.fx26-ballspin::before{display:none!important;}
+.fx26-ballspin,.fx26-ballstatic{box-shadow:0 10px 22px rgba(0,0,0,.7),0 0 22px -4px rgba(142,36,170,.55)!important;}
+.nm-orb,.fc-pick-av,.fx13-member-ball,.ml-qa-ava{overflow:hidden!important;}
+/* plus buttons: black family ball, big glyph, NO oval ring behind */
+.nm-plus-ball{background:#050607!important;background-image:none!important;border:2px solid #ffffff!important;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.55),inset 0 -8px 16px rgba(0,0,0,.75),0 12px 26px rgba(0,0,0,.65),0 0 22px -6px rgba(255,255,255,.4)!important;}
+.nm-plus-ball::after{display:none!important;}
+.nm-plus-glyph{font-size:30px!important;color:#ffffff!important;}
+/* the two + orbs stop looking identical: bottom-bar ADD = gold rim (create), top compose = sapphire */
+.nm-onebar [data-nm-bar="add"] .nm-plus-ball,.nm-onebar [data-nm-bar="add"] .nm-ob-circ{border-color:#d4a017!important;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.55),inset 0 -8px 16px rgba(0,0,0,.75),0 0 22px -4px rgba(212,160,23,.8),0 12px 26px rgba(0,0,0,.65)!important;}
+/* --- D5: reaction orbs — red heart, blue thumbs, green check, yellow star; 36px, no oval --- */
+.nm-react{width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;
+  padding:0!important;border-radius:50%!important;background:#050607!important;background-image:none!important;
+  color:var(--rc,#ffffff)!important;border:1.5px solid var(--rc,#ffffff)!important;
+  box-shadow:0 6px 16px rgba(0,0,0,.5)!important;display:inline-grid!important;place-items:center!important;}
+.nm-react::before,.nm-react::after{display:none!important;}
+.nm-react .nj-img{width:20px!important;height:20px!important;}
+.nm-react[data-nm-react="♥"]{--rc:#dc2626!important;}
+.nm-react[data-nm-react="👍"]{--rc:#0f52ba!important;}
+.nm-react[data-nm-react="✓"]{--rc:#07925f!important;}
+.nm-react[data-nm-react="★"]{--rc:#d4a017!important;}
+.nm-react.on{box-shadow:0 0 0 2px #ffffff,0 8px 18px rgba(0,0,0,.55),0 0 18px -2px var(--rc,#d4a017)!important;}
+/* --- D6: bubbles read differently — cloud boxes, mine sapphire / theirs white --- */
+.nm-bubble.mine{background:linear-gradient(135deg,#0a1a33 0%,#050607 55%,#0a1a33 100%)!important;
+  border:1.5px solid #0f52ba!important;border-radius:22px 22px 6px 22px!important;
+  margin-left:48px!important;margin-right:0!important;
+  box-shadow:0 12px 30px rgba(0,0,0,.6),0 0 24px -6px rgba(15,82,186,.6)!important;}
+.nm-bubble.theirs{background:linear-gradient(135deg,#16161c 0%,#050607 55%,#16161c 100%)!important;
+  border:1.5px solid #ffffff!important;border-radius:22px 22px 22px 6px!important;
+  margin-right:48px!important;margin-left:0!important;
+  box-shadow:0 12px 30px rgba(0,0,0,.6),0 0 24px -6px rgba(255,255,255,.25)!important;}
+/* --- D7: clipping --- */
+#nmReader #nmMsgList,.nm-msg-list{padding-bottom:230px!important;}
+.mail-stage{padding-bottom:calc(260px + env(safe-area-inset-bottom,0px))!important;}
+.mail-stage .ml-read{padding-bottom:230px!important;}
+.mail-stage .ml-read-actions{margin-bottom:0!important;}
+.naya-topbar{background:#0b0a10!important;z-index:60!important;}
+.ml-searchwrap{flex-wrap:nowrap!important;}
+.ml-search{flex:1 1 auto!important;min-width:120px!important;}
+.ml-search input{flex:1!important;min-width:0!important;width:100%!important;}
+.ml-searchwrap>*:not(.ml-search){flex:none!important;}
+#nmMsgView,.ml-list,.ml-threads,.fx13-lists{padding-bottom:140px!important;}
+/* --- D8: no pink, no light blue in the middle of anything (residual sweep) --- */
+.naya-brand-img{box-shadow:0 8px 24px rgba(0,0,0,.6),0 0 26px rgba(255,255,255,.25)!important;}
+.nm-toggle-btn,.ml-compose-top,.nm-side-hub,.mlx-to-pick{background-image:none!important;}
+</style>
+<script>
+(function(){ /* FIX31 JS — PINNED kill, pill tagging, + disambiguation, toggle sync */
+function q(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function fx31(){
+  try{
+    q('.fx17-pinned').forEach(function(n){n.parentNode&&n.parentNode.removeChild(n);});
+    q('[data-nm-pin-conv]').forEach(function(b){b.style.setProperty('display','none','important');});
+    q('p,div,span,section,h3').forEach(function(el){
+      if(el.children.length===0&&/PINNED — AT THE TOP/.test(el.textContent||'')){var s=el.closest('.fx17-pinned')||el; s.parentNode&&s.parentNode.removeChild(s);}
+    });
+    /* D3: tag stray filter pills with the one family class */
+    q('button').forEach(function(b){
+      var t=(b.textContent||'').trim();
+      if(/^(All|With notes|Select|Unread|ACTIVE CONTACTS|SMART LISTS)$/i.test(t)) b.classList.add('fx31-fam');
+    });
+    /* D7: YOUR WORLDS & NAYANET never wraps */
+    q('b,h1,h2,h3,span,div').forEach(function(el){
+      if(el.children.length===0&&(el.textContent||'').trim()==='YOUR WORLDS & NAYANET'){
+        el.style.whiteSpace='nowrap'; el.style.fontSize='17px'; el.style.letterSpacing='.02em';
+      }
+    });
+    /* D7: the two + orbs — name them apart */
+    var add=q('[data-nm-bar="add"]')[0];
+    if(add){add.setAttribute('aria-label','Add — create a post, world or note');add.setAttribute('title','Add — create a post, world or note');}
+    q('.naya-corner-btn,.ml-compose-top').forEach(function(b){
+      if(!b.getAttribute('title')){b.setAttribute('title','Compose — write a message or letter');}
+      b.setAttribute('aria-label','Compose — write a message or letter');
+    });
+    /* D1: keep the toggle's own data-tempo in sync with the pressed button */
+    var tg=document.querySelector('.nm-toggle');
+    if(tg){var on=tg.querySelector('.nm-toggle-btn[aria-pressed="true"]');
+      if(on&&on.getAttribute('data-tempo')) tg.setAttribute('data-tempo',on.getAttribute('data-tempo'));}
+    /* D7: Mail search — full placeholder, never clipped */
+    q('.ml-search input').forEach(function(i){i.setAttribute('placeholder','Search people');});
+  }catch(e){}
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fx31);
+fx31();
+var fx31n=0;var fx31iv=setInterval(function(){fx31();if(++fx31n>40)clearInterval(fx31iv);},500);
+try{new MutationObserver(function(){fx31();}).observe(document.body,{childList:true,subtree:true});}catch(e){}
+})();
+</script>
 </body></html>
