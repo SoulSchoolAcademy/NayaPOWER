@@ -17590,28 +17590,37 @@ function fx32ShowRead(){
   }catch(e){}
 }
 /* --- D7: after switching to mail, lift the first thread above the dock.
-   Scroll DOWN only, by exactly what the thread needs — never by the list
-   top, which can be negative (list already above the viewport) and would
-   scroll the thread the WRONG way. Poll until it clears or the window ends. --- */
+   Absolute scrollTo (not relative scrollBy): the page's own scroll
+   management drifts scrollY back after a relative scroll, so re-assert the
+   absolute position — thread top ~250px below the viewport top — every
+   500ms for 8s after the switch. Stops early if the user scrolls
+   (wheel/touch) themselves. --- */
 var __fx32LiftUntil=0;
+var __fx32UserScrolled=false;
+['wheel','touchmove'].forEach(function(ev){
+  try{ document.addEventListener(ev,function(){ __fx32UserScrolled=true; },{passive:true}); }catch(e){}
+});
 function fx32LiftThread(){
   try{
     var tog=q('.nm-toggle-dock'); if(!tog) return;
     var top=tog.getBoundingClientRect().top;
     var th=q('.ml-thread'); if(!th) return;
-    var need=th.getBoundingClientRect().bottom-(top-8);
-    if(need>0) window.scrollBy(0,need+4);
+    var r=th.getBoundingClientRect();
+    if(r.bottom>top-8){
+      var docTop=r.top+window.scrollY;
+      window.scrollTo(0,Math.max(0,docTop-250));
+    }
   }catch(e){}
 }
 document.addEventListener('click',function(ev){
   try{
     var b=ev.target&&ev.target.closest?ev.target.closest('.nm-toggle-btn[data-tempo="mail"]'):null;
-    if(b){ __fx32LiftUntil=Date.now()+4000; setTimeout(fx32LiftThread,700); }
+    if(b){ __fx32LiftUntil=Date.now()+8000; __fx32UserScrolled=false; setTimeout(fx32LiftThread,700); }
   }catch(e){}
 },true);
 setInterval(function(){
   try{
-    if(!__fx32LiftUntil||Date.now()>__fx32LiftUntil) return;
+    if(!__fx32LiftUntil||Date.now()>__fx32LiftUntil||__fx32UserScrolled) return;
     var tog=q('.nm-toggle-dock'); var th=q('.ml-thread');
     if(!tog||!th) return;
     if(th.getBoundingClientRect().bottom>tog.getBoundingClientRect().top-8) fx32LiftThread();
