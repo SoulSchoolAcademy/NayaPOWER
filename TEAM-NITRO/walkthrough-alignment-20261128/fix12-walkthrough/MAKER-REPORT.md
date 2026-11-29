@@ -6,9 +6,9 @@
 **Worker:** 47,773,268 B, sha256 `3dc2618bdc8cbb03d31094385b51553503ae3022f836e8f51ad78d669aef3aba`
 **Identity:** 309,000 B, sha256 `99bc930f…` (unchanged)
 **Branch:** `walkthrough-official-20261127` (repo `SoulSchoolAcademy/NayaPOWER`)
-**Commit:** (filed after probe — see §7)
+**Commit:** `5c0f2bc11683dc39e5b231a84faae6c4820d945e` (branch `walkthrough-official-20261127`, verified on GitHub — see §7)
 **Family file:** verified identical before patching — vault + `workspace/user/files/NayaNET_Element_Family__3.html`, 436,400 B, sha256 `8a25720d4a73e3a528aa0321e116d9fd0728a35f1ffc8a7de165d5944a4a8971`. Harvest byte-verbatim only.
-**Old staged URL:** https://official-walkthrough-staging.nayapower.workers.dev/ 302-redirects to fix11; after proof, `kill-old-link.py` re-points the fix11 worker to this fix12 link (G3: fresh link every round).
+**Old staged URL:** https://official-walkthrough-staging.nayapower.workers.dev/ 302-redirects to fix11, which now 302-redirects to this fix12 link (kill-old-link run and verified after proof — see §7).
 **Test identities:** `fix12m1` (chk12 full walk, hired — do NOT delete), `fix12c1` (chk12c re-probe, hired — do NOT delete). No test alias deleted; no other rows touched except by reading.
 
 ## 0. Nutshell
@@ -135,16 +135,12 @@ Probe files: `evidence/chk12-probe.py`, `evidence/chk12-log.json`, `evidence/chk
 
 ## 7. Filing
 
-- Branch `walkthrough-official-20261127`, commit (verified on GitHub): (to be filled)
+- Branch `walkthrough-official-20261127`, commit (verified on GitHub): **`5c0f2bc11683dc39e5b231a84faae6c4820d945e`**, parent `21ad2908` (FIX11), 2026-11-29T20:13:28Z. Branch head reads back as `5c0f2bc1` via the GitHub API.
 - Files filed: lane inputs `phone-section3.html`, `phone-script3.html`, `phone-style3.html`, `build-official.mjs`, `engine.js`; round record `patch-fix12.py`, `patch-fix12b.py`, `patch-fix12c.py`, `kill-old-link.py`, `commit-fix12.py`, this report; evidence `chk12-probe.py`, `chk12-log.json`, `chk12c-probe.py`, `chk12c-log.json`, `chk12d-probe.py`, `chk12d-log.json`, `chk12e-probe.py`, `chk12f-probe.py`, `chk12f-log.json`, key screenshots. The 47 MB portal/worker are NOT filed (blobs API 422s them) — rebuildable from the filed inputs; the rebuild was proven byte-identical by the maker.
-- `kill-old-link.py` (fix11 → 302 to fix12): (run after proof — to be filled)
+- `kill-old-link.py` (fix11 → 302 to fix12): **run 2026-11-29 ~20:11 UTC, verified**: fix11 URL 302 → fix12; staging URL 302 → fix11 → 302 → fix12; fix12 URL 200. Redirect worker sha `8f00f5fe…`.
 
 ## 8. Disposition — staged, not live (Shawn's correction, voice call 2026-11-29 ~13:04 MST)
 
 This round is **staged only**. Shawn corrected the machine in the same window: "we show him staged work and say 'it's done, it's done' when it was never made live. Staged ≠ live, staged ≠ done — only live, on his tap and verified by a live read-back after, counts as done." This report does not present the staged build as done.
 
 In the same call he ordered **MAKE IT LIVE**: the actual real portal, the actual real walkthrough, and the actual real updated Hub live — all of it, synced with the Smart Vault, production ready / ship ready, with Calendar, Skills and About inside the Hub all working and filled out. That live step is **outside this maker round** (the brief is staged only; going live is a protected gate — his tap, after the captain checks it all herself and scorecards it). The parent/captain owns the live decision. What this round hands over is a staged build with every defect in its brief proved on the staged link (see §3), ready for the checker + captain's eye + his tap — not a live claim.
-
-- Branch `walkthrough-official-20261127`, commit (verified on GitHub): (to be filled)
-- Files filed: lane inputs `phone-section3.html`, `phone-script3.html`, `phone-style3.html`, `build-official.mjs`, `engine.js`; round record `patch-fix12.py`, `patch-fix12b.py`, `patch-fix12c.py`, `kill-old-link.py`, `commit-fix12.py`, this report; evidence `chk12-probe.py`, `chk12-log.json`, `chk12c-probe.py`, `chk12c-log.json`, key screenshots. The 47 MB portal/worker are NOT filed (blobs API 422s them) — rebuildable from the filed inputs; the rebuild was proven byte-identical by the maker.
-- `kill-old-link.py` (fix11 → 302 to fix12): (run after proof — to be filled)
