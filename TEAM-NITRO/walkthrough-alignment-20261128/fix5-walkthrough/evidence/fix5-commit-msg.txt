@@ -1,0 +1,38 @@
+Walkthrough alignment FIX5 — overnight verification round, no code change
+
+FIX4 filed 4134b6de (111 PASS, full walk proven). The overnight order
+was: keep working to a true 10/10 — if a round lands below 10, fix it
+and re-prove it. This round did the two verifications FIX4 had not
+yet done, and found nothing to fix in this lane.
+
+- FRESH EYES on every FIX4 screenshot (390 live/agelang/favorites/
+  gender, resume, end-settled, end-after-back, end-after-reload,
+  cert, 1440 entrance/live/bottom, hub, dashboard): the Walkthrough's
+  own files are clean at both widths. No new defect in-lane.
+- THE 4x 503s from the FIX4 walk, identified with URLs: transient
+  staging-worker/KV 503s on agmt-b00/b10/b03/b07 under the browser's
+  concurrent image burst (run-to-run: 4, 4, 0, 0). Sequential curls
+  of the same URLs return 200. The page's own FIX2 retry heals them
+  (503 -> ?fx2=1 -> 200, observed in the network tally). A DOM dump
+  of all 403 agmt imgs: 349 complete, 54 never-requested below the
+  fold, zero statuses >= 400 in the clean run. The walk is untouched
+  (imgsBroken: [] on every step).
+
+Two real defects found — in OTHER lanes' files, handed to the parent,
+not fixed here (one lane per page file):
+- HUB buttons: orb OVER the label ("essage", "bout", "alendar",
+  "kills", "onnections", "nvite") — the same bug FIX3 fixed on the
+  walkthrough's end grid. Screenshot pw-fix4-hub.png.
+- DASHBOARD gauge: GAU-06 shape is there (0-100 checkered ring,
+  marble, N centre) but the N renders RED, the needle sits ~70
+  (agreed 87%), and the "$0 SALES" tile carries $ (money law: $
+  only on joins). Screenshot pw-fix4-dashboard.png.
+
+No build inputs changed; no rebuild, no redeploy. Staged bytes are
+still the FIX4 bytes (portal 47,470,610 B sha d10e1e16..., re-verified
+by curl 2026-11-29 ~07:47 UTC). Fresh identity fix5nova, cert Nº
+000942, used for this round's probes (do not delete).
+
+Verdict: the Walkthrough is 10/10 in this lane's scope, pending only
+the captain's eye walk on a real phone. Staged only, nothing live.
+Parent: FIX4 4134b6de0e134028c56811a05dbaa2e6fd31dd1e
