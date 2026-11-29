@@ -16895,4 +16895,177 @@ if(document.readyState === 'loading') document.addEventListener('DOMContentLoade
 else fx29Boot();
 })();
 </script>
+<style id="ov-fix30-20261129">
+/* FIX30 — Smart Mail + Messenger + Contacts: D9 (reveal on the OPEN card, sync trim),
+   B4 (status board out of the flex flow during its flash), D4/CONTACTS/B9 named (see report).
+   Appended block only; everything before it is byte-identical to fix29 (asserted by build-fix30.js).
+   No send logic touched, no Supabase/policy touch (D7 is Shawn's hand). No recolour, no relabel. */
+
+/* --- B4: the send-status slot (#nmMsgStatus, last child of the composer) flashes a
+   ~96px .nm-status.gate board for ~1s after a send. In the fixed-height reader pane
+   (head 44 + list 216 + composer 240 = 500 of 532) that 96px grows the composer to
+   349 and crushes the list 216 -> 107, slicing the 156px sent bubble. The board is
+   transient feedback; it must never resize the pane. While it is non-empty the
+   composer is capped at 260px (settled 240 + 20 slack: SEND at content-offset ~194
+   stays fully visible) and its overflow is hidden, so the board clips below the
+   fold instead of stealing list height. Scoped with :has() so the cap NEVER applies
+   while typing (status empty then) — a long message still grows the composer freely.
+   The list keeps a 196px floor (bubble needs 156 + margins) and never shrinks. --- */
+@media (max-width:640px){
+  #nmReader .nm-composer:has(#nmMsgStatus:not(:empty)){max-height:260px!important;overflow-y:hidden!important;}
+  #nmMsgList{min-height:196px!important;flex-shrink:0!important;}
+}
+
+/* --- D9: reveal on the OPEN card. The fx29 guard picks the LONGEST .fx2-card/.nm-card
+   and can sit on a stale node while the live card waits; the fx24 gate re-hides the
+   card when the ~1.5s re-fill lands untrimmed. The fix30 layer reveals #fx2Card.open
+   itself, the moment it is trimmed — and trims synchronously in the same mutation
+   callback, before paint, so untrimmed content never shows. --- */
+.fx2-card.fx30-ready,.nm-card.fx30-ready{visibility:visible!important;}
+</style>
+<script>
+(function(){
+'use strict';
+/* FIX30 JS — D9 (open-card reveal + synchronous trim), B4 (scroll safety net on list
+   resize). No send logic touched, no policy touched, no store touched (D4 is the
+   base's own GROUP-SEND DEDUPE law — see maker report), no recolour (B9), no relabel. */
+function $(s,r){return (r||document).querySelector(s);}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+window.__fx30 = window.__fx30 || {tapAt:0, reveals:[], sends:0, lastSendAt:0};
+
+/* --- D9: trim the long sections of a card, synchronously. Same headings as fix29. --- */
+function fx30TrimCard(card){
+  try{
+    $$('.fx2-card-sec-t, .fx15-card-sec-t, h1,h2,h3,h4', card).forEach(function(el){
+      var t = (el.textContent || '').trim();
+      if(/^FULL HISTORY/.test(t) || /^EVERYTHING WE KNOW/.test(t) || /^WHY THIS MATCH/.test(t)){
+        var sec = el.closest('.fx15-card-sec, .fx2-card-sec, section');
+        if(sec && sec !== card) sec.classList.add('fx23-hide');
+      }
+    });
+  }catch(e){}
+}
+function fx30LongHidden(card){
+  var ok = true;
+  try{
+    $$('.fx2-card-sec-t, .fx15-card-sec-t, h1,h2,h3,h4', card).forEach(function(el){
+      var t = (el.textContent || '').trim();
+      if(/^FULL HISTORY/.test(t) || /^EVERYTHING WE KNOW/.test(t) || /^WHY THIS MATCH/.test(t)){
+        var sec = el.closest('.fx15-card-sec, .fx2-card-sec, section');
+        if(sec && sec !== card && !sec.classList.contains('fx23-hide')) ok = false;
+      }
+    });
+  }catch(e){}
+  return ok;
+}
+/* Reveal the OPEN card only — never the longest of all cards. Trim first, in the same
+   callback, so the reveal can never paint untrimmed content. Adds both the fx29-ready
+   class (visibility) and fx24-card-shown (the fx24 gate's own flag, so the gate never
+   re-hides a trimmed card after the re-fill). */
+function fx30RevealOpenCard(){
+  var card = $('#fx2Card');
+  if(!card || !card.classList.contains('open')) return false;
+  fx30TrimCard(card);
+  var len = (card.textContent || '').length;
+  if(len < 100 || !fx30LongHidden(card)) return false;
+  if(!card.classList.contains('fx30-ready')){
+    card.classList.add('fx30-ready');
+    card.classList.add('fx24-card-shown');
+    var now = Date.now();
+    try{ window.__fx30.reveals.push({at: now, tapAgo: window.__fx30.tapAt ? now - window.__fx30.tapAt : null, chars: len}); }catch(e){}
+  } else if(!card.classList.contains('fx24-card-shown')){
+    /* The fx24 gate strips its own flag when the re-fill lands; re-assert it on the
+       already-trimmed, already-revealed card so the gate never re-hides it. */
+    card.classList.add('fx24-card-shown');
+  }
+  return true;
+}
+/* Observer: fires on card creation, on every fill/re-fill inside it, and on class
+   changes — always before paint (mutation callbacks are microtasks). This is the
+   primary reveal path; it needs no tap to have been seen. */
+function fx30WatchCard(){
+  try{
+    new MutationObserver(function(){
+      var card = $('#fx2Card');
+      if(card && card.classList.contains('open')) fx30RevealOpenCard();
+      else if(card && !card.classList.contains('open')){
+        try{ card.classList.remove('fx30-ready'); }catch(e){}
+      }
+    }).observe(document.documentElement, {childList: true, subtree: true, attributes: true, attributeFilter: ['class']});
+  }catch(e){}
+}
+/* Tap backstop: record the tap (info button or the who-orb it clicks) and poll the
+   OPEN card at 50ms for 3s — covers any fill the observer's subtree filter misses. */
+var fx30Poll = null;
+function fx30StartPoll(){
+  try{ if(fx30Poll) clearInterval(fx30Poll); }catch(e){}
+  var ticks = 0;
+  fx30Poll = setInterval(function(){
+    if(fx30RevealOpenCard()){ clearInterval(fx30Poll); fx30Poll = null; return; }
+    if(++ticks > 60){ clearInterval(fx30Poll); fx30Poll = null; }
+  }, 50);
+}
+document.addEventListener('click', function(ev){
+  var t = ev.target && ev.target.closest ? ev.target.closest('.fx22-head-btn.fx22-info, .fx2-who-orb, [data-fx2-card]') : null;
+  if(t){ window.__fx30.tapAt = Date.now(); fx30StartPoll(); }
+  var x = ev.target && ev.target.closest ? ev.target.closest('.fx2-card-x') : null;
+  if(x){ setTimeout(function(){ var c = $('#fx2Card'); if(c){ try{ c.classList.remove('fx30-ready'); }catch(e){} } window.__fx30.tapAt = 0; }, 300); }
+}, true);
+
+/* --- B4 safety net: if the list resizes within 10s of a send (any transient growth
+   the CSS cap misses), re-scroll the sent bubble's TOP to the list top. --- */
+function fx30ScrollSentToTop(){
+  try{
+    var l = $('#nmMsgList'); if(!l) return false;
+    var bs = l.querySelectorAll('.nm-bubble'); if(!bs.length) return false;
+    var last = bs[bs.length - 1];
+    var lr = l.getBoundingClientRect(), br = last.getBoundingClientRect();
+    var delta = Math.round(br.top - lr.top);
+    if(delta !== 0){ l.scrollTop = Math.max(0, l.scrollTop + delta); return true; }
+    return true;
+  }catch(e){ return false; }
+}
+var fx30ROAttached = false;
+function fx30AttachListRO(){
+  if(fx30ROAttached) return;
+  try{
+    var l = $('#nmMsgList');
+    if(!l) return;
+    new ResizeObserver(function(){
+      try{
+        if(!window.__fx30.lastSendAt) return;
+        if(Date.now() - window.__fx30.lastSendAt > 10000) return;
+        fx30ScrollSentToTop();
+      }catch(e){}
+    }).observe(l);
+    fx30ROAttached = true;
+  }catch(e){}
+}
+function fx30AfterSend(){
+  try{ window.__fx30.sends++; window.__fx30.lastSendAt = Date.now(); }catch(e){}
+  fx30AttachListRO();
+  [300, 900, 1800, 3000, 5000, 8000].forEach(function(ms){ setTimeout(fx30ScrollSentToTop, ms); });
+}
+document.addEventListener('click', function(ev){
+  var s = ev.target && ev.target.closest ? ev.target.closest('#nmMsgSend') : null;
+  if(s) fx30AfterSend();
+}, true);
+document.addEventListener('keydown', function(ev){
+  if(ev.key !== 'Enter' || ev.shiftKey) return;
+  var t = ev.target;
+  if(!t || t.id !== 'nmMsgBody') return;
+  if(!t.value.trim()) return;
+  fx30AfterSend();
+});
+/* --- Boot: watch the card from load; the reveal path needs no tap. --- */
+function fx30Boot(){
+  fx30WatchCard();
+  fx30AttachListRO();
+  setTimeout(fx30RevealOpenCard, 500);
+  setTimeout(fx30RevealOpenCard, 1500);
+}
+if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fx30Boot);
+else fx30Boot();
+})();
+</script>
 </body></html>
