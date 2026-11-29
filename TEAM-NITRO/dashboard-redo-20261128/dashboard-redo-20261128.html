@@ -4988,6 +4988,53 @@ html[data-variant="marble"] .orb .n-letter{
 .dash-frame{padding:6px 12px 14px;}
 .dash-frame-top{padding:0 6px 6px;}
 .dash-frame-inner{padding:10px 10px 16px;}
+/* FIX1 D2 — the frame must never intercept a tap. The frame layers pass
+   pointer events through; their children re-enable them, so orbs, hub,
+   mode buttons and Back buttons all stay live. */
+.dash-frame,.dash-frame-inner{pointer-events:none !important;}
+/* FIX1 D2b — re-enable ONLY the frame's content children. (First pass
+   used .dash-frame>* which also matched .dash-frame-inner itself — a
+   child of .dash-frame — and re-enabled it, so 3 orbs still hit the
+   frame. The inner is re-enabled only through its own children.) */
+.dash-frame-inner>*{pointer-events:auto !important;}
+[id$="-view"].dash-frame>*,.ph-sec.dash-frame>*{pointer-events:auto !important;}
+.os-ld-node{pointer-events:auto;}
+/* FIX1 D2c — the orb centres at the constellation extremes fall OUTSIDE the
+   .os-block-gauge box, and its overflow clips hit-testing there, so the
+   tap lands on #os-ld-org instead of the orb (Smart notes 1px past the
+   right edge, Comments/Likes left of it). Setting the gauge block
+   overflow visible restores the descent to the orbs — proven live,
+   orb 7 top element flips from #os-ld-org to the orb own label,
+   scale and hero box unchanged. (First attempt, a 480px min-width on
+   #os-hero-fit, ALSO fixed the taps but moved the dial and shrank the
+   phone hero 0.5917 -> 0.5429, breaking D5 — removed, never again.
+   The frame keeps its own overflow:hidden, so the extreme orbs still
+   clip at the frame edge exactly as the redo already showed them.) */
+.os-block-gauge{overflow:visible !important;}
+/* FIX1 D4 — the drill × STAYS top-centre: live law centres it
+   (#os-<key>-view .os-<key>-x{left:50% !important;...}, specificity
+   (1,1,0), deliberate per the follow-up-9 comment — "Top centre clears
+   both plus buttons". So the injected Back pill moves instead: it is
+   inserted AFTER the drill's time-pills row, in flow, clear of the ×
+   and of the absolute title. The :has rule below still hides it while
+   the drill's own native Back is showing. */
+/* FIX1 D4 — when a drill's own native Back is showing (drilled into a
+   stat), the injected Back hides so the two never share the top row. */
+[id$="-view"]:has(.os-drill-back[style*="flex"])>.redo-back{display:none !important;}
+/* FIX1 D3 — drill mini-gauges are the family gauge, mini-sized. */
+.redo-drill-gauge .gauge{--gs:min(210px,58vw) !important;}
+.redo-drill-gauge .gauge-hub{--s:44px !important;}
+.redo-drill-gauge .gauge-digital b{font-size:16px !important;}
+.redo-drill-gauge .gauge-digital small{font-size:11px !important;}
+/* FIX1 D5 — recover desktop hero size: the frame chrome above the hero
+   pushes the hero's document top down, and fitHero's availH/sTop caps
+   shrink the scale. On desktop the chrome above the hero collapses to a
+   slim line; frame sides, bottom and flowing edge stay. Phone untouched. */
+@media(min-width:701px){
+.dash-frame{padding-top:0 !important;}
+.dash-frame-inner{padding-top:0 !important;}
+.dash-frame-top{padding-bottom:2px !important;}
+}
 </style>
 </head><body class="os-bottom-hidden">
 <!-- 2026-11-01 — Shawn: HERO MODE ON. The constellation layout is correct.
@@ -32782,16 +32829,28 @@ function paintLiveTicks(){
 }
 function liveNumber(){
   var el=document.getElementById('os-se-num'); if(!el) return null;
-  var t=(el.textContent||'').replace(/[^0-9]/g,''); return t===''?null:parseInt(t,10);
+  var t=(el.textContent||'').replace(/[^0-9]/g,'');
+  /* FIX1 D1 — the loading reel spells 0123456789; that is shimmer, never a
+     score. A digit string longer than any real score (live bands top out
+     at 75K+, six digits) is the reel, not a number. */
+  if(t===''||t==='0123456789'||t.length>7) return null;
+  return parseInt(t,10);
+}
+function landedScore(){
+  /* FIX1 D1 — the same landed test fitHero uses: window._osSpine.score is
+     a real number (set by the ledger, or by the 24h cached spine). */
+  try{ var s=window._osSpine; if(s && typeof s.score==='number' && isFinite(s.score)) return s.score; }catch(e){}
+  return null;
 }
 function syncGauge(){
   var needle=document.getElementById('gaugeNeedle');
   var gVal=document.getElementById('gaugeValue'), gDig=document.getElementById('gaugeDigitalValue'), gLab=document.getElementById('gaugeLabel');
-  var n=liveNumber();
   var mode=(window._dashMode||'pts');
   var label=mode==='pct'?'Percent':(mode==='money'?'Money — joins only':'Points');
-  /* No live number yet (ledger still loading — the hero shows skeleton dashes):
-     the gauge must show "—" at rest, NEVER the family file's static 87% demo value. */
+  /* FIX1 D1 — the gauge answers ONLY a landed ledger. Until the ledger
+     lands it shows — with the needle at rest (-135 deg) in every mode.
+     The reel digits are never parsed as a score. */
+  var n=(landedScore()==null)?null:liveNumber();
   if(n==null){
     if(needle) needle.style.transform='translateY(-100%) rotate(-135deg)';
     if(gVal) gVal.textContent='—';
@@ -32802,10 +32861,8 @@ function syncGauge(){
   var frac=Math.max(0,Math.min(1,n/500));
   var ang=-135+270*frac;
   if(needle) needle.style.transform='translateY(-100%) rotate('+ang+'deg)';
-  var mode=(window._dashMode||'pts');
   var suffix=mode==='pct'?'%':(mode==='money'?'$':'');
-  var label=mode==='pct'?'Percent':(mode==='money'?'Money — joins only':'Points');
-  if(gVal) gVal.textContent=suffix+n+(mode==='pct'?'':'');
+  if(gVal) gVal.textContent=suffix+n;
   if(gDig) gDig.textContent=(mode==='money'?'$':'')+n+(mode==='pct'?'%':'');
   if(gLab) gLab.textContent=label+' — tap a ball';
 }
@@ -32829,7 +32886,15 @@ function dressOrbs(){
   nodes.forEach(function(nd){
     if(nd.querySelector(':scope > .orb-live')) return;
     var key=nd.getAttribute('data-node');
-    var color=nd.style.getPropertyValue('--nc')||'#a78bfa';
+    /* FIX1 D6 — the orbs take the family ball's colour as-is. The family's
+       per-ball colours (COLOR_FOR in the family file) are the pre-deepening
+       brights; Design Laws §3.1/§13 supersede the bright VALUES with the
+       deep palette, hues and spectrum order standing (§3.2: colours are
+       assigned in spectrum order, never chosen per element by taste).
+       The live PTS / % / $ MONEY BUTTONS stay verbatim — that ruling
+       covers the buttons only, not the orbs. */
+    var DEEP={sales:'#8e24aa',joins:'#0f52ba',notes:'#07925f',invs:'#d4a017',posts:'#c2410c',shares:'#c62828',comments:'#a21caf',likes:'#3f51b5',saves:'#0e7490',smartlink:'#6d28d9'};
+    var color=DEEP[key]||'#8e24aa';
     var s=document.createElement('span');
     s.className='orb orb-live'; s.setAttribute('aria-hidden','true');
     nd.insertBefore(s, nd.firstChild);
@@ -32862,7 +32927,11 @@ function frameViews(){
       b2.type='button'; b2.className='btn-obs redo-back';
       b2.textContent='\u2190 Back to the gauge';
       b2.addEventListener('click',function(){ try{ if(typeof window._closeOpenDrill==='function') window._closeOpenDrill(); }catch(e){} });
-      v.insertBefore(b2, v.firstChild);
+      /* FIX1 D4 — after the time-pills row, in flow: clear of the centred
+         × (live law, top centre) and of the absolute title above it. */
+      var _pills=v.querySelector('[id$="-pills"]');
+      if(_pills && _pills.parentNode===v) v.insertBefore(b2, _pills.nextSibling);
+      else v.insertBefore(b2, v.firstChild);
     }
   });
 }
@@ -32882,8 +32951,134 @@ function dressRows(){
     Array.prototype.forEach.call(c.children,function(ch){ ch.classList.add('listrow'); });
   });
 }
+/* --- FIX1 D3: drill mini-gauges are the family gauge GAU-06. The live
+   drill renders call TnTacho.mountMiniCalc(mount,{value:pct,unit:'%'});
+   this wrapper intercepts ONLY mounts inside a drill gauge container and
+   builds the family gauge there instead — cloned from the hero #gaugeEl
+   markup (verbatim family part), re-id'd per drill, ticks repainted on
+   the family's own 0-100 scale (-120 deg + 2.4 deg/point, tick every 5,
+   major every 10, numerals r=34.5 — the family file's own math). Every
+   other mountMiniCalc call (link-card minis etc.) delegates untouched. --- */
+function paintDrillTicks(svg){
+  var NS='http://www.w3.org/2000/svg';
+  function pt(r,v){ var t=(-120+v*2.4)*Math.PI/180; return [50+r*Math.sin(t), 50-r*Math.cos(t)]; }
+  for(var v=0; v<=100; v+=5){
+    var major=(v%10===0);
+    var p1=pt(major?40.5:42,v), p2=pt(45,v);
+    var ln=document.createElementNS(NS,'line');
+    ln.setAttribute('x1',p1[0].toFixed(2)); ln.setAttribute('y1',p1[1].toFixed(2));
+    ln.setAttribute('x2',p2[0].toFixed(2)); ln.setAttribute('y2',p2[1].toFixed(2));
+    ln.setAttribute('stroke','#e8e6f2'); ln.setAttribute('stroke-width',major?'1.15':'0.6');
+    ln.setAttribute('opacity',major?'.92':'.55'); ln.setAttribute('stroke-linecap','round');
+    svg.appendChild(ln);
+    if(major){ var np=pt(34.5,v); var tx=document.createElementNS(NS,'text');
+      tx.setAttribute('x',np[0].toFixed(2)); tx.setAttribute('y',np[1].toFixed(2));
+      tx.setAttribute('text-anchor','middle'); tx.setAttribute('dominant-baseline','central');
+      tx.setAttribute('font-size',v===100?'6.2':'6.8'); tx.textContent=String(v); svg.appendChild(tx); }
+  }
+}
+function swapDrillGauge(mount, opts){
+  var gEl=mount.closest('[id$="-gauge"]'); if(!gEl) return false;
+  var m=/os-([a-z]+)-gauge/.exec(gEl.id||''); var key=m?m[1]:'drill';
+  var hero=document.getElementById('gaugeEl'); if(!hero) return false;
+  var pct=(opts && typeof opts.value==='number')?opts.value:0;
+  pct=Math.max(0,Math.min(100,pct));
+  var holder=document.createElement('div'); holder.className='redo-drill-gauge';
+  holder.innerHTML=hero.outerHTML;
+  holder.querySelectorAll('[id]').forEach(function(el){ el.id=el.id+'-d-'+key; });
+  var ticks=holder.querySelector('svg.gauge-ticks');
+  if(ticks){ ticks.innerHTML=''; paintDrillTicks(ticks); }
+  var needle=holder.querySelector('.gauge-needle');
+  if(needle) needle.style.transform='translateY(-100%) rotate('+(-120+2.4*pct)+'deg)';
+  var gv=holder.querySelector('[id^="gaugeValue"]'); if(gv) gv.textContent=pct+'%';
+  var gd=holder.querySelector('[id^="gaugeDigitalValue"]'); if(gd) gd.textContent=pct+'%';
+  var gl=holder.querySelector('[id^="gaugeLabel"]'); if(gl) gl.textContent='Percent';
+  var hub=holder.querySelector('.gauge-hub');
+  if(hub){ try{ fillOrb(hub,'<span class="n-letter">N</span>'); }catch(e){} }
+  try{ if(mount._tnMiniCalc && mount._tnMiniCalc.unmount) mount._tnMiniCalc.unmount(); }catch(e){}
+  try{ if(mount._tnMiniCalcRaf){ cancelAnimationFrame(mount._tnMiniCalcRaf); mount._tnMiniCalcRaf=0; } }catch(e){}
+  mount.innerHTML=''; mount.appendChild(holder);
+  mount._tnMiniCalc={redoFamilyGauge:true,value:pct};
+  return true;
+}
+function wrapDrillMinis(){
+  if(window._redoMMCWrapped) return; window._redoMMCWrapped=true;
+  try{
+    if(!(window.TnTacho && typeof TnTacho.mountMiniCalc==='function')) return;
+    var orig=TnTacho.mountMiniCalc;
+    TnTacho.mountMiniCalc=function(mount, opts){
+      try{
+        if(mount && mount.closest){
+          var g=mount.closest('[id$="-gauge"]');
+          if(g && g.closest && g.closest('[id$="-view"]') && mount.classList.contains('tn-mini-mount')){
+            if(swapDrillGauge(mount, opts||{})) return {redoFamilyGauge:true};
+          }
+        }
+      }catch(e){}
+      return orig.call(TnTacho, mount, opts);
+    };
+  }catch(e){}
+}
+/* FIX1 D3b — the boot race. On a fresh load (#drill-X) the live boot opens
+   the drill and its render calls TnTacho.mountMiniCalc BEFORE the adapter
+   boot installs the wrap, so the drill keeps the flat TnTacho (4 of 5 fresh
+   loads in the FIX1c probe) while click-opened drills — rendered after boot
+   — already show the family gauge. Three layers, so no order can win:
+   (1) the wrap is installed at adapter script execution, below (the adapter
+   runs after TnTacho is defined, before any DOMContentLoaded listener);
+   (2) a boot-time sweep swaps any TnTacho already mounted in a drill gauge;
+   (3) a MutationObserver swaps any that arrives later by any path. The
+   pct for a sweep/observer swap is read off the mounted TnTacho needle
+   itself (rotate -135..+135 deg maps to 0..100 pct for the '%' unit the
+   drill gauges always use), after the 600ms needle ease settles. */
+function drillGaugePct(mount){
+  try{
+    var nd=mount.querySelector('.tn-tacho-needle');
+    if(nd){ var m=/rotate\((-?[\d.]+)deg\)/.exec(nd.style.transform||''); if(m){ var p=(parseFloat(m[1])+135)/270*100; if(isFinite(p)) return Math.max(0,Math.min(100,p)); } }
+    var sn=mount.querySelector('.tn-tacho-svgnum');
+    if(sn){ var n=parseFloat((sn.textContent||'').replace(/[^\d.]/g,'')); if(isFinite(n)) return Math.max(0,Math.min(100,n)); }
+  }catch(e){}
+  return 0;
+}
+function swapOneDrillMount(mount){
+  if(!mount || mount._redoSwapPending) return;
+  if(mount.querySelector('.redo-drill-gauge')) return;
+  if(!(mount.classList && mount.classList.contains('tn-mini-mount'))) return;
+  mount._redoSwapPending=true;
+  setTimeout(function(){
+    try{
+      if(mount.querySelector('.redo-drill-gauge')) return;
+      var pct=drillGaugePct(mount);
+      try{ if(mount._tnMiniCalc && mount._tnMiniCalc.unmount) mount._tnMiniCalc.unmount(); }catch(e){}
+      try{ if(mount._tnMiniCalcRaf){ cancelAnimationFrame(mount._tnMiniCalcRaf); mount._tnMiniCalcRaf=0; } }catch(e){}
+      swapDrillGauge(mount, {value:pct, unit:'%'});
+    }catch(e){}
+    try{ delete mount._redoSwapPending; }catch(e){}
+  }, 800);
+}
+function sweepDrillGauges(){
+  try{
+    document.querySelectorAll('[id$="-view"] [id$="-gauge"] .tn-mini-mount').forEach(function(m){ swapOneDrillMount(m); });
+  }catch(e){}
+}
+function watchDrillGauges(){
+  if(window._redoDrillWatch) return; window._redoDrillWatch=true;
+  try{
+    var ob=new MutationObserver(function(recs){
+      recs.forEach(function(r){
+        (r.addedNodes||[]).forEach(function(n){
+          if(!n || n.nodeType!==1) return;
+          if(n.classList && n.classList.contains('tn-mini-mount')){ var g=n.closest?n.closest('[id$="-gauge"]'):null; if(g && g.closest('[id$="-view"]')) swapOneDrillMount(n); }
+          try{ n.querySelectorAll && n.querySelectorAll('.tn-mini-mount').forEach(function(m){ var g2=m.closest('[id$="-gauge"]'); if(g2 && g2.closest('[id$="-view"]')) swapOneDrillMount(m); }); }catch(e){}
+        });
+      });
+    });
+    ob.observe(document.body, {childList:true, subtree:true});
+  }catch(e){}
+}
+try{ wrapDrillMinis(); }catch(e){}
 function boot(){
-  paintLiveTicks(); wireHub(); dressOrbs(); frameViews(); dressPlus(); dressRows(); syncGauge();
+  wrapDrillMinis(); sweepDrillGauges(); watchDrillGauges(); paintLiveTicks(); wireHub(); dressOrbs(); frameViews(); dressPlus(); dressRows(); syncGauge();
   setInterval(syncGauge, 500);
   try{ var mo=new MutationObserver(function(){ dressOrbs(); dressRows(); });
     var n=document.getElementById('os-ld-nodes'); if(n) mo.observe(n,{childList:true,subtree:true});
