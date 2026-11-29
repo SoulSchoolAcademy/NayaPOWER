@@ -16911,13 +16911,16 @@ else fx29Boot();
    (head 44 + list 216 + composer 240 = 500 of 532) that 96px grows the composer to
    349 and crushes the list 216 -> 107, slicing the 156px sent bubble. The board is
    transient feedback; it must never resize the pane. While it is non-empty the
-   composer is capped at 260px (settled 240 + 20 slack: SEND at content-offset ~194
+   composer is capped at 220px (settled content height; SEND at content-offset ~194
    stays fully visible) and its overflow is hidden, so the board clips below the
-   fold instead of stealing list height. Scoped with :has() so the cap NEVER applies
+   fold instead of stealing list height. v4 correction: the first cap (260px) measured
+   280px total on the live page — the composer is content-box with 20px of chrome,
+   so 260 capped only the content and still stole 40px (list 176, bubble sliced -23
+   in one run). 220px content + 20px chrome = the settled 240px total: zero steal. Scoped with :has() so the cap NEVER applies
    while typing (status empty then) — a long message still grows the composer freely.
    The list keeps a 196px floor (bubble needs 156 + margins) and never shrinks. --- */
 @media (max-width:640px){
-  #nmReader .nm-composer:has(#nmMsgStatus:not(:empty)){max-height:260px!important;overflow-y:hidden!important;}
+  #nmReader .nm-composer:has(#nmMsgStatus:not(:empty)){max-height:220px!important;overflow-y:hidden!important;}
   #nmMsgList{min-height:196px!important;flex-shrink:0!important;}
 }
 
