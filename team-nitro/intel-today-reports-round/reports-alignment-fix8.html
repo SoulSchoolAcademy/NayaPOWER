@@ -5127,6 +5127,55 @@ try {
   if(!moveFooter()){var n=0;var t=setInterval(function(){if(moveFooter()||++n>24)clearInterval(t);},250);}
 })();
 </script>
+<style id="reports-alignment-fix9-css">
+/* DAILY REPORTS FIX9 (2026-11-29). Additive only, on fix8 bytes.
+   (D1) THE GO-BACK: fix8 widened the board 220->296 at 390 but the
+   paragraph window fell to clientHeight 16px against a 29.45px
+   line-height, so the first line of every report day rendered sliced
+   mid-glyph (glyph ink y418..441 vs visible window ending y431, proven
+   by Range measurement, not the element rect). Root cause: the board is
+   flex:1 all the way up a fixed-height .stage (inner fg1 / slide fg1 /
+   panel-body fg1 / slideMain fg1 / frame fg1 / layer-body fg1 / board
+   fg1 / paragraph fg1), so every pixel the footer or slide chrome gives
+   up transfers 1:1 into the paragraph. The fix reclaims height from the
+   footer (287px at 390, 186px at 1440) and slide chrome ONLY — no font
+   size, no text, no strip, no frame change:
+   footer padding 12->8 top/bottom (-8); H2 margin 4->2 (-2); footer <p>
+   margin 8->4 (-4); day-row margin 8->4 (-4); day + top buttons
+   min-height 44->38 and vertical padding 8->6 (-12 across the two day
+   rows at 390, -6 top button; -4 + -4 at 1440 where the days sit in one
+   row); floatnav padding 10->6 top/bottom (-4); panel-body padding
+   8->4 at 390 (-8), 14/16->8/8 at 1440 (-14); slideMain padding
+   10/12->8/8 top/bottom (-6); board padding 14->10 top/bottom (-8,
+   board height unchanged, paragraph gains the padding back).
+   At 1440 only, .ib-layer-body top padding 46->30 (-16): the fs-btn
+   sits clear of the board horizontally there (board right edge x1325
+   vs fs-btn x1333+), so no collision. At 390 the layer-body padding is
+   LEFT alone (fs-btn overlaps the board's top-right corner there).
+   Belt and braces: the paragraph gets min-height:60px, i.e. two full
+   29.45px line-heights with margin, so the first line can never be
+   sliced again whatever the chrome does.
+   (D2) LONG TOKENS: overflow-wrap:anywhere + word-break:break-word on
+   the paragraph, so the 40-char blob hash wraps instead of forcing
+   scrollWidth 341 > clientWidth 252 at 390.
+   (D4) 1440 SLAB: the same reclaim gives the paragraph ~3 lines at
+   1440 instead of one 25px line (see probe). */
+#rpFooter{padding-top:8px!important;padding-bottom:8px!important}
+#rpFooter h2{margin-bottom:2px!important}
+#rpFooter p{margin-bottom:4px!important}
+#rpFooter .rp10-foot-days{margin-bottom:4px!important}
+#rpFooter .rp10-foot-days button{min-height:38px!important;padding-top:6px!important;padding-bottom:6px!important}
+#rpFooter .rp10-foot-top{min-height:38px!important;padding-top:6px!important;padding-bottom:6px!important}
+#screen-slide .floatnav{padding-top:6px!important;padding-bottom:6px!important}
+#screen-slide .panel-body{padding-top:4px!important;padding-bottom:4px!important}
+#screen-slide #slideMain{padding-top:8px!important;padding-bottom:8px!important}
+#screen-slide .rp5-sec-board{padding-top:10px!important;padding-bottom:10px!important}
+#screen-slide .rp5-sec-text{overflow-wrap:anywhere!important;word-break:break-word!important;min-height:60px!important}
+@media(min-width:901px){
+  #screen-slide .panel-body{padding-top:8px!important;padding-bottom:8px!important}
+  #screen-slide .ib-layer-body{padding-top:30px!important}
+}
+</style>
 </body>
 <script id="reports-align-fix5-js-20261128">
 /* REPORTS ALIGN FIX5 (2026-11-28) — Shawn's orders 2026-11-28 ~09:35-09:44 MST.
