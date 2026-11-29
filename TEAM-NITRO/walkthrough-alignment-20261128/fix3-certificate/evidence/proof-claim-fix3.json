@@ -1,0 +1,38 @@
+{
+ "status-before-enter": "Available \u2014 it's yours to claim.",
+ "destination": "https://official-walkthrough-staging.nayapower.workers.dev/?walk=1&name=fix3claim1&alias=fix3claim1&cert=949",
+ "cert-after-back": {
+  "url": "https://portal-frontpage-fix-20261125-r6-staging.nayapower.workers.dev/identity.html?name=fix3claim1&alias=fix3claim1",
+  "storedCert": "000949",
+  "storedName": "fix3claim1",
+  "storedAlias": "fix3claim1",
+  "certNoShown": "000949",
+  "regaliaHidden": false,
+  "heroName": "fix3claim1",
+  "plaqueClass": "cert-live-date",
+  "nameRect": {
+   "x": 75.9,
+   "y": 285.6,
+   "w": 238.1,
+   "h": 51.6,
+   "bottom": 337.2
+  },
+  "plaqueRect": {
+   "x": 26.7,
+   "y": 226,
+   "w": 336.5,
+   "h": 55,
+   "bottom": 281
+  },
+  "nameVsPlaque": 0,
+  "nameVsTiles": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "privacyInsideCard": 758
+ }
+}

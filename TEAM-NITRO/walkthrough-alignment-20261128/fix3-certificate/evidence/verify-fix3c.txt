@@ -1,0 +1,20 @@
+staged / 13978933 B sha 6284d8bac7b5454cb31d4848ba2361c57d30750d30de20f7b9805433e5dd8489
+staged /identity.html 403325 B sha 1b0d84e25456e73a6c4de48447a074d6202c38966303f3ee9e791a1e85b2c3d0
+staged /sw.js 567 B sha abac2ab507fc162788d9bdcd60f895049222e125d1445a4870be71342625d6a3
+staged /agreement 22941242 B sha 1e154f5a3a35c7070854fbac117a5cfd5031eb4b29b538d3346f1208788103e7
+PASS staged portal == lane portal-fix3.html (bytes + sha)
+PASS staged identity == lane identity-fix3.html (bytes + sha)
+PASS staged sw.js == lane sw-base.js (bytes + sha)
+PASS staged /agreement == fix2 agreement (unchanged KV)
+PASS FIX3: staged identity has FIX3 CSS block
+PASS FIX3: staged identity has fitCertEcho + call
+PASS FIX3: staged identity panels seal 72
+PASS FIX3: staged identity taken foot rhythm (desktop)
+PASS FIX3: staged identity 600-700 grid fit
+PASS FIX3: staged portal "This is me" hide rule gone
+PASS FIX3: staged portal keeps thisIsMe button
+PASS kept D1: staged portal staged Hub R23 + builder
+PASS kept FAMILY: staged portal orb CSS + factory JS
+PASS kept FAMILY: staged identity ENTER enter-btn + orb
+PASS kept 7a: staged identity walkthroughEntryUrl passes &cert=
+PASS kept: staged identity has no Jump back in / INSTALL APP

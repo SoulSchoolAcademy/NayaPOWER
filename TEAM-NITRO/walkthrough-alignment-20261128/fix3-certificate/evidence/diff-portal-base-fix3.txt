@@ -1,0 +1,11 @@
+--- portal-base.html	2026-11-29 09:15:10.455218704 +0000
++++ portal-fix3.html	2026-11-29 09:38:49.143143619 +0000
+@@ -2315,7 +2315,7 @@
+    welcomes you" + "Jump back in" stay. Fresh view, ENTER, certificate,
+    walkthrough, identity, and every handler untouched. */
+ body.fp-returning #returningGreet{display:block}
+-body.fp-returning #thisIsMeLine{display:none!important}
++/* FIX3 — "This is me" shows in the returning view, as on live (fix2 checker defect 2). Its tap goes to /identity.html, staged-relative. */
+ body.fp-returning #returningOthers{display:none!important}
+ body.fp-returning #jumpBackIn{background:radial-gradient(circle at 50% 0%,#2a4a3a,#0b2e21 45%,#05060a);border:2px solid #2fe89e;box-shadow:0 0 28px rgba(47,232,158,.45),inset 0 1px 0 rgba(255,255,255,.35),inset 0 -2px 6px rgba(0,0,0,.6),0 10px 24px rgba(0,0,0,.75),0 4px 10px rgba(0,0,0,.6)}
+ body.fp-returning #jumpBackIn:hover{transform:translateY(-1px);border-color:#2fe89e;box-shadow:0 0 44px rgba(47,232,158,.65),inset 0 1px 0 rgba(255,255,255,.4),inset 0 -2px 6px rgba(0,0,0,.6),0 14px 28px rgba(0,0,0,.75),0 4px 10px rgba(0,0,0,.6)}

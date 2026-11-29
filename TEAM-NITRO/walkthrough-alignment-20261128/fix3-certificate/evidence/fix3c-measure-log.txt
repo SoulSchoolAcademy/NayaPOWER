@@ -1,0 +1,313 @@
+--- 390x844 taken 390x844 ---
+ name: {'x': 19, 'y': 300.8, 'w': 352, 'h': 51.6, 'bottom': 352.4, 'right': 371} visible: True font: 52.65px
+ plaque: {'x': 26.7, 'y': 226, 'w': 336.5, 'h': 55, 'bottom': 281, 'right': 363.3}
+ nameVsPlaque: {'w': 336.6, 'h': 0, 'area': 0}  nameVsTiles: [{'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}]
+ privacy bottom vs card bottom (inside +): 84.4  privacy: {'x': 19, 'y': 639.9, 'w': 352, 'h': 33.7, 'bottom': 673.6, 'right': 371}
+ privacyVsStone: {'w': 22, 'h': 0, 'area': 0}
+ privacyVsCrests: [{'w': 34.6, 'h': 0, 'area': 0}, {'w': 34.6, 'h': 0, 'area': 0}, {'w': 34.6, 'h': 0, 'area': 0}, {'w': 34.6, 'h': 0, 'area': 0}]  benefitVsCrests: [{'w': 34.6, 'h': 0, 'area': 0}, {'w': 34.6, 'h': 0, 'area': 0}, {'w': 34.6, 'h': 0, 'area': 0}, {'w': 34.6, 'h': 0, 'area': 0}]
+ docScrollH: 844 clientH: 844  faceScrollH: 706 faceClientH: 706
+ certNo:  link: shawn.nayanet.app mail: shawn status: taken 'already claimed'
+ plaqueBottom->nameTop: 19.8  plaqueBottom->inputTop: 97.5  seal: {'x': 163, 'y': 63, 'w': 64, 'h': 64, 'bottom': 127, 'right': 227}  headZone: {'x': 19, 'y': 59, 'w': 352, 'h': 222, 'bottom': 281, 'right': 371}
+ nameLines: {'h': 51.59375, 'fontPx': 52.65, 'lineH': 51.597}  linkOverflow: False  mailOverflow: False
+ enterBtn: {'x': 19, 'y': 535.5, 'w': 352, 'h': 69, 'bottom': 604.5, 'right': 371}  lines: {'x': 19, 'y': 449.5, 'w': 352, 'h': 86, 'bottom': 535.5, 'right': 371}
+ errors: []
+--- 390x844 available 390x844 ---
+ name: {'x': 19, 'y': 300.8, 'w': 352, 'h': 51.6, 'bottom': 352.4, 'right': 371} visible: True font: 52.65px
+ plaque: {'x': 26.7, 'y': 226, 'w': 336.5, 'h': 55, 'bottom': 281, 'right': 363.3}
+ nameVsPlaque: {'w': 336.6, 'h': 0, 'area': 0}  nameVsTiles: [{'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}]
+ privacy bottom vs card bottom (inside +): 43.9  privacy: {'x': 19, 'y': 680.4, 'w': 352, 'h': 33.7, 'bottom': 714.1, 'right': 371}
+ privacyVsStone: {'w': 22, 'h': 0, 'area': 0}
+ privacyVsCrests: [{'w': 34.6, 'h': 0, 'area': 0}, {'w': 34.6, 'h': 0, 'area': 0}, {'w': 34.6, 'h': 9.7, 'area': 335.6}, {'w': 34.6, 'h': 9.7, 'area': 335.6}]  benefitVsCrests: [{'w': 34.6, 'h': 0, 'area': 0}, {'w': 34.6, 'h': 0, 'area': 0}, {'w': 34.6, 'h': 0, 'area': 0}, {'w': 34.6, 'h': 0, 'area': 0}]
+ docScrollH: 844 clientH: 844  faceScrollH: 706 faceClientH: 706
+ certNo:  link: fix3probe1.nayanet.app mail: fix3probe1 status: available "Available — it's yours to claim."
+ plaqueBottom->nameTop: 19.8  plaqueBottom->inputTop: 97.5  seal: {'x': 163, 'y': 63, 'w': 64, 'h': 64, 'bottom': 127, 'right': 227}  headZone: {'x': 19, 'y': 59, 'w': 352, 'h': 222, 'bottom': 281, 'right': 371}
+ nameLines: {'h': 51.59375, 'fontPx': 52.65, 'lineH': 51.597}  linkOverflow: False  mailOverflow: False
+ enterBtn: {'x': 19, 'y': 529.5, 'w': 352, 'h': 69, 'bottom': 598.5, 'right': 371}  lines: {'x': 19, 'y': 443.5, 'w': 352, 'h': 86, 'bottom': 529.5, 'right': 371}
+ errors: []
+--- 390x844 certified 390x844 ---
+ name: {'x': 117.9, 'y': 285.6, 'w': 154.3, 'h': 51.6, 'bottom': 337.2, 'right': 272.1} visible: True font: 52.65px
+ plaque: {'x': 26.7, 'y': 226, 'w': 336.5, 'h': 55, 'bottom': 281, 'right': 363.3}
+ nameVsPlaque: {'w': 154.2, 'h': 0, 'area': 0}  nameVsTiles: [{'w': 8.9, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}, {'w': 8.9, 'h': 0, 'area': 0}]
+ privacy bottom vs card bottom (inside +): 758  privacy: {'x': 0, 'y': 0, 'w': 0, 'h': 0, 'bottom': 0, 'right': 0}
+ privacyVsStone: {'w': 0, 'h': 0, 'area': 0}
+ privacyVsCrests: [{'w': 0, 'h': 0, 'area': 0}, {'w': 0, 'h': 0, 'area': 0}, {'w': 0, 'h': 0, 'area': 0}, {'w': 0, 'h': 0, 'area': 0}]  benefitVsCrests: [{'w': 0, 'h': 0, 'area': 0}, {'w': 0, 'h': 0, 'area': 0}, {'w': 0, 'h': 0, 'area': 0}, {'w': 0, 'h': 0, 'area': 0}]
+ docScrollH: 844 clientH: 844  faceScrollH: 706 faceClientH: 706
+ certNo: 000932 link: shawn.nayanet.app mail: shawn status: neutral ''
+ plaqueBottom->nameTop: 4.6  plaqueBottom->inputTop: -281  seal: {'x': 163, 'y': 63, 'w': 64, 'h': 64, 'bottom': 127, 'right': 227}  headZone: {'x': 19, 'y': 59, 'w': 352, 'h': 222, 'bottom': 281, 'right': 371}
+ nameLines: {'h': 51.59375, 'fontPx': 52.65, 'lineH': 51.597}  linkOverflow: False  mailOverflow: False
+ enterBtn: {'x': 19, 'y': 591.5, 'w': 352, 'h': 69, 'bottom': 660.5, 'right': 371}  lines: {'x': 19, 'y': 455.7, 'w': 352, 'h': 86, 'bottom': 541.7, 'right': 371}
+ errors: []
+--- 390x844 taken-long 390x844 ---
+ name: {'x': 19, 'y': 310.6, 'w': 352, 'h': 41.8, 'bottom': 352.4, 'right': 371} visible: True font: 42.65px
+ plaque: {'x': 26.7, 'y': 226, 'w': 336.5, 'h': 55, 'bottom': 281, 'right': 363.3}
+ nameVsPlaque: {'w': 336.6, 'h': 0, 'area': 0}  nameVsTiles: [{'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}]
+ privacy bottom vs card bottom (inside +): 84.4  privacy: {'x': 19, 'y': 639.9, 'w': 352, 'h': 33.7, 'bottom': 673.6, 'right': 371}
+ privacyVsStone: {'w': 22, 'h': 0, 'area': 0}
+ privacyVsCrests: [{'w': 34.6, 'h': 0, 'area': 0}, {'w': 34.6, 'h': 0, 'area': 0}, {'w': 34.6, 'h': 0, 'area': 0}, {'w': 34.6, 'h': 0, 'area': 0}]  benefitVsCrests: [{'w': 34.6, 'h': 0, 'area': 0}, {'w': 34.6, 'h': 0, 'area': 0}, {'w': 34.6, 'h': 0, 'area': 0}, {'w': 34.6, 'h': 0, 'area': 0}]
+ docScrollH: 844 clientH: 844  faceScrollH: 706 faceClientH: 706
+ certNo:  link: alexanderthegreat.nayanet.app mail: alexanderthegreat status: taken 'already claimed'
+ plaqueBottom->nameTop: 29.6  plaqueBottom->inputTop: 97.5  seal: {'x': 163, 'y': 63, 'w': 64, 'h': 64, 'bottom': 127, 'right': 227}  headZone: {'x': 19, 'y': 59, 'w': 352, 'h': 222, 'bottom': 281, 'right': 371}
+ nameLines: {'h': 41.796875, 'fontPx': 42.65, 'lineH': 41.797}  linkOverflow: False  mailOverflow: False
+ enterBtn: {'x': 19, 'y': 535.5, 'w': 352, 'h': 69, 'bottom': 604.5, 'right': 371}  lines: {'x': 19, 'y': 449.5, 'w': 352, 'h': 86, 'bottom': 535.5, 'right': 371}
+ errors: []
+--- 1440x900 taken 1440x900 ---
+ name: {'x': 260, 'y': 339.9, 'w': 920, 'h': 64.3, 'bottom': 404.2, 'right': 1180} visible: True font: 65.6px
+ plaque: {'x': 551.7, 'y': 248, 'w': 336.5, 'h': 57, 'bottom': 305, 'right': 888.3}
+ nameVsPlaque: {'w': 336.6, 'h': 0, 'area': 0}  nameVsTiles: [{'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}]
+ privacy bottom vs card bottom (inside +): 92.7  privacy: {'x': 490, 'y': 721.8, 'w': 460, 'h': 35.4, 'bottom': 757.3, 'right': 950}
+ privacyVsStone: {'w': 25, 'h': 0, 'area': 0}
+ privacyVsCrests: [{'w': 0, 'h': 0, 'area': 0}, {'w': 0, 'h': 0, 'area': 0}, {'w': 0, 'h': 2.6, 'area': 0}, {'w': 0, 'h': 2.6, 'area': 0}]  benefitVsCrests: [{'w': 0, 'h': 0, 'area': 0}, {'w': 0, 'h': 0, 'area': 0}, {'w': 0, 'h': 0, 'area': 0}, {'w': 0, 'h': 0, 'area': 0}]
+ docScrollH: 900 clientH: 900  faceScrollH: 796 faceClientH: 796
+ certNo:  link: shawn.nayanet.app mail: shawn status: taken 'already claimed'
+ plaqueBottom->nameTop: 34.9  plaqueBottom->inputTop: 126  seal: {'x': 684, 'y': 71, 'w': 72, 'h': 72, 'bottom': 143, 'right': 756}  headZone: {'x': 73, 'y': 65, 'w': 1294, 'h': 240, 'bottom': 305, 'right': 1367}
+ nameLines: {'h': 64.28125, 'fontPx': 65.6, 'lineH': 64.288}  linkOverflow: False  mailOverflow: False
+ enterBtn: {'x': 490, 'y': 608, 'w': 460, 'h': 69, 'bottom': 677, 'right': 950}  lines: {'x': 73, 'y': 502, 'w': 1294, 'h': 104, 'bottom': 606, 'right': 1367}
+ errors: []
+--- 1440x900 available 1440x900 ---
+ name: {'x': 260, 'y': 339.9, 'w': 920, 'h': 64.3, 'bottom': 404.2, 'right': 1180} visible: True font: 65.6px
+ plaque: {'x': 551.7, 'y': 248, 'w': 336.5, 'h': 57, 'bottom': 305, 'right': 888.3}
+ nameVsPlaque: {'w': 336.6, 'h': 0, 'area': 0}  nameVsTiles: [{'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}]
+ privacy bottom vs card bottom (inside +): 34  privacy: {'x': 490, 'y': 780.6, 'w': 460, 'h': 35.4, 'bottom': 816, 'right': 950}
+ privacyVsStone: {'w': 25, 'h': 0, 'area': 0}
+ privacyVsCrests: [{'w': 0, 'h': 0, 'area': 0}, {'w': 0, 'h': 0, 'area': 0}, {'w': 0, 'h': 35.4, 'area': 0}, {'w': 0, 'h': 35.4, 'area': 0}]  benefitVsCrests: [{'w': 0, 'h': 0, 'area': 0}, {'w': 0, 'h': 0, 'area': 0}, {'w': 0, 'h': 23.9, 'area': 0}, {'w': 0, 'h': 23.9, 'area': 0}]
+ docScrollH: 900 clientH: 900  faceScrollH: 796 faceClientH: 796
+ certNo:  link: fix3probe1.nayanet.app mail: fix3probe1 status: available "Available — it's yours to claim."
+ plaqueBottom->nameTop: 34.9  plaqueBottom->inputTop: 126  seal: {'x': 684, 'y': 71, 'w': 72, 'h': 72, 'bottom': 143, 'right': 756}  headZone: {'x': 73, 'y': 65, 'w': 1294, 'h': 240, 'bottom': 305, 'right': 1367}
+ nameLines: {'h': 64.28125, 'fontPx': 65.6, 'lineH': 64.288}  linkOverflow: False  mailOverflow: False
+ enterBtn: {'x': 490, 'y': 608, 'w': 460, 'h': 69, 'bottom': 677, 'right': 950}  lines: {'x': 73, 'y': 502, 'w': 1294, 'h': 104, 'bottom': 606, 'right': 1367}
+ errors: []
+--- 1440x900 certified 1440x900 ---
+ name: {'x': 623.9, 'y': 355.9, 'w': 192.2, 'h': 64.3, 'bottom': 420.2, 'right': 816.1} visible: True font: 65.6px
+ plaque: {'x': 551.7, 'y': 248, 'w': 336.5, 'h': 57, 'bottom': 305, 'right': 888.3}
+ nameVsPlaque: {'w': 192.2, 'h': 0, 'area': 0}  nameVsTiles: [{'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}]
+ privacy bottom vs card bottom (inside +): 850  privacy: {'x': 0, 'y': 0, 'w': 0, 'h': 0, 'bottom': 0, 'right': 0}
+ privacyVsStone: {'w': 0, 'h': 0, 'area': 0}
+ privacyVsCrests: [{'w': 0, 'h': 0, 'area': 0}, {'w': 0, 'h': 0, 'area': 0}, {'w': 0, 'h': 0, 'area': 0}, {'w': 0, 'h': 0, 'area': 0}]  benefitVsCrests: [{'w': 0, 'h': 0, 'area': 0}, {'w': 0, 'h': 0, 'area': 0}, {'w': 0, 'h': 0, 'area': 0}, {'w': 0, 'h': 0, 'area': 0}]
+ docScrollH: 900 clientH: 900  faceScrollH: 796 faceClientH: 796
+ certNo: 000932 link: shawn.nayanet.app mail: shawn status: neutral ''
+ plaqueBottom->nameTop: 50.9  plaqueBottom->inputTop: -305  seal: {'x': 684, 'y': 71, 'w': 72, 'h': 72, 'bottom': 143, 'right': 756}  headZone: {'x': 73, 'y': 65, 'w': 1294, 'h': 240, 'bottom': 305, 'right': 1367}
+ nameLines: {'h': 64.28125, 'fontPx': 65.6, 'lineH': 64.288}  linkOverflow: False  mailOverflow: False
+ enterBtn: {'x': 490, 'y': 723.6, 'w': 460, 'h': 69, 'bottom': 792.6, 'right': 950}  lines: {'x': 73, 'y': 531.6, 'w': 1294, 'h': 142, 'bottom': 673.6, 'right': 1367}
+ errors: []
+--- 1440x900 taken-long 1440x900 ---
+ name: {'x': 260, 'y': 339.9, 'w': 920, 'h': 64.3, 'bottom': 404.2, 'right': 1180} visible: True font: 65.6px
+ plaque: {'x': 551.7, 'y': 248, 'w': 336.5, 'h': 57, 'bottom': 305, 'right': 888.3}
+ nameVsPlaque: {'w': 336.6, 'h': 0, 'area': 0}  nameVsTiles: [{'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}]
+ privacy bottom vs card bottom (inside +): 92.7  privacy: {'x': 490, 'y': 721.8, 'w': 460, 'h': 35.4, 'bottom': 757.3, 'right': 950}
+ privacyVsStone: {'w': 25, 'h': 0, 'area': 0}
+ privacyVsCrests: [{'w': 0, 'h': 0, 'area': 0}, {'w': 0, 'h': 0, 'area': 0}, {'w': 0, 'h': 2.6, 'area': 0}, {'w': 0, 'h': 2.6, 'area': 0}]  benefitVsCrests: [{'w': 0, 'h': 0, 'area': 0}, {'w': 0, 'h': 0, 'area': 0}, {'w': 0, 'h': 0, 'area': 0}, {'w': 0, 'h': 0, 'area': 0}]
+ docScrollH: 900 clientH: 900  faceScrollH: 796 faceClientH: 796
+ certNo:  link: alexanderthegreat.nayanet.app mail: alexanderthegreat status: taken 'already claimed'
+ plaqueBottom->nameTop: 34.9  plaqueBottom->inputTop: 126  seal: {'x': 684, 'y': 71, 'w': 72, 'h': 72, 'bottom': 143, 'right': 756}  headZone: {'x': 73, 'y': 65, 'w': 1294, 'h': 240, 'bottom': 305, 'right': 1367}
+ nameLines: {'h': 64.28125, 'fontPx': 65.6, 'lineH': 64.288}  linkOverflow: False  mailOverflow: False
+ enterBtn: {'x': 490, 'y': 608, 'w': 460, 'h': 69, 'bottom': 677, 'right': 950}  lines: {'x': 73, 'y': 502, 'w': 1294, 'h': 104, 'bottom': 606, 'right': 1367}
+ errors: []
+--- 390x700 taken 390x700 ---
+ name: {'x': 19, 'y': 285.9, 'w': 352, 'h': 38.2, 'bottom': 324.1, 'right': 371} visible: True font: 39px
+ plaque: {'x': 26.7, 'y': 202, 'w': 336.5, 'h': 55, 'bottom': 257, 'right': 363.3}
+ nameVsPlaque: {'w': 336.6, 'h': 0, 'area': 0}  nameVsTiles: [{'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}]
+ privacy bottom vs card bottom (inside +): 36.4  privacy: {'x': 19, 'y': 579.9, 'w': 352, 'h': 33.7, 'bottom': 613.6, 'right': 371}
+ privacyVsStone: {'w': 22, 'h': 0, 'area': 0}
+ privacyVsCrests: [{'w': 34.6, 'h': 0, 'area': 0}, {'w': 34.6, 'h': 0, 'area': 0}, {'w': 34.6, 'h': 17.2, 'area': 595.1}, {'w': 34.6, 'h': 17.2, 'area': 595.1}]  benefitVsCrests: [{'w': 34.6, 'h': 0, 'area': 0}, {'w': 34.6, 'h': 0, 'area': 0}, {'w': 34.6, 'h': 0, 'area': 0}, {'w': 34.6, 'h': 0, 'area': 0}]
+ docScrollH: 700 clientH: 700  faceScrollH: 598 faceClientH: 598
+ certNo:  link: shawn.nayanet.app mail: shawn status: taken 'already claimed'
+ plaqueBottom->nameTop: 28.9  plaqueBottom->inputTop: 84.5  seal: {'x': 175, 'y': 63, 'w': 40, 'h': 40, 'bottom': 103, 'right': 215}  headZone: {'x': 19, 'y': 59, 'w': 352, 'h': 198, 'bottom': 257, 'right': 371}
+ nameLines: {'h': 38.21875, 'fontPx': 39, 'lineH': 38.22}  linkOverflow: False  mailOverflow: False
+ enterBtn: {'x': 19, 'y': 487.5, 'w': 352, 'h': 57, 'bottom': 544.5, 'right': 371}  lines: {'x': 19, 'y': 405.5, 'w': 352, 'h': 82, 'bottom': 487.5, 'right': 371}
+ errors: []
+--- 390x700 available 390x700 ---
+ name: {'x': 19, 'y': 285.9, 'w': 352, 'h': 38.2, 'bottom': 324.1, 'right': 371} visible: True font: 39px
+ plaque: {'x': 26.7, 'y': 202, 'w': 336.5, 'h': 55, 'bottom': 257, 'right': 363.3}
+ nameVsPlaque: {'w': 336.6, 'h': 0, 'area': 0}  nameVsTiles: [{'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}]
+ privacy bottom vs card bottom (inside +): -2.1  privacy: {'x': 19, 'y': 618.4, 'w': 352, 'h': 33.7, 'bottom': 652.1, 'right': 371}
+ privacyVsStone: {'w': 22, 'h': 22, 'area': 484}
+ privacyVsCrests: [{'w': 34.6, 'h': 0, 'area': 0}, {'w': 34.6, 'h': 0, 'area': 0}, {'w': 34.6, 'h': 33.7, 'area': 1166}, {'w': 34.6, 'h': 33.7, 'area': 1166}]  benefitVsCrests: [{'w': 34.6, 'h': 0, 'area': 0}, {'w': 34.6, 'h': 0, 'area': 0}, {'w': 34.6, 'h': 22, 'area': 761.2}, {'w': 34.6, 'h': 22, 'area': 761.2}]
+ docScrollH: 700 clientH: 700  faceScrollH: 601 faceClientH: 598
+ certNo:  link: fix3probe1.nayanet.app mail: fix3probe1 status: available "Available — it's yours to claim."
+ plaqueBottom->nameTop: 28.9  plaqueBottom->inputTop: 84.5  seal: {'x': 175, 'y': 63, 'w': 40, 'h': 40, 'bottom': 103, 'right': 215}  headZone: {'x': 19, 'y': 59, 'w': 352, 'h': 198, 'bottom': 257, 'right': 371}
+ nameLines: {'h': 38.21875, 'fontPx': 39, 'lineH': 38.22}  linkOverflow: False  mailOverflow: False
+ enterBtn: {'x': 19, 'y': 481.5, 'w': 352, 'h': 57, 'bottom': 538.5, 'right': 371}  lines: {'x': 19, 'y': 399.5, 'w': 352, 'h': 82, 'bottom': 481.5, 'right': 371}
+ errors: []
+--- 390x700 certified 390x700 ---
+ name: {'x': 137.8, 'y': 263.2, 'w': 114.3, 'h': 38.2, 'bottom': 301.4, 'right': 252.1} visible: True font: 39px
+ plaque: {'x': 26.7, 'y': 202, 'w': 336.5, 'h': 55, 'bottom': 257, 'right': 363.3}
+ nameVsPlaque: {'w': 114.3, 'h': 0, 'area': 0}  nameVsTiles: [{'w': 0, 'h': 0, 'area': 0}, {'w': 18, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}, {'w': 17.9, 'h': 0, 'area': 0}, {'w': 0, 'h': 0, 'area': 0}]
+ privacy bottom vs card bottom (inside +): 650  privacy: {'x': 0, 'y': 0, 'w': 0, 'h': 0, 'bottom': 0, 'right': 0}
+ privacyVsStone: {'w': 0, 'h': 0, 'area': 0}
+ privacyVsCrests: [{'w': 0, 'h': 0, 'area': 0}, {'w': 0, 'h': 0, 'area': 0}, {'w': 0, 'h': 0, 'area': 0}, {'w': 0, 'h': 0, 'area': 0}]  benefitVsCrests: [{'w': 0, 'h': 0, 'area': 0}, {'w': 0, 'h': 0, 'area': 0}, {'w': 0, 'h': 0, 'area': 0}, {'w': 0, 'h': 0, 'area': 0}]
+ docScrollH: 700 clientH: 700  faceScrollH: 598 faceClientH: 598
+ certNo: 000932 link: shawn.nayanet.app mail: shawn status: neutral ''
+ plaqueBottom->nameTop: 6.2  plaqueBottom->inputTop: -257  seal: {'x': 175, 'y': 63, 'w': 40, 'h': 40, 'bottom': 103, 'right': 215}  headZone: {'x': 19, 'y': 59, 'w': 352, 'h': 198, 'bottom': 257, 'right': 371}
+ nameLines: {'h': 38.21875, 'fontPx': 39, 'lineH': 38.22}  linkOverflow: False  mailOverflow: False
+ enterBtn: {'x': 19, 'y': 539.6, 'w': 352, 'h': 57, 'bottom': 596.6, 'right': 371}  lines: {'x': 19, 'y': 409.8, 'w': 352, 'h': 82, 'bottom': 491.8, 'right': 371}
+ errors: []
+--- 390x700 taken-long 390x700 ---
+ name: {'x': 19, 'y': 285.9, 'w': 352, 'h': 38.2, 'bottom': 324.1, 'right': 371} visible: True font: 39px
+ plaque: {'x': 26.7, 'y': 202, 'w': 336.5, 'h': 55, 'bottom': 257, 'right': 363.3}
+ nameVsPlaque: {'w': 336.6, 'h': 0, 'area': 0}  nameVsTiles: [{'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}]
+ privacy bottom vs card bottom (inside +): 36.4  privacy: {'x': 19, 'y': 579.9, 'w': 352, 'h': 33.7, 'bottom': 613.6, 'right': 371}
+ privacyVsStone: {'w': 22, 'h': 0, 'area': 0}
+ privacyVsCrests: [{'w': 34.6, 'h': 0, 'area': 0}, {'w': 34.6, 'h': 0, 'area': 0}, {'w': 34.6, 'h': 17.2, 'area': 595.1}, {'w': 34.6, 'h': 17.2, 'area': 595.1}]  benefitVsCrests: [{'w': 34.6, 'h': 0, 'area': 0}, {'w': 34.6, 'h': 0, 'area': 0}, {'w': 34.6, 'h': 0, 'area': 0}, {'w': 34.6, 'h': 0, 'area': 0}]
+ docScrollH: 700 clientH: 700  faceScrollH: 598 faceClientH: 598
+ certNo:  link: alexanderthegreat.nayanet.app mail: alexanderthegreat status: taken 'already claimed'
+ plaqueBottom->nameTop: 28.9  plaqueBottom->inputTop: 84.5  seal: {'x': 175, 'y': 63, 'w': 40, 'h': 40, 'bottom': 103, 'right': 215}  headZone: {'x': 19, 'y': 59, 'w': 352, 'h': 198, 'bottom': 257, 'right': 371}
+ nameLines: {'h': 38.21875, 'fontPx': 39, 'lineH': 38.22}  linkOverflow: False  mailOverflow: False
+ enterBtn: {'x': 19, 'y': 487.5, 'w': 352, 'h': 57, 'bottom': 544.5, 'right': 371}  lines: {'x': 19, 'y': 405.5, 'w': 352, 'h': 82, 'bottom': 487.5, 'right': 371}
+ errors: []
+--- 1440x800 taken 1440x800 ---
+ name: {'x': 260, 'y': 312.6, 'w': 920, 'h': 53.3, 'bottom': 365.9, 'right': 1180} visible: True font: 54.4px
+ plaque: {'x': 551.7, 'y': 218, 'w': 336.5, 'h': 55, 'bottom': 273, 'right': 888.3}
+ nameVsPlaque: {'w': 336.6, 'h': 0, 'area': 0}  nameVsTiles: [{'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}]
+ privacy bottom vs card bottom (inside +): 74.2  privacy: {'x': 490, 'y': 640.3, 'w': 460, 'h': 35.4, 'bottom': 675.8, 'right': 950}
+ privacyVsStone: {'w': 25, 'h': 0, 'area': 0}
+ privacyVsCrests: [{'w': 0, 'h': 0, 'area': 0}, {'w': 0, 'h': 0, 'area': 0}, {'w': 0, 'h': 21.1, 'area': 0}, {'w': 0, 'h': 21.1, 'area': 0}]  benefitVsCrests: [{'w': 0, 'h': 0, 'area': 0}, {'w': 0, 'h': 0, 'area': 0}, {'w': 0, 'h': 0, 'area': 0}, {'w': 0, 'h': 0, 'area': 0}]
+ docScrollH: 800 clientH: 800  faceScrollH: 696 faceClientH: 696
+ certNo:  link: shawn.nayanet.app mail: shawn status: taken 'already claimed'
+ plaqueBottom->nameTop: 39.6  plaqueBottom->inputTop: 113.5  seal: {'x': 692, 'y': 65, 'w': 56, 'h': 56, 'bottom': 121, 'right': 748}  headZone: {'x': 73, 'y': 61, 'w': 1294, 'h': 212, 'bottom': 273, 'right': 1367}
+ nameLines: {'h': 53.3125, 'fontPx': 54.4, 'lineH': 53.312}  linkOverflow: False  mailOverflow: False
+ enterBtn: {'x': 490, 'y': 542.5, 'w': 460, 'h': 57, 'bottom': 599.5, 'right': 950}  lines: {'x': 73, 'y': 448.5, 'w': 1294, 'h': 94, 'bottom': 542.5, 'right': 1367}
+ errors: []
+--- 1440x800 available 1440x800 ---
+ name: {'x': 260, 'y': 312.6, 'w': 920, 'h': 53.3, 'bottom': 365.9, 'right': 1180} visible: True font: 54.4px
+ plaque: {'x': 551.7, 'y': 218, 'w': 336.5, 'h': 55, 'bottom': 273, 'right': 888.3}
+ nameVsPlaque: {'w': 336.6, 'h': 0, 'area': 0}  nameVsTiles: [{'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}]
+ privacy bottom vs card bottom (inside +): 27.8  privacy: {'x': 490, 'y': 686.8, 'w': 460, 'h': 35.4, 'bottom': 722.2, 'right': 950}
+ privacyVsStone: {'w': 25, 'h': 0, 'area': 0}
+ privacyVsCrests: [{'w': 0, 'h': 0, 'area': 0}, {'w': 0, 'h': 0, 'area': 0}, {'w': 0, 'h': 35.4, 'area': 0}, {'w': 0, 'h': 35.4, 'area': 0}]  benefitVsCrests: [{'w': 0, 'h': 0, 'area': 0}, {'w': 0, 'h': 0, 'area': 0}, {'w': 0, 'h': 32.1, 'area': 0}, {'w': 0, 'h': 32.1, 'area': 0}]
+ docScrollH: 800 clientH: 800  faceScrollH: 696 faceClientH: 696
+ certNo:  link: fix3probe1.nayanet.app mail: fix3probe1 status: available "Available — it's yours to claim."
+ plaqueBottom->nameTop: 39.6  plaqueBottom->inputTop: 113.5  seal: {'x': 692, 'y': 65, 'w': 56, 'h': 56, 'bottom': 121, 'right': 748}  headZone: {'x': 73, 'y': 61, 'w': 1294, 'h': 212, 'bottom': 273, 'right': 1367}
+ nameLines: {'h': 53.3125, 'fontPx': 54.4, 'lineH': 53.312}  linkOverflow: False  mailOverflow: False
+ enterBtn: {'x': 490, 'y': 542.5, 'w': 460, 'h': 57, 'bottom': 599.5, 'right': 950}  lines: {'x': 73, 'y': 448.5, 'w': 1294, 'h': 94, 'bottom': 542.5, 'right': 1367}
+ errors: []
+--- 1440x800 certified 1440x800 ---
+ name: {'x': 640.3, 'y': 322.5, 'w': 159.4, 'h': 53.3, 'bottom': 375.8, 'right': 799.7} visible: True font: 54.4px
+ plaque: {'x': 551.7, 'y': 218, 'w': 336.5, 'h': 55, 'bottom': 273, 'right': 888.3}
+ nameVsPlaque: {'w': 159.4, 'h': 0, 'area': 0}  nameVsTiles: [{'w': 11.5, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}, {'w': 11.5, 'h': 0, 'area': 0}]
+ privacy bottom vs card bottom (inside +): 750  privacy: {'x': 0, 'y': 0, 'w': 0, 'h': 0, 'bottom': 0, 'right': 0}
+ privacyVsStone: {'w': 0, 'h': 0, 'area': 0}
+ privacyVsCrests: [{'w': 0, 'h': 0, 'area': 0}, {'w': 0, 'h': 0, 'area': 0}, {'w': 0, 'h': 0, 'area': 0}, {'w': 0, 'h': 0, 'area': 0}]  benefitVsCrests: [{'w': 0, 'h': 0, 'area': 0}, {'w': 0, 'h': 0, 'area': 0}, {'w': 0, 'h': 0, 'area': 0}, {'w': 0, 'h': 0, 'area': 0}]
+ docScrollH: 800 clientH: 800  faceScrollH: 696 faceClientH: 696
+ certNo: 000932 link: shawn.nayanet.app mail: shawn status: neutral ''
+ plaqueBottom->nameTop: 49.5  plaqueBottom->inputTop: -273  seal: {'x': 692, 'y': 65, 'w': 56, 'h': 56, 'bottom': 121, 'right': 748}  headZone: {'x': 73, 'y': 61, 'w': 1294, 'h': 212, 'bottom': 273, 'right': 1367}
+ nameLines: {'h': 53.3125, 'fontPx': 54.4, 'lineH': 53.312}  linkOverflow: False  mailOverflow: False
+ enterBtn: {'x': 490, 'y': 663.5, 'w': 460, 'h': 57, 'bottom': 720.5, 'right': 950}  lines: {'x': 73, 'y': 473.1, 'w': 1294, 'h': 141.2, 'bottom': 614.3, 'right': 1367}
+ errors: []
+--- 1440x800 taken-long 1440x800 ---
+ name: {'x': 260, 'y': 312.6, 'w': 920, 'h': 53.3, 'bottom': 365.9, 'right': 1180} visible: True font: 54.4px
+ plaque: {'x': 551.7, 'y': 218, 'w': 336.5, 'h': 55, 'bottom': 273, 'right': 888.3}
+ nameVsPlaque: {'w': 336.6, 'h': 0, 'area': 0}  nameVsTiles: [{'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}]
+ privacy bottom vs card bottom (inside +): 74.2  privacy: {'x': 490, 'y': 640.3, 'w': 460, 'h': 35.4, 'bottom': 675.8, 'right': 950}
+ privacyVsStone: {'w': 25, 'h': 0, 'area': 0}
+ privacyVsCrests: [{'w': 0, 'h': 0, 'area': 0}, {'w': 0, 'h': 0, 'area': 0}, {'w': 0, 'h': 21.1, 'area': 0}, {'w': 0, 'h': 21.1, 'area': 0}]  benefitVsCrests: [{'w': 0, 'h': 0, 'area': 0}, {'w': 0, 'h': 0, 'area': 0}, {'w': 0, 'h': 0, 'area': 0}, {'w': 0, 'h': 0, 'area': 0}]
+ docScrollH: 800 clientH: 800  faceScrollH: 696 faceClientH: 696
+ certNo:  link: alexanderthegreat.nayanet.app mail: alexanderthegreat status: taken 'already claimed'
+ plaqueBottom->nameTop: 39.6  plaqueBottom->inputTop: 113.5  seal: {'x': 692, 'y': 65, 'w': 56, 'h': 56, 'bottom': 121, 'right': 748}  headZone: {'x': 73, 'y': 61, 'w': 1294, 'h': 212, 'bottom': 273, 'right': 1367}
+ nameLines: {'h': 53.3125, 'fontPx': 54.4, 'lineH': 53.312}  linkOverflow: False  mailOverflow: False
+ enterBtn: {'x': 490, 'y': 542.5, 'w': 460, 'h': 57, 'bottom': 599.5, 'right': 950}  lines: {'x': 73, 'y': 448.5, 'w': 1294, 'h': 94, 'bottom': 542.5, 'right': 1367}
+ errors: []
+--- 1868x900 taken 1868x900 ---
+ name: {'x': 474, 'y': 339.9, 'w': 920, 'h': 64.3, 'bottom': 404.2, 'right': 1394} visible: True font: 65.6px
+ plaque: {'x': 765.7, 'y': 248, 'w': 336.5, 'h': 57, 'bottom': 305, 'right': 1102.3}
+ nameVsPlaque: {'w': 336.6, 'h': 0, 'area': 0}  nameVsTiles: [{'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}]
+ privacy bottom vs card bottom (inside +): 92.7  privacy: {'x': 704, 'y': 721.8, 'w': 460, 'h': 35.4, 'bottom': 757.3, 'right': 1164}
+ privacyVsStone: {'w': 25, 'h': 0, 'area': 0}
+ privacyVsCrests: [{'w': 0, 'h': 0, 'area': 0}, {'w': 0, 'h': 0, 'area': 0}, {'w': 0, 'h': 2.6, 'area': 0}, {'w': 0, 'h': 2.6, 'area': 0}]  benefitVsCrests: [{'w': 0, 'h': 0, 'area': 0}, {'w': 0, 'h': 0, 'area': 0}, {'w': 0, 'h': 0, 'area': 0}, {'w': 0, 'h': 0, 'area': 0}]
+ docScrollH: 900 clientH: 900  faceScrollH: 796 faceClientH: 796
+ certNo:  link: shawn.nayanet.app mail: shawn status: taken 'already claimed'
+ plaqueBottom->nameTop: 34.9  plaqueBottom->inputTop: 126  seal: {'x': 898, 'y': 71, 'w': 72, 'h': 72, 'bottom': 143, 'right': 970}  headZone: {'x': 73, 'y': 65, 'w': 1722, 'h': 240, 'bottom': 305, 'right': 1795}
+ nameLines: {'h': 64.28125, 'fontPx': 65.6, 'lineH': 64.288}  linkOverflow: False  mailOverflow: False
+ enterBtn: {'x': 704, 'y': 608, 'w': 460, 'h': 69, 'bottom': 677, 'right': 1164}  lines: {'x': 73, 'y': 502, 'w': 1722, 'h': 104, 'bottom': 606, 'right': 1795}
+ errors: []
+--- 1868x900 available 1868x900 ---
+ name: {'x': 474, 'y': 339.9, 'w': 920, 'h': 64.3, 'bottom': 404.2, 'right': 1394} visible: True font: 65.6px
+ plaque: {'x': 765.7, 'y': 248, 'w': 336.5, 'h': 57, 'bottom': 305, 'right': 1102.3}
+ nameVsPlaque: {'w': 336.6, 'h': 0, 'area': 0}  nameVsTiles: [{'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}]
+ privacy bottom vs card bottom (inside +): 34  privacy: {'x': 704, 'y': 780.6, 'w': 460, 'h': 35.4, 'bottom': 816, 'right': 1164}
+ privacyVsStone: {'w': 25, 'h': 0, 'area': 0}
+ privacyVsCrests: [{'w': 0, 'h': 0, 'area': 0}, {'w': 0, 'h': 0, 'area': 0}, {'w': 0, 'h': 35.4, 'area': 0}, {'w': 0, 'h': 35.4, 'area': 0}]  benefitVsCrests: [{'w': 0, 'h': 0, 'area': 0}, {'w': 0, 'h': 0, 'area': 0}, {'w': 0, 'h': 23.9, 'area': 0}, {'w': 0, 'h': 23.9, 'area': 0}]
+ docScrollH: 900 clientH: 900  faceScrollH: 796 faceClientH: 796
+ certNo:  link: fix3probe1.nayanet.app mail: fix3probe1 status: available "Available — it's yours to claim."
+ plaqueBottom->nameTop: 34.9  plaqueBottom->inputTop: 126  seal: {'x': 898, 'y': 71, 'w': 72, 'h': 72, 'bottom': 143, 'right': 970}  headZone: {'x': 73, 'y': 65, 'w': 1722, 'h': 240, 'bottom': 305, 'right': 1795}
+ nameLines: {'h': 64.28125, 'fontPx': 65.6, 'lineH': 64.288}  linkOverflow: False  mailOverflow: False
+ enterBtn: {'x': 704, 'y': 608, 'w': 460, 'h': 69, 'bottom': 677, 'right': 1164}  lines: {'x': 73, 'y': 502, 'w': 1722, 'h': 104, 'bottom': 606, 'right': 1795}
+ errors: []
+--- 1868x900 certified 1868x900 ---
+ name: {'x': 837.9, 'y': 355.9, 'w': 192.2, 'h': 64.3, 'bottom': 420.2, 'right': 1030.1} visible: True font: 65.6px
+ plaque: {'x': 765.7, 'y': 248, 'w': 336.5, 'h': 57, 'bottom': 305, 'right': 1102.3}
+ nameVsPlaque: {'w': 192.2, 'h': 0, 'area': 0}  nameVsTiles: [{'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}]
+ privacy bottom vs card bottom (inside +): 850  privacy: {'x': 0, 'y': 0, 'w': 0, 'h': 0, 'bottom': 0, 'right': 0}
+ privacyVsStone: {'w': 0, 'h': 0, 'area': 0}
+ privacyVsCrests: [{'w': 0, 'h': 0, 'area': 0}, {'w': 0, 'h': 0, 'area': 0}, {'w': 0, 'h': 0, 'area': 0}, {'w': 0, 'h': 0, 'area': 0}]  benefitVsCrests: [{'w': 0, 'h': 0, 'area': 0}, {'w': 0, 'h': 0, 'area': 0}, {'w': 0, 'h': 0, 'area': 0}, {'w': 0, 'h': 0, 'area': 0}]
+ docScrollH: 900 clientH: 900  faceScrollH: 796 faceClientH: 796
+ certNo: 000932 link: shawn.nayanet.app mail: shawn status: neutral ''
+ plaqueBottom->nameTop: 50.9  plaqueBottom->inputTop: -305  seal: {'x': 898, 'y': 71, 'w': 72, 'h': 72, 'bottom': 143, 'right': 970}  headZone: {'x': 73, 'y': 65, 'w': 1722, 'h': 240, 'bottom': 305, 'right': 1795}
+ nameLines: {'h': 64.28125, 'fontPx': 65.6, 'lineH': 64.288}  linkOverflow: False  mailOverflow: False
+ enterBtn: {'x': 704, 'y': 723.6, 'w': 460, 'h': 69, 'bottom': 792.6, 'right': 1164}  lines: {'x': 73, 'y': 531.6, 'w': 1722, 'h': 142, 'bottom': 673.6, 'right': 1795}
+ errors: []
+--- 1868x900 taken-long 1868x900 ---
+ name: {'x': 474, 'y': 339.9, 'w': 920, 'h': 64.3, 'bottom': 404.2, 'right': 1394} visible: True font: 65.6px
+ plaque: {'x': 765.7, 'y': 248, 'w': 336.5, 'h': 57, 'bottom': 305, 'right': 1102.3}
+ nameVsPlaque: {'w': 336.6, 'h': 0, 'area': 0}  nameVsTiles: [{'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}]
+ privacy bottom vs card bottom (inside +): 92.7  privacy: {'x': 704, 'y': 721.8, 'w': 460, 'h': 35.4, 'bottom': 757.3, 'right': 1164}
+ privacyVsStone: {'w': 25, 'h': 0, 'area': 0}
+ privacyVsCrests: [{'w': 0, 'h': 0, 'area': 0}, {'w': 0, 'h': 0, 'area': 0}, {'w': 0, 'h': 2.6, 'area': 0}, {'w': 0, 'h': 2.6, 'area': 0}]  benefitVsCrests: [{'w': 0, 'h': 0, 'area': 0}, {'w': 0, 'h': 0, 'area': 0}, {'w': 0, 'h': 0, 'area': 0}, {'w': 0, 'h': 0, 'area': 0}]
+ docScrollH: 900 clientH: 900  faceScrollH: 796 faceClientH: 796
+ certNo:  link: alexanderthegreat.nayanet.app mail: alexanderthegreat status: taken 'already claimed'
+ plaqueBottom->nameTop: 34.9  plaqueBottom->inputTop: 126  seal: {'x': 898, 'y': 71, 'w': 72, 'h': 72, 'bottom': 143, 'right': 970}  headZone: {'x': 73, 'y': 65, 'w': 1722, 'h': 240, 'bottom': 305, 'right': 1795}
+ nameLines: {'h': 64.28125, 'fontPx': 65.6, 'lineH': 64.288}  linkOverflow: False  mailOverflow: False
+ enterBtn: {'x': 704, 'y': 608, 'w': 460, 'h': 69, 'bottom': 677, 'right': 1164}  lines: {'x': 73, 'y': 502, 'w': 1722, 'h': 104, 'bottom': 606, 'right': 1795}
+ errors: []
+--- 1440x750 taken 1440x750 ---
+ name: {'x': 260, 'y': 288.2, 'w': 920, 'h': 53.3, 'bottom': 341.5, 'right': 1180} visible: True font: 54.4px
+ plaque: {'x': 551.7, 'y': 218, 'w': 336.5, 'h': 55, 'bottom': 273, 'right': 888.3}
+ nameVsPlaque: {'w': 336.6, 'h': 0, 'area': 0}  nameVsTiles: [{'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}]
+ privacy bottom vs card bottom (inside +): 49.2  privacy: {'x': 490, 'y': 615.3, 'w': 460, 'h': 35.4, 'bottom': 650.8, 'right': 950}
+ privacyVsStone: {'w': 25, 'h': 0, 'area': 0}
+ privacyVsCrests: [{'w': 0, 'h': 0, 'area': 0}, {'w': 0, 'h': 0, 'area': 0}, {'w': 0, 'h': 35.5, 'area': 0}, {'w': 0, 'h': 35.5, 'area': 0}]  benefitVsCrests: [{'w': 0, 'h': 0, 'area': 0}, {'w': 0, 'h': 0, 'area': 0}, {'w': 0, 'h': 10.6, 'area': 0}, {'w': 0, 'h': 10.6, 'area': 0}]
+ docScrollH: 750 clientH: 750  faceScrollH: 646 faceClientH: 646
+ certNo:  link: shawn.nayanet.app mail: shawn status: taken 'already claimed'
+ plaqueBottom->nameTop: 15.2  plaqueBottom->inputTop: 88.5  seal: {'x': 692, 'y': 65, 'w': 56, 'h': 56, 'bottom': 121, 'right': 748}  headZone: {'x': 73, 'y': 61, 'w': 1294, 'h': 212, 'bottom': 273, 'right': 1367}
+ nameLines: {'h': 53.3125, 'fontPx': 54.4, 'lineH': 53.312}  linkOverflow: False  mailOverflow: False
+ enterBtn: {'x': 490, 'y': 517.5, 'w': 460, 'h': 57, 'bottom': 574.5, 'right': 950}  lines: {'x': 73, 'y': 423.5, 'w': 1294, 'h': 94, 'bottom': 517.5, 'right': 1367}
+ errors: []
+--- 1440x750 available 1440x750 ---
+ name: {'x': 260, 'y': 288.2, 'w': 920, 'h': 53.3, 'bottom': 341.5, 'right': 1180} visible: True font: 54.4px
+ plaque: {'x': 551.7, 'y': 218, 'w': 336.5, 'h': 55, 'bottom': 273, 'right': 888.3}
+ nameVsPlaque: {'w': 336.6, 'h': 0, 'area': 0}  nameVsTiles: [{'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}]
+ privacy bottom vs card bottom (inside +): 2.8  privacy: {'x': 490, 'y': 661.8, 'w': 460, 'h': 35.4, 'bottom': 697.2, 'right': 950}
+ privacyVsStone: {'w': 25, 'h': 23.7, 'area': 592.5}
+ privacyVsCrests: [{'w': 0, 'h': 0, 'area': 0}, {'w': 0, 'h': 0, 'area': 0}, {'w': 0, 'h': 35.4, 'area': 0}, {'w': 0, 'h': 35.4, 'area': 0}]  benefitVsCrests: [{'w': 0, 'h': 0, 'area': 0}, {'w': 0, 'h': 0, 'area': 0}, {'w': 0, 'h': 40.9, 'area': 0}, {'w': 0, 'h': 40.9, 'area': 0}]
+ docScrollH: 750 clientH: 750  faceScrollH: 646 faceClientH: 646
+ certNo:  link: fix3probe1.nayanet.app mail: fix3probe1 status: available "Available — it's yours to claim."
+ plaqueBottom->nameTop: 15.2  plaqueBottom->inputTop: 88.5  seal: {'x': 692, 'y': 65, 'w': 56, 'h': 56, 'bottom': 121, 'right': 748}  headZone: {'x': 73, 'y': 61, 'w': 1294, 'h': 212, 'bottom': 273, 'right': 1367}
+ nameLines: {'h': 53.3125, 'fontPx': 54.4, 'lineH': 53.312}  linkOverflow: False  mailOverflow: False
+ enterBtn: {'x': 490, 'y': 517.5, 'w': 460, 'h': 57, 'bottom': 574.5, 'right': 950}  lines: {'x': 73, 'y': 423.5, 'w': 1294, 'h': 94, 'bottom': 517.5, 'right': 1367}
+ errors: []
+--- 1440x750 certified 1440x750 ---
+ name: {'x': 640.3, 'y': 301.5, 'w': 159.4, 'h': 53.3, 'bottom': 354.8, 'right': 799.7} visible: True font: 54.4px
+ plaque: {'x': 551.7, 'y': 218, 'w': 336.5, 'h': 55, 'bottom': 273, 'right': 888.3}
+ nameVsPlaque: {'w': 159.4, 'h': 0, 'area': 0}  nameVsTiles: [{'w': 11.5, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}, {'w': 11.5, 'h': 0, 'area': 0}]
+ privacy bottom vs card bottom (inside +): 700  privacy: {'x': 0, 'y': 0, 'w': 0, 'h': 0, 'bottom': 0, 'right': 0}
+ privacyVsStone: {'w': 0, 'h': 0, 'area': 0}
+ privacyVsCrests: [{'w': 0, 'h': 0, 'area': 0}, {'w': 0, 'h': 0, 'area': 0}, {'w': 0, 'h': 0, 'area': 0}, {'w': 0, 'h': 0, 'area': 0}]  benefitVsCrests: [{'w': 0, 'h': 0, 'area': 0}, {'w': 0, 'h': 0, 'area': 0}, {'w': 0, 'h': 0, 'area': 0}, {'w': 0, 'h': 0, 'area': 0}]
+ docScrollH: 750 clientH: 750  faceScrollH: 646 faceClientH: 646
+ certNo: 000932 link: shawn.nayanet.app mail: shawn status: neutral ''
+ plaqueBottom->nameTop: 28.5  plaqueBottom->inputTop: -273  seal: {'x': 692, 'y': 65, 'w': 56, 'h': 56, 'bottom': 121, 'right': 748}  headZone: {'x': 73, 'y': 61, 'w': 1294, 'h': 212, 'bottom': 273, 'right': 1367}
+ nameLines: {'h': 53.3125, 'fontPx': 54.4, 'lineH': 53.312}  linkOverflow: False  mailOverflow: False
+ enterBtn: {'x': 490, 'y': 626.9, 'w': 460, 'h': 57, 'bottom': 683.9, 'right': 950}  lines: {'x': 73, 'y': 437.9, 'w': 1294, 'h': 140.5, 'bottom': 578.4, 'right': 1367}
+ errors: []
+--- 1440x750 taken-long 1440x750 ---
+ name: {'x': 260, 'y': 288.2, 'w': 920, 'h': 53.3, 'bottom': 341.5, 'right': 1180} visible: True font: 54.4px
+ plaque: {'x': 551.7, 'y': 218, 'w': 336.5, 'h': 55, 'bottom': 273, 'right': 888.3}
+ nameVsPlaque: {'w': 336.6, 'h': 0, 'area': 0}  nameVsTiles: [{'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}, {'w': 26, 'h': 0, 'area': 0}]
+ privacy bottom vs card bottom (inside +): 49.2  privacy: {'x': 490, 'y': 615.3, 'w': 460, 'h': 35.4, 'bottom': 650.8, 'right': 950}
+ privacyVsStone: {'w': 25, 'h': 0, 'area': 0}
+ privacyVsCrests: [{'w': 0, 'h': 0, 'area': 0}, {'w': 0, 'h': 0, 'area': 0}, {'w': 0, 'h': 35.5, 'area': 0}, {'w': 0, 'h': 35.5, 'area': 0}]  benefitVsCrests: [{'w': 0, 'h': 0, 'area': 0}, {'w': 0, 'h': 0, 'area': 0}, {'w': 0, 'h': 10.6, 'area': 0}, {'w': 0, 'h': 10.6, 'area': 0}]
+ docScrollH: 750 clientH: 750  faceScrollH: 646 faceClientH: 646
+ certNo:  link: alexanderthegreat.nayanet.app mail: alexanderthegreat status: taken 'already claimed'
+ plaqueBottom->nameTop: 15.2  plaqueBottom->inputTop: 88.5  seal: {'x': 692, 'y': 65, 'w': 56, 'h': 56, 'bottom': 121, 'right': 748}  headZone: {'x': 73, 'y': 61, 'w': 1294, 'h': 212, 'bottom': 273, 'right': 1367}
+ nameLines: {'h': 53.3125, 'fontPx': 54.4, 'lineH': 53.312}  linkOverflow: False  mailOverflow: False
+ enterBtn: {'x': 490, 'y': 517.5, 'w': 460, 'h': 57, 'bottom': 574.5, 'right': 950}  lines: {'x': 73, 'y': 423.5, 'w': 1294, 'h': 94, 'bottom': 517.5, 'right': 1367}
+ errors: []
+DONE fix3 measurement

@@ -1,0 +1,60 @@
+{
+ "vw": 390,
+ "vh": 844,
+ "scrollW": 390,
+ "scrollH": 844,
+ "bodyClass": "fp-returning",
+ "greet": {
+  "text": "Welcome back, eyewalk1129.",
+  "rect": {
+   "x": 77.7,
+   "y": 306.1,
+   "w": 234.5,
+   "h": 49.4,
+   "bottom": 355.4,
+   "right": 312.3,
+   "visible": true
+  }
+ },
+ "thisIsMe": {
+  "text": "This is me \u2014 it\u2019s my name \u2192",
+  "rect": {
+   "x": 91,
+   "y": 427.4,
+   "w": 207.9,
+   "h": 28,
+   "bottom": 455.4,
+   "right": 298.9,
+   "visible": true
+  },
+  "href": null
+ },
+ "jump": {
+  "text": "Jump back in \u2192",
+  "rect": {
+   "x": 90.7,
+   "y": 376.4,
+   "w": 208.5,
+   "h": 46,
+   "bottom": 422.4,
+   "right": 299.3,
+   "visible": true
+  }
+ },
+ "agreeLink": {
+  "text": "Read the agreement \u2726",
+  "rect": {
+   "x": 62,
+   "y": 809,
+   "w": 266,
+   "h": 23,
+   "bottom": 832,
+   "right": 328,
+   "visible": true
+  },
+  "href": "https://portal-frontpage-fix-20261125-r6-staging.nayapower.workers.dev/agreement"
+ }
+}
+ERRORS: []
+AFTER TAP url: https://portal-frontpage-fix-20261125-r6-staging.nayapower.workers.dev/identity.html
+DONE portal returning 390 844
