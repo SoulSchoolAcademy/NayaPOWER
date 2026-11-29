@@ -16436,21 +16436,40 @@ function fx28SetStatus(msg, holdMs){
   try{ s.__t = setTimeout(function(){ s.classList.remove('on'); }, holdMs || 6000); }catch(e){}
 }
 var fx28Send = null;
+var fx28LastArm = {subj: null, at: 0};
+function fx28ArmFromForm(){
+  var ta = $('#fx23-body'), sel = $('#fx23-to');
+  var body = ta ? ta.value.trim() : '';
+  if(!body) return false;
+  var to = sel ? sel.value : 'Like Minds';
+  var toCount = 0;
+  try{ var opt = sel && sel.options ? sel.options[sel.selectedIndex] : null; var m = opt && (opt.textContent || '').match(/\((\d+)\s*contacts?\)/); if(m) toCount = parseInt(m[1], 10); }catch(e){}
+  var sendBody = body + ((window.__fx23 && window.__fx23.attached) ? '\n[Attachment: ' + window.__fx23.attached + ']' : '');
+  var subj = sendBody.split('\n')[0].slice(0, 60) || 'Hello';
+  var now = Date.now();
+  if(fx28LastArm.subj === subj && now - fx28LastArm.at < 15000) return false;
+  fx28LastArm = {subj: subj, at: now};
+  fx28Send = {at: now, body: body, sendBody: sendBody, subj: subj, to: to, toCount: toCount, pre: fx28Count(subj, sendBody), done: false, finalMsg: null};
+  try{ window.__fx28.lastSend = fx28Send; }catch(e){}
+  return true;
+}
 document.addEventListener('click', function(ev){
   var b = ev.target && ev.target.closest ? ev.target.closest('#fx23-send') : null;
   if(!b) return;
   var ta = $('#fx23-body'), sel = $('#fx23-to');
   var body = ta ? ta.value.trim() : '';
   if(!body) return;
-  var to = sel ? sel.value : 'Like Minds';
-  var toCount = 0;
-  try{ var opt = sel && sel.options ? sel.options[sel.selectedIndex] : null; var m = opt && (opt.textContent || '').match(/\((\d+)\s*contacts?\)/); if(m) toCount = parseInt(m[1], 10); }catch(e){}
-  var sendBody = body + ((window.__fx23 && window.__fx23.attached) ? '\n[Attachment: ' + window.__fx23.attached + ']' : '');
-  var subj = sendBody.split('\n')[0].slice(0, 60) || 'Hello';
-  fx28Send = {at: Date.now(), body: body, sendBody: sendBody, subj: subj, to: to, toCount: toCount, pre: fx28Count(subj, sendBody), done: false, finalMsg: null};
-  window.__fx28.sends++;
+  fx28ArmFromForm();
+  try{ window.__fx28.sends++; }catch(e){}
 }, true);
 setInterval(function(){
+  /* Arm by observation, not only by click: whenever the modal error is showing and the
+     compose body still holds unsent text, a send was attempted — arm the watcher from
+     the form itself. (The click arming proved flaky across runs; this cannot miss.) */
+  var s0 = $('#fx26-status');
+  if(s0 && /Pick at least one recipient/.test(s0.textContent || '')){
+    if(!fx28Send || fx28Send.done) fx28ArmFromForm();
+  }
   if(!fx28Send || fx28Send.done) return;
   var age = Date.now() - fx28Send.at;
   var s = $('#fx26-status');
