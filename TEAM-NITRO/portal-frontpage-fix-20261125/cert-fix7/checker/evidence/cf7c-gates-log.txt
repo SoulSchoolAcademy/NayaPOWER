@@ -1,0 +1,28 @@
+=== CHECKER gate-1: family file re-measured by the checker (final bytes) ===
+-rw-rw---- 1 root nogroup 436400 Nov 28 22:56 /home/hatch/workspace/team-nitro/element-family-vault/NayaNET-Element-Family-Locked-20261128.html
+8a25720d4a73e3a528aa0321e116d9fd0728a35f1ffc8a7de165d5944a4a8971  /home/hatch/workspace/team-nitro/element-family-vault/NayaNET-Element-Family-Locked-20261128.html
+=== CHECKER gate-1: deploy-gate re-run by the checker ===
+GATE-PASS family fingerprint 436400 B sha 8a25720d... — 436400 B sha 8a25720d4a73...
+lane identity.html 613267 B sha256 630b667bbc28880322af9bc7cc8ec8e3df2dc3badeff6a6a8c472796a0f46907
+GATE-PASS OFFICIAL N sha 9da7396c... + bytes in identity.html
+GATE-PASS breatheGlow keyframes byte-identical to Vault (exactly once each)
+GATE-PASS hub-aura harvested (only selector/size/gradient differ) — Vault-only=[] fix7-only=[]
+GATE-PASS aura gradient royal purple, not white
+GATE-PASS D1 new closing line present, old line absent
+GATE-PASS D2 taken-state rules present
+GATE-PASS D3 aura span present exactly once
+GATE-PASS portal untouched (FIX3 sha 6284d8ba...)
+GATE-PASS agreement untouched (FIX3 sha 1e154f5a...)
+DEPLOY GATE: ALL PASS — STAGING ALLOWED
+=== CHECKER gate-1: aura harvest re-hash (checker, independent) ===
+vault-only (non-allowlisted): [('background', 'radial-gradient(circle, rgba(255,255,255,.34) 0%, rgba(238,240,244,.16) 42%, rgba(220,224,230,.06) 60%, transparent 70%)'), ('height', '56%'), ('width', '56%')]
+fix7-only (non-allowlisted): [('background', 'radial-gradient(circle, rgba(142,36,170,.42) 0%, rgba(142,36,170,.20) 42%, rgba(142,36,170,.07) 60%, transparent 70%)'), ('height', '170%'), ('width', '170%')]
+breatheGlow count in staged identity: 1
+scrollIntoView nearest x2 / center x0: 2 0
+identity bytes/sha: 613267 630b667bbc28880322af9bc7cc8ec8e3df2dc3badeff6a6a8c472796a0f46907
+=== CHECKER gate-3: NEW link ===
+new /identity.html HTTP 200 613267B
+630b667bbc28880322af9bc7cc8ec8e3df2dc3badeff6a6a8c472796a0f46907  /tmp/cf7c-new.html
+=== CHECKER gate-3: OLD link ===
+old /identity.html HTTP 404 17B body: error code: 1042
+

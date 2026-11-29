@@ -1,0 +1,39 @@
+PASS staged identity == lane identity.html (bytes + sha)
+identity 613267 B sha256 630b667bbc28880322af9bc7cc8ec8e3df2dc3badeff6a6a8c472796a0f46907
+PASS staged portal == lane portal.html (bytes + sha)
+portal 13978933 B sha256 6284d8bac7b5454cb31d4848ba2361c57d30750d30de20f7b9805433e5dd8489
+PASS staged /agreement == lane agreement (bytes + sha)
+/agreement 22941242 B sha256 1e154f5a3a35c7070854fbac117a5cfd5031eb4b29b538d3346f1208788103e7
+PASS staged sw.js == lane sw.js
+PASS 1: header clock GONE from staged cert
+PASS 1: certificate date/time GONE from staged cert
+PASS 1: regalia keeps Nº + Certified, no date
+PASS 2: OFFICIAL N seal img in staged cert, NO emblem, upright (no seal-spin)
+PASS 2: orbit spins 60s linear in staged cert
+PASS 1: emblem fully OUT of staged cert (no img, no CSS, no data URI)
+PASS 2: bottom is JUST the I, bottom-anchored, in staged cert
+PASS 2: phone frame on desk in staged cert (430px slab, rounded 28px, centred stage)
+PASS 2: inside the frame the page renders at phone sizes in staged cert
+PASS 2: long documents scroll INSIDE the phone in staged cert
+PASS 2b: panel is a framed card in staged cert (dimmed backdrop, 342px board, spring)
+PASS 3: frame-stone gem + footer bar GONE from staged cert
+PASS 4: heading 28px phone + 28px in the desk frame in staged cert
+PASS 4: ENTER reads "Enter NayaNET" in staged cert (no ENTER left)
+PASS 5: ENTER green #07925f in staged cert
+PASS 5: one input style in staged cert
+PASS 5: I button + in-frame privacy in staged cert
+PASS 5: privacy headline first
+PASS 5: privacy paragraph NOT printed on staged cert
+PASS 6: "already claimed" registry-driven in staged cert
+PASS KEEP: certificate standard in staged cert
+PASS KEEP: portal untouched (FIX3 sha)
+PASS KEEP: agreement untouched (FIX3 sha)
+PASS D1+D2+D3: staged identity is the FIX7 bytes (613267 B, sha 630b667b...)
+PASS D2c: scrollIntoView nearest (x2) in staged bytes, no center left
+PASS D2b: taken name in flow + fit trims in staged bytes
+PASS D1: new closing line in staged bytes, exactly once
+PASS D1: old closing line GONE from staged bytes
+PASS D2: taken-state rules in staged bytes (scrolling column + Enter 69px)
+PASS D3: aura span + purple gradient in staged bytes
+PASS D3: aura BEHIND (seal z 1, orbit z 2) in staged bytes
+VERIFY DONE

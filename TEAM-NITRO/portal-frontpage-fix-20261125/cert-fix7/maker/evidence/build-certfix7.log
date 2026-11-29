@@ -1,0 +1,53 @@
+PASS GATE1 family fingerprint (436400 B, sha 8a25720d...)
+PASS base is FIX6 staged (609245 bytes, sha 30dfeafe...)
+PASS GATE1 OFFICIAL N sha 9da7396c... (byte-for-byte harvest)
+PASS GATE1 breatheGlow keyframes in Vault exactly once
+PASS GATE1 breatheGlow keyframes in identity byte-identical, exactly once
+PASS D1: old closing line present exactly once before the fix
+PASS D1: new closing line absent before the fix
+PASS D1: new closing line present exactly once after the fix
+PASS D1: old closing line gone entirely
+PASS D1: no other "truly private" wording anywhere
+PASS D3: seal wrap present exactly once
+PASS D3: no aura span before the fix
+PASS D3: aura span present exactly once
+PASS D2c: scrollIntoView center present exactly twice before the fix
+PASS D2c: scrollIntoView nearest present exactly twice after the fix
+PASS D2c: no scrollIntoView center left
+PASS GATE1 hub-aura construction harvested (only selector/size/gradient differ)
+PASS GATE1 aura gradient is royal purple #8e24aa (142,36,170), not white
+PASS GATE1 aura covers the whole ball (170%, blur 14px, breatheGlow 9s)
+PASS D1+D2+D3: undoing the 4 known changes reproduces the FIX6 base exactly
+PASS D1+D3: FIX7 CSS block present verbatim, exactly once
+PASS D1+D2+D3: FIX7 block has exactly one comment open and one close (a stray */ kills every rule after it)
+PASS D1+D3: aura span present exactly once
+PASS D2: taken face is a scrolling column (FIX1 pattern, scoped to taken)
+PASS D2: taken zones keep content height (no shrink)
+PASS D2: taken foot children never shrink
+PASS D2: taken Enter keeps full height 69px (beats the 44px phone / 52px desk squash rules)
+PASS D2: taken I gets a real 16px gap below Enter
+PASS D2: taken group centres with overflow-safe auto margins
+PASS D2: taken status sits in flow below the input (margin-top 2px)
+PASS D2b: taken name is static in flow (clear of title + certifies — file's own is-certified pattern)
+PASS D2b: taken face padding tightens (12px top / 16px bottom) so the name row fits
+PASS D2b: taken seal shrinks 64->56 on phone only
+PASS D3: aura span is the first child of the seal wrap (behind the ball)
+PASS D3: aura is BEHIND (z 0 under seal z 1, orbit z 2)
+PASS D3: breatheGlow keyframes NOT redefined (still exactly one)
+PASS D3: seal img rule untouched (no front glow on the marble)
+PASS D3: orbit still 60s linear, img static
+PASS KEEP: no clock, no date, no time anywhere in the file
+PASS KEEP: emblem fully out (no img, no CSS, no data URI)
+PASS KEEP: foot row is JUST the I, bottom-anchored (rest state)
+PASS KEEP: phone frame on desk (430px slab, rounded 28px, centred stage)
+PASS KEEP: panel is a framed card in the phone frame (dimmed backdrop, 342px board, spring)
+PASS KEEP: ENTER reads "Enter NayaNET" (HTML + _unclaim restore, no ENTER left)
+PASS KEEP: ENTER green edge #07925f, one input style
+PASS KEEP: I-panel headline exact
+PASS KEEP: privacy body intact except the closing line
+PASS KEEP: name font untouched (Newsreader serif var intact)
+PASS KEEP: heading 28px
+PASS KEEP: certificate standard intact
+PASS all 2 inline scripts compile (vm.Script)
+identity.html 613267 B sha256 630b667bbc28880322af9bc7cc8ec8e3df2dc3badeff6a6a8c472796a0f46907 (base was 609245 B)
+BUILD DONE

@@ -1,0 +1,55 @@
+== phone D1 new=True old=False
+== phone D2 state=taken status='already claimed' sealTop-plaqueTop=17 sealImgTop-plaqueTop=6 statusVsInput=None statusVsWrapper=None nameVsTitle=None nameVsCertifies=None nameTop-certifiesBottom=6 enterH rest=69 after=69 iGap=15 faceScrollTop=0 faceScrollH=767 faceClientH=756 faceDisplay=flex faceTop-plaqueTop=1 cardTop-plaqueTop=0 noteBottom-plaque=-6 tim='This is me — it’s my name →' timBottom-plaque=-6
+== phone D3 aura={"x": 147, "y": 47, "w": 95, "h": 95, "cx": 195, "cy": 95, "bottom": 143, "right": 243, "top": 47, "color": "rgb(255, 255, 255)", "fontSize": "16px", "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-", "textTransform": "none", "backgroundImage": "radial-gradient(circle, rgba(142, 36, 170, 0.42) 0%, rgba(142, 36, 170, 0.2) 42%, rgba(142, 36, 170, 0.07) 60%, rgba(0, 0, 0, 0) 70%)", "borderColor": "rgb(255, 255, 255)", "borderWidth": "0px", "borderRadius": "50%", "boxShadow": "none", "display": "block", "opacity": "0.357676", "filter": "blur(14px)", "animationName": "breatheGlow", "animationDuration": "9s", "zIndex": "0"} sealZ=1 orbitZ=2
+== phone sealTimed=[(0.0, 97.7), (0.0, -173.6), (0.0, -94.3)] rest sysClock=0 scrollW=390 title=28px enter='Enter NayaNET' footChildren=1 emblem=0 nameFont='Newsreader, Georgia, "Times New Roman", serif'
+== desk D1 new=True old=False
+== desk D2 state=taken status='already claimed' sealTop-plaqueTop=33 sealImgTop-plaqueTop=19 statusVsInput=None statusVsWrapper=None nameVsTitle=None nameVsCertifies=None nameTop-certifiesBottom=6 enterH rest=69 after=69 iGap=15 faceScrollTop=0 faceScrollH=818 faceClientH=818 faceDisplay=flex faceTop-plaqueTop=1 cardTop-plaqueTop=0 noteBottom-plaque=-31 tim='This is me — it’s my name →' timBottom-plaque=-31
+== desk D3 aura={"x": 659, "y": 72, "w": 122, "h": 122, "cx": 720, "cy": 133, "bottom": 194, "right": 781, "top": 72, "color": "rgb(255, 255, 255)", "fontSize": "16px", "fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-", "textTransform": "none", "backgroundImage": "radial-gradient(circle, rgba(142, 36, 170, 0.42) 0%, rgba(142, 36, 170, 0.2) 42%, rgba(142, 36, 170, 0.07) 60%, rgba(0, 0, 0, 0) 70%)", "borderColor": "rgb(255, 255, 255)", "borderWidth": "0px", "borderRadius": "50%", "boxShadow": "none", "display": "block", "opacity": "0.321355", "filter": "blur(14px)", "animationName": "breatheGlow", "animationDuration": "9s", "zIndex": "0"} sealZ=1 orbitZ=2
+== desk sealTimed=[(0.0, 113.6), (0.0, -172.0), (0.0, -92.9)] rest sysClock=0 scrollW=1440 title=28px enter='Enter NayaNET' footChildren=1 emblem=0 nameFont='Newsreader, Georgia, "Times New Roman", serif'
+agreement links: [
+ {
+  "text": "Watch on YouTube",
+  "href": "https://www.youtube.com/watch?v=a06pPpxRil4",
+  "x": 0,
+  "y": 0,
+  "w": 0,
+  "h": 0,
+  "bottom": 0,
+  "fontSize": "11px"
+ }
+]
+portal: {
+ "title": "NayaNET \u2014 Main entrance, variant C: all obsidian, gold/purple/green states",
+ "scrollW": 390,
+ "innerW": 390,
+ "videos": [],
+ "imgsBroken": [],
+ "imgsNoSrc": [
+  "fpZoomImg",
+  "fpStoryImg",
+  "fpStoryFace"
+ ],
+ "imgsLazyPending": [
+  "https://portal-frontpage-fix-20261125-r7-staging.nayapower.workers.dev/agmt-unfo",
+  "https://portal-frontpage-fix-20261125-r7-staging.nayapower.workers.dev/agmt-unfo",
+  "https://portal-frontpage-fix-20261125-r7-staging.nayapower.workers.dev/agmt-unfo",
+  "https://portal-frontpage-fix-20261125-r7-staging.nayapower.workers.dev/agmt-unfo",
+  "https://portal-frontpage-fix-20261125-r7-staging.nayapower.workers.dev/agmt-unfo",
+  "https://portal-frontpage-fix-20261125-r7-staging.nayapower.workers.dev/agmt-unfo",
+  "https://portal-frontpage-fix-20261125-r7-staging.nayapower.workers.dev/agmt-unfo"
+ ],
+ "bodyText": "Home\nHow It Works\nInnovations\n12\n12 Elements of Naya\nSkills\nThe Grand Mission\nPowercast\nAcademy\nPricing\nNAYA WELCOMES YOU\nEnter NayaNET \u2192\n\nN\n\nCreate. Connect. Grow with us.\nRead the agreement \u2726",
+ "readAgmt": {
+  "fontSize": "14px",
+  "x": 62,
+  "y": 809,
+  "w": 266,
+  "h": 23,
+  "bottom": 832,
+  "innerH": 844
+ },
+ "consoleErrors": [
+  "console.error: Failed to load resource: the server responded with a status of 404 ()"
+ ]
+}
+DONE
