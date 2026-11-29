@@ -17474,10 +17474,25 @@ function fx32ReactStyle(b,on){
 }
 document.addEventListener('click',function(ev){
   try{
+    /* Do not overwrite a fresh pointerdown pre-state (see below). */
+    if(__fx32PreReact&&Date.now()-__fx32PreReact.at<2000) return;
     var b=ev.target&&ev.target.closest?ev.target.closest('.fx23-react button'):null;
     if(!b) return;
     var bb=b.closest('.nm-bubble');
-    __fx32PreReact={key:fx32ReactKey(bb,b.getAttribute('aria-label')||''), on:b.classList.contains('on')};
+    __fx32PreReact={key:fx32ReactKey(bb,b.getAttribute('aria-label')||''), on:b.classList.contains('on'), at:Date.now()};
+  }catch(e){}
+},true);
+/* Pre-click state must be read on POINTERDOWN, not on click-capture: an
+   earlier layer toggles .on in click-capture phase (before fx32's capture
+   handler runs), so a click-time read sees the already-toggled state and
+   fx32 flips it straight back — the tap visibly does nothing. Pointerdown
+   precedes every click handler, so it sees the true pre-tap state. */
+document.addEventListener('pointerdown',function(ev){
+  try{
+    var b=ev.target&&ev.target.closest?ev.target.closest('.fx23-react button'):null;
+    if(!b) return;
+    var bb=b.closest('.nm-bubble');
+    __fx32PreReact={key:fx32ReactKey(bb,b.getAttribute('aria-label')||''), on:b.classList.contains('on'), at:Date.now()};
   }catch(e){}
 },true);
 document.addEventListener('click',function(ev){
@@ -17485,6 +17500,7 @@ document.addEventListener('click',function(ev){
     var b=ev.target&&ev.target.closest?ev.target.closest('.fx23-react button'):null;
     if(!b||!__fx32PreReact) return;
     var pre=__fx32PreReact; __fx32PreReact=null;
+    if(Date.now()-pre.at>2000) return; /* stale pre-state: ignore */
     var on=!pre.on;
     __fx32Reacts[pre.key]=on;
     b.classList.toggle('on',on);
