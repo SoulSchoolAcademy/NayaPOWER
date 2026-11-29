@@ -17623,8 +17623,9 @@ setInterval(function(){
     if(!__fx32LiftUntil||Date.now()>__fx32LiftUntil||__fx32UserScrolled) return;
     var tog=q('.nm-toggle-dock'); var th=q('.ml-thread');
     if(!tog||!th) return;
+    /* Do NOT cancel on clear: the page's drift can re-break the position
+       after it first clears, so keep re-asserting for the full window. */
     if(th.getBoundingClientRect().bottom>tog.getBoundingClientRect().top-8) fx32LiftThread();
-    else __fx32LiftUntil=0;
   }catch(e){}
 },500);
 /* --- D4: filter chips share ONE border (active = sapphire); the per-chip
