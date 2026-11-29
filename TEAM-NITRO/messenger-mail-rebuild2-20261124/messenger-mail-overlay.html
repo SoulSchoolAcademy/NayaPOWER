@@ -16896,10 +16896,15 @@ else fx29Boot();
 })();
 </script>
 <style id="ov-fix30-20261129">
-/* FIX30 — Smart Mail + Messenger + Contacts: D9 (reveal on the OPEN card, sync trim),
+/* FIX30 v3 — Smart Mail + Messenger + Contacts: D9 (reveal on the OPEN card, sync trim),
    B4 (status board out of the flex flow during its flash), D4/CONTACTS/B9 named (see report).
    Appended block only; everything before it is byte-identical to fix29 (asserted by build-fix30.js).
-   No send logic touched, no Supabase/policy touch (D7 is Shawn's hand). No recolour, no relabel. */
+   No send logic touched, no Supabase/policy touch (D7 is Shawn's hand). No recolour, no relabel.
+   v3 change (2026-11-29 ~12:00 MST): the v1/v2 MutationObserver reveal WEDGED the renderer
+   after the info tap — post-click evaluates timed out at 30s each while fix29 answered
+   in 0.1s (bisect-proven). The observers are GONE. The reveal is a plain interval poll,
+   the same mechanism fix29 already uses without wedging — but it targets #fx2Card.open
+   itself instead of the longest card. */
 
 /* --- B4: the send-status slot (#nmMsgStatus, last child of the composer) flashes a
    ~96px .nm-status.gate board for ~1s after a send. In the fixed-height reader pane
@@ -16916,25 +16921,21 @@ else fx29Boot();
   #nmMsgList{min-height:196px!important;flex-shrink:0!important;}
 }
 
-/* --- D9: reveal on the OPEN card. The fx29 guard picks the LONGEST .fx2-card/.nm-card
-   and can sit on a stale node while the live card waits; the fx24 gate re-hides the
-   card when the ~1.5s re-fill lands untrimmed. The fix30 layer reveals #fx2Card.open
-   itself, the moment it is trimmed — and trims synchronously in the same mutation
-   callback, before paint, so untrimmed content never shows. It writes ONLY its own
-   fx30-ready flag, never the fx24 gate's flag. --- */
+/* --- D9: reveal on the OPEN card. --- */
 .fx2-card.fx30-ready,.nm-card.fx30-ready{visibility:visible!important;}
 </style>
 <script>
 (function(){
 'use strict';
-/* FIX30 JS — D9 (open-card reveal + synchronous trim), B4 (scroll safety net on list
-   resize). No send logic touched, no policy touched, no store touched (D4 is the
-   base's own GROUP-SEND DEDUPE law — see maker report), no recolour (B9), no relabel. */
+/* FIX30 v3 JS — D9 (open-card reveal by interval poll, NO MutationObservers),
+   B4 (scroll safety net). No send logic touched, no policy touched, no store
+   touched (D4 is the base's own GROUP-SEND DEDUPE law — see maker report),
+   no recolour (B9), no relabel. */
 function $(s,r){return (r||document).querySelector(s);}
 function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
 window.__fx30 = window.__fx30 || {tapAt:0, reveals:[], sends:0, lastSendAt:0};
 
-/* --- D9: trim the long sections of a card, synchronously. Same headings as fix29. --- */
+/* --- D9: trim the long sections of a card. Same headings as fix29. --- */
 function fx30TrimCard(card){
   try{
     $$('.fx2-card-sec-t, .fx15-card-sec-t, h1,h2,h3,h4', card).forEach(function(el){
@@ -16960,14 +16961,19 @@ function fx30LongHidden(card){
   return ok;
 }
 /* Reveal the OPEN card only — never the longest of all cards. Trim first, in the same
-   callback, so the reveal can never paint untrimmed content. Adds ONLY fx30-ready:
-   the fx29 trace proved a later-file visibility rule keeps the card visible even
-   when the fx24 gate strips its own flag — so this layer NEVER writes fx24-card-shown.
-   (Writing it back after the gate strips it ping-pongs the gate into a busy loop
-   that saturates the main thread; seen live as a renderer pinned at ~60% CPU.) */
+   tick, so the reveal can never paint untrimmed content. Writes ONLY its own
+   fx30-ready flag, never the fx24 gate's flag (v1 proved re-asserting the gate flag
+   ping-pongs the gate; v2 proved MutationObservers wedge the renderer after the
+   info tap — both mechanisms are out). */
 function fx30RevealOpenCard(){
   var card = $('#fx2Card');
-  if(!card || !card.classList.contains('open')) return false;
+  if(!card) return false;
+  if(!card.classList.contains('open')){
+    if(card.classList.contains('fx30-ready')){
+      try{ card.classList.remove('fx30-ready'); }catch(e){}
+    }
+    return false;
+  }
   fx30TrimCard(card);
   var len = (card.textContent || '').length;
   if(len < 100 || !fx30LongHidden(card)) return false;
@@ -16978,60 +16984,19 @@ function fx30RevealOpenCard(){
   }
   return true;
 }
-/* Observer: narrow on purpose. One observer watches body childList for the card node
-   being created; a second watches the CARD node itself (its subtree + class) for
-   fills/re-fills. Observing attributes on the whole document would fire on every
-   class change the page makes and re-enter this callback for nothing. Callbacks are
-   microtasks, so the trim + reveal land before paint. */
-var fx30CardObs = null;
-function fx30WatchCardNode(){
-  if(fx30CardObs) return;
-  var card = $('#fx2Card');
-  if(!card) return;
-  try{
-    fx30CardObs = new MutationObserver(function(){
-      var c = $('#fx2Card');
-      if(!c) return;
-      if(c.classList.contains('open')) fx30RevealOpenCard();
-      else if(c.classList.contains('fx30-ready')){
-        /* Close: clear the flag so a closed card can never paint through the
-           fx30-ready visibility rule. classList.remove on a present class fires
-           once and then no-ops — no ping-pong. */
-        try{ c.classList.remove('fx30-ready'); }catch(e){}
-      }
-    });
-    fx30CardObs.observe(card, {childList: true, subtree: true, attributes: true, attributeFilter: ['class']});
-  }catch(e){}
-}
-function fx30WatchCard(){
-  fx30WatchCardNode();
-  try{
-    new MutationObserver(function(){
-      var card = $('#fx2Card');
-      if(card){ fx30WatchCardNode(); if(card.classList.contains('open')) fx30RevealOpenCard(); }
-    }).observe(document.body, {childList: true, subtree: false});
-  }catch(e){}
-}
-/* Tap backstop: record the tap (info button or the who-orb it clicks) and poll the
-   OPEN card at 50ms for 3s — covers any fill the observer's subtree filter misses. */
-var fx30Poll = null;
-function fx30StartPoll(){
-  try{ if(fx30Poll) clearInterval(fx30Poll); }catch(e){}
-  var ticks = 0;
-  fx30Poll = setInterval(function(){
-    if(fx30RevealOpenCard()){ clearInterval(fx30Poll); fx30Poll = null; return; }
-    if(++ticks > 60){ clearInterval(fx30Poll); fx30Poll = null; }
-  }, 50);
-}
+/* The reveal poll: one interval, always running, 100ms — the same mechanism fix29
+   already uses (its 50ms poll + 500ms watcher) without wedging. It also re-trims on
+   every tick while a card is open, so the ~1.5s re-fill is trimmed within 100ms of
+   landing and can never re-hide the card. Tap time is recorded for the report clock. */
 document.addEventListener('click', function(ev){
   var t = ev.target && ev.target.closest ? ev.target.closest('.fx22-head-btn.fx22-info, .fx2-who-orb, [data-fx2-card]') : null;
-  if(t){ window.__fx30.tapAt = Date.now(); fx30StartPoll(); }
-  var x = ev.target && ev.target.closest ? ev.target.closest('.fx2-card-x') : null;
-  if(x){ setTimeout(function(){ var c = $('#fx2Card'); if(c){ try{ c.classList.remove('fx30-ready'); }catch(e){} } window.__fx30.tapAt = 0; }, 300); }
+  if(t){ window.__fx30.tapAt = Date.now(); }
 }, true);
+setInterval(fx30RevealOpenCard, 100);
 
-/* --- B4 safety net: if the list resizes within 10s of a send (any transient growth
-   the CSS cap misses), re-scroll the sent bubble's TOP to the list top. --- */
+/* --- B4 safety net: re-scroll the sent bubble's TOP to the list top after a send,
+   extended to 5s/8s so a late status flash is covered. No ResizeObserver (out with
+   the observers in v3). --- */
 function fx30ScrollSentToTop(){
   try{
     var l = $('#nmMsgList'); if(!l) return false;
@@ -17043,25 +17008,8 @@ function fx30ScrollSentToTop(){
     return true;
   }catch(e){ return false; }
 }
-var fx30ROAttached = false;
-function fx30AttachListRO(){
-  if(fx30ROAttached) return;
-  try{
-    var l = $('#nmMsgList');
-    if(!l) return;
-    new ResizeObserver(function(){
-      try{
-        if(!window.__fx30.lastSendAt) return;
-        if(Date.now() - window.__fx30.lastSendAt > 10000) return;
-        fx30ScrollSentToTop();
-      }catch(e){}
-    }).observe(l);
-    fx30ROAttached = true;
-  }catch(e){}
-}
 function fx30AfterSend(){
   try{ window.__fx30.sends++; window.__fx30.lastSendAt = Date.now(); }catch(e){}
-  fx30AttachListRO();
   [300, 900, 1800, 3000, 5000, 8000].forEach(function(ms){ setTimeout(fx30ScrollSentToTop, ms); });
 }
 document.addEventListener('click', function(ev){
@@ -17075,15 +17023,6 @@ document.addEventListener('keydown', function(ev){
   if(!t.value.trim()) return;
   fx30AfterSend();
 });
-/* --- Boot: watch the card from load; the reveal path needs no tap. --- */
-function fx30Boot(){
-  fx30WatchCard();
-  fx30AttachListRO();
-  setTimeout(fx30RevealOpenCard, 500);
-  setTimeout(fx30RevealOpenCard, 1500);
-}
-if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fx30Boot);
-else fx30Boot();
 })();
 </script>
 </body></html>
