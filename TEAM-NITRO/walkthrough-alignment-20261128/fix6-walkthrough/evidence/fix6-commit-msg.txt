@@ -1,0 +1,37 @@
+Walkthrough FIX6: ball whole on every step + end screen (D1); resumed favorites last field fully visible (D2)
+
+D1 — root cause: the ball button was 48px tall while the family orb inside it
+renders 124px (128 scaled), so the foot never accounted for the ball and
+.bd-inner (overflow:hidden) clipped it 3-8px per step, 63px on the end screen.
+Fix: .bd-ball carries the orb's rendered height (136 desktop / 128 phone-width);
+the foot is a ROW (back, ball, next) instead of ball + arrows stacked; back
+arrow stays in the row layout on step 1 via visibility so the ball stays
+centred. Chrome tightenings (2-8px each) pay the stage cost back. Family ball
+bytes untouched (family-orb.css/js shas unchanged; marble URI byte-identical
+to the vault).
+
+D2 — root cause: on resume, a cascade field with a saved in-list value
+(artists="Queen") rendered its -other type-in visibly with the saved value,
+and refreshChild never hid it — a phantom duplicate box whose ~60px pushed the
+last field's label mid-glyph past the card edge. Fix: refreshChild hides +
+clears the other box when the saved value matches a list option; resume also
+scrolls the card to its bottom if it still overflows.
+
+D4 — re-probe only: PROVEN probe artifact. brokenImgs 139 (baseline) vs 35
+(post-fix) on the same code path; 0 requested, 0 inViewport in both; end-phone
+images complete. No product fix.
+
+D3 — identity size corrected: 307,363 B (staged == local, byte-identical).
+
+Proof: build 116 PASS / 0 FAIL. Full walk on the new build at 390x844
+(fix6nova2, cert Nº 000947, 27 steps, 47 answer keys, Hub R23, Dashboard):
+ball wholeInInner on 27/27 steps; end ball 675..802 whole. 1440x900 pass
+(fix6-1440): live/favorites/end ball whole; resumed favorites last field
+fully visible at both viewports.
+
+Staged: https://official-walkthrough-staging.nayapower.workers.dev/
+portal.html 47,474,318 B sha256 bafd21ce9341b2affc1f5d2e313557b405c4196dcc14633fc27fd0a41583d7f8
+identity.html 307,363 B sha256 2ed6ae994e7b372ad00b6865ae4f78ca087080ef11b3c1dad76ad8328885d4a2
+NOT live-ready: independent checker + captain's eye walk on a real phone
+still required. portal.html / worker-consolidated.js (47MB) not filed — blobs
+API 422s them; rebuildable from the filed inputs, proven by staged curl.

@@ -170,7 +170,13 @@ window.BD_PICS = /*__BD_PICS__*/;
       '<div class="bd-walkhead"><img class="bd-walkhead-logo" src="/naya-emblem-cut.png" alt="NayaNET emblem"></div>' +
       '<div class="bd-stage"><button class="bd-info-btn orb-btn" type="button" aria-label="How this works"><span class="orb" data-orb="info"></span></button><div class="bd-input">' + body + '</div>' +
       '<div class="bd-reveal"><div class="bd-reveal-card"><button class="bd-reveal-x" type="button" aria-label="Close the example">×</button><p class="bd-reveal-kicker">Our example</p><h2 class="bd-reveal-q"></h2><p class="bd-reveal-a"></p><p class="bd-reveal-ex"></p></div><p class="bd-reveal-note">Tap the ball to go in and enter.</p></div></div>' +
-      '<div class="bd-foot">' + ballHTML() + '<div class="bd-foot-arrows"><button class="fp-walk-navbtn bd-arrow bd-chev-flip orb-btn" id="fpWalkBack" type="button" aria-label="Back"><span class="orb" data-orb="chevR"></span></button><button class="bd-arrow bd-next orb-btn" id="fpWalkNext" type="button" aria-label="Next"><span class="orb" data-orb="chevR"></span></button></div></div>' + guideHTML(step) +
+      /* FIX6 D1 — the foot is a ROW (back, ball, next): the arrows flank
+         the ball instead of sitting under it in a column, so the foot
+         costs the ball's height once, not ball + arrows stacked — and
+         the ball, whose button now carries the orb's height, sits whole
+         inside the foot and the inner. Buttons keep their ids and
+         classes, so every listener still finds them. */
+      '<div class="bd-foot"><button class="fp-walk-navbtn bd-arrow bd-chev-flip orb-btn" id="fpWalkBack" type="button" aria-label="Back"><span class="orb" data-orb="chevR"></span></button>' + ballHTML() + '<button class="bd-arrow bd-next orb-btn" id="fpWalkNext" type="button" aria-label="Next"><span class="orb" data-orb="chevR"></span></button></div>' + guideHTML(step) +
       '</div>';
     var ball = d.querySelector('.bd-ball');
     var nEl = d.querySelector('.bd-ball .orb');

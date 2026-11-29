@@ -554,7 +554,16 @@
         list.forEach(function(o){ if (o[1] === saved) { inList = true; savedVal = o[0]; } html += '<option value="' + esc(o[0]) + '">' + esc(o[1]) + '</option>'; });
         html += '<option value="__other">Other…</option>';
         if (sel) sel.innerHTML = html;
-        if (saved && inList && sel) sel.value = savedVal;
+        if (saved && inList && sel) { sel.value = savedVal; if (other) { other.hidden = true; other.value = ''; } }
+        /* FIX6 D2 — the line above used to leave the "Other…" type-in box
+           visible with the saved value in it: buildFields shows it on
+           restore (it cannot tell a cascade value from a custom one —
+           inList is never computed for cascade fields), and refreshChild
+           never hid it again when the saved value matched a list
+           option. The citizen saw the same answer twice — a phantom
+           "Queen" box — and its ~60px pushed the last field's label
+           mid-glyph past the card's bottom edge on resume. Hiding and
+           clearing it here restores the one-box-per-answer layout. */
         else if (saved && sel) { sel.value = '__other'; if (other) { other.hidden = false; other.value = saved; } }
         else if (sel) { sel.value = ''; if (other) { other.hidden = true; other.value = ''; } }
       } else {
@@ -651,7 +660,11 @@
     var back = phone.querySelector('#fpWalkBack');
     if (back) {
       backBtn = back;
-      back.hidden = idx === 0;
+      /* FIX6 D1 — the back arrow stays IN the row foot's layout on step
+         1 (invisible, not removed): the row is space-between, so
+         removing it would push the ball off-centre. visibility keeps
+         the 48px slot and takes no taps. */
+      back.style.visibility = idx === 0 ? 'hidden' : '';
       back.addEventListener('click', function(){ goBack(); });
     }
     var next = phone.querySelector('#fpWalkNext');
@@ -709,6 +722,14 @@
     complete();
   } else if (typeof S.idx === 'number' && S.idx > 0 && S.idx < QUESTIONS.length) {
     idx = S.idx; render(false);
+    /* FIX6 D2 — resume lands on the last field: if the card still
+       overflows after the phantom-box fix (long step, small phone),
+       scroll it to the bottom so the last label + input are fully
+       visible on arrival — no cut label, no hidden input, no hunting
+       for the card's scroll. Only engages when content overflows;
+       when everything fits, scrollTop stays 0. */
+    var __rPh = currentPhone(); var __rCard = __rPh && __rPh.querySelector('.bd-card');
+    if (__rCard && __rCard.scrollHeight > __rCard.clientHeight) __rCard.scrollTop = __rCard.scrollHeight - __rCard.clientHeight;
   } else {
     render(false);
   }

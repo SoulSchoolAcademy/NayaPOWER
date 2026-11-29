@@ -1,0 +1,4331 @@
+[
+ {
+  "ev": "cert_typed",
+  "tag": "fix6nova2",
+  "st": {
+   "status": "Available \u2014 it's yours to claim.",
+   "state": "available",
+   "enterDisabled": false
+  }
+ },
+ {
+  "ev": "cert_enter_clicked",
+  "tag": "fix6nova2"
+ },
+ {
+  "ev": "cert_handoff",
+  "tag": "fix6nova2",
+  "arrived": true,
+  "state": {
+   "url": "https://official-walkthrough-staging.nayapower.workers.dev/?walk=1&name=Fix6nova2&alias=fix6nova2&cert=000947",
+   "status": "",
+   "vault": true
+  },
+  "reqfail": []
+ },
+ {
+  "ev": "walk_open_attempt",
+  "tag": "fix6nova2",
+  "attempt": 0,
+  "visible": true
+ },
+ {
+  "ev": "loaded",
+  "tag": "fix6nova2",
+  "url": "https://official-walkthrough-staging.nayapower.workers.dev/?walk=1&name=Fix6nova2&alias=fix6nova2&cert=000947"
+ },
+ {
+  "ev": "walk_visible_on_walk1",
+  "tag": "fix6nova2",
+  "visible": true
+ },
+ {
+  "ev": "step",
+  "tag": "fix6nova2",
+  "iter": 0,
+  "key": "live",
+  "step": "1",
+  "phase": "bd-phone bd-has-fields bd-phase-input",
+  "has_pic": false,
+  "img": null,
+  "revX": {
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "vis": false,
+   "inPhone": false
+  },
+  "imgsBroken": []
+ },
+ {
+  "ev": "chk_audit",
+  "tag": "fix6nova2",
+  "key": "live",
+  "audit": {
+   "leak": [],
+   "docScrollW": 390,
+   "innerW": 390,
+   "hOverflow": false,
+   "ball": {
+    "x": 133,
+    "y": 674.5895385742188,
+    "width": 124,
+    "height": 123.99993896484375,
+    "top": 674.5895385742188,
+    "right": 257,
+    "bottom": 798.5894775390625,
+    "left": 133
+   },
+   "ballW": "124px",
+   "marbleBg": "url(\"data:image/webp;base64,UklGRriZAABXRUJQVlA4IKyZAABwCQKdASoAAgACPj0ci0QiIaET",
+   "marbleBgImg": "url(\"data:image/webp;base64,UklGRriZAABXRUJQVlA4IKyZAABwCQKdASoAAgACPj0ci0QiIaET+l1QIAPEtLd3Q3pf8CvAP0A/gGpjdw3nvvTi6/Ok",
+   "ballText": "N",
+   "ballHTMLlen": 608,
+   "mics": []
+  }
+ },
+ {
+  "ev": "geom",
+  "tag": "fix6nova2",
+  "key": "live",
+  "geom": {
+   "phone": true,
+   "key": "live",
+   "vw": {
+    "w": 390,
+    "h": 844
+   },
+   "scrollY": 0,
+   "phoneRect": {
+    "top": 12,
+    "bottom": 840,
+    "left": 12,
+    "right": 378,
+    "w": 366,
+    "h": 828
+   },
+   "innerRect": {
+    "top": 12,
+    "bottom": 840,
+    "left": 12,
+    "right": 378,
+    "w": 366,
+    "h": 828
+   },
+   "innerPadTop": 42,
+   "innerPadBottom": 820,
+   "footRect": {
+    "top": 668,
+    "bottom": 812,
+    "left": 23,
+    "right": 367,
+    "w": 344,
+    "h": 144
+   },
+   "ballRect": {
+    "top": 675,
+    "bottom": 799,
+    "left": 133,
+    "right": 257,
+    "w": 124,
+    "h": 124
+   },
+   "wholeInViewport": true,
+   "wholeInInner": true,
+   "clipBy": "none"
+  }
+ },
+ {
+  "ev": "filled",
+  "tag": "fix6nova2",
+  "key": "live",
+  "filled": {
+   "country": "canada",
+   "province": "ontario",
+   "city": "toronto"
+  }
+ },
+ {
+  "ev": "mic_audit",
+  "tag": "fix6nova2",
+  "key": "live",
+  "mics": []
+ },
+ {
+  "ev": "step",
+  "tag": "fix6nova2",
+  "iter": 1,
+  "key": "age_lang",
+  "step": "2",
+  "phase": "bd-phone bd-has-fields bd-phase-input",
+  "has_pic": false,
+  "img": null,
+  "revX": {
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "vis": false,
+   "inPhone": false
+  },
+  "imgsBroken": []
+ },
+ {
+  "ev": "chk_audit",
+  "tag": "fix6nova2",
+  "key": "age_lang",
+  "audit": {
+   "leak": [],
+   "docScrollW": 390,
+   "innerW": 390,
+   "hOverflow": false,
+   "ball": {
+    "x": 131.13999938964844,
+    "y": 663.6296997070312,
+    "width": 127.71998596191406,
+    "height": 127.719970703125,
+    "top": 663.6296997070312,
+    "right": 258.8599853515625,
+    "bottom": 791.3496704101562,
+    "left": 131.13999938964844
+   },
+   "ballW": "124px",
+   "marbleBg": "url(\"data:image/webp;base64,UklGRriZAABXRUJQVlA4IKyZAABwCQKdASoAAgACPj0ci0QiIaET",
+   "marbleBgImg": "url(\"data:image/webp;base64,UklGRriZAABXRUJQVlA4IKyZAABwCQKdASoAAgACPj0ci0QiIaET+l1QIAPEtLd3Q3pf8CvAP0A/gGpjdw3nvvTi6/Ok",
+   "ballText": "N",
+   "ballHTMLlen": 608,
+   "mics": []
+  }
+ },
+ {
+  "ev": "geom",
+  "tag": "fix6nova2",
+  "key": "age_lang",
+  "geom": {
+   "phone": true,
+   "key": "age_lang",
+   "vw": {
+    "w": 390,
+    "h": 844
+   },
+   "scrollY": 0,
+   "phoneRect": {
+    "top": 0,
+    "bottom": 828,
+    "left": 12,
+    "right": 378,
+    "w": 366,
+    "h": 828
+   },
+   "innerRect": {
+    "top": 0,
+    "bottom": 828,
+    "left": 12,
+    "right": 378,
+    "w": 366,
+    "h": 828
+   },
+   "innerPadTop": 30,
+   "innerPadBottom": 808,
+   "footRect": {
+    "top": 656,
+    "bottom": 800,
+    "left": 23,
+    "right": 367,
+    "w": 344,
+    "h": 144
+   },
+   "ballRect": {
+    "top": 664,
+    "bottom": 791,
+    "left": 131,
+    "right": 259,
+    "w": 128,
+    "h": 128
+   },
+   "wholeInViewport": true,
+   "wholeInInner": true,
+   "clipBy": "none"
+  }
+ },
+ {
+  "ev": "filled",
+  "tag": "fix6nova2",
+  "key": "age_lang",
+  "filled": {
+   "age": "25-34",
+   "language": "english"
+  }
+ },
+ {
+  "ev": "mic_audit",
+  "tag": "fix6nova2",
+  "key": "age_lang",
+  "mics": []
+ },
+ {
+  "ev": "step",
+  "tag": "fix6nova2",
+  "iter": 2,
+  "key": "gender",
+  "step": "3",
+  "phase": "bd-phone bd-has-fields bd-phase-input",
+  "has_pic": false,
+  "img": null,
+  "revX": {
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "vis": false,
+   "inPhone": false
+  },
+  "imgsBroken": []
+ },
+ {
+  "ev": "chk_audit",
+  "tag": "fix6nova2",
+  "key": "gender",
+  "audit": {
+   "leak": [],
+   "docScrollW": 390,
+   "innerW": 390,
+   "hOverflow": false,
+   "ball": {
+    "x": 131.13999938964844,
+    "y": 663.8333129882812,
+    "width": 127.71998596191406,
+    "height": 127.72003173828125,
+    "top": 663.8333129882812,
+    "right": 258.8599853515625,
+    "bottom": 791.5533447265625,
+    "left": 131.13999938964844
+   },
+   "ballW": "124px",
+   "marbleBg": "url(\"data:image/webp;base64,UklGRriZAABXRUJQVlA4IKyZAABwCQKdASoAAgACPj0ci0QiIaET",
+   "marbleBgImg": "url(\"data:image/webp;base64,UklGRriZAABXRUJQVlA4IKyZAABwCQKdASoAAgACPj0ci0QiIaET+l1QIAPEtLd3Q3pf8CvAP0A/gGpjdw3nvvTi6/Ok",
+   "ballText": "N",
+   "ballHTMLlen": 608,
+   "mics": []
+  }
+ },
+ {
+  "ev": "geom",
+  "tag": "fix6nova2",
+  "key": "gender",
+  "geom": {
+   "phone": true,
+   "key": "gender",
+   "vw": {
+    "w": 390,
+    "h": 844
+   },
+   "scrollY": 0,
+   "phoneRect": {
+    "top": 0,
+    "bottom": 828,
+    "left": 12,
+    "right": 378,
+    "w": 366,
+    "h": 828
+   },
+   "innerRect": {
+    "top": 0,
+    "bottom": 828,
+    "left": 12,
+    "right": 378,
+    "w": 366,
+    "h": 828
+   },
+   "innerPadTop": 30,
+   "innerPadBottom": 808,
+   "footRect": {
+    "top": 656,
+    "bottom": 800,
+    "left": 23,
+    "right": 367,
+    "w": 344,
+    "h": 144
+   },
+   "ballRect": {
+    "top": 664,
+    "bottom": 791,
+    "left": 131,
+    "right": 259,
+    "w": 128,
+    "h": 128
+   },
+   "wholeInViewport": true,
+   "wholeInInner": true,
+   "clipBy": "none"
+  }
+ },
+ {
+  "ev": "filled",
+  "tag": "fix6nova2",
+  "key": "gender",
+  "filled": {
+   "gender": "male",
+   "faith": "christianity",
+   "ethnicity": "white"
+  }
+ },
+ {
+  "ev": "mic_audit",
+  "tag": "fix6nova2",
+  "key": "gender",
+  "mics": []
+ },
+ {
+  "ev": "step",
+  "tag": "fix6nova2",
+  "iter": 3,
+  "key": "favorites",
+  "step": "4",
+  "phase": "bd-phone bd-has-fields bd-phase-input",
+  "has_pic": false,
+  "img": null,
+  "revX": {
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "vis": false,
+   "inPhone": false
+  },
+  "imgsBroken": []
+ },
+ {
+  "ev": "chk_audit",
+  "tag": "fix6nova2",
+  "key": "favorites",
+  "audit": {
+   "leak": [],
+   "docScrollW": 390,
+   "innerW": 390,
+   "hOverflow": false,
+   "ball": {
+    "x": 131.13999938964844,
+    "y": 663.7266845703125,
+    "width": 127.71998596191406,
+    "height": 127.719970703125,
+    "top": 663.7266845703125,
+    "right": 258.8599853515625,
+    "bottom": 791.4466552734375,
+    "left": 131.13999938964844
+   },
+   "ballW": "124px",
+   "marbleBg": "url(\"data:image/webp;base64,UklGRriZAABXRUJQVlA4IKyZAABwCQKdASoAAgACPj0ci0QiIaET",
+   "marbleBgImg": "url(\"data:image/webp;base64,UklGRriZAABXRUJQVlA4IKyZAABwCQKdASoAAgACPj0ci0QiIaET+l1QIAPEtLd3Q3pf8CvAP0A/gGpjdw3nvvTi6/Ok",
+   "ballText": "N",
+   "ballHTMLlen": 608,
+   "mics": [
+    {
+     "vis": true,
+     "type": "text",
+     "label": "What else you love, in your own words"
+    }
+   ]
+  }
+ },
+ {
+  "ev": "geom",
+  "tag": "fix6nova2",
+  "key": "favorites",
+  "geom": {
+   "phone": true,
+   "key": "favorites",
+   "vw": {
+    "w": 390,
+    "h": 844
+   },
+   "scrollY": 0,
+   "phoneRect": {
+    "top": 0,
+    "bottom": 828,
+    "left": 12,
+    "right": 378,
+    "w": 366,
+    "h": 828
+   },
+   "innerRect": {
+    "top": 0,
+    "bottom": 828,
+    "left": 12,
+    "right": 378,
+    "w": 366,
+    "h": 828
+   },
+   "innerPadTop": 30,
+   "innerPadBottom": 808,
+   "footRect": {
+    "top": 656,
+    "bottom": 800,
+    "left": 23,
+    "right": 367,
+    "w": 344,
+    "h": 144
+   },
+   "ballRect": {
+    "top": 664,
+    "bottom": 791,
+    "left": 131,
+    "right": 259,
+    "w": 128,
+    "h": 128
+   },
+   "wholeInViewport": true,
+   "wholeInInner": true,
+   "clipBy": "none"
+  }
+ },
+ {
+  "ev": "q4_last_field",
+  "tag": "fix6nova2",
+  "fully_in_view": true,
+  "field_bottom": 570.875,
+  "phone_bottom": 828,
+  "field_top": 522.28125,
+  "phone_top": 0,
+  "fid": "loveelse"
+ },
+ {
+  "ev": "filled",
+  "tag": "fix6nova2",
+  "key": "favorites",
+  "filled": {
+   "brand": "nike",
+   "music_Rock": "checked",
+   "music_Jazz": "checked",
+   "artists": "Queen",
+   "hobby": "gardening",
+   "loveelse": "sunsets and good books"
+  }
+ },
+ {
+  "ev": "mic_audit",
+  "tag": "fix6nova2",
+  "key": "favorites",
+  "mics": [
+   {
+    "vis": true,
+    "inField": true,
+    "type": "text",
+    "label": "What else you love, in your own words"
+   }
+  ]
+ },
+ {
+  "ev": "q4_last_field_after_fill",
+  "tag": "fix6nova2",
+  "fully_in_view": true,
+  "field_bottom": 649.46875,
+  "phone_bottom": 828,
+  "field_top": 600.875,
+  "fid": "loveelse"
+ },
+ {
+  "ev": "reload_probe_skipped_final_run",
+  "tag": "fix6nova2",
+  "note": "proven in earlier run: answers retained, resumes at step 1"
+ },
+ {
+  "ev": "resume_probe",
+  "tag": "fix6nova2",
+  "key": "favorites",
+  "step": "4",
+  "retained": {
+   "brand": "nike",
+   "hobby": "gardening",
+   "loveelse": "sunsets and good books"
+  }
+ },
+ {
+  "ev": "resume_card",
+  "tag": "fix6nova2",
+  "card": {
+   "cardRect": {
+    "top": 122,
+    "bottom": 662
+   },
+   "scrollH": 553,
+   "clientH": 540,
+   "scrollTop": 0,
+   "fields": [
+    {
+     "label": "Favorite brand",
+     "hidden": false,
+     "labelRect": {
+      "top": 227,
+      "bottom": 247
+     },
+     "inputRect": {
+      "top": 249,
+      "bottom": 297
+     },
+     "otherVisible": false,
+     "otherVal": ""
+    },
+    {
+     "label": "Favorite music \u2014 pick all you love",
+     "hidden": false,
+     "labelRect": {
+      "top": 307,
+      "bottom": 347
+     },
+     "inputRect": {
+      "top": 0,
+      "bottom": 0
+     },
+     "otherVisible": false,
+     "otherVal": ""
+    },
+    {
+     "label": "Example artists",
+     "hidden": false,
+     "labelRect": {
+      "top": 408,
+      "bottom": 428
+     },
+     "inputRect": {
+      "top": 430,
+      "bottom": 478
+     },
+     "otherVisible": false,
+     "otherVal": ""
+    },
+    {
+     "label": "Favorite hobby",
+     "hidden": false,
+     "labelRect": {
+      "top": 488,
+      "bottom": 508
+     },
+     "inputRect": {
+      "top": 510,
+      "bottom": 559
+     },
+     "otherVisible": false,
+     "otherVal": ""
+    },
+    {
+     "label": "What else you love, in your own words",
+     "hidden": false,
+     "labelRect": {
+      "top": 569,
+      "bottom": 609
+     },
+     "inputRect": {
+      "top": 613,
+      "bottom": 661
+     },
+     "otherVisible": null,
+     "otherVal": null
+    }
+   ]
+  }
+ },
+ {
+  "ev": "step",
+  "tag": "fix6nova2",
+  "iter": 4,
+  "key": "sports",
+  "step": "5",
+  "phase": "bd-phone bd-has-fields bd-phase-input",
+  "has_pic": false,
+  "img": null,
+  "revX": {
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "vis": false,
+   "inPhone": false
+  },
+  "imgsBroken": []
+ },
+ {
+  "ev": "chk_audit",
+  "tag": "fix6nova2",
+  "key": "sports",
+  "audit": {
+   "leak": [],
+   "docScrollW": 390,
+   "innerW": 390,
+   "hOverflow": false,
+   "ball": {
+    "x": 131.13999938964844,
+    "y": 663.749267578125,
+    "width": 127.71998596191406,
+    "height": 127.719970703125,
+    "top": 663.749267578125,
+    "right": 258.8599853515625,
+    "bottom": 791.46923828125,
+    "left": 131.13999938964844
+   },
+   "ballW": "124px",
+   "marbleBg": "url(\"data:image/webp;base64,UklGRriZAABXRUJQVlA4IKyZAABwCQKdASoAAgACPj0ci0QiIaET",
+   "marbleBgImg": "url(\"data:image/webp;base64,UklGRriZAABXRUJQVlA4IKyZAABwCQKdASoAAgACPj0ci0QiIaET+l1QIAPEtLd3Q3pf8CvAP0A/gGpjdw3nvvTi6/Ok",
+   "ballText": "N",
+   "ballHTMLlen": 608,
+   "mics": []
+  }
+ },
+ {
+  "ev": "geom",
+  "tag": "fix6nova2",
+  "key": "sports",
+  "geom": {
+   "phone": true,
+   "key": "sports",
+   "vw": {
+    "w": 390,
+    "h": 844
+   },
+   "scrollY": 0,
+   "phoneRect": {
+    "top": 0,
+    "bottom": 828,
+    "left": 12,
+    "right": 378,
+    "w": 366,
+    "h": 828
+   },
+   "innerRect": {
+    "top": 0,
+    "bottom": 828,
+    "left": 12,
+    "right": 378,
+    "w": 366,
+    "h": 828
+   },
+   "innerPadTop": 30,
+   "innerPadBottom": 808,
+   "footRect": {
+    "top": 656,
+    "bottom": 800,
+    "left": 23,
+    "right": 367,
+    "w": 344,
+    "h": 144
+   },
+   "ballRect": {
+    "top": 664,
+    "bottom": 791,
+    "left": 131,
+    "right": 259,
+    "w": 128,
+    "h": 128
+   },
+   "wholeInViewport": true,
+   "wholeInInner": true,
+   "clipBy": "none"
+  }
+ },
+ {
+  "ev": "filled",
+  "tag": "fix6nova2",
+  "key": "sports",
+  "filled": {
+   "sport": "soccer",
+   "team": "toronto-fc"
+  }
+ },
+ {
+  "ev": "mic_audit",
+  "tag": "fix6nova2",
+  "key": "sports",
+  "mics": []
+ },
+ {
+  "ev": "step",
+  "tag": "fix6nova2",
+  "iter": 5,
+  "key": "skills",
+  "step": "6",
+  "phase": "bd-phone bd-has-fields bd-phase-input",
+  "has_pic": false,
+  "img": null,
+  "revX": {
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "vis": false,
+   "inPhone": false
+  },
+  "imgsBroken": []
+ },
+ {
+  "ev": "chk_audit",
+  "tag": "fix6nova2",
+  "key": "skills",
+  "audit": {
+   "leak": [],
+   "docScrollW": 390,
+   "innerW": 390,
+   "hOverflow": false,
+   "ball": {
+    "x": 131.13999938964844,
+    "y": 663.7266235351562,
+    "width": 127.71998596191406,
+    "height": 127.72003173828125,
+    "top": 663.7266235351562,
+    "right": 258.8599853515625,
+    "bottom": 791.4466552734375,
+    "left": 131.13999938964844
+   },
+   "ballW": "124px",
+   "marbleBg": "url(\"data:image/webp;base64,UklGRriZAABXRUJQVlA4IKyZAABwCQKdASoAAgACPj0ci0QiIaET",
+   "marbleBgImg": "url(\"data:image/webp;base64,UklGRriZAABXRUJQVlA4IKyZAABwCQKdASoAAgACPj0ci0QiIaET+l1QIAPEtLd3Q3pf8CvAP0A/gGpjdw3nvvTi6/Ok",
+   "ballText": "N",
+   "ballHTMLlen": 608,
+   "mics": [
+    {
+     "vis": true,
+     "type": "text",
+     "label": "or enter other skills"
+    }
+   ]
+  }
+ },
+ {
+  "ev": "geom",
+  "tag": "fix6nova2",
+  "key": "skills",
+  "geom": {
+   "phone": true,
+   "key": "skills",
+   "vw": {
+    "w": 390,
+    "h": 844
+   },
+   "scrollY": 0,
+   "phoneRect": {
+    "top": 0,
+    "bottom": 828,
+    "left": 12,
+    "right": 378,
+    "w": 366,
+    "h": 828
+   },
+   "innerRect": {
+    "top": 0,
+    "bottom": 828,
+    "left": 12,
+    "right": 378,
+    "w": 366,
+    "h": 828
+   },
+   "innerPadTop": 30,
+   "innerPadBottom": 808,
+   "footRect": {
+    "top": 656,
+    "bottom": 800,
+    "left": 23,
+    "right": 367,
+    "w": 344,
+    "h": 144
+   },
+   "ballRect": {
+    "top": 664,
+    "bottom": 791,
+    "left": 131,
+    "right": 259,
+    "w": 128,
+    "h": 128
+   },
+   "wholeInViewport": true,
+   "wholeInInner": true,
+   "clipBy": "none"
+  }
+ },
+ {
+  "ev": "filled",
+  "tag": "fix6nova2",
+  "key": "skills",
+  "filled": {
+   "industry": "technology",
+   "skills": "ai"
+  }
+ },
+ {
+  "ev": "mic_audit",
+  "tag": "fix6nova2",
+  "key": "skills",
+  "mics": [
+   {
+    "vis": true,
+    "inField": true,
+    "type": "text",
+    "label": "or enter other skills"
+   }
+  ]
+ },
+ {
+  "ev": "step",
+  "tag": "fix6nova2",
+  "iter": 6,
+  "key": "connect",
+  "step": "7",
+  "phase": "bd-phone bd-has-fields bd-phase-pic",
+  "has_pic": true,
+  "img": {
+   "src": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAMCA",
+   "complete": true,
+   "natW": 1152,
+   "natH": 2048,
+   "fit": "contain",
+   "rect": {
+    "x": 15,
+    "y": 78,
+    "width": 360,
+    "height": 730,
+    "top": 78,
+    "right": 375,
+    "bottom": 808,
+    "left": 15
+   },
+   "inPhone": true
+  },
+  "revX": {
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "vis": false,
+   "inPhone": false
+  },
+  "imgsBroken": []
+ },
+ {
+  "ev": "chk_audit",
+  "tag": "fix6nova2",
+  "key": "connect",
+  "audit": {
+   "leak": [],
+   "docScrollW": 390,
+   "innerW": 390,
+   "hOverflow": false,
+   "ball": {
+    "x": 131.13999938964844,
+    "y": 663.629638671875,
+    "width": 127.71998596191406,
+    "height": 127.72003173828125,
+    "top": 663.629638671875,
+    "right": 258.8599853515625,
+    "bottom": 791.3496704101562,
+    "left": 131.13999938964844
+   },
+   "ballW": "124px",
+   "marbleBg": "url(\"data:image/webp;base64,UklGRriZAABXRUJQVlA4IKyZAABwCQKdASoAAgACPj0ci0QiIaET",
+   "marbleBgImg": "url(\"data:image/webp;base64,UklGRriZAABXRUJQVlA4IKyZAABwCQKdASoAAgACPj0ci0QiIaET+l1QIAPEtLd3Q3pf8CvAP0A/gGpjdw3nvvTi6/Ok",
+   "ballText": "N",
+   "ballHTMLlen": 608,
+   "mics": [
+    {
+     "vis": false,
+     "type": "text",
+     "label": "In your own words"
+    }
+   ]
+  }
+ },
+ {
+  "ev": "geom",
+  "tag": "fix6nova2",
+  "key": "connect",
+  "geom": {
+   "phone": true,
+   "key": "connect",
+   "vw": {
+    "w": 390,
+    "h": 844
+   },
+   "scrollY": 0,
+   "phoneRect": {
+    "top": 0,
+    "bottom": 828,
+    "left": 12,
+    "right": 378,
+    "w": 366,
+    "h": 828
+   },
+   "innerRect": {
+    "top": 0,
+    "bottom": 828,
+    "left": 12,
+    "right": 378,
+    "w": 366,
+    "h": 828
+   },
+   "innerPadTop": 30,
+   "innerPadBottom": 808,
+   "footRect": {
+    "top": 656,
+    "bottom": 800,
+    "left": 23,
+    "right": 367,
+    "w": 344,
+    "h": 144
+   },
+   "ballRect": {
+    "top": 664,
+    "bottom": 791,
+    "left": 131,
+    "right": 259,
+    "w": 128,
+    "h": 128
+   },
+   "wholeInViewport": true,
+   "wholeInInner": true,
+   "clipBy": "none"
+  }
+ },
+ {
+  "ev": "filled",
+  "tag": "fix6nova2",
+  "key": "connect",
+  "filled": {
+   "connectown": "People like me",
+   "connect": "people-like-me",
+   "cats": "music-picked"
+  }
+ },
+ {
+  "ev": "step",
+  "tag": "fix6nova2",
+  "iter": 7,
+  "key": "motto",
+  "step": "8",
+  "phase": "bd-phone bd-phase-pic",
+  "has_pic": true,
+  "img": {
+   "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABIAAAAgACAIAAA",
+   "complete": true,
+   "natW": 1152,
+   "natH": 2048,
+   "fit": "contain",
+   "rect": {
+    "x": 15,
+    "y": 78,
+    "width": 360,
+    "height": 730,
+    "top": 78,
+    "right": 375,
+    "bottom": 808,
+    "left": 15
+   },
+   "inPhone": true
+  },
+  "revX": {
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "vis": false,
+   "inPhone": false
+  },
+  "imgsBroken": []
+ },
+ {
+  "ev": "chk_audit",
+  "tag": "fix6nova2",
+  "key": "motto",
+  "audit": {
+   "leak": [],
+   "docScrollW": 390,
+   "innerW": 390,
+   "hOverflow": false,
+   "ball": {
+    "x": 131.13999938964844,
+    "y": 663.7926025390625,
+    "width": 127.71998596191406,
+    "height": 127.719970703125,
+    "top": 663.7926025390625,
+    "right": 258.8599853515625,
+    "bottom": 791.5125732421875,
+    "left": 131.13999938964844
+   },
+   "ballW": "124px",
+   "marbleBg": "url(\"data:image/webp;base64,UklGRriZAABXRUJQVlA4IKyZAABwCQKdASoAAgACPj0ci0QiIaET",
+   "marbleBgImg": "url(\"data:image/webp;base64,UklGRriZAABXRUJQVlA4IKyZAABwCQKdASoAAgACPj0ci0QiIaET+l1QIAPEtLd3Q3pf8CvAP0A/gGpjdw3nvvTi6/Ok",
+   "ballText": "N",
+   "ballHTMLlen": 608,
+   "mics": [
+    {
+     "vis": false,
+     "type": "answer-row",
+     "label": "answer-box"
+    }
+   ]
+  }
+ },
+ {
+  "ev": "geom",
+  "tag": "fix6nova2",
+  "key": "motto",
+  "geom": {
+   "phone": true,
+   "key": "motto",
+   "vw": {
+    "w": 390,
+    "h": 844
+   },
+   "scrollY": 0,
+   "phoneRect": {
+    "top": 0,
+    "bottom": 828,
+    "left": 12,
+    "right": 378,
+    "w": 366,
+    "h": 828
+   },
+   "innerRect": {
+    "top": 0,
+    "bottom": 828,
+    "left": 12,
+    "right": 378,
+    "w": 366,
+    "h": 828
+   },
+   "innerPadTop": 30,
+   "innerPadBottom": 808,
+   "footRect": {
+    "top": 656,
+    "bottom": 800,
+    "left": 23,
+    "right": 367,
+    "w": 344,
+    "h": 144
+   },
+   "ballRect": {
+    "top": 664,
+    "bottom": 791,
+    "left": 131,
+    "right": 259,
+    "w": 128,
+    "h": 128
+   },
+   "wholeInViewport": true,
+   "wholeInInner": true,
+   "clipBy": "none"
+  }
+ },
+ {
+  "ev": "filled",
+  "tag": "fix6nova2",
+  "key": "motto",
+  "filled": {
+   "answer": "Create, learn and grow together"
+  }
+ },
+ {
+  "ev": "step",
+  "tag": "fix6nova2",
+  "iter": 8,
+  "key": "vision",
+  "step": "9",
+  "phase": "bd-phone bd-phase-pic",
+  "has_pic": true,
+  "img": {
+   "src": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAMCA",
+   "complete": true,
+   "natW": 1152,
+   "natH": 2048,
+   "fit": "contain",
+   "rect": {
+    "x": 15,
+    "y": 78,
+    "width": 360,
+    "height": 730,
+    "top": 78,
+    "right": 375,
+    "bottom": 808,
+    "left": 15
+   },
+   "inPhone": true
+  },
+  "revX": {
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "vis": false,
+   "inPhone": false
+  },
+  "imgsBroken": []
+ },
+ {
+  "ev": "chk_audit",
+  "tag": "fix6nova2",
+  "key": "vision",
+  "audit": {
+   "leak": [],
+   "docScrollW": 390,
+   "innerW": 390,
+   "hOverflow": false,
+   "ball": {
+    "x": 131.13999938964844,
+    "y": 663.703369140625,
+    "width": 127.71998596191406,
+    "height": 127.719970703125,
+    "top": 663.703369140625,
+    "right": 258.8599853515625,
+    "bottom": 791.42333984375,
+    "left": 131.13999938964844
+   },
+   "ballW": "124px",
+   "marbleBg": "url(\"data:image/webp;base64,UklGRriZAABXRUJQVlA4IKyZAABwCQKdASoAAgACPj0ci0QiIaET",
+   "marbleBgImg": "url(\"data:image/webp;base64,UklGRriZAABXRUJQVlA4IKyZAABwCQKdASoAAgACPj0ci0QiIaET+l1QIAPEtLd3Q3pf8CvAP0A/gGpjdw3nvvTi6/Ok",
+   "ballText": "N",
+   "ballHTMLlen": 608,
+   "mics": [
+    {
+     "vis": false,
+     "type": "answer-row",
+     "label": "answer-box"
+    }
+   ]
+  }
+ },
+ {
+  "ev": "geom",
+  "tag": "fix6nova2",
+  "key": "vision",
+  "geom": {
+   "phone": true,
+   "key": "vision",
+   "vw": {
+    "w": 390,
+    "h": 844
+   },
+   "scrollY": 0,
+   "phoneRect": {
+    "top": 0,
+    "bottom": 828,
+    "left": 12,
+    "right": 378,
+    "w": 366,
+    "h": 828
+   },
+   "innerRect": {
+    "top": 0,
+    "bottom": 828,
+    "left": 12,
+    "right": 378,
+    "w": 366,
+    "h": 828
+   },
+   "innerPadTop": 30,
+   "innerPadBottom": 808,
+   "footRect": {
+    "top": 656,
+    "bottom": 800,
+    "left": 23,
+    "right": 367,
+    "w": 344,
+    "h": 144
+   },
+   "ballRect": {
+    "top": 664,
+    "bottom": 791,
+    "left": 131,
+    "right": 259,
+    "w": 128,
+    "h": 128
+   },
+   "wholeInViewport": true,
+   "wholeInInner": true,
+   "clipBy": "none"
+  }
+ },
+ {
+  "ev": "filled",
+  "tag": "fix6nova2",
+  "key": "vision",
+  "filled": {
+   "answer": "Everybody wins"
+  }
+ },
+ {
+  "ev": "step",
+  "tag": "fix6nova2",
+  "iter": 9,
+  "key": "goal",
+  "step": "10",
+  "phase": "bd-phone bd-phase-pic",
+  "has_pic": true,
+  "img": {
+   "src": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAMCA",
+   "complete": true,
+   "natW": 1152,
+   "natH": 2048,
+   "fit": "contain",
+   "rect": {
+    "x": 15,
+    "y": 78,
+    "width": 360,
+    "height": 730,
+    "top": 78,
+    "right": 375,
+    "bottom": 808,
+    "left": 15
+   },
+   "inPhone": true
+  },
+  "revX": {
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "vis": false,
+   "inPhone": false
+  },
+  "imgsBroken": []
+ },
+ {
+  "ev": "chk_audit",
+  "tag": "fix6nova2",
+  "key": "goal",
+  "audit": {
+   "leak": [],
+   "docScrollW": 390,
+   "innerW": 390,
+   "hOverflow": false,
+   "ball": {
+    "x": 131.13999938964844,
+    "y": 663.6548461914062,
+    "width": 127.71998596191406,
+    "height": 127.72003173828125,
+    "top": 663.6548461914062,
+    "right": 258.8599853515625,
+    "bottom": 791.3748779296875,
+    "left": 131.13999938964844
+   },
+   "ballW": "124px",
+   "marbleBg": "url(\"data:image/webp;base64,UklGRriZAABXRUJQVlA4IKyZAABwCQKdASoAAgACPj0ci0QiIaET",
+   "marbleBgImg": "url(\"data:image/webp;base64,UklGRriZAABXRUJQVlA4IKyZAABwCQKdASoAAgACPj0ci0QiIaET+l1QIAPEtLd3Q3pf8CvAP0A/gGpjdw3nvvTi6/Ok",
+   "ballText": "N",
+   "ballHTMLlen": 608,
+   "mics": [
+    {
+     "vis": false,
+     "type": "answer-row",
+     "label": "answer-box"
+    }
+   ]
+  }
+ },
+ {
+  "ev": "geom",
+  "tag": "fix6nova2",
+  "key": "goal",
+  "geom": {
+   "phone": true,
+   "key": "goal",
+   "vw": {
+    "w": 390,
+    "h": 844
+   },
+   "scrollY": 0,
+   "phoneRect": {
+    "top": 0,
+    "bottom": 828,
+    "left": 12,
+    "right": 378,
+    "w": 366,
+    "h": 828
+   },
+   "innerRect": {
+    "top": 0,
+    "bottom": 828,
+    "left": 12,
+    "right": 378,
+    "w": 366,
+    "h": 828
+   },
+   "innerPadTop": 30,
+   "innerPadBottom": 808,
+   "footRect": {
+    "top": 656,
+    "bottom": 800,
+    "left": 23,
+    "right": 367,
+    "w": 344,
+    "h": 144
+   },
+   "ballRect": {
+    "top": 664,
+    "bottom": 791,
+    "left": 131,
+    "right": 259,
+    "w": 128,
+    "h": 128
+   },
+   "wholeInViewport": true,
+   "wholeInInner": true,
+   "clipBy": "none"
+  }
+ },
+ {
+  "ev": "filled",
+  "tag": "fix6nova2",
+  "key": "goal",
+  "filled": {
+   "answer": "Build the new internet"
+  }
+ },
+ {
+  "ev": "step",
+  "tag": "fix6nova2",
+  "iter": 10,
+  "key": "mission",
+  "step": "11",
+  "phase": "bd-phone bd-phase-pic",
+  "has_pic": true,
+  "img": {
+   "src": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAMCA",
+   "complete": true,
+   "natW": 1152,
+   "natH": 2048,
+   "fit": "contain",
+   "rect": {
+    "x": 15,
+    "y": 78,
+    "width": 360,
+    "height": 730,
+    "top": 78,
+    "right": 375,
+    "bottom": 808,
+    "left": 15
+   },
+   "inPhone": true
+  },
+  "revX": {
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "vis": false,
+   "inPhone": false
+  },
+  "imgsBroken": []
+ },
+ {
+  "ev": "chk_audit",
+  "tag": "fix6nova2",
+  "key": "mission",
+  "audit": {
+   "leak": [],
+   "docScrollW": 390,
+   "innerW": 390,
+   "hOverflow": false,
+   "ball": {
+    "x": 131.13999938964844,
+    "y": 663.629638671875,
+    "width": 127.71998596191406,
+    "height": 127.72003173828125,
+    "top": 663.629638671875,
+    "right": 258.8599853515625,
+    "bottom": 791.3496704101562,
+    "left": 131.13999938964844
+   },
+   "ballW": "124px",
+   "marbleBg": "url(\"data:image/webp;base64,UklGRriZAABXRUJQVlA4IKyZAABwCQKdASoAAgACPj0ci0QiIaET",
+   "marbleBgImg": "url(\"data:image/webp;base64,UklGRriZAABXRUJQVlA4IKyZAABwCQKdASoAAgACPj0ci0QiIaET+l1QIAPEtLd3Q3pf8CvAP0A/gGpjdw3nvvTi6/Ok",
+   "ballText": "N",
+   "ballHTMLlen": 608,
+   "mics": [
+    {
+     "vis": false,
+     "type": "answer-row",
+     "label": "answer-box"
+    }
+   ]
+  }
+ },
+ {
+  "ev": "geom",
+  "tag": "fix6nova2",
+  "key": "mission",
+  "geom": {
+   "phone": true,
+   "key": "mission",
+   "vw": {
+    "w": 390,
+    "h": 844
+   },
+   "scrollY": 0,
+   "phoneRect": {
+    "top": 0,
+    "bottom": 828,
+    "left": 12,
+    "right": 378,
+    "w": 366,
+    "h": 828
+   },
+   "innerRect": {
+    "top": 0,
+    "bottom": 828,
+    "left": 12,
+    "right": 378,
+    "w": 366,
+    "h": 828
+   },
+   "innerPadTop": 30,
+   "innerPadBottom": 808,
+   "footRect": {
+    "top": 656,
+    "bottom": 800,
+    "left": 23,
+    "right": 367,
+    "w": 344,
+    "h": 144
+   },
+   "ballRect": {
+    "top": 664,
+    "bottom": 791,
+    "left": 131,
+    "right": 259,
+    "w": 128,
+    "h": 128
+   },
+   "wholeInViewport": true,
+   "wholeInInner": true,
+   "clipBy": "none"
+  }
+ },
+ {
+  "ev": "filled",
+  "tag": "fix6nova2",
+  "key": "mission",
+  "filled": {
+   "answer": "Create heaven on earth"
+  }
+ },
+ {
+  "ev": "step",
+  "tag": "fix6nova2",
+  "iter": 11,
+  "key": "love",
+  "step": "12",
+  "phase": "bd-phone bd-phase-pic",
+  "has_pic": true,
+  "img": {
+   "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAA60AAAaHCAYAAA",
+   "complete": true,
+   "natW": 941,
+   "natH": 1671,
+   "fit": "contain",
+   "rect": {
+    "x": 15,
+    "y": 78,
+    "width": 360,
+    "height": 730,
+    "top": 78,
+    "right": 375,
+    "bottom": 808,
+    "left": 15
+   },
+   "inPhone": true
+  },
+  "revX": {
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "vis": false,
+   "inPhone": false
+  },
+  "imgsBroken": []
+ },
+ {
+  "ev": "chk_audit",
+  "tag": "fix6nova2",
+  "key": "love",
+  "audit": {
+   "leak": [],
+   "docScrollW": 390,
+   "innerW": 390,
+   "hOverflow": false,
+   "ball": {
+    "x": 131.13999938964844,
+    "y": 663.5502319335938,
+    "width": 127.71998596191406,
+    "height": 127.72003173828125,
+    "top": 663.5502319335938,
+    "right": 258.8599853515625,
+    "bottom": 791.270263671875,
+    "left": 131.13999938964844
+   },
+   "ballW": "124px",
+   "marbleBg": "url(\"data:image/webp;base64,UklGRriZAABXRUJQVlA4IKyZAABwCQKdASoAAgACPj0ci0QiIaET",
+   "marbleBgImg": "url(\"data:image/webp;base64,UklGRriZAABXRUJQVlA4IKyZAABwCQKdASoAAgACPj0ci0QiIaET+l1QIAPEtLd3Q3pf8CvAP0A/gGpjdw3nvvTi6/Ok",
+   "ballText": "N",
+   "ballHTMLlen": 608,
+   "mics": [
+    {
+     "vis": false,
+     "type": "answer-row",
+     "label": "answer-box"
+    }
+   ]
+  }
+ },
+ {
+  "ev": "geom",
+  "tag": "fix6nova2",
+  "key": "love",
+  "geom": {
+   "phone": true,
+   "key": "love",
+   "vw": {
+    "w": 390,
+    "h": 844
+   },
+   "scrollY": 0,
+   "phoneRect": {
+    "top": 0,
+    "bottom": 828,
+    "left": 12,
+    "right": 378,
+    "w": 366,
+    "h": 828
+   },
+   "innerRect": {
+    "top": 0,
+    "bottom": 828,
+    "left": 12,
+    "right": 378,
+    "w": 366,
+    "h": 828
+   },
+   "innerPadTop": 30,
+   "innerPadBottom": 808,
+   "footRect": {
+    "top": 656,
+    "bottom": 800,
+    "left": 23,
+    "right": 367,
+    "w": 344,
+    "h": 144
+   },
+   "ballRect": {
+    "top": 664,
+    "bottom": 791,
+    "left": 131,
+    "right": 259,
+    "w": 128,
+    "h": 128
+   },
+   "wholeInViewport": true,
+   "wholeInInner": true,
+   "clipBy": "none"
+  }
+ },
+ {
+  "ev": "filled",
+  "tag": "fix6nova2",
+  "key": "love",
+  "filled": {
+   "answer": "Yes \u2014 this is my answer."
+  }
+ },
+ {
+  "ev": "step",
+  "tag": "fix6nova2",
+  "iter": 12,
+  "key": "dontlove",
+  "step": "13",
+  "phase": "bd-phone bd-phase-pic",
+  "has_pic": true,
+  "img": {
+   "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAA60AAAaICAYAAA",
+   "complete": true,
+   "natW": 941,
+   "natH": 1672,
+   "fit": "contain",
+   "rect": {
+    "x": 15,
+    "y": 78,
+    "width": 360,
+    "height": 730,
+    "top": 78,
+    "right": 375,
+    "bottom": 808,
+    "left": 15
+   },
+   "inPhone": true
+  },
+  "revX": {
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "vis": false,
+   "inPhone": false
+  },
+  "imgsBroken": []
+ },
+ {
+  "ev": "chk_audit",
+  "tag": "fix6nova2",
+  "key": "dontlove",
+  "audit": {
+   "leak": [],
+   "docScrollW": 390,
+   "innerW": 390,
+   "hOverflow": false,
+   "ball": {
+    "x": 131.13999938964844,
+    "y": 663.6038208007812,
+    "width": 127.71998596191406,
+    "height": 127.719970703125,
+    "top": 663.6038208007812,
+    "right": 258.8599853515625,
+    "bottom": 791.3237915039062,
+    "left": 131.13999938964844
+   },
+   "ballW": "124px",
+   "marbleBg": "url(\"data:image/webp;base64,UklGRriZAABXRUJQVlA4IKyZAABwCQKdASoAAgACPj0ci0QiIaET",
+   "marbleBgImg": "url(\"data:image/webp;base64,UklGRriZAABXRUJQVlA4IKyZAABwCQKdASoAAgACPj0ci0QiIaET+l1QIAPEtLd3Q3pf8CvAP0A/gGpjdw3nvvTi6/Ok",
+   "ballText": "N",
+   "ballHTMLlen": 608,
+   "mics": [
+    {
+     "vis": false,
+     "type": "answer-row",
+     "label": "answer-box"
+    }
+   ]
+  }
+ },
+ {
+  "ev": "geom",
+  "tag": "fix6nova2",
+  "key": "dontlove",
+  "geom": {
+   "phone": true,
+   "key": "dontlove",
+   "vw": {
+    "w": 390,
+    "h": 844
+   },
+   "scrollY": 0,
+   "phoneRect": {
+    "top": 0,
+    "bottom": 828,
+    "left": 12,
+    "right": 378,
+    "w": 366,
+    "h": 828
+   },
+   "innerRect": {
+    "top": 0,
+    "bottom": 828,
+    "left": 12,
+    "right": 378,
+    "w": 366,
+    "h": 828
+   },
+   "innerPadTop": 30,
+   "innerPadBottom": 808,
+   "footRect": {
+    "top": 656,
+    "bottom": 800,
+    "left": 23,
+    "right": 367,
+    "w": 344,
+    "h": 144
+   },
+   "ballRect": {
+    "top": 664,
+    "bottom": 791,
+    "left": 131,
+    "right": 259,
+    "w": 128,
+    "h": 128
+   },
+   "wholeInViewport": true,
+   "wholeInInner": true,
+   "clipBy": "none"
+  }
+ },
+ {
+  "ev": "filled",
+  "tag": "fix6nova2",
+  "key": "dontlove",
+  "filled": {
+   "answer": "Yes \u2014 this is my answer."
+  }
+ },
+ {
+  "ev": "step",
+  "tag": "fix6nova2",
+  "iter": 13,
+  "key": "thing",
+  "step": "14",
+  "phase": "bd-phone bd-phase-pic",
+  "has_pic": true,
+  "img": {
+   "src": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAMCA",
+   "complete": true,
+   "natW": 1152,
+   "natH": 2048,
+   "fit": "contain",
+   "rect": {
+    "x": 15,
+    "y": 78,
+    "width": 360,
+    "height": 730,
+    "top": 78,
+    "right": 375,
+    "bottom": 808,
+    "left": 15
+   },
+   "inPhone": true
+  },
+  "revX": {
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "vis": false,
+   "inPhone": false
+  },
+  "imgsBroken": []
+ },
+ {
+  "ev": "chk_audit",
+  "tag": "fix6nova2",
+  "key": "thing",
+  "audit": {
+   "leak": [],
+   "docScrollW": 390,
+   "innerW": 390,
+   "hOverflow": false,
+   "ball": {
+    "x": 131.13999938964844,
+    "y": 663.7266235351562,
+    "width": 127.71998596191406,
+    "height": 127.72003173828125,
+    "top": 663.7266235351562,
+    "right": 258.8599853515625,
+    "bottom": 791.4466552734375,
+    "left": 131.13999938964844
+   },
+   "ballW": "124px",
+   "marbleBg": "url(\"data:image/webp;base64,UklGRriZAABXRUJQVlA4IKyZAABwCQKdASoAAgACPj0ci0QiIaET",
+   "marbleBgImg": "url(\"data:image/webp;base64,UklGRriZAABXRUJQVlA4IKyZAABwCQKdASoAAgACPj0ci0QiIaET+l1QIAPEtLd3Q3pf8CvAP0A/gGpjdw3nvvTi6/Ok",
+   "ballText": "N",
+   "ballHTMLlen": 608,
+   "mics": [
+    {
+     "vis": false,
+     "type": "answer-row",
+     "label": "answer-box"
+    }
+   ]
+  }
+ },
+ {
+  "ev": "geom",
+  "tag": "fix6nova2",
+  "key": "thing",
+  "geom": {
+   "phone": true,
+   "key": "thing",
+   "vw": {
+    "w": 390,
+    "h": 844
+   },
+   "scrollY": 0,
+   "phoneRect": {
+    "top": 0,
+    "bottom": 828,
+    "left": 12,
+    "right": 378,
+    "w": 366,
+    "h": 828
+   },
+   "innerRect": {
+    "top": 0,
+    "bottom": 828,
+    "left": 12,
+    "right": 378,
+    "w": 366,
+    "h": 828
+   },
+   "innerPadTop": 30,
+   "innerPadBottom": 808,
+   "footRect": {
+    "top": 656,
+    "bottom": 800,
+    "left": 23,
+    "right": 367,
+    "w": 344,
+    "h": 144
+   },
+   "ballRect": {
+    "top": 664,
+    "bottom": 791,
+    "left": 131,
+    "right": 259,
+    "w": 128,
+    "h": 128
+   },
+   "wholeInViewport": true,
+   "wholeInInner": true,
+   "clipBy": "none"
+  }
+ },
+ {
+  "ev": "filled",
+  "tag": "fix6nova2",
+  "key": "thing",
+  "filled": {
+   "answer": "Yes \u2014 this is my answer."
+  }
+ },
+ {
+  "ev": "step",
+  "tag": "fix6nova2",
+  "iter": 14,
+  "key": "promise",
+  "step": "15",
+  "phase": "bd-phone bd-phase-pic",
+  "has_pic": true,
+  "img": {
+   "src": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAMCA",
+   "complete": true,
+   "natW": 1152,
+   "natH": 2048,
+   "fit": "contain",
+   "rect": {
+    "x": 15,
+    "y": 78,
+    "width": 360,
+    "height": 730,
+    "top": 78,
+    "right": 375,
+    "bottom": 808,
+    "left": 15
+   },
+   "inPhone": true
+  },
+  "revX": {
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "vis": false,
+   "inPhone": false
+  },
+  "imgsBroken": []
+ },
+ {
+  "ev": "chk_audit",
+  "tag": "fix6nova2",
+  "key": "promise",
+  "audit": {
+   "leak": [],
+   "docScrollW": 390,
+   "innerW": 390,
+   "hOverflow": false,
+   "ball": {
+    "x": 131.13999938964844,
+    "y": 663.8527221679688,
+    "width": 127.71998596191406,
+    "height": 127.719970703125,
+    "top": 663.8527221679688,
+    "right": 258.8599853515625,
+    "bottom": 791.5726928710938,
+    "left": 131.13999938964844
+   },
+   "ballW": "124px",
+   "marbleBg": "url(\"data:image/webp;base64,UklGRriZAABXRUJQVlA4IKyZAABwCQKdASoAAgACPj0ci0QiIaET",
+   "marbleBgImg": "url(\"data:image/webp;base64,UklGRriZAABXRUJQVlA4IKyZAABwCQKdASoAAgACPj0ci0QiIaET+l1QIAPEtLd3Q3pf8CvAP0A/gGpjdw3nvvTi6/Ok",
+   "ballText": "N",
+   "ballHTMLlen": 608,
+   "mics": [
+    {
+     "vis": false,
+     "type": "answer-row",
+     "label": "answer-box"
+    }
+   ]
+  }
+ },
+ {
+  "ev": "geom",
+  "tag": "fix6nova2",
+  "key": "promise",
+  "geom": {
+   "phone": true,
+   "key": "promise",
+   "vw": {
+    "w": 390,
+    "h": 844
+   },
+   "scrollY": 0,
+   "phoneRect": {
+    "top": 0,
+    "bottom": 828,
+    "left": 12,
+    "right": 378,
+    "w": 366,
+    "h": 828
+   },
+   "innerRect": {
+    "top": 0,
+    "bottom": 828,
+    "left": 12,
+    "right": 378,
+    "w": 366,
+    "h": 828
+   },
+   "innerPadTop": 30,
+   "innerPadBottom": 808,
+   "footRect": {
+    "top": 656,
+    "bottom": 800,
+    "left": 23,
+    "right": 367,
+    "w": 344,
+    "h": 144
+   },
+   "ballRect": {
+    "top": 664,
+    "bottom": 792,
+    "left": 131,
+    "right": 259,
+    "w": 128,
+    "h": 128
+   },
+   "wholeInViewport": true,
+   "wholeInInner": true,
+   "clipBy": "none"
+  }
+ },
+ {
+  "ev": "filled",
+  "tag": "fix6nova2",
+  "key": "promise",
+  "filled": {
+   "answer": "Yes \u2014 this is my answer."
+  }
+ },
+ {
+  "ev": "step",
+  "tag": "fix6nova2",
+  "iter": 15,
+  "key": "gift",
+  "step": "16",
+  "phase": "bd-phone bd-phase-pic",
+  "has_pic": true,
+  "img": {
+   "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAA60AAAaICAYAAA",
+   "complete": true,
+   "natW": 941,
+   "natH": 1672,
+   "fit": "contain",
+   "rect": {
+    "x": 15,
+    "y": 78,
+    "width": 360,
+    "height": 730,
+    "top": 78,
+    "right": 375,
+    "bottom": 808,
+    "left": 15
+   },
+   "inPhone": true
+  },
+  "revX": {
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "vis": false,
+   "inPhone": false
+  },
+  "imgsBroken": []
+ },
+ {
+  "ev": "chk_audit",
+  "tag": "fix6nova2",
+  "key": "gift",
+  "audit": {
+   "leak": [],
+   "docScrollW": 390,
+   "innerW": 390,
+   "hOverflow": false,
+   "ball": {
+    "x": 131.13999938964844,
+    "y": 663.4358520507812,
+    "width": 127.71998596191406,
+    "height": 127.719970703125,
+    "top": 663.4358520507812,
+    "right": 258.8599853515625,
+    "bottom": 791.1558227539062,
+    "left": 131.13999938964844
+   },
+   "ballW": "124px",
+   "marbleBg": "url(\"data:image/webp;base64,UklGRriZAABXRUJQVlA4IKyZAABwCQKdASoAAgACPj0ci0QiIaET",
+   "marbleBgImg": "url(\"data:image/webp;base64,UklGRriZAABXRUJQVlA4IKyZAABwCQKdASoAAgACPj0ci0QiIaET+l1QIAPEtLd3Q3pf8CvAP0A/gGpjdw3nvvTi6/Ok",
+   "ballText": "N",
+   "ballHTMLlen": 608,
+   "mics": [
+    {
+     "vis": false,
+     "type": "answer-row",
+     "label": "answer-box"
+    }
+   ]
+  }
+ },
+ {
+  "ev": "geom",
+  "tag": "fix6nova2",
+  "key": "gift",
+  "geom": {
+   "phone": true,
+   "key": "gift",
+   "vw": {
+    "w": 390,
+    "h": 844
+   },
+   "scrollY": 0,
+   "phoneRect": {
+    "top": 0,
+    "bottom": 828,
+    "left": 12,
+    "right": 378,
+    "w": 366,
+    "h": 828
+   },
+   "innerRect": {
+    "top": 0,
+    "bottom": 828,
+    "left": 12,
+    "right": 378,
+    "w": 366,
+    "h": 828
+   },
+   "innerPadTop": 30,
+   "innerPadBottom": 808,
+   "footRect": {
+    "top": 656,
+    "bottom": 800,
+    "left": 23,
+    "right": 367,
+    "w": 344,
+    "h": 144
+   },
+   "ballRect": {
+    "top": 663,
+    "bottom": 791,
+    "left": 131,
+    "right": 259,
+    "w": 128,
+    "h": 128
+   },
+   "wholeInViewport": true,
+   "wholeInInner": true,
+   "clipBy": "none"
+  }
+ },
+ {
+  "ev": "filled",
+  "tag": "fix6nova2",
+  "key": "gift",
+  "filled": {
+   "answer": "Yes \u2014 this is my answer."
+  }
+ },
+ {
+  "ev": "step",
+  "tag": "fix6nova2",
+  "iter": 16,
+  "key": "benefit",
+  "step": "17",
+  "phase": "bd-phone bd-phase-pic",
+  "has_pic": true,
+  "img": {
+   "src": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAMCA",
+   "complete": true,
+   "natW": 1152,
+   "natH": 2048,
+   "fit": "contain",
+   "rect": {
+    "x": 15,
+    "y": 78,
+    "width": 360,
+    "height": 730,
+    "top": 78,
+    "right": 375,
+    "bottom": 808,
+    "left": 15
+   },
+   "inPhone": true
+  },
+  "revX": {
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "vis": false,
+   "inPhone": false
+  },
+  "imgsBroken": []
+ },
+ {
+  "ev": "chk_audit",
+  "tag": "fix6nova2",
+  "key": "benefit",
+  "audit": {
+   "leak": [],
+   "docScrollW": 390,
+   "innerW": 390,
+   "hOverflow": false,
+   "ball": {
+    "x": 131.13999938964844,
+    "y": 663.629638671875,
+    "width": 127.71998596191406,
+    "height": 127.72003173828125,
+    "top": 663.629638671875,
+    "right": 258.8599853515625,
+    "bottom": 791.3496704101562,
+    "left": 131.13999938964844
+   },
+   "ballW": "124px",
+   "marbleBg": "url(\"data:image/webp;base64,UklGRriZAABXRUJQVlA4IKyZAABwCQKdASoAAgACPj0ci0QiIaET",
+   "marbleBgImg": "url(\"data:image/webp;base64,UklGRriZAABXRUJQVlA4IKyZAABwCQKdASoAAgACPj0ci0QiIaET+l1QIAPEtLd3Q3pf8CvAP0A/gGpjdw3nvvTi6/Ok",
+   "ballText": "N",
+   "ballHTMLlen": 608,
+   "mics": []
+  }
+ },
+ {
+  "ev": "geom",
+  "tag": "fix6nova2",
+  "key": "benefit",
+  "geom": {
+   "phone": true,
+   "key": "benefit",
+   "vw": {
+    "w": 390,
+    "h": 844
+   },
+   "scrollY": 0,
+   "phoneRect": {
+    "top": 0,
+    "bottom": 828,
+    "left": 12,
+    "right": 378,
+    "w": 366,
+    "h": 828
+   },
+   "innerRect": {
+    "top": 0,
+    "bottom": 828,
+    "left": 12,
+    "right": 378,
+    "w": 366,
+    "h": 828
+   },
+   "innerPadTop": 30,
+   "innerPadBottom": 808,
+   "footRect": {
+    "top": 656,
+    "bottom": 800,
+    "left": 23,
+    "right": 367,
+    "w": 344,
+    "h": 144
+   },
+   "ballRect": {
+    "top": 664,
+    "bottom": 791,
+    "left": 131,
+    "right": 259,
+    "w": 128,
+    "h": 128
+   },
+   "wholeInViewport": true,
+   "wholeInInner": true,
+   "clipBy": "none"
+  }
+ },
+ {
+  "ev": "advanced_on_ball1",
+  "tag": "fix6nova2",
+  "from_key": "benefit",
+  "to_key": "unique"
+ },
+ {
+  "ev": "step",
+  "tag": "fix6nova2",
+  "iter": 17,
+  "key": "unique",
+  "step": "18",
+  "phase": "bd-phone bd-phase-pic",
+  "has_pic": true,
+  "img": {
+   "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAA60AAAaICAYAAA",
+   "complete": true,
+   "natW": 941,
+   "natH": 1672,
+   "fit": "contain",
+   "rect": {
+    "x": 15,
+    "y": 78,
+    "width": 360,
+    "height": 730,
+    "top": 78,
+    "right": 375,
+    "bottom": 808,
+    "left": 15
+   },
+   "inPhone": true
+  },
+  "revX": {
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "vis": false,
+   "inPhone": false
+  },
+  "imgsBroken": []
+ },
+ {
+  "ev": "chk_audit",
+  "tag": "fix6nova2",
+  "key": "unique",
+  "audit": {
+   "leak": [],
+   "docScrollW": 390,
+   "innerW": 390,
+   "hOverflow": false,
+   "ball": {
+    "x": 131.13999938964844,
+    "y": 662.5742797851562,
+    "width": 127.71998596191406,
+    "height": 127.72003173828125,
+    "top": 662.5742797851562,
+    "right": 258.8599853515625,
+    "bottom": 790.2943115234375,
+    "left": 131.13999938964844
+   },
+   "ballW": "124px",
+   "marbleBg": "url(\"data:image/webp;base64,UklGRriZAABXRUJQVlA4IKyZAABwCQKdASoAAgACPj0ci0QiIaET",
+   "marbleBgImg": "url(\"data:image/webp;base64,UklGRriZAABXRUJQVlA4IKyZAABwCQKdASoAAgACPj0ci0QiIaET+l1QIAPEtLd3Q3pf8CvAP0A/gGpjdw3nvvTi6/Ok",
+   "ballText": "N",
+   "ballHTMLlen": 608,
+   "mics": [
+    {
+     "vis": false,
+     "type": "answer-row",
+     "label": "answer-box"
+    }
+   ]
+  }
+ },
+ {
+  "ev": "geom",
+  "tag": "fix6nova2",
+  "key": "unique",
+  "geom": {
+   "phone": true,
+   "key": "unique",
+   "vw": {
+    "w": 390,
+    "h": 844
+   },
+   "scrollY": 0,
+   "phoneRect": {
+    "top": 0,
+    "bottom": 828,
+    "left": 12,
+    "right": 378,
+    "w": 366,
+    "h": 828
+   },
+   "innerRect": {
+    "top": 0,
+    "bottom": 828,
+    "left": 12,
+    "right": 378,
+    "w": 366,
+    "h": 828
+   },
+   "innerPadTop": 30,
+   "innerPadBottom": 808,
+   "footRect": {
+    "top": 656,
+    "bottom": 800,
+    "left": 23,
+    "right": 367,
+    "w": 344,
+    "h": 144
+   },
+   "ballRect": {
+    "top": 663,
+    "bottom": 790,
+    "left": 131,
+    "right": 259,
+    "w": 128,
+    "h": 128
+   },
+   "wholeInViewport": true,
+   "wholeInInner": true,
+   "clipBy": "none"
+  }
+ },
+ {
+  "ev": "filled",
+  "tag": "fix6nova2",
+  "key": "unique",
+  "filled": {
+   "answer": "Yes \u2014 this is my answer."
+  }
+ },
+ {
+  "ev": "step",
+  "tag": "fix6nova2",
+  "iter": 18,
+  "key": "work",
+  "step": "19",
+  "phase": "bd-phone bd-phase-pic",
+  "has_pic": true,
+  "img": {
+   "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAA60AAAaICAYAAA",
+   "complete": true,
+   "natW": 941,
+   "natH": 1672,
+   "fit": "contain",
+   "rect": {
+    "x": 15,
+    "y": 78,
+    "width": 360,
+    "height": 730,
+    "top": 78,
+    "right": 375,
+    "bottom": 808,
+    "left": 15
+   },
+   "inPhone": true
+  },
+  "revX": {
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "vis": false,
+   "inPhone": false
+  },
+  "imgsBroken": []
+ },
+ {
+  "ev": "chk_audit",
+  "tag": "fix6nova2",
+  "key": "work",
+  "audit": {
+   "leak": [],
+   "docScrollW": 390,
+   "innerW": 390,
+   "hOverflow": false,
+   "ball": {
+    "x": 131.13999938964844,
+    "y": 663.4357299804688,
+    "width": 127.71998596191406,
+    "height": 127.72003173828125,
+    "top": 663.4357299804688,
+    "right": 258.8599853515625,
+    "bottom": 791.15576171875,
+    "left": 131.13999938964844
+   },
+   "ballW": "124px",
+   "marbleBg": "url(\"data:image/webp;base64,UklGRriZAABXRUJQVlA4IKyZAABwCQKdASoAAgACPj0ci0QiIaET",
+   "marbleBgImg": "url(\"data:image/webp;base64,UklGRriZAABXRUJQVlA4IKyZAABwCQKdASoAAgACPj0ci0QiIaET+l1QIAPEtLd3Q3pf8CvAP0A/gGpjdw3nvvTi6/Ok",
+   "ballText": "N",
+   "ballHTMLlen": 608,
+   "mics": [
+    {
+     "vis": false,
+     "type": "answer-row",
+     "label": "answer-box"
+    }
+   ]
+  }
+ },
+ {
+  "ev": "geom",
+  "tag": "fix6nova2",
+  "key": "work",
+  "geom": {
+   "phone": true,
+   "key": "work",
+   "vw": {
+    "w": 390,
+    "h": 844
+   },
+   "scrollY": 0,
+   "phoneRect": {
+    "top": 0,
+    "bottom": 828,
+    "left": 12,
+    "right": 378,
+    "w": 366,
+    "h": 828
+   },
+   "innerRect": {
+    "top": 0,
+    "bottom": 828,
+    "left": 12,
+    "right": 378,
+    "w": 366,
+    "h": 828
+   },
+   "innerPadTop": 30,
+   "innerPadBottom": 808,
+   "footRect": {
+    "top": 656,
+    "bottom": 800,
+    "left": 23,
+    "right": 367,
+    "w": 344,
+    "h": 144
+   },
+   "ballRect": {
+    "top": 663,
+    "bottom": 791,
+    "left": 131,
+    "right": 259,
+    "w": 128,
+    "h": 128
+   },
+   "wholeInViewport": true,
+   "wholeInInner": true,
+   "clipBy": "none"
+  }
+ },
+ {
+  "ev": "filled",
+  "tag": "fix6nova2",
+  "key": "work",
+  "filled": {
+   "answer": "Yes \u2014 this is my answer."
+  }
+ },
+ {
+  "ev": "step",
+  "tag": "fix6nova2",
+  "iter": 19,
+  "key": "education",
+  "step": "20",
+  "phase": "bd-phone bd-phase-input",
+  "has_pic": false,
+  "img": null,
+  "revX": {
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "vis": false,
+   "inPhone": false
+  },
+  "imgsBroken": []
+ },
+ {
+  "ev": "chk_audit",
+  "tag": "fix6nova2",
+  "key": "education",
+  "audit": {
+   "leak": [],
+   "docScrollW": 390,
+   "innerW": 390,
+   "hOverflow": false,
+   "ball": {
+    "x": 131.13999938964844,
+    "y": 663.8527221679688,
+    "width": 127.71998596191406,
+    "height": 127.719970703125,
+    "top": 663.8527221679688,
+    "right": 258.8599853515625,
+    "bottom": 791.5726928710938,
+    "left": 131.13999938964844
+   },
+   "ballW": "124px",
+   "marbleBg": "url(\"data:image/webp;base64,UklGRriZAABXRUJQVlA4IKyZAABwCQKdASoAAgACPj0ci0QiIaET",
+   "marbleBgImg": "url(\"data:image/webp;base64,UklGRriZAABXRUJQVlA4IKyZAABwCQKdASoAAgACPj0ci0QiIaET+l1QIAPEtLd3Q3pf8CvAP0A/gGpjdw3nvvTi6/Ok",
+   "ballText": "N",
+   "ballHTMLlen": 608,
+   "mics": [
+    {
+     "vis": true,
+     "type": "answer-row",
+     "label": "answer-box"
+    }
+   ]
+  }
+ },
+ {
+  "ev": "geom",
+  "tag": "fix6nova2",
+  "key": "education",
+  "geom": {
+   "phone": true,
+   "key": "education",
+   "vw": {
+    "w": 390,
+    "h": 844
+   },
+   "scrollY": 0,
+   "phoneRect": {
+    "top": 0,
+    "bottom": 828,
+    "left": 12,
+    "right": 378,
+    "w": 366,
+    "h": 828
+   },
+   "innerRect": {
+    "top": 0,
+    "bottom": 828,
+    "left": 12,
+    "right": 378,
+    "w": 366,
+    "h": 828
+   },
+   "innerPadTop": 30,
+   "innerPadBottom": 808,
+   "footRect": {
+    "top": 656,
+    "bottom": 800,
+    "left": 23,
+    "right": 367,
+    "w": 344,
+    "h": 144
+   },
+   "ballRect": {
+    "top": 664,
+    "bottom": 792,
+    "left": 131,
+    "right": 259,
+    "w": 128,
+    "h": 128
+   },
+   "wholeInViewport": true,
+   "wholeInInner": true,
+   "clipBy": "none"
+  }
+ },
+ {
+  "ev": "filled",
+  "tag": "fix6nova2",
+  "key": "education",
+  "filled": {
+   "answer": "Self-taught, every day"
+  }
+ },
+ {
+  "ev": "mic_audit",
+  "tag": "fix6nova2",
+  "key": "education",
+  "mics": [
+   {
+    "vis": true,
+    "inField": false,
+    "type": "answer-row",
+    "label": "answer-box"
+   }
+  ]
+ },
+ {
+  "ev": "step",
+  "tag": "fix6nova2",
+  "iter": 20,
+  "key": "experience",
+  "step": "21",
+  "phase": "bd-phone bd-phase-input",
+  "has_pic": false,
+  "img": null,
+  "revX": {
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "vis": false,
+   "inPhone": false
+  },
+  "imgsBroken": []
+ },
+ {
+  "ev": "chk_audit",
+  "tag": "fix6nova2",
+  "key": "experience",
+  "audit": {
+   "leak": [],
+   "docScrollW": 390,
+   "innerW": 390,
+   "hOverflow": false,
+   "ball": {
+    "x": 131.13999938964844,
+    "y": 663.7713012695312,
+    "width": 127.71998596191406,
+    "height": 127.72003173828125,
+    "top": 663.7713012695312,
+    "right": 258.8599853515625,
+    "bottom": 791.4913330078125,
+    "left": 131.13999938964844
+   },
+   "ballW": "124px",
+   "marbleBg": "url(\"data:image/webp;base64,UklGRriZAABXRUJQVlA4IKyZAABwCQKdASoAAgACPj0ci0QiIaET",
+   "marbleBgImg": "url(\"data:image/webp;base64,UklGRriZAABXRUJQVlA4IKyZAABwCQKdASoAAgACPj0ci0QiIaET+l1QIAPEtLd3Q3pf8CvAP0A/gGpjdw3nvvTi6/Ok",
+   "ballText": "N",
+   "ballHTMLlen": 608,
+   "mics": [
+    {
+     "vis": true,
+     "type": "answer-row",
+     "label": "answer-box"
+    }
+   ]
+  }
+ },
+ {
+  "ev": "geom",
+  "tag": "fix6nova2",
+  "key": "experience",
+  "geom": {
+   "phone": true,
+   "key": "experience",
+   "vw": {
+    "w": 390,
+    "h": 844
+   },
+   "scrollY": 0,
+   "phoneRect": {
+    "top": 0,
+    "bottom": 828,
+    "left": 12,
+    "right": 378,
+    "w": 366,
+    "h": 828
+   },
+   "innerRect": {
+    "top": 0,
+    "bottom": 828,
+    "left": 12,
+    "right": 378,
+    "w": 366,
+    "h": 828
+   },
+   "innerPadTop": 30,
+   "innerPadBottom": 808,
+   "footRect": {
+    "top": 656,
+    "bottom": 800,
+    "left": 23,
+    "right": 367,
+    "w": 344,
+    "h": 144
+   },
+   "ballRect": {
+    "top": 664,
+    "bottom": 791,
+    "left": 131,
+    "right": 259,
+    "w": 128,
+    "h": 128
+   },
+   "wholeInViewport": true,
+   "wholeInInner": true,
+   "clipBy": "none"
+  }
+ },
+ {
+  "ev": "filled",
+  "tag": "fix6nova2",
+  "key": "experience",
+  "filled": {
+   "answer": "Building with Naya"
+  }
+ },
+ {
+  "ev": "mic_audit",
+  "tag": "fix6nova2",
+  "key": "experience",
+  "mics": [
+   {
+    "vis": true,
+    "inField": false,
+    "type": "answer-row",
+    "label": "answer-box"
+   }
+  ]
+ },
+ {
+  "ev": "step",
+  "tag": "fix6nova2",
+  "iter": 21,
+  "key": "achievements",
+  "step": "22",
+  "phase": "bd-phone bd-phase-input",
+  "has_pic": false,
+  "img": null,
+  "revX": {
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "vis": false,
+   "inPhone": false
+  },
+  "imgsBroken": []
+ },
+ {
+  "ev": "chk_audit",
+  "tag": "fix6nova2",
+  "key": "achievements",
+  "audit": {
+   "leak": [],
+   "docScrollW": 390,
+   "innerW": 390,
+   "hOverflow": false,
+   "ball": {
+    "x": 131.13999938964844,
+    "y": 663.8133544921875,
+    "width": 127.71998596191406,
+    "height": 127.72003173828125,
+    "top": 663.8133544921875,
+    "right": 258.8599853515625,
+    "bottom": 791.5333862304688,
+    "left": 131.13999938964844
+   },
+   "ballW": "124px",
+   "marbleBg": "url(\"data:image/webp;base64,UklGRriZAABXRUJQVlA4IKyZAABwCQKdASoAAgACPj0ci0QiIaET",
+   "marbleBgImg": "url(\"data:image/webp;base64,UklGRriZAABXRUJQVlA4IKyZAABwCQKdASoAAgACPj0ci0QiIaET+l1QIAPEtLd3Q3pf8CvAP0A/gGpjdw3nvvTi6/Ok",
+   "ballText": "N",
+   "ballHTMLlen": 608,
+   "mics": [
+    {
+     "vis": true,
+     "type": "answer-row",
+     "label": "answer-box"
+    }
+   ]
+  }
+ },
+ {
+  "ev": "geom",
+  "tag": "fix6nova2",
+  "key": "achievements",
+  "geom": {
+   "phone": true,
+   "key": "achievements",
+   "vw": {
+    "w": 390,
+    "h": 844
+   },
+   "scrollY": 0,
+   "phoneRect": {
+    "top": 0,
+    "bottom": 828,
+    "left": 12,
+    "right": 378,
+    "w": 366,
+    "h": 828
+   },
+   "innerRect": {
+    "top": 0,
+    "bottom": 828,
+    "left": 12,
+    "right": 378,
+    "w": 366,
+    "h": 828
+   },
+   "innerPadTop": 30,
+   "innerPadBottom": 808,
+   "footRect": {
+    "top": 656,
+    "bottom": 800,
+    "left": 23,
+    "right": 367,
+    "w": 344,
+    "h": 144
+   },
+   "ballRect": {
+    "top": 664,
+    "bottom": 792,
+    "left": 131,
+    "right": 259,
+    "w": 128,
+    "h": 128
+   },
+   "wholeInViewport": true,
+   "wholeInInner": true,
+   "clipBy": "none"
+  }
+ },
+ {
+  "ev": "filled",
+  "tag": "fix6nova2",
+  "key": "achievements",
+  "filled": {
+   "answer": "A system where everybody wins"
+  }
+ },
+ {
+  "ev": "mic_audit",
+  "tag": "fix6nova2",
+  "key": "achievements",
+  "mics": [
+   {
+    "vis": true,
+    "inField": false,
+    "type": "answer-row",
+    "label": "answer-box"
+   }
+  ]
+ },
+ {
+  "ev": "step",
+  "tag": "fix6nova2",
+  "iter": 22,
+  "key": "values_stand",
+  "step": "23",
+  "phase": "bd-phone bd-has-fields bd-phase-pic",
+  "has_pic": true,
+  "img": {
+   "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAA8AAAAaqCAIAAA",
+   "complete": true,
+   "natW": 960,
+   "natH": 1706,
+   "fit": "contain",
+   "rect": {
+    "x": 15,
+    "y": 78,
+    "width": 360,
+    "height": 730,
+    "top": 78,
+    "right": 375,
+    "bottom": 808,
+    "left": 15
+   },
+   "inPhone": true
+  },
+  "revX": {
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "vis": false,
+   "inPhone": false
+  },
+  "imgsBroken": []
+ },
+ {
+  "ev": "chk_audit",
+  "tag": "fix6nova2",
+  "key": "values_stand",
+  "audit": {
+   "leak": [],
+   "docScrollW": 390,
+   "innerW": 390,
+   "hOverflow": false,
+   "ball": {
+    "x": 131.13999938964844,
+    "y": 663.6038208007812,
+    "width": 127.71998596191406,
+    "height": 127.72003173828125,
+    "top": 663.6038208007812,
+    "right": 258.8599853515625,
+    "bottom": 791.3238525390625,
+    "left": 131.13999938964844
+   },
+   "ballW": "124px",
+   "marbleBg": "url(\"data:image/webp;base64,UklGRriZAABXRUJQVlA4IKyZAABwCQKdASoAAgACPj0ci0QiIaET",
+   "marbleBgImg": "url(\"data:image/webp;base64,UklGRriZAABXRUJQVlA4IKyZAABwCQKdASoAAgACPj0ci0QiIaET+l1QIAPEtLd3Q3pf8CvAP0A/gGpjdw3nvvTi6/Ok",
+   "ballText": "N",
+   "ballHTMLlen": 608,
+   "mics": [
+    {
+     "vis": false,
+     "type": "text",
+     "label": "What do you value \u2014 what do you stand fo"
+    },
+    {
+     "vis": false,
+     "type": "text",
+     "label": "Where you stand"
+    }
+   ]
+  }
+ },
+ {
+  "ev": "geom",
+  "tag": "fix6nova2",
+  "key": "values_stand",
+  "geom": {
+   "phone": true,
+   "key": "values_stand",
+   "vw": {
+    "w": 390,
+    "h": 844
+   },
+   "scrollY": 0,
+   "phoneRect": {
+    "top": 0,
+    "bottom": 828,
+    "left": 12,
+    "right": 378,
+    "w": 366,
+    "h": 828
+   },
+   "innerRect": {
+    "top": 0,
+    "bottom": 828,
+    "left": 12,
+    "right": 378,
+    "w": 366,
+    "h": 828
+   },
+   "innerPadTop": 30,
+   "innerPadBottom": 808,
+   "footRect": {
+    "top": 656,
+    "bottom": 800,
+    "left": 23,
+    "right": 367,
+    "w": 344,
+    "h": 144
+   },
+   "ballRect": {
+    "top": 663,
+    "bottom": 791,
+    "left": 131,
+    "right": 259,
+    "w": 128,
+    "h": 128
+   },
+   "wholeInViewport": true,
+   "wholeInInner": true,
+   "clipBy": "none"
+  }
+ },
+ {
+  "ev": "filled",
+  "tag": "fix6nova2",
+  "key": "values_stand",
+  "filled": {
+   "values": "Do no harm",
+   "stand": "Wisdom first"
+  }
+ },
+ {
+  "ev": "step",
+  "tag": "fix6nova2",
+  "iter": 23,
+  "key": "usefor",
+  "step": "24",
+  "phase": "bd-phone bd-phase-input",
+  "has_pic": false,
+  "img": null,
+  "revX": {
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "vis": false,
+   "inPhone": false
+  },
+  "imgsBroken": []
+ },
+ {
+  "ev": "chk_audit",
+  "tag": "fix6nova2",
+  "key": "usefor",
+  "audit": {
+   "leak": [],
+   "docScrollW": 390,
+   "innerW": 390,
+   "hOverflow": false,
+   "ball": {
+    "x": 131.13999938964844,
+    "y": 663.8527221679688,
+    "width": 127.71998596191406,
+    "height": 127.719970703125,
+    "top": 663.8527221679688,
+    "right": 258.8599853515625,
+    "bottom": 791.5726928710938,
+    "left": 131.13999938964844
+   },
+   "ballW": "124px",
+   "marbleBg": "url(\"data:image/webp;base64,UklGRriZAABXRUJQVlA4IKyZAABwCQKdASoAAgACPj0ci0QiIaET",
+   "marbleBgImg": "url(\"data:image/webp;base64,UklGRriZAABXRUJQVlA4IKyZAABwCQKdASoAAgACPj0ci0QiIaET+l1QIAPEtLd3Q3pf8CvAP0A/gGpjdw3nvvTi6/Ok",
+   "ballText": "N",
+   "ballHTMLlen": 608,
+   "mics": [
+    {
+     "vis": true,
+     "type": "answer-row",
+     "label": "answer-box"
+    }
+   ]
+  }
+ },
+ {
+  "ev": "geom",
+  "tag": "fix6nova2",
+  "key": "usefor",
+  "geom": {
+   "phone": true,
+   "key": "usefor",
+   "vw": {
+    "w": 390,
+    "h": 844
+   },
+   "scrollY": 0,
+   "phoneRect": {
+    "top": 0,
+    "bottom": 828,
+    "left": 12,
+    "right": 378,
+    "w": 366,
+    "h": 828
+   },
+   "innerRect": {
+    "top": 0,
+    "bottom": 828,
+    "left": 12,
+    "right": 378,
+    "w": 366,
+    "h": 828
+   },
+   "innerPadTop": 30,
+   "innerPadBottom": 808,
+   "footRect": {
+    "top": 656,
+    "bottom": 800,
+    "left": 23,
+    "right": 367,
+    "w": 344,
+    "h": 144
+   },
+   "ballRect": {
+    "top": 664,
+    "bottom": 792,
+    "left": 131,
+    "right": 259,
+    "w": 128,
+    "h": 128
+   },
+   "wholeInViewport": true,
+   "wholeInInner": true,
+   "clipBy": "none"
+  }
+ },
+ {
+  "ev": "filled",
+  "tag": "fix6nova2",
+  "key": "usefor",
+  "filled": {
+   "answer": "Build my world and meet my people"
+  }
+ },
+ {
+  "ev": "mic_audit",
+  "tag": "fix6nova2",
+  "key": "usefor",
+  "mics": [
+   {
+    "vis": true,
+    "inField": false,
+    "type": "answer-row",
+    "label": "answer-box"
+   }
+  ]
+ },
+ {
+  "ev": "step",
+  "tag": "fix6nova2",
+  "iter": 24,
+  "key": "nayanet1",
+  "step": "25",
+  "phase": "bd-phone bd-phase-input",
+  "has_pic": false,
+  "img": null,
+  "revX": {
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "vis": false,
+   "inPhone": false
+  },
+  "imgsBroken": []
+ },
+ {
+  "ev": "chk_audit",
+  "tag": "fix6nova2",
+  "key": "nayanet1",
+  "audit": {
+   "leak": [],
+   "docScrollW": 390,
+   "innerW": 390,
+   "hOverflow": false,
+   "ball": {
+    "x": 131.13999938964844,
+    "y": 663.7926025390625,
+    "width": 127.71998596191406,
+    "height": 127.719970703125,
+    "top": 663.7926025390625,
+    "right": 258.8599853515625,
+    "bottom": 791.5125732421875,
+    "left": 131.13999938964844
+   },
+   "ballW": "124px",
+   "marbleBg": "url(\"data:image/webp;base64,UklGRriZAABXRUJQVlA4IKyZAABwCQKdASoAAgACPj0ci0QiIaET",
+   "marbleBgImg": "url(\"data:image/webp;base64,UklGRriZAABXRUJQVlA4IKyZAABwCQKdASoAAgACPj0ci0QiIaET+l1QIAPEtLd3Q3pf8CvAP0A/gGpjdw3nvvTi6/Ok",
+   "ballText": "N",
+   "ballHTMLlen": 608,
+   "mics": []
+  }
+ },
+ {
+  "ev": "geom",
+  "tag": "fix6nova2",
+  "key": "nayanet1",
+  "geom": {
+   "phone": true,
+   "key": "nayanet1",
+   "vw": {
+    "w": 390,
+    "h": 844
+   },
+   "scrollY": 0,
+   "phoneRect": {
+    "top": 0,
+    "bottom": 828,
+    "left": 12,
+    "right": 378,
+    "w": 366,
+    "h": 828
+   },
+   "innerRect": {
+    "top": 0,
+    "bottom": 828,
+    "left": 12,
+    "right": 378,
+    "w": 366,
+    "h": 828
+   },
+   "innerPadTop": 30,
+   "innerPadBottom": 808,
+   "footRect": {
+    "top": 656,
+    "bottom": 800,
+    "left": 23,
+    "right": 367,
+    "w": 344,
+    "h": 144
+   },
+   "ballRect": {
+    "top": 664,
+    "bottom": 791,
+    "left": 131,
+    "right": 259,
+    "w": 128,
+    "h": 128
+   },
+   "wholeInViewport": true,
+   "wholeInInner": true,
+   "clipBy": "none"
+  }
+ },
+ {
+  "ev": "filled",
+  "tag": "fix6nova2",
+  "key": "nayanet1",
+  "filled": {}
+ },
+ {
+  "ev": "mic_audit",
+  "tag": "fix6nova2",
+  "key": "nayanet1",
+  "mics": []
+ },
+ {
+  "ev": "step",
+  "tag": "fix6nova2",
+  "iter": 25,
+  "key": "nayanet2",
+  "step": "26",
+  "phase": "bd-phone bd-phase-input",
+  "has_pic": false,
+  "img": null,
+  "revX": {
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "vis": false,
+   "inPhone": false
+  },
+  "imgsBroken": []
+ },
+ {
+  "ev": "chk_audit",
+  "tag": "fix6nova2",
+  "key": "nayanet2",
+  "audit": {
+   "leak": [],
+   "docScrollW": 390,
+   "innerW": 390,
+   "hOverflow": false,
+   "ball": {
+    "x": 131.13999938964844,
+    "y": 663.679443359375,
+    "width": 127.71998596191406,
+    "height": 127.719970703125,
+    "top": 663.679443359375,
+    "right": 258.8599853515625,
+    "bottom": 791.3994140625,
+    "left": 131.13999938964844
+   },
+   "ballW": "124px",
+   "marbleBg": "url(\"data:image/webp;base64,UklGRriZAABXRUJQVlA4IKyZAABwCQKdASoAAgACPj0ci0QiIaET",
+   "marbleBgImg": "url(\"data:image/webp;base64,UklGRriZAABXRUJQVlA4IKyZAABwCQKdASoAAgACPj0ci0QiIaET+l1QIAPEtLd3Q3pf8CvAP0A/gGpjdw3nvvTi6/Ok",
+   "ballText": "N",
+   "ballHTMLlen": 608,
+   "mics": []
+  }
+ },
+ {
+  "ev": "geom",
+  "tag": "fix6nova2",
+  "key": "nayanet2",
+  "geom": {
+   "phone": true,
+   "key": "nayanet2",
+   "vw": {
+    "w": 390,
+    "h": 844
+   },
+   "scrollY": 0,
+   "phoneRect": {
+    "top": 0,
+    "bottom": 828,
+    "left": 12,
+    "right": 378,
+    "w": 366,
+    "h": 828
+   },
+   "innerRect": {
+    "top": 0,
+    "bottom": 828,
+    "left": 12,
+    "right": 378,
+    "w": 366,
+    "h": 828
+   },
+   "innerPadTop": 30,
+   "innerPadBottom": 808,
+   "footRect": {
+    "top": 656,
+    "bottom": 800,
+    "left": 23,
+    "right": 367,
+    "w": 344,
+    "h": 144
+   },
+   "ballRect": {
+    "top": 664,
+    "bottom": 791,
+    "left": 131,
+    "right": 259,
+    "w": 128,
+    "h": 128
+   },
+   "wholeInViewport": true,
+   "wholeInInner": true,
+   "clipBy": "none"
+  }
+ },
+ {
+  "ev": "filled",
+  "tag": "fix6nova2",
+  "key": "nayanet2",
+  "filled": {}
+ },
+ {
+  "ev": "mic_audit",
+  "tag": "fix6nova2",
+  "key": "nayanet2",
+  "mics": []
+ },
+ {
+  "ev": "step",
+  "tag": "fix6nova2",
+  "iter": 26,
+  "key": "nayanet2",
+  "step": "26",
+  "phase": "bd-phone bd-phase-input",
+  "has_pic": false,
+  "img": null,
+  "revX": {
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "vis": false,
+   "inPhone": false
+  },
+  "imgsBroken": []
+ },
+ {
+  "ev": "chk_audit",
+  "tag": "fix6nova2",
+  "key": "nayanet2",
+  "audit": {
+   "leak": [],
+   "docScrollW": 390,
+   "innerW": 390,
+   "hOverflow": false,
+   "ball": {
+    "x": 131.13999938964844,
+    "y": 662.694580078125,
+    "width": 127.71998596191406,
+    "height": 127.719970703125,
+    "top": 662.694580078125,
+    "right": 258.8599853515625,
+    "bottom": 790.41455078125,
+    "left": 131.13999938964844
+   },
+   "ballW": "124px",
+   "marbleBg": "url(\"data:image/webp;base64,UklGRriZAABXRUJQVlA4IKyZAABwCQKdASoAAgACPj0ci0QiIaET",
+   "marbleBgImg": "url(\"data:image/webp;base64,UklGRriZAABXRUJQVlA4IKyZAABwCQKdASoAAgACPj0ci0QiIaET+l1QIAPEtLd3Q3pf8CvAP0A/gGpjdw3nvvTi6/Ok",
+   "ballText": "N",
+   "ballHTMLlen": 608,
+   "mics": []
+  }
+ },
+ {
+  "ev": "geom",
+  "tag": "fix6nova2",
+  "key": "nayanet2",
+  "geom": {
+   "phone": true,
+   "key": "nayanet2",
+   "vw": {
+    "w": 390,
+    "h": 844
+   },
+   "scrollY": 0,
+   "phoneRect": {
+    "top": 0,
+    "bottom": 828,
+    "left": 12,
+    "right": 378,
+    "w": 366,
+    "h": 828
+   },
+   "innerRect": {
+    "top": 0,
+    "bottom": 828,
+    "left": 12,
+    "right": 378,
+    "w": 366,
+    "h": 828
+   },
+   "innerPadTop": 30,
+   "innerPadBottom": 808,
+   "footRect": {
+    "top": 656,
+    "bottom": 800,
+    "left": 23,
+    "right": 367,
+    "w": 344,
+    "h": 144
+   },
+   "ballRect": {
+    "top": 663,
+    "bottom": 790,
+    "left": 131,
+    "right": 259,
+    "w": 128,
+    "h": 128
+   },
+   "wholeInViewport": true,
+   "wholeInInner": true,
+   "clipBy": "none"
+  }
+ },
+ {
+  "ev": "filled",
+  "tag": "fix6nova2",
+  "key": "nayanet2",
+  "filled": {}
+ },
+ {
+  "ev": "mic_audit",
+  "tag": "fix6nova2",
+  "key": "nayanet2",
+  "mics": []
+ },
+ {
+  "ev": "ball_click_end_or_err",
+  "tag": "fix6nova2",
+  "key": "nayanet2",
+  "err": "Locator.click: Element is not visible\nCall log:\n  - waiting for locator(\"#bdSingle .bd-ball\").first\n    - locator resolv"
+ },
+ {
+  "ev": "end_detected_in_loop",
+  "tag": "fix6nova2",
+  "iter": 27,
+  "end": {
+   "endVis": true,
+   "singleHidden": true
+  }
+ },
+ {
+  "ev": "steps_seen",
+  "tag": "fix6nova2",
+  "steps": [
+   "live",
+   "age_lang",
+   "gender",
+   "favorites",
+   "sports",
+   "skills",
+   "connect",
+   "motto",
+   "vision",
+   "goal",
+   "mission",
+   "love",
+   "dontlove",
+   "thing",
+   "promise",
+   "gift",
+   "benefit",
+   "unique",
+   "work",
+   "education",
+   "experience",
+   "achievements",
+   "values_stand",
+   "usefor",
+   "nayanet1",
+   "nayanet2",
+   "nayanet2"
+  ],
+  "count": 27
+ },
+ {
+  "ev": "page_errors",
+  "tag": "fix6nova2",
+  "errors": [
+   "console.error: Failed to load resource: the server responded with a status of 503 ()"
+  ]
+ },
+ {
+  "ev": "fix5_badresp",
+  "tag": "fix6nova2",
+  "bad": [
+   "503 https://official-walkthrough-staging.nayapower.workers.dev/agmt-b07.jpg",
+   "400 https://naya-proof-host.nayapower.workers.dev/feed-live.json",
+   "400 https://naya-proof-host.nayapower.workers.dev/js/naya-search.js"
+  ],
+  "reqfail": [
+   "https://nayanet.app/feed-live.json :: net::ERR_FAILED",
+   "https://dahisasgpfvziswqvmvm.supabase.co/rest/v1/hub_smart_notes?select=id,ib_id,title,nutshell,human_note,child_note,grandma_note,naya_note,machine_note,what_it_means,whats_in_it_for_you,how_it_appli :: net::ERR_ABORTED",
+   "https://dahisasgpfvziswqvmvm.supabase.co/rest/v1/naya_notes?select=id,title,body,category,created_at&owner_alias=eq.flagship-personal&category=eq.Smart%20Note&order=created_at.desc&limit=100 :: net::ERR_ABORTED",
+   "https://naya-proof-host.nayapower.workers.dev/?file=team-nitro/deck-royal-unfolding-20261115/face-2.png&ref=deck/royal-unfolding-20261115&cb=c09b827c3d703ba0da290b8f55f131f727a8526d :: net::ERR_ABORTED",
+   "https://naya-proof-host.nayapower.workers.dev/?file=team-nitro/deck-royal-unfolding-20261115/face-4.jpg&ref=deck/royal-unfolding-20261115&cb=39c7f0ce4222d853d676d1ea5138569ed182b209 :: net::ERR_ABORTED",
+   "https://naya-proof-host.nayapower.workers.dev/?file=team-nitro/deck-royal-unfolding-20261115/face-5.jpg&ref=deck/royal-unfolding-20261115&cb=c3cd3d9caf778a0b9e0fcf122b3a780030107f76 :: net::ERR_ABORTED",
+   "https://naya-proof-host.nayapower.workers.dev/?file=team-nitro/deck-royal-unfolding-20261115/slide-5.png&ref=deck/royal-unfolding-20261115&cb=b632e282d389f75fa075013a34fb91e630f27bd8 :: net::ERR_ABORTED",
+   "https://naya-proof-host.nayapower.workers.dev/?file=team-nitro/deck-royal-unfolding-20261115/slide-6.jpg&ref=deck/royal-unfolding-20261115&cb=a79d40530752b470c8eec3a2ca5f95d0d7b25a83 :: net::ERR_ABORTED",
+   "https://naya-proof-host.nayapower.workers.dev/?file=team-nitro/deck-royal-unfolding-20261115/slide-7.jpg&ref=deck/royal-unfolding-20261115&cb=f04d0846597c616fbe3da3d86f91a3a558247e40 :: net::ERR_ABORTED",
+   "https://naya-proof-host.nayapower.workers.dev/?file=team-nitro/deck-royal-unfolding-20261115/face-8.jpg&ref=deck/royal-unfolding-20261115&cb=00ea37ad9e03cc5da2b7ba352b0f3d988e31da5a :: net::ERR_ABORTED",
+   "https://naya-proof-host.nayapower.workers.dev/?file=team-nitro/deck-royal-unfolding-20261115/slide-9.jpg&ref=deck/royal-unfolding-20261115&cb=65acfcf883f32d53dfabdae0f67432d0a51bc8ef :: net::ERR_ABORTED"
+  ],
+  "errs": [
+   "console.error: Failed to load resource: the server responded with a status of 503 ()",
+   "console.error: Failed to load resource: the server responded with a status of 400 ()",
+   "console.error: Failed to load resource: the server responded with a status of 400 ()",
+   "Failed to execute 'appendChild' on 'Node': Unexpected token '?'",
+   "console.error: Access to fetch at 'https://nayanet.app/feed-live.json' from origin 'https://naya-proof-host.nayapower.workers.dev' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present ",
+   "console.error: Failed to load resource: net::ERR_FAILED"
+  ]
+ },
+ {
+  "ev": "end_screen",
+  "tag": "fix6nova2",
+  "end": {
+   "endHidden": false,
+   "endVis": true,
+   "title": "Congratulations, you\u2019re hired",
+   "certHidden": false,
+   "certText": "Certificate N\u00ba 000947",
+   "worldVis": true
+  }
+ },
+ {
+  "ev": "end_settled",
+  "tag": "fix6nova2",
+  "endfull": {
+   "q": {
+    "hidden": false,
+    "text": "Congratulations, you\u2019re hired"
+   },
+   "ready": {
+    "hidden": false,
+    "text": "You\u2019re hired \u2014 and it doesn\u2019t cost you anything, and you\u2019re not obligated to anything. Yes, it\u2019s for real: you get 50% of the revenue from anybody you invite. Naya is free for everybody, forever. Naya Power, Naya Pro and"
+   },
+   "fail": {
+    "hidden": true,
+    "text": ""
+   },
+   "cert": {
+    "hidden": false,
+    "text": "Certificate N\u00ba 000947"
+   },
+   "world": {
+    "hidden": false,
+    "text": "NSee my world \u2192"
+   },
+   "retry": {
+    "hidden": true,
+    "text": "NTry again \u2192"
+   },
+   "link": {
+    "hidden": false,
+    "text": "fix6nova2.nayanet.app"
+   }
+  }
+ },
+ {
+  "ev": "endgrid_orb",
+  "tag": "fix6nova2",
+  "orb": {
+   "buttons": [
+    {
+     "id": "fpWalkWorld",
+     "label": "NSee my world \u2192",
+     "btn": {
+      "x": 31,
+      "w": 328
+     },
+     "orb": {
+      "x": 38,
+      "w": 32,
+      "right": 70
+     },
+     "textX": 80,
+     "orbBesideLabel": true
+    },
+    {
+     "id": "fpWalkPricing",
+     "label": "NChoose plan \u2192",
+     "btn": {
+      "x": 31,
+      "w": 163
+     },
+     "orb": {
+      "x": 38,
+      "w": 32,
+      "right": 70
+     },
+     "textX": 80,
+     "orbBesideLabel": true
+    },
+    {
+     "id": "fpWalkHub",
+     "label": "NSmart hub \u2192",
+     "btn": {
+      "x": 196,
+      "w": 163
+     },
+     "orb": {
+      "x": 203,
+      "w": 32,
+      "right": 235
+     },
+     "textX": 245,
+     "orbBesideLabel": true
+    },
+    {
+     "id": "fpWalkRetry",
+     "label": "NTry again \u2192",
+     "btn": {
+      "x": 0,
+      "w": 0
+     },
+     "orb": {
+      "x": 0,
+      "w": 0,
+      "right": 0
+     },
+     "textX": 0,
+     "orbBesideLabel": true
+    },
+    {
+     "id": "fpWalkDash",
+     "label": "NDashboard \u2192",
+     "btn": {
+      "x": 31,
+      "w": 163
+     },
+     "orb": {
+      "x": 38,
+      "w": 32,
+      "right": 70
+     },
+     "textX": 80,
+     "orbBesideLabel": true
+    },
+    {
+     "id": "fpWalkInfoBtn",
+     "label": "NInfo",
+     "btn": {
+      "x": 196,
+      "w": 163
+     },
+     "orb": {
+      "x": 203,
+      "w": 32,
+      "right": 235
+     },
+     "textX": 245,
+     "orbBesideLabel": true
+    }
+   ],
+   "endBall": {
+    "x": 131.13999938964844,
+    "y": 674.7861328125,
+    "width": 127.71998596191406,
+    "height": 127.719970703125,
+    "top": 674.7861328125,
+    "right": 258.8599853515625,
+    "bottom": 802.506103515625,
+    "left": 131.13999938964844
+   },
+   "endBallW": "124px",
+   "endMarbleBg": "url(\"data:image/webp;base64,UklGRriZAABXRUJQVlA4IKyZAABwCQKd"
+  }
+ },
+ {
+  "ev": "end_geom",
+  "tag": "fix6nova2",
+  "geom": {
+   "phone": true,
+   "vw": {
+    "w": 390,
+    "h": 844
+   },
+   "scrollY": 0,
+   "phoneRect": {
+    "top": 8,
+    "bottom": 836,
+    "left": 12,
+    "right": 378,
+    "w": 366,
+    "h": 828
+   },
+   "innerRect": {
+    "top": 8,
+    "bottom": 836,
+    "left": 12,
+    "right": 378,
+    "w": 366,
+    "h": 828
+   },
+   "innerPadBottom": 816,
+   "footRect": {
+    "top": 676,
+    "bottom": 808,
+    "left": 27,
+    "right": 363,
+    "w": 336,
+    "h": 132
+   },
+   "ballRect": {
+    "top": 675,
+    "bottom": 802,
+    "left": 131,
+    "right": 259,
+    "w": 128,
+    "h": 128
+   },
+   "wholeInViewport": true,
+   "wholeInInner": true,
+   "clipBy": "none"
+  }
+ },
+ {
+  "ev": "answers_dump",
+  "tag": "fix6nova2",
+  "ans": {
+   "keys": [
+    "province",
+    "city",
+    "country",
+    "live",
+    "age",
+    "language",
+    "age_lang",
+    "gender",
+    "faith",
+    "ethnicity",
+    "artists",
+    "brand",
+    "music",
+    "hobby",
+    "loveelse",
+    "favorites",
+    "sport",
+    "team",
+    "sports",
+    "skills",
+    "industry",
+    "skillselse",
+    "connectown",
+    "connect",
+    "cats",
+    "cats_subs",
+    "motto",
+    "vision",
+    "goal",
+    "mission",
+    "love",
+    "dontlove",
+    "thing",
+    "promise",
+    "gift",
+    "benefit",
+    "unique",
+    "work",
+    "education",
+    "experience",
+    "achievements",
+    "values",
+    "stand",
+    "values_stand",
+    "usefor",
+    "nayanet1",
+    "nayanet2"
+   ],
+   "nkeys": 47,
+   "idx": 25,
+   "reveal": true,
+   "failText": "",
+   "failHidden": true
+  }
+ },
+ {
+  "ev": "endgrid_wrap",
+  "tag": "fix6nova2",
+  "wrap": [
+   {
+    "id": "fpWalkWorld",
+    "label": "See my world \u2192",
+    "w": 328,
+    "scrollW": 326,
+    "clientW": 326,
+    "textLines": 1,
+    "wraps": false
+   },
+   {
+    "id": "fpWalkPricing",
+    "label": "Choose plan \u2192",
+    "w": 163,
+    "scrollW": 161,
+    "clientW": 161,
+    "textLines": 1,
+    "wraps": false
+   },
+   {
+    "id": "fpWalkHub",
+    "label": "Smart hub \u2192",
+    "w": 163,
+    "scrollW": 161,
+    "clientW": 161,
+    "textLines": 1,
+    "wraps": false
+   },
+   {
+    "id": "fpWalkRetry",
+    "label": "Try again \u2192",
+    "w": 0,
+    "scrollW": 0,
+    "clientW": 0,
+    "textLines": 0,
+    "wraps": false
+   },
+   {
+    "id": "fpWalkDash",
+    "label": "Dashboard \u2192",
+    "w": 163,
+    "scrollW": 161,
+    "clientW": 161,
+    "textLines": 1,
+    "wraps": false
+   },
+   {
+    "id": "fpWalkInfoBtn",
+    "label": "Info",
+    "w": 163,
+    "scrollW": 161,
+    "clientW": 161,
+    "textLines": 1,
+    "wraps": false
+   }
+  ]
+ },
+ {
+  "ev": "tapped_smart_hub",
+  "tag": "fix6nova2"
+ },
+ {
+  "ev": "hub_landing_url",
+  "tag": "fix6nova2",
+  "url": "https://naya-proof-host.nayapower.workers.dev/?file=TEAM-NITRO%2Fhub-unified-20261124%2Fr23%2Fhub-unified-R23-CANDIDATE.html&ref=hub-unified-20261124-r23&cb=5a1dfdec45ec66a704fe324b7d8a1ba8986304cd&name=Fix6nova2&alias=fix6nova2&cert=000947&country=Canada&age=25%E2%80%9334&gender=Male&faith=Christianity&ethnicity=White&language=English&loves=Nike%2C%20Rock%2C%20Jazz%2C%20Queen%2C%20Gardening%2C%20sunsets%20and%20good%20books&skills=Technology%2C%20AI&goal=Build%20the%20new%20internet"
+ },
+ {
+  "ev": "hub_probe",
+  "tag": "fix6nova2",
+  "hub": {
+   "url": "https://naya-proof-host.nayapower.workers.dev/?file=TEAM-NITRO%2Fhub-unified-20261124%2Fr23%2Fhub-unified-R23-CANDIDATE.html&ref=hub-unified-20261124-r23&cb=5a1dfdec45ec66a704fe324b7d8a1ba8986304cd&cert=000947&country=Canada&age=25%E2%80%9334&gender=Male&faith=Christianity&ethnicity=White&language=English&loves=Nike%2C+Rock%2C+Jazz%2C+Queen%2C+Gardening%2C+sunsets+and+good+books&skills=Technology%2C+AI&goal=Build+the+new+internet#/hub",
+   "hasName": true,
+   "hasAlias": false,
+   "hasCanada": false,
+   "hasTech": false,
+   "hasGoal": false,
+   "hasAge": false,
+   "textLen": 4280,
+   "ls": {
+    "naya.hub.demo.age-range": "25\u201334",
+    "naya.hub.demo.gender": "Male",
+    "naya.hub.demo.where": "Canada",
+    "naya.hub.demo.faith": "Christianity",
+    "naya.hub.demo.language": "English",
+    "naya.hub.demo.loves": "Nike, Rock, Jazz, Queen, Gardening, sunsets and good books",
+    "naya.hub.demo.skills": "Technology, AI",
+    "naya.hub.demo.goal": "Build the new internet",
+    "nayanet_smart_name": "Fix6nova2",
+    "nayanet_smart_alias": "fix6nova2",
+    "naya_walkthrough_identity": "{\"name\":\"Fix6nova2\",\"alias\":\"fix6nova2\",\"cert\":\"000947\",\"answers\":{\"country\":\"Canada\",\"ageRange\":\"25\u201334\",\"gender\":\"Male\",\"faith\":\"Christianity\",\"ethnicity\":\"White\",\"nationality\":\"\",\"language\":\"English\",\"loves\":[\"Nike\",\"Rock\",\"Jazz\",\"Queen\",\"Gardening\",\"sunsets and good books\"],\"skills\":[\"Technology\",\"AI\"],\"goal\":\"Build the new internet\"},\"fromWalkthrough\":true}"
+   },
+   "aboutHit": true,
+   "skillsHit": true,
+   "settingsHit": true
+  }
+ },
+ {
+  "ev": "hub_tabs_skipped_fix6",
+  "tag": "fix6nova2",
+  "note": "tabs proven by checker run 3; this round needs landing + back only"
+ },
+ {
+  "ev": "back_to_end",
+  "tag": "fix6nova2",
+  "end2": {
+   "endVis": true,
+   "endImgs": [
+    {
+     "src": "orkers.dev/naya-emblem-cut.png",
+     "complete": true,
+     "natW": 1800
+    },
+    {
+     "src": "power.workers.dev/agmt-b06.png",
+     "complete": true,
+     "natW": 1254
+    }
+   ],
+   "brokenImgs": 35,
+   "brokenSample": [
+    "",
+    "",
+    "8743e1868400bb8ae4f650b536ab9cbace036786",
+    "c7d274c3ba51e1d4e30f09020d99fd95f5120e10",
+    "c09b827c3d703ba0da290b8f55f131f727a8526d",
+    "2a3134b69f793e455da62e3fa6485b2cb79bea92",
+    "c7d274c3ba51e1d4e30f09020d99fd95f5120e10",
+    "c01d71025d34abf8379bab5b7eb13bfa9204964a",
+    "240f45440fdd8bfa6c68168e83d8978f28feeee6",
+    "c7d274c3ba51e1d4e30f09020d99fd95f5120e10"
+   ]
+  }
+ },
+ {
+  "ev": "d4_broken_srcs",
+  "tag": "fix6nova2",
+  "d4": {
+   "total": 444,
+   "brokenN": 35,
+   "broken": [
+    {
+     "src": "",
+     "complete": true,
+     "natW": 0,
+     "requested": false,
+     "inViewport": false,
+     "loading": null,
+     "top": 0
+    },
+    {
+     "src": "",
+     "complete": true,
+     "natW": 0,
+     "requested": false,
+     "inViewport": false,
+     "loading": null,
+     "top": 0
+    },
+    {
+     "src": "royal-unfolding-20261115&cb=8743e1868400bb8ae4f650b536ab9cbace036786",
+     "complete": false,
+     "natW": 1408,
+     "requested": false,
+     "inViewport": false,
+     "loading": null,
+     "top": 0
+    },
+    {
+     "src": "royal-unfolding-20261115&cb=c7d274c3ba51e1d4e30f09020d99fd95f5120e10",
+     "complete": false,
+     "natW": 0,
+     "requested": false,
+     "inViewport": false,
+     "loading": null,
+     "top": 0
+    },
+    {
+     "src": "royal-unfolding-20261115&cb=c09b827c3d703ba0da290b8f55f131f727a8526d",
+     "complete": false,
+     "natW": 0,
+     "requested": false,
+     "inViewport": false,
+     "loading": null,
+     "top": 0
+    },
+    {
+     "src": "royal-unfolding-20261115&cb=2a3134b69f793e455da62e3fa6485b2cb79bea92",
+     "complete": false,
+     "natW": 1672,
+     "requested": false,
+     "inViewport": false,
+     "loading": null,
+     "top": 0
+    },
+    {
+     "src": "royal-unfolding-20261115&cb=c7d274c3ba51e1d4e30f09020d99fd95f5120e10",
+     "complete": false,
+     "natW": 0,
+     "requested": false,
+     "inViewport": false,
+     "loading": null,
+     "top": 0
+    },
+    {
+     "src": "royal-unfolding-20261115&cb=c01d71025d34abf8379bab5b7eb13bfa9204964a",
+     "complete": false,
+     "natW": 0,
+     "requested": false,
+     "inViewport": false,
+     "loading": null,
+     "top": 0
+    },
+    {
+     "src": "royal-unfolding-20261115&cb=240f45440fdd8bfa6c68168e83d8978f28feeee6",
+     "complete": false,
+     "natW": 0,
+     "requested": false,
+     "inViewport": false,
+     "loading": null,
+     "top": 0
+    },
+    {
+     "src": "royal-unfolding-20261115&cb=c7d274c3ba51e1d4e30f09020d99fd95f5120e10",
+     "complete": false,
+     "natW": 0,
+     "requested": false,
+     "inViewport": false,
+     "loading": null,
+     "top": 0
+    },
+    {
+     "src": "royal-unfolding-20261115&cb=39c7f0ce4222d853d676d1ea5138569ed182b209",
+     "complete": false,
+     "natW": 0,
+     "requested": false,
+     "inViewport": false,
+     "loading": null,
+     "top": 0
+    },
+    {
+     "src": "royal-unfolding-20261115&cb=f79a7a665d99466583c017aa410cdaad6fbd8fa7",
+     "complete": false,
+     "natW": 0,
+     "requested": false,
+     "inViewport": false,
+     "loading": null,
+     "top": 0
+    },
+    {
+     "src": "royal-unfolding-20261115&cb=c7d274c3ba51e1d4e30f09020d99fd95f5120e10",
+     "complete": false,
+     "natW": 0,
+     "requested": false,
+     "inViewport": false,
+     "loading": null,
+     "top": 0
+    },
+    {
+     "src": "royal-unfolding-20261115&cb=c3cd3d9caf778a0b9e0fcf122b3a780030107f76",
+     "complete": false,
+     "natW": 0,
+     "requested": false,
+     "inViewport": false,
+     "loading": null,
+     "top": 0
+    },
+    {
+     "src": "royal-unfolding-20261115&cb=b632e282d389f75fa075013a34fb91e630f27bd8",
+     "complete": false,
+     "natW": 0,
+     "requested": false,
+     "inViewport": false,
+     "loading": null,
+     "top": 0
+    },
+    {
+     "src": "royal-unfolding-20261115&cb=c7d274c3ba51e1d4e30f09020d99fd95f5120e10",
+     "complete": false,
+     "natW": 0,
+     "requested": false,
+     "inViewport": false,
+     "loading": null,
+     "top": 0
+    },
+    {
+     "src": "royal-unfolding-20261115&cb=6fa4c1a28c196429f8c2e325de695a31f16cd06b",
+     "complete": false,
+     "natW": 0,
+     "requested": false,
+     "inViewport": false,
+     "loading": null,
+     "top": 0
+    },
+    {
+     "src": "royal-unfolding-20261115&cb=a79d40530752b470c8eec3a2ca5f95d0d7b25a83",
+     "complete": false,
+     "natW": 0,
+     "requested": false,
+     "inViewport": false,
+     "loading": null,
+     "top": 0
+    },
+    {
+     "src": "royal-unfolding-20261115&cb=c7d274c3ba51e1d4e30f09020d99fd95f5120e10",
+     "complete": false,
+     "natW": 0,
+     "requested": false,
+     "inViewport": false,
+     "loading": null,
+     "top": 0
+    },
+    {
+     "src": "royal-unfolding-20261115&cb=f04d0846597c616fbe3da3d86f91a3a558247e40",
+     "complete": false,
+     "natW": 0,
+     "requested": false,
+     "inViewport": false,
+     "loading": null,
+     "top": 0
+    },
+    {
+     "src": "royal-unfolding-20261115&cb=c7d274c3ba51e1d4e30f09020d99fd95f5120e10",
+     "complete": false,
+     "natW": 0,
+     "requested": false,
+     "inViewport": false,
+     "loading": null,
+     "top": 0
+    },
+    {
+     "src": "royal-unfolding-20261115&cb=00ea37ad9e03cc5da2b7ba352b0f3d988e31da5a",
+     "complete": false,
+     "natW": 0,
+     "requested": false,
+     "inViewport": false,
+     "loading": null,
+     "top": 0
+    },
+    {
+     "src": "royal-unfolding-20261115&cb=c7d274c3ba51e1d4e30f09020d99fd95f5120e10",
+     "complete": false,
+     "natW": 0,
+     "requested": false,
+     "inViewport": false,
+     "loading": null,
+     "top": 0
+    },
+    {
+     "src": "royal-unfolding-20261115&cb=65acfcf883f32d53dfabdae0f67432d0a51bc8ef",
+     "complete": false,
+     "natW": 0,
+     "requested": false,
+     "inViewport": false,
+     "loading": null,
+     "top": 0
+    },
+    {
+     "src": "royal-unfolding-20261115&cb=c7d274c3ba51e1d4e30f09020d99fd95f5120e10",
+     "complete": false,
+     "natW": 0,
+     "requested": false,
+     "inViewport": false,
+     "loading": null,
+     "top": 0
+    },
+    {
+     "src": "agmt-unfold-16.jpg",
+     "complete": false,
+     "natW": 0,
+     "requested": false,
+     "inViewport": false,
+     "loading": "lazy",
+     "top": 0
+    },
+    {
+     "src": "agmt-unfold-11.jpg",
+     "complete": false,
+     "natW": 0,
+     "requested": false,
+     "inViewport": false,
+     "loading": "lazy",
+     "top": 0
+    },
+    {
+     "src": "agmt-unfold-00.jpg",
+     "complete": false,
+     "natW": 0,
+     "requested": false,
+     "inViewport": false,
+     "loading": "lazy",
+     "top": 0
+    },
+    {
+     "src": "agmt-unfold-15.jpg",
+     "complete": false,
+     "natW": 0,
+     "requested": false,
+     "inViewport": false,
+     "loading": "lazy",
+     "top": 0
+    },
+    {
+     "src": "agmt-unfold-20.jpg",
+     "complete": false,
+     "natW": 0,
+     "requested": false,
+     "inViewport": false,
+     "loading": "lazy",
+     "top": 0
+    },
+    {
+     "src": "agmt-unfold-01.jpg",
+     "complete": false,
+     "natW": 0,
+     "requested": false,
+     "inViewport": false,
+     "loading": "lazy",
+     "top": 0
+    },
+    {
+     "src": "agmt-unfold-13.jpg",
+     "complete": false,
+     "natW": 0,
+     "requested": false,
+     "inViewport": false,
+     "loading": "lazy",
+     "top": 0
+    },
+    {
+     "src": "",
+     "complete": true,
+     "natW": 0,
+     "requested": false,
+     "inViewport": false,
+     "loading": null,
+     "top": 0
+    },
+    {
+     "src": "",
+     "complete": true,
+     "natW": 0,
+     "requested": false,
+     "inViewport": false,
+     "loading": null,
+     "top": 0
+    },
+    {
+     "src": "",
+     "complete": true,
+     "natW": 0,
+     "requested": false,
+     "inViewport": false,
+     "loading": null,
+     "top": 0
+    }
+   ],
+   "endImgs": [
+    {
+     "src": "orkers.dev/naya-emblem-cut.png",
+     "complete": true,
+     "natW": 1800
+    },
+    {
+     "src": "power.workers.dev/agmt-b06.png",
+     "complete": true,
+     "natW": 1254
+    }
+   ]
+  }
+ },
+ {
+  "ev": "reload_after_complete",
+  "tag": "fix6nova2",
+  "end": {
+   "endVis": true,
+   "title": "Congratulations, you\u2019re hired",
+   "certText": "Certificate N\u00ba 000947",
+   "link": "fix6nova2.nayanet.app"
+  }
+ },
+ {
+  "ev": "reload_after_complete_settled",
+  "tag": "fix6nova2",
+  "end": {
+   "certText": "Certificate N\u00ba 000947",
+   "link": "fix6nova2.nayanet.app"
+  }
+ },
+ {
+  "ev": "tapped_dashboard",
+  "tag": "fix6nova2"
+ },
+ {
+  "ev": "dashboard_landing_url",
+  "tag": "fix6nova2",
+  "url": "https://naya-proof-host.nayapower.workers.dev/?file=TEAM-NITRO%2Fdashboard-rebuild-20261128%2Fdashboard-rebuild.html&ref=dashboard-rebuild-20261128&cb=640bcb280151aa1bd2acfb75677b752697e8f4a0c6820d5308b99a449c80bcf7"
+ }
+]
