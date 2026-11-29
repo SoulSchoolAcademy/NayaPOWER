@@ -16300,7 +16300,7 @@ function paintOrb(orb, color){
 
 /* --- D1: top pills whole at 390 — inset by the royal frame (32px), share one row, wrap to two lines. --- */
 @media (max-width:640px){
-  #ovSecondRow{margin-left:32px!important;margin-right:32px!important;flex-wrap:wrap!important;}
+  #ovSecondRow{margin-left:0!important;margin-right:0!important;left:32px!important;right:32px!important;width:auto!important;flex-wrap:wrap!important;}
   .ov-second-row .ml-qa-item,.ov-second-row .ml-compose-top{flex:1 1 0!important;min-width:0!important;max-width:none!important;min-height:84px!important;}
   /* N2: Compose pill is a column — orb ABOVE the label, centred, never on top of it. */
   .ov-second-row .ml-compose-top{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:8px!important;}
@@ -16312,13 +16312,13 @@ function paintOrb(orb, color){
    Compress the composer so the list grows past a whole bubble; padding-bottom 120px was
    actively cutting the last bubble (visible = listH - pb), so it drops to 8px. --- */
 #nmReader .nm-composer{padding:8px 12px 10px!important;}
-#nmReader #nmMsgBody{height:48px!important;min-height:48px!important;margin-bottom:8px!important;}
-#nmReader .nm-composer .nm-sendrow{gap:6px!important;}
+#nmReader #nmMsgBody{height:48px!important;min-height:48px!important;margin-bottom:4px!important;}
+#nmReader .nm-composer .nm-sendrow{gap:4px!important;margin-top:0!important;margin-bottom:0!important;}
 #nmReader .nm-composer .nm-sendrow .nm-icon{width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;}
 #nmReader .nm-composer .nm-sendrow .nm-mic{width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;}
 #nmReader .nm-composer .nm-sendrow .fx8-attach-btn{flex:none!important;white-space:nowrap!important;padding:6px 10px!important;min-height:36px!important;}
-#nmReader .nm-composer .nm-sendrow .nm-btn{flex:1 1 100%!important;min-height:48px!important;}
-#nmReader #nmMsgList{padding-bottom:8px!important;}
+#nmReader .nm-composer .nm-sendrow .nm-btn{flex:1 1 100%!important;height:48px!important;min-height:48px!important;padding-top:0!important;padding-bottom:0!important;}
+#nmReader #nmMsgList{padding-bottom:4px!important;margin-top:0!important;}
 #nmReader #nmMsgList .nm-bubble{padding:14px 16px 10px!important;margin-bottom:10px!important;}
 
 /* --- D6: the ACTIVE toggle carries the gradient; the inactive one is plain. The ::after
@@ -16349,7 +16349,7 @@ body{background:radial-gradient(130% 90% at 50% 0%,#2d1f11 0%,#17100a 55%,#05060
 .fx28-roundbtn:active{transform:scale(.97)!important;}
 
 /* --- B1: the composer label is visible — it carries the Mail ID. --- */
-#nmReader .nm-composer>label{display:block!important;visibility:visible!important;font-size:17px!important;color:#ffffff!important;margin:0 0 8px!important;}
+#nmReader .nm-composer>label{display:block!important;visibility:visible!important;font-size:17px!important;line-height:1.3!important;color:#ffffff!important;margin:0 0 4px!important;padding:0!important;}
 /* --- B8: SEND pulses gold after an attach so the eye finds it. --- */
 @keyframes fx28-pulse{0%{box-shadow:0 0 0 0 rgba(212,160,23,.7);}100%{box-shadow:0 0 0 14px rgba(212,160,23,0);}}
 #fx23-send.fx28-pulse{animation:fx28-pulse 1s ease-out 2!important;}
@@ -16388,7 +16388,7 @@ function fx28RevealCard(){
       if(t.length > bestLen){ bestLen = t.length; best = c; }
     }
   });
-  if(best && bestLen >= 150){
+  if(best && bestLen >= 100){
     var t = best.textContent || '';
     if(t.indexOf('FULL HISTORY') === -1 && t.indexOf('EVERYTHING WE KNOW') === -1){
       if(!best.classList.contains('fx28-ready')){
