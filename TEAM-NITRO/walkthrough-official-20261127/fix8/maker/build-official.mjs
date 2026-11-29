@@ -245,6 +245,22 @@ once('fix2-img-retry', '<link rel="preload" as="image" href="/agmt-b06.png" fetc
 once('fix3-vault-key-helper', "  function complete(){\n", "  function complete(){\n    /* FIX3 (alignment 2026-11-28) — the certificate lane's server-side credential: the device key minted when this device claimed the alias (nayanet_vault_key, same origin). Empty when the claim happened elsewhere — the name branch still covers that. */\n    function vaultKey(){ try { return localStorage.getItem('nayanet_vault_key') || ''; } catch(e){ return ''; } }\n");
 once('fix3-complete-device-key', "body: JSON.stringify({alias: S.alias, name: pname, answers: S.answers, topics: S.topics})", "body: JSON.stringify({alias: S.alias, name: pname, answers: S.answers, topics: S.topics, device_key: vaultKey() || undefined})");
 once('fix3-me-device-key', "body: JSON.stringify({alias: S.alias, name: pname})", "body: JSON.stringify({alias: S.alias, name: pname, device_key: vaultKey() || undefined})");
+// FIX4 (walkthrough alignment 2026-11-29) — GO TIME, walkthrough 7 -> 10.
+// D3 resume + FIX3 defect 2 (back from Hub loses the end screen): the walk
+// saves S.idx on every step and restores it; a completed walk (S.reveal)
+// re-opens on the end screen. A different alias starts fresh — the saved
+// answers, step and reveal belong to the previous citizen, never the new
+// one. D4 count: a step counts when the citizen PASSED it — the three info
+// steps (benefit, nayanet1, nayanet2) carry no answer by design, and the
+// walk's contract is "click forward to advance, enter or not", so 23 of
+// 26 was the count lying, not the citizen skipping. Double-tap guard:
+// one finish per tap on the last step's ball (two POSTs, two finish()
+// runs, otherwise); retry still works because finish() clears the flag.
+once('fix4-resume-restore-idx', "      if (saved.alias) S.alias = saved.alias;\n", "      if (saved.alias) S.alias = saved.alias;\n      if (saved.idx != null) S.idx = saved.idx;\n");
+once('fix4-alias-reset', "  if (alias) S.alias = alias;\n", "  /* FIX4 — a different alias starts fresh: the saved answers, step and reveal belong to the previous citizen, never the new one. */\n  if (alias && S.alias && S.alias !== alias) { S.answers = {}; S.topics = []; S.reveal = null; S.idx = 0; }\n  if (alias) S.alias = alias;\n");
+once('fix4-count-passed', "      QUESTIONS.forEach(function(q){ if (S.answers && S.answers[q.key]) answered++; });", "      /* FIX4 (D4) — a step counts when the citizen PASSED it: the three info steps (benefit, nayanet1, nayanet2) carry no answer by design, and the walk's contract is 'click forward to advance, enter or not'. */\n      QUESTIONS.forEach(function(q){ if (S.answers && (q.key in S.answers)) answered++; });");
+once('fix4-complete-guard', "  function complete(){\n    /* FIX3 (alignment 2026-11-28)", "  var __completing = false;\n  function complete(){\n    /* FIX4 — one finish per tap: a double-tap on the last step's ball must not fire complete() twice. Retry still works — finish() clears the flag. */\n    if (__completing) return; __completing = true;\n    /* FIX3 (alignment 2026-11-28)");
+once('fix4-complete-reset', "      if (done) return; done = true;\n", "      if (done) return; done = true; __completing = false;\n");
 // FIX7 (2026-11-28 ~11:00 MST, Shawn's voice-call orders D1–D7):
 // D1 the ORIGINAL N on the portal — byte-identical to Settings fix13
 // naya-ball-512.webp (39,360 B, sha d5890238…, already the ball the
@@ -396,6 +412,13 @@ assert('FIX3 NO LEAK: the family CSS header lives INSIDE a <style> block, never 
 assert('FIX3 family orb renders: marble ball CSS present with the stone (byte-identical marble is the vault .marble rule)', s.includes('.orb .marble{') && s.includes('var(--graphite)') && s.includes('function makeOrb') && s.includes('data-orb="n"'));
 assert('FIX3 mics ONLY on free-text fields: the mic-head is gated to t:text, never on a dropdown', s.includes("var _lab = (f.t === 'text') ? d.querySelector('label') : null;") && !s.includes('FIX7 D5 — dictation on every field'));
 assert('FIX3 server-side certification: complete() + verifyWorld carry the certificate device key; no cert value is invented', s.includes('function vaultKey()') && s.includes("localStorage.getItem('nayanet_vault_key')") && s.includes('device_key: vaultKey() || undefined') && (s.match(/device_key: vaultKey\(\) \|\| undefined/g) || []).length === 2);
+assert('FIX4 resume: engine saves S.idx on render + collect, restore reads it, load resumes at the saved step or re-verifies a completed walk', s.includes('FIX4-RESUME (D3)') && s.includes('S.idx = idx;') && s.includes('if (saved.idx != null) S.idx = saved.idx;') && s.includes('if (S.reveal) {') && s.includes("idx = S.idx; render(false);"));
+assert('FIX4 a different alias starts fresh (saved answers/step/reveal never leak to the next citizen)', s.includes('if (alias && S.alias && S.alias !== alias) { S.answers = {}; S.topics = []; S.reveal = null; S.idx = 0; }'));
+assert('FIX4 count: a step counts when the citizen PASSED it (info steps carry no answer by design) — 26 of 26 on a completed walk', s.includes('(q.key in S.answers)') && !s.includes("QUESTIONS.forEach(function(q){ if (S.answers && S.answers[q.key]) answered++; })"));
+assert('FIX4 one finish per tap: complete() double-tap guard set + cleared in finish()', s.includes('var __completing = false;') && s.includes('if (__completing) return; __completing = true;') && s.includes('if (done) return; done = true; __completing = false;'));
+assert('FIX4 end-grid labels never wrap: Choose plan arrow stays on one line (family button verbatim, grid-only nowrap + trimmed right padding)', s.includes('.fp-walk-endgrid .btn-obs{white-space:nowrap;padding-right:12px}') && s.includes('padding:6px 20px 6px 6px;'));
+const idHtml = readFileSync(LANE + 'identity-consolidated.html', 'utf8');
+assert('FIX4 cert page says so on a dropped availability check (error state, ENTER stays live) instead of sitting silent', idHtml.includes("else if (state==='error') status.textContent = 'Couldn\\u2019t check just now") && idHtml.includes("setAliasState('error', alias)"));
 assert('FIX5 cascade: country->province->city, hidden until chosen, chosen lifts in its OWN colour going down', s.includes('cascadeFrom') && s.includes('cascadeMap') && s.includes('bd-cascade-hidden') && s.includes('bd-chosen') && s.includes('"id":"province","t":"select"') && s.includes('"id":"city","t":"select"') && s.includes('wireCascade'));
 assert('FIX4 cascade fix: unchosen select saves empty (no placeholder text), parent/own listeners on separate flags', s.includes("if (!selC.value) return '';") && s.includes("if (!el.value) return '';") && s.includes('_bdParentWired') && s.includes('_bdOwnWired') && s.includes("if (saved === 'Choose…') saved = '';"));
 // FIX2 FAMILY SUPERSEDES FIX4's ball: the Settings ring / spin layer /

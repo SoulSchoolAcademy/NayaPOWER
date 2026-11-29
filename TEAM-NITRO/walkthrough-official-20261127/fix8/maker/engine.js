@@ -65,6 +65,10 @@
   }
   function collectPhone(phone, step){
     if (!phone || !step) return '';
+    /* FIX4-RESUME (D3): the step you are on saves with the answers, so a
+       reload resumes here instead of at step 1. Set before every save()
+       below — collectPhone runs on every advance and back. */
+    S.idx = idx;
     if (step.video) { S.answers[step.key] = ''; save(); return ''; }
     if (step.info) { S.answers[step.key] = ''; save(); return ''; }
     if (step.fields) {
@@ -627,6 +631,9 @@
     }
   }
   function render(scroll){
+    /* FIX4-RESUME (D3): the step you land on saves, so a reload resumes
+       here. (collectPhone saves it too, on the way out of a step.) */
+    S.idx = idx; save();
     singleEl.querySelectorAll('video').forEach(function(v){ try { v.pause(); v.removeAttribute('src'); v.load(); } catch(e){} });
     singleEl.innerHTML = '';
     var step = QUESTIONS[idx];
@@ -683,4 +690,25 @@
   /* NO SKIP — his ~10:41 count: no skip button anywhere. They click forward
      to advance, enter or not. The fpWalkSkip element stays in the DOM hidden
      (finish() still touches it); there is no skip handler and no skip pill. */
-  render(false);
+  /* FIX4-RESUME (D3) + BACK-FROM-HUB (FIX3 defect 2): where the walk
+     opens is decided by the SAVED walk, not always step 1.
+     - S.reveal set (complete() succeeded before, same alias): the
+       citizen already finished. Show the end phone at once — its hired
+       copy is baked into the section — and re-verify in the background
+       via complete(); finish() fills the link/cert lines and corrects
+       the state if the world no longer verifies. Never step 1 again,
+       and never a re-walk. This is also what a back-navigation from
+       the Hub lands on.
+     - S.idx set (mid-walk reload): resume at the saved step, answers
+       intact — buildFields restores every field from S.answers.
+     - Otherwise: step 1, as before. */
+  if (S.reveal) {
+    var __endPh = document.getElementById('bdEndPhone'); if (__endPh) __endPh.hidden = false;
+    var __endIn = document.getElementById('fpWalkEnd'); if (__endIn) __endIn.hidden = false;
+    var __single = document.getElementById('bdSingle'); if (__single) __single.hidden = true;
+    complete();
+  } else if (typeof S.idx === 'number' && S.idx > 0 && S.idx < QUESTIONS.length) {
+    idx = S.idx; render(false);
+  } else {
+    render(false);
+  }

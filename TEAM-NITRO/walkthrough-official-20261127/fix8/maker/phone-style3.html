@@ -299,6 +299,13 @@
    renders at the family's 13.5px Manrope — the family's button text —
    while every other walkthrough text keeps the 25/19/17 scale.) */
 .fp-walk-endgrid .fp-walk-enter,.fp-walk-endgrid .fp-walk-navbtn{width:100%;min-width:0}
+/* FIX4 (alignment 2026-11-29) — "Choose plan →" wrapped: the family button
+   is 13.5px Manrope with a 32px orb + 10px gap + 26px padding, and the 1fr
+   grid column is ~162px at 390 — "Choose plan →" needs ~168px, so the
+   arrow dropped to a second line. The family rule stays verbatim; in this
+   grid only, the label never wraps and the right padding trims 20px -> 12px
+   to buy the missing 8px. Orb, gap and font untouched. */
+.fp-walk-endgrid .btn-obs{white-space:nowrap;padding-right:12px}
 #fpWalkEnd .fp-walk-enter[hidden]{display:none!important}
 @media (max-width:860px){
   /* FIX5 — the frame STAYS visible at phone width (fix4 D2): the phone

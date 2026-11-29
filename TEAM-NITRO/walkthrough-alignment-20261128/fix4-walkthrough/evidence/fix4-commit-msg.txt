@@ -1,0 +1,64 @@
+Walkthrough alignment FIX4 — GO TIME, 7 to 10: resume, the true count, one finish per tap, no wrap
+
+Shawn's order (voice call 2026-11-28 ~23:59–2026-11-29 ~00:04 MST):
+take the walkthrough from 7 to 10 out of 10 and don't stop until it is
+10 — functioning, aligned, flawless to the eye. FIX3 had landed the
+three priority fixes (real family N, leak gone, mics off dropdowns) and
+filed d4cc466a; three defects stood, plus two carried ones. FIX4
+closes all five, proven by a fresh identity in the browser.
+
+- RESUME (FIX2 D3): a reload mid-walk resumed at step 1. The walk now
+  saves S.idx on every render and every collect, restores it on load,
+  and resumes at the saved step with answers intact (fields rebuild
+  from S.answers). Proved: reload on favorites returns to favorites
+  with brand/hobby/loveelse retained.
+- BACK FROM HUB (FIX3 defect 2): after Hub tabs, back landed on step
+  1. A completed walk (S.reveal) now re-opens on the end phone at
+  once — its hired copy is baked into the section — and re-verifies
+  in the background via complete(); finish() fills the link/cert
+  lines. Proved: back from Hub shows the end screen; a reload after
+  completion shows it again, without re-walking.
+- A DIFFERENT ALIAS STARTS FRESH: the saved answers/step/reveal
+  belonged to the previous citizen. A new ?alias= now clears them
+  before the walk opens. (Test identities never leak into each other.)
+- COUNT (FIX2 D4): the finish line said 23 of 26. The three info
+  steps (benefit, nayanet1, nayanet2) carry no answer by design, and
+  the walk's contract is "click forward to advance, enter or not" —
+  the count was lying, not the citizen skipping. A step now counts
+  when the citizen PASSED it (q.key in S.answers): 26 of 26 on a
+  completed walk. Proved by the answers dump (26 keys, including
+  benefit/nayanet1/nayanet2).
+- ONE FINISH PER TAP (FIX3 defect 1, root cause named): the 18 "ball
+  click failed" errors were the PROBE looping past completion — the
+  phone hides when the end screen shows, and the driver kept clicking
+  a hidden ball. The walk itself finished on the first tap. But the
+  same shape is a real product gap: a double-tap on the last step
+  fired complete() twice. complete() now guards with __completing
+  (finish() clears it, so retry still works).
+- CHOOSE PLAN WRAP (FIX3 defect 3): "Choose plan →" wrapped its
+  arrow to a second line (162px column, ~168px of button). The family
+  rule stays verbatim; in this grid only, the label never wraps and
+  the right padding trims 20px -> 12px. Proved: every end-grid button
+  1 text line, scrollWidth == clientWidth.
+- CERT PAGE SAYS SO (found by the FIX4 claim retry): a dropped
+  availability check said NOTHING (empty status). It now says
+  "Couldn't check just now — the connection dropped. You can still
+  tap ENTER; we'll certify it there." — and the claim itself already
+  said so plainly with a retry button on failure.
+- CERT CLICK, BROWSER-PROVEN (the FIX3 gap, closed): the browser
+  claim failed twice with the availability check never returning.
+  Root cause, named by the probe's own request log:
+  net::ERR_CERT_AUTHORITY_INVALID — the VM's Chromium rejects the
+  Supabase TLS certificate through the localhost forwarder proxy. It
+  is a probe-environment failure, not a product failure (a real
+  phone validates the cert). With the probe browser's cert check
+  bypassed (probe-only flag, never a product change), the claim
+  lands in the browser: fresh alias fix4nova2, cert Nº 000941,
+  handoff ?walk=1&name=…&alias=…&cert=… — the whole chain in one
+  browser run.
+
+Build 111 PASS, 0 FAIL (6 new FIX4 asserts). Staged only, nothing live.
+Portal 47,470,610 B sha d10e1e161c22992215957f0bf35b3ed03c9703bde1e2be404985e8620d87dd14
+Worker cbf680f9d1ec80b03ad01c4ff243c4488abcc12a828de7579450fe5dd9a75179
+Identity 306,864 B sha 2ed6ae994e7b372ad00b6865ae4f78ca087080ef11b3c1dad76ad8328885d4a2
+Parent: FIX3 d4cc466ad373b5414345865c5cb40a4fe6a57690

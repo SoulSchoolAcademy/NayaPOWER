@@ -1,0 +1,172 @@
+v1 base 13901029 B sha256 88346f9d25906f0c70419057458e9a2f1890d52e736be9585dc0ec4c6158b863
+patched section: walk -> ONE phone per screen (official v4)
+family css 85789 B sha256 cb7bedc913a1 (Element Family, locked vault, literal)
+patched style: phone v1 -> official + family orb/button/boards (FIX3: family CSS INSIDE <style>, leak closed)
+pic vault 1_THE_VAULT.jpg 326889 B sha256 9f3e9536b388
+pic current 2_HOW_WE_SNYC.jpg 576540 B sha256 96da6648d3b8
+pic nano 3_NANOVERSE.jpg 365937 B sha256 25f55e4caf56
+pic works 4_HOW_IT_WORKS.jpg 442529 B sha256 78c694a1ce51
+pic smartvault 5_SMART_VAULT.jpg 521616 B sha256 287dd406818e
+pic match 6_AUTO_MATCH.jpg 415870 B sha256 28448bc8c59d
+pic org 7_AUTO_ORGINIZED.jpg 566171 B sha256 5e1846c41359
+pic pillars a3/a3903dafe3e9ee81ac66c6bb14104fdffcd7483550bd521a141f1c1ea6e538c4.png 2924933 B sha256 a3903dafe3e9
+pic motto c0/c017eea7acbc2527b07efa2e61e9233bd0fb61f793b45882c7a867c562a0a8b7.png 2349542 B sha256 c017eea7acbc
+pic love 77/7702f98780b5dec46e146997451f61a4172de44cd93dee9fe6ccf1da37a882da.png 3144243 B sha256 7702f98780b5
+pic dontlove f0/f0e21717d412807e5ad25bc58ded1b38be42a1b5f872ae27688c5c7daf1dfcef.png 2710055 B sha256 f0e21717d412
+pic unique b6/b6cfaacab406f5213c1893c6f305b1f910dc1428a78dcb413004e335b7db4bb2.png 3565345 B sha256 b6cfaacab406
+pic gift 42/4248188b4ea181ac848b727c30c7671c5243006cda8f62935241fcf2c2a5dae7.png 3665149 B sha256 4248188b4ea1
+pic work fa/fa45cb8958e4aa3832c2622936988e8955e620a4c40264a0cd5fc5d940f86cfb.png 3548134 B sha256 fa45cb8958e4
+video c86da39e….mp4 7368202 B sha256 c86da39ed136 (served from KV, not embedded)
+inserted family orb script: family-orb.js 12610 B sha256 149ad5f39cbe
+patched script: phone official + 14 harvested pictures + family orb (video served from KV)
+patched QUESTIONS: 18 v1 screens -> 25 official steps
+patched engine: trio group engine -> single-phone engine (official v4)
+patched finish-keeps-ball
+patched fix5-end-title
+patched fix5-end-progress
+patched fix5-ready-line
+patched fix5-hint-guard
+patched fix5-copy-listener-gone
+patched fix1-world-click
+patched fix1-hub-click
+patched fix1-jump-click
+patched fix5-biz-listener-gone
+patched fix5-space-listener-gone
+patched fix1-hero-preload
+patched fix1-hero-img
+patched fix2-hub-fallback-def
+patched fix2-world-click
+patched fix2-hub-click
+patched fix2-jump-click
+patched fix2-dash-click
+patched fix2-cert-line
+patched fix2-img-retry
+patched fix3-vault-key-helper
+patched fix3-complete-device-key
+patched fix3-me-device-key
+patched fix4-resume-restore-idx
+patched fix4-alias-reset
+patched fix4-count-passed
+patched fix4-complete-guard
+patched fix4-complete-reset
+FIX7 D1 right corner: red N 182452 B sha256 2a4b10fdf013 -> original N 39360 B sha256 d5890238d409
+patched FIX7 D1: right corner red N -> original N (byte-for-byte harvest)
+patched FIX7 D1 corner-aria
+patched FIX7 D1 corner-alt
+patched FIX7 D1 circle-aria
+patched FIX7 D1 circle-alt
+patched FIX7 D1: original N underneath, centred at the bottom
+patched fix7-d1-bottom-css
+PASS FIX4 phone present, ONE per screen (bdSingle, bd-phone, bd-inner, bd-ball, bd-foot, fpWalkNext, bdEndPhone)
+PASS FIX4 NO trio, NO grouping header (no bdTrio, no bdGroupProg, no Group-of-8 text)
+PASS FIX4 Settings frame verbatim (stage 393/852 + island + home bar + inner chrome + side buttons)
+PASS picture is a background layer (bd-bgpic absolute, never layout space)
+PASS no separate Enter button (ball is the only Enter)
+PASS NO Skip pill (hidden element, display:none, no handler)
+PASS finish() never hides the ball
+PASS 26 official steps in order (live..nayanet2, usefor after values_stand)
+PASS no v3 leftovers (model, age_gender, resume, achievements_values, standalone categories, industry_all, video)
+PASS values sits ONCE (values_stand only, no standalone values step)
+PASS age and gender are TWO phones (age_lang + gender), gender no default
+PASS FIX5 skills step: industry first, skills cascade from it, "or enter other skills" box at the bottom
+PASS FIX5 connect step is its own board, right after skills: own words, then dropdown, then categories dropdown
+PASS FIX5 hobby split: favorites ends at "what do you love", sport + team on the NEXT slide
+PASS FIX5 gift + education headlines in his words
+PASS FIX5 no "(optional)" anywhere
+PASS FIX5 dropdowns everywhere with a type-in option (language, faith, ethnicity, brand, hobby, sport, team)
+PASS FIX5 music is multi-select checkboxes — FIX7 D3: the checkboxes now live INSIDE the music dropdown (multisel)
+PASS FIX5 max 4 fields per slide (live 3, gender 3, favorites 4, sports 2, skills 3, connect 3, values_stand 2)
+PASS no name screen, no community/church question, no Spotify
+PASS no name/alias step (no country/province/city screens, no name key)
+PASS gender dropdown has NO default (empty first option)
+PASS FIX5 VIDEO OUT entirely: no video step, no YouTube, no in-phone video element
+PASS FIX5 "What is NayaNET?" is the last slide, in two parts, simplest words, Naya node not Neo, no "Nitro Speed"
+PASS picture map (vision=nano, goal=vault, mission=works, thing=org, promise=smartvault, connect=match, benefit=current, motto, love, dontlove, unique, gift, work, pillars)
+PASS 14 pictures embedded as data URIs
+PASS FIX5 end screen: "Congratulations, you're hired" title + hired message + affiliate note + share-plus beside the link, NO copy buttons
+PASS FIX5 end grid: World wide, Choose plan, then Smart Hub UNDER it, Dashboard, Personal only — no Business, no Space
+PASS FIX5 finish() itself carries the hired copy (the section alone cannot — finish() overwrites it)
+PASS FIX1 "See my world" goes STRAIGHT to the staged Hub R23 (no pricing sheet, no live Hub)
+PASS FIX1 identity carried into the Hub (query + localStorage, contract shape)
+PASS FIX2 SUPERSEDES FIX1 X-advance: the example X only closes the reveal (no advance, no onRevealExit anywhere)
+PASS FIX2 Hub door: CURRENT FIX1 cb everywhere, old cb gone, no bare Hub URL, answers ride in the URL
+PASS FIX2 Dashboard button goes to the STAGED Dashboard rebuild, never live
+PASS FIX2 deterministic phone frame: no 100dvh anywhere, stable 100vh heights
+PASS FIX2 poster reads whole: bgpic contain, pic-phase box starts below the I button
+PASS FIX2 reveal X stays visible: overlay above the I button, sticky X on a solid disc
+PASS FIX2 finish screen shows the cert number when supplied, hidden otherwise
+PASS FIX2 every image gets one retry (error listener + pageshow + load sweeps)
+PASS FIX2 FAMILY orb builder present: GLYPHS + makeOrb + buildOrbs + NayaOrb
+PASS FIX2 FAMILY orbs in the walk: ball + info + plus + chevR + 6 grid N orbs
+PASS FIX2 FAMILY no old ball/icon construction anywhere
+PASS FIX2 FAMILY boards: graphite + flowing edge + inner board on all three cards
+PASS FIX1 field steps run tighter so the last field sits fully in view
+PASS FIX1 hero image preloaded + one-time retry on first-load failure
+PASS FIX5 end Info button + in-frame guide that explains it all
+PASS live clock + FULL green battery, no battery number
+PASS FIX5 share replaces copy-out on the review screen
+PASS 8 style elements (7 R5 + 1 phone)
+PASS 12 script elements (9 R5 + 1 phone + 1 FIX2 image-retry head script + 1 FIX2 family orb script)
+PASS R5: hover-only menu intact
+PASS R5: ring intact (nayaSpectrum 78s)
+PASS R5: story intact, 27 slides
+PASS R5: nine eco-item destinations intact
+PASS R5: walk gating intact (?walk=1)
+PASS R5: complete() verify-before-declare intact
+PASS R5: certificate link intact
+PASS walk=1 scroll-into-view intact
+PASS walk engine is v5 (single phone, picture-first phases, ball takes you in then advances, no skip handler)
+PASS FIX5 inputs: obsidian black with depth, white board rim, per-field lit colours (purple/blue/green/gold), no white reveal card, no pink anywhere in the walk
+PASS FIX5 removals: no BLACK DIAMOND SERIES, no ENTER label, no YOUR WALKTHROUGH kicker, no step counters, no "Type your answer" hint
+PASS FIX5 picture-first flow: pic phase, 2.2s example rise, X to close, I button reopens, guide full-screen in frame
+PASS FIX5 lit sequence: country purple, province blue, city green, type-in gold (position order)
+PASS FIX5 options light in their OWN colour on hover and when picked, never all one colour
+PASS FIX5 frame stays visible at phone width (fix4 D2) — FIX2: stable 100vh height, not dynamic
+PASS FIX2 FAMILY ball press: family surge, no jewel press rule
+PASS FIX5 diamond: real faceted mini-diamond jewels (orbit + end), no flat glyph in the walk regions
+PASS FIX2 FAMILY ends: one obsidian button, Choose plan BEFORE Smart Hub (Hub UNDER pricing)
+PASS FIX3 NO LEAK: the family CSS header lives INSIDE a <style> block, never as raw page text (8 style blocks, family rules applied)
+PASS FIX3 family orb renders: marble ball CSS present with the stone (byte-identical marble is the vault .marble rule)
+PASS FIX3 mics ONLY on free-text fields: the mic-head is gated to t:text, never on a dropdown
+PASS FIX3 server-side certification: complete() + verifyWorld carry the certificate device key; no cert value is invented
+PASS FIX4 resume: engine saves S.idx on render + collect, restore reads it, load resumes at the saved step or re-verifies a completed walk
+PASS FIX4 a different alias starts fresh (saved answers/step/reveal never leak to the next citizen)
+PASS FIX4 count: a step counts when the citizen PASSED it (info steps carry no answer by design) — 26 of 26 on a completed walk
+PASS FIX4 one finish per tap: complete() double-tap guard set + cleared in finish()
+PASS FIX4 end-grid labels never wrap: Choose plan arrow stays on one line (family button verbatim, grid-only nowrap + trimmed right padding)
+PASS FIX4 cert page says so on a dropped availability check (error state, ENTER stays live) instead of sitting silent
+PASS FIX5 cascade: country->province->city, hidden until chosen, chosen lifts in its OWN colour going down
+PASS FIX4 cascade fix: unchosen select saves empty (no placeholder text), parent/own listeners on separate flags
+PASS FIX2 FAMILY ball: the family orb, same marble stone
+PASS FIX2 FAMILY alive on touch: phone lifts + presses, card lifts, arrows press via the family orb
+PASS FIX6 D2 education guide in his words: school, college, courses, self-education
+PASS FIX6 D3 gift guide — FIX7 D9: what a gift IS, in the simplest words
+PASS FIX6 D4 the type-in box lights GOLD (its own --lit, not its field colour)
+PASS FIX6 D5 the end screen itself carries the full hired message (Power/Pro/Max, nine-day trial, Bugatti)
+PASS FIX2 FAMILY Info button lives IN the grid beside Dashboard, above the foot
+PASS FIX6 D1 end screen is compact at phone width (tighter end lines, slimmer stage, jewel hidden at phone width) and the stage scrolls if it needs to
+PASS FIX6 D6 SUPERSEDED BY FIX2: the picture box starts below the I button (top:48px) with the poster whole (contain) — no 120px shove
+PASS FIX7 D1 red N is GONE from the built portal (no red webp bytes left)
+PASS FIX7 D1 right corner + bottom N carry the ORIGINAL N ball (Settings fix13 bytes)
+PASS FIX7 D1 left corner untouched (black/crystal N jpeg still there)
+PASS FIX7 D2 portal entry goes to the SAME-HOST certificate (/identity.html, relative)
+PASS FIX7 D3 music is a multisel DROPDOWN with type-in, never checks/buttons
+PASS FIX7 D3 Example artists drops down off music (cascade, one list per genre)
+PASS FIX7 D3 brand + hobby stay dropdowns with type-in (no buttons on favourites)
+PASS FIX7 D4 goal wording, craft rule: can earn you an income (goal step only) — FIX8 R2 SUPERSEDES the tail to his operative words
+PASS FIX7 D5 dictation on every field: mic button + SpeechRecognition + landing path
+PASS FIX7 D6 no Anaya left in the walkthrough examples
+PASS FIX7 D8 promise example is Our Promise entire (old promise text gone)
+PASS FIX7 D9 gift example, world class not word for word
+PASS FIX7 D10 benefit example, crafted: create/learn/grow, hired, 100% success, you win
+PASS FIX7 D10 benefit is EXAMPLE ONLY (info step, nothing to fill in)
+PASS FIX7 D10 use-for step sits after Unique, toward the end, ahead of the end sequence
+PASS FIX7 D11 unique example: gift only you bring + first AI-operated internet
+PASS FIX7 D11 work example: intelligent layer, not the internet itself
+PASS FIX7 D3 artists cascade matches picked genres case-insensitively (Rock -> rock key)
+PASS FIX8 R1 reveal card top-anchored: block layout, NO flex centring, overflow-y auto, scrollTop reset in reveal()
+PASS FIX8 R2 goal reads his operative words
+PASS FIX8 R3 D7 line on the goal step, old false line still gone
+PASS FIX8 goal def intact (D4 text kept)
+portal.html 47470610 B sha256 d10e1e161c22992215957f0bf35b3ed03c9703bde1e2be404985e8620d87dd14 (v1 + 33569581 B)
+BUILD DONE
