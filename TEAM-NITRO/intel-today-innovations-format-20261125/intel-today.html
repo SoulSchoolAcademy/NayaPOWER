@@ -4105,5 +4105,84 @@ setTimeout(function(){
   setTimeout(tryOpen,1400);setTimeout(tryOpen,2600);
 })();
 </script>
+<style id="intel-fix17-css">
+/* INTEL TODAY FIX17 (2026-11-29). Additive only.
+   (M1) MOBILE DAY STRIP UNSQUISHED: at phone widths the 7 day buttons were
+   flex:1 with min-width:0 — 43-48px wide, icon + name + digit tiles crammed,
+   the last card cut at the screen edge (Shawn's eye: "Wed/Thu/Sat day cards
+   squished, text squished"). At <=900px the strip becomes a horizontal
+   scroll-snap row of proper 88px cards; the active/today card scrolls whole
+   into the centre (JS below). Desktop (>=901px) untouched: buttons stay
+   flex:1, ~176px wide. Day colours, digit tiles, icons, labels unchanged. */
+@media (max-width: 900px) {
+  .intel-daybar { display: flex !important; flex-wrap: nowrap !important; overflow-x: auto !important; overflow-y: hidden !important; scroll-snap-type: x mandatory !important; -webkit-overflow-scrolling: touch !important; scrollbar-width: none !important;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 22px, #000 calc(100% - 22px), transparent) !important;
+    mask-image: linear-gradient(90deg, transparent, #000 22px, #000 calc(100% - 22px), transparent) !important; }
+  .intel-daybar::-webkit-scrollbar { display: none !important; }
+  .intel-daybar .intel-daybtn { flex: 0 0 88px !important; min-width: 88px !important; max-width: 88px !important; scroll-snap-align: center !important; }
+}
+</style>
+<script id="intel-fix17-js">
+/* INTEL TODAY FIX17 (2026-11-29). Additive only.
+   (M1b) CENTRE THE ACTIVE DAY: after boot and after any day tap, scroll the
+   active (or today) day button whole into the centre of the phone strip.
+   (M2) OUT-OF-RANGE ?day= NO LONGER DEAD-ENDS: fix16's auto-open only worked
+   when a note existed or a day-bar button existed for the param date; outside
+   the strip week (today +/-3) the reader landed on the cover with the viewer
+   never opening (fix16 checker D3, confirmed). The openers (intelGoDay /
+   intelShowEmptyDay) are NOT globals — they live inside the page script — so
+   this round reaches them through the page's own wiring: the document-level
+   delegated click listener that opens any .intel-daybtn. Third chance: if the
+   viewer is still hidden, create a temporary day button for the requested
+   date, click it through that listener, and remove it at once (no new UI —
+   the button never paints: positioned off-screen, removed synchronously).
+   intelGoDay(date) then renders the day's first note, or intelShowEmptyDay
+   renders "Nothing yet for this day" with the requested date as the title.
+   The day bar keeps its today-centred week; the viewer shows the day asked
+   for. */
+(function(){'use strict';
+  function dayParam(){var q='';try{q=new URLSearchParams(location.search).get('day')||'';}catch(e){}
+    var h='';var hm=(location.hash||'').match(/day=([0-9-]+)/);if(hm)h=hm[1];
+    var d=(h||q||'').trim();return /^\d{4}-\d{2}-\d{2}$/.test(d)?d:'';}
+  var day = dayParam();
+  window.__fix17 = { day: day, goDay: typeof intelGoDay, showEmpty: typeof intelShowEmptyDay };
+  function centreDay(){
+    try{
+      var btn = document.querySelector('.intel-daybar .intel-daybtn.active') ||
+                document.querySelector('.intel-daybar .intel-daybtn.is-today') ||
+                document.querySelector('#intelViewerDays .intel-daybtn.active') ||
+                document.querySelector('#intelDayBar .intel-daybtn.active');
+      if(btn && btn.scrollIntoView) btn.scrollIntoView({inline:'center', block:'nearest', behavior:'auto'});
+    }catch(e){}
+  }
+  document.addEventListener('click', function(e){
+    try{ var b = e.target && e.target.closest ? e.target.closest('.intel-daybtn') : null;
+      if(b) setTimeout(centreDay, 250); }catch(err){}
+  }, true);
+  setTimeout(centreDay, 1600);
+  setTimeout(centreDay, 3200);
+  if(!day) return;
+  var userTouched = false;
+  ['pointerdown','keydown','touchstart'].forEach(function(ev){
+    document.addEventListener(ev, function(){ userTouched = true; }, {once:true, passive:true});
+  });
+  function tryOpenRange(){
+    if(userTouched) return;
+    var v = document.getElementById('intelViewer');
+    if(!v || !v.hidden) return;
+    var host = document.getElementById('intelViewerDays') || document.getElementById('intelDayBar');
+    if(!host){ window.__fix17.rangeOpened = 'nohost'; return; }
+    try{
+      var tmp = document.createElement('button');
+      tmp.type = 'button'; tmp.className = 'intel-daybtn'; tmp.setAttribute('data-date', day);
+      tmp.style.cssText = 'position:absolute!important;left:-9999px!important;top:0!important;width:10px!important;height:10px!important;';
+      host.appendChild(tmp); tmp.click(); tmp.remove();
+      window.__fix17.rangeOpened = 'tempBtn';
+    }catch(e){ window.__fix17.rangeOpened = 'error:' + (e && e.message ? e.message : e); }
+  }
+  setTimeout(tryOpenRange, 3000);
+  setTimeout(tryOpenRange, 4500);
+})();
+</script>
 </body>
 </html>
