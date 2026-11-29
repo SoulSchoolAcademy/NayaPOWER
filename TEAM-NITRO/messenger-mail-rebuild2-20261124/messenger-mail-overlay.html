@@ -17169,4 +17169,390 @@ var fx31n=0;var fx31iv=setInterval(function(){fx31();if(++fx31n>40)clearInterval
 try{new MutationObserver(function(){fx31();}).observe(document.body,{childList:true,subtree:true});}catch(e){}
 })();
 </script>
+<style id="fx32">
+/* ============ FIX32 (2026-11-29) — appended last, staged only ============
+   Root causes fixed (proven by probe32-base/state on fix31):
+   - D1: line 16326 `.nm-toggle-dock .nm-toggle::after{display:none!important}`
+     (spec 0,2,1) beat fx31, which never set display. Fix32 beats it with
+     body-prefixed selectors + display:block + a frame that peeks 4-6px
+     around the active button (buttons stay opaque obsidian per D2).
+   - D2: dock rule `.nm-toggle-btn[aria-pressed="false"]{background:transparent!important}`
+     (spec 0,4,0) beat fx31. Fix32 uses (0,5,1) + inline !important via JS.
+   - D8: #nmConvList NEVER EXISTS in the render (rail is Like Minds cards),
+     and openConvByName is undefined in fx23's scope, so a contact tap can
+     never open a thread; nmConvs is [] because the messenger_messages
+     REST read never settles on the staged host. Fix32 wraps fetch (demo
+     only) so the failing read returns [] and the file's OWN seed branch
+     runs, re-calls loadDMs, defines a global openConvByName that drives
+     the Like Minds chat button, and repairs a tap that lands empty.
+   - D9: .ml-read renders subj+body in the DOM but the pane sits below the
+     fold (readY 1026) and nothing scrolls it into view. Fix32 scrolls it
+     into view on thread tap and trims the 230px dead padding.
+   - D3/D4: the second-row items are 96px circles; "CONTACTS" cannot fit.
+     They become row pills (label wraps to two lines beside the icon).
+   - D6: .ml-search input is 59px wide; the x is always visible (display:grid)
+     and SELECT eats the row. SELECT moves into the filters row; x hides
+     until there is text to clear. */
+/* --- D1+D2: toggle pill + obsidian buttons --- */
+body .nm-toggle-dock .nm-toggle{position:relative!important;}
+body .nm-toggle-dock .nm-toggle::after,
+body .nm-toggle::after,
+.mail-stage[data-tempo="chat"] .nm-toggle::after,
+.mail-stage[data-tempo="mail"] .nm-toggle::after{
+  display:block!important;content:""!important;position:absolute!important;
+  top:5px!important;bottom:5px!important;height:auto!important;
+  left:6px!important;width:calc(50% - 10px)!important;
+  background:#050607!important;background-image:none!important;
+  border-radius:999px!important;pointer-events:none!important;z-index:0!important;
+  border:2px solid #0a7a4a!important;
+  box-shadow:0 10px 24px rgba(0,0,0,.75),0 0 28px -2px rgba(10,122,74,.9),0 0 12px rgba(10,122,74,.55)!important;
+  transition:left .35s cubic-bezier(.4,0,.2,1),border-color .35s ease,box-shadow .35s ease!important;}
+body .nm-toggle-dock .nm-toggle[data-tempo="mail"]::after,
+body .nm-toggle[data-tempo="mail"]::after,
+.mail-stage[data-tempo="mail"] .nm-toggle::after,
+.nm-toggle-dock .nm-toggle[data-tempo="mail"]::after{
+  left:calc(50% + 4px)!important;width:calc(50% - 10px)!important;
+  border:2px solid #0f52ba!important;
+  box-shadow:0 10px 24px rgba(0,0,0,.75),0 0 28px -2px rgba(15,82,186,.9),0 0 12px rgba(15,82,186,.55)!important;}
+body .nm-toggle-dock .nm-toggle .nm-toggle-btn,
+body .nm-toggle .nm-toggle-btn,
+body .nm-toggle-dock .nm-toggle .nm-toggle-btn[aria-pressed="true"],
+body .nm-toggle-dock .nm-toggle .nm-toggle-btn[aria-pressed="false"],
+body .nm-toggle .nm-toggle-btn[aria-pressed="true"],
+body .nm-toggle .nm-toggle-btn[aria-pressed="false"]{
+  background:#050607!important;background-image:none!important;
+  border-color:transparent!important;box-shadow:none!important;color:#ffffff!important;
+  position:relative!important;z-index:1!important;}
+body .nm-toggle-dock .nm-toggle .nm-toggle-btn[aria-pressed="true"][data-tempo="chat"],
+body .nm-toggle .nm-toggle-btn[aria-pressed="true"][data-tempo="chat"]{
+  border-color:#0a7a4a!important;box-shadow:0 0 18px -4px rgba(10,122,74,.85),0 8px 20px rgba(0,0,0,.6)!important;}
+body .nm-toggle-dock .nm-toggle .nm-toggle-btn[aria-pressed="true"][data-tempo="mail"],
+body .nm-toggle .nm-toggle-btn[aria-pressed="true"][data-tempo="mail"]{
+  border-color:#0f52ba!important;box-shadow:0 0 18px -4px rgba(15,82,186,.85),0 8px 20px rgba(0,0,0,.6)!important;}
+body .nm-toggle-dock .nm-toggle .nm-toggle-btn[data-tempo="chat"]:hover,
+body .nm-toggle .nm-toggle-btn[data-tempo="chat"]:hover{
+  background:#050607!important;background-image:none!important;border-color:#0a7a4a!important;
+  box-shadow:0 0 24px -4px rgba(10,122,74,.65),0 8px 24px rgba(0,0,0,.5)!important;}
+body .nm-toggle-dock .nm-toggle .nm-toggle-btn[data-tempo="mail"]:hover,
+body .nm-toggle .nm-toggle-btn[data-tempo="mail"]:hover{
+  background:#050607!important;background-image:none!important;border-color:#0f52ba!important;
+  box-shadow:0 0 24px -4px rgba(15,82,186,.65),0 8px 24px rgba(0,0,0,.5)!important;}
+/* --- D3+D4: second row becomes one pill family (row pills, label wraps) --- */
+.ov-second-row{flex-wrap:wrap!important;}
+.ov-second-row .ml-qa-item,.ov-second-row .ml-compose-top{
+  flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;
+  border-radius:999px!important;min-height:56px!important;height:auto!important;
+  padding:10px 14px!important;gap:10px!important;aspect-ratio:auto!important;
+  background:#050607!important;background-image:none!important;
+  border:1.5px solid rgba(255,255,255,.4)!important;
+  box-shadow:0 8px 24px rgba(0,0,0,.5)!important;
+  width:auto!important;min-width:0!important;max-width:none!important;
+  overflow:hidden!important;}
+.ov-second-row .ml-qa-item .ml-qicon,.ov-second-row .ml-compose-top .ov-compose-orb{
+  flex:none!important;width:34px!important;height:34px!important;margin:0!important;}
+.ov-second-row .ml-qa-item .ml-qname,.ov-second-row .ml-compose-top .ov-compose-label{
+  font-size:14px!important;letter-spacing:0!important;white-space:normal!important;
+  overflow:visible!important;text-overflow:clip!important;text-align:left!important;
+  margin:0!important;line-height:1.25!important;flex:1 1 auto!important;min-width:0!important;}
+.ov-second-row .ml-qa-item .ml-qcount{margin-left:auto!important;flex:none!important;}
+@media (max-width:640px){
+  .ov-second-row .ml-qa-item{flex:1 1 44%!important;}
+  .ov-second-row .ml-compose-top{flex:1 1 100%!important;}
+}
+/* --- D4: filter chips + mail buttons = the same family pill --- */
+.ml-fchip,.ml-filters .ml-fchip,[data-nm-filter],.nm-filter-btn{
+  background:#050607!important;background-image:none!important;color:#ffffff!important;
+  border:1.5px solid rgba(255,255,255,.4)!important;border-radius:999px!important;
+  box-shadow:0 8px 24px rgba(0,0,0,.5)!important;
+  padding:10px 18px!important;font-size:15px!important;font-weight:800!important;
+  letter-spacing:.06em!important;font-family:inherit!important;white-space:nowrap!important;}
+.ml-fchip.on,[data-nm-filter].on{
+  border-color:#0f52ba!important;
+  box-shadow:0 0 18px -4px rgba(15,82,186,.8),0 8px 24px rgba(0,0,0,.5)!important;}
+.ml-filters{display:flex!important;flex-wrap:wrap!important;gap:8px!important;}
+/* --- D5: the two top + orbs — family black balls, distinct rims, visible captions --- */
+.nm-plus-ball{background:#050607!important;background-image:none!important;border:2px solid #ffffff!important;}
+.naya-corner-btn{border-color:#0f52ba!important;}
+.fx32-cap{display:block!important;font-size:11px!important;font-weight:800!important;
+  letter-spacing:.14em!important;color:#ffffff!important;text-align:center!important;
+  margin-top:4px!important;line-height:1.2!important;white-space:nowrap!important;}
+.naya-corner-btn.fx32-capbtn{display:flex!important;flex-direction:column!important;align-items:center!important;}
+/* --- D6: mail search gets the whole row; x hides until there is text --- */
+.ml-searchwrap{flex-wrap:wrap!important;}
+.ml-searchwrap .ml-search{flex:1 1 100%!important;min-width:0!important;}
+.ml-searchwrap .ml-search input{font-size:16px!important;}
+.ml-search-x{display:none!important;width:30px!important;height:30px!important;min-width:30px!important;
+  padding:0!important;font-size:18px!important;border-radius:50%!important;}
+.ml-search-x.show{display:grid!important;place-items:center!important;}
+/* --- D7: threads + bubbles clear the toggle dock --- */
+.mail-stage .ml-list,.mail-stage .ml-threads,.ml-list,.ml-threads{padding-bottom:340px!important;}
+#nmReader #nmMsgList,.nm-msg-list{padding-bottom:260px!important;}
+.mail-stage{padding-bottom:calc(300px + env(safe-area-inset-bottom,0px))!important;}
+.ml-thread{margin-bottom:12px!important;}
+/* --- D8: bubbles read differently (ID-scoped, beats every earlier layer) --- */
+#nmReader #nmMsgList .nm-bubble.mine{
+  background:linear-gradient(135deg,#0a1a33 0%,#050607 55%,#0a1a33 100%)!important;
+  border:1.5px solid #0f52ba!important;border-radius:22px 22px 6px 22px!important;
+  margin-left:48px!important;margin-right:0!important;
+  box-shadow:0 12px 30px rgba(0,0,0,.6),0 0 24px -6px rgba(15,82,186,.6)!important;}
+#nmReader #nmMsgList .nm-bubble.theirs{
+  background:linear-gradient(135deg,#1a1a20 0%,#0b0b10 55%,#1a1a20 100%)!important;
+  border:1.5px solid #ffffff!important;border-radius:22px 22px 22px 6px!important;
+  margin-right:48px!important;margin-left:0!important;
+  box-shadow:0 12px 30px rgba(0,0,0,.6),0 0 24px -6px rgba(255,255,255,.25)!important;}
+#nmReader #nmMsgList .nm-bubble p{color:#ffffff!important;}
+/* --- D8: reactions — 36px circles, heart RED, thumbs BLUE, star YELLOW; no pink --- */
+.fx23-react{display:flex!important;gap:8px!important;align-items:center!important;margin:10px 0 0!important;flex-wrap:wrap!important;}
+.fx23-react button{
+  width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;
+  padding:0!important;border-radius:50%!important;background:#050607!important;background-image:none!important;
+  display:inline-grid!important;place-items:center!important;font-size:19px!important;line-height:1!important;
+  border:1.5px solid #ffffff!important;color:#ffffff!important;cursor:pointer!important;
+  box-shadow:0 6px 16px rgba(0,0,0,.5)!important;}
+.fx23-react button[aria-label^="Love"]{--rc:#dc2626!important;border-color:#dc2626!important;color:#dc2626!important;}
+.fx23-react button[aria-label^="Like"]{--rc:#0f52ba!important;border-color:#0f52ba!important;color:#0f52ba!important;}
+.fx23-react button[aria-label^="Favorite"]{--rc:#d4a017!important;border-color:#d4a017!important;color:#d4a017!important;}
+.fx23-react button.on{box-shadow:0 0 0 2px #ffffff,0 8px 18px rgba(0,0,0,.55),0 0 18px -2px var(--rc,#d4a017)!important;}
+body .nm-react[data-nm-react="♥"]{--rc:#dc2626!important;border-color:#dc2626!important;color:#dc2626!important;}
+body .nm-react[data-nm-react="👍"]{--rc:#0f52ba!important;border-color:#0f52ba!important;color:#0f52ba!important;}
+body .nm-react[data-nm-react="★"]{--rc:#d4a017!important;border-color:#d4a017!important;color:#d4a017!important;}
+body .nm-react[data-nm-react="✓"]{--rc:#07925f!important;border-color:#07925f!important;color:#07925f!important;}
+.nm-react{width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;
+  border-radius:50%!important;padding:0!important;display:inline-grid!important;place-items:center!important;}
+/* --- D9: mail read pane — content forced visible, dead padding trimmed --- */
+.mail-stage .ml-read{padding-bottom:140px!important;}
+.mail-stage .ml-read-subj{display:block!important;visibility:visible!important;opacity:1!important;color:#ffffff!important;}
+.mail-stage .ml-read-meta{display:flex!important;visibility:visible!important;opacity:1!important;}
+.mail-stage .ml-read-body{display:block!important;visibility:visible!important;opacity:1!important;color:#ffffff!important;}
+.mail-stage .ml-read-body p{color:#ffffff!important;}
+/* --- no pink anywhere in this layer --- */
+.fx32-cap,.nm-toggle-btn,.ml-compose-top,.nm-side-hub,.mlx-to-pick,.ml-fchip{background-image:none!important;}
+</style>
+<script>
+(function(){ /* FIX32 JS — toggle sync, DM seed repair, contact-tap repair, reactions, mail-read scroll */
+'use strict';
+function q(s,r){return (r||document).querySelector(s);}
+function qa(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+var EMERALD='#0a7a4a', SAPPHIRE='#0f52ba';
+/* --- D1+D2: keep data-tempo in sync + obsidian buttons (inline !important backstop) --- */
+function fx32Toggle(){
+  try{
+    var tg=q('.nm-toggle'); if(!tg) return;
+    var on=tg.querySelector('.nm-toggle-btn[aria-pressed="true"]');
+    var tempo=on?on.getAttribute('data-tempo'):'chat';
+    tg.setAttribute('data-tempo',tempo);
+    var st=q('.mail-stage'); if(st) st.setAttribute('data-tempo',tempo);
+    qa('.nm-toggle-btn',tg).forEach(function(b){
+      b.style.setProperty('background','#050607','important');
+      b.style.setProperty('background-image','none','important');
+      b.style.setProperty('color','#ffffff','important');
+      /* borders/glow stay in CSS (0,5,1 beats the dock's 0,4,0) so :hover
+         keeps its emerald/sapphire edge; inline covers only the measured bg. */
+    });
+  }catch(e){}
+}
+/* --- D8: demo-only fetch repair. The messenger_messages REST read never
+   settles on the staged host, so nmLoadDMs never seeds and #nmConvList
+   never exists. Only when demo mode is on AND the read rejects / is not
+   OK do we answer [] — the file's OWN seed branch then runs. Live reads
+   that work pass through untouched. --- */
+var __fx32FetchWrapped=false;
+function fx32WrapFetch(){
+  if(__fx32FetchWrapped||!window.fetch) return;
+  try{
+    var origFetch=window.fetch.bind(window);
+    window.fetch=function(input,init){
+      var url=''; try{ url=typeof input==='string'?input:(input&&input.url)||''; }catch(e){}
+      var isDMs=/\/rest\/v1\/messenger_messages(\?|$)/.test(url);
+      var p=origFetch(input,init);
+      if(!isDMs||!window.__nmDemoMode) return p;
+      return p.then(function(r){
+        if(r&&r.ok) return r;
+        return new Response(JSON.stringify([]),{status:200,headers:{'Content-Type':'application/json'}});
+      },function(){
+        return new Response(JSON.stringify([]),{status:200,headers:{'Content-Type':'application/json'}});
+      });
+    };
+    __fx32FetchWrapped=true;
+  }catch(e){}
+}
+function fx32Convs(){ try{ return (window.NayaMsgRebuild?window.NayaMsgRebuild.convs():[])||[]; }catch(e){ return []; } }
+function fx32EnsureDMs(){
+  try{
+    if(!window.NayaMsgRebuild||!window.NayaMsgRebuild.loadDMs) return;
+    if(fx32Convs().length) return;
+    window.NayaMsgRebuild.loadDMs().catch(function(){});
+  }catch(e){}
+}
+/* --- D8: the global openConvByName fx23's scope looks up (it is undefined
+   there today). Drives the Like Minds chat button — the one path into
+   fx2OpenThreadWith — instead of the #nmConvList rows that never exist. --- */
+function fx32OpenConvByName(name){
+  try{
+    var alias=String(name||'').trim().toLowerCase();
+    if(!alias) return false;
+    if(window.__fx23&&window.__fx23.showFrame){
+      try{ window.__fx23.showFrame('chat'); }catch(e){}
+    }
+    var done=false;
+    var tryClick=function(){
+      var btn=q('#nmLikeMindsList [data-pc-act="chat"][data-pc-alias="'+alias+'"]')
+        ||q('[data-nm-dm="'+alias+'"]')
+        ||q('#nmLikeMindsList [data-pc-alias="'+alias+'"]');
+      if(btn){ btn.click(); done=true; return true; }
+      return false;
+    };
+    if(tryClick()) return true;
+    /* rail may not be bound/rendered yet (boot fetch hung): refresh the
+       view, then retry the click once the handlers exist. */
+    try{ if(window.NayaMsgRebuild&&window.NayaMsgRebuild.refresh) window.NayaMsgRebuild.refresh(); }catch(e){}
+    setTimeout(function(){
+      if(!tryClick()&&window.NayaMsgRebuild&&window.NayaMsgRebuild.setTempo){
+        try{ window.NayaMsgRebuild.setTempo('chat'); window.NayaMsgRebuild.refresh(); }catch(e){}
+        setTimeout(tryClick,600);
+      }
+    },600);
+    return done;
+  }catch(e){ return false; }
+}
+try{ window.openConvByName=fx32OpenConvByName; }catch(e){}
+/* --- D8: repair a contact tap that lands on the empty pane --- */
+var __fx32LastContactTap=0, __fx32LastContact='';
+document.addEventListener('click',function(ev){
+  try{
+    var c=ev.target&&ev.target.closest?ev.target.closest('[data-fx23-contact]'):null;
+    if(c){ __fx32LastContactTap=Date.now(); __fx32LastContact=c.getAttribute('data-fx23-contact')||''; }
+    var th=ev.target&&ev.target.closest?ev.target.closest('.ml-thread'):null;
+    if(th){ __fx32MailTapAt=Date.now(); setTimeout(fx32ShowRead,450); setTimeout(fx32ShowRead,1200); }
+  }catch(e){}
+},true);
+/* after a contact tap, if no bubbles appeared, drive the real open */
+setInterval(function(){
+  try{
+    if(!__fx32LastContactTap||Date.now()-__fx32LastContactTap>4000) return;
+    if(document.querySelectorAll('.nm-bubble').length) { __fx32LastContactTap=0; return; }
+    if(Date.now()-__fx32LastContactTap>1200){
+      __fx32LastContactTap=0;
+      fx32EnsureDMs();
+      fx32OpenConvByName(__fx32LastContact);
+    }
+  }catch(e){}
+},400);
+/* --- D8: reactions — visible row toggles + state kept across re-renders --- */
+var __fx32Reacts={};
+document.addEventListener('click',function(ev){
+  try{
+    var b=ev.target&&ev.target.closest?ev.target.closest('.fx23-react button'):null;
+    if(!b) return;
+    var row=b.closest('.fx23-react'); if(!row) return;
+    var bb=b.closest('.nm-bubble');
+    var msgId=bb?bb.getAttribute('data-nm-msg'):'';
+    var label=b.getAttribute('aria-label')||'';
+    var key=msgId+'|'+label;
+    var on=!(b.classList.contains('on'));
+    __fx32Reacts[key]=on;
+    b.classList.toggle('on',on);
+    var col=label.indexOf('Love')===0?'#dc2626':label.indexOf('Like')===0?'#0f52ba':'#d4a017';
+    b.style.setProperty('border-color',col,'important');
+    b.style.setProperty('color',col,'important');
+    b.style.setProperty('box-shadow',on?('0 0 0 2px #ffffff,0 8px 18px rgba(0,0,0,.55),0 0 18px -2px '+col):'0 6px 16px rgba(0,0,0,.5)','important');
+    /* sync the hidden base reaction so the state survives a refresh */
+    if(bb){
+      var map={'Love':'♥','Like':'👍','Favorite':'★'};
+      var glyph=map[label.split(' ')[0]]||'';
+      var base=bb.querySelector('.nm-react[data-nm-react="'+glyph+'"]');
+      if(base&&base.classList.contains('on')!==on) base.click();
+    }
+  }catch(e){}
+},false);
+function fx32RestoreReacts(){
+  try{
+    qa('.fx23-react button').forEach(function(b){
+      var bb=b.closest('.nm-bubble'); if(!bb) return;
+      var key=bb.getAttribute('data-nm-msg')+'|'+(b.getAttribute('aria-label')||'');
+      if(__fx32Reacts[key]){ b.classList.add('on'); }
+    });
+  }catch(e){}
+}
+/* --- D5: visible captions on the two top + orbs --- */
+function fx32Caps(){
+  try{
+    qa('button').forEach(function(b){
+      var r=b.getBoundingClientRect();
+      if(!b.querySelector('.nm-plus-ball')) return;
+      if(r.top>140||r.width<20) return; /* only the top-corner orbs */
+      if(b.querySelector('.fx32-cap')) return;
+      var lab=(b.getAttribute('aria-label')||b.getAttribute('title')||'').toLowerCase();
+      var word=lab.indexOf('compose')>-1?'COMPOSE':lab.indexOf('add')>-1?'ADD':'NEW';
+      var cap=document.createElement('span');
+      cap.className='fx32-cap'; cap.textContent=word;
+      b.classList.add('fx32-capbtn');
+      b.appendChild(cap);
+      b.style.setProperty('border-color',word==='COMPOSE'?SAPPHIRE:'#d4a017','important');
+    });
+  }catch(e){}
+}
+/* --- D6: SELECT joins the filter chips; placeholder stays full --- */
+function fx32Select(){
+  try{
+    var sw=q('.ml-searchwrap'); if(!sw) return;
+    var sel=qa('.ml-fchip',sw)[0]; if(!sel) return;
+    var fc=q('.ml-filters');
+    if(fc&&sel.parentNode===sw){ fc.appendChild(sel); }
+    qa('.ml-search input').forEach(function(i){ i.setAttribute('placeholder','Search people'); });
+  }catch(e){}
+}
+/* --- D9: after a thread opens, scroll the read pane into view --- */
+var __fx32MailTapAt=0;
+function fx32ShowRead(){
+  try{
+    var rd=q('.ml-read'); if(!rd) return;
+    if(!__fx32MailTapAt||Date.now()-__fx32MailTapAt>4000) return;
+    rd.scrollTop=0;
+    var subj=q('.ml-read-subj');
+    if(subj){ subj.style.setProperty('display','block','important'); subj.style.setProperty('visibility','visible','important'); }
+    var body=q('.ml-read-body');
+    if(body){ body.style.setProperty('display','block','important'); body.style.setProperty('visibility','visible','important'); }
+    var r=rd.getBoundingClientRect();
+    if(r.top<0||r.top>window.innerHeight*0.6||r.bottom>window.innerHeight-120){
+      rd.scrollIntoView({block:'start'});
+      window.scrollBy(0,-110);
+    }
+  }catch(e){}
+}
+/* --- D7: after switching to mail, lift the first thread above the dock --- */
+function fx32LiftThread(){
+  try{
+    var tog=q('.nm-toggle-dock'); if(!tog) return;
+    var top=tog.getBoundingClientRect().top;
+    var th=q('.ml-thread'); if(!th) return;
+    var r=th.getBoundingClientRect();
+    if(r.bottom>top-8) window.scrollBy(0,r.bottom-(top-8)+12);
+  }catch(e){}
+}
+document.addEventListener('click',function(ev){
+  try{
+    var b=ev.target&&ev.target.closest?ev.target.closest('.nm-toggle-btn[data-tempo="mail"]'):null;
+    if(b) setTimeout(fx32LiftThread,700);
+  }catch(e){}
+},true);
+/* --- boot + watchers --- */
+function fx32(){
+  try{
+    fx32WrapFetch();
+    fx32Toggle();
+    fx32Caps();
+    fx32Select();
+    fx32RestoreReacts();
+    fx32EnsureDMs();
+  }catch(e){}
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fx32);
+fx32();
+var __fx32n=0;var __fx32iv=setInterval(function(){ fx32(); if(++__fx32n>60)clearInterval(__fx32iv); },500);
+try{new MutationObserver(function(){ fx32Toggle(); fx32Caps(); fx32Select(); fx32RestoreReacts(); }).observe(document.body,{childList:true,subtree:true});}catch(e){}
+try{new MutationObserver(function(){ fx32ShowRead(); }).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});}catch(e){}
+})();
+</script>
+
 </body></html>
