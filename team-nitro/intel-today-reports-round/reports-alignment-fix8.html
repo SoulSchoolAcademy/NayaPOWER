@@ -5616,3 +5616,147 @@ try {
 })();
 </script>
 </html>
+
+<style id="fmt18-css">
+/* DAILY REPORTS FIX11 — Shawn's FORMAT ruling, voice call 2026-11-29 ~11:00 MST.
+   Middle area only (.rp5-sec-board / .ib-layer). Additive override seam,
+   appended at the end of the file, after every <style>, so it wins.
+   (1) Skinny frame: board border 2px -> 1px.
+   (2) Orb out of the text flow: the 64px N leaves the board and sits ABOVE it,
+       straddling the top edge at 40px, clear of the text; checkered ring + glow.
+   (3) ONE white side light on the block; the layer's coloured outer glow and
+       the blue orbit light go white-or-gone (never pink, never neon).
+   (4) Nutshell shows in full; the other five sections are buttons in place;
+       SHARE sits at the bottom of the block (in the button row).
+   (6) N ring: the Vault's 5-degree repeating-conic checker as a padding ring
+       around the ball image, never a solid gray ring; soft purple glow behind.
+   (U2, gap #11) 0.97 press on the board and day cards. */
+#screen-slide .rp5-sec-board{border-width:1px!important;position:relative!important;overflow:visible!important;justify-content:flex-start!important;
+  box-shadow:0 14px 30px rgba(0,0,0,.56),0 0 18px -6px rgba(255,255,255,.55)!important;}
+#screen-slide .rp5-sec-board .rp5-sec-text{overflow-wrap:anywhere!important;text-align:center!important;max-height:96px!important;
+  padding-bottom:52px!important;scroll-padding-bottom:52px!important;}
+#screen-slide .rp5-sec-n{position:absolute!important;left:50%!important;top:-34px!important;transform:translateX(-50%)!important;margin:0!important;}
+#screen-slide .rp5-sec-n img{width:40px!important;height:40px!important;padding:3px!important;box-sizing:border-box!important;
+  background:repeating-conic-gradient(from 0deg,#eef0f3 0deg 5deg,#6e7178 5deg 10deg)!important;
+  box-shadow:0 0 0 1px rgba(255,255,255,.35),0 10px 20px rgba(0,0,0,.6),0 0 18px 0 rgba(142,36,170,.55)!important;}
+#screen-slide .rp5-sec-n--fallback{width:40px!important;height:40px!important;}
+#screen-slide .ib-layer{box-shadow:0 14px 30px rgba(0,0,0,.56)!important;}
+#screen-slide .pm-art-frame::before,#screen-slide .slide-frame::before{background:conic-gradient(transparent 0deg,transparent 210deg,rgba(255,255,255,.9) 292deg,#fff 322deg,transparent 360deg)!important;}
+#screen-slide .rp5-sec-board:active{transform:scale(.97)!important;}
+#screen-slide .rp5-sec-board:hover{box-shadow:0 18px 34px rgba(0,0,0,.6),0 0 24px -4px rgba(255,255,255,.55)!important;}
+#screen-slide .rp-day:active{transform:scale(.97)!important;}
+#screen-slide .fmt18-row{position:absolute!important;left:50%!important;transform:translateX(-50%)!important;bottom:8px!important;z-index:4!important;
+  width:max-content!important;max-width:calc(100% - 24px)!important;
+  display:flex!important;gap:8px!important;overflow-x:auto!important;overflow-y:hidden!important;
+  padding:4px 2px!important;scrollbar-width:none!important;}
+#screen-slide .fmt18-row::-webkit-scrollbar{display:none!important;}
+#screen-slide .fmt18-pill{flex:0 0 auto!important;font:600 17px/1 Marcellus,serif!important;color:#fff!important;
+  background:linear-gradient(135deg,#17171f,#050607)!important;border:1px solid var(--pc,#8e24aa)!important;
+  border-radius:999px!important;padding:7px 14px!important;cursor:pointer!important;white-space:nowrap!important;
+  box-shadow:0 6px 16px rgba(0,0,0,.55),0 0 12px -4px var(--pc,#8e24aa)!important;}
+#screen-slide .fmt18-pill:hover{transform:translateY(-2px)!important;}
+#screen-slide .fmt18-pill:active{transform:scale(.97)!important;}
+#screen-slide .fmt18-pill[aria-pressed="true"]{box-shadow:0 6px 16px rgba(0,0,0,.55),0 0 0 2px #fff,0 0 16px -2px var(--pc,#8e24aa)!important;}
+#screen-slide .fmt18-share{--pc:#0f52ba!important;}
+
+</style>
+<script id="fmt18-js">
+/* DAILY REPORTS FIX11 — section buttons + bottom SHARE.
+   Six honest sections, proven live by stepping #btnForward on 2026-11-27:
+   In a Nutshell, Child, Grandma, What It Means, Why It Matters, How to Apply.
+   A button drives the page's own #btnForward / #btnBack, label-watched on
+   .rp5-sec-label until it reads the target. No new wiring. SHARE uses the
+   platform share sheet (navigator.share) with a clipboard fallback — Reports
+   has no share control of its own, and the ruling puts sharing at the bottom
+   of the block. Rebuild-safe: if a render replaces the board, the row is
+   rebuilt by the observer on #slideTextCenter. */
+(function () {
+  'use strict';
+  var SECS = ['In a Nutshell', 'Child', 'Grandma', 'What It Means', 'Why It Matters', 'How to Apply'];
+  var COLORS = ['#8e24aa', '#0f52ba', '#07925f', '#d4a017', '#c2410c', '#c62828'];
+  function norm(s) { return (s || '').replace(/\u2019/g, "'").trim().toUpperCase(); }
+  function curIdx() {
+    var e = document.querySelector('.rp5-sec-label');
+    if (!e) return -1;
+    var n = norm(e.innerText);
+    for (var i = 0; i < SECS.length; i++) if (norm(SECS[i]) === n) return i;
+    return -1;
+  }
+  function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  function goTo(t) {
+    if (t < 0 || t >= SECS.length) return Promise.resolve(false);
+    var guard = 0;
+    function step() {
+      if (guard++ > 24) return Promise.resolve(false);
+      var c = curIdx();
+      if (c === t) return Promise.resolve(true);
+      if (c === -1) return sleep(300).then(step);
+      var b = document.getElementById(t > c ? 'btnForward' : 'btnBack');
+      if (b) b.click();
+      return sleep(380).then(step);
+    }
+    return step();
+  }
+  function share() {
+    var lab = document.querySelector('.rp5-sec-label');
+    var txt = document.querySelector('.rp5-sec-text');
+    var st = document.querySelector('#slideStation');
+    var s = (st ? st.innerText + ' — ' : '') + (lab ? lab.innerText : '') + ': ' + (txt ? txt.innerText : '');
+    if (navigator.share) { navigator.share({ title: 'Daily Intelligence Report', text: s }).catch(function () {}); return; }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(s).catch(function () {});
+  }
+  function mark(row, i) {
+    var ps = row.querySelectorAll('.fmt18-pill');
+    for (var k = 0; k < ps.length; k++) ps[k].setAttribute('aria-pressed', (k === i - 1) ? 'true' : 'false');
+  }
+  function build() {
+    var board = document.querySelector('.rp5-sec-board');
+    if (!board || document.querySelector('#slideTextCenter .fmt18-row')) return;
+    var row = document.createElement('div');
+    row.className = 'fmt18-row';
+    row.setAttribute('role', 'group');
+    row.setAttribute('aria-label', 'Sections');
+    for (var i = 1; i < SECS.length; i++) {
+      (function (idx) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'fmt18-pill';
+        b.textContent = SECS[idx];
+        b.style.setProperty('--pc', COLORS[idx % COLORS.length]);
+        b.addEventListener('click', function (e) {
+          if (e && e.stopPropagation) e.stopPropagation(); // a pill tap must never
+          mark(row, idx); // reach the board's tap-to-step (fix7 (1)): it would
+          goTo(idx).then(function () { mark(row, curIdx()); }); // step one section past the tap
+        });
+        row.appendChild(b);
+      })(i);
+    }
+    var sh = document.createElement('button');
+    sh.type = 'button';
+    sh.className = 'fmt18-pill fmt18-share';
+    sh.textContent = 'SHARE \u2197';
+    sh.addEventListener('click', function (e) {
+      if (e && e.stopPropagation) e.stopPropagation();
+      share(e);
+    });
+    row.appendChild(sh);
+    board.appendChild(row);
+    mark(row, curIdx());
+    new MutationObserver(function () {
+      var c = curIdx();
+      if (c >= 0) mark(row, c);
+    }).observe(board, { childList: true, subtree: true, characterData: true });
+  }
+  function ensure() {
+    if (document.querySelector('.rp5-sec-board')) build();
+  }
+  var centre = document.getElementById('slideTextCenter');
+  if (centre) new MutationObserver(function () { ensure(); }).observe(centre, { childList: true, subtree: true });
+  var tries = 0;
+  var iv = setInterval(function () {
+    ensure();
+    if (document.querySelector('#slideTextCenter .fmt18-row') || ++tries > 60) clearInterval(iv);
+  }, 500);
+})();
+
+</script>
