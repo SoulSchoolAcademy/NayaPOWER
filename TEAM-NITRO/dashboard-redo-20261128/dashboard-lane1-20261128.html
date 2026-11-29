@@ -4273,6 +4273,7 @@ a.deck-next{text-decoration:none;text-align:center}
 :root{--purple:#8e24aa;--sapphire:#0f52ba;--emerald:#07925f;--gold:#d4a017;--magenta:#a21caf;--red:#c62828;--orange:#c2410c;--indigo:#3f51b5;--teal:#0e7490;--ink:#f4f2f7;--ease:cubic-bezier(.22,1,.36,1)}
 .intel-board .ib-title{font-family:Marcellus,Georgia,serif}
 </style>
+<script>window.__lane1DrillHash=(function(){var m=/^#drill-(.+)$/.exec(location.hash||"");return m?m[1]:null;})();</script>
 <!-- LANE-1: GAU-06 family gauge CSS, harvested verbatim (scoped .fam-gauge) -->
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -4886,6 +4887,35 @@ a.deck-next{text-decoration:none;text-align:center}
 .fam-gauge #os-block-gauge{border-color:rgba(255,255,255,.09)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.11), inset 0 -14px 26px rgba(0,0,0,.5), 0 10px 20px rgba(0,0,0,.4)!important;padding-top:8px!important;}
 .fam-gauge .platter{display:none!important;}
 .fam-gauge #tn-tacho-mount .tn-tacho{padding-top:0!important;}
+/* FIX2 (lane1 fix round, 2026-11-29) — adapter-only seams. No live bytes,
+   no family bytes, no GAU-06 face change. */
+.fam-gauge #os-block-gauge::before,.fam-gauge #os-score-elegant::before{display:none!important;}
+.fam-gauge #os-block-gauge{overflow:visible!important;}
+#os-ld-org{overflow:visible!important;}
+@media (max-width:560px){.fam-gauge .os-constellation{height:430px!important;}}
+.fam-gauge #tn-tacho-mount .fam-gauge-overlay{width:110%!important;height:110%!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;}
+.fam-gauge-overlay .gauge-digital{bottom:1%!important;padding:3px 9px 4px!important;}
+.fam-gauge [id$="-view"] [id$="-pills"]{flex-wrap:wrap!important;justify-content:center!important;}
+.fam-gauge [id$="-view"] [id$="-pills"] button{flex:0 1 auto!important;}
+.fam-gauge #gaugeHub{cursor:pointer;}
+/* FIX2b — F1: the family hub is --s:clamp(84px,20vw,118px) via .dash-frame, so at 390
+   the N ball is 84 natural px against a 142px face and its bottom reaches the face
+   floor, where the digital box now sits. Shrink the hub (phone only) to 64px:
+   hub bottom clears the digital top by ~9 rendered px. Desktop untouched. */
+@media (max-width:560px){.fam-gauge .dash-frame .gauge-hub{--s:64px!important;}}
+/* FIX2b — D2: the live ring is centred ~20 rendered px LEFT of the gauge centre at
+   390 (measured in both the baseline and fix2 renders), so at the fix2 scale the
+   Likes orb hangs 20.7px past the left viewport edge. Shift the nodes layer right
+   26 natural px (phone only); the gauge itself stays dead centre. */
+@media (max-width:560px){.fam-gauge #os-ld-nodes{transform:translateX(20px)!important;}}
+/* FIX2d — the decorative tick ring on each orb sticks ~23px past the orb box and
+   pushed document scrollWidth past 390 at the fix2 scale; pull it in. */
+.fam-gauge #os-ld-nodes .os-ld-ticks{inset:6px!important;}
+/* FIX2c — F1 root cause: a harvested family .orb rule (transform:scale(1.03))
+   overrides the hub's translate(-50%,-50%), so the N ball sits ~33 natural px
+   below the face centre and its bottom reaches the digital box. The separate
+   `translate` property composes with the scale/breathe transform and centres it. */
+.fam-gauge-overlay .gauge-hub{translate:-50% -50%!important;}
 </style></head><body class="os-bottom-hidden">
 <!-- 2026-11-01 — Shawn: HERO MODE ON. The constellation layout is correct.
      Fixed the exit paths so you are never trapped. -->
@@ -33226,6 +33256,12 @@ function fillOrb(el, inner){
       dw.appendChild(ov);
       var hub = document.getElementById('gaugeHub');
       if (hub) fillOrb(hub, '<span class="n-letter">N</span>');
+      /* FIX2 D7 — the N ball is a real object: a tap does something. Live precedent:
+         the Dashboard centre opens Reports (the stats room). */
+      if (hub) { hub.style.cursor = 'pointer'; hub.setAttribute('role', 'button'); hub.setAttribute('tabindex', '0'); hub.setAttribute('aria-label', 'Open Reports');
+        var _goReports = function(){ try{ if (typeof window.osShowView === 'function') window.osShowView('reports'); else location.hash = '#reports'; }catch(e){} };
+        hub.addEventListener('click', _goReports);
+        hub.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); _goReports(); } }); }
       buildTicks();
       var needle = document.getElementById('gaugeNeedle');
       var dig = document.getElementById('gaugeDigitalValue');
@@ -33285,5 +33321,27 @@ function fillOrb(el, inner){
       }
     }
   }
+  /* FIX2 D9 — fresh-load #drill-<key> links. The live boot strips the hash
+     (history.replaceState to pathname+search) and only re-opens known VIEWS,
+     so #drill-clicks / #drill-sales died on load. The head capture above saved
+     the key before boot ran; re-open through the live _osReopenDrill (no new
+     drill invented) and restore the requested hash. */
+  (function(){
+    var _dk = window.__lane1DrillHash || null;
+    if (!_dk) return;
+    var _map = { clicks: "sales", sales: "sales" };
+    var _k = _map[_dk] || _dk;
+    var _tries = 0;
+    var _di = setInterval(function(){
+      _tries++;
+      var ok = false;
+      try { if (typeof window._osReopenDrill === "function") ok = window._osReopenDrill(_k); } catch (e) {}
+      var open = document.querySelector('[id$="-view"].open');
+      if (ok || open || _tries >= 20) {
+        clearInterval(_di);
+        if (open) { try { history.replaceState(null, "", "#drill-" + _dk); } catch (e) {} }
+      }
+    }, 250);
+  })();
 })();
 </script></body></html>
