@@ -16292,4 +16292,311 @@ function paintOrb(orb, color){
 })();
 
 </script>
+
+<style id="ov-fix28-20261128">
+/* FIX28 — Smart Mail + Messenger + Contacts: D1-D4, D6, D8-D10, N1, N2 + scorecard.
+   Appended block only; everything before it is byte-identical to fix27 (asserted by build-fix28.js).
+   No icon re-harvest, no send-logic change, no Supabase/policy touch (D7 is Shawn's hand). */
+
+/* --- D1: top pills whole at 390 — inset by the royal frame (32px), share one row, wrap to two lines. --- */
+@media (max-width:640px){
+  #ovSecondRow{margin-left:32px!important;margin-right:32px!important;flex-wrap:wrap!important;}
+  .ov-second-row .ml-qa-item,.ov-second-row .ml-compose-top{flex:1 1 0!important;min-width:0!important;max-width:none!important;min-height:84px!important;}
+  /* N2: Compose pill is a column — orb ABOVE the label, centred, never on top of it. */
+  .ov-second-row .ml-compose-top{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:8px!important;}
+  .ov-second-row .ml-compose-top .ov-compose-orb{margin:0!important;}
+  .ov-second-row .ml-compose-top .ov-compose-label{margin:0!important;}
+}
+
+/* --- D2 + D3: the composer starved the list (309px composer, 157px list, 220px bubbles).
+   Compress the composer so the list grows past a whole bubble; padding-bottom 120px was
+   actively cutting the last bubble (visible = listH - pb), so it drops to 8px. --- */
+#nmReader .nm-composer{padding:8px 12px 10px!important;}
+#nmReader #nmMsgBody{height:48px!important;min-height:48px!important;margin-bottom:8px!important;}
+#nmReader .nm-composer .nm-sendrow{gap:6px!important;}
+#nmReader .nm-composer .nm-sendrow .nm-icon{width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;}
+#nmReader .nm-composer .nm-sendrow .nm-mic{width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;}
+#nmReader .nm-composer .nm-sendrow .fx8-attach-btn{flex:none!important;white-space:nowrap!important;padding:6px 10px!important;min-height:36px!important;}
+#nmReader .nm-composer .nm-sendrow .nm-btn{flex:1 1 100%!important;min-height:48px!important;}
+#nmReader #nmMsgList{padding-bottom:8px!important;}
+#nmReader #nmMsgList .nm-bubble{padding:14px 16px 10px!important;margin-bottom:10px!important;}
+
+/* --- D6: the ACTIVE toggle carries the gradient; the inactive one is plain. The ::after
+   slider is retired in the dock — the button itself is the lit object now. --- */
+.nm-toggle-dock .nm-toggle::after{display:none!important;}
+.nm-toggle-dock .nm-toggle .nm-toggle-btn[aria-pressed="false"]{background:transparent!important;background-image:none!important;box-shadow:none!important;border-color:transparent!important;}
+.nm-toggle-dock .nm-toggle .nm-toggle-btn[aria-pressed="true"][data-tempo="chat"]{background:radial-gradient(circle at 28% 22%,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 26%),radial-gradient(circle at 72% 74%,rgba(216,108,255,.9) 0%,rgba(216,108,255,0) 42%),radial-gradient(circle at 62% 30%,rgba(142,36,170,.85) 0%,rgba(142,36,170,0) 48%),radial-gradient(130% 130% at 30% 20%,#d86cff 0%,#8e24aa 45%,#2a0a33 100%)!important;border-color:#ffffff!important;box-shadow:inset 0 2px 0 rgba(255,255,255,.6),inset 0 -6px 14px rgba(0,0,0,.55),0 0 18px -4px rgba(142,36,170,.85),0 0 10px rgba(255,255,255,.35),0 12px 26px rgba(0,0,0,.65)!important;}
+.nm-toggle-dock .nm-toggle .nm-toggle-btn[aria-pressed="true"][data-tempo="mail"]{background:radial-gradient(circle at 28% 22%,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 26%),radial-gradient(circle at 72% 74%,rgba(91,157,255,.9) 0%,rgba(91,157,255,0) 42%),radial-gradient(circle at 62% 30%,rgba(15,82,186,.85) 0%,rgba(15,82,186,0) 48%),radial-gradient(130% 130% at 30% 20%,#5b9dff 0%,#0f52ba 45%,#04122e 100%)!important;border-color:#ffffff!important;box-shadow:inset 0 2px 0 rgba(255,255,255,.6),inset 0 -6px 14px rgba(0,0,0,.55),0 0 18px -4px rgba(15,82,186,.85),0 0 10px rgba(255,255,255,.35),0 12px 26px rgba(0,0,0,.65)!important;}
+
+/* --- D8: compose view clears the dock (56px bottom pad) + shorter textarea at phone width. --- */
+#fx23-mid #fx23-view-compose{padding-bottom:56px!important;}
+@media (max-width:560px){ #fx23-mid #fx23-view-compose textarea{min-height:120px!important;} }
+
+/* --- D9: fast card reveal — fx28-ready beats the fix24 hidden gate (same specificity, later wins). --- */
+.fx2-card.fx28-ready,.nm-card.fx28-ready{visibility:visible!important;}
+
+/* --- D10: warm the ground (body, stage, reader, middle frame, dock backdrop); white placeholders (§2); --- */
+body{background:radial-gradient(130% 90% at 50% 0%,#2d1f11 0%,#17100a 55%,#050607 100%)!important;}
+.mail-stage{background:radial-gradient(130% 90% at 50% 0%,#2d1f11 0%,#17100a 55%,#050607 100%)!important;}
+#nmReader{background:radial-gradient(130% 90% at 50% 0%,#2d1f11 0%,#17100a 55%,#050607 100%)!important;}
+#fx23-mid{background:radial-gradient(130% 90% at 50% 0%,#2d1f11 0%,#17100a 55%,#050607 100%)!important;}
+#fx24-dockback{background:#17100a!important;}
+#nmReader #nmMsgBody::placeholder,#fx23-view-compose textarea::placeholder,#fx23-view-compose input::placeholder,.mail-stage input::placeholder,.mail-stage textarea::placeholder{color:#ffffff!important;opacity:1!important;}
+/* D10: x / more are real objects now — obsidian circle, white rim, shadow, press 0.97. */
+.fx2-card-x{width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;border-radius:50%!important;display:grid!important;place-items:center!important;background:radial-gradient(130% 130% at 30% 22%,#2b2b35 0%,#0d0d12 55%,#050607 100%)!important;border:1.5px solid rgba(255,255,255,.85)!important;color:#ffffff!important;font-size:25px!important;line-height:1!important;box-shadow:inset 0 2px 0 rgba(255,255,255,.6),inset 0 -6px 12px rgba(0,0,0,.6),0 8px 20px rgba(0,0,0,.65)!important;cursor:pointer!important;}
+.fx2-card-x:active{transform:scale(.97)!important;}
+.fx28-roundbtn{width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;border-radius:50%!important;display:inline-grid!important;place-items:center!important;background:radial-gradient(130% 130% at 30% 22%,#2b2b35 0%,#0d0d12 55%,#050607 100%)!important;border:1.5px solid rgba(255,255,255,.85)!important;color:#ffffff!important;font-size:25px!important;line-height:1!important;box-shadow:inset 0 2px 0 rgba(255,255,255,.6),inset 0 -6px 12px rgba(0,0,0,.6),0 8px 20px rgba(0,0,0,.65)!important;cursor:pointer!important;}
+.fx28-roundbtn:active{transform:scale(.97)!important;}
+
+/* --- B1: the composer label is visible — it carries the Mail ID. --- */
+#nmReader .nm-composer>label{display:block!important;visibility:visible!important;font-size:17px!important;color:#ffffff!important;margin:0 0 8px!important;}
+/* --- B8: SEND pulses gold after an attach so the eye finds it. --- */
+@keyframes fx28-pulse{0%{box-shadow:0 0 0 0 rgba(212,160,23,.7);}100%{box-shadow:0 0 0 14px rgba(212,160,23,0);}}
+#fx23-send.fx28-pulse{animation:fx28-pulse 1s ease-out 2!important;}
+/* --- B9: compose mode buttons take their tempo colour (mail sapphire, DM emerald), not gold. --- */
+#fx23-view-compose .fx23-mode button[data-fx23-mode="mail"][aria-pressed="true"]{border-color:#0f52ba!important;box-shadow:0 0 18px -4px #0f52ba!important;}
+#fx23-view-compose .fx23-mode button[data-fx23-mode="dm"][aria-pressed="true"]{border-color:#07925f!important;box-shadow:0 0 18px -4px #07925f!important;}
+</style>
+<script>
+(function(){
+'use strict';
+/* FIX28 JS — D1-D4, D6, D8-D10, N1, N2 + scorecard. No send logic touched, no policy touched. */
+function $(s,r){return (r||document).querySelector(s);}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+window.__fx28 = window.__fx28 || {repaired:0, sends:0, cardRevealedAt:0};
+
+/* --- N1: re-swap a host whose orb was destroyed instead of trusting __fx27. --- */
+function fx28RepairIcons(){
+  var fixed = 0;
+  $$('.fx27-swapped').forEach(function(h){
+    if(!h.querySelector('.orb')){ try{ h.__fx27 = undefined; }catch(e){} fixed++; }
+  });
+  if(fixed && window.__fx27sweep){ try{ window.__fx27sweep(); }catch(e){} }
+  if(fixed) window.__fx28.repaired += fixed;
+  return fixed;
+}
+
+/* --- D9: reveal the About card promptly — trimmed + filled enough, not the 3s/settled gate.
+   The fix24 gate can never settle while a Role: line is present; fx28-ready reveals at
+   >=150 chars with no FULL HISTORY / EVERYTHING WE KNOW. textContent (cheap), not innerText. --- */
+function fx28RevealCard(){
+  var best = null, bestLen = 0;
+  $$('.fx2-card, .nm-card').forEach(function(c){
+    var r = c.getBoundingClientRect();
+    if(r.width > 0 && r.height > 0 && c.style.display !== 'none'){
+      var t = c.textContent || '';
+      if(t.length > bestLen){ bestLen = t.length; best = c; }
+    }
+  });
+  if(best && bestLen >= 150){
+    var t = best.textContent || '';
+    if(t.indexOf('FULL HISTORY') === -1 && t.indexOf('EVERYTHING WE KNOW') === -1){
+      if(!best.classList.contains('fx28-ready')){
+        best.classList.add('fx28-ready');
+        if(!window.__fx28.cardRevealedAt) window.__fx28.cardRevealedAt = Date.now();
+      }
+      return true;
+    }
+  } else {
+    $$('.fx2-card.fx28-ready, .nm-card.fx28-ready').forEach(function(c){
+      var r = c.getBoundingClientRect();
+      if(r.width === 0 || r.height === 0 || c.style.display === 'none') c.classList.remove('fx28-ready');
+    });
+  }
+  return false;
+}
+var fx28CardPoll = null;
+function fx28CardWatch(){
+  try{ if(fx28CardPoll) clearInterval(fx28CardPoll); }catch(e){}
+  var ticks = 0;
+  fx28CardPoll = setInterval(function(){
+    if(fx28RevealCard()){ clearInterval(fx28CardPoll); fx28CardPoll = null; return; }
+    if(++ticks > 40){ clearInterval(fx28CardPoll); fx28CardPoll = null; }
+  }, 150);
+}
+
+/* --- D4: tell the truth about the group send. The modal pick can never match "Like Minds"
+   (the boot passes contactLists:[] so the modal select has no such option) — the 13 records
+   land only through the 1.5s fallback. This watcher counts NEW records and reports them,
+   clears the body, and never claims a send that did not land. Send logic untouched. --- */
+function fx28Count(subj, sendBody){
+  var m = 0, im = 0;
+  try{ var sm = window.__fx17 ? window.__fx17.sentMail() : []; m = sm.filter(function(r){ return (r.subject || '') === subj; }).length; }catch(e){}
+  try{ var arr = JSON.parse(localStorage.getItem('fx17-im-bubbles') || '[]'); im = arr.filter(function(r){ return (r.body || '') === sendBody; }).length; }catch(e){}
+  return m + im;
+}
+function fx28SetStatus(msg, holdMs){
+  var s = $('#fx26-status');
+  if(!s) return;
+  try{ clearTimeout(s.__t); }catch(e){}
+  s.textContent = msg;
+  s.classList.add('on');
+  try{ s.__t = setTimeout(function(){ s.classList.remove('on'); }, holdMs || 6000); }catch(e){}
+}
+var fx28Send = null;
+document.addEventListener('click', function(ev){
+  var b = ev.target && ev.target.closest ? ev.target.closest('#fx23-send') : null;
+  if(!b) return;
+  var ta = $('#fx23-body'), sel = $('#fx23-to');
+  var body = ta ? ta.value.trim() : '';
+  if(!body) return;
+  var to = sel ? sel.value : 'Like Minds';
+  var sendBody = body + ((window.__fx23 && window.__fx23.attached) ? '\n[Attachment: ' + window.__fx23.attached + ']' : '');
+  var subj = sendBody.split('\n')[0].slice(0, 60) || 'Hello';
+  fx28Send = {at: Date.now(), body: body, sendBody: sendBody, subj: subj, to: to, pre: fx28Count(subj, sendBody), done: false};
+  window.__fx28.sends++;
+}, true);
+setInterval(function(){
+  if(!fx28Send || fx28Send.done) return;
+  var age = Date.now() - fx28Send.at;
+  var s = $('#fx26-status');
+  if(s && /Pick at least one recipient/.test(s.textContent || '') && age < 6000){
+    fx28SetStatus('Sending to ' + fx28Send.to + '…', 6000);
+  }
+  var landed = fx28Count(fx28Send.subj, fx28Send.sendBody) - fx28Send.pre;
+  if(landed > 0){
+    fx28Send.done = true;
+    var msg = '✓ Sent to ' + landed + ' recipient' + (landed === 1 ? '' : 's') + '.';
+    fx28SetStatus(msg, 6000);
+    var note = $('#fx23-note');
+    if(note) note.textContent = msg;
+    var ta = $('#fx23-body');
+    if(ta){ ta.value = ''; try{ ta.dispatchEvent(new Event('input', {bubbles: true})); }catch(e){} }
+    var att = $('#fx23-attached');
+    if(att) att.textContent = '';
+    try{ if(window.__fx23) window.__fx23.attached = null; }catch(e){}
+    var sel = $('#fx23-to');
+    if(sel){ try{ sel.value = 'Like Minds'; }catch(e){} }
+  } else if(age > 12000){
+    fx28Send.done = true;
+  }
+}, 200);
+
+/* --- D2: align the first bubble's reactions into view when a chat opens (safety net
+   under the composer compression — only within 1.5s of the open tap, never fights scroll). --- */
+var fx28OpenAt = 0;
+function fx28AlignFirst(){
+  try{
+    var l = $('#nmMsgList'); if(!l) return;
+    var b = l.querySelector('.nm-bubble'); if(!b) return;
+    var target = b.querySelector('.fx23-react') || b;
+    var lr = l.getBoundingClientRect(), tr = target.getBoundingClientRect();
+    if(tr.bottom > lr.bottom - 4) l.scrollTop += Math.ceil(tr.bottom - (lr.bottom - 4));
+  }catch(e){}
+}
+document.addEventListener('click', function(ev){
+  var t = ev.target && ev.target.closest ? ev.target.closest('[data-fx23-contact], .nm-conv') : null;
+  if(t){ fx28OpenAt = Date.now(); setTimeout(fx28AlignFirst, 400); setTimeout(fx28AlignFirst, 1000); }
+  var info = ev.target && ev.target.closest ? ev.target.closest('.fx22-head-btn.fx22-info') : null;
+  if(info){ window.__fx28.cardTapAt = Date.now(); fx28CardWatch(); }
+}, true);
+/* B4: after an IM send, scroll to the sent bubble. */
+document.addEventListener('click', function(ev){
+  var s = ev.target && ev.target.closest ? ev.target.closest('#nmMsgSend') : null;
+  if(!s) return;
+  setTimeout(function(){ try{ var l = $('#nmMsgList'); if(l) l.scrollTop = l.scrollHeight; }catch(e){} }, 900);
+  setTimeout(function(){ try{ var l = $('#nmMsgList'); if(l) l.scrollTop = l.scrollHeight; }catch(e){} }, 1800);
+}, true);
+
+/* --- D8 + B5 + B8: after an attach lands, scroll SEND into view, pulse it, name the Vault. --- */
+function fx28AfterAttach(){
+  var v = $('#fx23-view-compose');
+  if(v){ try{ v.scrollTop = v.scrollHeight; }catch(e){} }
+  var s = $('#fx23-send');
+  if(s){ try{ s.classList.remove('fx28-pulse'); void s.offsetWidth; s.classList.add('fx28-pulse'); }catch(e){} }
+}
+var fx28LastAtt = '';
+try{
+  new MutationObserver(function(){
+    var att = $('#fx23-attached');
+    if(!att) return;
+    var t = att.textContent || '';
+    if(t === fx28LastAtt) return;
+    fx28LastAtt = t;
+    if(t.indexOf('Attached:') === 0 && t.indexOf('Vault') === -1){
+      att.textContent = t + ' — saved to your Vault';
+      fx28LastAtt = att.textContent;
+    }
+    if(/Attached:/.test(t)) fx28AfterAttach();
+  }).observe(document.documentElement, {childList: true, subtree: true, characterData: true});
+}catch(e){}
+
+/* --- B1 + B2: Mail ID in the composer label; toggle + compose mode + label stay in sync. --- */
+function fx28MailId(){
+  try{ return (window.__nmBoot && window.__nmBoot.me) || 'naya4'; }catch(e){ return 'naya4'; }
+}
+function fx28SyncTempo(){
+  try{
+    var stage = document.querySelector('.mail-stage');
+    var tempo = stage ? (stage.getAttribute('data-tempo') || 'chat') : 'chat';
+    var midVisible = false;
+    try{ var mid = $('#fx23-mid'), cv = $('#fx23-view-compose'); midVisible = !!(mid && !mid.hidden && cv && !cv.hidden); }catch(e){}
+    var modeBtn = midVisible ? document.querySelector('#fx23-view-compose [data-fx23-mode][aria-pressed="true"]') : null;
+    var mode = modeBtn ? modeBtn.getAttribute('data-fx23-mode') : null;
+    var eff = (mode === 'mail') ? 'mail' : (mode === 'dm') ? 'chat' : tempo;
+    $$('.nm-toggle-btn').forEach(function(b){
+      b.setAttribute('aria-pressed', (b.getAttribute('data-tempo') === eff) ? 'true' : 'false');
+      try{ b.style.removeProperty('background'); b.style.removeProperty('background-image'); b.style.removeProperty('box-shadow'); }catch(e){}
+    });
+    var lab = document.querySelector('#nmReader .nm-composer > label');
+    if(lab){
+      var word = (eff === 'mail') ? 'MAIL' : 'CHAT';
+      var want = 'Sending as ' + word + ' · Mail ID ' + fx28MailId() + '.';
+      if(lab.textContent !== want) lab.textContent = want;
+    }
+  }catch(e){}
+}
+/* B3: Enter sends the IM (Shift+Enter is a newline). Delegated — survives re-renders. */
+document.addEventListener('keydown', function(ev){
+  if(ev.key !== 'Enter' || ev.shiftKey) return;
+  var t = ev.target;
+  if(!t || t.id !== 'nmMsgBody') return;
+  if(!t.value.trim()) return;
+  ev.preventDefault();
+  var s = $('#nmMsgSend');
+  if(s) s.click();
+});
+/* B6: status lines announce themselves. */
+function fx28Aria(){
+  var s = $('#fx26-status');
+  if(s && !s.getAttribute('aria-live')){ s.setAttribute('role', 'status'); s.setAttribute('aria-live', 'polite'); }
+  var n = $('#fx23-note');
+  if(n && !n.getAttribute('aria-live')){ n.setAttribute('role', 'status'); n.setAttribute('aria-live', 'polite'); }
+}
+/* D10: x / more controls become real objects (class; CSS does the object). */
+function fx28RoundBtns(){
+  $$('button').forEach(function(b){
+    var t = (b.textContent || '').trim();
+    if((t === '×' || t === '⋯' || t === '…') && !b.classList.contains('fx2-card-x') && !b.classList.contains('fx28-roundbtn')){
+      b.classList.add('fx28-roundbtn');
+    }
+  });
+}
+/* --- sweeps + observers (mirror the fix27 cadence) --- */
+function fx28Sweep(){
+  fx28RepairIcons();
+  fx28RevealCard();
+  fx28SyncTempo();
+  fx28Aria();
+  fx28RoundBtns();
+}
+function fx28Boot(){
+  fx28Sweep();
+  setTimeout(fx28Sweep, 1000); setTimeout(fx28Sweep, 3000);
+  setTimeout(fx28Sweep, 6000); setTimeout(fx28Sweep, 10000);
+  var th = null;
+  try{
+    new MutationObserver(function(){
+      if(th) return;
+      th = setTimeout(function(){ th = null; fx28Sweep(); }, 400);
+    }).observe(document.documentElement, {childList: true, subtree: true, attributes: true, attributeFilter: ['aria-pressed', 'class']});
+  }catch(e){}
+  document.addEventListener('click', function(){ setTimeout(fx28Sweep, 300); }, true);
+  window.addEventListener('resize', function(){ setTimeout(fx28Sweep, 300); });
+  setInterval(fx28SyncTempo, 1500);
+}
+if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fx28Boot);
+else fx28Boot();
+})();
+</script>
 </body></html>
