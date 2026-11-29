@@ -17590,13 +17590,30 @@ function fx32ShowRead(){
   }catch(e){}
 }
 /* --- D7: after switching to mail, lift the first thread above the dock.
-   Absolute scrollTo (not relative scrollBy): the page's own scroll
-   management drifts scrollY back after a relative scroll, so re-assert the
-   absolute position — thread top ~250px below the viewport top — every
-   500ms for 8s after the switch. Stops early if the user scrolls
-   (wheel/touch) themselves. --- */
+   Root cause (proven by stack capture): fx8ResetScroll — "tab switch resets
+   scroll to the top" — calls window.scrollTo(0,0) on every toggle click,
+   and fit() overshoots the other way (thread off-screen top). fx8 lives in
+   an IIFE so it cannot be overridden; instead this layer guards the one
+   call that breaks D7: exact scrollTo(0,0) is ignored while tempo is mail
+   (the lift's own calls pass through via flag). The lift is two-sided:
+   thread below the dock OR above the viewport both re-assert to ~250px. --- */
 var __fx32LiftUntil=0;
 var __fx32UserScrolled=false;
+var __fx32AllowZero=false;
+try{
+  var __fx32OrigScrollTo=window.scrollTo.bind(window);
+  window.scrollTo=function(){
+    try{
+      var a=arguments[0], b=arguments[1];
+      var isZero=(a===0&&b===0)||(a&&typeof a==='object'&&a.top===0&&(a.left===0||a.left===undefined));
+      if(isZero&&!__fx32AllowZero){
+        var t=q('.nm-toggle');
+        if(t&&t.getAttribute('data-tempo')==='mail') return;
+      }
+    }catch(e){}
+    return __fx32OrigScrollTo.apply(window,arguments);
+  };
+}catch(e){}
 ['wheel','touchmove'].forEach(function(ev){
   try{ document.addEventListener(ev,function(){ __fx32UserScrolled=true; },{passive:true}); }catch(e){}
 });
@@ -17606,9 +17623,11 @@ function fx32LiftThread(){
     var top=tog.getBoundingClientRect().top;
     var th=q('.ml-thread'); if(!th) return;
     var r=th.getBoundingClientRect();
-    if(r.bottom>top-8){
+    if(r.bottom>top-8||r.top<80){
       var docTop=r.top+window.scrollY;
-      window.scrollTo(0,Math.max(0,docTop-250));
+      __fx32AllowZero=true;
+      try{ window.scrollTo(0,Math.max(0,docTop-250)); }catch(e){}
+      __fx32AllowZero=false;
     }
   }catch(e){}
 }
@@ -17624,8 +17643,10 @@ setInterval(function(){
     var tog=q('.nm-toggle-dock'); var th=q('.ml-thread');
     if(!tog||!th) return;
     /* Do NOT cancel on clear: the page's drift can re-break the position
-       after it first clears, so keep re-asserting for the full window. */
-    if(th.getBoundingClientRect().bottom>tog.getBoundingClientRect().top-8) fx32LiftThread();
+       after it first clears, so keep re-asserting for the full window.
+       Two-sided: thread below the dock OR above the viewport. */
+    var rr=th.getBoundingClientRect();
+    if(rr.bottom>tog.getBoundingClientRect().top-8||rr.top<80) fx32LiftThread();
   }catch(e){}
 },500);
 /* --- D4: filter chips share ONE border (active = sapphire); the per-chip
