@@ -18315,6 +18315,10 @@ var FX34_LET={A:1,B:2,C:3,D:4,E:5,F:6,G:7,H:6,I:5,J:4,K:3,L:2,M:1,N:1,O:2,P:3,Q:
 function fx34Glow(letter){var n=FX34_LET[(letter||'').toUpperCase()]||6;return FX34_GEM[n];}
 var FX34_BALL_SEL='.ml-avatar,.nm-orb,.fc-pick-av,.ml-qa-ava,.fx13-member-ball,[data-pc-orb]';
 function fx34BallSize(el){
+  try{
+    var w=Math.round(el.getBoundingClientRect().width);
+    if(w>=28&&w<=96) return w;
+  }catch(e){}
   if(el.classList.contains('ml-avatar')) return el.classList.contains('sm')?34:40;
   if(el.classList.contains('ml-qa-ava')) return 34;
   if(el.classList.contains('fc-pick-av')) return 44;
@@ -18428,8 +18432,13 @@ function fx34RestoreReacts(){
    scroll toward the read pane is undone within half a second; (c) .ml-read has
    max-height:none at phone, so it never scrolls internally and the sticky footer
    has nothing to stick inside (scrollH == clientH).
-   Fix: (1) wrap window.scrollBy while a read is open — unflagged calls (fx33's
-   anchor + fx33ShowRead) are ignored, fx34's own flagged calls go through;
+   Fix: (1) wrap window.scrollBy while the read pane is actually being READ —
+   i.e. while its subject sits inside the viewport. The mail view OPENS with a
+   thread pre-selected, so "a thread is selected" alone must NOT arm the guard:
+   in the plain list view the subject is below the fold, the guard stays off and
+   the anchors (fx33's and fx34's) keep working; the moment fx34ShowRead scrolls
+   the subject into view the guard arms and the anchor cannot yank the view back;
+   scrolling back up to the list disarms it again. Self-regulating, no timers.
    (2) after a thread tap, scroll the read subject to top ~96 and pin the read
    pane to a bounded height so it scrolls internally and the sticky footer pins;
    (3) the read-open class is driven by the live DOM (.ml-thread.sel + .ml-read-subj),
@@ -18440,6 +18449,14 @@ var __fx34Wrapped=false;
 function fx34ReadOpen(){
   try{ return !!q('.ml-thread.sel') && !!q('.ml-read-subj'); }catch(e){ return false; }
 }
+function fx34GuardActive(){
+  try{
+    if(!fx34ReadOpen()) return false;
+    var subj=q('.ml-read-subj'); if(!subj) return false;
+    var r=subj.getBoundingClientRect();
+    return r.top>=0 && r.top<window.innerHeight;
+  }catch(e){ return false; }
+}
 function fx34WrapScroll(){
   try{
     if(__fx34Wrapped||!__fx34ScrollOrig) return;
@@ -18447,7 +18464,7 @@ function fx34WrapScroll(){
     window.scrollBy=function(x,y){
       try{
         if(__fx34Bypass) return __fx34ScrollOrig(x,y);
-        if(fx34ReadOpen()) return; /* anchor fight: ignore while the read pane is open */
+        if(fx34GuardActive()) return; /* anchor fight: ignore while the read pane is being read */
         return __fx34ScrollOrig(x,y);
       }catch(e){}
     };
@@ -18497,7 +18514,7 @@ function fx34AnchorRest(){
   try{
     var tog=q('.nm-toggle');
     if(!tog||tog.getAttribute('data-tempo')!=='mail') return;
-    if(fx34ReadOpen()) return; /* read view owns the scroll */
+    if(fx34GuardActive()) return; /* read view owns the scroll while its subject is in view */
     var sw=q('.ml-searchwrap'); if(!sw) return;
     var th=q('.ml-thread'); if(!th) return;
     var dock=q('.nm-toggle-dock');
@@ -18525,7 +18542,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 fx34();
 setInterval(function(){ try{ fx34ConvertBalls(); fx34RestoreReacts(); fx34SyncReadClass(); fx34AnchorRest(); }catch(e){} },200);
 try{new MutationObserver(function(){ fx34ConvertBalls(); fx34RestoreReacts(); fx34SyncReadClass(); }).observe(document.body,{childList:true,subtree:true});}catch(e){}
-try{window.__fx34={version:'fix34-20261129',gem:{1:'#ff5e6c',2:'#ff9a5a',3:'#ffbf3d',4:'#2fe89e',5:'#40d3bb',6:'#6675ff',7:'#a06bff'},want:function(){return __fx34Want;}};}catch(e){}
+try{window.__fx34={version:'fix34-20261129b',gem:{1:'#ff5e6c',2:'#ff9a5a',3:'#ffbf3d',4:'#2fe89e',5:'#40d3bb',6:'#6675ff',7:'#a06bff'},want:function(){return __fx34Want;}};}catch(e){}
 })();
 </script>
 
