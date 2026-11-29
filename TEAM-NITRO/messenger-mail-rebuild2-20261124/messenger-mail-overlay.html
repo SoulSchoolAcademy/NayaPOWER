@@ -17556,22 +17556,49 @@ function fx32ShowRead(){
     }
   }catch(e){}
 }
-/* --- D7: after switching to mail, lift the first thread above the dock --- */
+/* --- D7: after switching to mail, lift the first thread above the dock.
+   scrollIntoView (not window.scrollBy) so it works whatever element scrolls,
+   then poll until the thread bottom clears the dock top. --- */
+var __fx32LiftUntil=0;
 function fx32LiftThread(){
   try{
     var tog=q('.nm-toggle-dock'); if(!tog) return;
     var top=tog.getBoundingClientRect().top;
     var th=q('.ml-thread'); if(!th) return;
     var r=th.getBoundingClientRect();
-    if(r.bottom>top-8) window.scrollBy(0,r.bottom-(top-8)+12);
+    if(r.bottom>top-8){
+      th.scrollIntoView({block:'end'});
+      window.scrollBy(0,-((window.innerHeight-(top-8))+16));
+    }
   }catch(e){}
 }
 document.addEventListener('click',function(ev){
   try{
     var b=ev.target&&ev.target.closest?ev.target.closest('.nm-toggle-btn[data-tempo="mail"]'):null;
-    if(b) setTimeout(fx32LiftThread,700);
+    if(b){ __fx32LiftUntil=Date.now()+4000; setTimeout(fx32LiftThread,700); }
   }catch(e){}
 },true);
+setInterval(function(){
+  try{
+    if(!__fx32LiftUntil||Date.now()>__fx32LiftUntil) return;
+    var tog=q('.nm-toggle-dock'); var th=q('.ml-thread');
+    if(!tog||!th) return;
+    if(th.getBoundingClientRect().bottom>tog.getBoundingClientRect().top-8) fx32LiftThread();
+    else __fx32LiftUntil=0;
+  }catch(e){}
+},500);
+/* --- D4: filter chips share ONE border (active = sapphire); the per-chip
+   purple/gold rims from earlier layers are swept to the family border. --- */
+function fx32Chips(){
+  try{
+    qa('.ml-fchip').forEach(function(b){
+      var on=b.classList.contains('on');
+      b.style.setProperty('border-color',on?'#0f52ba':'rgba(255,255,255,.4)','important');
+      if(on) b.style.setProperty('background','#0f52ba','important');
+      else b.style.setProperty('background','#050607','important');
+    });
+  }catch(e){}
+}
 /* --- boot + watchers --- */
 function fx32(){
   try{
@@ -17579,6 +17606,7 @@ function fx32(){
     fx32Toggle();
     fx32Caps();
     fx32Select();
+    fx32Chips();
     fx32Bubbles();
     fx32RestoreReacts();
     fx32EnsureDMs();
@@ -17587,7 +17615,7 @@ function fx32(){
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fx32);
 fx32();
 var __fx32n=0;var __fx32iv=setInterval(function(){ fx32(); if(++__fx32n>60)clearInterval(__fx32iv); },500);
-try{new MutationObserver(function(){ fx32Toggle(); fx32Caps(); fx32Select(); fx32Bubbles(); fx32RestoreReacts(); }).observe(document.body,{childList:true,subtree:true});}catch(e){}
+try{new MutationObserver(function(){ fx32Toggle(); fx32Caps(); fx32Select(); fx32Chips(); fx32Bubbles(); fx32RestoreReacts(); }).observe(document.body,{childList:true,subtree:true});}catch(e){}
 try{new MutationObserver(function(){ fx32ShowRead(); }).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});}catch(e){}
 })();
 </script>
