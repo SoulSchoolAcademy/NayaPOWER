@@ -16631,4 +16631,231 @@ if(document.readyState === 'loading') document.addEventListener('DOMContentLoade
 else fx28Boot();
 })();
 </script>
+<style id="ov-fix29-20261129">
+/* FIX29 — Smart Mail + Messenger + Contacts: D9, B4/N3, N2b, icon set, Compose 17px.
+   Appended block only; everything before it is byte-identical to fix28 (asserted by build-fix29.js).
+   No send logic touched, no Supabase/policy touch (D7 is Shawn's hand). No redesign: icon
+   sizes below are the Vault file's own context values, byte-verbatim from
+   element-family-vault/NayaNET-Element-Family-Locked-20261128.html (436,400 B, sha 8a25720d...):
+     .bottombar .orb --s:33px  |  .act-circles .orb-btn .orb --s:29px
+     .btn-obs .orb --s:32px    |  .siderow .orb --s:33px
+     .pillbtn .orb --s:27px    |  .listrow .orb --s:34px (pill qicon already 34px) */
+
+/* --- Defect 4: UPDATED ICON SETS, ELEMENT FAMILY LITERAL. Family size per context.
+   The fx27 swap sizes each orb from its host's rendered box, so a 48px host grew a 48px
+   orb; the host's leftover glyph text then shoved the orb off-centre (dx 7-18px measured).
+   These rules pin the orb to the family size; the JS sweep strips the leftover text and
+   removes duplicate orbs, so the orb centres dead-centre in its host. --- */
+.nm-plus-ball.fx27-swapped{--fx27-s:33px!important;}
+.nm-plus-ball.fx27-swapped>.orb{--s:33px!important;}
+.pc-act-btn.fx27-swapped{--fx27-s:29px!important;}
+.pc-act-btn.fx27-swapped>.orb{--s:29px!important;}
+.nm-icon.fx27-swapped{--fx27-s:32px!important;}
+.nm-icon.fx27-swapped>.orb{--s:32px!important;}
+.fx22-head-btn.fx22-info.fx27-swapped{--fx27-s:33px!important;}
+.fx22-head-btn.fx22-info.fx27-swapped>.orb{--s:33px!important;}
+.ov-compose-orb.fx27-swapped,.ml-plus.fx27-swapped{--fx27-s:27px!important;}
+.ov-compose-orb.fx27-swapped>.orb,.ml-plus.fx27-swapped>.orb{--s:27px!important;}
+.ov-compose-orb.fx27-swapped{width:27px!important;height:27px!important;min-width:27px!important;min-height:27px!important;}
+/* Reaction orbs keep the established live-page size (40px, centred, D2-proven) — the family
+   names no reaction size, and the pre-existing bubbles are the reference. No rule here. */
+/* Centre guard + no stray margins on any swapped host; a host never shows two orbs. */
+.fx27-swapped{justify-content:center!important;align-items:center!important;}
+.fx27-swapped>.orb{margin:0!important;}
+.fx27-swapped>.orb~.orb{display:none!important;}
+/* Pill icons: the band rule sets the pills display:block, so the block-level qicon sat at
+   the left edge while the label centred. Auto margins centre it; size already family 34px. */
+.ov-second-row .ml-qa-item .ml-qicon{margin-left:auto!important;margin-right:auto!important;}
+
+/* --- Defect 5: Compose label 16px -> 17px (§2.3 floor). Same selectors as the 16px rules,
+   later in file so they win; the row's other labels come up to the floor with it. --- */
+#ovSecondRow .ml-compose-top .ov-compose-label{font-size:17px!important;}
+#ovSecondRow .ml-qa-item .ml-qname{font-size:17px!important;}
+#ovSecondRow .ml-qa-item .ml-qcount{font-size:17px!important;}
+
+/* --- D9: fast card reveal — fx29-ready beats the fix24 hidden gate (same specificity, later wins). --- */
+.fx2-card.fx29-ready,.nm-card.fx29-ready{visibility:visible!important;}
+
+/* --- N3 CSS backstop: the reaction row is one row of exactly three; a doubled orb can never paint. --- */
+#nmMsgList .fx23-react{flex-wrap:nowrap!important;}
+</style>
+<script>
+(function(){
+'use strict';
+/* FIX29 JS — D9 (innerText guard + own trim), B4/N3 (clone de-dupe + scroll-to-top),
+   N2b (strip the duplicate "+"), defect 4 (family icon sizes + centring), defect 5 (CSS).
+   No send logic touched, no policy touched. */
+function $(s,r){return (r||document).querySelector(s);}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+window.__fx29 = window.__fx29 || {tapAt:0, revealedAt:0, reveals:[], deduped:0, stripped:0, sends:0};
+
+/* --- Defect 4: family size per host kind (Vault context values, see CSS comment). --- */
+function fx29TargetSize(h){
+  if(h.classList.contains('nm-plus-ball')) return 33;
+  if(h.classList.contains('pc-act-btn')) return 29;
+  if(h.classList.contains('nm-icon')) return 32;
+  if(h.classList.contains('fx22-info')) return 33;
+  if(h.classList.contains('ov-compose-orb') || h.classList.contains('ml-plus')) return 27;
+  if(h.classList.contains('nm-act')) return 32;
+  return null; /* reactions (40px) + type jewels (18px): established live sizes, untouched */
+}
+/* One orb per host, centred: remove duplicate .orb children (cloneNode copies the orb but
+   drops the __fx27 expando, so the fx27 sweep re-swaps a second orb — the N3 mechanism),
+   strip the leftover glyph text nodes and the fx26-orb-letter duplicate "+", pin the size. */
+function fx29NormalizeIcons(){
+  var deduped = 0, stripped = 0;
+  $$('.fx27-swapped').forEach(function(h){
+    var orbs = $$(':scope > .orb', h);
+    if(orbs.length > 1){
+      for(var i = 1; i < orbs.length; i++){ try{ orbs[i].parentNode.removeChild(orbs[i]); deduped++; }catch(e){} }
+      orbs = $$(':scope > .orb', h);
+    }
+    Array.prototype.slice.call(h.childNodes).forEach(function(n){
+      if(n.nodeType === 3 && (n.textContent || '').trim() !== ''){ n.textContent = ''; stripped++; }
+    });
+    $$(':scope > .fx26-orb-letter', h).forEach(function(el){
+      try{ el.parentNode.removeChild(el); stripped++; }catch(e){}
+    });
+    var size = fx29TargetSize(h);
+    if(size){
+      try{ h.style.setProperty('--fx27-s', size + 'px'); }catch(e){}
+      if(orbs.length){
+        try{ orbs[0].style.setProperty('--s', size + 'px'); }catch(e){}
+      }
+    }
+    /* A host the fx27 sweep would re-swap (clone without __fx27) already carries its orb:
+       mark it so the sweep skips it instead of doubling. */
+    if(orbs.length && !h.__fx27){ try{ h.__fx27 = 'fx29-kept'; }catch(e){} }
+  });
+  if(deduped) window.__fx29.deduped += deduped;
+  if(stripped) window.__fx29.stripped += stripped;
+  return {deduped: deduped, stripped: stripped};
+}
+
+/* --- D9: reveal on innerText, not textContent. textContent sees display:none text, so the
+   fix28 guard blocked forever once the FULL HISTORY / EVERYTHING WE KNOW headers rendered.
+   innerText is the visible text: the fix23 trim hides those sections, innerText drops from
+   1095 -> 150 chars, and the guard can pass. We also run the trim ourselves (same headings,
+   same fx23-hide class) so the reveal never waits on the base gate's schedule. --- */
+function fx29TrimCard(card){
+  try{
+    $$('.fx2-card-sec-t, .fx15-card-sec-t, h1,h2,h3,h4', card).forEach(function(el){
+      var t = (el.textContent || '').trim();
+      if(/^FULL HISTORY/.test(t) || /^EVERYTHING WE KNOW/.test(t) || /^WHY THIS MATCH/.test(t)){
+        var sec = el.closest('.fx15-card-sec, .fx2-card-sec, section');
+        if(sec && sec !== card) sec.classList.add('fx23-hide');
+      }
+    });
+  }catch(e){}
+}
+function fx29RevealCard(){
+  var best = null, bestLen = 0;
+  $$('.fx2-card, .nm-card').forEach(function(c){
+    var r = c.getBoundingClientRect();
+    if(r.width > 0 && r.height > 0 && c.style.display !== 'none'){
+      var l = (c.innerText || '').length;
+      if(l > bestLen){ bestLen = l; best = c; }
+    }
+  });
+  if(!best) return false;
+  fx29TrimCard(best);
+  var it = best.innerText || '';
+  if(it.length >= 100 && it.indexOf('FULL HISTORY') === -1 && it.indexOf('EVERYTHING WE KNOW') === -1){
+    if(!best.classList.contains('fx29-ready')){
+      best.classList.add('fx29-ready');
+      var now = Date.now();
+      if(!window.__fx29.revealedAt) window.__fx29.revealedAt = now;
+      try{ window.__fx29.reveals.push({at: now, tapAgo: window.__fx29.tapAt ? now - window.__fx29.tapAt : null, chars: it.length}); }catch(e){}
+    }
+    return true;
+  }
+  return false;
+}
+var fx29CardPoll = null, fx29CardWatch = null;
+function fx29StartCardWatch(){
+  try{ if(fx29CardPoll) clearInterval(fx29CardPoll); }catch(e){}
+  var ticks = 0;
+  fx29CardPoll = setInterval(function(){
+    if(fx29RevealCard()){ clearInterval(fx29CardPoll); fx29CardPoll = null; return; }
+    if(++ticks > 600){ clearInterval(fx29CardPoll); fx29CardPoll = null; } /* 30s cap at 50ms */
+  }, 50);
+  /* Persistent watcher while a card is open: re-trim + reveal every 500ms, and clear the
+     ready flag when the card closes so a reopen starts fresh (never shows untrimmed). */
+  if(!fx29CardWatch){
+    fx29CardWatch = setInterval(function(){
+      var open = $$('.fx2-card.open, .nm-card.open').length > 0;
+      if(open){ fx29RevealCard(); }
+      else{
+        $$('.fx2-card.fx29-ready, .nm-card.fx29-ready').forEach(function(c){
+          try{ c.classList.remove('fx29-ready'); }catch(e){}
+        });
+        window.__fx29.revealedAt = 0;
+      }
+    }, 500);
+  }
+}
+document.addEventListener('click', function(ev){
+  var info = ev.target && ev.target.closest ? ev.target.closest('.fx22-head-btn.fx22-info') : null;
+  if(info){ window.__fx29.tapAt = Date.now(); window.__fx29.revealedAt = 0; fx29StartCardWatch(); }
+  var x = ev.target && ev.target.closest ? ev.target.closest('.fx2-card-x') : null;
+  if(x){ setTimeout(function(){ $$('.fx2-card.fx29-ready, .nm-card.fx29-ready').forEach(function(c){ try{ c.classList.remove('fx29-ready'); }catch(e){} }); window.__fx29.revealedAt = 0; }, 300); }
+}, true);
+document.addEventListener('keydown', function(ev){
+  if(ev.key === 'Escape'){ setTimeout(function(){ $$('.fx2-card.fx29-ready, .nm-card.fx29-ready').forEach(function(c){ try{ c.classList.remove('fx29-ready'); }catch(e){} }); window.__fx29.revealedAt = 0; }, 300); }
+}, true);
+
+/* --- B4: after an IM send, scroll to the sent bubble's TOP (not scrollHeight — the old
+   scroll stopped 7-9px short and the bubble top was cut). Re-asserted while the clone
+   lands and after fix28's scroll-to-bottom timers, so the final state is the whole bubble. --- */
+function fx29ScrollSentToTop(){
+  try{
+    var l = $('#nmMsgList'); if(!l) return false;
+    var bs = l.querySelectorAll('.nm-bubble'); if(!bs.length) return false;
+    var last = bs[bs.length - 1];
+    var lr = l.getBoundingClientRect(), br = last.getBoundingClientRect();
+    var delta = Math.round(br.top - lr.top);
+    if(delta !== 0){ l.scrollTop = Math.max(0, l.scrollTop + delta); return true; }
+    return true;
+  }catch(e){ return false; }
+}
+function fx29AfterSend(){
+  try{ window.__fx29.sends++; }catch(e){}
+  [300, 900, 1800, 3000].forEach(function(ms){ setTimeout(fx29ScrollSentToTop, ms); });
+}
+document.addEventListener('click', function(ev){
+  var s = ev.target && ev.target.closest ? ev.target.closest('#nmMsgSend') : null;
+  if(s) fx29AfterSend();
+}, true);
+document.addEventListener('keydown', function(ev){
+  if(ev.key !== 'Enter' || ev.shiftKey) return;
+  var t = ev.target;
+  if(!t || t.id !== 'nmMsgBody') return;
+  if(!t.value.trim()) return;
+  fx29AfterSend();
+});
+
+/* --- Sweeps + observers (mirror the fix28 cadence, plus characterData so fills re-trigger). --- */
+function fx29Sweep(){
+  fx29NormalizeIcons();
+  fx29RevealCard();
+}
+function fx29Boot(){
+  fx29Sweep();
+  setTimeout(fx29Sweep, 500); setTimeout(fx29Sweep, 1000);
+  setTimeout(fx29Sweep, 3000); setTimeout(fx29Sweep, 6000); setTimeout(fx29Sweep, 10000);
+  var th = null;
+  try{
+    new MutationObserver(function(){
+      if(th) return;
+      th = setTimeout(function(){ th = null; fx29Sweep(); }, 200);
+    }).observe(document.documentElement, {childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['class']});
+  }catch(e){}
+  document.addEventListener('click', function(){ setTimeout(fx29Sweep, 300); }, true);
+  window.addEventListener('resize', function(){ setTimeout(fx29Sweep, 300); });
+  setInterval(fx29NormalizeIcons, 1000);
+}
+if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fx29Boot);
+else fx29Boot();
+})();
+</script>
 </body></html>
