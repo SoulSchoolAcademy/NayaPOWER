@@ -4184,5 +4184,196 @@ setTimeout(function(){
   setTimeout(tryOpenRange, 4500);
 })();
 </script>
+<style id="fmt18-css">
+/* INTEL TODAY FIX18 — Shawn's FORMAT ruling, voice call 2026-11-29 ~11:00 MST.
+   Middle area only (.intel-sec / #intelViewerBody). Additive override seam,
+   appended after the last <style> in the file, so it wins the cascade.
+   (1) Skinny frame: board border 2px -> 1px, wider text measure.
+   (2) Orb smaller (96 -> 56) and out of the text flow (absolute, below the
+       button row, clear of the text); ring harvested from the Vault.
+   (3) ONE white side light on the block; pink/neon outer glow gone.
+   (4) Nutshell shows in full; the other seven sections are buttons in place;
+       SHARE sits at the bottom of the block.
+   (6) N ring: the Vault's 5-degree repeating-conic checker, never solid gray;
+       soft purple glow behind the ball. N stays upright and still.
+   (U2, gap #11) 0.97 press on the board, day buttons and pills. */
+#intelViewer .intel-sec{border-width:1px!important;padding:18px 16px 12px!important;position:relative!important;
+  box-shadow:0 14px 30px rgba(0,0,0,.56),0 0 18px -6px rgba(255,255,255,.55)!important;}
+#intelViewer .intel-sec h3{overflow-wrap:break-word!important;}
+#intelViewer .intel-sec p{overflow-wrap:break-word!important;word-break:normal!important;text-align:center!important;
+  padding-bottom:118px!important;scroll-padding-bottom:118px!important;}
+#intelViewerBody{position:relative!important;}
+#intelNWalk{position:absolute!important;left:50%!important;transform:translateX(-50%)!important;bottom:6px!important;
+  margin:0!important;width:56px!important;height:56px!important;min-height:56px!important;max-height:56px!important;font-size:28px!important;z-index:5!important;
+  background-image:radial-gradient(circle at 32% 28%,#3a3a48 0%,#0a0a0f 70%),repeating-conic-gradient(from 0deg,#eef0f3 0deg 5deg,#6e7178 5deg 10deg)!important;
+  box-shadow:rgba(255,255,255,.5) 0 1px 0 0 inset,rgba(0,0,0,.6) 0 -4px 8px 0 inset,rgba(142,36,170,.6) 0 0 24px 0px,rgba(0,0,0,.6) 0 10px 24px 0!important;}
+#intelNWalk:hover{box-shadow:0 0 28px 2px rgba(142,36,170,.75),0 0 10px rgba(255,255,255,.6)!important;}
+/* No :active scale on the N itself: the translate+scale combo moved the box
+   between press and release and swallowed ~1 in 3 real taps (ndiag2/3);
+   the pills keep their 0.97 press, the N keeps its spin for life. */
+#intelViewer .intel-sec:active{transform:scale(.97)!important;}
+#intelViewer .intel-sec:hover{box-shadow:0 18px 34px rgba(0,0,0,.6),0 0 24px -4px rgba(255,255,255,.55)!important;}
+#intelViewer .intel-daybtn:active{transform:scale(.97)!important;}
+.fmt18-row{position:absolute!important;left:50%!important;transform:translateX(-50%)!important;bottom:70px!important;z-index:4!important;
+  width:max-content!important;max-width:calc(100% - 24px)!important;
+  display:flex!important;gap:8px!important;overflow-x:auto!important;overflow-y:hidden!important;
+  padding:4px 2px!important;scrollbar-width:none!important;}
+.fmt18-row::-webkit-scrollbar{display:none!important;}
+.fmt18-pill{flex:0 0 auto!important;font:600 17px/1 Marcellus,serif!important;color:#fff!important;
+  background:linear-gradient(135deg,#17171f,#050607)!important;border:1px solid var(--pc,#8e24aa)!important;
+  border-radius:999px!important;padding:9px 14px!important;cursor:pointer!important;white-space:nowrap!important;
+  box-shadow:0 6px 16px rgba(0,0,0,.55),0 0 12px -4px var(--pc,#8e24aa)!important;}
+.fmt18-pill:hover{transform:translateY(-2px)!important;}
+.fmt18-pill:active{transform:scale(.97)!important;}
+.fmt18-pill[aria-pressed="true"]{box-shadow:0 6px 16px rgba(0,0,0,.55),0 0 0 2px #fff,0 0 16px -2px var(--pc,#8e24aa)!important;}
+.fmt18-share{--pc:#0f52ba!important;}
+
+</style>
+<script id="fmt18-js">
+/* INTEL TODAY FIX18 — section buttons + bottom SHARE.
+   Labels copied from the page's own walk (viewer IIFE comment + WALK_LABELS,
+   proven live: h3 reads "IN A NUTSHELL" .. "HOW TO APPLY"). The N is the only
+   way IN through the sections, so a button drives the N itself, label-watched:
+   tap N until the heading reads the target. A backward jump resets to this
+   note's nutshell with the page's own ‹ › pair (chevron steps reset vSec),
+   then walks forward with N; the note title anchors it. No new wiring, no
+   new UI part beyond the family pills. Rebuild-safe: if a render replaces
+   the section, the row is rebuilt by the observer. */
+(function () {
+  'use strict';
+  var WALK = [
+    ['IN A NUTSHELL', 'In a Nutshell'],
+    ['FOR A CHILD', 'For a child'],
+    ['FOR A GRANDMA', 'For a grandma'],
+    ['WHAT IT MEANS', 'What it means'],
+    ['WHY IT MATTERS', 'Why it matters'],
+    ['HOW IT CONNECTS', 'How it connects'],
+    ['HOW TO APPLY', 'How to apply'],
+    ["WHAT'S IN IT FOR YOU", "What's in it for you"]
+  ];
+  var COLORS = ['#8e24aa', '#0f52ba', '#07925f', '#d4a017', '#c2410c', '#c62828', '#a21caf', '#3f51b5'];
+  function norm(s) { return (s || '').replace(/\u2019/g, "'").trim().toUpperCase(); }
+  function curIdx() {
+    var h = document.querySelector('.intel-sec h3');
+    if (!h) return -1;
+    var n = norm(h.innerText);
+    for (var i = 0; i < WALK.length; i++) if (norm(WALK[i][0]) === n) return i;
+    return -1;
+  }
+  function viewerOpen() {
+    var v = document.querySelector('#intelViewer');
+    return !!v && getComputedStyle(v).display !== 'none' && v.getBoundingClientRect().height > 100;
+  }
+  function nTap() { var n = document.getElementById('intelNWalk'); if (n) n.click(); }
+  function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  function goTo(t) {
+    if (t < 0 || t >= WALK.length) return Promise.resolve(false);
+    // The N only walks FORWARD and returns to cover at the end — and the
+    // cover/deck N does NOT reopen the same note (it opened "The Five Gates"
+    // for a Nov 29 note, fix17 F7). So a backward jump resets to THIS note's
+    // nutshell with the page's own ‹ › pair (a chevron step lands on the
+    // next/previous note's nutshell, vSec reset), then walks forward with N.
+    // The title is the anchor: if the pair lands on another note, search
+    // with › (then ‹) until this note's title is back, then walk forward.
+    var origTitle = (document.querySelector('#intelViewerTitle') || {}).innerText || '';
+    var guard = 0, phase = 'go', resetDone = false, searchN = 0, searchDir = 1;
+    function title() { return (document.querySelector('#intelViewerTitle') || {}).innerText || ''; }
+    function chev(dir) {
+      var b = document.getElementById(dir > 0 ? 'intelChevNext' : 'intelChevPrev');
+      if (b) b.click();
+    }
+    function step() {
+      if (guard++ > 60) return Promise.resolve(false);
+      if (!viewerOpen()) {
+        var deck = document.querySelector('.ib-n--small') || document.querySelector('.ib-n');
+        if (deck) deck.click();
+        phase = 'search'; searchDir = 1; searchN = 0;
+        return sleep(700).then(step);
+      }
+      if (phase === 'search') {
+        if (title() === origTitle) { phase = 'go'; return sleep(200).then(step); }
+        if (searchN++ > 24) {
+          if (searchDir === 1) { searchDir = -1; searchN = 0; return sleep(200).then(step); }
+          return Promise.resolve(false);
+        }
+        chev(searchDir);
+        return sleep(500).then(step);
+      }
+      var c = curIdx();
+      if (c === t) return Promise.resolve(true);
+      if (c === -1) return sleep(300).then(step);
+      if (t > c) { nTap(); return sleep(380).then(step); }
+      if (!resetDone) {
+        resetDone = true;
+        chev(-1);
+        return sleep(600).then(function () {
+          chev(1);
+          return sleep(800).then(function () {
+            if (!viewerOpen() || title() !== origTitle) { phase = 'search'; searchDir = 1; searchN = 0; }
+            return step();
+          });
+        });
+      }
+      nTap();
+      return sleep(380).then(step);
+    }
+    return step();
+  }
+  function mark(row, i) {
+    var ps = row.querySelectorAll('.fmt18-pill');
+    for (var k = 0; k < ps.length; k++) ps[k].setAttribute('aria-pressed', (k === i - 1) ? 'true' : 'false');
+  }
+  function build() {
+    var sec = document.querySelector('.intel-sec');
+    if (!sec || document.querySelector('#intelViewerBody .fmt18-row')) return;
+    var row = document.createElement('div');
+    row.className = 'fmt18-row';
+    row.setAttribute('role', 'group');
+    row.setAttribute('aria-label', 'Sections');
+    for (var i = 1; i < WALK.length; i++) {
+      (function (idx) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'fmt18-pill';
+        b.textContent = WALK[idx][1];
+        b.style.setProperty('--pc', COLORS[idx % COLORS.length]);
+        b.addEventListener('click', function (e) {
+          if (e && e.stopPropagation) e.stopPropagation(); // a pill tap must never
+          mark(row, idx); // bubble to an ancestor tap handler and step past it
+          goTo(idx).then(function () { mark(row, curIdx()); });
+        });
+        row.appendChild(b);
+      })(i);
+    }
+    var sh = document.createElement('button');
+    sh.type = 'button';
+    sh.className = 'fmt18-pill fmt18-share';
+    sh.textContent = 'SHARE \u2197';
+    sh.addEventListener('click', function (e) {
+      if (e && e.stopPropagation) e.stopPropagation();
+      var s = document.getElementById('intelShare');
+      if (s) s.click();
+    });
+    row.appendChild(sh);
+    sec.appendChild(row);
+    mark(row, curIdx());
+    new MutationObserver(function () {
+      var c = curIdx();
+      if (c >= 0) mark(row, c);
+    }).observe(sec, { childList: true, subtree: true, characterData: true });
+  }
+  function ensure() {
+    if (document.querySelector('.intel-sec')) build();
+  }
+  var body = document.getElementById('intelViewerBody');
+  if (body) new MutationObserver(function () { ensure(); }).observe(body, { childList: true, subtree: true });
+  var tries = 0;
+  var iv = setInterval(function () {
+    ensure();
+    if (document.querySelector('#intelViewerBody .fmt18-row') || ++tries > 60) clearInterval(iv);
+  }, 500);
+})();
+
+</script>
 </body>
 </html>
