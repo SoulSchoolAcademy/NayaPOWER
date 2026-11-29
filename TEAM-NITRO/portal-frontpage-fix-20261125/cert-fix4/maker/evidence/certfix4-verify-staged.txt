@@ -1,5 +1,5 @@
 PASS staged identity == lane identity.html (bytes + sha)
-identity 357972 B sha256 d1671868f668312b82e277585fe794b6dae68c331929d5eca699cbca3460e84e
+identity 731443 B sha256 f55090c6d5c85435e7856a4c402a16ce77594b4a95fe7b2bbe9f30c65d8c08a8
 PASS staged portal == lane portal.html (bytes + sha)
 portal 13978933 B sha256 6284d8bac7b5454cb31d4848ba2361c57d30750d30de20f7b9805433e5dd8489
 PASS staged /agreement == lane agreement (bytes + sha)
@@ -9,11 +9,13 @@ PASS 1: body date/time gone from staged cert
 PASS 1: no digit tiles in staged cert body
 PASS 1: chrome clock kept in staged cert
 PASS 2: heading white 25px Marcellus in staged cert
-PASS 3: seal orb + foot orb in staged cert
-PASS 3: purple flow 60s in staged cert
+PASS 3-ADD: OFFICIAL N seal img + emblem in staged cert, no data-orb=n
+PASS 3-ADD: seal spins whole, 120s ambient
+PASS 3-ADD: seal-img scaled to the ball (178.8%), circular window
 PASS 4: ENTER green #07925f in staged cert
 PASS 4: one input style in staged cert
 PASS 5: I button + in-frame privacy in staged cert
+PASS 5-ADD: privacy headline first
 PASS 5: privacy paragraph NOT printed on staged cert
 PASS 7: "already claimed" registry-driven in staged cert
 PASS KEEP: certificate standard in staged cert

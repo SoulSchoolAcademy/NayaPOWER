@@ -45,3 +45,41 @@ Portal, agreement, Walkthrough, Hub, frame, corner jewels, footer, chrome clock,
 ## Time
 
 The round's one-hour max was already overrun when this session resumed (per the handoff); the remaining work — deploy, verify, probe, the seal-size mirror fix, re-deploy, re-probe, commit — was completed in this session and is stated plainly here rather than hidden.
+
+---
+
+# ADDITION — Official assets verbatim (2026-11-29, Shawn's word)
+
+This addition overrides the "harvest the N from the family file" part of the brief for these two elements only; everything else in CERT-FIX4 stands. Second commit on the same branch (parent `f0f83836`).
+
+**Staged URL:** https://portal-frontpage-fix-20261125-r6-staging.nayapower.workers.dev/identity.html (same)
+**Identity (lane):** 731,443 B, sha256 `f55090c6d5c85435e7856a4c402a16ce77594b4a95fe7b2bbe9f30c65d8c08a8`
+**Worker (staged):** `worker-consolidated.js` 14,736,123 B, sha256 `0f500c4ad028ddcdbe6fab17255a9fa740201d5bb7dbca313e1c7d048f4fcc3c`
+**Portal / agreement:** unchanged, byte-identical to FIX3 (`6284d8ba…` / `1e154f5a…`).
+
+## 1 — OFFICIAL N (top seal)
+
+- **Source:** `~/workspace/user/media_library/image/OFFICAL_N.png` (spelled OFFICAL, one F — copied exactly). 186,816 B, sha256 `9da7396c8eea2fd08e5b9a4014b1ee2d9acef2b1e4d4fecde47ae3200bb8c0bd`, 393×306 PNG — **verified before use, matches the brief**.
+- Black marble ball, purple veining, brushed silver N centred, checkered ring around the edge — confirmed by eye.
+- **Embedded byte-for-byte** as a data URI (`#certSealImg`). Not redrawn, not recoloured, file untouched. It replaces the harvested family orb in the seal (the FIX4 purple-flow overrides and the `--s` mirror are removed as dead — the purple now lives in the official image itself).
+- **Whole, centred, spinning:** the ball's ring measures ~211 px of the 393-wide frame, centre (195,153) vs frame centre (196.5,153) — centred within 1.5 px. The img is scaled to 178.8% of the seal box so the ball renders whole at ~96% of the box; the seal box is the circular window (`border-radius: 50%; overflow: hidden`), so only the ball shows while it spins. The seal box sizes (116/102/72/64/56) are the file's own rules, untouched — the img scales with its box.
+- **Spin:** the whole object, `seal-spin 120s linear infinite` (laws 60–180s ambient). Proven live by render: the computed transform changes over 3 s (`spinning: true` at both widths); the screenshots catch the N mid-rotation. `prefers-reduced-motion` disables it.
+- Measured: seal img natural 393×306, complete; animation `seal-spin`, 120 s; img centred on the seal (cx 195 phone, 720 desk).
+
+## 2 — NAYA EMBLEM (bottom, beside the I)
+
+- **Source:** `~/workspace/user/media_library/image/NAYA_ICON.png`. 2,654,505 B, sha256 `1e3deb55ae00552a2cbe26baaa610e04dc91812b6bc68c3532a061be020c8bf4`, 1800×2000 PNG — **verified before use, matches the brief**.
+- Purple diamond jewel in a silver winged crown frame — confirmed by eye.
+- **Stated plainly:** the 2.6 MB original is NOT embedded whole — that would have bloated the staged file by ~3.5 MB base64. A cleanly scaled copy (256×284, LANCZOS, `naya-icon-256.png` in the lane, 94,786 B, sha256 `33df69a5c61586f1c263b92848040ccc797c6bf4c072ecd191265ad5289d1262`) is embedded as a data URI. The original stays the source, sha-verified at build time, never redrawn. Displayed 43×48 beside the I button, centred in the row. It replaces the foot-row family orb.
+
+## 3 — I-BUTTON HEADLINE
+
+The in-frame privacy panel now opens with the headline first, Marcellus 25 px white layered, centred: "Claim your smart name — one person, one route, forever." — then the privacy text already briefed. No "we never share your name". Measured: the panel's text starts with the headline at both widths; X closes back to the certificate.
+
+## Proof (addition)
+
+- `verify-certfix4.mjs`: **20/20 PASS** on staged (staged == lane on all four routes + all 1–8 assertions + the three addition assertions). Log: `evidence/certfix4-verify-staged.txt`.
+- `probe-certfix4.py`: real Chromium renders 390×844 + 1440×900, rest + typing + privacy open/close, checked by eye (screenshots overwritten in `evidence/`): OFFICIAL N whole and centred with the ring visible, spinning; emblem beside the I; headline first in the panel; name Shawn whole; ENTER green.
+- `check-design-laws.py`: **2 FAIL / 1 WARN — identical to the FIX3 base** (pre-existing lines only). Zero new violations. Log: `evidence/design-laws-cf4add-identity.txt`.
+- Build: `build-certfix4.mjs` 29 PASS / 0 FAIL.
+- Probe limits unchanged: Google Fonts + Supabase fail through the forwarder (`ERR_CERT_AUTHORITY_INVALID`), so Marcellus renders in fallback serif in the probe and certified/taken states are proven in bytes only.

@@ -30,11 +30,13 @@ assert('1: body date/time gone from staged cert', !i.includes('certLiveDate') &&
 assert('1: no digit tiles in staged cert body', !i.includes('dtile'));
 assert('1: chrome clock kept in staged cert', i.includes("getElementById('sysClock')"));
 assert('2: heading white 25px Marcellus in staged cert', i.includes(".cert-title { font-family: 'Marcellus'") && i.includes('font-size: 25px'));
-assert('3: seal orb + foot orb in staged cert', (i.match(/data-orb="n"/g) || []).length === 2 && i.includes('id="certOrb"'));
-assert('3: purple flow 60s in staged cert', i.includes('rgba(142,36,170') && i.includes('animation-duration: 60s'));
+assert('3-ADD: OFFICIAL N seal img + emblem in staged cert, no data-orb=n', i.includes('id="certSealImg"') && i.includes('id="certEmblem"') && (i.match(/data-orb="n"/g) || []).length === 0);
+assert('3-ADD: seal spins whole, 120s ambient', i.includes('@keyframes seal-spin') && i.includes('animation: seal-spin 120s linear infinite'));
+assert('3-ADD: seal-img scaled to the ball (178.8%), circular window', i.includes('width: 178.8%') && i.includes('.cert-seal { border-radius: 50%; overflow: hidden; }'));
 assert('4: ENTER green #07925f in staged cert', i.includes('.activate-btn { border-color: #07925f'));
 assert('4: one input style in staged cert', i.includes('.alias-field-wrapper, .cert-line, .activate-btn { width: 100%; max-width: 460px'));
 assert('5: I button + in-frame privacy in staged cert', i.includes('id="certInfoBtn"') && i.includes('id="certPrivacyView"') && i.includes('shared only by your consent'));
+assert('5-ADD: privacy headline first', i.includes('Claim your smart name &mdash; one person, one route, forever.'));
 assert('5: privacy paragraph NOT printed on staged cert', !i.includes('Your name is never shared'));
 assert('7: "already claimed" registry-driven in staged cert', i.includes("setAliasState('taken'"));
 assert('KEEP: certificate standard in staged cert', i.includes('Certificate of the Collective Agreement') && i.includes('Secure Smart Mail ID') && i.includes('>ENTER<') && i.includes('NayaNET Private Network'));

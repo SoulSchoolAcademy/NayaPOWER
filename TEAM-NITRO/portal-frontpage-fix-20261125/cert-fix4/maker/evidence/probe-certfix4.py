@@ -15,25 +15,24 @@ REST_JS = """() => {
     return {x: Math.round(b.x), y: Math.round(b.y), w: Math.round(b.width), h: Math.round(b.height),
       cx: Math.round(b.x + b.width/2), color: cs.color, fontSize: cs.fontSize,
       borderColor: cs.borderColor, display: cs.display}; };
-  const orb = document.getElementById('certOrb');
-  const footOrb = document.querySelector('.cert-foot-row .orb');
+  const sealImg = document.getElementById('certSealImg');
+  const emblem = document.getElementById('certEmblem');
   return {
     liveDate: document.querySelectorAll('#certLiveDate').length,
     dtile: document.querySelectorAll('.dtile').length,
     certTitle: r('.cert-title'),
     seal: r('#certSeal'),
-    orbKids: orb ? orb.children.length : -1,
-    orbGlyph: orb ? (orb.querySelector('.glyph') ? orb.querySelector('.glyph').textContent : '') : '',
-    orbRim: !!orb?.querySelector('.rim'),
-    orbMarble: !!orb?.querySelector('.marble'),
-    orbFlow: !!orb?.querySelector('.ring-outer .comet-head'),
-    orbS: orb ? getComputedStyle(orb).getPropertyValue('--s') : '',
+    sealImg: r('#certSealImg'),
+    sealImgNatural: sealImg ? {w: sealImg.naturalWidth, h: sealImg.naturalHeight, complete: sealImg.complete} : null,
+    sealImgAnim: sealImg ? {name: getComputedStyle(sealImg).animationName, dur: getComputedStyle(sealImg).animationDuration} : null,
+    sealImgRatio: sealImg ? +(sealImg.getBoundingClientRect().width / document.getElementById('certSeal').getBoundingClientRect().width).toFixed(3) : null,
+    emblem: r('#certEmblem'),
+    emblemNatural: emblem ? {w: emblem.naturalWidth, h: emblem.naturalHeight, complete: emblem.complete} : null,
     sysClock: (document.getElementById('sysClock')||{}).textContent || '',
     enterBtn: r('#enterBtn'),
     aliasWrap: r('.alias-field-wrapper'),
     infoBtn: r('#certInfoBtn'),
     footRow: r('.cert-foot-row'),
-    footOrb: footOrb ? {w: Math.round(footOrb.getBoundingClientRect().width), kids: footOrb.children.length} : null,
     claimP: document.querySelectorAll('.cert-claim').length,
     benefitP: document.querySelectorAll('.cert-benefit').length,
     privacyP: document.querySelectorAll('.cert-privacy').length,
@@ -49,13 +48,13 @@ TYPE_JS = """() => {
     return {x: Math.round(b.x), y: Math.round(b.y), w: Math.round(b.width), h: Math.round(b.height),
       cx: Math.round(b.x + b.width/2), text: (el.textContent||'').slice(0,60), hidden: !!el.hidden}; };
   const nameEl = document.getElementById('displayName');
-  const sealEl = document.getElementById('certSeal'); const orbEl = document.getElementById('certOrb');
-  const sealB = sealEl.getBoundingClientRect();
+  const sealEl = document.getElementById('certSeal'); const sealImgEl = document.getElementById('certSealImg');
+  const sealB = sealEl.getBoundingClientRect(); const sealImgB = sealImgEl.getBoundingClientRect();
   const plaque = document.getElementById('certPlaque').getBoundingClientRect();
   return {
     displayName: r('#displayName'), nameText: nameEl?.textContent || '',
     sealTyping: {w: Math.round(sealB.width), h: Math.round(sealB.height)},
-    orbSTyping: orbEl ? getComputedStyle(orbEl).getPropertyValue('--s') : '',
+    sealImgTyping: {w: Math.round(sealImgB.width), h: Math.round(sealImgB.height)},
     nameVisible: nameEl && !nameEl.hidden,
     status: r('#aliasStatus'), linkLine: r('.link-line'), mailLine: r('.mail-line'),
     aliasWrap: r('.alias-field-wrapper'), enterBtn: r('#enterBtn'),
@@ -77,6 +76,10 @@ with sync_playwright() as pw:
         m = pg.evaluate(REST_JS)
         m['pageErrors'] = errs; m['failedReqs'] = fails
         LOG[name] = m
+        t1 = pg.evaluate("() => getComputedStyle(document.getElementById('certSealImg')).transform")
+        pg.wait_for_timeout(3000)
+        t2 = pg.evaluate("() => getComputedStyle(document.getElementById('certSealImg')).transform")
+        LOG[name]['sealSpin'] = {'t1': t1, 't2': t2, 'spinning': t1 != t2}
         pg.screenshot(path=os.path.join(HERE, f'cf4-{name}-rest.png'))
         pg.fill('#aliasInput', 'Shawn')
         pg.wait_for_timeout(1500)

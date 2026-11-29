@@ -53,6 +53,23 @@ let id = readFileSync(LANE + 'identity-base.html', 'utf8');
 if (sha(Buffer.from(id)) !== '1b0d84e25456e73a6c4de48447a074d6202c38966303f3ee9e791a1e85b2c3d0')
   throw new Error('identity base sha mismatch (expected FIX3 staged 1b0d84e2...)');
 
+// --- ADDITION (2026-11-29, Shawn's word): OFFICIAL assets, verbatim. ---
+// OFFICAL_N.png (note the spelling) is embedded byte-for-byte as a data URI.
+// NAYA_ICON.png (2,654,505 B) is too big to embed whole: a cleanly scaled
+// copy (256x284, LANCZOS, naya-icon-256.png) is embedded instead; the
+// original file stays the source and is sha-verified here, never redrawn.
+const OFFICIAL_N = readFileSync('/home/hatch/workspace/user/media_library/image/OFFICAL_N.png');
+if (sha(OFFICIAL_N) !== '9da7396c8eea2fd08e5b9a4014b1ee2d9acef2b1e4d4fecde47ae3200bb8c0bd')
+  throw new Error('OFFICAL_N.png sha mismatch');
+const OFFICIAL_N_B64 = OFFICIAL_N.toString('base64');
+const EMBLEM_ORIG = readFileSync('/home/hatch/workspace/user/media_library/image/NAYA_ICON.png');
+if (sha(EMBLEM_ORIG) !== '1e3deb55ae00552a2cbe26baaa610e04dc91812b6bc68c3532a061be020c8bf4')
+  throw new Error('NAYA_ICON.png sha mismatch');
+const EMBLEM_SCALED = readFileSync(LANE + 'naya-icon-256.png');
+if (sha(EMBLEM_SCALED) !== '33df69a5c61586f1c263b92848040ccc797c6bf4c072ecd191265ad5289d1262')
+  throw new Error('naya-icon-256.png sha mismatch');
+const EMBLEM_B64 = EMBLEM_SCALED.toString('base64');
+
 // --- 1: remove the body date/time block (HTML). ---
 id = rep(id, `        <div class="cert-live-date" id="certLiveDate" aria-label="Today's date and time">\n          <div class="live-line"><span class="live-day" id="liveDay">SATURDAY</span><span class="live-date" id="liveDate">NOVEMBER 28, 2026</span></div>\n          <div class="live-time" id="liveTime" aria-hidden="true"></div>\n        </div>\n`, ``, 1, 'E1-date-html');
 
@@ -88,19 +105,20 @@ id = rep(id, `      paintLiveDate();\n`, ``, 1, 'E4-date-js-call');
 assert('E1: no paintLiveDate / DAY_COLORS / DIGIT_COLORS left', count(id, 'paintLiveDate') === 0 && count(id, 'DAY_COLORS') === 0 && count(id, 'DIGIT_COLORS') === 0);
 assert('E1: chrome clock kept', id.includes("getElementById('sysClock')") && id.includes('function tickClock()'));
 
-// --- 3: the seal becomes the real family N. The flat crystal jpeg
-//     (50KB base64) + seal-star go; the seal is the harvested orb,
-//     filled by this file's own [data-orb] filler with the N glyph.
-//     Vars are the vault's locked aluminium set (THE SET). ---
+// --- 3 ADDITION: the seal becomes the OFFICIAL N (OFFICAL_N.png,
+//     embedded byte-for-byte). It replaces the harvested family orb:
+//     Shawn's newer word overrides the harvest for this element only.
+//     The ball (checkered ring) is centred in the 393x306 frame, so the
+//     img is scaled in CSS until the ball fills the seal box, whole. ---
 {
   const a = id.indexOf('<div class="cert-seal" id="certSeal">');
   if (a < 0) throw new Error('E5-seal: start anchor not found');
   const b = id.indexOf('</div>', a);
   if (b < 0) throw new Error('E5-seal: end anchor not found');
-  const seal = `<div class="cert-seal" id="certSeal"><span class="orb" data-orb="n" id="certOrb" style="--core-hi:#3d3a4a; --core-mid:#100e16; --core-lo:#030304; --glow:rgba(167,139,250,.55); --glyph-ink:#ffffff; --under:rgba(147,51,234,.6); --accent:#ddd9ec; --accent-deep:#57536e;" aria-label="NayaNET N"></span></div>`;
+  const seal = `<div class="cert-seal" id="certSeal"><img class="seal-img" id="certSealImg" src="data:image/png;base64,${OFFICIAL_N_B64}" alt="NayaNET N — black marble ball, purple veining, brushed silver N" draggable="false"></div>`;
   id = id.slice(0, a) + seal + id.slice(b + '</div>'.length);
 }
-assert('E5: seal is the family orb (data-orb=n)', id.includes('id="certOrb"') && id.includes('data-orb="n"'));
+assert('E5-ADD: seal is the OFFICIAL N img (byte-for-byte data URI)', id.includes('id="certSealImg"') && id.includes(OFFICIAL_N_B64.slice(0, 48)) && id.includes('alt="NayaNET N — black marble ball'));
 assert('E5: flat crystal seal jpeg gone (logo-hero img)', !id.includes('alt="NayaNET identity crystal — the crystal N"'));
 assert('E5: chrome brand-mark kept (header logo untouched)', id.includes('alt="NayaNET crystal N mark"') || id.includes('brand-mark'));
 // --- 3: the dead seal CSS goes with the jpeg (star + logo-hero rules). ---
@@ -126,11 +144,11 @@ assert('E8: bottom paragraphs gone from the body', !id.includes('cert-claim">Cla
 
 // --- 5+6: the bottom row — one family orb + the pearl "I" — after ENTER. ---
 id = rep(id, `          </span>\n        </button>\n`,
-  `          </span>\n        </button>\n        <div class="cert-foot-row">\n          <span class="orb" data-orb="n" style="--s:48px; --core-hi:#3d3a4a; --core-mid:#100e16; --core-lo:#030304; --glow:rgba(167,139,250,.55); --glyph-ink:#ffffff; --under:rgba(147,51,234,.6); --accent:#ddd9ec; --accent-deep:#57536e;" aria-hidden="true"></span>\n          <button type="button" class="cert-info-btn" id="certInfoBtn" aria-label="About your privacy" aria-controls="certPrivacyView">i</button>\n        </div>\n`, 1, 'E8-foot-row');
+  `          </span>\n        </button>\n        <div class="cert-foot-row">\n          <img class="cert-emblem" id="certEmblem" src="data:image/png;base64,${EMBLEM_B64}" alt="NayaNET emblem — purple diamond jewel in a silver winged crown" draggable="false">\n          <button type="button" class="cert-info-btn" id="certInfoBtn" aria-label="About your privacy" aria-controls="certPrivacyView">i</button>\n        </div>\n`, 1, 'E8-foot-row');
 
 // --- 5: the privacy view IN FRAME (after </main>, before the footer). ---
 id = rep(id, `  </main>\n`,
-  `  </main>\n\n  <section class="cert-privacy-view" id="certPrivacyView" hidden aria-label="Your privacy in NayaNET">\n    <div class="cert-privacy-card">\n      <p class="cert-privacy-text">Your alias is your Smart Link, your Smart Mail, and your identity in NayaNET. It&rsquo;s private by default, shared only by your consent. We don&rsquo;t sell your data, we don&rsquo;t read your messages, we don&rsquo;t listen to your calls, and we don&rsquo;t keep your data. This is a truly private, secure collective intelligence network.</p>\n      <button type="button" class="cert-privacy-close" id="certPrivacyClose" aria-label="Close">&times;</button>\n    </div>\n  </section>\n`, 1, 'E8-privacy-view');
+  `  </main>\n\n  <section class="cert-privacy-view" id="certPrivacyView" hidden aria-label="Your privacy in NayaNET">\n    <div class="cert-privacy-card">\n      <p class="cert-privacy-head">Claim your smart name &mdash; one person, one route, forever.</p>\n      <p class="cert-privacy-text">Your alias is your Smart Link, your Smart Mail, and your identity in NayaNET. It&rsquo;s private by default, shared only by your consent. We don&rsquo;t sell your data, we don&rsquo;t read your messages, we don&rsquo;t listen to your calls, and we don&rsquo;t keep your data. This is a truly private, secure collective intelligence network.</p>\n      <button type="button" class="cert-privacy-close" id="certPrivacyClose" aria-label="Close">&times;</button>\n    </div>\n  </section>\n`, 1, 'E8-privacy-view');
 assert('E8: privacy view carries the exact text (no "never share your name")', id.includes('shared only by your consent') && id.includes('We don&rsquo;t sell your data') && !id.includes('Your name is never shared'));
 
 // --- 5: the I open / X close wiring (appended to the main script). ---
@@ -162,33 +180,22 @@ const FIX4_CSS = `
          privacy lives in-frame behind the I. Nothing else touched. */
     /* 2 — HEADING: white, bigger, elegant, centred. Marcellus, layered. */
     .cert-title { font-family: 'Marcellus', Georgia, serif; font-size: 25px; font-weight: 400; letter-spacing: 0.10em; text-indent: 0.10em; line-height: 1.35; color: #ffffff; text-align: center; text-shadow: 0 1px 0 rgba(0,0,0,.85), 0 0 18px rgba(255,255,255,.28), 0 4px 18px rgba(0,0,0,.6); }
-    /* 3 — SEAL SIZES mirror the seal's own rules, rule for rule, in the
-       same order (container sizes: 116 base; 102 at max-height 820;
-       72 at max-width 640 — the FIX1 94->72 step; 72 panels; 88 taken;
-       102 at min-width 641 + max-height 900; 64 panels at max-width 640;
-       56 panels at max-height 800). --s lives ONLY here, never inline:
-       an inline --s would beat these media/state rules and the orb
-       would overflow its seal. Identical selectors in the same order
-       as the container rules, so --s always equals the container. */
-    .cert-seal .orb { --s: 116px; }
-    @media (max-height: 820px) { .cert-seal .orb { --s: 102px; } }
-    @media (max-width: 640px) { .cert-seal .orb { --s: 72px; } }
-    .cert-plaque:has(.cert-lines:not([hidden])) .cert-seal .orb { --s: 72px; }
-    .cert-plaque:has(.alias-status[data-state="taken"]) .cert-seal .orb { --s: 88px; }
-    @media (min-width: 641px) and (max-height: 900px) { .cert-seal .orb { --s: 102px; } }
-    @media (max-width: 640px) { .cert-plaque:has(.cert-lines:not([hidden])) .cert-seal .orb { --s: 64px; } }
-    @media (max-height: 800px) { .cert-plaque:has(.cert-lines:not([hidden])) .cert-seal .orb { --s: 56px; } }
-    /* 3 — Shawn's newer word (2026-11-29): PURPLE flow, SLOW (60s+ ambient).
-       The vault's twin-comet structure is untouched; only the flow's colour
-       (white -> royal purple #8e24aa, brightening to lavender into the white
-       light heads) and pace (18s -> 60s) change, the inner current steps
-       58s -> 60s, and the underglow is purple. */
-    .cert-seal .orb .ring-outer, .cert-foot-row .orb .ring-outer { animation-duration: 60s; }
-    .cert-seal .orb .ring-inner, .cert-foot-row .orb .ring-inner { animation-duration: 60s; }
-    .cert-seal .orb .ring-outer .comet-spill, .cert-foot-row .orb .ring-outer .comet-spill { background: conic-gradient(from 0deg, transparent 0deg, transparent 100deg, rgba(142,36,170,.015) 108deg, rgba(158,60,190,.04) 122deg, rgba(177,140,255,.08) 138deg, rgba(192,132,252,.14) 154deg, rgba(216,180,254,.22) 168deg, rgba(216,180,254,.30) 179deg, rgba(216,180,254,.30) 180deg, transparent 182deg, transparent 280deg, rgba(142,36,170,.015) 288deg, rgba(158,60,190,.04) 302deg, rgba(177,140,255,.08) 318deg, rgba(192,132,252,.14) 334deg, rgba(216,180,254,.22) 348deg, rgba(216,180,254,.30) 359deg, rgba(216,180,254,.30) 360deg); }
-    .cert-seal .orb .ring-outer .comet-tail, .cert-foot-row .orb .ring-outer .comet-tail { background: conic-gradient(from 0deg, transparent 0deg, transparent 108deg, rgba(142,36,170,.03) 118deg, rgba(158,60,190,.09) 132deg, rgba(177,140,255,.20) 146deg, rgba(192,132,252,.36) 160deg, rgba(216,180,254,.58) 172deg, rgba(233,213,255,.78) 180deg, transparent 182deg, transparent 288deg, rgba(142,36,170,.03) 298deg, rgba(158,60,190,.09) 312deg, rgba(177,140,255,.20) 326deg, rgba(192,132,252,.36) 340deg, rgba(216,180,254,.58) 352deg, rgba(233,213,255,.78) 360deg); }
-    .cert-seal .orb .ring-outer .comet-filament, .cert-foot-row .orb .ring-outer .comet-filament { background: conic-gradient(from 0deg, transparent 0deg, transparent 142deg, rgba(142,36,170,0) 146deg, rgba(192,132,252,.28) 158deg, rgba(233,213,255,.62) 170deg, rgba(255,255,255,.95) 180deg, transparent 182deg, transparent 322deg, rgba(142,36,170,0) 326deg, rgba(192,132,252,.28) 338deg, rgba(233,213,255,.62) 350deg, rgba(255,255,255,.95) 360deg); }
-    .cert-seal .orb .under, .cert-foot-row .orb .under { background: radial-gradient(ellipse, rgba(142,36,170,.45) 0%, rgba(142,36,170,.18) 46%, transparent 68%); }
+    /* 3 — ADDITION: the OFFICIAL N. The ball (checkered ring, ~211px of
+       the 393-wide frame, centred) is scaled to 178.8% of the seal box,
+       so the ball renders at ~96% of the box — whole, centred — and the
+       seal box itself is the circular window (radius 50% + hidden
+       overflow), so only the ball shows while it spins. The file is
+       embedded byte-for-byte; nothing is redrawn, cropped from the file,
+       or recoloured. Spin: the whole object, 120s ambient (laws 60-180s).
+       The seal box sizes (116/102/72/64/56) are the file's own rules,
+       untouched — the img scales with its box, so no --s mirror is needed. */
+    .cert-seal { border-radius: 50%; overflow: hidden; }
+    .cert-seal .seal-img { position: absolute; left: 50%; top: 50%; width: 178.8%; height: auto; pointer-events: none; animation: seal-spin 120s linear infinite; will-change: transform; }
+    @keyframes seal-spin { from { transform: translate(-50%, -50%) rotate(0deg); } to { transform: translate(-50%, -50%) rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { .cert-seal .seal-img { animation: none; } }
+    /* 3 — ADDITION: the purple flow overrides are gone with the seal/foot
+       orbs — the purple now lives in the OFFICIAL N itself (purple veining,
+       checkered ring). The ENTER orb keeps the vault's own flow untouched. */
     /* 4 — ONE INPUT STYLE: same width, same radius, same rhythm. */
     .alias-field-wrapper, .cert-line, .activate-btn { width: 100%; max-width: 460px; margin-left: auto; margin-right: auto; border-radius: 12px; }
     .cert-line { padding: 15px 18px; }
@@ -212,7 +219,7 @@ const FIX4_CSS = `
        circle, little "i" inside, black in the middle, never a coloured iris,
        never too big). */
     .cert-foot-row { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 16px; }
-    .cert-foot-row .orb { --s: 48px; flex: 0 0 auto; }
+    .cert-emblem { flex: 0 0 auto; height: 48px; width: auto; display: block; }
     .cert-info-btn { flex: 0 0 auto; width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid #ffffff; background: radial-gradient(circle at 34% 28%, #2a2438, #050607 62%); color: #ffffff; font-family: 'Marcellus', Georgia, serif; font-style: italic; font-size: 25px; line-height: 1; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.6), 0 0 18px -4px rgba(255,255,255,.35); transition: transform .18s ease, box-shadow .26s ease; }
     .cert-info-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(0,0,0,.6), 0 0 24px -2px rgba(255,255,255,.5); }
     .cert-info-btn:active { transform: translateY(2px) scale(.97); }
@@ -220,6 +227,7 @@ const FIX4_CSS = `
     .cert-privacy-view { position: fixed; inset: 0; z-index: 200; display: flex; align-items: center; justify-content: center; background: #050607; padding: 24px; }
     .cert-privacy-view[hidden] { display: none; }
     .cert-privacy-card { max-width: 560px; text-align: center; }
+    .cert-privacy-head { font-family: 'Marcellus', Georgia, serif; font-size: 25px; font-weight: 400; line-height: 1.35; color: #ffffff; text-align: center; text-shadow: 0 1px 0 rgba(0,0,0,.85), 0 0 18px rgba(255,255,255,.28), 0 4px 18px rgba(0,0,0,.6); margin: 0 0 18px; }
     .cert-privacy-text { font-family: 'Marcellus', Georgia, serif; font-size: 19px; line-height: 1.65; color: #ffffff; text-shadow: 0 1px 0 rgba(0,0,0,.85), 0 0 18px rgba(255,255,255,.18); }
     .cert-privacy-close { margin: 28px auto 0; display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid #ffffff; background: #050607; color: #ffffff; font-size: 28px; line-height: 1; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.6); transition: transform .18s ease; }
     .cert-privacy-close:hover { transform: translateY(-1px); }
@@ -235,13 +243,14 @@ const FIX4_CSS = `
 assert('1: body date/time gone (0 live-date traces)', count(id, 'certLiveDate') === 0 && count(id, 'paintLiveDate') === 0 && count(id, 'liveDay') === 0 && count(id, 'cert-live-date') === 0);
 assert('1: no date/time digit tiles in body', count(id, 'dtile') === 0 && count(id, 'live-time') === 0);
 assert('2: heading white 25px Marcellus', id.includes(".cert-title { font-family: 'Marcellus'") && id.includes('font-size: 25px'));
-assert('3: seal orb present (2 family orbs: seal + foot)', (id.match(/data-orb="n"/g) || []).length === 2);
-assert('3: seal --s mirrors every container step (116/102/72/72-panels/88-taken/102-desk900/64/56)', id.includes('.cert-seal .orb { --s: 116px; }') && id.includes('@media (max-width: 640px) { .cert-seal .orb { --s: 72px; } }') && id.includes('.cert-plaque:has(.cert-lines:not([hidden])) .cert-seal .orb { --s: 72px; }') && id.includes('@media (min-width: 641px) and (max-height: 900px) { .cert-seal .orb { --s: 102px; } }') && id.includes('@media (max-width: 640px) { .cert-plaque:has(.cert-lines:not([hidden])) .cert-seal .orb { --s: 64px; } }') && id.includes('@media (max-height: 800px) { .cert-plaque:has(.cert-lines:not([hidden])) .cert-seal .orb { --s: 56px; } }'));
-assert('3: purple flow + 60s slow (FIX4 overrides)', id.includes('animation-duration: 60s') && id.includes('rgba(142,36,170'));
+assert('3-ADD: OFFICIAL N seal img + emblem present, no data-orb=n left', id.includes('id="certSealImg"') && id.includes('id="certEmblem"') && (id.match(/data-orb="n"/g) || []).length === 0);
+assert('3-ADD: seal spins whole, 120s ambient', id.includes('@keyframes seal-spin') && id.includes('animation: seal-spin 120s linear infinite'));
+assert('3-ADD: seal-img scaled to the ball (178.8%), circular window', id.includes('.cert-seal { border-radius: 50%; overflow: hidden; }') && id.includes('width: 178.8%'));
 assert('3: checkered ring CCW + marble CW kept (harvested orb intact)', id.includes('animation:spinCCW 120s') && id.includes('animation:spinCW 110s'));
 assert('4: ENTER green edge #07925f', id.includes('.activate-btn { border-color: #07925f'));
 assert('4: one input style (460px shared)', id.includes('.alias-field-wrapper, .cert-line, .activate-btn { width: 100%; max-width: 460px'));
 assert('5: I button + in-frame privacy view present', id.includes('id="certInfoBtn"') && id.includes('id="certPrivacyView"') && id.includes('id="certPrivacyClose"'));
+assert('5-ADD: privacy headline first', id.includes('Claim your smart name &mdash; one person, one route, forever.'));
 assert('5: privacy text exact, no "never share your name"', id.includes('shared only by your consent') && !id.includes('Your name is never shared'));
 assert('7: "already claimed" stays registry-driven (taken state from lookup)', id.includes("setAliasState('taken'") && id.includes("status.textContent = 'already claimed'"));
 assert('KEEP: name font untouched (Newsreader serif var intact)', id.includes("--serif: 'Newsreader'"));
