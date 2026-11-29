@@ -4,24 +4,20 @@
      FIX5 (Shawn's voice call 2026-11-28 ~08:18-09:00 MST, ultra priority):
      no series chin label, no enter label, no counters, no hint text.
      The end screen is rebuilt to his end sequence: "Congratulations, you're hired" with the
-     whole message; their link with a plus / share button beside it (NO
-     copy button, NO "copy my answers"); the affiliate note; Smart Hub
-     UNDER Choose plan; Personal only — no Business, no Space, no extra
-     buttons. "See my world" goes STRAIGHT to the staged Hub R23,
-     carrying the claimed identity (window.nayaGoHub) — no pricing
-     sheet first. Pricing comes later, on Shawn's settled D19 delay
-     in the Hub, not here. "Choose plan" still opens the pricing page
-     on its own button. The end page gets an Info button too,
-     opening the same in-frame guide pattern as the I button.
+     FIX8 (2026-11-29, end-screen fix): TWO BUTTONS ONLY — "See my world"
+     + "Choose plan", both full-width. Smart hub, Dashboard and Info are
+     gone; the full hired message lives in the ready line, not behind Info.
+     "Try again" stays hidden as the failure screen's own retry.
      IDs kept so the portal's kept walk code keeps working: fpWalk,
      fpWalkQ, fpWalkProgress, fpWalkAnswer, fpWalkBack, fpWalkEnter (the
      ball, in the end phone), fpWalkSkip (kept in the DOM, hidden — NO SKIP
      on the page), fpWalkEnd, fpWalkLinkRow, fpWalkLink, fpWalkReadyLine,
-     fpWalkFailLine, fpWalkWorld, fpWalkPricing, fpWalkRetry, fpWalkHub,
-     fpWalkDash, fpWalkNext. New: bdSingle (the one phone, built per step
+     fpWalkFailLine, fpWalkWorld, fpWalkPricing, fpWalkRetry, fpWalkNext.
+     New: bdSingle (the one phone, built per step
      by window.bdPhone.buildPhone(step, n, total) in phone-script3.html),
      bdEndPhone (the payoff phone, same frame), fpWalkShare (the plus /
-     share button), fpWalkInfoBtn + fpWalkEndGuide (the end Info guide).
+     share button). REMOVED FIX9: fpWalkHub, fpWalkDash, fpWalkInfoBtn,
+     fpWalkEndGuide (their v1 listeners are neutralised by the build).
      REMOVED this round: the pricing sheet that used to jump up on
      "See my world" — FIX1 alignment 2026-11-28.
      REMOVED this round: fpWalkCopy, fpWalkCopyAll, fpWalkBiz, fpWalkSpace
@@ -64,25 +60,21 @@
                  now needs. The link itself is unchanged. -->
             <p class="fp-walk-linkrow" id="fpWalkLinkRow"><span class="fp-walk-link" id="fpWalkLink"></span> <button class="fp-walk-share orb-btn" id="fpWalkShare" type="button" aria-label="Share your link"><span class="orb" data-orb="plus"></span></button></p>
             <div class="fp-walk-endgrid">
+              <!-- FIX8 (2026-11-29, end-screen fix) — TWO BUTTONS ONLY, the
+                   settled end screen: "See my world" + "Choose plan", both
+                   full-width, orb BESIDE the label with room, never over
+                   it. Smart hub, Dashboard and Info are GONE (their v1
+                   listeners are neutralised by the build). "Try again"
+                   stays, hidden, as the failure screen's own retry — it
+                   is not an end-screen button. The full hired message
+                   lives in the ready line above, not behind Info. -->
               <button class="fp-walk-enter fp-walk-endgrid-wide btn-obs" id="fpWalkWorld" type="button"><span class="orb" data-orb="n"></span>See my world &rarr;</button>
-              <!-- FIX1 — end sequence: "See my world" goes straight to the
-                   staged Hub R23 (no pricing sheet first). Smart Hub goes
-                   UNDER Choose plan. Personal only — no Business, no
-                   Space, no extra buttons. -->
-              <button class="fp-walk-navbtn btn-obs" id="fpWalkPricing" type="button"><span class="orb" data-orb="n"></span>Choose plan &rarr;</button>
-              <button class="fp-walk-enter btn-obs" id="fpWalkHub" type="button"><span class="orb" data-orb="n"></span>Smart hub &rarr;</button>
-              <button class="fp-walk-enter btn-obs" id="fpWalkRetry" type="button" hidden><span class="orb" data-orb="n"></span>Try again &rarr;</button>
-              <button class="fp-walk-navbtn btn-obs" id="fpWalkDash" type="button"><span class="orb" data-orb="n"></span>Dashboard &rarr;</button>
-              <!-- FIX6 D1 — the Info button lives IN the grid, beside
-                   Dashboard, so it sits above the foot and is tappable at
-                   390: it used to sit below the affiliate note, under the
-                   ball, untappable. Same button, same guide. -->
-              <button class="fp-walk-navbtn btn-obs" id="fpWalkInfoBtn" type="button"><span class="orb" data-orb="n"></span>Info</button>
+              <button class="fp-walk-navbtn fp-walk-endgrid-wide btn-obs" id="fpWalkPricing" type="button"><span class="orb" data-orb="n"></span>Choose plan &rarr;</button>
+              <button class="fp-walk-enter fp-walk-endgrid-wide btn-obs" id="fpWalkRetry" type="button" hidden><span class="orb" data-orb="n"></span>Try again &rarr;</button>
             </div>
             <!-- FIX5 eye fix: the affiliate note sits BELOW the grid, so the
-                 grid (See my world, Choose plan, Smart hub) is visible
-                 without scrolling. The full hired message lives in the
-                 Info guide, one tap away. -->
+                 grid (See my world, Choose plan) is visible
+                 without scrolling. -->
             <p class="fp-walk-endline fp-walk-affil">By the way, this is synced to your profile. If anybody joins from your profile and clicks to join Naya, you will be paid.</p>
             <textarea class="fp-walk-answer bd-answer" id="fpWalkAnswer" rows="2" hidden></textarea>
           </div>
@@ -90,8 +82,7 @@
         <div class="bd-foot">
           <button class="fp-walk-enter bd-ball orb-btn" id="fpWalkEnter" type="button" aria-label="Enter"><span class="orb" data-orb="n"></span></button>
         </div>
-        <!-- FIX5 — the end Info guide: full screen INSIDE the phone. -->
-        <div class="bd-guide" id="fpWalkEndGuide" hidden><div class="bd-guide-card"><button class="bd-guide-x" id="fpWalkEndGuideX" type="button" aria-label="Close">×</button><p class="bd-guide-kicker">What just happened</p><h2 class="bd-guide-q">Congratulations, you&rsquo;re hired.</h2><ol class="bd-guide-steps"><li>You&rsquo;re not obligated to anything.</li><li>It doesn&rsquo;t cost you anything.</li><li>Yes, it&rsquo;s for real.</li></ol><p class="bd-guide-ex"><strong>How it works: </strong>You get 50% of the revenue from anybody you invite. Naya is free for everybody, forever. Naya Power, Naya Pro and Naya Max are where you plug in your AI — you get a nine-day free trial. Try the Bugatti before you buy it — and even if you don&rsquo;t like the Bugatti, you can still keep her, you just don&rsquo;t have the power of the Bugatti. Your link is synced to your profile: if anybody joins from your profile and clicks to join Naya, you will be paid. Tap the + beside your link to share it.</p></div></div>
+        <!-- FIX8 — the end Info guide is gone with the two-button end screen (see the grid above). The full hired message lives in the ready line. -->
       </div>
     </div>
   </div>

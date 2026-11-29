@@ -291,7 +291,14 @@
 .bd-endphone .fp-walk-endline{line-height:1.4;margin-bottom:2px}
 .bd-endphone .fp-walk-endtitle{margin:0}
 .bd-endphone .bd-walkhead{padding:0 20px}
-.bd-endphone .bd-foot{padding:2px 8px 2px;margin:0 12px 8px;justify-content:center}
+.bd-endphone .bd-foot{padding:6px 8px 6px;margin:0 12px 8px;justify-content:center}
+/* FIX8 — the end ball sits WHOLE inside its board, centred, with the
+   board visible on all four sides: the end ball runs smaller than the
+   step ball (112 orb / 116 button) inside the 6px-padded foot board
+   (128 tall), so the orb's 1.03 scale and the float can never push it
+   over the board's edge. Family orb bytes untouched. */
+.bd-endphone .bd-ball{height:116px}
+.bd-endphone .bd-ball .orb{--s:112px}
 #fpWalkEnd{flex:1;display:flex;flex-direction:column;text-align:center}
 #fpWalkEnd[hidden]{display:none!important}
 .fp-walk-endtitle{font-family:Marcellus,Georgia,serif;font-size:25px;color:#fff;margin:4px 0 8px;text-shadow:0 2px 6px rgba(0,0,0,.8),0 0 18px rgba(142,36,170,.45)}

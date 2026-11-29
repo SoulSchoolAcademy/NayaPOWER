@@ -278,13 +278,7 @@ window.BD_PICS = /*__BD_PICS__*/;
     else if (navigator.clipboard && navigator.clipboard.writeText && real) { navigator.clipboard.writeText(real).then(done, done); }
     else { done(); }
   });
-  /* FIX5 — the end page's Info button: the same full-screen in-frame
-     guide pattern as the I button — it explains it all. */
-  var endInfo = $('fpWalkInfoBtn');
-  var endGuide = $('fpWalkEndGuide');
-  if (endInfo && endGuide) endInfo.addEventListener('click', function(){ endGuide.hidden = false; });
-  var endGuideX = $('fpWalkEndGuideX');
-  if (endGuideX && endGuide) endGuideX.addEventListener('click', function(){ endGuide.hidden = true; });
+  /* FIX8 — the end Info button + guide are gone with the two-button end screen (see phone-section3.html). The hired message lives in the ready line. */
   /* FIX1 — the pricing sheet's buttons are gone with the sheet. */
 })();
 </script>
