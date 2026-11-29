@@ -17661,6 +17661,21 @@ function fx32Chips(){
     });
   }catch(e){}
 }
+/* --- D9: the chat-side contacts panel (.fx23-view, position:fixed) stays
+   displayed in mail mode and covers the mail thread — real taps hit its
+   rows (flipping tempo to chat) instead of the thread. Hide it while
+   tempo is mail; restore it in chat mode. --- */
+var __fx32HidView=false;
+function fx32MailView(){
+  try{
+    var t=q('.nm-toggle'); var mail=t&&t.getAttribute('data-tempo')==='mail';
+    qa('.fx23-view').forEach(function(v){
+      if(mail){ v.style.setProperty('display','none','important'); __fx32HidView=true; }
+      else if(__fx32HidView){ v.style.removeProperty('display'); }
+    });
+    if(!mail) __fx32HidView=false;
+  }catch(e){}
+}
 /* --- boot + watchers --- */
 function fx32(){
   try{
@@ -17672,12 +17687,13 @@ function fx32(){
     fx32Bubbles();
     fx32RestoreReacts();
     fx32EnsureDMs();
+    fx32MailView();
   }catch(e){}
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fx32);
 fx32();
 var __fx32n=0;var __fx32iv=setInterval(function(){ fx32(); if(++__fx32n>60)clearInterval(__fx32iv); },500);
-try{new MutationObserver(function(){ fx32Toggle(); fx32Caps(); fx32Select(); fx32Chips(); fx32Bubbles(); fx32RestoreReacts(); }).observe(document.body,{childList:true,subtree:true});}catch(e){}
+try{new MutationObserver(function(){ fx32Toggle(); fx32Caps(); fx32Select(); fx32Chips(); fx32Bubbles(); fx32RestoreReacts(); fx32MailView(); }).observe(document.body,{childList:true,subtree:true});}catch(e){}
 try{new MutationObserver(function(){ fx32ShowRead(); }).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});}catch(e){}
 })();
 </script>
