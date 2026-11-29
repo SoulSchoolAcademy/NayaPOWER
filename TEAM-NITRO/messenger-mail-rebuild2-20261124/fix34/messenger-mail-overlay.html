@@ -18250,7 +18250,6 @@ try{new MutationObserver(function(){ fx33Chips(); fx33Bubbles(); fx33RestoreReac
         0%{ transform:scale(.96); opacity:.9; }
         100%{ transform:scale(1.45); opacity:0; }
       }
-      button.orb, .orb-btn{
 /* FX34-HARVEST-3-END */
 /* ============ FX34 OWN LAYER (not harvested — the gematria mapping, site sizing,
    read-pane bounds, and neutralisation of the old flat initial styling).
@@ -18470,6 +18469,27 @@ function fx34WrapScroll(){
     };
   }catch(e){}
 }
+var __fx34SivOrig=null;
+var __fx34SivWrapped=false;
+function fx34WrapScrollIntoView(){
+  try{
+    if(__fx34SivWrapped||!Element.prototype.scrollIntoView) return;
+    __fx34SivWrapped=true;
+    __fx34SivOrig=Element.prototype.scrollIntoView;
+    Element.prototype.scrollIntoView=function(){
+      try{
+        /* selectThread focuses .ml-read-subj via focusEl -> scrollIntoView(center):
+           it drags the subject to viewport centre and fights fx34ShowRead's top-96
+           scroll (probe34-diag: window scroll decayed 1258 -> 1181 -> 898 after a
+           thread tap, subject ending at ~438 = centre). While the read pane is being
+           read, ignore scrollIntoView calls whose target sits inside .ml-read; focus
+           itself still runs (the base calls el.focus({preventScroll:true}) right after). */
+        if(fx34GuardActive() && this && this.closest && this.closest('.ml-read')) return;
+      }catch(e){}
+      return __fx34SivOrig.apply(this,arguments);
+    };
+  }catch(e){}
+}
 function fx34ShowRead(){
   try{
     if(!fx34ReadOpen()) return;
@@ -18536,13 +18556,13 @@ document.addEventListener('click',function(ev){
 },true);
 /* --- boot + watchers --- */
 function fx34(){
-  try{ fx34WrapScroll(); fx34ConvertBalls(); fx34RestoreReacts(); fx34SyncReadClass(); fx34AnchorRest(); }catch(e){}
+  try{ fx34WrapScroll(); fx34WrapScrollIntoView(); fx34ConvertBalls(); fx34RestoreReacts(); fx34SyncReadClass(); fx34AnchorRest(); }catch(e){}
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fx34);
 fx34();
 setInterval(function(){ try{ fx34ConvertBalls(); fx34RestoreReacts(); fx34SyncReadClass(); fx34AnchorRest(); }catch(e){} },200);
 try{new MutationObserver(function(){ fx34ConvertBalls(); fx34RestoreReacts(); fx34SyncReadClass(); }).observe(document.body,{childList:true,subtree:true});}catch(e){}
-try{window.__fx34={version:'fix34-20261129b',gem:{1:'#ff5e6c',2:'#ff9a5a',3:'#ffbf3d',4:'#2fe89e',5:'#40d3bb',6:'#6675ff',7:'#a06bff'},want:function(){return __fx34Want;}};}catch(e){}
+try{window.__fx34={version:'fix34-20261129c',gem:{1:'#ff5e6c',2:'#ff9a5a',3:'#ffbf3d',4:'#2fe89e',5:'#40d3bb',6:'#6675ff',7:'#a06bff'},want:function(){return __fx34Want;}};}catch(e){}
 })();
 </script>
 
