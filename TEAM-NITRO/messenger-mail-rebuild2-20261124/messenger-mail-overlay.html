@@ -17589,23 +17589,18 @@ function fx32ShowRead(){
     }
   }catch(e){}
 }
-/* --- D7: after switching to mail, put the mail list top ~90px below the
-   viewport top, so the first thread lands well above the dock. The thread's
-   at-rest position varies by ~300px with the boot's auto-open scroll, so no
-   fixed offset works — anchor on the LIST's live viewport top instead.
-   The inner .ml-list has only ~13px of scroll room, so the WINDOW must move. --- */
+/* --- D7: after switching to mail, lift the first thread above the dock.
+   Scroll DOWN only, by exactly what the thread needs — never by the list
+   top, which can be negative (list already above the viewport) and would
+   scroll the thread the WRONG way. Poll until it clears or the window ends. --- */
 var __fx32LiftUntil=0;
 function fx32LiftThread(){
   try{
     var tog=q('.nm-toggle-dock'); if(!tog) return;
     var top=tog.getBoundingClientRect().top;
     var th=q('.ml-thread'); if(!th) return;
-    var list=q('.ml-list'); if(!list) return;
-    var r=th.getBoundingClientRect();
-    if(r.bottom>top-8){
-      var lt=list.getBoundingClientRect().top;
-      window.scrollBy(0,lt-90);
-    }
+    var need=th.getBoundingClientRect().bottom-(top-8);
+    if(need>0) window.scrollBy(0,need+4);
   }catch(e){}
 }
 document.addEventListener('click',function(ev){
