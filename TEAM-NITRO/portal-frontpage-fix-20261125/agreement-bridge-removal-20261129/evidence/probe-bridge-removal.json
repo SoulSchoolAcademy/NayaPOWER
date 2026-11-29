@@ -1,0 +1,326 @@
+{
+  "phone": {
+    "url": "https://portal-frontpage-fix-20261125-r7-staging.nayapower.workers.dev/agreement",
+    "title": "Collective Agreement \u2014 NayaNET",
+    "body_text_head": "NAYANET\nThe Collective Agreement\nNAYA\nPROMAX PLAYER\nREADY\nNAYA\u2019S WELCOME \u2014 THE COLLECTIVE AGREEMENT \u00b7 WELCOME HOME: MEET NAYA, YOUR GUIDE TO A NEW INTERNET!\nNAYA\u2019S WELCOME \u2014 THE COLLECTIVE AGREEMENT \u00b7 WELCOME HOME: MEET NAYA, YOUR GUIDE TO A NEW INTERNET!\n\u25b6\nWATCH NAYA\u2019S WELCOME\nTap to play \u2014 with sound, and her voice on the deck\n\n\u201cNayaNET \u2014 create, learn and grow together\u201d\n\n\u21b6\n15\n\u25b6\n\u25a0\n30\n\u21b7\n0:00\n4:18\nNAYA\u2019S WELCOME \u2014 THE ACTUAL RECORDING\nLET\u2019S GO\nagreement",
+    "bridge_strings_present": {
+      "Welcome. Let's begin with trust": false,
+      "Begin the visual story": false,
+      "Read the agreement": false,
+      "The Collective Agreement": true,
+      "circular NAYA": false
+    },
+    "video_strings_present": {
+      "PROMAX PLAYER": true,
+      "NAYA": true,
+      "WELCOME": true,
+      "Watch Naya": false,
+      "Let's Go": false,
+      "the actual recording": false
+    },
+    "viewport": {
+      "w": 390,
+      "h": 844,
+      "sw": 390,
+      "sh": 901,
+      "cw": 390,
+      "ch": 844
+    },
+    "active_screen": [
+      "screen-cover"
+    ],
+    "screens": [
+      {
+        "id": "screen-cover",
+        "active": true,
+        "vis": "flex"
+      },
+      {
+        "id": "screen-slide",
+        "active": false,
+        "vis": "none"
+      },
+      {
+        "id": "screen-legal",
+        "active": false,
+        "vis": "none"
+      }
+    ],
+    "boxes": {
+      "cover": {
+        "x": 17,
+        "y": 37,
+        "w": 356,
+        "h": 792,
+        "bottom": 829,
+        "right": 373,
+        "visible": true
+      },
+      "deck": {
+        "x": 25,
+        "y": 45,
+        "w": 340,
+        "h": 706,
+        "bottom": 751,
+        "right": 365,
+        "visible": true
+      },
+      "facade": {
+        "x": 35,
+        "y": 236,
+        "w": 320,
+        "h": 64,
+        "bottom": 300,
+        "right": 355,
+        "visible": true
+      },
+      "audio_panel": {
+        "x": 35,
+        "y": 350,
+        "w": 320,
+        "h": 380,
+        "bottom": 730,
+        "right": 355,
+        "visible": true
+      },
+      "lets_go": {
+        "x": 35,
+        "y": 217,
+        "w": 320,
+        "h": 64,
+        "bottom": 281,
+        "right": 355,
+        "visible": true
+      }
+    },
+    "lets_go_btn": {
+      "text": "Let\u2019s Go",
+      "x": 50,
+      "y": 673,
+      "w": 290,
+      "h": 52,
+      "bottom": 725,
+      "visible": true
+    },
+    "audio": {
+      "present": true,
+      "duration": 258.15,
+      "currentTime": 0,
+      "src_len": 8329270,
+      "paused": true
+    },
+    "time_labels": [],
+    "footer": {
+      "present": true,
+      "toggle_text": "agreement",
+      "toggle_box": {
+        "x": 163,
+        "y": 851,
+        "w": 64,
+        "h": 30,
+        "bottom": 881
+      },
+      "links_hidden": true,
+      "link_count": 12,
+      "link_names": [
+        "Terms of Service",
+        "Privacy Policy",
+        "Cookie Policy",
+        "Refund Policy",
+        "Acceptable Use",
+        "Community Guidelines",
+        "Copyright / DMCA",
+        "Ambassador Terms",
+        "Membership & Billing",
+        "Young Citizens",
+        "Accessibility Statement",
+        "Disclaimer"
+      ]
+    },
+    "h_overflow": false,
+    "after_lets_go": {
+      "error": "no Let's Go button found"
+    },
+    "after_footer_tap": {
+      "links_hidden": false,
+      "expanded": "true",
+      "visible_links": [
+        "Terms of Service",
+        "Privacy Policy",
+        "Cookie Policy",
+        "Refund Policy",
+        "Acceptable Use",
+        "Community Guidelines",
+        "Copyright / DMCA",
+        "Ambassador Terms",
+        "Membership & Billing",
+        "Young Citizens",
+        "Accessibility Statement",
+        "Disclaimer"
+      ],
+      "bar_bottom": 982
+    }
+  },
+  "desk": {
+    "url": "https://portal-frontpage-fix-20261125-r7-staging.nayapower.workers.dev/agreement",
+    "title": "Collective Agreement \u2014 NayaNET",
+    "body_text_head": "NAYANET\nThe Collective Agreement\nNAYA\nPROMAX PLAYER\nREADY\nNAYA\u2019S WELCOME \u2014 THE COLLECTIVE AGREEMENT \u00b7 WELCOME HOME: MEET NAYA, YOUR GUIDE TO A NEW INTERNET!\n\u25b6\nWATCH NAYA\u2019S WELCOME\nTap to play \u2014 with sound, and her voice on the deck\n\n\u201cNayaNET \u2014 create, learn and grow together\u201d\n\nON AIR\nNAYA POWER RADIO\nWATCH ON YOUTUBE\n\u21b6\n15\n\u25b6\n\u25a0\n30\n\u21b7\n0:00\n4:18\nNAYA\u2019S WELCOME \u2014 THE ACTUAL RECORDING\nLET\u2019S GO\nagreement",
+    "bridge_strings_present": {
+      "Welcome. Let's begin with trust": false,
+      "Begin the visual story": false,
+      "Read the agreement": false,
+      "The Collective Agreement": true,
+      "circular NAYA": false
+    },
+    "video_strings_present": {
+      "PROMAX PLAYER": true,
+      "NAYA": true,
+      "WELCOME": true,
+      "Watch Naya": false,
+      "Let's Go": false,
+      "the actual recording": false
+    },
+    "viewport": {
+      "w": 1440,
+      "h": 900,
+      "sw": 1440,
+      "sh": 961,
+      "cw": 1440,
+      "ch": 900
+    },
+    "active_screen": [
+      "screen-cover"
+    ],
+    "screens": [
+      {
+        "id": "screen-cover",
+        "active": true,
+        "vis": "flex"
+      },
+      {
+        "id": "screen-slide",
+        "active": false,
+        "vis": "none"
+      },
+      {
+        "id": "screen-legal",
+        "active": false,
+        "vis": "none"
+      }
+    ],
+    "boxes": {
+      "cover": {
+        "x": 65,
+        "y": 175,
+        "w": 1310,
+        "h": 710,
+        "bottom": 885,
+        "right": 1375,
+        "visible": true
+      },
+      "deck": {
+        "x": 81,
+        "y": 189,
+        "w": 1278,
+        "h": 571,
+        "bottom": 760,
+        "right": 1359,
+        "visible": true
+      },
+      "facade": {
+        "x": 103,
+        "y": 527,
+        "w": 777,
+        "h": 86,
+        "bottom": 613,
+        "right": 880,
+        "visible": true
+      },
+      "audio_panel": {
+        "x": 906,
+        "y": 267,
+        "w": 431,
+        "h": 486,
+        "bottom": 753,
+        "right": 1337,
+        "visible": true
+      },
+      "lets_go": {
+        "x": 103,
+        "y": 527,
+        "w": 777,
+        "h": 86,
+        "bottom": 613,
+        "right": 880,
+        "visible": true
+      }
+    },
+    "lets_go_btn": {
+      "text": "Let\u2019s Go",
+      "x": 927,
+      "y": 692,
+      "w": 389,
+      "h": 52,
+      "bottom": 744,
+      "visible": true
+    },
+    "audio": {
+      "present": true,
+      "duration": 258.15,
+      "currentTime": 0,
+      "src_len": 8329270,
+      "paused": true
+    },
+    "time_labels": [],
+    "footer": {
+      "present": true,
+      "toggle_text": "agreement",
+      "toggle_box": {
+        "x": 688,
+        "y": 907,
+        "w": 64,
+        "h": 30,
+        "bottom": 937
+      },
+      "links_hidden": true,
+      "link_count": 12,
+      "link_names": [
+        "Terms of Service",
+        "Privacy Policy",
+        "Cookie Policy",
+        "Refund Policy",
+        "Acceptable Use",
+        "Community Guidelines",
+        "Copyright / DMCA",
+        "Ambassador Terms",
+        "Membership & Billing",
+        "Young Citizens",
+        "Accessibility Statement",
+        "Disclaimer"
+      ]
+    },
+    "h_overflow": false,
+    "after_lets_go": {
+      "error": "no Let's Go button found"
+    },
+    "after_footer_tap": {
+      "links_hidden": false,
+      "expanded": "true",
+      "visible_links": [
+        "Terms of Service",
+        "Privacy Policy",
+        "Cookie Policy",
+        "Refund Policy",
+        "Acceptable Use",
+        "Community Guidelines",
+        "Copyright / DMCA",
+        "Ambassador Terms",
+        "Membership & Billing",
+        "Young Citizens",
+        "Accessibility Statement",
+        "Disclaimer"
+      ],
+      "bar_bottom": 944
+    }
+  }
+}

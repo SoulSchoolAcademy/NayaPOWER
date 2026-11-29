@@ -1,0 +1,150 @@
+{
+  "phone": {
+    "url": "https://portal-frontpage-fix-20261125-r8-staging.nayapower.workers.dev/agreement",
+    "bridge_present": {
+      "Welcome. Let's begin with trust": false,
+      "Begin the visual story": false,
+      "Read the agreement": false
+    },
+    "viewport": {
+      "w": 390,
+      "h": 844,
+      "sw": 390,
+      "sh": 844
+    },
+    "fits_no_scroll": true,
+    "active_screen": [
+      "screen-cover"
+    ],
+    "cover_box": {
+      "y": 18,
+      "bottom": 780,
+      "h": 762
+    },
+    "footer": {
+      "text": "agreement",
+      "y": 800,
+      "bottom": 830,
+      "in_viewport": true,
+      "links_hidden": true,
+      "link_count": 12
+    },
+    "lets_go": {
+      "text": "Let\u2019s Go",
+      "y": 683,
+      "bottom": 735,
+      "in_viewport": true
+    },
+    "audio": {
+      "duration": 258.15
+    },
+    "ticker": {
+      "scroll_class": true,
+      "play_state": "running",
+      "anim_name": "tickmove",
+      "moved_px": 174,
+      "track_w": 1692,
+      "ticker_w": 318
+    },
+    "h_overflow": false,
+    "after_lets_go": {
+      "active_screen": [
+        "screen-slide"
+      ],
+      "slide_station": "THE OLD WAY",
+      "body_head": "NAYANET\nThe Old Way\nNAYA\nThe Old Way\n\nLook at this desk, my friend. Too many apps, too many alerts, and everything scattered everywhere. Every single day, you have to start all over again. I know how heavy that feels \u2014 and please hear me: it is not your fault.\n\nagreement"
+    },
+    "after_footer_tap": {
+      "links_hidden": false,
+      "expanded": "true",
+      "visible_links": [
+        "Terms of Service",
+        "Privacy Policy",
+        "Cookie Policy",
+        "Refund Policy",
+        "Acceptable Use",
+        "Community Guidelines",
+        "Copyright / DMCA",
+        "Ambassador Terms",
+        "Membership & Billing",
+        "Young Citizens",
+        "Accessibility Statement",
+        "Disclaimer"
+      ]
+    }
+  },
+  "desk": {
+    "url": "https://portal-frontpage-fix-20261125-r8-staging.nayapower.workers.dev/agreement",
+    "bridge_present": {
+      "Welcome. Let's begin with trust": false,
+      "Begin the visual story": false,
+      "Read the agreement": false
+    },
+    "viewport": {
+      "w": 1440,
+      "h": 900,
+      "sw": 1440,
+      "sh": 900
+    },
+    "fits_no_scroll": true,
+    "active_screen": [
+      "screen-cover"
+    ],
+    "cover_box": {
+      "y": 175,
+      "bottom": 836,
+      "h": 661
+    },
+    "footer": {
+      "text": "agreement",
+      "y": 856,
+      "bottom": 886,
+      "in_viewport": true,
+      "links_hidden": true,
+      "link_count": 12
+    },
+    "lets_go": {
+      "text": "Let\u2019s Go",
+      "y": 689,
+      "bottom": 741,
+      "in_viewport": true
+    },
+    "audio": {
+      "duration": 258.15
+    },
+    "ticker": {
+      "scroll_class": false,
+      "play_state": "running",
+      "anim_name": "none",
+      "moved_px": 0,
+      "track_w": 920,
+      "ticker_w": 1244
+    },
+    "h_overflow": false,
+    "after_lets_go": {
+      "active_screen": [
+        "screen-slide"
+      ],
+      "slide_station": "THE OLD WAY",
+      "body_head": "NAYANET\nThe Old Way\nNAYA\nNAYA PRESENTS\nTHE OLD WAY\nThe Old Way\n\nLook at this desk, my friend. Too many apps, too many alerts, and everything scattered everywhere. Every single day, you have to start all over again. I know how heavy that feels \u2014 and please hear me: it is not your fault.\n\nagreement"
+    },
+    "after_footer_tap": {
+      "links_hidden": false,
+      "expanded": "true",
+      "visible_links": [
+        "Terms of Service",
+        "Privacy Policy",
+        "Cookie Policy",
+        "Refund Policy",
+        "Acceptable Use",
+        "Community Guidelines",
+        "Copyright / DMCA",
+        "Ambassador Terms",
+        "Membership & Billing",
+        "Young Citizens",
+        "Accessibility Statement",
+        "Disclaimer"
+      ]
+    }
+  }
+}

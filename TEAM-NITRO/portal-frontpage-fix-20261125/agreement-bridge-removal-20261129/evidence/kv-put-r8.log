@@ -1,0 +1,5 @@
+local 22942569 B sha256=f89b3f32e8b0d1576379e7241ae7256b9406b3a6e3c76343be65bffcb913a1f4
+PUT HTTP 200 {"result":null,"errors":[],"messages":[],"success":true}
+GET HTTP 404 {"result":null,"errors":[{"code":10009,"message":"get: 'key not found'"}],"messages":[],"success":false}
+GET HTTP 200 bytes=22942569 sha256=f89b3f32e8b0d1576379e7241ae7256b9406b3a6e3c76343be65bffcb913a1f4
+MATCH local sha256=f89b3f32e8b0d1576379e7241ae7256b9406b3a6e3c76343be65bffcb913a1f4

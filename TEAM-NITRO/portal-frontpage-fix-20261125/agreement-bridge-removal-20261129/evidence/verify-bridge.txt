@@ -1,0 +1,15 @@
+PASS staged r8 /agreement == lane agreement (bytes + sha)
+/agreement 22942707 B sha256 1d542777c1379f77d6636577a2d3c84ceabba795a853b97a8209d7d72735fe1d
+PASS staged r8 /identity.html == lane identity.html (bytes + sha)
+/identity.html 613265 B sha256 3ca0ed6aa94a44f13036c612f625ba6e910dfe47508d6955ba482fea5b2ef6fa
+PASS staged r8 / == lane portal.html (bytes + sha)
+/ 13978933 B sha256 6284d8bac7b5454cb31d4848ba2361c57d30750d30de20f7b9805433e5dd8489
+PASS staged r8 sw.js == lane sw.js
+PASS FIX3 markers in staged bytes
+PASS bridge strings absent from staged bytes
+PASS video page present in staged bytes
+PASS footer ONE agreement link + 12 hidden in staged bytes
+PASS staged /agreement is the FIX3 bytes (22942707 B sha 1d542777...)
+FAIL COLLISION GUARD: r7 /identity.html UNCHANGED (613265 B sha 3ca0ed6a...)
+r7 /identity.html 613267 B sha256 630b667bbc28880322af9bc7cc8ec8e3df2dc3badeff6a6a8c472796a0f46907
+VERIFY DONE

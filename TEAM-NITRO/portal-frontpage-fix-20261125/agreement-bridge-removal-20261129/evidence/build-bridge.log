@@ -1,0 +1,29 @@
+PASS family fingerprint 436400 B sha 8a25720d... — 436400 B sha 8a25720d4a73...
+PASS base agreement is the staged bytes (22941242 B sha 1e154f5a...) — 22941242 B sha 1e154f5a3a35...
+PASS bridge string absent from base: "Welcome. Let's begin with trust"
+PASS bridge string absent from base: "Begin the visual story"
+PASS bridge string absent from base: "Read the agreement"
+PASS video-page string present in base: "PROMAX PLAYER"
+PASS video-page string present in base: "Watch Naya"
+PASS video-page string present in base: "the actual recording"
+PASS video-page string present in base: "Let&rsquo;s Go"
+PASS video-page string present in base: "4:18"
+PASS footer is ONE agreement link + 12 hidden (FIX2)
+PASS exactly one </style> to append to
+PASS FIX3 block inserted exactly once
+PASS only the FIX3 block differs from base (remove FIX3 -> base exactly)
+PASS bridge string absent after FIX3: "Welcome. Let's begin with trust"
+PASS bridge string absent after FIX3: "Begin the visual story"
+PASS bridge string absent after FIX3: "Read the agreement"
+PASS FIX3 marker present: .stage{height:calc(100dvh - var(--bw) - 14px...
+PASS FIX3 marker present: .legalbar{margin:0 var(--bw) 8px;padding:4px...
+PASS FIX3 marker present: #screen-cover .ticker.scroll .tick-track{ani...
+agreement-bridge-removal.html 22942707 B sha256 1d542777c1379f77d6636577a2d3c84ceabba795a853b97a8209d7d72735fe1d
+inline scripts found: 3
+PASS node --check inline script 0 (21602929 chars)
+PASS node --check inline script 1 (27921 chars)
+PASS node --check inline script 2 (422 chars)
+PASS identity = staged r7 bytes NOW (613265 B sha 3ca0ed6a...)
+PASS portal copied byte-for-byte (FIX3 sha 6284d8ba...)
+PASS sw.js copied byte-for-byte
+BUILD: ALL PASS

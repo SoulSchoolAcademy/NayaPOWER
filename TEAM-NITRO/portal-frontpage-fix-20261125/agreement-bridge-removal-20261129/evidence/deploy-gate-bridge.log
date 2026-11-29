@@ -1,0 +1,11 @@
+GATE-PASS family fingerprint 436400 B sha 8a25720d... — 436400 B sha 8a25720d4a73...
+GATE-PASS new agreement is base + FIX3 only (bigger than base, different sha) — 22942707 B sha 1d542777c137...
+GATE-PASS FIX3 markers present
+GATE-PASS bridge strings absent (3/3)
+GATE-PASS video strings present
+GATE-PASS footer ONE agreement link + 12 hidden
+GATE-PASS FIX3 is the ONLY difference from staged base (sha 1e154f5a...)
+GATE-PASS identity = staged r7 fix7 bytes (613265 B sha 3ca0ed6a...)
+GATE-PASS portal untouched (FIX3 sha 6284d8ba...)
+GATE-PASS worker is r8, KV key agreement-v25-r8.html, r7 untouched
+DEPLOY GATE: ALL PASS — STAGING ALLOWED
