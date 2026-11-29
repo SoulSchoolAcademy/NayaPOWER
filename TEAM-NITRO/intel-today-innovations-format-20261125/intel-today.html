@@ -4054,5 +4054,56 @@ setTimeout(function(){
 },2000);
 })();
 </script>
+<style id="intel-fix16-css">
+/* INTEL TODAY FIX16 (2026-11-29). Additive only.
+   (D1) BOARD FILLS THE FRAME: .intel-matrix / .intel-viewtop were capped at
+   max-width:720px and centred, leaving ~360px empty black per side at 1440.
+   The viewer is already full-viewport (position:fixed inset:0, padding
+   bw+12); the columns now fill its content width (1288 at 1440; unchanged
+   at 390, where the matrix already fills: x8 w374).
+   (D1b) CHEVRON CLEARANCE, desktop only: the middle chevrons sit at
+   left/right calc(var(--bw)+8px) (x72..124 at 1440, z-index 6, above the
+   matrix). The widened section's text must clear them: 64px side padding
+   puts text at x140+, past the chevron's right edge (124). At 390 the
+   chevrons sit above the section (y396..448 vs section y464+), so no
+   padding change there. */
+#intelViewer .intel-matrix,#intelViewer .intel-viewtop{max-width:none!important;width:100%!important;margin-left:0!important;margin-right:0!important;align-self:stretch!important}
+@media(min-width:901px){#intelViewer .intel-sec{padding-left:64px!important;padding-right:64px!important}}
+</style>
+<script id="intel-fix16-js">
+/* INTEL TODAY FIX16 (2026-11-29). Additive only.
+   (D2) AUTO-OPEN ON ?day= LOAD: the page boot (intelBootOpen) returns early
+   whenever a ?day= (or #day=) param exists, and the ?day= path lands on the
+   slide deck — the viewer never opens, for notes days AND empty days
+   (proven: ?day=2026-11-28 and ?day=2026-12-01 both load viewer-hidden).
+   Bare loads already auto-open via the page boot, so this runs only when a
+   day param exists. After the page's own boot timers (350/1200ms), if the
+   viewer is still hidden and the reader has not touched anything, open the
+   viewer for that day: its first note via the exposed __intelFirstNoteOfDay
+   / __intelOpenViewer, or the empty-day board by tapping the viewer day-bar
+   button for that date (intelGoDay -> intelShowEmptyDay renders "Nothing
+   yet for this day" and unhides the viewer — proven by probe). A second
+   chance at 2600ms covers a slow first paint. */
+(function(){'use strict';
+  function dayParam(){var q='';try{q=new URLSearchParams(location.search).get('day')||'';}catch(e){}
+    var h='';var hm=(location.hash||'').match(/day=([0-9-]+)/);if(hm)h=hm[1];
+    var d=(h||q||'').trim();return /^\d{4}-\d{2}-\d{2}$/.test(d)?d:'';}
+  var day=dayParam();if(!day)return;
+  var userTouched=false;
+  ['pointerdown','keydown','touchstart'].forEach(function(ev){
+    document.addEventListener(ev,function(){userTouched=true;},{once:true,passive:true});});
+  function tryOpen(){
+    if(userTouched)return;
+    var v=document.getElementById('intelViewer');if(!v||!v.hidden)return;
+    var sn=0;try{sn=(window.__intelFirstNoteOfDay?window.__intelFirstNoteOfDay(day):0)||0;}catch(e){}
+    if(sn&&window.__intelOpenViewer){try{window.__intelOpenViewer(sn);return;}catch(e){}}
+    var btn=document.querySelector('#intelViewerDays .intel-daybtn[data-date="'+day+'"]');
+    if(btn){btn.click();return;}
+    var btn2=document.querySelector('#intelDayBar .intel-daybtn[data-date="'+day+'"]');
+    if(btn2){btn2.click();}
+  }
+  setTimeout(tryOpen,1400);setTimeout(tryOpen,2600);
+})();
+</script>
 </body>
 </html>
