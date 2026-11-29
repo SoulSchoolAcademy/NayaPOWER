@@ -30,7 +30,7 @@
     <div class="bd-phone">
       <div class="bd-inner">
         <div class="bd-statusbar">
-          <span class="bd-clock">9:41</span>
+          <span class="bd-clock"></span>
           <span class="bd-status-right">
             <span class="bd-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
             <span class="bd-5g">5G</span>
@@ -39,9 +39,11 @@
           </span>
         </div>
         <!-- FIX1 D5 — slide header on the end screen too: emblem left, Naya right. -->
-        <div class="bd-walkhead"><img class="bd-walkhead-logo" src="/naya-emblem-cut.png" alt="NayaNET emblem"><img class="bd-walkhead-naya" src="/agmt-b06.png" alt="Naya"></div>
+        <div class="bd-walkhead"><img class="bd-walkhead-logo" src="/naya-emblem-cut.png" alt="NayaNET emblem"></div> <!-- FIX10 D2 — the 28px corner avatar is gone: her picture is the big centred end face below, never a tiny repeat in the corner. -->
         <div class="bd-stage bd-stage-end">
           <div id="fpWalkEnd" hidden>
+            <!-- FIX10 D2 — her picture BIG, dead centre at the top of the hired screen (rotated by showEnd, one of the 11). -->
+            <img class="bd-end-face" id="fpWalkEndPic" src="/nayapic-naya-narzan.webp" alt="Naya">
             <h2 class="fp-walk-endtitle" id="fpWalkQ">Congratulations, you&rsquo;re hired</h2>
             <!-- FIX3 — real faceted diamond jewel dividing title from lines. -->
             <div class="fp-walk-endjewel" aria-hidden="true"><svg viewBox="0 0 24 24"><polygon points="5,3 12,3 12,9 3,9" fill="#8e24aa"/><polygon points="12,3 19,3 21,9 12,9" fill="#6d28d9"/><polygon points="3,9 12,9 12,21" fill="#7e22ce"/><polygon points="12,9 21,9 12,21" fill="#4c1d95"/><polygon points="5,3 19,3 21,9 3,9" fill="none" stroke="rgba(255,255,255,.5)" stroke-width=".6"/></svg></div>

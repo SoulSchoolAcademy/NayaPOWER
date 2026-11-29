@@ -1,0 +1,700 @@
+[
+ {
+  "ev": "C3_phone_rendered"
+ },
+ {
+  "ev": "C3_walk_filled",
+  "it": 0,
+  "key": "live",
+  "filled": [
+   "select#0->opt1"
+  ]
+ },
+ {
+  "ev": "C3_walk_filled",
+  "it": 1,
+  "key": "age_lang",
+  "filled": [
+   "select#0->opt1",
+   "select#1->opt1"
+  ]
+ },
+ {
+  "ev": "C3_walk_filled",
+  "it": 2,
+  "key": "gender",
+  "filled": [
+   "select#0->opt1",
+   "select#1->opt1",
+   "select#2->opt1"
+  ]
+ },
+ {
+  "ev": "C3_walk_filled",
+  "it": 3,
+  "key": "favorites",
+  "filled": [
+   "select#0->opt1",
+   "select#1->opt1",
+   "text#0 filled"
+  ]
+ },
+ {
+  "ev": "C3_walk_filled",
+  "it": 4,
+  "key": "sports",
+  "filled": [
+   "select#0->opt1",
+   "select#1->opt1"
+  ]
+ },
+ {
+  "ev": "C3_walk_filled",
+  "it": 5,
+  "key": "skills",
+  "filled": [
+   "select#0->opt1",
+   "text#0 filled"
+  ]
+ },
+ {
+  "ev": "C3_walk_filled",
+  "it": 6,
+  "key": "connect",
+  "filled": []
+ },
+ {
+  "ev": "C3_walk_filled",
+  "it": 7,
+  "key": "connect",
+  "filled": [
+   "select#0->opt1",
+   "select#1->opt1",
+   "text#0 filled"
+  ]
+ },
+ {
+  "ev": "C3_walk_filled",
+  "it": 8,
+  "key": "motto",
+  "filled": []
+ },
+ {
+  "ev": "C3_walk_filled",
+  "it": 9,
+  "key": "motto",
+  "filled": [
+   "text#0 filled"
+  ]
+ },
+ {
+  "ev": "C3_walk_filled",
+  "it": 10,
+  "key": "vision",
+  "filled": []
+ },
+ {
+  "ev": "C3_walk_filled",
+  "it": 11,
+  "key": "vision",
+  "filled": [
+   "text#0 filled"
+  ]
+ },
+ {
+  "ev": "C3_walk_filled",
+  "it": 12,
+  "key": "goal",
+  "filled": []
+ },
+ {
+  "ev": "C3_walk_filled",
+  "it": 13,
+  "key": "goal",
+  "filled": [
+   "text#0 filled"
+  ]
+ },
+ {
+  "ev": "C3_walk_filled",
+  "it": 14,
+  "key": "mission",
+  "filled": []
+ },
+ {
+  "ev": "C3_walk_filled",
+  "it": 15,
+  "key": "mission",
+  "filled": [
+   "text#0 filled"
+  ]
+ },
+ {
+  "ev": "C3_walk_filled",
+  "it": 16,
+  "key": "love",
+  "filled": []
+ },
+ {
+  "ev": "C3_walk_filled",
+  "it": 17,
+  "key": "love",
+  "filled": [
+   "text#0 filled"
+  ]
+ },
+ {
+  "ev": "C3_walk_filled",
+  "it": 18,
+  "key": "dontlove",
+  "filled": []
+ },
+ {
+  "ev": "C3_walk_filled",
+  "it": 19,
+  "key": "dontlove",
+  "filled": [
+   "text#0 filled"
+  ]
+ },
+ {
+  "ev": "C3_walk_filled",
+  "it": 20,
+  "key": "thing",
+  "filled": []
+ },
+ {
+  "ev": "C3_walk_filled",
+  "it": 21,
+  "key": "thing",
+  "filled": [
+   "text#0 filled"
+  ]
+ },
+ {
+  "ev": "C3_walk_filled",
+  "it": 22,
+  "key": "promise",
+  "filled": []
+ },
+ {
+  "ev": "C3_walk_filled",
+  "it": 23,
+  "key": "promise",
+  "filled": [
+   "text#0 filled"
+  ]
+ },
+ {
+  "ev": "C3_walk_filled",
+  "it": 24,
+  "key": "gift",
+  "filled": []
+ },
+ {
+  "ev": "C3_walk_filled",
+  "it": 25,
+  "key": "gift",
+  "filled": [
+   "text#0 filled"
+  ]
+ },
+ {
+  "ev": "C3_walk_filled",
+  "it": 26,
+  "key": "benefit",
+  "filled": []
+ },
+ {
+  "ev": "C3_walk_filled",
+  "it": 27,
+  "key": "unique",
+  "filled": []
+ },
+ {
+  "ev": "C3_walk_filled",
+  "it": 28,
+  "key": "unique",
+  "filled": [
+   "text#0 filled"
+  ]
+ },
+ {
+  "ev": "C3_walk_filled",
+  "it": 29,
+  "key": "work",
+  "filled": []
+ },
+ {
+  "ev": "C3_walk_filled",
+  "it": 30,
+  "key": "work",
+  "filled": [
+   "text#0 filled"
+  ]
+ },
+ {
+  "ev": "C3_walk_filled",
+  "it": 31,
+  "key": "education",
+  "filled": [
+   "text#0 filled"
+  ]
+ },
+ {
+  "ev": "C3_walk_filled",
+  "it": 32,
+  "key": "experience",
+  "filled": [
+   "text#0 filled"
+  ]
+ },
+ {
+  "ev": "C3_walk_filled",
+  "it": 33,
+  "key": "achievements",
+  "filled": [
+   "text#0 filled"
+  ]
+ },
+ {
+  "ev": "C3_walk_filled",
+  "it": 34,
+  "key": "values_stand",
+  "filled": []
+ },
+ {
+  "ev": "C3_walk_filled",
+  "it": 35,
+  "key": "values_stand",
+  "filled": [
+   "text#0 filled",
+   "text#1 filled"
+  ]
+ },
+ {
+  "ev": "C3_walk_filled",
+  "it": 36,
+  "key": "usefor",
+  "filled": [
+   "text#0 filled"
+  ]
+ },
+ {
+  "ev": "C3_walk_filled",
+  "it": 37,
+  "key": "nayanet1",
+  "filled": []
+ },
+ {
+  "ev": "C3_q26_reveal",
+  "card": true,
+  "display": "block",
+  "vis": "visible",
+  "rect": {
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "bottom": 0
+  },
+  "scrollH": 0,
+  "clientH": 0,
+  "scrollTop": 0,
+  "tail": "\u00d7Our example",
+  "lastLine": "\u00d7Our example",
+  "lastRect": null,
+  "hasTrial": false
+ },
+ {
+  "ev": "C3_q26_scrolled_bottom",
+  "cardBottom": 0,
+  "lastRect": null,
+  "fullyVisible": null,
+  "tail": "\u00d7Our example"
+ },
+ {
+  "ev": "C3_walk_filled",
+  "it": 38,
+  "key": "nayanet2",
+  "filled": []
+ },
+ {
+  "ev": "C3_q26_reveal",
+  "card": true,
+  "display": "block",
+  "vis": "visible",
+  "rect": {
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "bottom": 0
+  },
+  "scrollH": 0,
+  "clientH": 0,
+  "scrollTop": 0,
+  "tail": "\u00d7Our example",
+  "lastLine": "\u00d7Our example",
+  "lastRect": null,
+  "hasTrial": false
+ },
+ {
+  "ev": "C3_q26_scrolled_bottom",
+  "cardBottom": 0,
+  "lastRect": null,
+  "fullyVisible": null,
+  "tail": "\u00d7Our example"
+ },
+ {
+  "ev": "C3_walk_filled",
+  "it": 39,
+  "key": "nayanet2",
+  "filled": []
+ },
+ {
+  "ev": "C3_walk_end_visible",
+  "it": 40
+ },
+ {
+  "ev": "C3_walk_done",
+  "questions_seen": [
+   "live",
+   "age_lang",
+   "gender",
+   "favorites",
+   "sports",
+   "skills",
+   "connect",
+   "motto",
+   "vision",
+   "goal",
+   "mission",
+   "love",
+   "dontlove",
+   "thing",
+   "promise",
+   "gift",
+   "benefit",
+   "unique",
+   "work",
+   "education",
+   "experience",
+   "achievements",
+   "values_stand",
+   "usefor",
+   "nayanet1",
+   "nayanet2"
+  ],
+  "n": 26
+ },
+ {
+  "ev": "C3_end",
+  "alias": "fix11d9",
+  "endVisible": true,
+  "title": "Congratulations, you\u2019re hired",
+  "readyHidden": false,
+  "readyText": "You\u2019re hired \u2014 and it doesn\u2019t cost you anything, and you\u2019re not obligated to anything. Yes, it\u2019s for real: you get 50% of the revenue from anybody you invite. Naya is free for everybody, forever. Naya Power, Naya Pro and Naya Max plug in your AI \u2014 ni",
+  "failHidden": true,
+  "failText": "",
+  "buttons": [
+   {
+    "id": "fpWalkWorld",
+    "exists": true,
+    "visible": true,
+    "rect": {
+     "x": 31,
+     "y": 566,
+     "w": 328,
+     "h": 48,
+     "top": 566,
+     "bottom": 614,
+     "left": 31,
+     "right": 359
+    },
+    "text": "NSee my world \u2192",
+    "orbRect": {
+     "x": 38,
+     "y": 574,
+     "w": 32,
+     "h": 32,
+     "top": 574,
+     "bottom": 606,
+     "left": 38,
+     "right": 70
+    },
+    "labelRect": {
+     "left": 80,
+     "right": 184
+    },
+    "orbOverlapsLabel": false,
+    "bg": "radial-gradient(90% 120% at 32% 18%, rgba(255, 255, 255, 0.14), rgba(0, 0, 0, 0)",
+    "color": "rgb(255, 255, 255)"
+   },
+   {
+    "id": "fpWalkPricing",
+    "exists": true,
+    "visible": true,
+    "rect": {
+     "x": 31,
+     "y": 616,
+     "w": 328,
+     "h": 46,
+     "top": 616,
+     "bottom": 662,
+     "left": 31,
+     "right": 359
+    },
+    "text": "NChoose plan \u2192",
+    "orbRect": {
+     "x": 38,
+     "y": 623,
+     "w": 32,
+     "h": 32,
+     "top": 623,
+     "bottom": 655,
+     "left": 38,
+     "right": 70
+    },
+    "labelRect": {
+     "left": 80,
+     "right": 178
+    },
+    "orbOverlapsLabel": false,
+    "bg": "radial-gradient(90% 120% at 32% 18%, rgba(255, 255, 255, 0.14), rgba(0, 0, 0, 0)",
+    "color": "rgb(255, 255, 255)"
+   },
+   {
+    "id": "fpWalkRetry",
+    "exists": true,
+    "visible": false,
+    "rect": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "top": 0,
+     "bottom": 0,
+     "left": 0,
+     "right": 0
+    },
+    "text": "NTry again \u2192",
+    "orbRect": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "top": 0,
+     "bottom": 0,
+     "left": 0,
+     "right": 0
+    },
+    "labelRect": {
+     "left": 0,
+     "right": 0
+    },
+    "orbOverlapsLabel": false,
+    "bg": "radial-gradient(90% 120% at 32% 18%, rgba(255, 255, 255, 0.14), rgba(0, 0, 0, 0)",
+    "color": "rgb(255, 255, 255)"
+   },
+   {
+    "id": "fpWalkHub",
+    "exists": false
+   },
+   {
+    "id": "fpWalkDash",
+    "exists": false
+   },
+   {
+    "id": "fpWalkInfoBtn",
+    "exists": false
+   }
+  ],
+  "allEndButtons": [
+   {
+    "id": "fpWalkShare",
+    "text": ""
+   },
+   {
+    "id": "fpWalkWorld",
+    "text": "NSee my world \u2192"
+   },
+   {
+    "id": "fpWalkPricing",
+    "text": "NChoose plan \u2192"
+   },
+   {
+    "id": "fpWalkEnter",
+    "text": "N"
+   }
+  ],
+  "endFace": {
+   "src": "nayapic-sophia.png",
+   "nw": 1254,
+   "rect": {
+    "x": 135,
+    "y": 106,
+    "w": 120,
+    "h": 120,
+    "top": 106,
+    "bottom": 226,
+    "left": 135,
+    "right": 255
+   },
+   "centreX": 195
+  },
+  "ballRect": {
+   "x": 139,
+   "y": 689,
+   "w": 112,
+   "h": 116,
+   "top": 689,
+   "bottom": 805,
+   "left": 139,
+   "right": 251
+  },
+  "orbRect": {
+   "x": 139,
+   "y": 691,
+   "w": 112,
+   "h": 112,
+   "top": 691,
+   "bottom": 803,
+   "left": 139,
+   "right": 251
+  },
+  "footRect": {
+   "x": 27,
+   "y": 684,
+   "w": 336,
+   "h": 128,
+   "top": 684,
+   "bottom": 812,
+   "left": 27,
+   "right": 363
+  },
+  "innerRect": {
+   "x": 12,
+   "y": 12,
+   "w": 366,
+   "h": 828,
+   "top": 12,
+   "bottom": 840,
+   "left": 12,
+   "right": 378
+  },
+  "ballInFoot": true,
+  "ballInInner": true,
+  "scrollW": 390,
+  "innerW": 390,
+  "url": "https://official-walkthrough-fix11.nayapower.workers.dev/?walk=1&name=D%20Nine&alias=fix11d9"
+ },
+ {
+  "ev": "C3_net",
+  "net": [
+   "POST https://naya-walkthrough-15-staging.nayapower.workers.dev/api/welcome/complete",
+   "RESP 200 https://naya-walkthrough-15-staging.nayapower.workers.dev/api/welcome/complete"
+  ]
+ },
+ {
+  "ev": "C3_hired_check_5s",
+  "readyHidden": null,
+  "readyText": null,
+  "failHidden": null,
+  "worldVisible": true
+ },
+ {
+  "ev": "C3_hired_check_10s",
+  "readyHidden": null,
+  "readyText": null,
+  "failHidden": null,
+  "worldVisible": true
+ },
+ {
+  "ev": "C3_press_test",
+  "btn": {
+   "x": 195,
+   "y": 590.171875,
+   "w": 328,
+   "h": 48
+  },
+  "hover": {
+   "transform": "matrix(1, 0, 0, 1, 0, 0)",
+   "shadow": "rgba(0, 0, 0, 0.7) 0px 14px 28px 0px, rgb(255, 255, 255) 0px 0px 0px 1.5px, rgba(142, 36, 170, 0.55)"
+  },
+  "press_transform": "matrix(0.97, 0, 0, 0.97, 0, 0)"
+ },
+ {
+  "ev": "C3_world_tap_ERR",
+  "err": "Page.evaluate: Execution context was destroyed, most likely because of a navigation"
+ },
+ {
+  "ev": "C3_short_viewport_end",
+  "endVisible": null,
+  "world": null,
+  "pricing": null,
+  "vw": 751,
+  "vh": 445,
+  "scrollW": 774,
+  "scrollH": 967
+ },
+ {
+  "ev": "C3_errors",
+  "pageerrors": []
+ },
+ {
+  "ev": "C4_desktop_entrance_N",
+  "n": true,
+  "rect": {
+   "x": 629.984375,
+   "y": 259.25,
+   "w": 180,
+   "h": 140.140625,
+   "right": 809.984375
+  },
+  "vw": 1440,
+  "whole": true
+ },
+ {
+  "ev": "C4_desktop_walk_step",
+  "key": "live",
+  "step": "1",
+  "face": {
+   "src": "nayapic-naya-narzan.webp",
+   "nw": 1600,
+   "rect": {
+    "x": 680,
+    "y": 154,
+    "w": 80,
+    "h": 80,
+    "top": 154,
+    "bottom": 234,
+    "left": 680,
+    "right": 760
+   },
+   "centreX": 720
+  },
+  "infoBtn": {
+   "rect": {
+    "x": 702,
+    "y": 656,
+    "w": 36,
+    "h": 36,
+    "top": 656,
+    "bottom": 692,
+    "left": 702,
+    "right": 738
+   },
+   "visible": true,
+   "centreX": 720
+  },
+  "arrows": 0,
+  "clocks": [
+   "6:53"
+  ]
+ },
+ {
+  "ev": "C4_errors",
+  "pageerrors": []
+ }
+]

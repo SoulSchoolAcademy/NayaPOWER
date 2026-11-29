@@ -51,6 +51,8 @@
    localStorage, so the stored key alone never reaches it in a real
    browser. */
 window.BD_PICS = /*__BD_PICS__*/;
+/* FIX10 D1/D2 — HER PICTURES, ROTATED: the 11 files Shawn named, verbatim, served from WELCOME_ASSETS KV by the staging worker (/nayapic-*). One per screen: buildPhone picks NAYA_PICS[(n-1) % 11], so every step shows a new picture and the same tiny picture never repeats. */
+window.NAYA_PICS = ['/nayapic-naya-narzan.webp','/nayapic-naya-power.jpg','/nayapic-naya-profile-2.jpg','/nayapic-naya-profile-3.jpg','/nayapic-naya-profile-4.jpg','/nayapic-naya-profile-7.jpg','/nayapic-naya-profile-black-face-zoom.jpg','/nayapic-sophia.png','/nayapic-terra.png','/nayapic-naya.jpg','/nayapic-astraea.jpg'];
 (function(){
   function $(id){ return document.getElementById(id); }
   function tick(){
@@ -83,7 +85,7 @@ window.BD_PICS = /*__BD_PICS__*/;
     try { var _p = new URLSearchParams(window.location.search); ['name','alias','cert'].forEach(function(k){ var v = _p.get(k); if (v) q[k] = v; }); } catch(e){}
     var ls = function(k){ try { return localStorage.getItem(k) || ''; } catch(e){ return ''; } };
     var saved = null;
-    try { saved = JSON.parse(ls('naya_welcome_right_v1') || 'null'); } catch(e){}
+    try { var _qa = q.alias || ls('nayanet_smart_alias') || ''; var _qk = _qa ? 'naya_welcome_right_v1:' + _qa.toLowerCase() : 'naya_welcome_right_v1'; saved = JSON.parse(ls(_qk) || 'null'); if (!saved) { var _lg = JSON.parse(ls('naya_welcome_right_v1') || 'null'); if (_lg && (!_lg.alias || !_qa || String(_lg.alias).toLowerCase() === _qa.toLowerCase())) saved = _lg; } } catch(e){}
     var a = (saved && saved.answers) || {};
     var fullName = q.name || ls('nayanet_smart_name') || '';
     var firstName = fullName.split(/\s+/).filter(Boolean)[0] || '';
@@ -163,21 +165,21 @@ window.BD_PICS = /*__BD_PICS__*/;
     d.setAttribute('data-step', String(n));
     d.setAttribute('data-key', step.key);
     var picSrc = (step.pic && window.BD_PICS && window.BD_PICS[step.pic]) ? window.BD_PICS[step.pic] : '';
+    /* FIX10 D1/D2 — one new picture per screen from the 11-file set. FIX10 D14 — the Q7 Smart Match poster is stock (Sofia/Beirut) and goes: no poster, the match example is built from the citizen's own answers instead (see engine.js). */
+    var faceSrc = (window.NAYA_PICS && window.NAYA_PICS.length) ? window.NAYA_PICS[(n - 1) % window.NAYA_PICS.length] : '/agmt-b06.png';
+    if (step.key === 'connect') picSrc = '';
     var bg = picSrc ? '<div class="bd-bgpic"><img alt="" src="' + picSrc + '"></div>' : '<div class="bd-bgpic"></div>';
-    var body = '<div class="bd-card"><img class="bd-face" src="/agmt-b06.png" alt="Naya"><h1 class="fp-walk-q">\u201C' + esc(step.q) + '\u201D</h1><div class="bd-info-text" hidden></div><textarea class="fp-walk-answer bd-answer" rows="4"></textarea><div class="bd-fields" hidden></div></div>';
+    var body = '<div class="bd-card"><h1 class="fp-walk-q">\u201C' + esc(step.q) + '\u201D</h1><div class="bd-info-text" hidden></div><textarea class="fp-walk-answer bd-answer" rows="4"></textarea><div class="bd-fields" hidden></div></div>';
     d.innerHTML = '<div class="bd-inner">' + bg +
-      '<div class="bd-statusbar"><span class="bd-clock">9:41</span><span class="bd-status-right"><span class="bd-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="bd-5g">5G</span><svg class="bd-wifi" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#fff" d="M12 18.5c.8 0 1.5.7 1.5 1.5s-.7 1.5-1.5 1.5-1.5-.7-1.5-1.5.7-1.5 1.5-1.5zm0-4.2c1.9 0 3.6.8 4.9 2l-1.5 1.6c-.9-.9-2.1-1.4-3.4-1.4s-2.5.5-3.4 1.4L7.1 16.3c1.3-1.2 3-2 4.9-2zm0-4.3c3 0 5.8 1.2 7.8 3.2l-1.5 1.6c-1.6-1.6-3.8-2.6-6.3-2.6s-4.7 1-6.3 2.6L4.2 13.2C6.2 11.2 9 10 12 10z"/></svg><span class="bd-batt" aria-hidden="true"><i class="bd-batt-fill"></i></span></span></div>' +
+      '<div class="bd-statusbar"><span class="bd-clock"></span><span class="bd-status-right"><span class="bd-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="bd-5g">5G</span><svg class="bd-wifi" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#fff" d="M12 18.5c.8 0 1.5.7 1.5 1.5s-.7 1.5-1.5 1.5-1.5-.7-1.5-1.5.7-1.5 1.5-1.5zm0-4.2c1.9 0 3.6.8 4.9 2l-1.5 1.6c-.9-.9-2.1-1.4-3.4-1.4s-2.5.5-3.4 1.4L7.1 16.3c1.3-1.2 3-2 4.9-2zm0-4.3c3 0 5.8 1.2 7.8 3.2l-1.5 1.6c-1.6-1.6-3.8-2.6-6.3-2.6s-4.7 1-6.3 2.6L4.2 13.2C6.2 11.2 9 10 12 10z"/></svg><span class="bd-batt" aria-hidden="true"><i class="bd-batt-fill"></i></span></span></div>' +
       '<div class="bd-walkhead"><img class="bd-walkhead-logo" src="/naya-emblem-cut.png" alt="NayaNET emblem"></div>' +
-      '<div class="bd-stage"><button class="bd-info-btn orb-btn" type="button" aria-label="How this works"><span class="orb" data-orb="info"></span></button><div class="bd-input">' + body + '</div>' +
+      '<div class="bd-stage"><img class="bd-stage-face" src="' + faceSrc + '" alt="Naya">' + '<button class="bd-info-btn orb-btn" type="button" aria-label="How this works"><span class="orb" data-orb="info"></span></button><div class="bd-input">' + body + '</div>' +
       '<div class="bd-reveal"><div class="bd-reveal-card"><button class="bd-reveal-x" type="button" aria-label="Close the example">×</button><p class="bd-reveal-kicker">Our example</p><h2 class="bd-reveal-q"></h2><p class="bd-reveal-a"></p><p class="bd-reveal-ex"></p></div><p class="bd-reveal-note">Tap the ball to go in and enter.</p></div></div>' +
-      /* FIX6 D1 — the foot is a ROW (back, ball, next): the arrows flank
-         the ball instead of sitting under it in a column, so the foot
-         costs the ball's height once, not ball + arrows stacked — and
-         the ball, whose button now carries the orb's height, sits whole
-         inside the foot and the inner. Buttons keep their ids and
-         classes, so every listener still finds them. */
-      '<div class="bd-foot"><button class="fp-walk-navbtn bd-arrow bd-chev-flip orb-btn" id="fpWalkBack" type="button" aria-label="Back"><span class="orb" data-orb="chevR"></span></button>' + ballHTML() + '<button class="bd-arrow bd-next orb-btn" id="fpWalkNext" type="button" aria-label="Next"><span class="orb" data-orb="chevR"></span></button></div>' + guideHTML(step) +
+      /* FIX10 D4 — SUPERSEDES FIX6 D1's row foot: no back-and-forth arrows at all — the N ball is the way through. The foot carries the ball alone, centred. */
+      '<div class="bd-foot">' + ballHTML() + '</div>' + guideHTML(step) +
       '</div>';
+    /* FIX10 D16 — the clock is painted LIVE at build time, never a hardcoded time: a fresh phone shows the real time from its first frame, not until the next 15s tick. */
+    (function(){ var _d = new Date(); var _h = _d.getHours() % 12 || 12; var _m = ('0' + _d.getMinutes()).slice(-2); d.querySelectorAll('.bd-clock').forEach(function(c){ c.textContent = _h + ':' + _m; }); })();
     var ball = d.querySelector('.bd-ball');
     var nEl = d.querySelector('.bd-ball .orb');
     /* FIX2 FAMILY — hold the ball peeks the picture; tap the ball enters.
@@ -218,7 +220,7 @@ window.BD_PICS = /*__BD_PICS__*/;
     }
     return d;
   }
-  function reveal(phone, q, answer, def, note){
+  function reveal(phone, q, answer, def, note, key){
     if (!phone) return;
     var qEl = phone.querySelector('.bd-reveal-q'), aEl = phone.querySelector('.bd-reveal-a'), exEl = phone.querySelector('.bd-reveal-ex'), nEl = phone.querySelector('.bd-reveal-note');
     if (qEl) qEl.textContent = '\u201C' + q + '\u201D';
@@ -234,6 +236,9 @@ window.BD_PICS = /*__BD_PICS__*/;
       } else { exEl.hidden = true; }
     }
     if (nEl && note) nEl.textContent = note;
+    /* FIX10 D14 — the Smart Match example carries a real CONNECT: the family's ONE obsidian button (never the poster's bright blue). It taps the ball — going in to enter, like every ball tap in the example phase. */
+    var _oldC = phone.querySelector('.bd-match-connect'); if (_oldC) _oldC.remove();
+    if (key === 'connect') { var _cb = document.createElement('button'); _cb.type = 'button'; _cb.className = 'bd-match-connect btn-obs'; _cb.innerHTML = '<span class="orb" data-orb="n"></span>CONNECT &rarr;'; var _card = phone.querySelector('.bd-reveal-card'); if (_card) _card.appendChild(_cb); if (window.NayaOrb) window.NayaOrb.buildOrbs(_card); _cb.addEventListener('click', function(){ var _b = phone.querySelector('.bd-ball'); if (_b) _b.click(); }); }
     /* FIX8 R1 — every reveal starts at the top: scrollTop 0 = heading visible. */
     var card = phone.querySelector('.bd-reveal-card'); if (card) card.scrollTop = 0;
     phone.classList.add('bd-revealed');
@@ -245,6 +250,9 @@ window.BD_PICS = /*__BD_PICS__*/;
     document.querySelectorAll('#bdSingle video').forEach(function(v){ try { v.pause(); v.removeAttribute('src'); v.load(); } catch(e){} });
     var w = $('bdSingle'); if (w) w.hidden = true;
     var e = $('bdEndPhone'); if (e) e.hidden = false;
+    /* FIX10 D2/D16 — the end screen shows her BIG, dead centre (a new picture each day from the 11), and the clock paints live now. */
+    var _ep = $('fpWalkEndPic'); if (_ep && window.NAYA_PICS && window.NAYA_PICS.length) _ep.src = window.NAYA_PICS[new Date().getDate() % window.NAYA_PICS.length];
+    tick();
     /* The ball stays on the end screen — the foot is never hollow. */
   }
   /* FIX1 (alignment 2026-11-28) — the pricing sheet is REMOVED: there are

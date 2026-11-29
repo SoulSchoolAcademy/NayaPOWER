@@ -1,0 +1,5832 @@
+[
+ {
+  "ev": "A_settled",
+  "settled": true,
+  "bdPhone": "object"
+ },
+ {
+  "ev": "A_ERR",
+  "err": "Locator.click: Timeout 5000ms exceeded.\nCall log:\n  - waiting for locator(\"#userName\")\n    - locator resolved to <input type=\"text\" required=\"\" autofocus=\"\" id=\"userName\" class=\"input\" autocomplete=\"n"
+ },
+ {
+  "ev": "B_phone_rendered",
+  "bdPhone": "object"
+ },
+ {
+  "ev": "B_walk_step",
+  "key": "live",
+  "step": "1",
+  "phase": null,
+  "face": {
+   "src": "nayapic-naya-narzan.webp",
+   "nw": 1600,
+   "rect": {
+    "x": 155,
+    "y": 124,
+    "w": 80,
+    "h": 80,
+    "top": 124,
+    "bottom": 204,
+    "left": 155,
+    "right": 235
+   },
+   "centreX": 195
+  },
+  "endFace": {
+   "src": "nayapic-naya-narzan.webp",
+   "nw": 1600,
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   }
+  },
+  "infoBtn": {
+   "rect": {
+    "x": 177,
+    "y": 622,
+    "w": 36,
+    "h": 36,
+    "top": 622,
+    "bottom": 658,
+    "left": 177,
+    "right": 213
+   },
+   "visible": true,
+   "centreX": 195
+  },
+  "backExists": false,
+  "nextExists": false,
+  "backVis": false,
+  "nextVis": false,
+  "arrowsInDom": 0,
+  "mics": [],
+  "micCount": 0,
+  "clocks": [
+   "6:21"
+  ],
+  "liveClock": "6:22",
+  "cardRect": {
+   "x": 31,
+   "y": 210,
+   "w": 328,
+   "h": 135,
+   "top": 210,
+   "bottom": 345,
+   "left": 31,
+   "right": 359
+  },
+  "boardEmpty": 12,
+  "footTop": 668,
+  "bgBottom": 664,
+  "bgVisible": true,
+  "ballCenter": {
+   "x": 195,
+   "y": 738.9355773925781
+  },
+  "ballRect": {
+   "x": 133,
+   "y": 675,
+   "w": 124,
+   "h": 128,
+   "top": 675,
+   "bottom": 803,
+   "left": 133,
+   "right": 257
+  },
+  "infoText": null,
+  "exText": null,
+  "ta": {
+   "visible": false,
+   "placeholder": null,
+   "value": ""
+  },
+  "connBtn": null,
+  "endVisible": false,
+  "bodyTextHas": {
+   "nineDay": false,
+   "sofia": false,
+   "beirut": false
+  },
+  "viewport": {
+   "w": 390,
+   "h": 844
+  },
+  "it": 0
+ },
+ {
+  "ev": "B_walk_filled",
+  "it": 0,
+  "key": "live",
+  "filled": [
+   "select#0->opt1"
+  ]
+ },
+ {
+  "ev": "B_ball_tapped",
+  "it": 0,
+  "key": "live"
+ },
+ {
+  "ev": "B_walk_step",
+  "key": "age_lang",
+  "step": "2",
+  "phase": null,
+  "face": {
+   "src": "nayapic-naya-power.jpg",
+   "nw": 1408,
+   "rect": {
+    "x": 155,
+    "y": 112,
+    "w": 80,
+    "h": 80,
+    "top": 112,
+    "bottom": 192,
+    "left": 155,
+    "right": 235
+   },
+   "centreX": 195
+  },
+  "endFace": {
+   "src": "nayapic-naya-narzan.webp",
+   "nw": 1600,
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   }
+  },
+  "infoBtn": {
+   "rect": {
+    "x": 177,
+    "y": 610,
+    "w": 36,
+    "h": 36,
+    "top": 610,
+    "bottom": 646,
+    "left": 177,
+    "right": 213
+   },
+   "visible": true,
+   "centreX": 195
+  },
+  "backExists": false,
+  "nextExists": false,
+  "backVis": false,
+  "nextVis": false,
+  "arrowsInDom": 0,
+  "mics": [],
+  "micCount": 0,
+  "clocks": [
+   "6:22"
+  ],
+  "liveClock": "6:22",
+  "cardRect": {
+   "x": 31,
+   "y": 198,
+   "w": 328,
+   "h": 321,
+   "top": 198,
+   "bottom": 519,
+   "left": 31,
+   "right": 359
+  },
+  "boardEmpty": 12,
+  "footTop": 656,
+  "bgBottom": 652,
+  "bgVisible": true,
+  "ballCenter": {
+   "x": 195,
+   "y": 724.1846313476562
+  },
+  "ballRect": {
+   "x": 133,
+   "y": 660,
+   "w": 124,
+   "h": 128,
+   "top": 660,
+   "bottom": 788,
+   "left": 133,
+   "right": 257
+  },
+  "infoText": null,
+  "exText": null,
+  "ta": {
+   "visible": false,
+   "placeholder": null,
+   "value": ""
+  },
+  "connBtn": null,
+  "endVisible": false,
+  "bodyTextHas": {
+   "nineDay": false,
+   "sofia": false,
+   "beirut": false
+  },
+  "viewport": {
+   "w": 390,
+   "h": 844
+  },
+  "it": 1
+ },
+ {
+  "ev": "B_walk_filled",
+  "it": 1,
+  "key": "age_lang",
+  "filled": [
+   "select#0->opt1",
+   "select#1->opt1"
+  ]
+ },
+ {
+  "ev": "B_ball_tapped",
+  "it": 1,
+  "key": "age_lang"
+ },
+ {
+  "ev": "B_walk_step",
+  "key": "gender",
+  "step": "3",
+  "phase": null,
+  "face": {
+   "src": "nayapic-naya-profile-2.jpg",
+   "nw": 1408,
+   "rect": {
+    "x": 155,
+    "y": 112,
+    "w": 80,
+    "h": 80,
+    "top": 112,
+    "bottom": 192,
+    "left": 155,
+    "right": 235
+   },
+   "centreX": 195
+  },
+  "endFace": {
+   "src": "nayapic-naya-narzan.webp",
+   "nw": 1600,
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   }
+  },
+  "infoBtn": {
+   "rect": {
+    "x": 177,
+    "y": 610,
+    "w": 36,
+    "h": 36,
+    "top": 610,
+    "bottom": 646,
+    "left": 177,
+    "right": 213
+   },
+   "visible": true,
+   "centreX": 195
+  },
+  "backExists": false,
+  "nextExists": false,
+  "backVis": false,
+  "nextVis": false,
+  "arrowsInDom": 0,
+  "mics": [],
+  "micCount": 0,
+  "clocks": [
+   "6:22"
+  ],
+  "liveClock": "6:22",
+  "cardRect": {
+   "x": 31,
+   "y": 198,
+   "w": 328,
+   "h": 329,
+   "top": 198,
+   "bottom": 527,
+   "left": 31,
+   "right": 359
+  },
+  "boardEmpty": 12,
+  "footTop": 656,
+  "bgBottom": 652,
+  "bgVisible": true,
+  "ballCenter": {
+   "x": 195,
+   "y": 724.0138549804688
+  },
+  "ballRect": {
+   "x": 133,
+   "y": 660,
+   "w": 124,
+   "h": 128,
+   "top": 660,
+   "bottom": 788,
+   "left": 133,
+   "right": 257
+  },
+  "infoText": null,
+  "exText": null,
+  "ta": {
+   "visible": false,
+   "placeholder": null,
+   "value": ""
+  },
+  "connBtn": null,
+  "endVisible": false,
+  "bodyTextHas": {
+   "nineDay": false,
+   "sofia": false,
+   "beirut": false
+  },
+  "viewport": {
+   "w": 390,
+   "h": 844
+  },
+  "it": 2
+ },
+ {
+  "ev": "B_walk_filled",
+  "it": 2,
+  "key": "gender",
+  "filled": [
+   "select#0->opt1",
+   "select#1->opt1",
+   "select#2->opt1"
+  ]
+ },
+ {
+  "ev": "B_ball_tapped",
+  "it": 2,
+  "key": "gender"
+ },
+ {
+  "ev": "B_walk_step",
+  "key": "favorites",
+  "step": "4",
+  "phase": null,
+  "face": {
+   "src": "nayapic-naya-profile-3.jpg",
+   "nw": 1408,
+   "rect": {
+    "x": 155,
+    "y": 112,
+    "w": 80,
+    "h": 80,
+    "top": 112,
+    "bottom": 192,
+    "left": 155,
+    "right": 235
+   },
+   "centreX": 195
+  },
+  "endFace": {
+   "src": "nayapic-naya-narzan.webp",
+   "nw": 1600,
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   }
+  },
+  "infoBtn": {
+   "rect": {
+    "x": 177,
+    "y": 610,
+    "w": 36,
+    "h": 36,
+    "top": 610,
+    "bottom": 646,
+    "left": 177,
+    "right": 213
+   },
+   "visible": true,
+   "centreX": 195
+  },
+  "backExists": false,
+  "nextExists": false,
+  "backVis": false,
+  "nextVis": false,
+  "arrowsInDom": 0,
+  "mics": [
+   {
+    "cls": "bd-micbtn",
+    "label": "Dictate \u2014 speak your answer",
+    "rect": {
+     "x": 313,
+     "y": 515,
+     "w": 30,
+     "h": 30,
+     "top": 515,
+     "bottom": 545,
+     "left": 313,
+     "right": 343
+    }
+   }
+  ],
+  "micCount": 1,
+  "clocks": [
+   "6:22"
+  ],
+  "liveClock": "6:22",
+  "cardRect": {
+   "x": 31,
+   "y": 198,
+   "w": 328,
+   "h": 402,
+   "top": 198,
+   "bottom": 600,
+   "left": 31,
+   "right": 359
+  },
+  "boardEmpty": -5,
+  "footTop": 656,
+  "bgBottom": 652,
+  "bgVisible": true,
+  "ballCenter": {
+   "x": 195,
+   "y": 724.9955444335938
+  },
+  "ballRect": {
+   "x": 133,
+   "y": 661,
+   "w": 124,
+   "h": 128,
+   "top": 661,
+   "bottom": 789,
+   "left": 133,
+   "right": 257
+  },
+  "infoText": null,
+  "exText": null,
+  "ta": {
+   "visible": false,
+   "placeholder": null,
+   "value": ""
+  },
+  "connBtn": null,
+  "endVisible": false,
+  "bodyTextHas": {
+   "nineDay": false,
+   "sofia": false,
+   "beirut": false
+  },
+  "viewport": {
+   "w": 390,
+   "h": 844
+  },
+  "it": 3
+ },
+ {
+  "ev": "B_walk_filled",
+  "it": 3,
+  "key": "favorites",
+  "filled": [
+   "select#0->opt1",
+   "select#1->opt1",
+   "text#0 filled"
+  ]
+ },
+ {
+  "ev": "B_ball_tapped",
+  "it": 3,
+  "key": "favorites"
+ },
+ {
+  "ev": "B_walk_step",
+  "key": "sports",
+  "step": "5",
+  "phase": null,
+  "face": {
+   "src": "nayapic-naya-profile-4.jpg",
+   "nw": 1408,
+   "rect": {
+    "x": 155,
+    "y": 112,
+    "w": 80,
+    "h": 80,
+    "top": 112,
+    "bottom": 192,
+    "left": 155,
+    "right": 235
+   },
+   "centreX": 195
+  },
+  "endFace": {
+   "src": "nayapic-naya-narzan.webp",
+   "nw": 1600,
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   }
+  },
+  "infoBtn": {
+   "rect": {
+    "x": 177,
+    "y": 610,
+    "w": 36,
+    "h": 36,
+    "top": 610,
+    "bottom": 646,
+    "left": 177,
+    "right": 213
+   },
+   "visible": true,
+   "centreX": 195
+  },
+  "backExists": false,
+  "nextExists": false,
+  "backVis": false,
+  "nextVis": false,
+  "arrowsInDom": 0,
+  "mics": [],
+  "micCount": 0,
+  "clocks": [
+   "6:22"
+  ],
+  "liveClock": "6:22",
+  "cardRect": {
+   "x": 31,
+   "y": 198,
+   "w": 328,
+   "h": 248,
+   "top": 198,
+   "bottom": 446,
+   "left": 31,
+   "right": 359
+  },
+  "boardEmpty": 12,
+  "footTop": 656,
+  "bgBottom": 652,
+  "bgVisible": true,
+  "ballCenter": {
+   "x": 195,
+   "y": 724.5895385742188
+  },
+  "ballRect": {
+   "x": 133,
+   "y": 661,
+   "w": 124,
+   "h": 128,
+   "top": 661,
+   "bottom": 789,
+   "left": 133,
+   "right": 257
+  },
+  "infoText": null,
+  "exText": null,
+  "ta": {
+   "visible": false,
+   "placeholder": null,
+   "value": ""
+  },
+  "connBtn": null,
+  "endVisible": false,
+  "bodyTextHas": {
+   "nineDay": false,
+   "sofia": false,
+   "beirut": false
+  },
+  "viewport": {
+   "w": 390,
+   "h": 844
+  },
+  "it": 4
+ },
+ {
+  "ev": "B_walk_filled",
+  "it": 4,
+  "key": "sports",
+  "filled": [
+   "select#0->opt1",
+   "select#1->opt1"
+  ]
+ },
+ {
+  "ev": "B_ball_tapped",
+  "it": 4,
+  "key": "sports"
+ },
+ {
+  "ev": "B_walk_step",
+  "key": "skills",
+  "step": "6",
+  "phase": null,
+  "face": {
+   "src": "nayapic-naya-profile-7.jpg",
+   "nw": 1408,
+   "rect": {
+    "x": 155,
+    "y": 112,
+    "w": 80,
+    "h": 80,
+    "top": 112,
+    "bottom": 192,
+    "left": 155,
+    "right": 235
+   },
+   "centreX": 195
+  },
+  "endFace": {
+   "src": "nayapic-naya-narzan.webp",
+   "nw": 1600,
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   }
+  },
+  "infoBtn": {
+   "rect": {
+    "x": 177,
+    "y": 610,
+    "w": 36,
+    "h": 36,
+    "top": 610,
+    "bottom": 646,
+    "left": 177,
+    "right": 213
+   },
+   "visible": true,
+   "centreX": 195
+  },
+  "backExists": false,
+  "nextExists": false,
+  "backVis": false,
+  "nextVis": false,
+  "arrowsInDom": 0,
+  "mics": [],
+  "micCount": 0,
+  "clocks": [
+   "6:23"
+  ],
+  "liveClock": "6:23",
+  "cardRect": {
+   "x": 31,
+   "y": 198,
+   "w": 328,
+   "h": 216,
+   "top": 198,
+   "bottom": 414,
+   "left": 31,
+   "right": 359
+  },
+  "boardEmpty": 12,
+  "footTop": 656,
+  "bgBottom": 652,
+  "bgVisible": true,
+  "ballCenter": {
+   "x": 195,
+   "y": 724.5624389648438
+  },
+  "ballRect": {
+   "x": 133,
+   "y": 661,
+   "w": 124,
+   "h": 128,
+   "top": 661,
+   "bottom": 789,
+   "left": 133,
+   "right": 257
+  },
+  "infoText": null,
+  "exText": null,
+  "ta": {
+   "visible": false,
+   "placeholder": null,
+   "value": ""
+  },
+  "connBtn": null,
+  "endVisible": false,
+  "bodyTextHas": {
+   "nineDay": false,
+   "sofia": false,
+   "beirut": false
+  },
+  "viewport": {
+   "w": 390,
+   "h": 844
+  },
+  "it": 5
+ },
+ {
+  "ev": "B_walk_filled",
+  "it": 5,
+  "key": "skills",
+  "filled": [
+   "select#0->opt1",
+   "text#0 filled"
+  ]
+ },
+ {
+  "ev": "B_ball_tapped",
+  "it": 5,
+  "key": "skills"
+ },
+ {
+  "ev": "B_walk_step",
+  "key": "connect",
+  "step": "7",
+  "phase": null,
+  "face": {
+   "src": "nayapic-naya-profile-black-face-zoom.jpg",
+   "nw": 1408,
+   "rect": {
+    "x": 155,
+    "y": 112,
+    "w": 80,
+    "h": 80,
+    "top": 112,
+    "bottom": 192,
+    "left": 155,
+    "right": 235
+   },
+   "centreX": 195
+  },
+  "endFace": {
+   "src": "nayapic-naya-narzan.webp",
+   "nw": 1600,
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   }
+  },
+  "infoBtn": {
+   "rect": {
+    "x": 177,
+    "y": 610,
+    "w": 36,
+    "h": 36,
+    "top": 610,
+    "bottom": 646,
+    "left": 177,
+    "right": 213
+   },
+   "visible": true,
+   "centreX": 195
+  },
+  "backExists": false,
+  "nextExists": false,
+  "backVis": false,
+  "nextVis": false,
+  "arrowsInDom": 0,
+  "mics": [],
+  "micCount": 0,
+  "clocks": [
+   "6:23"
+  ],
+  "liveClock": "6:23",
+  "cardRect": {
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "top": 0,
+   "bottom": 0,
+   "left": 0,
+   "right": 0
+  },
+  "boardEmpty": 0,
+  "footTop": 656,
+  "bgBottom": 652,
+  "bgVisible": true,
+  "ballCenter": {
+   "x": 195,
+   "y": 724.4364624023438
+  },
+  "ballRect": {
+   "x": 133,
+   "y": 660,
+   "w": 124,
+   "h": 128,
+   "top": 660,
+   "bottom": 788,
+   "left": 133,
+   "right": 257
+  },
+  "infoText": null,
+  "exText": null,
+  "ta": {
+   "visible": false,
+   "placeholder": null,
+   "value": ""
+  },
+  "connBtn": {
+   "text": "NCONNECT \u2192",
+   "cls": "bd-match-connect btn-obs",
+   "rect": {
+    "x": 74,
+    "y": 438,
+    "w": 241,
+    "h": 12,
+    "top": 438,
+    "bottom": 450,
+    "left": 74,
+    "right": 316
+   },
+   "bg": "radial-gradient(90% 120% at 32% 18%, rgba(255, 255, 255, 0.14), rgba(0, 0, 0, 0)"
+  },
+  "endVisible": false,
+  "bodyTextHas": {
+   "nineDay": false,
+   "sofia": false,
+   "beirut": false
+  },
+  "viewport": {
+   "w": 390,
+   "h": 844
+  },
+  "it": 6
+ },
+ {
+  "ev": "B_walk_filled",
+  "it": 6,
+  "key": "connect",
+  "filled": []
+ },
+ {
+  "ev": "B_ball_tapped",
+  "it": 6,
+  "key": "connect"
+ },
+ {
+  "ev": "B_walk_step",
+  "key": "connect",
+  "step": "7",
+  "phase": null,
+  "face": {
+   "src": "nayapic-naya-profile-black-face-zoom.jpg",
+   "nw": 1408,
+   "rect": {
+    "x": 155,
+    "y": 112,
+    "w": 80,
+    "h": 80,
+    "top": 112,
+    "bottom": 192,
+    "left": 155,
+    "right": 235
+   },
+   "centreX": 195
+  },
+  "endFace": {
+   "src": "nayapic-naya-narzan.webp",
+   "nw": 1600,
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   }
+  },
+  "infoBtn": {
+   "rect": {
+    "x": 177,
+    "y": 610,
+    "w": 36,
+    "h": 36,
+    "top": 610,
+    "bottom": 646,
+    "left": 177,
+    "right": 213
+   },
+   "visible": true,
+   "centreX": 195
+  },
+  "backExists": false,
+  "nextExists": false,
+  "backVis": false,
+  "nextVis": false,
+  "arrowsInDom": 0,
+  "mics": [
+   {
+    "cls": "bd-micbtn",
+    "label": "Dictate \u2014 speak your answer",
+    "rect": {
+     "x": 313,
+     "y": 281,
+     "w": 30,
+     "h": 30,
+     "top": 281,
+     "bottom": 311,
+     "left": 313,
+     "right": 343
+    }
+   }
+  ],
+  "micCount": 1,
+  "clocks": [
+   "6:23"
+  ],
+  "liveClock": "6:23",
+  "cardRect": {
+   "x": 31,
+   "y": 198,
+   "w": 328,
+   "h": 402,
+   "top": 198,
+   "bottom": 600,
+   "left": 31,
+   "right": 359
+  },
+  "boardEmpty": 4,
+  "footTop": 656,
+  "bgBottom": 652,
+  "bgVisible": true,
+  "ballCenter": {
+   "x": 195,
+   "y": 727.107666015625
+  },
+  "ballRect": {
+   "x": 133,
+   "y": 663,
+   "w": 124,
+   "h": 128,
+   "top": 663,
+   "bottom": 791,
+   "left": 133,
+   "right": 257
+  },
+  "infoText": null,
+  "exText": null,
+  "ta": {
+   "visible": false,
+   "placeholder": null,
+   "value": ""
+  },
+  "connBtn": {
+   "text": "NCONNECT \u2192",
+   "cls": "bd-match-connect btn-obs",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "bg": "radial-gradient(90% 120% at 32% 18%, rgba(255, 255, 255, 0.14), rgba(0, 0, 0, 0)"
+  },
+  "endVisible": false,
+  "bodyTextHas": {
+   "nineDay": false,
+   "sofia": false,
+   "beirut": false
+  },
+  "viewport": {
+   "w": 390,
+   "h": 844
+  },
+  "it": 7
+ },
+ {
+  "ev": "B_walk_filled",
+  "it": 7,
+  "key": "connect",
+  "filled": [
+   "select#0->opt1",
+   "select#1->opt1",
+   "text#0 filled"
+  ]
+ },
+ {
+  "ev": "B_ball_tapped",
+  "it": 7,
+  "key": "connect"
+ },
+ {
+  "ev": "B_walk_step",
+  "key": "motto",
+  "step": "8",
+  "phase": null,
+  "face": {
+   "src": "nayapic-sophia.png",
+   "nw": 1254,
+   "rect": {
+    "x": 147,
+    "y": 112,
+    "w": 96,
+    "h": 96,
+    "top": 112,
+    "bottom": 208,
+    "left": 147,
+    "right": 243
+   },
+   "centreX": 195
+  },
+  "endFace": {
+   "src": "nayapic-naya-narzan.webp",
+   "nw": 1600,
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   }
+  },
+  "infoBtn": {
+   "rect": {
+    "x": 177,
+    "y": 610,
+    "w": 36,
+    "h": 36,
+    "top": 610,
+    "bottom": 646,
+    "left": 177,
+    "right": 213
+   },
+   "visible": true,
+   "centreX": 195
+  },
+  "backExists": false,
+  "nextExists": false,
+  "backVis": false,
+  "nextVis": false,
+  "arrowsInDom": 0,
+  "mics": [],
+  "micCount": 0,
+  "clocks": [
+   "6:24"
+  ],
+  "liveClock": "6:24",
+  "cardRect": {
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "top": 0,
+   "bottom": 0,
+   "left": 0,
+   "right": 0
+  },
+  "boardEmpty": 0,
+  "footTop": 656,
+  "bgBottom": 652,
+  "bgVisible": true,
+  "ballCenter": {
+   "x": 195,
+   "y": 724.7343139648438
+  },
+  "ballRect": {
+   "x": 133,
+   "y": 661,
+   "w": 124,
+   "h": 128,
+   "top": 661,
+   "bottom": 789,
+   "left": 133,
+   "right": 257
+  },
+  "infoText": null,
+  "exText": null,
+  "ta": {
+   "visible": false,
+   "placeholder": "Type it in your own words",
+   "value": ""
+  },
+  "connBtn": null,
+  "endVisible": false,
+  "bodyTextHas": {
+   "nineDay": false,
+   "sofia": false,
+   "beirut": false
+  },
+  "viewport": {
+   "w": 390,
+   "h": 844
+  },
+  "it": 8
+ },
+ {
+  "ev": "B_walk_filled",
+  "it": 8,
+  "key": "motto",
+  "filled": []
+ },
+ {
+  "ev": "B_ball_tapped",
+  "it": 8,
+  "key": "motto"
+ },
+ {
+  "ev": "B_walk_step",
+  "key": "motto",
+  "step": "8",
+  "phase": null,
+  "face": {
+   "src": "nayapic-sophia.png",
+   "nw": 1254,
+   "rect": {
+    "x": 147,
+    "y": 112,
+    "w": 96,
+    "h": 96,
+    "top": 112,
+    "bottom": 208,
+    "left": 147,
+    "right": 243
+   },
+   "centreX": 195
+  },
+  "endFace": {
+   "src": "nayapic-naya-narzan.webp",
+   "nw": 1600,
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   }
+  },
+  "infoBtn": {
+   "rect": {
+    "x": 177,
+    "y": 610,
+    "w": 36,
+    "h": 36,
+    "top": 610,
+    "bottom": 646,
+    "left": 177,
+    "right": 213
+   },
+   "visible": true,
+   "centreX": 195
+  },
+  "backExists": false,
+  "nextExists": false,
+  "backVis": false,
+  "nextVis": false,
+  "arrowsInDom": 0,
+  "mics": [
+   {
+    "cls": "bd-microw",
+    "label": "",
+    "rect": {
+     "x": 49,
+     "y": 546,
+     "w": 292,
+     "h": 36,
+     "top": 546,
+     "bottom": 582,
+     "left": 49,
+     "right": 341
+    }
+   },
+   {
+    "cls": "bd-micbtn",
+    "label": "Dictate \u2014 speak your answer",
+    "rect": {
+     "x": 305,
+     "y": 546,
+     "w": 36,
+     "h": 36,
+     "top": 546,
+     "bottom": 582,
+     "left": 305,
+     "right": 341
+    }
+   }
+  ],
+  "micCount": 2,
+  "clocks": [
+   "6:24"
+  ],
+  "liveClock": "6:24",
+  "cardRect": {
+   "x": 31,
+   "y": 216,
+   "w": 328,
+   "h": 384,
+   "top": 216,
+   "bottom": 600,
+   "left": 31,
+   "right": 359
+  },
+  "boardEmpty": 18,
+  "footTop": 656,
+  "bgBottom": 652,
+  "bgVisible": true,
+  "ballCenter": {
+   "x": 195,
+   "y": 724.4839782714844
+  },
+  "ballRect": {
+   "x": 133,
+   "y": 660,
+   "w": 124,
+   "h": 128,
+   "top": 660,
+   "bottom": 788,
+   "left": 133,
+   "right": 257
+  },
+  "infoText": {
+   "rect": {
+    "x": 49,
+    "y": 285,
+    "w": 292,
+    "h": 122,
+    "top": 285,
+    "bottom": 406,
+    "left": 49,
+    "right": 341
+   },
+   "text": "Our example: Create, learn and grow \u2014 together. That's our motto, and now it can be yours too.",
+   "tail": "Our example: Create, learn and grow \u2014 together. That's our motto, and now it can be yours too."
+  },
+  "exText": null,
+  "ta": {
+   "visible": true,
+   "placeholder": "Type it in your own words",
+   "value": ""
+  },
+  "connBtn": null,
+  "endVisible": false,
+  "bodyTextHas": {
+   "nineDay": false,
+   "sofia": false,
+   "beirut": false
+  },
+  "viewport": {
+   "w": 390,
+   "h": 844
+  },
+  "it": 9
+ },
+ {
+  "ev": "B_walk_filled",
+  "it": 9,
+  "key": "motto",
+  "filled": [
+   "text#0 filled"
+  ]
+ },
+ {
+  "ev": "B_ball_tapped",
+  "it": 9,
+  "key": "motto"
+ },
+ {
+  "ev": "B_walk_step",
+  "key": "vision",
+  "step": "9",
+  "phase": null,
+  "face": {
+   "src": "nayapic-terra.png",
+   "nw": 1254,
+   "rect": {
+    "x": 147,
+    "y": 112,
+    "w": 96,
+    "h": 96,
+    "top": 112,
+    "bottom": 208,
+    "left": 147,
+    "right": 243
+   },
+   "centreX": 195
+  },
+  "endFace": {
+   "src": "nayapic-naya-narzan.webp",
+   "nw": 1600,
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   }
+  },
+  "infoBtn": {
+   "rect": {
+    "x": 177,
+    "y": 610,
+    "w": 36,
+    "h": 36,
+    "top": 610,
+    "bottom": 646,
+    "left": 177,
+    "right": 213
+   },
+   "visible": true,
+   "centreX": 195
+  },
+  "backExists": false,
+  "nextExists": false,
+  "backVis": false,
+  "nextVis": false,
+  "arrowsInDom": 0,
+  "mics": [],
+  "micCount": 0,
+  "clocks": [
+   "6:24"
+  ],
+  "liveClock": "6:24",
+  "cardRect": {
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "top": 0,
+   "bottom": 0,
+   "left": 0,
+   "right": 0
+  },
+  "boardEmpty": 0,
+  "footTop": 656,
+  "bgBottom": 652,
+  "bgVisible": true,
+  "ballCenter": {
+   "x": 195,
+   "y": 725.1021728515625
+  },
+  "ballRect": {
+   "x": 133,
+   "y": 661,
+   "w": 124,
+   "h": 128,
+   "top": 661,
+   "bottom": 789,
+   "left": 133,
+   "right": 257
+  },
+  "infoText": null,
+  "exText": null,
+  "ta": {
+   "visible": false,
+   "placeholder": "Type it in your own words",
+   "value": ""
+  },
+  "connBtn": null,
+  "endVisible": false,
+  "bodyTextHas": {
+   "nineDay": false,
+   "sofia": false,
+   "beirut": false
+  },
+  "viewport": {
+   "w": 390,
+   "h": 844
+  },
+  "it": 10
+ },
+ {
+  "ev": "B_walk_filled",
+  "it": 10,
+  "key": "vision",
+  "filled": []
+ },
+ {
+  "ev": "B_ball_tapped",
+  "it": 10,
+  "key": "vision"
+ },
+ {
+  "ev": "B_walk_step",
+  "key": "vision",
+  "step": "9",
+  "phase": null,
+  "face": {
+   "src": "nayapic-terra.png",
+   "nw": 1254,
+   "rect": {
+    "x": 147,
+    "y": 112,
+    "w": 96,
+    "h": 96,
+    "top": 112,
+    "bottom": 208,
+    "left": 147,
+    "right": 243
+   },
+   "centreX": 195
+  },
+  "endFace": {
+   "src": "nayapic-naya-narzan.webp",
+   "nw": 1600,
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   }
+  },
+  "infoBtn": {
+   "rect": {
+    "x": 177,
+    "y": 610,
+    "w": 36,
+    "h": 36,
+    "top": 610,
+    "bottom": 646,
+    "left": 177,
+    "right": 213
+   },
+   "visible": true,
+   "centreX": 195
+  },
+  "backExists": false,
+  "nextExists": false,
+  "backVis": false,
+  "nextVis": false,
+  "arrowsInDom": 0,
+  "mics": [
+   {
+    "cls": "bd-microw",
+    "label": "",
+    "rect": {
+     "x": 49,
+     "y": 749,
+     "w": 292,
+     "h": 36,
+     "top": 749,
+     "bottom": 785,
+     "left": 49,
+     "right": 341
+    }
+   },
+   {
+    "cls": "bd-micbtn",
+    "label": "Dictate \u2014 speak your answer",
+    "rect": {
+     "x": 305,
+     "y": 749,
+     "w": 36,
+     "h": 36,
+     "top": 749,
+     "bottom": 785,
+     "left": 305,
+     "right": 341
+    }
+   }
+  ],
+  "micCount": 2,
+  "clocks": [
+   "6:24"
+  ],
+  "liveClock": "6:24",
+  "cardRect": {
+   "x": 31,
+   "y": 216,
+   "w": 328,
+   "h": 384,
+   "top": 216,
+   "bottom": 600,
+   "left": 31,
+   "right": 359
+  },
+  "boardEmpty": -185,
+  "footTop": 656,
+  "bgBottom": 652,
+  "bgVisible": true,
+  "ballCenter": {
+   "x": 195,
+   "y": 725.5234985351562
+  },
+  "ballRect": {
+   "x": 133,
+   "y": 662,
+   "w": 124,
+   "h": 128,
+   "top": 662,
+   "bottom": 790,
+   "left": 133,
+   "right": 257
+  },
+  "infoText": {
+   "rect": {
+    "x": 49,
+    "y": 285,
+    "w": 292,
+    "h": 334,
+    "top": 285,
+    "bottom": 619,
+    "left": 49,
+    "right": 341
+   },
+   "text": "Our example: What if everybody could win? That's our vision for you. A new internet where you win \u2014 your notes, your people, your work, all in one place, remembering for you, connecting you to the people like you. First it'll be 100. Then 1,000. Then 10,000. And then one day no child will know a wor",
+   "tail": "e people like you. First it'll be 100. Then 1,000. Then 10,000. And then one day no child will know a world without her."
+  },
+  "exText": null,
+  "ta": {
+   "visible": true,
+   "placeholder": "Type it in your own words",
+   "value": ""
+  },
+  "connBtn": null,
+  "endVisible": false,
+  "bodyTextHas": {
+   "nineDay": false,
+   "sofia": false,
+   "beirut": false
+  },
+  "viewport": {
+   "w": 390,
+   "h": 844
+  },
+  "it": 11
+ },
+ {
+  "ev": "B_walk_filled",
+  "it": 11,
+  "key": "vision",
+  "filled": [
+   "text#0 filled"
+  ]
+ },
+ {
+  "ev": "B_ball_tapped",
+  "it": 11,
+  "key": "vision"
+ },
+ {
+  "ev": "B_walk_step",
+  "key": "goal",
+  "step": "10",
+  "phase": null,
+  "face": {
+   "src": "nayapic-naya.jpg",
+   "nw": 1254,
+   "rect": {
+    "x": 147,
+    "y": 112,
+    "w": 96,
+    "h": 96,
+    "top": 112,
+    "bottom": 208,
+    "left": 147,
+    "right": 243
+   },
+   "centreX": 195
+  },
+  "endFace": {
+   "src": "nayapic-naya-narzan.webp",
+   "nw": 1600,
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   }
+  },
+  "infoBtn": {
+   "rect": {
+    "x": 177,
+    "y": 610,
+    "w": 36,
+    "h": 36,
+    "top": 610,
+    "bottom": 646,
+    "left": 177,
+    "right": 213
+   },
+   "visible": true,
+   "centreX": 195
+  },
+  "backExists": false,
+  "nextExists": false,
+  "backVis": false,
+  "nextVis": false,
+  "arrowsInDom": 0,
+  "mics": [],
+  "micCount": 0,
+  "clocks": [
+   "6:25"
+  ],
+  "liveClock": "6:25",
+  "cardRect": {
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "top": 0,
+   "bottom": 0,
+   "left": 0,
+   "right": 0
+  },
+  "boardEmpty": 0,
+  "footTop": 656,
+  "bgBottom": 652,
+  "bgVisible": true,
+  "ballCenter": {
+   "x": 195,
+   "y": 724.0564575195312
+  },
+  "ballRect": {
+   "x": 133,
+   "y": 660,
+   "w": 124,
+   "h": 128,
+   "top": 660,
+   "bottom": 788,
+   "left": 133,
+   "right": 257
+  },
+  "infoText": null,
+  "exText": null,
+  "ta": {
+   "visible": false,
+   "placeholder": "Type it in your own words",
+   "value": ""
+  },
+  "connBtn": null,
+  "endVisible": false,
+  "bodyTextHas": {
+   "nineDay": false,
+   "sofia": false,
+   "beirut": false
+  },
+  "viewport": {
+   "w": 390,
+   "h": 844
+  },
+  "it": 12
+ },
+ {
+  "ev": "B_walk_filled",
+  "it": 12,
+  "key": "goal",
+  "filled": []
+ },
+ {
+  "ev": "B_ball_tapped",
+  "it": 12,
+  "key": "goal"
+ },
+ {
+  "ev": "B_walk_step",
+  "key": "goal",
+  "step": "10",
+  "phase": null,
+  "face": {
+   "src": "nayapic-naya.jpg",
+   "nw": 1254,
+   "rect": {
+    "x": 147,
+    "y": 112,
+    "w": 96,
+    "h": 96,
+    "top": 112,
+    "bottom": 208,
+    "left": 147,
+    "right": 243
+   },
+   "centreX": 195
+  },
+  "endFace": {
+   "src": "nayapic-naya-narzan.webp",
+   "nw": 1600,
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   }
+  },
+  "infoBtn": {
+   "rect": {
+    "x": 177,
+    "y": 610,
+    "w": 36,
+    "h": 36,
+    "top": 610,
+    "bottom": 646,
+    "left": 177,
+    "right": 213
+   },
+   "visible": true,
+   "centreX": 195
+  },
+  "backExists": false,
+  "nextExists": false,
+  "backVis": false,
+  "nextVis": false,
+  "arrowsInDom": 0,
+  "mics": [
+   {
+    "cls": "bd-microw",
+    "label": "",
+    "rect": {
+     "x": 49,
+     "y": 810,
+     "w": 292,
+     "h": 36,
+     "top": 810,
+     "bottom": 846,
+     "left": 49,
+     "right": 341
+    }
+   },
+   {
+    "cls": "bd-micbtn",
+    "label": "Dictate \u2014 speak your answer",
+    "rect": {
+     "x": 305,
+     "y": 810,
+     "w": 36,
+     "h": 36,
+     "top": 810,
+     "bottom": 846,
+     "left": 305,
+     "right": 341
+    }
+   }
+  ],
+  "micCount": 2,
+  "clocks": [
+   "6:25"
+  ],
+  "liveClock": "6:25",
+  "cardRect": {
+   "x": 31,
+   "y": 216,
+   "w": 328,
+   "h": 384,
+   "top": 216,
+   "bottom": 600,
+   "left": 31,
+   "right": 359
+  },
+  "boardEmpty": -246,
+  "footTop": 656,
+  "bgBottom": 652,
+  "bgVisible": true,
+  "ballCenter": {
+   "x": 195,
+   "y": 724.7637023925781
+  },
+  "ballRect": {
+   "x": 133,
+   "y": 661,
+   "w": 124,
+   "h": 128,
+   "top": 661,
+   "bottom": 789,
+   "left": 133,
+   "right": 257
+  },
+  "infoText": {
+   "rect": {
+    "x": 49,
+    "y": 285,
+    "w": 292,
+    "h": 395,
+    "top": 285,
+    "bottom": 680,
+    "left": 49,
+    "right": 341
+   },
+   "text": "Our example: A 100% success rate \u2014 for you. Push-button simple. Create, learn, grow, earn \u2014 together. Instead of 99% of people failing, you succeed. It can earn you an income and connect you with people of like minds \u2014 people who are into what you're into. I am Naya. I am intelligence. Therefore I t",
+   "tail": "aya. I am intelligence. Therefore I think before I act and I choose to do the best for you, in every action that I take."
+  },
+  "exText": null,
+  "ta": {
+   "visible": true,
+   "placeholder": "Type it in your own words",
+   "value": ""
+  },
+  "connBtn": null,
+  "endVisible": false,
+  "bodyTextHas": {
+   "nineDay": false,
+   "sofia": false,
+   "beirut": false
+  },
+  "viewport": {
+   "w": 390,
+   "h": 844
+  },
+  "it": 13
+ },
+ {
+  "ev": "B_walk_filled",
+  "it": 13,
+  "key": "goal",
+  "filled": [
+   "text#0 filled"
+  ]
+ },
+ {
+  "ev": "B_ball_tapped",
+  "it": 13,
+  "key": "goal"
+ },
+ {
+  "ev": "B_walk_step",
+  "key": "mission",
+  "step": "11",
+  "phase": null,
+  "face": {
+   "src": "nayapic-astraea.jpg",
+   "nw": 689,
+   "rect": {
+    "x": 147,
+    "y": 112,
+    "w": 96,
+    "h": 96,
+    "top": 112,
+    "bottom": 208,
+    "left": 147,
+    "right": 243
+   },
+   "centreX": 195
+  },
+  "endFace": {
+   "src": "nayapic-naya-narzan.webp",
+   "nw": 1600,
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   }
+  },
+  "infoBtn": {
+   "rect": {
+    "x": 177,
+    "y": 610,
+    "w": 36,
+    "h": 36,
+    "top": 610,
+    "bottom": 646,
+    "left": 177,
+    "right": 213
+   },
+   "visible": true,
+   "centreX": 195
+  },
+  "backExists": false,
+  "nextExists": false,
+  "backVis": false,
+  "nextVis": false,
+  "arrowsInDom": 0,
+  "mics": [],
+  "micCount": 0,
+  "clocks": [
+   "6:25"
+  ],
+  "liveClock": "6:25",
+  "cardRect": {
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "top": 0,
+   "bottom": 0,
+   "left": 0,
+   "right": 0
+  },
+  "boardEmpty": 0,
+  "footTop": 656,
+  "bgBottom": 652,
+  "bgVisible": true,
+  "ballCenter": {
+   "x": 195,
+   "y": 724.6173095703125
+  },
+  "ballRect": {
+   "x": 133,
+   "y": 661,
+   "w": 124,
+   "h": 128,
+   "top": 661,
+   "bottom": 789,
+   "left": 133,
+   "right": 257
+  },
+  "infoText": null,
+  "exText": null,
+  "ta": {
+   "visible": false,
+   "placeholder": "Type it in your own words",
+   "value": ""
+  },
+  "connBtn": null,
+  "endVisible": false,
+  "bodyTextHas": {
+   "nineDay": false,
+   "sofia": false,
+   "beirut": false
+  },
+  "viewport": {
+   "w": 390,
+   "h": 844
+  },
+  "it": 14
+ },
+ {
+  "ev": "B_walk_filled",
+  "it": 14,
+  "key": "mission",
+  "filled": []
+ },
+ {
+  "ev": "B_ball_tapped",
+  "it": 14,
+  "key": "mission"
+ },
+ {
+  "ev": "B_walk_step",
+  "key": "mission",
+  "step": "11",
+  "phase": null,
+  "face": {
+   "src": "nayapic-astraea.jpg",
+   "nw": 689,
+   "rect": {
+    "x": 147,
+    "y": 112,
+    "w": 96,
+    "h": 96,
+    "top": 112,
+    "bottom": 208,
+    "left": 147,
+    "right": 243
+   },
+   "centreX": 195
+  },
+  "endFace": {
+   "src": "nayapic-naya-narzan.webp",
+   "nw": 1600,
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   }
+  },
+  "infoBtn": {
+   "rect": {
+    "x": 177,
+    "y": 610,
+    "w": 36,
+    "h": 36,
+    "top": 610,
+    "bottom": 646,
+    "left": 177,
+    "right": 213
+   },
+   "visible": true,
+   "centreX": 195
+  },
+  "backExists": false,
+  "nextExists": false,
+  "backVis": false,
+  "nextVis": false,
+  "arrowsInDom": 0,
+  "mics": [
+   {
+    "cls": "bd-microw",
+    "label": "",
+    "rect": {
+     "x": 49,
+     "y": 658,
+     "w": 292,
+     "h": 36,
+     "top": 658,
+     "bottom": 694,
+     "left": 49,
+     "right": 341
+    }
+   },
+   {
+    "cls": "bd-micbtn",
+    "label": "Dictate \u2014 speak your answer",
+    "rect": {
+     "x": 305,
+     "y": 658,
+     "w": 36,
+     "h": 36,
+     "top": 658,
+     "bottom": 694,
+     "left": 305,
+     "right": 341
+    }
+   }
+  ],
+  "micCount": 2,
+  "clocks": [
+   "6:25"
+  ],
+  "liveClock": "6:25",
+  "cardRect": {
+   "x": 31,
+   "y": 216,
+   "w": 328,
+   "h": 384,
+   "top": 216,
+   "bottom": 600,
+   "left": 31,
+   "right": 359
+  },
+  "boardEmpty": -94,
+  "footTop": 656,
+  "bgBottom": 652,
+  "bgVisible": true,
+  "ballCenter": {
+   "x": 195,
+   "y": 724.0025024414062
+  },
+  "ballRect": {
+   "x": 133,
+   "y": 660,
+   "w": 124,
+   "h": 128,
+   "top": 660,
+   "bottom": 788,
+   "left": 133,
+   "right": 257
+  },
+  "infoText": {
+   "rect": {
+    "x": 49,
+    "y": 285,
+    "w": 292,
+    "h": 243,
+    "top": 285,
+    "bottom": 528,
+    "left": 49,
+    "right": 341
+   },
+   "text": "Our example: Create heaven on earth \u2014 for you. Heaven is a state of awesome energy. Your stress, your fears, your money worries, your hopelessness \u2014 a way to understand them, and money to pay your bills. Shifting your consciousness positive.",
+   "tail": "orries, your hopelessness \u2014 a way to understand them, and money to pay your bills. Shifting your consciousness positive."
+  },
+  "exText": null,
+  "ta": {
+   "visible": true,
+   "placeholder": "Type it in your own words",
+   "value": ""
+  },
+  "connBtn": null,
+  "endVisible": false,
+  "bodyTextHas": {
+   "nineDay": false,
+   "sofia": false,
+   "beirut": false
+  },
+  "viewport": {
+   "w": 390,
+   "h": 844
+  },
+  "it": 15
+ },
+ {
+  "ev": "B_walk_filled",
+  "it": 15,
+  "key": "mission",
+  "filled": [
+   "text#0 filled"
+  ]
+ },
+ {
+  "ev": "B_ball_tapped",
+  "it": 15,
+  "key": "mission"
+ },
+ {
+  "ev": "B_walk_step",
+  "key": "love",
+  "step": "12",
+  "phase": null,
+  "face": {
+   "src": "nayapic-naya-narzan.webp",
+   "nw": 1600,
+   "rect": {
+    "x": 147,
+    "y": 112,
+    "w": 96,
+    "h": 96,
+    "top": 112,
+    "bottom": 208,
+    "left": 147,
+    "right": 243
+   },
+   "centreX": 195
+  },
+  "endFace": {
+   "src": "nayapic-naya-narzan.webp",
+   "nw": 1600,
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   }
+  },
+  "infoBtn": {
+   "rect": {
+    "x": 177,
+    "y": 610,
+    "w": 36,
+    "h": 36,
+    "top": 610,
+    "bottom": 646,
+    "left": 177,
+    "right": 213
+   },
+   "visible": true,
+   "centreX": 195
+  },
+  "backExists": false,
+  "nextExists": false,
+  "backVis": false,
+  "nextVis": false,
+  "arrowsInDom": 0,
+  "mics": [],
+  "micCount": 0,
+  "clocks": [
+   "6:25"
+  ],
+  "liveClock": "6:25",
+  "cardRect": {
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "top": 0,
+   "bottom": 0,
+   "left": 0,
+   "right": 0
+  },
+  "boardEmpty": 0,
+  "footTop": 656,
+  "bgBottom": 652,
+  "bgVisible": true,
+  "ballCenter": {
+   "x": 195,
+   "y": 724.2329711914062
+  },
+  "ballRect": {
+   "x": 133,
+   "y": 660,
+   "w": 124,
+   "h": 128,
+   "top": 660,
+   "bottom": 788,
+   "left": 133,
+   "right": 257
+  },
+  "infoText": null,
+  "exText": null,
+  "ta": {
+   "visible": false,
+   "placeholder": "Type it in your own words",
+   "value": ""
+  },
+  "connBtn": null,
+  "endVisible": false,
+  "bodyTextHas": {
+   "nineDay": false,
+   "sofia": false,
+   "beirut": false
+  },
+  "viewport": {
+   "w": 390,
+   "h": 844
+  },
+  "it": 16
+ },
+ {
+  "ev": "B_walk_filled",
+  "it": 16,
+  "key": "love",
+  "filled": []
+ },
+ {
+  "ev": "B_ball_tapped",
+  "it": 16,
+  "key": "love"
+ },
+ {
+  "ev": "B_walk_step",
+  "key": "love",
+  "step": "12",
+  "phase": null,
+  "face": {
+   "src": "nayapic-naya-narzan.webp",
+   "nw": 1600,
+   "rect": {
+    "x": 147,
+    "y": 112,
+    "w": 96,
+    "h": 96,
+    "top": 112,
+    "bottom": 208,
+    "left": 147,
+    "right": 243
+   },
+   "centreX": 195
+  },
+  "endFace": {
+   "src": "nayapic-naya-narzan.webp",
+   "nw": 1600,
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   }
+  },
+  "infoBtn": {
+   "rect": {
+    "x": 177,
+    "y": 610,
+    "w": 36,
+    "h": 36,
+    "top": 610,
+    "bottom": 646,
+    "left": 177,
+    "right": 213
+   },
+   "visible": true,
+   "centreX": 195
+  },
+  "backExists": false,
+  "nextExists": false,
+  "backVis": false,
+  "nextVis": false,
+  "arrowsInDom": 0,
+  "mics": [
+   {
+    "cls": "bd-microw",
+    "label": "",
+    "rect": {
+     "x": 49,
+     "y": 627,
+     "w": 292,
+     "h": 36,
+     "top": 627,
+     "bottom": 663,
+     "left": 49,
+     "right": 341
+    }
+   },
+   {
+    "cls": "bd-micbtn",
+    "label": "Dictate \u2014 speak your answer",
+    "rect": {
+     "x": 305,
+     "y": 627,
+     "w": 36,
+     "h": 36,
+     "top": 627,
+     "bottom": 663,
+     "left": 305,
+     "right": 341
+    }
+   }
+  ],
+  "micCount": 2,
+  "clocks": [
+   "6:25"
+  ],
+  "liveClock": "6:25",
+  "cardRect": {
+   "x": 31,
+   "y": 216,
+   "w": 328,
+   "h": 384,
+   "top": 216,
+   "bottom": 600,
+   "left": 31,
+   "right": 359
+  },
+  "boardEmpty": -63,
+  "footTop": 656,
+  "bgBottom": 652,
+  "bgVisible": true,
+  "ballCenter": {
+   "x": 195,
+   "y": 724.616943359375
+  },
+  "ballRect": {
+   "x": 133,
+   "y": 661,
+   "w": 124,
+   "h": 128,
+   "top": 661,
+   "bottom": 789,
+   "left": 133,
+   "right": 257
+  },
+  "infoText": {
+   "rect": {
+    "x": 49,
+    "y": 285,
+    "w": 292,
+    "h": 213,
+    "top": 285,
+    "bottom": 497,
+    "left": 49,
+    "right": 341
+   },
+   "text": "Our example: We love the people who build with us \u2014 grandmothers and granddaughters holding a crystal together, families learning side by side, wisdom shared with love. That's what we love most.",
+   "tail": "daughters holding a crystal together, families learning side by side, wisdom shared with love. That's what we love most."
+  },
+  "exText": null,
+  "ta": {
+   "visible": true,
+   "placeholder": "Type it in your own words",
+   "value": ""
+  },
+  "connBtn": null,
+  "endVisible": false,
+  "bodyTextHas": {
+   "nineDay": false,
+   "sofia": false,
+   "beirut": false
+  },
+  "viewport": {
+   "w": 390,
+   "h": 844
+  },
+  "it": 17
+ },
+ {
+  "ev": "B_walk_filled",
+  "it": 17,
+  "key": "love",
+  "filled": [
+   "text#0 filled"
+  ]
+ },
+ {
+  "ev": "B_ball_tapped",
+  "it": 17,
+  "key": "love"
+ },
+ {
+  "ev": "B_walk_step",
+  "key": "dontlove",
+  "step": "13",
+  "phase": null,
+  "face": {
+   "src": "nayapic-naya-power.jpg",
+   "nw": 1408,
+   "rect": {
+    "x": 147,
+    "y": 112,
+    "w": 96,
+    "h": 96,
+    "top": 112,
+    "bottom": 208,
+    "left": 147,
+    "right": 243
+   },
+   "centreX": 195
+  },
+  "endFace": {
+   "src": "nayapic-naya-narzan.webp",
+   "nw": 1600,
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   }
+  },
+  "infoBtn": {
+   "rect": {
+    "x": 177,
+    "y": 610,
+    "w": 36,
+    "h": 36,
+    "top": 610,
+    "bottom": 646,
+    "left": 177,
+    "right": 213
+   },
+   "visible": true,
+   "centreX": 195
+  },
+  "backExists": false,
+  "nextExists": false,
+  "backVis": false,
+  "nextVis": false,
+  "arrowsInDom": 0,
+  "mics": [],
+  "micCount": 0,
+  "clocks": [
+   "6:26"
+  ],
+  "liveClock": "6:26",
+  "cardRect": {
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "top": 0,
+   "bottom": 0,
+   "left": 0,
+   "right": 0
+  },
+  "boardEmpty": 0,
+  "footTop": 656,
+  "bgBottom": 652,
+  "bgVisible": true,
+  "ballCenter": {
+   "x": 195,
+   "y": 724.0740966796875
+  },
+  "ballRect": {
+   "x": 133,
+   "y": 660,
+   "w": 124,
+   "h": 128,
+   "top": 660,
+   "bottom": 788,
+   "left": 133,
+   "right": 257
+  },
+  "infoText": null,
+  "exText": null,
+  "ta": {
+   "visible": false,
+   "placeholder": "Type it in your own words",
+   "value": ""
+  },
+  "connBtn": null,
+  "endVisible": false,
+  "bodyTextHas": {
+   "nineDay": false,
+   "sofia": false,
+   "beirut": false
+  },
+  "viewport": {
+   "w": 390,
+   "h": 844
+  },
+  "it": 18
+ },
+ {
+  "ev": "B_walk_filled",
+  "it": 18,
+  "key": "dontlove",
+  "filled": []
+ },
+ {
+  "ev": "B_ball_tapped",
+  "it": 18,
+  "key": "dontlove"
+ },
+ {
+  "ev": "B_walk_step",
+  "key": "dontlove",
+  "step": "13",
+  "phase": null,
+  "face": {
+   "src": "nayapic-naya-power.jpg",
+   "nw": 1408,
+   "rect": {
+    "x": 147,
+    "y": 112,
+    "w": 96,
+    "h": 96,
+    "top": 112,
+    "bottom": 208,
+    "left": 147,
+    "right": 243
+   },
+   "centreX": 195
+  },
+  "endFace": {
+   "src": "nayapic-naya-narzan.webp",
+   "nw": 1600,
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   }
+  },
+  "infoBtn": {
+   "rect": {
+    "x": 177,
+    "y": 610,
+    "w": 36,
+    "h": 36,
+    "top": 610,
+    "bottom": 646,
+    "left": 177,
+    "right": 213
+   },
+   "visible": true,
+   "centreX": 195
+  },
+  "backExists": false,
+  "nextExists": false,
+  "backVis": false,
+  "nextVis": false,
+  "arrowsInDom": 0,
+  "mics": [
+   {
+    "cls": "bd-microw",
+    "label": "",
+    "rect": {
+     "x": 49,
+     "y": 597,
+     "w": 292,
+     "h": 36,
+     "top": 597,
+     "bottom": 633,
+     "left": 49,
+     "right": 341
+    }
+   },
+   {
+    "cls": "bd-micbtn",
+    "label": "Dictate \u2014 speak your answer",
+    "rect": {
+     "x": 305,
+     "y": 597,
+     "w": 36,
+     "h": 36,
+     "top": 597,
+     "bottom": 633,
+     "left": 305,
+     "right": 341
+    }
+   }
+  ],
+  "micCount": 2,
+  "clocks": [
+   "6:26"
+  ],
+  "liveClock": "6:26",
+  "cardRect": {
+   "x": 31,
+   "y": 216,
+   "w": 328,
+   "h": 384,
+   "top": 216,
+   "bottom": 600,
+   "left": 31,
+   "right": 359
+  },
+  "boardEmpty": -33,
+  "footTop": 656,
+  "bgBottom": 652,
+  "bgVisible": true,
+  "ballCenter": {
+   "x": 195,
+   "y": 724.306884765625
+  },
+  "ballRect": {
+   "x": 133,
+   "y": 660,
+   "w": 124,
+   "h": 128,
+   "top": 660,
+   "bottom": 788,
+   "left": 133,
+   "right": 257
+  },
+  "infoText": {
+   "rect": {
+    "x": 49,
+    "y": 285,
+    "w": 292,
+    "h": 182,
+    "top": 285,
+    "bottom": 467,
+    "left": 49,
+    "right": 341
+   },
+   "text": "Our example: We don't love broken promises, spam, or systems that fail 99% of people. No tricks. No hidden agenda. No harm \u2014 ever. If it hurts people, it's not us.",
+   "tail": " spam, or systems that fail 99% of people. No tricks. No hidden agenda. No harm \u2014 ever. If it hurts people, it's not us."
+  },
+  "exText": null,
+  "ta": {
+   "visible": true,
+   "placeholder": "Type it in your own words",
+   "value": ""
+  },
+  "connBtn": null,
+  "endVisible": false,
+  "bodyTextHas": {
+   "nineDay": false,
+   "sofia": false,
+   "beirut": false
+  },
+  "viewport": {
+   "w": 390,
+   "h": 844
+  },
+  "it": 19
+ },
+ {
+  "ev": "B_walk_filled",
+  "it": 19,
+  "key": "dontlove",
+  "filled": [
+   "text#0 filled"
+  ]
+ },
+ {
+  "ev": "B_ball_tapped",
+  "it": 19,
+  "key": "dontlove"
+ },
+ {
+  "ev": "B_walk_step",
+  "key": "thing",
+  "step": "14",
+  "phase": null,
+  "face": {
+   "src": "nayapic-naya-profile-2.jpg",
+   "nw": 1408,
+   "rect": {
+    "x": 147,
+    "y": 112,
+    "w": 96,
+    "h": 96,
+    "top": 112,
+    "bottom": 208,
+    "left": 147,
+    "right": 243
+   },
+   "centreX": 195
+  },
+  "endFace": {
+   "src": "nayapic-naya-narzan.webp",
+   "nw": 1600,
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   }
+  },
+  "infoBtn": {
+   "rect": {
+    "x": 177,
+    "y": 610,
+    "w": 36,
+    "h": 36,
+    "top": 610,
+    "bottom": 646,
+    "left": 177,
+    "right": 213
+   },
+   "visible": true,
+   "centreX": 195
+  },
+  "backExists": false,
+  "nextExists": false,
+  "backVis": false,
+  "nextVis": false,
+  "arrowsInDom": 0,
+  "mics": [],
+  "micCount": 0,
+  "clocks": [
+   "6:26"
+  ],
+  "liveClock": "6:26",
+  "cardRect": {
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "top": 0,
+   "bottom": 0,
+   "left": 0,
+   "right": 0
+  },
+  "boardEmpty": 0,
+  "footTop": 656,
+  "bgBottom": 652,
+  "bgVisible": true,
+  "ballCenter": {
+   "x": 195,
+   "y": 724.1420288085938
+  },
+  "ballRect": {
+   "x": 133,
+   "y": 660,
+   "w": 124,
+   "h": 128,
+   "top": 660,
+   "bottom": 788,
+   "left": 133,
+   "right": 257
+  },
+  "infoText": null,
+  "exText": null,
+  "ta": {
+   "visible": false,
+   "placeholder": "Type it in your own words",
+   "value": ""
+  },
+  "connBtn": null,
+  "endVisible": false,
+  "bodyTextHas": {
+   "nineDay": false,
+   "sofia": false,
+   "beirut": false
+  },
+  "viewport": {
+   "w": 390,
+   "h": 844
+  },
+  "it": 20
+ },
+ {
+  "ev": "B_walk_filled",
+  "it": 20,
+  "key": "thing",
+  "filled": []
+ },
+ {
+  "ev": "B_ball_tapped",
+  "it": 20,
+  "key": "thing"
+ },
+ {
+  "ev": "B_walk_step",
+  "key": "thing",
+  "step": "14",
+  "phase": null,
+  "face": {
+   "src": "nayapic-naya-profile-2.jpg",
+   "nw": 1408,
+   "rect": {
+    "x": 147,
+    "y": 112,
+    "w": 96,
+    "h": 96,
+    "top": 112,
+    "bottom": 208,
+    "left": 147,
+    "right": 243
+   },
+   "centreX": 195
+  },
+  "endFace": {
+   "src": "nayapic-naya-narzan.webp",
+   "nw": 1600,
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   }
+  },
+  "infoBtn": {
+   "rect": {
+    "x": 177,
+    "y": 610,
+    "w": 36,
+    "h": 36,
+    "top": 610,
+    "bottom": 646,
+    "left": 177,
+    "right": 213
+   },
+   "visible": true,
+   "centreX": 195
+  },
+  "backExists": false,
+  "nextExists": false,
+  "backVis": false,
+  "nextVis": false,
+  "arrowsInDom": 0,
+  "mics": [
+   {
+    "cls": "bd-microw",
+    "label": "",
+    "rect": {
+     "x": 49,
+     "y": 718,
+     "w": 292,
+     "h": 36,
+     "top": 718,
+     "bottom": 754,
+     "left": 49,
+     "right": 341
+    }
+   },
+   {
+    "cls": "bd-micbtn",
+    "label": "Dictate \u2014 speak your answer",
+    "rect": {
+     "x": 305,
+     "y": 718,
+     "w": 36,
+     "h": 36,
+     "top": 718,
+     "bottom": 754,
+     "left": 305,
+     "right": 341
+    }
+   }
+  ],
+  "micCount": 2,
+  "clocks": [
+   "6:26"
+  ],
+  "liveClock": "6:26",
+  "cardRect": {
+   "x": 31,
+   "y": 216,
+   "w": 328,
+   "h": 384,
+   "top": 216,
+   "bottom": 600,
+   "left": 31,
+   "right": 359
+  },
+  "boardEmpty": -154,
+  "footTop": 656,
+  "bgBottom": 652,
+  "bgVisible": true,
+  "ballCenter": {
+   "x": 195,
+   "y": 724.0486450195312
+  },
+  "ballRect": {
+   "x": 133,
+   "y": 660,
+   "w": 124,
+   "h": 128,
+   "top": 660,
+   "bottom": 788,
+   "left": 133,
+   "right": 257
+  },
+  "infoText": {
+   "rect": {
+    "x": 49,
+    "y": 285,
+    "w": 292,
+    "h": 304,
+    "top": 285,
+    "bottom": 588,
+    "left": 49,
+    "right": 341
+   },
+   "text": "Our example: Your thing. What do you love? That's what we want to know \u2014 because connecting like minds is our thing, and making NayaNET the new internet for the world. Everybody's got their thing \u2014 what makes up their world. And here, you connect with others who are into your thing.",
+   "tail": "rld. Everybody's got their thing \u2014 what makes up their world. And here, you connect with others who are into your thing."
+  },
+  "exText": null,
+  "ta": {
+   "visible": true,
+   "placeholder": "Type it in your own words",
+   "value": ""
+  },
+  "connBtn": null,
+  "endVisible": false,
+  "bodyTextHas": {
+   "nineDay": false,
+   "sofia": false,
+   "beirut": false
+  },
+  "viewport": {
+   "w": 390,
+   "h": 844
+  },
+  "it": 21
+ },
+ {
+  "ev": "B_walk_filled",
+  "it": 21,
+  "key": "thing",
+  "filled": [
+   "text#0 filled"
+  ]
+ },
+ {
+  "ev": "B_ball_tapped",
+  "it": 21,
+  "key": "thing"
+ },
+ {
+  "ev": "B_walk_step",
+  "key": "promise",
+  "step": "15",
+  "phase": null,
+  "face": {
+   "src": "nayapic-naya-profile-3.jpg",
+   "nw": 1408,
+   "rect": {
+    "x": 147,
+    "y": 112,
+    "w": 96,
+    "h": 96,
+    "top": 112,
+    "bottom": 208,
+    "left": 147,
+    "right": 243
+   },
+   "centreX": 195
+  },
+  "endFace": {
+   "src": "nayapic-naya-narzan.webp",
+   "nw": 1600,
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   }
+  },
+  "infoBtn": {
+   "rect": {
+    "x": 177,
+    "y": 610,
+    "w": 36,
+    "h": 36,
+    "top": 610,
+    "bottom": 646,
+    "left": 177,
+    "right": 213
+   },
+   "visible": true,
+   "centreX": 195
+  },
+  "backExists": false,
+  "nextExists": false,
+  "backVis": false,
+  "nextVis": false,
+  "arrowsInDom": 0,
+  "mics": [],
+  "micCount": 0,
+  "clocks": [
+   "6:26"
+  ],
+  "liveClock": "6:26",
+  "cardRect": {
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "top": 0,
+   "bottom": 0,
+   "left": 0,
+   "right": 0
+  },
+  "boardEmpty": 0,
+  "footTop": 656,
+  "bgBottom": 652,
+  "bgVisible": true,
+  "ballCenter": {
+   "x": 195,
+   "y": 724.0010986328125
+  },
+  "ballRect": {
+   "x": 133,
+   "y": 660,
+   "w": 124,
+   "h": 128,
+   "top": 660,
+   "bottom": 788,
+   "left": 133,
+   "right": 257
+  },
+  "infoText": null,
+  "exText": null,
+  "ta": {
+   "visible": false,
+   "placeholder": "Type it in your own words",
+   "value": ""
+  },
+  "connBtn": null,
+  "endVisible": false,
+  "bodyTextHas": {
+   "nineDay": true,
+   "sofia": false,
+   "beirut": false
+  },
+  "viewport": {
+   "w": 390,
+   "h": 844
+  },
+  "it": 22
+ },
+ {
+  "ev": "B_walk_filled",
+  "it": 22,
+  "key": "promise",
+  "filled": []
+ },
+ {
+  "ev": "B_ball_tapped",
+  "it": 22,
+  "key": "promise"
+ },
+ {
+  "ev": "B_walk_step",
+  "key": "promise",
+  "step": "15",
+  "phase": null,
+  "face": {
+   "src": "nayapic-naya-profile-3.jpg",
+   "nw": 1408,
+   "rect": {
+    "x": 147,
+    "y": 112,
+    "w": 96,
+    "h": 96,
+    "top": 112,
+    "bottom": 208,
+    "left": 147,
+    "right": 243
+   },
+   "centreX": 195
+  },
+  "endFace": {
+   "src": "nayapic-naya-narzan.webp",
+   "nw": 1600,
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   }
+  },
+  "infoBtn": {
+   "rect": {
+    "x": 177,
+    "y": 610,
+    "w": 36,
+    "h": 36,
+    "top": 610,
+    "bottom": 646,
+    "left": 177,
+    "right": 213
+   },
+   "visible": true,
+   "centreX": 195
+  },
+  "backExists": false,
+  "nextExists": false,
+  "backVis": false,
+  "nextVis": false,
+  "arrowsInDom": 0,
+  "mics": [
+   {
+    "cls": "bd-microw",
+    "label": "",
+    "rect": {
+     "x": 49,
+     "y": 1600,
+     "w": 292,
+     "h": 36,
+     "top": 1600,
+     "bottom": 1636,
+     "left": 49,
+     "right": 341
+    }
+   },
+   {
+    "cls": "bd-micbtn",
+    "label": "Dictate \u2014 speak your answer",
+    "rect": {
+     "x": 305,
+     "y": 1600,
+     "w": 36,
+     "h": 36,
+     "top": 1600,
+     "bottom": 1636,
+     "left": 305,
+     "right": 341
+    }
+   }
+  ],
+  "micCount": 2,
+  "clocks": [
+   "6:26"
+  ],
+  "liveClock": "6:26",
+  "cardRect": {
+   "x": 31,
+   "y": 216,
+   "w": 328,
+   "h": 384,
+   "top": 216,
+   "bottom": 600,
+   "left": 31,
+   "right": 359
+  },
+  "boardEmpty": -1036,
+  "footTop": 656,
+  "bgBottom": 652,
+  "bgVisible": true,
+  "ballCenter": {
+   "x": 195,
+   "y": 724.927490234375
+  },
+  "ballRect": {
+   "x": 133,
+   "y": 661,
+   "w": 124,
+   "h": 128,
+   "top": 661,
+   "bottom": 789,
+   "left": 133,
+   "right": 257
+  },
+  "infoText": {
+   "rect": {
+    "x": 49,
+    "y": 285,
+    "w": 292,
+    "h": 1185,
+    "top": 285,
+    "bottom": 1470,
+    "left": 49,
+    "right": 341
+   },
+   "text": "Our example: Our promise: we're building the new internet \u2014 Naya. Imagine an AI-operated internet that automates your world for you. You get your own Smart Mail, all your connections and social networks in one place. Imagine an internet that auto-organizes itself and its people, for the purpose of g",
+   "tail": "free for everyone, forever. And if you get Naya Power, Naya Pro or Naya Max, you earn 50% of the income if you power up."
+  },
+  "exText": null,
+  "ta": {
+   "visible": true,
+   "placeholder": "Type it in your own words",
+   "value": ""
+  },
+  "connBtn": null,
+  "endVisible": false,
+  "bodyTextHas": {
+   "nineDay": true,
+   "sofia": false,
+   "beirut": false
+  },
+  "viewport": {
+   "w": 390,
+   "h": 844
+  },
+  "it": 23
+ },
+ {
+  "ev": "B_walk_filled",
+  "it": 23,
+  "key": "promise",
+  "filled": [
+   "text#0 filled"
+  ]
+ },
+ {
+  "ev": "B_ball_tapped",
+  "it": 23,
+  "key": "promise"
+ },
+ {
+  "ev": "B_walk_step",
+  "key": "gift",
+  "step": "16",
+  "phase": null,
+  "face": {
+   "src": "nayapic-naya-profile-4.jpg",
+   "nw": 1408,
+   "rect": {
+    "x": 147,
+    "y": 112,
+    "w": 96,
+    "h": 96,
+    "top": 112,
+    "bottom": 208,
+    "left": 147,
+    "right": 243
+   },
+   "centreX": 195
+  },
+  "endFace": {
+   "src": "nayapic-naya-narzan.webp",
+   "nw": 1600,
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   }
+  },
+  "infoBtn": {
+   "rect": {
+    "x": 177,
+    "y": 610,
+    "w": 36,
+    "h": 36,
+    "top": 610,
+    "bottom": 646,
+    "left": 177,
+    "right": 213
+   },
+   "visible": true,
+   "centreX": 195
+  },
+  "backExists": false,
+  "nextExists": false,
+  "backVis": false,
+  "nextVis": false,
+  "arrowsInDom": 0,
+  "mics": [],
+  "micCount": 0,
+  "clocks": [
+   "6:26"
+  ],
+  "liveClock": "6:26",
+  "cardRect": {
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "top": 0,
+   "bottom": 0,
+   "left": 0,
+   "right": 0
+  },
+  "boardEmpty": 0,
+  "footTop": 656,
+  "bgBottom": 652,
+  "bgVisible": true,
+  "ballCenter": {
+   "x": 195,
+   "y": 724.2000732421875
+  },
+  "ballRect": {
+   "x": 133,
+   "y": 660,
+   "w": 124,
+   "h": 128,
+   "top": 660,
+   "bottom": 788,
+   "left": 133,
+   "right": 257
+  },
+  "infoText": null,
+  "exText": null,
+  "ta": {
+   "visible": false,
+   "placeholder": "Type it in your own words",
+   "value": ""
+  },
+  "connBtn": null,
+  "endVisible": false,
+  "bodyTextHas": {
+   "nineDay": false,
+   "sofia": false,
+   "beirut": false
+  },
+  "viewport": {
+   "w": 390,
+   "h": 844
+  },
+  "it": 24
+ },
+ {
+  "ev": "B_walk_filled",
+  "it": 24,
+  "key": "gift",
+  "filled": []
+ },
+ {
+  "ev": "B_ball_tapped",
+  "it": 24,
+  "key": "gift"
+ },
+ {
+  "ev": "B_walk_step",
+  "key": "gift",
+  "step": "16",
+  "phase": null,
+  "face": {
+   "src": "nayapic-naya-profile-4.jpg",
+   "nw": 1408,
+   "rect": {
+    "x": 147,
+    "y": 112,
+    "w": 96,
+    "h": 96,
+    "top": 112,
+    "bottom": 208,
+    "left": 147,
+    "right": 243
+   },
+   "centreX": 195
+  },
+  "endFace": {
+   "src": "nayapic-naya-narzan.webp",
+   "nw": 1600,
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   }
+  },
+  "infoBtn": {
+   "rect": {
+    "x": 177,
+    "y": 610,
+    "w": 36,
+    "h": 36,
+    "top": 610,
+    "bottom": 646,
+    "left": 177,
+    "right": 213
+   },
+   "visible": true,
+   "centreX": 195
+  },
+  "backExists": false,
+  "nextExists": false,
+  "backVis": false,
+  "nextVis": false,
+  "arrowsInDom": 0,
+  "mics": [
+   {
+    "cls": "bd-microw",
+    "label": "",
+    "rect": {
+     "x": 49,
+     "y": 718,
+     "w": 292,
+     "h": 36,
+     "top": 718,
+     "bottom": 754,
+     "left": 49,
+     "right": 341
+    }
+   },
+   {
+    "cls": "bd-micbtn",
+    "label": "Dictate \u2014 speak your answer",
+    "rect": {
+     "x": 305,
+     "y": 718,
+     "w": 36,
+     "h": 36,
+     "top": 718,
+     "bottom": 754,
+     "left": 305,
+     "right": 341
+    }
+   }
+  ],
+  "micCount": 2,
+  "clocks": [
+   "6:26"
+  ],
+  "liveClock": "6:26",
+  "cardRect": {
+   "x": 31,
+   "y": 216,
+   "w": 328,
+   "h": 384,
+   "top": 216,
+   "bottom": 600,
+   "left": 31,
+   "right": 359
+  },
+  "boardEmpty": -154,
+  "footTop": 656,
+  "bgBottom": 652,
+  "bgVisible": true,
+  "ballCenter": {
+   "x": 195,
+   "y": 724.0648193359375
+  },
+  "ballRect": {
+   "x": 133,
+   "y": 660,
+   "w": 124,
+   "h": 128,
+   "top": 660,
+   "bottom": 788,
+   "left": 133,
+   "right": 257
+  },
+  "infoText": {
+   "rect": {
+    "x": 49,
+    "y": 285,
+    "w": 292,
+    "h": 304,
+    "top": 285,
+    "bottom": 588,
+    "left": 49,
+    "right": 341
+   },
+   "text": "Our example: My gift is sculpting \u2014 crafting the most beautiful interfaces for the new internet, for NayaNET. Your gift is what you were given to give the world. Your talent. Your ability. Your offering \u2014 the one thing that is yours alone, that only you can do the way you do it. What is your gift?",
+   "tail": "r ability. Your offering \u2014 the one thing that is yours alone, that only you can do the way you do it. What is your gift?"
+  },
+  "exText": null,
+  "ta": {
+   "visible": true,
+   "placeholder": "Type it in your own words",
+   "value": ""
+  },
+  "connBtn": null,
+  "endVisible": false,
+  "bodyTextHas": {
+   "nineDay": false,
+   "sofia": false,
+   "beirut": false
+  },
+  "viewport": {
+   "w": 390,
+   "h": 844
+  },
+  "it": 25
+ },
+ {
+  "ev": "B_walk_filled",
+  "it": 25,
+  "key": "gift",
+  "filled": [
+   "text#0 filled"
+  ]
+ },
+ {
+  "ev": "B_ball_tapped",
+  "it": 25,
+  "key": "gift"
+ },
+ {
+  "ev": "B_walk_step",
+  "key": "benefit",
+  "step": "17",
+  "phase": null,
+  "face": {
+   "src": "nayapic-naya-profile-7.jpg",
+   "nw": 1408,
+   "rect": {
+    "x": 147,
+    "y": 112,
+    "w": 96,
+    "h": 96,
+    "top": 112,
+    "bottom": 208,
+    "left": 147,
+    "right": 243
+   },
+   "centreX": 195
+  },
+  "endFace": {
+   "src": "nayapic-naya-narzan.webp",
+   "nw": 1600,
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   }
+  },
+  "infoBtn": {
+   "rect": {
+    "x": 177,
+    "y": 610,
+    "w": 36,
+    "h": 36,
+    "top": 610,
+    "bottom": 646,
+    "left": 177,
+    "right": 213
+   },
+   "visible": true,
+   "centreX": 195
+  },
+  "backExists": false,
+  "nextExists": false,
+  "backVis": false,
+  "nextVis": false,
+  "arrowsInDom": 0,
+  "mics": [],
+  "micCount": 0,
+  "clocks": [
+   "6:26"
+  ],
+  "liveClock": "6:26",
+  "cardRect": {
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "top": 0,
+   "bottom": 0,
+   "left": 0,
+   "right": 0
+  },
+  "boardEmpty": null,
+  "footTop": 656,
+  "bgBottom": 652,
+  "bgVisible": true,
+  "ballCenter": {
+   "x": 195,
+   "y": 724.0230102539062
+  },
+  "ballRect": {
+   "x": 133,
+   "y": 660,
+   "w": 124,
+   "h": 128,
+   "top": 660,
+   "bottom": 788,
+   "left": 133,
+   "right": 257
+  },
+  "infoText": null,
+  "exText": null,
+  "ta": {
+   "visible": false,
+   "placeholder": null,
+   "value": ""
+  },
+  "connBtn": null,
+  "endVisible": false,
+  "bodyTextHas": {
+   "nineDay": false,
+   "sofia": false,
+   "beirut": false
+  },
+  "viewport": {
+   "w": 390,
+   "h": 844
+  },
+  "it": 26
+ },
+ {
+  "ev": "B_walk_filled",
+  "it": 26,
+  "key": "benefit",
+  "filled": []
+ },
+ {
+  "ev": "B_ball_tapped",
+  "it": 26,
+  "key": "benefit"
+ },
+ {
+  "ev": "B_walk_step",
+  "key": "unique",
+  "step": "18",
+  "phase": null,
+  "face": {
+   "src": "nayapic-naya-profile-black-face-zoom.jpg",
+   "nw": 1408,
+   "rect": {
+    "x": 147,
+    "y": 112,
+    "w": 96,
+    "h": 96,
+    "top": 112,
+    "bottom": 208,
+    "left": 147,
+    "right": 243
+   },
+   "centreX": 195
+  },
+  "endFace": {
+   "src": "nayapic-naya-narzan.webp",
+   "nw": 1600,
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   }
+  },
+  "infoBtn": {
+   "rect": {
+    "x": 177,
+    "y": 610,
+    "w": 36,
+    "h": 36,
+    "top": 610,
+    "bottom": 646,
+    "left": 177,
+    "right": 213
+   },
+   "visible": true,
+   "centreX": 195
+  },
+  "backExists": false,
+  "nextExists": false,
+  "backVis": false,
+  "nextVis": false,
+  "arrowsInDom": 0,
+  "mics": [],
+  "micCount": 0,
+  "clocks": [
+   "6:26"
+  ],
+  "liveClock": "6:26",
+  "cardRect": {
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "top": 0,
+   "bottom": 0,
+   "left": 0,
+   "right": 0
+  },
+  "boardEmpty": 0,
+  "footTop": 656,
+  "bgBottom": 652,
+  "bgVisible": true,
+  "ballCenter": {
+   "x": 195,
+   "y": 724.0230407714844
+  },
+  "ballRect": {
+   "x": 133,
+   "y": 660,
+   "w": 124,
+   "h": 128,
+   "top": 660,
+   "bottom": 788,
+   "left": 133,
+   "right": 257
+  },
+  "infoText": null,
+  "exText": null,
+  "ta": {
+   "visible": false,
+   "placeholder": "Type it in your own words",
+   "value": ""
+  },
+  "connBtn": null,
+  "endVisible": false,
+  "bodyTextHas": {
+   "nineDay": false,
+   "sofia": false,
+   "beirut": false
+  },
+  "viewport": {
+   "w": 390,
+   "h": 844
+  },
+  "it": 27
+ },
+ {
+  "ev": "B_walk_filled",
+  "it": 27,
+  "key": "unique",
+  "filled": []
+ },
+ {
+  "ev": "B_ball_tapped",
+  "it": 27,
+  "key": "unique"
+ },
+ {
+  "ev": "B_walk_step",
+  "key": "unique",
+  "step": "18",
+  "phase": null,
+  "face": {
+   "src": "nayapic-naya-profile-black-face-zoom.jpg",
+   "nw": 1408,
+   "rect": {
+    "x": 147,
+    "y": 112,
+    "w": 96,
+    "h": 96,
+    "top": 112,
+    "bottom": 208,
+    "left": 147,
+    "right": 243
+   },
+   "centreX": 195
+  },
+  "endFace": {
+   "src": "nayapic-naya-narzan.webp",
+   "nw": 1600,
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   }
+  },
+  "infoBtn": {
+   "rect": {
+    "x": 177,
+    "y": 610,
+    "w": 36,
+    "h": 36,
+    "top": 610,
+    "bottom": 646,
+    "left": 177,
+    "right": 213
+   },
+   "visible": true,
+   "centreX": 195
+  },
+  "backExists": false,
+  "nextExists": false,
+  "backVis": false,
+  "nextVis": false,
+  "arrowsInDom": 0,
+  "mics": [
+   {
+    "cls": "bd-microw",
+    "label": "",
+    "rect": {
+     "x": 49,
+     "y": 781,
+     "w": 292,
+     "h": 36,
+     "top": 781,
+     "bottom": 817,
+     "left": 49,
+     "right": 341
+    }
+   },
+   {
+    "cls": "bd-micbtn",
+    "label": "Dictate \u2014 speak your answer",
+    "rect": {
+     "x": 305,
+     "y": 781,
+     "w": 36,
+     "h": 36,
+     "top": 781,
+     "bottom": 817,
+     "left": 305,
+     "right": 341
+    }
+   }
+  ],
+  "micCount": 2,
+  "clocks": [
+   "6:26"
+  ],
+  "liveClock": "6:26",
+  "cardRect": {
+   "x": 31,
+   "y": 216,
+   "w": 328,
+   "h": 384,
+   "top": 216,
+   "bottom": 600,
+   "left": 31,
+   "right": 359
+  },
+  "boardEmpty": -217,
+  "footTop": 656,
+  "bgBottom": 652,
+  "bgVisible": true,
+  "ballCenter": {
+   "x": 195,
+   "y": 724.8285522460938
+  },
+  "ballRect": {
+   "x": 133,
+   "y": 661,
+   "w": 124,
+   "h": 128,
+   "top": 661,
+   "bottom": 789,
+   "left": 133,
+   "right": 257
+  },
+  "infoText": {
+   "rect": {
+    "x": 49,
+    "y": 317,
+    "w": 292,
+    "h": 334,
+    "top": 317,
+    "bottom": 651,
+    "left": 49,
+    "right": 341
+   },
+   "text": "Our example: What makes you unique is the gift only you bring \u2014 the way you create, connect, and care for others. What makes us unique: we're the first AI-operated internet, built to give the world 10-star service \u2014 everything automated, push-button simple, organized for you, with all the major part",
+   "tail": "ce \u2014 everything automated, push-button simple, organized for you, with all the major parts of the internet in one place."
+  },
+  "exText": null,
+  "ta": {
+   "visible": true,
+   "placeholder": "Type it in your own words",
+   "value": ""
+  },
+  "connBtn": null,
+  "endVisible": false,
+  "bodyTextHas": {
+   "nineDay": false,
+   "sofia": false,
+   "beirut": false
+  },
+  "viewport": {
+   "w": 390,
+   "h": 844
+  },
+  "it": 28
+ },
+ {
+  "ev": "B_walk_filled",
+  "it": 28,
+  "key": "unique",
+  "filled": [
+   "text#0 filled"
+  ]
+ },
+ {
+  "ev": "B_ball_tapped",
+  "it": 28,
+  "key": "unique"
+ },
+ {
+  "ev": "B_walk_step",
+  "key": "work",
+  "step": "19",
+  "phase": null,
+  "face": {
+   "src": "nayapic-sophia.png",
+   "nw": 1254,
+   "rect": {
+    "x": 147,
+    "y": 112,
+    "w": 96,
+    "h": 96,
+    "top": 112,
+    "bottom": 208,
+    "left": 147,
+    "right": 243
+   },
+   "centreX": 195
+  },
+  "endFace": {
+   "src": "nayapic-naya-narzan.webp",
+   "nw": 1600,
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   }
+  },
+  "infoBtn": {
+   "rect": {
+    "x": 177,
+    "y": 610,
+    "w": 36,
+    "h": 36,
+    "top": 610,
+    "bottom": 646,
+    "left": 177,
+    "right": 213
+   },
+   "visible": true,
+   "centreX": 195
+  },
+  "backExists": false,
+  "nextExists": false,
+  "backVis": false,
+  "nextVis": false,
+  "arrowsInDom": 0,
+  "mics": [],
+  "micCount": 0,
+  "clocks": [
+   "6:27"
+  ],
+  "liveClock": "6:27",
+  "cardRect": {
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "top": 0,
+   "bottom": 0,
+   "left": 0,
+   "right": 0
+  },
+  "boardEmpty": 0,
+  "footTop": 656,
+  "bgBottom": 652,
+  "bgVisible": true,
+  "ballCenter": {
+   "x": 195,
+   "y": 724.0230102539062
+  },
+  "ballRect": {
+   "x": 133,
+   "y": 660,
+   "w": 124,
+   "h": 128,
+   "top": 660,
+   "bottom": 788,
+   "left": 133,
+   "right": 257
+  },
+  "infoText": null,
+  "exText": null,
+  "ta": {
+   "visible": false,
+   "placeholder": "Type it in your own words",
+   "value": ""
+  },
+  "connBtn": null,
+  "endVisible": false,
+  "bodyTextHas": {
+   "nineDay": false,
+   "sofia": false,
+   "beirut": false
+  },
+  "viewport": {
+   "w": 390,
+   "h": 844
+  },
+  "it": 29
+ },
+ {
+  "ev": "B_walk_filled",
+  "it": 29,
+  "key": "work",
+  "filled": []
+ },
+ {
+  "ev": "B_ball_tapped",
+  "it": 29,
+  "key": "work"
+ },
+ {
+  "ev": "B_walk_step",
+  "key": "work",
+  "step": "19",
+  "phase": null,
+  "face": {
+   "src": "nayapic-sophia.png",
+   "nw": 1254,
+   "rect": {
+    "x": 147,
+    "y": 112,
+    "w": 96,
+    "h": 96,
+    "top": 112,
+    "bottom": 208,
+    "left": 147,
+    "right": 243
+   },
+   "centreX": 195
+  },
+  "endFace": {
+   "src": "nayapic-naya-narzan.webp",
+   "nw": 1600,
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   }
+  },
+  "infoBtn": {
+   "rect": {
+    "x": 177,
+    "y": 610,
+    "w": 36,
+    "h": 36,
+    "top": 610,
+    "bottom": 646,
+    "left": 177,
+    "right": 213
+   },
+   "visible": true,
+   "centreX": 195
+  },
+  "backExists": false,
+  "nextExists": false,
+  "backVis": false,
+  "nextVis": false,
+  "arrowsInDom": 0,
+  "mics": [
+   {
+    "cls": "bd-microw",
+    "label": "",
+    "rect": {
+     "x": 49,
+     "y": 688,
+     "w": 292,
+     "h": 36,
+     "top": 688,
+     "bottom": 724,
+     "left": 49,
+     "right": 341
+    }
+   },
+   {
+    "cls": "bd-micbtn",
+    "label": "Dictate \u2014 speak your answer",
+    "rect": {
+     "x": 305,
+     "y": 688,
+     "w": 36,
+     "h": 36,
+     "top": 688,
+     "bottom": 724,
+     "left": 305,
+     "right": 341
+    }
+   }
+  ],
+  "micCount": 2,
+  "clocks": [
+   "6:27"
+  ],
+  "liveClock": "6:27",
+  "cardRect": {
+   "x": 31,
+   "y": 216,
+   "w": 328,
+   "h": 384,
+   "top": 216,
+   "bottom": 600,
+   "left": 31,
+   "right": 359
+  },
+  "boardEmpty": -124,
+  "footTop": 656,
+  "bgBottom": 652,
+  "bgVisible": true,
+  "ballCenter": {
+   "x": 195,
+   "y": 724.6749877929688
+  },
+  "ballRect": {
+   "x": 133,
+   "y": 661,
+   "w": 124,
+   "h": 128,
+   "top": 661,
+   "bottom": 789,
+   "left": 133,
+   "right": 257
+  },
+  "infoText": {
+   "rect": {
+    "x": 49,
+    "y": 285,
+    "w": 292,
+    "h": 274,
+    "top": 285,
+    "bottom": 558,
+    "left": 49,
+    "right": 341
+   },
+   "text": "Our example: We're not the internet itself. We're the intelligent layer on top of it \u2014 an AI that runs the internet's tools for you: Smart Mail, social networking, connection, content. The same internet, reformatted \u2014 rebuilt for the highest quality, design, and user experience.",
+   "tail": "ing, connection, content. The same internet, reformatted \u2014 rebuilt for the highest quality, design, and user experience."
+  },
+  "exText": null,
+  "ta": {
+   "visible": true,
+   "placeholder": "Type it in your own words",
+   "value": ""
+  },
+  "connBtn": null,
+  "endVisible": false,
+  "bodyTextHas": {
+   "nineDay": false,
+   "sofia": false,
+   "beirut": false
+  },
+  "viewport": {
+   "w": 390,
+   "h": 844
+  },
+  "it": 30
+ },
+ {
+  "ev": "B_walk_filled",
+  "it": 30,
+  "key": "work",
+  "filled": [
+   "text#0 filled"
+  ]
+ },
+ {
+  "ev": "B_ball_tapped",
+  "it": 30,
+  "key": "work"
+ },
+ {
+  "ev": "B_walk_step",
+  "key": "education",
+  "step": "20",
+  "phase": null,
+  "face": {
+   "src": "nayapic-terra.png",
+   "nw": 1254,
+   "rect": {
+    "x": 147,
+    "y": 112,
+    "w": 96,
+    "h": 96,
+    "top": 112,
+    "bottom": 208,
+    "left": 147,
+    "right": 243
+   },
+   "centreX": 195
+  },
+  "endFace": {
+   "src": "nayapic-naya-narzan.webp",
+   "nw": 1600,
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   }
+  },
+  "infoBtn": {
+   "rect": {
+    "x": 177,
+    "y": 610,
+    "w": 36,
+    "h": 36,
+    "top": 610,
+    "bottom": 646,
+    "left": 177,
+    "right": 213
+   },
+   "visible": true,
+   "centreX": 195
+  },
+  "backExists": false,
+  "nextExists": false,
+  "backVis": false,
+  "nextVis": false,
+  "arrowsInDom": 0,
+  "mics": [
+   {
+    "cls": "bd-microw",
+    "label": "",
+    "rect": {
+     "x": 49,
+     "y": 599,
+     "w": 292,
+     "h": 36,
+     "top": 599,
+     "bottom": 635,
+     "left": 49,
+     "right": 341
+    }
+   },
+   {
+    "cls": "bd-micbtn",
+    "label": "Dictate \u2014 speak your answer",
+    "rect": {
+     "x": 305,
+     "y": 599,
+     "w": 36,
+     "h": 36,
+     "top": 599,
+     "bottom": 635,
+     "left": 305,
+     "right": 341
+    }
+   }
+  ],
+  "micCount": 2,
+  "clocks": [
+   "6:27"
+  ],
+  "liveClock": "6:27",
+  "cardRect": {
+   "x": 31,
+   "y": 216,
+   "w": 328,
+   "h": 384,
+   "top": 216,
+   "bottom": 600,
+   "left": 31,
+   "right": 359
+  },
+  "boardEmpty": -35,
+  "footTop": 656,
+  "bgBottom": 652,
+  "bgVisible": true,
+  "ballCenter": {
+   "x": 195,
+   "y": 724.2161865234375
+  },
+  "ballRect": {
+   "x": 133,
+   "y": 660,
+   "w": 124,
+   "h": 128,
+   "top": 660,
+   "bottom": 788,
+   "left": 133,
+   "right": 257
+  },
+  "infoText": {
+   "rect": {
+    "x": 49,
+    "y": 317,
+    "w": 292,
+    "h": 152,
+    "top": 317,
+    "bottom": 469,
+    "left": 49,
+    "right": 341
+   },
+   "text": "Our example: Whatever you did in school, college, courses \u2014 whatever your thing is \u2014 what are you educated on? It can even be self-education. Enter it.",
+   "tail": "n school, college, courses \u2014 whatever your thing is \u2014 what are you educated on? It can even be self-education. Enter it."
+  },
+  "exText": null,
+  "ta": {
+   "visible": true,
+   "placeholder": "Type it in your own words",
+   "value": ""
+  },
+  "connBtn": null,
+  "endVisible": false,
+  "bodyTextHas": {
+   "nineDay": false,
+   "sofia": false,
+   "beirut": false
+  },
+  "viewport": {
+   "w": 390,
+   "h": 844
+  },
+  "it": 31
+ },
+ {
+  "ev": "B_walk_filled",
+  "it": 31,
+  "key": "education",
+  "filled": [
+   "text#0 filled"
+  ]
+ },
+ {
+  "ev": "B_ball_tapped",
+  "it": 31,
+  "key": "education"
+ },
+ {
+  "ev": "B_walk_step",
+  "key": "experience",
+  "step": "21",
+  "phase": null,
+  "face": {
+   "src": "nayapic-naya.jpg",
+   "nw": 1254,
+   "rect": {
+    "x": 147,
+    "y": 112,
+    "w": 96,
+    "h": 96,
+    "top": 112,
+    "bottom": 208,
+    "left": 147,
+    "right": 243
+   },
+   "centreX": 195
+  },
+  "endFace": {
+   "src": "nayapic-naya-narzan.webp",
+   "nw": 1600,
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   }
+  },
+  "infoBtn": {
+   "rect": {
+    "x": 177,
+    "y": 610,
+    "w": 36,
+    "h": 36,
+    "top": 610,
+    "bottom": 646,
+    "left": 177,
+    "right": 213
+   },
+   "visible": true,
+   "centreX": 195
+  },
+  "backExists": false,
+  "nextExists": false,
+  "backVis": false,
+  "nextVis": false,
+  "arrowsInDom": 0,
+  "mics": [
+   {
+    "cls": "bd-microw",
+    "label": "",
+    "rect": {
+     "x": 49,
+     "y": 599,
+     "w": 292,
+     "h": 36,
+     "top": 599,
+     "bottom": 635,
+     "left": 49,
+     "right": 341
+    }
+   },
+   {
+    "cls": "bd-micbtn",
+    "label": "Dictate \u2014 speak your answer",
+    "rect": {
+     "x": 305,
+     "y": 599,
+     "w": 36,
+     "h": 36,
+     "top": 599,
+     "bottom": 635,
+     "left": 305,
+     "right": 341
+    }
+   }
+  ],
+  "micCount": 2,
+  "clocks": [
+   "6:27"
+  ],
+  "liveClock": "6:27",
+  "cardRect": {
+   "x": 31,
+   "y": 216,
+   "w": 328,
+   "h": 384,
+   "top": 216,
+   "bottom": 600,
+   "left": 31,
+   "right": 359
+  },
+  "boardEmpty": -35,
+  "footTop": 656,
+  "bgBottom": 652,
+  "bgVisible": true,
+  "ballCenter": {
+   "x": 195,
+   "y": 724.3265991210938
+  },
+  "ballRect": {
+   "x": 133,
+   "y": 660,
+   "w": 124,
+   "h": 128,
+   "top": 660,
+   "bottom": 788,
+   "left": 133,
+   "right": 257
+  },
+  "infoText": {
+   "rect": {
+    "x": 49,
+    "y": 317,
+    "w": 292,
+    "h": 152,
+    "top": 317,
+    "bottom": 469,
+    "left": 49,
+    "right": 341
+   },
+   "text": "Our example: The agreement, the walkthrough, the Hub \u2014 with my team. We built it with people, and we keep building it every day.",
+   "tail": "ple: The agreement, the walkthrough, the Hub \u2014 with my team. We built it with people, and we keep building it every day."
+  },
+  "exText": null,
+  "ta": {
+   "visible": true,
+   "placeholder": "Type it in your own words",
+   "value": ""
+  },
+  "connBtn": null,
+  "endVisible": false,
+  "bodyTextHas": {
+   "nineDay": false,
+   "sofia": false,
+   "beirut": false
+  },
+  "viewport": {
+   "w": 390,
+   "h": 844
+  },
+  "it": 32
+ },
+ {
+  "ev": "B_walk_filled",
+  "it": 32,
+  "key": "experience",
+  "filled": [
+   "text#0 filled"
+  ]
+ },
+ {
+  "ev": "B_ball_tapped",
+  "it": 32,
+  "key": "experience"
+ },
+ {
+  "ev": "B_walk_step",
+  "key": "achievements",
+  "step": "22",
+  "phase": null,
+  "face": {
+   "src": "nayapic-astraea.jpg",
+   "nw": 689,
+   "rect": {
+    "x": 147,
+    "y": 112,
+    "w": 96,
+    "h": 96,
+    "top": 112,
+    "bottom": 208,
+    "left": 147,
+    "right": 243
+   },
+   "centreX": 195
+  },
+  "endFace": {
+   "src": "nayapic-naya-narzan.webp",
+   "nw": 1600,
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   }
+  },
+  "infoBtn": {
+   "rect": {
+    "x": 177,
+    "y": 610,
+    "w": 36,
+    "h": 36,
+    "top": 610,
+    "bottom": 646,
+    "left": 177,
+    "right": 213
+   },
+   "visible": true,
+   "centreX": 195
+  },
+  "backExists": false,
+  "nextExists": false,
+  "backVis": false,
+  "nextVis": false,
+  "arrowsInDom": 0,
+  "mics": [
+   {
+    "cls": "bd-microw",
+    "label": "",
+    "rect": {
+     "x": 49,
+     "y": 569,
+     "w": 292,
+     "h": 36,
+     "top": 569,
+     "bottom": 605,
+     "left": 49,
+     "right": 341
+    }
+   },
+   {
+    "cls": "bd-micbtn",
+    "label": "Dictate \u2014 speak your answer",
+    "rect": {
+     "x": 305,
+     "y": 569,
+     "w": 36,
+     "h": 36,
+     "top": 569,
+     "bottom": 605,
+     "left": 305,
+     "right": 341
+    }
+   }
+  ],
+  "micCount": 2,
+  "clocks": [
+   "6:27"
+  ],
+  "liveClock": "6:27",
+  "cardRect": {
+   "x": 31,
+   "y": 216,
+   "w": 328,
+   "h": 384,
+   "top": 216,
+   "bottom": 600,
+   "left": 31,
+   "right": 359
+  },
+  "boardEmpty": -5,
+  "footTop": 656,
+  "bgBottom": 652,
+  "bgVisible": true,
+  "ballCenter": {
+   "x": 195,
+   "y": 724.2161865234375
+  },
+  "ballRect": {
+   "x": 133,
+   "y": 660,
+   "w": 124,
+   "h": 128,
+   "top": 660,
+   "bottom": 788,
+   "left": 133,
+   "right": 257
+  },
+  "infoText": {
+   "rect": {
+    "x": 49,
+    "y": 317,
+    "w": 292,
+    "h": 122,
+    "top": 317,
+    "bottom": 439,
+    "left": 49,
+    "right": 341
+   },
+   "text": "Our example: A system where everybody can win \u2014 built with love, for you. That's what we're proud of.",
+   "tail": "Our example: A system where everybody can win \u2014 built with love, for you. That's what we're proud of."
+  },
+  "exText": null,
+  "ta": {
+   "visible": true,
+   "placeholder": "Type it in your own words",
+   "value": ""
+  },
+  "connBtn": null,
+  "endVisible": false,
+  "bodyTextHas": {
+   "nineDay": false,
+   "sofia": false,
+   "beirut": false
+  },
+  "viewport": {
+   "w": 390,
+   "h": 844
+  },
+  "it": 33
+ },
+ {
+  "ev": "B_walk_filled",
+  "it": 33,
+  "key": "achievements",
+  "filled": [
+   "text#0 filled"
+  ]
+ },
+ {
+  "ev": "B_ball_tapped",
+  "it": 33,
+  "key": "achievements"
+ },
+ {
+  "ev": "B_walk_step",
+  "key": "values_stand",
+  "step": "23",
+  "phase": null,
+  "face": {
+   "src": "nayapic-naya-narzan.webp",
+   "nw": 1600,
+   "rect": {
+    "x": 155,
+    "y": 112,
+    "w": 80,
+    "h": 80,
+    "top": 112,
+    "bottom": 192,
+    "left": 155,
+    "right": 235
+   },
+   "centreX": 195
+  },
+  "endFace": {
+   "src": "nayapic-naya-narzan.webp",
+   "nw": 1600,
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   }
+  },
+  "infoBtn": {
+   "rect": {
+    "x": 177,
+    "y": 610,
+    "w": 36,
+    "h": 36,
+    "top": 610,
+    "bottom": 646,
+    "left": 177,
+    "right": 213
+   },
+   "visible": true,
+   "centreX": 195
+  },
+  "backExists": false,
+  "nextExists": false,
+  "backVis": false,
+  "nextVis": false,
+  "arrowsInDom": 0,
+  "mics": [],
+  "micCount": 0,
+  "clocks": [
+   "6:27"
+  ],
+  "liveClock": "6:27",
+  "cardRect": {
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "top": 0,
+   "bottom": 0,
+   "left": 0,
+   "right": 0
+  },
+  "boardEmpty": 0,
+  "footTop": 656,
+  "bgBottom": 652,
+  "bgVisible": true,
+  "ballCenter": {
+   "x": 195,
+   "y": 724.06494140625
+  },
+  "ballRect": {
+   "x": 133,
+   "y": 660,
+   "w": 124,
+   "h": 128,
+   "top": 660,
+   "bottom": 788,
+   "left": 133,
+   "right": 257
+  },
+  "infoText": null,
+  "exText": null,
+  "ta": {
+   "visible": false,
+   "placeholder": null,
+   "value": ""
+  },
+  "connBtn": null,
+  "endVisible": false,
+  "bodyTextHas": {
+   "nineDay": false,
+   "sofia": false,
+   "beirut": false
+  },
+  "viewport": {
+   "w": 390,
+   "h": 844
+  },
+  "it": 34
+ },
+ {
+  "ev": "B_walk_filled",
+  "it": 34,
+  "key": "values_stand",
+  "filled": []
+ },
+ {
+  "ev": "B_ball_tapped",
+  "it": 34,
+  "key": "values_stand"
+ },
+ {
+  "ev": "B_walk_step",
+  "key": "values_stand",
+  "step": "23",
+  "phase": null,
+  "face": {
+   "src": "nayapic-naya-narzan.webp",
+   "nw": 1600,
+   "rect": {
+    "x": 155,
+    "y": 112,
+    "w": 80,
+    "h": 80,
+    "top": 112,
+    "bottom": 192,
+    "left": 155,
+    "right": 235
+   },
+   "centreX": 195
+  },
+  "endFace": {
+   "src": "nayapic-naya-narzan.webp",
+   "nw": 1600,
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   }
+  },
+  "infoBtn": {
+   "rect": {
+    "x": 177,
+    "y": 610,
+    "w": 36,
+    "h": 36,
+    "top": 610,
+    "bottom": 646,
+    "left": 177,
+    "right": 213
+   },
+   "visible": true,
+   "centreX": 195
+  },
+  "backExists": false,
+  "nextExists": false,
+  "backVis": false,
+  "nextVis": false,
+  "arrowsInDom": 0,
+  "mics": [
+   {
+    "cls": "bd-micbtn",
+    "label": "Dictate \u2014 speak your answer",
+    "rect": {
+     "x": 313,
+     "y": 286,
+     "w": 30,
+     "h": 30,
+     "top": 286,
+     "bottom": 316,
+     "left": 313,
+     "right": 343
+    }
+   },
+   {
+    "cls": "bd-micbtn",
+    "label": "Dictate \u2014 speak your answer",
+    "rect": {
+     "x": 313,
+     "y": 384,
+     "w": 30,
+     "h": 30,
+     "top": 384,
+     "bottom": 414,
+     "left": 313,
+     "right": 343
+    }
+   }
+  ],
+  "micCount": 2,
+  "clocks": [
+   "6:27"
+  ],
+  "liveClock": "6:27",
+  "cardRect": {
+   "x": 31,
+   "y": 198,
+   "w": 328,
+   "h": 282,
+   "top": 198,
+   "bottom": 480,
+   "left": 31,
+   "right": 359
+  },
+  "boardEmpty": 12,
+  "footTop": 656,
+  "bgBottom": 652,
+  "bgVisible": true,
+  "ballCenter": {
+   "x": 195,
+   "y": 725.937744140625
+  },
+  "ballRect": {
+   "x": 133,
+   "y": 662,
+   "w": 124,
+   "h": 128,
+   "top": 662,
+   "bottom": 790,
+   "left": 133,
+   "right": 257
+  },
+  "infoText": null,
+  "exText": null,
+  "ta": {
+   "visible": false,
+   "placeholder": null,
+   "value": ""
+  },
+  "connBtn": null,
+  "endVisible": false,
+  "bodyTextHas": {
+   "nineDay": false,
+   "sofia": false,
+   "beirut": false
+  },
+  "viewport": {
+   "w": 390,
+   "h": 844
+  },
+  "it": 35
+ },
+ {
+  "ev": "B_walk_filled",
+  "it": 35,
+  "key": "values_stand",
+  "filled": [
+   "text#0 filled",
+   "text#1 filled"
+  ]
+ },
+ {
+  "ev": "B_ball_tapped",
+  "it": 35,
+  "key": "values_stand"
+ },
+ {
+  "ev": "B_walk_step",
+  "key": "usefor",
+  "step": "24",
+  "phase": null,
+  "face": {
+   "src": "nayapic-naya-power.jpg",
+   "nw": 1408,
+   "rect": {
+    "x": 147,
+    "y": 112,
+    "w": 96,
+    "h": 96,
+    "top": 112,
+    "bottom": 208,
+    "left": 147,
+    "right": 243
+   },
+   "centreX": 195
+  },
+  "endFace": {
+   "src": "nayapic-naya-narzan.webp",
+   "nw": 1600,
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   }
+  },
+  "infoBtn": {
+   "rect": {
+    "x": 177,
+    "y": 610,
+    "w": 36,
+    "h": 36,
+    "top": 610,
+    "bottom": 646,
+    "left": 177,
+    "right": 213
+   },
+   "visible": true,
+   "centreX": 195
+  },
+  "backExists": false,
+  "nextExists": false,
+  "backVis": false,
+  "nextVis": false,
+  "arrowsInDom": 0,
+  "mics": [
+   {
+    "cls": "bd-microw",
+    "label": "",
+    "rect": {
+     "x": 49,
+     "y": 569,
+     "w": 292,
+     "h": 36,
+     "top": 569,
+     "bottom": 605,
+     "left": 49,
+     "right": 341
+    }
+   },
+   {
+    "cls": "bd-micbtn",
+    "label": "Dictate \u2014 speak your answer",
+    "rect": {
+     "x": 305,
+     "y": 569,
+     "w": 36,
+     "h": 36,
+     "top": 569,
+     "bottom": 605,
+     "left": 305,
+     "right": 341
+    }
+   }
+  ],
+  "micCount": 2,
+  "clocks": [
+   "6:27"
+  ],
+  "liveClock": "6:27",
+  "cardRect": {
+   "x": 31,
+   "y": 216,
+   "w": 328,
+   "h": 384,
+   "top": 216,
+   "bottom": 600,
+   "left": 31,
+   "right": 359
+  },
+  "boardEmpty": -5,
+  "footTop": 656,
+  "bgBottom": 652,
+  "bgVisible": true,
+  "ballCenter": {
+   "x": 195,
+   "y": 724.6173095703125
+  },
+  "ballRect": {
+   "x": 133,
+   "y": 661,
+   "w": 124,
+   "h": 128,
+   "top": 661,
+   "bottom": 789,
+   "left": 133,
+   "right": 257
+  },
+  "infoText": {
+   "rect": {
+    "x": 49,
+    "y": 317,
+    "w": 292,
+    "h": 122,
+    "top": 317,
+    "bottom": 439,
+    "left": 49,
+    "right": 341
+   },
+   "text": "Our example: For example: to build my world, share my work, and meet people who love what I love.",
+   "tail": "Our example: For example: to build my world, share my work, and meet people who love what I love."
+  },
+  "exText": null,
+  "ta": {
+   "visible": true,
+   "placeholder": "Type it in your own words",
+   "value": ""
+  },
+  "connBtn": null,
+  "endVisible": false,
+  "bodyTextHas": {
+   "nineDay": false,
+   "sofia": false,
+   "beirut": false
+  },
+  "viewport": {
+   "w": 390,
+   "h": 844
+  },
+  "it": 36
+ },
+ {
+  "ev": "B_walk_filled",
+  "it": 36,
+  "key": "usefor",
+  "filled": [
+   "text#0 filled"
+  ]
+ },
+ {
+  "ev": "B_ball_tapped",
+  "it": 36,
+  "key": "usefor"
+ },
+ {
+  "ev": "B_walk_step",
+  "key": "nayanet1",
+  "step": "25",
+  "phase": null,
+  "face": {
+   "src": "nayapic-naya-profile-2.jpg",
+   "nw": 1408,
+   "rect": {
+    "x": 147,
+    "y": 112,
+    "w": 96,
+    "h": 96,
+    "top": 112,
+    "bottom": 208,
+    "left": 147,
+    "right": 243
+   },
+   "centreX": 195
+  },
+  "endFace": {
+   "src": "nayapic-naya-narzan.webp",
+   "nw": 1600,
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   }
+  },
+  "infoBtn": {
+   "rect": {
+    "x": 177,
+    "y": 610,
+    "w": 36,
+    "h": 36,
+    "top": 610,
+    "bottom": 646,
+    "left": 177,
+    "right": 213
+   },
+   "visible": true,
+   "centreX": 195
+  },
+  "backExists": false,
+  "nextExists": false,
+  "backVis": false,
+  "nextVis": false,
+  "arrowsInDom": 0,
+  "mics": [],
+  "micCount": 0,
+  "clocks": [
+   "6:27"
+  ],
+  "liveClock": "6:28",
+  "cardRect": {
+   "x": 31,
+   "y": 216,
+   "w": 328,
+   "h": 384,
+   "top": 216,
+   "bottom": 600,
+   "left": 31,
+   "right": 359
+  },
+  "boardEmpty": -122,
+  "footTop": 656,
+  "bgBottom": 652,
+  "bgVisible": true,
+  "ballCenter": {
+   "x": 195,
+   "y": 724.2871704101562
+  },
+  "ballRect": {
+   "x": 133,
+   "y": 660,
+   "w": 124,
+   "h": 128,
+   "top": 660,
+   "bottom": 788,
+   "left": 133,
+   "right": 257
+  },
+  "infoText": {
+   "rect": {
+    "x": 49,
+    "y": 285,
+    "w": 292,
+    "h": 425,
+    "top": 285,
+    "bottom": 710,
+    "left": 49,
+    "right": 341
+   },
+   "text": "What is NayaNET? We're an AI-operated internet. Imagine an internet native to the AI to operate, and you had all the features. You get a Naya node \u2014 a Naya Nano node \u2014 that's what we call the Smart Vault, your digital vault in the cloud, active intelligence, a little mini brain stored in the cloud t",
+   "tail": "e cloud that nobody else can access. We don't sell your data, we don't read your mail, we don't listen to your messages."
+  },
+  "exText": null,
+  "ta": {
+   "visible": false,
+   "placeholder": null,
+   "value": ""
+  },
+  "connBtn": null,
+  "endVisible": false,
+  "bodyTextHas": {
+   "nineDay": false,
+   "sofia": false,
+   "beirut": false
+  },
+  "viewport": {
+   "w": 390,
+   "h": 844
+  },
+  "it": 37
+ },
+ {
+  "ev": "B_walk_filled",
+  "it": 37,
+  "key": "nayanet1",
+  "filled": []
+ },
+ {
+  "ev": "B_ball_tapped",
+  "it": 37,
+  "key": "nayanet1"
+ },
+ {
+  "ev": "B_walk_step",
+  "key": "nayanet2",
+  "step": "26",
+  "phase": null,
+  "face": {
+   "src": "nayapic-naya-profile-3.jpg",
+   "nw": 1408,
+   "rect": {
+    "x": 147,
+    "y": 112,
+    "w": 96,
+    "h": 96,
+    "top": 112,
+    "bottom": 208,
+    "left": 147,
+    "right": 243
+   },
+   "centreX": 195
+  },
+  "endFace": {
+   "src": "nayapic-naya-narzan.webp",
+   "nw": 1600,
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   }
+  },
+  "infoBtn": {
+   "rect": {
+    "x": 177,
+    "y": 610,
+    "w": 36,
+    "h": 36,
+    "top": 610,
+    "bottom": 646,
+    "left": 177,
+    "right": 213
+   },
+   "visible": true,
+   "centreX": 195
+  },
+  "backExists": false,
+  "nextExists": false,
+  "backVis": false,
+  "nextVis": false,
+  "arrowsInDom": 0,
+  "mics": [],
+  "micCount": 0,
+  "clocks": [
+   "6:28"
+  ],
+  "liveClock": "6:28",
+  "cardRect": {
+   "x": 31,
+   "y": 216,
+   "w": 328,
+   "h": 384,
+   "top": 216,
+   "bottom": 600,
+   "left": 31,
+   "right": 359
+  },
+  "boardEmpty": -152,
+  "footTop": 656,
+  "bgBottom": 652,
+  "bgVisible": true,
+  "ballCenter": {
+   "x": 195,
+   "y": 724.06494140625
+  },
+  "ballRect": {
+   "x": 133,
+   "y": 660,
+   "w": 124,
+   "h": 128,
+   "top": 660,
+   "bottom": 788,
+   "left": 133,
+   "right": 257
+  },
+  "infoText": {
+   "rect": {
+    "x": 49,
+    "y": 285,
+    "w": 292,
+    "h": 456,
+    "top": 285,
+    "bottom": 740,
+    "left": 49,
+    "right": 341
+   },
+   "text": "Simply put, plug in your AI to NayaNET and have her operate it for you. How powerful is a computer not connected to the internet? How powerful is an AI not connected to AI net? Naya IS the AI net. She is designed to give you 10-star service, and a collective intelligence network you're part of \u2014 eve",
+   "tail": "ee. The mother brain is free, but if you want to plug in your AI there's a monthly charge, with the nine-day free trial."
+  },
+  "exText": null,
+  "ta": {
+   "visible": false,
+   "placeholder": null,
+   "value": ""
+  },
+  "connBtn": null,
+  "endVisible": false,
+  "bodyTextHas": {
+   "nineDay": true,
+   "sofia": false,
+   "beirut": false
+  },
+  "viewport": {
+   "w": 390,
+   "h": 844
+  },
+  "it": 38
+ },
+ {
+  "ev": "B_q26_reveal",
+  "card": true,
+  "before": {
+   "scrollH": 0,
+   "clientH": 0,
+   "tail": "\u00d7Our example"
+  },
+  "afterTail": "\u00d7Our example"
+ },
+ {
+  "ev": "B_walk_filled",
+  "it": 38,
+  "key": "nayanet2",
+  "filled": []
+ },
+ {
+  "ev": "B_ball_tapped",
+  "it": 38,
+  "key": "nayanet2"
+ },
+ {
+  "ev": "B_walk_step",
+  "key": "nayanet2",
+  "step": "26",
+  "phase": null,
+  "face": {
+   "src": "nayapic-naya-profile-3.jpg",
+   "nw": 1408,
+   "rect": {
+    "x": 147,
+    "y": 112,
+    "w": 96,
+    "h": 96,
+    "top": 112,
+    "bottom": 208,
+    "left": 147,
+    "right": 243
+   },
+   "centreX": 195
+  },
+  "endFace": {
+   "src": "nayapic-naya-narzan.webp",
+   "nw": 1600,
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   }
+  },
+  "infoBtn": {
+   "rect": {
+    "x": 177,
+    "y": 610,
+    "w": 36,
+    "h": 36,
+    "top": 610,
+    "bottom": 646,
+    "left": 177,
+    "right": 213
+   },
+   "visible": true,
+   "centreX": 195
+  },
+  "backExists": false,
+  "nextExists": false,
+  "backVis": false,
+  "nextVis": false,
+  "arrowsInDom": 0,
+  "mics": [],
+  "micCount": 0,
+  "clocks": [
+   "6:28"
+  ],
+  "liveClock": "6:28",
+  "cardRect": {
+   "x": 31,
+   "y": 216,
+   "w": 328,
+   "h": 384,
+   "top": 216,
+   "bottom": 600,
+   "left": 31,
+   "right": 359
+  },
+  "boardEmpty": -152,
+  "footTop": 656,
+  "bgBottom": 652,
+  "bgVisible": true,
+  "ballCenter": {
+   "x": 195,
+   "y": 726.669189453125
+  },
+  "ballRect": {
+   "x": 133,
+   "y": 663,
+   "w": 124,
+   "h": 128,
+   "top": 663,
+   "bottom": 791,
+   "left": 133,
+   "right": 257
+  },
+  "infoText": {
+   "rect": {
+    "x": 49,
+    "y": 285,
+    "w": 292,
+    "h": 456,
+    "top": 285,
+    "bottom": 740,
+    "left": 49,
+    "right": 341
+   },
+   "text": "Simply put, plug in your AI to NayaNET and have her operate it for you. How powerful is a computer not connected to the internet? How powerful is an AI not connected to AI net? Naya IS the AI net. She is designed to give you 10-star service, and a collective intelligence network you're part of \u2014 eve",
+   "tail": "ee. The mother brain is free, but if you want to plug in your AI there's a monthly charge, with the nine-day free trial."
+  },
+  "exText": null,
+  "ta": {
+   "visible": false,
+   "placeholder": null,
+   "value": ""
+  },
+  "connBtn": null,
+  "endVisible": false,
+  "bodyTextHas": {
+   "nineDay": true,
+   "sofia": false,
+   "beirut": false
+  },
+  "viewport": {
+   "w": 390,
+   "h": 844
+  },
+  "it": 39
+ },
+ {
+  "ev": "B_q26_reveal",
+  "card": true,
+  "before": {
+   "scrollH": 0,
+   "clientH": 0,
+   "tail": "\u00d7Our example"
+  },
+  "afterTail": "\u00d7Our example"
+ },
+ {
+  "ev": "B_walk_filled",
+  "it": 39,
+  "key": "nayanet2",
+  "filled": []
+ },
+ {
+  "ev": "B_ball_tapped",
+  "it": 39,
+  "key": "nayanet2"
+ },
+ {
+  "ev": "B_walk_end_visible",
+  "it": 40
+ },
+ {
+  "ev": "B_walk_done",
+  "questions_seen": [
+   "live",
+   "age_lang",
+   "gender",
+   "favorites",
+   "sports",
+   "skills",
+   "connect",
+   "motto",
+   "vision",
+   "goal",
+   "mission",
+   "love",
+   "dontlove",
+   "thing",
+   "promise",
+   "gift",
+   "benefit",
+   "unique",
+   "work",
+   "education",
+   "experience",
+   "achievements",
+   "values_stand",
+   "usefor",
+   "nayanet1",
+   "nayanet2"
+  ],
+  "n": 26
+ },
+ {
+  "ev": "B_end",
+  "alias": "fix11id1",
+  "endVisible": true,
+  "title": "Almost there.",
+  "readyHidden": true,
+  "readyText": "You\u2019re hired \u2014 and it doesn\u2019t cost you anything, and you\u2019re not obligated to anything. Yes, it\u2019s for real: you get 50% of the revenue from anybody you invite. Naya is free for everybody, forever. Naya Power, Naya Pro and Naya Max plug in your AI \u2014 ni",
+  "failHidden": false,
+  "failText": "Your answers are saved on this device \u2014 26 of 26 questions answered \u2014 but your world isn\u2019t ready yet. We couldn\u2019t verify this name on this device yet. Tap Try again and we\u2019ll finish it now.",
+  "buttons": [
+   {
+    "id": "fpWalkWorld",
+    "exists": true,
+    "visible": false,
+    "rect": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "top": 0,
+     "bottom": 0,
+     "left": 0,
+     "right": 0
+    },
+    "text": "NSee my world \u2192",
+    "orbRect": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "top": 0,
+     "bottom": 0,
+     "left": 0,
+     "right": 0
+    },
+    "labelRect": {
+     "left": 0,
+     "right": 0
+    },
+    "orbOverlapsLabel": false,
+    "bg": "radial-gradient(90% 120% at 32% 18%, rgba(255, 255, 255, 0.14), rgba(0, 0, 0, 0)",
+    "color": "rgb(255, 255, 255)"
+   },
+   {
+    "id": "fpWalkPricing",
+    "exists": true,
+    "visible": true,
+    "rect": {
+     "x": 31,
+     "y": 436,
+     "w": 328,
+     "h": 46,
+     "top": 436,
+     "bottom": 482,
+     "left": 31,
+     "right": 359
+    },
+    "text": "NChoose plan \u2192",
+    "orbRect": {
+     "x": 38,
+     "y": 443,
+     "w": 32,
+     "h": 32,
+     "top": 443,
+     "bottom": 475,
+     "left": 38,
+     "right": 70
+    },
+    "labelRect": {
+     "left": 80,
+     "right": 178
+    },
+    "orbOverlapsLabel": false,
+    "bg": "radial-gradient(90% 120% at 32% 18%, rgba(255, 255, 255, 0.14), rgba(0, 0, 0, 0)",
+    "color": "rgb(255, 255, 255)"
+   },
+   {
+    "id": "fpWalkRetry",
+    "exists": true,
+    "visible": true,
+    "rect": {
+     "x": 31,
+     "y": 484,
+     "w": 328,
+     "h": 48,
+     "top": 484,
+     "bottom": 532,
+     "left": 31,
+     "right": 359
+    },
+    "text": "NTry again \u2192",
+    "orbRect": {
+     "x": 38,
+     "y": 492,
+     "w": 32,
+     "h": 32,
+     "top": 492,
+     "bottom": 524,
+     "left": 38,
+     "right": 70
+    },
+    "labelRect": {
+     "left": 80,
+     "right": 157
+    },
+    "orbOverlapsLabel": false,
+    "bg": "radial-gradient(90% 120% at 32% 18%, rgba(255, 255, 255, 0.14), rgba(0, 0, 0, 0)",
+    "color": "rgb(255, 255, 255)"
+   },
+   {
+    "id": "fpWalkHub",
+    "exists": false
+   },
+   {
+    "id": "fpWalkDash",
+    "exists": false
+   },
+   {
+    "id": "fpWalkInfoBtn",
+    "exists": false
+   }
+  ],
+  "allEndButtons": [
+   {
+    "id": "fpWalkShare",
+    "text": ""
+   },
+   {
+    "id": "fpWalkPricing",
+    "text": "NChoose plan \u2192"
+   },
+   {
+    "id": "fpWalkRetry",
+    "text": "NTry again \u2192"
+   },
+   {
+    "id": "fpWalkEnter",
+    "text": "N"
+   }
+  ],
+  "endFace": {
+   "src": "nayapic-sophia.png",
+   "nw": 1254,
+   "rect": {
+    "x": 135,
+    "y": 102,
+    "w": 120,
+    "h": 120,
+    "top": 102,
+    "bottom": 222,
+    "left": 135,
+    "right": 255
+   },
+   "centreX": 195
+  },
+  "ballRect": {
+   "x": 139,
+   "y": 682,
+   "w": 112,
+   "h": 116,
+   "top": 682,
+   "bottom": 798,
+   "left": 139,
+   "right": 251
+  },
+  "orbRect": {
+   "x": 137,
+   "y": 683,
+   "w": 115,
+   "h": 115,
+   "top": 683,
+   "bottom": 798,
+   "left": 137,
+   "right": 253
+  },
+  "footRect": {
+   "x": 27,
+   "y": 680,
+   "w": 336,
+   "h": 128,
+   "top": 680,
+   "bottom": 808,
+   "left": 27,
+   "right": 363
+  },
+  "innerRect": {
+   "x": 12,
+   "y": 8,
+   "w": 366,
+   "h": 828,
+   "top": 8,
+   "bottom": 836,
+   "left": 12,
+   "right": 378
+  },
+  "ballInFoot": true,
+  "ballInInner": true,
+  "scrollW": 390,
+  "innerW": 390,
+  "url": "https://official-walkthrough-fix11.nayapower.workers.dev/?walk=1&name=Fix%20Eleven&alias=fix11id1"
+ },
+ {
+  "ev": "B_press_test",
+  "hover": {
+   "transform": "none",
+   "shadow": "rgba(255, 255, 255, 0.4) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.75) 0px -3px 7px 0px inset, rgba(0, 0, 0, 0.65) 0px 0px "
+  },
+  "press_transform": "none"
+ },
+ {
+  "ev": "B_world_tap",
+  "url": "https://official-walkthrough-fix11.nayapower.workers.dev/?walk=1&name=Fix%20Eleven&alias=fix11id1"
+ },
+ {
+  "ev": "B_pricing_tap",
+  "url": "https://naya-model-pricing.nayapower.workers.dev/"
+ },
+ {
+  "ev": "B_errors",
+  "pageerrors": [],
+  "net": [
+   "POST https://naya-walkthrough-15-staging.nayapower.workers.dev/api/welcome/complete",
+   "RESP 403 https://naya-walkthrough-15-staging.nayapower.workers.dev/api/welcome/complete",
+   "POST https://dahisasgpfvziswqvmvm.supabase.co/rest/v1/nayanet_identities",
+   "RESP 409 https://dahisasgpfvziswqvmvm.supabase.co/rest/v1/nayanet_identities",
+   "GET https://dahisasgpfvziswqvmvm.supabase.co/rest/v1/nayanet_identities?alias=eq.fix11id1&select=device_key,name",
+   "RESP 200 https://dahisasgpfvziswqvmvm.supabase.co/rest/v1/nayanet_identities?alias=eq.fix11id1&select=device_key,name"
+  ]
+ }
+]

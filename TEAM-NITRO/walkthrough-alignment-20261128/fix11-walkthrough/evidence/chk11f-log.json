@@ -1,0 +1,256 @@
+[
+ {
+  "ev": "F_phone_rendered"
+ },
+ {
+  "ev": "F_reveal_NOT_SEEN",
+  "key": "usefor",
+  "last": {
+   "phone": true,
+   "revealed": false,
+   "card": true,
+   "cardRect": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "top": 0,
+    "bottom": 0
+   },
+   "scrollH": 0,
+   "clientH": 0,
+   "scrollTop": 0,
+   "tail": "",
+   "hasTrial": false,
+   "lastRect": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "top": 0,
+    "bottom": 0,
+    "lastLeafText": ""
+   }
+  }
+ },
+ {
+  "ev": "F_reveal_NOT_SEEN",
+  "key": "nayanet1",
+  "last": {
+   "phone": true,
+   "revealed": false,
+   "card": true,
+   "cardRect": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "top": 0,
+    "bottom": 0
+   },
+   "scrollH": 0,
+   "clientH": 0,
+   "scrollTop": 0,
+   "tail": "",
+   "hasTrial": false,
+   "lastRect": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "top": 0,
+    "bottom": 0,
+    "lastLeafText": ""
+   }
+  }
+ },
+ {
+  "ev": "F_reveal_NOT_SEEN",
+  "key": "nayanet2",
+  "last": {
+   "phone": true,
+   "revealed": false,
+   "card": true,
+   "cardRect": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "top": 0,
+    "bottom": 0
+   },
+   "scrollH": 0,
+   "clientH": 0,
+   "scrollTop": 0,
+   "tail": "",
+   "hasTrial": false,
+   "lastRect": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "top": 0,
+    "bottom": 0,
+    "lastLeafText": ""
+   }
+  }
+ },
+ {
+  "ev": "F_reveal_NOT_SEEN",
+  "key": "nayanet2",
+  "last": {
+   "phone": true,
+   "revealed": false,
+   "card": true,
+   "cardRect": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "top": 0,
+    "bottom": 0
+   },
+   "scrollH": 0,
+   "clientH": 0,
+   "scrollTop": 0,
+   "tail": "",
+   "hasTrial": false,
+   "lastRect": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "top": 0,
+    "bottom": 0,
+    "lastLeafText": ""
+   }
+  }
+ },
+ {
+  "ev": "F_walk_end_visible",
+  "it": 40
+ },
+ {
+  "ev": "F_walk_done",
+  "questions_seen": [
+   "live",
+   "age_lang",
+   "gender",
+   "favorites",
+   "sports",
+   "skills",
+   "connect",
+   "motto",
+   "vision",
+   "goal",
+   "mission",
+   "love",
+   "dontlove",
+   "thing",
+   "promise",
+   "gift",
+   "benefit",
+   "unique",
+   "work",
+   "education",
+   "experience",
+   "achievements",
+   "values_stand",
+   "usefor",
+   "nayanet1",
+   "nayanet2"
+  ],
+  "n": 26
+ },
+ {
+  "ev": "F_end",
+  "alias": "fix11d9",
+  "title": "Congratulations, you\u2019re hired",
+  "readyHidden": false,
+  "failHidden": true,
+  "buttons": [
+   {
+    "id": "fpWalkWorld",
+    "visible": true,
+    "text": "NSee my world \u2192"
+   },
+   {
+    "id": "fpWalkPricing",
+    "visible": true,
+    "text": "NChoose plan \u2192"
+   },
+   {
+    "id": "fpWalkRetry",
+    "visible": false,
+    "text": "NTry again \u2192"
+   },
+   {
+    "id": "fpWalkHub",
+    "visible": null,
+    "text": null
+   },
+   {
+    "id": "fpWalkDash",
+    "visible": null,
+    "text": null
+   },
+   {
+    "id": "fpWalkInfoBtn",
+    "visible": null,
+    "text": null
+   }
+  ]
+ },
+ {
+  "ev": "F_short_viewport_end",
+  "endVisible": true,
+  "world": {
+   "x": 202,
+   "y": 509.375,
+   "w": 347,
+   "h": 48,
+   "right": 549,
+   "bottom": 557.375,
+   "visible": true
+  },
+  "pricing": {
+   "x": 202,
+   "y": 559.375,
+   "w": 347,
+   "h": 46,
+   "right": 549,
+   "bottom": 605.375,
+   "visible": true
+  },
+  "vw": 751,
+  "vh": 445,
+  "scrollW": 751,
+  "scrollH": 445,
+  "endFace": {
+   "x": 315.5,
+   "y": 104,
+   "w": 120,
+   "h": 120
+  }
+ },
+ {
+  "ev": "F_pricing_tap",
+  "url": "https://naya-model-pricing.nayapower.workers.dev/"
+ },
+ {
+  "ev": "F_pricing_ERR",
+  "err": "Page.go_back: Timeout 30000ms exceeded.\nCall log:\n  - waiting for navigation until \"load\"\n    - navigated to \"https://official-walkthrough-fix11.nayapower.workers.dev/?walk=1&name=D%20Nine&alias=fix11"
+ },
+ {
+  "ev": "F_world_tap",
+  "url": "https://naya-proof-host.nayapower.workers.dev/?file=TEAM-NITRO%2Fhub-unified-20261124%2Fr23%2Fhub-unified-R23-CANDIDATE.html&ref=hub-unified-20261124-r23&cb=5a1dfdec45ec66a704fe324b7d8a1ba8986304cd&name=D&alias=fix11d9&country=Canada&age=Under%2018&gender=Male&faith=Christianity&ethnicity=Black&lang",
+  "title": "The Hub \u2014 NayaNET",
+  "seePill": null,
+  "scrollW": 390,
+  "vw": 390
+ },
+ {
+  "ev": "F_errors",
+  "pageerrors": []
+ }
+]

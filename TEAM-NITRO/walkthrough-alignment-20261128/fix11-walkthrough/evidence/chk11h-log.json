@@ -1,0 +1,50 @@
+[
+ {
+  "ev": "H_phone_rendered"
+ },
+ {
+  "ev": "H_reveal_invoked",
+  "phone": true,
+  "revealed": true
+ },
+ {
+  "ev": "H_reveal_open",
+  "revealed": true,
+  "cardRect": {
+   "x": 30.245254516601562,
+   "y": 180.3515625,
+   "w": 329.50946044921875,
+   "h": 423.831787109375,
+   "top": 180.3515625,
+   "bottom": 604.183349609375
+  },
+  "scrollH": 512,
+  "clientH": 425,
+  "tail": "be part of it for free. The mother brain is free, but if you want to plug in your AI there's a monthly charge, with the nine-day free trial.",
+  "hasTrial": true
+ },
+ {
+  "ev": "H_reveal_scrolled_bottom",
+  "cardBottom": 606,
+  "cardTop": 181.25,
+  "scrollH": 512,
+  "clientH": 425,
+  "scrollTop": 87,
+  "lastRect": {
+   "x": 49,
+   "y": 228.75,
+   "w": 113.375,
+   "h": 19,
+   "top": 228.75,
+   "bottom": 247.75,
+   "lastLeafText": "Our example: "
+  },
+  "fullyVisible": true,
+  "tail": " is free, but if you want to plug in your AI there's a monthly charge, with the nine-day free trial.",
+  "hasTrial": true
+ },
+ {
+  "ev": "H_errors",
+  "pageerrors": []
+ }
+]

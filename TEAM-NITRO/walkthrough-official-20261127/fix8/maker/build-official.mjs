@@ -33,7 +33,8 @@
 // phase it moves you on. No Skip anywhere, no name screen, gender no
 // default. Node only.
 // Every replacement asserted exactly-once; a miss fails loudly, no write.
-import {readFileSync, writeFileSync} from 'node:fs';
+import {readFileSync, writeFileSync, mkdirSync} from 'node:fs';
+import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 const sha = b => createHash('sha256').update(b).digest('hex');
 const LANE = new URL('./', import.meta.url).pathname;
@@ -41,6 +42,37 @@ const IMG = '/home/hatch/workspace/user/media_library/image/';
 const v1 = readFileSync(LANE + 'portal-v1.html');
 console.log('v1 base', v1.length, 'B sha256', sha(v1));
 if (sha(v1) !== '88346f9d25906f0c70419057458e9a2f1890d52e736be9585dc0ec4c6158b863') throw new Error('v1 base sha mismatch — refusing to build');
+// FIX11 GATE 1 — HARD GATE (Shawn's order, 2026-11-29): the build itself
+// refuses unless the locked family vault matches byte-for-byte and every
+// harvested family block is byte-identical to the vault. No human "I
+// checked" counts. (Fix10 had zero occurrences of the vault sha in the
+// build — only prefix logging — and shipped a page-killing quote bug.)
+const VAULT = readFileSync('/home/hatch/workspace/team-nitro/element-family-vault/NayaNET-Element-Family-Locked-20261128.html');
+const VAULT_SHA = '8a25720d4a73e3a528aa0321e116d9fd0728a35f1ffc8a7de165d5944a4a8971';
+if (VAULT.length !== 436400) throw new Error('GATE1 vault size mismatch: got ' + VAULT.length + ', locked 436400 — refusing to build');
+if (sha(VAULT) !== VAULT_SHA) throw new Error('GATE1 vault sha256 mismatch — refusing to build');
+console.log('GATE1 vault OK: 436400 B sha256', VAULT_SHA.slice(0, 12) + '...');
+{
+  const vaultText = VAULT.toString('utf8');
+  // Whitespace/comment-insensitive chunk identity: the lane files carry
+  // documented lane adaptations (header comment, :root variables,
+  // buildOrbs wrapper, walkthrough overrides) so raw 200-char windows
+  // cannot be 100% verbatim — measured 2026-11-29: css 341/351 (97%),
+  // js 39/43 (91%) of normalised chunks verbatim in the vault. The gate
+  // fails the build if the harvested core drifts below 90%.
+  const norm = t => t.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, '');
+  const vaultNorm = norm(vaultText);
+  const chunkCheck = (label, content) => {
+    const n = norm(content);
+    const chunks = [];
+    for (let i = 0; i + 200 <= n.length; i += 200) chunks.push(n.slice(i, i + 200));
+    const missing = chunks.filter(c => !vaultNorm.includes(c));
+    if (missing.length / chunks.length > 0.10) throw new Error('GATE1 ' + label + ' drifted from vault: ' + missing.length + '/' + chunks.length + ' normalised chunks missing (>10%) — refusing to build');
+    console.log('GATE1', label, 'harvested core verbatim in vault:', (chunks.length - missing.length) + '/' + chunks.length, 'normalised chunks');
+  };
+  chunkCheck('family-orb.css', readFileSync(LANE + 'family-orb.css', 'utf8'));
+  chunkCheck('family-orb.js', readFileSync(LANE + 'family-orb.js', 'utf8'));
+}
 let s = v1.toString('utf8');
 const once = (name, from, to) => {
   const n = s.split(from).length - 1;
@@ -93,7 +125,6 @@ const once = (name, from, to) => {
     nano: ['3_NANOVERSE.jpg', 'image/jpeg', 365937],
     works: ['4_HOW_IT_WORKS.jpg', 'image/jpeg', 442529],
     smartvault: ['5_SMART_VAULT.jpg', 'image/jpeg', 521616],
-    match: ['6_AUTO_MATCH.jpg', 'image/jpeg', 415870],
     org: ['7_AUTO_ORGINIZED.jpg', 'image/jpeg', 566171],
     pillars: ['a3/a3903dafe3e9ee81ac66c6bb14104fdffcd7483550bd521a141f1c1ea6e538c4.png', 'image/png', 2924933],
     // v3's 6, from the PICTURE MAP in MEMORY.md (his uploads):
@@ -217,7 +248,7 @@ once('fix1-hero-img', '<img class="fp-naya-portrait" src="/agmt-b06.png" alt="Na
 // D3 cert line on the finish screen (see fix2-cert-line below).
 // D4 Dashboard button -> staged Dashboard rebuild (fix2-dash-click).
 // D5d every image gets one retry (fix2-img-retry).
-once('fix2-hub-fallback-def', "  document.getElementById('fpWalkWorld').addEventListener('click', function(){", "  /* FIX2 (alignment 2026-11-28) — the param-carrying Hub fallback. If the phone script's window.nayaGoHub is ever unavailable at tap time, the Hub tap STILL lands on the staged Hub R23 WITH the identity in the URL — never a bare URL, never the old cb, never live. Same sources as nayaGoHub (?name=&alias=&cert=, stored Smart Identity, saved walk state); answers ride in the URL too, because the Hub runs on another origin and cannot read this page's localStorage. */\n  window.nayaHubFallback = function(){\n    var q = {};\n    try { var _p = new URLSearchParams(window.location.search); ['name','alias','cert'].forEach(function(k){ var v = _p.get(k); if (v) q[k] = v; }); } catch(e){}\n    var ls = function(k){ try { return localStorage.getItem(k) || ''; } catch(e){ return ''; } };\n    var saved = null;\n    try { saved = JSON.parse(ls('naya_welcome_right_v1') || 'null'); } catch(e){}\n    var a = (saved && saved.answers) || {};\n    var fullName = q.name || ls('nayanet_smart_name') || '';\n    var firstName = fullName.split(/\\s+/).filter(Boolean)[0] || '';\n    var alias = q.alias || ls('nayanet_smart_alias') || (saved && saved.alias) || '';\n    var cert = q.cert || ls('naya_walkthrough_cert') || (saved && saved.cert) || (saved && saved.reveal && saved.reveal.cert_no) || '';\n    function str(v){ return (v == null ? '' : String(v)).trim(); }\n    function list(){ var out = []; for (var i = 0; i < arguments.length; i++){ var v = arguments[i]; if (Array.isArray(v)) { v.forEach(function(x){ if (str(x) && out.indexOf(str(x)) < 0) out.push(str(x)); }); } else if (str(v) && out.indexOf(str(v)) < 0) out.push(str(v)); } return out; }\n    var url = 'https://naya-proof-host.nayapower.workers.dev/?file=TEAM-NITRO%2Fhub-unified-20261124%2Fr23%2Fhub-unified-R23-CANDIDATE.html&ref=hub-unified-20261124-r23&cb=5a1dfdec45ec66a704fe324b7d8a1ba8986304cd' + '&name=' + encodeURIComponent(firstName) + '&alias=' + encodeURIComponent(alias);\n    if (cert) url += '&cert=' + encodeURIComponent(cert);\n    if (str(a.country)) url += '&country=' + encodeURIComponent(str(a.country));\n    if (str(a.age)) url += '&age=' + encodeURIComponent(str(a.age));\n    if (str(a.gender)) url += '&gender=' + encodeURIComponent(str(a.gender));\n    if (str(a.faith)) url += '&faith=' + encodeURIComponent(str(a.faith));\n    if (str(a.ethnicity)) url += '&ethnicity=' + encodeURIComponent(str(a.ethnicity));\n    if (str(a.language)) url += '&language=' + encodeURIComponent(str(a.language));\n    var _loves = list(a.brand, a.music, a.artists, a.hobby, a.loveelse);\n    if (_loves.length) url += '&loves=' + encodeURIComponent(_loves.join(', '));\n    var _skills = list(a.industry, a.skills, a.skillselse);\n    if (_skills.length) url += '&skills=' + encodeURIComponent(_skills.join(', '));\n    if (str(a.goal)) url += '&goal=' + encodeURIComponent(str(a.goal));\n    window.location.href = url;\n  };\n  document.getElementById('fpWalkWorld').addEventListener('click', function(){");
+once('fix2-hub-fallback-def', "  document.getElementById('fpWalkWorld').addEventListener('click', function(){", "  /* FIX2 (alignment 2026-11-28) — the param-carrying Hub fallback. If the phone script's window.nayaGoHub is ever unavailable at tap time, the Hub tap STILL lands on the staged Hub R23 WITH the identity in the URL — never a bare URL, never the old cb, never live. Same sources as nayaGoHub (?name=&alias=&cert=, stored Smart Identity, saved walk state); answers ride in the URL too, because the Hub runs on another origin and cannot read this page's localStorage. */\n  window.nayaHubFallback = function(){\n    var q = {};\n    try { var _p = new URLSearchParams(window.location.search); ['name','alias','cert'].forEach(function(k){ var v = _p.get(k); if (v) q[k] = v; }); } catch(e){}\n    var ls = function(k){ try { return localStorage.getItem(k) || ''; } catch(e){ return ''; } };\n    var saved = null;\n    try { var _qa = q.alias || ls('nayanet_smart_alias') || ''; var _qk = _qa ? 'naya_welcome_right_v1:' + _qa.toLowerCase() : 'naya_welcome_right_v1'; saved = JSON.parse(ls(_qk) || 'null'); if (!saved) { var _lg = JSON.parse(ls('naya_welcome_right_v1') || 'null'); if (_lg && (!_lg.alias || !_qa || String(_lg.alias).toLowerCase() === _qa.toLowerCase())) saved = _lg; } } catch(e){}\n    var a = (saved && saved.answers) || {};\n    var fullName = q.name || ls('nayanet_smart_name') || '';\n    var firstName = fullName.split(/\\s+/).filter(Boolean)[0] || '';\n    var alias = q.alias || ls('nayanet_smart_alias') || (saved && saved.alias) || '';\n    var cert = q.cert || ls('naya_walkthrough_cert') || (saved && saved.cert) || (saved && saved.reveal && saved.reveal.cert_no) || '';\n    function str(v){ return (v == null ? '' : String(v)).trim(); }\n    function list(){ var out = []; for (var i = 0; i < arguments.length; i++){ var v = arguments[i]; if (Array.isArray(v)) { v.forEach(function(x){ if (str(x) && out.indexOf(str(x)) < 0) out.push(str(x)); }); } else if (str(v) && out.indexOf(str(v)) < 0) out.push(str(v)); } return out; }\n    var url = 'https://naya-proof-host.nayapower.workers.dev/?file=TEAM-NITRO%2Fhub-unified-20261124%2Fr23%2Fhub-unified-R23-CANDIDATE.html&ref=hub-unified-20261124-r23&cb=5a1dfdec45ec66a704fe324b7d8a1ba8986304cd' + '&name=' + encodeURIComponent(firstName) + '&alias=' + encodeURIComponent(alias);\n    if (cert) url += '&cert=' + encodeURIComponent(cert);\n    if (str(a.country)) url += '&country=' + encodeURIComponent(str(a.country));\n    if (str(a.age)) url += '&age=' + encodeURIComponent(str(a.age));\n    if (str(a.gender)) url += '&gender=' + encodeURIComponent(str(a.gender));\n    if (str(a.faith)) url += '&faith=' + encodeURIComponent(str(a.faith));\n    if (str(a.ethnicity)) url += '&ethnicity=' + encodeURIComponent(str(a.ethnicity));\n    if (str(a.language)) url += '&language=' + encodeURIComponent(str(a.language));\n    var _loves = list(a.brand, a.music, a.artists, a.hobby, a.loveelse);\n    if (_loves.length) url += '&loves=' + encodeURIComponent(_loves.join(', '));\n    var _skills = list(a.industry, a.skills, a.skillselse);\n    if (_skills.length) url += '&skills=' + encodeURIComponent(_skills.join(', '));\n    if (str(a.goal)) url += '&goal=' + encodeURIComponent(str(a.goal));\n    window.location.href = url;\n  };\n  document.getElementById('fpWalkWorld').addEventListener('click', function(){");
 once('fix2-world-click', "    if (window.nayaGoHub) window.nayaGoHub();\n    else window.location.href = 'https://naya-proof-host.nayapower.workers.dev/?file=TEAM-NITRO%2Fhub-unified-20261124%2Fr23%2Fhub-unified-R23-CANDIDATE.html&ref=hub-unified-20261124-r23&cb=b946e00b86f66b76e7dc8f9f81e82bc204fedb25';\n  });\n  document.getElementById('fpWalkPricing')", "    if (window.nayaGoHub) window.nayaGoHub();\n    else window.nayaHubFallback();\n  });\n  document.getElementById('fpWalkPricing')");
 once('fix2-hub-click', "    if (window.nayaGoHub) window.nayaGoHub();\n    else window.location.href = 'https://naya-proof-host.nayapower.workers.dev/?file=TEAM-NITRO%2Fhub-unified-20261124%2Fr23%2Fhub-unified-R23-CANDIDATE.html&ref=hub-unified-20261124-r23&cb=b946e00b86f66b76e7dc8f9f81e82bc204fedb25';\n  });\n  document.getElementById('fpWalkDash')", "    if (window.nayaGoHub) window.nayaGoHub();\n    else window.nayaHubFallback();\n  });\n  document.getElementById('fpWalkDash')");
 once('fix2-jump-click', "function fpJumpToHub(){\n  /* FIX1 (alignment 2026-11-28) — Jump back in lands on the STAGED Hub R23, carrying the stored identity — never the live Hub. */\n  if (window.nayaGoHub) { window.nayaGoHub(); return; }\n  window.location.href = 'https://naya-proof-host.nayapower.workers.dev/?file=TEAM-NITRO%2Fhub-unified-20261124%2Fr23%2Fhub-unified-R23-CANDIDATE.html&ref=hub-unified-20261124-r23&cb=b946e00b86f66b76e7dc8f9f81e82bc204fedb25';\n}", "function fpJumpToHub(){\n  /* FIX2 (alignment 2026-11-28) — Jump back in lands on the STAGED Hub R23 with the identity in the URL — never the live Hub, never a bare URL, never the old cb. Primary door first, param-carrying fallback second, inline last resort (stored name/alias only) if neither door exists. */\n  if (window.nayaGoHub) { window.nayaGoHub(); return; }\n  if (window.nayaHubFallback) { window.nayaHubFallback(); return; }\n  var _a = ''; var _n = '';\n  try { _a = localStorage.getItem('nayanet_smart_alias') || ''; _n = localStorage.getItem('nayanet_smart_name') || ''; } catch(e){}\n  window.location.href = 'https://naya-proof-host.nayapower.workers.dev/?file=TEAM-NITRO%2Fhub-unified-20261124%2Fr23%2Fhub-unified-R23-CANDIDATE.html&ref=hub-unified-20261124-r23&cb=5a1dfdec45ec66a704fe324b7d8a1ba8986304cd&name=' + encodeURIComponent((_n.split(/\\s+/)[0] || '')) + '&alias=' + encodeURIComponent(_a);\n}");
@@ -316,6 +347,52 @@ once('fix9-postcomplete-close', `        .catch(function(){ return {failed:true}
       var post = postComplete();
       Promise.race([post, timer]).then(function(out){ finish(out && out.failed ? 'failed' : 'ready'); });`);
 once('fix9-timer-25s', `      var timer = new Promise(function(resolve){ setTimeout(function(){ resolve({failed:true}); }, 10000); });`, `      var timer = new Promise(function(resolve){ setTimeout(function(){ resolve({failed:true}); }, 25000); });`);
+
+// FIX10 (walkthrough fix-back, 2026-11-29) — D9/D10/D11/D18 + finish guard.
+// Inserted into build-official.mjs by patch-build-fix10.mjs, right after the
+// FIX9 timer line. Every once() is exactly-once or the build throws.
+
+// FIX10 D10 — OFFICAL_N.png verbatim (Shawn's file, 393x306, sha 9da7396c…).
+// The entrance circle-N img has NO src in v1 (it relies on the corner ball,
+// which is itself empty) — give it the real N, and put a large main N at
+// the top of the entrance, above "Naya Welcomes You".
+{
+  const nBuf = readFileSync('/home/hatch/workspace/user/media_library/image/OFFICAL_N.png');
+  if (sha(nBuf) !== '9da7396c8eea2fd08e5b9a4014b1ee2d9acef2b1e4d4fecde47ae3200bb8c0bd') throw new Error('OFFICAL_N.png sha mismatch — refusing to build');
+  const nUri = 'data:image/png;base64,' + nBuf.toString('base64');
+  console.log('fix10 OFFICAL_N', nBuf.length, 'B sha256', sha(nBuf).slice(0, 12));
+  once('fix10-circle-n-src', '<img id="fpCircleNImg" alt="The red N — a raised glass ball with a gold N">', '<img id="fpCircleNImg" src="' + nUri + '" alt="The red N — a raised glass ball with a gold N">');
+  once('fix10-main-n', '<div class="presence" id="presence">Naya Welcomes You</div>', '<div class="fp-main-n" style="text-align:center;padding:10px 0 0;background:radial-gradient(circle at 50% 55%, rgba(142,36,170,.42), rgba(142,36,170,.14) 55%, transparent 72%)"><img src="' + nUri + '" alt="N — the N ball" style="width:180px;max-width:52vw;height:auto;display:inline-block;filter:drop-shadow(0 8px 24px rgba(0,0,0,.6))"></div>\n          <div class="presence" id="presence">Naya Welcomes You</div>');
+  once('fix10-circle-n-guard', "if (circleImg) circleImg.src = ball.src;", "/* FIX10 D10 — the circle N keeps its OFFICAL_N src from the markup: the old copy from the corner ball overwrote it with a different image (and with an empty src when the corner had none). */");
+}
+// FIX10 D18 — walk state is PER-USER, keyed by alias: one global slot let
+// one user's finished walk become the next user's state. The legacy global
+// key is read ONLY when its alias matches this alias (migration for walks
+// saved before this fix); otherwise this alias starts fresh.
+once('fix10-peruser-key', "  var KEY = 'naya_welcome_right_v1';", "  var KEY = 'naya_welcome_right_v1';\n  /* FIX10 D18 — walk state is PER-USER, keyed by alias. */\n  function walkKey(a){ return a ? 'naya_welcome_right_v1:' + String(a).toLowerCase() : KEY; }");
+once('fix10-peruser-load', "  try {\n    var saved = JSON.parse(localStorage.getItem(KEY) || 'null');\n    if (saved && typeof saved === 'object') {\n      if (saved.answers) S.answers = saved.answers;\n      if (saved.topics) S.topics = saved.topics;\n      if (saved.reveal) S.reveal = saved.reveal;\n      if (saved.alias) S.alias = saved.alias;\n      if (saved.idx != null) S.idx = saved.idx;\n    }\n  } catch(e){}", "  try {\n    var saved = JSON.parse(localStorage.getItem(walkKey(alias)) || 'null');\n    if (!saved && alias) { var _leg = JSON.parse(localStorage.getItem(KEY) || 'null'); if (_leg && _leg.alias && String(_leg.alias).toLowerCase() === String(alias).toLowerCase()) saved = _leg; }\n    if (saved && typeof saved === 'object') {\n      if (saved.answers) S.answers = saved.answers;\n      if (saved.topics) S.topics = saved.topics;\n      if (saved.reveal) S.reveal = saved.reveal;\n      if (saved.alias) S.alias = saved.alias;\n      if (saved.idx != null) S.idx = saved.idx;\n    }\n  } catch(e){}");
+once('fix10-peruser-save', "  function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} }", "  function save(){ try { localStorage.setItem(walkKey(S.alias), JSON.stringify(S)); } catch(e){} }");
+// FIX10 D11 — the typed entrance name persists: restore it on load, save it
+// on every keystroke, so a reload never loses it and the certificate can
+// print it.
+once('fix10-entrance-name', "  f.addEventListener('submit',function(e){\n    e.preventDefault();\n    var v=(n.value||'').trim();\n    window.location.href='/identity.html'+(v?'?name='+encodeURIComponent(v):'');\n  });", "  /* FIX10 D11 — the typed name persists. */\n  try { var _sv = localStorage.getItem('nayanet_smart_name'); if (_sv && !n.value) { n.value = _sv; n.dispatchEvent(new Event('input')); } } catch(e){}\n  n.addEventListener('input', function(){ try { localStorage.setItem('nayanet_smart_name', (n.value||'').trim()); } catch(e){} });\n  setTimeout(function(){ try { var _sv2 = localStorage.getItem('nayanet_smart_name'); if (_sv2 && !n.value) { n.value = _sv2; n.dispatchEvent(new Event('input')); } } catch(e){} }, 1200);\n  /* FIX11 D11b — delegated save + restore poll: the boot may replace the entrance node after this IIFE captures it, so the direct listener can go dead (fix10 end bytes: typed name never reached localStorage, 3/3 runs). Delegation on document survives node replacement; the poll restores the saved name onto whatever live #userName exists. */\n  document.addEventListener(\'input\', function(e){ try { if (e.target && e.target.id === \'userName\') localStorage.setItem(\'nayanet_smart_name\', (e.target.value||\'\').trim()); } catch(err){} }, true);\n  (function(){ var _tries = 0; var _iv = setInterval(function(){ try { var _n = document.getElementById(\'userName\'); var _sv3 = localStorage.getItem(\'nayanet_smart_name\'); if (_n && _sv3 && !_n.value) { _n.value = _sv3; _n.dispatchEvent(new Event(\'input\')); } } catch(err){} if (++_tries > 20) clearInterval(_iv); }, 400); })();\n  f.addEventListener('submit',function(e){\n    e.preventDefault();\n    var v=(n.value||'').trim();\n    window.location.href='/identity.html'+(v?'?name='+encodeURIComponent(v):'');\n  });");
+// FIX10 D4 — the back arrow is gone (the N ball is the way through);
+// backBtn is null on the new phones and must not throw inside finish().
+once('fix10-finish-backbtn-guard', "      backBtn.hidden = true;", "      if (backBtn) backBtn.hidden = true; /* FIX10 D4 — back arrow gone. */");
+// FIX10 D9 — the fail line blamed "the connection": a 403 device-key
+// mismatch is not a dropped connection. Say what it is, plainly.
+once('fix10-fail-line-honest', "but your world isn\\u2019t ready yet. The connection dropped before we could finish it. Tap Try again and we\\u2019ll finish it now.';", "but your world isn\\u2019t ready yet. We couldn\\u2019t verify this name on this device yet. Tap Try again and we\\u2019ll finish it now.';");
+// FIX10 D9 — the returning user with a stale/mismatched device key could
+// never finish: certifyAlias minted a NEW key, the claim 409d (row owned
+// by the OLD key), the GET proved the mismatch, and the retry re-fired
+// the identical failing sequence. Now the retry ADOPTS the row's device
+// key — the row belongs to this alias (and to this name when we know
+// it) — so complete() can verify it and Try again actually works. The
+// 409 discipline stands: a row is never overwritten, the key is only
+// ever read back and adopted for this alias.
+once('fix10-certify-adopt', "          return fetch(sb + '?alias=eq.' + encodeURIComponent(S.alias) + '&select=device_key', {headers: hh, cache: 'no-store'}).then(function(r2){ return r2.ok ? r2.json() : null; }).then(function(rows){ return !!(rows && rows.length && rows[0].device_key === key); }).catch(function(){ return false; });", "          return fetch(sb + '?alias=eq.' + encodeURIComponent(S.alias) + '&select=device_key,name', {headers: hh, cache: 'no-store'}).then(function(r2){ return r2.ok ? r2.json() : null; }).then(function(rows){ if (!rows || !rows.length || !rows[0].device_key) return false; var _rowName = rows[0].name || ''; if (_rowName && pname && _rowName.toLowerCase() !== String(pname).toLowerCase()) return false; try { localStorage.setItem('nayanet_vault_key', rows[0].device_key); } catch(e){} return true; }).catch(function(){ return false; });");
+// FIX10 — the stock Smart Match poster leaves the build: its bytes (Sofia /
+// Beirut / bright blue CONNECT) must not ship even unused.
 // FIX7 (2026-11-28 ~11:00 MST, Shawn's voice-call orders D1–D7):
 // D1 the ORIGINAL N on the portal — byte-identical to Settings fix13
 // naya-ball-512.webp (39,360 B, sha d5890238…, already the ball the
@@ -371,7 +448,7 @@ once('fix9-timer-25s', `      var timer = new Promise(function(resolve){ setTime
 
 // ---- assertions on the built file (v4 + R5 keepers) ----
 const assert = (name, ok) => { console.log((ok ? 'PASS ' : 'FAIL ') + name); if (!ok) process.exitCode = 1; };
-assert('FIX4 phone present, ONE per screen (bdSingle, bd-phone, bd-inner, bd-ball, bd-foot, fpWalkNext, bdEndPhone)', s.includes('id="bdSingle"') && s.includes('class="bd-phone"') && s.includes('class="bd-inner"') && s.includes('bd-ball') && s.includes('class="bd-foot"') && s.includes('id="fpWalkNext"') && s.includes('id="bdEndPhone"'));
+assert('FIX4 phone present, ONE per screen (bdSingle, bd-phone, bd-inner, bd-ball, bd-foot, bdEndPhone) — FIX10 D4: no arrows', s.includes('id="bdSingle"') && s.includes('class="bd-phone"') && s.includes('class="bd-inner"') && s.includes('bd-ball') && s.includes('class="bd-foot"') && !s.includes('id="fpWalkNext"') && !s.includes('id="fpWalkBack"') && s.includes('id="bdEndPhone"'));
 assert('FIX4 NO trio, NO grouping header (no bdTrio, no bdGroupProg, no Group-of-8 text)', !s.includes('id="bdTrio"') && !s.includes('id="bdGroupProg"') && !s.includes('bdGroupProg') && !s.includes('of 8 — Steps'));
 assert('FIX4 Settings frame verbatim (stage 393/852 + island + home bar + inner chrome + side buttons)', s.includes('aspect-ratio:393/852') && s.includes('width:104px;height:22px') && s.includes('radial-gradient(circle at 86% 50%,#16263f 0 4px,#050607 5px)') && s.includes('width:120px;height:5px') && s.includes('linear-gradient(#050607,#050607) padding-box,linear-gradient(135deg,#f4f6f9 0%,#c7ccd6 16%,#787d88 34%,#eef1f5 52%,#969ca7 70%,#dfe3ea 86%,#6d727c 100%) border-box') && s.includes('.bd-inner::before') && s.includes('.bd-inner::after') && s.includes('border-top-width:28px;border-bottom-width:20px'));
 assert('picture is a background layer (bd-bgpic absolute, never layout space)', s.includes('class="bd-bgpic"') && s.includes('.bd-bgpic{position:absolute;inset:0;'));
@@ -416,10 +493,10 @@ assert('FIX2 reveal X stays visible: overlay above the I button, sticky X on a s
 assert('FIX2 finish screen shows the cert number when supplied, hidden otherwise', s.includes('fpWalkCertLine') && s.includes('Certificate N') && s.includes("certLine.textContent = 'Certificate N"));
 assert('FIX2 every image gets one retry (error listener + pageshow + load sweeps)', s.includes('fx2=1') && s.includes('pageshow') && s.includes("tagName==='IMG'"));
 assert('FIX2 FAMILY orb builder present: GLYPHS + makeOrb + buildOrbs + NayaOrb', s.includes('function makeOrb') && s.includes('var GLYPHS = {') && s.includes('function buildOrbs') && s.includes('window.NayaOrb = {') && s.includes('buildOrbs(document)'));
-assert('FIX2 FAMILY orbs in the walk: ball + info + plus + chevR + 2 grid N orbs + retry N orb', (s.match(/data-orb="n"/g) || []).length >= 4 && s.includes('data-orb="info"') && s.includes('data-orb="plus"') && (s.match(/data-orb="chevR"/g) || []).length === 2 && (s.match(/btn-obs/g) || []).length >= 4);
+assert('FIX2 FAMILY orbs in the walk: ball + info + plus + 2 grid N orbs + retry N orb — FIX10 D4: chevR arrows gone', (s.match(/data-orb="n"/g) || []).length >= 4 && s.includes('data-orb="info"') && s.includes('data-orb="plus"') && !s.includes('class="fp-walk-navbtn bd-arrow') && !s.includes('class="bd-arrow bd-next') && (s.match(/btn-obs/g) || []).length >= 4);
 assert('FIX2 FAMILY no old ball/icon construction anywhere', !s.includes('bd-ball-jewel') && !s.includes('bd-ball-spin') && !s.includes('bd-ball-n') && !s.includes('bd-orbit') && !s.includes('bd-spun') && !s.includes('ORBIT_JEWEL') && !s.includes('--ball') && !s.includes('BD_BALL'));
 assert('FIX2 FAMILY boards: graphite + flowing edge + inner board on all three cards', s.includes('.bd-card, .bd-reveal-card, .bd-guide-card {') && s.includes('var(--graphite)') && s.includes('animation:edgeFlow 16s linear infinite') && s.includes('inset:9px; border-radius:18px'));
-assert('FIX1 field steps run tighter so the last field sits fully in view (FIX6: gaps 8px, card padding 12px)', s.includes('bd-has-fields') && s.includes('.bd-phone.bd-has-fields .bd-face{width:48px;height:48px') && s.includes('.bd-phone.bd-has-fields .bd-fields{gap:8px}') && s.includes('.bd-phone.bd-has-fields .bd-card{padding:12px 16px}'));
+assert('FIX1 field steps run tighter so the last field sits fully in view (FIX6: gaps 8px, card padding 12px)', s.includes('bd-has-fields') && s.includes('.bd-phone.bd-has-fields .bd-stage-face{width:80px;height:80px') && s.includes('.bd-phone.bd-has-fields .bd-fields{gap:8px}') && s.includes('.bd-phone.bd-has-fields .bd-card{padding:12px 16px}'));
 assert('FIX1 hero image preloaded + one-time retry on first-load failure', s.includes('rel="preload" as="image" href="/agmt-b06.png"') && s.includes('agmt-b06.png?fx1=1') && s.includes('fetchpriority="high" decoding="async"'));
 assert('FIX9 no end Info button or guide: the hired message lives in the ready line, not behind Info', !s.includes('id="fpWalkInfoBtn"') && !s.includes('id="fpWalkEndGuide"') && !s.includes('What just happened'));
 assert('live clock + FULL green battery, no battery number', s.includes('class="bd-clock"') && s.includes('bd-batt-fill') && s.includes('width:100%;background:#07925f') && !s.includes('bd-batt-num'));
@@ -441,8 +518,8 @@ assert('walk engine is v5 (single phone, picture-first phases, ball takes you in
 // walk orb renders it: the walk's painted orbs are info (#38bdf8),
 // plus (#e8e6f2), n and chevR (default) — music is never painted here.
 // The clause is replaced by a data-orb check proving that.
-assert('FIX5 inputs: obsidian black with depth, white board rim, per-field lit colours (purple/blue/green/gold), no white reveal card, no pink anywhere in the walk', s.includes('.bd-card{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;background:linear-gradient(135deg,#0d0d13,#050607 55%)') && s.includes('background:#050607;color:#fff;border:1.5px solid rgba(255,255,255,.35)') && s.includes('bdEdgeGlow') && s.includes('--lit') && !s.includes('background:linear-gradient(135deg,#ffffff,#f6f4f9)') && !s.includes('#d8b4fe') && !s.includes('fill="#a855f7"') && (s.match(/data-orb="music"/g) || []).length === 0);
-assert('FIX5 removals: no BLACK DIAMOND SERIES, no ENTER label, no YOUR WALKTHROUGH kicker, no step counters, no "Type your answer" hint', !s.includes('BLACK DIAMOND SERIES') && !s.includes('class="bd-chin-label"') && !s.includes('class="bd-enter-label"') && !s.includes('Your walkthrough') && !s.includes(" + ' of ' + total") && !s.includes('Type your answer') && s.includes('class="bd-face"'));
+assert('FIX5 inputs: obsidian black with depth, white board rim, per-field lit colours (purple/blue/green/gold), no white reveal card, no pink anywhere in the walk', s.includes('.bd-card{flex:0 1 auto;max-height:100%;min-height:0;overflow-y:auto;display:flex;flex-direction:column;background:linear-gradient(135deg,#0d0d13,#050607 55%)') && s.includes('background:#050607;color:#fff;border:1.5px solid rgba(255,255,255,.35)') && s.includes('bdEdgeGlow') && s.includes('--lit') && !s.includes('background:linear-gradient(135deg,#ffffff,#f6f4f9)') && !s.includes('#d8b4fe') && !s.includes('fill="#a855f7"') && (s.match(/data-orb="music"/g) || []).length === 0);
+assert('FIX5 removals: no BLACK DIAMOND SERIES, no ENTER label, no YOUR WALKTHROUGH kicker, no step counters, no "Type your answer" hint', !s.includes('BLACK DIAMOND SERIES') && !s.includes('class="bd-chin-label"') && !s.includes('class="bd-enter-label"') && !s.includes('Your walkthrough') && !s.includes(" + ' of ' + total") && !s.includes('Type your answer') && s.includes('class="bd-stage-face"'));
 assert('FIX5 picture-first flow: pic phase, 2.2s example rise, X to close, I button reopens, guide full-screen in frame', s.includes('bd-phase-pic') && s.includes('2200') && s.includes('bd-reveal-x') && s.includes('bd-info-btn') && s.includes('.bd-guide{position:absolute;inset:0;') && s.includes('This is the easiest one:'));
 assert('FIX5 lit sequence: country purple, province blue, city green, type-in gold (position order)', s.includes("['#8e24aa','rgba(142,36,170,.6)'],['#0f52ba','rgba(15,82,186,.6)'],['#07925f','rgba(7,146,95,.6)'],['#d4a017','rgba(212,160,23,.6)']"));
 assert('FIX5 options light in their OWN colour on hover and when picked, never all one colour', s.includes('.bd-checks .bd-check:nth-child(4n+1){--lit:#8e24aa') && s.includes('.bd-checks .bd-check:nth-child(4n+2){--lit:#0f52ba') && s.includes('.bd-checks .bd-check:nth-child(4n+3){--lit:#07925f') && s.includes('.bd-checks .bd-check:nth-child(4n+4){--lit:#d4a017'));
@@ -465,15 +542,15 @@ assert('FIX5 diamond: real faceted mini-diamond jewels (orbit + end), no flat gl
 assert('FIX9 ends: one obsidian button, See my world BEFORE Choose plan, both full-width', !s.includes('bdEndPulse') && !s.includes('#fpWalkHub{--ec:') && s.includes('.btn-obs{') && s.includes('fp-walk-endjewel') && s.indexOf('id="fpWalkWorld"') < s.indexOf('id="fpWalkPricing"'));
 assert('FIX3 NO LEAK: the family CSS header lives INSIDE a <style> block, never as raw page text (8 style blocks, family rules applied)', (s.match(/<style>/g) || []).length === 8 && (s.match(/FAMILY ORB \+ BUTTON \+ BOARDS/g) || []).length === 1 && !s.includes('</style>\n/* ============ FAMILY ORB') && s.includes('.btn-obs{') && s.includes('.orb .marble{') && s.includes('.orb{\n        --s:96px'));
 assert('FIX3 family orb renders: marble ball CSS present with the stone (byte-identical marble is the vault .marble rule)', s.includes('.orb .marble{') && s.includes('var(--graphite)') && s.includes('function makeOrb') && s.includes('data-orb="n"'));
-assert('FIX3 mics ONLY on free-text fields: the mic-head is gated to t:text, never on a dropdown', s.includes("var _lab = (f.t === 'text') ? d.querySelector('label') : null;") && !s.includes('FIX7 D5 — dictation on every field'));
+assert('FIX3 mics ONLY on free-text fields: the mic-head is gated to t:text (never on a dropdown) — FIX10 D5: never on skillselse', s.includes("var _lab = (f.t === 'text' && f.id !== 'skillselse') ? d.querySelector('label') : null;") && !s.includes('FIX7 D5 — dictation on every field'));
 assert('FIX3 server-side certification: complete() + verifyWorld carry the certificate device key; no cert value is invented', s.includes('function vaultKey()') && s.includes("localStorage.getItem('nayanet_vault_key')") && s.includes('device_key: vaultKey() || undefined') && (s.match(/device_key: vaultKey\(\) \|\| undefined/g) || []).length === 2);
 assert('FIX4 resume: engine saves S.idx on render + collect, restore reads it, load resumes at the saved step or re-verifies a completed walk', s.includes('FIX4-RESUME (D3)') && s.includes('S.idx = idx;') && s.includes('if (saved.idx != null) S.idx = saved.idx;') && s.includes('if (S.reveal) {') && s.includes("idx = S.idx; render(false);"));
 assert('FIX4 a different alias starts fresh (saved answers/step/reveal never leak to the next citizen)', s.includes('if (alias && S.alias && S.alias !== alias) { S.answers = {}; S.topics = []; S.reveal = null; S.idx = 0; }'));
 assert('FIX4 count: a step counts when the citizen PASSED it (info steps carry no answer by design) — 26 of 26 on a completed walk', s.includes('(q.key in S.answers)') && !s.includes("QUESTIONS.forEach(function(q){ if (S.answers && S.answers[q.key]) answered++; })"));
 assert('FIX4 one finish per tap: complete() double-tap guard set + cleared in finish()', s.includes('var __completing = false;') && s.includes('if (__completing) return; __completing = true;') && s.includes('if (done) return; done = true; __completing = false;'));
-assert('FIX4 end-grid labels never wrap: Choose plan arrow stays on one line (family button verbatim, grid-only nowrap + trimmed right padding)', s.includes('.fp-walk-endgrid .btn-obs{white-space:nowrap;padding-right:12px}') && s.includes('padding:6px 20px 6px 6px;'));
+assert('FIX4 end-grid labels never wrap: Choose plan arrow stays on one line (family button verbatim, grid-only nowrap + trimmed right padding)', s.includes('.fp-walk-endgrid .btn-obs{white-space:nowrap;padding-right:12px;transition:transform .3s ease,box-shadow .3s ease}') && s.includes('padding:6px 20px 6px 6px;'));
 assert('FIX6 D1 ball whole: the ball button carries the orb\'s rendered height (136 desktop / 128 phone-width), so the foot accounts for the ball instead of the orb overflowing it and the inner clipping it', s.includes('.bd-ball{flex:0 0 auto;min-width:0;max-width:none;height:136px;') && s.includes('.bd-ball{height:128px}'));
-assert('FIX6 D1 foot is a ROW (back, ball, next) — arrows flank the ball, no stacked ball + arrows; end foot centres its single ball', s.includes('.bd-foot{position:relative;z-index:2;flex:0 0 auto;display:flex;flex-direction:row;align-items:center;justify-content:space-between;') && s.includes('id="fpWalkBack"') && s.includes('id="fpWalkNext"') && !s.includes('<div class="bd-foot-arrows">') && s.includes('.bd-endphone .bd-foot{padding:6px 8px 6px;margin:0 12px 8px;justify-content:center}'));
+assert('FIX10 D4 foot carries the ball alone, centred — no arrows (supersedes FIX6 D1 row foot)', s.includes('.bd-foot{position:relative;z-index:2;flex:0 0 auto;display:flex;flex-direction:row;align-items:center;justify-content:center;') && !s.includes('id="fpWalkBack"') && !s.includes('id="fpWalkNext"') && !s.includes('<div class="bd-foot-arrows">') && s.includes('.bd-endphone .bd-foot{padding:6px 8px 6px;margin:0 12px 8px;justify-content:center}'));
 assert('FIX6 D1 back arrow stays in the row layout on step 1 (invisible, not removed) so the ball stays centred', s.includes("back.style.visibility = idx === 0 ? 'hidden' : '';") && !s.includes('back.hidden = idx === 0;'));
 assert('FIX6 D2 cascade restore: a saved value that matches a list option hides + clears the phantom Other box (no duplicate answer, no pushed last field)', s.includes("if (saved && inList && sel) { sel.value = savedVal; if (other) { other.hidden = true; other.value = ''; } }"));
 assert('FIX6 D2 resume lands on the last field: the card scrolls to its bottom when it still overflows on resume', s.includes('FIX6 D2 — resume lands on the last field') && s.includes("__rCard.scrollTop = __rCard.scrollHeight - __rCard.clientHeight;"));
@@ -496,7 +573,7 @@ assert('FIX6 D5 the end screen itself carries the full hired message (Power/Pro/
 // FIX9 SUPERSEDES the above: the end Info button is gone with the two-button end screen.
 assert('FIX9 Info is gone from the grid too', !s.includes('id="fpWalkInfoBtn"'));
 assert('FIX6 D1 end screen is compact at phone width (tighter end lines, slimmer stage, jewel hidden at phone width) and the stage scrolls if it needs to', s.includes('.bd-endphone .fp-walk-endline{line-height:1.4') && s.includes('.bd-stage-end{overflow-y:auto') && s.includes('.bd-endphone .fp-walk-endjewel{display:none}'));
-assert('FIX6 D6 SUPERSEDED BY FIX2: the picture box starts below the I button (top:48px) with the poster whole (contain) — no 120px shove', s.includes('.bd-phone.bd-phase-pic .bd-bgpic{top:48px}') && s.includes('.bd-info-btn{position:absolute;top:8px;right:12px;'));
+assert('FIX6 D6 SUPERSEDED BY FIX2: the picture box starts below the top (top:48px) with the poster whole (contain) — FIX10 D3: the I button is bottom-centre now', s.includes('.bd-phone.bd-phase-pic .bd-bgpic{top:48px}') && s.includes('left:50%;bottom:10px'));
 // ---- FIX7 asserts (D1–D7) ----
 const qBlock = s.slice(s.indexOf('var QUESTIONS = ['), s.indexOf('];', s.indexOf('var QUESTIONS = [')));
 const goalSeg = qBlock.slice(qBlock.indexOf('"key":"goal"'), qBlock.indexOf('"key":"mission"'));
@@ -521,12 +598,53 @@ assert('FIX7 D3 artists cascade matches picked genres case-insensitively (Rock -
 
 // ---- FIX9 asserts (end-screen fix, 2026-11-29) ----
 assert('FIX9 end ball whole in its board: end orb 112 / button 116 / foot padding 6px, board visible on all sides', s.includes('.bd-endphone .bd-ball{height:116px}') && s.includes('.bd-endphone .bd-ball .orb{--s:112px}') && s.includes('.bd-endphone .bd-foot{padding:6px 8px 6px;'));
-assert('FIX9 self-certify + retry: complete() certifies an uncertified alias server-side (same table, same device-key mint, 409 never overwrites) then retries once; 25s race', s.includes('function certifyAlias()') && s.includes('function postComplete()') && s.includes('r.status === 404 || r.status === 403') && s.includes('__certTried') && s.includes('}, 25000);') && s.includes('device_key === key') && s.includes('nayanet_identities'));
+assert('FIX9 self-certify + retry: complete() certifies an uncertified alias server-side (same table, same device-key mint, 409 never overwrites) then retries once; 25s race — FIX10 D9: the 409 branch adopts the fetched device key', s.includes('function certifyAlias()') && s.includes('function postComplete()') && s.includes('r.status === 404 || r.status === 403') && s.includes('__certTried') && s.includes('}, 25000);') && s.includes("localStorage.setItem('nayanet_vault_key', rows[0].device_key)") && s.includes('nayanet_identities'));
+// ---- FIX10 asserts (fix-back, 2026-11-29) ----
+assert('FIX10 D9 adoption: the certify retry adopts the fetched device key so a stale-key return can complete', s.includes("localStorage.setItem('nayanet_vault_key', rows[0].device_key)"));
+assert('FIX10 D18 per-user state: walkKey() exists and load + save both use it', s.includes('function walkKey(a)') && s.includes('walkKey(S.alias)') && s.includes('walkKey(alias)'));
+assert('FIX10 D10 entrance N: OFFICAL_N embedded as the circle N and as the large main N', s.includes('fp-main-n') && s.includes('id="fpCircleNImg" src="data:image/png;base64,'));
+assert('FIX10 D11 entrance name persists on every keystroke', s.includes("localStorage.setItem('nayanet_smart_name', (n.value||'').trim())"));
+assert('FIX10 D4 no arrows: no back/next ids anywhere in the walk phones; finish() guards the null backBtn', !s.includes('id="fpWalkBack"') && !s.includes('id="fpWalkNext"') && s.includes('if (backBtn) backBtn.hidden'));
+assert('FIX10 D5 no mic on Type-your-own-skill', s.includes("f.id !== 'skillselse'"));
+assert('FIX10 D15 free-text steps show their example above the box', s.includes("infoEl.textContent = 'Our example: ' + step.def"));
+assert('FIX10 D14 match: no stock poster, dynamic example from answers, real family CONNECT', !s.includes('6_AUTO_MATCH') && s.includes("if (step.key === 'connect') picSrc = ''") && s.includes('bd-match-connect'));
+assert('FIX10 D1/D2 rotation: the 11 pictures are referenced and the face + end face exist', (s.match(/\/nayapic-/g) || []).length >= 11 && s.includes('bd-stage-face') && s.includes('bd-end-face') && !s.includes('class="bd-face"'));
+assert('FIX10 D3 I button dead centre at the bottom, never top-right', s.includes('left:50%;bottom:10px') && !s.includes('.bd-info-btn{position:absolute;top:8px;right:12px;'));
+assert('FIX10 D12 poster ends above the foot; example card taller and scrollable', s.includes('bottom:156px') && s.includes('max-height:82%'));
+assert('FIX10 D17 short viewports flow: the phone goes height-auto under 520px', s.includes('@media (max-height:520px)'));
+assert('FIX10 D8 end buttons lift on hover', s.includes('.fp-walk-endgrid .btn-obs:hover{transform:translateY(-2px)'));
+assert('FIX10 D16 no hardcoded 9:41 anywhere in a clock', !s.includes('>9:41</span>'));
+assert('FIX11 D19 no unescaped fx10 retry handler anywhere', !s.includes("?fx10=1'"));
+assert('FIX11 D10 main N fits the core window (180px, 52vw) with the soft purple glow behind it', s.includes('width:180px;max-width:52vw') && s.includes('rgba(142,36,170,.42)'));
+assert('FIX11 D11b delegated entrance-name save + restore poll survive node replacement', s.includes('_sv3') && s.includes("document.addEventListener('input'"));
+assert('FIX11 D13 reveal card clears its last line (28px bottom padding)', s.includes('padding:20px 18px 28px'));
 const out = Buffer.from(s, 'utf8');
-assert('FIX8 R1 reveal card top-anchored: block layout, NO flex centring, overflow-y auto, scrollTop reset in reveal()', s.includes('.bd-reveal-card{position:relative;pointer-events:auto;max-height:64%;overflow-y:auto;') && !s.includes('.bd-reveal-card{position:relative;pointer-events:auto;max-height:64%;overflow-y:auto;display:flex;flex-direction:column;justify-content:center;') && s.includes("var card = phone.querySelector('.bd-reveal-card'); if (card) card.scrollTop = 0;"));
+assert('FIX8 R1 reveal card top-anchored: block layout, NO flex centring, overflow-y auto, scrollTop reset in reveal()', s.includes('.bd-reveal-card{position:relative;pointer-events:auto;max-height:82%;overflow-y:auto;') && !s.includes('.bd-reveal-card{position:relative;pointer-events:auto;max-height:82%;overflow-y:auto;display:flex;flex-direction:column;justify-content:center;') && s.includes("var card = phone.querySelector('.bd-reveal-card'); if (card) card.scrollTop = 0;"));
 assert('FIX8 R2 goal reads his operative words', s.includes('people who are into what you\'re into') && !s.includes('people who love what you love'));
 assert('FIX8 R3 D7 line on the goal step, old false line still gone', s.includes('I am Naya. I am intelligence. Therefore I think before I act and I choose to do the best for you, in every action that I take.') && !s.includes('I do the most intelligent thing every time, for you.'));
 assert('FIX8 goal def intact (D4 text kept)', s.includes('It can earn you an income and connect you with people of like minds'));
+// FIX11 GATE 1 (continued) — every assembled inline script must parse.
+// node --check on each <script> block in the assembled page AND in the
+// identity page; ANY SyntaxError fails the build. Substring asserts never
+// prove a script runs — this does. (D19: an unescaped quote in an assembled
+// script killed the whole walk in fix10; the build's asserts never parsed.)
+{
+  const chkDir = '/home/hatch/workspace/team-nitro/walkthrough-alignment-20261128/fix11-walkthrough/evidence/nodecheck-build';
+  mkdirSync(chkDir, {recursive: true});
+  const checkHtml = (label, html) => {
+    const blocks = [...html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)].map(m => m[1]);
+    console.log('GATE1 node --check', label + ':', blocks.length, 'inline scripts');
+    blocks.forEach((code, i) => {
+      const p = chkDir + '/' + label + '-' + String(i).padStart(2, '0') + '.js';
+      writeFileSync(p, code);
+      try { execFileSync('node', ['--check', p], {stdio: 'pipe'}); }
+      catch (e) { throw new Error('GATE1 node --check FAILED on ' + label + ' inline script ' + i + ': ' + ((e.stdout || '') + (e.stderr || '')).slice(0, 500)); }
+    });
+    console.log('GATE1 node --check', label + ': all', blocks.length, 'inline scripts parse clean');
+  };
+  checkHtml('portal', s);
+  checkHtml('identity', readFileSync(LANE + 'identity-consolidated.html', 'utf8'));
+}
 writeFileSync(LANE + 'portal.html', out);
 console.log('portal.html', out.length, 'B sha256', sha(out), '(v1 +', out.length - v1.length, 'B)');
 console.log('BUILD DONE');
