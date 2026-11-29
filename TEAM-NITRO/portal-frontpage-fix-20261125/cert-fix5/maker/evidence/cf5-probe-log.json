@@ -1,0 +1,671 @@
+{
+  "phone": {
+    "sysClock": 0,
+    "clockDot": 0,
+    "dateWordsInFace": [],
+    "utcInFace": false,
+    "timeInFace": false,
+    "certTitle": {
+      "x": 19,
+      "y": 231,
+      "w": 352,
+      "h": 76,
+      "cx": 195,
+      "cy": 269,
+      "color": "rgb(255, 255, 255)",
+      "fontSize": "28px",
+      "borderColor": "rgb(255, 255, 255)",
+      "display": "block",
+      "flexDirection": "row"
+    },
+    "seal": {
+      "x": 159,
+      "y": 99,
+      "w": 72,
+      "h": 72,
+      "cx": 195,
+      "cy": 135,
+      "color": "rgb(255, 255, 255)",
+      "fontSize": "16px",
+      "borderColor": "rgb(255, 255, 255)",
+      "display": "block",
+      "flexDirection": "row"
+    },
+    "sealWrap": {
+      "x": 159,
+      "y": 99,
+      "w": 72,
+      "h": 72,
+      "cx": 195,
+      "cy": 135,
+      "color": "rgb(255, 255, 255)",
+      "fontSize": "16px",
+      "borderColor": "rgb(255, 255, 255)",
+      "display": "block",
+      "flexDirection": "row"
+    },
+    "sealImg": {
+      "x": 131,
+      "y": 85,
+      "w": 129,
+      "h": 100,
+      "cx": 195,
+      "cy": 135,
+      "color": "rgb(255, 255, 255)",
+      "fontSize": "16px",
+      "borderColor": "rgb(255, 255, 255)",
+      "display": "block",
+      "flexDirection": "row"
+    },
+    "sealImgNatural": {
+      "w": 393,
+      "h": 306,
+      "complete": true
+    },
+    "sealImgTransform": "matrix(1, 0, 0, 1, -64.3672, -50.1172)",
+    "sealImgAnim": {
+      "name": "none",
+      "dur": "0s"
+    },
+    "orbit": {
+      "x": 145,
+      "y": 85,
+      "w": 101,
+      "h": 101,
+      "cx": 195,
+      "cy": 135,
+      "color": "rgb(255, 255, 255)",
+      "fontSize": "16px",
+      "borderColor": "rgb(255, 255, 255) rgb(142, 36, 170) rgba(0, 0, 0, 0) rgba(0, 0, 0, 0)",
+      "display": "block",
+      "flexDirection": "row"
+    },
+    "orbitAnim": {
+      "name": "seal-orbit-spin",
+      "dur": "60s"
+    },
+    "orbitTransform": "matrix(0.987416, 0.158143, -0.158143, 0.987416, 0, 0)",
+    "emblem": {
+      "x": 141,
+      "y": 617,
+      "w": 108,
+      "h": 120,
+      "cx": 195,
+      "cy": 677,
+      "color": "rgb(255, 255, 255)",
+      "fontSize": "16px",
+      "borderColor": "rgb(255, 255, 255)",
+      "display": "block",
+      "flexDirection": "row"
+    },
+    "emblemNatural": {
+      "w": 256,
+      "h": 284,
+      "complete": true
+    },
+    "infoBtn": {
+      "x": 173,
+      "y": 557,
+      "w": 44,
+      "h": 44,
+      "cx": 195,
+      "cy": 579,
+      "color": "rgb(255, 255, 255)",
+      "fontSize": "25px",
+      "borderColor": "rgb(255, 255, 255)",
+      "display": "block",
+      "flexDirection": "row"
+    },
+    "footRow": {
+      "x": 141,
+      "y": 557,
+      "w": 108,
+      "h": 180,
+      "cx": 195,
+      "cy": 647,
+      "color": "rgb(255, 255, 255)",
+      "fontSize": "16px",
+      "borderColor": "rgb(255, 255, 255)",
+      "display": "flex",
+      "flexDirection": "column"
+    },
+    "frameStone": 0,
+    "footerBar": 0,
+    "enterBtn": {
+      "x": 19,
+      "y": 472,
+      "w": 352,
+      "h": 69,
+      "cx": 195,
+      "cy": 506,
+      "color": "rgb(255, 255, 255)",
+      "fontSize": "14px",
+      "borderColor": "rgb(7, 146, 95)",
+      "display": "flex",
+      "flexDirection": "row"
+    },
+    "aliasWrap": {
+      "x": 19,
+      "y": 395,
+      "w": 352,
+      "h": 57,
+      "cx": 195,
+      "cy": 423,
+      "color": "rgb(255, 255, 255)",
+      "fontSize": "16px",
+      "borderColor": "rgba(255, 255, 255, 0.85)",
+      "display": "flex",
+      "flexDirection": "row"
+    },
+    "aliasInputVisible": true,
+    "localStorageKeys": [],
+    "scrollW": 390,
+    "clientW": 390,
+    "faceText": "CERTIFICATE OF THE COLLECTIVE AGREEMENT\n\nThis certifies that\n\nENTER\ni",
+    "pageErrors": [
+      "Failed to load resource: net::ERR_CERT_AUTHORITY_INVALID",
+      "Failed to load resource: the server responded with a status of 404 ()",
+      "Failed to load resource: net::ERR_CERT_AUTHORITY_INVALID"
+    ],
+    "failedReqs": [
+      "https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=Marcellu",
+      "https://dahisasgpfvziswqvmvm.supabase.co/rest/v1/nayanet_identities?alias=eq.shawn&select=alias,name,device_key,created_"
+    ],
+    "orbitTimed": {
+      "t0": {
+        "orbitAngle": 9.8,
+        "orbitTransform": "matrix(0.985409, 0.170202, -0.170202, 0.985409, 0, 0)",
+        "imgAngle": 0.0,
+        "imgUpright": true
+      },
+      "t10": {
+        "orbitAngle": 72.9,
+        "orbitTransform": "matrix(0.294081, 0.955781, -0.955781, 0.294081, 0, 0)",
+        "imgAngle": 0.0,
+        "imgUpright": true
+      },
+      "t20": {
+        "orbitAngle": 134.1,
+        "orbitTransform": "matrix(-0.69585, 0.718188, -0.718188, -0.69585, 0, 0)",
+        "imgAngle": 0.0,
+        "imgUpright": true
+      }
+    },
+    "orbitSpinning": true,
+    "typing": {
+      "displayName": {
+        "x": 19,
+        "y": 326,
+        "w": 352,
+        "h": 52,
+        "cx": 195,
+        "text": "Shawn",
+        "hidden": false
+      },
+      "nameText": "Shawn",
+      "nameVisible": true,
+      "nameScrollW": 352,
+      "nameClientW": 352,
+      "aliasInputValue": "Shawn",
+      "status": {
+        "x": 195,
+        "y": 445,
+        "w": 0,
+        "h": 0,
+        "cx": 195,
+        "text": "",
+        "hidden": false
+      },
+      "linkLine": {
+        "x": 19,
+        "y": 447,
+        "w": 352,
+        "h": 42,
+        "cx": 195,
+        "text": "Smart Linkshawn.nayanet.app",
+        "hidden": false
+      },
+      "mailLine": {
+        "x": 19,
+        "y": 491,
+        "w": 352,
+        "h": 42,
+        "cx": 195,
+        "text": "Secure Smart Mail IDshawn",
+        "hidden": false
+      },
+      "aliasWrap": {
+        "x": 19,
+        "y": 388,
+        "w": 352,
+        "h": 57,
+        "cx": 195,
+        "text": "\n          \n        ",
+        "hidden": false
+      },
+      "enterBtn": {
+        "x": 19,
+        "y": 533,
+        "w": 352,
+        "h": 69,
+        "cx": 195,
+        "text": "\n          \n          \n            ENTER\n          \n        ",
+        "hidden": false
+      },
+      "enterBorder": "rgb(7, 146, 95)",
+      "plaque": {
+        "x": 0,
+        "y": 50,
+        "w": 390,
+        "h": 758
+      },
+      "viewport": {
+        "w": 390,
+        "h": 844
+      }
+    },
+    "privacyOpen": {
+      "hidden": false,
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "text": "Claim your smart name \u2014 one person, one route, forever.\n\nYour alias is your Smart Link, your Smart Mail, and your identity in NayaNET. It\u2019s private by default, shared only by your consent. We don\u2019t sell your data, we don\u2019t read your messages, we don\u2019t listen to your calls, and we don\u2019t keep your data. This is a truly private, secure collective intelligence network.\n\n\u00d7"
+    },
+    "privacyClosedHidden": true,
+    "certSim": {
+      "regaliaText": "CERTIFICATE N\u00ba\u00a0000927\n\u00b7\nCERTIFIED",
+      "emblem": {
+        "x": 141,
+        "y": 663,
+        "w": 108,
+        "h": 120,
+        "cx": 195,
+        "bottom": 783
+      },
+      "infoBtn": {
+        "x": 173,
+        "y": 602,
+        "w": 44,
+        "h": 44,
+        "cx": 195,
+        "bottom": 646
+      },
+      "footRow": {
+        "x": 141,
+        "y": 603,
+        "w": 108,
+        "h": 180,
+        "cx": 195,
+        "bottom": 783
+      },
+      "enterBtn": {
+        "x": 19,
+        "y": 518,
+        "w": 352,
+        "h": 69,
+        "cx": 195,
+        "bottom": 587
+      },
+      "name": {
+        "x": 118,
+        "y": 304,
+        "w": 154,
+        "h": 52,
+        "cx": 195,
+        "bottom": 356
+      },
+      "status": {
+        "x": 48,
+        "y": 378,
+        "w": 294,
+        "h": 22,
+        "cx": 195,
+        "bottom": 400
+      },
+      "plaque": {
+        "w": 390,
+        "h": 758,
+        "bottom": 808
+      },
+      "viewportH": 844,
+      "scrollW": 390,
+      "clientW": 390,
+      "docScrollH": 844
+    }
+  },
+  "desk": {
+    "sysClock": 0,
+    "clockDot": 0,
+    "dateWordsInFace": [],
+    "utcInFace": false,
+    "timeInFace": false,
+    "certTitle": {
+      "x": 251,
+      "y": 260,
+      "w": 937,
+      "h": 54,
+      "cx": 720,
+      "cy": 287,
+      "color": "rgb(255, 255, 255)",
+      "fontSize": "40px",
+      "borderColor": "rgb(255, 255, 255)",
+      "display": "block",
+      "flexDirection": "row"
+    },
+    "seal": {
+      "x": 669,
+      "y": 91,
+      "w": 102,
+      "h": 102,
+      "cx": 720,
+      "cy": 142,
+      "color": "rgb(255, 255, 255)",
+      "fontSize": "16px",
+      "borderColor": "rgb(255, 255, 255)",
+      "display": "block",
+      "flexDirection": "row"
+    },
+    "sealWrap": {
+      "x": 669,
+      "y": 91,
+      "w": 102,
+      "h": 102,
+      "cx": 720,
+      "cy": 142,
+      "color": "rgb(255, 255, 255)",
+      "fontSize": "16px",
+      "borderColor": "rgb(255, 255, 255)",
+      "display": "block",
+      "flexDirection": "row"
+    },
+    "sealImg": {
+      "x": 629,
+      "y": 71,
+      "w": 182,
+      "h": 142,
+      "cx": 720,
+      "cy": 142,
+      "color": "rgb(255, 255, 255)",
+      "fontSize": "16px",
+      "borderColor": "rgb(255, 255, 255)",
+      "display": "block",
+      "flexDirection": "row"
+    },
+    "sealImgNatural": {
+      "w": 393,
+      "h": 306,
+      "complete": true
+    },
+    "sealImgTransform": "matrix(1, 0, 0, 1, -91.1875, -71)",
+    "sealImgAnim": {
+      "name": "none",
+      "dur": "0s"
+    },
+    "orbit": {
+      "x": 651,
+      "y": 73,
+      "w": 137,
+      "h": 137,
+      "cx": 720,
+      "cy": 142,
+      "color": "rgb(255, 255, 255)",
+      "fontSize": "16px",
+      "borderColor": "rgb(255, 255, 255) rgb(142, 36, 170) rgba(0, 0, 0, 0) rgba(0, 0, 0, 0)",
+      "display": "block",
+      "flexDirection": "row"
+    },
+    "orbitAnim": {
+      "name": "seal-orbit-spin",
+      "dur": "60s"
+    },
+    "orbitTransform": "matrix(0.984198, 0.177071, -0.177071, 0.984198, 0, 0)",
+    "emblem": {
+      "x": 652,
+      "y": 668,
+      "w": 135,
+      "h": 150,
+      "cx": 720,
+      "cy": 743,
+      "color": "rgb(255, 255, 255)",
+      "fontSize": "16px",
+      "borderColor": "rgb(255, 255, 255)",
+      "display": "block",
+      "flexDirection": "row"
+    },
+    "emblemNatural": {
+      "w": 256,
+      "h": 284,
+      "complete": true
+    },
+    "infoBtn": {
+      "x": 698,
+      "y": 608,
+      "w": 44,
+      "h": 44,
+      "cx": 720,
+      "cy": 630,
+      "color": "rgb(255, 255, 255)",
+      "fontSize": "25px",
+      "borderColor": "rgb(255, 255, 255)",
+      "display": "block",
+      "flexDirection": "row"
+    },
+    "footRow": {
+      "x": 652,
+      "y": 608,
+      "w": 135,
+      "h": 210,
+      "cx": 720,
+      "cy": 713,
+      "color": "rgb(255, 255, 255)",
+      "fontSize": "16px",
+      "borderColor": "rgb(255, 255, 255)",
+      "display": "flex",
+      "flexDirection": "column"
+    },
+    "frameStone": 0,
+    "footerBar": 0,
+    "enterBtn": {
+      "x": 490,
+      "y": 523,
+      "w": 460,
+      "h": 69,
+      "cx": 720,
+      "cy": 558,
+      "color": "rgb(255, 255, 255)",
+      "fontSize": "14px",
+      "borderColor": "rgb(7, 146, 95)",
+      "display": "flex",
+      "flexDirection": "row"
+    },
+    "aliasWrap": {
+      "x": 490,
+      "y": 446,
+      "w": 460,
+      "h": 57,
+      "cx": 720,
+      "cy": 475,
+      "color": "rgb(255, 255, 255)",
+      "fontSize": "16px",
+      "borderColor": "rgba(255, 255, 255, 0.85)",
+      "display": "flex",
+      "flexDirection": "row"
+    },
+    "aliasInputVisible": true,
+    "localStorageKeys": [],
+    "scrollW": 1440,
+    "clientW": 1440,
+    "faceText": "CERTIFICATE OF THE COLLECTIVE AGREEMENT\n\nThis certifies that\n\nENTER\ni",
+    "pageErrors": [
+      "Failed to load resource: net::ERR_CERT_AUTHORITY_INVALID",
+      "Failed to load resource: net::ERR_CERT_AUTHORITY_INVALID"
+    ],
+    "failedReqs": [
+      "https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=Marcellu",
+      "https://dahisasgpfvziswqvmvm.supabase.co/rest/v1/nayanet_identities?alias=eq.shawn&select=alias,name,device_key,created_"
+    ],
+    "orbitTimed": {
+      "t0": {
+        "orbitAngle": 10.8,
+        "orbitTransform": "matrix(0.982289, 0.187374, -0.187374, 0.982289, 0, 0)",
+        "imgAngle": 0.0,
+        "imgUpright": true
+      },
+      "t10": {
+        "orbitAngle": 72.8,
+        "orbitTransform": "matrix(0.295755, 0.955264, -0.955264, 0.295755, 0, 0)",
+        "imgAngle": 0.0,
+        "imgUpright": true
+      },
+      "t20": {
+        "orbitAngle": 133.7,
+        "orbitTransform": "matrix(-0.690814, 0.723033, -0.723033, -0.690814, 0, 0)",
+        "imgAngle": 0.0,
+        "imgUpright": true
+      }
+    },
+    "orbitSpinning": true,
+    "typing": {
+      "displayName": {
+        "x": 260,
+        "y": 365,
+        "w": 920,
+        "h": 64,
+        "cx": 720,
+        "text": "Shawn",
+        "hidden": false
+      },
+      "nameText": "Shawn",
+      "nameVisible": true,
+      "nameScrollW": 920,
+      "nameClientW": 920,
+      "aliasInputValue": "Shawn",
+      "status": {
+        "x": 720,
+        "y": 499,
+        "w": 0,
+        "h": 0,
+        "cx": 720,
+        "text": "",
+        "hidden": false
+      },
+      "linkLine": {
+        "x": 490,
+        "y": 505,
+        "w": 460,
+        "h": 50,
+        "cx": 720,
+        "text": "Smart Linkshawn.nayanet.app",
+        "hidden": false
+      },
+      "mailLine": {
+        "x": 490,
+        "y": 559,
+        "w": 460,
+        "h": 50,
+        "cx": 720,
+        "text": "Secure Smart Mail IDshawn",
+        "hidden": false
+      },
+      "aliasWrap": {
+        "x": 490,
+        "y": 440,
+        "w": 460,
+        "h": 57,
+        "cx": 720,
+        "text": "\n          \n        ",
+        "hidden": false
+      },
+      "enterBtn": {
+        "x": 490,
+        "y": 611,
+        "w": 460,
+        "h": 69,
+        "cx": 720,
+        "text": "\n          \n          \n            ENTER\n          \n        ",
+        "hidden": false
+      },
+      "enterBorder": "rgb(7, 146, 95)",
+      "plaque": {
+        "x": 0,
+        "y": 52,
+        "w": 1440,
+        "h": 848
+      },
+      "viewport": {
+        "w": 1440,
+        "h": 900
+      }
+    },
+    "privacyOpen": {
+      "hidden": false,
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "text": "Claim your smart name \u2014 one person, one route, forever.\n\nYour alias is your Smart Link, your Smart Mail, and your identity in NayaNET. It\u2019s private by default, shared only by your consent. We don\u2019t sell your data, we don\u2019t read your messages, we don\u2019t listen to your calls, and we don\u2019t keep your data. This is a truly private, secure collective intelligence network.\n\n\u00d7"
+    },
+    "privacyClosedHidden": true,
+    "certSim": {
+      "regaliaText": "CERTIFICATE N\u00ba\u00a0000927\n\u00b7\nCERTIFIED",
+      "emblem": {
+        "x": 693,
+        "y": 835,
+        "w": 54,
+        "h": 60,
+        "cx": 720,
+        "bottom": 895
+      },
+      "infoBtn": {
+        "x": 698,
+        "y": 783,
+        "w": 44,
+        "h": 44,
+        "cx": 720,
+        "bottom": 827
+      },
+      "footRow": {
+        "x": 693,
+        "y": 783,
+        "w": 54,
+        "h": 112,
+        "cx": 720,
+        "bottom": 895
+      },
+      "enterBtn": {
+        "x": 490,
+        "y": 698,
+        "w": 460,
+        "h": 69,
+        "cx": 720,
+        "bottom": 767
+      },
+      "name": {
+        "x": 624,
+        "y": 377,
+        "w": 192,
+        "h": 64,
+        "cx": 720,
+        "bottom": 441
+      },
+      "status": {
+        "x": 573,
+        "y": 456,
+        "w": 294,
+        "h": 22,
+        "cx": 720,
+        "bottom": 478
+      },
+      "plaque": {
+        "w": 1440,
+        "h": 848,
+        "bottom": 900
+      },
+      "viewportH": 900,
+      "scrollW": 1440,
+      "clientW": 1440,
+      "docScrollH": 900
+    }
+  }
+}
