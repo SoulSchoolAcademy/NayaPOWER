@@ -5176,6 +5176,56 @@ try {
   #screen-slide .ib-layer-body{padding-top:30px!important}
 }
 </style>
+<style id="reports-alignment-fix10-css">
+/* DAILY REPORTS FIX10 (2026-11-29). Additive only.
+   (R1) THIRD LINE WHOLE AT 390 (fix9 checker O1): the third visible line's
+   glyph bottom sat 3px below the paragraph window. Reclaim 4px from the board
+   padding (10px -> 8px top/bottom) at phone widths; the flex chain hands the
+   pixels to the paragraph. Desktop untouched.
+   (R2) STRIP SCROLL CUE: the 390 strip is a scroll-snap carousel — the edge
+   cards read as sliced, not as peeks. A soft edge fade on the week bar marks
+   the cut as a scroll cue, so a half-visible card reads as "more that way". */
+@media (max-width: 900px) {
+  #slideTextCenter .rp5-sec-board { padding-top: 8px !important; padding-bottom: 8px !important; }
+}
+#rpWeekBar { -webkit-mask-image: linear-gradient(90deg, transparent, #000 22px, #000 calc(100% - 22px), transparent) !important;
+  mask-image: linear-gradient(90deg, transparent, #000 22px, #000 calc(100% - 22px), transparent) !important; }
+</style>
+<script id="reports-alignment-fix10-js">
+/* DAILY REPORTS FIX10 (2026-11-29). Additive only.
+   (R3) LITERAL ** RENDERED AS BOLD: the report text carries markdown bold
+   ("**This report is filed on GitHub and verified; it is not yet ...**")
+   and the section paragraph renders the asterisks literally. The vault text
+   is NOT touched — this is a display transform only: after every render it
+   rewrites the DISPLAYED section text's (.rp5-sec-text) **...** pairs as <b>...</b>. The source
+   strings keep their ** exactly as filed. Runs on load and on every render
+   change (MutationObserver on #slideTextCenter); the fit routine refills
+   textContent on each step, so the transform re-applies after it. No loop:
+   after a transform the paragraph's textContent holds no '**'. */
+(function(){'use strict';
+  function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function fixStars(){
+    try{
+      var els = document.querySelectorAll('#slideTextCenter .rp5-sec-text, .rp5-sec-board .rp5-sec-text, #slideTextCenter .ib-layer-body p, .rp5-sec-board p');
+      for(var i=0;i<els.length;i++){
+        var p = els[i], t = p.textContent;
+        if(!t || t.indexOf('**') < 0) continue;
+        p.innerHTML = esc(t).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
+      }
+    }catch(e){}
+  }
+  window.__fix10stars = fixStars;
+  fixStars();
+  try{
+    var tc = document.getElementById('slideTextCenter');
+    if(tc && window.MutationObserver){
+      var mo = new MutationObserver(function(){ setTimeout(fixStars, 0); });
+      mo.observe(tc, { childList: true, subtree: true, characterData: true });
+    }
+  }catch(e){}
+  document.addEventListener('click', function(){ setTimeout(fixStars, 350); }, true);
+})();
+</script>
 </body>
 <script id="reports-align-fix5-js-20261128">
 /* REPORTS ALIGN FIX5 (2026-11-28) — Shawn's orders 2026-11-28 ~09:35-09:44 MST.
