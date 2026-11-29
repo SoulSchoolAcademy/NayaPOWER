@@ -16328,9 +16328,11 @@ function paintOrb(orb, color){
 .nm-toggle-dock .nm-toggle .nm-toggle-btn[aria-pressed="true"][data-tempo="chat"]{background:radial-gradient(circle at 28% 22%,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 26%),radial-gradient(circle at 72% 74%,rgba(216,108,255,.9) 0%,rgba(216,108,255,0) 42%),radial-gradient(circle at 62% 30%,rgba(142,36,170,.85) 0%,rgba(142,36,170,0) 48%),radial-gradient(130% 130% at 30% 20%,#d86cff 0%,#8e24aa 45%,#2a0a33 100%)!important;border-color:#ffffff!important;box-shadow:inset 0 2px 0 rgba(255,255,255,.6),inset 0 -6px 14px rgba(0,0,0,.55),0 0 18px -4px rgba(142,36,170,.85),0 0 10px rgba(255,255,255,.35),0 12px 26px rgba(0,0,0,.65)!important;}
 .nm-toggle-dock .nm-toggle .nm-toggle-btn[aria-pressed="true"][data-tempo="mail"]{background:radial-gradient(circle at 28% 22%,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 26%),radial-gradient(circle at 72% 74%,rgba(91,157,255,.9) 0%,rgba(91,157,255,0) 42%),radial-gradient(circle at 62% 30%,rgba(15,82,186,.85) 0%,rgba(15,82,186,0) 48%),radial-gradient(130% 130% at 30% 20%,#5b9dff 0%,#0f52ba 45%,#04122e 100%)!important;border-color:#ffffff!important;box-shadow:inset 0 2px 0 rgba(255,255,255,.6),inset 0 -6px 14px rgba(0,0,0,.55),0 0 18px -4px rgba(15,82,186,.85),0 0 10px rgba(255,255,255,.35),0 12px 26px rgba(0,0,0,.65)!important;}
 
-/* --- D8: compose view clears the dock (56px bottom pad) + shorter textarea at phone width. --- */
-#fx23-mid #fx23-view-compose{padding-bottom:56px!important;}
-@media (max-width:560px){ #fx23-mid #fx23-view-compose textarea{min-height:120px!important;} }
+/* --- D8 v3: the compose SEND must clear the dock in BOTH view states (view top 75 and
+   view top 190 — the top flips run to run). v1/v2's padding-bottom cannot lift an in-flow
+   button inside a fixed-height view, and the 120px textarea min-height pushed SEND DOWN.
+   Both are removed; the natural content height governs, and the attach scroll (JS below)
+   keeps SEND in view after an attach lands. --- */
 
 /* --- D9: fast card reveal — fx28-ready beats the fix24 hidden gate (same specificity, later wins). --- */
 .fx2-card.fx28-ready,.nm-card.fx28-ready{visibility:visible!important;}
@@ -16441,9 +16443,11 @@ document.addEventListener('click', function(ev){
   var body = ta ? ta.value.trim() : '';
   if(!body) return;
   var to = sel ? sel.value : 'Like Minds';
+  var toCount = 0;
+  try{ var opt = sel && sel.options ? sel.options[sel.selectedIndex] : null; var m = opt && (opt.textContent || '').match(/\((\d+)\s*contacts?\)/); if(m) toCount = parseInt(m[1], 10); }catch(e){}
   var sendBody = body + ((window.__fx23 && window.__fx23.attached) ? '\n[Attachment: ' + window.__fx23.attached + ']' : '');
   var subj = sendBody.split('\n')[0].slice(0, 60) || 'Hello';
-  fx28Send = {at: Date.now(), body: body, sendBody: sendBody, subj: subj, to: to, pre: fx28Count(subj, sendBody), done: false};
+  fx28Send = {at: Date.now(), body: body, sendBody: sendBody, subj: subj, to: to, toCount: toCount, pre: fx28Count(subj, sendBody), done: false, finalMsg: null};
   window.__fx28.sends++;
 }, true);
 setInterval(function(){
@@ -16456,7 +16460,10 @@ setInterval(function(){
   var landed = fx28Count(fx28Send.subj, fx28Send.sendBody) - fx28Send.pre;
   if(landed > 0){
     fx28Send.done = true;
-    var msg = '✓ Sent to ' + landed + ' recipient' + (landed === 1 ? '' : 's') + '.';
+    var msg = (fx28Send.to === 'Like Minds' && fx28Send.toCount > 0)
+      ? ('✓ Sent to Like Minds (' + fx28Send.toCount + ' contacts).')
+      : ('✓ Sent to ' + landed + ' recipient' + (landed === 1 ? '' : 's') + '.');
+    fx28Send.finalMsg = msg;
     fx28SetStatus(msg, 6000);
     var note = $('#fx23-note');
     if(note) note.textContent = msg;
@@ -16469,6 +16476,12 @@ setInterval(function(){
     if(sel){ try{ sel.value = 'Like Minds'; }catch(e){} }
   } else if(age > 12000){
     fx28Send.done = true;
+  }
+  /* The base can re-assert its modal error AFTER we correct the status (seen live:
+     corrected at ~6s, error back by ~9s). Re-assert the truth until the 12s window ends. */
+  if(fx28Send.done && fx28Send.finalMsg && age <= 12000 && s && /Pick at least one recipient/.test(s.textContent || '')){
+    fx28SetStatus(fx28Send.finalMsg, 6000);
+    var note2 = $('#fx23-note'); if(note2) note2.textContent = fx28Send.finalMsg;
   }
 }, 200);
 
