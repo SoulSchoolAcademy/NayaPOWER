@@ -1,0 +1,56 @@
+[
+ {
+  "ev": "F_hub_loaded",
+  "base": "Change cover\nNaya Academy\nAI Masterclass\nFast Action Club\n\u2726\n0\npts\n\u2726\nFix\nTogether we grow\ni\n\u2709\nMessage\n\u25c9\nAbout\n\u25a6\nCalendar\n\u2699\nSkills\n\u25c8\nConnections\n\u2197\nInvite\n\u21c4\nShare\nSettings\n\u2726\nNaya Power\nADD\nMAIL\nACTIVITY\nWORLDS\nECOSYSTEM\nCONNECT\n\u25b4"
+ },
+ {
+  "ev": "F_btn_found",
+  "label": "About",
+  "text_matches": 4
+ },
+ {
+  "ev": "F_hub_inner",
+  "label": "About",
+  "how": "js-click-fallback",
+  "url": "https://naya-proof-host.nayapower.workers.dev/?file=TEAM-NITRO%2Fhub-unified-20261124%2Fr23%2Fhub-unified-R23-CANDIDATE.html&ref=hub-unified-20261124-r23&cb=5a1dfdec45ec66a704fe324b7d8a1ba8986304cd&co",
+  "text": "Change cover\nNaya Academy\nAI Masterclass\nFast Action Club\n\u2726\n0\npts\n\u2726\nF\nN\nFix\nTogether we grow\ni\nMessage\nAbout\nCalendar\nSkills\nConnections\nInvite\nShare\nSettings\nNaya Power\nAbout \u2014 Fix\n\u2190 Back to the Hub\nF\nFix\n\nTogether we grow\n\nThis is the Hub, your one home: the cover and menu above, the feed below. Naya Academy, AI Masterclass, and the Fast Action Club are featured on the cover.\n\nWhat you told Naya about yourself:\n\nName: Fix\n\nSmart name: fix12c1\n\nCertificate: No. 1009\n\nFrom: Canada\n\nAge: Under 18\n\nGender: Male\n\nFaith: Christianity\n\nBackground: Black\n\nLanguage: English\n\nSkills: Technology, Fix12 answer\n\nNAYANET\nINTELLIGENT HUB\nWHERE YOU GO\nHub\nDashboard\nPersonal\n\u25be\nBusiness / Work\n\u25be\nYour World\n\u25be\nSmart Worlds\nIntel Today\nYour Reports\nSmart Growth\nIntelligent Library\nYour Connections\nPRIVATE BY DEFAULT\nSHARED BY CHOICE\nCOLLECTIVE BY CONSENT\n\u25a4\nFeed\nLife with Naya\n\u201cNayaNET \u2014 create, learn and grow together\u201d\nGood evening, Fix.\n\nSunday, November 29, 2026\n8:07:20 PM\n\nWe share value and intelligence and connect you with like minds.\n\n\u00d7\nCOLLECTIVE\nPERSONAL\nACTIVITY\n+\n\u24d8\nAll\n\u22ef\nThe Intelligent Internet\n\u22ef\nAI Is Hiring\n\u22ef\nNayaNET / Naya\n\u22ef\nSmart Notes / Learn in a Minute\n\u22ef\nThe Private Network / Your Vault\n\u22ef\nAmbassador\n\u22ef\nStart Here\n\u22ef\nThe Intelligence\n\u22ef\nYour Tools\n\u22ef\nSmart Connect\n\u22ef\nThe Ecosystem\n\u22ef\nGovernance\n\u22ef\nSystem And Business\n\u22ef\nOperations\n\u22ef\nDesign\n\u22ef\nBuild\n\u22ef\nProof\n\u22ef\nIdentity And Decision\n\u22ef\nLaw\n\u22ef\nLesson\n\u22ef\nSystem\n\u22ef\nVision\n\u22ef\nReport\n\u22ef\nPrivacy\n\u22ef\nPersonal\n\u22ef\nHub\n\u22ef\nCalendar\n\u22ef\nDecision\n\u22ef\nNaya Notes\n\u22ef\nWi"
+ },
+ {
+  "ev": "shot_ERR",
+  "path": "chk12f-hub-about-390.png",
+  "err": "Page.screenshot: Timeout 20000ms exceeded.\nCall log:\n  - taking page screenshot\n    - disabled all CSS animations\n"
+ },
+ {
+  "ev": "F_hub_inner_ERR",
+  "label": "About",
+  "err": "Page.go_back: Timeout 15000ms exceeded.\nCall log:\n  - waiting for navigation until \"load\"\n"
+ },
+ {
+  "ev": "F_btn_found",
+  "label": "Settings",
+  "text_matches": 1
+ },
+ {
+  "ev": "F_hub_inner",
+  "label": "Settings",
+  "how": "js-click-fallback",
+  "url": "https://naya-proof-host.nayapower.workers.dev/?file=TEAM-NITRO%2Fhub-unified-20261124%2Fr23%2Fhub-unified-R23-CANDIDATE.html&ref=hub-unified-20261124-r23&cb=5a1dfdec45ec66a704fe324b7d8a1ba8986304cd&na",
+  "text": "Change cover\nNaya Academy\nAI Masterclass\nFast Action Club\n\u2726\n0\npts\n\u2726\nF\nN\nFix\nTogether we grow\ni\nMessage\nAbout\nCalendar\nSkills\nConnections\nInvite\nShare\nSettings\nNaya Power\nSettings\n\u2190 Back to the Hub\nNAYANET\nINTELLIGENT HUB\nWHERE YOU GO\nHub\nDashboard\nPersonal\n\u25be\nBusiness / Work\n\u25be\nYour World\n\u25be\nSmart Worlds\nIntel Today\nYour Reports\nSmart Growth\nIntelligent Library\nYour Connections\nPRIVATE BY DEFAULT\nSHARED BY CHOICE\nCOLLECTIVE BY CONSENT\n\u25a4\nFeed\nLife with Naya\n\u201cNayaNET \u2014 create, learn and grow together\u201d\nGood evening, Fix.\n\nSunday, November 29, 2026\n8:08:34 PM\n\nWe share value and intelligence and connect you with like minds.\n\n\u00d7\nCOLLECTIVE\nPERSONAL\nACTIVITY\n+\n\u24d8\nAll\n\u22ef\nThe Intelligent Internet\n\u22ef\nAI Is Hiring\n\u22ef\nNayaNET / Naya\n\u22ef\nSmart Notes / Learn in a Minute\n\u22ef\nThe Private Network / Your Vault\n\u22ef\nAmbassador\n\u22ef\nStart Here\n\u22ef\nThe Intelligence\n\u22ef\nYour Tools\n\u22ef\nSmart Connect\n\u22ef\nThe Ecosystem\n\u22ef\nGovernance\n\u22ef\nSystem And Business\n\u22ef\nOperations\n\u22ef\nDesign\n\u22ef\nBuild\n\u22ef\nProof\n\u22ef\nIdentity And Decision\n\u22ef\nLaw\n\u22ef\nLesson\n\u22ef\nSystem\n\u22ef\nVision\n\u22ef\nReport\n\u22ef\nPrivacy\n\u22ef\nPersonal\n\u22ef\nHub\n\u22ef\nCalendar\n\u22ef\nDecision\n\u22ef\nNaya Notes\n\u22ef\nWisdom\n\u22ef\nCorrection\n\u22ef\nActivation\n\u22ef\nDirection\n\u22ef\nDesign Law\n\u22ef\nVerification\n\u22ef\nGo\n\u22ef\nEfficiency\n\u22ef\nVault\n\u22ef\nFuture\n\u22ef\nLoop\n\u22ef\nAdoption\n\u22ef\nMerge\n\u22ef\nMerges\n\u22ef\nMoat\n\u22ef\nDeploy\n\u22ef\nLearning\n\u22ef\nAlignment\n\u22ef\nDashboard\n\u22ef\nNaming\n\u22ef\nIntelligent\n\u22ef\nConnections\n\u22ef\nProcess\n\u22ef\nNavigation\n\u22ef\nSmart\n\u22ef\nAgreement\n\u22ef\nOrder\n\u22ef\nIdentity\n\u22ef\nCharge\n\u22ef\nNews\n\u22ef\nOnboarding\n\u22ef\nEarning\n\u22ef\nSystem Intelligence\n\u22ef\nAuto-Match\n\u22ef\nAmbassador\n\u22ef\nPricing-Levels\n\u22ef\nWelcome-Series\n"
+ },
+ {
+  "ev": "shot_ERR",
+  "path": "chk12f-hub-settings-390.png",
+  "err": "Page.screenshot: Timeout 20000ms exceeded.\nCall log:\n  - taking page screenshot\n    - disabled all CSS animations\n  - wa"
+ },
+ {
+  "ev": "F_hub_inner_ERR",
+  "label": "Settings",
+  "err": "Page.go_back: Timeout 15000ms exceeded.\nCall log:\n  - waiting for navigation until \"load\"\n"
+ },
+ {
+  "ev": "F_errors",
+  "pageerrors": [
+   "Failed to execute 'appendChild' on 'Node': Unexpected token '?'"
+  ]
+ }
+]

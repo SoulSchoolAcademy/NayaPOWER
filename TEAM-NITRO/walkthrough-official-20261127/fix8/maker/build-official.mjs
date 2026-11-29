@@ -362,7 +362,8 @@ once('fix9-timer-25s', `      var timer = new Promise(function(resolve){ setTime
   const nUri = 'data:image/png;base64,' + nBuf.toString('base64');
   console.log('fix10 OFFICAL_N', nBuf.length, 'B sha256', sha(nBuf).slice(0, 12));
   once('fix10-circle-n-src', '<img id="fpCircleNImg" alt="The red N — a raised glass ball with a gold N">', '<img id="fpCircleNImg" src="' + nUri + '" alt="The red N — a raised glass ball with a gold N">');
-  once('fix10-main-n', '<div class="presence" id="presence">Naya Welcomes You</div>', '<div class="fp-main-n" style="text-align:center;padding:10px 0 0;background:radial-gradient(circle at 50% 55%, rgba(142,36,170,.42), rgba(142,36,170,.14) 55%, transparent 72%)"><img src="' + nUri + '" alt="N — the N ball" style="width:180px;max-width:52vw;height:auto;display:inline-block;filter:drop-shadow(0 8px 24px rgba(0,0,0,.6))"></div>\n          <div class="presence" id="presence">Naya Welcomes You</div>');
+  once('fix10-main-n', '<div class="presence" id="presence">Naya Welcomes You</div>', '<div class="fp-main-n" style="text-align:center;padding:10px 0 0;background:radial-gradient(circle at 50% 55%, rgba(142,36,170,.42), rgba(142,36,170,.14) 55%, transparent 72%)"><img src="' + nUri + '" alt="N — the N ball" style="width:120px;max-width:32vw;height:auto;display:inline-block;filter:drop-shadow(0 8px 24px rgba(0,0,0,.6))"></div>\n          <div class="presence" id="presence">Naya Welcomes You</div>');
+  once('fix11-enter-btn-fit', '#entryForm .enter{margin-top:6px;height:37px}', '#entryForm .enter{margin-top:6px;height:37px;padding:0 12px} /* FIX11 W19 — the Enter pill overflowed its 184px container (207px) and its corners were sliced by the circle; tighter padding keeps it inside the container on one line. */');
   once('fix10-circle-n-guard', "if (circleImg) circleImg.src = ball.src;", "/* FIX10 D10 — the circle N keeps its OFFICAL_N src from the markup: the old copy from the corner ball overwrote it with a different image (and with an empty src when the corner had none). */");
 }
 // FIX10 D18 — walk state is PER-USER, keyed by alias: one global slot let
@@ -375,7 +376,7 @@ once('fix10-peruser-save', "  function save(){ try { localStorage.setItem(KEY, J
 // FIX10 D11 — the typed entrance name persists: restore it on load, save it
 // on every keystroke, so a reload never loses it and the certificate can
 // print it.
-once('fix10-entrance-name', "  f.addEventListener('submit',function(e){\n    e.preventDefault();\n    var v=(n.value||'').trim();\n    window.location.href='/identity.html'+(v?'?name='+encodeURIComponent(v):'');\n  });", "  /* FIX10 D11 — the typed name persists. */\n  try { var _sv = localStorage.getItem('nayanet_smart_name'); if (_sv && !n.value) { n.value = _sv; n.dispatchEvent(new Event('input')); } } catch(e){}\n  n.addEventListener('input', function(){ try { localStorage.setItem('nayanet_smart_name', (n.value||'').trim()); } catch(e){} });\n  setTimeout(function(){ try { var _sv2 = localStorage.getItem('nayanet_smart_name'); if (_sv2 && !n.value) { n.value = _sv2; n.dispatchEvent(new Event('input')); } } catch(e){} }, 1200);\n  /* FIX11 D11b — delegated save + restore poll: the boot may replace the entrance node after this IIFE captures it, so the direct listener can go dead (fix10 end bytes: typed name never reached localStorage, 3/3 runs). Delegation on document survives node replacement; the poll restores the saved name onto whatever live #userName exists. */\n  document.addEventListener(\'input\', function(e){ try { if (e.target && e.target.id === \'userName\') localStorage.setItem(\'nayanet_smart_name\', (e.target.value||\'\').trim()); } catch(err){} }, true);\n  (function(){ var _tries = 0; var _iv = setInterval(function(){ try { var _n = document.getElementById(\'userName\'); var _sv3 = localStorage.getItem(\'nayanet_smart_name\'); if (_n && _sv3 && !_n.value) { _n.value = _sv3; _n.dispatchEvent(new Event(\'input\')); } } catch(err){} if (++_tries > 20) clearInterval(_iv); }, 400); })();\n  f.addEventListener('submit',function(e){\n    e.preventDefault();\n    var v=(n.value||'').trim();\n    window.location.href='/identity.html'+(v?'?name='+encodeURIComponent(v):'');\n  });");
+once('fix10-entrance-name', "  f.addEventListener('submit',function(e){\n    e.preventDefault();\n    var v=(n.value||'').trim();\n    window.location.href='/identity.html'+(v?'?name='+encodeURIComponent(v):'');\n  });", "  /* FIX10 D11 — the typed name persists. */\n  try { var _sv = localStorage.getItem('nayanet_smart_name'); if (_sv && !n.value) { n.value = _sv; n.dispatchEvent(new Event('input')); } } catch(e){}\n  n.addEventListener('input', function(){ try { localStorage.setItem('nayanet_smart_name', (n.value||'').trim()); } catch(e){} });\n  setTimeout(function(){ try { var _sv2 = localStorage.getItem('nayanet_smart_name'); if (_sv2 && !n.value) { n.value = _sv2; n.dispatchEvent(new Event('input')); } } catch(e){} }, 1200);\n  /* FIX11 D11b — delegated save + restore poll: the boot may replace the entrance node after this IIFE captures it, so the direct listener can go dead (fix10 end bytes: typed name never reached localStorage, 3/3 runs). Delegation on document survives node replacement; the poll restores the saved name onto whatever live #userName exists. */\n  document.addEventListener(\'input\', function(e){ try { if (e.target && e.target.id === \'userName\') localStorage.setItem(\'nayanet_smart_name\', (e.target.value||\'\').trim()); } catch(err){} }, true);\n  (function(){ var _tries = 0; var _iv = setInterval(function(){ try { var _n = document.getElementById(\'userName\'); var _sv3 = localStorage.getItem(\'nayanet_smart_name\'); if (_n && _sv3 && !_n.value && !window.__n4typed) { _n.value = _sv3; window.__n4restoring = true; _n.dispatchEvent(new Event(\'input\')); window.__n4restoring = false; clearInterval(_iv); } /* FIX12 N4 — restore until it lands, never after the user types. */ } catch(err){} if (++_tries > 225) clearInterval(_iv); /* FIX12 N4 — 8s -> 90s cap. */ }, 400); })();\n  f.addEventListener('submit',function(e){\n    e.preventDefault();\n    var v=(n.value||'').trim();\n    window.location.href='/identity.html'+(v?'?name='+encodeURIComponent(v):'');\n  });");
 // FIX10 D4 — the back arrow is gone (the N ball is the way through);
 // backBtn is null on the new phones and must not throw inside finish().
 once('fix10-finish-backbtn-guard', "      backBtn.hidden = true;", "      if (backBtn) backBtn.hidden = true; /* FIX10 D4 — back arrow gone. */");
@@ -610,16 +611,50 @@ assert('FIX10 D15 free-text steps show their example above the box', s.includes(
 assert('FIX10 D14 match: no stock poster, dynamic example from answers, real family CONNECT', !s.includes('6_AUTO_MATCH') && s.includes("if (step.key === 'connect') picSrc = ''") && s.includes('bd-match-connect'));
 assert('FIX10 D1/D2 rotation: the 11 pictures are referenced and the face + end face exist', (s.match(/\/nayapic-/g) || []).length >= 11 && s.includes('bd-stage-face') && s.includes('bd-end-face') && !s.includes('class="bd-face"'));
 assert('FIX10 D3 I button dead centre at the bottom, never top-right', s.includes('left:50%;bottom:10px') && !s.includes('.bd-info-btn{position:absolute;top:8px;right:12px;'));
-assert('FIX10 D12 poster ends above the foot; example card taller and scrollable', s.includes('bottom:156px') && s.includes('max-height:82%'));
+assert('FIX10 D12 poster ends above the foot; example card taller and scrollable', s.includes('bottom:156px') && s.includes('max-height:none;flex:1 1 auto') /* FIX12 — reveal card fills the overlay now (was 82% cap) */);
 assert('FIX10 D17 short viewports flow: the phone goes height-auto under 520px', s.includes('@media (max-height:520px)'));
 assert('FIX10 D8 end buttons lift on hover', s.includes('.fp-walk-endgrid .btn-obs:hover{transform:translateY(-2px)'));
 assert('FIX10 D16 no hardcoded 9:41 anywhere in a clock', !s.includes('>9:41</span>'));
+// FIX12 — portal-v1 once-patches (N2 + N4). portal-v1.html is NEVER edited
+// directly: the build pins its sha (v1 base). These transform the assembled
+// string, like every earlier fix round.
+once('fix12-deed-guard', `  if (!stage || !portal || !content || !sentence || !reader) return;`, `  if (!stage || !portal || !content || !sentence) return; /* FIX12 N2 — #fpDeedReader does not exist in this document, so requiring it bailed the whole move and the deed sentence stayed in the circle, clipping Enter by 40px. The reader is optional now, looked up lazily in place(). */`);
+once('fix12-deed-move-reader', `        stage.insertBefore(reader, sentence.nextSibling);`, `        if (reader) stage.insertBefore(reader, sentence.nextSibling);`);
+once('fix12-deed-move-back-reader', `        content.insertBefore(reader, returning);`, `        if (reader) content.insertBefore(reader, returning);`);
+once('fix12-portal-288', `  .portal{width:min(72vw,248px);height:min(72vw,248px)}`, `  .portal{width:min(72vw,288px);height:min(72vw,288px)} /* FIX12 N2 — 248 -> 288: with the deed sentence moved out, the stack (~276px) fits the circle and Enter sits whole inside it. */`);
+once('fix12-n4-early', `})();
+</script>
+<div class="returning" id="returningView" hidden>`, `})();
+</script>
+<script>
+/* FIX12 N4 — EARLY delegated entrance-name save + restore: runs at parse time, right after the entry form, long before the 33 MB walk script parses. A name typed in the first seconds is saved; the restore poll runs until the live node carries the saved name (90s cap, clears on success) and never re-restores after the user types. The later _sv3 poll stays as a backup. */
+(function(){
+  try {
+    document.addEventListener('input', function(e){ try { if (e.target && e.target.id === 'userName') { if (!window.__n4restoring) window.__n4typed = true; localStorage.setItem('nayanet_smart_name', (e.target.value || '').trim()); } } catch(err){} }, true);
+    var _n4t = 0;
+    var _n4iv = setInterval(function(){ _n4t++;
+      try { var _n = document.getElementById('userName'); var _sv = localStorage.getItem('nayanet_smart_name');
+        if (window.__n4typed) { clearInterval(_n4iv); return; }
+        if (_n && _sv) { if (!_n.value) { window.__n4restoring = true; _n.value = _sv; _n.dispatchEvent(new Event('input')); window.__n4restoring = false; } clearInterval(_n4iv); }
+      } catch(err){}
+      if (_n4t > 225) clearInterval(_n4iv);
+    }, 400);
+  } catch(e){}
+})();
+</script>
+<div class="returning" id="returningView" hidden>`);
 assert('FIX11 D19 no unescaped fx10 retry handler anywhere', !s.includes("?fx10=1'"));
-assert('FIX11 D10 main N fits the core window (180px, 52vw) with the soft purple glow behind it', s.includes('width:180px;max-width:52vw') && s.includes('rgba(142,36,170,.42)'));
+assert('FIX11 W19 main N sized to its container (120px, 32vw) with breathing room + soft purple glow; Enter pill fits its container', s.includes('width:120px;max-width:32vw') && s.includes('rgba(142,36,170,.42)') && s.includes('#entryForm .enter{margin-top:6px;height:37px;padding:0 12px}'));
 assert('FIX11 D11b delegated entrance-name save + restore poll survive node replacement', s.includes('_sv3') && s.includes("document.addEventListener('input'"));
 assert('FIX11 D13 reveal card clears its last line (28px bottom padding)', s.includes('padding:20px 18px 28px'));
+assert('FIX12 D12/D13 example whole at first paint: info text 17px, long-example room-back layout, reveal card fills overlay', s.includes('.bd-info-text{font-family:Marcellus,Georgia,serif;font-size:17px') && s.includes('bd-long-ex') && s.includes('max-height:none;flex:1 1 auto') && s.includes('top:-84px'));
+assert('FIX12 D17 short viewports scroll: fp-locked lifted under max-height 520px', s.includes('html.fp-locked,html.fp-locked body{height:auto;overflow-y:auto}'));
+assert('FIX12c D13 nayanet2 whole: long-info face 48px + stage band 48 + card pad 12', s.includes('.bd-long-info.bd-phase-input .bd-stage-face{width:48px;height:48px') && s.includes('.bd-long-info.bd-phase-input .bd-stage{padding-bottom:48px}') && s.includes('.bd-long-info.bd-phase-input .bd-card{padding:12px 16px}'));
+assert('FIX12 N2 deed sentence moves out of the circle at phone width (reader optional) + portal 288px', !s.includes("if (!stage || !portal || !content || !sentence || !reader) return;") && s.includes('min(72vw,288px)'));
+assert('FIX12 N4 early entrance-name save + restore poll (90s, clears on success)', s.includes('__n4typed') && s.includes('_n4t > 225'));
+assert('FIX12c N3 end trailing line fits: end face 96px', s.includes('width:96px;height:96px'));
 const out = Buffer.from(s, 'utf8');
-assert('FIX8 R1 reveal card top-anchored: block layout, NO flex centring, overflow-y auto, scrollTop reset in reveal()', s.includes('.bd-reveal-card{position:relative;pointer-events:auto;max-height:82%;overflow-y:auto;') && !s.includes('.bd-reveal-card{position:relative;pointer-events:auto;max-height:82%;overflow-y:auto;display:flex;flex-direction:column;justify-content:center;') && s.includes("var card = phone.querySelector('.bd-reveal-card'); if (card) card.scrollTop = 0;"));
+assert('FIX8 R1 reveal card top-anchored: block layout, NO flex centring, overflow-y auto, scrollTop reset in reveal()', s.includes('.bd-reveal-card{position:relative;pointer-events:auto;max-height:none;flex:1 1 auto;min-height:0;overflow-y:auto;') && !s.includes('.bd-reveal-card{position:relative;pointer-events:auto;max-height:none;flex:1 1 auto;min-height:0;overflow-y:auto;display:flex;flex-direction:column;justify-content:center;') && s.includes("var card = phone.querySelector('.bd-reveal-card'); if (card) card.scrollTop = 0;"));
 assert('FIX8 R2 goal reads his operative words', s.includes('people who are into what you\'re into') && !s.includes('people who love what you love'));
 assert('FIX8 R3 D7 line on the goal step, old false line still gone', s.includes('I am Naya. I am intelligence. Therefore I think before I act and I choose to do the best for you, in every action that I take.') && !s.includes('I do the most intelligent thing every time, for you.'));
 assert('FIX8 goal def intact (D4 text kept)', s.includes('It can earn you an income and connect you with people of like minds'));

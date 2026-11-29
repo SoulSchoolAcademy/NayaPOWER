@@ -1,0 +1,37 @@
+[
+ {
+  "ev": "D_country_rest",
+  "border": "rgba(255, 255, 255, 0.35)",
+  "shadow": "rgba(0, 0, 0, 0.8) 0px 2px 6px 0px inset, rgba(0, 0, 0, 0.5) 0px 4px 10px 0px",
+  "chosen": false
+ },
+ {
+  "ev": "D_country_lit_settled",
+  "border": "rgb(142, 36, 170)",
+  "shadow": "rgba(0, 0, 0, 0.8) 0px 2px 6px 0px inset, rgb(142, 36, 170) 0px 0px 0px 2.89862px, rgba(0, 0, 0, 0.65) 0px 10px 22px 0px, rgba(142, 36, 170, 0.6) 0px 0px 32.7834px 0px",
+  "chosen": true,
+  "val": "canada"
+ },
+ {
+  "ev": "D_errors",
+  "pageerrors": []
+ },
+ {
+  "ev": "C_hub",
+  "url": "https://official-walkthrough-fix12.nayapower.workers.dev/?walk=1&name=Fix%20Twelve%20C&alias=fix12c1"
+ },
+ {
+  "ev": "C_hub_inner_ERR",
+  "label": "About",
+  "err": "Frame.evaluate: Error: no button with text About\n    at eval (eval at evaluate (:370:30), <anonymous>:3:64)\n    at UtilityScript.evaluate (<anonymous>:377:18)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+ },
+ {
+  "ev": "C_hub_inner_ERR",
+  "label": "Settings",
+  "err": "Frame.evaluate: Error: no button with text Settings\n    at eval (eval at evaluate (:370:30), <anonymous>:3:64)\n    at UtilityScript.evaluate (<anonymous>:377:18)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+ },
+ {
+  "ev": "C_errors",
+  "pageerrors": []
+ }
+]

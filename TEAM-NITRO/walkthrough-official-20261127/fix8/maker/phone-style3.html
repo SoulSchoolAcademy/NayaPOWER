@@ -115,7 +115,7 @@
    screen, so its header runs slimmer (28px, tighter padding). */
 .bd-endphone .bd-walkhead{padding:4px 20px 0}
 .bd-endphone .bd-walkhead-logo,.bd-endphone .bd-walkhead-naya{width:28px;height:28px}
-.bd-endphone .fp-walk-endtitle{margin:0 0 6px}
+.bd-endphone .fp-walk-endtitle{margin:0 0 4px} /* FIX12 N3 */
 .bd-endphone .fp-walk-endline{margin-bottom:6px}
 .bd-clock{font-weight:800;color:#fff}
 .bd-status-right{display:flex;align-items:center;gap:8px}
@@ -148,9 +148,9 @@
    poster still reads, top to bottom, inside the stage. */
 .bd-phone.bd-phase-pic .bd-bgpic{top:48px}
 .bd-stage-face{display:block;width:96px;height:96px;margin:2px auto 8px;object-fit:cover;border-radius:50%;border:2px solid #8e24aa;box-shadow:0 0 16px rgba(142,36,170,.55),0 4px 10px rgba(0,0,0,.6)}
-.bd-end-face{display:block;width:120px;height:120px;margin:8px auto 10px;object-fit:cover;border-radius:50%;border:2px solid #8e24aa;box-shadow:0 0 16px rgba(142,36,170,.55),0 4px 10px rgba(0,0,0,.6)}
+.bd-end-face{display:block;width:96px;height:96px;margin:4px auto 4px; /* FIX12c N3 — 108 -> 96 + tighter margins buys 16px; the affil line still sat 15px under the foot at 390. Face stays BIG at 96px, same as step faces. */object-fit:cover;border-radius:50%;border:2px solid #8e24aa;box-shadow:0 0 16px rgba(142,36,170,.55),0 4px 10px rgba(0,0,0,.6)}
 /* FIX10 D2 — her picture is BIG, dead centre at the top, just outside the box: the stage face sits above the card, the end face above the title. The old 48/64px .bd-face inside the card is gone with the markup. */
-.bd-info-text{font-family:Marcellus,Georgia,serif;font-size:19px;line-height:1.6;color:#fff;margin:12px 0;text-align:center}
+.bd-info-text{font-family:Marcellus,Georgia,serif;font-size:17px;line-height:1.6;color:#fff;margin:12px 0;text-align:center}
 .bd-info-text[hidden]{display:none!important}
 /* FIX2 FAMILY — the I button is the family info orb (data-orb="info"):
    the same ball as the N, 36px, carrying the info glyph. The old italic-i
@@ -175,7 +175,7 @@
 .bd-card{flex:0 1 auto;max-height:100%;min-height:0;overflow-y:auto;display:flex;flex-direction:column;background:linear-gradient(135deg,#0d0d13,#050607 55%);border-radius:22px;padding:18px;box-shadow:0 18px 36px rgba(0,0,0,.75),0 0 0 1.5px rgba(255,255,255,.85),0 0 28px rgba(255,255,255,.25),inset 0 1px 0 rgba(255,255,255,.14);text-align:left;transition:transform .3s ease,box-shadow .3s ease}
 .bd-card:hover{transform:translateY(-2px);box-shadow:0 22px 40px rgba(0,0,0,.75),0 0 0 1.5px rgba(255,255,255,1),0 0 36px rgba(255,255,255,.35),inset 0 1px 0 rgba(255,255,255,.14)}
 .bd-card:active{transform:scale(.99)}
-.bd-card .fp-walk-answer{flex:1;min-height:110px;width:100%;box-sizing:border-box;border-radius:14px;padding:14px 16px;background:#050607;color:#fff;border:1.5px solid rgba(255,255,255,.35);font-family:Marcellus,Georgia,serif;font-size:19px;line-height:1.5;resize:none;box-shadow:inset 0 2px 6px rgba(0,0,0,.8),0 4px 10px rgba(0,0,0,.5)}
+.bd-card .fp-walk-answer{flex:1;min-height:72px;width:100%;box-sizing:border-box;border-radius:14px;padding:14px 16px;background:#050607;color:#fff;border:1.5px solid rgba(255,255,255,.35);font-family:Marcellus,Georgia,serif;font-size:19px;line-height:1.5;resize:none;box-shadow:inset 0 2px 6px rgba(0,0,0,.8),0 4px 10px rgba(0,0,0,.5)}
 .bd-card .fp-walk-answer::placeholder{color:#fff}
 .bd-card .fp-walk-answer:focus{outline:none;border-color:#8e24aa;box-shadow:inset 0 2px 6px rgba(0,0,0,.8),0 0 0 2px #8e24aa,0 0 24px rgba(142,36,170,.6)}
 #bdFields[hidden],.bd-pic[hidden]{display:none!important}
@@ -223,11 +223,14 @@
 .bd-video-fallback{font-size:17px;margin:8px 0 0;text-align:center}
 .bd-video-fallback a{color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.9)}
 .bd-has-video .bd-kicker,.bd-has-video .fp-walk-q,.bd-has-video .fp-walk-progress,.bd-has-video .fp-walk-hint{text-shadow:0 2px 8px rgba(0,0,0,.9)}
-.bd-reveal{position:absolute;inset:0;z-index:9;display:none;flex-direction:column;justify-content:flex-end;padding:12px 16px 20px; /* FIX11 D13 — clearance under the reveal card. */pointer-events:none;overflow-y:auto}
+.bd-reveal{position:absolute;inset:0;z-index:9;display:none;flex-direction:column;justify-content:flex-end;padding:8px 12px 8px; /* FIX12 D12/D13 — tighter overlay padding buys room for the whole example. */pointer-events:none;overflow-y:auto}
 .bd-phone.bd-revealed .bd-reveal{display:flex}
+/* FIX12 D12/D13 — while the example is open the overlay reaches up over the walkhead + status bar (the ball/foot stay visible below, so Enter stays tappable) and the card fills the overlay instead of capping at 82%. */
+.bd-phone.bd-revealed .bd-stage{overflow:visible}
+.bd-phone.bd-revealed .bd-reveal{top:-84px}
 /* FIX5 — the reveal card is obsidian black with white writing now, like
    every board — no white card, no dark text, no pink kicker. */
-/* FIX8 R1 — the reveal card was a flex column with justify-content:center + overflow-y:auto: with overflowing content the flex centring pushed the head above the scrollable area (Promise heading at y=-67, scrollTop=0 could not reach it). The guide card is a plain block with overflow-y:auto and starts at the top — the reveal now does the same: block layout, content anchored to the top, long text scrolls from the top. */ .bd-reveal-card{position:relative;pointer-events:auto;max-height:82%;overflow-y:auto; /* FIX10 D12 — the example must be VISIBLE whole: the card runs taller (64% -> 82%) and scrolls from the top when a long example still needs it. */background:linear-gradient(135deg,#0d0d13,#050607 55%);border-radius:22px;padding:20px 18px 28px; /* FIX11 D13 — the last line (Q26 "with the nine-day free trial.") was cut in half on the card's bottom edge; 28px of clearance below the last line. */box-shadow:0 16px 32px rgba(0,0,0,.6),0 0 0 1.5px rgba(255,255,255,.85),0 0 28px rgba(255,255,255,.25);text-align:center}
+/* FIX8 R1 — the reveal card was a flex column with justify-content:center + overflow-y:auto: with overflowing content the flex centring pushed the head above the scrollable area (Promise heading at y=-67, scrollTop=0 could not reach it). The guide card is a plain block with overflow-y:auto and starts at the top — the reveal now does the same: block layout, content anchored to the top, long text scrolls from the top. */ .bd-reveal-card{position:relative;pointer-events:auto;max-height:none;flex:1 1 auto;min-height:0;overflow-y:auto; /* FIX12 D12/D13 — the card fills the overlay (was 82% cap) so the whole example fits at first paint. */ /* FIX10 D12 — the example must be VISIBLE whole: the card runs taller (64% -> 82%) and scrolls from the top when a long example still needs it. */background:linear-gradient(135deg,#0d0d13,#050607 55%);border-radius:22px;padding:20px 18px 28px; /* FIX11 D13 — the last line (Q26 "with the nine-day free trial.") was cut in half on the card's bottom edge; 28px of clearance below the last line. */box-shadow:0 16px 32px rgba(0,0,0,.6),0 0 0 1.5px rgba(255,255,255,.85),0 0 28px rgba(255,255,255,.25);text-align:center}
 /* FIX2 — the X stays VISIBLE on every example slide: it was
    position:absolute inside the scrolling reveal card, so on long
    examples it scrolled away with the content, and the overlay sat
@@ -290,9 +293,9 @@
    1.4, margin 6px), the end status bar and stage padding are slimmer,
    and the grid buttons are 4px shorter with a 6px gap. The stage still
    scrolls (overflow-y:auto above) if it ever needs to. */
-.bd-endphone .bd-statusbar{padding-top:3px;padding-bottom:1px}
-.bd-stage-end{padding:6px 20px 8px}
-.bd-endphone .fp-walk-endline{line-height:1.4;margin-bottom:2px}
+.bd-endphone .bd-statusbar{padding-top:2px;padding-bottom:0} /* FIX12c N3 */
+.bd-stage-end{padding:4px 20px 8px} /* FIX12c N3 */
+.bd-endphone .fp-walk-endline{line-height:1.28;margin-bottom:2px} /* FIX12c N3 — 1.32 -> 1.28. */
 .bd-endphone .fp-walk-endtitle{margin:0}
 .bd-endphone .bd-walkhead{padding:0 20px}
 .bd-endphone .bd-foot{padding:6px 8px 6px;margin:0 12px 8px;justify-content:center}
@@ -322,7 +325,7 @@
 .fp-walk-copy{font-family:Marcellus,Georgia,serif;font-size:17px;color:#fff;background:#050607;border:1.5px solid rgba(142,36,170,.85);border-radius:999px;padding:8px 16px;cursor:pointer;box-shadow:0 8px 18px rgba(0,0,0,.6),0 0 14px rgba(142,36,170,.35),inset 0 1.5px 0 rgba(255,255,255,.25);transition:transform .1s,box-shadow .3s ease}
 .fp-walk-copy:hover{transform:translateY(-2px);box-shadow:0 12px 22px rgba(0,0,0,.6),0 0 22px rgba(142,36,170,.55),inset 0 1.5px 0 rgba(255,255,255,.25)}
 .fp-walk-copy:active{transform:scale(.97)}
-.fp-walk-endgrid{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:4px}
+.fp-walk-endgrid{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:2px} /* FIX12c N3 */
 .fp-walk-endgrid .fp-walk-endgrid-wide{grid-column:1/-1}
 /* FIX2 FAMILY — SUPERSEDES FIX3's per-button spectrum colours + the
    energy pulse: the family rules ONE BUTTON ONLY, obsidian
@@ -415,6 +418,17 @@
 .bd-phone.bd-has-fields .bd-field-head .bd-micbtn{width:30px;height:30px}
 /* FIX10 D14 — the Smart Match CONNECT is the family's ONE obsidian button, never the poster's bright blue: full-width, N orb beside the label, in the example card. */
 .bd-match-connect{margin-top:14px;width:100%}
+/* FIX12 D12/D13 — the example must be VISIBLE WHOLE at first paint, no scrolling: on long-example steps the stage face hides once you are IN to enter (it already showed, big, in the pic phase — D1/D2 intact there), the stage bottom band drops 56 -> 48 (the I button needs 46), the card padding drops 18 -> 14, the mic row tightens. No text size is invented: the example text is 17px, the law's small-text size, same as .bd-reveal-ex. */
+.bd-phone.bd-long-ex.bd-phase-input .bd-stage-face{display:none}
+.bd-phone.bd-long-ex.bd-phase-input .bd-stage{padding-bottom:48px}
+.bd-phone.bd-long-ex.bd-phase-input .bd-card,.bd-phone.bd-long-info.bd-phase-input .bd-card{padding:14px 16px}
+.bd-phone.bd-long-ex.bd-phase-input .bd-microw,.bd-phone.bd-long-info.bd-phase-input .bd-microw{margin-top:4px}
+.bd-phone.bd-long-ex.bd-phase-input .bd-info-text,.bd-phone.bd-long-info.bd-phase-input .bd-info-text{margin:8px 0}
+/* FIX12c D13 — nayanet2 still overflowed by 52px: its face is the only picture (no pic phase on info steps), so it shrinks to 48px instead of hiding, the stage band drops to 48 like long-ex, card padding 12 and info margins 6 buy the rest. No text size touched. */
+.bd-phone.bd-long-info.bd-phase-input .bd-stage-face{width:48px;height:48px;margin:2px auto 6px}
+.bd-phone.bd-long-info.bd-phase-input .bd-stage{padding-bottom:48px}
+.bd-phone.bd-long-info.bd-phase-input .bd-card{padding:12px 16px}
+.bd-phone.bd-long-info.bd-phase-input .bd-info-text{margin:6px 0}
 /* FIX10 D17 — SHORT VIEWPORTS (e.g. 751x445): the phone stops being a fixed-height frame and becomes a flowing page — height auto, every section sized by its content — so no text ever runs under the foot board and both end buttons stay reachable by scrolling the page. The ball is untouched (still whole in its board). */
 @media (max-height:520px){
   .bd-phone{height:auto;min-height:0;aspect-ratio:auto;margin:8px auto}
@@ -425,5 +439,8 @@
   .bd-card{flex:0 0 auto;max-height:none;overflow:visible}
   .bd-reveal-card{max-height:none}
   #fpWalkEnd{flex:0 0 auto}
+  /* FIX12 D17 — the portal adds `fp-locked` to <html> unconditionally, and `html.fp-locked, html.fp-locked body { height:100%; overflow:hidden }` means the page can NEVER scroll, so at 751x445 the end buttons below the fold are unreachable. Under short viewports the lock is lifted so the page scrolls to the buttons. */
+  html.fp-locked,html.fp-locked body{height:auto;overflow-y:auto}
+  #fpWalk{overflow:visible}
 }
 </style>

@@ -114,6 +114,9 @@
     }
     if (!step.fields) {
       fieldsEl.hidden = true; ta.hidden = false; ta.value = S.answers[step.key] || '';
+      /* FIX10 D15 — the helper/example: a free-text step shows its def above the box (it existed in steps.js and was never displayed), so the box is never empty with only a mic. Dictation stays — this IS typing free text. */
+      if (infoEl && step.def) { infoEl.hidden = false; infoEl.textContent = 'Our example: ' + step.def; }
+      if (ta && !ta.placeholder) ta.placeholder = 'Type it in your own words';
       /* FIX7 D5 — the free-text steps get dictation too: a mic row
          under the answer box; dictated words land in the box and save. */
       var _taRow = ta.parentNode ? ta.parentNode.querySelector('.bd-microw') : null;
@@ -238,7 +241,8 @@
          checks / subs / catsel). The free-text answer-box steps keep
          their own mic row (above); the select "Other…" type-in boxes
          are typed, never dictated — they are part of a dropdown. */
-      var _lab = (f.t === 'text') ? d.querySelector('label') : null;
+      /* FIX10 D5 — no mic on "Type your own skill": skillselse is a dropdown-adjacent type-in, not a free-text answer — dictation lives only where you type free text. */
+      var _lab = (f.t === 'text' && f.id !== 'skillselse') ? d.querySelector('label') : null;
       if (_lab) {
         var _head = document.createElement('div');
         _head.className = 'bd-field-head';
@@ -648,7 +652,12 @@
     var step = QUESTIONS[idx];
     var n = idx + 1;
     var phone = window.bdPhone.buildPhone(step, n, QUESTIONS.length);
+    /* FIX12 D12/D13 — long-example steps get the room-back layout (see phone-style3.html). Pic steps hide the face once in to enter; info steps keep their face and get the card trims only. */
+    if (!step.fields && step.pic) phone.classList.add('bd-long-ex');
+    if (!step.fields && step.info) phone.classList.add('bd-long-info');
     singleEl.appendChild(phone);
+    /* FIX10 D16 — paint the live clock on the fresh phone now (its own buildPhone paints it too; this catches the end phone and any re-render). */
+    if (window.bdPhone && window.bdPhone.tick) window.bdPhone.tick();
     buildFields(step, phone);
     var ta = phone.querySelector('.bd-answer');
     if (ta && !step.fields && !step.video && !step.info) {
@@ -677,7 +686,16 @@
         if (!phone.isConnected) return;
         if (phone.classList.contains('bd-phase-input')) return;
         if (phone.classList.contains('bd-revealed')) return;
-        window.bdPhone.reveal(phone, step.q, '', step.def, 'Tap the ball to go in and enter.');
+        /* FIX10 D14 — the Smart Match example is built from the answers just entered (country, industry, skills) — never the stock Sofia/Beirut poster. */
+        var _def = step.def;
+        if (step.key === 'connect') {
+          var _fn = (pname || S.alias || 'you').split(/\s+/)[0] || 'you';
+          var _ct = S.answers.country || 'your country';
+          var _in = S.answers.industry || 'what you do';
+          var _sk = S.answers.skills || S.answers.skillselse || '';
+          _def = 'You \u2022 ' + _fn + ' \u2014 ' + (_sk || _in) + ' \u2022 ' + _ct + '. People near you in ' + _ct + ' who do ' + _in + ' \u2014 matched on what you just told Naya. Tap CONNECT to say hello.';
+        }
+        window.bdPhone.reveal(phone, step.q, '', _def, 'Tap the ball to go in and enter.', step.key);
       }, 2200);
     } else {
       phone.classList.add('bd-phase-input');
