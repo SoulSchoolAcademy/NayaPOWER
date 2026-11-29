@@ -17451,20 +17451,18 @@ setInterval(function(){
   }catch(e){}
 },400);
 /* --- D8: reactions — visible row toggles + state kept across re-renders.
-   The fx23 layer has its OWN toggle on the same button; toggling here too
-   double-toggles to zero (the fix32d heart tap measured all-off). So: capture
-   the pre-click state first, then after fx23 has run, toggle ONLY if fx23
-   did not — and record the result for the restore sweep. --- */
+   Lessons from the fix32e probe: a tap re-renders the row within ~150ms
+   (the button vanishes, then returns), and fx23 has its own toggle on the
+   same button — TOGGLING here double-toggles to zero. So this layer never
+   toggles: it SETS the intended state (!pre-click state) on the button and
+   records it, and the restore sweep enforces that state on whatever button
+   the re-render produces. Key is the bubble's text, which survives
+   re-renders (data-nm-msg does not prove stable). --- */
 var __fx32Reacts={};
 var __fx32PreReact=null;
-document.addEventListener('click',function(ev){
-  try{
-    var b=ev.target&&ev.target.closest?ev.target.closest('.fx23-react button'):null;
-    if(!b) return;
-    var bb=b.closest('.nm-bubble');
-    __fx32PreReact={key:(bb?bb.getAttribute('data-nm-msg'):'')+'|'+(b.getAttribute('aria-label')||''), on:b.classList.contains('on'), label:b.getAttribute('aria-label')||'', msgId:bb?bb.getAttribute('data-nm-msg'):'', bubble:bb};
-  }catch(e){}
-},true);
+function fx32ReactKey(bb,label){
+  try{ return (bb?(bb.innerText||'').replace(/\s+/g,' ').slice(0,40):'')+'|'+label; }catch(e){ return '|'+label; }
+}
 function fx32ReactStyle(b,on){
   try{
     var label=b.getAttribute('aria-label')||'';
@@ -17477,36 +17475,27 @@ function fx32ReactStyle(b,on){
 document.addEventListener('click',function(ev){
   try{
     var b=ev.target&&ev.target.closest?ev.target.closest('.fx23-react button'):null;
+    if(!b) return;
+    var bb=b.closest('.nm-bubble');
+    __fx32PreReact={key:fx32ReactKey(bb,b.getAttribute('aria-label')||''), on:b.classList.contains('on')};
+  }catch(e){}
+},true);
+document.addEventListener('click',function(ev){
+  try{
+    var b=ev.target&&ev.target.closest?ev.target.closest('.fx23-react button'):null;
     if(!b||!__fx32PreReact) return;
     var pre=__fx32PreReact; __fx32PreReact=null;
-    setTimeout(function(){
-      try{
-        var cur=null;
-        qa('.fx23-react button').forEach(function(x){
-          var bb=x.closest('.nm-bubble');
-          if(bb&&bb.getAttribute('data-nm-msg')===pre.msgId&&x.getAttribute('aria-label')===pre.label) cur=x;
-        });
-        if(!cur) return;
-        var on=cur.classList.contains('on');
-        if(on===pre.on){ on=!pre.on; cur.classList.toggle('on',on); }
-        __fx32Reacts[pre.key]=on;
-        fx32ReactStyle(cur,on);
-        var bb2=cur.closest('.nm-bubble');
-        if(bb2){
-          var map={'Love':'♥','Like':'👍','Favorite':'★'};
-          var glyph=map[pre.label.split(' ')[0]]||'';
-          var base=bb2.querySelector('.nm-react[data-nm-react="'+glyph+'"]');
-          if(base) base.classList.toggle('on',on);
-        }
-      }catch(e){}
-    },60);
+    var on=!pre.on;
+    __fx32Reacts[pre.key]=on;
+    b.classList.toggle('on',on);
+    fx32ReactStyle(b,on);
   }catch(e){}
 },false);
 function fx32RestoreReacts(){
   try{
     qa('.fx23-react button').forEach(function(b){
       var bb=b.closest('.nm-bubble'); if(!bb) return;
-      var key=bb.getAttribute('data-nm-msg')+'|'+(b.getAttribute('aria-label')||'');
+      var key=fx32ReactKey(bb,b.getAttribute('aria-label')||'');
       if(!(key in __fx32Reacts)) return;
       var on=!!__fx32Reacts[key];
       b.classList.toggle('on',on);
