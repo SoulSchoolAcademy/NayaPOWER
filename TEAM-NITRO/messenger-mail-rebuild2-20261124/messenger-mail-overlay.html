@@ -17663,13 +17663,14 @@ function fx32Chips(){
 }
 /* --- D9: the chat-side contacts panel (.fx23-view, position:fixed) stays
    displayed in mail mode and covers the mail thread — real taps hit its
-   rows (flipping tempo to chat) instead of the thread. Hide it while
-   tempo is mail; restore it in chat mode. --- */
+   rows (flipping tempo to chat) instead of the thread. The actual
+   interceptor is its fixed container #fx23-mid (z:40, covers the list):
+   hide BOTH while tempo is mail; restore them in chat mode. --- */
 var __fx32HidView=false;
 function fx32MailView(){
   try{
     var t=q('.nm-toggle'); var mail=t&&t.getAttribute('data-tempo')==='mail';
-    qa('.fx23-view').forEach(function(v){
+    qa('.fx23-view, #fx23-mid').forEach(function(v){
       if(mail){ v.style.setProperty('display','none','important'); __fx32HidView=true; }
       else if(__fx32HidView){ v.style.removeProperty('display'); }
     });
