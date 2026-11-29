@@ -1,0 +1,536 @@
+{
+  "baseline_r7_phone": {
+    "viewport": {
+      "w": 390,
+      "h": 844,
+      "sh": 901,
+      "sw": 390
+    },
+    "frame": {
+      "x": 35,
+      "y": 119,
+      "w": 320,
+      "h": 120,
+      "ratio": 2.667,
+      "position": "relative",
+      "display": "block",
+      "objectFit": "fill"
+    },
+    "poster": {
+      "x": 35,
+      "y": 119,
+      "w": 320,
+      "h": 120,
+      "ratio": 2.667,
+      "position": "absolute",
+      "display": "block",
+      "objectFit": "contain"
+    },
+    "facade": {
+      "x": 35,
+      "y": 239,
+      "w": 320,
+      "h": 64,
+      "ratio": 5,
+      "position": "static",
+      "display": "flex",
+      "objectFit": "fill"
+    },
+    "art": {
+      "x": 35,
+      "y": 119,
+      "w": 320,
+      "h": 267,
+      "ratio": 1.201,
+      "position": "static",
+      "display": "flex",
+      "objectFit": "fill"
+    },
+    "side": {
+      "x": 35,
+      "y": 393,
+      "w": 320,
+      "h": 378,
+      "ratio": 0.847,
+      "position": "relative",
+      "display": "flex",
+      "objectFit": "fill"
+    }
+  },
+  "baseline_r7_desk": {
+    "viewport": {
+      "w": 1440,
+      "h": 900,
+      "sh": 961,
+      "sw": 1440
+    },
+    "frame": {
+      "x": 103,
+      "y": 262,
+      "w": 777,
+      "h": 260,
+      "ratio": 2.99,
+      "position": "relative",
+      "display": "block",
+      "objectFit": "fill"
+    },
+    "poster": {
+      "x": 103,
+      "y": 262,
+      "w": 777,
+      "h": 260,
+      "ratio": 2.99,
+      "position": "absolute",
+      "display": "block",
+      "objectFit": "contain"
+    },
+    "facade": {
+      "x": 103,
+      "y": 522,
+      "w": 777,
+      "h": 86,
+      "ratio": 9.039,
+      "position": "static",
+      "display": "flex",
+      "objectFit": "fill"
+    },
+    "art": {
+      "x": 103,
+      "y": 262,
+      "w": 777,
+      "h": 486,
+      "ratio": 1.599,
+      "position": "static",
+      "display": "flex",
+      "objectFit": "fill"
+    },
+    "side": {
+      "x": 906,
+      "y": 262,
+      "w": 431,
+      "h": 485,
+      "ratio": 0.888,
+      "position": "relative",
+      "display": "flex",
+      "objectFit": "fill"
+    }
+  },
+  "baseline_r8_phone": {
+    "viewport": {
+      "w": 390,
+      "h": 844,
+      "sh": 844,
+      "sw": 390
+    },
+    "frame": {
+      "x": 35,
+      "y": 198,
+      "w": 320,
+      "h": 120,
+      "ratio": 2.667,
+      "position": "relative",
+      "display": "block",
+      "objectFit": "fill"
+    },
+    "poster": {
+      "x": 35,
+      "y": 198,
+      "w": 320,
+      "h": 120,
+      "ratio": 2.667,
+      "position": "absolute",
+      "display": "block",
+      "objectFit": "contain"
+    },
+    "facade": {
+      "x": 35,
+      "y": 318,
+      "w": 320,
+      "h": 64,
+      "ratio": 5,
+      "position": "static",
+      "display": "flex",
+      "objectFit": "fill"
+    },
+    "art": {
+      "x": 35,
+      "y": 198,
+      "w": 320,
+      "h": 267,
+      "ratio": 1.201,
+      "position": "static",
+      "display": "flex",
+      "objectFit": "fill"
+    },
+    "side": {
+      "x": 35,
+      "y": 473,
+      "w": 320,
+      "h": 374,
+      "ratio": 0.856,
+      "position": "relative",
+      "display": "flex",
+      "objectFit": "fill"
+    }
+  },
+  "baseline_r8_desk": {
+    "viewport": {
+      "w": 1440,
+      "h": 900,
+      "sh": 900,
+      "sw": 1440
+    },
+    "frame": {
+      "x": 103,
+      "y": 265,
+      "w": 777,
+      "h": 260,
+      "ratio": 2.99,
+      "position": "relative",
+      "display": "block",
+      "objectFit": "fill"
+    },
+    "poster": {
+      "x": 103,
+      "y": 265,
+      "w": 777,
+      "h": 260,
+      "ratio": 2.99,
+      "position": "absolute",
+      "display": "block",
+      "objectFit": "contain"
+    },
+    "facade": {
+      "x": 103,
+      "y": 525,
+      "w": 777,
+      "h": 86,
+      "ratio": 9.039,
+      "position": "static",
+      "display": "flex",
+      "objectFit": "fill"
+    },
+    "art": {
+      "x": 103,
+      "y": 265,
+      "w": 777,
+      "h": 486,
+      "ratio": 1.599,
+      "position": "static",
+      "display": "flex",
+      "objectFit": "fill"
+    },
+    "side": {
+      "x": 906,
+      "y": 265,
+      "w": 431,
+      "h": 485,
+      "ratio": 0.888,
+      "position": "relative",
+      "display": "flex",
+      "objectFit": "fill"
+    }
+  },
+  "phone": {
+    "url": "https://portal-frontpage-fix-20261125-r9-staging.nayapower.workers.dev/agreement",
+    "bridge_present": {
+      "Welcome. Let's begin with trust": false,
+      "Begin the visual story": false,
+      "Read the agreement": false
+    },
+    "bridge_in_full_html": {
+      "Welcome. Let's begin with trust": false,
+      "Begin the visual story": false,
+      "Read the agreement": false
+    },
+    "viewport": {
+      "w": 390,
+      "h": 844,
+      "sw": 390,
+      "sh": 844
+    },
+    "fits_no_scroll": true,
+    "h_overflow": false,
+    "active_screen": [
+      "screen-cover"
+    ],
+    "video": {
+      "frame": {
+        "x": 35,
+        "y": 95,
+        "w": 320,
+        "h": 180,
+        "ratio": 1.778,
+        "position": "relative",
+        "display": "block",
+        "objectFit": "fill",
+        "top": 95,
+        "bottom": 275
+      },
+      "poster": {
+        "x": 35,
+        "y": 95,
+        "w": 320,
+        "h": 180,
+        "ratio": 1.778,
+        "position": "absolute",
+        "display": "block",
+        "objectFit": "cover",
+        "top": 95,
+        "bottom": 275
+      },
+      "facade": {
+        "x": 25,
+        "y": 26,
+        "w": 340,
+        "h": 716,
+        "ratio": 0.475,
+        "position": "absolute",
+        "display": "flex",
+        "objectFit": "fill",
+        "top": 26,
+        "bottom": 742
+      },
+      "facade_inside_frame": false,
+      "poster_fills_frame": true,
+      "facade_is_below_frame": false
+    },
+    "ns": {
+      "coverN": {
+        "alt": "Naya \u2014 the official N",
+        "nw": 393,
+        "nh": 306,
+        "src_is_seal": false,
+        "transform": "none",
+        "anim": "none"
+      },
+      "jewelN": {
+        "alt": "Naya \u2014 the official N, purple and obsidian",
+        "nw": 393,
+        "nh": 306,
+        "src_is_seal": false,
+        "transform": "none",
+        "anim": "none"
+      },
+      "jewel_ring_before_display": "none",
+      "red_alt_present": false,
+      "body_red_n_text": false
+    },
+    "cover_box": {
+      "y": 18,
+      "bottom": 780,
+      "h": 762
+    },
+    "footer": {
+      "text": "agreement",
+      "y": 800,
+      "bottom": 830,
+      "in_viewport": true,
+      "links_hidden": true,
+      "link_count": 12
+    },
+    "lets_go": {
+      "text": "Let\u2019s Go",
+      "y": 679,
+      "bottom": 731,
+      "in_viewport": true
+    },
+    "audio": {
+      "duration": 258.15,
+      "src_is_data": true
+    },
+    "ticker": {
+      "scroll_class": true,
+      "play_state": "running",
+      "anim_name": "tickmove",
+      "moved_px": 170,
+      "track_w": 1692,
+      "ticker_w": 318
+    },
+    "after_play": {
+      "shell_hidden": false,
+      "iframe_present": true,
+      "iframe_src": "https://www.youtube.com/embed/a06pPpxRil4?autoplay=1&mute=0&playsinline=1&rel=0&enablejsapi=1",
+      "frame_playing_class": true,
+      "facade_display": "none",
+      "iframe_fills_frame": true,
+      "deck_status": "ON AIR"
+    },
+    "after_lets_go": {
+      "active_screen": [
+        "screen-slide"
+      ],
+      "slide_station": "THE OLD WAY",
+      "body_head": "NAYANET\nThe Old Way\nNAYA\nThe Old Way\n\nLook at this desk, my friend. Too many apps, too many alerts, and everything scattered everywhere. Every single day, you have to start all over again. I know how heavy that feels \u2014 and please hear me: it is not your fault.\n\nagreement"
+    },
+    "after_footer_tap": {
+      "links_hidden": false,
+      "expanded": "true",
+      "visible_links": [
+        "Terms of Service",
+        "Privacy Policy",
+        "Cookie Policy",
+        "Refund Policy",
+        "Acceptable Use",
+        "Community Guidelines",
+        "Copyright / DMCA",
+        "Ambassador Terms",
+        "Membership & Billing",
+        "Young Citizens",
+        "Accessibility Statement",
+        "Disclaimer"
+      ]
+    }
+  },
+  "desk": {
+    "url": "https://portal-frontpage-fix-20261125-r9-staging.nayapower.workers.dev/agreement",
+    "bridge_present": {
+      "Welcome. Let's begin with trust": false,
+      "Begin the visual story": false,
+      "Read the agreement": false
+    },
+    "bridge_in_full_html": {
+      "Welcome. Let's begin with trust": false,
+      "Begin the visual story": false,
+      "Read the agreement": false
+    },
+    "viewport": {
+      "w": 1440,
+      "h": 900,
+      "sw": 1440,
+      "sh": 900
+    },
+    "fits_no_scroll": true,
+    "h_overflow": false,
+    "active_screen": [
+      "screen-cover"
+    ],
+    "video": {
+      "frame": {
+        "x": 103,
+        "y": 156,
+        "w": 777,
+        "h": 437,
+        "ratio": 1.778,
+        "position": "relative",
+        "display": "block",
+        "objectFit": "fill",
+        "top": 156,
+        "bottom": 593
+      },
+      "poster": {
+        "x": 103,
+        "y": 156,
+        "w": 777,
+        "h": 437,
+        "ratio": 1.778,
+        "position": "absolute",
+        "display": "block",
+        "objectFit": "cover",
+        "top": 156,
+        "bottom": 593
+      },
+      "facade": {
+        "x": 81,
+        "y": 80,
+        "w": 1278,
+        "h": 659,
+        "ratio": 1.939,
+        "position": "absolute",
+        "display": "flex",
+        "objectFit": "fill",
+        "top": 80,
+        "bottom": 739
+      },
+      "facade_inside_frame": false,
+      "poster_fills_frame": true,
+      "facade_is_below_frame": false
+    },
+    "ns": {
+      "coverN": {
+        "alt": "Naya \u2014 the official N",
+        "nw": 393,
+        "nh": 306,
+        "src_is_seal": false,
+        "transform": "none",
+        "anim": "none"
+      },
+      "jewelN": {
+        "alt": "Naya \u2014 the official N, purple and obsidian",
+        "nw": 393,
+        "nh": 306,
+        "src_is_seal": false,
+        "transform": "none",
+        "anim": "none"
+      },
+      "jewel_ring_before_display": "none",
+      "red_alt_present": false,
+      "body_red_n_text": false
+    },
+    "cover_box": {
+      "y": 66,
+      "bottom": 836,
+      "h": 770
+    },
+    "footer": {
+      "text": "agreement",
+      "y": 856,
+      "bottom": 886,
+      "in_viewport": true,
+      "links_hidden": true,
+      "link_count": 12
+    },
+    "lets_go": {
+      "text": "Let\u2019s Go",
+      "y": 580,
+      "bottom": 632,
+      "in_viewport": true
+    },
+    "audio": {
+      "duration": 258.15,
+      "src_is_data": true
+    },
+    "ticker": {
+      "scroll_class": false,
+      "play_state": "running",
+      "anim_name": "none",
+      "moved_px": 0,
+      "track_w": 920,
+      "ticker_w": 1244
+    },
+    "after_play": {
+      "shell_hidden": false,
+      "iframe_present": true,
+      "iframe_src": "https://www.youtube.com/embed/a06pPpxRil4?autoplay=1&mute=0&playsinline=1&rel=0&enablejsapi=1",
+      "frame_playing_class": true,
+      "facade_display": "none",
+      "iframe_fills_frame": true,
+      "deck_status": "ON AIR"
+    },
+    "after_lets_go": {
+      "active_screen": [
+        "screen-slide"
+      ],
+      "slide_station": "THE OLD WAY",
+      "body_head": "NAYANET\nThe Old Way\nNAYA\nNAYA PRESENTS\nTHE OLD WAY\nThe Old Way\n\nLook at this desk, my friend. Too many apps, too many alerts, and everything scattered everywhere. Every single day, you have to start all over again. I know how heavy that feels \u2014 and please hear me: it is not your fault.\n\nagreement"
+    },
+    "after_footer_tap": {
+      "links_hidden": false,
+      "expanded": "true",
+      "visible_links": [
+        "Terms of Service",
+        "Privacy Policy",
+        "Cookie Policy",
+        "Refund Policy",
+        "Acceptable Use",
+        "Community Guidelines",
+        "Copyright / DMCA",
+        "Ambassador Terms",
+        "Membership & Billing",
+        "Young Citizens",
+        "Accessibility Statement",
+        "Disclaimer"
+      ]
+    }
+  }
+}

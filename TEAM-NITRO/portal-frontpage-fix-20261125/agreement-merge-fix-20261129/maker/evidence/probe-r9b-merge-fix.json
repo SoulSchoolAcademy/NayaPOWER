@@ -1,0 +1,262 @@
+{
+  "phone": {
+    "viewport": {
+      "w": 390,
+      "h": 844,
+      "sw": 390,
+      "sh": 844
+    },
+    "fits_no_scroll": true,
+    "video": {
+      "frame": {
+        "x": 35,
+        "y": 97,
+        "w": 320,
+        "h": 180,
+        "ratio": 1.778,
+        "position": "relative",
+        "display": "block",
+        "objectFit": "fill",
+        "top": 97,
+        "bottom": 277
+      },
+      "poster": {
+        "x": 35,
+        "y": 97,
+        "w": 320,
+        "h": 180,
+        "ratio": 1.778,
+        "position": "absolute",
+        "display": "block",
+        "objectFit": "cover",
+        "top": 97,
+        "bottom": 277
+      },
+      "facade": {
+        "x": 35,
+        "y": 97,
+        "w": 320,
+        "h": 180,
+        "ratio": 1.778,
+        "position": "absolute",
+        "display": "flex",
+        "objectFit": "fill",
+        "top": 97,
+        "bottom": 277
+      },
+      "disc": {
+        "x": 167,
+        "y": 139,
+        "w": 56,
+        "h": 56,
+        "cx": 195,
+        "cy": 167
+      },
+      "disc_in_frame": true,
+      "facade_eq_frame": true,
+      "poster_fills_frame": true,
+      "facade_is_below_frame": false,
+      "lets_go_centre": {
+        "x": 195,
+        "y": 687
+      },
+      "element_at_lets_go_centre": "nb-label",
+      "facade_covers_lets_go": false
+    },
+    "ns": {
+      "coverN": {
+        "alt": "Naya \u2014 the official N",
+        "nw": 393,
+        "nh": 306,
+        "src_head": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAYkAAAEyCAYAAAAP0CwLAAAAAXNSR0IArs4c6QAAAARn",
+        "transform": "none"
+      },
+      "jewelN": {
+        "alt": "Naya \u2014 the official N, purple and obsidian",
+        "nw": 393,
+        "nh": 306,
+        "src_head": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAYkAAAEyCAYAAAAP0CwLAAAAAXNSR0IArs4c6QAAAARn",
+        "transform": "none"
+      },
+      "jewel_ring_before_display": "none",
+      "red_alt_present": false
+    },
+    "bridge_present": {
+      "Welcome. Let's begin with trust": false,
+      "Begin the visual story": false,
+      "Read the agreement": false
+    },
+    "lets_go": {
+      "text": "Let\u2019s Go",
+      "bottom": 713,
+      "in_viewport": true
+    },
+    "footer": {
+      "text": "agreement",
+      "bottom": 830,
+      "in_viewport": true,
+      "link_count": 12
+    },
+    "after_play": {
+      "iframe_present": true,
+      "frame_playing_class": true,
+      "facade_display": "none",
+      "iframe_fills_frame": true,
+      "iframe_src_head": "https://www.youtube.com/embed/a06pPpxRil4?autoplay=1&mute=0&playsinline=1&rel=0&enablejsap",
+      "deck_status": "ON AIR"
+    },
+    "after_lets_go": {
+      "active_screen": [
+        "screen-slide"
+      ],
+      "slide_station": "THE OLD WAY"
+    },
+    "after_footer_tap": {
+      "expanded": "true",
+      "visible_links": [
+        "Terms of Service",
+        "Privacy Policy",
+        "Cookie Policy",
+        "Refund Policy",
+        "Acceptable Use",
+        "Community Guidelines",
+        "Copyright / DMCA",
+        "Ambassador Terms",
+        "Membership & Billing",
+        "Young Citizens",
+        "Accessibility Statement",
+        "Disclaimer"
+      ]
+    }
+  },
+  "desk": {
+    "viewport": {
+      "w": 1440,
+      "h": 900,
+      "sw": 1440,
+      "sh": 900
+    },
+    "fits_no_scroll": true,
+    "video": {
+      "frame": {
+        "x": 103,
+        "y": 224,
+        "w": 777,
+        "h": 437,
+        "ratio": 1.778,
+        "position": "relative",
+        "display": "block",
+        "objectFit": "fill",
+        "top": 224,
+        "bottom": 662
+      },
+      "poster": {
+        "x": 103,
+        "y": 224,
+        "w": 777,
+        "h": 437,
+        "ratio": 1.778,
+        "position": "absolute",
+        "display": "block",
+        "objectFit": "cover",
+        "top": 224,
+        "bottom": 662
+      },
+      "facade": {
+        "x": 103,
+        "y": 224,
+        "w": 777,
+        "h": 437,
+        "ratio": 1.778,
+        "position": "absolute",
+        "display": "flex",
+        "objectFit": "fill",
+        "top": 224,
+        "bottom": 662
+      },
+      "disc": {
+        "x": 455,
+        "y": 522,
+        "w": 74,
+        "h": 74,
+        "cx": 492,
+        "cy": 559
+      },
+      "disc_in_frame": true,
+      "facade_eq_frame": true,
+      "poster_fills_frame": true,
+      "facade_is_below_frame": false,
+      "lets_go_centre": {
+        "x": 1122,
+        "y": 675
+      },
+      "element_at_lets_go_centre": "nb-label",
+      "facade_covers_lets_go": false
+    },
+    "ns": {
+      "coverN": {
+        "alt": "Naya \u2014 the official N",
+        "nw": 393,
+        "nh": 306,
+        "src_head": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAYkAAAEyCAYAAAAP0CwLAAAAAXNSR0IArs4c6QAAAARn",
+        "transform": "none"
+      },
+      "jewelN": {
+        "alt": "Naya \u2014 the official N, purple and obsidian",
+        "nw": 393,
+        "nh": 306,
+        "src_head": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAYkAAAEyCAYAAAAP0CwLAAAAAXNSR0IArs4c6QAAAARn",
+        "transform": "none"
+      },
+      "jewel_ring_before_display": "none",
+      "red_alt_present": false
+    },
+    "bridge_present": {
+      "Welcome. Let's begin with trust": false,
+      "Begin the visual story": false,
+      "Read the agreement": false
+    },
+    "lets_go": {
+      "text": "Let\u2019s Go",
+      "bottom": 701,
+      "in_viewport": true
+    },
+    "footer": {
+      "text": "agreement",
+      "bottom": 886,
+      "in_viewport": true,
+      "link_count": 12
+    },
+    "after_play": {
+      "iframe_present": true,
+      "frame_playing_class": true,
+      "facade_display": "none",
+      "iframe_fills_frame": true,
+      "iframe_src_head": "https://www.youtube.com/embed/a06pPpxRil4?autoplay=1&mute=0&playsinline=1&rel=0&enablejsap",
+      "deck_status": "ON AIR"
+    },
+    "after_lets_go": {
+      "active_screen": [
+        "screen-slide"
+      ],
+      "slide_station": "THE OLD WAY"
+    },
+    "after_footer_tap": {
+      "expanded": "true",
+      "visible_links": [
+        "Terms of Service",
+        "Privacy Policy",
+        "Cookie Policy",
+        "Refund Policy",
+        "Acceptable Use",
+        "Community Guidelines",
+        "Copyright / DMCA",
+        "Ambassador Terms",
+        "Membership & Billing",
+        "Young Citizens",
+        "Accessibility Statement",
+        "Disclaimer"
+      ]
+    }
+  }
+}

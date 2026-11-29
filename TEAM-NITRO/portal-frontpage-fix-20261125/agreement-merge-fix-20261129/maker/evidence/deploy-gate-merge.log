@@ -1,0 +1,19 @@
+GATE-PASS family fingerprint 436400 B sha 8a25720d... — 436400 B sha 8a25720d4a73...
+GATE-PASS OFFICIAL N sha 9da7396c... 186816 B 393x306
+GATE-PASS new agreement 23411594 B sha 79fb1b89... — 23411594 B sha 79fb1b893ca1...
+GATE-PASS FIX4 markers present
+GATE-PASS squish rules absent (6e facade row, poster contain, frame caps)
+GATE-PASS original video rules govern (cover poster + absolute facade)
+GATE-PASS facade button is INSIDE #videoFrame (FIX4b)
+GATE-PASS FIX3 markers still present (kept)
+GATE-PASS bridge strings absent (3/3)
+GATE-PASS video strings present
+GATE-PASS footer ONE agreement link + 12 hidden
+GATE-PASS official seal bytes present 3x in agreement
+GATE-PASS old red ball refs absent ("red N" text)
+GATE-PASS official N alts present
+GATE-PASS identity = fix7 final (613267 B sha 630b667b...)
+GATE-PASS identity == staged r7 NOW
+GATE-PASS portal untouched (FIX3 sha 6284d8ba...)
+GATE-PASS worker is r9, KV key agreement-v25-r9.html
+DEPLOY GATE: ALL PASS — STAGING ALLOWED

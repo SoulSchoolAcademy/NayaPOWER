@@ -1,0 +1,36 @@
+HTTP 200 {
+  "result": {
+    "created_on": "2026-11-29T19:02:03.73454Z",
+    "modified_on": "2026-11-29T19:02:03.73454Z",
+    "id": "portal-frontpage-fix-20261125-r9-staging",
+    "tag": "14c8b635cffb4283a2d55d465faac1cb",
+    "entry_point": "worker.js",
+    "tags": null,
+    "deployment_id": "6b36626b90f741b59f7fa2bbed6ec134",
+    "tail_consumers": null,
+    "logpush": false,
+    "has_assets": false,
+    "has_modules": true,
+    "etag": "6619a9f98d74627dc6d40cb12fd317539aee917bebab8d904eacb375d750bd67",
+    "handlers": [
+      "fetch"
+    ],
+    "last_deployed_from": "api",
+    "usage_model": "standard",
+    "startup_time_ms": 0
+  },
+  "success": true,
+  "errors": [],
+  "messages": []
+}
+
+HTTP 200 {
+  "result": {
+    "enabled": true,
+    "previews_enabled": true
+  },
+  "success": true,
+  "errors": [],
+  "messages": []
+}
+

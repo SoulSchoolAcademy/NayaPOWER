@@ -1,0 +1,74 @@
+PASS family fingerprint 436400 B sha 8a25720d... — 436400 B sha 8a25720d4a73...
+PASS OFFICIAL N sha 9da7396c... 186816 B 393x306 — 186816 B sha 9da7396c8eea... 393x306
+PASS base r8 agreement 22942707 B sha 1d542777... — 22942707 B sha 1d542777c137...
+PASS bridge string absent from base: "Welcome. Let's begin with trust"
+PASS bridge string absent from base: "Begin the visual story"
+PASS bridge string absent from base: "Read the agreement"
+PASS FIX3 markers present in base (kept)
+PASS old EMBED.ball literal is the red N PNG (92x92, 13790 B, sha 035b1417...) — 13790 B sha 035b1417f1ae...
+PASS LIVE EMBED.ball is the red N WebP (1600x1600, 182452 B, sha 2a4b10fd...) — 182452 B sha 2a4b10fdf013...
+PASS red PNG literal occurs twice (ball + logo literals)
+PASS WebP ball reassignment occurs once
+PASS removal target present exactly once: 6e facade static row (button below video)
+PASS removal landed: 6e facade static row (button below video)
+PASS removal target present exactly once: 6e facade disc flex:none (row helper)
+PASS removal landed: 6e facade disc flex:none (row helper)
+PASS removal target present exactly once: 6e facade label left-align (row helper)
+PASS removal landed: 6e facade label left-align (row helper)
+PASS removal target present exactly once: 6e poster contain (letterbox bars)
+PASS removal landed: 6e poster contain (letterbox bars)
+PASS removal target present exactly once: 6f phone frame max-height:120px (squish)
+PASS removal landed: 6f phone frame max-height:120px (squish)
+PASS removal target present exactly once: FIX2 desk frame max-height:260px (squish)
+PASS removal landed: FIX2 desk frame max-height:260px (squish)
+PASS swap source present (x2): EMBED.ball/logo red PNG literals (x2) -> OFFICIAL N seal — count=2
+PASS swap landed: EMBED.ball/logo red PNG literals (x2) -> OFFICIAL N seal — new count 2 (was 0)
+PASS swap source present (x1): LIVE WebP ball reassignment -> OFFICIAL N seal — count=1
+PASS swap landed: LIVE WebP ball reassignment -> OFFICIAL N seal — new count 3 (was 2)
+PASS swap source present (x1): jewel alt red -> official — count=1
+PASS swap landed: jewel alt red -> official — new count 1 (was 0)
+PASS swap source present (x2): cover + slide-board alt red -> official (x2) — count=2
+PASS swap landed: cover + slide-board alt red -> official (x2) — new count 2 (was 0)
+PASS swap source present (x1): comment red jewel -> official jewel — count=1
+PASS swap landed: comment red jewel -> official jewel — new count 1 (was 0)
+PASS swap source present (x1): cover-n red glow -> soft purple glow — count=1
+PASS swap landed: cover-n red glow -> soft purple glow — new count 1 (was 0)
+PASS swap source present (x1): jewel wrap red glow -> soft purple glow — count=1
+PASS swap landed: jewel wrap red glow -> soft purple glow — new count 1 (was 0)
+PASS swap source present (x1): jewel img red glow -> soft purple glow — count=1
+PASS swap landed: jewel img red glow -> soft purple glow — new count 1 (was 0)
+PASS swap source present (x1): slide-board .ib-n img red glow -> soft purple glow — count=1
+PASS swap landed: slide-board .ib-n img red glow -> soft purple glow — new count 1 (was 0)
+PASS swap source present (x6): historical comments red N -> official N (comments only, x6) — count=6
+PASS swap landed: historical comments red N -> official N (comments only, x6) — new count 10 (was 4)
+PASS official seal data URI occurs exactly 3x (2 PNG literals + WebP reassign)
+PASS old red ball bytes gone from file (PNG + WebP)
+PASS official seal bytes present in file
+PASS no "red N" text remains
+PASS no red-N glow rgba(255,45,70,.30) remains on N spots — remaining=0
+PASS facade button found exactly once
+PASS facade is currently OUTSIDE the frame (sibling after it)
+PASS whitespace after button is newline+16sp
+PASS facade is now INSIDE the frame (frame open < facade < frame close) — frame 1234884 facade 1235176 close 1235532
+PASS no facade left between frame close and cover-saying
+PASS videoFacade referenced exactly twice (button + click listener)
+PASS exactly one </style> to append to
+PASS FIX4 block inserted exactly once
+PASS jewel extra ring hidden by FIX4
+PASS bridge string absent after FIX4: "Welcome. Let's begin with trust"
+PASS bridge string absent after FIX4: "Begin the visual story"
+PASS bridge string absent after FIX4: "Read the agreement"
+PASS footer ONE agreement link + 12 hidden (FIX2, kept)
+PASS FIX3 markers still present
+PASS video strings present
+PASS no stray /* or */ in FIX4 block (C10 guard)
+agreement-merge-fix.html 23411594 B sha256 79fb1b893ca148d1a108b8647233def31c7ecc2987606c8688b64a49140a49b6
+PASS DIFF ACCOUNTING: out length == base + swap deltas - removals + FIX4 + move — out 23411594 expected 23411594 (swapDelta 467279, removed 459, FIX4 2065, moveDelta 2)
+inline scripts found: 3
+PASS node --check inline script 0 (22070166 chars)
+PASS node --check inline script 1 (27921 chars)
+PASS node --check inline script 2 (422 chars)
+PASS identity = fix7 lane == staged r7 NOW (613267 B sha 630b667b...)
+PASS portal copied byte-for-byte (FIX3 sha 6284d8ba...)
+PASS sw.js copied byte-for-byte from r8 lane
+BUILD: ALL PASS
