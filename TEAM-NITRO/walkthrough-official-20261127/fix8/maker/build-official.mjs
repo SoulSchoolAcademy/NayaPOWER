@@ -63,13 +63,21 @@ const once = (name, from, to) => {
   const a = s.indexOf(start);
   const b = s.indexOf('</style>', a);
   if (a < 0 || b < 0) throw new Error('phone style block not found');
-  // FIX2 FAMILY — the family orb/button/board CSS (family-orb.css, taken
-  // verbatim from the locked vault) rides the same <style> block, after
-  // the phone style, so the family rules win ties over the phone rules.
+  // FIX3 (alignment 2026-11-28) — THE LEAK: FIX2 appended famCss AFTER
+  // phone-style3.html, whose own </style> closes the block — so the
+  // whole family stylesheet landed as RAW TEXT in the body (visible at
+  // the bottom of the page: "FAMILY ORB + BUTTON + BOARDS — ...") AND
+  // none of its rules ever applied: no marble ball (the green oval),
+  // no .btn-obs flex (orb over the label), no .orb sizing (squashed
+  // payoff ball). The family CSS goes INSIDE the <style> block now:
+  // strip phone-style3.html's closing tag, append famCss, re-close.
   const famCss = readFileSync(LANE + 'family-orb.css', 'utf8');
   console.log('family css', famCss.length, 'B sha256', sha(famCss).slice(0, 12), '(Element Family, locked vault, literal)');
-  s = s.slice(0, a) + readFileSync(LANE + 'phone-style3.html', 'utf8') + famCss + s.slice(b + '</style>'.length);
-  console.log('patched style: phone v1 -> official + family orb/button/boards');
+  const phoneStyleRaw = readFileSync(LANE + 'phone-style3.html', 'utf8');
+  if (!phoneStyleRaw.trimEnd().endsWith('</style>')) throw new Error('FIX3: phone-style3.html does not end with </style> — refusing to build');
+  const phoneStyleInner = phoneStyleRaw.replace(/<\/style>\s*$/, '');
+  s = s.slice(0, a) + phoneStyleInner + famCss + '\n</style>' + s.slice(b + '</style>'.length);
+  console.log('patched style: phone v1 -> official + family orb/button/boards (FIX3: family CSS INSIDE <style>, leak closed)');
 }
 // 3. Phone script -> v3 script, with the harvested pictures embedded.
 {
@@ -216,6 +224,27 @@ once('fix2-jump-click', "function fpJumpToHub(){\n  /* FIX1 (alignment 2026-11-2
 once('fix2-dash-click', "  document.getElementById('fpWalkDash').addEventListener('click', function(){\n    window.location.href = 'https://nayanet.app/dashboard';\n  });", "  document.getElementById('fpWalkDash').addEventListener('click', function(){\n    /* FIX2 (alignment 2026-11-28) — 'Dashboard' goes to the STAGED Dashboard rebuild, never live nayanet.app/dashboard. */\n    window.location.href = 'https://naya-proof-host.nayapower.workers.dev/?file=TEAM-NITRO%2Fdashboard-rebuild-20261128%2Fdashboard-rebuild.html&ref=dashboard-rebuild-20261128&cb=640bcb280151aa1bd2acfb75677b752697e8f4a0c6820d5308b99a449c80bcf7';\n  });");
 once('fix2-cert-line', "      var linkRow = document.getElementById('fpWalkLinkRow');", "      var linkRow = document.getElementById('fpWalkLinkRow');\n      /* FIX2 (alignment 2026-11-28) — the finish screen shows the certificate number when one was supplied (Certificate N\\u00ba 000932). Sources mirror nayaGoHub: ?cert=, a stored cert, the saved walk state, or the complete() reveal. No cert anywhere means the line stays hidden — no value is ever invented. */\n      var certLine = document.getElementById('fpWalkCertLine');\n      var certNo = '';\n      try { var _cq = new URLSearchParams(window.location.search); certNo = _cq.get('cert') || ''; } catch(e){}\n      if (!certNo) { try { certNo = localStorage.getItem('naya_walkthrough_cert') || ''; } catch(e){} }\n      if (!certNo && S.reveal && S.reveal.cert_no) certNo = String(S.reveal.cert_no);\n      if (!certNo && S.cert) certNo = String(S.cert);\n      if (certLine) { if (certNo) { certLine.textContent = 'Certificate N\\u00ba ' + certNo; certLine.hidden = false; } else { certLine.hidden = true; } }");
 once('fix2-img-retry', '<link rel="preload" as="image" href="/agmt-b06.png" fetchpriority="high">', '<link rel="preload" as="image" href="/agmt-b06.png" fetchpriority="high">\n<script>/* FIX2 — EVERY IMAGE GETS ONE RETRY (walkthrough alignment 2026-11-28). The hero retry (FIX1) covered one img; centre images still failed on some first paints and the home red N failed after a back-navigation (bfcache restores the broken state). This capture-phase listener retries ANY failed img once, 700 ms later, with ?fx2=1 (same pathname, so the worker route still matches); a pageshow sweep re-checks every image after a back-navigation and a load sweep catches images that failed before this script attached. Data: URIs are never retried. */(function(){function retryImg(img){if(!img||img.dataset.fx2)return;var src=img.getAttribute(\'src\')||\'\';if(!src||/^data:/i.test(src)||/^blob:/i.test(src))return;img.dataset.fx2=\'1\';var sep=src.indexOf(\'?\')>=0?\'&\':\'?\';setTimeout(function(){img.src=src+sep+\'fx2=1\';},700);}function sweep(){var imgs=document.images;for(var i=0;i<imgs.length;i++){var im=imgs[i];try{if(im.complete&&im.naturalWidth===0)retryImg(im);}catch(e){}}}document.addEventListener(\'error\',function(ev){var t=ev.target;if(t&&t.tagName===\'IMG\')retryImg(t);},true);window.addEventListener(\'pageshow\',function(){setTimeout(sweep,50);});window.addEventListener(\'load\',function(){setTimeout(sweep,50);});})();</script>');
+// FIX3 (walkthrough alignment 2026-11-28) — SERVER-SIDE CERTIFICATION.
+// D2, named: complete() POSTed {alias, name} with NO credential, so the
+// walkthrough-15 worker's authCitizen fell to the name-match branch —
+// and a test identity that never went through the certificate page has
+// NO Supabase row at all, so it 404s "That alias is not certified yet".
+// A URL-only &cert= cannot certify anything. The real certification
+// already happens server-side on the certificate page (claimAlias POSTs
+// the claim to Supabase nayanet_identities and mints nayanet_vault_key,
+// the device key, in localStorage on this origin — the same origin the
+// walk runs on). complete() now CARRIES that key: device_key rides in
+// both the /complete POST and the /me verify POST, so the worker's key
+// branch — the exact-match branch — proves the citizen on the device
+// that claimed the alias, and the name branch stays only as the
+// fallback for a claim made on another device. Nothing is invented:
+// no key in localStorage means no device_key key in the body at all
+// (JSON.stringify drops the undefined). The certificate page also
+// hands &cert= to the walk now (identity-consolidated.html,
+// walkthroughEntryUrl) — display only, never proof.
+once('fix3-vault-key-helper', "  function complete(){\n", "  function complete(){\n    /* FIX3 (alignment 2026-11-28) — the certificate lane's server-side credential: the device key minted when this device claimed the alias (nayanet_vault_key, same origin). Empty when the claim happened elsewhere — the name branch still covers that. */\n    function vaultKey(){ try { return localStorage.getItem('nayanet_vault_key') || ''; } catch(e){ return ''; } }\n");
+once('fix3-complete-device-key', "body: JSON.stringify({alias: S.alias, name: pname, answers: S.answers, topics: S.topics})", "body: JSON.stringify({alias: S.alias, name: pname, answers: S.answers, topics: S.topics, device_key: vaultKey() || undefined})");
+once('fix3-me-device-key', "body: JSON.stringify({alias: S.alias, name: pname})", "body: JSON.stringify({alias: S.alias, name: pname, device_key: vaultKey() || undefined})");
 // FIX7 (2026-11-28 ~11:00 MST, Shawn's voice-call orders D1–D7):
 // D1 the ORIGINAL N on the portal — byte-identical to Settings fix13
 // naya-ball-512.webp (39,360 B, sha d5890238…, already the ball the
@@ -363,6 +392,10 @@ assert('FIX5 diamond: real faceted mini-diamond jewels (orbit + end), no flat gl
 // pulse are gone — the grid buttons are the family's ONE BUTTON (.btn-obs,
 // obsidian, 32px N orb). Order unchanged: Choose plan BEFORE Smart Hub.
 assert('FIX2 FAMILY ends: one obsidian button, Choose plan BEFORE Smart Hub (Hub UNDER pricing)', !s.includes('bdEndPulse') && !s.includes('#fpWalkHub{--ec:') && s.includes('.btn-obs{') && s.includes('fp-walk-endjewel') && s.indexOf('id="fpWalkPricing"') < s.indexOf('id="fpWalkHub"'));
+assert('FIX3 NO LEAK: the family CSS header lives INSIDE a <style> block, never as raw page text (8 style blocks, family rules applied)', (s.match(/<style>/g) || []).length === 8 && (s.match(/FAMILY ORB \+ BUTTON \+ BOARDS/g) || []).length === 1 && !s.includes('</style>\n/* ============ FAMILY ORB') && s.includes('.btn-obs{') && s.includes('.orb .marble{') && s.includes('.orb{\n        --s:96px'));
+assert('FIX3 family orb renders: marble ball CSS present with the stone (byte-identical marble is the vault .marble rule)', s.includes('.orb .marble{') && s.includes('var(--graphite)') && s.includes('function makeOrb') && s.includes('data-orb="n"'));
+assert('FIX3 mics ONLY on free-text fields: the mic-head is gated to t:text, never on a dropdown', s.includes("var _lab = (f.t === 'text') ? d.querySelector('label') : null;") && !s.includes('FIX7 D5 — dictation on every field'));
+assert('FIX3 server-side certification: complete() + verifyWorld carry the certificate device key; no cert value is invented', s.includes('function vaultKey()') && s.includes("localStorage.getItem('nayanet_vault_key')") && s.includes('device_key: vaultKey() || undefined') && (s.match(/device_key: vaultKey\(\) \|\| undefined/g) || []).length === 2);
 assert('FIX5 cascade: country->province->city, hidden until chosen, chosen lifts in its OWN colour going down', s.includes('cascadeFrom') && s.includes('cascadeMap') && s.includes('bd-cascade-hidden') && s.includes('bd-chosen') && s.includes('"id":"province","t":"select"') && s.includes('"id":"city","t":"select"') && s.includes('wireCascade'));
 assert('FIX4 cascade fix: unchosen select saves empty (no placeholder text), parent/own listeners on separate flags', s.includes("if (!selC.value) return '';") && s.includes("if (!el.value) return '';") && s.includes('_bdParentWired') && s.includes('_bdOwnWired') && s.includes("if (saved === 'Choose…') saved = '';"));
 // FIX2 FAMILY SUPERSEDES FIX4's ball: the Settings ring / spin layer /

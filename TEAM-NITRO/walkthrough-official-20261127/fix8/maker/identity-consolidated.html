@@ -1251,11 +1251,19 @@ function clearPendingRoute() {
     /* The walkthrough lives on the portal (/?walk=1) on this same origin,
        so the Smart Identity in localStorage carries over — the query
        handoff is belt and suspenders for the walk's own ingest. */
-    function walkthroughEntryUrl(name, alias) {
+    function walkthroughEntryUrl(name, alias, cert) {
       var url = WALKTHROUGH_URL;
       url += (url.indexOf('?') === -1 ? '?' : '&') +
         'name=' + encodeURIComponent(name) +
         '&alias=' + encodeURIComponent(alias);
+      /* FIX3 (walkthrough alignment 2026-11-28) — the certificate number
+         rides to the walk when the claim just certified it (the finish
+         screen shows "Certificate Nº …" from ?cert=; the walk's
+         complete() does NOT depend on it — the server-side proof is
+         the Supabase row + device_key, see build-official.mjs FIX3).
+         A URL-only &cert= can never certify an alias; it only displays
+         the number the certificate lane just issued server-side. */
+      if (cert != null && cert !== '') { var _c = String(cert); if (/^\d+$/.test(_c)) _c = ('000000' + _c).slice(-6); url += '&cert=' + encodeURIComponent(_c); }
       /* Deep link rides to the walk: the hash travels in the URL and
          sessionStorage both, so the Hub boot can honor it after the
          walk even if the walk drops the fragment. */
@@ -1709,7 +1717,7 @@ function clearPendingRoute() {
         }
         var createdAt = (result && result.createdAt) || new Date().toISOString();
         try { if (window.stampCertificate) window.stampCertificate(createdAt, (result && result.certNo) || null); } catch(e){}
-        setTimeout(function(){ window.location.href = walkthroughEntryUrl(rawName || prettyName(finalAlias), finalAlias); }, 800);
+        setTimeout(function(){ window.location.href = walkthroughEntryUrl(rawName || prettyName(finalAlias), finalAlias, (result && result.certNo) || null); }, 800);
       }
       claimAlias().then(onClaimResult);
     };

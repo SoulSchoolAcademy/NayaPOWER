@@ -1,0 +1,12 @@
+{"ev": "cert_typed", "tag": "fix3", "st": {"status": "", "state": "unknown", "enterDisabled": false}}
+{"ev": "cert_enter_clicked", "tag": "fix3"}
+{"ev": "cert_handoff", "tag": "fix3", "arrived": false, "url": "https://official-walkthrough-staging.nayapower.workers.dev/identity.html"}
+{"ev": "walk_open_attempt", "tag": "fix3", "attempt": 0, "visible": false}
+{"ev": "loaded", "tag": "fix3", "url": "https://official-walkthrough-staging.nayapower.workers.dev/identity.html"}
+{"ev": "walk_visible_on_walk1", "tag": "fix3", "visible": false}
+{"ev": "no_phone", "tag": "fix3", "iter": 0, "end": {"endHidden": "no-el", "endVis": false, "title": "", "certHidden": "?", "certText": ""}}
+{"ev": "steps_seen", "tag": "fix3", "steps": [], "count": 0}
+{"ev": "page_errors", "tag": "fix3", "errors": []}
+{"ev": "end_screen", "tag": "fix3", "end": {"endHidden": "no-el", "endVis": false, "title": "", "certHidden": "?", "certText": "", "worldVis": false}}
+{"ev": "end_settled", "tag": "fix3", "endfull": {"q": null, "ready": null, "fail": null, "cert": null, "world": null, "retry": null, "link": null}}
+{"ev": "endgrid_orb", "tag": "fix3", "orb": {"buttons": [], "endBall": null, "endBallW": null, "endMarbleBg": null}}

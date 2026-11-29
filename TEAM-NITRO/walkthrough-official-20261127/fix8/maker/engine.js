@@ -226,10 +226,15 @@
           markChosen(phone);
         });
       }
-      /* FIX7 D5 — dictation on every field: a mic button beside the
-         label (harvested from Settings fix13 .sr-micbtn + sr-q-mic:
-         obsidian circle, white rim, white mic glyph, red .on state). */
-      var _lab = d.querySelector('label');
+      /* FIX3 (alignment 2026-11-28) — DICTATION OFF EVERY DROPDOWN.
+         Shawn's order, still not done in FIX2: he is still seeing mic
+         icons on the dropdowns. The mic sits ONLY on free-text fields
+         where you type (t:'text': loveelse, skillselse, connectown,
+         values, stand), NEVER on a dropdown (select / multisel /
+         checks / subs / catsel). The free-text answer-box steps keep
+         their own mic row (above); the select "Other…" type-in boxes
+         are typed, never dictated — they are part of a dropdown. */
+      var _lab = (f.t === 'text') ? d.querySelector('label') : null;
       if (_lab) {
         var _head = document.createElement('div');
         _head.className = 'bd-field-head';

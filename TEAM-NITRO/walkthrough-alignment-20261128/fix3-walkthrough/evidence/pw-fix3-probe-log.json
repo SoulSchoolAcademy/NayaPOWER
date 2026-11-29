@@ -1,0 +1,221 @@
+[
+ {
+  "ev": "walk_visible",
+  "vis": true,
+  "url": "https://official-walkthrough-staging.nayapower.workers.dev/?walk=1&name=Probe&alias=fix3probe"
+ },
+ {
+  "ev": "measure",
+  "step": "live",
+  "m": {
+   "phone": true,
+   "key": "live",
+   "step": "1",
+   "phase": "bd-phone bd-has-fields bd-phase-input",
+   "ballRect": {
+    "x": 133,
+    "y": 693.7313842773438,
+    "width": 124,
+    "height": 124,
+    "top": 693.7313842773438,
+    "right": 257,
+    "bottom": 817.7313842773438,
+    "left": 133
+   },
+   "ballW": "124px",
+   "ballH": "124px",
+   "marbleBg": "url(\"data:image/webp;base64,UklGRriZAABXRUJQVlA4IKyZAABwCQKdASoAAgACPj0ci0QiIaET",
+   "marbleW": 218.0281982421875,
+   "mics": [],
+   "leakVisible": false,
+   "leakMentions": 0,
+   "phoneRect": {
+    "x": 12,
+    "y": 12,
+    "width": 366,
+    "height": 820,
+    "top": 12,
+    "right": 378,
+    "bottom": 832,
+    "left": 12
+   }
+  }
+ },
+ {
+  "ev": "measure",
+  "step": "age_lang",
+  "m": {
+   "phone": true,
+   "key": "age_lang",
+   "step": "2",
+   "phase": "bd-phone bd-has-fields bd-phase-input",
+   "ballRect": {
+    "x": 131.13999938964844,
+    "y": 687.6038818359375,
+    "width": 127.71998596191406,
+    "height": 127.719970703125,
+    "top": 687.6038818359375,
+    "right": 258.8599853515625,
+    "bottom": 815.3238525390625,
+    "left": 131.13999938964844
+   },
+   "ballW": "124px",
+   "ballH": "124px",
+   "marbleBg": "url(\"data:image/webp;base64,UklGRriZAABXRUJQVlA4IKyZAABwCQKdASoAAgACPj0ci0QiIaET",
+   "marbleW": 188.01385498046875,
+   "mics": [],
+   "leakVisible": false,
+   "leakMentions": 0,
+   "phoneRect": {
+    "x": 12,
+    "y": 8,
+    "width": 366,
+    "height": 820,
+    "top": 8,
+    "right": 378,
+    "bottom": 828,
+    "left": 12
+   }
+  }
+ },
+ {
+  "ev": "measure",
+  "step": "gender",
+  "m": {
+   "phone": true,
+   "key": "gender",
+   "step": "3",
+   "phase": "bd-phone bd-has-fields bd-phase-input",
+   "ballRect": {
+    "x": 131.13999938964844,
+    "y": 687.577392578125,
+    "width": 127.71998596191406,
+    "height": 127.719970703125,
+    "top": 687.577392578125,
+    "right": 258.8599853515625,
+    "bottom": 815.29736328125,
+    "left": 131.13999938964844
+   },
+   "ballW": "124px",
+   "ballH": "124px",
+   "marbleBg": "url(\"data:image/webp;base64,UklGRriZAABXRUJQVlA4IKyZAABwCQKdASoAAgACPj0ci0QiIaET",
+   "marbleW": 188.17910766601562,
+   "mics": [],
+   "leakVisible": false,
+   "leakMentions": 0,
+   "phoneRect": {
+    "x": 12,
+    "y": 8,
+    "width": 366,
+    "height": 820,
+    "top": 8,
+    "right": 378,
+    "bottom": 828,
+    "left": 12
+   }
+  }
+ },
+ {
+  "ev": "measure",
+  "step": "favorites",
+  "m": {
+   "phone": true,
+   "key": "favorites",
+   "step": "4",
+   "phase": "bd-phone bd-has-fields bd-phase-input",
+   "ballRect": {
+    "x": 131.13999938964844,
+    "y": 687.6038208007812,
+    "width": 127.71998596191406,
+    "height": 127.72003173828125,
+    "top": 687.6038208007812,
+    "right": 258.8599853515625,
+    "bottom": 815.3238525390625,
+    "left": 131.13999938964844
+   },
+   "ballW": "124px",
+   "ballH": "124px",
+   "marbleBg": "url(\"data:image/webp;base64,UklGRriZAABXRUJQVlA4IKyZAABwCQKdASoAAgACPj0ci0QiIaET",
+   "marbleW": 188.01406860351562,
+   "mics": [
+    {
+     "vis": true,
+     "inField": true,
+     "fieldType": "text",
+     "label": "What else you love, in your own words"
+    }
+   ],
+   "leakVisible": false,
+   "leakMentions": 0,
+   "phoneRect": {
+    "x": 12,
+    "y": 8,
+    "width": 366,
+    "height": 820,
+    "top": 8,
+    "right": 378,
+    "bottom": 828,
+    "left": 12
+   }
+  }
+ },
+ {
+  "ev": "page_errors_390",
+  "errors": []
+ },
+ {
+  "ev": "desktop_entrance",
+  "leak": {
+   "leak": false,
+   "mentions": 0,
+   "scrolled": false
+  }
+ },
+ {
+  "ev": "desktop_walk_visible",
+  "vis": true
+ },
+ {
+  "ev": "measure",
+  "step": "live-desktop",
+  "m": {
+   "phone": true,
+   "key": "live",
+   "step": "1",
+   "phase": "bd-phone bd-has-fields bd-phase-input",
+   "ballRect": {
+    "x": 654,
+    "y": 741.6470947265625,
+    "width": 132,
+    "height": 132,
+    "top": 741.6470947265625,
+    "right": 786,
+    "bottom": 873.6470947265625,
+    "left": 654
+   },
+   "ballW": "132px",
+   "ballH": "132px",
+   "marbleBg": "url(\"data:image/webp;base64,UklGRriZAABXRUJQVlA4IKyZAABwCQKdASoAAgACPj0ci0QiIaET",
+   "marbleW": 202.6817626953125,
+   "mics": [],
+   "leakVisible": false,
+   "leakMentions": 0,
+   "phoneRect": {
+    "x": 505,
+    "y": 40,
+    "width": 430,
+    "height": 848,
+    "top": 40,
+    "right": 935,
+    "bottom": 888,
+    "left": 505
+   }
+  }
+ },
+ {
+  "ev": "desktop_bottom",
+  "leak": {
+   "leak": false
+  }
+ }
+]

@@ -1,0 +1,42 @@
+Walkthrough alignment FIX3 — the green oval is gone, the leak is gone, dictation is off the dropdowns
+
+Shawn's seven-for-seven verdict (2026-11-28 ~23:46 MST): on the
+walkthrough the beautiful main N was NOT there (a green oval thing with
+an initial N), raw family CSS comment text leaked at the bottom of the
+screen, and dictation mics still sat on the dropdown boxes.
+
+Root cause, one bug for the first two: FIX2's build appended
+family-orb.css AFTER phone-style3.html, whose own </style> closes the
+block — so the whole 85,908 B family stylesheet landed as RAW TEXT in
+the body and none of its rules ever applied (no .orb sizing, no marble,
+no .btn-obs flex). FIX3 puts the family CSS INSIDE the <style> block.
+
+- Real family N back, byte-verbatim: vault marble webp 39,360 B, sha
+  d5890238d4093db9a0455c92b328c7d3cd79c03c7084841adb8f3b6ee3e6b477 —
+  identical in family-orb.css, ball-n.webp, the built portal and the
+  staged bytes. Live at 390x844 the ball is 124x124 with the marble
+  background (was a squashed slit); 132x132 at 1440x900.
+- Leak gone at both widths: staged bytes carry the family marker once,
+  inside <style>; live body text has no "FAMILY ORB + BUTTON" on any
+  step at 390 or at 1440, including scrolled to the bottom.
+- Dictation off every dropdown: the mic head is gated to t:'text'
+  fields only (loveelse, skillselse, connectown, values, stand).
+  Live: 0 mics on the live / age_lang / gender dropdown steps, exactly
+  1 mic on favorites — on the free-text field only. Free-text
+  answer-box steps keep their mic row.
+- Payoff orb beside the label: with the family CSS applied, .btn-obs
+  is inline-flex with the 32px N orb beside the label, as the family
+  file lays it out (measured per button in the full-walk run).
+- Server-side certification (FIX2 D2): complete() + verifyWorld() now
+  carry device_key — the nayanet_vault_key minted by the certificate
+  page's server-side claim — so the walkthrough-15 worker's key branch
+  proves the citizen; the certificate page also hands &cert= to the
+  walk (display only; a URL-only &cert= can never certify). Proved by
+  a fresh identity (fix3nova) claimed on the staged certificate page
+  and walked end to end; see MAKER-REPORT.md.
+
+Build 105 PASS, 0 FAIL. Staged only, nothing live.
+Portal 47,467,734 B sha 674aaf36ca3b332e0bf814b1c7da421e286a751887d07aaef73a89bb64b55a9f
+Worker a133f97b6367acec5a54f470e1cf52176c3e34ba7846d3f46c2695b28cc0170a
+Identity 306,323 B sha 1fd758162d436179fe97470f3f969029785946f9c41df4055f34250482aebc00
+Parent: FIX2 d050a87bccde32f374461728c25664689c362ec0

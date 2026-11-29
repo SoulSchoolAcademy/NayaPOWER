@@ -1,0 +1,9 @@
+FAMILY N HARVEST PROOF — FIX3 (2026-11-28/29)
+Vault file: element-family-vault/NayaNET-Element-Family-Locked-20261128.html 436400 B sha256 8a25720d4a73e3a528aa0321e116d9fd0728a35f1ffc8a7de165d5944a4a8971
+Vault marble webp: 39360 B sha256 d5890238d4093db9a0455c92b328c7d3cd79c03c7084841adb8f3b6ee3e6b477
+family-orb.css .orb .marble base64: 52480 chars, decoded sha256 d5890238d4093db9a0455c92b328c7d3cd79c03c7084841adb8f3b6ee3e6b477 — byte-identical to vault marble: true
+fix8/maker media/ball-n.webp: 39360 B sha256 d5890238d4093db9a0455c92b328c7d3cd79c03c7084841adb8f3b6ee3e6b477 — byte-identical to vault marble: true
+Built portal.html: 22 embedded webp data URIs; marble sha d5890238... present among them: true
+STAGED bytes (curl, sha 674aaf36... == local): marble sha d5890238... present: true
+Live render (Playwright Chromium 390x844): .bd-ball .orb 124x124, .marble background-image = data:image/webp;base64 (the vault stone); screenshots pw-fix3-390-*.png show the black marble N ball with checkered rim — the green oval is gone.
+Leak check on staged bytes: substring "</style>\n/* ============ FAMILY ORB" present: false; FAMILY ORB + BUTTON marker occurrences: 1 (inside <style>: 8 <style> opens, 7 closes before the marker).
