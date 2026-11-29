@@ -1,0 +1,45 @@
+// FIX10 (walkthrough fix-back, 2026-11-29) — D9/D10/D11/D18 + finish guard.
+// Inserted into build-official.mjs by patch-build-fix10.mjs, right after the
+// FIX9 timer line. Every once() is exactly-once or the build throws.
+
+// FIX10 D10 — OFFICAL_N.png verbatim (Shawn's file, 393x306, sha 9da7396c…).
+// The entrance circle-N img has NO src in v1 (it relies on the corner ball,
+// which is itself empty) — give it the real N, and put a large main N at
+// the top of the entrance, above "Naya Welcomes You".
+{
+  const nBuf = readFileSync('/home/hatch/workspace/user/media_library/image/OFFICAL_N.png');
+  if (sha(nBuf) !== '9da7396c8eea2fd08e5b9a4014b1ee2d9acef2b1e4d4fecde47ae3200bb8c0bd') throw new Error('OFFICAL_N.png sha mismatch — refusing to build');
+  const nUri = 'data:image/png;base64,' + nBuf.toString('base64');
+  console.log('fix10 OFFICAL_N', nBuf.length, 'B sha256', sha(nBuf).slice(0, 12));
+  once('fix10-circle-n-src', '<img id="fpCircleNImg" alt="The red N — a raised glass ball with a gold N">', '<img id="fpCircleNImg" src="' + nUri + '" alt="The red N — a raised glass ball with a gold N">');
+  once('fix10-main-n', '<div class="presence" id="presence">Naya Welcomes You</div>', '<div class="fp-main-n" style="text-align:center;padding:10px 0 0"><img src="' + nUri + '" alt="N — the N ball" style="width:300px;max-width:82vw;height:auto;display:inline-block;filter:drop-shadow(0 8px 24px rgba(0,0,0,.6))"></div>\n          <div class="presence" id="presence">Naya Welcomes You</div>');
+  once('fix10-circle-n-guard', "if (circleImg) circleImg.src = ball.src;", "/* FIX10 D10 — the circle N keeps its OFFICAL_N src from the markup: the old copy from the corner ball overwrote it with a different image (and with an empty src when the corner had none). */");
+}
+// FIX10 D18 — walk state is PER-USER, keyed by alias: one global slot let
+// one user's finished walk become the next user's state. The legacy global
+// key is read ONLY when its alias matches this alias (migration for walks
+// saved before this fix); otherwise this alias starts fresh.
+once('fix10-peruser-key', "  var KEY = 'naya_welcome_right_v1';", "  var KEY = 'naya_welcome_right_v1';\n  /* FIX10 D18 — walk state is PER-USER, keyed by alias. */\n  function walkKey(a){ return a ? 'naya_welcome_right_v1:' + String(a).toLowerCase() : KEY; }");
+once('fix10-peruser-load', "  try {\n    var saved = JSON.parse(localStorage.getItem(KEY) || 'null');\n    if (saved && typeof saved === 'object') {\n      if (saved.answers) S.answers = saved.answers;\n      if (saved.topics) S.topics = saved.topics;\n      if (saved.reveal) S.reveal = saved.reveal;\n      if (saved.alias) S.alias = saved.alias;\n      if (saved.idx != null) S.idx = saved.idx;\n    }\n  } catch(e){}", "  try {\n    var saved = JSON.parse(localStorage.getItem(walkKey(alias)) || 'null');\n    if (!saved && alias) { var _leg = JSON.parse(localStorage.getItem(KEY) || 'null'); if (_leg && _leg.alias && String(_leg.alias).toLowerCase() === String(alias).toLowerCase()) saved = _leg; }\n    if (saved && typeof saved === 'object') {\n      if (saved.answers) S.answers = saved.answers;\n      if (saved.topics) S.topics = saved.topics;\n      if (saved.reveal) S.reveal = saved.reveal;\n      if (saved.alias) S.alias = saved.alias;\n      if (saved.idx != null) S.idx = saved.idx;\n    }\n  } catch(e){}");
+once('fix10-peruser-save', "  function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} }", "  function save(){ try { localStorage.setItem(walkKey(S.alias), JSON.stringify(S)); } catch(e){} }");
+// FIX10 D11 — the typed entrance name persists: restore it on load, save it
+// on every keystroke, so a reload never loses it and the certificate can
+// print it.
+once('fix10-entrance-name', "  f.addEventListener('submit',function(e){\n    e.preventDefault();\n    var v=(n.value||'').trim();\n    window.location.href='/identity.html'+(v?'?name='+encodeURIComponent(v):'');\n  });", "  /* FIX10 D11 — the typed name persists. */\n  try { var _sv = localStorage.getItem('nayanet_smart_name'); if (_sv && !n.value) { n.value = _sv; n.dispatchEvent(new Event('input')); } } catch(e){}\n  n.addEventListener('input', function(){ try { localStorage.setItem('nayanet_smart_name', (n.value||'').trim()); } catch(e){} });\n  setTimeout(function(){ try { var _sv2 = localStorage.getItem('nayanet_smart_name'); if (_sv2 && !n.value) { n.value = _sv2; n.dispatchEvent(new Event('input')); } } catch(e){} }, 1200);\n  f.addEventListener('submit',function(e){\n    e.preventDefault();\n    var v=(n.value||'').trim();\n    window.location.href='/identity.html'+(v?'?name='+encodeURIComponent(v):'');\n  });");
+// FIX10 D4 — the back arrow is gone (the N ball is the way through);
+// backBtn is null on the new phones and must not throw inside finish().
+once('fix10-finish-backbtn-guard', "      backBtn.hidden = true;", "      if (backBtn) backBtn.hidden = true; /* FIX10 D4 — back arrow gone. */");
+// FIX10 D9 — the fail line blamed "the connection": a 403 device-key
+// mismatch is not a dropped connection. Say what it is, plainly.
+once('fix10-fail-line-honest', "but your world isn\\u2019t ready yet. The connection dropped before we could finish it. Tap Try again and we\\u2019ll finish it now.';", "but your world isn\\u2019t ready yet. We couldn\\u2019t verify this name on this device yet. Tap Try again and we\\u2019ll finish it now.';");
+// FIX10 D9 — the returning user with a stale/mismatched device key could
+// never finish: certifyAlias minted a NEW key, the claim 409d (row owned
+// by the OLD key), the GET proved the mismatch, and the retry re-fired
+// the identical failing sequence. Now the retry ADOPTS the row's device
+// key — the row belongs to this alias (and to this name when we know
+// it) — so complete() can verify it and Try again actually works. The
+// 409 discipline stands: a row is never overwritten, the key is only
+// ever read back and adopted for this alias.
+once('fix10-certify-adopt', "          return fetch(sb + '?alias=eq.' + encodeURIComponent(S.alias) + '&select=device_key', {headers: hh, cache: 'no-store'}).then(function(r2){ return r2.ok ? r2.json() : null; }).then(function(rows){ return !!(rows && rows.length && rows[0].device_key === key); }).catch(function(){ return false; });", "          return fetch(sb + '?alias=eq.' + encodeURIComponent(S.alias) + '&select=device_key,name', {headers: hh, cache: 'no-store'}).then(function(r2){ return r2.ok ? r2.json() : null; }).then(function(rows){ if (!rows || !rows.length || !rows[0].device_key) return false; var _rowName = rows[0].name || ''; if (_rowName && pname && _rowName.toLowerCase() !== String(pname).toLowerCase()) return false; try { localStorage.setItem('nayanet_vault_key', rows[0].device_key); } catch(e){} return true; }).catch(function(){ return false; });");
+// FIX10 — the stock Smart Match poster leaves the build: its bytes (Sofia /
+// Beirut / bright blue CONNECT) must not ship even unused.

@@ -1,0 +1,39 @@
+[
+ {
+  "ev": "net",
+  "m": "POST",
+  "status": 403,
+  "url": "https://naya-walkthrough-15-staging.nayapower.workers.dev/api/welcome/complete",
+  "body": ""
+ },
+ {
+  "ev": "net",
+  "m": "POST",
+  "status": 409,
+  "url": "https://dahisasgpfvziswqvmvm.supabase.co/rest/v1/nayanet_identities",
+  "body": ""
+ },
+ {
+  "ev": "net",
+  "m": "GET",
+  "status": 200,
+  "url": "https://dahisasgpfvziswqvmvm.supabase.co/rest/v1/nayanet_identities?alias=eq.fix9chk1&select=device_key,name",
+  "body": "[{\"device_key\":\"nayanet_key_hf4bedu66fp\",\"name\":\"Fix9chk1\"}]"
+ },
+ {
+  "ev": "net",
+  "m": "POST",
+  "status": 200,
+  "url": "https://naya-walkthrough-15-staging.nayapower.workers.dev/api/welcome/complete",
+  "body": ""
+ },
+ {
+  "ev": "d9_retest_result",
+  "endVisible": true,
+  "title": "Congratulations, you\u2019re hired",
+  "failHidden": true,
+  "failText": "",
+  "readyHidden": false,
+  "vaultKey": "nayanet_key_hf4bedu66fp"
+ }
+]
