@@ -16676,6 +16676,12 @@ else fx28Boot();
 #ovSecondRow .ml-qa-item .ml-qicon svg{width:18px!important;height:18px!important;}
 /* CONTACTS at 17px needs 96px of text in a 95px content box — kill the letter-spacing so it fits whole. */
 #ovSecondRow .ml-qa-item .ml-qname{letter-spacing:0!important;}
+/* The S of CONTACTS still ends exactly on the pill's rim (overflow:hidden clips its last 2px):
+   the 17px word is 93px in a 91px content box. Zero side padding at phone width gives it
+   95px to breathe in — 1px spare each side, nothing clipped, nothing renamed. */
+@media (max-width:640px){
+  #ovSecondRow .ml-qa-item{padding-left:0!important;padding-right:0!important;}
+}
 
 /* --- Defect 5: Compose label 16px -> 17px (§2.3 floor). Same selectors as the 16px rules,
    later in file so they win; the row's other labels come up to the floor with it. --- */
