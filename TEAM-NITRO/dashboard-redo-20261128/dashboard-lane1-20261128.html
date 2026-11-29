@@ -4950,6 +4950,35 @@ body.viewport-focus #page-settings{right:16px!important;left:auto!important;top:
 body.viewport-focus #os-eco-plus{top:182px!important;}
 body.viewport-focus #os-rooms-plus{top:182px!important;}
 }
+/* FIX4 (lane1 fix round, 2026-11-29) — adapter-only seams. No live bytes,
+   no family bytes, no GAU-06 face change, no toggle recolour, no renames. */
+/* D5 — the drill mini-gauge becomes the GAU-06 face. The mount is a square
+   now (the tacho's 209px readout/bands/cap column leaves with the tacho);
+   the family gauge fills it. The hub is 46% of the face — the hero hub's
+   own proportion (64px on the 137.9px face at 390). The wrapper (below)
+   only fires on .os-drill-gauge mounts; every other mountMiniCalc call
+   (board minis, pricing cells, smart-link funnel cells) still renders
+   the canonical tacho mini, untouched. */
+.tn-mini-mount.os-drill-gauge{aspect-ratio:1/1 !important;}
+.fam-gauge.os-drill-gauge .gauge{width:100% !important;height:100% !important;}
+.fam-gauge.os-drill-gauge .gauge-hub{--s:46% !important;}
+/* D10 — desktop time pills in a row. The live JS places the column at
+   left = rightmost-orb + 24px (inline style, constellation-local); at
+   1440 that lands x960-1071, in the black gutter right of the 352px
+   frame, detached from the gauge it controls. The row re-anchors the
+   pills under the constellation — the <=900px precedent (top:100%,
+   left:50%, row) extended to desktop. The toggle is in flow inside the
+   scaled hero, so its lane is reserved in LOCAL px: pills bottom local
+   1693, toggle top local 1594 -> +137 local px clears by 16 rendered
+   px at 1440 (and by >=10 rendered px at any scale >=0.26). Phone
+   (<=900px) untouched: the live JS owns that lane. The row is wider
+   than the 352px frame (4 big pills, no shrink) — the same overhang the
+   phone row already has — and it stays inside the stage. */
+@media (min-width:901px){
+#os-constellation #os-ld-timepills{left:50% !important;right:auto !important;top:100% !important;transform:translateX(-50%) !important;flex-direction:row !important;gap:8px !important;width:max-content !important;flex-wrap:nowrap !important;justify-content:center !important;max-width:none !important;}
+#os-constellation #os-ld-timepills button{flex:0 0 auto !important;}
+#os-pts-toggle{margin-top:137px !important;}
+}
 </style></head><body class="os-bottom-hidden">
 <!-- 2026-11-01 — Shawn: HERO MODE ON. The constellation layout is correct.
      Fixed the exit paths so you are never trapped. -->
@@ -33376,6 +33405,90 @@ function fillOrb(el, inner){
         if (open) { try { history.replaceState(null, "", "#drill-" + _dk); } catch (e) {} }
       }
     }, 250);
+  })();
+  /* FIX4 D5 — the drill mini-gauges become the GAU-06 face. The drill views
+     mount their central gauge through TnTacho.mountMiniCalc into
+     .tn-mini-mount.os-drill-gauge (9 live call sites, all with unit '%').
+     This wrapper intercepts ONLY those mounts (the os-drill-gauge class is
+     the drill's own marker) and renders the family GAU-06 face — the same
+     markup, the same tick formula (-120 + v*2.4, tick every 5, number every
+     10, r=34.5), the same marble/bezel/mini-gauge rings/N hub as the hero
+     overlay above. Every other mountMiniCalc call (board minis, pricing
+     cells, smart-link funnel cells) delegates to the original tachometer,
+     untouched. The handle keeps the original's shape (el/paint/setValue/
+     unmount) so any live caller of el._tnMiniCalc still works. */
+  (function(){
+    if (!window.TnTacho || typeof window.TnTacho.mountMiniCalc !== 'function') return;
+    var _origMiniCalc = window.TnTacho.mountMiniCalc;
+    function buildDrillTicks(svg){
+      var NS = 'http://www.w3.org/2000/svg';
+      function pt(r, v){ var t = (-120 + v * 2.4) * Math.PI / 180; return [50 + r * Math.sin(t), 50 - r * Math.cos(t)]; }
+      for (var v = 0; v <= 100; v += 5){
+        var major = (v % 10 === 0);
+        var p1 = pt(major ? 40.5 : 42, v), p2 = pt(45, v);
+        var ln = document.createElementNS(NS, 'line');
+        ln.setAttribute('x1', p1[0].toFixed(2)); ln.setAttribute('y1', p1[1].toFixed(2));
+        ln.setAttribute('x2', p2[0].toFixed(2)); ln.setAttribute('y2', p2[1].toFixed(2));
+        ln.setAttribute('stroke', '#e8e6f2'); ln.setAttribute('stroke-width', major ? '1.15' : '0.6');
+        ln.setAttribute('opacity', major ? '.92' : '.55'); ln.setAttribute('stroke-linecap', 'round');
+        svg.appendChild(ln);
+        if (major){
+          var np = pt(34.5, v);
+          var tx = document.createElementNS(NS, 'text');
+          tx.setAttribute('x', np[0].toFixed(2)); tx.setAttribute('y', np[1].toFixed(2));
+          tx.setAttribute('text-anchor', 'middle'); tx.setAttribute('dominant-baseline', 'central');
+          tx.setAttribute('font-size', v === 100 ? '6.2' : '6.8');
+          tx.textContent = String(v);
+          svg.appendChild(tx);
+        }
+      }
+    }
+    function mountDrillGauge(el, opts){
+      if (el._tnMiniCalcRaf){ try{ cancelAnimationFrame(el._tnMiniCalcRaf); }catch(e){} el._tnMiniCalcRaf = 0; }
+      opts = opts || {};
+      var pct = Math.max(0, Math.min(100, Math.round(Number(opts.value) || 0)));
+      el.classList.add('fam-gauge');
+      el.innerHTML =
+        '<div class="gauge fam-gauge-overlay" role="img" aria-label="Gauge — ' + pct + ' percent">' +
+        '<span class="gauge-bezel" aria-hidden="true"></span>' +
+        '<div class="gauge-face"><div class="g-marble"></div><div class="g-shade"></div>' +
+        '<div class="hub-aura" aria-hidden="true"></div>' +
+        '<div class="mini-gauge" aria-hidden="true"><span class="mg-layer mg-1"></span><span class="mg-layer mg-2"></span><span class="mg-layer mg-3"></span><span class="mg-layer mg-4"></span></div>' +
+        '<svg class="gauge-ticks" viewBox="0 0 100 100" aria-hidden="true"></svg>' +
+        '<div class="gauge-needle"></div>' +
+        '<span class="orb gauge-hub"></span>' +
+        '<div class="gauge-digital" aria-hidden="true"><b>' + pct + '%</b><small>Percent</small></div>' +
+        '</div></div>';
+      var svg = el.querySelector('.gauge-ticks');
+      if (svg) buildDrillTicks(svg);
+      var hub = el.querySelector('.gauge-hub');
+      if (hub) fillOrb(hub, '<span class="n-letter">N</span>');
+      var needle = el.querySelector('.gauge-needle');
+      var dig = el.querySelector('.gauge-digital b');
+      function apply(p){
+        p = Math.max(0, Math.min(100, Math.round(Number(p) || 0)));
+        if (needle) needle.style.transform = 'translateY(-100%) rotate(' + (-120 + p * 2.4) + 'deg)';
+        if (dig) dig.textContent = p + '%';
+        var g = el.querySelector('.gauge');
+        if (g) g.setAttribute('aria-label', 'Gauge — ' + p + ' percent');
+      }
+      apply(pct);
+      var handle = {
+        el: el.firstChild,
+        paint: function(share){ apply((Number(share) || 0) * 100); },
+        setValue: function(v, u){
+          if (u && u !== '%') return _origMiniCalc(el, {value: v, unit: u});
+          apply(v); return handle;
+        },
+        unmount: function(){ el.innerHTML = ''; delete el._tnMiniCalc; }
+      };
+      el._tnMiniCalc = handle;
+      return handle;
+    }
+    window.TnTacho.mountMiniCalc = function(el, opts){
+      if (el && el.classList && el.classList.contains('os-drill-gauge')) return mountDrillGauge(el, opts);
+      return _origMiniCalc(el, opts);
+    };
   })();
 })();
 </script></body></html>
