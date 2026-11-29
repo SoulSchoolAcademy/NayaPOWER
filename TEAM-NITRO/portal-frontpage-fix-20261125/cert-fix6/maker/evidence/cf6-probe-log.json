@@ -1,0 +1,861 @@
+{
+  "phone": {
+    "sysClock": 0,
+    "clockDot": 0,
+    "dateWordsInFace": [],
+    "utcInFace": false,
+    "timeInFace": false,
+    "emblemPresent": false,
+    "emblemCssRefs": 0,
+    "certTitle": {
+      "x": 19,
+      "y": 231,
+      "w": 352,
+      "h": 76,
+      "cx": 195,
+      "cy": 269,
+      "bottom": 307,
+      "color": "rgb(255, 255, 255)",
+      "fontSize": "28px",
+      "borderColor": "rgb(255, 255, 255)",
+      "borderRadius": "0px",
+      "display": "block",
+      "flexDirection": "row"
+    },
+    "seal": {
+      "x": 159,
+      "y": 99,
+      "w": 72,
+      "h": 72,
+      "cx": 195,
+      "cy": 135,
+      "bottom": 171,
+      "color": "rgb(255, 255, 255)",
+      "fontSize": "16px",
+      "borderColor": "rgb(255, 255, 255)",
+      "borderRadius": "50%",
+      "display": "block",
+      "flexDirection": "row"
+    },
+    "sealWrap": {
+      "x": 159,
+      "y": 99,
+      "w": 72,
+      "h": 72,
+      "cx": 195,
+      "cy": 135,
+      "bottom": 171,
+      "color": "rgb(255, 255, 255)",
+      "fontSize": "16px",
+      "borderColor": "rgb(255, 255, 255)",
+      "borderRadius": "0px",
+      "display": "block",
+      "flexDirection": "row"
+    },
+    "sealImg": {
+      "x": 131,
+      "y": 85,
+      "w": 129,
+      "h": 100,
+      "cx": 195,
+      "cy": 135,
+      "bottom": 185,
+      "color": "rgb(255, 255, 255)",
+      "fontSize": "16px",
+      "borderColor": "rgb(255, 255, 255)",
+      "borderRadius": "0px",
+      "display": "block",
+      "flexDirection": "row"
+    },
+    "sealImgNatural": {
+      "w": 393,
+      "h": 306,
+      "complete": true
+    },
+    "sealImgTransform": "matrix(1, 0, 0, 1, -64.3672, -50.1172)",
+    "sealImgAnim": {
+      "name": "none",
+      "dur": "0s"
+    },
+    "orbit": {
+      "x": 143,
+      "y": 83,
+      "w": 104,
+      "h": 104,
+      "cx": 195,
+      "cy": 135,
+      "bottom": 187,
+      "color": "rgb(255, 255, 255)",
+      "fontSize": "16px",
+      "borderColor": "rgb(255, 255, 255) rgb(142, 36, 170) rgba(0, 0, 0, 0) rgba(0, 0, 0, 0)",
+      "borderRadius": "50%",
+      "display": "block",
+      "flexDirection": "row"
+    },
+    "orbitAnim": {
+      "name": "seal-orbit-spin",
+      "dur": "60s"
+    },
+    "orbitTransform": "matrix(0.979927, 0.199359, -0.199359, 0.979927, 0, 0)",
+    "plaque": {
+      "x": 0,
+      "y": 50,
+      "w": 390,
+      "h": 758,
+      "bottom": 808,
+      "radius": "0px"
+    },
+    "stage": {
+      "x": 0,
+      "y": 50,
+      "w": 390,
+      "h": 794
+    },
+    "topBar": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 50,
+      "cx": 195,
+      "cy": 25,
+      "bottom": 50,
+      "color": "rgb(255, 255, 255)",
+      "fontSize": "16px",
+      "borderColor": "rgb(255, 255, 255) rgb(255, 255, 255) rgba(245, 241, 232, 0.1)",
+      "borderRadius": "0px",
+      "display": "flex",
+      "flexDirection": "row"
+    },
+    "infoBtn": {
+      "x": 173,
+      "y": 729,
+      "w": 44,
+      "h": 44,
+      "cx": 195,
+      "cy": 751,
+      "bottom": 773,
+      "color": "rgb(255, 255, 255)",
+      "fontSize": "25px",
+      "borderColor": "rgb(255, 255, 255)",
+      "borderRadius": "50%",
+      "display": "block",
+      "flexDirection": "row"
+    },
+    "footRow": {
+      "x": 173,
+      "y": 729,
+      "w": 44,
+      "h": 44,
+      "cx": 195,
+      "cy": 751,
+      "bottom": 773,
+      "color": "rgb(255, 255, 255)",
+      "fontSize": "16px",
+      "borderColor": "rgb(255, 255, 255)",
+      "borderRadius": "0px",
+      "display": "flex",
+      "flexDirection": "column"
+    },
+    "infoBottomVsPlaqueBottom": 35,
+    "enterBottomToInfoTop": 189,
+    "frameStone": 0,
+    "footerBar": 0,
+    "enterBtn": {
+      "x": 19,
+      "y": 472,
+      "w": 352,
+      "h": 69,
+      "cx": 195,
+      "cy": 506,
+      "bottom": 541,
+      "color": "rgb(255, 255, 255)",
+      "fontSize": "14px",
+      "borderColor": "rgb(7, 146, 95)",
+      "borderRadius": "12px",
+      "display": "flex",
+      "flexDirection": "row"
+    },
+    "enterLabel": "Enter NayaNET",
+    "enterLabelTransform": "none",
+    "enterLabelSize": "21.44px",
+    "aliasWrap": {
+      "x": 19,
+      "y": 395,
+      "w": 352,
+      "h": 57,
+      "cx": 195,
+      "cy": 423,
+      "bottom": 452,
+      "color": "rgb(255, 255, 255)",
+      "fontSize": "16px",
+      "borderColor": "rgba(255, 255, 255, 0.85)",
+      "borderRadius": "12px",
+      "display": "flex",
+      "flexDirection": "row"
+    },
+    "aliasInputVisible": true,
+    "faceScroll": {
+      "scrollH": 756,
+      "clientH": 756,
+      "scrolls": false
+    },
+    "localStorageKeys": [],
+    "scrollW": 390,
+    "clientW": 390,
+    "docScrollH": 844,
+    "viewportH": 844,
+    "faceText": "CERTIFICATE OF THE COLLECTIVE AGREEMENT\n\nThis certifies that\n\nEnter NayaNET\ni",
+    "pageErrors": [
+      "Failed to load resource: net::ERR_CERT_AUTHORITY_INVALID",
+      "Failed to load resource: the server responded with a status of 404 ()",
+      "Failed to load resource: net::ERR_CERT_AUTHORITY_INVALID"
+    ],
+    "failedReqs": [
+      "https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=Marcellu",
+      "https://dahisasgpfvziswqvmvm.supabase.co/rest/v1/nayanet_identities?alias=eq.shawn&select=alias,name,device_key,created_"
+    ],
+    "orbitTimed": {
+      "t0": {
+        "orbitAngle": 12.1,
+        "orbitTransform": "matrix(0.977785, 0.209609, -0.209609, 0.977785, 0, 0)",
+        "imgAngle": 0.0,
+        "imgUpright": true
+      },
+      "t10": {
+        "orbitAngle": 75.0,
+        "orbitTransform": "matrix(0.258872, 0.965912, -0.965912, 0.258872, 0, 0)",
+        "imgAngle": 0.0,
+        "imgUpright": true
+      },
+      "t20": {
+        "orbitAngle": 136.2,
+        "orbitTransform": "matrix(-0.721698, 0.692208, -0.692208, -0.721698, 0, 0)",
+        "imgAngle": 0.0,
+        "imgUpright": true
+      }
+    },
+    "orbitSpinning": true,
+    "typing": {
+      "displayName": {
+        "x": 19,
+        "y": 326,
+        "w": 352,
+        "h": 52,
+        "cx": 195,
+        "text": "Shawn",
+        "hidden": false
+      },
+      "nameText": "Shawn",
+      "nameVisible": true,
+      "nameScrollW": 352,
+      "nameClientW": 352,
+      "aliasInputValue": "Shawn",
+      "status": {
+        "x": 195,
+        "y": 445,
+        "w": 0,
+        "h": 0,
+        "cx": 195,
+        "text": "",
+        "hidden": false
+      },
+      "linkLine": {
+        "x": 19,
+        "y": 447,
+        "w": 352,
+        "h": 42,
+        "cx": 195,
+        "text": "Smart Linkshawn.nayanet.app",
+        "hidden": false
+      },
+      "mailLine": {
+        "x": 19,
+        "y": 491,
+        "w": 352,
+        "h": 42,
+        "cx": 195,
+        "text": "Secure Smart Mail IDshawn",
+        "hidden": false
+      },
+      "aliasWrap": {
+        "x": 19,
+        "y": 388,
+        "w": 352,
+        "h": 57,
+        "cx": 195,
+        "text": "\n          \n        ",
+        "hidden": false
+      },
+      "enterBtn": {
+        "x": 19,
+        "y": 533,
+        "w": 352,
+        "h": 69,
+        "cx": 195,
+        "text": "\n          \n          \n            Enter NayaNET\n          \n",
+        "hidden": false
+      },
+      "enterLabel": "Enter NayaNET",
+      "enterBorder": "rgb(7, 146, 95)",
+      "plaque": {
+        "x": 0,
+        "y": 50,
+        "w": 390,
+        "h": 758
+      },
+      "viewport": {
+        "w": 390,
+        "h": 844
+      }
+    },
+    "privacyOpen": {
+      "hidden": false,
+      "overlayBg": "rgba(2, 2, 3, 0.7)",
+      "overlayBackdrop": "blur(3px)",
+      "card": {
+        "x": 24,
+        "y": 139,
+        "w": 342,
+        "h": 567,
+        "bottom": 705
+      },
+      "cardBgImage": "linear-gradient(rgb(23, 23, 28) 0%, rgb(5, 5, 5) 55%, rgb(10, 10, 14) 100%)",
+      "cardRadius": "22px",
+      "cardInsidePlaque": true,
+      "cardMarginToPlaqueLeft": 24,
+      "cardMarginToPlaqueRight": 24,
+      "cardMarginToPlaqueTop": 89,
+      "cardMarginToPlaqueBottom": 103,
+      "headText": "Claim your smart name \u2014 one person, one route, forever.",
+      "headSize": "25px",
+      "textText": "Your alias is your Smart Link, your Smart Mail, and your identity in NayaNET. It\u2019s private by default, shared only by yo",
+      "closeBgImage": "radial-gradient(circle at 34% 28%, rgb(42, 36, 56), rgb(5, 6, 7) 62%)",
+      "closeBoxShadow": "rgba(0, 0, 0, 0.6) 0px 4px 14px 0px, rgba(255, 255, 255, 0.35) 0px 0px 18px -4px",
+      "closeRect": {
+        "x": 171,
+        "y": 630,
+        "w": 48,
+        "h": 48,
+        "bottom": 678
+      }
+    },
+    "privacyOpenLate": {
+      "w": 342,
+      "computedWidth": "342px",
+      "transform": "none",
+      "animationName": "privacy-in",
+      "boxSizing": "border-box",
+      "maxWidth": "none"
+    },
+    "privacyClosedHidden": true,
+    "certSim": {
+      "regaliaText": "CERTIFICATE N\u00ba\u00a0000927\n\u00b7\nCERTIFIED",
+      "infoBtn": {
+        "x": 173,
+        "y": 729,
+        "w": 44,
+        "h": 44,
+        "cx": 195,
+        "bottom": 773
+      },
+      "footRow": {
+        "x": 173,
+        "y": 729,
+        "w": 44,
+        "h": 44,
+        "cx": 195,
+        "bottom": 773
+      },
+      "enterBtn": {
+        "x": 19,
+        "y": 527,
+        "w": 352,
+        "h": 69,
+        "cx": 195,
+        "bottom": 596
+      },
+      "name": {
+        "x": 118,
+        "y": 304,
+        "w": 154,
+        "h": 52,
+        "cx": 195,
+        "bottom": 356
+      },
+      "status": {
+        "x": 48,
+        "y": 388,
+        "w": 294,
+        "h": 22,
+        "cx": 195,
+        "bottom": 410
+      },
+      "linkLine": {
+        "x": 19,
+        "y": 412,
+        "w": 352,
+        "h": 42,
+        "cx": 195,
+        "bottom": 454
+      },
+      "mailLine": {
+        "x": 19,
+        "y": 456,
+        "w": 352,
+        "h": 42,
+        "cx": 195,
+        "bottom": 498
+      },
+      "emblemPresent": false,
+      "infoBottomVsPlaqueBottom": 35,
+      "infoFullyInsidePlaque": true,
+      "infoInsideViewport": true,
+      "faceScroll": {
+        "scrollH": 756,
+        "clientH": 756,
+        "scrolls": false,
+        "scrollBy": 0
+      },
+      "plaque": {
+        "x": 0,
+        "y": 50,
+        "w": 390,
+        "h": 758,
+        "bottom": 808
+      },
+      "viewportH": 844,
+      "scrollW": 390,
+      "clientW": 390,
+      "docScrollH": 844
+    }
+  },
+  "desk": {
+    "sysClock": 0,
+    "clockDot": 0,
+    "dateWordsInFace": [],
+    "utcInFace": false,
+    "timeInFace": false,
+    "emblemPresent": false,
+    "emblemCssRefs": 0,
+    "certTitle": {
+      "x": 526,
+      "y": 272,
+      "w": 388,
+      "h": 76,
+      "cx": 720,
+      "cy": 310,
+      "bottom": 347,
+      "color": "rgb(255, 255, 255)",
+      "fontSize": "28px",
+      "borderColor": "rgb(255, 255, 255)",
+      "borderRadius": "0px",
+      "display": "block",
+      "flexDirection": "row"
+    },
+    "seal": {
+      "x": 669,
+      "y": 103,
+      "w": 102,
+      "h": 102,
+      "cx": 720,
+      "cy": 154,
+      "bottom": 205,
+      "color": "rgb(255, 255, 255)",
+      "fontSize": "16px",
+      "borderColor": "rgb(255, 255, 255)",
+      "borderRadius": "50%",
+      "display": "block",
+      "flexDirection": "row"
+    },
+    "sealWrap": {
+      "x": 669,
+      "y": 103,
+      "w": 102,
+      "h": 102,
+      "cx": 720,
+      "cy": 154,
+      "bottom": 205,
+      "color": "rgb(255, 255, 255)",
+      "fontSize": "16px",
+      "borderColor": "rgb(255, 255, 255)",
+      "borderRadius": "0px",
+      "display": "block",
+      "flexDirection": "row"
+    },
+    "sealImg": {
+      "x": 629,
+      "y": 83,
+      "w": 182,
+      "h": 142,
+      "cx": 720,
+      "cy": 154,
+      "bottom": 225,
+      "color": "rgb(255, 255, 255)",
+      "fontSize": "16px",
+      "borderColor": "rgb(255, 255, 255)",
+      "borderRadius": "0px",
+      "display": "block",
+      "flexDirection": "row"
+    },
+    "sealImgNatural": {
+      "w": 393,
+      "h": 306,
+      "complete": true
+    },
+    "sealImgTransform": "matrix(1, 0, 0, 1, -91.1875, -71)",
+    "sealImgAnim": {
+      "name": "none",
+      "dur": "0s"
+    },
+    "orbit": {
+      "x": 652,
+      "y": 86,
+      "w": 136,
+      "h": 136,
+      "cx": 720,
+      "cy": 154,
+      "bottom": 222,
+      "color": "rgb(255, 255, 255)",
+      "fontSize": "16px",
+      "borderColor": "rgb(255, 255, 255) rgb(142, 36, 170) rgba(0, 0, 0, 0) rgba(0, 0, 0, 0)",
+      "borderRadius": "50%",
+      "display": "block",
+      "flexDirection": "row"
+    },
+    "orbitAnim": {
+      "name": "seal-orbit-spin",
+      "dur": "60s"
+    },
+    "orbitTransform": "matrix(0.985997, 0.166764, -0.166764, 0.985997, 0, 0)",
+    "plaque": {
+      "x": 505,
+      "y": 64,
+      "w": 430,
+      "h": 820,
+      "bottom": 884,
+      "radius": "28px"
+    },
+    "stage": {
+      "x": 0,
+      "y": 52,
+      "w": 1440,
+      "h": 848
+    },
+    "topBar": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 52,
+      "cx": 720,
+      "cy": 26,
+      "bottom": 52,
+      "color": "rgb(255, 255, 255)",
+      "fontSize": "16px",
+      "borderColor": "rgb(255, 255, 255) rgb(255, 255, 255) rgba(245, 241, 232, 0.1)",
+      "borderRadius": "0px",
+      "display": "flex",
+      "flexDirection": "row"
+    },
+    "infoBtn": {
+      "x": 698,
+      "y": 819,
+      "w": 44,
+      "h": 44,
+      "cx": 720,
+      "cy": 841,
+      "bottom": 863,
+      "color": "rgb(255, 255, 255)",
+      "fontSize": "25px",
+      "borderColor": "rgb(255, 255, 255)",
+      "borderRadius": "50%",
+      "display": "block",
+      "flexDirection": "row"
+    },
+    "footRow": {
+      "x": 698,
+      "y": 819,
+      "w": 44,
+      "h": 44,
+      "cx": 720,
+      "cy": 841,
+      "bottom": 863,
+      "color": "rgb(255, 255, 255)",
+      "fontSize": "16px",
+      "borderColor": "rgb(255, 255, 255)",
+      "borderRadius": "0px",
+      "display": "flex",
+      "flexDirection": "column"
+    },
+    "infoBottomVsPlaqueBottom": 21,
+    "enterBottomToInfoTop": 225,
+    "frameStone": 0,
+    "footerBar": 0,
+    "enterBtn": {
+      "x": 526,
+      "y": 525,
+      "w": 388,
+      "h": 69,
+      "cx": 720,
+      "cy": 559,
+      "bottom": 594,
+      "color": "rgb(255, 255, 255)",
+      "fontSize": "14px",
+      "borderColor": "rgb(7, 146, 95)",
+      "borderRadius": "12px",
+      "display": "flex",
+      "flexDirection": "row"
+    },
+    "enterLabel": "Enter NayaNET",
+    "enterLabelTransform": "none",
+    "enterLabelSize": "21.44px",
+    "aliasWrap": {
+      "x": 526,
+      "y": 448,
+      "w": 388,
+      "h": 57,
+      "cx": 720,
+      "cy": 476,
+      "bottom": 505,
+      "color": "rgb(255, 255, 255)",
+      "fontSize": "16px",
+      "borderColor": "rgba(255, 255, 255, 0.85)",
+      "borderRadius": "12px",
+      "display": "flex",
+      "flexDirection": "row"
+    },
+    "aliasInputVisible": true,
+    "faceScroll": {
+      "scrollH": 818,
+      "clientH": 818,
+      "scrolls": false
+    },
+    "localStorageKeys": [],
+    "scrollW": 1440,
+    "clientW": 1440,
+    "docScrollH": 900,
+    "viewportH": 900,
+    "faceText": "CERTIFICATE OF THE COLLECTIVE AGREEMENT\n\nThis certifies that\n\nEnter NayaNET\ni",
+    "pageErrors": [
+      "Failed to load resource: net::ERR_CERT_AUTHORITY_INVALID",
+      "Failed to load resource: net::ERR_CERT_AUTHORITY_INVALID"
+    ],
+    "failedReqs": [
+      "https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=Marcellu",
+      "https://dahisasgpfvziswqvmvm.supabase.co/rest/v1/nayanet_identities?alias=eq.shawn&select=alias,name,device_key,created_"
+    ],
+    "orbitTimed": {
+      "t0": {
+        "orbitAngle": 11.5,
+        "orbitTransform": "matrix(0.979926, 0.199363, -0.199363, 0.979926, 0, 0)",
+        "imgAngle": 0.0,
+        "imgUpright": true
+      },
+      "t10": {
+        "orbitAngle": 74.4,
+        "orbitTransform": "matrix(0.268968, 0.963149, -0.963149, 0.268968, 0, 0)",
+        "imgAngle": 0.0,
+        "imgUpright": true
+      },
+      "t20": {
+        "orbitAngle": 137.3,
+        "orbitTransform": "matrix(-0.734852, 0.678227, -0.678227, -0.734852, 0, 0)",
+        "imgAngle": 0.0,
+        "imgUpright": true
+      }
+    },
+    "orbitSpinning": true,
+    "typing": {
+      "displayName": {
+        "x": 526,
+        "y": 377,
+        "w": 388,
+        "h": 53,
+        "cx": 720,
+        "text": "Shawn",
+        "hidden": false
+      },
+      "nameText": "Shawn",
+      "nameVisible": true,
+      "nameScrollW": 388,
+      "nameClientW": 388,
+      "aliasInputValue": "Shawn",
+      "status": {
+        "x": 720,
+        "y": 501,
+        "w": 0,
+        "h": 0,
+        "cx": 720,
+        "text": "",
+        "hidden": false
+      },
+      "linkLine": {
+        "x": 526,
+        "y": 507,
+        "w": 388,
+        "h": 50,
+        "cx": 720,
+        "text": "Smart Linkshawn.nayanet.app",
+        "hidden": false
+      },
+      "mailLine": {
+        "x": 526,
+        "y": 561,
+        "w": 388,
+        "h": 50,
+        "cx": 720,
+        "text": "Secure Smart Mail IDshawn",
+        "hidden": false
+      },
+      "aliasWrap": {
+        "x": 526,
+        "y": 442,
+        "w": 388,
+        "h": 57,
+        "cx": 720,
+        "text": "\n          \n        ",
+        "hidden": false
+      },
+      "enterBtn": {
+        "x": 526,
+        "y": 613,
+        "w": 388,
+        "h": 69,
+        "cx": 720,
+        "text": "\n          \n          \n            Enter NayaNET\n          \n",
+        "hidden": false
+      },
+      "enterLabel": "Enter NayaNET",
+      "enterBorder": "rgb(7, 146, 95)",
+      "plaque": {
+        "x": 505,
+        "y": 64,
+        "w": 430,
+        "h": 820
+      },
+      "viewport": {
+        "w": 1440,
+        "h": 900
+      }
+    },
+    "privacyOpen": {
+      "hidden": false,
+      "overlayBg": "rgba(2, 2, 3, 0.7)",
+      "overlayBackdrop": "blur(3px)",
+      "card": {
+        "x": 549,
+        "y": 167,
+        "w": 342,
+        "h": 567,
+        "bottom": 733
+      },
+      "cardBgImage": "linear-gradient(rgb(23, 23, 28) 0%, rgb(5, 5, 5) 55%, rgb(10, 10, 14) 100%)",
+      "cardRadius": "22px",
+      "cardInsidePlaque": true,
+      "cardMarginToPlaqueLeft": 44,
+      "cardMarginToPlaqueRight": 44,
+      "cardMarginToPlaqueTop": 103,
+      "cardMarginToPlaqueBottom": 151,
+      "headText": "Claim your smart name \u2014 one person, one route, forever.",
+      "headSize": "25px",
+      "textText": "Your alias is your Smart Link, your Smart Mail, and your identity in NayaNET. It\u2019s private by default, shared only by yo",
+      "closeBgImage": "radial-gradient(circle at 34% 28%, rgb(42, 36, 56), rgb(5, 6, 7) 62%)",
+      "closeBoxShadow": "rgba(0, 0, 0, 0.6) 0px 4px 14px 0px, rgba(255, 255, 255, 0.35) 0px 0px 18px -4px",
+      "closeRect": {
+        "x": 696,
+        "y": 658,
+        "w": 48,
+        "h": 48,
+        "bottom": 706
+      }
+    },
+    "privacyOpenLate": {
+      "w": 342,
+      "computedWidth": "342px",
+      "transform": "none",
+      "animationName": "privacy-in",
+      "boxSizing": "border-box",
+      "maxWidth": "none"
+    },
+    "privacyClosedHidden": true,
+    "certSim": {
+      "regaliaText": "CERTIFICATE N\u00ba\u00a0000927\n\u00b7\nCERTIFIED",
+      "infoBtn": {
+        "x": 698,
+        "y": 819,
+        "w": 44,
+        "h": 44,
+        "cx": 720,
+        "bottom": 863
+      },
+      "footRow": {
+        "x": 698,
+        "y": 819,
+        "w": 44,
+        "h": 44,
+        "cx": 720,
+        "bottom": 863
+      },
+      "enterBtn": {
+        "x": 526,
+        "y": 710,
+        "w": 388,
+        "h": 69,
+        "cx": 720,
+        "bottom": 779
+      },
+      "name": {
+        "x": 640,
+        "y": 385,
+        "w": 159,
+        "h": 53,
+        "cx": 720,
+        "bottom": 438
+      },
+      "status": {
+        "x": 573,
+        "y": 468,
+        "w": 294,
+        "h": 22,
+        "cx": 720,
+        "bottom": 490
+      },
+      "linkLine": {
+        "x": 526,
+        "y": 504,
+        "w": 388,
+        "h": 72,
+        "cx": 720,
+        "bottom": 576
+      },
+      "mailLine": {
+        "x": 526,
+        "y": 588,
+        "w": 388,
+        "h": 72,
+        "cx": 720,
+        "bottom": 660
+      },
+      "emblemPresent": false,
+      "infoBottomVsPlaqueBottom": 21,
+      "infoFullyInsidePlaque": true,
+      "infoInsideViewport": true,
+      "faceScroll": {
+        "scrollH": 818,
+        "clientH": 818,
+        "scrolls": false,
+        "scrollBy": 0
+      },
+      "plaque": {
+        "x": 505,
+        "y": 64,
+        "w": 430,
+        "h": 820,
+        "bottom": 884
+      },
+      "viewportH": 900,
+      "scrollW": 1440,
+      "clientW": 1440,
+      "docScrollH": 900
+    }
+  }
+}
