@@ -4911,6 +4911,27 @@ body.sp-fix7-q #sp-fix7-progress{margin:2px 0 6px}
 .sp-deck-frame.sp-on[data-sp-fix7-q] .sp-qchip{margin:4px 0}
 #sp-deck-nav{flex-wrap:wrap}
 </style>
+<style id="sp-fix16-css">
+/* ═══ PI-FIX16 — Defect 1 (fix15 regression): frame 1 nav covers the Start board's
+   controls. The nav on frame 1 sits in flow after #pj-project, so its top is fixed
+   by #pj-home's height and never moves with the frame content; fix15 un-hid
+   + PROJECT and the Start orb, so CREATE slid 88px (390) / 38px (1440) under it.
+   Fix: re-budget frame 1 only — trim 50px of spacing above CREATE (all below
+   + PROJECT, whose closed rect must not move) + grow the container 62px on frame 1
+   at phone widths only, where the nav has 173px of slack to the bar. The orb stays
+   42px, the h2 stays, inputs stay 44px, CREATE stays 42px, no font size changes. */
+#pj-home .gr-hero.sp-deck-frame.sp-on p:has(#sp-plus){margin-bottom:8px}
+#pj-home .gr-hero.sp-deck-frame.sp-on .gr-hero-cover{padding-bottom:4px}
+#pj-home .gr-hero.sp-deck-frame.sp-on{margin-bottom:4px}
+#pj-home .gr-board:has(#pj-new-name).sp-on .gr-board-cover{padding:8px 18px 4px}
+#pj-home .gr-board:has(#pj-new-name).sp-on .gr-board-num{margin-bottom:8px}
+#pj-home .gr-board:has(#pj-new-name).sp-on .gr-board-body{padding-top:8px}
+#pj-home .gr-board:has(#pj-new-name).sp-on .gr-field{margin-bottom:8px}
+#pj-home .gr-board:has(#pj-new-name).sp-on .gr-field .gr-label{margin-bottom:4px}
+@media (max-width:1023px){
+#pj-home.sp-deck-on:has(.gr-hero.sp-deck-frame.sp-on){height:calc(100dvh - 412px)}
+}
+</style>
 <nav id="naya-notif-bar" class="notif-bar" data-static="1" aria-label="Notifications"><div class="notif-row"><a class="notif-seg" data-notif="plus" id="sp-hub-add" style="--nc:#8e24aa" href="#" aria-label="ADD — open" title="ADD"><span class="notif-tile"><span class="orb" data-orb="plus" style="--s:40px" aria-hidden="true"></span><span class="notif-count">0</span></span><span class="notif-lbl">ADD</span></a><a class="notif-seg" data-notif="mail" style="--nc:#0f52ba" href="https://nayanet.app/rooms/mail" target="_blank" rel="noopener" aria-label="MAIL — open (opens in new tab)" title="MAIL"><span class="notif-tile"><span class="orb" data-orb="mail" style="--s:40px" aria-hidden="true"></span><span class="notif-count">0</span></span><span class="notif-lbl">MAIL</span></a><a class="notif-seg" data-notif="activity" style="--nc:#07925f" href="https://nayanet.app/hub/feed-activity" target="_blank" rel="noopener" aria-label="ACTIVITY — open (opens in new tab)" title="ACTIVITY"><span class="notif-tile"><span class="orb" data-orb="pulse" style="--s:40px" aria-hidden="true"></span><span class="notif-count">0</span></span><span class="notif-lbl">ACTIVITY</span></a><a class="notif-seg" data-notif="spaces" style="--nc:#d4a017" href="https://nayanet.app/rooms/spaces" target="_blank" rel="noopener" aria-label="WORLDS — open (opens in new tab)" title="WORLDS"><span class="notif-tile"><span class="orb" data-orb="globe" style="--s:40px" aria-hidden="true"></span><span class="notif-count">0</span></span><span class="notif-lbl">WORLDS</span></a><a class="notif-seg" data-notif="eco" id="sp-bb-eco" style="--nc:#c2410c" href="https://nayanet.app/hub" target="_blank" rel="noopener" aria-label="ECOSYSTEM — open (opens in new tab)" title="ECOSYSTEM"><span class="notif-tile"><span class="orb" data-orb="orbit" style="--s:40px" aria-hidden="true"></span><span class="notif-count">0</span></span><span class="notif-lbl">ECOSYSTEM</span></a><a class="notif-seg" data-notif="plusR" style="--nc:#c62828" href="https://nayanet.app/hub/connections" target="_blank" rel="noopener" aria-label="CONNECT — open (opens in new tab)" title="CONNECT"><span class="notif-tile"><span class="orb" data-orb="people" style="--s:40px" aria-hidden="true"></span><span class="notif-count">0</span></span><span class="notif-lbl">CONNECT</span></a></div></nav>
 <!-- PI-FIX9 (d): the ECOSYSTEM hijack is gone — it opened the site menu drawer instead of navigating. The harvested bar's own href (https://nayanet.app/hub) is the link now. Whether /hub is the right ECOSYSTEM destination is the Hub bar's call (see maker report). -->
 <style id="sp-fix10-css">
