@@ -129,9 +129,11 @@ sha `6284d8ba…`, unchanged; sw.js unchanged.
   (PUT HTTP 200, read-back MATCH, 23,411,594 B sha `79fb1b89…`, twice —
   once for FIX4, once for FIX4b). The r8 + r6f keys are untouched.
 - **GitHub:** branch `portal-frontpage-fix-20261125-r6`
-  (SoulSchoolAcademy/NayaPOWER), commit `COMMIT_SHA_PENDING`
-  (parent = branch head at filing; verified via API after commit —
-  see commit log `evidence/commit-merge.log`).
+  (SoulSchoolAcademy/NayaPOWER), commit `89e673ae8718f968e6873e58442cdd791b1025d0`
+  (branch head verified via GitHub API after filing; 2026-11-29T19:22:30Z;
+  parent `1a5da4c7da05579cf8bab93c250a9f32bfb07d76` (fix7); tree
+  `9639f2a56170b00a0cc9dc6da843a4c8234dadff`; see commit log
+  `evidence/commit-merge.log`).
 - **Proof:** build ALL PASS (71 checks incl. `node --check` on all 3
   inline scripts, diff accounting byte-exact); deploy gate ALL PASS
   (18 gates); staged verifier 15/15 PASS (r9 `/`, `/identity.html`,
