@@ -16658,7 +16658,11 @@ else fx28Boot();
 .ov-compose-orb.fx27-swapped>.orb,.ml-plus.fx27-swapped>.orb{--s:27px!important;}
 .ov-compose-orb.fx27-swapped{width:27px!important;height:27px!important;min-width:27px!important;min-height:27px!important;}
 /* Reaction orbs keep the established live-page size (40px, centred, D2-proven) — the family
-   names no reaction size, and the pre-existing bubbles are the reference. No rule here. */
+   names no reaction size, and the pre-existing bubbles are the reference. Pinned here so a
+   clone's re-swapped orb (44px from the 62x44 host box) can never widen the button to 66px
+   and wrap the third reaction onto a second row. */
+#nmMsgList .fx23-react button.fx27-swapped{--fx27-s:40px!important;}
+#nmMsgList .fx23-react button.fx27-swapped>.orb{--s:40px!important;}
 /* Centre guard + no stray margins on any swapped host; a host never shows two orbs. */
 .fx27-swapped{justify-content:center!important;align-items:center!important;}
 .fx27-swapped>.orb{margin:0!important;}
@@ -16666,6 +16670,12 @@ else fx28Boot();
 /* Pill icons: the band rule sets the pills display:block, so the block-level qicon sat at
    the left edge while the label centred. Auto margins centre it; size already family 34px. */
 .ov-second-row .ml-qa-item .ml-qicon{margin-left:auto!important;margin-right:auto!important;}
+/* The qicon must BE the 34px family circle (listrow size), centred above the label — the
+   phone tile design. Without this it renders as a tiny flat glyph at the pill's top-left. */
+#ovSecondRow .ml-qa-item .ml-qicon{display:grid!important;place-items:center!important;width:34px!important;height:34px!important;margin-left:auto!important;margin-right:auto!important;}
+#ovSecondRow .ml-qa-item .ml-qicon svg{width:18px!important;height:18px!important;}
+/* CONTACTS at 17px needs 96px of text in a 95px content box — kill the letter-spacing so it fits whole. */
+#ovSecondRow .ml-qa-item .ml-qname{letter-spacing:0!important;}
 
 /* --- Defect 5: Compose label 16px -> 17px (§2.3 floor). Same selectors as the 16px rules,
    later in file so they win; the row's other labels come up to the floor with it. --- */
@@ -16691,13 +16701,15 @@ window.__fx29 = window.__fx29 || {tapAt:0, revealedAt:0, reveals:[], deduped:0, 
 
 /* --- Defect 4: family size per host kind (Vault context values, see CSS comment). --- */
 function fx29TargetSize(h){
+  if(h.closest && h.closest('.fx23-react')) return 40; /* established live size, D2-proven */
+  if(h.classList.contains('nm-react')) return 40;
   if(h.classList.contains('nm-plus-ball')) return 33;
   if(h.classList.contains('pc-act-btn')) return 29;
   if(h.classList.contains('nm-icon')) return 32;
   if(h.classList.contains('fx22-info')) return 33;
   if(h.classList.contains('ov-compose-orb') || h.classList.contains('ml-plus')) return 27;
   if(h.classList.contains('nm-act')) return 32;
-  return null; /* reactions (40px) + type jewels (18px): established live sizes, untouched */
+  return null; /* type jewels (18px): established live size, untouched */
 }
 /* One orb per host, centred: remove duplicate .orb children (cloneNode copies the orb but
    drops the __fx27 expando, so the fx27 sweep re-swaps a second orb — the N3 mechanism),
@@ -16732,11 +16744,14 @@ function fx29NormalizeIcons(){
   return {deduped: deduped, stripped: stripped};
 }
 
-/* --- D9: reveal on innerText, not textContent. textContent sees display:none text, so the
-   fix28 guard blocked forever once the FULL HISTORY / EVERYTHING WE KNOW headers rendered.
-   innerText is the visible text: the fix23 trim hides those sections, innerText drops from
-   1095 -> 150 chars, and the guard can pass. We also run the trim ourselves (same headings,
-   same fx23-hide class) so the reveal never waits on the base gate's schedule. --- */
+/* --- D9: reveal on textContent + the long sections hidden, not on innerText.
+   The fix28 guard blocked on FULL HISTORY / EVERYTHING WE KNOW in textContent — but
+   textContent sees display:none text, so once the headers rendered it blocked forever.
+   innerText is the correct signal for "visible", but reading it every 50ms forces a full
+   layout on each poll and slows the fill itself. The cheap equivalent: textContent length
+   (the card has content) + the long sections carry fx23-hide (display:none, so their
+   strings cannot be visible). The poller also runs the trim itself, so the reveal never
+   waits on the base gate's schedule. --- */
 function fx29TrimCard(card){
   try{
     $$('.fx2-card-sec-t, .fx15-card-sec-t, h1,h2,h3,h4', card).forEach(function(el){
@@ -16748,24 +16763,40 @@ function fx29TrimCard(card){
     });
   }catch(e){}
 }
+function fx29LongHidden(card){
+  /* The long sections carry the only occurrences of FULL HISTORY / EVERYTHING WE KNOW /
+     WHY THIS MATCH in the card. A section is safe once it carries fx23-hide (display:none).
+     This check reads textContent + classList only — never innerText, which forces a full
+     layout on every poll and slows the very fill the reveal is waiting for. */
+  var ok = true;
+  try{
+    $$('.fx2-card-sec-t, .fx15-card-sec-t, h1,h2,h3,h4', card).forEach(function(el){
+      var t = (el.textContent || '').trim();
+      if(/^FULL HISTORY/.test(t) || /^EVERYTHING WE KNOW/.test(t) || /^WHY THIS MATCH/.test(t)){
+        var sec = el.closest('.fx15-card-sec, .fx2-card-sec, section');
+        if(sec && sec !== card && !sec.classList.contains('fx23-hide')) ok = false;
+      }
+    });
+  }catch(e){}
+  return ok;
+}
 function fx29RevealCard(){
   var best = null, bestLen = 0;
   $$('.fx2-card, .nm-card').forEach(function(c){
     var r = c.getBoundingClientRect();
     if(r.width > 0 && r.height > 0 && c.style.display !== 'none'){
-      var l = (c.innerText || '').length;
+      var l = (c.textContent || '').length;
       if(l > bestLen){ bestLen = l; best = c; }
     }
   });
   if(!best) return false;
   fx29TrimCard(best);
-  var it = best.innerText || '';
-  if(it.length >= 100 && it.indexOf('FULL HISTORY') === -1 && it.indexOf('EVERYTHING WE KNOW') === -1){
+  if(bestLen >= 100 && fx29LongHidden(best)){
     if(!best.classList.contains('fx29-ready')){
       best.classList.add('fx29-ready');
       var now = Date.now();
       if(!window.__fx29.revealedAt) window.__fx29.revealedAt = now;
-      try{ window.__fx29.reveals.push({at: now, tapAgo: window.__fx29.tapAt ? now - window.__fx29.tapAt : null, chars: it.length}); }catch(e){}
+      try{ window.__fx29.reveals.push({at: now, tapAgo: window.__fx29.tapAt ? now - window.__fx29.tapAt : null, chars: bestLen}); }catch(e){}
     }
     return true;
   }
