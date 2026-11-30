@@ -520,19 +520,32 @@
         display: flex; justify-content: flex-start; gap: 5px; row-gap: 3px;
         flex-wrap: wrap; max-width: calc(100% - 24px); align-content: flex-end;
       }
-      /* FIX2 (4) — phone: a 42px cell cannot fit dots + the 21px jewel on
-         one bottom row (dots 2+ sat under the jewel, so the count read
-         wrong). On phone the dots row moves under the digit tiles, clear
-         of the icon below it and the jewel: 6px dots, 3px gaps, wrapping
-         to a second row when the day holds more. Desktop keeps the
-         bottom-left row, unchanged in position. */
+      /* FIX3 (C1) — the dots sat ON the orb at 5-6 dots on phone (fix2
+         checker: 179.4 px^2 on Nov 18; own diag: 102.1 px^2 Nov 5/8/18,
+         225 px^2 + 12.2 px^2 dots-vs-jewel on Aug 5/8). Root cause, all
+         three: (a) the 6px rule below LOST the cascade — the later base
+         '.dots i { width: 8px }' wins at equal specificity, so dots
+         rendered 8px; (b) at 8px only 2 fit per row in the 42px cell,
+         so 6 dots wrapped to THREE rows, 28px tall; (c) top:42px put
+         that block at rel 43-71, across the orb (rel 64 Nov, rel 54
+         Aug). Fix, phone only: the selector is raised to '.cell .dots
+         i' so 6px truly wins; 4 per row (gap 2px, max-width
+         calc(100% - 8px), left 4px — 4x6+3x2=30px fits) so 6 dots, and
+         even 8, are 2 rows, 14px tall; top 36px — digits end rel 35,
+         dots run 36-50, worst-case orb top rel 54 (Aug 6-row month),
+         4px clear, 14px clear in November. Desktop untouched. */
       @media (max-width: 560px) {
         .dots {
-          top: 42px; bottom: auto; left: 6px;
-          gap: 3px; row-gap: 2px; max-width: calc(100% - 12px);
+          top: 36px; bottom: auto; left: 4px;
+          gap: 2px; row-gap: 2px; max-width: calc(100% - 8px);
         }
-        .dots i { width: 6px; height: 6px; }
+        .cell .dots i { width: 6px; height: 6px; }
       }
+      /* FIX3 compact — ALL widths (see comment above): 9+ dots take
+         4px dots, 1px gaps, 6 per row. Specificity (0,3,1) beats the
+         phone 6px rule (0,2,1) and the base 8px rule (0,1,1). */
+      .cell .dots.many { gap: 1px; row-gap: 1px; }
+      .cell .dots.many i { width: 4px; height: 4px; }
       .dots i {
         width: 8px; height: 8px; border-radius: 50%;
         background: color-mix(in srgb, var(--dc) 70%, #ffffff 30%);
@@ -4273,7 +4286,9 @@ html::-webkit-scrollbar-thumb{background:var(--dc,#3fb8ff);border-radius:999px;b
             var nj = (journal[k] || []).length;
             var dots = "";
             if (na || nn || nj) {
-              dots = '<span class="dots" aria-hidden="true">';
+              /* FIX3 (C1) compact: 9+ items take 4px dots, 6 per row —
+                 every dot stays visible inside the 36-50 band. */
+              dots = '<span class="dots' + ((na + nn + nj) > 8 ? ' many' : '') + '" aria-hidden="true">';
               /* FIX2 (4) — the count is the count: one dot per appointment
                  (the old Math.min(na,3) cap showed 3 dots for 4+ appts),
                  one per note, one per journal entry — never one dot
