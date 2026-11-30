@@ -1958,10 +1958,27 @@ function initials(name){
   var p=String(name||'?').trim().split(/\s+/);
   return ((p[0]||'?').charAt(0)+(p.length>1?p[p.length-1].charAt(0):'')).toUpperCase();
 }
+/* PI-FIX18 — U13 Initial Ball Law: the colour comes from the LETTER, never
+   from a hash. Gematria code (GEMATRIA-COLOUR-CODE.md, Shawn 2026-11-15):
+   1 red #ff5e6c (A·M·N·Z) · 2 orange #ff9a5a (B·L·O·Y) · 3 gold #ffbf3d
+   (C·K·P·X) · 4 emerald #2fe89e (D·J·Q·W) · 5 cyan #29b6f6 (E·I·R·V,
+   byte-for-byte the fix-9 digit-5 tile, official set #os-se-num .reel.d5)
+   · 6 indigo #6675ff (F·H·S·U) · 7 royal purple #a06bff (G·T).
+   S = 6 = indigo #6675ff. The old hash into the WALK palette is gone;
+   WALK itself stays — the trend bars use it. */
+var GEMATRIA={'A':'#ff5e6c','M':'#ff5e6c','N':'#ff5e6c','Z':'#ff5e6c','B':'#ff9a5a','L':'#ff9a5a','O':'#ff9a5a','Y':'#ff9a5a','C':'#ffbf3d','K':'#ffbf3d','P':'#ffbf3d','X':'#ffbf3d','D':'#2fe89e','J':'#2fe89e','Q':'#2fe89e','W':'#2fe89e','E':'#29b6f6','I':'#29b6f6','R':'#29b6f6','V':'#29b6f6','F':'#6675ff','H':'#6675ff','S':'#6675ff','U':'#6675ff','G':'#a06bff','T':'#a06bff'};
 function avColor(seed){
-  var h=0, s=String(seed||'');
-  for(var i=0;i<s.length;i++) h=(h*31+s.charCodeAt(i))>>>0;
-  return WALK[h%WALK.length];
+  var ch=String(seed||'').trim().charAt(0).toUpperCase();
+  return GEMATRIA[ch]||'#a06bff';
+}
+/* PI-FIX18 — the initial ball: a smaller N. The harvested orb builder
+   (makeOrb/fillOrb/paintOrb) + the official nb-official cut (sp-fix18-css);
+   the letter sits in the marble, the glow outside is the gematria colour
+   of the name's first letter. No coloured border, no coloured ring (D2-1). */
+function avBall(name){
+  var av=makeOrb('<span class="n-letter">'+initials(name)+'</span>', 48, 'nb-official pj-av');
+  paintOrb(av, avColor(name));
+  return av;
 }
 function stamp(iso){
   var d=new Date(iso); if(isNaN(d)) return '';
@@ -1997,8 +2014,7 @@ var projEl=document.getElementById('pj-project');
 
 function projectRow(p, shared){
   var row=el('div','pj-row');
-  var av=el('div','pj-av', initials(p.name));
-  av.style.setProperty('--avc', avColor(p.id||p.name));
+  var av=avBall(p.name);
   row.appendChild(av);
   var main=el('div','pj-row-main');
   main.appendChild(el('div','pj-row-t', p.name));
@@ -2122,8 +2138,7 @@ function renderHeader(){
   var hm=document.getElementById('pj-hero-members'); hm.innerHTML='';
   var folks=[{ref:S.project.owner_alias, label:S.project.owner_alias}].concat(S.members.map(function(x){ return {ref:x.member_ref, label:x.member_label||x.member_ref}; }));
   folks.slice(0,10).forEach(function(f){
-    var a=el('div','pj-av', initials(f.label));
-    a.style.setProperty('--avc', avColor(f.ref));
+    var a=avBall(f.label);
     a.title=f.label; hm.appendChild(a);
   });
 }
@@ -2334,7 +2349,7 @@ function renderChildren(){
   S.children.forEach(function(c){
     var st=S.childStats[c.id]||{lists:0,notes:0,links:0,people:1,intel:0,done:0};
     var card=el('button','pj-subrect'); card.type='button';
-    var av=el('div','pj-av', initials(c.name)); av.style.setProperty('--avc', avColor(c.id||c.name));
+    var av=avBall(c.name);
     card.appendChild(av);
     var main=el('div','pj-subrect-main');
     main.appendChild(el('div','pj-row-t', c.name));
@@ -2654,8 +2669,7 @@ function renderTodos(){
 function renderPeople(){
   var wrap=document.getElementById('pj-people'); wrap.innerHTML='';
   var ownerRow=el('div','pj-row');
-  var oa=el('div','pj-av', initials(S.project.owner_alias));
-  oa.style.setProperty('--avc', avColor(S.project.owner_alias));
+  var oa=avBall(S.project.owner_alias);
   ownerRow.appendChild(oa);
   var om=el('div','pj-row-main');
   om.appendChild(el('div','pj-row-t', S.project.owner_alias));
@@ -2664,8 +2678,7 @@ function renderPeople(){
   wrap.appendChild(ownerRow);
   S.members.forEach(function(m){
     var row=el('div','pj-row');
-    var a=el('div','pj-av', initials(m.member_label||m.member_ref));
-    a.style.setProperty('--avc', avColor(m.member_ref));
+    var a=avBall(m.member_label||m.member_ref);
     row.appendChild(a);
     var main=el('div','pj-row-main');
     main.appendChild(el('div','pj-row-t', m.member_label||m.member_ref));
@@ -3849,13 +3862,19 @@ function spSaveHomeKind(id){ try{ if(id) localStorage.setItem(SP_HOME_KIND_KEY, 
    THIS KIND puts the kind's three questions into the create form as the
    questions to answer (placeholders — never answers) and files the kind
    with the project on create (see spFileHomeToProject). */
+/* PI-FIX18 — kind→glyph (U10, fix17 maker report: all from the 46 family
+   keys, all distinct, nothing invented; Cooking→clock — no food glyph in
+   the family, gap named). */
+var SP_KIND_GLYPH={learning:'book',business:'briefcase',app:'grid',health:'heart',money:'gauge',book:'pencil',family:'home',career:'target',community:'people',cause:'globe',travel:'orbit',cooking:'clock',music:'music',art:'spark',photography:'eye',gardening:'sun',podcast:'play','learning-to-code':'gear','side-hustle':'bolt','planning-an-event':'calendar','sports-team':'trophy',startup:'chart','real-estate':'tag','teaching-a-course':'video','personal-brand':'user'};
 function spRenderKindBoard(){
   var chips=document.getElementById('sp-kind-chips'); if(!chips) return;
   chips.innerHTML='';
   var picked=spHomeKind();
   SP_TEMPLATES.forEach(function(k){
     if(k.status!=='live') return;
-    var b=el('button','sp-kind-chip', k.label); b.type='button';
+    var b=el('button','sp-kind-chip'); b.type='button';
+    var kg=el('span','sp-kind-glyph'); kg.innerHTML=svgFor(SP_KIND_GLYPH[k.id]||'spark'); b.appendChild(kg);
+    b.appendChild(document.createTextNode(k.label));
     b.setAttribute('aria-pressed', picked===k.id ? 'true' : 'false');
     b.addEventListener('click', function(){ spPickKind(k.id); });
     chips.appendChild(b);
@@ -4981,6 +5000,122 @@ span.orb>span.glyph{width:calc(var(--s)*.56);height:calc(var(--s)*.56);position:
    sliver; double it so the winged N reads whole. Desktop (161x64) untouched. */
 @media (max-width:640px){
 .royal-frame .rf-n.top{height:calc(var(--bw)*2);width:calc(var(--bw)*2*632/252)}
+}
+</style>
+<style id="sp-fix18-css">
+/* ═══ PI-FIX18 — official-set rollout (Shawn confirmed official 2026-11-29
+   ~19:26 MST). U13 Initial Ball Law + kind-chip glyphs + D1-1440 banner.
+   One style block after fix17; JS edits below; nothing else changes. */
+/* (1) THE OFFICIAL CUT — harvested byte-for-byte from the official lock
+   (element-family-vault/NayaNET-Element-Family-Locked-20261129-Full-Set-
+   GaugeSwap.html, 556,933 B, sha ee06238a...): the .orb.nb-official rules,
+   the N's own cut — darkened obsidian core, quiet silver under-pool, dimmed
+   flow, tight shadow, the deeper etched letter (.54em, reads at 48px),
+   the groove copy behind it, the re-machined black-aluminum checkered rim.
+   NOT harvested: the .nb-s rules (S glow rgba(63,81,181,.22) + "S" groove)
+   — in PI the glow comes from paintOrb() with the gematria colour (U13:
+   S = 6 = indigo #6675ff), and the groove "S" would be wrong behind a
+   two-letter initial. The .glyph::before groove below stays "N", exactly
+   as the lock ships it behind every letter in its own A–Z row. */
+.orb.nb-official{ --core-hi:#141218; --core-mid:#08070c; --core-lo:#020203; --glow:rgba(220,225,235,.14); }
+      .orb.nb-official .core{
+        box-shadow:
+          inset 0 4px 10px rgba(0,0,0,.72),
+          inset 0 -8px 16px rgba(255,255,255,.05),
+          inset 3px 0 8px rgba(0,0,0,.45),
+          inset -3px 0 8px rgba(0,0,0,.35),
+          0 0 0 1px rgba(0,0,0,.75),
+          0 0 8px -4px rgba(255,255,255,.12);
+      }
+      .orb.nb-official .marble{ filter:brightness(.78) saturate(.50) contrast(1.04); }
+      /* (2) LESS PURPLE, LESS GLOWING LIGHT — the under-pool was white-silver in the file,
+             purple .42 in v2. v3: a faint cool-silver pool, no purple at all on the N.
+             The white flow comets around the rim are dimmed to .35 so the light is quiet. */
+      .orb.nb-official .under{
+        background:radial-gradient(ellipse, rgba(200,208,224,.14) 0%, rgba(160,168,190,.06) 46%, transparent 68%);
+        animation:none; opacity:.55;
+      }
+      .orb.nb-official .ring-outer{ opacity:.35; }
+      .orb.nb-official .glyph{ filter:drop-shadow(0 0 2px rgba(255,255,255,.12)) drop-shadow(0 2px 3px rgba(0,0,0,.6)); }
+      /* (3) LESS SHADOWING — the ball's own drop shadow is pulled in tight and lighter
+             (was 0 s*.10 / s*.16 blur, alpha .62 + a second 2px/3px .5 shadow). */
+      .orb.nb-official{
+        filter:drop-shadow(0 calc(var(--s)*.05) calc(var(--s)*.08) rgba(0,0,0,.38)) drop-shadow(0 1px 2px rgba(0,0,0,.35));
+      }
+      /* (4) ETCHED-IN LETTER, DEEPER CUT — face: darker mid-steel (less white, reads sunk);
+             groove: dark cut-wall copy, offset further down (.026em), harder edge;
+             top bevel: one hard thin white edge catching the top-left light;
+             foot shadow: deep but TIGHT (no big .14em/.18em bloom — that was v2's softness).
+             Letter is BIGGER (.54em vs harvested .50em) so it reads at 48px and 32px —
+             the eye/I legibility correction from the same call, applied to the N. */
+      .orb.nb-official .n-letter{
+        position:relative; z-index:1;
+        font-size:calc(var(--s) * .54);
+        background:
+          repeating-linear-gradient(180deg, rgba(255,255,255,.18) 0px, rgba(255,255,255,0) 1px, rgba(20,22,28,.14) 1.5px, rgba(20,22,28,0) 2.5px),
+          linear-gradient(112deg, transparent 30%, rgba(255,255,255,.50) 46%, rgba(255,255,255,.08) 58%, transparent 74%),
+          linear-gradient(158deg,#e8eaed 4%,#c2c6cd 26%,#83888f 44%,#4c5058 56%,#b7bbc2 72%,#dfe2e6 84%,#767b84 100%);
+        -webkit-background-clip:text; background-clip:text; color:transparent;
+        filter:
+          drop-shadow(0 -.012em 0 rgba(255,255,255,.95))
+          drop-shadow(0 .014em 0 #a9adb5)
+          drop-shadow(0 .032em 0 #54585f)
+          drop-shadow(0 .048em .05em rgba(0,0,0,.85));
+      }
+      .orb.nb-official .glyph::before{
+        content:"N"; position:absolute; inset:0; z-index:0;
+        display:grid; place-items:center; pointer-events:none;
+        font-family:"Marcellus", Georgia, serif; font-weight:400; line-height:1;
+        font-size:calc(var(--s) * .54); color:rgba(0,0,0,.95);
+        transform:translateY(.026em); filter:blur(.8px);
+      }
+      /* (6) CHECKERED RING — BLACK ALUMINUM, REAL. The harvested checker is bright
+             silver/white (#eef0f3 light facets) and reads like a graphic. v3 re-machines it:
+             light facets are brushed aluminum (#c9ccd2, darker, grain kept), dark facets are
+             near-black (#0b0b0e), the travelling metallic sweep is darkened, the white diamond
+             facets at the joints are dimmed (.35) so the ring reads as one solid black-metal
+             object with machined checks — not a bright pattern laid on top. */
+      .orb.nb-official .rim{
+        background:
+          repeating-conic-gradient(from 0deg, #c9ccd2 0deg 5deg, #0b0b0e 5deg 10deg),
+          repeating-conic-gradient(from 0deg, rgba(255,255,255,.14) 0deg 1deg, rgba(0,0,0,.22) 1deg 2deg),
+          conic-gradient(from 210deg,#b9bcc4 0deg,#8f929b 14%,#3a3b41 30%,#b9bcc4 46%,#232427 62%,#9a9da6 80%,#141518 92%,#b9bcc4 100%);
+        box-shadow:
+          inset 0 1px 1px rgba(255,255,255,.7),
+          inset 0 -2px 3px rgba(0,0,0,.9),
+          inset 2px 0 3px rgba(255,255,255,.35),
+          inset -2px 0 3px rgba(0,0,0,.7),
+          inset 0 0 0 1px rgba(255,255,255,.18),
+          0 0 0 1px rgba(0,0,0,.8),
+          0 1px 3px rgba(0,0,0,.7);
+      }
+      .orb.nb-official .rim::before{ opacity:.35; }
+/* (D2-1, harvested byte-for-byte) NO COLOURED CIRCLE AROUND THE INITIAL,
+   ANY COLOUR, ANY WIDTH — Shawn's eye: "Get rid of the circle around the
+   initial entirely." The inner ring is removed; the initial sits in the
+   marble with no coloured ring around it. */
+      .orb.nb-official .glyph::after,
+      .orb.nb-official.nb-s .glyph::after{ display:none; }
+/* (2) PI glue (NOT harvested — wiring only): the old .pj-av circle (gradient
+   background, 2px coloured border, conic flow) must not paint over the
+   harvested ball. These rules only neutralise it where the ball lives. */
+.pj-av.orb{background:transparent;border:0;box-shadow:none;overflow:visible}
+.pj-av.orb::after{display:none}
+/* (3) Kind chips: glyph + label, centred. Glyph is the family's own svg,
+   white, from the U10 mapping — nothing invented. */
+.sp-kind-chip{display:inline-flex;align-items:center;gap:8px}
+.sp-kind-chip .sp-kind-glyph{display:inline-flex;width:20px;height:20px;flex:none;color:#fff}
+.sp-kind-chip .sp-kind-glyph svg{width:100%;height:100%;display:block}
+/* (4) D1-1440 (fix17 open item 1): the install strip sits 88px behind the
+   fixed bar on arrival at desktop (diag18b settled: y804-864 vs bar top
+   776). Desktop only: -40px #top padding-top (64->24; the empty band above
+   the headline), -48px banner margin-top (56->8), -6px deck-nav margin-top
+   (8->2). Total -94: banner 864->770, 6px clear of the bar. CREATE/nav move
+   up together, their 24px clearance is preserved. 390 untouched. */
+@media (min-width:1024px){
+#top.gr-stage{padding-top:24px}
+#naya-inst{margin-top:8px}
+#sp-deck-nav{margin-top:2px}
 }
 </style>
 <nav id="naya-notif-bar" class="notif-bar" data-static="1" aria-label="Notifications"><div class="notif-row"><a class="notif-seg" data-notif="plus" id="sp-hub-add" style="--nc:#8e24aa" href="#" aria-label="ADD — open" title="ADD"><span class="notif-tile"><span class="orb" data-orb="plus" style="--s:40px" aria-hidden="true"></span><span class="notif-count">0</span></span><span class="notif-lbl">ADD</span></a><a class="notif-seg" data-notif="mail" style="--nc:#0f52ba" href="https://nayanet.app/rooms/mail" target="_blank" rel="noopener" aria-label="MAIL — open (opens in new tab)" title="MAIL"><span class="notif-tile"><span class="orb" data-orb="mail" style="--s:40px" aria-hidden="true"></span><span class="notif-count">0</span></span><span class="notif-lbl">MAIL</span></a><a class="notif-seg" data-notif="activity" style="--nc:#07925f" href="https://nayanet.app/hub/feed-activity" target="_blank" rel="noopener" aria-label="ACTIVITY — open (opens in new tab)" title="ACTIVITY"><span class="notif-tile"><span class="orb" data-orb="pulse" style="--s:40px" aria-hidden="true"></span><span class="notif-count">0</span></span><span class="notif-lbl">ACTIVITY</span></a><a class="notif-seg" data-notif="spaces" style="--nc:#d4a017" href="https://nayanet.app/rooms/spaces" target="_blank" rel="noopener" aria-label="WORLDS — open (opens in new tab)" title="WORLDS"><span class="notif-tile"><span class="orb" data-orb="globe" style="--s:40px" aria-hidden="true"></span><span class="notif-count">0</span></span><span class="notif-lbl">WORLDS</span></a><a class="notif-seg" data-notif="eco" id="sp-bb-eco" style="--nc:#c2410c" href="https://nayanet.app/hub" target="_blank" rel="noopener" aria-label="ECOSYSTEM — open (opens in new tab)" title="ECOSYSTEM"><span class="notif-tile"><span class="orb" data-orb="orbit" style="--s:40px" aria-hidden="true"></span><span class="notif-count">0</span></span><span class="notif-lbl">ECOSYSTEM</span></a><a class="notif-seg" data-notif="plusR" style="--nc:#c62828" href="https://nayanet.app/hub/connections" target="_blank" rel="noopener" aria-label="CONNECT — open (opens in new tab)" title="CONNECT"><span class="notif-tile"><span class="orb" data-orb="people" style="--s:40px" aria-hidden="true"></span><span class="notif-count">0</span></span><span class="notif-lbl">CONNECT</span></a></div></nav>
