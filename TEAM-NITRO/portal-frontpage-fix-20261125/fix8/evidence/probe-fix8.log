@@ -1,0 +1,29 @@
+== cert_phone_r10 rest proCard={'x': 0, 'y': 50, 'w': 390, 'h': 758, 'bottom': 808, 'right': 390, 'top': 50, 'display': 'block', 'fontSize': '16px', 'borderRadius': '0px'} plaque={'x': 0, 'y': 50, 'w': 390, 'h': 758, 'bottom': 808, 'right': 390, 'top': 50, 'display': 'block', 'fontSize': '16px', 'borderRadius': '0px'} enterH=69
+== cert_phone_r10 afterEnter state=unknown status='' noteGreen=False note='We couldn’t certify your name just now — the connection dropped. Nothing is lost: your name is saved on this device. Please try again.Try again →'
+== cert_phone_r10 afterEnter fpThisIsMe=None thisIsMeText=False jumpBackText=False thisIsMeHTML=False jumpBackHTML=False
+== cert_phone_r10 afterEnter sealTop-plaqueTop=13 enterH=57 iGap=-1 faceScrollTop=0 faceScrollH=756 faceClientH=756
+== cert_phone_r10 privacy={'visible': True, 'd1': True} imgsBroken=[]
+== cert_desk_r10 rest proCard={'x': 505, 'y': 64, 'w': 430, 'h': 820, 'bottom': 884, 'right': 935, 'top': 64, 'display': 'block', 'fontSize': '16px', 'borderRadius': '28px'} plaque={'x': 505, 'y': 64, 'w': 430, 'h': 820, 'bottom': 884, 'right': 935, 'top': 64, 'display': 'block', 'fontSize': '16px', 'borderRadius': '28px'} enterH=69
+== cert_desk_r10 afterEnter state=checking status='checking…' noteGreen=False note='We couldn’t certify your name just now — the connection dropped. Nothing is lost: your name is saved on this device. Please try again.Try again →'
+== cert_desk_r10 afterEnter fpThisIsMe=None thisIsMeText=False jumpBackText=False thisIsMeHTML=False jumpBackHTML=False
+== cert_desk_r10 afterEnter sealTop-plaqueTop=19 enterH=52 iGap=1 faceScrollTop=0 faceScrollH=818 faceClientH=818
+== cert_desk_r10 privacy={'visible': True, 'd1': True} imgsBroken=[]
+== cert_phone_r7 rest proCard={'x': 0, 'y': 50, 'w': 390, 'h': 758, 'bottom': 808, 'right': 390, 'top': 50, 'display': 'block', 'fontSize': '16px', 'borderRadius': '0px'} plaque={'x': 0, 'y': 50, 'w': 390, 'h': 758, 'bottom': 808, 'right': 390, 'top': 50, 'display': 'block', 'fontSize': '16px', 'borderRadius': '0px'} enterH=69
+== cert_phone_r7 afterEnter state=unknown status='' noteGreen=False note='We couldn’t certify your name just now — the connection dropped. Nothing is lost: your name is saved on this device. Please try again.Try again →'
+== cert_phone_r7 afterEnter fpThisIsMe=None thisIsMeText=False jumpBackText=False thisIsMeHTML=True jumpBackHTML=False
+== cert_phone_r7 afterEnter sealTop-plaqueTop=13 enterH=57 iGap=1 faceScrollTop=0 faceScrollH=756 faceClientH=756
+== cert_phone_r7 privacy={'visible': True, 'd1': True} imgsBroken=[]
+== cert_desk_r7 rest proCard={'x': 505, 'y': 64, 'w': 430, 'h': 820, 'bottom': 884, 'right': 935, 'top': 64, 'display': 'block', 'fontSize': '16px', 'borderRadius': '28px'} plaque={'x': 505, 'y': 64, 'w': 430, 'h': 820, 'bottom': 884, 'right': 935, 'top': 64, 'display': 'block', 'fontSize': '16px', 'borderRadius': '28px'} enterH=69
+== cert_desk_r7 afterEnter state=unknown status='' noteGreen=False note='We couldn’t certify your name just now — the connection dropped. Nothing is lost: your name is saved on this device. Please try again.Try again →'
+== cert_desk_r7 afterEnter fpThisIsMe=None thisIsMeText=False jumpBackText=False thisIsMeHTML=True jumpBackHTML=False
+== cert_desk_r7 afterEnter sealTop-plaqueTop=19 enterH=67 iGap=1 faceScrollTop=0 faceScrollH=818 faceClientH=818
+== cert_desk_r7 privacy={'visible': True, 'd1': True} imgsBroken=[]
+== agr_phone_r10 phoneFrame={'x': 0, 'y': 0, 'w': 390, 'h': 844, 'bottom': 844, 'right': 390, 'top': 0, 'display': 'block', 'borderWidth': '6px', 'borderRadius': '28px', 'borderColor': 'rgb(5, 6, 7)', 'pointerEvents': 'none'} before={'w': '5px', 'h': '5px', 'display': 'block'} after={'w': '120px', 'h': '4px', 'display': 'block'}
+== agr_phone_r10 royalFrame={'x': 6, 'y': 6, 'w': 378, 'h': 832} stage={'x': 22, 'y': 22, 'w': 346, 'h': 759} stageMarginTop=22px
+== agr_phone_r10 fits=True scrollH=844 innerH=844 video={'w': 308, 'h': 173, 'ratio': 1.778} letsGo={'text': 'Let’s Go', 'y': 678, 'bottom': 730, 'inViewport': True} footer={'text': 'agreement', 'y': 800, 'bottom': 830, 'inViewport': True} active=['screen-cover']
+== agr_phone_r10 afterLetsGo={'active': ['screen-slide'], 'scrollH': 844, 'innerH': 844}
+== agr_desk_r10 phoneFrame={'x': 0, 'y': 0, 'w': 0, 'h': 0, 'bottom': 0, 'right': 0, 'top': 0, 'display': 'none', 'borderWidth': '6px', 'borderRadius': '28px', 'borderColor': 'rgb(5, 6, 7)', 'pointerEvents': 'none'} before={'w': '5px', 'h': '5px', 'display': 'block'} after={'w': '120px', 'h': '4px', 'display': 'block'}
+== agr_desk_r10 royalFrame={'x': 0, 'y': 0, 'w': 1440, 'h': 900} stage={'x': 64, 'y': 64, 'w': 1312, 'h': 773} stageMarginTop=64px
+== agr_desk_r10 fits=True scrollH=900 innerH=900 video={'w': 777, 'h': 437, 'ratio': 1.778} letsGo={'text': 'Let’s Go', 'y': 646, 'bottom': 698, 'inViewport': True} footer={'text': 'agreement', 'y': 856, 'bottom': 886, 'inViewport': True} active=['screen-cover']
+== agr_desk_r10 afterLetsGo={'active': ['screen-slide'], 'scrollH': 900, 'innerH': 900}
+PROBE DONE

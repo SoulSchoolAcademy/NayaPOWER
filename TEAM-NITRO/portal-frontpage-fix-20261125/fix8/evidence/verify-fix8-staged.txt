@@ -1,0 +1,27 @@
+PASS staged identity == lane identity.html (bytes + sha)
+identity 612478 B sha256 289931a62e6ce2748cb6fb8aad9868ddcb0fe570e3feaeb8b6cfc38f77f92fe3
+PASS staged portal == lane portal.html (bytes + sha)
+portal 13978933 B sha256 6284d8bac7b5454cb31d4848ba2361c57d30750d30de20f7b9805433e5dd8489
+PASS staged /agreement == lane agreement-fix8.html (bytes + sha)
+/agreement 23412751 B sha256 000f9c1951f9d44dcc6f50047d8eb51189399394c42ab55bdd21811f250d9b5a
+PASS staged sw.js == lane sw.js
+PASS FIX8 staged identity is the fix8 bytes (612478 B, sha 289931a6...)
+PASS FIX8 staged agreement is the fix8 bytes (23412751 B, sha 000f9c19...)
+PASS FIX8: "This is me" 0 hits in STAGED identity
+PASS FIX8: "This-is-me" 0 hits in STAGED identity
+PASS FIX8: fpThisIsMe 0 hits in STAGED identity
+PASS FIX8: _tim 0 hits in STAGED identity
+PASS FIX8: "Jump back in" 0 hits in STAGED identity
+PASS FIX8: "my name" 0 hits in STAGED identity
+PASS FIX8: retry button intact in STAGED identity
+PASS FIX8: taken green message intact in STAGED identity
+PASS KEEP: no clock/date/time in STAGED identity
+PASS KEEP: D1 line + aura + sizing in STAGED identity
+PASS KEEP: ENTER "Enter NayaNET" green in STAGED identity
+PASS KEEP: portal untouched (FIX3 sha)
+PASS FIX8: phone-frame div in STAGED agreement
+PASS FIX8: phone-frame CSS in STAGED agreement (mobile-only, royal shifts in)
+PASS FIX8: royal frame intact in STAGED agreement
+PASS FIX8: bridge strings absent in STAGED agreement
+PASS FIX8: video/deck strings intact in STAGED agreement
+VERIFY DONE
