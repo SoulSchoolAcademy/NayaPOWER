@@ -4375,5 +4375,43 @@ setTimeout(function(){
 })();
 
 </script>
+<style id="fmt20-css">
+/* INTEL TODAY FIX20 — ROOT CAUSE of the intermittent N-tap miss, proven by
+   rects (diag20, diag20b/c/d), not a re-run.
+   The stale rule at base line 1558,
+     #intelViewer .intel-nwalk:active{transform:scale(.93)!important}  (1,2,0)
+   beats the base centering rule
+     #intelNWalk{transform:translateX(-50%)!important}                (1,0,0),
+   so on press the N LOSES its -50% centering: it jumps ~28px right and
+   shrinks (mid-press rect x 167.8 -> 196.9, w 56 -> 50.5 = 56 x .97 x .93).
+   The press point is the N's rest centre (x=195); it ends up ~2px OUTSIDE
+   the pressed left edge (196.9), so the release hits the <p> beneath, the
+   click retargets to SECTION, and the N's walk handler never fires — the tap
+   is swallowed. Fix18's "no :active scale on the N" never took effect
+   because this older, higher-specificity rule survived it.
+   Why intermittent: the :active transform transitions in over ~80ms
+   (.naya-btn:active{transition-duration:.08s}); a release before the left
+   edge crosses x=195 still lands on the N, a release after misses — timing
+   straddles the crossing (~1 in 9 for immediate taps, worse for held
+   presses: diag20b 0/9 at 600ms holds). The no-press sampler (diag20e,
+   152 samples / 12s, 0 non-N) proves it is press-coupled, not free-running.
+   FIX: the :active transform KEEPS translateX(-50%) and scales .97 about
+   the N's own centre, so the centre never moves and the press point stays
+   ~27px inside the pressed box. Specificity (1,2,1) beats (1,2,0); the seam
+   sits after the last <style> block, so document order wins too. The
+   board's own :active scale (.intel-sec 0.97) is untouched — it moves the N
+   only 4.9px up, inside by 22px (diag20d ablation: secT none, still 2/9,
+   proving the section scale is NOT the trigger). The cover N (.cover-n) is
+   centred by margin, not translateX, so its scale(.93) cannot jump it. */
+body #intelViewer .intel-nwalk:active{transform:translateX(-50%) scale(.97)!important}
+
+</style>
+<script id="fmt20-js">
+/* INTEL TODAY FIX20 — marker only. The fix is the fmt20 CSS override
+   (the N's :active transform keeps translateX(-50%)). No behaviour change
+   here; this script only records the fix for probes. */
+window.__intelFix20N = true;
+
+</script>
 </body>
 </html>
