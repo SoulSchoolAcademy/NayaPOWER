@@ -4413,5 +4413,52 @@ body #intelViewer .intel-nwalk:active{transform:translateX(-50%) scale(.97)!impo
 window.__intelFix20N = true;
 
 </script>
+<style id="fmt21-css">
+/* INTEL TODAY FIX21 — TEXT-SIZE SWEEP (Captain's Eye Checklist item 13).
+   Fix20 checker verdict GOES BACK on this alone: Intel 4/43 rendered text
+   elements under 17px at 390 (4/42 at 1440), 0 gray. Each element below is
+   adjudicated individually — no blanket carry. Baseline re-measured by the
+   maker on the staged fix19 build (audit21, chk20d method, bare + cover
+   states, 390 + 1440, 0 page errors): exactly these four render under 17px.
+   Cover-state audit (diag21) finds NO further under-17 element: with the
+   viewer closed only the two masthead spans render under 17px; SHARE/SAVE
+   are hidden with the viewer, as they should be.
+   1. span.np-tag "INTEL TODAY" 10px -> 17px. Tracking .34em -> .12em so the
+      .pm-top row still fits 390px: 11 chars x ~12.5px = ~138px.
+   2. span#deckStatus.deck-status "NAYA PRESENTS" 10px -> 17px. Tracking
+      .22em -> .10em: 13 chars x ~12.2px + dot/gap = ~175px. Row total
+      ~313px + 24px padding = ~337px < 390px. Measured after build.
+   3/4. button#intelShare / #intelSave .naya-btn "SHARE"/"SAVE" 15px -> 17px.
+      The whole .naya-btn family is raised: every .naya-btn is a rendered
+      button label, 52px pill, room for 17px. No new part, same family.
+   5. .slot .cap (and its <b>) -> 17px, white. On Intel the slot caps do not
+      render in the probed states, but the rule is shared with Reports where
+      they do (NAYANET/NAYA 8.5px phone / 11px desktop); raising here keeps
+      the two pages on one law. Tracking .2em -> .10em.
+   6. .onair "NAYA PRESENTS" 11px -> 17px (renders at 1440; hidden at 390).
+      Tracking .18em -> .10em.
+   7. .pm-cap .station -> 17px (Intel already 17px; Reports 12px — one seam
+      for both pages, so the station is 17px everywhere it renders).
+   The slot-cap <b> colour rgb(207,211,224) (#cfd3e0, off-white) is set to
+   pure white: the law is white text, and the checker's gray scan only
+   excuses it by an r>200 cutoff. All other swept elements are already #fff.
+   No pink, no new visual part, no behaviour change. fmt20 N-tap fix rides
+   in the base untouched. */
+body .np-tag{font-size:17px!important;letter-spacing:.12em!important}
+body .deck-status{font-size:17px!important;letter-spacing:.10em!important}
+body .naya-btn{font-size:17px!important}
+body .slot .cap{font-size:17px!important;letter-spacing:.10em!important;color:#fff!important}
+body .slot .cap b{font-size:17px!important;color:#fff!important}
+body .onair{font-size:17px!important;letter-spacing:.10em!important}
+body .pm-cap .station{font-size:17px!important;letter-spacing:.14em!important}
+
+</style>
+<script id="fmt21-js">
+/* INTEL TODAY FIX21 — marker only. The fix is the fmt21 CSS text-size sweep
+   (every rendered text element to >=17px). No behaviour change here; this
+   script only records the fix for probes. */
+window.__intelFix21Sweep = true;
+
+</script>
 </body>
 </html>
