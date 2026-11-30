@@ -4932,6 +4932,57 @@ body.sp-fix7-q #sp-fix7-progress{margin:2px 0 6px}
 #pj-home.sp-deck-on:has(.gr-hero.sp-deck-frame.sp-on){height:calc(100dvh - 412px)}
 }
 </style>
+<style id="sp-fix17-css">
+/* ═══ PI-FIX17 — D1 banner clip + icon alignment + placeholders. Measured on
+   fix16 first (diag17/diag17b); one style block, nothing else changes. */
+/* D1: trim 12px above CREATE + mobile frame-1-only growth 62->44px. CREATE
+   bottom 571->559 (390) / 688->676 (1440); nav top 595->577 (390, 18px clear) /
+   700 (1440, 24px clear); banner 710-766 -> 692-748, 6px clear of the bar. */
+#pj-home .gr-board:has(#pj-new-name).sp-on .gr-board-num{margin-bottom:4px}
+#pj-home .gr-board:has(#pj-new-name).sp-on .gr-field{margin-bottom:4px}
+@media (max-width:1023px){
+#pj-home.sp-deck-on:has(.gr-hero.sp-deck-frame.sp-on){height:calc(100dvh - 430px)}
+}
+/* Placeholders white, not gray (§2.2). No ::placeholder rule exists in the
+   family; white is the family's text colour (inputs already render #fff). The
+   bare ::placeholder loses to the page's .gr-input::placeholder (#8f97ac), so
+   the override is scoped to the page's own containers (ID specificity). */
+#pj-home ::placeholder,#pj-project ::placeholder,#sp-walk ::placeholder,.gr-input::placeholder{color:#ffffff;opacity:.85}
+/* Top bar, phone only: the row needs 349px but the content box is 326px, so the
+   right corner + sticks 7px past the bar's right edge. 8px-grid fit. */
+@media (max-width:640px){
+.naya-topbar{padding-left:8px;padding-right:8px;gap:8px}
+.naya-topbar .naya-left-cluster{gap:8px}
+}
+/* Deck nav: equal height + centred alignment (CLOSE was 47 vs 48; NEXT sat 2px
+   high on some frames). Widths stay content-sized — different labels, by design;
+   no flex stretch (that would blow the centred group full-width at 1440). */
+#sp-deck-nav button{height:48px;align-self:center;margin-top:0;margin-bottom:0}
+#sp-walk .frame-foot{align-items:center}
+#sp-w-back,#sp-w-next{align-self:center}
+/* Orb glyph: the .glyph span's height:56% collapses to its content height
+   (measured 13.97px in a 32px orb, cy 3.5px high of the orb centre) — and the
+   orb grid has TWO in-flow children (.glyph + .ripple), so place-items:center
+   centres the PAIR and the glyph still rides ~4px high even as a square box.
+   Take the glyph out of the grid flow and centre it absolutely: left/top 50%
+   + translate(-50%,-50%) puts its centre exactly on the orb centre on every
+   orb size (the orb's --s token scales the box). The ripple stays in flow,
+   invisible at rest. Higher-specificity direct-child selector beats the file's
+   later re-declaration (line ~5337). */
+span.orb>span.glyph{width:calc(var(--s)*.56);height:calc(var(--s)*.56);position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0}
+.orb .glyph{width:calc(var(--s)*.56);height:calc(var(--s)*.56);position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0}
+/* Bottom bar, desktop only: equal seg widths (132px = widest label ECOSYSTEM
+   119px + seg padding, measured) so the tiles pitch evenly and the row centres.
+   Phone labels are hidden, so this only runs where labels show. */
+@media (min-width:1024px){
+#naya-notif-bar .notif-seg{flex:0 0 132px;display:flex;flex-direction:column;align-items:center}
+}
+/* Top-frame N emblem, phone only: 40x16 in the 16px edge strip reads as a cut
+   sliver; double it so the winged N reads whole. Desktop (161x64) untouched. */
+@media (max-width:640px){
+.royal-frame .rf-n.top{height:calc(var(--bw)*2);width:calc(var(--bw)*2*632/252)}
+}
+</style>
 <nav id="naya-notif-bar" class="notif-bar" data-static="1" aria-label="Notifications"><div class="notif-row"><a class="notif-seg" data-notif="plus" id="sp-hub-add" style="--nc:#8e24aa" href="#" aria-label="ADD — open" title="ADD"><span class="notif-tile"><span class="orb" data-orb="plus" style="--s:40px" aria-hidden="true"></span><span class="notif-count">0</span></span><span class="notif-lbl">ADD</span></a><a class="notif-seg" data-notif="mail" style="--nc:#0f52ba" href="https://nayanet.app/rooms/mail" target="_blank" rel="noopener" aria-label="MAIL — open (opens in new tab)" title="MAIL"><span class="notif-tile"><span class="orb" data-orb="mail" style="--s:40px" aria-hidden="true"></span><span class="notif-count">0</span></span><span class="notif-lbl">MAIL</span></a><a class="notif-seg" data-notif="activity" style="--nc:#07925f" href="https://nayanet.app/hub/feed-activity" target="_blank" rel="noopener" aria-label="ACTIVITY — open (opens in new tab)" title="ACTIVITY"><span class="notif-tile"><span class="orb" data-orb="pulse" style="--s:40px" aria-hidden="true"></span><span class="notif-count">0</span></span><span class="notif-lbl">ACTIVITY</span></a><a class="notif-seg" data-notif="spaces" style="--nc:#d4a017" href="https://nayanet.app/rooms/spaces" target="_blank" rel="noopener" aria-label="WORLDS — open (opens in new tab)" title="WORLDS"><span class="notif-tile"><span class="orb" data-orb="globe" style="--s:40px" aria-hidden="true"></span><span class="notif-count">0</span></span><span class="notif-lbl">WORLDS</span></a><a class="notif-seg" data-notif="eco" id="sp-bb-eco" style="--nc:#c2410c" href="https://nayanet.app/hub" target="_blank" rel="noopener" aria-label="ECOSYSTEM — open (opens in new tab)" title="ECOSYSTEM"><span class="notif-tile"><span class="orb" data-orb="orbit" style="--s:40px" aria-hidden="true"></span><span class="notif-count">0</span></span><span class="notif-lbl">ECOSYSTEM</span></a><a class="notif-seg" data-notif="plusR" style="--nc:#c62828" href="https://nayanet.app/hub/connections" target="_blank" rel="noopener" aria-label="CONNECT — open (opens in new tab)" title="CONNECT"><span class="notif-tile"><span class="orb" data-orb="people" style="--s:40px" aria-hidden="true"></span><span class="notif-count">0</span></span><span class="notif-lbl">CONNECT</span></a></div></nav>
 <!-- PI-FIX9 (d): the ECOSYSTEM hijack is gone — it opened the site menu drawer instead of navigating. The harvested bar's own href (https://nayanet.app/hub) is the link now. Whether /hub is the right ECOSYSTEM destination is the Hub bar's call (see maker report). -->
 <style id="sp-fix10-css">
