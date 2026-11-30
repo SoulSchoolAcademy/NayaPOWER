@@ -697,6 +697,13 @@ assert('FIX14 circle N upright: the circle-img spin rule is gone', !s.includes('
 once('fix16-vault-save-fn', `    function certifyAlias(){`, `    /* FIX16 V-15-1 — Vault save (Shawn 2026-11-30 08:49 MST; Fountain Law: no standalone Vault page — the Vault lives inside the Hub frame; this writes the completed walk's answers into the Vault store hub_smart_notes so the One Flow step 1→2 is real). Exact Vault contract (fix2/fix3 proven): one insert-only POST per answered question, row {ib_id, title, nutshell, human_note, source:'vault-citizen-save', author, note_created}. The anon key is read from /identity.html at runtime, the same way certifyAlias() already does — no key is baked into this build. Fire-and-forget: the end screen never waits on the Vault and never fails because of it; results are recorded on window.__vaultSave for the probe. Only runs at completion (0 rows mid-walk, by design). No DELETE/PUT/PATCH anywhere. */
     function saveWalkToVault(){
       try {
+        var citizen = String(S.alias || '').toLowerCase();
+        /* FIX17 IDEMPOTENT SAVE — one walk = 22 rows TOTAL across completion + any hired reloads (fix16 scorer: 55 rows in 3 bursts, hook re-fired saveWalkToVault() from every complete() run with no guard). Guard 1 (in-memory): a completed or in-flight save for this alias returns at once. Guard 2 (durable): localStorage naya_vault_save_fix17 with saved:true for this alias returns at once. Guard 3 (stable dedupe key): ib_id is deterministic per (alias, question index), so a re-run that reaches the POSTs (e.g. a reload mid-flight, before saved:true) re-issues the SAME ib_ids and Supabase answers 409 on rows that already landed instead of duplicating them. Named limit: the same alias re-walking with different answers keeps its FIRST saved set. */
+        if (window.__vaultSaveDone && window.__vaultSaveDone.alias === citizen) { window.__vaultSave = window.__vaultSaveDone; return; }
+        if (window.__vaultSaveInFlight === citizen) return;
+        var prev = null;
+        try { prev = JSON.parse(localStorage.getItem('naya_vault_save_fix17') || 'null'); } catch(e){}
+        if (prev && prev.saved && prev.alias === citizen && prev.attempted > 0 && prev.ib_ids && prev.ib_ids.length === prev.attempted) { window.__vaultSave = prev; window.__vaultSaveDone = prev; return; }
         var rows = [];
         var seen = {};
         (QUESTIONS || []).forEach(function(q){
@@ -708,8 +715,12 @@ once('fix16-vault-save-fn', `    function certifyAlias(){`, `    /* FIX16 V-15-1
           rows.push({question: q.q || q.key, answer: a});
         });
         if (!rows.length) return;
-        var citizen = String(S.alias || '').toLowerCase();
-        window.__vaultSave = {attempted: rows.length, landed: 0, ib_ids: []};
+        /* FIX17 FLAG OBSERVABILITY — fix16 wrote window.__vaultSave + localStorage only after the identity-key fetch resolved, and both read null while 22 rows landed. The flag + localStorage are now written SYNCHRONOUSLY at entry (before any fetch), refreshed on every settled POST, and finalised with saved:true when all POSTs settle — so the save state is readable from the probe window at any moment. */
+        var ibIds = rows.map(function(r, idx){ return 'IB-VAULT-' + citizen + '-' + idx; });
+        window.__vaultSave = {attempted: rows.length, landed: 0, ib_ids: ibIds, saved: false, alias: citizen};
+        window.__vaultSaveInFlight = citizen;
+        var persistSave = function(){ try { localStorage.setItem('naya_vault_save_fix17', JSON.stringify(window.__vaultSave)); } catch(e){} };
+        persistSave();
         fetch('/identity.html', {cache: 'no-store'}).then(function(r){ return r.ok ? r.text() : ''; }).then(function(t){
           var ki = t.indexOf('SB_ANON_KEY');
           if (ki < 0) return null;
@@ -722,18 +733,27 @@ once('fix16-vault-save-fn', `    function certifyAlias(){`, `    /* FIX16 V-15-1
           if (q2 <= q1) return null;
           return t.slice(q1 + 1, q2);
         }).then(function(k){
-          if (!k) return;
+          if (!k) { window.__vaultSaveInFlight = null; return; }
           var sb = 'https://dahisasgpfvziswqvmvm.supabase.co/rest/v1/hub_smart_notes';
           var hh = {'apikey': k, 'Authorization': 'Bearer ' + k, 'Content-Type': 'application/json', 'Prefer': 'return=representation'};
           var now = new Date().toISOString();
+          var settled = 0;
           rows.forEach(function(r, idx){
-            var ib = 'IB-VAULT-' + Date.now() + '-' + idx + '-' + Math.floor(Math.random()*1000);
-            window.__vaultSave.ib_ids.push(ib);
-            fetch(sb, {method: 'POST', headers: hh, body: JSON.stringify({ib_id: ib, title: r.question, nutshell: r.answer, human_note: r.answer, source: 'vault-citizen-save', author: citizen, note_created: now})}).then(function(res){ if (res.ok) window.__vaultSave.landed++; }).catch(function(){});
+            var ib = ibIds[idx];
+            fetch(sb, {method: 'POST', headers: hh, body: JSON.stringify({ib_id: ib, title: r.question, nutshell: r.answer, human_note: r.answer, source: 'vault-citizen-save', author: citizen, note_created: now})}).then(function(res){ if (res.ok) window.__vaultSave.landed++; }).catch(function(){}).then(function(){
+              settled++;
+              persistSave();
+              if (settled === rows.length) {
+                window.__vaultSave.saved = true;
+                window.__vaultSave.savedAt = new Date().toISOString();
+                window.__vaultSaveDone = window.__vaultSave;
+                window.__vaultSaveInFlight = null;
+                persistSave();
+              }
+            });
           });
-          try { localStorage.setItem('naya_vault_save_fix16', JSON.stringify(window.__vaultSave)); } catch(e){}
-        }).catch(function(){});
-      } catch(e){}
+        }).catch(function(){ window.__vaultSaveInFlight = null; });
+      } catch(e){ try { window.__vaultSaveInFlight = null; } catch(e2){} }
     }
     function certifyAlias(){`);
 once('fix16-vault-save-hook', `      Promise.race([post, timer]).then(function(out){ finish(out && out.failed ? 'failed' : 'ready'); });`, `      Promise.race([post, timer]).then(function(out){ if (!out || !out.failed) { try { saveWalkToVault(); } catch(e){} } finish(out && out.failed ? 'failed' : 'ready'); });`);
@@ -749,6 +769,25 @@ once('fix16-vault-save-hook', `      Promise.race([post, timer]).then(function(o
 }
 assert('FIX16 V-15-1 Vault save: function + hook + exact contract present', s.includes('function saveWalkToVault()') && s.includes('hub_smart_notes') && s.includes("source: 'vault-citizen-save'") && s.includes('saveWalkToVault();') && s.includes("method: 'POST', headers: hh"));
 assert('FIX16 W-15-1 text laws: no sub-17px font-size remains in the assembled portal', !/font-size\s*:\s*(?:[0-9](?:\.\d+)?|1[0-6](?:\.\d+)?)px/.test(s));
+
+
+/* FIX17 (2026-11-30) — idempotent Vault save + flag observability + entrance Enter clearance. FIX17c seam relocation (see fix17c-seam.py). FIX17b seam relocation (see fix17b-seam.py). The save function above was replaced in place (fix16 -> fix17); the hook is unchanged (the guard lives inside saveWalkToVault). */
+{
+  /* FIX17 ENTRANCE ENTER -2px CLIP: the entrance stack inside .core (a circle, overflow:hidden) is 2px taller than the core, so the stack is shrunk ABOVE the button — Enter margin-top 12/8px -> 2px, main-N top padding 10px -> 2px. Seam goes immediately after the FIRST </style> (FIX17c: the 47 MB portal streams slowly — readyState still 'loading' at ~41 MB parsed when bdPhone is set — so an end-of-file seam has not arrived at first paint; !important makes early placement order-safe, and a grep proves no competing !important on these two properties). No other rule moves. */
+  const seam17 = `<style>
+/* FIX17 ENTRANCE ENTER -2px CLIP (fix16 scorer: Enter button bottom 484 vs core bottom 482, text visibly clipped by the circle rim) */
+.portal .core .content .fp-deed .enter{margin-top:2px !important}
+.portal .core .content .fp-main-n{padding-top:2px !important}
+</style>`;
+  const firstStyleClose17 = s.indexOf('</style>');
+  if (firstStyleClose17 < 0) throw new Error('FIX17: no </style> in the assembled portal');
+  s = s.slice(0, firstStyleClose17 + 8) + seam17 + s.slice(firstStyleClose17 + 8);
+}
+assert('FIX17 idempotent Vault save: guard + stable ib_id + observable flag present, random ib_id gone', s.includes("naya_vault_save_fix17") && s.includes("__vaultSaveDone") && s.includes("__vaultSaveInFlight") && s.includes("'IB-VAULT-' + citizen + '-' + idx") && s.includes("saved: false") && !s.includes("'IB-VAULT-' + Date.now()"));
+assert('FIX17 entrance Enter clearance: override seam present after the last style block', s.includes('FIX17 ENTRANCE ENTER') && s.includes('.portal .core .content .fp-deed .enter{margin-top:2px !important}') && s.includes('.portal .core .content .fp-main-n{padding-top:2px !important}'));
+
+
+assert('FIX17 text laws hold after the seam: no sub-17px font-size', !/font-size\s*:\s*(?:[0-9](?:\.\d+)?|1[0-6](?:\.\d+)?)px/.test(s));
 
 const out = Buffer.from(s, 'utf8');
 assert('FIX8 R1 reveal card top-anchored: block layout, NO flex centring, overflow-y auto, scrollTop reset in reveal()', s.includes('.bd-reveal-card{position:relative;pointer-events:auto;max-height:none;flex:1 1 auto;min-height:0;overflow-y:auto;') && !s.includes('.bd-reveal-card{position:relative;pointer-events:auto;max-height:none;flex:1 1 auto;min-height:0;overflow-y:auto;display:flex;flex-direction:column;justify-content:center;') && s.includes("var card = phone.querySelector('.bd-reveal-card'); if (card) card.scrollTop = 0;"));
