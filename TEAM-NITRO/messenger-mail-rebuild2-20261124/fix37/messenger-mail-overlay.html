@@ -19235,6 +19235,11 @@ function fx37VisibleExpandedHead(){
     var r=h.getBoundingClientRect();
     if(r.width<=0) return;
     if(getComputedStyle(h).visibility==='hidden') return;
+    /* The page carries TWO hosts: one on-screen, one off-screen (x=414 at
+       phone width). A rect check alone picks the off-screen host first and
+       the proxy lands where no tap can reach it — the head must be IN the
+       viewport (the one the user just tapped). */
+    if(r.left<0 || r.left>=window.innerWidth || r.top<0 || r.top>=window.innerHeight) return;
     if(!best) best=h;
   });
   return best;
