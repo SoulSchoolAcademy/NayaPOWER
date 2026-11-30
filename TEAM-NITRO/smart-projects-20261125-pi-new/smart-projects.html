@@ -5118,6 +5118,19 @@ span.orb>span.glyph{width:calc(var(--s)*.56);height:calc(var(--s)*.56);position:
 #sp-deck-nav{margin-top:2px}
 }
 </style>
+<style id="sp-fix19-css">
+/* ═══ PI-FIX19 — D1-390 install banner (fix18 open item 1). Phone only.
+   The banner is 79px (3-line wrap), bottom 759 vs bar top 754 (-5px) on
+   arrival at 390. Its margin-top:56px is pure gap between the deck nav
+   (bottom 625) and the banner (top 681). 56->8, the exact trim fix18 proved
+   at desktop (56->8, 17/17, no harm): banner bottom 759->711, 43px clear of
+   the bar; even a 4-line wrap (+~20px) still clears by ~23px. Desktop
+   untouched — this rule is max-width:1023px only, and fix18's >=1024px rules
+   already set margin-top:8px there. Nothing else changes. */
+@media (max-width:1023px){
+#naya-inst{margin-top:8px}
+}
+</style>
 <nav id="naya-notif-bar" class="notif-bar" data-static="1" aria-label="Notifications"><div class="notif-row"><a class="notif-seg" data-notif="plus" id="sp-hub-add" style="--nc:#8e24aa" href="#" aria-label="ADD — open" title="ADD"><span class="notif-tile"><span class="orb" data-orb="plus" style="--s:40px" aria-hidden="true"></span><span class="notif-count">0</span></span><span class="notif-lbl">ADD</span></a><a class="notif-seg" data-notif="mail" style="--nc:#0f52ba" href="https://nayanet.app/rooms/mail" target="_blank" rel="noopener" aria-label="MAIL — open (opens in new tab)" title="MAIL"><span class="notif-tile"><span class="orb" data-orb="mail" style="--s:40px" aria-hidden="true"></span><span class="notif-count">0</span></span><span class="notif-lbl">MAIL</span></a><a class="notif-seg" data-notif="activity" style="--nc:#07925f" href="https://nayanet.app/hub/feed-activity" target="_blank" rel="noopener" aria-label="ACTIVITY — open (opens in new tab)" title="ACTIVITY"><span class="notif-tile"><span class="orb" data-orb="pulse" style="--s:40px" aria-hidden="true"></span><span class="notif-count">0</span></span><span class="notif-lbl">ACTIVITY</span></a><a class="notif-seg" data-notif="spaces" style="--nc:#d4a017" href="https://nayanet.app/rooms/spaces" target="_blank" rel="noopener" aria-label="WORLDS — open (opens in new tab)" title="WORLDS"><span class="notif-tile"><span class="orb" data-orb="globe" style="--s:40px" aria-hidden="true"></span><span class="notif-count">0</span></span><span class="notif-lbl">WORLDS</span></a><a class="notif-seg" data-notif="eco" id="sp-bb-eco" style="--nc:#c2410c" href="https://nayanet.app/hub" target="_blank" rel="noopener" aria-label="ECOSYSTEM — open (opens in new tab)" title="ECOSYSTEM"><span class="notif-tile"><span class="orb" data-orb="orbit" style="--s:40px" aria-hidden="true"></span><span class="notif-count">0</span></span><span class="notif-lbl">ECOSYSTEM</span></a><a class="notif-seg" data-notif="plusR" style="--nc:#c62828" href="https://nayanet.app/hub/connections" target="_blank" rel="noopener" aria-label="CONNECT — open (opens in new tab)" title="CONNECT"><span class="notif-tile"><span class="orb" data-orb="people" style="--s:40px" aria-hidden="true"></span><span class="notif-count">0</span></span><span class="notif-lbl">CONNECT</span></a></div></nav>
 <!-- PI-FIX9 (d): the ECOSYSTEM hijack is gone — it opened the site menu drawer instead of navigating. The harvested bar's own href (https://nayanet.app/hub) is the link now. Whether /hub is the right ECOSYSTEM destination is the Hub bar's call (see maker report). -->
 <style id="sp-fix10-css">
