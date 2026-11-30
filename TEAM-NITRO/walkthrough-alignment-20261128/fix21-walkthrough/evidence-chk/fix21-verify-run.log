@@ -1,0 +1,60 @@
+{"ev":"A_entrance_390","bdPhone":true,"readyState":"complete","core":{"top":225,"bottom":482},"enter":{"text":"Enter NayaNET →","top":422,"bottom":459,"left":102,"right":288,"fontSize":"17px","visible":true},"clearance":23,"inputFontSize":"17px","inputId":"userName"}
+{"ev":"B_name_typed","saved":"Fix Twenty One"}
+{"ev":"B_enter_tap","after":"https://official-walkthrough-fix21.nayapower.workers.dev/identity.html?name=Fix%20Twenty%20One","navigated":true,"fallthrough":false}
+{"ev":"B_cert","certText":"MONDAY 30 NOV 2026 · 22:59:38","nSep":6}
+{"ev":"B_alias_prompt","present":true}
+{"ev":"B_after_alias","url":"https://official-walkthrough-fix21.nayapower.workers.dev/identity.html?name=Fix%20Twenty%20One"}
+{"ev":"C_loaded","bdPhone":true,"key":"live"}
+{"ev":"C_live_prov_city","province":"picked:Ontario","city":"picked:Toronto"}
+{"ev":"C_filled","k":"age_lang","filled":["sel#0","sel#1"]}
+{"ev":"C_filled","k":"gender","filled":["sel#0","sel#1","sel#2"]}
+{"ev":"W1_panel_before","open":true}
+{"ev":"W1_pick1","lab":"Rock","tapAt":{"x":65,"y":430},"wasChecked":false,"panelWasOpen":true,"checked":true,"panelOpen":true,"boxText":"Rock"}
+{"ev":"W1_panel_between","open":true}
+{"ev":"W1_pick2","lab":"Jazz","tapAt":{"x":65,"y":419},"wasChecked":false,"panelWasOpen":true,"checked":true,"panelOpen":true,"boxText":"Rock, Jazz"}
+{"ev":"W1_box_after","box":"Rock, Jazz"}
+{"ev":"C_filled","k":"favorites","filled":["sel#0","sel#1","sel#2","text:Type the music you want","text:Type the music you want","text:Anything else you love"]}
+{"ev":"C_filled","k":"sports","filled":["sel#0","sel#1"]}
+{"ev":"C_skills_cascade","nSelects":2,"opts0":["Choose…","Technology","Design","Education","Health","Business","Arts & media","Building & trades","Community","Food"],"indPicked":"Technology","opts1":["Choose…","AI","Video editing","System design","Coding","Web design","Data","Other…"],"skillPicked":"AI"}
+{"ev":"C_filled","k":"skills","filled":["text:Type your own skill"]}
+{"ev":"C_D19_1_connect","key":"connect","faceInDom":true,"faceVisible":false,"bgOpacity":"1"}
+{"ev":"C_filled","k":"connect","filled":["sel#0","sel#1","text:Say it by typing"]}
+{"ev":"C_D19_1_motto","key":"motto","faceInDom":true,"faceVisible":false,"bgOpacity":"1"}
+{"ev":"C_D19_2_reveal","revealed":true}
+{"ev":"C_D19_2_before_tap","rect":{"x":309,"y":64,"w":36,"h":36},"top":"BUTTON.bd-reveal-x","topIsX":true}
+{"ev":"C_D19_2_after_tap_1000ms","atMs":null,"revealed":false,"revealDisplay":"none"}
+{"ev":"C_D19_2_after_tap_3000ms","atMs":null,"revealed":false,"revealDisplay":"none"}
+{"ev":"C_D19_2_after_tap_5000ms","atMs":null,"revealed":false,"revealDisplay":"none"}
+{"ev":"C_filled","k":"motto","filled":["text:Type it in your own words"]}
+{"ev":"C_iguide_open","visible":true,"text":"×\n\nHOW THIS ONE WORKS\n\nThis is the easiest one:\nTap the ball to see the example.\nFill in your answer.\nTap the ball to go"}
+{"ev":"C_iguide_closed","closed":true}
+{"ev":"C_filled","k":"vision","filled":["text:Type it in your own words"]}
+{"ev":"C_filled","k":"goal","filled":["text:Type it in your own words"]}
+{"ev":"C_filled","k":"mission","filled":["text:Type it in your own words"]}
+{"ev":"C_filled","k":"love","filled":["text:Type it in your own words"]}
+{"ev":"C_filled","k":"dontlove","filled":["text:Type it in your own words"]}
+{"ev":"C_filled","k":"thing","filled":["text:Type it in your own words"]}
+{"ev":"C_filled","k":"promise","filled":["text:Type it in your own words"]}
+{"ev":"C_filled","k":"gift","filled":["text:Type it in your own words"]}
+{"ev":"C_filled","k":"unique","filled":["text:Type it in your own words"]}
+{"ev":"C_filled","k":"work","filled":["text:Type it in your own words"]}
+{"ev":"C_filled","k":"education","filled":["text:Type it in your own words"]}
+{"ev":"C_filled","k":"experience","filled":["text:Type it in your own words"]}
+{"ev":"C_filled","k":"achievements","filled":["text:Type it in your own words"]}
+{"ev":"C_filled","k":"values_stand","filled":["text:Your values, in your own words","text:In your own words"]}
+{"ev":"C_filled","k":"usefor","filled":["text:Type it in your own words"]}
+{"ev":"C_final_tap","hasFinishing":true,"hasHired":true,"endVisible":true}
+{"ev":"C_walk_end_visible","it":39}
+{"ev":"C_walk_done","questions_seen":["live","age_lang","gender","favorites","sports","skills","connect","motto","vision","goal","mission","love","dontlove","thing","promise","gift","benefit","unique","work","education","experience","achievements","values_stand","usefor","nayanet1","nayanet2"],"n":26}
+{"ev":"C_saved_answers","entries":[{"k":"naya_welcome_right_v1:fix21chk1","v":"{\"alias\":\"fix21chk1\",\"answers\":{\"province\":\"Ontario\",\"city\":\"Toronto\",\"country\":\"Canada\",\"live\":\"Country: Canada\\nProvince or state: Ontario\\nCity: Toronto\",\"age\":\"Under 18\",\"language\":\"English\",\"age_lang\":\"Age group — never a specific age: Under 18\\nWhat language do you dream in?: English\",\"gender\":\"Male\",\"faith\":\"Christianity\",\"ethnicity\":\"Black\",\"artists\":\"Queen\",\"brand\":\"Nike\",\"music\":[\"Rock\",\"Jazz\",\"Fix Twenty One favorites answer\"],\"hobby\":\"Reading\",\"loveelse\":\"Fix Twenty One favorites answer\",\"favorites\":\"Favorite brand: Nike\\nFavorite music — pick all you love: Rock, Jazz, Fix Twenty One favorites answer\\nExample artists: Queen\\nFavorite hobby: Reading\\nWhat else you love, in your own words: Fix Twenty One favorites answer\",\"sport\":\"Football\",\"team\":\"Toronto FC\",\"sports\":\"Favorite sport — the type: Football\\nFavorite sports team: Toronto FC\",\"skills\":\"AI\",\"industry\":\"Technology\",\"skillselse\":\"Fix Twenty One skills answer\",\"connectown\":\"Fix Twenty One connect answer\",\"connect\":\"Builders\",\"cats\":[\"Music\"],\"cats_subs\":[],\"motto\":\"Fix Twenty One motto answer\",\"vision\":\"Fix Twenty One vision answer\",\"goal\":\"Fix Twenty One goal answer\",\"mission\":\"Fix Twenty One mission answer\",\"love\":\"Fix Twenty One love answer\",\"dontlove\":\"Fix Twenty One dontlove answer\",\"thing\":\"Fix Twenty One thing answer\",\"promise\":\"Fix Twenty One promise answer\",\"gift\":\"Fix Twenty One gift answer\",\"benefit\":\"\",\"unique\":\"Fix Twenty One unique answer\",\"work\":\"Fix Twenty One work answer\",\"education\":\"Fix Twenty One education answer\",\"experience\":\"Fix Twenty One experience answer\",\"achievements\":\"Fix Twenty One achievements answer\",\"values\":\"Fix Twenty One values_stand answer\",\"stand\":\"Fix Twenty One values_stand answer\",\"values_stand\":\"What do you value — what do you stand for?: Fix Twenty One values_stand answer\\nWhere you stand: Fix Twenty One values_stand answer\",\"usefor\":\"Fix Twenty One usefor answer\",\"nayanet1\":\"\",\"nayanet2\":\"\"},\"topics\":[],\"reveal\":null,\"idx\":25}"}]}
+{"ev":"C_vault_flag","vaultFlag":null}
+{"ev":"D_end_390","endVisible":true,"buttons":[{"t":"","vis":true,"hidden":false},{"t":"NSee my world →","vis":true,"hidden":false},{"t":"NChoose plan →","vis":true,"hidden":false},{"t":"NTry again →","vis":false,"hidden":true},{"t":"N","vis":true,"hidden":false}],"visibleLabelled":["NSee my world →","NChoose plan →","N"]}
+{"ev":"W5_end_751_before_scroll","scrollY":0,"scrollH":804,"innerH":445,"btns":[{"t":"NSee my world →","top":453,"bottom":501,"inView":false},{"t":"NChoose plan →","top":503,"bottom":549,"inView":false},{"t":"N","top":630,"bottom":746,"inView":false}]}
+{"ev":"W5_end_751_after_scroll","scrolled":true,"scrollY":234,"btns":[{"t":"NSee my world →","top":209,"bottom":257,"inView":true},{"t":"NChoose plan →","top":259,"bottom":305,"inView":true},{"t":"N","top":382,"bottom":498,"inView":false}]}
+{"ev":"D_end_1440","visibleLabelled":["NSee my world →","NChoose plan →","N"]}
+{"ev":"D_pricing_tapped","btn":"N\nChoose plan →","url":"https://naya-model-pricing.nayapower.workers.dev/"}
+{"ev":"D_hub_tapped","btn":"N\nSee my world →","url":"https://naya-proof-host.nayapower.workers.dev/?file=team-nitro%2Fhub-alignment-20261128%2Fr44%2Fhub-r44.html&ref=hub-alignment-r44&cb=a21dae24656d976c58956cafa8cab7b32df05e23&country=Canada&age=Under+18&gender=Male&faith=Christianity&ethnicity=Black&language=English&loves=Nike%2C+Rock%2C+Jazz%2C+Fix+Twenty+One+favorites+answer%2C+Queen%2C+Reading&skills=Technology%2C+AI%2C+Fix+Twenty+One+skills+answer&goal=Fix+Twenty+One+goal+answer&province=Ontario&city=Toronto&motto=Fix+Twenty+One+motto+answer&vision=Fix+Twenty+One+vision+answer&mission=Fix+Twenty+One+mission+answer&love=Fix+Twenty+One+love+answer&dontlove=Fix+Twenty+One+dontlove+answer&thing=Fix+Twenty+One+thing+answer&promise=Fix+Twenty+One+promise+answer&gift=Fix+Twenty+One+gift+answer&unique=Fix+Twenty+One+unique+answer&work=Fix+Twenty+One+work+answer&education=Fix+Twenty+One+education+answer&experience=Fix+Twenty+One+experience+answer&achievements=Fix+Twenty+One+achievements+answer&values=Fix+Twenty+One+values_stand+answer&stand=Fix+Twenty+One+values_stand+answer&usefor=Fix+Twenty+One+usefor+answer&sport=Football&team=Toronto+FC&connect=Builders%2C+Fix+Twenty+One+connect+answer%2C+Music#/hub"}
+{"ev":"D_hub_about","len":3527,"hasAbout":true,"hasName":false,"head":"Welcome to NayaNET — your world is ready\n1\nChange cover\nNaya Academy\nAI Masterclass\nFast Action Club\n✦\n0\npts\n✦\nN\nNaya\nTogether we grow\ni\n✉\nMessage\n◉\nAbout\n▦\nCalendar\n⚙\nSkills\n◈\nConnections\n↗\nInvite\n⇄\nShare\nSettings\n✦\nNaya Power\nNAYANET\nINTELLIGENT HUB\nWHERE YOU GO\nHub\nDashboard\nPersonal\n▾\nBusiness /"}
+{"ev":"PROBE_DONE","pageerrors":[{"msg":"console: Failed to load resource: the server responded with a status of 503 ()","stack":""},{"msg":"console: Failed to load resource: the server responded with a status of 503 ()","stack":""},{"msg":"console: Failed to load resource: the server responded with a status of 503 ()","stack":""},{"msg":"console: Failed to load resource: the server responded with a status of 503 ()","stack":""},{"msg":"console: Failed to load resource: the server responded with a status of 404 ()","stack":""},{"msg":"console: Failed to load resource: the server responded with a status of 404 ()","stack":""},{"msg":"console: Failed to load resource: the server responded with a status of 400 ()","stack":""},{"msg":"console: Failed to load resource: the server responded with a status of 400 ()","stack":""},{"msg":"console: Access to fetch at 'https://nayanet.app/feed-live.json' from origin 'https://naya-proof-host.nayapower.workers.dev' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present ","stack":""},{"msg":"console: Failed to load resource: net::ERR_FAILED","stack":""}]}
+{"ev":"E_entrance_1440","enterFontSize":"17px","inputFontSize":"17.6px","enterText":"Enter NayaNET →","clearance":158}
+{"ev":"PROBE_ALL_DONE","pageerrorsTotal":10,"pageerrors":[{"msg":"console: Failed to load resource: the server responded with a status of 503 ()","stack":""},{"msg":"console: Failed to load resource: the server responded with a status of 503 ()","stack":""},{"msg":"console: Failed to load resource: the server responded with a status of 503 ()","stack":""},{"msg":"console: Failed to load resource: the server responded with a status of 503 ()","stack":""},{"msg":"console: Failed to load resource: the server responded with a status of 404 ()","stack":""},{"msg":"console: Failed to load resource: the server responded with a status of 404 ()","stack":""},{"msg":"console: Failed to load resource: the server responded with a status of 400 ()","stack":""},{"msg":"console: Failed to load resource: the server responded with a status of 400 ()","stack":""},{"msg":"console: Access to fetch at 'https://nayanet.app/feed-live.json' from origin 'https://naya-proof-host.nayapower.workers.dev' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present ","stack":""},{"msg":"console: Failed to load resource: net::ERR_FAILED","stack":""}]}

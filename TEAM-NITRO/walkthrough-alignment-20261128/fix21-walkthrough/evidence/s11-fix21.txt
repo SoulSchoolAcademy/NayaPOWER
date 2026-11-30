@@ -1,0 +1,8 @@
+WARN clean-build/portal.html:733: TEXT-COLOR? (§2.2 check by eye): color:rgba(255,255,255,.85)
+WARN clean-build/portal.html:950: TEXT-COLOR? (§2.2 check by eye): color:rgba(232,232,236,.75)
+WARN clean-build/portal.html:1007: TEXT-COLOR? (§2.2 check by eye): color:transparent
+WARN clean-build/portal.html:2016: TEXT-COLOR? (§2.2 check by eye): color:rgba(255,255,255,.78)
+WARN clean-build/portal.html:4169: TEXT-COLOR? (§2.2 check by eye): color:transparent
+WARN clean-build/portal.html:4397: TEXT-COLOR? (§2.2 check by eye): color:transparent
+WARN clean-build/portal.html:4408: TEXT-COLOR? (§2.2 check by eye): color:rgba(0,0,0,1)
+PASS — no machine-checkable violation (7 warning(s)). Eye-checks still owed: flat/dead, flow, harvest, read-as-a-reader.
