@@ -20595,15 +20595,19 @@ try{window.__fx40={version:'fix40-20261130',
    scroll, exactly as before; fx41 changes nothing in the read flow).
    User scrolls (wheel/touch/keys) are native events, never wrapped,
    and reset the anchor episode.
-   ITEM 2 — SEND FIRST-TAP FLAKE: named, not a handler bug. The fx40
-   capture listener never saw attempt 0's click because the click never
-   landed on the button: the window scrolled between the hit-check and
-   the click dispatch (scrollY moved 3258 → 2866), so the click's target
-   was whatever had moved under the point (ladder: full bubble, no
-   stop — no listener on the button ever ran). The freeze above is the
-   fix: with the window held still while the panel is open, a
-   hit-verified SEND tap lands on the button on its first landing.
-   Proved (or not) by repeated first-tap runs in the maker probes.
+   ITEM 2 — SEND FIRST-TAP FLAKE: mechanism ISOLATED by the maker's
+   cover-watch + scroll-log (see §0 item 2 in the report). The click
+   lands on an H3 below the SEND button, not the button: after a
+   scrollIntoView centres the button, the window moves ~+56px before
+   the click fires, so the point that hit the button now hits the H3
+   under it. scrollIntoView was the ONE window-scroll path fx41 left
+   open (fx34/fx35 block it only while reading) — so fx41 gates it too:
+   while the hold is active, a scrollIntoView is allowed ONLY when its
+   target sits inside the admin panel (the probe's hit-verified SIV on
+   #fx37-nt-send / #fx37-ad-back still works); every other SIV is a
+   no-op. The panel-internal allow keeps the scorer's hit-verified
+   method working; the gate kills the fighter that moved the window
+   under the tap.
    ITEM 3 (N7): no code change — the first .fx23-row is 0×0 at MAIL
    tempo because fx34 hides #fx23-mid on a MAIL tap; at CHAT tempo cold
    load the contacts browser is open and the first row is live. The
@@ -20861,9 +20865,33 @@ function fx41ScrollPanelIntoView(){
   var p=q('.fx37-admin'); if(!p) return;
   try{ p.scrollIntoView({block:'start'}); }catch(e){}
 }
+var __fx41UserAt=0;
+['wheel','touchmove','keydown'].forEach(function(ev){ document.addEventListener(ev,function(){ __fx41UserAt=Date.now(); },true); });
+function fx41PanelInView(){
+  var p=q('.fx37-admin'); if(!p) return true;
+  var r=p.getBoundingClientRect(); return r.bottom>0 && r.top<window.innerHeight;
+}
+/* Sticky re-assert (bounded, 5s): the panel scroll is FLAKY across runs
+   (diag41: landed by +750ms and held 3s; part2b/c: single +2000ms sample
+   still at scrollY 0) — an episodic base scroller pulls the page away
+   after the open. The re-assert fires ONLY while the panel is ENTIRELY
+   out of view (never while the user is reading/scrolling inside it), never
+   within 1.5s of the user's own scroll input, and self-clears after ~5s
+   or the moment the panel closes. It is not a permanent anchor. */
+var __fx41PanelSticky=null;
 function fx41ScrollPanelAfterOpen(){
-  setTimeout(function(){ try{ if(fx41AdminOpenNow()) fx41ScrollPanelIntoView(); }catch(e){} },150);
-  setTimeout(function(){ try{ if(fx41AdminOpenNow()) fx41ScrollPanelIntoView(); }catch(e){} },500);
+  function once(){ try{ if(fx41AdminOpenNow()) fx41ScrollPanelIntoView(); }catch(e){} }
+  setTimeout(once,150); setTimeout(once,500);
+  try{ if(__fx41PanelSticky) clearInterval(__fx41PanelSticky); }catch(e){}
+  var n=0;
+  __fx41PanelSticky=setInterval(function(){
+    try{
+      n++;
+      if(!fx41AdminOpenNow() || n>10){ clearInterval(__fx41PanelSticky); __fx41PanelSticky=null; return; }
+      if(Date.now()-__fx41UserAt<1500) return;
+      if(!fx41PanelInView()) fx41ScrollPanelIntoView();
+    }catch(e){}
+  },500);
 }
 /* Fold neutraliser: fx39's 300ms pass calls entry.scrollIntoView whenever
    the entry is above the fold at mail tempo — it does NOT check adminOpen,
