@@ -1,0 +1,578 @@
+{
+  "bytes": {
+    "/identity.html": {
+      "len": 352919,
+      "sha": "e53ce9268fc493a25698a948fac9229dc0d3b0ff0a5e5d0fbcff277c3c1e8d9c",
+      "len_ok": true,
+      "sha_ok": true
+    },
+    "/": {
+      "len": 13978933,
+      "sha": "6284d8bac7b5454cb31d4848ba2361c57d30750d30de20f7b9805433e5dd8489",
+      "len_ok": true,
+      "sha_ok": true
+    },
+    "/agreement": {
+      "len": 23412751,
+      "sha": "000f9c1951f9d44dcc6f50047d8eb51189399394c42ab55bdd21811f250d9b5a",
+      "len_ok": true,
+      "sha_ok": true
+    },
+    "lane_identity": {
+      "len": 352919,
+      "sha": "e53ce9268fc493a25698a948fac9229dc0d3b0ff0a5e5d0fbcff277c3c1e8d9c"
+    }
+  },
+  "probe": {
+    "phone": {
+      "rest": {
+        "header": "CERTIFICATE OF THE COLLECTIVE AGREEMENT",
+        "headerStyle": {
+          "x": 19,
+          "y": 253,
+          "w": 352,
+          "h": 55,
+          "display": "block",
+          "fontSize": "20.28px",
+          "color": "rgb(255, 255, 255)",
+          "borderColor": "rgb(255, 255, 255)"
+        },
+        "seal": {
+          "x": 148,
+          "y": 99,
+          "w": 94,
+          "h": 94,
+          "display": "block",
+          "fontSize": "16px",
+          "color": "rgb(255, 255, 255)",
+          "borderColor": "rgb(255, 255, 255)"
+        },
+        "sealDx": 0,
+        "nLetter": {
+          "transform": "none",
+          "w": 38
+        },
+        "enter": {
+          "x": 19,
+          "y": 437,
+          "w": 352,
+          "h": 58,
+          "display": "flex",
+          "fontSize": "14px",
+          "color": "rgb(255, 255, 255)",
+          "borderColor": "rgb(47, 232, 158)"
+        },
+        "enterText": "Enter NayaNET",
+        "info": {
+          "x": 173,
+          "y": 495,
+          "w": 44,
+          "h": 44,
+          "display": "block",
+          "fontSize": "16px",
+          "color": "rgb(0, 0, 0)",
+          "borderColor": "rgb(0, 0, 0)"
+        },
+        "infoDx": 0,
+        "gapEnterInfo": 0,
+        "status": {
+          "state": "neutral",
+          "text": ""
+        },
+        "note": {
+          "hidden": true,
+          "green": false,
+          "text": "One step left: set HUB_APP_URL in this page to your Intelligent Hub address, then this button takes you straight in."
+        },
+        "regalia": {
+          "hidden": true,
+          "text": "Certificate N\u00ba"
+        },
+        "privacyHidden": true,
+        "privacyText": "\n    \n      Claim your smart name \u2014 one person, one route, forever.\n      Your alias is your Smart Link, your Smart Mail, and your identity in NayaNET. Your photo, your real name and your identity are private by default, public by choice, shared by consent. We don\u2019t sell your data, we don\u2019t read your messages, we don\u2019t listen to your calls, and we don\u2019t keep your data. Naya is a truly private, secure collective intelligence network.\n      \u00d7\n    \n  ",
+        "hasThisIsMe": false,
+        "hasJump": false,
+        "hasMidDate": false,
+        "hasCertDateEl": false,
+        "fpThisIsMe": false,
+        "errors": [],
+        "nLetterT3": "none",
+        "nLetterT6": "none"
+      },
+      "privacyOpen": {
+        "header": "CERTIFICATE OF THE COLLECTIVE AGREEMENT",
+        "headerStyle": {
+          "x": 19,
+          "y": 253,
+          "w": 352,
+          "h": 55,
+          "display": "block",
+          "fontSize": "20.28px",
+          "color": "rgb(255, 255, 255)",
+          "borderColor": "rgb(255, 255, 255)"
+        },
+        "seal": {
+          "x": 148,
+          "y": 99,
+          "w": 94,
+          "h": 94,
+          "display": "block",
+          "fontSize": "16px",
+          "color": "rgb(255, 255, 255)",
+          "borderColor": "rgb(255, 255, 255)"
+        },
+        "sealDx": 0,
+        "nLetter": {
+          "transform": "none",
+          "w": 38
+        },
+        "enter": {
+          "x": 19,
+          "y": 290,
+          "w": 352,
+          "h": 58,
+          "display": "flex",
+          "fontSize": "14px",
+          "color": "rgb(255, 255, 255)",
+          "borderColor": "rgb(47, 232, 158)"
+        },
+        "enterText": "Enter NayaNET",
+        "info": {
+          "x": 173,
+          "y": 348,
+          "w": 44,
+          "h": 44,
+          "display": "block",
+          "fontSize": "16px",
+          "color": "rgb(0, 0, 0)",
+          "borderColor": "rgb(0, 0, 0)"
+        },
+        "infoDx": 0,
+        "gapEnterInfo": 0,
+        "status": {
+          "state": "neutral",
+          "text": ""
+        },
+        "note": {
+          "hidden": true,
+          "green": false,
+          "text": "One step left: set HUB_APP_URL in this page to your Intelligent Hub address, then this button takes you straight in."
+        },
+        "regalia": {
+          "hidden": true,
+          "text": "Certificate N\u00ba"
+        },
+        "privacyHidden": false,
+        "privacyText": "Claim your smart name \u2014 one person, one route, forever.\n\nYour alias is your Smart Link, your Smart Mail, and your identity in NayaNET. Your photo, your real name and your identity are private by default, public by choice, shared by consent. We don\u2019t sell your data, we don\u2019t read your messages, we don\u2019t listen to your calls, and we don\u2019t keep your data. Naya is a truly private, secure collective intelligence network.\n\n\u00d7",
+        "hasThisIsMe": false,
+        "hasJump": false,
+        "hasMidDate": false,
+        "hasCertDateEl": false,
+        "fpThisIsMe": false,
+        "errors": []
+      },
+      "privacyClosed": {
+        "header": "CERTIFICATE OF THE COLLECTIVE AGREEMENT",
+        "headerStyle": {
+          "x": 19,
+          "y": 253,
+          "w": 352,
+          "h": 55,
+          "display": "block",
+          "fontSize": "20.28px",
+          "color": "rgb(255, 255, 255)",
+          "borderColor": "rgb(255, 255, 255)"
+        },
+        "seal": {
+          "x": 148,
+          "y": 99,
+          "w": 94,
+          "h": 94,
+          "display": "block",
+          "fontSize": "16px",
+          "color": "rgb(255, 255, 255)",
+          "borderColor": "rgb(255, 255, 255)"
+        },
+        "sealDx": 0,
+        "nLetter": {
+          "transform": "none",
+          "w": 38
+        },
+        "enter": {
+          "x": 19,
+          "y": 437,
+          "w": 352,
+          "h": 58,
+          "display": "flex",
+          "fontSize": "14px",
+          "color": "rgb(255, 255, 255)",
+          "borderColor": "rgb(47, 232, 158)"
+        },
+        "enterText": "Enter NayaNET",
+        "info": {
+          "x": 173,
+          "y": 495,
+          "w": 44,
+          "h": 44,
+          "display": "block",
+          "fontSize": "16px",
+          "color": "rgb(0, 0, 0)",
+          "borderColor": "rgb(0, 0, 0)"
+        },
+        "infoDx": 0,
+        "gapEnterInfo": 0,
+        "status": {
+          "state": "neutral",
+          "text": ""
+        },
+        "note": {
+          "hidden": true,
+          "green": false,
+          "text": "One step left: set HUB_APP_URL in this page to your Intelligent Hub address, then this button takes you straight in."
+        },
+        "regalia": {
+          "hidden": true,
+          "text": "Certificate N\u00ba"
+        },
+        "privacyHidden": true,
+        "privacyText": "\n    \n      Claim your smart name \u2014 one person, one route, forever.\n      Your alias is your Smart Link, your Smart Mail, and your identity in NayaNET. Your photo, your real name and your identity are private by default, public by choice, shared by consent. We don\u2019t sell your data, we don\u2019t read your messages, we don\u2019t listen to your calls, and we don\u2019t keep your data. Naya is a truly private, secure collective intelligence network.\n      \u00d7\n    \n  ",
+        "hasThisIsMe": false,
+        "hasJump": false,
+        "hasMidDate": false,
+        "hasCertDateEl": false,
+        "fpThisIsMe": false,
+        "errors": []
+      },
+      "typedStates": [
+        "unknown",
+        "unknown",
+        "unknown",
+        "unknown",
+        "unknown",
+        "unknown"
+      ],
+      "supabaseReqs": [
+        "https://dahisasgpfvziswqvmvm.supabase.co/rest/v1/nayanet_identities?alias=eq.shawn&select=alias,name,device_key,created_at,cert_no",
+        "https://dahisasgpfvziswqvmvm.supabase.co/rest/v1/nayanet_identities",
+        "https://dahisasgpfvziswqvmvm.supabase.co/rest/v1/nayanet_identities?alias=eq.shawn&select=cert_no,created_at"
+      ],
+      "supabaseRes": [],
+      "urlAfterEnter": "https://portal-frontpage-fix-20261125-r11-staging.nayapower.workers.dev/?walk=1&name=Shawn&alias=shawn"
+    },
+    "desk": {
+      "rest": {
+        "header": "CERTIFICATE OF THE COLLECTIVE AGREEMENT",
+        "headerStyle": {
+          "x": 393,
+          "y": 274,
+          "w": 653,
+          "h": 34,
+          "display": "block",
+          "fontSize": "25px",
+          "color": "rgb(255, 255, 255)",
+          "borderColor": "rgb(255, 255, 255)"
+        },
+        "seal": {
+          "x": 662,
+          "y": 91,
+          "w": 116,
+          "h": 116,
+          "display": "block",
+          "fontSize": "16px",
+          "color": "rgb(255, 255, 255)",
+          "borderColor": "rgb(255, 255, 255)"
+        },
+        "sealDx": 0,
+        "nLetter": {
+          "transform": "none",
+          "w": 46
+        },
+        "enter": {
+          "x": 490,
+          "y": 488,
+          "w": 460,
+          "h": 58,
+          "display": "flex",
+          "fontSize": "14px",
+          "color": "rgb(255, 255, 255)",
+          "borderColor": "rgb(47, 232, 158)"
+        },
+        "enterText": "Enter NayaNET",
+        "info": {
+          "x": 698,
+          "y": 546,
+          "w": 44,
+          "h": 44,
+          "display": "block",
+          "fontSize": "16px",
+          "color": "rgb(0, 0, 0)",
+          "borderColor": "rgb(0, 0, 0)"
+        },
+        "infoDx": 0,
+        "gapEnterInfo": 0,
+        "status": {
+          "state": "neutral",
+          "text": ""
+        },
+        "note": {
+          "hidden": true,
+          "green": false,
+          "text": "One step left: set HUB_APP_URL in this page to your Intelligent Hub address, then this button takes you straight in."
+        },
+        "regalia": {
+          "hidden": true,
+          "text": "Certificate N\u00ba"
+        },
+        "privacyHidden": true,
+        "privacyText": "\n    \n      Claim your smart name \u2014 one person, one route, forever.\n      Your alias is your Smart Link, your Smart Mail, and your identity in NayaNET. Your photo, your real name and your identity are private by default, public by choice, shared by consent. We don\u2019t sell your data, we don\u2019t read your messages, we don\u2019t listen to your calls, and we don\u2019t keep your data. Naya is a truly private, secure collective intelligence network.\n      \u00d7\n    \n  ",
+        "hasThisIsMe": false,
+        "hasJump": false,
+        "hasMidDate": false,
+        "hasCertDateEl": false,
+        "fpThisIsMe": false,
+        "errors": [],
+        "nLetterT3": "none",
+        "nLetterT6": "none"
+      },
+      "privacyOpen": {
+        "header": "CERTIFICATE OF THE COLLECTIVE AGREEMENT",
+        "headerStyle": {
+          "x": 393,
+          "y": 274,
+          "w": 653,
+          "h": 34,
+          "display": "block",
+          "fontSize": "25px",
+          "color": "rgb(255, 255, 255)",
+          "borderColor": "rgb(255, 255, 255)"
+        },
+        "seal": {
+          "x": 662,
+          "y": 91,
+          "w": 116,
+          "h": 116,
+          "display": "block",
+          "fontSize": "16px",
+          "color": "rgb(255, 255, 255)",
+          "borderColor": "rgb(255, 255, 255)"
+        },
+        "sealDx": 0,
+        "nLetter": {
+          "transform": "none",
+          "w": 46
+        },
+        "enter": {
+          "x": 490,
+          "y": 342,
+          "w": 460,
+          "h": 58,
+          "display": "flex",
+          "fontSize": "14px",
+          "color": "rgb(255, 255, 255)",
+          "borderColor": "rgb(47, 232, 158)"
+        },
+        "enterText": "Enter NayaNET",
+        "info": {
+          "x": 698,
+          "y": 400,
+          "w": 44,
+          "h": 44,
+          "display": "block",
+          "fontSize": "16px",
+          "color": "rgb(0, 0, 0)",
+          "borderColor": "rgb(0, 0, 0)"
+        },
+        "infoDx": 0,
+        "gapEnterInfo": 0,
+        "status": {
+          "state": "neutral",
+          "text": ""
+        },
+        "note": {
+          "hidden": true,
+          "green": false,
+          "text": "One step left: set HUB_APP_URL in this page to your Intelligent Hub address, then this button takes you straight in."
+        },
+        "regalia": {
+          "hidden": true,
+          "text": "Certificate N\u00ba"
+        },
+        "privacyHidden": false,
+        "privacyText": "Claim your smart name \u2014 one person, one route, forever.\n\nYour alias is your Smart Link, your Smart Mail, and your identity in NayaNET. Your photo, your real name and your identity are private by default, public by choice, shared by consent. We don\u2019t sell your data, we don\u2019t read your messages, we don\u2019t listen to your calls, and we don\u2019t keep your data. Naya is a truly private, secure collective intelligence network.\n\n\u00d7",
+        "hasThisIsMe": false,
+        "hasJump": false,
+        "hasMidDate": false,
+        "hasCertDateEl": false,
+        "fpThisIsMe": false,
+        "errors": []
+      },
+      "privacyClosed": {
+        "header": "CERTIFICATE OF THE COLLECTIVE AGREEMENT",
+        "headerStyle": {
+          "x": 393,
+          "y": 274,
+          "w": 653,
+          "h": 34,
+          "display": "block",
+          "fontSize": "25px",
+          "color": "rgb(255, 255, 255)",
+          "borderColor": "rgb(255, 255, 255)"
+        },
+        "seal": {
+          "x": 662,
+          "y": 91,
+          "w": 116,
+          "h": 116,
+          "display": "block",
+          "fontSize": "16px",
+          "color": "rgb(255, 255, 255)",
+          "borderColor": "rgb(255, 255, 255)"
+        },
+        "sealDx": 0,
+        "nLetter": {
+          "transform": "none",
+          "w": 46
+        },
+        "enter": {
+          "x": 490,
+          "y": 488,
+          "w": 460,
+          "h": 58,
+          "display": "flex",
+          "fontSize": "14px",
+          "color": "rgb(255, 255, 255)",
+          "borderColor": "rgb(47, 232, 158)"
+        },
+        "enterText": "Enter NayaNET",
+        "info": {
+          "x": 698,
+          "y": 546,
+          "w": 44,
+          "h": 44,
+          "display": "block",
+          "fontSize": "16px",
+          "color": "rgb(0, 0, 0)",
+          "borderColor": "rgb(0, 0, 0)"
+        },
+        "infoDx": 0,
+        "gapEnterInfo": 0,
+        "status": {
+          "state": "neutral",
+          "text": ""
+        },
+        "note": {
+          "hidden": true,
+          "green": false,
+          "text": "One step left: set HUB_APP_URL in this page to your Intelligent Hub address, then this button takes you straight in."
+        },
+        "regalia": {
+          "hidden": true,
+          "text": "Certificate N\u00ba"
+        },
+        "privacyHidden": true,
+        "privacyText": "\n    \n      Claim your smart name \u2014 one person, one route, forever.\n      Your alias is your Smart Link, your Smart Mail, and your identity in NayaNET. Your photo, your real name and your identity are private by default, public by choice, shared by consent. We don\u2019t sell your data, we don\u2019t read your messages, we don\u2019t listen to your calls, and we don\u2019t keep your data. Naya is a truly private, secure collective intelligence network.\n      \u00d7\n    \n  ",
+        "hasThisIsMe": false,
+        "hasJump": false,
+        "hasMidDate": false,
+        "hasCertDateEl": false,
+        "fpThisIsMe": false,
+        "errors": []
+      },
+      "typedStates": [
+        "unknown",
+        "unknown",
+        "unknown",
+        "unknown",
+        "unknown",
+        "unknown"
+      ],
+      "supabaseReqs": [
+        "https://dahisasgpfvziswqvmvm.supabase.co/rest/v1/nayanet_identities?alias=eq.shawn&select=alias,name,device_key,created_at,cert_no",
+        "https://dahisasgpfvziswqvmvm.supabase.co/rest/v1/nayanet_identities",
+        "https://dahisasgpfvziswqvmvm.supabase.co/rest/v1/nayanet_identities?alias=eq.shawn&select=cert_no,created_at"
+      ],
+      "supabaseRes": [],
+      "urlAfterEnter": "https://portal-frontpage-fix-20261125-r11-staging.nayapower.workers.dev/?walk=1&name=Shawn&alias=shawn"
+    },
+    "installModal": {
+      "veilHidden": false,
+      "logoSrcSet": true,
+      "logoComplete": true,
+      "logoNatural": 512,
+      "logoSrcIsBrand": true,
+      "brandSrcPrefix": "data:image/jpeg;base64,/9j/4AAQSkZJRgABA"
+    },
+    "certified750": {
+      "header": "CERTIFICATE OF THE COLLECTIVE AGREEMENT",
+      "headerStyle": {
+        "x": 48,
+        "y": 274,
+        "w": 653,
+        "h": 34,
+        "display": "block",
+        "fontSize": "25px",
+        "color": "rgb(255, 255, 255)",
+        "borderColor": "rgb(255, 255, 255)"
+      },
+      "seal": {
+        "x": 320,
+        "y": 94,
+        "w": 110,
+        "h": 110,
+        "display": "block",
+        "fontSize": "16px",
+        "color": "rgb(255, 255, 255)",
+        "borderColor": "rgb(255, 255, 255)"
+      },
+      "sealDx": 0,
+      "nLetter": {
+        "transform": "none",
+        "w": 44
+      },
+      "enter": {
+        "x": 145,
+        "y": 622,
+        "w": 460,
+        "h": 58,
+        "display": "flex",
+        "fontSize": "14px",
+        "color": "rgb(255, 255, 255)",
+        "borderColor": "rgb(47, 232, 158)"
+      },
+      "enterText": "Enter NayaNET",
+      "info": {
+        "x": 353,
+        "y": 680,
+        "w": 44,
+        "h": 44,
+        "display": "block",
+        "fontSize": "16px",
+        "color": "rgb(0, 0, 0)",
+        "borderColor": "rgb(0, 0, 0)"
+      },
+      "infoDx": 0,
+      "gapEnterInfo": 0,
+      "status": {
+        "state": "neutral",
+        "text": ""
+      },
+      "note": {
+        "hidden": true,
+        "green": false,
+        "text": "One step left: set HUB_APP_URL in this page to your Intelligent Hub address, then this button takes you straight in."
+      },
+      "regalia": {
+        "hidden": false,
+        "text": "Certificate N\u00ba\u00a0424242"
+      },
+      "privacyHidden": true,
+      "privacyText": "\n    \n      Claim your smart name \u2014 one person, one route, forever.\n      Your alias is your Smart Link, your Smart Mail, and your identity in NayaNET. Your photo, your real name and your identity are private by default, public by choice, shared by consent. We don\u2019t sell your data, we don\u2019t read your messages, we don\u2019t listen to your calls, and we don\u2019t keep your data. Naya is a truly private, secure collective intelligence network.\n      \u00d7\n    \n  ",
+      "hasThisIsMe": false,
+      "hasJump": false,
+      "hasMidDate": false,
+      "hasCertDateEl": false,
+      "fpThisIsMe": false,
+      "errors": []
+    }
+  }
+}

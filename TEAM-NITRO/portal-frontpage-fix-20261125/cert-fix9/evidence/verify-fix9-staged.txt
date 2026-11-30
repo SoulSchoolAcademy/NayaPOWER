@@ -1,0 +1,27 @@
+PASS staged identity == lane identity.html (bytes + sha)
+identity 352919 B sha256 e53ce9268fc493a25698a948fac9229dc0d3b0ff0a5e5d0fbcff277c3c1e8d9c
+PASS staged portal == lane portal.html (bytes + sha)
+portal 13978933 B sha256 6284d8bac7b5454cb31d4848ba2361c57d30750d30de20f7b9805433e5dd8489
+PASS staged /agreement == fix8 r10 bytes (23412751 B, sha 000f9c19...)
+/agreement 23412751 B sha256 000f9c1951f9d44dcc6f50047d8eb51189399394c42ab55bdd21811f250d9b5a
+PASS staged sw.js == lane sw.js
+PASS FIX9 staged identity is the fix9 bytes (352919 B, sha e53ce926...)
+PASS FIX9: "This is me" 0 hits in STAGED identity
+PASS FIX9: "fpThisIsMe" 0 hits in STAGED identity
+PASS FIX9: "_tim" 0 hits in STAGED identity
+PASS FIX9: "Jump back in" 0 hits in STAGED identity
+PASS FIX9: "returnJump" 0 hits in STAGED identity
+PASS FIX9: "formatCertStamp" 0 hits in STAGED identity
+PASS FIX9: "certDate" 0 hits in STAGED identity
+PASS FIX9: "Certificate of Smart Identity" 0 hits in STAGED identity
+PASS FIX9: "logo-hero" 0 hits in STAGED identity
+PASS FIX9: "seal-star" 0 hits in STAGED identity
+PASS FIX9: no pink-9 in STAGED identity
+PASS FIX9: header 1x in STAGED identity
+PASS FIX9: ENTER "Enter NayaNET" 1x in STAGED identity
+PASS FIX9: D5 N orb in STAGED identity
+PASS FIX9: privacy panel + Shawn words in STAGED identity
+PASS FIX9: taken green message intact in STAGED identity
+PASS KEEP: sysClock intact in STAGED identity
+PASS KEEP: portal untouched (FIX3 sha)
+VERIFY DONE

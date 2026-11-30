@@ -1,0 +1,40 @@
+GATE-PASS preview fingerprint 367183 B sha a3ddfeac… — 367183 B
+GATE-PASS lock fingerprint 556933 B sha ee06238a… — 556933 B
+GATE-PASS locked-20261128 fingerprint 436400 B sha 8a25720d… — 436400 B
+lane identity.html 352919 B sha256 e53ce9268fc493a25698a948fac9229dc0d3b0ff0a5e5d0fbcff277c3c1e8d9c
+GATE-PASS identity is the fix9 bytes (352919 B, sha e53ce926…) — 352919 B
+GATE-PASS ORB_CSS byte-identical in identity — 77602 B
+GATE-PASS D5_CSS byte-identical in identity — 6394 B
+GATE-PASS 3 nb-official n-letter rules byte-identical in identity — 3/3
+GATE-PASS rippleOut byte-identical in identity — 127 B
+GATE-PASS breathe byte-identical in identity — 83 B
+GATE-PASS orb-btn reset byte-identical in identity — 94 B
+GATE-PASS fs-push byte-identical in identity — 139 B
+GATE-PASS enter-btn byte-identical in identity — 408 B
+GATE-PASS seal D5 N orb present (static, harvested orbHTML)
+GATE-PASS info orb present (info glyph path)
+GATE-PASS enter orb present (enter glyph path)
+GATE-PASS orb marble webp present
+GATE-PASS no pink-9 anywhere (#ff1493 0 hits)
+GATE-PASS FIX9 identity: "This is me" 0 hits — 0 hits
+GATE-PASS FIX9 identity: "fpThisIsMe" 0 hits — 0 hits
+GATE-PASS FIX9 identity: "_tim" 0 hits — 0 hits
+GATE-PASS FIX9 identity: "Jump back in" 0 hits — 0 hits
+GATE-PASS FIX9 identity: "returnJump" 0 hits — 0 hits
+GATE-PASS FIX9 identity: "formatCertStamp" 0 hits — 0 hits
+GATE-PASS FIX9 identity: "certDate" 0 hits — 0 hits
+GATE-PASS FIX9 identity: "Certificate of Smart Identity" 0 hits — 0 hits
+GATE-PASS FIX9 identity: "logo-hero" 0 hits — 0 hits
+GATE-PASS FIX9 identity: "seal-star" 0 hits — 0 hits
+GATE-PASS FIX9 header 1×
+GATE-PASS FIX9 ENTER label 1×
+GATE-PASS FIX9 ENTER green edge (inline --accent + override)
+GATE-PASS FIX9 privacy panel present, Shawn 2026-11-29 words
+GATE-PASS FIX9 taken green message intact
+GATE-PASS KEEP: sysClock top-right intact (the one date)
+GATE-PASS KEEP: Nº line intact
+GATE-PASS KEEP: no winged crown emblem (no .hero-frame class / rule)
+GATE-PASS KEEP: install modal re-pointed at brand-mark
+GATE-PASS portal byte-identical to FIX3 (6284d8ba…) — 13978933 B
+GATE-PASS sw.js byte-identical to fix8 (abac2ab5…) — 567 B
+DEPLOY GATE FIX9: ALL PASS
