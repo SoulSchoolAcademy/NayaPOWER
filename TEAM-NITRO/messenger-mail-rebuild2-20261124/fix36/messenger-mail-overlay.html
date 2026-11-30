@@ -18940,14 +18940,38 @@ try{window.__fx35={version:'fix35-20261129',gem:FX35_GEM,
    never writes again that tempo visit — no permanent anchor fight.
    It outlasts the late fx8 reset (whenever it fires inside the window)
    and fx33's re-anchor, because it re-asserts on every tick.
+   DIAG4 CORRECTION (same round, checker probe on the first fx36 build):
+   the 3s post-tap guard alone does NOT protect the read view — at +3.5s
+   post-tap fx36 yanked the read 1241->618 while the rest window was
+   still open (only fx34ShowRead fighting it back restored 1240), and
+   the fx8 reset still produced a ~100ms -15 transient at ~2.5s in 1/3
+   runs. So: (a) a thread tap closes the rest window for the visit and
+   raises read-active — fx36 never writes again until the user leaves
+   the read; (b) scrollTo(0,0) is a no-op while the rest is already
+   converged, so the reset can no longer un-converge it.
    It NEVER fights the user or the read view:
    - phone widths only (max-width 760px): desktop rest is scrollY 0 with
      search y190 in frame and is untouched;
    - mail tempo only;
    - never while the fx35 latch is armed (read view owns the scroll);
    - never within 3s of a thread tap (read opening owns the scroll);
+   - never after a thread tap for the rest of that mail visit: the tap
+     closes the rest window and raises the read-active flag (diag4 proved
+     the 3s guard alone is not enough — at +3.5s post-tap fx36 yanked the
+     read view 1241->618 while the rest window was still open, and only
+     fx34ShowRead fighting it back restored 1240; the flag ends that
+     fight at its root);
    - a real user scroll input (wheel / touchmove / scroll keys) closes
      the rest window at once — the user owns the scroll from then on.
+   It also blocks the one stale write that un-converges the rest: the
+   tab-switch "reset to top" (fx8ResetScroll's window.scrollTo(0,0),
+   ~2.5s after the MAIL tap) is a no-op while the rest is already
+   converged (search in [6,24]) — the reset only ever un-does the
+   converge, and fx33's re-anchor to thread-140 (scrollY 641) is what
+   follows it. The block is double-gated (rest window active AND search
+   already in band) and fx36's own writes bypass it, so no legitimate
+   scroll is ever swallowed: read-open scrolls target computed positions
+   (~1240), never (0,0), and run while the search is far out of band.
    No earlier layer is edited: fx33/fx34/fx8/fx10/fx35 code is untouched;
    fx36 only adds its own converge sweep on top. No pink anywhere. No
    Vault harvests in this layer (all fixes are JS overrides of existing
@@ -18965,17 +18989,26 @@ function fx36Latched(){ try{ return !!(window.__fx35 && window.__fx35.latched())
 var __fx36RestUntil=0;
 var __fx36UserTookOver=false;
 var __fx36ThreadTapAt=0;
+var __fx36ReadActive=false;
 var __fx36Bypass=false;
 var __fx36BypassAt=0;
 var __fx36Converges=0;
+var __fx36Blocked=0;
 var __fx36Last=null;
 function fx36OpenWindow(ms){ __fx36RestUntil=Date.now()+(ms||12000); }
 document.addEventListener('click',function(ev){
   try{
     if(!ev.target||!ev.target.closest) return;
-    if(ev.target.closest('.ml-thread')){ __fx36ThreadTapAt=Date.now(); return; }
+    if(ev.target.closest('.ml-thread')){
+      /* The tap opens the read view: the rest window closes for this
+         visit and the read-active flag stands fx36 down until the user
+         leaves the read (folder/toggle tap) or leaves mail tempo. The
+         3s guard alone is not enough (diag4: at +3.5s post-tap fx36
+         yanked the read 1241->618 while the window was still open). */
+      __fx36ThreadTapAt=Date.now(); __fx36RestUntil=0; __fx36ReadActive=true; return;
+    }
     if(ev.target.closest('.nm-toggle-btn[data-tempo="mail"]')||ev.target.closest('.ml-folder')){
-      __fx36UserTookOver=false; fx36OpenWindow(12000);
+      __fx36UserTookOver=false; __fx36ReadActive=false; fx36OpenWindow(12000);
     }
   }catch(e){}
 },true);
@@ -18998,6 +19031,7 @@ function fx36Converge(){
     if(!fx36Phone()) return;
     if(fx36Tempo()!=='mail') return;
     if(__fx36UserTookOver) return;
+    if(__fx36ReadActive) return; /* a thread was tapped this visit: the read owns the scroll */
     if(Date.now()>__fx36RestUntil) return;
     if(fx36Latched()) return;
     if(__fx36ThreadTapAt && Date.now()-__fx36ThreadTapAt<3000) return;
@@ -19014,6 +19048,38 @@ function fx36Converge(){
     __fx36Last={at:new Date().toISOString(), dy:+dy.toFixed(1), from:from, to:Math.round(window.scrollY)};
   }catch(e){}
 }
+/* Block the stale tab-switch reset-to-top while the rest is already
+   converged. fx8ResetScroll's window.scrollTo(0,0) lands ~2.5s after the
+   MAIL tap; unblocked it yanks scroll to 0 and fx33 re-anchors the thread
+   to 140 (scrollY 641, search -15) — F10's transient. When the search is
+   already in [6,24] the reset can only un-converge the rest, so it is a
+   no-op; when the rest is not yet converged it passes through and fx36
+   converges after it. fx36's own writes bypass via __fx36Bypass. Read-open
+   scrolls are never (0,0) and run while the search is far out of band. */
+var __fx36PrevTo=window.scrollTo?window.scrollTo.bind(window):null;
+var __fx36ToWrapped=false;
+function fx36WrapScrollTo(){
+  try{
+    if(__fx36ToWrapped||!__fx36PrevTo) return; __fx36ToWrapped=true;
+    window.scrollTo=function(x,y){
+      try{
+        if(__fx36Bypass) return __fx36PrevTo(x,y);
+        if(fx36Phone() && fx36Tempo()==='mail' && !__fx36ReadActive && !fx36Latched()
+           && Date.now()<__fx36RestUntil && !__fx36UserTookOver){
+          var isZero=false;
+          if(typeof x==='number' && typeof y==='number') isZero=(x===0&&y===0);
+          else if(x && typeof x==='object') isZero=(x.top===0);
+          if(isZero){
+            var sw=q('.ml-searchwrap')||q('.ml-search');
+            if(sw){ var t=sw.getBoundingClientRect().top;
+              if(t>=6&&t<=24){ __fx36Blocked++; return; } }
+          }
+        }
+      }catch(e){}
+      return __fx36PrevTo(x,y);
+    };
+  }catch(e){}
+}
 function fx36Sweep(){
   try{
     var t=fx36Tempo();
@@ -19028,12 +19094,12 @@ function fx36Sweep(){
       }
       fx36Converge();
     } else {
-      __fx36RestUntil=0; __fx36UserTookOver=false;
+      __fx36RestUntil=0; __fx36UserTookOver=false; __fx36ReadActive=false;
     }
   }catch(e){}
 }
 function fx36(){
-  try{ fx36Sweep(); }catch(e){}
+  try{ fx36WrapScrollTo(); fx36Sweep(); }catch(e){}
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fx36);
 fx36();
@@ -19044,8 +19110,8 @@ try{window.__fx36={version:'fix36-20261129',
   state:function(){
     var sw=q('.ml-searchwrap')||q('.ml-search');
     return {tempo:fx36Tempo(), phone:fx36Phone(), restUntil:__fx36RestUntil,
-      userTookOver:__fx36UserTookOver, latched:fx36Latched(),
-      converges:__fx36Converges, last:__fx36Last,
+      userTookOver:__fx36UserTookOver, readActive:__fx36ReadActive, latched:fx36Latched(),
+      converges:__fx36Converges, blocked:__fx36Blocked, last:__fx36Last,
       searchY: sw?+sw.getBoundingClientRect().top.toFixed(0):null,
       scrollY: Math.round(window.scrollY)};
   }};}catch(e){}
