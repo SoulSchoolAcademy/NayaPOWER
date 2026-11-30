@@ -20845,14 +20845,43 @@ function fx41Store(k,v){ try{ window.localStorage.setItem(k,JSON.stringify(v)); 
 var __fx41SendLog=[];
 
 /* ---------- FIXED SUPER ADMIN PILL — second way in, always in the fold.
-   Opens the same panel (fx37OpenAdmin) and scrolls it into view once.
-   The original folder entry stays untouched. A landed original-entry click
-   that opens the panel also scrolls the panel into view once, because
-   fx37OpenAdmin never scrolls it and the panel sits at document y≈3000. */
+   Opens the same panel as the original entry. NOTE (fix41 probe, root
+   cause): fx37OpenAdmin is NOT a global — fx37's script is an IIFE, so
+   window.fx37OpenAdmin is undefined and a direct call silently does
+   nothing. The pill therefore DELEGATES to the original entry's own
+   click (its listener is in-scope and opens the panel), and closes via
+   the panel's own Back button. The original folder entry stays untouched.
+   A landed original-entry click that opens the panel also scrolls the
+   panel into view, because fx37OpenAdmin never scrolls it and the panel
+   sits at document y≈3000. */
+function fx41AdminOpenNow(){
+  try{ return window.__fx37 && window.__fx37.state ? window.__fx37.state().adminOpen : false; }catch(e){ return false; }
+}
 function fx41ScrollPanelIntoView(){
   var p=q('.fx37-admin'); if(!p) return;
   try{ p.scrollIntoView({block:'start'}); }catch(e){}
 }
+function fx41ScrollPanelAfterOpen(){
+  setTimeout(function(){ try{ if(fx41AdminOpenNow()) fx41ScrollPanelIntoView(); }catch(e){} },150);
+  setTimeout(function(){ try{ if(fx41AdminOpenNow()) fx41ScrollPanelIntoView(); }catch(e){} },500);
+}
+/* Fold neutraliser: fx39's 300ms pass calls entry.scrollIntoView whenever
+   the entry is above the fold at mail tempo — it does NOT check adminOpen,
+   so it pulls the page back to the entry within ~300ms of the panel
+   scrolling into view (the RUN1/RUN2 split in the maker probe). While the
+   admin panel is open, a scrollIntoView whose target IS the admin entry is
+   a no-op; every other scrollIntoView passes through untouched. */
+(function(){
+  try{
+    var __fx41OrigSIV=Element.prototype.scrollIntoView;
+    Element.prototype.scrollIntoView=function(){
+      try{
+        if(this && this.getAttribute && this.getAttribute('data-fx37-admin-entry')!==null && fx41AdminOpenNow()) return;
+      }catch(e){}
+      return __fx41OrigSIV.apply(this,arguments);
+    };
+  }catch(e){}
+})();
 function fx41EnsureFixedBtn(){
   if(q('#fx41-admin-fixed')) return true;
   var b=document.createElement('button');
@@ -20862,10 +20891,15 @@ function fx41EnsureFixedBtn(){
   b.textContent='Super Admin';
   b.addEventListener('click',function(){
     try{
-      var open=window.__fx37 && window.__fx37.state ? window.__fx37.state().adminOpen : false;
-      if(open){ if(window.fx37CloseAdmin) window.fx37CloseAdmin(); return; }
-      if(window.fx37OpenAdmin) window.fx37OpenAdmin();
-      setTimeout(fx41ScrollPanelIntoView,80);
+      if(fx41AdminOpenNow()){
+        var back=q('#fx37-ad-back');
+        if(back){ back.click(); return; }
+        if(window.fx37CloseAdmin){ window.fx37CloseAdmin(); return; }
+        return;
+      }
+      var entry=q('[data-fx37-admin-entry]');
+      if(entry){ entry.click(); fx41ScrollPanelAfterOpen(); return; }
+      if(window.fx37OpenAdmin){ window.fx37OpenAdmin(); fx41ScrollPanelAfterOpen(); }
     }catch(e){}
   });
   document.body.appendChild(b);
@@ -20875,9 +20909,7 @@ fx41EnsureFixedBtn();
 document.addEventListener('click',function(ev){
   var t=ev.target && ev.target.closest ? ev.target.closest('[data-fx37-admin-entry]') : null;
   if(!t) return;
-  setTimeout(function(){
-    try{ if(window.__fx37 && window.__fx37.state && window.__fx37.state().adminOpen) fx41ScrollPanelIntoView(); }catch(e){}
-  },150);
+  fx41ScrollPanelAfterOpen();
 },true);
 
 /* ---------- AUDIENCE — Whole network / One section / One person.
