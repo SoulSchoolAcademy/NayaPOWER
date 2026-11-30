@@ -3249,8 +3249,8 @@ html::-webkit-scrollbar-thumb{background:var(--dc,#3fb8ff);border-radius:999px;b
 /* FIX1B D6 — the Intel frame block ends at its content when on, as wisdom
    does: the deck below the two link cards shows the day's cover instead of
    empty black panel, and the cover is no longer a 30px sliver. */
-#dayScroll:has(.smart-block[aria-label="Intel Today · Daily Reports"].on){overflow-y:auto!important}
-#dayScroll:has(.smart-block[aria-label="Intel Today · Daily Reports"].on) .smart-block[aria-label="Intel Today · Daily Reports"]{flex:none!important;max-height:100%!important}
+#dayScroll:has(.smart-block[aria-label="Intel Today · Daily Intelligence Report"].on){overflow-y:auto!important}
+#dayScroll:has(.smart-block[aria-label="Intel Today · Daily Intelligence Report"].on) .smart-block[aria-label="Intel Today · Daily Intelligence Report"]{flex:none!important;max-height:100%!important}
 
 /* ============ FIX16 — calendar day follow-on, nav pills whole at rest (2026-11-20) ============ */
 /* ROOT CAUSE (measured on the fix-15 bytes, Firefox + Chromium, 1920 and 390):
@@ -3571,7 +3571,7 @@ html::-webkit-scrollbar-thumb{background:var(--dc,#3fb8ff);border-radius:999px;b
      Change cover stays reachable, bottom-right, on every slide. -->
           <div class="day-cover-bg" id="dayCoverBg" aria-hidden="true"><img id="coverImg" src="https://naya-proof-host.nayapower.workers.dev/?file=TEAM-NITRO/day-view-v18-fix-20261117/thursday_green.jpg&amp;ref=calendar/day-followon-fix12-20261119&amp;cb=db902b7106c4179803408305222306b16c0d9249&amp;t=1795123417" alt=""></div><span class="cover-strip-label" id="coverStripLabel" aria-hidden="true">Thursday</span><button type="button" class="pill cover-change" id="coverChangeBtn">Change cover</button><input type="file" id="coverFile" accept="image/*"><div class="cover-chooser" id="coverChooser" hidden role="dialog" aria-label="Choose a cover"><p class="cc-title">Choose a cover</p><div class="cc-grid" id="coverChooserGrid"></div><p class="cc-note">Your choice stays on this day.</p></div><div class="wisdom-banner smart-block" id="wisdomBanner"><button type="button" class="slide-back" data-sb="prev" aria-label="Back">&#8249; Back</button>
             <div class="wq-label">Wisdom of the day</div>
-            <div class="greet-row"><span class="greet-layout"><span class="avatar-jewel" aria-hidden="true">S</span><span class="greet-hello" id="greetHello"></span></span></div><blockquote id="wisdomQuote"></blockquote><div class="dayteach" id="dayTeach"></div><div class="sb-nav"><div class="nav-left"></div><button type="button" class="p3-enter letter-next deck-next" data-sb="next" style="--tone:var(--dc,#3fb8ff)">Keep reading ◆</button><div class="nav-right"></div></div><div class="wq-store">Naya wisdom — from the Naya store</div><div class="sb-dots"></div>
+            <div class="greet-row"><span class="greet-layout"><span class="avatar-jewel" aria-hidden="true">S</span><span class="greet-hello" id="greetHello"></span></span></div><blockquote id="wisdomQuote"></blockquote><div class="dayteach" id="dayTeach"></div><div class="sb-nav"><div class="nav-left"></div><div class="nav-right"></div></div><div class="wq-store">Naya wisdom — from the Naya store</div><div class="sb-dots"></div>
           </div>
           <div id="catsWrap"></div>
         </div>
@@ -5038,11 +5038,12 @@ html::-webkit-scrollbar-thumb{background:var(--dc,#3fb8ff);border-radius:999px;b
         /* THE NAV ROW (live dictation §5 — the law for every room):
            Back lives TOP LEFT (the bar's own back control — the small
            ‹ Back pill is gone: it duplicated the top-left back, so it
-           is removed, not moved). Keep reading sits DEAD CENTRE, by
-           the grid's math. Tuesday stands on one side of it, Thursday
-           on the other, so any room steps a day either way. On the
-           last block Keep reading walks to the next day — the slideshow
-           never dead-ends (dayShow wraps). */
+           is removed, not moved). The centre "Keep reading" button is
+           GONE (Shawn, 2026-11-30: no keep-reading stop — the feed just
+           keeps scrolling). Navigation is the dots (jump to any frame)
+           plus the day-step buttons either side (Tuesday one side,
+           Thursday the other, so any room steps a day either way).
+           dayShow wrap is retained for the dots. */
         function dayStepButtons() {
           var prevD = new Date(sel.getFullYear(), sel.getMonth(), sel.getDate() - 1);
           var nextD = new Date(sel.getFullYear(), sel.getMonth(), sel.getDate() + 1);
@@ -5055,7 +5056,6 @@ html::-webkit-scrollbar-thumb{background:var(--dc,#3fb8ff);border-radius:999px;b
         function dayNav(tone, isLast) {
           var s = dayStepButtons();
           return '<div class="sb-nav"><div class="nav-left">' + s.prev + '</div>' +
-            '<button type="button" class="p3-enter letter-next deck-next" data-sb="next" style="--tone:' + tone + '">Keep reading ◆</button>' +
             '<div class="nav-right">' + s.next + '</div></div>';
         }
         /* The chamber's and the wisdom banner's navs are static HTML —
@@ -5067,7 +5067,6 @@ html::-webkit-scrollbar-thumb{background:var(--dc,#3fb8ff);border-radius:999px;b
             var blk = $(id); if (!blk) return;
             var nav = blk.querySelector(".sb-nav"); if (!nav) return;
             nav.innerHTML = '<div class="nav-left">' + s.prev + '</div>' +
-              '<button type="button" class="p3-enter letter-next deck-next" data-sb="next" style="--tone:var(--dc,#3fb8ff)">Keep reading ◆</button>' +
               '<div class="nav-right">' + s.next + '</div>';
           });
         }
@@ -5077,7 +5076,6 @@ html::-webkit-scrollbar-thumb{background:var(--dc,#3fb8ff);border-radius:999px;b
         function doorFootNavHTML() {
           var s = dayStepButtons();
           return '<div class="doorfoot"><div class="nav-left">' + s.prev + '</div>' +
-            '<button type="button" class="p3-enter letter-next deck-next" data-keep="day" style="--tone:var(--dc,#3fb8ff)">Keep reading ◆</button>' +
             '<div class="nav-right">' + s.next + '</div></div>';
         }
         /* V3: the pinned block indicator — one dot per Smart Block, the
@@ -5354,26 +5352,22 @@ html::-webkit-scrollbar-thumb{background:var(--dc,#3fb8ff);border-radius:999px;b
              survive a day step. */
           var __staleNotif = document.querySelector("#dayScroll > .notif-slide");
           if (__staleNotif) __staleNotif.remove();
-          /* FIX11 item 9 — the deck in his order: 1 Notifications ·
-             2 Wisdom of the Day · 3 Cover · 4 Journal · 5 Your Worlds ·
-             6 News · 7 Appointments · 8 Naya Notes · 9 Smart Notes.
+          /* FIX11 item 9 — the deck in his order (Intel frame 2, 2026-11-30): 1 Wisdom of the Day · 2 Intel Today · Daily Intelligence Report · 3 Notifications · 4 Journal · 5 Your Worlds ·
+             6 News · 7 Appointments · 8 Summary · 9 Naya Notes · 10 Smart Notes.
              (Wisdom + Cover are the static blocks, moved into place
              below.) The summary/record slide's slot was NOT named — it
              is not guessed: it keeps its place directly after
              Appointments, where it stands today. */
-          /* CALENDAR ROUND 5 FOLLOW-ON — THE THIRD FRAME (Shawn,
-             2026-11-27 15:47): the day's third frame — after Wisdom
-             and Notifications, before Journal — built with the same
+          /* CALENDAR ROUND 5 FOLLOW-ON — THE SECOND FRAME (Shawn, 2026-11-30 ~13:56 MST — was the third frame, 2026-11-27): the day's second frame — after Wisdom, before Notifications — built with the same
              catSection as its neighbours, so it is a frame in the same
-             language, not a new invention. Two buttons in it: Intel
-             Today and Daily Reports. A tap opens the Innovations-format
+             language, not a new invention. Two buttons in it: Intel Today and Daily Intelligence Report. A tap opens the Innovations-format
              viewer on the day being viewed (&day=<sel>, day-synced —
              the frame is rebuilt every render, so the day step rebuilds
              the links). The viewer itself — one full page of text at a
              time, Nutshell → Child → Grandma → What It Means → Why It
              Matters → How It Connects → How to Apply → What's In It
-             For You, going IN not down — is the Intel Today (fix8) /
-             Reports (fix11) page the buttons open; the calendar does
+             For You, going IN not down — is the Intel Today (fix20) /
+             Daily Intelligence Report (fix14) page the buttons open; the calendar does
              not re-build it here. No glimpse on the rows: at 390 the
              72px chip + 19px label leave ~11px for one (measured —
              the summary rows crush the same way in the live base, a
@@ -5386,12 +5380,12 @@ html::-webkit-scrollbar-thumb{background:var(--dc,#3fb8ff);border-radius:999px;b
               '<span class="lr-chev" aria-hidden="true">\u203a</span></a>' +
             '<a class="cat-row sum-row frame-link" style="--c:#0e7490" href="' + REPORTS_URL + '&day=' + k + '" target="_blank" rel="noopener">' +
               '<span class="chip sum-chip">' + ICONS["landmark"] + '</span>' +
-              '<span class="lr-l">Daily Reports</span>' +
+              '<span class="lr-l">Daily Intelligence Report</span>' +
               '<span class="lr-chev" aria-hidden="true">\u203a</span></a>' +
             '</div>';
           wrap.innerHTML =
+            catSection(CATS[2], frameInner + dayNav("#3f51b5", false), "record", "The day\u2019s intelligence and the day\u2019s report \u2014 open the viewer on this day.", "Intel Today · Daily Intelligence Report", "#3f51b5", "diamond", null, "allow-scroll") +
             catSection(CATS[0], notifCards + dayNav(dc, false), null, "Tap a world — see its notifications.", "", dc, "diamond", null, "notif-slide allow-scroll") +
-            catSection(CATS[2], frameInner + dayNav("#3f51b5", false), "record", "The day\u2019s intelligence and the day\u2019s report \u2014 open the viewer on this day.", "Intel Today · Daily Reports", "#3f51b5", "diamond", null, "allow-scroll") +
             catSection(CATS[2], journalInner + dayNav("#07925f", false), "record", "Your day, in your words — kept for this day.", "Journal", "#07925f", "orb") +
             catSection(CATS[0], notifRowsA + dayNav(dc, false), null, "Six worlds, one day — tap one to see its day.", "Your Worlds", dc, "orb", "worlds", "worlds-slide") +
             catSection(CATS[0], notifRowsB + dayNav(dc, false), null, "Local, Province and Global — your news hub, each scope its own door.", "News Hub", dc, "hex", null, "news-slide") +
@@ -5405,7 +5399,7 @@ html::-webkit-scrollbar-thumb{background:var(--dc,#3fb8ff);border-radius:999px;b
              here, every render. */
           var __ds = $("dayScroll"), __wisB = $("wisdomBanner");
           /* FIX12 item 10 — no cover slide: the day opens on Wisdom (1),
-             then Notifications (2); the rest keep their order. */
+             then Intel Today · Daily Intelligence Report (2), then Notifications (3); the rest keep their order. */
           /* FIX13 fail 1 — the old reference node was the notif section, a child
              of #catsWrap, not of #dayScroll, so insertBefore threw
              NotFoundError and the day never opened. Wisdom now goes before
@@ -5569,8 +5563,8 @@ html::-webkit-scrollbar-thumb{background:var(--dc,#3fb8ff);border-radius:999px;b
            (lowercase form; the capital-R form returns the identical
            bytes). Both verified HTTP 200 before filing; the re-point
            is CLOSED, not carried — the finished pages are staged now. */
-        var INTEL_TODAY_URL = "https://naya-proof-host.nayapower.workers.dev/?file=TEAM-NITRO%2Fintel-today-innovations-format-20261125%2Fintel-today.html&ref=intel-today-innovations-format-20261125-fix8&cb=8ece938f7369c408ec0f07973a0d4bec80c804f6";
-        var REPORTS_URL = "https://naya-proof-host.nayapower.workers.dev/?file=TEAM-NITRO%2Freports-innovations-20261125%2Freports.html&ref=reports-innovations-20261125-fix13&cb=4d85565adb9f08a451a567b79e650dffccd8ce69";
+        var INTEL_TODAY_URL = "https://naya-proof-host.nayapower.workers.dev/?file=TEAM-NITRO%2Fintel-today-innovations-format-20261125%2Fintel-today.html&ref=intel-today-innovations-format-20261125-fix20&cb=d44b5829271343bed3e9a4f5b0cd320ca8333faa";
+        var REPORTS_URL = "https://naya-proof-host.nayapower.workers.dev/?file=team-nitro%2Fintel-today-reports-round%2Freports-alignment-fix8.html&ref=intel-today-reports-alignment-20261127-fix14&cb=876e49fe228e431619e0105cc36a26b6ca852864";
 
         function openDoor(door, newsScope) {
           stopMeet();
