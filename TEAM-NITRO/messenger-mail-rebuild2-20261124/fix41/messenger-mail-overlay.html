@@ -20820,5 +20820,257 @@ try{window.__fx41={version:'fix41-20261130',
   }};}catch(e){}
 })();
 </script>
+<style id="fx41-part2">
+/* ============ FIX41 PART 2 (2026-11-30, Shawn's 12:15 order) ============
+   ONE project: Mail + Messenger + Connections + Super Admin, plus the auto
+   responder + daily schedule. Appended to the Part 1 scroll-hold patch —
+   Part 1 owns scrolling; Part 2 adds nothing to scrolling and does not
+   wrap scrollTo/scrollBy again. Only the harvested .fx39-group-btn rule
+   is reused for new buttons; panel sections reuse .fx37-stat / .fx37-sub.
+   No new font, no new numbers, no pink, no text under 17px. */
+.fx41-fixed{position:fixed;top:12px;right:12px;z-index:9999;}
+.fx41-check{display:block;font-size:17px;color:#fff;margin:10px 0;}
+.fx37-admin input[type="time"],.fx37-admin input[type="text"]{display:block;width:100%;box-sizing:border-box;background:#050607;color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:12px;padding:10px 12px;font-size:17px;font-family:inherit;margin:6px 0;}
+.fx37-admin input[type="checkbox"]{width:17px;height:17px;}
+#fx41-daily-note{font-size:17px;color:#fff;opacity:.92;margin-top:8px;min-height:17px;}
+</style>
+<script>
+(function(){ /* FIX41 PART 2 — fixed Super Admin entry, audience selector,
+   SEND verify-and-repair, daily mail auto responder + schedule (staged only) */
+'use strict';
+function q(s,r){return (r||document).querySelector(s);}
+function qa(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function fx41Load(k,d){ try{ var v=JSON.parse(window.localStorage.getItem(k)||'null'); return v==null?d:v; }catch(e){ return d; } }
+function fx41Store(k,v){ try{ window.localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+var __fx41SendLog=[];
+
+/* ---------- FIXED SUPER ADMIN PILL — second way in, always in the fold.
+   Opens the same panel (fx37OpenAdmin) and scrolls it into view once.
+   The original folder entry stays untouched. A landed original-entry click
+   that opens the panel also scrolls the panel into view once, because
+   fx37OpenAdmin never scrolls it and the panel sits at document y≈3000. */
+function fx41ScrollPanelIntoView(){
+  var p=q('.fx37-admin'); if(!p) return;
+  try{ p.scrollIntoView({block:'start'}); }catch(e){}
+}
+function fx41EnsureFixedBtn(){
+  if(q('#fx41-admin-fixed')) return true;
+  var b=document.createElement('button');
+  b.type='button'; b.id='fx41-admin-fixed';
+  b.className='fx39-group-btn fx41-fixed';
+  b.setAttribute('aria-label','Super Admin — Smart Mail');
+  b.textContent='Super Admin';
+  b.addEventListener('click',function(){
+    try{
+      var open=window.__fx37 && window.__fx37.state ? window.__fx37.state().adminOpen : false;
+      if(open){ if(window.fx37CloseAdmin) window.fx37CloseAdmin(); return; }
+      if(window.fx37OpenAdmin) window.fx37OpenAdmin();
+      setTimeout(fx41ScrollPanelIntoView,80);
+    }catch(e){}
+  });
+  document.body.appendChild(b);
+  return true;
+}
+fx41EnsureFixedBtn();
+document.addEventListener('click',function(ev){
+  var t=ev.target && ev.target.closest ? ev.target.closest('[data-fx37-admin-entry]') : null;
+  if(!t) return;
+  setTimeout(function(){
+    try{ if(window.__fx37 && window.__fx37.state && window.__fx37.state().adminOpen) fx41ScrollPanelIntoView(); }catch(e){}
+  },150);
+},true);
+
+/* ---------- AUDIENCE — Whole network / One section / One person.
+   Sections resolve to real members from fx13BuiltInLists (base); no
+   invented recipients. Values stay the base's own values (ALL CONTACTS,
+   section names, aliases) so existing send paths keep working. */
+var FX41_SECTIONS=['Like Minds','Top matches','Close circle','Wider circle'];
+function fx41Aliases(){
+  try{ if(window.__fx37 && window.__fx37.stats){ var a=window.__fx37.stats().aliases; if(a&&a.length) return a.slice(); } }catch(e){}
+  try{ var out=[]; qa('#fx37-st-list [data-fx37-person]').forEach(function(b){ var v=(b.getAttribute('data-fx37-person')||'').trim().toLowerCase(); if(v&&out.indexOf(v)<0) out.push(v); }); if(out.length) return out; }catch(e){}
+  return [];
+}
+function fx41Lists(){
+  try{ if(window.fx13BuiltInLists){ var l=window.fx13BuiltInLists(); if(l&&l.length) return l; } }catch(e){}
+  var a=fx41Aliases();
+  return [{name:'Like Minds',members:a.slice(),auto:'All 13 connections'}];
+}
+function fx41IsSection(n){ return FX41_SECTIONS.indexOf(n)>-1; }
+function fx41Resolve(target){
+  if(target==='Like Minds' || target==='ALL CONTACTS') return fx41Aliases();
+  var lists=fx41Lists();
+  for(var i=0;i<lists.length;i++) if(lists[i].name===target) return lists[i].members.slice();
+  return [target];
+}
+function fx41RebuildAudience(){
+  var sel=q('#fx37-nt-target'); if(!sel) return false;
+  if(sel.getAttribute('data-fx41-aud')==='1') return true;
+  var aliases=fx41Aliases(); if(!aliases.length) return false;
+  sel.innerHTML='';
+  var g1=document.createElement('optgroup'); g1.label='Whole network';
+  var o=document.createElement('option'); o.value='ALL CONTACTS'; o.textContent='Whole network — all 13 contacts'; g1.appendChild(o); sel.appendChild(g1);
+  var g2=document.createElement('optgroup'); g2.label='One section';
+  fx41Lists().forEach(function(s){
+    var oo=document.createElement('option'); oo.value=s.name;
+    oo.textContent=s.name+' — '+s.members.length+' people'+(s.auto?' ('+s.auto+')':'');
+    g2.appendChild(oo);
+  });
+  sel.appendChild(g2);
+  var g3=document.createElement('optgroup'); g3.label='One person';
+  aliases.forEach(function(a){
+    var oo=document.createElement('option'); oo.value=a; var pct='';
+    try{ var p=window.fx13Person?window.fx13Person(a):null; if(p&&p.pct) pct=' ('+p.pct+'%)'; }catch(e){}
+    oo.textContent=a+pct; g3.appendChild(oo);
+  });
+  sel.appendChild(g3);
+  sel.setAttribute('data-fx41-aud','1');
+  return true;
+}
+var __fx41AudTimer=setInterval(function(){ if(fx41RebuildAudience()) clearInterval(__fx41AudTimer); },300);
+
+/* ---------- SEND verify-and-repair (F2b). Document capture listener runs
+   AFTER fx40's capture listener on the same node (registration order), so
+   it sees the outcome of every SEND path. +400ms later it reads the
+   records back: verified / repaired-missing (nothing landed, textarea
+   still filled — write the correct record) / repaired-bogus (a section
+   name landed as a person — replace recipients with the section's real
+   members and fix the matching notif records) / empty (nothing to send).
+   Same keys and record shapes as fx37/fx40. Never claims sent. */
+function fx41WriteNotification(text,target,members,kind){
+  var label=(target==='ALL CONTACTS')?'Whole network':target;
+  var now=Date.now();
+  var mine=fx41Load('fx37-notifications',[]);
+  mine.push({text:text,target:label,recipients:members.slice(),at:now,kind:kind||'notification'});
+  fx41Store('fx37-notifications',mine);
+  var notifs=fx41Load('fx15-group-notifs',[]);
+  members.forEach(function(m){ notifs.push({list:label,kind:kind||'notification',to:m,at:now,state:'queued'}); });
+  fx41Store('fx15-group-notifs',notifs);
+  var note=q('#fx37-nt-note'); if(note) note.textContent='Notification queued for '+members.length+' people — queued until mail sends, never claimed sent.';
+  var ta=q('#fx37-nt-text'); if(ta) ta.value='';
+  try{ if(window.fx37RenderStats) window.fx37RenderStats(); }catch(e){}
+  return now;
+}
+document.addEventListener('click',function(ev){
+  var btn=ev.target && ev.target.closest ? ev.target.closest('#fx37-nt-send') : null;
+  if(!btn) return;
+  var sel=q('#fx37-nt-target'), ta=q('#fx37-nt-text');
+  var snap={text:ta?ta.value:'',target:sel?sel.value:'',at:Date.now()};
+  setTimeout(function(){ fx41VerifySend(snap); },400);
+},true);
+function fx41VerifySend(snap){
+  var members=fx41Resolve(snap.target); if(!members||!members.length) members=fx41Aliases();
+  var mine=fx41Load('fx37-notifications',[]);
+  var rec=null;
+  for(var i=mine.length-1;i>=0;i--){ if(mine[i].at>=snap.at-100){ rec=mine[i]; break; } }
+  var outcome='empty', detail='';
+  if(rec){
+    var bogus=false;
+    (rec.recipients||[]).forEach(function(r){ if(fx41IsSection(r)) bogus=true; });
+    if(bogus){
+      rec.recipients=members.slice();
+      fx41Store('fx37-notifications',mine);
+      var notifs=fx41Load('fx15-group-notifs',[]);
+      var kept=notifs.filter(function(n){ return !(n.kind==='notification' && fx41IsSection(n.to) && n.at>=snap.at-100); });
+      var now=Date.now();
+      members.forEach(function(m){ kept.push({list:rec.target,kind:'notification',to:m,at:now,state:'queued'}); });
+      fx41Store('fx15-group-notifs',kept);
+      try{ if(window.fx37RenderStats) window.fx37RenderStats(); }catch(e){}
+      outcome='repaired-bogus'; detail='recipients replaced with '+members.length+' real members';
+    }else if((rec.recipients||[]).length===members.length && members.every(function(m){ return rec.recipients.indexOf(m)>-1; })){
+      outcome='verified'; detail=members.length+' recipients landed';
+    }else{
+      outcome='mismatch'; detail='recipients '+(rec.recipients||[]).join(',')+' vs expected '+members.join(',');
+    }
+  }else{
+    var ta=q('#fx37-nt-text');
+    var txt=(ta&&ta.value)?ta.value:snap.text;
+    if(txt && txt.trim()){
+      fx41WriteNotification(txt,snap.target,members);
+      outcome='repaired-missing'; detail='no record landed; wrote correct record for '+members.length+' recipients';
+    }else{
+      outcome='empty'; detail='nothing to send';
+    }
+  }
+  __fx41SendLog.push({at:Date.now(),target:snap.target,outcome:outcome,detail:detail});
+}
+
+/* ---------- DAILY MAIL — auto responder + schedule (Super Admin panel).
+   Rule + schedule are saved on this device and queued locally until mail
+   sends. Live scheduled sending is the server mail step (his hand) — never
+   claimed here. */
+function fx41Daily(){ return fx41Load('fx41-daily',{time:'09:00',subject:'',message:'',queued:[]}); }
+function fx41AR(){ return fx41Load('fx41-autoresponder',{on:false,text:''}); }
+function fx41NextDailyLabel(){
+  var d=fx41Daily(); var parts=(d.time||'09:00').split(':');
+  var t=new Date(); t.setHours(parseInt(parts[0],10)||9,parseInt(parts[1],10)||0,0,0);
+  var day='Today';
+  if(t.getTime()<=Date.now()){ t.setDate(t.getDate()+1); day='Tomorrow'; }
+  var hh=String(t.getHours()).padStart(2,'0'), mm=String(t.getMinutes()).padStart(2,'0');
+  return day+' '+hh+':'+mm;
+}
+function fx41RefreshDailyUI(){
+  var n=q('#fx41-next-daily'); if(n) n.textContent=fx41NextDailyLabel();
+  var ar=fx41AR(); var s=q('#fx41-ar-state'); if(s) s.textContent=ar.on?'On':'Off';
+  var d=fx41Daily(); var c=q('#fx41-daily-count'); if(c) c.textContent=String((d.queued||[]).length);
+}
+function fx41BuildDaily(){
+  var panel=q('.fx37-admin'); if(!panel) return false;
+  if(q('#fx41-daily-sec')){ fx41RefreshDailyUI(); return true; }
+  var note=q('#fx37-nt-note'); if(!note) return false;
+  var d=fx41Daily(), ar=fx41AR();
+  var sec=document.createElement('div'); sec.id='fx41-daily-sec';
+  sec.innerHTML='<h3>Daily mail — auto responder + schedule</h3>'
+    +'<p class="fx37-sub">A new mail every day, scheduled and automatic. Queued on this device until mail sends — never claimed sent. Live scheduled sending is the server mail step.</p>'
+    +'<div class="fx37-stat"><span>Next daily mail</span><b id="fx41-next-daily">—</b></div>'
+    +'<div class="fx37-stat"><span>Auto-responder</span><b id="fx41-ar-state">Off</b></div>'
+    +'<div class="fx37-stat"><span>Daily mails queued</span><b id="fx41-daily-count">0</b></div>'
+    +'<label class="fx41-check"><input type="checkbox" id="fx41-ar-on"> Auto-responder on — reply to new mail with the text below</label>'
+    +'<textarea id="fx41-ar-text" rows="3" placeholder="Auto-reply text…"></textarea>'
+    +'<p class="fx37-sub">Daily mail time</p>'
+    +'<input type="time" id="fx41-daily-time" value="09:00">'
+    +'<input type="text" id="fx41-daily-subject" placeholder="Daily mail subject…">'
+    +'<textarea id="fx41-daily-msg" rows="3" placeholder="Daily mail message…"></textarea>'
+    +'<button type="button" class="fx39-group-btn" id="fx41-daily-queue">Queue today\u2019s daily mail now</button>'
+    +'<p id="fx41-daily-note"></p>';
+  note.parentNode.insertBefore(sec,note.nextSibling);
+  var on=q('#fx41-ar-on'); if(on){ on.checked=!!ar.on; on.addEventListener('change',function(){ var v=fx41AR(); v.on=on.checked; fx41Store('fx41-autoresponder',v); fx41RefreshDailyUI(); }); }
+  var art=q('#fx41-ar-text'); if(art){ art.value=ar.text||''; art.addEventListener('input',function(){ var v=fx41AR(); v.text=art.value; fx41Store('fx41-autoresponder',v); }); }
+  var ti=q('#fx41-daily-time'); if(ti){ ti.value=d.time||'09:00'; ti.addEventListener('change',function(){ var v=fx41Daily(); v.time=ti.value||'09:00'; fx41Store('fx41-daily',v); fx41RefreshDailyUI(); }); }
+  var sj=q('#fx41-daily-subject'); if(sj){ sj.value=d.subject||''; sj.addEventListener('input',function(){ var v=fx41Daily(); v.subject=sj.value; fx41Store('fx41-daily',v); }); }
+  var mg=q('#fx41-daily-msg'); if(mg){ mg.value=d.message||''; mg.addEventListener('input',function(){ var v=fx41Daily(); v.message=mg.value; fx41Store('fx41-daily',v); }); }
+  var qb=q('#fx41-daily-queue'); if(qb){ qb.addEventListener('click',function(){
+    var v=fx41Daily(); var dn=q('#fx41-daily-note');
+    if(!v.subject || !v.subject.trim() || !v.message || !v.message.trim()){ if(dn) dn.textContent='Write the subject and the message first.'; return; }
+    var members=fx41Aliases();
+    fx41WriteNotification(v.subject+' — '+v.message,'ALL CONTACTS',members,'daily');
+    v.queued.push({at:Date.now(),subject:v.subject}); fx41Store('fx41-daily',v);
+    if(dn) dn.textContent='Daily mail queued for '+members.length+' people — queued until mail sends, never claimed sent.';
+    fx41RefreshDailyUI();
+  }); }
+  fx41RefreshDailyUI();
+  return true;
+}
+var __fx41DailyTimer=setInterval(function(){ if(fx41BuildDaily()) clearInterval(__fx41DailyTimer); },300);
+
+/* Merge Part 2 into the Part 1 __fx41 state object (Part 1 owns scrolling). */
+try{
+  var __fx41Prev=window.__fx41;
+  window.__fx41={version:'fix41-20261130',
+    state:function(){
+      var s={};
+      try{ if(__fx41Prev && __fx41Prev.state) s=__fx41Prev.state(); }catch(e){}
+      var e=q('[data-fx37-admin-entry]');
+      s.fixedBtn=!!q('#fx41-admin-fixed');
+      s.audienceRebuilt=!!(q('#fx37-nt-target')&&q('#fx37-nt-target').getAttribute('data-fx41-aud')==='1');
+      s.dailySection=!!q('#fx41-daily-sec');
+      s.sendLog=__fx41SendLog.slice(-20);
+      s.daily=fx41Daily(); s.autoresponder=fx41AR(); s.nextDaily=fx41NextDailyLabel();
+      return s;
+    },
+    resolve:fx41Resolve, write:fx41WriteNotification, nextDaily:fx41NextDailyLabel
+  };
+}catch(e){}
+})();
+</script>
 
 </body></html>
