@@ -1,0 +1,35 @@
+{
+ "smart_note_id": "SN-4906",
+ "intelligence": {
+  "title": "The Collective Vault Law — Plug In Before You Work",
+  "intelligent_block_id": "IB-SMART-NOTE-20261127-sn4906-collective-vault-law",
+  "smart_note_id": "SN-4906",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/27/VISION/SN-4906/IB-SMART-NOTE-20261127-sn4906-collective-vault-law.md",
+  "ingest": "canonical-reconstruction",
+  "ingest_note": "Backfilled intake record. Published as Markdown projection without preserved runtime capture; the door write landed the page with no capture and no registry entry, skipping the door's same-push obligation. Capture generated mechanically from the published page only by tools/check_door_obligation.py --fix on 2026-11-30. No runtime provenance invented.",
+  "ingested_at": "2026-11-30",
+  "essence": "",
+  "human_view": "",
+  "simple_view": "Imagine a team of builders, and each one starts the day by opening the team's big book — where everything is, what was decided, what went wrong last time. The builder who skips the book builds the wrong wall. The builder who reads it builds the right one. The Vault is that big book, and it is alive.",
+  "grandma_view": "You know how a family keeps its recipes in one box, and every cook checks the box before they start, and writes down anything new they learn? That is how the food stays good for generations. The Vault is our recipe box — and every Naya is a cook in the same kitchen.",
+  "naya_view": "",
+  "ai_view": "",
+  "machine_view": {
+   "sn": "SN-4906",
+   "title": "The Collective Vault Law — Plug In Before You Work",
+   "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/27/VISION/SN-4906/IB-SMART-NOTE-20261127-sn4906-collective-vault-law.md",
+   "truth_state": "CANDIDATE",
+   "lifecycle_state": "ACTIVE",
+   "machine_section": ""
+  },
+  "views_note": "Views derived 2026-11-30 from this note's published projection page sections at backfill time; derivation happened from the published page only — this capture remains a canonical reconstruction. The published page carries no WHAT-IT-ALL-MEANS section (six-note format); ai_view is left empty rather than synthesized."
+ },
+ "source": {
+  "ingestion": "canonical-reconstruction",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/27/VISION/SN-4906/IB-SMART-NOTE-20261127-sn4906-collective-vault-law.md",
+  "provenance_note": "backfilled from published projection by the door-obligation fixer (House-Fire Law cure, 2026-10-21); no runtime provenance invented",
+  "publishing_commit": "7172281f3856ca4e2f0a945f7dfc18967ab6b689"
+ },
+ "schema": "naya.smart-note-capture.v2",
+ "lifecycle_state": "ACTIVE"
+}

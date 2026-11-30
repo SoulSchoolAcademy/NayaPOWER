@@ -1,0 +1,35 @@
+{
+ "smart_note_id": "SN-4844",
+ "intelligence": {
+  "title": "Building an App",
+  "intelligent_block_id": "IB-SMART-NOTE-20261124-sn4844-building-an-app",
+  "smart_note_id": "SN-4844",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/TEMPLATES/SN-4844/IB-SMART-NOTE-20261124-sn4844-building-an-app.md",
+  "ingest": "canonical-reconstruction",
+  "ingest_note": "Backfilled intake record. Published as Markdown projection without preserved runtime capture; the door write landed the page with no capture and no registry entry, skipping the door's same-push obligation. Capture generated mechanically from the published page only by tools/check_door_obligation.py --fix on 2026-11-30. No runtime provenance invented.",
+  "ingested_at": "2026-11-30",
+  "essence": "",
+  "human_view": "Think of building a treehouse. You don't start with the roof — you start with the platform, one board nailed solid, somewhere a kid can stand. Then a wall, then a ladder, then the roof. Each piece is small enough to finish in a day, and the treehouse is usable long before it's finished. This project keeps the boards in order: what it does, the smallest working version, and what real users do with it next.",
+  "simple_view": "Imagine you build a toy car from blocks. First you make something with wheels that rolls. Then you add seats, then a steering wheel, then you paint it. If you tried to build the whole car at once, you'd never finish. This project is the blocks, in order — the rolling part first, the pretty parts later.",
+  "grandma_view": "It's like making a quilt. You don't sew the whole blanket at once — you sew one square, then another, and you lay them out to see the pattern. The first square has to be good, because every other square follows it. This project keeps your squares: the features, the fixes, the tests, and the day a real person used it and smiled.",
+  "naya_view": "When a citizen picks this template, load its questions into the walk: mission asks what the app, website, or product will DO for the person using it; goal asks what the first working version is — the smallest thing that proves it; vision asks what changes for people when they use it every day. Keep their feature ideas, bugs, tests, links, and users filed under the project. Never invent their product for them; only ask the questions and keep what they give you.",
+  "ai_view": "",
+  "machine_view": {
+   "sn": "SN-4844",
+   "title": "Building an App",
+   "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/TEMPLATES/SN-4844/IB-SMART-NOTE-20261124-sn4844-building-an-app.md",
+   "truth_state": "CANDIDATE",
+   "lifecycle_state": "ACTIVE",
+   "machine_section": ""
+  },
+  "views_note": "Views derived 2026-11-30 from this note's published projection page sections at backfill time; derivation happened from the published page only — this capture remains a canonical reconstruction. The published page carries no WHAT-IT-ALL-MEANS section (six-note format); ai_view is left empty rather than synthesized."
+ },
+ "source": {
+  "ingestion": "canonical-reconstruction",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/TEMPLATES/SN-4844/IB-SMART-NOTE-20261124-sn4844-building-an-app.md",
+  "provenance_note": "backfilled from published projection by the door-obligation fixer (House-Fire Law cure, 2026-10-21); no runtime provenance invented",
+  "publishing_commit": "021238bd41489900420eab92530fd9159b68d0f5"
+ },
+ "schema": "naya.smart-note-capture.v2",
+ "lifecycle_state": "ACTIVE"
+}

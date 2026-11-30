@@ -1,0 +1,35 @@
+{
+ "smart_note_id": "SN-4845",
+ "intelligence": {
+  "title": "Health and Fitness",
+  "intelligent_block_id": "IB-SMART-NOTE-20261124-sn4845-health-and-fitness",
+  "smart_note_id": "SN-4845",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/TEMPLATES/SN-4845/IB-SMART-NOTE-20261124-sn4845-health-and-fitness.md",
+  "ingest": "canonical-reconstruction",
+  "ingest_note": "Backfilled intake record. Published as Markdown projection without preserved runtime capture; the door write landed the page with no capture and no registry entry, skipping the door's same-push obligation. Capture generated mechanically from the published page only by tools/check_door_obligation.py --fix on 2026-11-30. No runtime provenance invented.",
+  "ingested_at": "2026-11-30",
+  "essence": "",
+  "human_view": "Think of training for a race the way you'd fill a jar with coins. One coin a day looks like nothing. But the jar fills, and one day it's heavy in your hand. Every workout, every good meal, every early night is one coin. This project is the jar: it keeps every coin where you can see it, so on the days you feel like quitting, you can look at how full it already is.",
+  "simple_view": "Imagine you want to run all the way around the park without stopping. First you run to the first tree, then to the second tree, then halfway, then all the way. You don't run the whole park on the first day — you run a little farther every day. This project remembers every tree you reached, so you always know you're farther than yesterday.",
+  "grandma_view": "It's like tending a garden after a long winter. You don't shout at the soil — you water a little every day, you pull the weeds, and one morning there's a green shoot. Then another. By summer the garden feeds you. This project is the garden diary: what you did each day, what grew, and the morning you realized you felt strong again.",
+  "naya_view": "When a citizen picks this template, load its questions into the walk: mission asks what healthy means for them and why now; goal asks what the first finish line is — a race, a weight, a habit kept 30 days; vision asks what a normal week looks like when their body feels like theirs again. Keep their workouts, meals, weigh-ins, links, and people filed under the project. Never invent their health for them; only ask the questions and keep what they give you.",
+  "ai_view": "",
+  "machine_view": {
+   "sn": "SN-4845",
+   "title": "Health and Fitness",
+   "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/TEMPLATES/SN-4845/IB-SMART-NOTE-20261124-sn4845-health-and-fitness.md",
+   "truth_state": "CANDIDATE",
+   "lifecycle_state": "ACTIVE",
+   "machine_section": ""
+  },
+  "views_note": "Views derived 2026-11-30 from this note's published projection page sections at backfill time; derivation happened from the published page only — this capture remains a canonical reconstruction. The published page carries no WHAT-IT-ALL-MEANS section (six-note format); ai_view is left empty rather than synthesized."
+ },
+ "source": {
+  "ingestion": "canonical-reconstruction",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/TEMPLATES/SN-4845/IB-SMART-NOTE-20261124-sn4845-health-and-fitness.md",
+  "provenance_note": "backfilled from published projection by the door-obligation fixer (House-Fire Law cure, 2026-10-21); no runtime provenance invented",
+  "publishing_commit": "f2dad34e2f74974b4acdec965b10b4345db5277f"
+ },
+ "schema": "naya.smart-note-capture.v2",
+ "lifecycle_state": "ACTIVE"
+}

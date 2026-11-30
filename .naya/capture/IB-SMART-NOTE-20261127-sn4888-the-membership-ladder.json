@@ -1,0 +1,35 @@
+{
+ "smart_note_id": "SN-4888",
+ "intelligence": {
+  "title": "The Membership Ladder — Power 25, Pro 50, Max 100",
+  "intelligent_block_id": "IB-SMART-NOTE-20261127-sn4888-the-membership-ladder",
+  "smart_note_id": "SN-4888",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/27/VISION/SN-4888/IB-SMART-NOTE-20261127-sn4888-the-membership-ladder.md",
+  "ingest": "canonical-reconstruction",
+  "ingest_note": "Backfilled intake record. Published as Markdown projection without preserved runtime capture; the door write landed the page with no capture and no registry entry, skipping the door's same-push obligation. Capture generated mechanically from the published page only by tools/check_door_obligation.py --fix on 2026-11-30. No runtime provenance invented.",
+  "ingested_at": "2026-11-30",
+  "essence": "",
+  "human_view": "",
+  "simple_view": "Imagine three garden plots. The first is small and lovely, the second is big, the third has no fence at all — as much as you can grow. Each costs a little more, and each is clearly worth the step up.",
+  "grandma_view": "Dear, it is like three baskets at the market: the small one, the large one, and the one that holds everything. You pay for the size you need, and the biggest one is always the best bargain — that is how it is meant to be.",
+  "naya_view": "",
+  "ai_view": "",
+  "machine_view": {
+   "sn": "SN-4888",
+   "title": "The Membership Ladder — Power 25, Pro 50, Max 100",
+   "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/27/VISION/SN-4888/IB-SMART-NOTE-20261127-sn4888-the-membership-ladder.md",
+   "truth_state": "CANDIDATE",
+   "lifecycle_state": "ACTIVE",
+   "machine_section": ""
+  },
+  "views_note": "Views derived 2026-11-30 from this note's published projection page sections at backfill time; derivation happened from the published page only — this capture remains a canonical reconstruction. The published page carries no WHAT-IT-ALL-MEANS section (six-note format); ai_view is left empty rather than synthesized."
+ },
+ "source": {
+  "ingestion": "canonical-reconstruction",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/27/VISION/SN-4888/IB-SMART-NOTE-20261127-sn4888-the-membership-ladder.md",
+  "provenance_note": "backfilled from published projection by the door-obligation fixer (House-Fire Law cure, 2026-10-21); no runtime provenance invented",
+  "publishing_commit": "25c9ccce0e8ed62c95eb6da1259463eab644d576"
+ },
+ "schema": "naya.smart-note-capture.v2",
+ "lifecycle_state": "ACTIVE"
+}

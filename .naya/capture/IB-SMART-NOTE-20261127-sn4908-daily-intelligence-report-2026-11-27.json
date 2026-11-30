@@ -1,0 +1,35 @@
+{
+ "smart_note_id": "SN-4908",
+ "intelligence": {
+  "title": "Daily Intelligence Report — 2026-11-27",
+  "intelligent_block_id": "IB-SMART-NOTE-20261127-sn4908-daily-intelligence-report-2026-11-27",
+  "smart_note_id": "SN-4908",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/27/REPORT/SN-4908/IB-SMART-NOTE-20261127-sn4908-daily-intelligence-report-2026-11-27.md",
+  "ingest": "canonical-reconstruction",
+  "ingest_note": "Backfilled intake record. Published as Markdown projection without preserved runtime capture; the door write landed the page with no capture and no registry entry, skipping the door's same-push obligation. Capture generated mechanically from the published page only by tools/check_door_obligation.py --fix on 2026-11-30. No runtime provenance invented.",
+  "ingested_at": "2026-11-30",
+  "essence": "",
+  "human_view": "He spent the day looking at the work with his own eyes and saying plainly where each page was wrong — the Hub with no sidebar, the walkthrough that was nothing like what he asked for, the Messenger header saying his name three times — and then he gave the order that ties it all together: get every page aligned to one design, one brand, one family, and plug every Naya into the Vault before she works so nobody builds blind again. The machine had seven notes to sort and could not make a lesson of them, so the lesson was written by hand, and every ruling he gave is carried here in plain words. The report waits, as it must, until he can open it on the Hub himself.",
+  "simple_view": "Seven new notes came in today, all about making every page speak the same language. The sorting machine tried to squeeze them into one lesson and came back empty, so we wrote the lesson by hand instead. Then we read the whole day's diary and picked out everything he decided — twenty-one lessons — and we wait until he can see it on the big page.",
+  "grandma_view": "A loud day for lessons, dear — he looked at the work and told us exactly what was wrong, and that is a gift. The machine stumbled on the seven design notes, so we did the work by hand, the old way, and wrote it all down truly. We do not send it until he can open it and see it himself. That is how a good house behaves.",
+  "naya_view": "When the machine fails, the hand carries the day — never re-run the batch, never hide the failure, never invent a lesson to fill the silence. Carry his rulings verbatim, mark what is status and what is lesson, and hold the delivery until the report is live on the Hub. A checker pass is never a frame pass; his eye is the verdict. And from today, every Naya plugs into the Vault before she works — that is the habit that keeps the whole family aligned.",
+  "ai_view": "",
+  "machine_view": {
+   "sn": "SN-4908",
+   "title": "Daily Intelligence Report — 2026-11-27",
+   "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/27/REPORT/SN-4908/IB-SMART-NOTE-20261127-sn4908-daily-intelligence-report-2026-11-27.md",
+   "truth_state": "CANDIDATE",
+   "lifecycle_state": "ACTIVE",
+   "machine_section": ""
+  },
+  "views_note": "Views derived 2026-11-30 from this note's published projection page sections at backfill time; derivation happened from the published page only — this capture remains a canonical reconstruction. The published page carries no WHAT-IT-ALL-MEANS section (six-note format); ai_view is left empty rather than synthesized."
+ },
+ "source": {
+  "ingestion": "canonical-reconstruction",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/27/REPORT/SN-4908/IB-SMART-NOTE-20261127-sn4908-daily-intelligence-report-2026-11-27.md",
+  "provenance_note": "backfilled from published projection by the door-obligation fixer (House-Fire Law cure, 2026-10-21); no runtime provenance invented",
+  "publishing_commit": "39825608e66587c03b1596e4eedfb03e62db7549"
+ },
+ "schema": "naya.smart-note-capture.v2",
+ "lifecycle_state": "ACTIVE"
+}

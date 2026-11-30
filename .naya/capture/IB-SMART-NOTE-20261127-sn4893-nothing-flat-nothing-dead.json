@@ -1,0 +1,35 @@
+{
+ "smart_note_id": "SN-4893",
+ "intelligence": {
+  "title": "Nothing Flat, Nothing Dead — The Real Object Law",
+  "intelligent_block_id": "IB-SMART-NOTE-20261127-sn4893-nothing-flat-nothing-dead",
+  "smart_note_id": "SN-4893",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/27/DESIGN/SN-4893/IB-SMART-NOTE-20261127-sn4893-nothing-flat-nothing-dead.md",
+  "ingest": "canonical-reconstruction",
+  "ingest_note": "Backfilled intake record. Published as Markdown projection without preserved runtime capture; the door write landed the page with no capture and no registry entry, skipping the door's same-push obligation. Capture generated mechanically from the published page only by tools/check_door_obligation.py --fix on 2026-11-30. No runtime provenance invented.",
+  "ingested_at": "2026-11-30",
+  "essence": "",
+  "human_view": "",
+  "simple_view": "Imagine a toy crown made of real jewels versus a drawing of a crown. The drawing is flat — you cannot pick it up. Naya builds the real crown: it has weight, shine, and depth, and it moves when you touch it.",
+  "grandma_view": "Dear, a thing should feel like you could reach out and hold it. If it looks like a picture of a thing, it is not finished. Real things have depth, shadow, and light — and they answer when you touch them.",
+  "naya_view": "",
+  "ai_view": "",
+  "machine_view": {
+   "sn": "SN-4893",
+   "title": "Nothing Flat, Nothing Dead — The Real Object Law",
+   "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/27/DESIGN/SN-4893/IB-SMART-NOTE-20261127-sn4893-nothing-flat-nothing-dead.md",
+   "truth_state": "CANDIDATE",
+   "lifecycle_state": "ACTIVE",
+   "machine_section": ""
+  },
+  "views_note": "Views derived 2026-11-30 from this note's published projection page sections at backfill time; derivation happened from the published page only — this capture remains a canonical reconstruction. The published page carries no WHAT-IT-ALL-MEANS section (six-note format); ai_view is left empty rather than synthesized."
+ },
+ "source": {
+  "ingestion": "canonical-reconstruction",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/27/DESIGN/SN-4893/IB-SMART-NOTE-20261127-sn4893-nothing-flat-nothing-dead.md",
+  "provenance_note": "backfilled from published projection by the door-obligation fixer (House-Fire Law cure, 2026-10-21); no runtime provenance invented",
+  "publishing_commit": "533f70efc370c63225a279fddbe36e78c325bec6"
+ },
+ "schema": "naya.smart-note-capture.v2",
+ "lifecycle_state": "ACTIVE"
+}

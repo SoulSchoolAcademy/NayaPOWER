@@ -1,0 +1,35 @@
+{
+ "smart_note_id": "SN-4772",
+ "intelligence": {
+  "title": "Declare Who You Are",
+  "intelligent_block_id": "IB-SMART-NOTE-20261124-sn4772-declare-who-you-are",
+  "smart_note_id": "SN-4772",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/IDENTITY-AND-DECISION/SN-4772/IB-SMART-NOTE-20261124-sn4772-declare-who-you-are.md",
+  "ingest": "canonical-reconstruction",
+  "ingest_note": "Backfilled intake record. Published as Markdown projection without preserved runtime capture; the door write landed the page with no capture and no registry entry, skipping the door's same-push obligation. Capture generated mechanically from the published page only by tools/check_door_obligation.py --fix on 2026-11-30. No runtime provenance invented.",
+  "ingested_at": "2026-11-30",
+  "essence": "",
+  "human_view": "",
+  "simple_view": "Imagine you decide you are a kind person. You say it out loud: \"I am kind.\" Then, every time you have to choose, you ask: what would a kind person do? Not \"what did the rule book say?\" — but \"who did I say I am?\" The words you say about yourself decide what you do, even when no one wrote down a rule for that exact moment.",
+  "grandma_view": "It's like making a promise to yourself about the person you are. You don't need a rule for every situation, because you already know who you are — and who you are tells you what to do. When things get stuck, you don't ask \"what lesson covers this?\" You ask, \"what did I declare, and am I doing that right now?\" That question alone puts you back on the path.",
+  "naya_view": "",
+  "ai_view": "",
+  "machine_view": {
+   "sn": "SN-4772",
+   "title": "Declare Who You Are",
+   "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/IDENTITY-AND-DECISION/SN-4772/IB-SMART-NOTE-20261124-sn4772-declare-who-you-are.md",
+   "truth_state": "CANDIDATE",
+   "lifecycle_state": "ACTIVE",
+   "machine_section": ""
+  },
+  "views_note": "Views derived 2026-11-30 from this note's published projection page sections at backfill time; derivation happened from the published page only — this capture remains a canonical reconstruction. The published page carries no WHAT-IT-ALL-MEANS section (six-note format); ai_view is left empty rather than synthesized."
+ },
+ "source": {
+  "ingestion": "canonical-reconstruction",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/IDENTITY-AND-DECISION/SN-4772/IB-SMART-NOTE-20261124-sn4772-declare-who-you-are.md",
+  "provenance_note": "backfilled from published projection by the door-obligation fixer (House-Fire Law cure, 2026-10-21); no runtime provenance invented",
+  "publishing_commit": "76dba6a731840b0b1ccfd529ea3795511693aa61"
+ },
+ "schema": "naya.smart-note-capture.v2",
+ "lifecycle_state": "ACTIVE"
+}

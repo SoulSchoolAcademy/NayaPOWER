@@ -1,0 +1,35 @@
+{
+ "smart_note_id": "SN-4855",
+ "intelligence": {
+  "title": "Real Parts, Judged by the Touch",
+  "intelligent_block_id": "IB-SMART-NOTE-20261124-sn4855-real-parts-judged-by-the-touch",
+  "smart_note_id": "SN-4855",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/LESSON/SN-4855/IB-SMART-NOTE-20261124-sn4855-real-parts-judged-by-the-touch.md",
+  "ingest": "canonical-reconstruction",
+  "ingest_note": "Backfilled intake record. Published as Markdown projection without preserved runtime capture; the door write landed the page with no capture and no registry entry, skipping the door's same-push obligation. Capture generated mechanically from the published page only by tools/check_door_obligation.py --fix on 2026-11-30. No runtime provenance invented.",
+  "ingested_at": "2026-11-30",
+  "essence": "",
+  "human_view": "Think of a workshop where every tool hangs in one family, each one real in the hand — and the test of any new tool is whether you can pick it up. The keeper inspects every bench on a rhythm.",
+  "simple_view": "Use the real parts that already work. A thing must look real enough to pick up. If two things do the same job, make one from the best of both. Count honestly. Show the finished thing working where it belongs. Take only the lesson, never the letter.",
+  "grandma_view": "A good house keeps one set of real things, dear — never a picture of a hammer where a hammer should hang. You test a thing by holding it: if it does not feel real, it goes back. You count honestly, and you never call a room ready until you have stood in it yourself.",
+  "naya_view": "Inherit the family and the sources verbatim; record every supersession in the open. Keep machine language on the back and human language on the front. Harvest the passing surface as the mold. Gate every element on the pickup test and the restraint test. Diagnose before retrying, switch routes, own the pile.",
+  "ai_view": "",
+  "machine_view": {
+   "sn": "SN-4855",
+   "title": "Real Parts, Judged by the Touch",
+   "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/LESSON/SN-4855/IB-SMART-NOTE-20261124-sn4855-real-parts-judged-by-the-touch.md",
+   "truth_state": "CANDIDATE",
+   "lifecycle_state": "ACTIVE",
+   "machine_section": ""
+  },
+  "views_note": "Views derived 2026-11-30 from this note's published projection page sections at backfill time; derivation happened from the published page only — this capture remains a canonical reconstruction. The published page carries no WHAT-IT-ALL-MEANS section (six-note format); ai_view is left empty rather than synthesized."
+ },
+ "source": {
+  "ingestion": "canonical-reconstruction",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/LESSON/SN-4855/IB-SMART-NOTE-20261124-sn4855-real-parts-judged-by-the-touch.md",
+  "provenance_note": "backfilled from published projection by the door-obligation fixer (House-Fire Law cure, 2026-10-21); no runtime provenance invented",
+  "publishing_commit": "a317e81371513d3ed48adc1be5d3adac441a6121"
+ },
+ "schema": "naya.smart-note-capture.v2",
+ "lifecycle_state": "ACTIVE"
+}

@@ -1,0 +1,35 @@
+{
+ "smart_note_id": "SN-4784",
+ "intelligence": {
+  "title": "The Self-Check Law + The Captain Double-Checks",
+  "intelligent_block_id": "IB-SMART-NOTE-20261124-sn4784-self-check-law-captain-double-checks",
+  "smart_note_id": "SN-4784",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/PROOF/SN-4784/IB-SMART-NOTE-20261124-sn4784-self-check-law-captain-double-checks.md",
+  "ingest": "canonical-reconstruction",
+  "ingest_note": "Backfilled intake record. Published as Markdown projection without preserved runtime capture; the door write landed the page with no capture and no registry entry, skipping the door's same-push obligation. Capture generated mechanically from the published page only by tools/check_door_obligation.py --fix on 2026-11-30. No runtime provenance invented.",
+  "ingested_at": "2026-11-30",
+  "essence": "",
+  "human_view": "",
+  "simple_view": "Imagine you build a Lego castle and before you show it, you check it three times yourself: are all the pieces on? Is it standing straight? Did I follow the picture? Then your big sister checks it too. Only then do you put it on the shelf. Two pairs of eyes, three checks — that's how nothing wobbly gets through.",
+  "grandma_view": "Dear, it's like sending a letter. You read it over once, then again, then a third time — and you answer, in writing, whether it's true, whether it's complete, whether it's ready. Then someone you trust reads it too. Only then does it go in the post. Nothing slips out unchecked.",
+  "naya_view": "",
+  "ai_view": "",
+  "machine_view": {
+   "sn": "SN-4784",
+   "title": "The Self-Check Law + The Captain Double-Checks",
+   "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/PROOF/SN-4784/IB-SMART-NOTE-20261124-sn4784-self-check-law-captain-double-checks.md",
+   "truth_state": "CANDIDATE",
+   "lifecycle_state": "ACTIVE",
+   "machine_section": ""
+  },
+  "views_note": "Views derived 2026-11-30 from this note's published projection page sections at backfill time; derivation happened from the published page only — this capture remains a canonical reconstruction. The published page carries no WHAT-IT-ALL-MEANS section (six-note format); ai_view is left empty rather than synthesized."
+ },
+ "source": {
+  "ingestion": "canonical-reconstruction",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/PROOF/SN-4784/IB-SMART-NOTE-20261124-sn4784-self-check-law-captain-double-checks.md",
+  "provenance_note": "backfilled from published projection by the door-obligation fixer (House-Fire Law cure, 2026-10-21); no runtime provenance invented",
+  "publishing_commit": "76dba6a731840b0b1ccfd529ea3795511693aa61"
+ },
+ "schema": "naya.smart-note-capture.v2",
+ "lifecycle_state": "ACTIVE"
+}

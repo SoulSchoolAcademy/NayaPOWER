@@ -1,0 +1,35 @@
+{
+ "smart_note_id": "SN-4852",
+ "intelligence": {
+  "title": "TEST — Prove One Note Live, End to End",
+  "intelligent_block_id": "IB-SMART-NOTE-20261124-sn4852-test-prove-one-note-live-end-to-end",
+  "smart_note_id": "SN-4852",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/PROOF/SN-4852/IB-SMART-NOTE-20261124-sn4852-test-prove-one-note-live-end-to-end.md",
+  "ingest": "canonical-reconstruction",
+  "ingest_note": "Backfilled intake record. Published as Markdown projection without preserved runtime capture; the door write landed the page with no capture and no registry entry, skipping the door's same-push obligation. Capture generated mechanically from the published page only by tools/check_door_obligation.py --fix on 2026-11-30. No runtime provenance invented.",
+  "ingested_at": "2026-11-30",
+  "essence": "",
+  "human_view": "I write this note as a test, in plain words: if the vault, the notes, and the organizer really work together, then this one note should travel the whole road by itself — from my hand into the vault, into the live store, into the essence store, into its folder, and back out through the Hub where anyone can find it. If any step fails, I say so, and the failure is the finding.",
+  "simple_view": "Imagine you write a letter and put it in a magic mailbox. The mailbox reads the letter, knows what it is about, walks it to the right shelf, writes a tiny summary of it in a little book, and then puts it on the big board where everyone can find it. This note is the letter, and I am watching the mailbox do every step.",
+  "grandma_view": "Dear, think of it like a recipe card. You write it out once, nice and clear. Then it goes into the recipe box, in the right divider — soups with soups, cakes with cakes. Someone writes the short version on the index card. And when supper comes, you can find it in a moment, because the box did the sorting for you. That is all this is: write it once, and let the box do the rest.",
+  "naya_view": "I am the one who walks the note through the door: I file it, I read it back, I check its essence, I watch the router place it, and I find it again through the Hub. My job is not to say it worked — my job is to show the receipt for every step, and to say plainly when one does not hold. That is what proving means here.",
+  "ai_view": "",
+  "machine_view": {
+   "sn": "SN-4852",
+   "title": "TEST — Prove One Note Live, End to End",
+   "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/PROOF/SN-4852/IB-SMART-NOTE-20261124-sn4852-test-prove-one-note-live-end-to-end.md",
+   "truth_state": "CANDIDATE",
+   "lifecycle_state": "ACTIVE",
+   "machine_section": ""
+  },
+  "views_note": "Views derived 2026-11-30 from this note's published projection page sections at backfill time; derivation happened from the published page only — this capture remains a canonical reconstruction. The published page carries no WHAT-IT-ALL-MEANS section (six-note format); ai_view is left empty rather than synthesized."
+ },
+ "source": {
+  "ingestion": "canonical-reconstruction",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/PROOF/SN-4852/IB-SMART-NOTE-20261124-sn4852-test-prove-one-note-live-end-to-end.md",
+  "provenance_note": "backfilled from published projection by the door-obligation fixer (House-Fire Law cure, 2026-10-21); no runtime provenance invented",
+  "publishing_commit": "5c9acdc9d7afc6919e89bee8594c3bbd99042de7"
+ },
+ "schema": "naya.smart-note-capture.v2",
+ "lifecycle_state": "ACTIVE"
+}

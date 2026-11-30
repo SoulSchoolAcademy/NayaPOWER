@@ -1,0 +1,35 @@
+{
+ "smart_note_id": "SN-4849",
+ "intelligence": {
+  "title": "Career",
+  "intelligent_block_id": "IB-SMART-NOTE-20261124-sn4849-career",
+  "smart_note_id": "SN-4849",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/TEMPLATES/SN-4849/IB-SMART-NOTE-20261124-sn4849-career.md",
+  "ingest": "canonical-reconstruction",
+  "ingest_note": "Backfilled intake record. Published as Markdown projection without preserved runtime capture; the door write landed the page with no capture and no registry entry, skipping the door's same-push obligation. Capture generated mechanically from the published page only by tools/check_door_obligation.py --fix on 2026-11-30. No runtime provenance invented.",
+  "ingested_at": "2026-11-30",
+  "essence": "",
+  "human_view": "Think of building a bridge to a job you want. You can't jump the river — you lay one plank, then another, and each plank is a proof: a skill learned, a piece of work done, a person who will say you're good. This project keeps the planks in order, so when the bridge is finished, you can walk across it into the work you want.",
+  "simple_view": "Imagine you want to be the goalie on the football team. First you practice catching, then you play in a small game, then the coach sees you, then you get the shirt. You don't get the shirt by wishing — you get it by showing you can do it, again and again. This project remembers every save, so the coach can see them all.",
+  "grandma_view": "It's like earning your place at the table. You don't demand a seat — you bring a dish, then another, and people start to say, \"She always brings the good bread.\" One day there's a chair with your name on it. This project keeps your dishes: the work you did, the people you helped, and the day someone offered you the chair.",
+  "naya_view": "When a citizen picks this template, load its questions into the walk: mission asks what work they want to be doing and why that work; goal asks what the first proof is — the application sent, the interview, the portfolio piece; vision asks what their week looks like when they're doing the work they want. Keep their applications, interviews, portfolio pieces, links, and people filed under the project. Never invent their career for them; only ask the questions and keep what they give you.",
+  "ai_view": "",
+  "machine_view": {
+   "sn": "SN-4849",
+   "title": "Career",
+   "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/TEMPLATES/SN-4849/IB-SMART-NOTE-20261124-sn4849-career.md",
+   "truth_state": "CANDIDATE",
+   "lifecycle_state": "ACTIVE",
+   "machine_section": ""
+  },
+  "views_note": "Views derived 2026-11-30 from this note's published projection page sections at backfill time; derivation happened from the published page only — this capture remains a canonical reconstruction. The published page carries no WHAT-IT-ALL-MEANS section (six-note format); ai_view is left empty rather than synthesized."
+ },
+ "source": {
+  "ingestion": "canonical-reconstruction",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/TEMPLATES/SN-4849/IB-SMART-NOTE-20261124-sn4849-career.md",
+  "provenance_note": "backfilled from published projection by the door-obligation fixer (House-Fire Law cure, 2026-10-21); no runtime provenance invented",
+  "publishing_commit": "a956e6b293764936dce3f33e66c470b4afb40183"
+ },
+ "schema": "naya.smart-note-capture.v2",
+ "lifecycle_state": "ACTIVE"
+}

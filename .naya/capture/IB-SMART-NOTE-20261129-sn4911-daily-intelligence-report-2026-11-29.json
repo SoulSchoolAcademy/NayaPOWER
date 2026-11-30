@@ -1,0 +1,35 @@
+{
+ "smart_note_id": "SN-4911",
+ "intelligence": {
+  "title": "Daily Intelligence Report — 2026-11-29",
+  "intelligent_block_id": "IB-SMART-NOTE-20261129-sn4911-daily-intelligence-report-2026-11-29",
+  "smart_note_id": "SN-4911",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/29/REPORT/SN-4911/IB-SMART-NOTE-20261129-sn4911-daily-intelligence-report-2026-11-29.md",
+  "ingest": "canonical-reconstruction",
+  "ingest_note": "Backfilled intake record. Published as Markdown projection without preserved runtime capture; the door write landed the page with no capture and no registry entry, skipping the door's same-push obligation. Capture generated mechanically from the published page only by tools/check_door_obligation.py --fix on 2026-11-30. No runtime provenance invented.",
+  "ingested_at": "2026-11-30",
+  "essence": "",
+  "human_view": "He spent the day in voice calls, looking at the work with his own eyes and correcting it in plain words — seven pages that went from seven to three because the locked family was skipped, a Dashboard maker fired on the spot, pink where purple belongs, flat buttons where real objects belong, a screenshot pasted in where a logo belongs. And then he gave the order that ties the day together: do everything live, all the time, no staging — done means live, right away — and never choose fast over right ever again. The notes were quiet today; his voice was not.",
+  "simple_view": "No new smart notes arrived today, so the sorting machine had nothing to sort. But the boss spent the day telling us exactly what to fix — do it live, not on a practice page; use only the pieces we already made; make the N sit on the marble ball and never spin — and we wrote all of it down. We wait until he can see this report on the big page before we hand it to him.",
+  "grandma_view": "A quiet day for notes, dear, and a loud day for lessons. He looked at the work and told us plainly: put it live right away, stop making new things when the good ones already exist, and never pick fast over right again — a picture of the logo is not the logo. We wrote every word down truly, and we do not send it until he can open it and see it himself. That is how a good house behaves.",
+  "naya_view": "When no notes come in, the day is still distilled — from his rulings, not from notes. Carry his words plainly, mark what is status and what is lesson, and hold the delivery until the report is live on the Hub. A checker pass is never the verdict; his eye is. And from today, everything goes live the moment it is done — no staging, no waiting on a word already given.",
+  "ai_view": "",
+  "machine_view": {
+   "sn": "SN-4911",
+   "title": "Daily Intelligence Report — 2026-11-29",
+   "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/29/REPORT/SN-4911/IB-SMART-NOTE-20261129-sn4911-daily-intelligence-report-2026-11-29.md",
+   "truth_state": "CANDIDATE",
+   "lifecycle_state": "ACTIVE",
+   "machine_section": ""
+  },
+  "views_note": "Views derived 2026-11-30 from this note's published projection page sections at backfill time; derivation happened from the published page only — this capture remains a canonical reconstruction. The published page carries no WHAT-IT-ALL-MEANS section (six-note format); ai_view is left empty rather than synthesized."
+ },
+ "source": {
+  "ingestion": "canonical-reconstruction",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/29/REPORT/SN-4911/IB-SMART-NOTE-20261129-sn4911-daily-intelligence-report-2026-11-29.md",
+  "provenance_note": "backfilled from published projection by the door-obligation fixer (House-Fire Law cure, 2026-10-21); no runtime provenance invented",
+  "publishing_commit": "7537e41b555db8afe0dbc3260ac9e24cf3d0f82c"
+ },
+ "schema": "naya.smart-note-capture.v2",
+ "lifecycle_state": "ACTIVE"
+}

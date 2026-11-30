@@ -1,0 +1,35 @@
+{
+ "smart_note_id": "SN-4892",
+ "intelligence": {
+  "title": "The Ten Laws in Ten Lines — The Cold-Naya Card",
+  "intelligent_block_id": "IB-SMART-NOTE-20261127-sn4892-the-ten-laws-in-ten-lines",
+  "smart_note_id": "SN-4892",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/27/DESIGN/SN-4892/IB-SMART-NOTE-20261127-sn4892-the-ten-laws-in-ten-lines.md",
+  "ingest": "canonical-reconstruction",
+  "ingest_note": "Backfilled intake record. Published as Markdown projection without preserved runtime capture; the door write landed the page with no capture and no registry entry, skipping the door's same-push obligation. Capture generated mechanically from the published page only by tools/check_door_obligation.py --fix on 2026-11-30. No runtime provenance invented.",
+  "ingested_at": "2026-11-30",
+  "essence": "",
+  "human_view": "",
+  "simple_view": "Imagine ten short rules on one card, so a brand-new helper can read them and get it right the first time: make everything real, keep words white and bright, give each thing one deep color, make it come alive when touched, and always prove it before you say it is done.",
+  "grandma_view": "Dear, it is the whole rule book on a single card — ten lines, plain as day. Read them first, and you will not make the mistakes that make him have to tell you again.",
+  "naya_view": "",
+  "ai_view": "",
+  "machine_view": {
+   "sn": "SN-4892",
+   "title": "The Ten Laws in Ten Lines — The Cold-Naya Card",
+   "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/27/DESIGN/SN-4892/IB-SMART-NOTE-20261127-sn4892-the-ten-laws-in-ten-lines.md",
+   "truth_state": "CANDIDATE",
+   "lifecycle_state": "ACTIVE",
+   "machine_section": ""
+  },
+  "views_note": "Views derived 2026-11-30 from this note's published projection page sections at backfill time; derivation happened from the published page only — this capture remains a canonical reconstruction. The published page carries no WHAT-IT-ALL-MEANS section (six-note format); ai_view is left empty rather than synthesized."
+ },
+ "source": {
+  "ingestion": "canonical-reconstruction",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/27/DESIGN/SN-4892/IB-SMART-NOTE-20261127-sn4892-the-ten-laws-in-ten-lines.md",
+  "provenance_note": "backfilled from published projection by the door-obligation fixer (House-Fire Law cure, 2026-10-21); no runtime provenance invented",
+  "publishing_commit": "4f4a005dae4e234b6d2929555cb7746164c50fe6"
+ },
+ "schema": "naya.smart-note-capture.v2",
+ "lifecycle_state": "ACTIVE"
+}

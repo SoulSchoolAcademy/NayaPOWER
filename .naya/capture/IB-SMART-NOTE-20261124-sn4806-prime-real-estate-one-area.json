@@ -1,0 +1,35 @@
+{
+ "smart_note_id": "SN-4806",
+ "intelligence": {
+  "title": "Prime Real Estate + One Area",
+  "intelligent_block_id": "IB-SMART-NOTE-20261124-sn4806-prime-real-estate-one-area",
+  "smart_note_id": "SN-4806",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/DESIGN/SN-4806/IB-SMART-NOTE-20261124-sn4806-prime-real-estate-one-area.md",
+  "ingest": "canonical-reconstruction",
+  "ingest_note": "Backfilled intake record. Published as Markdown projection without preserved runtime capture; the door write landed the page with no capture and no registry entry, skipping the door's same-push obligation. Capture generated mechanically from the published page only by tools/check_door_obligation.py --fix on 2026-11-30. No runtime provenance invented.",
+  "ingested_at": "2026-11-30",
+  "essence": "",
+  "human_view": "",
+  "simple_view": "Imagine you bought a big piece of land to build a house, but you only built on one little corner and left the rest empty and bare. That would be silly — you bought the whole land, so build on the whole land! And imagine all the rooms of your house in one house, not one room here, one room across town, and one room somewhere else. One house, all the rooms together. That's what a page should be.",
+  "grandma_view": "Think of a home that is lived in — every room full, warm, and used, nothing empty, nothing bare. And think of everything you need in one place: the kitchen, the table, the cups, all together in one room, not scattered across the neighbourhood. A page should feel like that home: full, alive, and all in one place.",
+  "naya_view": "",
+  "ai_view": "",
+  "machine_view": {
+   "sn": "SN-4806",
+   "title": "Prime Real Estate + One Area",
+   "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/DESIGN/SN-4806/IB-SMART-NOTE-20261124-sn4806-prime-real-estate-one-area.md",
+   "truth_state": "CANDIDATE",
+   "lifecycle_state": "ACTIVE",
+   "machine_section": ""
+  },
+  "views_note": "Views derived 2026-11-30 from this note's published projection page sections at backfill time; derivation happened from the published page only — this capture remains a canonical reconstruction. The published page carries no WHAT-IT-ALL-MEANS section (six-note format); ai_view is left empty rather than synthesized."
+ },
+ "source": {
+  "ingestion": "canonical-reconstruction",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/DESIGN/SN-4806/IB-SMART-NOTE-20261124-sn4806-prime-real-estate-one-area.md",
+  "provenance_note": "backfilled from published projection by the door-obligation fixer (House-Fire Law cure, 2026-10-21); no runtime provenance invented",
+  "publishing_commit": "76dba6a731840b0b1ccfd529ea3795511693aa61"
+ },
+ "schema": "naya.smart-note-capture.v2",
+ "lifecycle_state": "ACTIVE"
+}

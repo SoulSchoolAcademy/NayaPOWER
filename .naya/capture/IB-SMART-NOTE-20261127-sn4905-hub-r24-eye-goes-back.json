@@ -1,0 +1,35 @@
+{
+ "smart_note_id": "SN-4905",
+ "intelligence": {
+  "title": "Hub R24 — His Eye Goes Back",
+  "intelligent_block_id": "IB-SMART-NOTE-20261127-sn4905-hub-r24-eye-goes-back",
+  "smart_note_id": "SN-4905",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/27/DESIGN/SN-4905/IB-SMART-NOTE-20261127-sn4905-hub-r24-eye-goes-back.md",
+  "ingest": "canonical-reconstruction",
+  "ingest_note": "Backfilled intake record. Published as Markdown projection without preserved runtime capture; the door write landed the page with no capture and no registry entry, skipping the door's same-push obligation. Capture generated mechanically from the published page only by tools/check_door_obligation.py --fix on 2026-11-30. No runtime provenance invented.",
+  "ingested_at": "2026-11-30",
+  "essence": "",
+  "human_view": "",
+  "simple_view": "Imagine you build a puppet theatre and the checker says every string is tied right — and then the person watching says, I cannot see the stage. Both are telling the truth. The strings can be right and the stage still be hidden. R23 was that theatre.",
+  "grandma_view": "You know how a dress can measure perfectly on the table and still not fit the person wearing it? The checker measured the dress. His eye is the person wearing it. R23 measured fine and did not fit.",
+  "naya_view": "",
+  "ai_view": "",
+  "machine_view": {
+   "sn": "SN-4905",
+   "title": "Hub R24 — His Eye Goes Back",
+   "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/27/DESIGN/SN-4905/IB-SMART-NOTE-20261127-sn4905-hub-r24-eye-goes-back.md",
+   "truth_state": "CANDIDATE",
+   "lifecycle_state": "ACTIVE",
+   "machine_section": ""
+  },
+  "views_note": "Views derived 2026-11-30 from this note's published projection page sections at backfill time; derivation happened from the published page only — this capture remains a canonical reconstruction. The published page carries no WHAT-IT-ALL-MEANS section (six-note format); ai_view is left empty rather than synthesized."
+ },
+ "source": {
+  "ingestion": "canonical-reconstruction",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/27/DESIGN/SN-4905/IB-SMART-NOTE-20261127-sn4905-hub-r24-eye-goes-back.md",
+  "provenance_note": "backfilled from published projection by the door-obligation fixer (House-Fire Law cure, 2026-10-21); no runtime provenance invented",
+  "publishing_commit": "d6dc1e0632548a6294bf010da56245e9920f6d70"
+ },
+ "schema": "naya.smart-note-capture.v2",
+ "lifecycle_state": "ACTIVE"
+}

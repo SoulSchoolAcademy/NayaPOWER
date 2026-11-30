@@ -1,0 +1,35 @@
+{
+ "smart_note_id": "SN-4861",
+ "intelligence": {
+  "title": "One Catalog, One Scale, Phone First",
+  "intelligent_block_id": "IB-SMART-NOTE-20261124-sn4861-one-catalog-one-scale-phone-first",
+  "smart_note_id": "SN-4861",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/LESSON/SN-4861/IB-SMART-NOTE-20261124-sn4861-one-catalog-one-scale-phone-first.md",
+  "ingest": "canonical-reconstruction",
+  "ingest_note": "Backfilled intake record. Published as Markdown projection without preserved runtime capture; the door write landed the page with no capture and no registry entry, skipping the door's same-push obligation. Capture generated mechanically from the published page only by tools/check_door_obligation.py --fix on 2026-11-30. No runtime provenance invented.",
+  "ingested_at": "2026-11-30",
+  "essence": "",
+  "human_view": "Think of a book made by one master printer: every word the same clear size, the ink never gray, never faint. The pictures do the talking, each built the same way, lit from the same window, measured against one perfect jewel. The book opens a little at a time, and it always fits in your hand.",
+  "simple_view": "Use the same sizes for words everywhere. White words, never gray. Let pictures do the talking, not lots of words. Build every picture the same way, lit from the top-left. Glow goes behind, never on top. Show three short boards, then a button. Make it for the phone first.",
+  "grandma_view": "A good page is like a good letter, dear — the words are the same clear size everywhere, white and easy to read, never gray and faint, and there are only as many as you need. Each picture is made the same careful way, lit from the same window, and judged against one perfect jewel.",
+  "naya_view": "Use only the three sizes — 25, 19, 17 — white first, never gray, wisdom white in quotation marks. Cut words until only the ones that must be there remain. Build every object in three layers from the catalog of eight, one light top-left. Measure all art against the emblem; the N is always the glowing red ball with the golden N. Put glow behind and around, never over the face. Break text into boards of three sentences, three boards then a button — even legal pages. Design at phone width first. Guide every page step by step, and fit every screen whole.",
+  "ai_view": "",
+  "machine_view": {
+   "sn": "SN-4861",
+   "title": "One Catalog, One Scale, Phone First",
+   "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/LESSON/SN-4861/IB-SMART-NOTE-20261124-sn4861-one-catalog-one-scale-phone-first.md",
+   "truth_state": "CANDIDATE",
+   "lifecycle_state": "ACTIVE",
+   "machine_section": ""
+  },
+  "views_note": "Views derived 2026-11-30 from this note's published projection page sections at backfill time; derivation happened from the published page only — this capture remains a canonical reconstruction. The published page carries no WHAT-IT-ALL-MEANS section (six-note format); ai_view is left empty rather than synthesized."
+ },
+ "source": {
+  "ingestion": "canonical-reconstruction",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/LESSON/SN-4861/IB-SMART-NOTE-20261124-sn4861-one-catalog-one-scale-phone-first.md",
+  "provenance_note": "backfilled from published projection by the door-obligation fixer (House-Fire Law cure, 2026-10-21); no runtime provenance invented",
+  "publishing_commit": "806bdb04a2b348d6fdcf40904f1db60fb6e005af"
+ },
+ "schema": "naya.smart-note-capture.v2",
+ "lifecycle_state": "ACTIVE"
+}

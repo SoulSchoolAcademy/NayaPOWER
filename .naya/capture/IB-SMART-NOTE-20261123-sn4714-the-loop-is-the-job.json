@@ -1,0 +1,35 @@
+{
+ "smart_note_id": "SN-4714",
+ "intelligence": {
+  "title": "The Loop Is the Job",
+  "intelligent_block_id": "IB-SMART-NOTE-20261123-sn4714-the-loop-is-the-job",
+  "smart_note_id": "SN-4714",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/23/LESSON/SN-4714/IB-SMART-NOTE-20261123-sn4714-the-loop-is-the-job.md",
+  "ingest": "canonical-reconstruction",
+  "ingest_note": "Backfilled intake record. Published as Markdown projection without preserved runtime capture; the door write landed the page with no capture and no registry entry, skipping the door's same-push obligation. Capture generated mechanically from the published page only by tools/check_door_obligation.py --fix on 2026-11-30. No runtime provenance invented.",
+  "ingested_at": "2026-11-30",
+  "essence": "",
+  "human_view": "Think of a workshop that never closes. Every day it makes something useful, writes down how, teaches everyone, and the teaching makes the next day's work better. The workshop has one front door where every book is stamped and chained to the one before it — climb in a window and the stitching breaks where everyone can see. And once a day the workshop counts itself honestly: what is done, what is stuck, what is next — in plain numbers, no polish.",
+  "simple_view": "Make good things, show your friends how, get smarter together, make even better things — and never stop. Every new book goes through the front desk to get stamped, and each stamp is tied to the one before it with a knot, so a sneaky book is spotted right away. And every day we count honestly: how are we doing, really? Five out of ten — and here is exactly why.",
+  "grandma_view": "It is the oldest wisdom, dear: a household that works with its hands and teaches what it learns never goes poor in goods or sense. The library keeps its front desk honest — every book stamped, each entry tied to the last, so nothing slips in the back way. And a household that tells itself the truth about how it is doing, plainly and every day, is a household that can get better. Five out of ten is not a scolding; it is a true count, and a true count is where better begins.",
+  "naya_view": "Run every cycle as the full loop: produce a verified outcome, share the intelligence through the publish-note door the same pass, let the sharing change a later decision, and produce again at the raised bar. Name a cycle missing the share step as a loop break, not a completed cycle. Seal filing at the writer's side: mint receipts only inside the door, verify the chain on every run, make the landing gate required, and let the backstop make bypasses invisible. Tell the record honestly — the verdict, the stuck count, the owed verifications — and answer the fourteen questions in every daily report, not when asked.",
+  "ai_view": "",
+  "machine_view": {
+   "sn": "SN-4714",
+   "title": "The Loop Is the Job",
+   "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/23/LESSON/SN-4714/IB-SMART-NOTE-20261123-sn4714-the-loop-is-the-job.md",
+   "truth_state": "CANDIDATE",
+   "lifecycle_state": "ACTIVE",
+   "machine_section": ""
+  },
+  "views_note": "Views derived 2026-11-30 from this note's published projection page sections at backfill time; derivation happened from the published page only — this capture remains a canonical reconstruction. The published page carries no WHAT-IT-ALL-MEANS section (six-note format); ai_view is left empty rather than synthesized."
+ },
+ "source": {
+  "ingestion": "canonical-reconstruction",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/23/LESSON/SN-4714/IB-SMART-NOTE-20261123-sn4714-the-loop-is-the-job.md",
+  "provenance_note": "backfilled from published projection by the door-obligation fixer (House-Fire Law cure, 2026-10-21); no runtime provenance invented",
+  "publishing_commit": "85a4672f7d0c6af19f38869875e667057c324eb8"
+ },
+ "schema": "naya.smart-note-capture.v2",
+ "lifecycle_state": "ACTIVE"
+}

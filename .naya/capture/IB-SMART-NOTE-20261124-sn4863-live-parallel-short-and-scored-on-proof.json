@@ -1,0 +1,35 @@
+{
+ "smart_note_id": "SN-4863",
+ "intelligence": {
+  "title": "Live, Parallel, Short, and Scored on Proof",
+  "intelligent_block_id": "IB-SMART-NOTE-20261124-sn4863-live-parallel-short-and-scored-on-proof",
+  "smart_note_id": "SN-4863",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/LESSON/SN-4863/IB-SMART-NOTE-20261124-sn4863-live-parallel-short-and-scored-on-proof.md",
+  "ingest": "canonical-reconstruction",
+  "ingest_note": "Backfilled intake record. Published as Markdown projection without preserved runtime capture; the door write landed the page with no capture and no registry entry, skipping the door's same-push obligation. Capture generated mechanically from the published page only by tools/check_door_obligation.py --fix on 2026-11-30. No runtime provenance invented.",
+  "ingested_at": "2026-11-30",
+  "essence": "",
+  "human_view": "A kitchen that runs like a good restaurant: every cook works at once, on a different dish, and the plates come out continuously, never all at the end of a long silent wait. One cook per dish — nobody doubles up on the same pot. The riskiest dish is tasted first, so a bad one is caught in minutes. The score on the wall is not how many cooks were busy, but how many plates reached the table, finished and right.",
+  "simple_view": "Work fast, all together, and never take more than an hour. If someone is already working on a page, don't start a second person on the same page. Check the hardest part first — if it's broken, stop right there. Count only the work that is finished and proved, not how busy everyone looked. Wake up only when something really changed. If the same thing breaks three times, stop and fix the cause. When he asks what's going on, say what's ready, what's still building, and what needs his eyes.",
+  "grandma_view": "A good kitchen, dear, works all at once and never keeps you waiting all day for your supper. One cook to a pot, the plates coming out steady, and the hardest dish tasted first so a mistake is caught early. The score isn't how busy the kitchen looked — it's how many plates reached the table, done right. Keep it tidy, keep it small, and only wake the cook when there's something to cook.",
+  "naya_view": "Keep rounds short: twenty minutes is normal, an hour is the ceiling, and a round with no version in an hour stages what exists. Dispatch all pieces in parallel, different seats, same time. Before dispatching, check the live rounds for that file — if one is running, stand down. Score every hour on verified completions, not dispatches. Check the riskiest change first and stop the round there if it fails. Give each seat only its layer, replace timers with hooks that wake on change, kill schedules that finish nothing, and stop a job that fails the same way three times until its cause is fixed. Answer every status in three parts — what's in, what's done, what needs checking. Craft dictation into the finished version in his voice, keeping his operative words exact. Read every public word before it goes live.",
+  "ai_view": "",
+  "machine_view": {
+   "sn": "SN-4863",
+   "title": "Live, Parallel, Short, and Scored on Proof",
+   "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/LESSON/SN-4863/IB-SMART-NOTE-20261124-sn4863-live-parallel-short-and-scored-on-proof.md",
+   "truth_state": "CANDIDATE",
+   "lifecycle_state": "ACTIVE",
+   "machine_section": ""
+  },
+  "views_note": "Views derived 2026-11-30 from this note's published projection page sections at backfill time; derivation happened from the published page only — this capture remains a canonical reconstruction. The published page carries no WHAT-IT-ALL-MEANS section (six-note format); ai_view is left empty rather than synthesized."
+ },
+ "source": {
+  "ingestion": "canonical-reconstruction",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/LESSON/SN-4863/IB-SMART-NOTE-20261124-sn4863-live-parallel-short-and-scored-on-proof.md",
+  "provenance_note": "backfilled from published projection by the door-obligation fixer (House-Fire Law cure, 2026-10-21); no runtime provenance invented",
+  "publishing_commit": "d27b208c935f446c1b42dfa04616ef995be3b78b"
+ },
+ "schema": "naya.smart-note-capture.v2",
+ "lifecycle_state": "ACTIVE"
+}

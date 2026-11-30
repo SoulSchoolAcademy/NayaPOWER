@@ -1,0 +1,35 @@
+{
+ "smart_note_id": "SN-4846",
+ "intelligence": {
+  "title": "Money",
+  "intelligent_block_id": "IB-SMART-NOTE-20261124-sn4846-money",
+  "smart_note_id": "SN-4846",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/TEMPLATES/SN-4846/IB-SMART-NOTE-20261124-sn4846-money.md",
+  "ingest": "canonical-reconstruction",
+  "ingest_note": "Backfilled intake record. Published as Markdown projection without preserved runtime capture; the door write landed the page with no capture and no registry entry, skipping the door's same-push obligation. Capture generated mechanically from the published page only by tools/check_door_obligation.py --fix on 2026-11-30. No runtime provenance invented.",
+  "ingested_at": "2026-11-30",
+  "essence": "",
+  "human_view": "Think of a leaky bucket. You keep pouring water in and it never fills, because there's a hole at the bottom. The first job isn't pouring faster — it's finding the hole. Then the bucket starts to hold water, and one day it's full. This project finds the hole with you: where the money goes, what you can close, and the day the bucket finally holds.",
+  "simple_view": "Imagine you get pocket money every week and you want a bicycle. If you spend it all on sweets, the bicycle never comes. If you put one coin in a jar every week, the jar fills, and one day you ride the bicycle home. This project is the jar: every coin in, every coin out, and the day you can see the bicycle getting closer.",
+  "grandma_view": "It's like paying off the house, one payment at a time. Nobody pays it off in a day — you pay a little every month, and the pile of what you owe gets smaller and smaller, until one day the house is yours. This project is the payment book: what you owe, what you paid, and how much smaller the pile is than it was.",
+  "naya_view": "When a citizen picks this template, load its questions into the walk: mission asks what money needs to DO for them first — get out of debt, save, earn; goal asks what the first number is that proves it — debt gone, savings kept, first dollar earned online; vision asks what life looks like when money stops being the worry. Keep their budget, bills, earnings, links, and people filed under the project. Never invent their money for them; only ask the questions and keep what they give you.",
+  "ai_view": "",
+  "machine_view": {
+   "sn": "SN-4846",
+   "title": "Money",
+   "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/TEMPLATES/SN-4846/IB-SMART-NOTE-20261124-sn4846-money.md",
+   "truth_state": "CANDIDATE",
+   "lifecycle_state": "ACTIVE",
+   "machine_section": ""
+  },
+  "views_note": "Views derived 2026-11-30 from this note's published projection page sections at backfill time; derivation happened from the published page only — this capture remains a canonical reconstruction. The published page carries no WHAT-IT-ALL-MEANS section (six-note format); ai_view is left empty rather than synthesized."
+ },
+ "source": {
+  "ingestion": "canonical-reconstruction",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/TEMPLATES/SN-4846/IB-SMART-NOTE-20261124-sn4846-money.md",
+  "provenance_note": "backfilled from published projection by the door-obligation fixer (House-Fire Law cure, 2026-10-21); no runtime provenance invented",
+  "publishing_commit": "193696f89a58b55d0510bb1266da701fb909e90d"
+ },
+ "schema": "naya.smart-note-capture.v2",
+ "lifecycle_state": "ACTIVE"
+}

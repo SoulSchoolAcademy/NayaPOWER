@@ -1,0 +1,35 @@
+{
+ "smart_note_id": "SN-4774",
+ "intelligence": {
+  "title": "A Lesson Counts Only When a Future Decision Changes",
+  "intelligent_block_id": "IB-SMART-NOTE-20261124-sn4774-a-lesson-counts-only-when-a-future-decision-changes",
+  "smart_note_id": "SN-4774",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/IDENTITY-AND-DECISION/SN-4774/IB-SMART-NOTE-20261124-sn4774-a-lesson-counts-only-when-a-future-decision-changes.md",
+  "ingest": "canonical-reconstruction",
+  "ingest_note": "Backfilled intake record. Published as Markdown projection without preserved runtime capture; the door write landed the page with no capture and no registry entry, skipping the door's same-push obligation. Capture generated mechanically from the published page only by tools/check_door_obligation.py --fix on 2026-11-30. No runtime provenance invented.",
+  "ingested_at": "2026-11-30",
+  "essence": "",
+  "human_view": "",
+  "simple_view": "Imagine you touch a hot stove and learn \"hot stoves burn.\" If the next day you touch the stove again, did you really learn? No — you just wrote it down. You only learned it when the next day you keep your hand away. A lesson is only real when it changes what you do next time.",
+  "grandma_view": "It's like writing a recipe note that says \"don't forget the salt.\" If the next time you cook, you still forget the salt, the note didn't teach you anything — it just sat in the book. The lesson only counts when the next meal tastes right because you remembered. Filing is not learning. Changed behavior is learning.",
+  "naya_view": "",
+  "ai_view": "",
+  "machine_view": {
+   "sn": "SN-4774",
+   "title": "A Lesson Counts Only When a Future Decision Changes",
+   "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/IDENTITY-AND-DECISION/SN-4774/IB-SMART-NOTE-20261124-sn4774-a-lesson-counts-only-when-a-future-decision-changes.md",
+   "truth_state": "CANDIDATE",
+   "lifecycle_state": "ACTIVE",
+   "machine_section": ""
+  },
+  "views_note": "Views derived 2026-11-30 from this note's published projection page sections at backfill time; derivation happened from the published page only — this capture remains a canonical reconstruction. The published page carries no WHAT-IT-ALL-MEANS section (six-note format); ai_view is left empty rather than synthesized."
+ },
+ "source": {
+  "ingestion": "canonical-reconstruction",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/IDENTITY-AND-DECISION/SN-4774/IB-SMART-NOTE-20261124-sn4774-a-lesson-counts-only-when-a-future-decision-changes.md",
+  "provenance_note": "backfilled from published projection by the door-obligation fixer (House-Fire Law cure, 2026-10-21); no runtime provenance invented",
+  "publishing_commit": "76dba6a731840b0b1ccfd529ea3795511693aa61"
+ },
+ "schema": "naya.smart-note-capture.v2",
+ "lifecycle_state": "ACTIVE"
+}

@@ -1,0 +1,35 @@
+{
+ "smart_note_id": "SN-4857",
+ "intelligence": {
+  "title": "One List, Whole, to Zero",
+  "intelligent_block_id": "IB-SMART-NOTE-20261124-sn4857-one-list-whole-to-zero",
+  "smart_note_id": "SN-4857",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/LESSON/SN-4857/IB-SMART-NOTE-20261124-sn4857-one-list-whole-to-zero.md",
+  "ingest": "canonical-reconstruction",
+  "ingest_note": "Backfilled intake record. Published as Markdown projection without preserved runtime capture; the door write landed the page with no capture and no registry entry, skipping the door's same-push obligation. Capture generated mechanically from the published page only by tools/check_door_obligation.py --fix on 2026-11-30. No runtime provenance invented.",
+  "ingested_at": "2026-11-30",
+  "essence": "",
+  "human_view": "A kitchen serves the whole table at once. The cook does not carry out one plate while nine dishes are still raw — she finishes the table, checks every plate, and serves it whole.",
+  "simple_view": "When he gives you a list, write every item on one big list. Work until the list is empty — all of it. Don't send him one finished thing while the rest is still undone; wait until everything is done and send it all together.",
+  "grandma_view": "A job is not done until the whole list is crossed off, dear — not the first item, the whole list. You serve the meal when every dish is ready, not when the first one is.",
+  "naya_view": "Take every item from his message onto one checklist, in his words, and work it to zero. Never show a single finished item while the rest of the page is open; the project arrives whole, in one message with one link, every item proven. Name the checker with the finish and dispatch the next step within fifteen minutes. Open every report with the verified done count from the record. Scorecard every return three times and do not stop below nine. Brief each seat with its layer only. Build each frame once and clone it. Change only what he named.",
+  "ai_view": "",
+  "machine_view": {
+   "sn": "SN-4857",
+   "title": "One List, Whole, to Zero",
+   "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/LESSON/SN-4857/IB-SMART-NOTE-20261124-sn4857-one-list-whole-to-zero.md",
+   "truth_state": "CANDIDATE",
+   "lifecycle_state": "ACTIVE",
+   "machine_section": ""
+  },
+  "views_note": "Views derived 2026-11-30 from this note's published projection page sections at backfill time; derivation happened from the published page only — this capture remains a canonical reconstruction. The published page carries no WHAT-IT-ALL-MEANS section (six-note format); ai_view is left empty rather than synthesized."
+ },
+ "source": {
+  "ingestion": "canonical-reconstruction",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/LESSON/SN-4857/IB-SMART-NOTE-20261124-sn4857-one-list-whole-to-zero.md",
+  "provenance_note": "backfilled from published projection by the door-obligation fixer (House-Fire Law cure, 2026-10-21); no runtime provenance invented",
+  "publishing_commit": "7b6b7fc5ef82774479e4ff4038930de3aaf57fd6"
+ },
+ "schema": "naya.smart-note-capture.v2",
+ "lifecycle_state": "ACTIVE"
+}

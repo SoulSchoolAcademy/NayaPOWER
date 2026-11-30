@@ -1,0 +1,35 @@
+{
+ "smart_note_id": "SN-4756",
+ "intelligence": {
+  "title": "The Checklist Law: One List, Worked to Zero",
+  "intelligent_block_id": "IB-SMART-NOTE-20261124-sn4756-checklist-law-one-list-worked-to-zero",
+  "smart_note_id": "SN-4756",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/OPERATIONS/SN-4756/IB-SMART-NOTE-20261124-sn4756-checklist-law-one-list-worked-to-zero.md",
+  "ingest": "canonical-reconstruction",
+  "ingest_note": "Backfilled intake record. Published as Markdown projection without preserved runtime capture; the door write landed the page with no capture and no registry entry, skipping the door's same-push obligation. Capture generated mechanically from the published page only by tools/check_door_obligation.py --fix on 2026-11-30. No runtime provenance invented.",
+  "ingested_at": "2026-11-30",
+  "essence": "",
+  "human_view": "",
+  "simple_view": "Imagine your teacher gives you a list of ten jobs to do. You don't run back after two jobs and say \"I'm done!\" You finish all ten, check them off one by one, and then you show your teacher the finished list.",
+  "grandma_view": "When Shawn hands us a page of jobs, we write them all on one list. We don't come back to him until every single job on that list is done and proven — or we tell him plainly, in the same breath, why one can't be done.",
+  "naya_view": "",
+  "ai_view": "",
+  "machine_view": {
+   "sn": "SN-4756",
+   "title": "The Checklist Law: One List, Worked to Zero",
+   "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/OPERATIONS/SN-4756/IB-SMART-NOTE-20261124-sn4756-checklist-law-one-list-worked-to-zero.md",
+   "truth_state": "CANDIDATE",
+   "lifecycle_state": "ACTIVE",
+   "machine_section": ""
+  },
+  "views_note": "Views derived 2026-11-30 from this note's published projection page sections at backfill time; derivation happened from the published page only — this capture remains a canonical reconstruction. The published page carries no WHAT-IT-ALL-MEANS section (six-note format); ai_view is left empty rather than synthesized."
+ },
+ "source": {
+  "ingestion": "canonical-reconstruction",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/OPERATIONS/SN-4756/IB-SMART-NOTE-20261124-sn4756-checklist-law-one-list-worked-to-zero.md",
+  "provenance_note": "backfilled from published projection by the door-obligation fixer (House-Fire Law cure, 2026-10-21); no runtime provenance invented",
+  "publishing_commit": "76dba6a731840b0b1ccfd529ea3795511693aa61"
+ },
+ "schema": "naya.smart-note-capture.v2",
+ "lifecycle_state": "ACTIVE"
+}

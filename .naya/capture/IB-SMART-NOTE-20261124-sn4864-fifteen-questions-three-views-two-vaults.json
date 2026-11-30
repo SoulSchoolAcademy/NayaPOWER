@@ -1,0 +1,35 @@
+{
+ "smart_note_id": "SN-4864",
+ "intelligence": {
+  "title": "Fifteen Questions, Three Views, Two Vaults",
+  "intelligent_block_id": "IB-SMART-NOTE-20261124-sn4864-fifteen-questions-three-views-two-vaults",
+  "smart_note_id": "SN-4864",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/LESSON/SN-4864/IB-SMART-NOTE-20261124-sn4864-fifteen-questions-three-views-two-vaults.md",
+  "ingest": "canonical-reconstruction",
+  "ingest_note": "Backfilled intake record. Published as Markdown projection without preserved runtime capture; the door write landed the page with no capture and no registry entry, skipping the door's same-push obligation. Capture generated mechanically from the published page only by tools/check_door_obligation.py --fix on 2026-11-30. No runtime provenance invented.",
+  "ingested_at": "2026-11-30",
+  "essence": "",
+  "human_view": "A town built from one good plan: fifteen questions raise every house — your home, your shop, your world — from the same honest template, and the moment you arrive the town has already built your place for you. Only three streets to learn: the square, the stage, and the calendar — tap any day and thirteen doors open. You never see a tally on a shop window, only the thing itself. Your own chest stays locked unless you say so, while the town's shared library grows for everyone.",
+  "simple_view": "Don't show counts — show the thing itself. Call it NayaNET, and make every button go where its name says. Every level is a star with a name. Fifteen questions make every page, all from the same questions. When you join, your pages are already built. Three screens only: the hub, the stage, and the calendar. Tap a day and thirteen doors open. Your own vault, locked, just for you. A smart note is a skill — write it down, and every Naya can learn it. Money words only appear when someone joins.",
+  "grandma_view": "A good town, dear, builds your house before you arrive, so you walk into a finished home, not an empty lot — from the same fifteen honest questions it asks everyone. Only three streets to learn: the square, the stage, and the calendar. Nobody waves a tally in your face; you see the thing itself. Your name tells the truth — a star, not a number. Your own chest stays locked tight, opened only when you say so.",
+  "naya_view": "Take every count out of the citizen's view; keep tallies in reports. Use NayaNET everywhere official, and click every named tab on every page walk to check it lands where its name says. Use the star names everywhere a level is shown — never a bare number. Run the same fifteen questions for every page — ten About, five Skills — never a rewritten copy, each answer on its board with the question itself as the headline. At sign-up, create Personal, Business, and Space from the template; let questions be skipped and blanks allowed. Put everything in one of three views — hub, stage, calendar — never a fourth. File everything under its day automatically, with the same thirteen doors on every day, and honour saving. Give every citizen their own vault at once, and never open a personal vault without that citizen's permission. Show points everywhere except joins, put the dollar sign only on the join, and name all three money things every time: the amount, the thing, and the trigger.",
+  "ai_view": "",
+  "machine_view": {
+   "sn": "SN-4864",
+   "title": "Fifteen Questions, Three Views, Two Vaults",
+   "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/LESSON/SN-4864/IB-SMART-NOTE-20261124-sn4864-fifteen-questions-three-views-two-vaults.md",
+   "truth_state": "CANDIDATE",
+   "lifecycle_state": "ACTIVE",
+   "machine_section": ""
+  },
+  "views_note": "Views derived 2026-11-30 from this note's published projection page sections at backfill time; derivation happened from the published page only — this capture remains a canonical reconstruction. The published page carries no WHAT-IT-ALL-MEANS section (six-note format); ai_view is left empty rather than synthesized."
+ },
+ "source": {
+  "ingestion": "canonical-reconstruction",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/LESSON/SN-4864/IB-SMART-NOTE-20261124-sn4864-fifteen-questions-three-views-two-vaults.md",
+  "provenance_note": "backfilled from published projection by the door-obligation fixer (House-Fire Law cure, 2026-10-21); no runtime provenance invented",
+  "publishing_commit": "ff90ccd2ccb6fe0e22e25f174b851d5f9ce01225"
+ },
+ "schema": "naya.smart-note-capture.v2",
+ "lifecycle_state": "ACTIVE"
+}

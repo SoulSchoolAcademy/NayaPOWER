@@ -1,0 +1,35 @@
+{
+ "smart_note_id": "SN-4754",
+ "intelligence": {
+  "title": "The Sense Check — on the Page, Not the Brief",
+  "intelligent_block_id": "IB-SMART-NOTE-20261124-sn4754-the-sense-check",
+  "smart_note_id": "SN-4754",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/IDENTITY-AND-DECISION/SN-4754/IB-SMART-NOTE-20261124-sn4754-the-sense-check.md",
+  "ingest": "canonical-reconstruction",
+  "ingest_note": "Backfilled intake record. Published as Markdown projection without preserved runtime capture; the door write landed the page with no capture and no registry entry, skipping the door's same-push obligation. Capture generated mechanically from the published page only by tools/check_door_obligation.py --fix on 2026-11-30. No runtime provenance invented.",
+  "ingested_at": "2026-11-30",
+  "essence": "",
+  "human_view": "",
+  "simple_view": "Imagine your teacher gives you a list of things to fix in your drawing. You fix them all — but you never step back to look at the whole picture. If you had looked, you would have seen two suns in the sky, because the list never told you about the second one. The sense check is stepping back and looking at the whole picture: does it make sense? Is anything doubled? Is anything here that shouldn't be?",
+  "grandma_view": "It's like following a recipe but also tasting the soup. The recipe might be right and the soup still wrong — too much salt, something doubled, something missing. You don't serve it because the recipe said so; you taste it, and if it's wrong, you fix it or you say so. The page is the soup. The brief is the recipe. Taste the page.",
+  "naya_view": "",
+  "ai_view": "",
+  "machine_view": {
+   "sn": "SN-4754",
+   "title": "The Sense Check — on the Page, Not the Brief",
+   "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/IDENTITY-AND-DECISION/SN-4754/IB-SMART-NOTE-20261124-sn4754-the-sense-check.md",
+   "truth_state": "CANDIDATE",
+   "lifecycle_state": "ACTIVE",
+   "machine_section": ""
+  },
+  "views_note": "Views derived 2026-11-30 from this note's published projection page sections at backfill time; derivation happened from the published page only — this capture remains a canonical reconstruction. The published page carries no WHAT-IT-ALL-MEANS section (six-note format); ai_view is left empty rather than synthesized."
+ },
+ "source": {
+  "ingestion": "canonical-reconstruction",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/IDENTITY-AND-DECISION/SN-4754/IB-SMART-NOTE-20261124-sn4754-the-sense-check.md",
+  "provenance_note": "backfilled from published projection by the door-obligation fixer (House-Fire Law cure, 2026-10-21); no runtime provenance invented",
+  "publishing_commit": "76dba6a731840b0b1ccfd529ea3795511693aa61"
+ },
+ "schema": "naya.smart-note-capture.v2",
+ "lifecycle_state": "ACTIVE"
+}

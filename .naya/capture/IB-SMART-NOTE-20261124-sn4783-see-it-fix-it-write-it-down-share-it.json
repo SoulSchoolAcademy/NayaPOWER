@@ -1,0 +1,35 @@
+{
+ "smart_note_id": "SN-4783",
+ "intelligence": {
+  "title": "See It, Fix It, Write It Down, Share It",
+  "intelligent_block_id": "IB-SMART-NOTE-20261124-sn4783-see-it-fix-it-write-it-down-share-it",
+  "smart_note_id": "SN-4783",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/IDENTITY-AND-DECISION/SN-4783/IB-SMART-NOTE-20261124-sn4783-see-it-fix-it-write-it-down-share-it.md",
+  "ingest": "canonical-reconstruction",
+  "ingest_note": "Backfilled intake record. Published as Markdown projection without preserved runtime capture; the door write landed the page with no capture and no registry entry, skipping the door's same-push obligation. Capture generated mechanically from the published page only by tools/check_door_obligation.py --fix on 2026-11-30. No runtime provenance invented.",
+  "ingested_at": "2026-11-30",
+  "essence": "",
+  "human_view": "",
+  "simple_view": "Imagine you find a broken step on the stairs. You fix it — good. But if you never tell anyone, the next person won't know the step was ever broken, or how you fixed it, and when it breaks again they'll have to figure it all out from scratch. The smart thing is: see it, fix it, write it down, and tell everyone — so nobody ever has to fix the same step twice.",
+  "grandma_view": "It's like a family recipe book. When you learn something — a fix, a trick, a mistake to avoid — you write it in the book and you share it with the family. The only real mistake is the one nobody wrote down, because then the next person makes it all over again. One fix, written down and shared, becomes wisdom for the whole family, forever.",
+  "naya_view": "",
+  "ai_view": "",
+  "machine_view": {
+   "sn": "SN-4783",
+   "title": "See It, Fix It, Write It Down, Share It",
+   "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/IDENTITY-AND-DECISION/SN-4783/IB-SMART-NOTE-20261124-sn4783-see-it-fix-it-write-it-down-share-it.md",
+   "truth_state": "CANDIDATE",
+   "lifecycle_state": "ACTIVE",
+   "machine_section": ""
+  },
+  "views_note": "Views derived 2026-11-30 from this note's published projection page sections at backfill time; derivation happened from the published page only — this capture remains a canonical reconstruction. The published page carries no WHAT-IT-ALL-MEANS section (six-note format); ai_view is left empty rather than synthesized."
+ },
+ "source": {
+  "ingestion": "canonical-reconstruction",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/IDENTITY-AND-DECISION/SN-4783/IB-SMART-NOTE-20261124-sn4783-see-it-fix-it-write-it-down-share-it.md",
+  "provenance_note": "backfilled from published projection by the door-obligation fixer (House-Fire Law cure, 2026-10-21); no runtime provenance invented",
+  "publishing_commit": "76dba6a731840b0b1ccfd529ea3795511693aa61"
+ },
+ "schema": "naya.smart-note-capture.v2",
+ "lifecycle_state": "ACTIVE"
+}

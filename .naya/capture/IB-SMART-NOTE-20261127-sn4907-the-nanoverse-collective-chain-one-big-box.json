@@ -1,0 +1,35 @@
+{
+ "smart_note_id": "SN-4907",
+ "intelligence": {
+  "title": "The Nanoverse — The Collective Chain, One Big Box Holding All The Boxes",
+  "intelligent_block_id": "IB-SMART-NOTE-20261127-sn4907-the-nanoverse-collective-chain-one-big-box",
+  "smart_note_id": "SN-4907",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/27/VISION/SN-4907/IB-SMART-NOTE-20261127-sn4907-the-nanoverse-collective-chain-one-big-box.md",
+  "ingest": "canonical-reconstruction",
+  "ingest_note": "Backfilled intake record. Published as Markdown projection without preserved runtime capture; the door write landed the page with no capture and no registry entry, skipping the door's same-push obligation. Capture generated mechanically from the published page only by tools/check_door_obligation.py --fix on 2026-11-30. No runtime provenance invented.",
+  "ingested_at": "2026-11-30",
+  "essence": "",
+  "human_view": "",
+  "simple_view": "Imagine one giant toy box, and inside it are lots of little boxes — one for each person. Each little box has its own lid, and the giant box cannot just open the little boxes whenever it wants. It can only open one if that person says it is okay. And some little boxes have two parts: one part the giant box is allowed to look in, and one part it is never allowed to look in. That is the Nanoverse.",
+  "grandma_view": "You know how a family keeps one big chest, and inside it every person has their own locked box of keepsakes? The chest holds them all, and it is a box itself — but nobody opens another person's box without asking. Some things in your box you share with the family, and some things stay private, just for you. That is how the Nanoverse works: one big box, many small boxes, permission as the key.",
+  "naya_view": "",
+  "ai_view": "",
+  "machine_view": {
+   "sn": "SN-4907",
+   "title": "The Nanoverse — The Collective Chain, One Big Box Holding All The Boxes",
+   "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/27/VISION/SN-4907/IB-SMART-NOTE-20261127-sn4907-the-nanoverse-collective-chain-one-big-box.md",
+   "truth_state": "CANDIDATE",
+   "lifecycle_state": "ACTIVE",
+   "machine_section": ""
+  },
+  "views_note": "Views derived 2026-11-30 from this note's published projection page sections at backfill time; derivation happened from the published page only — this capture remains a canonical reconstruction. The published page carries no WHAT-IT-ALL-MEANS section (six-note format); ai_view is left empty rather than synthesized."
+ },
+ "source": {
+  "ingestion": "canonical-reconstruction",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/27/VISION/SN-4907/IB-SMART-NOTE-20261127-sn4907-the-nanoverse-collective-chain-one-big-box.md",
+  "provenance_note": "backfilled from published projection by the door-obligation fixer (House-Fire Law cure, 2026-10-21); no runtime provenance invented",
+  "publishing_commit": "f549becd2a439b4076a2f5fe79ca34c88a938f23"
+ },
+ "schema": "naya.smart-note-capture.v2",
+ "lifecycle_state": "ACTIVE"
+}

@@ -1,0 +1,35 @@
+{
+ "smart_note_id": "SN-4828",
+ "intelligence": {
+  "title": "Star Level Names",
+  "intelligent_block_id": "IB-SMART-NOTE-20261124-sn4828-star-level-names",
+  "smart_note_id": "SN-4828",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/OPERATIONS/SN-4828/IB-SMART-NOTE-20261124-sn4828-star-level-names.md",
+  "ingest": "canonical-reconstruction",
+  "ingest_note": "Backfilled intake record. Published as Markdown projection without preserved runtime capture; the door write landed the page with no capture and no registry entry, skipping the door's same-push obligation. Capture generated mechanically from the published page only by tools/check_door_obligation.py --fix on 2026-11-30. No runtime provenance invented.",
+  "ingested_at": "2026-11-30",
+  "essence": "",
+  "human_view": "",
+  "simple_view": "Imagine levels in a game, but instead of boring numbers, each level has a beautiful star name. Level one is a Starting Star. Level eight is a Mega Star. When you tell someone your star name, they know exactly how far you've come — no chart needed.",
+  "grandma_view": "There are ten levels, and each one is a star with a name that says how far along you are: Starting Star, Emerging Star, Advancing Star, Pro Star, Five Star, Superstar, Serious Star, Mega Star, Ultimate Star, and at the very top, Ten Star. Say your star name, and anyone hearing it knows your standing at once.",
+  "naya_view": "",
+  "ai_view": "",
+  "machine_view": {
+   "sn": "SN-4828",
+   "title": "Star Level Names",
+   "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/OPERATIONS/SN-4828/IB-SMART-NOTE-20261124-sn4828-star-level-names.md",
+   "truth_state": "CANDIDATE",
+   "lifecycle_state": "ACTIVE",
+   "machine_section": ""
+  },
+  "views_note": "Views derived 2026-11-30 from this note's published projection page sections at backfill time; derivation happened from the published page only — this capture remains a canonical reconstruction. The published page carries no WHAT-IT-ALL-MEANS section (six-note format); ai_view is left empty rather than synthesized."
+ },
+ "source": {
+  "ingestion": "canonical-reconstruction",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/OPERATIONS/SN-4828/IB-SMART-NOTE-20261124-sn4828-star-level-names.md",
+  "provenance_note": "backfilled from published projection by the door-obligation fixer (House-Fire Law cure, 2026-10-21); no runtime provenance invented",
+  "publishing_commit": "76dba6a731840b0b1ccfd529ea3795511693aa61"
+ },
+ "schema": "naya.smart-note-capture.v2",
+ "lifecycle_state": "ACTIVE"
+}

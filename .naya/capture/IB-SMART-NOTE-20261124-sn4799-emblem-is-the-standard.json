@@ -1,0 +1,35 @@
+{
+ "smart_note_id": "SN-4799",
+ "intelligence": {
+  "title": "The Emblem Is the Standard",
+  "intelligent_block_id": "IB-SMART-NOTE-20261124-sn4799-emblem-is-the-standard",
+  "smart_note_id": "SN-4799",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/DESIGN/SN-4799/IB-SMART-NOTE-20261124-sn4799-emblem-is-the-standard.md",
+  "ingest": "canonical-reconstruction",
+  "ingest_note": "Backfilled intake record. Published as Markdown projection without preserved runtime capture; the door write landed the page with no capture and no registry entry, skipping the door's same-push obligation. Capture generated mechanically from the published page only by tools/check_door_obligation.py --fix on 2026-11-30. No runtime provenance invented.",
+  "ingested_at": "2026-11-30",
+  "essence": "",
+  "human_view": "",
+  "simple_view": "Imagine you have a picture of the most beautiful jewel in the world, and every time you draw a jewel, you hold your drawing next to the picture. Is yours as shiny? As real? As beautiful? If not, you draw it again. The emblem is that picture.",
+  "grandma_view": "Think of a master jeweler's finest piece, kept in the shop window. Every apprentice holds their work next to it and asks: is mine this fine? That one piece ends every argument about what's good enough. Our emblem is that piece in the window.",
+  "naya_view": "",
+  "ai_view": "",
+  "machine_view": {
+   "sn": "SN-4799",
+   "title": "The Emblem Is the Standard",
+   "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/DESIGN/SN-4799/IB-SMART-NOTE-20261124-sn4799-emblem-is-the-standard.md",
+   "truth_state": "CANDIDATE",
+   "lifecycle_state": "ACTIVE",
+   "machine_section": ""
+  },
+  "views_note": "Views derived 2026-11-30 from this note's published projection page sections at backfill time; derivation happened from the published page only — this capture remains a canonical reconstruction. The published page carries no WHAT-IT-ALL-MEANS section (six-note format); ai_view is left empty rather than synthesized."
+ },
+ "source": {
+  "ingestion": "canonical-reconstruction",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/DESIGN/SN-4799/IB-SMART-NOTE-20261124-sn4799-emblem-is-the-standard.md",
+  "provenance_note": "backfilled from published projection by the door-obligation fixer (House-Fire Law cure, 2026-10-21); no runtime provenance invented",
+  "publishing_commit": "76dba6a731840b0b1ccfd529ea3795511693aa61"
+ },
+ "schema": "naya.smart-note-capture.v2",
+ "lifecycle_state": "ACTIVE"
+}

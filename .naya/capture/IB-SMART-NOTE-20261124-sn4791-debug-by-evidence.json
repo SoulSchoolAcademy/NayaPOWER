@@ -1,0 +1,35 @@
+{
+ "smart_note_id": "SN-4791",
+ "intelligence": {
+  "title": "Debug by Evidence",
+  "intelligent_block_id": "IB-SMART-NOTE-20261124-sn4791-debug-by-evidence",
+  "smart_note_id": "SN-4791",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/BUILD/SN-4791/IB-SMART-NOTE-20261124-sn4791-debug-by-evidence.md",
+  "ingest": "canonical-reconstruction",
+  "ingest_note": "Backfilled intake record. Published as Markdown projection without preserved runtime capture; the door write landed the page with no capture and no registry entry, skipping the door's same-push obligation. Capture generated mechanically from the published page only by tools/check_door_obligation.py --fix on 2026-11-30. No runtime provenance invented.",
+  "ingested_at": "2026-11-30",
+  "essence": "",
+  "human_view": "",
+  "simple_view": "Imagine your toy car won't move, and you say \"the batteries must be dead\" — but you never checked! Maybe the switch is off, maybe a wheel is stuck. The smart thing is to look first: check the switch, check the wheels, check the batteries — and say what you checked. Guessing wastes time; looking finds the answer.",
+  "grandma_view": "Dear, it's like a lamp that won't light. You don't just say \"the bulb must be gone\" and buy a new one — you check the plug, you check the switch, you try the bulb in another lamp. You find the fault by looking, step by step, and you write down what you found. That's how a small problem stays small.",
+  "naya_view": "",
+  "ai_view": "",
+  "machine_view": {
+   "sn": "SN-4791",
+   "title": "Debug by Evidence",
+   "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/BUILD/SN-4791/IB-SMART-NOTE-20261124-sn4791-debug-by-evidence.md",
+   "truth_state": "CANDIDATE",
+   "lifecycle_state": "ACTIVE",
+   "machine_section": ""
+  },
+  "views_note": "Views derived 2026-11-30 from this note's published projection page sections at backfill time; derivation happened from the published page only — this capture remains a canonical reconstruction. The published page carries no WHAT-IT-ALL-MEANS section (six-note format); ai_view is left empty rather than synthesized."
+ },
+ "source": {
+  "ingestion": "canonical-reconstruction",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/BUILD/SN-4791/IB-SMART-NOTE-20261124-sn4791-debug-by-evidence.md",
+  "provenance_note": "backfilled from published projection by the door-obligation fixer (House-Fire Law cure, 2026-10-21); no runtime provenance invented",
+  "publishing_commit": "76dba6a731840b0b1ccfd529ea3795511693aa61"
+ },
+ "schema": "naya.smart-note-capture.v2",
+ "lifecycle_state": "ACTIVE"
+}

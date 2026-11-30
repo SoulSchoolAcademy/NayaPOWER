@@ -1,0 +1,35 @@
+{
+ "smart_note_id": "SN-4755",
+ "intelligence": {
+  "title": "Harvest First / Connect, Don't Create",
+  "intelligent_block_id": "IB-SMART-NOTE-20261124-sn4755-harvest-first-connect-dont-create",
+  "smart_note_id": "SN-4755",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/BUILD/SN-4755/IB-SMART-NOTE-20261124-sn4755-harvest-first-connect-dont-create.md",
+  "ingest": "canonical-reconstruction",
+  "ingest_note": "Backfilled intake record. Published as Markdown projection without preserved runtime capture; the door write landed the page with no capture and no registry entry, skipping the door's same-push obligation. Capture generated mechanically from the published page only by tools/check_door_obligation.py --fix on 2026-11-30. No runtime provenance invented.",
+  "ingested_at": "2026-11-30",
+  "essence": "",
+  "human_view": "",
+  "simple_view": "Imagine you need a red Lego brick and you start building one out of clay — but there's a real red Lego brick already in the box! The smart thing is to look in the box first, take the real brick, and use it. The clay one would never fit quite right.",
+  "grandma_view": "Dear, it's like needing a button for a coat. You don't sew a new one from scratch when there's a perfect matching button in the button tin. You look in the tin first, you take the real one, and the coat stays whole. Making a copy when the real thing is sitting there is just wasted work.",
+  "naya_view": "",
+  "ai_view": "",
+  "machine_view": {
+   "sn": "SN-4755",
+   "title": "Harvest First / Connect, Don't Create",
+   "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/BUILD/SN-4755/IB-SMART-NOTE-20261124-sn4755-harvest-first-connect-dont-create.md",
+   "truth_state": "CANDIDATE",
+   "lifecycle_state": "ACTIVE",
+   "machine_section": ""
+  },
+  "views_note": "Views derived 2026-11-30 from this note's published projection page sections at backfill time; derivation happened from the published page only — this capture remains a canonical reconstruction. The published page carries no WHAT-IT-ALL-MEANS section (six-note format); ai_view is left empty rather than synthesized."
+ },
+ "source": {
+  "ingestion": "canonical-reconstruction",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/BUILD/SN-4755/IB-SMART-NOTE-20261124-sn4755-harvest-first-connect-dont-create.md",
+  "provenance_note": "backfilled from published projection by the door-obligation fixer (House-Fire Law cure, 2026-10-21); no runtime provenance invented",
+  "publishing_commit": "76dba6a731840b0b1ccfd529ea3795511693aa61"
+ },
+ "schema": "naya.smart-note-capture.v2",
+ "lifecycle_state": "ACTIVE"
+}

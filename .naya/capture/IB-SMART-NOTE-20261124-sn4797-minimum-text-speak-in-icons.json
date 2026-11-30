@@ -1,0 +1,35 @@
+{
+ "smart_note_id": "SN-4797",
+ "intelligence": {
+  "title": "Minimum Text, Speak in Icons",
+  "intelligent_block_id": "IB-SMART-NOTE-20261124-sn4797-minimum-text-speak-in-icons",
+  "smart_note_id": "SN-4797",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/DESIGN/SN-4797/IB-SMART-NOTE-20261124-sn4797-minimum-text-speak-in-icons.md",
+  "ingest": "canonical-reconstruction",
+  "ingest_note": "Backfilled intake record. Published as Markdown projection without preserved runtime capture; the door write landed the page with no capture and no registry entry, skipping the door's same-push obligation. Capture generated mechanically from the published page only by tools/check_door_obligation.py --fix on 2026-11-30. No runtime provenance invented.",
+  "ingested_at": "2026-11-30",
+  "essence": "",
+  "human_view": "",
+  "simple_view": "Imagine a sign that says \"STOP\" in big red letters — you understand it in one second. Now imagine a sign that says a whole paragraph about stopping. You'd never finish reading it before you walked past. Short signs win. Our pages are short signs, not paragraphs.",
+  "grandma_view": "Think of the pictures on a remote control: play, pause, louder, quieter — you know them without reading a manual. If the remote came with a page of instructions for every button, you'd never use it. Our pages work like that remote: the picture tells you what to do.",
+  "naya_view": "",
+  "ai_view": "",
+  "machine_view": {
+   "sn": "SN-4797",
+   "title": "Minimum Text, Speak in Icons",
+   "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/DESIGN/SN-4797/IB-SMART-NOTE-20261124-sn4797-minimum-text-speak-in-icons.md",
+   "truth_state": "CANDIDATE",
+   "lifecycle_state": "ACTIVE",
+   "machine_section": ""
+  },
+  "views_note": "Views derived 2026-11-30 from this note's published projection page sections at backfill time; derivation happened from the published page only — this capture remains a canonical reconstruction. The published page carries no WHAT-IT-ALL-MEANS section (six-note format); ai_view is left empty rather than synthesized."
+ },
+ "source": {
+  "ingestion": "canonical-reconstruction",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/DESIGN/SN-4797/IB-SMART-NOTE-20261124-sn4797-minimum-text-speak-in-icons.md",
+  "provenance_note": "backfilled from published projection by the door-obligation fixer (House-Fire Law cure, 2026-10-21); no runtime provenance invented",
+  "publishing_commit": "76dba6a731840b0b1ccfd529ea3795511693aa61"
+ },
+ "schema": "naya.smart-note-capture.v2",
+ "lifecycle_state": "ACTIVE"
+}

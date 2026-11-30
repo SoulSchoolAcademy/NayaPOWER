@@ -1,0 +1,35 @@
+{
+ "smart_note_id": "SN-4812",
+ "intelligence": {
+  "title": "Plain Words, Child-and-Grandma Clear",
+  "intelligent_block_id": "IB-SMART-NOTE-20261124-sn4812-plain-words-child-and-grandma-clear",
+  "smart_note_id": "SN-4812",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/DESIGN/SN-4812/IB-SMART-NOTE-20261124-sn4812-plain-words-child-and-grandma-clear.md",
+  "ingest": "canonical-reconstruction",
+  "ingest_note": "Backfilled intake record. Published as Markdown projection without preserved runtime capture; the door write landed the page with no capture and no registry entry, skipping the door's same-push obligation. Capture generated mechanically from the published page only by tools/check_door_obligation.py --fix on 2026-11-30. No runtime provenance invented.",
+  "ingested_at": "2026-11-30",
+  "essence": "",
+  "human_view": "",
+  "simple_view": "Imagine someone explains something to you using huge grown-up words you've never heard. You'd feel lost, right? Now imagine they say it simply, like they're talking to a friend: \"This is what happened. This is why. This is what it's for.\" Suddenly you get it! That's plain words. If a kid can understand it, everybody can.",
+  "grandma_view": "Think of a letter from someone who loves you — warm, simple, honest, saying exactly what happened and why it matters, in words you use every day. No cold official language, no foggy clever talk. That's how everything in NayaNET should read: like a warm letter from a friend, clear enough for a grandma and a grandchild alike.",
+  "naya_view": "",
+  "ai_view": "",
+  "machine_view": {
+   "sn": "SN-4812",
+   "title": "Plain Words, Child-and-Grandma Clear",
+   "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/DESIGN/SN-4812/IB-SMART-NOTE-20261124-sn4812-plain-words-child-and-grandma-clear.md",
+   "truth_state": "CANDIDATE",
+   "lifecycle_state": "ACTIVE",
+   "machine_section": ""
+  },
+  "views_note": "Views derived 2026-11-30 from this note's published projection page sections at backfill time; derivation happened from the published page only — this capture remains a canonical reconstruction. The published page carries no WHAT-IT-ALL-MEANS section (six-note format); ai_view is left empty rather than synthesized."
+ },
+ "source": {
+  "ingestion": "canonical-reconstruction",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/DESIGN/SN-4812/IB-SMART-NOTE-20261124-sn4812-plain-words-child-and-grandma-clear.md",
+  "provenance_note": "backfilled from published projection by the door-obligation fixer (House-Fire Law cure, 2026-10-21); no runtime provenance invented",
+  "publishing_commit": "76dba6a731840b0b1ccfd529ea3795511693aa61"
+ },
+ "schema": "naya.smart-note-capture.v2",
+ "lifecycle_state": "ACTIVE"
+}

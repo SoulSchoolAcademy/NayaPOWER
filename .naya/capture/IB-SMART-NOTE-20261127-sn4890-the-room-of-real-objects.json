@@ -1,0 +1,35 @@
+{
+ "smart_note_id": "SN-4890",
+ "intelligence": {
+  "title": "The Room of Real Objects — The Picture When It's Working",
+  "intelligent_block_id": "IB-SMART-NOTE-20261127-sn4890-the-room-of-real-objects",
+  "smart_note_id": "SN-4890",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/27/VISION/SN-4890/IB-SMART-NOTE-20261127-sn4890-the-room-of-real-objects.md",
+  "ingest": "canonical-reconstruction",
+  "ingest_note": "Backfilled intake record. Published as Markdown projection without preserved runtime capture; the door write landed the page with no capture and no registry entry, skipping the door's same-push obligation. Capture generated mechanically from the published page only by tools/check_door_obligation.py --fix on 2026-11-30. No runtime provenance invented.",
+  "ingested_at": "2026-11-30",
+  "essence": "",
+  "human_view": "",
+  "simple_view": "Imagine opening a toy box that is a whole little room. A shiny black cube turns when you touch it, each side showing something you love. You tap a note and it floats up into your hand. Everything is real enough to touch — and everything works.",
+  "grandma_view": "Dear, picture a beautiful room where everything is solid and within reach — a glass cube that turns softly, your people on one wall, your wisdom on the other, your calendar on the table. You touch a note and it comes to you. Calm, and everything in its place.",
+  "naya_view": "",
+  "ai_view": "",
+  "machine_view": {
+   "sn": "SN-4890",
+   "title": "The Room of Real Objects — The Picture When It's Working",
+   "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/27/VISION/SN-4890/IB-SMART-NOTE-20261127-sn4890-the-room-of-real-objects.md",
+   "truth_state": "CANDIDATE",
+   "lifecycle_state": "ACTIVE",
+   "machine_section": ""
+  },
+  "views_note": "Views derived 2026-11-30 from this note's published projection page sections at backfill time; derivation happened from the published page only — this capture remains a canonical reconstruction. The published page carries no WHAT-IT-ALL-MEANS section (six-note format); ai_view is left empty rather than synthesized."
+ },
+ "source": {
+  "ingestion": "canonical-reconstruction",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/27/VISION/SN-4890/IB-SMART-NOTE-20261127-sn4890-the-room-of-real-objects.md",
+  "provenance_note": "backfilled from published projection by the door-obligation fixer (House-Fire Law cure, 2026-10-21); no runtime provenance invented",
+  "publishing_commit": "066c49dacfa312fbfed683f4f18913dbe3979155"
+ },
+ "schema": "naya.smart-note-capture.v2",
+ "lifecycle_state": "ACTIVE"
+}

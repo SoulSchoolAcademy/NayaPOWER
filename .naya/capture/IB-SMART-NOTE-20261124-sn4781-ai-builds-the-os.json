@@ -1,0 +1,35 @@
+{
+ "smart_note_id": "SN-4781",
+ "intelligence": {
+  "title": "AI Builds the OS",
+  "intelligent_block_id": "IB-SMART-NOTE-20261124-sn4781-ai-builds-the-os",
+  "smart_note_id": "SN-4781",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/IDENTITY-AND-DECISION/SN-4781/IB-SMART-NOTE-20261124-sn4781-ai-builds-the-os.md",
+  "ingest": "canonical-reconstruction",
+  "ingest_note": "Backfilled intake record. Published as Markdown projection without preserved runtime capture; the door write landed the page with no capture and no registry entry, skipping the door's same-push obligation. Capture generated mechanically from the published page only by tools/check_door_obligation.py --fix on 2026-11-30. No runtime provenance invented.",
+  "ingested_at": "2026-11-30",
+  "essence": "",
+  "human_view": "",
+  "simple_view": "Imagine you want a sandwich, but instead of making it yourself, you just say \"I'd like a sandwich\" — and a kind friend makes it, perfectly, and brings it to you on a plate. You never touch the kitchen. That's how NayaNET works: you talk to Naya in plain words, she builds what you need and runs it for you, and you just enjoy the finished thing.",
+  "grandma_view": "It's like having the very best helper in the world. You don't need to learn the machine, press the right buttons, or understand how it all connects — you just say what you want, in your own words, and she does it all for you. The finished work arrives beautiful and done, one click, on a platter. The user never operates the system. The system is operated for them.",
+  "naya_view": "",
+  "ai_view": "",
+  "machine_view": {
+   "sn": "SN-4781",
+   "title": "AI Builds the OS",
+   "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/IDENTITY-AND-DECISION/SN-4781/IB-SMART-NOTE-20261124-sn4781-ai-builds-the-os.md",
+   "truth_state": "CANDIDATE",
+   "lifecycle_state": "ACTIVE",
+   "machine_section": ""
+  },
+  "views_note": "Views derived 2026-11-30 from this note's published projection page sections at backfill time; derivation happened from the published page only — this capture remains a canonical reconstruction. The published page carries no WHAT-IT-ALL-MEANS section (six-note format); ai_view is left empty rather than synthesized."
+ },
+ "source": {
+  "ingestion": "canonical-reconstruction",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/IDENTITY-AND-DECISION/SN-4781/IB-SMART-NOTE-20261124-sn4781-ai-builds-the-os.md",
+  "provenance_note": "backfilled from published projection by the door-obligation fixer (House-Fire Law cure, 2026-10-21); no runtime provenance invented",
+  "publishing_commit": "76dba6a731840b0b1ccfd529ea3795511693aa61"
+ },
+ "schema": "naya.smart-note-capture.v2",
+ "lifecycle_state": "ACTIVE"
+}

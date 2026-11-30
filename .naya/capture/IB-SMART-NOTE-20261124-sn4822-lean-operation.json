@@ -1,0 +1,35 @@
+{
+ "smart_note_id": "SN-4822",
+ "intelligence": {
+  "title": "Lean Operation",
+  "intelligent_block_id": "IB-SMART-NOTE-20261124-sn4822-lean-operation",
+  "smart_note_id": "SN-4822",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/OPERATIONS/SN-4822/IB-SMART-NOTE-20261124-sn4822-lean-operation.md",
+  "ingest": "canonical-reconstruction",
+  "ingest_note": "Backfilled intake record. Published as Markdown projection without preserved runtime capture; the door write landed the page with no capture and no registry entry, skipping the door's same-push obligation. Capture generated mechanically from the published page only by tools/check_door_obligation.py --fix on 2026-11-30. No runtime provenance invented.",
+  "ingested_at": "2026-11-30",
+  "essence": "",
+  "human_view": "",
+  "simple_view": "Imagine a helper who wakes up every ten minutes to check if there's work — even when nothing changed. That's silly. A smart helper sleeps until the doorbell rings, then comes running. And if they trip on the same step three times, they fix the step instead of tripping a fourth time.",
+  "grandma_view": "We work light. Each seat carries only the layer it needs — no more. Agents wake when something actually changes, not on a timer that rings whether there's work or not. Dead schedules are killed, never left ringing. And a job that fails the same way three times is stopped until its cause is fixed — never retried hoping for luck.",
+  "naya_view": "",
+  "ai_view": "",
+  "machine_view": {
+   "sn": "SN-4822",
+   "title": "Lean Operation",
+   "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/OPERATIONS/SN-4822/IB-SMART-NOTE-20261124-sn4822-lean-operation.md",
+   "truth_state": "CANDIDATE",
+   "lifecycle_state": "ACTIVE",
+   "machine_section": ""
+  },
+  "views_note": "Views derived 2026-11-30 from this note's published projection page sections at backfill time; derivation happened from the published page only — this capture remains a canonical reconstruction. The published page carries no WHAT-IT-ALL-MEANS section (six-note format); ai_view is left empty rather than synthesized."
+ },
+ "source": {
+  "ingestion": "canonical-reconstruction",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/OPERATIONS/SN-4822/IB-SMART-NOTE-20261124-sn4822-lean-operation.md",
+  "provenance_note": "backfilled from published projection by the door-obligation fixer (House-Fire Law cure, 2026-10-21); no runtime provenance invented",
+  "publishing_commit": "76dba6a731840b0b1ccfd529ea3795511693aa61"
+ },
+ "schema": "naya.smart-note-capture.v2",
+ "lifecycle_state": "ACTIVE"
+}

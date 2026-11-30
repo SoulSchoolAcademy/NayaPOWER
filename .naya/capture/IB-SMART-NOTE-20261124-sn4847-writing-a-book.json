@@ -1,0 +1,35 @@
+{
+ "smart_note_id": "SN-4847",
+ "intelligence": {
+  "title": "Writing a Book",
+  "intelligent_block_id": "IB-SMART-NOTE-20261124-sn4847-writing-a-book",
+  "smart_note_id": "SN-4847",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/TEMPLATES/SN-4847/IB-SMART-NOTE-20261124-sn4847-writing-a-book.md",
+  "ingest": "canonical-reconstruction",
+  "ingest_note": "Backfilled intake record. Published as Markdown projection without preserved runtime capture; the door write landed the page with no capture and no registry entry, skipping the door's same-push obligation. Capture generated mechanically from the published page only by tools/check_door_obligation.py --fix on 2026-11-30. No runtime provenance invented.",
+  "ingested_at": "2026-11-30",
+  "essence": "",
+  "human_view": "Think of building a stone wall. You don't lift the whole wall at once — you lay one stone, then another, and you step back to see the line. Some days you lay ten stones, some days one, but the wall only grows stone by stone. This project is the wall: every chapter a stone, every draft a layer, until one day there's something standing that wasn't there before.",
+  "simple_view": "Imagine you want to tell a really long story — so long it needs a whole book. You can't tell it all in one breath. You tell one chapter, then another, and you write each one down so you don't forget. This project is the book of your story: one chapter at a time, until the story is all there.",
+  "grandma_view": "It's like knitting a blanket for a new baby. You don't knit it in a day — you knit a row when the house is quiet, and the blanket grows row by row. Sometimes you drop a stitch and have to go back, but the blanket remembers every row. This project keeps your rows: the chapters, the drafts, and the day the blanket is finished and warm.",
+  "naya_view": "When a citizen picks this template, load its questions into the walk: mission asks what they need to say and who needs to hear it; goal asks what the first finished piece is — a chapter, a lesson, a first draft; vision asks who the book or course helps when it's out in the world, and how. Keep their outline, research, drafts, links, and readers filed under the project. Never invent their book for them; only ask the questions and keep what they give you.",
+  "ai_view": "",
+  "machine_view": {
+   "sn": "SN-4847",
+   "title": "Writing a Book",
+   "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/TEMPLATES/SN-4847/IB-SMART-NOTE-20261124-sn4847-writing-a-book.md",
+   "truth_state": "CANDIDATE",
+   "lifecycle_state": "ACTIVE",
+   "machine_section": ""
+  },
+  "views_note": "Views derived 2026-11-30 from this note's published projection page sections at backfill time; derivation happened from the published page only — this capture remains a canonical reconstruction. The published page carries no WHAT-IT-ALL-MEANS section (six-note format); ai_view is left empty rather than synthesized."
+ },
+ "source": {
+  "ingestion": "canonical-reconstruction",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/TEMPLATES/SN-4847/IB-SMART-NOTE-20261124-sn4847-writing-a-book.md",
+  "provenance_note": "backfilled from published projection by the door-obligation fixer (House-Fire Law cure, 2026-10-21); no runtime provenance invented",
+  "publishing_commit": "6eeee9a7784eeba9e4d9114cba1612e63b666477"
+ },
+ "schema": "naya.smart-note-capture.v2",
+ "lifecycle_state": "ACTIVE"
+}

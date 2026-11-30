@@ -1,0 +1,35 @@
+{
+ "smart_note_id": "SN-4750",
+ "intelligence": {
+  "title": "Verify the Rendered Experience",
+  "intelligent_block_id": "IB-SMART-NOTE-20261124-sn4750-verify-the-rendered-experience",
+  "smart_note_id": "SN-4750",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/PROOF/SN-4750/IB-SMART-NOTE-20261124-sn4750-verify-the-rendered-experience.md",
+  "ingest": "canonical-reconstruction",
+  "ingest_note": "Backfilled intake record. Published as Markdown projection without preserved runtime capture; the door write landed the page with no capture and no registry entry, skipping the door's same-push obligation. Capture generated mechanically from the published page only by tools/check_door_obligation.py --fix on 2026-11-30. No runtime provenance invented.",
+  "ingested_at": "2026-11-30",
+  "essence": "",
+  "human_view": "",
+  "simple_view": "Imagine someone gives you a toy car in a box and says \"it's perfect!\" You don't just believe the box — you open it, you push the car, you check the wheels turn. That's what we do with a page: we don't trust the box (the file), we open it and play with it ourselves.",
+  "grandma_view": "Dear, it's like buying a dress from a catalogue. The picture can be lovely and the parcel can arrive on time — but until you put it on and look in the mirror, you don't know if it fits. We put the page on and look in the mirror: the real browser, the real phone, the real clicks.",
+  "naya_view": "",
+  "ai_view": "",
+  "machine_view": {
+   "sn": "SN-4750",
+   "title": "Verify the Rendered Experience",
+   "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/PROOF/SN-4750/IB-SMART-NOTE-20261124-sn4750-verify-the-rendered-experience.md",
+   "truth_state": "CANDIDATE",
+   "lifecycle_state": "ACTIVE",
+   "machine_section": ""
+  },
+  "views_note": "Views derived 2026-11-30 from this note's published projection page sections at backfill time; derivation happened from the published page only — this capture remains a canonical reconstruction. The published page carries no WHAT-IT-ALL-MEANS section (six-note format); ai_view is left empty rather than synthesized."
+ },
+ "source": {
+  "ingestion": "canonical-reconstruction",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/PROOF/SN-4750/IB-SMART-NOTE-20261124-sn4750-verify-the-rendered-experience.md",
+  "provenance_note": "backfilled from published projection by the door-obligation fixer (House-Fire Law cure, 2026-10-21); no runtime provenance invented",
+  "publishing_commit": "76dba6a731840b0b1ccfd529ea3795511693aa61"
+ },
+ "schema": "naya.smart-note-capture.v2",
+ "lifecycle_state": "ACTIVE"
+}

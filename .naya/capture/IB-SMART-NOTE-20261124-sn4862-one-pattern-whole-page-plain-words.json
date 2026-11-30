@@ -1,0 +1,35 @@
+{
+ "smart_note_id": "SN-4862",
+ "intelligence": {
+  "title": "One Pattern, Whole Page, Plain Words",
+  "intelligent_block_id": "IB-SMART-NOTE-20261124-sn4862-one-pattern-whole-page-plain-words",
+  "smart_note_id": "SN-4862",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/LESSON/SN-4862/IB-SMART-NOTE-20261124-sn4862-one-pattern-whole-page-plain-words.md",
+  "ingest": "canonical-reconstruction",
+  "ingest_note": "Backfilled intake record. Published as Markdown projection without preserved runtime capture; the door write landed the page with no capture and no registry entry, skipping the door's same-push obligation. Capture generated mechanically from the published page only by tools/check_door_obligation.py --fix on 2026-11-30. No runtime provenance invented.",
+  "ingested_at": "2026-11-30",
+  "essence": "",
+  "human_view": "A house built one honest way: the whole floor used, everything that belongs in a room staying in that room. The pictures hang in a rhythm you feel before you read a word, and each one is the real thing, not a riddle. The story comes in short chapters, and you can enter it by looking, by reading, or by jumping to the end.",
+  "simple_view": "Use the whole page. Don't leave big empty spaces. Keep things that go together in one place. Make the boards go picture, words, picture — then words, picture, words — like a mirror. Show the real thing, not a tricky picture. Tell the story in little chapters. Give three ways in: look, read, or jump to the end. Say what it is, why it matters, and what's in it for you.",
+  "grandma_view": "A good page is like a good room, dear — every inch used, everything where it belongs, nothing left bare. The pictures hang in a rhythm, each one showing the real thing plain as day. The story comes in short chapters, and you can enter it however you like. The words are warm and plain, and they never pretend to be warmer than they are.",
+  "naya_view": "Fill the whole screen and hold one area per page, with buttons that open views inside it. Alternate image-text-image with text-image-text, each image linked to its text. Make every image literal — obvious in two seconds with no words under it. Chapter every story in three or four pictures, each a different part, each batch labeled. Keep the full version whole and build three doors: visual, text, skip to the end. Write every slide in the three beats, in plain first-person words. Stack boards three deep and three across, each with its own back.",
+  "ai_view": "",
+  "machine_view": {
+   "sn": "SN-4862",
+   "title": "One Pattern, Whole Page, Plain Words",
+   "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/LESSON/SN-4862/IB-SMART-NOTE-20261124-sn4862-one-pattern-whole-page-plain-words.md",
+   "truth_state": "CANDIDATE",
+   "lifecycle_state": "ACTIVE",
+   "machine_section": ""
+  },
+  "views_note": "Views derived 2026-11-30 from this note's published projection page sections at backfill time; derivation happened from the published page only — this capture remains a canonical reconstruction. The published page carries no WHAT-IT-ALL-MEANS section (six-note format); ai_view is left empty rather than synthesized."
+ },
+ "source": {
+  "ingestion": "canonical-reconstruction",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/LESSON/SN-4862/IB-SMART-NOTE-20261124-sn4862-one-pattern-whole-page-plain-words.md",
+  "provenance_note": "backfilled from published projection by the door-obligation fixer (House-Fire Law cure, 2026-10-21); no runtime provenance invented",
+  "publishing_commit": "611a1b58ccaa8793d9ffd305e217522dfac48d15"
+ },
+ "schema": "naya.smart-note-capture.v2",
+ "lifecycle_state": "ACTIVE"
+}

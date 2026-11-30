@@ -1,0 +1,35 @@
+{
+ "smart_note_id": "SN-4886",
+ "intelligence": {
+  "title": "The Three Systems and the One Flow — Vault, Organizer, Match",
+  "intelligent_block_id": "IB-SMART-NOTE-20261127-sn4886-the-three-systems-and-the-one-flow",
+  "smart_note_id": "SN-4886",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/27/VISION/SN-4886/IB-SMART-NOTE-20261127-sn4886-the-three-systems-and-the-one-flow.md",
+  "ingest": "canonical-reconstruction",
+  "ingest_note": "Backfilled intake record. Published as Markdown projection without preserved runtime capture; the door write landed the page with no capture and no registry entry, skipping the door's same-push obligation. Capture generated mechanically from the published page only by tools/check_door_obligation.py --fix on 2026-11-30. No runtime provenance invented.",
+  "ingested_at": "2026-11-30",
+  "essence": "",
+  "human_view": "",
+  "simple_view": "Imagine a library with three helpers. One keeps every book safe. One puts each book on the right shelf. One finds the people who would love that book and brings it to them. That is the Vault, the Organizer, and Smart Match — and they work together, fast.",
+  "grandma_view": "Dear, think of a good kitchen: the pantry keeps everything, the shelves put it where you can find it, and the cook knows who likes what and serves it to them. Three jobs, one flow — and supper arrives while it is still hot.",
+  "naya_view": "",
+  "ai_view": "",
+  "machine_view": {
+   "sn": "SN-4886",
+   "title": "The Three Systems and the One Flow — Vault, Organizer, Match",
+   "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/27/VISION/SN-4886/IB-SMART-NOTE-20261127-sn4886-the-three-systems-and-the-one-flow.md",
+   "truth_state": "CANDIDATE",
+   "lifecycle_state": "ACTIVE",
+   "machine_section": ""
+  },
+  "views_note": "Views derived 2026-11-30 from this note's published projection page sections at backfill time; derivation happened from the published page only — this capture remains a canonical reconstruction. The published page carries no WHAT-IT-ALL-MEANS section (six-note format); ai_view is left empty rather than synthesized."
+ },
+ "source": {
+  "ingestion": "canonical-reconstruction",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/27/VISION/SN-4886/IB-SMART-NOTE-20261127-sn4886-the-three-systems-and-the-one-flow.md",
+  "provenance_note": "backfilled from published projection by the door-obligation fixer (House-Fire Law cure, 2026-10-21); no runtime provenance invented",
+  "publishing_commit": "5d35c08a5b6c4e953991b5da99bd6040ffd7d1f1"
+ },
+ "schema": "naya.smart-note-capture.v2",
+ "lifecycle_state": "ACTIVE"
+}

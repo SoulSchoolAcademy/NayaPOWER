@@ -1,0 +1,35 @@
+{
+ "smart_note_id": "SN-4848",
+ "intelligence": {
+  "title": "Family and Home",
+  "intelligent_block_id": "IB-SMART-NOTE-20261124-sn4848-family-and-home",
+  "smart_note_id": "SN-4848",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/TEMPLATES/SN-4848/IB-SMART-NOTE-20261124-sn4848-family-and-home.md",
+  "ingest": "canonical-reconstruction",
+  "ingest_note": "Backfilled intake record. Published as Markdown projection without preserved runtime capture; the door write landed the page with no capture and no registry entry, skipping the door's same-push obligation. Capture generated mechanically from the published page only by tools/check_door_obligation.py --fix on 2026-11-30. No runtime provenance invented.",
+  "ingested_at": "2026-11-30",
+  "essence": "",
+  "human_view": "Think of planning a wedding. A hundred little decisions — the place, the food, the music, the guests — and if they live in five different heads, something gets forgotten. Put them in one place and the whole family can see the same list, the same dates, the same costs. This project is that one place: every decision, every date, every person, where everyone can see it.",
+  "simple_view": "Imagine your family is going on a big trip. First you pick where to go, then you pack the bags, then you get the tickets, then you go. If everyone knows the plan, nobody gets left behind. This project is the plan on the fridge: where, when, who's coming, and what to pack.",
+  "grandma_view": "It's like fixing up the old house so the grandchildren can visit. You don't do it all at once — you fix the roof, then the kitchen, then you paint the front door. Each job finished is a room ready for family. This project keeps the jobs: what's done, what's next, what it cost, and who helped.",
+  "naya_view": "When a citizen picks this template, load its questions into the walk: mission asks what they're making — a move, a home, a wedding, a trip — and why it matters; goal asks what the first thing done is — the date set, the room finished, the tickets booked; vision asks what the day feels like when it's done and they're living in it. Keep their decisions, dates, costs, links, and people filed under the project. Never invent their family plans for them; only ask the questions and keep what they give you.",
+  "ai_view": "",
+  "machine_view": {
+   "sn": "SN-4848",
+   "title": "Family and Home",
+   "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/TEMPLATES/SN-4848/IB-SMART-NOTE-20261124-sn4848-family-and-home.md",
+   "truth_state": "CANDIDATE",
+   "lifecycle_state": "ACTIVE",
+   "machine_section": ""
+  },
+  "views_note": "Views derived 2026-11-30 from this note's published projection page sections at backfill time; derivation happened from the published page only — this capture remains a canonical reconstruction. The published page carries no WHAT-IT-ALL-MEANS section (six-note format); ai_view is left empty rather than synthesized."
+ },
+ "source": {
+  "ingestion": "canonical-reconstruction",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/TEMPLATES/SN-4848/IB-SMART-NOTE-20261124-sn4848-family-and-home.md",
+  "provenance_note": "backfilled from published projection by the door-obligation fixer (House-Fire Law cure, 2026-10-21); no runtime provenance invented",
+  "publishing_commit": "4b873b7103b264e94af25751471869e7ed5f4872"
+ },
+ "schema": "naya.smart-note-capture.v2",
+ "lifecycle_state": "ACTIVE"
+}

@@ -1,0 +1,35 @@
+{
+ "smart_note_id": "SN-4882",
+ "intelligence": {
+  "title": "TEST — One Flow Proof: Skills Into the Six Categories",
+  "intelligent_block_id": "IB-SMART-NOTE-20261126-sn4882-test-one-flow-skills-six-categories",
+  "smart_note_id": "SN-4882",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/26/SKILLS/PROOF/SN-4882/IB-SMART-NOTE-20261126-sn4882-test-one-flow-skills-six-categories.md",
+  "ingest": "canonical-reconstruction",
+  "ingest_note": "Backfilled intake record. Published as Markdown projection without preserved runtime capture; the door write landed the page with no capture and no registry entry, skipping the door's same-push obligation. Capture generated mechanically from the published page only by tools/check_door_obligation.py --fix on 2026-11-30. No runtime provenance invented.",
+  "ingested_at": "2026-11-30",
+  "essence": "",
+  "human_view": "I write this note as a test, in plain words: the 93 skills are already in the Vault, each under one of six categories, and the live feed carries all 94 rows including the earlier test note SN-4852. This note checks the living leg — filed now, it should appear in the Vault, then in the live feed under Proof, and be openable on the Hub. If any step fails, I say so, and the failure is the finding.",
+  "simple_view": "Imagine you write a letter and put it in a magic mailbox. The mailbox reads the letter, knows it is a Proof note, walks it to the Proof shelf, and puts it on the big board under the Proof sign where everyone can find it. This note is the letter, and I am watching the mailbox do every step.",
+  "grandma_view": "Dear, think of it like a recipe card. You write it out once, nice and clear. Then it goes into the recipe box, in the right divider — soups with soups, cakes with cakes. And when supper comes, you can find it in a moment, because the box did the sorting for you. That is all this is: write it once, and let the box do the rest.",
+  "naya_view": "",
+  "ai_view": "",
+  "machine_view": {
+   "sn": "SN-4882",
+   "title": "TEST — One Flow Proof: Skills Into the Six Categories",
+   "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/26/SKILLS/PROOF/SN-4882/IB-SMART-NOTE-20261126-sn4882-test-one-flow-skills-six-categories.md",
+   "truth_state": "CANDIDATE",
+   "lifecycle_state": "ACTIVE",
+   "machine_section": ""
+  },
+  "views_note": "Views derived 2026-11-30 from this note's published projection page sections at backfill time; derivation happened from the published page only — this capture remains a canonical reconstruction. The published page carries no WHAT-IT-ALL-MEANS section (six-note format); ai_view is left empty rather than synthesized."
+ },
+ "source": {
+  "ingestion": "canonical-reconstruction",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/26/SKILLS/PROOF/SN-4882/IB-SMART-NOTE-20261126-sn4882-test-one-flow-skills-six-categories.md",
+  "provenance_note": "backfilled from published projection by the door-obligation fixer (House-Fire Law cure, 2026-10-21); no runtime provenance invented",
+  "publishing_commit": "3bcc85c9f688d32c600445ed342dd6c6c856700c"
+ },
+ "schema": "naya.smart-note-capture.v2",
+ "lifecycle_state": "ACTIVE"
+}

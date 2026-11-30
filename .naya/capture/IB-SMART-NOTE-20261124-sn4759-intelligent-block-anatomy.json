@@ -1,0 +1,35 @@
+{
+ "smart_note_id": "SN-4759",
+ "intelligence": {
+  "title": "The Intelligent Block Anatomy",
+  "intelligent_block_id": "IB-SMART-NOTE-20261124-sn4759-intelligent-block-anatomy",
+  "smart_note_id": "SN-4759",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/DESIGN/SN-4759/IB-SMART-NOTE-20261124-sn4759-intelligent-block-anatomy.md",
+  "ingest": "canonical-reconstruction",
+  "ingest_note": "Backfilled intake record. Published as Markdown projection without preserved runtime capture; the door write landed the page with no capture and no registry entry, skipping the door's same-push obligation. Capture generated mechanically from the published page only by tools/check_door_obligation.py --fix on 2026-11-30. No runtime provenance invented.",
+  "ingested_at": "2026-11-30",
+  "essence": "",
+  "human_view": "",
+  "simple_view": "Imagine a story told in steps: first the tiny version, then the easy version, then what it means, then why it's important, then how to use it. Every story is told the same way, so you always know where to look. That's the anatomy — a story-shape that never changes.",
+  "grandma_view": "Think of a good recipe card: it always starts with the name of the dish, then what it is, then why you'd make it, then how it connects to the rest of the meal, then the steps, then what you get at the end. You never have to hunt for the steps — they're always in the same place. Our smart notes are recipe cards like that.",
+  "naya_view": "",
+  "ai_view": "",
+  "machine_view": {
+   "sn": "SN-4759",
+   "title": "The Intelligent Block Anatomy",
+   "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/DESIGN/SN-4759/IB-SMART-NOTE-20261124-sn4759-intelligent-block-anatomy.md",
+   "truth_state": "CANDIDATE",
+   "lifecycle_state": "ACTIVE",
+   "machine_section": ""
+  },
+  "views_note": "Views derived 2026-11-30 from this note's published projection page sections at backfill time; derivation happened from the published page only — this capture remains a canonical reconstruction. The published page carries no WHAT-IT-ALL-MEANS section (six-note format); ai_view is left empty rather than synthesized."
+ },
+ "source": {
+  "ingestion": "canonical-reconstruction",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/DESIGN/SN-4759/IB-SMART-NOTE-20261124-sn4759-intelligent-block-anatomy.md",
+  "provenance_note": "backfilled from published projection by the door-obligation fixer (House-Fire Law cure, 2026-10-21); no runtime provenance invented",
+  "publishing_commit": "76dba6a731840b0b1ccfd529ea3795511693aa61"
+ },
+ "schema": "naya.smart-note-capture.v2",
+ "lifecycle_state": "ACTIVE"
+}

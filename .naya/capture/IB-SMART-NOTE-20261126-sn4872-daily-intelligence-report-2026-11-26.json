@@ -1,0 +1,35 @@
+{
+ "smart_note_id": "SN-4872",
+ "intelligence": {
+  "title": "Daily Intelligence Report — 2026-11-26",
+  "intelligent_block_id": "IB-SMART-NOTE-20261126-sn4872-daily-intelligence-report-2026-11-26",
+  "smart_note_id": "SN-4872",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/26/REPORT/SN-4872/IB-SMART-NOTE-20261126-sn4872-daily-intelligence-report-2026-11-26.md",
+  "ingest": "canonical-reconstruction",
+  "ingest_note": "Backfilled intake record. Published as Markdown projection without preserved runtime capture; the door write landed the page with no capture and no registry entry, skipping the door's same-push obligation. Capture generated mechanically from the published page only by tools/check_door_obligation.py --fix on 2026-11-30. No runtime provenance invented.",
+  "ingested_at": "2026-11-30",
+  "essence": "",
+  "human_view": "He spent the morning looking at the work with his own eyes and saying plainly where each page was wrong — the Hub, the Skills room, the Messenger, Settings, Project Intelligence, the Portal — and then he gave the picture everything is measured against: useful first, the wisdom shared so everyone gets wiser, the whole thing turning like a cube that always makes sense. The machine had three notes to sort and could not make a lesson of them, so the lesson was written by hand, and every ruling he gave is carried here in plain words. The report waits, as it must, until he can open it on the Hub himself.",
+  "simple_view": "Three new notes came in today, all about the big picture he drew this morning. The sorting machine tried to squeeze them into one lesson and came back empty, so we wrote the lesson by hand instead. Then we read the whole day's diary and picked out everything he decided — twenty-one lessons — and we wait until he can see it on the big page.",
+  "grandma_view": "A loud day for lessons, dear — he looked at the work and told us exactly what was wrong, and that is a gift. The machine stumbled on the three picture notes, so we did the work by hand, the old way, and wrote it all down truly. We do not send it until he can open it and see it himself. That is how a good house behaves.",
+  "naya_view": "When the machine fails, the hand carries the day — never re-run the batch, never hide the failure, never invent a lesson to fill the silence. Carry his rulings verbatim, mark what arrived after the snapshot, and hold the delivery until the report is live on the Hub. A checker pass is never a frame pass; his eye is the verdict.",
+  "ai_view": "",
+  "machine_view": {
+   "sn": "SN-4872",
+   "title": "Daily Intelligence Report — 2026-11-26",
+   "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/26/REPORT/SN-4872/IB-SMART-NOTE-20261126-sn4872-daily-intelligence-report-2026-11-26.md",
+   "truth_state": "CANDIDATE",
+   "lifecycle_state": "ACTIVE",
+   "machine_section": ""
+  },
+  "views_note": "Views derived 2026-11-30 from this note's published projection page sections at backfill time; derivation happened from the published page only — this capture remains a canonical reconstruction. The published page carries no WHAT-IT-ALL-MEANS section (six-note format); ai_view is left empty rather than synthesized."
+ },
+ "source": {
+  "ingestion": "canonical-reconstruction",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/26/REPORT/SN-4872/IB-SMART-NOTE-20261126-sn4872-daily-intelligence-report-2026-11-26.md",
+  "provenance_note": "backfilled from published projection by the door-obligation fixer (House-Fire Law cure, 2026-10-21); no runtime provenance invented",
+  "publishing_commit": "16016d9e3b26cc2b7652c022a740c7728d102e1d"
+ },
+ "schema": "naya.smart-note-capture.v2",
+ "lifecycle_state": "ACTIVE"
+}

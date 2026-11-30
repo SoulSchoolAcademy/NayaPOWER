@@ -1,0 +1,35 @@
+{
+ "smart_note_id": "SN-4792",
+ "intelligence": {
+  "title": "The Swap Standard",
+  "intelligent_block_id": "IB-SMART-NOTE-20261124-sn4792-swap-standard",
+  "smart_note_id": "SN-4792",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/BUILD/SN-4792/IB-SMART-NOTE-20261124-sn4792-swap-standard.md",
+  "ingest": "canonical-reconstruction",
+  "ingest_note": "Backfilled intake record. Published as Markdown projection without preserved runtime capture; the door write landed the page with no capture and no registry entry, skipping the door's same-push obligation. Capture generated mechanically from the published page only by tools/check_door_obligation.py --fix on 2026-11-30. No runtime provenance invented.",
+  "ingested_at": "2026-11-30",
+  "essence": "",
+  "human_view": "",
+  "simple_view": "Imagine your bedroom wall has picture frames, and each frame has a little button: press it, and you can swap the picture inside for any picture you like! You don't need anyone's help — you just press the button and choose. That's the swap button: your page, your pictures, your choice.",
+  "grandma_view": "Dear, it's like a photo album with sleeves. You don't have to glue the photos in forever — you slip a new one into the sleeve whenever you like. The album stays yours, and changing a picture is as easy as slipping it in and out.",
+  "naya_view": "",
+  "ai_view": "",
+  "machine_view": {
+   "sn": "SN-4792",
+   "title": "The Swap Standard",
+   "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/BUILD/SN-4792/IB-SMART-NOTE-20261124-sn4792-swap-standard.md",
+   "truth_state": "CANDIDATE",
+   "lifecycle_state": "ACTIVE",
+   "machine_section": ""
+  },
+  "views_note": "Views derived 2026-11-30 from this note's published projection page sections at backfill time; derivation happened from the published page only — this capture remains a canonical reconstruction. The published page carries no WHAT-IT-ALL-MEANS section (six-note format); ai_view is left empty rather than synthesized."
+ },
+ "source": {
+  "ingestion": "canonical-reconstruction",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/24/SKILLS/BUILD/SN-4792/IB-SMART-NOTE-20261124-sn4792-swap-standard.md",
+  "provenance_note": "backfilled from published projection by the door-obligation fixer (House-Fire Law cure, 2026-10-21); no runtime provenance invented",
+  "publishing_commit": "76dba6a731840b0b1ccfd529ea3795511693aa61"
+ },
+ "schema": "naya.smart-note-capture.v2",
+ "lifecycle_state": "ACTIVE"
+}
