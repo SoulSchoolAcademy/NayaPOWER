@@ -47,18 +47,24 @@ if (sha(v1) !== '88346f9d25906f0c70419057458e9a2f1890d52e736be9585dc0ec4c6158b86
 // harvested family block is byte-identical to the vault. No human "I
 // checked" counts. (Fix10 had zero occurrences of the vault sha in the
 // build — only prefix logging — and shipped a page-killing quote bug.)
-const VAULT = readFileSync('/home/hatch/workspace/team-nitro/element-family-vault/NayaNET-Element-Family-Locked-20261128.html');
-const VAULT_SHA = '8a25720d4a73e3a528aa0321e116d9fd0728a35f1ffc8a7de165d5944a4a8971';
-if (VAULT.length !== 436400) throw new Error('GATE1 vault size mismatch: got ' + VAULT.length + ', locked 436400 — refusing to build');
+// FIX14 ROLLOUT — the official set is the ONLY source now: the harvest gate reads the official gauge-swap lock (556,933 B, sha ee06238a...). The 20261128 family file is NOT deleted — it is still verified present with its locked sha, as a do-not-delete guard.
+const OLD_VAULT = readFileSync('/home/hatch/workspace/team-nitro/element-family-vault/NayaNET-Element-Family-Locked-20261128.html');
+if (OLD_VAULT.length !== 436400 || sha(OLD_VAULT) !== '8a25720d4a73e3a528aa0321e116d9fd0728a35f1ffc8a7de165d5944a4a8971') throw new Error('GATE1 20261128 family file missing or changed — refusing to build');
+console.log('GATE1 20261128 family still present: 436400 B sha256 8a25720d... (do-not-delete guard)');
+const VAULT = readFileSync('/home/hatch/workspace/team-nitro/element-family-vault/NayaNET-Element-Family-Locked-20261129-Full-Set-GaugeSwap.html');
+const VAULT_SHA = 'ee06238a14f0da3aca9e929972ebe62fcc57062e44dbcdd433846df88b09ac9f';
+if (VAULT.length !== 556933) throw new Error('GATE1 vault size mismatch: got ' + VAULT.length + ', locked 556933 — refusing to build');
 if (sha(VAULT) !== VAULT_SHA) throw new Error('GATE1 vault sha256 mismatch — refusing to build');
-console.log('GATE1 vault OK: 436400 B sha256', VAULT_SHA.slice(0, 12) + '...');
+console.log('GATE1 vault OK: 556933 B sha256', VAULT_SHA.slice(0, 12) + '... (official set, gauge-swap lock)');
 {
   const vaultText = VAULT.toString('utf8');
   // Whitespace/comment-insensitive chunk identity: the lane files carry
   // documented lane adaptations (header comment, :root variables,
   // buildOrbs wrapper, walkthrough overrides) so raw 200-char windows
-  // cannot be 100% verbatim — measured 2026-11-29: css 341/351 (97%),
-  // js 39/43 (91%) of normalised chunks verbatim in the vault. The gate
+  // cannot be 100% verbatim — measured fix14: css ~352/364 (97%),
+  // js 39/43 (91%) of normalised chunks verbatim in the official lock.
+  // The appended D5 delta block is pinned by sha below (its newer etch
+  // is in the official preview, not the lock — see FIX14 note). The gate
   // fails the build if the harvested core drifts below 90%.
   const norm = t => t.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, '');
   const vaultNorm = norm(vaultText);
@@ -72,6 +78,10 @@ console.log('GATE1 vault OK: 436400 B sha256', VAULT_SHA.slice(0, 12) + '...');
   };
   chunkCheck('family-orb.css', readFileSync(LANE + 'family-orb.css', 'utf8'));
   chunkCheck('family-orb.js', readFileSync(LANE + 'family-orb.js', 'utf8'));
+  // FIX14 — the appended D5 delta block is pinned to the official preview's
+  // newer etch (groove -.020em, full white), which the lock does not carry.
+  if (!readFileSync(LANE + 'family-orb.css', 'utf8').includes('drop-shadow(0 -.020em 0 rgba(255,255,255,1))')) throw new Error('GATE1 family-orb.css is missing the official D5 delta block (newer etch) — refusing to build');
+  console.log('GATE1 D5 delta block present in family-orb.css (preview-newer etch)');
 }
 let s = v1.toString('utf8');
 const once = (name, from, to) => {
@@ -352,20 +362,24 @@ once('fix9-timer-25s', `      var timer = new Promise(function(resolve){ setTime
 // Inserted into build-official.mjs by patch-build-fix10.mjs, right after the
 // FIX9 timer line. Every once() is exactly-once or the build throws.
 
-// FIX10 D10 — OFFICAL_N.png verbatim (Shawn's file, 393x306, sha 9da7396c…).
+// FIX14 ROLLOUT (supersedes FIX10 D10) — official D5 N ball, n-ball-120.png (120x120, 16,033 B, sha 179945bd…), harvested byte-for-byte from the official set (official-n-icon-set/assets/). The interim OFFICAL_N.png (393x306, sha 9da7396c…) stays on disk, untouched, never deleted.
 // The entrance circle-N img has NO src in v1 (it relies on the corner ball,
 // which is itself empty) — give it the real N, and put a large main N at
 // the top of the entrance, above "Naya Welcomes You".
 {
-  const nBuf = readFileSync('/home/hatch/workspace/user/media_library/image/OFFICAL_N.png');
-  if (sha(nBuf) !== '9da7396c8eea2fd08e5b9a4014b1ee2d9acef2b1e4d4fecde47ae3200bb8c0bd') throw new Error('OFFICAL_N.png sha mismatch — refusing to build');
+  const nBuf = readFileSync('/home/hatch/workspace/team-nitro/official-n-icon-set/assets/n-ball-120.png');
+  if (sha(nBuf) !== '179945bd3eec85bc4d80518d64a4dd40e24496ac2021b7790edf180172bc3410') throw new Error('n-ball-120.png sha mismatch — refusing to build');
   const nUri = 'data:image/png;base64,' + nBuf.toString('base64');
-  console.log('fix10 OFFICAL_N', nBuf.length, 'B sha256', sha(nBuf).slice(0, 12));
+  console.log('fix14 official n-ball-120', nBuf.length, 'B sha256', sha(nBuf).slice(0, 12));
   once('fix10-circle-n-src', '<img id="fpCircleNImg" alt="The red N — a raised glass ball with a gold N">', '<img id="fpCircleNImg" src="' + nUri + '" alt="The red N — a raised glass ball with a gold N">');
   once('fix10-main-n', '<div class="presence" id="presence">Naya Welcomes You</div>', '<div class="fp-main-n" style="text-align:center;padding:10px 0 0;background:radial-gradient(circle at 50% 55%, rgba(142,36,170,.42), rgba(142,36,170,.14) 55%, transparent 72%)"><img src="' + nUri + '" alt="N — the N ball" style="width:120px;max-width:32vw;height:auto;display:inline-block;filter:drop-shadow(0 8px 24px rgba(0,0,0,.6))"></div>\n          <div class="presence" id="presence">Naya Welcomes You</div>');
   once('fix11-enter-btn-fit', '#entryForm .enter{margin-top:6px;height:37px}', '#entryForm .enter{margin-top:6px;height:37px;padding:0 12px} /* FIX11 W19 — the Enter pill overflowed its 184px container (207px) and its corners were sliced by the circle; tighter padding keeps it inside the container on one line. */');
-  once('fix10-circle-n-guard', "if (circleImg) circleImg.src = ball.src;", "/* FIX10 D10 — the circle N keeps its OFFICAL_N src from the markup: the old copy from the corner ball overwrote it with a different image (and with an empty src when the corner had none). */");
+  once('fix10-circle-n-guard', "if (circleImg) circleImg.src = ball.src;", "/* FIX10 D10 — the circle N keeps its official n-ball-120 src from the markup: the old copy from the corner ball overwrote it with a different image (and with an empty src when the corner had none). */");
 }
+// FIX14 ROLLOUT — the circle N stops spinning its letter: the official D5 N stays upright (marble turns, ring turns, letter still). The v1 rule spun the whole circle-N img (eco-spin 90s), letter and all. Only the circle N changes; the agreement corner balls keep their own spin (their own images, out of scope).
+once('fix14-circle-n-upright', `button.fp-circle-n img{width:100%;height:100%;border-radius:50%;object-fit:cover;
+  display:block;animation:eco-spin 90s linear infinite}`, `button.fp-circle-n img{width:100%;height:100%;border-radius:50%;object-fit:cover;
+  display:block;animation:none} /* FIX14 — circle N upright: the official N never spins its letter. */`);
 // FIX10 D18 — walk state is PER-USER, keyed by alias: one global slot let
 // one user's finished walk become the next user's state. The legacy global
 // key is read ONLY when its alias matches this alias (migration for walks
@@ -588,7 +602,7 @@ assert('FIX7 D3 brand + hobby stay dropdowns with type-in (no buttons on favouri
 assert('FIX7 D4 goal wording, craft rule: can earn you an income (goal step only) — FIX8 R2 SUPERSEDES the tail to his operative words', goalSeg.includes('It can earn you an income and connect you with people of like minds — people who are into what you\'re into.') && !goalSeg.includes('It makes you money') && !goalSeg.includes('people who love what you love'));
 assert('FIX7 D5 dictation on every field: mic button + SpeechRecognition + landing path', s.includes('bd-micbtn') && s.includes('SpeechRecognition') && s.includes('__bdDictate') && s.includes('applyTranscript') && s.includes('bd-microw'));
 assert('FIX7 D6 no Anaya left in the walkthrough examples', !qBlock.includes('I am Anaya'));
-assert('FIX7 D8 promise example is Our Promise entire (old promise text gone)', qBlock.includes('Our promise: we\'re building the new internet \u2014 Naya.') && qBlock.includes('Naya plays a master game of match') && qBlock.includes('you earn 50% of the income if you power up') && !qBlock.includes('I check my work three times') && !qBlock.includes('I do the most intelligent thing every time'));
+assert('FIX14 D-14-1 supersedes FIX7 D8: promise example is the ENTIRE condensed promise (old long text gone)', qBlock.includes('Our promise: we\'re building the new internet \\u2014 Naya.') && qBlock.includes('Naya plays a master game of match') && qBlock.includes('NayaNET is free for everyone, forever, with a nine-day free trial of Naya Power') && !qBlock.includes('it speaks the machine and AI language') && !qBlock.includes('you earn 50% of the income if you power up') && !qBlock.includes('I check my work three times') && !qBlock.includes('I do the most intelligent thing every time'));
 assert('FIX7 D9 gift example, world class not word for word', qBlock.includes('My gift is sculpting \u2014 crafting the most beautiful interfaces for the new internet, for NayaNET.') && qBlock.includes('Your gift is what you were given to give the world. Your talent. Your ability. Your offering \u2014 the one thing that is yours alone, that only you can do the way you do it. What is your gift?') && !qBlock.includes('Her gift is sculpting') && !qBlock.includes('one careful stroke'));
 assert('FIX7 D10 benefit example, crafted: create/learn/grow, hired, 100% success, you win', qBlock.includes('Naya helps you create, learn, and grow together') && qBlock.includes('hires you to spread NayaNET around the world') && qBlock.includes('we can have a 100% success rate. That\'s the whole point. You win.') && !qBlock.includes('It makes you money'));
 assert('FIX7 D10 benefit is EXAMPLE ONLY (info step, nothing to fill in)', qBlock.includes('"info":"Naya helps you create, learn, and grow together'));
@@ -603,11 +617,11 @@ assert('FIX9 self-certify + retry: complete() certifies an uncertified alias ser
 // ---- FIX10 asserts (fix-back, 2026-11-29) ----
 assert('FIX10 D9 adoption: the certify retry adopts the fetched device key so a stale-key return can complete', s.includes("localStorage.setItem('nayanet_vault_key', rows[0].device_key)"));
 assert('FIX10 D18 per-user state: walkKey() exists and load + save both use it', s.includes('function walkKey(a)') && s.includes('walkKey(S.alias)') && s.includes('walkKey(alias)'));
-assert('FIX10 D10 entrance N: OFFICAL_N embedded as the circle N and as the large main N', s.includes('fp-main-n') && s.includes('id="fpCircleNImg" src="data:image/png;base64,'));
+assert('FIX14 entrance N: official n-ball-120 embedded as the circle N and as the large main N', s.includes('fp-main-n') && s.includes('id="fpCircleNImg" src="data:image/png;base64,'));
 assert('FIX10 D11 entrance name persists on every keystroke', s.includes("localStorage.setItem('nayanet_smart_name', (n.value||'').trim())"));
 assert('FIX10 D4 no arrows: no back/next ids anywhere in the walk phones; finish() guards the null backBtn', !s.includes('id="fpWalkBack"') && !s.includes('id="fpWalkNext"') && s.includes('if (backBtn) backBtn.hidden'));
 assert('FIX10 D5 no mic on Type-your-own-skill', s.includes("f.id !== 'skillselse'"));
-assert('FIX10 D15 free-text steps show their example above the box', s.includes("infoEl.textContent = 'Our example: ' + step.def"));
+assert('FIX14 D-14-2 free-text steps show their example above the box, 10-star in a clear face', s.includes("infoEl.innerHTML = 'Our example: ' + tenHTML(step.def)"));
 assert('FIX10 D14 match: no stock poster, dynamic example from answers, real family CONNECT', !s.includes('6_AUTO_MATCH') && s.includes("if (step.key === 'connect') picSrc = ''") && s.includes('bd-match-connect'));
 assert('FIX10 D1/D2 rotation: the 11 pictures are referenced and the face + end face exist', (s.match(/\/nayapic-/g) || []).length >= 11 && s.includes('bd-stage-face') && s.includes('bd-end-face') && !s.includes('class="bd-face"'));
 assert('FIX10 D3 I button dead centre at the bottom, never top-right — FIX13: BIG and legible, 48px orb (44px tight steps)', s.includes('left:50%;bottom:6px') && s.includes('.bd-info-btn .orb{--s:48px}') && !s.includes('.bd-info-btn{position:absolute;top:8px;right:12px;'));
@@ -672,7 +686,70 @@ assert('FIX13f double-tap guard: input-phase taps <700ms after the card appears 
 assert('FIX13f usefor example has no redundant For example', s.includes('"def":"To build my world, share my work, and meet people who love what I love."') && !s.includes('"def":"For example: to build my world'));
 assert('FIX13f Hub door carries the full name + every answer', s.includes('name: fullName,') && s.includes("url += '&motto='") && s.includes("url += '&unique='") && s.includes("url += '&province='") && s.includes("url += '&connect='"));
 
-/* FIX13 N untouched: this round edits no N bytes and no N rules — proven by the file diff (phone-style3.html + build-official.mjs asserts only) and by the staged OFFICAL_N sha in the probe, not by an assert here. */
+/* FIX14 ROLLOUT + defects: official D5 N (delta block + nb-official orbs + n-ball-120 entrance + circle upright), Q15 condensed, 10-star in a clear face, 16px check gone. */
+assert('FIX14 official N: D5 delta block present with the newer etch, all four static N orbs carry nb-official', s.includes('.orb.nb-official .n-letter') && s.includes('drop-shadow(0 -.020em 0 rgba(255,255,255,1))') && (s.match(/class="orb nb-official" data-orb="n"/g) || []).length === 4);
+assert('FIX14 10-star reads 10-star: .bd-ten rule + tenHTML at every example/info render site', s.includes('.bd-ten{font-family:Outfit,Arial,Helvetica,sans-serif;font-weight:700}') && s.includes('tenHTML(step.def)') && s.includes('tenHTML(step.info)') && s.includes('tenHTML(ex)') && s.includes('tenHTML(def)'));
+assert('FIX14 Q15 promise condensed: new short def present, old long def gone', s.includes('NayaNET is free for everyone, forever, with a nine-day free trial of Naya Power') && !s.includes('it speaks the machine and AI language') && !s.includes('you earn 50% of the income if you power up'));
+assert('FIX14 16px check gone: no 16px font-size on the .bd-check span::before rule', !s.includes('justify-content:center;color:#fff;font-size:16px;line-height:1}'));
+assert('FIX14 circle N upright: the circle-img spin rule is gone', !s.includes('display:block;animation:eco-spin 90s linear infinite}'));
+
+/* FIX16 (2026-11-30) — V-15-1 Vault save at completion + W-15-1 text-size pass. */
+once('fix16-vault-save-fn', `    function certifyAlias(){`, `    /* FIX16 V-15-1 — Vault save (Shawn 2026-11-30 08:49 MST; Fountain Law: no standalone Vault page — the Vault lives inside the Hub frame; this writes the completed walk's answers into the Vault store hub_smart_notes so the One Flow step 1→2 is real). Exact Vault contract (fix2/fix3 proven): one insert-only POST per answered question, row {ib_id, title, nutshell, human_note, source:'vault-citizen-save', author, note_created}. The anon key is read from /identity.html at runtime, the same way certifyAlias() already does — no key is baked into this build. Fire-and-forget: the end screen never waits on the Vault and never fails because of it; results are recorded on window.__vaultSave for the probe. Only runs at completion (0 rows mid-walk, by design). No DELETE/PUT/PATCH anywhere. */
+    function saveWalkToVault(){
+      try {
+        var rows = [];
+        var seen = {};
+        (QUESTIONS || []).forEach(function(q){
+          var v = S.answers ? S.answers[q.key] : undefined;
+          if (v === undefined || v === null) return;
+          var a = (typeof v === 'string') ? v.trim() : JSON.stringify(v);
+          if (!a) return;
+          if (seen[q.key]) return; seen[q.key] = true;
+          rows.push({question: q.q || q.key, answer: a});
+        });
+        if (!rows.length) return;
+        var citizen = String(S.alias || '').toLowerCase();
+        window.__vaultSave = {attempted: rows.length, landed: 0, ib_ids: []};
+        fetch('/identity.html', {cache: 'no-store'}).then(function(r){ return r.ok ? r.text() : ''; }).then(function(t){
+          var ki = t.indexOf('SB_ANON_KEY');
+          if (ki < 0) return null;
+          var eq = t.indexOf('=', ki);
+          if (eq < 0) return null;
+          var q1 = -1, qc = '';
+          for (var i = eq + 1; i < eq + 40 && i < t.length; i++) { if (t[i] === "'" || t[i] === '"') { q1 = i; qc = t[i]; break; } }
+          if (q1 < 0) return null;
+          var q2 = t.indexOf(qc, q1 + 1);
+          if (q2 <= q1) return null;
+          return t.slice(q1 + 1, q2);
+        }).then(function(k){
+          if (!k) return;
+          var sb = 'https://dahisasgpfvziswqvmvm.supabase.co/rest/v1/hub_smart_notes';
+          var hh = {'apikey': k, 'Authorization': 'Bearer ' + k, 'Content-Type': 'application/json', 'Prefer': 'return=representation'};
+          var now = new Date().toISOString();
+          rows.forEach(function(r, idx){
+            var ib = 'IB-VAULT-' + Date.now() + '-' + idx + '-' + Math.floor(Math.random()*1000);
+            window.__vaultSave.ib_ids.push(ib);
+            fetch(sb, {method: 'POST', headers: hh, body: JSON.stringify({ib_id: ib, title: r.question, nutshell: r.answer, human_note: r.answer, source: 'vault-citizen-save', author: citizen, note_created: now})}).then(function(res){ if (res.ok) window.__vaultSave.landed++; }).catch(function(){});
+          });
+          try { localStorage.setItem('naya_vault_save_fix16', JSON.stringify(window.__vaultSave)); } catch(e){}
+        }).catch(function(){});
+      } catch(e){}
+    }
+    function certifyAlias(){`);
+once('fix16-vault-save-hook', `      Promise.race([post, timer]).then(function(out){ finish(out && out.failed ? 'failed' : 'ready'); });`, `      Promise.race([post, timer]).then(function(out){ if (!out || !out.failed) { try { saveWalkToVault(); } catch(e){} } finish(out && out.failed ? 'failed' : 'ready'); });`);
+/* FIX16 W-15-1 — text laws 25/19/17: raise every sub-17px font-size in the assembled portal to 17px. The §11 machine checker scans the raw bytes, so an override seam cannot move the count — the declarations themselves change. fix15 measured 81 FAILs, all in the entrance/agreement CSS; the count is asserted. No new fonts, no new text: same rules, family size 17px. */
+{
+  let raised16 = 0;
+  s = s.replace(/font-size\s*:\s*(\d+(?:\.\d+)?)px/g, (m, n) => {
+    if (parseFloat(n) < 17) { raised16++; return 'font-size:17px'; }
+    return m;
+  });
+  console.log('FIX16 W-15-1 text-size pass: raised', raised16, 'sub-17px font-size declarations to 17px');
+  if (raised16 !== 81) throw new Error('FIX16 W-15-1: expected to raise 81 sub-17px declarations, raised ' + raised16);
+}
+assert('FIX16 V-15-1 Vault save: function + hook + exact contract present', s.includes('function saveWalkToVault()') && s.includes('hub_smart_notes') && s.includes("source: 'vault-citizen-save'") && s.includes('saveWalkToVault();') && s.includes("method: 'POST', headers: hh"));
+assert('FIX16 W-15-1 text laws: no sub-17px font-size remains in the assembled portal', !/font-size\s*:\s*(?:[0-9](?:\.\d+)?|1[0-6](?:\.\d+)?)px/.test(s));
+
 const out = Buffer.from(s, 'utf8');
 assert('FIX8 R1 reveal card top-anchored: block layout, NO flex centring, overflow-y auto, scrollTop reset in reveal()', s.includes('.bd-reveal-card{position:relative;pointer-events:auto;max-height:none;flex:1 1 auto;min-height:0;overflow-y:auto;') && !s.includes('.bd-reveal-card{position:relative;pointer-events:auto;max-height:none;flex:1 1 auto;min-height:0;overflow-y:auto;display:flex;flex-direction:column;justify-content:center;') && s.includes("var card = phone.querySelector('.bd-reveal-card'); if (card) card.scrollTop = 0;"));
 assert('FIX8 R2 goal reads his operative words', s.includes('people who are into what you\'re into') && !s.includes('people who love what you love'));

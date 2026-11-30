@@ -1,0 +1,8 @@
+{"ev": "C2_end_ready", "ready": false}
+{"ev": "C2_pricing", "ready": false, "url": "https://official-walkthrough-fix16.nayapower.workers.dev/?walk=1&alias=fix16chk1"}
+{"ev": "C2_errors", "pageerrors": []}
+{"ev": "E2_i_guide_open", "attempt": 1, "guideVisible": 0}
+{"ev": "E2_i_guide_open", "attempt": 2, "guideVisible": 0}
+{"ev": "E2_i_guide_x", "x": {"x": 0, "y": 0, "w": 0, "h": 0}}
+{"ev": "E2_i_guide_closed", "key": "live", "guideStillVisible": 0}
+PROBE DONE

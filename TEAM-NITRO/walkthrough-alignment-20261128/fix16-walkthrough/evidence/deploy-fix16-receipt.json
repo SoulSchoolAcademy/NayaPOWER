@@ -1,0 +1,14 @@
+{
+ "staged_url": "https://official-walkthrough-fix16.nayapower.workers.dev/",
+ "worker": "official-walkthrough-fix16",
+ "portal_bytes": 46998195,
+ "portal_sha256": "8a8478d14f4d610439688b47689f5eb39c5b3c7cddeec7fdc966c217df54eef4",
+ "worker_bytes": 47338814,
+ "worker_sha256": "e6bb72352ba341a52fb47349b1d08150a055e2ff9dfcf9d7d871fa4d95d5d227",
+ "official_lock_bytes": 556933,
+ "official_lock_sha256": "ee06238a14f0da3aca9e929972ebe62fcc57062e44dbcdd433846df88b09ac9f",
+ "old_vault_bytes": 436400,
+ "old_vault_sha256": "8a25720d4a73e3a528aa0321e116d9fd0728a35f1ffc8a7de165d5944a4a8971",
+ "verified_utc": "2026-11-30T18:00:53Z",
+ "staged_match": true
+}

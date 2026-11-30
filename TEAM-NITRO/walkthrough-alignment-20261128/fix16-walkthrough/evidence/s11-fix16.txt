@@ -1,0 +1,8 @@
+WARN /home/hatch/workspace/team-nitro/walkthrough-alignment-20261128/fix16-walkthrough/evidence/deploy-fix16-download.html:731: TEXT-COLOR? (§2.2 check by eye): color:rgba(255,255,255,.85)
+WARN /home/hatch/workspace/team-nitro/walkthrough-alignment-20261128/fix16-walkthrough/evidence/deploy-fix16-download.html:937: TEXT-COLOR? (§2.2 check by eye): color:rgba(232,232,236,.75)
+WARN /home/hatch/workspace/team-nitro/walkthrough-alignment-20261128/fix16-walkthrough/evidence/deploy-fix16-download.html:994: TEXT-COLOR? (§2.2 check by eye): color:transparent
+WARN /home/hatch/workspace/team-nitro/walkthrough-alignment-20261128/fix16-walkthrough/evidence/deploy-fix16-download.html:2003: TEXT-COLOR? (§2.2 check by eye): color:rgba(255,255,255,.78)
+WARN /home/hatch/workspace/team-nitro/walkthrough-alignment-20261128/fix16-walkthrough/evidence/deploy-fix16-download.html:4131: TEXT-COLOR? (§2.2 check by eye): color:transparent
+WARN /home/hatch/workspace/team-nitro/walkthrough-alignment-20261128/fix16-walkthrough/evidence/deploy-fix16-download.html:4359: TEXT-COLOR? (§2.2 check by eye): color:transparent
+WARN /home/hatch/workspace/team-nitro/walkthrough-alignment-20261128/fix16-walkthrough/evidence/deploy-fix16-download.html:4370: TEXT-COLOR? (§2.2 check by eye): color:rgba(0,0,0,1)
+PASS — no machine-checkable violation (7 warning(s)). Eye-checks still owed: flat/dead, flow, harvest, read-as-a-reader.

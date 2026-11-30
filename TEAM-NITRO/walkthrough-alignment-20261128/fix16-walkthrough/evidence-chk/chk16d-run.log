@@ -1,0 +1,6 @@
+{"ev": "E3_phone_presented", "sec": 20, "present": true, "visible": true, "key": "live", "hidden": false}
+{"ev": "E3_i_button", "rect": {"x": 195, "y": 638, "w": 48, "h": 48}, "visible": true, "topEl": "path.[object SVGAnimatedString]"}
+{"ev": "E3_i_guide_open", "n": 0, "sample": null}
+<stdin>:34: RuntimeWarning: coroutine 'Browser.close' was never awaited
+RuntimeWarning: Enable tracemalloc to get the object allocation traceback
+PROBE DONE

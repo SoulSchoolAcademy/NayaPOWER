@@ -1,0 +1,13 @@
+{"ev": "C_end_ready", "ready": false}
+{"ev": "C_hub", "url": "https://official-walkthrough-fix16.nayapower.workers.dev/?walk=1&alias=fix16chk1"}
+{"ev": "C_hub_text", "text": "6:25\n5G\n\u201cWhere do you live?\u201d\nCountry\nChoose\u2026\nCanada\nUnited States\nUnited Kingdom\nAustralia\nNew Zealand\nIreland\nIndia\nNigeria\nSouth Africa\nGermany\nFrance\nOther\nN"}
+{"ev": "C_hub_about", "how": null, "err": "normal:Locator.click: Timeout 8000ms exceeded.\nCall log:\n  - waiting for locator(\"text= force:Locator.click: Element is not visible\nCall log:\n  - waiting for locator(\"text=Ab js:Page.evaluate: Error: no button About\n    at eval (eval at evaluate (:370:30), <", "text": "6:25\n5G\n\u201cWhere do you live?\u201d\nCountry\nChoose\u2026\nCanada\nUnited States\nUnited Kingdom\nAustralia\nNew Zealand\nIreland\nIndia\nNigeria\nSouth Africa\nGermany\nFrance\nOther\nN"}
+{"ev": "C_hub_about_answers", "found": {"motto": false, "vision": false, "mission": false, "promise": false, "gift": false, "unique": false, "work": false, "education": false, "experience": false, "achievements": false, "values": false, "usefor": false, "connect": false, "dontlove": false, "thing": false, "sport": false, "city": false, "province": false}, "nFound": 0, "nTotal": 18}
+{"ev": "C_pricing", "ready": false, "url": "https://official-walkthrough-fix16.nayapower.workers.dev/?walk=1&alias=fix16chk1"}
+{"ev": "C_errors", "pageerrors": []}
+{"ev": "D_identity_750", "nameEls": [], "aliasEls": [], "certifies": 2, "certNo": null, "txtHead": "SOVEREIGN IDENTITY\nMONDAY, NOVEMBER 30 \u00b7 18:27:40\nCERTIFICATE OF THE COLLECTIVE AGREEMENT\n\nThis certifies that\n\nMONDAY\n3\n0\nNOV\n2\n0\n2\n6\n\u00a0\u00b7\u00a0\n1\n8\n:\n2\n7\n:\n4\n0\nENTER\n\nClaim your Smart Name \u2014 yours alone: one person, one route, forever.\n\nYour alias is your Smart Link route \u2014 alias.nayanet.app \u2014 your Smart Mail, and your identity in NayaNET.\n\nYour photo, your real name and your identity are private by default, public by choice \u2014 shared by consent. Your alias is your identity in NayaNET.\n\nNAYANET PRIVATE NETWORK \u2014 PROTECTED SOVEREIGN KEY", "pageerrors": []}
+{"ev": "E_i_button", "btn": {"x": 195, "y": 638, "w": 48, "h": 48}}
+{"ev": "E_i_guide_open", "guideVisible": 0}
+{"ev": "E_i_guide_x", "x": {"x": 0, "y": 0}}
+{"ev": "E_i_guide_closed", "key": "live", "guideStillVisible": 0}
+PROBE DONE

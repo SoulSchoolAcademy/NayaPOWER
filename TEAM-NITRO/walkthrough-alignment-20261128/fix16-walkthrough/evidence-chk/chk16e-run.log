@@ -1,0 +1,5 @@
+{"ev": "E4_phone", "visible": true, "key": "live"}
+{"ev": "E4_i_guide_open", "guideHidden": false, "guideVisible": true, "kicker": "How this one works", "kickerVisible": true}
+{"ev": "E4_i_guide_x", "x": {"x": 325, "y": 260.984375, "w": 36, "h": 36}}
+{"ev": "E4_i_guide_closed", "guideHidden": true, "key": "live"}
+PROBE DONE
