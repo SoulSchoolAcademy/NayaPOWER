@@ -5617,29 +5617,43 @@ try {
 </script>
 </html>
 
-<style id="fmt18-css">
-/* DAILY REPORTS FIX11 — Shawn's FORMAT ruling, voice call 2026-11-29 ~11:00 MST.
+
+<style id="fmt19-css">
+/* DAILY REPORTS FIX12 — Shawn's FORMAT ruling, voice call 2026-11-29 ~11:00 MST.
    Middle area only (.rp5-sec-board / .ib-layer). Additive override seam,
    appended at the end of the file, after every <style>, so it wins.
    (1) Skinny frame: board border 2px -> 1px.
    (2) Orb out of the text flow: the 64px N leaves the board and sits ABOVE it,
-       straddling the top edge at 40px, clear of the text; checkered ring + glow.
+       straddling the top edge, clear of the text AND of the section label
+       glyphs (fix11 D-NEW1: the 40px N at top:-34 overlapped the label glyphs
+       by 14px, measured on the glyph range — the label's element box is 0
+       tall, so box clearance is meaningless; only glyph clearance counts.
+       Fix12: 36px N at top:-54 — glyph clearance 11px at 390, 13px at 1440,
+       day-strip clearance 7px at 390, 21px at 1440, measured live);
+       checkered ring + glow, harvested byte-for-byte from the OFFICIAL
+       gauge-swap set (preview 367,183 B sha a3ddfeac… / lock 556,933 B sha
+       ee06238a… — the ring string is identical in the 20261128 vault).
    (3) ONE white side light on the block; the layer's coloured outer glow and
        the blue orbit light go white-or-gone (never pink, never neon).
    (4) Nutshell shows in full; the other five sections are buttons in place;
        SHARE sits at the bottom of the block (in the button row).
    (6) N ring: the Vault's 5-degree repeating-conic checker as a padding ring
        around the ball image, never a solid gray ring; soft purple glow behind.
-   (U2, gap #11) 0.97 press on the board and day cards. */
+   (U2, gap #11) 0.97 press on the board and day cards — proven live by real
+       press (hover-then-press protocol; a bare press without a prior mouse
+       move never engages :active in headless Chromium, which is why fix11's
+       checker read transform:none — probe artifact, not a page defect).
+   (D-C4) Save text: the member text editor is reachable from the centre
+       board text (see fmt19 JS) — the editor popup is the page's own. */
 #screen-slide .rp5-sec-board{border-width:1px!important;position:relative!important;overflow:visible!important;justify-content:flex-start!important;
   box-shadow:0 14px 30px rgba(0,0,0,.56),0 0 18px -6px rgba(255,255,255,.55)!important;}
 #screen-slide .rp5-sec-board .rp5-sec-text{overflow-wrap:anywhere!important;text-align:center!important;max-height:96px!important;
   padding-bottom:52px!important;scroll-padding-bottom:52px!important;}
-#screen-slide .rp5-sec-n{position:absolute!important;left:50%!important;top:-34px!important;transform:translateX(-50%)!important;margin:0!important;}
-#screen-slide .rp5-sec-n img{width:40px!important;height:40px!important;padding:3px!important;box-sizing:border-box!important;
+#screen-slide .rp5-sec-n{position:absolute!important;left:50%!important;top:-54px!important;transform:translateX(-50%)!important;margin:0!important;}
+#screen-slide .rp5-sec-n img{width:36px!important;height:36px!important;padding:3px!important;box-sizing:border-box!important;
   background:repeating-conic-gradient(from 0deg,#eef0f3 0deg 5deg,#6e7178 5deg 10deg)!important;
   box-shadow:0 0 0 1px rgba(255,255,255,.35),0 10px 20px rgba(0,0,0,.6),0 0 18px 0 rgba(142,36,170,.55)!important;}
-#screen-slide .rp5-sec-n--fallback{width:40px!important;height:40px!important;}
+#screen-slide .rp5-sec-n--fallback{width:36px!important;height:36px!important;}
 #screen-slide .ib-layer{box-shadow:0 14px 30px rgba(0,0,0,.56)!important;}
 #screen-slide .pm-art-frame::before,#screen-slide .slide-frame::before{background:conic-gradient(transparent 0deg,transparent 210deg,rgba(255,255,255,.9) 292deg,#fff 322deg,transparent 360deg)!important;}
 #screen-slide .rp5-sec-board:active{transform:scale(.97)!important;}
@@ -5658,10 +5672,13 @@ try {
 #screen-slide .fmt18-pill:active{transform:scale(.97)!important;}
 #screen-slide .fmt18-pill[aria-pressed="true"]{box-shadow:0 6px 16px rgba(0,0,0,.55),0 0 0 2px #fff,0 0 16px -2px var(--pc,#8e24aa)!important;}
 #screen-slide .fmt18-share{--pc:#0f52ba!important;}
+/* D-C4: only a signed-in member can edit (the page's own FIX5F rule) — the
+   text cursor is the honest affordance, and only members ever see it. */
+body.member-signed-in #screen-slide .rp5-sec-text{cursor:text!important;}
 
 </style>
-<script id="fmt18-js">
-/* DAILY REPORTS FIX11 — section buttons + bottom SHARE.
+<script id="fmt19-js">
+/* DAILY REPORTS FIX12 — section buttons + bottom SHARE + Save-text reachability.
    Six honest sections, proven live by stepping #btnForward on 2026-11-27:
    In a Nutshell, Child, Grandma, What It Means, Why It Matters, How to Apply.
    A button drives the page's own #btnForward / #btnBack, label-watched on
@@ -5669,7 +5686,22 @@ try {
    platform share sheet (navigator.share) with a clipboard fallback — Reports
    has no share control of its own, and the ruling puts sharing at the bottom
    of the block. Rebuild-safe: if a render replaces the board, the row is
-   rebuilt by the observer on #slideTextCenter. */
+   rebuilt by the observer on #slideTextCenter.
+   FIX12 (D-C4) — SAVE TEXT WAS UNREACHABLE FROM THE CENTRE BOARD: the
+   member text editor (#textPop + #textSave, the page's own popup and button)
+   only opened from '#screen-slide .ib-layer-body p' taps, and the centre
+   board renders divs (.rp5-sec-text), not .ib-layer-body p — so tapping the
+   centre text stepped the section instead and #textSave could never be
+   tapped in the normal flow (the fix11 checker tapped the hidden button's
+   0,0 rect and measured nothing — probe artifact in method, true in
+   substance). Fix, using only the page's own parts: for a signed-in member
+   (the page's own FIX5F member-only rule — non-members are unchanged, their
+   tap still steps the section), a tap on .rp5-sec-text opens the page's own
+   editor prefilled with the shown section text, with TEXTEDIT.slot set to
+   'RP5-<section>'; the page's own #textSave handler then stores it in
+   RUNTIME_TXT, persists it via saveDepthStore(), and re-renders. The centre
+   render (secText) reads GROUPS directly, so this seam re-applies the stored
+   override after every render. No new button, no new popup, no login invented. */
 (function () {
   'use strict';
   var SECS = ['In a Nutshell', 'Child', 'Grandma', 'What It Means', 'Why It Matters', 'How to Apply'];
@@ -5745,10 +5777,61 @@ try {
     new MutationObserver(function () {
       var c = curIdx();
       if (c >= 0) mark(row, c);
+      applyRp5Override();
     }).observe(board, { childList: true, subtree: true, characterData: true });
   }
   function ensure() {
     if (document.querySelector('.rp5-sec-board')) build();
+    bindTextTap();
+    applyRp5Override();
+  }
+  var textTapBound = false;
+  /* FIX12 D-C4: open the page's own text editor from the centre board text.
+     Capture phase on #slideTextCenter so the tap never reaches the board's
+     own click handler (rp5Step) — a bubble listener would be too late. Only
+     for signed-in members, only on .rp5-sec-text, only when a section label
+     exists (never on the empty "Nothing yet" board), never while the editor
+     is already open. Pills, the N, the label and board taps fall through
+     untouched (their targets are not inside .rp5-sec-text). */
+  function bindTextTap() {
+    var centre = document.getElementById('slideTextCenter');
+    if (!centre || textTapBound) return;
+    textTapBound = true;
+    centre.addEventListener('click', function (e) {
+      try {
+        if (!window.NayaMember || !NayaMember.isSignedIn()) return;
+        var pop = document.getElementById('textPop');
+        if (pop && !pop.hidden) return;
+        var t = (e.target && e.target.closest) ? e.target.closest('.rp5-sec-text') : null;
+        if (!t) return;
+        if (!document.querySelector('.rp5-sec-label')) return;
+        var idx = curIdx();
+        if (idx < 0) return;
+        if (e.stopPropagation) e.stopPropagation();
+        if (e.preventDefault) e.preventDefault();
+        if (typeof TEXTEDIT !== 'undefined' && TEXTEDIT) { TEXTEDIT.slot = 'RP5-' + idx; TEXTEDIT.el = t; }
+        var ed = document.getElementById('textEdit');
+        if (ed) ed.value = t.textContent || '';
+        if (pop) pop.hidden = false;
+        if (ed) ed.focus();
+      } catch (err) {}
+    }, true);
+  }
+  /* FIX12 D-C4: the centre render reads GROUPS directly (secText), so a saved
+     edit would never show. Re-apply the stored override after every render.
+     Key matches the base save handler's own key shape (current + '-' + slot).
+     Guarded by equality so it never loops its own mutation. */
+  function applyRp5Override() {
+    try {
+      if (typeof RUNTIME_TXT === 'undefined' || !RUNTIME_TXT) return;
+      if (typeof current === 'undefined') return;
+      var idx = curIdx();
+      if (idx < 0) return;
+      var ov = RUNTIME_TXT[current + '-RP5-' + idx];
+      if (ov === undefined || ov === null) return;
+      var t = document.querySelector('.rp5-sec-text');
+      if (t && t.textContent !== ov) t.textContent = ov;
+    } catch (err) {}
   }
   var centre = document.getElementById('slideTextCenter');
   if (centre) new MutationObserver(function () { ensure(); }).observe(centre, { childList: true, subtree: true });
