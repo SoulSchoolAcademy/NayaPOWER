@@ -374,6 +374,34 @@
         grid-template-rows: repeat(6, 1fr);
         gap: clamp(5px, 0.9vmin, 10px);
       }
+      /* FIX2 (2) — the SUN-SAT header row: one plaque per weekday, in the
+         file's own DAY_COLORS so each column reads with its cells (Sun
+         #a06bff · Mon #ff9a5a · Tue #ffbf3d · Wed #3fb8ff · Thu #2fe89e ·
+         Fri #ff5e6c · Sat #3f51b5 — Shawn's 2026-11-18 dictation, the same
+         colours the cells wear). Marcellus, white, 17px — never smaller,
+         never gray. A real object: obsidian plaque, thin rim in its own
+         day colour, lit from the top-left, shadow down-right. */
+      .weekhead {
+        flex: none;
+        display: grid; grid-template-columns: repeat(7, 1fr);
+        gap: clamp(5px, 0.9vmin, 10px);
+        margin-bottom: clamp(5px, 0.9vmin, 10px);
+      }
+      .weekhead span {
+        display: flex; align-items: center; justify-content: center;
+        min-width: 0; min-height: 30px; padding: 4px 0;
+        font-family: Marcellus, serif; font-size: 17px; font-weight: 400;
+        letter-spacing: 1px; color: #ffffff; text-align: center;
+        background: linear-gradient(180deg, #101019 0%, #07070c 78%, #050508 100%);
+        border: 1.5px solid color-mix(in srgb, var(--dc) 52%, transparent);
+        border-radius: 8px;
+        box-shadow:
+          0 3px 8px rgba(0, 0, 0, 0.42),
+          0 0 10px color-mix(in srgb, var(--dc) 18%, transparent),
+          inset 0 1px 0 rgba(255, 255, 255, 0.13),
+          inset 0 -6px 10px rgba(0, 0, 0, 0.35);
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+      }
       .cell {
         --dc: #ffffff;
         position: relative;
@@ -489,7 +517,21 @@
       }
       .dots {
         position: absolute; left: clamp(7px, 1.2vmin, 12px); bottom: clamp(7px, 1.1vmin, 11px);
-        display: flex; justify-content: flex-start; gap: 5px;
+        display: flex; justify-content: flex-start; gap: 5px; row-gap: 3px;
+        flex-wrap: wrap; max-width: calc(100% - 24px); align-content: flex-end;
+      }
+      /* FIX2 (4) — phone: a 42px cell cannot fit dots + the 21px jewel on
+         one bottom row (dots 2+ sat under the jewel, so the count read
+         wrong). On phone the dots row moves under the digit tiles, clear
+         of the icon below it and the jewel: 6px dots, 3px gaps, wrapping
+         to a second row when the day holds more. Desktop keeps the
+         bottom-left row, unchanged in position. */
+      @media (max-width: 560px) {
+        .dots {
+          top: 42px; bottom: auto; left: 6px;
+          gap: 3px; row-gap: 2px; max-width: calc(100% - 12px);
+        }
+        .dots i { width: 6px; height: 6px; }
       }
       .dots i {
         width: 8px; height: 8px; border-radius: 50%;
@@ -3496,6 +3538,7 @@ html::-webkit-scrollbar-thumb{background:var(--dc,#3fb8ff);border-radius:999px;b
             </button>
           </div>
         </header>
+        <div class="weekhead" aria-label="Days of the week, Sunday to Saturday"><span style="--dc:#a06bff">SUN</span><span style="--dc:#ff9a5a">MON</span><span style="--dc:#ffbf3d">TUE</span><span style="--dc:#3fb8ff">WED</span><span style="--dc:#2fe89e">THU</span><span style="--dc:#ff5e6c">FRI</span><span style="--dc:#3f51b5">SAT</span></div>
         <div class="grid" id="grid" role="grid" aria-label="Days of the month"></div>
       </section>
 
@@ -4212,8 +4255,15 @@ html::-webkit-scrollbar-thumb{background:var(--dc,#3fb8ff);border-radius:999px;b
           var first = new Date(viewY, viewM, 1);
           var startDay = first.getDay();
           var start = new Date(viewY, viewM, 1 - startDay);
+          /* FIX2 (3) — only the weeks the month needs: Nov 2026 (Sun 1st,
+             30 days) is 5 weeks, so the sixth row of 7 blank cells is
+             gone; a 31-day month starting Saturday still gets its 6th
+             row, and every row in it is dated. */
+          var daysInMonth = new Date(viewY, viewM + 1, 0).getDate();
+          var weeks = Math.ceil((startDay + daysInMonth) / 7);
+          grid.style.gridTemplateRows = "repeat(" + weeks + ", 1fr)";
           var html = "";
-          for (var i = 0; i < 42; i++) {
+          for (var i = 0; i < weeks * 7; i++) {
             var d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
             var dow = d.getDay();
             var dc = DAY_COLORS[dow];
@@ -4224,9 +4274,13 @@ html::-webkit-scrollbar-thumb{background:var(--dc,#3fb8ff);border-radius:999px;b
             var dots = "";
             if (na || nn || nj) {
               dots = '<span class="dots" aria-hidden="true">';
-              for (var a = 0; a < Math.min(na, 3); a++) dots += "<i></i>";
-              if (nn) dots += '<i class="note"></i>';
-              if (nj) dots += '<i class="journal"></i>';
+              /* FIX2 (4) — the count is the count: one dot per appointment
+                 (the old Math.min(na,3) cap showed 3 dots for 4+ appts),
+                 one per note, one per journal entry — never one dot
+                 standing for many. */
+              for (var a = 0; a < na; a++) dots += "<i></i>";
+              for (var n = 0; n < nn; n++) dots += '<i class="note"></i>';
+              for (var j = 0; j < nj; j++) dots += '<i class="journal"></i>';
               dots += "</span>";
             }
             if (d.getMonth() !== viewM) {
@@ -5501,7 +5555,7 @@ html::-webkit-scrollbar-thumb{background:var(--dc,#3fb8ff);border-radius:999px;b
            bytes). Both verified HTTP 200 before filing; the re-point
            is CLOSED, not carried — the finished pages are staged now. */
         var INTEL_TODAY_URL = "https://naya-proof-host.nayapower.workers.dev/?file=TEAM-NITRO%2Fintel-today-innovations-format-20261125%2Fintel-today.html&ref=intel-today-innovations-format-20261125-fix8&cb=8ece938f7369c408ec0f07973a0d4bec80c804f6";
-        var REPORTS_URL = "https://naya-proof-host.nayapower.workers.dev/?file=TEAM-NITRO%2Freports-innovations-20261125%2Freports.html&ref=reports-innovations-20261125-fix11&cb=eff749224716bc83fa814945440770b6fb5722f3";
+        var REPORTS_URL = "https://naya-proof-host.nayapower.workers.dev/?file=TEAM-NITRO%2Freports-innovations-20261125%2Freports.html&ref=reports-innovations-20261125-fix13&cb=4d85565adb9f08a451a567b79e650dffccd8ce69";
 
         function openDoor(door, newsScope) {
           stopMeet();
