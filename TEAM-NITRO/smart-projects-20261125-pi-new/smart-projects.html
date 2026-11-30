@@ -5734,6 +5734,31 @@ span.orb>span.glyph{width:calc(var(--s)*.56);height:calc(var(--s)*.56);position:
 .naya-brand{padding-left:2px!important;padding-right:2px!important}
 }
 </style>
+<style id="sp-fix21-css">
+/* PI-FIX21 — O5 row titles + O2 CREATE-nav gap + O3 placeholders + O1 preview gold (fix20 eye NO-GO 9.0 on O5 alone). O5 root cause, isolated live at 390: the <=640px .gr-btn{width:100%} rule gives the row OPEN button a 264px flex-basis; shrink squeezes it to 190px and .pj-row-main (basis 0) collapses to 0px, so every title stacks one letter per line (w:0, h:619; NayaPOWER h:199). At 1440 the rule does not apply and rows already read (main 863px). Fix, phone only, on the page's own .sp-file-row pattern: the row wraps, avatar+main share line 1 (main ~204px), the SUB-PROJECT tag takes line 2, OPEN takes line 3 full-width. O2 root cause, isolated live both widths: gap = pj-home bottom + nav margin-top - CREATE bottom = 2px; fix is nav margin-top +16 with a body.sp-deck-on #top padding-top -16 so the banner and D1 clearance do not move and the form is untouched. O3: placeholders white at 17px, opacity 1 (fix17's .85 at 14px read dim). O1: every rendered gold to deep gold #d4a017 — preview .sp-kind-q b, nudge/stamp text, founding/nudge gold callouts restated, gold boards and every JS-set gold var via the inline-gold attribute rule. No new text under 17px, no gray, no pink, no JS change. */
+@media (max-width:640px){
+#pj-mine .pj-row,#pj-shared .pj-row{flex-wrap:wrap!important}
+#pj-mine .pj-row-main,#pj-shared .pj-row-main{order:1!important}
+#pj-mine .pj-row .pj-kindtag,#pj-shared .pj-row .pj-kindtag{order:2!important}
+#pj-mine .pj-row .gr-btn,#pj-shared .pj-row .gr-btn{order:3!important;flex:1 1 100%!important;width:auto!important;box-sizing:border-box!important;text-align:center!important;margin-top:8px!important}
+}
+#pj-mine .pj-row-main,#pj-shared .pj-row-main{flex:1 1 0!important;min-width:0!important}
+#sp-deck-nav{margin-top:24px!important}
+body.sp-deck-on #top.gr-stage{padding-top:0!important}
+@media (min-width:1024px){
+#sp-deck-nav{margin-top:18px!important}
+body.sp-deck-on #top.gr-stage{padding-top:8px!important}
+}
+.gr-input::placeholder{color:#fff!important;opacity:1!important;font-size:17px!important}
+#pj-home ::placeholder,#pj-project ::placeholder,#sp-walk ::placeholder{color:#fff!important;opacity:1!important;font-size:17px!important}
+.sp-kind-q b{color:#d4a017!important}
+.gr-nudge-txt b{color:#d4a017!important}
+.pj-stamp .t{color:#d4a017!important}
+.gr-founding{border-color:rgba(212,160,23,.45)!important;border-left-color:#d4a017!important;background:linear-gradient(180deg,rgba(212,160,23,.10),rgba(212,160,23,.035))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.09),inset 0 -8px 18px rgba(0,0,0,.25),0 0 24px -8px #d4a017,0 10px 24px rgba(0,0,0,.35)!important}
+.gr-nudge{border-color:rgba(212,160,23,.55)!important;background:linear-gradient(180deg,rgba(212,160,23,.10),rgba(212,160,23,.04))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 0 22px -6px #d4a017,0 10px 24px rgba(0,0,0,.4)!important}
+.gr-board[style*="--sc:#ffbf3d"]{--sc:#d4a017!important}
+[style*="#ffbf3d"]{--accent:#d4a017!important;--glow:rgba(212,160,23,.55)!important;--jc:#d4a017!important;--sc:#d4a017!important;--pc:#d4a017!important}
+</style>
 <script id="sp-fix10-js">
 /* PI-FIX10: the daily-loop functions live in the main IIFE (see spRenderDailyLoop above spRenderQuestions’ caller) — they need el, S, spSaveIntel and spTodayStr, which are scoped there, not global. This tag stays as the pointer. */
 </script>
