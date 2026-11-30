@@ -1809,6 +1809,15 @@
       "statement_count": 4,
       "bytes": 21812,
       "status": "PENDING_REVIEW_NOT_PRODUCTION_APPLIED"
+    },
+    {
+      "version": "20261130120000",
+      "name": "smart_vault_layer_v1",
+      "path": "supabase/migrations/20261130120000_smart_vault_layer_v1.sql",
+      "sha256": "e63883d9a0015278545c2b937c8712fc8ef0933c49722f0e8823872460b7022e",
+      "statement_count": 61,
+      "bytes": 22723,
+      "status": "PENDING_REVIEW_NOT_PRODUCTION_APPLIED"
     }
   ],
   "legacy_repository_snapshot_count": 95,
