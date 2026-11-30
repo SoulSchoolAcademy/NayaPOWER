@@ -5705,6 +5705,35 @@ span.orb>span.glyph{width:calc(var(--s)*.56);height:calc(var(--s)*.56);position:
       }
 .pj-digits{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
 </style>
+<style id="sp-fix20-css">
+/* PI-FIX20 — page-wide text-size sweep (checklist item 13, fix19 GOES BACK 9.2: 390 101/181 under 17px, 1440 125/211, one gray PRIVATE BY DEFAULT 11px). Every swept word goes to exactly 17px pure white. Drawer/nav labels, buttons, project rows, tags, labels, notes, status lines, install banner. Restores: deck-question .pj-row-t stays 25px Marcellus (blanket never shrinks it). Kept by law, not recolored: .sp-jewel diamond 19px deep gold and .n-letter marble-ball gradient text (background-clip mechanism) and .naya-inst-gem diamond purple (size raised 15 to 17 only). Compensating trims: phone-only top-bar padding (the 17px brand text pushed the corner + to x=400) and install-banner vertical padding (1440 clearance 1px back to ~9px). No new text under 17px, no gray, no JS change. */
+.naya-drawer-btn{font-size:17px!important;color:#fff!important}
+.naya-drawer-kicker{font-size:17px!important;color:#fff!important}
+.naya-drawer-privacy{font-size:17px!important;color:#fff!important}
+.naya-hub-back{font-size:17px!important;color:#fff!important}
+.naya-brand-text,.naya-brand-text b{font-size:17px!important;color:#fff!important}
+.gr-btn,.gr-btn.small,.gr-btn.btn-obs{font-size:17px!important;color:#fff!important}
+.pj-row-t{font-size:17px!important;color:#fff!important}
+.sp-deck-frame.sp-on[data-sp-fix7-q] .pj-row-t{font-size:25px!important}
+.pj-row-s{font-size:17px!important;color:#fff!important}
+.pj-kindtag{font-size:17px!important;color:#fff!important}
+.gr-board-sub{font-size:17px!important;color:#fff!important}
+.gr-label{font-size:17px!important;color:#fff!important}
+.gr-empty{font-size:17px!important;color:#fff!important}
+.gr-note{font-size:17px!important;color:#fff!important}
+.gr-status{font-size:17px!important;color:#fff!important}
+.naya-inst-txt,.naya-inst-txt b{font-size:17px!important;color:#fff!important}
+.naya-inst-btn{font-size:17px!important;color:#fff!important}
+.naya-inst-x{color:#fff!important}
+.tb-title{color:#fff!important}
+.gr-hero-quote{color:#fff!important}
+.naya-inst-gem{font-size:17px!important}
+#naya-inst{padding-top:6px!important;padding-bottom:6px!important}
+@media (max-width:640px){
+.naya-hub-back{padding-left:8px!important;padding-right:8px!important}
+.naya-brand{padding-left:2px!important;padding-right:2px!important}
+}
+</style>
 <script id="sp-fix10-js">
 /* PI-FIX10: the daily-loop functions live in the main IIFE (see spRenderDailyLoop above spRenderQuestions’ caller) — they need el, S, spSaveIntel and spTodayStr, which are scoped there, not global. This tag stays as the pointer. */
 </script>
