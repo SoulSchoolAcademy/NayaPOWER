@@ -1,0 +1,8 @@
+WARN /home/hatch/workspace/team-nitro/walkthrough-alignment-20261128/fix20-walkthrough/clean-build/portal.html:733: TEXT-COLOR? (§2.2 check by eye): color:rgba(255,255,255,.85)
+WARN /home/hatch/workspace/team-nitro/walkthrough-alignment-20261128/fix20-walkthrough/clean-build/portal.html:949: TEXT-COLOR? (§2.2 check by eye): color:rgba(232,232,236,.75)
+WARN /home/hatch/workspace/team-nitro/walkthrough-alignment-20261128/fix20-walkthrough/clean-build/portal.html:1006: TEXT-COLOR? (§2.2 check by eye): color:transparent
+WARN /home/hatch/workspace/team-nitro/walkthrough-alignment-20261128/fix20-walkthrough/clean-build/portal.html:2015: TEXT-COLOR? (§2.2 check by eye): color:rgba(255,255,255,.78)
+WARN /home/hatch/workspace/team-nitro/walkthrough-alignment-20261128/fix20-walkthrough/clean-build/portal.html:4168: TEXT-COLOR? (§2.2 check by eye): color:transparent
+WARN /home/hatch/workspace/team-nitro/walkthrough-alignment-20261128/fix20-walkthrough/clean-build/portal.html:4396: TEXT-COLOR? (§2.2 check by eye): color:transparent
+WARN /home/hatch/workspace/team-nitro/walkthrough-alignment-20261128/fix20-walkthrough/clean-build/portal.html:4407: TEXT-COLOR? (§2.2 check by eye): color:rgba(0,0,0,1)
+PASS — no machine-checkable violation (7 warning(s)). Eye-checks still owed: flat/dead, flow, harvest, read-as-a-reader.
