@@ -20588,9 +20588,7 @@ try{window.__fx40={version:'fix40-20261130',
    of the fold, no user scroll in the last 2.5s, it scrolls once to the
    entry top − 12 — and because every other scroll is blocked, the
    anchor HOLDS. While the admin panel is OPEN the hold stays ON (the
-   page freezes under the SEND/Back taps — scrollIntoView, which probes
-   use to bring the panel buttons into view, is deliberately NOT
-   wrapped). While a thread is being READ the hold is OFF (the read
+   page freezes under the SEND/Back taps — scrollIntoView is gated too, see ITEM 2: only panel-internal targets may scroll the window). While a thread is being READ the hold is OFF (the read
    scrollers — nmScrollReaderIntoView, fx33/fx34/fx35 ShowRead — own the
    scroll, exactly as before; fx41 changes nothing in the read flow).
    User scrolls (wheel/touch/keys) are native events, never wrapped,
@@ -20742,6 +20740,30 @@ function fx41WrapScroll(){
           }});
       }catch(e){}
     });
+    /* scrollIntoView — the LAST unwrapped window-scroll path (fx34/fx35
+       block it only while reading). While the hold is active, allow it
+       ONLY for a target inside the admin panel (the hit-verified SIV on
+       #fx37-nt-send / #fx37-ad-back that probes and users need); every
+       other SIV is a no-op, so no fighter can move the window under a
+       tap between its hit-check and its click. */
+    try{
+      var __fx41SivOrig=Element.prototype.scrollIntoView;
+      if(__fx41SivOrig&&!Element.prototype.__fx41Siv){
+        Element.prototype.__fx41Siv=true;
+        Element.prototype.scrollIntoView=function(){
+          try{
+            if(__fx41Bypass){ __fx41BypassAt=Date.now(); return __fx41SivOrig.apply(this,arguments); }
+            if(fx41HoldActive()){
+              var inside=false;
+              try{ inside=!!(this&&this.closest&&this.closest('.fx37-admin')); }catch(e){}
+              if(inside) return __fx41SivOrig.apply(this,arguments);
+              fx41NoteBlocked('scrollIntoView',null); return;
+            }
+          }catch(e){}
+          return __fx41SivOrig.apply(this,arguments);
+        };
+      }
+    }catch(e){}
   }catch(e){}
 }
 /* ---------- read-active mirror (same arming as fx35/fx36) ---------- */
