@@ -28752,7 +28752,11 @@ try{
    in the same microtask checkpoint) undoes any restore that still
    slips through while a clear is armed (keydown <5 s ago, or until
    the trusted '' input event is seen), and a timeout sweep
-   (100/300/700/1500 ms) re-clears. A code wipe has NO keydown, so
+   (100/300/700/1500 ms) re-clears. THE UNDO IS GATED ON AN OBSERVED
+   EMPTY: it fires only if fx61 itself saw the value '' after a
+   Backspace/Delete keydown (or a trusted '' / native clear-x) — the
+   settled typing state shares v===lastTyped, and an ungated undo
+   eats the query mid-typing (own-probe finding, probe A). A code wipe has NO keydown, so
    fx60's wipe repair still saves it — fx61 counts those saves
    (wipeSaved) by watching fx60's wipeRepaired counter rise with no
    recent keydown. A trusted '' input event also arms the clear.
@@ -28833,8 +28837,8 @@ var __fx61Det1Max={n:0,lists:0,contacts:0,texts:[],at:null};
 var __fx61Det1Ring=[];
 var __fx61SendLog=[];
 try{ if(!window.__fx41SendLog) window.__fx41SendLog=[]; }catch(e){}
-var __fx61LastKeyAt=0, __fx61LastKeyVal='', __fx61LastTyped='', __fx61LastInputAt=0;
-var __fx61ClearArmedUntil=0, __fx61TrustedEmptyAt=0;
+var __fx61LastKeyAt=0, __fx61LastKeyVal='', __fx61LastKey='', __fx61LastTyped='', __fx61LastInputAt=0;
+var __fx61ClearArmedUntil=0, __fx61TrustedEmptyAt=0, __fx61EmptyAt=0;
 var __fx61LastWipeSeen=0, __fx61LastClearRepSeen=0;
 function fx61LiveSearch(){
   try{
@@ -28888,13 +28892,24 @@ function fx61CheckClear(){
     var v=(inp.value||'');
     var now=Date.now();
     if(v===''&&__fx61LastTyped){
+      __fx61EmptyAt=now;
       __fx61Counts.keyClearSeen++;
       __fx61ClearArmedUntil=now+5000;
       fx61DispatchInput(inp);
       fx61ApplyFilter('');
       return;
     }
-    if(v!==''&&__fx61LastTyped&&v===__fx61LastTyped&&fx61ClearArmed()){
+    /* UNDO GATE (fix61 own-probe finding, probe A): the restore case and
+       normal typing share v===lastTyped in the settled state, so the
+       undo must ALSO prove the value was EMPTY after the last clearing
+       action — i.e. fx61 OBSERVED '' after a Backspace/Delete keydown
+       (or after a trusted '' / native clear-x) before the restore.
+       Without that proof the undo fires between keystrokes and eats
+       the query the user is typing. */
+    var undoAllowed=false;
+    if(__fx61EmptyAt>0&&__fx61EmptyAt>=__fx61LastKeyAt&&(__fx61LastKey==='Backspace'||__fx61LastKey==='Delete')) undoAllowed=true;
+    if(__fx61TrustedEmptyAt>0&&__fx61EmptyAt>=__fx61TrustedEmptyAt&&(now-__fx61TrustedEmptyAt)<5000) undoAllowed=true;
+    if(v!==''&&__fx61LastTyped&&v===__fx61LastTyped&&fx61ClearArmed()&&undoAllowed){
       try{ inp.value=''; }catch(e){}
       fx61DispatchInput(inp);
       fx61ApplyFilter('');
@@ -28970,6 +28985,7 @@ document.addEventListener('keydown',function(ev){
     if(ph.indexOf('search people')<0) return;
     __fx61Counts.keydownSeen++;
     __fx61LastKeyAt=Date.now();
+    __fx61LastKey=ev.key||'';
     __fx61LastKeyVal=t.value||'';
     try{
       if(typeof queueMicrotask==='function') queueMicrotask(function(){ fx61CheckClear(); });
@@ -28990,6 +29006,7 @@ document.addEventListener('input',function(ev){
     if((t.value||'').trim()!=='') __fx61LastTyped=t.value||'';
     else if(ev.isTrusted){
       __fx61TrustedEmptyAt=Date.now();
+      __fx61EmptyAt=Date.now();
       __fx61ClearArmedUntil=Date.now()+5000;
       __fx61LastTyped='';
     }
@@ -29000,6 +29017,7 @@ document.addEventListener('search',function(ev){
     var t=ev.target;
     if(!t||t.tagName!=='INPUT') return;
     __fx61TrustedEmptyAt=Date.now();
+    __fx61EmptyAt=Date.now();
     __fx61ClearArmedUntil=Date.now()+5000;
     __fx61LastTyped='';
     fx61CheckClear();
