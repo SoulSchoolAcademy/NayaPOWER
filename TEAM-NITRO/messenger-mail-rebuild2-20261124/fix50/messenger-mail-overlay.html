@@ -24406,4 +24406,377 @@ try{window.__fx50={version:'fix50-20261130',
 })();
 </script>
 
+<style id="fx50b">
+/* ============ FIX50b (2026-12-01) — second seat, same fix50 round ============
+   Built on the seat-1 fix50 filing (base = fix49 filed bytes + fx50 layer).
+   No base byte touched; frame proof is built-minus-fx50-minus-fx50b == the
+   fix49 filed bytes (1,782,181 B, sha 689d9662…).
+   DIAGNOSIS (live probe50a on the seat-1 staged bytes, 2026-12-01 ~03:48 UTC):
+   - Tile tap reads exactly 17 rows, correct texts (4 groups + 13 people) —
+     DET1 n:21 did NOT reproduce in that context.
+   - The seat-1 passthrough FIRED but ESCALATED: after P.fx23-sub was
+     neutralised, the next hit-test at the input centre returned the whole
+     DIV.fx23-view, and the walk-up neutralised THAT (pointer-events:none
+     on the entire lists-view container). A container must never be
+     neutralised: it carries the rows. Fix below: repair + constrain.
+   - No .fx23-view::before/::after exists in the bytes (grep: 0), so the
+     DIV cover is the view's own box (a sibling view overlaying the
+     input's container), not a pseudo overlay.
+   - Hearts: fx49's fx8 intercept skips every button inside .fx23-react —
+     and BOTH heart generations live inside .fx23-react — so the intercept
+     fires for NEITHER generation. That is why fx26 regressed (base dance
+     fx34/fx26/fx32/fx33 no longer lands) and fx8 stayed dead. Fix below:
+     one direct owner for both generations, mousedown-capture + click
+     suppress, the same proven pattern as fx49's fx8 intercept.
+   - The 2px white ring is fx34ReactStyle's ON shadow verbatim:
+     '0 0 0 2px #ffffff,0 8px 18px rgba(0,0,0,.55),0 0 18px -2px <col>'.
+     Shawn ruled twice (2026-12-01 calls): the ring goes to the heart's
+     OWN colour — Love #dc2626, Like #0f52ba, fav #d4a017, all harvested
+     from fx34's own code (SAPPHIRE='#0f52ba'), never invented. The ring
+     sweep below rewrites any white ring to the button's own colour.
+   No pink. No font-size set anywhere in this layer. No new colour, font,
+   or number in the chrome. No board restyled, nothing moved. */
+.fx50b-rest-anchor{content:"fix50b-20261201";}
+</style>
+<script>
+(function(){ /* FIX50b JS */
+'use strict';
+function q(s,r){return (r||document).querySelector(s);}
+function qa(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+var __fx50bTapLog=[];
+function fx50bLog(e){ try{ __fx50bTapLog.push(e); if(__fx50bTapLog.length>80) __fx50bTapLog=__fx50bTapLog.slice(-80); }catch(x){} }
+var __fx50bCounts={repair:0,passthrough:0,lowered:0,blocked:0,hearts:0,rings:0,signoff:0,dedupeB:0};
+function fx50bNorm(s){ return String(s||'').replace(/\s+/g,' ').trim(); }
+function fx50bVisible(el){
+  try{ var r=el.getBoundingClientRect(); var cs=getComputedStyle(el);
+    return r.width>0&&r.height>0&&cs.display!=='none'&&cs.visibility!=='hidden'; }catch(e){ return false; }
+}
+function fx50bHasVisibleInteractive(el){
+  try{
+    var kids=qa('button,a,input,select,textarea,[role="button"],[onclick]',el);
+    for(var i=0;i<kids.length;i++){ if(fx50bVisible(kids[i])) return true; }
+    var rows=qa('.fx23-row',el);
+    for(var j=0;j<rows.length;j++){ if(fx50bVisible(rows[j])) return true; }
+  }catch(e){}
+  return false;
+}
+
+/* ---------- (1) REPAIR: undo seat-1 over-broad neutralisation ---------- */
+function fx50bRepair(){
+  try{
+    qa('[data-fx50-passthrough="1"]').forEach(function(el){
+      var bad=false;
+      try{
+        /* Contains a visible search input? */
+        var inps=qa('input[placeholder*="Search people" i]',el);
+        for(var i=0;i<inps.length;i++){ if(fx50bVisible(inps[i])){ bad=true; break; } }
+        if(!bad&&fx50bHasVisibleInteractive(el)) bad=true;
+        /* A container (not a leaf text element) is never a passthrough. */
+        if(!bad&&(el.tagName==='DIV'||el.tagName==='SECTION'||el.tagName==='ARTICLE')) bad=true;
+      }catch(e){}
+      if(!bad) return;
+      el.removeAttribute('data-fx50-passthrough');
+      try{ el.style.removeProperty('pointer-events'); }catch(e2){}
+      __fx50bCounts.repair++;
+      fx50bLog({kind:'search-cover-repair', tag:el.tagName, cls:String(el.className||'').slice(0,40), at:new Date().toISOString()});
+    });
+  }catch(e){}
+}
+
+/* ---------- (2) CONSTRAINED PASSTHROUGH: leaf covers only; lower dead views ---------- */
+var FX50B_LEAF={P:1,SPAN:1,H2:1,H3:1};
+function fx50bVisibleSearches(){
+  var out=[];
+  try{
+    qa('input[placeholder*="Search people" i]').forEach(function(inp){
+      var r=inp.getBoundingClientRect();
+      if(r.width>0&&r.height>0&&r.bottom>0&&r.top<window.innerHeight) out.push(inp);
+    });
+  }catch(e){}
+  return out;
+}
+function fx50bIsInteractive(el){
+  try{
+    if(!el||!el.tagName) return true;
+    var t=el.tagName;
+    if(t==='BUTTON'||t==='A'||t==='INPUT'||t==='SELECT'||t==='TEXTAREA'||t==='LABEL'||t==='IFRAME') return true;
+    if(el.getAttribute&&el.getAttribute('onclick')) return true;
+    var role=(el.getAttribute&&el.getAttribute('role'))||'';
+    if(role==='button'||role==='link'||role==='tab') return true;
+    if(el.isContentEditable) return true;
+    return false;
+  }catch(e){ return true; }
+}
+function fx50bPassThrough(){
+  try{
+    fx50bVisibleSearches().forEach(function(inp){
+      var r=inp.getBoundingClientRect();
+      var cx=r.left+r.width/2, cy=r.top+r.height/2;
+      var el=null;
+      try{ el=document.elementFromPoint(cx,cy); }catch(e){}
+      if(!el||el===inp||(inp.contains&&inp.contains(el))) return;
+      /* Case A: leaf text cover (P/SPAN/H2/H3), not an ancestor of the
+         input, no interactive descendants -> pointer-events:none. */
+      var node=el, target=null;
+      while(node&&node!==document.body){
+        if(node===inp||(node.contains&&node.contains(inp))) break; /* ancestor of input: never */
+        if(FX50B_LEAF[node.tagName]&&!fx50bIsInteractive(node)&&!fx50bHasVisibleInteractive(node)){ target=node; break; }
+        if(fx50bIsInteractive(node)) break;
+        node=node.parentElement;
+      }
+      if(target){
+        if(target.getAttribute('data-fx50b-passthrough')==='1') return;
+        target.setAttribute('data-fx50b-passthrough','1');
+        target.style.setProperty('pointer-events','none','important');
+        __fx50bCounts.passthrough++;
+        fx50bLog({kind:'search-cover-passthrough-b', tag:target.tagName, cls:String(target.className||'').slice(0,40), text:fx50bNorm(target.textContent).slice(0,50), x:Math.round(cx), y:Math.round(cy), at:new Date().toISOString()});
+        return;
+      }
+      /* Case B: container cover that is NOT an ancestor of the input and
+         carries NO visible interactive content (an inactive sibling view)
+         -> lower its stacking instead of killing its hit-testing. */
+      var cont=el;
+      while(cont&&cont!==document.body){
+        if(cont.contains&&cont.contains(inp)) break; /* ancestor: never */
+        if(!fx50bIsInteractive(cont)&&!fx50bHasVisibleInteractive(cont)&&(cont.tagName==='DIV'||cont.tagName==='SECTION'||cont.tagName==='ARTICLE')){
+          if(cont.getAttribute('data-fx50b-lowered')==='1') return;
+          try{
+            var cs=getComputedStyle(cont);
+            if(cs.position==='static') cont.style.setProperty('position','relative','important');
+            cont.style.setProperty('z-index','0','important');
+          }catch(e){}
+          cont.setAttribute('data-fx50b-lowered','1');
+          __fx50bCounts.lowered++;
+          fx50bLog({kind:'search-cover-lowered', tag:cont.tagName, cls:String(cont.className||'').slice(0,40), x:Math.round(cx), y:Math.round(cy), at:new Date().toISOString()});
+          return;
+        }
+        if(fx50bIsInteractive(cont)) break;
+        cont=cont.parentElement;
+      }
+      fx50bLog({kind:'search-cover-blocked', tag:el.tagName, cls:String(el.className||'').slice(0,40), x:Math.round(cx), y:Math.round(cy), at:new Date().toISOString()});
+      __fx50bCounts.blocked++;
+    });
+  }catch(e){}
+}
+setInterval(function(){ try{ fx50bRepair(); fx50bPassThrough(); }catch(e){} },250);
+setTimeout(function(){ try{ fx50bRepair(); fx50bPassThrough(); }catch(e){} },300);
+
+/* ---------- (3) HEARTS: one direct owner for BOTH generations ---------- */
+/* Own-colour ring, harvested from fx34's own code (never invented):
+   Love #dc2626, Like SAPPHIRE #0f52ba, fav #d4a017. OFF shadow is
+   fx34's own OFF shadow verbatim. */
+function fx50bHeartColor(b){
+  try{ var lab=b.getAttribute('aria-label')||'';
+    if(lab.indexOf('Love')===0) return '#dc2626';
+    if(lab.indexOf('Like')===0) return '#0f52ba';
+    return '#d4a017';
+  }catch(e){ return '#dc2626'; }
+}
+function fx50bHeartKey(b){
+  try{
+    var bb=b.closest?b.closest('.nm-bubble'):null;
+    if(!bb) return '';
+    var k=bb.getAttribute('data-nm-msg');
+    if(k) return 'msg:'+k;
+    var p=bb.querySelector('p');
+    if(p) return 'p:'+fx50bNorm(p.textContent).slice(0,60);
+    return 'txt:'+fx50bNorm(bb.textContent).slice(0,60);
+  }catch(e){ return ''; }
+}
+function fx50bLoved(){ try{ return JSON.parse(window.localStorage.getItem('fx47-love')||'{}'); }catch(e){ return {}; } }
+function fx50bSetHeart(b,on){
+  try{
+    var col=fx50bHeartColor(b);
+    b.classList.toggle('on',on);
+    b.setAttribute('aria-pressed',on?'true':'false');
+    if(on){
+      b.style.setProperty('border-color',col,'important');
+      b.style.setProperty('color',col,'important');
+      b.style.setProperty('box-shadow','0 0 0 2px '+col+',0 8px 18px rgba(0,0,0,.55),0 0 18px -2px '+col,'important');
+    }else{
+      b.style.setProperty('border-color','','important');
+      b.style.setProperty('color','','important');
+      b.style.setProperty('box-shadow','0 6px 16px rgba(0,0,0,.5)','important');
+    }
+  }catch(e){}
+}
+function fx50bHeartAt(x,y){
+  try{
+    var bs=qa('button.fx8-react,button.fx26-react-heart');
+    for(var i=0;i<bs.length;i++){
+      var b=bs[i];
+      var r=b.getBoundingClientRect();
+      if(r.width>0&&x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom) return b;
+    }
+  }catch(e){}
+  return null;
+}
+function fx50bFx49JustHandled(){
+  /* fx49's own intercept, if it just toggled an fx8 heart, owns this tap:
+     its tapLog carries 'love-fx8-intercept' within the last 300 ms. */
+  try{
+    var st=window.__fx49&&window.__fx49.state?window.__fx49.state():null;
+    var lg=st&&st.tapLog?st.tapLog:[];
+    for(var i=lg.length-1;i>=0;i--){
+      if(lg[i].kind==='love-fx8-intercept'){
+        var dt=Date.now()-Date.parse(lg[i].at||'');
+        return dt>=0&&dt<300;
+      }
+    }
+  }catch(e){}
+  return false;
+}
+var __fx50bHeartSuppress=null;
+document.addEventListener('mousedown',function(ev){
+  try{
+    var b=null;
+    if(ev.target&&ev.target.closest) b=ev.target.closest('.fx23-react button');
+    if(!b) b=fx50bHeartAt(ev.clientX,ev.clientY);
+    if(!b) return;
+    /* fx49 owns covered fx8 taps outside .fx23-react; never double-toggle. */
+    var inReact=!!(b.closest&&b.closest('.fx23-react'));
+    var covered=!(ev.target===b||(b.contains&&b.contains(ev.target)));
+    if(!inReact&&covered&&b.classList.contains('fx8-react')) return;
+    if(fx50bFx49JustHandled()) return;
+    ev.preventDefault(); ev.stopPropagation();
+    var key=fx50bHeartKey(b);
+    var loved=fx50bLoved();
+    var next=!b.classList.contains('on');
+    fx50bSetHeart(b,next);
+    if(next) loved[key]=1; else delete loved[key];
+    try{ window.localStorage.setItem('fx47-love',JSON.stringify(loved)); }catch(e){}
+    __fx50bHeartSuppress={x:ev.clientX,y:ev.clientY,t:Date.now()};
+    __fx50bCounts.hearts++;
+    fx50bLog({kind:'love-fx50b-intercept', key:String(key).slice(0,20), next:next, gen:b.classList.contains('fx26-react-heart')?'fx26':'fx8', at:new Date().toISOString()});
+  }catch(e){}
+},true);
+document.addEventListener('click',function(ev){
+  try{
+    if(!__fx50bHeartSuppress) return;
+    if(Date.now()-__fx50bHeartSuppress.t>600){ __fx50bHeartSuppress=null; return; }
+    if(Math.abs(ev.clientX-__fx50bHeartSuppress.x)<=10&&Math.abs(ev.clientY-__fx50bHeartSuppress.y)<=10){
+      ev.preventDefault(); ev.stopPropagation();
+      fx50bLog({kind:'love-fx50b-suppress-click', at:new Date().toISOString()});
+    }
+  }catch(e){}
+},true);
+/* Ring sweep: any .on heart whose shadow still carries a WHITE 2px ring
+   gets the ring rewritten to the button's own colour (Shawn's ruling). */
+function fx50bRingSweep(){
+  try{
+    qa('button.fx8-react,button.fx26-react-heart').forEach(function(b){
+      if(!b.classList.contains('on')) return;
+      var sh='';
+      try{ sh=b.style.boxShadow||''; }catch(e){}
+      if(!sh) { try{ sh=getComputedStyle(b).boxShadow||''; }catch(e2){} }
+      if(sh.indexOf('#ffffff')<0&&sh.indexOf('255, 255, 255')<0&&sh.indexOf('255,255,255')<0) return;
+      var col=fx50bHeartColor(b);
+      /* The glow colour already in the shadow is the button's own colour;
+         prefer it when present, else the label colour. */
+      var m=sh.match(/0 0 18px -2px (#[0-9a-fA-F]{6})/);
+      if(m) col=m[1];
+      try{
+        b.style.setProperty('box-shadow','0 0 0 2px '+col+',0 8px 18px rgba(0,0,0,.55),0 0 18px -2px '+col,'important');
+        b.style.setProperty('border-color',col,'important');
+      }catch(e){}
+      __fx50bCounts.rings++;
+      fx50bLog({kind:'love-ring-own-colour', col:col, at:new Date().toISOString()});
+    });
+  }catch(e){}
+}
+setInterval(fx50bRingSweep,500);
+setTimeout(fx50bRingSweep,400);
+
+/* ---------- (4) SIGN-OFF: earlier scroll attempts (+150/+300 ms) ---------- */
+function fx50bVisibleLeaf(){
+  var best=null;
+  try{
+    var cands=[];
+    qa('.ml-read *').forEach(function(el){ if(el.children.length===0&&(el.textContent||'').trim()==='— Naya') cands.push(el); });
+    if(!cands.length) qa('body *').forEach(function(el){ if(el.children.length===0&&(el.textContent||'').trim()==='— Naya') cands.push(el); });
+    for(var i=0;i<cands.length;i++){
+      var r=cands[i].getBoundingClientRect();
+      if(r.width>0&&r.height>0){ best=cands[i]; break; }
+    }
+  }catch(e){}
+  return best;
+}
+function fx50bShowSignoff(reason){
+  try{
+    var dash=fx50bVisibleLeaf(); if(!dash) return;
+    var r=dash.getBoundingClientRect();
+    if(r.top>=0&&r.bottom<=window.innerHeight){ fx50bLog({kind:'signoff-early', reason:reason, y:Math.round(r.top), inView:true, at:new Date().toISOString()}); return; }
+    try{ dash.scrollIntoView({block:'center',behavior:'instant'}); }catch(e){ try{ dash.scrollIntoView({block:'center'}); }catch(e2){} }
+    var pane=q('.ml-read');
+    if(pane&&pane.scrollHeight>pane.clientHeight){
+      try{
+        var pr=pane.getBoundingClientRect(), dr=dash.getBoundingClientRect();
+        var target=pane.scrollTop+(dr.top-pr.top)-pane.clientHeight*0.4;
+        if(target!==pane.scrollTop) pane.scrollTop=target;
+      }catch(e){}
+    }
+    try{
+      var r2=dash.getBoundingClientRect();
+      if(r2.top<0||r2.bottom>window.innerHeight) window.scrollTo(0,window.scrollY+r2.top-window.innerHeight*0.4);
+    }catch(e){}
+    var r3=dash.getBoundingClientRect();
+    __fx50bCounts.signoff++;
+    fx50bLog({kind:'signoff-early', reason:reason, y:Math.round(r3.top), inView:(r3.top>=0&&r3.bottom<=window.innerHeight), at:new Date().toISOString()});
+  }catch(e){}
+}
+document.addEventListener('click',function(ev){
+  try{
+    var th=ev.target&&ev.target.closest?ev.target.closest('.ml-thread'):null;
+    if(!th) return;
+    [150,300].forEach(function(ms){ setTimeout(function(){ fx50bShowSignoff('thread+'+ms); },ms); });
+  }catch(e){}
+},true);
+
+/* ---------- (5) DET1: row-text diagnostics + stripped-dedupe (>17 only) ---------- */
+function fx50bStripRow(t){
+  return fx50bNorm(t).replace(/^[A-Za-z]\s?/,'').replace(/[0-9%]/g,'').replace(/members?/gi,'').replace(/\s+/g,' ').trim().toLowerCase();
+}
+function fx50bDedupeRows(){
+  try{
+    var lists=q('#fx23-view-lists');
+    if(!lists) return;
+    var lr=lists.getBoundingClientRect();
+    if(lr.width<=0||lists.hidden) return;
+    var rows=qa('#fx23-mid .fx23-row').filter(function(r){
+      var br=r.getBoundingClientRect();
+      return br.width>0&&r.style.display!=='none';
+    });
+    if(rows.length<=17) return;
+    var seen={};
+    var dropped=0;
+    rows.forEach(function(r){
+      var t=fx50bStripRow(r.textContent);
+      if(!t) return;
+      if(seen[t]){ r.style.display='none'; dropped++; }
+      else seen[t]=1;
+    });
+    if(dropped){ __fx50bCounts.dedupeB+=dropped; fx50bLog({kind:'row-dedupe-b', before:rows.length, dropped:dropped, at:new Date().toISOString()}); }
+  }catch(e){}
+}
+setInterval(fx50bDedupeRows,500);
+
+try{window.__fx50b={version:'fix50b-20261201',
+  state:function(){
+    var rows=[];
+    try{
+      rows=qa('#fx23-mid .fx23-row').filter(function(r){ return r.getBoundingClientRect().width>0&&r.style.display!=='none'; }).map(function(r){ return fx50bNorm(r.textContent).slice(0,48); });
+    }catch(e){}
+    var hearts={fx26:{n:0,on:0},fx8:{n:0,on:0}};
+    try{
+      qa('button.fx26-react-heart').forEach(function(b){ if(b.getBoundingClientRect().width>0){ hearts.fx26.n++; if(b.classList.contains('on')) hearts.fx26.on++; } });
+      qa('button.fx8-react').forEach(function(b){ if(b.getBoundingClientRect().width>0){ hearts.fx8.n++; if(b.classList.contains('on')) hearts.fx8.on++; } });
+    }catch(e){}
+    return {tapLog:__fx50bTapLog.slice(-20), counts:__fx50bCounts,
+      rows:{n:rows.length, texts:rows}, hearts:hearts,
+      settled:(function(){ try{ var v=JSON.parse(localStorage.getItem('fx15-group-sends')||'null'); return v?v.filter(function(r){ return r.state==='settled'; }).length:0; }catch(e){ return -1; } })()};
+  }
+};}catch(e){}
+})();
+</script>
+
 </body></html>
