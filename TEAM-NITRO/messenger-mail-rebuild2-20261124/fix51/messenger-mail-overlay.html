@@ -24838,7 +24838,7 @@ function fx51Visible(el){
 }
 
 /* ---------- (1) SEARCH: pin #nmLikeMindsSearch's own wrapper ---------- */
-var __fx51Search={pinned:false, wrapper:null, placeholder:null, origParent:null, origNext:null};
+var __fx51Search={pinned:false, wrapper:null, placeholder:null, origParent:null, origNext:null, lastRect:null};
 function fx51SearchInput(){ try{ return q('#nmLikeMindsSearch'); }catch(e){ return null; } }
 function fx51SearchCovered(inp){
   try{
@@ -24895,8 +24895,57 @@ function fx51PinSearch(){
       w.style.setProperty('z-index','100000','important');
       w.style.setProperty('margin','0','important');
       __fx51Search.wrapper=w; __fx51Search.pinned=true;
+      __fx51Search.lastRect={left:Math.round(r.left), top:Math.round(r.top), width:Math.round(r.width)};
       __fx51Counts.searchPin++;
       fx51Log({kind:'search-pinned', x:Math.round(r.left), y:Math.round(r.top), w:Math.round(r.width), at:new Date().toISOString()});
+    }
+    /* VERIFY + RE-ASSERT every tick: fx44HoldOff / fx44PinSearch call
+       fx44UnpinSearch, which strips the pinned styles and restores the
+       wrapper into the (collapsed) rail — the input reads 0x0 until
+       someone re-pins it. The flag alone is not proof: if the wrapper
+       left the body or lost position:fixed, put it back at the last
+       good rect. This is what the +5 s sample caught (unpinned, never
+       re-pinned because the pin block was skipped on the stale flag). */
+    if(__fx51Search.pinned&&__fx51Search.wrapper){
+      var ww=__fx51Search.wrapper;
+      var lost=false;
+      try{
+        if(ww.parentNode!==document.body) lost=true;
+        else { var wcs=getComputedStyle(ww); if(wcs.position!=='fixed') lost=true; }
+      }catch(e){ lost=true; }
+      if(lost){
+        try{
+          if(__fx51Search.placeholder&&__fx51Search.placeholder.parentNode) __fx51Search.placeholder.parentNode.removeChild(__fx51Search.placeholder);
+        }catch(e){}
+        __fx51Search.placeholder=null;
+        var lr=__fx51Search.lastRect||{left:49, top:269, width:292};
+        try{
+          document.body.appendChild(ww);
+          ww.style.setProperty('position','fixed','important');
+          ww.style.setProperty('left',lr.left+'px','important');
+          ww.style.setProperty('top',lr.top+'px','important');
+          ww.style.setProperty('width',lr.width+'px','important');
+          ww.style.setProperty('z-index','100000','important');
+          ww.style.setProperty('margin','0','important');
+          ww.style.display='';
+        }catch(e){}
+        __fx51Counts.searchPin++;
+        fx51Log({kind:'search-repinned', x:lr.left, y:lr.top, at:new Date().toISOString()});
+        /* Fresh placeholder at the wrapper's restored home, so later
+           layout moves still track. */
+        try{
+          var inp2=fx51SearchInput();
+          var w2=inp2?(inp2.closest?inp2.closest('.ml-searchwrap'):null):null;
+          if(!w2&&inp2) w2=inp2.parentNode;
+          if(w2&&w2!==ww&&w2.parentNode){
+            var ph2=document.createElement('span');
+            ph2.setAttribute('data-fx51-search-ph','1');
+            ph2.style.cssText='display:inline-block;width:'+lr.width+'px;height:42px;';
+            w2.parentNode.insertBefore(ph2,w2.nextSibling);
+            __fx51Search.placeholder=ph2;
+          }
+        }catch(e){}
+      }
     }
     /* Sync the pinned wrapper to its placeholder's live rect. When the
        tile tap collapses the rail the placeholder loses its box — the
@@ -24906,14 +24955,15 @@ function fx51PinSearch(){
        collapse; the fx44 pin has the same stay-visible semantics. */
     if(__fx51Search.pinned&&__fx51Search.wrapper&&__fx51Search.placeholder){
       var pr=__fx51Search.placeholder.getBoundingClientRect();
-      var ww=__fx51Search.wrapper;
+      var ww2=__fx51Search.wrapper;
       if(pr.width>0&&pr.height>0){
-        ww.style.setProperty('left',Math.round(pr.left)+'px','important');
-        ww.style.setProperty('top',Math.round(pr.top)+'px','important');
-        ww.style.setProperty('width',Math.round(pr.width)+'px','important');
-        if(ww.style.display==='none') ww.style.display='';
+        __fx51Search.lastRect={left:Math.round(pr.left), top:Math.round(pr.top), width:Math.round(pr.width)};
+        ww2.style.setProperty('left',Math.round(pr.left)+'px','important');
+        ww2.style.setProperty('top',Math.round(pr.top)+'px','important');
+        ww2.style.setProperty('width',Math.round(pr.width)+'px','important');
+        if(ww2.style.display==='none') ww2.style.display='';
       }else{
-        if(ww.style.display==='none') ww.style.display='';
+        if(ww2.style.display==='none') ww2.style.display='';
       }
     }
   }catch(e){}
