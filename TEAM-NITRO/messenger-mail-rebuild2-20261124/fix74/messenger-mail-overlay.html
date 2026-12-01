@@ -3092,11 +3092,15 @@ function nmLoadDMs(){
     (rows || []).forEach(function(r){
       var other = (r.from_alias === NM_ME) ? r.to_alias : r.from_alias;
       if(!other) return;
-      if(!byThread[r.thread_id]) byThread[r.thread_id] = { threadId:r.thread_id, with:other, last:r, count:0, unread:0, lastAt:r.sent_at, demo: !!r.demo, msgs:[] };
-      byThread[r.thread_id].count++;
-      byThread[r.thread_id].msgs.push(r);
-      if(r.sent_at > byThread[r.thread_id].lastAt) { byThread[r.thread_id].lastAt = r.sent_at; byThread[r.thread_id].last = r; }
-      if(r.to_alias === NM_ME && !r.read_at) byThread[r.thread_id].unread++;
+      /* FIX74 (verifier G3): a null thread_id groups by correspondent pair,
+         never into one shared null bucket — separate blasts to separate
+         people are separate conversations. */
+      var key = r.thread_id || ('pair:' + r.from_alias + '>' + r.to_alias);
+      if(!byThread[key]) byThread[key] = { threadId:key, with:other, last:r, count:0, unread:0, lastAt:r.sent_at, demo: !!r.demo, msgs:[] };
+      byThread[key].count++;
+      byThread[key].msgs.push(r);
+      if(r.sent_at > byThread[key].lastAt) { byThread[key].lastAt = r.sent_at; byThread[key].last = r; }
+      if(r.to_alias === NM_ME && !r.read_at) byThread[key].unread++;
     });
     Object.keys(byThread).forEach(function(k){ byThread[k].msgs.sort(function(a, b){ return Date.parse(a.sent_at || '') - Date.parse(b.sent_at || ''); }); });
     nmConvs = Object.keys(byThread).map(function(k){ return byThread[k]; });
@@ -3209,7 +3213,7 @@ function nmMessagesHtml(conv){
     if(lastOne){
       h += '<div class="nm-reacts">'
         + ['♥', '👍', '✓', '★'].map(function(r){ return '<button type="button" class="nm-react' + (reacts[r] ? ' on' : '') + '" data-jewel="react" data-nm-react="' + esc(r) + '" data-nm-msgid="' + esc(id) + '" aria-label="React ' + esc(r) + '">' + esc(r) + '</button>'; }).join('')
-        + '<button type="button" class="nm-keep' + (nmStars[id] ? ' on' : '') + '" data-nm-keep="' + esc(id) + '">' + (nmStars[id] ? '★ Saved' : '☆ Save') + '</button></div>'
+        + '<button type="button" class="nm-keep' + (nmStars[id] ? ' on' : '') + '" data-nm-keep="' + esc(id) + '">' + (nmStars[id] ? '★ Saved' : '☆ Save') + '</button></div>' + '<p class="nm-note">Reactions and pins stay for this visit — they have no server home yet.</p>'
 
     }
     h += '</div>';
@@ -6459,7 +6463,7 @@ else boot();
   #ovSecondRow .ml-qa-item .ml-qicon, #ovSecondRow .ml-compose-top .ov-compose-orb{width:20px !important;height:20px !important;}
   #ovSecondRow .ml-qa-item .ml-qicon svg{width:12px !important;height:12px !important;}
   #ovSecondRow .ml-qa-item .ml-qname{font-size:17px !important;letter-spacing:.02em !important;white-space:normal !important;line-height:1.2 !important;text-align:center !important;}
-  #ovSecondRow .ml-qa-item .ml-qcount{display:none !important;}
+  #ovSecondRow .ml-qa-item .ml-qcount{display:inline-flex !important;}
   #ovSecondRow .ml-compose-top .ov-compose-orb{font-size:18px !important;}
   #ovSecondRow .ml-compose-top .ov-compose-label{font-size:17px !important;white-space:normal !important;line-height:1.2 !important;}
 }
@@ -7259,10 +7263,8 @@ function fx8CueCheck(){
 /* ---------- 5 + 1d: reactions on EVERY message; bubble tap does something ---------- */
 var fx8Reacts = load('nayanet.fx8.reacts.v1', {});
 function fx8SweepReactions(){
-  /* (5) the unprofessional line comes OFF the board entirely. */
-  qsa('#nmMsgList p.nm-note, .nm-msg-list p.nm-note').forEach(function(p){
-    if((p.textContent || '').indexOf('Reactions and pins stay') > -1 && p.parentNode) p.parentNode.removeChild(p);
-  });
+  /* FIX74 (captain override of fix8 (5)): the honest line STAYS on the board.
+     Reactions and pins are visit-only; the note under the row says exactly that. */
   qsa('#nmMsgList .nm-bubble, .nm-msg-list .nm-bubble').forEach(function(b){
     if(b.classList.contains('fx2-typing')) return;
     if(!b.querySelector('.fx8-reacts')){
@@ -9004,7 +9006,7 @@ else fx14Boot();
   box-shadow:0 0 24px -4px rgba(15,82,186,.65),0 8px 24px rgba(0,0,0,.5)!important;}
 
 /* --- (3) NO DYNAMIC NUMBERS IN A BUTTON, EVER (JS removes the nodes too) --- */
-.ml-qcount,.ml-badge,.fx13-list-count,.nm-ob-badge{display:none!important;}
+.ml-badge,.fx13-list-count,.nm-ob-badge{display:none!important;}
 
 /* --- (4) RAIL = CONVERSATIONS ONLY: the rail toggle goes (hidden, kept in the
    DOM — the lists-view toggle drives it with a click, see script) --- */
@@ -9261,7 +9263,7 @@ function fx15WatchCapture(){
 /* ---------- (3) STRIP COUNTS FROM BUTTONS ---------- */
 function fx15StripCounts(){
   try{
-    Array.prototype.forEach.call(document.querySelectorAll('.ml-qcount,.ml-badge,.fx13-list-count,.nm-ob-badge'),function(n){if(n.parentNode)n.parentNode.removeChild(n);});
+    Array.prototype.forEach.call(document.querySelectorAll('.ml-badge,.fx13-list-count,.nm-ob-badge'),function(n){if(n.parentNode)n.parentNode.removeChild(n);});
     /* List-head buttons carry digits too ("All 13 connections",
        "Match 95–97") — a count/range inside a button is still a number in
        a button. The band stays, the digits go. Runs every pass so
@@ -10245,9 +10247,9 @@ function fx16FixDayColor(){
 function fx16StripPills(){
   try{
     Array.prototype.forEach.call(document.querySelectorAll('.fx13-toggle-btn'),function(n){if(n.parentNode)n.parentNode.removeChild(n);});
-    Array.prototype.forEach.call(document.querySelectorAll('.ml-qcount,.ml-badge,.fx13-list-count,.nm-ob-badge'),function(n){if(n.parentNode)n.parentNode.removeChild(n);});
+    Array.prototype.forEach.call(document.querySelectorAll('.ml-badge,.fx13-list-count,.nm-ob-badge'),function(n){if(n.parentNode)n.parentNode.removeChild(n);});
     Array.prototype.forEach.call(document.querySelectorAll('.ml-qa-item'),function(b){
-      Array.prototype.forEach.call(b.querySelectorAll('.ml-qcount,.ml-badge'),function(n){if(n.parentNode)n.parentNode.removeChild(n);});
+      Array.prototype.forEach.call(b.querySelectorAll('.ml-badge'),function(n){if(n.parentNode)n.parentNode.removeChild(n);});
     });
     /* List-head buttons: digits in the name are counts, not the name. */
     Array.prototype.forEach.call(document.querySelectorAll('.fx13-list-name'),function(n){
@@ -33971,4 +33973,195 @@ try{
 })();
 </script>
 
+
+<style id="fx74">
+/* ============ FIX74 (2026-12-01) — appended last, staged only ============
+   (1) Pill counters visible in every context (the base .ml-qcount style is
+       the obsidian badge: 99px pill, obsidian middle, white text). */
+.ml-qa-item .ml-qcount{display:inline-flex !important;}
+/* FIX74 fold-in: sender identity back on every bubble (a later layer hid
+   .nm-bubble-meta wholesale — name, orb and time with it). */
+#nmReader #nmMsgList .nm-bubble .nm-bubble-meta{display:flex !important;}
+/* FIX74 fold-in: ONE reaction treatment per message — the native row and
+   the fx8 row never render; the fx23/fx26 jewel row is the keeper. */
+#nmMsgList .nm-reacts, #nmMsgList .fx8-reacts{display:none !important;}
+#nmReader #nmMsgList .fx23-react button.fx74-react-add{width:40px !important;height:40px !important;min-width:40px !important;border-radius:50% !important;display:inline-flex !important;align-items:center !important;justify-content:center !important;background:#050607 !important;border:1.5px solid rgba(255,255,255,.35) !important;color:#ffffff !important;font-size:17px !important;cursor:pointer;padding:0 !important;}
+#nmReader #nmMsgList .fx23-react button.fx74-react-save{width:auto !important;border-radius:999px !important;padding:0 14px !important;border-color:#d4a017 !important;}
+#nmReader #nmMsgList .fx23-react button.on{border-color:#d4a017 !important;box-shadow:0 0 16px -4px rgba(212,160,23,.65) !important;}
+#nmReader #nmMsgList .fx23-react button.fx26-react-heart.on{border-color:#dc2626 !important;box-shadow:0 0 16px -4px rgba(220,38,38,.7) !important;}
+#nmReader #nmMsgList .fx23-react button.fx26-react-thumb.on{border-color:#0f52ba !important;box-shadow:0 0 16px -4px rgba(15,82,186,.7) !important;}
+.fx74-demo-chip{display:inline-flex !important;align-items:center;margin:0 8px 0 0;padding:2px 10px;border-radius:999px;border:1.5px solid #d4a017;background:#050607;color:#ffffff;font-size:17px;font-weight:800;letter-spacing:.08em;}
+.fx74-demo-label{display:block !important;margin:0 0 10px;padding:8px 12px;border-radius:12px;border:1.5px solid #d4a017;background:#050607;color:#ffffff;font-size:17px;font-weight:700;letter-spacing:.04em;}
+</style>
+<script id="fx74-js">
+(function(){
+'use strict';
+var NOTE='Reactions and pins stay for this visit — they have no server home yet.';
+var state={counts:{},lastQuery:null,lastFilter:null,geoFixes:0,noteFixes:0};
+function qa(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function pillKind(b){
+  var n=b.querySelector('.ml-qname'); var t=n?(n.textContent||'').trim().toUpperCase():(b.textContent||'').trim().toUpperCase();
+  if(t.indexOf('ACTIVE CONTACTS')===0||t.indexOf('CONTACTS')===0) return 'contacts';
+  if(t.indexOf('SMART LISTS')===0) return 'lists';
+  return null;
+}
+function fx74Counts(){
+  try{
+    qa('.ml-qa-item').forEach(function(b){
+      var kind=pillKind(b); if(!kind) return;
+      var c=b.querySelector('.ml-qcount');
+      if(c){ state.counts[kind]=c.textContent.trim(); return; }
+      if(state.counts[kind]==null) return;
+      var sp=document.createElement('span'); sp.className='ml-qcount'; sp.setAttribute('data-fx74-count',kind);
+      sp.textContent=state.counts[kind]; b.appendChild(sp);
+    });
+  }catch(e){}
+}
+function fx74Note(){
+  try{
+    qa('#nmMsgList .nm-bubble, .nm-msg-list .nm-bubble').forEach(function(b){
+      if(!b.querySelector('.nm-reacts')) return;
+      var has=qa('p.nm-note',b).some(function(p){return (p.textContent||'').indexOf('Reactions and pins stay')>-1;});
+      if(!has){ var p=document.createElement('p'); p.className='nm-note'; p.textContent=NOTE; b.appendChild(p); state.noteFixes++; }
+    });
+  }catch(e){}
+}
+function fx74Filter(q){
+  var query=(q||'').trim().toLowerCase(); state.lastQuery=query;
+  var midVis=0, midTot=0, cardVis=0, cardTot=0;
+  try{
+    qa('#fx23-mid .fx23-row').forEach(function(row){
+      midTot++;
+      var show=!query||(row.textContent||'').toLowerCase().indexOf(query)>-1;
+      row.style.display=show?'':'none'; if(show) midVis++;
+    });
+    qa('#nmLikeMindsList .pc-card, #hubPeopleList .pc-card').forEach(function(card){
+      cardTot++;
+      var show=!query||(card.textContent||'').toLowerCase().indexOf(query)>-1;
+      card.style.display=show?'':'none'; if(show) cardVis++;
+    });
+  }catch(e){}
+  state.lastFilter={query:query,midVis:midVis,midTot:midTot,cardVis:cardVis,cardTot:cardTot};
+}
+document.addEventListener('input',function(ev){
+  try{
+    var t=ev.target; if(!t||!t.matches) return;
+    if(t.matches('input[placeholder*="Search people" i], input[placeholder*="Search your contacts" i], #nmLikeMindsSearch, #pcRailSearch, .fx15-search')){
+      fx74Filter(t.value||'');
+    }
+  }catch(e){}
+},true);
+function fx74Geo(){
+  try{
+    if(window.innerWidth<761) return;
+    var rail=document.querySelector('.ml-rail'); if(!rail) return;
+    var rr=rail.getBoundingClientRect(); if(!(rr.width>0&&rr.height>0)) return;
+    var targets=qa('section.fx2-conv-like').filter(function(sec){ return getComputedStyle(sec).position==='fixed'; });
+    qa('#nmLikeMindsSearch.fx54-lifted, input.fx54-lifted').forEach(function(el){ targets.push(el); });
+    targets.forEach(function(el){
+      var r=el.getBoundingClientRect(); if(!(r.width>0&&r.height>0)) return;
+      var ox=Math.min(r.right,rr.right)-Math.max(r.left,rr.left);
+      var oy=Math.min(r.bottom,rr.bottom)-Math.max(r.top,rr.top);
+      if(ox>0&&oy>0){ el.style.setProperty('left',Math.round(rr.right+8)+'px','important'); state.geoFixes++; }
+    });
+  }catch(e){}
+}
+function fx74Pass(){ fx74Counts(); fx74Note(); fx74Geo();
+  /* clear-heal: if every search box is empty but a filter is still applied
+     (a stale query in an older layer re-hid rows), release it. */
+  try{
+    if(state.lastQuery){
+      var anyText=qa('input[placeholder*="Search people" i], input[placeholder*="Search your contacts" i]').some(function(i){ return (i.value||'').trim()!==''; });
+      if(!anyText) fx74Filter('');
+    }
+  }catch(e){}
+}
+fx74Pass(); setInterval(fx74Pass,800);
+try{ window.__fx74={version:'fix74-20261201', state:function(){ return state; }, filter:fx74Filter}; }catch(e){}
+})();
+</script>
+
+<script id="fx74b-js">
+(function(){
+'use strict';
+var NOTE='Reactions and pins stay for this visit — they have no server home yet.';
+var LSKEY='nayanet.fx74.reacts.v1';
+var store={}; try{ store=JSON.parse(localStorage.getItem(LSKEY)||'{}')||{}; }catch(e){ store={}; }
+var bstate={reactRowsFixed:0,labelsAdded:0,saveAdded:0};
+function qa(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function saveStore(){ try{ localStorage.setItem(LSKEY,JSON.stringify(store)); }catch(e){} }
+function kindOf(b){ var l=(b.getAttribute('aria-label')||'').toLowerCase(); if(/love/.test(l))return 'love'; if(/like/.test(l))return 'like'; if(/favor/.test(l))return 'fav'; if(/check/.test(l))return 'check'; if(/save/.test(l))return 'save'; return null; }
+function applyBtn(b,key){
+  var kind=kindOf(b); if(!kind) return;
+  var on=!!(store[key]&&store[key][kind]);
+  b.classList.toggle('on',on);
+  if(kind==='save') b.textContent=on?'\u2605 Saved':'\u2606 Save';
+}
+function fx74Reacts(){
+  try{
+    /* One treatment only: the rival rows are removed, not just hidden —
+       a render-time inline display beat the stylesheet rule. */
+    qa('#nmMsgList .nm-bubble .fx8-reacts, #nmMsgList .nm-bubble .nm-reacts').forEach(function(r){ if(r.parentNode) r.parentNode.removeChild(r); });
+    qa('#nmMsgList .nm-bubble').forEach(function(bb){
+      var keeper=bb.querySelector('.fx23-react'); if(!keeper) return;
+      var key=bb.getAttribute('data-nm-msg')||'';
+      var kinds={}; qa('button',keeper).forEach(function(b){ var k=kindOf(b); if(k) kinds[k]=b; });
+      if(!kinds.check){
+        var cb=document.createElement('button'); cb.type='button'; cb.className='fx74-react-add'; cb.setAttribute('aria-label','Check this message'); cb.textContent='\u2713'; keeper.appendChild(cb); bstate.saveAdded++;
+      }
+      if(!kinds.save){
+        var sb=document.createElement('button'); sb.type='button'; sb.className='fx74-react-add fx74-react-save'; sb.setAttribute('aria-label','Save this message'); sb.textContent='\u2606 Save'; keeper.appendChild(sb); bstate.saveAdded++;
+      }
+      qa('button',keeper).forEach(function(b){ applyBtn(b,key); });
+      var has=qa('p.nm-note',bb).some(function(p){return (p.textContent||'').indexOf('Reactions and pins stay')>-1;});
+      if(!has){ var p=document.createElement('p'); p.className='nm-note'; p.textContent=NOTE; bb.appendChild(p); }
+      bstate.reactRowsFixed++;
+    });
+  }catch(e){}
+}
+document.addEventListener('click',function(ev){
+  try{
+    var b=ev.target&&ev.target.closest?ev.target.closest('.fx23-react button'):null; if(!b) return;
+    var bb=b.closest('.nm-bubble'); if(!bb) return;
+    var kind=kindOf(b); if(!kind) return;
+    var key=bb.getAttribute('data-nm-msg')||'';
+    store[key]=store[key]||{}; store[key][kind]=!store[key][kind]; saveStore();
+    applyBtn(b,key);
+  }catch(e){}
+},true);
+function chip(){ var c=document.createElement('span'); c.className='fx74-demo-chip'; c.textContent='DEMO'; return c; }
+function fx74Demo(){
+  try{
+    /* D1: the seeded sample letter is labelled wherever it renders. */
+    qa('.mail-stage .ml-thread, .mail-stage .ml-read, .mail-stage [class*="ml-read"], .mail-stage h2, .mail-stage h3').forEach(function(el){
+      if((el.textContent||'').indexOf('Welcome to the new Messenger')===-1) return;
+      if(el.querySelector('.fx74-demo-chip')) return;
+      el.insertBefore(chip(), el.firstChild); bstate.labelsAdded++;
+    });
+    /* Demo DM threads (seed ids t-chat/t-mail/t-post): label the reader head. */
+    var demoConv=qa('#nmMsgList .nm-bubble').some(function(b){ return /^t-(chat|mail|post)-/.test(b.getAttribute('data-nm-msg')||''); });
+    if(demoConv){
+      qa('.nm-reader-head').forEach(function(h){ if(!h.querySelector('.fx74-demo-chip')){ h.insertBefore(chip(), h.firstChild); bstate.labelsAdded++; } });
+    }
+    /* D3: the static 13-person roster is labelled as demo in every host. */
+    qa('section.fx2-conv-like, #fx23-view-lists, #fx23-view-contacts').forEach(function(host){
+      if(!host.querySelector('.pc-card, .fx23-row')) return;
+      if(host.querySelector('.fx74-demo-label')) return;
+      var d=document.createElement('div'); d.className='fx74-demo-label'; d.textContent='DEMO ROSTER \u2014 sample people, not live data';
+      host.insertBefore(d, host.firstChild); bstate.labelsAdded++;
+    });
+  }catch(e){}
+}
+function fx74bPass(){ fx74Reacts(); fx74Demo(); }
+fx74bPass(); setInterval(fx74bPass,800);
+try{
+  var __fx74bT=0;
+  new MutationObserver(function(){
+    var now=Date.now(); if(now-__fx74bT<60) return; __fx74bT=now;
+    setTimeout(fx74bPass,60);
+  }).observe(document.body,{childList:true,subtree:true});
+}catch(e){}
+try{ window.__fx74b={version:'fix74-foldin-20261201', state:function(){ return bstate; }, store:function(){ return store; }}; }catch(e){}
+})();
+</script>
 </body></html>
