@@ -24868,6 +24868,30 @@ function fx51PinSearch(){
     if(!inp){ return; }
     fx51RaiseRail(inp);
     var vis=fx51Visible(inp);
+    /* STALENESS ADOPTION (the +1.5 s 0x0 on the final bytes): the base
+       re-renders the search box into the (collapsed) rail, so the live
+       #nmLikeMindsSearch is no longer inside the pinned wrapper — the
+       wrapper sits in body, empty, while querySelector returns the
+       fresh 0x0 node. Fix: move the LIVE input node into the pinned
+       wrapper (its listeners travel with the node) and re-assert the
+       pinned styles at the last good rect. */
+    if(__fx51Search.pinned&&__fx51Search.wrapper&&!__fx51Search.wrapper.contains(inp)){
+      try{
+        var pw=__fx51Search.wrapper;
+        if(pw.parentNode!==document.body) document.body.appendChild(pw);
+        pw.appendChild(inp);
+        var lr0=__fx51Search.lastRect||{left:49, top:269, width:292};
+        pw.style.setProperty('position','fixed','important');
+        pw.style.setProperty('left',lr0.left+'px','important');
+        pw.style.setProperty('top',lr0.top+'px','important');
+        pw.style.setProperty('width',lr0.width+'px','important');
+        pw.style.setProperty('z-index','100000','important');
+        pw.style.setProperty('margin','0','important');
+        pw.style.display='';
+        __fx51Counts.searchPin++;
+        fx51Log({kind:'search-adopted-live', at:new Date().toISOString()});
+      }catch(e){}
+    }
     /* Wrapper: .ml-searchwrap if present, else the input's own parent. */
     var w=inp.closest?inp.closest('.ml-searchwrap'):null;
     if(!w) w=inp.parentNode;
