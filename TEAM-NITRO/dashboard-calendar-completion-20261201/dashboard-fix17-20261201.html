@@ -34456,8 +34456,19 @@ function fillOrb(el, inner){
    frame alone gets 52px side spacing so its cards sit fully between
    the buttons (card edges clear x64 and x326 at 390px) and no card
    content passes under them at any scroll position. The other three
-   frames are untouched. */
+   frames are untouched. Phone-width companion (maker probe evidence):
+   once the trend card fills, its seven day-cells (40px orbs, flex:1)
+   drive the card's min-content to 379px and the frame balloons to
+   483px, defeating the spacing — so at phone width the frame's cards
+   are capped to the space between the buttons (254px at 390px) and
+   the day-cells wrap 4+3, each cell (orb + count + day label) intact
+   and aligned. Same cells, same words, same numbers. */
 .os-f15-frame[data-f15-frame="Analytics"]{padding-left:52px;padding-right:52px;}
+@media (max-width:640px){
+.os-f15-frame[data-f15-frame="Analytics"] .ph-card{max-width:254px;}
+.os-f15-frame[data-f15-frame="Analytics"] .os-dayorbs{flex-wrap:wrap;}
+.os-f15-frame[data-f15-frame="Analytics"] .os-dayorb-cell{flex:1 1 44px;}
+}
 </style>
 <script id="os-fix15-js">
 /* FIX15 deck builder: groups the kept home boards into frames and moves
