@@ -4462,3 +4462,18 @@ window.__intelFix21Sweep = true;
 </script>
 </body>
 </html>
+
+<style id="intel-fix21-css">
+/* INTEL FIX21 (2026-12-01) — lane item 5, additive seam, wins by order + ID specificity.
+   (1) The board is the door's anchor. */
+#intelViewer .intel-sec{position:relative !important}
+/* (2) The door N: small, half size (56 -> 28), TOP RIGHT corner of the board.
+   Same button, same handler — only its place and size change. */
+#intelNWalk{position:absolute !important;top:10px !important;right:10px !important;left:auto !important;bottom:auto !important;transform:none !important;width:28px !important;height:28px !important;min-height:28px !important;font-size:15px !important;margin:0 !important;z-index:6 !important}
+#intelNWalk::before,#intelNWalk::after{inset:-6px !important}
+#intelNWalk:active{transform:scale(.93) !important}
+/* (3) The decorative 80x80 N shell behind the viewer text is out — viewer only.
+   Its image is already display:none in this viewer; the empty shell was dead
+   weight sitting under the words. Feed boards keep their real go-in N. */
+#intelViewer .ib-n--small{display:none !important}
+</style>
