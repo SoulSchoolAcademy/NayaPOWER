@@ -10,7 +10,7 @@ No new notes came in today — and the day was louder than the notes ever are: h
 
 ## Nutshell
 
-0 Smart Notes and 0 Naya Notes were filed on GitHub today (snapshot tree c6d1dc33, verified not truncated, 18,022 entries — the last notes on the tree are yesterday's, up to SN-4910). The distillation machine was therefore skipped, not failed — there was nothing to distill. This report carries 13 lessons, hand-distilled from the day's memory log, plus the day's status. **This report is filed on GitHub and verified; it is not yet on the Hub — the hourly sync carries it, and the delivery is held until it is live there, per his ruling.** WATCHED RUN 16/3 — the captain's read is owed before this is routine.
+No new notes came in today — not one — so there was nothing new to sort, and nothing is broken. The day was still full: Shawn spent it in voice calls, looking at the work with his own eyes and telling us plainly what to fix — put it live, use the pieces we already made, and never pick fast over right again. This report holds the thirteen lessons from those words, and it waits until he can see it on the Hub himself before it goes to him.
 
 ## Human
 
