@@ -23009,7 +23009,10 @@ function fx47VisibleSearch(){
   }catch(e){}
   return null;
 }
+var __fx47Restoring=false;
 function fx47RestoreClear(){
+  if(__fx47Restoring) return;
+  __fx47Restoring=true;
   try{
     qa('#fx23-mid .fx23-row').forEach(function(row){ row.style.display=''; });
     qa('.fx13-lists .fx23-row').forEach(function(row){ row.style.display=''; });
@@ -23024,9 +23027,10 @@ function fx47RestoreClear(){
     }
     var inp=fx47VisibleSearch();
     if(inp&&(inp.value||'')===''){
-      try{ inp.dispatchEvent(new Event('input',{bubbles:true})); }catch(e){}
+      try{ var ie=new Event('input',{bubbles:true}); ie.__fx47synthetic=true; inp.dispatchEvent(ie); }catch(e){}
     }
   }catch(e){}
+  __fx47Restoring=false;
 }
 ['input','keyup','change'].forEach(function(evtName){
   document.addEventListener(evtName,function(ev){
@@ -23035,6 +23039,7 @@ function fx47RestoreClear(){
       if(!inp||inp.tagName!=='INPUT') return;
       var ph=inp.getAttribute('placeholder')||'';
       if(ph.toLowerCase().indexOf('search people')<0) return;
+      if(ev.__fx47synthetic) return; /* fx47's own re-dispatch: never re-trigger */
       if((inp.value||'').trim()!=='') return;
       setTimeout(fx47RestoreClear,50);
       setTimeout(fx47RestoreClear,300);
