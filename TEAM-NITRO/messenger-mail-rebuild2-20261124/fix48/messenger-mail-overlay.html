@@ -23263,6 +23263,17 @@ try{window.__fx47={version:'fix47-20261130',
    - SIGN-OFF: fx47 scrolls the leaf, but at desktop the pane does not
      scroll internally and the window never moves, so the leaf stays at
      y:978. Fix: window.scrollTo fallback after the leaf scroll.
+   IN-ROUND FIXES (proof48 ctx A on the 1st filing, 02:00-02:05 UTC):
+   - F1 TRIPLE-SETTLE: one real tap landed 3 settled records (fx47's
+     mousedown + fx48's mousedown + fx48's click). Fix: fx48's send is
+     DEFERRED 400 ms and skipped when the count already grew, and a
+     click within 1000 ms of a mousedown never sends.
+   - CONV-LIKE: q() grabs a hidden 0x0 duplicate section, so the z-drop
+     must hit EVERY SECTION.fx2-conv-like (diag48b: pc-card still on top
+     of every heart centre).
+   - LOVE fx8: the old generation has no base toggle (tap stayed
+     on:false at +900/+2400 ms); fx48 toggles it directly. The fx26
+     generation DOES toggle (diag48b: on:true, loved:1, key msg:t-chat-0).
    No pink. No new text under 17px. No new font, numbers, or colours.
    No board restyled: the whole-system graphite rollout stays a captain
    decision (fx46/fx47 precedent); the touched Love rim already follows
@@ -23301,18 +23312,22 @@ function fx48Tile(){
 }
 function fx48OpenViaTile(){ try{ var t=fx48Tile(); if(!t) return false; t.click(); return true; }catch(e){ return false; } }
 
-/* ---------- (0) STACKING: conv-like rail drops below the mid while open ---------- */
-var __fx48ConvZ=null;
+/* ---------- (0) STACKING: conv-like rails drop below the mid while open ---------- */
 function fx48Stack(){
   try{
-    var sec=q('SECTION.fx2-conv-like'); if(!sec) return;
+    /* diag48b: there are MULTIPLE SECTION.fx2-conv-like nodes (a hidden
+       0x0 duplicate + the visible rail) — q() grabs the wrong one, so
+       the drop must hit EVERY section. */
+    var secs=qa('SECTION.fx2-conv-like');
     var open=fx48MidState().midOpen;
-    if(open){
-      if(__fx48ConvZ===null) __fx48ConvZ=sec.style.zIndex||'9999';
-      if(sec.style.zIndex!=='30') sec.style.zIndex='30';
-    }else if(__fx48ConvZ!==null){
-      sec.style.zIndex=__fx48ConvZ; __fx48ConvZ=null;
-    }
+    secs.forEach(function(sec){
+      if(open){
+        if(sec.__fx48z===undefined) sec.__fx48z=sec.style.zIndex||'';
+        if(sec.style.zIndex!=='30') sec.style.zIndex='30';
+      }else if(sec.__fx48z!==undefined){
+        sec.style.zIndex=sec.__fx48z; delete sec.__fx48z;
+      }
+    });
   }catch(e){}
 }
 setInterval(fx48Stack,250);
@@ -23417,13 +23432,26 @@ function fx48ApplyLove(){
     });
   }catch(e){}
 }
+/* Capture runs BEFORE the base bubble toggle. For the fx26 generation
+   (inside .fx23-react) the base toggles and fx48 only records the
+   desired state. For the fx8 generation (old row, no .fx23-react
+   ancestor) NO base handler toggles — proof48 ctx A tapped one and it
+   stayed on:false at +900 ms AND +2400 ms — so fx48 toggles it directly
+   and records, or the sized old heart is a dead tap. */
 document.addEventListener('click',function(ev){
   try{
     var b=ev.target&&ev.target.closest?ev.target.closest('button[aria-label^="Love"]'):null;
     if(!b) return;
     var key=fx48LoveKey(b); if(!key) return;
     var loved=fx48Loved();
+    var baseOwned=!!(b.closest&&b.closest('.fx23-react'));
     var next=!b.classList.contains('on');
+    if(!baseOwned){
+      /* Direct toggle for the unwired generation. */
+      if(next){ b.classList.add('on'); b.setAttribute('aria-pressed','true'); }
+      else{ b.classList.remove('on'); b.setAttribute('aria-pressed','false'); }
+      fx48Log({kind:'love-fx8-toggle', key:key.slice(0,20), next:next, at:new Date().toISOString()});
+    }
     if(next) loved[key]=1; else delete loved[key];
     try{ window.localStorage.setItem('fx47-love',JSON.stringify(loved)); }catch(e){}
     setTimeout(fx48ApplyLove,60); setTimeout(fx48ApplyLove,350);
@@ -23498,7 +23526,18 @@ function fx48F1TapSeen(ev,phase){
   fx48Log({kind:'f1-tap', phase:phase, x:ev.clientX, y:ev.clientY,
     target:(ev.target.tagName||'?')+'.'+String(ev.target.className||'').slice(0,30), settledBefore:before, at:new Date().toISOString()});
   __fx48F1Retries=0;
-  fx48F1Send(phase);
+  /* DEFERRED verified send: fx47's own coordinate handler (registered
+     first) settles the same tap ~100 ms later; sending immediately here
+     double-settles (proof48 ctx A: one real tap -> 3 settled records).
+     Wait 400 ms: if the settled count grew, fx47 already landed it and
+     this handler does nothing. Only if nothing landed do we send. */
+  setTimeout(function(){
+    if(fx48SettledCount()>before){
+      fx48Log({kind:'f1-already-settled', phase:phase, at:new Date().toISOString()});
+      return;
+    }
+    fx48F1Send(phase+'-deferred');
+  },400);
   /* Self-healing retry: if no settled record appears, the settle silently
      failed (state, not the tap) — retry, bounded, and log each attempt. */
   var tries=0;
@@ -23510,17 +23549,24 @@ function fx48F1TapSeen(ev,phase){
     __fx48F1Guard=0; fx48F1Send('retry'+tries);
   },1500);
 }
+var __fx48F1LastMouseDown=0;
 document.addEventListener('mousedown',function(ev){
   try{
     var b=fx48F1ButtonAt(ev.clientX,ev.clientY);
     if(!b) return;
     if(ev.target&&ev.target.closest&&ev.target.closest('button')) return; /* normal path: fx46/fx47 settle */
+    __fx48F1LastMouseDown=Date.now();
     fx48F1TapSeen(ev,'mousedown-coord');
     ev.preventDefault(); ev.stopPropagation();
   }catch(e){}
 },true);
 document.addEventListener('click',function(ev){
   try{
+    /* The mousedown path owns the tap: a click ~100 ms later for the same
+       tap must never send again (proof48 ctx A: the click-coord send was
+       settled record #3). Only a click with NO preceding mousedown
+       (touch / synthetic) may settle. */
+    if(Date.now()-__fx48F1LastMouseDown<1000) return;
     var b=ev.target&&ev.target.closest?ev.target.closest('button'):null;
     if(!b){
       var cb=fx48F1ButtonAt(ev.clientX,ev.clientY);
@@ -23651,7 +23697,7 @@ try{window.__fx48={version:'fix48-20261130',
         loved:Object.keys(fx48Loved()).length},
       lists:fx48MidState(),
       settled:fx48SettledCount(),
-      convZ:function(){ var s=q('SECTION.fx2-conv-like'); return s?getComputedStyle(s).zIndex:null; }()};
+      convZ:qa('SECTION.fx2-conv-like').map(function(s){ return getComputedStyle(s).zIndex; })};
   },
   openLists:function(){ if(fx48OpenViaTile()) return true; if(window.__fx47) return window.__fx47.openLists(); return false; },
   sendGroup:function(){ if(window.__fx46) return window.__fx46.sendGroup(); return null; }
