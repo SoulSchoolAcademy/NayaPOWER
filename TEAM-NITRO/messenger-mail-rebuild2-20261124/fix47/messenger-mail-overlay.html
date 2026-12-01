@@ -22758,6 +22758,12 @@ try{window.__fx46={version:'fix46-20261130',
    and any host-moved button), settles via __fx46.sendGroup() (the
    fx35/fx38 coalescer dedupes to ONE settled record), and
    stopPropagation so fx17 cannot swallow it into the composer.
+   (2b) probe47c: the visible fx39 button at (125,441) has its CENTRE
+   covered by SECTION.fx2-conv-like — a centre tap targets the section,
+   closest('button') is null, no handler fires, 0 records at 3 s and 7 s.
+   Fix: the button rides above the section (z 10003) AND a coordinate
+   fallback treats any tap whose POINT falls inside a visible Mail group
+   button's rect as a tap on that button (mousedown + click, capture).
    (4) CLEAR — the diag's search leg was a probe failure (covered
    input, typing went nowhere, q stayed ""), so clear stands on the
    scorer's reads: rows stuck on the previous query while the input
@@ -22786,6 +22792,10 @@ try{window.__fx46={version:'fix46-20261130',
 .fx47-rest-anchor{content:"fix47-20261130";}
 /* (3) the SMART LISTS tile rides above any overlay/dropdown at its rect. */
 .ml-qa-item.fx47-sl-tile{position:relative !important;z-index:10003 !important;}
+/* (2b) F1 button rides above the covering SECTION.fx2-conv-like (probe47c:
+   the visible fx39 button at (125,441) has its centre covered by that
+   section, so a centre tap never reaches the button). */
+#fx23-view-lists .fx39-group-btn,#fx23-view-lists button[data-fx38-mail-group]{position:relative !important;z-index:10003 !important;}
 /* (1) react jewel balls: fixed 40px ball, never 0x0 by style. ON stays 44.8 via fx46 scale. */
 #nmReader #nmMsgList .fx23-react button.fx26-react-heart,
 #nmReader #nmMsgList .fx23-react button.fx26-react-thumb,
@@ -22976,21 +22986,58 @@ fx47ApplyLove();
 
 /* ---------- (2) F1: ANY visible "Mail group" button settles one record ---------- */
 var __fx47F1Guard=0;
+function fx47F1ButtonAt(x,y){
+  try{
+    var bs=qa('button').filter(function(b){
+      return ((b.textContent||'').replace(/\s+/g,' ').trim())==='Mail group';
+    });
+    for(var i=0;i<bs.length;i++){
+      var r=bs[i].getBoundingClientRect();
+      if(r.width>0&&x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom) return bs[i];
+    }
+  }catch(e){}
+  return null;
+}
+function fx47F1Send(){
+  var now=Date.now();
+  if(now-__fx47F1Guard<800) return false;
+  __fx47F1Guard=now;
+  if(window.__fx46&&window.__fx46.sendGroup) window.__fx46.sendGroup();
+  return true;
+}
+/* Coordinate intercept (probe47c: the fx39 button's centre is covered by
+   SECTION.fx2-conv-like, so the tap target is the section, never the
+   button — closest('button') is null and no handler fires). A tap whose
+   POINT falls inside a visible Mail group button's rect IS a tap on that
+   button, whoever paints above it. mousedown runs before every click
+   handler, so the covering section never acts. */
+document.addEventListener('mousedown',function(ev){
+  try{
+    var b=fx47F1ButtonAt(ev.clientX,ev.clientY);
+    if(!b) return;
+    if(ev.target&&ev.target.closest&&ev.target.closest('button')) return; /* normal path */
+    fx47F1Send();
+    ev.preventDefault(); ev.stopPropagation();
+  }catch(e){}
+},true);
 document.addEventListener('click',function(ev){
   try{
     var b=ev.target&&ev.target.closest?ev.target.closest('button'):null;
-    if(!b) return;
+    if(!b){
+      /* Covered-centre tap (target is the covering section, not a button):
+         the coordinate fallback decides. */
+      var cb=fx47F1ButtonAt(ev.clientX,ev.clientY);
+      if(cb){ fx47F1Send(); ev.preventDefault(); ev.stopPropagation(); }
+      return;
+    }
     var txt=((b.textContent||'').replace(/\s+/g,' ').trim());
     if(txt!=='Mail group') return;
     var r=b.getBoundingClientRect();
     if(r.width<=0) return;
-    var now=Date.now();
-    if(now-__fx47F1Guard<800) return;
-    __fx47F1Guard=now;
     /* fx46's direct settle (fx35/fx38 coalescer: dedupes to ONE settled
        record, 13 recipients). If fx46's own handler also fires for this
        tap, the coalescer still yields one record. */
-    if(window.__fx46&&window.__fx46.sendGroup) window.__fx46.sendGroup();
+    fx47F1Send();
     /* stopPropagation in capture: fx17's bubble handler must not swallow
        this tap into the composer (fx39 header, proven), and no other
        bubble delegation may re-fire it. fx46's capture already ran. */
