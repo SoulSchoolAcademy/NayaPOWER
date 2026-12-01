@@ -10,7 +10,7 @@ Seven notes carried one language, and the day was his voice: he threw out the wa
 
 ## Nutshell
 
-7 Smart Notes were filed today (SN-4900–4906, all carrying the day's design and alignment intelligence), 0 Naya Notes. The distillation machine FAILED at group 1/1 — it composed an empty lesson and refused its own gates — so the group was hand-distilled into SN-4907 "One Language, One Family, One Vault" (blob 212f07e8b36076feba2788c2594bdb1cdbb23a48, essence ES-0317), and the failure is stated plainly below, not hidden. This report carries 39 items — 22 lessons and 17 status items — hand-distilled from the day's memory log, because the day's intelligence was in his rulings, not in notes. **This report is filed on GitHub and verified; it is not yet on the Hub — the hourly sync carries it, and the delivery is held until it is live there, per his ruling.** The sync-pause question is still open — the next hourly sync may rebake the live Hub from the canonical template while the R23 restore is still waiting on his eye.
+Seven notes came in today, all of them carrying one message: every page must speak one language. The sorting machine tried to make a lesson of them and came back empty, so the lesson was written by hand — one language, one family, one Vault. But the day's real weight was his voice: page after page judged by his own eyes and sent back, and the order that ties it all together — every page aligned to one design and one brand, and every Naya plugged into the Vault before she starts work, so nobody builds blind. This report carries those rulings in plain words, and it waits until he can open it on the Hub himself.
 
 ## Human
 
