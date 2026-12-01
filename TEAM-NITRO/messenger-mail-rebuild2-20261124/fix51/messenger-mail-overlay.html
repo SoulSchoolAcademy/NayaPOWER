@@ -25246,6 +25246,25 @@ window.addEventListener('click',function(ev){
 setInterval(function(){ try{ fx51PinSearch(); fx51EnforceHearts(); fx51SendTick(); }catch(e){} },250);
 setInterval(function(){ try{ fx51Det1Tick(); }catch(e){} },100);
 setTimeout(function(){ try{ fx51PinSearch(); fx51EnforceHearts(); }catch(e){} },300);
+/* Event-driven adoption: the 250 ms interval starves under load (the
+   fix50 report measured page intervals running every ~15 s, not 250 ms),
+   so a re-render can leave the live input 0x0 in the collapsed rail for
+   seconds before the next tick adopts it. A MutationObserver adopts the
+   live input into the pinned wrapper the moment it appears (throttled
+   to 100 ms; the adoption itself is a no-op the second time, so the
+   observer cannot loop). */
+var __fx51MoLast=0;
+try{
+  var __fx51mo=new MutationObserver(function(){
+    try{
+      var now=Date.now();
+      if(now-__fx51MoLast<100) return;
+      __fx51MoLast=now;
+      fx51PinSearch();
+    }catch(e){}
+  });
+  __fx51mo.observe(document.body,{childList:true,subtree:true});
+}catch(e){}
 
 try{window.__fx51={version:'fix51-20261201',
   state:function(){
