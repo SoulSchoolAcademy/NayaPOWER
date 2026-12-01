@@ -34496,6 +34496,30 @@ function fillOrb(el, inner){
        is wired at the page's boot line (FIX16 F1b, in build-fix16.cjs). */
     var briefEl = document.getElementById('os-today-brief');
     if (briefEl) frames[2].appendChild(briefEl);
+    /* FIX16 (verifier D6): "See every link" — the base's own control
+       (markup verbatim from renderSmartLinks; data-sl-summary-open is
+       routed by the page's global handler to openSmartLinkList). It
+       vanishes whenever the links read fails (board replaced by a
+       Retry button), so plant it in the frame under the board and keep
+       exactly one: a sync poll removes this one while the board renders
+       its own, and restores it when the board loses it. */
+    function f16SeeAll(){
+      var d = document.createElement('div');
+      d.className = 'ph-actions'; d.setAttribute('data-f16-see-all', '1');
+      d.innerHTML = '<button class="ph-msg" type="button" data-sl-summary-open="1">See every link</button>';
+      return d;
+    }
+    frames[1].appendChild(f16SeeAll());
+    var f16SyncN = 0;
+    var f16Sync = setInterval(function(){
+      f16SyncN++;
+      var board = document.querySelector('.os-sl-board');
+      var own = board ? board.querySelector('[data-sl-summary-open]') : null;
+      var mine = deck.querySelector('[data-f16-see-all]');
+      if (own && mine) mine.remove();
+      else if (!own && !mine) frames[1].appendChild(f16SeeAll());
+      if (f16SyncN > 180) clearInterval(f16Sync);
+    }, 1000);
     /* ANALYTICS — Dashboard = Smart Ledger + full analytics (Shawn,
        2026-12-01): one frame, all your numbers in one look. The activity
        trend card moves here from the old tracker pile; the button opens
