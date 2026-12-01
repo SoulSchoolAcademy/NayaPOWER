@@ -34453,10 +34453,11 @@ function fillOrb(el, inner){
 #os-today-brief .os-orb-l{max-width:100%;line-height:1.25;overflow-wrap:break-word;}
 /* FIX17 2026-12-01 (verifier rounds 2-3, floating + buttons): the fixed
    48x48 + buttons (x16 and x326 at 390px) are NOT moved; the Analytics
-   frame alone gets 44px side spacing so its cards sit between the
-   buttons and no card content passes under them at any scroll
-   position. The other three frames are untouched. */
-.os-f15-frame[data-f15-frame="Analytics"]{padding-left:44px;padding-right:44px;}
+   frame alone gets 52px side spacing so its cards sit fully between
+   the buttons (card edges clear x64 and x326 at 390px) and no card
+   content passes under them at any scroll position. The other three
+   frames are untouched. */
+.os-f15-frame[data-f15-frame="Analytics"]{padding-left:52px;padding-right:52px;}
 </style>
 <script id="os-fix15-js">
 /* FIX15 deck builder: groups the kept home boards into frames and moves
