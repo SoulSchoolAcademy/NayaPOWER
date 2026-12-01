@@ -4462,3 +4462,27 @@ window.__intelFix21Sweep = true;
 </script>
 </body>
 </html>
+
+<style id="intel-fix21-css">
+/* INTEL FIX21 (2026-12-01) — lane item 5, additive seam, wins by order + ID specificity.
+   (1) The board is the door's anchor. */
+#intelViewer .intel-sec{position:relative !important}
+/* (2) The door N: small, half size (56 -> 28), TOP RIGHT corner of the board.
+   Same button, same handler — only its place and size change. */
+#intelNWalk{position:absolute !important;top:10px !important;right:10px !important;left:auto !important;bottom:auto !important;transform:none !important;width:28px !important;height:28px !important;min-height:28px !important;font-size:15px !important;margin:0 !important;z-index:6 !important}
+#intelNWalk::before,#intelNWalk::after{inset:-6px !important}
+#intelNWalk:active{transform:scale(.93) !important}
+/* (3) The decorative 80x80 N shell behind the viewer text is out — viewer only.
+   Its image is already display:none in this viewer; the empty shell was dead
+   weight sitting under the words. Feed boards keep their real go-in N. */
+#intelViewer .ib-n--small{display:none !important}
+</style>
+
+<style id="intel-fix22-css">
+/* INTEL FIX22 (2026-12-01) — lane item 6, additive seam, viewer-scoped.
+   The section's words sit on their own inner elevated board: graphite
+   gradient face, a rim in the section's own tone, real shadow down-right,
+   generous padding — an object inside the object, per the anatomy. */
+#intelViewer .intel-sec p{background:linear-gradient(135deg,#1b1b24,#0b0b11) !important;border:1px solid color-mix(in srgb,var(--sc,#8e24aa) 55%,transparent) !important;border-radius:14px !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 10px 22px rgba(0,0,0,.55) !important;padding:16px 18px !important;margin-top:6px !important;text-align:left !important}
+#intelViewer .intel-sec p.intel-missing{background:linear-gradient(135deg,#14141b,#0a0a0f) !important;border-style:dashed !important}
+</style>
