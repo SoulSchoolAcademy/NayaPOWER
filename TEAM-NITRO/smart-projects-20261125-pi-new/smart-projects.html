@@ -3546,7 +3546,7 @@ function spRenderMiniNotes(){
     var st=(S.spNoteStates||{})[l.b_id]||'in-motion'; var g=null;
     INTEL_GROUPS.forEach(function(x){ if(x[0]===st) g=x; });
     var chip=el('span','pj-kindtag', g?g[1]:st.toUpperCase()); chip.style.setProperty('--jc', g?g[2]:'#3fb8ff'); main.appendChild(chip);
-    main.appendChild(el('div','pj-row-s','Tap to open the full note.'));
+    main.appendChild(el('div','pj-row-s','Press the N to open the full note.'));
     card.appendChild(main);
     card.addEventListener('click', function(){ spOpenNoteView(l.b_id, l.b_label||'Note'); });
     wrap.appendChild(card);
@@ -3688,11 +3688,11 @@ function spRenderHomeMinis(){
     return;
   }
   drafts.forEach(function(d, i){
-    wrap.appendChild(spHomeMiniCard('[Project] '+d.nut, d.state||'in-motion', 'Kept on this device — files into your project when you create it. Tap to open the full note.', function(){ spOpenHomeNoteView(i, null); }));
+    wrap.appendChild(spHomeMiniCard('[Project] '+d.nut, d.state||'in-motion', 'Kept on this device — files into your project when you create it. Press the N to open the full note.', function(){ spOpenHomeNoteView(i, null); }));
   });
   SP_HOME_LIVE.forEach(function(n){
     var st=SP_HOME_LIVE_STATES_OK?(SP_HOME_LIVE_STATES[n.id]||'in-motion'):null;
-    wrap.appendChild(spHomeMiniCard(n.title||'Note', st, 'Filed mini-block note — tap to open the full note.', function(){ spOpenHomeNoteView(null, n); }));
+    wrap.appendChild(spHomeMiniCard(n.title||'Note', st, 'Filed mini-block note — Press the N to open the full note.', function(){ spOpenHomeNoteView(null, n); }));
   });
 }
 /* The citizen's own filed mini-block notes, read back live: naya_notes they
@@ -4081,7 +4081,7 @@ function spFileRow(f){
   main.appendChild(el('div','pj-row-t', f.name));
   main.appendChild(el('div','pj-row-s',
     (f.size?spFileSize(f.size)+' · ':'') +
-    (f.dataUrl?'Saved on this device — tap to open.':'Saved in the project record — add it again on this device to open it.')));
+    (f.dataUrl?'Saved on this device.':'Saved in the project record — add it again on this device to open it.')));
   row.appendChild(main);
   if(f.dataUrl){
     var o=el('a','gr-btn small','OPEN'); o.href=f.dataUrl; o.target='_blank'; o.rel='noopener';
