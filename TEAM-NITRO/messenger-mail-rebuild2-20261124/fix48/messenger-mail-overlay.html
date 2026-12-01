@@ -23274,6 +23274,17 @@ try{window.__fx47={version:'fix47-20261130',
    - LOVE fx8: the old generation has no base toggle (tap stayed
      on:false at +900/+2400 ms); fx48 toggles it directly. The fx26
      generation DOES toggle (diag48b: on:true, loved:1, key msg:t-chat-0).
+   IN-ROUND FIXES #2 (proof48b-A/B on the 2nd filing, 02:13-02:20 UTC):
+   - F1 STORE COALESCER: one direct tap on the now-hittable button landed
+     3 settled records at +3 s (fx46 handler + fx47 click handler + fx48
+     retry). fx48 wraps localStorage.setItem for 'fx15-group-sends' and
+     drops a write whose last record duplicates the stored last record
+     (same list + recipients, <2 s). The retry now fires only when the
+     settled count is ZERO.
+   - COLD COVER: the visible input sits at (49,354) covered by
+     DIV.fx23-view, typing q:"" — fx47's pin missed this input node.
+     fx48 pins the wrapper of whichever input is visible right now,
+     every 500 ms, by fx47's own reparent technique (z 10002).
    No pink. No new text under 17px. No new font, numbers, or colours.
    No board restyled: the whole-system graphite rollout stays a captain
    decision (fx46/fx47 precedent); the touched Love rim already follows
@@ -23492,7 +23503,39 @@ try{
 }catch(e){}
 fx48ApplyLove();
 
-/* ---------- (2) F1: instrumented tap + bounded settle retry ---------- */
+/* ---------- (2) F1: instrumented tap + deferred verified send + store coalescer ---------- */
+/* STORE COALESCER (proof48b-A: one direct tap on the now-hittable button
+   landed 3 settled records at +3 s, 4 at +7 s — fx46's handler, fx47's
+   click handler and fx48's retry all write the same send. The fx35/fx38
+   coalescer is supposed to dedupe to ONE record; enforce it at the store:
+   a write to 'fx15-group-sends' whose last record duplicates the stored
+   last record (same list + same recipients, within 2 s) is dropped.
+   A deliberate second tap >2 s later still appends. Nothing else is touched. */
+(function(){
+  try{
+    var __fx48OrigSet=localStorage.setItem.bind(localStorage);
+    localStorage.setItem=function(k,v){
+      try{
+        if(k==='fx15-group-sends'){
+          var incoming=null, stored=null;
+          try{ incoming=JSON.parse(v); }catch(e){}
+          try{ stored=JSON.parse(localStorage.getItem('fx15-group-sends')||'null'); }catch(e2){}
+          if(incoming&&incoming.length&&stored&&stored.length){
+            var a=incoming[incoming.length-1], b=stored[stored.length-1];
+            var sameTo=(a.to===b.to)||(a.list===b.list);
+            var sameRec=JSON.stringify(a.recipients||[])===JSON.stringify(b.recipients||[]);
+            var ta=Date.parse(a.at||'')||0, tb=Date.parse(b.at||'')||0;
+            if(sameTo&&sameRec&&Math.abs(ta-tb)<2000){
+              fx48Log({kind:'f1-dedupe-drop', at:new Date().toISOString()});
+              return; /* drop the duplicate write; the stored record stands */
+            }
+          }
+        }
+      }catch(e){}
+      return __fx48OrigSet(k,v);
+    };
+  }catch(e){}
+})();
 function fx48SettledCount(){
   try{
     var v=JSON.parse(localStorage.getItem('fx15-group-sends')||'null');
@@ -23538,13 +23581,16 @@ function fx48F1TapSeen(ev,phase){
     }
     fx48F1Send(phase+'-deferred');
   },400);
-  /* Self-healing retry: if no settled record appears, the settle silently
-     failed (state, not the tap) — retry, bounded, and log each attempt. */
+  /* Self-healing retry: ONLY when nothing landed at all (the original
+     scorer failure: 0 records). If any record landed, there is nothing
+     to retry — retrying on a non-zero count was settled record #4 in
+     proof48b-A. The store coalescer above is the second guard. */
   var tries=0;
   var iv=setInterval(function(){
     tries++;
     if(fx48SettledCount()>before){ clearInterval(iv); fx48Log({kind:'f1-settled', tries:tries, at:new Date().toISOString()}); return; }
     if(tries>=3){ clearInterval(iv); fx48Log({kind:'f1-still-zero', tries:tries, at:new Date().toISOString()}); return; }
+    if(fx48SettledCount()!==0) { clearInterval(iv); return; }
     fx48Log({kind:'f1-retry', tries:tries, at:new Date().toISOString()});
     __fx48F1Guard=0; fx48F1Send('retry'+tries);
   },1500);
@@ -23579,6 +23625,68 @@ document.addEventListener('click',function(ev){
     ev.preventDefault(); ev.stopPropagation();
   }catch(e){}
 },true);
+
+/* ---------- (5b) COLD COVER: fx48's own pin, keyed to the CURRENT visible input ---------- */
+/* proof48b-B: at cold load the visible input sits at (49,354) covered by
+   DIV.fx23-view itself, typing reads q:"" — fx47's pin did not engage
+   for THIS input node (five Search inputs exist; the pin's node choice
+   can miss the one the citizen sees after a re-render). fx48 pins the
+   wrapper of whichever input is visible RIGHT NOW, every 500 ms, by
+   fx47's own reparent-to-body technique; fx47/fx44-pinned wrappers are
+   never touched. */
+function fx48VisibleSearch(){
+  try{
+    var onView=function(r){ return r.width>0&&r.height>0&&r.bottom>0&&r.top<window.innerHeight; };
+    var inputs=qa('#fx23-mid input[placeholder*="Search people" i]');
+    for(var i=0;i<inputs.length;i++){ var r=inputs[i].getBoundingClientRect(); if(onView(r)) return inputs[i]; }
+    var all=qa('input[placeholder*="Search people" i]');
+    for(var j=0;j<all.length;j++){ var r2=all[j].getBoundingClientRect(); if(onView(r2)) return all[j]; }
+  }catch(e){}
+  return null;
+}
+function fx48PinSearch(){
+  try{
+    var inp=fx48VisibleSearch(); if(!inp) return;
+    var w=inp.closest?inp.closest('.ml-searchwrap'):null;
+    if(!w) w=inp.parentNode;
+    if(!w) return;
+    if(w.__fx44pinned||w.__fx47pinned) return; /* fx44/fx47 own it */
+    if(w.__fx48pinned){
+      var v=inp.closest?inp.closest('.fx23-view'):null;
+      if(v&&v.hidden){
+        var o=w.__fx48orig;
+        try{
+          w.style.removeProperty('position'); w.style.removeProperty('left');
+          w.style.removeProperty('top'); w.style.removeProperty('width');
+          w.style.removeProperty('z-index'); w.style.removeProperty('margin');
+          if(o&&o.parent&&document.contains(o.parent)){ o.parent.insertBefore(w,o.next); }
+        }catch(e2){}
+        w.__fx48pinned=false;
+      }
+      return;
+    }
+    var r=inp.getBoundingClientRect();
+    var el=document.elementFromPoint(r.left+r.width/2, r.top+r.height/2);
+    if(el===inp||(el&&inp.contains(el))) return; /* not covered: leave it */
+    var view=inp.closest?inp.closest('.fx23-view'):null;
+    if(view&&view.hidden) return;
+    var wr=w.getBoundingClientRect();
+    if(!(wr.width>0&&wr.height>0)) return;
+    w.__fx48orig={parent:w.parentNode, next:w.nextSibling};
+    w.__fx48pinned=true;
+    document.body.appendChild(w);
+    w.style.setProperty('position','fixed','important');
+    w.style.setProperty('left',Math.round(wr.left)+'px','important');
+    w.style.setProperty('top',Math.round(wr.top)+'px','important');
+    w.style.setProperty('width',Math.round(wr.width)+'px','important');
+    w.style.setProperty('z-index','10002','important');
+    w.style.setProperty('margin','0','important');
+    fx48Log({kind:'search-pin', at:new Date().toISOString()});
+  }catch(e){}
+}
+setInterval(fx48PinSearch,500);
+fx48PinSearch();
+setTimeout(fx48PinSearch,1500);
 
 /* ---------- (7) CLEAR: dispatch 'input' on EVERY search input (stale node included) ---------- */
 var __fx48ClearUntil=0;
