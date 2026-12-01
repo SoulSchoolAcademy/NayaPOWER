@@ -24898,8 +24898,12 @@ function fx51PinSearch(){
       __fx51Counts.searchPin++;
       fx51Log({kind:'search-pinned', x:Math.round(r.left), y:Math.round(r.top), w:Math.round(r.width), at:new Date().toISOString()});
     }
-    /* Sync the pinned wrapper to its placeholder's live rect; hide it
-       while the placeholder has no box (lists view closed). */
+    /* Sync the pinned wrapper to its placeholder's live rect. When the
+       tile tap collapses the rail the placeholder loses its box — the
+       wrapper must STAY at its last good rect, visible (that is the
+       whole point of the pin: the rail collapses under the lists view
+       and the search must survive it). Never hide on placeholder
+       collapse; the fx44 pin has the same stay-visible semantics. */
     if(__fx51Search.pinned&&__fx51Search.wrapper&&__fx51Search.placeholder){
       var pr=__fx51Search.placeholder.getBoundingClientRect();
       var ww=__fx51Search.wrapper;
@@ -24909,7 +24913,7 @@ function fx51PinSearch(){
         ww.style.setProperty('width',Math.round(pr.width)+'px','important');
         if(ww.style.display==='none') ww.style.display='';
       }else{
-        ww.style.display='none';
+        if(ww.style.display==='none') ww.style.display='';
       }
     }
   }catch(e){}
