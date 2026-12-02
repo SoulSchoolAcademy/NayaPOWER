@@ -3816,6 +3816,18 @@ function __fx2PcCardsHtml(seed, q, type){
     seed = seed.filter(function(p){ return !!keep[p.alias]; });
   }
   if(!seed.length) return '<p class="pc-rail-note">No one matches that search.</p>';
+  /* F4 (2026-12-02, captain's ruling): the pin's LIST effect, on this
+     existing rail list — the least invasive seam. A person whose
+     conversation is pinned (nmPins, in-memory, this visit only) sorts
+     to the top and their card carries the pin jewel (H2) — the same
+     sort + jewel nmConvRows() specifies, on the surface that exists.
+     The partition is stable and runs AFTER the search + type filters,
+     so the filtered set and the order among unpinned are the base's. */
+  var fx4Pinned = {};
+  (nmConvs || []).forEach(function(c){ if(c && nmPins[c.threadId]) fx4Pinned[c.with] = 1; });
+  if(seed.some(function(p){ return fx4Pinned[p.alias]; })){
+    seed = seed.filter(function(p){ return fx4Pinned[p.alias]; }).concat(seed.filter(function(p){ return !fx4Pinned[p.alias]; }));
+  }
   /* P2 (presentation-p2-20261201): the per-person HTML is the harvested
      Naya Code Set S9 contact board (.theme-board.person), generated per person
      from the same seed — see edit-p2.cjs HP2-2 for the mapping and the seams. */
@@ -3843,7 +3855,7 @@ function __fx2PcCardsHtml(seed, q, type){
     });
     html += '<div class="theme-board person" data-pc-alias="' + esc(p.alias) + '" data-pc-act="chat" style="--c:' + col + ';--cg:' + cg + '">'
       + '<span class="rim-light" aria-hidden="true"></span>'
-      + '<div class="person-top"><div class="who"><button type="button" class="ball big p2-init" data-pc-orb="' + esc(p.alias) + '" data-pc-alias="' + esc(p.alias) + '" data-letter="' + esc(init) + '" aria-label="' + esc(name) + ' \u2014 tap the initials to learn about them" style="--c-hi:#2a2c30;--c:#0a0a0f;--c-deep:#000000;--c-rim:' + cr + ';--c-glow:' + cg + '">' + esc(init) + '</button><span class="nm">' + esc(name) + '</span></div>'
+      + '<div class="person-top"><div class="who"><button type="button" class="ball big p2-init" data-pc-orb="' + esc(p.alias) + '" data-pc-alias="' + esc(p.alias) + '" data-letter="' + esc(init) + '" aria-label="' + esc(name) + ' \u2014 tap the initials to learn about them" style="--c-hi:#2a2c30;--c:#0a0a0f;--c-deep:#000000;--c-rim:' + cr + ';--c-glow:' + cg + '">' + esc(init) + '</button>' + (fx4Pinned[p.alias] ? '<span class="nm-pin-jewel" aria-hidden="true"></span>' : '') + '<span class="nm">' + esc(name) + '</span></div>'
       + '<div class="pct-block" role="img" aria-label="' + p.pct + ' percent"><span class="tiles">' + tiles + '</span><span class="pct-sign">%</span></div></div>'
       + '<div class="icons">' + icons + '</div></div>';
   });
