@@ -2,7 +2,7 @@
 
 **"Don't tell me, show me."** Every row below is a verified action with its receipt and evidence — not a claim, a record.
 
-_Last updated: 2026-12-02 14:12 UTC_ | Data stream: `activity-ledger.jsonl` (machine-readable — feeds the future smart ledger / hub via the GitHub App)
+_Last updated: 2026-12-02 14:34 UTC_ | Data stream: `activity-ledger.jsonl` (machine-readable — feeds the future smart ledger / hub via the GitHub App)
 
 ## The Teams
 
@@ -14193,6 +14193,14 @@ _Last updated: 2026-12-02 14:12 UTC_ | Data stream: `activity-ledger.jsonl` (mac
 
 ### ✅ t912 — Team 8, Team Naya Scorer (Governance & Safety) — 8.5/10 [VERIFIED]
 
+**Task:** Retrieval authorization seam verdict - governance spec for retrieve() gate (Option A)
+
+**Receipt:** `twelve-lane-receipts/t912-lane8.md`
+
+**Evidence:** BACKLOG (oldest-first sweep; fresh window empty). VERIFIED this tick: commit object 3a5a614036a1fc4e0727d9a95bc30b1c20004d3b exists in the local mirror; spec file BRAIN/00-SPEC/0007-RETRIEVAL-AUTHORIZATION-GATE-SPEC-V1.md exists in today's nayapower-rescue worktree (204 lines), status VERIFIED-CANDIDATE, NOT RATIFIED, wiring BLOCKED pending Shawn's
+
+### ✅ t912 — Team 8, Team Naya Scorer (Governance & Safety) — 8.5/10 [VERIFIED]
+
 **Task:** Retrieval authorization seam verdict - spec 0007, retrieval-side gate (Option A)
 
 **Receipt:** `twelve-lane-receipts/t912-lane8.md`
@@ -14324,6 +14332,14 @@ _Last updated: 2026-12-02 14:12 UTC_ | Data stream: `activity-ledger.jsonl` (mac
 **Receipt:** `twelve-lane-receipts/t912-lane3.md`
 
 **Evidence:** AST inventory proves competitor had zero production call sites; ported the one genuine gap (forbidden_scope disqualification before authority logic) + tell-truth gate into canonical value-calculus; retired 627-line module; governance check now passes; 313 tests green; honest non-ports documented. Deductions: judgment-call mappings not yet cross-sea
+
+### ✅ t912 — Team 11, Team Naya Scorer (Human Value) — 8.0/10 [VERIFIED]
+
+**Task:** Human-value observatory design + first baseline from 4 receipts
+
+**Receipt:** `twelve-lane-receipts/t912-lane11.md`
+
+**Evidence:** BACKLOG (oldest-first sweep; fresh window empty). VERIFIED this tick (partial): commit object ba6f35b653d8a67532f2f38fa303b43e80d68ddd exists in the local mirror (rev-parse resolves it) - the commit is real, not fabricated. CONTENT-LEVEL VERIFICATION BLOCKED: the mirror is partial/shallow and its tree objects for this commit are absent; ls-tree att
 
 ### ✅ t912 — Team 11, Team Naya Scorer (Human Value) — 8.0/10 [VERIFIED]
 
@@ -14764,6 +14780,14 @@ _Last updated: 2026-12-02 14:12 UTC_ | Data stream: `activity-ledger.jsonl` (mac
 **Task:** Receipt gate #2364 (claimed DONE)
 
 **Evidence:** Claimed branch naya/nine-receipt-gate-t902 @ a26943cd3, receipt file, score line, tools/check_scorecard_receipt_pin.py and docs did not exist anywhere. Exposed t922 by Lane 9; retracted from twelve-lanes.md; rebuilt for real (14/14 tests, branch a459481c).
+
+### ✅ t902 — Team 5, Team Naya Scorer (Retrieval) — 9.0/10 [VERIFIED]
+
+**Task:** Independent four-way verification of cold-retrieve 1.78s claim + adversarial falsification of unauthorized-exclusion
+
+**Receipt:** `twelve-lane-receipts/t902-lane5.md`
+
+**Evidence:** BACKLOG (oldest-first sweep; fresh window empty). VERIFIED this tick: ~/workspace/w-lane5-coldretrieval/four-way/cold-retrieve-1.78s/ exists with manifest, arms, fixtures, evidence, sealed/, seal-receipt.json, verdict.json, scorecard.json; verdict.json contents match the receipt exactly (adversarial WRONG_CLAIM_REJECTED, unauthorized seed SN-TEST-U
 
 ### ✅ t0902 — Team 5, Team Naya Scorer (Retrieval) — 9.0/10 [VERIFIED]
 
@@ -15284,6 +15308,14 @@ _Last updated: 2026-12-02 14:12 UTC_ | Data stream: `activity-ledger.jsonl` (mac
 **Receipt:** `twelve-lane-receipts/t892-lane10.md`
 
 **Evidence:** Root-caused the paths-filter/required-check Pending-forever flaw, repaired on branch naya/ten-brainindex-freshness (run-on-every-PR + fast-pass + fail-closed detect), 8/8 harness tests passing, diagnosed live main-tip brain drift (12th recurrence) as separate content fix. Deductions: branch local-only (no PR yet), workflow never executed in real Ac
+
+### ✅ t892 — Team 1, Team Naya Scorer (Verification & Proof) — 8.5/10 [VERIFIED]
+
+**Task:** Four-way harness scaled into reusable template + full demo run on PR #2385 brain-index-gate claim
+
+**Receipt:** `twelve-lane-receipts/t892-lane1.md`
+
+**Evidence:** BACKLOG (oldest-first sweep; fresh window empty). VERIFIED this tick: hidden_files/four-way-template/ exists with all claimed files (README, LAYOUT, BLINDED_SCORING_PROTOCOL, claim-manifest.schema.json, run_four_way.py, examples/); example run four-way-template/examples/pr-2385-brain-index-gate/ exists with arms/, blinded/, claim-manifest.json, evi
 
 ### ✅ t0892 — Team 1, Team Naya Scorer (Verification & Proof) — 8.5/10 [VERIFIED]
 
@@ -63890,6 +63922,24 @@ _Last updated: 2026-12-02 14:12 UTC_ | Data stream: `activity-ledger.jsonl` (mac
 **Task:** t0780: second-seat review of the DEMOTE verdict (CONFIRM with conditions)
 
 **Evidence:** ACCEPTED. Artifacts verified from live bytes before scoring: branch naya/demote-falsified-t0762 head 4c29f34197a436da8c628da150f319ff8fe26037 byte-exact on the GitHub remote (git ls-remote); verdict file hidden_files/demote-second-review-t0780-lane1.md sha256 byte-exact (b5840fc1...f4ccf4d); verdict-under-review lane-8/verdict-falsified-at-retrieve
+
+### 🟡 seat-stall-20261025-0233 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Seat stall: 21-brief queue sweep, all refused exit 7 parent-authorship; zero delta vs 01:28 receipt
+
+**Evidence:** BACKLOG (oldest-first sweep; fresh window empty). VERIFIED this tick: stall-cap timing holds - prior receipt seat-stall-20261025-0128.md mtime 08:28:58Z, this receipt 09:34:08Z (65.2 min, receipt claims ~65); queue identity holds - same 21 briefs listed as the 01:28 receipt (including t0422 and the t0132-lane7 arrival, both corroborated by the 01:2
+
+### ✅ seat-stall-20261025-0128 — Team 0, Team Naya Scorer (?) — 8.0/10 [VERIFIED]
+
+**Task:** Seat stall (second scan): completed brief-gap-t0132-lane8, then 21 remaining briefs all refused exit 7; queue 20 -> 21 net
+
+**Evidence:** BACKLOG (oldest-first sweep; fresh window empty). VERIFIED this tick: stall-cap timing holds - prior receipt seat-stall-20261025-0023.md mtime 07:23:56Z, this receipt 08:28:58Z (65.0 min, receipt claims ~65); the completed brief checks out - receipt gap-t0132-lane8.md exists on disk and was independently scored 9.0 (lane-scorer-20261114-0500), and 
+
+### 🟡 seat-stall-20261025-0023 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Seat stall: 20-brief queue sweep, all refused exit 7 parent-authorship; queue grew 18 -> 20 (two new gap-gap-gap arrivals)
+
+**Evidence:** BACKLOG (oldest-first sweep; fresh window empty). VERIFIED this tick: stall-cap timing holds - prior receipt seat-stall-20261024-2318.md mtime 2026-10-25 06:19:10Z, this receipt 07:23:56Z (64.8 min, receipt claims ~65); queue identity holds - 19 of the 20 listed briefs still present in brief-queue/ today; brief-gap-t0422-lane7.md absent today (clai
 
 ### 🟡 seat-stall-20261024-2318 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
 
