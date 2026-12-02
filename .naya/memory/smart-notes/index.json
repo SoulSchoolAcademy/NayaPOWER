@@ -83839,7 +83839,7 @@
         "ingestion": "canonical-reconstruction",
         "note": "published directly as a BRAIN projection in commit e98306891306e930e60ffecb0886ff1885dc64b0 ('SN-4866 Daily Intelligence Report 2026-11-24') with no runtime capture and no registry entry — a door write that skipped the same-push capture + registry obligation; capture and entry backfilled mechanically from the published projection by tools/check_door_obligation.py --fix on 2026-11-30 under the House-Fire Law door-obligation cure (Shawn, 2026-10-21); no runtime provenance invented"
       },
-      "page_hash": "f9fe6d20c9427a550608e3f4275622a6878bdbcde34dff543919f51db1484aeb"
+      "page_hash": "0404b2673181a631d9345f44b7b315aac5c1f95e4d766c1169439e008f9259aa"
     },
     {
       "smart_note_id": "SN-4867",
@@ -84519,7 +84519,7 @@
         "ingestion": "canonical-reconstruction",
         "note": "published directly as a BRAIN projection in commit 39825608e66587c03b1596e4eedfb03e62db7549 ('SN-4908 Daily Intelligence Report 2026-11-27') with no runtime capture and no registry entry — a door write that skipped the same-push capture + registry obligation; capture and entry backfilled mechanically from the published projection by tools/check_door_obligation.py --fix on 2026-11-30 under the House-Fire Law door-obligation cure (Shawn, 2026-10-21); no runtime provenance invented"
       },
-      "page_hash": "9ce79eb683a102e239b20a2cdf8062c58b4b2dde0920f46dc371524e33649984"
+      "page_hash": "f41312ef839f4266be2c3a131169f73d10e12ba999ad977d72f0ce2ecf483055"
     },
     {
       "smart_note_id": "SN-4909",
@@ -84559,7 +84559,7 @@
         "ingestion": "canonical-reconstruction",
         "note": "published directly as a BRAIN projection in commit c96c111ca3cd11a93becb5cd3642934ec0195a19 ('SN-4910 Daily Intelligence Report 2026-11-28') with no runtime capture and no registry entry — a door write that skipped the same-push capture + registry obligation; capture and entry backfilled mechanically from the published projection by tools/check_door_obligation.py --fix on 2026-11-30 under the House-Fire Law door-obligation cure (Shawn, 2026-10-21); no runtime provenance invented"
       },
-      "page_hash": "ab3d1724bf0fa5b713ea640c532859cdb45a20382a0ac80da8f21665500db7b7"
+      "page_hash": "97cc727b95e02559d92713955490d371840a8a751b00ec151b4836745fa2ea47"
     },
     {
       "smart_note_id": "SN-4911",
@@ -84579,7 +84579,7 @@
         "ingestion": "canonical-reconstruction",
         "note": "published directly as a BRAIN projection in commit 7537e41b555db8afe0dbc3260ac9e24cf3d0f82c ('SN-4911 Daily Intelligence Report 2026-11-29') with no runtime capture and no registry entry — a door write that skipped the same-push capture + registry obligation; capture and entry backfilled mechanically from the published projection by tools/check_door_obligation.py --fix on 2026-11-30 under the House-Fire Law door-obligation cure (Shawn, 2026-10-21); no runtime provenance invented"
       },
-      "page_hash": "f57f54c26ae7a8f416be07e149d0746923d0b2f4a6cb7bd680b2d9860b291124"
+      "page_hash": "df9008708917a99a41397880676ce0049fb8cb8d0e01c32f16406c99ad9a1e9d"
     }
   ],
   "sequence_policy": {
@@ -84590,5 +84590,5 @@
     "counter_role": "advisory",
     "allocation_authority": "tools/smart_note_v2.py:_allocate_from_registry via tools/sn_claims.py (claim-before-author, anchored on the sn-claims branch); next_sequence is display-only and must never be read as the next number"
   },
-  "corpus_manifest_hash": "2bc6776d3af9b3466f0878c8270793c9c7234dedc745a5b48f761d95d6a1c7f2"
+  "corpus_manifest_hash": "af0f3e3a94fbf73ba66a2dfd6456ccf20c6220a6fc2e53c8d43e35c4b2135d37"
 }
