@@ -10,7 +10,7 @@ No new notes came in today — and the day was still loud: he locked the Element
 
 ## Nutshell
 
-0 Smart Notes and 0 Naya Notes were filed on GitHub today (snapshot tree ec3e307b, HEAD 2026-11-28T21:24:00Z — the last notes on the tree are yesterday's SN-4883–4909, already distilled in yesterday's run #14). The distillation machine was therefore skipped, not failed — there was nothing to distill. This report carries 10 lessons, hand-distilled from the day's memory log, plus the day's status. **This report is filed on GitHub and verified; it is not yet on the Hub — the hourly sync carries it, and the delivery is held until it is live there, per his ruling.** Yesterday's report SN-4908 is still held on the same rule.
+No new notes came in today — not one. The newest notes are still yesterday's, and they were already sorted yesterday, so the sorting machine had nothing to do. That is not a failure; there was simply nothing to sort. So this report was made by hand instead: ten lessons, gathered from the day's own record, plus the day's news. The report is filed and checked, but it is not on the big page yet — and we do not hand it to him until he can open it there himself. Yesterday's report waits on the same rule.
 
 ## Human
 
