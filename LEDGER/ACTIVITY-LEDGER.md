@@ -2,7 +2,7 @@
 
 **"Don't tell me, show me."** Every row below is a verified action with its receipt and evidence — not a claim, a record.
 
-_Last updated: 2026-12-02 17:01 UTC_ | Data stream: `activity-ledger.jsonl` (machine-readable — feeds the future smart ledger / hub via the GitHub App)
+_Last updated: 2026-12-02 17:32 UTC_ | Data stream: `activity-ledger.jsonl` (machine-readable — feeds the future smart ledger / hub via the GitHub App)
 
 ## The Teams
 
@@ -56561,6 +56561,40 @@ _Last updated: 2026-12-02 17:01 UTC_ | Data stream: `activity-ledger.jsonl` (mac
 
 **Evidence:** ARTIFACT VERIFIED: hidden_files/retrieval/query-needs-top20-t0768.md (f9da2fd548e47655... == receipt pin) and .jsonl (f172d3f965e46575... == receipt pin) exist, byte-check 16 rows ranks 1-16 with 56/56 organic queries accounted per receipt. Clears 9.5 because: log re-pinned at action time byte-identical 64/64 to the known pin (no premise-rot); the 
 
+### ✅ gap-gap-gap-gap-gap-lane-scorer-20261018-1610-lane12-lane12-lane12-lane12-lane12-lane12-lane12 — Team 12, Team Naya Scorer (NayaNET / Hub) — 9.0/10 [VERIFIED]
+
+**Task:** gap-gap-gap-gap-gap lane-12: safe-edit.py exit-3 auto-restore path proven by fault injection
+
+**Evidence:** BACKLOG (oldest-first sweep; fresh window empty). VERIFIED this tick: ground shas still match exactly 3 weeks later - safe-edit.py 1d4f4507e2eb6cac9003a3990aca567e13f1fde32fd9a7ef884d482d62f22411 == receipt claim, runner d957847c0c73186867d63d44dfd96a4db91c59a75be2f8d6634600e64731889f == claim (template moved since, 1d304857 now vs 970a886d then, c
+
+### ✅ gap-gap-gap-gap-lane-scorer-20261018-1610-lane12-lane12-lane12-lane12-lane12-lane12 — Team 12, Team Naya Scorer (NayaNET / Hub) — 9.1/10 [VERIFIED]
+
+**Task:** gap-gap-gap-gap lane-12: automatic-half close - anchor rule + check-edit-anchor.py
+
+**Evidence:** BACKLOG (oldest-first sweep; fresh window empty). VERIFIED this tick: hidden_files/bin/check-edit-anchor.py exists (4400 B, mtime 2026-11-12 08:01) - the run's artifact is on disk; receipt Pass 3 self-score 9.1, verdict does not overclaim (automatic half closed, adoption half open with proof); every evidence line carries a verified SHA, count, or e
+
+### ✅ gap-gap-gap-gap-lane-scorer-20261018-1610-lane12-lane12-lane12-lane12-lane12 — Team 12, Team Naya Scorer (NayaNET / Hub) — 9.1/10 [VERIFIED]
+
+**Task:** gap-gap-gap-gap lane-12: EDIT-ANCHOR mechanical half - anchor gate script + template sentence
+
+**Receipt:** `twelve-lane-receipts/gap-gap-gap-gap-lane-scorer-20261018-1610-lane12-lane12-lane12-lane12-lane12-lane12.md`
+
+**Evidence:** BACKLOG (oldest-first sweep; fresh window empty). VERIFIED this tick: evidence dir lane-12/evidence-20261112-anchor-gate holds the template backup .3429eed4.bak; new script hidden_files/bin/check-edit-anchor.py exists (4400 B, 2026-11-12 08:01); parent gap-gap-gap-gap-lane12x4 scorer row exists at 9.4, matching the receipt's 'scored 9.4/10' parent 
+
+### ✅ gap-gap-gap-lane-scorer-20261018-1610-lane12-lane12-lane12 — Team 12, Team Naya Scorer (NayaNET / Hub) — 9.3/10 [VERIFIED]
+
+**Task:** gap-gap-gap lane-12: selftest pin repair RED 5/6 -> GREEN 6/6
+
+**Evidence:** BACKLOG (oldest-first sweep; fresh window empty). VERIFIED this tick: evidence dir lane-12/evidence-20261112-pin-repair holds all 5 files (selftest-after.log, full-after.log, verify-before/after.log, runner backup); selftest-after.log contains PASS lines incl. falsifier-block byte-identical pin dd11e88b; runner sha today d957847c0c73186867d63d44dfd
+
+### ✅ gap-gap-gap-lane-scorer-20261018-1610-lane12 — Team 12, Team Naya Scorer (NayaNET / Hub) — 9.4/10 [VERIFIED]
+
+**Task:** gap-gap lane-12: F6 adoption filing - two consecutive battery runs under the falsifier convention
+
+**Receipt:** `twelve-lane-receipts/gap-gap-gap-lane-scorer-20261018-1610-lane12-lane12.md`
+
+**Evidence:** BACKLOG (oldest-first sweep; fresh window empty). VERIFIED this tick: evidence dir lane-12/evidence-20261112-adoption holds run1.log + run2.log + selftest.log; run-log sha256 fce6dd7eab593a4c7297bc56e8f5a23eca101f6d4277ca759d3a0ee8824a1988 matches the receipt pin byte-exact and both logs share it (byte-identical); selftest.log f2e8175386d647bcbe9b9
+
 ### ✅ gap-gap-gap-gap-gap-gap-lane-scorer-20261018-1610-lane12-lane12-lane12-lane12-lane12-lane12-lane12-lane12 — Team 12, Team Naya Scorer (NayaNET / Hub) — 9.4/10 [VERIFIED]
 
 **Task:** Gap closure: F2 manual recovery executed end-to-end (backup -> corrupted fixture -> sha returned exactly to brief-named pre-edit sha 970a886d)
@@ -63950,6 +63984,2364 @@ _Last updated: 2026-12-02 17:01 UTC_ | Data stream: `activity-ledger.jsonl` (mac
 **Task:** t0780: second-seat review of the DEMOTE verdict (CONFIRM with conditions)
 
 **Evidence:** ACCEPTED. Artifacts verified from live bytes before scoring: branch naya/demote-falsified-t0762 head 4c29f34197a436da8c628da150f319ff8fe26037 byte-exact on the GitHub remote (git ls-remote); verdict file hidden_files/demote-second-review-t0780-lane1.md sha256 byte-exact (b5840fc1...f4ccf4d); verdict-under-review lane-8/verdict-falsified-at-retrieve
+
+### 🟡 gate-stall-20261122-1108 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4599 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261122-1035 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5548 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261122-1008 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5299 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261122-0903 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5441 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261122-0801 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5465 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261122-0653 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5366 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261122-0550 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4721 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261122-0444 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5559 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261122-0339 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5541 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261122-0128 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5410 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261122-0023 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5401 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261121-2318 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5345 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261115-0802 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (6673 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261115-0656 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (7046 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261113-0815 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (30 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (6937 B); 30-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261113-0713 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (30 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (6383 B); 30-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261113-0605 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (30 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (6456 B); 30-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261113-0458 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (30 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (6467 B); 30-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261113-0358 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (30 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (6514 B); 30-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261111-2352 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (29 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5055 B); 29-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261111-2248 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (28 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4518 B); 28-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261107-1631 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5290 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261107-1528 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4830 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261107-1426 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4828 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261107-1318 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4960 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261107-1218 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5150 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261105-1243 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5088 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261105-1139 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5194 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261105-1036 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (6574 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261105-0925 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5381 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261105-0820 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4676 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261105-0713 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4862 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261105-0610 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5336 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261105-0505 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5469 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261105-0403 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4561 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261105-0300 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4561 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261105-0153 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4535 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261105-0053 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4571 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261104-2349 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5219 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### ✅ seat-stall-20261031-1646 — Team 0, Team Naya Scorer (?) — 9.0/10 [VERIFIED]
+
+**Task:** Seat stall: 31 queued briefs, 0 claimed (per-brief refusals, no summary)
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED first-hand this tick: receipt exists (4404 B, NOT PHANTOM); 31-brief queue claim present; refusals listed per brief (exit 7 parent-authorship / exit 2 bars), no x-summary in this variant; zero hand-claims, queue left untouched. NOT re-derived live: queue state weeks stale, verdicts cross-checked for internal c
+
+### ✅ seat-stall-20261031-1540 — Team 0, Team Naya Scorer (?) — 9.0/10 [VERIFIED]
+
+**Task:** Seat stall: 31 queued briefs, 0 claimed (per-brief refusals, no summary)
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED first-hand this tick: receipt exists (4404 B, NOT PHANTOM); 31-brief queue claim present; refusals listed per brief (exit 7 parent-authorship / exit 2 bars), no x-summary in this variant; zero hand-claims, queue left untouched. NOT re-derived live: queue state weeks stale, verdicts cross-checked for internal c
+
+### ✅ seat-stall-20261031-1435 — Team 0, Team Naya Scorer (?) — 9.0/10 [VERIFIED]
+
+**Task:** Seat stall: 31 queued briefs, 0 claimed (per-brief refusals, no summary)
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED first-hand this tick: receipt exists (4404 B, NOT PHANTOM); 31-brief queue claim present; refusals listed per brief (exit 7 parent-authorship / exit 2 bars), no x-summary in this variant; zero hand-claims, queue left untouched. NOT re-derived live: queue state weeks stale, verdicts cross-checked for internal c
+
+### ✅ seat-stall-20261031-1333 — Team 0, Team Naya Scorer (?) — 9.0/10 [VERIFIED]
+
+**Task:** Seat stall: 31 queued briefs, 0 claimed (per-brief refusals, no summary)
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED first-hand this tick: receipt exists (4475 B, NOT PHANTOM); 31-brief queue claim present; refusals listed per brief (exit 7 parent-authorship / exit 2 bars), no x-summary in this variant; zero hand-claims, queue left untouched. NOT re-derived live: queue state weeks stale, verdicts cross-checked for internal c
+
+### ✅ seat-stall-20261031-1226 — Team 0, Team Naya Scorer (?) — 9.0/10 [VERIFIED]
+
+**Task:** Seat stall: 31 queued briefs, 0 claimed (per-brief refusals, no summary)
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED first-hand this tick: receipt exists (4452 B, NOT PHANTOM); 31-brief queue claim present; refusals listed per brief (exit 7 parent-authorship / exit 2 bars), no x-summary in this variant; zero hand-claims, queue left untouched. NOT re-derived live: queue state weeks stale, verdicts cross-checked for internal c
+
+### ✅ seat-stall-20261031-1121 — Team 0, Team Naya Scorer (?) — 9.0/10 [VERIFIED]
+
+**Task:** Seat stall: 31 queued briefs, 0 claimed (per-brief refusals, no summary)
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED first-hand this tick: receipt exists (4415 B, NOT PHANTOM); 31-brief queue claim present; refusals listed per brief (exit 7 parent-authorship / exit 2 bars), no x-summary in this variant; zero hand-claims, queue left untouched. NOT re-derived live: queue state weeks stale, verdicts cross-checked for internal c
+
+### ✅ seat-stall-20261031-1017 — Team 0, Team Naya Scorer (?) — 9.0/10 [VERIFIED]
+
+**Task:** Seat stall: 31 queued briefs, 0 claimed (per-brief refusals, no summary)
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED first-hand this tick: receipt exists (4673 B, NOT PHANTOM); 31-brief queue claim present; refusals listed per brief (exit 7 parent-authorship / exit 2 bars), no x-summary in this variant; zero hand-claims, queue left untouched. NOT re-derived live: queue state weeks stale, verdicts cross-checked for internal c
+
+### ✅ seat-stall-20261031-0915 — Team 0, Team Naya Scorer (?) — 9.0/10 [VERIFIED]
+
+**Task:** Seat stall: 31 queued briefs, 0 claimed (per-brief refusals, no summary)
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED first-hand this tick: receipt exists (4862 B, NOT PHANTOM); 31-brief queue claim present; refusals listed per brief (exit 7 parent-authorship / exit 2 bars), no x-summary in this variant; zero hand-claims, queue left untouched. NOT re-derived live: queue state weeks stale, verdicts cross-checked for internal c
+
+### ✅ seat-stall-20261031-0809 — Team 0, Team Naya Scorer (?) — 9.0/10 [VERIFIED]
+
+**Task:** Seat stall: 31 queued briefs, 0 claimed (per-brief refusals, no summary)
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED first-hand this tick: receipt exists (4862 B, NOT PHANTOM); 31-brief queue claim present; refusals listed per brief (exit 7 parent-authorship / exit 2 bars), no x-summary in this variant; zero hand-claims, queue left untouched. NOT re-derived live: queue state weeks stale, verdicts cross-checked for internal c
+
+### ✅ seat-stall-20261031-0704 — Team 0, Team Naya Scorer (?) — 9.0/10 [VERIFIED]
+
+**Task:** Seat stall: 31 queued briefs, 0 claimed (per-brief refusals, no summary)
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED first-hand this tick: receipt exists (5024 B, NOT PHANTOM); 31-brief queue claim present; refusals listed per brief (exit 7 parent-authorship / exit 2 bars), no x-summary in this variant; zero hand-claims, queue left untouched. NOT re-derived live: queue state weeks stale, verdicts cross-checked for internal c
+
+### ✅ seat-stall-20261031-0600 — Team 0, Team Naya Scorer (?) — 9.0/10 [VERIFIED]
+
+**Task:** Seat stall: 31 queued briefs, 0 claimed (per-brief refusals, no summary)
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED first-hand this tick: receipt exists (5417 B, NOT PHANTOM); 31-brief queue claim present; refusals listed per brief (exit 7 parent-authorship / exit 2 bars), no x-summary in this variant; zero hand-claims, queue left untouched. NOT re-derived live: queue state weeks stale, verdicts cross-checked for internal c
+
+### ✅ seat-stall-20261031-0454 — Team 0, Team Naya Scorer (?) — 9.0/10 [VERIFIED]
+
+**Task:** Seat stall: 31 queued briefs, 0 claimed (per-brief refusals, no summary)
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED first-hand this tick: receipt exists (4803 B, NOT PHANTOM); 31-brief queue claim present; refusals listed per brief (exit 7 parent-authorship / exit 2 bars), no x-summary in this variant; zero hand-claims, queue left untouched. NOT re-derived live: queue state weeks stale, verdicts cross-checked for internal c
+
+### ✅ seat-stall-20261031-0349 — Team 0, Team Naya Scorer (?) — 9.0/10 [VERIFIED]
+
+**Task:** Seat stall: 31 queued briefs, 0 claimed (per-brief refusals, no summary)
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED first-hand this tick: receipt exists (4826 B, NOT PHANTOM); 31-brief queue claim present; refusals listed per brief (exit 7 parent-authorship / exit 2 bars), no x-summary in this variant; zero hand-claims, queue left untouched. NOT re-derived live: queue state weeks stale, verdicts cross-checked for internal c
+
+### ✅ seat-stall-20261031-0244 — Team 0, Team Naya Scorer (?) — 9.0/10 [VERIFIED]
+
+**Task:** Seat stall: 31 queued briefs, 0 claimed (per-brief refusals, no summary)
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED first-hand this tick: receipt exists (5148 B, NOT PHANTOM); 31-brief queue claim present; refusals listed per brief (exit 7 parent-authorship / exit 2 bars), no x-summary in this variant; zero hand-claims, queue left untouched. NOT re-derived live: queue state weeks stale, verdicts cross-checked for internal c
+
+### ✅ seat-stall-20261031-0143 — Team 0, Team Naya Scorer (?) — 9.0/10 [VERIFIED]
+
+**Task:** Seat stall: 31 queued briefs, 0 claimed (per-brief refusals, no summary)
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED first-hand this tick: receipt exists (4835 B, NOT PHANTOM); 31-brief queue claim present; refusals listed per brief (exit 7 parent-authorship / exit 2 bars), no x-summary in this variant; zero hand-claims, queue left untouched. NOT re-derived live: queue state weeks stale, verdicts cross-checked for internal c
+
+### ✅ seat-stall-20261031-0038 — Team 0, Team Naya Scorer (?) — 9.0/10 [VERIFIED]
+
+**Task:** Seat stall: 31 queued briefs, 0 claimed (per-brief refusals, no summary)
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED first-hand this tick: receipt exists (4735 B, NOT PHANTOM); 31-brief queue claim present; refusals listed per brief (exit 7 parent-authorship / exit 2 bars), no x-summary in this variant; zero hand-claims, queue left untouched. NOT re-derived live: queue state weeks stale, verdicts cross-checked for internal c
+
+### ✅ seat-stall-20261030-2338 — Team 0, Team Naya Scorer (?) — 9.0/10 [VERIFIED]
+
+**Task:** Seat stall: 31 queued briefs, 0 claimed (per-brief refusals, no summary)
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED first-hand this tick: receipt exists (4838 B, NOT PHANTOM); 31-brief queue claim present; refusals listed per brief (exit 7 parent-authorship / exit 2 bars), no x-summary in this variant; zero hand-claims, queue left untouched. NOT re-derived live: queue state weeks stale, verdicts cross-checked for internal c
+
+### ✅ seat-stall-20261030-2235 — Team 0, Team Naya Scorer (?) — 9.0/10 [VERIFIED]
+
+**Task:** Seat stall: 31 queued briefs, 0 claimed (per-brief refusals, no summary)
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED first-hand this tick: receipt exists (5136 B, NOT PHANTOM); 31-brief queue claim present; refusals listed per brief (exit 7 parent-authorship / exit 2 bars), no x-summary in this variant; zero hand-claims, queue left untouched. NOT re-derived live: queue state weeks stale, verdicts cross-checked for internal c
+
+### ✅ seat-stall-20261030-2129 — Team 0, Team Naya Scorer (?) — 9.0/10 [VERIFIED]
+
+**Task:** Seat stall: 31 queued briefs, 0 claimed (per-brief refusals, no summary)
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED first-hand this tick: receipt exists (4877 B, NOT PHANTOM); 31-brief queue claim present; refusals listed per brief (exit 7 parent-authorship / exit 2 bars), no x-summary in this variant; zero hand-claims, queue left untouched. NOT re-derived live: queue state weeks stale, verdicts cross-checked for internal c
+
+### ✅ seat-stall-20261030-2027 — Team 0, Team Naya Scorer (?) — 9.0/10 [VERIFIED]
+
+**Task:** Seat stall: 31 queued briefs, 0 claimed (per-brief refusals, no summary)
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED first-hand this tick: receipt exists (4867 B, NOT PHANTOM); 31-brief queue claim present; refusals listed per brief (exit 7 parent-authorship / exit 2 bars), no x-summary in this variant; zero hand-claims, queue left untouched. NOT re-derived live: queue state weeks stale, verdicts cross-checked for internal c
+
+### ✅ seat-stall-20261030-1920 — Team 0, Team Naya Scorer (?) — 9.0/10 [VERIFIED]
+
+**Task:** Seat stall: 31 queued briefs, 0 claimed (per-brief refusals, no summary)
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED first-hand this tick: receipt exists (4841 B, NOT PHANTOM); 31-brief queue claim present; refusals listed per brief (exit 7 parent-authorship / exit 2 bars), no x-summary in this variant; zero hand-claims, queue left untouched. NOT re-derived live: queue state weeks stale, verdicts cross-checked for internal c
+
+### ✅ seat-stall-20261030-1814 — Team 0, Team Naya Scorer (?) — 9.0/10 [VERIFIED]
+
+**Task:** Seat stall: 31 queued briefs, 0 claimed (per-brief refusals, no summary)
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED first-hand this tick: receipt exists (4692 B, NOT PHANTOM); 31-brief queue claim present; refusals listed per brief (exit 7 parent-authorship / exit 2 bars), no x-summary in this variant; zero hand-claims, queue left untouched. NOT re-derived live: queue state weeks stale, verdicts cross-checked for internal c
+
+### ✅ seat-stall-20261030-1712 — Team 0, Team Naya Scorer (?) — 9.0/10 [VERIFIED]
+
+**Task:** Seat stall: 31 queued briefs, 0 claimed (per-brief refusals, no summary)
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED first-hand this tick: receipt exists (4848 B, NOT PHANTOM); 31-brief queue claim present; refusals listed per brief (exit 7 parent-authorship / exit 2 bars), no x-summary in this variant; zero hand-claims, queue left untouched. NOT re-derived live: queue state weeks stale, verdicts cross-checked for internal c
+
+### ✅ seat-stall-20261030-1606 — Team 0, Team Naya Scorer (?) — 9.0/10 [VERIFIED]
+
+**Task:** Seat stall: 31 queued briefs, 0 claimed (per-brief refusals, no summary)
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED first-hand this tick: receipt exists (4678 B, NOT PHANTOM); 31-brief queue claim present; refusals listed per brief (exit 7 parent-authorship / exit 2 bars), no x-summary in this variant; zero hand-claims, queue left untouched. NOT re-derived live: queue state weeks stale, verdicts cross-checked for internal c
+
+### ✅ seat-stall-20261030-1502 — Team 0, Team Naya Scorer (?) — 9.0/10 [VERIFIED]
+
+**Task:** Seat stall: 31 queued briefs, 0 claimed (per-brief refusals, no summary)
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED first-hand this tick: receipt exists (4654 B, NOT PHANTOM); 31-brief queue claim present; refusals listed per brief (exit 7 parent-authorship / exit 2 bars), no x-summary in this variant; zero hand-claims, queue left untouched. NOT re-derived live: queue state weeks stale, verdicts cross-checked for internal c
+
+### ✅ seat-stall-20261030-1356 — Team 0, Team Naya Scorer (?) — 9.0/10 [VERIFIED]
+
+**Task:** Seat stall: 31 queued briefs, 0 claimed (per-brief refusals, no summary)
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED first-hand this tick: receipt exists (5064 B, NOT PHANTOM); 31-brief queue claim present; refusals listed per brief (exit 7 parent-authorship / exit 2 bars), no x-summary in this variant; zero hand-claims, queue left untouched. NOT re-derived live: queue state weeks stale, verdicts cross-checked for internal c
+
+### ✅ seat-stall-20261030-1251 — Team 0, Team Naya Scorer (?) — 9.0/10 [VERIFIED]
+
+**Task:** Seat stall: 31 queued briefs, 0 claimed (per-brief refusals, no summary)
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED first-hand this tick: receipt exists (5093 B, NOT PHANTOM); 31-brief queue claim present; refusals listed per brief (exit 7 parent-authorship / exit 2 bars), no x-summary in this variant; zero hand-claims, queue left untouched. NOT re-derived live: queue state weeks stale, verdicts cross-checked for internal c
+
+### ✅ seat-stall-20261030-1143 — Team 0, Team Naya Scorer (?) — 9.0/10 [VERIFIED]
+
+**Task:** Seat stall: 31 queued briefs, 0 claimed (per-brief refusals, no summary)
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED first-hand this tick: receipt exists (4723 B, NOT PHANTOM); 31-brief queue claim present; refusals listed per brief (exit 7 parent-authorship / exit 2 bars), no x-summary in this variant; zero hand-claims, queue left untouched. NOT re-derived live: queue state weeks stale, verdicts cross-checked for internal c
+
+### ✅ seat-stall-20261030-1038 — Team 0, Team Naya Scorer (?) — 9.0/10 [VERIFIED]
+
+**Task:** Seat stall: 31 queued briefs, 0 claimed (per-brief refusals, no summary)
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED first-hand this tick: receipt exists (4620 B, NOT PHANTOM); 31-brief queue claim present; refusals listed per brief (exit 7 parent-authorship / exit 2 bars), no x-summary in this variant; zero hand-claims, queue left untouched. NOT re-derived live: queue state weeks stale, verdicts cross-checked for internal c
+
+### ✅ seat-stall-20261030-0938 — Team 0, Team Naya Scorer (?) — 9.0/10 [VERIFIED]
+
+**Task:** Seat stall: 31 queued briefs, 0 claimed (per-brief refusals, no summary)
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED first-hand this tick: receipt exists (4481 B, NOT PHANTOM); 31-brief queue claim present; refusals listed per brief (exit 7 parent-authorship / exit 2 bars), no x-summary in this variant; zero hand-claims, queue left untouched. NOT re-derived live: queue state weeks stale, verdicts cross-checked for internal c
+
+### 🟡 gate-stall-20261104-1139 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (3653 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261104-1036 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (3659 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261104-0934 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (3581 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261104-0829 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (3581 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261104-0725 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (3694 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261104-0618 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (3565 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261104-0515 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (3514 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261104-0414 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (3456 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261104-0308 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (30 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (3253 B); 30-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### ✅ seat-stall-20261107-1008 — Team 0, Team Naya Scorer (?) — 9.0/10 [VERIFIED]
+
+**Task:** Seat stall: 31 queued briefs, 0 claimed (29x exit 7, 2x exit 2)
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED first-hand this tick: receipt exists (4897 B, NOT PHANTOM); 31-brief queue claim with refusal breakdown present (29x exit 7 + 2x exit 2); full ORDERING sweep claimed, zero hand-claims, queue left untouched. NOT re-derived live: queue state weeks stale, verdicts cross-checked for internal consistency only. Scor
+
+### ✅ seat-stall-20261107-0905 — Team 0, Team Naya Scorer (?) — 9.0/10 [VERIFIED]
+
+**Task:** Seat stall: 31 queued briefs, 0 claimed (29x exit 7, 2x exit 2)
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED first-hand this tick: receipt exists (4387 B, NOT PHANTOM); 31-brief queue claim with refusal breakdown present (29x exit 7 + 2x exit 2); full ORDERING sweep claimed, zero hand-claims, queue left untouched. NOT re-derived live: queue state weeks stale, verdicts cross-checked for internal consistency only. Scor
+
+### ✅ seat-stall-20261107-0804 — Team 0, Team Naya Scorer (?) — 9.0/10 [VERIFIED]
+
+**Task:** Seat stall: 31 queued briefs, 0 claimed (29x exit 7, 2x exit 2)
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED first-hand this tick: receipt exists (4390 B, NOT PHANTOM); 31-brief queue claim with refusal breakdown present (29x exit 7 + 2x exit 2); full ORDERING sweep claimed, zero hand-claims, queue left untouched. NOT re-derived live: queue state weeks stale, verdicts cross-checked for internal consistency only. Scor
+
+### ✅ seat-stall-20261107-0702 — Team 0, Team Naya Scorer (?) — 9.0/10 [VERIFIED]
+
+**Task:** Seat stall: 31 queued briefs, 0 claimed (29x exit 7, 2x exit 2)
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED first-hand this tick: receipt exists (4390 B, NOT PHANTOM); 31-brief queue claim with refusal breakdown present (29x exit 7 + 2x exit 2); full ORDERING sweep claimed, zero hand-claims, queue left untouched. NOT re-derived live: queue state weeks stale, verdicts cross-checked for internal consistency only. Scor
+
+### ✅ seat-stall-20261107-0553 — Team 0, Team Naya Scorer (?) — 9.0/10 [VERIFIED]
+
+**Task:** Seat stall: 31 queued briefs, 0 claimed (29x exit 7, 2x exit 2)
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED first-hand this tick: receipt exists (4669 B, NOT PHANTOM); 31-brief queue claim with refusal breakdown present (29x exit 7 + 2x exit 2); full ORDERING sweep claimed, zero hand-claims, queue left untouched. NOT re-derived live: queue state weeks stale, verdicts cross-checked for internal consistency only. Scor
+
+### ✅ seat-stall-20261107-0449 — Team 0, Team Naya Scorer (?) — 9.0/10 [VERIFIED]
+
+**Task:** Seat stall: 31 queued briefs, 0 claimed (29x exit 7, 2x exit 2)
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED first-hand this tick: receipt exists (5034 B, NOT PHANTOM); 31-brief queue claim with refusal breakdown present (29x exit 7 + 2x exit 2); full ORDERING sweep claimed, zero hand-claims, queue left untouched. NOT re-derived live: queue state weeks stale, verdicts cross-checked for internal consistency only. Scor
+
+### ✅ seat-stall-20261107-0344 — Team 0, Team Naya Scorer (?) — 9.0/10 [VERIFIED]
+
+**Task:** Seat stall: 31 queued briefs, 0 claimed (29x exit 7, 1x exit 2)
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED first-hand this tick: receipt exists (4696 B, NOT PHANTOM); 31-brief queue claim with refusal breakdown present (29x exit 7 + 1x exit 2); full ORDERING sweep claimed, zero hand-claims, queue left untouched. NOT re-derived live: queue state weeks stale, verdicts cross-checked for internal consistency only. Scor
+
+### ✅ seat-stall-20261107-0239 — Team 0, Team Naya Scorer (?) — 9.0/10 [VERIFIED]
+
+**Task:** Seat stall: 31 queued briefs, 0 claimed (29x exit 7, 2x exit 2)
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED first-hand this tick: receipt exists (4602 B, NOT PHANTOM); 31-brief queue claim with refusal breakdown present (29x exit 7 + 2x exit 2); full ORDERING sweep claimed, zero hand-claims, queue left untouched. NOT re-derived live: queue state weeks stale, verdicts cross-checked for internal consistency only. Scor
+
+### ✅ seat-stall-20261107-0134 — Team 0, Team Naya Scorer (?) — 9.0/10 [VERIFIED]
+
+**Task:** Seat stall: 31 queued briefs, 0 claimed (29x exit 7, 2x exit 2)
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED first-hand this tick: receipt exists (4411 B, NOT PHANTOM); 31-brief queue claim with refusal breakdown present (29x exit 7 + 2x exit 2); full ORDERING sweep claimed, zero hand-claims, queue left untouched. NOT re-derived live: queue state weeks stale, verdicts cross-checked for internal consistency only. Scor
+
+### ✅ seat-stall-20261105-1556 — Team 0, Team Naya Scorer (?) — 9.0/10 [VERIFIED]
+
+**Task:** Seat stall: 31 queued briefs, 0 claimed (28x exit 7, 2x exit 2)
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED first-hand this tick: receipt exists (4586 B, NOT PHANTOM); 31-brief queue claim with refusal breakdown present (28x exit 7 + 2x exit 2); full ORDERING sweep claimed, zero hand-claims, queue left untouched. NOT re-derived live: queue state weeks stale, verdicts cross-checked for internal consistency only. Scor
+
+### ✅ seat-stall-20261105-1455 — Team 0, Team Naya Scorer (?) — 9.0/10 [VERIFIED]
+
+**Task:** Seat stall: 31 queued briefs, 0 claimed (29x exit 7, 2x exit 2)
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED first-hand this tick: receipt exists (4209 B, NOT PHANTOM); 31-brief queue claim with refusal breakdown present (29x exit 7 + 2x exit 2); full ORDERING sweep claimed, zero hand-claims, queue left untouched. NOT re-derived live: queue state weeks stale, verdicts cross-checked for internal consistency only. Scor
+
+### ✅ seat-stall-20261105-1348 — Team 0, Team Naya Scorer (?) — 9.0/10 [VERIFIED]
+
+**Task:** Seat stall: 31 queued briefs, 0 claimed (29x exit 7, 2x exit 2)
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED first-hand this tick: receipt exists (4214 B, NOT PHANTOM); 31-brief queue claim with refusal breakdown present (29x exit 7 + 2x exit 2); full ORDERING sweep claimed, zero hand-claims, queue left untouched. NOT re-derived live: queue state weeks stale, verdicts cross-checked for internal consistency only. Scor
+
+### ✅ seat-stall-20261104-1833 — Team 0, Team Naya Scorer (?) — 9.0/10 [VERIFIED]
+
+**Task:** Seat stall: 31 queued briefs, 0 claimed (29x exit 7, 2x exit 2)
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED first-hand this tick: receipt exists (4130 B, NOT PHANTOM); 31-brief queue claim with refusal breakdown present (29x exit 7 + 2x exit 2); full ORDERING sweep claimed, zero hand-claims, queue left untouched. NOT re-derived live: queue state weeks stale, verdicts cross-checked for internal consistency only. Scor
+
+### ✅ seat-stall-20261104-1203 — Team 0, Team Naya Scorer (?) — 9.0/10 [VERIFIED]
+
+**Task:** Seat stall: 31 queued briefs, 0 claimed (29x exit 7, 2x exit 2)
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED first-hand this tick: receipt exists (4531 B, NOT PHANTOM); 31-brief queue claim with refusal breakdown present (29x exit 7 + 2x exit 2); full ORDERING sweep claimed, zero hand-claims, queue left untouched. NOT re-derived live: queue state weeks stale, verdicts cross-checked for internal consistency only. Scor
+
+### ✅ seat-stall-20261031-1750 — Team 0, Team Naya Scorer (?) — 9.0/10 [VERIFIED]
+
+**Task:** Seat stall: 31 queued briefs, 0 claimed (29x exit 7, 2x exit 2)
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED first-hand this tick: receipt exists (4032 B, NOT PHANTOM); 31-brief queue claim with refusal breakdown present (29x exit 7 + 2x exit 2); full ORDERING sweep claimed, zero hand-claims, queue left untouched. NOT re-derived live: queue state weeks stale, verdicts cross-checked for internal consistency only. Scor
+
+### 🟡 gate-stall-20261113-0254 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (30 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (6261 B); 30-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261113-0152 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (30 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (6153 B); 30-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261113-0044 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (30 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5009 B); 30-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261112-2339 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (30 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5009 B); 30-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261112-2235 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (30 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5043 B); 30-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261112-2129 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (30 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5285 B); 30-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261112-2025 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (30 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4988 B); 30-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261112-1920 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (30 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4806 B); 30-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261112-1815 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (30 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4690 B); 30-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261112-1714 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (30 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4668 B); 30-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261112-1609 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (30 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5035 B); 30-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261112-1503 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (30 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4878 B); 30-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261112-1400 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (29 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4719 B); 29-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261112-1243 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (29 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4719 B); 29-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261112-1138 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (29 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4720 B); 29-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261112-1038 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (29 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4853 B); 29-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261112-0933 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (29 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5046 B); 29-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261112-0830 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (28 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4457 B); 28-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261112-0726 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (28 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4458 B); 28-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261112-0618 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (28 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4701 B); 28-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261112-0514 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (28 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4527 B); 28-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261112-0409 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (28 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4527 B); 28-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261112-0305 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (28 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4528 B); 28-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261112-0158 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (28 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4527 B); 28-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261112-0054 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (28 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4528 B); 28-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261111-2133 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (27 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4774 B); 27-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261111-2003 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (27 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4928 B); 27-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261111-1859 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (27 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4823 B); 27-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261111-1754 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (30 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5063 B); 30-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261111-1648 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (30 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5594 B); 30-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261111-1545 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (30 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5093 B); 30-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261111-1440 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (30 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5404 B); 30-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261111-1333 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (30 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5890 B); 30-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261111-1228 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (30 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5446 B); 30-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261111-1123 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (30 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (6080 B); 30-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261111-1020 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (30 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (6293 B); 30-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261111-0915 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (30 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (6109 B); 30-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261111-0810 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (30 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (6106 B); 30-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261111-0705 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (30 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (6329 B); 30-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261111-0602 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (30 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (6681 B); 30-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261111-0500 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (30 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5635 B); 30-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261111-0358 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (30 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5725 B); 30-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261111-0253 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (30 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5395 B); 30-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261111-0153 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (30 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4872 B); 30-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261111-0048 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (30 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4770 B); 30-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261110-2343 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (30 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4808 B); 30-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261110-2241 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (30 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5282 B); 30-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261110-2133 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (30 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4707 B); 30-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261110-2030 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (30 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4866 B); 30-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261110-1926 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (30 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4776 B); 30-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261110-1818 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (30 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4872 B); 30-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261110-1716 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (30 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4822 B); 30-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261110-1611 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (30 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4822 B); 30-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261110-1507 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (30 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4854 B); 30-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261110-1404 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (30 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4902 B); 30-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261110-1301 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (30 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4902 B); 30-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261110-1157 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (30 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5125 B); 30-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261110-1128 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (30 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (3517 B); 30-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261110-1009 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (3285 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261110-0903 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (3278 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261110-0735 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (3280 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261110-0619 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4865 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261110-0515 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4865 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261110-0414 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5442 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261110-0308 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5057 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261110-0205 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5703 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261110-0058 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5030 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261109-2353 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5260 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261109-2248 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5253 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261109-2148 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5155 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261109-2045 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5144 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261109-1944 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5137 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261109-1838 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5130 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261109-1736 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5138 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261109-1635 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5136 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261109-1531 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5130 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261109-1425 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5462 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261109-1318 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (6086 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261109-1218 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5955 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261109-1113 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5948 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261109-1010 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5519 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261109-0903 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5469 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261109-0805 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5222 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261109-0658 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5152 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261109-0553 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5407 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261109-0438 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5235 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261109-0333 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5224 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261109-0228 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5498 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261109-0123 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5835 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261109-0022 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5592 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261108-2320 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5226 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261108-2215 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5429 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261108-2109 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5843 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261108-2007 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5805 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261108-1900 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5054 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261108-1753 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4926 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261108-1655 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4939 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261108-1548 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5001 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261108-1447 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5350 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261108-1342 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5939 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261108-1240 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5133 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261108-1133 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5123 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261108-1032 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5226 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261108-0930 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4905 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261108-0830 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4578 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261108-0725 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4952 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261108-0623 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4798 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261108-0518 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4803 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261108-0418 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4730 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261108-0313 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4946 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261108-0210 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4615 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261108-0105 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4606 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261107-2359 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4871 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261107-2255 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4705 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261107-2153 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4705 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261107-2049 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4705 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261107-1944 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4705 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261107-1839 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4705 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261107-1735 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4947 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261107-1110 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4387 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261107-0114 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4806 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261107-0009 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4672 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261106-2305 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4582 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261106-2200 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4560 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261106-2056 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4575 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261106-1955 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4575 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261106-1851 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4575 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261106-1745 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4600 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261106-1640 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4696 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261106-1538 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4900 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261106-1434 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4713 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261106-1331 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4631 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261106-1226 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4634 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261106-1119 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4634 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261106-1018 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4673 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261106-0917 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4673 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261106-0810 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4760 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261106-0706 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4961 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261106-0603 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4768 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261106-0501 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4582 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261106-0409 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4761 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261106-0303 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4524 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261106-0243 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4263 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261106-0138 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4255 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261106-0035 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4255 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261105-2329 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4496 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261105-2223 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4904 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261105-2121 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5366 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261105-2013 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4670 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261105-1908 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4791 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261105-1805 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4791 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261105-1703 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4721 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261104-2243 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4747 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261104-2143 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4178 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261104-2039 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4105 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261104-1938 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4141 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261104-1728 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4211 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261104-1625 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4239 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261104-1518 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4332 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261104-1415 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4835 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261104-1312 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5237 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261104-0203 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4719 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261104-0100 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4674 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261103-2358 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4713 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261103-2254 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4712 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261103-2153 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4084 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261103-2048 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4363 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261103-1944 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4094 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261103-1839 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4045 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261103-1733 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4036 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261103-1629 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4008 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261103-1526 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4063 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261103-1418 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (3945 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261103-1316 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (3942 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261103-1215 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (3942 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261103-1108 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (3942 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261103-1005 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (3942 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261103-0859 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4018 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261103-0753 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (3951 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261103-0648 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (3942 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261103-0543 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (3952 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261103-0443 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (3950 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261103-0343 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (3953 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261103-0239 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (3953 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261103-0135 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (3953 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261103-0030 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (3953 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261102-2329 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (3953 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261102-2224 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (3953 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261102-2120 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (3953 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261102-2014 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (3953 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261102-1910 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (3953 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261102-1804 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4033 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261102-1701 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (3817 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261102-1552 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (3745 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261102-1441 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5283 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261102-1333 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5525 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261102-1231 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4982 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261102-1125 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5264 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261102-1020 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5091 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261102-0913 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5087 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261102-0813 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5125 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261102-0708 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5118 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261102-0603 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5572 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261102-0500 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5219 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261102-0359 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5257 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261102-0255 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5533 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261102-0150 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5617 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261102-0045 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4760 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261101-2340 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4896 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261101-2233 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4787 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261101-2128 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4461 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261101-2025 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4302 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261101-1924 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4176 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261101-1823 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4743 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261101-1719 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4891 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261101-1616 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5380 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261101-1514 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4729 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261101-1410 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4673 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261101-1303 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4553 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261101-1202 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4561 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261101-1100 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4561 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261101-0955 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4552 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261101-0854 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4552 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261101-0748 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4544 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261101-0644 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4544 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261101-0539 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4568 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261101-0437 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4862 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261101-0335 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4761 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261101-0229 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4854 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261101-0126 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4647 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261101-0119 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4292 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261101-0019 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4747 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261031-2316 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4785 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261031-2211 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4634 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261031-2103 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4631 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261031-2000 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4631 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261031-1856 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4768 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261030-0835 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5107 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261030-0729 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5019 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261030-0623 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (6175 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261030-0519 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (6172 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261030-0414 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5926 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261030-0311 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (6117 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261030-0210 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5873 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261030-0105 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (6050 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261030-0004 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5623 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261029-2301 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5637 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261029-2159 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5465 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261029-2057 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5685 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261029-1950 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5347 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261029-1849 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4999 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261029-1746 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5044 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261029-1641 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5548 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261029-1536 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4862 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261029-1430 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4843 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261029-1327 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4843 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261029-1218 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4843 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261029-1118 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4927 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261029-1011 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4704 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261029-0908 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4703 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261029-0803 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4704 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261029-0658 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4704 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261029-0554 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5141 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261029-0449 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (6024 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261029-0349 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5014 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261029-0246 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4975 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261029-0145 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4954 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261029-0039 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4883 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261028-2334 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4897 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261028-2228 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5030 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261028-2125 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (5074 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261028-2021 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4940 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261028-1915 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4775 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261028-1814 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4726 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261028-1710 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4753 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261028-1607 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4722 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261028-1505 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4740 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261028-1402 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4747 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261028-1256 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4694 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261028-1151 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4694 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261028-1046 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (4676 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261028-0944 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (7695 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261028-0839 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (7680 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261028-0734 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (7158 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261028-0630 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (7095 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261028-0529 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (7135 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261028-0429 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (7141 B); 31-brief claim present; refusal classes present (exit 7 parent-authorship / exit 2 bars); prior-sweep delta section present; no branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shi
+
+### 🟡 gate-stall-20261028-0328 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (7035 B, same template family as scored siblings); 31-brief claim present; hourly chain position consistent with 02:25 predecessor. No branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shippe
+
+### 🟡 gate-stall-20261028-0225 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (7035 B, same template family as scored siblings); 31-brief claim present; hourly chain position consistent with 01:21 predecessor. No branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shippe
+
+### 🟡 gate-stall-20261028-0121 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (7045 B, same template family as scored siblings); 31-brief claim present; hourly chain position consistent with 00:15 predecessor. No branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shippe
+
+### 🟡 gate-stall-20261028-0015 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (7044 B, same template family as scored siblings); 31-brief claim present; hourly chain position consistent with 23:14 predecessor. No branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shippe
+
+### 🟡 gate-stall-20261027-2314 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (7018 B, same template family as scored siblings); 31-brief claim present; hourly chain position consistent with 22:08 predecessor. No branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shippe
+
+### 🟡 gate-stall-20261027-2208 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (7031 B, same template family as scored siblings); 31-brief claim present; hourly chain position consistent with 21:03 predecessor. No branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shippe
+
+### 🟡 gate-stall-20261027-2103 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (7031 B, same template family as scored siblings); 31-brief claim present; hourly chain position consistent with 19:58 predecessor. No branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shippe
+
+### 🟡 gate-stall-20261027-1958 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (7334 B, same template family as scored siblings); 31-brief claim present; hourly chain position consistent with 18:54 predecessor. No branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shippe
+
+### 🟡 gate-stall-20261027-1854 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (6714 B, same template size as scored siblings); 31-brief claim present; hourly chain position consistent with 17:50 predecessor. No branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shipped.
+
+### 🟡 gate-stall-20261027-1750 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists (6650 B, same template size as scored siblings); 31-brief claim present; hourly chain position consistent with 16:44 predecessor. No branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shipped.
+
+### 🟡 gate-stall-20261027-1644 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt read in full and diffed against gate-stall-20261027-1538.md - near-identical template, only timestamps/quota/prior-sweep reference differ; 31 briefs, all refused; prior sweep cited as 15:38 receipt (this batch); queue unchanged, no claim. No branch/SHA artifacts cited - nothing remote to verify. Score
+
+### 🟡 gate-stall-20261027-1538 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt read in full; 31 briefs evaluated in ordering order, all refused (29 exit 7 parent-authorship + stamped/routing bars); prior sweep 14:36 receipt is scored (gate-stall-20261027-1436.md); queue left unchanged, no file claimed or moved; cap honored (~61 min since prior). No branch/SHA artifacts cited - n
+
+### 🟡 gate-stall-20261202-1705 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, 29 refused exit 7 + 2 exit 2 routing-barred)
+
+**Evidence:** FRESH WINDOW. Verified: attempt log claim-sweeps/claim-sweep-20261202-0903.log exists, SHA-256 9dc41aa5... matches receipt exactly; prior receipt gate-stall-20261202-1559.md exists; queue verified 31 briefs now. Score 7.5. Why not 9.5: zero lane work delivered by design - a correctly-executed stall, not value shipped; receipt itself states zero new
 
 ### 🟡 gate-stall-20261027-1436 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
 
