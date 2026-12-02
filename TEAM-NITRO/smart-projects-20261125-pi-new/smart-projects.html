@@ -3725,13 +3725,24 @@ function spSaveHomeNote(){
   var st=document.getElementById('sp-home-note-status');
   if(!nut){ st.textContent='Write the nutshell first — one line.'; return; }
   if(!body){ st.textContent='Write the note itself.'; return; }
+  var draft={nut:nut, body:body, state:SP_HOME_NOTE_STATE||'in-motion', t:Date.now()};
   var list=spHomeNotes();
-  list.push({nut:nut, body:body, state:SP_HOME_NOTE_STATE||'in-motion', t:Date.now()});
+  list.push(draft);
   spSaveHomeNotes(list);
   document.getElementById('sp-home-nut').value='';
   document.getElementById('sp-home-body').value='';
-  st.textContent='Note saved on this device — it files into your project the moment you create it.';
+  st.textContent='Saving to the system\u2026';
   spRenderHomeMinis();
+  post('/naya_notes', {owner_alias:ME, title:'[Project] '+nut, body:body}).then(function(){
+    var ds=spHomeNotes(); var ix=-1;
+    ds.forEach(function(x, i){ if(x.t===draft.t && x.nut===draft.nut) ix=i; });
+    if(ix!==-1){ ds.splice(ix,1); spSaveHomeNotes(ds); }
+    st.textContent='Filed into the system — it is in your notes now, on any device.';
+    if(typeof spLoadHomeLiveNotes==='function') spLoadHomeLiveNotes(); else spRenderHomeMinis();
+  }).catch(function(){
+    st.textContent='Saved on this device — the system copy did not go through. Check your connection; it files into your project when you create it.';
+    spRenderHomeMinis();
+  });
 }
 function spOpenHomeNoteView(draftIdx, liveNote){
   var isDraft=draftIdx!==null && draftIdx!==undefined;
@@ -5764,3 +5775,41 @@ body.sp-deck-on #top.gr-stage{padding-top:8px!important}
 </script>
 </body>
 </html>
+
+<!-- PI-FIX23 seam (appended, wins by order) -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Jost:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Marcellus&display=swap" rel="stylesheet" />
+<style id="pi-fix23-css">
+/* PI-FIX23 item 4 — the round-1 eye's three sub-17px spots, to exactly 17px.
+   Brand BUTTON (computed 13.3333px — fix20 raised its inner text, not the
+   button itself), the install BAR container (font shorthand 14px), and the
+   ALL PROJECTS label (.pj-back, 14.5px). Nothing else is sized here. */
+.naya-brand{font-size:17px !important}
+#naya-inst,#naya-inst .naya-inst-bar{font-size:17px !important}
+.pj-back{font-size:17px !important}
+</style>
+<script id="pi-fix23-js">
+/* PI-FIX23 item 1 — the top-centre brand N and the top bar's Hub back-link
+   pointed at the expired nayanet.live parked page. Both now land on the
+   family's live Hub. Capture phase: this listener runs before the brand's
+   own click listener and before the back-link's default jump. */
+(function(){
+  var DEST='https://nayanet.app/hub#/hub';
+  function fixBack(){
+    var a=document.querySelector('.naya-hub-back');
+    if(a && a.getAttribute('href')!=='https://nayanet.app/hub#/hub') a.href=DEST;
+  }
+  document.addEventListener('click', function(e){
+    var t=e.target;
+    if(!t || !t.closest) return;
+    if(t.closest('.naya-brand') || t.closest('.naya-hub-back')){
+      e.preventDefault(); e.stopPropagation();
+      location.href=DEST;
+    }
+  }, true);
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', fixBack);
+  else fixBack();
+  var n=0, iv=setInterval(function(){ fixBack(); if(++n>40) clearInterval(iv); }, 250);
+})();
+</script>
