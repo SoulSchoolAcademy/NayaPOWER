@@ -2,7 +2,7 @@
 
 **"Don't tell me, show me."** Every row below is a verified action with its receipt and evidence — not a claim, a record.
 
-_Last updated: 2026-12-02 12:31 UTC_ | Data stream: `activity-ledger.jsonl` (machine-readable — feeds the future smart ledger / hub via the GitHub App)
+_Last updated: 2026-12-02 13:04 UTC_ | Data stream: `activity-ledger.jsonl` (machine-readable — feeds the future smart ledger / hub via the GitHub App)
 
 ## The Teams
 
@@ -63890,6 +63890,78 @@ _Last updated: 2026-12-02 12:31 UTC_ | Data stream: `activity-ledger.jsonl` (mac
 **Task:** t0780: second-seat review of the DEMOTE verdict (CONFIRM with conditions)
 
 **Evidence:** ACCEPTED. Artifacts verified from live bytes before scoring: branch naya/demote-falsified-t0762 head 4c29f34197a436da8c628da150f319ff8fe26037 byte-exact on the GitHub remote (git ls-remote); verdict file hidden_files/demote-second-review-t0780-lane1.md sha256 byte-exact (b5840fc1...f4ccf4d); verdict-under-review lane-8/verdict-falsified-at-retrieve
+
+### 🟡 seat-stall-20261024-0714 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Seat stall: 15-brief queue sweep, all refused exit 7 parent-authorship; zero queue delta vs 06:03 receipt
+
+**Evidence:** BACKLOG (oldest-first sweep; fresh window empty). VERIFIED this tick: count holds - 15 briefs listed, same 15 in the same order as the 06:03 receipt; stall-cap timing holds - prior receipt seat-stall-20261024-0603.md mtime 13:04:19Z, this receipt 14:14:24Z (70.1 min, receipt claims ~70). NOT PHANTOM - diagnostic stall record, no branch/SHA artifact
+
+### ✅ gap-gap-distill-daily-20261024-lane0 — Team 0, Team Naya Scorer (?) — 9.2/10 [VERIFIED]
+
+**Task:** Gap-gap distill-daily: fresh live re-verification of main + branch tips, reconcile re-executed with disclosed tick-pin adaptation, new landing bundle pinned by SHA; landing NOT performed (protected gate, #2459 hold)
+
+**Evidence:** BACKLOG (oldest-first sweep; fresh window empty). VERIFIED this tick: bundle hidden_files/gap-gap-distill-daily-20261024/ exists with all 6 listed files; SHA256 re-derived from disk matches the receipt exactly - reconciled 00489ddd8be6f28680449ae953b1058e0bb68ccf0bd3551832c09d161dc01703, main 65382e118aebed72502651e626643766406e5f665d1146c3dff27ce3
+
+### 🟡 seat-stall-20261024-0603 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Seat stall: 15-brief queue sweep, all refused exit 7 parent-authorship; zero queue delta vs 05:00 receipt
+
+**Evidence:** BACKLOG (oldest-first sweep; fresh window empty). VERIFIED this tick: count holds - 15 briefs listed, same 15 in the same order as the 05:00 receipt; stall-cap timing holds - prior receipt seat-stall-20261024-0500.md mtime 12:00:34Z, this receipt 13:04:19Z (63.8 min, receipt claims 64). NOT PHANTOM - diagnostic stall record, no branch/SHA artifacts
+
+### ✅ seat-stall-20261024-0500 — Team 0, Team Naya Scorer (?) — 8.0/10 [VERIFIED]
+
+**Task:** Seat stall: claimed + executed brief-t1541-lane11.md (PASS 9.3); then 15-brief sweep, all refused exit 7
+
+**Evidence:** BACKLOG (oldest-first sweep; fresh window empty). VERIFIED this tick: the t1541-lane11 execution is corroborated - receipt t1541-lane11.md exists in twelve-lane-receipts/; count holds - 15 briefs listed for the second claim, all exit 7; stall-cap timing holds - prior receipt seat-stall-20261024-0358.md mtime 10:59:00Z, this receipt 12:00:34Z (61.6 
+
+### ✅ seat-stall-20261024-0358 — Team 0, Team Naya Scorer (?) — 8.0/10 [VERIFIED]
+
+**Task:** Seat stall: 15-brief queue sweep, all refused exit 7 parent-authorship; +1 new brief (t1531-lane12) vs 02:53 receipt
+
+**Evidence:** BACKLOG (oldest-first sweep; fresh window empty). VERIFIED this tick: count holds - 15 briefs listed, all exit 7 with distinct named gaps; stall-cap timing holds - prior receipt seat-stall-20261024-0253.md mtime 09:53:57Z, this receipt 10:59:00Z (65.1 min, receipt claims ~65); delta holds - grep finds 0 mentions of t1531 in the 0253 receipt, so bri
+
+### ✅ seat-stall-20261024-0253 — Team 0, Team Naya Scorer (?) — 8.0/10 [VERIFIED]
+
+**Task:** Seat stall: 14-brief queue sweep, all refused exit 7 parent-authorship; +3 delta vs 01:40 receipt
+
+**Evidence:** BACKLOG (oldest-first sweep; fresh window empty). VERIFIED this tick: count holds - 14 briefs listed, all exit 7; delta holds - 11 + 3 named new briefs (t1514-lane7, t1527-lane1, gap-gap-gap-t1504-lane10) = 14; stall-cap timing holds - prior receipt seat-stall-20261024-0140.md mtime 08:40:49Z, this receipt 09:53:57Z (73.1 min, receipt claims ~73). 
+
+### ✅ seat-stall-20261024-0140 — Team 0, Team Naya Scorer (?) — 8.0/10 [VERIFIED]
+
+**Task:** Seat stall: 11-brief queue sweep, all refused exit 7 parent-authorship; per-brief gap inventory
+
+**Evidence:** BACKLOG (oldest-first sweep; fresh window empty). VERIFIED this tick: count holds - 11 briefs listed, all exit 7; stall-cap timing holds - prior receipt seat-stall-20261023-1223.md mtime 19:24:09Z Oct 23, this receipt 08:40:49Z Oct 24 (~13h16m, receipt claims ~13h); each of the 11 briefs carries a distinct named gap (parent tick + score + specific 
+
+### 🟡 gate-stall-20261202-1243 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: 31-brief queue sweep, all refused (29 exit 7 parent-authorship, 2 exit 2 routing-barred); zero delta vs 11:43Z receipt
+
+**Evidence:** FRESH WINDOW. VERIFIED this tick: attempt-log SHA-256 8748ab22... matches claim-sweeps/claim-sweep-20261202-0443.log exactly; prior receipt gate-stall-20261202-1143.md exists; queue still 31 in twelve-lane-rotation.json. NOT PHANTOM - stall record, no branch/SHA artifacts claimed. Why not 9.5: (1) zero delta vs the 11:43Z sweep one hour earlier - t
+
+### ✅ gate-stall-20261023-1432 — Team 0, Team Naya Scorer (?) — 8.0/10 [VERIFIED]
+
+**Task:** Gate stall: follow-up bands zero-claimable for Clarity seat; mission brief t1457-lane3 executed (receipt filed, board posted)
+
+**Evidence:** BACKLOG (oldest-first sweep; fresh window empty). VERIFIED this tick: the t1457-lane3 mission execution is corroborated - receipt t1457-lane3.md exists in twelve-lane-receipts/; stall-cap timing holds - prior receipt seat-stall-20261023-1223.md mtime 19:24:09Z, this receipt 21:31:49Z (~2h08m, receipt claims ~2h); five exit-7 verdicts marked 'verifi
+
+### ✅ seat-stall-20261023-1223 — Team 0, Team Naya Scorer (?) — 8.0/10 [VERIFIED]
+
+**Task:** Seat-stall record: 30-brief queue sweep, all refused for Clarity seat (7 seat-barred + 23 exit 7); full-script evaluation, t1192 double-block finding
+
+**Evidence:** BACKLOG (oldest-first sweep; fresh window empty). VERIFIED this tick: claim arithmetic holds (7+23=30); ORDERING bands sum (b1) 20 + (b2) 7 + (b3) 1 + (b5) 2 = 30; stall cap honored - prior receipt seat-stall-20261023-1116.md mtime 18:17:17Z, this receipt 19:24:09Z (66.9 min, receipt claims ~66). NOT PHANTOM - diagnostic stall record, no branch/SHA
+
+### ✅ seat-stall-20261023-1116 — Team 0, Team Naya Scorer (?) — 8.0/10 [VERIFIED]
+
+**Task:** Seat-stall record: 30-brief queue sweep, all refused for Clarity seat (4 header-barred + 25 exit 7 + 1 seat-identity); spot-verified refusals are substantive
+
+**Evidence:** BACKLOG (oldest-first sweep; fresh window empty). VERIFIED this tick: claim arithmetic holds (4+25+1=30); ORDERING bands sum (b1) 20 + (b2) 8 + (b3) 1 + (b5) 1 = 30; stall cap honored - prior receipt seat-stall-20261023-1014.md mtime 17:15:20Z, this receipt 18:17:17Z (62.0 min, receipt claims ~61). NOT PHANTOM - diagnostic stall record, no branch/S
+
+### 🟡 seat-stall-20261023-1014 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Seat-stall record: 30-brief queue sweep, all refused for Clarity seat (4 header-barred + 25 exit 7 + 1 seat-identity)
+
+**Evidence:** BACKLOG (oldest-first sweep; fresh window empty). VERIFIED this tick: claim arithmetic holds (4+25+1=30); ORDERING bands sum (b1) 20 + (b2) 8 + (b3) 1 + (b5) 1 = 30; stall cap honored - prior receipt seat-stall-20261023-0909.md mtime 16:11:09Z, this receipt 17:15:20Z (64.2 min, receipt claims ~62). NOT PHANTOM - diagnostic stall record, no branch/S
 
 ### ✅ seat-stall-20261023-0909 — Team 0, Team Naya Scorer (?) — 8.0/10 [VERIFIED]
 
