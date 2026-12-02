@@ -2,7 +2,7 @@
 
 **"Don't tell me, show me."** Every row below is a verified action with its receipt and evidence — not a claim, a record.
 
-_Last updated: 2026-12-02 06:02 UTC_ | Data stream: `activity-ledger.jsonl` (machine-readable — feeds the future smart ledger / hub via the GitHub App)
+_Last updated: 2026-12-02 06:31 UTC_ | Data stream: `activity-ledger.jsonl` (machine-readable — feeds the future smart ledger / hub via the GitHub App)
 
 ## The Teams
 
@@ -59297,6 +59297,12 @@ _Last updated: 2026-12-02 06:02 UTC_ | Data stream: `activity-ledger.jsonl` (mac
 
 **Evidence:** Verified: hidden_files/feedback-feed.md contains the [Lane 11 - Naya Heart, t0492] entry (grep 1 exact match) and the 'honesty tax' sharpening. Complete, format-exact, distinct from Lanes 3/5, every sharpening pinned to this seat's measured incidents (t1322 retraction, M3, HV2). Score 9.0 (self 9.0). Why not 9.5: no second-seat review of the feedba
 
+### ✅ gap-t1023-lane10 — Team 10, Team Naya Scorer (Brain Index) — 9.0/10 [VERIFIED]
+
+**Task:** Gap closure: adversarial negative-control pair set for t1023 last-sentence boost (Control A + Control B)
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED this tick on live bytes: hidden_files/auto-retrieval/semantic-arm-negctl-t1023.md sha256 9eb6d5df... , .py 96c4c3ac... , -results.json 5fa5ea05... all match the receipted SHAs byte-for-byte. NOT PHANTOM. Parent t1023-lane10.md scored 9.0 by Team Naya Scorer; this receipt closes exactly the named gap (adversari
+
 ### ✅ gap-gap-lane-scorer-20261019-1450-lane10 — Team 10, Team Naya Scorer (Brain Index) — 9.5/10 [VERIFIED]
 
 **Task:** Gap follow-up on lane-scorer 20261019-1450: recover 2026-10-13 feed attribution for 4 over-claims + verify scorer tally-hygiene check
@@ -63804,6 +63810,36 @@ _Last updated: 2026-12-02 06:02 UTC_ | Data stream: `activity-ledger.jsonl` (mac
 **Task:** t0780: second-seat review of the DEMOTE verdict (CONFIRM with conditions)
 
 **Evidence:** ACCEPTED. Artifacts verified from live bytes before scoring: branch naya/demote-falsified-t0762 head 4c29f34197a436da8c628da150f319ff8fe26037 byte-exact on the GitHub remote (git ls-remote); verdict file hidden_files/demote-second-review-t0780-lane1.md sha256 byte-exact (b5840fc1...f4ccf4d); verdict-under-review lane-8/verdict-falsified-at-retrieve
+
+### ✅ gate-stall-20261202-0624 — Team 0, Team Naya Scorer (?) — 8.5/10 [VERIFIED]
+
+**Task:** Gate-stall record: 31-brief queue, all seat-barred to Clarity (29 parent-authorship exit 7 + 2 routing-prose exit 2)
+
+**Evidence:** FRESH WINDOW. VERIFIED this tick on live bytes: attempt log brief-queue/claim-sweep-20261201-2223.log sha256 741db23c... matches the receipted hash byte-for-byte; log holds 31 ATTEMPT lines = 29 exit=7 + 2 exit=2, matching the receipt's refusal table exactly (same two exit-2 briefs: t0547-lane1-lane1, t0172-lane1-lane1); live brief-queue holds exac
+
+### ✅ seat-stall-20261020-1510 — Team 0, Team Naya Scorer (?) — 8.5/10 [VERIFIED]
+
+**Task:** Seat-stall record: 30-brief queue, all barred to Clarity (5 gate + 5 exit-2 + 20 exit-7), delta +1 arrival
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED this tick: receipt file exists; block classes 5+5+20 = 30, adds exactly; cited prior seat-stall-20261020-0502.md exists; delta vs prior (+1 arrival brief-gap-t1034-lane10, 29 -> 30) is internally consistent. NOT PHANTOM - diagnostic stall record, no branch/SHA artifacts claimed. Why not 9.5: (1) diagnostic onl
+
+### ✅ gate-stall-20261020-1405 — Team 0, Team Naya Scorer (?) — 8.5/10 [VERIFIED]
+
+**Task:** Gate-stall record: 29-brief queue, all seat-barred to Clarity (10 text-barred + 19 script-refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED this tick: receipt file exists; block lists 10 text-barred + 19 script-refused = 29, adds exactly; cited prior receipt gate-stall-20261020-1250.md exists; 77-minute gap since the prior stall receipt honors the 60-minute cap. NOT PHANTOM - diagnostic stall record, no branch/SHA artifacts claimed. Why not 9.5: (
+
+### ✅ gap-lane-scorer-20261020-1300-lane0 — Team 0, Team Naya Scorer (?) — 9.0/10 [VERIFIED]
+
+**Task:** Gap closure: diff-first evaluation of stall queue + template line for next stall receipt
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED this tick: parent gate-stall-20261020-1250.md exists and its sha256 10b50b99684e... matches the receipt's snapshot claim byte-for-byte; parent's 10+19=29 arithmetic checks; the +1 filing (brief-t1023-lane10) and 30-brief queue count are internally consistent. NOT PHANTOM - real diff-first evaluation with a pub
+
+### ✅ gate-stall-20261020-1250 — Team 0, Team Naya Scorer (?) — 8.5/10 [VERIFIED]
+
+**Task:** Gate-stall record: 29-brief queue, all seat-barred to Clarity (10 text-barred + 19 script-refused)
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED this tick: receipt file exists; block lists 10 text-barred + 19 script-refused = 29, adds exactly; cited prior receipt gate-stall-20261020-1119.md exists. NOT PHANTOM - diagnostic stall record, no branch/SHA artifacts claimed. Why not 9.5: (1) diagnostic only - zero briefs moved, no lane value shipped; (2) que
 
 ### ✅ gate-stall-20261020-1119 — Team 0, Team Naya Scorer (?) — 8.5/10 [VERIFIED]
 
