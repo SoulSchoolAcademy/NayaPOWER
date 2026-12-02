@@ -10962,4 +10962,138 @@ new MutationObserver(caps).observe(document.documentElement, {childList:true, su
   }, 350);
 })();
 </script>
+<style id="fxp6-20261201-css">
+/* fxp6-20261201 — Mail Lane PRESENTATION P6 (top-three, bars, sidebars).
+   Harvested from THE NAYA CODE — Naya_Code_Set__3.html per HARVEST-PLAN
+   P6. S13 .side-boards CSS (lines 1938-1955, sha256 9b1cfd15…) lands
+   VERBATIM below; no harvested byte is edited. S14 .hub-bar is SKIPPED
+   BY NAME: this page has no bottom bar (census in MAKER-REPORT-P6 —
+   .nm-onebar occurs 0 times in the DOM; the bar was removed by design
+   in an earlier round), and the brief forbids inventing the element.
+   The seams follow the verbatim span. */
+  .clickin[hidden]{display:none}
+  /* THE SIDEBAR BOARDS — harvested from the Ultimate Intelligent Block
+     file's YOUR WORLD sidebar (Hub___Ultimate_Intelligent_Block.html ·
+     d9ff8a1f…): .nav-row + .ball + .marbleflow + .bdg and its palette,
+     scoped. The file's final cascade state: 44px balls in the rows, the
+     checkered rim-chase ::before at opacity .45, the sheen sweep off,
+     the ball pulse off, marble flow at the file's slow 240s. */
+  .btnset .side-boards{display:grid;gap:12px;max-width:300px;--purple:#7d00e6;--purple-glow:rgba(125,0,230,.72);--blue:#245bff;--blue-glow:rgba(36,91,255,.78);--green:#009e57;--green-glow:rgba(0,158,87,.72);--gold:#eda900;--gold-glow:rgba(237,169,0,.72);--orange:#f04e00;--orange-glow:rgba(240,78,0,.72);--red:#e0001a;--red-glow:rgba(224,0,26,.72)}
+  .btnset .side-boards .nav-row{--c:var(--purple);--cg:var(--purple-glow);display:inline-flex;align-items:center;justify-content:flex-start;gap:10px;cursor:pointer;background:linear-gradient(180deg, color-mix(in srgb,var(--c) 26%, #0a0a0e 74%) 0%, #0c0c10 55%, #050607 100%);color:#fff;border:1.5px solid var(--c);border-radius:16px;font-weight:800;letter-spacing:.04em;box-shadow:0 10px 20px rgba(0,0,0,.84), 0 14px 20px -10px var(--cg), inset 0 1px 0 rgba(255,255,255,.20), inset 0 -6px 12px rgba(0,0,0,.55);text-shadow:0 2px 0 rgba(0,0,0,.85);text-decoration:none;width:100%;padding:10px 16px 10px 10px;font-size:17px;min-height:52px;position:relative;overflow:hidden;font-family:inherit;transition:transform .38s cubic-bezier(.34,1.56,.64,1), box-shadow .3s ease, background .25s ease}
+  .btnset .side-boards .nav-row::before{content:""; position:absolute; inset:0; border-radius:inherit; padding:2px; pointer-events:none; z-index:2;background:repeating-conic-gradient(from 0deg, rgba(201,204,210,.95) 0deg 5deg, rgba(11,11,14,.95) 5deg 10deg), conic-gradient(from 210deg, rgba(255,255,255,.55), rgba(120,124,134,.4) 30%, rgba(255,255,255,.55) 55%, rgba(40,42,48,.45) 80%, rgba(255,255,255,.55));-webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);mask-composite:exclude;opacity:.45}
+  .btnset .side-boards .nav-row:hover{transform:translateY(-3px);background:linear-gradient(180deg, color-mix(in srgb,var(--c) 34%, #0a0a0e 66%) 0%, #0c0c10 58%, #050607 100%);box-shadow:0 14px 24px rgba(0,0,0,.86), 0 18px 26px -10px var(--cg), inset 0 1px 0 rgba(255,255,255,.24), inset 0 -6px 12px rgba(0,0,0,.55)}
+  .btnset .side-boards .nav-row.on{background:linear-gradient(180deg, color-mix(in srgb,var(--c) 38%, #0a0a0e 62%) 0%, #0c0c10 58%, #050607 100%);box-shadow:0 14px 24px rgba(0,0,0,.86), 0 18px 28px -9px var(--cg), inset 0 1px 0 rgba(255,255,255,.26), inset 0 -6px 12px rgba(0,0,0,.55);color:#fff}
+  .btnset .side-boards .ball{--s:44px; --c:#7d00e6; --cg:rgba(125,0,230,.55); position:relative; width:var(--s); height:var(--s); flex:none; border-radius:50%; display:grid; place-items:center; isolation:isolate; border:0; padding:0; color:#fff; font-weight:800; font-size:calc(var(--s)*.4); text-shadow:0 2px 0 rgba(0,0,0,.9),0 0 14px rgba(255,255,255,.35);background:radial-gradient(circle at 36% 28%, color-mix(in srgb,var(--c) 88%, #fff 18%) 0%, color-mix(in srgb,var(--c) 72%, #000 12%) 38%, color-mix(in srgb,var(--c) 30%, #000 70%) 78%, color-mix(in srgb,var(--c) 14%, #000 86%) 100%);box-shadow:inset -8px -10px 20px rgba(0,0,0,.66), inset 5px 6px 14px color-mix(in srgb,var(--c) 42%, transparent), 0 0 0 1.7px var(--c), 0 0 30px var(--cg), 0 0 54px var(--cg), 0 12px 22px rgba(0,0,0,.6);overflow:hidden;cursor:pointer}
+  .btnset .side-boards .ball>svg{width:52%;height:52%;position:relative;z-index:2}
+  .btnset .side-boards .ball .marbleflow{position:absolute; inset:-22%; z-index:1; border-radius:50%; pointer-events:none;background:conic-gradient(from 210deg, color-mix(in srgb,var(--c) 62%, #000 38%), transparent 30%, color-mix(in srgb,var(--c) 88%, #000 12%) 52%, transparent 74%, color-mix(in srgb,var(--c) 62%, #000 38%));animation:jewel-flow 240s linear infinite}
+  .btnset .side-boards .ball::before{content:""; position:absolute; inset:0; z-index:3; border-radius:50%; pointer-events:none;background:conic-gradient(from 0deg, transparent 0deg, transparent 42deg, rgba(255,255,255,.55) 62deg, transparent 88deg, transparent 222deg, rgba(255,255,255,.55) 242deg, transparent 268deg, transparent 360deg);-webkit-mask:radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 1.5px));mask:radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 1.5px));animation:spinCW 240s linear infinite;opacity:.5; mix-blend-mode:screen}
+  @keyframes spinCW{to{transform:rotate(360deg)}}
+  .btnset .side-boards .nav-row .bdg{margin-left:auto;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:var(--red);color:#fff;font-size:.75rem;font-weight:800;display:grid;place-items:center;box-shadow:0 0 12px var(--red-glow);position:relative;z-index:3}
+/* P6 SEAMS — no harvested byte edited.
+   (1) PALETTE (plan C3): the verbatim span's sidebar palette vars are
+   the bright pre-deepening values (Laws §13 supersedes them). On the
+   hosts this round seats, the five vars are re-declared from THE DEEP
+   PALETTE (same hues, deep values, the span's own .72 glow alpha), so
+   no bright value can render from the new layer.
+   (2) THE DRAWERS keep their own seating: .side-boards is a grid with
+   max-width:300px for a rail; the page's drawers are fixed 320px flex
+   columns hidden off-canvas on load. The seam restores the drawer's
+   own display/width on the drawer hosts only — the nav-row treatment
+   inside is the span's, untouched.
+   (3) THE BAND AT PHONE WIDTH (the 390 label clip): the harvested
+   .top-pills family wraps — pills take their natural width and wrap.
+   At <=640px the band (a 3-col grid of 96.6px columns on the base,
+   where ACTIVE CONTACTS at its natural ~165px/17px wrapped inside an
+   overflow:hidden pill and lost its C) becomes flex-wrap; each pill
+   flexes from a basis wide enough for its label on ONE line at the
+   17px floor (ACTIVE CONTACTS basis 190px). Labels stay nowrap at
+   every width (the fxmerged2 rule already sets nowrap; the <=640
+   fx layer's white-space:normal is superseded here for the band).
+   Desktop geometry is untouched. */
+.btnset .side-boards{--purple:#8e24aa;--purple-glow:rgba(142,36,170,.72);--blue:#0f52ba;--blue-glow:rgba(15,82,186,.72);--green:#07925f;--green-glow:rgba(7,146,95,.72);--gold:#d4a017;--gold-glow:rgba(212,160,23,.72);--orange:#c2410c;--orange-glow:rgba(194,65,12,.72);--red:#c62828;--red-glow:rgba(198,40,40,.72)}
+.btnset .naya-drawer.side-boards{display:flex;max-width:84vw}
+/* (4) DRAWER SCOPE (declared deviation, plan C2 pattern): the verbatim
+   span is scoped .btnset .side-boards — the presentation root — but the
+   corner-plus drawers are built by the page chrome as children of
+   <body>, OUTSIDE that root, so the span's rules cannot reach them.
+   This seam re-declares the span's own .nav-row declarations (copied
+   from the span above, declaration for declaration) under the drawer
+   host selector. No harvested byte is edited; the span itself governs
+   every in-root host (the lists bodies) verbatim. */
+.naya-drawer.side-boards .naya-drawer-btn.nav-row{display:inline-flex;align-items:center;justify-content:flex-start;gap:10px;cursor:pointer;background:linear-gradient(180deg, color-mix(in srgb,var(--c) 26%, #0a0a0e 74%) 0%, #0c0c10 55%, #050607 100%);color:#fff;border:1.5px solid var(--c);border-radius:16px;font-weight:800;letter-spacing:.04em;box-shadow:0 10px 20px rgba(0,0,0,.84), 0 14px 20px -10px var(--cg), inset 0 1px 0 rgba(255,255,255,.20), inset 0 -6px 12px rgba(0,0,0,.55);text-shadow:0 2px 0 rgba(0,0,0,.85);text-decoration:none;width:100%;padding:10px 16px 10px 10px;font-size:17px;min-height:52px;position:relative;overflow:hidden;font-family:inherit;transition:transform .38s cubic-bezier(.34,1.56,.64,1), box-shadow .3s ease, background .25s ease}
+.naya-drawer.side-boards .naya-drawer-btn.nav-row::before{content:""; position:absolute; inset:0; border-radius:inherit; padding:2px; pointer-events:none; z-index:2;background:repeating-conic-gradient(from 0deg, rgba(201,204,210,.95) 0deg 5deg, rgba(11,11,14,.95) 5deg 10deg), conic-gradient(from 210deg, rgba(255,255,255,.55), rgba(120,124,134,.4) 30%, rgba(255,255,255,.55) 55%, rgba(40,42,48,.45) 80%, rgba(255,255,255,.55));-webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);mask-composite:exclude;opacity:.45}
+.naya-drawer.side-boards .naya-drawer-btn.nav-row:hover{transform:translateY(-3px);background:linear-gradient(180deg, color-mix(in srgb,var(--c) 34%, #0a0a0e 66%) 0%, #0c0c10 58%, #050607 100%);box-shadow:0 14px 24px rgba(0,0,0,.86), 0 18px 26px -10px var(--cg), inset 0 1px 0 rgba(255,255,255,.24), inset 0 -6px 12px rgba(0,0,0,.55)}
+@media (max-width:640px){
+  #ovSecondRow{display:flex !important;flex-wrap:wrap !important}
+  #ovSecondRow .ml-qa-item, #ovSecondRow .ml-compose-top{flex:1 1 148px !important;min-width:0 !important}
+  #ovSecondRow .ml-qa-item:first-child{flex-basis:190px !important}
+  #ovSecondRow .ml-qname, #ovSecondRow .ov-compose-label{white-space:nowrap !important}
+}
+</style>
+<script id="fxp6-20261201-js">
+/* fxp6-20261201 — P6 glue: CLASS SEATING ONLY. No handler, renderer or
+   DOM structure changes; every behaviour on the page binds exactly as
+   before. Three seatings, re-applied on mutation (the band and the
+   lists are rebuilt by the page's own renderers):
+   (1) TOP-THREE: band buttons gain the harvested S6 .pill class (the
+   base landed at P1) + inline --c/--cg in each button's OWN standing
+   colour — QA items from their own --qc (ACTIVE CONTACTS cyan
+   #0e7490, SMART LISTS royal purple #8e24aa, SPACES deep gold
+   #d4a017), COMPOSE sapphire #0f52ba. The colour split is unchanged.
+   (2) PLUS-SIDEBARS: both corner-plus drawers gain .side-boards;
+   every .naya-drawer-btn gains .nav-row with --c from its own inline
+   --nc (the colour each drawer row already carries).
+   (3) LISTS-VIEW MEMBER ROWS (P2's named remainder): the lists bodies
+   gain .side-boards; every .fx13-member gains .nav-row and its ball
+   gains .ball, with --c from that person's contact board (the .person
+   board's own inline --c, looked up by alias) — the lists view and
+   the rail speak one code. */
+(function(){
+  "use strict";
+  function glow(hex){
+    var m = /^#?([0-9a-f]{6})$/i.exec((hex||'').trim());
+    if(!m) return 'rgba(142,36,170,.72)';
+    var n = parseInt(m[1], 16);
+    return 'rgba(' + ((n>>16)&255) + ',' + ((n>>8)&255) + ',' + (n&255) + ',.72)';
+  }
+  function seat(el, cls, c){
+    if(!el) return;
+    if(cls) cls.split(' ').forEach(function(k){ el.classList.add(k); });
+    if(c){ el.style.setProperty('--c', c); el.style.setProperty('--cg', glow(c)); }
+  }
+  function apply(){
+    try{
+      document.querySelectorAll('#ovSecondRow .ml-qa-item').forEach(function(it){
+        var qc = it.style.getPropertyValue('--qc') || getComputedStyle(it).getPropertyValue('--qc');
+        seat(it, 'pill', (qc||'').trim() || '#8e24aa');
+      });
+      document.querySelectorAll('#ovSecondRow .ml-compose-top').forEach(function(it){ seat(it, 'pill', '#0f52ba'); });
+      document.querySelectorAll('.naya-drawer').forEach(function(d){ d.classList.add('side-boards'); });
+      document.querySelectorAll('.naya-drawer-btn').forEach(function(b){
+        var nc = b.style.getPropertyValue('--nc') || getComputedStyle(b).getPropertyValue('--nc');
+        seat(b, 'nav-row', (nc||'').trim() || '#8e24aa');
+      });
+      document.querySelectorAll('.fx13-list-body, .fx15-all-body').forEach(function(h){ h.classList.add('side-boards'); });
+      document.querySelectorAll('.fx13-member').forEach(function(m){
+        if(m.classList.contains('nav-row')) return;
+        var nameEl = m.querySelector('.fx13-member-name');
+        var t = nameEl ? nameEl.textContent : '';
+        var ix = t.indexOf(' — ');
+        var alias = (ix > -1 ? t.slice(0, ix) : t).trim().toLowerCase();
+        var c = '#8e24aa';
+        if(alias){
+          var board = document.querySelector('.person[data-pc-alias="' + alias + '"]');
+          if(board){ var bc = board.style.getPropertyValue('--c'); if(bc) c = bc.trim(); }
+        }
+        seat(m, 'nav-row', c);
+        var ball = m.querySelector('.fx13-member-ball');
+        if(ball) seat(ball, 'ball', c);
+      });
+    }catch(e){}
+  }
+  document.addEventListener('DOMContentLoaded', apply);
+  var n = 0, iv = setInterval(function(){ apply(); if(++n > 14) clearInterval(iv); }, 700);
+  if(window.MutationObserver) new MutationObserver(apply).observe(document.documentElement, {childList:true, subtree:true});
+})();
+</script>
 </body></html>
