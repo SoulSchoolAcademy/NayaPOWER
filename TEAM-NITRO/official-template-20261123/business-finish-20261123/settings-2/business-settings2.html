@@ -2738,5 +2738,102 @@ function fx15InitialColour(ch){
   };
 })();
 </script>
+
+<script>
+/* SETTINGS FIX19 — VAULT READ BRIDGE (appended seam, in place; base = fix18 bytes verbatim, nothing else changed).
+   The walk writes the citizen's answers into the Vault (hub_smart_notes, source 'vault-citizen-save',
+   author = alias; per-field rows IB-VAULT-<alias>-F-<fieldId>; per-question rows titled with the question).
+   This seam reads those rows back and fills the shared store 'naya_welcome_right_v1' — ONLY into keys the
+   store does not already hold (the page's own fallback philosophy: a local answer always wins).
+   The anon key is scraped from this origin's /identity.html, the walk's exact pattern — no key is baked in.
+   Probe: window.__settingsVaultRead + localStorage 'naya_settings_vault_read_fix19' (the walk's persist pattern). */
+(function () {
+  'use strict';
+  var SKEY = 'naya_welcome_right_v1';
+  var RKEY = 'naya_settings_vault_read_fix19';
+  var SB = 'https://dahisasgpfvziswqvmvm.supabase.co/rest/v1/hub_smart_notes';
+  function report(o) { window.__settingsVaultRead = o; try { localStorage.setItem(RKEY, JSON.stringify(o)); } catch (e) {} }
+  function loadStore() { try { var s = JSON.parse(localStorage.getItem(SKEY) || 'null'); return (s && typeof s === 'object') ? s : {}; } catch (e) { return {}; } }
+  function saveStore(s) { try { localStorage.setItem(SKEY, JSON.stringify(s)); } catch (e) {} }
+  function citizenAlias() {
+    try {
+      var m = /[?&]alias=([^&]+)/.exec(location.search || '');
+      if (m) return decodeURIComponent(m[1]).toLowerCase();
+      var w = JSON.parse(localStorage.getItem('naya.walk.v1') || 'null');
+      if (w && (w.alias || w.smart_name)) return String(w.alias || w.smart_name).toLowerCase();
+      var a = localStorage.getItem('nayanet_alias');
+      if (a) return String(a).toLowerCase();
+    } catch (e) {}
+    return '';
+  }
+  function scrapeKey(t) {
+    var ki = t.indexOf('SB_ANON_KEY'); if (ki < 0) throw new Error('SB_ANON_KEY not found in /identity.html');
+    var eq = t.indexOf('=', ki); if (eq < 0) throw new Error('SB_ANON_KEY assignment not found');
+    var q1 = -1, qc = '';
+    for (var i = eq + 1; i < eq + 40 && i < t.length; i++) { if (t[i] === "'" || t[i] === '"') { q1 = i; qc = t[i]; break; } }
+    if (q1 < 0) throw new Error('SB_ANON_KEY quote not found');
+    var q2 = t.indexOf(qc, q1 + 1); if (q2 <= q1) throw new Error('SB_ANON_KEY value not terminated');
+    var k = t.slice(q1 + 1, q2);
+    if (!k || k.split('.').length !== 3) throw new Error('scraped key is not a 3-part JWT');
+    return k;
+  }
+  /* Field rows: walk fieldId -> Settings answer key. Only direct matches are bridged.
+     'age' is NOT bridged — the walk stores an age group ("45-54", "Under 18"), Settings asks in
+     life-stage words (Young child / Teen / Adult / Grandma); a mapping would be a guess.
+     'love' is NOT bridged to love_about — the page's own law: the reworded question asks about
+     their thing, not what they love, so a love answer would pre-fill the wrong box. */
+  var FIELD_MAP = { country: 'nationality', city: 'city', language: 'language', gender: 'gender', ethnicity: 'ethnicity', hobby: 'interests', skills: 'skills' };
+  /* Per-question rows are matched by their title — the walk's question text, verbatim. */
+  var TITLE_MAP = { 'What is your gift?': 'offers', 'What do you want to use Naya for?': 'needs', "What's your thing?": 'thing', 'What is your mission?': 'mission' };
+  var citizen = citizenAlias();
+  if (!citizen) { report({ status: 'no-alias', alias: '', rows: 0, filled: [] }); return; }
+  report({ status: 'reading', alias: citizen, rows: 0, filled: [] });
+  fetch('/identity.html', { cache: 'no-store' }).then(function (r) {
+    if (!r.ok) throw new Error('identity.html HTTP ' + r.status);
+    return r.text();
+  }).then(function (t) {
+    var k = scrapeKey(t);
+    var h = { 'apikey': k, 'Authorization': 'Bearer ' + k };
+    return fetch(SB + '?author=eq.' + encodeURIComponent(citizen) + '&source=eq.vault-citizen-save&select=ib_id,title,nutshell&order=ib_id', { headers: h, cache: 'no-store' });
+  }).then(function (r) {
+    if (!r.ok) throw new Error('hub_smart_notes HTTP ' + r.status);
+    return r.json();
+  }).then(function (rows) {
+    var s = loadStore(); if (!s.answers || typeof s.answers !== 'object') s.answers = {};
+    var filled = [];
+    function fill(key, val) {
+      if (!key || typeof val !== 'string') return;
+      var v = val.trim(); if (!v) return;
+      var cur = s.answers[key];
+      if (typeof cur === 'string' && cur.trim()) return; /* a local answer always wins */
+      s.answers[key] = v; filled.push(key);
+    }
+    var connectParts = [];
+    (rows || []).forEach(function (r) {
+      var ib = String(r.ib_id || ''), ans = (typeof r.nutshell === 'string') ? r.nutshell : '';
+      var fi = ib.indexOf('-F-');
+      if (fi >= 0) {
+        var fid = ib.slice(fi + 3);
+        if (fid === 'connect' || fid === 'cats' || fid === 'connectown') { if (ans.trim()) connectParts.push(ans.trim()); return; }
+        if (FIELD_MAP[fid]) fill(FIELD_MAP[fid], ans);
+        return;
+      }
+      var tk = TITLE_MAP[String(r.title || '')];
+      if (tk) fill(tk, ans);
+    });
+    if (connectParts.length) fill('connect_with', connectParts.join(', '));
+    if (filled.length) saveStore(s);
+    report({ status: 'read', alias: citizen, rows: (rows || []).length, filled: filled });
+    if (filled.length) {
+      try {
+        if (!sessionStorage.getItem(RKEY + '_reloaded')) { sessionStorage.setItem(RKEY + '_reloaded', '1'); location.reload(); }
+      } catch (e) {}
+    }
+  }).catch(function (err) {
+    report({ status: 'failed', alias: citizen, rows: 0, filled: [], detail: String((err && err.message) || err).slice(0, 300) });
+  });
+})();
+
+</script>
 </body>
 </html>
