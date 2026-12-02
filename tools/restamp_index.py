@@ -27,7 +27,10 @@ Scope (exactly one required):
   --since REF      pages changed in `git diff --name-only REF` (worktree
                    vs REF: committed-since-REF plus uncommitted edits)
   --pages PATH...  explicit repo-relative projection paths
-  --note-ids SN-...  explicit smart_note_ids
+  --note-ids SN-...  explicit smart_note_ids (an id with several live
+                   entries refuses as DUPLICATE_ID — ids are not unique;
+                   an id with one live entry plus inactive twins resolves
+                   to the live one)
 
 --check: dry run — print the receipt, write nothing.
 
@@ -81,13 +84,34 @@ def resolve_scope(repo_root, since=None, pages=None, note_ids=None,
     if pages is not None:
         return {p.lstrip("./") for p in pages}
     # --note-ids: an explicit id with no entry is a caller error — fail loud.
-    by_id = {e.get("smart_note_id"): e for e in (entries or [])}
+    # Ids are NOT unique in the live index: SN-1904/SN-2648/SN-2650 carry
+    # two LIVE entries each at tip 09a59d0d (plus live + RETIRED/SUPERSEDED
+    # twins elsewhere). An id with several live entries is ambiguous and
+    # refuses; an id with exactly one live entry resolves to it even when
+    # an inactive twin shares the id. A silent last-wins pick would
+    # restamp one twin and leave the other stale.
+    inactive = m.INDEX_VALIDATION_INACTIVE_STATES
+    by_id = {}
+    for e in (entries or []):
+        by_id.setdefault(e.get("smart_note_id"), []).append(e)
     paths = set()
     for sn in note_ids:
-        entry = by_id.get(sn)
-        if entry is None:
+        matches = by_id.get(sn)
+        if not matches:
             raise SystemExit(f"RESTAMP_REFUSED:NOTE_UNINDEXED:{sn}")
-        pp = entry.get("projection_path")
+        live = [e for e in matches
+                if str(e.get("lifecycle_state", "ACTIVE")).upper()
+                not in inactive]
+        if not live:
+            raise SystemExit(
+                f"RESTAMP_REFUSED:NOTE_INACTIVE:{sn} has no live entry"
+            )
+        if len(live) > 1:
+            raise SystemExit(
+                f"RESTAMP_REFUSED:DUPLICATE_ID:{sn} has {len(live)} live "
+                f"entries — restamp by --pages instead"
+            )
+        pp = live[0].get("projection_path")
         if pp:
             paths.add(pp)
     return paths

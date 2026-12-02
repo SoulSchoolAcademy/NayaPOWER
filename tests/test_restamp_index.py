@@ -145,6 +145,36 @@ def test_restamp_scope_requires_exactly_one_flag(corpus):
                          entries=m.load_json(index_path)["entries"])
 
 
+def test_restamp_note_ids_refuses_duplicate_live_id(corpus):
+    # Ids are not unique in the live index (SN-1904/SN-2648/SN-2650 carry
+    # two live entries each at tip 09a59d0d). An id with several live
+    # entries must refuse, never silently restamp one twin and leave the
+    # other stale (the pre-fix dict comprehension picked last-wins).
+    index_path, repo_root = corpus
+    entries = m.load_json(index_path)["entries"]
+    twin = dict(entries[0])
+    twin["intelligent_block_id"] = "IB-TEST-0009"
+    twin["projection_path"] = f"{PAGES_DIR}/page2.md"
+    entries.append(twin)
+    with pytest.raises(SystemExit, match="RESTAMP_REFUSED:DUPLICATE_ID"):
+        ri.resolve_scope(repo_root, note_ids=["SN-TEST-1"], entries=entries)
+
+
+def test_restamp_note_ids_resolves_live_entry_past_retired_twin(corpus):
+    # One live entry plus a RETIRED twin sharing the id resolves to the
+    # live entry's page.
+    index_path, repo_root = corpus
+    entries = m.load_json(index_path)["entries"]
+    twin = dict(entries[0])
+    twin["intelligent_block_id"] = "IB-TEST-0009"
+    twin["lifecycle_state"] = "RETIRED"
+    twin["projection_path"] = f"{PAGES_DIR}/page2.md"
+    entries.append(twin)
+    scope = ri.resolve_scope(repo_root, note_ids=["SN-TEST-1"],
+                             entries=entries)
+    assert scope == {f"{PAGES_DIR}/page1.md"}
+
+
 @pytest.mark.skipif(shutil.which("git") is None, reason="git required")
 def test_restamp_since_scope_from_git_diff(tmp_path, monkeypatch):
     """--since resolves to exactly the pages the range touched."""
