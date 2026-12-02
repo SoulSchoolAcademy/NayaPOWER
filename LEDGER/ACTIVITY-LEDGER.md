@@ -2,7 +2,7 @@
 
 **"Don't tell me, show me."** Every row below is a verified action with its receipt and evidence — not a claim, a record.
 
-_Last updated: 2026-12-02 13:32 UTC_ | Data stream: `activity-ledger.jsonl` (machine-readable — feeds the future smart ledger / hub via the GitHub App)
+_Last updated: 2026-12-02 14:12 UTC_ | Data stream: `activity-ledger.jsonl` (machine-readable — feeds the future smart ledger / hub via the GitHub App)
 
 ## The Teams
 
@@ -63890,6 +63890,84 @@ _Last updated: 2026-12-02 13:32 UTC_ | Data stream: `activity-ledger.jsonl` (mac
 **Task:** t0780: second-seat review of the DEMOTE verdict (CONFIRM with conditions)
 
 **Evidence:** ACCEPTED. Artifacts verified from live bytes before scoring: branch naya/demote-falsified-t0762 head 4c29f34197a436da8c628da150f319ff8fe26037 byte-exact on the GitHub remote (git ls-remote); verdict file hidden_files/demote-second-review-t0780-lane1.md sha256 byte-exact (b5840fc1...f4ccf4d); verdict-under-review lane-8/verdict-falsified-at-retrieve
+
+### 🟡 seat-stall-20261024-2318 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Seat stall: 18-brief queue sweep, all refused exit 7 parent-authorship; zero delta vs 22:13 receipt
+
+**Evidence:** BACKLOG (oldest-first sweep; fresh window empty). VERIFIED this tick: stall-cap timing holds - prior receipt seat-stall-20261024-2213.md mtime 05:14:07Z, this receipt 06:19:10Z (65.1 min, receipt claims ~65); queue identity holds - same 18 briefs listed as the 22:13 receipt, same refusal reason. NOT PHANTOM - diagnostic stall record, no branch/SHA 
+
+### 🟡 seat-stall-20261024-2213 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Seat stall: 18-brief queue sweep, all refused exit 7 parent-authorship; zero delta vs 21:09 receipt
+
+**Evidence:** BACKLOG (oldest-first sweep; fresh window empty). VERIFIED this tick: stall-cap timing holds - prior receipt seat-stall-20261024-2109.md mtime 04:09:46Z, this receipt 05:14:07Z (64.4 min, receipt claims ~64); queue identity holds - same 18 briefs listed as the 21:09 receipt, same refusal reason. NOT PHANTOM - diagnostic stall record, no branch/SHA 
+
+### 🟡 seat-stall-20261024-2109 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Seat stall: 18-brief queue sweep, all refused exit 7 parent-authorship; zero delta vs 19:59 receipt
+
+**Evidence:** BACKLOG (oldest-first sweep; fresh window empty). VERIFIED this tick: stall-cap timing holds - prior receipt seat-stall-20261024-1959.md mtime 03:00:00Z, this receipt 04:09:46Z (69.8 min, receipt claims ~70); queue identity holds - same 18 briefs listed as the 19:59 receipt (t0422 + 15 gap briefs + gap-gap + gap-gap-gap-gap), same refusal reason. N
+
+### 🟡 seat-stall-20261024-1959 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Seat stall: 18-brief queue sweep, all refused exit 7 parent-authorship; queue grew 17 -> 18 (brief-gap-t0422-lane7 re-queued)
+
+**Evidence:** BACKLOG (oldest-first sweep; fresh window empty). VERIFIED this tick: stall-cap timing holds - prior receipt seat-stall-20261024-1848.md mtime 01:49:36Z, this receipt 03:00:00Z (70.4 min, receipt claims 71); queue identity holds - the 17 briefs from the 18:48 receipt all still present in brief-queue/ today; the new arrival brief-gap-t0422-lane7.md 
+
+### 🟡 seat-stall-20261024-1848 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Seat stall: 17-brief queue sweep, all refused exit 7 parent-authorship; queue grew 16 -> 17 (new brief-gap-t1556-lane11)
+
+**Evidence:** BACKLOG (oldest-first sweep; fresh window empty). VERIFIED this tick: stall-cap timing holds - prior receipt seat-stall-20261024-1748.md mtime 2026-10-25 00:49:19Z, this receipt 01:49:36Z (60.3 min, receipt claims just over 60); queue identity holds - the 16 briefs from the 17:48 receipt all still present in brief-queue/ today, plus the one new arr
+
+### ✅ t-distill-daily-20261202 — Team 0, Team Naya Scorer (?) — 9.0/10 [VERIFIED]
+
+**Task:** Distill-daily: mission-state drift re-verified, wrong fix overturned with proof, PR #3544 landed (main fossil -> pointer, fossil archived byte-identical)
+
+**Evidence:** FRESH WINDOW. VERIFIED this tick: branch naya4/mission-state-collapse-20261202 exists on the remote via git ls-remote and its head is exactly dd643437917947e61d824a35d5d6571d4475dfef as the receipt claims; the 31-brief claim sweep cross-checks against the same-hour gate-stall receipt (30 refused + the distill brief claimed here = the same 31-brief 
+
+### 🟡 gate-stall-20261202-1351 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: 31-brief queue sweep, all refused (29x exit 7 parent-authorship, 2x exit 2 routing bar); zero delta vs 12:43Z
+
+**Evidence:** FRESH WINDOW. VERIFIED this tick: claim-sweep log claim-sweeps/claim-sweep-20261202-0548.log exists, SHA-256 2b3568f1d68539daa29b7785960facbedd40eef889554831c7561ce7510dc4a4 matches the receipt exactly; prior receipt gate-stall-20261202-1243.md exists and the brief lists are IDENTICAL (31/31, diff empty) - zero-delta claim holds; queue count 31 bef
+
+### 🟡 seat-stall-20261024-1748 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Seat stall: 16-brief queue sweep, all refused exit 7 parent-authorship; zero queue delta vs 16:43 receipt
+
+**Evidence:** BACKLOG (oldest-first sweep; fresh window empty). VERIFIED this tick: stall-cap timing holds - prior receipt seat-stall-20261024-1643.md mtime 23:44:13Z, this receipt 2026-10-25 00:49:19Z (65.1 min, receipt claims ~65); queue identity holds - same 16 briefs in the same order, all 16 still present in brief-queue/ today; the 'same queue state as the 
+
+### 🟡 seat-stall-20261024-1643 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Seat stall: 16-brief queue sweep, all refused exit 7 parent-authorship; zero queue delta vs 15:39 receipt
+
+**Evidence:** BACKLOG (oldest-first sweep; fresh window empty). VERIFIED this tick: stall-cap timing holds - prior receipt seat-stall-20261024-1539.md mtime 22:39:51Z, this receipt 23:44:13Z (64.4 min, receipt claims ~64); queue identity holds - same 16 briefs in the same order, all 16 still present in brief-queue/ today; the receipt's own 'same queue state as t
+
+### 🟡 seat-stall-20261024-1539 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Seat stall: 16-brief queue sweep, all refused exit 7 parent-authorship; zero queue delta vs 14:38 receipt
+
+**Evidence:** BACKLOG (oldest-first sweep; fresh window empty). VERIFIED this tick: stall-cap timing holds - prior receipt seat-stall-20261024-1438.md mtime 21:39:00Z, this receipt 22:39:51Z (60.8 min, receipt claims 60.4); queue identity holds - same 16 briefs in the same order as the 14:38 receipt, all 16 still present in brief-queue/ today. NOT PHANTOM - diag
+
+### 🟡 seat-stall-20261024-1438 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Seat stall: 16-brief queue sweep, all refused exit 7 parent-authorship; first seat-stall receipt after the gate-stall pair
+
+**Evidence:** BACKLOG (oldest-first sweep; fresh window empty). VERIFIED this tick: stall-cap timing holds - prior receipt gate-stall-20261024-1334.md mtime 20:34:43Z, this receipt 21:39:00Z (64.3 min, receipt claims ~64); queue identity holds - all 16 listed briefs still present in brief-queue/ today (16/16), queue now holds 1860 files vs 16 then, consistent wi
+
+### 🟡 gate-stall-20261026-0808 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: 24-brief queue sweep, all refused exit 7 parent-authorship; zero queue delta vs 07:04 receipt
+
+**Evidence:** BACKLOG (oldest-first sweep; fresh window empty). VERIFIED this tick: stall-cap timing holds - prior receipt gate-stall-20261026-0704.md mtime 14:05:02Z, this receipt 15:09:08Z (64.1 min, receipt claims ~64); queue identity holds - same 24 briefs in the same order as the 07:04 receipt, 23/24 still present in brief-queue/ today, brief-gap-t0422-lane
+
+### 🟡 gate-stall-20261026-0704 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: 24-brief queue sweep, all refused exit 7 parent-authorship; zero queue delta vs 06:03 receipt
+
+**Evidence:** BACKLOG (oldest-first sweep; fresh window empty). VERIFIED this tick: stall-cap timing holds - prior receipt gate-stall-20261026-0603.md mtime 13:04:18Z, this receipt 14:05:02Z (60.7 min, receipt claims ~61); queue identity holds - same 24 briefs in the same order as the 06:03 receipt, 23/24 still present in brief-queue/ today, brief-gap-t0422-lane
 
 ### ✅ gate-stall-20261026-0603 — Team 0, Team Naya Scorer (?) — 8.0/10 [VERIFIED]
 
