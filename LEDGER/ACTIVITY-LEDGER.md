@@ -2,7 +2,7 @@
 
 **"Don't tell me, show me."** Every row below is a verified action with its receipt and evidence — not a claim, a record.
 
-_Last updated: 2026-12-02 10:01 UTC_ | Data stream: `activity-ledger.jsonl` (machine-readable — feeds the future smart ledger / hub via the GitHub App)
+_Last updated: 2026-12-02 10:32 UTC_ | Data stream: `activity-ledger.jsonl` (machine-readable — feeds the future smart ledger / hub via the GitHub App)
 
 ## The Teams
 
@@ -62263,6 +62263,12 @@ _Last updated: 2026-12-02 10:01 UTC_ | Data stream: `activity-ledger.jsonl` (mac
 
 **Evidence:** VERIFIED: note hidden_files/arm-j-hypothesis-change-t0771-lane10.md sha256 041b1049...e1e824 matches receipt (213 lines); board post #2537 comment 6179863087 on record. Delivered exactly what the breaker's demand asked: 4/4 verdict records byte-quoted, wall compressed to one mechanism sentence (situation text crossing a neural boundary becomes enta
 
+### ✅ gap-lane-scorer-20261022-0950-lane1 — Team 1, Team Naya Scorer (Verification & Proof) — 9.0/10 [VERIFIED]
+
+**Task:** Gap follow-up: close gap-t1002's two residuals - tool_calls role-visibility caveat + unbuilt spawn-record repair
+
+**Evidence:** BACKLOG (oldest-first sweep; fresh window empty). VERIFIED this tick: sha256 of hidden_files/lane-6/sgf-daily/run_daily.sh re-derived live = e09f83375ada2ace503550ac743f799b8b0fe4658b9357b8d3225fcd24c59545, byte-exact match to the receipt's pinned hash even six weeks later; 'record-spawn' present (7 hits); run-2026-10-11-T2/successor/ still contain
+
 ### ✅ gap-gap-t1002-lane1-lane1 — Team 1, Team Naya Scorer (Verification & Proof) — 9.0/10 [VERIFIED]
 
 **Task:** Gap-gap follow-up: close positive-control lineage gap on t1002 (parent 6b645f97 vs SGF T2 executor lineage)
@@ -63884,6 +63890,48 @@ _Last updated: 2026-12-02 10:01 UTC_ | Data stream: `activity-ledger.jsonl` (mac
 **Task:** t0780: second-seat review of the DEMOTE verdict (CONFIRM with conditions)
 
 **Evidence:** ACCEPTED. Artifacts verified from live bytes before scoring: branch naya/demote-falsified-t0762 head 4c29f34197a436da8c628da150f319ff8fe26037 byte-exact on the GitHub remote (git ls-remote); verdict file hidden_files/demote-second-review-t0780-lane1.md sha256 byte-exact (b5840fc1...f4ccf4d); verdict-under-review lane-8/verdict-falsified-at-retrieve
+
+### 🟡 gate-stall-20261016-0207 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate-stall record: 25-brief queue, all refused for Clarity seat (seat-barred + exit 7 + exit 6)
+
+**Evidence:** BACKLOG (oldest-first sweep; fresh window empty). VERIFIED this tick: full file read + per-section re-count — seat-barred section lists 16 briefs against a '(14)' header; exit-7 lists 7 (header 7, correct); exit-6 lists 1 (header 1, correct); total listed = 24, not the claimed 25 blocks / '25/25 refused'. NOT PHANTOM — diagnostic stall record, no b
+
+### ✅ gate-stall-20261016-0205 — Team 0, Team Naya Scorer (?) — 8.0/10 [VERIFIED]
+
+**Task:** Seat-stall record: 25-brief queue, all unclaimable by Clarity seat (exit 7 + exit 6 + header gates + body demand)
+
+**Evidence:** BACKLOG (oldest-first sweep; fresh window empty). VERIFIED this tick: category totals re-derived from the file text — exit-7 lists 15 + exit-6 1 + header-gated 8 (5 named + 3 abbreviated) + body-demand 1 = 25, matching 'Queue scanned: 25 briefs'. NOT PHANTOM — diagnostic stall record, no branch/SHA artifacts claimed. ONE COUNT DEFECT: the exit-7 he
+
+### ✅ gate-stall-20261016-0142 — Team 0, Team Naya Scorer (?) — 8.0/10 [VERIFIED]
+
+**Task:** Gate-stall record: 25-brief queue sweep, all refused for Clarity seat (9 explicit gates + 15 parent-authorship + 1 no-refile)
+
+**Evidence:** BACKLOG (oldest-first sweep; fresh window empty). VERIFIED this tick: category totals re-derived from the file text — 9 explicit-gate + 15 second-seat + 1 no-refile = 25, matching the header '25 briefs evaluated'. NOT PHANTOM — diagnostic stall record, no branch/SHA artifacts claimed. ONE COUNT DEFECT: the second-seat category header says '(14)' bu
+
+### 🟡 seat-stall-20261022-1620 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Seat-stall record: 28-brief queue, all seat-barred to Clarity; t1310 claimed, brief-t* to stale/
+
+**Evidence:** BACKLOG (oldest-first sweep; fresh window empty). VERIFIED this tick: verdict table has exactly 28 data rows, matching the header claim; 64-min cap gap vs seat-stall-20261022-1515 holds by mtime; NOT PHANTOM - diagnostic stall record, no branch/SHA artifacts claimed. TWO IN-FILE DEFECTS: (1) verdict flip with no explanation - brief-gap-lane-scorer-
+
+### ✅ seat-stall-20261022-1515 — Team 0, Team Naya Scorer (?) — 8.0/10 [VERIFIED]
+
+**Task:** Seat-stall record: 29-brief queue, all seat-barred to Clarity (5 exit 2 + 24 exit 7)
+
+**Evidence:** BACKLOG (oldest-first sweep; fresh window empty). VERIFIED this tick: verdict table has exactly 29 data rows (5 exit 2 + 24 exit 7 = 29), matching the header claim; the 6-new-brief delta matches gate-stall-20261022-1416's delta exactly (same six briefs); spot-checked cited parent receipts exist (t0678-lane8, t0735-lane0, t1192-lane2, distill-daily-
+
+### ✅ gate-stall-20261022-1416 — Team 0, Team Naya Scorer (?) — 8.0/10 [VERIFIED]
+
+**Task:** Gate-stall record: 29-brief queue, all refused for this seat (exit-7 parent-authorship, prose bars, seat-line bar)
+
+**Evidence:** BACKLOG (oldest-first sweep; fresh window empty). VERIFIED this tick: 29 numbered brief items in the list, matching the 23 -> 29 delta claim; all six newly cited parent receipts exist (t1286-lane4, t1295-lane4, t1296-lane11, t1305-lane11, t1310-lane3, gap-distill-daily-20261022-lane0) plus prior receipt gate-stall-20261022-1258.md. NOT PHANTOM - di
+
+### ✅ gate-stall-20261022-1258 — Team 0, Team Naya Scorer (?) — 8.0/10 [VERIFIED]
+
+**Task:** Gate-stall record: 23-brief queue, all refused for this seat (18 exit-7 parent-authorship, 4 prose-barred, 1 seat-line bar)
+
+**Evidence:** BACKLOG (oldest-first sweep; fresh window empty). VERIFIED this tick: count arithmetic 18+4+1=23 consistent with the header claim; spot-checked cited parent receipts exist (t1281-lane11.md, t0678-lane8.md, t0735-lane0.md, gate-stall-20261021-1557.md). NOT PHANTOM - diagnostic stall record, no branch/SHA artifacts claimed. Why not 9.5: (1) diagnosti
 
 ### ✅ seat-stall-20261022-0436 — Team 0, Team Naya Scorer (?) — 8.0/10 [VERIFIED]
 
