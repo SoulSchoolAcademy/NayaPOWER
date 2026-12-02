@@ -3195,8 +3195,8 @@ function nmMessagesHtml(conv){
   var id = conv.threadId;
   var reacts = nmReacts[id] || {};
   /* FIX2-E — back and forth: every message in the thread is a bubble, each
-     with its sender's initial (gematria colour) + name. Reacts + Save ride
-     only on the latest bubble. */
+     with its sender's initial (gematria colour) + name. P4: the ONE
+     harvested reaction row rides EVERY board (state stays per thread). */
   var list = (conv.msgs && conv.msgs.length) ? conv.msgs : [conv.last];
   /* P3 (presentation-p3-20261201): each message is one harvested intelligent
      board (.gboard-note, Naya Code Set S3). The nm-bubble class rides as a
@@ -3227,7 +3227,7 @@ function nmMessagesHtml(conv){
     var cg = P3_CG[col] || 'rgba(142,36,170,.4)';
     var cg72 = P3_CG72[col] || 'rgba(142,36,170,.72)';
     var init = String(who || '?').charAt(0).toUpperCase();
-    var lastOne = (ix === list.length - 1);
+    /* P4: no lastOne gate — the harvested reaction row rides every board. */
     var p3Card = function(txt){ return '<div class="elevated-card" style="--ec:' + col + ';--ecg:' + cg72 + '"><span class="jewel" style="--jc:' + col + ';--jcg:' + cg72 + '" aria-hidden="true"></span><p>' + esc(txt) + '</p></div>'; };
     var chunks = p3Chunks(m.body || '');
     var bodyHtml = p3Card(chunks[0]);
@@ -3245,12 +3245,20 @@ function nmMessagesHtml(conv){
       + '<span class="p3-when" style="color:' + col + '">' + nmTimeAgo(m.sent_at) + '</span>'
       + (mine ? ('<span>' + (m.read_at ? 'Seen' : 'Sent') + '</span>') : '') + '</div>'
       + bodyHtml;
-    if(lastOne){
-      h += '<div class="nm-reacts">'
-        + ['♥', '👍', '✓', '★'].map(function(r){ return '<button type="button" class="nm-react' + (reacts[r] ? ' on' : '') + '" data-jewel="react" data-nm-react="' + esc(r) + '" data-nm-msgid="' + esc(id) + '" aria-label="React ' + esc(r) + '">' + esc(r) + '</button>'; }).join('')
-        + '<button type="button" class="nm-keep' + (nmStars[id] ? ' on' : '') + '" data-nm-keep="' + esc(id) + '">' + (nmStars[id] ? '★ Saved' : '☆ Save') + '</button></div>'
-
-    }
+    /* P4 (presentation-p4-20261201): the ONE reaction row — S10's
+       .react-row with S11's Save pill composed into the same row —
+       rides EVERY board; the native .nm-reacts row no longer renders
+       here. State is the page's own, unchanged: nmReacts[id] /
+       nmStars[id] per thread, in-memory for this visit. Love/Like
+       carry the native row's hooks (data-nm-react / data-nm-msgid,
+       the same glyph keys) and Save carries data-nm-keep, so the
+       existing nmBindMsgView bindings toggle them exactly as before. */
+    h += '<div class="react-row">'
+      + '<button class="pill act' + (reacts['♥'] ? ' on' : '') + '" style="--c:#c62828;--cg:rgba(198,40,40,.72)" type="button" data-nm-react="♥" data-nm-msgid="' + esc(id) + '" aria-pressed="' + (reacts['♥'] ? 'true' : 'false') + '" aria-label="Love this message">' + '<span class="jwrap s36"><span class="jscale"><span class="jewel" style="--jc:#c62828;--jcg:rgba(198,40,40,.72)" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5S3.5 15 3.5 9.3A4.6 4.6 0 0 1 12 6.6a4.6 4.6 0 0 1 8.5 2.7C20.5 15 12 20.5 12 20.5z"/></svg></span></span></span>' + 'Love</button>'
+      + '<button class="pill act' + (reacts['👍'] ? ' on' : '') + '" style="--c:#0f52ba;--cg:rgba(15,82,186,.72)" type="button" data-nm-react="👍" data-nm-msgid="' + esc(id) + '" aria-pressed="' + (reacts['👍'] ? 'true' : 'false') + '" aria-label="Like this message">' + '<span class="jwrap s36"><span class="jscale"><span class="jewel" style="--jc:#0f52ba;--jcg:rgba(15,82,186,.72)" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11v9H4.5v-9H7zM7 11l4.2-7.2c1.6 0 2.6 1.1 2.4 2.7L13 11h6.3c.9 0 1.5.8 1.3 1.7l-1.1 5.6c-.2 1-1 1.7-2 1.7H7"/></svg></span></span></span>' + 'Like</button>'
+      + '<button class="pill act" style="--c:#07925f;--cg:rgba(7,146,95,.72)" type="button" data-p4-comment="1" aria-label="Comment — write in the thread composer">' + '<span class="jwrap s36"><span class="jscale"><span class="jewel" style="--jc:#07925f;--jcg:rgba(7,146,95,.72)" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2.2-2.9A8 8 0 1 1 21 12z"/></svg></span></span></span>' + 'Comment</button>'
+      + '<button class="pill act" style="--c:#c2410c;--cg:rgba(194,65,12,.72)" type="button" data-p4-share="1" aria-label="Share this message">' + '<span class="jwrap s36"><span class="jscale"><span class="jewel" style="--jc:#c2410c;--jcg:rgba(194,65,12,.72)" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="M8.3 10.8l6.9-4M8.3 13.2l6.9 4"/></svg></span></span></span>' + 'Share</button>'
+      + '<button class="pill act' + (nmStars[id] ? ' on' : '') + '" style="--c:#d4a017;--cg:rgba(212,160,23,.72)" type="button" data-nm-keep="' + esc(id) + '" aria-pressed="' + (nmStars[id] ? 'true' : 'false') + '" aria-label="Save this conversation">' + '<span class="jwrap s36"><span class="jscale"><span class="jewel" style="--jc:#d4a017;--jcg:rgba(212,160,23,.72)" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h11V21L12 16.8 6.5 21z"/></svg></span></span></span>' + (nmStars[id] ? 'Saved' : 'Save') + '</button></div>';
     h += '</div>';
   });
   return h;
@@ -10105,10 +10113,13 @@ else fx15Boot();
 
 <style id="fxnext-20261201-css">
 /* fx-next-20261201 — presentation fixes on the fix13/fix15 line. Family colours only (Design Laws §3.1). */
-/* 2. ONE reaction treatment: native small plain row + fx8 row OFF; the fx23/fx26 jewel row stays. */
-.nm-reacts,.fx8-react{display:none!important}
-/* banned pink/magenta heart -> deep ruby */
-.fx26-react-heart,.fx23-react .heart{color:#c62828!important;border-color:#c62828!important}
+/* 2. ONE reaction treatment: the fx8 row stays OFF. The native .nm-reacts
+   suppression is RETIRED (P4, presentation-p4-20261201): the native row no
+   longer renders on reader boards — the harvested .react-row (Naya Code
+   Set S10 + S11 Save) is the one treatment there — so nothing remains to
+   suppress. The dead fx23/fx26 heart rule goes with it: zero fx23/fx26
+   elements exist in this build, and the harvested Love is ruby #c62828. */
+.fx8-react{display:none!important}
 /* 5. Unclip contact cards */
 .hub-people-list,.fx2-conv-list{overflow:visible!important;padding-top:8px!important;padding-bottom:16px!important}
 .pc-card,.hub-person-card{overflow:visible!important;margin-top:4px!important}
@@ -10144,7 +10155,9 @@ button::after,.nm-btn::after{content:"";position:absolute;top:0;bottom:0;width:3
    Test rows are SAMPLE-labelled, never hidden — see MAKER-REPORT-P3B. */
 function txt(e){return (e&&e.textContent||"").trim();}
 function clean(){
-  /* 1+16: dedupe identical bubble text in the thread; hide demo seed mail.
+  /* 1+16: dedupe identical bubble text in the thread (P4: the key carries
+     the board's data-nm-msg — dedupe collapses a double-render of the
+     SAME message, never a distinct message); hide demo seed mail.
      Test bubbles are NOT hidden (P3b retired the fxnext test hide): they
      render as boards under their conversation's SAMPLE label. */
   var list=document.getElementById("nmMsgList");
@@ -10153,7 +10166,7 @@ function clean(){
     var kept=0;
     bubbles.forEach(function(b){
       var t=txt(b);
-      var key=t.replace(/\s+/g," ").slice(0,140);
+      var key=(b.getAttribute("data-nm-msg")||"")+"|"+t.replace(/\s+/g," ").slice(0,140);
       if(key&&seen[key]){b.classList.add("fxnext-dup-hidden");return;}
       if(key)seen[key]=1; kept++;
       /* 3. two-way: own messages (composer identity naya4 / "You") right, others left + sender name */
@@ -10776,4 +10789,71 @@ new MutationObserver(caps).observe(document.documentElement, {childList:true, su
 #nmMsgList .gboard-note .nm-reacts{margin-top:14px}
 @media (max-width:640px){#nmMsgList .gboard-note.mine{margin-left:8px!important}#nmMsgList .gboard-note.theirs{margin-right:8px!important}#nmMsgList .gboard-note.nm-bubble{padding:16px 16px 12px!important}}
 </style>
+<style id="fxp4-20261201-css">
+/* fxp4-20261201 — Mail Lane PRESENTATION P4 (the one reaction row).
+   Spans landed verbatim from Naya_Code_Set__3.html (fingerprints in
+   MAKER-REPORT-P4): the pill hover/active/on-state dependency lines
+   1438-1440 (S6's companions — without them the harvested pills are dead
+   on hover), then the row's own lines 1836-1843 (.pill.act, .react-row,
+   the centring rules). No harvested byte edited. */
+  .btnset .pill:hover,.btnset .pill:focus-visible{transform:translateY(-3px); outline:none; background:linear-gradient(180deg, #16161e 0%, #0c0c11 48%, #050607 100%); box-shadow:0 16px 26px rgba(0,0,0,.85),0 0 38px var(--cg),0 0 78px var(--cg), inset 0 1px 0 rgba(255,255,255,.34), inset 0 -8px 14px rgba(0,0,0,.55)}
+  .btnset .pill:active{transform:scale(.97)}
+  .btnset .pill.demo-on{box-shadow:0 16px 26px rgba(0,0,0,.85),0 0 44px var(--cg),0 0 88px var(--cg), inset 0 1px 0 color-mix(in srgb,var(--c) 80%, transparent), inset 0 -8px 14px rgba(0,0,0,.55)}
+  .btnset .pill.act{min-height:54px;padding:10px 30px}
+  .note-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;margin-bottom:12px}
+  .react-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  /* CENTRING — no margin may push an icon ball off its button's centre
+     line, and the label's line box is tightened so ball and text share
+     one optical centre, top, bottom and sides even. */
+  .btnset .pill .jewel,.btnset .jwrap .jewel{margin-top:0}
+  .btnset .pill{line-height:1.25}
+/* P4 SEAM — no harvested byte edited. The page's reaction state class is
+   .on (its own convention: .nm-react.on, and nmBindMsgView's binding
+   toggles exactly that class), where the Code Set's demo driver used
+   .demo-on. The seam gives .on the harvested demo-on shadow —
+   declaration for declaration from __3 line 1440 above — in the pill's
+   own colour, on reaction-row pills only. */
+.btnset .react-row .pill.act.on{box-shadow:0 16px 26px rgba(0,0,0,.85),0 0 44px var(--cg),0 0 88px var(--cg), inset 0 1px 0 color-mix(in srgb,var(--c) 80%, transparent), inset 0 -8px 14px rgba(0,0,0,.55)}
+</style>
+<script id="fxp4-20261201-js">
+/* fxp4-20261201 — P4 row glue. Love / Like / Save need NO new wiring: the
+   pills carry the native row's own hooks (data-nm-react / data-nm-msgid /
+   data-nm-keep), so nmBindMsgView's existing bindings toggle nmReacts /
+   nmStars exactly as they always did (per thread, this visit only).
+   This block only: (1) syncs the .on state + aria-pressed across every
+   board of the conversation — the state is per thread, the row now
+   rides every board; (2) seats Comment on the panel's ONE composer
+   (plan C8 — the harvested comment box lands at P5; until then Comment
+   takes the citizen to the thread composer, the same focus the page
+   itself applies when a conversation opens); (3) names Share honestly —
+   no share wiring for a message exists in this build, so Share answers
+   with the page's own not-live-yet toast pattern. Never a fake share,
+   never a fake count. */
+(function(){
+  document.addEventListener('click', function(ev){
+    var t = ev.target && ev.target.closest ? ev.target.closest('#nmMsgList .react-row .pill.act') : null;
+    if(!t) return;
+    if(t.hasAttribute('data-p4-comment')){
+      var ta = document.getElementById('nmMsgBody');
+      if(ta){ ta.focus(); try{ ta.scrollIntoView({block:'nearest'}); }catch(e){} }
+      return;
+    }
+    if(t.hasAttribute('data-p4-share')){
+      try{ if(window.showToast) window.showToast('Sharing a message arrives with Smart Share — not live here yet.'); }catch(e){}
+      return;
+    }
+    var id = t.getAttribute('data-nm-msgid'), r = t.getAttribute('data-nm-react');
+    if(id && r){
+      /* the base binding (target phase) has already toggled this pill;
+         mirror its state onto the same reaction on every board here */
+      var on = t.classList.contains('on');
+      try{
+        document.querySelectorAll('#nmMsgList .react-row [data-nm-msgid="' + id + '"][data-nm-react="' + r + '"]').forEach(function(b){
+          b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+      }catch(e){}
+    }
+  });
+})();
+</script>
 </body></html>
