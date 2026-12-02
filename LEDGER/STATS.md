@@ -1,12 +1,12 @@
 # Smart Stats — Team Naya
 
-_Last updated: 2026-12-02 16:01 UTC_
+_Last updated: 2026-12-02 16:33 UTC_
 
 ## Actions: verified, not claimed
 
-- **Total scored actions:** 11281
+- **Total scored actions:** 11300
 - ✅ Verified (8+): 11110
-- 🟡 Partial (5–7): 160
+- 🟡 Partial (5–7): 179
 - 🟠 Weak (<5): 4
 - 🚨 Phantom (claimed, never existed): 7
 - **Verification rate:** 98% of actions fully verified
@@ -496,30 +496,30 @@ _Last updated: 2026-12-02 16:01 UTC_
 - **seat-stall-20261025-0953:** 2 actions, avg 8.2/10
 - **seat-stall-20261025-1058:** 2 actions, avg 8.2/10
 - **seat-stall-20261025-1158:** 2 actions, avg 8.2/10
-- **seat-stall-20261025-1259:** 1 actions, avg 9.0/10
-- **seat-stall-20261025-1404:** 1 actions, avg 9.0/10
-- **seat-stall-20261025-1509:** 1 actions, avg 9.0/10
-- **seat-stall-20261025-1614:** 1 actions, avg 9.0/10
-- **seat-stall-20261025-1720:** 1 actions, avg 9.0/10
-- **seat-stall-20261025-1824:** 1 actions, avg 9.0/10
-- **seat-stall-20261025-1928:** 1 actions, avg 9.0/10
-- **seat-stall-20261025-2033:** 1 actions, avg 9.0/10
-- **seat-stall-20261025-2139:** 1 actions, avg 9.0/10
-- **seat-stall-20261025-2243:** 1 actions, avg 9.0/10
-- **seat-stall-20261025-2348:** 1 actions, avg 9.0/10
-- **seat-stall-20261026-0053:** 1 actions, avg 9.0/10
-- **seat-stall-20261026-0158:** 1 actions, avg 9.0/10
-- **seat-stall-20261026-0258:** 1 actions, avg 9.0/10
-- **seat-stall-20261026-0358:** 1 actions, avg 9.0/10
-- **seat-stall-20261026-0502:** 1 actions, avg 9.0/10
+- **seat-stall-20261025-1259:** 2 actions, avg 8.2/10
+- **seat-stall-20261025-1404:** 2 actions, avg 8.2/10
+- **seat-stall-20261025-1509:** 2 actions, avg 8.2/10
+- **seat-stall-20261025-1614:** 2 actions, avg 8.2/10
+- **seat-stall-20261025-1720:** 2 actions, avg 8.2/10
+- **seat-stall-20261025-1824:** 2 actions, avg 8.2/10
+- **seat-stall-20261025-1928:** 2 actions, avg 8.2/10
+- **seat-stall-20261025-2033:** 2 actions, avg 8.2/10
+- **seat-stall-20261025-2139:** 2 actions, avg 8.2/10
+- **seat-stall-20261025-2243:** 2 actions, avg 8.2/10
+- **seat-stall-20261025-2348:** 2 actions, avg 8.2/10
+- **seat-stall-20261026-0053:** 2 actions, avg 8.2/10
+- **seat-stall-20261026-0158:** 2 actions, avg 8.2/10
+- **seat-stall-20261026-0258:** 2 actions, avg 8.2/10
+- **seat-stall-20261026-0358:** 2 actions, avg 8.2/10
+- **seat-stall-20261026-0502:** 2 actions, avg 8.2/10
 - **gate-stall-20261026-0603:** 2 actions, avg 8.5/10
 - **gate-stall-20261026-0704:** 2 actions, avg 8.2/10
 - **gate-stall-20261026-0808:** 2 actions, avg 8.2/10
 - **gate-stall-20261026-0909:** 2 actions, avg 8.2/10
 - **gate-stall-20261026-1014:** 2 actions, avg 8.2/10
-- **seat-stall-20261026-1118:** 1 actions, avg 9.0/10
-- **seat-stall-20261026-1224:** 1 actions, avg 9.0/10
-- **seat-stall-20261026-1328:** 1 actions, avg 9.0/10
+- **seat-stall-20261026-1118:** 2 actions, avg 8.2/10
+- **seat-stall-20261026-1224:** 2 actions, avg 8.2/10
+- **seat-stall-20261026-1328:** 2 actions, avg 8.2/10
 - **gate-stall-20261026-1437:** 2 actions, avg 8.2/10
 - **gap-gate-stall-20261026-1437:** 1 actions, avg 9.0/10
 - **gate-stall-20261026-1541:** 2 actions, avg 8.2/10
