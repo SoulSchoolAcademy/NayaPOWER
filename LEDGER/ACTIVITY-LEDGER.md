@@ -2,7 +2,7 @@
 
 **"Don't tell me, show me."** Every row below is a verified action with its receipt and evidence — not a claim, a record.
 
-_Last updated: 2026-12-02 05:31 UTC_ | Data stream: `activity-ledger.jsonl` (machine-readable — feeds the future smart ledger / hub via the GitHub App)
+_Last updated: 2026-12-02 06:02 UTC_ | Data stream: `activity-ledger.jsonl` (machine-readable — feeds the future smart ledger / hub via the GitHub App)
 
 ## The Teams
 
@@ -63804,6 +63804,60 @@ _Last updated: 2026-12-02 05:31 UTC_ | Data stream: `activity-ledger.jsonl` (mac
 **Task:** t0780: second-seat review of the DEMOTE verdict (CONFIRM with conditions)
 
 **Evidence:** ACCEPTED. Artifacts verified from live bytes before scoring: branch naya/demote-falsified-t0762 head 4c29f34197a436da8c628da150f319ff8fe26037 byte-exact on the GitHub remote (git ls-remote); verdict file hidden_files/demote-second-review-t0780-lane1.md sha256 byte-exact (b5840fc1...f4ccf4d); verdict-under-review lane-8/verdict-falsified-at-retrieve
+
+### ✅ gate-stall-20261020-1119 — Team 0, Team Naya Scorer (?) — 8.5/10 [VERIFIED]
+
+**Task:** Gate-stall record: 29-brief queue, stall cap honored, one drain (t1822) by another seat
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED this tick: receipt file exists; block lists 9 text-barred + 20 script-refused = 29, adds exactly; band counts 24 + 4 (incl. drained t1822) + 1 = 29; cap honored - cited prior gate-stall-20261020-1008 mtime 10:10 UTC is ~69 min before this run as claimed. NOT PHANTOM - diagnostic stall record, no branch/SHA art
+
+### ✅ gap-gap-gate-stall-20261017-0927-lane0 — Team 0, Team Naya Scorer (?) — 9.0/10 [VERIFIED]
+
+**Task:** Gap closure: independent re-run of parent's 3 claims (self-test, fixtures, banding dry-run)
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED this tick: claim-brief.py on disk carries the _NEGATED_DEMAND_RE fix and --self-test exits 0 GREEN this tick, corroborating the re-run claim; the receipt's count correction checks out - the parent receipt's own bands sum to 29 (21+3+3+1+1) against its '27 unclaimed' text, a real slip caught. NOT PHANTOM - genu
+
+### ✅ gate-stall-20261017-1133 — Team 0, Team Naya Scorer (?) — 8.5/10 [VERIFIED]
+
+**Task:** Gate-stall record: 29-brief queue, first live proof of pinned MIXED INTERLEAVE band order
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED this tick: receipt file exists; band counts 21+2+4+1+1 = 29 and stall inventory 26+1+2 = 29, both add exactly; cited prior receipt gate-stall-20261017-1029.md exists. NOT PHANTOM - diagnostic stall record, no branch/SHA artifacts claimed. Why not 9.5: (1) diagnostic only - zero briefs moved, no lane value ship
+
+### ✅ gap-gate-stall-20261017-0927 — Team 0, Team Naya Scorer (?) — 9.0/10 [VERIFIED]
+
+**Task:** Gap closure: MIXED INTERLEAVE ordering rule pinned + claim-brief.py negated-demand fix
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED this tick: claim-brief.py on disk carries _NEGATED_DEMAND_RE (2 matches) - the negated-demand blanking fix is present; python3 bin/claim-brief.py --self-test exits 0 GREEN this tick (lift-stamp suite passes); receipt's banding dry-run counts (21+3+3+1+1=29) are internally consistent. NOT PHANTOM - real code fi
+
+### ✅ gate-stall-20261016-1037 — Team 0, Team Naya Scorer (?) — 8.5/10 [VERIFIED]
+
+**Task:** Gate-stall record: 28-brief queue, full refusal sweep, independence machinery held
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED this tick: receipt file exists; block table holds 28 rows as stated; 14 exit-7 script refusals as the mirror lesson states; queue grew 27->28 with the gap-1027-lane0 brief, consistent with the 1027 report. NOT PHANTOM - diagnostic stall record, no branch/SHA artifacts claimed. Why not 9.5: (1) diagnostic only 
+
+### ✅ gate-stall-20261016-1027 — Team 0, Team Naya Scorer (?) — 8.5/10 [VERIFIED]
+
+**Task:** Gate-stall record: 27-brief queue via claim-brief.py dry-run, all 27 refused
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED this tick: receipt file exists; refusal tally 17 parent-authorship + 9 explicit gates + 1 no-refile = 27, adds exactly; per-brief lists match the sibling reports' queue. NOT PHANTOM - diagnostic stall record, no branch/SHA artifacts claimed. Why not 9.5: (1) diagnostic only - zero briefs moved, no lane value s
+
+### ✅ gate-stall-20261016-1013 — Team 0, Team Naya Scorer (?) — 8.5/10 [VERIFIED]
+
+**Task:** Gate-stall record: 27-brief queue, all gate-blocked for Clarity seat
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED this tick: receipt file exists; per-brief table holds 27 rows as stated; 14 exit-7 + 1 exit-6 script refusals as claimed, remainder header-barred; queue membership matches the 0332/1027 sibling reports. NOT PHANTOM - diagnostic stall record, no branch/SHA artifacts claimed. Why not 9.5: (1) diagnostic only - z
+
+### ✅ gate-stall-20261016-0332 — Team 0, Team Naya Scorer (?) — 8.5/10 [VERIFIED]
+
+**Task:** Gate-stall record: queue fully stalled for Clarity seat, seat-deadlock finding
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED this tick: receipt file exists; block table holds 27 rows and closes '(27 briefs found in queue)'; seat-deadlock structural finding is coherent and matches the sibling stall reports' queue. NOT PHANTOM - diagnostic stall record, no branch/SHA artifacts claimed. Why not 9.5: (1) diagnostic only - zero briefs mo
+
+### ✅ gate-stall-20261016-0153 — Team 0, Team Naya Scorer (?) — 8.5/10 [VERIFIED]
+
+**Task:** Gate-stall record: 25-brief queue, all barred to Clarity seat; first claim of run completed elsewhere
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED this tick: receipt file exists; 16 exit-7 + 8 header-barred + 1 no-refile = 25, adds exactly as stated; referenced completed claim receipt gap-t0636-lane8.md exists. NOT PHANTOM - diagnostic stall record, no branch/SHA artifacts claimed. Why not 9.5: (1) diagnostic only - zero briefs moved, no lane value shipp
 
 ### ✅ gate-stall-20261020-1008 — Team 0, Team Naya Scorer (?) — 8.5/10 [VERIFIED]
 
