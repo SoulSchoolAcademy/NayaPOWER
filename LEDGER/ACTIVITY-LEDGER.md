@@ -2,7 +2,7 @@
 
 **"Don't tell me, show me."** Every row below is a verified action with its receipt and evidence — not a claim, a record.
 
-_Last updated: 2026-12-02 16:33 UTC_ | Data stream: `activity-ledger.jsonl` (machine-readable — feeds the future smart ledger / hub via the GitHub App)
+_Last updated: 2026-12-02 17:01 UTC_ | Data stream: `activity-ledger.jsonl` (machine-readable — feeds the future smart ledger / hub via the GitHub App)
 
 ## The Teams
 
@@ -63950,6 +63950,126 @@ _Last updated: 2026-12-02 16:33 UTC_ | Data stream: `activity-ledger.jsonl` (mac
 **Task:** t0780: second-seat review of the DEMOTE verdict (CONFIRM with conditions)
 
 **Evidence:** ACCEPTED. Artifacts verified from live bytes before scoring: branch naya/demote-falsified-t0762 head 4c29f34197a436da8c628da150f319ff8fe26037 byte-exact on the GitHub remote (git ls-remote); verdict file hidden_files/demote-second-review-t0780-lane1.md sha256 byte-exact (b5840fc1...f4ccf4d); verdict-under-review lane-8/verdict-falsified-at-retrieve
+
+### 🟡 gate-stall-20261027-1436 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused exit 7)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists; 31 briefs claim-attempted, all refused (exit 7 authorship/routing gate present); prior sweep none named exists in receipts: None; queue left unchanged, no file claimed or moved. No branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design
+
+### 🟡 gate-stall-20261027-1330 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused exit 7)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists; 31 briefs claim-attempted, all refused (exit 7 authorship/routing gate present); prior sweep none named exists in receipts: None; queue left unchanged, no file claimed or moved. No branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design
+
+### 🟡 gate-stall-20261027-1224 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused exit 7)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists; 31 briefs claim-attempted, all refused (exit 7 authorship/routing gate present); prior sweep none named exists in receipts: None; queue left unchanged, no file claimed or moved. No branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work delivered by design
+
+### 🟡 gate-stall-20261027-1123 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused exit 7)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists; 31 briefs claim-attempted, all refused (exit 7 authorship/routing gate present); prior sweep gate-stall-20261027-1018.md exists in receipts: True; queue left unchanged, no file claimed or moved. No branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work de
+
+### 🟡 gate-stall-20261027-1018 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused exit 7)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists; 31 briefs claim-attempted, all refused (exit 7 authorship/routing gate present); prior sweep gate-stall-20261027-0913.md exists in receipts: True; queue left unchanged, no file claimed or moved. No branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work de
+
+### 🟡 gate-stall-20261027-0913 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused exit 7)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists; 31 briefs claim-attempted, all refused (exit 7 authorship/routing gate present); prior sweep gate-stall-20261027-0808.md exists in receipts: True; queue left unchanged, no file claimed or moved. No branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work de
+
+### 🟡 gate-stall-20261027-0808 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused exit 7)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists; 31 briefs claim-attempted, all refused (exit 7 authorship/routing gate present); prior sweep gate-stall-20261027-0703.md exists in receipts: True; queue left unchanged, no file claimed or moved. No branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work de
+
+### 🟡 gate-stall-20261027-0703 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused exit 7)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists; 31 briefs claim-attempted, all refused (exit 7 authorship/routing gate present); prior sweep gate-stall-20261027-0559.md exists in receipts: True; queue left unchanged, no file claimed or moved. No branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work de
+
+### 🟡 gate-stall-20261027-0559 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused exit 7)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists; 31 briefs claim-attempted, all refused (exit 7 authorship/routing gate present); prior sweep gate-stall-20261027-0454.md exists in receipts: True; queue left unchanged, no file claimed or moved. No branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work de
+
+### 🟡 gate-stall-20261027-0454 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused exit 7)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists; 31 briefs claim-attempted, all refused (exit 7 authorship/routing gate present); prior sweep gate-stall-20261027-0348.md exists in receipts: True; queue left unchanged, no file claimed or moved. No branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work de
+
+### 🟡 gate-stall-20261027-0348 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused exit 7)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists; 31 briefs claim-attempted, all refused (exit 7 authorship/routing gate present); prior sweep gate-stall-20261027-0248.md exists in receipts: True; queue left unchanged, no file claimed or moved. No branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work de
+
+### 🟡 gate-stall-20261027-0248 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused exit 7)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists; 31 briefs claim-attempted, all refused (exit 7 authorship/routing gate present); prior sweep gate-stall-20261027-0145.md exists in receipts: True; queue left unchanged, no file claimed or moved. No branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work de
+
+### 🟡 gate-stall-20261027-0145 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused exit 7)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists; 31 briefs claim-attempted, all refused (exit 7 authorship/routing gate present); prior sweep gate-stall-20261027-0039.md exists in receipts: True; queue left unchanged, no file claimed or moved. No branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work de
+
+### 🟡 gate-stall-20261027-0039 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused exit 7)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists; 31 briefs claim-attempted, all refused (exit 7 authorship/routing gate present); prior sweep gate-stall-20261026-2334.md exists in receipts: True; queue left unchanged, no file claimed or moved. No branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work de
+
+### 🟡 gate-stall-20261026-2334 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused exit 7)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists; 31 briefs claim-attempted, all refused (exit 7 authorship/routing gate present); prior sweep gate-stall-20261026-2230.md exists in receipts: True; queue left unchanged, no file claimed or moved. No branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work de
+
+### 🟡 gate-stall-20261026-2230 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (28 briefs, all refused exit 7)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists; 28 briefs claim-attempted, all refused (exit 7 authorship/routing gate present); prior sweep gate-stall-20261026-2122.md exists in receipts: True; queue left unchanged, no file claimed or moved. No branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work de
+
+### 🟡 gate-stall-20261026-2122 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (27 briefs, all refused exit 7)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists; 27 briefs claim-attempted, all refused (exit 7 authorship/routing gate present); prior sweep gate-stall-20261026-2019.md exists in receipts: True; queue left unchanged, no file claimed or moved. No branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work de
+
+### 🟡 gate-stall-20261026-2019 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (27 briefs, all refused exit 7)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists; 27 briefs claim-attempted, all refused (exit 7 authorship/routing gate present); prior sweep gate-stall-20261026-1918.md exists in receipts: True; queue left unchanged, no file claimed or moved. No branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work de
+
+### 🟡 gate-stall-20261026-1918 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (27 briefs, all refused exit 7)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists; 27 briefs claim-attempted, all refused (exit 7 authorship/routing gate present); prior sweep gate-stall-20261026-1812.md exists in receipts: True; queue left unchanged, no file claimed or moved. No branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work de
+
+### 🟡 gate-stall-20261026-1812 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (26 briefs, all refused exit 7)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists; 26 briefs claim-attempted, all refused (exit 7 authorship/routing gate present); prior sweep gate-stall-20261026-1703.md exists in receipts: True; queue left unchanged, no file claimed or moved. No branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work de
 
 ### 🟡 seat-stall-20261026-1328 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
 
