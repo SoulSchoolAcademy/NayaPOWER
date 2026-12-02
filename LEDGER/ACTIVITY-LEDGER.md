@@ -2,7 +2,7 @@
 
 **"Don't tell me, show me."** Every row below is a verified action with its receipt and evidence — not a claim, a record.
 
-_Last updated: 2026-12-02 21:02 UTC_ | Data stream: `activity-ledger.jsonl` (machine-readable — feeds the future smart ledger / hub via the GitHub App)
+_Last updated: 2026-12-02 21:33 UTC_ | Data stream: `activity-ledger.jsonl` (machine-readable — feeds the future smart ledger / hub via the GitHub App)
 
 ## The Teams
 
@@ -64032,6 +64032,12 @@ _Last updated: 2026-12-02 21:02 UTC_ | Data stream: `activity-ledger.jsonl` (mac
 **Task:** t0780: second-seat review of the DEMOTE verdict (CONFIRM with conditions)
 
 **Evidence:** ACCEPTED. Artifacts verified from live bytes before scoring: branch naya/demote-falsified-t0762 head 4c29f34197a436da8c628da150f319ff8fe26037 byte-exact on the GitHub remote (git ls-remote); verdict file hidden_files/demote-second-review-t0780-lane1.md sha256 byte-exact (b5840fc1...f4ccf4d); verdict-under-review lane-8/verdict-falsified-at-retrieve
+
+### ✅ gate-stall-20261202-2124 — Team 0, Team Naya Scorer (?) — 8.0/10 [VERIFIED]
+
+**Task:** Gate-stall sweep — 2026-12-02 21:24Z claim sweep, 31/31 refused
+
+**Evidence:** Verified: receipt exists; claim-sweep log SHA-256 88f7ff2f... matches receipt exactly; queue 31 brief-*.md, 0 brief-tNNNN-* re-counted; log table has 31 numbered attempts, totals 29 x exit 7 / 2 x exit 2, 0 claimed; brief-gap-gate-stall-20261026-2230-lane0.md script-attempted this run (log line 14), closing the 20:20Z unattempted hole; zero-delta v
 
 ### 🟡 gate-stall-20261202-2020 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
 
