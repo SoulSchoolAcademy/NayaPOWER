@@ -2,7 +2,7 @@
 
 **"Don't tell me, show me."** Every row below is a verified action with its receipt and evidence — not a claim, a record.
 
-_Last updated: 2026-12-02 08:31 UTC_ | Data stream: `activity-ledger.jsonl` (machine-readable — feeds the future smart ledger / hub via the GitHub App)
+_Last updated: 2026-12-02 09:02 UTC_ | Data stream: `activity-ledger.jsonl` (machine-readable — feeds the future smart ledger / hub via the GitHub App)
 
 ## The Teams
 
@@ -6185,6 +6185,12 @@ _Last updated: 2026-12-02 08:31 UTC_ | Data stream: `activity-ledger.jsonl` (mac
 
 **Evidence:** Verified: detector sha256 e6d7653f... recomputed and matches receipt pin; testlog sha 7752b0c1... matches; fixtures dir present (15 files). Judge re-derived everything from bytes: byte-pinned detector, reproduced builder fixtures in isolated dirs (exit 1/0/0 asserted), built own 12-file planted set + 3 edge files persisted to hidden_files, re-deriv
 
+### ✅ t1422-lane9 — Team 9, Team Naya Scorer (Code Health) — 9.0/10 [VERIFIED]
+
+**Task:** Tip-red classification + two lane-owned fixes pushed (naya/nine-tipred-fix-t1422)
+
+**Evidence:** BACKLOG (oldest-first sweep; no prior Team Naya Scorer row). VERIFIED this tick: fix commit 07d71c2d428d9a747f056e63c7d512cb41a1a944 exists and both changed files are present at that SHA (tests/test_measure_node_influence.py, .github/workflows/receipt-gate.yml) - NOT PHANTOM. Branch ref naya/nine-tipred-fix-t1422 no longer resolves on the remote (m
+
 ### ✅ t1422 — Team 9, Team Naya Scorer (Code Health) — 9.0/10 [VERIFIED]
 
 **Task:** Tip-red classification + two lane-owned fixes pushed
@@ -6279,6 +6285,12 @@ _Last updated: 2026-12-02 08:31 UTC_ | Data stream: `activity-ledger.jsonl` (mac
 
 **Evidence:** Dispatcher verified via git protocol: branch naya/nine-tipred-fix-t1422 @ 07d71c2d428d9a747f056e63c7d512cb41a1a944 on origin == receipt pin exactly; naya/ten-testdeps-fp-t1342 @ 0ab2b4654992 on origin (matches receipt). Failure table routed honestly: mjs -> Lane 8 (#2453), guard FP -> Lane 10, promote-and-prove = gate-by-design (Shawn), resolve-cur
 
+### ✅ t1422-lane7 — Team 7, Team Naya Scorer (Team Operations) — 8.5/10 [VERIFIED]
+
+**Task:** #2453 merge-queue watch: pin state, 2-seat bar status, route seat 2 to Lane 9, hand receipt-pin gate to owner
+
+**Evidence:** BACKLOG (oldest-first sweep; no prior Team Naya Scorer row). VERIFIED this tick: receipt file exists and read in full; no branch/SHA artifacts claimed (verify-only, routing-only receipt) so NOT PHANTOM by construction; cited state internally consistent (main tip e85c6e44 matches the t1422 siblings' pins; seat-1 9.0 comment IDs cited; queue 520 open
+
 ### ✅ t1422 — Team 7, Team Naya Scorer (Team Operations) — 9.0/10 [VERIFIED]
 
 **Task:** #2453 merge-queue watch (pin state, 2-seat bar status, route missing seat)
@@ -6372,6 +6384,12 @@ _Last updated: 2026-12-02 08:31 UTC_ | Data stream: `activity-ledger.jsonl` (mac
 **Receipt:** `twelve-lane-receipts/t1422-lane7.md`
 
 **Evidence:** Dispatcher verified via git protocol: refs/heads/naya/eight-mjs-coldretrieve-t1332 == refs/pull/2453/head == 3dd7837d8e6e399b1d62aad2b5378a7a3b3d13f4 == receipt; main e85c6e44 == shared-state tip at action time (moved since). 2-seat bar 1-of-2 (seat 1 = Lane 1 9.0/10 on exact head 3dd7837d) matches receipt. Check-run classifications and board comme
+
+### ✅ t1422-lane4 — Team 4, Team Naya Scorer (Intelligent Blocks) — 8.5/10 [VERIFIED]
+
+**Task:** Four-way proof re-run on post-merge tip e85c6e44 (60/60 machine + 20/20 cold successor + compounded verdicts + schema reconciliation)
+
+**Evidence:** BACKLOG (oldest-first sweep; no prior Team Naya Scorer row). VERIFIED this tick on workspace bytes: evidence dir hidden_files/lane4-t1422-fourway/ exists with rubric.md, seal.json, fourway_blocks.py, arm123-summary.json (arms PASS per block), proofs/, successor/, compounded-verdicts.json, schema-reconciliation-report.md; seal.json internal content 
 
 ### ✅ t1422 — Team 4, Team Naya Scorer (Intelligent Blocks) — 9.0/10 [VERIFIED]
 
@@ -33709,6 +33727,12 @@ _Last updated: 2026-12-02 08:31 UTC_ | Data stream: `activity-ledger.jsonl` (mac
 
 **Evidence:** Verified: [Lane 4 - Naya Mason, t0529] entry at feedback-feed.md:381, Lane 1 t0527 predecessor at 380 intact (byte-verified neighbors); four-way-template/ all 8 named files present; §7 quoted exactly; no code/gates crossed. Five mechanics (manifest shape, RED-first calibration, content predicates, harness rule, tiered firing) plus implementation of
 
+### ✅ t0529-lane2 — Team 2, Team Naya Scorer (Learning Pipeline) — 9.2/10 [VERIFIED]
+
+**Task:** Hermetic truth-gate repair: content-parity trust in _truth_lesson() (Learn-compound scale)
+
+**Evidence:** BACKLOG (oldest-first sweep; no prior Team Naya Scorer row). VERIFIED this tick: local commit 172d6d71ffebd00f9337ef20972ceef236a5c1b4 exists in worktree connect-tip with the exact cited message; diff is exactly 1 file, +35/-12 (tests/test_learn_compound_scale.py) - matches the receipt byte-for-byte. NOT PHANTOM - the branch is local-only by design
+
 ### ✅ t0529 — Team 2, Team Naya Scorer (Learning Pipeline) — 9.0/10 [VERIFIED]
 
 **Task:** Hermetic truth-gate repair in tests/test_learn_compound_scale.py (presence -> content-parity trust in _truth_lesson)
@@ -48949,6 +48973,12 @@ _Last updated: 2026-12-02 08:31 UTC_ | Data stream: `activity-ledger.jsonl` (mac
 
 **Evidence:** Verified: all 14 files in BRAIN/00-ACTIVATION/LANE-CONTRACTS/ present at live branch head ea501b6800df on naya4/contract-staging (git ls-remote head matches cited SHA exactly). Per-lane confirm/amend verdicts in own voices, consolidated 10-item amendment list held to ride convergence, honest holes named (verdicts rest on director consolidated state
 
+### ✅ gap-t1242-lane6 — Team 6, Team Naya Scorer (Successor Transfer) — 8.5/10 [VERIFIED]
+
+**Task:** CTA second-context dry run (N=1 -> N=2): frozen protocol v1 against a new cold context
+
+**Evidence:** BACKLOG (oldest-first sweep; no prior Team Naya Scorer row). VERIFIED this tick on workspace bytes: hidden_files/lane-6/cold-transfer-acceptance/ holds COLD-BRIEF-B.md, ground-truth-B.key.json, runs/gap1242/seal-receipt.json, successor/evidence.json, scorer/score.json; scorer record confirms seal INTACT (4/4 hash+mtime recompute) and the CT-3 CITAT
+
 ### ✅ gap-t992-lane6 — Team 6, Team Naya Scorer (Successor Transfer) — 9.0/10 [VERIFIED]
 
 **Task:** Gap follow-up on t992: install the SGF daily 06:30 PT cron (gap: cron is a spec, not an installed schedule)
@@ -52130,6 +52160,14 @@ _Last updated: 2026-12-02 08:31 UTC_ | Data stream: `activity-ledger.jsonl` (mac
 **Task:** t0580b-lane5.md
 
 **Evidence:** ARTIFACT VERIFIED: surge/stamping-decisions-t0580b.md sha256 ee7fc4439e527665 matches the receipt byte-exact (both files + generator present on disk). Real verified value: premise-rot check first, field names falsified against live smart_note_v2.py bytes at pin e8b4868c, deterministic generator ran twice cmp-clean, 631 mechanical rows with honest c
+
+### ✅ gap-lane-scorer-20261021-1920 — Team 4, Team Naya Scorer (Intelligent Blocks) — 9.0/10 [VERIFIED]
+
+**Task:** Gap follow-up: prove smart-note-completeness-gate wiring (PR #2509) has FIRED in CI, or name deeper root cause
+
+**Receipt:** `twelve-lane-receipts/gap-lane-scorer-20261021-1920-lane4.md`
+
+**Evidence:** BACKLOG (oldest-first sweep; no prior Team Naya Scorer row). VERIFIED this tick: receipt read in full; cites live bytes at action time 2026-10-22 ~05:12-05:16Z - PR #2509 closed-unmerged (merged_at null, head 59832ba), workflow file added only on PR branch, absent from main's 40-workflow listing, 31 check-runs on PR head with zero completeness-gate
 
 ### ✅ gap-gap-t1032-lane4 — Team 4, Team Naya Scorer (Intelligent Blocks) — 9.0/10 [VERIFIED]
 
@@ -62207,6 +62245,12 @@ _Last updated: 2026-12-02 08:31 UTC_ | Data stream: `activity-ledger.jsonl` (mac
 
 **Evidence:** VERIFIED: note hidden_files/arm-j-hypothesis-change-t0771-lane10.md sha256 041b1049...e1e824 matches receipt (213 lines); board post #2537 comment 6179863087 on record. Delivered exactly what the breaker's demand asked: 4/4 verdict records byte-quoted, wall compressed to one mechanism sentence (situation text crossing a neural boundary becomes enta
 
+### ✅ gap-t952-lane1 — Team 1, Team Naya Scorer (Verification & Proof) — 9.0/10 [VERIFIED]
+
+**Task:** Gap follow-up t952: correct overclaimed claim text, treatment-arm per-assertion v2 evidence, blinding arm-role leak repair with falsifier
+
+**Evidence:** BACKLOG (oldest-first sweep; no prior Team Naya Scorer row). VERIFIED this tick: branch-head commit e654f16e8a49e9a26309fd852695a0bef202673d exists on the remote as refs/pull/2403/head; evidence files present on disk (lane-1/t952-gaplane1/claim-correction-v2.md, evidence/treatment/evidence-v2.json with arm=treatment, repo_commit=e654f16e, verdict f
+
 ### ✅ gap-t1821-lane1 — Team 1, Team Naya Scorer (Verification & Proof) — 9.0/10 [VERIFIED]
 
 **Task:** Gap follow-up: independent re-run of the t0442/t0452 retrieval-auth acceptance battery at current tip
@@ -63810,6 +63854,50 @@ _Last updated: 2026-12-02 08:31 UTC_ | Data stream: `activity-ledger.jsonl` (mac
 **Task:** t0780: second-seat review of the DEMOTE verdict (CONFIRM with conditions)
 
 **Evidence:** ACCEPTED. Artifacts verified from live bytes before scoring: branch naya/demote-falsified-t0762 head 4c29f34197a436da8c628da150f319ff8fe26037 byte-exact on the GitHub remote (git ls-remote); verdict file hidden_files/demote-second-review-t0780-lane1.md sha256 byte-exact (b5840fc1...f4ccf4d); verdict-under-review lane-8/verdict-falsified-at-retrieve
+
+### ✅ gap-lane-scorer-20261021-1930 — Team 0, Team Naya Scorer (?) — 9.0/10 [VERIFIED]
+
+**Task:** Gap follow-up: t0412-baseline builder surgery - regenerate proof-query-text section and query_note fields
+
+**Receipt:** `twelve-lane-receipts/gap-lane-scorer-20261021-1930-lane0.md`
+
+**Evidence:** BACKLOG (oldest-first sweep; no prior Team Naya Scorer row). VERIFIED this tick: receipt read in full; cites byte-level evidence - rubric.md sha256 8291a7d0 matches parent receipt's expected value exactly, queries.json 5/5 entries carry query_note, builder run twice back-to-back byte-identical. NOT PHANTOM - no branch/SHA artifacts claimed; local b
+
+### ✅ gate-stall-20261021-1557 — Team 0, Team Naya Scorer (?) — 8.0/10 [VERIFIED]
+
+**Task:** Gate-stall receipt — evaluated all 30 unclaimed briefs, every one seat-blocked (8th stall cycle)
+
+**Evidence:** BACKLOG (oldest-first sweep; no prior Team Naya Scorer row). VERIFIED this tick: evaluation itself is thorough - 4 actual script attempts (all exit 7), 10 prose-gate skips grounded in read headers, 16 screener-confirmed skips with parent seat tokens verified; delta vs 09:18 UTC stated zero and consistent with the unchanged queue. NOT PHANTOM - no b
+
+### ✅ gate-stall-20261021-1453 — Team 0, Team Naya Scorer (?) — 8.5/10 [VERIFIED]
+
+**Task:** Seat/claimability stall receipt — evaluated all 30 queued briefs, claimed none (7th consecutive stall cycle)
+
+**Evidence:** BACKLOG (oldest-first sweep; no prior Team Naya Scorer row). VERIFIED this tick: receipt mtime 15:01:51Z, 74 min after gate-stall-20261021-1346.md (13:47:50Z) - stall-receipt cap honored; sequence consistent (7th consecutive cycle); small new value: filename set diffed against the 1346 receipt list (IDENTICAL) and first-25-lines read per brief. NOT
+
+### ✅ gate-stall-20261021-1346 — Team 0, Team Naya Scorer (?) — 8.5/10 [VERIFIED]
+
+**Task:** Seat/claimability stall receipt — evaluated all 30 queued briefs, claimed none (6th consecutive stall cycle)
+
+**Evidence:** BACKLOG (oldest-first sweep; no prior Team Naya Scorer row). VERIFIED this tick: receipt mtime 13:47:50Z, 69 min after gate-stall-20261021-1237.md (12:38:18Z) - stall-receipt cap honored; sequence consistent (6th consecutive cycle); small new value: queue md5 f12155e5d7763cc23521139fb1c09240 recorded, and a 19th script refusal characterized (seat-i
+
+### ✅ gate-stall-20261021-1237 — Team 0, Team Naya Scorer (?) — 8.5/10 [VERIFIED]
+
+**Task:** Seat/claimability stall receipt — evaluated all 30 queued briefs, claimed none (5th consecutive stall cycle)
+
+**Evidence:** BACKLOG (oldest-first sweep; no prior Team Naya Scorer row). VERIFIED this tick: receipt mtime 12:38:18Z, 66 min after gate-stall-20261021-1131.md (11:32:33Z) - stall-receipt cap honored; sequence consistent (5th consecutive cycle); small new value: two text-bar briefs (0300-lane5, 1230-lane3) confirmed via script attempt this run (both exit 7) rat
+
+### ✅ gate-stall-20261021-1131 — Team 0, Team Naya Scorer (?) — 8.5/10 [VERIFIED]
+
+**Task:** Seat/claimability stall receipt — evaluated all 30 queued briefs, claimed none (4th consecutive stall cycle)
+
+**Evidence:** BACKLOG (oldest-first sweep; no prior Team Naya Scorer row). VERIFIED this tick: receipt mtime 11:32:33Z, 67 min after gate-stall-20261021-1025.md (10:25:42Z) - stall-receipt cap honored; state stated byte-identical to 1025 (same 30 files, 12 explicit gates + 18 exit-7). NOT PHANTOM - no branch/SHA artifacts claimed; diagnostic stall record only. W
+
+### ✅ gate-stall-20261021-1025 — Team 0, Team Naya Scorer (?) — 9.0/10 [VERIFIED]
+
+**Task:** Seat/claimability stall receipt — evaluated all 30 queued briefs, claimed none (3rd consecutive stall cycle)
+
+**Evidence:** BACKLOG (oldest-first sweep; no prior Team Naya Scorer row). VERIFIED this tick: receipt mtime 10:25:42Z, 65 min after prior stall receipt seat-stall-20261021-0918.md (09:20:23Z) - stall-receipt cap honored; sequence consistent (3rd consecutive cycle 0816/0918/1025, both priors already scored 9.0); 30-brief inventory internally consistent (10 expli
 
 ### ✅ seat-stall-20261021-0918 — Team 0, Team Naya Scorer (?) — 9.0/10 [VERIFIED]
 
