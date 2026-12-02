@@ -3222,12 +3222,36 @@ function nmRefreshMsgView(){
   var stage = document.querySelector('.mail-stage');
   if(!stage) return;
   var wasHidden = view.hidden; /* the refresh must never change visibility */
+  /* fix84 hunk 2 — DRAFT PRESERVATION across the refresh. nmMsgViewHtml
+     renders #nmMsgBody EMPTY, so this replaceChild destroys any live
+     draft unless it is carried over HERE, at the swap itself. fix84's
+     sink catch (attempt 2, launch load 2.68) proved the loss in-page:
+     node-swap 0->1 fired mid-typing (t=60902, new node val='') and the
+     typed token's first character never reached the successor node —
+     the surviving draft read 14 of 15 chars for the rest of the
+     session; the watcher layers that usually restore the value sample
+     it on their own cadence and had not yet recorded that keystroke.
+     Capture value/focus/selection immediately before the swap and
+     restore onto the new textarea immediately after the bind. */
+  var oldTa = view.querySelector('#nmMsgBody');
+  var draft = oldTa ? oldTa.value : null;
+  var draftFocus = !!(oldTa && document.activeElement === oldTa);
+  var draftSel = null;
+  try{ if(oldTa && draftFocus) draftSel = [oldTa.selectionStart, oldTa.selectionEnd]; }catch(e){}
   var fresh = document.createElement('div');
   fresh.innerHTML = nmMsgViewHtml();
   var nv = fresh.firstChild;
   nv.hidden = wasHidden;
   view.parentNode.replaceChild(nv, view);
   nmBindMsgView();
+  if(draft){
+    var newTa = document.getElementById('nmMsgBody');
+    if(newTa){
+      newTa.value = draft;
+      if(draftFocus){ try{ newTa.focus(); }catch(e){} }
+      if(draftSel){ try{ newTa.setSelectionRange(draftSel[0], draftSel[1]); }catch(e){} }
+    }
+  }
   if(window.nmApplyJewels) window.nmApplyJewels();
   if(window.__nmActBadgeUpdate) window.__nmActBadgeUpdate();
 }
