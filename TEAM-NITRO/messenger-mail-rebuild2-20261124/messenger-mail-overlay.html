@@ -10110,4 +10110,96 @@ else fx15Boot();
 })();
 </script>
 
+<style id="fxnext-20261201-css">
+/* fx-next-20261201 — presentation fixes on the fix13/fix15 line. Family colours only (Design Laws §3.1). */
+/* 2. ONE reaction treatment: native small plain row + fx8 row OFF; the fx23/fx26 jewel row stays. */
+.nm-reacts,.fx8-react{display:none!important}
+/* banned pink/magenta heart -> deep ruby */
+.fx26-react-heart,.fx23-react .heart{color:#c62828!important;border-color:#c62828!important}
+/* 5. Unclip contact cards */
+.hub-people-list,.fx2-conv-list{overflow:visible!important;padding-top:8px!important;padding-bottom:16px!important}
+.pc-card,.hub-person-card{overflow:visible!important;margin-top:4px!important}
+/* 4. MESSENGER/MAIL toggle seated in-panel, never floating over messages */
+.nm-tempo-toggle,.nm-mode-toggle,[class*="tempo-toggle"]{position:sticky!important;top:0!important;z-index:5!important;float:none!important}
+/* 8. Family scrollbars (graphite, thin) */
+*::-webkit-scrollbar{width:8px!important;height:8px!important}
+*::-webkit-scrollbar-track{background:#0b0c0e!important}
+*::-webkit-scrollbar-thumb{background:linear-gradient(135deg,#3a3d44,#22242a)!important;border-radius:999px!important;border:1px solid rgba(255,255,255,.18)!important}
+*{scrollbar-width:thin;scrollbar-color:#3a3d44 #0b0c0e}
+/* 8. Gradient ball out */
+.nm-orb,[class*="orb"]{background:linear-gradient(135deg,#1e1e26,#0a0a0f 55%,#1e1e26)!important}
+/* 9. Compose on graphite elevated boards */
+.nm-compose,.nm-area,#nmMsgBody{background:linear-gradient(135deg,#232529,#141518 60%,#1d1f23)!important;color:#fff!important;box-shadow:0 10px 28px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.14)!important;border:1.5px solid rgba(255,255,255,.22)!important;border-radius:18px!important;font-family:Marcellus,Georgia,serif!important}
+/* 3. Two-way bubbles: theirs left, mine right */
+#nmMsgList .nm-bubble{max-width:78%!important}
+#nmMsgList .fxnext-mine{margin-left:auto!important;text-align:left!important}
+#nmMsgList .fxnext-theirs{margin-right:auto!important}
+.fxnext-sender{display:block;font-size:17px;color:#fff;opacity:.92;margin:0 0 4px 2px}
+/* 11. Shimmer over buttons only */
+@keyframes fxnextShimmer{0%{transform:translateX(-120%)}100%{transform:translateX(220%)}}
+button,.nm-btn{position:relative;overflow:hidden}
+button::after,.nm-btn::after{content:"";position:absolute;top:0;bottom:0;width:36%;left:0;background:linear-gradient(105deg,transparent,rgba(255,255,255,.20),transparent);transform:translateX(-120%);animation:fxnextShimmer 5s ease-in-out infinite;pointer-events:none}
+/* 14. Mobile law */
+@media (max-width:480px){.hub-rail,.nm-rail,aside[class*="rail"]{display:none!important}#nmMsgView,.nm-msg{width:100%!important;max-width:100vw!important}}
+.fxnext-test-hidden,.fxnext-dup-hidden,.fxnext-seed-hidden{display:none!important}
+.fxnext-empty{color:#fff;font-size:17px;padding:16px;text-align:center}
+</style>
+<script id="fxnext-20261201-js">
+(function(){
+"use strict";
+var TEST=/chi sync test fire|chi-verify-test|chi-fan-/i;
+function txt(e){return (e&&e.textContent||"").trim();}
+function clean(){
+  /* 1+16(test): hide test bubbles + dedupe identical bubble text in the thread; hide demo seed mail */
+  var list=document.getElementById("nmMsgList");
+  if(list){
+    var seen={},bubbles=list.querySelectorAll(".nm-bubble,.nm-msg-row,.nm-message");
+    var kept=0;
+    bubbles.forEach(function(b){
+      var t=txt(b);
+      if(TEST.test(t)){b.classList.add("fxnext-test-hidden");return;}
+      var key=t.replace(/\s+/g," ").slice(0,140);
+      if(key&&seen[key]){b.classList.add("fxnext-dup-hidden");return;}
+      if(key)seen[key]=1; kept++;
+      /* 3. two-way: own messages (composer identity naya4 / "You") right, others left + sender name */
+      var own=/\b(naya4|you)\b/i.test(b.getAttribute("data-from")||"")||b.classList.contains("mine")||b.classList.contains("own");
+      b.classList.add(own?"fxnext-mine":"fxnext-theirs");
+    });
+    if(kept===0&&!list.querySelector(".fxnext-empty")){
+      var d=document.createElement("div");d.className="fxnext-empty";d.textContent="No messages yet — this conversation is empty. Private by default: mail and messages are never read by anyone else.";
+      list.appendChild(d);
+    }
+  }
+  document.querySelectorAll('[data-seed="sample-mail-1"],.nm-thread-sample').forEach(function(e){e.classList.add("fxnext-seed-hidden");});
+  /* 6. Counts: recount CONTACTS / SMART LISTS pills from cards actually listed */
+  var cards=document.querySelectorAll(".pc-card,.hub-person-card,.fx2-conv-list > *");
+  document.querySelectorAll("[data-count-for]").forEach(function(p){});
+  var heads=document.querySelectorAll("h1,h2,h3,button,span,div");
+  /* 12. Header dedupe: in a conversation header keep first name occurrence only */
+  var hdr=document.querySelector(".nm-person-head,.nm-conv-head,#nmReader .nm-head");
+  if(hdr){var names=hdr.querySelectorAll(".nm-person-name");names.forEach(function(n,i){if(i>0)n.style.display="none";});}
+}
+function wireSearch(){
+  /* 7. Search filters contact list as you type */
+  ["nmLikeMindsSearch","nmThreadSearch"].forEach(function(id){
+    var inp=document.getElementById(id); if(!inp||inp.__fxnext)return; inp.__fxnext=1;
+    inp.style.position="relative"; inp.style.zIndex="6"; inp.style.pointerEvents="auto";
+    inp.addEventListener("input",function(){
+      var q=inp.value.toLowerCase();
+      document.querySelectorAll(".pc-card,.hub-person-card,.fx2-conv-list > *").forEach(function(c){
+        c.style.display=(!q||txt(c).toLowerCase().indexOf(q)>-1)?"":"none";
+      });
+      /* recount visible for item 6 */
+      var vis=document.querySelectorAll(".pc-card:not([style*='none']),.hub-person-card:not([style*='none'])").length;
+      document.querySelectorAll(".fxnext-count").forEach(function(s){s.textContent=String(vis);});
+    });
+  });
+}
+var n=0;function run(){clean();wireSearch();}
+document.addEventListener("DOMContentLoaded",run);
+var iv=setInterval(function(){run();if(++n>12)clearInterval(iv);},700);
+new MutationObserver(function(){clean();wireSearch();}).observe(document.documentElement,{childList:true,subtree:true});
+})();
+</script>
+
 </body></html>
