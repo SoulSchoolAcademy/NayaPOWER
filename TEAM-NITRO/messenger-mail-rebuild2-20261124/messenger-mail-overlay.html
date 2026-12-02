@@ -7448,23 +7448,6 @@ function fx8SweepMailOrbs(){
       meta.insertBefore(b, meta.firstChild);
     }
   }
-  qsa('.mail-stage .ml-thread').forEach(function(row){
-    if(row.querySelector('.fx8-mail-orb')) return;
-    var fromEl = row.querySelector('.ml-thread-from');
-    var nm = fromEl ? (fromEl.textContent || '').trim().toLowerCase() : '';
-    var person = null;
-    (window.PC_RAIL_SEED || []).forEach(function(p){ if(p.alias === nm || (fromEl && (fromEl.textContent || '').trim().toLowerCase().indexOf(p.alias) === 0)) person = p; });
-    if(!person) return;
-    var col = '#8e24aa';
-    try { col = window.nmColorFor ? window.nmColorFor(person.alias) : col; } catch(e){}
-    var b = document.createElement('button');
-    b.type = 'button'; b.className = 'nm-orb fx8-mail-orb';
-    b.setAttribute('data-fx2-card', person.alias);
-    b.setAttribute('aria-label', 'Open contact card: ' + person.alias);
-    b.setAttribute('style', '--cc:' + col + ';width:40px;height:40px;min-width:40px;flex:none;');
-    b.textContent = person.alias.charAt(0).toUpperCase();
-    row.insertBefore(b, row.firstChild);
-  });
 }
 
 /* ---------- 1h: feed + DM bar visible on load (placeholder until mount) ---------- */
