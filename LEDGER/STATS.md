@@ -1,12 +1,12 @@
 # Smart Stats — Team Naya
 
-_Last updated: 2026-12-02 11:01 UTC_
+_Last updated: 2026-12-02 11:31 UTC_
 
 ## Actions: verified, not claimed
 
-- **Total scored actions:** 11212
-- ✅ Verified (8+): 11082
-- 🟡 Partial (5–7): 119
+- **Total scored actions:** 11216
+- ✅ Verified (8+): 11084
+- 🟡 Partial (5–7): 121
 - 🟠 Weak (<5): 4
 - 🚨 Phantom (claimed, never existed): 7
 - **Verification rate:** 99% of actions fully verified
@@ -435,12 +435,12 @@ _Last updated: 2026-12-02 11:01 UTC_
 - **gap-t0462-lane10-rescore-2045:** 5 actions, avg 9.2/10
 - **gap-t0803-lane12-followup:** 4 actions, avg 9.4/10
 - **gap-scorer-20261015-0150-pr2608:** 4 actions, avg 9.2/10
-- **seat-stall-20261023-0223:** 1 actions, avg 9.5/10
+- **seat-stall-20261023-0223:** 2 actions, avg 8.8/10
 - **lane-scorer-20261023-0300:** 1 actions, avg 8.5/10
-- **seat-stall-20261023-0329:** 3 actions, avg 9.2/10
-- **seat-stall-20261023-0433:** 2 actions, avg 9.0/10
+- **seat-stall-20261023-0329:** 4 actions, avg 8.9/10
+- **seat-stall-20261023-0433:** 3 actions, avg 8.5/10
 - **gap-20261021-1930-v2:** 1 actions, avg 9.5/10
-- **seat-stall-20261023-0533:** 2 actions, avg 8.8/10
+- **seat-stall-20261023-0533:** 3 actions, avg 8.3/10
 - **seat-stall-20261023-0637:** 1 actions, avg 9.0/10
 - **lane-scorer-20261023-0820:** 2 actions, avg 9.4/10
 - **seat-stall-20261023-0909:** 1 actions, avg 9.0/10
