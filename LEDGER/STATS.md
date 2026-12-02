@@ -1,12 +1,12 @@
 # Smart Stats — Team Naya
 
-_Last updated: 2026-12-02 14:12 UTC_
+_Last updated: 2026-12-02 14:34 UTC_
 
 ## Actions: verified, not claimed
 
-- **Total scored actions:** 11253
-- ✅ Verified (8+): 11100
-- 🟡 Partial (5–7): 142
+- **Total scored actions:** 11260
+- ✅ Verified (8+): 11105
+- 🟡 Partial (5–7): 144
 - 🟠 Weak (<5): 4
 - 🚨 Phantom (claimed, never existed): 7
 - **Verification rate:** 99% of actions fully verified
@@ -15,17 +15,17 @@ _Last updated: 2026-12-02 14:12 UTC_
 
 | Team | Agent | Actions | Avg score | Best |
 |------|-------|---------|-----------|------|
-| Team 1 | Naya Verity | 724 | 9.1 | 9.6 |
+| Team 1 | Naya Verity | 725 | 9.1 | 9.6 |
 | Team 2 | Naya Sage | 717 | 8.9 | 9.5 |
 | Team 3 | Naya Judge | 683 | 9.0 | 10 |
 | Team 4 | Naya Mason | 649 | 9.1 | 9.6 |
-| Team 5 | Naya Seeker | 813 | 9.0 | 9.6 |
+| Team 5 | Naya Seeker | 814 | 9.0 | 9.6 |
 | Team 6 | Naya Heir | 469 | 9.0 | 9.6 |
 | Team 7 | Naya Conductor | 615 | 9.0 | 10 |
-| Team 8 | Naya Sentinel | 657 | 9.0 | 9.5 |
+| Team 8 | Naya Sentinel | 658 | 9.0 | 9.5 |
 | Team 9 | Naya Smith | 791 | 9.0 | 9.5 |
 | Team 10 | Naya Librarian | 1103 | 9.1 | 9.7 |
-| Team 11 | Naya Heart | 743 | 9.1 | 9.6 |
+| Team 11 | Naya Heart | 744 | 9.1 | 9.6 |
 | Team 12 | Naya Herald | 594 | 9.1 | 9.5 |
 
 ## Learning velocity
@@ -481,9 +481,9 @@ _Last updated: 2026-12-02 14:12 UTC_
 - **seat-stall-20261024-2109:** 2 actions, avg 8.2/10
 - **seat-stall-20261024-2213:** 2 actions, avg 8.2/10
 - **seat-stall-20261024-2318:** 2 actions, avg 8.2/10
-- **seat-stall-20261025-0023:** 1 actions, avg 9.0/10
-- **seat-stall-20261025-0128:** 1 actions, avg 9.0/10
-- **seat-stall-20261025-0233:** 1 actions, avg 9.0/10
+- **seat-stall-20261025-0023:** 2 actions, avg 8.2/10
+- **seat-stall-20261025-0128:** 2 actions, avg 8.5/10
+- **seat-stall-20261025-0233:** 2 actions, avg 8.2/10
 - **seat-stall-20261025-0338:** 1 actions, avg 9.0/10
 - **distill-weekly-20261025:** 1 actions, avg 9.5/10
 - **seat-stall-20261025-0439:** 1 actions, avg 9.0/10
@@ -4004,7 +4004,7 @@ _Last updated: 2026-12-02 14:12 UTC_
 - **t0888:** 2 actions, avg 8.8/10
 - **t888:** 1 actions, avg 9.0/10
 - **t0888-lane3:** 1 actions, avg 9.0/10
-- **t892:** 20 actions, avg 8.2/10
+- **t892:** 21 actions, avg 8.2/10
 - **t0892:** 8 actions, avg 7.5/10
 - **t892-lane1:** 2 actions, avg 8.5/10
 - **t892-lane10:** 2 actions, avg 7.2/10
@@ -4024,7 +4024,7 @@ _Last updated: 2026-12-02 14:12 UTC_
 - **t0902:** 8 actions, avg 8.9/10
 - **t0902-lane10:** 1 actions, avg 9.5/10
 - **t0902-lane12:** 2 actions, avg 9.1/10
-- **t902:** 6 actions, avg 7.5/10
+- **t902:** 7 actions, avg 7.7/10
 - **t902-lane5:** 1 actions, avg 9.0/10
 - **t0903:** 7 actions, avg 9.1/10
 - **t0903-lane10:** 1 actions, avg 9.5/10
@@ -4045,7 +4045,7 @@ _Last updated: 2026-12-02 14:12 UTC_
 - **t0908-lane5:** 3 actions, avg 8.7/10
 - **t0909:** 1 actions, avg 9.5/10
 - **t0909-lane10:** 1 actions, avg 9.3/10
-- **t912:** 20 actions, avg 8.5/10
+- **t912:** 22 actions, avg 8.5/10
 - **t0912:** 4 actions, avg 8.1/10
 - **t912-lane11:** 1 actions, avg 8.5/10
 - **t912-lane3:** 1 actions, avg 8.5/10
