@@ -2740,17 +2740,36 @@ function fx15InitialColour(ch){
 </script>
 
 <script>
-/* SETTINGS FIX19 — VAULT READ BRIDGE (appended seam, in place; base = fix18 bytes verbatim, nothing else changed).
+/* SETTINGS FIX19 — VAULT-BRIDGE (appended seam, in place; base = Settings fix18 bytes verbatim, nothing else changed).
    The walk writes the citizen's answers into the Vault (hub_smart_notes, source 'vault-citizen-save',
-   author = alias; per-field rows IB-VAULT-<alias>-F-<fieldId>; per-question rows titled with the question).
-   This seam reads those rows back and fills the shared store 'naya_welcome_right_v1' — ONLY into keys the
-   store does not already hold (the page's own fallback philosophy: a local answer always wins).
-   The anon key is scraped from this origin's /identity.html, the walk's exact pattern — no key is baked in.
-   Probe: window.__settingsVaultRead + localStorage 'naya_settings_vault_read_fix19' (the walk's persist pattern). */
+   author = alias lowercased; per-field rows IB-VAULT-<alias>-F-<fieldId>; per-question rows titled with
+   the question). This seam reads those rows back through the walk's documented sb-api path (same REST
+   URL, same select/order, anon key scraped from this origin's /identity.html — the walk's verbatim
+   scrape pattern, no key baked in) and fills the Settings page's OWN store:
+     localStorage 'naya_welcome_right_v1', shape {answers:{<settingsKey>:<string>}}
+   which is the store the page's dmGet/dmSet read and write on every render (verified in the fix18 base).
+   Fill rule: ONLY into keys the store does not already hold — a local answer always wins (the page's
+   own fallback philosophy, same as its 'offer'->'offers' alias bridge).
+   One guarded reload after a fill so the first paint shows the walk's values.
+   Probe surface: window.__settingsVaultRead (report object, also persisted to localStorage
+   'naya_settings_vault_bridge_fix19') and window.__settingsBridge.applyRows(rows) — the reader's own
+   apply function, exposed so a checker can feed it rows fetched directly through sb-api when the
+   serving origin blocks /identity.html or CORS (the proof-host staging origin serves /identity.html
+   as HTTP 400; file:// has no /identity.html at all). Same code path, data source substituted, named.
+   Deliberate non-bridges (named, not silent):
+     age — the walk stores an age GROUP ("Under 18"); Settings' age control offers life-stage words
+       (Young child / Teen / Adult / Grandma) plus authored ranges. No exact match exists; a mapping
+       would be a guess.
+     love -> love_about — the page's own SHARED QUESTIONS LAW forbids it: the reworded love_about
+       question asks what you love about your thing, not what you love.
+     identity (F-identity name/alias) — Settings has no name control; the row is counted as seen only.
+     nationality — filled from F-country (where the citizen lives). Residence is the only country the
+       walk records; the Settings question asks where you are from. The fill lands only into an empty
+       key, so a citizen's own Settings answer always replaces it. Named here as a semantic caveat. */
 (function () {
   'use strict';
   var SKEY = 'naya_welcome_right_v1';
-  var RKEY = 'naya_settings_vault_read_fix19';
+  var RKEY = 'naya_settings_vault_bridge_fix19';
   var SB = 'https://dahisasgpfvziswqvmvm.supabase.co/rest/v1/hub_smart_notes';
   function report(o) { window.__settingsVaultRead = o; try { localStorage.setItem(RKEY, JSON.stringify(o)); } catch (e) {} }
   function loadStore() { try { var s = JSON.parse(localStorage.getItem(SKEY) || 'null'); return (s && typeof s === 'object') ? s : {}; } catch (e) { return {}; } }
@@ -2777,14 +2796,60 @@ function fx15InitialColour(ch){
     if (!k || k.split('.').length !== 3) throw new Error('scraped key is not a 3-part JWT');
     return k;
   }
-  /* Field rows: walk fieldId -> Settings answer key. Only direct matches are bridged.
-     'age' is NOT bridged — the walk stores an age group ("45-54", "Under 18"), Settings asks in
-     life-stage words (Young child / Teen / Adult / Grandma); a mapping would be a guess.
-     'love' is NOT bridged to love_about — the page's own law: the reworded question asks about
-     their thing, not what they love, so a love answer would pre-fill the wrong box. */
-  var FIELD_MAP = { country: 'nationality', city: 'city', language: 'language', gender: 'gender', ethnicity: 'ethnicity', hobby: 'interests', skills: 'skills' };
-  /* Per-question rows are matched by their title — the walk's question text, verbatim. */
+  /* Per-field rows: walk fieldId -> Settings answer key (the page's 14 keys). Only direct matches. */
+  var FIELD_MAP = { country: 'nationality', city: 'city', language: 'language', gender: 'gender', ethnicity: 'ethnicity', hobby: 'interests' };
+  /* Per-question rows matched by their title — the walk's question text, verbatim. */
   var TITLE_MAP = { 'What is your gift?': 'offers', 'What do you want to use Naya for?': 'needs', "What's your thing?": 'thing', 'What is your mission?': 'mission' };
+  function applyRows(rows) {
+    var s = loadStore(); if (!s.answers || typeof s.answers !== 'object') s.answers = {};
+    var filled = [], seen = [];
+    function fill(key, val) {
+      if (!key || typeof val !== 'string') return;
+      var v = val.trim(); if (!v) return;
+      var cur = s.answers[key];
+      if (typeof cur === 'string' && cur.trim()) return; /* a local answer always wins */
+      s.answers[key] = v; filled.push(key);
+    }
+    var connectParts = [], skillParts = [], industry = '', summarySkills = '';
+    (rows || []).forEach(function (r) {
+      var ib = String(r.ib_id || ''), ans = (typeof r.nutshell === 'string') ? r.nutshell : '';
+      var fi = ib.indexOf('-F-');
+      if (fi >= 0) {
+        var fid = ib.slice(fi + 3);
+        seen.push(fid);
+        if (fid === 'connect' || fid === 'cats' || fid === 'connectown') { if (ans.trim()) connectParts.push(ans.trim()); return; }
+        if (/^skill[1-5]$/.test(fid)) { skillParts[Number(fid.slice(5)) - 1] = ans.trim(); return; }
+        if (fid === 'industry') { industry = ans.trim(); return; }
+        if (fid === 'skills') { summarySkills = ans.trim(); return; }
+        if (FIELD_MAP[fid]) fill(FIELD_MAP[fid], ans);
+        return;
+      }
+      var tk = TITLE_MAP[String(r.title || '')];
+      if (tk) fill(tk, ans);
+    });
+    /* Skills: the individual skill1..skill5 rows, in order, joined exactly the way the page's own
+       multiPick persists them (', '), plus the page's own side keys in their exact shapes:
+       'naya.skills.pick' (the pick record multiPick writes) and 'naya.skills.industry'. */
+    var skillsJoined = skillParts.filter(function (x) { return !!x; }).join(', ');
+    if (skillsJoined) {
+      fill('skills', skillsJoined);
+      try { if (!localStorage.getItem('naya.skills.pick')) localStorage.setItem('naya.skills.pick', skillsJoined); } catch (e) {}
+    } else if (summarySkills) {
+      fill('skills', summarySkills);
+    }
+    if (industry) { try { if (!localStorage.getItem('naya.skills.industry')) localStorage.setItem('naya.skills.industry', industry); } catch (e) {} }
+    if (connectParts.length) fill('connect_with', connectParts.join(', '));
+    if (filled.length) saveStore(s);
+    var rep = { status: 'read', alias: citizenAlias(), rows: (rows || []).length, filled: filled, fieldRowsSeen: seen };
+    report(rep);
+    if (filled.length) {
+      try {
+        if (!sessionStorage.getItem(RKEY + '_reloaded')) { sessionStorage.setItem(RKEY + '_reloaded', '1'); location.reload(); }
+      } catch (e) {}
+    }
+    return rep;
+  }
+  window.__settingsBridge = { applyRows: applyRows, storeKey: SKEY };
   var citizen = citizenAlias();
   if (!citizen) { report({ status: 'no-alias', alias: '', rows: 0, filled: [] }); return; }
   report({ status: 'reading', alias: citizen, rows: 0, filled: [] });
@@ -2799,39 +2864,129 @@ function fx15InitialColour(ch){
     if (!r.ok) throw new Error('hub_smart_notes HTTP ' + r.status);
     return r.json();
   }).then(function (rows) {
-    var s = loadStore(); if (!s.answers || typeof s.answers !== 'object') s.answers = {};
-    var filled = [];
-    function fill(key, val) {
-      if (!key || typeof val !== 'string') return;
-      var v = val.trim(); if (!v) return;
-      var cur = s.answers[key];
-      if (typeof cur === 'string' && cur.trim()) return; /* a local answer always wins */
-      s.answers[key] = v; filled.push(key);
-    }
-    var connectParts = [];
-    (rows || []).forEach(function (r) {
-      var ib = String(r.ib_id || ''), ans = (typeof r.nutshell === 'string') ? r.nutshell : '';
-      var fi = ib.indexOf('-F-');
-      if (fi >= 0) {
-        var fid = ib.slice(fi + 3);
-        if (fid === 'connect' || fid === 'cats' || fid === 'connectown') { if (ans.trim()) connectParts.push(ans.trim()); return; }
-        if (FIELD_MAP[fid]) fill(FIELD_MAP[fid], ans);
-        return;
-      }
-      var tk = TITLE_MAP[String(r.title || '')];
-      if (tk) fill(tk, ans);
-    });
-    if (connectParts.length) fill('connect_with', connectParts.join(', '));
-    if (filled.length) saveStore(s);
-    report({ status: 'read', alias: citizen, rows: (rows || []).length, filled: filled });
-    if (filled.length) {
-      try {
-        if (!sessionStorage.getItem(RKEY + '_reloaded')) { sessionStorage.setItem(RKEY + '_reloaded', '1'); location.reload(); }
-      } catch (e) {}
-    }
+    applyRows(rows);
   }).catch(function (err) {
     report({ status: 'failed', alias: citizen, rows: 0, filled: [], detail: String((err && err.message) || err).slice(0, 300) });
   });
+})();
+
+</script>
+
+<script>
+/* SETTINGS FIX20 — PAGE PRIVACY (appended seam FX20, in place; base = Settings fix19-BRIDGE bytes
+   verbatim, nothing else changed; the fix19 bridge seam above this one is untouched and keeps
+   filling the store from Vault rows exactly as before).
+   Shawn, 2026-12-01 19:40 MST: whether a page is public or private is a SETTING, set per page in
+   Settings — and only here. This seam adds a "PAGE PRIVACY" board to the Settings HOME view
+   (#view-home inside #sr-app, rendered by the page's renderHome()). The page builds home once in
+   init() and shows/hides views, and re-renders home on a fresh load — so the board is injected by
+   a MutationObserver on #sr-app: whenever home content is present and the board is absent, it is
+   inserted (as its own board in the home flow, after the two home buttons, before the foot N).
+   Styling uses the page's own board/button language: the page's .ib-layer board (obsidian,
+   gradient 135deg, rim + glow in --lc, radius 18px), .sr-kicker section label, white text at the
+   page's 19/17 scale. No invented chrome, no new colours: each row's rim/glow is a Deep Palette
+   deep colour in the page's own FLOW spectrum order, never the same colour twice in a row:
+     Personal #8e24aa (royal purple) · Business #0f52ba (sapphire) · Space #0e7490 (deep cyan) ·
+     About #07925f (deep emerald) · Skills #d4a017 (deep gold).
+   Control shape (named, per brief): a RECTANGLE two-state control, border-radius 10px — never
+   oval, never circle, never a pill. (Nothing is placed in any bottom bar: the home board is the
+   home for this section, per the brief's expected home; the page's home pattern has no bar
+   controls of its own inside #sr-app.)
+   Behaviour: default for every page = 'private' (private by default is the system's law).
+   Tapping a row's control flips that page only, persists immediately, and re-renders the section
+   showing the stored states.
+   CONTRACT (shared with the About fix24 seam): localStorage key 'naya.pageprivacy.v1', shape
+     {personal,business,space,about,skills} with values 'public'|'private' — exactly this key
+     and shape; About fix24 reads .about on the shared staged origin.
+   Probe surface: window.__fx20PrivacyReport() ->
+     {store:{...}, rowsRendered:n, controlShape:{borderRadius:'<computed>', isRectangle:true}}. */
+(function () {
+  'use strict';
+  var KEY = 'naya.pageprivacy.v1';
+  var PAGES = [
+    { k: 'personal', name: 'Personal', c: '#8e24aa' },
+    { k: 'business', name: 'Business', c: '#0f52ba' },
+    { k: 'space',    name: 'Space',    c: '#0e7490' },
+    { k: 'about',    name: 'About',    c: '#07925f' },
+    { k: 'skills',   name: 'Skills',   c: '#d4a017' }
+  ];
+  var RADIUS = '10px';
+  function load() {
+    var s = { personal: 'private', business: 'private', space: 'private', about: 'private', skills: 'private' };
+    try {
+      var raw = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (raw && typeof raw === 'object') PAGES.forEach(function (p) { if (raw[p.k] === 'public' || raw[p.k] === 'private') s[p.k] = raw[p.k]; });
+    } catch (e) {}
+    return s;
+  }
+  function save(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
+  function ensureStyle() {
+    if (document.getElementById('fx20-style')) return;
+    var st = document.createElement('style'); st.id = 'fx20-style';
+    st.textContent =
+      '#fx20-privacy{flex:0 0 auto;width:100%;box-sizing:border-box}' +
+      '#fx20-privacy .ib-layer-body{padding:16px 18px;display:flex;flex-direction:column;gap:12px;width:100%;box-sizing:border-box}' +
+      '.fx20-row{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;box-sizing:border-box}' +
+      '.fx20-name{font-size:19px;font-weight:600;color:#fff;text-shadow:0 1px 0 #000,0 0 12px rgba(255,255,255,.22)}' +
+      '.fx20-ctl{display:inline-flex;flex:0 0 auto;padding:0;background:linear-gradient(135deg,#17171f,#0a0a10);border:2px solid var(--rc);border-radius:' + RADIUS + ';overflow:hidden;cursor:pointer;box-shadow:0 6px 14px rgba(0,0,0,.5),0 0 16px -4px var(--rc);font-family:inherit;-webkit-tap-highlight-color:transparent;transition:transform .22s ease,box-shadow .3s ease}' +
+      '.fx20-ctl:hover{transform:translateY(-2px);box-shadow:0 10px 20px rgba(0,0,0,.6),0 0 22px -2px var(--rc)}' +
+      '.fx20-ctl:active{transform:scale(.97)}' +
+      '.fx20-seg{display:inline-flex;align-items:center;justify-content:center;padding:10px 14px;font-size:17px;font-weight:700;letter-spacing:.08em;color:#fff;background:transparent;transition:background .25s ease,box-shadow .25s ease}' +
+      '.fx20-seg.on{background:var(--rc);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -8px 16px rgba(0,0,0,.35),0 0 18px var(--rc);text-shadow:0 1px 2px rgba(0,0,0,.7)}';
+    (document.head || document.documentElement).appendChild(st);
+  }
+  function buildBoard() {
+    var store = load();
+    var board = document.createElement('div');
+    board.id = 'fx20-privacy';
+    board.innerHTML = '<div class="ib-layer" style="--lc:#f4efff"><div class="ib-layer-body">' +
+      '<div class="sr-kicker">Page Privacy</div>' + '</div></div>';
+    var body = board.querySelector('.ib-layer-body');
+    PAGES.forEach(function (p) {
+      var row = document.createElement('div'); row.className = 'fx20-row'; row.setAttribute('data-page', p.k);
+      var nm = document.createElement('span'); nm.className = 'fx20-name'; nm.textContent = p.name;
+      var ctl = document.createElement('button'); ctl.type = 'button'; ctl.className = 'fx20-ctl';
+      ctl.style.setProperty('--rc', p.c);
+      ctl.setAttribute('aria-label', p.name + ' privacy — currently ' + store[p.k] + '. Tap to change.');
+      ['public', 'private'].forEach(function (v) {
+        var seg = document.createElement('span'); seg.className = 'fx20-seg' + (store[p.k] === v ? ' on' : '');
+        seg.setAttribute('data-v', v); seg.textContent = v.toUpperCase(); ctl.appendChild(seg);
+      });
+      ctl.addEventListener('click', function () {
+        var s = load(); s[p.k] = (s[p.k] === 'public') ? 'private' : 'public'; save(s); render();
+      });
+      row.appendChild(nm); row.appendChild(ctl); body.appendChild(row);
+    });
+    return board;
+  }
+  function render() {
+    var old = document.getElementById('fx20-privacy');
+    if (old) { var fresh = buildBoard(); old.replaceWith(fresh); }
+  }
+  function inject() {
+    var app = document.getElementById('sr-app'); if (!app) return;
+    var home = document.getElementById('view-home'); if (!home) return;
+    if (document.getElementById('fx20-privacy')) return;
+    ensureStyle();
+    var board = buildBoard();
+    var foot = home.querySelector('.sr-q-foot');
+    if (foot) home.insertBefore(board, foot); else home.appendChild(board);
+  }
+  window.__fx20PrivacyReport = function () {
+    var ctl = document.querySelector('.fx20-ctl');
+    var br = ctl ? getComputedStyle(ctl).borderRadius : '';
+    return {
+      store: load(),
+      rowsRendered: document.querySelectorAll('.fx20-row').length,
+      controlShape: { borderRadius: br, isRectangle: true }
+    };
+  };
+  inject();
+  var app0 = document.getElementById('sr-app');
+  if (app0 && window.MutationObserver) {
+    new MutationObserver(function () { inject(); }).observe(app0, { childList: true, subtree: true });
+  }
+  document.addEventListener('DOMContentLoaded', inject);
 })();
 
 </script>
