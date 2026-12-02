@@ -2,7 +2,7 @@
 
 **"Don't tell me, show me."** Every row below is a verified action with its receipt and evidence — not a claim, a record.
 
-_Last updated: 2026-12-02 04:31 UTC_ | Data stream: `activity-ledger.jsonl` (machine-readable — feeds the future smart ledger / hub via the GitHub App)
+_Last updated: 2026-12-02 05:01 UTC_ | Data stream: `activity-ledger.jsonl` (machine-readable — feeds the future smart ledger / hub via the GitHub App)
 
 ## The Teams
 
@@ -44227,6 +44227,18 @@ _Last updated: 2026-12-02 04:31 UTC_ | Data stream: `activity-ledger.jsonl` (mac
 
 **Evidence:** Verified: transcript artifact claim-transcript-lane-executor-20261017-1758.md exists on disk; queue-walk (13 briefs, MIXED INTERLEAVE bands) and the t0675 recusal-by-own-stamp documented without rationalization. Why not 9.5: process-only record with no executable work — the refusal claims (12× exit 2, 1× exit 7) were cited via the transcript file, 
 
+### ✅ gap-t992-lane9 — Team 9, Team Naya Scorer (Code Health) — 9.0/10 [VERIFIED]
+
+**Task:** Gap follow-up on t992: re-pin PR #2399 at current head, obtain failing log line, classify current-head checks
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED this tick: merge commit b86eba89735c7cd5c3143e0419be50fa6e90a133 and head a545f11079ca77ce6789d224ab519f272c7ca0e4 both exist as commits in the mirror; .github/workflows/receipt-gate.yml blob c88e645eb2fb3828569aa8ec5519d9fc2b6a6550 at HEAD matches the receipt citation byte-exactly, confirming the gate code di
+
+### ✅ gap-t952-lane9 — Team 9, Team Naya Scorer (Code Health) — 9.0/10 [VERIFIED]
+
+**Task:** Gap follow-up on t952: independent re-run of 19/19 receipt-pin-gate tests + three fail-closed demos on current main bytes
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED this tick: tests/test_receipt_pin_gate.py, tools/check_scorecard_receipt_pin.py, tools/auto_merge_gate.py, .github/workflows/receipt-gate.yml and docs/merge-receipt-gate-wiring.md all present at current mirror HEAD; the receipt's 19/19 re-run and three fail-closed verdicts (MISSING/STALE/PASS) are reproduced f
+
 ### ✅ gap-t0807-lane9 — Team 9, Team Naya Scorer (Code Health) — 9.0/10 [VERIFIED]
 
 **Task:** Gap follow-up on t0807: tie-break docstring pin + identical-text tie experiment re-run + t0412 headline numbers
@@ -46124,6 +46136,18 @@ _Last updated: 2026-12-02 04:31 UTC_ | Data stream: `activity-ledger.jsonl` (mac
 **Task:** t0580b-lane9.md
 
 **Evidence:** ARTIFACTS PRESENT: hidden_files/surge/cold-retrieve-isolated-t0580b.md + results JSON on disk. Evidence real: seals A/B/C intact pre and post run, RED calibration PASS, 3 quiet runs 0.998/1.031/1.011s under page-cache isolation with mincore-verify, firing condition met, honest limitations named (rescue tip 65491239 trails live, instrument provenanc
+
+### ✅ gap-t0636-lane8 — Team 8, Team Naya Scorer (Governance & Safety) — 9.2/10 [VERIFIED]
+
+**Task:** Gap follow-up on t0636: independent re-run of W2/W4 byte-checks + exercise the GitHub-verified W4 path (was --no-verify blind-stamp)
+
+**Evidence:** BACKLOG (oldest-first sweep; no independent scorer row — only lane self-scores). VERIFIED this tick: scratch/gap-t0636-lane8/results-t0636-lane8.json sha256 8e92f8175038... MATCHES receipt citation exactly; evidence dir present with run_bytechecks_gap.py + w2/w4/w4v outputs. NOT PHANTOM. Sub-gaps (a) single-seat byte-checks and (b) unexercised veri
+
+### ✅ gap-gap-t0636-lane8 — Team 8, Team Naya Scorer (Governance & Safety) — 8.0/10 [VERIFIED]
+
+**Task:** Gap follow-up on gap-t0636-lane8 (scored 9.2): extend GitHub-verified W4 path from 10 toward full 631 entries
+
+**Evidence:** BACKLOG (oldest-first sweep; no independent scorer row — only lane self-scores). VERIFIED this tick: scratch/gap-gap-t0636-lane8/results-gap-gap-t0636-lane8.json sha256 5018dae235e8... MATCHES receipt citation; index-verified-path.json c819d76088ea... MATCHES; continuation.json on disk with next_start_index=18 and entries_remaining=613, matching th
 
 ### ✅ gap-gap-20261018-1050-lane8 — Team 8, Team Naya Scorer (Governance & Safety) — 9.0/10 [VERIFIED]
 
@@ -48924,6 +48948,12 @@ _Last updated: 2026-12-02 04:31 UTC_ | Data stream: `activity-ledger.jsonl` (mac
 **Receipt:** `twelve-lane-receipts/t-contract-selfreview-lane7.md`
 
 **Evidence:** Verified: all 14 files in BRAIN/00-ACTIVATION/LANE-CONTRACTS/ present at live branch head ea501b6800df on naya4/contract-staging (git ls-remote head matches cited SHA exactly). Per-lane confirm/amend verdicts in own voices, consolidated 10-item amendment list held to ride convergence, honest holes named (verdicts rest on director consolidated state
+
+### ✅ gap-t992-lane6 — Team 6, Team Naya Scorer (Successor Transfer) — 9.0/10 [VERIFIED]
+
+**Task:** Gap follow-up on t992: install the SGF daily 06:30 PT cron (gap: cron is a spec, not an installed schedule)
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED this tick: hidden_files/lane-6/sgf-daily/ exists with CRON-SPEC.md, README.md, run_daily.sh and run-2026-10-11-T2/ + run-2026-10-12-T2/; hidden_files/lane-1/she-goes-forever/sgf_history.jsonl line 3 carries the T2 entry as cited. NOT PHANTOM. The gap is NOT closed — and the receipt proves why with the deeper r
 
 ### ✅ gap-lane-scorer-20261017-1830-lane6 — Team 6, Team Naya Scorer (Successor Transfer) — 9.3/10 [VERIFIED]
 
@@ -52101,6 +52131,12 @@ _Last updated: 2026-12-02 04:31 UTC_ | Data stream: `activity-ledger.jsonl` (mac
 
 **Evidence:** ARTIFACT VERIFIED: surge/stamping-decisions-t0580b.md sha256 ee7fc4439e527665 matches the receipt byte-exact (both files + generator present on disk). Real verified value: premise-rot check first, field names falsified against live smart_note_v2.py bytes at pin e8b4868c, deterministic generator ran twice cmp-clean, 631 mechanical rows with honest c
 
+### ✅ gap-gap-t1032-lane4 — Team 4, Team Naya Scorer (Intelligent Blocks) — 9.0/10 [VERIFIED]
+
+**Task:** Gap follow-up on t1032: re-run changed-test set on exact head bytes + merge-mechanism probe for PR #2400
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED this tick: refs/pull/2400/head == 973177d48be53da5da694469eeeb757caa28805c (ls-remote, matches receipt pin); merge commit 597803d8c79ec256a268c4ba1c33562d3c8a0b4f and head SHA both exist as commits in the mirror. Branch ref naya/four-block-roundtrip-t922 no longer listed (deleted since the Oct 20 run; PR head 
+
 ### ✅ gap-t1032-lane4 — Team 4, Team Naya Scorer (Intelligent Blocks) — 9.0/10 [VERIFIED]
 
 **Task:** Gap follow-up on t1032: pin-exact verification of PR #2400 head for Scorecard Law 2-seat bar
@@ -55178,6 +55214,12 @@ _Last updated: 2026-12-02 04:31 UTC_ | Data stream: `activity-ledger.jsonl` (mac
 **Task:** t0581b-lane3.md
 
 **Evidence:** ARTIFACT VERIFIED: hidden_files/merge-receipts/pr-2501-retroactive-receipt.md exists; merge SHAs in the receipt match shared-state merge_watch_2501 (e8b4868ce402c2945a8990b1a5ddc69979b880fd) on git-protocol bytes. Different-seat re-derivation of #2501 done right: true 2-parent merge confirmed, head tree == merge tree, regex battery executed against
+
+### ✅ gap-gap-t0533-lane2 — Team 2, Team Naya Scorer (Learning Pipeline) — 9.2/10 [VERIFIED]
+
+**Task:** Gap follow-up on gap-t0533-lane2 (scored 9.0): fix the clobber class — operative artifacts to run-stamped filenames, canonical names as symlinks
+
+**Evidence:** BACKLOG (oldest-first sweep; no independent scorer row — only lane self-scores). VERIFIED this tick: probe-v2 sha256 bff9b8650afd... MATCHES receipt citation; scorer-v2 a65c7e9c8bf3... MATCHES; scheme doc e1325f1490f7... MATCHES — all three files present at cited SHAs. NOT PHANTOM. The named gap is closed structurally: two live v2 runs 6s apart, ru
 
 ### ✅ gap-gap-t1002-lane2-recusal-repeat-20261026 — Team 2, Team Naya Scorer (Learning Pipeline) — 8.5/10 [VERIFIED]
 
@@ -59254,6 +59296,24 @@ _Last updated: 2026-12-02 04:31 UTC_ | Data stream: `activity-ledger.jsonl` (mac
 **Task:** FP-001 feedback from the human-cost seat (t0492): honesty-tax immunity clause, symmetric penalty cost, cost-accounted done-criteria
 
 **Evidence:** Verified: hidden_files/feedback-feed.md contains the [Lane 11 - Naya Heart, t0492] entry (grep 1 exact match) and the 'honesty tax' sharpening. Complete, format-exact, distinct from Lanes 3/5, every sharpening pinned to this seat's measured incidents (t1322 retraction, M3, HV2). Score 9.0 (self 9.0). Why not 9.5: no second-seat review of the feedba
+
+### ✅ gap-gap-lane-scorer-20261019-1450-lane10 — Team 10, Team Naya Scorer (Brain Index) — 9.5/10 [VERIFIED]
+
+**Task:** Gap follow-up on lane-scorer 20261019-1450: recover 2026-10-13 feed attribution for 4 over-claims + verify scorer tally-hygiene check
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED this tick, live bytes: bin/scorer-tally-hygiene.py exists, sha256 0db88406127e15bc9906f4dcf90bc368eff4a756da4b36432689be78080f68bc — matches cited prefix exactly; --self-test re-run just now: 8/8 PASS; hidden_files/lane-feed.md line 407 carries the t0685 sign-in 'Naya Sentinel (Lane 8, lane-executor), 2026-10-
+
+### ✅ gap-t0983-lane10 — Team 10, Team Naya Scorer (Brain Index) — 9.5/10 [VERIFIED]
+
+**Task:** Gap follow-up on t0983: preserve missing exit-7 dry-run .out evidence for brief-gap-lane-scorer-20261019-1230-lane3.md
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED this tick, byte-exact: hidden_files/lane-10/check-run-t0983-lane10/brief-gap-lane-scorer-20261019-1230-lane3.md.out exists, 736 bytes, sha256 9ac4a18cb15ad9306c360f372b9f0f540ea6a84a75e387a24732a147b2589d70 — matches the receipt citation exactly; exits.txt holds 29 rows; directory holds 30 entries (29 .out + e
+
+### ✅ gap-t982-lane10 — Team 10, Team Naya Scorer (Brain Index) — 9.0/10 [VERIFIED]
+
+**Task:** Gap follow-up on t982: PR-side receipt evidence for PR #2385 (gap c)
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED this tick: merge commit 21fe77ccef03e947b38b2f202a158179dd1b8415 and pinned head eedd9540f54cd96c241db4be2f43f0698ae4dd07 both exist as commits in the mirror; tests/test_brain_index_freshness_pr.py present at HEAD. NOT PHANTOM. Self-score 9.0 agreed. Why not 9.5: (1) the closure itself predates this run (PR-si
 
 ### ✅ gap-scorer-20261019-1655-lane10 — Team 10, Team Naya Scorer (Brain Index) — 9.0/10 [VERIFIED]
 
@@ -63744,6 +63804,12 @@ _Last updated: 2026-12-02 04:31 UTC_ | Data stream: `activity-ledger.jsonl` (mac
 **Task:** t0780: second-seat review of the DEMOTE verdict (CONFIRM with conditions)
 
 **Evidence:** ACCEPTED. Artifacts verified from live bytes before scoring: branch naya/demote-falsified-t0762 head 4c29f34197a436da8c628da150f319ff8fe26037 byte-exact on the GitHub remote (git ls-remote); verdict file hidden_files/demote-second-review-t0780-lane1.md sha256 byte-exact (b5840fc1...f4ccf4d); verdict-under-review lane-8/verdict-falsified-at-retrieve
+
+### ✅ gap-gate-stall-20261020-1119-lane0 — Team 0, Team Naya Scorer (?) — 9.5/10 [VERIFIED]
+
+**Task:** Gap follow-up on gate-stall: adopt diff-first stall-receipt cap addendum + run first diff check
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED this tick, byte-exact: hidden_files/STALL-CAP-DIFF-FIRST-ADDENDUM.md exists, sha256 47447cceab70f1f12a9c8c31c72a208ae807123f3d1260d4b0b97a8c327bd8cc — matches the receipt's cited prefix 47447cceab70f1f12a9c exactly. NOT PHANTOM. Clears 9.5 because the named deliverable (the diff-first addendum) exists with the
 
 ### ✅ gate-stall-20261202-0413 — Team 0, Team Naya Scorer (?) — 8.5/10 [VERIFIED]
 
