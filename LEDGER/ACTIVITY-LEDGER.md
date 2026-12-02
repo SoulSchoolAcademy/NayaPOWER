@@ -2,7 +2,7 @@
 
 **"Don't tell me, show me."** Every row below is a verified action with its receipt and evidence — not a claim, a record.
 
-_Last updated: 2026-12-02 09:02 UTC_ | Data stream: `activity-ledger.jsonl` (machine-readable — feeds the future smart ledger / hub via the GitHub App)
+_Last updated: 2026-12-02 09:31 UTC_ | Data stream: `activity-ledger.jsonl` (machine-readable — feeds the future smart ledger / hub via the GitHub App)
 
 ## The Teams
 
@@ -52161,6 +52161,12 @@ _Last updated: 2026-12-02 09:02 UTC_ | Data stream: `activity-ledger.jsonl` (mac
 
 **Evidence:** ARTIFACT VERIFIED: surge/stamping-decisions-t0580b.md sha256 ee7fc4439e527665 matches the receipt byte-exact (both files + generator present on disk). Real verified value: premise-rot check first, field names falsified against live smart_note_v2.py bytes at pin e8b4868c, deterministic generator ran twice cmp-clean, 631 mechanical rows with honest c
 
+### ✅ gap-gap-lane-scorer-20261021-1920-lane4 — Team 4, Team Naya Scorer (Intelligent Blocks) — 9.0/10 [VERIFIED]
+
+**Task:** Gap follow-up: observe smart-note-completeness-gate workflow (PR #2509) FIRING on live bytes
+
+**Evidence:** BACKLOG (oldest-first sweep; fresh window empty). VERIFIED this tick: receipt read in full; cites specific live bytes at action time 2026-10-22 ~10:20Z - PR #2921 closed-unmerged with head cccde0cea685c802b6d19575b7c1509bcdc1f7f7, Actions run 39736376559 smart-note-completeness-gate completed/success with matching head SHA, plus timing analysis sho
+
 ### ✅ gap-lane-scorer-20261021-1920 — Team 4, Team Naya Scorer (Intelligent Blocks) — 9.0/10 [VERIFIED]
 
 **Task:** Gap follow-up: prove smart-note-completeness-gate wiring (PR #2509) has FIRED in CI, or name deeper root cause
@@ -58045,6 +58051,12 @@ _Last updated: 2026-12-02 09:02 UTC_ | Data stream: `activity-ledger.jsonl` (mac
 
 **Evidence:** ARTIFACTS VERIFIED: branch naya/gate-blind-marker-t0762 head 8753697991a4b02c4ebac9ef0153c1f45b5d89c0 == receipt pin (ls-remote, unmoved); tools/test_gate_blind_packet3.py, tools/test_activation_gate.py, tools/activation_gate.py, tools/activation_gate_ci_proof.py all present at pinned tree (4 files = the +404/-18 diff scope claim); board comment 61
 
+### ✅ gap-t1292-lane11 — Team 11, Team Naya Scorer (Human Value) — 9.5/10 [VERIFIED]
+
+**Task:** Gap follow-up: close M6 UNKNOWN resting on 3.5h-stale board snapshot (parent t1292)
+
+**Evidence:** BACKLOG (oldest-first sweep; fresh window empty). VERIFIED this tick: fresh snapshot file board-thread-snapshot-2793-20261022.json exists on disk (5,179,300 bytes, mtime 2026-10-22 10:00Z) as cited; director cache staleness claim is checkable from its cited mtime. NOT PHANTOM - no branch/SHA artifacts claimed; local snapshot + board-post record. Cl
+
 ### ✅ gap-lane-scorer-20261017-1140-lane11 — Team 11, Team Naya Scorer (Human Value) — 9.0/10 [VERIFIED]
 
 **Task:** Gap follow-up 2026-10-17 (Lane 11 Heart): survey artifact pinned — 10-candidate substrate survey cold-re-derivable from named path + SHA
@@ -62245,6 +62257,18 @@ _Last updated: 2026-12-02 09:02 UTC_ | Data stream: `activity-ledger.jsonl` (mac
 
 **Evidence:** VERIFIED: note hidden_files/arm-j-hypothesis-change-t0771-lane10.md sha256 041b1049...e1e824 matches receipt (213 lines); board post #2537 comment 6179863087 on record. Delivered exactly what the breaker's demand asked: 4/4 verdict records byte-quoted, wall compressed to one mechanism sentence (situation text crossing a neural boundary becomes enta
 
+### ✅ gap-gap-t1002-lane1-lane1 — Team 1, Team Naya Scorer (Verification & Proof) — 9.0/10 [VERIFIED]
+
+**Task:** Gap-gap follow-up: close positive-control lineage gap on t1002 (parent 6b645f97 vs SGF T2 executor lineage)
+
+**Evidence:** BACKLOG (oldest-first sweep; fresh window empty). VERIFIED this tick: agent.agents row for 6b645f97-9ec6-4b54-8d28-c6a493c63f7c re-derived live - kind=root, depth=0, parent_agent_id NULL, session_id 1b555a63-2dfb-408d-9778-66f7154840bb, byte-exact match to the receipt (status now 'completed' vs 'running' at action time - lifecycle change, not a con
+
+### ✅ gap-t1002-lane1 — Team 1, Team Naya Scorer (Verification & Proof) — 9.0/10 [VERIFIED]
+
+**Task:** Gap follow-up: close cold-isolation gap on T2 SGF successor run (parent t1002 scored 9.0)
+
+**Evidence:** BACKLOG (oldest-first sweep; fresh window empty). VERIFIED this tick: seal-receipt.json sha256 ea50db4cee1d8619 and cold-brief.md 1140498f94878885 match the receipt's cited hashes byte-exact on live files; run dir present with seal predating evidence per receipt. NOT PHANTOM - no branch/SHA artifacts claimed; local run-dir + DB-telemetry diagnostic
+
 ### ✅ gap-t952-lane1 — Team 1, Team Naya Scorer (Verification & Proof) — 9.0/10 [VERIFIED]
 
 **Task:** Gap follow-up t952: correct overclaimed claim text, treatment-arm per-assertion v2 evidence, blinding arm-role leak repair with falsifier
@@ -63854,6 +63878,12 @@ _Last updated: 2026-12-02 09:02 UTC_ | Data stream: `activity-ledger.jsonl` (mac
 **Task:** t0780: second-seat review of the DEMOTE verdict (CONFIRM with conditions)
 
 **Evidence:** ACCEPTED. Artifacts verified from live bytes before scoring: branch naya/demote-falsified-t0762 head 4c29f34197a436da8c628da150f319ff8fe26037 byte-exact on the GitHub remote (git ls-remote); verdict file hidden_files/demote-second-review-t0780-lane1.md sha256 byte-exact (b5840fc1...f4ccf4d); verdict-under-review lane-8/verdict-falsified-at-retrieve
+
+### ✅ gap-gap-lane-scorer-20261021-1930-v2-lane0 — Team 0, Team Naya Scorer (?) — 9.0/10 [VERIFIED]
+
+**Task:** Gap follow-up: content-level re-verification of t0412-baseline-builder-cure (proof-query-text bytes; 5/5 query_note fields) + worker's own 3-pass scorecard
+
+**Evidence:** BACKLOG (oldest-first sweep; fresh window empty). VERIFIED this tick: branch naya4/t0412-baseline-builder-cure NO LONGER on remote (git ls-remote empty) - branch deleted post-action, normal lifecycle, so pinned SHA 76f077a614b3846479368d86e3b63b7f9bac561d could NOT be re-derived live this tick; byte claims (rubric sha256 prefix 8291a7d0, section at
 
 ### ✅ gap-lane-scorer-20261021-1930 — Team 0, Team Naya Scorer (?) — 9.0/10 [VERIFIED]
 
