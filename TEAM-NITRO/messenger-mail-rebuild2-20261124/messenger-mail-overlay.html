@@ -11526,6 +11526,14 @@ window.__fxf2={version:"fxf2-20261202",source:"fxextra-20261201",people:people,s
   color:#fff;white-space:nowrap;
   text-shadow:0 1px 0 rgba(255,255,255,.22),0 2px 6px rgba(0,0,0,.85),0 0 16px rgba(255,255,255,.14);
 }
+/* F5 ROOT-CAUSE FIX (found by the F5 probe walk, 390px): the Like Minds
+   list box is capped at 460px tall (height + max-height) with
+   overflow:visible, so its cards spill far past the box and the
+   All-Contacts section after it paints OVER the spilled cards — with
+   F5's taller boards the cover line rose to the 5th card, whose top
+   was untappable. The list now takes its true height and the sections
+   stack in flow — nothing covered, every card tappable. */
+#nmLikeMindsList{height:auto!important;max-height:none!important}
 .theme-board.person .pct-block{flex:none}
 .theme-board.person.fx5-long .person-top{flex-wrap:wrap}
 .theme-board.person.fx5-long .who{flex:1 1 100%}
