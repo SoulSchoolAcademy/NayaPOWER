@@ -1,11 +1,11 @@
 # Smart Stats — Team Naya
 
-_Last updated: 2026-12-02 23:06 UTC_
+_Last updated: 2026-12-02 23:41 UTC_
 
 ## Actions: verified, not claimed
 
-- **Total scored actions:** 11736
-- ✅ Verified (8+): 11174
+- **Total scored actions:** 11756
+- ✅ Verified (8+): 11194
 - 🟡 Partial (5–7): 551
 - 🟠 Weak (<5): 4
 - 🚨 Phantom (claimed, never existed): 7
@@ -1490,25 +1490,26 @@ _Last updated: 2026-12-02 23:06 UTC_
 - **gate-stall-20261126-0346:** 1 actions, avg 9.0/10
 - **gate-stall-20261126-0450:** 1 actions, avg 9.0/10
 - **gate-stall-20261126-0556:** 1 actions, avg 8.5/10
-- **gate-stall-20261202-0413:** 2 actions, avg 8.5/10
-- **gate-stall-20261202-0518:** 2 actions, avg 8.5/10
-- **gate-stall-20261202-0624:** 2 actions, avg 8.5/10
-- **gate-stall-20261202-0725:** 2 actions, avg 8.5/10
-- **gate-stall-20261202-0829:** 1 actions, avg 8.5/10
-- **gate-stall-20261202-0933:** 1 actions, avg 8.5/10
-- **gate-stall-20261202-1039:** 1 actions, avg 8.0/10
-- **gate-stall-20261202-1143:** 1 actions, avg 9.0/10
-- **gate-stall-20261202-1243:** 1 actions, avg 7.5/10
-- **gate-stall-20261202-1351:** 1 actions, avg 7.5/10
+- **gate-stall-20261202-0413:** 3 actions, avg 8.7/10
+- **gate-stall-20261202-0518:** 3 actions, avg 8.7/10
+- **gate-stall-20261202-0624:** 3 actions, avg 8.7/10
+- **gate-stall-20261202-0725:** 3 actions, avg 8.7/10
+- **gate-stall-20261202-0829:** 2 actions, avg 8.8/10
+- **gate-stall-20261202-0933:** 2 actions, avg 8.8/10
+- **gate-stall-20261202-1039:** 2 actions, avg 8.5/10
+- **gate-stall-20261202-1143:** 2 actions, avg 9.0/10
+- **gate-stall-20261202-1243:** 2 actions, avg 8.2/10
+- **gate-stall-20261202-1351:** 2 actions, avg 8.2/10
 - **t-distill-daily-20261202:** 1 actions, avg 9.0/10
-- **gate-stall-20261202-1455:** 1 actions, avg 7.5/10
-- **gate-stall-20261202-1559:** 1 actions, avg 7.5/10
-- **gate-stall-20261202-1705:** 1 actions, avg 7.5/10
-- **gate-stall-20261202-1810:** 1 actions, avg 7.5/10
-- **gate-stall-20261202-1916:** 1 actions, avg 7.5/10
-- **gate-stall-20261202-2020:** 1 actions, avg 7.5/10
-- **gate-stall-20261202-2124:** 1 actions, avg 8.0/10
-- **gate-stall-20261202-2230:** 1 actions, avg 7.5/10
+- **gate-stall-20261202-1455:** 2 actions, avg 8.2/10
+- **gate-stall-20261202-1559:** 2 actions, avg 8.2/10
+- **gate-stall-20261202-1705:** 2 actions, avg 8.2/10
+- **gate-stall-20261202-1810:** 2 actions, avg 8.2/10
+- **gate-stall-20261202-1916:** 2 actions, avg 8.2/10
+- **gate-stall-20261202-2020:** 2 actions, avg 8.2/10
+- **gate-stall-20261202-2124:** 2 actions, avg 8.5/10
+- **gate-stall-20261202-2230:** 2 actions, avg 8.2/10
+- **gate-stall-20261202-2334:** 1 actions, avg 9.0/10
 - **scorer-20261014-1820:** 2 actions, avg 9.2/10
 - **scorer-20261014-1935:** 6 actions, avg 9.2/10
 - **scorer-20261014-1940:** 4 actions, avg 8.4/10
@@ -4637,5 +4638,6 @@ _Last updated: 2026-12-02 23:06 UTC_
 - **t20261122:** 2 actions, avg 9.0/10
 - **t20261123:** 1 actions, avg 9.0/10
 - **t20261124:** 2 actions, avg 9.0/10
+- **t20261202:** 1 actions, avg 9.0/10
 
 _A rising average with zero phantoms is the proof the team is learning and growing._
