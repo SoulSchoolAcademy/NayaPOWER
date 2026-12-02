@@ -1,11 +1,11 @@
 # Smart Stats — Team Naya
 
-_Last updated: 2026-12-02 04:31 UTC_
+_Last updated: 2026-12-02 05:01 UTC_
 
 ## Actions: verified, not claimed
 
-- **Total scored actions:** 11111
-- ✅ Verified (8+): 10988
+- **Total scored actions:** 11122
+- ✅ Verified (8+): 10999
 - 🟡 Partial (5–7): 112
 - 🟠 Weak (<5): 4
 - 🚨 Phantom (claimed, never existed): 7
@@ -16,15 +16,15 @@ _Last updated: 2026-12-02 04:31 UTC_
 | Team | Agent | Actions | Avg score | Best |
 |------|-------|---------|-----------|------|
 | Team 1 | Naya Verity | 720 | 9.1 | 9.6 |
-| Team 2 | Naya Sage | 715 | 8.9 | 9.5 |
+| Team 2 | Naya Sage | 716 | 8.9 | 9.5 |
 | Team 3 | Naya Judge | 682 | 9.0 | 10 |
-| Team 4 | Naya Mason | 645 | 9.1 | 9.6 |
+| Team 4 | Naya Mason | 646 | 9.1 | 9.6 |
 | Team 5 | Naya Seeker | 813 | 9.0 | 9.6 |
-| Team 6 | Naya Heir | 467 | 9.0 | 9.6 |
+| Team 6 | Naya Heir | 468 | 9.0 | 9.6 |
 | Team 7 | Naya Conductor | 614 | 9.0 | 10 |
-| Team 8 | Naya Sentinel | 655 | 9.0 | 9.5 |
-| Team 9 | Naya Smith | 788 | 9.0 | 9.5 |
-| Team 10 | Naya Librarian | 1099 | 9.1 | 9.7 |
+| Team 8 | Naya Sentinel | 657 | 9.0 | 9.5 |
+| Team 9 | Naya Smith | 790 | 9.0 | 9.5 |
+| Team 10 | Naya Librarian | 1102 | 9.1 | 9.7 |
 | Team 11 | Naya Heart | 742 | 9.1 | 9.6 |
 | Team 12 | Naya Herald | 594 | 9.1 | 9.5 |
 
@@ -303,7 +303,7 @@ _Last updated: 2026-12-02 04:31 UTC_
 - **seat-stall-20261018-1426:** 2 actions, avg 8.8/10
 - **gate-stall-20261018-0845:** 3 actions, avg 8.5/10
 - **gap-lane-scorer-20261020-1300-lane0:** 1 actions, avg 9.0/10
-- **gap-gate-stall-20261020-1119-lane0:** 1 actions, avg 9.0/10
+- **gap-gate-stall-20261020-1119-lane0:** 2 actions, avg 9.2/10
 - **seat-stall-20261020-2344:** 2 actions, avg 9.2/10
 - **seat-stall-20261021-0053:** 2 actions, avg 9.0/10
 - **seat-stall-20261021-0214:** 2 actions, avg 9.0/10
@@ -1787,7 +1787,7 @@ _Last updated: 2026-12-02 04:31 UTC_
 - **gap-lane-scorer-20261019-1300-lane10:** 1 actions, avg 9.0/10
 - **gap-lane-scorer-20261019-1120-lane10:** 1 actions, avg 9.0/10
 - **gap-t0992-lane10:** 2 actions, avg 9.2/10
-- **gap-t0983-lane10:** 1 actions, avg 9.5/10
+- **gap-t0983-lane10:** 2 actions, avg 9.5/10
 - **20261020-1040:** 17 actions, avg 9.2/10
 - **gap-gap-t0032-lane10:** 1 actions, avg 9.2/10
 - **gap-t0407-lane10:** 2 actions, avg 9.0/10
@@ -1795,7 +1795,7 @@ _Last updated: 2026-12-02 04:31 UTC_
 - **lane-scorer-20261020-1345:** 1 actions, avg 9.0/10
 - **gap-t1023:** 1 actions, avg 9.5/10
 - **gap-t0771-lane10:** 1 actions, avg 9.0/10
-- **gap-gap-lane-scorer-20261019-1450-lane10:** 2 actions, avg 9.4/10
+- **gap-gap-lane-scorer-20261019-1450-lane10:** 3 actions, avg 9.4/10
 - **gap-t1023-lane10:** 1 actions, avg 9.0/10
 - **gap-20261017-2350:** 2 actions, avg 8.8/10
 - **scorer-20261015-2030:** 1 actions, avg 9.0/10
@@ -1829,7 +1829,7 @@ _Last updated: 2026-12-02 04:31 UTC_
 - **gap-t0112:** 3 actions, avg 8.2/10
 - **gap-scorer-20261015-0000-lane10:** 1 actions, avg 9.0/10
 - **gap-scorer-20261015-0040-lane10:** 2 actions, avg 8.5/10
-- **gap-t982-lane10:** 1 actions, avg 9.0/10
+- **gap-t982-lane10:** 2 actions, avg 9.0/10
 - **gap-scorer-20261015-0330-lane10:** 2 actions, avg 9.0/10
 - **gap-scorer-20261015-0650-lane10:** 2 actions, avg 9.0/10
 - **gap-scorer-20261015-2030-lane10:** 1 actions, avg 9.0/10
@@ -2108,7 +2108,7 @@ _Last updated: 2026-12-02 04:31 UTC_
 - **lane-scorer-20261018-0240:** 5 actions, avg 9.0/10
 - **gap-scorer-20261014-2140-lane2:** 2 actions, avg 9.5/10
 - **gap-t0052-lane2:** 1 actions, avg 9.3/10
-- **gap-gap-t0533-lane2:** 1 actions, avg 9.2/10
+- **gap-gap-t0533-lane2:** 2 actions, avg 9.2/10
 - **gap-scorer-20261014-2301-lane2:** 1 actions, avg 9.3/10
 - **lane-scorer-20261021-1920:** 4 actions, avg 8.6/10
 - **lane-scorer-20261021-2030:** 3 actions, avg 8.8/10
@@ -2280,7 +2280,7 @@ _Last updated: 2026-12-02 04:31 UTC_
 - **gap-t1032-lane4:** 2 actions, avg 8.8/10
 - **gap-t1032:** 1 actions, avg 9.0/10
 - **lane-scorer-20261020-0150:** 1 actions, avg 9.0/10
-- **gap-gap-t1032-lane4:** 2 actions, avg 9.1/10
+- **gap-gap-t1032-lane4:** 3 actions, avg 9.0/10
 - **coldnaya-lane4:** 3 actions, avg 8.0/10
 - **gap-gap-t0593-lane4:** 1 actions, avg 8.5/10
 - **gap-gap-t0677-lane4:** 1 actions, avg 9.0/10
@@ -2480,7 +2480,7 @@ _Last updated: 2026-12-02 04:31 UTC_
 - **lane-scorer-20261021-1255:** 3 actions, avg 9.2/10
 - **gap-20261017-1600-lane6:** 2 actions, avg 9.4/10
 - **gap-t992:** 2 actions, avg 8.8/10
-- **gap-t992-lane6:** 1 actions, avg 9.0/10
+- **gap-t992-lane6:** 2 actions, avg 9.0/10
 - **gap-gap-20261017-1600:** 1 actions, avg 9.5/10
 - **gap-t1516:** 1 actions, avg 9.5/10
 - **gap-t0092-lane6:** 1 actions, avg 8.5/10
@@ -2547,7 +2547,7 @@ _Last updated: 2026-12-02 04:31 UTC_
 - **gap-t0132-lane7:** 1 actions, avg 9.0/10
 - **gap-t0426-lane8:** 2 actions, avg 9.5/10
 - **gap-lane-scorer-20261015-0440-lane8:** 2 actions, avg 9.0/10
-- **gap-t0636-lane8:** 1 actions, avg 9.2/10
+- **gap-t0636-lane8:** 2 actions, avg 9.2/10
 - **gap-t0636:** 1 actions, avg 9.2/10
 - **gap-gap-t0636:** 1 actions, avg 8.0/10
 - **lane-scorer-20261016-0750:** 1 actions, avg 9.5/10
@@ -2576,7 +2576,7 @@ _Last updated: 2026-12-02 04:31 UTC_
 - **gap-lane-scorer-20261019-1220-lane8:** 1 actions, avg 9.0/10
 - **gap-gap-20261018-1050-lane8:** 2 actions, avg 9.0/10
 - **gap-1442-lane8:** 2 actions, avg 9.2/10
-- **gap-gap-t0636-lane8:** 1 actions, avg 8.0/10
+- **gap-gap-t0636-lane8:** 2 actions, avg 8.0/10
 - **gap-1442:** 1 actions, avg 9.5/10
 - **20261018-1050:** 1 actions, avg 9.0/10
 - **gap-lane-scorer-20261017-1100-lane8-b:** 2 actions, avg 9.1/10
@@ -2657,7 +2657,7 @@ _Last updated: 2026-12-02 04:31 UTC_
 - **gap-gap-scorer-20261014-2200:** 1 actions, avg 9.5/10
 - **lane-scorer-20261022-1300:** 1 actions, avg 9.5/10
 - **gap-gap-scorer-20261014-2200-lane9:** 1 actions, avg 9.5/10
-- **gap-t952-lane9:** 1 actions, avg 9.0/10
+- **gap-t952-lane9:** 2 actions, avg 9.0/10
 - **gap-t0712:** 1 actions, avg 9.0/10
 - **gap-lane-scorer-20261018-0400:** 1 actions, avg 9.5/10
 - **gap-lane-scorer-20261017-1630:** 1 actions, avg 9.0/10
@@ -2665,7 +2665,7 @@ _Last updated: 2026-12-02 04:31 UTC_
 - **gap-gap-t0112:** 1 actions, avg 9.0/10
 - **gap-lane-scorer-20261018-0230:** 2 actions, avg 9.0/10
 - **gap-gap-lane-scorer-20261018-0230:** 1 actions, avg 9.0/10
-- **gap-t992-lane9:** 1 actions, avg 8.5/10
+- **gap-t992-lane9:** 2 actions, avg 8.8/10
 - **20261101-0220:** 3 actions, avg 9.0/10
 - **20261101-0240:** 2 actions, avg 9.0/10
 - **gap-t0807:** 1 actions, avg 9.0/10
