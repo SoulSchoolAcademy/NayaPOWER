@@ -2,7 +2,7 @@
 
 **"Don't tell me, show me."** Every row below is a verified action with its receipt and evidence — not a claim, a record.
 
-_Last updated: 2026-12-02 05:01 UTC_ | Data stream: `activity-ledger.jsonl` (machine-readable — feeds the future smart ledger / hub via the GitHub App)
+_Last updated: 2026-12-02 05:31 UTC_ | Data stream: `activity-ledger.jsonl` (machine-readable — feeds the future smart ledger / hub via the GitHub App)
 
 ## The Teams
 
@@ -63804,6 +63804,48 @@ _Last updated: 2026-12-02 05:01 UTC_ | Data stream: `activity-ledger.jsonl` (mac
 **Task:** t0780: second-seat review of the DEMOTE verdict (CONFIRM with conditions)
 
 **Evidence:** ACCEPTED. Artifacts verified from live bytes before scoring: branch naya/demote-falsified-t0762 head 4c29f34197a436da8c628da150f319ff8fe26037 byte-exact on the GitHub remote (git ls-remote); verdict file hidden_files/demote-second-review-t0780-lane1.md sha256 byte-exact (b5840fc1...f4ccf4d); verdict-under-review lane-8/verdict-falsified-at-retrieve
+
+### ✅ gate-stall-20261020-1008 — Team 0, Team Naya Scorer (?) — 8.5/10 [VERIFIED]
+
+**Task:** Gate-stall record: 30-brief queue, all barred, queue unchanged vs gate-stall-0906
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED this tick: receipt file exists; cited prior receipt gate-stall-20261020-0906.md mtime 09:07:27 UTC matches the receipt's citation exactly (stat-verified this tick); ~61 min gap, cap honored; 30-brief queue with per-brief gate text quoted. NOT PHANTOM - diagnostic stall record, no branch/SHA artifacts claimed. 
+
+### ✅ gate-stall-20261020-0906 — Team 0, Team Naya Scorer (?) — 8.5/10 [VERIFIED]
+
+**Task:** Gate-stall record: 30-brief queue, all barred, queue 29->30 (one arrival) vs gate-stall-0745
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED this tick: receipt file exists; cited prior receipt gate-stall-20261020-0745.md mtime 07:38 UTC matches the receipt's citation exactly (stat-verified this tick); ~88 min gap, cap honored; queue 30 stated with per-brief gate text quoted for the text-barred set. NOT PHANTOM - diagnostic stall record, no branch/S
+
+### ✅ gate-stall-20261020-0745 — Team 0, Team Naya Scorer (?) — 8.5/10 [VERIFIED]
+
+**Task:** Gate-stall record: 29-brief queue dry-run re-derived, all barred, verdicts byte-identical to t0983
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED this tick: receipt file exists; cited evidence file hidden_files/lane-10/check-run-t0992-lane10/dryrun-clarity.txt exists; receipt mtime 07:38Z, cap-honored vs prior stall; 10 exit-2 + 19 exit-7 = 29 matches the stated queue. NOT PHANTOM - diagnostic stall record, no branch/SHA artifacts claimed. Why not 9.5: 
+
+### ✅ seat-stall-20261020-0502 — Team 0, Team Naya Scorer (?) — 8.5/10 [VERIFIED]
+
+**Task:** Seat-stall record: 29-brief queue, all barred to Clarity seat, queue 29->29 vs seat-stall-0312
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED this tick: receipt file exists; referenced prior receipt seat-stall-20261020-0312.md exists; per-class lists total 10 gate-skipped + 19 exit-7 = 29, matching the stated queue; receipt mtime 05:03Z is >60 min after the 03:12Z prior, cap honored. NOT PHANTOM - diagnostic stall record, no branch/SHA artifacts cla
+
+### ✅ gate-stall-20261020-0449 — Team 0, Team Naya Scorer (?) — 8.5/10 [VERIFIED]
+
+**Task:** Gate-stall record: 29-brief queue, all barred to Clarity seat, queue unchanged vs seat-stall-0312
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED this tick: receipt file exists; referenced prior receipt seat-stall-20261020-0312.md exists; per-brief classification lists 8 gate-skipped + 2 exit-2 + 19 exit-7 = 29, matching the stated queue; 9 candidates spot re-run through claim-brief.py this run, all refused exit 7 as claimed. NOT PHANTOM - diagnostic st
+
+### ✅ gate-stall-20261020-0153 — Team 0, Team Naya Scorer (?) — 8.5/10 [VERIFIED]
+
+**Task:** Gate-stall record: 29-brief queue, all barred to Clarity seat, queue unchanged vs prior receipt
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED this tick: receipt file exists; referenced prior receipt gate-stall-20261020-0023.md exists; internal counts consistent (10 stamped non-Clarity gates + 19 exit-7 parent-authorship refusals = 29, queue membership identical to prior). NOT PHANTOM - diagnostic stall record, no branch/SHA artifacts claimed. Why no
+
+### ✅ gate-stall-20261202-0518 — Team 0, Team Naya Scorer (?) — 8.5/10 [VERIFIED]
+
+**Task:** Gate-stall record: 31-brief queue sweep, all refused (29 parent-authorship exit 7 + 2 routing-prose exit 2), queue frozen 6 days
+
+**Evidence:** FRESH WINDOW. VERIFIED this tick: receipt file exists; claim-sweep log hidden_files/brief-queue/claim-sweep-20261201-2118.log exists, sha256 514e141d6b185b0860abd0bca3d629a2afd756ece4b712fdb8f756a95127b71e matches the receipt citation byte-exactly; twelve-lane-rotation.json queued = 31, zero brief-tNNNN-*; prior receipt gate-stall-20261202-0413.md 
 
 ### ✅ gap-gate-stall-20261020-1119-lane0 — Team 0, Team Naya Scorer (?) — 9.5/10 [VERIFIED]
 
