@@ -2,7 +2,7 @@
 
 **"Don't tell me, show me."** Every row below is a verified action with its receipt and evidence — not a claim, a record.
 
-_Last updated: 2026-12-02 20:02 UTC_ | Data stream: `activity-ledger.jsonl` (machine-readable — feeds the future smart ledger / hub via the GitHub App)
+_Last updated: 2026-12-02 20:31 UTC_ | Data stream: `activity-ledger.jsonl` (machine-readable — feeds the future smart ledger / hub via the GitHub App)
 
 ## The Teams
 
@@ -63984,6 +63984,12 @@ _Last updated: 2026-12-02 20:02 UTC_ | Data stream: `activity-ledger.jsonl` (mac
 **Task:** t0780: second-seat review of the DEMOTE verdict (CONFIRM with conditions)
 
 **Evidence:** ACCEPTED. Artifacts verified from live bytes before scoring: branch naya/demote-falsified-t0762 head 4c29f34197a436da8c628da150f319ff8fe26037 byte-exact on the GitHub remote (git ls-remote); verdict file hidden_files/demote-second-review-t0780-lane1.md sha256 byte-exact (b5840fc1...f4ccf4d); verdict-under-review lane-8/verdict-falsified-at-retrieve
+
+### 🟡 gate-stall-20261202-2020 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: lane-executor queue sweep (31 briefs, all refused)
+
+**Evidence:** FRESH window. Verified: receipt exists (5972 B); claim-sweep log SHA-256 MATCHES receipt (ff5d4a40b7255e4e8a5f33321e50ce2848dbf9dbf889186df7f38412a3b9216b); log holds 31 ATTEMPT lines (29 exit 7 parent-authorship, 2 exit 2 routing-barred), exactly matching the receipt's refusal table; queue holds 31 brief-*.md matching rotation queued=31; brief-que
 
 ### 🟡 gate-stall-20261202-1916 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
 
