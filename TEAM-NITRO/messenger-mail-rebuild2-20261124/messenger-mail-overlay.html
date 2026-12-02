@@ -5555,14 +5555,6 @@ var RIGHT_ITEMS = [
   {id:'pricing', label:'Pricing', color:'#d4a017', href:'https://naya-model-pricing.nayapower.workers.dev/'}
 ];
 function esc(s){ var d = document.createElement('div'); d.textContent = String(s == null ? '' : s); return d.innerHTML; }
-var railQ = '';
-function renderRailPeople(){
-  var list = $('#hubPeopleList');
-  if(!list) return;
-  /* FIX2-E — one builder for the harvested row (NM script): the right rail
-     and the conversations area render the same rows from the same code. */
-  list.innerHTML = window.__fx2PcCardsHtml(PC_SEED, railQ, null);
-}
 function buildRightRail(){
   var right = $('.naya-drawer-right');
   if(!right) return;
@@ -5586,14 +5578,6 @@ function buildRightRail(){
   x.addEventListener('click', closeSides);
   headDiv.appendChild(x);
   right.appendChild(headDiv);
-  var people = document.createElement('section');
-  people.className = 'hub-rail-people';
-  people.setAttribute('aria-label', 'Connect with Like Minds');
-  people.innerHTML = '<div class="hub-rail-people-head"><b>Connect with Like Minds</b></div>'
-    + '<input type="search" id="pcRailSearch" class="hub-rail-search" placeholder="Search people\u2026" aria-label="Search people" autocomplete="off">'
-    + '<div class="hub-people-list" id="hubPeopleList"></div>'
-    + '<p class="hub-rail-status" data-pc-profile-call-status></p>';
-  right.appendChild(people);
   var nav = document.createElement('nav');
   nav.className = 'hub-rail-nav';
   nav.setAttribute('aria-label', 'Your worlds and NayaNET');
@@ -5616,35 +5600,6 @@ function buildRightRail(){
     nav.appendChild(a);
   });
   right.appendChild(nav);
-  renderRailPeople();
-  var search = $('#pcRailSearch');
-  if(search) search.addEventListener('input', function(){ railQ = search.value || ''; renderRailPeople(); });
-  $('#hubPeopleList').addEventListener('click', function(ev){
-    var t = ev.target.closest ? ev.target.closest('[data-pc-orb],[data-pc-info],[data-pc-act]') : null;
-    if(!t) return;
-    var alias = t.getAttribute('data-pc-orb') || t.getAttribute('data-pc-info') || t.getAttribute('data-pc-alias') || '';
-    var person = null;
-    PC_SEED.forEach(function(p){ if(p.alias === alias) person = p; });
-    if(t.hasAttribute('data-pc-orb') || t.hasAttribute('data-pc-info')){
-      if(person && window.__fx2OpenCard) window.__fx2OpenCard(person.alias);
-      return;
-    }
-    var act = t.getAttribute('data-pc-act');
-    var status = $('[data-pc-profile-call-status]');
-    if(act === 'chat'){
-      closeSides();
-      openConvByName(alias);
-    } else if(act === 'mail'){
-      closeSides();
-      var mt = $('.nm-toggle-btn[data-tempo="mail"]');
-      if(mt) mt.click();
-      setTimeout(function(){ var c = $('.ml-compose-top'); if(c) c.click(); }, 500);
-    } else if(act === 'audio'){
-      if(status) status.textContent = 'Audio calls arrive with Smart Meet \u2014 not live here yet.';
-    } else if(act === 'video'){
-      if(status) status.textContent = 'Video calls arrive with Smart Meet \u2014 not live here yet.';
-    }
-  });
 }
 
 /* ---------- smart tabs: trim long labels (display only) ---------- */
@@ -8330,7 +8285,6 @@ function fx13MountHost(listEl,searchEl){
 }
 function fx13MountAll(){
   fx13MountHost(document.getElementById('nmLikeMindsList'),document.getElementById('nmLikeMindsSearch'));
-  fx13MountHost(document.getElementById('hubPeopleList'),document.getElementById('pcRailSearch'));
   try{window.__fx13Hosts=fx13Hosts.length;}catch(e){}
 }
 
