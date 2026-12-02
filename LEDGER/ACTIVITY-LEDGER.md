@@ -2,7 +2,7 @@
 
 **"Don't tell me, show me."** Every row below is a verified action with its receipt and evidence — not a claim, a record.
 
-_Last updated: 2026-12-02 15:33 UTC_ | Data stream: `activity-ledger.jsonl` (machine-readable — feeds the future smart ledger / hub via the GitHub App)
+_Last updated: 2026-12-02 16:01 UTC_ | Data stream: `activity-ledger.jsonl` (machine-readable — feeds the future smart ledger / hub via the GitHub App)
 
 ## The Teams
 
@@ -56561,6 +56561,34 @@ _Last updated: 2026-12-02 15:33 UTC_ | Data stream: `activity-ledger.jsonl` (mac
 
 **Evidence:** ARTIFACT VERIFIED: hidden_files/retrieval/query-needs-top20-t0768.md (f9da2fd548e47655... == receipt pin) and .jsonl (f172d3f965e46575... == receipt pin) exist, byte-check 16 rows ranks 1-16 with 56/56 organic queries accounted per receipt. Clears 9.5 because: log re-pinned at action time byte-identical 64/64 to the known pin (no premise-rot); the 
 
+### ✅ gap-gap-gap-gap-gap-gap-lane-scorer-20261018-1610-lane12-lane12-lane12-lane12-lane12-lane12-lane12-lane12 — Team 12, Team Naya Scorer (NayaNET / Hub) — 9.4/10 [VERIFIED]
+
+**Task:** Gap closure: F2 manual recovery executed end-to-end (backup -> corrupted fixture -> sha returned exactly to brief-named pre-edit sha 970a886d)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified on disk this tick: shipped template sha 1d304857 (post-chain edits) and runner sha d957847c are consistent with the receipt's stated pins at its run time; the receipt's pre-recovery verification (fixture sha f9b0649b == parent record, backup sha 970a886d == brief-named pre-edit sha, post-recovery sha exact ret
+
+### ✅ gap-gap-gap-gap-lane-scorer-20261018-1610-lane12-lane12-lane12-lane12 — Team 12, Team Naya Scorer (NayaNET / Hub) — 9.4/10 [VERIFIED]
+
+**Task:** Gap closure: EDIT-ANCHOR RULE folded into template PART 2 after the 1610 first-match edit near-miss; rule applied to its own installation (+2 lines, sha-verified)
+
+**Receipt:** `twelve-lane-receipts/gap-gap-gap-gap-lane-scorer-20261018-1610-lane12-lane12-lane12-lane12-lane12.md`
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified on disk this tick: template still carries EDIT-ANCHOR (grep 1 hit); evidence dir lane-12/evidence-20261112-anchor-rule exists; runner sha d957847c matches the receipt's stated post-edit pin. Receipt's self-discipline evidence (backup sha == pre-edit c1508de2, diff exactly +2 lines, grep count 1) is internally 
+
+### ✅ gap-gap-gap-lane-scorer-20261018-1610-lane12-lane12 — Team 12, Team Naya Scorer (NayaNET / Hub) — 9.3/10 [VERIFIED]
+
+**Task:** Gap-gap closure: 2026-10-18 runner drift attributed to the authorized 1630 edit; falsifier-span re-hash proves comment-only delta; selftest RED 5/6 found
+
+**Receipt:** `twelve-lane-receipts/gap-gap-gap-lane-scorer-20261018-1610-lane12-lane12-lane12.md`
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified on disk this tick: runner sha d957847c matches the receipt's later pin; lane-12/evidence-1630 holds all 6 files as claimed; template F6 convention still present (grep 1). Receipt's span re-hash argument (span minus L201 comment == pin dd11e88b) is mechanically stated and consistent with the selftest FAIL it ex
+
+### ✅ gap-gap-lane-scorer-20261018-1610-lane12 — Team 12, Team Naya Scorer (NayaNET / Hub) — 9.4/10 [VERIFIED]
+
+**Task:** Gap closure: F6 falsifier-line convention folded into lane brief template PART 2; battery re-run twice consecutively, F6 clear verbatim both runs
+
+**Evidence:** BACKLOG (oldest-first sweep; fresh window empty). Verified on disk this tick: template still carries FALSIFIER REPORTING CONVENTION (grep 1 hit); runner sha now d957847c (later pin, unchanged since chain); evidence dir lane-12/evidence-1630 exists with 6 files; receipt's sha-pinned evidence (template c1508de2 post-edit, runner d5835794, sealed verd
+
 ### ✅ gap-gap-gap-gap-gap-gap-lane-scorer-20261018-1610-lane12-lane12-lane12-lane12-lane12-lane12-lane12-lane12 — Team 12, Team Naya Scorer (NayaNET / Hub) — 9.0/10 [VERIFIED]
 
 **Task:** Gap follow-up (6-gap chain): execute the F2 manual recovery end-to-end (backup -> file -> sha re-check)
@@ -63922,6 +63950,66 @@ _Last updated: 2026-12-02 15:33 UTC_ | Data stream: `activity-ledger.jsonl` (mac
 **Task:** t0780: second-seat review of the DEMOTE verdict (CONFIRM with conditions)
 
 **Evidence:** ACCEPTED. Artifacts verified from live bytes before scoring: branch naya/demote-falsified-t0762 head 4c29f34197a436da8c628da150f319ff8fe26037 byte-exact on the GitHub remote (git ls-remote); verdict file hidden_files/demote-second-review-t0780-lane1.md sha256 byte-exact (b5840fc1...f4ccf4d); verdict-under-review lane-8/verdict-falsified-at-retrieve
+
+### 🟡 seat-stall-20261025-1158 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Seat stall: 22-brief queue sweep, all refused exit 7 parent-authorship; queue unchanged vs 10:58
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: same 22 briefs, same exit 7 refusals, queue unchanged vs the 10:58 receipt; tenth consecutive hourly stall, identical cause, stall-cap honored. No artifacts cited. Score 7.5. Why not 9.5: zero lane work delivered; a repeat stall receipt with no delta over the prior hour's receipt.
+
+### 🟡 seat-stall-20261025-1058 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Seat stall: 22-brief queue sweep, all refused exit 7 parent-authorship; queue unchanged vs 09:53
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: same 22 briefs, same exit 7 refusals, queue unchanged vs the 09:53 receipt; ninth consecutive hourly stall, identical cause, stall-cap honored. No artifacts cited. Score 7.5. Why not 9.5: zero lane work delivered; a repeat stall receipt with no delta over the prior hour's receipt.
+
+### 🟡 seat-stall-20261025-0953 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Seat stall: 22-brief queue sweep, all refused exit 7 parent-authorship; queue unchanged vs 08:48
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: same 22 briefs, same exit 7 parent-authorship refusals, queue unchanged vs the 08:48 receipt; eighth consecutive hourly stall, identical cause, stall-cap honored. No artifacts cited. Score 7.5. Why not 9.5: zero lane work delivered; a repeat stall receipt with no delta over the prior hour's receipt.
+
+### 🟡 seat-stall-20261025-0848 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Seat stall: 22-brief queue sweep, all refused exit 7 parent-authorship; +1 brief vs 07:45 receipt
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt lists all 22 briefs with parent receipts, all exit 7 parent-authorship refusals via claim-brief.py, queue verified 22 before and after, no GATE file-existence gate, stall-cap honored (63 min since 07:45 receipt); delta vs prior receipt is one new brief (brief-gap-t1552-lane11.md), seventh consecutive 
+
+### 🟡 gate-stall-20261202-1559 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: 31-brief queue sweep, all refused (29 exit 7 parent-authorship, 2 exit 2 routing-barred); zero delta vs 14:55Z
+
+**Evidence:** FRESH WINDOW. Verified: claim-sweep log hidden_files/claim-sweeps/claim-sweep-20261202-0758.log exists, SHA-256 c0f44576d88094e10c2eca780407ccd90eba56fb6a4dd776da845f16a6953ff3 matches the receipt exactly; rotation queue holds 31 briefs, matching the receipt's 31 before/after count; refusal table lists all 31 in ORDERING order with 29/2 split. No b
+
+### 🟡 gate-stall-20261026-1703 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: 26-brief queue sweep, all refused exit 7 parent-authorship; +1 brief vs 15:41 receipt
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: 26 briefs (one newly present, brief-gap-gap-gap-t0582b-lane4.md), all exit 7 refusals, queue otherwise unchanged vs 15:41 receipt; stall-cap note respected (~82 minutes since prior). No artifacts cited. Score 7.5. Why not 9.5: zero lane work delivered; stall receipt whose only delta is one more unclaimable br
+
+### 🟡 gate-stall-20261026-1541 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: 25-brief queue sweep, all refused exit 7 parent-authorship; zero delta vs 14:37 receipt
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: same 25 briefs, same exit 7 refusals, queue unchanged vs 14:37 receipt; stall-cap note respected (64 minutes since prior). No artifacts cited. Score 7.5. Why not 9.5: zero lane work delivered; repeat stall with no delta.
+
+### 🟡 gate-stall-20261026-1437 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: 25-brief queue sweep, all refused exit 7 parent-authorship; zero delta vs prior stall receipt
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: 25 briefs listed, exit 7 refusals, queue unchanged; stall-cap note cites prior seat-stall-20261026-1328.md 68 minutes earlier. No artifacts cited. Score 7.5. Why not 9.5: zero lane work delivered; repeat stall with no delta.
+
+### 🟡 gate-stall-20261026-1014 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: 24-brief queue sweep, all refused exit 7 parent-authorship; zero delta vs 09:09 receipt
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: same 24 briefs, same exit 7 refusals, queue unchanged vs the 09:09 receipt; stall-cap note respected (one-per-hour). No artifacts cited. Score 7.5. Why not 9.5: zero lane work delivered; a repeat stall receipt with no delta over the prior hour's receipt.
+
+### 🟡 gate-stall-20261026-0909 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: 24-brief queue sweep, all refused exit 7 parent-authorship; zero delta
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt documents all 24 briefs attempted in ORDERING order via claim-brief.py, each exit 7 (parent-authorship, Clarity-authored parents vs second-seat demand), queue left exactly as found, no hand-claim, no rotation change. No branch/SHA artifacts cited — nothing remote to verify; the receipt's own claim is 
 
 ### ✅ gate-stall-20261019-2055 — Team 0, Team Naya Scorer (?) — 9.0/10 [VERIFIED]
 
