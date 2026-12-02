@@ -3723,20 +3723,36 @@ function __fx2PcCardsHtml(seed, q, type){
     seed = seed.filter(function(p){ return !!keep[p.alias]; });
   }
   if(!seed.length) return '<p class="pc-rail-note">No one matches that search.</p>';
+  /* P2 (presentation-p2-20261201): the per-person HTML is the harvested
+     Naya Code Set S9 contact board (.theme-board.person), generated per person
+     from the same seed — see edit-p2.cjs HP2-2 for the mapping and the seams. */
+  var P2_CG = { '#c62828': 'rgba(198,40,40,.4)', '#c2410c': 'rgba(194,65,12,.4)', '#d4a017': 'rgba(212,160,23,.4)', '#07925f': 'rgba(7,146,95,.4)', '#0e7490': 'rgba(14,116,144,.4)', '#3f51b5': 'rgba(63,81,181,.4)', '#8e24aa': 'rgba(142,36,170,.4)' };
+  var P2_CR = { '#c62828': 'rgba(198,40,40,.85)', '#c2410c': 'rgba(194,65,12,.85)', '#d4a017': 'rgba(212,160,23,.85)', '#07925f': 'rgba(7,146,95,.85)', '#0e7490': 'rgba(14,116,144,.85)', '#3f51b5': 'rgba(63,81,181,.85)', '#8e24aa': 'rgba(142,36,170,.85)' };
+  var P2_ICONS = [
+    ['chat', 'Instant message', '--jc:#0f52ba;--jcg:rgba(15,82,186,.72)', '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2.2-2.9A8 8 0 1 1 21 12z"/></svg>'],
+    ['mail', 'Mail', '--jc:#d4a017;--jcg:rgba(212,160,23,.72)', '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="M3.5 8l8.5 6 8.5-6"/></svg>'],
+    ['audio', 'Audio', '--jc:#07925f;--jcg:rgba(7,146,95,.72)', '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="#fff" stroke="none"/><path d="M15.5 9.2a4 4 0 0 1 0 5.6M18.2 6.8a7.6 7.6 0 0 1 0 10.4"/></svg>'],
+    ['video', 'Video', '--jc:#8e24aa;--jcg:rgba(142,36,170,.72)', '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 5.8v12.4L18.5 12z" fill="#fff" stroke="none"/></svg>']
+  ];
   var html = '';
   seed.forEach(function(p){
     var init = p.alias.charAt(0).toUpperCase();
+    var name = nmName(p.alias);
     var col = nmColorFor(p.alias);
-    html += '<article class="pc-card" data-pc-alias="' + esc(p.alias) + '" style="--pc:' + col + '">'
-      + '<div class="pc-card-top"><button type="button" class="fc-pick-av" data-pc-orb="' + esc(p.alias) + '" aria-label="Open profile: ' + esc(p.alias) + '" style="--cc:' + col + '">' + esc(init) + '</button>'
-      + '<div class="pc-card-id"><span class="pc-id-line"><b>' + esc(p.alias) + '</b></span><span class="pc-pct-one" style="--pc:' + col + '">' + p.pct + '%</span></div></div>'
-      + '<div class="pc-card-acts">'
-      + '<button type="button" class="pc-act-btn" data-pc-info="' + esc(p.alias) + '" style="--ac:#ffffff" aria-label="About ' + esc(p.alias) + '" title="About ' + esc(p.alias) + '"><b>i</b></button>'
-      + '<button type="button" class="pc-act-btn" data-pc-act="chat" data-pc-alias="' + esc(p.alias) + '" style="--ac:#0f52ba" aria-label="DM ' + esc(p.alias) + '" title="DM ' + esc(p.alias) + '">\u270e</button>'
-      + '<button type="button" class="pc-act-btn" data-pc-act="mail" data-pc-alias="' + esc(p.alias) + '" style="--ac:#d4a017" aria-label="Mail ' + esc(p.alias) + '" title="Mail ' + esc(p.alias) + '">\u2709</button>'
-      + '<button type="button" class="pc-act-btn" data-pc-act="audio" data-pc-alias="' + esc(p.alias) + '" style="--ac:#07925f" aria-label="Audio ' + esc(p.alias) + '" title="Audio ' + esc(p.alias) + '">\u266a</button>'
-      + '<button type="button" class="pc-act-btn" data-pc-act="video" data-pc-alias="' + esc(p.alias) + '" style="--ac:#8e24aa" aria-label="Video ' + esc(p.alias) + '" title="Video ' + esc(p.alias) + '">\u25b6</button>'
-      + '</div></article>';
+    if(p.alias === 'mira') col = '#c2410c';
+    var cg = P2_CG[col] || 'rgba(142,36,170,.4)';
+    var cr = P2_CR[col] || 'rgba(142,36,170,.85)';
+    var tiles = '';
+    String(p.pct).split('').forEach(function(d){ tiles += '<span class="tile d' + d + '"><span class="cap"></span><span class="num">' + d + '</span></span>'; });
+    var icons = '';
+    P2_ICONS.forEach(function(ic){
+      icons += '<button type="button" class="jwrap s42 p2-act" data-pc-act="' + ic[0] + '" data-pc-alias="' + esc(p.alias) + '" aria-label="' + ic[1] + ' ' + esc(name) + '" title="' + ic[1] + ' ' + esc(name) + '"><span class="jscale"><span class="jewel" style="' + ic[2] + '" aria-hidden="true">' + ic[3] + '</span></span></button>';
+    });
+    html += '<div class="theme-board person" data-pc-alias="' + esc(p.alias) + '" data-pc-act="chat" style="--c:' + col + ';--cg:' + cg + '">'
+      + '<span class="rim-light" aria-hidden="true"></span>'
+      + '<div class="person-top"><div class="who"><button type="button" class="ball big p2-init" data-pc-orb="' + esc(p.alias) + '" data-pc-alias="' + esc(p.alias) + '" data-letter="' + esc(init) + '" aria-label="' + esc(name) + ' \u2014 tap the initials to learn about them" style="--c-hi:#2a2c30;--c:#0a0a0f;--c-deep:#000000;--c-rim:' + cr + ';--c-glow:' + cg + '">' + esc(init) + '</button><span class="nm">' + esc(name) + '</span></div>'
+      + '<div class="pct-block" role="img" aria-label="' + p.pct + ' percent"><span class="tiles">' + tiles + '</span><span class="pct-sign">%</span></div></div>'
+      + '<div class="icons">' + icons + '</div></div>';
   });
   return html;
 }
@@ -7394,7 +7410,7 @@ function fx8EnhanceCard(){
     btn.addEventListener('click', function(){
       var kind = btn.getAttribute('data-fx8-card-act');
       try { if(window.fx2CloseCard) window.fx2CloseCard(); } catch(e){}
-      var feedBtn = document.querySelector('.pc-card[data-pc-alias="' + alias + '"] [data-pc-act="' + kind + '"]');
+      var feedBtn = document.querySelector('.person[data-pc-alias="' + alias + '"] [data-pc-act="' + kind + '"]');
       if(feedBtn){ feedBtn.click(); return; }
       var tog = document.querySelector('.nm-toggle-btn[data-tempo="' + kind + '"]');
       if(tog) tog.click();
@@ -9238,11 +9254,11 @@ function fx15PeopleFromDom(){
   try{
     Array.prototype.forEach.call(document.querySelectorAll('[data-pc-alias]'),function(n){
       var a=n.getAttribute('data-pc-alias');if(!a||seen[a])return;
-      var card=n.closest? n.closest('.pc-card'):null;
-      var pctEl=card?card.querySelector('.pc-pct-one'):null;
+      var card=n.closest? n.closest('.pc-card,.person'):null;
+      var pctEl=card?card.querySelector('.pc-pct-one,.pct-block'):null;
       var pct=pctEl?parseInt((pctEl.textContent||'').replace(/[^0-9]/g,''),10):0;
       var col='#8e24aa';
-      if(card){var cs=card.getAttribute('style')||'';var m=cs.match(/--pc:\s*([^;]+)/);if(m)col=m[1].trim();}
+      if(card){var cs=card.getAttribute('style')||'';var m=cs.match(/--pc:\s*([^;]+)/)||cs.match(/--c:\s*([^;]+)/);if(m)col=m[1].trim();}
       seen[a]=1;out.push({alias:a,pct:pct||0,color:col});
     });
   }catch(e){}
@@ -10135,7 +10151,7 @@ function wireSearch(){
         c.style.display=(!q||txt(c).toLowerCase().indexOf(q)>-1)?"":"none";
       });
       /* recount visible for item 6 */
-      var vis=document.querySelectorAll(".pc-card:not([style*='none']),.hub-person-card:not([style*='none'])").length;
+      var vis=document.querySelectorAll(".person:not([style*='none']),.pc-card:not([style*='none']),.hub-person-card:not([style*='none'])").length;
       document.querySelectorAll(".fxnext-count").forEach(function(s){s.textContent=String(vis);});
     });
   });
@@ -10416,5 +10432,185 @@ new MutationObserver(caps).observe(document.documentElement, {childList:true, su
    span above is untouched (its fingerprint stands); this scoped rule is the
    named seam fix, flagged in the maker report for the §11 pass. */
 .btnset a.pill{font-size:17px}
+</style>
+<style id="fxp2-20261201-css">
+/* fxp2-20261201 — Mail Lane PRESENTATION P2 (contact boards).
+   Harvested from THE NAYA CODE — Naya_Code_Set__3.html (373,119 B, sha256 752c022f…)
+   per presentation-harvest-plan/HARVEST-PLAN.md §6 round P2. Spans land VERBATIM;
+   a checker re-runs the plan's extraction rule (sed line range | sha256sum) and must
+   get the listed fingerprint for each span in the built file.
+   The rail renderer (__fx2PcCardsHtml, HP2-2) now emits the S9 board per person into
+   the ONE host #nmLikeMindsList (plan C7 — no second host, never the drawer).
+   C3: colours that REACH a render are Deep Palette only — S4's pre-deepening digit
+   values and S9's video-jewel value are routed deep at the seam (end of this block),
+   never by editing a harvested byte. */
+/* (a) JEWEL dependency, verbatim from __3 lines 1441-1461 (sha256 b3d0bc32…,
+   self-computed by the plan's rule): the .jewel/.jwrap family S9's four icon
+   balls are built from. Not a plan-listed span; landed verbatim because S9
+   cannot render without it (P1 animation-dependency precedent). */
+  /* THE KIT JEWEL — the official ball at its smallest, verbatim declarations */
+  @keyframes jewel-flow{to{transform:rotate(360deg)}}
+  .btnset .jewel{--jc:#eda900; --jcg:rgba(237,169,0,.72); position:relative; flex:none; display:flex; align-items:center; justify-content:center; width:26px; height:26px; margin-top:1px; border-radius:50%; overflow:hidden; isolation:isolate; border:2.1px solid var(--jc); background:radial-gradient(circle at 38% 30%, color-mix(in srgb,var(--jc) 92%, #000 0%) 0%, color-mix(in srgb,var(--jc) 76%, #000 24%) 46%, color-mix(in srgb,var(--jc) 30%, #000 70%) 100%); box-shadow:0 6px 12px rgba(0,0,0,.72),0 2px 3px rgba(0,0,0,.5),0 0 0 1px color-mix(in srgb,var(--jc) 55%, transparent),0 0 16px var(--jcg); transition:transform .3s ease,box-shadow .3s ease}
+  .btnset .jewel::before{content:""; position:absolute; inset:-22%; z-index:0; border-radius:50%; background:conic-gradient(from 210deg, color-mix(in srgb,var(--jc) 58%, #000 42%), #0a0812 30%, color-mix(in srgb,var(--jc) 82%, #000 18%) 52%, #0a0812 74%, color-mix(in srgb,var(--jc) 58%, #000 42%)); animation:jewel-flow 10s linear infinite}
+  .btnset .jewel::after{content:""; position:absolute; inset:0; z-index:1; border-radius:50%; background:linear-gradient(135deg, color-mix(in srgb,var(--jc) 36%, transparent) 0%, transparent 48%), radial-gradient(circle at 72% 84%, rgba(0,0,0,.52) 0%, transparent 56%); box-shadow:inset -4px -5px 9px rgba(0,0,0,.68), inset 2px 3px 7px color-mix(in srgb,var(--jc) 42%, transparent)}
+  /* the item's own icon, or its mark, inside the jewel — above the marble shade */
+  .btnset .jewel svg{position:relative;z-index:2;width:58%;height:58%;display:block;margin:auto;filter:drop-shadow(0 1px 2px rgba(0,0,0,.8))}
+  .btnset .jewel .jt{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;font-size:17px;font-weight:800;line-height:1;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.85)}
+  /* jewel scaling wrappers — the Kit jewel is fixed 26px; the untouched
+     jewel is scaled inside a plain wrapper at the Hub's bigger sizes */
+  .btnset .jwrap{display:flex;align-items:center;justify-content:center;flex:none;width:26px;height:26px}
+  .btnset .jwrap .jscale{display:flex;align-items:center;justify-content:center;width:26px;height:26px}
+  .btnset .jwrap .jewel{display:flex}
+  .btnset .jwrap.s36{width:36px;height:36px}
+  .btnset .jwrap.s36 .jscale{transform:none}
+  .btnset .jwrap.s36 .jewel{width:36px;height:36px}
+  .btnset .jwrap.s42{width:42px;height:42px}
+  .btnset .jwrap.s42 .jewel{width:42px;height:42px}
+  .btnset .jwrap.s84{width:84px;height:84px}
+  .btnset .jwrap.s84 .jscale{transform:none}
+  .btnset .jwrap.s84 .jewel{width:84px;height:84px;box-shadow:0 14px 26px rgba(0,0,0,.78),0 3px 6px rgba(0,0,0,.5),0 0 0 1px color-mix(in srgb,var(--jc) 55%, transparent),0 0 26px var(--jcg)}
+/* (b) S7 — Theme board (card shell), verbatim from __3 lines 1502-1560
+   (sha256 ce1ecbfc…), PLUS its rule completion, lines 1561-1572 (sha256
+   e593eb2b…, self-computed): the plan's S7 range ends mid-rule (.feature-board
+   opens at 1557, closes at 1572); the completion lands contiguous and verbatim
+   so no following CSS is swallowed. .feature-board matches nothing here. */
+  .btnset .theme-board{--c:#fff; --cg:rgba(255,255,255,.4); border-radius:16px; padding:20px 20px 14px; position:relative; isolation:isolate; overflow:hidden;
+    background:
+      linear-gradient(180deg, #020203 0%, #050607 34px, rgba(5,6,7,.60) 58px, transparent 96px),
+      linear-gradient(135deg, rgba(255,255,255,.085) 0%, transparent 54%, rgba(0,0,0,.28) 100%),
+      repeating-linear-gradient(45deg, rgba(255,255,255,.058) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(135deg, rgba(255,255,255,.042) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(45deg, rgba(0,0,0,.29) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(135deg, rgba(0,0,0,.25) 0 1px, transparent 1px 6px),
+      linear-gradient(145deg,#383b41 0%,#2a2c30 28%,#202126 52%,#151619 78%,#0a0b0d 100%);
+    background-size:auto,auto,12px 12px,12px 12px,12px 12px,12px 12px,auto;
+    border:1.5px solid color-mix(in srgb,var(--c) 72%, #fff 12%); box-shadow:0 14px 28px rgba(0,0,0,.82),0 0 24px var(--cg), inset 0 2px 0 rgba(255,255,255,.50), inset 0 3px 6px rgba(255,255,255,.08), inset 0 -1px 0 rgba(0,0,0,.85); transition:transform .3s ease, box-shadow .3s ease}
+  .btnset .theme-board::before{content:""; position:absolute; inset:0; z-index:0; border-radius:inherit; pointer-events:none; opacity:.48; mix-blend-mode:overlay; background-image:radial-gradient(rgba(255,255,255,.20) .55px, transparent .7px), radial-gradient(rgba(0,0,0,.72) .55px, transparent .7px); background-size:7px 7px, 11px 11px; background-position:0 0, 3px 5px}
+  .btnset .theme-board::after{content:""; position:absolute; inset:0; z-index:0; border-radius:inherit; pointer-events:none; background:linear-gradient(180deg, rgba(255,255,255,.20) 0, rgba(255,255,255,.03) 1px, transparent 3px), linear-gradient(112deg, transparent 0%, rgba(255,255,255,.055) 22%, transparent 40%), repeating-linear-gradient(45deg, rgba(255,255,255,.020) 0 1px, transparent 1px 6px), repeating-linear-gradient(135deg, rgba(0,0,0,.15) 0 1px, transparent 1px 6px); background-size:auto,auto,12px 12px,12px 12px}
+  /* WHITE DIAMOND RIM — the contact cards are outer boards too:
+     the same clean white line of light runs slowly around their
+     edge. A real child element carries it, because the theme
+     board's two pseudos already hold its grain and its surface. */
+  .btnset .theme-board .rim-light{
+    position:absolute;inset:0;border-radius:inherit;padding:2px;pointer-events:none;z-index:2;
+    background:conic-gradient(from var(--a,0deg), transparent 0deg, transparent 64%, rgba(255,255,255,.30) 76%, rgba(255,255,255,.78) 84%, #ffffff 88%, rgba(255,255,255,.78) 92%, rgba(255,255,255,.30) 97%, transparent 99.5%);
+    -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);mask-composite:exclude;
+    opacity:.9;animation:chase 10s linear infinite;
+  }
+  .btnset .theme-board>*{position:relative; z-index:1}
+  .btnset .theme-board:hover{transform:translateY(-3px); box-shadow:0 18px 32px rgba(0,0,0,.85),0 0 38px var(--cg),0 0 64px var(--cg), inset 0 2px 0 rgba(255,255,255,.50), inset 0 -1px 0 rgba(0,0,0,.85)}
+  .btnset .theme-head{display:flex; align-items:center; gap:12px; margin-bottom:6px}
+  .btnset .theme-head .tt{font-size:19px;font-weight:800;color:#fff}
+  .btnset .theme-head .end{margin-left:auto}
+  /* FEATURE HEADER — every Smart Note carries this stack above In a
+     Nutshell: a big headline (the topic, ~24px), a subheadline under it
+     (the hook, ~20px), then the live date and time. */
+  .btnset .feature-head{margin:2px 0 14px}
+  .btnset .feature-title{font-size:24px;font-weight:800;line-height:1.2;color:#fff;margin:0;text-transform:uppercase;letter-spacing:.02em}
+  .btnset .feature-sub{font-size:20px;line-height:1.45;color:var(--ink-soft);margin:6px 0 0;max-width:44em}
+  .btnset .feature-sub strong{color:#fff}
+  .btnset .feature-when{font-size:17px;font-weight:700;letter-spacing:.04em;color:#fff;margin:8px 0 0}
+  /* ============================================================
+     FEATURE BOARD — the Smart Note header rebuilt as the Hub r48
+     note header board: an elevated, lit board of its own inside
+     the note board — the headline in capitals and the hook under
+     it, running full width to the board's edge (no orb in the
+     corner), and the Create World / Pin / Save buttons raised
+     on the right.
+     TWO DIFFERENT LIGHTS, never merged (owner's correction):
+       (1) THE BOARD — light runs around its EDGE only: a bright
+           segment travelling the full perimeter (the chase rim,
+           masked to the border, exactly like .board::after).
+           No sweep ever crosses the board's face.
+       (2) THE BUTTONS — a shimmer sweep across the button FACE
+           only: a soft light passes fairly quickly, pauses about
+           a second, passes again. Applied to the feature board's
+           buttons and to the Collective / Personal / Activity
+           lens pills — nowhere else.
+     ============================================================ */
+  @keyframes feat-shimmer{0%{left:-90%}42%{left:170%}100%{left:170%}}
+  .btnset .feature-board{
+    position:relative;isolation:isolate;
+    display:flex;gap:18px;align-items:flex-start;
+    margin:2px 0 16px;padding:20px;border-radius:18px;
+    background:
+      radial-gradient(560px 220px at 12% -30px, rgba(167,139,250,.16), transparent 62%),
+      linear-gradient(135deg, rgba(255,255,255,.07) 0%, rgba(255,255,255,.012) 34%, transparent 56%, rgba(0,0,0,.45) 100%),
+      repeating-linear-gradient(45deg, rgba(255,255,255,.020) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(135deg, rgba(0,0,0,.20) 0 1px, transparent 1px 6px),
+      linear-gradient(145deg,#26272e 0%,#17181c 30%,#101114 55%,#0a0a0c 80%,#050506 100%);
+    border:1.5px solid rgba(255,255,255,.72);
+    box-shadow:
+      0 24px 44px rgba(0,0,0,.85),0 10px 26px rgba(94,22,110,.38),
+      inset 0 2px 0 rgba(255,255,255,.55), inset 0 -1px 0 rgba(0,0,0,.9),
+      inset 1px 0 0 rgba(255,255,255,.08);
+  }
+/* (c) S4 — Digit tiles, verbatim from __3 lines 1780-1793 (sha256 ff6e577f…). */
+  /* THE KIT DIGIT TILES — verbatim declarations + the Kit digit colour code.
+     Digits 5 (cyan) and 9 (magenta) are omitted: both colours are banned here. */
+  .btnset .tiles{display:inline-flex; gap:7px; flex-wrap:wrap; vertical-align:middle}
+  .btnset .tile{--c:#fff; --cg:rgba(255,255,255,.5); display:inline-block; width:46px; border-radius:11px; overflow:hidden; background:linear-gradient(180deg,#171720,#0f0f15 55%,#020203); border:2px solid var(--c); box-shadow:0 10px 18px rgba(0,0,0,.85),0 0 20px var(--cg), inset 0 1px 0 rgba(255,255,255,.35)}
+  .btnset .tile .cap{display:block; height:9px; background:linear-gradient(180deg,var(--cap1),var(--c) 55%,var(--cap2))}
+  .btnset .tile .num{display:block; height:52px; line-height:52px; text-align:center; font-family:"Marcellus",Georgia,serif; font-size:30px; color:#fff; text-shadow:0 0 16px rgba(255,255,255,.4),0 2px 0 rgba(0,0,0,.9)}
+  .btnset .d0{--c:#fff;--cg:rgba(255,255,255,.5);--cap1:#fff;--cap2:#9a9aa0}
+  .btnset .d1{--c:#e0001a;--cg:rgba(224,0,26,.72);--cap1:#ff2438;--cap2:#6e000c}
+  .btnset .d2{--c:#f04e00;--cg:rgba(240,78,0,.72);--cap1:#ff7d1f;--cap2:#732400}
+  .btnset .d3{--c:#eda900;--cg:rgba(237,169,0,.72);--cap1:#ffc91f;--cap2:#755200}
+  .btnset .d4{--c:#009e57;--cg:rgba(0,158,87,.72);--cap1:#00cf74;--cap2:#004d2a}
+  .btnset .d6{--c:#001e8a;--cg:rgba(0,30,138,.72);--cap1:#2b5cff;--cap2:#000a3d}
+  .btnset .d7{--c:#5e166e;--cg:rgba(94,22,110,.72);--cap1:#704080;--cap2:#2a0a33}
+  .btnset .d8{--c:#501060;--cg:rgba(80,16,96,.72);--cap1:#602070;--cap2:#301040}
+/* (d) S8 — Contact card CSS, verbatim from __3 lines 1873-1884 (sha256 91c8bff8…). */
+  .people{display:grid;gap:10px;margin-top:12px;grid-template-columns:1fr;max-width:300px}
+  .btnset .person{display:flex;flex-direction:column;gap:10px;align-items:stretch;padding:14px 16px 12px}
+  .person .person-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+  .person .who{display:flex;align-items:center;gap:10px}
+  .person .who .orb{--s:48px;cursor:pointer}
+  .person .nm{font-size:19px;font-weight:800;color:#fff}
+  .person .pct-block{display:flex;align-items:center;gap:6px;flex:none}
+  .person .pct-block .pct-sign{font-size:24px;font-weight:800;color:#fff;line-height:1}
+  .person .icons{display:flex;gap:4px;flex-wrap:nowrap;justify-content:flex-start;align-items:center}
+  .btnset .pill.search{width:100%;height:54px;padding:0 18px 0 8px;justify-content:flex-start;cursor:text}
+  .btnset .pill.search input{flex:1;min-width:0;background:none;border:none;outline:none;color:#fff;font:inherit;font-size:17px}
+  .btnset .pill.search input::placeholder{color:rgba(255,255,255,.78)}
+/* (e) P2 SEAM — Deep Palette routing + sizing around the harvested rules.
+   Digit tiles: the Laws §4 digit code in Deep Palette values. S4's own digit
+   values are pre-deepening brights and S4 omits d5/d9 (most rail percentages
+   need them); the seam (specificity 0,3,0 over the span's 0,2,0) routes every
+   digit deep and supplies d5/d9. Caps derive by color-mix from the digit's
+   deep hue (plan §4: shades derived, not new hexes). */
+.btnset .tile.d0{--c:#ffffff;--cg:rgba(255,255,255,.5);--cap1:#ffffff;--cap2:#9a9aa0}
+.btnset .tile.d1{--c:#c62828;--cg:rgba(198,40,40,.72);--cap1:color-mix(in srgb,#c62828 55%,#ffffff);--cap2:color-mix(in srgb,#c62828 55%,#000000)}
+.btnset .tile.d2{--c:#c2410c;--cg:rgba(194,65,12,.72);--cap1:color-mix(in srgb,#c2410c 55%,#ffffff);--cap2:color-mix(in srgb,#c2410c 55%,#000000)}
+.btnset .tile.d3{--c:#d4a017;--cg:rgba(212,160,23,.72);--cap1:color-mix(in srgb,#d4a017 55%,#ffffff);--cap2:color-mix(in srgb,#d4a017 55%,#000000)}
+.btnset .tile.d4{--c:#07925f;--cg:rgba(7,146,95,.72);--cap1:color-mix(in srgb,#07925f 55%,#ffffff);--cap2:color-mix(in srgb,#07925f 55%,#000000)}
+.btnset .tile.d5{--c:#0e7490;--cg:rgba(14,116,144,.72);--cap1:color-mix(in srgb,#0e7490 55%,#ffffff);--cap2:color-mix(in srgb,#0e7490 55%,#000000)}
+.btnset .tile.d6{--c:#3f51b5;--cg:rgba(63,81,181,.72);--cap1:color-mix(in srgb,#3f51b5 55%,#ffffff);--cap2:color-mix(in srgb,#3f51b5 55%,#000000)}
+.btnset .tile.d7{--c:#8e24aa;--cg:rgba(142,36,170,.72);--cap1:color-mix(in srgb,#8e24aa 55%,#ffffff);--cap2:color-mix(in srgb,#8e24aa 55%,#000000)}
+.btnset .tile.d8{--c:#6d28d9;--cg:rgba(109,40,217,.72);--cap1:color-mix(in srgb,#6d28d9 55%,#ffffff);--cap2:color-mix(in srgb,#6d28d9 55%,#000000)}
+.btnset .tile.d9{--c:#a21caf;--cg:rgba(162,28,175,.72);--cap1:color-mix(in srgb,#a21caf 55%,#ffffff);--cap2:color-mix(in srgb,#a21caf 55%,#000000)}
+/* Initial ball: the harvested S16 .ball.big (P1) sized to the .who slot's 48px
+   (sizing AROUND the harvested rule, __3 lines 1427-1428 doctrine). Its face
+   rides the element's own --c vars (obsidian values set by the renderer);
+   the person's colour is its rim glow only. */
+.btnset .person .who .ball{width:48px;height:48px;font-size:19px}
+/* The four icon balls are real <button>s carrying the verbatim .jwrap/.jewel
+   rules; the button's own chrome is reset so the harvested rules carry the look. */
+.btnset .person button.jwrap{background:none;border:0;padding:0;cursor:pointer;font:inherit}
+.btnset .person button.jwrap:active{transform:scale(.97)}
+/* Digit tiles in the person context: sized around the harvested rule so the
+   top row (48px ball + name + two tiles + %) fits the rail's ~258px inner
+   width at every name length (the longest name overflowed by ~2px at the
+   verbatim 46px tile width). The number stays the hero at 26px. */
+.btnset .person .tile{width:40px}
+.btnset .person .tile .num{height:46px;line-height:46px;font-size:26px}
+/* Board rhythm in the rail's flex-column host (the old card's 10px step) and
+   the tap affordance: the whole board opens the conversation. flex:none is
+   load-bearing: .theme-board's overflow:hidden zeroes a flex item's
+   automatic minimum height, so without it the host squeezes every board
+   to a strip (measured: 28px tall, content clipped). The old .pc-card had
+   visible overflow and never shrank; flex:none gives the board the same
+   natural height in the same host. */
+.btnset .person{margin:0 0 10px;cursor:pointer;flex:none}
 </style>
 </body></html>
