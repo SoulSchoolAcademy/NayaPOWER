@@ -1,11 +1,11 @@
 # Smart Stats — Team Naya
 
-_Last updated: 2026-12-02 08:03 UTC_
+_Last updated: 2026-12-02 08:31 UTC_
 
 ## Actions: verified, not claimed
 
-- **Total scored actions:** 11162
-- ✅ Verified (8+): 11039
+- **Total scored actions:** 11171
+- ✅ Verified (8+): 11048
 - 🟡 Partial (5–7): 112
 - 🟠 Weak (<5): 4
 - 🚨 Phantom (claimed, never existed): 7
@@ -334,8 +334,8 @@ _Last updated: 2026-12-02 08:03 UTC_
 - **20261017-0753:** 1 actions, avg 9.0/10
 - **gap-20261017-0823:** 1 actions, avg 8.5/10
 - **gap-gate-stall-20261016-1013:** 1 actions, avg 8.0/10
-- **seat-stall-20261021-0816:** 1 actions, avg 9.0/10
-- **seat-stall-20261021-0918:** 1 actions, avg 9.0/10
+- **seat-stall-20261021-0816:** 2 actions, avg 9.0/10
+- **seat-stall-20261021-0918:** 2 actions, avg 9.0/10
 - **gate-stall-20261021-1025:** 1 actions, avg 9.0/10
 - **gate-stall-20261021-1453:** 1 actions, avg 9.0/10
 - **gate-stall-20261021-1557:** 1 actions, avg 9.0/10
@@ -402,7 +402,7 @@ _Last updated: 2026-12-02 08:03 UTC_
 - **gate-stall-20261022-1258:** 2 actions, avg 8.8/10
 - **gap-distill-daily-20261022:** 1 actions, avg 9.5/10
 - **distill-daily-20261022-lane0:** 1 actions, avg 9.4/10
-- **gap-distill-daily-20261022-lane0:** 1 actions, avg 9.0/10
+- **gap-distill-daily-20261022-lane0:** 2 actions, avg 9.2/10
 - **seat-stall-20261022-0436:** 1 actions, avg 8.0/10
 - **gap-lane-scorer-20261021-1930-lane0-v2:** 3 actions, avg 9.0/10
 - **gate-stall-20261022-1416:** 2 actions, avg 8.8/10
@@ -976,7 +976,7 @@ _Last updated: 2026-12-02 08:03 UTC_
 - **gate-stall-20261108-0725:** 1 actions, avg 9.0/10
 - **distill-daily-20261018:** 2 actions, avg 9.2/10
 - **gate-stall-20261108-0830:** 1 actions, avg 9.0/10
-- **gap-distill-daily-20261024-lane0:** 1 actions, avg 9.0/10
+- **gap-distill-daily-20261024-lane0:** 2 actions, avg 9.1/10
 - **gap-gap-distill-daily-20261024-lane0:** 1 actions, avg 9.2/10
 - **gate-stall-20261108-0930:** 1 actions, avg 9.0/10
 - **gate-stall-20261108-1032:** 1 actions, avg 9.0/10
@@ -1490,10 +1490,11 @@ _Last updated: 2026-12-02 08:03 UTC_
 - **gate-stall-20261126-0346:** 1 actions, avg 9.0/10
 - **gate-stall-20261126-0450:** 1 actions, avg 9.0/10
 - **gate-stall-20261126-0556:** 1 actions, avg 8.5/10
-- **gate-stall-20261202-0413:** 1 actions, avg 8.5/10
-- **gate-stall-20261202-0518:** 1 actions, avg 8.5/10
-- **gate-stall-20261202-0624:** 1 actions, avg 8.5/10
-- **gate-stall-20261202-0725:** 1 actions, avg 8.5/10
+- **gate-stall-20261202-0413:** 2 actions, avg 8.5/10
+- **gate-stall-20261202-0518:** 2 actions, avg 8.5/10
+- **gate-stall-20261202-0624:** 2 actions, avg 8.5/10
+- **gate-stall-20261202-0725:** 2 actions, avg 8.5/10
+- **gate-stall-20261202-0829:** 1 actions, avg 8.5/10
 - **scorer-20261014-1820:** 2 actions, avg 9.2/10
 - **scorer-20261014-1935:** 6 actions, avg 9.2/10
 - **scorer-20261014-1940:** 4 actions, avg 8.4/10
