@@ -2990,5 +2990,139 @@ function fx15InitialColour(ch){
 })();
 
 </script>
+
+<script>
+/* SETTINGS FIX21 — ALIGNMENT SEAM (appended after the fix19 bridge + fix20 privacy seams;
+   the ONLY change over fix20 — strip it and fix20 returns byte for byte).
+
+   THE GAP IT CLOSES (field-by-field alignment map, ALIGNMENT-MAP-FIX21.md §A #7/#8):
+   the walk asks "What do you love?" and stores the answer as THREE per-field Vault
+   rows — F-hobby, F-brand, F-loveelse. The fix19 bridge carried only F-hobby into
+   Settings' `interests` key ("What are your hobbies and interests?" — its own
+   example text reads "the things you love"). The citizen's brand and their
+   something-else-they-love were read by nothing in Settings. This seam joins all
+   three, in walk order (hobby, brand, loveelse), into `interests`.
+
+   DISCIPLINE — identical to the fix19 bridge it extends:
+   - same alias resolution (?alias= -> naya.walk.v1 alias/smart_name -> nayanet_alias,
+     lowercased — the bridge's citizenAlias() verbatim);
+   - same read: the bridge's REST endpoint constant, the anon key scraped from
+     this origin's /identity.html by the bridge's own scrapeKey() (verbatim —
+     index-of + JWT shape check), GET hub_smart_notes?author=eq.<alias>&source=
+     eq.vault-citizen-save&select=ib_id,title,nutshell&order=ib_id; no key is
+     baked into this build;
+   - the join is written ONLY when the current `interests` value is empty, OR is
+     exactly what the fix19 bridge alone would have written (the hobby alone), OR
+     is exactly this seam's own previous join (idempotent re-runs). Any other
+     value is a local hand — a citizen's own Settings edit — and always wins.
+   - NOTHING else is mapped here. age stays unfilled on purpose ("Under 18"
+     matches none of the page's life-stage words — an honest gap, named in the
+     map, owner's vocabulary decision). love_about stays unfilled on purpose
+     (the page's SHARED QUESTIONS LAW — a different question). province, faith,
+     sport, team, values, stand have no Settings control and are named in the
+     map, never silently dropped and never force-homed.
+
+   Report: window.__fx21AlignReport, persisted at localStorage
+   'naya_settings_align_fix21'. Harness surface: window.__fx21Align.applyRows(rows)
+   runs the same join over rows in the bridge's shape (used by the lane probes
+   when an origin cannot serve /identity.html — the data source is substituted,
+   the mapping code path is identical). */
+(function () {
+  'use strict';
+  var LS_KEY = 'naya_welcome_right_v1';
+  var RPT_KEY = 'naya_settings_align_fix21';
+  var state = { status: 'boot', alias: null, parts: null, interestsBefore: null, interestsAfter: null, action: 'none', reason: '' };
+  function persist() { try { localStorage.setItem(RPT_KEY, JSON.stringify(state)); } catch (e) {} window.__fx21AlignReport = state; }
+  function readStore() { try { var raw = localStorage.getItem(LS_KEY); var v = raw ? JSON.parse(raw) : null; if (v && typeof v === 'object') { if (!v.answers || typeof v.answers !== 'object') v.answers = {}; return v; } } catch (e) {} return { answers: {} }; }
+  function writeStore(v) { try { localStorage.setItem(LS_KEY, JSON.stringify(v)); } catch (e) {} }
+  function resolveAlias() {
+    try {
+      var m = /[?&]alias=([^&]+)/.exec(location.search || '');
+      if (m) return decodeURIComponent(m[1]).toLowerCase();
+      var w = JSON.parse(localStorage.getItem('naya.walk.v1') || 'null');
+      if (w && (w.alias || w.smart_name)) return String(w.alias || w.smart_name).toLowerCase();
+      var a = localStorage.getItem('nayanet_alias');
+      if (a) return String(a).toLowerCase();
+    } catch (e) {}
+    return '';
+  }
+  function parseRows(rows) {
+    var fields = {};
+    (rows || []).forEach(function (r) {
+      var m = /-F-([a-z0-9]+)$/i.exec(r.ib_id || '');
+      if (m) { var v = String(r.nutshell == null ? '' : r.nutshell).trim(); if (v) fields[m[1].toLowerCase()] = v; }
+    });
+    return fields;
+  }
+  function applyRows(rows) {
+    var fields = parseRows(rows);
+    var parts = [];
+    ['hobby', 'brand', 'loveelse'].forEach(function (k) { if (fields[k]) parts.push(fields[k]); });
+    state.parts = parts.slice();
+    if (!parts.length) { state.status = 'no-love-fields'; state.action = 'none'; state.reason = 'no F-hobby/F-brand/F-loveelse rows for this citizen'; persist(); return state; }
+    var joined = parts.join(', ');
+    var hobbyOnly = fields.hobby || '';
+    var store = readStore();
+    var cur = String(store.answers.interests == null ? '' : store.answers.interests);
+    state.interestsBefore = cur;
+    var prevJoin = '';
+    try { var prev = JSON.parse(localStorage.getItem(RPT_KEY) || 'null'); if (prev && prev.interestsAfter) prevJoin = String(prev.interestsAfter); } catch (e) {}
+    if (cur === joined) { state.status = 'already-aligned'; state.action = 'none'; state.interestsAfter = cur; state.reason = 'interests already carries the full join'; persist(); return state; }
+    if (cur === '' || cur === hobbyOnly || (prevJoin && cur === prevJoin)) {
+      store.answers.interests = joined;
+      writeStore(store);
+      state.status = 'aligned'; state.action = 'joined'; state.interestsAfter = joined;
+      state.reason = cur === '' ? 'interests was empty' : (cur === hobbyOnly ? 'interests held the fix19 hobby-only fill; extended with brand + loveelse' : 'interests held this seam\u2019s previous join; refreshed');
+      persist();
+      // one guarded reload so the first paint shows the joined value, like the bridge's own pattern
+      try {
+        if (!sessionStorage.getItem('fx21_align_reloaded')) { sessionStorage.setItem('fx21_align_reloaded', '1'); location.reload(); }
+      } catch (e) {}
+      return state;
+    }
+    state.status = 'local-wins'; state.action = 'none'; state.interestsAfter = cur;
+    state.reason = 'interests holds a value neither the bridge nor this seam wrote — a local edit; left untouched';
+    persist();
+    return state;
+  }
+  var SB = 'https://dahisasgpfvziswqvmvm.supabase.co/rest/v1/hub_smart_notes';
+  function scrapeKey(t) {
+    var ki = t.indexOf('SB_ANON_KEY'); if (ki < 0) throw new Error('SB_ANON_KEY not found in /identity.html');
+    var eq = t.indexOf('=', ki); if (eq < 0) throw new Error('SB_ANON_KEY assignment not found');
+    var q1 = -1, qc = '';
+    for (var i = eq + 1; i < eq + 40 && i < t.length; i++) { if (t[i] === "'" || t[i] === '"') { q1 = i; qc = t[i]; break; } }
+    if (q1 < 0) throw new Error('SB_ANON_KEY quote not found');
+    var q2 = t.indexOf(qc, q1 + 1); if (q2 <= q1) throw new Error('SB_ANON_KEY value not terminated');
+    var k = t.slice(q1 + 1, q2);
+    if (!k || k.split('.').length !== 3) throw new Error('scraped key is not a 3-part JWT');
+    return k;
+  }
+  function fetchRows(alias) {
+    return fetch('/identity.html', { cache: 'no-store' }).then(function (r) {
+      if (!r.ok) throw new Error('identity.html HTTP ' + r.status);
+      return r.text();
+    }).then(function (t) {
+      var k = scrapeKey(t);
+      var h = { 'apikey': k, 'Authorization': 'Bearer ' + k };
+      return fetch(SB + '?author=eq.' + encodeURIComponent(alias) + '&source=eq.vault-citizen-save&select=ib_id,title,nutshell&order=ib_id', { headers: h, cache: 'no-store' });
+    }).then(function (r) {
+      if (!r.ok) throw new Error('hub_smart_notes HTTP ' + r.status);
+      return r.json();
+    });
+  }
+  window.__fx21Align = { applyRows: applyRows, report: function () { return state; } };
+  var alias = resolveAlias();
+  state.alias = alias || null;
+  if (!alias) { state.status = 'no-alias'; state.reason = 'no alias resolvable on this origin yet'; persist(); return; }
+  persist();
+  fetchRows(alias).then(function (rows) {
+    state.rows = rows.length;
+    applyRows(rows);
+  }).catch(function (err) {
+    state.status = 'failed'; state.reason = String(err && err.message || err); persist();
+  });
+})();
+
+</script>
 </body>
 </html>
