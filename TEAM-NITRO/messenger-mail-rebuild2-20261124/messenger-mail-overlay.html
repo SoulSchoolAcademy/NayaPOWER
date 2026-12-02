@@ -10140,17 +10140,19 @@ button::after,.nm-btn::after{content:"";position:absolute;top:0;bottom:0;width:3
 <script id="fxnext-20261201-js">
 (function(){
 "use strict";
-var TEST=/chi sync test fire|chi-verify-test|chi-fan-/i;
+/* P3b (presentation-p3b-20261201): the fxnext test-row message hide is RETIRED.
+   Test rows are SAMPLE-labelled, never hidden — see MAKER-REPORT-P3B. */
 function txt(e){return (e&&e.textContent||"").trim();}
 function clean(){
-  /* 1+16(test): hide test bubbles + dedupe identical bubble text in the thread; hide demo seed mail */
+  /* 1+16: dedupe identical bubble text in the thread; hide demo seed mail.
+     Test bubbles are NOT hidden (P3b retired the fxnext test hide): they
+     render as boards under their conversation's SAMPLE label. */
   var list=document.getElementById("nmMsgList");
   if(list){
     var seen={},bubbles=list.querySelectorAll(".nm-bubble,.nm-msg-row,.nm-message");
     var kept=0;
     bubbles.forEach(function(b){
       var t=txt(b);
-      if(TEST.test(t)){b.classList.add("fxnext-test-hidden");return;}
       var key=t.replace(/\s+/g," ").slice(0,140);
       if(key&&seen[key]){b.classList.add("fxnext-dup-hidden");return;}
       if(key)seen[key]=1; kept++;
