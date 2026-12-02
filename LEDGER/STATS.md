@@ -1,11 +1,11 @@
 # Smart Stats — Team Naya
 
-_Last updated: 2026-12-02 05:31 UTC_
+_Last updated: 2026-12-02 06:02 UTC_
 
 ## Actions: verified, not claimed
 
-- **Total scored actions:** 11129
-- ✅ Verified (8+): 11006
+- **Total scored actions:** 11138
+- ✅ Verified (8+): 11015
 - 🟡 Partial (5–7): 112
 - 🟠 Weak (<5): 4
 - 🚨 Phantom (claimed, never existed): 7
@@ -100,15 +100,15 @@ _Last updated: 2026-12-02 05:31 UTC_
 - **gap-gate-stall-20261016-0805-lane0:** 2 actions, avg 9.2/10
 - **gate-stall-20261016-0117:** 2 actions, avg 8.5/10
 - **gate-stall-20261016-0122:** 2 actions, avg 8.5/10
-- **gate-stall-20261016-0153:** 1 actions, avg 8.5/10
+- **gate-stall-20261016-0153:** 2 actions, avg 8.5/10
 - **gap-gate-stall-20261016-0805:** 1 actions, avg 9.3/10
 - **gap-gate-stall-20261016-0721:** 1 actions, avg 9.4/10
 - **gate-stall-20261016-1008:** 3 actions, avg 9.5/10
-- **gate-stall-20261016-1013:** 2 actions, avg 9.0/10
-- **gate-stall-20261016-1027:** 1 actions, avg 9.0/10
+- **gate-stall-20261016-1013:** 3 actions, avg 8.8/10
+- **gate-stall-20261016-1027:** 2 actions, avg 8.8/10
 - **gap-gap-gate-stall-20261016-1013:** 2 actions, avg 9.2/10
-- **gate-stall-20261016-0332:** 1 actions, avg 9.0/10
-- **gate-stall-20261016-1037:** 2 actions, avg 9.0/10
+- **gate-stall-20261016-0332:** 2 actions, avg 8.8/10
+- **gate-stall-20261016-1037:** 3 actions, avg 8.8/10
 - **20261016-1100:** 1 actions, avg 8.5/10
 - **20261016-0402:** 1 actions, avg 9.0/10
 - **20261016-0430:** 3 actions, avg 9.7/10
@@ -166,9 +166,9 @@ _Last updated: 2026-12-02 05:31 UTC_
 - **lane-scorer-20261017-0240:** 5 actions, avg 9.0/10
 - **lane-scorer-20261017-0330:** 1 actions, avg 9.5/10
 - **gate-stall-20261017-1029:** 3 actions, avg 8.8/10
-- **gap-gate-stall-20261017-0927:** 2 actions, avg 9.2/10
-- **gate-stall-20261017-1133:** 2 actions, avg 9.5/10
-- **gap-gap-gate-stall-20261017-0927-lane0:** 1 actions, avg 9.5/10
+- **gap-gate-stall-20261017-0927:** 3 actions, avg 9.1/10
+- **gate-stall-20261017-1133:** 3 actions, avg 9.2/10
+- **gap-gap-gate-stall-20261017-0927-lane0:** 2 actions, avg 9.2/10
 - **gap-gap-gate-stall-20261017-0927:** 1 actions, avg 9.0/10
 - **lane-scorer-20261017-0540:** 2 actions, avg 9.2/10
 - **lane-scorer-20261017-0700:** 1 actions, avg 9.5/10
@@ -262,7 +262,7 @@ _Last updated: 2026-12-02 05:31 UTC_
 - **gate-stall-20261020-0906:** 3 actions, avg 8.7/10
 - **gap-lane-scorer-20261017-1120-lane0:** 2 actions, avg 9.5/10
 - **gate-stall-20261020-1008:** 3 actions, avg 8.5/10
-- **gate-stall-20261020-1119:** 2 actions, avg 8.8/10
+- **gate-stall-20261020-1119:** 3 actions, avg 8.7/10
 - **gate-stall-20261019-2055:** 1 actions, avg 9.0/10
 - **gate-stall-20261019-2242:** 2 actions, avg 8.0/10
 - **lane-scorer-20261020-1200:** 2 actions, avg 9.2/10
