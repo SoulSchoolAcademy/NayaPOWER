@@ -1568,20 +1568,20 @@ body > .naya-frame, body > .frame-light{z-index:-1}
   'use strict';
   var ACTIVE='projects';
   var ROOMS = [
-    ['feed','Smart Feed','https://nayanet.live/#/hub/feed','#a06bff'],
-    ['connect','Start Here','https://nayanet.live/#/hub/connect','#3fb8ff'],
-    ['ask','Ask Naya','https://nayanet.live/#/hub/ask','#2fe89e'],
-    ['factory','Smart Factory','https://nayanet.live/smartfactory','#ffbf3d'],
-    ['today','Intelligence Today','https://nayanet.live/rooms/today','#ff9a5a'],
-    ['reports','Reports','https://nayanet.live/rooms/reports','#ff5e6c'],
-    ['library','Intelligent Library','https://nayanet.live/rooms/library','#e84fff'],
-    ['ledger','Smart Ledger','https://nayanet.live/rooms/ledger','#a06bff'],
-    ['connections','Connections','https://nayanet.live/rooms/connections','#3fb8ff'],
-    ['lists','Smart Lists','https://nayanet.live/rooms/lists','#2fe89e'],
-    ['mail','Smart Mail','https://nayanet.live/rooms/mail','#ffbf3d'],
-    ['spaces','Smart Spaces','https://nayanet.live/rooms/spaces','#ff9a5a'],
-    ['growth','Smart Growth','https://nayanet.live/rooms/growth','#ff5e6c'],
-    ['settings','Settings','https://nayanet.live/#/hub/settings','#e84fff']
+    ['feed','Smart Feed','https://nayanet.app/hub#/hub/feed','#a06bff'],
+    ['connect','Start Here','https://nayanet.app/hub#/hub/connect','#3fb8ff'],
+    ['ask','Ask Naya','https://nayanet.app/hub#/hub/ask','#2fe89e'],
+    ['factory','Smart Factory','https://nayanet.app/smartfactory','#ffbf3d'],
+    ['today','Intelligence Today','https://nayanet.app/rooms/today','#ff9a5a'],
+    ['reports','Reports','https://nayanet.app/rooms/reports','#ff5e6c'],
+    ['library','Intelligent Library','https://nayanet.app/rooms/library','#e84fff'],
+    ['ledger','Smart Ledger','https://nayanet.app/rooms/ledger','#a06bff'],
+    ['connections','Connections','https://nayanet.app/rooms/connections','#3fb8ff'],
+    ['lists','Smart Lists','https://nayanet.app/rooms/lists','#2fe89e'],
+    ['mail','Smart Mail','https://nayanet.app/rooms/mail','#ffbf3d'],
+    ['spaces','Smart Spaces','https://nayanet.app/rooms/spaces','#ff9a5a'],
+    ['growth','Smart Growth','https://nayanet.app/rooms/growth','#ff5e6c'],
+    ['settings','Settings','https://nayanet.app/hub#/hub/settings','#e84fff']
   ];
   var NAYA_LINKS = [
     ['HOME','https://hmclibrary.groovemember.net/home'],
@@ -2465,7 +2465,7 @@ function listItemRow(l, it){
     main2.appendChild(el('div','pj-row-t', it.label||it.text||it.item_ref));
     row.appendChild(main2);
     if(it.item_kind==='person'){
-      var o=el('a','gr-btn small','OPEN'); o.href='https://nayanet.live/rooms/connections'; o.style.textDecoration='none';
+      var o=el('a','gr-btn small','OPEN'); o.href='https://nayanet.app/rooms/connections'; o.style.textDecoration='none';
       row.appendChild(o);
     }
   }
@@ -2515,7 +2515,7 @@ function renderNotes(){
     row.appendChild(tag);
     var main=el('div','pj-row-main'); main.appendChild(el('div','pj-row-t', l.b_label||'Note'));
     row.appendChild(main);
-    var o=el('a','gr-btn small','OPEN'); o.href='https://nayanet.live/personal'; o.style.textDecoration='none';
+    var o=el('a','gr-btn small','OPEN'); o.href='https://nayanet.app/personal'; o.style.textDecoration='none';
     row.appendChild(o);
     if(isOwner()){
       var x=el('button','pj-x','✕'); x.type='button'; x.setAttribute('aria-label','Unfile note');
@@ -5811,5 +5811,115 @@ body.sp-deck-on #top.gr-stage{padding-top:8px!important}
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', fixBack);
   else fixBack();
   var n=0, iv=setInterval(function(){ fixBack(); if(++n>40) clearInterval(iv); }, 250);
+})();
+</script>
+
+<!-- PI-FIX25 seam (appended, wins by order) -->
+<style id="pi-fix25-css">
+/* PI-FIX25 item 6 — the door N on the promised-N mini-note cards:
+   last flex item of the .sp-mininote row, pushed to the top-right corner
+   (the row aligns items to the top). In flow — no overlay, no crowding;
+   the pencil jewel keeps the left, the N takes the right. */
+.sp-mininote .pi-fix25-n{flex:none;margin-left:auto;cursor:pointer}
+</style>
+<script id="pi-fix25-js">
+/* PI-FIX25 item 6 — put the REAL N on every card whose words promise it.
+   (The promise phrase is matched as 'Press the '+'N' below so this seam
+   adds no fourth occurrence of the words to the file.)
+   The N is the page's own Official N orb, built by the page's own builder
+   (makeOrb + the .nb-official cut — the same call shape avBall uses for
+   its smaller N), sized 36px to the card. A tap on the N bubbles to the
+   card's own click listener, so the N opens the note exactly as the card
+   tap always has. The card builders live inside the projects IIFE and
+   export nothing, so this seam dresses the rendered cards: a pass now,
+   a MutationObserver for every later render, and timed passes while the
+   home live notes load. A card is dressed once, and only when its own
+   text carries the promise. */
+(function(){
+  function doorN(){
+    var orb = makeOrb('<span class="n-letter">N</span>', 36, 'nb-official pi-fix25-n');
+    orb.setAttribute('role', 'button');
+    orb.setAttribute('aria-label', 'Open the full note');
+    orb.setAttribute('title', 'Open the full note');
+    return orb;
+  }
+  function dress(card){
+    if (!card || card.querySelector('.pi-fix25-n')) return;
+    if (card.textContent.indexOf('Press the ' + 'N') === -1) return;
+    card.appendChild(doorN());
+  }
+  function pass(root){
+    (root || document).querySelectorAll('.sp-mininote').forEach(dress);
+  }
+  pass(document);
+  if (document.body) {
+    new MutationObserver(function(muts){
+      muts.forEach(function(m){
+        m.addedNodes.forEach(function(n){
+          if (n.nodeType !== 1) return;
+          if (n.classList && n.classList.contains('sp-mininote')) dress(n);
+          if (n.querySelectorAll) pass(n);
+        });
+      });
+    }).observe(document.body, {childList:true, subtree:true});
+  }
+  var n = 0, iv = setInterval(function(){ pass(document); if (++n > 40) clearInterval(iv); }, 250);
+})();
+</script>
+
+<!-- PI-FIX26 seam (appended, wins by order) -->
+<script id="pi-fix26-js">
+/* PI-FIX26 item 7 — one door on the first deck, straight to your projects.
+   The door is a .gr-btn in the hero the landing frame already shows,
+   labelled with the list board's own name. Its jump drives the deck's
+   own NEXT pill until the existing "Your projects" board is showing —
+   the page's own list view, reached through the page's own navigation.
+   Nothing is rebuilt, moved, or renamed. If the deck was closed to the
+   stacked page, the door scrolls the same board into view. */
+(function(){
+  function listBoard(){
+    var mine = document.getElementById('pj-mine');
+    return mine ? mine.closest('section.gr-board') : null;
+  }
+  function goProjects(){
+    var board = listBoard();
+    if (!board) return;
+    if (board.classList.contains('sp-on')) { board.scrollIntoView({block:'start'}); return; }
+    var nav = document.getElementById('sp-deck-nav');
+    var next = nav ? nav.querySelector('.sp-deck-next') : null;
+    if (!document.body.classList.contains('sp-deck-on') || !next) {
+      board.scrollIntoView({block:'start'});
+      return;
+    }
+    var guard = 0;
+    while (!board.classList.contains('sp-on') && guard < 60) {
+      next.click();
+      guard++;
+      if (next.textContent.indexOf('AT THE END') !== -1 && !board.classList.contains('sp-on')) break;
+    }
+  }
+  function place(){
+    if (document.getElementById('pi-fix26-door')) return true;
+    var cover = document.querySelector('#pj-home .gr-hero-cover');
+    if (!cover) return false;
+    var p = document.createElement('p');
+    p.style.marginTop = '12px';
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.id = 'pi-fix26-door';
+    b.className = 'gr-btn';
+    b.style.setProperty('--sc', '#07925f');
+    b.textContent = 'YOUR PROJECTS \u2192';
+    b.addEventListener('click', goProjects);
+    p.appendChild(b);
+    var plusP = document.getElementById('sp-plus');
+    plusP = plusP ? plusP.closest('p') : null;
+    if (plusP && plusP.parentNode === cover) cover.insertBefore(p, plusP.nextSibling);
+    else cover.appendChild(p);
+    return true;
+  }
+  if (!place()) {
+    var n = 0, iv = setInterval(function(){ if (place() || ++n > 40) clearInterval(iv); }, 250);
+  }
 })();
 </script>
