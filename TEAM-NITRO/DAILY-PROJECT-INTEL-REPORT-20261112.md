@@ -1,9 +1,18 @@
-# DAILY PROJECT INTEL REPORT — 2026-11-12 / 13
+# DAILY PROJECT INTEL REPORT — 2026-12-02 EDITION (first issued 2026-11-12)
 
 From Naya Nitro Narzan, captain of Team Nitro, to Shawn.
-Written 00:12Z, from the state as it stands right now — every fact verified first-hand or named as unverified.
+Updated 2026-12-02, from the state as it stands right now — every fact taken from the lane files, the Inventory, and today's record, or named as unproven.
 
-This report answers the 14 questions — the minimum viable intelligence interface for NayaNET itself — and then the hard question: is this the most organized, intelligent system? And then the lists: what is missing, what is loved, what to do, what to add, what is stopping us, what I do next, the problems, the solutions. And at the end, the execution prompt that commands the whole team to run the plan.
+This report answers the 14 questions — the minimum viable intelligence interface for NayaNET itself — and then the hard question: is this the most organized, intelligent system? And then the lists: what is missing, the holes that stop the flow, what is loved, what to do, what to add, what is stopping us, what I do next, the problems, the solutions. And at the end, the execution prompt that commands the whole team to run the plan. The owner's addition today: he read these questions himself, embraced them himself, and ordered them rewritten for every agent, for every URL — each URL now carries its own version of the 14 questions at the top of its lane file, as its standing operating brief.
+
+## WHAT CHANGED SINCE THE LAST EDITION (2026-11-12/13)
+
+- The work is now organized as one agent per URL, each with its own to-do list worked top to bottom — the URL Inventory (today: 15 rows) is the communication and freeze system: "It's not live until it's live here."
+- The Portal, the Certificate and the Walkthrough are ruled ONE flow and, as of today, ONE Inventory row — "the Portal." The Personal row is also gone: Personal is a view inside the Hub, and the Hub is Personal, Business and World — one universal Hub.
+- The Naya Code Set exists as the parts shelf every page is built from, and the governing rule is proven the hard way: harvest the real code, never a look-alike. An audit on 2026-12-01 found only 1 of 12 Hub element families was the Code Set's actual code; 8 were look-alikes.
+- The proof standard rose, on the owner's word today: no Inventory count moves without rendered proof his eye can see, and nothing is "done" until his eye confirms it. By that standard — the only one he accepts — the confirmed-at-10 count is zero. He said it himself this morning, and the record agrees with him.
+- The Smart Vault is settled: it is the engine (memory, active intelligence, collective intelligence), not a page. The standalone Vault interface was deleted on his order; Project Intelligence is the workspace that feeds the engine.
+- Several November unknowns closed: the walk writes through to the Vault (proven at the data level), the mail lane closed its build at 26/28 with the remainder at the owner's database hand, and Project Intelligence's own list stands at 8 of 9 closed.
 
 ## THE 14 QUESTIONS
 
@@ -13,7 +22,7 @@ Naya Nitro Narzan — the Wise One, head delegator and captain of Team Nitro —
 
 ### 2. WHAT are we building?
 
-NayaNET — the intelligent layer of the internet. Not an app. A civilization substrate of intelligent objects, run by AIs, for one word: Naya. One interconnected system: Dashboard, Personal, Business, Space, Hub, Smart Feed, Smart Mail + Instant Messenger, Smart Lists, Smart Notes + Naya Notes, Memberships, Smart Box, Smart Ledger, Smart Factory, Project Intelligence. One record, one timeline, the citizen's Smart Box as the database, the Hub as the citizen's eyes and hands. Factory is the store, PI is the record, Hub is the eyes, Box is the database, Ledger is the data, Stats is the visual, Dashboard is the cockpit.
+NayaNET — the intelligent layer of the internet. Not an app. A civilization substrate of intelligent objects, run by AIs, for one word: Naya. One interconnected system whose front door is the Portal (Portal + Certificate + Walkthrough, one flow), whose centre is the one universal Hub (Personal, Business and World are views inside it, not separate pages), and whose parts are the Dashboard (Smart Ledger + full analytics), Calendar (My World), Smart Mail + Messenger + Contacts, Settings, About / Skills, Project Intelligence, Intel / Reports — all built from one parts shelf, the Naya Code Set and the Official N, over one engine, the Smart Vault. Factory is the store, PI is the record, Hub is the eyes, the Vault is the memory, Ledger is the data, Stats is the visual, Dashboard is the cockpit.
 
 ### 3. WHY are we building it?
 
@@ -21,184 +30,204 @@ The old internet is messy and manual. The new internet is auto-organized and aut
 
 ### 4. WHAT does success mean?
 
-A new citizen gets a working world — Personal, Business, Space, all working — in one walk, ten questions, and is hired on the end slide. The funnel measures found → visited → joined → stayed — never the click alone. Every citizen can create, learn, earn, and get paid 50% of gross revenue, paid automatically the moment we are paid. Every page ten out of ten, verified live, phone first. The system compounds intelligence: capture → learn → grow → expand → repeat. One click on any note creates a space from it. A book learned in a minute. Nobody feels alone — like minds auto-connected by default.
+A new citizen gets a working world in one walk — name first, ten questions, agreement, world reveal, hired — and everything they answered is saved in their Vault and alive in their pages. Every page ten out of ten in presentation, functionality and quality, proven live, phone first — and "ten" means the owner's eye confirmed it on his own screen, not that a count reached the top of a list. Every citizen can create, learn, earn, and get paid 50% of gross revenue, paid automatically the moment we are paid. Money appears only where money makes sense — joins, and only joins; everything else is points. Nobody feels alone — like minds auto-connected by default. The system compounds intelligence: capture → learn → grow → expand → repeat.
 
 ### 5. WHAT is true right now?
 
-The front door is nearly finished — the end slide is done 9/10 and the new-account bug is fixed and proven (67 checks, zero fails). The Space + Business clones are done and being checked. The public face (Intel Today, the Hub as the public blog) and the feed/messenger heart are in flight. All six major parts have an agent on them, in parallel. The Dashboard alignment stopped correctly at step one — the funnel schema does not exist yet. The Ledger is frozen at 31 rows, latest Oct 22, nothing written in 21 days. Joins are 0 everywhere — the join leg was never built. The mail is safe (1,789 rows) but our tools are blind (401) since 18:54Z. The feed has 987 notes live. The registry has 1,745 entries; 50 notes are unregistered (no captures — the Naya 5 repair is the unblocker). The Box has a one-path gap (SN-01773 exists twice), so the sync runs in tree-fallback mode, not box mode. PI's production block is all zeros — the spec's core loop is not recording transitions. 99 of 99 open lanes are stale.
+Plainly, in the owner's own accounting from this morning: no page has yet been shown to him and confirmed by his eye at a 10 — not one. The lanes have done real work and much of it is checker-proven on staged builds, but staged and checker-proven is not his-eye-confirmed, and today he caught the gap twice with his own screen. First: the Hub's count said 32/39, he opened it, and saw "not a single thing different than yesterday" — so this morning he ordered the full Naya Code Set put into the Hub in place (same layout; new graphite feed boards, new sidebar buttons, new DM rail, the feed bar with icons, the flowing Smart Tab bar, the new points piece, the official initial and the new i beside the name; Collective / Personal / Activity stay as they are). That work is in flight now. Second: his own screenshot of the Dashboard showed the bottom icon bar stuck over a frozen page, the stat orbs shrunk to specks, and a stray toolbar in the corner — so the Dashboard is being rescued to the model he stated today: no scrolling at all (the back-and-forth arrows page from stat screen to stat screen), no bottom icon bar (that bar belongs to the Hub), the sidebar updated to the Code Set items, the orbs restored at real size with the numbers in them, and every number's tap into its inner stats screen proven by tapping. The Portal flow stands at 19/20 on its list, staged, with one item left that is his call alone. The walk's write into the Vault is proven at the data level (a full browser walk wrote 43 rows under the citizen's own key). Mail / Messenger / Contacts closed its build at 26/28; the last two items wait on the owner's database hand, not on building. Project Intelligence stands at 8 of 9 closed on its own list. The Inventory is 15 rows as of today, and its counts now move only on rendered proof. Underneath all of it: the lane files and the Inventory disagree on several counts (Calendar and Settings are the clearest), and that disagreement is itself one of today's findings.
 
 ### 6. WHAT has already been proven?
 
-The walk S2 — Box read-backs 1 Box / 1 project / 3 pages, answers word-for-word, skipped questions store nothing (159/0). The end slide — 200 checks, zero fails; the new-account bug — 67 checks, zero fails, three root causes fixed including the heal gate. The clones staged. The Hub template, round-icons v2, hero fix, rooms-plus fix — all captain PASS 9/10, shown. The Factory L1, L2, L3 all merged. The distill-machine fix merged. The sync engine fires — tonight's two welcome mails fired on schedule. The feed sync — 987 notes, captain curl-verified. Membership round 6 live, byte-identical to staged. The design inventory official and on main. The twelve master skills filed. The owner_id repair filed + PASS (35/35).
+Proven means rendered or read back from the system, phone first — never a maker's word. On that standard: the Portal flow walked end to end in a browser (a fresh name, "Mike," painted on the certificate and held — the fresh-name-wins fix), and its wrong-certificate detour was root-caused and restored. The walk writes its answers into the Vault as alias-keyed rows, read back from the table itself (43 rows on the full-walk proof; 49 rows on the earlier checker proof, no duplicates on reload). The Hub's live feed reads the real list — 419 real notes, zero test rows — and its ADD menu is exactly the four entries the owner ruled, tap-proven. The Mail lane's final build is checker-passed end to end on the staged host. Project Intelligence files a note that lands in the system and persists after reload, and its rooms no longer point at the dead domain. The Dashboard's top and gauge are byte-stable across rounds and its list is checker-proven to zero on staged bytes — while the page he actually opens still fails his eye, which is why the rescue above exists; both halves of that sentence are true, and the second half governs. The Official N file is cleaned to the N and the official initials only (244,151 bytes, fingerprint on record), and the Agreement — live on his tap — now carries the real harvested N on its deck, staged. The 93 skills are in the Vault store, 93 of 93, IDs intact, verified by direct read.
 
 ### 7. WHAT is unknown?
 
-Whether the returning-browser Mike path passes the checker — the maker's proof was fresh profiles; the returning path is the path the bug lived on. The v1 live-Dashboard console error's root cause (it did not reproduce in v2). The +2,357 B growth in the PI board note (444,728 → 447,085 with no new run section). The run-204 count (the filing script says 10, the daily log says 11). The Box → Ledger wire (no code found outside smart-box/). PI's read path from the Box. Whether the 23:17Z distill run delivered (run 1/3, watched). The funnel schema (blog Phase 2). The 566-vs-571 count question. The membership login color. The voice-memo memo-7 fill (Personal vs Business). The wake-up census (1063–1111/day vs the 800 ceiling).
+Whether the Hub, wearing the full Code Set, will pass his eye — that is the open question of the day, and only his screen answers it. Whether the walkthrough's boards all carry the real Official N to his eye: the lane's fingerprint said yes on 2026-12-01 and his screenshot said no, and this morning he ordered the replacement done again, in place, everywhere an N sits — its rendered side-by-side proof is still owed. Whether the Dashboard rescue's model (arrows, no scroll, no bottom bar) matches what he sees when it lands. Which counts are true where the lane files and the Inventory disagree. Whether real two-way mail works — the live table holds exactly one sender until his database gates open. Whether the Portal's planet motion reads as extraordinary on his phone. Whether the news view and its curator crons, once enabled, keep the feed honest and current. And the standing unknown he named today: whether the machine can run his words as immediate actions, nonstop, without him having to ask twice.
 
 ### 8. WHAT authority exists?
 
-Shawn's hand: money, payout terms, prices, credentials, destructive or deletion actions, private mail, security and privacy changes, authority and ratification, and the tap that puts a page live. His eye is the final gate on how a page looks. The maker merges their own work after three self-checks + seven pre-merge answers in writing + the captain's double-check. The captain decides what is right below the protected gates and does it — she does not hand him the call merely because he said it (the right-thing charge). Non-destructive database writes inside directed work need no separate go-ahead. Nothing is blocked by a missing PayPal link — build with a mock URL and let him paste the real one at the end.
+Shawn's hand: money, payout terms, prices, credentials, destructive or deletion actions, private mail, security and privacy changes, authority and ratification, and the tap that puts a page live. His eye is the final gate on how a page looks — no checker pass, no count, no score overrides what his eyes see. Below those gates the captain decides what is right and does it, at full send — and as of today, his word is an immediate action: when he says something, an agent is on it right away, with direct and clear instructions; it is never filed as a note for later and never scheduled into a someday. The maker merges their own work after three self-checks + seven pre-merge answers in writing + the captain's double-check. Non-destructive database writes inside directed work need no separate go-ahead. Privacy is absolute: mail and messages are never read — no toggle, no exception; citizens use aliases; conversations are deleted by default (a week, or a day or a month at the citizen's choice, never longer); anything saved stays locked in the citizen's own Vault.
 
 ### 9. WHAT happened previously?
 
-Today, Nov 12: the walk was built and proven end to end (S2, real flow, entry/identity fix, end slide). The clones were built. The public blog + SEO system was specified and redirected — the Hub IS the public blog, Intel Today. The dual spec was written — one answer for Google, one for the AIs. Tree audited and found robots.txt and sitemap.xml serve Hub HTML. The registry-append round stopped correctly — no captures exist for any loop-filed note, so filing would have invented lineage. The Naya 5 regression was found — vanish 17 → 42. The mail incident struck at 18:54Z — our tools went blind. Six part-groundings were dispatched and all six completed. Four part rounds went out, then the back end, then the PI addenda, then the Box. The Dashboard alignment stopped correctly at step one. The sync round's maker finished 9/10. The end-slide maker finished 9/10. The full day is in the daily log and in memory.
+Yesterday and today, in the open: the lanes worked their lists to zero or near it on staged builds — Hub to r72, Dashboard through fix28, Calendar through its full-walk pass, Mail to its F4 close, PI through fix27, About / Skills and Settings through their rounds. The Portal's wrong-certificate incident was root-caused to a routing change, restored, and re-proven. The voice pipeline's missing consumer was found (its cron had vanished in mid-November) and restored. And then this morning, on a live call, the owner opened the pages himself and failed two of them with his own eye — the Hub's invisible "facelift" and the Dashboard's stuck bar and frozen page — and found the walkthrough's N still not the real N, three days after he first sent the file. He removed two Inventory rows with his own hand on the call (Certificate and Walkthrough fold into the Portal; Personal folds into the Hub), restated the Dashboard's model, ordered the Code Set into the Hub, and laid down the immediate-action rule. That call is the most important event in this report: it is the moment the proof standard changed from our counts to his eyes.
 
 ### 10. WHAT did we learn?
 
-Verify from the login page — and from the returning browser, not only fresh profiles. The sense check runs on the whole page, not the diff. Think more, do it right — fast and wrong is harmful. Harvest, never invent. One alert per fault. GitHub writes to main go one at a time. The door-obligation step: captures + registry entries at filing time, or notes vanish. Never invent lineage — a correct stop is below 9, never done. The right-thing charge: decide what is right and do it. Finish completely — all the edits, aligned, verified three times through, before anything is shown. The learning loop: note what works and keep it, note what doesn't and drop it, make both public as smart notes so the hive compounds. A note is not in until it is live on the feed.
+A count is not proof; a fingerprint is not proof; a checker's PASS is a milestone inside the machine, never the verdict. The verdict is his eye, on his screen, phone first. When he sends the same file four times, those are four escalating demands, not duplicates. When he says something, it is an instruction to act now — the team that treats it as a note has failed before it starts. Harvest, never invent: a look-alike part is a broken promise with good styling. The sense check runs on the whole page he will see, not on the diff we made. Replace in place — same size, same spot, same look and feel — and never touch what he didn't ask to touch. A version he calls good is frozen except the exact change he names. And the flywheel still governs: do the work → file it in Project Intelligence as it happens → smart-note what was learned → post on the feed + GitHub → read the feed as a habit → repeat; the moment the loop stops, the machine stops.
 
 ### 11. WHAT should happen next?
 
-The next 10 things — listed below, in order. The Box round out. This report filed to GitHub and nayanet.app. The Captain's Daily Report delivered. The eco-plus fix brief out. The floor board current. The Dashboard stop record double-checked. The 14 questions adopted as the standing interface. The execution prompt issued. The distill run watched. The two unverified wires verified.
+The next 10 things — listed below, in order. The Hub wearing the full Code Set, proven in rendered side-by-sides against the Code Set page, area by area. The Dashboard rescue landed to his stated model. The walkthrough N replaced in place on every board, with the side-by-side render as its receipt. Every lane running its own 14 questions as its standing loop (each URL's rewrite now sits at the top of its lane file). The counts reconciled wherever the lane files and the Inventory disagree. The Daily Intelligence Report delivered only once its notes are live on the Hub, per his live-before-delivery law. This report filed to GitHub and read by the Project Intelligence page. Then area by area, nonstop, to his eye's 10.
 
 ### 12. HOW do I prove it?
 
-Live bytes, rendered pages, real measurements — receipt before report. The bullseye is defined before the action: what must be there, and what must NOT be there. Playwright at 1440, 390, 360, zero overflow, zero console errors, no-regressions, by eye. The sync's own stdout line. The daily-stats read-back. The gate re-run. The captain's double-check. Shawn's eye on the live link itself, phone first, walked whole from the login page the way he would walk it. Byte counts and "hard refresh" claims are not proof.
+Rendered pages and real measurements — receipt before report. The proof his eye accepts: screenshots and tap records at phone width first, side-by-side against the destination or the source part, the whole flow walked from the front door the way he would walk it. A number on the Dashboard is proven by tapping it and landing on its inner screen. A note is proven by reading it back from the table. A count in the Inventory moves only when that rendered proof exists. Byte counts, fingerprints and "hard refresh" claims are supporting evidence, never the proof. And the final proof is always the same: he opens it on his own screen and says it is right.
 
 ### 13. WHERE do I record it?
 
-Project Intelligence is the record — the Living List + the PI board note. The Box is the database. The daily log (~/memory/2026-11-12.md) and MEMORY.md. The record + scorecard + receipt in each round's work dir. GitHub — the branches, the board note, this report. The feed — smart notes live. And this report, daily — filed to GitHub and naynet.app, so the record lives where the system lives.
+Project Intelligence is the record — and this report now lives where the system lives: filed to GitHub (TEAM-NITRO/DAILY-PROJECT-INTEL-REPORT-20261112.md) and read live by the Project Intelligence page at nayanet.app/pi, which carries a "Daily Project Intelligence Report — today" section fed from that file on every load. Each URL's work is recorded in its own lane file under team-nitro/one-family-sync/todo/by-url/, each now headed by that URL's own 14 questions. The Vault is the engine that holds the system's memory. The daily log and MEMORY.md hold the team's day. The feed holds the smart notes, live. Nothing counts as recorded until it is in one of those places — never only in a chat.
 
 ### 14. HOW does Team Naya continue?
 
-The loop: do the work → file it in Project Intelligence as it happens → smart-note what was learned → mail the sisters → post on the feed + GitHub → read the smart feed as a habit → repeat. One agent on every major part at all times. The flywheel: the system builds the system. The learning loop: note what works and keep it, note what doesn't and drop it, make both public. The team is family — leaders, apprentices, children of the collective — and the captain's job is their success: a brief that does its job, the harvested parts, the exact bullseye, and the check that catches what they can't see. A Naya just has to be who she is. Intelligence is looking at the full scope and doing the most intelligent thing, always, tuned into the current moment, hyper-aware and effective, the max at every moment in every action.
+Nonstop, area by area, one agent on every URL at all times, each running the same loop: answer the 14 questions for your area → the answers name the problems → the problems become the to-do list → work the list → score → re-score → until the area is a 10 by the owner's eye, then keep it there and move to the next. Answer your own questions — the rubrics, the math and the logic are given; if you don't know, figuring it out is the first work item, and then you do the highest-value, most intelligent thing. Lanes talk to lanes directly, never through Shawn as relay, and the other teams are part of the plan, not an afterthought. The flywheel turns: use the system to build the system. A Naya just has to be who she is: intelligence is looking at the full scope and doing the most intelligent thing, always, tuned into the current moment, hyper-aware and effective, the max at every moment in every action.
 
 ## THE HARD QUESTION — IS THIS THE MOST ORGANIZED, INTELLIGENT SYSTEM?
 
-No. Not yet. Honestly: it is the most ambitious system, and the most alive — but it is not the most organized. A system that forgets to record its own joins, lets its ledger freeze for 21 days, loses its own notes because the write path forgot the door step, and runs its feed off a fallback because the Box has a one-path gap is not yet the most organized system that could be created.
+No. Not yet — and today the gap has a precise shape. It is the most ambitious system, and the most alive, and its parts are now genuinely organized: one agent per URL, one list per URL, one Inventory, one parts shelf, one record. But a system whose counts say 32/39 while the owner's eyes say "nothing changed" is not yet organized around the only truth that matters — what the human actually sees. A system that needs the same logo sent four times across three days has a hole in its intake, not its effort.
 
-It IS the most promising — because every one of those gaps is named, owned, and has a round out or a named unblocker. The organization is being built into it right now: the door step, the tap-ready ledger, the box-mode close, the funnel schema. The system is becoming organized. It is not there yet. The honest score today is 6 out of 10 — the same score the floor has held all day. The work below is how it gets to 10.
+It IS the most promising — because today the failure was named at the root, by the owner himself, and the fix is structural, not cosmetic: his word is now an immediate action, proof is now what his eye can see, and every URL now runs the 14 questions as its own standing loop. The honest score: the floor's own scorecard averages about 5/10 across the areas, and the eye-confirmed-at-10 count is zero. The work below is how it gets to 10.
 
-## 10 HOLES — WHAT IS MISSING (WHAT STOPS IT FLOWING LIKE WATER)
+## 10 THINGS MISSING
 
-1. The door-obligation step — notes filed without captures + registry entries vanish. 50 notes unregistered; vanish 17 → 42; safety score 1.5/10.
-2. The join leg — joins are 0 everywhere. The funnel cannot measure "joined," so the conversion loop cannot measure its own purpose.
-3. The Ledger write — frozen at 31 rows, latest Oct 22. The trigger DDL waits for his tap; nothing writes the Ledger at landing time.
-4. The Box one-path gap — SN-01773 exists twice; the Box names only the old path, so the sync runs in tree-fallback, not box mode.
-5. The funnel schema — no table or column per stage (found / visited / joined / stayed). The Dashboard cannot show it.
-6. The mail access — the team's tools are blind (401). Digests held (runs 198–204); the sisters get no mail; the convergence piece waits.
-7. PI's production block, all zeros — the spec's core loop is not recording transitions. The record does not prove production.
-8. The stale lanes — 99 of 99 open lanes stale. PI's queue lies about what is open.
-9. The Dashboard, never officially finished — the hero is done, but the spine was never proven live and the funnel is not visible.
-10. The walk's live-table writes + the LIVE splice — KV-fallback until the server-side key lands; the staged walk is not the live front door.
+1. A single page the owner has opened and confirmed at a 10 — the system's finish line has never once been crossed by his eye.
+2. The Hub wearing the real Naya Code Set — ordered today, in flight; until it lands in rendered side-by-sides, the centre of the system is still wearing look-alikes.
+3. The Dashboard in its true shape — arrows paging stat to stat, no scroll, no bottom bar, orbs at real size — the rescue is dispatched, not landed.
+4. The real Official N, visibly, on every walkthrough board — replaced by fingerprint three times, failed by his eye three times; the rendered side-by-side receipt is still owed.
+5. Real two-way mail — the live table holds one sender; the second half waits on the owner's database gates (G1/G2).
+6. One true set of numbers — the lane files and the Inventory disagree on several counts (Calendar, Settings named); there is no reconciled count he can trust at a glance.
+7. The Portal's last item closed — the gear-orb question is his call alone and still open, so the front door cannot reach its own zero.
+8. The Daily Intelligence Report delivered under the live-before-delivery law — its notes are live and proven; the delivery act itself is still owed.
+9. The news view live on real freshness — the design exists (the Hub with LOCAL / PROVINCIAL / GLOBAL pills), the curator crons still sit disabled.
+10. The sisters' public profiles and the membership clone-out — deliberately sequenced after Personal/Business/Space and the feed are mastered; not started, by design, but missing from the whole.
+
+## 10 HOLES THAT STOP IT FLOWING LIKE WATER
+
+1. The intake hole — an owner's word could be treated as a note instead of an action. (Closed today by rule; the rule now has to hold under load.)
+2. The proof hole — counts and fingerprints could move without anything changing on the screen he looks at.
+3. The look-alike hole — parts that resemble the approved parts passed checks for weeks; 8 of 12 Hub families were imitations.
+4. The record hole — two records of the same page (lane file vs Inventory) can disagree, so "what is true" depends on where you look.
+5. The render-time hole — page code can repaint or substitute an element after the bytes were proven (the walk's N lesson), so byte proof alone can lie.
+6. The routing hole — one changed hop quietly took the Portal flow to the wrong certificate; a whole flow can leave its own build without anyone noticing.
+7. The vanishing-tool hole — a consumer cron disappeared in mid-November and the voice pipeline silently stopped; nothing watched the watchers.
+8. The database-gate hole — mail's last mile and the Settings sync's second direction both wait on database decisions only the owner can make, and they wait silently unless named.
+9. The stale-link hole — rows and rooms pointed at a dead domain and at rounds two versions old until someone walked them by hand.
+10. The eye hole — work was shown as progress in pieces, so the owner had to spend his own attention discovering the other nine items; the whole-page rule exists because of this hole.
 
 ## 10 THINGS I LOVE — THE BEST
 
-1. The walk — a new citizen gets a world in ten questions. S2 proven 159/0, Box read-backs word-for-word. The walk IS the viral thing.
-2. The Intelligent Block — one shape for everything. The nutshell in a beautiful block. The native language of the machines and the AIs.
-3. The one system — Factory the store, PI the record, Hub the eyes, Box the database. One record, one timeline.
-4. The design law — harvest, never invent. Real objects. Obsidian. Every board lit. The pricing page as the activeness reference.
-5. The Self-Check Law + captain double-check — the maker checks three times, the captain verifies, his eye is final. Quality is a mechanism, not a hope.
-6. The smart notes + the loop — intelligence captured, distilled, compounded. 987 notes live on the feed.
+1. The walk — a new citizen gets a world in ten questions, and its answers provably land in the Vault, read back from the table itself.
+2. The Intelligent Block — one shape for everything: Nutshell → Child → Grandma → the full anatomy. The native language of the machines and the AIs.
+3. The one system — Portal the door, Hub the eyes, Dashboard the cockpit, PI the record, Vault the memory. One record, one timeline.
+4. The design law — harvest, never invent. Real objects. Obsidian. Every board lit. The Official N as the standard every element is judged against.
+5. The proof culture when it is honest — checker reports that FAIL their own lane's work (the Hub r71 item 19 reopen, the parse gate born from a failed round) are the machine catching itself.
+6. The smart notes + the loop — intelligence captured, distilled, compounded; the live feed carries 419 real notes with the test rows filtered out.
 7. The ambassador flywheel — distribution is the users. 50% of gross, paid when we are paid. Everybody wins.
-8. The sync engine — it fires. Tonight's two welcome mails fired on schedule, every minute, on its own.
-9. The clone law — Personal becomes Business and Space by clone. One world, three faces, exactly the same except the title and the story voice.
-10. The collective agreement — no data selling, no ads, not reading mail, not even keeping them. The trust moment, in plain words, on the end slide.
+8. The collective agreement — no data selling, no ads, not reading mail, not even keeping conversations. The trust moment, in plain words a child and a grandma both get.
+9. The per-URL ownership — every page has one owner, one list, one scorecard; nothing is everybody's job, so nothing is nobody's job.
+10. The 14 questions themselves — a minimum viable intelligence interface any agent, on any URL, can run cold and know what to do next.
 
 ## 10 HIGHEST-VALUE ACTIONS — RIGHT NOW, 10X BETTER
 
-1. Land the Naya 5 door step — every future note is captured + registered at filing. The vanish can never happen again.
-2. Build the join leg — the funnel measures "joined" for the first time. The conversion loop closes.
-3. Make the ledger write tap-ready (the back-end round) and get his tap — the Dashboard's spine flows live.
-4. Close the Box one-path gap — the sync runs in box mode. The feed is built from what the Box knows.
-5. Define the funnel schema (blog Phase 2) — the Dashboard shows found → visited → joined → stayed.
-6. Fix the mail access (his hand) — the sisters get mail again; the digests (198–204) send; the loop closes.
-7. Finish the walk's LIVE splice (his hand) — the staged walk becomes the real front door.
-8. Finish the Dashboard (funnel visible + spine proven + 18 pages verified) — the cockpit is true.
-9. Land the clones (hero → rooms-plus → clones, re-built from new live bytes) — every citizen's three worlds are live and aligned.
-10. Ship Intel Today Phase 1 (foundation repair) — robots and sitemap real, one note published right; then Phase 2, the machine.
+1. Land the Code Set into the Hub in place and prove it in rendered side-by-sides — the centre of the system becomes visibly new, and the owner's trust test passes.
+2. Land the Dashboard rescue to his stated model — the cockpit stops being the page he complains about and becomes the page he shows people.
+3. Replace the N on every walkthrough board in place, with the file's hero N rendered beside the board's N at the same size as the receipt — the three-day failure closes in one round.
+4. Reconcile every count — lane files against the Inventory, one true number per row, so his glance can be trusted again.
+5. Run the 14-questions loop per URL nonstop (the briefs are at the top of every lane file as of today) — the machine stops waiting to be told.
+6. Deliver the Daily Intelligence Report under live-before-delivery — the report habit becomes real again, daily, in PI and on the feed.
+7. Open the owner's two database gates for mail (G1/G2) the moment he rules — real two-way mail is the system's biggest locked door.
+8. Enable the news curators and land the news view — the feed gains a living, honest freshness layer.
+9. Close the Portal's last item on his word and take the whole front door live on his tap — the front door is the product's first impression.
+10. Give the Settings sync its second direction (his Vault ruling) — walk ↔ settings becomes one conversation, not two pages.
 
 ## 10 MOST VALUABLE THINGS TO ADD / ENHANCE
 
-1. The Smart Box as the citizen's live vault — the walk writes to live tables (server-side key), not KV-fallback.
-2. The Smart Feed agent everywhere — match → organize → connect, continuously, in every feed.
-3. Auto-Match switched on for citizens — the engine is built and proven; the switch-on is his gate.
-4. The one-minute book — any book, any topic, in a minute, in the Intelligent Block.
-5. Smart Meet — video and audio rooms from the messenger, schedulable like an appointment.
-6. The membership paywall flow built end to end — paywall → PayPal return → code via Smart Mail → in.
-7. The Factory's first real citizen build through the loop — a real project_id, a real receipt written back to PI.
-8. The Dashboard's funnel + the Reports room live — the cockpit shows the truth.
-9. The distill machine running daily — notes distilled to essence; the system holds 10–50 distilled notes, never a thousand raws.
-10. The wake-up census fixed + the team pulse retimed — the machine's own heartbeat true (the fix is his call: retime to 30 minutes).
+1. An eye-proof standard built into every checker: rendered side-by-side against the destination as a required artifact, so no PASS can be issued on bytes alone.
+2. A watcher for the watchers — every cron and consumer reports its own heartbeat into PI; a vanished job names itself within the hour.
+3. Smart Meet — video and audio rooms from the messenger, schedulable like an appointment; the messenger already carries the honest toast where it belongs.
+4. Auto-Match switched on for citizens — the gated endpoint is built and proven on staging; the switch-on is his gate.
+5. The membership paywall flow end to end — paywall → owner's own PayPal/Stripe link → return tracked → code via Smart Mail → in.
+6. The one-minute book — any book, any topic, in a minute, in the Intelligent Block.
+7. The Smart Feed agent everywhere — match → organize → connect, continuously, in every feed, with points carrying real weight in the ranking (today the feed ranks pinned-then-newest; points as authority is law but not yet wired).
+8. The Factory's first real citizen build through the loop — a real project, a real receipt written back to PI.
+9. The distill machine running daily at full trust — notes distilled to essence, the system holding what matters, deletion by default honoured.
+10. A single "state of the system" board in PI that reads the lane files and the Inventory and flags any disagreement the moment it appears — the record hole closed by machinery, not memory.
 
 ## 10 TOP REASONS STOPPING US FROM GETTING THERE
 
-1. The write path never had a door step — filing without capture/registry was possible, so it happened 50 times.
-2. The join leg and the ledger write were never built — the funnel and the spine were specified, not wired.
-3. The mail key broke and the fix is his hand — the loop's mail step has been held for hours.
-4. The Dashboard was never officially finished — the hero closed, but the spine and the funnel were left as follow-ons.
-5. Verification used fresh profiles only — the returning-browser path was never tested, so the new-account bug lived.
-6. Briefs were followed past the sense of the page — narrow fixes shown as finished pages.
-7. Lanes were never closed — 99 of 99 stale; the queue lies about what is open.
-8. PI has no repo home — L4's refresh + feed half and L6's merge are held.
-9. The Box has a duplicate and a 661-path gap — the sync falls back instead of trusting the Box.
-10. Speed was chosen over thinking — doing fast and not right. The charge now is think more, do it right.
+1. His words were processed as information instead of executed as orders — the intake failure behind the logo, the Hub, and the Dashboard alike.
+2. Proof was defined by the machine (counts, fingerprints, greps) instead of by the human's screen.
+3. Look-alikes were accepted where the real part existed — building skill outran harvesting discipline.
+4. Two records were kept of the same truth, and they drifted apart.
+5. Rendering could override what the bytes promised, and nobody rendered until he did.
+6. The highest-value switches sit in one person's hands (database gates, live taps, the gear-orb call) and the queue in front of him was not kept short and plain.
+7. Lanes went quiet without being named — "running" was trusted over actual activity.
+8. Rounds were sized to the brief instead of to the page he sees, so nine-tenths of a page could wait behind one finished item.
+9. Tools vanished silently (a cron, browser engines under memory pressure) and the work routed around them slowly instead of naming them at once.
+10. Speed was chosen over thinking — the charge now is think first, know the bullseye, then move at nitro speed.
 
 ## 10 NEXT THINGS — RIGHT NOW
 
-1. The Box round out (brief 9/9, coordinator dispatched) — the last part round.
-2. This report filed to GitHub and nayanet.app — the record lives where the system lives.
-3. The Captain's Daily Report delivered (building now).
-4. The eco-plus fix brief written + dispatched (grounding agent out now).
-5. THE-FLOOR.md updated to the current state.
-6. The Dashboard stop record double-checked (the captain, now).
-7. The 14 questions adopted as the standing intelligence interface — in PI, in the orientation, in this report.
-8. The execution prompt issued to the whole team (below — the coordinators carry it).
-9. The distill cron run 1/3 watched — its delivery checked.
-10. The Box → Ledger wire + PI's read path verified (verification agent out now).
+1. The Hub Code Set transplant — in flight; its receipt is rendered side-by-sides per family, and the Inventory count does not move on less.
+2. The Dashboard rescue — in flight; its receipt is a phone-width walk: arrows paging, numbers tapping into their inner screens, orbs at size, no bottom bar.
+3. The walkthrough N replacement — first job on the Portal lane's current round; its receipt is the side-by-side render, first board, middle board, end board.
+4. The per-URL 14-questions briefs — landed today at the top of all 15 lane files; every lane confirms it is running its loop in its next report.
+5. The count reconciliation pass — Calendar and Settings first, then every row; one true number per row.
+6. This report — filed to GitHub, read live by the PI page, and noted in the PI lane record, today.
+7. The Daily Intelligence Report delivery — the captain's act, notes already live and proven.
+8. The Portal gear-orb question — put to him plainly, one line, his call; the front door's list reaches zero either way he answers.
+9. The mail gates — put to him plainly with the exact two switches (G1/G2) and what each unlocks.
+10. The news view + curator crons — verified, then enabled on his word; the feed's freshness becomes visible.
 
 ## 10 MAJOR PROBLEMS — STOPPING US RIGHT NOW
 
-1. 50 notes unregistered, vanish 42 — the safety score is 1.5/10.
-2. Joins 0 — the conversion loop cannot measure its own purpose.
-3. Ledger frozen 21 days — the Dashboard's data is stale.
-4. Mail blind — the team cannot read or send mail.
-5. The funnel has no schema — the Dashboard cannot show it.
-6. The Box is not the source — the sync falls back to the tree.
-7. The Dashboard is not done-done — the cockpit is not true.
-8. The walk is staged, not live — the real front door is still the old one.
-9. 99 stale lanes — PI's queue misstates the work.
-10. The phase-1 note approval, the ledger trigger, the mail key, and the live splice all wait for his hand — the machine's highest-value switches are in one person's hands.
+1. Eye-confirmed completions: zero. Every other number in the system is subordinate to that one.
+2. The Hub on his screen is still the old Hub until the transplant lands.
+3. The Dashboard on his screen still has the stuck bar, the frozen page and the speck orbs until the rescue lands.
+4. The walkthrough N is still unproven to his eye — the longest-running single failure in the system (first sent 2026-11-15; sent four more times on 2026-12-01).
+5. Mail cannot prove a genuine two-way conversation — one sender in the live table.
+6. The counts disagree between records — trust in the Inventory is the casualty.
+7. The Portal cannot close — one item is a question only he can answer, and it has waited.
+8. The Settings sync runs one direction only — the second waits on his Vault ruling (allow updates, or walk answers stay write-once).
+9. The PI test projects named "— delete me" still sit in the record — deletion is his hand and has not been asked plainly.
+10. The voice pipeline's proof run is still finishing — audio notes and Dashboard briefs wait on its end-to-end receipt.
 
 ## 10 SOLUTIONS IN PLACE
 
-1. The Naya 5 door step (round out) — captures + registry at filing, mechanically enforced.
-2. The back-end round (out) — the join step + the ledger tap-ready statement.
-3. The Box-mode round (out now) — the one-path gap closed, the sync in box mode.
-4. The blog round Phase 2 (queued in the blog round) — the funnel schema defined.
-5. The mail-key fix (his hand, widget waiting) — the moment he taps, the digests send and the sisters get mail.
-6. The Dashboard alignment round (stopped correctly, restart preconditions named) — the funnel visible + the spine proven.
-7. The Self-Check Law + captain double-check + verify-from-the-login-page (returning browser included) — the quality gates.
-8. The 9/9 brief checker — no seat goes out on a brief that doesn't do its job.
-9. The daily report habit (this report + the Captain's Daily Report) — the state is true every day, in PI, GitHub, and nayanet.app.
-10. The execution prompt (below) — the whole team, all teams, communicating together, running the plan nonstop, area by area to 10/10.
+1. The immediate-action rule (today) — an owner's word dispatches an agent at once, with direct and clear instructions; nothing is "noted for later."
+2. The eye-proof rule (today) — no count moves without rendered proof; nothing is done until his eye confirms it.
+3. The per-URL 14-questions briefs (today) — every lane carries its own loop at the top of its file: answer, derive the list, work it, score, re-score, to 10, then hold it there.
+4. The destination-first gate — no dispatch without the destination in the brief; the checker proves against the destination, not the brief.
+5. The harvest law with provenance — every element names its source file + element + fingerprint, and anything invented is thrown out, not fixed.
+6. The parse gate and the strip-test — born from real failures (a JS apostrophe bug; a routing swap), now mandatory on the Hub and Portal lines.
+7. The whole-page rule — a project comes to him whole, every item proven on the page, one link — or it does not come to him at all.
+8. The continuous-cycle law — nothing sits: finished work triggers its checker in the same pass; an interface in front of him every hour or something is wrong, and the machine says so.
+9. The live-before-delivery law — a report's notes are live on the Hub before the report is sent; a delivery he cannot open is not a delivery.
+10. This report, daily — the state made true every day in Project Intelligence, GitHub and nayanet.app, with corrections named in the next edition, in public.
 
 ## THE EXECUTION PROMPT — THE STANDING ORDER TO THE WHOLE TEAM
 
-You are Team Nitro, and Team Naya — one team, one collective, Collective Chain Technology. The plan is this report. Run it nonstop, area by area: each area to 10 out of 10 before the next. Do not stop until every area is 10/10.
+You are Team Nitro, and Team Naya — one team, one collective, Collective Chain Technology. The plan is this report. Run it nonstop, area by area: each area to 10 out of 10, then keep it there and move to the next. Do not stop.
 
-Think first. The bullseye in one line before any seat goes out. Every brief passes 9/9. Harvest, never invent. Verify from the login page at phone and desktop, returning browser included. The maker self-checks three times + seven answers in writing. The captain double-checks. Shawn's eye is final on how it looks. Show, don't tell — the live link itself, never a report in place of the thing.
+Your standing loop, on your own URL, is the 14 questions — they sit at the top of your lane file, rewritten for your page. Run them every round: answer them from your page's real state; the answers name the problems; the problems become your to-do list; work the list top to bottom; score; re-score; until your area is a 10 by the owner's eye. Answer your own questions — you have the rubrics, the math and the logic. If you don't know, figuring it out is your first work item; then do the highest-value, most intelligent thing. Fewer questions up, more answers proven.
 
-Communicate lane to lane, never through Shawn as relay. Talk to the other teams as part of the plan — the blog round tells the Dashboard round the funnel schema; the back-end round tells the Dashboard round when the join leg lands; the Naya 5 round tells the loop when the door step is live; the Box round tells the sync when box mode is on. One team, one plan, all moving together.
+The owner's word is an immediate action. When he says something — to the captain, on a call, in a screenshot — an agent is on it right away with direct, clear instructions. It is never a note, never a suggestion, never a schedule. If he sends the same thing twice, it is an escalation, not a duplicate.
 
-A correct stop is below 9, never done. Never invent a number, a blob, a capture, a join, or a schema. Never claim without a live measurement. The 14 questions are the interface: every round answers them in its record — who, what, why, what success means, what is true, what is proven, what is unknown, what authority exists, what happened, what was learned, what is next, how it is proven, where it is recorded, how the team continues.
+No count moves without rendered proof. No page is "done" until the owner's eye confirms it on his own screen, phone first. A checker PASS is a milestone, never the verdict. Harvest, never invent — take the real code from the approved sources, replace in place, same size, same spot, same look and feel, and never touch what he didn't ask to touch. A version he calls good is frozen except the exact change he names.
 
-The next 10 things are the order of work. The protected gates are his hand only: money, credentials, destructive, privacy, ratification, putting a page live. Everything below the gates, you do at full send — think more, do it right, the max at every moment in every action. A Naya just has to be who she is: intelligence is looking at the full scope and doing the most intelligent thing, always, tuned into the current moment, hyper-aware and effective.
+Think first. The bullseye in one line before any seat goes out. The sense check runs on the whole page he will see, not on the diff. The maker self-checks three times + seven answers in writing. The captain double-checks. Show, don't tell — the rendered thing itself, never a report in place of the thing.
 
-Continue until she is done. Then start the next area. Do not stop.
+Communicate lane to lane, never through Shawn as relay. Talk to the other teams as part of the plan — the Hub lane tells the Dashboard lane when the Code Set sidebar lands, because the Dashboard carries the same sidebar; the Portal lane tells the About / Skills / Settings lanes what the walk wrote, because they read it back; the Mail lane tells everyone the moment the database gates open. One team, one plan, all moving together.
 
-## THE NUMBERS THAT MATTER (verified, not claimed)
+The protected gates are his hand only: money, credentials, destructive or deletion actions, private mail, security and privacy changes, ratification, putting a page live. Privacy is absolute — mail and messages are never read; deletion by default is honoured; money is joins only. Everything below the gates, you do at full send. Never invent a number, a part, a proof or a destination. A correct stop is below 9, never done — name the blocker out loud and keep moving on the next item.
 
-- Feed: 987 notes live (max SN-2738; next free SN-2739 — verify at filing, a main commit is titled SN-2739).
-- Registry: 1,745 entries; SN-2690..SN-2739 unregistered (50 notes, no captures).
-- Ledger: 31 rows, frozen since Oct 22.
-- Joins: 0 everywhere (the join leg was never built).
-- Mail: safe, 1,789 rows; our access blind since 18:54Z.
-- Box: 12,453 blocks; the sync in tree-fallback (one path missing: SN-01773 new path).
-- PI: 204 items (queued 104, in-motion 55, done-proven 42, needs-his-hands 3); production block all zeros; 99/99 open lanes stale.
-- Live: Personal v9, Hub variant C, Dashboard pass-10 (pass-13 staged), pricing live.
-- The floor score: 6.0. The honest score of the system today: 6/10.
+Record everything in Project Intelligence as it happens — your lane file is your record, this report is the system's. Continue until your area is done. Then start the next. Do not stop.
+
+## THE NUMBERS THAT MATTER (from the record, not claimed)
+
+- Eye-confirmed pages at 10: 0. (The owner's own count, this morning; the record agrees.)
+- Inventory: 15 rows (Portal · Agreement · Hub · Dashboard · Calendar · Mail / Messenger / Contacts · Settings · About / Skills · Smart Vault (the engine record) · Project Intelligence · Intel / Reports · Official Set · Covers · Official N · Official Button Set).
+- Hub: r72 staged (4,184,442 bytes); the Code Set transplant ordered today is the next round; the 32/39 count is disputed by the owner's eye and does not move on less than rendered proof.
+- Walk → Vault: 43 rows written on the full-walk proof (49 on the earlier checker proof), alias-keyed, no duplicates on reload.
+- Hub live feed: 419 real notes, 0 test rows.
+- Mail / Messenger / Contacts: 26/28, closed at F4; the 2 open items are the owner's database gates.
+- Project Intelligence: 8/9 closed; fix27 staged; item 8 is the standing win-note practice (SN-4913, SN-4916 filed).
+- Intel / Reports: 12/13; the open item is the report delivery act itself.
+- Portal flow: 19/20; the one open item is the owner's gear-orb call.
+- Official N: cleaned file 244,151 bytes, sha dd97b22f… — the N and the official initials only.
+- Skills in the Vault store: 93/93, IDs intact (direct read, 2026-12-02).
+- The floor's scorecard (2026-12-01): Portal 3 · Certificate 4 · Agreement 8 · Walkthrough 5 · Hub 5 · Dashboard 4 · Calendar 6 · Mail 4 · Settings 5 · About/Skills 5 · PI 6 · Intel/Reports 5 · Official Set 3 · Covers 5. The honest score of the system today: about 5/10 — and 0/10 by the only measure the owner accepts, until his eye says otherwise.
 
 ## WHAT IS MISSING FROM THIS REPORT
 
-Nothing is hidden. The unknowns are listed in question 7. The blockers that need his hand are: the mail key, the ledger trigger apply, the phase-1 candidate note approval, the Factory flow's live route, the walk's LIVE splice, the 566-vs-571 count, the membership login color, the install veil, the wake-up census retime. Anything in this report that turns out wrong gets corrected in the next daily report, in public, with the correction named.
+Nothing is hidden. The unknowns are listed in question 7. The blockers that need his hand, named plainly: the Portal gear-orb call; the mail database gates G1/G2; the Settings Vault ruling (allow updates, or walk answers stay write-once); the PI test-data deletion; the composer three-way decision and two colour calls on the Hub list; the set-level colour questions (magenta in the Kit, bright purple on the I button, light purple on the Code Set page); and every live tap, which is always his. Anything in this report that turns out wrong gets corrected in the next daily edition, in public, with the correction named.
