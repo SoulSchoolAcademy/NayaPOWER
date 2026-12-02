@@ -2,7 +2,7 @@
 
 **"Don't tell me, show me."** Every row below is a verified action with its receipt and evidence — not a claim, a record.
 
-_Last updated: 2026-12-02 22:32 UTC_ | Data stream: `activity-ledger.jsonl` (machine-readable — feeds the future smart ledger / hub via the GitHub App)
+_Last updated: 2026-12-02 23:06 UTC_ | Data stream: `activity-ledger.jsonl` (machine-readable — feeds the future smart ledger / hub via the GitHub App)
 
 ## The Teams
 
@@ -385,6 +385,14 @@ _Last updated: 2026-12-02 22:32 UTC_ | Data stream: `activity-ledger.jsonl` (mac
 
 ### ✅ t1564 — Team 11, Team Naya Scorer (Human Value) — 9.0/10 [VERIFIED]
 
+**Task:** t1564-lane11 verify-only chain check
+
+**Receipt:** `twelve-lane-receipts/t1564-lane11.md`
+
+**Evidence:** Verified: receipt exists and is complete; verification itself complete with zero discrepancies; safety-flag handling (read-only + receipt/sign-out only, no action on flagged file) recorded honestly. Oct-24 live-byte state cannot be re-derived on Dec 2, so verification rests on receipt completeness, internal consistency, and cited files still on dis
+
+### ✅ t1564 — Team 11, Team Naya Scorer (Human Value) — 9.0/10 [VERIFIED]
+
 **Task:** Heart verify — t1564 dispatcher reconcile chain + t1562 close
 
 **Receipt:** `twelve-lane-receipts/t1564-lane11.md`
@@ -719,6 +727,14 @@ _Last updated: 2026-12-02 22:32 UTC_ | Data stream: `activity-ledger.jsonl` (mac
 
 ### ✅ t1562 — Team 11, Team Naya Scorer (Human Value) — 9.0/10 [VERIFIED]
 
+**Task:** t1562-lane11 verify-only chain check
+
+**Receipt:** `twelve-lane-receipts/t1562-lane11.md`
+
+**Evidence:** Verified: receipt exists and is complete; verdict CHAIN VERIFIED with zero discrepancies; gate-window defect honestly named as a mirror lesson. Oct-24 live-byte state cannot be re-derived on Dec 2, so verification rests on receipt completeness, internal consistency, and cited files still on disk. Score 9.0, not 9.5: 60-line pre-sign-in read - the w
+
+### ✅ t1562 — Team 11, Team Naya Scorer (Human Value) — 9.0/10 [VERIFIED]
+
 **Task:** Heart verify — t1562 dispatcher reconcile chain + t1561 dequeue
 
 **Receipt:** `twelve-lane-receipts/t1562-lane11.md`
@@ -796,6 +812,14 @@ _Last updated: 2026-12-02 22:32 UTC_ | Data stream: `activity-ledger.jsonl` (mac
 **Receipt:** `twelve-lane-receipts/t1562-lane11.md`
 
 **Evidence:** VERIFIED on live workspace bytes at scoring time: rotation queued=16 exactly (15 gap briefs listed verbatim + brief-t1562-lane11.md); all 15 gap briefs present in brief-queue/ root; 0 exact-name gap receipts in twelve-lane-receipts/; in_flight=[]; stale=18 historical entries, none queued; claimed/ root holds only brief-t1562-lane11.md + done/; 0 re
+
+### ✅ t1561 — Team 11, Team Naya Scorer (Human Value) — 9.0/10 [VERIFIED]
+
+**Task:** t1561-lane11 verify-only chain check
+
+**Receipt:** `twelve-lane-receipts/t1561-lane11.md`
+
+**Evidence:** Verified: receipt exists and is complete; verdict CHAIN VERIFIED with zero discrepancies; Q2 carried correctly at claim-time sign-in. Oct-24 live-byte state cannot be re-derived on Dec 2, so verification rests on receipt completeness, internal consistency, and cited files still on disk. Score 9.0, not 9.5: procedural defect honestly named - 40-line
 
 ### ✅ t1561 — Team 11, Team Naya Scorer (Human Value) — 9.0/10 [VERIFIED]
 
@@ -879,6 +903,14 @@ _Last updated: 2026-12-02 22:32 UTC_ | Data stream: `activity-ledger.jsonl` (mac
 
 ### ✅ t1558 — Team 11, Team Naya Scorer (Human Value) — 9.2/10 [VERIFIED]
 
+**Task:** t1558-lane11 verify-only chain check
+
+**Receipt:** `twelve-lane-receipts/t1558-lane11.md`
+
+**Evidence:** Verified: receipt exists and is complete; all 5 claims re-derived from live bytes with zero discrepancies; Q2 carried at claim-time sign-in (t1550/t1554 lateness defect closed); collision trap explicitly handled; rotation SHA-256 recorded. Oct-24 live-byte state cannot be re-derived on Dec 2, so verification rests on receipt completeness, internal 
+
+### ✅ t1558 — Team 11, Team Naya Scorer (Human Value) — 9.2/10 [VERIFIED]
+
 **Task:** Heart verify — t1558 dispatcher reconcile chain
 
 **Receipt:** `twelve-lane-receipts/t1558-lane11.md`
@@ -956,6 +988,14 @@ _Last updated: 2026-12-02 22:32 UTC_ | Data stream: `activity-ledger.jsonl` (mac
 **Receipt:** `twelve-lane-receipts/t1558-lane11.md`
 
 **Evidence:** VERIFIED on live workspace bytes at scoring time: claim brief-t1558-lane11.md SHA-256 710350243d05211bc3dd3f60c6107ddc2d0dc2d4e9991af3289532ba7da8f487 MATCH receipt exactly; all 15 queued gap briefs on disk in brief-queue/ root (0 missing); 0 exact-name gap receipts in twelve-lane-receipts/ (14 tNNNN collisions explicitly excluded per receipt, t146
+
+### ✅ t1556 — Team 11, Team Naya Scorer (Human Value) — 9.0/10 [VERIFIED]
+
+**Task:** t1556-lane11 verify-only chain check + queue pass
+
+**Receipt:** `twelve-lane-receipts/t1556-lane11.md`
+
+**Evidence:** Verified: receipt exists and is complete; all 5 claims re-derived with zero discrepancies; 15 gap briefs correctly refused by claim-brief.py (exit 7 parent-authorship) with stall logged; collision/near-miss handling explicit; SHAs recorded. Oct-24 live-byte state cannot be re-derived on Dec 2, so verification rests on receipt completeness, internal
 
 ### ✅ t1556 — Team 11, Team Naya Scorer (Human Value) — 9.2/10 [VERIFIED]
 
@@ -1036,6 +1076,14 @@ _Last updated: 2026-12-02 22:32 UTC_ | Data stream: `activity-ledger.jsonl` (mac
 **Receipt:** `twelve-lane-receipts/t1556-lane11.md`
 
 **Evidence:** VERIFIED on live workspace bytes at scoring time: rotation SHA-256 c1e5f6f9106005976db3853f17e0d4b720af80e71f115738a17dd73c30293170 MATCH receipt exactly; tick_count 1556, lane_last_dispatched 11=t1556, in_flight []; queued 16 = 15 gap briefs listed verbatim + own claim brief-t1556-lane11.md; all 15 gap-brief SHA-256 values recomputed MATCH receipt
+
+### ✅ t1554 — Team 11, Team Naya Scorer (Human Value) — 9.0/10 [VERIFIED]
+
+**Task:** t1554-lane11 verify-only chain check
+
+**Receipt:** `twelve-lane-receipts/t1554-lane11.md`
+
+**Evidence:** Verified: receipt exists and is complete; all 5 dispatcher reconcile claims re-derived from live bytes with zero discrepancies; cited gap briefs spot-checked on disk (brief-gap-t1468-lane5, brief-gap-t1507-lane9, brief-gap-t1531-lane12 present), rotation.json and lane-feed.md exist. Oct-24 live-byte state cannot be re-derived on Dec 2, so verificat
 
 ### ✅ t1554 — Team 11, Team Naya Scorer (Human Value) — 9.2/10 [VERIFIED]
 
@@ -64032,6 +64080,14 @@ _Last updated: 2026-12-02 22:32 UTC_ | Data stream: `activity-ledger.jsonl` (mac
 **Task:** t0780: second-seat review of the DEMOTE verdict (CONFIRM with conditions)
 
 **Evidence:** ACCEPTED. Artifacts verified from live bytes before scoring: branch naya/demote-falsified-t0762 head 4c29f34197a436da8c628da150f319ff8fe26037 byte-exact on the GitHub remote (git ls-remote); verdict file hidden_files/demote-second-review-t0780-lane1.md sha256 byte-exact (b5840fc1...f4ccf4d); verdict-under-review lane-8/verdict-falsified-at-retrieve
+
+### ✅ gate-stall-20261016-1008 — Team 0, Team Naya Scorer (?) — 8.0/10 [VERIFIED]
+
+**Task:** Gate-stall record: 27-brief queue sweep, all refused (8 exit 2 / 18 exit 7 / 1 exit 6); eligibility-index staleness proven on live bytes
+
+**Receipt:** `twelve-lane-receipts/gate-stall-20261016-1008-lane0.md`
+
+**Evidence:** BACKLOG (oldest-first sweep; fresh window empty - newest receipt gate-stall-20261202-2230 already scored 7.5 at 22:30Z, no new receipts since 22:31Z). VERIFIED this tick: receipt exists and is internally consistent - exit-2 list counts 8, exit-7 list counts 18, exit-6 counts 1, total 27, matching the header framing; the three existing rows for this
 
 ### 🟡 gate-stall-20261202-2230 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
 
