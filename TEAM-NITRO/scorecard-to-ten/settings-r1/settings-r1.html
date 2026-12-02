@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settings — NayaNET</title>
+<!--
+  SETTINGS — ROUND 1 (Lane 7, Scorecard-To-Ten)
+  A REAL Settings page: only Settings controls. Nothing else lives here.
+  Parts provenance (harvested, not invented):
+  - Control set, persistence keys and behaviours: hub-settings-overhaul/settings-room-new.js
+    (the SettingsRoom overhaul: seg() segmented control, pref/setPref localStorage keys
+     nayanet.pref.* / nayanet.notif.* , Personal App nayanet.personal_app, identity read-only
+     from nayanet_smart_name / nayanet_smart_alias, two-tap log-out) — taken verbatim in behaviour.
+  - Page Privacy rectangles (Personal / Business / Space / About / Skills, here and only here):
+    the one real surface proven on the fix20 staged fetch (07-settings-baseline.md, Cat. 8).
+  - Visual language: Naya Code Set (~/workspace/user/files/Naya_Code_Set__4.html) +
+    element-family-vault merged set — obsidian boards, white rim light from top-left,
+    deep rich edge colours, Marcellus, 25/19/17 text law. No banned hues. No grey text. No flat.
+  Corrections applied over the harvested room (newer law wins):
+  - Retention default is A WEEK (Shawn 2026-11-14, supersedes the room's 'day' default).
+  - Text-size options follow the 25/19/17 law (the room's 14/16/20 predates it).
+  NOT built, by order: Settings -> Walkthrough write-back. That is Shawn's open decision
+  (baseline S-5). This page reads and presents; in-page changes persist on this device only.
+-->
+<style>
+  :root{ --fs:17px; }
+  *{ box-sizing:border-box; }
+  body{ margin:0; background:#050508; color:#fff; font-family:Marcellus, Georgia, serif; font-size:var(--fs); }
+  .wrap{ max-width:760px; margin:0 auto; padding:20px 16px 48px; }
+  h1{ font-size:25px; margin:6px 0 4px; font-weight:400; letter-spacing:.02em; }
+  .sub{ font-size:19px; color:#fff; margin:0 0 6px; }
+  .steps{ font-size:17px; margin:0 0 20px; }
+  .board{ background:linear-gradient(180deg,#0b0b12,#050508 60%); border:1px solid rgba(255,255,255,.85);
+    border-radius:18px; padding:20px 18px; margin:0 0 18px;
+    box-shadow:0 18px 36px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,255,255,.35), inset 0 -10px 22px rgba(0,0,0,.7); }
+  .board h2{ font-size:19px; margin:0 0 4px; font-weight:400; }
+  .board .bsub{ font-size:17px; margin:0 0 14px; }
+  .edge-purple{ box-shadow:0 18px 36px rgba(0,0,0,.65), 0 0 22px rgba(109,40,217,.45), inset 0 1px 0 rgba(255,255,255,.35); }
+  .edge-blue{ box-shadow:0 18px 36px rgba(0,0,0,.65), 0 0 22px rgba(29,78,216,.45), inset 0 1px 0 rgba(255,255,255,.35); }
+  .edge-green{ box-shadow:0 18px 36px rgba(0,0,0,.65), 0 0 22px rgba(4,120,87,.45), inset 0 1px 0 rgba(255,255,255,.35); }
+  .edge-gold{ box-shadow:0 18px 36px rgba(0,0,0,.65), 0 0 22px rgba(180,83,9,.45), inset 0 1px 0 rgba(255,255,255,.35); }
+  .row{ display:flex; justify-content:space-between; align-items:center; gap:14px; padding:12px 0; border-bottom:1px solid rgba(255,255,255,.14); flex-wrap:wrap; }
+  .row:last-child{ border-bottom:none; }
+  .lbl{ font-size:17px; }
+  .val{ font-size:17px; font-weight:700; text-align:right; }
+  .note{ font-size:17px; line-height:1.55; margin:12px 0 0; }
+  .seg{ display:flex; gap:8px; flex-wrap:wrap; }
+  .seg button{ font-family:inherit; font-size:17px; cursor:pointer; border-radius:999px; padding:10px 18px;
+    background:linear-gradient(180deg,#14141d,#050508); color:#fff; border:1.5px solid rgba(255,255,255,.55);
+    box-shadow:0 8px 18px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.3); }
+  .seg button:active{ transform:scale(.97); }
+  .seg button:hover, .act:hover{ border-color:#fff; box-shadow:0 12px 26px rgba(0,0,0,.65), 0 0 18px rgba(255,255,255,.35), inset 0 1px 0 rgba(255,255,255,.4); }
+  .board:hover{ border-color:#fff; }
+  .seg button[aria-pressed="true"]{ background:#fff; color:#000; border-color:#fff; }
+  input[type="text"], input[type="url"]{ font-family:inherit; font-size:17px; width:100%; color:#fff;
+    background:linear-gradient(180deg,#050508,#0a0a10 55%,#050508); border:1.5px solid rgba(255,255,255,.55);
+    border-radius:14px; padding:14px 16px; margin:6px 0 10px;
+    box-shadow:inset 0 3px 10px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.22), 0 12px 26px rgba(0,0,0,.6); }
+  .act{ font-family:inherit; font-size:17px; cursor:pointer; border-radius:999px; padding:12px 22px;
+    background:linear-gradient(180deg,#14141d,#050508); color:#fff; border:1.5px solid rgba(255,255,255,.7);
+    box-shadow:0 10px 22px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.3); }
+  .act:active{ transform:scale(.97); }
+  .tiles{ display:flex; gap:8px; align-items:center; }
+  .tile{ min-width:44px; text-align:center; font-size:19px; padding:10px 6px; border-radius:10px;
+    background:linear-gradient(180deg,#14141d,#050508); border:1px solid rgba(255,255,255,.6);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.3), 0 8px 16px rgba(0,0,0,.6); }
+  .tile.time{ color:#2fe89e; }
+  #toast{ position:fixed; left:50%; bottom:22px; transform:translateX(-50%); background:#fff; color:#000;
+    font-size:17px; padding:12px 20px; border-radius:999px; display:none; max-width:92vw; text-align:center; z-index:50; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Settings</h1>
+  <p class="sub">Your world, set your way.</p>
+  <p class="steps">Step 1 — Check what your walkthrough set. Step 2 — Change anything here. Step 3 — It saves on this device, right away.</p>
+
+  <!-- 1 · SET YOUR WORLD — the walkthrough's settings, shown AS SET -->
+  <section class="board edge-purple" id="b-world">
+    <h2>Set Your World</h2>
+    <p class="bsub">What your walkthrough set — shown here, as set.</p>
+    <div id="walkRows"></div>
+    <div class="row"><span class="lbl">Your name</span><span class="val" id="wName">—</span></div>
+    <div class="row"><span class="lbl">Smart Link</span><span class="val" id="wAlias">—</span></div>
+    <div class="row"><span class="lbl">Main language</span></div>
+    <input type="text" id="wLang" placeholder="Your main language" aria-label="Your main language">
+    <div class="row"><span class="lbl">Auto-translate pages for you</span><span id="wTrans"></span></div>
+    <p class="note">Your name is claimed once, at the identity page — it is shown here, never re-typed here.</p>
+  </section>
+
+  <!-- 2 · PAGE PRIVACY — here and only here -->
+  <section class="board edge-blue" id="b-privacy-pages">
+    <h2>Page Privacy</h2>
+    <p class="bsub">Each page, your choice: public or private. Set here, and only here.</p>
+    <div id="pageRows"></div>
+  </section>
+
+  <!-- 3 · PRIVACY & DELETION -->
+  <section class="board edge-green" id="b-privacy">
+    <h2>Privacy</h2>
+    <p class="bsub">Private by default · shared by choice · collective by consent.</p>
+    <p class="note">We do not view or record your conversations. They are deleted by default — you choose the window:</p>
+    <div class="row"><span class="lbl">Delete conversations after</span><span id="retSeg"></span></div>
+    <p class="note">A note you save — pin it, favourite it, list it — is kept for good in your Smart Vault.</p>
+  </section>
+
+  <!-- 4 · NOTIFICATIONS -->
+  <section class="board edge-gold" id="b-notif">
+    <h2>Notifications</h2>
+    <p class="bsub">How — and how often — Naya gets your attention.</p>
+    <div id="notifRows"></div>
+  </section>
+
+  <!-- 5 · MEMBERSHIP -->
+  <section class="board edge-purple" id="b-member">
+    <h2>Membership</h2>
+    <p class="bsub">Your level, and what you can build.</p>
+    <div class="row"><span class="lbl">Your level</span><span class="val" id="mLevel">Free</span></div>
+    <div class="row"><span class="lbl">Power — $25</span><span class="val">Build 10 membership sites</span></div>
+    <div class="row"><span class="lbl">Pro — $50</span><span class="val">Build 100 membership sites</span></div>
+    <div class="row"><span class="lbl">Max — $100</span><span class="val">Build without limit</span></div>
+    <p class="note">Upgrades happen on the Membership page, with your own payment link — never here, never silently.</p>
+  </section>
+
+  <!-- 6 · SMART BOX & DISTILLATION -->
+  <section class="board edge-blue" id="b-box">
+    <h2>Smart Box</h2>
+    <p class="bsub">Your memory and organization — yours alone.</p>
+    <div class="row"><span class="lbl">Distil my notes to their essence</span><span id="distSeg"></span></div>
+    <div class="row"><span class="lbl">Distil</span><span id="distCad"></span></div>
+    <p class="note">Unsaved notes distil to essence, then go. Saved notes stay.</p>
+  </section>
+
+  <!-- 7 · APPEARANCE -->
+  <section class="board edge-green" id="b-appear">
+    <h2>Appearance</h2>
+    <p class="bsub">How NayaNET looks and feels to you.</p>
+    <div class="row"><span class="lbl">Theme</span><span class="val">Obsidian</span></div>
+    <div class="row"><span class="lbl">Text size</span><span id="fsSeg"></span></div>
+  </section>
+
+  <!-- 8 · SMART LINK & THIS DEVICE -->
+  <section class="board edge-gold" id="b-device">
+    <h2>This Device</h2>
+    <p class="bsub">How this device knows you — and how it forgets you.</p>
+    <div class="row"><span class="lbl">Smart Mail ID</span><span class="val" id="dMail">—</span></div>
+    <div class="row"><span class="lbl">My personal app (top of the sidebar)</span></div>
+    <input type="url" id="paUrl" placeholder="Your personal app address" aria-label="Your personal app address">
+    <input type="text" id="paName" placeholder="Sidebar name (optional)" aria-label="Sidebar name (optional)">
+    <p><button class="act" id="paSave" type="button">Make it my top spot</button></p>
+    <div class="row"><span class="lbl">Installed as an app</span><span class="val" id="instState">Checking…</span></div>
+    <div class="row"><span class="lbl">Right now</span><span class="tiles" id="clock"></span></div>
+    <p id="logoutRow"><button class="act" id="logoutBtn" type="button">Log out of this device</button></p>
+    <p class="note">Logging out only forgets who you are on THIS device. Nothing anywhere else is deleted.</p>
+  </section>
+
+  <p class="note">One thing is not decided yet, and it is not hidden: whether a change here should also change your walkthrough answers. That is Shawn's decision — until he rules, changes here live on this device and in your settings only.</p>
+</div>
+<div id="toast" role="status"></div>
+
+<script>
+(function(){
+  "use strict";
+  function ls(k){ try{ return (localStorage.getItem(k)||"").trim(); }catch(e){ return ""; } }
+  function pref(k,d){ try{ var v=localStorage.getItem(k); return v===null?d:v; }catch(e){ return d; } }
+  function setPref(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+  function toast(msg){ var t=document.getElementById("toast"); t.textContent=msg; t.style.display="block"; setTimeout(function(){ t.style.display="none"; },2600); }
+  function esc(x){ return String(x==null?"":x).replace(/[&<>"']/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  function seg(el, options, current, onPick){
+    el.innerHTML=""; var box=document.createElement("span"); box.className="seg";
+    options.forEach(function(o){
+      var b=document.createElement("button"); b.type="button"; b.textContent=o.label;
+      b.setAttribute("aria-pressed", String(o.value)===String(current) ? "true":"false");
+      b.addEventListener("click", function(){ onPick(o.value); });
+      box.appendChild(b);
+    });
+    el.appendChild(box);
+  }
+
+  /* 1 · Set Your World — read the walk record where this device holds it */
+  var name=ls("nayanet_smart_name"), alias=ls("nayanet_smart_alias");
+  document.getElementById("wName").textContent = name || "Not claimed on this device yet";
+  document.getElementById("wAlias").textContent = alias ? alias+".nayanet.app" : "Not claimed yet";
+  document.getElementById("dMail").textContent = alias || "Not claimed yet";
+  (function(){
+    var rows=document.getElementById("walkRows"), found=0;
+    ["nayanet.walk.answers","nayanet_walk_answers","walkthrough.answers"].forEach(function(k){
+      var raw=""; try{ raw=localStorage.getItem(k)||""; }catch(e){}
+      if(!raw) return;
+      var obj=null; try{ obj=JSON.parse(raw); }catch(e){}
+      if(obj && typeof obj==="object"){
+        Object.keys(obj).slice(0,12).forEach(function(key){
+          var r=document.createElement("div"); r.className="row";
+          r.innerHTML='<span class="lbl">'+esc(key)+'</span><span class="val">'+esc(obj[key])+"</span>";
+          rows.appendChild(r); found++;
+        });
+      }
+    });
+    if(!found){
+      var p=document.createElement("p"); p.className="note";
+      p.textContent="No walkthrough answers are stored on this device yet — the settings below are your current device settings, shown as they stand.";
+      rows.appendChild(p);
+    }
+  })();
+  var lang=document.getElementById("wLang");
+  lang.value=pref("nayanet.pref.language","English");
+  lang.addEventListener("change", function(){
+    var v=lang.value.trim()||"English"; setPref("nayanet.pref.language", v); toast("Language saved — "+v+".");
+  });
+  function renderTrans(){
+    seg(document.getElementById("wTrans"),
+      [{label:"On",value:"on"},{label:"Off",value:"off"}],
+      pref("nayanet.pref.auto_translate","on"),
+      function(v){ setPref("nayanet.pref.auto_translate", v); toast(v==="on"?"Auto-translate is on.":"Auto-translate is off."); renderTrans(); });
+  }
+  renderTrans();
+
+  /* 2 · Page Privacy — default private, per page */
+  (function(){
+    var pages=["Personal","Business","Space","About","Skills"], host=document.getElementById("pageRows");
+    function render(){
+      host.innerHTML="";
+      pages.forEach(function(pg){
+        var key="nayanet.privacy."+pg.toLowerCase();
+        var row=document.createElement("div"); row.className="row";
+        var l=document.createElement("span"); l.className="lbl"; l.textContent=pg; row.appendChild(l);
+        var holder=document.createElement("span"); row.appendChild(holder);
+        seg(holder, [{label:"Private",value:"private"},{label:"Public",value:"public"}],
+          pref(key,"private"),
+          function(v){ setPref(key, v); toast(pg+" is now "+v+"."); render(); });
+        host.appendChild(row);
+      });
+    }
+    render();
+  })();
+
+  /* 3 · Privacy — retention, A WEEK by default (Shawn 2026-11-14) */
+  function renderRet(){
+    seg(document.getElementById("retSeg"),
+      [{label:"A day",value:"day"},{label:"A week",value:"week"},{label:"A month",value:"month"}],
+      pref("nayanet.pref.retention","week"),
+      function(v){ setPref("nayanet.pref.retention", v); toast("Conversations are now deleted after "+(v==="day"?"a day":v==="week"?"a week":"a month")+"."); renderRet(); });
+  }
+  renderRet();
+
+  /* 4 · Notifications — one row per channel, on/off + frequency */
+  (function(){
+    var chans=[["mail","Mail"],["activity","Activity"],["spaces","Spaces"]], host=document.getElementById("notifRows");
+    function render(){
+      host.innerHTML="";
+      chans.forEach(function(c){
+        var key=c[0];
+        var row=document.createElement("div"); row.className="row";
+        var l=document.createElement("span"); l.className="lbl"; l.textContent=c[1]; row.appendChild(l);
+        var holder=document.createElement("span"); row.appendChild(holder);
+        var on=pref("nayanet.notif.pref."+key,"1")==="1";
+        seg(holder, [{label:"On",value:"1"},{label:"Off",value:"0"}], on?"1":"0",
+          function(v){ setPref("nayanet.notif.pref."+key, v); render(); });
+        host.appendChild(row);
+        if(on){
+          var fr=document.createElement("div"); fr.className="row";
+          var fl=document.createElement("span"); fl.className="lbl"; fl.textContent=c[1]+" — how often"; fr.appendChild(fl);
+          var fh=document.createElement("span"); fr.appendChild(fh);
+          seg(fh, [{label:"As it happens",value:"as-it-happens"},{label:"Once a day",value:"daily"},{label:"Once a week",value:"weekly"}],
+            pref("nayanet.notif.freq."+key,"as-it-happens"),
+            function(v){ setPref("nayanet.notif.freq."+key, v); render(); });
+          host.appendChild(fr);
+        }
+      });
+    }
+    render();
+  })();
+
+  /* 5 · Membership — level read, never invented */
+  document.getElementById("mLevel").textContent = pref("nayanet.membership","Free");
+
+  /* 6 · Smart Box — distillation on/off + cadence */
+  function renderDist(){
+    seg(document.getElementById("distSeg"),
+      [{label:"On",value:"on"},{label:"Off",value:"off"}],
+      pref("nayanet.pref.distillation","on"),
+      function(v){ setPref("nayanet.pref.distillation", v); toast(v==="on"?"Distillation is on — only distilled wisdom is ever shared.":"Distillation is off."); renderDist(); });
+    seg(document.getElementById("distCad"),
+      [{label:"Daily",value:"daily"},{label:"Weekly",value:"weekly"},{label:"Monthly",value:"monthly"}],
+      pref("nayanet.pref.distill_cadence","daily"),
+      function(v){ setPref("nayanet.pref.distill_cadence", v); toast("Distillation set to "+v+"."); renderDist(); });
+  }
+  renderDist();
+
+  /* 7 · Appearance — text size on the 25/19/17 law */
+  function applyFs(){ document.documentElement.style.setProperty("--fs", pref("nayanet.pref.text_size","17")+"px"); }
+  function renderFs(){
+    seg(document.getElementById("fsSeg"),
+      [{label:"Standard",value:"17"},{label:"Large",value:"19"},{label:"Largest",value:"25"}],
+      pref("nayanet.pref.text_size","17"),
+      function(v){ setPref("nayanet.pref.text_size", v); applyFs(); renderFs(); });
+  }
+  applyFs(); renderFs();
+
+  /* 8 · This device — personal app, install state, live clock, log out */
+  (function(){
+    var cur={}; try{ cur=JSON.parse(localStorage.getItem("nayanet.personal_app")||"{}"); }catch(e){}
+    var url=document.getElementById("paUrl"), nm=document.getElementById("paName");
+    if(cur.url) url.value=cur.url; if(cur.name) nm.value=cur.name;
+    document.getElementById("paSave").addEventListener("click", function(){
+      var u=url.value.trim();
+      if(u && !/^https?:\/\/.+/.test(u)){ toast("That address needs to start with https://"); return; }
+      try{ localStorage.setItem("nayanet.personal_app", JSON.stringify({url:u, name:nm.value.trim()})); }catch(e){}
+      toast(u ? "Saved — it holds the top spot in your sidebar." : "Cleared — Start Here holds the top spot again.");
+    });
+    var installed=false;
+    try{ installed = window.matchMedia("(display-mode: standalone)").matches || !!window.navigator.standalone || !!localStorage.getItem("nayanet.installed"); }catch(e){}
+    document.getElementById("instState").textContent = installed ? "Yes — one tap and you are home" : "Not yet — install it from your browser menu";
+    function tick(){
+      var d=new Date(), days=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+      function p(n){ return (n<10?"0":"")+n; }
+      document.getElementById("clock").innerHTML =
+        '<span class="tile">'+esc(days[d.getDay()])+'</span>'+
+        '<span class="tile time">'+p(d.getHours())+"</span>"+
+        '<span class="tile time">'+p(d.getMinutes())+"</span>"+
+        '<span class="tile time">'+p(d.getSeconds())+"</span>";
+    }
+    tick(); setInterval(tick, 1000);
+    var armed=false, btn=document.getElementById("logoutBtn");
+    if(!name && !alias){ document.getElementById("logoutRow").style.display="none"; }
+    btn.addEventListener("click", function(){
+      if(!armed){ armed=true; btn.textContent="Tap again to log out of this device"; setTimeout(function(){ armed=false; btn.textContent="Log out of this device"; }, 4000); return; }
+      ["nayanet_smart_name","nayanet_smart_alias","nayanet_vault_key","nayanet.github.installation","naya.activity","nayanet.notif.mail","nayanet.notif.spaces","nayanet.notif.seen.activity","nayanet.personal_app"].forEach(function(k){ try{ localStorage.removeItem(k); }catch(e){} });
+      toast("Logged out of this device.");
+      setTimeout(function(){ location.reload(); }, 900);
+    });
+  })();
+})();
+</script>
+</body>
+</html>
