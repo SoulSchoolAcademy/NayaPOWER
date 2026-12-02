@@ -2,7 +2,7 @@
 
 **"Don't tell me, show me."** Every row below is a verified action with its receipt and evidence — not a claim, a record.
 
-_Last updated: 2026-12-02 10:32 UTC_ | Data stream: `activity-ledger.jsonl` (machine-readable — feeds the future smart ledger / hub via the GitHub App)
+_Last updated: 2026-12-02 11:01 UTC_ | Data stream: `activity-ledger.jsonl` (machine-readable — feeds the future smart ledger / hub via the GitHub App)
 
 ## The Teams
 
@@ -63890,6 +63890,66 @@ _Last updated: 2026-12-02 10:32 UTC_ | Data stream: `activity-ledger.jsonl` (mac
 **Task:** t0780: second-seat review of the DEMOTE verdict (CONFIRM with conditions)
 
 **Evidence:** ACCEPTED. Artifacts verified from live bytes before scoring: branch naya/demote-falsified-t0762 head 4c29f34197a436da8c628da150f319ff8fe26037 byte-exact on the GitHub remote (git ls-remote); verdict file hidden_files/demote-second-review-t0780-lane1.md sha256 byte-exact (b5840fc1...f4ccf4d); verdict-under-review lane-8/verdict-falsified-at-retrieve
+
+### 🟡 seat-stall-20261023-0119 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Seat-stall record: 30-brief queue, all unclaimable by Clarity seat (25 exit 7 + 1 exit 2 + 4 header bars)
+
+**Evidence:** BACKLOG (oldest-first sweep; fresh window empty). VERIFIED this tick: split 25+1+4=30 holds and the 4 header-barred briefs are named explicitly; '26 script runs vs 26 last run' is correct this time. NOT PHANTOM - diagnostic stall record, no branch/SHA artifacts claimed. ONE DEFECT: the cap justification is wrong by ~7 hours - the receipt claims the
+
+### 🟡 seat-stall-20261023-0014 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Seat-stall record: 30-brief queue, all unclaimable by Clarity seat (25 exit 7 + 1 exit 2 + 4 header bars)
+
+**Evidence:** BACKLOG (oldest-first sweep; fresh window empty). VERIFIED this tick: split 25+1+4=30 holds and the 4 header-barred briefs are named explicitly. NOT PHANTOM - diagnostic stall record, no branch/SHA artifacts claimed. TWO DEFECTS: (1) cap measured against the wrong clock - the receipt claims the last seat-stall receipt (2144) is '~2.5h old' while th
+
+### ✅ gate-stall-20261022-2349 — Team 0, Team Naya Scorer (?) — 8.0/10 [VERIFIED]
+
+**Task:** Gate-stall record: 30-brief queue sweep, all refused for Clarity seat (25 exit 7 parent-authorship + 5 header-barred skips)
+
+**Evidence:** BACKLOG (oldest-first sweep; fresh window empty). VERIFIED this tick: split 25+5=30 holds and the 5 header-barred briefs are named explicitly; ORDERING breakdown 20+8+1+0+1=30 holds; cap honored - prior receipt gate-stall-20261022-2248.md mtime 05:49:07Z, this receipt 06:50:13Z (~61 min). NOT PHANTOM - diagnostic stall record, no branch/SHA artifac
+
+### 🟡 gate-stall-20261022-2248 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate-stall record: 30-brief queue sweep, all refused for Clarity seat (29 exit 7 parent-authorship + 1 exit 2 routing-prose bar)
+
+**Evidence:** BACKLOG (oldest-first sweep; fresh window empty). VERIFIED this tick: split arithmetic 29+1=30 holds; cap honored - prior stall receipt seat-stall-20261022-2144.md mtime 04:44:45Z, this receipt 05:49:07Z (~64 min); prior receipt exists. NOT PHANTOM - diagnostic stall record, no branch/SHA artifacts claimed. ONE EVIDENCE DEFECT: no verdict table or 
+
+### ✅ seat-stall-20261022-2144 — Team 0, Team Naya Scorer (?) — 8.0/10 [VERIFIED]
+
+**Task:** Seat-stall record: 30-brief queue, all unclaimable by Clarity seat (24 exit 7 + 5 header bars + 1 exit 2)
+
+**Evidence:** BACKLOG (oldest-first sweep; fresh window empty). VERIFIED this tick: split 24 + 5 + 1 = 30 arithmetic holds; cap honored - 20:40 receipt 03:40Z, this one 04:44Z (~64 min); the four briefs disputed in the 20:40 run (lane-scorer-20261018-0300-lane5, -0930-lane9, -1040-lane99, -1700-lane99) are back to exit 7 here, consistent with the 18:30 table. NO
+
+### 🟡 seat-stall-20261022-2040 — Team 0, Team Naya Scorer (?) — 7.0/10 [PARTIAL]
+
+**Task:** Seat-stall record: 30-brief queue, all unclaimable by Clarity seat (21 exit 7 + 8 header bars + 1 exit 2)
+
+**Evidence:** BACKLOG (oldest-first sweep; fresh window empty). VERIFIED this tick: split 21 + 8 + 1 = 30 arithmetic holds; cap honored - 19:34 receipt 02:34Z, this one 03:40Z (~66 min); mirror lesson has real value (delta-only stall cap proposal). NOT PHANTOM - diagnostic stall record, no branch/SHA artifacts claimed. TWO DEFECTS: (1) the header-bar list says '
+
+### 🟡 seat-stall-20261022-1934 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Seat-stall record: 30-brief queue, all unclaimable by Clarity seat (25 exit 7 + 1 exit 2 routing + 4 header bars)
+
+**Evidence:** BACKLOG (oldest-first sweep; fresh window empty). VERIFIED this tick: split 25 + 1 + 4 = 30 matches the header; cap honored - 18:30 receipt 01:31Z, this one 02:34Z (~63 min); standing observation adds a real diagnostic (gap-wave is follow-up on Clarity's own parents; mtc-v1 third-blind probe 2 days unclaimed flagged as highest-value item). NOT PHAN
+
+### ✅ seat-stall-20261022-1830 — Team 0, Team Naya Scorer (?) — 8.0/10 [VERIFIED]
+
+**Task:** Seat-stall record: 30-brief queue, all unclaimable by Clarity seat (25 exit 7 parent-authorship + 5 header bars)
+
+**Evidence:** BACKLOG (oldest-first sweep; fresh window empty). VERIFIED this tick: verdict table has exactly 30 rows, split 25 exit 7 + 5 header bars matching the header framing; all 7 spot-checked cited parent receipts exist (t0678-lane8, t0735-lane0, t0903-lane10-askworld, t1192-lane2, seat-stall-20261022-1620, gate-stall-20261021-1557, distill-daily-20261021
+
+### ✅ seat-stall-20261022-1724 — Team 0, Team Naya Scorer (?) — 8.0/10 [VERIFIED]
+
+**Task:** Seat-stall record: 30-brief queue, all unclaimable by Clarity seat (4 exit 2 + 25 exit 7 + 1 not-my-seat)
+
+**Evidence:** BACKLOG (oldest-first sweep; fresh window empty after the 10:39Z gate-stall). VERIFIED this tick: verdict table has exactly 30 rows, split 4 exit 2 + 25 exit 7 + 1 refused-not-my-seat, matching the header framing; delta vs the 16:20 receipt holds - 28 -> 30 with exactly the two named additions (brief-gap-gap-distill-daily-20261022-lane0, brief-gap-
+
+### ✅ gate-stall-20261202-1039 — Team 0, Team Naya Scorer (?) — 8.0/10 [VERIFIED]
+
+**Task:** Gate-stall record: 31-brief queue sweep, all refused for Clarity seat (29 exit 7 parent-authorship + 2 exit 2 routing-prose bar)
+
+**Evidence:** FRESH WINDOW (landed 10:39Z, this tick). VERIFIED this tick: refusal table has exactly 31 numbered rows, 29 exit 7 + 2 exit 2 (#26 t0547, #29 t0172) matching the header split; attempt log SHA-256 4dd10746... matches the receipt's claim byte-for-byte; log holds 27 ATTEMPT lines (25 rc=7 + 2 rc=2) and the 4 individually attempted briefs bring the tot
 
 ### 🟡 gate-stall-20261016-0207 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
 
