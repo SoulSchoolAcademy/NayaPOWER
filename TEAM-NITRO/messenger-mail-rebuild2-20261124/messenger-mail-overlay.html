@@ -12228,6 +12228,10 @@ html[data-variant="marble"] .orb .n-letter{
   }
 .btnset .feature-when .when-rel{color:#fff;font-weight:800;white-space:nowrap}
 .btnset .feature-when .when-sep{color:rgba(255,255,255,.85)}
+.btnset .feature-when .tiles-sm{gap:4px}
+.btnset .feature-when .tiles-sm .tile{width:25px;border-width:1.5px;border-radius:7px;box-shadow:0 5px 10px rgba(0,0,0,.8),0 0 12px var(--cg), inset 0 1px 0 rgba(255,255,255,.35)}
+.btnset .feature-when .tiles-sm .tile .cap{height:5px}
+.btnset .feature-when .tiles-sm .tile .num{height:29px;line-height:29px;font-size:17px}
 
 /* ===== F6 SEAM RULES — the lane's own wiring (marked; NOT transplants).
    The transplanted constructions above are verbatim from the Code Set;
@@ -12257,7 +12261,7 @@ html[data-variant="marble"] .orb .n-letter{
 
 /* (b) layout for the new pieces */
 .btnset #nmReader .nm-reader-head{flex-wrap:wrap}
-.btnset .fx6-headwhen{flex:1 1 100%;order:6;margin-top:10px}
+.btnset .fx6-headwhen{flex:1 1 100%;order:6;margin-top:10px;min-width:0}
 .btnset .feature-when .when-grp{display:inline-flex;align-items:center;gap:8px}
 .btnset .fx6-navrow{display:flex;align-items:center;gap:14px;padding:12px 2px 2px}
 .btnset button.fx6-nav{--s:44px;cursor:pointer;background:none;border:0;padding:0;color:#fff;-webkit-tap-highlight-color:transparent}
@@ -12377,12 +12381,9 @@ function fx6esc(s){ return String(s == null ? '' : s).replace(/&/g, '&amp;').rep
    weekday + month in words, the day and the year in digit tiles, the
    time lit, the relative tail after a separator. Modes: 'full' (heads),
    'board' (message boards), 'row' (list rows). */
-/* the set's when-line carries its tiles in the small form
-   (.tiles-sm, 25px) — tileRow builds the plain .tiles span, so the
-   small form is applied here, exactly as the set's own markup does */
-function fx6TilesSm(digits){
-  return tileRow(digits).replace('class="tiles"', 'class="tiles tiles-sm"');
-}
+/* note: the set's tileRow already emits the small form
+   (class="tiles tiles-sm") — the when-line's tiles are 25px by the
+   set's own .tiles-sm rules, transplanted with the when family. */
 function fx6DayBall(d){
   var day = DAYS[d.getDay()];
   return '<span class="day-ball" style="--dc:' + day.color + ';--dcg:' + day.glow + '" role="img" aria-label="' + day.name + '"><span class="marble"><i></i></span><span class="glyph">' + day.letter + '</span></span>';
@@ -12411,23 +12412,23 @@ function fx6WhenInner(d, mode, live){
     return '<span class="when-grp">' + fx6DayBall(d)
       + '<span>' + weekday + ',</span> '
       + '<span>' + month + '</span> '
-      + fx6TilesSm(d.getDate())
+      + tileRow(d.getDate())
       + '<span aria-hidden="true">,</span></span> '
       + '<span class="when-grp">'
-      + fx6TilesSm(d.getFullYear())
+      + tileRow(d.getFullYear())
       + ' <span class="when-time">' + timeStr + '</span>'
       + ' <span class="when-sep" aria-hidden="true">·</span> '
       + '<span class="when-rel">' + fx6Rel(d) + '</span></span>';
   }
   if(mode === 'board'){
     return fx6DayBall(d)
-      + fx6TilesSm(d.getDate())
+      + tileRow(d.getDate())
       + ' <span class="when-time">' + timeStr + '</span>'
       + ' <span class="when-sep" aria-hidden="true">·</span> '
       + '<span class="when-rel">' + fx6Rel(d) + '</span>';
   }
   return fx6DayBall(d)
-    + fx6TilesSm(d.getDate())
+    + tileRow(d.getDate())
     + ' <span class="when-time">' + timeStr + '</span>';
 }
 function fx6WhenEl(d, mode, live, extraClass){
