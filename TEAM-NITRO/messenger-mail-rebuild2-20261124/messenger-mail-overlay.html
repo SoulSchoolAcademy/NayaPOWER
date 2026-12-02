@@ -3180,11 +3180,11 @@ function nmReaderHtml(){
    
     + '<div class="nm-filter"><input class="nm-search" id="nmThreadSearch" type="search" placeholder="Search this thread…" aria-label="Search this thread"></div>'
     + '<div class="nm-msg-list" id="nmMsgList">' + nmMessagesHtml(conv) + '</div>'
-    + '<div class="nm-composer"><label style="font-size:17px;color:#ffffff;display:block;margin:0 0 8px;">' + ((nmSendMode || nmTempo) === 'chat' ? 'Sending as CHAT.' : (nmSendMode || nmTempo) === 'mail' ? 'Sending as MAIL.' : 'Sending as POST.') + '</label>'
+    + '<div class="nm-composer comment-box" id="comment-box"><label style="font-size:17px;color:#ffffff;display:block;margin:0 0 8px;">' + ((nmSendMode || nmTempo) === 'chat' ? 'Sending as CHAT.' : (nmSendMode || nmTempo) === 'mail' ? 'Sending as MAIL.' : 'Sending as POST.') + '</label>'
     + '<div class="fx2-who" role="group" aria-label="Writing to">'
     + '<button type="button" class="nm-orb fx2-who-orb" data-fx2-card="' + esc(alias) + '" data-jewel="sender" style="--cc:' + color + '" aria-label="Open contact card: ' + esc(nmName(alias)) + '">' + esc(String(alias).charAt(0).toUpperCase()) + '</button>'
     + '</div>' /* R2 (item 26/2): the .fx2-who-id name+presence block is removed — the name already shows once in the reader head (+ the @handle line fx15 adds); this was the third occurrence ('Name — Active 27d ago' in the compose card). The .fx2-who orb button above stays. */
-    + '<textarea class="nm-area" id="nmMsgBody" placeholder="' + ((nmSendMode || nmTempo) === 'chat' ? 'Message ' + esc(nmName(alias)) + '…' : (nmSendMode || nmTempo) === 'mail' ? 'Write to ' + esc(nmName(alias)) + ' — a letter.' : 'Write a post for the feed…') + '" aria-label="Write to ' + esc(alias) + '"></textarea>'
+    + '<div class="cb-row"><textarea class="nm-area" id="nmMsgBody" placeholder="' + ((nmSendMode || nmTempo) === 'chat' ? 'Message ' + esc(nmName(alias)) + '…' : (nmSendMode || nmTempo) === 'mail' ? 'Write to ' + esc(nmName(alias)) + ' — a letter.' : 'Write a post for the feed…') + '" aria-label="Write to ' + esc(alias) + '"></textarea></div>'
     + '<div class="nm-sendrow"><button type="button" class="nm-mic" id="nmMic" data-jewel="mic" aria-label="Voice note" title="Voice note — record, transcribe, send the words"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>'
     + '<button type="button" class="nm-btn' + ((nmSendMode || nmTempo) === 'mail' ? ' gold' : (nmSendMode || nmTempo) === 'post' ? ' violet' : ' purple') + '" data-jewel="send" id="nmMsgSend">' + ((nmSendMode || nmTempo) === 'chat' ? 'Send message' : (nmSendMode || nmTempo) === 'mail' ? 'Send mail' : 'Post it') + '</button>'
     + '<span class="nm-note" id="nmVoiceNote"></span></div><div id="nmMsgStatus"></div></div>';
@@ -3633,8 +3633,8 @@ function nmInit(){
   chrome.className = 'nm-chrome';
   chrome.id = 'nmChrome';
   chrome.innerHTML = '<div class="nm-toggle" role="tablist" aria-label="Tempo — Messenger or Mail">'
-    + '<button type="button" class="nm-toggle-btn" role="tab" data-tempo="chat" aria-pressed="true">MESSENGER</button>'
-    + '<button type="button" class="nm-toggle-btn" role="tab" data-tempo="mail" aria-pressed="false">MAIL</button></div>'
+    + '<button type="button" class="nm-toggle-btn pill row" style="--c:#8e24aa;--cg:rgba(142,36,170,.72)" role="tab" data-tempo="chat" aria-pressed="true">MESSENGER</button>'
+    + '<button type="button" class="nm-toggle-btn pill row" style="--c:#0f52ba;--cg:rgba(15,82,186,.72)" role="tab" data-tempo="mail" aria-pressed="false">MAIL</button></div>'
     + '<div class="nm-icon-row" role="toolbar" aria-label="Message tools">'
     + '<button type="button" class="nm-icon" data-nm-icon="mail" data-jewel="mail" style="--ic:#8e24aa" aria-label="Mail" title="Mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></button>'
     + '<button type="button" class="nm-icon" data-nm-icon="chat" data-jewel="chat" style="--ic:#0f52ba" aria-label="Messenger" title="Messenger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1L3 20l1-5.3A8.5 8.5 0 1 1 21 11.5z"/></svg></button>'
@@ -10854,6 +10854,112 @@ new MutationObserver(caps).observe(document.documentElement, {childList:true, su
       }catch(e){}
     }
   });
+})();
+</script>
+<style id="fxp5-20261201-css">
+/* fxp5-20261201 — Mail Lane PRESENTATION P5 (composer + toggle).
+   Spans landed verbatim from Naya_Code_Set__3.html (fingerprints in
+   MAKER-REPORT-P5): S5 lines 1844-1849 + 1852-1853 + 1857-1858 (the
+   comment box: .comment-box, .cb-row, .cb-mic, .cb-list — with the
+   named omissions marked between the sub-spans) and S5 lines 1826-1827
+   (.pill.row / .pill.subrow, the toggle pills' row rule; the S6 .pill
+   base landed at P1, the pill hover/active/demo-on rules at P4).
+   No harvested byte edited; the seams follow the verbatim spans. */
+  /* COMMENT BOX — the Hub's own comment furniture, opening in place
+     under the note: a wide input, a dictation ball, an ADD INTEL pill. */
+  .btnset .comment-box{margin-top:14px;border:1.5px solid color-mix(in srgb,#5e166e 72%, #fff 12%);border-radius:16px;padding:14px;background:linear-gradient(180deg,#101016,#070708);box-shadow:0 12px 24px rgba(0,0,0,.8),0 0 22px rgba(94,22,110,.35), inset 0 1px 0 rgba(255,255,255,.25)}
+  .btnset .comment-box[hidden]{display:none}
+  .btnset .cb-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .btnset .cb-row input{flex:1 1 240px;min-width:0;height:48px;border-radius:999px;border:1.5px solid rgba(255,255,255,.35);background:#050607;color:#fff;font:inherit;font-size:17px;padding:0 20px;outline:none}
+/* P5 NAMED OMISSIONS (no harvested byte edited — lines simply not
+   landed, plan C4 precedent; reasons in edit-p5.cjs + MAKER-REPORT-P5):
+   __3 1850 input:focus + 1851 input::placeholder (this panel's field is
+   a textarea; its focus is the seam below, Deep Palette), 1854
+   .cb-mic.listening (no .cb-mic renders — the page's mic is #nmMic),
+   1855-1856 .cb-add (no .cb-add renders — the page's own Send
+   occupies that slot). The omitted lines carry the span's only
+   bright pre-deepening values, superseded by Laws §13 / plan C3. */
+  .btnset .cb-mic{width:48px;height:48px;flex:none;border-radius:50%;display:grid;place-items:center;cursor:pointer;background:radial-gradient(circle at 38% 30%, #3a3a46 0%, #14141a 55%, #050607 100%);border:1.5px solid #d4a017;color:#fff;box-shadow:0 6px 12px rgba(0,0,0,.7),0 0 14px rgba(212,160,23,.4);padding:0}
+  .btnset .cb-mic svg{width:55%;height:55%;display:block}
+  .btnset .cb-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  .btnset .cb-list li{font-size:17px;color:var(--ink-soft);border-top:1px solid rgba(255,255,255,.12);padding-top:8px;margin-top:12px}
+  .btnset .pill.row{position:relative;width:100%;height:54px;justify-content:flex-start;padding-left:9px}
+  .btnset .pill.subrow{width:100%;height:40px;justify-content:flex-start;padding-left:9px}
+/* P5 SEAMS — no harvested byte edited.
+   (1) COLOUR (plan C3): the harvested comment-box rim is a dark purple
+   outside the Deep Palette and its input-focus / ADD INTEL values are
+   the bright pre-deepening purple — Laws §13 supersedes the values,
+   never the structure. The seam
+   re-declares the rim and the focus in the Deep Palette royal purple,
+   the harvested formulas with the deep hue substituted (72% mix, .35 /
+   .45 glows).
+   (2) THE FIELD: the harvested .cb-row seats an <input>; this panel's
+   field is the page's own textarea, #nmMsgBody (every binding on the
+   page addresses it). The seam gives the textarea the harvested input
+   rule's declarations — flex, border, board-black ground, white 17px
+   type, padding — with the page's own 18px field radius (a multi-line
+   letter field, not a one-line pill) and the harvested focus recoloured
+   per (1). The later graphite #nmMsgBody furniture (!important, fx
+   layer) still treats the field's surface exactly as today.
+   (3) THE TOGGLE: .pill.row is a nav row (flex-start); a two-way toggle
+   centres its labels. The pressed pill takes the harvested demo-on
+   shadow (P4 D5 pattern, the pill's own --cg), and the old toggle's
+   sliding ::after plate retires — each pill now carries its own rim,
+   so a second moving plate behind them would double the treatment. */
+.btnset .nm-composer.comment-box{border-color:color-mix(in srgb,#8e24aa 72%, #fff 12%);box-shadow:0 12px 24px rgba(0,0,0,.8),0 0 22px rgba(142,36,170,.35), inset 0 1px 0 rgba(255,255,255,.25)}
+.btnset .comment-box .cb-row textarea{flex:1 1 240px;min-width:0;border-radius:18px;border:1.5px solid rgba(255,255,255,.35);background:#050607;color:#fff;font:inherit;font-size:17px;padding:12px 20px;outline:none}
+.btnset .comment-box .cb-row textarea:focus{border-color:#8e24aa;box-shadow:0 0 14px rgba(142,36,170,.45)}
+.btnset .nm-toggle .pill.row{justify-content:center;padding-left:24px}
+.btnset .nm-toggle-dock .nm-toggle::after,.btnset .nm-toggle::after{display:none}
+.btnset .nm-toggle .nm-toggle-btn.pill.row[aria-pressed="true"]{background:linear-gradient(180deg, #121218 0%, #0a0a0e 48%, #050607 100%);box-shadow:0 16px 26px rgba(0,0,0,.85),0 0 44px var(--cg),0 0 88px var(--cg), inset 0 1px 0 color-mix(in srgb,var(--c) 80%, transparent), inset 0 -8px 14px rgba(0,0,0,.55)}
+</style>
+<script id="fxp5-20261201-js">
+/* fxp5-20261201 — P5 glue: DRAFT PRESERVATION only. Everything else the
+   composer does is wired exactly as before by the page's own bindings
+   (typing, nmSendCurrent on #nmMsgSend, nmVoiceNote on #nmMic, the fx
+   balls and Attach in the send row, P4's Comment pill focusing
+   #nmMsgBody — which now sits inside the harvested #comment-box, the
+   panel's ONE composer, plan C8). S20's addIntel pattern (trim, append,
+   clear, refocus) is the real send path's own shape here: Send appends
+   the board to #nmMsgList through nmSendCurrent — never a second,
+   fake list.
+   THE DRAFT: measured on the P4 base, a MESSENGER->MAIL->MESSENGER
+   toggle round-trip loses the typed draft — nmSetTempo('chat') calls
+   nmRefreshMsgView, which replaces #nmMsgView wholesale, textarea and
+   all. This glue captures the draft on every input, keyed to the
+   selected person + conversation, and restores it when a rebuilt
+   composer for the SAME conversation appears empty. The key is the
+   field's own aria-label ("Write to <alias>") read off the element
+   itself — the page's nm* state vars are not reachable from this
+   script's scope (measured: window.nmSelectedPerson reads null in the
+   rendered page), and the label is the one identity every rebuilt
+   composer for the same conversation always carries. A draft whose exact
+   text was sent is never resurrected: a Send click marks the sent text,
+   and if the send fails (the page's gate board renders) the mark is
+   lifted again — a failed send keeps its draft, as the page intends. */
+(function(){
+  var draft = null, lastTa = null;
+  function keyOf(ta){ try { return ta ? (ta.getAttribute('aria-label') || '') : ''; } catch(e){ return ''; } }
+  document.addEventListener('input', function(ev){
+    if (ev.target && ev.target.id === 'nmMsgBody'){ draft = { key: keyOf(ev.target), val: ev.target.value, sentVal: null }; lastTa = ev.target; }
+  });
+  document.addEventListener('click', function(ev){
+    var t = ev.target && ev.target.closest ? ev.target.closest('#nmMsgSend') : null;
+    if (t && draft) draft.sentVal = draft.val;
+  }, true);
+  setInterval(function(){
+    try {
+      if (draft && draft.sentVal != null && document.querySelector('#nmMsgStatus .nm-status.gate')) draft.sentVal = null;
+      var ta = document.getElementById('nmMsgBody');
+      if (!ta) { lastTa = null; return; }
+      if (ta === lastTa) return;
+      lastTa = ta;
+      if (draft && draft.val && draft.key === keyOf(ta) && !ta.value){
+        if (draft.sentVal === draft.val) { draft = null; return; }
+        ta.value = draft.val;
+      }
+    } catch(e){}
+  }, 350);
 })();
 </script>
 </body></html>
