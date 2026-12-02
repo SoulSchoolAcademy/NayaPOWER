@@ -3565,7 +3565,7 @@ window.__intelCoverDay='';
 var nwalkEl=null;
 function intelBoardN(){if(!nwalkEl)nwalkEl=document.getElementById('intelNWalk');return nwalkEl;}
 /* FIX9 D2c — THE WALK (Shawn's order, voice call 2026-11-27 ~19:01 MST): In a nutshell -> For a child -> For a grandma -> What it means -> Why it matters -> How it connects -> How to apply -> What's in it for you. "What it's not" is NOT in this walk. vSec indexes vWalk (positions in m.sections), never the raw sections. */
-var WALK_LABELS=["In a nutshell","For a child","For a grandma","What it means","Why it matters","How it connects","How to apply","What\u2019s in it for you"];
+var WALK_LABELS=["In a nutshell","For a child","For a grandma","What it means","Why it matters","How it connects","What it\u2019s not","How to apply","What\u2019s in it for you"];
 function intelWalkIdx(m){var out=[];var seen={};function norm(x){return String(x||"").toLowerCase().replace(/\u2019/g,"'");}for(var k=0;k<WALK_LABELS.length;k++){for(var i=0;i<m.sections.length;i++){if(norm(m.sections[i].label)===norm(WALK_LABELS[k])&&!seen[i]){out.push(i);seen[i]=1;break;}}}if(!out.length){for(var j=0;j<m.sections.length;j++)out.push(j);}return out;}
 var vWalk=[];
 function intelDayColor(date){var days=window.__INTEL_DAYS__||[];for(var i=0;i<days.length;i++){if(days[i].date===date)return days[i].color;}var __wc=['#8e24aa','#c2410c','#d4a017','#0f52ba','#07925f','#c62828','#3f51b5'];var __p=String(date||'').split('-');if(__p.length===3){var __dt=new Date(Date.UTC(+__p[0],+__p[1]-1,+__p[2]));if(!isNaN(__dt))return __wc[__dt.getUTCDay()];}return '#8e24aa';}
@@ -4248,10 +4248,11 @@ setTimeout(function(){
     ['WHAT IT MEANS', 'What it means'],
     ['WHY IT MATTERS', 'Why it matters'],
     ['HOW IT CONNECTS', 'How it connects'],
+    ["WHAT IT'S NOT", "What it's not"],
     ['HOW TO APPLY', 'How to apply'],
     ["WHAT'S IN IT FOR YOU", "What's in it for you"]
   ];
-  var COLORS = ['#8e24aa', '#0f52ba', '#07925f', '#d4a017', '#c2410c', '#c62828', '#a21caf', '#3f51b5'];
+  var COLORS = ['#8e24aa', '#0f52ba', '#07925f', '#d4a017', '#c2410c', '#c62828', '#a21caf', '#3f51b5', '#0e7490'];
   function norm(s) { return (s || '').replace(/\u2019/g, "'").trim().toUpperCase(); }
   function curIdx() {
     var h = document.querySelector('.intel-sec h3');
@@ -4462,3 +4463,91 @@ window.__intelFix21Sweep = true;
 </script>
 </body>
 </html>
+
+<style id="intel-fix21-css">
+/* INTEL FIX21 (2026-12-01) — lane item 5, additive seam, wins by order + ID specificity.
+   (1) The board is the door's anchor. */
+#intelViewer .intel-sec{position:relative !important}
+/* (2) The door N: small, half size (56 -> 28), TOP RIGHT corner of the board.
+   Same button, same handler — only its place and size change. */
+#intelNWalk{position:absolute !important;top:10px !important;right:10px !important;left:auto !important;bottom:auto !important;transform:none !important;width:28px !important;height:28px !important;min-height:28px !important;font-size:15px !important;margin:0 !important;z-index:6 !important}
+#intelNWalk::before,#intelNWalk::after{inset:-6px !important}
+#intelNWalk:active{transform:scale(.93) !important}
+/* (3) The decorative 80x80 N shell behind the viewer text is out — viewer only.
+   Its image is already display:none in this viewer; the empty shell was dead
+   weight sitting under the words. Feed boards keep their real go-in N. */
+#intelViewer .ib-n--small{display:none !important}
+</style>
+
+<style id="intel-fix22-css">
+/* INTEL FIX22 (2026-12-01) — lane item 6, additive seam, viewer-scoped.
+   Harvested from the Hub r48 intelligent block's inner board (.ib-layer):
+   the section's words sit on their own inner elevated board inside the
+   section panel — raised graphite face at 135deg, a rim in the section's
+   own tone, a real shadow down-right. The heading stays on the section
+   board above it. Feed boards untouched. */
+#intelViewer .intel-sec p{background:linear-gradient(135deg,#1e1e28,#0a0a10) !important;border:2px solid color-mix(in srgb,var(--sc,#8e24aa) 42%,#fff 8%) !important;border-radius:18px !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 14px 30px rgba(0,0,0,.56) !important;padding:18px 20px !important;margin-top:8px !important}
+#intelViewer .intel-sec p.intel-missing{border-style:dashed !important}
+</style>
+<script id="intel-fix22-js">
+/* INTEL FIX22 (2026-12-01) — lane item 8: exit a note, come back to the
+   section you were on. The viewer keeps its state inside its own IIFE,
+   so this seam works through what the page shows: the note's SN on the
+   viewer day line, the section name on the board, and the page's own
+   N button to walk back in. */
+(function(){
+  var WALK=["in a nutshell","for a child","for a grandma","what it means","why it matters","how it connects","what it's not","how to apply","what's in it for you"];
+  var saved={}, wasOpen=false, restoring=false;
+  function norm(x){return String(x||"").toLowerCase().replace(/\u2019/g,"'").trim();}
+  function viewerEl(){return document.getElementById('intelViewer');}
+  function isOpen(){var v=viewerEl();return !!v && !v.hidden;}
+  function curSn(){
+    var d=document.getElementById('intelViewerDay');
+    var m=d && /SN-(\d+)/.exec(d.textContent||"");
+    return m ? m[1] : null;
+  }
+  function curIdx(){
+    var h=document.querySelector('#intelViewer .intel-sec h3');
+    if(!h) return -1;
+    return WALK.indexOf(norm(h.textContent));
+  }
+  function restore(sn){
+    var target=saved[sn];
+    if(!target || target<=0 || restoring) return;
+    var n=document.getElementById('intelNWalk');
+    if(!n) return;
+    restoring=true;
+    try{
+      for(var i=0;i<target;i++){
+        if(curIdx()>=target) break;
+        var before=curIdx();
+        n.click();
+        if(curIdx()<=before) break; /* the walk stopped — never loop */
+      }
+    }catch(e){}
+    restoring=false;
+  }
+  setInterval(function(){
+    var open=isOpen();
+    if(open && !restoring){
+      var sn=curSn(), idx=curIdx();
+      if(sn!=null && idx>=0){
+        if(!wasOpen){ restore(sn); idx=curIdx(); }
+        if(idx>=0) saved[sn]=idx;
+      }
+    }
+    wasOpen=open;
+  },100);
+  /* The N on the last section means "back to the beginning" — that tap
+     forgets the remembered place for this note. */
+  document.addEventListener('click',function(e){
+    var t=e.target;
+    if(t && t.id==='intelNWalk' && curIdx()===WALK.length-1){
+      var sn=curSn(); if(sn!=null) delete saved[sn];
+    }
+  },true);
+  window.__intelFix22Saved=saved;
+})();
+</script>
+
+<!-- INTEL FIX23 (2026-12-01) — item 7: "What it's not" added to the viewer walk (WALK_LABELS + fix18 pills + fix22 restore list), in its walk place between "How it connects" and "How to apply". Build: build-intel-fix23.cjs -->
