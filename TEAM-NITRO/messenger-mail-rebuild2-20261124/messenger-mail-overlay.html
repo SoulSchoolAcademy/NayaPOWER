@@ -11286,4 +11286,142 @@ new MutationObserver(caps).observe(document.documentElement, {childList:true, su
   if(window.MutationObserver) new MutationObserver(bindFmt).observe(document.documentElement, {childList:true, subtree:true});
 })();
 </script>
+<style id="fxf2-20261202-css">
+/* fxf2-20261202 — the fxextra-20261201 block (extra-coord build, sha
+   85cebf03…) rebased onto the pres-p7+f1fix line, LANDED SCOPE ONLY:
+   items 9+19 page-side (Super Admin selector + panel) and item 8's
+   visible honesty line. Reference objects (source's own, kept): the
+   mail rail Quick Access pill (.ml-qa-item) for the admin button; the
+   fx13 list head (.fx13-list-head) for admin rows. White text, Deep
+   Palette only (#d4a017 gold rim, #0f52ba sapphire buttons), 17px min.
+   SKIPPED from the source block, by name, in MAKER-REPORT-F2:
+   paintCounts/.fxextra-count (item 7 — conflicts with fix15's
+   no-numbers-in-buttons law on this line), the lists-search wiring +
+   list-head tap guard (items 9/10 extra numbering — superseded on this
+   line: item 12's search fix is checker-proven on the f1fix head, list
+   tap-open is F1-proven), the .fx13-back forcing + back guard (item 13
+   — no .fx13-back exists on this line; SEND stays G2-gated), and the
+   localStorage reaction/pin bridge (item 8/11 — DECLARED DEVIATION
+   SKIP: it would change the P4/F1-proven reset-on-reload behaviour). */
+#fxextraAdmin{position:relative;z-index:8;margin:16px;padding:16px;border-radius:18px;background:linear-gradient(135deg,#141419 0%,#050607 50%,#141419 100%);border:2px solid #d4a017;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+#fxextraAdmin h2{font-size:25px;color:#ffffff;margin:0 0 8px}
+#fxextraAdmin p{font-size:17px;color:#ffffff;margin:0 0 8px;line-height:1.5}
+#fxextraAdmin .fxextra-stat{font-size:19px;color:#ffffff;margin:0 0 8px}
+#fxextraAdmin select{min-height:48px;font-size:17px;color:#ffffff;background:#050607;border:1.5px solid #ffffff;border-radius:14px;padding:8px 12px;width:100%;margin:0 0 12px}
+#fxextraAdmin .fxextra-row{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+#fxextraAdmin button{min-height:48px;padding:8px 18px;border-radius:999px;background:#050607;border:2px solid #0f52ba;color:#ffffff;font-size:17px;font-weight:700;cursor:pointer}
+#fxextraAdmin button:hover{transform:translateY(-2px)}
+#fxextraAdmin button:active{transform:scale(.97)}
+#fxextraAdmin .fxf2-members{font-size:17px;color:#ffffff;margin:0 0 12px;line-height:1.5}
+.fxextra-admin-btn{margin-left:8px}
+.fxextra-honest{font-size:17px;color:#ffffff;border-left:3px solid #d4a017;padding-left:12px}
+</style>
+<script id="fxf2-20261202-js">
+(function(){
+"use strict";
+function load(k,d){try{var v=JSON.parse(localStorage.getItem(k)||"null");return v==null?d:v;}catch(e){return d;}}
+function store(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+function txt(e){return (e&&e.textContent||"").trim();}
+function toast(m){try{if(window.showToast)window.showToast(m);}catch(e){}}
+
+/* ---------- shared truth: people + sections, read from the page itself ---
+   (verbatim from fxextra-20261201; its bands mirror this line's own
+   fx13BuiltInLists: >=95 top, >=90 close, else wider — verified in bytes) */
+function people(){var seen={},out=[];document.querySelectorAll("[data-pc-alias]").forEach(function(n){var a=n.getAttribute("data-pc-alias");if(a&&!seen[a]){seen[a]=1;out.push(a);}});return out;}
+function builtInSections(){var p=people();var top=[],close=[],circle=[];
+  var seenPct={};document.querySelectorAll(".pc-card").forEach(function(c){var a=c.querySelector("[data-pc-alias]");var pe=c.querySelector(".pc-pct-one");var pct=pe?parseInt((pe.textContent||"").replace(/[^0-9]/g,""),10)||0:0;var al=a?a.getAttribute("data-pc-alias"):null;if(!al||seenPct[al])return;seenPct[al]=1;if(pct>=95)top.push(al);else if(pct>=90)close.push(al);else circle.push(al);});
+  if(!top.length&&!close.length&&!circle.length){return [{name:"Like Minds",members:p},{name:"Top matches",members:top},{name:"Close circle",members:close},{name:"Wider circle",members:circle}];}
+  return [{name:"Like Minds",members:p},{name:"Top matches",members:top},{name:"Close circle",members:close},{name:"Wider circle",members:circle}];}
+function sections(){var out=builtInSections();var seen={};out.forEach(function(x){seen[x.name]=1;});
+  load("fx13-custom-lists",[]).forEach(function(l){if(l&&l.name&&!seen[l.name]){seen[l.name]=1;out.push({name:l.name,members:l.members||[]});}});
+  ["FAMILY","BUSINESS","WORLD"].forEach(function(g){if(!seen[g]){var f=load("fx13-custom-lists",[]).filter(function(l){return l.name===g;});if(f.length){seen[g]=1;out.push({name:g,members:f[0].members||[]});}}});
+  return out;}
+
+/* ---------- 8: the visible honesty line (ADAPTED text — see report) -----
+   Source line claimed on-device persistence ("saved on this device");
+   this build's proven behaviour is in-memory, this visit only (nmPins /
+   nmReacts / nmStars, reset on reload — P4/F1-proven), and the source's
+   localStorage bridge is SKIPPED as a declared deviation, so the line
+   says what is TRUE here: live for this visit, no server home yet. */
+function paintHonest(){
+  var head=document.querySelector("#nmReader .nm-reader-head");
+  if(head&&!head.querySelector(".fxextra-honest")){
+    var p=document.createElement("p");p.className="fxextra-honest";p.textContent="Reactions and pins live for this visit only — they have no server home yet.";head.appendChild(p);
+  }
+}
+
+/* ---------- 12+19: Super Admin for Smart Mail (his view, separate) -------
+   adminSend verbatim from fxextra-20261201: records queued, rides
+   window.__nmSend when available, never claimed sent. Server half stays
+   G1/G2-gated — the panel says so and shows this device's counts only. */
+function adminSend(kind,sec){
+  var recs=load("fxextra-admin-sends",[]);
+  var members=sec.members.slice();
+  var note="";
+  members.forEach(function(al){
+    var rec={section:sec.name,kind:kind,to:al,at:new Date().toISOString(),state:"queued"};
+    if(window.__nmSend){try{window.__nmSend(kind==="mail"?"mail":"dm",al,"","Super Admin "+kind+" for "+sec.name).then(function(res){rec.state=(res&&res.ok)?"sent":"queued";store("fxextra-admin-sends",recs);},function(){store("fxextra-admin-sends",recs);});}catch(e){}}
+    recs.push(rec);
+  });
+  store("fxextra-admin-sends",recs);
+  note=(kind==="notify"?"Notifications":kind==="mail"?"Mail":"Messages")+" for "+sec.name+": "+members.length+" people — queued until mail sends, never claimed sent.";
+  toast(note); return note;
+}
+function buildAdmin(){
+  if(document.getElementById("fxextraAdmin"))return;
+  var band=document.getElementById("ovSecondRow"); if(!band||!band.parentNode)return;
+  var btn=document.createElement("button");btn.type="button";btn.className="ml-qa-item fxextra-admin-btn";btn.id="fxextraAdminBtn";
+  btn.style.setProperty("--qc","#d4a017");btn.textContent="SUPER ADMIN";btn.setAttribute("aria-label","Open the Super Admin view for Smart Mail");
+  band.appendChild(btn);
+  var panel=document.createElement("section");panel.id="fxextraAdmin";panel.hidden=true;panel.setAttribute("aria-label","Super Admin for Smart Mail");
+  band.parentNode.insertBefore(panel,band.nextSibling);
+  btn.addEventListener("click",function(){panel.hidden=!panel.hidden;if(!panel.hidden)paintAdmin(panel);});
+}
+/* ADAPTATION A1 (declared): the selector SWITCHES the panel's partition
+   view — the source selector only fed the action buttons, so selecting
+   changed nothing visible (a dead control on its own). paintSectionView
+   renders the selected section's name, count and members, and re-renders
+   on every change; the action buttons keep targeting the selection. */
+function paintSectionView(panel,secs){
+  var view=panel.querySelector("#fxf2SectionView"); if(!view)return;
+  var sel=panel.querySelector("#fxextraSectionSel");
+  var sec=null; secs.forEach(function(x){if(x.name===(sel?sel.value:""))sec=x;});
+  if(!sec)sec=secs[0];
+  view.textContent=sec?("Section: "+sec.name+" — "+sec.members.length+" people"+(sec.members.length?": "+sec.members.join(", "):"")):"No sections on this page yet.";
+}
+function paintAdmin(panel){
+  var secs=sections(); var sends=load("fxextra-admin-sends",[]); var gs=load("fx15-group-sends",[]); var gn=load("fx15-group-notifs",[]);
+  var sh=load("fx13-shares",[]); var pn=load("fx13-pins",[]);
+  panel.innerHTML="";
+  var h=document.createElement("h2");h.textContent="SUPER ADMIN — SMART MAIL";panel.appendChild(h);
+  var gate=document.createElement("p");gate.className="fxextra-honest";gate.textContent="His view, separate from the citizen view. Server totals need the server gate: reading all citizens' mail is owner-gated and mail is never read by the system — so this view shows this device's real counts and this page's real lists only. Nothing here is invented.";panel.appendChild(gate);
+  var st=document.createElement("p");st.className="fxextra-stat";
+  st.textContent="People: "+people().length+" · Sections: "+secs.length+" · Admin sends recorded: "+sends.length+" · Group sends recorded: "+gs.length+" · Notifications queued: "+gn.length+" · Shares: "+sh.length+" · Pins: "+pn.length;
+  panel.appendChild(st);
+  secs.forEach(function(x){var p=document.createElement("p");p.textContent=x.name+": "+x.members.length+" people";panel.appendChild(p);});
+  var lab=document.createElement("p");lab.textContent="One section — pick any section that exists:";panel.appendChild(lab);
+  var sel=document.createElement("select");sel.id="fxextraSectionSel";sel.setAttribute("aria-label","One section");
+  secs.forEach(function(x){var o=document.createElement("option");o.value=x.name;o.textContent=x.name+" ("+x.members.length+")";sel.appendChild(o);});
+  panel.appendChild(sel);
+  var view=document.createElement("p");view.id="fxf2SectionView";view.className="fxf2-members";panel.appendChild(view);
+  sel.addEventListener("change",function(){paintSectionView(panel,secs);});
+  paintSectionView(panel,secs);
+  var row=document.createElement("div");row.className="fxextra-row";
+  var out=document.createElement("p");out.id="fxextraAdminOut";
+  [["Message section","dm"],["Mail section","mail"],["Send notifications","notify"]].forEach(function(d){
+    var b=document.createElement("button");b.type="button";b.textContent=d[0];
+    b.addEventListener("click",function(){var name=sel.value;var sec=secs.filter(function(x){return x.name===name;})[0]||secs[0];if(sec)out.textContent=adminSend(d[1],sec);});
+    row.appendChild(b);
+  });
+  panel.appendChild(row); panel.appendChild(out);
+}
+
+function pass(){buildAdmin();paintHonest();}
+document.addEventListener("DOMContentLoaded",pass);
+var n=0;var iv=setInterval(function(){pass();if(++n>40)clearInterval(iv);},900);
+window.__fxf2={version:"fxf2-20261202",source:"fxextra-20261201",people:people,sections:sections,
+  selected:function(){var s=document.getElementById("fxextraSectionSel");return s?s.value:null;}};
+})();
+</script>
+
 </body></html>
