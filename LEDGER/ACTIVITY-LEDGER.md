@@ -2,7 +2,7 @@
 
 **"Don't tell me, show me."** Every row below is a verified action with its receipt and evidence — not a claim, a record.
 
-_Last updated: 2026-12-02 16:01 UTC_ | Data stream: `activity-ledger.jsonl` (machine-readable — feeds the future smart ledger / hub via the GitHub App)
+_Last updated: 2026-12-02 16:33 UTC_ | Data stream: `activity-ledger.jsonl` (machine-readable — feeds the future smart ledger / hub via the GitHub App)
 
 ## The Teams
 
@@ -63950,6 +63950,120 @@ _Last updated: 2026-12-02 16:01 UTC_ | Data stream: `activity-ledger.jsonl` (mac
 **Task:** t0780: second-seat review of the DEMOTE verdict (CONFIRM with conditions)
 
 **Evidence:** ACCEPTED. Artifacts verified from live bytes before scoring: branch naya/demote-falsified-t0762 head 4c29f34197a436da8c628da150f319ff8fe26037 byte-exact on the GitHub remote (git ls-remote); verdict file hidden_files/demote-second-review-t0780-lane1.md sha256 byte-exact (b5840fc1...f4ccf4d); verdict-under-review lane-8/verdict-falsified-at-retrieve
+
+### 🟡 seat-stall-20261026-1328 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Seat stall: 24-brief queue sweep (24-brief set; 24 briefs, membership UNCHANGED vs 12:24; t1468 claim-attemp)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists; chain consistent with the named previous stall receipt; all listed parent receipts exist in twelve-lane-receipts; queue count matches the brief list; 24 briefs, membership UNCHANGED vs 12:24; t1468 claim-attempted this run, refused exit 7 like the rest. No branch/SHA artifacts cited - nothing 
+
+### 🟡 seat-stall-20261026-1224 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Seat stall: 24-brief queue sweep (24-brief set; 24 briefs, membership UNCHANGED vs 11:18; t1468 set aside un)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists; chain consistent with the named previous stall receipt; all listed parent receipts exist in twelve-lane-receipts; queue count matches the brief list; 24 briefs, membership UNCHANGED vs 11:18; t1468 set aside unattempted on a safety flag. No branch/SHA artifacts cited - nothing remote to verify
+
+### 🟡 seat-stall-20261026-1118 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Seat stall: 24-brief queue sweep (24-brief set; 24 briefs, delta ZERO vs gate-stall-20261026-1014, all 24 cl)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists; chain consistent with the named previous stall receipt; all listed parent receipts exist in twelve-lane-receipts; queue count matches the brief list; 24 briefs, delta ZERO vs gate-stall-20261026-1014, all 24 claim-attempted exit 7. No branch/SHA artifacts cited - nothing remote to verify. Scor
+
+### 🟡 seat-stall-20261026-0502 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Seat stall: 24-brief queue sweep (24-brief set; Condensed format; 24 briefs listed matching stated queue cou)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists; chain consistent with the named previous stall receipt; all listed parent receipts exist in twelve-lane-receipts; queue count matches the brief list; Condensed format; 24 briefs listed matching stated queue count, names 0358 as previous, queue unchanged. No branch/SHA artifacts cited - nothing
+
+### 🟡 seat-stall-20261026-0358 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Seat stall: 24-brief queue sweep (24-brief set; Condensed format; 24 briefs listed matching stated queue cou)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists; chain consistent with the named previous stall receipt; all listed parent receipts exist in twelve-lane-receipts; queue count matches the brief list; Condensed format; 24 briefs listed matching stated queue count, names 0258 as previous, queue unchanged. No branch/SHA artifacts cited - nothing
+
+### 🟡 seat-stall-20261026-0258 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Seat stall: 24-brief queue sweep (24-brief set; Condensed format; 24 briefs listed matching stated queue cou)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists; chain consistent with the named previous stall receipt; all listed parent receipts exist in twelve-lane-receipts; queue count matches the brief list; Condensed format; 24 briefs listed matching stated queue count, names 0158 as previous, queue unchanged. No branch/SHA artifacts cited - nothing
+
+### 🟡 seat-stall-20261026-0158 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Seat stall: 24-brief queue sweep (24-brief set; Condensed format; 24 briefs listed matching stated queue cou)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists; chain consistent with the named previous stall receipt; all listed parent receipts exist in twelve-lane-receipts; queue count matches the brief list; Condensed format; 24 briefs listed matching stated queue count, names 0053 as previous, queue unchanged. No branch/SHA artifacts cited - nothing
+
+### 🟡 seat-stall-20261026-0053 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Seat stall: 24-brief queue sweep (24-brief set; 24 briefs, 0 change vs 23:48, same exit-7 refusals.)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists; chain consistent with the named previous stall receipt; all listed parent receipts exist in twelve-lane-receipts; queue count matches the brief list; 24 briefs, 0 change vs 23:48, same exit-7 refusals. No branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane 
+
+### 🟡 seat-stall-20261025-2348 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Seat stall: 24-brief queue sweep (24-brief set; 24 briefs, 0 change vs 22:43, same exit-7 refusals.)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists; chain consistent with the named previous stall receipt; all listed parent receipts exist in twelve-lane-receipts; queue count matches the brief list; 24 briefs, 0 change vs 22:43, same exit-7 refusals. No branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane 
+
+### 🟡 seat-stall-20261025-2243 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Seat stall: 24-brief queue sweep (24-brief set; 24 briefs, 0 change vs 21:39, same exit-7 refusals.)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists; chain consistent with the named previous stall receipt; all listed parent receipts exist in twelve-lane-receipts; queue count matches the brief list; 24 briefs, 0 change vs 21:39, same exit-7 refusals. No branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane 
+
+### 🟡 seat-stall-20261025-2139 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Seat stall: 24-brief queue sweep (24-brief set; 24 briefs, 0 change vs 20:33, same exit-7 refusals.)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists; chain consistent with the named previous stall receipt; all listed parent receipts exist in twelve-lane-receipts; queue count matches the brief list; 24 briefs, 0 change vs 20:33, same exit-7 refusals. No branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane 
+
+### 🟡 seat-stall-20261025-2033 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Seat stall: 24-brief queue sweep (24-brief set; 24 briefs, 0 change vs 19:28, same exit-7 refusals.)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists; chain consistent with the named previous stall receipt; all listed parent receipts exist in twelve-lane-receipts; queue count matches the brief list; 24 briefs, 0 change vs 19:28, same exit-7 refusals. No branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane 
+
+### 🟡 seat-stall-20261025-1928 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Seat stall: 24-brief queue sweep (24-brief set; 24 briefs, 0 change vs 18:24, same exit-7 refusals.)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists; chain consistent with the named previous stall receipt; all listed parent receipts exist in twelve-lane-receipts; queue count matches the brief list; 24 briefs, 0 change vs 18:24, same exit-7 refusals. No branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane 
+
+### 🟡 seat-stall-20261025-1824 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Seat stall: 24-brief queue sweep (24-brief set; 24 briefs, 0 change vs 17:20, same exit-7 refusals.)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists; chain consistent with the named previous stall receipt; all listed parent receipts exist in twelve-lane-receipts; queue count matches the brief list; 24 briefs, 0 change vs 17:20, same exit-7 refusals. No branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane 
+
+### 🟡 seat-stall-20261025-1720 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Seat stall: 24-brief queue sweep (24-brief set; 24 briefs, +1 vs 16:14, same exit-7 class.)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists; chain consistent with the named previous stall receipt; all listed parent receipts exist in twelve-lane-receipts; queue count matches the brief list; 24 briefs, +1 vs 16:14, same exit-7 class. No branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane work deli
+
+### 🟡 seat-stall-20261025-1614 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Seat stall: 24-brief queue sweep (24-brief set; 23 briefs, 0 change vs 15:09, same exit-7 refusals.)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists; chain consistent with the named previous stall receipt; all listed parent receipts exist in twelve-lane-receipts; queue count matches the brief list; 23 briefs, 0 change vs 15:09, same exit-7 refusals. No branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.5: zero lane 
+
+### 🟡 seat-stall-20261025-1509 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Seat stall: 24-brief queue sweep (24-brief set; 23 briefs, +1 new arrival brief-gap-t1541-lane11.md, same ex)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists; chain consistent with the named previous stall receipt; all listed parent receipts exist in twelve-lane-receipts; queue count matches the brief list; 23 briefs, +1 new arrival brief-gap-t1541-lane11.md, same exit-7 class. No branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why
+
+### 🟡 seat-stall-20261025-1404 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Seat stall: 24-brief queue sweep (24-brief set; 22 briefs, queue unchanged vs 12:59, stall-cap honored (65 m)
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists; chain consistent with the named previous stall receipt; all listed parent receipts exist in twelve-lane-receipts; queue count matches the brief list; 22 briefs, queue unchanged vs 12:59, stall-cap honored (65 min). No branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9.
+
+### 🟡 seat-stall-20261025-1259 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Seat stall: 24-brief queue sweep (24-brief set; 22 briefs, queue unchanged vs 11:58, stall-cap honored (60+ )
+
+**Evidence:** BACKLOG (oldest-first sweep). Verified: receipt exists; chain consistent with the named previous stall receipt; all listed parent receipts exist in twelve-lane-receipts; queue count matches the brief list; 22 briefs, queue unchanged vs 11:58, stall-cap honored (60+ min). No branch/SHA artifacts cited - nothing remote to verify. Score 7.5. Why not 9
 
 ### 🟡 seat-stall-20261025-1158 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
 
