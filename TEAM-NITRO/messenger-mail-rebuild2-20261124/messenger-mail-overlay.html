@@ -11313,7 +11313,9 @@ new MutationObserver(caps).observe(document.documentElement, {childList:true, su
 #fxextraAdmin button:hover{transform:translateY(-2px)}
 #fxextraAdmin button:active{transform:scale(.97)}
 #fxextraAdmin .fxf2-members{font-size:17px;color:#ffffff;margin:0 0 12px;line-height:1.5}
-.fxextra-admin-btn{margin-left:8px}
+.fxextra-admin-btn{display:inline-flex;align-items:center;justify-content:center;min-height:64px;padding:8px 18px;border-radius:999px;background:linear-gradient(135deg,#141419 0%,#050607 50%,#141419 100%);border:2px solid #d4a017;color:#ffffff;font-size:17px;font-weight:700;cursor:pointer}
+.fxextra-admin-btn:hover{transform:translateY(-2px)}
+.fxextra-admin-btn:active{transform:scale(.97)}
 .fxextra-honest{font-size:17px;color:#ffffff;border-left:3px solid #d4a017;padding-left:12px}
 </style>
 <script id="fxf2-20261202-js">
@@ -11337,8 +11339,12 @@ function builtInSections(){
      the block reads the page's own truth from it and falls back to the
      source scrape only if the function is absent. */
   if(typeof window.fx13BuiltInLists==="function"){try{var bl=window.fx13BuiltInLists();if(bl&&bl.length)return bl.map(function(x){return {name:x.name,members:(x.members||[]).slice()};});}catch(e){}}
+  /* A2b: fx13BuiltInLists is closure-scoped on this line (not on window,
+     probe-proven), so the scrape runs — but with this line's own proven
+     extraction, fx15PeopleFromDom's: card = closest(.pc-card,.person),
+     pct from .pc-pct-one OR .pct-block (the P2 boards carry digit tiles). */
   var p=people();var top=[],close=[],circle=[];
-  var seenPct={};document.querySelectorAll(".pc-card").forEach(function(c){var a=c.querySelector("[data-pc-alias]");var pe=c.querySelector(".pc-pct-one");var pct=pe?parseInt((pe.textContent||"").replace(/[^0-9]/g,""),10)||0:0;var al=a?a.getAttribute("data-pc-alias"):null;if(!al||seenPct[al])return;seenPct[al]=1;if(pct>=95)top.push(al);else if(pct>=90)close.push(al);else circle.push(al);});
+  var seenPct={};document.querySelectorAll("[data-pc-alias]").forEach(function(n){var al=n.getAttribute("data-pc-alias");if(!al||seenPct[al])return;var card=n.closest?n.closest(".pc-card,.person"):null;var pe=card?card.querySelector(".pc-pct-one,.pct-block"):null;var pct=pe?parseInt((pe.textContent||"").replace(/[^0-9]/g,""),10)||0:0;seenPct[al]=1;if(pct>=95)top.push(al);else if(pct>=90)close.push(al);else circle.push(al);});
   if(!top.length&&!close.length&&!circle.length){return [{name:"Like Minds",members:p},{name:"Top matches",members:top},{name:"Close circle",members:close},{name:"Wider circle",members:circle}];}
   return [{name:"Like Minds",members:p},{name:"Top matches",members:top},{name:"Close circle",members:close},{name:"Wider circle",members:circle}];}
 function sections(){var out=builtInSections();var seen={};out.forEach(function(x){seen[x.name]=1;});
@@ -11386,7 +11392,11 @@ function buildAdmin(){
      treatment but sits in its own row directly under the band; the
      panel follows it. The band's own items are byte-untouched. */
   var row=document.createElement("div");row.id="fxf2AdminRow";row.style.cssText="display:flex;flex-wrap:wrap;margin:8px 16px 0";
-  var btn=document.createElement("button");btn.type="button";btn.className="ml-qa-item fxextra-admin-btn";btn.id="fxextraAdminBtn";
+  /* A3b: the button must NOT carry .ml-qa-item — this line's own
+     moveSecondRow() pass harvests every stray .ml-qa-item into the band
+     (probe-proven: rev1/rev2 buttons were sucked into the 3-pill grid,
+     overflowing 390px). It keeps the pill treatment via .fxextra-admin-btn. */
+  var btn=document.createElement("button");btn.type="button";btn.className="fxextra-admin-btn";btn.id="fxextraAdminBtn";
   btn.style.setProperty("--qc","#d4a017");btn.textContent="SUPER ADMIN";btn.setAttribute("aria-label","Open the Super Admin view for Smart Mail");
   row.appendChild(btn);
   band.parentNode.insertBefore(row,band.nextSibling);
