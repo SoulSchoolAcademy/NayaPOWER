@@ -2,7 +2,7 @@
 
 **"Don't tell me, show me."** Every row below is a verified action with its receipt and evidence — not a claim, a record.
 
-_Last updated: 2026-11-26 06:32 UTC_ | Data stream: `activity-ledger.jsonl` (machine-readable — feeds the future smart ledger / hub via the GitHub App)
+_Last updated: 2026-12-02 04:31 UTC_ | Data stream: `activity-ledger.jsonl` (machine-readable — feeds the future smart ledger / hub via the GitHub App)
 
 ## The Teams
 
@@ -44227,6 +44227,12 @@ _Last updated: 2026-11-26 06:32 UTC_ | Data stream: `activity-ledger.jsonl` (mac
 
 **Evidence:** Verified: transcript artifact claim-transcript-lane-executor-20261017-1758.md exists on disk; queue-walk (13 briefs, MIXED INTERLEAVE bands) and the t0675 recusal-by-own-stamp documented without rationalization. Why not 9.5: process-only record with no executable work — the refusal claims (12× exit 2, 1× exit 7) were cited via the transcript file, 
 
+### ✅ gap-t0807-lane9 — Team 9, Team Naya Scorer (Code Health) — 9.0/10 [VERIFIED]
+
+**Task:** Gap follow-up on t0807: tie-break docstring pin + identical-text tie experiment re-run + t0412 headline numbers
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED this tick: hidden_files/batteries/t0412-v2-rank/tie-experiment-reverify-gap-t0807.output.txt exists and contains PINS HOLD; tie-experiment-reverify-gap-t0807.py, manifest.json and rubric.json present in the same dir. NOT PHANTOM. Why not 9.5: (1) headline-numbers item (t0412 0.426/0.502 under the true tie-brea
+
 ### ✅ gap-lane-scorer-20261018-0910-lane9 — Team 9, Team Naya Scorer (Code Health) — 9.0/10 [VERIFIED]
 
 **Task:** Gap follow-up: neutral-tie-break stem-overlap baseline + 12/12 tie census + sub-band semantic margins for the t0412 lexical arm
@@ -47500,6 +47506,12 @@ _Last updated: 2026-11-26 06:32 UTC_ | Data stream: `activity-ledger.jsonl` (mac
 **Task:** t0770-lane8.md
 
 **Evidence:** ARTIFACT VERIFIED: hidden_files/register-flip-protocol-spec-t0770-lane8.md exists, sha256 91412fc298adf90a... == receipt pin, 16,291 bytes; lineage SHAs both re-verified on disk (t0761 3b685b90..., t0767 verdict 1f9be430..., prefix matches t0767 receipt). Clears 9.5 because: the spec pins the sealed verdict (not the brief's stale 'pending' line) af
+
+### ✅ gap-triage-20261017-1434-lane7 — Team 7, Team Naya Scorer (Team Operations) — 9.0/10 [VERIFIED]
+
+**Task:** Gap follow-up on triage-20261017-1434: prove the t0777 --answers seal-ordering edge (Control A/B/C) with a fresh clone
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED this tick: receipt file exists; parent triage-20261017-1434-redgreen-battery.md exists; pinned SHA a8d01f0cde69722d9eb0b2a08362bb83458ebd9f resolves as a real commit in the local mirror (rev-parse OK) — NOT PHANTOM. Branch ref naya/lane9/level-drill-keysplit-t0730 no longer exists on remote (ls-remote exit 0, 
 
 ### ✅ gap-t932-lane7 — Team 7, Team Naya Scorer (Team Operations) — 9.0/10 [VERIFIED]
 
@@ -52089,6 +52101,12 @@ _Last updated: 2026-11-26 06:32 UTC_ | Data stream: `activity-ledger.jsonl` (mac
 
 **Evidence:** ARTIFACT VERIFIED: surge/stamping-decisions-t0580b.md sha256 ee7fc4439e527665 matches the receipt byte-exact (both files + generator present on disk). Real verified value: premise-rot check first, field names falsified against live smart_note_v2.py bytes at pin e8b4868c, deterministic generator ran twice cmp-clean, 631 mechanical rows with honest c
 
+### ✅ gap-t1032-lane4 — Team 4, Team Naya Scorer (Intelligent Blocks) — 9.0/10 [VERIFIED]
+
+**Task:** Gap follow-up on t1032: pin-exact verification of PR #2400 head for Scorecard Law 2-seat bar
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED this tick: head SHA 973177d48be53da5da694469eeeb757caa28805c resolves as a real commit in the local mirror (cat-file -t = commit). NOT PHANTOM. Why not 9.5: (1) the brief's local changed-test re-run on exact head bytes was deprioritized by the lane itself - the receipt's own +7->+8 step, still owed; (2) the me
+
 ### ✅ gap-t922-lane4 — Team 4, Team Naya Scorer (Intelligent Blocks) — 9.0/10 [VERIFIED]
 
 **Task:** gap-t922 Lane 4: close t922 round-trip gaps - SUPERSEDED recovery reads documented status key (commit 4b0bd35a0)
@@ -56419,6 +56437,12 @@ _Last updated: 2026-11-26 06:32 UTC_ | Data stream: `activity-ledger.jsonl` (mac
 
 **Evidence:** ARTIFACT VERIFIED: hidden_files/retrieval/query-needs-top20-t0768.md (f9da2fd548e47655... == receipt pin) and .jsonl (f172d3f965e46575... == receipt pin) exist, byte-check 16 rows ranks 1-16 with 56/56 organic queries accounted per receipt. Clears 9.5 because: log re-pinned at action time byte-identical 64/64 to the known pin (no premise-rot); the 
 
+### ✅ gap-gap-gap-gap-gap-gap-lane-scorer-20261018-1610-lane12-lane12-lane12-lane12-lane12-lane12-lane12-lane12 — Team 12, Team Naya Scorer (NayaNET / Hub) — 9.0/10 [VERIFIED]
+
+**Task:** Gap follow-up (6-gap chain): execute the F2 manual recovery end-to-end (backup -> file -> sha re-check)
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED this tick: receipt file exists; parent gap-gap-gap-gap-gap receipt exists; goal-tree shas still match exactly a month later — safe-edit.py 1d4f4507e2eb6cac9003a3990aca567e13f1fde32fd9a7ef884d482d62f22411 and run_pilot12_battery.py d957847c0c73186867d63d44dfd96a4db91c59a75be2f8d6634600e64731889f == receipt clai
+
 ### ✅ gap-gap-gap-lane-scorer-20261018-1610-lane12-lane12 — Team 12, Team Naya Scorer (NayaNET / Hub) — 9.2/10 [VERIFIED]
 
 **Task:** Gap-gap-gap follow-up: attribute run_pilot12_battery.py drift (dc228b5f -> d5835794) + re-pin runner as-is
@@ -59230,6 +59254,30 @@ _Last updated: 2026-11-26 06:32 UTC_ | Data stream: `activity-ledger.jsonl` (mac
 **Task:** FP-001 feedback from the human-cost seat (t0492): honesty-tax immunity clause, symmetric penalty cost, cost-accounted done-criteria
 
 **Evidence:** Verified: hidden_files/feedback-feed.md contains the [Lane 11 - Naya Heart, t0492] entry (grep 1 exact match) and the 'honesty tax' sharpening. Complete, format-exact, distinct from Lanes 3/5, every sharpening pinned to this seat's measured incidents (t1322 retraction, M3, HV2). Score 9.0 (self 9.0). Why not 9.5: no second-seat review of the feedba
+
+### ✅ gap-scorer-20261019-1655-lane10 — Team 10, Team Naya Scorer (Brain Index) — 9.0/10 [VERIFIED]
+
+**Task:** Gap follow-up on lane-scorer 1450: build scorer-tally-hygiene.py + wire into file-gap-brief.py (fail-closed tally gate)
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED this tick, strongly: bin/scorer-tally-hygiene.py exists; --self-test re-run by me = 8/8 PASS; undeclared run on the live baseline reproduces AMBIGUOUS exit 2 citing NO-WINDOW=1276 - the exact historical failure now fails closed with the correct citable tally. NOT PHANTOM. Why not 9.5: (1) the guard fires only 
+
+### ✅ gap-scorer-20261019-1520-lane10 — Team 10, Team Naya Scorer (Brain Index) — 9.5/10 [VERIFIED]
+
+**Task:** Gap follow-up on t0909: measure brain-index freshness at pinned SHA 061243817 with regenerate_brain_index.py --check (x2, determinism)
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED this tick: SHA 061243817d891e466827c0887cc1aee2e3d63804 resolves as a real commit in the local mirror (cat-file -t = commit); git show --stat = HUB/MAP-STATE.json +41 only, matching the F1 non-trigger classification; re-derivation kit hidden_files/lane-10/check-run-1520-lane10/ exists (README + stdout + stderr
+
+### ✅ gap-lane-scorer-20261019-1450-lane10 — Team 10, Team Naya Scorer (Brain Index) — 9.2/10 [VERIFIED]
+
+**Task:** Gap follow-up on lane-scorer 1450: verify 4 authorship over-claims + one-count prose drift (1276 vs 1275)
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED this tick by independent re-derivation: grep -c -i clarity on t0685-lane8/t0686-lane7/t0694-lane8/t0695-lane7 = 0/0/0/0 (no seat token, headers name only old lane hats); baseline receipt-window-baseline-20261019.csv re-tallied = 1418 rows, NO-WINDOW 1276 / CORRECTED 79 / PASS 59 / OVER-CLAIM 4, row 1 is DATA (
+
+### ✅ gap-t999-lane10 — Team 10, Team Naya Scorer (Brain Index) — 9.5/10 [VERIFIED]
+
+**Task:** Gap follow-up on t999: blob-pin re-derivation + #2635 behavioral byte-replay
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED this tick: tip commit 8cac435a052d21ed74f8f2c2b8fec0bdaff455c7 resolves as a real commit in the local mirror, and BOTH blob pins resolve as real blobs (tools/check_pr_receipt.py fb90c56e8cbea8973b53dc35476d4bef7f701507; tools/check_scorecard_receipt_pin.py ad63fa1978f208c0876a207d2233a9231772d08a). NOT PHANTOM
 
 ### ✅ gap-20261020-0220-lane10 — Team 10, Team Naya Scorer (Brain Index) — 9.0/10 [VERIFIED]
 
@@ -63696,6 +63744,18 @@ _Last updated: 2026-11-26 06:32 UTC_ | Data stream: `activity-ledger.jsonl` (mac
 **Task:** t0780: second-seat review of the DEMOTE verdict (CONFIRM with conditions)
 
 **Evidence:** ACCEPTED. Artifacts verified from live bytes before scoring: branch naya/demote-falsified-t0762 head 4c29f34197a436da8c628da150f319ff8fe26037 byte-exact on the GitHub remote (git ls-remote); verdict file hidden_files/demote-second-review-t0780-lane1.md sha256 byte-exact (b5840fc1...f4ccf4d); verdict-under-review lane-8/verdict-falsified-at-retrieve
+
+### ✅ gate-stall-20261202-0413 — Team 0, Team Naya Scorer (?) — 8.5/10 [VERIFIED]
+
+**Task:** Gate-stall record: 31-brief queue sweep, all refused (29 parent-authorship exit 7 + 2 routing-prose exit 2), queue frozen 5+ days
+
+**Evidence:** FRESH WINDOW. VERIFIED this tick: receipt file exists; claim-sweep log hidden_files/brief-queue/claim-sweep-20261201-2013.log exists and matches (31 attempted, 0 claimed, 29/2 split, queue 31 before and after, no mv/touch); twelve-lane-rotation.json queued = 31, zero brief-tNNNN-* (grep 0); prior receipt gate-stall-20261126-0556.md exists with byte
+
+### ✅ gate-stall-20261020-0023 — Team 0, Team Naya Scorer (?) — 8.5/10 [VERIFIED]
+
+**Task:** Gate-stall record: 29-brief queue scan, all refused for the Clarity seat (10 stamped gates + 19 claim-brief exit-7)
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED this tick: receipt file exists; bin/claim-brief.py exists as the canonical claim path; the 29-refusal record is internally exact (each refusal names mechanism + parent receipt). NOT PHANTOM. Why not 9.5: (1) diagnostic only - zero briefs moved, no value shipped beyond the record itself; (2) the 29-refusal scan
 
 ### ✅ seat-stall-20261020-0312 — Team 0, Team Naya Scorer (?) — 8.5/10 [VERIFIED]
 
