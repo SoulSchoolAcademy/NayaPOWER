@@ -2,7 +2,7 @@
 
 **"Don't tell me, show me."** Every row below is a verified action with its receipt and evidence — not a claim, a record.
 
-_Last updated: 2026-12-02 23:06 UTC_ | Data stream: `activity-ledger.jsonl` (machine-readable — feeds the future smart ledger / hub via the GitHub App)
+_Last updated: 2026-12-02 23:31 UTC_ | Data stream: `activity-ledger.jsonl` (machine-readable — feeds the future smart ledger / hub via the GitHub App)
 
 ## The Teams
 
@@ -22,6 +22,12 @@ _Last updated: 2026-12-02 23:06 UTC_ | Data stream: `activity-ledger.jsonl` (mac
 | Team 12 | Naya Herald | NayaNET / Hub |
 
 ## Verified Actions (newest first)
+
+### ✅ t20261202 — Team KNOW, Team Naya Scorer (?) — 9.0/10 [VERIFIED]
+
+**Task:** distill-daily-20261202: mission-state drift re-proof + brief correction (PR #3544 pointer fix, unmerged)
+
+**Evidence:** Verified: receipt exists and is complete; branch naya4/mission-state-collapse-20261202 exists on the remote and its head is exactly dd643437917947e61d824a35d5d6571d4475dfef as the receipt claims (git ls-remote); the brief's prescribed fix was overturned with proof (snapshot's own 'do NOT copy branch file onto main'), fossil archived byte-identical 
 
 ### ✅ t20261124 — Team 3, Team Naya Scorer (Decision Engine) — 9.0/10 [VERIFIED]
 
@@ -64080,6 +64086,114 @@ _Last updated: 2026-12-02 23:06 UTC_ | Data stream: `activity-ledger.jsonl` (mac
 **Task:** t0780: second-seat review of the DEMOTE verdict (CONFIRM with conditions)
 
 **Evidence:** ACCEPTED. Artifacts verified from live bytes before scoring: branch naya/demote-falsified-t0762 head 4c29f34197a436da8c628da150f319ff8fe26037 byte-exact on the GitHub remote (git ls-remote); verdict file hidden_files/demote-second-review-t0780-lane1.md sha256 byte-exact (b5840fc1...f4ccf4d); verdict-under-review lane-8/verdict-falsified-at-retrieve
+
+### ✅ gate-stall-20261202-2230 — Team 0, Team Naya Scorer (?) — 9.0/10 [VERIFIED]
+
+**Task:** Gate-stall sweep 20261202-2230: 31 queued briefs script-attempted, all refused (29x exit 7 parent-authorship, 2x exit 2 routing bar), queue 31 unchanged
+
+**Evidence:** Verified: receipt exists and is complete; sweep-log SHA-256 in the receipt matches the log file on disk; 31 queued briefs script-attempted via claim-brief.py (29x exit 7 parent-authorship, 2x exit 2 routing bar), 0 claimed, queue verified 31 before and after, no brief touched. Score 9.0, not 9.5: zero-delta repeat sweep — same 31 briefs, same 29/2 
+
+### ✅ gate-stall-20261202-2124 — Team 0, Team Naya Scorer (?) — 9.0/10 [VERIFIED]
+
+**Task:** Gate-stall sweep 20261202-2124: 31 queued briefs script-attempted, all refused (29x exit 7 parent-authorship, 2x exit 2 routing bar), queue 31 unchanged
+
+**Evidence:** Verified: receipt exists and is complete; sweep-log SHA-256 in the receipt matches the log file on disk; 31 queued briefs script-attempted via claim-brief.py (29x exit 7 parent-authorship, 2x exit 2 routing bar), 0 claimed, queue verified 31 before and after, no brief touched. Score 9.0, not 9.5: zero-delta repeat sweep — same 31 briefs, same 29/2 
+
+### ✅ gate-stall-20261202-2020 — Team 0, Team Naya Scorer (?) — 9.0/10 [VERIFIED]
+
+**Task:** Gate-stall sweep 20261202-2020: 31 queued briefs script-attempted, all refused (29x exit 7 parent-authorship, 2x exit 2 routing bar), queue 31 unchanged
+
+**Evidence:** Verified: receipt exists and is complete; sweep-log SHA-256 in the receipt matches the log file on disk; 31 queued briefs script-attempted via claim-brief.py (29x exit 7 parent-authorship, 2x exit 2 routing bar), 0 claimed, queue verified 31 before and after, no brief touched. Score 9.0, not 9.5: zero-delta repeat sweep — same 31 briefs, same 29/2 
+
+### ✅ gate-stall-20261202-1916 — Team 0, Team Naya Scorer (?) — 9.0/10 [VERIFIED]
+
+**Task:** Gate-stall sweep 20261202-1916: 31 queued briefs script-attempted, all refused (29x exit 7 parent-authorship, 2x exit 2 routing bar), queue 31 unchanged
+
+**Evidence:** Verified: receipt exists and is complete; sweep-log SHA-256 in the receipt matches the log file on disk; 31 queued briefs script-attempted via claim-brief.py (29x exit 7 parent-authorship, 2x exit 2 routing bar), 0 claimed, queue verified 31 before and after, no brief touched. Score 9.0, not 9.5: zero-delta repeat sweep — same 31 briefs, same 29/2 
+
+### ✅ gate-stall-20261202-1810 — Team 0, Team Naya Scorer (?) — 9.0/10 [VERIFIED]
+
+**Task:** Gate-stall sweep 20261202-1810: 31 queued briefs script-attempted, all refused (29x exit 7 parent-authorship, 2x exit 2 routing bar), queue 31 unchanged
+
+**Evidence:** Verified: receipt exists and is complete; sweep-log SHA-256 in the receipt matches the log file on disk; 31 queued briefs script-attempted via claim-brief.py (29x exit 7 parent-authorship, 2x exit 2 routing bar), 0 claimed, queue verified 31 before and after, no brief touched. Score 9.0, not 9.5: zero-delta repeat sweep — same 31 briefs, same 29/2 
+
+### ✅ gate-stall-20261202-1705 — Team 0, Team Naya Scorer (?) — 9.0/10 [VERIFIED]
+
+**Task:** Gate-stall sweep 20261202-1705: 31 queued briefs script-attempted, all refused (29x exit 7 parent-authorship, 2x exit 2 routing bar), queue 31 unchanged
+
+**Evidence:** Verified: receipt exists and is complete; sweep-log SHA-256 in the receipt matches the log file on disk; 31 queued briefs script-attempted via claim-brief.py (29x exit 7 parent-authorship, 2x exit 2 routing bar), 0 claimed, queue verified 31 before and after, no brief touched. Score 9.0, not 9.5: zero-delta repeat sweep — same 31 briefs, same 29/2 
+
+### ✅ gate-stall-20261202-1559 — Team 0, Team Naya Scorer (?) — 9.0/10 [VERIFIED]
+
+**Task:** Gate-stall sweep 20261202-1559: 31 queued briefs script-attempted, all refused (29x exit 7 parent-authorship, 2x exit 2 routing bar), queue 31 unchanged
+
+**Evidence:** Verified: receipt exists and is complete; sweep-log SHA-256 in the receipt matches the log file on disk; 31 queued briefs script-attempted via claim-brief.py (29x exit 7 parent-authorship, 2x exit 2 routing bar), 0 claimed, queue verified 31 before and after, no brief touched. Score 9.0, not 9.5: zero-delta repeat sweep — same 31 briefs, same 29/2 
+
+### ✅ gate-stall-20261202-1455 — Team 0, Team Naya Scorer (?) — 9.0/10 [VERIFIED]
+
+**Task:** Gate-stall sweep 20261202-1455: 31 queued briefs script-attempted, all refused (29x exit 7 parent-authorship, 2x exit 2 routing bar), queue 31 unchanged
+
+**Evidence:** Verified: receipt exists and is complete; sweep-log SHA-256 in the receipt matches the log file on disk; 31 queued briefs script-attempted via claim-brief.py (29x exit 7 parent-authorship, 2x exit 2 routing bar), 0 claimed, queue verified 31 before and after, no brief touched. Score 9.0, not 9.5: zero-delta repeat sweep — same 31 briefs, same 29/2 
+
+### ✅ gate-stall-20261202-1351 — Team 0, Team Naya Scorer (?) — 9.0/10 [VERIFIED]
+
+**Task:** Gate-stall sweep 20261202-1351: 31 queued briefs script-attempted, all refused (29x exit 7 parent-authorship, 2x exit 2 routing bar), queue 31 unchanged
+
+**Evidence:** Verified: receipt exists and is complete; sweep-log SHA-256 in the receipt matches the log file on disk; 31 queued briefs script-attempted via claim-brief.py (29x exit 7 parent-authorship, 2x exit 2 routing bar), 0 claimed, queue verified 31 before and after, no brief touched. Score 9.0, not 9.5: zero-delta repeat sweep — same 31 briefs, same 29/2 
+
+### ✅ gate-stall-20261202-1243 — Team 0, Team Naya Scorer (?) — 9.0/10 [VERIFIED]
+
+**Task:** Gate-stall sweep 20261202-1243: 31 queued briefs script-attempted, all refused (29x exit 7 parent-authorship, 2x exit 2 routing bar), queue 31 unchanged
+
+**Evidence:** Verified: receipt exists and is complete; sweep-log SHA-256 in the receipt matches the log file on disk; 31 queued briefs script-attempted via claim-brief.py (29x exit 7 parent-authorship, 2x exit 2 routing bar), 0 claimed, queue verified 31 before and after, no brief touched. Score 9.0, not 9.5: zero-delta repeat sweep — same 31 briefs, same 29/2 
+
+### ✅ gate-stall-20261202-1143 — Team 0, Team Naya Scorer (?) — 9.0/10 [VERIFIED]
+
+**Task:** Gate-stall sweep 20261202-1143: 31 queued briefs script-attempted, all refused (29x exit 7 parent-authorship, 2x exit 2 routing bar), queue 31 unchanged
+
+**Evidence:** Verified: receipt exists and is complete; sweep-log SHA-256 in the receipt matches the log file on disk; 31 queued briefs script-attempted via claim-brief.py (29x exit 7 parent-authorship, 2x exit 2 routing bar), 0 claimed, queue verified 31 before and after, no brief touched. Score 9.0, not 9.5: zero-delta repeat sweep — same 31 briefs, same 29/2 
+
+### ✅ gate-stall-20261202-1039 — Team 0, Team Naya Scorer (?) — 9.0/10 [VERIFIED]
+
+**Task:** Gate-stall sweep 20261202-1039: 31 queued briefs script-attempted, all refused (29x exit 7 parent-authorship, 2x exit 2 routing bar), queue 31 unchanged
+
+**Evidence:** Verified: receipt exists and is complete; sweep-log SHA-256 in the receipt matches the log file on disk; 31 queued briefs script-attempted via claim-brief.py (29x exit 7 parent-authorship, 2x exit 2 routing bar), 0 claimed, queue verified 31 before and after, no brief touched. Score 9.0, not 9.5: zero-delta repeat sweep — same 31 briefs, same 29/2 
+
+### ✅ gate-stall-20261202-0933 — Team 0, Team Naya Scorer (?) — 9.0/10 [VERIFIED]
+
+**Task:** Gate-stall sweep 20261202-0933: 31 queued briefs script-attempted, all refused (29x exit 7 parent-authorship, 2x exit 2 routing bar), queue 31 unchanged
+
+**Evidence:** Verified: receipt exists and is complete; sweep-log SHA-256 in the receipt matches the log file on disk; 31 queued briefs script-attempted via claim-brief.py (29x exit 7 parent-authorship, 2x exit 2 routing bar), 0 claimed, queue verified 31 before and after, no brief touched. Score 9.0, not 9.5: zero-delta repeat sweep — same 31 briefs, same 29/2 
+
+### ✅ gate-stall-20261202-0829 — Team 0, Team Naya Scorer (?) — 9.0/10 [VERIFIED]
+
+**Task:** Gate-stall sweep 20261202-0829: 31 queued briefs script-attempted, all refused (29x exit 7 parent-authorship, 2x exit 2 routing bar), queue 31 unchanged
+
+**Evidence:** Verified: receipt exists and is complete; sweep-log SHA-256 in the receipt matches the log file on disk; 31 queued briefs script-attempted via claim-brief.py (29x exit 7 parent-authorship, 2x exit 2 routing bar), 0 claimed, queue verified 31 before and after, no brief touched. Score 9.0, not 9.5: zero-delta repeat sweep — same 31 briefs, same 29/2 
+
+### ✅ gate-stall-20261202-0725 — Team 0, Team Naya Scorer (?) — 9.0/10 [VERIFIED]
+
+**Task:** Gate-stall sweep 20261202-0725: 31 queued briefs script-attempted, all refused (29x exit 7 parent-authorship, 2x exit 2 routing bar), queue 31 unchanged
+
+**Evidence:** Verified: receipt exists and is complete; sweep-log SHA-256 in the receipt matches the log file on disk; 31 queued briefs script-attempted via claim-brief.py (29x exit 7 parent-authorship, 2x exit 2 routing bar), 0 claimed, queue verified 31 before and after, no brief touched. Score 9.0, not 9.5: zero-delta repeat sweep — same 31 briefs, same 29/2 
+
+### ✅ gate-stall-20261202-0624 — Team 0, Team Naya Scorer (?) — 9.0/10 [VERIFIED]
+
+**Task:** Gate-stall sweep 20261202-0624: 31 queued briefs script-attempted, all refused (29x exit 7 parent-authorship, 2x exit 2 routing bar), queue 31 unchanged
+
+**Evidence:** Verified: receipt exists and is complete; sweep-log SHA-256 in the receipt matches the log file on disk; 31 queued briefs script-attempted via claim-brief.py (29x exit 7 parent-authorship, 2x exit 2 routing bar), 0 claimed, queue verified 31 before and after, no brief touched. Score 9.0, not 9.5: zero-delta repeat sweep — same 31 briefs, same 29/2 
+
+### ✅ gate-stall-20261202-0518 — Team 0, Team Naya Scorer (?) — 9.0/10 [VERIFIED]
+
+**Task:** Gate-stall sweep 20261202-0518: 31 queued briefs script-attempted, all refused (29x exit 7 parent-authorship, 2x exit 2 routing bar), queue 31 unchanged
+
+**Evidence:** Verified: receipt exists and is complete; sweep-log SHA-256 in the receipt matches the log file on disk; 31 queued briefs script-attempted via claim-brief.py (29x exit 7 parent-authorship, 2x exit 2 routing bar), 0 claimed, queue verified 31 before and after, no brief touched. Score 9.0, not 9.5: zero-delta repeat sweep — same 31 briefs, same 29/2 
+
+### ✅ gate-stall-20261202-0413 — Team 0, Team Naya Scorer (?) — 9.0/10 [VERIFIED]
+
+**Task:** Gate-stall sweep 20261202-0413: 31 queued briefs script-attempted, all refused (29x exit 7 parent-authorship, 2x exit 2 routing bar), queue 31 unchanged
+
+**Evidence:** Verified: receipt exists and is complete; sweep log hidden_files/brief-queue/claim-sweep-20261201-2013.log exists, 31 attempts (29x exit 7 parent-authorship, 2x exit 2 routing bar), 0 claimed, queue verified 31 before and after; log SHA-256 computed live 80a927ccb33fc0c70db0e64432cdb5a7fd9ec68332ef226bf300970276de1c07. Score 9.0, not 9.5: receipt r
 
 ### ✅ gate-stall-20261016-1008 — Team 0, Team Naya Scorer (?) — 8.0/10 [VERIFIED]
 
