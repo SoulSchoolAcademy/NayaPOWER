@@ -1110,6 +1110,7 @@ function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className
         var time = el('span','ml-thread-time',''); time.textContent=timeAgo(t.ts); top.appendChild(time);
         mid.appendChild(top);
         var sj = el('span','ml-thread-subj',''); sj.textContent=t.subject; mid.appendChild(sj);
+        if(t.demo){ var smp = el('span','nm-sample-chip',''); smp.textContent='SAMPLE'; mid.appendChild(smp); } /* fix80: seeded mail is labelled SAMPLE */
         if(t.recur && t.recur.freq && t.recur.freq!=='once'){
           var rb = el('span','ml-recur','');
           var rlabels = {daily:'\u21bb DAILY', weekly:'\u21bb WEEKLY', monthly:'\u21bb MONTHLY'};
@@ -1215,6 +1216,7 @@ function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className
       var toKind = t.toKind==='space' ? 'space' : 'person';
 
       var sj = el('h2','ml-read-subj',''); sj.textContent=t.subject; sj.tabIndex=-1; read.appendChild(sj);
+      if(t.demo){ var dchip = el('span','nm-sample-chip',''); dchip.textContent='SAMPLE'; read.appendChild(dchip); } /* fix80: seeded mail is labelled SAMPLE */
 
       var meta = el('div','ml-read-meta');
       var fav = el('span','ml-avatar sm','');
@@ -3092,11 +3094,16 @@ function nmLoadDMs(){
     (rows || []).forEach(function(r){
       var other = (r.from_alias === NM_ME) ? r.to_alias : r.from_alias;
       if(!other) return;
-      if(!byThread[r.thread_id]) byThread[r.thread_id] = { threadId:r.thread_id, with:other, last:r, count:0, unread:0, lastAt:r.sent_at, demo: !!r.demo, msgs:[] };
-      byThread[r.thread_id].count++;
-      byThread[r.thread_id].msgs.push(r);
-      if(r.sent_at > byThread[r.thread_id].lastAt) { byThread[r.thread_id].lastAt = r.sent_at; byThread[r.thread_id].last = r; }
-      if(r.to_alias === NM_ME && !r.read_at) byThread[r.thread_id].unread++;
+      /* fix80 (reproof G3): a row with no thread_id belongs to the
+         conversation between its two parties — never to one shared pile.
+         Group by correspondent pair so each conversation holds only its
+         own messages and is headed by its own correspondent. */
+      var tid = r.thread_id || ('pair:' + [r.from_alias, r.to_alias].sort().join('~'));
+      if(!byThread[tid]) byThread[tid] = { threadId:tid, with:other, last:r, count:0, unread:0, lastAt:r.sent_at, demo: !!r.demo, msgs:[] };
+      byThread[tid].count++;
+      byThread[tid].msgs.push(r);
+      if(r.sent_at > byThread[tid].lastAt) { byThread[tid].lastAt = r.sent_at; byThread[tid].last = r; }
+      if(r.to_alias === NM_ME && !r.read_at) byThread[tid].unread++;
     });
     Object.keys(byThread).forEach(function(k){ byThread[k].msgs.sort(function(a, b){ return Date.parse(a.sent_at || '') - Date.parse(b.sent_at || ''); }); });
     nmConvs = Object.keys(byThread).map(function(k){ return byThread[k]; });
@@ -3139,7 +3146,7 @@ function nmConvRows(){
     var tempo = (c.last && c.last.tempo) || 'chat';
     h += '<div class="nm-conv' + (nmSelectedConv === c.threadId ? ' sel' : '') + (c.unread ? ' unread' : '') + '" data-nm-conv="' + esc(c.threadId) + '">'
       + '<span class="nm-orb" data-jewel="sender" style="--cc:' + color + '">' + esc(String(c.with).charAt(0).toUpperCase()) + '</span>'
-      + '<div><div class="nm-conv-subj">' + (nmPins[c.threadId] ? '<span class="nm-pin-jewel" aria-hidden="true"></span> ' : '') + esc(nmName(c.with)) + '</div>'
+      + '<div><div class="nm-conv-subj">' + (nmPins[c.threadId] ? '<span class="nm-pin-jewel" aria-hidden="true"></span> ' : '') + esc(nmName(c.with)) + (c.demo ? '<span class="nm-sample-chip">SAMPLE</span>' : '') + '</div>' /* fix80: demo conversations are labelled SAMPLE */
       + '<div class="nm-conv-prev">' + esc(String((c.last && c.last.body) || '').slice(0, 80)) + '</div>'
       + '<div class="nm-conv-prev">' + nmTimeAgo(c.lastAt) + ' · <span class="nm-type-jewel" data-jewel="type-' + (tempo === 'mail' ? 'mail' : tempo === 'post' ? 'post' : 'chat') + '"></span>' + (c.unread ? ' · <b>' + c.unread + ' new</b>' : '') + '</div>'
       + '<div class="nm-acts"><button type="button" class="nm-act" data-jewel="chat" data-nm-dm="' + esc(c.with) + '" style="--ac:#0f52ba" aria-label="Message ' + esc(c.with) + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1L3 20l1-5.3A8.5 8.5 0 1 1 21 11.5z"/></svg></button>'
@@ -3165,7 +3172,7 @@ function nmReaderHtml(){
   var alias = nmSelectedPerson || (nmConvs.filter(function(c){ return c.threadId === nmSelectedConv; })[0] || {}).with;
   if(!alias) return '<h2>CONVERSATION</h2><p class="nm-note">Pick a person to begin.</p>';
   var color = nmColorFor(alias);
-  var conv = nmConvs.filter(function(c){ return c.threadId === nmSelectedConv; })[0];
+  var conv = nmConvs.filter(function(c){ return c.threadId === nmSelectedConv; })[0] || nmConvs.filter(function(c){ return c.with === alias; })[0]; if(conv && !nmSelectedConv) nmSelectedConv = conv.threadId; /* fix80: body follows the person picked */
   var h = '<h2>' + esc(nmName(alias)) + '</h2>'
     + '<div class="nm-reader-head"><button type="button" class="nm-orb" data-fx2-card="' + esc(alias) + '" data-jewel="sender" style="--cc:' + color + '" aria-label="Open contact card: ' + esc(nmName(alias)) + '">' + esc(String(alias).charAt(0).toUpperCase()) + '</button>'
     + '<div><div class="nm-person-name">' + esc(nmName(alias)) + '</div><div class="nm-person-sub">' + nmPresence(alias) + '</div></div>'
@@ -7265,6 +7272,7 @@ function fx8SweepReactions(){
   });
   qsa('#nmMsgList .nm-bubble, .nm-msg-list .nm-bubble').forEach(function(b){
     if(b.classList.contains('fx2-typing')) return;
+    if(b.closest('#nmMsgList')) return; /* fix80: ONE reaction treatment — the fx23/fx26 jewel row owns reactions on reader bubbles; fx8 appends no second Love/Like row here. */
     if(!b.querySelector('.fx8-reacts')){
       var key = b.getAttribute('data-nm-msg') || ('m' + Array.prototype.indexOf.call(b.parentNode.children, b));
       var row = document.createElement('div');
