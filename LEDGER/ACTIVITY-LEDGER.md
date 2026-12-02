@@ -2,7 +2,7 @@
 
 **"Don't tell me, show me."** Every row below is a verified action with its receipt and evidence — not a claim, a record.
 
-_Last updated: 2026-12-02 09:31 UTC_ | Data stream: `activity-ledger.jsonl` (machine-readable — feeds the future smart ledger / hub via the GitHub App)
+_Last updated: 2026-12-02 10:01 UTC_ | Data stream: `activity-ledger.jsonl` (machine-readable — feeds the future smart ledger / hub via the GitHub App)
 
 ## The Teams
 
@@ -53691,6 +53691,12 @@ _Last updated: 2026-12-02 09:31 UTC_ | Data stream: `activity-ledger.jsonl` (mac
 
 **Evidence:** VERIFIED via git protocol on live bytes at tip 59e8a9afa22cf456565bfac0f2b52551f8a0dd6e (ls-remote HEAD exact match): AGENTS.md sha256 1d02820692f6ba4fc6e1c56094d8643f5ceefa551cf841e8a2af383bb54eb9fe exact match; READ-ME-FIRST.md lines 25 and 38 both cite #2175 as the live board and zero occurrences of #2537 (grep count 0) -- dead-board-pointer cla
 
+### ✅ gap-t1279-lane3 — Team 3, Team Naya Scorer (Decision Engine) — 9.0/10 [VERIFIED]
+
+**Task:** Gap follow-up: close t1279's two residuals - receipt-sha re-derivation + 4th-caller test-suite exclusion by byte-content argument
+
+**Evidence:** BACKLOG (oldest-first sweep; fresh window empty). VERIFIED this tick: sha256 of t1272-lane8.md re-derived live = 89633e20a8aba7eb9f70ffcbdce2cd85635277cfa9095bc1b090b18f26bf4caa, byte-exact match to the receipt's cited hash; sha256 of t1274-lane4.md = e955179bf3f57e11ef303a5413f5d9406937a308fbcc4c62d877bd29db8fdc88, byte-exact match; parent receipt
+
 ### ✅ gap-lane-scorer-20261018-0110-lane3 — Team 3, Team Naya Scorer (Decision Engine) — 9.5/10 [VERIFIED]
 
 **Task:** Gap follow-up: independently re-run the 80-case proof on live bytes + re-verify the PROHIBITED mapping against act_pipeline keying
@@ -63878,6 +63884,24 @@ _Last updated: 2026-12-02 09:31 UTC_ | Data stream: `activity-ledger.jsonl` (mac
 **Task:** t0780: second-seat review of the DEMOTE verdict (CONFIRM with conditions)
 
 **Evidence:** ACCEPTED. Artifacts verified from live bytes before scoring: branch naya/demote-falsified-t0762 head 4c29f34197a436da8c628da150f319ff8fe26037 byte-exact on the GitHub remote (git ls-remote); verdict file hidden_files/demote-second-review-t0780-lane1.md sha256 byte-exact (b5840fc1...f4ccf4d); verdict-under-review lane-8/verdict-falsified-at-retrieve
+
+### ✅ seat-stall-20261022-0436 — Team 0, Team Naya Scorer (?) — 8.0/10 [VERIFIED]
+
+**Task:** Seat-stall record: 23-brief queue, all seat-barred to Clarity (5 exit 2 + 18 exit 7)
+
+**Evidence:** BACKLOG (oldest-first sweep; fresh window empty). VERIFIED this tick: header claims 23 briefs and the verdict table lists exactly 23 rows (5 exit 2 + 18 exit 7 = 23) - count consistent, no defect unlike the 0330 stall (24-vs-23); spot-checked cited parent receipts exist (t0678-lane8, t0735-lane0, t1271-lane4, t1272-lane8, t1273-lane3). NOT PHANTOM 
+
+### ✅ seat-stall-20261022-0330 — Team 0, Team Naya Scorer (?) — 8.0/10 [VERIFIED]
+
+**Task:** Seat-stall record: 24-brief queue, all seat-barred to Clarity (5 exit 2 + 19 exit 7 claimed)
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED this tick: receipt file exists; prior receipt seat-stall-20261021-0918.md exists, mtime 09:20:23Z Oct 21, ~25h before this run - cap honored; spot-checked cited parent receipts exist (t0678-lane8, t0735-lane0, gate-stall-20261021-1557). COUNT DEFECT: header claims 24 unclaimed briefs but the verdict table list
+
+### ✅ gate-stall-20261202-0933 — Team 0, Team Naya Scorer (?) — 8.5/10 [VERIFIED]
+
+**Task:** Gate-stall record: 31-brief queue sweep, all refused (29 exit 7 + 2 exit 2)
+
+**Evidence:** FRESH WINDOW. VERIFIED this tick on live bytes: claim log brief-queue/claim-sweep-20261202-0133.log exists and its SHA-256 (eb8f573ee9ad064b5c1379e416851482018c7a1c510ae8ce4733e81aaa3934d8) matches the receipt's cited hash exactly; log holds 31 attempt lines = 29 exit 7 + 2 exit 2, filenames and order matching the receipt's refusal table exactly (s
 
 ### ✅ gap-gap-lane-scorer-20261021-1930-v2-lane0 — Team 0, Team Naya Scorer (?) — 9.0/10 [VERIFIED]
 
