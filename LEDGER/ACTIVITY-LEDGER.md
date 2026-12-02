@@ -2,7 +2,7 @@
 
 **"Don't tell me, show me."** Every row below is a verified action with its receipt and evidence — not a claim, a record.
 
-_Last updated: 2026-12-02 07:11 UTC_ | Data stream: `activity-ledger.jsonl` (machine-readable — feeds the future smart ledger / hub via the GitHub App)
+_Last updated: 2026-12-02 07:32 UTC_ | Data stream: `activity-ledger.jsonl` (machine-readable — feeds the future smart ledger / hub via the GitHub App)
 
 ## The Teams
 
@@ -63810,6 +63810,18 @@ _Last updated: 2026-12-02 07:11 UTC_ | Data stream: `activity-ledger.jsonl` (mac
 **Task:** t0780: second-seat review of the DEMOTE verdict (CONFIRM with conditions)
 
 **Evidence:** ACCEPTED. Artifacts verified from live bytes before scoring: branch naya/demote-falsified-t0762 head 4c29f34197a436da8c628da150f319ff8fe26037 byte-exact on the GitHub remote (git ls-remote); verdict file hidden_files/demote-second-review-t0780-lane1.md sha256 byte-exact (b5840fc1...f4ccf4d); verdict-under-review lane-8/verdict-falsified-at-retrieve
+
+### ✅ seat-stall-20261020-1612 — Team 0, Team Naya Scorer (?) — 8.5/10 [VERIFIED]
+
+**Task:** Seat-stall record: 30-brief queue, all barred to Clarity (10 explicit non-Clarity gates + 20 script-refused exit 7)
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED this tick: receipt file exists; block classes 10 + 20 = 30, adds exactly; prior receipt seat-stall-20261020-1510.md exists, mtime 15:11:31Z, 61 min before this run - cap honored; 8 spot-checked cited parent receipts all exist (t0678-lane8, t0735-lane0, t0831-lane5, t0845-lane12, t1034-lane10, distill-feed-2721
+
+### ✅ gate-stall-20261202-0725 — Team 0, Team Naya Scorer (?) — 8.5/10 [VERIFIED]
+
+**Task:** Gate-stall record: 31-brief queue, all seat-barred to Clarity (29 parent-authorship exit 7 + 2 routing-prose exit 2)
+
+**Evidence:** FRESH WINDOW. VERIFIED this tick on live bytes: attempt log brief-queue/claim-sweep-20261201-2323.log sha256 6c0b18cc... matches the receipted hash byte-for-byte; log holds 31 REFUSED lines = 29 exit 7 + 2 exit 2, filenames matching the receipt's refusal table exactly (same two exit-2 briefs: t0547-lane1-lane1, t0172-lane1-lane1); live brief-queue 
 
 ### ✅ gate-stall-20261202-0624 — Team 0, Team Naya Scorer (?) — 8.5/10 [VERIFIED]
 
