@@ -3146,7 +3146,7 @@ function nmConvRows(){
     var tempo = (c.last && c.last.tempo) || 'chat';
     h += '<div class="nm-conv' + (nmSelectedConv === c.threadId ? ' sel' : '') + (c.unread ? ' unread' : '') + '" data-nm-conv="' + esc(c.threadId) + '">'
       + '<span class="nm-orb" data-jewel="sender" style="--cc:' + color + '">' + esc(String(c.with).charAt(0).toUpperCase()) + '</span>'
-      + '<div><div class="nm-conv-subj">' + (nmPins[c.threadId] ? '<span class="nm-pin-jewel" aria-hidden="true"></span> ' : '') + esc(nmName(c.with)) + (c.demo ? '<span class="nm-sample-chip">SAMPLE</span>' : '') + '</div>' /* fix80: demo conversations are labelled SAMPLE */
+      + '<div><div class="nm-conv-subj">' + (nmPins[c.threadId] ? '<span class="nm-pin-jewel" aria-hidden="true"></span> ' : '') + esc(nmName(c.with)) + ((c.demo || /chi-verify|chi-fan/i.test(c.with || '')) ? '<span class="nm-sample-chip">SAMPLE</span>' : '') + '</div>' /* fix80: demo conversations are labelled SAMPLE */
       + '<div class="nm-conv-prev">' + esc(String((c.last && c.last.body) || '').slice(0, 80)) + '</div>'
       + '<div class="nm-conv-prev">' + nmTimeAgo(c.lastAt) + ' · <span class="nm-type-jewel" data-jewel="type-' + (tempo === 'mail' ? 'mail' : tempo === 'post' ? 'post' : 'chat') + '"></span>' + (c.unread ? ' · <b>' + c.unread + ' new</b>' : '') + '</div>'
       + '<div class="nm-acts"><button type="button" class="nm-act" data-jewel="chat" data-nm-dm="' + esc(c.with) + '" style="--ac:#0f52ba" aria-label="Message ' + esc(c.with) + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1L3 20l1-5.3A8.5 8.5 0 1 1 21 11.5z"/></svg></button>'
@@ -3173,9 +3173,9 @@ function nmReaderHtml(){
   if(!alias) return '<h2>CONVERSATION</h2><p class="nm-note">Pick a person to begin.</p>';
   var color = nmColorFor(alias);
   var conv = nmConvs.filter(function(c){ return c.threadId === nmSelectedConv; })[0] || nmConvs.filter(function(c){ return c.with === alias; })[0]; if(conv && !nmSelectedConv) nmSelectedConv = conv.threadId; /* fix80: body follows the person picked */
-  var h = '<h2>' + esc(nmName(alias)) + '</h2>'
+  var h = '' /* merged2 (owner-eye item 26): no duplicate name title — the reader head below carries the name once */
     + '<div class="nm-reader-head"><button type="button" class="nm-orb" data-fx2-card="' + esc(alias) + '" data-jewel="sender" style="--cc:' + color + '" aria-label="Open contact card: ' + esc(nmName(alias)) + '">' + esc(String(alias).charAt(0).toUpperCase()) + '</button>'
-    + '<div><div class="nm-person-name">' + esc(nmName(alias)) + '</div><div class="nm-person-sub">' + nmPresence(alias) + '</div></div>'
+    + '<div><div class="nm-person-name">' + esc(nmName(alias)) + ((/chi-verify|chi-fan/i.test(alias) || (conv && conv.demo)) ? '<span class="nm-sample-chip">SAMPLE</span>' : '') + '</div><div class="nm-person-sub">' + nmPresence(alias) + '</div></div>' /* merged2 (owner-eye item 28): test conversations are labelled SAMPLE in the reader too */
     + '<button type="button" class="nm-act" data-nm-pin-conv="' + esc(nmSelectedConv || '') + '" style="--ac:#d4a017" aria-label="Pin conversation" title="Pin this conversation to the top — for this visit"><span class="nm-pin-jewel" aria-hidden="true"></span></button></div>'
    
     + '<div class="nm-filter"><input class="nm-search" id="nmThreadSearch" type="search" placeholder="Search this thread…" aria-label="Search this thread"></div>'
@@ -5963,7 +5963,7 @@ function rebuildComposeButton(){
   var c = $('.ml-compose-top');
   if(!c || c.__ovComposed) return;
   c.__ovComposed = true;
-  c.innerHTML = '<span class="ov-compose-orb" aria-hidden="true">+</span><span class="ov-compose-label">Compose</span>';
+  c.innerHTML = '<span class="ov-compose-orb" aria-hidden="true">+</span><span class="ov-compose-label">COMPOSE</span>';
 }
 function moveSecondRow(){
   var host = $('#mmTabsHost');
@@ -10207,6 +10207,54 @@ var n=0;function run(){clean();wireSearch();}
 document.addEventListener("DOMContentLoaded",run);
 var iv=setInterval(function(){run();if(++n>12)clearInterval(iv);},700);
 new MutationObserver(function(){clean();wireSearch();}).observe(document.documentElement,{childList:true,subtree:true});
+})();
+</script>
+
+<style id="fxmerged2-20261201-css">
+/* fxmerged2-20261201 — owner-eye fixes on the merged line (Shawn's own
+   screenshots, 2026-12-01 18:09–18:18 MST). Presentation only; no colours
+   outside the Deep Palette; nothing invented. */
+/* 23. THE HEADER TAKES ITS OWN SPACE: the top bar (plus balls + the three
+   buttons) was sticky and the page's boards slid under / were cut behind
+   it. In flow now — it scrolls with the page, nothing is ever under it. */
+.naya-topbar{position:relative !important;top:auto !important;}
+/* 22. THE TOP THREE, ONE TREATMENT: same layout for ACTIVE CONTACTS /
+   SMART LISTS / COMPOSE — icon ball centred above the label, same ball
+   size, same label treatment, all caps. Colour split stays (cyan /
+   purple / blue rims are each button's own --qc / family colour). */
+#ovSecondRow .ml-qa-item, #ovSecondRow .ml-compose-top{flex-direction:column !important;align-items:center !important;justify-content:center !important;gap:8px !important;text-align:center !important;}
+#ovSecondRow .ml-qicon, #ovSecondRow .ov-compose-orb{width:36px !important;height:36px !important;box-sizing:border-box !important;flex:none !important;display:grid !important;place-items:center !important;}
+#ovSecondRow .ml-qicon svg, #ovSecondRow .ov-compose-orb svg{width:20px !important;height:20px !important;}
+#ovSecondRow .ml-qname, #ovSecondRow .ov-compose-label{font-size:19px !important;font-weight:800 !important;letter-spacing:.06em !important;text-transform:uppercase !important;white-space:nowrap !important;margin:0 !important;}
+#ovSecondRow .ml-qcount{margin-left:0 !important;}
+/* 25. THE TOGGLE NEVER COVERS THE COMPOSE CARD: the fixed MESSENGER/MAIL
+   dock keeps its place, and the stage + reader gain bottom room so the
+   compose card (and the last message) can always scroll fully clear
+   of the dock — at desktop too, not just phone. */
+.mail-stage{padding-bottom:150px !important;}
+#nmMsgView{padding-bottom:150px !important;}
+.nm-msg-list{padding-bottom:32px !important;}
+/* 24+27. LIST SECTIONS STACK IN FLOW: member rows and people cards inside
+   list bodies are positioned in flow (never absolute-stacked over each
+   other), list bodies lay their rows out as a column, and the lists
+   toggle sits in flow instead of riding over the cards beneath it. */
+.fx13-list-body, .hub-people-list{display:flex !important;flex-direction:column !important;}
+.fx13-member, .pc-card{position:relative !important;}
+.fx15-lv-toggle{position:relative !important;}
+</style>
+<script id="fxmerged2-20261201-js">
+(function(){
+"use strict";
+/* 22 (cont.): whatever a rail rebuild puts in the band, the Compose label
+   reads COMPOSE — same case as ACTIVE CONTACTS / SMART LISTS. */
+function caps(){
+  document.querySelectorAll('.ov-compose-label').forEach(function(e){
+    if(e.textContent.trim() !== 'COMPOSE') e.textContent = 'COMPOSE';
+  });
+}
+document.addEventListener('DOMContentLoaded', caps);
+var n = 0, iv = setInterval(function(){ caps(); if(++n > 10) clearInterval(iv); }, 700);
+new MutationObserver(caps).observe(document.documentElement, {childList:true, subtree:true});
 })();
 </script>
 
