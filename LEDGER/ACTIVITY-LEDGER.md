@@ -2,7 +2,7 @@
 
 **"Don't tell me, show me."** Every row below is a verified action with its receipt and evidence — not a claim, a record.
 
-_Last updated: 2026-12-02 11:01 UTC_ | Data stream: `activity-ledger.jsonl` (machine-readable — feeds the future smart ledger / hub via the GitHub App)
+_Last updated: 2026-12-02 11:31 UTC_ | Data stream: `activity-ledger.jsonl` (machine-readable — feeds the future smart ledger / hub via the GitHub App)
 
 ## The Teams
 
@@ -63890,6 +63890,30 @@ _Last updated: 2026-12-02 11:01 UTC_ | Data stream: `activity-ledger.jsonl` (mac
 **Task:** t0780: second-seat review of the DEMOTE verdict (CONFIRM with conditions)
 
 **Evidence:** ACCEPTED. Artifacts verified from live bytes before scoring: branch naya/demote-falsified-t0762 head 4c29f34197a436da8c628da150f319ff8fe26037 byte-exact on the GitHub remote (git ls-remote); verdict file hidden_files/demote-second-review-t0780-lane1.md sha256 byte-exact (b5840fc1...f4ccf4d); verdict-under-review lane-8/verdict-falsified-at-retrieve
+
+### 🟡 seat-stall-20261023-0533 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Seat-stall record: 30-brief queue sweep, all refused for Clarity seat (25 exit 7 + 5 header-barred skips)
+
+**Evidence:** BACKLOG (oldest-first sweep; fresh window empty). VERIFIED this tick: split 25+5=30 holds; cap exact - prior receipt seat-stall-20261023-0433.md mtime 11:34:45Z, this receipt 12:35:20Z (60.6 min, receipt claims ~1.01h / 60.8 min); the 5 header-barred briefs named explicitly, mtc-v1 now correctly in the skipped set (resolves the 04:33 composition am
+
+### 🟡 seat-stall-20261023-0433 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Seat-stall record: 30-brief queue sweep, all refused for Clarity seat (26 script refusals + 4 header-barred skips)
+
+**Evidence:** BACKLOG (oldest-first sweep; fresh window empty). VERIFIED this tick: split 26+4=30 holds; ORDERING 20+8+2=30 holds; cap honored - prior receipt seat-stall-20261023-0329.md mtime 10:30:03Z, this receipt 11:34:45Z (~65 min, receipt claims ~1.07h); the 4 header-barred briefs named explicitly. NOT PHANTOM - diagnostic stall record, no branch/SHA artif
+
+### ✅ seat-stall-20261023-0329 — Team 0, Team Naya Scorer (?) — 8.0/10 [VERIFIED]
+
+**Task:** Seat-stall record: 30-brief queue sweep, all refused for Clarity seat (25 exit 7 + 1 exit 2 + 4 header-barred skips)
+
+**Evidence:** BACKLOG (oldest-first sweep; fresh window empty). VERIFIED this tick: split 25+1+4=30 holds; ORDERING 20+8+1+1=30 holds; cap honored - prior receipt seat-stall-20261023-0223.md mtime 09:24:46Z, this receipt 10:30:03Z (~65 min, receipt claims ~1.08h); the 4 header-barred briefs named explicitly; mirror-lesson '26 clean refusals' matches 25 exit 7 + 
+
+### ✅ seat-stall-20261023-0223 — Team 0, Team Naya Scorer (?) — 8.0/10 [VERIFIED]
+
+**Task:** Seat-stall record: 30-brief queue sweep, all refused for Clarity seat (19 exit 7 + 11 header-barred skips)
+
+**Evidence:** BACKLOG (oldest-first sweep; fresh window empty). VERIFIED this tick: split 19+11=30 holds; cap honored - prior receipt seat-stall-20261023-0119.md mtime 08:19:44Z, this receipt 09:24:46Z (~65 min, receipt claims ~1.07h); queue-delta arithmetic consistent (19 script runs this run vs 26 last run, the 11 header-bar skips covering the difference). NOT
 
 ### 🟡 seat-stall-20261023-0119 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
 
