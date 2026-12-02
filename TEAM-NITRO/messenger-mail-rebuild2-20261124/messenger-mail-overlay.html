@@ -608,7 +608,7 @@ textarea.ml-input.mlx-body:focus{ border-color:var(--ml-blue); box-shadow:0 0 24
 </head><body>
 <div class="royal-frame" aria-hidden="true"></div>
 <!-- SIMPLE NAVIGATION - pure HTML, always works -->
-<div id="app"></div><script>
+<div id="app" class="btnset"></div><script>
 /* ===== Toast notifications (10-year Smart Mail) ===== */
 function showToast(msg, kind){
   var old = document.querySelector('.ml-toast-wrap');
@@ -10230,5 +10230,191 @@ new MutationObserver(caps).observe(document.documentElement, {childList:true, su
 .fx13-member{flex-wrap:wrap !important;row-gap:8px !important;}
 .fx13-member-name{white-space:nowrap !important;flex:1 1 auto !important;min-width:0 !important;}
 .fx15-member-acts{max-width:100% !important;}
+</style>
+<style id="fxp1-20261201-css">
+/* fxp1-20261201 — Mail Lane PRESENTATION P1 (foundations only).
+   Harvested from THE NAYA CODE — Naya_Code_Set__3.html (373,119 B, sha256 752c022f…)
+   per presentation-harvest-plan/HARVEST-PLAN.md §6 round P1. Spans land VERBATIM;
+   a checker re-runs the plan's extraction rule (sed line range | sha256sum) and must
+   get the listed fingerprint for each span in the built file.
+   C2: the presentation root is the ONE existing #app element, now class="btnset" —
+   the seam every scoped span (S6 today, S3-S9 in P2-P5) requires. No new host.
+   C3: colours route through THE-DEEP-PALETTE only. S21's bright :root values are
+   NOT harvested; the replacement vars below carry the Deep Palette mapping.
+   The bright derived shades inside the verbatim S1/S16 spans (--c-hi/--c-deep/
+   --c-rim/--c-glow defaults) are superseded INSIDE the root by the seam rules at
+   the end of this block (color-mix derivations of the deep hues, plan §4) — no
+   harvested byte is edited, and no bright value can reach a render in the root.
+   C9 FLAG (named, not absorbed): S16's a.pill rule carries a 15px font size —
+   under the Laws' 25/19/17 text scale. It is board furniture in the source span,
+   lands verbatim, matches NO element on this page today (census in the maker
+   report), and the seam rules at the end of this block raise any a.pill inside
+   the root to the 17px floor so the sub-scale size can never render here. */
+/* (a) S21 REPLACEMENT — Deep Palette :root mapping, scoped to the presentation
+   root (.btnset). Names follow S21's structure; values are THE-DEEP-PALETTE's
+   ten hues (plan §4 table). --bg/--ink/--ink-soft/--ink-dim keep S21's own
+   (already white/board-black) values. */
+.btnset{
+  color-scheme: dark;
+  --bg:#030304;
+  --ink:#ffffff;
+  --ink-soft:rgba(255,255,255,.94);
+  --ink-dim:rgba(255,255,255,.82);
+  --purple:#8e24aa; --indigo:#3f51b5; --cyan:#0e7490; --green:#07925f; --gold:#d4a017;
+  --blue:#0f52ba; --orange:#c2410c; --red:#c62828; --magenta:#a21caf; --violet:#6d28d9;
+}
+/* (b) Animation dependencies of the spans below, verbatim from __3 lines 80-82:
+   shimmer-sweep (used by S16 a.pill::after), @property --a + chase (used by
+   S1 .board::after). Fingerprints in the maker report. */
+  @keyframes shimmer-sweep{0%,80%{left:-90%}100%{left:170%}}
+  @property --a{syntax:"<angle>";initial-value:0deg;inherits:false}
+  @keyframes chase{to{--a:360deg}}
+/* (c) S16 — Ball family, verbatim from __3 lines 1150-1228 (sha256 d0c908b7…). */
+  .chain .sep{color:var(--ink-dim);font-size:18px}
+
+  nav.parts{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 6px}
+  /* THE ULTIMATE BUTTON — a mini-N: checkered aluminium rim (border-box
+     checker), deep obsidian face, jewel ball inside, light ONLY underneath
+     (box-shadow below the face, never a wash over the front), slow shimmer,
+     and the N press — pushes in, pushes back, glow flows underneath. */
+  a.pill{
+    position:relative;overflow:hidden;isolation:isolate;
+    display:inline-flex;align-items:center;gap:9px;
+    padding:8px 16px 8px 10px;border-radius:999px;text-decoration:none;
+    color:#fff;font-weight:700;font-size:15px;min-height:44px;
+    border:3px solid transparent;
+    background:
+      linear-gradient(145deg,#26262f 0%,#101016 55%,#060608 100%) padding-box,
+      conic-gradient(from 210deg, rgba(255,255,255,.30), rgba(255,255,255,0) 30%, rgba(255,255,255,.20) 55%, rgba(0,0,0,.38) 80%, rgba(255,255,255,.30)) border-box,
+      repeating-conic-gradient(from 0deg,#ccd0d7 0deg 3deg,#17181c 3deg 6deg) border-box;
+    box-shadow:0 10px 18px rgba(0,0,0,.8), 0 16px 28px -8px var(--c), inset 0 1px 0 rgba(255,255,255,.38), inset 0 -4px 8px rgba(0,0,0,.9), inset 2px 0 4px rgba(255,255,255,.10), inset -2px 0 4px rgba(0,0,0,.6);
+    transition:transform .16s ease, box-shadow .3s ease;
+  }
+  a.pill::after, a.open-link::after{
+    content:"";position:absolute;top:0;left:-90%;width:45%;height:100%;pointer-events:none;z-index:2;
+    background:linear-gradient(100deg, transparent, rgba(255,255,255,.28), transparent);
+    transform:skewX(-20deg); animation:shimmer-sweep 9.5s ease-in-out infinite;
+  }
+  nav.parts a.pill:nth-child(2)::after{animation-delay:1.6s}
+  nav.parts a.pill:nth-child(3)::after{animation-delay:3.2s}
+  nav.parts a.pill:nth-child(4)::after{animation-delay:4.8s}
+  nav.parts a.pill:nth-child(5)::after{animation-delay:6.4s}
+  nav.parts a.pill:nth-child(6)::after{animation-delay:8s}
+  a.pill:hover,a.pill:focus-visible{transform:translateY(-2px);box-shadow:0 14px 22px rgba(0,0,0,.85),0 20px 34px -6px var(--c), inset 0 1px 0 rgba(255,255,255,.42), inset 0 -4px 8px rgba(0,0,0,.9)}
+  a.pill:active{transform:translateY(3px) scale(.96);box-shadow:0 3px 8px rgba(0,0,0,.85),0 22px 38px -4px var(--c), inset 0 2px 6px rgba(0,0,0,.9), inset 0 -1px 2px rgba(255,255,255,.12);transition:transform .07s ease-out, box-shadow .12s ease}
+  .pill .dot{width:20px;height:20px}
+
+  .ball{
+    --cc:var(--c);
+    border-radius:50%;flex:none;display:grid;place-items:center;color:#fff;
+    font-family:"Marcellus",serif;position:relative;
+    background:
+      radial-gradient(circle at 32% 26%, rgba(255,255,255,.9) 0 7%, rgba(255,255,255,.22) 20%, transparent 46%),
+      radial-gradient(circle at 50% 58%, var(--c-hi) 0%, var(--c) 52%, var(--c-deep) 100%);
+    box-shadow:
+      inset 0 0 0 3px var(--c-rim),
+      inset -7px -9px 16px rgba(0,0,0,.65),
+      inset 5px 7px 12px rgba(255,255,255,.28),
+      0 10px 20px rgba(0,0,0,.75),
+      0 12px 24px var(--c-glow);
+    text-shadow:0 1px 3px rgba(0,0,0,.85);
+  }
+  /* big jewel balls carry the N's checkered aluminium rim */
+  .ball.big{width:72px;height:72px;font-size:32px;border:3px solid transparent;background:
+      radial-gradient(circle at 32% 26%, rgba(255,255,255,.9) 0 7%, rgba(255,255,255,.22) 20%, transparent 46%) padding-box,
+      radial-gradient(circle at 50% 58%, var(--c-hi) 0%, var(--c) 52%, var(--c-deep) 100%) padding-box,
+      repeating-conic-gradient(from 0deg,#eef0f3 0deg 7deg,#101114 7deg 14deg) border-box;
+    box-shadow:
+      inset -8px -10px 18px rgba(0,0,0,.6),
+      inset 5px 7px 12px rgba(255,255,255,.25),
+      0 12px 24px rgba(0,0,0,.8),
+      0 14px 28px var(--c-glow);}
+  .ball.dot{
+    width:20px;height:20px;font-size:0;flex:none;margin-top:2px;
+    box-shadow:
+      inset 0 0 0 2px var(--c-rim),
+      inset -3px -4px 7px rgba(0,0,0,.55),
+      inset 2px 3px 5px rgba(255,255,255,.25),
+      0 3px 7px rgba(0,0,0,.5),
+      0 0 10px rgba(255,255,255,.55);
+    transition:box-shadow .3s ease;
+  }
+  .ball.dot::before{inset:-4px}
+  .inner:hover .ball.dot, .inner.lit .ball.dot, .chain .ball.dot, nav.parts .ball.dot{
+    box-shadow:
+      inset 0 0 0 2px var(--c-rim),
+      inset -3px -4px 7px rgba(0,0,0,.55),
+      inset 2px 3px 5px rgba(255,255,255,.25),
+      0 3px 7px rgba(0,0,0,.5),
+      0 0 18px var(--c), 0 0 30px var(--c-glow);
+  }
+
+/* (d) S1 — Graphite board (outer), verbatim from __3 lines 1229-1273 (sha256 bb2efd03…). */
+  .board{
+    --c:var(--purple);--c-hi:#c99bf5;--c-deep:#4b2380;--c-rim:rgba(162,89,230,.6);--c-glow:rgba(162,89,230,.34);
+    position:relative;margin:26px 0;padding:26px 24px 24px;border-radius:20px;
+    /* DEEP OBSIDIAN GRAPHITE — near-black stone with brushed-metal grain:
+       fine vertical brushing, a diamond cross-hatch machined in, and a
+       dark 150deg fall from charcoal edge to pure obsidian foot. */
+    background:
+      repeating-linear-gradient(90deg, rgba(255,255,255,.038) 0 1px, transparent 1px 3px),
+      repeating-linear-gradient(45deg, rgba(255,255,255,.030) 0 2px, transparent 2px 5px),
+      repeating-linear-gradient(-45deg, rgba(0,0,0,.38) 0 2px, transparent 2px 5px),
+      linear-gradient(150deg,#1d1d24 0%,#0a0a0f 52%,#030304 100%);
+    border:1px solid rgba(255,255,255,.20);
+    box-shadow:0 24px 44px rgba(0,0,0,.85),0 10px 28px var(--c-glow),inset 0 1px 0 rgba(255,255,255,.30),inset 0 -1px 0 rgba(0,0,0,.92),inset 1px 0 0 rgba(255,255,255,.07),inset -1px 0 0 rgba(0,0,0,.6);
+    transition:transform .35s ease, box-shadow .35s ease;
+  }
+  /* FRONT light — the board's own colour washing in from the top-left */
+  .board::before{
+    content:"";position:absolute;inset:0;border-radius:20px;pointer-events:none;
+    background:
+      radial-gradient(460px 200px at 16% 0%, var(--c-glow), transparent 65%),
+      radial-gradient(300px 160px at 88% 100%, var(--c-glow), transparent 70%);
+    opacity:.55;transition:opacity .35s ease;
+  }
+  /* CHASING EDGE — light runs around the board's rim, like the Activation
+     boards. A conic segment masked to the border only; quiet at rest,
+     full when the board is hovered or scrolled alight. */
+  .board::after{
+    content:"";position:absolute;inset:-1px;border-radius:21px;padding:1.5px;pointer-events:none;
+    background:conic-gradient(from var(--a,0deg), transparent 0deg, transparent 60%, var(--c) 79%, rgba(255,255,255,.95) 87%, transparent 96%);
+    -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);mask-composite:exclude;
+    opacity:.45;animation:chase 8s linear infinite;transition:opacity .35s ease;
+  }
+  /* BACK light lives in the shadow: the colour pools BEHIND and UNDER the
+     board, so a lit board glows against the page, front and back. */
+  .board:hover,.board.lit{
+    transform:translateY(-5px);
+    box-shadow:0 34px 58px rgba(0,0,0,.9),0 20px 42px var(--c-glow),0 0 0 1px var(--c-rim),inset 0 1px 0 rgba(255,255,255,.38),inset 0 -1px 0 rgba(0,0,0,.92);
+  }
+  .board:hover::before,.board.lit::before{opacity:1}
+  .board:hover::after,.board.lit::after{opacity:1}
+  .board.indigo{--c:var(--indigo);--c-hi:#9aa7f5;--c-deep:#232a6e;--c-rim:rgba(91,110,225,.6);--c-glow:rgba(91,110,225,.36)}
+  .board.cyan{--c:var(--cyan);--c-hi:#9be9fa;--c-deep:#0d5a75;--c-rim:rgba(46,197,232,.6);--c-glow:rgba(46,197,232,.36)}
+  .board.green{--c:var(--green);--c-hi:#8df0cd;--c-deep:#065f43;--c-rim:rgba(31,191,143,.6);--c-glow:rgba(31,191,143,.36)}
+  .board.gold{--c:var(--gold);--c-hi:#ffd97a;--c-deep:#7a5203;--c-rim:rgba(240,180,41,.6);--c-glow:rgba(240,180,41,.36)}
+  .board.machine{--c:#ffffff;--c-hi:#ffffff;--c-deep:#3a3a44;--c-rim:rgba(255,255,255,.5);--c-glow:rgba(255,255,255,.20)}
+/* (e) S6 — Pill base, verbatim from __3 line 1437 (sha256 5ee6573a…). */
+  .btnset .pill{--c:#fff; --cg:rgba(255,255,255,.45); display:inline-flex; align-items:center; justify-content:center; gap:10px; cursor:pointer; background:linear-gradient(180deg, #121218 0%, #0a0a0e 48%, #050607 100%); color:#fff; border:1.5px solid var(--c); border-radius:999px; padding:10px 24px; font-size:17px; letter-spacing:.06em; box-shadow:0 10px 20px rgba(0,0,0,.8),0 0 20px var(--cg), inset 0 1px 0 rgba(255,255,255,.30), inset 0 -8px 14px rgba(0,0,0,.55); transition:transform .25s ease,box-shadow .25s ease; text-shadow:0 2px 0 rgba(0,0,0,.85); text-decoration:none}
+/* (f) P1 SEAM — Deep Palette routing overrides (plan §4 / C3). Scoped to the
+   presentation root; specificity (.btnset .board = 0,2,0) beats the verbatim
+   spans' own bright defaults (.board = 0,1,0) for every board/ball inside the
+   root, present and future. --c-hi/--c-deep are DERIVED from the deep hue by
+   color-mix (plan §4: shades derived, not new hexes); --c-rim/--c-glow are the
+   plan §4 table's rgba forms of the same deep hue. .machine keeps the source's
+   white identity. */
+.btnset .board{--c:var(--purple);--c-hi:color-mix(in srgb,var(--purple) 55%,#ffffff);--c-deep:color-mix(in srgb,var(--purple) 55%,#000000);--c-rim:rgba(142,36,170,.6);--c-glow:rgba(142,36,170,.34)}
+.btnset .board.indigo{--c:var(--indigo);--c-hi:color-mix(in srgb,var(--indigo) 55%,#ffffff);--c-deep:color-mix(in srgb,var(--indigo) 55%,#000000);--c-rim:rgba(63,81,181,.6);--c-glow:rgba(63,81,181,.36)}
+.btnset .board.cyan{--c:var(--cyan);--c-hi:color-mix(in srgb,var(--cyan) 55%,#ffffff);--c-deep:color-mix(in srgb,var(--cyan) 55%,#000000);--c-rim:rgba(14,116,144,.6);--c-glow:rgba(14,116,144,.36)}
+.btnset .board.green{--c:var(--green);--c-hi:color-mix(in srgb,var(--green) 55%,#ffffff);--c-deep:color-mix(in srgb,var(--green) 55%,#000000);--c-rim:rgba(7,146,95,.6);--c-glow:rgba(7,146,95,.36)}
+.btnset .board.gold{--c:var(--gold);--c-hi:color-mix(in srgb,var(--gold) 55%,#ffffff);--c-deep:color-mix(in srgb,var(--gold) 55%,#000000);--c-rim:rgba(212,160,23,.6);--c-glow:rgba(212,160,23,.36)}
+.btnset .board.machine{--c:#ffffff;--c-hi:#ffffff;--c-deep:color-mix(in srgb,#ffffff 55%,#000000);--c-rim:rgba(255,255,255,.5);--c-glow:rgba(255,255,255,.20)}
+.btnset .ball{--c:var(--purple);--c-hi:color-mix(in srgb,var(--purple) 55%,#ffffff);--c-deep:color-mix(in srgb,var(--purple) 55%,#000000);--c-rim:rgba(142,36,170,.6);--c-glow:rgba(142,36,170,.34)}
+/* C9 seam floor: S16's a.pill source size (15px) sits under the Laws' text scale;
+   inside the presentation root a pill renders at the 17px floor. The verbatim
+   span above is untouched (its fingerprint stands); this scoped rule is the
+   named seam fix, flagged in the maker report for the §11 pass. */
+.btnset a.pill{font-size:17px}
 </style>
 </body></html>
