@@ -11360,8 +11360,13 @@ function sections(){var out=builtInSections();var seen={};out.forEach(function(x
    says what is TRUE here: live for this visit, no server home yet. */
 function paintHonest(){
   var head=document.querySelector("#nmReader .nm-reader-head");
-  if(head&&!head.querySelector(".fxextra-honest")){
-    var p=document.createElement("p");p.className="fxextra-honest";p.textContent="Reactions and pins live for this visit only — they have no server home yet.";head.appendChild(p);
+  /* ADAPTATION A4 (declared): the source appended the line INSIDE the
+     reader head — on this line the head is a flex row, so the <p> became
+     a flex item pushed past the 390px edge (probe-proven: right edge
+     469 = the F2 build's scrollWidth 469 vs the base's 390). The line
+     sits directly UNDER the head instead, same words, same treatment. */
+  if(head&&head.parentNode&&!head.parentNode.querySelector(".fxextra-honest")){
+    var p=document.createElement("p");p.className="fxextra-honest";p.textContent="Reactions and pins live for this visit only — they have no server home yet.";head.parentNode.insertBefore(p,head.nextSibling);
   }
 }
 
