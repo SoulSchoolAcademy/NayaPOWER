@@ -2,7 +2,7 @@
 
 **"Don't tell me, show me."** Every row below is a verified action with its receipt and evidence — not a claim, a record.
 
-_Last updated: 2026-12-02 14:34 UTC_ | Data stream: `activity-ledger.jsonl` (machine-readable — feeds the future smart ledger / hub via the GitHub App)
+_Last updated: 2026-12-02 15:12 UTC_ | Data stream: `activity-ledger.jsonl` (machine-readable — feeds the future smart ledger / hub via the GitHub App)
 
 ## The Teams
 
@@ -63922,6 +63922,42 @@ _Last updated: 2026-12-02 14:34 UTC_ | Data stream: `activity-ledger.jsonl` (mac
 **Task:** t0780: second-seat review of the DEMOTE verdict (CONFIRM with conditions)
 
 **Evidence:** ACCEPTED. Artifacts verified from live bytes before scoring: branch naya/demote-falsified-t0762 head 4c29f34197a436da8c628da150f319ff8fe26037 byte-exact on the GitHub remote (git ls-remote); verdict file hidden_files/demote-second-review-t0780-lane1.md sha256 byte-exact (b5840fc1...f4ccf4d); verdict-under-review lane-8/verdict-falsified-at-retrieve
+
+### 🟡 gate-stall-20261202-1455 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Gate stall: 31-brief queue sweep, all refused (29x exit 7 parent-authorship, 2x exit 2 routing-barred); zero delta vs 13:51Z receipt
+
+**Evidence:** FRESH WINDOW (run 06:55 PST, receipt 14:55Z, ~5 min old). VERIFIED this tick: sweep log SHA-256 matches receipt exactly (c3896ed954ebead1cc813fdb8773a4b99bfb8d11d5dda16c1992b7645a89b8e8); log totals confirm 31 attempted, 0 claimed, 31 refused (29 x exit 7, 2 x exit 2) with queue 31 before and after, no mv/touch; per-brief log lines match the receip
+
+### 🟡 seat-stall-20261025-0745 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Seat stall: 21-brief queue sweep, all refused exit 7 parent-authorship; zero delta vs 06:44 receipt (sixth consecutive hourly stall)
+
+**Evidence:** BACKLOG (oldest-first sweep; fresh window empty). VERIFIED this tick: stall-cap timing holds - prior receipt seat-stall-20261025-0644.md mtime 13:44:30Z, this receipt 14:45:23Z (60.9 min, receipt claims ~61); queue identity holds - the same 21 briefs as the 02:33 receipt as a set (verified by extraction diff; only cosmetic ordering differs: the t15
+
+### 🟡 seat-stall-20261025-0644 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Seat stall: 21-brief queue sweep, all refused exit 7 parent-authorship; zero delta vs 05:43 receipt
+
+**Evidence:** BACKLOG (oldest-first sweep; fresh window empty). VERIFIED this tick: stall-cap timing holds - prior receipt seat-stall-20261025-0543.md mtime 12:43:47Z, this receipt 13:44:30Z (60.7 min, receipt claims ~61); queue identity holds - the same 21 briefs listed as the 02:33 receipt, byte-identical blocked-briefs list (verified by extraction diff). NOT 
+
+### 🟡 seat-stall-20261025-0543 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Seat stall: 21-brief queue sweep, all refused exit 7 parent-authorship; zero delta vs 04:39 receipt
+
+**Evidence:** BACKLOG (oldest-first sweep; fresh window empty). VERIFIED this tick: stall-cap timing holds - prior receipt seat-stall-20261025-0439.md mtime 11:40:03Z, this receipt 12:43:47Z (63.7 min, receipt claims ~63); queue identity holds - the same 21 briefs listed as the 02:33 receipt, byte-identical blocked-briefs list (verified by extraction diff). One 
+
+### 🟡 seat-stall-20261025-0439 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Seat stall: 21-brief queue sweep, all refused exit 7 parent-authorship; zero delta vs 03:38 receipt
+
+**Evidence:** BACKLOG (oldest-first sweep; fresh window empty). VERIFIED this tick: stall-cap timing holds - prior receipt seat-stall-20261025-0338.md mtime 10:39:19Z, this receipt 11:40:03Z (60.7 min, receipt claims ~60, just outside the 60-min cap window); queue identity holds - the same 21 briefs listed as the 02:33 receipt, byte-identical blocked-briefs list
+
+### 🟡 seat-stall-20261025-0338 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Seat stall: 21-brief queue sweep, all refused exit 7 parent-authorship; zero delta vs 02:33 receipt
+
+**Evidence:** BACKLOG (oldest-first sweep; fresh window empty). VERIFIED this tick: stall-cap timing holds - prior receipt seat-stall-20261025-0233.md mtime 09:34:08Z, this receipt 10:39:19Z (65.2 min, receipt claims ~65); queue identity holds - the same 21 briefs listed as the 02:33 receipt, byte-identical blocked-briefs list (verified by extraction diff). NOT 
 
 ### 🟡 seat-stall-20261025-0233 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
 
