@@ -1215,6 +1215,25 @@ function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className
       }
       var toKind = t.toKind==='space' ? 'space' : 'person';
 
+      /* fxp7: the letter is ONE intelligent board — S3 .gboard-note seated
+         on the article, sender-colour rim inline (partyColor = the contact
+         colour, Deep Palette), and the S18 Smart Post .fmt-head above the
+         subject. Legacy classes all stay (fx8/fx15/welcome hooks). */
+      var p7c = partyColor(t.from,'person');
+      var p7m = /^#?([0-9a-f]{6})$/i.exec(String(p7c||'').trim());
+      var p7rgb = p7m ? parseInt(p7m[1],16) : 0x8e24aa;
+      var p7rgba = function(a){ return 'rgba(' + ((p7rgb>>16)&255) + ',' + ((p7rgb>>8)&255) + ',' + (p7rgb&255) + ',' + a + ')'; };
+      read.classList.add('gboard-note');
+      read.style.setProperty('--c', p7c); read.style.setProperty('--cg', p7rgba(.4));
+      var fhead = el('div','fmt-head','');
+      var fball = el('span','ball dot comet',''); fball.setAttribute('aria-hidden','true');
+      fball.style.setProperty('--c', p7c); fball.style.setProperty('--cg', p7rgba(.72));
+      fhead.appendChild(fball);
+      var fhw = el('div','','');
+      var fkind = el('p','fmt-kind','FORMAT TWO \u00b7 SMART POST \u2014 THE LONG FORM'); fhw.appendChild(fkind);
+      fhead.appendChild(fhw);
+      fhead.style.setProperty('--fc', p7c); fhead.style.setProperty('--fc-glow', p7rgba(.34));
+      read.appendChild(fhead);
       var sj = el('h2','ml-read-subj',''); sj.textContent=t.subject; sj.tabIndex=-1; read.appendChild(sj);
       if(t.demo){ var dchip = el('span','nm-sample-chip',''); dchip.textContent='SAMPLE'; read.appendChild(dchip); } /* fix80: seeded mail is labelled SAMPLE */
 
@@ -1249,8 +1268,27 @@ function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className
       read.appendChild(meta);
 
       var body = el('div','ml-read-body');
+      /* fxp7: the P3 chunking path — each paragraph's sentences ride
+         elevated sub-boards, ~3 sentences per .gboard-rboard, jewel in
+         the sender's colour; paragraph boundaries preserved; the chunks
+         reassemble to the paragraph sentence-for-sentence (proof in
+         MAKER-REPORT-P7). */
+      var stack = el('div','gboard-stack',''); body.appendChild(stack);
       String(t.body||'').split(/\n\s*\n/).forEach(function(para){
-        var p = el('p','',''); p.textContent=para.trim(); body.appendChild(p);
+        var sents = (para.trim().match(/[^.!?]+(?:[.!?]+["'\u201d\u2019)\]]*)?/g) || []).map(function(x){ return x.trim(); }).filter(Boolean);
+        if(!sents.length) return;
+        for(var ci=0; ci<sents.length; ci+=3){
+          var rb = el('div','gboard-rboard','');
+          rb.style.setProperty('--c', p7c); rb.style.setProperty('--cg', p7rgba(.4));
+          var gb = el('div','gboard-body',''); rb.appendChild(gb);
+          var es = el('div','elevated-stack',''); gb.appendChild(es);
+          var ec = el('div','elevated-card','');
+          ec.style.setProperty('--ec', p7c); ec.style.setProperty('--ecg', p7rgba(.72));
+          ec.style.setProperty('--jc', p7c); ec.style.setProperty('--jcg', p7rgba(.72));
+          var jw = el('span','jewel',''); jw.setAttribute('aria-hidden','true'); ec.appendChild(jw);
+          var p = el('p','',''); p.textContent=sents.slice(ci, ci+3).join(' '); ec.appendChild(p);
+          es.appendChild(ec); stack.appendChild(rb);
+        }
       });
       if(t.attachedNotes && t.attachedNotes.length){
         var atHead = el('p','ml-field-l',''); atHead.textContent='ATTACHED INTELLIGENCE'; atHead.style.margin='18px 0 8px'; read.appendChild(atHead);
@@ -1458,10 +1496,25 @@ function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className
       });
       spRow.appendChild(spaceSel);
       postWrap.appendChild(spRow);
+      /* fxp7: S18 Smart Post media slot — sits above the block (the FEED
+         POST preview below), the worked example's own IDs, once. */
+      var fmtMedia = el('div','fmt-media',''); fmtMedia.id='post-media'; fmtMedia.setAttribute('hidden','');
+      var fmtMediaLabel = el('span','','Image'); fmtMediaLabel.id='post-media-label'; fmtMedia.appendChild(fmtMediaLabel);
+      var fmtRatio = el('span','fmt-ratio','16:9 or 9:16 \u00b7 sits above the block'); fmtRatio.id='post-media-ratio'; fmtMedia.appendChild(fmtRatio);
+      postWrap.appendChild(fmtMedia);
       var pvLabel = el('span','ml-field-l','FEED POST');
       postWrap.appendChild(pvLabel);
       var preview = el('div','ml-post-preview');
       postWrap.appendChild(preview);
+      /* fxp7: S18 .fmt-addrow + .fmt-extra — media/block adding for the
+         Smart Post form, bound by the fxp7 glue (S19 adapted). */
+      var fmtAddRow = el('div','fmt-addrow','');
+      [['add-image-btn','Add image'],['add-video-btn','Add video'],['add-block-btn','Add text block']].forEach(function(bd){
+        var bb = el('button','fmt-add',bd[1]); bb.type='button'; bb.id=bd[0]; fmtAddRow.appendChild(bb);
+      });
+      postWrap.appendChild(fmtAddRow);
+      var fmtExtra = el('div','fmt-extra',''); fmtExtra.id='post-extra'; fmtExtra.setAttribute('aria-live','polite');
+      postWrap.appendChild(fmtExtra);
       card.appendChild(postWrap);
 
       /* --- subject --- */
@@ -11094,6 +11147,143 @@ new MutationObserver(caps).observe(document.documentElement, {childList:true, su
   document.addEventListener('DOMContentLoaded', apply);
   var n = 0, iv = setInterval(function(){ apply(); if(++n > 14) clearInterval(iv); }, 700);
   if(window.MutationObserver) new MutationObserver(apply).observe(document.documentElement, {childList:true, subtree:true});
+})();
+</script>
+<style id="fxp7-20261201-css">
+/* fxp7-20261201 — Mail Lane PRESENTATION P7 (mail long form + formats).
+   Harvested from THE NAYA CODE — Naya_Code_Set__3.html per HARVEST-PLAN
+   P7. S18 Three Formats CSS (lines 1352-1392, sha256 4e19a644…) lands
+   below with the NAMED OMISSIONS marked in place (whole lines 1358,
+   1372, 1373, 1389, 1390 omitted — elements that render nowhere on the
+   mail surfaces — and only the font-size declaration omitted on lines
+   1365, 1375, 1376, 1379, 1386, 1387, whose elements DO render and are
+   floored at 17px by the seam; every other byte verbatim, in order).
+   S18's HTML definition
+   section and S17 stars are SKIPPED BY NAME (census in MAKER-REPORT-P7:
+   no definitions-board surface and no rating surface exists on the mail
+   page). S3 .gboard CSS landed at P3 and is not re-landed. The seams
+   follow the verbatim span. */
+  /* THE THREE FORMATS — official definition board, beside the Anatomy.
+     Same family: graphite board, inner elevated cards, jewel bullets.
+     Each format carries one deep colour: Smart Note cyan, Smart Post
+     purple, Naya Note green. */
+  .fmt-grid{position:relative;display:grid;gap:14px;margin:18px 0 4px}
+  @media(min-width:760px){.fmt-grid{grid-template-columns:1fr 1fr 1fr}}
+/* P7 NAMED OMISSION: __3 line 1358 (.fmt-card base) omitted whole — renders nowhere on the mail surfaces (P5 D1 precedent). */
+  .fmt-card:hover,.fmt-card.lit{transform:translateY(-3px);box-shadow:0 20px 34px rgba(0,0,0,.85),0 12px 26px var(--fc-glow), inset 0 1px 0 rgba(255,255,255,.32), inset 0 -1px 0 rgba(0,0,0,.9)}
+  .fmt-card.post{--fc:var(--purple);--fc-hi:#c99bf5;--fc-glow:rgba(162,89,230,.34)}
+  .fmt-card.naya{--fc:var(--green);--fc-hi:#8df0cd;--fc-glow:rgba(31,191,143,.34)}
+  .fmt-card .fmt-head .ball.dot{--c:var(--fc);--c-hi:var(--fc-hi);--c-deep:#0d0d12;--c-rim:var(--fc-glow);--c-glow:var(--fc-glow);--cc:var(--fc)}
+  .fmt-head{display:flex;gap:12px;align-items:flex-start}
+  .fmt-head h3{font-family:"Marcellus",serif;font-weight:400;font-size:23px;line-height:1.15;margin:0;color:#fff}
+  .fmt-kind{font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--fc-hi);margin:3px 0 4px}
+  .fmt-card p{margin:0}
+  .fmt-card p strong,.fmt-card b{color:#fff}
+  .fmt-list{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+  .fmt-list li{display:flex;gap:9px;align-items:flex-start;line-height:1.45}
+  .fmt-list .ball.dot{width:14px;height:14px;margin-top:4px;--c:var(--fc);--c-hi:var(--fc-hi);--c-deep:#0d0d12;--c-rim:var(--fc-glow);--c-glow:var(--fc-glow);--cc:var(--fc)}
+  .fmt-tags{display:flex;flex-wrap:wrap;gap:7px}
+/* P7 NAMED OMISSION: __3 lines 1372 (.fmt-tag) + 1373 (.fmt-share) omitted whole — render nowhere on the mail surfaces. */
+  .fmt-share b{color:var(--fc-hi);letter-spacing:.04em}
+  .fmt-media{border:1.5px dashed color-mix(in srgb,var(--fc) 65%, #fff 10%);border-radius:12px;padding:14px;text-align:center;color:#fff;font-weight:700;background:radial-gradient(300px 120px at 50% 0%, var(--fc-glow), transparent 70%),linear-gradient(150deg,#191922,#070709)}
+  .fmt-media .fmt-ratio{display:block;letter-spacing:.12em;color:var(--fc-hi);margin-top:3px}
+  .fmt-media[hidden]{display:none}
+  .fmt-addrow{display:flex;flex-wrap:wrap;gap:8px}
+  .fmt-add{flex:1 1 auto;min-height:44px;padding:9px 12px;border-radius:999px;border:1.5px solid var(--fc);background:linear-gradient(180deg,#16161e,#050607);color:#fff;font:inherit;font-weight:800;letter-spacing:.03em;cursor:pointer;box-shadow:0 8px 16px rgba(0,0,0,.75),0 0 16px var(--fc-glow), inset 0 1px 0 rgba(255,255,255,.3);transition:transform .2s ease, box-shadow .2s ease}
+  .fmt-add:hover{transform:translateY(-2px);box-shadow:0 12px 20px rgba(0,0,0,.8),0 0 26px var(--fc-glow), inset 0 1px 0 rgba(255,255,255,.34)}
+  .fmt-add:active{transform:scale(.97)}
+  .fmt-add:focus-visible{outline:2px solid var(--fc-hi);outline-offset:2px}
+  .fmt-extra{display:grid;gap:9px}
+  .fmt-extra:empty{display:none}
+  .fmt-block{border-radius:11px;padding:12px 14px;border:1.5px solid var(--bc);background:linear-gradient(150deg,#1b1b24,#08080b);box-shadow:0 8px 16px rgba(0,0,0,.7),0 0 14px var(--bcg), inset 0 1px 0 rgba(255,255,255,.22)}
+  .fmt-block label{display:block;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:var(--bhi);margin-bottom:6px}
+  .fmt-block input{width:100%;background:#050607;border:1px solid rgba(255,255,255,.3);border-radius:8px;color:#fff;font:inherit;padding:8px 10px;outline:none}
+  .fmt-block input:focus{border-color:var(--bc)}
+/* P7 NAMED OMISSION: __3 lines 1389 (input::placeholder) + 1390 (.fmt-note-line) omitted whole — placeholder furniture / renders nowhere. */
+  @media (prefers-reduced-motion: reduce){.fmt-card,.fmt-add{transition:none}.fmt-card:hover,.fmt-card.lit{transform:none}}
+
+/* P7 SEAMS — no harvested byte edited.
+   (1) PALETTE (plan C3): the span's --fc defaults ride __3's bright
+   :root vars. On the surfaces P7 renders, --fc is set inline per sender
+   (letter head) or by this seam to the Smart Post deep purple (compose),
+   and --fc-hi is routed to white — no bright value renders.
+   (2) TEXT FLOOR (Laws §2.3, plan C9): the span's furniture sizes
+   (13/15/16px) are floored at 17px on every element P7 actually renders.
+   The dormant lines (.fmt-card/.fmt-tag/.fmt-share/.fmt-note-line —
+   no such element renders on the mail surfaces) stay verbatim in the
+   span and render nowhere.
+   (3) BOARD SEAM (P3 D4 pattern): legacy .ml-read rules outrank S3's
+   normal declarations, so the seam re-asserts S3's own .gboard-note
+   border / background stack / shadow / padding — declaration for
+   declaration from the landed P3 span — at .mail-stage specificity on
+   the letter article only. The article keeps its .ml-read seating
+   (max-height, overflow, radius family) — it is a pane, not a feed
+   board; flex:none keeps it unclipped in its column like P3's boards. */
+.mail-stage .ml-postwrap .fmt-media, .mail-stage .ml-postwrap .fmt-addrow, .mail-stage .ml-postwrap .fmt-extra{--fc:#8e24aa;--fc-hi:#ffffff;--fc-glow:rgba(142,36,170,.34)}
+.mail-stage .fmt-kind{color:#ffffff;font-size:17px}
+.mail-stage .fmt-media{font-size:17px}
+.mail-stage .fmt-media .fmt-ratio{font-size:17px;color:#ffffff}
+.mail-stage .fmt-add{font-size:17px;--fc:#8e24aa}
+.mail-stage .fmt-block label{font-size:17px;color:#ffffff}
+.mail-stage .fmt-block input{font-size:17px}
+.mail-stage .ml-read.gboard-note{border:1.5px solid color-mix(in srgb, var(--c) 68%, #fff 14%) !important;border-width:1.5px !important;background:linear-gradient(180deg, #010102 0%, #040405 54px, rgba(4,4,6,.82) 92px, transparent 148px),linear-gradient(135deg, rgba(255,255,255,.045) 0%, rgba(255,255,255,.008) 30%, transparent 54%, rgba(0,0,0,.45) 100%),repeating-linear-gradient(45deg, rgba(255,255,255,.020) 0 1px, transparent 1px 6px),repeating-linear-gradient(135deg, rgba(255,255,255,.016) 0 1px, transparent 1px 6px),repeating-linear-gradient(45deg, rgba(0,0,0,.22) 0 1px, transparent 1px 6px),repeating-linear-gradient(135deg, rgba(0,0,0,.20) 0 1px, transparent 1px 6px),radial-gradient(900px 340px at 18% -40px, rgba(255,255,255,.03), transparent 62%),linear-gradient(145deg,#222329 0%,#17181b 26%,#101114 48%,#0b0b0d 72%,#070708 88%,#040405 100%) !important;background-size:auto,auto,12px 12px,12px 12px,12px 12px,12px 12px,auto,auto !important;box-shadow:0 0 0 1px rgba(0,0,0,.90),0 24px 48px rgba(0,0,0,.72), inset 0 2px 0 rgba(255,255,255,.5), inset 0 -1px 0 rgba(0,0,0,.88) !important;flex:none}
+.mail-stage .ml-read .gboard-rboard{flex:none}
+.mail-stage .ml-read .ml-read-body p{margin:0}
+</style>
+<script id="fxp7-20261201-js">
+/* fxp7-20261201 — P7 glue: S19 (Three Formats Smart Post JS, __3 lines
+   2896-2928, sha256 e44f2430…) ADAPTED, classified in MAKER-REPORT-P7:
+   __3 binds its static demo elements once at load; the mail compose is
+   generated by openCompose(), so the same binding runs when the modal's
+   elements appear (MutationObserver, bind-once per element via
+   data-fxp7-bound). blockSeq colours are deep-routed per plan C3
+   (purple #8e24aa / sapphire #0f52ba / emerald #07925f; hi = white —
+   __3's bright #7d00e6 / #245bff / #009e57 and light hi values never
+   render). Everything else — showMedia toggle semantics, label swaps,
+   block creation, focus — is S19's own code. */
+(function(){
+  "use strict";
+  function bindFmt(){
+    var mediaBox = document.getElementById('post-media');
+    if(!mediaBox || mediaBox.getAttribute('data-fxp7-bound')) return;
+    var mediaLabel = document.getElementById('post-media-label'),
+        mediaRatio = document.getElementById('post-media-ratio'),
+        extraBox = document.getElementById('post-extra'),
+        imgBtn = document.getElementById('add-image-btn'),
+        vidBtn = document.getElementById('add-video-btn'),
+        blkBtn = document.getElementById('add-block-btn');
+    if(!imgBtn || !vidBtn || !blkBtn || !extraBox) return;
+    mediaBox.setAttribute('data-fxp7-bound','1');
+    function showMedia(kind){
+      if (!mediaBox) return;
+      var isVideo = kind === 'video';
+      var same = !mediaBox.hasAttribute('hidden') && mediaBox.getAttribute('data-kind') === kind;
+      if (same) { mediaBox.setAttribute('hidden', ''); mediaBox.removeAttribute('data-kind'); return; }
+      mediaBox.removeAttribute('hidden'); mediaBox.setAttribute('data-kind', kind);
+      if (mediaLabel) mediaLabel.textContent = isVideo ? '\u25b6 Video' : 'Image';
+      if (mediaRatio) mediaRatio.textContent = isVideo ? 'Video \u00b7 sits above the block' : '16:9 or 9:16 \u00b7 sits above the block';
+      if (imgBtn) imgBtn.textContent = (!isVideo && !same) ? 'Remove image' : 'Add image';
+      if (vidBtn) vidBtn.textContent = (isVideo && !same) ? 'Remove video' : 'Add video';
+    }
+    imgBtn.addEventListener('click', function(){ showMedia('image'); if (mediaBox && mediaBox.hasAttribute('hidden')) { imgBtn.textContent = 'Add image'; vidBtn.textContent = 'Add video'; } });
+    vidBtn.addEventListener('click', function(){ showMedia('video'); if (mediaBox && mediaBox.hasAttribute('hidden')) { imgBtn.textContent = 'Add image'; vidBtn.textContent = 'Add video'; } });
+    var blockSeq = [
+      {name:'Purple block', c:'#8e24aa', hi:'#ffffff', g:'rgba(142,36,170,.45)'},
+      {name:'Blue block', c:'#0f52ba', hi:'#ffffff', g:'rgba(15,82,186,.45)'},
+      {name:'Green block', c:'#07925f', hi:'#ffffff', g:'rgba(7,146,95,.45)'}
+    ];
+    var blockCount = 0;
+    blkBtn.addEventListener('click', function(){
+      var spec = blockSeq[blockCount % blockSeq.length]; blockCount++;
+      var div = document.createElement('div'); div.className = 'fmt-block';
+      div.style.setProperty('--bc', spec.c); div.style.setProperty('--bhi', spec.hi); div.style.setProperty('--bcg', spec.g);
+      var lab = document.createElement('label'); lab.textContent = spec.name + ' \u00b7 label it whatever you want';
+      var inp = document.createElement('input'); inp.type = 'text'; inp.placeholder = 'e.g. Golden Retrievers\u2026'; inp.setAttribute('aria-label', spec.name + ' label');
+      div.appendChild(lab); div.appendChild(inp); extraBox.appendChild(div); inp.focus();
+    });
+  }
+  document.addEventListener('DOMContentLoaded', bindFmt);
+  if(window.MutationObserver) new MutationObserver(bindFmt).observe(document.documentElement, {childList:true, subtree:true});
 })();
 </script>
 </body></html>
