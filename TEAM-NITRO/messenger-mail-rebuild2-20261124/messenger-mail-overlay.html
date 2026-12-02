@@ -12353,7 +12353,15 @@ function fx6DayBall(d){
   return '<span class="day-ball" style="--dc:' + day.color + ';--dcg:' + day.glow + '" role="img" aria-label="' + day.name + '"><span class="marble"><i></i></span><span class="glyph">' + day.letter + '</span></span>';
 }
 function fx6Rel(d){
-  try{ return nmTimeAgo(d.toISOString()); }catch(e){ return ''; }
+  /* the base's nmTimeAgo is closure-private; this mirrors its style */
+  var s = Math.max(0, (Date.now() - d.getTime()) / 1000);
+  if(s < 60) return 'just now';
+  var m = Math.floor(s / 60); if(m < 60) return m + 'm ago';
+  var h = Math.floor(m / 60); if(h < 24) return h + 'h ago';
+  var dy = Math.floor(h / 24); if(dy < 7) return dy + 'd ago';
+  var w = Math.floor(dy / 7); if(w < 5) return w + 'w ago';
+  var mo = Math.floor(dy / 30.44); if(mo < 12) return mo + 'mo ago';
+  return Math.floor(dy / 365.25) + 'y ago';
 }
 function fx6WhenInner(d, mode, live){
   var weekday = new Intl.DateTimeFormat(undefined, {weekday: 'long'}).format(d);
@@ -12395,8 +12403,22 @@ function fx6WhenEl(d, mode, live, extraClass){
 }
 
 /* ---------- official orbs on initials ---------- */
+/* Performance gate (the standing order: highest performance possible):
+   an element earns the engine only when it is actually presented —
+   not in the boot placeholder (a duplicate rail), not in a hidden
+   subtree, not in a closed off-canvas drawer. The sweep re-checks, so
+   orbs land the moment their surface presents. */
+function fx6Presented(el){
+  if(el.closest('#fx8Boot')) return false;
+  if(el.offsetParent === null && el.offsetWidth === 0) return false;
+  var r = el.getBoundingClientRect();
+  if(r.width === 0) return false;
+  if(r.right < -10 || r.left > window.innerWidth + 10) return false;
+  return true;
+}
 function fx6Orbify(el, letter, size){
   if(!el || el.getAttribute('data-fx6-orb')) return;
+  if(!fx6Presented(el)) return;
   var s = size || el.offsetWidth || 48;
   el.setAttribute('data-fx6-orb', '1');
   el.classList.add('orb', 'fx6-orb');
@@ -12406,6 +12428,7 @@ function fx6Orbify(el, letter, size){
 }
 function fx6SymOrbify(el, size){
   if(!el || el.getAttribute('data-fx6-orb')) return;
+  if(!fx6Presented(el)) return;
   var svg = el.querySelector('svg');
   var s = size || el.offsetWidth || 32;
   el.setAttribute('data-fx6-orb', '1');
@@ -12520,60 +12543,100 @@ function fx6Head(){
   }
   fx6NavState();
 }
-function fx6ConvOrder(){
-  try{
-    return (nmConvs || []).slice().sort(function(a, b){
-      return ((nmPins[b.threadId] ? 1 : 0) - (nmPins[a.threadId] ? 1 : 0)) || (Date.parse(b.lastAt || '') - Date.parse(a.lastAt || ''));
-    });
-  }catch(e){ return []; }
+/* Conversations come through the page's own public bridge
+   (window.NayaMsgRebuild.convs()) — the DM state itself is closure-
+   private by the build's design. The build has NO conversation-list
+   surface (lane record, known fact): a citizen opens a conversation
+   from a contact card. So the pair steps the conversations in the
+   bridge's own order (most recent first), landing each step on the
+   partner's contact card — the page's own switch. The conversation
+   currently open is always a stop; a conversation whose partner has
+   no card cannot be landed and is skipped, exactly as a citizen
+   cannot open it from this page either. */
+function fx6Convs(){
+  try{ return (window.NayaMsgRebuild && window.NayaMsgRebuild.convs()) || []; }catch(e){ return []; }
+}
+var fx6CurTid = null;
+function fx6CurrentConv(){
+  var convs = fx6Convs();
+  if(!convs.length) return null;
+  if(fx6CurTid){
+    var kept = convs.filter(function(c){ return c.threadId === fx6CurTid; })[0];
+    if(kept && fx6BoardsMatch(kept)) return kept;
+  }
+  var hit = null;
+  convs.forEach(function(c){ if(!hit && fx6BoardsMatch(c)) hit = c; });
+  if(hit){ fx6CurTid = hit.threadId; return hit; }
+  fx6CurTid = convs[0].threadId;
+  return convs[0];
+}
+function fx6BoardsMatch(c){
+  var boards = qa('#nmMsgList .gboard-note');
+  var msgs = c.msgs || [];
+  if(!boards.length || boards.length !== msgs.length) return false;
+  for(var i = 0; i < boards.length; i++){
+    var body = String(msgs[i].body || '').slice(0, 40);
+    if(body && boards[i].textContent.indexOf(body) === -1) return false;
+  }
+  return true;
+}
+function fx6CardFor(conv){
+  if(!conv) return null;
+  var want = String(conv.with || '').toLowerCase();
+  var cards = qa('#nmLikeMindsList .person');
+  for(var i = 0; i < cards.length; i++){
+    if(String(cards[i].getAttribute('data-pc-alias') || '').toLowerCase() === want) return cards[i];
+  }
+  return null;
+}
+function fx6Stops(){
+  /* stable order = the bridge's order; the open conversation keeps its
+     place in it even when its partner has no card (you can step away
+     from it; stepping back to it needs its card, like a citizen) */
+  var convs = fx6Convs();
+  var cur = fx6CurrentConv();
+  return convs.filter(function(c){
+    return (cur && c.threadId === cur.threadId) || fx6CardFor(c);
+  });
 }
 function fx6StepConv(dir){
-  try{
-    var order = fx6ConvOrder();
-    if(!order.length) return;
-    var ix = -1;
-    order.forEach(function(c, i){ if(c.threadId === nmSelectedConv) ix = i; });
-    if(ix < 0){
-      var cur = order.filter(function(c){ return c.with === nmSelectedPerson; })[0];
-      ix = cur ? order.indexOf(cur) : 0;
-      if(!cur){ fx6GoConv(order[0]); return; }
-    }
-    var nx = ix + dir;
-    if(nx < 0 || nx >= order.length) return;
-    fx6GoConv(order[nx]);
-  }catch(e){}
-}
-function fx6GoConv(c){
-  try{
-    nmSelectedConv = c.threadId;
-    nmSelectedPerson = c.with;
-    nmRefreshMsgView();
-    if(window.nmScrollReaderIntoView) nmScrollReaderIntoView();
-  }catch(e){}
+  var stops = fx6Stops();
+  var cur = fx6CurrentConv();
+  if(!cur || stops.length < 2) return;
+  var ix = -1;
+  stops.forEach(function(c, i){ if(c.threadId === cur.threadId) ix = i; });
+  if(ix < 0) return;
+  var nx = ix + dir;
+  while(nx >= 0 && nx < stops.length && !fx6CardFor(stops[nx])) nx += dir;
+  if(nx < 0 || nx >= stops.length) return;
+  var target = stops[nx];
+  fx6CurTid = target.threadId;
+  fx6CardFor(target).dispatchEvent(new MouseEvent('click', {bubbles: true, cancelable: true}));
+  var reader = q('#nmReader');
+  if(reader) reader.scrollIntoView({block: 'start'});
 }
 function fx6NavState(){
   var row = q('.fx6-navrow[data-fx6-nav="reader"]');
   if(!row) return;
-  try{
-    var order = fx6ConvOrder();
-    var ix = -1;
-    order.forEach(function(c, i){ if(c.threadId === nmSelectedConv) ix = i; });
-    if(ix < 0){ var cur = order.filter(function(c){ return c.with === nmSelectedPerson; })[0]; ix = cur ? order.indexOf(cur) : 0; }
-    var btns = qa('.fx6-nav', row);
-    if(btns[0]) btns[0].classList.toggle('off', ix <= 0);
-    if(btns[1]) btns[1].classList.toggle('off', ix >= order.length - 1);
-  }catch(e){}
+  var stops = fx6Stops();
+  var cur = fx6CurrentConv();
+  var ix = -1;
+  if(cur) stops.forEach(function(c, i){ if(c.threadId === cur.threadId) ix = i; });
+  var hasPrev = false, hasNext = false;
+  if(ix >= 0){
+    for(var i = ix - 1; i >= 0; i--) if(fx6CardFor(stops[i])) { hasPrev = true; break; }
+    for(var j = ix + 1; j < stops.length; j++) if(fx6CardFor(stops[j])) { hasNext = true; break; }
+  }
+  var btns = qa('.fx6-nav', row);
+  if(btns[0]) btns[0].classList.toggle('off', !hasPrev);
+  if(btns[1]) btns[1].classList.toggle('off', !hasNext);
 }
 
 /* ---------- message boards: official date/time per board ---------- */
 function fx6Boards(){
   var list = q('#nmMsgList');
   if(!list) return;
-  var conv = null;
-  try{
-    conv = (nmConvs || []).filter(function(c){ return c.threadId === nmSelectedConv; })[0]
-        || (nmConvs || []).filter(function(c){ return c.with === nmSelectedPerson; })[0];
-  }catch(e){}
+  var conv = fx6CurrentConv();
   if(!conv) return;
   var msgs = (conv.msgs && conv.msgs.length) ? conv.msgs : (conv.last ? [conv.last] : []);
   qa('.gboard-note', list).forEach(function(board, i){
@@ -12584,7 +12647,7 @@ function fx6Boards(){
     meta.setAttribute('data-fx6-when', '1');
     qa('span', meta).forEach(function(sp){
       if(sp.classList.contains('p3-who') || sp.classList.contains('nm-type-jewel') || sp.closest('.feature-when')) return;
-      if(/ago|just now/i.test(sp.textContent || '')) sp.classList.add('fx6-oldtime');
+      if(sp.classList.contains('p3-when') || /ago|just now/i.test(sp.textContent || '')) sp.classList.add('fx6-oldtime');
     });
     var w = fx6WhenEl(new Date(msg.sent_at), 'board', false, 'fx6-mini-when fx6-bubblewhen');
     meta.appendChild(w);
@@ -12593,10 +12656,10 @@ function fx6Boards(){
 
 /* ---------- conversation rows: official time ---------- */
 function fx6ConvRows(){
+  var convs = fx6Convs();
   qa('.nm-conv').forEach(function(row){
     var tid = row.getAttribute('data-nm-conv');
-    var conv = null;
-    try{ conv = (nmConvs || []).filter(function(c){ return c.threadId === tid; })[0]; }catch(e){}
+    var conv = convs.filter(function(c){ return c.threadId === tid; })[0];
     if(!conv || !conv.lastAt) return;
     var prevs = qa('.nm-conv-prev', row);
     var line = prevs[prevs.length - 1];
@@ -12739,9 +12802,15 @@ setInterval(function(){
 }, 1000);
 if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fx6Pass);
 setTimeout(fx6Pass, 400); setTimeout(fx6Pass, 1500); setTimeout(fx6Pass, 3500);
-setInterval(fx6Pass, 900);
+setInterval(function(){ if(!document.hidden) fx6Pass(); }, 900);
 try{
-  var fx6Obs = new MutationObserver(function(){ setTimeout(fx6Pass, 120); });
+  var fx6LastObs = 0;
+  var fx6Obs = new MutationObserver(function(){
+    var now = Date.now();
+    if(now - fx6LastObs < 700) return;
+    fx6LastObs = now;
+    setTimeout(fx6Pass, 150);
+  });
   fx6Obs.observe(document.body, {childList: true, subtree: true});
 }catch(e){}
 })();
