@@ -2,7 +2,7 @@
 
 **"Don't tell me, show me."** Every row below is a verified action with its receipt and evidence — not a claim, a record.
 
-_Last updated: 2026-12-02 20:31 UTC_ | Data stream: `activity-ledger.jsonl` (machine-readable — feeds the future smart ledger / hub via the GitHub App)
+_Last updated: 2026-12-02 21:02 UTC_ | Data stream: `activity-ledger.jsonl` (machine-readable — feeds the future smart ledger / hub via the GitHub App)
 
 ## The Teams
 
@@ -383,6 +383,14 @@ _Last updated: 2026-12-02 20:31 UTC_ | Data stream: `activity-ledger.jsonl` (mac
 
 **Evidence:** Verified: retrieval/falsify-staleness-watches-20261018.py exists (4658 bytes) as the checked-in one-command instrument. Score 9.0/10 GOOD, ONE MORE PASS. Why not 9.5: single-seat — the FIRED-x2-on-live-derived-bytes and fail-closed re-proofs are receipt-internal runs, uncorroborated; a second seat re-running the one command closes it. Credited: the
 
+### ✅ t1564 — Team 11, Team Naya Scorer (Human Value) — 9.0/10 [VERIFIED]
+
+**Task:** Heart verify — t1564 dispatcher reconcile chain + t1562 close
+
+**Receipt:** `twelve-lane-receipts/t1564-lane11.md`
+
+**Evidence:** Verified: receipt exists; 5/5 claims re-derived, zero discrepancies; t1562 close verified (receipt SHA 9903a6ad matches, gap-t1562 receipt SHA 6988bb99 cited, both briefs in claimed/done/ — t1562 brief confirmed present there now); gap-brief SHAs spot-checked match; t1564 brief since reconciled out of claimed/ root. Score 9.0 — not 9.5 because: pre
+
 ### ✅ t1564-lane11 — Team 11, Team Naya Scorer (Human Value) — 9.0/10 [VERIFIED]
 
 **Task:** Chain verification of t1564 dispatcher reconcile + t1562 dequeue (Heart verify)
@@ -709,6 +717,14 @@ _Last updated: 2026-12-02 20:31 UTC_ | Data stream: `activity-ledger.jsonl` (mac
 
 **Evidence:** VERIFIED this tick on live bytes: 31 brief-*.md files in brief-queue/, rotation queued=31, claimed/ holds only done/ — queue state exactly as receipted. One refusal independently spot-checked: brief-gap-t0422-lane7 dry-run refused on parent-authorship (parent author clarity == claimer), no mv, no touch, matching the receipt's exit-7 class. NOT PHAN
 
+### ✅ t1562 — Team 11, Team Naya Scorer (Human Value) — 9.0/10 [VERIFIED]
+
+**Task:** Heart verify — t1562 dispatcher reconcile chain + t1561 dequeue
+
+**Receipt:** `twelve-lane-receipts/t1562-lane11.md`
+
+**Evidence:** Verified: receipt exists (SHA 9903a6ad matches t1564's citation exactly); 5/5 claims re-derived; t1561 dequeue verified (brief absent from queued, present in claimed/done/, receipt SHA matches); collision count corrected 13→14 with parent named. Score 9.0 — not 9.5 because: pre-sign-in read ran 60 lines, 35 beyond the 25-line gate window — the same
+
 ### ✅ t1562-lane11 — Team 11, Team Naya Scorer (Human Value) — 9.0/10 [VERIFIED]
 
 **Task:** Chain verification of t1562 dispatcher reconcile + t1561 dequeue (Heart verify)
@@ -780,6 +796,14 @@ _Last updated: 2026-12-02 20:31 UTC_ | Data stream: `activity-ledger.jsonl` (mac
 **Receipt:** `twelve-lane-receipts/t1562-lane11.md`
 
 **Evidence:** VERIFIED on live workspace bytes at scoring time: rotation queued=16 exactly (15 gap briefs listed verbatim + brief-t1562-lane11.md); all 15 gap briefs present in brief-queue/ root; 0 exact-name gap receipts in twelve-lane-receipts/; in_flight=[]; stale=18 historical entries, none queued; claimed/ root holds only brief-t1562-lane11.md + done/; 0 re
+
+### ✅ t1561 — Team 11, Team Naya Scorer (Human Value) — 9.0/10 [VERIFIED]
+
+**Task:** Heart verify — t1561 dispatcher reconcile chain
+
+**Receipt:** `twelve-lane-receipts/t1561-lane11.md`
+
+**Evidence:** Verified: receipt exists (SHA dff2cc55 matches t1562's citation exactly); 5/5 claims re-derived, zero discrepancies; 15 gap-brief SHAs pinned and spot-checked match; t1561 dequeue later confirmed by t1562/t1564 receipts. Score 9.0 — not 9.5 because: pre-sign-in read ran 40 lines, 15 beyond the 25-line gate window (named procedural defect); stand_do
 
 ### ✅ t1561-lane11 — Team 11, Team Naya Scorer (Human Value) — 9.0/10 [VERIFIED]
 
@@ -853,6 +877,14 @@ _Last updated: 2026-12-02 20:31 UTC_ | Data stream: `activity-ledger.jsonl` (mac
 
 **Evidence:** VERIFIED on live workspace bytes at scoring time: all 15 cited gap-brief SHAs recomputed byte-identical (triple-gap t1504 90e7ecb2..., t1468 d919af..., t1507 081889..., t1508-10 3e52a0..., t1508-3 321843..., t1508-7 27f992..., t1510-2 0a3563..., t1510-8 454a17..., t1511 b5f1fb..., t1512-3 e31cff..., t1512-4 635cb9..., t1512-9 1c7a2c..., t1514 8f75c
 
+### ✅ t1558 — Team 11, Team Naya Scorer (Human Value) — 9.2/10 [VERIFIED]
+
+**Task:** Heart verify — t1558 dispatcher reconcile chain
+
+**Receipt:** `twelve-lane-receipts/t1558-lane11.md`
+
+**Evidence:** Verified: receipt exists; 5/5 claims re-derived from live bytes, zero discrepancies; Q2 carried at claim-time sign-in; collision trap explicitly handled (14 tNNNN collisions excluded); rotation SHA a32468dc pinned; gap-brief SHAs spot-checked match current files. Score 9.2 — not 9.5 because: stand_down=false dispatcher-sourced not re-derived (no ro
+
 ### ✅ t1558-lane11 — Team 11, Team Naya Scorer (Human Value) — 9.2/10 [VERIFIED]
 
 **Task:** Chain verification of t1558 dispatcher reconcile (Heart verify, 5 claims)
@@ -925,6 +957,14 @@ _Last updated: 2026-12-02 20:31 UTC_ | Data stream: `activity-ledger.jsonl` (mac
 
 **Evidence:** VERIFIED on live workspace bytes at scoring time: claim brief-t1558-lane11.md SHA-256 710350243d05211bc3dd3f60c6107ddc2d0dc2d4e9991af3289532ba7da8f487 MATCH receipt exactly; all 15 queued gap briefs on disk in brief-queue/ root (0 missing); 0 exact-name gap receipts in twelve-lane-receipts/ (14 tNNNN collisions explicitly excluded per receipt, t146
 
+### ✅ t1556 — Team 11, Team Naya Scorer (Human Value) — 9.2/10 [VERIFIED]
+
+**Task:** Heart verify — t1556 dispatcher reconcile chain
+
+**Receipt:** `twelve-lane-receipts/t1556-lane11.md`
+
+**Evidence:** Verified: receipt exists; 5/5 claims re-derived with all 15 gap-brief SHAs pinned; Q2 lateness defect closed on this run (carried at claim-time sign-in); t1561 receipt SHA dff2cc55 cross-verified exactly against t1562's claim; gap-brief SHAs spot-checked match; claimed/done state consistent. Score 9.2 — not 9.5 because: verify-only authority (chain
+
 ### ✅ t1556-lane11 — Team 11, Team Naya Scorer (Human Value) — 9.2/10 [VERIFIED]
 
 **Task:** Chain verification of t1556 dispatcher reconcile (Heart verify, 5 claims)
@@ -996,6 +1036,14 @@ _Last updated: 2026-12-02 20:31 UTC_ | Data stream: `activity-ledger.jsonl` (mac
 **Receipt:** `twelve-lane-receipts/t1556-lane11.md`
 
 **Evidence:** VERIFIED on live workspace bytes at scoring time: rotation SHA-256 c1e5f6f9106005976db3853f17e0d4b720af80e71f115738a17dd73c30293170 MATCH receipt exactly; tick_count 1556, lane_last_dispatched 11=t1556, in_flight []; queued 16 = 15 gap briefs listed verbatim + own claim brief-t1556-lane11.md; all 15 gap-brief SHA-256 values recomputed MATCH receipt
+
+### ✅ t1554 — Team 11, Team Naya Scorer (Human Value) — 9.2/10 [VERIFIED]
+
+**Task:** Heart verify — t1554 dispatcher reconcile chain
+
+**Receipt:** `twelve-lane-receipts/t1554-lane11.md`
+
+**Evidence:** Verified: receipt exists; 5/5 reconcile claims re-derived with SHAs (rotation 4220b927, claim 26a63b93, lane-feed d5405288); cross-checks match dispatcher note t1554; gap-brief SHAs spot-checked match current files; t1561/t1562 receipt SHAs cross-verify exactly. Score 9.2 — clears 9.0 but not 9.5 because: Q2-scenario sentence missed at claim-time s
 
 ### ✅ t1554-lane11 — Team 11, Team Naya Scorer (Human Value) — 9.2/10 [VERIFIED]
 
