@@ -9537,7 +9537,7 @@ function fx15EnhanceLists(h){
         if(!hh||!hh.lists)return;
         Array.prototype.forEach.call(hh.lists.querySelectorAll('.fx13-member'),function(m){
           var a=fx15MemberAlias(m).toLowerCase();
-          m.style.display=(!q||a.indexOf(q)>-1)?'':'none';
+          if(!q||a.indexOf(q)>-1){m.style.removeProperty('display');}else{m.style.setProperty('display','none','important');}
         });
       });
     });
