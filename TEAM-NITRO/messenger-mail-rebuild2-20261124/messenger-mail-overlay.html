@@ -3229,7 +3229,7 @@ function nmReaderHtml(){
   var h = '' /* merged2 (owner-eye item 26): no duplicate name title — the reader head below carries the name once */
     + '<div class="nm-reader-head"><button type="button" class="nm-orb" data-fx2-card="' + esc(alias) + '" data-jewel="sender" style="--cc:' + color + '" aria-label="Open contact card: ' + esc(nmName(alias)) + '">' + esc(String(alias).charAt(0).toUpperCase()) + '</button>'
     + '<div><div class="nm-person-name">' + esc(nmName(alias)) + ((/chi-verify|chi-fan/i.test(alias) || (conv && conv.demo)) ? '<span class="nm-sample-chip">SAMPLE</span>' : '') + '</div><div class="nm-person-sub">' + nmPresence(alias) + '</div></div>' /* merged2 (owner-eye item 28): test conversations are labelled SAMPLE in the reader too */
-    + '<button type="button" class="nm-act" data-nm-pin-conv="' + esc(nmSelectedConv || '') + '" style="--ac:#d4a017" aria-label="Pin conversation" title="Pin this conversation to the top — for this visit"><span class="nm-pin-jewel" aria-hidden="true"></span></button></div>'
+    + '<button type="button" class="nm-act' + (nmPins[nmSelectedConv] ? ' on' : '') + '" data-nm-pin-conv="' + esc(nmSelectedConv || '') + '" style="--ac:#d4a017" aria-pressed="' + (nmPins[nmSelectedConv] ? 'true' : 'false') + '" aria-label="Pin conversation" title="Pin this conversation to the top — for this visit"><span class="nm-pin-jewel" aria-hidden="true"></span></button></div>'
    
     + '<div class="nm-filter"><input class="nm-search" id="nmThreadSearch" type="search" placeholder="Search this thread…" aria-label="Search this thread"></div>'
     + '<div class="nm-msg-list" id="nmMsgList">' + nmMessagesHtml(conv) + '</div>'
@@ -6134,8 +6134,7 @@ else boot();
 /* (1) Dial: obsidian always; Post mode is gone from chat (9). */
 .nm-dial-btn{background:linear-gradient(135deg,#141419 0%,#050607 50%,#141419 100%) !important;}
 .nm-dial-btn.on{background:linear-gradient(135deg,#141419 0%,#050607 50%,#141419 100%) !important;}
-.nm-dial-btn[data-nm-sendmode="post"]{display:none !important;}
-.mail-stage .ml-mode[data-mode="post"]{display:none !important;}
+/* F3 FIX 1 (2026-12-02): the two display:none suppressions that sat on these two lines are REMOVED — SMART POST is reachable by tap again (walk20 step 1). What they were and why the removal is scoped to these two rules only: MAKER-REPORT-F3. */
 /* (1)(7) Compose: obsidian pill, sapphire rim + glow only. Orb obsidian. */
 #ovSecondRow .ml-compose-top{background:linear-gradient(135deg,#141419 0%,#050607 50%,#141419 100%) !important;
   border-color:#0f52ba !important;box-shadow:0 12px 34px -8px rgba(0,0,0,.6),0 0 24px -4px rgba(15,82,186,.65),inset 0 1px 0 rgba(255,255,255,.12) !important;}
@@ -11455,5 +11454,28 @@ window.__fxf2={version:"fxf2-20261202",source:"fxextra-20261201",people:people,s
   selected:function(){var s=document.getElementById("fxextraSectionSel");return s?s.value:null;}};
 })();
 </script>
+
+<style id="fxf3-20261202-css">
+/* fxf3-20261202 — FUNCTIONAL ROUND F3, FIX 2 only (the pin control's
+   visible state). No .nm-act.on rule exists anywhere in the F2 bytes:
+   the reader head's pin button (--ac:#d4a017, deep gold) never had an
+   on treatment, so its state could not show. The rule below is the
+   page's OWN lit-ball on treatment, transplanted declaration for
+   declaration from .nm-react.on (fxp3 seam, F2 line 5039):
+     box-shadow:0 0 0 2px #ffffff, 0 8px 18px rgba(0,0,0,.55),
+                0 0 18px -2px var(--rc, #d4a017),
+                inset 0 1px 0 rgba(255,255,255,.35);
+   with exactly one substitution: --rc -> --ac, the pin button's own
+   colour variable, which carries the same deep gold #d4a017. The
+   class + aria-pressed themselves are rendered by the base reader
+   markup, following the page's own Save-pill convention (F2 line
+   3314: class ' on' + aria-pressed rendered from nmStars state) —
+   here rendered from nmPins state. Declared as a (d) deviation in
+   MAKER-REPORT-F3: a state class + the family's own colour treatment
+   was the honest minimum, because no .nm-act.on rule existed to
+   apply. White ring + gold glow are OUTSIDE light only; the ball's
+   inside stays board black. */
+.nm-act[data-nm-pin-conv].on{box-shadow:0 0 0 2px #ffffff,0 8px 18px rgba(0,0,0,.55),0 0 18px -2px var(--ac,#d4a017),inset 0 1px 0 rgba(255,255,255,.35);}
+</style>
 
 </body></html>
