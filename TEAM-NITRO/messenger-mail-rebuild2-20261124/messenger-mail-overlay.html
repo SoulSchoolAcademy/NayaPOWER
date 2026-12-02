@@ -3183,7 +3183,7 @@ function nmReaderHtml(){
     + '<div class="nm-composer"><label style="font-size:17px;color:#ffffff;display:block;margin:0 0 8px;">' + ((nmSendMode || nmTempo) === 'chat' ? 'Sending as CHAT.' : (nmSendMode || nmTempo) === 'mail' ? 'Sending as MAIL.' : 'Sending as POST.') + '</label>'
     + '<div class="fx2-who" role="group" aria-label="Writing to">'
     + '<button type="button" class="nm-orb fx2-who-orb" data-fx2-card="' + esc(alias) + '" data-jewel="sender" style="--cc:' + color + '" aria-label="Open contact card: ' + esc(nmName(alias)) + '">' + esc(String(alias).charAt(0).toUpperCase()) + '</button>'
-    + '<div class="fx2-who-id"><div class="fx2-who-name">' + esc(nmName(alias)) + '</div><div class="fx2-who-status"><span class="fx2-live-dot" style="--cc:' + color + '"></span>' + nmPresence(alias) + '</div></div></div>'
+    + '</div>' /* R2 (item 26/2): the .fx2-who-id name+presence block is removed — the name already shows once in the reader head (+ the @handle line fx15 adds); this was the third occurrence ('Name — Active 27d ago' in the compose card). The .fx2-who orb button above stays. */
     + '<textarea class="nm-area" id="nmMsgBody" placeholder="' + ((nmSendMode || nmTempo) === 'chat' ? 'Message ' + esc(nmName(alias)) + '…' : (nmSendMode || nmTempo) === 'mail' ? 'Write to ' + esc(nmName(alias)) + ' — a letter.' : 'Write a post for the feed…') + '" aria-label="Write to ' + esc(alias) + '"></textarea>'
     + '<div class="nm-sendrow"><button type="button" class="nm-mic" id="nmMic" data-jewel="mic" aria-label="Voice note" title="Voice note — record, transcribe, send the words"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>'
     + '<button type="button" class="nm-btn' + ((nmSendMode || nmTempo) === 'mail' ? ' gold' : (nmSendMode || nmTempo) === 'post' ? ' violet' : ' purple') + '" data-jewel="send" id="nmMsgSend">' + ((nmSendMode || nmTempo) === 'chat' ? 'Send message' : (nmSendMode || nmTempo) === 'mail' ? 'Send mail' : 'Post it') + '</button>'
@@ -10085,7 +10085,7 @@ else fx15Boot();
 button,.nm-btn{position:relative;overflow:hidden}
 button::after,.nm-btn::after{content:"";position:absolute;top:0;bottom:0;width:36%;left:0;background:linear-gradient(105deg,transparent,rgba(255,255,255,.20),transparent);transform:translateX(-120%);animation:fxnextShimmer 5s ease-in-out infinite;pointer-events:none}
 /* 14. Mobile law */
-@media (max-width:480px){.hub-rail,.nm-rail,aside[class*="rail"]{display:none!important}#nmMsgView,.nm-msg{width:100%!important;max-width:100vw!important}}
+@media (max-width:480px){.hub-rail,aside[class*="rail"]{display:none!important}#nmMsgView,.nm-msg{width:100%!important;max-width:100vw!important}}
 .fxnext-test-hidden,.fxnext-dup-hidden,.fxnext-seed-hidden{display:none!important}
 .fxnext-empty{color:#fff;font-size:17px;padding:16px;text-align:center}
 </style>
@@ -10160,10 +10160,16 @@ new MutationObserver(function(){clean();wireSearch();}).observe(document.documen
    size, same label treatment, all caps. Colour split stays (cyan /
    purple / blue rims are each button's own --qc / family colour). */
 #ovSecondRow .ml-qa-item, #ovSecondRow .ml-compose-top{flex-direction:column !important;align-items:center !important;justify-content:center !important;gap:8px !important;text-align:center !important;}
-#ovSecondRow .ml-qicon, #ovSecondRow .ov-compose-orb{width:36px !important;height:36px !important;box-sizing:border-box !important;flex:none !important;display:grid !important;place-items:center !important;}
-#ovSecondRow .ml-qicon svg, #ovSecondRow .ov-compose-orb svg{width:20px !important;height:20px !important;}
+#ovSecondRow .ml-qa-item .ml-qicon, #ovSecondRow .ml-compose-top .ov-compose-orb{width:36px !important;height:36px !important;box-sizing:border-box !important;flex:none !important;display:grid !important;place-items:center !important;font-size:20px !important;}
+#ovSecondRow .ml-qa-item .ml-qicon svg{width:20px !important;height:20px !important;}
 #ovSecondRow .ml-qname, #ovSecondRow .ov-compose-label{font-size:19px !important;font-weight:800 !important;letter-spacing:.06em !important;text-transform:uppercase !important;white-space:nowrap !important;margin:0 !important;}
 #ovSecondRow .ml-qcount{margin-left:0 !important;}
+/* R2 (item 22/1): the QA glyphs get the SAME ball as the Compose orb — the ball
+   treatment harvested verbatim from .mail-stage .ml-qa-item .ml-qicon, in the
+   band's own rim colour (--qc). Before this, .ml-qicon in the topbar band was
+   a transparent box holding a 20px glyph (no ball), so the Compose ball read
+   ~2x the QA glyphs on the staged host. */
+#ovSecondRow .ml-qa-item .ml-qicon{border-radius:50% !important;background:radial-gradient(130% 130% at 30% 22%, #2b2b35 0%, #0d0d12 55%, #050607 100%) !important;border:1.5px solid var(--qc) !important;color:#ffffff !important;box-shadow:inset 0 2px 0 rgba(255,255,255,.4), inset 0 -6px 12px rgba(0,0,0,.7), 0 6px 16px rgba(0,0,0,.55), 0 0 14px -6px var(--qc) !important;}
 /* 25. THE TOGGLE NEVER COVERS THE COMPOSE CARD: the fixed MESSENGER/MAIL
    dock keeps its place, and the stage + reader gain bottom room so the
    compose card (and the last message) can always scroll fully clear
@@ -10195,4 +10201,34 @@ new MutationObserver(caps).observe(document.documentElement, {childList:true, su
 })();
 </script>
 
+<style id="fxr2-20261201-css">
+/* fxr2-20261201 — Mail Lane Round 2 (items 25/3, 23-child/4, 24-bottom/5).
+   Seating and geometry only; colours are the layers' own; nothing invented. */
+/* 3. THE TOGGLE DOCK IS SEATED IN FLOW: it was position:fixed, so at some
+   scroll position it always covered something — the bottom of the Mail
+   letter, Step 4 of the Compose dialog (the merged2 150px stage padding
+   only moved the Messenger composer). A sticky dock still passes over
+   content mid-scroll (measured: 11 intersections in a scroll sweep), so
+   the dock takes the header's own treatment (item 23): position:relative,
+   in the body flow after the stage, occupying its own space and covering
+   nothing at ANY scroll position. The fixed-era left/right offsets are
+   neutralised (they would shift a relative box sideways); the body
+   padding (the frame's --bw) already insets it exactly where it sat. */
+.nm-toggle-dock{position:relative !important;left:auto !important;right:auto !important;bottom:auto !important;margin-top:24px !important;}
+/* 4. EMPTY-BLACK MAIN AREA: .nm-msg-panes is a grid whose default
+   align-items:stretch stretched the reader pane to the rail's full height
+   (measured local 1280: rail 3030px driven by the 13 cards + lists host,
+   reader content 763px in a 3030px pane — 2,267px of empty black board
+   below the conversation). Panes now size to their own content. */
+.nm-msg-panes{align-items:start !important;}
+/* 5. BOTTOM-OF-LIST MEMBER ROWS (fx15 ALL CONTACTS inside the rail): the row
+   squeezed ball (42) + name + a 184px four-button row into the rail's inner
+   width, leaving the name ~56px — 'zoe — 92%' wrapped to three lines and
+   the button row spilled past the card edge. The row now keeps the pc-card
+   geometry: ball + name/% on one line (never wraps), the four icon balls
+   wrap to their own row beneath, inside the card at every list position. */
+.fx13-member{flex-wrap:wrap !important;row-gap:8px !important;}
+.fx13-member-name{white-space:nowrap !important;flex:1 1 auto !important;min-width:0 !important;}
+.fx15-member-acts{max-width:100% !important;}
+</style>
 </body></html>
