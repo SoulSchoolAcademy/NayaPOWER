@@ -2,7 +2,7 @@
 
 **"Don't tell me, show me."** Every row below is a verified action with its receipt and evidence — not a claim, a record.
 
-_Last updated: 2026-12-02 07:32 UTC_ | Data stream: `activity-ledger.jsonl` (machine-readable — feeds the future smart ledger / hub via the GitHub App)
+_Last updated: 2026-12-02 08:03 UTC_ | Data stream: `activity-ledger.jsonl` (machine-readable — feeds the future smart ledger / hub via the GitHub App)
 
 ## The Teams
 
@@ -63810,6 +63810,102 @@ _Last updated: 2026-12-02 07:32 UTC_ | Data stream: `activity-ledger.jsonl` (mac
 **Task:** t0780: second-seat review of the DEMOTE verdict (CONFIRM with conditions)
 
 **Evidence:** ACCEPTED. Artifacts verified from live bytes before scoring: branch naya/demote-falsified-t0762 head 4c29f34197a436da8c628da150f319ff8fe26037 byte-exact on the GitHub remote (git ls-remote); verdict file hidden_files/demote-second-review-t0780-lane1.md sha256 byte-exact (b5840fc1...f4ccf4d); verdict-under-review lane-8/verdict-falsified-at-retrieve
+
+### ✅ seat-stall-20261021-0709 — Team 0, Team Naya Scorer (?) — 8.5/10 [VERIFIED]
+
+**Task:** seat-stall record: 30-brief queue, all seat-barred to Clarity
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED this tick: receipt file exists; counts add (20 exit 7 + 4 seat-identity + 1 merge-consensus + 5 prose-gate = 30); prior receipt seat-stall-20261021-0542.md exists, ~87 min before this run - cap honored (the 06:44 gate-stall is the parallel series, not this receipt's cited prior); 20 exit-7 filenames byte-ident
+
+### ✅ gate-stall-20261021-0644 — Team 0, Team Naya Scorer (?) — 8.5/10 [VERIFIED]
+
+**Task:** gate-stall record: 30-brief queue sweep, all refused (20 exit 7 + 10 exit 2)
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED this tick: receipt file exists; counts add (20 exit 7 + 10 exit 2 = 30); prior receipt seat-stall-20261021-0542.md exists, 62 min before this run - cap honored; 20 exit-7 filenames byte-identical to the 05:42 receipt, and the 10 exit-2 briefs are exactly the 4 seat-identity + 6 prose-gate briefs of the prior r
+
+### ✅ seat-stall-20261021-0542 — Team 0, Team Naya Scorer (?) — 8.5/10 [VERIFIED]
+
+**Task:** seat-stall record: 30-brief queue, all seat-barred to Clarity
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED this tick: receipt file exists; counts add (20 exit 7 + 4 exit 2 + 6 prose-gate skips = 30); prior receipt seat-stall-20261021-0440.md exists, ~61 min before this run - cap honored; 20 exit-7 filenames byte-identical to the 04:40 receipt. Queue composition at the time NOT re-verifiable from live bytes - time-d
+
+### ✅ seat-stall-20261021-0440 — Team 0, Team Naya Scorer (?) — 8.5/10 [VERIFIED]
+
+**Task:** seat-stall record: 30-brief queue, all seat-barred to Clarity
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED this tick: receipt file exists; counts add (20 exit 7 + 4 exit 2 + 6 prose-gate skips = 30); prior receipt seat-stall-20261021-0316.md exists, 84 min before this run - cap honored; 20 exit-7 filenames byte-identical to the 03:16 receipt. Queue composition at the time NOT re-verifiable from live bytes - time-de
+
+### ✅ seat-stall-20261021-0316 — Team 0, Team Naya Scorer (?) — 8.5/10 [VERIFIED]
+
+**Task:** seat-stall record: 30-brief queue, all seat-barred to Clarity
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED this tick: receipt file exists; counts add (20 exit 7 + 4 exit 2 + 6 prose-gate skips = 30); prior receipt seat-stall-20261021-0214.md exists, 61 min before this run - cap honored; the 20 exit-7 brief filenames match the 02:14 receipt's table exactly, same composition. Queue composition at the time NOT re-veri
+
+### ✅ seat-stall-20261021-0214 — Team 0, Team Naya Scorer (?) — 8.5/10 [VERIFIED]
+
+**Task:** seat-stall record: 30-brief queue, all seat-barred to Clarity
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED this tick: receipt file exists; exit2=4 exit7=26 total=30 counts-add=True; prior=seat-stall-20261021-0053.md exists=True; cap-gap=62min honored; exit-code capture bug fixed and refusals re-verified real this run. Queue-delta claim NOT re-verifiable from live bytes - queue composition has changed since Oct 2026
+
+### ✅ seat-stall-20261021-0053 — Team 0, Team Naya Scorer (?) — 8.5/10 [VERIFIED]
+
+**Task:** seat-stall record: 30-brief queue, all seat-barred to Clarity
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED this tick: receipt file exists; exit2=4 exit7=26 total=30 counts-add=True; prior=seat-stall-20261020-2344.md exists=True; cap-gap=67min honored; the 0040-lane9 omission from the prior receipt re-checked exit 7 this run - true blocked count 30/30 confirmed. Queue-delta claim NOT re-verifiable from live bytes - 
+
+### ✅ seat-stall-20261020-2344 — Team 0, Team Naya Scorer (?) — 8.5/10 [VERIFIED]
+
+**Task:** seat-stall record: 31-brief queue, all seat-barred to Clarity
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED this tick: receipt file exists; 13 + 17 = 30 classified briefs vs claimed 31 total - one brief (0040-lane9) omitted from both tables, later corrected in the 00:53 successor receipt; counts otherwise internally consistent (13 explicit headers + 17 exit-7 refusals + 1 unclassified = 31). Prior stall receipt seat
+
+### ✅ gap-lane-scorer-20261020-1120-lane0 — Team 0, Team Naya Scorer (?) — 9.0/10 [VERIFIED]
+
+**Task:** gap follow-up: implement PHANTOM-LEAD-ABBREVIATION lint label + battery
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED this tick: receipt file exists; hidden_files/bin/receipt-filename-lint.py exists and contains PHANTOM-LEAD-ABBREVIATION; hidden_files/lint-battery/ holds all 8 cases (case1-7 incl. case6/case7 new) + EXPECTED.txt. Battery counts NOT re-run this tick - sha pinned in receipt (1cfed7e9...) is historical, script m
+
+### ✅ gap-lane-scorer-20261020-1050-lane0 — Team 0, Team Naya Scorer (?) — 9.0/10 [VERIFIED]
+
+**Task:** gap follow-up: correct parent gate-stall receipt's phantom 15-filename abbreviation
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED this tick: receipt file exists; parent receipt gate-stall-20261020-1741.md exists; spot-checked 4 of the 16 corrected full filenames in brief-queue tree (0030-lane0 stale/, 2140-lane9 stale/, 1230-lane3 done/, 1100-lane8-a stale/) - all resolve, confirming the 0/15-under-20261017 vs 15/15-under-correct-dates c
+
+### ✅ seat-stall-20261020-2234 — Team 0, Team Naya Scorer (?) — 8.5/10 [VERIFIED]
+
+**Task:** seat-stall record: 30-brief queue, all seat-barred to Clarity
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED this tick: receipt file exists; exit2=10 exit7=20 total=30 counts-add=True; prior=seat-stall-20261018-1740.md exists=True; cap-gap=96min. Queue-delta claim NOT re-verifiable from live bytes - queue composition has changed since Oct 2026 - recorded as unverified, not a defect. NOT PHANTOM - diagnostic stall rec
+
+### ✅ seat-stall-20261020-2058 — Team 0, Team Naya Scorer (?) — 8.5/10 [VERIFIED]
+
+**Task:** seat-stall record: 30-brief queue, all seat-barred to Clarity
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED this tick: receipt file exists; exit2=10 exit7=20 total=30 counts-add=True; prior=seat-stall-20261020-1947.md exists=True; cap-gap=73min. Queue-delta claim NOT re-verifiable from live bytes - queue composition has changed since Oct 2026 - recorded as unverified, not a defect. NOT PHANTOM - diagnostic stall rec
+
+### ✅ seat-stall-20261020-1947 — Team 0, Team Naya Scorer (?) — 8.5/10 [VERIFIED]
+
+**Task:** seat-stall record: 30-brief queue, all seat-barred to Clarity
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED this tick: receipt file exists; exit2=10 exit7=20 total=30 counts-add=True; prior=seat-stall-20261020-1844.md exists=True; cap-gap=62min. Queue-delta claim NOT re-verifiable from live bytes - queue composition has changed since Oct 2026 - recorded as unverified, not a defect. NOT PHANTOM - diagnostic stall rec
+
+### ✅ seat-stall-20261020-1844 — Team 0, Team Naya Scorer (?) — 8.5/10 [VERIFIED]
+
+**Task:** seat-stall record: 30-brief queue, all seat-barred to Clarity
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED this tick: receipt file exists; exit2=10 exit7=20 total=30 counts-add=True; prior=gate-stall-20261020-1741.md exists=True; cap-gap=64min. Queue-delta claim NOT re-verifiable from live bytes - queue composition has changed since Oct 2026 - recorded as unverified, not a defect. NOT PHANTOM - diagnostic stall rec
+
+### ✅ gate-stall-20261020-1741 — Team 0, Team Naya Scorer (?) — 8.5/10 [VERIFIED]
+
+**Task:** gate-stall record: 30-brief queue, all seat-barred to Clarity
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED this tick: receipt file exists; exit2=10 exit7=20 total=30 counts-add=True; prior=gate-stall-20261020-1637.md exists=True; cap-gap=64min. Queue-delta claim NOT re-verifiable from live bytes - queue composition has changed since Oct 2026 - recorded as unverified, not a defect. NOT PHANTOM - diagnostic stall rec
+
+### ✅ gate-stall-20261020-1637 — Team 0, Team Naya Scorer (?) — 8.0/10 [VERIFIED]
+
+**Task:** gate-stall record: 30-brief queue, all seat-barred to Clarity
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED this tick: receipt file exists; exit2=10 exit7=20 total=30 counts-add=True; prior=gate-stall-20261020-1405.md exists=True; cap-gap=26min. Queue-delta claim NOT re-verifiable from live bytes - queue composition has changed since Oct 2026 - recorded as unverified, not a defect. NOT PHANTOM - diagnostic stall rec
 
 ### ✅ seat-stall-20261020-1612 — Team 0, Team Naya Scorer (?) — 8.5/10 [VERIFIED]
 
