@@ -2,7 +2,7 @@
 
 **"Don't tell me, show me."** Every row below is a verified action with its receipt and evidence — not a claim, a record.
 
-_Last updated: 2026-12-02 11:31 UTC_ | Data stream: `activity-ledger.jsonl` (machine-readable — feeds the future smart ledger / hub via the GitHub App)
+_Last updated: 2026-12-02 12:01 UTC_ | Data stream: `activity-ledger.jsonl` (machine-readable — feeds the future smart ledger / hub via the GitHub App)
 
 ## The Teams
 
@@ -63891,6 +63891,18 @@ _Last updated: 2026-12-02 11:31 UTC_ | Data stream: `activity-ledger.jsonl` (mac
 
 **Evidence:** ACCEPTED. Artifacts verified from live bytes before scoring: branch naya/demote-falsified-t0762 head 4c29f34197a436da8c628da150f319ff8fe26037 byte-exact on the GitHub remote (git ls-remote); verdict file hidden_files/demote-second-review-t0780-lane1.md sha256 byte-exact (b5840fc1...f4ccf4d); verdict-under-review lane-8/verdict-falsified-at-retrieve
 
+### ✅ gap-seat-stall-20261023-0637-lane0 — Team 0, Team Naya Scorer (?) — 9.0/10 [VERIFIED]
+
+**Task:** Gap follow-up: attribute the 06:03 disappearance of six brief-gap-tNNNN briefs (parent seat-stall-20261023-0637 'silent deletion')
+
+**Evidence:** BACKLOG (oldest-first sweep; fresh window empty). VERIFIED this tick: dispatch-reconcile-tick.py exists and its dequeue loop implements exact-name receipt matching with an mtime-preserving move - the mechanism the receipt cites; internal arithmetic reconciles (8-6=2 survivors named). NOT PHANTOM - investigation record, no branch/SHA artifacts claim
+
+### 🟡 seat-stall-20261023-0637 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
+
+**Task:** Seat-stall record: 24-brief queue sweep, all refused for Clarity seat (19 exit 7 + 5 header-barred skips); queue 30->24, six gap briefs 'silently deleted' at 06:03 PDT
+
+**Evidence:** BACKLOG (oldest-first sweep; fresh window empty). VERIFIED this tick: split 19+5=24 holds; band split (b1) 20 + (b2) 1 + (b3) 1 + (b5) 2 = 24 holds; cap honored - prior receipt seat-stall-20261023-0533.md mtime 12:35:20Z, this receipt 13:42:27Z (~67 min, receipt claims ~64 min). NOT PHANTOM - diagnostic stall record, no branch/SHA artifacts claimed
+
 ### 🟡 seat-stall-20261023-0533 — Team 0, Team Naya Scorer (?) — 7.5/10 [PARTIAL]
 
 **Task:** Seat-stall record: 30-brief queue sweep, all refused for Clarity seat (25 exit 7 + 5 header-barred skips)
@@ -63902,6 +63914,12 @@ _Last updated: 2026-12-02 11:31 UTC_ | Data stream: `activity-ledger.jsonl` (mac
 **Task:** Seat-stall record: 30-brief queue sweep, all refused for Clarity seat (26 script refusals + 4 header-barred skips)
 
 **Evidence:** BACKLOG (oldest-first sweep; fresh window empty). VERIFIED this tick: split 26+4=30 holds; ORDERING 20+8+2=30 holds; cap honored - prior receipt seat-stall-20261023-0329.md mtime 10:30:03Z, this receipt 11:34:45Z (~65 min, receipt claims ~1.07h); the 4 header-barred briefs named explicitly. NOT PHANTOM - diagnostic stall record, no branch/SHA artif
+
+### ✅ gate-stall-20261202-1143 — Team 0, Team Naya Scorer (?) — 9.0/10 [VERIFIED]
+
+**Task:** Gate-stall record: 31-brief queue sweep, 31 attempted, 0 claimed, queue frozen 6 days
+
+**Evidence:** FRESH WINDOW (landed 11:44:13Z this tick; only unscored receipt). VERIFIED this tick: attempt log hidden_files/claim-sweeps/claim-sweep-20261202-0343.log exists and its SHA-256 matches the receipt exactly (5811a46b1ff248788cdef3c8f9e1edc9a2826623d100cfe9ac4411759e514327); split 29 exit-7 + 2 exit-2 = 31 holds against the 31-row table (exit-2 rows 2
 
 ### ✅ seat-stall-20261023-0329 — Team 0, Team Naya Scorer (?) — 8.0/10 [VERIFIED]
 
