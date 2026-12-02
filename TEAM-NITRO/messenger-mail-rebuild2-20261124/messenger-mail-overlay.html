@@ -12251,6 +12251,10 @@ html[data-variant="marble"] .orb .n-letter{
 .btnset .nm-mic.fx6-orb{background:none;border:0;box-shadow:none}
 .btnset .fx15-act.fx6-orb{background:none;border:0;box-shadow:none}
 
+/* performance wiring: orbs far offstage rest their animated layers
+   (the enhancer toggles .fx6-far by viewport distance each pass) */
+.btnset .fx6-far .marble,.btnset .fx6-far .ring-outer,.btnset .fx6-far .ring-inner,.btnset .fx6-far .comet-head,.btnset .fx6-far .comet-tail,.btnset .fx6-far .comet-filament,.btnset .fx6-far .comet-spill,.btnset .fx6-far .halo,.btnset .fx6-far .ripple{animation-play-state:paused}
+
 /* (b) layout for the new pieces */
 .btnset #nmReader .nm-reader-head{flex-wrap:wrap}
 .btnset .fx6-headwhen{flex:1 1 100%;order:6;margin-top:10px}
@@ -12414,7 +12418,19 @@ function fx6Presented(el){
   var r = el.getBoundingClientRect();
   if(r.width === 0) return false;
   if(r.right < -10 || r.left > window.innerWidth + 10) return false;
+  if(r.bottom < -600 || r.top > window.innerHeight + 600) return false;
   return true;
+}
+/* orbs far from the viewport keep the engine but rest their motion —
+   the seam pauses the animated layers while they are offstage, and
+   the sweep wakes them as they approach. Presentation is untouched
+   wherever a citizen can actually see the orb. */
+function fx6FarToggle(){
+  qa('.fx6-orb').forEach(function(el){
+    var r = el.getBoundingClientRect();
+    var far = r.bottom < -900 || r.top > window.innerHeight + 900 || r.right < -10 || r.left > window.innerWidth + 10;
+    el.classList.toggle('fx6-far', far);
+  });
 }
 function fx6Orbify(el, letter, size){
   if(!el || el.getAttribute('data-fx6-orb')) return;
@@ -12793,6 +12809,7 @@ function fx6Pass(){
   try{ fx6ConvRows(); }catch(e){}
   try{ fx6Mail(); }catch(e){}
   try{ fx6Lists(); }catch(e){}
+  try{ fx6FarToggle(); }catch(e){}
   fx6Busy = false;
 }
 /* the head clock is live — tick every second */
