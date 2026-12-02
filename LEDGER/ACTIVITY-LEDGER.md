@@ -2,7 +2,7 @@
 
 **"Don't tell me, show me."** Every row below is a verified action with its receipt and evidence — not a claim, a record.
 
-_Last updated: 2026-12-02 08:03 UTC_ | Data stream: `activity-ledger.jsonl` (machine-readable — feeds the future smart ledger / hub via the GitHub App)
+_Last updated: 2026-12-02 08:31 UTC_ | Data stream: `activity-ledger.jsonl` (machine-readable — feeds the future smart ledger / hub via the GitHub App)
 
 ## The Teams
 
@@ -63810,6 +63810,60 @@ _Last updated: 2026-12-02 08:03 UTC_ | Data stream: `activity-ledger.jsonl` (mac
 **Task:** t0780: second-seat review of the DEMOTE verdict (CONFIRM with conditions)
 
 **Evidence:** ACCEPTED. Artifacts verified from live bytes before scoring: branch naya/demote-falsified-t0762 head 4c29f34197a436da8c628da150f319ff8fe26037 byte-exact on the GitHub remote (git ls-remote); verdict file hidden_files/demote-second-review-t0780-lane1.md sha256 byte-exact (b5840fc1...f4ccf4d); verdict-under-review lane-8/verdict-falsified-at-retrieve
+
+### ✅ seat-stall-20261021-0918 — Team 0, Team Naya Scorer (?) — 9.0/10 [VERIFIED]
+
+**Task:** Seat stall 09:18 UTC: 30 queued briefs evaluated, zero claimable for Clarity seat
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED this tick: prior stall receipt seat-stall-20261021-0816.md exists at 08:16:34 UTC, 62 min before this receipt - stall cap honored; the receipt's cited drain source t1132-lane10.md exists in twelve-lane-receipts/ (mtime 08:13 UTC) and the 0816 receipt's own delta names the same drain, corroborating the queue mo
+
+### ✅ seat-stall-20261021-0816 — Team 0, Team Naya Scorer (?) — 9.0/10 [VERIFIED]
+
+**Task:** Seat stall 08:16 UTC: 29 queued briefs evaluated, zero claimable for Clarity seat
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED this tick on workspace bytes: cited drain receipts t1130-lane10.md (mtime 07:42 UTC) and t1132-lane10.md (mtime 08:13 UTC) both exist in twelve-lane-receipts/, matching the receipt's delta claim; prior stall receipt seat-stall-20261021-0709.md exists at 07:10 UTC, 66 min before this receipt - stall cap honored
+
+### ✅ gate-stall-20261202-0829 — Team 0, Team Naya Scorer (?) — 8.5/10 [VERIFIED]
+
+**Task:** gate-stall record: 31-brief queue sweep, all refused (29 exit 7 + 2 exit 2)
+
+**Evidence:** FRESH WINDOW. VERIFIED this tick: claim log claim-sweep-20261202-0028.log exists and its SHA-256 (2737fd420273a89323f9bc40845454385e7c6d89aaaf094d5a7736598a68f3be) matches the receipt's cited hash exactly; queue still 31 briefs; cap honored - prior receipt 0725 mtime 07:26Z, 63 min before this run. The (b1)-vs-(b5) ordering divergence is carried ex
+
+### ✅ gap-distill-daily-20261024-lane0 — Team 0, Team Naya Scorer (?) — 9.2/10 [VERIFIED]
+
+**Task:** gap-distill-daily-20261024: freshness re-derivation at landing time + reconcile re-execution for the mission-state landing bundle
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED this tick: parent receipt distill-daily-20261024.md exists; landing bundle hidden_files/distill-daily-20261024/ exists with reconcile.py and reconciled-CURRENT-MISSION-STATE.md; receipt re-verified both landing inputs live at the time (main tip 95719c4e, branch tip accf8f30, file SHAs cited) and re-executed th
+
+### ✅ gap-distill-daily-20261022-lane0 — Team 0, Team Naya Scorer (?) — 9.5/10 [VERIFIED]
+
+**Task:** gap-distill-daily-20261022: capture the old code's 5-FAIL end-to-end output pre-edit, or name the deeper root cause with proof
+
+**Evidence:** BACKLOG (oldest-first sweep). VERIFIED this tick: receipt file exists with a full command transcript of the owed 5-FAIL capture (exit 1, 5 FAILs all flagging #2793, 6-file scope); poisoning window named with byte-proof (snapshot commit 986ded12 L14, 'archived' in #2793's forward segment; cleared at e6197211 05:40 PDT refresh); contrast runs documen
+
+### ✅ gate-stall-20261202-0725 — Team 0, Team Naya Scorer (?) — 8.5/10 [VERIFIED]
+
+**Task:** gate-stall record: 31-brief queue sweep, all refused (29 exit 7 + 2 exit 2)
+
+**Evidence:** FRESH WINDOW. VERIFIED this tick: claim log claim-sweep-20261201-2323.log exists and its SHA-256 (6c0b18cc3a6c116a4f0c1ee24c2197d198c1e2a9947a10b207d6e3c42d36172a) matches the receipt's cited hash exactly; queue still 31 briefs; cap honored - prior receipt 0624 mtime 06:24:58Z, ~61 min before this run (60m19s by run clock). Small new value noted: r
+
+### ✅ gate-stall-20261202-0624 — Team 0, Team Naya Scorer (?) — 8.5/10 [VERIFIED]
+
+**Task:** gate-stall record: 31-brief queue sweep, all refused (29 exit 7 + 2 exit 2)
+
+**Evidence:** FRESH WINDOW. VERIFIED this tick: claim log claim-sweep-20261201-2223.log exists and its SHA-256 (741db23c74833012389b0dfa73b38efd9b664ab01db4d9c863cd6267464e4e40) matches the receipt's cited hash exactly; queue still 31 briefs; cap honored - prior receipt 0518 mtime 05:19:43Z, 65 min before this run. Small new value noted: the (b1)-vs-(b5) orderin
+
+### ✅ gate-stall-20261202-0518 — Team 0, Team Naya Scorer (?) — 8.5/10 [VERIFIED]
+
+**Task:** gate-stall record: 31-brief queue sweep, all refused (29 exit 7 + 2 exit 2)
+
+**Evidence:** FRESH WINDOW. VERIFIED this tick: claim log claim-sweep-20261201-2118.log exists and its SHA-256 (514e141d6b185b0860abd0bca3d629a2afd756ece4b712fdb8f756a95127b71e) matches the receipt's cited hash exactly; queue still 31 briefs; cap honored - prior receipt 0413 mtime 04:15:28Z, 64 min before this run. NOT PHANTOM - diagnostic stall record, no branc
+
+### ✅ gate-stall-20261202-0413 — Team 0, Team Naya Scorer (?) — 8.5/10 [VERIFIED]
+
+**Task:** gate-stall record: 31-brief queue sweep, all refused (29 exit 7 + 2 exit 2)
+
+**Evidence:** FRESH WINDOW. VERIFIED this tick: queue holds 31 brief-* files live now; sampled briefs exist (brief-gap-gate-stall-20261026-2230-lane0, brief-gap-t1468-lane5, brief-gap-gap-gap-t0547-lane1-lane1, depth-4 scorer filing, brief-gap-gap-gap-gap-t1564-lane11); claim log claim-sweep-20261201-2013.log exists; cap honored - prior gate-stall receipt 202611
 
 ### ✅ seat-stall-20261021-0709 — Team 0, Team Naya Scorer (?) — 8.5/10 [VERIFIED]
 
