@@ -11520,7 +11520,18 @@ window.__fxf2={version:"fxf2-20261202",source:"fxextra-20261201",people:people,s
       linear-gradient(150deg,#1d1d24 0%,#0a0a0f 52%,#030304 100%);
   padding:18px 16px 16px;gap:16px;min-height:168px;
 }
-.theme-board.person .who{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:8px}
+/* THE STACK (owner, live 2026-12-02, after the F5 brief): the name goes
+   UNDERNEATH the initial, never beside it — beside looked squished.
+   .who becomes display:contents so the ball and the name are direct
+   items of .person-top: ball first (top-left), the percentage second
+   (top-right, its protected seat, untouched), the name third — flexed
+   onto its OWN line at the full card width, underneath the ball. A
+   10-letter name takes its line and can never reach the percentage. */
+.theme-board.person .person-top{flex-wrap:wrap;row-gap:10px}
+.theme-board.person .person-top>.who{display:contents}
+.theme-board.person .person-top .ball{order:1}
+.theme-board.person .person-top .pct-block{order:2;margin-left:auto}
+.theme-board.person .who .nm{order:3;flex:1 1 100%}
 .theme-board.person .who .nm{
   font-family:"Marcellus",Georgia,serif;font-weight:400;font-size:24px;letter-spacing:.015em;
   color:#fff;white-space:nowrap;
@@ -11535,9 +11546,6 @@ window.__fxf2={version:"fxf2-20261202",source:"fxextra-20261201",people:people,s
    stack in flow — nothing covered, every card tappable. */
 #nmLikeMindsList{height:auto!important;max-height:none!important}
 .theme-board.person .pct-block{flex:none}
-.theme-board.person.fx5-long .person-top{flex-wrap:wrap}
-.theme-board.person.fx5-long .who{flex:1 1 100%}
-.theme-board.person.fx5-long .pct-block{margin-left:auto}
 .theme-board.person .icons{margin-top:2px;gap:10px}
 .theme-board.person .icons .jwrap,
 .theme-board.person .icons .jscale,
@@ -11559,22 +11567,15 @@ window.__fxf2={version:"fxf2-20261202",source:"fxextra-20261201",people:people,s
       var nm = card.querySelector('.who .nm') || card.querySelector('.nm');
       var who = card.querySelector('.who');
       if(!nm || !who) return;
+      /* the name has its own full-width line under the ball (the stack),
+         so the fit measures the name against that line: an ordinary name
+         keeps the full 24px; only a truly long one steps down toward
+         the 17px floor, and it can never touch the percentage, which
+         sits on the ball's row, above it. */
       nm.style.fontSize = '';
-      card.classList.remove('fx5-long');
       var size = 24;
-      while(size > 17 && who.scrollWidth > who.clientWidth + 1){
+      while(size > 17 && nm.scrollWidth > nm.clientWidth + 1){
         size -= 1; nm.style.fontSize = size + 'px';
-      }
-      if(who.scrollWidth > who.clientWidth + 1){
-        /* still colliding at the floor: the card gives the name its own
-           row and the percentage drops under it, right-aligned — the
-           name stays whole and full-size, nothing touches. */
-        card.classList.add('fx5-long');
-        nm.style.fontSize = '';
-        size = 24;
-        while(size > 17 && who.scrollWidth > who.clientWidth + 1){
-          size -= 1; nm.style.fontSize = size + 'px';
-        }
       }
     });
   }
