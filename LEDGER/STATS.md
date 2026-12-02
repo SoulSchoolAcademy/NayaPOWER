@@ -1,12 +1,12 @@
 # Smart Stats — Team Naya
 
-_Last updated: 2026-12-02 16:33 UTC_
+_Last updated: 2026-12-02 17:01 UTC_
 
 ## Actions: verified, not claimed
 
-- **Total scored actions:** 11300
+- **Total scored actions:** 11320
 - ✅ Verified (8+): 11110
-- 🟡 Partial (5–7): 179
+- 🟡 Partial (5–7): 199
 - 🟠 Weak (<5): 4
 - 🚨 Phantom (claimed, never existed): 7
 - **Verification rate:** 98% of actions fully verified
@@ -525,26 +525,26 @@ _Last updated: 2026-12-02 16:33 UTC_
 - **gate-stall-20261026-1541:** 2 actions, avg 8.2/10
 - **gate-stall-20261026-1703:** 2 actions, avg 8.2/10
 - **lane-scorer-20261026-1812:** 1 actions, avg 9.0/10
-- **gate-stall-20261026-1918:** 1 actions, avg 9.0/10
-- **gate-stall-20261026-2019:** 1 actions, avg 9.0/10
-- **gate-stall-20261026-2122:** 1 actions, avg 9.0/10
-- **gate-stall-20261026-2230:** 1 actions, avg 9.0/10
-- **gate-stall-20261026-2334:** 1 actions, avg 9.0/10
-- **gate-stall-20261027-0039:** 1 actions, avg 9.0/10
-- **gate-stall-20261027-0145:** 1 actions, avg 9.0/10
-- **gate-stall-20261027-0248:** 1 actions, avg 9.0/10
-- **gate-stall-20261027-0348:** 1 actions, avg 9.0/10
-- **gate-stall-20261027-0454:** 1 actions, avg 9.0/10
-- **gate-stall-20261027-0559:** 1 actions, avg 9.0/10
-- **gate-stall-20261027-0703:** 1 actions, avg 9.0/10
-- **gate-stall-20261027-0808:** 1 actions, avg 9.0/10
-- **gate-stall-20261027-0913:** 1 actions, avg 9.0/10
-- **gate-stall-20261027-1018:** 1 actions, avg 9.0/10
-- **gate-stall-20261027-1123:** 1 actions, avg 9.0/10
-- **gate-stall-20261027-1224:** 1 actions, avg 9.0/10
-- **gate-stall-20261027-1330:** 1 actions, avg 9.0/10
-- **gate-stall-20261027-1436:** 2 actions, avg 9.0/10
-- **gate-stall-20261026-1812:** 1 actions, avg 9.0/10
+- **gate-stall-20261026-1918:** 2 actions, avg 8.2/10
+- **gate-stall-20261026-2019:** 2 actions, avg 8.2/10
+- **gate-stall-20261026-2122:** 2 actions, avg 8.2/10
+- **gate-stall-20261026-2230:** 2 actions, avg 8.2/10
+- **gate-stall-20261026-2334:** 2 actions, avg 8.2/10
+- **gate-stall-20261027-0039:** 2 actions, avg 8.2/10
+- **gate-stall-20261027-0145:** 2 actions, avg 8.2/10
+- **gate-stall-20261027-0248:** 2 actions, avg 8.2/10
+- **gate-stall-20261027-0348:** 2 actions, avg 8.2/10
+- **gate-stall-20261027-0454:** 2 actions, avg 8.2/10
+- **gate-stall-20261027-0559:** 2 actions, avg 8.2/10
+- **gate-stall-20261027-0703:** 2 actions, avg 8.2/10
+- **gate-stall-20261027-0808:** 2 actions, avg 8.2/10
+- **gate-stall-20261027-0913:** 2 actions, avg 8.2/10
+- **gate-stall-20261027-1018:** 2 actions, avg 8.2/10
+- **gate-stall-20261027-1123:** 2 actions, avg 8.2/10
+- **gate-stall-20261027-1224:** 2 actions, avg 8.2/10
+- **gate-stall-20261027-1330:** 2 actions, avg 8.2/10
+- **gate-stall-20261027-1436:** 3 actions, avg 8.5/10
+- **gate-stall-20261026-1812:** 2 actions, avg 8.2/10
 - **distill-weekly-20261025-librarian-heir:** 2 actions, avg 8.8/10
 - **gate-stall-20261027-1538:** 1 actions, avg 9.0/10
 - **gate-stall-20261027-1644:** 1 actions, avg 9.0/10
