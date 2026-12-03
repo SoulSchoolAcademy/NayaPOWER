@@ -614,7 +614,13 @@ textarea.ml-input.mlx-body:focus{ border-color:var(--ml-blue); box-shadow:0 0 24
 (function(){
   function ls(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
   function me(){
-    var a = window.__nayaAlias || ls('nayanet_smart_alias') || '';
+    /* The citizen is the name in the address — read the path FIRST: this
+       head script runs before the mail worker's own alias inject, so on a
+       first arrival the stored alias can still be another citizen's (or
+       nobody's). The path is the truth the address itself carries. */
+    var a = '';
+    try { a = String(window.location.pathname.split('/')[1] || '').toLowerCase(); } catch(e){}
+    if (!/^[a-z0-9][a-z0-9-]{0,62}$/.test(a)) a = window.__nayaAlias || ls('nayanet_smart_alias') || '';
     a = String(a).toLowerCase().replace(/[^a-z0-9-]/g,'');
     return a || 'naya4';
   }
