@@ -22689,5 +22689,189 @@ document.addEventListener('click', function(ev){
    Rule verbatim from the checker-proven fx52b build. */
 .person .person-name{font-size:19px;font-weight:700;color:#ffffff}
 </style>
+
+<style id="hub-inplace-linkrow-css">
+/* HUB IN-PLACE SWAP (f) 2026-12-03 — the link row under Change cover is the
+   NICE row again (ruling 15): the citizen's buttons as Set nav-row pills with
+   REAL 36px marble balls carrying each button's own glyph. The record-driven
+   seam row (#swap10Slots, raw system names) retires from view; the buttons
+   themselves are harvested from the page's own membership buttons
+   (Naya Academy / AI Masterclass / Fast Action Club, with their real URLs). */
+#swap10Slots{display:none!important}
+#hiLinkRow{position:absolute;top:59px;right:16px;display:flex;gap:10px;z-index:12}
+#hiLinkRow .hi-link{height:52px;padding:6px 18px 6px 8px;border-radius:999px;width:auto;text-decoration:none;font-size:17px}
+#hiLinkRow .hi-link .ball{--s:36px}
+@media (max-width:700px){ #hiLinkRow{flex-wrap:wrap;justify-content:flex-end} }
+#hiLinkShade{position:fixed;inset:0;background:rgba(3,3,6,.72);z-index:4000;display:flex;align-items:center;justify-content:center}
+#hiLinkBoard{width:min(680px,92vw);max-height:86vh;overflow:auto;background:linear-gradient(180deg,#101016,#070708);border:2.5px solid #8e24aa;border-radius:22px;padding:26px 28px;box-shadow:0 30px 80px rgba(0,0,0,.8),0 0 44px -8px rgba(142,36,170,.55);color:#fff}
+#hiLinkBoard h3{margin:0 0 6px;font-size:25px;font-weight:800;color:#fff}
+#hiLinkBoard .hi-sub{font-size:17px;color:#fff;opacity:.92;margin:0 0 18px}
+#hiLinkBoard .hi-row{display:flex;gap:10px;margin-bottom:12px;align-items:center}
+#hiLinkBoard .hi-row input{flex:1;min-width:0;background:#0a0a0e;border:1.5px solid rgba(255,255,255,.35);border-radius:12px;color:#fff;font-size:17px;padding:10px 12px;font-family:inherit}
+#hiLinkBoard .hi-row input.hi-url{flex:1.6}
+#hiLinkBoard .hi-x{flex:none;width:40px;height:40px;border-radius:50%;border:1.5px solid rgba(255,255,255,.4);background:#050607;color:#fff;font-size:17px;cursor:pointer}
+#hiLinkBoard .hi-actions{display:flex;gap:12px;margin-top:18px;flex-wrap:wrap}
+#hiLinkBoard .hi-btn{height:48px;padding:6px 22px 6px 10px;border-radius:999px;width:auto;font-size:17px}
+#hiLinkBoard .hi-btn .ball{--s:32px}
+</style>
+<script id="hub-inplace-linkrow">
+/* HUB IN-PLACE SWAP (f) 2026-12-03 — behaviour per ruling 15: a tap goes
+   straight to the page; a HOLD opens the editor (change the label or the
+   URL, add up to five, remove). Edits save to this device
+   (localStorage naya.hub.linkrow.v1) and re-render the row; the row's
+   content otherwise comes from the page's own buttons, harvested live. */
+(function(){
+  var LS = 'naya.hub.linkrow.v1';
+  var PALETTE = ['#8e24aa', '#0f52ba', '#07925f', '#eda900', '#e0001a'];
+  function rgba(hex, a){
+    var n = parseInt(hex.slice(1), 16);
+    return 'rgba(' + ((n >> 16) & 255) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')';
+  }
+  function harvest(){
+    var out = [];
+    var btns = document.querySelectorAll('#mwCoverMships .mw-mship-btn');
+    for (var i = 0; i < btns.length; i++){
+      var b = btns[i];
+      var label = (b.innerText || '').replace(/\s+/g, ' ').trim();
+      if (!label) continue;
+      var svg = b.querySelector('svg');
+      out.push({ label: label, url: b.getAttribute('href') || '#',
+        color: (b.style.getPropertyValue('--mc') || '').trim() || PALETTE[out.length % PALETTE.length],
+        svg: svg ? svg.outerHTML : '' });
+    }
+    return out;
+  }
+  function data(){
+    try {
+      var v = JSON.parse(localStorage.getItem(LS) || 'null');
+      if (v && v.length) return v;
+    } catch (e) {}
+    return harvest();
+  }
+  function attachHold(a){
+    var t = null, fired = false;
+    a.addEventListener('pointerdown', function(){
+      fired = false;
+      t = setTimeout(function(){ fired = true; openEditor(); }, 650);
+    });
+    ['pointerup', 'pointerleave', 'pointercancel'].forEach(function(ev){
+      a.addEventListener(ev, function(){ if (t) clearTimeout(t); });
+    });
+    a.addEventListener('click', function(e){
+      if (fired){ e.preventDefault(); e.stopPropagation(); fired = false; }
+    }, true);
+  }
+  function render(){
+    var slot = document.getElementById('swap10Slots');
+    if (!slot || !slot.parentNode) return false;
+    var items = data();
+    if (!items.length) return false;
+    var row = document.getElementById('hiLinkRow');
+    if (!row){
+      row = document.createElement('div');
+      row.id = 'hiLinkRow';
+      row.setAttribute('aria-label', 'Your link buttons');
+      slot.parentNode.insertBefore(row, slot.nextSibling);
+    }
+    row.innerHTML = '';
+    items.slice(0, 5).forEach(function(it){
+      var a = document.createElement('a');
+      a.className = 'nav-row hi-link';
+      a.href = it.url || '#';
+      a.style.setProperty('--nav', it.color);
+      a.style.setProperty('--c', it.color);
+      a.style.setProperty('--cg', rgba(it.color, .55));
+      if (/^https?:/i.test(it.url || '')){ a.target = '_blank'; a.rel = 'noopener'; }
+      var ball = document.createElement('span');
+      ball.className = 'ball';
+      ball.setAttribute('aria-hidden', 'true');
+      var fl = document.createElement('span');
+      fl.className = 'marbleflow';
+      ball.appendChild(fl);
+      if (it.svg){
+        var t = document.createElement('span');
+        t.innerHTML = it.svg;
+        var sv = t.querySelector('svg');
+        if (sv) ball.appendChild(sv);
+      }
+      a.appendChild(ball);
+      a.appendChild(document.createTextNode(it.label));
+      attachHold(a);
+      row.appendChild(a);
+    });
+    return true;
+  }
+  function closeEditor(){
+    var s = document.getElementById('hiLinkShade');
+    if (s) s.remove();
+  }
+  function openEditor(){
+    closeEditor();
+    var items = data().slice(0, 5);
+    var shade = document.createElement('div');
+    shade.id = 'hiLinkShade';
+    var board = document.createElement('div');
+    board.id = 'hiLinkBoard';
+    board.innerHTML = '<h3>Your link buttons</h3><p class="hi-sub">Tap a button to go. Hold a button to edit it here — change its name or where it goes.</p>';
+    var rows = document.createElement('div');
+    function rowEl(it){
+      var r = document.createElement('div');
+      r.className = 'hi-row';
+      var l = document.createElement('input');
+      l.className = 'hi-label'; l.value = it.label || ''; l.placeholder = 'Button name'; l.maxLength = 40;
+      var u = document.createElement('input');
+      u.className = 'hi-url'; u.value = it.url || ''; u.placeholder = 'https://…'; u.maxLength = 300;
+      var x = document.createElement('button');
+      x.type = 'button'; x.className = 'hi-x'; x.textContent = '✕'; x.setAttribute('aria-label', 'Remove this button');
+      x.addEventListener('click', function(){ r.remove(); });
+      r.appendChild(l); r.appendChild(u); r.appendChild(x);
+      r.dataset.color = it.color || PALETTE[rows.children.length % PALETTE.length];
+      r.dataset.svg = it.svg || '';
+      return r;
+    }
+    items.forEach(function(it){ rows.appendChild(rowEl(it)); });
+    board.appendChild(rows);
+    var actions = document.createElement('div');
+    actions.className = 'hi-actions';
+    function pill(label, color, fn){
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'nav-row hi-btn';
+      b.style.setProperty('--nav', color); b.style.setProperty('--c', color); b.style.setProperty('--cg', rgba(color, .55));
+      var ball = document.createElement('span'); ball.className = 'ball'; ball.setAttribute('aria-hidden', 'true');
+      var fl = document.createElement('span'); fl.className = 'marbleflow'; ball.appendChild(fl);
+      b.appendChild(ball); b.appendChild(document.createTextNode(label));
+      b.addEventListener('click', fn);
+      return b;
+    }
+    actions.appendChild(pill('Add a button', '#eda900', function(){
+      if (rows.children.length >= 5) return;
+      rows.appendChild(rowEl({ label: '', url: '', color: PALETTE[rows.children.length % PALETTE.length], svg: '' }));
+    }));
+    actions.appendChild(pill('Save', '#7d00e6', function(){
+      var out = [];
+      for (var i = 0; i < rows.children.length; i++){
+        var r = rows.children[i];
+        var label = r.querySelector('.hi-label').value.trim();
+        var url = r.querySelector('.hi-url').value.trim();
+        if (!label || !url) continue;
+        out.push({ label: label, url: url, color: r.dataset.color, svg: r.dataset.svg });
+      }
+      try { localStorage.setItem(LS, JSON.stringify(out)); } catch (e) {}
+      closeEditor();
+      render();
+    }));
+    actions.appendChild(pill('Cancel', '#3f51b5', closeEditor));
+    board.appendChild(actions);
+    shade.appendChild(board);
+    shade.addEventListener('click', function(e){ if (e.target === shade) closeEditor(); });
+    document.body.appendChild(shade);
+  }
+  var tries = 0;
+  (function boot(){
+    if (render()) return;
+    if (++tries < 20) setTimeout(boot, 500);
+  })();
+})();
+</script>
 </body>
 </html>
