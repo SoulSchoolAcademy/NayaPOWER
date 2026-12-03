@@ -7940,7 +7940,7 @@ window.BoardActions = (() => {
         const isValue = track === 'value';
         const row = el('div', 'rate-row');
         /* r63 deviation 1 (coordinator-ruled, Design Laws \u00a73.1): the Code Set demo's inline row colours (bright violet / navy) are off-palette; the rows carry the law's royal purple #8e24aa / sapphire #0f52ba \u2014 item 8's checker-measured r55 presentation. */
-        row.style.cssText = isValue ? '--sc:#7d00e6;--scg:rgba(125,0,230,.72)' : '--sc:#001e8a;--scg:rgba(0,30,138,.72)'; /* SWAP 7: the Set's row colours */
+        row.style.cssText = isValue ? '--sc:#8e24aa;--scg:rgba(142,36,170,.72)' : '--sc:#0f52ba;--scg:rgba(15,82,186,.72)';
         const lab = el('span', 'rl', isValue ? 'VALUE' : 'INTELLIGENCE');
         row.appendChild(lab);
         const stars = el('span', 'star-row');
@@ -7984,8 +7984,7 @@ window.BoardActions = (() => {
       rateOrb.setAttribute('aria-label', 'The I button');
       /* r64: NO render-time fill here. This renderer runs before the orb-engine script (r37-fix) has parsed, so a guarded fillOrb call here loses the race and nothing re-fills the orb (CHECKER-REPORT-R63 §2). The orb is filled by the engine's own late-fill sweep — the single fill path for rate i-orbs — defined in the r37-fix script immediately after fillOrb/makeOrb. */
       rateHead.appendChild(rateOrb);
-      rateHead.appendChild(el('span', 'tt', 'Rate the Intelligence'));
-      rateHead.insertAdjacentHTML('beforeend', '<span class="end"><span class="star rate-big-star" style="--sc:#7d00e6;--scg:rgba(125,0,230,.72)" role="img" aria-label="A big purple star"><span class="star-shape" aria-hidden="true"></span></span></span>'); /* SWAP 7: the Set's .end big star, restored */
+      rateHead.appendChild(el('span', 'tt', 'RATE THE INTELLIGENCE'));
       rateSec.appendChild(rateHead);
       rateSec.appendChild(rankRow('value'));
       rateSec.appendChild(rankRow('intel'));
@@ -11239,45 +11238,6 @@ window.NayaJewels = (() => {
     const b = el('article', 'intel-board gboard-note gbscope tone-' + (note.kind === 'naya-note' ? 'blue' : note.kind === 'smart-post' ? 'green' : note.kind === 'smart-note' ? 'purple' : (note.tone || 'purple')) /* r65 item 6: the board's tone is its KIND's colour (Smart Note purple / Naya Note blue / Smart Post green), whatever source built the note */);
     b.style.setProperty('--c', note.kind === 'naya-note' ? '#0f52ba' : note.kind === 'smart-post' ? '#07925f' : '#5e166e'); b.style.setProperty('--cg', note.kind === 'naya-note' ? 'rgba(15,82,186,.4)' : note.kind === 'smart-post' ? 'rgba(7,146,95,.4)' : 'rgba(94,22,110,.4)'); /* r65 item 6: Smart Post carries emerald, its kind colour */ /* r61: outer board colour by kind (item 27 law): Naya Note = sapphire #0f52ba; otherwise the Code Set's own gboard-note assignment #5e166e / rgba(94,22,110,.4) (the Smart Note purple seat, verbatim from the source demo) */
     b.setAttribute('aria-label', 'Smart Note ' + (note.id || 'untitled'));
-    /* SWAP 7 (2026-12-03): the block's inner construction is the Code Set's —
-       bodies as elevated cards with Kit jewel bullets; section heads carry the
-       Set's Kit jewel with the Set's own per-section glyphs. Data, order,
-       tones and wiring stay the Hub's own. */
-    const rgbOf = (hex) => { const h = String(hex || '').replace('#', ''); return parseInt(h.slice(0, 2), 16) + ',' + parseInt(h.slice(2, 4), 16) + ',' + parseInt(h.slice(4, 6), 16); };
-    const setHeadJewel = (name, color) => {
-      const n = String(name || '').toUpperCase().replace(/[\u2018\u2019]/g, "'");
-      let g = null;
-      if (n.includes('CHILD')) g = '<circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.4 3.6-5 7-5s6.2 1.6 7 5"/>';
-      else if (n.includes('GRANDMA')) g = '<circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.4 3.6-5 7-5s6.2 1.6 7 5"/>';
-      else if (n.includes('WHAT IT MEANS')) g = '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="#fff" stroke="none"/>';
-      else if (n.includes('WHY IT MATTERS')) g = '<path d="M12 3l1.9 4.6L18.5 9l-4.6 1.4L12 15l-1.9-4.6L5.5 9l4.6-1.4Z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8Z"/>';
-      else if (n.includes('HOW IT CONNECTS')) g = '<circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="M8.3 10.8l6.9-4M8.3 13.2l6.9 4"/>';
-      else if (n.includes("WHAT IT'S NOT") || n.includes('WHAT ITS NOT')) g = '';
-      else if (n.includes('HOW TO APPLY') || n.includes('HOW TO USE')) g = '<path d="M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9Z"/>';
-      else if (n.includes("WHAT'S IN IT")) g = '<path d="M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9Z"/>';
-      if (g === null) return layerJewel(name, color);
-      const svg = g ? '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' + g + '</svg>' : '';
-      return '<span class="jwrap s36"><span class="jscale"><span class="jewel" style="--jc:' + color + ';--jcg:rgba(' + rgbOf(color) + ',.72)" aria-hidden="true">' + svg + '</span></span></span>';
-    };
-    const elevatedHTML = (rawBody, sectionColor) => {
-      const raw = String(rawBody || '').trim();
-      if (!raw) return '';
-      let blocks = raw.split(/\n\s*\n/).map(s => s.trim()).filter(Boolean);
-      if (blocks.length === 1) {
-        const ss = blocks[0].split(/(?<=[.!?])\s+/).map(s => s.trim()).filter(Boolean);
-        if (ss.length > 1) {
-          const groups = Math.min(3, ss.length);
-          const per = Math.ceil(ss.length / groups);
-          blocks = [];
-          for (let gi = 0; gi < ss.length; gi += per) blocks.push(ss.slice(gi, gi + per).join(' '));
-        }
-      }
-      if (blocks.length > 4) { const hd = blocks.slice(0, 3); hd.push(blocks.slice(3).join('\n\n')); blocks = hd; }
-      return blocks.map((blk, bi) => {
-        const cc = bi === 0 ? sectionColor : (bi % 2 === 1 ? '#00d0ff' : '#eda900');
-        return '<div class="elevated-card" style="--ec:' + cc + ';--ecg:rgba(' + rgbOf(cc) + ',.72)"><span class="jewel" style="--jc:' + cc + ';--jcg:rgba(' + rgbOf(cc) + ',.72)" aria-hidden="true"></span>' + md(blk) + '</div>';
-      }).join('');
-    };
     b.dataset.intelligenceId = 'smart-note-' + String(note.id || idx).toLowerCase();
 
     /* — Block top: identity (jewel + title + meta) · truth badge — */
@@ -11444,13 +11404,13 @@ window.NayaJewels = (() => {
     if (nutshellLayer) {
       const ns = el('article', 'gboard-rboard nutshell-board');
       ns.style.setProperty('--c', '#e8e6df'); /* r61: the Code Set demo's own nutshell-board --c assignment */
-      ns.innerHTML = '<div class="gboard-head nutshell-head"><h3>IN A NUTSHELL</h3></div><div class="gboard-body"><div class="ib-nutshell elevated-stack">' + elevatedHTML(snCapSentences(nutshellLayer.body, 4), '#e8e6df') + '</div></div>'; /* r61: the title moves into the source-pattern head (h3); the Hub's ib-nutshell body rides inside the gboard-body, content unchanged. NUTSHELL-CLIP FIX (2026-11-17): the full text — the 600-char slice cut every long nutshell mid-sentence with no ellipsis and no way to expand it. */
+      ns.innerHTML = '<div class="gboard-head nutshell-head"><h3>IN A NUTSHELL</h3></div><div class="gboard-body"><div class="ib-nutshell">' + md(snCapSentences(nutshellLayer.body, 4)) + '</div></div>'; /* r61: the title moves into the source-pattern head (h3); the Hub's ib-nutshell body rides inside the gboard-body, content unchanged. NUTSHELL-CLIP FIX (2026-11-17): the full text — the 600-char slice cut every long nutshell mid-sentence with no ellipsis and no way to expand it. */
       b.appendChild(ns);
       nutBoardEl = ns;
     } else if (nutSourceLayer) {
       const ns = el('article', 'gboard-rboard nutshell-board');
       ns.style.setProperty('--c', '#e8e6df'); /* r61: the Code Set demo's own nutshell-board --c assignment */
-      ns.innerHTML = '<div class="gboard-head nutshell-head"><h3>IN A NUTSHELL</h3></div><div class="gboard-body"><div class="ib-nutshell elevated-stack">' + elevatedHTML(snCapSentences(nutSourceLayer.body, 4), '#e8e6df') + '</div></div>'; /* r61: same conversion as the nutshell-layer branch above. NUTSHELL-CLIP FIX (2026-11-17): the full text — same cut, same fix. */
+      ns.innerHTML = '<div class="gboard-head nutshell-head"><h3>IN A NUTSHELL</h3></div><div class="gboard-body"><div class="ib-nutshell">' + md(snCapSentences(nutSourceLayer.body, 4)) + '</div></div>'; /* r61: same conversion as the nutshell-layer branch above. NUTSHELL-CLIP FIX (2026-11-17): the full text — same cut, same fix. */
       b.appendChild(ns);
       nutBoardEl = ns;
     }
@@ -11667,10 +11627,10 @@ window.NayaJewels = (() => {
       const fmtOpen = false; /* HUB GO-LIVE 2026-11-24: nutshell shows, the rest fold up. */
       lh.setAttribute('aria-expanded', fmtOpen ? 'true' : 'false');
       lh.innerHTML =
-        setHeadJewel(L.name, layerColorFor(L.name)) +
-        '<h3>' + esc(L.name) + '</h3><span class="chev" aria-hidden="true">&#9662;</span>'; /* r61: the Code Set head carries the section name in an h3 (source demo pattern); the voice selector seam below follows it */
+        layerJewel(L.name, layerColorFor(L.name)) +
+        '<h3>' + esc(L.name) + '</h3>'; /* r61: the Code Set head carries the section name in an h3 (source demo pattern); the voice selector seam below follows it */
       const lb = el('div', 'ib-layer-body gboard-body');
-      lb.innerHTML = '<div class="elevated-stack">' + elevatedHTML(L.body, layerColorFor(L.name)) + '</div>';
+      lb.innerHTML = md(L.body);
       if (!fmtOpen) lb.hidden = true;
       else lh.classList.add('open');
       lh.addEventListener('click', (e) => {
@@ -22557,38 +22517,6 @@ document.addEventListener('click', function(ev){
 .rail-people .pill.search .jewel::before{content:""; position:absolute; inset:-22%; z-index:0; border-radius:50%; background:conic-gradient(from 210deg, color-mix(in srgb,var(--jc) 58%, #000 42%), #0a0812 30%, color-mix(in srgb,var(--jc) 82%, #000 18%) 52%, #0a0812 74%, color-mix(in srgb,var(--jc) 58%, #000 42%)); animation:jewel-flow 10s linear infinite}
 .rail-people .pill.search .jewel svg{position:relative;z-index:2;width:58%;height:58%;display:block;margin:auto;filter:drop-shadow(0 1px 2px rgba(0,0,0,.8))}
 .rail-people .pill.search .jewel:hover{ box-shadow:0 8px 14px rgba(0,0,0,.78),0 2px 3px rgba(0,0,0,.5),0 0 0 1px color-mix(in srgb,var(--jc) 55%, transparent),0 10px 22px -4px var(--jcg),0 0 22px var(--jcg); transform:translateY(-2px);   }
-</style>
-<style id="swap7-block-css">
-/* SWAP 7 (2026-12-03): the intelligent block's inner construction is the
-   Code Set's — elevated cards + Kit jewels inside the feed boards.
-   Declarations are the Set's own (Naya_Code_Set__6.html), re-scoped. */
-.intel-board .elevated-stack{display:grid;gap:16px;margin-top:4px;list-style:none;padding:0}
-.intel-board .elevated-card{
-    display:flex;gap:14px;align-items:flex-start;text-align:left;
-    background:
-      linear-gradient(135deg, rgba(255,255,255,.08) 0%, rgba(255,255,255,.015) 34%, transparent 56%, rgba(0,0,0,.42) 100%),
-      repeating-linear-gradient(45deg, rgba(255,255,255,.045) 0 1px, transparent 1px 6px),
-      repeating-linear-gradient(135deg, rgba(255,255,255,.03) 0 1px, transparent 1px 6px),
-      repeating-linear-gradient(45deg, rgba(0,0,0,.36) 0 1px, transparent 1px 6px),
-      linear-gradient(145deg,#22242a 0%,#17181c 30%,#121317 54%,#0b0c0e 80%,#060607 100%);
-    border:1.5px solid rgba(255,255,255,.78);
-    border-radius:16px;
-    padding:20px;
-    box-shadow:0 20px 36px rgba(0,0,0,.82),0 6px 14px rgba(0,0,0,.65), inset 0 2px 0 rgba(255,255,255,.58), inset 0 -1px 0 rgba(0,0,0,.88);
-    transition:transform .3s ease, box-shadow .3s ease, border-color .3s ease;
-  }
-.intel-board .elevated-card .jewel{box-shadow:0 6px 12px rgba(0,0,0,.72),0 2px 3px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.45),0 0 14px rgba(255,255,255,.38)}
-.intel-board .elevated-card p{color:#fff;line-height:1.7;font-size:17px;margin:0}
-.intel-board .jwrap{display:flex;align-items:center;justify-content:center;flex:none;width:26px;height:26px}
-.intel-board .jwrap .jscale{display:flex;align-items:center;justify-content:center;width:26px;height:26px}
-.intel-board .jwrap.s36{width:36px;height:36px}
-.intel-board .jwrap.s36 .jscale{transform:none}
-.intel-board .jwrap.s36 .jewel{width:36px;height:36px}
-.intel-board .jewel{--jc:#eda900; --jcg:rgba(237,169,0,.72); position:relative; flex:none; display:flex; align-items:center; justify-content:center; width:26px; height:26px; margin-top:1px; border-radius:50%; overflow:hidden; isolation:isolate; border:2.1px solid var(--jc); background:radial-gradient(circle at 38% 30%, color-mix(in srgb,var(--jc) 92%, #000 0%) 0%, color-mix(in srgb,var(--jc) 76%, #000 24%) 46%, color-mix(in srgb,var(--jc) 30%, #000 70%) 100%); box-shadow:0 6px 12px rgba(0,0,0,.72),0 2px 3px rgba(0,0,0,.5),0 0 0 1px color-mix(in srgb,var(--jc) 55%, transparent),0 0 16px var(--jcg); transition:transform .3s ease,box-shadow .3s ease}
-.intel-board .jewel::before{content:""; position:absolute; inset:-22%; z-index:0; border-radius:50%; background:conic-gradient(from 210deg, color-mix(in srgb,var(--jc) 58%, #000 42%), #0a0812 30%, color-mix(in srgb,var(--jc) 82%, #000 18%) 52%, #0a0812 74%, color-mix(in srgb,var(--jc) 58%, #000 42%)); animation:jewel-flow 10s linear infinite}
-.intel-board .jewel svg{position:relative;z-index:2;width:58%;height:58%;display:block;margin:auto;filter:drop-shadow(0 1px 2px rgba(0,0,0,.8))}
-.intel-board .rate-big-star{width:46px;height:46px;cursor:default}
-.intel-board .jewel:hover{ box-shadow:0 8px 14px rgba(0,0,0,.78),0 2px 3px rgba(0,0,0,.5),0 0 0 1px color-mix(in srgb,var(--jc) 55%, transparent),0 10px 22px -4px var(--jcg),0 0 22px var(--jcg); transform:translateY(-2px);   }
 </style>
 </body>
 </html>
