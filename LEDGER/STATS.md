@@ -1,11 +1,11 @@
 # Smart Stats — Team Naya
 
-_Last updated: 2026-12-03 03:01 UTC_
+_Last updated: 2026-12-03 03:31 UTC_
 
 ## Actions: verified, not claimed
 
-- **Total scored actions:** 11761
-- ✅ Verified (8+): 11199
+- **Total scored actions:** 11765
+- ✅ Verified (8+): 11203
 - 🟡 Partial (5–7): 551
 - 🟠 Weak (<5): 4
 - 🚨 Phantom (claimed, never existed): 7
@@ -24,9 +24,9 @@ _Last updated: 2026-12-03 03:01 UTC_
 | Team 7 | Naya Conductor | 615 | 9.0 | 10 |
 | Team 8 | Naya Sentinel | 658 | 9.0 | 9.5 |
 | Team 9 | Naya Smith | 791 | 9.0 | 9.5 |
-| Team 10 | Naya Librarian | 1103 | 9.1 | 9.7 |
+| Team 10 | Naya Librarian | 1106 | 9.1 | 9.7 |
 | Team 11 | Naya Heart | 756 | 9.1 | 9.6 |
-| Team 12 | Naya Herald | 603 | 9.1 | 9.5 |
+| Team 12 | Naya Herald | 604 | 9.1 | 9.5 |
 
 ## Learning velocity
 
@@ -2905,7 +2905,7 @@ _Last updated: 2026-12-03 03:01 UTC_
 - **t42-lane5:** 1 actions, avg 9.0/10
 - **t0042-lane9:** 1 actions, avg 9.0/10
 - **t42-lane9:** 1 actions, avg 9.0/10
-- **t0045:** 27 actions, avg 9.3/10
+- **t0045:** 28 actions, avg 9.3/10
 - **t45-lane12:** 1 actions, avg 9.5/10
 - **t0045-lane12:** 2 actions, avg 9.5/10
 - **t0052:** 66 actions, avg 9.0/10
@@ -4106,11 +4106,11 @@ _Last updated: 2026-12-03 03:01 UTC_
 - **t952-lane9:** 1 actions, avg 8.5/10
 - **t0955:** 3 actions, avg 9.3/10
 - **t0955-lane10:** 1 actions, avg 9.0/10
-- **t0960:** 4 actions, avg 9.0/10
+- **t0960:** 5 actions, avg 9.0/10
 - **t0960-lane10:** 1 actions, avg 9.0/10
-- **t0964:** 4 actions, avg 9.5/10
+- **t0964:** 5 actions, avg 9.5/10
 - **t0964-lane10:** 1 actions, avg 9.5/10
-- **t0970:** 4 actions, avg 9.5/10
+- **t0970:** 5 actions, avg 9.5/10
 - **t0970-lane10:** 1 actions, avg 9.5/10
 - **t972:** 11 actions, avg 8.8/10
 - **t0972:** 5 actions, avg 8.9/10
