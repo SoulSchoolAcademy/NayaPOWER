@@ -25603,6 +25603,14 @@ try{ window.__fx53={version:'fix53-w1-20261202'}; }catch(e){}
        And W1's REPLY clause from the same verdict: when the mail reader is
        open and REPLY falls below the dock line, fx54 bounds #nmReader so
        the footer lands in the viewport; measurements on window.__fx54reply.
+     V3 (fx54's own rendered walk of v2, probe-w2v2.log): on fx54 the
+       messenger covers are the Like Minds RAIL's own content (a unit person
+       card, then the unit's search pill — SECTION.fx2-conv-like, fixed
+       z 9999, blankets the composer zone). The stand-down now covers the
+       rail too, using the base's own fx8 pattern (body.fx8-drawer-right-open
+       hides this rail): body.fx54-composing hides the rail while the
+       citizen writes; the rail returns on the browsing signals (tempo
+       toggle tap · the mid opening). __fx54w2nm records coverInRail.
      NOT in scope: Day 0 welcome mail — BLOCKED on Shawn's welcome-worker
      merge (his hand) + welcome wiring; nothing faked. fx53-cleanup NOT merged. -->
 <style id="fx54">
@@ -25934,6 +25942,10 @@ try{ window.__fx53={version:'fix53-w1-20261202'}; }catch(e){}
 /* ===== fx54-unit mount ===== */
 #fx54-unit{ display:block; margin:0 0 12px; }
 #fx54-unit .people{ max-width:none; }
+/* ===== W2 composing stand-down (the base's own fx8 drawer pattern): while
+   the citizen is writing in the messenger composer, the Like Minds rail
+   steps aside; it returns on the browsing signals (see fx54 script). ===== */
+body.fx54-composing SECTION.fx2-conv-like{ display:none !important; }
 /* ===== THE CORRECTED CONTACT CARD + ORGANIZING LAW (harvested fx52b, renamed) ===== */
 /* ===== THE CORRECTED CONTACT CARD — .pc-card ===== */
 /* Body: graphite stack (A) on the set's card-graphite base (B). Woven depth,
@@ -26163,46 +26175,87 @@ setInterval(fx54W2, 700);
 document.addEventListener('click', function(){ setTimeout(fx54W2, 350); setTimeout(fx54W2, 1200); }, true);
 window.addEventListener('resize', fx54W2);
 /* --- W2 (fix51w checker's root): the MESSENGER send (#nmMsgSend) is covered
-   at its centre by a BUTTON.fx23-row — the fx23 mid (fixed, z 40) stands open
-   over the conversation in the leaked boot state, and its rows take the tap.
-   The fx23 model's own answer to "I am writing in the conversation now" is
-   showFrame('chat'), whose end state is mid.hidden. fx54 applies that end
-   state on the citizen's composing signals: focus into #nmMsgBody, a
-   pointerdown aimed at SEND's rect while mid content covers it (that tap is
-   swallowed once; the next tap lands), and a sweep while the composer holds
-   focus. Measurements on window.__fx54w2nm. --- */
+   at its centre — on fix51w by a BUTTON.fx23-row (the fx23 mid, fixed z 40,
+   standing open over the conversation); on fx54's own first walk the cover
+   was the Like Minds rail itself (SECTION.fx2-conv-like, fixed z 9999): its
+   cards and the transplanted unit's search pill blanket the composer zone.
+   Both are the same leak: a browsing sheet stands over the conversation
+   while the citizen tries to write. The base's own precedents supply the
+   end states: showFrame('chat') leaves the mid hidden, and the base itself
+   hides this rail while its right drawer is open
+   (body.fx8-drawer-right-open .fx2-conv-like{display:none}). fx54 applies
+   those end states on the citizen's composing signals: focus into
+   #nmMsgBody; a pointerdown aimed at the composer/SEND rects while sheet
+   content covers them (that tap is swallowed once so the sheet cannot
+   fire; the next tap lands); and a sweep while the composer holds focus.
+   Restore: the sheets come back on the citizen's browsing signals — a
+   tempo-toggle tap, or the mid opening. Measurements on window.__fx54w2nm. --- */
 window.__fx54w2nm = null; window.__fx54w2nmDown = 0;
-function fx54NmCover(){
-  var send = document.querySelector('#nmMsgSend');
-  if(!send) return null;
-  var r = send.getBoundingClientRect();
+function fx54CoverAt(el){
+  if(!el) return null;
+  var r = el.getBoundingClientRect();
   if(r.width <= 0 || r.height <= 0) return null;
   var cx = Math.round(r.x + r.width / 2), cy = Math.round(r.y + r.height / 2);
   var top = document.elementFromPoint(cx, cy);
-  var hit = !!(top && (top === send || send.contains(top)));
+  var hit = !!(top && (top === el || el.contains(top)));
   var mid = document.querySelector('#fx23-mid');
-  var coverInMid = !!(top && mid && !mid.hidden && mid.contains(top));
-  window.__fx54w2nm = { hit: hit, cover: top ? (top.tagName + '.' + String(top.className).slice(0, 30)) : null, coverInMid: coverInMid, stoodDown: window.__fx54w2nmDown, sendRect: { top: Math.round(r.top), bottom: Math.round(r.bottom) } };
-  return { send: send, mid: mid, hit: hit, coverInMid: coverInMid, rect: r };
+  var rail = document.querySelector('SECTION.fx2-conv-like');
+  return { el: el, rect: r, top: top, hit: hit,
+    coverInMid: !!(top && mid && !mid.hidden && mid.contains(top)),
+    coverInRail: !!(top && rail && rail.contains(top)) };
 }
-function fx54StandDownMid(why){
-  var mid = document.querySelector('#fx23-mid');
-  if(mid && !mid.hidden){ mid.hidden = true; window.__fx54w2nmDown++; }
+function fx54NmCover(){
+  var send = document.querySelector('#nmMsgSend');
+  var st = fx54CoverAt(send);
+  if(!st) return null;
+  window.__fx54w2nm = { hit: st.hit, cover: st.top ? (st.top.tagName + '.' + String(st.top.className).slice(0, 30)) : null, coverInMid: st.coverInMid, coverInRail: st.coverInRail, stoodDown: window.__fx54w2nmDown, railDown: document.body.classList.contains('fx54-composing'), sendRect: { top: Math.round(st.rect.top), bottom: Math.round(st.rect.bottom) } };
+  return st;
+}
+function fx54StandDown(st){
+  var did = false;
+  if(st && st.coverInMid){
+    var mid = document.querySelector('#fx23-mid');
+    if(mid && !mid.hidden){ mid.hidden = true; did = true; }
+  }
+  if(st && st.coverInRail && !document.body.classList.contains('fx54-composing')){
+    document.body.classList.add('fx54-composing'); did = true;
+  }
+  if(did) window.__fx54w2nmDown++;
+  return did;
+}
+function fx54Restore(){
+  document.body.classList.remove('fx54-composing');
 }
 document.addEventListener('focusin', function(ev){
-  if(ev.target && ev.target.id === 'nmMsgBody') fx54StandDownMid('focus');
+  if(ev.target && ev.target.id === 'nmMsgBody'){ fx54StandDown(fx54CoverAt(document.querySelector('#nmMsgSend'))); fx54StandDown(fx54CoverAt(document.querySelector('#nmMsgBody'))); }
 }, true);
 document.addEventListener('pointerdown', function(ev){
-  var st = fx54NmCover();
-  if(st && !st.hit && st.coverInMid && ev.clientX >= st.rect.left && ev.clientX <= st.rect.right && ev.clientY >= st.rect.top && ev.clientY <= st.rect.bottom){
-    fx54StandDownMid('tap');
-    ev.preventDefault(); ev.stopPropagation(); ev.stopImmediatePropagation();
+  var body = document.querySelector('#nmMsgBody');
+  var send = document.querySelector('#nmMsgSend');
+  var targets = [body, send];
+  for(var i = 0; i < targets.length; i++){
+    var t = targets[i]; if(!t) continue;
+    var r = t.getBoundingClientRect();
+    if(r.width > 0 && ev.clientX >= r.left && ev.clientX <= r.right && ev.clientY >= r.top && ev.clientY <= r.bottom){
+      var st = fx54CoverAt(t);
+      if(st && !st.hit && (st.coverInMid || st.coverInRail)){
+        fx54StandDown(st);
+        ev.preventDefault(); ev.stopPropagation(); ev.stopImmediatePropagation();
+        return;
+      }
+    }
   }
+  if(ev.target && ev.target.closest && ev.target.closest('.nm-toggle-btn')) fx54Restore();
 }, true);
 setInterval(function(){
   try{
-    var st = fx54NmCover();
-    if(st && !st.hit && st.coverInMid && document.activeElement && document.activeElement.id === 'nmMsgBody') fx54StandDownMid('sweep');
+    var mid = document.querySelector('#fx23-mid');
+    if(mid && !mid.hidden) fx54Restore();
+    if(document.activeElement && document.activeElement.id === 'nmMsgBody'){
+      fx54StandDown(fx54CoverAt(document.querySelector('#nmMsgSend')));
+      fx54StandDown(fx54CoverAt(document.querySelector('#nmMsgBody')));
+    }
+    fx54NmCover();
   }catch(e){}
 }, 700);
 /* --- W1 REPLY clause (fix51w checker): with the reader open at 390x844 the
