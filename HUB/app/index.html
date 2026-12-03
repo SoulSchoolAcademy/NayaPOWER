@@ -22631,5 +22631,50 @@ document.addEventListener('click', function(ev){
 #uhTop>.ph-actions-row{grid-row:2;grid-column:1}
 @media(max-width:807px){#uhTop>.ph-cover{height:420px!important}}
 </style>
+
+<style id="hub-inplace-subrows-css">
+/* HUB IN-PLACE SWAP (a) 2026-12-03 — sidebar SUB-ROWS become the Code Set's
+   WHERE YOU GO sub-row unit (.nav-row.sub): 26px indent, 36px balls.
+   Geometry verbatim from the Set (.btnset .side-boards .nav-row.sub +
+   .nav-row.sub .ball{--s:36px}), re-rooted to the live rail — the surface,
+   ball, marbleflow and badge rules are the file's own .rail .nav-row rules,
+   which the seam's classes pick up. The old .ico chip retires. */
+.rail.left .nav-row.sub{margin-left:26px;width:calc(100% - 26px)}
+.rail.left .nav-row.sub .ball{--s:36px}
+.rail.left .nav-row.sub .ico{display:none!important}
+</style>
+<script id="hub-inplace-subrows">
+/* HUB IN-PLACE SWAP (a) 2026-12-03 — every dropdown sub-row in the left rail
+   (.nav-sub: Personal Page/Mail/DMs/Connections, Work Page/Mail/DMs/Connections,
+   World Page/Mail/DMs/Connections and the Your World children) gains the Set's
+   ball — marbleflow + the row's OWN glyph, cloned from its .ico — and the
+   .nav-row.sub classes. Items, order, destinations, counts and the dropdown
+   behaviour are untouched; only the button construction changes. */
+(function(){
+  function dress(sub){
+    if(!sub || sub.dataset.hiBall) return;
+    var ico = sub.querySelector('.ico');
+    var svg = ico ? ico.querySelector('svg') : null;
+    var ball = document.createElement('span');
+    ball.className = 'ball';
+    ball.setAttribute('aria-hidden','true');
+    var flow = document.createElement('span');
+    flow.className = 'marbleflow';
+    ball.appendChild(flow);
+    if(svg) ball.appendChild(svg.cloneNode(true));
+    sub.insertBefore(ball, sub.firstChild);
+    sub.classList.add('nav-row','sub');
+    sub.dataset.hiBall = '1';
+  }
+  function run(){
+    var subs = document.querySelectorAll('.rail.left .nav-sub');
+    for(var i=0;i<subs.length;i++) dress(subs[i]);
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
+  else run();
+  setTimeout(run, 1200); setTimeout(run, 3000);
+  document.addEventListener('click', function(){ setTimeout(run, 60); }, true);
+})();
+</script>
 </body>
 </html>
