@@ -25592,6 +25592,17 @@ try{ window.__fx53={version:'fix53-w1-20261202'}; }catch(e){}
        open and shrinks #fx23-mid's height bound so SEND sits fully above
        the dock, hittable at its centre; measurements exposed on
        window.__fx54w2 for the checker.
+     V2 (fix51w checker's rendered verdict, CHECKER-VERDICT-FIX51W.md — new
+       evidence after v1 was filed): W2's remaining root is also the
+       MESSENGER send: #nmMsgSend's centre hit-tests to a covering
+       BUTTON.fx23-row (the fx23 mid stands open over the conversation).
+       fx54 stands the mid down on the citizen's composing signals (focus
+       into #nmMsgBody · a pointerdown aimed at SEND while mid content
+       covers it · a sweep while the composer holds focus) — the end state
+       of fx23's own showFrame('chat'); measurements on window.__fx54w2nm.
+       And W1's REPLY clause from the same verdict: when the mail reader is
+       open and REPLY falls below the dock line, fx54 bounds #nmReader so
+       the footer lands in the viewport; measurements on window.__fx54reply.
      NOT in scope: Day 0 welcome mail — BLOCKED on Shawn's welcome-worker
      merge (his hand) + welcome wiring; nothing faked. fx53-cleanup NOT merged. -->
 <style id="fx54">
@@ -26134,7 +26145,7 @@ function fx54W2(){
     var topEl = document.elementFromPoint(cx, cy);
     var hit = !!(topEl && (topEl === send || send.contains(topEl)));
     var overlap = Math.round(sr.bottom - (dr.top - 8));
-    window.__fx54w2 = { sendBottom: Math.round(sr.bottom), sendTop: Math.round(sr.top), dockTop: Math.round(dr.top), overlap: overlap, hit: hit, adjusted: window.__fx54w2adj };
+    window.__fx54w2 = { sendBottom: Math.round(sr.bottom), sendTop: Math.round(sr.top), dockTop: Math.round(dr.top), overlap: overlap, hit: hit, cover: topEl ? (topEl.tagName + '.' + String(topEl.className).slice(0, 30)) : null, adjusted: window.__fx54w2adj };
     if(overlap > 0 || !hit){
       var mr = mid.getBoundingClientRect();
       var nh = Math.max(220, Math.round(mr.height) - Math.max(overlap, 0) - 8);
@@ -26151,6 +26162,81 @@ function fx54W2(){
 setInterval(fx54W2, 700);
 document.addEventListener('click', function(){ setTimeout(fx54W2, 350); setTimeout(fx54W2, 1200); }, true);
 window.addEventListener('resize', fx54W2);
+/* --- W2 (fix51w checker's root): the MESSENGER send (#nmMsgSend) is covered
+   at its centre by a BUTTON.fx23-row — the fx23 mid (fixed, z 40) stands open
+   over the conversation in the leaked boot state, and its rows take the tap.
+   The fx23 model's own answer to "I am writing in the conversation now" is
+   showFrame('chat'), whose end state is mid.hidden. fx54 applies that end
+   state on the citizen's composing signals: focus into #nmMsgBody, a
+   pointerdown aimed at SEND's rect while mid content covers it (that tap is
+   swallowed once; the next tap lands), and a sweep while the composer holds
+   focus. Measurements on window.__fx54w2nm. --- */
+window.__fx54w2nm = null; window.__fx54w2nmDown = 0;
+function fx54NmCover(){
+  var send = document.querySelector('#nmMsgSend');
+  if(!send) return null;
+  var r = send.getBoundingClientRect();
+  if(r.width <= 0 || r.height <= 0) return null;
+  var cx = Math.round(r.x + r.width / 2), cy = Math.round(r.y + r.height / 2);
+  var top = document.elementFromPoint(cx, cy);
+  var hit = !!(top && (top === send || send.contains(top)));
+  var mid = document.querySelector('#fx23-mid');
+  var coverInMid = !!(top && mid && !mid.hidden && mid.contains(top));
+  window.__fx54w2nm = { hit: hit, cover: top ? (top.tagName + '.' + String(top.className).slice(0, 30)) : null, coverInMid: coverInMid, stoodDown: window.__fx54w2nmDown, sendRect: { top: Math.round(r.top), bottom: Math.round(r.bottom) } };
+  return { send: send, mid: mid, hit: hit, coverInMid: coverInMid, rect: r };
+}
+function fx54StandDownMid(why){
+  var mid = document.querySelector('#fx23-mid');
+  if(mid && !mid.hidden){ mid.hidden = true; window.__fx54w2nmDown++; }
+}
+document.addEventListener('focusin', function(ev){
+  if(ev.target && ev.target.id === 'nmMsgBody') fx54StandDownMid('focus');
+}, true);
+document.addEventListener('pointerdown', function(ev){
+  var st = fx54NmCover();
+  if(st && !st.hit && st.coverInMid && ev.clientX >= st.rect.left && ev.clientX <= st.rect.right && ev.clientY >= st.rect.top && ev.clientY <= st.rect.bottom){
+    fx54StandDownMid('tap');
+    ev.preventDefault(); ev.stopPropagation(); ev.stopImmediatePropagation();
+  }
+}, true);
+setInterval(function(){
+  try{
+    var st = fx54NmCover();
+    if(st && !st.hit && st.coverInMid && document.activeElement && document.activeElement.id === 'nmMsgBody') fx54StandDownMid('sweep');
+  }catch(e){}
+}, 700);
+/* --- W1 REPLY clause (fix51w checker): with the reader open at 390x844 the
+   REPLY button sat below the fold (y897-942). fx54 bounds the fixed reader
+   (#nmReader, flex column) so its footer lands above the toggle dock when —
+   and only when — REPLY falls below it. Measurements on window.__fx54reply. --- */
+window.__fx54reply = null; window.__fx54replyAdj = 0;
+function fx54Reply(){
+  try{
+    var rd = document.querySelector('#nmReader');
+    if(!rd) return;
+    var rr = rd.getBoundingClientRect();
+    if(rr.width <= 0 || rr.height <= 0) return;
+    var btns = rd.querySelectorAll('.ml-btn');
+    var reply = null;
+    for(var i = 0; i < btns.length; i++){ if((btns[i].textContent || '').toUpperCase().indexOf('REPLY') > -1){ reply = btns[i]; break; } }
+    if(!reply) return;
+    var br = reply.getBoundingClientRect();
+    var dock = document.querySelector('.nm-toggle-dock');
+    var limit = dock ? dock.getBoundingClientRect().top - 8 : window.innerHeight;
+    var inView = br.height > 0 && br.bottom <= limit && br.top >= 0;
+    window.__fx54reply = { replyTop: Math.round(br.top), replyBottom: Math.round(br.bottom), limit: Math.round(limit), inView: inView, adjusted: window.__fx54replyAdj };
+    if(!inView && br.height > 0){
+      var over = Math.round(br.bottom - limit);
+      if(over > 0){
+        rd.style.setProperty('bottom', (window.innerHeight - Math.round(limit)) + 'px', 'important');
+        rd.style.setProperty('max-height', Math.max(300, Math.round(rr.height) - over) + 'px', 'important');
+        window.__fx54replyAdj++;
+      }
+    }
+  }catch(e){}
+}
+setInterval(fx54Reply, 700);
+document.addEventListener('click', function(){ setTimeout(fx54Reply, 400); setTimeout(fx54Reply, 1400); }, true);
 })();
 </script>
 <script id="fx54-org">
