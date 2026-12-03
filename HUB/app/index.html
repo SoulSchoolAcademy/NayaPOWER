@@ -22376,10 +22376,12 @@ a.open-link .ball.dot{margin-top:0}
 
 <style id="swap10v2-css">
 #mwCoverMships{display:none!important}
-#swap10Slots{position:absolute;top:59px;right:16px;z-index:60;display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+/* REPAIR 1 (2026-12-03, Shawn eye-fail): the row sits directly under Change
+   cover as ONE horizontal row; the buttons wear the page's own Smart Button
+   construction (.mw-mship-btn — the unit the Academy / Masterclass / Fast
+   Action Club buttons always used). The invented .s10-link pill is gone. */
+#swap10Slots{position:absolute;top:59px;right:16px;z-index:60;display:flex;flex-direction:row;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end;max-width:calc(100% - 32px)}
 #swap10Slots:empty{display:none}
-a.s10-link{display:inline-flex;align-items:center;justify-content:center;padding:9px 18px;border-radius:999px;border:1.5px solid rgba(255,255,255,.28);background:linear-gradient(160deg,#23232e,#0b0b10);color:#fff;font:600 15px/1.2 "Segoe UI",system-ui,sans-serif;letter-spacing:.02em;text-decoration:none;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.14);white-space:nowrap}
-a.s10-link:hover{border-color:#8e24aa;box-shadow:0 6px 18px rgba(0,0,0,.45),0 0 14px rgba(142,36,170,.45)}
 </style>
 <script>
 (function(){
@@ -22397,7 +22399,11 @@ a.s10-link:hover{border-color:#8e24aa;box-shadow:0 6px 18px rgba(0,0,0,.45),0 0 
    A click goes to nayanet.app/<name>: the Smart Link route counts the
    click server-side and redirects straight to the citizen's URL. */
 function owner(){ try{ return window.PAGE_ALIAS||'flagship-personal'; }catch(e){ return 'flagship-personal'; } }
-function systemLink(n){ return /^invite-/.test(n)||/^(power|pro|max)-(monthly|quarterly|yearly)$/.test(n); }
+function systemLink(n){ return /^invite-/.test(n)||/^(power|pro|max)-(monthly|quarterly|yearly)$/.test(n)||/test/i.test(n)||n===owner(); }
+/* REPAIR 1 exclusion note: /test/i removes the lane test rows (lane6test,
+   closer-test-7x9, my-test-link, checkertest — data untouched, render-only);
+   n===owner() removes the citizen's own self-named row (system-generated at
+   enrollment). The owner's real links (joinus, academy) render. */
 function render(links){
   var cover=document.querySelector('.ph-cover'); if(!cover) return false;
   var host=document.getElementById('swap10Slots');
@@ -22406,7 +22412,7 @@ function render(links){
   host.innerHTML='';
   links.slice(0,5).forEach(function(l){
     var a=document.createElement('a');
-    a.className='s10-link'; a.href='https://nayanet.app/'+l.name;
+    a.className='mw-mship-btn s10-link'; a.href='https://nayanet.app/'+l.name;
     a.target='_blank'; a.rel='noopener'; a.textContent=l.name;
     host.appendChild(a);
   });
