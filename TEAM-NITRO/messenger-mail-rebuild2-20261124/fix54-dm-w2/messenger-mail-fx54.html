@@ -25636,6 +25636,15 @@ try{ window.__fx53={version:'fix53-w1-20261202'}; }catch(e){}
        (they stack). The REPLY guard also scrolls the reader into view
        once per open episode (the v6 walk found the reader sitting at
        y1501 in the stage flow, where no height bound can rescue it).
+     V8: the sheet picker got its safety rails, on the checker's tempo
+       evidence + the maker's boot probes (probe-boot/boot2.log): when
+       the conversation rests scrolled, SEND's centre can sit under the
+       tempo DOCK itself, and the dock's fixed wrapper was a valid
+       "sheet" by the v7 rule — hiding it takes the MESSENGER/MAIL
+       switch away. A sheet is now SAFE only if it contains none of the
+       composer, SEND, the conversation reader, or the toggle dock; and
+       a tap that lands on the dock is always a browsing signal
+       (restore, never swallowed).
      NOT in scope: Day 0 welcome mail — BLOCKED on Shawn's welcome-worker
      merge (his hand) + welcome wiring; nothing faked. fx53-cleanup NOT merged. -->
 <style id="fx54">
@@ -26229,19 +26238,29 @@ window.addEventListener('resize', fx54W2);
    Measurements on window.__fx54w2nm. --- */
 window.__fx54w2nm = null; window.__fx54w2nmDown = 0;
 function fx54Desc(el){ return el ? (el.tagName + '#' + (el.id || '') + '.' + String(el.className).slice(0, 30)) : null; }
+function fx54SheetSafe(n){
+  /* a sheet may be stood down only if hiding it cannot take the
+     conversation's own frame with it: never an ancestor of the composer,
+     of SEND, of the conversation reader, or of the tempo toggle dock.
+     (Named on the v7 boot/tempo evidence: when the conversation rests
+     scrolled, SEND's centre can sit under the DOCK itself — the dock's
+     fixed wrapper would otherwise be picked as "the sheet", and hiding
+     it takes the citizen's MESSENGER/MAIL switch away.) */
+  if(!n) return false;
+  if(n.querySelector('#nmMsgBody, #nmMsgSend, #nmReader, .nm-toggle-dock')) return false;
+  return true;
+}
 function fx54SheetOf(top){
-  var body = document.querySelector('#nmMsgBody');
   var n = top, fallback = null;
   while(n && n !== document.body){
-    if(n.parentElement === document.body) fallback = n;
+    if(n.parentElement === document.body && fx54SheetSafe(n)) fallback = n;
     var pos = getComputedStyle(n).position;
     if(pos === 'fixed' || pos === 'absolute' || pos === 'sticky'){
-      if(!(body && n.contains(body))) return n;
+      if(fx54SheetSafe(n)) return n;
     }
     n = n.parentElement;
   }
-  if(fallback && !(body && fallback.contains(body))) return fallback;
-  return null;
+  return fallback;
 }
 function fx54CoverAt(el){
   if(!el) return null;
@@ -26288,6 +26307,9 @@ document.addEventListener('focusin', function(ev){
   if(ev.target && ev.target.id === 'nmMsgBody') fx54StandDownAll();
 }, true);
 document.addEventListener('pointerdown', function(ev){
+  /* a tap on the tempo dock is a browsing signal, never a composing one:
+     restore the sheets and let the tap through, whatever it overlaps. */
+  if(ev.target && ev.target.closest && ev.target.closest('.nm-toggle-dock')){ fx54Restore(); return; }
   var body = document.querySelector('#nmMsgBody');
   var send = document.querySelector('#nmMsgSend');
   var targets = [body, send];
