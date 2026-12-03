@@ -9575,7 +9575,7 @@ window.NayaNotif = window.NayaNotif || {
      is the one open item. ——— */
   const peopleSec = el('section', 'rail-people');
   peopleSec.setAttribute('aria-label', 'Connect with Like Minds');
-  peopleSec.innerHTML = '<div class="rail-people-head"><b>Connect with Like Minds</b></div><input type="search" id="pcRailSearch" class="pc-rail-search" placeholder="Search people…" aria-label="Search people" autocomplete="off"><div class="hub-people-list" id="hubPeopleList"><p class="hub-people-empty">Your people show here once the Personal sidebar lands — the people from your Personal page, with their match, ready to message.</p></div><p class="hub-people-status" data-pc-profile-call-status></p>';
+  peopleSec.innerHTML = '<p class="group-label">Your worlds &amp; NayaNET — connect with like minds</p><div class="rail-people-head"><b>Connect with Like Minds</b></div><label class="pill search" style="--c:#0f52ba;--cg:rgba(15,82,186,.72)"><span class="jwrap s36"><span class="jscale"><span class="jewel" style="--jc:#0f52ba;--jcg:rgba(15,82,186,.72)" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></span></span></span><input type="search" id="pcRailSearch" class="pc-rail-search" placeholder="Search people…" aria-label="Search people" autocomplete="off"></label><div class="hub-people-list" id="hubPeopleList"><p class="hub-people-empty">Your people show here once the Personal sidebar lands — the people from your Personal page, with their match, ready to message.</p></div><p class="hub-people-status" data-pc-profile-call-status></p>';
   /* Feed-following: the people shown are the feed's people. The lens is read
      live from the active tab — the same three-way read the menu control uses
      (Personal / Activity / Collective) — and the section re-renders whenever
@@ -22487,6 +22487,36 @@ document.addEventListener('click', function(ev){
 .smart-tabs .smart-tab:not(.add-tab):hover,.smart-tabs .smart-tab:not(.add-tab):focus-visible{transform:translateY(-3px); outline:none; background:linear-gradient(180deg, #16161e 0%, #0c0c11 48%, #050607 100%)!important; box-shadow:0 16px 26px rgba(0,0,0,.85),0 0 38px var(--cg),0 0 78px var(--cg), inset 0 1px 0 rgba(255,255,255,.34), inset 0 -8px 14px rgba(0,0,0,.55)!important}
 .smart-tabs .smart-tab.active:not(.add-tab){background:linear-gradient(180deg, #16161e 0%, #0c0c11 48%, #050607 100%)!important; box-shadow:0 16px 26px rgba(0,0,0,.85),0 0 38px var(--cg),0 0 78px var(--cg), inset 0 1px 0 rgba(255,255,255,.34), inset 0 -8px 14px rgba(0,0,0,.55)!important}
 .smart-tabs .smart-tab:not(.add-tab):active{transform:scale(.97)}
+</style>
+<style id="swap5-rail-css">
+/* SWAP 5 (2026-12-03): the people rail head takes the Code Set DM unit's
+   opening construction — group label + Kit pill search. Declarations are
+   the Set's own (Naya_Code_Set__6.html), re-scoped to the rail. */
+.rail-people .group-label{margin:0 0 2px;font-size:17px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#fff}
+.rail-people .pill{
+    position:relative;overflow:hidden;isolation:isolate;
+    display:inline-flex;align-items:center;gap:9px;
+    padding:8px 16px 8px 10px;border-radius:999px;text-decoration:none;
+    color:#fff;font-weight:700;font-size:15px;min-height:44px;
+    border:3px solid transparent;
+    background:
+      linear-gradient(145deg,#26262f 0%,#101016 55%,#060608 100%) padding-box,
+      conic-gradient(from 210deg, rgba(255,255,255,.30), rgba(255,255,255,0) 30%, rgba(255,255,255,.20) 55%, rgba(0,0,0,.38) 80%, rgba(255,255,255,.30)) border-box,
+      repeating-conic-gradient(from 0deg,#ccd0d7 0deg 3deg,#17181c 3deg 6deg) border-box;
+    box-shadow:0 10px 18px rgba(0,0,0,.8), 0 16px 28px -8px var(--c), inset 0 1px 0 rgba(255,255,255,.38), inset 0 -4px 8px rgba(0,0,0,.9), inset 2px 0 4px rgba(255,255,255,.10), inset -2px 0 4px rgba(0,0,0,.6);
+    transition:transform .16s ease, box-shadow .3s ease;
+  }
+.rail-people .pill.search{width:100%;height:54px;padding:0 18px 0 8px;justify-content:flex-start;cursor:text}
+.rail-people .pill.search input{flex:1;min-width:0;background:none;border:none;outline:none;color:#fff;font:inherit;font-size:17px;margin:0;padding:0;border-radius:0}
+.rail-people .pill.search .jwrap{display:flex;align-items:center;justify-content:center;flex:none;width:26px;height:26px}
+.rail-people .pill.search .jwrap .jscale{display:flex;align-items:center;justify-content:center;width:26px;height:26px}
+.rail-people .pill.search .jwrap.s36{width:36px;height:36px}
+.rail-people .pill.search .jwrap.s36 .jscale{transform:none}
+.rail-people .pill.search .jwrap.s36 .jewel{width:36px;height:36px}
+.rail-people .pill.search .jewel{--jc:#eda900; --jcg:rgba(237,169,0,.72); position:relative; flex:none; display:flex; align-items:center; justify-content:center; width:26px; height:26px; margin-top:1px; border-radius:50%; overflow:hidden; isolation:isolate; border:2.1px solid var(--jc); background:radial-gradient(circle at 38% 30%, color-mix(in srgb,var(--jc) 92%, #000 0%) 0%, color-mix(in srgb,var(--jc) 76%, #000 24%) 46%, color-mix(in srgb,var(--jc) 30%, #000 70%) 100%); box-shadow:0 6px 12px rgba(0,0,0,.72),0 2px 3px rgba(0,0,0,.5),0 0 0 1px color-mix(in srgb,var(--jc) 55%, transparent),0 0 16px var(--jcg); transition:transform .3s ease,box-shadow .3s ease}
+.rail-people .pill.search .jewel::before{content:""; position:absolute; inset:-22%; z-index:0; border-radius:50%; background:conic-gradient(from 210deg, color-mix(in srgb,var(--jc) 58%, #000 42%), #0a0812 30%, color-mix(in srgb,var(--jc) 82%, #000 18%) 52%, #0a0812 74%, color-mix(in srgb,var(--jc) 58%, #000 42%)); animation:jewel-flow 10s linear infinite}
+.rail-people .pill.search .jewel svg{position:relative;z-index:2;width:58%;height:58%;display:block;margin:auto;filter:drop-shadow(0 1px 2px rgba(0,0,0,.8))}
+.rail-people .pill.search .jewel:hover{ box-shadow:0 8px 14px rgba(0,0,0,.78),0 2px 3px rgba(0,0,0,.5),0 0 0 1px color-mix(in srgb,var(--jc) 55%, transparent),0 10px 22px -4px var(--jcg),0 0 22px var(--jcg); transform:translateY(-2px);   }
 </style>
 </body>
 </html>
