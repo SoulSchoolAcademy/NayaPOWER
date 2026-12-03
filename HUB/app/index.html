@@ -8618,15 +8618,10 @@ function HubView(params) {
      pearl PURPLE under Feed, pearl green under Life with Naya, white
      icons inside, matched sizes, alive at rest, bright on hover. */
   const askBtn = el('button', 'hub-obsidian-btn pill', '<span class="orb sym-orb r76-sym" style="--s:26px;--glow:rgba(15,82,186,.6)" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><circle cx="6" cy="18" r="1.7" fill="#fff" stroke="none"/><path d="M4.5 10.8a9.5 9.5 0 0 1 8.7 8.7M4.5 4.8a15.5 15.5 0 0 1 14.7 14.7"/></svg></span>Feed'); askBtn.setAttribute('type', 'button'); askBtn.setAttribute('aria-label', 'Feed — choose your feed'); askBtn.setAttribute('title', 'Feed — choose your feed'); askBtn.style.setProperty('--glow', '#0f52ba'); askBtn.style.setProperty('--c', '#0f52ba'); askBtn.style.setProperty('--cg', 'rgba(15,82,186,.72)'); askBtn.setAttribute('id', 'uhFeedBtn'); askBtn.addEventListener('click', () => { if (window.uhOpenFeedChooser) window.uhOpenFeedChooser(); });
-  const lwnBtn = el('button', 'hub-obsidian-btn', '<span class="hb-ico">' + Icons.icon('heart') + '</span>Life with Naya');
-  lwnBtn.setAttribute('type', 'button');
-  lwnBtn.setAttribute('aria-label', 'Watch the Life with Naya presentation');
-  lwnBtn.setAttribute('title', 'Life with Naya — the full presentation');
-  lwnBtn.style.setProperty('--glow', '#07925f');
-  lwnBtn.addEventListener('click', () => { location.href = 'https://lifewithnaya.nayapower.workers.dev/'; });
+  /* SWAP4 2026-12-03: Life with Naya button construction removed from the bar builder (Shawn's order - not in the bar). */
   // The marketing "ecosystem destinations" menu is gone — this is the logged-in
   // app, not the marketing site.
-  top.append(askBtn, title);
+  top.append(askBtn); /* SWAP4 2026-12-03: centre title INTELLIGENT HUB out of the bar (Shawn's order) - bar = Feed, Powercasts, menu jewel only. */
   /* HUB FEED FIX2 2026-11-18 (D5): ONE menu control, far-right. The second
      hamburger (railBtn, EYE-NOTES §3.1) is REMOVED — two identical three-line
      controls in one top bar is a duplicate. The right rail still opens from
