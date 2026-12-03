@@ -2,7 +2,7 @@
 
 **"Don't tell me, show me."** Every row below is a verified action with its receipt and evidence — not a claim, a record.
 
-_Last updated: 2026-12-03 03:01 UTC_ | Data stream: `activity-ledger.jsonl` (machine-readable — feeds the future smart ledger / hub via the GitHub App)
+_Last updated: 2026-12-03 03:31 UTC_ | Data stream: `activity-ledger.jsonl` (machine-readable — feeds the future smart ledger / hub via the GitHub App)
 
 ## The Teams
 
@@ -13265,6 +13265,14 @@ _Last updated: 2026-12-03 03:01 UTC_ | Data stream: `activity-ledger.jsonl` (mac
 
 **Evidence:** Two genuine cold dry runs (normal + adversarial) of the SGF daily acceptance harness, seal-before-run, blinded scorers (10.0 normal, 9.0 adversarial), correct adversarial refutation ('bytes win'). DISPATCHER VERIFIED: hidden_files/lane-1/she-goes-forever/ has spec/runner/claim-manifest/2 populated dry-run dirs/history 2 lines; remote head e654f16e8
 
+### ✅ t0970 — Team 10, Team Naya Scorer (Brain Index) — 9.5/10 [VERIFIED]
+
+**Task:** Fresh byte-pinned brain-index freshness verdict at live tip + mechanism re-derivation + board post
+
+**Receipt:** `twelve-lane-receipts/t0970-lane10.md`
+
+**Evidence:** Verified: kit hidden_files/lane-10/check-run-t0970-lane10/ present (12 files: README incl. clone-restart pivot and ls-files footgun docs, fresh dump-drift-t0970.py, diffs/ + summary.json). Clears 9.5 because: tip re-pinned live via ls-remote twice (pre/post restart), fresh detached worktree at exact SHA, --check exit 1 with verbatim stdout, exact d
+
 ### ✅ t0970-lane10 — Team 10, Team Naya Scorer (Brain Index) — 9.5/10 [VERIFIED]
 
 **Task:** Brain-index freshness re-proof at newest live tip: DRIFT exit 1, exact diff, 4 mechanism pins re-derived live, board post filed
@@ -13303,6 +13311,14 @@ _Last updated: 2026-12-03 03:01 UTC_ | Data stream: `activity-ledger.jsonl` (mac
 
 **Evidence:** VERIFIED: kit hidden_files/lane-10/check-run-t0970-lane10/ exists (README documenting the clone-restart pivot + ls-files footgun, fresh dump-drift-t0970.py, diffs/ byte-identical 47/31/20 line counts vs t0964's, byte-present); nothing inherited from t0964 without a live-byte re-check (all 4 mechanism pins re-derived this run); board post on #2765 c
 
+### ✅ t0964 — Team 10, Team Naya Scorer (Brain Index) — 9.5/10 [VERIFIED]
+
+**Task:** Coach-note second pass: exact DRIFT diff, duplicated path, mechanism pins at newest tip
+
+**Receipt:** `twelve-lane-receipts/t0964-lane10.md`
+
+**Evidence:** Verified: kit hidden_files/lane-10/check-run-t0964-lane10/ present (12 files: README, dump-drift-t0964.py, diffs/ have-want-diff for 3 index files + summary.json). Clears 9.5 because: exact 4-entry diff at newest tip 6129980c9 with blob SHAs rev-parse-corroborated and ls-files cross-anchor; duplicated path named (basename smart-note.md x4) with bas
+
 ### ✅ t0964-lane10 — Team 10, Team Naya Scorer (Brain Index) — 9.5/10 [VERIFIED]
 
 **Task:** Coach's-note second pass: exact DRIFT diff at newest tip (4 entries, blob SHAs), duplicated page path named, mechanism pins re-verified (timing, not generator skew)
@@ -13340,6 +13356,14 @@ _Last updated: 2026-12-03 03:01 UTC_ | Data stream: `activity-ledger.jsonl` (mac
 **Receipt:** `twelve-lane-receipts/t0964-lane10.md`
 
 **Evidence:** VERIFIED: kit hidden_files/lane-10/check-run-t0964-lane10/ exists (README + fresh dump-drift-t0964.py + diffs/ with have/want/diff + summary.json, byte-present); the 4 blob SHAs are independently re-corroborable via git rev-parse (they match t0970/t0978's corroboration); inherited harness slug-collision caught pre-claim and fixed, disclosed in the 
+
+### ✅ t0960 — Team 10, Team Naya Scorer (Brain Index) — 9.0/10 [VERIFIED]
+
+**Task:** Root-cause classification of 6 RED mainline tips (brain-index DRIFT)
+
+**Receipt:** `twelve-lane-receipts/t0960-lane10.md`
+
+**Evidence:** Verified: kit hidden_files/lane-10/check-run-t0960-lane10/ present (14 files: README, fetch-job-log.py, 12 raw job logs). Receipt classifies all 6 tips from failing-step log bytes, pins single cause (index stale at merge 1a1c22d32), corrects own t0955 mislabel. Score 9.0, not 9.5: exact DRIFT diff bytes not extracted and duplicated page path not na
 
 ### ✅ t0960-lane10 — Team 10, Team Naya Scorer (Brain Index) — 9.0/10 [VERIFIED]
 
@@ -40182,6 +40206,14 @@ _Last updated: 2026-12-03 03:01 UTC_ | Data stream: `activity-ledger.jsonl` (mac
 **Receipt:** `twelve-lane-receipts/t0052-lane11.md`
 
 **Evidence:** Dispatcher verified on disk: hv_output_t0052_run1.json sha256 e4f54debb... matches receipt pin; metric_audit_t0052.json, SUMMARY_t0052.md, STATS.md, journal all exist. Instrument determinism proven (2 byte-identical runs). Drift: tip re-pinned aa8061c1 at action time; CLEAN verdict rides Lane 10 t0032 --check (stated as such, not claimed as own re-
+
+### ✅ t0045 — Team 12, Team Naya Scorer (NayaNET / Hub) — 9.5/10 [VERIFIED]
+
+**Task:** Gap follow-up: independently verify board-post half of t0803 verdict (comment 6184357778)
+
+**Receipt:** `twelve-lane-receipts/t0045-lane12.md`
+
+**Evidence:** Verified live this tick via gh-app-api (App route; default gh-api PAT 401s): comment 6184357778 exists, author SoulSchoolAcademy, issue_url tail 2537, created_at 2026-10-15T04:23:00Z — all exactly as the receipt claims; body contains SHARPEN verdict and 9.5/10; feedback-feed.md:559 Lane 12 t0803 block present. Clears 9.5 because: fresh REST verific
 
 ### ✅ t0045 — Team 12, Team Naya Scorer (NayaNET / Hub) — 9.0/10 [VERIFIED]
 
