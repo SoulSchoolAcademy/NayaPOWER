@@ -25540,6 +25540,136 @@ try{window.__fx51={version:'fix51-20261201',
 #nmLikeMindsList .pc-card:nth-of-type(n+6),
 #hubPeopleList .pc-card:nth-of-type(n+6){ display:none !important; }
 #nmLikeMindsList, #hubPeopleList{ overflow:hidden !important; }
+
+/* ===== SMART LISTS — ORGANIZED BY ORIGIN (fx52b organizer boards) ===== */
+.fx52b-cat{
+  border-radius:18px; padding:14px 16px 10px; margin:0 0 14px; position:relative; isolation:isolate;
+  background:
+    linear-gradient(180deg, #010102 0%, #040405 54px, rgba(4,4,6,.82) 92px, transparent 148px),
+    linear-gradient(135deg, rgba(255,255,255,.045) 0%, rgba(255,255,255,.008) 30%, transparent 54%, rgba(0,0,0,.45) 100%),
+    repeating-linear-gradient(45deg, rgba(255,255,255,.020) 0 1px, transparent 1px 6px),
+    repeating-linear-gradient(135deg, rgba(255,255,255,.016) 0 1px, transparent 1px 6px),
+    repeating-linear-gradient(45deg, rgba(0,0,0,.22) 0 1px, transparent 1px 6px),
+    repeating-linear-gradient(135deg, rgba(0,0,0,.20) 0 1px, transparent 1px 6px),
+    radial-gradient(900px 340px at 18% -40px, rgba(255,255,255,.03), transparent 62%),
+    linear-gradient(145deg,#383b41 0%,#2a2c30 28%,#202126 52%,#151619 78%,#0a0b0d 100%);
+  background-size:auto,auto,12px 12px,12px 12px,12px 12px,12px 12px,auto,auto;
+  border:1.5px solid color-mix(in srgb,#5e166e 68%, #fff 14%);
+  box-shadow:0 0 0 1px rgba(0,0,0,.90),0 24px 48px rgba(0,0,0,.72), inset 0 2px 0 rgba(255,255,255,.5), inset 0 -1px 0 rgba(0,0,0,.88);
+}
+.fx52b-cat-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.fx52b-cat-name{font-size:19px;font-weight:800;color:#fff;letter-spacing:.04em}
+.fx52b-cat-count{font-size:17px;color:rgba(255,255,255,.85)}
+.fx52b-cat-del{margin-left:auto;min-height:40px;padding:0 14px;border-radius:999px;cursor:pointer;color:#fff;background:linear-gradient(180deg,#1d192b,#0c0a15 55%,#050409);border:1px solid rgba(240,238,248,.55);font-size:17px}
+.fx52b-mrow{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid rgba(255,255,255,.10)}
+.fx52b-mrow .fx52b-alias{font-size:17px;color:#fff;text-transform:capitalize}
+.fx52b-mrow .fx52b-pct{font-size:17px;color:rgba(255,255,255,.85)}
+.fx52b-mrow .fx52b-rm{margin-left:auto;width:40px;height:40px;border-radius:50%;cursor:pointer;color:#fff;background:#050607;border:1.5px solid rgba(255,255,255,.4);font-size:17px;line-height:1}
+.fx52b-addrow{display:flex;gap:10px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.fx52b-addrow select{flex:1 1 180px;min-height:44px;border-radius:999px;background:#050607;color:#fff;border:1.5px solid rgba(255,255,255,.35);font-size:17px;padding:0 14px}
+.fx52b-addrow button{min-height:44px;padding:0 18px;border-radius:999px;cursor:pointer;color:#fff;background:linear-gradient(180deg,#1d192b,#0c0a15 55%,#050409);border:1px solid rgba(240,238,248,.55);font-size:17px}
 </style>
+
+<script id="fx52b-org">
+/* ===== THE AUTO ORGANIZER — CATEGORIES BY ORIGIN (Shawn, 2026-12-02 ~18:19 MST) =====
+   "You take their contacts, wherever they connected from — you put those
+   connections in the category that they're connected from... you always know,
+   because wherever they connected from IS the category. Same origin, grouped
+   together. And the citizen can add a connection to any category, delete a
+   connection, or delete the whole category."
+   Origin record in this build = the lists data the page already carries
+   (.fx13-list + its .fx13-member members — FAMILY / BUSINESS / WORLD and the
+   rest). A connection in no list connected directly -> "Direct connections".
+   State persists in localStorage (staged-build seam: the write-back to the
+   citizen's Vault record is the backend seam, named in the maker report). */
+(function(){
+'use strict';
+var KEY='nayanet.fx52b.smartlists.v1';
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function txt(e){return ((e&&e.textContent)||'').replace(/\s+/g,' ').trim();}
+function aliasOf(row){
+  var a=(row.getAttribute&&row.getAttribute('data-alias')||'').trim();
+  if(a) return a.toLowerCase();
+  var ne=row.querySelector?row.querySelector('.fx13-member-name'):null;
+  var t=ne?txt(ne):txt(row);
+  var m=t.match(/^([A-Za-z][A-Za-z0-9 _-]{1,30}?)\s*(?:—|-|$)/);
+  return m?m[1].trim().toLowerCase():'';
+}
+function pctOf(row){ var m=txt(row).match(/(\d{1,3})\s*%/); return m?m[1]:''; }
+function readUniverse(){
+  var uni={}, order=[];
+  function add(a,p){ if(!a) return; if(!(a in uni)){ uni[a]={alias:a,pct:p||''}; order.push(a);} else if(p&&!uni[a].pct) uni[a].pct=p; }
+  $$('.fx13-member').forEach(function(r){ add(aliasOf(r), pctOf(r)); });
+  $$('#nmConvList .nm-conv').forEach(function(r){ add(aliasOf(r)||txt(r).split('—')[0].trim().toLowerCase(), pctOf(r)); });
+  try{ (window.PC_RAIL_SEED||[]).forEach(function(p){ add(String(p.alias||'').toLowerCase(), String(p.pct||'')); }); }catch(e){}
+  return {uni:uni, order:order};
+}
+function readCats(){
+  var cats=[], seen={};
+  $$('.fx13-list').forEach(function(li){
+    var ne=li.querySelector('.fx13-list-name'); var name=ne?txt(ne):txt(li).slice(0,60);
+    if(!name||seen[name.toLowerCase()]) return; seen[name.toLowerCase()]=1;
+    var mem=[]; $$('.fx13-member',li).forEach(function(r){ var a=aliasOf(r); if(a&&mem.indexOf(a)<0) mem.push(a); });
+    cats.push({name:name, members:mem});
+  });
+  return cats;
+}
+function load(){
+  try{ var raw=localStorage.getItem(KEY); if(raw){ var st=JSON.parse(raw); if(st&&st.cats) return st; } }catch(e){}
+  var cats=readCats(); var U=readUniverse(); var placed={};
+  cats.forEach(function(c){ c.members.forEach(function(a){ placed[a]=1; }); });
+  var direct=U.order.filter(function(a){ return !placed[a]; });
+  if(direct.length) cats.push({name:'Direct connections', members:direct});
+  return {cats:cats};
+}
+function save(st){ try{ localStorage.setItem(KEY, JSON.stringify(st)); }catch(e){} }
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
+function render(force){
+  var view=document.getElementById('fx23-view-lists'); if(!view) return;
+  if(!force&&document.getElementById('fx52b-cats')) return;
+  var host=document.getElementById('fx52b-cats');
+  if(!host){
+    host=document.createElement('div'); host.id='fx52b-cats';
+    var rows=view.querySelector('.fx23-listrows');
+    if(rows&&rows.parentNode) rows.parentNode.insertBefore(host, rows.nextSibling); else view.appendChild(host);
+    var h3=view.querySelector('h3'); var cr=view.querySelector('.fx23-contactrows');
+    if(h3) h3.style.display='none'; if(cr) cr.style.display='none';
+  }
+  var st=load(); var U=readUniverse();
+  var html='<h3 style="font-size:19px;color:#fff;margin:14px 0 10px">Organized for you — by where each connection came from</h3>';
+  st.cats.forEach(function(c,ci){
+    html+='<section class="fx52b-cat" data-fx52b-cat="'+ci+'"><div class="fx52b-cat-head"><span class="fx52b-cat-name">'+esc(c.name)+'</span><span class="fx52b-cat-count">'+c.members.length+' connection'+(c.members.length===1?'':'s')+'</span><button type="button" class="fx52b-cat-del" data-fx52b-delcat="'+ci+'">Delete category</button></div>';
+    c.members.forEach(function(a){
+      var p=(U.uni[a]&&U.uni[a].pct)||'';
+      html+='<div class="fx52b-mrow"><span class="fx52b-alias">'+esc(a)+'</span>'+(p?'<span class="fx52b-pct">'+esc(p)+'%</span>':'')+'<button type="button" class="fx52b-rm" data-fx52b-rm="'+ci+':'+esc(a)+'" aria-label="Remove '+esc(a)+' from '+esc(c.name)+'">\u2715</button></div>';
+    });
+    if(!c.members.length) html+='<div class="fx52b-mrow"><span class="fx52b-alias">No connections here yet.</span></div>';
+    var others=U.order.filter(function(a){ return c.members.indexOf(a)<0; });
+    html+='<div class="fx52b-addrow"><select data-fx52b-addsel="'+ci+'" aria-label="Choose a connection to add to '+esc(c.name)+'">'+others.map(function(a){ return '<option value="'+esc(a)+'">'+esc(a)+'</option>'; }).join('')+'</select><button type="button" data-fx52b-add="'+ci+'">Add a connection</button></div>';
+    html+='</section>';
+  });
+  host.innerHTML=html;
+}
+document.addEventListener('click', function(ev){
+  var t=ev.target&&ev.target.closest?ev.target.closest('[data-fx52b-rm],[data-fx52b-delcat],[data-fx52b-add]'):null;
+  var inLists=ev.target&&ev.target.closest&&ev.target.closest('#fx23-view-lists');
+  if(inLists&&!t){ setTimeout(function(){ render(false); },60); }
+  if(!t) return;
+  var st=load();
+  if(t.hasAttribute('data-fx52b-rm')){
+    var parts=t.getAttribute('data-fx52b-rm').split(':'); var ci=+parts[0]; var a=parts.slice(1).join(':');
+    st.cats[ci].members=st.cats[ci].members.filter(function(x){ return x!==a; });
+  } else if(t.hasAttribute('data-fx52b-delcat')){
+    st.cats.splice(+t.getAttribute('data-fx52b-delcat'),1);
+  } else if(t.hasAttribute('data-fx52b-add')){
+    var ci2=+t.getAttribute('data-fx52b-add'); var sel=document.querySelector('[data-fx52b-addsel="'+ci2+'"]');
+    if(sel&&sel.value&&st.cats[ci2].members.indexOf(sel.value)<0) st.cats[ci2].members.push(sel.value);
+  } else return;
+  save(st); render(true);
+});
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', render); else render();
+new MutationObserver(function(){ render(); }).observe(document.documentElement,{subtree:true,childList:true,attributes:false});
+})();
+</script>
 
 </body></html>
