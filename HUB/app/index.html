@@ -23056,5 +23056,97 @@ document.addEventListener('click', function(ev){
 })();
 </script>
 
+<script id="hub-fix-20261203-rail-feed">
+/* ═══ U6 · SIDEBAR BALLS + U8 · THE INTELLIGENT FEED — CORRECTION ROUND ═══
+   U6: the Set's WHERE YOU GO ball is <span class="ball"><span
+   class="marbleflow"></span><svg glyph></span> (Code Set sidebar). The
+   live buttons were built with the glyph alone — the marbleflow layer
+   (the ball's living light) was never emitted, so the balls rendered
+   dark and dead beside the Set's. This seam completes every rail ball
+   with its marbleflow span and, for the destinations the Set defines,
+   the Set's own glyph (harvested byte-for-byte from
+   Naya_Code_Set__6.html). Rows, order, destinations, badges and the
+   Personal dropdown behaviour are untouched.
+   U8: the feed's face card was a machine row (BACKEND-AUDIT-PROBE) —
+   audit/probe rows are swept out of the feed (real notes only). Card
+   headers get the author's initial in the Official N orb (the Set's
+   block header ball) and the Set's header pills: Create World / Pin /
+   Save (the live buttons said "+ CREATE WORLD" and "FAVORITE"). */
+(function(){
+  var GLYPHS = {"Hub": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3.5\" y=\"3.5\" width=\"7\" height=\"7\" rx=\"2\"/><rect x=\"13.5\" y=\"3.5\" width=\"7\" height=\"7\" rx=\"2\"/><rect x=\"3.5\" y=\"13.5\" width=\"7\" height=\"7\" rx=\"2\"/><rect x=\"13.5\" y=\"13.5\" width=\"7\" height=\"7\" rx=\"2\"/></svg>", "Dashboard": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 14a8 8 0 1 1 16 0\"/><path d=\"M12 14l4.2-4.2\"/><circle cx=\"12\" cy=\"14\" r=\"1.6\" fill=\"#fff\" stroke=\"none\"/></svg>", "Personal": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"8\" r=\"3.6\"/><path d=\"M5 20c1.2-3.4 3.8-5 7-5s5.8 1.6 7 5\"/></svg>", "Personal Page": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"8\" r=\"3.6\"/><path d=\"M5 20c1.2-3.4 3.8-5 7-5s5.8 1.6 7 5\"/></svg>", "Personal Mail": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3.5\" y=\"5.5\" width=\"17\" height=\"13\" rx=\"2.5\"/><path d=\"M3.5 8l8.5 6 8.5-6\"/></svg>", "Personal DMs": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 12a8 8 0 0 1-8 8H4l2.2-2.9A8 8 0 1 1 21 12z\"/></svg>", "Business / Work": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3.5\" y=\"7.5\" width=\"17\" height=\"12\" rx=\"2.5\"/><path d=\"M9 7.5V6a3 3 0 0 1 6 0v1.5M3.5 12.5h17\"/></svg>", "Your World": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M3.5 12h17M12 3.5c2.4 2.3 3.6 5.2 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.2-3.6-8.5S9.6 5.8 12 3.5z\"/></svg>", "Smart Worlds": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3l9 5-9 5-9-5 9-5z\"/><path d=\"M3 13l9 5 9-5\"/></svg>", "Intel Today": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M13 2L4.5 13.5H11L9.8 22 18.5 10H12L13 2z\"/></svg>", "Your Reports": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 20v-5M11 20V5M16 20v-8\"/><path d=\"M3.5 20h17\"/></svg>"};
+  function railBalls(){
+    document.querySelectorAll('.rail .nav-row').forEach(function(row){
+      var ball = row.querySelector('.ball');
+      if (!ball) return;
+      if (!ball.querySelector('.marbleflow')) {
+        var mf = document.createElement('span');
+        mf.className = 'marbleflow';
+        mf.setAttribute('aria-hidden', 'true');
+        ball.insertBefore(mf, ball.firstChild);
+      }
+      if (!ball.hasAttribute('data-setglyph')) {
+        var label = '';
+        row.childNodes.forEach(function(n){ if (n.nodeType === 3) label += n.textContent; });
+        label = label.replace(/\s+/g, ' ').trim();
+        var svg = GLYPHS[label];
+        if (svg) {
+          var old = ball.querySelector('svg');
+          if (old) { var d = document.createElement('span'); d.innerHTML = svg; ball.replaceChild(d.firstChild, old); }
+          ball.setAttribute('data-setglyph', '1');
+        }
+      }
+    });
+  }
+  var MACHINE = /(AUDIT|IB-VAULT)/i;
+  function feedCards(){
+    document.querySelectorAll('#feedList .ib2-card').forEach(function(card){
+      var titleEl = card.querySelector('.ib2-title');
+      var title = titleEl ? titleEl.textContent : '';
+      if (MACHINE.test(title)) { card.remove(); return; }
+      var av = card.querySelector('.ib2-av');
+      if (av && !av.querySelector('.orb')) {
+        var nameEl = card.querySelector('.ib2-name');
+        var nm = nameEl ? nameEl.textContent.trim() : '';
+        var L = nm ? nm.charAt(0).toUpperCase() : 'N';
+        var orb = document.createElement('span');
+        orb.className = 'orb nb-official';
+        orb.setAttribute('role', 'img');
+        orb.setAttribute('aria-label', nm);
+        var cc = card.style.getPropertyValue('--c');
+        if (cc) orb.style.setProperty('--glow', cc.trim());
+        av.style.background = 'none';
+        av.style.boxShadow = 'none';
+        av.innerHTML = '';
+        av.appendChild(orb);
+        if (typeof fillOrb === 'function') fillOrb(orb, '<span class="n-letter">' + L + '</span>');
+      }
+      card.querySelectorAll('button').forEach(function(b){
+        if (b.classList.contains('set-hpill')) return;
+        var t = (b.textContent || '').replace(/\s+/g, ' ').trim();
+        var nt = null;
+        if (/CREATE WORLD/i.test(t)) nt = 'Create World';
+        else if (/^\+?\s*FAVORITE$/i.test(t) || /^PIN$/i.test(t)) nt = 'Pin';
+        else if (/^SAVE$/i.test(t)) nt = 'Save';
+        if (nt) {
+          b.classList.add('set-hpill');
+          var tn = null;
+          b.childNodes.forEach(function(n){ if (n.nodeType === 3 && n.textContent.trim()) tn = n; });
+          if (tn) tn.textContent = nt; else if (!b.querySelector('span')) b.textContent = nt;
+        }
+      });
+    });
+  }
+  function all(){ railBalls(); feedCards(); }
+  var tries = 0;
+  var iv = setInterval(function(){ tries++; all(); if (tries > 24) clearInterval(iv); }, 700);
+  document.addEventListener('DOMContentLoaded', all);
+  var feed = document.getElementById('feedList');
+  if (feed && window.MutationObserver) {
+    var deb = null;
+    new MutationObserver(function(){ clearTimeout(deb); deb = setTimeout(feedCards, 250); }).observe(feed, { childList: true, subtree: true });
+  }
+})();
+</script>
+
 </body>
 </html>
