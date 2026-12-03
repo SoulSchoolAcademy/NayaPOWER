@@ -22207,7 +22207,11 @@ a.open-link .ball.dot{margin-top:0}
    Adds Code Set classes to the existing surfaces and seats the harvested notification
    ball in the Feed bar. No layout code, no new elements beyond the notif slot. */
 (function(){
-  var NOTIF = "<button class=\"ball84\" type=\"button\"><span class=\"jwrap s84\"><span class=\"jscale\"><span class=\"jewel\" style=\"--jc:#07925f;--jcg:rgba(7,146,95,.72)\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 12h4l2.5-6 4 12 2.5-6H21\"/></svg></span></span></span><span class=\"ball-badge\" aria-hidden=\"true\">3</span><span class=\"cap\">ACTIVITY</span></button>";
+  /* REPAIR 2 (2026-12-03, Shawn eye-fail): the bar carries the notification
+     JEWEL only — the ACTIVITY caption is removed, so the labelled medallion
+     tile no longer sits between Feed and Powercasts. Bar = Feed · notification
+     jewel · Powercasts · menu jewel. Bottom-bar ACTIVITY is untouched. */
+  var NOTIF = "<button class=\"ball84\" type=\"button\" aria-label=\"Notifications\"><span class=\"jwrap s84\"><span class=\"jscale\"><span class=\"jewel\" style=\"--jc:#07925f;--jcg:rgba(7,146,95,.72)\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 12h4l2.5-6 4 12 2.5-6H21\"/></svg></span></span></span><span class=\"ball-badge\" aria-hidden=\"true\">3</span></button>";
   function paint(){
     try{
       document.querySelectorAll('.ib-card:not([data-r83])').forEach(function(el){
