@@ -25628,6 +25628,14 @@ try{ window.__fx53={version:'fix53-w1-20261202'}; }catch(e){}
        what exposed it). The layer CSS re-pins the open reader as a flex
        column (body scrolls inside, actions pinned at the box bottom) and
        the guard bounds the box to the dock line.
+     V7: the stand-down is STRUCTURAL (the diag walk, probe-diag2.log:
+       the covers rotate per state — mid rows, rail cards, a digit tile in
+       a third host — so naming hosts kept missing the next one). The
+       sheet is the covering element's nearest positioned ancestor that
+       does not contain the composer; sheets are stood down in a loop
+       (they stack). The REPLY guard also scrolls the reader into view
+       once per open episode (the v6 walk found the reader sitting at
+       y1501 in the stage flow, where no height bound can rescue it).
      NOT in scope: Day 0 welcome mail — BLOCKED on Shawn's welcome-worker
      merge (his hand) + welcome wiring; nothing faked. fx53-cleanup NOT merged. -->
 <style id="fx54">
@@ -25959,10 +25967,12 @@ try{ window.__fx53={version:'fix53-w1-20261202'}; }catch(e){}
 /* ===== fx54-unit mount ===== */
 #fx54-unit{ display:block; margin:0 0 12px; }
 #fx54-unit .people{ max-width:none; }
-/* ===== W2 composing stand-down (the base's own fx8 drawer pattern): while
-   the citizen is writing in the messenger composer, the Like Minds rail
-   steps aside; it returns on the browsing signals (see fx54 script). ===== */
-body.fx54-composing SECTION.fx2-conv-like{ display:none !important; }
+/* ===== W2 composing stand-down: a browsing sheet that covers the
+   messenger composer/SEND is stood down while the citizen writes (the
+   fx23 mid through its own hidden state; any other sheet through this
+   class — the base's own fx8 pattern hides its rail the same way). Sheets
+   return on the browsing signals (see fx54 script). ===== */
+.fx54-sheet-down{ display:none !important; }
 /* ===== W1 REPLY clause: the OPEN mail reader as a flex column — the letter
    body scrolls inside, the actions row (REPLY · MARK UNREAD) pins at the
    box's bottom (the base's own #nmReader pattern). The fx54 script bounds
@@ -26199,22 +26209,40 @@ setInterval(fx54W2, 700);
 document.addEventListener('click', function(){ setTimeout(fx54W2, 350); setTimeout(fx54W2, 1200); }, true);
 window.addEventListener('resize', fx54W2);
 /* --- W2 (fix51w checker's root): the MESSENGER send (#nmMsgSend) is covered
-   at its centre — on fix51w by a BUTTON.fx23-row (the fx23 mid, fixed z 40,
-   standing open over the conversation); on fx54's own first walk the cover
-   was the Like Minds rail itself (SECTION.fx2-conv-like, fixed z 9999): its
-   cards and the transplanted unit's search pill blanket the composer zone.
-   Both are the same leak: a browsing sheet stands over the conversation
-   while the citizen tries to write. The base's own precedents supply the
-   end states: showFrame('chat') leaves the mid hidden, and the base itself
-   hides this rail while its right drawer is open
-   (body.fx8-drawer-right-open .fx2-conv-like{display:none}). fx54 applies
-   those end states on the citizen's composing signals: focus into
-   #nmMsgBody; a pointerdown aimed at the composer/SEND rects while sheet
-   content covers them (that tap is swallowed once so the sheet cannot
-   fire; the next tap lands); and a sweep while the composer holds focus.
-   Restore: the sheets come back on the citizen's browsing signals — a
-   tempo-toggle tap, or the mid opening. Measurements on window.__fx54w2nm. --- */
+   at its centre by whichever browsing sheet the boot state left standing
+   over the conversation — measured across fx54's walks: fx23 rows inside
+   #fx23-mid (fixed z 40, open on the contacts view, rect 49,283 292x449 =
+   the conversation's own middle band), Like Minds rail cards and the
+   transplanted unit's search pill (SECTION.fx2-conv-like, fixed z 9999),
+   a digit-tile SPAN.num in another host. Naming hosts one by one kept
+   missing the next one (v2-v6), so v7 stands sheets down STRUCTURALLY:
+   the sheet is the covering element's nearest positioned ancestor (or its
+   top-level ancestor under BODY) that does not contain the composer.
+   Sheets are stood down in a loop (they stack) on the citizen's composing
+   signals: focus into #nmMsgBody; a pointerdown aimed at the composer /
+   SEND rects while a sheet covers them (that tap is swallowed once so the
+   sheet cannot fire; the next tap lands — and the composer is focused so
+   one tap still ends in typing); and a sweep while the composer holds
+   focus. The mid is stood down through its own native state (hidden, the
+   showFrame('chat') end state — fx23 reopens it itself); other sheets get
+   .fx54-sheet-down and return on the browsing signal (tempo-toggle tap).
+   Measurements on window.__fx54w2nm. --- */
 window.__fx54w2nm = null; window.__fx54w2nmDown = 0;
+function fx54Desc(el){ return el ? (el.tagName + '#' + (el.id || '') + '.' + String(el.className).slice(0, 30)) : null; }
+function fx54SheetOf(top){
+  var body = document.querySelector('#nmMsgBody');
+  var n = top, fallback = null;
+  while(n && n !== document.body){
+    if(n.parentElement === document.body) fallback = n;
+    var pos = getComputedStyle(n).position;
+    if(pos === 'fixed' || pos === 'absolute' || pos === 'sticky'){
+      if(!(body && n.contains(body))) return n;
+    }
+    n = n.parentElement;
+  }
+  if(fallback && !(body && fallback.contains(body))) return fallback;
+  return null;
+}
 function fx54CoverAt(el){
   if(!el) return null;
   var r = el.getBoundingClientRect();
@@ -26222,40 +26250,42 @@ function fx54CoverAt(el){
   var cx = Math.round(r.x + r.width / 2), cy = Math.round(r.y + r.height / 2);
   var top = document.elementFromPoint(cx, cy);
   var hit = !!(top && (top === el || el.contains(top)));
-  /* classify by the covering element itself (closest), never by a stored
-     host reference: the base renders more than one conv-like section and
-     fx23 rows in more than one host (v4 walk: a SPAN.num cover matched
-     neither the first rail nor the mid, yet was sheet content). */
   var inMid = !!(top && top.closest && top.closest('#fx23-mid'));
   var inRail = !!(top && top.closest && top.closest('SECTION.fx2-conv-like'));
   var isRow = !!(top && top.closest && top.closest('.fx23-row'));
   return { el: el, rect: r, top: top, hit: hit,
     coverInMid: inMid, coverInRail: inRail, coverIsRow: isRow,
-    coverSheet: inMid || inRail || isRow };
+    coverSheet: !hit && !!fx54SheetOf(top) };
 }
 function fx54NmCover(){
   var send = document.querySelector('#nmMsgSend');
   var st = fx54CoverAt(send);
   if(!st) return null;
-  window.__fx54w2nm = { hit: st.hit, cover: st.top ? (st.top.tagName + '.' + String(st.top.className).slice(0, 30)) : null, coverInMid: st.coverInMid, coverInRail: st.coverInRail, coverIsRow: st.coverIsRow, stoodDown: window.__fx54w2nmDown, railDown: document.body.classList.contains('fx54-composing'), sendRect: { top: Math.round(st.rect.top), bottom: Math.round(st.rect.bottom) } };
+  window.__fx54w2nm = { hit: st.hit, cover: fx54Desc(st.top), coverInMid: st.coverInMid, coverInRail: st.coverInRail, coverIsRow: st.coverIsRow, sheet: st.hit ? null : fx54Desc(fx54SheetOf(st.top)), stoodDown: window.__fx54w2nmDown, sendRect: { top: Math.round(st.rect.top), bottom: Math.round(st.rect.bottom) } };
   return st;
 }
-function fx54StandDown(st){
-  if(!st || st.hit || !st.coverSheet) return false;
-  var did = false;
-  var mid = document.querySelector('#fx23-mid');
-  if(mid && !mid.hidden){ mid.hidden = true; did = true; }
-  if(!document.body.classList.contains('fx54-composing')){
-    document.body.classList.add('fx54-composing'); did = true;
+function fx54StandDownAll(){
+  var did = 0;
+  for(var i = 0; i < 5; i++){
+    var send = document.querySelector('#nmMsgSend');
+    var body = document.querySelector('#nmMsgBody');
+    var stS = fx54CoverAt(send), stB = fx54CoverAt(body);
+    var st = (stS && !stS.hit) ? stS : (stB && !stB.hit) ? stB : null;
+    if(!st) break;
+    var sheet = fx54SheetOf(st.top);
+    if(!sheet) break;
+    if(sheet.id === 'fx23-mid'){ if(sheet.hidden) break; sheet.hidden = true; }
+    else { if(sheet.classList.contains('fx54-sheet-down')) break; sheet.classList.add('fx54-sheet-down'); }
+    did++; window.__fx54w2nmDown++;
   }
-  if(did) window.__fx54w2nmDown++;
+  if(send || body) fx54NmCover();
   return did;
 }
 function fx54Restore(){
-  document.body.classList.remove('fx54-composing');
+  document.querySelectorAll('.fx54-sheet-down').forEach(function(el){ el.classList.remove('fx54-sheet-down'); });
 }
 document.addEventListener('focusin', function(ev){
-  if(ev.target && ev.target.id === 'nmMsgBody'){ fx54StandDown(fx54CoverAt(document.querySelector('#nmMsgSend'))); fx54StandDown(fx54CoverAt(document.querySelector('#nmMsgBody'))); }
+  if(ev.target && ev.target.id === 'nmMsgBody') fx54StandDownAll();
 }, true);
 document.addEventListener('pointerdown', function(ev){
   var body = document.querySelector('#nmMsgBody');
@@ -26267,9 +26297,9 @@ document.addEventListener('pointerdown', function(ev){
     if(r.width > 0 && ev.clientX >= r.left && ev.clientX <= r.right && ev.clientY >= r.top && ev.clientY <= r.bottom){
       var st = fx54CoverAt(t);
       if(st && !st.hit && st.coverSheet){
-        fx54StandDown(st);
+        fx54StandDownAll();
         ev.preventDefault(); ev.stopPropagation(); ev.stopImmediatePropagation();
-        /* the citizen's intent was to write: with the sheet down, put the
+        /* the citizen's intent was to write: with the sheets down, put the
            cursor in the composer so ONE tap still ends in typing. (For a
            SEND-aimed tap we focus the composer too — never send for them.) */
         var b = document.querySelector('#nmMsgBody');
@@ -26283,12 +26313,9 @@ document.addEventListener('pointerdown', function(ev){
 setInterval(function(){
   try{
     var mid = document.querySelector('#fx23-mid');
-    if(mid && !mid.hidden) fx54Restore();
-    if(document.activeElement && document.activeElement.id === 'nmMsgBody'){
-      fx54StandDown(fx54CoverAt(document.querySelector('#nmMsgSend')));
-      fx54StandDown(fx54CoverAt(document.querySelector('#nmMsgBody')));
-    }
-    fx54NmCover();
+    if(mid && !mid.hidden && document.querySelector('.fx54-sheet-down')) fx54Restore();
+    if(document.activeElement && document.activeElement.id === 'nmMsgBody') fx54StandDownAll();
+    else fx54NmCover();
   }catch(e){}
 }, 700);
 /* --- W1 REPLY clause (fix51w checker): with the reader open at 390x844 the
@@ -26318,6 +26345,17 @@ function fx54Reply(){
     var inView = br.height > 0 && br.bottom <= limit && br.top >= 0;
     window.__fx54reply = { replyTop: Math.round(br.top), replyBottom: Math.round(br.bottom), limit: Math.round(limit), inView: inView, adjusted: window.__fx54replyAdj, readerTop: Math.round(rr.top), readerBottom: Math.round(rr.bottom) };
     if(!inView && br.height > 0){
+      /* one scroll per open episode: opening a letter brings the letter
+         into view (the reader can sit far down the stage's flow); the
+         bound below then keeps its pinned footer above the dock. */
+      var ep = rd.querySelector('.ml-read-subj');
+      var key = ep ? ep.textContent : 'rd';
+      if(window.__fx54replyEp !== key){
+        window.__fx54replyEp = key;
+        try{ rd.scrollIntoView({ block: 'start' }); }catch(e){}
+        window.__fx54replyAdj++;
+        return;
+      }
       var target = Math.round(limit - rr.top);
       if(target > 200 && Math.round(rr.height) > target){
         rd.style.setProperty('max-height', target + 'px', 'important');
