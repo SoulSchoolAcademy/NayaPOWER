@@ -4424,6 +4424,31 @@ function fillSummary(sec, isHome){
     var p=document.createElement('p'); p.className='sp-sum-line';
     p.innerHTML='<b>'+l[0]+':</b> '; p.appendChild(document.createTextNode(l[1])); body.appendChild(p);
   });
+  if(isHome){
+    /* PI-FIX30 — complete Add a project: the flow's end frame is where the
+       citizen finishes, so CREATE lives here too. One creation path only:
+       this button presses the form's own CREATE PROJECT (#pj-create), so
+       the name/motto/mission/goal/vision, the picked kind, the walk answers
+       and the home notes all file exactly as the form's create files them
+       (spFileHomeToProject rides that same handler). No second create. */
+    var cb=document.createElement('button'); cb.type='button'; cb.className='gr-btn'; cb.style.setProperty('--sc','#d4a017'); cb.textContent='CREATE PROJECT';
+    var cst=document.createElement('p'); cst.className='gr-status'; cst.id='sp-sum-create-status'; cst.setAttribute('aria-live','polite');
+    cb.addEventListener('click', function(){
+      var nm=document.getElementById('pj-new-name');
+      if(!nm || !nm.value.trim()){
+        var fs=document.getElementById('pj-create-status'); if(fs) fs.textContent='Give the project a name first.';
+        cst.textContent='Give the project a name first — it is on the first frame.';
+        show(0);
+        setTimeout(function(){ var n=document.getElementById('pj-new-name'); if(n) n.focus(); }, 60);
+        return;
+      }
+      cst.textContent='Creating…';
+      var c=document.getElementById('pj-create');
+      if(c) c.click();
+      else cst.textContent='Go back to the first frame and press CREATE PROJECT.';
+    });
+    body.appendChild(cb); body.appendChild(cst);
+  }
   var b=document.createElement('button'); b.type='button'; b.className='gr-btn'; b.style.setProperty('--sc','#8e24aa'); b.textContent='BACK TO THE START';
   b.addEventListener('click', function(){ show(0); }); body.appendChild(b);
 }
