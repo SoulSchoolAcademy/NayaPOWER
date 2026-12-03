@@ -22296,125 +22296,64 @@ a.open-link .ball.dot{margin-top:0}
 })();
 </script>
 
-<style id="swap10-slots-css">
-/* SWAP10 2026-12-03: citizen URL slots under Change cover. The old cover-left
-   membership column is out; the slots live in the row under Change cover. */
+
+
+<style id="swap10v2-css">
 #mwCoverMships{display:none!important}
-#swap10Slots{position:absolute;top:59px;right:16px;z-index:12;display:flex;flex-direction:column;gap:8px;align-items:flex-end}
-#swap10Slots .s10-row{display:flex;align-items:center;gap:8px}
-#swap10Slots .s10-edit{width:30px;height:30px;flex:none;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:#fff;background:linear-gradient(180deg,#1d1d26 0%,#0b0b10 60%,#050607 100%);border:1.5px solid var(--mc,#8e24aa);box-shadow:0 5px 10px rgba(0,0,0,.7),0 0 12px rgba(142,36,170,.45), inset 0 1px 0 rgba(255,255,255,.4);padding:0}
-#swap10Slots .s10-edit svg{width:15px;height:15px;display:block}
-#swap10Slots .s10-edit:active{transform:scale(.96)}
-#s10Frame{position:fixed;inset:0;z-index:100000;display:none;align-items:center;justify-content:center;background:rgba(3,3,6,.82);padding:16px}
-#s10Frame.on{display:flex}
-#s10Frame .s10-card{width:min(560px,100%);background:linear-gradient(180deg,#121218 0%,#0a0a0e 48%,#050607 100%);border:1.5px solid #8e24aa;border-radius:18px;box-shadow:0 24px 48px rgba(0,0,0,.85),0 0 32px rgba(142,36,170,.4), inset 0 1px 0 rgba(255,255,255,.3);padding:24px;color:#fff}
-#s10Frame h2{font-size:25px;margin:0 0 8px;color:#fff}
-#s10Frame p{font-size:17px;line-height:1.5;margin:0 0 16px;color:#fff}
-#s10Frame label{display:block;font-size:17px;font-weight:700;margin:14px 0 6px;color:#fff}
-#s10Frame input{width:100%;box-sizing:border-box;height:52px;border-radius:999px;border:1.5px solid rgba(255,255,255,.35);background:#050607;color:#fff;font:inherit;font-size:19px;padding:0 20px;outline:none}
-#s10Frame input:focus{border-color:#a259e6;box-shadow:0 0 14px rgba(162,89,230,.45)}
-#s10Frame .s10-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
-#s10Frame .s10-btn{min-height:48px;padding:8px 22px;border-radius:999px;border:1.5px solid #8e24aa;background:linear-gradient(180deg,#16161e 0%,#0c0c11 48%,#050607 100%);color:#fff;font:inherit;font-size:17px;font-weight:800;cursor:pointer}
-#s10Frame .s10-btn:active{transform:scale(.97)}
-#s10Frame .s10-remove{border-color:#c62828}
-#s10Frame .s10-meta{font-size:17px;color:#fff;margin-top:12px}
+#swap10Slots{position:absolute;top:59px;right:16px;z-index:60;display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+#swap10Slots:empty{display:none}
+a.s10-link{display:inline-flex;align-items:center;justify-content:center;padding:9px 18px;border-radius:999px;border:1.5px solid rgba(255,255,255,.28);background:linear-gradient(160deg,#23232e,#0b0b10);color:#fff;font:600 15px/1.2 "Segoe UI",system-ui,sans-serif;letter-spacing:.02em;text-decoration:none;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.14);white-space:nowrap}
+a.s10-link:hover{border-color:#8e24aa;box-shadow:0 6px 18px rgba(0,0,0,.45),0 0 14px rgba(142,36,170,.45)}
 </style>
-<script id="swap10-slots">
-/* SWAP10 2026-12-03 — Citizen URL slots (Smart Links) under Change cover.
-   Record: localStorage 'naya.smartlinks.v1' — the r88-proven Smart Link
-   record (label/url/clicks per slot), the one record behind Hub + Dashboard.
-   Up to 5 slots, one uniform unit (the live .mw-mship-btn pill). A slot
-   shows only when filled. Owner (this device holds the citizen identity)
-   gets a small edit jewel BESIDE each slot — never overlaid on it — which
-   opens the full-screen Smart Link frame in frame: label + any URL, save,
-   the slot relabels. Visitor clicks go straight to the entered URL
-   (target _blank, no interstitial); the click is counted in the record. */
+<script>
 (function(){
-  var KEY='naya.smartlinks.v1';
-  var COLORS=['#8e24aa','#0f52ba','#07925f','#d4a017','#c2410c'];
-  function read(){ try{ var v=JSON.parse(localStorage.getItem(KEY)||'null'); return Array.isArray(v)?v.slice(0,5):null; }catch(e){ return null; } }
-  function write(slots){ try{ localStorage.setItem(KEY, JSON.stringify(slots.slice(0,5))); }catch(e){} }
-  function migrate(){
-    var cur=read(); if(cur) return cur;
-    var out=[];
-    try{ var mw=JSON.parse(localStorage.getItem('mw.set.coverslots')||'null');
-      if(Array.isArray(mw)){ mw.forEach(function(s){ if(s && s.on && s.label && s.url && out.length<5) out.push({label:String(s.label), url:String(s.url), clicks:0}); }); }
-    }catch(e){}
-    if(out.length) write(out);
-    return out;
-  }
-  function isOwner(){ try{ return !!(localStorage.getItem('nayanet_smart_alias')||localStorage.getItem('nayanet_smart_name')); }catch(e){ return false; } }
-  function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
-  var editIdx=-1;
-  function frame(){
-    var f=document.getElementById('s10Frame');
-    if(f) return f;
-    f=document.createElement('div'); f.id='s10Frame'; f.setAttribute('role','dialog'); f.setAttribute('aria-modal','true'); f.setAttribute('aria-label','Your Smart Link');
-    f.innerHTML='<div class="s10-card"><h2>Your Smart Link</h2><p>Put one of your places here — your website, a membership, a social page. Anyone who taps the button on your Hub goes straight there.</p>'
-      +'<label for="s10Label">Label</label><input id="s10Label" type="text" autocomplete="off" placeholder="My website">'
-      +'<label for="s10Url">Web address</label><input id="s10Url" type="url" autocomplete="off" placeholder="https://example.com">'
-      +'<div class="s10-meta" id="s10Meta"></div>'
-      +'<div class="s10-actions"><button type="button" class="s10-btn" id="s10Save">Save</button><button type="button" class="s10-btn s10-remove" id="s10Remove">Remove this link</button><button type="button" class="s10-btn" id="s10Close">Close</button></div></div>';
-    document.body.appendChild(f);
-    f.querySelector('#s10Close').addEventListener('click', closeFrame);
-    f.querySelector('#s10Save').addEventListener('click', saveFrame);
-    f.querySelector('#s10Remove').addEventListener('click', removeFrame);
-    f.addEventListener('click', function(ev){ if(ev.target===f) closeFrame(); });
-    return f;
-  }
-  function openFrame(idx){
-    editIdx=idx; var slots=migrate(); var f=frame();
-    var s=(idx>=0 && slots[idx])?slots[idx]:{label:'',url:'',clicks:0};
-    f.querySelector('#s10Label').value=s.label||'';
-    f.querySelector('#s10Url').value=s.url||'';
-    f.querySelector('#s10Meta').textContent=(idx>=0)?('Taps so far: '+(s.clicks||0)):'This button appears on your Hub the moment you save.';
-    f.querySelector('#s10Remove').style.display=(idx>=0)?'':'none';
-    f.classList.add('on');
-  }
-  function closeFrame(){ var f=document.getElementById('s10Frame'); if(f) f.classList.remove('on'); }
-  function saveFrame(){
-    var f=frame();
-    var label=f.querySelector('#s10Label').value.trim();
-    var url=f.querySelector('#s10Url').value.trim();
-    if(!label || !url){ f.querySelector('#s10Meta').textContent='Give the button a label and a web address first.'; return; }
-    if(!/^[a-z][a-z0-9+.-]*:/i.test(url)) url='https://'+url;
-    var slots=migrate();
-    if(editIdx>=0 && slots[editIdx]){ slots[editIdx].label=label; slots[editIdx].url=url; }
-    else { if(slots.length>=5){ f.querySelector('#s10Meta').textContent='Five links is the most — remove one first.'; return; } slots.push({label:label, url:url, clicks:0}); }
-    write(slots); closeFrame(); render();
-  }
-  function removeFrame(){
-    var slots=migrate();
-    if(editIdx>=0 && slots[editIdx]){ slots.splice(editIdx,1); write(slots); }
-    closeFrame(); render();
-  }
-  function render(){
-    var cvr=document.getElementById('cvr'); if(!cvr) return;
-    var row=document.getElementById('swap10Slots');
-    if(!row){ row=document.createElement('div'); row.id='swap10Slots'; row.setAttribute('aria-label','My links'); cvr.appendChild(row); }
-    var slots=migrate(); var owner=isOwner(); var html='';
-    slots.forEach(function(s,i){
-      var col=COLORS[i%COLORS.length];
-      html+='<span class="s10-row">'
-        +(owner?'<button type="button" class="s10-edit" data-s10-edit="'+i+'" style="--mc:'+col+'" aria-label="Edit link '+(i+1)+'" title="Edit this link"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4.5L20 8.5a2.1 2.1 0 0 0-3-3L5.5 17z"/><path d="M13.5 6.5l3 3"/></svg></button>':'')
-        +'<a class="mw-mship-btn" href="'+esc(s.url)+'" target="_blank" rel="noopener" data-s10-slot="'+i+'" style="--mc:'+col+'"><span class="mw-mship-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 9-7 9-7-9z"/></svg></span>'+esc(s.label)+'</a></span>';
-    });
-    if(owner && slots.length<5){
-      html+='<span class="s10-row"><button type="button" class="s10-edit" data-s10-add="1" style="--mc:#8e24aa;width:auto;height:30px;border-radius:999px;padding:0 12px;font-size:17px;font-weight:800;color:#fff" aria-label="Add a link">+ Add a link</button></span>';
-    }
-    row.innerHTML=html;
-  }
-  document.addEventListener('click', function(ev){
-    var ed=ev.target.closest ? ev.target.closest('[data-s10-edit],[data-s10-add]') : null;
-    if(ed){ ev.preventDefault(); openFrame(ed.hasAttribute('data-s10-add')?-1:parseInt(ed.getAttribute('data-s10-edit'),10)); return; }
-    var a=ev.target.closest ? ev.target.closest('a[data-s10-slot]') : null;
-    if(a){ var slots=migrate(); var i=parseInt(a.getAttribute('data-s10-slot'),10);
-      if(slots[i]){ slots[i].clicks=(slots[i].clicks||0)+1; write(slots); } }
+"use strict";
+/* SWAP 10 v2 (2026-12-03, Shawn's rewritten spec 08:43-08:47 MST + walk-links addendum):
+   The row under Change cover renders the citizen's Smart Links from the SAME
+   record the Dashboard "My Smart Link" board reads — Supabase smart_links,
+   owner = this page's citizen (PAGE_ALIAS, default flagship-personal) —
+   read through the Hub's own NayaLiveFeedConfig REST config.
+   Filled slots only: no links -> no buttons. No edit controls on the Hub:
+   the citizen sets links in the walk Links step / Dashboard board.
+   Selection (the record has no label or Hub-designation column yet):
+   active links, excluding the system-generated families — invite-* auto
+   invites and the power/pro/max plan checkout SKUs — oldest first, cap 5.
+   A click goes to nayanet.app/<name>: the Smart Link route counts the
+   click server-side and redirects straight to the citizen's URL. */
+function owner(){ try{ return window.PAGE_ALIAS||'flagship-personal'; }catch(e){ return 'flagship-personal'; } }
+function systemLink(n){ return /^invite-/.test(n)||/^(power|pro|max)-(monthly|quarterly|yearly)$/.test(n); }
+function render(links){
+  var cover=document.querySelector('.ph-cover'); if(!cover) return false;
+  var host=document.getElementById('swap10Slots');
+  if(!links.length){ if(host) host.remove(); return true; }
+  if(!host){ host=document.createElement('div'); host.id='swap10Slots'; cover.appendChild(host); }
+  host.innerHTML='';
+  links.slice(0,5).forEach(function(l){
+    var a=document.createElement('a');
+    a.className='s10-link'; a.href='https://nayanet.app/'+l.name;
+    a.target='_blank'; a.rel='noopener'; a.textContent=l.name;
+    host.appendChild(a);
   });
-  function boot(){ render(); }
-  if(document.readyState==='complete' || document.readyState==='interactive') boot();
-  else document.addEventListener('DOMContentLoaded', boot);
-  setTimeout(render, 1500); setTimeout(render, 4000); setTimeout(render, 9000);
+  return true;
+}
+function load(tries){
+  var cfg=window.NayaLiveFeedConfig;
+  if(!cfg||!cfg.url||!cfg.key){ if(tries<6) setTimeout(function(){ load(tries+1); },2500); return; }
+  var url=cfg.url+'/rest/v1/smart_links?select=name,target_url,active,created_at'
+    +'&owner_alias=eq.'+encodeURIComponent(owner())
+    +'&active=eq.true&order=created_at.asc&limit=60';
+  fetch(url,{headers:{apikey:cfg.key,Authorization:'Bearer '+cfg.key}})
+    .then(function(r){ return r.json(); })
+    .then(function(rows){
+      if(!Array.isArray(rows)) return;
+      var links=rows.filter(function(l){ return l&&l.name&&l.target_url&&!systemLink(l.name); });
+      var iv=setInterval(function(){ if(render(links)) clearInterval(iv); },700);
+      setTimeout(function(){ clearInterval(iv); },20000);
+    })
+    .catch(function(){ if(tries<3) setTimeout(function(){ load(tries+1); },4000); });
+}
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){ load(0); });
+else load(0);
 })();
 </script>
 
