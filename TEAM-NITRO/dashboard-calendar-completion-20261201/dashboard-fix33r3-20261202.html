@@ -15372,7 +15372,7 @@ var OUTBOX_KEY='naya_ledger_outbox_v1';
 var BIRTH_KEY='naya_ledger_birth_v1';
 var VALUES={posts:25,notes:35,saves:5,invites:25,joins:50,memberBonus:40,sales:100,likes:1,comments:3,shares:5,externalShares:10};
 function ALIAS(){ try{ return window.PAGE_ALIAS || 'flagship-personal'; }catch(e){ return 'flagship-personal'; } }
-function SB(){ try{ return window.sb || null; }catch(e){ return null; } }
+function SB(){ try{ if (window.sb) return window.sb; }catch(e){} try{ if (typeof supabase !== 'undefined'){ window._nayaLedgerSb = window._nayaLedgerSb || supabase.createClient('https://dahisasgpfvziswqvmvm.supabase.co', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRhaGlzYXNncGZ2emlzd3F2bXZtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc2MjM3ODgsImV4cCI6MjEwMzE5OTc4OH0.zX2r3T23sKebUMBdNg-4Noxos8JFOHaK2rRwqAVXU_s'); return window._nayaLedgerSb; } }catch(e){} return null; } /* FIX33-R3: window.sb is never assigned by any block (every client is IIFE-local), so verifyScore()/countsLive() always read a null client and recomputed 0. Fallback: this block's own client, built from the same project URL + anon key every other block in this file uses (lines 12039-40 / 15768-69, values verbatim). */
 function ls(k){ try{ return window.localStorage.getItem(k); }catch(e){ return null; } }
 function lsSet(k,v){ try{ window.localStorage.setItem(k,v); }catch(e){} }
 function nowISO(){ return new Date().toISOString(); }
@@ -15437,7 +15437,7 @@ function verifyScore(){
   return countsLive().then(function(c){
     var recomputed=score(c);
     var hero=null, board=null;
-    try{ var h=document.getElementById('os-se-val'); if (h) hero=parseInt((h.textContent||'').replace(/[^0-9]/g,''),10); }catch(e){}
+    try{ var _reels=document.querySelectorAll('#os-se-num .reel'); if (_reels.length){ var _ds=''; _reels.forEach(function(r){ _ds+=(r.getAttribute('data-final')||''); }); var _hv=parseInt(_ds.replace(/[^0-9]/g,''),10); hero=isFinite(_hv)?_hv:null; } if (hero===null){ var h=document.getElementById('os-se-val'); if (h) hero=parseInt((h.textContent||'').replace(/[^0-9]/g,''),10); } }catch(e){} /* FIX33-R3: #os-se-val textContent is the digit-strip artifact ('0123456789' per reel); the rendered score lives in each reel's data-final. Read those first. */
     try{ var bd=document.querySelector('[data-node="points"], #os-ld-score'); if (bd) board=parseInt((bd.textContent||'').replace(/[^0-9]/g,''),10); }catch(e){}
     var out={ recomputed:recomputed, hero:hero, board:board, agree:(hero===null||hero===recomputed) };
     try{ console.log('[NAYA_LEDGER verify]', JSON.stringify(out)); }catch(e){}
