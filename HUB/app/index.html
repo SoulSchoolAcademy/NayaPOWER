@@ -22986,5 +22986,75 @@ document.addEventListener('click', function(ev){
 })();
 </script>
 
+<script id="hub-fix-20261203-bar">
+/* ═══ U4 + U5 · THE BAR — HUB CORRECTION ROUND 2026-12-03 ═══
+   His spec: three-line menu circle · proper Feed button · Powercasts
+   beside it, clean like the Code images · notifications AND mail on the
+   FAR RIGHT — "the notification should be in the corner."
+   What was wrong, from the live DOM: an r83 seam had parked an 84px
+   ball84 "Activity" medallion (green pulse jewel, badge 3) in the
+   middle of the bar — the "big icon" beside the bar's 26px sym-orbs —
+   and it duplicated both the Set's .notif-light (already in the bar)
+   and the bottom bar's ACTIVITY. The medallion goes. The Set's
+   .notif-light (already the bar's own element) moves to the far right,
+   and a Mail pill in the Feed button's exact construction (Kit pill +
+   26px sym-orb, envelope glyph, sapphire — the bottom bar's MAIL
+   colour) joins it in the corner. Every icon in the bar is then one
+   size system: 26px sym-orbs in 40px-class pills. */
+(function(){
+  var MAIL_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="M3.5 8l8.5 6 8.5-6"/></svg>';
+  function fixBar(){
+    var bar = document.querySelector('header.top.btnset') || document.querySelector('header.top');
+    if (!bar) return false;
+    var feed = bar.querySelector('#uhFeedBtn');
+    if (!feed) return false;
+    /* 1 · the medallion out — Powercasts is rescued from its wrapper first */
+    var slot = document.getElementById('r83-notif-slot');
+    if (slot) {
+      var wrap = slot.parentElement;
+      var pc = wrap && wrap.querySelector ? wrap.querySelector('a.powercast-topbtn') : null;
+      if (pc && wrap.parentElement === bar) bar.insertBefore(pc, wrap);
+      if (wrap && wrap.parentElement === bar) wrap.remove(); else slot.remove();
+    }
+    /* 2 · notifications to the corner */
+    var notif = bar.querySelector('#notif-light');
+    if (notif) {
+      notif.style.marginLeft = 'auto';
+      bar.appendChild(notif);
+    }
+    /* 3 · the Mail pill, Feed's own construction, in the corner */
+    if (!bar.querySelector('#hubMailPill')) {
+      var pill = document.createElement('button');
+      pill.type = 'button';
+      pill.id = 'hubMailPill';
+      pill.className = 'hub-obsidian-btn pill';
+      pill.setAttribute('aria-label', 'Mail — open your mail');
+      pill.title = 'Mail';
+      pill.style.setProperty('--glow', '#0f52ba');
+      pill.style.setProperty('--c', '#0f52ba');
+      pill.style.setProperty('--cg', 'rgba(15,82,186,.72)');
+      pill.innerHTML = '<span class="orb sym-orb" style="--s:26px;--glow:rgba(15,82,186,.6)" aria-hidden="true"></span>Mail';
+      pill.addEventListener('click', function(){
+        var seg = document.querySelector('.notif-seg[data-notif="mail"]');
+        if (seg) { seg.click(); }
+        else { window.location.href = 'https://mail.nayanet.app/'; }
+      });
+      bar.appendChild(pill);
+      var orb = pill.querySelector('.orb');
+      if (orb && typeof fillOrb === 'function') fillOrb(orb, '<span class="sym-glyph">' + MAIL_SVG + '</span>');
+    }
+    return true;
+  }
+  var tries = 0;
+  var iv = setInterval(function(){
+    tries++;
+    var done = fixBar();
+    if (tries > 40) clearInterval(iv);
+    if (done && tries > 6) clearInterval(iv);
+  }, 500);
+  document.addEventListener('DOMContentLoaded', function(){ fixBar(); });
+})();
+</script>
+
 </body>
 </html>
