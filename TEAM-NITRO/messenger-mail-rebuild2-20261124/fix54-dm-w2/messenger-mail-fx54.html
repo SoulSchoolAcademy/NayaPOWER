@@ -25615,6 +25615,13 @@ try{ window.__fx53={version:'fix53-w1-20261202'}; }catch(e){}
        composer once the sheet is down — the citizen's one tap still ends
        in typing (a SEND-aimed tap focuses the composer; it never sends
        for them).
+     V5: cover classification is by the covering element itself (closest),
+       not by a stored host reference — the v4 walk caught a SPAN.num cover
+       that matched neither the first rail nor the mid (the base renders
+       more than one conv-like section and fx23 rows in more than one
+       host). Any sheet cover (mid · any conv-like rail · any fx23-row)
+       stands both sheets down; the classification is still reported
+       per-source on __fx54w2nm.
      NOT in scope: Day 0 welcome mail — BLOCKED on Shawn's welcome-worker
      merge (his hand) + welcome wiring; nothing faked. fx53-cleanup NOT merged. -->
 <style id="fx54">
@@ -26202,26 +26209,30 @@ function fx54CoverAt(el){
   var cx = Math.round(r.x + r.width / 2), cy = Math.round(r.y + r.height / 2);
   var top = document.elementFromPoint(cx, cy);
   var hit = !!(top && (top === el || el.contains(top)));
-  var mid = document.querySelector('#fx23-mid');
-  var rail = document.querySelector('SECTION.fx2-conv-like');
+  /* classify by the covering element itself (closest), never by a stored
+     host reference: the base renders more than one conv-like section and
+     fx23 rows in more than one host (v4 walk: a SPAN.num cover matched
+     neither the first rail nor the mid, yet was sheet content). */
+  var inMid = !!(top && top.closest && top.closest('#fx23-mid'));
+  var inRail = !!(top && top.closest && top.closest('SECTION.fx2-conv-like'));
+  var isRow = !!(top && top.closest && top.closest('.fx23-row'));
   return { el: el, rect: r, top: top, hit: hit,
-    coverInMid: !!(top && mid && !mid.hidden && mid.contains(top)),
-    coverInRail: !!(top && rail && rail.contains(top)) };
+    coverInMid: inMid, coverInRail: inRail, coverIsRow: isRow,
+    coverSheet: inMid || inRail || isRow };
 }
 function fx54NmCover(){
   var send = document.querySelector('#nmMsgSend');
   var st = fx54CoverAt(send);
   if(!st) return null;
-  window.__fx54w2nm = { hit: st.hit, cover: st.top ? (st.top.tagName + '.' + String(st.top.className).slice(0, 30)) : null, coverInMid: st.coverInMid, coverInRail: st.coverInRail, stoodDown: window.__fx54w2nmDown, railDown: document.body.classList.contains('fx54-composing'), sendRect: { top: Math.round(st.rect.top), bottom: Math.round(st.rect.bottom) } };
+  window.__fx54w2nm = { hit: st.hit, cover: st.top ? (st.top.tagName + '.' + String(st.top.className).slice(0, 30)) : null, coverInMid: st.coverInMid, coverInRail: st.coverInRail, coverIsRow: st.coverIsRow, stoodDown: window.__fx54w2nmDown, railDown: document.body.classList.contains('fx54-composing'), sendRect: { top: Math.round(st.rect.top), bottom: Math.round(st.rect.bottom) } };
   return st;
 }
 function fx54StandDown(st){
+  if(!st || st.hit || !st.coverSheet) return false;
   var did = false;
-  if(st && st.coverInMid){
-    var mid = document.querySelector('#fx23-mid');
-    if(mid && !mid.hidden){ mid.hidden = true; did = true; }
-  }
-  if(st && st.coverInRail && !document.body.classList.contains('fx54-composing')){
+  var mid = document.querySelector('#fx23-mid');
+  if(mid && !mid.hidden){ mid.hidden = true; did = true; }
+  if(!document.body.classList.contains('fx54-composing')){
     document.body.classList.add('fx54-composing'); did = true;
   }
   if(did) window.__fx54w2nmDown++;
@@ -26242,7 +26253,7 @@ document.addEventListener('pointerdown', function(ev){
     var r = t.getBoundingClientRect();
     if(r.width > 0 && ev.clientX >= r.left && ev.clientX <= r.right && ev.clientY >= r.top && ev.clientY <= r.bottom){
       var st = fx54CoverAt(t);
-      if(st && !st.hit && (st.coverInMid || st.coverInRail)){
+      if(st && !st.hit && st.coverSheet){
         fx54StandDown(st);
         ev.preventDefault(); ev.stopPropagation(); ev.stopImmediatePropagation();
         /* the citizen's intent was to write: with the sheet down, put the
