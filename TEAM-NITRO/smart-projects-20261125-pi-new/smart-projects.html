@@ -1163,6 +1163,11 @@ body > .naya-frame, body > .frame-light{z-index:-1}
           <input class="gr-input" id="pj-url-label" type="text" maxlength="300" placeholder="Call it… (optional)" style="flex:0 1 220px;">
           <button type="button" class="gr-btn" id="pj-url-btn">ADD LINK</button>
         </div>
+        <div class="pj-addrow">
+          <input class="gr-input" id="pj-world" type="url" placeholder="Connect a world — paste its address, https://…">
+          <input class="gr-input" id="pj-world-label" type="text" maxlength="300" placeholder="Name the world…" style="flex:0 1 220px;">
+          <button type="button" class="gr-btn" id="pj-world-btn">CONNECT A WORLD</button>
+        </div>
         <div id="pj-smartlinks"></div>
         <p class="gr-status" id="pj-links-status" aria-live="polite"></p>
       </div>
@@ -2123,7 +2128,7 @@ if(createBtn) createBtn.addEventListener('click', function(){
 
 /* ═══════════ ONE PROJECT ═══════════ */
 var S={project:null, members:[], links:[], lists:{}, listOrder:[], todosList:null,
-       notesFiled:[], urls:[], smartFiled:[], myNotes:[], mySmart:[], ownerSmartLinks:[],
+       notesFiled:[], urls:[], smartFiled:[], worlds:[], myNotes:[], mySmart:[], ownerSmartLinks:[],
        intel:[], production:null, prodTrend:[], prodAging:[], prodLoops:[], intelStamp:'',
        children:[], childStats:{}, parent:null};
 
@@ -2149,7 +2154,7 @@ function renderNumbers(events){
   var done=todoItems.filter(function(i){ return i.done; }).length;
   var listCount=S.listOrder.filter(function(l){ return !S.todosList || l.id!==S.todosList.id; }).length;
   var stats=[
-    ['Lists', listCount], ['Notes', S.notesFiled.length], ['Links', S.urls.length+S.smartFiled.length],
+    ['Lists', listCount], ['Notes', S.notesFiled.length], ['Links', S.urls.length+S.smartFiled.length+(S.worlds||[]).length],
     ['To-dos open', open], ['To-dos done', done], ['People', 1+S.members.length],
     ['Intelligence', spIntelTotal()]
   ];
@@ -2385,7 +2390,7 @@ function loadIntelAndFamily(){
     splitIntel(res[0]||[]);
     S.children=res[1]||[];
     S.parent=(res[2]&&res[2][0])||null;
-    renderIntel(); renderProduction(); renderChildren(); renderCrumb(); spRenderQuestions();
+    renderIntel(); renderProduction(); renderChildren(); renderCrumb(); spRenderQuestions(); renderPeople(); /* PI-FIX31: people rows carry owner-set access levels from the intel store — re-render them when the intel lands */
     if(typeof spRenderVault==='function') spRenderVault(); /* PI-FIX13 #4: the Vault counts saved answers — re-render it when the intel lands, not only when links/notes land. */
     refreshNumbersOnly(); loadActivity();
     if(!S.children.length) return;
@@ -2577,11 +2582,12 @@ function fileNote(kind, id, title, dest){
 function collectFiled(){
   S.notesFiled=S.links.filter(function(l){ return l.b_kind==='naya_note'||l.b_kind==='smart_note'; });
   S.urls=S.links.filter(function(l){ return l.b_kind==='url'; });
+  S.worlds=S.links.filter(function(l){ return l.b_kind==='world'; });
   S.smartFiled=S.links.filter(function(l){ return l.b_kind==='smart_link'; });
 }
 function renderLinks(){
   var wrap=document.getElementById('pj-links'); wrap.innerHTML='';
-  if(!S.urls.length && !S.smartFiled.length)
+  if(!S.urls.length && !S.smartFiled.length && !(S.worlds||[]).length)
     wrap.appendChild(el('div','gr-empty','No links filed here yet — paste one below.'));
   S.urls.forEach(function(l){
     var row=el('div','pj-row');
@@ -2592,6 +2598,26 @@ function renderLinks(){
     row.appendChild(main);
     if(isOwner()){
       var x=el('button','pj-x','✕'); x.type='button'; x.setAttribute('aria-label','Remove link');
+      x.addEventListener('click', function(){
+        del('/object_links?id=eq.'+l.id).then(function(){
+          S.links=S.links.filter(function(y){ return y.id!==l.id; });
+          collectFiled(); renderLinks(); refreshNumbersOnly(); loadActivity();
+        });
+      });
+      row.appendChild(x);
+    }
+    wrap.appendChild(row);
+  });
+  (S.worlds||[]).forEach(function(l){
+    var row=el('div','pj-row');
+    var tag=el('span','pj-kindtag','WORLD'); tag.style.setProperty('--jc','#d4a017'); row.appendChild(tag);
+    var main=el('div','pj-row-main');
+    var a=el('a','pj-row-t', l.b_label||l.b_id); a.href=l.b_id; a.target='_blank'; a.rel='noopener'; a.style.color='#fff';
+    main.appendChild(a); main.appendChild(el('div','pj-row-s', l.b_id));
+    main.appendChild(el('div','pj-row-s','This project is part of this world — its people are connected to it.'));
+    row.appendChild(main);
+    if(isOwner()){
+      var x=el('button','pj-x','✕'); x.type='button'; x.setAttribute('aria-label','Remove world');
       x.addEventListener('click', function(){
         del('/object_links?id=eq.'+l.id).then(function(){
           S.links=S.links.filter(function(y){ return y.id!==l.id; });
@@ -2666,6 +2692,13 @@ function renderTodos(){
     wrap.appendChild(row);
   });
 }
+/* PI-FIX31 — sharing by connection, at the owner's chosen access level.
+   project_members carries no level column, so the level lives on the
+   project record itself, as a citizen intel row (member-access:<ref>) —
+   the same store that carries the kind, the answers and the note states.
+   Levels: Admin · Work together · View only — the owner picks per person. */
+var SP_ACCESS_LEVELS=['Admin','Work together','View only'];
+var SP_MEMBER_LEVEL='Work together';
 function renderPeople(){
   var wrap=document.getElementById('pj-people'); wrap.innerHTML='';
   var ownerRow=el('div','pj-row');
@@ -2683,6 +2716,8 @@ function renderPeople(){
     var main=el('div','pj-row-main');
     main.appendChild(el('div','pj-row-t', m.member_label||m.member_ref));
     main.appendChild(el('div','pj-row-s','Working on this project'));
+    var lvRow=spIntelRow('member-access:'+m.member_ref);
+    if(lvRow && lvRow.detail) main.appendChild(el('div','pj-row-s','Access: '+lvRow.detail+' — set by the owner'));
     row.appendChild(main);
     if(isOwner()){
       var x=el('button','pj-x','✕'); x.type='button'; x.setAttribute('aria-label','Remove person');
@@ -2701,14 +2736,29 @@ function renderPeople(){
     var inIds={}; S.members.forEach(function(m){ inIds[m.member_ref]=1; });
     var people=devicePeople();
     if(!people.length) pk.appendChild(el('div','gr-empty','No people on this device yet — they arrive through your Connections.'));
+    if(people.length){
+      var lvPick=el('div','pj-picker');
+      lvPick.appendChild(el('span','pj-row-s','Access for the next person you add:'));
+      SP_ACCESS_LEVELS.forEach(function(lv){
+        var c=el('button','pj-pick', lv+(SP_MEMBER_LEVEL===lv?' ✓':'')); c.type='button'; c.style.setProperty('--pc','#ff5e6c');
+        c.addEventListener('click', function(){ SP_MEMBER_LEVEL=lv; renderPeople(); });
+        lvPick.appendChild(c);
+      });
+      pk.appendChild(lvPick);
+    }
     people.forEach(function(p){
       if(inIds[p.id]) return;
       var b=el('button','pj-pick', p.name); b.type='button'; b.style.setProperty('--pc','#ff5e6c');
       b.addEventListener('click', function(){
+        var lvChosen=SP_MEMBER_LEVEL;
         post('/project_members', {project_id:PID, member_ref:p.id,
           member_label:p.name, added_by:ME}).then(function(rows){
-          S.members.push(rows[0]); renderPeople(); renderHeader(); refreshNumbersOnly(); loadActivity();
-          document.getElementById('pj-people-status').textContent=p.name+' added.';
+          S.members.push(rows[0]);
+          spPostIntelFor(PID, 'member-access:'+p.id, 'Access — '+p.name, lvChosen, 95).then(function(r){
+            if(r && r[0]){ var ex=spIntelRow('member-access:'+p.id); if(ex){ ex.detail=lvChosen; } else { S.intel.push(r[0]); } }
+          }).catch(function(){ return null; });
+          renderPeople(); renderHeader(); refreshNumbersOnly(); loadActivity();
+          document.getElementById('pj-people-status').textContent=p.name+' added as '+lvChosen+'.';
         }).catch(function(){ document.getElementById('pj-people-status').textContent='That did not add — try again.'; });
       });
       pk.appendChild(b);
@@ -2727,6 +2777,7 @@ function buildEvents(){
     if(l.b_kind==='list' && l.b_label!=='__todos__') ev.push({ts:l.created_at, icon:'▤', c:'#3fb8ff', text:'List added — “'+(l.b_label||'List')+'”'});
     if(l.b_kind==='naya_note'||l.b_kind==='smart_note') ev.push({ts:l.created_at, icon:'✎', c:'#2fe89e', text:'Note filed — “'+(l.b_label||'Note')+'”'});
     if(l.b_kind==='url') ev.push({ts:l.created_at, icon:'↗', c:'#ffbf3d', text:'Link added — '+(l.b_label||l.b_id)});
+    if(l.b_kind==='world') ev.push({ts:l.created_at, icon:'◆', c:'#d4a017', text:'World connected — '+(l.b_label||l.b_id)});
     if(l.b_kind==='smart_link') ev.push({ts:l.created_at, icon:'↗', c:'#ffbf3d', text:'Smart Link filed — '+(l.b_label||'')});
   });
   S.listOrder.forEach(function(l){
@@ -2844,6 +2895,19 @@ if(urlBtn) urlBtn.addEventListener('click', function(){
     S.links.push(rows[0]); collectFiled();
     document.getElementById('pj-url').value=''; document.getElementById('pj-url-label').value='';
     renderLinks(); refreshNumbersOnly(); loadActivity(); st.textContent='Link added.';
+  }).catch(function(){ st.textContent='That did not save — try again.'; });
+});
+var worldBtn=document.getElementById('pj-world-btn');
+if(worldBtn) worldBtn.addEventListener('click', function(){
+  var u=(document.getElementById('pj-world').value||'').trim();
+  var lab=(document.getElementById('pj-world-label').value||'').trim();
+  var st=document.getElementById('pj-links-status');
+  if(!/^https?:\/\//i.test(u)){ st.textContent='Paste the full world address, starting with https://'; return; }
+  post('/object_links', {owner_alias:S.project.owner_alias, a_kind:'project', a_id:PID,
+    b_kind:'world', b_id:u, b_label:lab||u}).then(function(rows){
+    S.links.push(rows[0]); collectFiled();
+    document.getElementById('pj-world').value=''; document.getElementById('pj-world-label').value='';
+    renderLinks(); refreshNumbersOnly(); loadActivity(); st.textContent='World connected.';
   }).catch(function(){ st.textContent='That did not save — try again.'; });
 });
 var todoBtn=document.getElementById('pj-todo-btn');
@@ -3263,7 +3327,9 @@ function spRenderStep(){
       var b=el('button','pj-pick', p.name); b.type='button'; b.style.setProperty('--pc', st.color);
       b.addEventListener('click', function(){
         post('/project_members', {project_id:PID, member_ref:p.id, member_label:p.name, added_by:ME}).then(function(rows){
-          S.members.push(rows[0]); b.textContent=p.name+' ✓'; b.disabled=true; renderPeople(); renderHeader(); refreshNumbersOnly(); loadActivity(); spSetStatus(p.name+' added.');
+          S.members.push(rows[0]);
+          spPostIntelFor(PID, 'member-access:'+p.id, 'Access — '+p.name, 'Work together', 95).catch(function(){ return null; });
+          b.textContent=p.name+' ✓'; b.disabled=true; renderPeople(); renderHeader(); refreshNumbersOnly(); loadActivity(); spSetStatus(p.name+' added (Work together).');
         }).catch(function(){ spSetStatus('That did not add — try again.'); });
       });
       pk.appendChild(b);
