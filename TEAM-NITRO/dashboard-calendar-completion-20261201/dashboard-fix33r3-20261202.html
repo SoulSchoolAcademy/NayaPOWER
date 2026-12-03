@@ -5320,10 +5320,18 @@ body.viewport-focus #os-rooms-plus{top:182px!important;}
     }, 500);
     setTimeout(function () {
       try {
+        /* FIX33-R3: one final attempt before giving up, and a 45s
+           budget instead of 12s. Maker diag on staged r3: during the
+           landing sequence a view carries aria-hidden="false", so
+           every poll in the old 12s budget returned early, the budget
+           expired, and the default read 'no-data' forever — while the
+           same fallback, run once the page had settled, applied and
+           stuck (cap 'SMART LINK', featured 1895 CLICKS). */
+        tryDefaultSmartLink();
         clearInterval(defaultPoll);
         if (!defaultTried) { defaultTried = true; window._f13.defaultSmartLink = window._dashDataLanded ? 'no-data' : 'no-data'; }
       } catch (e) {}
-    }, 12000);
+    }, 45000);
 
     /* ---- drills: open view, gauge sizing, digital relabel, drill arrows ---- */
     var dPrev = null, dNext = null;
