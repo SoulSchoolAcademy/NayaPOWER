@@ -22701,7 +22701,7 @@ document.addEventListener('click', function(ev){
 #hiLinkRow{position:absolute;top:59px;right:16px;display:flex;gap:10px;z-index:12}
 #hiLinkRow .hi-link{height:52px;padding:6px 18px 6px 8px;border-radius:999px;width:auto;text-decoration:none;font-size:17px}
 #hiLinkRow .hi-link .ball{--s:36px}
-@media (max-width:700px){ #hiLinkRow{flex-wrap:wrap;justify-content:flex-end} }
+@media (max-width:700px){ #hiLinkRow{left:16px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none} #hiLinkRow::-webkit-scrollbar{display:none} #hiLinkRow .hi-link{flex:none} }
 #hiLinkShade{position:fixed;inset:0;background:rgba(3,3,6,.72);z-index:4000;display:flex;align-items:center;justify-content:center}
 #hiLinkBoard{width:min(680px,92vw);max-height:86vh;overflow:auto;background:linear-gradient(180deg,#101016,#070708);border:2.5px solid #8e24aa;border-radius:22px;padding:26px 28px;box-shadow:0 30px 80px rgba(0,0,0,.8),0 0 44px -8px rgba(142,36,170,.55);color:#fff}
 #hiLinkBoard h3{margin:0 0 6px;font-size:25px;font-weight:800;color:#fff}
