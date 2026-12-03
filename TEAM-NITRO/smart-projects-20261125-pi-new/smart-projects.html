@@ -951,7 +951,7 @@ body > .naya-frame, body > .frame-light{z-index:-1}
       <div class="gr-board-cover">
         <div class="gr-board-num" aria-hidden="true"><span class="orb" data-orb="target" style="--s:42px" aria-hidden="true"></span></div>
         <h2>Pick your door — the template does the thinking</h2>
-        <p class="gr-board-sub">Four doors — every project is one of them. You are learning something, building something, creating something, or the project is you. Pick your door and its walkthrough begins: one question at a time, frame by frame, and at the end your project is created with everything filed. The questions are ready-made. The answers are always yours.</p>
+        <p class="gr-board-sub">Four doors — every project is one of them. The project is you — or you are learning something, building something, creating something. Pick your door and its walkthrough begins: one question at a time, frame by frame, and at the end your project is created with everything filed. The questions are ready-made. The answers are always yours.</p>
       </div>
       <div class="gr-board-body">
         <div class="sp-kind-chips" id="sp-door-grid"><div class="gr-empty">Reading the doors…</div></div>
@@ -3966,8 +3966,9 @@ function spSaveHomeKind(id){ try{ if(id) localStorage.setItem(SP_HOME_KIND_KEY, 
 
 /* ═══ PI-FIX33 — THE FOUR DOORS (Shawn, ratified 2026-12-03 ~11:11 MST:
    "make that official… that's how we're going to do it"). The create
-   flow's official shape is FOUR DOORS ONLY — Learn · Build · Create
-   · You. Picking a door runs its walkthrough frame by frame (one
+   flow's official shape is FOUR DOORS ONLY — You · Learn · Build
+   · Create (Shawn's order ruling, 2026-12-03 ~11:18 MST: You is the
+   top door — "What are you becoming? That's a huge one"). Picking a door runs its walkthrough frame by frame (one
    question per deck frame; a dropdown wherever the answer is a choice)
    and closes on the summary frame's CREATE PROJECT (the fix30 mechanism,
    untouched). The 25 kinds live on only as the "what kind" answer inside
@@ -3981,6 +3982,19 @@ var SP_DOOR_KEY='nayanet.smart-projects.home-door.v1';
 function spHomeDoor(){ try{ return localStorage.getItem(SP_DOOR_KEY)||''; }catch(e){ return ''; } }
 function spSaveHomeDoor(id){ try{ if(id) localStorage.setItem(SP_DOOR_KEY, id); else localStorage.removeItem(SP_DOOR_KEY); }catch(e){} }
 var SP_DOORS=[
+ {id:'you', label:'You', glyph:'user', line:'You are the project.', kindDefault:'',
+  summary:{goal:7, mission:3, plan:5, first:10, people:8},
+  questions:[
+   {q:"What part of you is this project about?", choices:["My health","My family","My home","My team or club","My community","A cause","My personal brand","Who I'm becoming"], kindMap:{"My health":"health","My family":"family","My home":"family","My team or club":"sports-team","My community":"community","A cause":"cause","My personal brand":"personal-brand"}},
+   {q:"Where are you right now — honestly?"},
+   {q:"Who are you becoming?"},
+   {q:"Why now?"},
+   {q:"What needs to START?"},
+   {q:"What needs to STOP?"},
+   {q:"How will you know it's working?"},
+   {q:"Who's in your corner?"},
+   {q:"By when do you want to feel the change?"},
+   {q:"Your first step — today."}]},
  {id:'learn', label:'Learn', glyph:'book', line:'You are learning something new.', kindDefault:'learning',
   summary:{goal:8, mission:2, plan:6, first:9, people:7},
   questions:[
@@ -4018,21 +4032,7 @@ var SP_DOORS=[
    {q:"What do you need to make it?"},
    {q:"By when, in the world?"},
    {q:"What does DONE look like?"},
-   {q:"Your first step."}]},
- {id:'you', label:'You', glyph:'user', line:'You are the project.', kindDefault:'',
-  summary:{goal:7, mission:3, plan:5, first:10, people:8},
-  questions:[
-   {q:"What part of you is this project about?", choices:["My health","My family","My home","My team or club","My community","A cause","My personal brand","Who I'm becoming"], kindMap:{"My health":"health","My family":"family","My home":"family","My team or club":"sports-team","My community":"community","A cause":"cause","My personal brand":"personal-brand"}},
-   {q:"Where are you right now — honestly?"},
-   {q:"Who are you becoming?"},
-   {q:"Why now?"},
-   {q:"What needs to START?"},
-   {q:"What needs to STOP?"},
-   {q:"How will you know it's working?"},
-   {q:"Who's in your corner?"},
-   {q:"By when do you want to feel the change?"},
-   {q:"Your first step — today."}]}
-];
+   {q:"Your first step."}]}];
 function spDoorById(id){ for(var i=0;i<SP_DOORS.length;i++){ if(SP_DOORS[i].id===id) return SP_DOORS[i]; } return null; }
 function spDoorQuestions(){
   var d=spDoorById(spHomeDoor()); if(!d) return null;
@@ -4061,7 +4061,11 @@ function spPickDoor(doorId){
   spRenderHomeQuestions();
   var st=document.getElementById('sp-door-status');
   if(st) st.textContent=d.label+' door — '+d.line+' Taking you to its first question.';
-  if(window.spDeckGoToFirstQuestion){ window.spDeckGoToFirstQuestion(); return; }
+  /* The deck rebuilds its frame list on a MutationObserver microtask once
+     the questions re-render — the jump to the first question must wait
+     for that rebuild, or it finds no question frames (before a door is
+     picked there are none). A short defer lands it on the rebuilt list. */
+  if(window.spDeckGoToFirstQuestion){ setTimeout(function(){ if(window.spDeckGoToFirstQuestion) window.spDeckGoToFirstQuestion(); }, 60); return; }
   var f=document.getElementById('pj-new-name');
   if(f) f.scrollIntoView({behavior:'smooth', block:'center'});
 }
@@ -4073,7 +4077,7 @@ function spPickDoor(doorId){
    citizen:mission / citizen:goal rows. */
 window.spDoorSummaryLines=function(){
   var d=spDoorById(spHomeDoor()); var out=[];
-  if(!d){ out.push(['Door','Pick a door first — Learn, Build, Create, or You']); return out; }
+  if(!d){ out.push(['Door','Pick a door first — You, Learn, Build, or Create']); return out; }
   out.push(['Door', d.label+' — '+d.line]);
   var a=spHomeAnswers();
   function ans(n){ return (a[spHomeQKey(n)]||a[spQKey(n)]||'').trim(); }
