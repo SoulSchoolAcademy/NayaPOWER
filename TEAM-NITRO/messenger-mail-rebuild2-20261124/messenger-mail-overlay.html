@@ -13369,6 +13369,41 @@ function elitePersonHex(name){
   }
   return GEM_HEX[gemNumOf(name)] || '#8e24aa';
 }
+function elitePersonPhoto(node, name){
+  var n = node;
+  while (n && n !== document.body) {
+    if (n.getAttribute) { var p = n.getAttribute('data-photo'); if (p) return p; }
+    n = n.parentElement;
+  }
+  if (node && node.querySelector) { var img = node.querySelector('img'); if (img && img.getAttribute('src')) return img.getAttribute('src'); }
+  var want = String(name || '').trim().toLowerCase();
+  var first = want.split(/\s+/)[0];
+  if (want) {
+    var cards = $$('.theme-board.person');
+    for (var i = 0; i < cards.length; i++) {
+      var nEl = cards[i].querySelector('.nm');
+      var cn = nEl ? nEl.textContent.trim().toLowerCase() : '';
+      if (cn && (cn === want || cn === first)) {
+        var cp = cards[i].getAttribute('data-photo');
+        if (cp) return cp;
+        var cimg = cards[i].querySelector('img');
+        if (cimg && cimg.getAttribute('src')) return cimg.getAttribute('src');
+      }
+    }
+  }
+  return '';
+}
+function eliteApplyPhoto(orb, url){
+  if (!orb || !url || orb.classList.contains('has-photo')) return;
+  var core = orb.querySelector('.core');
+  if (!core) return;
+  var ph = document.createElement('span');
+  ph.className = 'core-photo';
+  ph.style.setProperty('background-image', 'url("' + String(url).replace(/"/g, '%22') + '")');
+  var shade = core.querySelector('.core-shade');
+  if (shade) core.insertBefore(ph, shade); else core.appendChild(ph);
+  orb.classList.add('has-photo');
+}
 function eliteSwapOrb(node){
   if (!node || node.getAttribute('data-elite-orb')) return;
   var p = personOf(node);
@@ -13377,6 +13412,7 @@ function eliteSwapOrb(node){
   var pcHex = card ? (card.style.getPropertyValue('--c') || '').trim() : '';
   if (!/^#/.test(pcHex)) pcHex = GEM_HEX[gemNumOf(p.name || p.alias)] || '';
   var orb = eliteMakeOrb(letter, 0, pcHex);
+  var elitePhotoSrc = elitePersonPhoto(node, p.name || p.alias);
   orb.setAttribute('role','button');
   orb.setAttribute('tabindex','0');
   orb.setAttribute('aria-label', node.getAttribute('aria-label') || ('Open conversation with ' + (p.name || p.alias)));
@@ -13388,7 +13424,7 @@ function eliteSwapOrb(node){
   node.style.display = 'none';
   node.setAttribute('data-elite-orb-src','1');
   if (node.parentNode) node.parentNode.insertBefore(orb, node);
-  fillOrb(orb, '<span class="n-letter">' + letter + '</span>'); eliteGlyphLetter(orb, letter);
+  fillOrb(orb, '<span class="n-letter">' + letter + '</span>'); eliteGlyphLetter(orb, letter); eliteApplyPhoto(orb, elitePhotoSrc);
 }
 function eliteSwapSenderOrb(node){
   if (!node || node.getAttribute('data-elite-orb')) return;
@@ -13402,11 +13438,12 @@ function eliteSwapSenderOrb(node){
   }
   if (!letter || letter === '?') letter = (node.textContent || '?').trim().charAt(0).toUpperCase() || '?';
   var orb = eliteMakeOrb(letter, 38, elitePersonHex(senderName));
+  var elitePhotoSrc = elitePersonPhoto(node, senderName);
   orb.setAttribute('aria-hidden','true');
   node.style.display = 'none';
   node.setAttribute('data-elite-orb-src','1');
   if (node.parentNode) node.parentNode.insertBefore(orb, node);
-  fillOrb(orb, '<span class="n-letter">' + letter + '</span>'); eliteGlyphLetter(orb, letter);
+  fillOrb(orb, '<span class="n-letter">' + letter + '</span>'); eliteGlyphLetter(orb, letter); eliteApplyPhoto(orb, elitePhotoSrc);
 }
 function eliteOrbSweep(root){
   $$('.ball.big.p2-init:not([data-elite-orb-src])', root).forEach(eliteSwapOrb);
@@ -13599,8 +13636,9 @@ function eliteComposer(){
     if (nm) {
       var letter = nm.charAt(0).toUpperCase();
       var orb = eliteMakeOrb(letter, 44);
+      var elitePhotoSrc = elitePersonPhoto(head, nm);
       head.insertBefore(orb, head.firstChild);
-      fillOrb(orb, '<span class="n-letter">' + letter + '</span>'); eliteGlyphLetter(orb, letter);
+      fillOrb(orb, '<span class="n-letter">' + letter + '</span>'); eliteGlyphLetter(orb, letter); eliteApplyPhoto(orb, elitePhotoSrc);
     }
   }
 }
@@ -13847,6 +13885,7 @@ function eliteFixQuestionOrbs(){
     var lt = orb.querySelector('.n-letter'); if (lt) lt.textContent = letter;
     if (letter === 'S') { orb.classList.add('nb-s'); orb.classList.remove('nb-l'); }
     else if (letter !== 'N') { orb.classList.add('nb-l'); orb.style.setProperty('--pc', elitePersonHex(nm)); }
+    var rph = elitePersonPhoto(orb, nm); if (rph) eliteApplyPhoto(orb, rph);
   });
 }
 
@@ -14483,5 +14522,11 @@ button::after,.nm-btn::after{display:none!important;animation:none!important}
 .orb.nb-official.nb-l .under{background:radial-gradient(ellipse, color-mix(in srgb, var(--pc,#8e24aa) 6%, transparent) 0%, color-mix(in srgb, var(--pc,#8e24aa) 2.5%, transparent) 38%, transparent 84%)}
 .orb.nb-official.nb-l .halo{background:radial-gradient(circle, transparent 0%, color-mix(in srgb, var(--pc,#8e24aa) 16%, transparent) 48%, color-mix(in srgb, var(--pc,#8e24aa) 38%, transparent) 62%, color-mix(in srgb, var(--pc,#8e24aa) 20%, transparent) 74%, color-mix(in srgb, var(--pc,#8e24aa) 6%, transparent) 88%, transparent 98%);opacity:.55;filter:blur(8px)}
 .orb.nb-official.nb-l .rim::after{border:2px solid color-mix(in srgb, var(--pc,#8e24aa) 60%, #ffffff 40%);box-shadow:inset 0 1px 3px rgba(0,0,0,.9), inset 0 -1px 1px color-mix(in srgb, var(--pc,#8e24aa) 35%, transparent), 0 0 0 1px rgba(0,0,0,.7), 0 0 10px color-mix(in srgb, var(--pc,#8e24aa) 50%, transparent)}
+/* the framed unit (Shawn, 2026-12-03): the frame and its living energy never change —
+   only the picture inside. A citizen's photo sits inside the core, under the core's own
+   shade, clipped by the core's own circle; the letter steps aside; every other layer
+   of the Official construction keeps flowing around it, untouched. */
+.orb .core .core-photo{position:absolute;inset:0;background-size:cover;background-position:center;background-repeat:no-repeat}
+.orb.has-photo .glyph{display:none}
 </style>
 </body></html>
