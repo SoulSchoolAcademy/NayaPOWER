@@ -5296,9 +5296,18 @@ body.viewport-focus #os-rooms-plus{top:182px!important;}
         if (window._f13.userStepped) { defaultTried = true; window._f13.defaultSmartLink = 'user-stepped'; return; }
         if (document.querySelector('[id$="-view"][aria-hidden="false"]')) return;
         if (!window._dashDataLanded) return;
-        defaultTried = true;
-        if (window._featuredMetric) { window._f13.defaultSmartLink = 'already-featured'; return; }
+        if (window._featuredMetric) { defaultTried = true; window._f13.defaultSmartLink = 'already-featured'; return; }
         var ok = featureSmartLink();
+        /* FIX33-R3: only count the attempt when the featured metric
+           actually STICKS. The landing sequence re-renders the board
+           after _dashDataLanded flips (loadPointsBoard follows it in
+           the same callback), and a feature set mid-sequence is cleared
+           by that re-render — the first poll therefore raced the
+           landing and the default read 'no-data' with the data already
+           on the page (maker diag, staged r3). Retry on the same 500ms
+           poll until it sticks or the existing 12s budget ends. */
+        if (!(ok && window._featuredMetric)) return;
+        defaultTried = true;
         window._f13.idx = 0;
         window._f13.key = 'smartlink';
         window._f13.defaultSmartLink = ok ? 'applied' : 'no-data';
