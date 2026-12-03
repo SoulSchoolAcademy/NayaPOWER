@@ -9509,7 +9509,11 @@ window.NayaNotif = window.NayaNotif || {
   const railR = el('aside', 'rail right');
   railR.setAttribute('aria-label', 'Your people, worlds and NayaNET');
   const railRHead = el('div', 'rail-right-head');
-  railRHead.innerHTML = '<b>YOUR WORLDS &amp; NAYANET</b>';
+  /* REPAIR 4 (2026-12-03, Shawn eye-fail): the panel title is REMOVED — the
+     DM unit inside this rail carries the one heading ("YOUR WORLDS & NAYANET
+     — CONNECT WITH LIKE MINDS", its group label). One heading total; the
+     head row keeps only the × close. */
+  railRHead.innerHTML = '';
   const railRX = el('button', 'rail-right-x', '\u00d7');
   railRX.setAttribute('aria-label', 'Close right sidebar');
   /* ITEM B (drawer X-path): below 1440px the right drawer CAN open over the
