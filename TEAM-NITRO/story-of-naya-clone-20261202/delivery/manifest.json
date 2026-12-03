@@ -1,0 +1,556 @@
+{
+ "source": "story-of-naya-final.html",
+ "source_bytes": 49904980,
+ "source_sha256": "aad17f2a52f118f22079bf5145b314b051010b2cbe7d05799db418f8a5ebc5a6",
+ "shell": "story-of-naya-delivery.html",
+ "shell_bytes": 329971,
+ "shell_sha256": "80bf8d8a21117544e35066c179f81f19e9036d13d2b2c0d4b600c3d4c83523e2",
+ "data_uri_occurrences_replaced": 80,
+ "unique_images": 43,
+ "images_total_bytes": 20641472,
+ "images": [
+  {
+   "file": "01416632f8f311a3.png",
+   "mime": "image/png",
+   "bytes": 72505,
+   "sha256": "01416632f8f311a3000b3a547101b928780f3a94ffd74958742b2c28a442c1ac",
+   "occurrences": 1
+  },
+  {
+   "file": "035b1417f1ae5760.png",
+   "mime": "image/png",
+   "bytes": 13790,
+   "sha256": "035b1417f1ae5760c0e15af0564427ab0537927cd203dd8cecaebf91dbee8399",
+   "occurrences": 2
+  },
+  {
+   "file": "0680b11f9e7555bc.jpg",
+   "mime": "image/jpeg",
+   "bytes": 31991,
+   "sha256": "0680b11f9e7555bcd6eb05aedc228cfefc3429629eb68814b7599251c707dc13",
+   "occurrences": 6
+  },
+  {
+   "file": "0897e32064089054.webp",
+   "mime": "image/webp",
+   "bytes": 476554,
+   "sha256": "0897e32064089054f7db9a910859dcffebf849d53511c8b2066f404d77aeb71f",
+   "occurrences": 2
+  },
+  {
+   "file": "08b753d3e79ff334.jpg",
+   "mime": "image/jpeg",
+   "bytes": 387675,
+   "sha256": "08b753d3e79ff334598e97ac500a888d9d15dd57412cc7afc37ec30c9bc15f92",
+   "occurrences": 1
+  },
+  {
+   "file": "0a94e35df0ef7de3.png",
+   "mime": "image/png",
+   "bytes": 76033,
+   "sha256": "0a94e35df0ef7de386480b3f0c0abfdfb069c28a70f997a5681b148ba72979a9",
+   "occurrences": 1
+  },
+  {
+   "file": "0c882936695605b3.jpg",
+   "mime": "image/jpeg",
+   "bytes": 32496,
+   "sha256": "0c882936695605b3c163a16a862e9d692f250d6be13b9fec8599ce9c72b4ed68",
+   "occurrences": 6
+  },
+  {
+   "file": "189c70a481c3acdc.webp",
+   "mime": "image/webp",
+   "bytes": 716466,
+   "sha256": "189c70a481c3acdc8db4db1bf6f4c12ac56203ba207404dd3632035a12c7bf94",
+   "occurrences": 2
+  },
+  {
+   "file": "2853de1eac7f7a82.webp",
+   "mime": "image/webp",
+   "bytes": 873610,
+   "sha256": "2853de1eac7f7a82f252f8c30643ca3460db6e4d33bc9922d830b249e7db9807",
+   "occurrences": 2
+  },
+  {
+   "file": "2a4b10fdf0136012.webp",
+   "mime": "image/webp",
+   "bytes": 182452,
+   "sha256": "2a4b10fdf01360120166090c25d91407541cb0c5d1b3931bae847840ad207069",
+   "occurrences": 1
+  },
+  {
+   "file": "316f883cd7f3dc87.webp",
+   "mime": "image/webp",
+   "bytes": 517786,
+   "sha256": "316f883cd7f3dc87d33705d7e8c9d552e7fc8e828852df97a4d12bd17f4b9389",
+   "occurrences": 2
+  },
+  {
+   "file": "3677ec0693037a71.webp",
+   "mime": "image/webp",
+   "bytes": 795644,
+   "sha256": "3677ec0693037a71f279b7e267f213d77f86e7473744bf97c46618e87d19f4e7",
+   "occurrences": 2
+  },
+  {
+   "file": "36a049f456e61b69.webp",
+   "mime": "image/webp",
+   "bytes": 464320,
+   "sha256": "36a049f456e61b69df754c993825da44ac82a01eb2e161765fcf238364c91a8f",
+   "occurrences": 2
+  },
+  {
+   "file": "439b25a24f129da9.webp",
+   "mime": "image/webp",
+   "bytes": 410366,
+   "sha256": "439b25a24f129da96146ad6ca4776fd19c20d8eba16ad484f9d16fbf191db2dd",
+   "occurrences": 2
+  },
+  {
+   "file": "46a968ac4010c507.webp",
+   "mime": "image/webp",
+   "bytes": 466508,
+   "sha256": "46a968ac4010c507f71ebe3f651e62659e6451fac2734adbc92cbf84975d3e5c",
+   "occurrences": 2
+  },
+  {
+   "file": "54edd11b40e52224.webp",
+   "mime": "image/webp",
+   "bytes": 462732,
+   "sha256": "54edd11b40e52224bc0a68de9edb24f1d1c512d4b3dead7c6d16fd6c6d5abb74",
+   "occurrences": 2
+  },
+  {
+   "file": "550a226da1c7ac93.webp",
+   "mime": "image/webp",
+   "bytes": 841008,
+   "sha256": "550a226da1c7ac930c8fec40806555de256510190a257222b1532a00d30aa327",
+   "occurrences": 1
+  },
+  {
+   "file": "55703b3e8ead4662.webp",
+   "mime": "image/webp",
+   "bytes": 621950,
+   "sha256": "55703b3e8ead46624032cd9e4bc0ec19f141dab58784c9f53912aad927f3cef9",
+   "occurrences": 1
+  },
+  {
+   "file": "598de399f3fe86c4.webp",
+   "mime": "image/webp",
+   "bytes": 867694,
+   "sha256": "598de399f3fe86c46e54b21a3ace9269ea10998b387120515c7cdf1cd73ddb45",
+   "occurrences": 1
+  },
+  {
+   "file": "5fc203da9248772f.webp",
+   "mime": "image/webp",
+   "bytes": 495286,
+   "sha256": "5fc203da9248772f8f341716813d9f40588610d0ed026d5fffc4b3045d7535ca",
+   "occurrences": 2
+  },
+  {
+   "file": "72e627e4cfa89869.webp",
+   "mime": "image/webp",
+   "bytes": 679492,
+   "sha256": "72e627e4cfa8986966a3299a0a5aca1e6326da344be02fb565f6329e07179124",
+   "occurrences": 2
+  },
+  {
+   "file": "779726de59108a3f.png",
+   "mime": "image/png",
+   "bytes": 139693,
+   "sha256": "779726de59108a3f570b8b71bc62af77dd8a49003ab8a7e8ecf1cc50021892db",
+   "occurrences": 1
+  },
+  {
+   "file": "7f14b72bdb78648b.webp",
+   "mime": "image/webp",
+   "bytes": 621938,
+   "sha256": "7f14b72bdb78648b030f6ff2c39536518ee92919be8754388fb49df1c0cf989e",
+   "occurrences": 1
+  },
+  {
+   "file": "804992528c01a3bd.webp",
+   "mime": "image/webp",
+   "bytes": 621552,
+   "sha256": "804992528c01a3bda40d74e2e4e8989367a80d294605197ff4bcc6be6938efde",
+   "occurrences": 2
+  },
+  {
+   "file": "8348d66e21341f20.png",
+   "mime": "image/png",
+   "bytes": 129610,
+   "sha256": "8348d66e21341f20d6e55d07f94e57b38d395a81fc328c6999b47b4322e61888",
+   "occurrences": 1
+  },
+  {
+   "file": "877a55ee1851e5c1.webp",
+   "mime": "image/webp",
+   "bytes": 569920,
+   "sha256": "877a55ee1851e5c16e9d187818788d3f0067f324101ada60d8d675b1d1de737d",
+   "occurrences": 2
+  },
+  {
+   "file": "8d97069e41574581.webp",
+   "mime": "image/webp",
+   "bytes": 492282,
+   "sha256": "8d97069e41574581fde9ac3c6e033f21bb6c7c6a6a2a2d5615814c8fb4f8a668",
+   "occurrences": 2
+  },
+  {
+   "file": "923b15f926b6787a.webp",
+   "mime": "image/webp",
+   "bytes": 658700,
+   "sha256": "923b15f926b6787a87ccd0e1441fff89fd8800c397527b72105f46dda30d7248",
+   "occurrences": 2
+  },
+  {
+   "file": "94761d1d24134c5c.webp",
+   "mime": "image/webp",
+   "bytes": 691820,
+   "sha256": "94761d1d24134c5c9f8fcc7ab1aeebc15eda7b3b858c173d4bb4c361e436aa42",
+   "occurrences": 2
+  },
+  {
+   "file": "9d918a0e3c5d26c9.webp",
+   "mime": "image/webp",
+   "bytes": 680042,
+   "sha256": "9d918a0e3c5d26c96c949651c8a3e65cdbf07f0aa4d46e381c5e2cd889dbda5d",
+   "occurrences": 2
+  },
+  {
+   "file": "a1320557ecfe08dd.webp",
+   "mime": "image/webp",
+   "bytes": 533722,
+   "sha256": "a1320557ecfe08dd729a4930df2e74ac0c42c5e8eece128ae16ee0a6210dcb01",
+   "occurrences": 1
+  },
+  {
+   "file": "a19d32f0ed60d53d.webp",
+   "mime": "image/webp",
+   "bytes": 622600,
+   "sha256": "a19d32f0ed60d53d5e3a1ce436a67d92c5e7fcc5b8868fda4b257666b11f6c52",
+   "occurrences": 3
+  },
+  {
+   "file": "aebc5dbdd331616e.webp",
+   "mime": "image/webp",
+   "bytes": 648438,
+   "sha256": "aebc5dbdd331616e4370d0a57b9e1708a215123192de52d713668168ded1dee5",
+   "occurrences": 2
+  },
+  {
+   "file": "b03b5dd2f5250be2.webp",
+   "mime": "image/webp",
+   "bytes": 747484,
+   "sha256": "b03b5dd2f5250be205b5e50f378cfff1337d7ecea27291884b82bd9a8dfd92a5",
+   "occurrences": 2
+  },
+  {
+   "file": "b627e247829a7390.png",
+   "mime": "image/png",
+   "bytes": 129267,
+   "sha256": "b627e247829a739061dccc75c91d9df54513c93bd1b7a18d4a48769f75a70dc3",
+   "occurrences": 1
+  },
+  {
+   "file": "ba42d439b7e1969d.png",
+   "mime": "image/png",
+   "bytes": 198907,
+   "sha256": "ba42d439b7e1969d8b74af187627cbe8c5df2054c6c03fafc1ff9ac224296302",
+   "occurrences": 1
+  },
+  {
+   "file": "ba6b4d7e71bf6eb2.png",
+   "mime": "image/png",
+   "bytes": 140343,
+   "sha256": "ba6b4d7e71bf6eb218f5fa5d7ee2730c86d12cf30d968015fc699c315f6f76f1",
+   "occurrences": 1
+  },
+  {
+   "file": "cdccab9ed791df1d.webp",
+   "mime": "image/webp",
+   "bytes": 597250,
+   "sha256": "cdccab9ed791df1d95c390ab49ce21aa40aa8d1532368e259b51f50b2025f1c5",
+   "occurrences": 2
+  },
+  {
+   "file": "d5890238d4093db9.webp",
+   "mime": "image/webp",
+   "bytes": 39360,
+   "sha256": "d5890238d4093db9a0455c92b328c7d3cd79c03c7084841adb8f3b6ee3e6b477",
+   "occurrences": 1
+  },
+  {
+   "file": "ea311783d62bc6c6.webp",
+   "mime": "image/webp",
+   "bytes": 483956,
+   "sha256": "ea311783d62bc6c61e6fe2f7c088e06997f7f8fa556e617119c7cf07fa9f3812",
+   "occurrences": 2
+  },
+  {
+   "file": "ee5c282b314b710d.webp",
+   "mime": "image/webp",
+   "bytes": 528254,
+   "sha256": "ee5c282b314b710def2057c5e4881c56f76a5f6cd15ebfc5e70af842b40cf594",
+   "occurrences": 2
+  },
+  {
+   "file": "f037da0df1857b90.webp",
+   "mime": "image/webp",
+   "bytes": 1138246,
+   "sha256": "f037da0df1857b90f6ccb7b045207f838407ccb847d449fede38096605b929dd",
+   "occurrences": 2
+  },
+  {
+   "file": "f88cd88b36ce0b55.webp",
+   "mime": "image/webp",
+   "bytes": 741730,
+   "sha256": "f88cd88b36ce0b5560fc1996f4c242492e990dde72e8aff42be516432d400010",
+   "occurrences": 2
+  }
+ ],
+ "story_30_proof": [
+  {
+   "chapter_image": "ch1-1",
+   "source_file": "media-generation-story-ch1-1-lone-computer-0-4b5dd8c7-ec38-47c2-89c7-2dcea48e14d5.webp",
+   "bytes": 410366,
+   "sha256": "439b25a24f129da96146ad6ca4776fd19c20d8eba16ad484f9d16fbf191db2dd",
+   "extracted_as": "439b25a24f129da9.webp",
+   "byte_identical": true
+  },
+  {
+   "chapter_image": "ch1-2",
+   "source_file": "media-generation-story-ch1-2-islands-apart-0-f69c5a1d-0ea4-4a80-a318-06c678226935.webp",
+   "bytes": 464320,
+   "sha256": "36a049f456e61b69df754c993825da44ac82a01eb2e161765fcf238364c91a8f",
+   "extracted_as": "36a049f456e61b69.webp",
+   "byte_identical": true
+  },
+  {
+   "chapter_image": "ch1-3",
+   "source_file": "media-generation-story-ch1-3-mind-alone-0-796b8ce7-ac4f-4981-98c6-17d0b7229f0c.webp",
+   "bytes": 466508,
+   "sha256": "46a968ac4010c507f71ebe3f651e62659e6451fac2734adbc92cbf84975d3e5c",
+   "extracted_as": "46a968ac4010c507.webp",
+   "byte_identical": true
+  },
+  {
+   "chapter_image": "ch2-1",
+   "source_file": "media-generation-story-ch2-1-first-thread-0-c82d3387-ea4d-4e3a-8834-e24fdb884b0c.webp",
+   "bytes": 622600,
+   "sha256": "a19d32f0ed60d53d5e3a1ce436a67d92c5e7fcc5b8868fda4b257666b11f6c52",
+   "extracted_as": "a19d32f0ed60d53d.webp",
+   "byte_identical": true
+  },
+  {
+   "chapter_image": "ch2-2",
+   "source_file": "media-generation-story-ch2-2-web-spreading-0-cc14dbce-30e4-40a7-8ca2-7ea52ea49efe.webp",
+   "bytes": 795644,
+   "sha256": "3677ec0693037a71f279b7e267f213d77f86e7473744bf97c46618e87d19f4e7",
+   "extracted_as": "3677ec0693037a71.webp",
+   "byte_identical": true
+  },
+  {
+   "chapter_image": "ch2-3",
+   "source_file": "media-generation-story-ch2-3-world-connected-0-c740a91f-1fb8-477f-9ab9-c4dcfc6a8823.webp",
+   "bytes": 873610,
+   "sha256": "2853de1eac7f7a82f252f8c30643ca3460db6e4d33bc9922d830b249e7db9807",
+   "extracted_as": "2853de1eac7f7a82.webp",
+   "byte_identical": true
+  },
+  {
+   "chapter_image": "ch3-1",
+   "source_file": "media-generation-story-ch3-1-naya-presents-web-0-51c3bed9-5c6c-425a-9ff5-aff68c998c2e.webp",
+   "bytes": 569920,
+   "sha256": "877a55ee1851e5c16e9d187818788d3f0067f324101ada60d8d675b1d1de737d",
+   "extracted_as": "877a55ee1851e5c1.webp",
+   "byte_identical": true
+  },
+  {
+   "chapter_image": "ch3-2",
+   "source_file": "media-generation-story-ch3-2-finding-answer-0-f5056cc3-d890-452d-a413-8f1db1e1b08c.webp",
+   "bytes": 517786,
+   "sha256": "316f883cd7f3dc87d33705d7e8c9d552e7fc8e828852df97a4d12bd17f4b9389",
+   "extracted_as": "316f883cd7f3dc87.webp",
+   "byte_identical": true
+  },
+  {
+   "chapter_image": "ch3-3",
+   "source_file": "media-generation-story-ch3-3-river-of-light-0-2c589edb-a474-42b8-b121-374b15dccc6c.webp",
+   "bytes": 597250,
+   "sha256": "cdccab9ed791df1d95c390ab49ce21aa40aa8d1532368e259b51f50b2025f1c5",
+   "extracted_as": "cdccab9ed791df1d.webp",
+   "byte_identical": true
+  },
+  {
+   "chapter_image": "ch4-1",
+   "source_file": "media-generation-story-ch4-1-everyone-together-0-bfceedb5-13d4-4f2c-8732-ae37cf4b155d.webp",
+   "bytes": 621552,
+   "sha256": "804992528c01a3bda40d74e2e4e8989367a80d294605197ff4bcc6be6938efde",
+   "extracted_as": "804992528c01a3bd.webp",
+   "byte_identical": true
+  },
+  {
+   "chapter_image": "ch4-2",
+   "source_file": "media-generation-story-ch4-2-sharing-across-wor-0-d888c9af-ea8d-4ea6-b092-765e0a12cfa4.webp",
+   "bytes": 741730,
+   "sha256": "f88cd88b36ce0b5560fc1996f4c242492e990dde72e8aff42be516432d400010",
+   "extracted_as": "f88cd88b36ce0b55.webp",
+   "byte_identical": true
+  },
+  {
+   "chapter_image": "ch4-3",
+   "source_file": "media-generation-story-ch4-3-whole-community-0-863a35d5-ee4a-4153-9446-b2ccf5d83f88.webp",
+   "bytes": 841008,
+   "sha256": "550a226da1c7ac930c8fec40806555de256510190a257222b1532a00d30aa327",
+   "extracted_as": "550a226da1c7ac93.webp",
+   "byte_identical": true
+  },
+  {
+   "chapter_image": "ch5-1",
+   "source_file": "media-generation-story-ch5-1-in-your-hand-0-2b8496a0-0693-499c-a435-08f49f0279de.webp",
+   "bytes": 528254,
+   "sha256": "ee5c282b314b710def2057c5e4881c56f76a5f6cd15ebfc5e70af842b40cf594",
+   "extracted_as": "ee5c282b314b710d.webp",
+   "byte_identical": true
+  },
+  {
+   "chapter_image": "ch5-2",
+   "source_file": "media-generation-story-ch5-2-fisherman-dawn-0-b2e39b85-9575-447a-a7ee-285701259352.webp",
+   "bytes": 476554,
+   "sha256": "0897e32064089054f7db9a910859dcffebf849d53511c8b2066f404d77aeb71f",
+   "extracted_as": "0897e32064089054.webp",
+   "byte_identical": true
+  },
+  {
+   "chapter_image": "ch5-3",
+   "source_file": "media-generation-story-ch5-3-village-and-city-0-1c2a182b-57b0-4bb4-a5b1-8469f95e7146.webp",
+   "bytes": 621950,
+   "sha256": "55703b3e8ead46624032cd9e4bc0ec19f141dab58784c9f53912aad927f3cef9",
+   "extracted_as": "55703b3e8ead4662.webp",
+   "byte_identical": true
+  },
+  {
+   "chapter_image": "ch6-1",
+   "source_file": "media-generation-story-ch6-1-crystal-ledger-0-4962edc9-5a6f-41ed-a5a0-544a78fa5df0.webp",
+   "bytes": 495286,
+   "sha256": "5fc203da9248772f8f341716813d9f40588610d0ed026d5fffc4b3045d7535ca",
+   "extracted_as": "5fc203da9248772f.webp",
+   "byte_identical": true
+  },
+  {
+   "chapter_image": "ch6-2",
+   "source_file": "media-generation-story-ch6-2-written-in-crystal-0-dae0d3be-c2e9-4a25-8c7a-34bc07525306.webp",
+   "bytes": 462732,
+   "sha256": "54edd11b40e52224bc0a68de9edb24f1d1c512d4b3dead7c6d16fd6c6d5abb74",
+   "extracted_as": "54edd11b40e52224.webp",
+   "byte_identical": true
+  },
+  {
+   "chapter_image": "ch6-3",
+   "source_file": "media-generation-story-ch6-3-everyone-protected-0-3a72729c-ce91-4757-abde-996bff56bda1.webp",
+   "bytes": 533722,
+   "sha256": "a1320557ecfe08dd729a4930df2e74ac0c42c5e8eece128ae16ee0a6210dcb01",
+   "extracted_as": "a1320557ecfe08dd.webp",
+   "byte_identical": true
+  },
+  {
+   "chapter_image": "ch7-1",
+   "source_file": "media-generation-story-ch7-1-intelligence-arriv-0-a9849334-d999-41ea-bf53-6fd2e24aa233.webp",
+   "bytes": 492282,
+   "sha256": "8d97069e41574581fde9ac3c6e033f21bb6c7c6a6a2a2d5615814c8fb4f8a668",
+   "extracted_as": "8d97069e41574581.webp",
+   "byte_identical": true
+  },
+  {
+   "chapter_image": "ch7-2",
+   "source_file": "media-generation-story-ch7-2-helper-at-your-sid-0-aeebd212-787c-408c-980e-bd37b9c28e05.webp",
+   "bytes": 483956,
+   "sha256": "ea311783d62bc6c61e6fe2f7c088e06997f7f8fa556e617119c7cf07fa9f3812",
+   "extracted_as": "ea311783d62bc6c6.webp",
+   "byte_identical": true
+  },
+  {
+   "chapter_image": "ch7-3",
+   "source_file": "media-generation-story-ch7-3-every-mind-helper-0-8174fc4c-28dc-486f-8e42-47320e18bb81.webp",
+   "bytes": 621938,
+   "sha256": "7f14b72bdb78648b030f6ff2c39536518ee92919be8754388fb49df1c0cf989e",
+   "extracted_as": "7f14b72bdb78648b.webp",
+   "byte_identical": true
+  },
+  {
+   "chapter_image": "ch8-1",
+   "source_file": "media-generation-story-ch8-1-naya-birth-0-1115e275-8354-461f-b914-91fc7bdff9b7.webp",
+   "bytes": 658700,
+   "sha256": "923b15f926b6787a87ccd0e1441fff89fd8800c397527b72105f46dda30d7248",
+   "extracted_as": "923b15f926b6787a.webp",
+   "byte_identical": true
+  },
+  {
+   "chapter_image": "ch8-2",
+   "source_file": "media-generation-story-ch8-2-mother-brain-0-09f4e7fd-cd6a-4e20-85bd-dc9b8b027d20.webp",
+   "bytes": 747484,
+   "sha256": "b03b5dd2f5250be205b5e50f378cfff1337d7ecea27291884b82bd9a8dfd92a5",
+   "extracted_as": "b03b5dd2f5250be2.webp",
+   "byte_identical": true
+  },
+  {
+   "chapter_image": "ch8-3",
+   "source_file": "media-generation-story-ch8-3-all-plug-in-0-6c7e505f-9f4a-4b29-82d0-5a3b710ea4ff.webp",
+   "bytes": 867694,
+   "sha256": "598de399f3fe86c46e54b21a3ace9269ea10998b387120515c7cdf1cd73ddb45",
+   "extracted_as": "598de399f3fe86c4.webp",
+   "byte_identical": true
+  },
+  {
+   "chapter_image": "ch9-1",
+   "source_file": "media-generation-story-ch9-1-intelligent-librar-0-7df8e11a-bf48-4ad2-b566-26f31d7d3f25.webp",
+   "bytes": 691820,
+   "sha256": "94761d1d24134c5c9f8fcc7ab1aeebc15eda7b3b858c173d4bb4c361e436aa42",
+   "extracted_as": "94761d1d24134c5c.webp",
+   "byte_identical": true
+  },
+  {
+   "chapter_image": "ch9-2",
+   "source_file": "media-generation-story-ch9-2-your-world-organiz-0-52fade67-d1d0-4aae-b77c-ee14c62a22f2.webp",
+   "bytes": 679492,
+   "sha256": "72e627e4cfa8986966a3299a0a5aca1e6326da344be02fb565f6329e07179124",
+   "extracted_as": "72e627e4cfa89869.webp",
+   "byte_identical": true
+  },
+  {
+   "chapter_image": "ch9-3",
+   "source_file": "media-generation-story-ch9-3-you-are-hired-0-1e5ab3ea-5b75-4d60-b6d5-bf6a65f6cc8c.webp",
+   "bytes": 680042,
+   "sha256": "9d918a0e3c5d26c96c949651c8a3e65cdbf07f0aa4d46e381c5e2cd889dbda5d",
+   "extracted_as": "9d918a0e3c5d26c9.webp",
+   "byte_identical": true
+  },
+  {
+   "chapter_image": "ch10-1",
+   "source_file": "media-generation-story-ch10-1-walk-through-port-0-5ba71cac-508a-4945-a93b-58265da3430a.webp",
+   "bytes": 648438,
+   "sha256": "aebc5dbdd331616e4370d0a57b9e1708a215123192de52d713668168ded1dee5",
+   "extracted_as": "aebc5dbdd331616e.webp",
+   "byte_identical": true
+  },
+  {
+   "chapter_image": "ch10-2",
+   "source_file": "media-generation-story-ch10-2-kingdom-inside-0-f89381f9-e3da-4589-a72e-95632ff08bac.webp",
+   "bytes": 1138246,
+   "sha256": "f037da0df1857b90f6ccb7b045207f838407ccb847d449fede38096605b929dd",
+   "extracted_as": "f037da0df1857b90.webp",
+   "byte_identical": true
+  },
+  {
+   "chapter_image": "ch10-3",
+   "source_file": "media-generation-story-ch10-3-welcome-home-0-3aeb800f-0000-4fa5-863a-6acbfc60fbc5.webp",
+   "bytes": 716466,
+   "sha256": "189c70a481c3acdc8db4db1bf6f4c12ac56203ba207404dd3632035a12c7bf94",
+   "extracted_as": "189c70a481c3acdc.webp",
+   "byte_identical": true
+  }
+ ]
+}
