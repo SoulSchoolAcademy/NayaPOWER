@@ -635,6 +635,101 @@ textarea.ml-input.mlx-body:focus{ border-color:var(--ml-blue); box-shadow:0 0 24
     } catch(e){}
     return null;
   };
+  /* ---------- THE SEALED SESSION (the identity wire) ----------
+     The citizen's sealed mail identity lives behind the participant
+     policies: this page must HOLD the citizen's own Supabase session.
+     The session is minted by the welcome worker's mail-session door
+     (nayanet.app/api/welcome/mail-session) — the one server door that
+     holds the service key. The device presents the alias from its
+     address + the device key its certificate issued (handed over in
+     the address fragment by the Hub's mail door, then kept on this
+     origin); the door verifies the key against the certificate record
+     and answers with a one-time sign-in token, exchanged here for the
+     session. The session is then this origin's own: later cold visits
+     refresh it without any handoff. A session bound to a DIFFERENT
+     alias than this page's address is discarded on sight — the page
+     only ever holds its own citizen's seal. */
+  var SESSION_KEY = 'sb-dahisasgpfvziswqvmvm-auth-token';
+  var EXCHANGE_URL = 'https://nayanet.app/api/welcome/mail-session';
+  function eliteStoredSession(){
+    try { var raw = ls(SESSION_KEY); return raw ? JSON.parse(raw) : null; } catch(e){ return null; }
+  }
+  function eliteStoreSession(sess){
+    if (!sess || !sess.access_token) return;
+    try {
+      localStorage.setItem(SESSION_KEY, JSON.stringify({
+        access_token: sess.access_token,
+        refresh_token: sess.refresh_token || null,
+        token_type: sess.token_type || 'bearer',
+        expires_in: sess.expires_in || 3600,
+        expires_at: sess.expires_at || (Math.floor(Date.now() / 1000) + (sess.expires_in || 3600)),
+        user: sess.user || null
+      }));
+    } catch(e){}
+  }
+  window.__eliteSessionAlias = function(){
+    var sess = eliteStoredSession();
+    if (!sess || !sess.access_token) return '';
+    try {
+      var part = sess.access_token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+      var p = JSON.parse(atob(part));
+      return (p.app_metadata && p.app_metadata.smart_alias) || '';
+    } catch(e){ return ''; }
+  };
+  /* The handoff: the Hub's mail door lands here with the device key in
+     the fragment (#k=...). Take it in, then wipe it from the address. */
+  (function(){
+    try {
+      var m = /[#&]k=([A-Za-z0-9_\-]+)/.exec(window.location.hash || '');
+      if (m) {
+        localStorage.setItem('nayanet_vault_key', decodeURIComponent(m[1]));
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+    } catch(e){}
+  })();
+  function eliteAuthPost(path, bodyObj){
+    return fetch(SB_URL + path, { method: 'POST', cache: 'no-store',
+      headers: { 'apikey': SB_ANON, 'Authorization': 'Bearer ' + SB_ANON, 'Content-Type': 'application/json' },
+      body: JSON.stringify(bodyObj) })
+      .then(function(r){ return r.json().catch(function(){ return null; }).then(function(j){
+        if (!r.ok) throw new Error('auth ' + r.status);
+        return j;
+      }); });
+  }
+  function eliteEnsureSession(){
+    var sess = eliteStoredSession();
+    if (sess && sess.access_token && window.__eliteSessionAlias() !== me()) {
+      try { localStorage.removeItem(SESSION_KEY); } catch(e){}
+      sess = null;
+    }
+    var now = Math.floor(Date.now() / 1000);
+    if (sess && sess.access_token && sess.expires_at && sess.expires_at > now + 90) return Promise.resolve(true);
+    function exchange(){
+      var key = null;
+      try { key = localStorage.getItem('nayanet_vault_key'); } catch(e){}
+      if (!key) return Promise.resolve(false);
+      return fetch(EXCHANGE_URL, { method: 'POST', cache: 'no-store',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ alias: me(), device_key: key }) })
+        .then(function(r){ return r.json().catch(function(){ return null; }).then(function(j){
+          if (!r.ok || !j || !j.token_hash) throw new Error('exchange ' + r.status);
+          return j;
+        }); })
+        .then(function(j){ return eliteAuthPost('/auth/v1/verify', { type: 'magiclink', token_hash: j.token_hash }); })
+        .then(function(s2){ eliteStoreSession(s2); return true; })
+        .catch(function(){ return false; });
+    }
+    if (sess && sess.refresh_token) {
+      return eliteAuthPost('/auth/v1/token?grant_type=refresh_token', { refresh_token: sess.refresh_token })
+        .then(function(s2){ eliteStoreSession(s2); return true; })
+        .catch(function(){ return exchange(); });
+    }
+    return exchange();
+  }
+  var eliteSessionPromise = eliteEnsureSession();
+  window.__eliteSessionSettled = eliteSessionPromise;
+  window.__eliteSessionReady = Promise.race([ eliteSessionPromise,
+    new Promise(function(res){ setTimeout(function(){ res(false); }, 2800); }) ]);
   /* A membership session token, if this device holds one (mship family). */
   window.__eliteMshipToken = function(){
     var keys = ['mship_token','nayanet_mship_token','membership_token','nayanet_session_token'];
@@ -645,13 +740,14 @@ textarea.ml-input.mlx-body:focus{ border-color:var(--ml-blue); box-shadow:0 0 24
     var t = window.__eliteAuthToken();
     return { 'apikey': SB_ANON, 'Authorization': 'Bearer ' + (t || SB_ANON), 'Content-Type': 'application/json' };
   }
-  window.__eliteRpc = function(name, args){
+  window.__eliteRpcNow = function(name, args){
     return fetch(SB_URL + '/rest/v1/rpc/' + name, { method:'POST', cache:'no-store', headers: headers(), body: JSON.stringify(args || {}) })
       .then(function(r){ return r.json().catch(function(){ return null; }).then(function(j){
         if (!r.ok) throw new Error('RPC ' + name + ' ' + r.status + ' ' + ((j && (j.message || j.code)) || ''));
         return j;
       }); });
   };
+  window.__eliteRpc = function(name, args){ return window.__eliteSessionReady.then(function(){ return window.__eliteRpcNow(name, args); }); };
   function normThread(r){
     if (!r) return null;
     return {
@@ -707,7 +803,7 @@ textarea.ml-input.mlx-body:focus{ border-color:var(--ml-blue); box-shadow:0 0 24
      use: the membership reader (when this device holds its token) and the
      store reads the participant policies govern (open when the citizen's
      session is present; refused — honestly empty — until then). */
-  window.__eliteBodies = function(threadId){
+  window.__eliteBodiesNow = function(threadId){
     var mail = [], chat = [], seen = {};
     function take(rows, tempo){
       (Array.isArray(rows) ? rows : []).forEach(function(m){
@@ -735,6 +831,7 @@ textarea.ml-input.mlx-body:focus{ border-color:var(--ml-blue); box-shadow:0 0 24
       return { mail: mail, chat: chat };
     });
   };
+  window.__eliteBodies = function(threadId){ return window.__eliteSessionReady.then(function(){ return window.__eliteBodiesNow(threadId); }); };
 })();
 </script>
 
@@ -13642,12 +13739,22 @@ function eliteComposer(){
 
 /* ---------- P9 · SUPER ADMIN — SHAWN'S ALONE ---------- */
 var ADMIN_ALIASES = ['shawn'];
+/* Super Admin belongs to the SEALED session, not the address: the row
+   exists only when this device holds Shawn's own sealed mail identity
+   (the identity wire in the head script). Anyone else on /shawn — a
+   visitor, another citizen — sees nothing: the row is not there. */
+function eliteIsShawn(){
+  if (ADMIN_ALIASES.indexOf(ME) < 0) return false;
+  try { return typeof window.__eliteSessionAlias === 'function' && window.__eliteSessionAlias() === 'shawn'; } catch(e){ return false; }
+}
 function eliteAdminKill(){
-  if (ADMIN_ALIASES.indexOf(ME) >= 0) return;
+  if (eliteIsShawn()) return;
   ['fxf2AdminRow','fxextraAdmin','fxf2AdminPanel'].forEach(function(id){
     var n = document.getElementById(id); if (n) n.remove();
   });
   $$('.fx-admin-btn, [data-fx-admin]').forEach(function(n){ n.remove(); });
+  var er = $('#eliteAdminRow'); if (er) er.remove();
+  var ep = $('#eliteAdminPanel'); if (ep) ep.remove();
 }
 function elitePeople(){
   var out = {}, order = [];
@@ -13678,7 +13785,7 @@ function eliteLists(){
   return names;
 }
 function eliteAdminBuild(){
-  if (ADMIN_ALIASES.indexOf(ME) < 0) return;
+  if (!eliteIsShawn()) return;
   eliteAdminKillFx();
   if ($('#eliteAdminRow')) return;
   var band = $('.mail-stage') || $('#app'); if (!band) return;
@@ -13905,6 +14012,7 @@ function eliteRun(){
 }
 onReady(function(){
   eliteRun();
+  if (window.__eliteSessionSettled && window.__eliteSessionSettled.then) window.__eliteSessionSettled.then(function(){ eliteRun(); });
   var mo = new MutationObserver(function(){ eliteRun(); });
   mo.observe(document.body, { childList:true, subtree:true });
   setInterval(eliteRun, 2500);
