@@ -22873,5 +22873,63 @@ document.addEventListener('click', function(ev){
   })();
 })();
 </script>
+<style id="hub-fix-20261203-css">
+/* ═══════════ HUB CORRECTION ROUND — 2026-12-03 (Shawn's eye-fail verdict
+   ~14:59 MST). CSS half. Every value below is the Code Set's own
+   (Naya_Code_Set__6.html, sha f7ecb957…) or the Design Laws' digit code
+   (§4.5), applied in place on the live build. Nothing moves position
+   except where the verdict itself names the arrangement wrong. ═══════════ */
+
+/* ── U1 · LINK ROW — the three link buttons stack vertically, one under
+   the other, under Change cover (his words: "they should be right
+   underneath each other"). Same slot (top:59px, right:16px), same pills,
+   same tap/hold behaviour — only the direction changes. ── */
+#hiLinkRow{flex-direction:column!important;align-items:flex-end!important;flex-wrap:nowrap!important;overflow:visible!important}
+@media (max-width:700px){ #hiLinkRow{left:auto!important;right:16px!important;flex-direction:column!important;overflow:visible!important} #hiLinkRow .hi-link{flex:none} }
+
+/* ── U2 + U7 · DIGIT TILES 5 AND 9 — the Code Set's tile family omits d5
+   and d9, so every 5 and 9 on the Hub rendered with the family default
+   WHITE rim (his points 6165 showed a white 5; his DM match 97% showed
+   a white 9). The Design Laws §4.5 digit code — the same values the
+   Hub's other tile families (ib-dtile / os-mini-tile / lb-d) already
+   carry — completes the family in the points and people scopes.
+   5 = deep cyan #0e7490 · 9 = deep magenta #a21caf. ── */
+#pointscount .d5{--c:#0e7490;--cg:rgba(14,116,144,.72);--cap1:#0891b2;--cap2:#164e63}
+#pointscount .d9{--c:#a21caf;--cg:rgba(162,28,175,.72);--cap1:#a21caf;--cap2:#701a75}
+.peoplescope .d5{--c:#0e7490;--cg:rgba(14,116,144,.72);--cap1:#0891b2;--cap2:#164e63}
+.peoplescope .d9{--c:#a21caf;--cg:rgba(162,28,175,.72);--cap1:#a21caf;--cap2:#701a75}
+.hero-date .d5{--c:#0e7490;--cg:rgba(14,116,144,.72);--cap1:#0891b2;--cap2:#164e63}
+.hero-date .d9{--c:#a21caf;--cg:rgba(162,28,175,.72);--cap1:#a21caf;--cap2:#701a75}
+
+/* ── U6 · SIDEBAR SUB-ROWS — the Set's WHERE YOU GO sub-rows are the same
+   nav-row surface as the main rows, indented — not the black slab with a
+   white border an old seam forced on them (!important there, so
+   !important here, same declarations as the file's own re-rooted
+   .rail .nav-row rule). ── */
+.rail .nav-row.sub{background:linear-gradient(180deg, color-mix(in srgb,var(--c) 26%, #0a0a0e 74%) 0%, #0c0c10 55%, #050607 100%)!important;border:1.5px solid var(--c)!important;min-height:52px!important;box-shadow:0 10px 20px rgba(0,0,0,.84), 0 14px 20px -10px var(--cg), inset 0 1px 0 rgba(255,255,255,.20), inset 0 -6px 12px rgba(0,0,0,.55)!important}
+
+/* ── U7 · DM CARD ORB — the Set's person-card orb size, verbatim:
+   .person .who .orb { --s:48px } (Code Set, people scope). ── */
+.person.peoplescope .who .orb.nb-official{--s:48px}
+
+/* ── U3 · COVER ORB SUPPORT — the spinning jewel ring (.ph-av-orb, 6s)
+   and the wrap's own dashed counter-ring come OFF: the Official N orb
+   carries its own checkered ring and halo, and the light must flow
+   AROUND the ball, never over the face. The camera jewel (#avedit,
+   already the Kit jewel re-scoped by r66) stays. ── */
+.ph-av-orb{display:none!important}
+.ph-avwrap::before,.ph-avwrap::after{display:none!important}
+.ph-avwrap .orb.nb-official{flex:none}
+.ph-avwrap .orb .glyph img.ph-photo{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+
+/* ── U8 · FEED CARD HEADER — the Set's header pills (Create World / Pin /
+   Save) in place of the plain text buttons: the Kit pill surface at the
+   block's own scale, labels in the Set's words (JS seam sets the text). ── */
+.ib2-card .set-hpill{display:inline-flex!important;align-items:center;gap:8px;height:40px;padding:6px 16px 6px 8px;border-radius:999px;background:linear-gradient(180deg,#121218 0%,#0a0a0e 48%,#050607 100%);border:1.5px solid var(--c,#8e24aa);box-shadow:0 10px 20px rgba(0,0,0,.8),0 0 18px color-mix(in srgb,var(--c,#8e24aa) 45%, transparent), inset 0 1px 0 rgba(255,255,255,.30), inset 0 -8px 14px rgba(0,0,0,.55);color:#fff;font-size:15px;font-weight:700;letter-spacing:.01em;text-transform:none;cursor:pointer;white-space:nowrap}
+.ib2-card .set-hpill .jwrap{width:26px;height:26px}
+.ib2-card .set-hpill .jscale,.ib2-card .set-hpill .jewel{width:26px;height:26px}
+.ib2-av .orb.nb-official{--s:44px}
+</style>
+
 </body>
 </html>
