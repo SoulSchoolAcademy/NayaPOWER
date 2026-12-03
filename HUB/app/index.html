@@ -6860,14 +6860,14 @@ window.NayaLiveFeedConfig = { url: 'https://dahisasgpfvziswqvmvm.supabase.co', k
   }
   var lastNewest = '';
   function fetchLive(){
-    var hubQ = '/rest/v1/hub_smart_notes?select=id,ib_id,title,nutshell,human_note,child_note,grandma_note,naya_note,machine_note,what_it_means,whats_in_it_for_you,how_it_applies,source,author,github_path,created_at,note_created&ib_id=not.like.IB-VAULT-*&order=created_at.desc&limit=200';
+    var hubQ = '/rest/v1/hub_smart_notes?select=id,ib_id,title,nutshell,human_note,child_note,grandma_note,naya_note,machine_note,what_it_means,whats_in_it_for_you,how_it_applies,source,author,github_path,created_at,note_created&ib_id=not.like.IB-VAULT-*&ib_id=not.like.IB-VAULTLOG-*&order=created_at.desc&limit=200';
     var nnQ = '/rest/v1/naya_notes?select=id,title,body,category,created_at&owner_alias=eq.flagship-personal&category=eq.Smart%20Note&order=created_at.desc&limit=100';
     return Promise.all([
       fetch(CFG.url + hubQ, { cache:'no-store', headers: headers() }).then(function(r){ if(!r.ok) throw new Error('hub_smart_notes '+r.status); return r.json(); }),
       fetch(CFG.url + nnQ, { cache:'no-store', headers: headers() }).then(function(r){ if(!r.ok) throw new Error('naya_notes '+r.status); return r.json(); })
     ]).then(function(parts){
       var notes = [];
-      (parts[0]||[]).forEach(function(r){ if (r && r.ib_id) notes.push(hubRowToNote(r)); });
+      (parts[0]||[]).forEach(function(r){ if (r && r.ib_id && !/^IB-VAULTLOG-/i.test(r.ib_id) && !/^Vault save/i.test(r.title||'')) notes.push(hubRowToNote(r)); });
       (parts[1]||[]).forEach(function(r){ if (r && r.id) notes.push(nnRowToNote(r)); });
       var seen = {};
       notes = notes.filter(function(n){ if (seen[n.id]) return false; seen[n.id]=1; return true; });
@@ -11761,8 +11761,8 @@ window.NayaJewels = (() => {
             if (!acts) return;
             var rate = acts.querySelector(':scope > .rate-section');
             var frame = document.createElement('div');
-            frame.className = 'ib-frame';
-            frame.setAttribute('aria-label', 'Framed intelligence');
+            frame.className = 'ib-bodywrap';
+            frame.setAttribute('aria-label', 'Intelligence block');
             var fTop = document.createElement('div');
             fTop.className = 'ib-frame-band ib-frame-band-top';
             fTop.setAttribute('aria-hidden', 'true');
@@ -11777,7 +11777,7 @@ window.NayaJewels = (() => {
             var fBottom = document.createElement('div');
             fBottom.className = 'ib-frame-band ib-frame-band-bottom';
             fBottom.setAttribute('aria-hidden', 'true');
-            frame.append(fTop, fSideL, fBody, fSideR, fBottom);
+            frame.append(fBody);
             while (b.firstChild && b.firstChild !== acts) fBody.appendChild(b.firstChild);
             if (rate) fBody.appendChild(rate);
             b.insertBefore(frame, acts);
