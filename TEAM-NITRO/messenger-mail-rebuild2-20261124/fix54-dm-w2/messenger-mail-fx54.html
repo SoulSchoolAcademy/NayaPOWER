@@ -25622,6 +25622,12 @@ try{ window.__fx53={version:'fix53-w1-20261202'}; }catch(e){}
        host). Any sheet cover (mid · any conv-like rail · any fx23-row)
        stands both sheets down; the classification is still reported
        per-source on __fx54w2nm.
+     V6: the REPLY guard retargeted at the real mail reader
+       (.ml-read.fx34-read-open — v2-v5 aimed at #nmReader, the messenger
+       reader, and never fired; the v4 walk's null REPLY measurement is
+       what exposed it). The layer CSS re-pins the open reader as a flex
+       column (body scrolls inside, actions pinned at the box bottom) and
+       the guard bounds the box to the dock line.
      NOT in scope: Day 0 welcome mail — BLOCKED on Shawn's welcome-worker
      merge (his hand) + welcome wiring; nothing faked. fx53-cleanup NOT merged. -->
 <style id="fx54">
@@ -25957,6 +25963,13 @@ try{ window.__fx53={version:'fix53-w1-20261202'}; }catch(e){}
    the citizen is writing in the messenger composer, the Like Minds rail
    steps aside; it returns on the browsing signals (see fx54 script). ===== */
 body.fx54-composing SECTION.fx2-conv-like{ display:none !important; }
+/* ===== W1 REPLY clause: the OPEN mail reader as a flex column — the letter
+   body scrolls inside, the actions row (REPLY · MARK UNREAD) pins at the
+   box's bottom (the base's own #nmReader pattern). The fx54 script bounds
+   the box's max-height to the dock line when REPLY would fall below it. ===== */
+.ml-read.fx34-read-open{ display:flex !important; flex-direction:column !important; overflow:hidden !important; }
+.ml-read.fx34-read-open .ml-read-body{ flex:1 1 auto !important; min-height:0 !important; overflow-y:auto !important; }
+.ml-read.fx34-read-open .ml-read-actions{ flex:none !important; }
 /* ===== THE CORRECTED CONTACT CARD + ORGANIZING LAW (harvested fx52b, renamed) ===== */
 /* ===== THE CORRECTED CONTACT CARD — .pc-card ===== */
 /* Body: graphite stack (A) on the set's card-graphite base (B). Woven depth,
@@ -26279,13 +26292,19 @@ setInterval(function(){
   }catch(e){}
 }, 700);
 /* --- W1 REPLY clause (fix51w checker): with the reader open at 390x844 the
-   REPLY button sat below the fold (y897-942). fx54 bounds the fixed reader
-   (#nmReader, flex column) so its footer lands above the toggle dock when —
-   and only when — REPLY falls below it. Measurements on window.__fx54reply. --- */
+   REPLY button sat below the fold (y897-942). The mail reader is fx34's
+   .ml-read.fx34-read-open (a scroll box, max-height calc(100dvh - 200px),
+   opening low on screen, actions at the end of the scroll flow) — NOT
+   #nmReader (that is the messenger reader; the v2-v5 guard targeted it and
+   correctly never fired). fx54's layer CSS re-pins the open reader as a
+   flex column (body scrolls, actions row pinned at the box's bottom — the
+   base's own #nmReader pattern), and this guard bounds the box so its
+   bottom lands above the toggle dock when REPLY would otherwise fall
+   below it. Measurements on window.__fx54reply. --- */
 window.__fx54reply = null; window.__fx54replyAdj = 0;
 function fx54Reply(){
   try{
-    var rd = document.querySelector('#nmReader');
+    var rd = document.querySelector('.ml-read.fx34-read-open') || document.querySelector('.ml-read');
     if(!rd) return;
     var rr = rd.getBoundingClientRect();
     if(rr.width <= 0 || rr.height <= 0) return;
@@ -26297,12 +26316,11 @@ function fx54Reply(){
     var dock = document.querySelector('.nm-toggle-dock');
     var limit = dock ? dock.getBoundingClientRect().top - 8 : window.innerHeight;
     var inView = br.height > 0 && br.bottom <= limit && br.top >= 0;
-    window.__fx54reply = { replyTop: Math.round(br.top), replyBottom: Math.round(br.bottom), limit: Math.round(limit), inView: inView, adjusted: window.__fx54replyAdj };
+    window.__fx54reply = { replyTop: Math.round(br.top), replyBottom: Math.round(br.bottom), limit: Math.round(limit), inView: inView, adjusted: window.__fx54replyAdj, readerTop: Math.round(rr.top), readerBottom: Math.round(rr.bottom) };
     if(!inView && br.height > 0){
-      var over = Math.round(br.bottom - limit);
-      if(over > 0){
-        rd.style.setProperty('bottom', (window.innerHeight - Math.round(limit)) + 'px', 'important');
-        rd.style.setProperty('max-height', Math.max(300, Math.round(rr.height) - over) + 'px', 'important');
+      var target = Math.round(limit - rr.top);
+      if(target > 200 && Math.round(rr.height) > target){
+        rd.style.setProperty('max-height', target + 'px', 'important');
         window.__fx54replyAdj++;
       }
     }
