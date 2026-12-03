@@ -4940,5 +4940,196 @@ window.__cloneReport = function () { return window.__cloneState; };
 })();
 </script>
 
+<script>
+/* SETFIX2 — FILL IT IN WHERE IT LIVES: EDIT-IN-PLACE ON ABOUT (Set lane round 3 follow-up, 2026-12-03).
+   Appended seam, in place: base = the live About clone bytes verbatim (with the
+   SETFIX1 seam); strip this seam and that base returns byte for byte.
+   SHAWN'S RULE (2026-12-03 ~16:20 MST): "Anything they didn't fill out in the
+   walkthrough doesn't go away — they can fill it in later, where it lives."
+   His named example: the MOTTO. If a citizen never filled in their motto,
+   About shows a spot on the Motto board itself — click it, type it, save it —
+   and it lands in the same canonical Vault record Settings reads.
+   HOW: applyCitizen (wrapped here, after SETFIX1's wrap) reports which fields
+   the citizen's record actually carries. For every About board whose answer
+   is missing, an edit spot is seated inside the board's own text panel
+   (.ib-layer-body — the shell's own board body) after each renderSlide:
+   a plain line ("You haven't filled this in yet"), a "Fill it in" button;
+   the spot opens IN PLACE (in frame, no pop-up) into a text box with Save /
+   Cancel. Save writes through the fx7 row contract, harvested verbatim from
+   the Settings fix7 seam (the proven Settings→Vault write-back): GET the
+   citizen's rows, PATCH the field's row if one exists, else POST —
+   summary fields as IB-VAULT-<alias>-S-<field> titled with the walk
+   question, label fields as IB-VAULT-<alias>-F-<field> titled
+   '<question> — <field> [<field>]'; nutshell + human_note carry the answer,
+   source 'vault-citizen-save', author = alias. On success the board itself
+   re-renders with the answer in place and the spot is gone.
+   FIELDS: the ten About chapter boards (motto · vision · goal · mission ·
+   love · don't love · thing · values · stand · promise) + the single-value
+   identity lines (country · age group · language · faith · sport · team ·
+   gender · ethnicity). Composite identity lines (favourites, connect-with)
+   are NOT given a box — one box cannot honestly edit five fields; Settings'
+   question flow remains their editor (named in the lane report). */
+(function () {
+  'use strict';
+  var CFG = window.NayaLiveFeedConfig || { url: 'https://dahisasgpfvziswqvmvm.supabase.co', key: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRhaGlzYXNncGZ2emlzd3F2bXZtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc2MjM3ODgsImV4cCI6MjEwMzE5OTc4OH0.zX2r3T23sKebUMBdNg-4Noxos8JFOHaK2rRwqAVXU_s' };
+  var BASE = CFG.url + '/rest/v1/hub_smart_notes';
+  /* field -> [kind ('S' summary | 'F' label), walk question title, spot label] */
+  var FIELDS = {
+    motto:   ['S', "What's your motto?", 'Your motto'],
+    vision:  ['S', 'What is your vision?', 'Your vision'],
+    goal:    ['S', 'What is your goal?', 'Your goal'],
+    mission: ['S', 'What is your mission?', 'Your mission'],
+    love:    ['S', 'What do you love?', 'What you love'],
+    dontlove:['S', "What don't you love?", "What you don't love"],
+    thing:   ['S', "What's your thing?", 'Your thing'],
+    values:  ['F', 'What do you value — what do you stand for?', 'What you value'],
+    stand:   ['F', 'What do you value — what do you stand for?', 'Where you stand'],
+    promise: ['S', 'Your promise', 'Your promise'],
+    country: ['F', 'Where do you live?', 'Where you are from'],
+    age:     ['F', 'How old are you — and what language do you dream in?', 'Your age group'],
+    language:['F', 'How old are you — and what language do you dream in?', 'The language you dream in'],
+    faith:   ['F', 'How do you describe yourself?', 'Your faith'],
+    sport:   ['F', 'What is your favourite sport — and your team?', 'Your favourite sport'],
+    team:    ['F', 'What is your favourite sport — and your team?', 'Your team'],
+    gender:  ['F', 'How do you describe yourself?', 'Male or female'],
+    ethnicity:['F', 'How do you describe yourself?', 'Your ethnicity']
+  };
+  /* GROUPS index -> chapter field (About chapters = walk 8..17) */
+  var CHAPTERS = ['motto', 'vision', 'goal', 'mission', 'love', 'dontlove', 'thing', 'values', 'stand', 'promise'];
+  var state = { applied: false, alias: '', filled: {}, saving: false };
+  window.__setfix2Report = function () { return { applied: state.applied, alias: state.alias, filled: state.filled }; };
+
+  function normTitle(t) { return String(t || '').replace(/\s+/g, ' ').trim().toLowerCase(); }
+  function hh(extra) { var h = { 'apikey': CFG.key, 'Authorization': 'Bearer ' + CFG.key }; if (extra) for (var k in extra) h[k] = extra[k]; return h; }
+
+  function computeFilled(m) {
+    var f = {}, bw = m.byWalk || {}, n = m.named || {};
+    f.motto = !!bw[8]; f.vision = !!bw[9]; f.goal = !!bw[10]; f.mission = !!bw[11];
+    f.love = !!bw[12] || !!n['favourites'];
+    f.dontlove = !!bw[13]; f.thing = !!bw[14];
+    f.values = !!bw[15] || !!n['values']; f.stand = !!bw[16] || !!n['stand-for'];
+    f.promise = !!bw[17];
+    f.country = !!n['country']; f.age = !!n['age-group']; f.language = !!n['language'];
+    f.faith = !!n['faith'];
+    var st = n['sport-team'] || ''; f.sport = !!st; f.team = !!st;
+    var ge = n['gender-ethnicity'] || ''; f.gender = !!ge; f.ethnicity = !!ge;
+    return f;
+  }
+
+  function saveField(field, value, done) {
+    var spec = FIELDS[field], kind = spec[0], q = spec[1], alias = state.alias;
+    fetch(BASE + '?author=eq.' + encodeURIComponent(alias) + '&source=eq.vault-citizen-save&select=ib_id,title,nutshell&order=ib_id', { headers: hh(), cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('GET HTTP ' + r.status); return r.json(); })
+      .then(function (rows) {
+        var target = null, qt = normTitle(q);
+        (rows || []).forEach(function (r) {
+          var ib = String(r.ib_id || '');
+          if (kind === 'F') { if (ib === 'IB-VAULT-' + alias + '-F-' + field) target = r; }
+          else if (!/-F-/.test(ib) && normTitle(r.title) === qt) target = r;
+        });
+        if (field === 'love' && target && /favorite brand|favorite hobby|favorite music|example artists/i.test(String(target.nutshell || ''))) target = null; /* composite love row: never overwrite it; a plain row is added instead */
+        if (target) {
+          return fetch(BASE + '?ib_id=eq.' + encodeURIComponent(target.ib_id), { method: 'PATCH', headers: hh({ 'Content-Type': 'application/json', 'Prefer': 'return=representation' }), body: JSON.stringify({ nutshell: value, human_note: value }) })
+            .then(function (r) { if (!r.ok) throw new Error('PATCH HTTP ' + r.status); });
+        }
+        var row = kind === 'F'
+          ? { ib_id: 'IB-VAULT-' + alias + '-F-' + field, title: q + ' — ' + field + ' [' + field + ']', nutshell: value, human_note: value, source: 'vault-citizen-save', author: alias, note_created: new Date().toISOString() }
+          : { ib_id: 'IB-VAULT-' + alias + '-S-' + field, title: q, nutshell: value, human_note: value, source: 'vault-citizen-save', author: alias, note_created: new Date().toISOString() };
+        return fetch(BASE, { method: 'POST', headers: hh({ 'Content-Type': 'application/json', 'Prefer': 'return=representation' }), body: JSON.stringify(row) })
+          .then(function (r) { if (!r.ok) throw new Error('POST HTTP ' + r.status); });
+      })
+      .then(function () { done(true); })
+      .catch(function () { done(false); });
+  }
+
+  function ensureStyle() {
+    if (document.getElementById('setfix2-style')) return;
+    var el = document.createElement('style'); el.id = 'setfix2-style';
+    el.textContent =
+      '.fill-spot{margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.14)}' +
+      '.fill-line{font-size:17px;color:#fff;margin:0 0 10px}' +
+      '.fill-btn{font-size:17px;padding:9px 20px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;cursor:pointer;margin-right:8px}' +
+      '.fill-in{width:100%;box-sizing:border-box;font-size:17px;padding:10px 12px;margin:0 0 10px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#fff}' +
+      '.fill-msg{font-size:17px;color:#fff;margin:8px 0 0}';
+    document.head.appendChild(el);
+  }
+
+  function makeSpot(field, groupIdx) {
+    var spec = FIELDS[field];
+    var spot = document.createElement('div'); spot.className = 'fill-spot'; spot.setAttribute('data-field', field);
+    var line = document.createElement('p'); line.className = 'fill-line';
+    line.textContent = spec[2] + ' — you haven’t filled this in yet.';
+    var open = document.createElement('button'); open.type = 'button'; open.className = 'fill-btn'; open.textContent = 'Fill it in';
+    spot.appendChild(line); spot.appendChild(open);
+    open.addEventListener('click', function () {
+      spot.innerHTML = '';
+      var ta = document.createElement('textarea'); ta.className = 'fill-in'; ta.rows = 3;
+      ta.placeholder = spec[2] + ' — in your own words';
+      var save = document.createElement('button'); save.type = 'button'; save.className = 'fill-btn'; save.textContent = 'Save';
+      var cancel = document.createElement('button'); cancel.type = 'button'; cancel.className = 'fill-btn'; cancel.textContent = 'Cancel';
+      var msg = document.createElement('p'); msg.className = 'fill-msg';
+      spot.appendChild(ta); spot.appendChild(save); spot.appendChild(cancel); spot.appendChild(msg);
+      ta.focus();
+      cancel.addEventListener('click', function () { if (typeof renderSlide === 'function') renderSlide(); });
+      save.addEventListener('click', function () {
+        var v = ta.value.replace(/\s+/g, ' ').trim();
+        if (!v) { msg.textContent = 'Write it first — then Save.'; return; }
+        if (state.saving) return; state.saving = true;
+        save.disabled = true; msg.textContent = 'Saving…';
+        saveField(field, v, function (ok) {
+          state.saving = false;
+          if (!ok) { save.disabled = false; msg.textContent = 'That did not save — try again.'; return; }
+          state.filled[field] = true;
+          try {
+            var g = GROUPS[groupIdx];
+            if (g && groupIdx < CHAPTERS.length) { g.a = v; if (g.d && g.d[0]) g.d[0][1] = v; }
+            if (field === 'motto') { var sy = document.querySelector('.cover-saying'); if (sy) sy.textContent = '“' + v + '”'; }
+          } catch (e) {}
+          if (typeof renderSlide === 'function') renderSlide();
+          try { if (typeof window.__fx23Run === 'function') window.__fx23Run(); } catch (e) {}
+        });
+      });
+    });
+    return spot;
+  }
+
+  function injectSpots() {
+    try {
+      if (!state.applied || typeof GROUPS === 'undefined' || typeof current === 'undefined') return;
+      var idx = current, host = document.querySelector('#screen-slide .ib-layer-body');
+      if (!host || host.querySelector('.fill-spot')) return;
+      var fields = [];
+      if (idx < CHAPTERS.length) { var cf = CHAPTERS[idx]; if (!state.filled[cf]) fields = [cf]; }
+      else if (idx === GROUPS.length - 1) { fields = ['country', 'age', 'language', 'faith', 'sport', 'team', 'gender', 'ethnicity'].filter(function (f) { return !state.filled[f]; }); }
+      if (!fields.length) return;
+      ensureStyle();
+      fields.forEach(function (f) { host.appendChild(makeSpot(f, idx)); });
+    } catch (e) {}
+  }
+
+  var origApply = window.applyCitizen;
+  if (typeof origApply === 'function' && !origApply.__setfix2Wrapped) {
+    var wrappedApply = function (m, alias) {
+      var r = origApply.apply(this, arguments);
+      try {
+        if (m && (m.name || (m.byWalk && Object.keys(m.byWalk).length))) {
+          state.applied = true; state.alias = String(alias || '').toLowerCase(); state.filled = computeFilled(m);
+        }
+      } catch (e) {}
+      try { injectSpots(); } catch (e) {}
+      return r;
+    };
+    wrappedApply.__setfix2Wrapped = true;
+    window.applyCitizen = wrappedApply;
+  }
+  if (typeof window.renderSlide === 'function' && !window.renderSlide.__setfix2Wrapped) {
+    var origRender = window.renderSlide;
+    var wrappedRender = function () { var r = origRender.apply(this, arguments); try { injectSpots(); } catch (e) {} return r; };
+    wrappedRender.__setfix2Wrapped = true;
+    window.renderSlide = wrappedRender;
+  }
+})();
+</script>
+
 </body>
 </html>
