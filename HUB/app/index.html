@@ -22931,5 +22931,60 @@ document.addEventListener('click', function(ev){
 .ib2-av .orb.nb-official{--s:44px}
 </style>
 
+<script id="hub-fix-20261203-cover">
+/* ═══ U3 · THE PROPER INITIAL — HUB CORRECTION ROUND 2026-12-03 ═══
+   The cover photo disc (.ph-av, a flat <img> in a circle with a spinning
+   jewel ring around it) is replaced by the Official N construction —
+   source: Official_N__1-4.html (244,151 B, sha dd97b22f…), the same
+   .orb.nb-official system the page already carries — at the disc's own
+   seat and size (nothing moves). The citizen's photo sits INSIDE the
+   ball; with no photo, their initial stands in place of the N. The
+   frame stays; only the picture inside may change. The ball's glow is
+   the day colour the wrap already carries (--av-day). The old disc is
+   hidden, not removed — the page's change-picture flow still owns it,
+   and a tap on the ball passes through to it. */
+(function(){
+  function build(){
+    var wrap = document.querySelector('.ph-avwrap');
+    if (!wrap || wrap.querySelector('#phOrb')) return true;
+    var av = wrap.querySelector('.ph-av');
+    if (!av) return false;
+    if (typeof fillOrb !== 'function') return false;
+    var size = av.offsetWidth || 156;
+    var img = av.querySelector('img');
+    var photo = '';
+    if (img) {
+      var s = img.getAttribute('src') || '';
+      if (s && s.length > 80 && s.indexOf('svg') === -1) photo = s;
+    }
+    var nameEl = document.getElementById('pname');
+    var nm = nameEl ? (nameEl.textContent || '').trim() : '';
+    var letter = nm ? nm.charAt(0).toUpperCase() : 'N';
+    var day = (wrap.style.getPropertyValue('--av-day') || '').trim();
+    var orb = document.createElement('span');
+    orb.className = 'orb nb-official';
+    orb.id = 'phOrb';
+    orb.setAttribute('role', 'img');
+    orb.setAttribute('aria-label', nm || 'Your initial');
+    orb.style.setProperty('--s', size + 'px');
+    if (day) orb.style.setProperty('--glow', day);
+    orb.style.cursor = 'pointer';
+    var inner = '<span class="n-letter">' + letter + '</span>';
+    if (photo) inner += '<img class="ph-photo" src="' + photo + '" alt="" onerror="this.remove()">';
+    wrap.insertBefore(orb, av);
+    fillOrb(orb, inner);
+    av.style.display = 'none';
+    orb.addEventListener('click', function(){ av.click(); });
+    return true;
+  }
+  var tries = 0;
+  var iv = setInterval(function(){
+    tries++;
+    if (build() || tries > 40) clearInterval(iv);
+  }, 400);
+  document.addEventListener('DOMContentLoaded', function(){ build(); });
+})();
+</script>
+
 </body>
 </html>
