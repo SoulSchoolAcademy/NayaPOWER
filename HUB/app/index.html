@@ -8961,10 +8961,27 @@ function HubView(params) {
       setTimeout(() => inLabel.focus(), 50);
     }
 
+    /* SWAP 6b (2026-12-03): first-frame colours are the Set's too — the same
+       table paintSmartTabs repaints with, applied at build so a re-rendered
+       strip never flashes the old flow. */
+    let snPrevTc = null;
+    const SN_SET_COLORS = {'The Intelligence':'#07925f','Your Tools':'#d4a017','Smart Connect':'#c2410c','The Ecosystem':'#c62828','Report':'#3f51b5','Vision':'#70307f','Design':'#5e166e','Proof':'#0f52ba','Ambassador':'#07925f','Start Here':'#d4a017','The Private Network':'#c2410c','Your Vault':'#c62828','The Private Network / Your Vault':'#c2410c'};
+    const SN_SET_GLOW = {'#07925f':'rgba(7,146,95,.72)','#d4a017':'rgba(212,160,23,.72)','#c2410c':'rgba(194,65,12,.72)','#c62828':'rgba(198,40,40,.72)','#3f51b5':'rgba(63,81,181,.72)','#70307f':'rgba(112,48,127,.72)','#5e166e':'rgba(94,22,110,.72)','#0f52ba':'rgba(15,82,186,.72)'};
+    const SN_SET_CYCLE = ['#07925f','#d4a017','#c2410c','#c62828','#3f51b5','#70307f','#5e166e','#0f52ba'];
+    function snSetTc(label, idx) {
+      let c = SN_SET_COLORS[label] || SN_SET_CYCLE[(idx || 0) % SN_SET_CYCLE.length];
+      let guard = 0;
+      while (c === snPrevTc && guard < 8) { c = SN_SET_CYCLE[(SN_SET_CYCLE.indexOf(c) + 1) % SN_SET_CYCLE.length]; guard++; }
+      snPrevTc = c;
+      return c;
+    }
     function snPill(t, idx) {
       const b = el('button', 'smart-tab' + (t.id === activeSmartTab ? ' active' : '') +
         (t.heart ? ' heart' : '') + (t.star ? ' starred' : ''));
-      b.style.setProperty('--tc', PILL_FLOW[(idx || 0) % PILL_FLOW.length]);
+      const _stc = snSetTc(t.label, idx);
+      b.style.setProperty('--tc', _stc);
+      b.style.setProperty('--c', _stc);
+      b.style.setProperty('--cg', SN_SET_GLOW[_stc]);
       b.setAttribute('role', 'tab');
       b.setAttribute('aria-selected', t.id === activeSmartTab ? 'true' : 'false');
       b.title = t.kind === 'human' ? 'Your tab · ' + t.topic + ' · saved on this device'
