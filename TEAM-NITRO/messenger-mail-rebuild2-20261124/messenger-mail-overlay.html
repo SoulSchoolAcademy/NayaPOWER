@@ -24779,4 +24779,229 @@ try{window.__fx50b={version:'fix50b-20261201',
 })();
 </script>
 
+<style id="fx51w">
+/* ============ FIX51W (2026-12-02) — appended last, staged only ============
+   Scope: the seven defects (W1–W7) proven by the independent rendered tap
+   walk on the restored fix50 build (TAPWALK-VERDICT.md, 2026-12-02).
+   No base byte edited; this layer patches at runtime like fx44–fx50b.
+   (Named fx51w to stay distinct from the 2026-12-01 fix51 layer, which
+   belongs to the pre-restore lineage and is not in these bytes.)
+   W1: folder/thread taps re-render below the fold at phone width — the list
+       and reader get scroll margins and the fx51w script scrolls them in.
+   W2: SEND parked under the fixed toggle dock (band y746–802 at 390×844) —
+       the composer sticks 106px above the viewport bottom at phone width,
+       so SEND's centre always hit-tests to SEND itself.
+   W3: a real Back control at the top of the reader (phone only), in flow,
+       nothing over its centre; it returns to the conversation list.
+   W5: the fixed Super Admin pill (.fx41-fixed) is hidden while mail tempo
+       is active (the mail home keeps its own Super Admin folder tile —
+       once only) and is moved off the frame corner at phone width.
+   W6: digit tiles — the Kit declarations from Naya_Code_Set__4.html copied
+       declaration for declaration (scoped .fx51w-tiles); d5/d9 colours are
+       the Hub's own shipped tile colours (5 canyon blue #0f52ba, 9 deep
+       #a21caf — the Kit's cyan/magenta are banned in this system, exactly
+       as the Code Set rules). Sizes are set AROUND the harvested rules,
+       the Code Set's own pattern, so the tiles ride the 17px line.
+   W7: match percentages become circular tiles with the colour flowing
+       around the rim, never rounded-rect pills. */
+
+/* --- W1: scroll margins so scrolled-to panes clear the sticky topbar --- */
+.mail-stage .ml-list,.mail-stage .ml-read{scroll-margin-top:150px;}
+.mail-stage .ml-read-actions{scroll-margin-bottom:118px;}
+#nmReader{scroll-margin-top:150px;}
+#nmMsgView .nm-rail{scroll-margin-top:150px;}
+
+/* --- W4: drawer (MENU) layering at phone width — the Like Minds section
+   stacks in plain flow below the nav boards (no overlap of the Business
+   board or the heading), and a closed drawer sits fully off-canvas with
+   no shadow sliver bleeding at the edge. Open state is untouched (the
+   base opens drawers via body[data-naya-drawer]). --- */
+@media (max-width:640px){
+  .naya-drawer-left .hub-rail-people{position:relative!important;z-index:1;clear:both;margin-top:14px!important;}
+  .naya-drawer-left .hub-rail-people-head{position:static!important;margin:0 0 8px!important;}
+  .naya-drawer-left .hub-rail-search,.naya-drawer-left .hub-rail-people input[type="search"]{position:static!important;display:block!important;width:100%!important;box-sizing:border-box;margin:8px 0 10px!important;}
+}
+body:not([data-naya-drawer="left"]) .naya-drawer-left{transform:translateX(-112%)!important;box-shadow:none!important;}
+body:not([data-naya-drawer="right"]) .naya-drawer-right{transform:translateX(112%)!important;box-shadow:none!important;}
+
+/* --- W2: composer sticks above the toggle dock at phone width --- */
+@media (max-width:640px){
+  #nmReader .nm-composer{position:sticky;bottom:106px;z-index:30;background:linear-gradient(135deg,#141419 0%,#050607 50%,#141419 100%);padding-bottom:10px;}
+}
+
+/* --- W3: Back to conversations (phone only, in flow) --- */
+.fx51w-back{display:none;}
+@media (max-width:640px){
+  .fx51w-back{display:inline-flex;align-items:center;gap:8px;margin:0 0 12px;padding:10px 18px;border-radius:999px;border:1.5px solid rgba(255,255,255,.85);background:linear-gradient(135deg,#141419 0%,#050607 50%,#141419 100%);color:#ffffff;font-size:17px;font-weight:700;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.25);}
+  .fx51w-back:active{transform:translateY(1px);}
+}
+
+/* --- W5: Super Admin once only + off the frame corner --- */
+body.fx51w-mail-on .fx41-fixed{display:none!important;}
+@media (max-width:640px){
+  .fx41-fixed{top:80px!important;right:12px!important;}
+  /* topbar fits the phone: no right-side clipping */
+  .naya-topbar{box-sizing:border-box;max-width:100vw;padding-left:8px;padding-right:8px;gap:8px;}
+  .naya-topbar>*{min-width:0;}
+}
+
+/* --- W6: THE KIT DIGIT TILES — verbatim declarations (Code Set form) --- */
+.fx51w-tiles{display:inline-flex; gap:7px; flex-wrap:wrap; vertical-align:middle}
+.fx51w-tiles .tile{--c:#fff; --cg:rgba(255,255,255,.5); display:inline-block; width:46px; border-radius:11px; overflow:hidden; background:linear-gradient(180deg,#171720,#0f0f15 55%,#020203); border:2px solid var(--c); box-shadow:0 10px 18px rgba(0,0,0,.85),0 0 20px var(--cg), inset 0 1px 0 rgba(255,255,255,.35)}
+.fx51w-tiles .tile .cap{display:block; height:9px; background:linear-gradient(180deg,var(--cap1),var(--c) 55%,var(--cap2))}
+.fx51w-tiles .tile .num{display:block; height:52px; line-height:52px; text-align:center; font-family:"Marcellus",Georgia,serif; font-size:30px; color:#fff; text-shadow:0 0 16px rgba(255,255,255,.4),0 2px 0 rgba(0,0,0,.9)}
+.fx51w-tiles .d0{--c:#fff;--cg:rgba(255,255,255,.5);--cap1:#fff;--cap2:#9a9aa0}
+.fx51w-tiles .d1{--c:#e0001a;--cg:rgba(224,0,26,.72);--cap1:#ff2438;--cap2:#6e000c}
+.fx51w-tiles .d2{--c:#f04e00;--cg:rgba(240,78,0,.72);--cap1:#ff7d1f;--cap2:#732400}
+.fx51w-tiles .d3{--c:#eda900;--cg:rgba(237,169,0,.72);--cap1:#ffc91f;--cap2:#755200}
+.fx51w-tiles .d4{--c:#009e57;--cg:rgba(0,158,87,.72);--cap1:#00cf74;--cap2:#004d2a}
+.fx51w-tiles .d5{--c:#0f52ba;--cg:rgba(15,82,186,.72);--cap1:#0f52ba;--cap2:#0f52ba}
+.fx51w-tiles .d6{--c:#001e8a;--cg:rgba(0,30,138,.72);--cap1:#2b5cff;--cap2:#000a3d}
+.fx51w-tiles .d7{--c:#5e166e;--cg:rgba(94,22,110,.72);--cap1:#704080;--cap2:#2a0a33}
+.fx51w-tiles .d8{--c:#501060;--cg:rgba(80,16,96,.72);--cap1:#602070;--cap2:#301040}
+.fx51w-tiles .d9{--c:#a21caf;--cg:rgba(162,28,175,.72);--cap1:#a21caf;--cap2:#a21caf}
+/* line-scale sizes, set around the harvested rules */
+.fx51w-tiles{gap:3px;}
+.fx51w-tiles .tile{width:19px;border-radius:5px;border-width:1.5px;box-shadow:0 4px 8px rgba(0,0,0,.7),0 0 9px var(--cg), inset 0 1px 0 rgba(255,255,255,.35)}
+.fx51w-tiles .tile .cap{height:4px}
+.fx51w-tiles .tile .num{height:23px;line-height:23px;font-size:14px}
+.fx51w-dt-txt{white-space:pre;}
+
+/* --- W7: percentages — circular tiles, colour flowing around the rim --- */
+.pc-pct-one{position:relative!important;isolation:isolate;display:inline-grid!important;place-items:center;width:46px!important;height:46px!important;padding:0!important;border-radius:50%!important;font-size:15px!important;line-height:1!important;flex:none;}
+.pc-pct-one::before{content:"";position:absolute;inset:-5px;border-radius:50%;background:conic-gradient(from 0deg, transparent 0 38%, var(--pc,#8e24aa) 56%, transparent 78%);animation:fx51wFlow 3.4s linear infinite;z-index:-1;}
+@keyframes fx51wFlow{to{transform:rotate(360deg)}}
+.fx8-boot-pc{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:50%;border:1.5px solid rgba(255,255,255,.8);background:#050607;box-shadow:0 0 12px -2px rgba(255,255,255,.45);font-size:14px!important;flex:none;}
+</style>
+<script id="fx51w-js">
+(function(){
+'use strict';
+/* FIX51W JS — W1 scroll-in, W2 composer nudge, W3 back, W5 tempo class, W6 tiling. */
+function q(s,r){return (r||document).querySelector(s);}
+function qa(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function phone(){ return window.matchMedia && window.matchMedia('(max-width: 760px)').matches; }
+function scrollIn(el){ if(!el) return; try{ el.scrollIntoView({block:'start'}); }catch(e){ try{ el.scrollIntoView(); }catch(e2){} } }
+
+/* W1 — after a folder tap the base re-renders the list below the fold:
+   bring the thread list into view; after a thread tap, the reader. */
+document.addEventListener('click', function(ev){
+  try{
+    var t = ev.target;
+    if(!t || !t.closest) return;
+    if(t.closest('.ml-folder')){
+      setTimeout(function(){ if(phone()) scrollIn(q('.mail-stage .ml-list')); }, 90);
+      setTimeout(function(){ if(phone()) scrollIn(q('.mail-stage .ml-list')); }, 420);
+    } else if(t.closest('.ml-thread')){
+      setTimeout(function(){ if(phone()) scrollIn(q('.mail-stage .ml-read')); }, 90);
+      setTimeout(function(){ if(phone()) scrollIn(q('.mail-stage .ml-read')); }, 420);
+      /* REPLY reachability — ensure the base's own fx34 bounded-pane class
+         is on, then bring the actions bar (REPLY) into view above the dock
+         if it still sits below the fold. */
+      [650, 1400].forEach(function(ms){ setTimeout(function(){
+        try{
+          fx51wPass();
+          if(!phone()) return;
+          var rd = q('.mail-stage .ml-read');
+          if(rd && !rd.classList.contains('fx34-read-open')) rd.classList.add('fx34-read-open');
+          var act = q('.mail-stage .ml-read-actions');
+          if(act){ var r = act.getBoundingClientRect(); if(r.bottom > window.innerHeight - 100 || r.top < 0){ try{ act.scrollIntoView({block:'end'}); }catch(e){ try{ act.scrollIntoView(false); }catch(e2){} } } }
+        }catch(e){}
+      }, ms); });
+    }
+    /* W2 nudge — after opening a conversation, if the composer still parks
+       under the dock, scroll by exactly the overlap. */
+    if(t.closest('#nmMsgView')){
+      [350, 950].forEach(function(ms){ setTimeout(fx51wNudgeComposer, ms); });
+    }
+  }catch(e){}
+}, true);
+
+function fx51wNudgeComposer(){
+  try{
+    if(!phone()) return;
+    var comp = q('#nmReader .nm-composer'); var dock = q('.nm-toggle-dock .nm-toggle') || q('.nm-toggle-dock');
+    if(!comp || !dock) return;
+    var cr = comp.getBoundingClientRect(), dr = dock.getBoundingClientRect();
+    var need = Math.ceil(cr.bottom - (dr.top - 8));
+    if(need > 0 && cr.top < window.innerHeight) window.scrollBy(0, need);
+  }catch(e){}
+}
+
+/* W3 — Back to conversations, injected at the top of the reader and
+   re-injected after every re-render (the base rebuilds #nmReader). */
+function fx51wEnsureBack(){
+  try{
+    var rd = q('#nmReader'); if(!rd) return;
+    if(rd.querySelector('.fx51w-back')) return;
+    if(!rd.querySelector('.nm-composer')) return; /* only when a conversation is open */
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'fx51w-back'; b.textContent = '\u2190 Back';
+    b.setAttribute('aria-label', 'Back to conversations');
+    b.addEventListener('click', function(){
+      var rail = q('#nmMsgView .nm-rail');
+      if(rail) scrollIn(rail);
+      else window.scrollTo(0, 0);
+    });
+    rd.insertBefore(b, rd.firstChild);
+  }catch(e){}
+}
+
+/* W6 — ride the date/time digits on the Kit tiles. Digits become tiles,
+   the rest stays text. Presentation only — no content is altered. */
+function fx51wTile(el){
+  try{
+    if(!el || el.getAttribute('data-fx51w-tiled')) return;
+    var txt = el.textContent || '';
+    if(!/\d/.test(txt)) return;
+    el.setAttribute('data-fx51w-tiled', '1');
+    var html = '', i = 0;
+    while(i < txt.length){
+      var ch = txt.charAt(i);
+      if(/\d/.test(ch)){
+        var run = '';
+        while(i < txt.length && /\d/.test(txt.charAt(i))){ run += txt.charAt(i); i++; }
+        html += '<span class="fx51w-tiles" role="img" aria-label="' + run + '">' + run.split('').map(function(d){
+          return '<span class="tile d' + d + '"><span class="cap"></span><span class="num">' + d + '</span></span>';
+        }).join('') + '</span>';
+      } else {
+        html += '<span class="fx51w-dt-txt">' + (ch === '<' ? '&lt;' : ch === '&' ? '&amp;' : ch) + '</span>';
+        i++;
+      }
+    }
+    el.innerHTML = html;
+  }catch(e){}
+}
+function fx51wTilePass(){
+  qa('.ml-read-date').forEach(fx51wTile);
+  qa('.fx15-head-today').forEach(fx51wTile);
+}
+
+/* W5 — mail-tempo body class (hides the duplicate fixed Super Admin pill
+   while the mail home, with its own Super Admin folder tile, is active). */
+function fx51wTempoPass(){
+  try{
+    var tog = q('.nm-toggle');
+    var tempo = tog ? tog.getAttribute('data-tempo') : null;
+    document.body.classList.toggle('fx51w-mail-on', tempo === 'mail');
+  }catch(e){}
+}
+
+var fx51wTimer = null;
+function fx51wPass(){
+  fx51wEnsureBack(); fx51wTilePass(); fx51wTempoPass();
+}
+function fx51wSchedule(){
+  if(fx51wTimer) return;
+  fx51wTimer = setTimeout(function(){ fx51wTimer = null; fx51wPass(); }, 160);
+}
+try{
+  var mo = new MutationObserver(fx51wSchedule);
+  mo.observe(document.documentElement, { childList: true, subtree: true });
+}catch(e){}
+setInterval(fx51wPass, 1500);
+[300, 900, 2000, 4000].forEach(function(ms){ setTimeout(fx51wPass, ms); });
+window.__fx51w = 'fix51w-20261202';
+})();
+</script>
+
 </body></html>
