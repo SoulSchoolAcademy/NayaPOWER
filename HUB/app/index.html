@@ -22240,6 +22240,7 @@ a.open-link .ball.dot{margin-top:0}
   }
   function hidePrompt(){ if(promptEl) promptEl.hidden=true; }
   function seatSettingsRow(){
+    try{
     var frame=document.getElementById('uhRoomFrame');
     var body=document.getElementById('uhRoomBody');
     if(!frame || !body) return;
@@ -22256,7 +22257,10 @@ a.open-link .ball.dot{margin-top:0}
           b.textContent='From your browser menu, choose "Add to Home Screen" or "Install app" — then NayaNET lives on this device.';
         }
       });
-      body.insertBefore(row, frame);
+      try{
+        if(frame.parentNode) frame.parentNode.insertBefore(row, frame);
+        else body.appendChild(row);
+      }catch(e){ try{ body.appendChild(row); }catch(e2){} }
     }
     var b=row.querySelector('.hli-s-b'), btn=row.querySelector('.hli-s-go');
     var bt, bn, bd;
@@ -22270,6 +22274,7 @@ a.open-link .ball.dot{margin-top:0}
     if(b.textContent!==bt) b.textContent=bt;
     if(btn.textContent!==bn) btn.textContent=bn;
     if(btn.disabled!==bd) btn.disabled=bd;
+    }catch(e){}
   }
   function tick(){
     retargetManifest();
@@ -22280,7 +22285,7 @@ a.open-link .ball.dot{margin-top:0}
   }
   function boot(){
     tick();
-    var n=0, iv=setInterval(function(){ n++; tick(); if(n>24) clearInterval(iv); }, 2500);
+    setInterval(tick, 4000);
     try{
       new MutationObserver(function(){ seatSettingsRow(); }).observe(document.body, {childList:true, subtree:true, attributes:true, attributeFilter:['src']});
     }catch(e){}
