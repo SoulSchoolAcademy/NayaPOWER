@@ -25611,6 +25611,10 @@ try{ window.__fx53={version:'fix53-w1-20261202'}; }catch(e){}
        hides this rail): body.fx54-composing hides the rail while the
        citizen writes; the rail returns on the browsing signals (tempo
        toggle tap · the mid opening). __fx54w2nm records coverInRail.
+     V4: a stand-down tap aimed at the composer/SEND also focuses the
+       composer once the sheet is down — the citizen's one tap still ends
+       in typing (a SEND-aimed tap focuses the composer; it never sends
+       for them).
      NOT in scope: Day 0 welcome mail — BLOCKED on Shawn's welcome-worker
      merge (his hand) + welcome wiring; nothing faked. fx53-cleanup NOT merged. -->
 <style id="fx54">
@@ -26241,6 +26245,11 @@ document.addEventListener('pointerdown', function(ev){
       if(st && !st.hit && (st.coverInMid || st.coverInRail)){
         fx54StandDown(st);
         ev.preventDefault(); ev.stopPropagation(); ev.stopImmediatePropagation();
+        /* the citizen's intent was to write: with the sheet down, put the
+           cursor in the composer so ONE tap still ends in typing. (For a
+           SEND-aimed tap we focus the composer too — never send for them.) */
+        var b = document.querySelector('#nmMsgBody');
+        if(b) setTimeout(function(){ try{ b.focus(); }catch(e){} }, 60);
         return;
       }
     }
