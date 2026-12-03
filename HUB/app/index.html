@@ -22600,5 +22600,19 @@ document.addEventListener('click', function(ev){
 .intel-board .rate-big-star{width:46px;height:46px;cursor:default}
 .intel-board .jewel:hover{ box-shadow:0 8px 14px rgba(0,0,0,.78),0 2px 3px rgba(0,0,0,.5),0 0 0 1px color-mix(in srgb,var(--jc) 55%, transparent),0 10px 22px -4px var(--jcg),0 0 22px var(--jcg); transform:translateY(-2px);   }
 </style>
+<style id="repair3-cover-css">
+/* REPAIR 3 (2026-12-03, Shawn eye-fail): the R23 composition restored.
+   The r50-cover override crushed the cover to 320px and left the profile
+   head standing in a black band below it. Now: the cover returns to its
+   designed height (16/9, capped at min(55vh,600px) — 420px on phone), the
+   profile head (points pill, photo ball, name + motto board) overlays the
+   cover's bottom edge, and the nine-button menu row sits directly under
+   the cover. No black blank band; nothing else moves. */
+#uhTop{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto}
+#uhTop>.ph-cover{grid-row:1;grid-column:1;height:auto!important}
+#uhTop>.ph-head{grid-row:1;grid-column:1;align-self:end;z-index:6;margin-top:0!important}
+#uhTop>.ph-actions-row{grid-row:2;grid-column:1}
+@media(max-width:807px){#uhTop>.ph-cover{height:420px!important}}
+</style>
 </body>
 </html>
