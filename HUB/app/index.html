@@ -19440,28 +19440,9 @@ try{
      and pauses the moment the citizen touches it. */
   var R37_TAB_FLOW=['#8e24aa','#0f52ba','#07925f','#d4a017','#c2410c','#d4a017'];
   window.r37TabFlow=R37_TAB_FLOW;
-  /* SWAP 6 (2026-12-03): colours are the Set's now — Naya_Code_Set__6 category
-     chips (char ~296,563). A tab the Set names takes its chip colour; a tab it
-     does not name takes the Set's own 8-colour cycle by position; never the
-     same colour twice in a row (Laws 3.2). --c/--cg are set inline per tab,
-     exactly as the Set sets them inline on each chip. */
-  var SET_TAB_COLORS={'The Intelligence':'#07925f','Your Tools':'#d4a017','Smart Connect':'#c2410c','The Ecosystem':'#c62828','Report':'#3f51b5','Vision':'#70307f','Design':'#5e166e','Proof':'#0f52ba','Ambassador':'#07925f','Start Here':'#d4a017','The Private Network':'#c2410c','Your Vault':'#c62828','The Private Network / Your Vault':'#c2410c'};
-  var SET_TAB_GLOW={'#07925f':'rgba(7,146,95,.72)','#d4a017':'rgba(212,160,23,.72)','#c2410c':'rgba(194,65,12,.72)','#c62828':'rgba(198,40,40,.72)','#3f51b5':'rgba(63,81,181,.72)','#70307f':'rgba(112,48,127,.72)','#5e166e':'rgba(94,22,110,.72)','#0f52ba':'rgba(15,82,186,.72)'};
-  var SET_TAB_CYCLE=['#07925f','#d4a017','#c2410c','#c62828','#3f51b5','#70307f','#5e166e','#0f52ba'];
   function paintSmartTabs(){
     var tabs=document.querySelectorAll('.smart-tab');
-    var prev=null;
-    for(var i=0;i<tabs.length;i++){
-      var lab=tabs[i].querySelector('.sn-label');
-      var name=lab?lab.textContent.trim():'';
-      var c=SET_TAB_COLORS[name]||SET_TAB_CYCLE[i%SET_TAB_CYCLE.length];
-      var guard=0;
-      while(c===prev&&guard<8){ c=SET_TAB_CYCLE[(SET_TAB_CYCLE.indexOf(c)+1)%SET_TAB_CYCLE.length]; guard++; }
-      prev=c;
-      tabs[i].style.setProperty('--tc', c);
-      tabs[i].style.setProperty('--c', c);
-      tabs[i].style.setProperty('--cg', SET_TAB_GLOW[c]);
-    }
+    for(var i=0;i<tabs.length;i++) tabs[i].style.setProperty('--tc', R37_TAB_FLOW[i%R37_TAB_FLOW.length]);
     return tabs.length;
   }
   window.r37PaintSmartTabs=paintSmartTabs;
@@ -22473,20 +22454,6 @@ document.addEventListener('click', function(ev){
   .notif-bar .notif-lbl{font-size:10.5px!important;transform:none!important;letter-spacing:.02em!important;}
   .notif-bar .notif-row{gap:4px!important;}
 }
-</style>
-
-<style id="swap6-tabs-css">
-/* SWAP 6 — Smart Tabs -> the Set's category chips (Naya_Code_Set__6.html).
-   Kit .btnset .pill declarations harvested verbatim (offsets 151081, 151723,
-   152040, 238388), re-scoped .btnset .pill -> .smart-tabs .smart-tab:not(.add-tab)
-   (the Swap 2/3 re-scoping method). --c/--cg arrive inline per tab from
-   paintSmartTabs, as the Set sets them inline on each chip. The active tab
-   wears the Kit hover (lit) declarations. min-height:0!important neutralizes
-   the r50-era 52px override above so the Kit padding governs, as in the Set. */
-.smart-tabs .smart-tab:not(.add-tab){--c:#fff; --cg:rgba(255,255,255,.45); display:inline-flex; align-items:center; justify-content:center; gap:10px; cursor:pointer; background:linear-gradient(180deg, #121218 0%, #0a0a0e 48%, #050607 100%)!important; color:#fff; border:1.5px solid var(--c)!important; border-radius:999px; padding:10px 24px!important; font-size:17px; letter-spacing:.06em; box-shadow:0 10px 20px rgba(0,0,0,.8),0 0 20px var(--cg), inset 0 1px 0 rgba(255,255,255,.30), inset 0 -8px 14px rgba(0,0,0,.55)!important; transition:transform .25s ease,box-shadow .25s ease; text-shadow:0 2px 0 rgba(0,0,0,.85); text-decoration:none; min-height:0!important; line-height:1.25}
-.smart-tabs .smart-tab:not(.add-tab):hover,.smart-tabs .smart-tab:not(.add-tab):focus-visible{transform:translateY(-3px); outline:none; background:linear-gradient(180deg, #16161e 0%, #0c0c11 48%, #050607 100%)!important; box-shadow:0 16px 26px rgba(0,0,0,.85),0 0 38px var(--cg),0 0 78px var(--cg), inset 0 1px 0 rgba(255,255,255,.34), inset 0 -8px 14px rgba(0,0,0,.55)!important}
-.smart-tabs .smart-tab.active:not(.add-tab){background:linear-gradient(180deg, #16161e 0%, #0c0c11 48%, #050607 100%)!important; box-shadow:0 16px 26px rgba(0,0,0,.85),0 0 38px var(--cg),0 0 78px var(--cg), inset 0 1px 0 rgba(255,255,255,.34), inset 0 -8px 14px rgba(0,0,0,.55)!important}
-.smart-tabs .smart-tab:not(.add-tab):active{transform:scale(.97)}
 </style>
 </body>
 </html>
