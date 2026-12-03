@@ -6366,14 +6366,15 @@ window.__reportsFix23 = true;
    (2) FOLD FIT — all 7 day cards inside 390×844 at first paint, and the
        TODAY badge clear of the digit tile. Cards were 218px tall
        (checker-r1 part 1: rows at y157/387/617, 7th card bottom 1065).
-       This seam compacts the card's own parts — icon 64→40px, gaps
-       8→4px, padding 14→8px, counts on one line — target card ≈148px,
-       4 rows + head inside the fold. No part removed, no text shrunk
-       below the law (counts are tile furniture, kept at 17px floor via
-       the base rules; no new text size is set here).
+       This seam compacts the card's own parts — icon 64→36px, gaps
+       8→4px, padding 14→8px, counts on one line, short/name line-heights
+       tightened — measured card 218→170px in v1, less in v2; 4 rows +
+       head inside the fold (v1: 7th card bottom 837 of 844). No part
+       removed, no text shrunk below the law (no font-size is set here).
        The TODAY badge moves from bottom-centre (across the digit
-       tile's bottom edge) to the card's top-right corner, clear of
-       every tile and glyph.
+       tile's bottom edge) to the card's top-right corner, and the
+       today card gains top padding so the badge also clears the day
+       icon (v1 probe caught the corner badge touching the icon).
    (3) N-ORB — the section board's N sat at top:-58px with a 36px orb,
        floating wholly above the board and reading half-clipped at the
        slide frame's top edge. It now sits INSIDE the board (top:10px),
@@ -6386,18 +6387,33 @@ window.__reportsFix23 = true;
 /* --- (2) FOLD FIT: compact day cards on the days board --- */
 #screen-days .fx24-days-compact .rp-day{min-height:0!important;padding:8px 6px!important;gap:4px!important;}
 #screen-days .rp-day{gap:4px!important;padding:8px 6px!important;}
-#screen-days .rp-day .rp-day-ic{width:40px!important;height:40px!important;flex:0 0 40px!important;}
-#screen-days .rp-day .rp-day-ic-img{width:40px!important;height:40px!important;}
+#screen-days .rp-day .rp-day-ic{width:36px!important;height:36px!important;flex:0 0 36px!important;}
+#screen-days .rp-day .rp-day-ic-img{width:36px!important;height:36px!important;}
+#screen-days .rp-day .rp-day-short{padding:0 8px!important;line-height:1.2!important;}
+#screen-days .rp-day .rp-day-name{line-height:1.05!important;}
 #screen-days .rp-day-counts{display:flex!important;flex-direction:row!important;gap:6px!important;justify-content:center!important;}
 #screen-days .fx23-days-body{padding:8px 16px 12px!important;gap:8px!important;}
 #screen-days .fx23-days-head{padding:0 8px 0!important;}
 #screen-days .rp-week-row{gap:8px!important;}
 
-/* --- (2b) TODAY badge: top-right corner, clear of the digit tile --- */
+/* --- (2b) TODAY badge: top-right corner, clear of the digit tile AND
+       clear of the day icon. Maker probe v1 measured the corner badge
+       (top:8, ~85px wide on a 154px card) overlapping the centred icon
+       (icon y = card top + 8). The today card therefore gains top room
+       (padding-top 36px): badge occupies y 8–34, the icon starts at
+       y 36 — clear by measurement, and the fold still fits because the
+       compaction above saves more per row than the today row gains. --- */
 #screen-days .rp-day.is-today::after,#screen-days .rp-day.fx23-today::after{bottom:auto!important;top:8px!important;left:auto!important;right:8px!important;transform:none!important;}
+#screen-days .rp-day.is-today,#screen-days .rp-day.fx23-today{padding-top:36px!important;}
 
-/* --- (3) N-ORB inside the board, label clear by padding --- */
-#screen-slide .rp5-sec-board{padding-top:58px!important;}
+/* --- (3) N-ORB inside the board, label clear by padding ---
+       Maker probe v1: orb inside the board (no longer clipped) but the
+       label glyphs sat 4px under the orb's bottom (glyph top = board
+       top + 43 against 58px padding — the board's first flow content
+       rides above the padding line). Padding grows to 76px so the
+       glyph range clears the orb bottom by double digits; the checker
+       re-measures the glyph range, per I7. --- */
+#screen-slide .rp5-sec-board{padding-top:76px!important;}
 #screen-slide .rp5-sec-n{top:10px!important;}
 #screen-slide .rp5-sec-label{margin-top:0!important;}
 </style>
