@@ -25527,6 +25527,19 @@ try{window.__fx51={version:'fix51-20261201',
   background-size:auto,auto,12px 12px,12px 12px,12px 12px,12px 12px,auto,auto;
   border:1.5px solid color-mix(in srgb,var(--c,#5e166e) 68%, #fff 14%) !important;
 }
+
+/* ===== THE ORGANIZING LAW — the contacts panel (Shawn, 2026-12-02 ~18:18 MST) =====
+   "What it'll always just show you is your highest percentage connections at
+   the top, and then you can search for people. But it won't scroll. It won't
+   hold them all." The renderer already sorts match % descending; the defect
+   was the panel hard-stacking EVERY contact into an endless column — the
+   layering mess of his eye-report. The panel now shows the top five cards
+   only and cannot scroll; everyone else lives in the Smart Lists tab,
+   organized by the Auto Organizer (the fx23 lists view, untouched). Search
+   re-renders the same short list — top matches, never the whole roll. */
+#nmLikeMindsList .pc-card:nth-of-type(n+6),
+#hubPeopleList .pc-card:nth-of-type(n+6){ display:none !important; }
+#nmLikeMindsList, #hubPeopleList{ overflow:hidden !important; }
 </style>
 
 </body></html>
