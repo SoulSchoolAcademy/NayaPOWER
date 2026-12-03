@@ -1609,7 +1609,7 @@ body > .naya-frame, body > .frame-light{z-index:-1}
   var top = h('header','naya-topbar');
   var leftCluster = h('div','naya-left-cluster');
   var hubBack = h('a','naya-hub-back','\u2190 Hub');
-  hubBack.href = 'https://nayanet.live/#/hub/feed';
+  hubBack.href = 'https://nayanet.app/hub#/hub';
   hubBack.setAttribute('aria-label','Back to the Hub');
   var leftBtn = h('button','naya-corner-btn'); leftBtn.innerHTML = PLUS;
   leftBtn.setAttribute('aria-label','Open rooms menu'); leftBtn.setAttribute('aria-expanded','false');
@@ -1617,7 +1617,7 @@ body > .naya-frame, body > .frame-light{z-index:-1}
   var brand = h('button','naya-brand');
   brand.setAttribute('aria-label','NayaNET — back to the Hub');
   brand.innerHTML = '<img class="naya-brand-img" src="' + NAYA_LOGO + '" alt="" onerror="this.style.display=\'none\';this.parentElement.classList.add(\'sp-logo-fallback\')"><span class="naya-brand-text"><b>NAYANET</b></span>';
-  brand.addEventListener('click', function(){ closeDrawers(); location.href = 'https://nayanet.live/#/hub/feed'; });
+  brand.addEventListener('click', function(){ closeDrawers(); location.href = 'https://nayanet.app/hub#/hub'; });
   var rightBtn = h('button','naya-corner-btn'); rightBtn.innerHTML = PLUS;
   rightBtn.setAttribute('aria-label','Open NayaNET menu'); rightBtn.setAttribute('aria-expanded','false');
   leftCluster.appendChild(hubBack); leftCluster.appendChild(leftBtn);
