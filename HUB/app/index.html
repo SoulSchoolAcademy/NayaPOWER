@@ -22320,9 +22320,22 @@ a.open-link .ball.dot{margin-top:0}
   }
   function showPrompt(){
     if(isInstalled()) return;
+    /* REPAIR 5 (2026-12-03, Shawn eye-fail): the flat #hliPrompt card is
+       RETIRED. The offer presents through the approved NayaInstall prompt
+       (Shawn 2026-10-20 — the pro card with the N logo, .primo button and
+       platform steps, already in this build). Same behaviour rules: first
+       Hub entry per device, keeps offering until installed, never again
+       once installed; Settings always carries the control (row below). */
+    if(window.NayaInstall && typeof window.NayaInstall.show==='function'){
+      try{ if(window.NayaInstall.isInstalled && window.NayaInstall.isInstalled()) return; }catch(e){}
+      window.NayaInstall.show(); shownThisView=true; return;
+    }
     var d=buildPrompt(); d.hidden=false; shownThisView=true;
   }
-  function hidePrompt(){ if(promptEl) promptEl.hidden=true; }
+  function hidePrompt(){
+    if(promptEl) promptEl.hidden=true;
+    var o=document.getElementById('naya-install-overlay'); if(o) o.style.display='none';
+  }
   function seatSettingsRow(){
     try{
     var frame=document.getElementById('uhRoomFrame');
