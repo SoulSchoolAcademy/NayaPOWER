@@ -4875,5 +4875,70 @@ window.__cloneReport = function () { return window.__cloneState; };
 })();
 
 </script>
+<script>
+/* SETFIX1 — THE INITIAL LAW on the citizen's own page (Set lane round 3, 2026-12-03).
+   Appended seam, in place: base = the filed clone bytes verbatim; strip this seam
+   and the base returns byte for byte.
+   THE DEFECT: applyCitizen set the cover name and saying from the Vault record,
+   but no initial ball for the citizen existed anywhere on the page — the only
+   lettered orb was the brand N. The Initial Law (Shawn, restated 2026-12-03):
+   the citizen's first initial IS their picture until they put a photo in — the
+   exact Official N construction, only the letter changed, colour by the
+   Official file's spectrum, one identical unit in profile, by the cover, in
+   DMs, in mail, in messenger.
+   THE FIX: after applyCitizen runs, build the citizen's initial ball with the
+   page's OWN orb builder (fillOrb / orbHTML — the living N construction already
+   on this page) and seat it in the cover text column directly above the name
+   line (the Code Set arrangement: name underneath the initial ball).
+   Colour: Official_N__1-4.html SPECTRUM verbatim, alphabet index % 7, painted
+   as --accent + --glow exactly as the Official builder paints; S takes the
+   nb-s class (indigo, locked) and is never painted — same as the Official
+   file and as Settings fx15. */
+(function () {
+  'use strict';
+  var SPECTRUM = [
+    ['#8e24aa', 'rgba(142,36,170,.55)'], ['#3f51b5', 'rgba(63,81,181,.55)'],
+    ['#0e7490', 'rgba(14,116,144,.55)'], ['#07925f', 'rgba(7,146,95,.55)'],
+    ['#d4a017', 'rgba(212,160,23,.55)'], ['#c2410c', 'rgba(194,65,12,.55)'],
+    ['#c62828', 'rgba(198,40,40,.55)']];
+  function colourFor(ch) {
+    if (ch === 'S') return null; /* S is the locked indigo proof — nb-s CSS, never painted. */
+    var i = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.indexOf(ch);
+    if (i < 0) return null;
+    return SPECTRUM[i % 7];
+  }
+  function place(name) {
+    try {
+      if (!name || typeof fillOrb !== 'function') return;
+      var host = document.querySelector('#screen-cover .pm-cover-text');
+      if (!host || host.querySelector('.citizen-init')) return;
+      var ch = String(name).trim().charAt(0).toUpperCase();
+      if (!ch || 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.indexOf(ch) < 0) return;
+      var sp = document.createElement('span');
+      sp.className = 'orb nb-official citizen-init' + (ch === 'S' ? ' nb-s' : '');
+      sp.style.setProperty('--s', '84px');
+      sp.style.margin = '0 auto 10px';
+      fillOrb(sp, '<span class="n-letter">' + ch + '</span>');
+      var col = colourFor(ch);
+      if (col) { sp.style.setProperty('--accent', col[0]); sp.style.setProperty('--glow', col[1]); }
+      var cap = host.querySelector('.pm-cap') || host.querySelector('.station');
+      if (cap) host.insertBefore(sp, cap); else host.appendChild(sp);
+      window.__setfix1 = { placed: ch, colour: col ? col[0] : 'nb-s indigo (locked)' };
+    } catch (e) {}
+  }
+  var orig = window.applyCitizen;
+  if (typeof orig === 'function' && !orig.__setfix1Wrapped) {
+    var wrapped = function (m, alias) {
+      var r = orig.apply(this, arguments);
+      try { if (m && m.name) place(m.name); } catch (e) {}
+      return r;
+    };
+    wrapped.__setfix1Wrapped = true;
+    window.applyCitizen = wrapped;
+  }
+  window.__setfix1Place = place;
+})();
+</script>
+
 </body>
 </html>
