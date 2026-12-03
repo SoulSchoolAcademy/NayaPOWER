@@ -22955,7 +22955,7 @@ document.addEventListener('click', function(ev){
     var photo = '';
     if (img) {
       var s = img.getAttribute('src') || '';
-      if (s && s.length > 80 && s.indexOf('data:image/svg') !== 0 && !/\.svg($|\?)/i.test(s)) photo = s;
+      if (s && s.length > 80 && s.indexOf('svg') === -1) photo = s;
     }
     var nameEl = document.getElementById('pname');
     var nm = nameEl ? (nameEl.textContent || '').trim() : '';
