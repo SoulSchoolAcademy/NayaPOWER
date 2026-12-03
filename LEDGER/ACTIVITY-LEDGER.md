@@ -2,7 +2,7 @@
 
 **"Don't tell me, show me."** Every row below is a verified action with its receipt and evidence — not a claim, a record.
 
-_Last updated: 2026-12-03 06:31 UTC_ | Data stream: `activity-ledger.jsonl` (machine-readable — feeds the future smart ledger / hub via the GitHub App)
+_Last updated: 2026-12-03 07:12 UTC_ | Data stream: `activity-ledger.jsonl` (machine-readable — feeds the future smart ledger / hub via the GitHub App)
 
 ## The Teams
 
@@ -64118,6 +64118,12 @@ _Last updated: 2026-12-03 06:31 UTC_ | Data stream: `activity-ledger.jsonl` (mac
 **Task:** t0780: second-seat review of the DEMOTE verdict (CONFIRM with conditions)
 
 **Evidence:** ACCEPTED. Artifacts verified from live bytes before scoring: branch naya/demote-falsified-t0762 head 4c29f34197a436da8c628da150f319ff8fe26037 byte-exact on the GitHub remote (git ls-remote); verdict file hidden_files/demote-second-review-t0780-lane1.md sha256 byte-exact (b5840fc1...f4ccf4d); verdict-under-review lane-8/verdict-falsified-at-retrieve
+
+### ✅ gate-stall-20261203-0707 — Team 0, Team Naya Scorer (?) — 9.0/10 [VERIFIED]
+
+**Task:** Gate-stall sweep 20261203-0707: 31 queued briefs evaluated, 30 script-attempted, all refused (29x exit 7 parent-authorship, 2x exit 2 routing bar), 0 claimed
+
+**Evidence:** FRESH (filed 07:07Z, scored this tick; single unscored receipt, backlog now 0 of 2632). VERIFIED first-hand this tick: receipt exists; claim-sweep log brief-queue/claim-sweep-20261202-2303.log exists and SHA-256 matches the receipt exactly (059475dd...4039a); log holds 30 script-attempted rows (28 exit 7 + 2 exit 2) plus 1 skipped on its own writte
 
 ### ✅ gate-stall-20261203-0604 — Team 0, Team Naya Scorer (?) — 9.0/10 [VERIFIED]
 
