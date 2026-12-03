@@ -22641,7 +22641,7 @@ document.addEventListener('click', function(ev){
    which the seam's classes pick up. The old .ico chip retires. */
 .rail.left .nav-row.sub{margin-left:26px;width:calc(100% - 26px)}
 .rail.left .nav-row.sub .ball{--s:36px}
-.rail.left .nav-row.sub .ico{display:none!important}
+.rail.left .nav-row.sub .ico,.rail.left .nav-row.sub .jwrap{display:none!important}
 </style>
 <script id="hub-inplace-subrows">
 /* HUB IN-PLACE SWAP (a) 2026-12-03 — every dropdown sub-row in the left rail
@@ -22653,8 +22653,8 @@ document.addEventListener('click', function(ev){
 (function(){
   function dress(sub){
     if(!sub || sub.dataset.hiBall) return;
-    var ico = sub.querySelector('.ico');
-    var svg = ico ? ico.querySelector('svg') : null;
+    var holder = sub.querySelector('.jewel') || sub.querySelector('.ico');
+    var svg = holder ? holder.querySelector('svg') : null;
     var ball = document.createElement('span');
     ball.className = 'ball';
     ball.setAttribute('aria-hidden','true');
