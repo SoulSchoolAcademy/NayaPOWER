@@ -2698,7 +2698,7 @@ function renderTodos(){
    the same store that carries the kind, the answers and the note states.
    Levels: Admin · Work together · View only — the owner picks per person. */
 var SP_ACCESS_LEVELS=['Admin','Work together','View only'];
-var SP_MEMBER_LEVEL='Work together';
+var SP_MEMBER_LEVEL='View only';
 function renderPeople(){
   var wrap=document.getElementById('pj-people'); wrap.innerHTML='';
   var ownerRow=el('div','pj-row');
@@ -3328,8 +3328,8 @@ function spRenderStep(){
       b.addEventListener('click', function(){
         post('/project_members', {project_id:PID, member_ref:p.id, member_label:p.name, added_by:ME}).then(function(rows){
           S.members.push(rows[0]);
-          spPostIntelFor(PID, 'member-access:'+p.id, 'Access — '+p.name, 'Work together', 95).catch(function(){ return null; });
-          b.textContent=p.name+' ✓'; b.disabled=true; renderPeople(); renderHeader(); refreshNumbersOnly(); loadActivity(); spSetStatus(p.name+' added (Work together).');
+          spPostIntelFor(PID, 'member-access:'+p.id, 'Access — '+p.name, 'View only', 95).catch(function(){ return null; });
+          b.textContent=p.name+' ✓'; b.disabled=true; renderPeople(); renderHeader(); refreshNumbersOnly(); loadActivity(); spSetStatus(p.name+' added (View only).');
         }).catch(function(){ spSetStatus('That did not add — try again.'); });
       });
       pk.appendChild(b);
