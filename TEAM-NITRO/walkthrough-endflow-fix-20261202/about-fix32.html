@@ -1960,6 +1960,12 @@ h1,h2{font-family:"Marcellus",Georgia,serif;font-weight:400;color:#fff;margin:0}
     .floatnav .naya-btn{width:60px;height:46px;min-height:46px}
 }
 </style>
+<style id="team3-fix2-about">
+/* TEAM3 FIX2 — motto whole (U10): the cover saying wraps inside its own
+   band, above the door, clear of the medallion pillars and the frame. */
+.saying{position:relative;z-index:6;overflow-wrap:anywhere;white-space:normal;max-width:640px}
+.medallion{position:relative;z-index:1}
+</style>
 <style id="fix29-identity">
 /* fix29 — Identity board line typography (page tokens only: 19 reading / 17 label, white) */
 .identity-line{font-size:19px;line-height:1.6;color:#fff;text-align:center;margin:12px auto;max-width:700px}
@@ -2141,6 +2147,12 @@ function applyIdentity(m){
   var faith = n['faith'] || w[5]; if (faith) lines.push(['Faith', faith]);
   var fav = n['favourites'] || w[7]; if (fav) lines.push(['Favourites', fav]);
   var spt = n['sport-team']; if (spt) lines.push(['Sport \u00b7 Team', spt]);
+  /* TEAM3 FIX2 — benefit + skills join the Identity board: both are
+     collected by the walk and (FIELD-MAP) belong on About; they had
+     no rendered home here, so a fresh citizen's benefit and skills
+     never showed on About at all. */
+  var ben = w[19] || n['benefit']; if (ben) lines.push(['What is in it for me', ben]);
+  var skl = join(n['industry-skills'], n['skills']); if (skl) lines.push(['My skills', skl]);
   if (!lines.length) return false;
   host.innerHTML = '';
   lines.forEach(function(pair){
@@ -2164,6 +2176,12 @@ function applyCitizen(m, alias){
   if (alias) citizenAlias = alias;
   var nl = el('citizenName');
   if (nl) nl.innerHTML = citizenName + ' <span class="alias">@' + citizenAlias + '</span>';
+  /* TEAM3 FIX2 — the cover saying IS the citizen's motto, whole and
+     unclipped: it replaces the baked example, in quotes (Design Laws
+     §2.1), as wrapped centred text above the door — never a single
+     line running under the medallion. */
+  var sy = document.querySelector('.saying');
+  if (sy && m.byWalk[8]) { sy.textContent = '\u201c' + m.byWalk[8] + '\u201d'; changed = true; }
   try { if (applyIdentity(m)) changed = true; } catch(e){}
   if (changed) renderDeck();
 }
@@ -2494,6 +2512,7 @@ function fx15InitialColour(ch){
       var v = clean(fr.v); if (!v) return;
       if (fr.f === 'identity') { var o = tryJSON(v); if (o) { if (o.name) name = clean(o.name); } return; }
       if (/^skill\d+$/.test(fr.f)) { skills.push(v); F[fr.f] = v; return; }
+      if (fr.f === 'skillselse') { v.split(/[,\n;]+/).forEach(function(sv){ sv = clean(sv); if (sv && skills.indexOf(sv) < 0) skills.push(sv); }); return; }
       F[fr.f] = v;
     });
     Object.keys(Flow).forEach(function(k){ if (F[k] == null) F[k] = Flow[k]; });

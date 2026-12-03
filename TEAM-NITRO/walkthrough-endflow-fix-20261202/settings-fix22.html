@@ -3222,7 +3222,8 @@ function fx15InitialColour(ch){
   }
   var LABEL_FIELD = {
     'country': 'country', 'province or state': 'province', 'city': 'city',
-    'age group — never a specific age': 'age', 'what language do you dream in?': 'language'
+    'age group — never a specific age': 'age', 'what language do you dream in?': 'language',
+    'male or female': 'gender', 'ethnicity': 'ethnicity', 'faith': 'faith'
   };
   function parseLines(text, F) {
     String(text || '').split('\n').forEach(function (line) {
@@ -3234,7 +3235,7 @@ function fx15InitialColour(ch){
     });
   }
   function mapRows(rows, alias) {
-    var F = {}, name = '', idAlias = '', usefor = '';
+    var F = {}, name = '', idAlias = '', usefor = '', gift = '', connect = '', skillList = [];
     (rows || []).forEach(function (r) {
       var ib = String((r && r.ib_id) || '');
       var m = ib.match(/-F-([a-z0-9]+)$/i);
@@ -3243,6 +3244,8 @@ function fx15InitialColour(ch){
         var f = m[1].toLowerCase();
         if (!v) return;
         if (f === 'identity') { var o = tryJSON(v); if (o) { if (o.name) name = clean(o.name); if (o.alias) idAlias = clean(o.alias); } return; }
+        if (/^skill\d+$/.test(f)) { if (skillList.indexOf(v) < 0) skillList.push(v); if (F[f] == null) F[f] = v; return; }
+        if (f === 'skillselse') { v.split(/[,\n;]+/).forEach(function (sv) { sv = clean(sv); if (sv && skillList.indexOf(sv) < 0) skillList.push(sv); }); return; }
         if (F[f] == null) F[f] = v;
         return;
       }
@@ -3250,6 +3253,9 @@ function fx15InitialColour(ch){
       if (!v) return;
       if (t === 'where do you live?' || t === 'how old are you — and what language do you dream in?') { parseLines(r.nutshell, F); return; }
       if (t === 'what do you want to use naya for?') usefor = v;
+      if (t === 'what is your gift?') gift = v;
+      if (t === 'who do you want to connect with?') connect = v;
+      if (t === 'how do you describe yourself?') { parseLines(r.nutshell, F); if (F.gender == null && !/:/.test(v)) F.gender = v; }
     });
     var location = [F.country, F.province, F.city].filter(Boolean).join(' · ');
     var model = {
@@ -3257,6 +3263,9 @@ function fx15InitialColour(ch){
       country: F.country || '', province: F.province || '', city: F.city || '',
       location: location,
       age: F.age || '', language: F.language || '',
+      gender: F.gender || '', ethnicity: F.ethnicity || '',
+      skills: (skillList.length ? skillList.join(', ') : (F.skills || '')),
+      industry: F.industry || '', gift: gift, connect: connect,
       package: F.package || '', usefor: usefor
     };
     model.display = [
@@ -3265,6 +3274,11 @@ function fx15InitialColour(ch){
       { label: 'Location', value: model.location || UNSET },
       { label: 'Age group', value: model.age || UNSET },
       { label: 'Language', value: model.language || UNSET },
+      { label: 'Gender', value: model.gender || UNSET },
+      { label: 'Ethnicity', value: model.ethnicity || UNSET },
+      { label: 'Skills', value: model.skills || UNSET },
+      { label: 'Gift', value: model.gift || UNSET },
+      { label: 'Connect with', value: model.connect || UNSET },
       { label: 'Package', value: model.package || UNSET },
       { label: 'What you want to use Naya for', value: model.usefor || UNSET }
     ];

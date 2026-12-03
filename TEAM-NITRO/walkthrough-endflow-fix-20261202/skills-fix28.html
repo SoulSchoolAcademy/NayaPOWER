@@ -2484,6 +2484,7 @@ function fx15InitialColour(ch){
       var v = clean(fr.v); if (!v) return;
       if (fr.f === 'identity') { var o = tryJSON(v); if (o) { if (o.name) name = clean(o.name); } return; }
       if (/^skill\d+$/.test(fr.f)) { skills.push(v); F[fr.f] = v; return; }
+      if (fr.f === 'skillselse') { v.split(/[,\n;]+/).forEach(function(sv){ sv = clean(sv); if (sv && skills.indexOf(sv) < 0) skills.push(sv); }); return; }
       F[fr.f] = v;
     });
     Object.keys(Flow).forEach(function(k){ if (F[k] == null) F[k] = Flow[k]; });
