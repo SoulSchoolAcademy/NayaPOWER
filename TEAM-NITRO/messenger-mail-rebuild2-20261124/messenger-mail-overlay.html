@@ -15400,6 +15400,90 @@ body>.btnset#app{flex-shrink:1 !important;}
   .mail-stage .ml-panes{grid-template-rows:auto minmax(0,34dvh) minmax(0,1fr) !important;}
   .mail-stage .ml-list{max-height:none !important;}
 }
+
+/* 7 ─ E: the top bar — icon BESIDE the label, the pair centred together
+   (Shawn: not the icon stacked on top of the words). The phone block
+   turned the pills into column tiles; the pair sits in one row at
+   every width, same buttons, same jobs. */
+.ov-second-row .ml-qa-item{flex-direction:row !important;align-items:center !important;justify-content:center !important;gap:10px !important;}
+.ov-second-row .ml-qa-item .ml-qcount{margin-left:8px !important;}
+/* 8 ─ B3: the bar holds ONE size in every state. The second row always
+   spans the header's full width — in the state Shawn shot, the row was
+   crushed into the right corner ("COMP…" clipped at the edge). */
+#ovSecondRow{grid-column:1 / -1 !important;width:100% !important;box-sizing:border-box !important;}
+/* 9 ─ A: the message text is READING on an elevated inner board — never
+   an input. A base seam flattens every bubble paragraph into a flat
+   black box with a thin coloured outline (the input look). Two moves,
+   both the Code Set's own board construction:
+   (a) inside an .elevated-card — the real messages' inner board, jewel
+       plus text — the paragraph is plain reading text again; the card
+       is the board;
+   (b) a paragraph sitting directly in a bubble (the example
+       conversation) becomes the elevated inner board itself: the Code
+       Set .gboard-rboard background stack verbatim, its border rule
+       (color-mix of the board's own colour — here the bubble's --cc),
+       and its lit shadow. */
+.mail-stage .elevated-card p{background:transparent !important;border:0 !important;box-shadow:none !important;padding:0 !important;margin:0 !important;border-radius:0 !important;}
+#nmMsgList .nm-bubble > p{
+  background:
+    linear-gradient(180deg, #010102 0%, #040405 54px, rgba(4,4,6,.82) 92px, transparent 148px),
+    linear-gradient(135deg, rgba(255,255,255,.045) 0%, rgba(255,255,255,.008) 30%, transparent 54%, rgba(0,0,0,.45) 100%),
+    repeating-linear-gradient(45deg, rgba(255,255,255,.020) 0 1px, transparent 1px 6px),
+    repeating-linear-gradient(135deg, rgba(255,255,255,.016) 0 1px, transparent 1px 6px),
+    repeating-linear-gradient(45deg, rgba(0,0,0,.22) 0 1px, transparent 1px 6px),
+    repeating-linear-gradient(135deg, rgba(0,0,0,.20) 0 1px, transparent 1px 6px),
+    radial-gradient(900px 340px at 18% -40px, rgba(255,255,255,.03), transparent 62%),
+    linear-gradient(145deg,#222329 0%,#17181b 26%,#101114 48%,#0b0b0d 72%,#070708 88%,#040405 100%) !important;
+  background-size:auto,auto,12px 12px,12px 12px,12px 12px,12px 12px,auto,auto !important;
+  border:1.5px solid color-mix(in srgb, var(--cc,#7d00e6) 68%, #fff 14%) !important;
+  border-radius:18px !important;
+  box-shadow:0 0 0 1px rgba(0,0,0,.90),0 32px 48px -10px color-mix(in srgb, var(--cc,#7d00e6) 68%, transparent),0 22px 44px rgba(0,0,0,.88), inset 0 2px 0 rgba(255,255,255,.5), inset 0 -1px 0 rgba(0,0,0,.88) !important;
+  padding:14px 16px !important;
+  display:flex !important;gap:14px !important;align-items:flex-start !important;}
+/* 10 ─ A: shorter — the board hugs its words like a chat bubble, width
+    follows the message (the build's own 78% cap still bounds it), and
+    the sides stay: yours right, theirs left. */
+#nmMsgList .nm-bubble{width:fit-content !important;}
+#nmMsgList .nm-bubble.mine{margin-left:auto !important;}
+#nmMsgList .nm-bubble.theirs{margin-right:auto !important;}
+/* 11 ─ G: no feed furniture in mail or in a conversation — no Rate the
+    Intelligence on a letter, no Love/Like/Comment/Share row. The sweep
+    removes both from the DOM; this is the visual backstop. */
+.mail-stage .nm-reacts{display:none !important;}
+.mail-stage .elite-rate-slot{display:none !important;}
+/* 12 ─ D: the whole app sits on a graphite board. The Code Set
+    .theme-board background — the stack the presentation pass harvested
+    onto the panes — now on the stage itself; the flat black backdrop
+    goes. Black obsidian stays where it belongs: the balls and icons. */
+.mail-stage{
+  background:linear-gradient(180deg, #020203 0%, #050607 34px, rgba(5,6,7,.60) 58px, transparent 96px),
+    linear-gradient(135deg, rgba(255,255,255,.085) 0%, transparent 54%, rgba(0,0,0,.28) 100%),
+    repeating-linear-gradient(45deg, rgba(255,255,255,.058) 0 1px, transparent 1px 6px),
+    repeating-linear-gradient(135deg, rgba(255,255,255,.042) 0 1px, transparent 1px 6px),
+    repeating-linear-gradient(45deg, rgba(0,0,0,.29) 0 1px, transparent 1px 6px),
+    repeating-linear-gradient(135deg, rgba(0,0,0,.25) 0 1px, transparent 1px 6px),
+    linear-gradient(145deg,#383b41 0%,#2a2c30 28%,#202126 52%,#151619 78%,#0a0b0d 100%) !important;}
+/* 13 ─ D: the date/time line sits on its own graphite board (same
+    stack), and its digits become the build's own elevated digit tiles
+    (sweep-built, the card tiles' markup) at the build's small-tile
+    size (its .tiles-sm variant: 25px wide, 1.5px border, 7px radius). */
+.fx15-head-today{
+  background:linear-gradient(180deg, #020203 0%, #050607 34px, rgba(5,6,7,.60) 58px, transparent 96px),
+    linear-gradient(135deg, rgba(255,255,255,.085) 0%, transparent 54%, rgba(0,0,0,.28) 100%),
+    repeating-linear-gradient(45deg, rgba(255,255,255,.058) 0 1px, transparent 1px 6px),
+    repeating-linear-gradient(135deg, rgba(255,255,255,.042) 0 1px, transparent 1px 6px),
+    repeating-linear-gradient(45deg, rgba(0,0,0,.29) 0 1px, transparent 1px 6px),
+    repeating-linear-gradient(135deg, rgba(0,0,0,.25) 0 1px, transparent 1px 6px),
+    linear-gradient(145deg,#383b41 0%,#2a2c30 28%,#202126 52%,#151619 78%,#0a0b0d 100%);
+  border:1.5px solid rgba(255,255,255,.16);border-radius:14px;padding:8px 12px;
+  display:inline-flex !important;align-items:center;gap:2px;flex-wrap:wrap;opacity:1 !important;}
+.fx15-head-today .tile{width:25px;border-width:1.5px;border-radius:7px;box-shadow:0 5px 10px rgba(0,0,0,.8),0 0 12px var(--cg), inset 0 1px 0 rgba(255,255,255,.35);}
+.fx15-head-today .tile .cap{height:5px;}
+.fx15-head-today .tile .num{height:29px;line-height:29px;font-size:17px;}
+/* 14 ─ B4: the gold-ringed button is the pin (pin this conversation) —
+    a named job. It sits INSIDE the header's action row, flexed with
+    its neighbours, never half-clipped at the board's edge. */
+#nmReader .nm-reader-head [data-nm-pin-conv]{position:relative !important;flex:none !important;margin-left:8px !important;}
 </style>
 <script id="default-view-20261204-js">
 /* ═══ DEFAULT VIEW — AUTO-OPEN THE MOST RECENT CONVERSATION (2026-12-04) ═══
@@ -15503,6 +15587,152 @@ body>.btnset#app{flex-shrink:1 !important;}
     run();
     if (settled || userPicked || tries > 55){ clearInterval(iv); }
   }, 600);
+})();
+
+/* ═══ ITEMS A–G — CHROME SWEEP (2026-12-04) ═══
+   Runs alongside the auto-open: keeps the furniture Shawn ruled out of
+   mail and conversations removed as views re-render (G), seats the
+   example conversation's inner jewel (A), brings member rows up to the
+   one card standard (C), builds the date/time line out of the build's
+   own digit tiles (D), and enforces the header rulings — one + per
+   corner (B1) and the Shawn-only SUPER ADMIN pill (B2). It writes
+   nothing to any store; it only ever touches presentation. */
+(function(){
+  'use strict';
+  function myAlias(){ try { return window.__eliteSessionAlias ? window.__eliteSessionAlias() : null; } catch(e){ return null; } }
+  /* G — the reaction row and the rate slot come out of the DOM. */
+  function stripFurniture(){
+    document.querySelectorAll('.mail-stage .nm-reacts, .mail-stage .elite-rate-slot').forEach(function(el){ el.remove(); });
+  }
+  /* B1 — one + per corner, never stacked: if a second visible + button
+     ever renders in the same corner (Shawn's shot showed two stacked at
+     top-left), the top bar's own stays and the duplicate goes. */
+  function dedupePlus(){
+    var found = [];
+    document.querySelectorAll('button, [role="button"]').forEach(function(el){
+      if ((el.textContent || '').trim() !== '+') return;
+      var r = el.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      if (r.left > 220 || r.top > 360) return;
+      if (getComputedStyle(el).display === 'none') return;
+      found.push(el);
+    });
+    if (found.length < 2) return;
+    var keep = null;
+    for (var i = 0; i < found.length; i++){ if (found[i].closest('.naya-topbar')){ keep = found[i]; break; } }
+    if (!keep) keep = found[0];
+    found.forEach(function(el){ if (el !== keep) el.style.display = 'none'; });
+  }
+  /* B2 — SUPER ADMIN is Shawn's only (his sealed identity). If a
+     non-admin session ever renders the pill, it comes out. */
+  function gateAdmin(){
+    var me = myAlias();
+    if (!me || me === 'shawn') return;
+    document.querySelectorAll('button, a, div, span').forEach(function(el){
+      if (el.children.length) return;
+      if ((el.textContent || '').trim() !== 'SUPER ADMIN') return;
+      var host = el.closest('button, a, [class*="admin"], [class*="pill"]') || el;
+      host.style.display = 'none';
+    });
+  }
+  /* A — the example conversation's elevated inner board carries its
+     jewel at the text line, the way the elevated card carries its own:
+     the build's own jewel unit, in the bubble's own colour. */
+  function jewelIn(){
+    document.querySelectorAll('#nmMsgList .nm-bubble > p').forEach(function(p){
+      if (p.querySelector('.jewel')) return;
+      if (!/\S/.test(p.textContent || '')) return;
+      var bub = p.closest('.nm-bubble');
+      var cc = bub ? (getComputedStyle(bub).getPropertyValue('--cc') || '').trim() : '';
+      var j = document.createElement('span');
+      j.className = 'jewel';
+      j.setAttribute('aria-hidden', 'true');
+      j.style.cssText = '--jc:' + (cc || '#7d00e6') + ';--jcg:color-mix(in srgb, ' + (cc || '#7d00e6') + ' 72%, transparent)';
+      p.insertBefore(j, p.firstChild);
+    });
+  }
+  /* C — one card standard. Member rows (the lesser construction:
+     lowercase name at the left, four acts, no connect) take the DM
+     card's construction: the name capitalised and CENTRED, and the
+     card's own five-ball row — cloned from a rendered card in this
+     same build, its balls re-pointed at the member. */
+  function memberCards(){
+    var src = document.querySelector('#nmLikeMindsList .theme-board.person .icons');
+    document.querySelectorAll('.fx13-member:not([data-dv-card]), .fx15-member:not([data-dv-card])').forEach(function(row){
+      row.setAttribute('data-dv-card', '1');
+      var nameEl = row.querySelector('[class*="name"]');
+      if (nameEl){ nameEl.style.textAlign = 'center'; nameEl.style.textTransform = 'capitalize'; nameEl.style.width = '100%'; }
+      if (!src) return;
+      var acts = row.querySelector('.fx13-acts, .fx15-member-acts, [class*="acts"]');
+      if (!acts) return;
+      var alias = row.getAttribute('data-alias') || row.getAttribute('data-pc-alias') || '';
+      if (!alias && nameEl) alias = (nameEl.textContent || '').split('\u2014')[0].trim().toLowerCase().replace(/\s+/g, '');
+      if (!alias) return;
+      var clone = src.cloneNode(true);
+      clone.querySelectorAll('[data-pc-alias]').forEach(function(b){ b.setAttribute('data-pc-alias', alias); });
+      acts.innerHTML = '';
+      Array.prototype.slice.call(clone.childNodes).forEach(function(nd){ acts.appendChild(nd); });
+      acts.classList.add('icons'); acts.classList.add('cc-five');
+      acts.style.display = 'flex'; acts.style.justifyContent = 'center'; acts.style.gap = '8px';
+    });
+  }
+  /* D — the date/time line, rebuilt from the build's own digit tiles:
+     same words the presentation clock writes (weekday, month, day,
+     year, then the time with seconds), date digits in the day's colour
+     (the header's own ◆), time digits in the tiles' white. The
+     presentation clock is stood down per element so it never paints
+     plain text over the tiles. */
+  function fmt(d){
+    var DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+    var MON = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    var h = d.getHours(), ap = h >= 12 ? 'PM' : 'AM', h12 = h % 12 || 12;
+    var p2 = function(n){ return String(n).padStart(2, '0'); };
+    return { date: DAYS[d.getDay()] + ', ' + MON[d.getMonth()] + ' ' + d.getDate() + ', ' + d.getFullYear(),
+             time: h12 + ':' + p2(d.getMinutes()) + ':' + p2(d.getSeconds()) + ' ' + ap };
+  }
+  function tileify(el){
+    if (el._dvTick) return;
+    if (el._presTick) { try { clearInterval(el._presTick); } catch(e){} }
+    el._presTick = 'dv';
+    var dia = el.querySelector('span');
+    var dayCol = dia ? getComputedStyle(dia)['color'] : '';
+    var render = function(){
+      if (!el.isConnected){ clearInterval(el._dvTick); el._dvTick = null; return; }
+      var f = fmt(new Date());
+      var full = f.date + ' \u00b7 ' + f.time;
+      if (el.getAttribute('data-dv-txt') === full) return;
+      el.setAttribute('data-dv-txt', full);
+      var keep = el.querySelector('span');
+      Array.prototype.slice.call(el.childNodes).forEach(function(nd){ if (nd !== keep) nd.remove(); });
+      [ { t: f.date, col: dayCol }, { t: ' \u00b7 ', col: '' }, { t: f.time, col: '' } ].forEach(function(part){
+        part.t.split('').forEach(function(ch){
+          if (/\d/.test(ch)){
+            var tile = document.createElement('span');
+            tile.className = 'tile d' + ch;
+            if (part.col){ tile.style.setProperty('--c', part.col); tile.style.setProperty('--cg', part.col); }
+            var cap = document.createElement('span'); cap.className = 'cap';
+            var num = document.createElement('span'); num.className = 'num'; num.textContent = ch;
+            tile.appendChild(cap); tile.appendChild(num);
+            el.appendChild(tile);
+          } else {
+            el.appendChild(document.createTextNode(ch));
+          }
+        });
+      });
+    };
+    render();
+    el._dvTick = setInterval(render, 1000);
+  }
+  var n = 0;
+  setInterval(function(){
+    n++;
+    stripFurniture();
+    jewelIn();
+    memberCards();
+    document.querySelectorAll('.fx15-head-today').forEach(tileify);
+    if (window.scrollY) window.scrollTo(0, 0);
+    if (n <= 15){ dedupePlus(); gateAdmin(); }
+  }, 1400);
 })();
 </script>
 
