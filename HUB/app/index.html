@@ -246,6 +246,13 @@ a { color: inherit; }
 ::-webkit-scrollbar-thumb { background: linear-gradient(135deg, rgba(255,255,255,.42), rgba(142,36,170,.6) 52%, rgba(142,36,170,.32)); border-radius: 8px; border: 1px solid rgba(255,255,255,.4); box-shadow: 0 0 12px rgba(142,36,170,.5), inset 0 1px 0 rgba(255,255,255,.55); }
 ::-webkit-scrollbar-thumb:hover { background: linear-gradient(135deg, rgba(255,255,255,.55), rgba(142,36,170,.75) 52%, rgba(142,36,170,.45)); border: 1px solid rgba(255,255,255,.55); box-shadow: 0 0 16px rgba(142,36,170,.65), inset 0 1px 0 rgba(255,255,255,.65); }
 .rail.left::-webkit-scrollbar-thumb, .rail.right::-webkit-scrollbar-thumb { background: linear-gradient(135deg, rgba(255,255,255,.42), rgba(142,36,170,.6) 52%, rgba(142,36,170,.32)); border-radius: 8px; border: 1px solid rgba(255,255,255,.4); box-shadow: 0 0 12px rgba(142,36,170,.5), inset 0 1px 0 rgba(255,255,255,.55); }
+/* CC-FIX 2026-12-04 (Shawn ~09:41 MST): the pale strip stuck at the right edge beside the Connect panel was the page scrollbar showing in the column the fixed rail cannot cover, plus the rail’s own pale scrollbar. The rail’s scrollbar is never drawn (the people list inside is the scroller); the list’s bar is slim and dark, inside the panel; and while the panel is open (not collapsed) the rail covers the edge column — nothing hangs off the side. */
+aside.rail.right{scrollbar-width:none;}
+aside.rail.right::-webkit-scrollbar{width:0;height:0;display:none;}
+#hubPeopleList{scrollbar-width:thin;scrollbar-color:#2c303c transparent;}
+#hubPeopleList::-webkit-scrollbar{width:6px;}
+#hubPeopleList::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#3b404d,#17181f);border:1px solid rgba(255,255,255,.16);box-shadow:none;}
+.shell:not(.rail-right-collapsed) aside.rail.right{right:-12px;}
 /* FIX-5c 2026-11-17: Firefox has no ::-webkit-scrollbar-*, so it gets the
    same Hub-purple thumb through scrollbar-color — inside @-moz-document,
    which Chromium ignores entirely, so the gradient above still paints
@@ -4654,7 +4661,7 @@ setInterval(function(){var bar=document.querySelector('.notif-bar');if(!bar)retu
   .person.peoplescope{display:flex;flex-direction:column;gap:10px;align-items:stretch;padding:14px 16px 12px}
   .person .person-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
   .person .who{display:flex;align-items:center;gap:10px}
-  .person .who .orb{--s:48px;cursor:pointer}
+  .person .who .orb{--s:60px;cursor:pointer}
   .person .nm{font-size:19px;font-weight:800;color:#fff}
   .person .pct-block{display:flex;align-items:center;gap:6px;flex:none}
   .person .pct-block .pct-sign{font-size:24px;font-weight:800;color:#fff;line-height:1}
@@ -4666,7 +4673,7 @@ setInterval(function(){var bar=document.querySelector('.notif-bar');if(!bar)retu
 /* r66 Hub-side GLUE (not harvested): the rail list is a max-height flex column; the harvested .theme-board carries overflow:hidden, which zeroes a flex item's automatic minimum height and lets the list squash each card (measured 39px tall in the maker probe vs ~134px in the source seat). flex:none restores the card's natural height — the same seat behaviour the old .pc-card (overflow visible) had. One rule, named. */
 #hubPeopleList .person{flex:none}
 /* r66 Hub-side GLUE 2 (not harvested): the Hub .orb layout box at --s:48px measures 126px wide (its orbit space sits in flow; maker-measured), while the source .orb box IS var(--s) — the source .person seat assumes a 48px box. Without this the invisible box pushes the .pct-block 15px past the rail card's right edge and the % sign clips (maker screenshot). The visible ball is already 48px; this seats its box at the source's 48px. */
-.peoplescope .who .orb{width:48px;height:48px;flex:none}
+.peoplescope .who .orb{width:60px;height:60px;flex:none}
 /* r66 Hub-side GLUE 3 (not harvested) — the rail seat is 272px wide; the source .person seat is 300px (gov .people max-width:300px). At source sizes the top row overflows the rail card by ~15px and the % sign clips (maker-measured; shorter names fit, longer names clip). This rail-only glue compresses the rail seat spacing (card side padding 16 -> 8, gaps 10/10/6/7 -> 2/4/0/0, saving ~41px) so BOTH the full name and the full percentage fit; the name yields with an ellipsis only as a last resort for names longer than any in the seed family — the percentage never yields. No harvested size changes: orb 48, tiles 46, sign 24, icons 42 all stand. */
 #hubPeopleList .person{padding:14px 8px 12px}
 #hubPeopleList .person .person-top{gap:2px}
@@ -21328,9 +21335,9 @@ window.R42 = {version:'r42', glideBlocked:function(){ return window.__r42GlideBl
 .person.peoplescope { padding: 14px 16px 14px; }
 .person.peoplescope .who { flex-direction: column; align-items: flex-start; gap: 8px; min-width: 0; }
 #hubPeopleList .person .nm, .person.peoplescope .nm {
-  font-family: "Marcellus", Georgia, serif; font-size: 21px; font-weight: 400;
+  font-family: "Marcellus", Georgia, serif; font-size: 24px; font-weight: 400; text-transform: capitalize;
   letter-spacing: .02em; color: #fff; min-width: 0; max-width: 100%;
-  text-shadow: 0 1px 0 rgba(255,255,255,.28), 0 2px 5px rgba(0,0,0,.85), 0 5px 16px var(--cg, rgba(255,255,255,.25));
+  text-shadow: 0 -1px 0 rgba(255,255,255,.40), 0 1px 1px rgba(255,255,255,.13), 0 3px 5px rgba(0,0,0,.92));
 }
 .person.peoplescope .icons { width: 100%; justify-content: space-between; margin-top: 14px; }
 #hubPeopleList .person .icons .pc-act-btn { width: 52px !important; height: 52px !important; min-width: 52px !important; min-height: 52px !important; padding: 0; flex: none; }
@@ -22168,7 +22175,7 @@ a.open-link .ball.dot{margin-top:0}
     .btnset .feature-sub{font-size:19px}
     .btnset .cb-add{padding:0 16px}
   }
-.person .who .orb{--s:48px;cursor:pointer}
+.person .who .orb{--s:60px;cursor:pointer}
 .ball84{display:grid;justify-items:center;gap:8px;background:none;border:none;cursor:pointer;padding:0;color:#fff}
 .ball84 .cap{font-size:17px;font-weight:800;letter-spacing:.06em}
 .ball84:active{transform:scale(.96)}
@@ -22687,7 +22694,7 @@ document.addEventListener('click', function(ev){
 /* HUB IN-PLACE SWAP (b) 2026-12-03 — the fx52b name row (the Code Set's
    corrected DM construction): the name sits UNDER the ball in .person-name.
    Rule verbatim from the checker-proven fx52b build. */
-.person .person-name{font-size:19px;font-weight:700;color:#ffffff}
+.person .person-name{font-size:19px;font-weight:700;color:#ffffff;text-align:center}
 </style>
 
 <style id="hub-inplace-linkrow-css">
@@ -25431,57 +25438,6 @@ load(); wrapView(); watchOrb();
     clearTimeout(st);
     st = setTimeout(function(){ if (Date.now() >= userHoldUntil) anchor = pickAnchor(); }, 350);
   }, { passive:true });
-})();
-</script>
-
-<style id="cc-hub-fix-css">
-/* CONTACT CARD / CONNECT PANEL — HUB SEAM (2026-12-04, Shawn ~09:35-09:41 MST).
-   (1) THE STRAY STRIP: the pale vertical strip stuck at the screen's right
-   edge beside the Connect panel was the page's own scrollbar showing in
-   the ~10px column the fixed rail cannot cover (fixed elements stop at
-   the scrollbar's edge), painted in the Hub's global pale-gradient
-   scrollbar style — plus the rail's own scrollbar in the same style.
-   Root fix: the rail's own scrollbar is never drawn (the people list
-   inside is the scroller; the rail still scrolls by wheel/touch), the
-   list's scrollbar becomes a slim dark in-panel bar, and while the panel
-   is open the rail is nudged 12px right (JS below) so it COVERS the page
-   scrollbar column — nothing hangs off the side; closed, nothing remains.
-   (2) THE RAIL CARD (same family treatment as the mail card): the orb
-   grows --s 48 -> 60px (+25%, box likewise) so the initial carries the
-   same visual weight as the % tile block (65px tall); the name is
-   featured — centred in its row, 24px, etched into the board, proper
-   case on display (the alias underneath is untouched). */
-aside.rail.right{scrollbar-width:none !important;}
-aside.rail.right::-webkit-scrollbar{width:0 !important;height:0 !important;display:none;}
-#hubPeopleList{scrollbar-width:thin;scrollbar-color:#2c303c transparent;}
-#hubPeopleList::-webkit-scrollbar{width:6px;}
-#hubPeopleList::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#3b404d,#17181f);border:1px solid rgba(255,255,255,.16);box-shadow:none;}
-aside.rail.right.cc-cover-edge{right:-12px !important;}
-#hubPeopleList .person .who .orb{--s:60px !important;width:60px !important;height:60px !important;}
-#hubPeopleList .person-name{text-align:center;}
-#hubPeopleList .person .nm{
-  font-size:24px !important;
-  text-transform:capitalize;
-  letter-spacing:.04em;
-  color:#ffffff;
-  text-shadow:0 -1px 0 rgba(255,255,255,.40), 0 1px 1px rgba(255,255,255,.13), 0 3px 5px rgba(0,0,0,.92);
-}
-</style>
-<script id="cc-hub-fix-js">
-/* While the Connect rail is open at the right edge, cover the page
-   scrollbar column (see the CSS note above). A light watcher: when the
-   rail leaves the edge or collapses, the class comes off and the page is
-   exactly as it was. */
-(function(){
-  function tick(){
-    var rail = document.querySelector('aside.rail.right');
-    if (!rail) return;
-    var r = rail.getBoundingClientRect();
-    var open = r.width > 40 && r.left < innerWidth && r.right > innerWidth - 26;
-    rail.classList.toggle('cc-cover-edge', open);
-  }
-  setInterval(tick, 700);
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tick); else tick();
 })();
 </script>
 
