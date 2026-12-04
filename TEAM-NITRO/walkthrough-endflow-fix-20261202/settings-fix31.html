@@ -3904,8 +3904,57 @@ function fx15InitialColour(ch){
     }).then(function (rows2) {
       var vals2 = parseValues(rows2), v = vals2['link' + slot.n] || {};
       st.values = vals2;
-      done(v.url === url && (slot.preset ? true : v.name === name));
+      var okSave = v.url === url && (slot.preset ? true : v.name === name);
+      if (okSave) projectSlot(slot, name, url); /* LINKS WIRING 2026-12-04 \u2014 the same save also lands the slot in smart_links (Hub row + Dashboard) */
+      done(okSave);
     }).catch(function (e) { st.error = String(e && e.message || e); done(false); });
+  }
+
+  /* LINKS WIRING 2026-12-04 \u2014 THE SMART LINK PROJECTION (Settings side). The Vault rows this seam writes are the citizen's record; the Hub row under Change cover and the Dashboard's Smart Link board read the smart_links table. A verified slot save ALSO projects the slot into smart_links through the system's one sanctioned write \u2014 the claim endpoint (POST https://nayanet.app/api/smart-links/claim), an upsert: a name the citizen already holds updates its address in place; a fresh name inserts and its route is minted by the route reconciler. Same contract as the walkthrough's projection seam: name order per slot = remembered name -> slug of the citizen's label -> <alias>-<label slug> -> <alias>-<slot token> (slot tokens link1\u2026link6, shared with the walk, so both surfaces converge on one row); the citizen's own rows are read back first and a held row whose name is a candidate \u2014 or whose address already equals this slot's \u2014 is adopted as this slot's row; a name remembered for a different slot is never reused. A 503 is the endpoint asking to claim once more \u2014 retried twice, spaced. */
+  function linkSlugS(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 63).replace(/-+$/, ''); }
+  function projectSlot(slot, name, url, tries) {
+    try {
+      var citizen = st.alias; if (!citizen || !url) return;
+      var token = 'link' + slot.n;
+      var target = url;
+      var storeKey = 'naya_link_slugs_v1:' + citizen;
+      var map = {};
+      try { map = JSON.parse(localStorage.getItem(storeKey) || '{}') || {}; } catch (e) {}
+      var takenByOther = {};
+      Object.keys(map).forEach(function (k) { if (k !== token && map[k]) takenByOther[map[k]] = true; });
+      var cands = [];
+      var push = function (c) { if (c && !takenByOther[c] && cands.indexOf(c) < 0) cands.push(c); };
+      push(map[token]);
+      push(linkSlugS(name || token));
+      push(linkSlugS(citizen + '-' + (name || token)));
+      push(linkSlugS(citizen + '-' + token));
+      if (!cands.length) return;
+      var remember = function (nm) {
+        map[token] = nm;
+        try { localStorage.setItem(storeKey, JSON.stringify(map)); } catch (e) {}
+        window.__linkClaim = window.__linkClaim || {};
+        window.__linkClaim[token] = { name: nm, target_url: target, at: new Date().toISOString() };
+      };
+      var claim = function (i) {
+        if (i >= cands.length) return;
+        fetch('https://nayanet.app/api/smart-links/claim', { method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true, body: JSON.stringify({ owner_alias: citizen, name: cands[i], target_url: target }) }).then(function (r) {
+          if (r.status === 200) { remember(cands[i]); return; }
+          if (r.status === 409) { claim(i + 1); return; }
+          if (r.status === 503 && (tries || 0) < 2) { setTimeout(function () { projectSlot(slot, name, url, (tries || 0) + 1); }, 6000); return; }
+        }).catch(function () {
+          if ((tries || 0) < 2) setTimeout(function () { projectSlot(slot, name, url, (tries || 0) + 1); }, 6000);
+        });
+      };
+      fetch(CFG.url + '/rest/v1/smart_links?owner_alias=eq.' + encodeURIComponent(citizen) + '&select=name,target_url', { headers: hh(), cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; })
+        .then(function (rows) {
+          var adopted = null;
+          (rows || []).forEach(function (row) { if (row && row.name && !takenByOther[row.name] && cands.indexOf(row.name) >= 0) adopted = row.name; });
+          if (!adopted) (rows || []).forEach(function (row) { if (row && row.name && !takenByOther[row.name] && row.target_url === target) adopted = row.name; });
+          if (adopted) cands = [adopted].concat(cands.filter(function (c) { return c !== adopted; }));
+          claim(0);
+        }).catch(function () { claim(0); });
+    } catch (e) {}
   }
 
   function ensureStyle() {
