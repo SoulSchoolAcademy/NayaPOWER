@@ -14669,8 +14669,12 @@ button::after,.nm-btn::after{display:none!important;animation:none!important}
       repeating-linear-gradient(45deg, rgba(0,0,0,.29) 0 1px, transparent 1px 6px),
       repeating-linear-gradient(135deg, rgba(0,0,0,.25) 0 1px, transparent 1px 6px),
       linear-gradient(145deg,#383b41 0%,#2a2c30 28%,#202126 52%,#151619 78%,#0a0b0d 100%)!important}
-/* D7 — the reader sits IN its grid column: no takeover overlap, no clipped rail */
-.mail-stage .ml-panes>.ml-read.gboard-note{width:auto!important;margin-left:0!important;left:auto!important}
+/* D7 — the reader sits IN its grid column: no takeover overlap, no clipped rail.
+   width:100% of the grid area (proven by probe: auto sizes to fit-content and
+   overflows the frame; 100% lands the board inside its column) */
+.mail-stage .ml-panes>.ml-read.gboard-note{width:100%!important;margin-left:0!important;left:auto!important}
+/* D7c — message boards never take the feed's full-bleed treatment inside mail */
+.mail-stage .nm-bubble.gboard-note{margin-left:0!important;margin-right:0!important;padding-left:20px;padding-right:20px}
 /* D7b — grid children may shrink: the reader's min-content must not push the
    1fr track past the frame (the board was still clipped at the right edge) */
 .mail-stage .ml-panes>*{min-width:0!important}
