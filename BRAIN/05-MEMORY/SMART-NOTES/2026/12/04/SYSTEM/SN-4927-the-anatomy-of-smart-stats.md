@@ -4,9 +4,9 @@
 
 ## In a Nutshell
 
-- The Ledger is the data, the Stats are the picture — Smart Stats (the Smart Dashboard, both names the same thing) is where a citizen sees their numbers: the gauge, their points, their links' clicks, their standing. Money means joins only.
+- The Ledger is the data, the Stats are the picture — Smart Stats (the Smart Dashboard, both names the same thing) is where a citizen sees their numbers: the gauge, their points, their links' clicks and joins, their standing. Money means joins only.
 - The own-numbers fix is live (2026-12-04): the page reads the alias in its own address — a fresh citizen sees their true 0 / 0 / 0, never another record's numbers.
-- Honest state, 2026-12-04: fix35 live and checker-passed; the live-Ledger reading rides the Ledger wiring frontier, and the Leaderboard button is specified, not built.
+- Honest state, 2026-12-04: fix35 live and checker-passed; a Leaderboard board was built today on the Dashboard side while the live database still holds no leaderboard object — its numbers are computed from the source tables, exactly as the board itself states.
 
 ## Hook
 
@@ -45,11 +45,11 @@ Smart Stats reads three sources: the **Smart Ledger** (points and standing — i
 
 - **Built and live:** fix35 at dashboard.nayanet.app — real-object orbs, digit tiles inside their orbs, no collisions at phone or desktop (independent checker PASS 8/10 on the build). The **own-numbers fix is live** (2026-12-04): the page reads its own address's alias; a fresh citizen's true zeros render; the second leak found in the same path (a cache seeding visitors with the flagship's numbers) was sealed in the same fix.
 - **Partial:** the Dashboard's settled numbers still come through a cache/snapshot path rather than reading the Ledger's live balance function (`naya_points_balance`, built today) — because **the Ledger as one book is still being built**: the points layer landed in the engine today, no citizen action writes points yet, and no live POINTS row exists. Smart Stats will read the live book when the wiring lands; until then it says so.
-- **Not built:** the **Leaderboard button** — specified in full (see the Ledger anatomy), verified absent from the live schema and the page on 2026-12-04.
+- **The Leaderboard:** specified in full in the Ledger anatomy (top 5/10/25, citizen's choice, opens showcasing where that citizen scores highest). A Leaderboard board was built today on the Dashboard side; in the live **database**, re-verified by this lane on 2026-12-04, there is still no leaderboard table or function — so its numbers are computed from the source tables, exactly as the board itself states. The two statements are both true: the board exists; the book underneath it is still being built.
 
 ## 5. WHERE IT LIVES
 
-Supabase project `dahisasgpfvziswqvmvm`: `smart_link_daily_stats` (click counts per link per day — live and counting), the Ledger's `nayanet_smart_ledger` + `naya_points_balance` (the book it will read live), and the citizen's `hub_smart_notes` Vault rows (the alias's own record). The page itself is the Cloudflare worker `naya-dashboard-universal`.
+Supabase project `dahisasgpfvziswqvmvm`: `smart_link_daily_stats` (clicks **and joins** counted per link per day — live and counting; the joins column is how Smart Stats honours "money means joins only"), the Ledger's `nayanet_smart_ledger` + `naya_points_balance` (the book it will read live), and the citizen's `hub_smart_notes` Vault rows (the alias's own record). The page itself is the Cloudflare worker `naya-dashboard-universal`.
 
 ## 6. VERSION RECORD
 
