@@ -5191,7 +5191,15 @@ document.addEventListener('click', function(ev){
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', wire);
 wire();
 if(window.MutationObserver){
+  var __lensDeb=null;
   var mo=new MutationObserver(function(){
+    /* PORTAL-JUMP CURE 3 (2026-12-04): the lens-tabs observer is debounced
+       (250ms trailing) — it ran wire() + a full tab scan on EVERY body
+       mutation. The uhSetView order-guard inside __lensRun is unchanged. */
+    if(__lensDeb) return;
+    __lensDeb=setTimeout(function(){ __lensDeb=null; __lensRun(); }, 250);
+  });
+  function __lensRun(){
     wire();
     if(window.uhView && window.uhView!=='collective'){
       var allTabs=[...document.querySelectorAll('.lens-tabs .lens-tab')];
@@ -5204,7 +5212,7 @@ if(window.MutationObserver){
         if(cur.join('|')!==want.join('|')) window.uhSetView(window.uhView);
       }
     }
-  });
+  }
   mo.observe(document.body, {childList:true, subtree:true});
 }
 })();
