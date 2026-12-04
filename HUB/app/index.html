@@ -24822,5 +24822,50 @@ try{
 })();
 </script>
 
+<!-- hub-boardchrome-20261204-H: THE ENERGY RUNS AROUND THE EDGE —
+     WHITE, CLOCKWISE, NEVER OVER THE MIDDLE (Shawn, live, 2026-12-04
+     ~09:44 MST; the Flow Law). His eye on the live board: the energy
+     "is just going back and forth in the middle not going all the way
+     around... I'm not noticing it on the outside one at all. And I
+     would get rid of the pink on the outside. And just go with the
+     white light. It's much sharper anyway and prettier."
+     Audit of the live build (rendered + motion-diff, this lane's
+     proof/motion-diff.png): the Code Set white-diamond chase (r61)
+     already runs the section boards' rims perfectly — a full rim
+     trace in under four seconds of frames. Three things break his
+     ruling on the big board and in the middle:
+     (1) THE OUTSIDE FLOW IS DIMMED: the big board's own rim chase
+     runs at opacity .9 under the same rule — this seam sets the big
+     board's rim light to full strength (opacity 1). The gradient
+     itself is already the Set's white diamond, verbatim (transparent
+     -> .30 -> .78 -> #ffffff -> .78 -> .30), the keyframes already
+     run --a 0deg -> 360deg (increasing conic angle = clockwise),
+     10s, masked to the border only. Nothing recoloured, nothing
+     reinvented — the white light, at full strength, on the edge.
+     (2) PINK ON THE OUTSIDE: the article still carries the base
+     build's static tone-coloured bar down its left edge
+     (.intel-board::before, a purple gradient strip). It comes off.
+     The board's kind colour still lives in its border, as board law
+     has it — but no coloured LIGHT stands on the outside; the only
+     outside light is the white rim flow.
+     (3) LIGHT IN THE MIDDLE: the headline's glow pulse
+     (snGlowPulse, 7s, swelling and fading on the title in the
+     board's head) is light playing in the middle of the board, not
+     on any edge. It is stilled. The title keeps its raised static
+     presentation (the r54 text-shadow stands untouched). The same
+     pulse on the legacy rate-head goes with it.
+     The section boards are NOT re-ruled here: their white chase was
+     proven conforming by the motion-diff (full rim trace), and the
+     settled living motions — the day jewel's pulse, the breathing
+     orbs, the jewel flows — are objects being alive, not board
+     energy; they stand. The action pills' shimmer is the Set's own
+     named surface (Shawn's 2026-12-01 order) and also stands. -->
+<style id="hub-boardchrome-20261204-H-css">
+  .intel-board.gboard-note.gbscope::after{opacity:1!important}
+  .intel-board::before{display:none!important}
+  .intel-board .ib-title{animation:none!important}
+  .intel-board .rate-head b{animation:none!important}
+</style>
+
 </body>
 </html>
