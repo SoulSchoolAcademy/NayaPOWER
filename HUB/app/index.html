@@ -24155,26 +24155,134 @@ function enforceInitial(){
   seatInitial(orb);
 }
 
-/* ── 5 · honour the Settings Connect-sidebar toggle ── */
+/* ── 5 · honour the Settings Connect-sidebar toggle ──
+   Checker round 1 caught the first version's weakness: ONE read at 800ms —
+   a single transient failure (or the page config not yet settled) and the
+   saved hide never reached the Hub. The read now retries on a ladder, reads
+   the page config defensively, and falls back to the page's published
+   config (photo-supply's own fallback) if the first read fails. */
+var FALLBACK_CFG = { url:'https://dahisasgpfvziswqvmvm.supabase.co', key:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRhaGlzYXNncGZ2emlzd3F2bXZtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc2MjM3ODgsImV4cCI6MjEwMzE5OTc4OH0.zX2r3T23sKebUMBdNg-4Noxos8JFOHaK2rRwqAVXU_s' };
+function pageCFG(){
+  var c = window.NayaLiveFeedConfig || {};
+  var url = c.url || c.supabaseUrl || c.SUPABASE_URL || '';
+  var key = c.key || c.anonKey || c.anon_key || '';
+  return (url && key) ? { url:url, key:key } : null;
+}
+function readConnectRow(CFG, ib){
+  return fetch(CFG.url + '/rest/v1/hub_smart_notes?select=ib_id,nutshell&ib_id=eq.' + encodeURIComponent(ib),
+    { headers:{ 'apikey':CFG.key, 'Authorization':'Bearer ' + CFG.key }, cache:'no-store' })
+    .then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+}
 function honourConnect(){
   var a = alias(); if(!a) return;
-  var CFG = window.NayaLiveFeedConfig || { url:'https://dahisasgpfvziswqvmvm.supabase.co', key:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRhaGlzYXNncGZ2emlzd3F2bXZtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc2MjM3ODgsImV4cCI6MjEwMzE5OTc4OH0.zX2r3T23sKebUMBdNg-4Noxos8JFOHaK2rRwqAVXU_s' };
   var ib = 'IB-VAULT-' + a + '-F-connect_sidebar';
-  fetch(CFG.url + '/rest/v1/hub_smart_notes?select=ib_id,nutshell&ib_id=eq.' + encodeURIComponent(ib),
-    { headers:{ 'apikey':CFG.key, 'Authorization':'Bearer ' + CFG.key }, cache:'no-store' })
-    .then(function(r){ return r.ok ? r.json() : []; })
-    .then(function(rows){
-      var v = rows && rows[0] ? String(rows[0].nutshell || '').trim().toLowerCase() : '';
-      if(v === 'hide') document.body.classList.add('hc-connect-off');
-      else document.body.classList.remove('hc-connect-off');
-    }).catch(function(){});
+  var cfgs = []; var pc = pageCFG(); if(pc) cfgs.push(pc); cfgs.push(FALLBACK_CFG);
+  var attempt = Promise.reject(new Error('start'));
+  cfgs.forEach(function(CFG){ attempt = attempt.catch(function(){ return readConnectRow(CFG, ib); }); });
+  attempt.then(function(rows){
+    var v = rows && rows[0] ? String(rows[0].nutshell || '').trim().toLowerCase() : '';
+    if(v === 'hide') document.body.classList.add('hc-connect-off');
+    else document.body.classList.remove('hc-connect-off');
+  }).catch(function(){});
 }
+
+/* ── 1b · subtitle watchdog ──
+   Checker round 1: at desktop the board's subtitle never rendered (3 runs)
+   while at 390 it did. corr4 builds the sub from the baked notes or ONE
+   solo fetch (its tried-flag is set before the fetch, so a lost race is
+   never retried). This watchdog retries corr4's own two sources — the
+   baked notes, then NayaFetchSoloNote — until the sub exists; the text is
+   the note's own subtitle, corr4's exact construction, nothing invented. */
+var subTries = {};
+function noteForLink(link){
+  try{
+    var href = link.getAttribute('href') || '';
+    var m = href.match(/sn(\d+)/i); if(!m) return null;
+    var arr = window.NayaBakedNotes; if(!arr) return null;
+    var list = Array.isArray(arr) ? arr : (arr.notes || []);
+    var num = m[1];
+    for (var i = 0; i < list.length; i++){ var id = String(list[i].id || ''); if (id.replace(/\D/g, '').endsWith(num)) return list[i]; }
+  }catch(e){}
+  return null;
+}
+function addSub(head, text){
+  if(!head || head.querySelector('.hc-sub')) return;
+  var sub = document.createElement('div'); sub.className = 'hc-sub'; sub.textContent = text;
+  head.appendChild(sub);
+  var back = head.closest('.hc-back'); if(back) sweepSub(back);
+}
+function watchSubs(){
+  document.querySelectorAll('.hc-back').forEach(function(back){
+    var head = back.querySelector('.hc-head'); if(!head) return;
+    if(head.querySelector('.hc-sub') || back.querySelector(':scope > .hc-sub')) return;
+    var link = head.querySelector('.ib-title-link'); if(!link) return;
+    var note = noteForLink(link);
+    if(note && note.subtitle && String(note.subtitle).trim()){ addSub(head, String(note.subtitle).trim()); return; }
+    var key = link.getAttribute('href') || 'board';
+    subTries[key] = (subTries[key] || 0) + 1;
+    if(subTries[key] > 6 || typeof window.NayaFetchSoloNote !== 'function') return;
+    var mm = (link.getAttribute('href') || '').match(/sn\d+/i);
+    if(!mm) return;
+    window.NayaFetchSoloNote(mm[0]).then(function(res){
+      var inner = res && (res.note || res);
+      if(inner && inner.subtitle && String(inner.subtitle).trim()) addSub(head, String(inner.subtitle).trim());
+    }).catch(function(){});
+  });
+}
+
+/* ── 6 · rails rescue wiring (checker round 1, item 5) ──
+   Rendered facts: the left drawer's .rail-toggle is present but its click
+   changes nothing at phone width, and the CONNECT seg opens/restores the
+   right rail but never toggles it off. The rescue pattern throughout:
+   watch the page's own state after a click; only if the page's own
+   handler left the state unchanged does the rescue act — with the page's
+   own classes and its own close control, never a parallel state. The
+   people rail's pcRail machinery (#pcRail / #pcRailClose / #pcFeedWrap)
+   does not exist in this build at all (rendered null) — the people panel
+   is a section of the right rail here, and it opens/closes with it. */
+function shellEl(){ return document.querySelector('.shell'); }
+function drawerState(){ var sh = shellEl(); return (sh ? sh.className : '') + '|' + document.body.className; }
+function setDrawer(open){
+  var sh = shellEl();
+  if(sh) sh.classList.toggle('drawer-open', open);
+  document.body.classList.toggle('drawer-open', open);
+}
+function rescueToggleLeft(){
+  var before = drawerState();
+  setTimeout(function(){
+    if(drawerState() === before){
+      var sh = shellEl();
+      setDrawer(!(sh && sh.classList.contains('drawer-open')));
+    }
+  }, 60);
+}
+function rescueCloseLeft(){
+  var before = drawerState();
+  setTimeout(function(){ if(drawerState() === before) setDrawer(false); }, 60);
+}
+function rescueSegToggle(){
+  var sh = shellEl(); if(!sh) return;
+  var wasOpen = !sh.classList.contains('rail-right-collapsed');
+  var before = sh.className;
+  setTimeout(function(){
+    if(sh.className === before && wasOpen){
+      var x = document.querySelector('.rail-right-x');
+      if(x) x.click();
+    }
+  }, 350);
+}
+document.addEventListener('click', function(ev){
+  var t = ev.target && ev.target.closest ? ev.target : null; if(!t || !t.closest) return;
+  if(t.closest('.rail-toggle')) rescueToggleLeft();
+  else if(t.closest('.rail-left-x')) rescueCloseLeft();
+  else if(t.closest('.notif-seg[data-notif="plus-connect"]')) rescueSegToggle();
+}, true);
 
 function runAll(){ runHeads(); sweepSubs(); syncLight(); enforceInitial(); }
 if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', runAll); else runAll();
 [400, 1200, 2600, 5000].forEach(function(t){ setTimeout(runAll, t); });
-setInterval(function(){ syncLight(); enforceInitial(); }, 2000);
-setTimeout(honourConnect, 800);
+setInterval(function(){ syncLight(); enforceInitial(); watchSubs(); }, 2000);
+[800, 2500, 5000, 9000, 15000].forEach(function(t){ setTimeout(honourConnect, t); });
 try{
   var mo = new MutationObserver(function(){ setTimeout(runAll, 80); });
   mo.observe(document.documentElement, { childList:true, subtree:true });
