@@ -24543,5 +24543,26 @@ try{
 })();
 </script>
 
+<!-- hub-boardpres-20261204-D: THE QUOTE'S SEAT — CENTRED UNDER THE
+     HEADLINE, CLEAR OF THE DATE (Shawn, looking at the live board,
+     2026-12-04 ~09:16 MST: the quote "just needs to be centered
+     underneath the headline, not over top of the date").
+     Measured before this unit (rendered, desktop): the quote's last
+     line sat 4px above the date strip's top border — the quote read
+     as riding on the strip. This unit changes ONLY the quote's
+     vertical seat and spacing: an 8px step down from the headline
+     (Design Laws §4 — spacing in multiples of 8) and 16px of clear
+     air between the quote's last line and the strip below it, so the
+     order reads headline -> quote -> date strip, never quote over
+     date. The quote's text, centring, size and marks (unit A) are
+     untouched; boards with no hook carry no .hc-sub and do not move;
+     the strip itself (units B/C) is untouched. -->
+<style id="hub-boardpres-20261204-D-css">
+  .hc-back > .hc-sub, .hc-head .hc-sub{
+    margin-top:8px;
+    margin-bottom:16px;
+  }
+</style>
+
 </body>
 </html>
