@@ -25056,24 +25056,7 @@ function apply(){
   st.applied++;
 }
 function applyBall(){
-  /* photo-supply owns the photo's live state — if the citizen removes
-     their picture mid-session, its stage says 'removed' and the stale
-     snapshot this seam loaded at page start must NOT re-seat the photo.
-     While an upload is processing, hands off the ball entirely. */
-  var rep = (typeof window.__nayaPhotoReport === 'function') ? window.__nayaPhotoReport() : null;
-  if(rep && rep.stage === 'processing') return;
-  if(rep && rep.stage === 'removed'){
-    st.photoUrl = ''; st.photo = false;
-    seatInitial(); seatNameOrb();
-    return;
-  }
-  if(st.photoUrl){
-    var orb = document.getElementById('phOrb');
-    var full = orb ? orb.querySelector('img.ph-photo-full') : null;
-    /* photo-supply already seated the citizen's photo from the same
-       row — it is authoritative; do not fight it. */
-    if(!(full && rep && (rep.stage === 'loaded' || rep.stage === 'saved'))) seatPhoto(st.photoUrl);
-  }
+  if(st.photoUrl){ seatPhoto(st.photoUrl); }
   else { seatInitial(); }
   seatNameOrb();
 }
