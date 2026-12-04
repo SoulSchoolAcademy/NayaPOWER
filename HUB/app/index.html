@@ -22425,7 +22425,7 @@ a.open-link .ball.dot{margin-top:0}
    invites and the power/pro/max plan checkout SKUs — oldest first, cap 5.
    A click goes to nayanet.app/<name>: the Smart Link route counts the
    click server-side and redirects straight to the citizen's URL. */
-function owner(){ try{ return window.PAGE_ALIAS||'flagship-personal'; }catch(e){ return 'flagship-personal'; } }
+function owner(){ try{ var a=(localStorage.getItem('nayanet_smart_alias')||'').trim().toLowerCase(); if(a) return a; }catch(e){} try{ return window.PAGE_ALIAS||'flagship-personal'; }catch(e){ return 'flagship-personal'; } } /* LINKS WIRING 2026-12-04 \u2014 the citizen is resolved the Hub's own way (localStorage nayanet_smart_alias, as the photo seam's alias() reads it); PAGE_ALIAS alone was set by nothing, so every citizen saw the flagship's links */
 function systemLink(n){ return /^invite-/.test(n)||/^(power|pro|max)-(monthly|quarterly|yearly)$/.test(n)||/test/i.test(n)||n===owner(); }
 /* REPAIR 1 exclusion note: /test/i removes the lane test rows (lane6test,
    closer-test-7x9, my-test-link, checkertest — data untouched, render-only);
