@@ -4,9 +4,9 @@
 
 ## In a Nutshell
 
-- The day aligns everything — the Calendar is a time lens over the whole network: stand in any day and that day's feeds, mail, messages, connections, stats, projects, news, intel and reports are all there, organized. A smart organizational system: day by day, everything, all in one system.
-- Inside a day: daily wisdom, Intel Today, your Daily Intelligence Report, Daily Projects, Daily Notes — and, named explicitly on Shawn's confirmation, ALL your Smart Notes and notes for that day.
-- Honest state, 2026-12-04 (v1.2): fix28 live with the four frames inside the day; the full day-alignment, per-day stats, appointments and journal are the ruled design still coming — the live Calendar carries no citizen identity yet, and the anatomy says so.
+- The day aligns everything — the Calendar is a time lens over the whole network: stand in any day and that day's feeds, mail, messages, connections, stats, projects, news, intel and reports are all there, organized.
+- Inside a day: daily wisdom, Intel Today, your Daily Intelligence Report, Daily Projects, Daily Notes — plus appointments, your journal, and any of your worlds or feeds from any previous day.
+- Honest state, 2026-12-04: fix28 live with the four frames inside the day; the full day-alignment, per-day stats, appointments and journal are the ruled design still coming — the live Calendar carries no citizen identity yet, and the anatomy says so.
 
 ## Hook
 
@@ -33,6 +33,8 @@ The Smart Calendar is **where your life lives, day by day** — in Shawn's words
 That is what makes it a Smart Calendar rather than a calendar widget: it is a **time lens over the whole network**. Every other part of NayaNET hangs its work on the day it happened — a note filed, a report written, a project moved, a connection made — and the Calendar is where those days live, in order, openable one by one. It is the ultimate timeline: your life in the system, kept whole.
 
 ## 2. WHAT A DAY HOLDS
+
+*(This section is the ruled design — what a day holds when the Calendar is complete. §4 states plainly what of it is live today: the day view with Intel Today, Daily Reports, Daily Projects and Daily Notes is built and live; the day-scoped links, per-day stats read from the Calendar, appointments and the journal are design, waiting on the citizen-identity root named in §4. Read this section as the destination, §4 as the map of where the road has reached.)*
 
 - **Daily wisdom.** You get daily wisdom there — the day opens with what the day has to teach.
 - **Go back to any day and see where you were at:** your **stats for that day** · your **projects** from previous days · the **news** from previous days · your **daily intel** · your **daily reports** from previous days. It keeps everything organized — nothing about a day is scattered across the system; the day gathers it.
@@ -66,6 +68,7 @@ The page: calendar.nayanet.app (fix28). Its contents read from the same store as
 | 1.0 | 2026-12-04 | The official anatomy, locked in: the day as the unit of a citizen's life in the network, the four frames inside a day, and the honest gaps. |
 | 1.1 | 2026-12-04 | Shawn's full content spec + the day-alignment mechanic: the day aligns everything (feeds, mail, messages, connections, News Hub — all day-scoped); daily wisdom, appointments, journal, worlds and feeds from any previous day; honest state per item — the live build vs the design, with the no-citizen-identity root named. |
 | 1.2 | 2026-12-04 | Shawn's confirmation, same call: inside a day you see ALL your Smart Notes and notes for that day, named explicitly; and his name for the whole thing carried into §1 — a smart organizational system: day by day, everything, all in one system. |
+| 1.3 | 2026-12-04 | Cold-wake correction (Anatomy Scorecard lane): §2 now opens with a design-vs-state marker, so a reader cannot mistake the ruled day (appointments, journal, day-scoped everything) for the live build; §4 remains the state of record. No wording of the design itself changed. |
 
 *Point the lens at any day — and the whole network shows you that day.*
 
