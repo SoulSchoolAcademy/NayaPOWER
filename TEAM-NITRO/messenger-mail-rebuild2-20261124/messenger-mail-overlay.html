@@ -15241,4 +15241,102 @@ document.addEventListener('click', function(ev){
 })();
 </script>
 
+<style id="cc-present-css">
+/* CONTACT CARD ROUND 2 (2026-12-04, Shawn ~09:35-09:39 MST): proportions
+   and the name. The visible ball on a person card is the harvested elite
+   orb (--s:38px) the ELITE seam seats over the hidden .p2-init button —
+   beside the ~59px % tiles it read too small. Shawn's ruling: the INITIAL
+   grows ~25% (38 -> 48px orb, ~60px with its rim — the tiles' own visual
+   weight); the numbers do NOT shrink. The NAME is featured in the middle
+   of the card: bigger, centred, etched into the graphite (light caught on
+   the carve's top edge, the groove dark below), proper case on display. */
+.theme-board.person .orb.nb-official{--s:48px !important;}
+.theme-board.person .who .nm{
+  text-align:center !important;
+  font-size:26px !important;
+  letter-spacing:.045em;
+  text-transform:capitalize;
+  color:#ffffff;
+  text-shadow:0 -1px 0 rgba(255,255,255,.40), 0 1px 1px rgba(255,255,255,.13), 0 3px 5px rgba(0,0,0,.92);
+}
+.fx2-card-name{letter-spacing:.03em;text-shadow:0 -1px 0 rgba(255,255,255,.40), 0 3px 5px rgba(0,0,0,.92);}
+/* The voice-note mic, lit from the card: a soft emerald pulse so the eye
+   lands on it in the conversation. */
+@keyframes ccMicPulse{0%{box-shadow:0 0 0 0 rgba(7,146,95,.55);}100%{box-shadow:0 0 0 18px rgba(7,146,95,0);}}
+.cc-mic-pulse{animation:ccMicPulse .9s ease-out 3;border-radius:50% !important;}
+/* The room's audio-only toggle sits beside End room, same construction. */
+.cc-room-mode{margin-right:10px;}
+</style>
+<script id="cc-present-js">
+/* CONTACT CARD ROUND 2 — the four actions, Shawn's definitions
+   (~09:37 MST): DM ball -> the instant messenger thread; MAIL ball ->
+   the mail part; AUDIO ball -> VOICE NOTES (open the way to leave that
+   person a voice note — the build's own nmVoiceNote path: tap the mic
+   in the thread, speak, the words land in the box, the audio never
+   leaves the device); VIDEO ball -> the VIDEO ROOM, which gains an
+   "Audio only — video off" toggle (the build's own openRoom machinery
+   re-opens the room in audio mode for the same person, and back).
+   Round 1 wired the card's audio jewel to the AUDIO ROOM; this unit
+   re-points it by wrapping the one funnel every card action runs
+   through (__cc.openRoomFor — the list jewels via cc-core, the opened
+   card's pills via cc-card, the Smart Lists buttons by delegation).
+   The conversation chrome's own jewels are untouched: they call
+   NayaMsgRebuild.openRoom directly, never __cc.openRoomFor. */
+(function(){
+  var cc = window.__cc;
+  if (!cc || cc.__r2Wrapped) return;
+  cc.__r2Wrapped = true;
+  var origOpen = cc.openRoomFor;
+  function dispName(alias){
+    var p = cc.person(alias);
+    if (p && p.name) return p.name;
+    return alias ? alias.charAt(0).toUpperCase() + alias.slice(1) : '';
+  }
+  function presentMic(alias){
+    var name = dispName(alias);
+    var mic = document.getElementById('nmMic');
+    var note = document.getElementById('nmVoiceNote');
+    if (mic){
+      try { mic.scrollIntoView({block:'nearest', behavior:'smooth'}); } catch(e){}
+      mic.classList.remove('cc-mic-pulse'); void mic.offsetWidth; mic.classList.add('cc-mic-pulse');
+      setTimeout(function(){ mic.classList.remove('cc-mic-pulse'); }, 3000);
+    }
+    if (note) note.textContent = 'Voice note for ' + name + ' — tap the mic and speak. Your words land in the box; the audio never leaves this device.';
+    cc.status('Voice note ready for ' + name + ' — the mic is lit in the conversation below.');
+  }
+  cc.openRoomFor = function(alias, kind){
+    if (kind === 'audio'){
+      cc.status('');
+      if (cc.clickJewel(alias, 'chat')) setTimeout(function(){ presentMic(alias); }, 650);
+      else presentMic(alias);
+      return;
+    }
+    origOpen(alias, kind);
+  };
+  /* The room's audio-only toggle. */
+  function ensureRoomBtn(){
+    var room = document.getElementById('nmRoom');
+    var end = document.getElementById('nmRoomEnd');
+    if (!room || !end) return;
+    var btn = document.getElementById('ccRoomMode');
+    if (!btn){
+      btn = document.createElement('button');
+      btn.type = 'button'; btn.id = 'ccRoomMode'; btn.className = 'nm-room-end cc-room-mode';
+      end.parentNode.insertBefore(btn, end);
+      btn.addEventListener('click', function(){
+        var title = (document.getElementById('nmRoomTitle') || {}).textContent || '';
+        if (window.NayaMsgRebuild && window.NayaMsgRebuild.openRoom)
+          window.NayaMsgRebuild.openRoom(/AUDIO/.test(title) ? 'video' : 'audio');
+      });
+    }
+    var title = (document.getElementById('nmRoomTitle') || {}).textContent || '';
+    btn.textContent = /VIDEO/.test(title) ? 'Audio only — video off' : 'Switch to video';
+  }
+  if (document.body){
+    new MutationObserver(ensureRoomBtn).observe(document.body, {subtree:true, childList:true, attributes:true, attributeFilter:['hidden']});
+  }
+  document.addEventListener('click', function(){ setTimeout(ensureRoomBtn, 300); }, true);
+})();
+</script>
+
 </body></html>
