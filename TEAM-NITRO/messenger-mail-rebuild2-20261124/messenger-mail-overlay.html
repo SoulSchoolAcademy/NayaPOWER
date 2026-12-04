@@ -15582,15 +15582,18 @@ body>.btnset#app{flex-shrink:1 !important;}
   function run(){
     if (settled || userPicked || inFlight) return;
     if (lastTarget && readerAlias() === lastTarget){ settled = true; return; }
-    if (!sessionOk && tries < 40) return; /* wait for the citizen's own session */
+    if (!sessionOk && tries < 60) return; /* wait for the citizen's own session */
     if (!window.__eliteSB || !window.__eliteAuthToken || !window.__eliteSessionAlias) { if (tries > 50 && openFirstCard()) settled = true; return; }
     var me = window.__eliteSessionAlias();
+    var tok = window.__eliteAuthToken();
+    if (!tok) return; /* the sealed session token is the readiness proof */
     inFlight = true;
     fetch(window.__eliteSB.url + '/rest/v1/messenger_messages?select=thread_id,from_alias,to_alias,sent_at&order=sent_at.desc&limit=200',
-      { headers: { 'apikey': window.__eliteSB.anon, 'Authorization': 'Bearer ' + (window.__eliteAuthToken() || window.__eliteSB.anon) } })
-      .then(function(r){ return r.ok ? r.json() : []; })
+      { headers: { 'apikey': window.__eliteSB.anon, 'Authorization': 'Bearer ' + tok } })
+      .then(function(r){ return r.ok ? r.json() : null; })
       .then(function(rows){
         inFlight = false;
+        if (!rows) return; /* a failed read retries on the next tick — it never settles */
         if (settled || userPicked) return;
         var seen = {}, order = [];
         (rows || []).forEach(function(row){
@@ -15609,7 +15612,6 @@ body>.btnset#app{flex-shrink:1 !important;}
         if (readerAlias() === lastTarget){ settled = true; return; }
         var now = Date.now();
         if (now - lastClickAt > 2000){ lastClickAt = now; clickDoor(lastTarget); }
-        if (tries > 30 && readerOpen()) settled = true;
       })
       .catch(function(){ inFlight = false; });
   }
@@ -15617,8 +15619,9 @@ body>.btnset#app{flex-shrink:1 !important;}
   var iv = setInterval(function(){
     tries++;
     run();
-    if (settled || userPicked || tries > 55){ clearInterval(iv); }
-  }, 600);
+    if (settled || userPicked){ clearInterval(iv); return; }
+    if (tries > 150){ clearInterval(iv); if (!readerOpen()) openFirstCard(); }
+  }, 800);
 })();
 
 /* ═══ ITEMS A–G — CHROME SWEEP (2026-12-04) ═══
