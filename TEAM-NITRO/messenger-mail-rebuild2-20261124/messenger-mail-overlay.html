@@ -15330,7 +15330,11 @@ document.addEventListener('click', function(ev){
       });
     }
     var title = (document.getElementById('nmRoomTitle') || {}).textContent || '';
-    btn.textContent = /VIDEO/.test(title) ? 'Audio only — video off' : 'Switch to video';
+    var want = /VIDEO/.test(title) ? 'Audio only — video off' : 'Switch to video';
+    /* Only touch the DOM when the label actually changes — setting
+       textContent unconditionally would retrigger this block's own
+       MutationObserver forever and pin the page. */
+    if (btn.textContent !== want) btn.textContent = want;
   }
   if (document.body){
     new MutationObserver(ensureRoomBtn).observe(document.body, {subtree:true, childList:true, attributes:true, attributeFilter:['hidden']});
