@@ -25440,5 +25440,672 @@ load(); wrapView(); watchOrb();
 })();
 </script>
 
+<style id="amd-doors-css">
+/* ADD-MENU DOORS 2026-12-04 — the ADD seam's own furniture. Values harvested
+   from this file's r39 layer (obsidian #050607, white text, Marcellus,
+   25/19/17, deep spectrum rims, press .97) — the file's own language. */
+.amd-board{background:linear-gradient(135deg,#101016,#070708);border:1.5px solid rgba(255,255,255,.55);border-radius:20px;padding:22px;margin:14px 0;box-shadow:0 10px 28px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.18);}
+.amd-board h3{font-family:Marcellus,serif;color:#fff;font-size:25px;margin:0 0 8px;line-height:1.25;}
+.amd-board h4{font-family:Marcellus,serif;color:#fff;font-size:19px;margin:18px 0 8px;}
+.amd-board p{color:#fff;font-size:17px;line-height:1.5;margin:0 0 12px;}
+.amd-lbl{display:block;color:#fff;font-size:17px;margin:14px 0 6px;}
+.amd-in{width:100%;box-sizing:border-box;background:#050607;color:#fff;border:1.5px solid rgba(255,255,255,.45);border-radius:12px;padding:12px 14px;font:inherit;font-size:17px;line-height:1.45;}
+.amd-in:focus{outline:none;border-color:#8e24aa;box-shadow:0 0 14px rgba(142,36,170,.5);}
+textarea.amd-in{min-height:110px;resize:vertical;}
+select.amd-in{appearance:none;}
+.amd-btn{display:inline-block;background:#050607;color:#fff;border:2px solid #8e24aa;border-radius:999px;padding:12px 22px;font-family:Marcellus,serif;font-size:19px;cursor:pointer;box-shadow:0 0 14px rgba(142,36,170,.45),0 6px 16px rgba(0,0,0,.55);transition:transform .25s ease,box-shadow .25s ease;text-decoration:none;}
+.amd-btn:hover{transform:translateY(-2px);box-shadow:0 0 22px rgba(142,36,170,.7),0 8px 20px rgba(0,0,0,.6);}
+.amd-btn:active{transform:scale(.97);}
+.amd-btn.blue{border-color:#0f52ba;box-shadow:0 0 14px rgba(15,82,186,.45),0 6px 16px rgba(0,0,0,.55);}
+.amd-btn.green{border-color:#07925f;box-shadow:0 0 14px rgba(7,146,95,.45),0 6px 16px rgba(0,0,0,.55);}
+.amd-btn.gold{border-color:#d4a017;box-shadow:0 0 14px rgba(212,160,23,.45),0 6px 16px rgba(0,0,0,.55);}
+.amd-btnrow{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px;}
+.amd-mode{display:flex;gap:12px;flex-wrap:wrap;margin:8px 0 4px;}
+.amd-mode button{flex:1 1 150px;background:#050607;color:#fff;border:2px solid rgba(255,255,255,.4);border-radius:14px;padding:14px;font:inherit;font-size:17px;cursor:pointer;}
+.amd-mode button.on{border-color:#07925f;box-shadow:0 0 16px rgba(7,146,95,.55);}
+.amd-mode button small{display:block;font-size:17px;color:#fff;opacity:.85;margin-top:4px;}
+.amd-block{border:1.5px solid rgba(255,255,255,.3);border-radius:14px;padding:14px;margin:12px 0;background:#050607;}
+.amd-block .amd-blockbar{display:flex;gap:10px;align-items:center;margin-bottom:8px;}
+.amd-block .amd-blockbar .amd-in{flex:1 1 auto;}
+.amd-x{flex:0 0 auto;width:38px;height:38px;border-radius:50%;background:#050607;color:#fff;border:1.5px solid rgba(255,255,255,.5);font-size:17px;cursor:pointer;}
+.amd-x:active{transform:scale(.97);}
+.amd-status{color:#fff;font-size:17px;margin-top:14px;min-height:24px;}
+.amd-media{width:100%;border-radius:14px;display:block;margin-top:10px;}
+.amd-covers{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:8px;}
+.amd-covers button{padding:0;border:2px solid rgba(255,255,255,.3);border-radius:12px;overflow:hidden;background:#050607;cursor:pointer;}
+.amd-covers button.on{border-color:#d4a017;box-shadow:0 0 16px rgba(212,160,23,.6);}
+.amd-covers img{width:100%;height:64px;object-fit:cover;display:block;}
+.amd-check{display:flex;gap:10px;align-items:center;color:#fff;font-size:17px;margin-top:14px;cursor:pointer;}
+.amd-check input{width:22px;height:22px;accent-color:#8e24aa;}
+.ib-video{margin:0 0 14px;}
+.ib-video iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:14px;display:block;background:#000;box-shadow:0 10px 24px rgba(0,0,0,.6);}
+/* sidebar tree + chooser rows + smart-tab chips for citizen creations */
+.amd-tree{margin:14px 12px;padding:14px;border:1.5px solid rgba(255,255,255,.3);border-radius:16px;background:#050607;}
+.amd-tree h5{font-family:Marcellus,serif;color:#fff;font-size:19px;margin:10px 0 6px;}
+.amd-tree h5:first-child{margin-top:0;}
+.amd-trow{display:block;width:100%;text-align:left;background:none;border:none;color:#fff;font-size:17px;padding:8px 6px;cursor:pointer;border-radius:8px;}
+.amd-trow:hover{background:rgba(255,255,255,.08);}
+.amd-trow.sub{padding-left:22px;}
+.amd-worlds{margin-top:10px;border-top:1px solid rgba(255,255,255,.25);padding-top:10px;}
+.amd-worlds h5{font-family:Marcellus,serif;color:#fff;font-size:19px;margin:0 0 6px;}
+.amd-tab{border-color:#d4a017!important;}
+.amd-view-img{width:100%;border-radius:14px;display:block;margin:0 0 14px;}
+.amd-navrow{display:flex;justify-content:space-between;align-items:center;margin-top:16px;}
+</style>
+<script id="amd-doors-20261204">
+/* ═══ ADD-MENU DOORS 2026-12-04 (Shawn's full door spec, dictated
+   2026-12-04 ~10:24 MST) ═══
+   Every door in the ADD (Create) menu now does its job:
+   · Create post — the Smart Post composer: image on top, video by URL
+     (YouTube / Instagram / TikTok / Facebook) on top, the intelligent
+     block below; Smart Post (auto intelligent formatting organizes the
+     citizen's words into the block areas) or Post (exactly as written);
+     multiple blocks, each label free (recommended labels offered, own
+     label or none). Publishes as a hub_smart_notes row, source
+     'citizen-post', whose full block structure rides in machine_note —
+     hubRowToNote renders it as a Smart Post in the feed.
+   · Create note — a real personal note composer (the r37 item routed
+     this to the Calendar; that was the misroute). Saves as source
+     'citizen-note', personal only, and lands in the Personal lens.
+   · Create project — goes to the project page (project.nayanet.app),
+     where projects are created. No more device-local draft.
+   · Create world — creates a NEW WORLD = a new feed (NOT a Hub clone —
+     Shawn's correction): name it, give it a cover, and it lives as a
+     Vault row (IB-VAULT-<alias>-W-<slug>); it is reached through the
+     Feed chooser's Worlds rows and the sidebar tree, and entering it
+     sets the world view to that world's own posts.
+   · Create a Story — the Story of Naya template: chapters of image /
+     video / words, saved as a Vault row (…-S-<slug>), read in the
+     universal-template viewer, frame by frame.
+   · Add a Page — the universal (About/Story) template: a page on
+     anything, belonging to Personal or to one of their worlds, saved
+     as a Vault row (…-P-<slug>). Pages live (a) in the sidebar as a
+     tree off the Personal page or World page they were added to, and
+     (b) in the Smart Tabs area when the citizen headlines them there.
+   Storage rides the proven walk-save contract (hub_smart_notes rows,
+   anon REST, POST — the photo seam's pattern). No schema change. */
+(function(){
+'use strict';
+var CFG = window.NayaLiveFeedConfig || { url:'https://dahisasgpfvziswqvmvm.supabase.co', key:'' };
+var LABELS = ['In a Nutshell','Child Note','Grandma Note','What It Means','Why It Matters','How It Connects',"What It's Not",'How to Apply',"What's In It For You"];
+var state = { worlds:[], pages:[], stories:[], postsByWorld:{}, loaded:false, sig:'' };
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function alias(){
+  try { var a=(localStorage.getItem('nayanet_smart_alias')||'').trim().toLowerCase(); if(a) return a; } catch(e){}
+  try { if(window.PAGE_ALIAS) return String(window.PAGE_ALIAS).trim().toLowerCase(); } catch(e){}
+  return '';
+}
+function hh(extra){ var h={ 'apikey':CFG.key, 'Authorization':'Bearer '+CFG.key }; if(extra) Object.keys(extra).forEach(function(k){ h[k]=extra[k]; }); return h; }
+function api(path, opts){
+  opts = opts || {};
+  return fetch(CFG.url + path, { method: opts.method||'GET', headers: hh(opts.headers), body: opts.body, cache:'no-store' })
+    .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.status===204 ? null : r.json().catch(function(){ return null; }); });
+}
+function postRow(row){
+  return api('/rest/v1/hub_smart_notes', { method:'POST', headers:{ 'Content-Type':'application/json', 'Prefer':'return=representation' }, body: JSON.stringify(row) });
+}
+function slugify(s){ return String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,40) || 'untitled'; }
+function firstSentence(t){ var c=String(t||'').replace(/\s+/g,' ').trim(); var m=c.match(/^[^.!?]+[.!?]/); return (m?m[0]:c.slice(0,140)).trim(); }
+
+/* ---------- the room (the Hub's own frame — uhR23Overlay's pattern) ---------- */
+function openDoor(title, html){
+  var room=$('uhRoom'), frame=$('uhRoomFrame'), body=$('uhRoomBody'), t=$('uhRoomTitle');
+  if(!room||!body) return null;
+  if(t) t.textContent=title;
+  if(frame){ frame.style.display='none'; frame.src='about:blank'; }
+  body.style.display=''; body.innerHTML=html;
+  room.classList.add('on');
+  try{ body.scrollTop=0; }catch(e){}
+  return body;
+}
+function closeDoor(){ if(window.uhCloseRoom) window.uhCloseRoom(); }
+function status(body, msg){ var s=body?body.querySelector('.amd-status'):null; if(s) s.textContent=msg; }
+
+/* ---------- media helpers ---------- */
+function fileToDataURL(file, maxDim, done){
+  var url=URL.createObjectURL(file); var img=new Image();
+  img.onload=function(){
+    try{
+      var W=img.naturalWidth, H=img.naturalHeight, sc=Math.min(1, maxDim/Math.max(W,H));
+      var c=document.createElement('canvas'); c.width=Math.max(1,Math.round(W*sc)); c.height=Math.max(1,Math.round(H*sc));
+      c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+      URL.revokeObjectURL(url); done(c.toDataURL('image/jpeg',0.85));
+    }catch(e){ URL.revokeObjectURL(url); done(''); }
+  };
+  img.onerror=function(){ URL.revokeObjectURL(url); done(''); };
+  img.src=url;
+}
+function videoEmbed(raw){
+  var u=String(raw||'').trim(); if(!u) return null;
+  var m;
+  if((m=u.match(/(?:youtube\.com\/(?:watch\?[^#]*v=|shorts\/|embed\/|live\/)|youtu\.be\/)([\w-]{6,})/))) return { embed:'https://www.youtube.com/embed/'+m[1], host:'YouTube' };
+  if((m=u.match(/instagram\.com\/(p|reel|reels|tv)\/([\w-]+)/))) return { embed:'https://www.instagram.com/'+(m[1]==='p'?'p':'reel')+'/'+m[2]+'/embed', host:'Instagram' };
+  if((m=u.match(/tiktok\.com\/@[^/]+\/video\/(\d+)/)) || (m=u.match(/tiktok\.com\/embed\/v2\/(\d+)/))) return { embed:'https://www.tiktok.com/embed/v2/'+m[1], host:'TikTok' };
+  if(/facebook\.com\//.test(u) && /(videos\/|watch|reel)/.test(u)) return { embed:'https://www.facebook.com/plugins/video.php?href='+encodeURIComponent(u)+'&show_text=false', host:'Facebook' };
+  return { error:true };
+}
+function wireImageField(body, imgKey){
+  var file=body.querySelector('[data-amd-imgfile]'), urlIn=body.querySelector('[data-amd-imgurl]'), prev=body.querySelector('[data-amd-imgprev]');
+  var store={ value:'' };
+  function show(v){ store.value=v||''; if(prev){ if(store.value){ prev.src=store.value; prev.style.display=''; } else { prev.removeAttribute('src'); prev.style.display='none'; } } }
+  if(file) file.addEventListener('change', function(){ var f=file.files&&file.files[0]; if(!f) return; fileToDataURL(f, 1024, function(d){ show(d); }); });
+  if(urlIn) urlIn.addEventListener('change', function(){ var v=urlIn.value.trim(); if(v) show(v); });
+  return store;
+}
+
+/* ---------- creations: load, sidebar tree, chooser rows, smart tabs ---------- */
+function parseCreation(row){
+  var j=null; try{ j=JSON.parse(row.human_note||''); }catch(e){}
+  return j;
+}
+function loadCreations(){
+  var a=alias(); if(!a||!CFG.key) return Promise.resolve();
+  var q='/rest/v1/hub_smart_notes?select=ib_id,title,nutshell,human_note,created_at&order=created_at.asc&ib_id=like.IB-VAULT-'+encodeURIComponent(a)+'-*';
+  return api(q).then(function(rows){
+    var worlds=[], pages=[], stories=[];
+    (rows||[]).forEach(function(r){
+      var seg=/^IB-VAULT-.+?-([WPS])-(.+)$/.exec(r.ib_id||''); if(!seg) return;
+      var j=parseCreation(r); if(!j) return;
+      j.slug=seg[2]; j.ib_id=r.ib_id;
+      if(seg[1]==='W'&&j.world) worlds.push(j);
+      else if(seg[1]==='P'&&j.page) pages.push(j);
+      else if(seg[1]==='S'&&j.story) stories.push(j);
+    });
+    state.worlds=worlds; state.pages=pages; state.stories=stories; state.loaded=true;
+    try{ window.NayaWorlds = worlds.map(function(w){ return { id:w.slug, name:w.name }; }); }catch(e){}
+    return loadWorldPosts();
+  }).then(function(){ renderCreations(); }).catch(function(){ /* creations are additive; never break the Hub */ });
+}
+function loadWorldPosts(){
+  var q='/rest/v1/hub_smart_notes?select=ib_id,machine_note&source=eq.citizen-post&order=created_at.desc&limit=300';
+  return api(q).then(function(rows){
+    var map={};
+    (rows||[]).forEach(function(r){
+      var mk=null; try{ mk=JSON.parse(r.machine_note||''); }catch(e){}
+      if(mk&&mk.world){ (map[mk.world]=map[mk.world]||{})[String(r.ib_id).toLowerCase()]=1; }
+    });
+    state.postsByWorld=map;
+  }).catch(function(){});
+}
+function creationsSig(){
+  return state.worlds.map(function(w){return w.slug;}).join(',')+'|'+state.pages.map(function(p){return p.slug;}).join(',')+'|'+state.stories.map(function(s){return s.slug;}).join(',');
+}
+function renderCreations(){
+  var sig=creationsSig(); if(sig===state.sig) return; state.sig=sig;
+  renderSidebar(); renderChooserWorlds(); renderTabs();
+}
+function renderSidebar(){
+  var rail=document.querySelector('.rail.left'); if(!rail) return;
+  var old=rail.querySelector('.amd-tree'); if(old) old.remove();
+  if(!state.worlds.length&&!state.pages.length&&!state.stories.length) return;
+  var box=document.createElement('div'); box.className='amd-tree';
+  var html='';
+  if(state.worlds.length){
+    html+='<h5>Your Worlds</h5>';
+    state.worlds.forEach(function(w,wi){
+      html+='<button type="button" class="amd-trow" data-amd-world="'+wi+'">◉ '+esc(w.name)+'</button>';
+      state.pages.filter(function(p){ return p.parent===w.name; }).forEach(function(p){
+        html+='<button type="button" class="amd-trow sub" data-amd-page="'+esc(p.slug)+'">— '+esc(p.title)+'</button>';
+      });
+    });
+  }
+  var personalPages=state.pages.filter(function(p){ return !p.parent||p.parent==='Personal'; });
+  if(personalPages.length){
+    html+='<h5>Personal</h5>';
+    personalPages.forEach(function(p){ html+='<button type="button" class="amd-trow sub" data-amd-page="'+esc(p.slug)+'">— '+esc(p.title)+'</button>'; });
+  }
+  if(state.stories.length){
+    html+='<h5>Your Stories</h5>';
+    state.stories.forEach(function(s){ html+='<button type="button" class="amd-trow" data-amd-story="'+esc(s.slug)+'">✦ '+esc(s.title)+'</button>'; });
+  }
+  box.innerHTML=html;
+  box.addEventListener('click', function(ev){
+    var w=ev.target.closest?ev.target.closest('[data-amd-world]'):null;
+    var p=ev.target.closest?ev.target.closest('[data-amd-page]'):null;
+    var s=ev.target.closest?ev.target.closest('[data-amd-story]'):null;
+    if(w){ enterWorld(state.worlds[+w.getAttribute('data-amd-world')]); return; }
+    if(p){ var pg=state.pages.find(function(x){ return x.slug===p.getAttribute('data-amd-page'); }); if(pg) openPageViewer(pg); return; }
+    if(s){ var st=state.stories.find(function(x){ return x.slug===s.getAttribute('data-amd-story'); }); if(st) openStoryViewer(st); }
+  });
+  rail.appendChild(box);
+}
+function renderChooserWorlds(){
+  var c=$('uhChooser'); if(!c) return;
+  var old=c.querySelector('.amd-worlds'); if(old) old.remove();
+  if(!state.worlds.length) return;
+  var wrap=document.createElement('div'); wrap.className='amd-worlds';
+  var html='<h5>Your worlds — tap one to enter it</h5>';
+  state.worlds.forEach(function(w,wi){ html+='<button type="button" class="amd-trow" data-amd-world="'+wi+'">◉ '+esc(w.name)+'</button>'; });
+  wrap.innerHTML=html;
+  wrap.addEventListener('click', function(ev){
+    var w=ev.target.closest?ev.target.closest('[data-amd-world]'):null;
+    if(w) enterWorld(state.worlds[+w.getAttribute('data-amd-world')]);
+  });
+  c.appendChild(wrap);
+}
+function renderTabs(){
+  var strips=document.querySelectorAll('.smart-tabs');
+  var tabbed=state.pages.concat(state.stories).filter(function(x){ return x.inTabs; });
+  strips.forEach(function(strip){
+    strip.querySelectorAll('.amd-tab').forEach(function(n){ n.remove(); });
+    tabbed.forEach(function(x){
+      var chip=document.createElement('button'); chip.type='button'; chip.className='smart-tab amd-tab'; chip.textContent=x.title;
+      chip.addEventListener('click', function(){ if(x.page) openPageViewer(x); else openStoryViewer(x); });
+      strip.appendChild(chip);
+    });
+  });
+}
+
+/* ---------- worlds ---------- */
+function enterWorld(w){
+  if(!w) return;
+  try{ localStorage.setItem('naya.hub.world.current', w.slug); }catch(e){}
+  if(window.uhCloseFeedChooser) window.uhCloseFeedChooser();
+  closeDoor();
+  var cvr=$('cvr');
+  if(cvr&&w.cover){ var img=cvr.querySelector('img'); if(img){ img.src=w.cover; img.style.display=''; } cvr.style.background=''; }
+  if(window.uhSetView) window.uhSetView('world');
+  setTimeout(filterWorldCards, 500); setTimeout(filterWorldCards, 1600); setTimeout(filterWorldCards, 3200);
+}
+function currentWorld(){
+  var slug=null; try{ slug=localStorage.getItem('naya.hub.world.current'); }catch(e){}
+  return state.worlds.find(function(w){ return w.slug===slug; }) || null;
+}
+function filterWorldCards(){
+  if(window.uhView!=='world') return;
+  var w=currentWorld(); if(!w) return;
+  var ids=state.postsByWorld[w.name]||{};
+  var shown=0;
+  document.querySelectorAll('article.intel-board').forEach(function(card){
+    var did=(card.getAttribute('data-intelligence-id')||'').replace(/^smart-note-/,'');
+    var hit=!!ids[did];
+    card.style.display=hit?'':'none';
+    if(hit) shown++;
+  });
+  var b=$('uhViewBanner');
+  if(b){ b.textContent = w.name + (shown? ' — your world feed.' : ' — nothing posted here yet. Create a post and choose this world to fill it.'); b.classList.add('on'); }
+}
+function wrapSetView(){
+  if(typeof window.uhSetView!=='function'||window.__amdWrapped) return;
+  window.__amdWrapped=true;
+  var orig=window.uhSetView;
+  window.uhSetView=function(view){
+    if(view!=='world'){ document.querySelectorAll('article.intel-board').forEach(function(c){ c.style.display=''; }); }
+    var r=orig.apply(this, arguments);
+    if(view==='world'){ setTimeout(filterWorldCards, 500); setTimeout(filterWorldCards, 1600); }
+    return r;
+  };
+}
+
+/* ---------- CREATE POST — the Smart Post composer ---------- */
+function destOptions(sel){
+  var o='<option value="collective"'+(sel==='collective'?' selected':'')+'>The Collective feed — everyone</option>'
+      +'<option value="personal"'+(sel==='personal'?' selected':'')+'>Personal — only you</option>';
+  state.worlds.forEach(function(w){ o+='<option value="world:'+esc(w.name)+'"'+(sel==='world:'+w.name?' selected':'')+'>World — '+esc(w.name)+'</option>'; });
+  return o;
+}
+function blockEditorHTML(label, body){
+  return '<div class="amd-block"><div class="amd-blockbar">'
+    +'<input class="amd-in amd-block-label" list="amdLabels" placeholder="Block label — free, or none" value="'+esc(label||'')+'">'
+    +'<button type="button" class="amd-x" data-amd-delblock aria-label="Remove this block">✕</button></div>'
+    +'<textarea class="amd-in amd-block-body" placeholder="Write this block…">'+esc(body||'')+'</textarea></div>';
+}
+function autoBlocks(text){
+  var paras=String(text||'').split(/\n\s*\n/).map(function(s){ return s.trim(); }).filter(Boolean);
+  if(!paras.length) return [];
+  if(paras.length===1){
+    var ss=paras[0].match(/[^.!?]+[.!?]+["']?|[^.!?]+$/g)||[paras[0]];
+    ss=ss.map(function(s){ return s.trim(); }).filter(Boolean);
+    if(ss.length<=2) return [{label:'In a Nutshell', body:paras[0]}];
+    var per=Math.ceil(ss.length/3), groups=[], names=['In a Nutshell','What It Means',"What's In It For You"];
+    for(var i=0;i<ss.length;i+=per) groups.push(ss.slice(i,i+per).join(' '));
+    return groups.map(function(g,i){ return { label:names[Math.min(i,2)], body:g }; });
+  }
+  var names=['In a Nutshell','Child Note','Grandma Note','What It Means','Why It Matters',"What's In It For You"];
+  return paras.map(function(p,i){ return { label:names[Math.min(i,names.length-1)], body:p }; });
+}
+function openPost(){
+  var body=openDoor('Create post', ''
+    +'<div class="amd-board"><h3>Create a post — a Smart Post</h3>'
+    +'<p>Your post is an intelligent block. A picture or a video rides on top; the block below carries your words, organized beautifully.</p>'
+    +'<label class="amd-lbl">Title</label><input id="amdTitle" class="amd-in" type="text" placeholder="What is this post called?">'
+    +'<label class="amd-lbl">Post it to</label><select id="amdDest" class="amd-in">'+destOptions('collective')+'</select>'
+    +'<label class="amd-lbl">Picture (on top) — upload one, or paste an image link</label>'
+    +'<input class="amd-in" type="file" accept="image/*" data-amd-imgfile>'
+    +'<input class="amd-in" type="text" placeholder="…or an image link (https://…)" data-amd-imgurl style="margin-top:8px">'
+    +'<img class="amd-media" data-amd-imgprev alt="" style="display:none">'
+    +'<label class="amd-lbl">Video (on top) — paste a YouTube, Instagram, TikTok or Facebook link</label>'
+    +'<input id="amdVideo" class="amd-in" type="text" placeholder="https://…">'
+    +'<h4>How do you want it?</h4>'
+    +'<div class="amd-mode"><button type="button" id="amdModeSmart" class="on">Smart Post<small>Write it all — our auto intelligent formatting organizes it into the block areas for you.</small></button>'
+    +'<button type="button" id="amdModePlain">Post<small>Exactly as you write it — your blocks, your labels, your formatting.</small></button></div>'
+    +'<div id="amdSmartWrap"><label class="amd-lbl">Write everything here</label><textarea id="amdSmartText" class="amd-in" style="min-height:150px" placeholder="Say it all, in your own words…"></textarea></div>'
+    +'<div id="amdPlainWrap" style="display:none"><label class="amd-lbl">Your blocks — add as many as you want. Labels are yours: use a recommended one, your own, or none.</label>'
+    +'<datalist id="amdLabels">'+LABELS.map(function(l){ return '<option value="'+esc(l)+'">'; }).join('')+'</datalist>'
+    +'<div id="amdBlocks">'+blockEditorHTML('In a Nutshell','')+'</div>'
+    +'<div class="amd-btnrow"><button type="button" class="amd-btn blue" id="amdAddBlock">＋ Add block</button></div></div>'
+    +'<div class="amd-btnrow"><button type="button" class="amd-btn green" id="amdPublish">Publish the post</button></div>'
+    +'<div class="amd-status" role="status"></div></div>');
+  if(!body) return;
+  var img=wireImageField(body);
+  var mode='smart';
+  var smartBtn=body.querySelector('#amdModeSmart'), plainBtn=body.querySelector('#amdModePlain');
+  function setMode(m){
+    mode=m;
+    smartBtn.classList.toggle('on', m==='smart'); plainBtn.classList.toggle('on', m==='plain');
+    body.querySelector('#amdSmartWrap').style.display = m==='smart'?'':'none';
+    body.querySelector('#amdPlainWrap').style.display = m==='plain'?'':'none';
+  }
+  smartBtn.addEventListener('click', function(){ setMode('smart'); });
+  plainBtn.addEventListener('click', function(){ setMode('plain'); });
+  body.querySelector('#amdAddBlock').addEventListener('click', function(){
+    var d=document.createElement('div'); d.innerHTML=blockEditorHTML('','');
+    body.querySelector('#amdBlocks').appendChild(d.firstChild);
+  });
+  body.querySelector('#amdBlocks').addEventListener('click', function(ev){
+    var x=ev.target.closest?ev.target.closest('[data-amd-delblock]'):null;
+    if(x){ var blk=x.closest('.amd-block'); if(blk) blk.remove(); }
+  });
+  body.querySelector('#amdPublish').addEventListener('click', function(){
+    var a=alias();
+    if(!a){ status(body,'Your identity is not on this device yet — finish entering your name first, then post.'); return; }
+    var blocks;
+    if(mode==='smart'){ blocks=autoBlocks(body.querySelector('#amdSmartText').value); }
+    else {
+      blocks=[];
+      body.querySelectorAll('.amd-block').forEach(function(blk){
+        var lab=blk.querySelector('.amd-block-label').value.trim();
+        var txt=blk.querySelector('.amd-block-body').value.trim();
+        if(txt) blocks.push({ label:lab, body:txt });
+      });
+    }
+    if(!blocks.length){ status(body,'Write something first — a post needs words.'); return; }
+    var videoRaw=body.querySelector('#amdVideo').value.trim();
+    var v=videoEmbed(videoRaw);
+    if(videoRaw&&(!v||v.error)){ status(body,'That video link is not a YouTube, Instagram, TikTok or Facebook link I can show. Check it and try again.'); return; }
+    var dest=body.querySelector('#amdDest').value;
+    var personal=dest==='personal';
+    var world=dest.indexOf('world:')===0?dest.slice(6):null;
+    var title=body.querySelector('#amdTitle').value.trim()||firstSentence(blocks[0].body);
+    var marker={ v:1, kind:'post', personal:personal, world:world, image:img.value||'', video:videoRaw||'', embed:v?v.embed:'', blocks:blocks };
+    var row={ ib_id:'IB-POST-'+a+'-'+Date.now().toString(36), title:title,
+      nutshell:String(blocks[0].body).slice(0,600),
+      human_note:blocks.map(function(b){ return b.body; }).join('\n\n'),
+      machine_note:JSON.stringify(marker), source:'citizen-post', author:a, note_created:new Date().toISOString() };
+    var colMap={ 'CHILD NOTE':'child_note', 'GRANDMA NOTE':'grandma_note', 'WHAT IT MEANS':'what_it_means', "WHAT'S IN IT FOR YOU":'whats_in_it_for_you', 'HOW TO APPLY':'how_it_applies', 'HOW IT APPLIES':'how_it_applies' };
+    blocks.forEach(function(b){ var c=colMap[String(b.label||'').toUpperCase()]; if(c&&!row[c]) row[c]=b.body; });
+    status(body,'Publishing…');
+    postRow(row).then(function(){
+      status(body,'Published. Your post is live in '+(world?('the '+world+' world feed'):personal?'your Personal feed':'the Collective feed')+'.');
+      loadWorldPosts().then(function(){ renderCreations(); });
+      var btn=body.querySelector('#amdPublish'); btn.textContent='See it in the feed →';
+      btn.onclick=function(){
+        closeDoor();
+        if(world){ var w=state.worlds.find(function(x){ return x.name===world; }); if(w){ enterWorld(w); return; } }
+        if(personal){ try{ location.hash='#/hub/feed-personal'; }catch(e){} if(window.uhSetView) window.uhSetView('personal'); }
+        else { try{ location.hash='#/hub/feed'; }catch(e){} if(window.uhSetView) window.uhSetView('collective'); }
+      };
+    }).catch(function(e){ status(body,'The post did not save ('+String(e.message||e)+'). Nothing was published — try again.'); });
+  });
+}
+
+/* ---------- CREATE NOTE — the personal note composer ---------- */
+function openNote(){
+  var body=openDoor('Create note', ''
+    +'<div class="amd-board"><h3>Create a note — yours alone</h3>'
+    +'<p>A note is personal. It saves into your own space and shows in your Personal feed — never in the public feed, and it carries no social sharing.</p>'
+    +'<label class="amd-lbl">Title</label><input id="amdNoteTitle" class="amd-in" type="text" placeholder="What is this note called?">'
+    +'<label class="amd-lbl">Your note</label><textarea id="amdNoteBody" class="amd-in" style="min-height:170px" placeholder="Write it here — it saves for you, exactly as you write it…"></textarea>'
+    +'<div class="amd-btnrow"><button type="button" class="amd-btn green" id="amdNoteSave">Save my note</button></div>'
+    +'<div class="amd-status" role="status"></div></div>');
+  if(!body) return;
+  body.querySelector('#amdNoteSave').addEventListener('click', function(){
+    var a=alias();
+    if(!a){ status(body,'Your identity is not on this device yet — finish entering your name first, then save.'); return; }
+    var txt=body.querySelector('#amdNoteBody').value.trim();
+    if(!txt){ status(body,'Write your note first.'); return; }
+    var title=body.querySelector('#amdNoteTitle').value.trim()||firstSentence(txt);
+    var marker={ v:1, kind:'note', personal:true, world:null, image:'', video:'', embed:'', blocks:[{ label:'In a Nutshell', body:txt }] };
+    var row={ ib_id:'IB-NOTE-'+a+'-'+Date.now().toString(36), title:title, nutshell:txt.slice(0,600), human_note:txt,
+      machine_note:JSON.stringify(marker), source:'citizen-note', author:a, note_created:new Date().toISOString() };
+    status(body,'Saving…');
+    postRow(row).then(function(){
+      status(body,'Saved. Your note is in your Personal feed.');
+      var btn=body.querySelector('#amdNoteSave'); btn.textContent='See it in Personal →';
+      btn.onclick=function(){ closeDoor(); try{ location.hash='#/hub/feed-personal'; }catch(e){} if(window.uhSetView) window.uhSetView('personal'); };
+    }).catch(function(e){ status(body,'The note did not save ('+String(e.message||e)+'). Try again.'); });
+  });
+}
+
+/* ---------- CREATE WORLD — a new feed, not a clone ---------- */
+function coverChoices(){
+  var out=[];
+  try{
+    var lib=window.R37_WEEK_COVERS||{};
+    [1,2,3,4,5,6,0].forEach(function(d){ var e=lib[d]; if(e&&e.afternoon) out.push(e.afternoon); });
+    var t=lib[new Date().getDay()]||{}; ['night','morning','evening'].forEach(function(s){ if(t[s]) out.push(t[s]); });
+  }catch(e){}
+  return out.slice(0,8);
+}
+function openWorld(){
+  var covers=coverChoices();
+  var body=openDoor('Create world', ''
+    +'<div class="amd-board"><h3>Create a world — a new feed of your own</h3>'
+    +'<p>A world is a new smart app feed: name it, give it a cover, and the same system works inside it — your posts auto-organize there, and you communicate with the people in that world. Make as many as you like: business, personal, any topic.</p>'
+    +'<label class="amd-lbl">World name</label><input id="amdWorldName" class="amd-in" type="text" placeholder="What is this world called?">'
+    +'<label class="amd-lbl">What kind of world?</label><select id="amdWorldKind" class="amd-in"><option>Topic</option><option>Business</option><option>Personal</option></select>'
+    +'<label class="amd-lbl">Its cover — pick one, or upload your own</label>'
+    +'<div class="amd-covers" id="amdCovers">'+covers.map(function(u,i){ return '<button type="button" data-amd-cover="'+esc(u)+'"'+(i===0?' class="on"':'')+'><img src="'+esc(u)+'" alt=""></button>'; }).join('')+'</div>'
+    +'<input class="amd-in" type="file" accept="image/*" data-amd-imgfile style="margin-top:10px">'
+    +'<img class="amd-media" data-amd-imgprev alt="" style="display:none">'
+    +'<div class="amd-btnrow"><button type="button" class="amd-btn green" id="amdWorldCreate">Create the world</button></div>'
+    +'<div class="amd-status" role="status"></div></div>');
+  if(!body) return;
+  var img=wireImageField(body);
+  var chosen=covers[0]||'';
+  body.querySelector('#amdCovers').addEventListener('click', function(ev){
+    var b=ev.target.closest?ev.target.closest('[data-amd-cover]'):null; if(!b) return;
+    chosen=b.getAttribute('data-amd-cover');
+    body.querySelectorAll('[data-amd-cover]').forEach(function(x){ x.classList.toggle('on', x===b); });
+  });
+  body.querySelector('#amdWorldCreate').addEventListener('click', function(){
+    var a=alias();
+    if(!a){ status(body,'Your identity is not on this device yet — finish entering your name first, then create.'); return; }
+    var name=body.querySelector('#amdWorldName').value.trim();
+    if(!name){ status(body,'Give the world a name first.'); return; }
+    var kind=body.querySelector('#amdWorldKind').value;
+    var cover=img.value||chosen||'';
+    var slug=slugify(name)+'-'+Date.now().toString(36);
+    var meta={ world:1, name:name, kind:kind, cover:cover, slug:slug, created:new Date().toISOString() };
+    var row={ ib_id:'IB-VAULT-'+a+'-W-'+slug, title:'World — '+name+' [world]', nutshell:cover, human_note:JSON.stringify(meta),
+      machine_note:JSON.stringify(meta), source:'vault-citizen-save', author:a, note_created:new Date().toISOString() };
+    status(body,'Creating your world…');
+    postRow(row).then(function(){
+      state.worlds.push(meta); state.sig=''; renderCreations();
+      try{ window.NayaWorlds=state.worlds.map(function(w){ return { id:w.slug, name:w.name }; }); }catch(e){}
+      status(body,'Your world is created. It lives in the Feed menu under Worlds, and in your sidebar.');
+      var btn=body.querySelector('#amdWorldCreate'); btn.textContent='Enter '+name+' →';
+      btn.onclick=function(){ enterWorld(meta); };
+    }).catch(function(e){ status(body,'The world did not save ('+String(e.message||e)+'). Try again.'); });
+  });
+}
+
+/* ---------- CREATE A STORY — the Story of Naya template ---------- */
+function chapterEditorHTML(){
+  return '<div class="amd-block"><div class="amd-blockbar"><input class="amd-in amd-ch-h" placeholder="Chapter heading"><button type="button" class="amd-x" data-amd-delch aria-label="Remove this chapter">✕</button></div>'
+    +'<input class="amd-in amd-ch-img" type="text" placeholder="Image link for this chapter (https://…) — or leave empty">'
+    +'<input class="amd-in amd-ch-vid" type="text" placeholder="Video link (YouTube / Instagram / TikTok / Facebook) — or leave empty" style="margin-top:8px">'
+    +'<textarea class="amd-in amd-ch-body" placeholder="This chapter’s words…" style="margin-top:8px"></textarea></div>';
+}
+function openStory(){
+  var body=openDoor('Create a Story', ''
+    +'<div class="amd-board"><h3>Create a Story — the Story of Naya template</h3>'
+    +'<p>Your story wears the official Story format: chapters of pictures and words that move whole, frame by frame — the same template the Story of Naya itself is built on. Add your images, add a video, change the text: the template stays, the story is yours.</p>'
+    +'<label class="amd-lbl">Story title</label><input id="amdStoryTitle" class="amd-in" type="text" placeholder="What is your story called?">'
+    +'<div id="amdChapters">'+chapterEditorHTML()+'</div>'
+    +'<div class="amd-btnrow"><button type="button" class="amd-btn blue" id="amdAddChapter">＋ Add chapter</button></div>'
+    +'<label class="amd-check"><input type="checkbox" id="amdStoryTabs"> Headline it in my Smart Tabs, so it is always findable</label>'
+    +'<div class="amd-btnrow"><button type="button" class="amd-btn green" id="amdStorySave">Save my story</button></div>'
+    +'<div class="amd-status" role="status"></div></div>');
+  if(!body) return;
+  body.querySelector('#amdAddChapter').addEventListener('click', function(){
+    var d=document.createElement('div'); d.innerHTML=chapterEditorHTML();
+    body.querySelector('#amdChapters').appendChild(d.firstChild);
+  });
+  body.querySelector('#amdChapters').addEventListener('click', function(ev){
+    var x=ev.target.closest?ev.target.closest('[data-amd-delch]'):null;
+    if(x){ var blk=x.closest('.amd-block'); if(blk) blk.remove(); }
+  });
+  body.querySelector('#amdStorySave').addEventListener('click', function(){
+    var a=alias();
+    if(!a){ status(body,'Your identity is not on this device yet — finish entering your name first, then save.'); return; }
+    var title=body.querySelector('#amdStoryTitle').value.trim();
+    if(!title){ status(body,'Give your story a title first.'); return; }
+    var chapters=[];
+    var bad='';
+    body.querySelectorAll('#amdChapters .amd-block').forEach(function(blk){
+      var h=blk.querySelector('.amd-ch-h').value.trim();
+      var im=blk.querySelector('.amd-ch-img').value.trim();
+      var vd=blk.querySelector('.amd-ch-vid').value.trim();
+      var tx=blk.querySelector('.amd-ch-body').value.trim();
+      if(!h&&!tx&&!im&&!vd) return;
+      var v=videoEmbed(vd);
+      if(vd&&(!v||v.error)) bad=vd;
+      chapters.push({ h:h, image:im, video:vd, embed:v?v.embed:'', body:tx });
+    });
+    if(bad){ status(body,'One chapter’s video link is not a YouTube, Instagram, TikTok or Facebook link I can show: '+bad); return; }
+    if(!chapters.length){ status(body,'Add at least one chapter with words or a picture.'); return; }
+    var slug=slugify(title)+'-'+Date.now().toString(36);
+    var meta={ story:1, title:title, chapters:chapters, inTabs:!!body.querySelector('#amdStoryTabs').checked, slug:slug, created:new Date().toISOString() };
+    var row={ ib_id:'IB-VAULT-'+a+'-S-'+slug, title:'Story — '+title+' [story]', nutshell:firstSentence(chapters[0].body||title),
+      human_note:JSON.stringify(meta), machine_note:JSON.stringify(meta), source:'vault-citizen-save', author:a, note_created:new Date().toISOString() };
+    status(body,'Saving your story…');
+    postRow(row).then(function(){
+      state.stories.push(meta); state.sig=''; renderCreations();
+      status(body,'Saved. Your story lives in your sidebar, under Your Stories.');
+      var btn=body.querySelector('#amdStorySave'); btn.textContent='Read my story →';
+      btn.onclick=function(){ openStoryViewer(meta); };
+    }).catch(function(e){ status(body,'The story did not save ('+String(e.message||e)+'). Try again.'); });
+  });
+}
+function openStoryViewer(st){
+  var idx=0;
+  var body=openDoor(st.title, '<div class="amd-board" id="amdStoryView"></div>');
+  if(!body) return;
+  var view=body.querySelector('#amdStoryView');
+  function draw(){
+    var ch=st.chapters[idx]||{};
+    var media='';
+    if(ch.embed) media='<div class="ib-video"><iframe src="'+esc(ch.embed)+'" title="Video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>';
+    else if(ch.image) media='<img class="amd-view-img" src="'+esc(ch.image)+'" alt="">';
+    view.innerHTML='<p style="opacity:.85">Chapter '+(idx+1)+' of '+st.chapters.length+'</p>'
+      +(ch.h?'<h3>'+esc(ch.h)+'</h3>':'')
+      +media
+      +String(ch.body||'').split(/\n\s*\n/).map(function(p){ return '<p>'+esc(p)+'</p>'; }).join('')
+      +'<div class="amd-navrow"><button type="button" class="amd-btn blue" id="amdPrev" '+(idx===0?'disabled style="opacity:.45"':'')+'>‹ Back</button>'
+      +'<button type="button" class="amd-btn blue" id="amdNext" '+(idx>=st.chapters.length-1?'disabled style="opacity:.45"':'')+'>Next ›</button></div>';
+    var pv=view.querySelector('#amdPrev'), nx=view.querySelector('#amdNext');
+    if(pv) pv.addEventListener('click', function(){ if(idx>0){ idx--; draw(); } });
+    if(nx) nx.addEventListener('click', function(){ if(idx<st.chapters.length-1){ idx++; draw(); } });
+  }
+  draw();
+}
+
+/* ---------- ADD A PAGE — the universal template ---------- */
+function sectionEditorHTML(){
+  return '<div class="amd-block"><div class="amd-blockbar"><input class="amd-in amd-sec-h" placeholder="Section heading"><button type="button" class="amd-x" data-amd-delsec aria-label="Remove this section">✕</button></div>'
+    +'<textarea class="amd-in amd-sec-body" placeholder="This section’s words…"></textarea></div>';
+}
+function openPage(){
+  var parentOpts='<option value="Personal">My Personal page</option>'+state.worlds.map(function(w){ return '<option value="'+esc(w.name)+'">World — '+esc(w.name)+'</option>'; }).join('');
+  var body=openDoor('Add a Page', ''
+    +'<div class="amd-board"><h3>Add a Page — on anything you want</h3>'
+    +'<p>A page wears the same universal template as About and the Story. It lives in your sidebar, as a tree off the page it belongs to — and you can headline it in your Smart Tabs so it is always findable.</p>'
+    +'<label class="amd-lbl">Page title</label><input id="amdPageTitle" class="amd-in" type="text" placeholder="What is this page called?">'
+    +'<label class="amd-lbl">It belongs to</label><select id="amdPageParent" class="amd-in">'+parentOpts+'</select>'
+    +'<label class="amd-lbl">Picture (on top) — upload one, or paste an image link</label>'
+    +'<input class="amd-in" type="file" accept="image/*" data-amd-imgfile>'
+    +'<input class="amd-in" type="text" placeholder="…or an image link (https://…)" data-amd-imgurl style="margin-top:8px">'
+    +'<img class="amd-media" data-amd-imgprev alt="" style="display:none">'
+    +'<div id="amdSections">'+sectionEditorHTML()+'</div>'
+    +'<div class="amd-btnrow"><button type="button" class="amd-btn blue" id="amdAddSection">＋ Add section</button></div>'
+    +'<label class="amd-check"><input type="checkbox" id="amdPageTabs" checked> Also put it in my Smart Tabs, headlined and always findable</label>'
+    +'<div class="amd-btnrow"><button type="button" class="amd-btn green" id="amdPageSave">Save my page</button></div>'
+    +'<div class="amd-status" role="status"></div></div>');
+  if(!body) return;
+  var img=wireImageField(body);
+  body.querySelector('#amdAddSection').addEventListener('click', function(){
+    var d=document.createElement('div'); d.innerHTML=sectionEditorHTML();
+    body.querySelector('#amdSections').appendChild(d.firstChild);
+  });
+  body.querySelector('#amdSections').addEventListener('click', function(ev){
+    var x=ev.target.closest?ev.target.closest('[data-amd-delsec]'):null;
+    if(x){ var blk=x.closest('.amd-block'); if(blk) blk.remove(); }
+  });
+  body.querySelector('#amdPageSave').addEventListener('click', function(){
+    var a=alias();
+    if(!a){ status(body,'Your identity is not on this device yet — finish entering your name first, then save.'); return; }
+    var title=body.querySelector('#amdPageTitle').value.trim();
+    if(!title){ status(body,'Give the page a title first.'); return; }
+    var sections=[];
+    body.querySelectorAll('#amdSections .amd-block').forEach(function(blk){
+      var h=blk.querySelector('.amd-sec-h').value.trim();
+      var tx=blk.querySelector('.amd-sec-body').value.trim();
+      if(h||tx) sections.push({ h:h, body:tx });
+    });
+    if(!sections.length){ status(body,'Give the page at least one section with words.'); return; }
+    var parent=body.querySelector('#amdPageParent').value;
+    var slug=slugify(title)+'-'+Date.now().toString(36);
+    var meta={ page:1, title:title, parent:parent, image:img.value||'', sections:sections, inTabs:!!body.querySelector('#amdPageTabs').checked, slug:slug, created:new Date().toISOString() };
+    var row={ ib_id:'IB-VAULT-'+a+'-P-'+slug, title:'Page — '+title+' [page]', nutshell:firstSentence(sections[0].body||title),
+      human_note:JSON.stringify(meta), machine_note:JSON.stringify(meta), source:'vault-citizen-save', author:a, note_created:new Date().toISOString() };
+    status(body,'Saving your page…');
+    postRow(row).then(function(){
+      state.pages.push(meta); state.sig=''; renderCreations();
+      status(body,'Saved. Your page is in your sidebar under '+(parent==='Personal'?'Personal':parent)+', and in your Smart Tabs.');
+      var btn=body.querySelector('#amdPageSave'); btn.textContent='Open my page →';
+      btn.onclick=function(){ openPageViewer(meta); };
+    }).catch(function(e){ status(body,'The page did not save ('+String(e.message||e)+'). Try again.'); });
+  });
+}
+function openPageViewer(pg){
+  var body=openDoor(pg.title, ''
+    +'<div class="amd-board"><h3>'+esc(pg.title)+'</h3>'
+    +(pg.image?'<img class="amd-view-img" src="'+esc(pg.image)+'" alt="">':'')
+    +(pg.sections||[]).map(function(s){
+      return '<div class="amd-board" style="margin:12px 0">'+(s.h?'<h4 style="margin-top:0">'+esc(s.h)+'</h4>':'')
+        +String(s.body||'').split(/\n\s*\n/).map(function(p){ return '<p>'+esc(p)+'</p>'; }).join('')+'</div>';
+    }).join('')+'</div>');
+  return body;
+}
+
+/* ---------- the menu interception ---------- */
+document.addEventListener('click', function(ev){
+  var t=ev.target&&ev.target.closest?ev.target.closest('#hubPlusCreate [data-hub-plus]'):null;
+  if(!t) return;
+  var k=t.getAttribute('data-hub-plus');
+  if(['post','note-cal','project','create-world','story','page'].indexOf(k)===-1) return;
+  ev.preventDefault(); ev.stopPropagation();
+  if(window.hubClosePlusMenus) window.hubClosePlusMenus();
+  if(k==='post') openPost();
+  else if(k==='note-cal') openNote();
+  else if(k==='project'){ window.location.href='https://project.nayanet.app/'; }
+  else if(k==='create-world') openWorld();
+  else if(k==='story') openStory();
+  else if(k==='page') openPage();
+}, true);
+
+/* ---------- boot ---------- */
+function boot(){
+  wrapSetView();
+  loadCreations();
+  setInterval(function(){ wrapSetView(); renderCreations(); if(window.uhView==='world') filterWorldCards(); }, 4000);
+}
+if(document.readyState==='complete') boot();
+else window.addEventListener('load', boot);
+setTimeout(boot, 2000);
+})();
+</script>
 </body>
 </html>
