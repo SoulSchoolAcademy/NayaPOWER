@@ -23500,5 +23500,16 @@ document.addEventListener('click', function(ev){
 .intel-board .ib-blocktop{width:100%!important}
 </style>
 
+
+<style id="hub-shotfix4-20261203-css">
+/* ===== HUB ROUND 4 — the N, dead centre, by construction =====
+   The identity (orb + headline + stamp) is the blocktop's only
+   in-flow child and centres on the board; the Create World / Pin /
+   Save actions keep their top-right seat, absolute. */
+.intel-board .ib-blocktop{display:flex!important;justify-content:center!important;position:relative}
+.intel-board .ib-blocktop .ib-identity{grid-column:auto;justify-self:auto}
+.intel-board .ib-blocktop .board-top-actions{position:absolute;right:0;top:0;grid-column:auto;justify-self:auto}
+</style>
+
 </body>
 </html>
