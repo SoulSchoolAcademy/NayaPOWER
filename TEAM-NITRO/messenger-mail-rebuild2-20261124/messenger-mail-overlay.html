@@ -14947,11 +14947,15 @@ document.addEventListener('click', function(ev){
 
 <style id="cc-connect-css">
 /* CONTACT CARD PASS unit 2: the Connect jewel joins the card's jewel row.
-   Five jewels sit at one uniform size so the row holds at phone width. */
+   Five across must fit the card's inner row (250px at phone width):
+   the family's own s42 size (42px, the size these jewels carried before
+   the four-across enlargement) + an 8px gap = 242px. Uniform — all five
+   the same size, or the row reads broken. */
+.theme-board.person .icons.cc-five{gap:8px}
 .theme-board.person .icons.cc-five .jwrap,
 .theme-board.person .icons.cc-five .jscale,
-.theme-board.person .icons.cc-five .jewel{width:50px;height:50px}
-.theme-board.person .icons.cc-five .jewel svg{width:26px;height:26px}
+.theme-board.person .icons.cc-five .jewel{width:42px;height:42px}
+.theme-board.person .icons.cc-five .jewel svg{width:22px;height:22px}
 .jwrap.cc-connect.cc-on .jewel{box-shadow:0 0 24px -2px var(--jcg),0 10px 22px rgba(0,0,0,.55)}
 </style>
 <script id="cc-connect-js">
