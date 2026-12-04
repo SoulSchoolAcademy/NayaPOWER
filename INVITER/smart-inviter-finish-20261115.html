@@ -1058,6 +1058,31 @@ window.addEventListener('scroll', function(){
 var SB='/rooms/growth/api';
 var ANON='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRhaGlzYXNncGZ2emlzd3F2bXZtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc2MjM3ODgsImV4cCI6MjEwMzE5OTc4OH0.zX2r3T23sKebUMBdNg-4Noxos8JFOHaK2rRwqAVXU_s';
 var ALIAS='flagship-personal';
+/* SHARE SYNC — 2026-12-04 (Shawn's ruling): the worker injects
+   window.NAYA_INVITER (the inviter from the path) at serve time, but this
+   page never read it, so the link, the wordings and every share ran under
+   the baked seat above — and the credit went to the wrong citizen.
+   From here the page runs under the viewing citizen's own alias whenever
+   the injection is present: their link, their shares, their credit. With
+   no injection (the root) the baked seat stands, exactly as before. The
+   alias shape is the system's own rule, the same test the pricing seam
+   runs on ?alias=. The seat link baked into the wording fields and the
+   Smart Link name field is rewritten to the citizen's link in the same
+   pass — a share whose words carry the seat's link is not synced. */
+if(window.NAYA_INVITER && /^[a-z0-9][a-z0-9-]{0,62}$/.test(String(window.NAYA_INVITER))) ALIAS=String(window.NAYA_INVITER);
+if(ALIAS!=='flagship-personal'){
+  var SEAT_LINK='https://nayanet.app/flagship-personal', MY_LINK='https://nayanet.app/'+ALIAS;
+  ['gr-tpl-friend','gr-tpl-business','gr-tpl-social'].forEach(function(id){
+    var ta=document.getElementById(id);
+    if(ta && String(ta.value).indexOf(SEAT_LINK)!==-1) ta.value=String(ta.value).split(SEAT_LINK).join(MY_LINK);
+  });
+  var slName=document.getElementById('gr-sl-name');
+  if(slName && slName.value==='flagship-personal') slName.value=ALIAS;
+  try{
+    var savedW=localStorage.getItem('nayanet.growth.wordings');
+    if(savedW && savedW.indexOf(SEAT_LINK)!==-1) localStorage.setItem('nayanet.growth.wordings', savedW.split(SEAT_LINK).join(MY_LINK));
+  }catch(e){}
+}
 function sbReq(method, path, body){
   var opts={method:method, cache:'no-store',
     headers:{'apikey':ANON,'Authorization':'Bearer '+ANON}};
