@@ -25434,5 +25434,56 @@ load(); wrapView(); watchOrb();
 })();
 </script>
 
+<style id="cc-hub-fix-css">
+/* CONTACT CARD / CONNECT PANEL — HUB SEAM (2026-12-04, Shawn ~09:35-09:41 MST).
+   (1) THE STRAY STRIP: the pale vertical strip stuck at the screen's right
+   edge beside the Connect panel was the page's own scrollbar showing in
+   the ~10px column the fixed rail cannot cover (fixed elements stop at
+   the scrollbar's edge), painted in the Hub's global pale-gradient
+   scrollbar style — plus the rail's own scrollbar in the same style.
+   Root fix: the rail's own scrollbar is never drawn (the people list
+   inside is the scroller; the rail still scrolls by wheel/touch), the
+   list's scrollbar becomes a slim dark in-panel bar, and while the panel
+   is open the rail is nudged 12px right (JS below) so it COVERS the page
+   scrollbar column — nothing hangs off the side; closed, nothing remains.
+   (2) THE RAIL CARD (same family treatment as the mail card): the orb
+   grows --s 48 -> 60px (+25%, box likewise) so the initial carries the
+   same visual weight as the % tile block (65px tall); the name is
+   featured — centred in its row, 24px, etched into the board, proper
+   case on display (the alias underneath is untouched). */
+aside.rail.right{scrollbar-width:none !important;}
+aside.rail.right::-webkit-scrollbar{width:0 !important;height:0 !important;display:none;}
+#hubPeopleList{scrollbar-width:thin;scrollbar-color:#2c303c transparent;}
+#hubPeopleList::-webkit-scrollbar{width:6px;}
+#hubPeopleList::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#3b404d,#17181f);border:1px solid rgba(255,255,255,.16);box-shadow:none;}
+aside.rail.right.cc-cover-edge{right:-12px !important;}
+#hubPeopleList .person .who .orb{--s:60px !important;width:60px !important;height:60px !important;}
+#hubPeopleList .person-name{text-align:center;}
+#hubPeopleList .person .nm{
+  font-size:24px !important;
+  text-transform:capitalize;
+  letter-spacing:.04em;
+  color:#ffffff;
+  text-shadow:0 -1px 0 rgba(255,255,255,.40), 0 1px 1px rgba(255,255,255,.13), 0 3px 5px rgba(0,0,0,.92);
+}
+</style>
+<script id="cc-hub-fix-js">
+/* While the Connect rail is open at the right edge, cover the page
+   scrollbar column (see the CSS note above). A light watcher: when the
+   rail leaves the edge or collapses, the class comes off and the page is
+   exactly as it was. */
+(function(){
+  function tick(){
+    var rail = document.querySelector('aside.rail.right');
+    if (!rail) return;
+    var r = rail.getBoundingClientRect();
+    var open = r.width > 40 && r.left < innerWidth && r.right > innerWidth - 26;
+    rail.classList.toggle('cc-cover-edge', open);
+  }
+  setInterval(tick, 700);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tick); else tick();
+})();
+</script>
+
 </body>
 </html>
