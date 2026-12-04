@@ -15210,7 +15210,10 @@ document.addEventListener('click', function(ev){
     if (!aliases.length) return;
     var ids = aliases.map(function(a){ return 'IB-VAULT-' + a + '-F-photo'; });
     var q = '/rest/v1/hub_smart_notes?select=ib_id,nutshell&ib_id=in.(' + ids.map(encodeURIComponent).join(',') + ')';
-    fetch(cc.SB + q, { headers: cc.headers() })
+    /* The photo seam's proven path: these rows are read with the page's
+       public credential (the sealed session token is refused by this
+       table's read policy — probed live 2026-12-04). */
+    fetch(cc.SB + q, { headers: { 'apikey': cc.ANON, 'Authorization': 'Bearer ' + cc.ANON } })
       .then(function(r){ return r.ok ? r.json() : null; })
       .then(function(rows){
         if (!rows) return;
@@ -15225,6 +15228,7 @@ document.addEventListener('click', function(ev){
       })
       .catch(function(){});
   }
+  window.__ccPhotoReport = function(){ return { fetched: fetched, citizens: Object.keys(photos) }; };
   var raf = false;
   function sched(){ if (raf) return; raf = true; requestAnimationFrame(function(){ raf = false; seat(); }); }
   new MutationObserver(sched).observe(document.documentElement, { childList: true, subtree: true });
