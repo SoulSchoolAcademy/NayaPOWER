@@ -24278,17 +24278,11 @@ document.addEventListener('click', function(ev){
   else if(t.closest('.notif-seg[data-notif="plus-connect"]')) rescueSegToggle();
 }, true);
 
-function runAll(){ runHeads(); sweepSubs(); syncLight(); enforceInitial(); honourConnect(); }
+function runAll(){ runHeads(); sweepSubs(); syncLight(); enforceInitial(); }
 if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', runAll); else runAll();
 [400, 1200, 2600, 5000].forEach(function(t){ setTimeout(runAll, t); });
 setInterval(function(){ syncLight(); enforceInitial(); watchSubs(); }, 2000);
 [800, 2500, 5000, 9000, 15000].forEach(function(t){ setTimeout(honourConnect, t); });
-/* Re-check round 2: the honour must not depend on when this seam happens
-   to evaluate in a 4.5 MB document — it re-reads on a slow interval for
-   the whole session, so the Hub follows the Settings toggle live, not
-   just at load. One small read; the panel follows within seconds. */
-setInterval(honourConnect, 10000);
-document.addEventListener('visibilitychange', function(){ if(!document.hidden) honourConnect(); });
 try{
   var mo = new MutationObserver(function(){ setTimeout(runAll, 80); });
   mo.observe(document.documentElement, { childList:true, subtree:true });
