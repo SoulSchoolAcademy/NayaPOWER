@@ -20105,8 +20105,11 @@ try{
   /* re-drop anything that rebuilds itself */
   function watchDrops(){
     try{
-      var mo=new MutationObserver(function(){ dropWhiteSelect(); dropGear(); dropDialog(); });
+      var __wdT=null;
+      var mo=new MutationObserver(function(){ if(__wdT) return; __wdT=setTimeout(function(){ __wdT=null; dropWhiteSelect(); dropGear(); dropDialog(); }, 250); });
       mo.observe(document.body, {childList:true, subtree:true});
+      /* PORTAL-JUMP CURE 7 (2026-12-04): watchDrops callback debounced 250ms
+         trailing — it ran three full drop scans on every body mutation batch. */
     }catch(e){}
   }
   function watchFeed(){
