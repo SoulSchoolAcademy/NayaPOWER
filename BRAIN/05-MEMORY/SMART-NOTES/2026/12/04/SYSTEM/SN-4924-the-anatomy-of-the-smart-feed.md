@@ -5,7 +5,7 @@
 ## In a Nutshell
 
 - Everything you care about, flowing past in order — the feed is an engine, not a page: the One Flow carries a Smart Note from filing to live on the feed, organized by the Auto Organizer's categories through the Smart Tabs.
-- Five hubs — Home, Personal, Business, Worlds, News — shown three at a time, the one you're in first; the side people change with the feed you're in.
+- Five hubs — Home, Personal, Business, Worlds, News — shown three at a time, the one you're in first; the News Hub is day-scoped like the Calendar: any day, what was going on that day.
 - Honest state, 2026-12-04: the flow runs today; ranking is still pinned-then-newest — ordering by match and by points is law, not yet mechanism — and the mobile reading fix lane is running under Shawn's ten-star order.
 
 ## Hook
@@ -61,7 +61,7 @@ Shawn's model, ruled 2026-12-04: there are **five main hubs** — **Home Hub · 
 - **Personal view:** Personal / Business / Collective
 - **Business view:** Business / Personal / Collective
 - **World view:** World / Personal / Collective
-- **News Hub:** Local / Province / Global
+- **News Hub:** Local / Province / Global — and the News Hub is **day-scoped like the Calendar**: go to any day and see what was going on *that day*; the news aligns to the day you're standing in (the Calendar anatomy carries the mechanic; day-scoping the news surfaces rides the same build frontier as the Calendar's day-alignment).
 
 The top-level labels stay **generic** — Home Hub, Personal, Business, Worlds, News Hub — never renamed to the citizen's own names; citizens understand the generic doors and find their own worlds inside them. And because a citizen can have more than one Personal (private, public), more than one Business, more than one World, **sub-tabs** list theirs under Personal / Business / Worlds and they select the one they want — the same pattern the side feed already uses.
 
