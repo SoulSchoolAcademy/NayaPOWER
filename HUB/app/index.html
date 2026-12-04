@@ -23461,20 +23461,49 @@ document.addEventListener('click', function(ev){
   /* R7 · continuous scroll: when the hidden next-page button nears the
      reader, fire it ourselves and hold the reader's place — the feed
      just keeps going, no click, no jump. */
-  var autoBusy = false;
+  var autoBusy = false, lastFireY = -1, lastFireT = 0;
+  /* R7 REBUILT 2026-12-03 (scroll-glitch root fix, hub-scroll-fix lane):
+     the first version fought the reader. The paginator button is
+     display:none, so getBoundingClientRect() on it is all zeros and the
+     proximity guard always passed - autoFeed fired on every scroll event
+     and every MutationObserver pass, anywhere on the page. Each fire
+     triggered the paginator handler's own smooth scrollIntoView (which
+     drags the reader to the first new board) and the old restore timers
+     then yanked scrollTo(0, staleY) at 60/320/750 ms - pushes in both
+     directions, forever (proven: 90 programmatic scrolls in one 2.5 min
+     probe, restores slamming a reader at y=52247 back to y=600).
+     The rebuild: proximity is measured on the feed's end (the hub
+     footer, always last and rendered), never on the hidden button; the
+     handler's scrollIntoView is swallowed only for targets inside the
+     feed and only during the synthetic click, so the append lands below
+     the reader and the reader is never moved; no restore timers exist;
+     and the MutationObserver no longer fires appends - appends are
+     scroll-driven and lockout-gated, so the page cannot self-drive. */
+  function feedNearEnd() {
+    var anchor = document.getElementById('hub-footer');
+    if (anchor) { var r = anchor.getBoundingClientRect(); return r.bottom <= window.innerHeight + 1400; }
+    var de = document.documentElement;
+    return (de.scrollHeight - (window.scrollY + window.innerHeight)) <= 1400;
+  }
   function autoFeed() {
     if (autoBusy) return;
     var btn = document.querySelector('.ib-unfold-next');
     if (!btn) return;
-    var r = btn.getBoundingClientRect();
-    if (r.top > window.innerHeight + 1400) return;
-    autoBusy = true;
-    var y = window.scrollY;
-    btn.click();
-    [60, 320, 750].forEach(function (t) { setTimeout(function () { window.scrollTo(0, y); }, t); });
-    setTimeout(function () { autoBusy = false; }, 900);
+    if (!feedNearEnd()) return;
+    var now = Date.now();
+    if (now - lastFireT < 1200) return;
+    if (lastFireY >= 0 && Math.abs(window.scrollY - lastFireY) < 300 && now - lastFireT < 4000) return;
+    autoBusy = true; lastFireY = window.scrollY; lastFireT = now;
+    var proto = Element.prototype, origSIV = proto.scrollIntoView;
+    proto.scrollIntoView = function () {
+      try { var feed = btn.parentElement; if (feed && (this === feed || feed.contains(this))) return; } catch (e) {}
+      return origSIV.apply(this, arguments);
+    };
+    try { btn.click(); } catch (e) {}
+    setTimeout(function () { proto.scrollIntoView = origSIV; }, 600);
+    setTimeout(function () { autoBusy = false; }, 1200);
   }
-  function run() { try { fixStamps(); } catch (e) {} try { fixNutshells(); } catch (e) {} try { autoFeed(); } catch (e) {} }
+  function run() { try { fixStamps(); } catch (e) {} try { fixNutshells(); } catch (e) {} }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
   else run();
   var pending = false;
