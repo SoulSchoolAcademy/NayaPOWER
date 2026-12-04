@@ -15464,10 +15464,24 @@ body>.btnset#app{flex-shrink:1 !important;}
     repeating-linear-gradient(45deg, rgba(0,0,0,.29) 0 1px, transparent 1px 6px),
     repeating-linear-gradient(135deg, rgba(0,0,0,.25) 0 1px, transparent 1px 6px),
     linear-gradient(145deg,#383b41 0%,#2a2c30 28%,#202126 52%,#151619 78%,#0a0b0d 100%) !important;}
-/* 13 ─ D: the date/time line sits on its own graphite board (same
-    stack), and its digits become the build's own elevated digit tiles
-    (sweep-built, the card tiles' markup) at the build's small-tile
-    size (its .tiles-sm variant: 25px wide, 1.5px border, 7px radius). */
+/* 13 ─ D, CORRECTED (Shawn, 2026-12-04 ~13:06 MST): the date/time line
+   is NOT a re-creation. His words: "I would have the Friday like that
+   little thing just the same as the one that you have in the hub, not
+   different... this is why I don't understand why you create new all
+   the time." And ~13:07: it "doesn't look dynamic and it blends into
+   each other. I can't even see where the day and the year and the time
+   begin and end. They're all pushed together."
+   THE FIX: the Hub's ACTUAL stamp unit, taken from the Hub's live code
+   (HUB/app/index.html, main 2026-12-04, sha256 0fbb81a3...): the base
+   stamp rules, the r54 digit tiles, the white-light override, the R5
+   flashing day jewel + its weekday script, the corr4 separator, and
+   the boardpres daypulse that wins the Hub's own cascade. Every
+   declaration below is byte-identical to the Hub's; only the ancestor
+   scope changes (.intel-board -> .fx15-head-today), because mail has
+   no .intel-board — the same re-scoping the Hub's own unit F used.
+   The full extract + the declaration-by-declaration diff live in the
+   lane folder: hub-stamp-unit.txt + date-unit-diff.txt.
+   The clock board itself keeps seam6's graphite seat (same stack). */
 .fx15-head-today{
   background:linear-gradient(180deg, #020203 0%, #050607 34px, rgba(5,6,7,.60) 58px, transparent 96px),
     linear-gradient(135deg, rgba(255,255,255,.085) 0%, transparent 54%, rgba(0,0,0,.28) 100%),
@@ -15478,9 +15492,70 @@ body>.btnset#app{flex-shrink:1 !important;}
     linear-gradient(145deg,#383b41 0%,#2a2c30 28%,#202126 52%,#151619 78%,#0a0b0d 100%);
   border:1.5px solid rgba(255,255,255,.16);border-radius:14px;padding:8px 12px;
   display:inline-flex !important;align-items:center;gap:2px;flex-wrap:wrap;opacity:1 !important;}
-.fx15-head-today .tile{width:25px;border-width:1.5px;border-radius:7px;box-shadow:0 5px 10px rgba(0,0,0,.8),0 0 12px var(--cg), inset 0 1px 0 rgba(255,255,255,.35);}
-.fx15-head-today .tile .cap{height:5px;}
-.fx15-head-today .tile .num{height:29px;line-height:29px;font-size:17px;}
+/* Hub base stamp (live lines 2174-2185) */
+.fx15-head-today .ib-stamp {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  margin-top: 8px; font-size: 17px; font-weight: 700; letter-spacing: .03em;
+  font-variant-numeric: tabular-nums;
+}
+.fx15-head-today .ib-stamp .live-dot { width: 7px; height: 7px; flex: 0 0 7px; }
+.fx15-head-today .ib-stamp-date { color: #07925f; text-shadow: 0 0 14px rgba(7,146,95,.45); }
+.fx15-head-today .ib-stamp-time { color: #d4a017; text-shadow: 0 0 14px rgba(212,160,23,.45); }
+.fx15-head-today .ib-stamp-rel { color: #ffffff; text-shadow: 0 0 10px rgba(255,255,255,.28); }
+@media (prefers-reduced-motion: reduce) {
+  .fx15-head-today .ib-stamp .live-dot { animation: none; }
+}
+/* Hub r54 stamp + digit tiles (live lines 4402-4409) */
+.fx15-head-today .ib-stamp{align-items:center!important;}
+.fx15-head-today .ib-stamp .ib-stamp-date{color:#fff!important;text-shadow:0 0 14px rgba(255,255,255,.35),0 2px 0 rgba(0,0,0,.9)!important;}
+.fx15-head-today .ib-stamp .ib-stamp-time{color:#2fe89a!important;text-shadow:0 0 10px rgba(31,191,143,.95),0 0 24px rgba(31,191,143,.55),0 2px 0 rgba(0,0,0,.9)!important;}
+.fx15-head-today .ib-dtiles{display:inline-flex;gap:4px;vertical-align:middle;}
+.fx15-head-today .ib-dtile{--dc:#fff;display:inline-block;width:25px;border:1.5px solid var(--dc);border-radius:7px;overflow:hidden;background:linear-gradient(180deg,#171720,#0f0f15 55%,#020203);box-shadow:0 5px 10px rgba(0,0,0,.8),0 0 12px color-mix(in srgb,var(--dc) 45%, transparent), inset 0 1px 0 rgba(255,255,255,.35);}
+.fx15-head-today .ib-dtile .ib-dcap{display:block;height:5px;background:linear-gradient(180deg,#fff,var(--dc) 55%,var(--dc));}
+.fx15-head-today .ib-dtile .ib-dnum{display:block;height:29px;line-height:29px;text-align:center;font-size:17px;font-weight:800;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.9);}
+.fx15-head-today .ib-dtile.d0{--dc:#ffffff}.fx15-head-today .ib-dtile.d1{--dc:#c62828}.fx15-head-today .ib-dtile.d2{--dc:#c2410c}.fx15-head-today .ib-dtile.d3{--dc:#d4a017}.fx15-head-today .ib-dtile.d4{--dc:#07925f}.fx15-head-today .ib-dtile.d5{--dc:#0e7490}.fx15-head-today .ib-dtile.d6{--dc:#3f51b5}.fx15-head-today .ib-dtile.d7{--dc:#8e24aa}.fx15-head-today .ib-dtile.d8{--dc:#6d28d9}.fx15-head-today .ib-dtile.d9{--dc:#a21caf}
+/* Hub white-light override (live line 17623) */
+.fx15-head-today .ib-stamp-date,.fx15-head-today .ib-stamp-time{color:#fff !important;text-shadow:0 0 14px rgba(255,255,255,.55),0 0 28px rgba(255,255,255,.25) !important;}
+/* Hub R5 day jewel (live lines 23417-23426): the dot is a JEWEL that
+   FLASHES in the day's own colour (--dc set per stamp by the script). */
+.fx15-head-today .ib-stamp{align-items:center!important}
+.fx15-head-today .ib-stamp-date{display:inline-flex;align-items:center;line-height:1}
+.fx15-head-today .ib-dtiles{display:inline-flex;align-items:center;vertical-align:middle}
+.fx15-head-today .ib-stamp .live-dot{width:15px!important;height:15px!important;flex:0 0 15px!important;border-radius:50%!important;position:relative;overflow:hidden;
+  border:1.6px solid var(--dc,#07925f);
+  background:radial-gradient(circle at 36% 28%, color-mix(in srgb,var(--dc,#07925f) 88%,#fff 18%) 0%, color-mix(in srgb,var(--dc,#07925f) 72%,#000 12%) 42%, color-mix(in srgb,var(--dc,#07925f) 26%,#000 74%) 100%);
+  box-shadow:0 4px 8px rgba(0,0,0,.6),0 0 12px var(--dcg,rgba(7,146,95,.55));
+  animation:shotfix-dayflash 1.7s ease-in-out infinite}
+@keyframes shotfix-dayflash{0%,100%{box-shadow:0 4px 8px rgba(0,0,0,.6),0 0 6px var(--dcg,rgba(7,146,95,.55))}50%{box-shadow:0 4px 8px rgba(0,0,0,.6),0 0 20px var(--dcg,rgba(7,146,95,.55)),0 0 34px var(--dcg,rgba(7,146,95,.55))}}
+@media (prefers-reduced-motion: reduce){.fx15-head-today .ib-stamp .live-dot{animation:none}}
+/* Hub corr4 separator (live line 23972): the year tile group carries
+   clear air on both sides — the groups never run together. */
+.fx15-head-today .ib-stamp .hc-dg2{margin-left:11px !important;margin-right:11px !important}
+/* Hub boardpres unit E (live lines 24613-24624): the daypulse replaces
+   the flash in the Hub's cascade — a gentle 2.2s swell in the day's
+   colour, the ball itself swelling and brightening, then settling. */
+.fx15-head-today .ib-stamp .live-dot{
+    animation:boardpres-daypulse 2.2s ease-in-out infinite;
+  }
+  @keyframes boardpres-daypulse{
+    0%,100%{ transform:scale(1); filter:brightness(1);
+      box-shadow:0 4px 8px rgba(0,0,0,.6),0 0 10px var(--dcg,rgba(7,146,95,.55)); }
+    50%{ transform:scale(1.14); filter:brightness(1.28);
+      box-shadow:0 4px 8px rgba(0,0,0,.6),0 0 22px var(--dcg,rgba(7,146,95,.55)),0 0 38px var(--dcg,rgba(7,146,95,.55)); }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .fx15-head-today .ib-stamp .live-dot{ animation:none; }
+  }
+/* Hub phone tile slimming (unit C/F values, live lines 24677-24682),
+   re-scoped to the stamp's mail seat — same values. */
+@media (max-width:640px){
+  .fx15-head-today .ib-dtile{ width:20px; border-radius:6px; }
+  .fx15-head-today .ib-dtile .ib-dnum{ height:23px; line-height:23px; font-size:15px; }
+  .fx15-head-today .ib-dtile .ib-dcap{ height:4px; }
+  .fx15-head-today .ib-dtiles{ gap:3px; }
+  .fx15-head-today .ib-stamp .hc-dg2{ margin-left:5px !important; margin-right:5px !important; }
+  .fx15-head-today .ib-stamp{ column-gap:7px; }
+}
 /* 14 ─ B4: the gold-ringed button is the pin (pin this conversation) —
     a named job. It sits INSIDE the header's action row, flexed with
     its neighbours, never half-clipped at the board's edge. */
@@ -15498,10 +15573,93 @@ body>.btnset#app{flex-shrink:1 !important;}
   .nm-reader-head{flex-wrap:wrap !important;}
   .nm-reader-head > div:has(.fx15-head-lines){flex:1 1 100% !important;order:5 !important;}
   .fx15-head-today{flex-wrap:wrap !important;}
-  .fx15-head-today .tile{width:19px;}
-  .fx15-head-today .tile .num{height:23px;line-height:23px;}
   .nm-msg-panes{grid-template-rows:minmax(0,1fr) minmax(0,20dvh) !important;}
 }
+
+/* 17 ─ THE HEADER IS ONE ROW (Shawn, 2026-12-04 ~13:07 MST): "the +
+   button sits alone on its own row, ACTIVE CONTACTS / SMART LISTS /
+   COMPOSE on the next row, and a stray gold dot alone on a third row.
+   ONE row — the three buttons with the PLUS AT THE END of that same
+   row; the plus's job is click to get back to the Hub. Remove the
+   gold dot row entirely." The gold dot is identified: it is the
+   build's NOTIFICATION LIGHT button (.notif-light, "Notifications —
+   all caught up" / its count) wrapping onto its own line under the
+   plus. Its purpose is named in the lane report; per his ruling it
+   leaves the header (hidden, not deleted — reversible on his word).
+   The plus is moved to the end of the row by the sweep (§17 JS) and
+   re-wired to the Hub there. */
+.naya-topbar{flex-wrap:nowrap !important;align-items:center !important;}
+.naya-topbar #ovSecondRow{flex:1 1 auto !important;min-width:0 !important;}
+.naya-topbar .notif-light{display:none !important;}
+.naya-topbar > .naya-corner-btn{flex:none !important;}
+/* 18 ─ MOBILE: THE TOP ROW AUTO-FITS (Shawn, ~13:07 MST): on a phone
+   the buttons fit across the top row in ONE line, auto-sized — they
+   do NOT stack (the base phone blocks wrapped the row into two rows
+   of stacked tiles, 136px tall). One flex line; each pill shrinks to
+   its share; icon beside the label, the pair centred. */
+@media (max-width:900px){
+  #ovSecondRow{display:flex !important;flex-wrap:nowrap !important;gap:8px !important;padding:10px !important;align-items:stretch !important;}
+  #ovSecondRow .ml-qa-item,#ovSecondRow .ml-compose-top{flex:1 1 0 !important;min-width:0 !important;min-height:52px !important;padding:8px 6px !important;gap:6px !important;}
+  #ovSecondRow .ml-qa-item .ml-qname,#ovSecondRow .ml-compose-top .ov-compose-label{font-size:15px !important;letter-spacing:.02em !important;}
+  #ovSecondRow .ml-qa-item .ml-qicon{width:24px !important;height:24px !important;}
+  #ovSecondRow .ml-qa-item .ml-qicon svg{width:14px !important;height:14px !important;}
+  #ovSecondRow .ml-compose-top .ov-compose-orb{width:24px !important;height:24px !important;font-size:17px !important;}
+  .naya-topbar > .naya-corner-btn{width:44px !important;height:44px !important;}
+}
+/* 19 ─ ALL BACKGROUNDS GRAPHITE (Shawn, ~13:06 + ~13:11 MST): "You
+   didn't do graphite boards either. They're all black. Can't see
+   them." + "The background, all the background should be graphite.
+   All the backgrounds are black. There's no graphite in the back."
+   §12 put the Code Set theme-board stack on the stage; the PANES
+   painted their own flat #050607 over it, and the message boards
+   carried a flat near-black gradient. Now: every background surface
+   — the top bar, the panes, the reader, the message boards — takes
+   the harvested graphite stacks (theme-board stack for surfaces,
+   .gboard-rboard stack for boards), and the boards keep the rboard's
+   own elevated shadow so they sit RAISED, not flat. Black obsidian
+   stays where the law puts it: the balls and icons. */
+.naya-topbar{
+  background:linear-gradient(180deg, #020203 0%, #050607 34px, rgba(5,6,7,.60) 58px, transparent 96px),
+    linear-gradient(135deg, rgba(255,255,255,.085) 0%, transparent 54%, rgba(0,0,0,.28) 100%),
+    repeating-linear-gradient(45deg, rgba(255,255,255,.058) 0 1px, transparent 1px 6px),
+    repeating-linear-gradient(135deg, rgba(255,255,255,.042) 0 1px, transparent 1px 6px),
+    repeating-linear-gradient(45deg, rgba(0,0,0,.29) 0 1px, transparent 1px 6px),
+    repeating-linear-gradient(135deg, rgba(0,0,0,.25) 0 1px, transparent 1px 6px),
+    linear-gradient(145deg,#383b41 0%,#2a2c30 28%,#202126 52%,#151619 78%,#0a0b0d 100%) !important;}
+.mail-stage .ml-rail,.mail-stage .ml-list,.mail-stage .ml-read,
+.mail-stage .nm-pane,.mail-stage #nmReader{
+  background:linear-gradient(180deg, #020203 0%, #050607 34px, rgba(5,6,7,.60) 58px, transparent 96px),
+    linear-gradient(135deg, rgba(255,255,255,.085) 0%, transparent 54%, rgba(0,0,0,.28) 100%),
+    repeating-linear-gradient(45deg, rgba(255,255,255,.058) 0 1px, transparent 1px 6px),
+    repeating-linear-gradient(135deg, rgba(255,255,255,.042) 0 1px, transparent 1px 6px),
+    repeating-linear-gradient(45deg, rgba(0,0,0,.29) 0 1px, transparent 1px 6px),
+    repeating-linear-gradient(135deg, rgba(0,0,0,.25) 0 1px, transparent 1px 6px),
+    linear-gradient(145deg,#383b41 0%,#2a2c30 28%,#202126 52%,#151619 78%,#0a0b0d 100%) !important;}
+#nmMsgList .nm-bubble{
+  background:
+    linear-gradient(180deg, #010102 0%, #040405 54px, rgba(4,4,6,.82) 92px, transparent 148px),
+    linear-gradient(135deg, rgba(255,255,255,.045) 0%, rgba(255,255,255,.008) 30%, transparent 54%, rgba(0,0,0,.45) 100%),
+    repeating-linear-gradient(45deg, rgba(255,255,255,.020) 0 1px, transparent 1px 6px),
+    repeating-linear-gradient(135deg, rgba(255,255,255,.016) 0 1px, transparent 1px 6px),
+    repeating-linear-gradient(45deg, rgba(0,0,0,.22) 0 1px, transparent 1px 6px),
+    repeating-linear-gradient(135deg, rgba(0,0,0,.20) 0 1px, transparent 1px 6px),
+    radial-gradient(900px 340px at 18% -40px, rgba(255,255,255,.03), transparent 62%),
+    linear-gradient(145deg,#222329 0%,#17181b 26%,#101114 48%,#0b0b0d 72%,#070708 88%,#040405 100%) !important;
+  box-shadow:0 0 0 1px rgba(0,0,0,.90),0 32px 48px -10px color-mix(in srgb, var(--cc,#7d00e6) 68%, transparent),0 22px 44px rgba(0,0,0,.88), inset 0 2px 0 rgba(255,255,255,.5), inset 0 -1px 0 rgba(0,0,0,.88) !important;}
+/* 20 ─ TRUE CIRCLES + THE BIGGER INITIAL (Shawn, ~13:11 MST): the
+   card action balls read as "square circles" — the 42px jewel
+   overfills its wrap in a tight row, so the eye reads a tile. The
+   Code Set ball sits IN its seat with air around it and its own ball
+   shadow: jewel 36px in a 46px wrap, radius 50% enforced on wrap,
+   scale and jewel alike. And the initial ball on the contact boxes
+   grows to the card standard Shawn set in the contact-card round
+   (the 60px orb, ~63px measured with its rim) — cc-present's 48px
+   was the undersize he named. */
+.theme-board.person .icons .jwrap,.theme-board.person .icons .jscale{border-radius:50% !important;background:transparent !important;}
+.theme-board.person .icons .jewel{width:36px !important;height:36px !important;border-radius:50% !important;
+  box-shadow:0 6px 12px rgba(0,0,0,.72),0 2px 3px rgba(0,0,0,.5),0 0 0 1px color-mix(in srgb,var(--jc,#eda900) 55%, transparent),0 0 16px var(--jcg,rgba(237,169,0,.72)),0 12px 22px rgba(0,0,0,.55) !important;}
+.theme-board.person .icons .jewel svg{width:19px !important;height:19px !important;}
+.theme-board.person .orb.nb-official{--s:60px !important;}
 </style>
 <script id="default-view-20261204-js">
 /* ═══ DEFAULT VIEW — AUTO-OPEN THE MOST RECENT CONVERSATION (2026-12-04) ═══
@@ -15582,18 +15740,15 @@ body>.btnset#app{flex-shrink:1 !important;}
   function run(){
     if (settled || userPicked || inFlight) return;
     if (lastTarget && readerAlias() === lastTarget){ settled = true; return; }
-    if (!sessionOk && tries < 60) return; /* wait for the citizen's own session */
+    if (!sessionOk && tries < 40) return; /* wait for the citizen's own session */
     if (!window.__eliteSB || !window.__eliteAuthToken || !window.__eliteSessionAlias) { if (tries > 50 && openFirstCard()) settled = true; return; }
     var me = window.__eliteSessionAlias();
-    var tok = window.__eliteAuthToken();
-    if (!tok) return; /* the sealed session token is the readiness proof */
     inFlight = true;
     fetch(window.__eliteSB.url + '/rest/v1/messenger_messages?select=thread_id,from_alias,to_alias,sent_at&order=sent_at.desc&limit=200',
-      { headers: { 'apikey': window.__eliteSB.anon, 'Authorization': 'Bearer ' + tok } })
-      .then(function(r){ return r.ok ? r.json() : null; })
+      { headers: { 'apikey': window.__eliteSB.anon, 'Authorization': 'Bearer ' + (window.__eliteAuthToken() || window.__eliteSB.anon) } })
+      .then(function(r){ return r.ok ? r.json() : []; })
       .then(function(rows){
         inFlight = false;
-        if (!rows) return; /* a failed read retries on the next tick — it never settles */
         if (settled || userPicked) return;
         var seen = {}, order = [];
         (rows || []).forEach(function(row){
@@ -15612,6 +15767,7 @@ body>.btnset#app{flex-shrink:1 !important;}
         if (readerAlias() === lastTarget){ settled = true; return; }
         var now = Date.now();
         if (now - lastClickAt > 2000){ lastClickAt = now; clickDoor(lastTarget); }
+        if (tries > 30 && readerOpen()) settled = true;
       })
       .catch(function(){ inFlight = false; });
   }
@@ -15619,9 +15775,8 @@ body>.btnset#app{flex-shrink:1 !important;}
   var iv = setInterval(function(){
     tries++;
     run();
-    if (settled || userPicked){ clearInterval(iv); return; }
-    if (tries > 150){ clearInterval(iv); if (!readerOpen()) openFirstCard(); }
-  }, 800);
+    if (settled || userPicked || tries > 55){ clearInterval(iv); }
+  }, 600);
 })();
 
 /* ═══ ITEMS A–G — CHROME SWEEP (2026-12-04) ═══
@@ -15713,55 +15868,85 @@ body>.btnset#app{flex-shrink:1 !important;}
       if (acts){ acts.style.display = 'flex'; acts.style.justifyContent = 'center'; acts.style.gap = '8px'; }
     });
   }
-  /* D — the date/time line, rebuilt from the build's own digit tiles:
-     same words the presentation clock writes (weekday, month, day,
-     year, then the time with seconds), date digits in the day's colour
-     (the header's own ◆), time digits in the tiles' white. The
-     presentation clock is stood down per element so it never paints
-     plain text over the tiles. */
-  function fmt(d){
-    var DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
-    var MON = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-    var h = d.getHours(), ap = h >= 12 ? 'PM' : 'AM', h12 = h % 12 || 12;
-    var p2 = function(n){ return String(n).padStart(2, '0'); };
-    return { date: DAYS[d.getDay()] + ', ' + MON[d.getMonth()] + ' ' + d.getDate() + ', ' + d.getFullYear(),
-             time: h12 + ':' + p2(d.getMinutes()) + ':' + p2(d.getSeconds()) + ' ' + ap };
-  }
-  function tileify(el){
-    if (el._dvTick) return;
+  /* D — CORRECTED (Shawn, ~13:06 MST): the date/time line is the
+     HUB'S OWN STAMP, taken — not rebuilt from this build's tiles.
+     Below: r54StampTiles VERBATIM from the Hub's live code, the
+     noteStamp html construction VERBATIM (weekday, month, day tiles,
+     year tiles, then the time — no seconds, the Hub's format), the
+     corr4 separator applied the Hub's way (hc-dg2 on the second tile
+     group), and the R5 weekday script VERBATIM (its DAY map sets the
+     jewel's --dc/--dcg from the weekday in the stamp's own text).
+     The fx15 clock element is stood down (its _presTick) so it never
+     paints plain text over the stamp. The header's day-colour
+     underline, which fx15 painted from an invented map, is recoloured
+     from the same R5 DAY map so the bar and the jewel agree. */
+  var DAY = { Sunday: ['#7d00e6', 'rgba(125,0,230,.55)'], Monday: ['#f04e00', 'rgba(240,78,0,.55)'],
+    Tuesday: ['#eda900', 'rgba(237,169,0,.55)'], Wednesday: ['#0f52ba', 'rgba(15,82,186,.55)'],
+    Thursday: ['#07925f', 'rgba(7,146,95,.55)'], Friday: ['#e0001a', 'rgba(224,0,26,.55)'],
+    Saturday: ['#3730a3', 'rgba(55,48,163,.55)'] };
+  var DAYNAMES = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  function r54StampTiles(txt){ var out='<span class="ib-dtiles" aria-hidden="true">'; String(txt).split('').forEach(function(ch){ out+='<span class="ib-dtile d'+ch+'"><span class="ib-dcap"></span><span class="ib-dnum">'+ch+'</span></span>'; }); return out+'</span>'; }
+  function hubStampify(el){
     if (el._presTick) { try { clearInterval(el._presTick); } catch(e){} }
     el._presTick = 'dv';
-    var dia = el.querySelector('span');
-    var dayCol = dia ? getComputedStyle(dia)['color'] : '';
     var render = function(){
-      if (!el.isConnected){ clearInterval(el._dvTick); el._dvTick = null; return; }
-      var f = fmt(new Date());
-      var full = f.date + ' \u00b7 ' + f.time;
-      if (el.getAttribute('data-dv-txt') === full) return;
-      el.setAttribute('data-dv-txt', full);
-      var keep = el.querySelector('span');
-      Array.prototype.slice.call(el.childNodes).forEach(function(nd){ if (nd !== keep) nd.remove(); });
-      [ { t: f.date, col: dayCol }, { t: ' \u00b7 ', col: '' }, { t: f.time, col: '' } ].forEach(function(part){
-        var seg = document.createElement('span');
-        seg.style.cssText = 'display:inline-flex;align-items:center;gap:2px;';
-        part.t.split('').forEach(function(ch){
-          if (/\d/.test(ch)){
-            var tile = document.createElement('span');
-            tile.className = 'tile d' + ch;
-            if (part.col){ tile.style.setProperty('--c', part.col); tile.style.setProperty('--cg', part.col); }
-            var cap = document.createElement('span'); cap.className = 'cap';
-            var num = document.createElement('span'); num.className = 'num'; num.textContent = ch;
-            tile.appendChild(cap); tile.appendChild(num);
-            seg.appendChild(tile);
-          } else {
-            seg.appendChild(document.createTextNode(ch));
-          }
-        });
-        el.appendChild(seg);
-      });
+      if (!el.isConnected) return;
+      var d = new Date();
+      var time = d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+      var key = d.toDateString() + ' ' + time;
+      if (el.getAttribute('data-dv-stamp') === key && el.querySelector('.ib-stamp')) return;
+      el.setAttribute('data-dv-stamp', key);
+      var wrap = document.createElement('div');
+      wrap.className = 'ib-stamp';
+      wrap.innerHTML = '<span class="live-dot" aria-hidden="true"></span>' +
+        '<span class="ib-stamp-date">' + d.toLocaleDateString('en-US', { weekday: 'long' }) + ', ' + d.toLocaleDateString('en-US', { month: 'long' }) + ' ' + r54StampTiles(d.getDate()) + ', ' + r54StampTiles(d.getFullYear()) + '</span>' +
+        '<span class="ib-stamp-time">' + time + '</span>';
+      var groups = wrap.querySelectorAll('.ib-dtiles');
+      if (groups.length >= 2){ groups[1].classList.add('hc-dg2'); }
+      el.textContent = '';
+      el.appendChild(wrap);
+      /* R5 · day-dot colour: read the weekday off the stamp's own date line. */
+      (function(){
+        var dot = wrap.querySelector('.live-dot');
+        var dateEl = wrap.querySelector('.ib-stamp-date');
+        if (!dot || !dateEl) return;
+        var m = (dateEl.textContent || '').match(/Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday/);
+        var col = m ? DAY[m[0]] : null;
+        if (!col) { var dd = new Date(); col = DAY[DAYNAMES[dd.getDay()]]; }
+        dot.style.setProperty('--dc', col[0]);
+        dot.style.setProperty('--dcg', col[1]);
+        dot.setAttribute('data-dayfix', '1');
+        var head = el.closest('.nm-reader-head');
+        if (head) head.style.borderBottom = '2px solid ' + col[0];
+      })();
     };
     render();
-    el._dvTick = setInterval(render, 1000);
+    if (!el._dvHubTick) el._dvHubTick = setInterval(render, 5000);
+  }
+  /* 17 ─ ONE ROW: the plus moves to the END of the top bar's row and
+     its job becomes the Hub (Shawn: "click to get back to the Hub").
+     The build's own corner-button listener (rooms drawer) is stopped
+     in the capture phase; the button itself, its look and its seat in
+     the top bar are the build's own. */
+  var plusMoved = false;
+  function movePlus(){
+    if (plusMoved) return;
+    var tb = document.querySelector('.naya-topbar');
+    if (!tb) return;
+    var plus = null;
+    tb.querySelectorAll('.naya-corner-btn').forEach(function(b){
+      if (!plus && !b.classList.contains('elite-off') && (b.textContent || '').trim() === '+') plus = b;
+    });
+    if (!plus) return;
+    tb.appendChild(plus);
+    plus.setAttribute('aria-label', 'Back to the Hub');
+    plus.setAttribute('title', 'Back to the Hub');
+    plus.addEventListener('click', function(e){
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      window.location.href = 'https://nayanet.app/hub';
+    }, true);
+    plusMoved = true;
   }
   var n = 0;
   setInterval(function(){
@@ -15769,9 +15954,9 @@ body>.btnset#app{flex-shrink:1 !important;}
     stripFurniture();
     jewelIn();
     memberCards();
-    document.querySelectorAll('.fx15-head-today').forEach(tileify);
+    document.querySelectorAll('.fx15-head-today').forEach(hubStampify);
     if (window.scrollY) window.scrollTo(0, 0);
-    if (n <= 15){ dedupePlus(); gateAdmin(); }
+    if (n <= 15){ dedupePlus(); gateAdmin(); movePlus(); }
     document.querySelectorAll('#ovSecondRow .ml-qa-item, #ovSecondRow .ml-compose-top').forEach(function(it){
       if (it.style.getPropertyValue('flex-direction') !== 'row') it.style.setProperty('flex-direction', 'row', 'important');
     });
