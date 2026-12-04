@@ -6,7 +6,7 @@
 
 - Paste any URL and it becomes a Smart Link: every click counted, per link, per day, read in Smart Stats. Know, don't guess.
 - The ambassador link and the cover link buttons are Smart Links by birth — the ambassador link is created the instant a citizen enters their name.
-- Honest state, 2026-12-04: tables live and clicks counting (1,912 on the flagship record); named break — the walk writes links to the Vault but not yet into smart_links, fix lane in flight.
+- Verified live by this lane, 2026-12-04: the walk-to-smart_links break found this morning was fixed the same day — rows written 17:13-17:14Z by the wiring lane's citizen and an independent checker's walk citizen prove walk-entered links are Smart Links now.
 
 ## Hook
 
@@ -48,7 +48,7 @@ Smart Links is the network's bridge to the *rest* of the internet: everything a 
 ## 4. THE HONEST STATE — 2026-12-04
 
 - **Built and proven:** the tables (`smart_links`, `smart_link_daily_stats`) exist in the live store; clicks are counted per link per day (the Dashboard's own record shows 1,912 real counted clicks); the ambassador link is issued at name entry; the cover link buttons render as one uniform unit in their ruled row.
-- **Named break, fix in flight:** the walkthrough's Links step writes a citizen's links into their **Vault** record but does not yet write them into `smart_links` — so links entered on the walk don't appear as Smart Links and their clicks can't be counted until they do. The cause-and-effect audit of 2026-12-04 found it; the wiring lane (`links-wiring-20261204`) is in flight. Until it lands, this anatomy says plainly: **walk-entered links are saved, but not yet Smart.**
+- **Named break — FIXED TODAY, verified live by this lane:** the cause-and-effect audit of 2026-12-04 found that the walkthrough's Links step wrote a citizen's links into their **Vault** record but not into `smart_links`, so walk-entered links couldn't be counted. The wiring lane (`links-wiring-20261204`) landed the fix the same day, and this lane verified it against the live table: rows written **2026-12-04 17:13–17:14Z** by the lane's citizen (`linkwire20261204a`) and by an independent checker's walk citizen (`pkgchk20261204b-your-website` — the preset slot name, minted by pasting the URL in the walk, exactly as designed). **Walk-entered links are Smart Links now.**
 - **Not built:** per-day link stats inside the Calendar (Smart Stats only, today).
 
 ## 5. WHERE IT LIVES
