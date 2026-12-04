@@ -15769,10 +15769,15 @@ body>.btnset#app{flex-shrink:1 !important;}
         lastTarget = seen[order[0]];
         if (readerAlias() === lastTarget){ settled = true; return; }
         var now = Date.now();
-        if (now - lastClickAt > 2000){ lastClickAt = now; clickDoor(lastTarget); }
+        if (now - lastClickAt > 4000){ lastClickAt = now; clickDoor(lastTarget); }
       })
       .catch(function(){ inFlight = false; });
   }
+  window.__dvAutoOpen = {
+    target: function(){ return lastTarget; },
+    alias: readerAlias,
+    reopen: function(){ if (lastTarget) clickDoor(lastTarget); }
+  };
   if (window.__eliteSessionReady && window.__eliteSessionReady.then) window.__eliteSessionReady.then(function(){ sessionOk = true; run(); });
   var iv = setInterval(function(){
     tries++;
@@ -15950,9 +15955,30 @@ body>.btnset#app{flex-shrink:1 !important;}
     }, true);
     plusMoved = true;
   }
+  /* The example conversation belongs to empty threads only. The
+     presentation sweep can paint it over a real thread when it samples
+     an empty frame mid-re-render; when the open thread is the very one
+     the citizen's own list proved has messages, one clean re-open
+     through the build's own door repaints the real boards. */
+  var mockFixAt = 0, mockFixCount = 0;
+  function mockGuard(){
+    var mock = document.querySelector('#nmMsgList .pres-mock');
+    if (!mock){ mockFixCount = 0; return; }
+    var real = document.querySelectorAll('#nmMsgList .nm-bubble');
+    var hasReal = false;
+    real.forEach(function(b){ if (!b.closest('.pres-mock')) hasReal = true; });
+    if (hasReal){ mock.remove(); return; }
+    var ao = window.__dvAutoOpen;
+    if (!ao || !ao.target || !ao.alias) return;
+    if (ao.alias() !== ao.target()) return;
+    if (mockFixCount >= 3 || Date.now() - mockFixAt < 5000) return;
+    mockFixAt = Date.now(); mockFixCount++;
+    ao.reopen();
+  }
   var n = 0;
   setInterval(function(){
     n++;
+    mockGuard();
     stripFurniture();
     jewelIn();
     memberCards();
