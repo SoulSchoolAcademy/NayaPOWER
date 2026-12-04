@@ -14687,7 +14687,8 @@ button::after,.nm-btn::after{display:none!important;animation:none!important}
 .elite-rate-slot .rate-row{justify-content:center!important}
 /* Compose — the title is a white Marcellus headline, not blue tracking */
 .mlx .ml-modal-title{color:#fff!important;letter-spacing:.01em!important;font-family:Marcellus,Georgia,serif!important}
-.mlx .ml-mode{white-space:nowrap}
+.mlx .ml-mode{white-space:nowrap;flex:1 1 auto!important;min-width:max-content!important}
+.mlx div:has(> .ml-mode){flex-wrap:wrap!important}
 /* Phone width — folders stay Kit pills (D2); filter chips wrap, nothing clips (D8) */
 @media (max-width:640px){
   .mail-stage .ml-rail{display:flex!important;flex-wrap:wrap;gap:8px;grid-template-columns:none!important}
@@ -14695,6 +14696,8 @@ button::after,.nm-btn::after{display:none!important;animation:none!important}
   .ml-filters{flex-wrap:wrap!important}
   #nmThreadSearch{min-width:0!important}
   .ml-list input[type="text"]{min-width:0!important;flex:1 1 auto!important}
+  .ml-searchwrap{flex-wrap:wrap!important}
+  .ml-search{flex:1 1 200px!important}
   .mlx .ml-mode{flex:1 1 auto;min-width:max-content}
 }
 
