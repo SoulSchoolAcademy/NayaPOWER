@@ -23678,5 +23678,157 @@ button[data-photo-remove]{cursor:pointer}
 })();
 </script>
 
+<style id="hub-corr-20261203-css">
+/* ═══ HUB CORRECTION 2026-12-03 (Shawn live-eye 19:31–19:42 MST) ═══
+   J4 · quick-tab icons: the square .hub-ico chips become MINI BOTTOM-BAR
+   BALLS — the .btnset .jewel construction verbatim (the same classes and
+   declarations the bottom bar's ADD/MAIL/ACTIVITY/WORLDS/ECOSYSTEM/CONNECT
+   balls are built from), re-scoped to .up-actions and sized 34px.
+   Glyph dead-centre by the construction's own flex centring. */
+.up-actions .hub-ico{background:none!important;border:0!important;box-shadow:none!important;border-radius:50%!important;width:34px!important;height:34px!important;display:flex!important;align-items:center!important;justify-content:center!important}
+.up-actions .jwrap{display:flex;align-items:center;justify-content:center;flex:none;width:34px;height:34px}
+.up-actions .jwrap .jscale{display:flex;align-items:center;justify-content:center;width:34px;height:34px}
+.up-actions .jewel{--jc:#eda900;--jcg:rgba(237,169,0,.72);position:relative;flex:none;display:flex;align-items:center;justify-content:center;width:34px;height:34px;margin:0;border-radius:50%;overflow:hidden;isolation:isolate;border:2.1px solid var(--jc);background:radial-gradient(circle at 38% 30%, color-mix(in srgb,var(--jc) 92%, #000 0%) 0%, color-mix(in srgb,var(--jc) 76%, #000 24%) 46%, color-mix(in srgb,var(--jc) 30%, #000 70%) 100%);box-shadow:0 6px 12px rgba(0,0,0,.72),0 2px 3px rgba(0,0,0,.5),0 0 0 1px color-mix(in srgb,var(--jc) 55%, transparent),0 0 16px var(--jcg);transition:transform .3s ease,box-shadow .3s ease}
+.up-actions .jewel::before{content:"";position:absolute;inset:-22%;z-index:0;border-radius:50%;background:conic-gradient(from 210deg, color-mix(in srgb,var(--jc) 58%, #000 42%), #0a0812 30%, color-mix(in srgb,var(--jc) 82%, #000 18%) 52%, #0a0812 74%, color-mix(in srgb,var(--jc) 58%, #000 42%));animation:jewel-flow 10s linear infinite}
+.up-actions .jewel::after{content:"";position:absolute;inset:0;z-index:1;border-radius:50%;background:linear-gradient(135deg, color-mix(in srgb,var(--jc) 36%, transparent) 0%, transparent 48%), radial-gradient(circle at 72% 84%, rgba(0,0,0,.52) 0%, transparent 56%);box-shadow:inset -4px -5px 9px rgba(0,0,0,.68), inset 2px 3px 7px color-mix(in srgb,var(--jc) 42%, transparent)}
+.up-actions .jewel svg{position:relative;z-index:2;width:58%;height:58%;display:block;margin:auto;filter:drop-shadow(0 1px 2px rgba(0,0,0,.8))}
+/* J2 · the small balls beside the name: the letter reads WHITE and crisp
+   (Shawn: the centre N white so it can be seen) — the dark etched gradient
+   letter is for the big ball; at 26–32px it rendered as a grey blob. */
+#pname .ph-intro-orb .n-letter, #phIntroInfo .orb .n-letter{background:none!important;-webkit-background-clip:initial!important;background-clip:initial!important;-webkit-text-fill-color:#fff!important;color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.65)}
+#pname .ph-intro-orb .glyph, #phIntroInfo .orb .glyph{color:#fff!important}
+/* J5 · Feed pill: compact and professional — icon and word together
+   (was min-width:184px with the word stranded across the pill). */
+.top .hub-obsidian-btn{min-width:0!important;width:auto!important;padding-left:16px!important;padding-right:18px!important;gap:9px!important;justify-content:center!important}
+/* J5 · Feed dropdown — built like the sidebar menu: graphite boards,
+   one jewel-ball row per world. */
+#hcFeedMenu{position:absolute;z-index:1200;min-width:230px;padding:10px;border-radius:18px;background:linear-gradient(180deg,#1b1b21 0%,#101014 55%,#08080b 100%);border:1.5px solid rgba(255,255,255,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -6px 14px rgba(0,0,0,.6),0 18px 40px rgba(0,0,0,.65)}
+#hcFeedMenu[hidden]{display:none!important}
+#hcFeedMenu .hc-fm-row{display:flex;align-items:center;gap:12px;width:100%;padding:11px 12px;margin:0 0 8px;border-radius:13px;border:1.5px solid rgba(255,255,255,.16);background:linear-gradient(180deg,#232329 0%,#141419 60%,#0b0b0f 100%);color:#fff;font-family:inherit;font-size:17px;font-weight:700;cursor:pointer;text-align:left}
+#hcFeedMenu .hc-fm-row:last-child{margin-bottom:0}
+#hcFeedMenu .hc-fm-row:hover{border-color:var(--fc,#7d00e6)}
+#hcFeedMenu .hc-fm-ball{flex:none;width:30px;height:30px;border-radius:50%;border:2.1px solid var(--fc,#7d00e6);background:radial-gradient(circle at 38% 30%, color-mix(in srgb,var(--fc,#7d00e6) 92%, #000 0%) 0%, color-mix(in srgb,var(--fc,#7d00e6) 76%, #000 24%) 46%, color-mix(in srgb,var(--fc,#7d00e6) 30%, #000 70%) 100%);box-shadow:0 0 12px color-mix(in srgb,var(--fc,#7d00e6) 55%, transparent)}
+</style>
+<script id="hub-corr-20261203">
+(function(){
+'use strict';
+/* ── identity ─────────────────────────────────────────────── */
+function ls(k){ try{ return localStorage.getItem(k)||''; }catch(e){ return ''; } }
+function alias(){ return ls('nayanet_smart_alias'); }
+function mailURL(){ var a=alias(), k=ls('nayanet_vault_key');
+  if(!a) return 'https://mail.nayanet.app/';
+  return 'https://mail.nayanet.app/'+encodeURIComponent(a)+(k?('#k='+encodeURIComponent(k)):''); }
+function named(base){ var a=alias(); return a? base+encodeURIComponent(a) : base.replace(/\/$/,''); }
+
+/* ── J1 + J3 · routing: quick tabs are quick LINKS, straight to the
+   page (Shawn 19:42 MST: no pop-up menus, straight to the page; every
+   destination syncs to its real URL). Capture phase: the in-Hub room /
+   overlay handlers never fire for these. ── */
+function routeFor(el){
+  if(el.closest('.notif-seg[data-notif="mail"]')) return mailURL();
+  if(el.closest('#notif-light')) return mailURL();
+  if(el.closest('.fc-plusitem[data-hub-plus="mail"], .fc-plusitem[data-hub-plus="message"]')) return mailURL();
+  if(el.closest('#msgbtn')) return mailURL();
+  if(el.closest('#aboutbtn')) return named('https://about.nayanet.app/');
+  if(el.closest('#myworldbtn')) return 'https://calendar.nayanet.app';
+  if(el.closest('#skillsbtn')) return named('https://skills.nayanet.app/');
+  if(el.closest('#connbtn')) return 'https://connections.nayanet.app';
+  if(el.closest('#setbtn')) return named('https://settings.nayanet.app/');
+  return null;
+}
+document.addEventListener('click', function(ev){
+  var u = routeFor(ev.target);
+  if(u){ ev.preventDefault(); ev.stopImmediatePropagation(); window.location.href = u; }
+}, true);
+
+/* ── J5 · Feed pill opens the worlds dropdown ── */
+var feedMenu=null;
+function closeFeedMenu(){ if(feedMenu) feedMenu.hidden = true; }
+function buildFeedMenu(pill){
+  var menu=document.createElement('div'); menu.id='hcFeedMenu'; menu.hidden=true;
+  var rows=[['Personal','#/hub/feed-personal','#7d00e6'],['Business','#/hub/feed-business','#0f52ba'],['Worlds','#/hub/feed-world','#d4a017']];
+  rows.forEach(function(r){
+    var b=document.createElement('button'); b.type='button'; b.className='hc-fm-row';
+    b.style.setProperty('--fc', r[2]);
+    b.innerHTML='<span class="hc-fm-ball" aria-hidden="true"></span>'+r[0];
+    b.addEventListener('click', function(){ closeFeedMenu(); window.location.hash = r[1]; });
+    menu.appendChild(b);
+  });
+  (pill.parentElement||document.body).appendChild(menu);
+  return menu;
+}
+document.addEventListener('click', function(ev){
+  var pill = ev.target.closest ? ev.target.closest('.top .hub-obsidian-btn') : null;
+  if(pill){
+    ev.preventDefault(); ev.stopImmediatePropagation();
+    if(!feedMenu) feedMenu = buildFeedMenu(pill);
+    if(feedMenu.hidden){
+      var host = feedMenu.parentElement, pr = host.getBoundingClientRect(), br = pill.getBoundingClientRect();
+      feedMenu.style.left = Math.max(8, br.left - pr.left) + 'px';
+      feedMenu.style.top = (br.bottom - pr.top + 8) + 'px';
+      feedMenu.hidden = false;
+    } else closeFeedMenu();
+  } else if(feedMenu && !ev.target.closest('#hcFeedMenu')) closeFeedMenu();
+}, true);
+
+/* ── J4 · quick-tab icons become mini bottom-bar balls: the button's own
+   glyph svg moves inside a .jwrap>.jscale>.jewel built from the bottom
+   bar's construction, in the button's own colour (--ic/--icg). ── */
+function miniBalls(){
+  document.querySelectorAll('.up-actions .hub-ico').forEach(function(ico){
+    if(ico.querySelector('.jewel')) return;
+    var svg = ico.querySelector('svg'); if(!svg) return;
+    var cs = getComputedStyle(ico);
+    var ic = (cs.getPropertyValue('--ic')||'').trim() || '#eda900';
+    var icg = (cs.getPropertyValue('--icg')||'').trim();
+    var w=document.createElement('span'); w.className='jwrap';
+    var sc=document.createElement('span'); sc.className='jscale';
+    var j=document.createElement('span'); j.className='jewel';
+    j.style.setProperty('--jc', ic); if(icg) j.style.setProperty('--jcg', icg);
+    j.appendChild(svg); sc.appendChild(j); w.appendChild(sc); ico.appendChild(w);
+  });
+}
+
+/* ── J2 · the real Official N beside the name: the citizen's OWN first
+   initial (not a hardcoded N), white and crisp, glow in the letter's
+   gematria colour (the page's own PC_GEM palette), core-shade off —
+   the photo-fill lesson: the shade is what muddied the face/letter.
+   Same treatment for the i ball beside the motto and the contact-card
+   balls (shade off; their letters already ride data-letter). ── */
+var GEM_NUM={A:1,B:2,C:3,D:4,E:5,F:6,G:7,H:6,I:5,J:4,K:3,L:2,M:1,N:1,O:2,P:3,Q:4,R:5,S:6,T:7,U:6,V:5,W:4,X:3,Y:2,Z:1};
+var GEM_COL={1:'#c62828',2:'#c2410c',3:'#d4a017',4:'#07925f',5:'#0e7490',6:'#3f51b5',7:'#8e24aa'};
+function hexA(hex,a){ var r=parseInt(hex.slice(1,3),16),g=parseInt(hex.slice(3,5),16),b=parseInt(hex.slice(5,7),16); return 'rgba('+r+','+g+','+b+','+a+')'; }
+function unshade(orb){ var sh=orb.querySelector('.core-shade'); if(sh) sh.remove(); }
+function fixNameOrb(){
+  var pn=document.getElementById('pname'); if(!pn) return;
+  var orb=pn.querySelector('.ph-intro-orb'); if(!orb || !orb.classList.contains('orb')) return;
+  var name=(pn.textContent||'').trim();
+  var L=(name.charAt(0)||'N').toUpperCase(); if(!/[A-Z]/.test(L)) L='N';
+  var glyph=orb.querySelector('.glyph');
+  if(!glyph || glyph.textContent.trim()!==L){
+    if(typeof fillOrb==='function'){ try{ fillOrb(orb,'<span class="n-letter">'+L+'</span>'); }catch(e){} }
+  }
+  orb.style.setProperty('--glow', hexA(GEM_COL[GEM_NUM[L]||1], .6));
+  unshade(orb);
+}
+function fixIOrb(){
+  var io=document.querySelector('#phIntroInfo .orb'); if(!io) return;
+  io.style.setProperty('--glow','rgba(142,36,170,.6)');
+  unshade(io);
+}
+function sweepCards(){
+  document.querySelectorAll('.person .orb.nb-official, .ib2-av .orb.nb-official').forEach(unshade);
+}
+var busy=false;
+function runAll(){ if(busy) return; busy=true; try{ miniBalls(); fixNameOrb(); fixIOrb(); sweepCards(); }catch(e){} busy=false; }
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', runAll); else runAll();
+[400,1200,2600].forEach(function(t){ setTimeout(runAll, t); });
+try{
+  var mo=new MutationObserver(function(){ setTimeout(runAll, 60); });
+  mo.observe(document.body, {childList:true, subtree:true});
+}catch(e){}
+})();
+</script>
+
 </body>
 </html>
