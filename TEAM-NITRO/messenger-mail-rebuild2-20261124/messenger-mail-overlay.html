@@ -15363,6 +15363,8 @@ body{display:flex !important;flex-direction:column !important;height:100dvh !imp
 .btnset#app{flex:1 1 auto !important;min-height:0 !important;display:flex !important;flex-direction:column !important;overflow:hidden !important;}
 .mail-stage{flex:1 1 auto !important;min-height:0 !important;display:flex !important;flex-direction:column !important;overflow:hidden !important;
   padding-bottom:calc(108px + env(safe-area-inset-bottom,0px)) !important;}
+.mail-stage>*{flex-shrink:0 !important;}
+.mail-stage .ml-panes,.mail-stage #nmMsgView{flex-shrink:1 !important;}
 .mail-stage .ml-head-row{flex:none !important;}
 #nmChrome{flex:none !important;}
 #mmTabsHost{flex:none !important;}
@@ -15439,6 +15441,28 @@ body{display:flex !important;flex-direction:column !important;height:100dvh !imp
         autoClick = false;
         return true;
       }
+    }
+    /* No rendered door for this person (the Like Minds unit carries the
+       seed people; a real correspondent may have no card): use the
+       build's own temporary-trigger pattern — the same trick its plus
+       menu uses (openPlusMenuViaTrigger) — a 1px off-screen button
+       carrying the jewel's own data attributes, clicked once inside the
+       list whose delegated handler routes it to fx2OpenThreadWith,
+       then removed. Nothing renders; no UI is invented. */
+    var list = document.getElementById('nmLikeMindsList');
+    if (list){
+      var trig = document.createElement('button');
+      trig.type = 'button';
+      trig.setAttribute('data-pc-act', 'chat');
+      trig.setAttribute('data-pc-alias', alias);
+      trig.setAttribute('aria-hidden', 'true');
+      trig.style.cssText = 'position:fixed;left:-9999px;top:-9999px;width:1px;height:1px;opacity:0;pointer-events:none;';
+      list.appendChild(trig);
+      autoClick = true;
+      trig.dispatchEvent(new MouseEvent('click', { bubbles:true, cancelable:true }));
+      autoClick = false;
+      trig.remove();
+      return true;
     }
     return false;
   }
