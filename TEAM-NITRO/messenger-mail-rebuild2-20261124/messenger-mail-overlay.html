@@ -15343,4 +15343,141 @@ document.addEventListener('click', function(ev){
 })();
 </script>
 
+<style id="default-view-20261204-css">
+/* ═══ DEFAULT VIEW + ONE FRAME — 2026-12-04 (messenger-default-view lane) ═══
+   Shawn's eye, 2026-12-04: (1) Messenger opens on a blank stage — "Pick a
+   person to begin"; (2) the sidebar runs down the page forever; (3) the
+   Mail ↔ Messenger toggle sits at the foot of a long page you must scroll
+   down to reach. Root causes in the base: the auto-pick in nmInit is gated
+   on demo mode; the page is one long document (rail 2,319px at 390, the
+   reader below it); and the toggle dock — designed fixed at the bottom of
+   the frame — was later seated in-flow (position:relative) because on a
+   long page a fixed dock covered content. With the frame contained, that
+   reason is gone: nothing scrolls outside the frame, so the dock returns
+   to its original fixed seat (the base's own rule) and covers nothing.
+   THE FRAME IS THE SCREEN: the app fills the viewport, the page itself
+   never scrolls, every area scrolls inside its own pane. */
+/* 1 ─ the frame */
+html,body{height:100% !important;}
+body{display:flex !important;flex-direction:column !important;height:100dvh !important;max-height:100dvh !important;overflow:hidden !important;}
+.btnset#app{flex:1 1 auto !important;min-height:0 !important;display:flex !important;flex-direction:column !important;overflow:hidden !important;}
+.mail-stage{flex:1 1 auto !important;min-height:0 !important;display:flex !important;flex-direction:column !important;overflow:hidden !important;
+  padding-bottom:calc(108px + env(safe-area-inset-bottom,0px)) !important;}
+.mail-stage .ml-head-row{flex:none !important;}
+#nmChrome{flex:none !important;}
+#mmTabsHost{flex:none !important;}
+/* 2 ─ mail depth: three columns, each scrolling inside the frame */
+.mail-stage .ml-panes{flex:1 1 auto !important;min-height:0 !important;}
+.mail-stage .ml-rail,.mail-stage .ml-list,.mail-stage .ml-read{min-height:0 !important;overflow-y:auto !important;}
+/* 3 ─ messenger depth: people + conversation, one contained area */
+#nmMsgView{flex:1 1 auto !important;min-height:0 !important;}
+#nmMsgView:not([hidden]){display:flex !important;flex-direction:column !important;}
+.nm-msg-panes{flex:1 1 auto !important;min-height:0 !important;align-items:stretch !important;}
+.nm-pane{min-height:0 !important;overflow-y:auto !important;}
+/* 4 ─ the toggle: sticky at the bottom of the frame (the base's own
+   original dock offsets, restored over the in-flow seating) */
+.nm-toggle-dock{position:fixed !important;left:var(--bw,96px) !important;right:var(--bw,96px) !important;
+  bottom:var(--bw,96px) !important;margin-top:0 !important;z-index:60 !important;}
+/* 5 ─ the ★ FEATURED pill: .fx13-list-head is width:100% + 16px padding
+   with content-box sizing, so the row runs 32px past the list's edge and
+   overflow:hidden clips the pill. Border-box seats it inside. */
+.fx13-list-head{box-sizing:border-box !important;}
+.fx13-list-name{min-width:0 !important;}
+/* 6 ─ phone: one frame — the conversation takes the frame, the people
+   sit bounded beneath it inside the same frame (never a 2,300px column
+   above the conversation) */
+@media (max-width:900px){
+  .nm-msg-panes{grid-template-rows:minmax(0,1fr) minmax(0,32dvh) !important;}
+  .nm-msg-panes>.nm-pane:not(.nm-rail){order:1 !important;}
+  .nm-msg-panes>.nm-pane.nm-rail{order:2 !important;}
+}
+@media (max-width:760px){
+  .mail-stage{padding-bottom:calc(108px + env(safe-area-inset-bottom,0px)) !important;}
+  .mail-stage .ml-panes{grid-template-rows:auto minmax(0,34dvh) minmax(0,1fr) !important;}
+  .mail-stage .ml-list{max-height:none !important;}
+}
+</style>
+<script id="default-view-20261204-js">
+/* ═══ DEFAULT VIEW — AUTO-OPEN THE MOST RECENT CONVERSATION (2026-12-04) ═══
+   The base build's own auto-pick (in nmInit) is gated on demo mode:
+   `if(window.__nmDemoMode && nmConvs.length && …)` — so a real citizen's
+   Messenger opened on the "Pick a person to begin" wall. This seam runs
+   the same pick for every citizen, through the build's own doors only:
+   it reads the citizen's OWN conversation list on their own sealed
+   session — metadata only (thread id, the two parties, the time; never
+   a message body) — newest first, and clicks the build's own chat jewel
+   for the most recent person (the delegated handler routes the click to
+   fx2OpenThreadWith, exactly as a citizen's tap does). A citizen with
+   NO conversations gets the standing empty state: the first person in
+   the Like Minds unit opens, and their empty thread carries the example
+   conversation with Naya (the presentation pass's presMock). Nothing is
+   written by this seam, and it never overrides a citizen's own tap. */
+(function(){
+  'use strict';
+  var settled = false, userPicked = false, autoClick = false, inFlight = false, sessionOk = false, tries = 0;
+  document.addEventListener('click', function(e){
+    if (autoClick || settled) return;
+    var t = e.target && e.target.closest ? e.target.closest('[data-pc-act],[data-nm-dm],[data-nm-mail],[data-nm-conv],[data-nm-person]') : null;
+    if (t) userPicked = true;
+  }, true);
+  function readerOpen(){
+    var r = document.getElementById('nmReader');
+    return !!(r && !/Pick a person to begin/.test(r.textContent || ''));
+  }
+  function clickDoor(alias){
+    if (!alias) return false;
+    var sels = [
+      '#nmLikeMindsList [data-pc-act="chat"][data-pc-alias="' + alias + '"]',
+      '[data-nm-dm="' + alias + '"]',
+      '.theme-board.person[data-pc-alias="' + alias + '"]'
+    ];
+    for (var i = 0; i < sels.length; i++){
+      var el = document.querySelector(sels[i]);
+      if (el){
+        autoClick = true;
+        el.dispatchEvent(new MouseEvent('click', { bubbles:true, cancelable:true }));
+        autoClick = false;
+        return true;
+      }
+    }
+    return false;
+  }
+  function openFirstCard(){
+    var el = document.querySelector('#nmLikeMindsList [data-pc-act="chat"][data-pc-alias]');
+    return el ? clickDoor(el.getAttribute('data-pc-alias')) : false;
+  }
+  function run(){
+    if (settled || userPicked || inFlight) return;
+    if (readerOpen()){ settled = true; return; }
+    if (!sessionOk && tries < 40) return; /* wait for the citizen's own session */
+    if (!window.__eliteSB || !window.__eliteAuthToken || !window.__eliteSessionAlias) { if (openFirstCard()) settled = true; return; }
+    var me = window.__eliteSessionAlias();
+    inFlight = true;
+    fetch(window.__eliteSB.url + '/rest/v1/messenger_messages?select=thread_id,from_alias,to_alias,sent_at&order=sent_at.desc&limit=200',
+      { headers: { 'apikey': window.__eliteSB.anon, 'Authorization': 'Bearer ' + (window.__eliteAuthToken() || window.__eliteSB.anon) } })
+      .then(function(r){ return r.ok ? r.json() : []; })
+      .then(function(rows){
+        inFlight = false;
+        if (settled || userPicked || readerOpen()){ settled = true; return; }
+        var seen = {}, order = [];
+        (rows || []).forEach(function(row){
+          var other = row.from_alias === me ? row.to_alias : row.from_alias;
+          if (!other || other === me) return;
+          var tid = row.thread_id || ('pair:' + [row.from_alias, row.to_alias].sort().join('~'));
+          if (!seen[tid]){ seen[tid] = other; order.push(tid); }
+        });
+        for (var i = 0; i < order.length; i++){ if (clickDoor(seen[order[i]])){ settled = true; return; } }
+        if (openFirstCard()) settled = true;
+      })
+      .catch(function(){ inFlight = false; });
+  }
+  if (window.__eliteSessionReady && window.__eliteSessionReady.then) window.__eliteSessionReady.then(function(){ sessionOk = true; run(); });
+  var iv = setInterval(function(){
+    tries++;
+    run();
+    if (settled || userPicked || tries > 55){ clearInterval(iv); }
+  }, 600);
+})();
+</script>
+
 </body></html>
