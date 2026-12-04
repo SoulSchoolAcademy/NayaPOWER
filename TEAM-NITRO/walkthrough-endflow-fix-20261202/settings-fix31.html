@@ -4322,5 +4322,125 @@ function fx15InitialColour(ch){
 })();
 
 </script>
+<script id="fx32-connect-toggle">
+/* ═══ SETTINGS FIX32 — THE CONNECT SIDEBAR TOGGLE · 2026-12-03 ═══
+   Shawn's ruling (2026-12-03 ~21:33 MST): a citizen who wants the Hub's
+   Connect sidebar gone does it here in Settings — a plain toggle that
+   actually takes the panel away and brings it back. Same record as every
+   other setting (fix31's contract, followed exactly): one Vault row in
+   hub_smart_notes, ib_id 'IB-VAULT-<alias>-F-connect_sidebar', the value
+   in nutshell/human_note ('show' | 'hide'), source 'vault-citizen-save',
+   PATCH when the row exists, POST when it does not, and a save counts
+   only on read-back verification. The Hub reads the same row on load
+   (seam hub-refine-20261203) and honours it. Default (no row) = shown. */
+(function () {
+  'use strict';
+  var FIELD = 'connect_sidebar';
+  var st = { alias: '', stage: 'init', value: '', error: '' };
+  window.__fx32Report = function () { return { alias: st.alias, stage: st.stage, value: st.value, error: st.error }; };
+  function cfg() { return window.NayaLiveFeedConfig || { url: 'https://dahisasgpfvziswqvmvm.supabase.co', key: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRhaGlzYXNncGZ2emlzd3F2bXZtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc2MjM3ODgsImV4cCI6MjEwMzE5OTc4OH0.zX2r3T23sKebUMBdNg-4Noxos8JFOHaK2rRwqAVXU_s' }; }
+  function resolveAlias() {
+    try { if (window.__nayaAlias) return String(window.__nayaAlias).trim().toLowerCase(); } catch (e) {}
+    try { var a = (localStorage.getItem('nayanet_smart_alias') || '').trim().toLowerCase(); if (a) return a; } catch (e) {}
+    var seg = (location.pathname.split('/')[1] || '').trim().toLowerCase();
+    return /^[a-z0-9][a-z0-9-]{0,62}$/.test(seg) ? seg : '';
+  }
+  function hh(extra) { var c = cfg(); var h = { 'apikey': c.key, 'Authorization': 'Bearer ' + c.key }; if (extra) Object.keys(extra).forEach(function (k) { h[k] = extra[k]; }); return h; }
+  function IB() { return 'IB-VAULT-' + st.alias + '-F-' + FIELD; }
+  function getRows() {
+    var c = cfg(); if (!c || !st.alias) return Promise.reject(new Error('no config or alias'));
+    return fetch(c.url + '/rest/v1/hub_smart_notes?select=ib_id,title,nutshell,author&author=eq.' + encodeURIComponent(st.alias), { headers: hh(), cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('GET HTTP ' + r.status); return r.json(); });
+  }
+  function valueInRows(rows) {
+    var v = '';
+    (rows || []).forEach(function (r) { if (String(r.ib_id || '') === IB()) v = String(r.nutshell || '').trim().toLowerCase(); });
+    return v === 'hide' ? 'hide' : 'show';
+  }
+  function writeValue(value) {
+    return getRows().then(function (rows) {
+      var exists = (rows || []).some(function (r) { return String(r.ib_id || '') === IB(); });
+      var c = cfg();
+      if (exists) {
+        return fetch(c.url + '/rest/v1/hub_smart_notes?ib_id=eq.' + encodeURIComponent(IB()), { method: 'PATCH', headers: hh({ 'Content-Type': 'application/json', 'Prefer': 'return=representation' }), body: JSON.stringify({ nutshell: value, human_note: value }) })
+          .then(function (r) { if (!r.ok) throw new Error('PATCH HTTP ' + r.status); });
+      }
+      var row = { ib_id: IB(), title: 'Connect sidebar — ' + FIELD + ' [' + FIELD + ']', nutshell: value, human_note: value, source: 'vault-citizen-save', author: st.alias, note_created: new Date().toISOString() };
+      return fetch(c.url + '/rest/v1/hub_smart_notes', { method: 'POST', headers: hh({ 'Content-Type': 'application/json', 'Prefer': 'return=representation' }), body: JSON.stringify(row) })
+        .then(function (r) { if (!r.ok && r.status !== 409) throw new Error('POST HTTP ' + r.status); });
+    });
+  }
+  function verifyValue(value, tries) {
+    return getRows().then(function (rows) {
+      if (valueInRows(rows) === value) return true;
+      if (tries > 0) return new Promise(function (res) { setTimeout(function () { res(verifyValue(value, tries - 1)); }, 1000); });
+      return false;
+    }).catch(function () { return false; });
+  }
+  function ensureStyle() {
+    if (document.getElementById('fx32-style')) return;
+    var el = document.createElement('style'); el.id = 'fx32-style';
+    el.textContent =
+      '.fx32-toggle{flex:0 0 auto;background:#050607;border:1px solid #8e24aa;border-radius:999px;color:#fff;font-size:17px;padding:6px 16px;cursor:pointer}' +
+      '.fx32-status{font-size:17px;color:#fff}';
+    (document.head || document.documentElement).appendChild(el);
+  }
+  function buildBoard() {
+    var home = document.getElementById('view-home');
+    if (!home || document.getElementById('fx32-connect')) return false;
+    ensureStyle();
+    var board = document.createElement('div'); board.id = 'fx32-connect';
+    var layer = document.createElement('div'); layer.className = 'ib-layer'; layer.style.setProperty('--lc', '#f4efff');
+    var body = document.createElement('div'); body.className = 'ib-layer-body';
+    body.style.cssText = 'padding:16px 18px;display:flex;flex-direction:column;gap:12px;width:100%;box-sizing:border-box';
+    var kick = document.createElement('div'); kick.className = 'sr-kicker'; kick.textContent = 'Your Hub';
+    body.appendChild(kick);
+    var note = document.createElement('div'); note.className = 'fx32-status';
+    note.textContent = 'The Connect sidebar sits on the right of your Hub, with your people in it. Turn it off here and it is gone from your Hub; turn it on and it is back.';
+    body.appendChild(note);
+    var row = document.createElement('div'); row.className = 'fx22-row'; row.setAttribute('data-field', 'Connect sidebar');
+    var n = document.createElement('span'); n.className = 'fx22-name'; n.textContent = 'Connect sidebar';
+    var v = document.createElement('span'); v.className = 'fx22-val'; v.textContent = '…';
+    var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'fx32-toggle'; btn.textContent = '…';
+    var status = document.createElement('span'); status.className = 'fx32-status';
+    row.appendChild(n); row.appendChild(v); row.appendChild(btn);
+    body.appendChild(row); body.appendChild(status);
+    layer.appendChild(body); board.appendChild(layer);
+    var story = document.getElementById('fx31-story');
+    var foot = home.querySelector('.sr-q-foot');
+    if (story && story.parentNode === home) home.insertBefore(board, story.nextSibling);
+    else if (foot) home.insertBefore(board, foot); else home.appendChild(board);
+    st.stage = 'board-built';
+    getRows().then(function (rows) {
+      st.value = valueInRows(rows);
+      paint();
+      st.stage = 'ready';
+    }).catch(function (e) { st.error = String((e && e.message) || e).slice(0, 200); st.value = 'show'; paint(); });
+    function paint() {
+      v.textContent = st.value === 'hide' ? 'Hidden' : 'Shown';
+      btn.textContent = st.value === 'hide' ? 'Show it' : 'Hide it';
+    }
+    btn.addEventListener('click', function () {
+      var next = st.value === 'hide' ? 'show' : 'hide';
+      btn.disabled = true; status.textContent = 'Saving…';
+      writeValue(next).then(function () { return verifyValue(next, 8); }).then(function (ok) {
+        btn.disabled = false;
+        if (!ok) { status.textContent = 'That did not save — try once more.'; return; }
+        st.value = next; paint();
+        status.textContent = next === 'hide' ? 'Saved — the Connect sidebar is off in your Hub.' : 'Saved — the Connect sidebar is back in your Hub.';
+        st.stage = 'saved-' + next;
+      }).catch(function (e) { btn.disabled = false; st.error = String((e && e.message) || e).slice(0, 200); status.textContent = 'That did not save — try once more.'; });
+    });
+    return true;
+  }
+  function run() {
+    if (!st.alias) st.alias = resolveAlias();
+    if (st.alias) buildBoard();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+  [600, 1800, 4000].forEach(function (t) { setTimeout(run, t); });
+})();
+</script>
+
 </body>
 </html>
