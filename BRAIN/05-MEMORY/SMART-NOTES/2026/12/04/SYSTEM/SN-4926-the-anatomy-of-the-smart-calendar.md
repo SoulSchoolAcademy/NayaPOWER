@@ -4,54 +4,67 @@
 
 ## In a Nutshell
 
-- Your life, kept by the day — everything in NayaNET happens on a day, and the Calendar is where those days live, in order, any of them openable again.
-- Inside a day: Intel Today, the Daily Reports, Daily Projects and Daily Notes — for your personal world, your business, or any world you're into.
-- Honest state, 2026-12-04: fix28 live at calendar.nayanet.app with all four frames inside the day; per-day Smart Link stats in the Calendar are not built, and the Ledger-as-one-book under its numbers is still being built.
+- The day aligns everything — the Calendar is a time lens over the whole network: stand in any day and that day's feeds, mail, messages, connections, stats, projects, news, intel and reports are all there, organized.
+- Inside a day: daily wisdom, Intel Today, your Daily Intelligence Report, Daily Projects, Daily Notes — plus appointments, your journal, and any of your worlds or feeds from any previous day.
+- Honest state, 2026-12-04 (v1.1): fix28 live with the four frames inside the day; the full day-alignment, per-day stats, appointments and journal are the ruled design still coming — the live Calendar carries no citizen identity yet, and the anatomy says so.
 
 ## Hook
 
-Your life, kept by the day.
+The day aligns everything.
 
 ## The Anatomy (the official document, whole)
 
 # THE ANATOMY OF THE SMART CALENDAR
 
-**A major component of the Smart App Network — locked in by Shawn's order, 2026-12-04.** The Calendar gets its own anatomy and its own chapter in *The Anatomy of Naya*.
+**A major component of the Smart App Network — locked in by Shawn's order, 2026-12-04 (full content spec, same call).** The Calendar gets its own anatomy and its own chapter in *The Anatomy of Naya*.
 
-> **THE STANDING RULE:** **the Space is the record; the live page is where it runs.** Live today at **calendar.nayanet.app** (fix28). Written for two audiences — the team, and the citizen who wonders how it works. What is built, partial, or not built is stated plainly.
+> **THE STANDING RULE:** **the Space is the record; the live page is where it runs.** Live today at **calendar.nayanet.app** (fix28). Written for two audiences — the team, and the citizen who wonders how it works. What is built, partial, or still coming is stated plainly, in those words.
 
-**Version 1.0 — 2026-12-04.**
+**Version 1.1 — 2026-12-04** (v1.0 written earlier the same day; v1.1 carries Shawn's full content spec and the day-alignment mechanic, ruled ~11:02 MST).
 
 ## WHAT THIS MEANS FOR YOU
 
-Your whole life in NayaNET is kept day by day — and any day can be opened again. What you learned, what you earned, what you made, who you met: pick the day and it's all there, for your personal world, your business, or any world you're into. Nothing scrolls away and gets lost. That's the Smart Calendar: your life, kept by the day.
+Your whole life in NayaNET is kept day by day — and any day can be opened again. Pick a day and everything aligns to it: where you were at, what you earned, what you made, who you connected with, what the news was. Nothing scrolls away and gets lost. The Calendar isn't a date grid — it's a lens you point at any day of your life in the network, and the whole network shows you that day.
 
-## 1. WHAT IT IS
+## 1. WHAT IT IS — THE TIME LENS
 
-The Smart Calendar is the network's **memory of days**. Everything in NayaNET happens on a day — a note is filed, a report is written, a project moves, points are earned — and the Calendar is where those days live, in order, openable one by one. It is not an appointment book bolted onto the side of the system; it is the system's own timeline, and every other part of the network hangs its work on the day it happened.
+The Smart Calendar is **where your life lives, day by day** — and its core mechanic is this: **the day aligns everything.** When you go through the Calendar you are looking at a *specific day*, and everything aligns to that day. All the links inside the Calendar work that way: click one and — boom — you're in **that day's** personal feed, that day's business feed, that day's world, that day's Smart Mail, that day's messages, the connections you made that day. The same holds for the **News Hub**: go to any day and see what was going on *that day*.
 
-## 2. HOW IT WORKS
+That is what makes it a Smart Calendar rather than a calendar widget: it is a **time lens over the whole network**. Every other part of NayaNET hangs its work on the day it happened — a note filed, a report written, a project moved, a connection made — and the Calendar is where those days live, in order, openable one by one. It is the ultimate timeline: your life in the system, kept whole.
 
-- **The month and the day.** The calendar shows your days; open any day and you step inside it. Day-stepping arrows move you day by day; the day icons sit small and uniform in each day cell, from the current icon set.
-- **Inside a day** you find the day's own contents, each in its frame: **Intel Today** (that day's Smart Notes, at a glance, in the N format), the **Daily Reports** (the day's Daily Intelligence Report), **Daily Projects** (the day's project work — enter a project from a calendar day and everything from that day is there), and **Daily Notes** (the day's notes, read from the day's notes store).
-- **Three lives, one calendar.** The days belong to whichever life you're looking at — personal, business, or a world — the same construction in each.
-- **Go back to any day.** The past is not archived away; it is one tap back, rendered the same as today.
+## 2. WHAT A DAY HOLDS
+
+- **Daily wisdom.** You get daily wisdom there — the day opens with what the day has to teach.
+- **Go back to any day and see where you were at:** your **stats for that day** · your **projects** from previous days · the **news** from previous days · your **daily intel** · your **daily reports** from previous days. It keeps everything organized — nothing about a day is scattered across the system; the day gathers it.
+- **Inside a day, there's a spot for each of these:** **Intel Today** (that day's Smart Notes in the N format) · your **Daily Intelligence Report** · your **Daily Projects** (enter a project from a calendar day and everything from that day is there) · your **Daily Notes**.
+- **Your stats, right from the Calendar** — from your Dashboard: sales, clicks and views from any of your sites — personal, business, your worlds, your Smart Notes — read for the day you're standing in.
+- **Appointments.** People can book appointments with you; you can check your appointments — in the day they belong to.
+- **Journal.** You can journal if you want — and share your daily journal.
+- **Your worlds from any day.** Access any of your worlds in NayaNET — personal, business, or a world — and any of those feeds **from any previous day**: the feed as it stood that day, not just as it stands now.
+- **And from that day's spot:** your **mail** from that previous day · your **messages** from that specific day · the **connections you connected with** on that previous day.
+
+Three lives, one calendar: the days belong to whichever life you're looking at — personal, business, or a world — the same construction in each.
 
 ## 3. HOW IT CONNECTS
 
-The Calendar reads what the other engines produce: the Vault's notes by day, the Organizer's filings, the reports the system distills each night, the projects' day-by-day record. Its second frame of every day — Intel Today and the Daily Intelligence Report — is the same reader the Intel Today and Reports surfaces use: one reader, the day as its axis. And by the Ledger law, the day's numbers belong to the Smart Ledger's book — the Calendar is one of the two surfaces (with the Dashboard) meant to read them from there.
+The Calendar reads what the other engines produce, scoped by day: the **Vault's** notes and records by day, the **Organizer's** filings, the **Feed** as it stood on that day, the reports the system distills each night, the projects' day-by-day record, and — for the day's numbers — the **Smart Ledger's** book, pictured through **Smart Stats**. Its Intel Today and Daily Reports frames are the same reader the Intel Today and Reports surfaces use: one reader, the day as its axis — and that reader is already **day-addressable** today (`?view=intel|reports&day=YYYY-MM-DD`): name a day, get that day.
 
 ## 4. THE HONEST STATE — 2026-12-04
 
-- **Built and live:** fix28 at calendar.nayanet.app, confirmed live by the fleet sweep of 2026-12-03 (19:00 MST) with Intel Today, Daily Reports, Daily Projects and Daily Notes inside the day view. Daily Notes reads the day's notes store where a read path exists and otherwise shows its proper empty state — never fake data.
-- **Not built:** **per-day Smart Link stats in the Calendar** — your links' clicks by day live in Smart Stats (the Dashboard) today; the Calendar showing them per day is specified, not built.
-- **Still being built:** the Ledger as one book under the Calendar's numbers — the points layer landed in the Ledger engine today; the Calendar reading live points from it rides the same wiring frontier as the Dashboard.
+- **Built and live:** fix28 at calendar.nayanet.app, confirmed live by the fleet sweep of 2026-12-03 (19:00 MST) with Intel Today, Daily Reports, Daily Projects and Daily Notes inside the day view; day-stepping in the day view; Daily Notes reads the day's notes store where a read path exists and otherwise shows its proper empty state — never fake data. The Intel/Reports reader's day-addressing is built and checker-proven (fix25, staged for promotion).
+- **The design, still coming — stated plainly:** the full day-alignment — every link inside the Calendar scoped to the day (that day's feeds, mail, messages and connections), per-day stats read from the Calendar, appointments booking, and the journal — is the Calendar's ruled design, and parts of it run ahead of the current live build. The Dashboard+Calendar audit found the live Calendar **carries no citizen identity yet**, which is the root those features wait on: a calendar that doesn't know whose day it's showing can't scope a day to *you*. So: **per-day Smart Link stats inside the Calendar are not built yet — coming.** Appointments and the day-scoped mail/messages/feeds are **design, named here so nobody claims them live before they are.**
+- **Still being built:** the Ledger as one book under the day's numbers — the points layer landed in the Ledger engine today; surfaces reading live points from it ride the wiring frontier.
 
-## 5. VERSION RECORD
+## 5. WHERE IT LIVES
+
+The page: calendar.nayanet.app (fix28). Its contents read from the same store as everything else — Supabase project `dahisasgpfvziswqvmvm`: `hub_smart_notes` (the day's notes and reports), the projects record, and — when the wiring lands — the Ledger and `smart_link_daily_stats` for the day's numbers.
+
+## 6. VERSION RECORD
 
 | Version | Date | Change |
 |---|---|---|
-| 1.0 | 2026-12-04 | The official anatomy, locked in: the day as the unit of a citizen's life in the network, the four frames inside a day, and the honest gaps (per-day link stats; Ledger-as-one-book). |
+| 1.0 | 2026-12-04 | The official anatomy, locked in: the day as the unit of a citizen's life in the network, the four frames inside a day, and the honest gaps. |
+| 1.1 | 2026-12-04 | Shawn's full content spec + the day-alignment mechanic: the day aligns everything (feeds, mail, messages, connections, News Hub — all day-scoped); daily wisdom, appointments, journal, worlds and feeds from any previous day; honest state per item — the live build vs the design, with the no-citizen-identity root named. |
 
-*Your life, kept by the day — and any day, openable again.*
+*Point the lens at any day — and the whole network shows you that day.*
 
