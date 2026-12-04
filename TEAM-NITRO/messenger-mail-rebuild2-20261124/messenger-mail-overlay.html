@@ -15062,4 +15062,105 @@ document.addEventListener('click', function(ev){
 })();
 </script>
 
+<style id="cc-card-css">
+/* CONTACT CARD PASS unit 3: the opened card. The fx8 two-button row folds
+   into the one five-action row below — no doubling. */
+.fx8-card-acts{display:none!important}
+.cc-how-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.cc-chip{border:1.5px solid var(--ac,#8e24aa);border-radius:999px;padding:6px 14px;color:#ffffff;font-size:17px;background:linear-gradient(135deg,#141419 0%,#050607 50%,#141419 100%);box-shadow:0 0 14px -4px var(--ac,#8e24aa),0 6px 16px rgba(0,0,0,.5)}
+.cc-conn-line{color:#ffffff;font-size:17px;line-height:1.5;margin:0 0 14px}
+.cc-acts{display:flex;flex-wrap:wrap;gap:8px}
+.cc-acts .cc-act{flex:1 1 30%;min-height:48px;border-radius:999px;background:linear-gradient(135deg,#141419 0%,#050607 50%,#141419 100%);border:1.5px solid var(--ac,#8e24aa);color:#ffffff;font-size:17px;font-weight:700;cursor:pointer;box-shadow:0 0 16px -4px var(--ac,#8e24aa),0 8px 20px rgba(0,0,0,.5)}
+.cc-acts .cc-act:hover{transform:translateY(-2px)}
+.cc-acts .cc-act:active{transform:scale(.97)}
+</style>
+<script id="cc-card-js">
+/* CONTACT CARD PASS unit 3 — the opened card shows HOW you are connected
+   and carries every action. Categories are named from real data only:
+   the person's match area (the head of their Auto-Match line) and the
+   lists that hold them (Like Minds + the match bands + the citizen's own
+   lists, read from the lists' own store). The store's connections table
+   carries no category column — that is named in the lane report, never
+   faked here. Actions: Connect records the connection; Message and Mail
+   ride the card jewels; Audio and Video open the rooms. */
+(function(){
+  var cc = window.__cc; if (!cc) return;
+  var FLOW = ['#0f52ba', '#07925f', '#d4a017', '#c2410c', '#c62828', '#8e24aa'];
+  function esc(s){ return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function areaOf(p){
+    if (!p || !p.nut) return '';
+    var m = /^([A-Z][A-Z ]{1,14}) — /.exec(p.nut);
+    return m ? m[1].trim() : '';
+  }
+  function listsOf(alias, pct){
+    var out = ['Like Minds'];
+    if (pct >= 95) out.push('Top matches');
+    else if (pct >= 90) out.push('Close circle');
+    else if (pct >= 86) out.push('Wider circle');
+    try {
+      var custom = JSON.parse(localStorage.getItem('fx13-custom-lists') || '[]');
+      custom.forEach(function(l){ if (l && l.name && (l.members || []).indexOf(alias) > -1) out.push(l.name); });
+    } catch(e){}
+    return out;
+  }
+  function enhance(){
+    var card = document.getElementById('fx2Card');
+    if (!card || !card.classList.contains('open')) return;
+    var frame = card.querySelector('.fx2-card-frame'); if (!frame) return;
+    if (frame.querySelector('.cc-how')) return;
+    var sub = frame.querySelector('.fx2-card-sub');
+    var alias = sub ? (sub.textContent.split('·')[0] || '').trim().toLowerCase() : '';
+    if (!alias) return;
+    var nameEl = frame.querySelector('.fx2-card-name');
+    var nm = nameEl ? nameEl.textContent : alias;
+    var p = cc.person(alias);
+    var pct = p ? p.pct : 0;
+    var chips = [];
+    var area = areaOf(p); if (area) chips.push({ t: area, c: '#8e24aa' });
+    listsOf(alias, pct).forEach(function(n, i){ chips.push({ t: n, c: FLOW[i % FLOW.length] }); });
+    var connected = !!(window.__ccConnect && window.__ccConnect.is(alias));
+    var sec = document.createElement('div');
+    sec.className = 'fx2-card-sec cc-how';
+    var h = '<div class="fx2-card-sec-t">HOW YOU’RE CONNECTED</div><div class="cc-how-chips">';
+    chips.forEach(function(ch){ h += '<span class="cc-chip" style="--ac:' + ch.c + '">' + esc(ch.t) + '</span>'; });
+    h += '</div><p class="cc-conn-line">' + (connected
+      ? 'You are connected with ' + esc(nm) + '.'
+      : 'Not connected yet — tap Connect. The moment you act, you are connected.') + '</p>';
+    h += '<div class="cc-acts">'
+      + '<button type="button" class="cc-act" data-cc-act="connect" style="--ac:#c2410c">' + (connected ? 'Connected' : 'Connect') + '</button>'
+      + '<button type="button" class="cc-act" data-cc-act="chat" style="--ac:#0f52ba">Message</button>'
+      + '<button type="button" class="cc-act" data-cc-act="mail" style="--ac:#d4a017">Mail</button>'
+      + '<button type="button" class="cc-act" data-cc-act="audio" style="--ac:#07925f">Audio</button>'
+      + '<button type="button" class="cc-act" data-cc-act="video" style="--ac:#8e24aa">Video</button></div>';
+    sec.innerHTML = h;
+    var anchor = frame.querySelector('.fx8-match') || frame.querySelector('.fx2-card-head');
+    if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(sec, anchor.nextSibling);
+    else frame.appendChild(sec);
+    sec.querySelectorAll('[data-cc-act]').forEach(function(b){
+      b.addEventListener('click', function(){
+        var kind = b.getAttribute('data-cc-act');
+        if (kind === 'connect'){
+          if (window.__ccConnect && !window.__ccConnect.is(alias)){
+            window.__ccConnect.record(alias);
+            cc.status('Connected with ' + nm + ' — connection happens when action happens.');
+            sec.remove();
+          } else {
+            cc.status('You are connected with ' + nm + '.');
+          }
+          return;
+        }
+        var close = card.querySelector('[data-fx2-card-close]');
+        if (close) close.click();
+        setTimeout(function(){
+          if (kind === 'chat') cc.clickJewel(alias, 'chat');
+          else if (kind === 'mail') cc.clickJewel(alias, 'mail');
+          else if (kind === 'audio' || kind === 'video') cc.openRoomFor(alias, kind);
+        }, 60);
+      });
+    });
+  }
+  new MutationObserver(enhance).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+})();
+</script>
+
 </body></html>
