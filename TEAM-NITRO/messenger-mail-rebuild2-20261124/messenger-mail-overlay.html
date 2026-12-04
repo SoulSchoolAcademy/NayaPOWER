@@ -15758,4 +15758,312 @@ body>.btnset#app{flex-shrink:1 !important;}
 })();
 </script>
 
+<style id="cc-fullframe-css">
+/* ═══ FULL-FRAME CONTACT CARD (2026-12-04, Shawn ~11:57 MST) ═══
+   THE FRAME IS TAKEN, NOT INVENTED: the panel frame below is the Calendar's
+   ROYAL FRAME unit (THE KING'S CHAMBER, calendar-fix28-20261202.html lines
+   1773–1793) — platinum brushed-metal band, inner rim in the subject's
+   colour (--dc, the frame's own colour contract: on the Calendar it is the
+   day's colour; on this card it is the person's colour, read from the
+   card's own --cc), four faceted diamond corner studs, the 12s shimmer.
+   Every declaration is byte-identical to the source; the ONLY changes are
+   the selector scope (#fx2Card .ff-royal-frame, so the app's own
+   .royal-frame is untouched) and z-index (40 on the Calendar page → 5
+   inside the card's own stacking context). */
+#fx2Card .ff-royal-frame{position:fixed;inset:0;z-index:5;pointer-events:none;
+  border:12px solid transparent;
+  border-image:linear-gradient(135deg,#f2f2f5 0%,#c8ccd6 22%,#7a7e88 48%,#e8e8ec 68%,#9a9ea8 84%,#f2f2f5 100%) 1;
+  box-shadow:inset 0 0 0 2px var(--dc,#3fb8ff),inset 0 0 26px color-mix(in srgb,var(--dc,#3fb8ff) 20%,transparent)}
+#fx2Card .ff-royal-frame .rf-c{position:absolute;width:12px;height:12px;transform:rotate(45deg);
+  background:conic-gradient(from 210deg,#ffffff 0%,#d9d9de 18%,#8e24aa 38%,#e8e8ec 55%,#ffffff 72%,#9a9ea8 88%,#ffffff 100%);
+  border:1px solid rgba(255,255,255,.9);
+  box-shadow:0 0 10px color-mix(in srgb,var(--dc,#3fb8ff) 55%,transparent),inset 0 1px 2px rgba(255,255,255,.9);
+  animation:rfshimmer 12s ease-in-out infinite alternate}
+#fx2Card .ff-royal-frame .rf-c.tl{top:-12px;left:-12px}
+#fx2Card .ff-royal-frame .rf-c.tr{top:-12px;right:-12px}
+#fx2Card .ff-royal-frame .rf-c.bl{bottom:-12px;left:-12px}
+#fx2Card .ff-royal-frame .rf-c.br{bottom:-12px;right:-12px}
+@keyframes rfshimmer{from{filter:brightness(.92)}to{filter:brightness(1.12)}}
+@media(max-width:740px){#fx2Card .ff-royal-frame{border-width:8px}
+  #fx2Card .ff-royal-frame .rf-c{width:8px;height:8px}
+  #fx2Card .ff-royal-frame .rf-c.tl{top:-8px;left:-8px}
+  #fx2Card .ff-royal-frame .rf-c.tr{top:-8px;right:-8px}
+  #fx2Card .ff-royal-frame .rf-c.bl{bottom:-8px;left:-8px}
+  #fx2Card .ff-royal-frame .rf-c.br{bottom:-8px;right:-8px}}
+/* With the royal frame seated, the card panel's plain side lines step aside. */
+#fx2Card.ff-on .fx2-card-frame{border-left:0;border-right:0;box-shadow:none}
+/* The card's sections as boards — the Calendar's own button/board
+   construction (calendar-fix28 block (6): obsidian 135° gradient, inset top
+   light, deep bottom shade, rim light in the subject's colour). */
+#fx2Card .ff-sec{margin:18px 0;padding:18px;border-radius:18px;
+  background:linear-gradient(135deg,#232330 0%,#0b0b12 55%,#050507 100%);
+  border:1.5px solid color-mix(in srgb,var(--dc,#8e24aa) 55%,#ffffff 12%);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.4),inset 0 -4px 8px rgba(0,0,0,.55),0 8px 18px rgba(0,0,0,.6)}
+#fx2Card .ff-sec-t{font-size:19px;font-weight:800;letter-spacing:.14em;color:#ffffff;margin:0 0 10px}
+#fx2Card .ff-line{font-size:17px;line-height:1.55;color:#ffffff;margin:6px 0;overflow-wrap:anywhere}
+#fx2Card .ff-line b{font-weight:800}
+#fx2Card .ff-empty{font-size:17px;line-height:1.55;color:#ffffff;margin:6px 0}
+#fx2Card .ff-area{display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:10px 0;border-top:1px solid rgba(255,255,255,.14)}
+#fx2Card .ff-area:first-of-type{border-top:0}
+#fx2Card .ff-area .ff-an{font-size:17px;font-weight:700;color:#ffffff;display:flex;align-items:center;gap:10px}
+#fx2Card .ff-area .ff-jw{width:14px;height:14px;flex:none;border-radius:50%;
+  box-shadow:inset 0 1px 2px rgba(255,255,255,.6),0 2px 6px rgba(0,0,0,.6)}
+#fx2Card .ff-area .ff-ap{font-size:19px;font-weight:800;color:#ffffff}
+#fx2Card .ff-area .ff-tag{font-size:17px;color:#ffffff;opacity:.85}
+#fx2Card .ff-day{font-size:19px;font-weight:800;letter-spacing:.08em;color:#ffffff;margin:16px 0 6px}
+#fx2Card .ff-note{font-size:17px;line-height:1.55;color:#ffffff;margin:6px 0;padding:10px 12px;border-radius:12px;
+  background:linear-gradient(135deg,#1b1b26 0%,#0a0a11 60%,#050507 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 -3px 6px rgba(0,0,0,.5)}
+#fx2Card .ff-priv{font-size:17px;color:#ffffff;opacity:.85;margin:4px 0 10px}
+#fx2Card .ff-ta{width:100%;box-sizing:border-box;min-height:76px;border-radius:12px;padding:12px;
+  background:#050507;border:1.5px solid color-mix(in srgb,var(--dc,#8e24aa) 55%,#ffffff 12%);
+  color:#ffffff;font-size:17px;line-height:1.5;font-family:inherit}
+#fx2Card .ff-add{margin-top:10px;min-height:48px;padding:0 22px;border-radius:999px;cursor:pointer;
+  font-size:17px;font-weight:800;letter-spacing:.06em;color:#ffffff;
+  background:linear-gradient(135deg,#232330 0%,#0b0b12 55%,#050507 100%);
+  border:2px solid color-mix(in srgb,var(--dc,#8e24aa) 75%,#ffffff 25%);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.45),inset 0 -4px 8px rgba(0,0,0,.55),0 8px 18px rgba(0,0,0,.6)}
+#fx2Card .ff-add:active{transform:scale(.97)}
+#fx2Card .ff-saved{font-size:17px;color:#ffffff;margin-left:12px}
+</style>
+<script id="cc-fullframe-js">
+/* ═══ FULL-FRAME CONTACT CARD (2026-12-04, Shawn ~11:57 MST) ═══
+   Extends the build's own full-screen contact card (#fx2Card, opened by
+   fx2OpenCard when a person's initial is tapped) with what the spec adds:
+   (1) the Calendar's royal frame seated around the card;
+   (2) ABOUT — where they're from + what their public record carries,
+       read from their own Vault rows (IB-VAULT-<alias>-F-*, the same anon
+       read path the photo seam proved); only what exists, never invented;
+   (3) YOUR MATCH — BY AREA: the overall % plus the areas/lists you share.
+       No store this page can read carries a per-area % (Smart Match
+       supplies one overall % per person), so areas are shown WITHOUT a %
+       rather than with a fabricated one;
+   (4) MY NOTES — the viewer's own person-tagged notes in the viewer's own
+       Vault rows (the photo seam's proven write contract:
+       IB-VAULT-<me>-F-pnote-<alias>-<yyyymmddhhmmss>, source
+       'vault-citizen-save', author = viewer), grouped BY DAY from
+       note_created, verified by read-back before "saved" is shown. The
+       rows live under the VIEWER's prefix only — the person they're about
+       never sees them on any surface. The base card's device-only note
+       (localStorage) is carried in as an "on this device" entry so
+       nothing a citizen already wrote is lost from view. */
+(function(){
+  var cc = window.__cc; if (!cc) return;
+  var FLOW = ['#0f52ba','#07925f','#d4a017','#c2410c','#c62828','#8e24aa'];
+  var doneFor = '';
+  function esc(t){ return String(t == null ? '' : t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function me(){
+    var m = cc.me();
+    if (m) return m;
+    try { return (localStorage.getItem('nayanet_smart_alias') || '').trim().toLowerCase(); } catch(e){ return ''; }
+  }
+  function anonH(extra){ var h = { 'apikey': cc.ANON, 'Authorization': 'Bearer ' + cc.ANON }; if (extra) for (var k in extra) h[k] = extra[k]; return h; }
+  function aliasOf(card){
+    var sub = card.querySelector('.fx2-card-sub');
+    return sub ? (sub.textContent.split('·')[0] || '').trim().toLowerCase() : '';
+  }
+  function personColour(frame){
+    var v = (frame.getAttribute('style') || '').match(/--cc:\s*([^;]+)/);
+    return v ? v[1].trim() : '#8e24aa';
+  }
+  function dayLabel(iso){
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return '';
+    try { return d.toLocaleDateString('en-US', { weekday:'long', year:'numeric', month:'long', day:'numeric' }); }
+    catch(e){ return d.toDateString(); }
+  }
+  /* ---------- (2) ABOUT from their Vault record ---------- */
+  var FIELD_LABEL = { motto:'Motto', skill:'Skill', skills:'Skills', industry:'Industry',
+    hobby:'Hobby', language:'Language', sport:'Sport', team:'Team', stand:'Stands for' };
+  function loadAbout(alias, sec){
+    var q = '/rest/v1/hub_smart_notes?select=ib_id,nutshell&ib_id=like.IB-VAULT-' + encodeURIComponent(alias) + '-F-*';
+    fetch(cc.SB + q, { headers: anonH(), cache:'no-store' })
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(rows){
+        var body = sec.querySelector('.ff-about-body'); if (!body) return;
+        var f = {};
+        (rows || []).forEach(function(row){
+          var m = String(row.ib_id || '').match(/-F-([a-z_]+)$/);
+          var v = String(row.nutshell || '').trim();
+          if (m && v && v.indexOf('data:') !== 0) f[m[1]] = v;
+        });
+        var lines = [];
+        var from = [f.city, f.province, f.country].filter(Boolean).join(', ');
+        if (from) lines.push('<p class="ff-line"><b>From:</b> ' + esc(from) + '</p>');
+        Object.keys(FIELD_LABEL).forEach(function(k){
+          if (f[k]) lines.push('<p class="ff-line"><b>' + FIELD_LABEL[k] + ':</b> ' + esc(f[k]) + '</p>');
+        });
+        body.innerHTML = lines.length ? lines.join('')
+          : '<p class="ff-empty">Their record doesn\u2019t carry more yet \u2014 what you see above is what they\u2019ve shared.</p>';
+      })
+      .catch(function(){
+        var body = sec.querySelector('.ff-about-body');
+        if (body) body.innerHTML = '<p class="ff-empty">Their record couldn\u2019t be read just now.</p>';
+      });
+  }
+  /* ---------- (3) AREAS (same derivation as the cc-card seam) ---------- */
+  function areasOf(p){
+    var out = [];
+    if (p && p.nut){ var m = String(p.nut).match(/^([A-Z][A-Z]{1,14}) \u2014 /); if (m) out.push(m[1].charAt(0) + m[1].slice(1).toLowerCase() + ' \u2014 where you match'); }
+    if (p && typeof p.pct === 'number'){
+      if (p.pct >= 95) out.push('Top matches');
+      if (p.pct >= 90) out.push('Close circle');
+      if (p.pct >= 86) out.push('Wider circle');
+    }
+    try {
+      var lists = JSON.parse(localStorage.getItem('fx13-custom-lists') || '[]');
+      (lists || []).forEach(function(L){
+        var mem = (L && L.members) || [];
+        for (var i = 0; i < mem.length; i++){
+          var a = typeof mem[i] === 'string' ? mem[i] : (mem[i] && (mem[i].alias || mem[i].with));
+          if (a && String(a).toLowerCase() === p.alias && L.name) out.push(String(L.name));
+        }
+      });
+    } catch(e){}
+    return out;
+  }
+  /* ---------- (4) MY NOTES — the viewer's Vault rows, by day ---------- */
+  function notesQuery(viewer, alias){
+    return '/rest/v1/hub_smart_notes?select=ib_id,nutshell,note_created&order=note_created.desc&ib_id=like.'
+      + encodeURIComponent('IB-VAULT-' + viewer + '-F-pnote-' + alias + '-*');
+  }
+  function renderNotes(box, rows, alias){
+    var html = '';
+    var groups = [], seen = {};
+    (rows || []).forEach(function(row){
+      var label = dayLabel(row.note_created) || 'Earlier';
+      if (!seen[label]){ seen[label] = []; groups.push(label); }
+      seen[label].push(String(row.nutshell || ''));
+    });
+    groups.forEach(function(label){
+      html += '<div class="ff-day">' + esc(label) + '</div>';
+      seen[label].forEach(function(t){ html += '<p class="ff-note">' + esc(t) + '</p>'; });
+    });
+    try {
+      var legacy = window.fx2NotesGet ? String(window.fx2NotesGet(alias) || '').trim() : '';
+      if (legacy) html += '<div class="ff-day">On this device</div><p class="ff-note">' + esc(legacy) + '</p>';
+    } catch(e){}
+    box.innerHTML = html || '<p class="ff-empty">No notes yet. Write the first one below.</p>';
+  }
+  function loadNotes(viewer, alias, box){
+    fetch(cc.SB + notesQuery(viewer, alias), { headers: anonH(), cache:'no-store' })
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(rows){ renderNotes(box, rows || [], alias); })
+      .catch(function(){ renderNotes(box, [], alias); });
+  }
+  function stamp(){
+    var d = new Date(), p = function(n){ return (n < 10 ? '0' : '') + n; };
+    return '' + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + p(d.getHours()) + p(d.getMinutes()) + p(d.getSeconds());
+  }
+  function saveNote(viewer, alias, text, statusEl, box, ta){
+    var ib = 'IB-VAULT-' + viewer + '-F-pnote-' + alias + '-' + stamp();
+    var row = { ib_id: ib, title: 'My note about ' + alias + ' [pnote]', nutshell: text, human_note: text,
+      source: 'vault-citizen-save', author: viewer, note_created: new Date().toISOString() };
+    statusEl.textContent = 'Saving\u2026';
+    fetch(cc.SB + '/rest/v1/hub_smart_notes', { method:'POST',
+        headers: anonH({ 'Content-Type':'application/json', 'Prefer':'return=representation' }), body: JSON.stringify(row) })
+      .then(function(r){ if (!r.ok) throw new Error('save ' + r.status); return r.json(); })
+      .then(function(){
+        /* counts only on read-back */
+        return fetch(cc.SB + notesQuery(viewer, alias), { headers: anonH(), cache:'no-store' })
+          .then(function(r){ return r.ok ? r.json() : null; })
+          .then(function(rows){
+            var found = (rows || []).some(function(x){ return x.ib_id === ib; });
+            if (!found) throw new Error('read-back');
+            renderNotes(box, rows, alias);
+            ta.value = '';
+            statusEl.textContent = 'Saved to your notes.';
+          });
+      })
+      .catch(function(){ statusEl.textContent = 'Could not save just now \u2014 try again.'; });
+  }
+  /* ---------- the enhancement ---------- */
+  function enhance(){
+    var card = document.getElementById('fx2Card');
+    if (!card || !card.classList.contains('open')){ doneFor = ''; return; }
+    var frame = card.querySelector('.fx2-card-frame');
+    if (!frame) return;
+    var alias = aliasOf(card);
+    if (!alias || alias === doneFor) return;
+    doneFor = alias;
+    var p = cc.person(alias);
+    var col = personColour(frame);
+    card.style.setProperty('--dc', col);
+    card.classList.add('ff-on');
+    /* (1) the royal frame */
+    if (!card.querySelector('.ff-royal-frame')){
+      var rf = document.createElement('div');
+      rf.className = 'ff-royal-frame'; rf.setAttribute('aria-hidden', 'true');
+      rf.innerHTML = '<span class="rf-c tl"></span><span class="rf-c tr"></span><span class="rf-c bl"></span><span class="rf-c br"></span>';
+      card.appendChild(rf);
+    }
+    var viewer = me();
+    /* (2) ABOUT — after WHAT THE SYSTEM KNOWS */
+    if (!frame.querySelector('.ff-about')){
+      var about = document.createElement('div');
+      about.className = 'ff-sec ff-about';
+      about.innerHTML = '<div class="ff-sec-t">ABOUT THEM</div><div class="ff-about-body"><p class="ff-empty">Reading their record\u2026</p></div>';
+      var secs = frame.querySelectorAll('.fx2-card-sec');
+      if (secs.length) secs[0].after(about); else frame.appendChild(about);
+      loadAbout(alias, about);
+    }
+    /* (3) YOUR MATCH — BY AREA */
+    if (!frame.querySelector('.ff-areas')){
+      var areas = document.createElement('div');
+      areas.className = 'ff-sec ff-areas';
+      var rowsHtml = '';
+      if (p && typeof p.pct === 'number')
+        rowsHtml += '<div class="ff-area"><span class="ff-an"><span class="ff-jw" style="background:' + FLOW[0] + '"></span>Overall match</span><span class="ff-ap">' + p.pct + '%</span></div>';
+      var connected = false;
+      try { connected = !!(window.__ccConnect && window.__ccConnect.is(alias)); } catch(e){}
+      areasOf(p || { alias: alias }).forEach(function(name, i){
+        rowsHtml += '<div class="ff-area"><span class="ff-an"><span class="ff-jw" style="background:' + FLOW[(i + 1) % FLOW.length] + '"></span>' + esc(name) + '</span>'
+          + (connected ? '<span class="ff-tag">Connected</span>' : '') + '</div>';
+      });
+      if (!rowsHtml) rowsHtml = '<p class="ff-empty">No shared areas on record yet.</p>';
+      areas.innerHTML = '<div class="ff-sec-t">YOUR MATCH \u2014 BY AREA</div>' + rowsHtml;
+      var aboutEl = frame.querySelector('.ff-about');
+      if (aboutEl) aboutEl.after(areas); else frame.appendChild(areas);
+    }
+    /* (4) MY NOTES — replaces the base card's device-only notes section */
+    var baseSecs = frame.querySelectorAll('.fx2-card-sec');
+    baseSecs.forEach(function(sec){
+      if (sec.querySelector('.fx2-card-notes') && !sec.querySelector('.ff-notes-box')){
+        sec.classList.add('ff-sec');
+        var title = sec.querySelector('.fx2-card-sec-t');
+        if (title) title.className = 'ff-sec-t';
+        sec.innerHTML = '<div class="ff-sec-t">MY NOTES ABOUT ' + esc(alias.toUpperCase()) + '</div>'
+          + '<p class="ff-priv">Private to you \u2014 saved in your own notes, day by day. ' + esc(alias) + ' never sees these.</p>'
+          + '<div class="ff-notes-box"><p class="ff-empty">Reading your notes\u2026</p></div>'
+          + '<textarea class="ff-ta" aria-label="Write a note about ' + esc(alias) + '" placeholder="Write a note about ' + esc(alias) + '\u2026"></textarea>'
+          + '<div><button type="button" class="ff-add">Add note</button><span class="ff-saved"></span></div>';
+        var box = sec.querySelector('.ff-notes-box');
+        var ta = sec.querySelector('.ff-ta');
+        var st = sec.querySelector('.ff-saved');
+        var btn = sec.querySelector('.ff-add');
+        if (viewer) loadNotes(viewer, alias, box);
+        else box.innerHTML = '<p class="ff-empty">Sign in to keep notes about people.</p>';
+        btn.addEventListener('click', function(){
+          var text = (ta.value || '').trim();
+          if (!text){ st.textContent = 'Write the note first.'; return; }
+          if (!viewer){ st.textContent = 'Sign in to save notes.'; return; }
+          saveNote(viewer, alias, text, st, box, ta);
+        });
+      }
+    });
+  }
+  window.__ccFullReport = function(){
+    var card = document.getElementById('fx2Card');
+    return { enhanced: doneFor, frameSeated: !!(card && card.querySelector('.ff-royal-frame')),
+      aboutSeated: !!(card && card.querySelector('.ff-about')), areasSeated: !!(card && card.querySelector('.ff-areas')),
+      notesSeated: !!(card && card.querySelector('.ff-notes-box')) };
+  };
+  var raf = false;
+  function sched(){ if (raf) return; raf = true; requestAnimationFrame(function(){ raf = false; enhance(); }); }
+  new MutationObserver(sched).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+  sched();
+})();
+</script>
+
 </body></html>
