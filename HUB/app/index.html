@@ -23496,7 +23496,7 @@ document.addEventListener('click', function(ev){
     autoBusy = true; lastFireY = window.scrollY; lastFireT = now;
     var proto = Element.prototype, origSIV = proto.scrollIntoView;
     proto.scrollIntoView = function () {
-      try { var feed = btn.parentElement; if (feed && (this === feed || feed.contains(this))) return; } catch (e) {}
+      try { if (this && this.classList && this.classList.contains('intel-board')) return; } catch (e) {}
       return origSIV.apply(this, arguments);
     };
     try { btn.click(); } catch (e) {}
