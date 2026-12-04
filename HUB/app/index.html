@@ -24386,5 +24386,86 @@ try{
 })();
 </script>
 
+<!-- hub-boardpres-20261204-B: CENTRE N OFF · SKINNY DATE STRIP · THE REAL N
+     SMALL IN THE NUTSHELL'S TOP-RIGHT CORNER (Shawn 2026-12-04
+     ~08:55-09:00 MST): the centre N above the date comes OFF and the
+     date/time block goes SKINNY — the strip carries the date + time only
+     (the stamp's own digit tiles + day-colour live-dot jewel, untouched).
+     The real N moves into the top-right corner of the IN A NUTSHELL block
+     (the first section block) — NOT the main board's headline area, where
+     on mobile it pushes the headline text over (Shawn's explicit
+     reasoning). The corner N is the board's OWN nb-official orb, cloned
+     (the page's real construction, never a picture, never rebuilt); the
+     centre orb it came from carries no click handler (proven in the
+     render source: its only tie was a voice-state class on a class a
+     prior seam already replaced), so seating a clone in the corner and
+     hiding the centre seat changes no behaviour. -->
+<style id="hub-boardpres-20261204-B-css">
+  .intel-board .ib-blocktop{
+    padding:8px 18px !important;
+    min-height:0 !important;
+  }
+  .intel-board .ib-blocktop .ib-identity{
+    flex-direction:row !important;
+    align-items:center !important;
+    justify-content:center !important;
+    gap:0 !important;
+  }
+  .intel-board .ib-blocktop .ib-card-orb,
+  .intel-board .ib-blocktop .ib-card-orb2{ display:none !important; }
+  .intel-board .ib-blocktop .ib-stamp{
+    flex-wrap:wrap; justify-content:center; row-gap:2px;
+  }
+  .nutshell-board .gboard-head .bp-nut-orb{
+    --s:30px !important;
+    width:30px !important; height:30px !important;
+    min-width:30px !important; min-height:30px !important;
+    flex:none !important; margin:0 0 0 auto !important;
+    position:relative;
+  }
+  @media (max-width:640px){
+    .intel-board .ib-blocktop{ padding:8px 10px !important; }
+  }
+</style>
+<script id="hub-boardpres-20261204-B">
+(function(){
+  "use strict";
+  function seatCornerN(board){
+    var head = board.querySelector('.nutshell-board .gboard-head');
+    if (!head || head.querySelector('.bp-nut-orb')) return;
+    var src = board.querySelector('.ib-blocktop .ib-card-orb2') ||
+              board.querySelector('.ib-blocktop .ib-card-orb');
+    var orb;
+    if (src){
+      orb = src.cloneNode(true);
+      orb.removeAttribute('id');
+      orb.classList.remove('ib-card-orb', 'ib-card-orb2');
+      orb.classList.add('bp-nut-orb');
+      orb.style.removeProperty('animation');
+      orb.style.removeProperty('animation-delay');
+      orb.style.setProperty('--s', '30px');
+    } else if (typeof fillOrb === 'function'){
+      orb = document.createElement('span');
+      orb.className = 'orb nb-official bp-nut-orb';
+      orb.setAttribute('aria-hidden', 'true');
+      orb.style.setProperty('--s', '30px');
+      try{ fillOrb(orb, '<span></span>'); }catch(e){}
+    } else return;
+    head.appendChild(orb);
+  }
+  function run(){ document.querySelectorAll('article.intel-board').forEach(seatCornerN); }
+  window.__boardPresB = run;
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+  [400, 1200, 2600, 5000, 9000].forEach(function(t){ setTimeout(run, t); });
+  var pending = null;
+  try{
+    new MutationObserver(function(){
+      if (pending) return;
+      pending = setTimeout(function(){ pending = null; run(); }, 400);
+    }).observe(document.documentElement, { childList:true, subtree:true });
+  }catch(e){}
+})();
+</script>
+
 </body>
 </html>
