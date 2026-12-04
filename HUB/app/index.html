@@ -24061,7 +24061,9 @@ try{
   body.hc-connect-off #pcRailReopen{display:none !important}
   @media (max-width:640px){
     .ib-frame-body > .hc-back{grid-template-columns:1fr;margin:-6px -14px 4px;padding:0 12px 0 14px}
-    .hc-back .board-top-actions{justify-self:end}
+    .hc-back .hc-head{order:1}
+    .hc-back > .hc-sub{order:2}
+    .hc-back .board-top-actions{order:3;justify-self:end}
     .intel-board .ib-blocktop{padding-top:20px !important}
   }
 </style>
