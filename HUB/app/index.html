@@ -23943,10 +23943,7 @@ try{
      the pill label keeps its lawful size per the 25/19/17 text law). Mobile stacks:
      headline block leads, date/time centred under it. -->
 <style id="hub-corr4-20261203-css">
-  .ib-blocktop{display:flex !important;align-items:flex-start}
-  .hc-head{flex:1 1 0;min-width:0;text-align:left;padding:4px 10px 0 2px}
-  .hc-spacer{flex:1 1 0}
-  .ib-blocktop .ib-identity{flex:0 0 auto}
+  .hc-head{text-align:left;padding:14px 18px 2px}
   .hc-head .ib-title-link{display:block;text-decoration:none}
   .hc-head .ib-title{margin:0;text-align:left}
   .hc-sub{margin-top:5px;font-size:17px;line-height:1.45;color:#fff;text-align:left}
@@ -23961,11 +23958,7 @@ try{
   .intel-board .board-top-actions .pill.act .jscale{width:29px !important;height:29px !important}
   .intel-board .board-top-actions .pill.act .jewel{width:29px !important;height:29px !important}
   @media (max-width:640px){
-    .ib-blocktop{flex-direction:column;align-items:center}
-    .hc-head{flex:0 0 auto;width:100%;text-align:center;padding:2px 4px 0}
-    .hc-head .ib-title{text-align:center}
-    .hc-sub{text-align:center}
-    .hc-spacer{display:none}
+    .hc-head{padding:12px 14px 2px}
   }
 </style>
 <script id="hub-corr4-20261203">
@@ -23989,9 +23982,10 @@ try{
   function compose(top){
     var idn = top.querySelector('.ib-identity'); if(!idn) return;
     var link = top.querySelector('.ib-title-link');
-    if (link && !top.querySelector('.hc-head')){
+    var existing = top.parentNode ? top.parentNode.querySelector(':scope > .hc-head') : null;
+    if (link && !existing){
       var head = document.createElement('div'); head.className='hc-head';
-      top.insertBefore(head, top.firstChild);
+      top.parentNode.insertBefore(head, top);
       head.appendChild(link);
       var title = link.querySelector('.ib-title');
       if (title){ var clean = stripDate(title.textContent||''); if (clean && clean !== title.textContent) title.textContent = clean; }
@@ -24012,10 +24006,6 @@ try{
           }).catch(function(){});
         }
       }
-    }
-    if (!top.querySelector('.hc-spacer')){
-      var sp = document.createElement('div'); sp.className='hc-spacer'; sp.setAttribute('aria-hidden','true');
-      idn.after(sp);
     }
     var groups = top.querySelectorAll('.ib-stamp .ib-dtiles');
     if (groups.length >= 2){ groups[1].classList.add('hc-dg2'); }
