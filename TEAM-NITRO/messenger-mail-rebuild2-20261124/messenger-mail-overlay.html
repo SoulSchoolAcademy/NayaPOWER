@@ -16303,4 +16303,68 @@ body>.btnset#app{flex-shrink:1 !important;}
 })();
 </script>
 
+<style id="plus-bottom-20261204-css">
+/* ===== V12 — THE PLUS MOVES TO THE BOTTOM (Shawn, 2026-12-04
+   ~14:15-14:16 MST): "In the mail thing that plus button is still
+   blocking... move the plus button to the bottom — the bottom left
+   corner actually; then I'll just pull up the Hub, and it's not
+   going to block the buttons at the top." The plus LEAVES the
+   header entirely. The header then carries ONLY the three buttons
+   — ACTIVE CONTACTS / SMART LISTS / COMPOSE — in ONE row. The plus
+   keeps its job (§17's wiring: click = back to the Hub); the script
+   below seats the same button at the bottom-left of the frame.
+   The toggle dock owns the frame's bottom edge (full width at
+   phone width), so the plus seats at the bottom-left directly
+   above the dock — the same chrome layer the build's own scroll
+   cue uses (bottom: var(--bw) + 92px) — blocking nothing. ===== */
+/* --- the header is the three buttons, one row, nothing else --- */
+.naya-topbar{display:flex !important;flex-wrap:nowrap !important;align-items:center !important;grid-template-columns:none !important;grid-template-rows:none !important;}
+.naya-topbar #ovSecondRow{flex:1 1 auto !important;min-width:0 !important;}
+/* --- the plus at the bottom-left of the frame --- */
+.naya-corner-btn.dv-plus-bottom{position:fixed !important;left:calc(var(--bw,96px) + 10px) !important;bottom:calc(var(--bw,96px) + 86px) !important;top:auto !important;right:auto !important;width:56px !important;height:56px !important;z-index:65 !important;margin:0 !important;}
+@media (max-width:640px){
+  .naya-corner-btn.dv-plus-bottom{width:52px !important;height:52px !important;}
+  /* Phone: the three pills share the one row equally; icon over
+     label, the label wraps INSIDE its own pill — whole, never
+     clipped, and the buttons never stack (the build's own Nov-25
+     phone treatment, restored at the 17px floor). */
+  .naya-topbar #ovSecondRow{display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:8px !important;padding:0 !important;align-items:stretch !important;}
+  #ovSecondRow .ml-qa-item,#ovSecondRow .ml-compose-top{flex-direction:column !important;justify-content:center !important;align-items:center !important;gap:4px !important;padding:6px 4px !important;text-align:center !important;min-height:78px !important;min-width:0 !important;}
+  #ovSecondRow .ml-qa-item .ml-qname,#ovSecondRow .ml-compose-top .ov-compose-label{font-size:17px !important;white-space:normal !important;line-height:1.15 !important;text-align:center !important;letter-spacing:.02em !important;}
+  #ovSecondRow .ml-qa-item .ml-qcount{display:none !important;}
+}
+</style>
+<script id="plus-bottom-20261204-js">
+/* V12 — seat the plus at the bottom-left. §17 (default-view seam)
+   finds the plus in the top bar, appends it to the row's end and
+   wires it to the Hub. This sweep runs after it: the SAME button
+   node — its look and its Hub wiring untouched — is moved out of
+   the header to the bottom-left of the frame, where the CSS above
+   seats it. If this sweep ever wins the race, it wires the Hub
+   itself, identically to §17. Nothing else is touched. */
+(function(){
+  function seat(){
+    if (document.querySelector('.naya-corner-btn.dv-plus-bottom')) return;
+    var tb = document.querySelector('.naya-topbar');
+    if (!tb) return;
+    var found = null;
+    tb.querySelectorAll('.naya-corner-btn').forEach(function(b){
+      if (!found && !b.classList.contains('elite-off') && (b.textContent || '').trim() === '+') found = b;
+    });
+    if (!found) return;
+    document.body.appendChild(found);
+    found.classList.add('dv-plus-bottom');
+    found.setAttribute('aria-label', 'Back to the Hub');
+    found.setAttribute('title', 'Back to the Hub');
+    found.addEventListener('click', function(e){
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      window.location.href = 'https://nayanet.app/hub';
+    }, true);
+  }
+  seat();
+  setInterval(seat, 600);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', seat);
+})();
+</script>
 </body></html>
