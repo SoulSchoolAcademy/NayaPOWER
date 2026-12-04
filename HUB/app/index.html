@@ -23998,6 +23998,18 @@ try{
       if (note && note.subtitle && String(note.subtitle).trim()){
         var sub = document.createElement('div'); sub.className='hc-sub'; sub.textContent = String(note.subtitle).trim();
         head.appendChild(sub);
+      } else if (!head.dataset.hcSubTried && typeof window.NayaFetchSoloNote === 'function'){
+        var mm = (link.getAttribute('href')||'').match(/sn\d+/i);
+        if (mm){
+          head.dataset.hcSubTried = '1';
+          window.NayaFetchSoloNote(mm[0]).then(function(res){
+            var inner = res && (res.note || res);
+            if (inner && inner.subtitle && String(inner.subtitle).trim() && head.isConnected && !head.querySelector('.hc-sub')){
+              var s2 = document.createElement('div'); s2.className='hc-sub'; s2.textContent = String(inner.subtitle).trim();
+              head.appendChild(s2);
+            }
+          }).catch(function(){});
+        }
       }
     }
     var groups = top.querySelectorAll('.ib-stamp .ib-dtiles');
