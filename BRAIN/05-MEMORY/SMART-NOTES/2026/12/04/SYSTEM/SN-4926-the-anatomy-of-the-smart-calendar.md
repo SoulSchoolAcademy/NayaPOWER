@@ -4,9 +4,9 @@
 
 ## In a Nutshell
 
-- The day aligns everything — the Calendar is a time lens over the whole network: stand in any day and that day's feeds, mail, messages, connections, stats, projects, news, intel and reports are all there, organized.
-- Inside a day: daily wisdom, Intel Today, your Daily Intelligence Report, Daily Projects, Daily Notes — plus appointments, your journal, and any of your worlds or feeds from any previous day.
-- Honest state, 2026-12-04 (v1.1): fix28 live with the four frames inside the day; the full day-alignment, per-day stats, appointments and journal are the ruled design still coming — the live Calendar carries no citizen identity yet, and the anatomy says so.
+- The day aligns everything — the Calendar is a time lens over the whole network: stand in any day and that day's feeds, mail, messages, connections, stats, projects, news, intel and reports are all there, organized. A smart organizational system: day by day, everything, all in one system.
+- Inside a day: daily wisdom, Intel Today, your Daily Intelligence Report, Daily Projects, Daily Notes — and, named explicitly on Shawn's confirmation, ALL your Smart Notes and notes for that day.
+- Honest state, 2026-12-04 (v1.2): fix28 live with the four frames inside the day; the full day-alignment, per-day stats, appointments and journal are the ruled design still coming — the live Calendar carries no citizen identity yet, and the anatomy says so.
 
 ## Hook
 
@@ -20,7 +20,7 @@ The day aligns everything.
 
 > **THE STANDING RULE:** **the Space is the record; the live page is where it runs.** Live today at **calendar.nayanet.app** (fix28). Written for two audiences — the team, and the citizen who wonders how it works. What is built, partial, or still coming is stated plainly, in those words.
 
-**Version 1.1 — 2026-12-04** (v1.0 written earlier the same day; v1.1 carries Shawn's full content spec and the day-alignment mechanic, ruled ~11:02 MST).
+**Version 1.2 — 2026-12-04** (v1.0 written earlier the same day; v1.1 carries Shawn's full content spec and the day-alignment mechanic, ruled ~11:02 MST; v1.2 adds his ~11:04 confirmation — all of the day's Smart Notes named explicitly, and the Calendar named as he names it).
 
 ## WHAT THIS MEANS FOR YOU
 
@@ -28,7 +28,7 @@ Your whole life in NayaNET is kept day by day — and any day can be opened agai
 
 ## 1. WHAT IT IS — THE TIME LENS
 
-The Smart Calendar is **where your life lives, day by day** — and its core mechanic is this: **the day aligns everything.** When you go through the Calendar you are looking at a *specific day*, and everything aligns to that day. All the links inside the Calendar work that way: click one and — boom — you're in **that day's** personal feed, that day's business feed, that day's world, that day's Smart Mail, that day's messages, the connections you made that day. The same holds for the **News Hub**: go to any day and see what was going on *that day*.
+The Smart Calendar is **where your life lives, day by day** — in Shawn's words, it is **a smart organizational system: day by day, everything, all in one system.** Its core mechanic is this: **the day aligns everything.** When you go through the Calendar you are looking at a *specific day*, and everything aligns to that day. All the links inside the Calendar work that way: click one and — boom — you're in **that day's** personal feed, that day's business feed, that day's world, that day's Smart Mail, that day's messages, the connections you made that day. The same holds for the **News Hub**: go to any day and see what was going on *that day*.
 
 That is what makes it a Smart Calendar rather than a calendar widget: it is a **time lens over the whole network**. Every other part of NayaNET hangs its work on the day it happened — a note filed, a report written, a project moved, a connection made — and the Calendar is where those days live, in order, openable one by one. It is the ultimate timeline: your life in the system, kept whole.
 
@@ -36,7 +36,7 @@ That is what makes it a Smart Calendar rather than a calendar widget: it is a **
 
 - **Daily wisdom.** You get daily wisdom there — the day opens with what the day has to teach.
 - **Go back to any day and see where you were at:** your **stats for that day** · your **projects** from previous days · the **news** from previous days · your **daily intel** · your **daily reports** from previous days. It keeps everything organized — nothing about a day is scattered across the system; the day gathers it.
-- **Inside a day, there's a spot for each of these:** **Intel Today** (that day's Smart Notes in the N format) · your **Daily Intelligence Report** · your **Daily Projects** (enter a project from a calendar day and everything from that day is there) · your **Daily Notes**.
+- **Inside a day, there's a spot for each of these:** **Intel Today** (that day's Smart Notes in the N format) · your **Daily Intelligence Report** · your **Daily Projects** (enter a project from a calendar day and everything from that day is there) · your **Daily Notes**. And to name it explicitly, as Shawn confirmed it (~11:04 MST): **inside a day you can see ALL your Smart Notes and notes for that day** — the day's complete record, not a sample of it.
 - **Your stats, right from the Calendar** — from your Dashboard: sales, clicks and views from any of your sites — personal, business, your worlds, your Smart Notes — read for the day you're standing in.
 - **Appointments.** People can book appointments with you; you can check your appointments — in the day they belong to.
 - **Journal.** You can journal if you want — and share your daily journal.
@@ -65,6 +65,7 @@ The page: calendar.nayanet.app (fix28). Its contents read from the same store as
 |---|---|---|
 | 1.0 | 2026-12-04 | The official anatomy, locked in: the day as the unit of a citizen's life in the network, the four frames inside a day, and the honest gaps. |
 | 1.1 | 2026-12-04 | Shawn's full content spec + the day-alignment mechanic: the day aligns everything (feeds, mail, messages, connections, News Hub — all day-scoped); daily wisdom, appointments, journal, worlds and feeds from any previous day; honest state per item — the live build vs the design, with the no-citizen-identity root named. |
+| 1.2 | 2026-12-04 | Shawn's confirmation, same call: inside a day you see ALL your Smart Notes and notes for that day, named explicitly; and his name for the whole thing carried into §1 — a smart organizational system: day by day, everything, all in one system. |
 
 *Point the lens at any day — and the whole network shows you that day.*
 
