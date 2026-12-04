@@ -23365,5 +23365,126 @@ document.addEventListener('click', function(ev){
 })();
 </script>
 
+
+<style id="hub-shotfix2-20261203-css">
+/* ===== HUB ROUND 2 — 2026-12-03 evening rulings =====
+   R1 · RATE: the i ball's auto margin dragged the heading group off
+   centre. Margin off — the group [star · Rate the Intelligence · i]
+   centres as one piece directly over the VALUE row (measured centre
+   702 = the VALUE row's own centre). The i keeps its end-of-words seat. */
+.rate-section .theme-head .i-orb{margin-left:0!important}
+.rate-section .theme-head .end{margin-right:0!important}
+/* R2 · THE NO-MISFORMAT RULE: points inside a board ALWAYS stack as
+   full-width rows, one under the other — never columns, never clipped
+   at the board's edge, whatever text goes in. */
+.intel-board .ib-layer-body{column-count:1!important}
+.intel-board .ib-layer-body .r52-inner,
+.intel-board .ib-layer-body .elevated-stack,
+.intel-board .ib-nutshell .elevated-stack{display:flex!important;flex-direction:column!important;grid-template-columns:minmax(0,1fr)!important}
+.intel-board .ib-layer-body .r52-inner>*,
+.intel-board .ib-layer-body .elevated-stack>*,
+.intel-board .elevated-card{width:100%!important;max-width:100%!important;min-width:0!important;flex:0 1 auto!important}
+.intel-board .ib-layer-body p{overflow-wrap:break-word}
+/* R3 · BOARD HEAD: the N sits DEAD CENTRE of the board — the blocktop
+   becomes three zones: spacer · identity (centred) · actions (right). */
+.intel-board .ib-blocktop{display:grid!important;grid-template-columns:1fr auto 1fr;align-items:start}
+.intel-board .ib-blocktop .ib-identity{grid-column:2;justify-self:center}
+.intel-board .ib-blocktop .board-top-actions{grid-column:3;justify-self:end}
+/* R4 · HEADLINE: all caps (the hook subheadline keeps its own case). */
+.intel-board .ib-title{text-transform:uppercase!important}
+/* R5 · DATE LINE: the day dot is a JEWEL that FLASHES in the day's own
+   colour (--dc set per stamp from its weekday, by the script below);
+   the date text and the digit tiles share one centred line. */
+.intel-board .ib-stamp{align-items:center!important}
+.intel-board .ib-stamp-date{display:inline-flex;align-items:center;line-height:1}
+.intel-board .ib-dtiles{display:inline-flex;align-items:center;vertical-align:middle}
+.intel-board .ib-stamp .live-dot{width:15px!important;height:15px!important;flex:0 0 15px!important;border-radius:50%!important;position:relative;overflow:hidden;
+  border:1.6px solid var(--dc,#07925f);
+  background:radial-gradient(circle at 36% 28%, color-mix(in srgb,var(--dc,#07925f) 88%,#fff 18%) 0%, color-mix(in srgb,var(--dc,#07925f) 72%,#000 12%) 42%, color-mix(in srgb,var(--dc,#07925f) 26%,#000 74%) 100%);
+  box-shadow:0 4px 8px rgba(0,0,0,.6),0 0 12px var(--dcg,rgba(7,146,95,.55));
+  animation:shotfix-dayflash 1.7s ease-in-out infinite}
+@keyframes shotfix-dayflash{0%,100%{box-shadow:0 4px 8px rgba(0,0,0,.6),0 0 6px var(--dcg,rgba(7,146,95,.55))}50%{box-shadow:0 4px 8px rgba(0,0,0,.6),0 0 20px var(--dcg,rgba(7,146,95,.55)),0 0 34px var(--dcg,rgba(7,146,95,.55))}}
+@media (prefers-reduced-motion: reduce){.intel-board .ib-stamp .live-dot{animation:none}}
+/* R6 · BOTTOM BAR ENTRANCE: a few seconds' delay, then a slow elegant
+   rise. Backwards fill only — after the rise the bar's own fold/show
+   behaviour owns it again. */
+#naya-notif-bar{animation:shotfix-barrise .95s cubic-bezier(.22,.9,.26,1) 2.6s backwards}
+@keyframes shotfix-barrise{from{transform:translateY(112%);opacity:0}to{transform:translateY(0);opacity:1}}
+@media (prefers-reduced-motion: reduce){#naya-notif-bar{animation:none}}
+/* R7 · CONTINUOUS SCROLL: the "Keep reading" button never interrupts —
+   it is never shown; the script below loads the next page itself as
+   the reader nears the end of the feed. */
+.ib-unfold-next{display:none!important}
+/* R8 · MOTTO INPUT: white light on focus — pink nowhere in the sequence. */
+#phIntroBoard input:focus,#phIntroBoard textarea:focus,.ph-intro-board input:focus,.ph-intro-board textarea:focus{border-color:#fff!important;outline:none!important;box-shadow:0 0 0 2px rgba(255,255,255,.85),0 0 20px rgba(255,255,255,.35)!important}
+/* R9 · NUTSHELL ONE: the first jewel SPINS (its purple marble turns). */
+.intel-board .ib-nutshell .elevated-card .jewel.nut-spin{background:conic-gradient(from 210deg, color-mix(in srgb,#7d00e6 62%,#000 38%), transparent 30%, color-mix(in srgb,#7d00e6 88%,#000 12%) 52%, transparent 74%, color-mix(in srgb,#7d00e6 62%,#000 38%)), radial-gradient(circle at 36% 28%, #a55eea 0%, #7d00e6 46%, #2a0050 100%);animation:spinCW 9s linear infinite}
+</style>
+<script id="hub-shotfix2-20261203-js">
+(function () {
+  'use strict';
+  var DAY = { Sunday: ['#7d00e6', 'rgba(125,0,230,.55)'], Monday: ['#f04e00', 'rgba(240,78,0,.55)'],
+    Tuesday: ['#eda900', 'rgba(237,169,0,.55)'], Wednesday: ['#0f52ba', 'rgba(15,82,186,.55)'],
+    Thursday: ['#07925f', 'rgba(7,146,95,.55)'], Friday: ['#e0001a', 'rgba(224,0,26,.55)'],
+    Saturday: ['#3730a3', 'rgba(55,48,163,.55)'] };
+  /* R5 · day-dot colour: read the weekday off the stamp's own date line. */
+  function fixStamps() {
+    document.querySelectorAll('.ib-stamp').forEach(function (st) {
+      var dot = st.querySelector('.live-dot');
+      var dateEl = st.querySelector('.ib-stamp-date');
+      if (!dot || !dateEl || dot.getAttribute('data-dayfix')) return;
+      var m = (dateEl.textContent || '').match(/Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday/);
+      var col = m ? DAY[m[0]] : null;
+      if (!col) { var d = new Date(); col = DAY[['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][d.getDay()]]; }
+      dot.style.setProperty('--dc', col[0]);
+      dot.style.setProperty('--dcg', col[1]);
+      dot.setAttribute('data-dayfix', '1');
+    });
+  }
+  /* NUTSHELL THREE: (1) spinning purple (2) sapphire (3) green — the
+     signature sequence, set as inline !important so it holds. */
+  var NUT = [['#7d00e6', 'rgba(125,0,230,.72)'], ['#0f52ba', 'rgba(15,82,186,.72)'], ['#07925f', 'rgba(7,146,95,.72)']];
+  function fixNutshells() {
+    document.querySelectorAll('.ib-nutshell').forEach(function (nut) {
+      nut.querySelectorAll('.elevated-card').forEach(function (card, i) {
+        if (i > 2 || card.getAttribute('data-nutfix')) return;
+        var c = NUT[i];
+        card.style.setProperty('--ec', c[0], 'important');
+        card.style.setProperty('--ecg', c[1], 'important');
+        var j = card.querySelector('.jewel');
+        if (j) { j.style.setProperty('--jc', c[0], 'important'); j.style.setProperty('--jcg', c[1], 'important');
+          if (i === 0) j.classList.add('nut-spin'); }
+        card.setAttribute('data-nutfix', '1');
+      });
+    });
+  }
+  /* R7 · continuous scroll: when the hidden next-page button nears the
+     reader, fire it ourselves and hold the reader's place — the feed
+     just keeps going, no click, no jump. */
+  var autoBusy = false;
+  function autoFeed() {
+    if (autoBusy) return;
+    var btn = document.querySelector('.ib-unfold-next');
+    if (!btn) return;
+    var r = btn.getBoundingClientRect();
+    if (r.top > window.innerHeight + 1400) return;
+    autoBusy = true;
+    var y = window.scrollY;
+    btn.click();
+    [60, 320, 750].forEach(function (t) { setTimeout(function () { window.scrollTo(0, y); }, t); });
+    setTimeout(function () { autoBusy = false; }, 900);
+  }
+  function run() { try { fixStamps(); } catch (e) {} try { fixNutshells(); } catch (e) {} try { autoFeed(); } catch (e) {} }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
+  else run();
+  var pending = false;
+  new MutationObserver(function () {
+    if (pending) return; pending = true;
+    setTimeout(function () { pending = false; run(); }, 400);
+  }).observe(document.documentElement, { childList: true, subtree: true });
+  window.addEventListener('scroll', function () { try { autoFeed(); } catch (e) {} }, { passive: true });
+})();
+</script>
+
 </body>
 </html>
