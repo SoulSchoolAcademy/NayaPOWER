@@ -1,6 +1,88 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script id="hub-boot-kernel">
+/* ═══ HUB BOOT KERNEL — ENGINE REBUILD (2026-12-04) ═══
+   The engine under the car. Installed FIRST, before every other script, it
+   puts the page's standing machinery under contract:
+   1 · MUTATION OBSERVER GOVERNOR — every MutationObserver callback is
+       coalesced: mutation records are merged and delivered at most once
+       per 120 ms per observer. The mutation→repaint→mutation cascade
+       (37 observers, ~23 document-wide) can no longer starve boot.
+   2 · INTERVAL REGISTRY — every setInterval is registered with its rate;
+       while the tab is hidden, standing intervals (>=1000 ms) rest.
+   3 · LATE-LISTENER RESCUE — a unit the boot sequencer runs AFTER
+       DOMContentLoaded still receives its DOMContentLoaded listeners
+       (fired once, immediately) instead of never; same for window load.
+   It changes no unit's code and nothing a citizen sees. */
+(function(){
+  'use strict';
+  if (window.__hubBoot) return;
+  var now = function(){ return (window.performance && performance.now) ? performance.now() : Date.now(); };
+  var t0 = now();
+  var B = window.__hubBoot = { version:'engine-1', t0:t0, marks:{}, observers:0, intervals:0, phases:{}, errors:[], done:false };
+  B.mark = function(name){ try{ B.marks[name] = Math.round(now() - t0); }catch(e){} };
+  B.report = function(){ return { version:B.version, marks:B.marks, observers:B.observers, intervals:B.intervals, phases:B.phases, errors:B.errors.slice(0,10), done:B.done, readyState:document.readyState }; };
+  /* ── 1 · observer governor ── */
+  var NativeMO = window.MutationObserver;
+  if (NativeMO){
+    var Governed = function(callback){
+      B.observers++;
+      var pending = [], timer = null, dead = false, self = this;
+      this._flush = function(){
+        timer = null; if (dead) return;
+        var recs = pending; pending = [];
+        if (recs.length){ try{ callback.call(self, recs, self); }catch(e){ B.errors.push('mo:' + String((e && e.message) || e).slice(0,80)); } }
+      };
+      this._native = new NativeMO(function(recs){
+        if (dead) return;
+        for (var i = 0; i < recs.length; i++) pending.push(recs[i]);
+        if (!timer) timer = setTimeout(self._flush, 120);
+      });
+      this._kill = function(){ dead = true; if (timer){ clearTimeout(timer); timer = null; } pending = []; };
+      this._pending = pending;
+    };
+    Governed.prototype.observe = function(t, o){ return this._native.observe(t, o); };
+    Governed.prototype.disconnect = function(){ this._kill(); return this._native.disconnect(); };
+    Governed.prototype.takeRecords = function(){ var r = this._pending.slice(); this._pending.length = 0; return r.concat(this._native.takeRecords()); };
+    window.MutationObserver = Governed;
+  }
+  /* ── 2 · interval registry ── */
+  var nativeSI = window.setInterval, nativeCI = window.clearInterval;
+  var reg = B._reg = {};
+  window.setInterval = function(fn, delay){
+    if (typeof fn !== 'function') return nativeSI.apply(window, arguments);
+    var args = Array.prototype.slice.call(arguments, 2);
+    var d = +delay || 0; B.intervals++;
+    var wrapped = function(){ if (document.hidden && d >= 1000) return; return fn.apply(this, args); };
+    var id = nativeSI.call(window, wrapped, d);
+    reg[id] = { delay: d, since: Date.now() };
+    return id;
+  };
+  window.clearInterval = function(id){ delete reg[id]; return nativeCI.apply(window, arguments); };
+  /* ── 3 · late-listener rescue ── */
+  var dclFired = (document.readyState !== 'loading'), loadFired = false;
+  document.addEventListener('DOMContentLoaded', function(){ dclFired = true; }, false);
+  window.addEventListener('load', function(){ loadFired = true; B.mark('windowLoad'); }, false);
+  function rescue(target, type, isFired){
+    if (!target || !target.addEventListener) return;
+    var orig = target.addEventListener;
+    target.addEventListener = function(t, fn, opts){
+      if (t === type && isFired() && typeof fn === 'function'){
+        orig.call(target, t, fn, opts);
+        setTimeout(function(){ try{ fn.call(target, new Event(type)); }catch(e){ B.errors.push('rescue:' + String((e && e.message) || e).slice(0,80)); } }, 0);
+        return;
+      }
+      return orig.call(target, t, fn, opts);
+    };
+  }
+  rescue(document, 'DOMContentLoaded', function(){ return dclFired; });
+  rescue(window, 'DOMContentLoaded', function(){ return dclFired; });
+  rescue(window, 'load', function(){ return loadFired; });
+  B.mark('kernel');
+})();
+</script>
+
 <script>/* LANE-C DEEP-LINK SHIM (2026-12-02): /smart-notes/<slug> and /s/<slug>
    are the public handle on every note (nayaNoteSeo already publishes
    https://nayanet.app/s/snNNNN as each note's url), but the Hub is a
@@ -20837,7 +20919,7 @@ body.drawer-open .r39-notif-text{display:none!important;}
 #phIntroBoard .ph-intro-name .ph-intro-orb{margin-right:12px!important;}
 
 </style>
-<script id="r42-runtime">
+<script id="r42-runtime" type="text/plain" data-boot-unit="r42-runtime" data-boot-phase="3">
 /* r42-glide-guard */
 /* R42 — eye nit (3c) + marker. Appended only; R41 bytes otherwise
    untouched except the enumerated base sweep (see build-r42.cjs).
@@ -20896,7 +20978,7 @@ window.R42 = {version:'r42', glideBlocked:function(){ return window.__r42GlideBl
 .lens-tab b{font-size:17px!important; /* r47-lens: R44 raised this to 19px last-in-file, but 19px measures 116px in a 110px overflow:hidden tab — the final letter is cut. 17px measures ~104px and reads whole; it is the file's 17px floor, so readability stands. */}
 .nsb-tab{font-size:19px!important;min-height:48px!important}
 </style>
-<script id="r44-readability-js">
+<script id="r44-readability-js" type="text/plain" data-boot-unit="r44-readability-js" data-boot-phase="3">
 /* R44 — day icon: the 10px r37-daydot becomes the official day glyph, big
    and readable (30px ball, 20px glyph), harvested verbatim from the
    calendar day-icons GLYPHS block (see build-r44.cjs header). Re-swaps
@@ -20950,7 +21032,7 @@ window.R42 = {version:'r42', glideBlocked:function(){ return window.__r42GlideBl
   setInterval(function(){swap();watch();},5000);
 })();
 </script>
-<script id="r45-escape">
+<script id="r45-escape" type="text/plain" data-boot-unit="r45-escape" data-boot-phase="3">
 /* R45 (re-probe 4): Escape closes any open .ph-flow-dlg — the calendar dialog (and the avatar dialog) had a wired X but no Escape path. Mirrors the page's own hide(el){ el.hidden = true; } — the dialog's own [hidden]{display:none} rule does the hiding. Phone has no Escape key; this is the desktop/keyboard path. Caveat: a keypress inside the calendar iframe does not reach this page (browser boundary) — same as the X, which lives outside the frame. If another overlay is open at the same time, this closes the dialog too; dialogs are full-screen, so that overlap is not expected in practice. */
 (function(){
   document.addEventListener('keydown', function(e){
@@ -20970,7 +21052,7 @@ window.R42 = {version:'r42', glideBlocked:function(){ return window.__r42GlideBl
 #uhNewsFeed .intel-board{margin-top:-6px;margin-left:12px;margin-right:12px}
 .uh-news-stamp{text-align:center;color:#fff;font-size:17px;line-height:1.45;padding:10px 16px}
 </style>
-<script id="r75-news">
+<script id="r75-news" type="text/plain" data-boot-unit="r75-news" data-boot-phase="4">
 /* r75 — item 22, the in-Hub news view (the captain's RULING 2, 2026-12-02,
    DECISION-BRIEF-32E-AND-22), fixing the two defects the r74 checker
    proved from the rendered page (CHECKER-REPORT-R74; the r73 defects and
@@ -21286,7 +21368,7 @@ window.R42 = {version:'r42', glideBlocked:function(){ return window.__r42GlideBl
 #phIntroInfo .i-orb{--s:26px;flex:none}
 
 </style>
-<script id="r76-orb-fill">
+<script id="r76-orb-fill" type="text/plain" data-boot-unit="r76-orb-fill" data-boot-phase="3">
 /* r76 — late fill for the feed bar's sym-orbs and the name's i-orb, through the
    page's own orb engine (the r64 pattern): the set's own fill — orbHTML with a
    sym-glyph for symbol balls, the i-letter for the i ball. Idempotent: a filled
@@ -21424,7 +21506,7 @@ window.R42 = {version:'r42', glideBlocked:function(){ return window.__r42GlideBl
 .hero-date .d7{--c:#5e166e;--cg:rgba(94,22,110,.72);--cap1:#704080;--cap2:#2a0a33}
 .hero-date .d8{--c:#501060;--cg:rgba(80,16,96,.72);--cap1:#602070;--cap2:#301040}
 </style>
-<script id="r82-create-six">
+<script id="r82-create-six" type="text/plain" data-boot-unit="r82-create-six" data-boot-phase="4">
 /* R82 (D-R81-3): THE ADD MENU IS SIX CREATES (Shawn 2026-12-02 ~15:04 MST):
    Create post - Create note - Create project - Create world - Create a
    Story - Add a Page. The r37 fix seats the first four; this seam appends
@@ -22230,7 +22312,7 @@ a.open-link .ball.dot{margin-top:0}
     a.pill::after,a.open-link::after{animation:none;display:none}
   }
 </style>
-<script id="r83-reno">
+<script id="r83-reno" type="text/plain" data-boot-unit="r83-reno" data-boot-phase="3">
 /* R83 RENOVATION — in-place element swap (Shawn 2026-12-02): same house, new furniture.
    Adds Code Set classes to the existing surfaces and seats the harvested notification
    ball in the Feed bar. No layout code, no new elements beyond the notif slot. */
@@ -22286,7 +22368,7 @@ a.open-link .ball.dot{margin-top:0}
 #hliSettingsRow .hli-s-go{min-height:48px;padding:0 20px;border:none;border-radius:999px;background:linear-gradient(160deg,#8e24aa,#5e35b1);color:#fff;font-size:17px;font-weight:700;cursor:pointer}
 #hliSettingsRow .hli-s-go[disabled]{opacity:.55;cursor:default}
 </style>
-<script id="hub-live-install">
+<script id="hub-live-install" type="text/plain" data-boot-unit="hub-live-install" data-boot-phase="4">
 /* HUB LIVE — Install as App (Shawn, 2026-12-02 ~18:31 MST).
    First Hub entry on a device: the install offer presents, in frame.
    It keeps being offered on entry until the app is installed on THIS
@@ -22437,7 +22519,7 @@ a.open-link .ball.dot{margin-top:0}
 #swap10Slots{position:absolute;top:59px;right:16px;z-index:60;display:flex;flex-direction:row;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end;max-width:calc(100% - 32px)}
 #swap10Slots:empty{display:none}
 </style>
-<script>
+<script id="boot-unit-58" type="text/plain" data-boot-unit="boot-unit-58" data-boot-phase="3">
 (function(){
 "use strict";
 /* SWAP 10 v2 (2026-12-03, Shawn's rewritten spec 08:43-08:47 MST + walk-links addendum):
@@ -22498,7 +22580,7 @@ else load(0);
 #swap11Shade{position:fixed;inset:0;background:rgba(2,2,6,.55);z-index:99999;display:none}
 #swap11Shade.on{display:block}
 </style>
-<script>
+<script id="boot-unit-59" type="text/plain" data-boot-unit="boot-unit-59" data-boot-phase="3">
 (function(){
 "use strict";
 /* SWAP 11 (2026-12-03, Shawn 08:43-08:47 MST): Change cover opens a FRAMED
@@ -22676,7 +22758,7 @@ document.addEventListener('click', function(ev){
 .rail.left .nav-row.sub .ball{--s:36px}
 .rail.left .nav-row.sub .ico,.rail.left .nav-row.sub .jwrap{display:none!important}
 </style>
-<script id="hub-inplace-subrows">
+<script id="hub-inplace-subrows" type="text/plain" data-boot-unit="hub-inplace-subrows" data-boot-phase="3">
 /* HUB IN-PLACE SWAP (a) 2026-12-03 — every dropdown sub-row in the left rail
    (.nav-sub: Personal Page/Mail/DMs/Connections, Work Page/Mail/DMs/Connections,
    World Page/Mail/DMs/Connections and the Your World children) gains the Set's
@@ -22741,7 +22823,7 @@ document.addEventListener('click', function(ev){
 #hiLinkBoard .hi-btn{height:48px;padding:6px 22px 6px 10px;border-radius:999px;width:auto;font-size:17px}
 #hiLinkBoard .hi-btn .ball{--s:32px}
 </style>
-<script id="hub-inplace-linkrow">
+<script id="hub-inplace-linkrow" type="text/plain" data-boot-unit="hub-inplace-linkrow" data-boot-phase="3">
 /* HUB IN-PLACE SWAP (f) 2026-12-03 — behaviour per ruling 15: a tap goes
    straight to the page; a HOLD opens the editor (change the label or the
    URL, add up to five, remove). Edits save to this device
@@ -22961,7 +23043,7 @@ document.addEventListener('click', function(ev){
 .ib2-av .orb.nb-official{--s:44px}
 </style>
 
-<script id="hub-fix-20261203-cover">
+<script id="hub-fix-20261203-cover" type="text/plain" data-boot-unit="hub-fix-20261203-cover" data-boot-phase="3">
 /* ═══ U3 · THE PROPER INITIAL — HUB CORRECTION ROUND 2026-12-03 (v2) ═══
    The cover photo disc (.ph-av, a flat <img> in a circle with a spinning
    jewel ring around it) is replaced by the Official N construction —
@@ -23033,7 +23115,7 @@ document.addEventListener('click', function(ev){
 </script>
 
 
-<script id="hub-fix-20261203-bar">
+<script id="hub-fix-20261203-bar" type="text/plain" data-boot-unit="hub-fix-20261203-bar" data-boot-phase="3">
 /* ═══ U4 + U5 · THE BAR — HUB CORRECTION ROUND 2026-12-03 (v2, persistent) ═══
    His spec: three-line menu circle · proper Feed button · Powercasts
    beside it, clean like the Code images · notifications AND mail on the
@@ -23100,7 +23182,7 @@ document.addEventListener('click', function(ev){
 </script>
 
 
-<script id="hub-fix-20261203-rail-feed">
+<script id="hub-fix-20261203-rail-feed" type="text/plain" data-boot-unit="hub-fix-20261203-rail-feed" data-boot-phase="3">
 /* ═══ U6 · SIDEBAR BALLS + U8 · THE INTELLIGENT FEED — CORRECTION ROUND (v3) ═══
    U6: the Set's WHERE YOU GO ball is <span class="ball"><span
    class="marbleflow"></span><svg glyph></span> (Code Set sidebar). The
@@ -23301,7 +23383,7 @@ document.addEventListener('click', function(ev){
 .intel-board .ib-identity{flex-direction:column!important;align-items:center!important;text-align:center;gap:8px}
 .intel-board .ib-identity>div{min-width:0;max-width:100%;height:auto!important;overflow:visible!important}
 </style>
-<script id="hub-shotfix-20261203-js">
+<script id="hub-shotfix-20261203-js" type="text/plain" data-boot-unit="hub-shotfix-20261203-js" data-boot-phase="3">
 (function () {
   'use strict';
   /* ——— 4 · HEADER PILLS: rebuild each board action button as the Code
@@ -23447,7 +23529,7 @@ document.addEventListener('click', function(ev){
 /* R9 · NUTSHELL ONE: the first jewel SPINS (its purple marble turns). */
 .intel-board .ib-nutshell .elevated-card .jewel.nut-spin{background:conic-gradient(from 210deg, color-mix(in srgb,#7d00e6 62%,#000 38%), transparent 30%, color-mix(in srgb,#7d00e6 88%,#000 12%) 52%, transparent 74%, color-mix(in srgb,#7d00e6 62%,#000 38%)), radial-gradient(circle at 36% 28%, #a55eea 0%, #7d00e6 46%, #2a0050 100%);animation:spinCW 9s linear infinite}
 </style>
-<script id="hub-shotfix2-20261203-js">
+<script id="hub-shotfix2-20261203-js" type="text/plain" data-boot-unit="hub-shotfix2-20261203-js" data-boot-phase="3">
 (function () {
   'use strict';
   var DAY = { Sunday: ['#7d00e6', 'rgba(125,0,230,.55)'], Monday: ['#f04e00', 'rgba(240,78,0,.55)'],
@@ -23579,7 +23661,7 @@ document.addEventListener('click', function(ev){
 .ph-avwrap .orb img.ph-photo-full{box-shadow:inset 0 0 0 1px rgba(0,0,0,.2)}
 button[data-photo-remove]{cursor:pointer}
 </style>
-<script id="photo-supply-20261203">
+<script id="photo-supply-20261203" type="text/plain" data-boot-unit="photo-supply-20261203" data-boot-phase="2">
 /* ═══ PHOTO SUPPLY — ONE WORKING UPLOAD PATH · 2026-12-03 ═══
    ROOT CAUSES THIS SEAM FIXES (diagnosed on the live bytes):
    1. The old #avin change handler only swapped the hidden .ph-av <img> in
@@ -23768,7 +23850,7 @@ button[data-photo-remove]{cursor:pointer}
 #hcFeedMenu .hc-fm-row:hover{border-color:var(--fc,#7d00e6)}
 #hcFeedMenu .hc-fm-ball{flex:none;width:30px;height:30px;border-radius:50%;border:2.1px solid var(--fc,#7d00e6);background:radial-gradient(circle at 38% 30%, color-mix(in srgb,var(--fc,#7d00e6) 92%, #000 0%) 0%, color-mix(in srgb,var(--fc,#7d00e6) 76%, #000 24%) 46%, color-mix(in srgb,var(--fc,#7d00e6) 30%, #000 70%) 100%);box-shadow:0 0 12px color-mix(in srgb,var(--fc,#7d00e6) 55%, transparent)}
 </style>
-<script id="hub-corr-20261203">
+<script id="hub-corr-20261203" type="text/plain" data-boot-unit="hub-corr-20261203" data-boot-phase="3">
 (function(){
 'use strict';
 /* ── identity ─────────────────────────────────────────────── */
@@ -23901,7 +23983,7 @@ try{
 #hcFeedMenu button.hc-fm-row{display:flex;align-items:center;justify-content:flex-start;gap:10px;width:100%;padding:10px 16px 10px 10px;margin:0 0 8px;min-height:52px;position:relative;overflow:hidden;font-family:inherit;font-size:17px;font-weight:800;letter-spacing:.04em;color:#fff;cursor:pointer;text-align:left;text-shadow:0 2px 0 rgba(0,0,0,.85);background:linear-gradient(180deg, color-mix(in srgb,var(--c) 26%, #0a0a0e 74%) 0%, #0c0c10 55%, #050607 100%);border:1.5px solid var(--c);border-radius:16px;box-shadow:0 10px 20px rgba(0,0,0,.84), 0 14px 20px -10px var(--cg), inset 0 1px 0 rgba(255,255,255,.20), inset 0 -6px 12px rgba(0,0,0,.55);transition:transform .38s cubic-bezier(.34,1.56,.64,1), box-shadow .3s ease, background .25s ease}
 #hcFeedMenu button.hc-fm-row:last-child{margin-bottom:0}
 </style>
-<script id="hub-corr2-20261203">
+<script id="hub-corr2-20261203" type="text/plain" data-boot-unit="hub-corr2-20261203" data-boot-phase="3">
 (function(){
 'use strict';
 function ls(k){ try{ return localStorage.getItem(k)||''; }catch(e){ return ''; } }
@@ -23995,7 +24077,7 @@ try{
     .intel-board .ib-blocktop{padding-top:104px !important}
   }
 </style>
-<script id="hub-corr4-20261203">
+<script id="hub-corr4-20261203" type="text/plain" data-boot-unit="hub-corr4-20261203" data-boot-phase="3">
 (function(){
   "use strict";
   function stripDate(t){
@@ -24100,7 +24182,7 @@ try{
     .intel-board .ib-blocktop{padding-top:20px !important}
   }
 </style>
-<script id="hub-refine-20261203">
+<script id="hub-refine-20261203" type="text/plain" data-boot-unit="hub-refine-20261203" data-boot-phase="3">
 (function(){
 'use strict';
 function ls(k){ try{ return localStorage.getItem(k)||''; }catch(e){ return ''; } }
@@ -24380,7 +24462,7 @@ try{
     .hc-back > .hc-sub, .hc-head .hc-sub{ padding:0 10px; }
   }
 </style>
-<script id="hub-boardpres-20261204-A">
+<script id="hub-boardpres-20261204-A" type="text/plain" data-boot-unit="hub-boardpres-20261204-A" data-boot-phase="3">
 (function(){
   "use strict";
   function dedupeBoard(board){
@@ -24459,7 +24541,7 @@ try{
     .intel-board .ib-blocktop{ padding:8px 10px !important; }
   }
 </style>
-<script id="hub-boardpres-20261204-B">
+<script id="hub-boardpres-20261204-B" type="text/plain" data-boot-unit="hub-boardpres-20261204-B" data-boot-phase="3">
 (function(){
   "use strict";
   function seatCornerN(board){
@@ -24525,7 +24607,7 @@ try{
     .intel-board .ib-blocktop .ib-stamp{ column-gap:7px; }
   }
 </style>
-<script id="hub-boardpres-20261204-C">
+<script id="hub-boardpres-20261204-C" type="text/plain" data-boot-unit="hub-boardpres-20261204-C" data-boot-phase="3">
 (function(){
   "use strict";
   function officialOrb(board, existing){
@@ -24693,7 +24775,7 @@ try{
     .nutshell-board .bp-nut-stamp .ib-stamp{ column-gap:7px; }
   }
 </style>
-<script id="hub-boardpres-20261204-F">
+<script id="hub-boardpres-20261204-F" type="text/plain" data-boot-unit="hub-boardpres-20261204-F" data-boot-phase="3">
 (function(){
   "use strict";
   function genuineOrb(board, head){
@@ -24809,7 +24891,7 @@ try{
   .bc-i-note{display:none;margin:10px 0 4px;padding:16px 18px;border-radius:14px;background:linear-gradient(150deg,#1d1d24 0%,#0a0a0f 52%,#030304 100%);border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 14px 28px rgba(0,0,0,.55);color:#ffffff;font-size:17px;line-height:1.5}
   .bc-i-note.open{display:block}
 </style>
-<script id="hub-boardchrome-20261204-G">
+<script id="hub-boardchrome-20261204-G" type="text/plain" data-boot-unit="hub-boardchrome-20261204-G" data-boot-phase="3">
 (function(){
   var TEXT = '<b>What your rating does.</b> Your stars tell the whole network what this intelligence is worth. <b>VALUE</b> is what it is worth to you. <b>INTELLIGENCE</b> is how well it is made. Honest ratings lift the best intelligence higher for everyone. Thank you for rating \u2014 you\u2019re loved and appreciated.';
   function wire(orb){
@@ -24924,7 +25006,7 @@ try{
      written into 'mw.set.coverslots', so if the page re-renders the
      pills itself it renders the citizen's links, not the defaults.
      If the Vault read fails, the cover is left exactly as it was. -->
-<script id="cover-identity-20261204">
+<script type="text/plain" data-cure10-seam="cover-identity-20261204" id="cover-identity-20261204" data-boot-unit="cover-identity-20261204" data-boot-phase="1">
 (function(){
 'use strict';
 var FALLBACK_CFG = { url:'https://dahisasgpfvziswqvmvm.supabase.co', key:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRhaGlzYXNncGZ2emlzd3F2bXZtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc2MjM3ODgsImV4cCI6MjEwMzE5OTc4OH0.zX2r3T23sKebUMBdNg-4Noxos8JFOHaK2rRwqAVXU_s' };
@@ -25125,18 +25207,34 @@ function wrapView(){
   };
 }
 function load(){
+  if(st.loading) return;
   var a = alias(); st.alias = a;
   if(!a){ st.stage = 'no-alias'; return; }
+  st.loading = true;
   var CFG = pageCFG();
   var prefix = 'IB-VAULT-' + a + '-';
-  fetch(CFG.url + '/rest/v1/hub_smart_notes?select=ib_id,nutshell&limit=200&ib_id=like.' + encodeURIComponent(prefix + '%'),
-    { headers:{ 'apikey':CFG.key, 'Authorization':'Bearer ' + CFG.key }, cache:'no-store' })
-    .then(function(r){ if(!r.ok) throw new Error('GET HTTP ' + r.status); return r.json(); })
+  var H = { headers:{ 'apikey':CFG.key, 'Authorization':'Bearer ' + CFG.key }, cache:'no-store' };
+  function get(filter){
+    return fetch(CFG.url + '/rest/v1/hub_smart_notes?select=ib_id,nutshell&' + filter, H)
+      .then(function(r){ if(!r.ok) throw new Error('GET HTTP ' + r.status); return r.json(); });
+  }
+  function toMap(rows){
+    var map = {};
+    (rows || []).forEach(function(row){
+      if(row && row.ib_id && row.ib_id.indexOf(prefix) === 0) map[row.ib_id.slice(prefix.length)] = String(row.nutshell || '');
+    });
+    return map;
+  }
+  /* ENGINE REBUILD — identity arrives in two stages. Stage 1 carries ONLY
+     the small rows (identity · motto · link names/urls) so the citizen's
+     name, motto and pills seat the moment it lands; the photo row (a ~62 KB
+     data URL) rides stage 2 and can never hold the name hostage again. */
+  var crit = ['F-identity','Q-motto','F-motto'];
+  for(var i=1;i<=6;i++){ crit.push('F-link' + i + 'name'); crit.push('F-link' + i + 'url'); }
+  var inList = crit.map(function(k){ return encodeURIComponent(prefix + k); }).join(',');
+  get('ib_id=in.(' + inList + ')')
     .then(function(rows){
-      var map = {};
-      (rows || []).forEach(function(row){
-        if(row && row.ib_id && row.ib_id.indexOf(prefix) === 0) map[row.ib_id.slice(prefix.length)] = String(row.nutshell || '');
-      });
+      var map = toMap(rows);
       var name = '';
       if(map['F-identity']){
         try{ var idj = JSON.parse(map['F-identity']); if(idj && idj.name) name = String(idj.name).trim(); }catch(e){}
@@ -25151,12 +25249,21 @@ function load(){
         if(ln && lu) links.push({ label:ln, url:lu });
       }
       st.links = links.slice(0,5);
-      st.photoUrl = /^data:image\//.test(map['F-photo'] || '') ? map['F-photo'] : '';
       st.stage = 'loaded'; st.error = '';
       apply(); applyBall(); wrapView();
+      /* stage 2 — the photo row, on its own fetch */
+      return get('ib_id=eq.' + encodeURIComponent(prefix + 'F-photo'));
     })
-    .catch(function(e){ st.error = String((e && e.message) || e).slice(0,160); st.stage = 'load-error'; });
+    .then(function(rows){
+      st.loading = false;
+      if(rows && rows.length){
+        var ph = toMap(rows)['F-photo'] || '';
+        if(/^data:image\//.test(ph)){ st.photoUrl = ph; st.photo = true; applyBall(); }
+      }
+    })
+    .catch(function(e){ st.loading = false; st.error = String((e && e.message) || e).slice(0,160); if(st.stage !== 'loaded') st.stage = 'load-error'; });
 }
+
 /* photo-supply re-seats the baked stock picture on its own interval for
    its first two minutes; a one-shot removal loses that fight. Watch the
    ball the way hub-refine watches the page: whenever a baked full photo
@@ -25212,7 +25319,7 @@ load(); wrapView(); watchOrb();
      orb rebuild is initial-only. A citizen's own photo is any OTHER src and is
      never touched. The ball then holds exactly one thing: their photo, or their
      initial in the Official construction. -->
-<script id="profile-ball-stock-guard-20261204">
+<script type="text/plain" data-cure10-seam="profile-ball-stock-guard-20261204" id="profile-ball-stock-guard-20261204" data-boot-unit="profile-ball-stock-guard-20261204" data-boot-phase="2">
 (function(){
   var avImg = document.querySelector('.ph-av img');
   var STOCK = avImg ? (avImg.getAttribute('src') || '') : '';
@@ -25288,7 +25395,7 @@ load(); wrapView(); watchOrb();
      the offer may appear ONCE per device, only at entry — if the citizen has
      scrolled (>24px) or touched anything before it fires, the offer stands
      down for the session. Manual show() (the Settings control) is untouched. -->
-<script id="hub-mobilefix-20261204-B-js">
+<script type="text/plain" data-cure10-seam="hub-mobilefix-20261204-B-js" id="hub-mobilefix-20261204-B-js" data-boot-unit="hub-mobilefix-20261204-B-js" data-boot-phase="3">
 (function(){
   var NI = window.NayaInstall;
   if (!NI || NI.__mfGuard) return;
@@ -25356,7 +25463,7 @@ load(); wrapView(); watchOrb();
 .orb.i-orb .glyph::before{color:#ffffff!important;text-shadow:0 1px 3px rgba(0,0,0,.65)!important}
 .orb.i-orb .i-letter{color:#ffffff!important}
 </style>
-<script id="hub-mobilefix-20261204-C-js">
+<script type="text/plain" data-cure10-seam="hub-mobilefix-20261204-C-js" id="hub-mobilefix-20261204-C-js" data-boot-unit="hub-mobilefix-20261204-C-js" data-boot-phase="3">
 (function(){
   var FLOW = ['#8e24aa','#3f51b5','#0f52ba','#07925f','#d4a017','#c2410c','#c62828'];
   function chaseD(el){
@@ -25409,7 +25516,7 @@ load(); wrapView(); watchOrb();
      touch / keys for 1.5s), it restores the anchor's place exactly.
      It never fights the citizen, corrects at most once per 300ms, and
      exposes its count at window.__hubScrollKeeper for the checker. -->
-<script id="hub-mobilefix-20261204-D-js">
+<script type="text/plain" data-cure10-seam="hub-mobilefix-20261204-D-js" id="hub-mobilefix-20261204-D-js" data-boot-unit="hub-mobilefix-20261204-D-js" data-boot-phase="3">
 (function(){
   var feed = document.querySelector('.show-feed');
   if (!feed) return;
@@ -25518,7 +25625,7 @@ select.amd-in{appearance:none;}
 .amd-view-img{width:100%;border-radius:14px;display:block;margin:0 0 14px;}
 .amd-navrow{display:flex;justify-content:space-between;align-items:center;margin-top:16px;}
 </style>
-<script id="amd-doors-20261204">
+<script type="text/plain" data-cure10-seam="amd-doors-20261204" id="amd-doors-20261204" data-boot-unit="amd-doors-20261204" data-boot-phase="4">
 /* ═══ ADD-MENU DOORS 2026-12-04 (Shawn's full door spec, dictated
    2026-12-04 ~10:24 MST) ═══
    Every door in the ADD (Create) menu now does its job:
@@ -26133,5 +26240,75 @@ else window.addEventListener('load', boot);
 setTimeout(boot, 2000);
 })();
 </script>
+<script id="hub-boot-sequencer">
+/* ═══ HUB BOOT SEQUENCER — ENGINE REBUILD (2026-12-04) ═══
+   The boot contract, executed: the core app (scripts 1-49) parses and paints
+   first; then the seam units run in phases, one per task, each unit's code
+   byte-identical and run in global scope from a fresh script element (the
+   Cure 10 pattern, generalized from the tail six to every seam unit):
+     Phase 1 · IDENTITY — cover-identity, first, before everything else.
+     Phase 2 · BALL — photo-supply + stock-guard (the ball's lifecycle).
+     Phase 3 · PRESENTATION — the Dec seam stack, in original order.
+     Phase 4 · FEATURES — the heavy units (news, create-six, install, doors).
+   Units that listen for DOMContentLoaded still fire: the boot kernel's
+   late-listener rescue delivers the event to units loaded after it. */
+(function(){
+  'use strict';
+  if (window.__bootSeq) return; window.__bootSeq = 1;
+  var B = window.__hubBoot;
+  var rep = window.__bootSeqReport = { started:null, ran:[], done:null };
+  function runOne(el){
+    var id = el.getAttribute('data-boot-unit') || el.id || '(anon)';
+    try {
+      var sc = document.createElement('script');
+      sc.setAttribute('data-boot-ran', id);
+      sc.textContent = el.textContent;
+      document.body.appendChild(sc);
+      rep.ran.push({ id:id, t:Date.now() });
+      if (B) B.phases[id] = 'ran';
+    } catch(e) {
+      rep.ran.push({ id:id, error:String(e), t:Date.now() });
+      if (B){ B.phases[id] = 'error'; B.errors.push('unit ' + id + ': ' + String((e && e.message) || e).slice(0,80)); }
+    }
+  }
+  function runPhase(list, done){
+    var i = 0;
+    (function next(){
+      if (i >= list.length){ if (done) done(); return; }
+      runOne(list[i]); i++;
+      setTimeout(next, 0);
+    })();
+  }
+  var started = false;
+  function start(){
+    if (started) return; started = true;
+    rep.started = Date.now();
+    if (B) B.mark('bootStart');
+    var units = Array.prototype.slice.call(document.querySelectorAll('script[type="text/plain"][data-boot-unit]'));
+    var byPhase = { 1:[], 2:[], 3:[], 4:[] };
+    units.forEach(function(u){ var p = +u.getAttribute('data-boot-phase') || 3; (byPhase[p] || byPhase[3]).push(u); });
+    var go = function(){
+      if (B) B.mark('firstPaint');
+      runPhase(byPhase[1], function(){ if (B) B.mark('phase1Identity');
+        runPhase(byPhase[2], function(){ if (B) B.mark('phase2Ball');
+          runPhase(byPhase[3], function(){ if (B) B.mark('phase3Presentation');
+            runPhase(byPhase[4], function(){
+              rep.done = Date.now();
+              if (B){ B.mark('bootComplete'); B.done = true; }
+              try{ document.dispatchEvent(new Event('hub-boot-complete')); }catch(e){}
+            });
+          });
+        });
+      });
+    };
+    if (window.requestAnimationFrame) requestAnimationFrame(function(){ requestAnimationFrame(go); });
+    else go();
+  }
+  if (document.readyState === 'interactive' || document.readyState === 'complete') start();
+  else document.addEventListener('DOMContentLoaded', start);
+  setTimeout(start, 1500);  /* fallback: identity never waits on a starvable event */
+})();
+</script>
+
 </body>
 </html>
