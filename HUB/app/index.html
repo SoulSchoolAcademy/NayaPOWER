@@ -25363,5 +25363,76 @@ load(); wrapView(); watchOrb();
 })();
 </script>
 
+<!-- hub-mobilefix-20261204-D · D4 SCROLL DRIFT — THE READER'S PLACE IS HELD.
+     Root (reconciling both observations): during the settling window the
+     feed's boards change height repeatedly as seams re-render them
+     (scrollHeight oscillated +/-1,000px in the trace), and every height
+     change above the reader moves the reader — the check's -257px/5s and
+     the header checker's ~296px shift are this, sampled mid-settle; the
+     earlier scroll lane's clean traces were sampled after settling, when
+     the page is genuinely still. No programmatic scroll writer exists.
+     Cure: a guarded scroll keeper. It tracks the board at the reader's
+     viewport as an anchor; when a re-render changes that board's viewport
+     position while the citizen is NOT touching the scroll (no wheel /
+     touch / keys for 1.5s), it restores the anchor's place exactly.
+     It never fights the citizen, corrects at most once per 300ms, and
+     exposes its count at window.__hubScrollKeeper for the checker. -->
+<script id="hub-mobilefix-20261204-D-js">
+(function(){
+  var feed = document.querySelector('.show-feed');
+  if (!feed) return;
+  var stats = window.__hubScrollKeeper = { corrections: 0, active: true };
+  var userHoldUntil = 0;
+  ['wheel','touchstart','touchmove','keydown','pointerdown'].forEach(function(ev){
+    window.addEventListener(ev, function(){ userHoldUntil = Date.now() + 1500; }, { passive:true });
+  });
+  var anchor = null;
+  function pickAnchor(){
+    var boards = feed.querySelectorAll('.intel-board');
+    for (var i = 0; i < boards.length; i++){
+      var r = boards[i].getBoundingClientRect();
+      if (r.bottom > 140 && r.top < 320) return { el: boards[i], idx: i, top: r.top };
+    }
+    return null;
+  }
+  anchor = pickAnchor();
+  var lastFix = 0;
+  function onResize(){
+    if (!anchor) { anchor = pickAnchor(); return; }
+    if (Date.now() < userHoldUntil) { anchor = pickAnchor(); return; }
+    var el = anchor.el;
+    if (!document.contains(el)){
+      var boards = feed.querySelectorAll('.intel-board');
+      el = boards[Math.min(anchor.idx, boards.length - 1)] || null;
+      if (!el) { anchor = null; return; }
+      anchor.el = el;
+    }
+    var now = el.getBoundingClientRect().top;
+    var d = now - anchor.top;
+    if (Math.abs(d) >= 2 && Math.abs(d) < 1200 && Date.now() - lastFix > 300){
+      lastFix = Date.now();
+      window.scrollBy(0, d);
+      stats.corrections++;
+      now = el.getBoundingClientRect().top;
+    }
+    anchor.top = now;
+  }
+  try{
+    var ro = new ResizeObserver(onResize);
+    ro.observe(feed);
+    feed.querySelectorAll('.intel-board').forEach(function(b){ ro.observe(b); });
+    new MutationObserver(function(){
+      feed.querySelectorAll('.intel-board').forEach(function(b){ try{ ro.observe(b); }catch(e){} });
+      if (!anchor) anchor = pickAnchor();
+    }).observe(feed, { childList:true, subtree:true });
+  }catch(e){}
+  var st = null;
+  window.addEventListener('scroll', function(){
+    clearTimeout(st);
+    st = setTimeout(function(){ if (Date.now() >= userHoldUntil) anchor = pickAnchor(); }, 350);
+  }, { passive:true });
+})();
+</script>
+
 </body>
 </html>
