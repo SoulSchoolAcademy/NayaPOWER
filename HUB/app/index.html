@@ -24040,7 +24040,8 @@ try{
          no-alias and no device-cached photo). A citizen's own photo
          (stage loaded / saved, or the device cache) is never touched.
      4 · Invite (#growthbtn) goes straight to the restored Smart Inviter
-         page, https://joinus.nayanet.app — no pop-up (SN-4540's one door).
+         page at its ruled home, https://invite.nayanet.app (Shawn
+         2026-12-03 21:44 MST) — no pop-up (SN-4540's one door).
      5 · The Settings Connect-sidebar toggle (Vault row
          IB-VAULT-<alias>-F-connect_sidebar, fix31 record pattern): 'hide'
          takes the Connect panel (.rail-people) away on load; 'show' or no
@@ -24076,7 +24077,7 @@ function alias(){ return (ls('nayanet_smart_alias')||'').trim().toLowerCase(); }
 /* ── 4 · Invite door: straight to the Smart Inviter page ── */
 document.addEventListener('click', function(ev){
   var t = ev.target && ev.target.closest ? ev.target.closest('#growthbtn') : null;
-  if(t){ ev.preventDefault(); ev.stopImmediatePropagation(); window.location.href = 'https://joinus.nayanet.app'; }
+  if(t){ ev.preventDefault(); ev.stopImmediatePropagation(); window.location.href = 'https://invite.nayanet.app'; }
 }, true);
 
 /* ── 1 · header zone on the backboard ── */
