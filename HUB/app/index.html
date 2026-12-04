@@ -25167,5 +25167,56 @@ load(); wrapView(); watchOrb();
 })();
 </script>
 
+<!-- profile-ball-stock-guard-20261204 · ONE THING IN THE BALL (Shawn 2026-12-04 11:08 MST).
+     Root: photo-supply's 1500 ms interval calls upgradeBakedSeating() whenever the
+     citizen has no photo of their own — it reads the build's baked stock picture
+     out of the orb core (.core img.ph-photo) and seats it full-face at rim level;
+     hub-refine and cover-identity then unseat it on their own observers. Two loop
+     writers racing on one ball = the stock picture flashing behind the initial,
+     back and forth. Cure at the source: the baked stock picture — identified by
+     its own src string, captured from the baked .ph-av img — can never sit in
+     the ball. It is swept on arrival, removed in the same task (MutationObserver,
+     before paint) if anything re-seats it, and removed from .ph-av so any later
+     orb rebuild is initial-only. A citizen's own photo is any OTHER src and is
+     never touched. The ball then holds exactly one thing: their photo, or their
+     initial in the Official construction. -->
+<script id="profile-ball-stock-guard-20261204">
+(function(){
+  var avImg = document.querySelector('.ph-av img');
+  var STOCK = avImg ? (avImg.getAttribute('src') || '') : '';
+  if (!STOCK || STOCK.length < 80) return;
+  var G = window.__stockGuard = { hits: 0, stockLen: STOCK.length };
+  function sweep(){
+    var wrap = document.querySelector('.ph-avwrap');
+    if (!wrap) return;
+    var imgs = wrap.querySelectorAll('img');
+    for (var i = 0; i < imgs.length; i++){
+      if ((imgs[i].getAttribute('src') || '') === STOCK){
+        imgs[i].remove();
+        G.hits++;
+      }
+    }
+    var orb = document.getElementById('phOrb');
+    if (orb && !orb.querySelector('img')) orb.classList.remove('has-photo');
+  }
+  sweep();
+  function watch(){
+    var wrap = document.querySelector('.ph-avwrap');
+    if (!wrap) return false;
+    try{
+      new MutationObserver(function(){ sweep(); }).observe(wrap, { childList:true, subtree:true, attributes:true, attributeFilter:['src','class'] });
+      return true;
+    }catch(e){ return false; }
+  }
+  if (!watch()){
+    var n0 = 0;
+    var wiv = setInterval(function(){ if (watch() || ++n0 > 40) clearInterval(wiv); }, 500);
+  }
+  /* photo-supply's own interval lives 120 s; stay on guard past it */
+  var n = 0;
+  var iv = setInterval(function(){ sweep(); if (++n > 110) clearInterval(iv); }, 1500);
+})();
+</script>
+
 </body>
 </html>
