@@ -24173,17 +24173,25 @@ function readConnectRow(CFG, ib){
     { headers:{ 'apikey':CFG.key, 'Authorization':'Bearer ' + CFG.key }, cache:'no-store' })
     .then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
 }
+var honourLog = { attempts:0, lastValue:null, lastError:'', lastAt:0, alias:'', applied:false };
+window.__hubRefineReport = function(){ return { version:'v7', honour: honourLog }; };
+function applyConnect(v){
+  honourLog.lastValue = v; honourLog.lastAt = Date.now();
+  if(v === 'hide'){ document.body.classList.add('hc-connect-off'); honourLog.applied = true; }
+  else { document.body.classList.remove('hc-connect-off'); honourLog.applied = false; }
+}
 function honourConnect(){
-  var a = alias(); if(!a) return;
+  var a = alias(); honourLog.alias = a; if(!a) return;
+  honourLog.attempts++;
   var ib = 'IB-VAULT-' + a + '-F-connect_sidebar';
   var cfgs = []; var pc = pageCFG(); if(pc) cfgs.push(pc); cfgs.push(FALLBACK_CFG);
   var attempt = Promise.reject(new Error('start'));
   cfgs.forEach(function(CFG){ attempt = attempt.catch(function(){ return readConnectRow(CFG, ib); }); });
   attempt.then(function(rows){
     var v = rows && rows[0] ? String(rows[0].nutshell || '').trim().toLowerCase() : '';
-    if(v === 'hide') document.body.classList.add('hc-connect-off');
-    else document.body.classList.remove('hc-connect-off');
-  }).catch(function(){});
+    honourLog.lastError = '';
+    applyConnect(v);
+  }).catch(function(e){ honourLog.lastError = String((e && e.message) || e).slice(0, 160); honourLog.lastAt = Date.now(); });
 }
 
 /* ── 1b · subtitle watchdog ──
@@ -24281,7 +24289,7 @@ document.addEventListener('click', function(ev){
 function runAll(){ runHeads(); sweepSubs(); syncLight(); enforceInitial(); honourConnect(); }
 if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', runAll); else runAll();
 [400, 1200, 2600, 5000].forEach(function(t){ setTimeout(runAll, t); });
-setInterval(function(){ syncLight(); enforceInitial(); watchSubs(); }, 2000);
+setInterval(function(){ syncLight(); enforceInitial(); watchSubs(); honourConnect(); }, 2000);
 [800, 2500, 5000, 9000, 15000].forEach(function(t){ setTimeout(honourConnect, t); });
 /* Re-check round 2: the honour must not depend on when this seam happens
    to evaluate in a 4.5 MB document — it re-reads on a slow interval for
@@ -24292,6 +24300,12 @@ document.addEventListener('visibilitychange', function(){ if(!document.hidden) h
 try{
   var mo = new MutationObserver(function(){ setTimeout(runAll, 80); });
   mo.observe(document.documentElement, { childList:true, subtree:true });
+  /* if anything rewrites body's class wholesale (view/theme switches do),
+     the honour class is re-applied from the last read value at once */
+  var bo = new MutationObserver(function(){
+    if(honourLog.lastValue === 'hide' && !document.body.classList.contains('hc-connect-off')) applyConnect('hide');
+  });
+  bo.observe(document.body, { attributes:true, attributeFilter:['class'] });
 }catch(e){}
 })();
 </script>
