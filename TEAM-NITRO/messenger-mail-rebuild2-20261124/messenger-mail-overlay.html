@@ -14710,6 +14710,16 @@ button::after,.nm-btn::after{display:none!important;animation:none!important}
 /* the fact boards keep the darkest value, with the Set's graphite weave on it */
 .ov-fact{background:repeating-linear-gradient(45deg, rgba(255,255,255,.020) 0 1px, transparent 1px 6px), repeating-linear-gradient(135deg, rgba(255,255,255,.016) 0 1px, transparent 1px 6px), repeating-linear-gradient(45deg, rgba(0,0,0,.22) 0 1px, transparent 1px 6px), repeating-linear-gradient(135deg, rgba(0,0,0,.20) 0 1px, transparent 1px 6px),#050607!important}
 
+/* v10 - SHAWN 18:02-18:05: the conversation surface carries no back-end narration. */
+.fxextra-honest{display:none!important}
+.nm-reader-head .nm-person-name,.nm-reader-head .nm-person-sub,.nm-reader-head .fx15-head-user,.nm-reader-head .fx15-head-when,.nm-reader-head .fx15-head-save-note{display:none!important}
+.nm-reader-head .nm-act[data-nm-pin-conv]{display:none!important}
+#eliteModeRow{display:none!important}
+.ml-read-to{display:none!important}
+.pres-mock-tag{display:flex;justify-content:center;margin:6px 0 12px}
+.pres-mock-tag span{font-size:17px;letter-spacing:.13em;color:#f3e8ff;border:1.5px solid rgba(142,36,170,.8);border-radius:999px;padding:7px 18px;background:rgba(24,10,40,.55)}
+.pres-mock .nm-bubble{margin:0 0 10px}
+.pres-mock .nm-bubble p{margin:3px 0 0}
 </style>
 <script id="elite-pres-js">
 /* Rate the Intelligence — recompose the head to the centred order:
@@ -14725,10 +14735,86 @@ button::after,.nm-btn::after{display:none!important;animation:none!important}
       head.setAttribute('data-pres-centred', '1');
     });
   }
-  window.__presPass = { centreRate: centreRate };
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', centreRate); else centreRate();
-  new MutationObserver(centreRate).observe(document.documentElement, { childList: true, subtree: true });
-  setInterval(centreRate, 2000);
+  /* v10 - Shawn 18:02-18:05: strip the machine bookkeeping from the composer,
+     make the conversation date/time LIVE, and give an empty conversation a
+     beautiful example conversation with Naya instead of explainer text. */
+  function presCleanComposer(){
+    document.querySelectorAll('#comment-box label').forEach(function(l){
+      if (/^Sending as/i.test((l.textContent || '').trim())) l.remove();
+    });
+  }
+  function presClock(){
+    document.querySelectorAll('.fx15-head-today').forEach(function(el){
+      if (el._presTick) return;
+      var paint = function(){
+        if (!el.isConnected) { clearInterval(el._presTick); el._presTick = null; return; }
+        var now = new Date();
+        var DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+        var MON = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+        var h = now.getHours(), ap = h >= 12 ? 'PM' : 'AM', h12 = h % 12 || 12;
+        var txt = DAYS[now.getDay()] + ', ' + MON[now.getMonth()] + ' ' + now.getDate() + ', ' + now.getFullYear() + ' · ' + h12 + ':' + String(now.getMinutes()).padStart(2,'0') + ':' + String(now.getSeconds()).padStart(2,'0') + ' ' + ap;
+        var dia = el.querySelector('span');
+        if (dia) {
+          Array.prototype.slice.call(el.childNodes).forEach(function(n){ if (n.nodeType === 3) n.remove(); });
+          el.appendChild(document.createTextNode(' ' + txt));
+        } else if (el.textContent !== txt) el.textContent = txt;
+      };
+      paint();
+      el._presTick = setInterval(paint, 1000);
+    });
+  }
+  function presMock(){
+    var list = document.getElementById('nmMsgList');
+    if (!list) return;
+    var bubbles = Array.prototype.slice.call(list.querySelectorAll('.nm-bubble'));
+    var real = bubbles.filter(function(b){ return !b.classList.contains('fx2-typing') && !b.closest('.pres-mock'); });
+    var mock = list.querySelector('.pres-mock');
+    if (real.length) { if (mock) mock.remove(); return; }
+    if (mock) return;
+    var notes = Array.prototype.slice.call(list.querySelectorAll('.nm-note'));
+    var hasEmpty = !!list.querySelector('.fxnext-empty') || notes.some(function(e){ return /No messages yet/i.test(e.textContent || ''); });
+    if (!hasEmpty) return;
+    list.querySelectorAll('.fxnext-empty').forEach(function(e){ e.remove(); });
+    notes.forEach(function(e){ if (/No messages yet/i.test(e.textContent || '')) e.remove(); });
+    var typing = list.querySelector('.fx2-typing'); if (typing) typing.remove();
+    var alias = (localStorage.getItem('nayanet_smart_alias') || 'you');
+    var myLetter = (alias.charAt(0) || 'Y').toUpperCase();
+    function orb(letter){
+      var head = document.querySelector('.nm-reader-head .orb.nb-official');
+      if (!head) return null;
+      var o = head.cloneNode(true);
+      o.setAttribute('data-letter', letter);
+      var g = o.querySelector('.glyph'); if (g) g.setAttribute('data-letter', letter);
+      var nl = o.querySelector('.n-letter'); if (nl) nl.textContent = letter;
+      return o;
+    }
+    function msg(side, letter, name, color, text){
+      var b = document.createElement('div');
+      b.className = 'nm-bubble ' + side;
+      b.style.setProperty('--cc', color);
+      var meta = document.createElement('div'); meta.className = 'nm-bubble-meta';
+      var o = orb(letter); if (o) meta.appendChild(o);
+      var nm = document.createElement('span'); nm.textContent = name; meta.appendChild(nm);
+      b.appendChild(meta);
+      var p = document.createElement('p'); p.textContent = text; b.appendChild(p);
+      return b;
+    }
+    var wrap = document.createElement('div');
+    wrap.className = 'pres-mock'; wrap.setAttribute('data-pres-mock', '1');
+    var tag = document.createElement('div'); tag.className = 'pres-mock-tag';
+    var ts = document.createElement('span'); ts.textContent = 'AN EXAMPLE CONVERSATION'; tag.appendChild(ts);
+    wrap.appendChild(tag);
+    wrap.appendChild(msg('theirs', 'N', 'Naya', '#8e24aa', 'Welcome in — this is what a conversation looks like.'));
+    wrap.appendChild(msg('mine', myLetter, 'You', '#0f52ba', 'Clean, simple, and easy to read. I like it.'));
+    wrap.appendChild(msg('theirs', 'N', 'Naya', '#8e24aa', 'That is the idea. Type below whenever you are ready, and the words just flow.'));
+    wrap.appendChild(msg('mine', myLetter, 'You', '#0f52ba', 'Perfect. Let us make something wonderful.'));
+    list.appendChild(wrap);
+  }
+  function sweep(){ centreRate(); presCleanComposer(); presClock(); presMock(); }
+  window.__presPass = { centreRate: centreRate, sweep: sweep };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', sweep); else sweep();
+  new MutationObserver(sweep).observe(document.documentElement, { childList: true, subtree: true });
+  setInterval(sweep, 2000);
 })();
 </script>
 </body></html>
