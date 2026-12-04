@@ -25246,5 +25246,48 @@ load(); wrapView(); watchOrb();
 #naya-install-later{min-height:44px}
 </style>
 
+<!-- hub-mobilefix-20261204-B · D1 INSTALL PROMPT — ENTRY ONLY, NEVER A GATE.
+     Root: window.NayaInstall.maybeAuto() fired on a bare 1600 ms timer, up to
+     3 auto-shows per device, with no regard for scroll position or reading
+     state; a backdrop-click close recorded no dismissal, so it kept coming
+     back mid-read. Settled spec: offered on first Hub entry per device until
+     installed; Settings always carries the control; install is an action,
+     never a modal gate that traps reading. This seam replaces the auto path:
+     the offer may appear ONCE per device, only at entry — if the citizen has
+     scrolled (>24px) or touched anything before it fires, the offer stands
+     down for the session. Manual show() (the Settings control) is untouched. -->
+<script id="hub-mobilefix-20261204-B-js">
+(function(){
+  var NI = window.NayaInstall;
+  if (!NI || NI.__mfGuard) return;
+  NI.__mfGuard = 1;
+  var interacted = false;
+  ['pointerdown','touchstart','wheel','keydown'].forEach(function(ev){
+    window.addEventListener(ev, function(){ interacted = true; }, { passive:true });
+  });
+  NI.maybeAuto = function(){
+    try{
+      if (NI.isInstalled && NI.isInstalled()) return;
+      if (localStorage.getItem('nayanet_install_dismissed') === '1') return;
+      if (sessionStorage.getItem('naya-install-dismissed') === '1') return;
+      var shows = parseInt(localStorage.getItem('nayanet.install.shows') || '0', 10) || 0;
+      if (shows >= 1) return;
+    }catch(e){}
+    setTimeout(function(){
+      try{
+        if (NI.isInstalled && NI.isInstalled()) return;
+        if (localStorage.getItem('nayanet_install_dismissed') === '1') return;
+        if (window.scrollY > 24 || interacted){
+          try{ sessionStorage.setItem('naya-install-dismissed', '1'); }catch(e){}
+          return;
+        }
+        localStorage.setItem('nayanet.install.shows', '1');
+      }catch(e){}
+      NI.show();
+    }, 1600);
+  };
+})();
+</script>
+
 </body>
 </html>
