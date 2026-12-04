@@ -6,7 +6,7 @@
 
 - Your contribution, recorded and rewarded — every action and every point is written the instant it happens into a sealed chain: Smart Note 35, a world 25, a share 20, a like 1, by Shawn's locked table.
 - The chain is verified live: 442 rows, 22 per-owner chains, zero link breaks, and the points table read back from the engine itself today, exactly as locked.
-- Honest state, 2026-12-04: points landing from real citizen actions is specified, not yet live — no surface is wired and one identity-keying ruling is owed; the Dashboard Leaderboard is specified, not built.
+- Honest state, 2026-12-04: points landing from real citizen actions is specified, not yet live — no surface is wired and one identity-keying ruling is owed; the Dashboard Leaderboard is built and live (fix37), its numbers computed from the source tables until the points wiring lands.
 
 ## Hook
 
@@ -26,7 +26,7 @@ Your contribution, recorded and rewarded.
 
 ## WHAT THIS MEANS FOR YOU
 
-Every action you take here counts — and you can watch it count. Create something, share something, contribute something, and your points rise the moment you act, written into a book that can't be quietly rewritten. Your Dashboard shows you the picture of it, and the Leaderboard will show your standing. That's the Smart Ledger: your contribution, recorded and rewarded.
+Every action you take here counts — and you can watch it count. Create something, share something, contribute something, and your points rise the moment you act, written into a book that can't be quietly rewritten. Your Dashboard shows you the picture of it, and the Leaderboard shows your standing. That's the Smart Ledger: your contribution, recorded and rewarded.
 
 ## 1. WHAT IT IS — THE BOOK OF THE NETWORK
 
@@ -91,7 +91,7 @@ The Leaderboard is where the Ledger becomes visible as standing. Shawn's spec, r
 - **It always opens showcasing where that citizen scores highest.** A new citizen genuinely sees themself at the top somewhere — the board finds the area or topic where they stand highest and opens there, so everybody is showcased on their best podium first.
 - **Lists can be saved** — a leaderboard list can be kept as a Smart List.
 
-**Its state, in the ruled words: SPECIFIED, NOT BUILT.** Verified today: no leaderboard table, function, or view exists in the live schema, and the Dashboard carries no Leaderboard button yet. It cannot be built honestly until points land in the Ledger from real actions (§5) — a leaderboard over an unwritten book would be a picture of nothing. When the wiring lands, the Leaderboard reads `naya_points_balance` across citizens, ranked, filtered by area and topic — the Ledger is the data; the Leaderboard is its picture.
+**Its state, corrected 2026-12-04 (System Scorecard audit): BUILT AND LIVE.** The Leaderboard board is built and live in the Dashboard (fix37), independently checker-passed for function on 2026-12-04. What does NOT exist is a leaderboard table in the database — the board's numbers are computed from the source tables, as the board itself states. The board does **not** read `naya_points_balance` today: no citizen points exist in the book yet to read (§5). When the surface wiring lands and points flow, the balance function becomes the board's source; until then it computes from the source tables and says so on its face. The honest limit stands: until points land in the Ledger from real actions (§5), it is a true picture of a book still mostly unwritten.
 
 ## 4. HOW IT CONNECTS
 
@@ -116,7 +116,6 @@ The Leaderboard is where the Ledger becomes visible as standing. Shawn's spec, r
 **Not built:**
 - **Zero of the eleven rewarded actions fires a Ledger entry today.** No page or worker calls any points writer — the Ledger's only historical writers are the receipt bridges. The per-surface wiring is page-lane work, named for the captain: Hub composer (Smart Note / Post / Note), ADD menu (World / Story / Page / Project), board actions (Share / Like / Comment / Rate the Intelligence) — each firing `naya_record_action_points` at the moment of the action — and the Hub points pill and Dashboard reading `naya_points_balance`.
 - **The points pill does not read the Ledger yet.** Its history is a browser-storage read (`naya.points.total.v1` on the device); a fresh device showed 0 for a citizen with history — proven in the backend audit. Until the pill reads the balance function, the number on the Hub is not the Ledger's number.
-- **The Leaderboard is specified, not built** (§3) — no object in the schema, no button in the Dashboard.
 - **A checker pass on the points layer is still owed.** The owner lane's maker score for the Ledger is 7/10 — engine sound, points layer built and rehearsed, held below ten by the unwritten first row and the unwired surfaces.
 
 ## 6. WHERE IT LIVES — THE EXACT OBJECTS (verified live, 2026-12-04)
@@ -146,4 +145,6 @@ A network where value moves must be able to prove its movements. The Ledger exis
 | Version | Date | Change |
 |---|---|---|
 | 1.0 | 2026-12-04 | The official anatomy, written new and locked in: the chain verified (442 rows, 22 chains, 0 breaks), the points layer built the same day with Shawn's locked table verified live by execution, the Leaderboard specified in full — and the honest state stated in the ruled words: points landing in the Ledger from real actions is **specified and engine-ready, not yet live**, blocked on the identity-keying ruling and the per-surface wiring. |
+| 1.1 | 2026-12-04 | Accuracy correction (System Scorecard audit): the Leaderboard board is built and live in the Dashboard (fix37, checker-passed 2026-12-04) — §3 and the honest state corrected. There is no leaderboard table; its numbers are computed from the source tables. |
+| 1.2 | 2026-12-04 | Accuracy correction (Anatomy Scorecard lane): §3 carried a sentence claiming the board "reads `naya_points_balance` across citizens" — contradicting §3 itself, §4, and the Smart Stats anatomy. Corrected: the board does not read the balance function today; it computes from the source tables until the wiring lands. |
 
