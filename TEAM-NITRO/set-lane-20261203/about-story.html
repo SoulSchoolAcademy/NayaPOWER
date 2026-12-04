@@ -4783,6 +4783,7 @@ window.__cloneReport = function () { return window.__cloneState; };
       if (t === 'how do you describe yourself?') { if (!parseLines(v, Flow) && !Flow.gender) Flow.gender = v; return; }
       if (t === 'who do you want to connect with?') { if (!parseLines(v, Flow)) byWalk[22] = v; return; }
       if (t === 'what is your favourite sport \u2014 and your team?') { parseLines(v, Flow); return; }
+      if (t === 'what do you want to use naya for?') { byWalk[28] = v; return; }
       var wi = TITLE_WALK[t];
       if (wi != null) byWalk[wi] = v;
     });
@@ -4823,7 +4824,8 @@ window.__cloneReport = function () { return window.__cloneState; };
     var namedForWalk = { 'motto': 8, 'vision': 9, 'goal': 10, 'mission': 11, 'love': 12, 'thing': 14, 'promise': 17, 'gift': 18, 'unique': 20, 'work': 21, 'education': 26, 'experience': 24, 'achievements': 25 };
     Object.keys(namedForWalk).forEach(function(k){ if (byWalk[namedForWalk[k]]) named[k] = byWalk[namedForWalk[k]]; });
     if (byWalk[13]) named['dontlove'] = byWalk[13];
-    if (byWalk[19]) named['use-for'] = byWalk[19];
+    if (byWalk[19]) named['benefit'] = byWalk[19];
+    if (byWalk[28]) named['use-for'] = byWalk[28];
     return { byWalk: byWalk, named: named, name: name };
   }
 
