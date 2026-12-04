@@ -24021,5 +24021,154 @@ try{
 })();
 </script>
 
+<!-- hub-refine-20261203: BOARD HEADER ON THE BACKBOARD + NOTIF STATE SYNC +
+     INITIAL-DEFAULT BALL + INVITE DOOR + CONNECT TOGGLE HONOUR
+     (Shawn 2026-12-03 21:29–21:39 MST, on the live Hub):
+     1 · Create World / Pin / Save come OFF the inner board onto the BACKBOARD
+         (article.intel-board) top right corner; the article TITLE + SUBTITLE
+         sit at the very top of the backboard (the .hc-head corr4 built, moved
+         into a backboard header zone beside the pills); the inner board then
+         carries only the white centre N + the centred date/time line.
+     2 · The flashing mail notification jewel (.notif-light) read its count
+         ONCE at creation (r50) from the bottom-bar mail seg; if the count
+         landed after creation it sat in .seen (dark, no count, no flash) for
+         the whole session — the jewel "disappeared". Its state now tracks
+         the seg count live. Same jewel, same place — no second one bolted on.
+     3 · The profile ball's default is the citizen's INITIAL (Official N
+         construction): photo-supply's baked stock picture is unseated when
+         the citizen has no photo of their own (stage empty / load-error /
+         no-alias and no device-cached photo). A citizen's own photo
+         (stage loaded / saved, or the device cache) is never touched.
+     4 · Invite (#growthbtn) goes straight to the restored Smart Inviter
+         page, https://joinus.nayanet.app — no pop-up (SN-4540's one door).
+     5 · The Settings Connect-sidebar toggle (Vault row
+         IB-VAULT-<alias>-F-connect_sidebar, fix31 record pattern): 'hide'
+         takes the Connect panel (.rail-people) away on load; 'show' or no
+         row leaves it. Nothing else in the panel changes.
+     Parts: .hc-head + pills are the page's own units, moved, never rebuilt;
+     the initial seating mirrors corr J2 (fillOrb + the page's gematria
+     palette); the Vault read mirrors photo-supply's own config pattern. -->
+<style id="hub-refine-20261203-css">
+  .ib-frame-body > .hc-back{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:8px 18px;margin:-6px -32px 4px;padding:0 26px 0 32px}
+  .hc-back .hc-head{padding-top:2px !important}
+  .hc-back .board-top-actions{position:static !important;margin:0 !important;align-self:start}
+  .intel-board .ib-blocktop{padding-top:20px !important}
+  .rail-people .group-label{display:none !important}
+  .rail-right-head{padding-top:0 !important;min-height:0 !important}
+  .rail-right-x{width:36px !important;height:36px !important;font-size:20px !important}
+  body.hc-connect-off .rail-people{display:none !important}
+  body.hc-connect-off #pcRailReopen{display:none !important}
+  @media (max-width:640px){
+    .ib-frame-body > .hc-back{grid-template-columns:1fr;margin:-6px -14px 4px;padding:0 12px 0 14px}
+    .hc-back .board-top-actions{justify-self:end}
+    .intel-board .ib-blocktop{padding-top:20px !important}
+  }
+</style>
+<script id="hub-refine-20261203">
+(function(){
+'use strict';
+function ls(k){ try{ return localStorage.getItem(k)||''; }catch(e){ return ''; } }
+function alias(){ return (ls('nayanet_smart_alias')||'').trim().toLowerCase(); }
+
+/* ── 4 · Invite door: straight to the Smart Inviter page ── */
+document.addEventListener('click', function(ev){
+  var t = ev.target && ev.target.closest ? ev.target.closest('#growthbtn') : null;
+  if(t){ ev.preventDefault(); ev.stopImmediatePropagation(); window.location.href = 'https://joinus.nayanet.app'; }
+}, true);
+
+/* ── 1 · header zone on the backboard ── */
+function headBoard(top){
+  var fb = top.parentElement;
+  if(!fb || !fb.classList.contains('ib-frame-body')) return;
+  if(fb.querySelector(':scope > .hc-back')) return;
+  var head = fb.querySelector(':scope > .hc-head');
+  if(!head) return; /* corr4 has not composed this board yet — retry on mutation */
+  var actions = top.querySelector('.board-top-actions');
+  if(!actions) return;
+  var back = document.createElement('div'); back.className = 'hc-back';
+  fb.insertBefore(back, head);
+  back.appendChild(head);
+  back.appendChild(actions);
+}
+function runHeads(){ document.querySelectorAll('.ib-blocktop').forEach(headBoard); }
+
+/* ── 2 · the notification jewel's state tracks its source ── */
+function syncLight(){
+  var l = document.getElementById('notif-light'); if(!l) return;
+  var seg = document.querySelector('.notif-seg[data-notif="mail"]');
+  var c = seg ? seg.querySelector('.notif-count') : null;
+  var n = c ? (parseInt(c.textContent || '0', 10) || 0) : 0;
+  var cnt = l.querySelector('.nl-count');
+  if(n > 0){
+    if(l.classList.contains('seen')) l.classList.remove('seen');
+    if(cnt && cnt.textContent !== String(n)) cnt.textContent = String(n);
+  } else if(!l.classList.contains('seen')) l.classList.add('seen');
+}
+
+/* ── 3 · the initial is the default picture ── */
+var GEM_NUM={A:1,B:2,C:3,D:4,E:5,F:6,G:7,H:6,I:5,J:4,K:3,L:2,M:1,N:1,O:2,P:3,Q:4,R:5,S:6,T:7,U:6,V:5,W:4,X:3,Y:2,Z:1};
+var GEM_COL={1:'#c62828',2:'#c2410c',3:'#d4a017',4:'#07925f',5:'#0e7490',6:'#3f51b5',7:'#8e24aa'};
+function hexA(hex,a){ var r=parseInt(hex.slice(1,3),16),g=parseInt(hex.slice(3,5),16),b=parseInt(hex.slice(5,7),16); return 'rgba('+r+','+g+','+b+','+a+')'; }
+function seatInitial(orb){
+  var pn = document.getElementById('pname');
+  var name = pn ? (pn.textContent || '').trim() : '';
+  var L = (name.charAt(0) || 'N').toUpperCase(); if(!/[A-Z]/.test(L)) L = 'N';
+  var glyph = orb.querySelector('.glyph');
+  if(glyph && glyph.textContent.trim() !== L && typeof fillOrb === 'function'){
+    try{ fillOrb(orb, '<span class="n-letter">' + L + '</span>'); }catch(e){}
+  }
+  orb.style.setProperty('--glow', hexA(GEM_COL[GEM_NUM[L] || 1], .6));
+  var sh = orb.querySelector('.core-shade'); if(sh) sh.remove();
+}
+function enforceInitial(){
+  var orb = document.getElementById('phOrb'); if(!orb) return;
+  if(typeof window.__nayaPhotoReport !== 'function') return;
+  var rep = window.__nayaPhotoReport(); if(!rep || !rep.stage || rep.stage === 'init') return;
+  var full = orb.querySelector('img.ph-photo-full');
+  var core = orb.querySelector('.core img.ph-photo');
+  var coreSrc = core ? core.getAttribute('src') : null;
+  var bakedSeated = !!(full && coreSrc && full.getAttribute('src') === coreSrc);
+  if(rep.stage === 'loaded' || rep.stage === 'saved'){
+    /* the citizen's own photo — never touched. Only the post-Remove case
+       lands here with the baked copy re-seated (src identical to the core
+       img): that is the build's default, and the default is the initial. */
+    if(!bakedSeated) return;
+  } else {
+    var own = ls('naya.photo.v1');
+    if(full && own && full.getAttribute('src') === own) return; /* device-cached citizen photo */
+  }
+  if(full) full.remove();
+  if(core) core.remove();
+  orb.classList.remove('has-photo');
+  seatInitial(orb);
+}
+
+/* ── 5 · honour the Settings Connect-sidebar toggle ── */
+function honourConnect(){
+  var a = alias(); if(!a) return;
+  var CFG = window.NayaLiveFeedConfig || { url:'https://dahisasgpfvziswqvmvm.supabase.co', key:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRhaGlzYXNncGZ2emlzd3F2bXZtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc2MjM3ODgsImV4cCI6MjEwMzE5OTc4OH0.zX2r3T23sKebUMBdNg-4Noxos8JFOHaK2rRwqAVXU_s' };
+  var ib = 'IB-VAULT-' + a + '-F-connect_sidebar';
+  fetch(CFG.url + '/rest/v1/hub_smart_notes?select=ib_id,nutshell&ib_id=eq.' + encodeURIComponent(ib),
+    { headers:{ 'apikey':CFG.key, 'Authorization':'Bearer ' + CFG.key }, cache:'no-store' })
+    .then(function(r){ return r.ok ? r.json() : []; })
+    .then(function(rows){
+      var v = rows && rows[0] ? String(rows[0].nutshell || '').trim().toLowerCase() : '';
+      if(v === 'hide') document.body.classList.add('hc-connect-off');
+      else document.body.classList.remove('hc-connect-off');
+    }).catch(function(){});
+}
+
+function runAll(){ runHeads(); syncLight(); enforceInitial(); }
+if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', runAll); else runAll();
+[400, 1200, 2600, 5000].forEach(function(t){ setTimeout(runAll, t); });
+setInterval(function(){ syncLight(); enforceInitial(); }, 2000);
+setTimeout(honourConnect, 800);
+try{
+  var mo = new MutationObserver(function(){ setTimeout(runAll, 80); });
+  mo.observe(document.documentElement, { childList:true, subtree:true });
+}catch(e){}
+})();
+</script>
+
 </body>
 </html>
