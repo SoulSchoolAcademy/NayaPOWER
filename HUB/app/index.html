@@ -24735,5 +24735,92 @@ try{
 </script>
 
 
+<!-- hub-boardchrome-20261204-G: THE i BUTTON — OBSIDIAN, WHITE i,
+     AND IT ANSWERS WHEN CLICKED (Shawn, live, 2026-12-04 ~09:43 MST).
+     His eye on the live board: the i beside Rate the Intelligence
+     (a) does NOTHING when clicked and (b) is nearly invisible — a dark
+     i, pink in the middle, an undefined fuzzy something around the
+     outside. Audit of the live build (rendered, this lane's
+     probe-before): the orb's core computed the Code Set's purple
+     gradient rgb(142,36,170) -> rgb(94,22,110) -> rgb(42,10,51) —
+     the pink/purple middle he rejects — and the glyph carries TWO
+     i's superimposed: the dark etch ::before rgba(0,0,0,.85) and the
+     white .i-letter, which on the bright purple centre read as one
+     muddy smudge, wrapped in the full-size comet ring furniture
+     (a 56px+ ring box orbiting a 36px ball) — the fuzz.
+     THE FIX, from the Code Set's own constructions:
+     (1) The core becomes BLACK OBSIDIAN — the page's own obsidian
+     radial (the star-shape's: #101018 -> #07070b -> #020203). On
+     obsidian the dark etch seats INTO the black, exactly as the N's
+     etch seats into its marble, and the white i-letter stands alone,
+     crisp and centred. The purple marble swirl is stilled (opacity 0)
+     so no pink lives in the middle. The ambient --glow is set to a
+     neutral white so no purple aura hangs around the ball.
+     (2) The furniture takes the Set's own small-ball treatment — the
+     .orb.tiny hidden set (ring-outer, ring-inner, arc, sheen, halo,
+     rim::before) — so the ball reads defined: rim, obsidian core,
+     white i. Nothing invented; the Set's own answer for a small ball.
+     (3) CLICKING the Rate i now answers IN FRAME (no pop-ups, per
+     law): the orb becomes a real control (role=button, keyboard too)
+     and toggles one explanation panel inside its own rate board,
+     under the theme-head — what rating means, in plain warm words.
+     The profile-top i is a different job (it opens About) — its
+     CONSTRUCTION is fixed by the same CSS; its click is untouched. -->
+<style id="hub-boardchrome-20261204-G-css">
+  .orb.i-orb{--glow:rgba(255,255,255,.35)}
+  .orb.i-orb .core{background:radial-gradient(circle at 50% 46%, #101018 0%, #07070b 52%, #020203 100%)!important}
+  .orb.i-orb .marble{opacity:0!important}
+  .orb.i-orb .ring-outer,.orb.i-orb .ring-inner,.orb.i-orb .arc,.orb.i-orb .sheen,.orb.i-orb .halo{display:none!important}
+  .orb.i-orb .rim::before{display:none!important}
+  .orb.i-orb .i-letter{color:#ffffff!important;text-shadow:0 1px 2px rgba(0,0,0,.6)!important}
+  .orb.i-orb:focus-visible{outline:2px solid #ffffff;outline-offset:2px}
+  .bc-i-note{display:none;margin:10px 0 4px;padding:16px 18px;border-radius:14px;background:linear-gradient(150deg,#1d1d24 0%,#0a0a0f 52%,#030304 100%);border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 14px 28px rgba(0,0,0,.55);color:#ffffff;font-size:17px;line-height:1.5}
+  .bc-i-note.open{display:block}
+</style>
+<script id="hub-boardchrome-20261204-G">
+(function(){
+  var TEXT = '<b>What your rating does.</b> Your stars tell the whole network what this intelligence is worth. <b>VALUE</b> is what it is worth to you. <b>INTELLIGENCE</b> is how well it is made. Honest ratings lift the best intelligence higher for everyone. Thank you for rating \u2014 you\u2019re loved and appreciated.';
+  function wire(orb){
+    if(!orb || orb.dataset.bcIwired) return;
+    var sec = orb.closest ? orb.closest('.rate-section,.ratescope') : null;
+    if(!sec) return; /* only the Rate i takes this job; every other i keeps its own */
+    orb.dataset.bcIwired = '1';
+    orb.setAttribute('role','button');
+    orb.setAttribute('tabindex','0');
+    orb.setAttribute('aria-expanded','false');
+    orb.setAttribute('aria-label','What rating means');
+    orb.title = 'What rating means';
+    function toggle(){
+      var note = sec.querySelector('.bc-i-note');
+      if(!note){
+        note = document.createElement('div');
+        note.className = 'bc-i-note';
+        note.innerHTML = TEXT;
+        var head = sec.querySelector('.theme-head');
+        if(head && head.nextSibling) sec.insertBefore(note, head.nextSibling);
+        else sec.appendChild(note);
+      }
+      var open = note.classList.toggle('open');
+      orb.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    orb.addEventListener('click', function(e){ e.stopPropagation(); toggle(); });
+    orb.addEventListener('keydown', function(e){
+      if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); toggle(); }
+    });
+  }
+  function run(){ document.querySelectorAll('.orb.i-orb').forEach(wire); }
+  window.__boardChromeG = run;
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+  [400, 1200, 2600, 5000, 9000, 15000].forEach(function(t){ setTimeout(run, t); });
+  var pending = null;
+  try{
+    new MutationObserver(function(){
+      if (pending) return;
+      pending = setTimeout(function(){ pending = null; run(); }, 400);
+    }).observe(document.documentElement, { childList:true, subtree:true });
+  }catch(e){}
+})();
+</script>
+
 </body>
 </html>
