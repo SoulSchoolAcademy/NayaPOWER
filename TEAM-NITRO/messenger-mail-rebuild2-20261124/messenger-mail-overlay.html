@@ -14770,7 +14770,24 @@ button::after,.nm-btn::after{display:none!important;animation:none!important}
     var real = bubbles.filter(function(b){ return !b.classList.contains('fx2-typing') && !b.closest('.pres-mock'); });
     var mock = list.querySelector('.pres-mock');
     if (real.length) { if (mock) mock.remove(); return; }
-    if (mock) return;
+    if (mock) {
+      /* repair pass: if the example was built before the head orb existed,
+         its bubbles still need their balls - fill them in now. */
+      var alias0 = (localStorage.getItem('nayanet_smart_alias') || 'you');
+      mock.querySelectorAll('.nm-bubble-meta').forEach(function(meta){
+        if (meta.querySelector('.orb')) return;
+        var who = (meta.textContent || '').trim();
+        var letter = who === 'Naya' ? 'N' : (alias0.charAt(0) || 'Y').toUpperCase();
+        var head = document.querySelector('.nm-reader-head .orb.nb-official');
+        if (!head) return;
+        var o = head.cloneNode(true);
+        o.setAttribute('data-letter', letter);
+        var g = o.querySelector('.glyph'); if (g) g.setAttribute('data-letter', letter);
+        var nl = o.querySelector('.n-letter'); if (nl) nl.textContent = letter;
+        meta.insertBefore(o, meta.firstChild);
+      });
+      return;
+    }
     var notes = Array.prototype.slice.call(list.querySelectorAll('.nm-note'));
     var hasEmpty = !!list.querySelector('.fxnext-empty') || notes.some(function(e){ return /No messages yet/i.test(e.textContent || ''); });
     if (!hasEmpty) return;
