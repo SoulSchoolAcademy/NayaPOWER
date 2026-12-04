@@ -23872,8 +23872,10 @@ function runAll(){ if(busy) return; busy=true; try{ miniBalls(); fixNameOrb(); f
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', runAll); else runAll();
 [400,1200,2600].forEach(function(t){ setTimeout(runAll, t); });
 try{
-  var mo=new MutationObserver(function(){ setTimeout(runAll, 60); });
-  mo.observe(document.body, {childList:true, subtree:true});
+  /* PORTAL-JUMP CURE 4 (2026-12-04): this body-wide observer is DISCONNECTED —
+     stack sampling showed runAll/miniBalls re-triggering itself on its own
+     mutations at a 60ms cadence, saturating the main thread. The
+     DOMContentLoaded run + the 400/1200/2600ms timed runs remain. */
 }catch(e){}
 })();
 </script>
