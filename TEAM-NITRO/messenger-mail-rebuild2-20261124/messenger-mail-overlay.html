@@ -14689,6 +14689,12 @@ button::after,.nm-btn::after{display:none!important;animation:none!important}
 .mlx .ml-modal-title{color:#fff!important;letter-spacing:.01em!important;font-family:Marcellus,Georgia,serif!important}
 .mlx .ml-mode{flex:0 1 auto!important;min-width:max-content!important}
 .mlx .ml-modes{flex-wrap:wrap!important}
+/* v12 - the live modal also carries .ml-modal: the base rule
+   .ml-modal.mlx .ml-mode{flex:1 1 0!important;min-width:0!important} (0,3,0)
+   outranks the .mlx rule above and squeezes the Step-1 pills to 81px each
+   (checker FAIL, item 7). Same specificity, later in the document: wins. */
+.ml-modal.mlx .ml-modes{flex-wrap:wrap!important}
+.ml-modal.mlx .ml-mode{flex:0 1 auto!important;min-width:max-content!important}
 /* Phone width — folders stay Kit pills (D2); filter chips wrap, nothing clips (D8) */
 @media (max-width:640px){
   .mail-stage .ml-rail{display:flex!important;flex-wrap:wrap;gap:8px;grid-template-columns:none!important}
