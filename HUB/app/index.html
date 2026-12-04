@@ -23511,5 +23511,172 @@ document.addEventListener('click', function(ev){
 .intel-board .ib-blocktop .board-top-actions{position:absolute;right:0;top:0;grid-column:auto;justify-self:auto}
 </style>
 
+<style id="photo-supply-css">
+/* PHOTO SUPPLY · 2026-12-03 — the photo fills the ball, the frame is the border.
+   Mirrors the mail photo-fill construction (elite-build-20261203, proven live):
+   photo seated on the orb itself at the rim's own level (Ø 99.2%), the core
+   steps aside, the rim's checkered annulus paints above it as the border. */
+.ph-avwrap .orb.has-photo .core{display:none!important}
+.ph-avwrap .orb.has-photo .glyph{display:none!important}
+.ph-avwrap .orb img.ph-photo-full{position:absolute;inset:.4%;width:99.2%;height:99.2%;border-radius:50%;object-fit:cover;object-position:50% 38%;display:block;z-index:2}
+.ph-avwrap .orb.has-photo .rim{z-index:3;-webkit-mask:radial-gradient(farthest-side, transparent 90.5%, #000 90.5%);mask:radial-gradient(farthest-side, transparent 90.5%, #000 90.5%)}
+.ph-avwrap .orb img.ph-photo-full{box-shadow:inset 0 0 0 1px rgba(0,0,0,.2)}
+button[data-photo-remove]{cursor:pointer}
+</style>
+<script id="photo-supply-20261203">
+/* ═══ PHOTO SUPPLY — ONE WORKING UPLOAD PATH · 2026-12-03 ═══
+   ROOT CAUSES THIS SEAM FIXES (diagnosed on the live bytes):
+   1. The old #avin change handler only swapped the hidden .ph-av <img> in
+      memory. The visible Official orb (#phOrb) is built ONCE at load from
+      that img and never updated — a citizen's upload changed nothing they
+      could see. ("It doesn't let me.")
+   2. Nothing persisted: no localStorage, no Vault/Supabase write anywhere
+      in the upload path — a reload lost the picture entirely.
+   3. Face clarity: the Hub seated the photo INSIDE the core (inset 5.1%,
+      Ø ~89.8%) under the core's dark shade — the exact defect the mail
+      photo-fill round fixed on mail and the Hub never received. The face
+      read small and dark. ("You can't even see her face.")
+   THE SUPPLY POINT (existing stores only, no new silo, no schema change):
+   one Vault row per citizen in hub_smart_notes, the walk-save contract —
+   ib_id 'IB-VAULT-<alias>-F-photo', title 'Your picture — photo [photo]',
+   nutshell/human_note = the photo (512×512 JPEG data URL, square crop
+   favouring the face), source 'vault-citizen-save', author = alias.
+   POST when new, PATCH when replacing (both proven anon, 2026-12-03).
+   The Hub feed already excludes IB-VAULT-* rows, so the photo never
+   pollutes the feed. localStorage 'naya.photo.v1' is the device cache /
+   offline fallback only — the Vault row is the record. */
+(function(){
+  'use strict';
+  var CFG = window.NayaLiveFeedConfig || { url:'https://dahisasgpfvziswqvmvm.supabase.co', key:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRhaGlzYXNncGZ2emlzd3F2bXZtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc2MjM3ODgsImV4cCI6MjEwMzE5OTc4OH0.zX2r3T23sKebUMBdNg-4Noxos8JFOHaK2rRwqAVXU_s' };
+  var st = { alias:'', stage:'init', photo:'', error:'' };
+  window.__nayaPhotoReport = function(){ return { alias:st.alias, stage:st.stage, hasPhoto:!!st.photo, bytes:st.photo?st.photo.length:0, error:st.error }; };
+  function alias(){
+    try { var a=(localStorage.getItem('nayanet_smart_alias')||'').trim().toLowerCase(); if(a) return a; } catch(e){}
+    try { if(window.PAGE_ALIAS) return String(window.PAGE_ALIAS).trim().toLowerCase(); } catch(e){}
+    return '';
+  }
+  function IB(a){ return 'IB-VAULT-' + a + '-F-photo'; }
+  function hh(extra){ var h={ 'apikey':CFG.key, 'Authorization':'Bearer '+CFG.key }; if(extra) Object.keys(extra).forEach(function(k){ h[k]=extra[k]; }); return h; }
+  function seatFull(url){
+    var orb=document.getElementById('phOrb');
+    if(!orb) return false;
+    var ph=orb.querySelector('img.ph-photo-full');
+    if(url){
+      orb.classList.add('has-photo');
+      if(!ph){ ph=document.createElement('img'); ph.className='ph-photo-full'; ph.alt=''; orb.appendChild(ph); }
+      if(ph.getAttribute('src')!==url) ph.src=url;
+      st.photo=url;
+    } else {
+      orb.classList.remove('has-photo');
+      if(ph) ph.remove();
+      st.photo='';
+    }
+    return true;
+  }
+  function applyPhoto(url){
+    /* keep the page's own .ph-av img in step (other seams read it) */
+    var av=document.getElementById('avv');
+    if(av){ var img=av.querySelector('img'); if(img && url){ img.src=url; img.style.display=''; } }
+    return seatFull(url);
+  }
+  function upgradeBakedSeating(){
+    /* The ball already carries a picture in its core (the baked/default
+       photo): re-seat THAT SAME picture at the rim's level so the face
+       reads full and clear — no save, no new picture, seating only. */
+    if(st.photo) return;
+    var orb=document.getElementById('phOrb');
+    if(!orb || orb.classList.contains('has-photo')) return;
+    var ci=orb.querySelector('.core img.ph-photo');
+    if(ci && ci.getAttribute('src')) seatFull(ci.getAttribute('src'));
+  }
+  function load(){
+    var a=alias(); st.alias=a;
+    if(!a){ st.stage='no-alias'; return; }
+    fetch(CFG.url + '/rest/v1/hub_smart_notes?select=ib_id,nutshell&ib_id=eq.' + encodeURIComponent(IB(a)), { headers:hh(), cache:'no-store' })
+      .then(function(r){ if(!r.ok) throw new Error('GET HTTP '+r.status); return r.json(); })
+      .then(function(rows){
+        var v = rows && rows[0] ? String(rows[0].nutshell||'') : '';
+        if(/^data:image\//.test(v)){ applyPhoto(v); st.stage='loaded'; try{ localStorage.setItem('naya.photo.v1', v); }catch(e){} }
+        else { st.stage='empty'; try{ var l=localStorage.getItem('naya.photo.v1'); if(l && /^data:image\//.test(l)) applyPhoto(l); }catch(e){} upgradeBakedSeating(); }
+      })
+      .catch(function(e){ st.error=String((e&&e.message)||e).slice(0,160); st.stage='load-error'; try{ var l=localStorage.getItem('naya.photo.v1'); if(l) applyPhoto(l); }catch(e2){} upgradeBakedSeating(); });
+  }
+  function save(dataUrl){
+    var a=alias() || st.alias;
+    if(!a){ st.error='no-alias'; st.stage='save-error'; return Promise.resolve(false); }
+    var base=CFG.url + '/rest/v1/hub_smart_notes';
+    return fetch(base + '?select=ib_id&ib_id=eq.' + encodeURIComponent(IB(a)), { headers:hh(), cache:'no-store' })
+      .then(function(r){ return r.json(); })
+      .then(function(rows){
+        if(rows && rows.length){
+          return fetch(base + '?ib_id=eq.' + encodeURIComponent(IB(a)), { method:'PATCH', headers:hh({ 'Content-Type':'application/json', 'Prefer':'return=representation' }), body:JSON.stringify({ nutshell:dataUrl, human_note:dataUrl }) });
+        }
+        var row={ ib_id:IB(a), title:'Your picture \u2014 photo [photo]', nutshell:dataUrl, human_note:dataUrl, source:'vault-citizen-save', author:a, note_created:new Date().toISOString() };
+        return fetch(base, { method:'POST', headers:hh({ 'Content-Type':'application/json', 'Prefer':'return=representation' }), body:JSON.stringify(row) });
+      })
+      .then(function(r){ if(!r.ok) throw new Error('save HTTP '+r.status); st.stage='saved'; try{ localStorage.setItem('naya.photo.v1', dataUrl); }catch(e){} return true; })
+      .catch(function(e){ st.error=String((e&&e.message)||e).slice(0,160); st.stage='save-error'; return false; });
+  }
+  function processFile(f, done){
+    var url=URL.createObjectURL(f);
+    var img=new Image();
+    img.onload=function(){
+      try{
+        var W=img.naturalWidth, H=img.naturalHeight, side=Math.min(W,H);
+        var sx=(W-side)/2;
+        var sy=Math.max(0, Math.min(H-side, Math.round((H-side)*0.22))); /* square crop favouring the face (upper part) */
+        var c=document.createElement('canvas'); c.width=512; c.height=512;
+        c.getContext('2d').drawImage(img, sx, sy, side, side, 0, 0, 512, 512);
+        URL.revokeObjectURL(url);
+        done(c.toDataURL('image/jpeg', 0.85));
+      }catch(e){ done(''); }
+    };
+    img.onerror=function(){ URL.revokeObjectURL(url); done(''); };
+    img.src=url;
+  }
+  function closeDlg(){ var d=document.getElementById('phAvatarDlg'); if(d) d.hidden=true; }
+  function wire(){
+    document.querySelectorAll('input[type="file"]#avin, input[type="file"][aria-label="Choose a picture"]').forEach(function(inp){
+      if(inp.dataset && inp.dataset.photoWired) return;
+      try{ inp.dataset.photoWired='1'; }catch(e){}
+      inp.addEventListener('change', function(){
+        var f=inp.files && inp.files[0]; if(!f) return;
+        st.stage='processing';
+        processFile(f, function(d){
+          if(!d){ st.error='image-load-failed'; st.stage='error'; return; }
+          applyPhoto(d);
+          save(d).then(function(ok){ if(ok) closeDlg(); });
+        });
+      });
+    });
+  }
+  function addRemove(){
+    var dlg=document.getElementById('phAvatarDlg');
+    if(!dlg || dlg.querySelector('[data-photo-remove]')) return;
+    var card=dlg.querySelector('.ph-flow-card') || dlg;
+    var b=document.createElement('button');
+    b.type='button'; b.setAttribute('data-photo-remove','1'); b.textContent='Remove my picture'; b.className='ph-msg'; b.style.marginTop='10px';
+    b.addEventListener('click', function(){
+      var a=alias() || st.alias;
+      /* Remove = clear the citizen's OWN picture (Vault row + device cache).
+         The ball then returns to the build's default picture, re-seated
+         full-face by upgradeBakedSeating — never the uploaded photo again. */
+      seatFull('');
+      try{ localStorage.removeItem('naya.photo.v1'); }catch(e){}
+      setTimeout(upgradeBakedSeating, 60);
+      if(a){
+        fetch(CFG.url + '/rest/v1/hub_smart_notes?ib_id=eq.' + encodeURIComponent(IB(a)), { method:'PATCH', headers:hh({ 'Content-Type':'application/json' }), body:JSON.stringify({ nutshell:'', human_note:'' }) })
+          .then(function(){ st.stage='removed'; });
+      }
+      closeDlg();
+    });
+    card.appendChild(b);
+  }
+  load(); wire(); addRemove();
+  var iv=setInterval(function(){ wire(); addRemove(); if(st.stage==='no-alias') load(); if(st.photo) seatFull(st.photo); else upgradeBakedSeating(); }, 1500);
+  setTimeout(function(){ clearInterval(iv); }, 120000);
+})();
+</script>
+
 </body>
 </html>
