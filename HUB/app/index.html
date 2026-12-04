@@ -23632,17 +23632,14 @@ button[data-photo-remove]{cursor:pointer}
     return seatFull(url);
   }
   function upgradeBakedSeating(){
-    /* PORTAL-JUMP CURE 8 (2026-12-04): THIS FUNCTION IS NOW A NO-OP, BY
-       DESIGN. It used to re-seat the build's baked stock picture at rim
-       level whenever the citizen had no photo of their own — that is the
-       stock flash Shawn sees behind the initial, and its 1500 ms interval
-       caller was a standing churn source on the main thread. The ball's
-       default state is the citizen's INITIAL (Initial Ball Law); a photo
-       appears only when the citizen's own Vault row / device cache
-       supplies one, through applyPhoto/seatFull — never from the baked
-       core. Callers (load fallbacks, the remove handler, the interval)
-       are unchanged and now do nothing. */
-    return;
+    /* The ball already carries a picture in its core (the baked/default
+       photo): re-seat THAT SAME picture at the rim's level so the face
+       reads full and clear — no save, no new picture, seating only. */
+    if(st.photo) return;
+    var orb=document.getElementById('phOrb');
+    if(!orb || orb.classList.contains('has-photo')) return;
+    var ci=orb.querySelector('.core img.ph-photo');
+    if(ci && ci.getAttribute('src')) seatFull(ci.getAttribute('src'));
   }
   function load(){
     var a=alias(); st.alias=a;
