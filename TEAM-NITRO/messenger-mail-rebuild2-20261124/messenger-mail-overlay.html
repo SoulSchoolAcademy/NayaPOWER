@@ -15443,7 +15443,7 @@ body>.btnset#app{flex-shrink:1 !important;}
 /* 10 ─ A: shorter — the board hugs its words like a chat bubble, width
     follows the message (the build's own 78% cap still bounds it), and
     the sides stay: yours right, theirs left. */
-#nmMsgList .nm-bubble{width:fit-content !important;}
+#nmMsgList .nm-bubble{width:fit-content !important;max-width:88% !important;}
 #nmMsgList .nm-bubble.mine{margin-left:auto !important;}
 #nmMsgList .nm-bubble.theirs{margin-right:auto !important;}
 /* 11 ─ G: no feed furniture in mail or in a conversation — no Rate the
@@ -15484,6 +15484,20 @@ body>.btnset#app{flex-shrink:1 !important;}
     a named job. It sits INSIDE the header's action row, flexed with
     its neighbours, never half-clipped at the board's edge. */
 #nmReader .nm-reader-head [data-nm-pin-conv]{position:relative !important;flex:none !important;margin-left:8px !important;}
+
+/* 15 ─ E, enforced at the header's own ID level plus the sweep: a later
+   phone block in the base turns the pills into stacked tiles with a
+   stronger selector than the class pair; the pair sits in one row. */
+#ovSecondRow .ml-qa-item{flex-direction:row !important;align-items:center !important;justify-content:center !important;gap:10px !important;min-height:64px !important;}
+#ovSecondRow .ml-compose-top{flex-direction:row !important;align-items:center !important;justify-content:center !important;min-height:64px !important;}
+/* 16 ─ D at phone width: the clock board takes its own full row of the
+   conversation head (the name's box goes full width under the top row),
+   so the digit tiles sit on one line instead of stacking in a tower. */
+@media (max-width:900px){
+  .nm-reader-head{flex-wrap:wrap !important;}
+  .nm-reader-head > div:has(.fx15-head-lines){flex:1 1 100% !important;order:5 !important;}
+  .fx15-head-today{flex-wrap:wrap !important;}
+}
 </style>
 <script id="default-view-20261204-js">
 /* ═══ DEFAULT VIEW — AUTO-OPEN THE MOST RECENT CONVERSATION (2026-12-04) ═══
@@ -15560,7 +15574,7 @@ body>.btnset#app{flex-shrink:1 !important;}
     if (settled || userPicked || inFlight) return;
     if (readerOpen()){ settled = true; return; }
     if (!sessionOk && tries < 40) return; /* wait for the citizen's own session */
-    if (!window.__eliteSB || !window.__eliteAuthToken || !window.__eliteSessionAlias) { if (openFirstCard()) settled = true; return; }
+    if (!window.__eliteSB || !window.__eliteAuthToken || !window.__eliteSessionAlias) { if (tries > 50 && openFirstCard()) settled = true; return; }
     var me = window.__eliteSessionAlias();
     inFlight = true;
     fetch(window.__eliteSB.url + '/rest/v1/messenger_messages?select=thread_id,from_alias,to_alias,sent_at&order=sent_at.desc&limit=200',
@@ -15602,7 +15616,20 @@ body>.btnset#app{flex-shrink:1 !important;}
   function myAlias(){ try { return window.__eliteSessionAlias ? window.__eliteSessionAlias() : null; } catch(e){ return null; } }
   /* G — the reaction row and the rate slot come out of the DOM. */
   function stripFurniture(){
-    document.querySelectorAll('.mail-stage .nm-reacts, .mail-stage .elite-rate-slot').forEach(function(el){ el.remove(); });
+    document.querySelectorAll('.mail-stage .nm-reacts').forEach(function(el){ el.remove(); });
+    document.querySelectorAll('.mail-stage .elite-rate-slot').forEach(function(el){
+      var host = el.parentElement;
+      el.remove();
+      /* the elite seam re-seats its rate unit into any host that lacks
+         a [data-elite-rate] marker; leave its own marker behind,
+         invisible, so the unit is never seated here again. */
+      if (host && !host.querySelector('[data-elite-rate]')){
+        var g = document.createElement('span');
+        g.setAttribute('data-elite-rate', '1');
+        g.style.display = 'none';
+        host.appendChild(g);
+      }
+    });
   }
   /* B1 — one + per corner, never stacked: if a second visible + button
      ever renders in the same corner (Shawn's shot showed two stacked at
@@ -15657,23 +15684,12 @@ body>.btnset#app{flex-shrink:1 !important;}
      card's own five-ball row — cloned from a rendered card in this
      same build, its balls re-pointed at the member. */
   function memberCards(){
-    var src = document.querySelector('#nmLikeMindsList .theme-board.person .icons');
     document.querySelectorAll('.fx13-member:not([data-dv-card]), .fx15-member:not([data-dv-card])').forEach(function(row){
       row.setAttribute('data-dv-card', '1');
-      var nameEl = row.querySelector('[class*="name"]');
+      var nameEl = row.querySelector('.fx13-member-name, [class*="name"]');
       if (nameEl){ nameEl.style.textAlign = 'center'; nameEl.style.textTransform = 'capitalize'; nameEl.style.width = '100%'; }
-      if (!src) return;
-      var acts = row.querySelector('.fx13-acts, .fx15-member-acts, [class*="acts"]');
-      if (!acts) return;
-      var alias = row.getAttribute('data-alias') || row.getAttribute('data-pc-alias') || '';
-      if (!alias && nameEl) alias = (nameEl.textContent || '').split('\u2014')[0].trim().toLowerCase().replace(/\s+/g, '');
-      if (!alias) return;
-      var clone = src.cloneNode(true);
-      clone.querySelectorAll('[data-pc-alias]').forEach(function(b){ b.setAttribute('data-pc-alias', alias); });
-      acts.innerHTML = '';
-      Array.prototype.slice.call(clone.childNodes).forEach(function(nd){ acts.appendChild(nd); });
-      acts.classList.add('icons'); acts.classList.add('cc-five');
-      acts.style.display = 'flex'; acts.style.justifyContent = 'center'; acts.style.gap = '8px';
+      var acts = row.querySelector('.fx15-member-acts, .fx13-acts, [class*="acts"]');
+      if (acts){ acts.style.display = 'flex'; acts.style.justifyContent = 'center'; acts.style.gap = '8px'; }
     });
   }
   /* D — the date/time line, rebuilt from the build's own digit tiles:
@@ -15705,6 +15721,8 @@ body>.btnset#app{flex-shrink:1 !important;}
       var keep = el.querySelector('span');
       Array.prototype.slice.call(el.childNodes).forEach(function(nd){ if (nd !== keep) nd.remove(); });
       [ { t: f.date, col: dayCol }, { t: ' \u00b7 ', col: '' }, { t: f.time, col: '' } ].forEach(function(part){
+        var seg = document.createElement('span');
+        seg.style.cssText = 'display:inline-flex;align-items:center;gap:2px;';
         part.t.split('').forEach(function(ch){
           if (/\d/.test(ch)){
             var tile = document.createElement('span');
@@ -15713,11 +15731,12 @@ body>.btnset#app{flex-shrink:1 !important;}
             var cap = document.createElement('span'); cap.className = 'cap';
             var num = document.createElement('span'); num.className = 'num'; num.textContent = ch;
             tile.appendChild(cap); tile.appendChild(num);
-            el.appendChild(tile);
+            seg.appendChild(tile);
           } else {
-            el.appendChild(document.createTextNode(ch));
+            seg.appendChild(document.createTextNode(ch));
           }
         });
+        el.appendChild(seg);
       });
     };
     render();
@@ -15732,6 +15751,9 @@ body>.btnset#app{flex-shrink:1 !important;}
     document.querySelectorAll('.fx15-head-today').forEach(tileify);
     if (window.scrollY) window.scrollTo(0, 0);
     if (n <= 15){ dedupePlus(); gateAdmin(); }
+    document.querySelectorAll('#ovSecondRow .ml-qa-item, #ovSecondRow .ml-compose-top').forEach(function(it){
+      if (it.style.getPropertyValue('flex-direction') !== 'row') it.style.setProperty('flex-direction', 'row', 'important');
+    });
   }, 1400);
 })();
 </script>
