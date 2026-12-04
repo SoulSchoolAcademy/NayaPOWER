@@ -15163,4 +15163,74 @@ document.addEventListener('click', function(ev){
 })();
 </script>
 
+<style id="cc-photo-css">
+/* CONTACT CARD PASS unit 4: a citizen's photo seats inside the ball, at
+   the rim — the photo law (Hub construction: the picture fills the core
+   out to the ring; the living frame stays). */
+.theme-board.person .p2-init{position:relative}
+.cc-photo{position:absolute;inset:4px;border-radius:50%;background-size:cover;background-position:center;background-repeat:no-repeat;z-index:2;pointer-events:none}
+.fx2-card-orb{position:relative}
+.fx2-card-orb .cc-photo{inset:3px}
+</style>
+<script id="cc-photo-js">
+/* CONTACT CARD PASS unit 4 — the photo in the ball. The supply point is
+   the photo lane's Vault contract: hub_smart_notes row
+   IB-VAULT-<alias>-F-photo, its nutshell carrying the picture as a data
+   URL. The mail build never read those rows, so no card ball could seat
+   a photo. This seam reads them for the people on the cards and seats
+   the picture at the rim; where no photo exists, the initial stays —
+   the initial IS the picture until they put a photo in. */
+(function(){
+  var cc = window.__cc; if (!cc) return;
+  var photos = {};
+  var fetched = false;
+  function seatInto(el, url){
+    if (!el || !url || el.querySelector('.cc-photo')) return;
+    var s = document.createElement('span');
+    s.className = 'cc-photo';
+    s.style.backgroundImage = 'url("' + url.replace(/"/g, '%22') + '")';
+    el.appendChild(s);
+  }
+  function seat(){
+    document.querySelectorAll('.theme-board.person [data-pc-orb]').forEach(function(ball){
+      var alias = (ball.getAttribute('data-pc-orb') || '').toLowerCase();
+      if (alias && photos[alias]) seatInto(ball, photos[alias]);
+    });
+    var card = document.getElementById('fx2Card');
+    if (card && card.classList.contains('open')){
+      var sub = card.querySelector('.fx2-card-sub');
+      var alias2 = sub ? (sub.textContent.split('·')[0] || '').trim().toLowerCase() : '';
+      var orb = card.querySelector('.fx2-card-orb');
+      if (orb && alias2 && photos[alias2]) seatInto(orb, photos[alias2]);
+    }
+  }
+  function pull(){
+    if (fetched) return; fetched = true;
+    var aliases = (window.PC_RAIL_SEED || []).map(function(p){ return p.alias; });
+    if (!aliases.length) return;
+    var ids = aliases.map(function(a){ return 'IB-VAULT-' + a + '-F-photo'; });
+    var q = '/rest/v1/hub_smart_notes?select=ib_id,nutshell&ib_id=in.(' + ids.map(encodeURIComponent).join(',') + ')';
+    fetch(cc.SB + q, { headers: cc.headers() })
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(rows){
+        if (!rows) return;
+        rows.forEach(function(row){
+          var url = (row.nutshell || '').trim();
+          if (url.indexOf('data:image') === 0){
+            var a = row.ib_id.replace('IB-VAULT-', '').replace('-F-photo', '').toLowerCase();
+            photos[a] = url;
+          }
+        });
+        seat();
+      })
+      .catch(function(){});
+  }
+  var raf = false;
+  function sched(){ if (raf) return; raf = true; requestAnimationFrame(function(){ raf = false; seat(); }); }
+  new MutationObserver(sched).observe(document.documentElement, { childList: true, subtree: true });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', pull);
+  else pull();
+})();
+</script>
+
 </body></html>
