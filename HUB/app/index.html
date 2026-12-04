@@ -23377,10 +23377,10 @@ document.addEventListener('click', function(ev){
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
   else run();
   var pending = false;
-  new MutationObserver(function () {
-    if (pending) return; pending = true;
-    setTimeout(function () { pending = false; run(); }, 350);
-  }).observe(document.documentElement, { childList: true, subtree: true });
+  /* PORTAL-JUMP CURE 5 (2026-12-04): this document-wide observer is NOT
+     registered — stack sampling showed run()->fixPills()->fixPill()
+     rewriting button innerHTML on every pass, re-triggering itself on a
+     350ms cadence forever. The DOMContentLoaded run() remains. */
 })();
 </script>
 
