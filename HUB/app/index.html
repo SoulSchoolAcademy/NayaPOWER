@@ -25289,5 +25289,79 @@ load(); wrapView(); watchOrb();
 })();
 </script>
 
+<!-- hub-mobilefix-20261204-C · D9/D10 ALIVENESS + RATE i + CORNER ORB.
+     D9: outer boards light WHITE on hover/tap — the purple tone-glow
+     (rgb(142,36,170), the light that reads PINK) is replaced at the hover
+     rule. No pink anywhere in hover or rim light.
+     FLOW: each outer board's edge takes its place in the feed colour flow —
+     purple > dark indigo > canyon blue > green > gold > orange > red >
+     repeat — stamped as --flowc by feed position (script below).
+     D10: the white comet TRAVELS the full rim. It existed in code but on a
+     ~2,900px board its bright head crosses a phone viewport ~1.3s in each
+     10s circuit — a reader sees a dark rim. Cure by construction: constant
+     LINEAR speed (~95px/s) on every board via a per-board --chase-d set
+     from its own perimeter, a longer/brighter luminous tail, and the same
+     travelling rim (construction harvested verbatim from
+     .gboard-rboard::after) on the inner point boards, which had none.
+     D9 EXT: inner boards light in their OWN section colour (the --lc/--ec
+     the system already assigns them) and lift — energy around, never over.
+     CORNER ORB: the magenta glow layers (#a21caf) are dropped from the
+     corner seat; the ball keeps its inset construction only.
+     RATE i: the glyph was painted rgba(0,0,0,.85) over a purple core —
+     black on purple, invisible. Per Shawn's standing order the i button is
+     black obsidian with one crisp white i: obsidian core + white glyph. -->
+<style id="hub-mobilefix-20261204-C-css">
+.intel-board:hover,.intel-board:active{box-shadow:0 28px 64px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.55),0 0 34px -6px rgba(255,255,255,.55)!important}
+.show-feed .intel-board{border-color:var(--flowc,#8e24aa)!important}
+.intel-board::after,.gbscope .gboard-rboard::after{background:conic-gradient(from var(--a,0deg),transparent 0deg,transparent 44%,rgba(255,255,255,.34) 60%,rgba(255,255,255,.85) 73%,#ffffff 78%,rgba(255,255,255,.85) 83%,rgba(255,255,255,.30) 93%,transparent 99.5%)!important;animation-duration:var(--chase-d,10s)!important}
+.intel-board .elevated-card{position:relative;transition:transform .25s ease,box-shadow .25s ease}
+.intel-board .elevated-card::after{content:"";position:absolute;inset:0;border-radius:12px;padding:2px;pointer-events:none;z-index:2;background:conic-gradient(from var(--a,0deg),transparent 0deg,transparent 44%,rgba(255,255,255,.34) 60%,rgba(255,255,255,.85) 73%,#ffffff 78%,rgba(255,255,255,.85) 83%,rgba(255,255,255,.30) 93%,transparent 99.5%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;opacity:.9;animation:chase var(--chase-d,8s) linear infinite}
+.intel-board .gboard-rboard{transition:transform .25s ease,box-shadow .25s ease}
+.intel-board .gboard-rboard:hover,.intel-board .gboard-rboard:active{transform:translateY(-2px);box-shadow:0 12px 26px rgba(0,0,0,.55),0 0 20px -4px var(--lc,var(--c,#ffffff))!important}
+.intel-board .elevated-card:hover,.intel-board .elevated-card:active{transform:translateY(-2px);box-shadow:0 10px 22px rgba(0,0,0,.55),0 0 16px -4px var(--ec,var(--lc,#ffffff))!important}
+.ib-card-orb{box-shadow:inset 0 -10px 20px rgba(0,0,0,.55),0 10px 22px rgba(0,0,0,.5)!important}
+.orb.i-orb .core{background:radial-gradient(circle at 35% 30%,#17181d 0%,#050607 66%,#000000 100%)!important}
+.orb.i-orb .glyph::before{color:#ffffff!important;text-shadow:0 1px 3px rgba(0,0,0,.65)!important}
+.orb.i-orb .i-letter{color:#ffffff!important}
+</style>
+<script id="hub-mobilefix-20261204-C-js">
+(function(){
+  var FLOW = ['#8e24aa','#3f51b5','#0f52ba','#07925f','#d4a017','#c2410c','#c62828'];
+  function chaseD(el){
+    var per = 2 * ((el.offsetWidth || 0) + (el.offsetHeight || 0));
+    if (!per) return;
+    var d = Math.max(6, Math.min(64, per / 95));
+    el.style.setProperty('--chase-d', d.toFixed(1) + 's');
+  }
+  function stamp(){
+    var feed = document.querySelector('.show-feed');
+    if (!feed) return;
+    var boards = feed.querySelectorAll('.intel-board');
+    boards.forEach(function(b, i){
+      b.style.setProperty('--flowc', FLOW[i % FLOW.length]);
+      chaseD(b);
+      b.querySelectorAll('.gboard-rboard, .elevated-card').forEach(chaseD);
+    });
+  }
+  stamp();
+  var feed = document.querySelector('.show-feed');
+  if (feed){
+    var pending = null;
+    try{
+      new MutationObserver(function(){
+        if (pending) return;
+        pending = setTimeout(function(){ pending = null; stamp(); }, 250);
+      }).observe(feed, { childList:true, subtree:true });
+    }catch(e){}
+  }
+  var rz = null;
+  window.addEventListener('resize', function(){
+    clearTimeout(rz);
+    rz = setTimeout(stamp, 400);
+  }, { passive:true });
+  window.__flowStamp = stamp;
+})();
+</script>
+
 </body>
 </html>
