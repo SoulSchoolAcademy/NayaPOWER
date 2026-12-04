@@ -24564,44 +24564,5 @@ try{
   }
 </style>
 
-<!-- hub-boardpres-20261204-E: THE QUOTE IS FLAT WHITE + THE DAY DOT
-     PULSATES (Shawn, live, 2026-12-04 ~09:18-09:21 MST, on the SN-4917
-     board):
-     (1) THE QUOTE TEXT IS WHITE — flat crisp white under the headline,
-     never grey/muted (the text law). Unit A already named #fff; this
-     unit locks it !important with full opacity so no route, parent or
-     later rule can mute it. No halo — flat white per the standing text
-     law (halo was removed at the root in the screenshot round).
-     (2) THE DAY DOT IS ALIVE — the R5 jewel (hub-shotfix2-20261203)
-     only breathes its halo: its box-shadow swells while the ball
-     itself never moves, so the board reads a SOLID dot (measured live:
-     animation running, transform/opacity static). This unit gives the
-     ball the notification jewel's own pulse grammar (livePulse: the
-     ball itself swells and brightens, then settles) in the DAY'S
-     colour (--dc / --dcg, already set per stamp by the R5 script):
-     a gentle 2.2s swell — a ball of energy that lights up, never a
-     strobe. The jewel's construction (15px, rim, gradient) is the
-     R5 unit's own and is untouched; only its animation is replaced.
-     Reduced-motion still turns it off. -->
-<style id="hub-boardpres-20261204-E-css">
-  .hc-back > .hc-sub, .hc-head .hc-sub{
-    color:#fff !important;
-    opacity:1 !important;
-    -webkit-text-fill-color:#fff;
-  }
-  .intel-board .ib-stamp .live-dot{
-    animation:boardpres-daypulse 2.2s ease-in-out infinite;
-  }
-  @keyframes boardpres-daypulse{
-    0%,100%{ transform:scale(1); filter:brightness(1);
-      box-shadow:0 4px 8px rgba(0,0,0,.6),0 0 10px var(--dcg,rgba(7,146,95,.55)); }
-    50%{ transform:scale(1.14); filter:brightness(1.28);
-      box-shadow:0 4px 8px rgba(0,0,0,.6),0 0 22px var(--dcg,rgba(7,146,95,.55)),0 0 38px var(--dcg,rgba(7,146,95,.55)); }
-  }
-  @media (prefers-reduced-motion: reduce){
-    .intel-board .ib-stamp .live-dot{ animation:none; }
-  }
-</style>
-
 </body>
 </html>
