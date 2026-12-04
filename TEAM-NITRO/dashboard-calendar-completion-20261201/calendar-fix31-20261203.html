@@ -8121,5 +8121,16 @@ function bfMakeOrb(inner, size, extraClass){
 })();
 </script>
 <!-- BFPAIR2-SEAM-END -->
+<!-- CAL-FIX31-SEAM-START -->
+<style id="cal-fix31-dayframe">
+/* CAL FIX31 2026-12-03 — phone presentation of the new Daily Projects ·
+   Daily Notes frame only. Flex-wrap + glimpse on its own line, aligned
+   under the label (72px chip + 12px gap). No colours, no text sizes. */
+@media (max-width:740px){
+.smart-block[aria-label="Daily Projects · Daily Notes"] .sum-row{flex-wrap:wrap!important}
+.smart-block[aria-label="Daily Projects · Daily Notes"] .sum-row .lr-g{flex:1 1 100%!important;margin-left:84px!important}
+}
+</style>
+<!-- CAL-FIX31-SEAM-END -->
 </body>
 </html>
