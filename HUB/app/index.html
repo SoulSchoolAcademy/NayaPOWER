@@ -25218,5 +25218,33 @@ load(); wrapView(); watchOrb();
 })();
 </script>
 
+<!-- hub-mobilefix-20261204-A · D2 READING BUDGET + D5 CHROME + D8 ENTRY TARGET.
+     D2 RULE: at phone widths (<=700px) the cumulative horizontal frame inset
+     between the viewport edge and the board's body text is capped at 100px —
+     outlet 8+8 · board margins 6+6 · board padding 8+8 · frame body 4+4 ·
+     layers 0 · board body 6+6 · nutshell 8+8 · card 10+10 = 100 — so the
+     reading column is ALWAYS viewport - 100 (290 @390, 260 @360, 330 @430),
+     for any board, any content length, by construction. Padding-inline only;
+     vertical rhythm, board construction, section colours untouched.
+     D5 RULE: chrome that scrolls cannot cover text — the lens-tab row leaves
+     the pinned stack at phone widths (it stays at the top of the feed in
+     flow), and anchored jumps land 164px clear of what stays pinned.
+     D8: the install prompt's dismiss target meets the 44px floor. -->
+<style id="hub-mobilefix-20261204-A-css">
+@media (max-width:700px){
+  .room-outlet{padding-left:8px!important;padding-right:8px!important}
+  .show-feed .intel-board{margin-left:6px!important;margin-right:6px!important;padding-left:8px!important;padding-right:8px!important}
+  .show-feed .ib-frame-body{padding-left:4px!important;padding-right:4px!important}
+  .show-feed .ib-layers{padding-left:0!important;padding-right:0!important}
+  .show-feed .gboard-body{padding-left:6px!important;padding-right:6px!important}
+  .show-feed .ib-nutshell{padding-left:8px!important;padding-right:8px!important}
+  .show-feed .ib-layer-body{padding-left:8px!important;padding-right:8px!important}
+  .show-feed .elevated-card{padding-left:10px!important;padding-right:10px!important}
+  .lens-tabs{position:static!important}
+  html{scroll-padding-top:164px}
+}
+#naya-install-later{min-height:44px}
+</style>
+
 </body>
 </html>
