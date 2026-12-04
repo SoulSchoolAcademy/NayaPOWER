@@ -24052,6 +24052,7 @@ try{
   .ib-frame-body > .hc-back{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:8px 18px;margin:-6px -32px 4px;padding:0 26px 0 32px}
   .hc-back .hc-head{padding-top:2px !important}
   .hc-back .board-top-actions{position:static !important;margin:0 !important;align-self:start}
+  .hc-back > .hc-sub{grid-column:1 / -1;margin-top:0}
   .intel-board .ib-blocktop{padding-top:20px !important}
   .rail-people .group-label{display:none !important}
   .rail-right-head{padding-top:0 !important;min-height:0 !important}
@@ -24089,7 +24090,15 @@ function headBoard(top){
   fb.insertBefore(back, head);
   back.appendChild(head);
   back.appendChild(actions);
+  sweepSub(back);
 }
+/* the subtitle spans the backboard under the title row — full width, so a
+   long hook line wraps wide instead of squeezing the title column tall */
+function sweepSub(back){
+  var sub = back.querySelector('.hc-head .hc-sub');
+  if(sub) back.appendChild(sub);
+}
+function sweepSubs(){ document.querySelectorAll('.hc-back').forEach(sweepSub); }
 function runHeads(){ document.querySelectorAll('.ib-blocktop').forEach(headBoard); }
 
 /* ── 2 · the notification jewel's state tracks its source ── */
@@ -24158,7 +24167,7 @@ function honourConnect(){
     }).catch(function(){});
 }
 
-function runAll(){ runHeads(); syncLight(); enforceInitial(); }
+function runAll(){ runHeads(); sweepSubs(); syncLight(); enforceInitial(); }
 if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', runAll); else runAll();
 [400, 1200, 2600, 5000].forEach(function(t){ setTimeout(runAll, t); });
 setInterval(function(){ syncLight(); enforceInitial(); }, 2000);
