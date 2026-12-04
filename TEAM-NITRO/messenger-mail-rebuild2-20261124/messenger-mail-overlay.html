@@ -14842,4 +14842,65 @@ body .ml-modal.mlx .ml-mode{flex:0 1 auto!important;min-width:max-content!import
   setInterval(sweep, 2000);
 })();
 </script>
+<script id="photo-supply-mail-20261203">
+/* ═══ PHOTO SUPPLY — MAIL READ · 2026-12-03 ═══
+   The supply point is the citizen's Vault row (hub_smart_notes,
+   ib_id 'IB-VAULT-<alias>-F-photo', written by the Hub upload path —
+   see the Hub photo-supply seam). Mail reads those rows and stamps
+   data-photo onto the matching person's card (.theme-board.person),
+   which is exactly the supply the elite layer's elitePersonPhoto()
+   already reads; for orbs already built, this seam seats the photo
+   with the elite layer's own construction (span.core-photo at the
+   rim's level + .has-photo — eliteApplyPhoto's code, harvested). */
+(function(){
+  'use strict';
+  var SB='https://dahisasgpfvziswqvmvm.supabase.co';
+  var KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRhaGlzYXNncGZ2emlzd3F2bXZtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc2MjM3ODgsImV4cCI6MjEwMzE5OTc4OH0.zX2r3T23sKebUMBdNg-4Noxos8JFOHaK2rRwqAVXU_s';
+  var map={}; /* alias -> data URL */
+  var st={ stage:'init', count:0, error:'' };
+  window.__nayaPhotoMailReport=function(){ return { stage:st.stage, citizens:Object.keys(map), error:st.error }; };
+  function norm(s){ return String(s||'').trim().toLowerCase().replace(/\s+/g,''); }
+  function firstOf(s){ return String(s||'').trim().toLowerCase().split(/\s+/)[0] || ''; }
+  function seat(orb, url){
+    if(!orb || !url || orb.classList.contains('has-photo')) return;
+    var ph=document.createElement('span');
+    ph.className='core-photo';
+    ph.style.setProperty('background-image', 'url("' + String(url).replace(/"/g,'%22') + '")');
+    orb.appendChild(ph);
+    orb.classList.add('has-photo');
+  }
+  function sweep(){
+    /* cards: stamp data-photo (elitePersonPhoto's own supply) + seat card orbs */
+    document.querySelectorAll('.theme-board.person').forEach(function(card){
+      var nm=card.querySelector('.nm');
+      var name=nm ? nm.textContent : '';
+      var url=map[norm(name)] || map[firstOf(name)] || '';
+      if(!url) return;
+      if(card.getAttribute('data-photo')!==url) card.setAttribute('data-photo', url);
+      card.querySelectorAll('.orb').forEach(function(o){ seat(o, url); });
+    });
+    /* the page citizen's own head orb (composer / room head carries .who .nm) */
+    document.querySelectorAll('.cover .who').forEach(function(who){
+      var nm=who.querySelector('.nm');
+      var name=nm ? nm.textContent : '';
+      var url=map[norm(name)] || map[firstOf(name)] || '';
+      if(!url) return;
+      who.querySelectorAll('.orb').forEach(function(o){ seat(o, url); });
+    });
+  }
+  function load(){
+    fetch(SB + '/rest/v1/hub_smart_notes?select=ib_id,author,nutshell&ib_id=like.IB-VAULT-*-F-photo', { headers:{ 'apikey':KEY, 'Authorization':'Bearer '+KEY }, cache:'no-store' })
+      .then(function(r){ if(!r.ok) throw new Error('GET HTTP '+r.status); return r.json(); })
+      .then(function(rows){
+        (rows||[]).forEach(function(r){ var v=String((r&&r.nutshell)||''); if(/^data:image\//.test(v)) map[norm(r.author)]=v; });
+        st.count=Object.keys(map).length; st.stage='loaded'; sweep();
+      })
+      .catch(function(e){ st.error=String((e&&e.message)||e).slice(0,160); st.stage='load-error'; });
+  }
+  load();
+  setInterval(function(){ if(st.stage==='loaded') sweep(); }, 2500);
+  setTimeout(load, 6000); /* cards render late; one refresh, then the sweep keeps up */
+})();
+</script>
+
 </body></html>
