@@ -4442,5 +4442,129 @@ function fx15InitialColour(ch){
 })();
 </script>
 
+<script id="fx33-connect-ai">
+/* ═══ SETTINGS FIX33 — CONNECT YOUR AI (MEMBERSHIP FEATURE) · 2026-12-03 ═══
+   Shawn's settled shape (2026-12-03 ~21:53 MST): connecting your AIs is a
+   membership feature and it lives in Settings. The function and its words
+   are taken over from the page he handed over for it —
+   thankyou-page-CONNECT-WORKING.html ("Connect your Muse": three ways —
+   Allow / Key / Fork — and the exact promise list). The gate reads the
+   citizen's package from the same one Vault record as every other setting
+   (row IB-VAULT-<alias>-F-package, fix31's contract): a paid package
+   (power / pro / max) unlocks the three ways; no paid package on record
+   keeps them locked, with the reason stated plainly on the board.
+   NAMED GAPS (not faked): (1) no flow writes the package row yet — the
+   package recording is Shawn's open ruling — so until it lands, every
+   citizen reads as not-a-member and the gate stays locked; the moment the
+   row exists, this same gate opens with no further build. (2) The source
+   page's connection handler is a working proof that ran on a local
+   machine ("Nothing here is deployed", its own words) — the live
+   connection endpoint is not deployed, so the unlocked state presents the
+   three ways and the promise exactly as the source page does, and the
+   connection itself is completed from the citizen's dashboard card, where
+   the source page puts connection status and revocation. */
+(function () {
+  'use strict';
+  var st = { alias: '', stage: 'init', member: null, error: '' };
+  window.__fx33Report = function () { return { alias: st.alias, stage: st.stage, member: st.member, error: st.error }; };
+  function cfg() { return window.NayaLiveFeedConfig || { url: 'https://dahisasgpfvziswqvmvm.supabase.co', key: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRhaGlzYXNncGZ2emlzd3F2bXZtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc2MjM3ODgsImV4cCI6MjEwMzE5OTc4OH0.zX2r3T23sKebUMBdNg-4Noxos8JFOHaK2rRwqAVXU_s' }; }
+  function resolveAlias() {
+    try { if (window.__nayaAlias) return String(window.__nayaAlias).trim().toLowerCase(); } catch (e) {}
+    try { var a = (localStorage.getItem('nayanet_smart_alias') || '').trim().toLowerCase(); if (a) return a; } catch (e) {}
+    var seg = (location.pathname.split('/')[1] || '').trim().toLowerCase();
+    return /^[a-z0-9][a-z0-9-]{0,62}$/.test(seg) ? seg : '';
+  }
+  function getRows() {
+    var c = cfg(); if (!c || !st.alias) return Promise.reject(new Error('no config or alias'));
+    return fetch(c.url + '/rest/v1/hub_smart_notes?select=ib_id,nutshell&author=eq.' + encodeURIComponent(st.alias), { headers: { 'apikey': c.key, 'Authorization': 'Bearer ' + c.key }, cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('GET HTTP ' + r.status); return r.json(); });
+  }
+  function packageOf(rows) {
+    var v = '';
+    (rows || []).forEach(function (r) { if (String(r.ib_id || '') === 'IB-VAULT-' + st.alias + '-F-package') v = String(r.nutshell || '').trim().toLowerCase(); });
+    return v;
+  }
+  function ensureStyle() {
+    if (document.getElementById('fx33-style')) return;
+    var el = document.createElement('style'); el.id = 'fx33-style';
+    el.textContent =
+      '.fx33-note{font-size:17px;color:#fff;overflow-wrap:anywhere}' +
+      '.fx33-way{display:flex;flex-direction:column;gap:4px;border-top:1px solid rgba(255,255,255,.18);padding-top:10px}' +
+      '.fx33-wayname{font-size:19px;color:#fff}' +
+      '.fx33-locked{opacity:.55}';
+    (document.head || document.documentElement).appendChild(el);
+  }
+  var WAYS = [
+    ['Allow', 'One tap, one sign-in, done. Most people pick this. Needs your NayaNET sign-in.'],
+    ['Key', 'Works in any AI app today. Shown only once — you keep it safe.'],
+    ['Fork', 'Your own copy, full ownership. You look after it yourself.']
+  ];
+  var PROMISE = ['Read your identity and your four pages.', 'Read your own notes and pages.', 'Create notes for you, quick or smart.', 'See when your AI last used the connection.', 'Nothing else. No mail.'];
+  function buildBoard() {
+    var home = document.getElementById('view-home');
+    if (!home || document.getElementById('fx33-connect-ai')) return false;
+    ensureStyle();
+    var board = document.createElement('div'); board.id = 'fx33-connect-ai';
+    var layer = document.createElement('div'); layer.className = 'ib-layer'; layer.style.setProperty('--lc', '#f4efff');
+    var body = document.createElement('div'); body.className = 'ib-layer-body';
+    body.style.cssText = 'padding:16px 18px;display:flex;flex-direction:column;gap:12px;width:100%;box-sizing:border-box';
+    var kick = document.createElement('div'); kick.className = 'sr-kicker'; kick.textContent = 'Connect Your AI — Membership Feature';
+    body.appendChild(kick);
+    var intro = document.createElement('div'); intro.className = 'fx33-note';
+    intro.textContent = 'Plug your own AI into NayaNET. Your AI can see your pages and your notes, so you can just talk — no copying, no pasting. We recommend Muse — it works beautifully here. ChatGPT, Claude, Gemini, and Grok work too with a key.';
+    body.appendChild(intro);
+    var gate = document.createElement('div'); gate.className = 'fx33-note'; gate.id = 'fx33-gate';
+    gate.textContent = 'Checking your membership…';
+    body.appendChild(gate);
+    var ways = document.createElement('div'); ways.id = 'fx33-ways';
+    ways.style.cssText = 'display:flex;flex-direction:column;gap:12px';
+    WAYS.forEach(function (w) {
+      var d = document.createElement('div'); d.className = 'fx33-way';
+      var n = document.createElement('span'); n.className = 'fx33-wayname'; n.textContent = w[0];
+      var t = document.createElement('span'); t.className = 'fx33-note'; t.textContent = w[1];
+      d.appendChild(n); d.appendChild(t); ways.appendChild(d);
+    });
+    body.appendChild(ways);
+    var pk = document.createElement('div'); pk.className = 'fx33-note';
+    pk.textContent = 'What you allow: ' + PROMISE.join(' ');
+    body.appendChild(pk);
+    var rv = document.createElement('div'); rv.className = 'fx33-note';
+    rv.textContent = 'You can switch it off any time from your dashboard card, and it stops right away.';
+    body.appendChild(rv);
+    layer.appendChild(body); board.appendChild(layer);
+    var anchor = document.getElementById('fx32-connect') || document.getElementById('fx31-story');
+    var foot = home.querySelector('.sr-q-foot');
+    if (anchor && anchor.parentNode === home) home.insertBefore(board, anchor.nextSibling);
+    else if (foot) home.insertBefore(board, foot); else home.appendChild(board);
+    st.stage = 'board-built';
+    getRows().then(function (rows) {
+      var pkg = packageOf(rows);
+      st.member = /power|pro|max/.test(pkg);
+      paint(pkg);
+      st.stage = st.member ? 'unlocked' : 'locked';
+    }).catch(function (e) {
+      st.error = String((e && e.message) || e).slice(0, 200);
+      st.member = false; paint(''); st.stage = 'locked-read-error';
+    });
+    function paint(pkg) {
+      if (st.member) {
+        gate.textContent = 'Your membership (' + pkg + ') has this feature on. Pick a way to connect — your connection and its off switch live on your dashboard card.';
+        ways.classList.remove('fx33-locked');
+      } else {
+        gate.textContent = 'Connecting your AI is a membership feature. Your record does not show a paid membership yet, so the three ways stay locked here — they open the moment your membership is on your record.';
+        ways.classList.add('fx33-locked');
+      }
+    }
+    return true;
+  }
+  function run() {
+    if (!st.alias) st.alias = resolveAlias();
+    if (st.alias) buildBoard();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+  [600, 1800, 4000].forEach(function (t) { setTimeout(run, t); });
+})();
+</script>
+
 </body>
 </html>
