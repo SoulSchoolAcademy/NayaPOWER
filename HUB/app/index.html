@@ -22246,7 +22246,12 @@ a.open-link .ball.dot{margin-top:0}
   }
   var t = setInterval(function(){ paint(); if(window.NayaLiveFeed && NayaLiveFeed.ok){ paint(); } }, 900);
   setTimeout(function(){ clearInterval(t); paint(); }, 30000);
-  new MutationObserver(function(){ paint(); }).observe(document.documentElement, {childList:true, subtree:true});
+  /* PORTAL-JUMP CURE 1 (2026-12-04): the r83 paint observer on documentElement is
+     DISCONNECTED. It ran paint() — a full-document scan that mutates the DOM — on
+     EVERY mutation in the document, and its own mutations re-triggered it and every
+     other document-wide observer: the cascade that wedged the main thread and
+     starved the identity seams on arrival. The 900ms interval above and the 30s
+     final paint remain the paint cadence. */
 })();
 </script>
 <style id="hub-live-install-css">
