@@ -14643,4 +14643,80 @@ button::after,.nm-btn::after{display:none!important;animation:none!important}
 .orb.has-photo .rim{z-index:3;-webkit-mask:radial-gradient(farthest-side, transparent 90.5%, #000 90.5%);mask:radial-gradient(farthest-side, transparent 90.5%, #000 90.5%)}
 .orb.has-photo .glyph{display:none}
 </style>
+
+<style id="elite-pres-css">
+/* ==== MAIL PRESENTATION PASS · 2026-12-03 · elite layer · presentation only ====
+   Graphite surfaces: the Code Set's .theme-board background, verbatim (lightest
+   layer — the backboards). Text boards keep the darker gboard / elevated-card. */
+.mail-stage .nm-msg{background:linear-gradient(180deg, #020203 0%, #050607 34px, rgba(5,6,7,.60) 58px, transparent 96px),
+      linear-gradient(135deg, rgba(255,255,255,.085) 0%, transparent 54%, rgba(0,0,0,.28) 100%),
+      repeating-linear-gradient(45deg, rgba(255,255,255,.058) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(135deg, rgba(255,255,255,.042) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(45deg, rgba(0,0,0,.29) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(135deg, rgba(0,0,0,.25) 0 1px, transparent 1px 6px),
+      linear-gradient(145deg,#383b41 0%,#2a2c30 28%,#202126 52%,#151619 78%,#0a0b0d 100%)!important}
+.ml-panes{background:linear-gradient(180deg, #020203 0%, #050607 34px, rgba(5,6,7,.60) 58px, transparent 96px),
+      linear-gradient(135deg, rgba(255,255,255,.085) 0%, transparent 54%, rgba(0,0,0,.28) 100%),
+      repeating-linear-gradient(45deg, rgba(255,255,255,.058) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(135deg, rgba(255,255,255,.042) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(45deg, rgba(0,0,0,.29) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(135deg, rgba(0,0,0,.25) 0 1px, transparent 1px 6px),
+      linear-gradient(145deg,#383b41 0%,#2a2c30 28%,#202126 52%,#151619 78%,#0a0b0d 100%)!important}
+.mlx{background:linear-gradient(180deg, #020203 0%, #050607 34px, rgba(5,6,7,.60) 58px, transparent 96px),
+      linear-gradient(135deg, rgba(255,255,255,.085) 0%, transparent 54%, rgba(0,0,0,.28) 100%),
+      repeating-linear-gradient(45deg, rgba(255,255,255,.058) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(135deg, rgba(255,255,255,.042) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(45deg, rgba(0,0,0,.29) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(135deg, rgba(0,0,0,.25) 0 1px, transparent 1px 6px),
+      linear-gradient(145deg,#383b41 0%,#2a2c30 28%,#202126 52%,#151619 78%,#0a0b0d 100%)!important}
+/* D7 — the reader sits IN its grid column: no takeover overlap, no clipped rail */
+.mail-stage .ml-panes>.ml-read.gboard-note{width:auto!important;margin-left:0!important;left:auto!important}
+/* D9 — machine format bookkeeping off the citizen's surface */
+.fmt-kind{display:none!important}
+.fmt-head>.ball.dot{display:none!important}
+/* Rate the Intelligence — centred composition (Shawn, 2026-12-03) */
+.elite-rate-slot .theme-head{justify-content:center!important}
+.elite-rate-slot .theme-head .end{margin-left:0!important}
+.elite-rate-slot .rate-row{justify-content:center!important}
+/* Compose — the title is a white Marcellus headline, not blue tracking */
+.mlx .ml-modal-title{color:#fff!important;letter-spacing:.01em!important;font-family:Marcellus,Georgia,serif!important}
+.mlx .ml-mode{white-space:nowrap}
+/* Phone width — folders stay Kit pills (D2); filter chips wrap, nothing clips (D8) */
+@media (max-width:640px){
+  .mail-stage .ml-rail{display:flex!important;flex-wrap:wrap;gap:8px;grid-template-columns:none!important}
+  .mail-stage .ml-rail .ml-folder{flex:1 1 44%;width:auto!important;min-height:52px;padding:8px 12px;border-radius:999px}
+  .ml-filters{flex-wrap:wrap!important}
+  #nmThreadSearch{min-width:0!important}
+  .mlx .ml-mode{flex:1 1 auto;min-width:max-content}
+}
+
+/* Bullet law — the overview letter's fact lines carry the BIG jewel bullet,
+   the Set's .jewel construction verbatim, in each row's own colour */
+.ov-dot{--jc:var(--fc,#8e24aa);--jcg:color-mix(in srgb,var(--fc,#8e24aa) 72%,transparent);width:26px!important;height:26px!important;min-width:26px!important;position:relative; flex:none; display:flex; align-items:center; justify-content:center; width:26px; height:26px; margin-top:1px; border-radius:50%; overflow:hidden; isolation:isolate; border:2.1px solid var(--jc); background:radial-gradient(circle at 38% 30%, color-mix(in srgb,var(--jc) 92%, #000 0%) 0%, color-mix(in srgb,var(--jc) 76%, #000 24%) 46%, color-mix(in srgb,var(--jc) 30%, #000 70%) 100%); box-shadow:0 6px 12px rgba(0,0,0,.72),0 2px 3px rgba(0,0,0,.5),0 0 0 1px color-mix(in srgb,var(--jc) 55%, transparent),0 0 16px var(--jcg); transition:transform .3s ease,box-shadow .3s ease}
+.ov-dot::before{content:""; position:absolute; inset:-22%; z-index:0; border-radius:50%; background:conic-gradient(from 210deg, color-mix(in srgb,var(--jc) 58%, #000 42%), #0a0812 30%, color-mix(in srgb,var(--jc) 82%, #000 18%) 52%, #0a0812 74%, color-mix(in srgb,var(--jc) 58%, #000 42%)); animation:jewel-flow 10s linear infinite}
+.ov-dot::after{content:""; position:absolute; inset:0; z-index:1; border-radius:50%; background:linear-gradient(135deg, color-mix(in srgb,var(--jc) 36%, transparent) 0%, transparent 48%), radial-gradient(circle at 72% 84%, rgba(0,0,0,.52) 0%, transparent 56%); box-shadow:inset -4px -5px 9px rgba(0,0,0,.68), inset 2px 3px 7px color-mix(in srgb,var(--jc) 42%, transparent)}
+/* the fact boards keep the darkest value, with the Set's graphite weave on it */
+.ov-fact{background:repeating-linear-gradient(45deg, rgba(255,255,255,.020) 0 1px, transparent 1px 6px), repeating-linear-gradient(135deg, rgba(255,255,255,.016) 0 1px, transparent 1px 6px), repeating-linear-gradient(45deg, rgba(0,0,0,.22) 0 1px, transparent 1px 6px), repeating-linear-gradient(135deg, rgba(0,0,0,.20) 0 1px, transparent 1px 6px),#050607!important}
+
+</style>
+<script id="elite-pres-js">
+/* Rate the Intelligence — recompose the head to the centred order:
+   the big star directly in front of the words, the i ball at the END of the
+   words (Shawn, 2026-12-03). DOM order only; no handlers touched. */
+(function(){
+  function centreRate(){
+    document.querySelectorAll('.elite-rate-slot .theme-board').forEach(function(board){
+      var head = board.querySelector('.theme-head');
+      if (!head || head.getAttribute('data-pres-centred')) return;
+      var star = head.querySelector('.end'), tt = head.querySelector('.tt'), orb = head.querySelector('.orb');
+      if (star && tt && orb) { head.insertBefore(star, tt); head.appendChild(orb); }
+      head.setAttribute('data-pres-centred', '1');
+    });
+  }
+  window.__presPass = { centreRate: centreRate };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', centreRate); else centreRate();
+  new MutationObserver(centreRate).observe(document.documentElement, { childList: true, subtree: true });
+  setInterval(centreRate, 2000);
+})();
+</script>
 </body></html>
