@@ -6,11 +6,15 @@ SN-4919 · REPORT / DAILY
 
 ## Hook
 
-No new notes were filed on GitHub today, yet the day rewrote the truth of the interface itself — you plug your AI into Naya, the mother brain — and turned delivery, privacy, and the Vault save from promises into mechanical gates proven live.
+No new notes arrived today — so the day did something rarer: it told the truth, locked the private door, and taught the save to prove itself.
 
 ## Nutshell
 
-0 Smart Notes and 0 Naya Notes were filed on GitHub today (snapshot tree 1d280312, not truncated, 18,230 entries; max SN filed overall is SN-4918). With zero Smart Notes, the machine step is skipped by rule — that is not a failure, and the batch was not run. This report is hand-distilled from the day's memory log only, and carries 18 items: 15 lessons and 3 status items. **This report is filed on GitHub and verified; it is not yet claimed live on the Hub — the hourly sync carries it.** WATCHED RUN 20/3 — the captain's read is owed before this is routine. Machine daily run #20.
+No new notes arrived today — so the day did something rarer: it told the truth, locked the private door, and taught the save to prove itself.
+
+Shawn walked his own system and corrected it with his eyes and his voice — two Hub builds the checkers passed were failed by his eye, the walk's end doors were repointed to the live Hub, and a fresh citizen walked the whole chain and arrived greeted by their own name.
+
+The day's lessons stand in order: you plug YOUR AI into Naya, the mother brain; anything found untrue is fixed on sight; and no delivery reaches Shawn until it is proven on the live thing.
 
 ## Human
 
