@@ -24174,20 +24174,14 @@ function readConnectRow(CFG, ib){
     .then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
 }
 var honourLog = { attempts:0, lastValue:null, lastError:'', lastAt:0, alias:'', applied:false };
-window.__hubRefineReport = function(){ return { version:'v8', honour: honourLog }; };
+window.__hubRefineReport = function(){ return { version:'v7', honour: honourLog }; };
 function applyConnect(v){
   honourLog.lastValue = v; honourLog.lastAt = Date.now();
   if(v === 'hide'){ document.body.classList.add('hc-connect-off'); honourLog.applied = true; }
   else { document.body.classList.remove('hc-connect-off'); honourLog.applied = false; }
 }
-var honourBusy = false, honourLast = 0;
 function honourConnect(){
-  /* throttled: at most one read in flight, at most one per 2s — the
-     mutation-driven runAll path must not storm the store with reads */
-  var now = Date.now();
-  if(honourBusy || now - honourLast < 2000) return;
-  honourLast = now; honourBusy = true;
-  var a = alias(); honourLog.alias = a; if(!a){ honourBusy = false; return; }
+  var a = alias(); honourLog.alias = a; if(!a) return;
   honourLog.attempts++;
   var ib = 'IB-VAULT-' + a + '-F-connect_sidebar';
   var cfgs = []; var pc = pageCFG(); if(pc) cfgs.push(pc); cfgs.push(FALLBACK_CFG);
@@ -24196,9 +24190,8 @@ function honourConnect(){
   attempt.then(function(rows){
     var v = rows && rows[0] ? String(rows[0].nutshell || '').trim().toLowerCase() : '';
     honourLog.lastError = '';
-    honourBusy = false;
     applyConnect(v);
-  }).catch(function(e){ honourLog.lastError = String((e && e.message) || e).slice(0, 160); honourLog.lastAt = Date.now(); honourBusy = false; });
+  }).catch(function(e){ honourLog.lastError = String((e && e.message) || e).slice(0, 160); honourLog.lastAt = Date.now(); });
 }
 
 /* ── 1b · subtitle watchdog ──
