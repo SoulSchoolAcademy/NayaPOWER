@@ -16367,4 +16367,239 @@ body>.btnset#app{flex-shrink:1 !important;}
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', seat);
 })();
 </script>
+<style id="trap-fix-css">
+/* EXAMPLE-TRAP + COMPOSER + RATE-OUT FIX (2026-12-04, live defects from
+   Shawn's own seat). Seating and geometry only; every value below is the
+   build's own (the board gradient, the fx13 composer card numbers). */
+/* 1 ─ THE COMPOSER STAYS IN THE FRAME: in the reader the composer is the
+   last child of a tall scrolling reader, so it sat hundreds of pixels
+   below the pane's fold — present in the DOM, absent from the citizen's
+   frame (the trap in Shawn's screenshot). Sticky at the pane's bottom
+   edge: always visible, in every conversation state. */
+#nmReader .nm-composer{position:sticky !important;bottom:0 !important;z-index:6 !important;background:linear-gradient(135deg,#141419 0%,#050607 55%,#141419 100%) !important;}
+/* 2 ─ NO RATE THE INTELLIGENCE IN THIS APP, ANYWHERE: the lane strip
+   covers .mail-stage; this closes every other ancestry (a portal or
+   viewer the elite sweep seats into), so the unit can never paint here.
+   Rate the Intelligence belongs to feed notes and posts only. */
+body .elite-rate-slot{display:none !important;}
+/* 3 ─ COMPOSE OPENS, WHOLE, IN THE FRAME: fx8's full-sheet override
+   (height:100dvh, width:100%) defeats the fx13 composer card, and fx15
+   re-seats the overlay inside the open letter's board, where the sheet
+   renders ~1,700px tall, clipped by the stage — Steps 3-6 and the send
+   row below the frame. Restore the build's own base treatment: the
+   overlay fixed over the frame, the card at the fx13 numbers (720px,
+   100dvh-32px, radius 22) with its scroll middle + pinned send foot. */
+.mail-stage .ml-overlay{position:fixed !important;inset:0 !important;z-index:600 !important;display:flex !important;align-items:center !important;justify-content:center !important;padding:16px !important;background:rgba(0,0,0,.72) !important;}
+.mail-stage .ml-modal.mlx{position:relative !important;width:min(720px,calc(100vw - 32px)) !important;max-width:720px !important;height:auto !important;max-height:calc(100dvh - 32px) !important;margin:0 !important;border-radius:22px !important;overflow:hidden !important;display:flex !important;flex-direction:column !important;}
+/* fx15 re-seats the overlay inside the open letter's board (.fx15-in-viewer)
+   under a (0,4,0) rule that forces the card static / 100% / no max-height —
+   the same card treatment, restated at (0,5,0) so the card wins there too. */
+.mail-stage .ml-overlay.fx15-in-viewer .ml-modal.mlx{position:relative !important;width:min(720px,calc(100vw - 32px)) !important;max-width:720px !important;height:auto !important;max-height:calc(100dvh - 32px) !important;margin:0 !important;border-radius:22px !important;overflow:hidden !important;display:flex !important;flex-direction:column !important;}
+/* (Item 6, the 390 header's label treatment, is the plus seat's v14 —
+   held to file after this seam; no competing header rule lives here.
+   This seam only guarantees the COMPOSE pill's own box fits its cell so
+   the tap target is the pill itself.) */
+@media (max-width:640px){
+  #ovSecondRow .ml-compose-top{min-width:0 !important;max-width:100% !important;}
+}
+/* 5/6 ─ ITEMS 7 + 8: measured on this build, not patched with more CSS.
+   Item 7: the build already carries width:fit-content + max-width:88%
+   on the bubbles (#nmReader #nmMsgList .nm-bubble, v11 seam) and the
+   list is a flex column under this seam's earlier draft — the boards
+   still measured full list width at 390 (291-292px), because a board's
+   fit-content is driven by its widest row (the meta row: orb + long
+   alias + time + buttons) and, for the example boards, by rows inside
+   the .pres-mock wrapper. A further speculative layer would be
+   accumulation, not a cure — see EXAMPLE-TRAP-FIX.md.
+   Item 8: the stamp's container was already widened by the v13 seam
+   (.nm-reader-head > div:has(.fx15-head-lines) takes a full row); on
+   v13 the unit measures 292px wide in its two-group phone form (date
+   row + time row, the same form the Hub itself shows at 390) with no
+   mid-unit crush. The unit itself is never touched. */
+</style>
+<script id="trap-fix-js">
+(function(){
+'use strict';
+/* EXAMPLE-TRAP + COMPOSE-OPENS GUARD (2026-12-04).
+   THE TRAP, proven on live v11 at citizen seats: the DM model loads ONCE
+   at init (nmLoadDMs inside nmInit). When that single read loses its
+   race — the sealed session not yet ready, its error branch stores an
+   empty model — nothing in the build ever reads again. The auto-open
+   still opens the newest thread, the reader renders it from the empty
+   model ("No messages yet"), the presentation sweep paints the Naya
+   example over it, and the v11 guard re-opens the same empty render
+   forever: example standing, real thread unreachable, composer below
+   the fold. Shawn's seat, exactly.
+   THE CURE uses the build's own exported door (NayaMsgRebuild.loadDMs +
+   refresh — the same pair the send path uses after a successful send):
+   when the trap's signature is present AND the citizen's own message
+   metadata proves the open thread holds messages, reload the model and
+   re-render, throttled, until the real boards paint. Metadata reads
+   carry thread ids, aliases and timestamps only — never a body.
+   THREE MORE JOBS: the self-thread retarget (a citizen whose first
+   people card is their own card lands in a thread with themselves —
+   send them to their most recent real conversation instead); the
+   nothing-selected backstop; the COMPOSE assurance (a COMPOSE tap that
+   produces no in-frame composer is re-driven through the build's own
+   tempo switch + button); and the rate-out plant (the elite sweep seats
+   Rate the Intelligence into the letter reader — plant its own
+   already-rated marker into every reader the moment it renders, so it
+   never seats at all, and strip any slot on sight). */
+var S = { userPicked:false, lastReload:0, reloads:0, reloadKey:'', meta:null, metaAt:0, composeTries:0, log:[] };
+function slog(msg){ try { S.log.push(new Date().toISOString().slice(11, 19) + ' ' + msg); if (S.log.length > 60) S.log.shift(); } catch(e){} }
+document.addEventListener('click', function(ev){
+  var t = ev.target && ev.target.closest ? ev.target.closest('[data-pc-act],[data-nm-dm],[data-nm-mail],[data-nm-conv],[data-nm-person]') : null;
+  if (t) S.userPicked = true;
+}, true);
+document.addEventListener('click', function(ev){
+  var t = ev.target && ev.target.closest ? ev.target.closest('.ml-compose-top') : null;
+  if (t) setTimeout(ensureCompose, 700);
+}, true);
+function composerInFrame(){
+  var m = document.querySelector('.ml-overlay .ml-modal.mlx');
+  if (!m) return false;
+  var r = m.getBoundingClientRect();
+  return r.height > 120 && r.top >= -4 && r.bottom <= window.innerHeight + 4;
+}
+function reseatOverlay(){
+  /* fx15 seats the compose overlay inside the open letter's board, where
+     position:fixed anchors to that board (a transformed ancestor) — the
+     card lands off-centre with its head above the frame. The overlay's
+     birth parent is the stage; put it back whenever it is found inside
+     the reader, so the fixed overlay anchors to the frame itself. */
+  var ov = document.querySelector('.ml-overlay.fx15-in-viewer');
+  var stage = document.querySelector('.mail-stage');
+  if (ov && stage && ov.parentNode !== stage){ try { stage.appendChild(ov); slog('overlay reseated to stage'); } catch(e){} }
+}
+function ensureCompose(){
+  reseatOverlay();
+  if (composerInFrame()) { S.composeTries = 0; return; }
+  if (S.composeTries >= 3) return;
+  S.composeTries++;
+  var tb = document.querySelector('.nm-toggle-btn[data-tempo="mail"]');
+  if (tb && tb.getAttribute('aria-pressed') !== 'true') tb.click();
+  setTimeout(function(){
+    if (composerInFrame()) return;
+    var c = document.querySelector('.ml-compose-top');
+    if (c) c.click();
+    setTimeout(ensureCompose, 800);
+  }, 550);
+}
+function sb(){ return window.__eliteSB; }
+function tok(){ try { return window.__eliteAuthToken(); } catch(e){ return null; } }
+function meAlias(){ try { return String(window.__eliteSessionAlias() || '').toLowerCase(); } catch(e){ return ''; } }
+function fetchMeta(cb){
+  var now = Date.now();
+  if (S.meta && now - S.metaAt < 8000) { cb(S.meta); return; }
+  var B = sb(), t = tok(), me = meAlias();
+  if (!B || !t || !me) { cb(null); return; }
+  fetch(B.url + '/rest/v1/messenger_messages?select=thread_id,from_alias,to_alias,sent_at&order=sent_at.desc&limit=200',
+    { headers:{ apikey:B.anon, Authorization:'Bearer ' + t } })
+    .then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(rows){
+      if (!rows) { cb(null); return; }
+      var withMsgs = {}, recent = '';
+      rows.forEach(function(rw){
+        var other = (rw.from_alias === me) ? rw.to_alias : (rw.to_alias === me) ? rw.from_alias : '';
+        if (!other || other === me) return;
+        withMsgs[String(other).toLowerCase()] = true;
+        if (!recent) recent = String(other).toLowerCase();
+      });
+      S.meta = { me:me, withMsgs:withMsgs, recent:recent };
+      S.metaAt = Date.now();
+      cb(S.meta);
+    })
+    .catch(function(){ cb(null); });
+}
+function clickDoor(alias){
+  var low = String(alias || '').toLowerCase();
+  if (!low) return false;
+  function trig(el){ if (!el) return false; try { el.dispatchEvent(new MouseEvent('click', { bubbles:true, cancelable:true, view:window })); } catch(e){} try { el.click(); } catch(e){} return true; }
+  var cardBtn = null;
+  document.querySelectorAll('#nmLikeMindsList [data-pc-act="chat"]').forEach(function(b){
+    var a = (b.getAttribute('data-pc-alias') || '').toLowerCase();
+    if (a === low && !cardBtn) cardBtn = b;
+  });
+  if (cardBtn) return trig(cardBtn);
+  var person = null;
+  document.querySelectorAll('#nmConvList [data-nm-person], .nm-people-list [data-nm-person]').forEach(function(el){
+    if (!person && (el.getAttribute('data-nm-person') || '').toLowerCase() === low) person = el;
+  });
+  if (person) return trig(person);
+  return false;
+}
+function firstNonSelfCard(me){
+  var out = '';
+  document.querySelectorAll('#nmLikeMindsList [data-pc-act="chat"]').forEach(function(b){
+    var a = (b.getAttribute('data-pc-alias') || '').toLowerCase();
+    if (!out && a && a !== me) out = a;
+  });
+  return out;
+}
+function reload(person){
+  var now = Date.now();
+  if (S.reloadKey !== person) { S.reloadKey = person; S.reloads = 0; }
+  if (S.reloads >= 8 || now - S.lastReload < 6000) return;
+  var ta = document.getElementById('nmMsgBody');
+  if (ta && document.activeElement === ta && (ta.value || '').length) return;
+  var R = window.NayaMsgRebuild;
+  if (!R || typeof R.loadDMs !== 'function' || typeof R.refresh !== 'function') return;
+  S.lastReload = now; S.reloads++;
+  slog('reload #' + S.reloads + ' for ' + person);
+  try { R.loadDMs().then(function(c){ slog('loadDMs resolved, convs=' + (c ? c.length : '?')); try { R.refresh(); } catch(e){ slog('refresh threw ' + e.message); } }, function(e){ slog('loadDMs REJECTED ' + (e && e.message)); }); } catch(e){ slog('loadDMs threw ' + e.message); }
+}
+function ratePlant(){
+  document.querySelectorAll('.ml-read, .gboard-note.nm-bubble').forEach(function(host){
+    if (!host.querySelector('[data-elite-rate]') && host.children.length){
+      var g = document.createElement('span');
+      g.setAttribute('data-elite-rate', '1');
+      g.className = 'fx-trap-guard';
+      g.style.display = 'none';
+      host.appendChild(g);
+    }
+  });
+  document.querySelectorAll('.elite-rate-slot').forEach(function(el){ if (el.parentNode) el.parentNode.removeChild(el); });
+}
+function tick(){
+  reseatOverlay();
+  ratePlant();
+  var view = document.getElementById('nmMsgView');
+  var list = document.getElementById('nmMsgList');
+  if (!view || !list || view.hidden) return;
+  var mockEl = list.querySelector('.pres-mock');
+  /* the example's own boards carry .nm-bubble too — real boards are the
+     ones NOT inside the example wrapper */
+  var real = 0;
+  list.querySelectorAll('.nm-bubble').forEach(function(b){ if (!b.closest('.pres-mock')) real++; });
+  if (real > 0){
+    if (mockEl && mockEl.parentNode) mockEl.parentNode.removeChild(mockEl);
+    S.reloads = 0;
+    return;
+  }
+  var orb = document.querySelector('#nmReader .nm-orb[data-fx2-card]');
+  var person = orb ? (orb.getAttribute('data-fx2-card') || '').toLowerCase() : '';
+  if (person && !mockEl) return;
+  fetchMeta(function(meta){
+    if (!meta) { slog('tick: meta unavailable (person=' + (person || '-') + ' mock=' + !!mockEl + ')'); return; }
+    slog('tick: person=' + (person || '-') + ' mock=' + !!mockEl + ' withMsgs=' + Object.keys(meta.withMsgs).length + ' recent=' + (meta.recent || '-'));
+    if (person && person === meta.me){
+      if (S.userPicked) return;
+      if (meta.recent) clickDoor(meta.recent);
+      else { var fc = firstNonSelfCard(meta.me); if (fc) clickDoor(fc); }
+      return;
+    }
+    if (person){
+      if (meta.withMsgs[person]) reload(person);
+      return;
+    }
+    var pickState = !!document.querySelector('#nmReader .nm-note');
+    if (!S.userPicked && pickState && meta.recent) clickDoor(meta.recent);
+  });
+}
+setInterval(tick, 2400);
+setTimeout(tick, 2500);
+window.__trapFix = { tick: tick, ensureCompose: ensureCompose, state: S };
+})();
+</script>
+
 </body></html>
