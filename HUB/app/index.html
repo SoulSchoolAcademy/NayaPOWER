@@ -24467,5 +24467,81 @@ try{
 })();
 </script>
 
+<!-- hub-boardpres-20261204-C: CORNER-N TRUTH + PHONE STRIP SLIM (fix round
+     on unit B, from the maker's own rendered proof):
+     (1) Unit B's clone could be taken from the builder's pre-swap jewel
+     (orb orb--sm) before the page's own seam seats the Official N
+     (orb nb-official ib-card-orb2) — that clone is NOT the real N
+     construction and its glyph renders dark. This unit upgrades any
+     seated corner orb that is not nb-official: it re-clones from the
+     board's genuine .ib-card-orb2 the moment that orb exists, keeping
+     the ib-card-orb2 class so corr4's white-glyph rule applies. The
+     fallback builds the same construction the page's own swap seam
+     builds (nb-official + fillOrb).
+     (2) At phone width the stamp wrapped to three lines (136px strip):
+     the strip's digit tiles slim inside the strip only at <=640px
+     (digit tiles keep their own scale per Design Laws §2.3 — they are
+     numbers, not text) and the year-group margins tighten, so the
+     strip reads in two lines. -->
+<style id="hub-boardpres-20261204-C-css">
+  @media (max-width:640px){
+    .intel-board .ib-blocktop .ib-dtile{ width:20px; border-radius:6px; }
+    .intel-board .ib-blocktop .ib-dtile .ib-dnum{ height:23px; line-height:23px; font-size:15px; }
+    .intel-board .ib-blocktop .ib-dtile .ib-dcap{ height:4px; }
+    .intel-board .ib-blocktop .ib-dtiles{ gap:3px; }
+    .intel-board .ib-blocktop .ib-stamp .hc-dg2{ margin-left:5px !important; margin-right:5px !important; }
+    .intel-board .ib-blocktop .ib-stamp{ column-gap:7px; }
+  }
+</style>
+<script id="hub-boardpres-20261204-C">
+(function(){
+  "use strict";
+  function officialOrb(board, existing){
+    var src = board.querySelector('.ib-blocktop .ib-card-orb2');
+    var orb = null;
+    if (src){
+      orb = src.cloneNode(true);
+      orb.removeAttribute('id');
+    } else if (typeof fillOrb === 'function'){
+      orb = document.createElement('span');
+      orb.className = 'orb nb-official ib-card-orb2';
+      orb.setAttribute('aria-hidden', 'true');
+      try{ fillOrb(orb, '<span></span>'); }catch(e){}
+    }
+    if (!orb) return;
+    orb.classList.add('bp-nut-orb');
+    orb.style.removeProperty('animation');
+    orb.style.removeProperty('animation-delay');
+    orb.style.setProperty('--s', '30px');
+    if (existing) existing.replaceWith(orb);
+    else {
+      var head = board.querySelector('.nutshell-board .gboard-head');
+      if (head) head.appendChild(orb);
+    }
+  }
+  function run(){
+    document.querySelectorAll('article.intel-board').forEach(function(board){
+      var seated = board.querySelector('.bp-nut-orb');
+      if (seated && seated.classList.contains('nb-official')) return;
+      /* only upgrade when the genuine source (or fillOrb) is available;
+         unit B's early clone stands until then */
+      if (board.querySelector('.ib-blocktop .ib-card-orb2') || typeof fillOrb === 'function'){
+        officialOrb(board, seated);
+      }
+    });
+  }
+  window.__boardPresC = run;
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+  [400, 1200, 2600, 5000, 9000, 15000].forEach(function(t){ setTimeout(run, t); });
+  var pending = null;
+  try{
+    new MutationObserver(function(){
+      if (pending) return;
+      pending = setTimeout(function(){ pending = null; run(); }, 400);
+    }).observe(document.documentElement, { childList:true, subtree:true });
+  }catch(e){}
+})();
+</script>
+
 </body>
 </html>
