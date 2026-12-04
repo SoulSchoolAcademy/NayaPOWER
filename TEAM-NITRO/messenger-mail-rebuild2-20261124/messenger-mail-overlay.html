@@ -15360,6 +15360,8 @@ document.addEventListener('click', function(ev){
 /* 1 ─ the frame */
 html,body{height:100% !important;}
 body{display:flex !important;flex-direction:column !important;height:100dvh !important;max-height:100dvh !important;overflow:hidden !important;}
+body>*{flex-shrink:0 !important;}
+body>.btnset#app{flex-shrink:1 !important;}
 .btnset#app{flex:1 1 auto !important;min-height:0 !important;display:flex !important;flex-direction:column !important;overflow:hidden !important;}
 .mail-stage{flex:1 1 auto !important;min-height:0 !important;display:flex !important;flex-direction:column !important;overflow:hidden !important;
   padding-bottom:calc(108px + env(safe-area-inset-bottom,0px)) !important;}
@@ -15389,7 +15391,7 @@ body{display:flex !important;flex-direction:column !important;height:100dvh !imp
    sit bounded beneath it inside the same frame (never a 2,300px column
    above the conversation) */
 @media (max-width:900px){
-  .nm-msg-panes{grid-template-rows:minmax(0,1fr) minmax(0,32dvh) !important;}
+  .nm-msg-panes{grid-template-rows:minmax(0,1fr) minmax(0,25dvh) !important;}
   .nm-msg-panes>.nm-pane:not(.nm-rail){order:1 !important;}
   .nm-msg-panes>.nm-pane.nm-rail{order:2 !important;}
 }
