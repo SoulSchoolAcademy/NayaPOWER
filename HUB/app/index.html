@@ -23859,5 +23859,68 @@ try{
 })();
 </script>
 
+<style id="hub-corr2-20261203-css">
+/* ═══ HUB CORRECTION v2 2026-12-03 — Job 5 refinement (Shawn 19:38 MST):
+   the Feed dropdown rows take the SIDEBAR MENU construction — the Set's
+   .nav-row surface declarations verbatim (the units the screenshot round
+   rebuilt the sidebar from), re-scoped over the v1 row styles. The ball
+   inside each row is a real .ball element (JS swap), styled by the page's
+   own .nav-row .ball rules — marbleflow and all. ═══ */
+#hcFeedMenu button.hc-fm-row{display:flex;align-items:center;justify-content:flex-start;gap:10px;width:100%;padding:10px 16px 10px 10px;margin:0 0 8px;min-height:52px;position:relative;overflow:hidden;font-family:inherit;font-size:17px;font-weight:800;letter-spacing:.04em;color:#fff;cursor:pointer;text-align:left;text-shadow:0 2px 0 rgba(0,0,0,.85);background:linear-gradient(180deg, color-mix(in srgb,var(--c) 26%, #0a0a0e 74%) 0%, #0c0c10 55%, #050607 100%);border:1.5px solid var(--c);border-radius:16px;box-shadow:0 10px 20px rgba(0,0,0,.84), 0 14px 20px -10px var(--cg), inset 0 1px 0 rgba(255,255,255,.20), inset 0 -6px 12px rgba(0,0,0,.55);transition:transform .38s cubic-bezier(.34,1.56,.64,1), box-shadow .3s ease, background .25s ease}
+#hcFeedMenu button.hc-fm-row:last-child{margin-bottom:0}
+</style>
+<script id="hub-corr2-20261203">
+(function(){
+'use strict';
+function ls(k){ try{ return localStorage.getItem(k)||''; }catch(e){ return ''; } }
+function alias(){ return ls('nayanet_smart_alias'); }
+function ambURL(){ var a=alias(); return a? 'https://'+encodeURIComponent(a)+'.nayanet.app' : null; }
+
+/* ── pinned map (Shawn 19:40 MST): Naya Power → the citizen's ambassador
+   URL (their Smart Link, <alias>.nayanet.app — the Hub Dashboard's own
+   definition); Share → share that ambassador link outward. ── */
+document.addEventListener('click', function(ev){
+  var amb = ambURL(); if(!amb) return;
+  if(ev.target.closest('#joinbtn')){
+    ev.preventDefault(); ev.stopImmediatePropagation();
+    window.location.href = amb; return;
+  }
+  if(ev.target.closest('#sharebtn')){
+    ev.preventDefault(); ev.stopImmediatePropagation();
+    if(navigator.share){ navigator.share({title:'Naya Power', text:'Join me on NayaNET — my ambassador link:', url:amb}).catch(function(){}); }
+    else if(navigator.clipboard){
+      try{ navigator.clipboard.writeText(amb).catch(function(){}); }catch(e){}
+      if(typeof uhOverlay==='function'){ try{ uhOverlay('Share Naya Power','<p>Your ambassador link is copied — share it anywhere:<br><strong style="color:#fff">'+amb+'</strong></p>'); }catch(e){} }
+    }
+  }
+}, true);
+
+/* ── Feed dropdown rows → real sidebar-menu units: .nav-row + .ball with
+   .marbleflow, in each view's colour (Personal purple · Business canyon
+   blue · Worlds gold — the sidebar dropdown's own colours). ── */
+var VIEWS=[['Personal','#7d00e6','rgba(125,0,230,.55)','P'],['Business','#0f52ba','rgba(15,82,186,.55)','B'],['Worlds','#d4a017','rgba(212,160,23,.55)','W']];
+function dressMenu(){
+  var menu=document.getElementById('hcFeedMenu'); if(!menu) return;
+  menu.querySelectorAll('.hc-fm-row').forEach(function(row, i){
+    var v=VIEWS[i]; if(!v) return;
+    row.classList.add('nav-row');
+    row.style.setProperty('--c', v[1]); row.style.setProperty('--cg', v[2]);
+    var old=row.querySelector('.hc-fm-ball');
+    if(old && !row.querySelector('.ball')){
+      var ball=document.createElement('span'); ball.className='ball'; ball.setAttribute('aria-hidden','true');
+      ball.style.setProperty('--s','36px'); ball.style.setProperty('--c', v[1]); ball.style.setProperty('--cg', v[2]);
+      ball.innerHTML='<span class="marbleflow"></span>'+v[3];
+      row.replaceChild(ball, old);
+    }
+  });
+}
+try{
+  var mo=new MutationObserver(function(){ dressMenu(); });
+  mo.observe(document.body, {childList:true, subtree:true});
+}catch(e){}
+[500,1500,3000].forEach(function(t){ setTimeout(dressMenu, t); });
+})();
+</script>
+
 </body>
 </html>
