@@ -14671,6 +14671,9 @@ button::after,.nm-btn::after{display:none!important;animation:none!important}
       linear-gradient(145deg,#383b41 0%,#2a2c30 28%,#202126 52%,#151619 78%,#0a0b0d 100%)!important}
 /* D7 — the reader sits IN its grid column: no takeover overlap, no clipped rail */
 .mail-stage .ml-panes>.ml-read.gboard-note{width:auto!important;margin-left:0!important;left:auto!important}
+/* D7b — grid children may shrink: the reader's min-content must not push the
+   1fr track past the frame (the board was still clipped at the right edge) */
+.mail-stage .ml-panes>*{min-width:0!important}
 /* D9 — machine format bookkeeping off the citizen's surface */
 .fmt-kind{display:none!important}
 .fmt-head>.ball.dot{display:none!important}
@@ -14687,6 +14690,7 @@ button::after,.nm-btn::after{display:none!important;animation:none!important}
   .mail-stage .ml-rail .ml-folder{flex:1 1 44%;width:auto!important;min-height:52px;padding:8px 12px;border-radius:999px}
   .ml-filters{flex-wrap:wrap!important}
   #nmThreadSearch{min-width:0!important}
+  .ml-list input[type="text"]{min-width:0!important;flex:1 1 auto!important}
   .mlx .ml-mode{flex:1 1 auto;min-width:max-content}
 }
 
