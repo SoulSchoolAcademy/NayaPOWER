@@ -24317,5 +24317,74 @@ try{
 })();
 </script>
 
+<!-- hub-boardpres-20261204-A: DUPLICATE HOOK OUT + THE HOOK AS A CENTRED QUOTE
+     (Shawn 2026-12-04 ~08:52-08:56 MST, on the SN-2086 board):
+     ROOT (proven live, probe-live1/2): every board carried TWO identical
+     .hc-sub elements. corr4 (hub-corr4-20261203) and the refine seam's
+     subtitle watchdog both create the sub from the same two sources; both
+     creators guard on .hc-head ONLY, but sweepSub RELOCATES the sub out of
+     .hc-head into .hc-back — so the second creator to resolve sees "no sub
+     in head" and appends another, which is then swept beside the first.
+     The stored note is untouched; this is a render-path dedupe: exactly
+     ONE .hc-sub survives per board (the first), re-checked on mutation so
+     a late fetch can never re-double it. The surviving hook renders as
+     Shawn ruled: a clean CENTRED quote in quotation marks, full width of
+     the backboard, directly under the headline. Quotes are presentation
+     (CSS), added once; any surrounding quotes already in the text are
+     stripped by the seam so they never double. No hook = no element =
+     nothing renders (the creators already behave that way; the seam
+     creates nothing). -->
+<style id="hub-boardpres-20261204-A-css">
+  .hc-back > .hc-sub, .hc-head .hc-sub{
+    text-align:center !important;
+    font-family:"Marcellus",Georgia,serif;
+    font-size:19px; line-height:1.5; color:#fff;
+    text-shadow:none !important;
+    margin-top:2px; padding:0 26px;
+  }
+  .hc-back > .hc-sub::before, .hc-head .hc-sub::before{ content:"\201C"; }
+  .hc-back > .hc-sub::after, .hc-head .hc-sub::after{ content:"\201D"; }
+  @media (max-width:640px){
+    .hc-back > .hc-sub, .hc-head .hc-sub{ padding:0 10px; }
+  }
+</style>
+<script id="hub-boardpres-20261204-A">
+(function(){
+  "use strict";
+  function dedupeBoard(board){
+    var subs = board.querySelectorAll('.hc-sub');
+    if (subs.length > 1){
+      for (var i = 1; i < subs.length; i++) subs[i].remove();
+      subs = board.querySelectorAll('.hc-sub');
+    }
+    var sub = subs[0] || null;
+    if (sub && !sub.dataset.bpQuoted){
+      sub.dataset.bpQuoted = '1';
+      var t = (sub.textContent || '').trim()
+        .replace(/^[\u201C\u201D"']+\s*/, '').replace(/\s*[\u201C\u201D"']+$/, '').trim();
+      if (t && t !== sub.textContent) sub.textContent = t;
+    }
+    /* the same hook must not also stand inside the date strip: when the
+       backboard hook exists, the blocktop's own .ib-subtitle is the same
+       words a second time — out. (No hc-sub = the ib-subtitle is the
+       board's only hook and stays.) */
+    if (sub){
+      board.querySelectorAll('.ib-blocktop .ib-subtitle').forEach(function(s){ s.remove(); });
+    }
+  }
+  function run(){ document.querySelectorAll('article.intel-board').forEach(dedupeBoard); }
+  window.__boardPresA = run;
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+  [400, 1200, 2600, 5000, 9000].forEach(function(t){ setTimeout(run, t); });
+  var pending = null;
+  try{
+    new MutationObserver(function(){
+      if (pending) return;
+      pending = setTimeout(function(){ pending = null; run(); }, 400);
+    }).observe(document.documentElement, { childList:true, subtree:true });
+  }catch(e){}
+})();
+</script>
+
 </body>
 </html>
