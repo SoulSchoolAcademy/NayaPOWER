@@ -23931,5 +23931,84 @@ try{
 @media(max-width:640px){.ib-blocktop .board-top-actions{margin-right:8px}}
 </style>
 
+<!-- hub-corr4-20261203: BOARD HEADER COMPOSITION (Shawn 2026-12-03 20:10-20:14 MST) —
+     headline featured TOP LEFT with the note's own subtitle under it (from NayaBakedNotes,
+     the data the board was baked from; nothing invented) · date/time STAY CENTRED to the
+     orb with the date group, year group and time spaced as separate groups · the date is
+     stripped out of headline text (it lives once, in the centred date line) · the board's
+     centre orb letter renders WHITE (root cause: board orbs render only the black groove
+     copy (the nb-official glyph ::before, painted opaque black) — the renderer never seats
+     a letter span in board glyphs) · Create World / Pin / Save pills a little SMALLER
+     (the inward seating is seam hub-corr3; the shrink is height/padding/jewel only —
+     the pill label keeps its lawful size per the 25/19/17 text law). Mobile stacks:
+     headline block leads, date/time centred under it. -->
+<style id="hub-corr4-20261203-css">
+  .ib-blocktop{display:grid !important;grid-template-columns:1fr auto 1fr;align-items:start}
+  .hc-head{grid-column:1;min-width:0;text-align:left;padding:4px 10px 0 2px}
+  .hc-head .ib-title-link{display:block;text-decoration:none}
+  .hc-head .ib-title{margin:0;text-align:left}
+  .hc-sub{margin-top:5px;font-size:17px;line-height:1.45;color:#fff;text-align:left}
+  .ib-blocktop .ib-identity{grid-column:2}
+  .ib-stamp .hc-dg2{margin-left:11px !important;margin-right:11px !important}
+  .intel-board .ib-card-orb2 .glyph::before,
+  .intel-board .ib-card-orb .glyph::before{color:#fff !important}
+  .intel-board .ib-card-orb2 .n-letter,
+  .intel-board .ib-card-orb .n-letter{color:#fff !important;-webkit-text-fill-color:#fff !important;background:none !important;-webkit-background-clip:initial !important}
+  .board-top-actions{gap:7px !important}
+  .board-top-actions .set-hpill{height:31px !important;padding:0 11px !important;gap:6px !important}
+  .board-top-actions .set-hpill .jwrap{width:27px !important;height:27px !important}
+  @media (max-width:640px){
+    .ib-blocktop{grid-template-columns:1fr;justify-items:center}
+    .hc-head{grid-column:1;text-align:center;padding:2px 4px 0}
+    .hc-head .ib-title{text-align:center}
+    .hc-sub{text-align:center}
+    .ib-blocktop .ib-identity{grid-column:1}
+  }
+</style>
+<script id="hub-corr4-20261203">
+(function(){
+  "use strict";
+  function stripDate(t){
+    return t.replace(/\s*[\u2014\u2013-]\s*\d{4}-\d{2}-\d{2}\s*$/,'')
+            .replace(/\s*[\u2014\u2013-]\s*\d{1,2}\/\d{1,2}\/\d{4}\s*$/,'').trim();
+  }
+  function noteFor(link){
+    try{
+      var href = link.getAttribute('href')||'';
+      var m = href.match(/sn(\d+)/i); if(!m) return null;
+      var arr = window.NayaBakedNotes; if(!arr) return null;
+      var list = Array.isArray(arr) ? arr : (arr.notes||[]);
+      var num = m[1];
+      for (var i=0;i<list.length;i++){ var id=String(list[i].id||''); if (id.replace(/\D/g,'').endsWith(num)) return list[i]; }
+    }catch(e){}
+    return null;
+  }
+  function compose(top){
+    var idn = top.querySelector('.ib-identity'); if(!idn) return;
+    var link = top.querySelector('.ib-title-link');
+    if (link && !top.querySelector('.hc-head')){
+      var head = document.createElement('div'); head.className='hc-head';
+      top.insertBefore(head, top.firstChild);
+      head.appendChild(link);
+      var title = link.querySelector('.ib-title');
+      if (title){ var clean = stripDate(title.textContent||''); if (clean && clean !== title.textContent) title.textContent = clean; }
+      var note = noteFor(link);
+      if (note && note.subtitle && String(note.subtitle).trim()){
+        var sub = document.createElement('div'); sub.className='hc-sub'; sub.textContent = String(note.subtitle).trim();
+        head.appendChild(sub);
+      }
+    }
+    var groups = top.querySelectorAll('.ib-stamp .ib-dtiles');
+    if (groups.length >= 2){ groups[1].classList.add('hc-dg2'); }
+    top.querySelectorAll('.ib-card-orb2 .core-shade, .ib-card-orb .core-shade').forEach(function(s){ s.remove(); });
+  }
+  function run(){ document.querySelectorAll('.ib-blocktop').forEach(compose); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+  var t=null;
+  new MutationObserver(function(){ if(t) return; t=setTimeout(function(){ t=null; run(); }, 500); })
+    .observe(document.documentElement, { childList:true, subtree:true });
+})();
+</script>
+
 </body>
 </html>
