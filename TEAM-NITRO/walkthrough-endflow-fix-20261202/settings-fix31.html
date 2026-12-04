@@ -4502,9 +4502,9 @@ function fx15InitialColour(ch){
   var PROMISE = ['Read your identity and your four pages.', 'Read your own notes and pages.', 'Create notes for you, quick or smart.', 'See when your AI last used the connection.', 'Nothing else. No mail.'];
   function buildBoard() {
     var home = document.getElementById('view-home');
-    if (!home || document.getElementById('fx33-connect-ai')) return false;
+    if (!home || document.getElementById('fx33-board')) return false;
     ensureStyle();
-    var board = document.createElement('div'); board.id = 'fx33-connect-ai';
+    var board = document.createElement('div'); board.id = 'fx33-board';
     var layer = document.createElement('div'); layer.className = 'ib-layer'; layer.style.setProperty('--lc', '#f4efff');
     var body = document.createElement('div'); body.className = 'ib-layer-body';
     body.style.cssText = 'padding:16px 18px;display:flex;flex-direction:column;gap:12px;width:100%;box-sizing:border-box';
