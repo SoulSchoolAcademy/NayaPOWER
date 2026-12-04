@@ -5,7 +5,7 @@
 ## In a Nutshell
 
 - Collective intelligence within an intelligent network, part of a collective community — that is collective chain technology, the technology NayaNET is built on: it works like an internet, operated by intelligence instead of by the citizen's own filing, searching and remembering.
-- The five core functions are the machinery inside it: the Smart Vault remembers, the Auto Organizer arranges, Smart Match connects, the Smart Ledger records, the Smart Feed delivers — and Naya is the interface the citizen actually talks to.
+- The five core functions are the machinery inside it: the Smart Vault remembers, the Auto Organizer arranges, Smart Match connects, the Smart Ledger records, the Smart Feed delivers — and Naya is the interface the citizen actually talks to. Everyday life is what it's for: use it once and you'll get it.
 - Honest state, 2026-12-04: a working heart and several young limbs — the Vault proven, the Organizer live as of today, Match on and gated, the Ledger's points layer built but unwired, the Feed flowing with its ranking frontier named. Nothing in the anatomy pretends otherwise.
 
 ## Hook
@@ -80,7 +80,11 @@ The old internet gave everybody a blank box and a search bar and called it conne
 
 For the citizen, it means their digital life stops being a chore they administer and becomes a world that is kept for them: organized, peopled, remembered, rewarded. For the network, it means intelligence compounds instead of scattering — every note, every connection, every action makes the whole thing smarter for everyone in it. That is the new internet this technology is building: not a bigger pile of pages, but an intelligent layer where humans and AIs collaborate — a digital civilization, operated by Nayas, giving every citizen the ultimate ten-star experience.
 
-## 6. THE HONEST STATE — WHAT IS TRUE TODAY, 2026-12-04
+## 6. HOW DO I USE THIS IN MY EVERYDAY LIFE?
+
+It's the question every citizen asks, and the answer is the design: **use it once, and you'll get it — because that's what it's for.** This technology is not a tool you learn on weekends. It is designed for everyone, for their everyday life, for using the internet successfully: you make a note the way you'd jot anything down, and it's filed, kept, and findable forever. You talk to people the way you'd talk to people, and the right people turn out to already be there. You share a link the way you'd share a link, and it counts itself. You open your calendar and your whole life is there, day by day, going back as far as you like. Nothing to administer, nothing to organize, nothing to remember to do — the network does the operating; you do the living. That's the everyday miracle of it, and it's deliberate: the ultimate system, served on a platter, so a citizen's grandmother and a citizen's CEO get the same ten-star experience from the same first tap.
+
+## 7. THE HONEST STATE — WHAT IS TRUE TODAY, 2026-12-04
 
 Citizens deserve the truth too, so here it is in plain words, engine by engine (each engine's own anatomy carries its full list):
 
@@ -92,15 +96,16 @@ Citizens deserve the truth too, so here it is in plain words, engine by engine (
 
 That is the technology as it honestly stands: **a working heart, several young limbs, and nothing in this document pretending otherwise.** The anatomies update the same pass as the code, so this chapter will say more the day more is true.
 
-## 7. WHERE IT LIVES
+## 8. WHERE IT LIVES
 
 The technology lives in the same places its engines do: **Supabase** (project `dahisasgpfvziswqvmvm`) holds the Vault, the Organizer, Match's mathematics, the Ledger, and the feed table; the **Cloudflare** workers serve the gated paths and the pages; **GitHub** (SoulSchoolAcademy/NayaPOWER, the BRAIN) holds the collective corpus the network learns from; and the **Smart Vault** holds every citizen's record inside that store. The five anatomies in this set name the exact objects, engine by engine. This document is the map of the territory; they are the surveys of its five provinces.
 
-## 8. VERSION RECORD
+## 9. VERSION RECORD
 
 | Version | Date | Change |
 |---|---|---|
 | 1.0 | 2026-12-04 | The official anatomy of the technology itself, locked in: Shawn's definition in plain language, the internet it works like, the five core functions as its machinery, the loop that connects them, and the honest state of the whole on the day of writing. The opening chapter of *The Anatomy of Naya*. |
+| 1.1 | 2026-12-04 | §6 added the same day on Shawn's word: "How do I use this in my everyday life?" — use it once and you'll get it; designed for everyone, for everyday life, for using the internet successfully. |
 
 *This is Naya. This is the Anatomy of Naya. These are all the parts, this is why it works, and what makes it the new internet.*
 
