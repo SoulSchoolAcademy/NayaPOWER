@@ -6854,7 +6854,7 @@ window.NayaLiveFeedConfig = { url: 'https://dahisasgpfvziswqvmvm.supabase.co', k
   try {
     if (typeof MutationObserver !== 'undefined') {
       var provObs = new MutationObserver(function(){ if (lastProvText) setProvenance(lastProvText); });
-      provObs.observe(document.documentElement, { childList: true, subtree: true, characterData: true });
+      provObs.observe(document.documentElement, { childList: true, subtree: true }); /* CURE 9 (2026-12-04): characterData channel OFF — this document-wide observer fired on every text change in the whole page; its job (re-apply the provenance line when its element appears or is emptied) is fully served by childList, since setting textContent replaces child nodes. */
     }
   } catch(e){}
   function nudgeRoom(){
@@ -22256,8 +22256,12 @@ a.open-link .ball.dot{margin-top:0}
       }
     }catch(e){}
   }
-  var t = setInterval(function(){ paint(); if(window.NayaLiveFeed && NayaLiveFeed.ok){ paint(); } }, 900);
-  setTimeout(function(){ clearInterval(t); paint(); }, 30000);
+  /* CURE 9 (2026-12-04): the 900ms paint INTERVAL is gone. paint() is a
+     full-document scan that mutates the DOM; firing it ~33x in the first
+     30s competed with the identity seams for the main thread on arrival.
+     Timed one-shot paints keep the cadence (early, feed-live, settle)
+     with no standing churn. */
+  [400, 1200, 2500, 5000, 9000, 16000, 30000].forEach(function(d){ setTimeout(function(){ paint(); if(window.NayaLiveFeed && NayaLiveFeed.ok){ paint(); } }, d); });
   /* PORTAL-JUMP CURE 1 (2026-12-04): the r83 paint observer on documentElement is
      DISCONNECTED. It ran paint() — a full-document scan that mutates the DOM — on
      EVERY mutation in the document, and its own mutations re-triggered it and every
