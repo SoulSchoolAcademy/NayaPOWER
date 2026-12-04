@@ -50,16 +50,18 @@ Smart Links is the network's bridge to the *rest* of the internet: everything a 
 - **Built and proven:** the tables (`smart_links`, `smart_link_daily_stats`) exist in the live store; clicks are counted per link per day (the Dashboard's own record shows 1,912 real counted clicks); the ambassador link is issued at name entry; the cover link buttons render as one uniform unit in their ruled row.
 - **Named break — FIXED TODAY, verified live by this lane:** the cause-and-effect audit of 2026-12-04 found that the walkthrough's Links step wrote a citizen's links into their **Vault** record but not into `smart_links`, so walk-entered links couldn't be counted. The wiring lane (`links-wiring-20261204`) landed the fix the same day, and this lane verified it against the live table: rows written **2026-12-04 17:13–17:14Z** by the lane's citizen (`linkwire20261204a`) and by an independent checker's walk citizen (`pkgchk20261204b-your-website` — the preset slot name, minted by pasting the URL in the walk, exactly as designed). **Walk-entered links are Smart Links now.**
 - **Not built:** per-day link stats inside the Calendar (Smart Stats only, today).
+- **Named remainders:** the route reconciler that mints Smart Link routes runs on a **hand-restart** today (it was dead from 2026-11-10 until the wiring lane restarted it and minted a 37-route backlog) — restoring its watchdog as a scheduled job is Shawn's authorization, still owed · clearing a link slot does not yet remove its `smart_links` row (deletion is Shawn's gate) · the claim worker's inline mint still fails on a stale secret — the system works via the reconciler, as designed.
 
 ## 5. WHERE IT LIVES
 
-Supabase project `dahisasgpfvziswqvmvm`: tables `smart_links` and `smart_link_daily_stats`; the citizen's Vault rows in `hub_smart_notes` (the walk's link answers, `-F-` link fields — the half of the wiring that exists today).
+Supabase project `dahisasgpfvziswqvmvm`: tables `smart_links` and `smart_link_daily_stats`; the citizen's Vault rows in `hub_smart_notes` (the walk's link answers, `-F-` link fields — since the 2026-12-04 wiring fix, a walk or Settings link save also projects into `smart_links`; both halves of the wiring exist).
 
 ## 6. VERSION RECORD
 
 | Version | Date | Change |
 |---|---|---|
 | 1.0 | 2026-12-04 | The official anatomy, locked in: any URL made countable; the ambassador link and the cover buttons as Smart Links by birth; the walk→`smart_links` break named with its fix lane in flight. |
+| 1.1 | 2026-12-04 | Accuracy corrections (Anatomy Scorecard lane): §5's stale "half of the wiring" line corrected (both halves exist since the wiring fix); §4 gains the named remainders the System Scorecard carries (reconciler hand-restart + watchdog authorization owed; slot-clear does not remove the row; inline mint's stale secret). |
 
 *Paste any URL. Get stats on any URL. Know, don't guess.*
 
