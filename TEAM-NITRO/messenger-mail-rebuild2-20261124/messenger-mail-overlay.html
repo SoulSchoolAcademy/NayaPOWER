@@ -15955,23 +15955,26 @@ body>.btnset#app{flex-shrink:1 !important;}
     }, true);
     plusMoved = true;
   }
-  /* The example conversation belongs to empty threads only. The
-     presentation sweep can paint it over a real thread when it samples
-     an empty frame mid-re-render; when the open thread is the very one
-     the citizen's own list proved has messages, one clean re-open
-     through the build's own door repaints the real boards. */
+  /* The example conversation belongs to empty threads only. The auto-open
+     can race the build's own load: the thread opens before its messages
+     reach the build's model, the stage paints empty, and the presentation
+     sweep fills the empty frame with the example. When the open thread is
+     the very one the citizen's own list proved has messages yet the stage
+     shows the example (or nothing), re-open it through the build's own
+     door on a slow cadence until the real boards paint — a late click is
+     the citizen's own action, and it always paints. The rescue stops the
+     moment real boards land or the citizen moves to another thread. */
   var mockFixAt = 0, mockFixCount = 0;
   function mockGuard(){
-    var mock = document.querySelector('#nmMsgList .pres-mock');
-    if (!mock){ mockFixCount = 0; return; }
-    var real = document.querySelectorAll('#nmMsgList .nm-bubble');
-    var hasReal = false;
-    real.forEach(function(b){ if (!b.closest('.pres-mock')) hasReal = true; });
-    if (hasReal){ mock.remove(); return; }
     var ao = window.__dvAutoOpen;
-    if (!ao || !ao.target || !ao.alias) return;
-    if (ao.alias() !== ao.target()) return;
-    if (mockFixCount >= 3 || Date.now() - mockFixAt < 5000) return;
+    var list = document.getElementById('nmMsgList');
+    if (!list || !ao || !ao.target || !ao.alias) return;
+    var mock = list.querySelector('.pres-mock');
+    var real = 0;
+    list.querySelectorAll('.nm-bubble').forEach(function(b){ if (!b.closest('.pres-mock')) real++; });
+    if (real > 0){ if (mock) mock.remove(); mockFixCount = 0; return; }
+    if (ao.alias() !== ao.target()){ mockFixCount = 0; return; }
+    if (mockFixCount >= 10 || Date.now() - mockFixAt < 6000) return;
     mockFixAt = Date.now(); mockFixCount++;
     ao.reopen();
   }
