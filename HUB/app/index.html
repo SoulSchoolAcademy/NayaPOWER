@@ -20618,10 +20618,11 @@ function boot(){
   rewireAbout();
   renderVaultNotes();
   seedFeed();
-  try{
-    var mo=new MutationObserver(function(){ rewireAbout(); seedFeed(); });
-    mo.observe(document.body, {childList:true, subtree:true});
-  }catch(e){}
+  /* PORTAL-JUMP CURE 6 (2026-12-04): the body-wide observer that re-ran
+     rewireAbout()+seedFeed() on EVERY mutation is DISCONNECTED — seedFeed
+     re-renders feed cards, whose own writes re-triggered it (stack-proven
+     feedCards cycle), saturating the main thread. boot()'s timed seedFeed
+     calls (1500/4000/9000ms) and the hashchange re-seed remain. */
   window.addEventListener('hashchange', function(){ setTimeout(seedFeed, 600); });
   setTimeout(seedFeed, 1500); setTimeout(seedFeed, 4000); setTimeout(seedFeed, 9000);
 }
