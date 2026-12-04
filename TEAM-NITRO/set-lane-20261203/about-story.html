@@ -4943,7 +4943,16 @@ window.__cloneReport = function () { return window.__cloneState; };
 </script>
 
 <script>
-/* SETFIX2 — FILL IT IN WHERE IT LIVES: EDIT-IN-PLACE ON ABOUT (Set lane round 3 follow-up, 2026-12-03).
+/* SETFIX2 v2 — FILL IT IN WHERE IT LIVES + THE GENERIC-INPUT RULE (Set lane, 2026-12-03).
+   v2 adds GENERICIZE (Shawn, ~17:53 MST): About is fed by each citizen's own
+   record, generically. The baked GROUPS content is an EXAMPLE only — the
+   moment a citizen's record is applied, every board the record does NOT
+   fill loses ALL example prose (a, b and every d layer) and shows the
+   honest empty state instead; a filled board keeps ONLY the citizen's
+   answer (a + the nutshell layer) — the example's editorial layers and
+   companion text never ride along. The cover saying (the motto slot) is
+   blanked when the citizen has no motto. No trace of the example may sit
+   in a real citizen's page as though it were theirs.
    Appended seam, in place: base = the live About clone bytes verbatim (with the
    SETFIX1 seam); strip this seam and that base returns byte for byte.
    SHAWN'S RULE (2026-12-03 ~16:20 MST): "Anything they didn't fill out in the
@@ -5044,6 +5053,27 @@ window.__cloneReport = function () { return window.__cloneState; };
       .catch(function () { done(false); });
   }
 
+  var EMPTY_TEXT = 'Not filled in yet.';
+  function genericize(m) {
+    try {
+      var filledWalk = (window.__cloneState && window.__cloneState.filled) || [];
+      CHAPTERS.forEach(function (field, i) {
+        var g = GROUPS[i]; if (!g) return;
+        if (state.filled[field]) { g.b = ''; if (g.d) g.d = g.d.slice(0, 1); }
+        else { g.a = EMPTY_TEXT; g.b = EMPTY_TEXT; g.d = []; }
+      });
+      var idG = GROUPS[GROUPS.length - 1];
+      if (idG) {
+        if (filledWalk.indexOf('identity') >= 0) { idG.b = ''; if (idG.d) idG.d = idG.d.slice(0, 1); }
+        else { idG.a = EMPTY_TEXT; idG.b = EMPTY_TEXT; idG.d = []; }
+      }
+      if (!(m && m.byWalk && m.byWalk[8])) {
+        var sy = document.querySelector('.cover-saying');
+        if (sy) sy.textContent = '';
+      }
+    } catch (e) {}
+  }
+
   function ensureStyle() {
     if (document.getElementById('setfix2-style')) return;
     var el = document.createElement('style'); el.id = 'setfix2-style';
@@ -5118,6 +5148,7 @@ window.__cloneReport = function () { return window.__cloneState; };
           state.applied = true; state.alias = String(alias || '').toLowerCase(); state.filled = computeFilled(m);
         }
       } catch (e) {}
+      try { genericize(m); if (typeof renderSlide === 'function') renderSlide(); } catch (e) {}
       try { injectSpots(); } catch (e) {}
       return r;
     };
