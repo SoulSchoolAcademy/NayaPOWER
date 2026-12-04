@@ -8510,7 +8510,7 @@ function HubView(params) {
     window.addEventListener('resize', function () { window.NayaHubSpy.update(); });
     window.addEventListener('hashchange', function () { setTimeout(function () { window.NayaHubSpy.update(); }, 60); });
     var app = document.getElementById('app');
-    if (app && window.MutationObserver) { new MutationObserver(function () { window.NayaHubSpy.update(); }).observe(app, { childList: true, subtree: true }); }
+    if (app && window.MutationObserver) { new MutationObserver(function () { onScroll(); }).observe(app, { childList: true, subtree: true }); } /* PORTAL-JUMP CURE 2 (2026-12-04): observer path throttled through the same rAF ticking flag as the scroll path */
     setTimeout(function () { window.NayaHubSpy.update(); }, 60);
   })();
 
