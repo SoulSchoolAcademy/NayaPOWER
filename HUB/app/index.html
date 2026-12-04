@@ -249,6 +249,7 @@ a { color: inherit; }
 /* CC-FIX 2026-12-04 (Shawn ~09:41 MST): the pale strip stuck at the right edge beside the Connect panel was the page scrollbar showing in the column the fixed rail cannot cover, plus the rail’s own pale scrollbar. The rail’s scrollbar is never drawn (the people list inside is the scroller); the list’s bar is slim and dark, inside the panel; and while the panel is open (not collapsed) the rail covers the edge column — nothing hangs off the side. */
 aside.rail.right{scrollbar-width:none;}
 aside.rail.right::-webkit-scrollbar{width:0;height:0;display:none;}
+#hubPeopleList{scrollbar-width:thin;scrollbar-color:#2c303c transparent;}
 #hubPeopleList::-webkit-scrollbar{width:6px;}
 #hubPeopleList::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#3b404d,#17181f);border:1px solid rgba(255,255,255,.16);box-shadow:none;}
 .shell:not(.rail-right-collapsed) aside.rail.right{right:-12px;}
@@ -4661,7 +4662,7 @@ setInterval(function(){var bar=document.querySelector('.notif-bar');if(!bar)retu
   .person .person-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
   .person .who{display:flex;align-items:center;gap:10px}
   .person .who .orb{--s:60px;cursor:pointer}
-  .person .nm{display:block;text-align:center;font-size:24px;font-weight:800;color:#fff;letter-spacing:.04em;text-transform:capitalize;text-shadow:0 -1px 0 rgba(255,255,255,.40),0 1px 1px rgba(255,255,255,.13),0 3px 5px rgba(0,0,0,.92)}
+  .person .nm{font-size:19px;font-weight:800;color:#fff}
   .person .pct-block{display:flex;align-items:center;gap:6px;flex:none}
   .person .pct-block .pct-sign{font-size:24px;font-weight:800;color:#fff;line-height:1}
   .person .icons{display:flex;gap:4px;flex-wrap:nowrap;justify-content:flex-start;align-items:center}
