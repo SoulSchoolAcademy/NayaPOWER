@@ -1826,6 +1826,7 @@ body{background:#010102;font-family:"Marcellus",Georgia,serif;color:#fff}
 .lc-sp{margin:0 0 16px}
 .lc-sp .gboard-head{cursor:default}
 .lc-sp-feedline{margin:0 0 2px;font-size:17px;color:#fff}
+.lc-mail-meta{margin:8px 0 0;font-size:17px;color:#d4a017}
 .lc-sp-feedline b{color:#d4a017;font-weight:400}
 .lc-sp-sec h4{display:flex;align-items:center;gap:9px;margin:0 0 5px;font-size:17px;font-weight:400;letter-spacing:.1em;color:#fff}
 .lc-sp-sec h4 .jewel{width:22px;height:22px}
@@ -2533,7 +2534,22 @@ body.hc-connect-off .rail-people{display:none !important}
 .lc-block textarea{padding-right:42px}
 /* the send sheet carries the pickers now — their labels ride the panel */
 #panel-dest .lab{font-size:17px;margin:12px 0 6px;color:#e8eaf2}
-</style></head>
+</style><style>
+/* ===== COMPOSER ALIGNMENT CA1 — the composer IS the intelligent block =====
+   The block's own CSS is the harvested Code Set board CSS already in this file
+   (.gboard-rboard / .gboard-head / .gboard-body / .elevated-stack /
+   .elevated-card / .jewel — provenance: composer-align/harvest/). The rules
+   below only seat the editor and the media crown inside that construction. */
+.lc-block .gboard-head{cursor:default}
+.lc-block .elevated-card textarea{flex:1;min-width:0}
+.lc-media{flex:1 1 100%;overflow:hidden;border-radius:12px}
+.lc-media img,.lc-media video{display:block;width:100%;height:100%;object-fit:cover}
+.lc-msg .elevated-card,.lc-sp .elevated-card{flex-wrap:wrap}
+.lc-crowncard{position:relative}
+.lc-crowncard .lc-crown-x{top:8px;right:8px}
+.lc-readback .lc-media{margin-bottom:8px}
+</style>
+</head>
 <body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <radialGradient id="gGold" cx="0.35" cy="0.3" r="0.95"><stop offset="0" stop-color="#fff3c4"/><stop offset="0.45" stop-color="#ffd94d"/><stop offset="0.78" stop-color="#d4a017"/><stop offset="1" stop-color="#8a5f02"/></radialGradient>
 <radialGradient id="gRed" cx="0.35" cy="0.3" r="0.95"><stop offset="0" stop-color="#ffc4c4"/><stop offset="0.45" stop-color="#ff6b6b"/><stop offset="0.8" stop-color="#c62828"/><stop offset="1" stop-color="#6e0f0f"/></radialGradient>
@@ -2555,6 +2571,7 @@ body.hc-connect-off .rail-people{display:none !important}
   
     <button class="lc-iconbtn" id="btn-lists" title="Smart Lists" aria-label="Smart Lists — your lists by category, and search the whole network"><span class="orb sym-orb" style="--s:40px" role="img" aria-label="Smart Lists"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4.5" cy="6" r="1.3" fill="#fff"/><circle cx="4.5" cy="12" r="1.3" fill="#fff"/><circle cx="4.5" cy="18" r="1.3" fill="#fff"/></svg></span></button>
     <button class="lc-iconbtn" id="btn-contacts" title="Active Contacts" aria-label="Active Contacts — people online now and recently"><span class="orb sym-orb" style="--s:40px" role="img" aria-label="Active Contacts"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5S13.9 16 14.5 19"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.7c2.3.2 4.3 1.6 5 4.3"/></svg></span></button>
+    <button class="lc-iconbtn" id="btn-notif" title="Notifications" aria-label="Notifications — who emails you, per person, per list, per area"><span class="orb sym-orb" style="--s:40px" role="img" aria-label="Notifications"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5a6 6 0 0 1 12 0c0 4 1.5 5.5 1.5 5.5h-15S6 13.5 6 9.5"/><path d="M10 19a2.2 2.2 0 0 0 4 0"/></svg></span></button>
   </div>
 
   <div class="lc-dayline"><div class="ib-stamp lc-stamp-plaque"><span class="live-dot" style="background:#c62828;border-radius:50%;display:inline-block"></span><span class="ib-stamp-rel">Friday, December</span><span class="lc-tile" style="--tc:#07925f">4</span><span aria-hidden="true">,</span><span aria-label="2026" style="display:inline-flex;gap:2px"><span class="lc-tile" style="--tc:#c2410c">2</span><span class="lc-tile" style="--tc:#ffffff">0</span><span class="lc-tile" style="--tc:#c2410c">2</span><span class="lc-tile" style="--tc:#3f51b5">6</span></span><span class="lc-time" id="lc-clock">6:45 PM</span></div></div>
@@ -2580,14 +2597,15 @@ body.hc-connect-off .rail-people{display:none !important}
   </div>
 
   <div class="lc-composer" id="composer">
-    <div class="lc-crown" id="crown"><img id="crown-img" alt="Your chosen image — it shows first, on top of your message"><button class="lc-iconbtn x" id="crown-x" aria-label="Remove media"><span class="orb sym-orb" style="--s:32px"><svg viewBox="0 0 24 24" width="15" height="15" stroke="#fff" stroke-width="2.4" fill="none"><path d="M5 5l14 14M19 5L5 19"/></svg></span></button></div>
-    <input type="file" id="lc-file" accept="image/*" hidden>
+    
+    <input type="file" id="lc-file" accept="image/*,video/*" hidden>
     <div class="lc-comp-main">
       <button class="lc-iconbtn" data-open-card="shawn" title="You" aria-label="Your living initial — you, about to write"><span class="orb nb-official" data-letter="S" style="--s:48px"></span></button>
       <div class="lc-comp-right"><div id="blocks"></div></div>
       <button class="lc-iconbtn lc-plusbtn" id="btn-plus" title="Add a block" aria-label="Add a block — adds another block underneath" style="align-self:flex-start"><span class="orb sym-orb" style="--s:48px"><svg viewBox="0 0 24 24" width="22" height="22" stroke="#fff" stroke-width="2.4" fill="none"><path d="M12 4v16M4 12h16"/></svg></span><span class="lc-pluslab">Add a block</span></button>
     </div>
-    <div class="lc-underbox">
+    <p id="dict-status" role="status" style="display:none"></p>
+      <div class="lc-underbox">
       <button class="lc-iconbtn" id="btn-emoji" title="Jewels" aria-label="Emoji — the jewel set, underneath the box"><span class="orb sym-orb" style="--s:48px"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="8.5"/><circle cx="9" cy="10" r="1.1" fill="#fff"/><circle cx="15" cy="10" r="1.1" fill="#fff"/><path d="M8 14.5c1.2 1.4 2.6 2 4 2s2.8-.6 4-2"/></svg></span></button>
       <button class="lc-iconbtn" id="btn-media" title="Add image" aria-label="Add image — underneath the box, the right corner. Opens your photo library"><span class="orb sym-orb" style="--s:48px"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l5.5-5 3.5 3.5L17 12l3 3.5"/></svg></span></button>
     </div>
@@ -2598,9 +2616,16 @@ body.hc-connect-off .rail-people{display:none !important}
     </div>
   </div>
 
+
+  <div class="lc-installrow" id="install-row">
+    <button class="lc-install" id="install-dm" type="button" aria-label="Install App — Messenger"><span class="orb nb-official" data-letter="N" style="--s:44px"></span><span class="lc-install-lab">Install App — Messenger</span></button>
+    <button class="lc-install" id="install-mail" type="button" aria-label="Install App — Mail" style="display:none"><span class="orb nb-official" data-letter="N" style="--s:44px"></span><span class="lc-install-lab">Install App — Mail</span></button>
+    <p class="lc-install-status" id="install-status" role="status" style="display:none"></p>
+  </div>
   <nav class="lc-switch" aria-label="One app — choose DM, Mail, Post or Note">
-    <button class="lc-mode" data-mode="dm" aria-pressed="true"><span class="orb sym-orb" style="--s:48px;--mc:#8e24aa"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="#fff" stroke-width="2"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12z"/><circle cx="9" cy="12" r="1.2" fill="#fff"/><circle cx="13" cy="12" r="1.2" fill="#fff"/></svg></span><span class="cap">DM</span></button>
-    <button class="lc-mode" data-mode="mail" aria-pressed="false"><span class="orb sym-orb" style="--s:48px;--mc:#0f52ba"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5L12 13l8.5-6.5"/></svg></span><span class="cap">Mail</span></button>
+    <span class="lc-facetoggle" role="group" aria-label="Messenger or Mail — one app, two faces"><button class="lc-ft on" id="ft-dm" type="button" aria-pressed="true">MESSENGER</button><button class="lc-ft" id="ft-mail" type="button" aria-pressed="false">MAIL</button></span>
+    <button class="lc-mode lc-mode-hidden" data-mode="dm" aria-pressed="true"><span class="orb sym-orb" style="--s:48px;--mc:#8e24aa"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="#fff" stroke-width="2"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12z"/><circle cx="9" cy="12" r="1.2" fill="#fff"/><circle cx="13" cy="12" r="1.2" fill="#fff"/></svg></span><span class="cap">DM</span></button>
+    <button class="lc-mode lc-mode-hidden" data-mode="mail" aria-pressed="false"><span class="orb sym-orb" style="--s:48px;--mc:#0f52ba"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5L12 13l8.5-6.5"/></svg></span><span class="cap">Mail</span></button>
     <button class="lc-mode" data-mode="post" aria-pressed="false"><span class="orb sym-orb" style="--s:48px;--mc:#07925f"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="1.8" fill="#fff"/><path d="M8.5 15.5a5 5 0 0 1 0-7M15.5 8.5a5 5 0 0 1 0 7M6 18a9.4 9.4 0 0 1 0-12M18 6a9.4 9.4 0 0 1 0 12"/></svg></span><span class="cap">Post</span></button>
     <button class="lc-mode" data-mode="note" aria-pressed="false"><span class="orb sym-orb" style="--s:48px;--mc:#d4a017"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="#fff" stroke-width="2"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></span><span class="cap">Note</span></button>
   </nav>
@@ -2612,11 +2637,28 @@ body.hc-connect-off .rail-people{display:none !important}
 </section></div>
    </div>    <div class="lc-panel" id="panel-lists" role="dialog" aria-label="Smart Lists">
     <div class="lc-crow"><h2 style="flex:1">Smart Lists</h2><button class="lc-iconbtn" data-close aria-label="Close — back to the conversation"><span class="orb sym-orb" style="--s:40px"><svg viewBox="0 0 24 24" width="17" height="17" stroke="#fff" stroke-width="2.4" fill="none"><path d="M5 5l14 14M19 5L5 19"/></svg></span></button></div>
+    <button class="lc-chip" id="btn-list-dmbar" type="button" style="--pc:#7d00e6;--pcg:rgba(125,0,230,.5);margin-bottom:10px">DM bar — this list’s people</button>
     <div id="list-cats" style="margin-bottom:10px"><button class="lc-chip" data-cat="Personal" aria-pressed="true" style="--pc:#8e24aa;--pcg:rgba(142,36,170,.5)">Personal</button><button class="lc-chip" data-cat="Business" aria-pressed="false" style="--pc:#0f52ba;--pcg:rgba(15,82,186,.5)">Business</button><button class="lc-chip" data-cat="Worlds" aria-pressed="false" style="--pc:#d4a017;--pcg:rgba(212,160,23,.5)">Worlds</button></div>
     <input class="lc-search" id="search-network" type="search" placeholder="Search the whole network…" aria-label="Search the whole network">
     <div class="scroll2" id="lists-list"></div>
   </div>
 
+
+  <div class="lc-panel" id="panel-notif" role="dialog" aria-label="Notifications">
+    <div class="lc-crow"><h2 style="flex:1">Notifications</h2><button class="lc-iconbtn" data-close aria-label="Close — back to the conversation"><span class="orb sym-orb" style="--s:40px"><svg viewBox="0 0 24 24" width="17" height="17" stroke="#fff" stroke-width="2.4" fill="none"><path d="M5 5l14 14M19 5L5 19"/></svg></span></button></div>
+    <div class="scroll2 lc-notif">
+      <div class="nl-toggle-row"><div><div class="nt-lab">Notifications for all</div><div class="nt-sub">Every person, list and area below answers to this one switch</div></div><label class="nl-switch"><input type="checkbox" data-nt="all" checked><span class="nl-track"></span><span class="nl-knob"></span></label></div>
+      <div class="nl-toggle-row"><div><div class="nt-lab">Wrena</div><div class="nt-sub">Email me when her Smart Mail arrives</div></div><label class="nl-switch"><input type="checkbox" data-nt="person-wrena" checked><span class="nl-track"></span><span class="nl-knob"></span></label></div>
+      <div class="nt-types"><span class="nt-type"><span>Posts</span><label class="nl-switch nl-mini"><input type="checkbox" data-nt="person-wrena-posts" checked><span class="nl-track"></span><span class="nl-knob"></span></label></span><span class="nt-type"><span>Likes</span><label class="nl-switch nl-mini"><input type="checkbox" data-nt="person-wrena-likes" checked><span class="nl-track"></span><span class="nl-knob"></span></label></span><span class="nt-type"><span>Shares</span><label class="nl-switch nl-mini"><input type="checkbox" data-nt="person-wrena-shares"><span class="nl-track"></span><span class="nl-knob"></span></label></span></div>
+      <div class="nl-toggle-row"><div><div class="nt-lab">Family — Smart List</div><div class="nt-sub">Email me when Smart Mail arrives from anyone in this list</div></div><label class="nl-switch"><input type="checkbox" data-nt="list-family" checked><span class="nl-track"></span><span class="nl-knob"></span></label></div>
+      <div class="nt-types"><span class="nt-type"><span>Posts</span><label class="nl-switch nl-mini"><input type="checkbox" data-nt="list-family-posts" checked><span class="nl-track"></span><span class="nl-knob"></span></label></span><span class="nt-type"><span>Likes</span><label class="nl-switch nl-mini"><input type="checkbox" data-nt="list-family-likes"><span class="nl-track"></span><span class="nl-knob"></span></label></span><span class="nt-type"><span>Shares</span><label class="nl-switch nl-mini"><input type="checkbox" data-nt="list-family-shares" checked><span class="nl-track"></span><span class="nl-knob"></span></label></span></div>
+      <div class="nl-toggle-row"><div><div class="nt-lab">This conversation — Naya</div><div class="nt-sub">Email me about this conversation</div></div><label class="nl-switch"><input type="checkbox" data-nt="conv-naya"><span class="nl-track"></span><span class="nl-knob"></span></label></div>
+      <div class="nl-toggle-row"><div><div class="nt-lab">Personal — activity (Settings)</div><div class="nt-sub">Mail · DM · posts · likes · shares in my Personal area</div><input class="nt-email" type="email" data-ne="area-personal" placeholder="Email for Personal notifications" aria-label="Email for Personal notifications"></div><label class="nl-switch"><input type="checkbox" data-nt="area-personal" checked><span class="nl-track"></span><span class="nl-knob"></span></label></div>
+      <div class="nl-toggle-row"><div><div class="nt-lab">Business — activity (Settings)</div><div class="nt-sub">Mail · DM · posts · likes · shares in my Business area</div><input class="nt-email" type="email" data-ne="area-business" placeholder="Email for Business notifications" aria-label="Email for Business notifications"></div><label class="nl-switch"><input type="checkbox" data-nt="area-business"><span class="nl-track"></span><span class="nl-knob"></span></label></div>
+      <div class="nl-toggle-row"><div><div class="nt-lab">World — activity (Settings)</div><div class="nt-sub">Mail · DM · posts · likes · shares in my World area</div><input class="nt-email" type="email" data-ne="area-world" placeholder="Email for World notifications" aria-label="Email for World notifications"></div><label class="nl-switch"><input type="checkbox" data-nt="area-world"><span class="nl-track"></span><span class="nl-knob"></span></label></div>
+      <p class="nt-mail">Notifications go to the email you entered — here, and in Settings, under Notifications.</p>
+    </div>
+  </div>
   <div class="lc-panel" id="panel-emoji" role="dialog" aria-label="Emoji — the jewel set">
     <div class="lc-crow"><h2 style="flex:1">Jewels</h2><button class="lc-iconbtn" data-close aria-label="Close — back to the conversation"><span class="orb sym-orb" style="--s:40px"><svg viewBox="0 0 24 24" width="17" height="17" stroke="#fff" stroke-width="2.4" fill="none"><path d="M5 5l14 14M19 5L5 19"/></svg></span></button></div>
     <div class="scroll2"><div class="lc-emoji-grid" id="emoji-grid"></div>
@@ -2642,6 +2684,7 @@ body.hc-connect-off .rail-people{display:none !important}
     <div class="scroll2">
       <button class="lc-person" data-dest="Personal" style="--prc:#07925f;--prcg:rgba(7,146,95,.35)"><span class="jewel" style="--jc:#07925f;--jcg:rgba(7,146,95,.72)"></span><span class="pn">Personal</span><span class="ps" id="dest-sub-personal">Your personal feed</span></button>
       <button class="lc-person" data-dest="Business" style="--prc:#0f52ba;--prcg:rgba(15,82,186,.35)"><span class="jewel" style="--jc:#0f52ba;--jcg:rgba(15,82,186,.72)"></span><span class="pn">Business</span><span class="ps" id="dest-sub-business">Your business feed</span></button>
+      <button class="lc-person" id="dest-collective" data-dest="NayaNET" style="--prc:#8e24aa;--prcg:rgba(142,36,170,.35)"><span class="jewel" style="--jc:#8e24aa;--jcg:rgba(142,36,170,.72)"></span><span class="pn">NayaNET</span><span class="ps">The collective — everyone's feed</span></button>
       <button class="lc-person" id="dest-world" aria-expanded="false" style="--prc:#d4a017;--prcg:rgba(212,160,23,.35)"><span class="jewel" style="--jc:#d4a017;--jcg:rgba(212,160,23,.72)"></span><span class="pn">World</span><span class="ps">Pick your world</span></button>
       <div id="world-list" hidden>
         <button class="lc-person" data-world="Naya Academy" style="--prc:#d4a017;--prcg:rgba(212,160,23,.35)"><span class="jewel" style="--jc:#d4a017;--jcg:rgba(212,160,23,.72)"></span><span class="pn">Naya Academy</span><span class="ps">Your world</span></button>
@@ -2714,7 +2757,7 @@ if(!store.received){ store.received=[{from:'wrena',cat:'Personal',blocks:['The n
 if(!store.scheduled){ store.scheduled=[]; }
 if(!store.lastChat){ store.lastChat={}; }
 if(!store.pings){ store.pings=[]; }
-var dest='dm', addr='wrena', feed='Personal', crown=false, crownSrc=null, rimIdx=3;
+var dest='dm', addr='wrena', feed='Personal', crown=false, crownSrc=null, crownKind='image', crownRatio='16:9', rimIdx=3;
 var addrName='Wrena', mcat='Personal', mailPost=false, mpAddr='wrena', mpLabel='Wrena', pendingPing=null, curMailCat='inbox', schedItem=null, sheetFor='post', partner='naya';
 
 var SPECTRUM=['#7d00e6','#0f52ba','#07925f','#d4a017','#c2410c','#c62828','#a21caf'];
@@ -2757,7 +2800,7 @@ function msgBoard(who, text, c, withHead, arrive, crownHere, delay){
   var b=document.createElement('div'); b.className='gboard-rboard lc-msg'+(arrive?' arrive':'');
   b.style.setProperty('--dc',c); b.style.setProperty('--rim-delay',(delay||0)+'s');
   b.innerHTML=(withHead?'<div class="gboard-head"><span class="jewel" style="--jc:'+c+';--jcg:'+c+'"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2.2-2.9A8 8 0 1 1 21 12z"/></svg></span><h3>'+p.alias+'</h3></div>':'')+
-   '<div class="gboard-body"><div class="elevated-stack"><div class="elevated-card"><span class="jewel" style="--jc:'+c+';--jcg:'+c+'"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2.2-2.9A8 8 0 1 1 21 12z"/></svg></span>'+(crownHere&&crownSrc?'<div style="width:100%"><img src="'+crownSrc+'" alt="" style="width:100%;height:auto;display:block;border-radius:12px;margin-bottom:8px"></div>':'')+'<p>'+jewelize(text)+'</p></div></div></div>';
+   '<div class="gboard-body"><div class="elevated-stack"><div class="elevated-card"><span class="jewel" style="--jc:'+c+';--jcg:'+c+'"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2.2-2.9A8 8 0 1 1 21 12z"/></svg></span>'+(crownHere&&crownSrc?mediaHTML(crownKind,crownSrc,crownRatio):'')+'<p>'+jewelize(text)+'</p></div></div></div>';
   return b;
 }
 /* One sent object = one group: the sender's orb once, then one board per written block,
@@ -2782,20 +2825,36 @@ function wireCards(root){ root.querySelectorAll('[data-open-card]').forEach(func
 var blocksEl=document.getElementById('blocks');
 var boxctl=document.getElementById('boxctl');
 var PLACE={dm:'Write…',mail:'Write your mail…',post:'Write your post…',note:'Write your note…'};
-var FOCUSC=[['#7d00e6','rgba(125,0,230,.5)'],['#0f52ba','rgba(15,82,186,.5)'],['#07925f','rgba(7,146,95,.5)'],['#d4a017','rgba(212,160,23,.5)'],['#c2410c','rgba(194,65,12,.5)'],['#c62828','rgba(198,40,40,.5)'],['#a21caf','rgba(162,28,175,.5)']];
+var FOCUSC=[['#7d00e6','rgba(125,0,230,.5)'],['#7d00e6','rgba(125,0,230,.5)'],['#0f52ba','rgba(15,82,186,.5)'],['#07925f','rgba(7,146,95,.5)'],['#d4a017','rgba(212,160,23,.5)'],['#c2410c','rgba(194,65,12,.5)'],['#c62828','rgba(198,40,40,.5)'],['#7d00e6','rgba(125,0,230,.5)'],['#0f52ba','rgba(15,82,186,.5)']];
 /* Dictation + Send live INSIDE the typing box, at its end: the control row seats itself
    inside the last block's card, and moves down as blocks are added underneath. */
 function placeCtl(){ var cards=blocksEl.querySelectorAll('.elevated-card'); if(cards.length) cards[cards.length-1].appendChild(boxctl); }
+/* ---- CA1: the composer block IS the intelligent block ----
+   Section table copied verbatim from SP_SECTIONS (the landed post's own
+   table, below) so the block being written and the block that lands are
+   the same object: same labels, same colours, same order. */
+var LC_SECTIONS=[['In a Nutshell','#7d00e6'],['Child Note','#7d00e6'],['Grandma Note','#0f52ba'],['What It Means','#07925f'],['Why It Matters','#d4a017'],['How It Connects','#c2410c'],["What It's Not",'#c62828'],['How to Apply','#7d00e6'],["What's In It For You",'#0f52ba']];
+function blockSec(i){ return LC_SECTIONS[Math.min(i,LC_SECTIONS.length-1)]; }
+function blockLabel(i){ if(dest==='post') return blockSec(i)[0]; if(dest==='mail') return 'Smart Mail'; if(dest==='note') return 'Manual Note'; return 'Message'; }
+function rgbOf(hex){ var n=parseInt(hex.slice(1),16); return ((n>>16)&255)+','+((n>>8)&255)+','+(n&255); }
+/* The media crown, in the landed boards' own media string: full board width,
+   aspect-true — 16:9 landscape or 9:16 vertical. */
+function mediaHTML(kind,src,ratio){ var inner = kind==='video' ? '<video src="'+src+'" controls playsinline></video>' : '<img src="'+src+'" alt="">'; return '<div class="lc-media" style="aspect-ratio:'+(ratio==='9:16'?'9 / 16':'16 / 9')+'">'+inner+'</div>'; }
+function seatCrown(){ var old=document.getElementById('lc-crowncard'); if(old) old.remove(); if(!crown||!crownSrc) return; var first=blocksEl.querySelector('.lc-block .elevated-stack'); if(!first) return; var card=document.createElement('div'); card.className='elevated-card lc-sp-imgcard lc-crowncard'; card.id='lc-crowncard'; card.innerHTML=mediaHTML(crownKind,crownSrc,crownRatio)+'<button type="button" class="lc-block-x lc-crown-x" aria-label="Remove media"><span class="orb sym-orb" style="--s:30px"><svg viewBox="0 0 24 24" width="14" height="14" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></span></button>'; card.querySelector('.lc-crown-x').addEventListener('click',function(){ clearCrown(); }); first.insertBefore(card, first.firstChild); }
+function clearCrown(){ crown=false; crownSrc=null; crownKind='image'; crownRatio='16:9'; var c=document.getElementById('lc-crowncard'); if(c) c.remove(); }
+function refreshBlockHeads(){ Array.prototype.forEach.call(blocksEl.children,function(d,i){ var s2=blockSec(i); d.style.setProperty('--c',s2[1]); d.style.setProperty('--fc',s2[1]); d.style.setProperty('--fcg','rgba('+rgbOf(s2[1])+',.5)'); var h=d.querySelector('.lc-block-sec'); if(h) h.textContent=blockLabel(i); d.querySelectorAll('.jewel').forEach(function(j){ j.style.setProperty('--jc',s2[1]); j.style.setProperty('--jcg',s2[1]); }); var card=d.querySelector('.elevated-card'); if(card){ card.style.setProperty('--ec',s2[1]); card.style.setProperty('--ecg','rgba('+rgbOf(s2[1])+',.72)'); } }); seatCrown(); }
 function addBlock(text){
+  var i=blocksEl.children.length; var s=blockSec(i);
   var d=document.createElement('div'); d.className='gboard-rboard lc-block';
-  var fc=FOCUSC[blocksEl.children.length % FOCUSC.length]; d.style.setProperty('--fc',fc[0]); d.style.setProperty('--fcg',fc[1]);
-  d.innerHTML='<div class="gboard-body"><div class="elevated-stack"><div class="elevated-card" style="width:100%"><textarea rows="1" placeholder="'+(PLACE[dest]||'Write…')+'" aria-label="Message block">'+(text?esc(text):'')+'</textarea></div></div></div><button type="button" class="lc-block-x" aria-label="Remove this block"><span class="orb sym-orb" style="--s:30px"><svg viewBox="0 0 24 24" width="14" height="14" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></span></button>';
+  d.style.setProperty('--c',s[1]); d.style.setProperty('--fc',s[1]); d.style.setProperty('--fcg','rgba('+rgbOf(s[1])+',.5)');
+  d.innerHTML='<div class="gboard-head"><span class="jewel" style="--jc:'+s[1]+';--jcg:'+s[1]+'" aria-hidden="true"></span><h3 class="lc-block-sec">'+blockLabel(i)+'</h3></div><div class="gboard-body"><div class="elevated-stack"><div class="elevated-card" style="width:100%;--ec:'+s[1]+';--ecg:rgba('+rgbOf(s[1])+',.72)"><span class="jewel" style="--jc:'+s[1]+';--jcg:'+s[1]+'" aria-hidden="true"></span><textarea rows="1" placeholder="'+(PLACE[dest]||'Write…')+'" aria-label="Message block">'+(text?esc(text):'')+'</textarea></div></div></div><button type="button" class="lc-block-x" aria-label="Remove this block"><span class="orb sym-orb" style="--s:30px"><svg viewBox="0 0 24 24" width="14" height="14" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></span></button>';
   blocksEl.appendChild(d);
-  d.querySelector('.lc-block-x').addEventListener('click',function(){ if(blocksEl.children.length>1){ d.remove(); } else { var t0=d.querySelector('textarea'); t0.value=''; t0.style.height='auto'; t0.focus(); } placeCtl(); syncSend(); renderRailCounts(); });
+  d.querySelector('.lc-block-x').addEventListener('click',function(){ if(blocksEl.children.length>1){ d.remove(); } else { var t0=d.querySelector('textarea'); t0.value=''; t0.style.height='auto'; t0.focus(); } placeCtl(); refreshBlockHeads(); syncSend(); renderRailCounts(); });
   placeCtl();
   var ta=d.querySelector('textarea');
   ta.addEventListener('input',function(){ ta.style.height='auto'; ta.style.height=ta.scrollHeight+'px'; syncSend(); renderRailCounts(); });
   if(text){ ta.style.height='auto'; ta.style.height=ta.scrollHeight+'px'; }
+  refreshBlockHeads();
   return ta;
 }
 addBlock('');
@@ -2805,8 +2864,7 @@ var sendBtn=document.getElementById('btn-send');
 function syncSend(){ sendBtn.style.display = composerText() ? '' : 'none'; }
 document.getElementById('btn-plus').addEventListener('click',function(){ var ta=addBlock(''); var cp=document.getElementById('composer'); if(cp) cp.scrollTop=cp.scrollHeight; ta.focus(); ta.scrollIntoView({block:'nearest'}); });
 document.getElementById('btn-media').addEventListener('click',function(){ document.getElementById('lc-file').click(); });
-document.getElementById('lc-file').addEventListener('change',function(){ var f=this.files&&this.files[0]; if(!f) return; var rd=new FileReader(); rd.onload=function(){ crownSrc=rd.result; crown=true; var im=document.getElementById('crown-img'); im.src=crownSrc; document.getElementById('crown').classList.add('on'); }; rd.readAsDataURL(f); this.value=''; });
-document.getElementById('crown-x').addEventListener('click',function(){ crown=false; crownSrc=null; document.getElementById('crown-img').removeAttribute('src'); document.getElementById('crown').classList.remove('on'); });
+document.getElementById('lc-file').addEventListener('change',function(){ var f=this.files&&this.files[0]; if(!f) return; var isVid=(f.type||'').indexOf('video')===0; var rd=new FileReader(); rd.onload=function(){ crownSrc=rd.result; crown=true; crownKind=isVid?'video':'image'; crownRatio='16:9'; var probe=document.createElement(isVid?'video':'img'); var done=function(){ var w=isVid?probe.videoWidth:probe.naturalWidth, h=isVid?probe.videoHeight:probe.naturalHeight; if(w&&h) crownRatio=(h>w)?'9:16':'16:9'; seatCrown(); }; probe.onload=done; probe.onloadedmetadata=done; probe.src=crownSrc; seatCrown(); }; rd.readAsDataURL(f); this.value=''; });
 /* ---- destinations ---- */
 function resolvePerson(label){ var t=(label||'').trim().toLowerCase(); if(!t) return null; var hit=null; Object.keys(PEOPLE).forEach(function(id){ if(PEOPLE[id].alias.toLowerCase()===t) hit=id; }); return hit; }
 function buildCombo(inId, listId, onPick){
@@ -2844,23 +2902,32 @@ function setDest(d){ dest=d; }
 (function(){ var btn=document.getElementById('btn-mic'); var orb=btn.querySelector('.orb');
   var SR=window.SpeechRecognition||window.webkitSpeechRecognition; var rec=null, live=false;
   function done(){ live=false; orb.classList.remove('surging'); btn.setAttribute('aria-label','Dictate — speak and your words land in the board'); }
+  var statusEl=document.getElementById('dict-status');
+  function say(msg){ if(statusEl){ statusEl.textContent=msg||''; statusEl.style.display=msg?'block':'none'; } }
+  var baseText='', finalText='', restarts=0, wantLive=false;
+  function target(){ var tas=blocksEl.querySelectorAll('textarea'); return tas[tas.length-1]; }
+  function startRec(){
+    rec=new SR(); rec.interimResults=true; rec.continuous=true; rec.lang='en-US'; rec.maxAlternatives=1;
+    rec.onresult=function(ev){ var interim=''; for(var i=ev.resultIndex;i<ev.results.length;i++){ var r=ev.results[i]; if(r.isFinal){ finalText+=(finalText?' ':'')+r[0].transcript.trim(); } else { interim+=r[0].transcript; } }
+      var ta=target(); if(ta){ ta.value=(baseText+(baseText&&finalText?' ':'')+finalText+(interim?((baseText||finalText)?' ':'')+interim:'')); ta.scrollTop=ta.scrollHeight; syncSend(); } };
+    rec.onend=function(){ if(wantLive && restarts<40){ restarts++; try{ rec.start(); return; }catch(e){} } done(); say(''); };
+    rec.onerror=function(ev){ if(ev.error==='not-allowed'||ev.error==='service-not-allowed'){ wantLive=false; done(); say('Microphone is blocked — allow it in your browser, then tap the mic again.'); } else if(ev.error==='no-speech'){ /* keep listening */ } else if(ev.error==='aborted'){ wantLive=false; done(); say(''); } };
+    try{ rec.start(); }catch(e){ done(); }
+  }
   btn.addEventListener('click',function(){
-    if(!SR){ btn.title='Dictation is not available in this browser'; return; }
-    if(live&&rec){ try{rec.stop();}catch(e){} return; }
-    rec=new SR(); rec.interimResults=false; rec.continuous=false;
-    rec.onresult=function(ev){ var t=''; for(var i=0;i<ev.results.length;i++) t+=ev.results[i][0].transcript;
-      var tas=blocksEl.querySelectorAll('textarea'); var ta=tas[tas.length-1]; if(ta){ ta.value=(ta.value?ta.value+' ':'')+t.trim(); syncSend(); } };
-    rec.onend=done; rec.onerror=done;
-    try{ rec.start(); live=true; orb.classList.add('surging'); btn.setAttribute('aria-label','Listening — tap to stop'); }catch(e){ done(); }
+    if(!SR){ say('Dictation is not available in this browser.'); return; }
+    if(live){ wantLive=false; try{rec.stop();}catch(e){} done(); say(''); return; }
+    var ta=target(); baseText=ta?ta.value.replace(/\s+$/,''):''; finalText=''; restarts=0; wantLive=true;
+    startRec(); live=true; orb.classList.add('surging'); btn.setAttribute('aria-label','Listening — tap to stop'); say('Listening — your words write themselves as you speak.');
   });
 })();
 /* ---- the day line clock: live time, green ---- */
-(function(){ function tick(){ var el=document.getElementById('lc-clock'); if(!el) return; var d=new Date(); var h=d.getHours()%12||12; el.textContent=h+':'+String(d.getMinutes()).padStart(2,'0')+' '+(d.getHours()>=12?'PM':'AM'); } tick(); setInterval(tick,20000); })();
+(function(){ function tick(){ var el=document.getElementById('lc-clock'); if(!el) return; var d=new Date(); var h=d.getHours()%12||12; var T=function(n,c){ return String(n).split('').map(function(x){ return '<span class="lc-tile" style="--tc:'+c+'">'+x+'</span>'; }).join(''); }; el.innerHTML=T(h,'#d4a017')+'<span style="color:#d4a017">:</span>'+T(String(d.getMinutes()).padStart(2,'0'),'#d4a017')+'<span style="color:#d4a017"> '+(d.getHours()>=12?'PM':'AM')+'</span>'; } tick(); setInterval(tick,20000); })();
 /* ---- read-back faces ---- */
 function rb(listId, items, emptyMsg, fmt){ var el=document.getElementById(listId); if(!items.length){ el.innerHTML='<p class="lc-empty">'+emptyMsg+'</p>'; return; }
   el.innerHTML=items.map(fmt).join(''); }
 function blocksHTML(m){ return (m.blocks||[m.text]).map(function(b){ return '<p>'+jewelize(b)+'</p>'; }).join(''); }
-  var SP_SECTIONS=[['In a Nutshell','#7d00e6'],['Child Note','#0f52ba'],['Grandma Note','#07925f'],['What It Means','#d4a017'],['Why It Matters','#c2410c'],['How to Apply','#c62828'],["What's In It For You",'#a21caf']];
+  var SP_SECTIONS=[['In a Nutshell','#7d00e6'],['Child Note','#7d00e6'],['Grandma Note','#0f52ba'],['What It Means','#07925f'],['Why It Matters','#d4a017'],['How It Connects','#c2410c'],["What It's Not",'#c62828'],['How to Apply','#7d00e6'],["What's In It For You",'#0f52ba']];
   var SP_STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.3L12 17.1l-5.7 3.1 1.2-6.3L2.8 9.5l6.4-.8L12 2.8Z"/></svg>';
   var SP_LINK='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7.1 0l2.8-2.8a5 5 0 0 0-7-7.1L11.2 5.8"/><path d="M14 10a5 5 0 0 0-7.1 0L4.1 12.8a5 5 0 0 0 7 7.1l1.7-1.7"/></svg>';
   var SP_BUBBLE='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12Z"/></svg>';
@@ -2875,8 +2942,8 @@ function blocksHTML(m){ return (m.blocks||[m.text]).map(function(b){ return '<p>
     return '<article class="gboard-rboard lc-msg lc-sp" id="'+pid+'" data-idx="'+idx+'" style="--dc:#07925f;--rim-delay:-7s">'
       +'<div class="gboard-head"><span class="jewel" style="--jc:#07925f;--jcg:rgba(7,146,95,.72)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.8" fill="#fff"/><path d="M8.5 15.5a5 5 0 0 1 0-7M15.5 8.5a5 5 0 0 1 0 7M6 18a9.4 9.4 0 0 1 0-12M18 6a9.4 9.4 0 0 1 0 12"/></svg></span><h3>Shawn</h3>'+orbHTMLBtn('shawn','S',48)+'</div>'
       +'<div class="gboard-body"><p class="lc-sp-feedline"><b>Smart Post</b> · '+esc(m.feed)+' feed · Friday, December 4</p>'
-      +'<div class="elevated-stack">'+(m.img? '<div class="elevated-card lc-sp-imgcard"><img src="'+m.img+'" alt="The picture on this post"></div>' : '')+spSections(m)+'</div>'
-      +'<div class="lc-sp-rate"><span class="lc-sp-ratelab">Rate the Intelligence</span>'+stars+'</div>'
+      +'<div class="elevated-stack">'+((m.img||m.vid)? '<div class="elevated-card lc-sp-imgcard">'+mediaHTML(m.vid?'video':'image', m.vid||m.img, m.ratio||'16:9')+'</div>' : '')+spSections(m)+'</div>'
+      +(m.feed==='NayaNET'?'<div class="lc-sp-rate"><span class="lc-sp-ratelab">Rate the Intelligence</span>'+stars+'</div>'
       +'<div class="lc-sp-social">'
       +'<button type="button" class="lc-pill lc-sp-act" data-sp-act="love" aria-pressed="'+(m.loved?'true':'false')+'" style="--pc:#c62828;--pcg:rgba(198,40,40,.45)">'+heartSVG('gRed')+'<span>Love</span>'+spTiles(love,'#c62828')+'</button>'
       +'<button type="button" class="lc-pill lc-sp-act" data-sp-act="like" aria-pressed="'+(m.liked?'true':'false')+'" style="--pc:#0f52ba;--pcg:rgba(15,82,186,.45)">'+ART['👍']+'<span>Like</span>'+spTiles(like,'#0f52ba')+'</button>'
@@ -2885,7 +2952,7 @@ function blocksHTML(m){ return (m.blocks||[m.text]).map(function(b){ return '<p>
       +'</div>'
       +'<div class="lc-sp-comments">'+comments+'</div>'
       +'<div class="lc-sp-cbox"><textarea rows="2" placeholder="Write a comment…" aria-label="Write a comment"></textarea><button type="button" class="lc-pill" data-sp-act="postcomment" style="--pc:#07925f;--pcg:rgba(7,146,95,.45)">Post</button></div>'
-      +'</div></article>';
+      +'</div>':'')+'</div></article>';
   }
   function spPing(m, label){ store.pings=store.pings||[]; store.pings.push({feed:m.feed, ts:m.ts||null, label:label||null}); save(); renderPings(); }
   function renderPings(){ var conv=document.getElementById('conv'); if(!conv) return;
@@ -2906,11 +2973,17 @@ function blocksHTML(m){ return (m.blocks||[m.text]).map(function(b){ return '<p>
   function renderRailCounts(){ var un=catCount('unread'); var badge=document.getElementById('cats-badge'); if(badge){ badge.hidden=!un; badge.textContent=un||''; } }
   function renderRailPressed(){ document.querySelectorAll('#panel-cats .ml-folder').forEach(function(b){ var on=b.getAttribute('data-cat')===curMailCat; b.classList.toggle('on',on); b.setAttribute('aria-pressed', on?'true':'false'); }); }
   function setCat(c){ curMailCat=c; renderRailPressed(); renderMailView(); }
-  function mailCard(head, m, meta){ return '<div class="lc-readback"><h3>'+head+'</h3>'+(m.img? '<img src="'+m.img+'" alt="" style="width:100%;height:auto;display:block;border-radius:10px;margin-bottom:8px">' : '')+blocksHTML(m)+'<p class="meta">'+meta+'</p></div>'; }
+  function smartMailHTML(m, personId, headLine, meta, inboxIdx){ var p=PEOPLE[personId]||null; var isInbox=(inboxIdx!==undefined&&inboxIdx!==null);
+    return '<article class="gboard-rboard lc-msg lc-mailblock'+(isInbox?(' lc-inbox'+(m.read?'':' unread')):'')+'"'+(isInbox?(' data-inbox="'+inboxIdx+'" tabindex="0" role="button" aria-label="Mail from '+esc(p?p.alias:personId)+(m.read?'':', unread')+'"'):'')+' style="--dc:#0f52ba;--rim-delay:-7s">'
+      +'<div class="gboard-head"><span class="jewel" style="--jc:#0f52ba;--jcg:rgba(15,82,186,.72)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="M3.5 8l8.5 6 8.5-6"/></svg></span><h3>'+esc(p?p.alias:(m.toName||personId))+'</h3>'+(p?orbHTMLBtn(personId, p.letter, 48):'')+'</div>'
+      +'<div class="gboard-body"><p class="lc-sp-feedline"><b>Smart Mail</b> · '+headLine+'</p>'
+      +'<div class="elevated-stack">'+((m.img||m.vid)? '<div class="elevated-card lc-sp-imgcard">'+mediaHTML(m.vid?'video':'image', m.vid||m.img, m.ratio||'16:9')+'</div>' : '')+spSections(m)+'</div>'
+      +'<p class="lc-mail-meta">'+meta+'</p>'
+      +'</div></article>'; }
   function renderMailView(){ var el=document.getElementById('mail-list'); if(!el) return; var h='';
     if(curMailCat==='inbox'||curMailCat==='unread'){ var items=store.received.filter(function(m){ return curMailCat==='inbox' || !m.read; });
-      h = items.length? items.map(function(m){ var p=PEOPLE[m.from]||{alias:m.from}; return '<div class="lc-readback lc-inbox'+(m.read?'':' unread')+'" data-inbox="'+store.received.indexOf(m)+'" tabindex="0" role="button" aria-label="Mail from '+esc(p.alias)+(m.read?'':', unread')+'"><h3 class="lc-mailhead">'+(m.read?'':'<span class="jewel" style="--jc:#c62828;--jcg:rgba(198,40,40,.72)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="M3.5 8l8.5 6 8.5-6"/></svg></span>')+'<span>From '+esc(p.alias)+' · '+esc(m.cat||'Personal')+' mail</span></h3>'+blocksHTML(m)+'<p class="meta">'+(m.read?'Read':'Unread — tap to mark read')+' · Friday, December 4</p></div>'; }).join('') : '<p class="lc-empty">'+(curMailCat==='unread'?'Nothing unread — you are caught up.':'Your inbox is empty.')+'</p>'; }
-    else if(curMailCat==='sent'){ h = store.mail.length? store.mail.map(function(m){ var p=PEOPLE[m.to]||{alias:m.toName||'Someone'}; return mailCard('To '+esc(p.alias)+' · '+esc(m.cat||'Personal')+' mail', m, 'Delivered · Friday, December 4'); }).join('') : '<p class="lc-empty">No mail sent yet.</p>'; }
+      h = items.length? items.map(function(m){ var p=PEOPLE[m.from]||{alias:m.from}; return smartMailHTML(m, m.from, 'From '+esc(p.alias)+' · '+esc(m.cat||'Personal')+' mail · Friday, December 4', (m.read?'Read':'Unread — tap to mark read')+' · Friday, December 4', store.received.indexOf(m)); }).join('') : '<p class="lc-empty">'+(curMailCat==='unread'?'Nothing unread — you are caught up.':'Your inbox is empty.')+'</p>'; }
+    else if(curMailCat==='sent'){ h = store.mail.length? store.mail.map(function(m){ var p=PEOPLE[m.to]||{alias:m.toName||'Someone'}; return smartMailHTML(m, m.to, 'To '+esc(p.alias)+' · '+esc(m.cat||'Personal')+' mail · Friday, December 4', 'Delivered · Friday, December 4'); }).join('') : '<p class="lc-empty">No mail sent yet.</p>'; }
     else if(curMailCat==='scheduled'){ h = store.scheduled.length? store.scheduled.map(function(m, i){ return '<div class="lc-readback"><h3>'+(m.kind==='post'?'Post':'Mail')+' · scheduled</h3>'+blocksHTML(m)+'<p class="meta">'+(m.kind==='mail'?('To '+(m.toName||'—')+' · '):'')+'Waiting for you to send it</p><button type="button" class="lc-pill" data-sendnow="'+i+'" style="--pc:#d4a017;--pcg:rgba(212,160,23,.45)">Send now</button></div>'; }).join('') : '<p class="lc-empty">Nothing scheduled — write something, tap the clock in the box, and it waits here.</p>'; }
     else if(curMailCat==='drafts'){ var bs=composerBlocks(); h = bs.length? '<div class="lc-readback"><h3>Draft · in the composer now</h3>'+bs.map(function(b){ return '<p>'+jewelize(b)+'</p>'; }).join('')+'<p class="meta">'+bs.length+(bs.length===1?' block':' blocks')+' · unsent</p><button type="button" class="lc-pill" data-gowrite="1" style="--pc:#c2410c;--pcg:rgba(194,65,12,.45)">Back to writing</button></div>' : '<p class="lc-empty">No draft — what you write in the composer waits here until you send it.</p>'; }
     el.innerHTML=h; wireOrbs(el); wireCards(el); }
@@ -2918,24 +2991,24 @@ function renderStores(){
   rb('post-list', store.posts, 'No posts yet.', function(m, i){ return smartPostHTML(m, i); });
   var pl=document.getElementById('post-list'); wireOrbs(pl); wireCards(pl);
   var pintro=document.querySelector('#face-post .lc-empty'); if(pintro) pintro.style.display = store.posts.length? 'none' : '';
-  rb('note-list', store.notes, 'No Manual Notes yet.', function(m){ return '<div class="lc-readback"><h3>Manual Note · filed under '+m.cat+'</h3>'+blocksHTML(m)+'<p class="meta">Smart Vault · Friday, December 4</p></div>'; });
+  rb('note-list', store.notes, 'No Manual Notes yet.', function(m){ return '<div class="lc-readback"><h3>Manual Note · filed under '+m.cat+'</h3>'+((m.img||m.vid)? mediaHTML(m.vid?'video':'image', m.vid||m.img, m.ratio||'16:9') : '')+blocksHTML(m)+'<p class="meta">Smart Vault · Friday, December 4</p></div>'; });
   renderMailView(); renderRailCounts();
 }
 renderStores();
 /* ---- send ---- */
 function doSend(){
-  var blocks, text, img=null, fromSched=false;
-  if(schedItem){ blocks=schedItem.blocks; text=schedItem.text; img=schedItem.img||null; fromSched=true; }
-  else { blocks=composerBlocks(); if(!blocks.length) return; text=blocks.join('\n'); img=(crown&&crownSrc)?crownSrc:null; }
+  var blocks, text, img=null, vid=null, ratio='16:9', fromSched=false;
+  if(schedItem){ blocks=schedItem.blocks; text=schedItem.text; img=schedItem.img||null; vid=schedItem.vid||null; ratio=schedItem.ratio||'16:9'; fromSched=true; }
+  else { blocks=composerBlocks(); if(!blocks.length) return; text=blocks.join('\n'); img=(crown&&crownSrc&&crownKind==='image')?crownSrc:null; vid=(crown&&crownSrc&&crownKind==='video')?crownSrc:null; ratio=crownRatio; }
   var eff = fromSched? schedItem.kind : dest;
   if(eff==='dm'){ store.lastChat=store.lastChat||{}; store.lastChat[partner]=Date.now(); var conv=document.getElementById('conv'); var row=msgGroup('mine','shawn',blocks,true); conv.insertBefore(row, document.getElementById('typing')); wireOrbs(row); wireCards(row); }
-  if(eff==='mail'){ store.mail.unshift({to:fromSched?schedItem.to:addr, toName:fromSched?schedItem.toName:addrName, cat:mcat, blocks:blocks, text:text, img:img}); }
-  if(eff==='post'){ store.posts.unshift({feed:feed, blocks:blocks, text:text, img:img, ts:Date.now(), rating:0, loved:false, liked:false, loveBase:0, likeBase:0, comments:[]}); if(mailPost && !fromSched && mpLabel) pendingPing={post:store.posts[0], label:mpLabel}; }
-  if(eff==='note'){ store.notes.unshift({blocks:blocks,text:text,cat:'Personal'}); }
+  if(eff==='mail'){ store.mail.unshift({to:fromSched?schedItem.to:addr, toName:fromSched?schedItem.toName:addrName, cat:mcat, blocks:blocks, text:text, img:img, vid:vid, ratio:ratio}); }
+  if(eff==='post'){ store.posts.unshift({feed:feed, blocks:blocks, text:text, img:img, vid:vid, ratio:ratio, ts:Date.now(), rating:0, loved:false, liked:false, loveBase:0, likeBase:0, comments:[]}); if(mailPost && !fromSched && mpLabel) pendingPing={post:store.posts[0], label:mpLabel}; }
+  if(eff==='note'){ store.notes.unshift({blocks:blocks,text:text,cat:'Personal',img:img,vid:vid,ratio:ratio}); }
   if(fromSched){ var si=store.scheduled.indexOf(schedItem); if(si>=0) store.scheduled.splice(si,1); schedItem=null; }
   save(); renderStores();
   if(pendingPing){ spPing(pendingPing.post, pendingPing.label); pendingPing=null; }
-  if(!fromSched){ document.getElementById('mp-who').hidden=true; document.querySelectorAll('.lc-combo-list').forEach(function(l){ l.hidden=true; }); blocksEl.innerHTML=''; addBlock(''); crown=false; crownSrc=null; document.getElementById('crown-img').removeAttribute('src'); document.getElementById('crown').classList.remove('on'); syncSend(); }
+  if(!fromSched){ document.getElementById('mp-who').hidden=true; document.querySelectorAll('.lc-combo-list').forEach(function(l){ l.hidden=true; }); blocksEl.innerHTML=''; addBlock(''); clearCrown(); syncSend(); }
   if(eff==='mail'){ setMode('mail'); setCat('sent'); } else if(eff==='post'){ setMode('post'); } else if(eff==='note'){ setMode('note'); }
   var sc=document.getElementById('scroll'); if(eff==='dm'){ sc.scrollTop=sc.scrollHeight; }
   if(eff==='dm'){ var ty=document.getElementById('typing'); ty.classList.add('on');
@@ -2948,7 +3021,7 @@ function setMode(m){ document.querySelectorAll('.lc-mode').forEach(function(b){ 
   blocksEl.querySelectorAll('textarea').forEach(function(t){ t.setAttribute('placeholder', PLACE[m]||'Write…'); });
   var bl=document.getElementById('btn-later'); if(bl) bl.style.display = m==='dm' ? 'none' : '';
   if(m==='post') setDest('post'); else if(m==='note') setDest('note'); else if(m==='mail') setDest('mail'); else setDest('dm');
-  var RN={mail:'Smart Mail',post:'Your Feeds',note:'Manual Notes'}; var rnEl=document.querySelector('.lc-top .nm'); if(rnEl) rnEl.textContent = m==='dm' ? (PEOPLE[partner] ? PEOPLE[partner].alias : 'Naya') : RN[m]; document.getElementById('scroll').scrollTop=0; }
+  refreshBlockHeads(); var RN={mail:'Smart Mail',post:'Your Feeds',note:'Manual Notes'}; var rnEl=document.querySelector('.lc-top .nm'); if(rnEl) rnEl.textContent = m==='dm' ? (PEOPLE[partner] ? PEOPLE[partner].alias : 'Naya') : RN[m]; document.getElementById('scroll').scrollTop=0; }
 document.querySelectorAll('.lc-mode').forEach(function(b){ b.addEventListener('click',function(){ setMode(b.getAttribute('data-mode')); }); });
 /* ---- summoned panels ---- */
 function openPanel(id){ document.querySelectorAll('.lc-panel').forEach(function(p){ p.classList.remove('on'); }); if(id) document.getElementById(id).classList.add('on'); }
@@ -3080,6 +3153,7 @@ function openCard(id){ var p=PEOPLE[id]; var el=document.getElementById('card-bo
 function openDestSheet(kind){ sheetFor=kind; var post = kind==='post';
   document.getElementById('dest-addr').hidden = post;
   document.getElementById('dest-mp').hidden = !post;
+  document.getElementById('dest-collective').hidden = !post;
   document.getElementById('dest-title').textContent = post? 'Post it where?' : 'Send this mail — to whom, filed where?';
   document.getElementById('dest-sub').textContent = post? 'Pick the feed — the post lands there the moment you choose.' : 'Pick who it goes to, then its folder — the mail lands the moment you choose.';
   var dg = post? '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.8" fill="#fff"/><path d="M8.5 15.5a5 5 0 0 1 0-7M15.5 8.5a5 5 0 0 1 0 7M6 18a9.4 9.4 0 0 1 0-12M18 6a9.4 9.4 0 0 1 0 12"/></svg>' : '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="M3.5 8l8.5 6 8.5-6"/></svg>';
@@ -3096,8 +3170,8 @@ document.getElementById('dest-world').addEventListener('click',function(){ var w
 document.getElementById('btn-later').addEventListener('click', function(){
   var blocks=composerBlocks(); if(!blocks.length) return;
   if(dest==='dm'){ return; }
-  store.scheduled.unshift({kind:dest, to:addr, toName:addrName, blocks:blocks, text:blocks.join('\n'), img:(crown&&crownSrc)?crownSrc:null});
-  save(); blocksEl.innerHTML=''; addBlock(''); crown=false; crownSrc=null; document.getElementById('crown-img').removeAttribute('src'); document.getElementById('crown').classList.remove('on'); syncSend(); renderStores();
+  store.scheduled.unshift({kind:dest, to:addr, toName:addrName, blocks:blocks, text:blocks.join('\n'), img:(crown&&crownSrc&&crownKind==='image')?crownSrc:null, vid:(crown&&crownSrc&&crownKind==='video')?crownSrc:null, ratio:crownRatio});
+  save(); blocksEl.innerHTML=''; addBlock(''); clearCrown(); syncSend(); renderStores();
   setMode('mail'); setCat('scheduled');
 });
 /* ---- the one rail ---- */
@@ -3148,6 +3222,106 @@ wireCards(document);
    On the DM face, park the conversation at its newest board, clear of the composer. */
 var __fh=(location.hash||'').match(/face=(post|note|mail)/);
 if(__fh){ setMode(__fh[1]); } else { var __bl=document.getElementById('btn-later'); if(__bl) __bl.style.display='none'; var __sc=document.getElementById('scroll'); if(__sc) __sc.scrollTop=__sc.scrollHeight; }
+})();
+</script>
+<style id="lc-final-css">
+/* FINAL seam — scroll is invisible, ever (Shawn: the bars "don't need to be there") */
+.lc-app .lc-scroll,.lc-app .scroll2,.lc-app .lc-panel{scrollbar-width:none}
+.lc-app ::-webkit-scrollbar{display:none;width:0;height:0}
+/* the red count badge retires — counts live inside the panels, not as a "+1" on a button */
+.lc-app .lc-badge{display:none!important}
+/* MESSENGER | MAIL — the one app's face toggle (bottom centre, where the toggle lived) */
+.lc-app .lc-facetoggle{display:inline-flex;align-items:center;gap:0;background:linear-gradient(180deg,#14151b,#050607);border:1.5px solid rgba(255,255,255,.16);border-radius:999px;padding:4px;box-shadow:0 10px 22px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.22)}
+.lc-app .lc-ft{font-family:"Marcellus",Georgia,serif;font-size:17px;letter-spacing:.06em;color:#fff;background:transparent;border:0;border-radius:999px;padding:9px 18px;cursor:pointer;white-space:nowrap}
+.lc-app #ft-dm.on{background:radial-gradient(circle at 30% 25%,#3d1470,#7d00e6 60%,#2a0a52);box-shadow:0 0 16px rgba(125,0,230,.55),inset 0 1px 0 rgba(255,255,255,.35)}
+.lc-app #ft-mail.on{background:radial-gradient(circle at 30% 25%,#1c4f9e,#0f52ba 60%,#07295e);box-shadow:0 0 16px rgba(15,82,186,.55),inset 0 1px 0 rgba(255,255,255,.35)}
+.lc-app .lc-mode-hidden{display:none!important}
+/* Install App — the approved pill: obsidian, the real N ball at the left, white text */
+.lc-app .lc-installrow{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 16px 2px;flex-shrink:0}
+.lc-app .lc-install{display:inline-flex;align-items:center;gap:14px;background:linear-gradient(180deg,#1b1c22,#060708);border:1.5px solid rgba(255,255,255,.20);border-radius:999px;padding:8px 26px 8px 10px;cursor:pointer;box-shadow:0 12px 26px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.28),inset 0 -10px 18px rgba(0,0,0,.6);transition:transform .18s,box-shadow .18s}
+.lc-app .lc-install:hover{transform:translateY(-2px);box-shadow:0 16px 30px rgba(0,0,0,.85),0 0 18px rgba(125,0,230,.35),inset 0 1px 0 rgba(255,255,255,.28)}
+.lc-app .lc-install:active{transform:translateY(1px) scale(.985)}
+.lc-app .lc-install-lab{font-family:"Marcellus",Georgia,serif;font-size:19px;color:#fff;letter-spacing:.03em;white-space:nowrap}
+.lc-app .lc-install-status{font-size:17px;color:#fff;text-align:center;margin:0}
+.lc-app #dict-status{font-size:17px;color:#2fe89a;margin:8px 2px 0}
+/* notifications — the harvested nl-switch (Lego library), emerald adaptation as seated in the Anatomy */
+.lc-app .lc-notif .nl-toggle-row{display:flex;align-items:center;justify-content:space-between;gap:14px;background:linear-gradient(180deg,#1d1e24,#101116);border:1px solid rgba(255,255,255,.20);border-radius:18px;box-shadow:0 12px 24px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.22);padding:14px 16px;margin:0 0 10px}
+.lc-app .lc-notif .nt-lab{font-size:19px;color:#fff}
+.lc-app .lc-notif .nt-sub{font-size:17px;color:#fff;opacity:.85}
+.lc-app .nl-switch{position:relative;flex:none;width:62px;height:34px;display:inline-block}
+.lc-app .nl-switch input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer;z-index:2}
+.lc-app .nl-track{position:absolute;inset:0;border-radius:999px;background:linear-gradient(180deg,#040406,#0b0c10);border:1px solid rgba(255,255,255,.12);box-shadow:inset 0 3px 8px rgba(0,0,0,.85),inset 0 -1px 0 rgba(255,255,255,.05);transition:all .28s}
+.lc-app .nl-knob{position:absolute;top:4px;left:4px;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffffff,#c9c5d4 55%,#6f6a7d 100%);box-shadow:inset 0 2px 3px rgba(255,255,255,.7),inset 0 -3px 6px rgba(0,0,0,.4),0 3px 8px rgba(0,0,0,.6);transition:left .28s,box-shadow .28s}
+.lc-app .nl-switch input:checked ~ .nl-track{background:linear-gradient(180deg,#0d2b1e,#071a12);border-color:rgba(7,146,95,.65);box-shadow:inset 0 3px 8px rgba(0,0,0,.7),0 0 18px -2px rgba(7,146,95,.6)}
+.lc-app .nl-switch input:checked ~ .nl-knob{left:32px;background:radial-gradient(circle at 35% 30%,#fff,#07925f 55%,#0a4d33 100%);box-shadow:inset 0 2px 3px rgba(255,255,255,.6),0 0 16px rgba(7,146,95,.8),0 3px 8px rgba(0,0,0,.6)}
+.lc-app .nl-switch input:focus-visible ~ .nl-track{outline:2px solid #7d00e6;outline-offset:3px}
+.lc-app .nl-mini{width:44px;height:25px}
+.lc-app .nl-mini .nl-knob{width:19px;height:19px;top:3px;left:3px}
+.lc-app .nl-mini input:checked ~ .nl-knob{left:22px}
+.lc-app .nt-types{display:flex;gap:18px;flex-wrap:wrap;padding:0 6px 12px}
+.lc-app .nt-type{display:inline-flex;align-items:center;gap:8px;font-size:17px;color:#fff}
+.lc-app .nt-email{display:block;margin-top:8px;width:100%;max-width:340px;background:#0b0c10;border:1.5px solid rgba(255,255,255,.85);border-radius:12px;color:#fff;font-size:17px;padding:8px 12px;box-shadow:0 0 12px rgba(255,255,255,.25)}
+.lc-app .nt-mail{font-size:17px;color:#fff;opacity:.85}
+</style>
+<script>
+/* FINAL seam JS — face toggle sync · install · notifications persistence · list-summoned DM bar · mail sidebar is mail-only */
+(function(){
+  function modeBtn(m){ return document.querySelector('.lc-mode[data-mode="'+m+'"]'); }
+  function curMode(){ var b=document.querySelector('.lc-mode[aria-pressed="true"]'); return b?b.getAttribute('data-mode'):'dm'; }
+  function sync(){
+    var m=curMode();
+    var dm=document.getElementById('ft-dm'), mail=document.getElementById('ft-mail');
+    if(dm){ dm.classList.toggle('on', m==='dm'); dm.setAttribute('aria-pressed', m==='dm'?'true':'false'); }
+    if(mail){ mail.classList.toggle('on', m==='mail'); mail.setAttribute('aria-pressed', m==='mail'?'true':'false'); }
+    var idm=document.getElementById('install-dm'), im=document.getElementById('install-mail'), row=document.getElementById('install-row');
+    if(idm) idm.style.display = m==='dm' ? '' : 'none';
+    if(im) im.style.display = m==='mail' ? '' : 'none';
+    if(row) row.style.display = (m==='dm'||m==='mail') ? '' : 'none';
+    var cats=document.getElementById('btn-cats');
+    if(cats) cats.style.display = m==='dm' ? 'none' : '';
+    if(m==='dm'){ var pc=document.getElementById('panel-cats'); if(pc) pc.classList.remove('on'); }
+  }
+  ['ft-dm','ft-mail'].forEach(function(id){ var b=document.getElementById(id); if(b) b.addEventListener('click',function(){ var t=modeBtn(id==='ft-dm'?'dm':'mail'); if(t) t.click(); setTimeout(sync,30); }); });
+  document.querySelectorAll('.lc-mode').forEach(function(b){ b.addEventListener('click',function(){ setTimeout(sync,30); }); });
+  var mo=new MutationObserver(function(){ sync(); });
+  document.querySelectorAll('.lc-mode').forEach(function(b){ mo.observe(b,{attributes:true,attributeFilter:['aria-pressed']}); });
+  sync(); setTimeout(sync,300);
+  /* install — one click where the platform offers it; honest in-board words where it cannot */
+  var deferred=null;
+  window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); deferred=e; });
+  function myOpen(id){ document.querySelectorAll('.lc-panel').forEach(function(p){ p.classList.remove('on'); }); if(id) document.getElementById(id).classList.add('on'); }
+  function installStatus(msg){ var el=document.getElementById('install-status'); if(el){ el.textContent=msg||''; el.style.display=msg?'block':'none'; } }
+  function doInstall(face){
+    if(window.matchMedia && window.matchMedia('(display-mode: standalone)').matches){ installStatus('Already installed — it lives on your home screen with the real N.'); return; }
+    if(deferred){ deferred.prompt(); deferred.userChoice.then(function(c){ installStatus(c&&c.outcome==='accepted' ? ('Installed — '+face+' is on your home screen.') : 'Not installed — the button stays here whenever you want it.'); deferred=null; }); }
+    else { installStatus('On this device: open your browser menu and choose “Add to Home Screen” — '+face+' installs with the real N.'); }
+  }
+  var idm=document.getElementById('install-dm'); if(idm) idm.addEventListener('click',function(){ doInstall('Messenger'); });
+  var im=document.getElementById('install-mail'); if(im) im.addEventListener('click',function(){ doInstall('Mail'); });
+  /* notifications door */
+  var bn=document.getElementById('btn-notif'); if(bn) bn.addEventListener('click',function(){ myOpen('panel-notif'); });
+  /* notifications persist on this device */
+  var KEY='lc-notif-v1', store={};
+  try{ store=JSON.parse(localStorage.getItem(KEY)||'{}'); }catch(e){ store={}; }
+  document.querySelectorAll('#panel-notif [data-nt]').forEach(function(inp){
+    var k=inp.getAttribute('data-nt'); if(k in store) inp.checked=!!store[k];
+    inp.addEventListener('change',function(){ store[k]=inp.checked; try{ localStorage.setItem(KEY,JSON.stringify(store)); }catch(e){} });
+  });
+  document.querySelectorAll('#panel-notif [data-ne]').forEach(function(inp){
+    var k='email-'+inp.getAttribute('data-ne'); if(store[k]) inp.value=store[k];
+    inp.addEventListener('change',function(){ store[k]=inp.value; try{ localStorage.setItem(KEY,JSON.stringify(store)); }catch(e){} });
+  });
+  /* the DM bar is summoned by the list: this list's people, on the bar */
+  var bd=document.getElementById('btn-list-dmbar');
+  if(bd) bd.addEventListener('click',function(){
+    var si=document.getElementById('pcRailSearch'); if(si) si.value='';
+    myOpen('panel-contacts');
+    var members=[...document.querySelectorAll('#lists-list .lc-person .pn')].map(function(e){ return e.textContent.trim().toLowerCase(); });
+    setTimeout(function(){
+      var list=document.getElementById('hubPeopleList'); if(!list||!members.length) return;
+      list.querySelectorAll(':scope > *').forEach(function(card){ var t=(card.textContent||'').toLowerCase(); var hit=members.some(function(a){ return t.indexOf(a)>=0; }); card.style.display=hit?'':'none'; });
+    },60);
+  });
 })();
 </script>
 </body></html>
