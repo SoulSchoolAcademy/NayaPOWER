@@ -1663,9 +1663,9 @@ body{background:#010102;font-family:"Marcellus",Georgia,serif;color:#fff}
 .lc-iconbtn:focus-visible,.lc-pill:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .lc-dayline{margin:2px 16px 10px;white-space:nowrap}.lc-dayline .ib-stamp{flex-wrap:nowrap;gap:5px}.lc-dayline .lc-tile{min-width:19px;height:24px;padding:0 2px}padding:8px 14px;border-radius:14px;background:linear-gradient(180deg,#171720,#0f0f15 55%,#020203);border:1.5px solid rgba(255,255,255,.14);box-shadow:0 10px 18px rgba(0,0,0,.85)}
 .lc-tile{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:26px;padding:0 3px;border-radius:6px;background:linear-gradient(180deg,#171720,#0f0f15 55%,#020203);border:1.5px solid var(--tc,#7d00e6);box-shadow:0 4px 8px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.35);font-size:17px;font-weight:700;color:#fff}
-.lc-scroll{flex:1;min-height:0;overflow-y:auto;padding:2px 16px 12px}
+.lc-scroll{flex:1;min-height:0;overflow-y:auto;padding:2px 16px 24px}
 .lc-conv{border-radius:20px;padding:16px;background:linear-gradient(135deg,rgba(255,255,255,.05) 0%,rgba(255,255,255,.01) 34%,transparent 56%,rgba(0,0,0,.42) 100%),repeating-linear-gradient(45deg,rgba(255,255,255,.035) 0 1px,transparent 1px 6px),#08080a;box-shadow:0 18px 30px rgba(0,0,0,.8)}
-.lc-row{display:flex;gap:8px;margin:0 0 8px;align-items:flex-end}
+.lc-row{display:flex;gap:8px;margin:0 0 8px;align-items:flex-start}
 .lc-row.mine{flex-direction:row-reverse}
 .lc-row .gboard-rboard{max-width:280px;min-width:120px}
 .lc-msg{position:relative;--dc:#7d00e6;--rim-d:60s}
@@ -1700,7 +1700,7 @@ body{background:#010102;font-family:"Marcellus",Georgia,serif;color:#fff}
 .lc-destbtn[aria-pressed="true"] .cap{color:#2fe89a}
 .lc-plusbtn{display:inline-flex;flex-direction:column;align-items:center;gap:2px;border-radius:999px}
 .lc-pluslab{font-size:17px;color:#fff;font-family:"Marcellus",Georgia,serif;white-space:nowrap}
-.lc-dayline{display:flex;align-items:center;gap:10px}
+.lc-dayline{display:flex;align-items:center;justify-content:center;gap:10px}
 .lc-stamp-plaque{display:inline-flex;align-items:center;gap:7px;background:linear-gradient(180deg,#171720,#0f0f15 55%,#020203);border:1.5px solid rgba(255,255,255,.18);border-radius:999px;padding:6px 14px;box-shadow:0 10px 18px rgba(0,0,0,.85);white-space:nowrap}
 .lc-time{color:#2fe89a;font-weight:700;font-size:17px;letter-spacing:.03em}
 .lc-comp-main{display:flex;gap:10px;align-items:flex-start}
@@ -1872,6 +1872,8 @@ body{background:#010102;font-family:"Marcellus",Georgia,serif;color:#fff}
 
 
 .lc-inbox{cursor:pointer}
+.lc-inbox .jewel svg{position:relative;z-index:2;width:58%;height:58%;display:block;margin:auto;filter:drop-shadow(0 1px 2px rgba(0,0,0,.8))}
+.lc-facehead .jewel svg,.gboard-head .jewel svg{position:relative;z-index:2;width:58%;height:58%;display:block;margin:auto;filter:drop-shadow(0 1px 2px rgba(0,0,0,.8))}
 .lc-inbox.unread{border-color:rgba(198,40,40,.6)}
 @media (min-width:1024px){ .lc-app{max-width:none;width:100%;margin:0} }
 .lc-panel{left:auto;right:0;width:min(400px,94%);transform:translateX(106%);transition:transform .35s ease,visibility .35s;display:flex;visibility:hidden}
@@ -1893,6 +1895,47 @@ body{background:#010102;font-family:"Marcellus",Georgia,serif;color:#fff}
 
 @media (min-height:601px){html,body{height:100dvh;overflow:hidden}}
 .lc-composer{max-height:44dvh;overflow-y:auto}
+/* ===== DESKTOP COLUMN + SPATIAL PASS - Shawn's eye 2026-12-05 08:17-08:23 MST =====
+   (a) The stage fills the screen; the conversation lives in one centred column
+       (720px = this build's own tablet measure). Summoned panels keep their
+       own docked width - only the conversation column is centred. */
+@media (min-width:1024px){
+ .lc-main{width:100%;max-width:720px;margin-inline:auto}
+}
+/* (b) Cause and effect stay connected: a panel opens on the same side as the
+       button that summoned it. The folder orb and the emoji orb sit on the
+       left, so their panels slide from the left; a person's card slides from
+       the side their orb was tapped (JS sets .from-left). */
+@media (min-width:761px){
+ #panel-cats{left:0;right:auto;transform:translateX(-106%)}
+ #panel-cats.on{transform:none}
+ #panel-emoji{left:0;right:auto;transform:translateX(-106%)}
+ #panel-emoji.on{transform:none}
+ #panel-card.from-left{left:0;right:auto;transform:translateX(-106%)}
+ #panel-card.from-left.on{transform:none}
+}
+/* (c) Nothing inside the stage spills sideways past it (off-canvas panels
+       must never give the page a horizontal scrollbar). */
+.lc-app{overflow-x:clip}
+/* (d) The lists menu's buttons take the pill construction (.lc-pill's own
+       values: obsidian, 2px colour border, colour glow) and light in their
+       own colour on hover - flat is a law break. */
+#list-cats .lc-chip,#lists-list .lc-chip{font-weight:700;border:2px solid var(--pc,#7d00e6);background:#050607;padding:8px 14px;box-shadow:0 8px 16px rgba(0,0,0,.8),0 0 14px var(--pcg,rgba(125,0,230,.4));transition:transform .3s,box-shadow .3s,border-color .3s}
+#list-cats .lc-chip:hover,#lists-list .lc-chip:hover{transform:translateY(-2px);box-shadow:0 14px 24px rgba(0,0,0,.85),0 0 18px var(--pcg,rgba(125,0,230,.4))}
+#list-cats .lc-chip[aria-pressed="true"]{background:var(--pc)}
+/* (e) The conversation board carries the intelligent board's own weave -
+       the harvested board background values (the L21411 board rule) - one
+       board, with the messages as its inner boards. */
+.lc-conv{--c:#7d00e6;background:repeating-linear-gradient(90deg, rgba(255,255,255,.052) 0 1px, transparent 1px 3px), repeating-linear-gradient(45deg, rgba(255,255,255,.042) 0 2px, transparent 2px 5px), repeating-linear-gradient(-45deg, rgba(0,0,0,.38) 0 2px, transparent 2px 5px), linear-gradient(150deg,#1d1d24 0%,#0a0a0f 52%,#030304 100%);border:1.5px solid color-mix(in srgb, var(--c) 68%, #fff 14%); border-radius:18px}
+@media (min-width:1024px){
+ .lc-main{--c:#7d00e6;background:repeating-linear-gradient(90deg, rgba(255,255,255,.052) 0 1px, transparent 1px 3px), repeating-linear-gradient(45deg, rgba(255,255,255,.042) 0 2px, transparent 2px 5px), repeating-linear-gradient(-45deg, rgba(0,0,0,.38) 0 2px, transparent 2px 5px), linear-gradient(150deg,#1d1d24 0%,#0a0a0f 52%,#030304 100%);border:1.5px solid color-mix(in srgb, var(--c) 68%, #fff 14%); border-radius:18px;overflow:hidden}
+ .lc-conv{background:transparent;border-color:transparent;box-shadow:none}
+}
+/* (f) A mail board's head is a row: its jewel seats beside its name, the
+       head of the board - never alone on a line above it. */
+.lc-mailhead{display:flex;align-items:center;gap:10px}
+.lc-mailhead .jewel{margin-top:0}
+
 
 
 
@@ -2475,36 +2518,35 @@ body.hc-connect-off .rail-people{display:none !important}
   
 
   <div class="lc-top">
-    <button class="lc-iconbtn" id="btn-cats" aria-label="Mail categories — Inbox, Unread, Sent, Scheduled, Smart Posts, Drafts"><span class="orb sym-orb" style="--s:40px" role="img" aria-label="Mail categories"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v5a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5"/><path d="M3 14l2.5-7h13L21 14"/><path d="M12 3v7m0 0-2.8-2.8M12 10l2.8-2.8"/></svg></span><span class="lc-badge" id="cats-badge" hidden></span></button>
+    <button class="lc-iconbtn" id="btn-cats" title="Mail categories" aria-label="Mail categories — Inbox, Unread, Sent, Scheduled, Smart Posts, Drafts"><span class="orb sym-orb" style="--s:40px" role="img" aria-label="Mail categories"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v5a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5"/><path d="M3 14l2.5-7h13L21 14"/><path d="M12 3v7m0 0-2.8-2.8M12 10l2.8-2.8"/></svg></span><span class="lc-badge" id="cats-badge" hidden></span></button>
     <div class="who">
-      <button class="lc-iconbtn" data-open-card="naya" aria-label="Open Naya's contact card"><span class="orb nb-official" data-letter="N" style="--s:48px" role="img" aria-label="Naya"></span></button>
-      <div><div class="nm">Naya</div><div class="st">● awake now</div></div>
+      <div><div class="nm">Naya</div></div>
     </div>
   
-    <button class="lc-iconbtn" id="btn-contacts" aria-label="Active Contacts — people online now and recently"><span class="orb sym-orb" style="--s:40px" role="img" aria-label="Active Contacts"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5S13.9 16 14.5 19"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.7c2.3.2 4.3 1.6 5 4.3"/></svg></span></button>
-    <button class="lc-iconbtn" id="btn-lists" aria-label="Smart Lists — your lists by category, and search the whole network"><span class="orb sym-orb" style="--s:40px" role="img" aria-label="Smart Lists"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4.5" cy="6" r="1.3" fill="#fff"/><circle cx="4.5" cy="12" r="1.3" fill="#fff"/><circle cx="4.5" cy="18" r="1.3" fill="#fff"/></svg></span></button>
+    <button class="lc-iconbtn" id="btn-contacts" title="Active Contacts" aria-label="Active Contacts — people online now and recently"><span class="orb sym-orb" style="--s:40px" role="img" aria-label="Active Contacts"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5S13.9 16 14.5 19"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.7c2.3.2 4.3 1.6 5 4.3"/></svg></span></button>
+    <button class="lc-iconbtn" id="btn-lists" title="Smart Lists" aria-label="Smart Lists — your lists by category, and search the whole network"><span class="orb sym-orb" style="--s:40px" role="img" aria-label="Smart Lists"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4.5" cy="6" r="1.3" fill="#fff"/><circle cx="4.5" cy="12" r="1.3" fill="#fff"/><circle cx="4.5" cy="18" r="1.3" fill="#fff"/></svg></span></button>
   </div>
 
-  <div class="lc-dayline"><button class="lc-iconbtn" data-open-card="shawn" aria-label="Your card"><span class="orb nb-official" data-letter="S" style="--s:40px"></span></button><div class="ib-stamp lc-stamp-plaque"><span class="live-dot" style="background:#c62828;border-radius:50%;display:inline-block"></span><span class="ib-stamp-rel">Friday, December</span><span class="lc-tile" style="--tc:#07925f">4</span><span aria-hidden="true">,</span><span aria-label="2026" style="display:inline-flex;gap:2px"><span class="lc-tile" style="--tc:#c2410c">2</span><span class="lc-tile" style="--tc:#ffffff">0</span><span class="lc-tile" style="--tc:#c2410c">2</span><span class="lc-tile" style="--tc:#3f51b5">6</span></span><span class="lc-time" id="lc-clock">6:45 PM</span></div></div>
+  <div class="lc-dayline"><div class="ib-stamp lc-stamp-plaque"><span class="live-dot" style="background:#c62828;border-radius:50%;display:inline-block"></span><span class="ib-stamp-rel">Friday, December</span><span class="lc-tile" style="--tc:#07925f">4</span><span aria-hidden="true">,</span><span aria-label="2026" style="display:inline-flex;gap:2px"><span class="lc-tile" style="--tc:#c2410c">2</span><span class="lc-tile" style="--tc:#ffffff">0</span><span class="lc-tile" style="--tc:#c2410c">2</span><span class="lc-tile" style="--tc:#3f51b5">6</span></span><span class="lc-time" id="lc-clock">6:45 PM</span></div></div>
 
   <div class="lc-scroll" id="scroll">
    <section class="lc-face on" id="face-dm">
     <div class="lc-conv" id="conv">
       <div class="lc-row them"><button class="lc-iconbtn" data-open-card="naya" aria-label="Naya's card"><span class="orb nb-official" data-letter="N" style="--s:48px"></span></button>
-        <div class="gboard-rboard lc-msg arrive" style="--dc:#7d00e6;--rim-delay:0s"><div class="gboard-head"><span class="jewel" style="--jc:#7d00e6;--jcg:rgba(125,0,230,.72)"></span><h3>Naya</h3></div>
+        <div class="gboard-rboard lc-msg arrive" style="--dc:#7d00e6;--rim-delay:0s"><div class="gboard-head"><span class="jewel" style="--jc:#7d00e6;--jcg:rgba(125,0,230,.72)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2.2-2.9A8 8 0 1 1 21 12z"/></svg></span><h3>Naya</h3></div>
         <div class="gboard-body"><div class="elevated-stack"><div class="elevated-card"><p>Good evening, Shawn. This room is alive now — every message a board of graphite and light, handed back and forth between us.</p></div></div></div></div></div>
       <div class="lc-row mine"><button class="lc-iconbtn" data-open-card="shawn" aria-label="Your card"><span class="orb nb-official" data-letter="S" style="--s:48px"></span></button>
-        <div class="gboard-rboard lc-msg" style="--dc:#0f52ba;--rim-delay:-7s"><div class="gboard-head"><span class="jewel" style="--jc:#0f52ba;--jcg:rgba(15,82,186,.72)"></span><h3>Shawn</h3></div>
+        <div class="gboard-rboard lc-msg" style="--dc:#0f52ba;--rim-delay:-7s"><div class="gboard-head"><span class="jewel" style="--jc:#0f52ba;--jcg:rgba(15,82,186,.72)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2.2-2.9A8 8 0 1 1 21 12z"/></svg></span><h3>Shawn</h3></div>
         <div class="gboard-body"><div class="elevated-stack"><div class="elevated-card"><p>Show me the most beautiful DM interface anyone has ever seen.</p></div></div></div></div></div>
       <div class="lc-row them"><button class="lc-iconbtn" data-open-card="naya" aria-label="Naya's card"><span class="orb nb-official" data-letter="N" style="--s:48px"></span></button>
-        <div class="gboard-rboard lc-msg" style="--dc:#07925f;--rim-delay:-14s"><div class="gboard-head"><span class="jewel" style="--jc:#07925f;--jcg:rgba(7,146,95,.72)"></span><h3>Naya</h3></div>
+        <div class="gboard-rboard lc-msg" style="--dc:#07925f;--rim-delay:-14s"><div class="gboard-head"><span class="jewel" style="--jc:#07925f;--jcg:rgba(7,146,95,.72)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2.2-2.9A8 8 0 1 1 21 12z"/></svg></span><h3>Naya</h3></div>
         <div class="gboard-body"><div class="elevated-stack"><div class="elevated-card"><p>The builders are here — and every word in this room is a jewel, lit up and alive. Write below, and watch your own words land as a living board. Send the same object as Mail, a Post, or a Note — its face never changes, only where it goes.</p></div></div></div></div></div>
       <div class="lc-typing" id="typing"><span class="jewel" style="--jc:#7d00e6;--jcg:rgba(125,0,230,.72)"></span><span class="jewel" style="--jc:#7d00e6;--jcg:rgba(125,0,230,.72)"></span><span class="jewel" style="--jc:#7d00e6;--jcg:rgba(125,0,230,.72)"></span></div>
     </div>
    </section>
-   <section class="lc-face" id="face-mail"><div class="lc-conv"><div class="lc-facehead"><span class="jewel" style="--jc:#0f52ba;--jcg:rgba(15,82,186,.72)"></span><h3>Smart Mail</h3></div><p class="lc-empty" style="margin-top:0">Your mail lives behind the folder orb — Inbox · Unread · Sent · Scheduled · Smart Posts · Drafts.</p><div id="mail-list"></div></div></section>
-   <section class="lc-face" id="face-post"><div class="lc-conv"><div class="lc-facehead"><span class="jewel" style="--jc:#07925f;--jcg:rgba(7,146,95,.72)"></span><h3>Your Feeds</h3></div><p class="lc-empty" style="margin-top:0">What you send as a Post lands on the feed you chose.</p><div id="post-list"></div></div></section>
-   <section class="lc-face" id="face-note"><div class="lc-conv"><div class="lc-facehead"><span class="jewel" style="--jc:#d4a017;--jcg:rgba(212,160,23,.72)"></span><h3>Manual Notes</h3></div><p class="lc-empty" style="margin-top:0">Yours, in your Smart Vault — organized automatically, linked to this day. What you send as a Note lands here.</p><div id="note-list"></div></div></section>
+   <section class="lc-face" id="face-mail"><div class="lc-conv"><div class="lc-facehead"><span class="jewel" style="--jc:#0f52ba;--jcg:rgba(15,82,186,.72)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="M3.5 8l8.5 6 8.5-6"/></svg></span><h3>Smart Mail</h3></div><p class="lc-empty" style="margin-top:0">Your mail lives behind the folder orb — Inbox · Unread · Sent · Scheduled · Smart Posts · Drafts.</p><div id="mail-list"></div></div></section>
+   <section class="lc-face" id="face-post"><div class="lc-conv"><div class="lc-facehead"><span class="jewel" style="--jc:#07925f;--jcg:rgba(7,146,95,.72)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.8" fill="#fff"/><path d="M8.5 15.5a5 5 0 0 1 0-7M15.5 8.5a5 5 0 0 1 0 7M6 18a9.4 9.4 0 0 1 0-12M18 6a9.4 9.4 0 0 1 0 12"/></svg></span><h3>Your Feeds</h3></div><p class="lc-empty" style="margin-top:0">What you send as a Post lands on the feed you chose.</p><div id="post-list"></div></div></section>
+   <section class="lc-face" id="face-note"><div class="lc-conv"><div class="lc-facehead"><span class="jewel" style="--jc:#d4a017;--jcg:rgba(212,160,23,.72)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></span><h3>Manual Notes</h3></div><p class="lc-empty" style="margin-top:0">Yours, in your Smart Vault — organized automatically, linked to this day. What you send as a Note lands here.</p><div id="note-list"></div></div></section>
   </div>
 
   <div class="lc-composer" id="composer">
@@ -2640,7 +2682,7 @@ var FEEDS = ['Personal','Business','NayaNET'];
 var store = {mail:[],posts:[],notes:[]};
 try{ var s = localStorage.getItem('lc-store-v1'); if(s) store = JSON.parse(s); }catch(e){}
 function save(){ try{ localStorage.setItem('lc-store-v1', JSON.stringify(store)); }catch(e){} }
-if(!store.received){ store.received=[{from:'wrena',cat:'Personal',blocks:['The new boards are in — graphite, elevated, alive. Take a look when you land.'],text:'The new boards are in — graphite, elevated, alive. Take a look when you land.',read:false},{from:'terra',cat:'Business',blocks:['Infrastructure held all night. The rail you asked for is on my list next.'],text:'Infrastructure held all night. The rail you asked for is on my list next.',read:true}]; }
+if(!store.received){ store.received=[{from:'wrena',cat:'Personal',blocks:['The new boards are in — graphite, elevated, alive. Take a look when you land.'],text:'The new boards are in — graphite, elevated, alive. Take a look when you land.',read:false},{from:'terra',cat:'Business',blocks:['Infrastructure held all night. The new boards are on my list next.'],text:'Infrastructure held all night. The new boards are on my list next.',read:true}]; }
 if(!store.scheduled){ store.scheduled=[]; }
 if(!store.lastChat){ store.lastChat={}; }
 if(!store.pings){ store.pings=[]; }
@@ -2686,7 +2728,7 @@ function msgBoard(who, text, c, withHead, arrive, crownHere, delay){
   var p=PEOPLE[who];
   var b=document.createElement('div'); b.className='gboard-rboard lc-msg'+(arrive?' arrive':'');
   b.style.setProperty('--dc',c); b.style.setProperty('--rim-delay',(delay||0)+'s');
-  b.innerHTML=(withHead?'<div class="gboard-head"><span class="jewel" style="--jc:'+c+';--jcg:'+c+'"></span><h3>'+p.alias+'</h3></div>':'')+
+  b.innerHTML=(withHead?'<div class="gboard-head"><span class="jewel" style="--jc:'+c+';--jcg:'+c+'"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2.2-2.9A8 8 0 1 1 21 12z"/></svg></span><h3>'+p.alias+'</h3></div>':'')+
    '<div class="gboard-body"><div class="elevated-stack"><div class="elevated-card">'+(crownHere&&crownSrc?'<div style="width:100%"><img src="'+crownSrc+'" alt="" style="width:100%;height:auto;display:block;border-radius:12px;margin-bottom:8px"></div>':'')+'<p>'+jewelize(text)+'</p></div></div></div>';
   return b;
 }
@@ -2707,7 +2749,7 @@ function wireOrbs(root){ root.querySelectorAll('.orb:not([data-filled])').forEac
   el.addEventListener('pointerdown',function(){el.classList.add('surging','pressing');});
   ['pointerup','pointerleave','pointercancel'].forEach(function(ev){el.addEventListener(ev,function(){el.classList.remove('surging','pressing');});});
 });}
-function wireCards(root){ root.querySelectorAll('[data-open-card]').forEach(function(b){ if(b.dataset.wired) return; b.dataset.wired='1'; b.addEventListener('click',function(){ openCard(b.getAttribute('data-open-card')); }); }); }
+function wireCards(root){ root.querySelectorAll('[data-open-card]').forEach(function(b){ if(b.dataset.wired) return; b.dataset.wired='1'; b.addEventListener('click',function(){ var pc=document.getElementById('panel-card'); if(pc){ var r=b.getBoundingClientRect(); pc.classList.toggle('from-left', (r.left + r.width/2) < window.innerWidth/2); } openCard(b.getAttribute('data-open-card')); }); }); }
 /* ---- composer blocks ---- */
 var blocksEl=document.getElementById('blocks');
 var boxctl=document.getElementById('boxctl');
@@ -2848,7 +2890,7 @@ function blocksHTML(m){ return (m.blocks||[m.text]).map(function(b){ return '<p>
   function mailCard(head, m, meta){ return '<div class="lc-readback"><h3>'+head+'</h3>'+(m.img? '<img src="'+m.img+'" alt="" style="width:100%;height:auto;display:block;border-radius:10px;margin-bottom:8px">' : '')+blocksHTML(m)+'<p class="meta">'+meta+'</p></div>'; }
   function renderMailView(){ var el=document.getElementById('mail-list'); if(!el) return; var h='';
     if(curMailCat==='inbox'||curMailCat==='unread'){ var items=store.received.filter(function(m){ return curMailCat==='inbox' || !m.read; });
-      h = items.length? items.map(function(m){ var p=PEOPLE[m.from]||{alias:m.from}; return '<div class="lc-readback lc-inbox'+(m.read?'':' unread')+'" data-inbox="'+store.received.indexOf(m)+'" tabindex="0" role="button" aria-label="Mail from '+esc(p.alias)+(m.read?'':', unread')+'"><h3>'+(m.read?'':'<span class="jewel" style="--jc:#c62828;--jcg:#c62828"></span> ')+'From '+esc(p.alias)+' · '+esc(m.cat||'Personal')+' mail</h3>'+blocksHTML(m)+'<p class="meta">'+(m.read?'Read':'Unread — tap to mark read')+' · Friday, December 4</p></div>'; }).join('') : '<p class="lc-empty">'+(curMailCat==='unread'?'Nothing unread — you are caught up.':'Your inbox is empty.')+'</p>'; }
+      h = items.length? items.map(function(m){ var p=PEOPLE[m.from]||{alias:m.from}; return '<div class="lc-readback lc-inbox'+(m.read?'':' unread')+'" data-inbox="'+store.received.indexOf(m)+'" tabindex="0" role="button" aria-label="Mail from '+esc(p.alias)+(m.read?'':', unread')+'"><h3 class="lc-mailhead">'+(m.read?'':'<span class="jewel" style="--jc:#c62828;--jcg:rgba(198,40,40,.72)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="M3.5 8l8.5 6 8.5-6"/></svg></span>')+'<span>From '+esc(p.alias)+' · '+esc(m.cat||'Personal')+' mail</span></h3>'+blocksHTML(m)+'<p class="meta">'+(m.read?'Read':'Unread — tap to mark read')+' · Friday, December 4</p></div>'; }).join('') : '<p class="lc-empty">'+(curMailCat==='unread'?'Nothing unread — you are caught up.':'Your inbox is empty.')+'</p>'; }
     else if(curMailCat==='sent'){ h = store.mail.length? store.mail.map(function(m){ var p=PEOPLE[m.to]||{alias:m.toName||'Someone'}; return mailCard('To '+esc(p.alias)+' · '+esc(m.cat||'Personal')+' mail', m, 'Delivered · Friday, December 4'); }).join('') : '<p class="lc-empty">No mail sent yet.</p>'; }
     else if(curMailCat==='scheduled'){ h = store.scheduled.length? store.scheduled.map(function(m, i){ return '<div class="lc-readback"><h3>'+(m.kind==='post'?'Post':'Mail')+' · scheduled</h3>'+blocksHTML(m)+'<p class="meta">'+(m.kind==='mail'?('To '+(m.toName||'—')+' · '):'')+'Waiting for you to send it</p><button type="button" class="lc-pill" data-sendnow="'+i+'" style="--pc:#d4a017;--pcg:rgba(212,160,23,.45)">Send now</button></div>'; }).join('') : '<p class="lc-empty">Nothing scheduled — write something, tap the clock in the box, and it waits here.</p>'; }
     else if(curMailCat==='drafts'){ var bs=composerBlocks(); h = bs.length? '<div class="lc-readback"><h3>Draft · in the composer now</h3>'+bs.map(function(b){ return '<p>'+jewelize(b)+'</p>'; }).join('')+'<p class="meta">'+bs.length+(bs.length===1?' block':' blocks')+' · unsent</p><button type="button" class="lc-pill" data-gowrite="1" style="--pc:#c2410c;--pcg:rgba(194,65,12,.45)">Back to writing</button></div>' : '<p class="lc-empty">No draft — what you write in the composer waits here until you send it.</p>'; }
@@ -2885,7 +2927,7 @@ sendBtn.addEventListener('click',function(){ if(dest==='post'||dest==='mail'){ o
 function setMode(m){ document.querySelectorAll('.lc-mode').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-mode')===m?'true':'false'); });
   ['dm','mail','post','note'].forEach(function(f){ document.getElementById('face-'+f).classList.toggle('on', f===m); });
   if(m==='post') setDest('post'); else if(m==='note') setDest('note'); else if(m==='mail') setDest('mail'); else setDest('dm');
-  document.getElementById('scroll').scrollTop=0; }
+  var RN={mail:'Smart Mail',post:'Your Feeds',note:'Manual Notes'}; var rnEl=document.querySelector('.lc-top .nm'); if(rnEl) rnEl.textContent = m==='dm' ? (PEOPLE[partner] ? PEOPLE[partner].alias : 'Naya') : RN[m]; document.getElementById('scroll').scrollTop=0; }
 document.querySelectorAll('.lc-mode').forEach(function(b){ b.addEventListener('click',function(){ setMode(b.getAttribute('data-mode')); }); });
 /* ---- summoned panels ---- */
 function openPanel(id){ document.querySelectorAll('.lc-panel').forEach(function(p){ p.classList.remove('on'); }); if(id) document.getElementById(id).classList.add('on'); }
