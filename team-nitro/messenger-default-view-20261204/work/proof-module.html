@@ -1874,6 +1874,7 @@ body{background:#010102;font-family:"Marcellus",Georgia,serif;color:#fff}
 .lc-inbox{cursor:pointer}
 .lc-inbox .jewel svg{position:relative;z-index:2;width:58%;height:58%;display:block;margin:auto;filter:drop-shadow(0 1px 2px rgba(0,0,0,.8))}
 .lc-facehead .jewel svg,.gboard-head .jewel svg{position:relative;z-index:2;width:58%;height:58%;display:block;margin:auto;filter:drop-shadow(0 1px 2px rgba(0,0,0,.8))}
+.lc-sp-sec h4 .jewel svg{position:relative;z-index:2;width:58%;height:58%;display:block;margin:auto;filter:drop-shadow(0 1px 2px rgba(0,0,0,.8))}
 .lc-inbox.unread{border-color:rgba(198,40,40,.6)}
 @media (min-width:1024px){ .lc-app{max-width:none;width:100%;margin:0} }
 .lc-panel{left:auto;right:0;width:min(400px,94%);transform:translateX(106%);transition:transform .35s ease,visibility .35s;display:flex;visibility:hidden}
@@ -2847,14 +2848,14 @@ function blocksHTML(m){ return (m.blocks||[m.text]).map(function(b){ return '<p>
   var SP_BUBBLE='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12Z"/></svg>';
   function spTiles(n, c){ return String(Math.max(0, n)).split('').map(function(d){ return '<span class="lc-tile" style="--tc:'+c+'">'+d+'</span>'; }).join(''); }
   function flashBtn(b, msg){ var o=b.innerHTML; b.innerHTML='<span style="font-size:17px">'+msg+'</span>'; setTimeout(function(){ b.innerHTML=o; }, 1500); }
-  function spSections(m){ var bs=(m.blocks&&m.blocks.length)?m.blocks:[m.text]; return bs.slice(0, SP_SECTIONS.length).map(function(b, i){ var s=SP_SECTIONS[i]; return '<section class="elevated-card lc-sp-sec'+(i===0?' lc-sp-nut':'')+'"><h4><span class="jewel" style="--jc:'+s[1]+';--jcg:'+s[1]+'"></span>'+s[0]+'</h4><p>'+jewelize(b)+'</p></section>'; }).join(''); }
+  function spSections(m){ var bs=(m.blocks&&m.blocks.length)?m.blocks:[m.text]; return bs.slice(0, SP_SECTIONS.length).map(function(b, i){ var s=SP_SECTIONS[i]; return '<section class="elevated-card lc-sp-sec'+(i===0?' lc-sp-nut':'')+'"><h4><span class="jewel" style="--jc:'+s[1]+';--jcg:'+s[1]+'"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.8" fill="#fff"/><path d="M8.5 15.5a5 5 0 0 1 0-7M15.5 8.5a5 5 0 0 1 0 7M6 18a9.4 9.4 0 0 1 0-12M18 6a9.4 9.4 0 0 1 0 12"/></svg></span>'+s[0]+'</h4><p>'+jewelize(b)+'</p></section>'; }).join(''); }
   function smartPostHTML(m, idx){
     var pid = m.ts? ('spost-'+m.ts) : ('spost-old'+idx);
     var love=(m.loveBase||0)+(m.loved?1:0), like=(m.likeBase||0)+(m.liked?1:0);
     var stars=''; for(var i=1;i<=5;i++){ stars+='<button type="button" class="lc-sp-star'+(i<=(m.rating||0)?' on':'')+'" data-sp-act="rate" data-v="'+i+'" aria-label="Rate '+i+' of 5" aria-pressed="'+(i===(m.rating||0)?'true':'false')+'">'+SP_STAR+'</button>'; }
     var comments=(m.comments||[]).map(function(c){ var p=PEOPLE[c.who]||PEOPLE.shawn; return '<div class="lc-sp-comment">'+orbHTMLBtn(c.who, p.letter, 36)+'<div class="elevated-card lc-sp-cbub"><p class="who">'+esc(p.alias)+'</p><p>'+jewelize(c.text)+'</p></div></div>'; }).join('');
     return '<article class="gboard-rboard lc-msg lc-sp" id="'+pid+'" data-idx="'+idx+'" style="--dc:#07925f;--rim-delay:-7s">'
-      +'<div class="gboard-head"><span class="jewel" style="--jc:#07925f;--jcg:rgba(7,146,95,.72)"></span><h3>Shawn</h3>'+orbHTMLBtn('shawn','S',48)+'</div>'
+      +'<div class="gboard-head"><span class="jewel" style="--jc:#07925f;--jcg:rgba(7,146,95,.72)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.8" fill="#fff"/><path d="M8.5 15.5a5 5 0 0 1 0-7M15.5 8.5a5 5 0 0 1 0 7M6 18a9.4 9.4 0 0 1 0-12M18 6a9.4 9.4 0 0 1 0 12"/></svg></span><h3>Shawn</h3>'+orbHTMLBtn('shawn','S',48)+'</div>'
       +'<div class="gboard-body"><p class="lc-sp-feedline"><b>Smart Post</b> · '+esc(m.feed)+' feed · Friday, December 4</p>'
       +'<div class="elevated-stack">'+(m.img? '<div class="elevated-card lc-sp-imgcard"><img src="'+m.img+'" alt="The picture on this post"></div>' : '')+spSections(m)+'</div>'
       +'<div class="lc-sp-rate"><span class="lc-sp-ratelab">Rate the Intelligence</span>'+stars+'</div>'
