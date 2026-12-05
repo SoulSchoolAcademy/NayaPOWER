@@ -989,7 +989,7 @@ body.sr-qmode .daybar{border-bottom:1.5px solid rgba(142,36,170,.65)}
 .sr-genre-chev{margin-left:auto;flex:0 0 auto;font-size:19px;line-height:1;color:#fff;padding:2px 6px}
 .sr-genre-list{width:100%}
 </style>
-</head>
+<script>try{var __ua=(location.pathname.split('/').filter(Boolean).pop()||'').toLowerCase();if(__ua&&__ua.indexOf('.')<0&&__ua!=='index'){localStorage.setItem('nayanet_smart_alias',__ua);window.__nayaAlias=__ua;}}catch(e){}</script></head>
 <body>
 <div class="royal-frame" aria-hidden="true"><div class="rf-et top"></div><div class="rf-es left"></div><div class="rf-es right"></div><div class="rf-rim"></div><div class="rf-corner tl"></div><div class="rf-corner tr"></div><div class="rf-corner bl"></div><div class="rf-corner br"></div><div class="rf-n top"></div></div>
 
@@ -4615,5 +4615,292 @@ function fx15InitialColour(ch){
 })();
 </script>
 
+
+<script>
+/* ============================================================
+   UNIVERSAL READER SEAM v2 — STAGED (walk-fill-proof-20261205)
+   Appended to the LIVE bytes of About / Skills / Settings.
+   Makes each page a universal citizen page, reading the walk's
+   ONE store (hub_smart_notes, author = alias, source
+   'vault-citizen-save') + the enroll registry
+   (nayanet_identities):
+   1. NAME from the enroll registry (the source) — shows even
+      when the walk's final save never fired (early close);
+      the walk's -F-identity row is the fallback.
+   2. Every walk field renders the citizen's own answer, or
+      honestly "Not set yet" — never the baked demo persona.
+   3. Favourites (brand / hobby / love-else / music / artists)
+      get their home: a Favourites chapter on About.
+   4. Settings mirrors the walk: Name + Smart Name rows,
+      "Connect with" reads the walk's connect answer, and the
+      YOUR LINKS slots carry the walk's links.
+   5. Achievements live on Skills only (guarded on Settings).
+   The seam writes nothing to any store; it corrects the page's
+   own data/DOM, then lets the page re-render itself.
+   ============================================================ */
+(function () {
+  'use strict';
+  var PAGE = 'settings'; /* about | skills | settings */
+  var CFG = { url: 'https://dahisasgpfvziswqvmvm.supabase.co', key: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRhaGlzYXNncGZ2emlzd3F2bXZtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc2MjM3ODgsImV4cCI6MjEwMzE5OTc4OH0.zX2r3T23sKebUMBdNg-4Noxos8JFOHaK2rRwqAVXU_s' };
+  var H = { 'apikey': CFG.key, 'Authorization': 'Bearer ' + CFG.key };
+  var st = { page: PAGE, alias: '', name: '', nameSource: '', rows: 0, filled: [], emptied: [], removed: [], errors: [] };
+  window.__universal = st;
+
+  function aliasFromUrl() {
+    var parts = location.pathname.split('/').filter(Boolean);
+    for (var i = parts.length - 1; i >= 0; i--) {
+      var p = decodeURIComponent(parts[i]).toLowerCase();
+      if (/^[a-z0-9][a-z0-9_-]*$/.test(p) && ['about', 'skills', 'settings', 'index', 'index.html'].indexOf(p) < 0) return p;
+    }
+    var q = new URLSearchParams(location.search).get('alias');
+    if (q) return q.toLowerCase();
+    try { return (localStorage.getItem('nayanet_smart_alias') || '').toLowerCase(); } catch (e) { return ''; }
+  }
+
+  function getJSON(url, tries) {
+    tries = tries || 3;
+    return fetch(url, { headers: H, cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .catch(function (e) {
+        if (tries > 1) return new Promise(function (res) { setTimeout(res, 1800); }).then(function () { return getJSON(url, tries - 1); });
+        throw e;
+      });
+  }
+
+  var ABOUT_MAP = {
+    'Motto': ['motto'], 'Vision': ['vision'], 'Goal': ['goal'], 'Mission': ['mission'],
+    'Love': ['love'], "Don't Love": ['dontlove'], 'My Thing': ['thing'],
+    'Values': ['values'], 'Stand For': ['stand'], 'Promise': ['promise']
+  };
+  var SKILLS_MAP = {
+    'My Gift': ['gift'], 'The Benefit': ['benefit'], 'Unique': ['unique'], 'My Work': ['work'],
+    'Experience': ['experience'], 'Achievements': ['achievements'], 'Education': ['education']
+  };
+
+  function buildValues(rows) {
+    var F = {}, Q = {}, identity = null;
+    rows.forEach(function (r) {
+      var m = /^IB-VAULT-[^-]+-([FQ])-(.+)$/.exec(r.ib_id || '');
+      if (!m) return;
+      if (m[1] === 'F') F[m[2]] = r.nutshell;
+      else Q[m[2]] = r.nutshell;
+    });
+    try { identity = JSON.parse(F['identity'] || 'null'); } catch (e) {}
+    function val(key) { return Q[key] || F[key] || ''; }
+    function composite(keys) {
+      var parts = [];
+      keys.forEach(function (k) { var v = val(k); if (v) parts.push(v); });
+      return parts.join(' · ');
+    }
+    return { F: F, Q: Q, identity: identity, val: val, composite: composite };
+  }
+
+  function skillsComposite(field, V) {
+    if (field === 'connect') return V.val('connectown') || V.val('connect');
+    if (field === 'industry') {
+      var parts = [];
+      if (V.F['industry']) parts.push(V.F['industry']);
+      var sk = [];
+      ['skill1', 'skill2', 'skill3', 'skill4', 'skill5'].forEach(function (k) { if (V.F[k]) sk.push(V.F[k]); });
+      if (sk.length) parts.push(sk.join(' · '));
+      else if (V.F['skills']) parts.push(V.F['skills']);
+      return parts.join(' — ');
+    }
+    return V.val(field);
+  }
+
+  function favouritesText(V) {
+    var parts = [];
+    if (V.F['brand']) parts.push('Brand — ' + V.F['brand']);
+    if (V.F['hobby']) parts.push('Hobby — ' + V.F['hobby']);
+    if (V.F['music']) parts.push('Music — ' + V.F['music']);
+    if (V.F['artists']) parts.push('Artists — ' + V.F['artists']);
+    if (V.F['loveelse']) parts.push(V.F['loveelse']);
+    return parts.join(' · ');
+  }
+
+  function applyDeck(V) {
+    var MAP = PAGE === 'about' ? ABOUT_MAP : SKILLS_MAP;
+    var name = st.name;
+    if (name) {
+      var up = name.toUpperCase();
+      document.querySelectorAll('.np-tag').forEach(function (el) {
+        el.textContent = (PAGE === 'about' ? 'ABOUT' : 'SKILLS') + ' — ' + up;
+      });
+      document.querySelectorAll('.deck-status').forEach(function (el) {
+        if (/PRESENTS/i.test(el.textContent)) el.textContent = up + ' PRESENTS';
+      });
+      document.querySelectorAll('.station').forEach(function (el) {
+        if (/NAYA/i.test(el.textContent)) el.textContent = (PAGE === 'about' ? 'ABOUT' : 'SKILLS') + ' — ' + up;
+      });
+      document.querySelectorAll('.pm-cover-text h1, .pm-cover-text h2, .cover-name').forEach(function (el) {
+        if (/^naya/i.test(el.textContent.trim())) el.textContent = name;
+      });
+    }
+    var saying = document.querySelector('p.cover-saying');
+    if (saying) {
+      var s = PAGE === 'about' ? V.val('motto') : (V.val('gift') || V.val('motto'));
+      saying.textContent = s ? '\u201C' + s + '\u201D' : '';
+    }
+    if (typeof GROUPS !== 'undefined' && Array.isArray(GROUPS)) {
+      GROUPS.forEach(function (g) {
+        var t = (g.t || '').trim();
+        var v = '';
+        if (PAGE === 'skills' && t === 'Connect') v = skillsComposite('connect', V);
+        else if (PAGE === 'skills' && t === 'Industry & Skills') v = skillsComposite('industry', V);
+        else if (PAGE === 'about' && t === 'Who I Am') {
+          /* the identity chapter: the citizen, from the registry + record */
+          var bits = [];
+          if (name) bits.push(name + ' — @' + st.alias);
+          var home = V.composite(['city', 'province', 'country']);
+          if (home) bits.push('Where I am from: ' + home);
+          v = bits.join('. ');
+          if (v) { g.a = v; g.b = ''; if (Array.isArray(g.d)) g.d = g.d.map(function (layer) { return [layer[0], v]; }); st.filled.push(t); return; }
+          g.a = 'Not set yet'; g.b = ''; if (Array.isArray(g.d)) g.d = g.d.map(function (layer) { return [layer[0], 'Not set yet']; });
+          st.emptied.push(t); return;
+        }
+        else if (MAP[t]) v = V.val(MAP[t][0]);
+        else return;
+        if (v) { g.a = v; st.filled.push(t); }
+        else {
+          g.a = 'Not set yet'; g.b = '';
+          if (Array.isArray(g.d)) g.d = g.d.map(function (layer) { return [layer[0], 'Not set yet']; });
+          st.emptied.push(t);
+        }
+      });
+      /* Favourites get their home on About (Shawn's mapping) */
+      if (PAGE === 'about' && !GROUPS.some(function (g) { return (g.t || '').trim() === 'Favourites'; })) {
+        var fav = favouritesText(V);
+        var love = GROUPS.filter(function (g) { return (g.t || '').trim() === 'Love'; })[0];
+        GROUPS.push({
+          t: 'Favourites', img: love ? love.img : 12,
+          a: fav || 'Not set yet', b: '',
+          d: [['In a Nutshell', fav || 'Not set yet']]
+        });
+        (fav ? st.filled : st.emptied).push('Favourites');
+      }
+    }
+    document.querySelectorAll('.ib-layer').forEach(function (l) {
+      var lab = l.querySelector('.b-script');
+      var p = l.querySelector('.ib-layer-body p');
+      if (!lab || !p) return;
+      var t = lab.textContent.trim();
+      var v = '';
+      if (PAGE === 'skills' && t === 'Connect') v = skillsComposite('connect', V);
+      else if (PAGE === 'skills' && t === 'Industry & Skills') v = skillsComposite('industry', V);
+      else if (PAGE === 'about' && t === 'Favourites') v = favouritesText(V);
+      else if (MAP[t]) v = V.val(MAP[t][0]);
+      else return;
+      p.textContent = v || 'Not set yet';
+    });
+    try { if (typeof renderSlide === 'function') renderSlide(); } catch (e) {}
+  }
+
+  function setRow(label, value) {
+    var n = 0;
+    document.querySelectorAll('.fx22-row, .fx5-row').forEach(function (row) {
+      var nm = row.querySelector('.fx22-name, .fx5-name');
+      var vl = row.querySelector('.fx22-val, .fx5-val');
+      if (nm && vl && nm.textContent.trim() === label) {
+        vl.textContent = value;
+        var btn = row.querySelector('button');
+        if (btn && value && value !== 'Not set yet') btn.textContent = '\u2726 Edit';
+        n++;
+      }
+    });
+    return n;
+  }
+
+  function applySettings(V) {
+    /* the name, from the enroll registry — even after an early close */
+    if (st.name) { if (setRow('Name', st.name)) st.filled.push('Name'); }
+    if (st.alias) setRow('Smart Name', st.alias);
+    /* Break 1: Connect with reads the walk's connect answer */
+    var cw = V.val('connectown') || V.val('connect');
+    if (cw) { if (setRow('Connect with', cw)) st.filled.push('Connect with'); }
+    /* Break 2 (fallback): YOUR LINKS slots carry the walk's links —
+       fill only slots the page left empty */
+    var slotMap = { 'YOUR WEBSITE': 'link1', 'FACEBOOK': 'link2', 'INSTAGRAM': 'link3', 'TIKTOK': 'link4', 'YOUTUBE': 'link5' };
+    document.querySelectorAll('.sl-row').forEach(function (row) {
+      var head = row.querySelector('.sl-head');
+      var inputs = row.querySelectorAll('input.sl-in');
+      if (!head || !inputs.length) return;
+      var label = head.textContent.trim().toUpperCase();
+      function fill(inp, val) {
+        if (inp && !inp.value && val) {
+          inp.value = val;
+          try { inp.dispatchEvent(new Event('input', { bubbles: true })); inp.dispatchEvent(new Event('change', { bubbles: true })); } catch (e) {}
+          st.filled.push('link:' + label);
+        }
+      }
+      if (label === 'OTHER') {
+        fill(inputs[0], V.F['link6name'] || '');
+        fill(inputs[1], V.F['link6url'] || '');
+      } else if (slotMap[label]) {
+        fill(inputs[0], V.F[slotMap[label] + 'url'] || '');
+      }
+    });
+    /* achievements live on Skills only — remove any Settings board */
+    document.querySelectorAll('.fx22-row, .fx5-row').forEach(function (row) {
+      var nm = row.querySelector('.fx22-name, .fx5-name');
+      if (nm && /achievement/i.test(nm.textContent)) {
+        var board = row.closest('.ib-layer') || row;
+        board.style.display = 'none';
+        st.removed.push('achievements-board');
+      }
+    });
+  }
+
+  function run() {
+    var alias = aliasFromUrl();
+    st.alias = alias;
+    if (!alias) { st.errors.push('no-alias'); return; }
+    var regUrl = CFG.url + '/rest/v1/nayanet_identities?alias=eq.' + encodeURIComponent(alias) + '&select=name,alias,cert_no';
+    var rowsUrl = CFG.url + '/rest/v1/hub_smart_notes?author=eq.' + encodeURIComponent(alias) + '&source=eq.vault-citizen-save&select=ib_id,title,nutshell&limit=500';
+    Promise.all([
+      getJSON(regUrl).catch(function (e) { st.errors.push('registry: ' + e.message); return []; }),
+      getJSON(rowsUrl).catch(function (e) { st.errors.push('rows: ' + e.message); return []; })
+    ]).then(function (res) {
+      var reg = (res[0] && res[0][0]) || null;
+      var rows = res[1] || [];
+      st.rows = rows.length;
+      var V = buildValues(rows);
+      if (reg && reg.name) { st.name = reg.name; st.nameSource = 'enroll-registry'; }
+      else if (V.identity && V.identity.name) { st.name = V.identity.name; st.nameSource = 'identity-row'; }
+      var attempts = 0;
+      var tryApply = function () {
+        attempts++;
+        try {
+          if (PAGE === 'settings') {
+            applySettings(V);
+            /* Settings mounts its views lazily (on scroll / on door
+               taps) — stand guard: whenever new rows mount, correct
+               them too. Idempotent; the guard lifts after 90s. */
+            if (!st._guard && typeof MutationObserver !== 'undefined') {
+              st._guard = true;
+              var pending = false;
+              var obs = new MutationObserver(function () {
+                if (pending) return;
+                pending = true;
+                setTimeout(function () { pending = false; try { applySettings(V); } catch (e) {} }, 600);
+              });
+              obs.observe(document.body, { childList: true, subtree: true });
+              setTimeout(function () { try { obs.disconnect(); } catch (e) {} }, 90000);
+            }
+            var rowsPresent = document.querySelectorAll('.fx22-row, .fx5-row').length;
+            if (rowsPresent < 3 && attempts < 8) { setTimeout(tryApply, 3000); return; }
+          } else applyDeck(V);
+          st.appliedAt = new Date().toISOString();
+          st.attempts = attempts;
+        } catch (e) { st.errors.push('apply: ' + e.message); }
+      };
+      setTimeout(tryApply, 2500);
+    });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
+  else run();
+})();
+
+</script>
 </body>
 </html>
