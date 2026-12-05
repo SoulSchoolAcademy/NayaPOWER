@@ -2904,20 +2904,20 @@ function setDest(d){ dest=d; }
   function done(){ live=false; orb.classList.remove('surging'); btn.setAttribute('aria-label','Dictate — speak and your words land in the board'); }
   var statusEl=document.getElementById('dict-status');
   function say(msg){ if(statusEl){ statusEl.textContent=msg||''; statusEl.style.display=msg?'block':'none'; } }
-  var baseText='', finalText='', restarts=0, wantLive=false;
+  var baseText='', finalText='', restarts=0, wantLive=false, errHold=false;
   function target(){ var tas=blocksEl.querySelectorAll('textarea'); return tas[tas.length-1]; }
   function startRec(){
     rec=new SR(); rec.interimResults=true; rec.continuous=true; rec.lang='en-US'; rec.maxAlternatives=1;
     rec.onresult=function(ev){ var interim=''; for(var i=ev.resultIndex;i<ev.results.length;i++){ var r=ev.results[i]; if(r.isFinal){ finalText+=(finalText?' ':'')+r[0].transcript.trim(); } else { interim+=r[0].transcript; } }
       var ta=target(); if(ta){ ta.value=(baseText+(baseText&&finalText?' ':'')+finalText+(interim?((baseText||finalText)?' ':'')+interim:'')); ta.scrollTop=ta.scrollHeight; syncSend(); } };
-    rec.onend=function(){ if(wantLive && restarts<40){ restarts++; try{ rec.start(); return; }catch(e){} } done(); say(''); };
-    rec.onerror=function(ev){ if(ev.error==='not-allowed'||ev.error==='service-not-allowed'){ wantLive=false; done(); say('Microphone is blocked — allow it in your browser, then tap the mic again.'); } else if(ev.error==='no-speech'){ /* keep listening */ } else if(ev.error==='aborted'){ wantLive=false; done(); say(''); } };
+    rec.onend=function(){ if(wantLive && restarts<40){ restarts++; try{ rec.start(); return; }catch(e){} } done(); if(!errHold) say(''); };
+    rec.onerror=function(ev){ var er=(ev&&ev.error)?ev.error:''; if(er==='not-allowed'||er==='service-not-allowed'){ wantLive=false; errHold=true; done(); say('Microphone is blocked — allow it in your browser, then tap the mic again.'); } else if(er==='no-speech'){ /* keep listening */ } else if(er==='aborted'){ wantLive=false; done(); say(''); } else { wantLive=false; errHold=true; done(); say('Dictation stopped'+(er?' ('+er+')':'')+' — tap the mic to try again.'); } };
     try{ rec.start(); }catch(e){ done(); }
   }
   btn.addEventListener('click',function(){
     if(!SR){ say('Dictation is not available in this browser.'); return; }
     if(live){ wantLive=false; try{rec.stop();}catch(e){} done(); say(''); return; }
-    var ta=target(); baseText=ta?ta.value.replace(/\s+$/,''):''; finalText=''; restarts=0; wantLive=true;
+    var ta=target(); baseText=ta?ta.value.replace(/\s+$/,''):''; finalText=''; restarts=0; errHold=false; wantLive=true;
     startRec(); live=true; orb.classList.add('surging'); btn.setAttribute('aria-label','Listening — tap to stop'); say('Listening — your words write themselves as you speak.');
   });
 })();
