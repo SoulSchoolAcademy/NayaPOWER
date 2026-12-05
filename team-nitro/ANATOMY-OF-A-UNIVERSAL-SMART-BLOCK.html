@@ -2631,10 +2631,6 @@ button.orb, .orb-btn{ cursor:pointer; border:none; background:none; padding:0; f
   .demo-menu button{background:linear-gradient(135deg,#0b0c10,#050607);color:#fff;border:1.5px solid #0f52ba;border-radius:999px;padding:8px 14px;font-size:17px;cursor:pointer;font-family:Marcellus,serif}
   .addbar{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
   .addbar button{background:linear-gradient(135deg,#0b0c10,#050607);color:#fff;border:1.5px solid #8e24aa;border-radius:999px;padding:10px 18px;font-size:17px;cursor:pointer;font-family:Marcellus,serif}
-  .player-audio{width:100%;margin-top:10px}
-  .player-row{display:block}
-  .player-frame{flex:none;width:100%;max-width:640px;margin:12px auto 0;aspect-ratio:16/9}
-  .player-frame .vid-poster{aspect-ratio:16/9}
   .ib-vid .vid-poster.ar-poster-169{aspect-ratio:16/9;height:auto;min-height:0}
   .prov-table{width:100%;border-collapse:collapse;color:#fff;font-size:17px}
   .prov-table td,.prov-table th{border:1px solid rgba(255,255,255,.25);padding:8px 10px;text-align:left;vertical-align:top}
@@ -2665,16 +2661,106 @@ button.orb, .orb-btn{ cursor:pointer; border:none; background:none; padding:0; f
      conic — copied stop for stop — with the template's registered orbit
      angle (--oa, @property-landed at the top of this file) at 24s. */
   .topboard-glow{--lc:#f4efff;border-radius:18px;box-shadow:0 14px 30px rgba(0,0,0,.56),0 0 34px -8px var(--lc);animation:ib-breathe 6.5s ease-in-out infinite}
-  .topboard-head{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding:18px 22px 12px}
+  .topboard-head{display:grid;grid-template-columns:1fr auto;align-items:center;gap:16px;padding:18px 22px 4px}
+  .topboard-stamp{display:flex;justify-content:center;padding:2px 22px 10px}
   .topboard-label{justify-self:start;font-size:17px;font-weight:700;letter-spacing:.22em;color:#fff}
-  .topboard-date{justify-self:center;display:inline-flex;align-items:center;font-size:17px;letter-spacing:.05em;color:#fff;white-space:nowrap}
-  .topboard-dot{flex:none;width:11px;height:11px;border-radius:50%;margin-right:9px;background:radial-gradient(circle at 38% 30%, #c07dff, #7d00e6 55%, #2a0050);box-shadow:0 0 10px rgba(125,0,230,.8)}
   .topboard-head .orb{margin:0;justify-self:end}
-  .topboard-h{font-family:Marcellus,serif;font-size:25px;font-weight:400;line-height:1.35;color:#fff;margin:2px 0 8px}
-  .topboard-sub{font-size:19px;line-height:1.6;color:#fff;margin:0 0 18px}
+  .topboard-h{font-family:Marcellus,serif;font-size:28px;font-weight:400;line-height:1.35;color:#fff;margin:2px 0 8px;text-align:center;text-transform:uppercase}
+  .btnset .elevated-card p.topboard-sub{font-size:19px;line-height:1.6;color:#fff;margin:0 0 18px;text-align:center}
   .btnset .elevated-card.topboard-inner{display:block}
   .btnset .gboard-rboard.topboard::after{background:conic-gradient(from var(--oa,0deg), transparent 0deg, transparent 64%, rgba(255,255,255,.30) 76%, rgba(255,255,255,.78) 84%, #ffffff 88%, rgba(255,255,255,.78) 92%, rgba(255,255,255,.30) 97%, transparent 99.5%);animation:orbit-spin 24s linear infinite}
-  @media (max-width:560px){.topboard-head{grid-template-columns:1fr auto}.topboard-date{grid-column:1/-1;grid-row:1}.topboard-label{grid-row:2}.topboard-head .orb{grid-row:2}}
+  @media (max-width:560px){.topboard-head{grid-template-columns:1fr auto}}
+  /* THE DATE LINE — the real block’s stamp construction, harvested verbatim
+     from the live Hub source (noteStamp / r54StampTiles CSS): live dot in
+     the weekday colour, weekday + month as text, the day and the year as
+     digit tiles, the time after. Seated on the outer board, top centre. */
+  .live-dot {
+  width: 9px; height: 9px; border-radius: 50%; flex: 0 0 9px;
+  /* Resting: unlit — an empty ring. The dot lights ONLY when the feed is proven live (body.feed-live, N-13). */
+  background: transparent; border: 1.5px solid rgba(255,255,255,.35); box-shadow: none;
+  animation: none;
+}
+  body.feed-live .live-dot {
+  background: #8e24aa; border-color: #8e24aa; box-shadow: 0 0 12px #8e24aa, 0 0 24px rgba(142,36,170,.5);
+  animation: livePulse 2s ease-in-out infinite;
+}
+  .ib-stamp {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  margin-top: 8px; font-size: 17px; font-weight: 700; letter-spacing: .03em;
+  font-variant-numeric: tabular-nums;
+}
+  .ib-stamp .live-dot { width: 7px; height: 7px; flex: 0 0 7px; }
+  .ib-stamp-date { color: #07925f; text-shadow: 0 0 14px rgba(7,146,95,.45); }
+  .ib-stamp-time { color: #d4a017; text-shadow: 0 0 14px rgba(212,160,23,.45); }
+  .ib-stamp-rel { color: #ffffff; text-shadow: 0 0 10px rgba(255,255,255,.28); }
+  .activity-live-dot {
+  width: 10px; height: 10px; border-radius: 50%; background: #07925f;
+  box-shadow: 0 0 14px #07925f; animation: livedot 1.6s ease-in-out infinite;
+}
+  .ib-dtiles{display:inline-flex;gap:4px;vertical-align:middle;}
+  .ib-dtile{--dc:#fff;display:inline-block;width:25px;border:1.5px solid var(--dc);border-radius:7px;overflow:hidden;background:linear-gradient(180deg,#171720,#0f0f15 55%,#020203);box-shadow:0 5px 10px rgba(0,0,0,.8),0 0 12px color-mix(in srgb,var(--dc) 45%, transparent), inset 0 1px 0 rgba(255,255,255,.35);}
+  .ib-dtile .ib-dcap{display:block;height:5px;background:linear-gradient(180deg,#fff,var(--dc) 55%,var(--dc));}
+  .ib-dtile .ib-dnum{display:block;height:29px;line-height:29px;text-align:center;font-size:17px;font-weight:800;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.9);}
+  .ib-dtile.d0{--dc:#ffffff}
+  .ib-dtile.d1{--dc:#c62828}
+  .ib-dtile.d2{--dc:#c2410c}
+  .ib-dtile.d3{--dc:#d4a017}
+  .ib-dtile.d4{--dc:#07925f}
+  .ib-dtile.d5{--dc:#0e7490}
+  .ib-dtile.d6{--dc:#3f51b5}
+  .ib-dtile.d7{--dc:#8e24aa}
+  .ib-dtile.d8{--dc:#6d28d9}
+  .ib-dtile.d9{--dc:#a21caf}
+  .ib-stamp-date,.ib-stamp-time{color:#fff !important;text-shadow:0 0 14px rgba(255,255,255,.55),0 0 28px rgba(255,255,255,.25) !important;}
+  .hero-date .live-dot{display:none!important}
+  .ib-stamp .hc-dg2{margin-left:11px !important;margin-right:11px !important}
+@media (prefers-reduced-motion: reduce) {.ib-stamp .live-dot { animation: none; }}
+@media (max-width:640px){.ib-stamp-sn{color:#fff}}
+  /* ——— RECURRENCE SEAM (2026-12-05) ———
+     The remaining boards take the featured board's construction: the S3B
+     board (.gboard-rboard) as the outer graphite board, an .elevated-card
+     inset as the raised inner board, the OFFICIAL N in the red ball's seat.
+     Values traced, none invented: gboard-body padding 22px (the
+     construction's own side value, applied to the headless boards);
+     name/headline/sub = the featured board's label/headline/sub values;
+     the N seat = the red seat's own sizes (80px; 60px under the template's
+     max-width:640px step); the b-script rule copied from the template for
+     demo-swapped content; the demo editor pieces take the demo menu's own
+     button values and the boards' graphite. The @property --a line is the
+     S3B source's own registration, landed verbatim (proof-module-rw.html),
+     so the boards' rim chases flow file-wide as the source intends. At
+     phone width the split rows stack like the thirds already do (the
+     template's own max-width:900px step), and the provenance table wraps
+     inside its board instead of clipping. */
+  @property --a{syntax:"<angle>";initial-value:0deg;inherits:false}
+  .btnset.rec-wrap{position:relative;display:flex}
+  .btnset.rec-wrap .gboard-rboard{flex:1;display:flex;flex-direction:column}
+  .btnset .gboard-rboard.rec-board .gboard-body{flex:1;display:flex;flex-direction:column;padding:22px}
+  .btnset .elevated-card.rec-inner{flex:1;display:block}
+  .btnset .rec-name{font-size:17px;font-weight:700;letter-spacing:.22em;color:#fff;margin:0 0 8px}
+  .btnset .rec-h{font-family:Marcellus,serif;font-size:25px;font-weight:400;line-height:1.35;color:#fff;margin:0 0 8px}
+  .btnset .elevated-card p.rec-sub{font-size:19px;line-height:1.6;color:#fff;margin:0 0 18px}
+  .btnset .rec-nseat{display:flex;justify-content:center;margin-top:16px}
+  .btnset .rec-wrap .orb.nb-official{--s:80px}
+  @media(max-width:640px){.btnset .rec-wrap .orb.nb-official{--s:60px}}
+  .btnset .ib-layer-body>.rec-n{margin:auto}
+  .btnset .rec-inner>.b-script{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(28px,3.4vw,38px);line-height:1.15;color:#fdfbf5;text-align:center;text-shadow:0 1px 0 #fff,0 0 22px rgba(253,251,245,.45),0 2px 14px rgba(0,0,0,.55)}
+  .btnset .rec-inner>.rec-n{display:grid;margin:16px auto 0}
+  @media (max-width:900px){.depth-thirds.lay-21,.depth-thirds.lay-12{grid-template-columns:1fr!important}}
+  .btnset .rec-inner .prov-table{width:100%}
+  .btnset .rec-inner .prov-table td,.btnset .rec-inner .prov-table th{overflow-wrap:anywhere}
+  @media (max-width:640px){.btnset .rec-inner .prov-table,.btnset .rec-inner .prov-table tbody,.btnset .rec-inner .prov-table tr,.btnset .rec-inner .prov-table td,.btnset .rec-inner .prov-table th{display:block;width:100%}}
+  .topboard-stamp .ib-stamp{justify-content:center}
+  @media (max-width:640px){.topboard-stamp .ib-stamp{gap:6px}.topboard-stamp .ib-dtile{width:20px}.topboard-stamp .ib-dtile .ib-dnum{height:23px;line-height:23px}}
+  .demo-edit{width:100%;background:linear-gradient(135deg,#17171f,#0a0a10);border:1.5px solid rgba(255,255,255,.78);border-radius:14px;color:#fff;font-size:17px;line-height:1.6;padding:14px 16px;text-align:left;outline:none;white-space:pre-wrap}
+  .demo-bar{display:flex;justify-content:center;margin-top:12px;width:100%}
+  .demo-done,.demo-up,.demo-done-v,.demo-add{background:linear-gradient(135deg,#0b0c10,#050607);color:#fff;border:1.5px solid #0f52ba;border-radius:999px;padding:8px 14px;font-size:17px;cursor:pointer;font-family:Marcellus,serif}
+  .demo-pick{display:flex;flex-direction:column;gap:12px;align-items:center;width:100%}
+  .demo-lib{display:flex;gap:10px;justify-content:center}
+  .demo-lib img{width:64px;height:64px;object-fit:cover;border-radius:12px;border:1.5px solid rgba(255,255,255,.5);cursor:pointer}
+  .demo-vidrow{display:flex;flex-direction:column;gap:12px;align-items:center;width:100%}
+  .demo-url{width:100%;background:#0b0c10;border:1.5px solid rgba(255,255,255,.5);border-radius:12px;color:#fff;font-size:17px;padding:10px 12px}
+  .demo-saved{position:absolute;left:10px;bottom:10px;z-index:9;display:flex;gap:10px;align-items:center;background:linear-gradient(135deg,#17171f,#0a0a10);border:1.5px solid #07925f;border-radius:14px;padding:8px 12px;color:#fff;font-size:17px;box-shadow:0 14px 30px rgba(0,0,0,.56)}
 </style>
 </head>
 <body class="member-signed-in">
@@ -2695,14 +2781,15 @@ button.orb, .orb-btn{ cursor:pointer; border:none; background:none; padding:0; f
      wrapper (TOP BOARD SEAM in the presentation glue). -->
 <div class="btnset topboard-glow">
 <article class="gboard-rboard topboard">
-  <div class="topboard-head"><span class="topboard-label">IN A NUTSHELL</span><span class="topboard-date"><span class="topboard-dot"></span><span id="topboard-date"></span></span><span class="orb nb-official" id="n-orb" style="--s:34px" role="img" aria-label="The official N — black obsidian marble, aluminium rim, etched N"></span></div>
+  <div class="topboard-head"><span class="topboard-label">IN A NUTSHELL</span><span class="orb nb-official" id="n-orb" style="--s:34px" role="img" aria-label="The official N — black obsidian marble, aluminium rim, etched N"></span></div>
+  <div class="topboard-stamp"><div class="ib-stamp"><span class="live-dot"></span><span class="ib-stamp-date"></span><span class="ib-stamp-time"></span></div></div>
   <div class="gboard-body">
     <div class="elevated-card topboard-inner">
       <h3 class="topboard-h">Every page in NayaNET is built from one universal smart block.</h3>
-      <p class="topboard-sub">Choose the row's shape, fill the cells, and the page is built — beautiful and mobile-perfect, every time, because the format does the work.</p>
+      <p class="topboard-sub">“Choose the row's shape, fill the cells, and the page is built — beautiful and mobile-perfect, every time, because the format does the work.”</p>
       <div class="elevated-stack">
       <section class="elevated-card"><span class="jewel" style="--jc:#7d00e6;--jcg:#7d00e6"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.8" fill="#fff"/><path d="M8.5 15.5a5 5 0 0 1 0-7M15.5 8.5a5 5 0 0 1 0 7M6 18a9.4 9.4 0 0 1 0-12M18 6a9.4 9.4 0 0 1 0 12"/></svg></span><p>The frame around it never changes — the same edges, the same flow, the same back-and-forth buttons, the same N seats. Only the middle changes.</p></section>
-      <section class="elevated-card"><span class="jewel" style="--jc:#0f52ba;--jcg:#0f52ba"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.8" fill="#fff"/><path d="M8.5 15.5a5 5 0 0 1 0-7M15.5 8.5a5 5 0 0 1 0 7M6 18a9.4 9.4 0 0 1 0-12M18 6a9.4 9.4 0 0 1 0 12"/></svg></span><p>The middle is a row of cells, and each cell can hold text, an image, a video, or a player.</p></section>
+      <section class="elevated-card"><span class="jewel" style="--jc:#0f52ba;--jcg:#0f52ba"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.8" fill="#fff"/><path d="M8.5 15.5a5 5 0 0 1 0-7M15.5 8.5a5 5 0 0 1 0 7M6 18a9.4 9.4 0 0 1 0-12M18 6a9.4 9.4 0 0 1 0 12"/></svg></span><p>The middle is a row of cells, and each cell can hold text, an image, or a video.</p></section>
       </div>
     </div>
   </div>
@@ -2749,37 +2836,74 @@ button.orb, .orb-btn{ cursor:pointer; border:none; background:none; padding:0; f
       nOrbPress.addEventListener(ev, function(){ nOrbPress.classList.remove('surging','pressing'); });
     });
   }
-  /* the board's date and time, live — seated at the top centre in the
-     reference block's own format (weekday, month day · year · time). */
-  var tbDate = document.getElementById('topboard-date');
-  if (tbDate) {
+  /* the boards' date line, live — the real block's stamp construction
+     (the Hub's noteStamp / r54StampTiles): the live dot in the weekday
+     colour (the Hub's own DAY map), weekday + month as text, the day and
+     the year as digit tiles, the time after — seated top centre on every
+     featured form. */
+  var DAYC = ['#8e24aa','#c2410c','#d4a017','#0f52ba','#07925f','#c62828','#3f51b5'];
+  function stampTiles(txt){
+    var out = '<span class="ib-dtiles" aria-hidden="true">';
+    String(txt).split('').forEach(function(ch){
+      out += '<span class="ib-dtile d' + ch + '"><span class="ib-dcap"></span><span class="ib-dnum">' + ch + '</span></span>';
+    });
+    return out + '</span>';
+  }
+  function fillStamps(){
     var now = new Date();
     var days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
     var months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
     var hh = now.getHours(), ap = hh >= 12 ? 'PM' : 'AM'; hh = hh % 12 || 12;
     var mm = ('0' + now.getMinutes()).slice(-2);
-    tbDate.textContent = days[now.getDay()] + ', ' + months[now.getMonth()] + ' ' + now.getDate() + ' \u00B7 ' + now.getFullYear() + ' \u00B7 ' + hh + ':' + mm + ' ' + ap;
+    document.querySelectorAll('.topboard-stamp .ib-stamp').forEach(function(st){
+      st.querySelector('.live-dot').style.background = DAYC[now.getDay()];
+      st.querySelector('.ib-stamp-date').innerHTML = days[now.getDay()] + ', ' + months[now.getMonth()] + ' ' + stampTiles(now.getDate()) + ', ' + stampTiles(now.getFullYear());
+      st.querySelector('.ib-stamp-time').textContent = hh + ':' + mm + ' ' + ap;
+    });
   }
+  fillStamps(); setInterval(fillStamps, 20000);
   })();
 </script>
 
+<div class="btnset topboard-glow">
+<article class="gboard-rboard topboard-form">
+  <div class="topboard-head"><span class="topboard-label">IN A NUTSHELL · THREE BULLETS</span><span class="orb nb-official rec-n" style="--s:34px" role="img" aria-label="The official N — black obsidian marble, aluminium rim, etched N"></span></div>
+  <div class="topboard-stamp"><div class="ib-stamp"><span class="live-dot"></span><span class="ib-stamp-date"></span><span class="ib-stamp-time"></span></div></div>
+  <div class="gboard-body">
+    <div class="elevated-card topboard-inner">
+      <h3 class="topboard-h">Every page in NayaNET is built from one universal smart block.</h3>
+      <div class="elevated-stack">
+      <section class="elevated-card"><span class="jewel" style="--jc:#7d00e6;--jcg:#7d00e6"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.8" fill="#fff"/><path d="M8.5 15.5a5 5 0 0 1 0-7M15.5 8.5a5 5 0 0 1 0 7M6 18a9.4 9.4 0 0 1 0-12M18 6a9.4 9.4 0 0 1 0 12"/></svg></span><p>The frame around it never changes — the same edges, the same flow, the same back-and-forth buttons, the same N seats. Only the middle changes.</p></section>
+      <section class="elevated-card"><span class="jewel" style="--jc:#0f52ba;--jcg:#0f52ba"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.8" fill="#fff"/><path d="M8.5 15.5a5 5 0 0 1 0-7M15.5 8.5a5 5 0 0 1 0 7M6 18a9.4 9.4 0 0 1 0-12M18 6a9.4 9.4 0 0 1 0 12"/></svg></span><p>The middle is a row of cells, and each cell can hold text, an image, or a video.</p></section>
+      <section class="elevated-card"><span class="jewel" style="--jc:#07925f;--jcg:#07925f"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.8" fill="#fff"/><path d="M8.5 15.5a5 5 0 0 1 0-7M15.5 8.5a5 5 0 0 1 0 7M6 18a9.4 9.4 0 0 1 0-12M18 6a9.4 9.4 0 0 1 0 12"/></svg></span><p>Choose the row's shape, fill the cells, and the page is built — beautiful and mobile-perfect, every time, because the format does the work.</p></section>
+      </div>
+    </div>
+  </div>
+</article>
+</div>
+<div class="btnset topboard-glow">
+<article class="gboard-rboard topboard-form">
+  <div class="topboard-head"><span class="topboard-label">IN A NUTSHELL · HEADLINE ALONE</span><span class="orb nb-official rec-n" style="--s:34px" role="img" aria-label="The official N — black obsidian marble, aluminium rim, etched N"></span></div>
+  <div class="topboard-stamp"><div class="ib-stamp"><span class="live-dot"></span><span class="ib-stamp-date"></span><span class="ib-stamp-time"></span></div></div>
+  <div class="gboard-body">
+    <div class="elevated-card topboard-inner">
+      <h3 class="topboard-h">Every page in NayaNET is built from one universal smart block.</h3>
+    </div>
+  </div>
+</article>
+</div>
 <!-- ============ 1. THE FRAME ============ -->
 <h2 class="anat-h">1 · THE FRAME — the part that never changes</h2>
 <div class="depth-thirds">
-  <div class="ib-layer"><div class="ib-layer-body">
+  <div class="btnset rec-wrap"><article class="gboard-rboard rec-board"><div class="gboard-body"><div class="elevated-card rec-inner"><div class="ib-layer-body">
     <div class="b-script">The Constant Frame</div>
     <p>The outside of every page is one construction, taken whole from the live Skills template: the royal frame, the woven stage, the board row, the caption strip underneath — “NAYA PRESENTS” and the station name — and the round back-and-forward buttons that move you through the boards. A citizen learns it once and knows every page in the network.</p>
-    <button type="button" class="ib-n ib-n--small" aria-label="The N"><img src="https://skills.nayanet.app/img/a17ebf80e4e59bd9a.webp" alt="The red N" /></button>
-  </div><button class="swap-btn tool-btn" type="button" aria-label="Member tools — change this slot"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5 5l1.8 1.8M17.2 17.2L19 19M19 5l-1.8 1.8M6.8 17.2L5 19"/></svg></button></div>
+    <span class="orb nb-official rec-n" role="img" aria-label="The official N — black obsidian marble, aluminium rim, etched N"></span>
+  </div></div></div></article><button class="swap-btn tool-btn" type="button" aria-label="Member tools — change this slot"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5 5l1.8 1.8M17.2 17.2L19 19M19 5l-1.8 1.8M6.8 17.2L5 19"/></svg></button></div>
   <div class="ib-layer ib-img"><div class="ib-layer-body">
     <img class="ib-img-el ar-916" src="https://skills.nayanet.app/img/a33a31189de101b46.webp" alt="The frame's centre picture, 9 by 16" />
   </div><button class="swap-btn tool-btn" type="button" aria-label="Member tools — change this slot"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5 5l1.8 1.8M17.2 17.2L19 19M19 5l-1.8 1.8M6.8 17.2L5 19"/></svg></button></div>
-  <div class="ib-layer"><div class="ib-layer-body">
-    <div class="b-script">My Work</div>
-    <p>We go all in and do things right — for you. No summaries, no prototypes. Do it right the first time. Every layer great. Finished work you can see and use. One tap, and you're in.</p>
-    <p><i>Work is the gift, practised daily. This is the work she does.</i></p>
-    <button type="button" class="ib-n ib-n--small" aria-label="The N"><img src="https://skills.nayanet.app/img/a17ebf80e4e59bd9a.webp" alt="The red N" /></button>
-  </div><button class="swap-btn tool-btn" type="button" aria-label="Member tools — change this slot"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5 5l1.8 1.8M17.2 17.2L19 19M19 5l-1.8 1.8M6.8 17.2L5 19"/></svg></button></div>
+  <div class="btnset rec-wrap"><article class="gboard-rboard rec-board"><div class="gboard-body"><div class="elevated-card rec-inner"><div class="rec-name">My Work</div><h3 class="rec-h">We go all in and do things right — for you.</h3><p class="rec-sub">Finished work you can see and use.</p><div class="elevated-stack"><section class="elevated-card"><span class="jewel" style="--jc:#7d00e6;--jcg:#7d00e6"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.8" fill="#fff"/><path d="M8.5 15.5a5 5 0 0 1 0-7M15.5 8.5a5 5 0 0 1 0 7M6 18a9.4 9.4 0 0 1 0-12M18 6a9.4 9.4 0 0 1 0 12"/></svg></span><p>No summaries, no prototypes. Do it right the first time. Every layer great.</p></section><section class="elevated-card"><span class="jewel" style="--jc:#0f52ba;--jcg:#0f52ba"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.8" fill="#fff"/><path d="M8.5 15.5a5 5 0 0 1 0-7M15.5 8.5a5 5 0 0 1 0 7M6 18a9.4 9.4 0 0 1 0-12M18 6a9.4 9.4 0 0 1 0 12"/></svg></span><p>One tap, and you're in. <i>Work is the gift, practised daily. This is the work she does.</i></p></section></div><div class="rec-nseat"><span class="orb nb-official rec-n" role="img" aria-label="The official N — black obsidian marble, aluminium rim, etched N"></span></div></div></div></article><button class="swap-btn tool-btn" type="button" aria-label="Member tools — change this slot"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5 5l1.8 1.8M17.2 17.2L19 19M19 5l-1.8 1.8M6.8 17.2L5 19"/></svg></button></div>
 </div>
 <p class="anat-sub">↑ This row IS the frame's board row, live: text · image · text — the Skills “My Work” arrangement, with the family's real words. The little gear in each board's top-right corner is the member tool button. It is the only door into editing, and only a signed-in member ever sees it.</p>
 
@@ -2789,28 +2913,20 @@ button.orb, .orb-btn{ cursor:pointer; border:none; background:none; padding:0; f
 
 <p class="anat-sub">LAYOUT A — ⅓ + ⅓ + ⅓ · text · image 9:16 · text</p>
 <div class="depth-thirds">
-  <div class="ib-layer"><div class="ib-layer-body">
-    <div class="b-script">My Gift</div>
-    <p>This is what we have to offer you — and what we're looking to do for you. An invitation, not a sales pitch. Connect with us — that's enough. You come to learn about a person first — then what they offer — and you leave connected.</p>
-    <button type="button" class="ib-n ib-n--small" aria-label="The N"><img src="https://skills.nayanet.app/img/a17ebf80e4e59bd9a.webp" alt="The red N" /></button>
-  </div><button class="swap-btn tool-btn" type="button" aria-label="Member tools"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5 5l1.8 1.8M17.2 17.2L19 19M19 5l-1.8 1.8M6.8 17.2L5 19"/></svg></button></div>
+  <div class="btnset rec-wrap"><article class="gboard-rboard rec-board"><div class="gboard-body"><div class="elevated-card rec-inner"><div class="rec-name">My Gift</div><h3 class="rec-h">This is what we have to offer you — and what we're looking to do for you.</h3><p class="rec-sub">An invitation, not a sales pitch.</p><div class="elevated-stack"><section class="elevated-card"><span class="jewel" style="--jc:#7d00e6;--jcg:#7d00e6"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.8" fill="#fff"/><path d="M8.5 15.5a5 5 0 0 1 0-7M15.5 8.5a5 5 0 0 1 0 7M6 18a9.4 9.4 0 0 1 0-12M18 6a9.4 9.4 0 0 1 0 12"/></svg></span><p>Connect with us — that's enough.</p></section><section class="elevated-card"><span class="jewel" style="--jc:#0f52ba;--jcg:#0f52ba"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.8" fill="#fff"/><path d="M8.5 15.5a5 5 0 0 1 0-7M15.5 8.5a5 5 0 0 1 0 7M6 18a9.4 9.4 0 0 1 0-12M18 6a9.4 9.4 0 0 1 0 12"/></svg></span><p>You come to learn about a person first — then what they offer — and you leave connected.</p></section></div><div class="rec-nseat"><span class="orb nb-official rec-n" role="img" aria-label="The official N — black obsidian marble, aluminium rim, etched N"></span></div></div></div></article><button class="swap-btn tool-btn" type="button" aria-label="Member tools"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5 5l1.8 1.8M17.2 17.2L19 19M19 5l-1.8 1.8M6.8 17.2L5 19"/></svg></button></div>
   <div class="ib-layer ib-img"><div class="ib-layer-body">
     <img class="ib-img-el ar-916" src="https://skills.nayanet.app/img/a036c0791277f32eb.webp" alt="Image cell, 9 by 16" />
   </div><button class="swap-btn tool-btn" type="button" aria-label="Member tools"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5 5l1.8 1.8M17.2 17.2L19 19M19 5l-1.8 1.8M6.8 17.2L5 19"/></svg></button></div>
-  <div class="ib-layer"><div class="ib-layer-body">
-    <div class="b-script">The Benefit</div>
-    <p>It helps you create, learn, grow, earn — together. Push-button simple. It makes you money, and it connects you with people of like minds — people who are into what you are into. Instead of 99% of people failing: you succeed. That's the whole point — you win.</p>
-    <button type="button" class="ib-n ib-n--small" aria-label="The N"><img src="https://skills.nayanet.app/img/a17ebf80e4e59bd9a.webp" alt="The red N" /></button>
-  </div><button class="swap-btn tool-btn" type="button" aria-label="Member tools"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5 5l1.8 1.8M17.2 17.2L19 19M19 5l-1.8 1.8M6.8 17.2L5 19"/></svg></button></div>
+  <div class="btnset rec-wrap"><article class="gboard-rboard rec-board"><div class="gboard-body"><div class="elevated-card rec-inner"><div class="rec-name">The Benefit</div><h3 class="rec-h">It helps you create, learn, grow, earn — together.</h3><p class="rec-sub">Instead of 99% of people failing: you succeed.</p><div class="elevated-stack"><section class="elevated-card"><span class="jewel" style="--jc:#7d00e6;--jcg:#7d00e6"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.8" fill="#fff"/><path d="M8.5 15.5a5 5 0 0 1 0-7M15.5 8.5a5 5 0 0 1 0 7M6 18a9.4 9.4 0 0 1 0-12M18 6a9.4 9.4 0 0 1 0 12"/></svg></span><p>Push-button simple. It makes you money, and it connects you with people of like minds — people who are into what you are into.</p></section><section class="elevated-card"><span class="jewel" style="--jc:#0f52ba;--jcg:#0f52ba"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.8" fill="#fff"/><path d="M8.5 15.5a5 5 0 0 1 0-7M15.5 8.5a5 5 0 0 1 0 7M6 18a9.4 9.4 0 0 1 0-12M18 6a9.4 9.4 0 0 1 0 12"/></svg></span><p>That's the whole point — you win.</p></section></div><div class="rec-nseat"><span class="orb nb-official rec-n" role="img" aria-label="The official N — black obsidian marble, aluminium rim, etched N"></span></div></div></div></article><button class="swap-btn tool-btn" type="button" aria-label="Member tools"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5 5l1.8 1.8M17.2 17.2L19 19M19 5l-1.8 1.8M6.8 17.2L5 19"/></svg></button></div>
 </div>
 
 <p class="anat-sub">LAYOUT B — ⅔ + ⅓ · a wide text board beside a 9:16 image</p>
 <div class="depth-thirds lay-21">
-  <div class="ib-layer"><div class="ib-layer-body">
+  <div class="btnset rec-wrap"><article class="gboard-rboard rec-board"><div class="gboard-body"><div class="elevated-card rec-inner"><div class="ib-layer-body">
     <div class="b-script">Two Thirds of Words</div>
     <p>Choose this shape when the words carry the moment — a teaching, a story beat, an explanation — and one strong picture stands beside them. The text board takes two thirds of the row; the image takes one. On a phone the row stacks, picture and words each full width, in the order you placed them.</p>
-    <button type="button" class="ib-n ib-n--small" aria-label="The N"><img src="https://skills.nayanet.app/img/a17ebf80e4e59bd9a.webp" alt="The red N" /></button>
-  </div><button class="swap-btn tool-btn" type="button" aria-label="Member tools"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5 5l1.8 1.8M17.2 17.2L19 19M19 5l-1.8 1.8M6.8 17.2L5 19"/></svg></button></div>
+    <span class="orb nb-official rec-n" role="img" aria-label="The official N — black obsidian marble, aluminium rim, etched N"></span>
+  </div></div></div></article><button class="swap-btn tool-btn" type="button" aria-label="Member tools"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5 5l1.8 1.8M17.2 17.2L19 19M19 5l-1.8 1.8M6.8 17.2L5 19"/></svg></button></div>
   <div class="ib-layer ib-img"><div class="ib-layer-body">
     <img class="ib-img-el ar-916" src="https://skills.nayanet.app/img/a2a62a2308650320f.webp" alt="Image cell, 9 by 16" />
   </div><button class="swap-btn tool-btn" type="button" aria-label="Member tools"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5 5l1.8 1.8M17.2 17.2L19 19M19 5l-1.8 1.8M6.8 17.2L5 19"/></svg></button></div>
@@ -2821,33 +2937,33 @@ button.orb, .orb-btn{ cursor:pointer; border:none; background:none; padding:0; f
   <div class="ib-layer ib-img"><div class="ib-layer-body">
     <img class="ib-img-el ar-169" src="https://skills.nayanet.app/img/aeadc176ffe9408bc.webp" alt="Image cell, 16 by 9" />
   </div><button class="swap-btn tool-btn" type="button" aria-label="Member tools"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5 5l1.8 1.8M17.2 17.2L19 19M19 5l-1.8 1.8M6.8 17.2L5 19"/></svg></button></div>
-  <div class="ib-layer"><div class="ib-layer-body">
+  <div class="btnset rec-wrap"><article class="gboard-rboard rec-board"><div class="gboard-body"><div class="elevated-card rec-inner"><div class="ib-layer-body">
     <div class="b-script">The Picture Leads</div>
     <p>Choose this shape when the picture speaks first and the words support it. The split is the mirror of Layout B — the same grid, the columns traded. Nothing else changes: same boards, same rims, same light.</p>
-    <button type="button" class="ib-n ib-n--small" aria-label="The N"><img src="https://skills.nayanet.app/img/a17ebf80e4e59bd9a.webp" alt="The red N" /></button>
-  </div><button class="swap-btn tool-btn" type="button" aria-label="Member tools"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5 5l1.8 1.8M17.2 17.2L19 19M19 5l-1.8 1.8M6.8 17.2L5 19"/></svg></button></div>
+    <span class="orb nb-official rec-n" role="img" aria-label="The official N — black obsidian marble, aluminium rim, etched N"></span>
+  </div></div></div></article><button class="swap-btn tool-btn" type="button" aria-label="Member tools"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5 5l1.8 1.8M17.2 17.2L19 19M19 5l-1.8 1.8M6.8 17.2L5 19"/></svg></button></div>
 </div>
 
 <p class="anat-sub">LAYOUT D — FULL · one board fills the whole middle · TEXT ONLY, ALWAYS</p>
 <div class="depth-thirds lay-full">
-  <div class="ib-layer"><div class="ib-layer-body">
+  <div class="btnset rec-wrap"><article class="gboard-rboard rec-board"><div class="gboard-body"><div class="elevated-card rec-inner"><div class="ib-layer-body">
     <div class="b-script">One Board, Whole Row</div>
     <p>Choose FULL when the words deserve the whole stage. FULL is the full-page text feature — the Child Note, the Grandma Note, the teaching that must land alone, in words, across the whole middle. The board stretches across the full middle area; the frame around it does not move a pixel. And FULL is text only — always. There is no full-width image: full width is not a standard image size. There is no full-width video: it is not a video size. A picture or a film takes its place in a split row, at its own true size — never stretched across the full.</p>
-    <button type="button" class="ib-n ib-n--small" aria-label="The N"><img src="https://skills.nayanet.app/img/a17ebf80e4e59bd9a.webp" alt="The red N" /></button>
-  </div><button class="swap-btn tool-btn" type="button" aria-label="Member tools"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5 5l1.8 1.8M17.2 17.2L19 19M19 5l-1.8 1.8M6.8 17.2L5 19"/></svg></button></div>
+    <span class="orb nb-official rec-n" role="img" aria-label="The official N — black obsidian marble, aluminium rim, etched N"></span>
+  </div></div></div></article><button class="swap-btn tool-btn" type="button" aria-label="Member tools"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5 5l1.8 1.8M17.2 17.2L19 19M19 5l-1.8 1.8M6.8 17.2L5 19"/></svg></button></div>
 </div>
 
 <!-- ============ 3. THE CELL TYPES ============ -->
 <h2 class="anat-h">3 · THE CELLS — what a cell can hold</h2>
-<p class="anat-sub">Every cell is one of four things. The slot does not care which — in the live template, every board slot takes image, video-link, or text through the same swap control.</p>
+<p class="anat-sub">Every cell is one of three things. The slot does not care which — in the live template, every board slot takes image, video-link, or text through the same swap control.</p>
 
 <p class="anat-sub">CELL — VIDEO 9:16, by URL (tap the poster and it plays, in the slot)</p>
 <div class="depth-thirds">
-  <div class="ib-layer"><div class="ib-layer-body">
+  <div class="btnset rec-wrap"><article class="gboard-rboard rec-board"><div class="gboard-body"><div class="elevated-card rec-inner"><div class="ib-layer-body">
     <div class="b-script">Words</div>
     <p>A video cell sits in the row like any other cell. The citizen pastes a link — YouTube, TikTok, Instagram, Facebook — and the slot resolves it to a playable embed. Nothing is uploaded, nothing is re-hosted.</p>
-    <button type="button" class="ib-n ib-n--small" aria-label="The N"><img src="https://skills.nayanet.app/img/a17ebf80e4e59bd9a.webp" alt="The red N" /></button>
-  </div><button class="swap-btn tool-btn" type="button" aria-label="Member tools"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5 5l1.8 1.8M17.2 17.2L19 19M19 5l-1.8 1.8M6.8 17.2L5 19"/></svg></button></div>
+    <span class="orb nb-official rec-n" role="img" aria-label="The official N — black obsidian marble, aluminium rim, etched N"></span>
+  </div></div></div></article><button class="swap-btn tool-btn" type="button" aria-label="Member tools"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5 5l1.8 1.8M17.2 17.2L19 19M19 5l-1.8 1.8M6.8 17.2L5 19"/></svg></button></div>
   <div class="ib-layer ib-img ib-vid"><div class="ib-layer-body">
     <button class="vid-poster" type="button" data-yt="uchF0A0wIFg" aria-label="Play the video">
       <img src="https://skills.nayanet.app/img/a8816c41b997683d7.webp" alt="Video poster" />
@@ -2855,11 +2971,11 @@ button.orb, .orb-btn{ cursor:pointer; border:none; background:none; padding:0; f
       <span class="vid-poster-label">The template's own opening video — plays in the slot</span>
     </button>
   </div><button class="swap-btn tool-btn" type="button" aria-label="Member tools"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5 5l1.8 1.8M17.2 17.2L19 19M19 5l-1.8 1.8M6.8 17.2L5 19"/></svg></button></div>
-  <div class="ib-layer"><div class="ib-layer-body">
+  <div class="btnset rec-wrap"><article class="gboard-rboard rec-board"><div class="gboard-body"><div class="elevated-card rec-inner"><div class="ib-layer-body">
     <div class="b-script">More Words</div>
     <p>Text, video, text — or image, text, image. The order is the citizen's. The format keeps every order beautiful, because every cell is the same board wearing different content.</p>
-    <button type="button" class="ib-n ib-n--small" aria-label="The N"><img src="https://skills.nayanet.app/img/a17ebf80e4e59bd9a.webp" alt="The red N" /></button>
-  </div><button class="swap-btn tool-btn" type="button" aria-label="Member tools"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5 5l1.8 1.8M17.2 17.2L19 19M19 5l-1.8 1.8M6.8 17.2L5 19"/></svg></button></div>
+    <span class="orb nb-official rec-n" role="img" aria-label="The official N — black obsidian marble, aluminium rim, etched N"></span>
+  </div></div></div></article><button class="swap-btn tool-btn" type="button" aria-label="Member tools"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5 5l1.8 1.8M17.2 17.2L19 19M19 5l-1.8 1.8M6.8 17.2L5 19"/></svg></button></div>
 </div>
 
 <p class="anat-sub">CELL — VIDEO 16:9 in a ⅔ split, beside text</p>
@@ -2871,29 +2987,11 @@ button.orb, .orb-btn{ cursor:pointer; border:none; background:none; padding:0; f
       <span class="vid-poster-label">16:9 video — plays in the slot</span>
     </button>
   </div><button class="swap-btn tool-btn" type="button" aria-label="Member tools"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5 5l1.8 1.8M17.2 17.2L19 19M19 5l-1.8 1.8M6.8 17.2L5 19"/></svg></button></div>
-  <div class="ib-layer"><div class="ib-layer-body">
+  <div class="btnset rec-wrap"><article class="gboard-rboard rec-board"><div class="gboard-body"><div class="elevated-card rec-inner"><div class="ib-layer-body">
     <div class="b-script">Beside the Film</div>
     <p>A wide video with a text board beside it is the classic teaching shape: watch, then read what it means. The video is always a URL — the citizen's own channel, their own post — shown inside the block, never sent away.</p>
-    <button type="button" class="ib-n ib-n--small" aria-label="The N"><img src="https://skills.nayanet.app/img/a17ebf80e4e59bd9a.webp" alt="The red N" /></button>
-  </div><button class="swap-btn tool-btn" type="button" aria-label="Member tools"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5 5l1.8 1.8M17.2 17.2L19 19M19 5l-1.8 1.8M6.8 17.2L5 19"/></svg></button></div>
-</div>
-
-<p class="anat-sub">CELL — THE PLAYER BLOCK (video + audio + title) — ⚠ the one non-harvested cell: no live player construction exists on the portal/welcome surface today, so this cell is assembled from the Code Set's own media parts and is flagged here, plainly, until a live player is harvested.</p>
-<div class="player-row">
-  <div class="ib-layer"><div class="ib-layer-body">
-    <div class="b-script">The Player Block</div>
-    <p>One block that plays: a 16:9 video on top, the audio player under it, and the title under that. The citizen swaps three things only — their logo, their video, their title text — and the block is theirs. This is the shape of the ProMax welcome: watch the welcome, hear the recording, read its name.</p>
-    <div class="ib-vid player-frame">
-    <button class="vid-poster" type="button" data-yt="uchF0A0wIFg" aria-label="Play the video">
-      <img src="https://skills.nayanet.app/img/a8816c41b997683d7.webp" alt="Player video poster, 16 by 9" />
-      <span class="vid-poster-play">▶</span>
-      <span class="vid-poster-label">WATCH THE WELCOME — tap to play, with sound</span>
-    </button>
-    </div>
-    <audio class="player-audio" controls preload="none" aria-label="The citizen's recording plays here"></audio>
-    <p><i>The citizen's title lands here — their words, their name for the piece.</i></p>
-    <button type="button" class="ib-n ib-n--small" aria-label="The N"><img src="https://skills.nayanet.app/img/a17ebf80e4e59bd9a.webp" alt="The red N" /></button>
-  </div><button class="swap-btn tool-btn" type="button" aria-label="Member tools"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5 5l1.8 1.8M17.2 17.2L19 19M19 5l-1.8 1.8M6.8 17.2L5 19"/></svg></button></div>
+    <span class="orb nb-official rec-n" role="img" aria-label="The official N — black obsidian marble, aluminium rim, etched N"></span>
+  </div></div></div></article><button class="swap-btn tool-btn" type="button" aria-label="Member tools"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5 5l1.8 1.8M17.2 17.2L19 19M19 5l-1.8 1.8M6.8 17.2L5 19"/></svg></button></div>
 </div>
 
 <style>
@@ -3401,71 +3499,149 @@ button.orb, .orb-btn{ cursor:pointer; border:none; background:none; padding:0; f
 /* L22702 */
 .rail-people .pill.search .jewel:hover{ box-shadow:0 8px 14px rgba(0,0,0,.78),0 2px 3px rgba(0,0,0,.5),0 0 0 1px color-mix(in srgb,var(--jc) 55%, transparent),0 10px 22px -4px var(--jcg),0 0 22px var(--jcg); transform:translateY(-2px);}
 </style>
+<style>
+/* S3B REAL BLOCK SEAM (recurrence pass, 2026-12-05) — the composer and
+   destination-panel rules, verbatim from the current proof module
+   (proof-module-rw.html RW3, 363,808 B, sha256 bb26fa8a…), for the
+   seats above. The panel’s app positioning (absolute, slid away) is
+   re-seated for the anatomy by the one glue rule at the end: in the
+   app it opens over the conversation at send; here it is presented
+   open, in flow, as the board’s destination setting. */
+.lc-iconbtn{background:none;border:0;padding:0;cursor:pointer;border-radius:50%}
+.lc-iconbtn:focus-visible,.lc-pill:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.lc-composer{margin:0 16px 8px;border-radius:20px;padding:12px;background:linear-gradient(135deg,rgba(255,255,255,.05) 0%,rgba(255,255,255,.01) 34%,transparent 56%,rgba(0,0,0,.42) 100%),repeating-linear-gradient(45deg,rgba(255,255,255,.035) 0 1px,transparent 1px 6px),#08080a;box-shadow:0 18px 30px rgba(0,0,0,.8)}
+.lc-crown{display:none;margin:0 0 10px;border-radius:14px;overflow:hidden;position:relative}
+.lc-crown.on{display:block}
+.lc-crown img{display:block;width:100%;height:auto}
+.lc-crown .x{position:absolute;top:8px;right:8px}
+.lc-block{margin:0 0 8px}
+.lc-block textarea{width:100%;background:transparent;border:0;color:#fff;font-family:inherit;font-size:17px;line-height:1.45;resize:none;min-height:24px;outline:none;text-shadow:0 1px 2px rgba(0,0,0,.85),0 0 1px rgba(0,0,0,.6)}
+.lc-block textarea::placeholder{color:#fff}
+.lc-crow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.lc-destrow{display:flex;justify-content:center;align-items:flex-start;gap:16px;margin-top:10px}
+.lc-destbtn{display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;cursor:pointer;border-radius:50%;padding:0}
+.lc-destbtn .cap{font-size:17px;color:#fff;font-family:"Marcellus",Georgia,serif}
+.lc-destbtn[aria-pressed="true"] .cap{color:#2fe89a}
+.lc-plusbtn{display:inline-flex;flex-direction:column;align-items:center;gap:2px;border-radius:999px}
+.lc-pluslab{font-size:17px;color:#fff;font-family:"Marcellus",Georgia,serif;white-space:nowrap}
+.lc-comp-main{display:flex;gap:10px;align-items:flex-start}
+.lc-comp-right{flex:1;min-width:0}
+.lc-top,.lc-composer,.lc-switch{flex-shrink:0}
+.lc-dest{display:none;margin-top:10px}
+.lc-dest.on{display:block}
+.lc-dest .lab{font-size:17px;margin:0 0 6px}
+.lc-panel{position:absolute;inset:0;z-index:30;display:none;flex-direction:column;padding:14px 16px;background:linear-gradient(135deg,rgba(255,255,255,.05) 0%,rgba(255,255,255,.01) 34%,transparent 56%,rgba(0,0,0,.42) 100%),repeating-linear-gradient(45deg,rgba(255,255,255,.035) 0 1px,transparent 1px 6px),#08080a}
+.lc-panel.on{display:flex}
+.lc-panel h2{font-size:25px;margin:2px 0 4px;font-weight:400}
+.lc-panel .sub{font-size:17px;margin:0 0 10px;color:rgba(255,255,255,.94)}
+.lc-search{width:100%;font-family:inherit;font-size:17px;color:#fff;background:#050607;border:1.5px solid rgba(255,255,255,.3);border-radius:999px;padding:10px 16px;outline:none;margin:0 0 12px}
+.lc-person{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:linear-gradient(135deg,rgba(255,255,255,.06) 0%,rgba(255,255,255,.012) 34%,transparent 56%,rgba(0,0,0,.42) 100%),#101013;border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:8px 12px;margin:0 0 8px;cursor:pointer;color:#fff;font-family:inherit}
+.lc-person .pn{font-size:19px;flex:1}
+.lc-person .ps{font-size:17px;color:#2fe89a}
+.lc-person .ps.recent{color:#d4a017}
+.lc-panel .scroll2{flex:1;overflow-y:auto}
+.lc-boxctl{display:flex;justify-content:flex-end;gap:8px;margin-top:8px}
+.btnset .lc-block{width:100%}
+.lc-block textarea{display:block}
+.lc-block .elevated-stack{width:100%}
+.lc-block .elevated-card{flex-wrap:wrap}
+.lc-boxctl{flex:1 1 100%}
+.lc-plusbtn{max-width:56px}
+.lc-pluslab{white-space:normal;text-align:center;line-height:1.15}
+.lc-underbox{display:flex;gap:8px;margin-top:10px;align-items:center;justify-content:space-between}
+.btnset .lc-block{box-shadow:0 0 0 1.5px rgba(255,255,255,.28),0 12px 22px rgba(0,0,0,.85);transition:box-shadow .3s}
+.btnset .lc-block:focus-within{box-shadow:0 0 0 2px var(--fc,#8e24aa),0 0 18px var(--fcg,rgba(142,36,170,.5)),0 12px 22px rgba(0,0,0,.85)}
+.lc-person{transition:transform .3s,box-shadow .3s}
+.lc-person:hover{transform:translateY(-2px);box-shadow:0 14px 24px rgba(0,0,0,.85),0 0 14px rgba(255,255,255,.22)}
+.lc-person:active{transform:scale(.98)}
+.lc-iconbtn{transition:transform .3s}
+.lc-iconbtn:hover{transform:translateY(-2px)}
+.lc-search{transition:box-shadow .3s,border-color .3s}
+.lc-search:focus{border-color:#fff;box-shadow:0 0 0 1.5px #fff,0 0 16px rgba(255,255,255,.3)}
+.lc-search::placeholder,#pnote-text::placeholder{color:#fff}
+.lc-combo{position:relative}
+.lc-combo-list{margin-top:8px;max-height:224px;overflow-y:auto}
+.lc-combo-list .lc-person{margin:0 0 8px}
+.lc-mp{margin-top:10px}
+.lc-mp-row{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:linear-gradient(135deg,rgba(255,255,255,.06) 0%,rgba(255,255,255,.012) 34%,transparent 56%,rgba(0,0,0,.42) 100%),#101013;border:1.5px solid rgba(255,255,255,.14);border-radius:16px;padding:10px 12px;cursor:pointer;color:#fff;font-family:inherit;font-size:17px;transition:transform .3s,box-shadow .3s,border-color .3s}
+.lc-mp-row:hover{transform:translateY(-2px)}
+.lc-mp-row[aria-pressed="true"]{border-color:#d4a017;box-shadow:0 0 14px rgba(212,160,23,.45)}
+.lc-panel{left:auto;right:0;width:min(400px,94%);transform:translateX(106%);transition:transform .35s ease,visibility .35s;display:flex;visibility:hidden}
+.lc-panel.on{transform:none;visibility:visible}
+.lc-composer{max-height:44dvh;overflow-y:auto}
+.lc-msg .elevated-card,.lc-block .elevated-card{padding:20px 22px;border-color:rgba(255,255,255,.42);
+ background:radial-gradient(130% 95% at 16% 0%,rgba(255,255,255,.16),rgba(255,255,255,0) 55%),linear-gradient(145deg,#2f323b 0%,#1e1f26 52%,#14151a 100%);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -12px 20px rgba(0,0,0,.42),0 16px 30px rgba(0,0,0,.55)}
+.lc-person{--prc:#8e24aa;--prcg:rgba(142,36,170,.35)}
+.lc-person:hover{transform:translateY(-3px);border-color:var(--prc);background:linear-gradient(180deg,#20212a,#101116);
+ box-shadow:0 0 0 1.5px var(--prc),0 12px 26px rgba(0,0,0,.55),0 0 30px var(--prcg),inset 0 0 24px var(--prcg)}
+.lc-block{position:relative}
+.lc-block-x{position:absolute;top:10px;right:10px;z-index:6;background:none;border:0;padding:0;cursor:pointer;line-height:0}
+.lc-block textarea{padding-right:42px}
+#panel-dest .lab{font-size:17px;margin:12px 0 6px;color:#e8eaf2}
+@media (max-width:760px){.lc-panel{left:0;right:0;width:auto}}
+.btnset .orb .n-letter{font-size:calc(var(--s)*.8)}
+.btnset .orb.nb-official .n-letter{font-size:calc(var(--s)*.8)}
+.btnset .orb.fs-ball .glyph .n-letter{font-size:calc(var(--s)*.8)}
+.s3b-seat .lc-panel{position:relative;inset:auto;left:auto;right:auto;width:auto;transform:none;visibility:visible;display:flex}
+</style>
 <!-- ============ 3B. THE WRITING BLOCK ============ -->
 <h2 class="anat-h">3B · THE WRITING BLOCK — the board you write in</h2>
 <div class="depth-thirds lay-full">
-  <div class="ib-layer"><div class="ib-layer-body">
-    <div class="b-script">One Block, Three Destinations</div>
-    <p>This exact block — the live feed's intelligent board itself, not a copy of it — is the writing and reading structure for <b>Post</b>, <b>Mail</b>, and <b>Note</b> alike. You write INTO its structure — Nutshell first, then the sections in their colour order — so the draft is already shaped as the finished piece. The destinations differ only in what they keep: a <b>Post</b> keeps Rate the Intelligence and the Love · Like · Comment · Share row. <b>Mail</b> and <b>Note</b> carry the same block with sharing and rating removed. Everything else is identical — one block, three destinations.</p>
-    <button type="button" class="ib-n ib-n--small" aria-label="The N"><img src="https://skills.nayanet.app/img/a17ebf80e4e59bd9a.webp" alt="The red N" /></button>
-  </div></div>
+  <div class="btnset rec-wrap"><article class="gboard-rboard rec-board"><div class="gboard-body"><div class="elevated-card rec-inner"><div class="rec-name">One Block, Three Destinations</div><h3 class="rec-h">This exact block — the live feed's intelligent board itself, not a copy of it — is the writing and reading structure for <b>Post</b>, <b>Mail</b>, and <b>Note</b> alike.</h3><p class="rec-sub">Everything else is identical — one block, three destinations.</p><div class="elevated-stack"><section class="elevated-card"><span class="jewel" style="--jc:#7d00e6;--jcg:#7d00e6"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.8" fill="#fff"/><path d="M8.5 15.5a5 5 0 0 1 0-7M15.5 8.5a5 5 0 0 1 0 7M6 18a9.4 9.4 0 0 1 0-12M18 6a9.4 9.4 0 0 1 0 12"/></svg></span><p>You write INTO its structure — Nutshell first, then the sections in their colour order — so the draft is already shaped as the finished piece.</p></section><section class="elevated-card"><span class="jewel" style="--jc:#0f52ba;--jcg:#0f52ba"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.8" fill="#fff"/><path d="M8.5 15.5a5 5 0 0 1 0-7M15.5 8.5a5 5 0 0 1 0 7M6 18a9.4 9.4 0 0 1 0-12M18 6a9.4 9.4 0 0 1 0 12"/></svg></span><p>The destinations differ only in what they keep: a <b>Post</b> keeps Rate the Intelligence and the Love · Like · Comment · Share row. <b>Mail</b> and <b>Note</b> carry the same block with sharing and rating removed.</p></section></div><div class="rec-nseat"><span class="orb nb-official rec-n" role="img" aria-label="The official N — black obsidian marble, aluminium rim, etched N"></span></div></div></div></article></div>
 </div>
 <div class="btnset">
-<p class="anat-sub">THE WRITING BLOCK AS A POST — rating and the social row kept</p>
-<article class="gboard-rboard lc-msg lc-sp" style="--dc:#07925f">
-  <div class="gboard-head"><span class="jewel" style="--jc:#07925f;--jcg:rgba(7,146,95,.72)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.8" fill="#fff"/><path d="M8.5 15.5a5 5 0 0 1 0-7M15.5 8.5a5 5 0 0 1 0 7M6 18a9.4 9.4 0 0 1 0-12M18 6a9.4 9.4 0 0 1 0 12"/></svg></span><h3>Shawn</h3><img src="https://skills.nayanet.app/img/a17ebf80e4e59bd9a.webp" alt="The red N" style="width:48px;height:48px;border-radius:50%" /></div>
-  <div class="gboard-body">
-    <p class="lc-sp-feedline"><b>Smart Post</b> · Personal feed · Friday, December 5</p>
-    <div class="elevated-stack">
-      <section class="elevated-card lc-sp-sec lc-sp-nut"><h4><span class="jewel" style="--jc:#7d00e6;--jcg:#7d00e6"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.8" fill="#fff"/><path d="M8.5 15.5a5 5 0 0 1 0-7M15.5 8.5a5 5 0 0 1 0 7M6 18a9.4 9.4 0 0 1 0-12M18 6a9.4 9.4 0 0 1 0 12"/></svg></span>In a Nutshell</h4><p>One block writes everything. The writer fills the sections; the block does the presenting.</p></section>
-      <section class="elevated-card lc-sp-sec"><h4><span class="jewel" style="--jc:#0f52ba;--jcg:#0f52ba"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.8" fill="#fff"/><path d="M8.5 15.5a5 5 0 0 1 0-7M15.5 8.5a5 5 0 0 1 0 7M6 18a9.4 9.4 0 0 1 0-12M18 6a9.4 9.4 0 0 1 0 12"/></svg></span>Child Note</h4><p>It is like one special page that can be a post, a letter, or a note in your treasure box — the page stays the same, only where it goes changes.</p></section>
-      <section class="elevated-card lc-sp-sec"><h4><span class="jewel" style="--jc:#07925f;--jcg:#07925f"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.8" fill="#fff"/><path d="M8.5 15.5a5 5 0 0 1 0-7M15.5 8.5a5 5 0 0 1 0 7M6 18a9.4 9.4 0 0 1 0-12M18 6a9.4 9.4 0 0 1 0 12"/></svg></span>Grandma Note</h4><p>Think of it as the good stationery, dear — the same fine paper whether the letter goes on the noticeboard, in the post, or in your drawer.</p></section>
-      <section class="elevated-card lc-sp-sec"><h4><span class="jewel" style="--jc:#d4a017;--jcg:#d4a017"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.8" fill="#fff"/><path d="M8.5 15.5a5 5 0 0 1 0-7M15.5 8.5a5 5 0 0 1 0 7M6 18a9.4 9.4 0 0 1 0-12M18 6a9.4 9.4 0 0 1 0 12"/></svg></span>What It Means</h4><p>It means writing is learned once. Every piece a citizen makes arrives already shaped as intelligence — never a bare box of text.</p></section>
-      <section class="elevated-card lc-sp-sec"><h4><span class="jewel" style="--jc:#c2410c;--jcg:#c2410c"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.8" fill="#fff"/><path d="M8.5 15.5a5 5 0 0 1 0-7M15.5 8.5a5 5 0 0 1 0 7M6 18a9.4 9.4 0 0 1 0-12M18 6a9.4 9.4 0 0 1 0 12"/></svg></span>Why It Matters</h4><p>Because a post, a letter, and a note are the same act — sharing information — wearing three destinations. One structure keeps all three elite.</p></section>
-      <section class="elevated-card lc-sp-sec"><h4><span class="jewel" style="--jc:#c62828;--jcg:#c62828"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.8" fill="#fff"/><path d="M8.5 15.5a5 5 0 0 1 0-7M15.5 8.5a5 5 0 0 1 0 7M6 18a9.4 9.4 0 0 1 0-12M18 6a9.4 9.4 0 0 1 0 12"/></svg></span>How to Apply</h4><p>When you build any writing surface, take this block. Set the destination. Keep or remove the foot — nothing else is yours to redesign.</p></section>
-      <section class="elevated-card lc-sp-sec"><h4><span class="jewel" style="--jc:#a21caf;--jcg:#a21caf"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.8" fill="#fff"/><path d="M8.5 15.5a5 5 0 0 1 0-7M15.5 8.5a5 5 0 0 1 0 7M6 18a9.4 9.4 0 0 1 0-12M18 6a9.4 9.4 0 0 1 0 12"/></svg></span>What's In It For You</h4><p>Your words land beautifully everywhere they go — and your readers always know how to read you.</p></section>
+<p class="anat-sub">THE ONE BOARD — THE COMPOSER: the block in its un-posted, editable state (the citizen’s orb beside the board, one block to start, the add-block orb underneath)</p>
+<div class="s3b-seat">
+<div class="lc-composer" id="composer">
+    <div class="lc-crown" id="crown"><img id="crown-img" alt="Your chosen image — it shows first, on top of your message"><button class="lc-iconbtn x" id="crown-x" aria-label="Remove media"><span class="orb sym-orb" style="--s:32px"><span class="cast"></span><span class="back"></span><span class="under"></span><span class="halo"></span><span class="ring ring-outer"><span class="comet-spill"></span><span class="comet-tail"></span><span class="comet-filament"></span><span class="comet-head head-a"></span><span class="comet-head head-b"></span></span><span class="rim"></span><span class="segs"></span><span class="core"><span class="marble"></span><span class="core-shade"></span></span><span class="ring ring-inner"></span><span class="glyph"><span class="sym-glyph"><svg viewBox="0 0 24 24" width="15" height="15" stroke="#fff" stroke-width="2.4" fill="none"><path d="M5 5l14 14M19 5L5 19"></path></svg></span></span><span class="sheen"></span><span class="ripple"></span></span></button></div>
+    <input type="file" id="lc-file" accept="image/*" hidden="">
+    <div class="lc-comp-main">
+      <button class="lc-iconbtn" data-open-card="shawn" title="You" aria-label="Your living initial — you, about to write" data-wired="1"><span class="orb nb-official" data-letter="S" style="--s:48px"><span class="cast"></span><span class="back"></span><span class="under"></span><span class="halo"></span><span class="ring ring-outer"><span class="comet-spill"></span><span class="comet-tail"></span><span class="comet-filament"></span><span class="comet-head head-a"></span><span class="comet-head head-b"></span></span><span class="rim"></span><span class="segs"></span><span class="core"><span class="marble"></span><span class="core-shade"></span></span><span class="ring ring-inner"></span><span class="glyph"><span class="n-letter">S</span></span><span class="sheen"></span><span class="ripple"></span></span></button>
+      <div class="lc-comp-right"><div id="blocks"><div class="gboard-rboard lc-block" style="--fc: #7d00e6; --fcg: rgba(125,0,230,.5);"><div class="gboard-body"><div class="elevated-stack"><div class="elevated-card" style="width:100%"><textarea rows="1" placeholder="Write…" aria-label="Message block"></textarea><div class="lc-boxctl" id="boxctl">
+      <button class="lc-iconbtn" id="btn-later" title="Later — schedule it; it waits in Scheduled" aria-label="Later — schedule this; it waits in Scheduled" style="display: none;"><span class="orb sym-orb" style="--s:40px"><span class="cast"></span><span class="back"></span><span class="under"></span><span class="halo"></span><span class="ring ring-outer"><span class="comet-spill"></span><span class="comet-tail"></span><span class="comet-filament"></span><span class="comet-head head-a"></span><span class="comet-head head-b"></span></span><span class="rim"></span><span class="segs"></span><span class="core"><span class="marble"></span><span class="core-shade"></span></span><span class="ring ring-inner"></span><span class="glyph"><span class="sym-glyph"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></svg></span></span><span class="sheen"></span><span class="ripple"></span></span></button>
+      <button class="lc-iconbtn" id="btn-mic" title="Dictate" aria-label="Dictate — speak and your words land in the board"><span class="orb sym-orb" style="--s:40px"><span class="cast"></span><span class="back"></span><span class="under"></span><span class="halo"></span><span class="ring ring-outer"><span class="comet-spill"></span><span class="comet-tail"></span><span class="comet-filament"></span><span class="comet-head head-a"></span><span class="comet-head head-b"></span></span><span class="rim"></span><span class="segs"></span><span class="core"><span class="marble"></span><span class="core-shade"></span></span><span class="ring ring-inner"></span><span class="glyph"><span class="sym-glyph"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"></path></svg></span></span><span class="sheen"></span><span class="ripple"></span></span></button>
+      <button class="lc-iconbtn" id="btn-send" title="Send" aria-label="Send — sends every block you wrote, in order" style="display:none"><span class="orb sym-orb" style="--s:40px"><span class="cast"></span><span class="back"></span><span class="under"></span><span class="halo"></span><span class="ring ring-outer"><span class="comet-spill"></span><span class="comet-tail"></span><span class="comet-filament"></span><span class="comet-head head-a"></span><span class="comet-head head-b"></span></span><span class="rim"></span><span class="segs"></span><span class="core"><span class="marble"></span><span class="core-shade"></span></span><span class="ring ring-inner"></span><span class="glyph"><span class="sym-glyph"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="2"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4 18-7z"></path></svg></span></span><span class="sheen"></span><span class="ripple"></span></span></button>
+    </div></div></div></div><button type="button" class="lc-block-x" aria-label="Remove this block"><span class="orb sym-orb" style="--s:30px"><svg viewBox="0 0 24 24" width="14" height="14" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"></path></svg></span></button></div></div></div>
+      <button class="lc-iconbtn lc-plusbtn" id="btn-plus" title="Add a block" aria-label="Add a block — adds another block underneath" style="align-self:flex-start"><span class="orb sym-orb" style="--s:48px"><span class="cast"></span><span class="back"></span><span class="under"></span><span class="halo"></span><span class="ring ring-outer"><span class="comet-spill"></span><span class="comet-tail"></span><span class="comet-filament"></span><span class="comet-head head-a"></span><span class="comet-head head-b"></span></span><span class="rim"></span><span class="segs"></span><span class="core"><span class="marble"></span><span class="core-shade"></span></span><span class="ring ring-inner"></span><span class="glyph"><span class="sym-glyph"><svg viewBox="0 0 24 24" width="22" height="22" stroke="#fff" stroke-width="2.4" fill="none"><path d="M12 4v16M4 12h16"></path></svg></span></span><span class="sheen"></span><span class="ripple"></span></span><span class="lc-pluslab">Add a block</span></button>
     </div>
-    <div class="lc-sp-rate"><span class="lc-sp-ratelab">Rate the Intelligence</span><button type="button" class="lc-sp-star on" aria-label="Rate 1 of 5"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.3L12 17.1l-5.7 3.1 1.2-6.3L2.8 9.5l6.4-.8L12 2.8Z"/></svg></button><button type="button" class="lc-sp-star on" aria-label="Rate 2 of 5"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.3L12 17.1l-5.7 3.1 1.2-6.3L2.8 9.5l6.4-.8L12 2.8Z"/></svg></button><button type="button" class="lc-sp-star on" aria-label="Rate 3 of 5"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.3L12 17.1l-5.7 3.1 1.2-6.3L2.8 9.5l6.4-.8L12 2.8Z"/></svg></button><button type="button" class="lc-sp-star on" aria-label="Rate 4 of 5"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.3L12 17.1l-5.7 3.1 1.2-6.3L2.8 9.5l6.4-.8L12 2.8Z"/></svg></button><button type="button" class="lc-sp-star" aria-label="Rate 5 of 5"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.3L12 17.1l-5.7 3.1 1.2-6.3L2.8 9.5l6.4-.8L12 2.8Z"/></svg></button></div>
-    <div class="lc-sp-social">
-      <button type="button" class="lc-pill lc-sp-act" style="--pc:#c62828;--pcg:rgba(198,40,40,.45)"><span>Love</span><span class="lc-tile" style="--tc:#c62828">3</span></button>
-      <button type="button" class="lc-pill lc-sp-act" style="--pc:#0f52ba;--pcg:rgba(15,82,186,.45)"><span>Like</span><span class="lc-tile" style="--tc:#0f52ba">5</span></button>
-      <button type="button" class="lc-pill lc-sp-act" style="--pc:#07925f;--pcg:rgba(7,146,95,.45)"><span>Comment</span><span class="lc-tile" style="--tc:#07925f">2</span></button>
-      <button type="button" class="lc-pill lc-sp-act" style="--pc:#d4a017;--pcg:rgba(212,160,23,.45)"><span>Share</span></button>
+    <div class="lc-underbox">
+      <button class="lc-iconbtn" id="btn-emoji" title="Jewels" aria-label="Emoji — the jewel set, underneath the box"><span class="orb sym-orb" style="--s:48px"><span class="cast"></span><span class="back"></span><span class="under"></span><span class="halo"></span><span class="ring ring-outer"><span class="comet-spill"></span><span class="comet-tail"></span><span class="comet-filament"></span><span class="comet-head head-a"></span><span class="comet-head head-b"></span></span><span class="rim"></span><span class="segs"></span><span class="core"><span class="marble"></span><span class="core-shade"></span></span><span class="ring ring-inner"></span><span class="glyph"><span class="sym-glyph"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="8.5"></circle><circle cx="9" cy="10" r="1.1" fill="#fff"></circle><circle cx="15" cy="10" r="1.1" fill="#fff"></circle><path d="M8 14.5c1.2 1.4 2.6 2 4 2s2.8-.6 4-2"></path></svg></span></span><span class="sheen"></span><span class="ripple"></span></span></button>
+      <button class="lc-iconbtn" id="btn-media" title="Add image" aria-label="Add image — underneath the box, the right corner. Opens your photo library"><span class="orb sym-orb" style="--s:48px"><span class="cast"></span><span class="back"></span><span class="under"></span><span class="halo"></span><span class="ring ring-outer"><span class="comet-spill"></span><span class="comet-tail"></span><span class="comet-filament"></span><span class="comet-head head-a"></span><span class="comet-head head-b"></span></span><span class="rim"></span><span class="segs"></span><span class="core"><span class="marble"></span><span class="core-shade"></span></span><span class="ring ring-inner"></span><span class="glyph"><span class="sym-glyph"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"></rect><circle cx="9" cy="10" r="1.6"></circle><path d="M4 18l5.5-5 3.5 3.5L17 12l3 3.5"></path></svg></span></span><span class="sheen"></span><span class="ripple"></span></span></button>
+    </div>
+    
+  </div>
+</div>
+<p class="anat-sub">ITS DESTINATION SETTING — one setting on this same board, chosen at send: a feed (Post) · a person (Mail) · a note in the Vault. Mail and Note keep the block itself; only Post carries Rate the Intelligence and the Love · Like · Comment · Share row. There is no second, mail-flavoured board.</p>
+<div class="s3b-seat">
+<div class="lc-panel" id="panel-dest" role="dialog" aria-label="Choose where this goes">
+    <div class="lc-crow"><h2 style="flex:1" id="dest-title">Post it where?</h2><button class="lc-iconbtn" data-close="" aria-label="Close — back to writing"><span class="orb sym-orb" style="--s:40px"><span class="cast"></span><span class="back"></span><span class="under"></span><span class="halo"></span><span class="ring ring-outer"><span class="comet-spill"></span><span class="comet-tail"></span><span class="comet-filament"></span><span class="comet-head head-a"></span><span class="comet-head head-b"></span></span><span class="rim"></span><span class="segs"></span><span class="core"><span class="marble"></span><span class="core-shade"></span></span><span class="ring ring-inner"></span><span class="glyph"><span class="sym-glyph"><svg viewBox="0 0 24 24" width="17" height="17" stroke="#fff" stroke-width="2.4" fill="none"><path d="M5 5l14 14M19 5L5 19"></path></svg></span></span><span class="sheen"></span><span class="ripple"></span></span></button></div>
+    <p class="sub" id="dest-sub">Pick the feed — the post lands there the moment you choose.</p>
+    <div id="dest-addr" hidden=""><p class="lab">Mail it to — pick a name, or type one:</p><div class="lc-combo"><input class="lc-search lc-combo-in" id="addr-in" type="text" placeholder="Type a name, or pick from the list" autocomplete="off" aria-label="Mail it to — pick a name, or type one"><div class="lc-combo-list" id="addr-list" hidden=""></div></div></div>
+    <div id="dest-mp" hidden=""><div class="lc-mp"><button class="lc-mp-row" id="mp-toggle" type="button" aria-pressed="false"><span class="jewel" style="--jc:#d4a017;--jcg:rgba(212,160,23,.72)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"></rect><path d="M3.5 8l8.5 6 8.5-6"></path></svg></span><span>Mail + Post — they get the link, never the post</span></button><div id="mp-who" hidden=""><p class="lab">Mail the link to — pick a name, or type one:</p><div class="lc-combo"><input class="lc-search lc-combo-in" id="mp-in" type="text" placeholder="Type a name, or pick from the list" autocomplete="off" aria-label="Mail the link to — pick a name, or type one"><div class="lc-combo-list" id="mp-list" hidden=""></div></div></div></div></div>
+    <div class="scroll2">
+      <button class="lc-person" data-dest="Personal" style="--prc:#07925f;--prcg:rgba(7,146,95,.35)"><span class="jewel" style="--jc:#07925f;--jcg:rgba(7,146,95,.72)"></span><span class="pn">Personal</span><span class="ps" id="dest-sub-personal">Your personal feed</span></button>
+      <button class="lc-person" data-dest="Business" style="--prc:#0f52ba;--prcg:rgba(15,82,186,.35)"><span class="jewel" style="--jc:#0f52ba;--jcg:rgba(15,82,186,.72)"></span><span class="pn">Business</span><span class="ps" id="dest-sub-business">Your business feed</span></button>
+      <button class="lc-person" id="dest-world" aria-expanded="false" style="--prc:#d4a017;--prcg:rgba(212,160,23,.35)"><span class="jewel" style="--jc:#d4a017;--jcg:rgba(212,160,23,.72)"></span><span class="pn">World</span><span class="ps">Pick your world</span></button>
+      <div id="world-list" hidden="">
+        <button class="lc-person" data-world="Naya Academy" style="--prc:#d4a017;--prcg:rgba(212,160,23,.35)"><span class="jewel" style="--jc:#d4a017;--jcg:rgba(212,160,23,.72)"></span><span class="pn">Naya Academy</span><span class="ps">Your world</span></button>
+        <button class="lc-person" data-world="AI Masterclass" style="--prc:#d4a017;--prcg:rgba(212,160,23,.35)"><span class="jewel" style="--jc:#d4a017;--jcg:rgba(212,160,23,.72)"></span><span class="pn">AI Masterclass</span><span class="ps">Your world</span></button>
+        <button class="lc-person" data-world="Fast Action Club" style="--prc:#d4a017;--prcg:rgba(212,160,23,.35)"><span class="jewel" style="--jc:#d4a017;--jcg:rgba(212,160,23,.72)"></span><span class="pn">Fast Action Club</span><span class="ps">Your world</span></button>
+      </div>
     </div>
   </div>
-</article>
-<p class="anat-sub">THE SAME BLOCK AS MAIL — and again as a NOTE. Rating and sharing removed; nothing else touched.</p>
-<article class="gboard-rboard lc-msg lc-sp" style="--dc:#0f52ba">
-  <div class="gboard-head"><span class="jewel" style="--jc:#0f52ba;--jcg:rgba(15,82,186,.72)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="M3.5 8l8.5 6 8.5-6"/></svg></span><h3>Shawn</h3><img src="https://skills.nayanet.app/img/a17ebf80e4e59bd9a.webp" alt="The red N" style="width:48px;height:48px;border-radius:50%" /></div>
-  <div class="gboard-body">
-    <p class="lc-sp-feedline"><b>Smart Mail</b> · to Naya · Personal · Friday, December 5</p>
-    <div class="elevated-stack">
-      <section class="elevated-card lc-sp-sec lc-sp-nut"><h4><span class="jewel" style="--jc:#7d00e6;--jcg:#7d00e6"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.8" fill="#fff"/><path d="M8.5 15.5a5 5 0 0 1 0-7M15.5 8.5a5 5 0 0 1 0 7M6 18a9.4 9.4 0 0 1 0-12M18 6a9.4 9.4 0 0 1 0 12"/></svg></span>In a Nutshell</h4><p>The same block, wearing an envelope. A letter is a post with a person instead of a feed.</p></section>
-      <section class="elevated-card lc-sp-sec"><h4><span class="jewel" style="--jc:#0f52ba;--jcg:#0f52ba"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.8" fill="#fff"/><path d="M8.5 15.5a5 5 0 0 1 0-7M15.5 8.5a5 5 0 0 1 0 7M6 18a9.4 9.4 0 0 1 0-12M18 6a9.4 9.4 0 0 1 0 12"/></svg></span>Child Note</h4><p>Same special page — this time it goes in an envelope to one person, so it does not need stars or sharing buttons.</p></section>
-      <section class="elevated-card lc-sp-sec"><h4><span class="jewel" style="--jc:#07925f;--jcg:#07925f"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.8" fill="#fff"/><path d="M8.5 15.5a5 5 0 0 1 0-7M15.5 8.5a5 5 0 0 1 0 7M6 18a9.4 9.4 0 0 1 0-12M18 6a9.4 9.4 0 0 1 0 12"/></svg></span>Grandma Note</h4><p>The same fine paper, dear — sealed in an envelope instead of pinned to the board. You do not rate a letter, and you do not pass it around.</p></section>
-    </div>
-    <p class="lc-sp-feedline" style="margin-top:14px">No Rate the Intelligence. No Love · Like · Comment · Share. The block ends at its sections — because a letter is read, not rated. A Note is this same board once more, filed into the citizen's Smart Vault instead of sent.</p>
-  </div>
-</article>
+</div>
 </div>
 <!-- ============ 4. HOW IT WORKS ============ -->
 <h2 class="anat-h">4 · HOW IT WORKS — for every Naya</h2>
-<div class="depth-thirds">
-  <div class="ib-layer"><div class="ib-layer-body">
-    <div class="b-script">Edit in Place</div>
-    <p>The page itself is the editor. There is no other screen, no separate inputter. The owner opens their page, taps the little gear in the corner of a block, and chooses: change the image, make it a text board, or give it a video by URL. They type, they tap enter, and the board itself changes. Then they tap Save — and the page locks. It cannot be edited until they tap edit again. Try it: the gears on this very page are live. Change a block, then Save &amp; lock it.</p>
-    <button type="button" class="ib-n ib-n--small" aria-label="The N"><img src="https://skills.nayanet.app/img/a17ebf80e4e59bd9a.webp" alt="The red N" /></button>
-  </div></div>
-  <div class="ib-layer"><div class="ib-layer-body">
-    <div class="b-script">Add a Block</div>
-    <p>Create a Story and Add a Page open THIS — the whole template, never a pop-up form asking for a title and a name and an image. The template can open completely empty: framed slots waiting for an image, a URL, a text. The citizen exchanges out the image, the text, each one, and the page creates itself as they go. They click Save, and it asks: <i>you want to add another smart block?</i> They choose the shape — all one-thirds · two-thirds, one-third · one-third, two-thirds · full — and that next block goes BEHIND the one they just saved. The page moves block to block: click over, next smart block; at the end of one, into the next part. Try the buttons under these boards — a filled block, or an empty one with its slots waiting.</p>
-    <button type="button" class="ib-n ib-n--small" aria-label="The N"><img src="https://skills.nayanet.app/img/a17ebf80e4e59bd9a.webp" alt="The red N" /></button>
-  </div></div>
-  <div class="ib-layer"><div class="ib-layer-body">
-    <div class="b-script">Start From the Template</div>
-    <p>Nobody starts from a blank. A new page arrives wearing structured demo content — real boards, real words, real pictures in the family's format — and the citizen edits it into theirs, block by block. That is how every citizen's page is beautiful on day one, and how Anaya herself can go in and build a citizen's About, Skills, page, or story for them: she edits the same blocks, in the same place, with the same three choices.</p>
-    <button type="button" class="ib-n ib-n--small" aria-label="The N"><img src="https://skills.nayanet.app/img/a17ebf80e4e59bd9a.webp" alt="The red N" /></button>
-  </div></div>
+<div class="depth-thirds lay-full">
+  <div class="btnset rec-wrap"><article class="gboard-rboard rec-board"><div class="gboard-body"><div class="elevated-card rec-inner"><div class="rec-name">Edit in Place</div><h3 class="rec-h">The page itself is the editor.</h3><p class="rec-sub">There is no other screen, no separate inputter.</p><div class="elevated-stack"><section class="elevated-card"><span class="jewel" style="--jc:#7d00e6;--jcg:#7d00e6"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.8" fill="#fff"/><path d="M8.5 15.5a5 5 0 0 1 0-7M15.5 8.5a5 5 0 0 1 0 7M6 18a9.4 9.4 0 0 1 0-12M18 6a9.4 9.4 0 0 1 0 12"/></svg></span><p>The owner opens their page, taps the little gear in the corner of a block, and chooses: change the image, make it a text board, or give it a video by URL. They type, they tap enter, and the board itself changes.</p></section><section class="elevated-card"><span class="jewel" style="--jc:#0f52ba;--jcg:#0f52ba"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.8" fill="#fff"/><path d="M8.5 15.5a5 5 0 0 1 0-7M15.5 8.5a5 5 0 0 1 0 7M6 18a9.4 9.4 0 0 1 0-12M18 6a9.4 9.4 0 0 1 0 12"/></svg></span><p>Then they tap Save — and the page locks. It cannot be edited until they tap edit again.</p></section><section class="elevated-card"><span class="jewel" style="--jc:#07925f;--jcg:#07925f"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.8" fill="#fff"/><path d="M8.5 15.5a5 5 0 0 1 0-7M15.5 8.5a5 5 0 0 1 0 7M6 18a9.4 9.4 0 0 1 0-12M18 6a9.4 9.4 0 0 1 0 12"/></svg></span><p>Try it: the gears on this very page are live. Change a block, then Save &amp; lock it.</p></section></div><div class="rec-nseat"><span class="orb nb-official rec-n" role="img" aria-label="The official N — black obsidian marble, aluminium rim, etched N"></span></div></div></div></article></div>
+  </div>
+<div class="depth-thirds lay-full">
+  <div class="btnset rec-wrap"><article class="gboard-rboard rec-board"><div class="gboard-body"><div class="elevated-card rec-inner"><div class="rec-name">Add a Block</div><h3 class="rec-h">Create a Story and Add a Page open THIS — the whole template, never a pop-up form asking for a title and a name and an image.</h3><p class="rec-sub">The template can open completely empty: framed slots waiting for an image, a URL, a text.</p><div class="elevated-stack"><section class="elevated-card"><span class="jewel" style="--jc:#7d00e6;--jcg:#7d00e6"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.8" fill="#fff"/><path d="M8.5 15.5a5 5 0 0 1 0-7M15.5 8.5a5 5 0 0 1 0 7M6 18a9.4 9.4 0 0 1 0-12M18 6a9.4 9.4 0 0 1 0 12"/></svg></span><p>The citizen exchanges out the image, the text, each one, and the page creates itself as they go. They click Save, and it asks: <i>you want to add another smart block?</i></p></section><section class="elevated-card"><span class="jewel" style="--jc:#0f52ba;--jcg:#0f52ba"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.8" fill="#fff"/><path d="M8.5 15.5a5 5 0 0 1 0-7M15.5 8.5a5 5 0 0 1 0 7M6 18a9.4 9.4 0 0 1 0-12M18 6a9.4 9.4 0 0 1 0 12"/></svg></span><p>They choose the shape — all one-thirds · two-thirds, one-third · one-third, two-thirds · full — and that next block goes BEHIND the one they just saved. The page moves block to block: click over, next smart block; at the end of one, into the next part.</p></section><section class="elevated-card"><span class="jewel" style="--jc:#07925f;--jcg:#07925f"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.8" fill="#fff"/><path d="M8.5 15.5a5 5 0 0 1 0-7M15.5 8.5a5 5 0 0 1 0 7M6 18a9.4 9.4 0 0 1 0-12M18 6a9.4 9.4 0 0 1 0 12"/></svg></span><p>Try the buttons under these boards — a filled block, or an empty one with its slots waiting.</p></section></div><div class="rec-nseat"><span class="orb nb-official rec-n" role="img" aria-label="The official N — black obsidian marble, aluminium rim, etched N"></span></div></div></div></article></div>
+  </div>
+<div class="depth-thirds lay-full">
+  <div class="btnset rec-wrap"><article class="gboard-rboard rec-board"><div class="gboard-body"><div class="elevated-card rec-inner"><div class="rec-name">Start From the Template</div><h3 class="rec-h">Nobody starts from a blank.</h3><p class="rec-sub">A new page arrives wearing structured demo content — real boards, real words, real pictures in the family's format — and the citizen edits it into theirs, block by block.</p><div class="elevated-stack"><section class="elevated-card"><span class="jewel" style="--jc:#7d00e6;--jcg:#7d00e6"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.8" fill="#fff"/><path d="M8.5 15.5a5 5 0 0 1 0-7M15.5 8.5a5 5 0 0 1 0 7M6 18a9.4 9.4 0 0 1 0-12M18 6a9.4 9.4 0 0 1 0 12"/></svg></span><p>That is how every citizen's page is beautiful on day one, and how Anaya herself can go in and build a citizen's About, Skills, page, or story for them: she edits the same blocks, in the same place, with the same three choices.</p></section></div><div class="rec-nseat"><span class="orb nb-official rec-n" role="img" aria-label="The official N — black obsidian marble, aluminium rim, etched N"></span></div></div></div></article></div>
 </div>
 
 <div class="addbar" role="group" aria-label="Add a block — try the flow">
@@ -3480,33 +3656,29 @@ button.orb, .orb-btn{ cursor:pointer; border:none; background:none; padding:0; f
 <!-- ============ 5. THE CONSUMERS ============ -->
 <h2 class="anat-h">5 · ONE ANATOMY, EVERY PAGE</h2>
 <div class="depth-thirds lay-full">
-  <div class="ib-layer"><div class="ib-layer-body">
-    <div class="b-script">Who Builds From This</div>
-    <p>The universal builder is also in <b>About</b> and <b>Skills</b>. The difference is the walkthrough is filling out those universal builders for them. If they add a <b>Page</b> or a <b>Story</b>, they just create their own — the same builder, opening empty. That's it. (Create a Post is the one exception: a post is made in the Smart Mail system, not here.) <b>Intel Today</b> and <b>Daily Reports</b> are already live clones of this same template with only the words swapped. One structure, one code set, one look and feel — so nobody ever rebuilds a page again. We take from the anatomy, change the middle, and the page is done.</p>
-    <button type="button" class="ib-n ib-n--small" aria-label="The N"><img src="https://skills.nayanet.app/img/a17ebf80e4e59bd9a.webp" alt="The red N" /></button>
-  </div></div>
+  <div class="btnset rec-wrap"><article class="gboard-rboard rec-board"><div class="gboard-body"><div class="elevated-card rec-inner"><div class="rec-name">Who Builds From This</div><h3 class="rec-h">The universal builder is also in <b>About</b> and <b>Skills</b>.</h3><p class="rec-sub">One structure, one code set, one look and feel — so nobody ever rebuilds a page again.</p><div class="elevated-stack"><section class="elevated-card"><span class="jewel" style="--jc:#7d00e6;--jcg:#7d00e6"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.8" fill="#fff"/><path d="M8.5 15.5a5 5 0 0 1 0-7M15.5 8.5a5 5 0 0 1 0 7M6 18a9.4 9.4 0 0 1 0-12M18 6a9.4 9.4 0 0 1 0 12"/></svg></span><p>The difference is the walkthrough is filling out those universal builders for them. If they add a <b>Page</b> or a <b>Story</b>, they just create their own — the same builder, opening empty. That's it.</p></section><section class="elevated-card"><span class="jewel" style="--jc:#0f52ba;--jcg:#0f52ba"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.8" fill="#fff"/><path d="M8.5 15.5a5 5 0 0 1 0-7M15.5 8.5a5 5 0 0 1 0 7M6 18a9.4 9.4 0 0 1 0-12M18 6a9.4 9.4 0 0 1 0 12"/></svg></span><p>(Create a Post is the one exception: a post is made in the Smart Mail system, not here.) <b>Intel Today</b> and <b>Daily Reports</b> are already live clones of this same template with only the words swapped.</p></section><section class="elevated-card"><span class="jewel" style="--jc:#07925f;--jcg:#07925f"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.8" fill="#fff"/><path d="M8.5 15.5a5 5 0 0 1 0-7M15.5 8.5a5 5 0 0 1 0 7M6 18a9.4 9.4 0 0 1 0-12M18 6a9.4 9.4 0 0 1 0 12"/></svg></span><p>We take from the anatomy, change the middle, and the page is done.</p></section></div><div class="rec-nseat"><span class="orb nb-official rec-n" role="img" aria-label="The official N — black obsidian marble, aluminium rim, etched N"></span></div></div></div></article></div>
 </div>
 
 <!-- ============ 6. PROVENANCE ============ -->
 <h2 class="anat-h">6 · PROVENANCE — where every board came from</h2>
 <div class="depth-thirds lay-full">
-  <div class="ib-layer"><div class="ib-layer-body">
+  <div class="btnset rec-wrap"><article class="gboard-rboard rec-board"><div class="gboard-body"><div class="elevated-card rec-inner"><div class="ib-layer-body">
     <div class="b-script">Taken, Not Invented</div>
     <table class="prov-table">
       <tr><th>Part</th><th>Source</th><th>Fingerprint</th></tr>
       <tr><td>The frame, board, layer, orb, gear, caption &amp; navigation construction (all CSS)</td><td>Live Skills template — https://skills.nayanet.app/shawn7777 (the fix4 lineage Intel Today &amp; Daily Reports cloned), harvested 2026-12-05</td><td>File 346,792 B · sha256 ea00e5839936b4ea… · its 25 style blocks, 185,544 B, sha256 e4c7d6808a3171a5…, reproduced verbatim in this file's head</td></tr>
       <tr><td>Demo words — “My Work”, “My Gift”, “The Benefit”</td><td>The same live file's own GROUPS data, verbatim</td><td>GROUPS[3], GROUPS[0], GROUPS[1] in skills-live.html</td></tr>
-      <tr><td>Demo images &amp; the red N ball</td><td>The same live file's EMBED asset paths, served from skills.nayanet.app/img/</td><td>slides a33a3118…, a036c079…, a2a62a23…, aeadc176… · ball a17ebf80e4e59bd9a.webp</td></tr>
+      <tr><td>Demo images &amp; the red N ball</td><td>The same live file's EMBED asset paths, served from skills.nayanet.app/img/</td><td>slides a33a3118…, a036c079…, a2a62a23…, aeadc176… · ball a17ebf80e4e59bd9a.webp — the ball itself was retired in the 2026-12-05 recurrence pass; every seat in this file now carries the official N</td></tr>
       <tr><td>Video cells</td><td>The template's own restored opening video, named in its header comments; the .ib-vid / .vid-poster construction is the template's own CSS</td><td>YouTube uchF0A0wIFg, embedded in the slot on tap</td></tr>
       <tr><td>The corner gear (edit-in-place)</td><td>The template's own member tool button — .tool-btn, 28px, top-right of every board, member-only</td><td>CSS lines .tool-btn / .swap-btn in the harvested styles; markup copied from the template's board markup</td></tr>
       <tr><td>Layout ratios ⅔·⅓, ⅓·⅔, FULL</td><td>The harvested .depth-thirds grid with its column ratios changed — anatomy presentation, named honestly</td><td>.depth-thirds (1fr 1fr 1fr) is harvested; .lay-21 / .lay-12 / .lay-full are this file's marked glue</td></tr>
-      <tr><td>The Writing Block (Post / Mail / Note)</td><td>The live feed’s intelligent board itself — gboard-rboard + section stack in colour order + Rate the Intelligence + social row — as harvested in the mail lane from the Hub board (smartPostHTML / spSections), governed by Shawn’s screenshots of 2026-12-05 09:19 MST</td><td>Source file proof-module-rw.html, 359,128 B, sha256 41176f38d6c19d9a… · the board rules extracted verbatim (164 rules + the .btnset root), 44,147 B, sha256 33c587758b51292b…</td></tr>
+      <tr><td>The Writing Block (Post / Mail / Note)</td><td>The actual intelligent board as the current system renders it — ONE board, seated 2026-12-05 in S3B as the composer (its un-posted, editable state) with its destination panel: destination is a setting on this same board (Post · Mail · Note; Mail/Note keep the block, with Rate the Intelligence and the social row removed). The earlier presentation — two rendition boards snapshotted from the previous module — was removed the same day: there is no mail-flavoured copy.</td><td>proof-module-rw.html (RW3), 363,808 B, sha256 bb26fa8a8f7ee0c2… · composer + destination panel extracted from its rendered DOM and byte-compared in this lane (recurrence/regtest/) · its rules seated verbatim in the S3B REAL BLOCK SEAM</td></tr>
       <tr><td>Design-laws check</td><td>check-design-laws.py run on this file and on the live source: the identical 29 findings, all inside the harvested CSS (the template's own small caption/label rules, live today). Carried verbatim under the byte-for-byte law; this file introduces zero new violations.</td><td>29 = 29, diffed finding-by-finding</td></tr>
       <tr><td>The opening board (In a Nutshell) — the intelligent block itself, seated at the top</td><td>Outer board, raised inner board and bullet boards: this file's own §3B Writing Block construction (.gboard-rboard + .elevated-card), per Shawn's governing reference — the live feed's IN A NUTSHELL board (2026-12-05 ~10:05 MST), with his two rulings of 10:14–10:20 MST: the date and time at the top centre, and the words in his standard form (headline + subheadline + two bullet boards, the board's own sentences re-cut, none invented). The N in its header seat: the OFFICIAL N — span and builder harvested byte for byte from the Naya Code Set (its .orb CSS already rides in this file's harvested styles). The travelling white rim light is the gboard's own white-diamond ::after, re-lit for this board by the marked TOP BOARD SEAM; the soft outer glow is the old board's own, transplanted to the wrapper by the same seam.</td><td>proof-module-rw.html 359,128 B · sha256 41176f38d6c19d9a… · Naya_Code_Set__6.html 375,110 B · sha256 f7ecb95735595834…</td></tr>
-      <tr><td>⚠ The Player cell</td><td>NOT harvested — no live player construction exists on the portal/welcome surface today (checked 2026-12-05). Assembled from the Naya Code Set's media parts inside a harvested board.</td><td>FLAGGED — the one non-harvested cell in this anatomy</td></tr>
+      <tr><td>The recurrence pass (2026-12-05)</td><td>Pedestal construction + the official N on every remaining board (this file’s own S3B construction; the Code Set span + builder, as the opening board) · the featured board’s three forms, its headline caps-centred and its subheadline at 19px in quotation marks · the date line rebuilt as the real stamp (the live Hub’s noteStamp / r54StampTiles construction + CSS; the weekday dot in the Hub’s DAY colours) · S4’s chapters re-seated full-width (they measured 1,221px tall in their thirds at laptop width) · REMOVED, per Shawn’s rulings of 2026-12-05 10:25–10:57 MST: the Player cell, the separate Mail rendition, the demo’s native dialogs (the demo now edits in the board; image by upload or library) · the @property --a registration landed, so the boards’ rim chases flow</td><td>proof-module-rw.html (RW3) 363,808 B · sha256 bb26fa8a8f7ee0c2… · the live Hub source held by the mail lane (hub-live-source.html) · Naya_Code_Set__6.html 375,110 B · sha256 f7ecb95735595834…</td></tr>
     </table>
-    <button type="button" class="ib-n ib-n--small" aria-label="The N"><img src="https://skills.nayanet.app/img/a17ebf80e4e59bd9a.webp" alt="The red N" /></button>
-  </div></div>
+    <span class="orb nb-official rec-n" role="img" aria-label="The official N — black obsidian marble, aluminium rim, etched N"></span>
+  </div></div></div></article></div>
 </div>
 
 <p class="anat-sub">Filed as a Smart Note in the Smart Vault under its own name — “Anatomy of a Universal Smart Block” — and to GitHub TEAM-NITRO, so any Naya can build smart blocks and pages in this format, automatically.</p>
@@ -3531,7 +3703,7 @@ function closeMenus(){document.querySelectorAll('.demo-menu').forEach(function(m
 document.addEventListener('click',function(e){
   var g=e.target.closest('.tool-btn');
   if(!g){ if(!e.target.closest('.demo-menu')) closeMenus(); return; }
-  var layer=g.closest('.ib-layer'); closeMenus();
+  var layer=g.closest('.ib-layer')||g.closest('.rec-wrap'); closeMenus();
   var menu=document.createElement('div'); menu.className='demo-menu';
   menu.innerHTML='<button type="button" data-act="text">Make it a text board</button>'
     +'<button type="button" data-act="image">Change the image</button>'
@@ -3540,35 +3712,37 @@ document.addEventListener('click',function(e){
   layer.appendChild(menu);
   menu.addEventListener('click',function(ev){
     var act=ev.target.getAttribute('data-act'); if(!act) return;
-    var body=layer.querySelector('.ib-layer-body');
+    var body=layer.querySelector('.ib-layer-body')||layer.querySelector('.rec-inner');
     if(act==='text'){
-      var t=prompt('Your words for this board:','Your words land here — write them, tap OK, and the board itself changes.');
-      if(t!==null){ layer.classList.remove('ib-img','ib-vid'); body.innerHTML='<div class="b-script">Your Board</div><p>'+t.replace(/</g,'&lt;')+'</p><button type="button" class="ib-n ib-n--small" aria-label="The N"><img src="https://skills.nayanet.app/img/a17ebf80e4e59bd9a.webp" alt="The red N" /></button>'; }
+      layer.classList.remove('ib-img','ib-vid');
+      var probe=body.cloneNode(true);
+      probe.querySelectorAll('.b-script,.rec-name,.rec-nseat,.orb,.demo-pick,.demo-vidrow,.demo-edit,.demo-bar').forEach(function(n){n.remove();});
+      var words=probe.textContent.replace(/\s+/g,' ').trim();
+      if(!words || body.querySelector('img.ib-img-el')) words='Your words land here — write them, tap Done, and the board itself changes.';
+      body.innerHTML='<div class="b-script">Your Board</div><div class="demo-edit" contenteditable="true"></div><div class="demo-bar"><button type="button" class="demo-done">Done</button></div>';
+      var ed=body.querySelector('.demo-edit'); ed.textContent=words; ed.focus();
     }
     if(act==='image'){
-      var u=prompt('Image URL (or pick from the library):','https://skills.nayanet.app/img/a78683afdfc63b069.webp');
-      if(u){ layer.classList.add('ib-img'); layer.classList.remove('ib-vid'); body.innerHTML='<img class="ib-img-el" src="'+u.replace(/"/g,'')+'" alt="Your image" />'; }
+      layer.classList.remove('ib-vid');
+      body.innerHTML='<div class="b-script">Your Board</div><div class="demo-pick"><button type="button" class="demo-up">Upload an image</button><div class="demo-lib"><img src="https://skills.nayanet.app/img/a36598f216af3bea6.webp" alt="From the library" /><img src="https://skills.nayanet.app/img/a8816c41b997683d7.webp" alt="From the library" /><img src="https://skills.nayanet.app/img/a78683afdfc63b069.webp" alt="From the library" /></div><input type="file" class="demo-file" accept="image/*" hidden /></div>';
     }
     if(act==='video'){
-      var v=prompt('Video URL — YouTube, TikTok, Instagram, Facebook:','https://www.youtube.com/watch?v=uchF0A0wIFg');
-      if(v){ var m=v.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([\w-]{6,})/); var id=m?m[1]:'uchF0A0wIFg';
-        layer.classList.add('ib-img','ib-vid'); body.innerHTML='<iframe class="vidframe" style="min-height:220px" src="https://www.youtube.com/embed/'+id+'" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>'; }
+      body.innerHTML='<div class="b-script">Your Board</div><div class="demo-vidrow"><input type="text" class="demo-url" value="https://www.youtube.com/watch?v=uchF0A0wIFg" aria-label="Video URL — YouTube, TikTok, Instagram, Facebook" /><button type="button" class="demo-done-v">Add the video</button></div>';
     }
     if(act==='save'){ g.style.display='none'; closeMenus();
-      setTimeout(function(){ if(confirm('Saved. You want to add another smart block?')){
-        var bar=document.querySelector('.addbar'); if(bar) bar.scrollIntoView({behavior:'smooth',block:'center'});
-      } },150);
-      return; }
+      var note=document.createElement('div'); note.className='demo-saved';
+      note.innerHTML='Saved.<button type="button" class="demo-add">Add another smart block</button>';
+      layer.appendChild(note); return; }
     closeMenus();
   });
 });
-var DEMO_TXT='<div class="ib-layer"><div class="ib-layer-body"><div class="b-script">New Block</div><p>Structured demo content — this is what a fresh block arrives wearing. Edit it into yours: tap the gear, choose text, image, or video.</p><button type="button" class="ib-n ib-n--small" aria-label="The N"><img src="https://skills.nayanet.app/img/a17ebf80e4e59bd9a.webp" alt="The red N" /></button></div><button class="swap-btn tool-btn" type="button" aria-label="Member tools">'+GEAR+'</button></div>';
+var DEMO_TXT='<div class="btnset rec-wrap"><article class="gboard-rboard rec-board"><div class="gboard-body"><div class="elevated-card rec-inner"><div class="ib-layer-body"><div class="b-script">New Block</div><p>Structured demo content — this is what a fresh block arrives wearing. Edit it into yours: tap the gear, choose text, image, or video.</p><span class="orb nb-official rec-n" role="img" aria-label="The official N — black obsidian marble, aluminium rim, etched N"></span></div></div></div></article><button class="swap-btn tool-btn" type="button" aria-label="Member tools">'+GEAR+'</button></div>';
 var DEMO_IMG=function(src){return '<div class="ib-layer ib-img"><div class="ib-layer-body"><img class="ib-img-el" src="'+src+'" alt="Demo image" /></div><button class="swap-btn tool-btn" type="button" aria-label="Member tools">'+GEAR+'</button></div>';};
 document.querySelectorAll('[data-add]').forEach(function(btn){
   btn.addEventListener('click',function(){
     var kind=btn.getAttribute('data-add'); var row=document.createElement('div');
     row.className='depth-thirds'+(kind==='thirds'?'':' '+kind);
-    if(kind==='empty'){ var E='<div class="ib-layer"><div class="ib-layer-body"><div class="b-script">Empty Slot</div><p>Waiting — tap the gear: enter text, add an image, or give it a video URL.</p><button type="button" class="ib-n ib-n--small" aria-label="The N"><img src="https://skills.nayanet.app/img/a17ebf80e4e59bd9a.webp" alt="The red N" /></button></div><button class="swap-btn tool-btn" type="button" aria-label="Member tools">'+GEAR+'</button></div>';
+    if(kind==='empty'){ var E='<div class="btnset rec-wrap"><article class="gboard-rboard rec-board"><div class="gboard-body"><div class="elevated-card rec-inner"><div class="ib-layer-body"><div class="b-script">Empty Slot</div><p>Waiting — tap the gear: enter text, add an image, or give it a video URL.</p><span class="orb nb-official rec-n" role="img" aria-label="The official N — black obsidian marble, aluminium rim, etched N"></span></div></div></div></article><button class="swap-btn tool-btn" type="button" aria-label="Member tools">'+GEAR+'</button></div>';
       row.innerHTML=E+E+E; }
     else if(kind==='thirds') row.innerHTML=DEMO_TXT+DEMO_IMG('https://skills.nayanet.app/img/a36598f216af3bea6.webp')+DEMO_TXT;
     else if(kind==='lay-full') row.innerHTML=DEMO_TXT;
@@ -3577,6 +3751,158 @@ document.querySelectorAll('[data-add]').forEach(function(btn){
     row.scrollIntoView({behavior:'smooth',block:'center'});
   });
 });
+</script>
+<script>
+/* RECURRENCE SEAM script — fills the official-N seats on the converted
+   boards (the builder below is byte-for-byte the one already seated in this
+   file for the featured board, itself harvested from the Naya Code Set),
+   binds the same press, watches for seats the page’s own demo adds later,
+   finishes the demo’s in-board editors, and wires the S3B composer’s own
+   controls (Add a block · Add image · send · destination) in place. */
+(function(){
+function orbHTML(inner){
+            return '<span class="cast"></span>' +
+                   '<span class="back"></span>' +
+                   '<span class="under"></span>' +
+                   '<span class="halo"></span>' +
+                   '<span class="ring ring-outer"><span class="comet-spill"></span><span class="comet-tail"></span><span class="comet-filament"></span><span class="comet-head head-a"></span><span class="comet-head head-b"></span></span>' +
+                   '<span class="rim"></span>' +
+                   '<span class="segs"></span>' +
+                   '<span class="core"><span class="marble"></span><span class="core-shade"></span></span>' +
+                   '<span class="ring ring-inner"></span>' +
+                   '<span class="glyph">' + inner + '</span>' +
+                   '<span class="sheen"></span>' +
+                   '<span class="ripple"></span>';
+          }
+function fillOrb(el, inner){
+            el.innerHTML = orbHTML(inner);
+            var sz = parseFloat(getComputedStyle(el).getPropertyValue('--s')) || 96;
+            el.classList.toggle('tiny', sz <= 28);
+            return el;
+          }
+var GLYPH = '<span class="n-letter">N</span>';
+function bindPress(el){
+  if (el.dataset.recBound) return; el.dataset.recBound = '1';
+  el.addEventListener('pointerdown', function(){ el.classList.add('surging','pressing'); });
+  ['pointerup','pointerleave','pointercancel'].forEach(function(ev){
+    el.addEventListener(ev, function(){ el.classList.remove('surging','pressing'); });
+  });
+}
+function fillSeat(el){ if (el && !el.children.length){ fillOrb(el, GLYPH); bindPress(el); } }
+function seatAll(root){
+  if (root && root.classList && root.classList.contains('nb-official')) fillSeat(root);
+  if (root && root.querySelectorAll) root.querySelectorAll('.orb.nb-official').forEach(fillSeat);
+}
+seatAll(document);
+new MutationObserver(function(muts){
+  muts.forEach(function(m){ m.addedNodes.forEach(function(n){ if (n.nodeType === 1) seatAll(n); }); });
+}).observe(document.body, {childList:true, subtree:true});
+
+/* the demo's in-board editors — finishing steps (no native dialogs anywhere) */
+function layerOf(el){ return el.closest('.ib-layer') || el.closest('.rec-wrap'); }
+function bodyOf(layer){ return layer.querySelector('.ib-layer-body') || layer.querySelector('.rec-inner'); }
+function seatImage(layer, url){
+  layer.classList.add('ib-img'); layer.classList.remove('ib-vid');
+  bodyOf(layer).innerHTML = '<img class="ib-img-el" src="' + url + '" alt="Your image" />';
+}
+document.addEventListener('click', function(e){
+  var done = e.target.closest('.demo-done');
+  if (done){
+    var layer = layerOf(done), body = bodyOf(layer);
+    var ed = body.querySelector('.demo-edit');
+    var words = ed ? ed.textContent.replace(/\s+/g,' ').trim() : '';
+    body.innerHTML = '';
+    var bs = document.createElement('div'); bs.className = 'b-script'; bs.textContent = 'Your Board';
+    var p = document.createElement('p'); p.textContent = words;
+    body.appendChild(bs); body.appendChild(p);
+    body.insertAdjacentHTML('beforeend', '<span class="orb nb-official rec-n" role="img" aria-label="The official N — black obsidian marble, aluminium rim, etched N"></span>');
+    return;
+  }
+  var up = e.target.closest('.demo-up');
+  if (up){ var f = up.closest('.demo-pick').querySelector('.demo-file'); if (f) f.click(); return; }
+  var lib = e.target.closest('.demo-lib img');
+  if (lib){ seatImage(layerOf(lib), lib.getAttribute('src')); return; }
+  var dv = e.target.closest('.demo-done-v');
+  if (dv){
+    var layer2 = layerOf(dv), inp = dv.closest('.demo-vidrow').querySelector('.demo-url');
+    var v = inp ? inp.value : ''; var m = v.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([\w-]{6,})/);
+    var id = m ? m[1] : 'uchF0A0wIFg';
+    layer2.classList.add('ib-img','ib-vid');
+    bodyOf(layer2).innerHTML = '<iframe class="vidframe" style="min-height:220px" src="https://www.youtube.com/embed/' + id + '" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+    return;
+  }
+  var add = e.target.closest('.demo-add');
+  if (add){
+    var note = add.closest('.demo-saved'); if (note) note.remove();
+    var bar = document.querySelector('.addbar'); if (bar) bar.scrollIntoView({behavior:'smooth', block:'center'});
+    return;
+  }
+});
+document.addEventListener('change', function(e){
+  var f = e.target.closest('.demo-file'); if (!f) return;
+  var file = f.files && f.files[0]; if (!file) return;
+  var layer = layerOf(f), rd = new FileReader();
+  rd.onload = function(){ seatImage(layer, rd.result); };
+  rd.readAsDataURL(file);
+});
+
+/* S3B — the real composer's own controls, wired in place */
+var seat = document.querySelector('.s3b-seat');
+if (seat){
+  var blocksEl = seat.querySelector('#blocks');
+  function bindBlockX(scope){
+    scope.querySelectorAll('.lc-block-x').forEach(function(x){
+      if (x.dataset.s3b) return; x.dataset.s3b = '1';
+      x.addEventListener('click', function(){
+        var blk = x.closest('.lc-block'); if (!blk) return;
+        var all = blocksEl.querySelectorAll('.lc-block');
+        if (all.length > 1) blk.remove();
+        else { var t = blk.querySelector('textarea'); if (t){ t.value=''; t.dispatchEvent(new Event('input',{bubbles:true})); } }
+      });
+    });
+  }
+  bindBlockX(seat);
+  var plus = seat.querySelector('#btn-plus');
+  if (plus) plus.addEventListener('click', function(){
+    var first = blocksEl.querySelector('.lc-block'); if (!first) return;
+    var clone = first.cloneNode(true);
+    clone.querySelectorAll('[id]').forEach(function(n){ n.removeAttribute('id'); });
+    var t = clone.querySelector('textarea'); if (t) t.value = '';
+    blocksEl.appendChild(clone); bindBlockX(clone);
+    if (t) t.focus();
+  });
+  var media = seat.querySelector('#btn-media'), fileIn = seat.querySelector('#lc-file'),
+      crown = seat.querySelector('#crown'), cimg = seat.querySelector('#crown-img');
+  if (media && fileIn) media.addEventListener('click', function(){ fileIn.click(); });
+  if (fileIn) fileIn.addEventListener('change', function(){
+    var fl = fileIn.files && fileIn.files[0]; if (!fl) return;
+    cimg.src = URL.createObjectURL(fl); crown.classList.add('on');
+  });
+  var cx = seat.querySelector('#crown-x');
+  if (cx) cx.addEventListener('click', function(){ crown.classList.remove('on'); cimg.removeAttribute('src'); });
+  seat.addEventListener('input', function(e){
+    if (e.target.tagName !== 'TEXTAREA') return;
+    var blk = e.target.closest('.lc-block'); if (!blk) return;
+    var send = blk.querySelector('[id="btn-send"]') || blk.querySelector('.lc-boxctl [title="Send"]');
+    var anyText = Array.from(seat.querySelectorAll('.lc-block textarea')).some(function(t){ return t.value.trim(); });
+    seat.querySelectorAll('.lc-block').forEach(function(b){
+      var s = b.querySelector('[id="btn-send"]') || b.querySelector('.lc-boxctl [title="Send"]');
+      if (s) s.style.display = anyText ? '' : 'none';
+    });
+  });
+  var panelSeat = document.querySelectorAll('.s3b-seat')[1];
+  seat.addEventListener('click', function(e){
+    if (e.target.closest('[title="Send"]') && panelSeat){
+      panelSeat.style.display = '';
+      panelSeat.scrollIntoView({behavior:'smooth', block:'center'});
+    }
+  });
+  if (panelSeat){
+    var closeBtn = panelSeat.querySelector('[data-close]');
+    if (closeBtn) closeBtn.addEventListener('click', function(){ panelSeat.style.display = 'none'; });
+  }
+}
+})();
 </script>
 </body>
 </html>
