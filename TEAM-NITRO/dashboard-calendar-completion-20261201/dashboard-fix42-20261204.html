@@ -36555,10 +36555,11 @@ body.f29-deck-open.f40-bar-nav #os-f15-deck .os-f15-arrow{visibility:hidden!impo
    disagreement line never render for a citizen. */
 .tn-truth-meter{display:none !important;}
 #os-dash-errline{display:none !important;}
-/* Item 3 (scroll): the landing page scrolls again — the fix8 viewport lock
-   holds only while a drill is open (drills are full-screen rooms of their own). */
-html.fix8-lock:not(.fix8-drill-open), html.fix8-lock:not(.fix8-drill-open) body{height:auto !important;overflow:visible !important;}
-html.fix8-lock:not(.fix8-drill-open) .dash-shell{height:auto !important;overflow:visible !important;}
+/* Item 3 (scroll): the shell becomes the scroller. The hero fit keeps the
+   exact viewport it was built for (100dvh), so the board presents at the
+   size it always did — and the shell's own scroll carries the citizen down
+   to the Leaderboard board, whole. Drills are fixed rooms, unaffected. */
+html.fix8-lock:not(.fix8-drill-open) .dash-shell{height:100dvh !important;overflow-y:auto !important;overflow-x:hidden !important;}
 /* Item 1: the time pills get their own lane under the constellation
    (the seam JS moves the element there); they never sit on an orb again. */
 #f42-pills-lane{display:flex;justify-content:center;margin:14px auto 2px;}
@@ -36603,12 +36604,20 @@ html.fix8-lock:not(.fix8-drill-open) .dash-shell{height:auto !important;overflow
     lane.appendChild(p);
   }
   /* (1) radial clearance, rendered-space */
+  var lastOvW = 0, ovStable = 0;
   function enforce(){
     var ov = document.querySelector('.fam-gauge-overlay');
     var nodes = document.querySelectorAll('#os-ld-nodes .os-ld-node');
     if (!ov || !nodes.length) return;
+    if (document.querySelector('[id$="-view"][aria-hidden="false"]')) return;
     var orr = ov.getBoundingClientRect();
     if (orr.width < 50) return;
+    /* settle gate: the overlay must hold one size across two ticks and the
+       data must have landed before any orb is moved — a push computed
+       against a still-growing gauge would strand the orbs too far out. */
+    if (Math.abs(orr.width - lastOvW) > 1) { lastOvW = orr.width; ovStable = 0; return; }
+    lastOvW = orr.width; ovStable++;
+    if (ovStable < 2 || !window._dashDataLanded) return;
     var cx = orr.left + orr.width/2, cy = orr.top + orr.height/2, R = orr.width/2;
     var gap = GAP();
     nodes.forEach(function(n){
@@ -36618,18 +36627,18 @@ html.fix8-lock:not(.fix8-drill-open) .dash-shell{height:auto !important;overflow
       var dx = ncx - cx, dy = ncy - cy;
       var dist = Math.sqrt(dx*dx + dy*dy);
       if (dist < 1) return;
-      var need = R + r.width/2 + gap;
-      var deficit = need - dist;
-      if (deficit <= 2) return;
-      /* self-correcting: the base is the node's CURRENT computed translate
-         (whoever set it), the addition is only the measured deficit — so a
-         tick can never accumulate an offset the page did not apply. */
+      /* target-seeking, both directions: the orb's centre belongs at
+         R + r + GAP from the gauge's centre. The base is the node's CURRENT
+         computed translate, so the correction is exactly the measured
+         miss — never an accumulation. */
+      var miss = (R + r.width/2 + gap) - dist;
+      if (Math.abs(miss) <= 3) return;
       var ct = getComputedStyle(n).translate || 'none';
       var bx = 0, by = 0;
       if (ct !== 'none') { var parts = ct.split(/\s+/); bx = parseFloat(parts[0]) || 0; by = parseFloat(parts[1]) || 0; }
       var scale = r.width / (n.offsetWidth || r.width);
       if (!(scale > 0)) scale = 1;
-      var add = deficit / scale;
+      var add = miss / scale;
       n.style.setProperty('--f42tx', (bx + (dx/dist) * add).toFixed(1) + 'px');
       n.style.setProperty('--f42ty', (by + (dy/dist) * add).toFixed(1) + 'px');
     });
@@ -36641,19 +36650,6 @@ html.fix8-lock:not(.fix8-drill-open) .dash-shell{height:auto !important;overflow
     if (key === 'smartlink') key = 'sales';
     document.querySelectorAll('#os-ld-nodes .os-ld-node').forEach(function(n){
       n.classList.toggle('f42-feat', !!key && n.getAttribute('data-node') === key);
-    });
-  }
-  /* (7) drill gauge holds the board gauge's size */
-  var boardGaugeW = 0;
-  function drillGauge(){
-    var view = document.querySelector('[id$="-view"][aria-hidden="false"]');
-    var fam = $('famGaugeEl');
-    if (!view) { if (fam) { var r = fam.getBoundingClientRect(); if (r.width > 50) boardGaugeW = r.width; window._f42BoardGaugeW = boardGaugeW; } return; }
-    if (!boardGaugeW && fam) { var r2 = fam.getBoundingClientRect(); if (r2.width > 50) boardGaugeW = r2.width; }
-    if (!boardGaugeW) return;
-    view.querySelectorAll('.tn-mini-mount').forEach(function(m){
-      m.style.width = boardGaugeW + 'px'; m.style.height = boardGaugeW + 'px';
-      var svg = m.querySelector('svg'); if (svg) { svg.style.width = '100%'; svg.style.height = '100%'; }
     });
   }
   /* (5) plate stays dark until the spine lands */
@@ -36676,7 +36672,7 @@ html.fix8-lock:not(.fix8-drill-open) .dash-shell{height:auto !important;overflow
       }
     } catch(e){}
   }
-  function tick(){ clearFlip(); pillsLane(); enforce(); featuredDup(); drillGauge(); plateGuard(); }
+  function tick(){ clearFlip(); pillsLane(); enforce(); featuredDup(); plateGuard(); }
   if (typeof window.ldLayoutNodes === 'function' && !window.ldLayoutNodes._f42) {
     var orig = window.ldLayoutNodes;
     var wrapped = function(){ var r = orig.apply(this, arguments); setTimeout(tick, 30); return r; };
