@@ -2787,6 +2787,558 @@ button.orb, .orb-btn{ cursor:pointer; border:none; background:none; padding:0; f
   </div><button class="swap-btn tool-btn" type="button" aria-label="Member tools"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5 5l1.8 1.8M17.2 17.2L19 19M19 5l-1.8 1.8M6.8 17.2L5 19"/></svg></button></div>
 </div>
 
+<style>
+/* HARVESTED: the feed intelligent-board (gboard) construction, from the mail lane’s harvested copy of the Hub board — see provenance. */
+.btnset{
+  color-scheme: dark;
+  --bg:#030304;
+  --ink:#ffffff;
+  --ink-soft:rgba(255,255,255,.94);
+  --ink-dim:rgba(255,255,255,.82);
+  --purple:#8e24aa; --indigo:#3f51b5; --cyan:#0e7490; --green:#07925f; --gold:#d4a017;
+  --blue:#0f52ba; --orange:#c2410c; --red:#c62828; --magenta:#a21caf; --violet:#6d28d9;
+}
+.btnset .jewel{--jc:#eda900; --jcg:rgba(237,169,0,.72); position:relative; flex:none; display:flex; align-items:center; justify-content:center; width:26px; height:26px; margin-top:1px; border-radius:50%; overflow:hidden; isolation:isolate; border:2.1px solid var(--jc); background:radial-gradient(circle at 38% 30%, color-mix(in srgb,var(--jc) 92%, #000 0%) 0%, color-mix(in srgb,var(--jc) 76%, #000 24%) 46%, color-mix(in srgb,var(--jc) 30%, #000 70%) 100%); box-shadow:0 6px 12px rgba(0,0,0,.72),0 2px 3px rgba(0,0,0,.5),0 0 0 1px color-mix(in srgb,var(--jc) 55%, transparent),0 0 16px var(--jcg); transition:transform .3s ease,box-shadow .3s ease}
+.btnset .jewel::before{content:""; position:absolute; inset:-22%; z-index:0; border-radius:50%; background:conic-gradient(from 210deg, color-mix(in srgb,var(--jc) 58%, #000 42%), #0a0812 30%, color-mix(in srgb,var(--jc) 82%, #000 18%) 52%, #0a0812 74%, color-mix(in srgb,var(--jc) 58%, #000 42%)); animation:jewel-flow 10s linear infinite}
+.btnset .jewel::after{content:""; position:absolute; inset:0; z-index:1; border-radius:50%; background:linear-gradient(135deg, color-mix(in srgb,var(--jc) 36%, transparent) 0%, transparent 48%), radial-gradient(circle at 72% 84%, rgba(0,0,0,.52) 0%, transparent 56%); box-shadow:inset -4px -5px 9px rgba(0,0,0,.68), inset 2px 3px 7px color-mix(in srgb,var(--jc) 42%, transparent)}
+.btnset .jewel .jt{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;font-size:17px;font-weight:800;line-height:1;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.85)}
+/* fxp3-20261201 — Mail Lane PRESENTATION P3 (message boards).
+   Harvested from THE NAYA CODE — Naya_Code_Set__3.html (373,119 B, sha256 752c022f…)
+   per presentation-harvest-plan/HARVEST-PLAN.md §6 round P3. The span lands VERBATIM;
+   a checker re-runs the plan's extraction rule (sed line range | sha256sum) and must
+   get the listed fingerprint in the built file.
+   C4 OMISSION, NAMED: the S3 line-1677 full-bleed rule (the 100vw /
+   calc(50% - 50vw) breakout on .gboard-note) is NOT landed —
+   the plan's S3 span starts at line 1678, after that rule; landing it would overflow
+   the conversation panel horizontally.
+   C3: colours that REACH a render are Deep Palette only — the renderer sets --c/--cg
+   per sender from nmColorFor (Deep Palette gem values); S3's own defaults
+   (--c:#5e166e / #7d00e6) sit inside the verbatim span as dormant defaults, overridden
+   inline on every rendered board. */
+/* S3 — Intelligent board, verbatim from __3 lines 1678-1773 (sha256 826f3724…). */
+  /* THE INTELLIGENT BOARDS — harvested from the Hub Ultimate Intelligent
+     Block build (Hub___Ultimate_Intelligent_Block.html · d9ff8a1f…), its
+     final cascade state: .gboard (deep graphite surface, last definition
+     wins), .rboard (the section board: own colour mixed at the rim, full
+     colour + light pooled underneath when lit) and .elevated-card (the
+     inner elevated board holding each piece of text, jewel-ball bullet).
+     Copied declaration for declaration from that build — not recreated.
+     Scoped to the Smart Note demo only; nothing else on this page moves. */
+  .btnset .gboard-note{--c:#5e166e; --cg:rgba(94,22,110,.4); border-radius:18px; padding:20px 20px 14px; position:relative; isolation:isolate; overflow:hidden;
+    background:
+      linear-gradient(180deg, #010102 0%, #040405 54px, rgba(4,4,6,.82) 92px, transparent 148px),
+      linear-gradient(135deg, rgba(255,255,255,.045) 0%, rgba(255,255,255,.008) 30%, transparent 54%, rgba(0,0,0,.45) 100%),
+      repeating-linear-gradient(45deg, rgba(255,255,255,.020) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(135deg, rgba(255,255,255,.016) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(45deg, rgba(0,0,0,.22) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(135deg, rgba(0,0,0,.20) 0 1px, transparent 1px 6px),
+      radial-gradient(900px 340px at 18% -40px, rgba(255,255,255,.03), transparent 62%),
+      linear-gradient(145deg,#222329 0%,#17181b 26%,#101114 48%,#0b0b0d 72%,#070708 88%,#040405 100%);
+    background-size:auto,auto,12px 12px,12px 12px,12px 12px,12px 12px,auto,auto;
+    border:1.5px solid color-mix(in srgb,var(--c) 68%, #fff 14%); box-shadow:0 0 0 1px rgba(0,0,0,.90),0 24px 48px rgba(0,0,0,.72), inset 0 2px 0 rgba(255,255,255,.5), inset 0 -1px 0 rgba(0,0,0,.88); transition:transform .3s ease, box-shadow .3s ease, border-color .3s ease}
+.btnset .gboard-note>*{position:relative; z-index:1}
+.btnset .gboard-note:hover,.btnset .gboard-note.lit{transform:translateY(-3px); border-color:var(--c); box-shadow:0 0 0 1px rgba(0,0,0,.90),0 32px 48px -10px color-mix(in srgb, var(--c) 68%, transparent),0 22px 44px rgba(0,0,0,.88), inset 0 2px 0 rgba(255,255,255,.5), inset 0 -1px 0 rgba(0,0,0,.88)}
+.btnset .gboard-stack{display:grid;gap:16px;margin-top:16px}
+.btnset .gboard-rboard{--c:#7d00e6;
+    background:
+      linear-gradient(180deg, #010102 0%, #040405 54px, rgba(4,4,6,.82) 92px, transparent 148px),
+      linear-gradient(135deg, rgba(255,255,255,.045) 0%, rgba(255,255,255,.008) 30%, transparent 54%, rgba(0,0,0,.45) 100%),
+      repeating-linear-gradient(45deg, rgba(255,255,255,.020) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(135deg, rgba(255,255,255,.016) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(45deg, rgba(0,0,0,.22) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(135deg, rgba(0,0,0,.20) 0 1px, transparent 1px 6px),
+      radial-gradient(900px 340px at 18% -40px, rgba(255,255,255,.03), transparent 62%),
+      linear-gradient(145deg,#222329 0%,#17181b 26%,#101114 48%,#0b0b0d 72%,#070708 88%,#040405 100%);
+    background-size:auto,auto,12px 12px,12px 12px,12px 12px,12px 12px,auto,auto;
+    border:1.5px solid color-mix(in srgb, var(--c) 68%, #fff 14%); border-radius:18px; overflow:hidden; transition:box-shadow .35s ease, border-color .35s ease}
+.btnset .gboard-rboard.lit,.btnset .gboard-rboard:hover{border-color:var(--c);box-shadow:0 0 0 1px rgba(0,0,0,.90),0 32px 48px -10px color-mix(in srgb, var(--c) 68%, transparent),0 22px 44px rgba(0,0,0,.88), inset 0 2px 0 rgba(255,255,255,.5), inset 0 -1px 0 rgba(0,0,0,.88)}
+/* WHITE DIAMOND RIM — outer boards only: a clean white line of
+     light runs slowly around the whole outside edge of the note
+     board and of each of its section boards — the same white
+     diamond light as the "One code" board. The small inner
+     elevated cards never carry it. (Inset 0, not -1.5px: both
+     boards clip at their edge, so the ring sits just inside.) */
+  .btnset .gboard-rboard{position:relative}
+.btnset .gboard-note::after,.btnset .gboard-rboard::after{
+    content:"";position:absolute;inset:0;border-radius:18px;padding:2px;pointer-events:none;z-index:2;
+    background:conic-gradient(from var(--a,0deg), transparent 0deg, transparent 64%, rgba(255,255,255,.30) 76%, rgba(255,255,255,.78) 84%, #ffffff 88%, rgba(255,255,255,.78) 92%, rgba(255,255,255,.30) 97%, transparent 99.5%);
+    -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);mask-composite:exclude;
+    opacity:.9;animation:chase 10s linear infinite;}
+.btnset .gboard-head{width:100%;display:flex;align-items:center;gap:16px;text-align:left;cursor:pointer;background:none;border:0;color:#fff;font:inherit;padding:18px 20px;min-height:56px}
+.btnset .gboard-head h3{font-family:"Marcellus",Georgia,serif;font-weight:400;font-size:24px;line-height:1.15;flex:1;color:#fff;margin:0}
+.btnset .gboard-head .chev{color:#fff;font-size:20px;transition:transform .3s;flex:0 0 auto}
+.btnset .gboard-rboard.closed .gboard-head .chev{transform:rotate(-90deg)}
+.btnset .gboard-body{padding:2px 22px 22px}
+.btnset .gboard-rboard.closed .gboard-body{display:none}
+.btnset .elevated-stack{display:grid;gap:16px;margin-top:4px;list-style:none;padding:0}
+.btnset .elevated-card{
+    display:flex;gap:14px;align-items:flex-start;text-align:left;
+    background:
+      linear-gradient(135deg, rgba(255,255,255,.08) 0%, rgba(255,255,255,.015) 34%, transparent 56%, rgba(0,0,0,.42) 100%),
+      repeating-linear-gradient(45deg, rgba(255,255,255,.045) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(135deg, rgba(255,255,255,.03) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(45deg, rgba(0,0,0,.36) 0 1px, transparent 1px 6px),
+      linear-gradient(145deg,#22242a 0%,#17181c 30%,#121317 54%,#0b0c0e 80%,#060607 100%);
+    border:1.5px solid rgba(255,255,255,.78);
+    border-radius:16px;
+    padding:20px;
+    box-shadow:0 20px 36px rgba(0,0,0,.82),0 6px 14px rgba(0,0,0,.65), inset 0 2px 0 rgba(255,255,255,.58), inset 0 -1px 0 rgba(0,0,0,.88);
+    transition:transform .3s ease, box-shadow .3s ease, border-color .3s ease;}
+.btnset .elevated-card p{color:#fff;line-height:1.7;font-size:17px;margin:0}
+.btnset .elevated-card p strong{color:#fff}
+.btnset .elevated-card:hover,.btnset .elevated-card.lit{
+    transform:translateY(-3px);
+    border-color:var(--ec,#fff);
+    box-shadow:0 28px 44px -10px var(--ecg,rgba(255,255,255,.35)),0 20px 36px rgba(0,0,0,.88), inset 0 2px 0 rgba(255,255,255,.58), inset 0 -1px 0 rgba(0,0,0,.88);}
+/* the jewel bullet inside an elevated card: white light at rest, its own
+     colour glowing behind only when the card is hovered or lit — the
+     Ultimate build's final bullet state, verbatim */
+  .btnset .elevated-card .jewel{box-shadow:0 6px 12px rgba(0,0,0,.72),0 2px 3px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.45),0 0 14px rgba(255,255,255,.38)}
+.btnset .elevated-card:hover .jewel,.btnset .elevated-card.lit .jewel,.btnset .elevated-card .jewel:hover{
+    box-shadow:0 8px 14px rgba(0,0,0,.78),0 2px 3px rgba(0,0,0,.5),0 0 0 1px color-mix(in srgb,var(--jc) 55%, transparent),0 10px 22px -4px var(--jcg),0 0 22px var(--jcg);
+    transform:translateY(-2px);}
+/* P3 SEAM — no harvested byte edited. The board element keeps the nm-bubble
+   class as a behaviour hook (plan C6); legacy .nm-bubble rules carrying
+   !important (fx-era border/background/shadow, the fx15 inner-<p> board, the
+   fxnext 78% cap) would fight the harvested presentation, so the seam
+   re-asserts S3's own .gboard-note declarations — copied declaration for
+   declaration from the span above — with !important at ID specificity, on
+   reader boards only. Two-way distinction = the base bubble's own offsets
+   (mine 48px left / theirs 48px right; 8px at phone width, its phone rule). */
+#nmMsgList .gboard-note{width:auto!important;max-width:none!important;flex:none}
+#nmMsgList .gboard-note.nm-bubble{border:1.5px solid color-mix(in srgb,var(--c) 68%, #fff 14%)!important;border-radius:18px!important;padding:20px 20px 14px!important;background:linear-gradient(180deg, #010102 0%, #040405 54px, rgba(4,4,6,.82) 92px, transparent 148px),linear-gradient(135deg, rgba(255,255,255,.045) 0%, rgba(255,255,255,.008) 30%, transparent 54%, rgba(0,0,0,.45) 100%),repeating-linear-gradient(45deg, rgba(255,255,255,.020) 0 1px, transparent 1px 6px),repeating-linear-gradient(135deg, rgba(255,255,255,.016) 0 1px, transparent 1px 6px),repeating-linear-gradient(45deg, rgba(0,0,0,.22) 0 1px, transparent 1px 6px),repeating-linear-gradient(135deg, rgba(0,0,0,.20) 0 1px, transparent 1px 6px),radial-gradient(900px 340px at 18% -40px, rgba(255,255,255,.03), transparent 62%),linear-gradient(145deg,#222329 0%,#17181b 26%,#101114 48%,#0b0b0d 72%,#070708 88%,#040405 100%)!important;background-size:auto,auto,12px 12px,12px 12px,12px 12px,12px 12px,auto,auto!important;box-shadow:0 0 0 1px rgba(0,0,0,.90),0 24px 48px rgba(0,0,0,.72), inset 0 2px 0 rgba(255,255,255,.5), inset 0 -1px 0 rgba(0,0,0,.88)!important}
+#nmMsgList .gboard-note.nm-bubble:hover{transform:translateY(-3px)!important;border-color:var(--c)!important;box-shadow:0 0 0 1px rgba(0,0,0,.90),0 32px 48px -10px color-mix(in srgb, var(--c) 68%, transparent),0 22px 44px rgba(0,0,0,.88), inset 0 2px 0 rgba(255,255,255,.5), inset 0 -1px 0 rgba(0,0,0,.88)!important}
+#nmMsgList .gboard-note.mine{margin-left:48px!important;margin-right:0!important}
+#nmMsgList .gboard-note.theirs{margin-right:48px!important;margin-left:0!important}
+#nmMsgList .gboard-note .nm-bubble-meta{margin:0 0 14px!important;padding:0!important}
+#nmMsgList .gboard-note .elevated-card p{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important;margin:0!important;line-height:1.7!important}
+#nmMsgList .gboard-note .nm-reacts{margin-top:14px}
+/* fxp7-20261201 — Mail Lane PRESENTATION P7 (mail long form + formats).
+   Harvested from THE NAYA CODE — Naya_Code_Set__3.html per HARVEST-PLAN
+   P7. S18 Three Formats CSS (lines 1352-1392, sha256 4e19a644…) lands
+   below with the NAMED OMISSIONS marked in place (whole lines 1358,
+   1372, 1373, 1389, 1390 omitted — elements that render nowhere on the
+   mail surfaces — and only the font-size declaration omitted on lines
+   1365, 1375, 1376, 1379, 1386, 1387, whose elements DO render and are
+   floored at 17px by the seam; every other byte verbatim, in order).
+   S18's HTML definition
+   section and S17 stars are SKIPPED BY NAME (census in MAKER-REPORT-P7:
+   no definitions-board surface and no rating surface exists on the mail
+   page). S3 .gboard CSS landed at P3 and is not re-landed. The seams
+   follow the verbatim span. */
+  /* THE THREE FORMATS — official definition board, beside the Anatomy.
+     Same family: graphite board, inner elevated cards, jewel bullets.
+     Each format carries one deep colour: Smart Note cyan, Smart Post
+     purple, Naya Note green. */
+  .fmt-grid{position:relative;display:grid;gap:14px;margin:18px 0 4px}
+/* P7 SEAMS — no harvested byte edited.
+   (1) PALETTE (plan C3): the span's --fc defaults ride __3's bright
+   :root vars. On the surfaces P7 renders, --fc is set inline per sender
+   (letter head) or by this seam to the Smart Post deep purple (compose),
+   and --fc-hi is routed to white — no bright value renders.
+   (2) TEXT FLOOR (Laws §2.3, plan C9): the span's furniture sizes
+   (13/15/16px) are floored at 17px on every element P7 actually renders.
+   The dormant lines (.fmt-card/.fmt-tag/.fmt-share/.fmt-note-line —
+   no such element renders on the mail surfaces) stay verbatim in the
+   span and render nowhere.
+   (3) BOARD SEAM (P3 D4 pattern): legacy .ml-read rules outrank S3's
+   normal declarations, so the seam re-asserts S3's own .gboard-note
+   border / background stack / shadow / padding — declaration for
+   declaration from the landed P3 span — at .mail-stage specificity on
+   the letter article only. The article keeps its .ml-read seating
+   (max-height, overflow, radius family) — it is a pane, not a feed
+   board; flex:none keeps it unclipped in its column like P3's boards. */
+.mail-stage .ml-postwrap .fmt-media, .mail-stage .ml-postwrap .fmt-addrow, .mail-stage .ml-postwrap .fmt-extra{--fc:#8e24aa;--fc-hi:#ffffff;--fc-glow:rgba(142,36,170,.34)}
+.mail-stage .ml-read.gboard-note{border:1.5px solid color-mix(in srgb, var(--c) 68%, #fff 14%) !important;border-width:1.5px !important;background:linear-gradient(180deg, #010102 0%, #040405 54px, rgba(4,4,6,.82) 92px, transparent 148px),linear-gradient(135deg, rgba(255,255,255,.045) 0%, rgba(255,255,255,.008) 30%, transparent 54%, rgba(0,0,0,.45) 100%),repeating-linear-gradient(45deg, rgba(255,255,255,.020) 0 1px, transparent 1px 6px),repeating-linear-gradient(135deg, rgba(255,255,255,.016) 0 1px, transparent 1px 6px),repeating-linear-gradient(45deg, rgba(0,0,0,.22) 0 1px, transparent 1px 6px),repeating-linear-gradient(135deg, rgba(0,0,0,.20) 0 1px, transparent 1px 6px),radial-gradient(900px 340px at 18% -40px, rgba(255,255,255,.03), transparent 62%),linear-gradient(145deg,#222329 0%,#17181b 26%,#101114 48%,#0b0b0d 72%,#070708 88%,#040405 100%) !important;background-size:auto,auto,12px 12px,12px 12px,12px 12px,12px 12px,auto,auto !important;box-shadow:0 0 0 1px rgba(0,0,0,.90),0 24px 48px rgba(0,0,0,.72), inset 0 2px 0 rgba(255,255,255,.5), inset 0 -1px 0 rgba(0,0,0,.88) !important;flex:none}
+.mail-stage .ml-read .gboard-rboard{flex:none}
+/* === char 223706-223811 selector: .btnset .gboard-note::after,.btnset .gboard-rboard::after,.btnset .theme-board .rim-light === */
+.btnset .gboard-note::after,.btnset .gboard-rboard::after,.btnset .theme-board .rim-light{animation:none}
+/* === char 224052-224247 selector: .btnset .gboard-note === */
+.btnset .gboard-note{width:100vw;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);border-radius:0;padding-left:max(20px, calc(50vw - 430px));padding-right:max(20px, calc(50vw - 430px))}
+/* === char 224842-226138 selector: .btnset .gboard-note === */
+.btnset .gboard-note{--c:#5e166e; --cg:rgba(94,22,110,.4); border-radius:18px; padding:20px 20px 14px; position:relative; isolation:isolate; overflow:hidden;
+    background:
+      linear-gradient(180deg, #010102 0%, #040405 54px, rgba(4,4,6,.82) 92px, transparent 148px),
+      linear-gradient(135deg, rgba(255,255,255,.045) 0%, rgba(255,255,255,.008) 30%, transparent 54%, rgba(0,0,0,.45) 100%),
+      repeating-linear-gradient(45deg, rgba(255,255,255,.020) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(135deg, rgba(255,255,255,.016) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(45deg, rgba(0,0,0,.22) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(135deg, rgba(0,0,0,.20) 0 1px, transparent 1px 6px),
+      radial-gradient(900px 340px at 18% -40px, rgba(255,255,255,.03), transparent 62%),
+      linear-gradient(145deg,#222329 0%,#17181b 26%,#101114 48%,#0b0b0d 72%,#070708 88%,#040405 100%);
+    background-size:auto,auto,12px 12px,12px 12px,12px 12px,12px 12px,auto,auto;
+    border:1.5px solid color-mix(in srgb,var(--c) 68%, #fff 14%); box-shadow:0 0 0 1px rgba(0,0,0,.90),0 24px 48px rgba(0,0,0,.72), inset 0 2px 0 rgba(255,255,255,.5), inset 0 -1px 0 rgba(0,0,0,.88); transition:transform .3s ease, box-shadow .3s ease, border-color .3s ease}
+/* === char 226141-226193 selector: .btnset .gboard-note>* === */
+.btnset .gboard-note>*{position:relative; z-index:1}
+/* === char 226196-226496 selector: .btnset .gboard-note:hover,.btnset .gboard-note.lit === */
+.btnset .gboard-note:hover,.btnset .gboard-note.lit{transform:translateY(-3px); border-color:var(--c); box-shadow:0 0 0 1px rgba(0,0,0,.90),0 32px 48px -10px color-mix(in srgb, var(--c) 68%, transparent),0 22px 44px rgba(0,0,0,.88), inset 0 2px 0 rgba(255,255,255,.5), inset 0 -1px 0 rgba(0,0,0,.88)}
+/* === char 226499-226559 selector: .btnset .gboard-stack === */
+.btnset .gboard-stack{display:grid;gap:16px;margin-top:16px}
+/* === char 226562-227622 selector: .btnset .gboard-rboard === */
+.btnset .gboard-rboard{--c:#7d00e6;
+    background:
+      linear-gradient(180deg, #010102 0%, #040405 54px, rgba(4,4,6,.82) 92px, transparent 148px),
+      linear-gradient(135deg, rgba(255,255,255,.045) 0%, rgba(255,255,255,.008) 30%, transparent 54%, rgba(0,0,0,.45) 100%),
+      repeating-linear-gradient(45deg, rgba(255,255,255,.020) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(135deg, rgba(255,255,255,.016) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(45deg, rgba(0,0,0,.22) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(135deg, rgba(0,0,0,.20) 0 1px, transparent 1px 6px),
+      radial-gradient(900px 340px at 18% -40px, rgba(255,255,255,.03), transparent 62%),
+      linear-gradient(145deg,#222329 0%,#17181b 26%,#101114 48%,#0b0b0d 72%,#070708 88%,#040405 100%);
+    background-size:auto,auto,12px 12px,12px 12px,12px 12px,12px 12px,auto,auto;
+    border:1.5px solid color-mix(in srgb, var(--c) 68%, #fff 14%); border-radius:18px; overflow:hidden; transition:box-shadow .35s ease, border-color .35s ease}
+/* === char 227625-227900 selector: .btnset .gboard-rboard.lit,.btnset .gboard-rboard:hover === */
+.btnset .gboard-rboard.lit,.btnset .gboard-rboard:hover{border-color:var(--c);box-shadow:0 0 0 1px rgba(0,0,0,.90),0 32px 48px -10px color-mix(in srgb, var(--c) 68%, transparent),0 22px 44px rgba(0,0,0,.88), inset 0 2px 0 rgba(255,255,255,.5), inset 0 -1px 0 rgba(0,0,0,.88)}
+/* === char 228285-228326 selector: .btnset .gboard-rboard === */
+.btnset .gboard-rboard{position:relative}
+/* === char 228329-228975 selector: .btnset .gboard-note::after,.btnset .gboard-rboard::after === */
+.btnset .gboard-note::after,.btnset .gboard-rboard::after{
+    content:"";position:absolute;inset:0;border-radius:18px;padding:2px;pointer-events:none;z-index:2;
+    background:conic-gradient(from var(--a,0deg), transparent 0deg, transparent 64%, rgba(255,255,255,.30) 76%, rgba(255,255,255,.78) 84%, #ffffff 88%, rgba(255,255,255,.78) 92%, rgba(255,255,255,.30) 97%, transparent 99.5%);
+    -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);mask-composite:exclude;
+    opacity:.9;animation:chase 10s linear infinite;}
+/* === char 228978-229165 selector: .btnset .gboard-head === */
+.btnset .gboard-head{width:100%;display:flex;align-items:center;gap:16px;text-align:left;cursor:pointer;background:none;border:0;color:#fff;font:inherit;padding:18px 20px;min-height:56px}
+/* === char 229168-229305 selector: .btnset .gboard-head h3 === */
+.btnset .gboard-head h3{font-family:"Marcellus",Georgia,serif;font-weight:400;font-size:24px;line-height:1.15;flex:1;color:#fff;margin:0}
+/* === char 229308-229400 selector: .btnset .gboard-head .chev === */
+.btnset .gboard-head .chev{color:#fff;font-size:20px;transition:transform .3s;flex:0 0 auto}
+/* === char 229403-229477 selector: .btnset .gboard-rboard.closed .gboard-head .chev === */
+.btnset .gboard-rboard.closed .gboard-head .chev{transform:rotate(-90deg)}
+/* === char 229480-229523 selector: .btnset .gboard-body === */
+.btnset .gboard-body{padding:2px 22px 22px}
+/* === char 229526-229582 selector: .btnset .gboard-rboard.closed .gboard-body === */
+.btnset .gboard-rboard.closed .gboard-body{display:none}
+/* === char 229941-230028 selector: .btnset .elevated-stack === */
+.btnset .elevated-stack{display:grid;gap:16px;margin-top:4px;list-style:none;padding:0}
+/* === char 230031-230928 selector: .btnset .elevated-card === */
+.btnset .elevated-card{
+    display:flex;gap:14px;align-items:flex-start;text-align:left;
+    background:
+      linear-gradient(135deg, rgba(255,255,255,.08) 0%, rgba(255,255,255,.015) 34%, transparent 56%, rgba(0,0,0,.42) 100%),
+      repeating-linear-gradient(45deg, rgba(255,255,255,.045) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(135deg, rgba(255,255,255,.03) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(45deg, rgba(0,0,0,.36) 0 1px, transparent 1px 6px),
+      linear-gradient(145deg,#22242a 0%,#17181c 30%,#121317 54%,#0b0c0e 80%,#060607 100%);
+    border:1.5px solid rgba(255,255,255,.78);
+    border-radius:16px;
+    padding:20px;
+    box-shadow:0 20px 36px rgba(0,0,0,.82),0 6px 14px rgba(0,0,0,.65), inset 0 2px 0 rgba(255,255,255,.58), inset 0 -1px 0 rgba(0,0,0,.88);
+    transition:transform .3s ease, box-shadow .3s ease, border-color .3s ease;}
+/* === char 230931-231007 selector: .btnset .elevated-card p === */
+.btnset .elevated-card p{color:#fff;line-height:1.7;font-size:17px;margin:0}
+/* === char 231010-231053 selector: .btnset .elevated-card p strong === */
+.btnset .elevated-card p strong{color:#fff}
+/* === char 231056-231345 selector: .btnset .elevated-card:hover,.btnset .elevated-card.lit === */
+.btnset .elevated-card:hover,.btnset .elevated-card.lit{
+    transform:translateY(-3px);
+    border-color:var(--ec,#fff);
+    box-shadow:0 28px 44px -10px var(--ecg,rgba(255,255,255,.35)),0 20px 36px rgba(0,0,0,.88), inset 0 2px 0 rgba(255,255,255,.58), inset 0 -1px 0 rgba(0,0,0,.88);}
+/* === char 231548-231704 selector: .btnset .elevated-card .jewel === */
+.btnset .elevated-card .jewel{box-shadow:0 6px 12px rgba(0,0,0,.72),0 2px 3px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.45),0 0 14px rgba(255,255,255,.38)}
+/* === char 231707-232021 selector: .btnset .elevated-card:hover .jewel,.btnset .elevated-card.lit .jewel,.btnset .elevated-card .jewel:hover === */
+.btnset .elevated-card:hover .jewel,.btnset .elevated-card.lit .jewel,.btnset .elevated-card .jewel:hover{
+    box-shadow:0 8px 14px rgba(0,0,0,.78),0 2px 3px rgba(0,0,0,.5),0 0 0 1px color-mix(in srgb,var(--jc) 55%, transparent),0 10px 22px -4px var(--jcg),0 0 22px var(--jcg);
+    transform:translateY(-2px);}
+/* === char 232054-232097 selector: .btnset .gboard-body === */
+.btnset .gboard-body{padding:2px 14px 18px}
+/* === char 232102-232138 selector: .btnset .elevated-card === */
+.btnset .elevated-card{padding:16px}
+/* === char 232143-232186 selector: .btnset .gboard-head === */
+.btnset .gboard-head{gap:12px;padding:16px}
+/* === char 232191-232230 selector: .btnset .gboard-head h3 === */
+.btnset .gboard-head h3{font-size:21px}
+/* === char 232278-232361 selector: .btnset .gboard-note,.btnset .gboard-rboard,.btnset .elevated-card === */
+.btnset .gboard-note,.btnset .gboard-rboard,.btnset .elevated-card{transition:none}
+/* === char 232362-232485 selector: .btnset .gboard-note:hover,.btnset .gboard-note.lit,.btnset .elevated-card:hover,.btnset .elevated-card.lit === */
+.btnset .gboard-note:hover,.btnset .gboard-note.lit,.btnset .elevated-card:hover,.btnset .elevated-card.lit{transform:none}
+/* === char 240582-240626 selector: .btnset .gboard-note === */
+.btnset .gboard-note{padding:16px 16px 12px}
+/* === char 240631-240686 selector: .btnset .gboard-head === */
+.btnset .gboard-head{padding:14px 16px;min-height:52px}
+/* === char 240691-240734 selector: .btnset .gboard-body === */
+.btnset .gboard-body{padding:2px 16px 16px}
+/* === char 223706-223811 selector: .btnset .gboard-note::after,.btnset .gboard-rboard::after,.btnset .theme-board .rim-light === */
+.btnset .gboard-note::after,.btnset .gboard-rboard::after,.btnset .theme-board .rim-light{animation:none}
+/* === char 231548-231704 selector: .btnset .elevated-card .jewel === */
+.btnset .elevated-card .jewel{box-shadow:0 6px 12px rgba(0,0,0,.72),0 2px 3px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.45),0 0 14px rgba(255,255,255,.38)}
+/* === char 231707-232021 selector: .btnset .elevated-card:hover .jewel,.btnset .elevated-card.lit .jewel,.btnset .elevated-card .jewel:hover === */
+.btnset .elevated-card:hover .jewel,.btnset .elevated-card.lit .jewel,.btnset .elevated-card .jewel:hover{
+    box-shadow:0 8px 14px rgba(0,0,0,.78),0 2px 3px rgba(0,0,0,.5),0 0 0 1px color-mix(in srgb,var(--jc) 55%, transparent),0 10px 22px -4px var(--jcg),0 0 22px var(--jcg);
+    transform:translateY(-2px);}
+/* D7 — the reader sits IN its grid column: no takeover overlap, no clipped rail.
+   width:100% of the grid area (proven by probe: auto sizes to fit-content and
+   overflows the frame; 100% lands the board inside its column) */
+.mail-stage .ml-panes>.ml-read.gboard-note{width:100%!important;margin-left:0!important;left:auto!important}
+/* D7c — message boards never take the feed's full-bleed treatment inside mail */
+.mail-stage .nm-bubble.gboard-note{margin-left:0!important;margin-right:0!important;padding-left:20px;padding-right:20px}
+/* 9 ─ A: the message text is READING on an elevated inner board — never
+   an input. A base seam flattens every bubble paragraph into a flat
+   black box with a thin coloured outline (the input look). Two moves,
+   both the Code Set's own board construction:
+   (a) inside an .elevated-card — the real messages' inner board, jewel
+       plus text — the paragraph is plain reading text again; the card
+       is the board;
+   (b) a paragraph sitting directly in a bubble (the example
+       conversation) becomes the elevated inner board itself: the Code
+       Set .gboard-rboard background stack verbatim, its border rule
+       (color-mix of the board's own colour — here the bubble's --cc),
+       and its lit shadow. */
+.mail-stage .elevated-card p{background:transparent !important;border:0 !important;box-shadow:none !important;padding:0 !important;margin:0 !important;border-radius:0 !important;}
+/* 19 ─ ALL BACKGROUNDS GRAPHITE (Shawn, ~13:06 + ~13:11 MST): "You
+   didn't do graphite boards either. They're all black. Can't see
+   them." + "The background, all the background should be graphite.
+   All the backgrounds are black. There's no graphite in the back."
+   §12 put the Code Set theme-board stack on the stage; the PANES
+   painted their own flat #050607 over it, and the message boards
+   carried a flat near-black gradient. Now: every background surface
+   — the top bar, the panes, the reader, the message boards — takes
+   the harvested graphite stacks (theme-board stack for surfaces,
+   .gboard-rboard stack for boards), and the boards keep the rboard's
+   own elevated shadow so they sit RAISED, not flat. Black obsidian
+   stays where the law puts it: the balls and icons. */
+.naya-topbar{
+  background:linear-gradient(180deg, #020203 0%, #050607 34px, rgba(5,6,7,.60) 58px, transparent 96px),
+    linear-gradient(135deg, rgba(255,255,255,.085) 0%, transparent 54%, rgba(0,0,0,.28) 100%),
+    repeating-linear-gradient(45deg, rgba(255,255,255,.058) 0 1px, transparent 1px 6px),
+    repeating-linear-gradient(135deg, rgba(255,255,255,.042) 0 1px, transparent 1px 6px),
+    repeating-linear-gradient(45deg, rgba(0,0,0,.29) 0 1px, transparent 1px 6px),
+    repeating-linear-gradient(135deg, rgba(0,0,0,.25) 0 1px, transparent 1px 6px),
+    linear-gradient(145deg,#383b41 0%,#2a2c30 28%,#202126 52%,#151619 78%,#0a0b0d 100%) !important;}
+/* 5/6 ─ ITEMS 7 + 8: measured on this build, not patched with more CSS.
+   Item 7: the build already carries width:fit-content + max-width:88%
+   on the bubbles (#nmReader #nmMsgList .nm-bubble, v11 seam) and the
+   list is a flex column under this seam's earlier draft — the boards
+   still measured full list width at 390 (291-292px), because a board's
+   fit-content is driven by its widest row (the meta row: orb + long
+   alias + time + buttons) and, for the example boards, by rows inside
+   the .pres-mock wrapper. A further speculative layer would be
+   accumulation, not a cure — see EXAMPLE-TRAP-FIX.md.
+   Item 8: the stamp's container was already widened by the v13 seam
+   (.nm-reader-head > div:has(.fx15-head-lines) takes a full row); on
+   v13 the unit measures 292px wide in its two-group phone form (date
+   row + time row, the same form the Hub itself shows at 390) with no
+   mid-unit crush. The unit itself is never touched. */
+
+
+/* ═══ C20 — ITEM 6 FIRST PAINT ONLY (fleet re-seat 2026-12-04,
+   checker verdict CHECKER-VERDICT-C19: GOES BACK 7/10 — steady
+   state whole, first paint truncated). This seam REPLACES the
+   C19 seam in place: every C19 rule below is carried verbatim
+   (Item 6 steady geometry + Item 7 board-hug, untouched), and
+   the first-paint cure is added on top. Container sizing and
+   boot gating only — no new parts, no new objects: the header
+   pills and the message boards keep their harvested construction
+   (Code Set __6 .gboard-rboard board + elevated inner card; the
+   family pill anatomy).
+
+   THE BOOT DEFECT, from the checker's own timeline probe
+   (checker-c19/firstpaint-output.txt): the band is absent while
+   the app boots, then appears in states C19 never governed —
+   (1) FOUR pills: the SPACES pill is only hidden after an
+       800ms tagging sweep sets data-ov-spaces on it;
+   (2) a SQUEEZED seat: the band is moved into .naya-topbar
+       while both corner buttons still occupy the bar (~272px
+       for the band), before the 600ms plus-bottom sweep frees
+       the width — labels measure cw/sw 51/94, 32/61, 32/65,
+       46/85 (truncated);
+   (3) C19's flex rule was scoped to .naya-topbar, so the band's
+       first seat (after #mmTabsHost, in the mail stage) took
+       the old grid rules (h73, labels spilling past their pills).
+   The whole 3-pill layout (119/90/112, cw=sw) arrived only
+   seconds later. A citizen sees clipped header words at boot.
+
+   THE CURE, three moves, all in this seam:
+   (a) GATE: at phone width the band paints NOTHING until the
+       guard script below proves the settled state — band seated
+       in the top bar, exactly 3 visible pills, every label
+       whole (scrollWidth <= clientWidth, scrollHeight <=
+       clientHeight), one height, stable across two ticks.
+       Absence during boot is the build's own behaviour (the
+       checker's probe saw the band absent for ~11s); what the
+       citizen must never see is a truncated band. The guard
+       stays armed after reveal: if a later rail rebuild (fresh
+       QA nodes) re-truncates a label for two ticks, the band
+       re-gates until whole again.
+   (b) GEOMETRY IN EVERY SEAT: the C19 flex geometry now applies
+       to #ovSecondRow wherever it sits, not only in the top bar,
+       so no intermediate seat can spill or truncate.
+   (c) SPACES OUT FROM THE FIRST PAINT: the QA order is the
+       build's own fixed qaDefs order (contacts, lists, spaces),
+       so the band's 3rd child is the SPACES pill — hidden by CSS
+       from creation, the same end state the tagging sweep
+       produces seconds later. It lives inside Smart Lists, per
+       the standing ruling; nothing about its job changes. */
+
+/* (a) THE GATE — phone only; desktop rendering is untouched. */
+@media (max-width:640px){
+  #ovSecondRow:not(.c20-ready){display:none !important;}
+.lc-iconbtn:focus-visible,.lc-pill:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.lc-dayline .lc-tile{min-width:19px;height:24px;padding:0 2px}
+.lc-tile{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:26px;padding:0 3px;border-radius:6px;background:linear-gradient(180deg,#171720,#0f0f15 55%,#020203);border:1.5px solid var(--tc,#7d00e6);box-shadow:0 4px 8px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.35);font-size:17px;font-weight:700;color:#fff}
+.lc-row .gboard-rboard{max-width:280px;min-width:120px}
+.lc-msg{position:relative;--dc:#7d00e6;--rim-d:60s}
+.lc-msg::before{content:"";position:absolute;inset:0;border-radius:22px;padding:2.5px;pointer-events:none;z-index:3;
+ background:conic-gradient(from var(--a,0deg),transparent 0 70%,var(--dc) 84%,#ffffff 94%,#ffffff 97%,transparent 100%);
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+ animation:chase var(--rim-d) linear infinite;animation-delay:var(--rim-delay,0s)}
+.lc-msg.arrive{--rim-d:24s}
+.lc-msg .gboard-head{cursor:default;min-height:0;padding:10px 14px 2px;gap:10px}
+.lc-msg .gboard-head h3{font-size:19px}
+.lc-msg .gboard-body{padding:2px 12px 12px}
+.lc-msg .elevated-card p{margin:0;font-size:17px;line-height:1.45;color:#fff}
+.lc-typing .jewel{animation:lc-rise 1.2s ease-in-out infinite}
+.lc-typing .jewel:nth-child(2){animation-delay:.2s}
+.lc-typing .jewel:nth-child(3){animation-delay:.4s}
+.lc-pill{font-family:inherit;font-size:17px;font-weight:700;letter-spacing:.03em;color:#fff;background:#050607;border:2px solid var(--pc,#7d00e6);border-radius:999px;padding:8px 14px;cursor:pointer;box-shadow:0 8px 16px rgba(0,0,0,.8),0 0 14px var(--pcg,rgba(125,0,230,.4))}
+.lc-pill[aria-pressed="true"]{background:var(--pc);text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.lc-readback{border-radius:16px;padding:12px 14px;margin:0 0 10px;background:#101013;border:1px solid rgba(255,255,255,.12)}
+.lc-readback h3{margin:0 0 4px;font-size:19px;font-weight:400}
+.lc-readback p{margin:0;font-size:17px;line-height:1.45}
+.lc-readback .meta{color:#d4a017;font-size:17px;margin-top:4px}
+.lc-block .elevated-stack{width:100%}
+.lc-block .elevated-card{flex-wrap:wrap}
+.lc-msgcol{display:flex;flex-direction:column;gap:8px;min-width:0;flex:1}
+.lc-row.them .lc-msgcol{align-items:flex-start}
+.lc-row.mine .lc-msgcol{align-items:flex-end}
+.lc-pill{transition:transform .3s,box-shadow .3s}
+.lc-pill:hover{transform:translateY(-2px)}
+.lc-msg{transition:transform .3s,box-shadow .3s}
+.lc-msg:hover{transform:translateY(-2px)}
+.lc-readback{transition:transform .3s,box-shadow .3s}
+.lc-readback:hover{transform:translateY(-2px);box-shadow:0 14px 24px rgba(0,0,0,.85)}
+.lc-dayline .lc-tile{min-width:15px;height:21px;padding:0 1px}
+/* ===== COMPLETION ROUND: Smart Post · send-time destinations · recipient combo · Later · the one rail ===== */
+.lc-sp{margin:0 0 16px}
+.lc-sp .gboard-head{cursor:default}
+.lc-sp-feedline{margin:0 0 2px;font-size:17px;color:#fff}
+.lc-sp-feedline b{color:#d4a017;font-weight:400}
+.lc-sp-sec h4{display:flex;align-items:center;gap:9px;margin:0 0 5px;font-size:17px;font-weight:400;letter-spacing:.1em;color:#fff}
+.lc-sp-sec h4 .jewel{width:22px;height:22px}
+.lc-sp-sec p{margin:0;font-size:17px;line-height:1.45;color:#fff}
+.lc-sp-nut p{font-size:19px;text-align:center;line-height:1.5}
+.lc-sp-imgcard{padding:10px}
+.lc-sp-imgcard img{display:block;width:100%;height:auto;border-radius:10px}
+.lc-sp-rate{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:14px 2px 0}
+.lc-sp-ratelab{font-size:17px;margin-right:4px}
+.lc-sp-star{background:none;border:0;padding:2px;cursor:pointer;line-height:0;transition:transform .3s}
+.lc-sp-star:hover{transform:translateY(-2px)}
+.lc-sp-star svg{width:26px;height:26px;fill:rgba(255,255,255,.07);stroke:#d4a017;stroke-width:1.3}
+.lc-sp-star.on svg{fill:url(#gGold)}
+.lc-sp-social{display:flex;gap:8px;flex-wrap:wrap;margin:10px 2px 0}
+.lc-sp-act{display:inline-flex;align-items:center;gap:7px}
+.lc-sp-act svg{width:19px;height:19px;display:block}
+.lc-sp-act .lc-tile{min-width:20px;height:24px}
+.lc-sp-comments{margin:10px 2px 0}
+.lc-sp-comment{display:flex;gap:8px;align-items:flex-start;margin:0 0 8px}
+.lc-sp-cbub{flex:1;padding:10px 12px}
+.lc-sp-cbub p{margin:0;font-size:17px;line-height:1.45}
+.lc-sp-cbub .who{color:#d4a017;margin:0 0 2px}
+.lc-sp-cbox{display:none;gap:8px;align-items:flex-start;margin:10px 2px 0}
+.lc-sp-cbox.on{display:flex}
+.lc-sp-cbox textarea{flex:1;min-height:44px;background:#050607;border:1.5px solid rgba(255,255,255,.3);border-radius:12px;color:#fff;font-family:inherit;font-size:17px;padding:10px;outline:none;resize:none}
+.lc-sp-cbox textarea::placeholder{color:#fff}
+.lc-sp-cbox textarea:focus{border-color:#fff;box-shadow:0 0 14px rgba(255,255,255,.25)}
+.lc-sp-linkchip{margin-top:8px;display:inline-flex;align-items:center;gap:7px}
+.lc-sp-linkchip svg{width:18px;height:18px}
+@keyframes lc-sp-flash{0%,100%{box-shadow:0 0 0 0 rgba(212,160,23,0)}
+.lc-sp-flash{animation:lc-sp-flash 1.8s ease}
+.lc-inbox .jewel svg{position:relative;z-index:2;width:58%;height:58%;display:block;margin:auto;filter:drop-shadow(0 1px 2px rgba(0,0,0,.8))}
+.lc-facehead .jewel svg,.gboard-head .jewel svg{position:relative;z-index:2;width:58%;height:58%;display:block;margin:auto;filter:drop-shadow(0 1px 2px rgba(0,0,0,.8))}
+.lc-sp-sec h4 .jewel svg{position:relative;z-index:2;width:58%;height:58%;display:block;margin:auto;filter:drop-shadow(0 1px 2px rgba(0,0,0,.8))}
+/* (d) The lists menu's buttons take the pill construction (.lc-pill's own
+       values: obsidian, 2px colour border, colour glow) and light in their
+       own colour on hover - flat is a law break. */
+#list-cats .lc-chip,#lists-list .lc-chip{font-weight:700;border:2px solid var(--pc,#7d00e6);background:#050607;padding:8px 14px;box-shadow:0 8px 16px rgba(0,0,0,.8),0 0 14px var(--pcg,rgba(125,0,230,.4));transition:transform .3s,box-shadow .3s,border-color .3s}
+.lc-mailhead .jewel{margin-top:0}
+/* L4617 */
+.gboard-note.gbscope::after,.gbscope .gboard-rboard::after,.gbscope .theme-board .rim-light{animation:none}
+/* L4714 */
+.peoplescope .jewel{--jc:#eda900; --jcg:rgba(237,169,0,.72); position:relative; flex:none; display:flex; align-items:center; justify-content:center; width:26px; height:26px; margin-top:1px; border-radius:50%; overflow:hidden; isolation:isolate; border:2.1px solid var(--jc); background:radial-gradient(circle at 38% 30%, color-mix(in srgb,var(--jc) 92%, #000 0%) 0%, color-mix(in srgb,var(--jc) 76%, #000 24%) 46%, color-mix(in srgb,var(--jc) 30%, #000 70%) 100%); box-shadow:0 6px 12px rgba(0,0,0,.72),0 2px 3px rgba(0,0,0,.5),0 0 0 1px color-mix(in srgb,var(--jc) 55%, transparent),0 0 16px var(--jcg); transition:transform .3s ease,box-shadow .3s ease}
+/* L4715 */
+.peoplescope .jewel::before{content:""; position:absolute; inset:-22%; z-index:0; border-radius:50%; background:conic-gradient(from 210deg, color-mix(in srgb,var(--jc) 58%, #000 42%), #0a0812 30%, color-mix(in srgb,var(--jc) 82%, #000 18%) 52%, #0a0812 74%, color-mix(in srgb,var(--jc) 58%, #000 42%)); animation:jewel-flow 10s linear infinite}
+/* L4716 */
+.peoplescope .jewel::after{content:""; position:absolute; inset:0; z-index:1; border-radius:50%; background:linear-gradient(135deg, color-mix(in srgb,var(--jc) 36%, transparent) 0%, transparent 48%), radial-gradient(circle at 72% 84%, rgba(0,0,0,.52) 0%, transparent 56%); box-shadow:inset -4px -5px 9px rgba(0,0,0,.68), inset 2px 3px 7px color-mix(in srgb,var(--jc) 42%, transparent)}
+/* L4718 */
+.peoplescope .jewel svg{position:relative;z-index:2;width:58%;height:58%;display:block;margin:auto;filter:drop-shadow(0 1px 2px rgba(0,0,0,.8))}
+/* L4719 */
+.peoplescope .jewel .jt{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;font-size:17px;font-weight:800;line-height:1;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.85)}
+/* L4724 */
+.peoplescope .jwrap .jewel{display:flex}
+/* L4727 */
+.peoplescope .jwrap.s36 .jewel{width:36px;height:36px}
+/* L4729 */
+.peoplescope .jwrap.s42 .jewel{width:42px;height:42px}
+/* L21411 */
+.show-feed .gboard-note, .show-feed .gboard-rboard, .show-feed .r52-inner,
+.intel-board .r52-inner, .show-feed .ib-blocktop, .intel-board .ib-blocktop,
+.show-feed .theme-board, #hubPeopleList .theme-board, .person.peoplescope,
+.gboard-note, .gboard-rboard, .theme-board {
+  background:
+      repeating-linear-gradient(90deg, rgba(255,255,255,.052) 0 1px, transparent 1px 3px),
+      repeating-linear-gradient(45deg, rgba(255,255,255,.042) 0 2px, transparent 2px 5px),
+      repeating-linear-gradient(-45deg, rgba(0,0,0,.38) 0 2px, transparent 2px 5px),
+      linear-gradient(150deg,#1d1d24 0%,#0a0a0f 52%,#030304 100%) !important;}
+/* L21440 */
+.person.peoplescope .icons .jewel { width: 52px; height: 52px;}
+/* L22698 */
+.rail-people .pill.search .jwrap.s36 .jewel{width:36px;height:36px}
+/* L22699 */
+.rail-people .pill.search .jewel{--jc:#eda900; --jcg:rgba(237,169,0,.72); position:relative; flex:none; display:flex; align-items:center; justify-content:center; width:26px; height:26px; margin-top:1px; border-radius:50%; overflow:hidden; isolation:isolate; border:2.1px solid var(--jc); background:radial-gradient(circle at 38% 30%, color-mix(in srgb,var(--jc) 92%, #000 0%) 0%, color-mix(in srgb,var(--jc) 76%, #000 24%) 46%, color-mix(in srgb,var(--jc) 30%, #000 70%) 100%); box-shadow:0 6px 12px rgba(0,0,0,.72),0 2px 3px rgba(0,0,0,.5),0 0 0 1px color-mix(in srgb,var(--jc) 55%, transparent),0 0 16px var(--jcg); transition:transform .3s ease,box-shadow .3s ease}
+/* L22700 */
+.rail-people .pill.search .jewel::before{content:""; position:absolute; inset:-22%; z-index:0; border-radius:50%; background:conic-gradient(from 210deg, color-mix(in srgb,var(--jc) 58%, #000 42%), #0a0812 30%, color-mix(in srgb,var(--jc) 82%, #000 18%) 52%, #0a0812 74%, color-mix(in srgb,var(--jc) 58%, #000 42%)); animation:jewel-flow 10s linear infinite}
+/* L22701 */
+.rail-people .pill.search .jewel svg{position:relative;z-index:2;width:58%;height:58%;display:block;margin:auto;filter:drop-shadow(0 1px 2px rgba(0,0,0,.8))}
+/* L22702 */
+.rail-people .pill.search .jewel:hover{ box-shadow:0 8px 14px rgba(0,0,0,.78),0 2px 3px rgba(0,0,0,.5),0 0 0 1px color-mix(in srgb,var(--jc) 55%, transparent),0 10px 22px -4px var(--jcg),0 0 22px var(--jcg); transform:translateY(-2px);}
+</style>
+<!-- ============ 3B. THE WRITING BLOCK ============ -->
+<h2 class="anat-h">3B · THE WRITING BLOCK — the board you write in</h2>
+<div class="depth-thirds lay-full">
+  <div class="ib-layer"><div class="ib-layer-body">
+    <div class="b-script">One Block, Three Destinations</div>
+    <p>This exact block — the live feed's intelligent board itself, not a copy of it — is the writing and reading structure for <b>Post</b>, <b>Mail</b>, and <b>Note</b> alike. You write INTO its structure — Nutshell first, then the sections in their colour order — so the draft is already shaped as the finished piece. The destinations differ only in what they keep: a <b>Post</b> keeps Rate the Intelligence and the Love · Like · Comment · Share row. <b>Mail</b> and <b>Note</b> carry the same block with sharing and rating removed. Everything else is identical — one block, three destinations.</p>
+    <button type="button" class="ib-n ib-n--small" aria-label="The N"><img src="https://skills.nayanet.app/img/a17ebf80e4e59bd9a.webp" alt="The red N" /></button>
+  </div></div>
+</div>
+<div class="btnset">
+<p class="anat-sub">THE WRITING BLOCK AS A POST — rating and the social row kept</p>
+<article class="gboard-rboard lc-msg lc-sp" style="--dc:#07925f">
+  <div class="gboard-head"><span class="jewel" style="--jc:#07925f;--jcg:rgba(7,146,95,.72)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.8" fill="#fff"/><path d="M8.5 15.5a5 5 0 0 1 0-7M15.5 8.5a5 5 0 0 1 0 7M6 18a9.4 9.4 0 0 1 0-12M18 6a9.4 9.4 0 0 1 0 12"/></svg></span><h3>Shawn</h3><img src="https://skills.nayanet.app/img/a17ebf80e4e59bd9a.webp" alt="The red N" style="width:48px;height:48px;border-radius:50%" /></div>
+  <div class="gboard-body">
+    <p class="lc-sp-feedline"><b>Smart Post</b> · Personal feed · Friday, December 5</p>
+    <div class="elevated-stack">
+      <section class="elevated-card lc-sp-sec lc-sp-nut"><h4><span class="jewel" style="--jc:#7d00e6;--jcg:#7d00e6"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.8" fill="#fff"/><path d="M8.5 15.5a5 5 0 0 1 0-7M15.5 8.5a5 5 0 0 1 0 7M6 18a9.4 9.4 0 0 1 0-12M18 6a9.4 9.4 0 0 1 0 12"/></svg></span>In a Nutshell</h4><p>One block writes everything. The writer fills the sections; the block does the presenting.</p></section>
+      <section class="elevated-card lc-sp-sec"><h4><span class="jewel" style="--jc:#0f52ba;--jcg:#0f52ba"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.8" fill="#fff"/><path d="M8.5 15.5a5 5 0 0 1 0-7M15.5 8.5a5 5 0 0 1 0 7M6 18a9.4 9.4 0 0 1 0-12M18 6a9.4 9.4 0 0 1 0 12"/></svg></span>Child Note</h4><p>It is like one special page that can be a post, a letter, or a note in your treasure box — the page stays the same, only where it goes changes.</p></section>
+      <section class="elevated-card lc-sp-sec"><h4><span class="jewel" style="--jc:#07925f;--jcg:#07925f"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.8" fill="#fff"/><path d="M8.5 15.5a5 5 0 0 1 0-7M15.5 8.5a5 5 0 0 1 0 7M6 18a9.4 9.4 0 0 1 0-12M18 6a9.4 9.4 0 0 1 0 12"/></svg></span>Grandma Note</h4><p>Think of it as the good stationery, dear — the same fine paper whether the letter goes on the noticeboard, in the post, or in your drawer.</p></section>
+      <section class="elevated-card lc-sp-sec"><h4><span class="jewel" style="--jc:#d4a017;--jcg:#d4a017"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.8" fill="#fff"/><path d="M8.5 15.5a5 5 0 0 1 0-7M15.5 8.5a5 5 0 0 1 0 7M6 18a9.4 9.4 0 0 1 0-12M18 6a9.4 9.4 0 0 1 0 12"/></svg></span>What It Means</h4><p>It means writing is learned once. Every piece a citizen makes arrives already shaped as intelligence — never a bare box of text.</p></section>
+      <section class="elevated-card lc-sp-sec"><h4><span class="jewel" style="--jc:#c2410c;--jcg:#c2410c"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.8" fill="#fff"/><path d="M8.5 15.5a5 5 0 0 1 0-7M15.5 8.5a5 5 0 0 1 0 7M6 18a9.4 9.4 0 0 1 0-12M18 6a9.4 9.4 0 0 1 0 12"/></svg></span>Why It Matters</h4><p>Because a post, a letter, and a note are the same act — sharing information — wearing three destinations. One structure keeps all three elite.</p></section>
+      <section class="elevated-card lc-sp-sec"><h4><span class="jewel" style="--jc:#c62828;--jcg:#c62828"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.8" fill="#fff"/><path d="M8.5 15.5a5 5 0 0 1 0-7M15.5 8.5a5 5 0 0 1 0 7M6 18a9.4 9.4 0 0 1 0-12M18 6a9.4 9.4 0 0 1 0 12"/></svg></span>How to Apply</h4><p>When you build any writing surface, take this block. Set the destination. Keep or remove the foot — nothing else is yours to redesign.</p></section>
+      <section class="elevated-card lc-sp-sec"><h4><span class="jewel" style="--jc:#a21caf;--jcg:#a21caf"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.8" fill="#fff"/><path d="M8.5 15.5a5 5 0 0 1 0-7M15.5 8.5a5 5 0 0 1 0 7M6 18a9.4 9.4 0 0 1 0-12M18 6a9.4 9.4 0 0 1 0 12"/></svg></span>What's In It For You</h4><p>Your words land beautifully everywhere they go — and your readers always know how to read you.</p></section>
+    </div>
+    <div class="lc-sp-rate"><span class="lc-sp-ratelab">Rate the Intelligence</span><button type="button" class="lc-sp-star on" aria-label="Rate 1 of 5"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.3L12 17.1l-5.7 3.1 1.2-6.3L2.8 9.5l6.4-.8L12 2.8Z"/></svg></button><button type="button" class="lc-sp-star on" aria-label="Rate 2 of 5"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.3L12 17.1l-5.7 3.1 1.2-6.3L2.8 9.5l6.4-.8L12 2.8Z"/></svg></button><button type="button" class="lc-sp-star on" aria-label="Rate 3 of 5"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.3L12 17.1l-5.7 3.1 1.2-6.3L2.8 9.5l6.4-.8L12 2.8Z"/></svg></button><button type="button" class="lc-sp-star on" aria-label="Rate 4 of 5"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.3L12 17.1l-5.7 3.1 1.2-6.3L2.8 9.5l6.4-.8L12 2.8Z"/></svg></button><button type="button" class="lc-sp-star" aria-label="Rate 5 of 5"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.3L12 17.1l-5.7 3.1 1.2-6.3L2.8 9.5l6.4-.8L12 2.8Z"/></svg></button></div>
+    <div class="lc-sp-social">
+      <button type="button" class="lc-pill lc-sp-act" style="--pc:#c62828;--pcg:rgba(198,40,40,.45)"><span>Love</span><span class="lc-tile" style="--tc:#c62828">3</span></button>
+      <button type="button" class="lc-pill lc-sp-act" style="--pc:#0f52ba;--pcg:rgba(15,82,186,.45)"><span>Like</span><span class="lc-tile" style="--tc:#0f52ba">5</span></button>
+      <button type="button" class="lc-pill lc-sp-act" style="--pc:#07925f;--pcg:rgba(7,146,95,.45)"><span>Comment</span><span class="lc-tile" style="--tc:#07925f">2</span></button>
+      <button type="button" class="lc-pill lc-sp-act" style="--pc:#d4a017;--pcg:rgba(212,160,23,.45)"><span>Share</span></button>
+    </div>
+  </div>
+</article>
+<p class="anat-sub">THE SAME BLOCK AS MAIL — and again as a NOTE. Rating and sharing removed; nothing else touched.</p>
+<article class="gboard-rboard lc-msg lc-sp" style="--dc:#0f52ba">
+  <div class="gboard-head"><span class="jewel" style="--jc:#0f52ba;--jcg:rgba(15,82,186,.72)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="M3.5 8l8.5 6 8.5-6"/></svg></span><h3>Shawn</h3><img src="https://skills.nayanet.app/img/a17ebf80e4e59bd9a.webp" alt="The red N" style="width:48px;height:48px;border-radius:50%" /></div>
+  <div class="gboard-body">
+    <p class="lc-sp-feedline"><b>Smart Mail</b> · to Naya · Personal · Friday, December 5</p>
+    <div class="elevated-stack">
+      <section class="elevated-card lc-sp-sec lc-sp-nut"><h4><span class="jewel" style="--jc:#7d00e6;--jcg:#7d00e6"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.8" fill="#fff"/><path d="M8.5 15.5a5 5 0 0 1 0-7M15.5 8.5a5 5 0 0 1 0 7M6 18a9.4 9.4 0 0 1 0-12M18 6a9.4 9.4 0 0 1 0 12"/></svg></span>In a Nutshell</h4><p>The same block, wearing an envelope. A letter is a post with a person instead of a feed.</p></section>
+      <section class="elevated-card lc-sp-sec"><h4><span class="jewel" style="--jc:#0f52ba;--jcg:#0f52ba"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.8" fill="#fff"/><path d="M8.5 15.5a5 5 0 0 1 0-7M15.5 8.5a5 5 0 0 1 0 7M6 18a9.4 9.4 0 0 1 0-12M18 6a9.4 9.4 0 0 1 0 12"/></svg></span>Child Note</h4><p>Same special page — this time it goes in an envelope to one person, so it does not need stars or sharing buttons.</p></section>
+      <section class="elevated-card lc-sp-sec"><h4><span class="jewel" style="--jc:#07925f;--jcg:#07925f"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.8" fill="#fff"/><path d="M8.5 15.5a5 5 0 0 1 0-7M15.5 8.5a5 5 0 0 1 0 7M6 18a9.4 9.4 0 0 1 0-12M18 6a9.4 9.4 0 0 1 0 12"/></svg></span>Grandma Note</h4><p>The same fine paper, dear — sealed in an envelope instead of pinned to the board. You do not rate a letter, and you do not pass it around.</p></section>
+    </div>
+    <p class="lc-sp-feedline" style="margin-top:14px">No Rate the Intelligence. No Love · Like · Comment · Share. The block ends at its sections — because a letter is read, not rated. A Note is this same board once more, filed into the citizen's Smart Vault instead of sent.</p>
+  </div>
+</article>
+</div>
 <!-- ============ 4. HOW IT WORKS ============ -->
 <h2 class="anat-h">4 · HOW IT WORKS — for every Naya</h2>
 <div class="depth-thirds">
@@ -2839,6 +3391,7 @@ button.orb, .orb-btn{ cursor:pointer; border:none; background:none; padding:0; f
       <tr><td>Video cells</td><td>The template's own restored opening video, named in its header comments; the .ib-vid / .vid-poster construction is the template's own CSS</td><td>YouTube uchF0A0wIFg, embedded in the slot on tap</td></tr>
       <tr><td>The corner gear (edit-in-place)</td><td>The template's own member tool button — .tool-btn, 28px, top-right of every board, member-only</td><td>CSS lines .tool-btn / .swap-btn in the harvested styles; markup copied from the template's board markup</td></tr>
       <tr><td>Layout ratios ⅔·⅓, ⅓·⅔, FULL</td><td>The harvested .depth-thirds grid with its column ratios changed — anatomy presentation, named honestly</td><td>.depth-thirds (1fr 1fr 1fr) is harvested; .lay-21 / .lay-12 / .lay-full are this file's marked glue</td></tr>
+      <tr><td>The Writing Block (Post / Mail / Note)</td><td>The live feed’s intelligent board itself — gboard-rboard + section stack in colour order + Rate the Intelligence + social row — as harvested in the mail lane from the Hub board (smartPostHTML / spSections), governed by Shawn’s screenshots of 2026-12-05 09:19 MST</td><td>Source file proof-module-rw.html, 358,556 B, sha256 41176f38d6c19d9a… · the board rules extracted verbatim (164 rules + the .btnset root), 44,147 B, sha256 33c587758b51292b…</td></tr>
       <tr><td>Design-laws check</td><td>check-design-laws.py run on this file and on the live source: the identical 29 findings, all inside the harvested CSS (the template's own small caption/label rules, live today). Carried verbatim under the byte-for-byte law; this file introduces zero new violations.</td><td>29 = 29, diffed finding-by-finding</td></tr>
       <tr><td>⚠ The Player cell</td><td>NOT harvested — no live player construction exists on the portal/welcome surface today (checked 2026-12-05). Assembled from the Naya Code Set's media parts inside a harvested board.</td><td>FLAGGED — the one non-harvested cell in this anatomy</td></tr>
     </table>
