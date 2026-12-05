@@ -2632,6 +2632,10 @@ button.orb, .orb-btn{ cursor:pointer; border:none; background:none; padding:0; f
   .addbar{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
   .addbar button{background:linear-gradient(135deg,#0b0c10,#050607);color:#fff;border:1.5px solid #8e24aa;border-radius:999px;padding:10px 18px;font-size:17px;cursor:pointer;font-family:Marcellus,serif}
   .player-audio{width:100%;margin-top:10px}
+  .player-row{display:block}
+  .player-frame{flex:none;width:100%;max-width:640px;margin:12px auto 0;aspect-ratio:16/9}
+  .player-frame .vid-poster{aspect-ratio:16/9}
+  .ib-vid .vid-poster.ar-poster-169{aspect-ratio:16/9;height:auto;min-height:0}
   .prov-table{width:100%;border-collapse:collapse;color:#fff;font-size:17px}
   .prov-table td,.prov-table th{border:1px solid rgba(255,255,255,.25);padding:8px 10px;text-align:left;vertical-align:top}
 </style>
@@ -2716,17 +2720,12 @@ button.orb, .orb-btn{ cursor:pointer; border:none; background:none; padding:0; f
   </div><button class="swap-btn tool-btn" type="button" aria-label="Member tools"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5 5l1.8 1.8M17.2 17.2L19 19M19 5l-1.8 1.8M6.8 17.2L5 19"/></svg></button></div>
 </div>
 
-<p class="anat-sub">LAYOUT D — FULL · one board fills the whole middle</p>
+<p class="anat-sub">LAYOUT D — FULL · one board fills the whole middle · TEXT ONLY, ALWAYS</p>
 <div class="depth-thirds lay-full">
   <div class="ib-layer"><div class="ib-layer-body">
     <div class="b-script">One Board, Whole Row</div>
-    <p>Choose FULL when one idea deserves the whole stage — a headline moment, a teaching that must land alone, a picture that should breathe. The board stretches across the full middle area; the frame around it does not move a pixel. A full board can be text, one wide image, or one wide video — the cell types below all fit it.</p>
+    <p>Choose FULL when the words deserve the whole stage. FULL is the full-page text feature — the Child Note, the Grandma Note, the teaching that must land alone, in words, across the whole middle. The board stretches across the full middle area; the frame around it does not move a pixel. And FULL is text only — always. There is no full-width image: full width is not a standard image size. There is no full-width video: it is not a video size. A picture or a film takes its place in a split row, at its own true size — never stretched across the full.</p>
     <button type="button" class="ib-n ib-n--small" aria-label="The N"><img src="https://skills.nayanet.app/img/a17ebf80e4e59bd9a.webp" alt="The red N" /></button>
-  </div><button class="swap-btn tool-btn" type="button" aria-label="Member tools"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5 5l1.8 1.8M17.2 17.2L19 19M19 5l-1.8 1.8M6.8 17.2L5 19"/></svg></button></div>
-</div>
-<div class="depth-thirds lay-full">
-  <div class="ib-layer ib-img"><div class="ib-layer-body">
-    <img class="ib-img-el ar-169" src="https://skills.nayanet.app/img/aee3f880fee1cbf6b.webp" alt="Full-width image cell, 16 by 9" />
   </div><button class="swap-btn tool-btn" type="button" aria-label="Member tools"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5 5l1.8 1.8M17.2 17.2L19 19M19 5l-1.8 1.8M6.8 17.2L5 19"/></svg></button></div>
 </div>
 
@@ -2758,7 +2757,7 @@ button.orb, .orb-btn{ cursor:pointer; border:none; background:none; padding:0; f
 <p class="anat-sub">CELL — VIDEO 16:9 in a ⅔ split, beside text</p>
 <div class="depth-thirds lay-21">
   <div class="ib-layer ib-img ib-vid"><div class="ib-layer-body">
-    <button class="vid-poster" type="button" data-yt="uchF0A0wIFg" aria-label="Play the video">
+    <button class="vid-poster ar-poster-169" type="button" data-yt="uchF0A0wIFg" aria-label="Play the video">
       <img src="https://skills.nayanet.app/img/a8816c41b997683d7.webp" alt="Video poster, 16 by 9" />
       <span class="vid-poster-play">▶</span>
       <span class="vid-poster-label">16:9 video — plays in the slot</span>
@@ -2772,15 +2771,17 @@ button.orb, .orb-btn{ cursor:pointer; border:none; background:none; padding:0; f
 </div>
 
 <p class="anat-sub">CELL — THE PLAYER BLOCK (video + audio + title) — ⚠ the one non-harvested cell: no live player construction exists on the portal/welcome surface today, so this cell is assembled from the Code Set's own media parts and is flagged here, plainly, until a live player is harvested.</p>
-<div class="depth-thirds lay-full">
+<div class="player-row">
   <div class="ib-layer"><div class="ib-layer-body">
     <div class="b-script">The Player Block</div>
     <p>One block that plays: a 16:9 video on top, the audio player under it, and the title under that. The citizen swaps three things only — their logo, their video, their title text — and the block is theirs. This is the shape of the ProMax welcome: watch the welcome, hear the recording, read its name.</p>
-    <button class="vid-poster" type="button" data-yt="uchF0A0wIFg" aria-label="Play the video" style="max-width:640px;margin:12px auto 0">
+    <div class="ib-vid player-frame">
+    <button class="vid-poster" type="button" data-yt="uchF0A0wIFg" aria-label="Play the video">
       <img src="https://skills.nayanet.app/img/a8816c41b997683d7.webp" alt="Player video poster, 16 by 9" />
       <span class="vid-poster-play">▶</span>
       <span class="vid-poster-label">WATCH THE WELCOME — tap to play, with sound</span>
     </button>
+    </div>
     <audio class="player-audio" controls preload="none" aria-label="The citizen's recording plays here"></audio>
     <p><i>The citizen's title lands here — their words, their name for the piece.</i></p>
     <button type="button" class="ib-n ib-n--small" aria-label="The N"><img src="https://skills.nayanet.app/img/a17ebf80e4e59bd9a.webp" alt="The red N" /></button>
@@ -3387,11 +3388,11 @@ button.orb, .orb-btn{ cursor:pointer; border:none; background:none; padding:0; f
       <tr><th>Part</th><th>Source</th><th>Fingerprint</th></tr>
       <tr><td>The frame, board, layer, orb, gear, caption &amp; navigation construction (all CSS)</td><td>Live Skills template — https://skills.nayanet.app/shawn7777 (the fix4 lineage Intel Today &amp; Daily Reports cloned), harvested 2026-12-05</td><td>File 346,792 B · sha256 ea00e5839936b4ea… · its 25 style blocks, 185,544 B, sha256 e4c7d6808a3171a5…, reproduced verbatim in this file's head</td></tr>
       <tr><td>Demo words — “My Work”, “My Gift”, “The Benefit”</td><td>The same live file's own GROUPS data, verbatim</td><td>GROUPS[3], GROUPS[0], GROUPS[1] in skills-live.html</td></tr>
-      <tr><td>Demo images &amp; the red N ball</td><td>The same live file's EMBED asset paths, served from skills.nayanet.app/img/</td><td>slides a33a3118…, a036c079…, a2a62a23…, aeadc176…, aee3f880… · ball a17ebf80e4e59bd9a.webp</td></tr>
+      <tr><td>Demo images &amp; the red N ball</td><td>The same live file's EMBED asset paths, served from skills.nayanet.app/img/</td><td>slides a33a3118…, a036c079…, a2a62a23…, aeadc176… · ball a17ebf80e4e59bd9a.webp</td></tr>
       <tr><td>Video cells</td><td>The template's own restored opening video, named in its header comments; the .ib-vid / .vid-poster construction is the template's own CSS</td><td>YouTube uchF0A0wIFg, embedded in the slot on tap</td></tr>
       <tr><td>The corner gear (edit-in-place)</td><td>The template's own member tool button — .tool-btn, 28px, top-right of every board, member-only</td><td>CSS lines .tool-btn / .swap-btn in the harvested styles; markup copied from the template's board markup</td></tr>
       <tr><td>Layout ratios ⅔·⅓, ⅓·⅔, FULL</td><td>The harvested .depth-thirds grid with its column ratios changed — anatomy presentation, named honestly</td><td>.depth-thirds (1fr 1fr 1fr) is harvested; .lay-21 / .lay-12 / .lay-full are this file's marked glue</td></tr>
-      <tr><td>The Writing Block (Post / Mail / Note)</td><td>The live feed’s intelligent board itself — gboard-rboard + section stack in colour order + Rate the Intelligence + social row — as harvested in the mail lane from the Hub board (smartPostHTML / spSections), governed by Shawn’s screenshots of 2026-12-05 09:19 MST</td><td>Source file proof-module-rw.html, 358,556 B, sha256 41176f38d6c19d9a… · the board rules extracted verbatim (164 rules + the .btnset root), 44,147 B, sha256 33c587758b51292b…</td></tr>
+      <tr><td>The Writing Block (Post / Mail / Note)</td><td>The live feed’s intelligent board itself — gboard-rboard + section stack in colour order + Rate the Intelligence + social row — as harvested in the mail lane from the Hub board (smartPostHTML / spSections), governed by Shawn’s screenshots of 2026-12-05 09:19 MST</td><td>Source file proof-module-rw.html, 359,128 B, sha256 41176f38d6c19d9a… · the board rules extracted verbatim (164 rules + the .btnset root), 44,147 B, sha256 33c587758b51292b…</td></tr>
       <tr><td>Design-laws check</td><td>check-design-laws.py run on this file and on the live source: the identical 29 findings, all inside the harvested CSS (the template's own small caption/label rules, live today). Carried verbatim under the byte-for-byte law; this file introduces zero new violations.</td><td>29 = 29, diffed finding-by-finding</td></tr>
       <tr><td>⚠ The Player cell</td><td>NOT harvested — no live player construction exists on the portal/welcome surface today (checked 2026-12-05). Assembled from the Naya Code Set's media parts inside a harvested board.</td><td>FLAGGED — the one non-harvested cell in this anatomy</td></tr>
     </table>
