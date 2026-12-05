@@ -26374,6 +26374,11 @@ header.top > div{width:44px!important;min-width:44px!important}
 #uhChooser .uh-ch > button{display:flex!important;align-items:center!important}
 }
 @media (max-width:640px){
+#uhChooser .uh-ch > button{flex-wrap:wrap!important}
+#uhChooser .uh-ch > button b{flex:0 0 calc(100% - 48px)}
+#uhChooser .uh-ch > button small{flex:0 0 calc(100% - 48px);margin-left:48px}
+}
+@media (max-width:640px){
 #cvr{overflow:hidden}
 #cvr img{transform:scale(1.3)}
 .ph-head{min-height:330px;align-content:center;row-gap:6px}
@@ -26532,7 +26537,9 @@ header.top > div{width:44px!important;min-width:44px!important}
     if (!e.target.closest) return;
     var pc = e.target.closest('.notif-seg[data-notif="plus-connect"]');
     if (pc) { e.preventDefault(); e.stopPropagation();
-      if (window.NayaChassis && window.NayaChassis.openRightRail) window.NayaChassis.openRightRail();
+      var rail = document.querySelector('.rail.right');
+      var railOpen = rail && rail.getBoundingClientRect().x < window.innerWidth - 40;
+      if (!railOpen && window.NayaChassis && window.NayaChassis.openRightRail) window.NayaChassis.openRightRail();
       return; }
     var eco = e.target.closest('.notif-seg[data-notif="eco"]');
     if (eco) { e.preventDefault(); e.stopPropagation();
