@@ -300,7 +300,7 @@ a { color: inherit; }
 
 /* Visible focus — the elite aesthetic survives keyboard use */
 :focus-visible {
-  outline: 2px solid var(--deep-magenta);
+  outline: 2px solid #ffffff;
   outline-offset: 3px;
   border-radius: 6px;
 }
@@ -1255,8 +1255,8 @@ svg.jewel { display: block; }
   box-shadow: inset 0 3px 10px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.22), inset 0 -8px 16px rgba(0,0,0,.65), 0 0 14px -2px rgba(142,36,170,.3), 0 14px 30px rgba(0,0,0,.6); /* 23:13Z amount law: the 48px haze is a restrained rim light now. */
 }
 .searchRow:focus-within {
-  border-color: #8e24aa;
-  box-shadow: inset 0 3px 10px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.3), inset 0 -8px 16px rgba(0,0,0,.6), 0 0 34px rgba(142,36,170,.6), 0 0 70px rgba(142,36,170,.2), 0 16px 34px rgba(0,0,0,.65);
+  border-color: #ffffff;
+  box-shadow: inset 0 3px 10px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.3), inset 0 -8px 16px rgba(0,0,0,.6), 0 0 34px rgba(255,255,255,.6), 0 0 70px rgba(255,255,255,.2), 0 16px 34px rgba(0,0,0,.65);
 }
 .search-ico { color: var(--muted); display: grid; place-items: center; }
 .search-ico svg { width: 20px; height: 20px; }
@@ -1447,7 +1447,7 @@ body.msg-open{overflow:hidden;}
 }
 
 /* ——— Focus visibility ——— */
-:focus-visible { outline: 2px solid var(--purple); outline-offset: 2px; }
+:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
 
 /* ═══════════════════════════════════════════════════════════════════
    THE MAIN SHOW — Design Law v2 visual language
@@ -2190,7 +2190,7 @@ body.msg-open{overflow:hidden;}
   box-shadow: inset 0 3px 10px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.22), inset 0 -8px 16px rgba(0,0,0,.65), 0 0 14px -4px rgba(142,36,170,.35), 0 14px 30px rgba(0,0,0,.6);
   transition: border-color .18s, box-shadow .18s;
 }
-.add-intel input:focus { border-color: var(--purple); box-shadow: inset 0 3px 10px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.3), inset 0 -8px 16px rgba(0,0,0,.6), 0 0 18px -2px rgba(142,36,170,.55), 0 16px 34px rgba(0,0,0,.65); } /* 23:13Z amount law. */
+.add-intel input:focus { border-color: #ffffff; box-shadow: inset 0 3px 10px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.3), inset 0 -8px 16px rgba(0,0,0,.6), 0 0 18px -2px rgba(255,255,255,.55), 0 16px 34px rgba(0,0,0,.65); } /* 23:13Z amount law. */
 .add-intel input::placeholder { color: var(--muted); }
 @media (max-width: 700px) {
   .board-actions { grid-template-columns: 1fr; gap: 10px; }
@@ -2308,7 +2308,7 @@ body.msg-open{overflow:hidden;}
 /* Item 7 — comment panel centered; input lit white at rest, purple on hover/click (HUB GO-LIVE 2026-11-24: the four buttons are removed) */
 .intel-board .add-intel { margin-left: auto; margin-right: auto; max-width: 600px; }
 .intel-board .add-intel-row input[type="text"] { border: 2px solid #ffffff; box-shadow: 0 0 0 1px rgba(255,255,255,.5), 0 0 18px rgba(255,255,255,.45); }
-.intel-board .add-intel-row input[type="text"]:hover, .intel-board .add-intel-row input[type="text"]:focus { border-color: #8e24aa; box-shadow: 0 0 0 2px #8e24aa, 0 0 24px rgba(142,36,170,.65); outline: none; }
+.intel-board .add-intel-row input[type="text"]:hover, .intel-board .add-intel-row input[type="text"]:focus { border-color: #ffffff; box-shadow: 0 0 0 2px #ffffff, 0 0 24px rgba(255,255,255,.65); outline: none; }
  /* SNB-FIX1E item 9: real gaps between the pills (was 8px — they slid into each other). Upper-bound row 1152px vs panel inner 1167px = 15px margin, so the fix-1d natural-width fit still closes. */
 
 /* ——— SNB-FIX1C 2026-11-20 (captain's cloud-browser eye walk 11:29–11:39 MST — render requirements) ——— */
@@ -2318,7 +2318,7 @@ body.msg-open{overflow:hidden;}
 .intel-board .add-intel-row input[type="text"] { background: #050607; color: #ffffff; border-color: rgba(255,255,255,.75); box-shadow: inset 0 3px 10px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.22), inset 0 -8px 16px rgba(0,0,0,.65), 0 0 18px rgba(255,255,255,.45), 0 0 42px rgba(255,255,255,.18), 0 14px 30px rgba(0,0,0,.6); transition: border-color .18s, box-shadow .18s, background .18s, color .18s; } /* SNB-FIX1E item 8: obsidian inside, white text, WHITE light outside at rest. */
 .intel-board .add-intel-row input[type="text"]::placeholder { color: #ffffff; } /* SNB-FIX1E item 8: white placeholder on obsidian (the dark-on-white placeholder goes with the white background). */
 .intel-board .add-intel-row input[type="text"]:hover { border-color: #ffffff; box-shadow: 0 0 0 1px rgba(255,255,255,.6), 0 0 18px rgba(255,255,255,.5); }
-.intel-board .add-intel-row input[type="text"]:focus { background: #050607; color: #ffffff; border-color: #8e24aa; box-shadow: 0 0 0 2px rgba(142,36,170,.6), 0 0 24px rgba(142,36,170,.8), 0 0 48px rgba(142,36,170,.4); outline: none; } /* SNB-FIX1E item 8: obsidian inside on click/focus too — the PURPLE light moves outside. */
+.intel-board .add-intel-row input[type="text"]:focus { background: #050607; color: #ffffff; border-color: #ffffff; box-shadow: 0 0 0 2px rgba(255,255,255,.6), 0 0 24px rgba(255,255,255,.8), 0 0 48px rgba(255,255,255,.4); outline: none; } /* SNB-FIX1E item 8: obsidian inside on click/focus too — the PURPLE light moves outside. */
 .intel-board .add-intel-row input[type="text"]:focus::placeholder { color: rgba(255,255,255,.75); }
 /* HUB GO-LIVE 2026-11-24: Item 3b comment removed with the four pills. */
 .intel-board .add-intel { max-width: 1024px; }
@@ -2702,7 +2702,7 @@ button, .btn, .tab, .eco-btn, .activity-card {
   transition: border-color .2s, box-shadow .2s;
 }
 .activity-search::placeholder { color: var(--muted); }
-.activity-search:focus { border-color: var(--purple); box-shadow: inset 0 3px 10px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.28), inset 0 -8px 16px rgba(0,0,0,.55), 0 0 32px rgba(142,36,170,.55), 0 14px 30px rgba(0,0,0,.6); }
+.activity-search:focus { border-color: #ffffff; box-shadow: inset 0 3px 10px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.28), inset 0 -8px 16px rgba(0,0,0,.55), 0 0 32px rgba(255,255,255,.55), 0 14px 30px rgba(0,0,0,.6); }
 
 /* Time group */
 .activity-time-group { margin-bottom: 8px; }
@@ -3602,7 +3602,7 @@ body.ask-reading:has(.naya-ask-room) #nsbBottom{transform:translateY(calc(100% +
   transform:translateY(-2px);background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.05) 45%,rgba(0,0,0,.22));}
 .up-act:active{transform:translateY(0);}
 @media(max-width:640px){.up-act{flex:1 1 44%;font-size:17px;padding:10px 5px;letter-spacing:0;height:44px;}}
-@media(min-width:641px){.up-actions{justify-content:center;gap:8px;align-items:center;}.up-act{flex:1 1 110px;max-width:200px;font-size:17px;padding:12px 8px;}}
+@media(min-width:641px){.up-actions{justify-content:center;gap:8px;align-items:center;}.up-act{flex:1 1 auto;min-width:min-content;max-width:200px;font-size:17px;padding:12px 8px;}}
 @media(max-width:768px){.ph-head{padding:0 16px;}.ph-av{width:124px;height:124px;font-size:44px;}.ph-cover{height:360px;}}
 .ph-points{display:inline-flex;align-items:center;gap:6px;
   background:#050507; /* CORRECTIONS 2026-11-13: solid obsidian inside, gold rim stays */
@@ -3653,7 +3653,7 @@ body:not(.is-owner) [data-px-del-skill]{display:none!important;}
 body.os-msg-mode .ph-cover,body.os-msg-mode .ph-actions-row.up-actions,body.os-msg-mode .ph-plus{display:none;}
 @media (max-height:500px) and (max-width:760px){.ph-cover{height:326px !important;}.ph-actions-row{margin-top:8px;gap:6px;}.up-act{padding:9px 14px;}#cvrbtn{top:0;left:auto;right:68px;padding:8px 12px;font-size:17px;z-index:12;}}
 @media (max-width:807px){[data-block=cover] .ph-head{position:relative;margin-top:-70px;z-index:6;bottom:auto;left:auto;right:auto;}}
-@media(min-width:641px){.up-actions{justify-content:center;gap:6px;align-items:center;}.up-act{flex:1 1 0;min-width:0;max-width:none;font-size:17px;padding:9px 6px;height:45px;}}
+@media(min-width:641px){.up-actions{justify-content:center;gap:6px;align-items:center;}.up-act{flex:1 1 auto;min-width:min-content;max-width:none;font-size:17px;padding:9px 6px;height:45px;}}
 @media(max-width:640px){.up-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;}.up-actions .up-act{flex:none;width:auto;max-width:none;height:44px;}}
 .pc-gear{width:48px;height:48px;padding:0;font-size:20px;display:inline-flex;align-items:center;justify-content:center;}
 @media(min-width:641px){.pc-gear{top:0px;right:196px;}}
@@ -3873,8 +3873,8 @@ PLACEMENT (v2 lesson, read first): this block sits AFTER every rule that
 #uhTop .ph-actions-row.up-actions{display:flex!important;flex-direction:column!important;gap:14px!important;padding:12px 0!important;flex-wrap:nowrap!important}
 .uh-menu-cat{display:flex;flex-direction:column;gap:8px;flex:1 1 auto;min-width:0}
 .uh-menu-cat-label{font-size:17px;letter-spacing:.28em;text-transform:uppercase;color:#fff;font-weight:700;text-align:center;line-height:1.2}
-.uh-menu-cat-btns{display:flex;gap:8px;min-width:0}
-.uh-menu-cat-btns .up-act{flex:1 1 0!important;min-width:0!important;max-width:none!important}
+.uh-menu-cat-btns{display:flex;gap:8px;min-width:0;flex-wrap:wrap}
+.uh-menu-cat-btns .up-act{flex:1 1 auto!important;min-width:min-content!important;max-width:none!important}
 @media(min-width:641px){
   #uhTop .ph-actions-row.up-actions{flex-direction:row!important;gap:6px!important;align-items:stretch!important}
   .uh-menu-cat + .uh-menu-cat{border-left:1px solid rgba(255,255,255,.14);padding-left:24px}
@@ -3995,7 +3995,7 @@ body:has(#osCalDlg:not([hidden])) #uhTop{z-index:1010!important}
 /* r48-topactions: CREATE WORLD / PIN / SAVE were already spaced 10px, top-right (r46). Design Laws §4 puts spacing in multiples of 8 — 8px, a 2px law alignment, nothing else. */
 .board-top-actions{gap:8px!important;}
 /* r48-rowfit (>=1024px, desktop): "Naya Power" clipped at 1280px because the grid column (.ph-idcol) had no min-width:0, so its min-content (nine pills) forced the head wider than the viewport. Let the column shrink and the pills shrink with it; wrap as a safety net. Colours untouched. */
-@media (min-width:1024px){ .ph-idcol{min-width:0!important;} .up-actions{flex-wrap:wrap!important;} .up-act{flex:1 1 0!important;min-width:0!important;} }
+@media (min-width:1024px){ .ph-idcol{min-width:0!important;} .up-actions{flex-wrap:wrap!important;} .up-act{flex:1 1 auto!important;min-width:min-content!important;} }
 /* r48-deskstack (>=641px, desktop): the sticky notification top bar (82px, z 9500) still covered the whole sticky .top header at desktop when scrolled (probe: .top at 0..75 under the bar 0..82), hiding Feed and "Life with Naya". The phone fix (r47, <=640px) is extended here: the header sticks below the bar (82px) and the lens row below the header (82+75=157px, the desktop header is 75px tall). */
 @media (min-width:641px){ .top{top:82px!important;} .lens-tabs{top:157px!important;} }
 /* r48-bigicons: the icon rule (Shawn 2026-12-01) — every icon ball must be like the N, the icon BIG, filling the ball, readable at phone width. The bottom-bar SVGs measured 25px and the button-row jewels 23px — tiny white marks in the middle, unreadable on a phone. Enlarged in place: the bar glyphs to min(48px,68%) of their tile (~31px phone, 48px desktop) and the button-row jewels to 30px with a 22px glyph. No icon removed; the five-ball bottom bar (balls, not flat tiles) is the next round's work. */
@@ -4174,7 +4174,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .intel-board .r51-door{width:22px!important;height:22px!important;min-width:22px!important;min-height:22px!important;} /* a base button rule stretched the door to 44px in the first r51 render — the brief's half-size is 22px, pinned here */
 .r51-door .n-letter{font-family:"Marcellus", Georgia, serif; font-weight:400; line-height:1;
         font-family:"Marcellus", Georgia, serif; font-weight:400; line-height:1;
-        font-size:calc(var(--s) * .50);
+        font-size:calc(var(--s) * .80);
         background:
           repeating-linear-gradient(180deg, rgba(255,255,255,.20) 0px, rgba(255,255,255,0) 1px, rgba(20,22,28,.14) 1.5px, rgba(20,22,28,0) 2.5px),
           linear-gradient(112deg, transparent 30%, rgba(255,255,255,.55) 46%, rgba(255,255,255,.08) 58%, transparent 74%),
@@ -4754,7 +4754,7 @@ setInterval(function(){var bar=document.querySelector('.notif-bar');if(!bar)retu
 /* r66 Hub-side GLUE (not harvested): the rail list is a max-height flex column; the harvested .theme-board carries overflow:hidden, which zeroes a flex item's automatic minimum height and lets the list squash each card (measured 39px tall in the maker probe vs ~134px in the source seat). flex:none restores the card's natural height — the same seat behaviour the old .pc-card (overflow visible) had. One rule, named. */
 #hubPeopleList .person{flex:none}
 /* r66 Hub-side GLUE 2 (not harvested): the Hub .orb layout box at --s:48px measures 126px wide (its orbit space sits in flow; maker-measured), while the source .orb box IS var(--s) — the source .person seat assumes a 48px box. Without this the invisible box pushes the .pct-block 15px past the rail card's right edge and the % sign clips (maker screenshot). The visible ball is already 48px; this seats its box at the source's 48px. */
-.peoplescope .who .orb{width:60px;height:60px;flex:none}
+.peoplescope .who .orb{width:var(--s);height:var(--s);flex:none}
 /* r66 Hub-side GLUE 3 (not harvested) — the rail seat is 272px wide; the source .person seat is 300px (gov .people max-width:300px). At source sizes the top row overflows the rail card by ~15px and the % sign clips (maker-measured; shorter names fit, longer names clip). This rail-only glue compresses the rail seat spacing (card side padding 16 -> 8, gaps 10/10/6/7 -> 2/4/0/0, saving ~41px) so BOTH the full name and the full percentage fit; the name yields with an ellipsis only as a last resort for names longer than any in the seed family — the percentage never yields. No harvested size changes: orb 48, tiles 46, sign 24, icons 42 all stand. */
 #hubPeopleList .person{padding:14px 8px 12px}
 #hubPeopleList .person .person-top{gap:2px}
@@ -4768,7 +4768,7 @@ setInterval(function(){var bar=document.querySelector('.notif-bar');if(!bar)retu
   .comment-box.composerscope[hidden]{display:none}
   .composerscope .cb-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
   .composerscope .cb-row input{flex:1 1 240px;min-width:0;height:48px;border-radius:999px;border:1.5px solid rgba(255,255,255,.35);background:#050607;color:#fff;font:inherit;font-size:17px;padding:0 20px;outline:none}
-  .composerscope .cb-row input:focus{border-color:#a259e6;box-shadow:0 0 14px rgba(162,89,230,.45)}
+  .composerscope .cb-row input:focus{border-color:#ffffff;box-shadow:0 0 14px rgba(255,255,255,.45)}
   .composerscope .cb-row input::placeholder{color:rgba(255,255,255,.75)}
   .composerscope .cb-mic{width:48px;height:48px;flex:none;border-radius:50%;display:grid;place-items:center;cursor:pointer;background:radial-gradient(circle at 38% 30%, #3a3a46 0%, #14141a 55%, #050607 100%);border:1.5px solid #d4a017;color:#fff;box-shadow:0 6px 12px rgba(0,0,0,.7),0 0 14px rgba(212,160,23,.4);padding:0}
   .composerscope .cb-mic svg{width:55%;height:55%;display:block}
@@ -4848,9 +4848,10 @@ setInterval(function(){var bar=document.querySelector('.notif-bar');if(!bar)retu
 
 </div>
 <style id="swap3-hub9">/* SWAP3 2026-12-03: Code Set __6 .hub-ico, verbatim declarations, scoped to the live menu row. Buttons keep their live ids/handlers/data-os-go. */
-.up-actions .hub-ico{--ic:#fff;--icg:rgba(255,255,255,.45);width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:9px;background:linear-gradient(180deg,#1d1d26 0%,#0b0b10 60%,#050607 100%);border:1.5px solid var(--ic);box-shadow:0 5px 10px rgba(0,0,0,.7),0 0 12px var(--icg), inset 0 1px 0 rgba(255,255,255,.4), inset 0 -4px 8px rgba(0,0,0,.65)}
+.up-actions .hub-ico{--ic:#fff;--icg:rgba(255,255,255,.45);width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:50%;background:linear-gradient(180deg,#1d1d26 0%,#0b0b10 60%,#050607 100%);border:1.5px solid var(--ic);box-shadow:0 5px 10px rgba(0,0,0,.7),0 0 12px var(--icg), inset 0 1px 0 rgba(255,255,255,.4), inset 0 -4px 8px rgba(0,0,0,.65)}
 .up-actions .hub-ico svg{width:64%;height:64%;display:block;filter:drop-shadow(0 1px 2px rgba(0,0,0,.85))}
 .up-actions .up-act{min-height:54px}
+.up-actions .up-act.c18-icon-only{font-size:0!important;letter-spacing:0!important;gap:0!important;padding-left:12px!important;padding-right:12px!important;flex:0 0 auto!important;min-width:0!important}
 </style>
 <div class="ph-actions-row up-actions"><button class="up-act" id="saBackBtn" type="button" style="--ac:#ffffff;display:none;">← Back to my world</button><button class="up-act" id="msgbtn" type="button" style="--ac:#245bff;"><span class="hub-ico" style="--ic:#245bff;--icg:rgba(36,91,255,.72)" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="M3.5 8l8.5 6 8.5-6"/></svg></span> Message</button><button class="up-act" id="aboutbtn" type="button" style="--ac:#009e57;" data-os-go="about"><span class="hub-ico" style="--ic:#009e57;--icg:rgba(0,158,87,.72)" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.4" fill="#fff" stroke="none"/></svg></span> About</button><button class="up-act" id="myworldbtn" type="button" style="--ac:#eda900;" data-os-go="myworld"><span class="hub-ico" style="--ic:#eda900;--icg:rgba(237,169,0,.72)" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.5h17M8.5 9.5v11M15.5 9.5v11M3.5 15h17"/></svg></span> Calendar</button><button class="up-act" id="skillsbtn" type="button" style="--ac:#f04e00;" data-os-go="skills"><span class="hub-ico" style="--ic:#f04e00;--icg:rgba(240,78,0,.72)" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 4.2v3M12 16.8v3M4.2 12h3M16.8 12h3M6.5 6.5l2.1 2.1M15.4 15.4l2.1 2.1M17.5 6.5l-2.1 2.1M8.6 15.4l-2.1 2.1"/></svg></span> Skills</button><button class="up-act" id="connbtn" type="button" style="--ac:#e0001a;" data-os-go="people"><span class="hub-ico" style="--ic:#e0001a;--icg:rgba(224,0,26,.72)" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.8l6.2 8.2-6.2 8.2L5.8 12z"/><path d="M12 8.6l3 3.4-3 3.4-3-3.4z"/></svg></span> Connections</button><button class="up-act" id="growthbtn" type="button" style="--ac:#7d00e6;" data-os-go="growth"><span class="hub-ico" style="--ic:#7d00e6;--icg:rgba(125,0,230,.72)" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18L18 6M9.5 6H18v8.5"/></svg></span> Invite</button><button class="up-act" id="sharebtn" type="button" style="--ac:#3f51b5;"><span class="hub-ico" style="--ic:#3f51b5;--icg:rgba(63,81,181,.72)" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h11.5M12 4.5L15.5 8 12 11.5M20 16H8.5M12 12.5L8.5 16l3.5 3.5"/></svg></span> Share</button><button class="up-act" id="setbtn" type="button" style="--ac:#0e7c86;" data-os-go="settings"><span class="hub-ico" style="--ic:#0e7c86;--icg:rgba(14,124,134,.72)" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><circle cx="12" cy="12" r="1.3" fill="#fff" stroke="none"/><path d="M12 3.5v2.2M12 18.3v2.2M3.5 12h2.2M18.3 12h2.2M6 6l1.6 1.6M16.4 16.4L18 18M18 6l-1.6 1.6M7.6 16.4L6 18"/></svg></span> Settings</button><button class="up-act" id="joinbtn" type="button" style="--ac:#5e166e;display:inline-flex;align-items:center;justify-content:center;"><span class="hub-ico" style="--ic:#5e166e;--icg:rgba(94,22,110,.72)" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l2.1 6.4 6.4 2.1-6.4 2.1L12 20.5l-2.1-6.4L3.5 12l6.4-2.1z" fill="#fff" stroke="none"/></svg></span> Naya Power</button><button class="up-act" id="memberbtn" type="button" style="--ac:#a21caf;display:none;">★ Become a Member</button></div>
 
@@ -7283,10 +7284,10 @@ function layerColorFor(name) {
   if (n.includes('MACHINE')) return '#07925f';
   if (n.includes('WHAT IT MEANS')) return '#07925f'; /* SNB-FIX1: What It Means is emerald green */ /* FORMAT: What It Means is indigo — fourth in the flow from silver */
   if (n.includes('HOW TO USE')) return '#d4a017';
-  if (n.includes('HOW TO APPLY')) return '#c62828'; /* HUB GO-LIVE 2026-11-24: How to Apply is RED — the next spectrum step after orange (§3.2). Was orange, duplicating How It Connects. */
+  if (n.includes('HOW TO APPLY')) return '#8e24aa'; /* C18 2026-12-05 (Shawn): How to Apply is PURPLE (royal purple, never magenta) — was red. */ /* HUB GO-LIVE 2026-11-24: How to Apply is RED — the next spectrum step after orange (§3.2). Was orange, duplicating How It Connects. */
   if (n.includes("WHAT'S IN IT")) return '#3f51b5'; /* r52-wiify-indigo: the r50 fix stands — deep indigo #3f51b5 (checker-confirmed baseline). r51's burnt-orange reassignment is reverted on the coordinator's word; magenta stays OUT either way. */ /* r50-wiify: magenta banned (Shawn 2026-12-01) — deep indigo, next approved hue in palette order */ /* HUB GO-LIVE 2026-11-24: What's In It For You is MAGENTA — the last spectrum step (§3.2). Was red; gold belongs to Why It Matters now (next board after What It Means in §16, next hue after green in §3.2). */
-  if (n.includes('HOW IT APPLIES')) return '#c2410c'; // EYE-NOTES §3.7: orange — the next flow step after gold, never gold again
-  if (n.includes("WHAT IT'S NOT") || n.includes('WHAT ITS NOT')) return '#d4a017'; /* r51: What It's Not is gold (non-adjacent repeat — six deep colours, eight sections). */
+  if (n.includes('HOW IT APPLIES')) return '#8e24aa'; // C18 2026-12-05 (Shawn): same section as How to Apply — PURPLE.
+  if (n.includes("WHAT IT'S NOT") || n.includes('WHAT ITS NOT')) return '#c62828'; /* C18 2026-12-05 (Shawn): What It's Not is RED — supersedes r51 gold. */
   if (n.includes('WHY IT MATTERS')) return '#d4a017'; /* SNB-FIX1: Why It Matters is gold */ // v5.1 RED: why it matters (no such content in any data yet — wiring only)
   if (n.includes('KEY DECISIONS')) return '#c62828';
   if (n.includes('LEARNING LESSON')) return '#a21caf'; // N-7: magenta — HOW TO USE keeps gold
@@ -8626,7 +8627,7 @@ function HubView(params) {
      smart messenger in a panel, or neither — instead of toggling the rail
      directly. The right rail opens from the bottom-bar ECOSYSTEM tile.
      Never a + button. */
-  const menuBtn = el('button', 'rail-toggle', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>');
+  const menuBtn = el('button', 'rail-toggle', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M9.5 6H20M9.5 12H20M9.5 18H20"/><circle cx="5" cy="6" r="1.3" fill="currentColor" stroke="none"/><circle cx="5" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="5" cy="18" r="1.3" fill="currentColor" stroke="none"/></svg>');
   menuBtn.setAttribute('aria-label', 'Menu — sidebar, smart messenger, or neither');
   menuBtn.setAttribute('data-hub-menu-btn', '1');
   menuBtn.setAttribute('aria-expanded', 'false');
@@ -13998,7 +13999,7 @@ function ConnectRoom() {
       '.sh-myapp p strong{color:var(--ink)}',
       '.sh-myapp-form{display:flex;flex-direction:column;gap:10px;margin-top:16px}',
       '.sh-myapp-input{background:#0a0a10;border:1.5px solid rgba(255,255,255,.35);border-radius:14px;padding:14px 16px;color:#fff;font-size:17px;width:100%;box-sizing:border-box;font-family:inherit}',
-      '.sh-myapp-input:focus{outline:none;border-color:var(--purple);box-shadow:0 0 22px color-mix(in srgb,var(--purple) 45%,transparent)}',
+      '.sh-myapp-input:focus{outline:none;border-color:#ffffff;box-shadow:0 0 22px rgba(255,255,255,.45)}',
       '.sh-myapp-cur{margin-top:10px;font-size:17px;color:var(--purple);word-break:break-all}',
       '.sh-hero,.sh-rail{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}',
       '.sh-hero.lit,.sh-rail.lit{opacity:1;transform:none}',
@@ -15959,8 +15960,8 @@ html.nsb-calm .nsb-tab.nsb-ripple{animation:none;}
   font-size:17px;font-family:inherit;
   box-shadow:inset 0 3px 10px rgba(0,0,0,.68), inset 0 1px 3px rgba(0,0,0,.5),
     0 1px 0 rgba(255,255,255,.06);}
-.nsb-ed input:focus,.nsb-ed select:focus{outline:none;border-color:var(--purple);
-  box-shadow:inset 0 3px 10px rgba(0,0,0,.68), 0 0 18px -4px var(--purple);}
+.nsb-ed input:focus,.nsb-ed select:focus{outline:none;border-color:#ffffff;
+  box-shadow:inset 0 3px 10px rgba(0,0,0,.68), 0 0 18px -4px rgba(255,255,255,.55);}
 .nsb-ed-row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;}
 .nsb-btn{color:#fff;border:1.5px solid rgba(255,255,255,.4);
   background:#050607;
@@ -18030,7 +18031,7 @@ html[data-variant="marble"] .orb .core::after{
 .orb .glyph svg{ width:100%; height:100%; display:block; }
 .orb .n-letter{
         font-family:"Marcellus", Georgia, serif; font-weight:400; line-height:1;
-        font-size:calc(var(--s) * .50);
+        font-size:calc(var(--s) * .80);
         background:
           repeating-linear-gradient(180deg, rgba(255,255,255,.20) 0px, rgba(255,255,255,0) 1px, rgba(20,22,28,.14) 1.5px, rgba(20,22,28,0) 2.5px),
           linear-gradient(112deg, transparent 30%, rgba(255,255,255,.55) 46%, rgba(255,255,255,.08) 58%, transparent 74%),
@@ -18154,7 +18155,7 @@ html[data-variant="marble"] .orb .n-letter{
       }
 .orb.nb-official .n-letter{
         position:relative; z-index:1;
-        font-size:calc(var(--s) * .54);
+        font-size:calc(var(--s) * .80);
         background:
           repeating-linear-gradient(180deg, rgba(255,255,255,.18) 0px, rgba(255,255,255,0) 1px, rgba(20,22,28,.14) 1.5px, rgba(20,22,28,0) 2.5px),
           linear-gradient(112deg, transparent 30%, rgba(255,255,255,.50) 46%, rgba(255,255,255,.08) 58%, transparent 74%),
@@ -18170,7 +18171,7 @@ html[data-variant="marble"] .orb .n-letter{
         content:"N"; position:absolute; inset:0; z-index:0;
         display:grid; place-items:center; pointer-events:none;
         font-family:"Marcellus", Georgia, serif; font-weight:400; line-height:1;
-        font-size:calc(var(--s) * .54); color:rgba(0,0,0,1);
+        font-size:calc(var(--s) * .80); color:rgba(0,0,0,1);
         transform:translateY(.042em); filter:blur(.5px);
       }
 .orb.nb-official .rim{
@@ -18364,7 +18365,7 @@ html[data-variant="marble"] .orb .n-letter{
 .orb.fs-ball.surging .halo{ opacity:.8; }
 .orb.fs-ball .glyph::after{ display:none; }
 .orb.fs-ball .glyph svg{ width:52%; height:52%; }
-.orb.fs-ball .glyph .n-letter{ font-size:calc(var(--s) * .52); }
+.orb.fs-ball .glyph .n-letter{ font-size:calc(var(--s) * .80); }
 .orb').style.setProperty('--s','84px');
           row.appendChild(wrap(b, ch + (ch === 'S' ? ' · indigo' : '')));
         });
@@ -18414,7 +18415,7 @@ html[data-variant="marble"] .orb .n-letter{
              Letter stays .54em (bigger than harvested .50em) so it reads at 48px and 32px. */
       .orb.nb-official .n-letter{
         position:relative; z-index:1;
-        font-size:calc(var(--s) * .54);
+        font-size:calc(var(--s) * .80);
         background:
           repeating-linear-gradient(180deg, rgba(255,255,255,.18) 0px, rgba(255,255,255,0) 1px, rgba(20,22,28,.14) 1.5px, rgba(20,22,28,0) 2.5px),
           linear-gradient(112deg, transparent 30%, rgba(255,255,255,.50) 46%, rgba(255,255,255,.08) 58%, transparent 74%),
@@ -18430,7 +18431,7 @@ html[data-variant="marble"] .orb .n-letter{
         content:"N"; position:absolute; inset:0; z-index:0;
         display:grid; place-items:center; pointer-events:none;
         font-family:"Marcellus", Georgia, serif; font-weight:400; line-height:1;
-        font-size:calc(var(--s) * .54); color:rgba(0,0,0,1);
+        font-size:calc(var(--s) * .80); color:rgba(0,0,0,1);
         transform:translateY(.042em); filter:blur(.5px);
       }
       /* (6) CHECKERED RING — BLACK ALUMINUM, REAL. The harvested checker is bright
@@ -20388,7 +20389,7 @@ try{
 .r39-composer{width:100%;box-sizing:border-box;background:#050607;color:#fff;
   border:2px solid rgba(255,255,255,.6);border-radius:14px;padding:14px;
   font-family:Marcellus,serif;font-size:17px;line-height:1.5;min-height:96px;resize:vertical;}
-.r39-composer:focus{outline:none;border-color:#8e24aa;box-shadow:0 0 14px rgba(142,36,170,.55);}
+.r39-composer:focus{outline:none;border-color:#ffffff;box-shadow:0 0 14px rgba(255,255,255,.55);}
 .r39-saved{color:#fff;font-size:17px;margin-top:12px;}
 .r39-match{margin-top:20px;padding-top:16px;border-top:1px solid rgba(255,255,255,.25);}
 .r39-match h3{margin-top:0;}
@@ -21825,7 +21826,7 @@ button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]
 .orb .glyph svg{ width:100%; height:100%; display:block; }
 .orb .n-letter{
         font-family:"Marcellus", Georgia, serif; font-weight:400; line-height:1;
-        font-size:calc(var(--s) * .50);
+        font-size:calc(var(--s) * .80);
         background:
           repeating-linear-gradient(180deg, rgba(255,255,255,.20) 0px, rgba(255,255,255,0) 1px, rgba(20,22,28,.14) 1.5px, rgba(20,22,28,0) 2.5px),
           linear-gradient(112deg, transparent 30%, rgba(255,255,255,.55) 46%, rgba(255,255,255,.08) 58%, transparent 74%),
@@ -21951,7 +21952,7 @@ button.orb, .orb-btn{ cursor:pointer; border:none; background:none; padding:0; f
       }
 .orb.nb-official .n-letter{
         position:relative; z-index:1;
-        font-size:calc(var(--s) * .54);
+        font-size:calc(var(--s) * .80);
         background:
           repeating-linear-gradient(180deg, rgba(255,255,255,.18) 0px, rgba(255,255,255,0) 1px, rgba(20,22,28,.14) 1.5px, rgba(20,22,28,0) 2.5px),
           linear-gradient(112deg, transparent 30%, rgba(255,255,255,.50) 46%, rgba(255,255,255,.08) 58%, transparent 74%),
@@ -21967,7 +21968,7 @@ button.orb, .orb-btn{ cursor:pointer; border:none; background:none; padding:0; f
         content:"N"; position:absolute; inset:0; z-index:0;
         display:grid; place-items:center; pointer-events:none;
         font-family:"Marcellus", Georgia, serif; font-weight:400; line-height:1;
-        font-size:calc(var(--s) * .54); color:rgba(0,0,0,1);
+        font-size:calc(var(--s) * .80); color:rgba(0,0,0,1);
         transform:translateY(.042em); filter:blur(.5px);
       }
 .orb.nb-official .rim{
@@ -23020,7 +23021,7 @@ document.addEventListener('click', function(ev){
 
 /* ── U7 · DM CARD ORB — the Set's person-card orb size, verbatim:
    .person .who .orb { --s:48px } (Code Set, people scope). ── */
-.person.peoplescope .who .orb.nb-official{--s:48px}
+.person.peoplescope .who .orb.nb-official{--s:84px}
 
 /* ── U3 · COVER ORB SUPPORT — the spinning jewel ring (.ph-av-orb, 6s)
    and the wrap's own dashed counter-ring come OFF: the Official N orb
@@ -23929,6 +23930,37 @@ function miniBalls(){
     j.style.setProperty('--jc', ic); if(icg) j.style.setProperty('--jcg', icg);
     j.appendChild(svg); sc.appendChild(j); w.appendChild(sc); ico.appendChild(w);
   });
+  c18PillGuard();
+}
+/* C18 2026-12-05 — the Button Law guard for the menu pill row (Shawn):
+   a pill that cannot fit its name goes ICON ONLY, name on hover/press —
+   never a crushed or clipped label. */
+function c18PillGuard(){
+  document.querySelectorAll('.up-actions .up-act').forEach(function(b){
+    if(!b.offsetParent) return;
+    var lbl=[].slice.call(b.childNodes).filter(function(n){return n.nodeType===3;}).map(function(n){return n.textContent.trim();}).join(' ');
+    if(lbl){ if(!b.getAttribute('title')) b.setAttribute('title', lbl); if(!b.getAttribute('aria-label')) b.setAttribute('aria-label', lbl); }
+    b.classList.remove('c18-icon-only');
+    var spill = b.scrollWidth > b.clientWidth + 1;
+    var ico = b.querySelector('.hub-ico');
+    if(ico){ var ir=ico.getBoundingClientRect(), br=b.getBoundingClientRect();
+      if(ir.left < br.left - 1 || ir.right > br.right + 1) spill = true; }
+    if(spill) b.classList.add('c18-icon-only');
+  });
+}
+window.addEventListener('resize', function(){ clearTimeout(window.__c18pgT); window.__c18pgT = setTimeout(c18PillGuard, 180); });
+if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ setTimeout(c18PillGuard, 60); });
+window.addEventListener('load', function(){ setTimeout(c18PillGuard, 400); });
+/* the head re-renders itself as the page assembles — re-run the guard
+   whenever fresh pill-row nodes land, so a late render is dressed too */
+if(window.MutationObserver && !window.__c18pgObs){
+  window.__c18pgObs = new MutationObserver(function(muts){
+    for(var i=0;i<muts.length;i++){ var m=muts[i];
+      for(var j=0;j<m.addedNodes.length;j++){ var n=m.addedNodes[j];
+        if(n.nodeType===1 && ((n.classList && n.classList.contains('up-act')) || (n.querySelector && n.querySelector('.up-act')))){
+          clearTimeout(window.__c18pgT2); window.__c18pgT2=setTimeout(c18PillGuard, 250); return; } } }
+  });
+  if(document.body) window.__c18pgObs.observe(document.body, {childList:true, subtree:true});
 }
 
 /* ── J2 · the real Official N beside the name: the citizen's OWN first
@@ -25584,7 +25616,7 @@ load(); wrapView(); watchOrb();
 .amd-board p{color:#fff;font-size:17px;line-height:1.5;margin:0 0 12px;}
 .amd-lbl{display:block;color:#fff;font-size:17px;margin:14px 0 6px;}
 .amd-in{width:100%;box-sizing:border-box;background:#050607;color:#fff;border:1.5px solid rgba(255,255,255,.45);border-radius:12px;padding:12px 14px;font:inherit;font-size:17px;line-height:1.45;}
-.amd-in:focus{outline:none;border-color:#8e24aa;box-shadow:0 0 14px rgba(142,36,170,.5);}
+.amd-in:focus{outline:none;border-color:#ffffff;box-shadow:0 0 14px rgba(255,255,255,.5);}
 textarea.amd-in{min-height:110px;resize:vertical;}
 select.amd-in{appearance:none;}
 .amd-btn{display:inline-block;background:#050607;color:#fff;border:2px solid #8e24aa;border-radius:999px;padding:12px 22px;font-family:Marcellus,serif;font-size:19px;cursor:pointer;box-shadow:0 0 14px rgba(142,36,170,.45),0 6px 16px rgba(0,0,0,.55);transition:transform .25s ease,box-shadow .25s ease;text-decoration:none;}
@@ -26222,8 +26254,8 @@ document.addEventListener('click', function(ev){
   if(['post','note-cal','project','create-world','story','page'].indexOf(k)===-1) return;
   ev.preventDefault(); ev.stopPropagation();
   if(window.hubClosePlusMenus) window.hubClosePlusMenus();
-  if(k==='post') openPost();
-  else if(k==='note-cal') openNote();
+  if(k==='post'){ window.location.href='https://mail.nayanet.app/#face=post'; }
+  else if(k==='note-cal'){ window.location.href='https://mail.nayanet.app/#face=note'; }
   else if(k==='project'){ window.location.href='https://project.nayanet.app/'; }
   else if(k==='create-world') openWorld();
   else if(k==='story') openStory();
@@ -26314,7 +26346,7 @@ setTimeout(boot, 2000);
 <style id="hub-restore-20261204-css">
 #phOrb.n-letter, #phOrb .n-letter{
         position:relative; z-index:1;
-        font-size:calc(var(--s) * .54);
+        font-size:calc(var(--s) * .80);
         background:
           repeating-linear-gradient(180deg, rgba(255,255,255,.18) 0px, rgba(255,255,255,0) 1px, rgba(20,22,28,.14) 1.5px, rgba(20,22,28,0) 2.5px),
           linear-gradient(112deg, transparent 30%, rgba(255,255,255,.50) 46%, rgba(255,255,255,.08) 58%, transparent 74%),
@@ -26341,10 +26373,16 @@ body .main-show .hero.hero-folded ~ .lens-tabs{top:0!important}
 #uhChooser .uh-ch-jewel .ball{width:36px;height:36px}
 .hub-restore-ghead{padding:8px 14px 2px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#9fb4cc}
 #uhChooser .r37-worldsub{padding-left:20px}
-#uhFeedBtn{width:44px!important;height:44px!important;min-width:44px!important;border-radius:50%!important;padding:0!important;display:inline-flex!important;align-items:center;justify-content:center;font-size:0!important}
+#uhFeedBtn{width:44px!important;height:44px!important;min-width:44px!important;border-radius:50%!important;padding:0!important;display:inline-flex!important;align-items:center;justify-content:center;font-size:0!important;gap:0!important}
 #uhFeedBtn .uh-feed-chev{display:none!important}
 #uhFeedBtn svg{width:22px;height:22px}
 #uhFeedBtn .ball{width:30px;height:30px}
+#uhFeedBtn .orb{position:absolute;inset:0;margin:auto}
+#uhFeedBtn .orb>*{grid-area:1/1}
+#uhFeedBtn .orb .sym-glyph{display:grid;place-items:center}
+#uhFeedBtn .orb .sym-glyph svg{position:absolute;left:50%;top:50%;translate:-50% -50%}
+#uhFeedBtn .orb svg{display:block}
+@media(min-width:641px){#uhFeedBtn .orb{--s:32px!important}}
 .powercast-topbtn{width:44px!important;height:44px!important;min-width:44px!important;border-radius:50%!important;padding:0!important;display:inline-flex!important;align-items:center;justify-content:center;font-size:0!important}
 .powercast-topbtn svg{width:22px;height:22px}
 [data-hub-menu-btn]{width:44px!important;height:44px!important;min-width:44px!important;border-radius:50%!important}
@@ -26410,6 +26448,47 @@ header.top .notif-light{order:5}
 .notif-bar .notif-seg .jewel{width:50px!important;height:50px!important}
 .notif-bar .notif-seg .jewel svg{width:58%!important;height:58%!important}
 }
+
+/* — HUB BAR · THE POWERCAST BALL (Shawn 20:36-20:40): the bar's four circles
+     take the PowerCast top-nine construction — black BALLS, not flat circles.
+     Middle = obsidian (the PowerCast eco face, harvested verbatim:
+     radial-gradient(circle at 35% 30%,#2a2a32,#0a0a0e 70%)); our own glyphs
+     stay, unchanged; each one's own ring + glow stays on the OUTSIDE.
+     PowerCast's own glow lands its final form (19:10): emerald #07925f,
+     the page's own green — purple retires. Phone width: circles 44->38px
+     (-13.6%, inside his 10-15%), one size, two-and-two unchanged. — */
+header.top [data-hub-menu-btn],header.top #uhFeedBtn,header.top .powercast-topbtn,header.top .notif-light{background:radial-gradient(circle at 35% 30%,#2a2a32,#0a0a0e 70%)!important}
+header.top .powercast-topbtn{border:1px solid rgba(255,255,255,.3)!important;box-shadow:0 10px 20px rgba(0,0,0,.8),0 0 20px rgba(7,146,95,.72),inset 0 1px 0 rgba(255,255,255,.25)!important}
+header.top #uhFeedBtn .ball,header.top [data-hub-menu-btn] .ball,header.top .notif-light .nl-ball{background:transparent!important;box-shadow:none!important}
+@media (max-width:640px){
+header.top [data-hub-menu-btn],header.top #uhFeedBtn,header.top .powercast-topbtn,header.top .notif-light,header.top > div:has(.powercast-topbtn){width:38px!important;height:38px!important;min-width:38px!important;min-height:38px!important}
+header.top #uhFeedBtn .ball{width:26px!important;height:26px!important;min-width:26px!important;min-height:26px!important}
+header.top .notif-light .nl-ball{width:27px!important;height:27px!important}
+}
+/* — Portal glyphs inside (Shawn 20:38): the master set's own artwork —
+     menu=list · feed=grid · powercast=video · notifications=mail — seated
+     at the portal's own stroke (1.8) and sized as one family. — */
+header.top [data-hub-menu-btn] svg,header.top #uhFeedBtn svg,header.top .powercast-topbtn svg,header.top .notif-light .nl-ball svg{width:25px!important;height:25px!important;stroke-width:1.8}
+@media (max-width:640px){
+header.top [data-hub-menu-btn] svg,header.top #uhFeedBtn svg,header.top .powercast-topbtn svg,header.top .notif-light .nl-ball svg{width:23px!important;height:23px!important}
+}
+header.top .notif-light .nl-ball{border:none!important}
+header.top .notif-light .nl-ball::before,header.top .notif-light .nl-ball::after{display:none!important}
+header.top .notif-light .nl-ball svg{position:relative;z-index:2}
+/* — POWERCAST MARK · FINAL FORM (Shawn 2026-12-05 08:27): the broadcast
+     emblem (mic capsule + the Hub's own broadcast arcs), large — 0.80 of
+     the ball — and dead centre; obsidian middle stands; the edge light
+     is PURPLE. His latest word supersedes the 19:10 emerald glow for
+     this ball; the emerald rule above is retired by this one. — */
+header.top .powercast-topbtn{border:1px solid rgba(142,36,170,.9)!important;box-shadow:0 10px 20px rgba(0,0,0,.8),0 0 20px rgba(142,36,170,.72),inset 0 1px 0 rgba(255,255,255,.25)!important;justify-content:center!important;align-items:center!important;gap:0!important}
+header.top .powercast-topbtn .orb{--s:35px;--glow:rgba(142,36,170,.6);width:35px!important;height:35px!important;margin:0!important;display:inline-flex!important;align-items:center;justify-content:center}
+header.top .powercast-topbtn .glyph{place-items:center!important}
+header.top .powercast-topbtn svg{position:absolute!important;left:50%;top:50%;transform:translate(-50%,-50%)}
+header.top .powercast-topbtn svg{width:35px!important;height:35px!important}
+@media (max-width:640px){
+header.top .powercast-topbtn .orb{--s:30px;width:30px!important;height:30px!important}
+header.top .powercast-topbtn svg{width:30px!important;height:30px!important}
+}
 </style>
 <script id="hub-restore-20261204">
 /* HUB RESTORE SEAM v2 (Shawn's eye-list, 2026-12-04). Every part below is
@@ -26418,7 +26497,7 @@ header.top .notif-light{order:5}
   'use strict';
   /* — the notification ball: r50's own construction, re-seated if a later
        unit clears it (observed live: present at +15s, gone at +35s) — */
-  var MAIL_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5l8.5 6 8.5-6"/></svg>';
+  var MAIL_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M4 7.5l8 6 8-6"/></svg>';
   function seatLight(){
     if (document.getElementById('notif-light')) return;
     var bar = document.querySelector('header.top.btnset') || document.querySelector('header.top');
@@ -26436,6 +26515,8 @@ header.top .notif-light{order:5}
   }
   function syncLight(){
     var nl = document.getElementById('notif-light'); if (!nl) return;
+    var nball = nl.querySelector('.nl-ball');
+    if (nball && !nball.querySelector('svg')) nball.innerHTML = MAIL_SVG;
     var seg = document.querySelector('.notif-seg[data-notif="mail"]');
     var n = 0;
     if (seg) { var m = (seg.textContent || '').match(/(\d+)/); if (m) n = parseInt(m[1], 10) || 0; }
@@ -26525,6 +26606,11 @@ header.top .notif-light{order:5}
       var ball = sidebarBall('Hub');
       if (ball) { fb.appendChild(ball); }
     }
+    var fsvg = fb.querySelector('svg');
+    if (fsvg && fsvg.getAttribute('data-portal-glyph') !== 'grid') {
+      fsvg.innerHTML = '<rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/>';
+      fsvg.setAttribute('data-portal-glyph', 'grid');
+    }
   }
 
   /* — Smart Tabs: hover names everywhere; ACTIVITY wears the bottom bar's
@@ -26558,13 +26644,14 @@ header.top .notif-light{order:5}
   }
 
 
-  /* — PowerCast wears a microphone (Shawn 17:52: the waves emblem read as
-       another notification). The button's own svg keeps its attrs; only its
-       paths are swapped, once. — */
+  /* — PowerCast wears the PORTAL's own Powercast glyph (Shawn 20:38: the
+       portal row is the master set — its video mark goes inside the bar).
+       This supersedes the 17:52 microphone for the bar button. The button's
+       own svg keeps its attrs; only its paths are swapped, once. — */
   function micPowercast(){
     var btn = document.querySelector('.powercast-topbtn'); if (!btn) return;
-    var svg = btn.querySelector('svg'); if (!svg || svg.getAttribute('data-mic') === '1') return;
-    svg.innerHTML = '<path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/><path d="M8 22h8"/>'; svg.setAttribute('data-mic', '1');
+    var svg = btn.querySelector('svg'); if (!svg || svg.getAttribute('data-pcmark') === '1') return;
+    svg.innerHTML = '<rect x="10.6" y="8" width="2.8" height="8" rx="1.4" fill="#fff" stroke="none"/><path d="M8.8 8.8a4.6 4.6 0 0 0 0 6.4M15.2 8.8a4.6 4.6 0 0 1 0 6.4M6.2 6.2a8.4 8.4 0 0 0 0 11.6M17.8 6.2a8.4 8.4 0 0 1 0 11.6"/>'; svg.setAttribute('data-pcmark', '1');
   }
   /* — Bottom-bar destinations, Shawn's 17:07 ruling: CONNECT opens the
        Like Minds bar; ECOSYSTEM pulls up to the Smart Tabs. Capture-phase
