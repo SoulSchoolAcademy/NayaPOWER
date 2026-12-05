@@ -1865,48 +1865,600 @@ body{background:#010102;font-family:"Marcellus",Georgia,serif;color:#fff}
 .lc-mp-row:hover{transform:translateY(-2px)}
 .lc-mp-row[aria-pressed="true"]{border-color:#d4a017;box-shadow:0 0 14px rgba(212,160,23,.45)}
 .lc-main{display:flex;flex-direction:column;flex:1 1 auto;min-width:0;min-height:0}
-.lc-rail{display:none}
-#btn-rail{position:relative;flex:none}
+
+#btn-cats{position:relative;flex:none}
 .lc-badge{position:absolute;top:-2px;right:-2px;min-width:20px;height:20px;border-radius:999px;background:#c62828;color:#fff;font-size:17px;line-height:20px;text-align:center;padding:0 5px;box-shadow:0 4px 8px rgba(0,0,0,.7);z-index:2}
-.lc-railn{margin-left:auto;display:inline-flex;gap:2px;align-items:center}
-.lc-railrow[aria-pressed="true"]{border-color:#fff;box-shadow:0 0 14px rgba(255,255,255,.28)}
-.lc-rail-lab{font-size:17px;letter-spacing:.08em;margin:14px 2px 8px;color:#fff}
+
+
+
 .lc-inbox{cursor:pointer}
 .lc-inbox.unread{border-color:rgba(198,40,40,.6)}
-@media (max-width:1023px){
- .lc-rail{display:flex;flex-direction:column;position:absolute;top:0;left:0;bottom:0;width:min(300px,82%);z-index:40;padding:14px;transform:translateX(-106%);transition:transform .35s ease;background:linear-gradient(135deg,rgba(255,255,255,.05) 0%,rgba(255,255,255,.01) 34%,transparent 56%,rgba(0,0,0,.42) 100%),repeating-linear-gradient(45deg,rgba(255,255,255,.035) 0 1px,transparent 1px 6px),#08080a;box-shadow:24px 0 48px rgba(0,0,0,.65);overflow-y:auto}
- .lc-rail.on{transform:none}
-}
-@media (min-width:1024px){
- .lc-app{max-width:none;width:100%;margin:0;flex-direction:row}
- .lc-rail{display:flex;flex-direction:column;flex:1 1 0;min-width:0;padding:18px 14px;overflow-y:auto;border-right:1.5px solid rgba(255,255,255,.12);background:linear-gradient(135deg,rgba(255,255,255,.05) 0%,rgba(255,255,255,.01) 34%,transparent 56%,rgba(0,0,0,.42) 100%),repeating-linear-gradient(45deg,rgba(255,255,255,.035) 0 1px,transparent 1px 6px),#08080a}
- .lc-main{flex:2 1 0}
- #btn-rail{display:none}
- .lc-rail-x{display:none}
- .lc-panel.on{position:relative;inset:auto;flex:1 1 0;min-width:280px;border-left:1.5px solid rgba(255,255,255,.12)}
-}
-@media (max-width:1023px){
- .lc-panel{left:auto;right:0;width:min(400px,94%);transform:translateX(106%);transition:transform .35s ease,visibility .35s;display:flex;visibility:hidden}
+@media (min-width:1024px){ .lc-app{max-width:none;width:100%;margin:0} }
+.lc-panel{left:auto;right:0;width:min(400px,94%);transform:translateX(106%);transition:transform .35s ease,visibility .35s;display:flex;visibility:hidden}
  .lc-panel.on{transform:none;visibility:visible}
-}
-.lc-tabs{display:flex;gap:8px;padding:10px 16px 2px;flex-wrap:nowrap;overflow-x:auto}
-.lc-tab{display:inline-flex;align-items:center;gap:9px;height:48px;flex:none;padding:0 16px 0 10px;border-radius:999px;background:linear-gradient(180deg,#171720,#0f0f15 55%,#020203);border:1.5px solid rgba(255,255,255,.2);box-shadow:0 10px 18px rgba(0,0,0,.85);color:#fff;font-family:inherit;font-size:17px;cursor:pointer;transition:transform .3s,box-shadow .3s}
-.lc-tab:hover{transform:translateY(-2px);box-shadow:0 14px 24px rgba(0,0,0,.85),0 0 14px rgba(255,255,255,.22)}
+
+
+
+
 .btnset .orb .n-letter{font-size:calc(var(--s)*.8)}
 .btnset .orb.nb-official .n-letter{font-size:calc(var(--s)*.8)}
 .btnset .orb.fs-ball .glyph .n-letter{font-size:calc(var(--s)*.8)}
-.lc-pcard{border-radius:16px;padding:12px 14px;margin:0 0 10px;background:linear-gradient(135deg,rgba(255,255,255,.06) 0%,rgba(255,255,255,.012) 34%,transparent 56%,rgba(0,0,0,.42) 100%),#101013;border:1px solid rgba(255,255,255,.12);text-align:center;cursor:pointer;transition:transform .3s,box-shadow .3s}
-.lc-pcard:hover{transform:translateY(-2px);box-shadow:0 14px 24px rgba(0,0,0,.85)}
-.lc-pcard-top{display:flex;align-items:flex-start;justify-content:space-between}
-.lc-pcard-match{display:inline-flex;align-items:center;gap:2px}
-.lc-pcard .alias{font-size:25px;letter-spacing:.05em;margin:4px 0 0}
-.lc-pcard .real{font-size:19px;margin:2px 0}
-.lc-pcard .from{font-size:17px;margin:2px 0 8px}
-.lc-pcard .lc-balls{margin:8px 0 2px}
+
+
+
+
+
+
+
+
 @media (min-height:601px){html,body{height:100dvh;overflow:hidden}}
 .lc-composer{max-height:44dvh;overflow-y:auto}
-.lc-tab{min-width:0}
-@media (max-width:560px){ .lc-tabs{gap:6px;padding:8px 10px} .lc-tab{flex:1 1 0;min-width:0;height:56px;padding:5px 4px;gap:6px} .lc-tab .orb{--s:24px} .lc-tab .tx{min-width:0;white-space:normal;line-height:1.12} }
+
+
+
+
+</style>
+<style id="lc-harvest-css">
+/* The harvested cascades (folders + Like Minds) and their named seat retargets live in their own style element: appended inside the module style they were swallowed by its tail media block (proven via CSSOM, stage 6). Bytes and order unchanged. */
+/* RW5: the module style tail above sits inside an unclosed @media (max-width:640px) block (the browser auto-closes it at the end of the style element). It closes HERE so the harvested cascades below live at top level, all widths. */
+}
+/* ===== HARVEST: the real mail folder pills (candidate20, byte-for-byte cascade; see harvest-folders/MANIFEST.md) ===== */
+/* ============================================================
+   HARVEST — .ml-folder complete CSS cascade, candidate20.html
+   Every block below is copied VERBATIM from the source, in source
+   order. Only the provenance header above each block is added.
+   The file is an accumulated build: later blocks override earlier
+   ones. Effective final values are computed in MANIFEST.md.
+   ============================================================ */
+
+/* ---- B01 — container: .ml-rail base (folder rail) | lines 38-42 | bytes 1890-2262 ---- */
+.mail-stage .ml-rail{ display:flex; flex-direction:column; gap:4px;
+  border:1px solid rgba(255,255,255,.08); border-radius:20px; padding:6px 12px;
+  background:linear-gradient(180deg, rgba(22,26,40,.72), rgba(10,12,20,.62));
+  -webkit-backdrop-filter:blur(20px); backdrop-filter:blur(20px);
+  box-shadow:0 10px 36px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.06); }
+
+/* ---- B02 — .ml-folder BASE rule | lines 43-52 | bytes 2263-2861 ---- */
+.mail-stage .ml-folder{ --fc:#0f52ba; --fcl:#0f52ba;
+  display:flex; align-items:center; gap:8px;
+  padding:3px 12px; overflow:hidden;box-sizing:border-box;border-radius:14px; width:100%; text-align:left; white-space:nowrap;
+  font-size:17px; font-weight:700; letter-spacing:.02em; line-height:1.25;
+  cursor:pointer; font-family:inherit; color:#ffffff;
+  background:#050607;
+  border:1px solid rgba(255,255,255,.09);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06), 0 2px 8px rgba(0,0,0,.4);
+  transition:border-color .25s, box-shadow .3s, color .25s;
+  -webkit-tap-highlight-color:transparent; }
+
+/* ---- B03 — .ml-ficon base (20px, colour-mixed glyph, glow) | lines 53-56 | bytes 2862-3100 ---- */
+.mail-stage .ml-folder .ml-ficon{ width:20px; height:20px; flex:none;
+  color:color-mix(in srgb, var(--fc) 62%, #ffffff);
+  filter:drop-shadow(0 0 5px color-mix(in srgb, var(--fc) 55%, transparent));
+  transition:filter .3s, color .25s; }
+
+/* ---- B04 — .ml-ficon svg base | lines 57-57 | bytes 3101-3180 ---- */
+.mail-stage .ml-folder .ml-ficon svg{ width:100%; height:100%; display:block; }
+
+/* ---- B05 — .ml-fname base | lines 58-58 | bytes 3181-3305 ---- */
+.mail-stage .ml-folder .ml-fname{ flex:1 1 auto; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:normal; }
+
+/* ---- B06 — .ml-folder :hover / :focus-visible | lines 59-62 | bytes 3306-3549 ---- */
+.mail-stage .ml-folder:hover, .mail-stage .ml-folder:focus-visible{ outline:none;
+  border-color:color-mix(in srgb, var(--fc) 55%, transparent);
+  background:#050607;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07), 0 0 16px -4px var(--fc); }
+
+/* ---- B07 — :hover/:focus-visible .ml-ficon | lines 63-63 | bytes 3550-3732 ---- */
+.mail-stage .ml-folder:hover .ml-ficon, .mail-stage .ml-folder:focus-visible .ml-ficon{ color:var(--fc); filter:drop-shadow(0 0 8px color-mix(in srgb, var(--fc) 70%, transparent)); }
+
+/* ---- B08 — .ml-folder.on (active) + .on .ml-ficon | lines 64-68 | bytes 3733-4161 ---- */
+.mail-stage .ml-folder.on{ border-color:var(--fc); color:var(--fcl);
+  text-shadow:0 0 10px color-mix(in srgb, var(--fc) 80%, transparent);
+  background:#050607;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.1), 0 0 20px -4px var(--fc), 0 0 4px 0 color-mix(in srgb, var(--fc) 75%, transparent); }
+.mail-stage .ml-folder.on .ml-ficon{ color:var(--fc); filter:drop-shadow(0 0 10px color-mix(in srgb, var(--fc) 85%, transparent)); }
+
+/* ---- B09 — .on .ml-badge (note: selector has NO .mail-stage prefix in source) | lines 69-70 | bytes 4162-4387 ---- */
+.ml-folder.on .ml-badge{ color:#fff; background:#050607; border-color:color-mix(in srgb, var(--fc) 70%, transparent);
+  box-shadow:0 0 10px -2px var(--fc), inset 0 1px 0 rgba(255,255,255,.12); text-shadow:0 0 8px var(--fc); }
+
+/* ---- B10 — .ml-badge base (the count element) | lines 99-104 | bytes 7940-8368 ---- */
+.mail-stage .ml-badge{ margin-left:4px; flex:none; min-width:20px; height:20px; padding:0 7px; border-radius:99px;
+  display:inline-flex; align-items:center; justify-content:center;
+  font-size:17px; font-weight:800; letter-spacing:.04em; line-height:1; color:#ffffff;
+  background:#050607;
+  border:1px solid rgba(255,255,255,.16);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.1), 0 1px 4px rgba(0,0,0,.35); text-shadow:none; }
+
+/* ---- B11 — @media (max-width:760px) responsive block containing .ml-rail + .ml-folder (whole block, verbatim) | lines 241-249 | bytes 17071-17520 ---- */
+@media(max-width:760px){
+  .mail-stage{ padding:28px 16px calc(216px + env(safe-area-inset-bottom,0px)); }
+  .mail-stage .ml-panes{ grid-template-columns:1fr; }
+  .mail-stage .ml-rail{ flex-direction:row; overflow-x:auto; }
+  .mail-stage .ml-folder{ flex:1 0 190px; white-space:nowrap; }
+  .mail-stage .ml-list{ max-height:320px; }
+  .mail-stage .ml-read{ max-height:none; padding:24px 20px; }
+  .mail-stage .ml-compose{ bottom:18px; right:18px; }
+}
+
+/* ---- B12 — @media (prefers-reduced-motion: reduce) block containing .ml-folder (whole block, verbatim) | lines 280-285 | bytes 19164-19422 ---- */
+@media (prefers-reduced-motion: reduce){
+  .ml-compose-top::before{ animation:none; display:none; }
+  .ml-compose-top, .ml-compose-top .ml-plus{ transition:none; }
+  .ml-folder, .ml-folder .ml-ficon{ transition:none; }
+  .ml-folder:hover{ transform:none; }
+}
+
+/* ---- B13 — :active press rule (one long line; .ml-folder:active is one selector in the list) | lines 2775-2775 | bytes 294401-294693 ---- */
+.nm-toggle-btn:active,.nm-btn:active,.nm-mic:active,.nm-act:active,.nm-person:active,.nm-conv:active,.nm-bubble:active,.nm-react:active,.nm-keep:active,.nm-chip:active,.nm-space:active,.ml-thread:active,.ml-folder:active,.ml-qa-item:active{transform:scale(.97);transition:transform .1s ease;}
+
+/* ---- B14 — .ml-rail padding-top/bottom override (unscoped selector — see MANIFEST specificity note) | lines 2989-2989 | bytes 309567-309612 ---- */
+.ml-rail{padding-top:2px;padding-bottom:2px;}
+
+/* ---- B15 — .ml-rail padding-top/bottom override, pass 3 (unscoped) | lines 2998-2998 | bytes 310013-310058 ---- */
+.ml-rail{padding-top:1px;padding-bottom:1px;}
+
+/* ---- B16 — @media (min-width:761px): .ml-rail gap override (block also resizes .ml-panes / .ml-qa) | lines 3047-3052 | bytes 312985-313163 ---- */
+@media (min-width:761px){
+  .mail-stage .ml-panes{grid-template-columns:244px 340px 1fr;}
+  .mail-stage .ml-rail{gap:2px;}
+  .ml-qa{gap:4px;}
+  .ml-qa-label{margin-bottom:2px;}
+}
+
+/* ---- B17 — .ml-rail gap/padding, LOOK10 block (unscoped selector) | lines 3119-3119 | bytes 321492-321523 ---- */
+.ml-rail{gap:8px;padding:12px;}
+
+/* ---- B18 — .ml-ficon jewel-medallion disc, LOOK12 (32px orb, gradient, own-colour rim) | lines 3162-3163 | bytes 325406-325803 ---- */
+.mail-stage .ml-folder .ml-ficon{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#141419 0%,#050607 50%,#141419 100%);border:1.5px solid var(--fc,#0f52ba);box-shadow:0 6px 16px rgba(0,0,0,.55),0 0 14px -4px var(--fc,#0f52ba),inset 0 1px 0 rgba(255,255,255,.14);color:#ffffff;}
+.mail-stage .ml-folder .ml-ficon svg{width:18px;height:18px;}
+
+/* ---- B19 — .ml-folder box-shadow override (own-colour glow, restrained) | lines 5010-5010 | bytes 546771-546916 ---- */
+.mail-stage .ml-folder{box-shadow:inset 0 1px 0 rgba(255,255,255,.12), 0 8px 18px rgba(0,0,0,.5), 0 0 12px -6px var(--fc, rgba(255,255,255,.3));}
+
+/* ---- B20 — '9. MAIL FOLDERS' (2026-11-25): folder padding/min-height/radius, radial orb .ml-ficon, .on white-ring, .on .ml-fname, .on .ml-badge (comment included verbatim) | lines 5015-5029 | bytes 547314-548796 ---- */
+/* --- 9. MAIL FOLDERS (2026-11-25 09:12, from his screenshot) ---
+   The folder icon is already a 32px orb in v14's later rule — but the
+   box was only 3px of padding around it, so the orb + its glow oversized
+   the box. His lean: the outside box a little bigger. Box grows to
+   12px padding (56px tall); the 32px orb now sits inside with clearance
+   for its glow. Icons stay 32px.
+   Active folder: NO color fill inside, NO colored text — text and box
+   stay white; the highlight is a WHITE RING AROUND the outside of the
+   box (outline + restrained own-color outer glow), never a fill. */
+.mail-stage .ml-folder{padding:14px 18px;min-height:60px;border-radius:16px;}
+.mail-stage .ml-folder .ml-ficon{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(130% 130% at 30% 22%, #2b2b35 0%, #0d0d12 55%, #050607 100%);border:1.5px solid var(--fc, #0f52ba);color:#ffffff;box-shadow:inset 0 2px 0 rgba(255,255,255,.4), inset 0 -6px 12px rgba(0,0,0,.7), 0 6px 16px rgba(0,0,0,.55), 0 0 14px -6px var(--fc, #0f52ba);}
+.mail-stage .ml-folder .ml-ficon svg{width:18px;height:18px;}
+.mail-stage .ml-folder.on{color:#ffffff;background:#050607;border-color:var(--fc);outline:2px solid #ffffff;outline-offset:3px;box-shadow:inset 0 1px 0 rgba(255,255,255,.1), 0 8px 18px rgba(0,0,0,.55), 0 0 16px -6px var(--fc);}
+.mail-stage .ml-folder.on .ml-fname{color:#ffffff;}
+.mail-stage .ml-folder.on .ml-badge{color:#ffffff;background:#050607;}
+
+/* ---- B21 — '10. FOLDERS + COMPOSE, ELABORATION': text never lights (all states white), :hover white outline, .ml-ficon dual-flow ::before/::after + keyframes + reduced-motion (comment included verbatim) | lines 5033-5065 | bytes 549177-551783 ---- */
+/* --- 10. FOLDERS + COMPOSE, ELABORATION (2026-11-25 09:13) ---
+   Same treatment for all six folders. THE TEXT NEVER LIGHTS UP —
+   it stays white in every state (rest, hover, active); the BOX is
+   what lights up, around the OUTSIDE only. The icon is a dual-flow
+   orb: a flow of energy inside AND a flow outside, like the DMs and
+   the orbs. Zero flatness. Compose gets the the red N effect effect.
+   MAIL IS BLUE, MESSAGES IS PURPLE: the Mail toggle ball is the
+   richest elegant blue with gloss obsidian black inside — many balls
+   inside, all the way through (layered radial orbs); the Messenger
+   ball the same treatment in purple. */
+.mail-stage .ml-folder, .mail-stage .ml-folder.on, .mail-stage .ml-folder:hover, .mail-stage .ml-folder:focus-visible{color:#ffffff;}
+.mail-stage .ml-folder .ml-fname{color:#ffffff;text-shadow:none;}
+.mail-stage .ml-folder:hover{border-color:var(--fc);outline:2px solid rgba(255,255,255,.65);outline-offset:3px;box-shadow:inset 0 1px 0 rgba(255,255,255,.1), 0 10px 22px rgba(0,0,0,.55), 0 0 20px -6px var(--fc);}
+.mail-stage .ml-folder .ml-ficon{position:relative;overflow:visible;animation:none;}
+/* Dual flow: inner ring flowing inside the orb, outer ring flowing
+   around the outside. Conic-gradient arcs on a 2px ring mask, slow
+   rotation only (8s inner, 12s outer, opposite directions). */
+.mail-stage .ml-folder .ml-ficon::before{content:"";position:absolute;inset:4px;border-radius:50%;pointer-events:none;
+  background:conic-gradient(from 180deg, transparent 0 55%, rgba(255,255,255,.95) 78%, var(--fc, #0f52ba) 90%, transparent 100%);
+  -webkit-mask:radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1px));
+  mask:radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1px));
+  animation:nm-flow-in 8s linear infinite;}
+.mail-stage .ml-folder .ml-ficon::after{content:"";position:absolute;inset:-6px;border-radius:50%;pointer-events:none;
+  background:conic-gradient(from 0deg, transparent 0 62%, var(--fc, #0f52ba) 82%, #ffffff 92%, transparent 100%);
+  -webkit-mask:radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1px));
+  mask:radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1px));
+  animation:nm-flow-out 12s linear infinite reverse;}
+@keyframes nm-flow-in{to{transform:rotate(360deg);}}
+@keyframes nm-flow-out{to{transform:rotate(360deg);}}
+@media (prefers-reduced-motion: reduce){
+  .mail-stage .ml-folder .ml-ficon::before,.mail-stage .ml-folder .ml-ficon::after{animation:none;}
+  .ml-compose-top::after{animation:none;}
+}
+
+/* ---- B22 — '12. PILL COMPOSITION': THE final pill geometry — border-radius:999px, border:2px solid var(--fc) (comment included verbatim) | lines 5111-5122 | bytes 555685-556583 ---- */
+/* --- 12. PILL COMPOSITION — FOURTH INSIDE FIRST (2026-11-25 09:21) ---
+   The side buttons are built like aaa_1 (wide obsidian pill, glowing
+   rim in its own color) with aaa_11111's circular orb INSIDE at the
+   LEFT — orb glow color aligned to the pill's rim color. Rounded-
+   square icons (aaa_2 / aaa_icons_bar) stay the style for standalone
+   square icon buttons only — no square icon ever goes inside a pill.
+   On this page there is no standalone square icon button to restyle
+   (corner pluses are round by his word; rail action buttons are
+   already circular orbs; the bottom bar is the Hub's, untouched). */
+.mail-stage .ml-folder{border-radius:999px;border:2px solid var(--fc);box-shadow:inset 0 1px 0 rgba(255,255,255,.1), 0 8px 18px rgba(0,0,0,.5), 0 0 16px -6px var(--fc);}
+.mail-stage .ml-folder.on{text-shadow:none;}
+.mail-stage .ml-folder.on .ml-badge{text-shadow:none;}
+
+/* ---- B23 — .ml-fname font-family override (part of a selector list) | lines 5371-5373 | bytes 575234-575452 ---- */
+.nm-toggle-btn, .nm-dial-btn, .nm-react, .nm-keep, .nm-chip, .nm-space, .nm-btn,
+.mail-stage .ml-folder .ml-fname, .mail-stage .ml-qa-item, .smart-tab b, .nm-side-hub, .nm-side-create{
+  font-family:var(--mm-font-ui);}
+
+/* ---- B24 — @media (min-width:641px) D2 (whole block, verbatim): .ml-folder padding:8px 18px; min-height:52px is line 5559 | lines 5550-5561 | bytes 587340-587957 ---- */
+/* --- D2: desktop — tabs + band a touch tighter, folders shorter --- */
+@media (min-width:641px){
+  #mmTabsHost{margin-bottom:10px;}
+  #mmTabsHost .smart-tabs{padding:4px 12px 8px;}
+  #mmTabsHost .smart-tab{padding:12px 22px;min-height:56px;}
+  .ov-second-row{padding:10px 16px;margin-bottom:14px;}
+  .ov-second-row .ml-qa-item,.ov-second-row .ml-compose-top{min-height:56px;padding:10px 16px;}
+  /* Mail folders: 66px -> ~52px each (padding 14 -> 8, icon stays
+     32px). Six folders save ~84px, so DRAFTS clears the dock. */
+  .mail-stage .ml-folder{padding:8px 18px;min-height:52px;}
+  .nm-msg{margin-top:0;}
+}
+
+/* ---- B25 — @media (max-width:760px) N1 (whole block, verbatim): phone rail wraps; .ml-folder becomes a centred column tile; .ml-fname / .ml-badge adjustments | lines 5606-5612 | bytes 590624-591131 ---- */
+/* --- N1: phone folder strip wraps instead of clipping mid-word --- */
+@media (max-width:760px){
+  .mail-stage .ml-rail{flex-wrap:wrap;overflow-x:visible;gap:8px;}
+  .mail-stage .ml-folder{flex:1 0 calc(50% - 4px);min-width:0;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:10px 8px;font-size:17px;text-align:center;min-height:0;}
+  .mail-stage .ml-folder .ml-fname{white-space:normal;line-height:1.25;text-align:center;}
+  .mail-stage .ml-folder .ml-badge{margin-left:0;}
+}
+
+/* ---- B26 — @media (min-width:641px) (whole block, verbatim): .ml-folder padding:6px 18px is line 5659 — later than B24 at the same specificity, so it wins on desktop padding | lines 5653-5669 | bytes 593424-594277 ---- */
+@media (min-width:641px){
+  #mmTabsHost{margin-bottom:6px;}
+  #mmTabsHost .smart-tab{padding:10px 20px;min-height:48px;}
+  .ov-second-row{padding:8px 16px;margin-bottom:8px;}
+  .ov-second-row .ml-qa-item,.ov-second-row .ml-compose-top{min-height:52px;padding:6px 14px;}
+  /* Mail folders: a little more clearance for DRAFTS (was exactly 711). */
+  .mail-stage .ml-folder{padding:6px 18px;}
+  /* Conv card: the preview's 30.6px line-height was the card's bulk.
+     17px on a 22px line keeps every word, loses the air, and lifts the
+     meta / jewel / tempo lines above the dock. */
+  .nm-conv{padding-top:12px;}
+  .nm-conv-prev{font-size:17px;line-height:22px;}
+  /* Second card's preview stays below the fold at scroll 0. */
+  .nm-conv{margin-bottom:64px;}
+  /* Thread bubble: a touch less padding, for the reacts row. */
+  .nm-bubble{padding:14px;}
+}
+
+/* ---- B27 — .ml-folder margin-bottom:12px !important; min-height:56px !important (with the two preceding section lines) | lines 6408-6411 | bytes 634495-634732 ---- */
+/* (5) Inbox / Unread chips and folder buttons: breathing room, no collisions. */
+.ml-filters{gap:16px !important;}
+.ml-fchip{padding:8px 20px !important;}
+.mail-stage .ml-folder{margin-bottom:12px !important;min-height:56px !important;}
+
+/* ---- B28 — badge suppression: .ml-badge{display:none!important} (with its section comment) | lines 9307-9308 | bytes 827304-827461 ---- */
+/* --- (3) NO DYNAMIC NUMBERS IN A BUTTON, EVER (JS removes the nodes too) --- */
+.ml-qcount,.ml-badge,.fx13-list-count,.nm-ob-badge{display:none!important;}
+
+/* ---- B29 — @media (max-width:640px) FINAL phone rule (folder/rail lines only; the media block continues with filter/search rules): rail flex-wrap + .ml-rail .ml-folder row pills, flex:1 1 46% | lines 14700-14704 | bytes 1346802-1347290 ---- */
+/* Phone width — folders stay Kit pills (D2); filter chips wrap, nothing clips (D8) */
+@media (max-width:640px){
+  .mail-stage .ml-rail{display:flex!important;flex-wrap:wrap;gap:8px;grid-template-columns:none!important}
+  .mail-stage .ml-rail{padding:6px}
+  .mail-stage .ml-rail .ml-folder{flex:1 1 46%;width:auto!important;min-height:52px;padding:8px 10px;border-radius:999px;flex-direction:row!important;justify-content:flex-start!important;text-align:left!important;letter-spacing:0}
+
+/* ---- B30 — .ml-rail depth/scroll: min-height:0 !important; overflow-y:auto !important (selector group with .ml-list/.ml-read) | lines 15374-15375 | bytes 1386972-1387160 ---- */
+.mail-stage .ml-panes{flex:1 1 auto !important;min-height:0 !important;}
+.mail-stage .ml-rail,.mail-stage .ml-list,.mail-stage .ml-read{min-height:0 !important;overflow-y:auto !important;}
+
+/* ---- B31 — FINAL .ml-rail background: graphite-board gradient stack !important (selector group; overrides B01 background) | lines 15629-15637 | bytes 1406149-1406900 ---- */
+.mail-stage .ml-rail,.mail-stage .ml-list,.mail-stage .ml-read,
+.mail-stage .nm-pane,.mail-stage #nmReader{
+  background:linear-gradient(180deg, #020203 0%, #050607 34px, rgba(5,6,7,.60) 58px, transparent 96px),
+    linear-gradient(135deg, rgba(255,255,255,.085) 0%, transparent 54%, rgba(0,0,0,.28) 100%),
+    repeating-linear-gradient(45deg, rgba(255,255,255,.058) 0 1px, transparent 1px 6px),
+    repeating-linear-gradient(135deg, rgba(255,255,255,.042) 0 1px, transparent 1px 6px),
+    repeating-linear-gradient(45deg, rgba(0,0,0,.29) 0 1px, transparent 1px 6px),
+    repeating-linear-gradient(135deg, rgba(0,0,0,.25) 0 1px, transparent 1px 6px),
+    linear-gradient(145deg,#383b41 0%,#2a2c30 28%,#202126 52%,#151619 78%,#0a0b0d 100%) !important;}
+
+
+
+/* RW7: folders.css ends inside its final @media (max-width:640px) block - the extraction cut the block mid-way (its continuation in candidate20 covers mail parts not harvested here). The block closes HERE, at the boundary of the harvested lines, so the retargets and the likeminds cascade below parse at top level. */
+}
+/* ===== RW RETARGETS (presentation of the home, never the part) =====
+   (a) Shawn's reference screenshot governs the rail's shape in this panel:
+       the harvested pills stack full-width, one per row. The pill buttons
+       themselves are byte-for-byte candidate20 (harvest-folders/). */
+#panel-cats .ml-rail{display:flex;flex-direction:column;flex-wrap:nowrap}
+#panel-cats .ml-folder{flex:none;width:100%}
+/* (b) phone: a summoned panel IS the screen (the elegant proof's panels
+       were full-stage); desktop keeps the side drawer. */
+@media (max-width:760px){ .lc-panel{left:0;right:0;width:auto} }
+
+/* ===== HARVEST: Connect with Like Minds (Hub restore-candidate15, live card family; harvest-likeminds/MANIFEST.md) ===== */
+/* L900 */
+.rail-people{margin:18px 0 0;display:flex;flex-direction:column;gap:8px;}
+/* L901 */
+.rail-people-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 6px 0;}
+/* L902 */
+.rail-people-head b{font-size:17px;letter-spacing:.18em;font-weight:800;color:#fff;}
+/* L903 */
+.hub-people-list{display:flex;flex-direction:column;gap:8px;}
+/* L904 */
+.hub-people-empty{margin:0;padding:4px 6px;color:#fff;font-size:17px;line-height:1.6;}
+/* L916 */
+.pc-rail-note{margin:0 0 12px;font-size:17px;line-height:1.5;color:#fff;}
+/* L917 */
+.hub-people-list{max-height:calc(100vh - 220px);overflow-y:auto;overflow-x:hidden;scrollbar-gutter:stable;display:flex;flex-direction:column;gap:10px;padding-right:2px;}
+/* L918 */
+.pc-rail-sec{margin:6px 0 0;font-size:17px;font-weight:900;letter-spacing:.18em;color:#fff;text-transform:uppercase;}
+/* L994 */
+#hubPeopleList .pc-act-btn{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;padding:0;background:linear-gradient(135deg,#07070b,#020203);border:1.5px solid var(--ac,#8e24aa);color:#fff;font-size:17px;line-height:1;text-shadow:0 1px 0 rgba(0,0,0,.6),0 0 8px rgba(255,255,255,.35);box-shadow:0 4px 10px rgba(0,0,0,.55),0 0 10px -2px var(--ac,#8e24aa);cursor:pointer;font-family:inherit;transition:transform .18s ease,box-shadow .3s ease;}
+/* L995 */
+#hubPeopleList .pc-act-btn:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(0,0,0,.55),0 0 18px -2px var(--ac,#8e24aa);}
+/* L996 */
+#hubPeopleList .pc-act-btn:active{transform:scale(.97);box-shadow:0 2px 6px rgba(0,0,0,.55),0 0 8px -2px var(--ac,#8e24aa);}
+/* L997 */
+#hubPeopleList .pc-act-btn:focus-visible{outline:2px solid var(--ac,#8e24aa);outline-offset:2px;}
+/* L1001 */
+@keyframes osOrbFlow{to{transform:rotate(360deg)}}
+/* L1004 */
+.hub-people-status{margin:0;padding:2px 6px;color:#fff;font-size:17px;line-height:1.5;}
+/* L1005 */
+.hub-people-status:empty{display:none;}
+/* L3122 */
+@keyframes sheen { to { background-position: 220% center; } }
+/* L3487 */
+@keyframes orb-spin { to { transform: rotate(360deg); } }
+/* L3488 */
+@keyframes orb-breathe { 0%,100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+/* L4042 */
+@keyframes jewel-flow{to{transform:rotate(360deg)}}
+/* L4494 */
+.pc-pct-block{display:inline-flex;align-items:center;gap:6px;flex:none;}
+/* L4498 */
+#hubPeopleList .pc-act-btn{width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important;font-size:19px!important;}
+/* L4552 */
+@keyframes jewel-flow{to{transform:rotate(360deg)}}
+/* L4617 */
+.gboard-note.gbscope::after,.gbscope .gboard-rboard::after,.gbscope .theme-board .rim-light{animation:none}
+/* L4689 */
+.theme-board.peoplescope{--c:#fff; --cg:rgba(255,255,255,.4); border-radius:16px; padding:20px 20px 14px; position:relative; isolation:isolate; overflow:hidden;
+    background:
+      linear-gradient(180deg, #020203 0%, #050607 34px, rgba(5,6,7,.60) 58px, transparent 96px),
+      linear-gradient(135deg, rgba(255,255,255,.085) 0%, transparent 54%, rgba(0,0,0,.28) 100%),
+      repeating-linear-gradient(45deg, rgba(255,255,255,.058) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(135deg, rgba(255,255,255,.042) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(45deg, rgba(0,0,0,.29) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(135deg, rgba(0,0,0,.25) 0 1px, transparent 1px 6px),
+      linear-gradient(145deg,#383b41 0%,#2a2c30 28%,#202126 52%,#151619 78%,#0a0b0d 100%);
+    background-size:auto,auto,12px 12px,12px 12px,12px 12px,12px 12px,auto;
+    border:1.5px solid color-mix(in srgb,var(--c) 72%, #fff 12%); box-shadow:0 14px 28px rgba(0,0,0,.82),0 0 24px var(--cg), inset 0 2px 0 rgba(255,255,255,.50), inset 0 3px 6px rgba(255,255,255,.08), inset 0 -1px 0 rgba(0,0,0,.85); transition:transform .3s ease, box-shadow .3s ease}
+/* L4700 */
+.theme-board.peoplescope::before{content:""; position:absolute; inset:0; z-index:0; border-radius:inherit; pointer-events:none; opacity:.48; mix-blend-mode:overlay; background-image:radial-gradient(rgba(255,255,255,.20) .55px, transparent .7px), radial-gradient(rgba(0,0,0,.72) .55px, transparent .7px); background-size:7px 7px, 11px 11px; background-position:0 0, 3px 5px}
+/* L4701 */
+.theme-board.peoplescope::after{content:""; position:absolute; inset:0; z-index:0; border-radius:inherit; pointer-events:none; background:linear-gradient(180deg, rgba(255,255,255,.20) 0, rgba(255,255,255,.03) 1px, transparent 3px), linear-gradient(112deg, transparent 0%, rgba(255,255,255,.055) 22%, transparent 40%), repeating-linear-gradient(45deg, rgba(255,255,255,.020) 0 1px, transparent 1px 6px), repeating-linear-gradient(135deg, rgba(0,0,0,.15) 0 1px, transparent 1px 6px); background-size:auto,auto,12px 12px,12px 12px}
+/* L4706 */
+.theme-board.peoplescope .rim-light{
+    position:absolute;inset:0;border-radius:inherit;padding:2px;pointer-events:none;z-index:2;
+    background:conic-gradient(from var(--a,0deg), transparent 0deg, transparent 64%, rgba(255,255,255,.30) 76%, rgba(255,255,255,.78) 84%, #ffffff 88%, rgba(255,255,255,.78) 92%, rgba(255,255,255,.30) 97%, transparent 99.5%);
+    -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);mask-composite:exclude;
+    opacity:.9;animation:chase 10s linear infinite;
+  }
+/* L4712 */
+.theme-board.peoplescope>*{position:relative; z-index:1}
+/* L4713 */
+.theme-board.peoplescope:hover{transform:translateY(-3px); box-shadow:0 18px 32px rgba(0,0,0,.85),0 0 38px var(--cg),0 0 64px var(--cg), inset 0 2px 0 rgba(255,255,255,.50), inset 0 -1px 0 rgba(0,0,0,.85)}
+/* L4714 */
+.peoplescope .jewel{--jc:#eda900; --jcg:rgba(237,169,0,.72); position:relative; flex:none; display:flex; align-items:center; justify-content:center; width:26px; height:26px; margin-top:1px; border-radius:50%; overflow:hidden; isolation:isolate; border:2.1px solid var(--jc); background:radial-gradient(circle at 38% 30%, color-mix(in srgb,var(--jc) 92%, #000 0%) 0%, color-mix(in srgb,var(--jc) 76%, #000 24%) 46%, color-mix(in srgb,var(--jc) 30%, #000 70%) 100%); box-shadow:0 6px 12px rgba(0,0,0,.72),0 2px 3px rgba(0,0,0,.5),0 0 0 1px color-mix(in srgb,var(--jc) 55%, transparent),0 0 16px var(--jcg); transition:transform .3s ease,box-shadow .3s ease}
+/* L4715 */
+.peoplescope .jewel::before{content:""; position:absolute; inset:-22%; z-index:0; border-radius:50%; background:conic-gradient(from 210deg, color-mix(in srgb,var(--jc) 58%, #000 42%), #0a0812 30%, color-mix(in srgb,var(--jc) 82%, #000 18%) 52%, #0a0812 74%, color-mix(in srgb,var(--jc) 58%, #000 42%)); animation:jewel-flow 10s linear infinite}
+/* L4716 */
+.peoplescope .jewel::after{content:""; position:absolute; inset:0; z-index:1; border-radius:50%; background:linear-gradient(135deg, color-mix(in srgb,var(--jc) 36%, transparent) 0%, transparent 48%), radial-gradient(circle at 72% 84%, rgba(0,0,0,.52) 0%, transparent 56%); box-shadow:inset -4px -5px 9px rgba(0,0,0,.68), inset 2px 3px 7px color-mix(in srgb,var(--jc) 42%, transparent)}
+/* L4718 */
+.peoplescope .jewel svg{position:relative;z-index:2;width:58%;height:58%;display:block;margin:auto;filter:drop-shadow(0 1px 2px rgba(0,0,0,.8))}
+/* L4719 */
+.peoplescope .jewel .jt{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;font-size:17px;font-weight:800;line-height:1;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.85)}
+/* L4722 */
+.peoplescope .jwrap{display:flex;align-items:center;justify-content:center;flex:none;width:26px;height:26px}
+/* L4723 */
+.peoplescope .jwrap .jscale{display:flex;align-items:center;justify-content:center;width:26px;height:26px}
+/* L4724 */
+.peoplescope .jwrap .jewel{display:flex}
+/* L4725 */
+.peoplescope .jwrap.s36{width:36px;height:36px}
+/* L4726 */
+.peoplescope .jwrap.s36 .jscale{transform:none}
+/* L4727 */
+.peoplescope .jwrap.s36 .jewel{width:36px;height:36px}
+/* L4728 */
+.peoplescope .jwrap.s42{width:42px;height:42px}
+/* L4729 */
+.peoplescope .jwrap.s42 .jewel{width:42px;height:42px}
+/* L4730 */
+.peoplescope .tiles{display:inline-flex; gap:7px; flex-wrap:wrap; vertical-align:middle}
+/* L4731 */
+.peoplescope .tile{--c:#fff; --cg:rgba(255,255,255,.5); display:inline-block; width:46px; border-radius:11px; overflow:hidden; background:linear-gradient(180deg,#171720,#0f0f15 55%,#020203); border:2px solid var(--c); box-shadow:0 10px 18px rgba(0,0,0,.85),0 0 20px var(--cg), inset 0 1px 0 rgba(255,255,255,.35)}
+/* L4732 */
+.peoplescope .tile .cap{display:block; height:9px; background:linear-gradient(180deg,var(--cap1),var(--c) 55%,var(--cap2))}
+/* L4733 */
+.peoplescope .tile .num{display:block; height:52px; line-height:52px; text-align:center; font-family:"Marcellus",Georgia,serif; font-size:30px; color:#fff; text-shadow:0 0 16px rgba(255,255,255,.4),0 2px 0 rgba(0,0,0,.9)}
+/* L4734 */
+.peoplescope .d0{--c:#fff;--cg:rgba(255,255,255,.5);--cap1:#fff;--cap2:#9a9aa0}
+/* L4735 */
+.peoplescope .d1{--c:#e0001a;--cg:rgba(224,0,26,.72);--cap1:#ff2438;--cap2:#6e000c}
+/* L4736 */
+.peoplescope .d2{--c:#f04e00;--cg:rgba(240,78,0,.72);--cap1:#ff7d1f;--cap2:#732400}
+/* L4737 */
+.peoplescope .d3{--c:#eda900;--cg:rgba(237,169,0,.72);--cap1:#ffc91f;--cap2:#755200}
+/* L4738 */
+.peoplescope .d4{--c:#009e57;--cg:rgba(0,158,87,.72);--cap1:#00cf74;--cap2:#004d2a}
+/* L4739 */
+.peoplescope .d6{--c:#001e8a;--cg:rgba(0,30,138,.72);--cap1:#2b5cff;--cap2:#000a3d}
+/* L4740 */
+.peoplescope .d7{--c:#5e166e;--cg:rgba(94,22,110,.72);--cap1:#704080;--cap2:#2a0a33}
+/* L4741 */
+.peoplescope .d8{--c:#501060;--cg:rgba(80,16,96,.72);--cap1:#602070;--cap2:#301040}
+/* L4742 */
+.person.peoplescope{display:flex;flex-direction:column;gap:10px;align-items:stretch;padding:14px 16px 12px}
+/* L4743 */
+.person .person-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+/* L4744 */
+.person .who{display:flex;align-items:center;gap:10px}
+/* L4745 */
+.person .who .orb{--s:60px;cursor:pointer}
+/* L4746 */
+.person .nm{display:block;text-align:center;font-size:24px;font-weight:800;color:#fff;letter-spacing:.04em;text-transform:capitalize;text-shadow:0 -1px 0 rgba(255,255,255,.40),0 1px 1px rgba(255,255,255,.13),0 3px 5px rgba(0,0,0,.92)}
+/* L4747 */
+.person .pct-block{display:flex;align-items:center;gap:6px;flex:none}
+/* L4748 */
+.person .pct-block .pct-sign{font-size:24px;font-weight:800;color:#fff;line-height:1}
+/* L4749 */
+.person .icons{display:flex;gap:4px;flex-wrap:nowrap;justify-content:flex-start;align-items:center}
+/* L4751 */
+.peoplescope .orb[data-letter="A"] .glyph::before{content:"A"}
+/* L4752 */
+.peoplescope .orb[data-letter="M"] .glyph::before{content:"M"}
+/* L4753 */
+.peoplescope .orb[data-letter="J"] .glyph::before{content:"J"}
+/* L4755 */
+#hubPeopleList .person{flex:none}
+/* L4757 */
+.peoplescope .who .orb{width:60px;height:60px;flex:none}
+/* L4759 */
+#hubPeopleList .person{padding:14px 8px 12px}
+/* L4760 */
+#hubPeopleList .person .person-top{gap:2px}
+/* L4761 */
+#hubPeopleList .person .who{gap:4px}
+/* L4762 */
+#hubPeopleList .person .pct-block{gap:0}
+/* L4763 */
+#hubPeopleList .person .tiles{gap:0}
+/* L4764 */
+#hubPeopleList .person .who{min-width:0}
+/* L4765 */
+#hubPeopleList .person .nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* L17541 */
+.pc-rail-search{display:block;width:100%;box-sizing:border-box;margin:0 0 12px;padding:10px 14px;background:linear-gradient(135deg,#050508,#0a0a10 55%,#050508);border:1.5px solid rgba(255,255,255,.9);border-radius:999px;color:#fff;font-size:17px;font-family:inherit;outline:none;box-shadow:inset 0 3px 10px rgba(0,0,0,.9),0 4px 12px rgba(0,0,0,.5);}
+/* L17542 */
+.pc-rail-search::placeholder{color:#fff;opacity:1;}
+/* L17543 */
+.pc-rail-search:focus{border-color:#fff;box-shadow:inset 0 3px 10px rgba(0,0,0,.9),0 0 14px rgba(255,255,255,.25),0 4px 12px rgba(0,0,0,.5);}
+/* L17603 */
+.rail-people-head b{letter-spacing:.06em;}
+/* L17665 */
+@keyframes pcFlowBreathe{0%,100%{opacity:.6;}50%{opacity:1;}}
+/* L18925 */
+@keyframes spinCW{ to{ transform:rotate(360deg); } }
+/* L18926 */
+@keyframes spinCCW{ to{ transform:rotate(-360deg); } }
+/* L18927 */
+@keyframes breatheGlow{ 0%,100%{ opacity:.32; } 50%{ opacity:.52; } }
+/* L18928 */
+@keyframes rippleOut{
+        0%{ transform:scale(.96); opacity:.9; }
+        100%{ transform:scale(1.45); opacity:0; }
+      }
+/* L21411 */
+.show-feed .gboard-note, .show-feed .gboard-rboard, .show-feed .r52-inner,
+.intel-board .r52-inner, .show-feed .ib-blocktop, .intel-board .ib-blocktop,
+.show-feed .theme-board, #hubPeopleList .theme-board, .person.peoplescope,
+.gboard-note, .gboard-rboard, .theme-board {
+  background:
+      repeating-linear-gradient(90deg, rgba(255,255,255,.052) 0 1px, transparent 1px 3px),
+      repeating-linear-gradient(45deg, rgba(255,255,255,.042) 0 2px, transparent 2px 5px),
+      repeating-linear-gradient(-45deg, rgba(0,0,0,.38) 0 2px, transparent 2px 5px),
+      linear-gradient(150deg,#1d1d24 0%,#0a0a0f 52%,#030304 100%) !important;
+}
+/* L21429 */
+.person.peoplescope { padding: 14px 16px 14px; }
+/* L21430 */
+.person.peoplescope .who { flex-direction: column; align-items: flex-start; gap: 8px; min-width: 0; }
+/* L21431 */
+#hubPeopleList .person .nm, .person.peoplescope .nm {
+  font-family: "Marcellus", Georgia, serif; font-size: 24px; font-weight: 400; text-transform: capitalize;
+  letter-spacing: .02em; color: #fff; min-width: 0; max-width: 100%;
+  text-shadow: 0 -1px 0 rgba(255,255,255,.40), 0 1px 1px rgba(255,255,255,.13), 0 3px 5px rgba(0,0,0,.92));
+}
+/* L21436 */
+.person.peoplescope .icons { width: 100%; justify-content: space-between; margin-top: 14px; }
+/* L21437 */
+#hubPeopleList .person .icons .pc-act-btn { width: 52px !important; height: 52px !important; min-width: 52px !important; min-height: 52px !important; padding: 0; flex: none; }
+/* L21438 */
+.person.peoplescope .icons .jwrap, .person.peoplescope .icons .jwrap.s42 { width: 52px; height: 52px; }
+/* L21439 */
+.person.peoplescope .icons .jscale { width: 52px; height: 52px; }
+/* L21440 */
+.person.peoplescope .icons .jewel { width: 52px; height: 52px; }
+/* L22245 */
+@media (prefers-reduced-motion: reduce){
+.btnset .gboard-note::after,.btnset .gboard-rboard::after,.btnset .theme-board .rim-light{animation:none}
+}
+/* L22272 */
+.person .who .orb{--s:60px;cursor:pointer}
+/* L22678 */
+.rail-people .group-label{margin:0 0 2px;font-size:17px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#fff}
+/* L22679 */
+.rail-people .pill{
+    position:relative;overflow:hidden;isolation:isolate;
+    display:inline-flex;align-items:center;gap:9px;
+    padding:8px 16px 8px 10px;border-radius:999px;text-decoration:none;
+    color:#fff;font-weight:700;font-size:17px;min-height:44px;
+    border:3px solid transparent;
+    background:
+      linear-gradient(145deg,#26262f 0%,#101016 55%,#060608 100%) padding-box,
+      conic-gradient(from 210deg, rgba(255,255,255,.30), rgba(255,255,255,0) 30%, rgba(255,255,255,.20) 55%, rgba(0,0,0,.38) 80%, rgba(255,255,255,.30)) border-box,
+      repeating-conic-gradient(from 0deg,#ccd0d7 0deg 3deg,#17181c 3deg 6deg) border-box;
+    box-shadow:0 10px 18px rgba(0,0,0,.8), 0 16px 28px -8px var(--c), inset 0 1px 0 rgba(255,255,255,.38), inset 0 -4px 8px rgba(0,0,0,.9), inset 2px 0 4px rgba(255,255,255,.10), inset -2px 0 4px rgba(0,0,0,.6);
+    transition:transform .16s ease, box-shadow .3s ease;
+  }
+/* L22692 */
+.rail-people .pill.search{width:100%;height:54px;padding:0 18px 0 8px;justify-content:flex-start;cursor:text}
+/* L22693 */
+.rail-people .pill.search input{flex:1;min-width:0;background:none;border:none;outline:none;color:#fff;font:inherit;font-size:17px;margin:0;padding:0;border-radius:0}
+/* L22694 */
+.rail-people .pill.search .jwrap{display:flex;align-items:center;justify-content:center;flex:none;width:26px;height:26px}
+/* L22695 */
+.rail-people .pill.search .jwrap .jscale{display:flex;align-items:center;justify-content:center;width:26px;height:26px}
+/* L22696 */
+.rail-people .pill.search .jwrap.s36{width:36px;height:36px}
+/* L22697 */
+.rail-people .pill.search .jwrap.s36 .jscale{transform:none}
+/* L22698 */
+.rail-people .pill.search .jwrap.s36 .jewel{width:36px;height:36px}
+/* L22699 */
+.rail-people .pill.search .jewel{--jc:#eda900; --jcg:rgba(237,169,0,.72); position:relative; flex:none; display:flex; align-items:center; justify-content:center; width:26px; height:26px; margin-top:1px; border-radius:50%; overflow:hidden; isolation:isolate; border:2.1px solid var(--jc); background:radial-gradient(circle at 38% 30%, color-mix(in srgb,var(--jc) 92%, #000 0%) 0%, color-mix(in srgb,var(--jc) 76%, #000 24%) 46%, color-mix(in srgb,var(--jc) 30%, #000 70%) 100%); box-shadow:0 6px 12px rgba(0,0,0,.72),0 2px 3px rgba(0,0,0,.5),0 0 0 1px color-mix(in srgb,var(--jc) 55%, transparent),0 0 16px var(--jcg); transition:transform .3s ease,box-shadow .3s ease}
+/* L22700 */
+.rail-people .pill.search .jewel::before{content:""; position:absolute; inset:-22%; z-index:0; border-radius:50%; background:conic-gradient(from 210deg, color-mix(in srgb,var(--jc) 58%, #000 42%), #0a0812 30%, color-mix(in srgb,var(--jc) 82%, #000 18%) 52%, #0a0812 74%, color-mix(in srgb,var(--jc) 58%, #000 42%)); animation:jewel-flow 10s linear infinite}
+/* L22701 */
+.rail-people .pill.search .jewel svg{position:relative;z-index:2;width:58%;height:58%;display:block;margin:auto;filter:drop-shadow(0 1px 2px rgba(0,0,0,.8))}
+/* L22702 */
+.rail-people .pill.search .jewel:hover{ box-shadow:0 8px 14px rgba(0,0,0,.78),0 2px 3px rgba(0,0,0,.5),0 0 0 1px color-mix(in srgb,var(--jc) 55%, transparent),0 10px 22px -4px var(--jcg),0 0 22px var(--jcg); transform:translateY(-2px);   }
+/* L22800 */
+.person .person-name{font-size:19px;font-weight:700;color:#ffffff;text-align:center}
+/* L23009 */
+.peoplescope .d5{--c:#0e7490;--cg:rgba(14,116,144,.72);--cap1:#0891b2;--cap2:#164e63}
+/* L23010 */
+.peoplescope .d9{--c:#a21caf;--cg:rgba(162,28,175,.72);--cap1:#a21caf;--cap2:#701a75}
+/* L23023 */
+.person.peoplescope .who .orb.nb-official{--s:48px}
+/* L23379 */
+@keyframes spinCW{to{transform:rotate(360deg)}}
+/* L24173 */
+.rail-people .group-label{display:none !important}
+/* L24176 */
+body.hc-connect-off .rail-people{display:none !important}
+/* L26364 */
+.rail .person .orb.nb-official{--s:84px;width:84px;height:84px}
+/* L26365 */
+.rail .person .person-top .who{flex:1;display:flex;justify-content:center}
+/* ===== RW RETARGETS — Like Minds mount (the Hub's own harvest convention:
+   the part is verbatim; only the seat's scope names differ) =====
+   source: .rail .person .orb.nb-official{--s:84px} (Hub L26364) — here the
+   rail seat is #panel-contacts. The list scrolls with the panel, not itself. */
+#panel-contacts .person .orb.nb-official{--s:84px;width:84px;height:84px}
+#panel-contacts .hub-people-list{max-height:none;overflow:visible}
 
 </style></head>
 <body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -1918,27 +2470,19 @@ body{background:#010102;font-family:"Marcellus",Georgia,serif;color:#fff}
 <radialGradient id="gFire" cx="0.4" cy="0.25" r="1"><stop offset="0" stop-color="#ffe9a8"/><stop offset="0.5" stop-color="#ff9a3d"/><stop offset="0.85" stop-color="#c2410c"/><stop offset="1" stop-color="#6e1e02"/></radialGradient>
 <radialGradient id="gGem" cx="0.35" cy="0.3" r="0.95"><stop offset="0" stop-color="#d6f4ff"/><stop offset="0.45" stop-color="#57c8f0"/><stop offset="0.85" stop-color="#0e7490"/><stop offset="1" stop-color="#06384a"/></radialGradient>
 </defs></svg><div class="btnset"><div class="lc-app" id="app">
-  <aside class="lc-rail" id="rail" aria-label="Mail — categories and people, the one rail">
-    <div class="lc-crow"><h2 style="flex:1">Mail</h2><button class="lc-iconbtn lc-rail-x" id="rail-x" aria-label="Close the rail"><span class="orb sym-orb" style="--s:40px"><svg viewBox="0 0 24 24" width="17" height="17" stroke="#fff" stroke-width="2.4" fill="none"><path d="M5 5l14 14M19 5L5 19"/></svg></span></button></div>
-    <p class="sub" style="font-size:17px;margin:0 0 10px">One rail — your categories and your people.</p>
-    <div id="rail-cats"></div>
-    <p class="lc-rail-lab">PEOPLE</p>
-    <button class="lc-person" id="rail-contacts"><span class="jewel" style="--jc:#2fe89a;--jcg:rgba(47,232,154,.72)"></span><span class="pn">Active Contacts</span><span class="ps">online now</span></button>
-    <button class="lc-person" id="rail-lists"><span class="jewel" style="--jc:#8e24aa;--jcg:rgba(142,36,170,.72)"></span><span class="pn">Smart Lists</span><span class="ps">by category</span></button>
-  </aside>
+  
   <div class="lc-main">
-  <div class="lc-tabs" aria-label="Top tabs">
-    <button class="lc-tab" id="tab-contacts"><span class="orb sym-orb" style="--s:32px"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5S13.9 16 14.5 19"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.7c2.3.2 4.3 1.6 5 4.3"/></svg></span><span>Active Contacts</span></button>
-    <button class="lc-tab" id="tab-lists"><span class="orb sym-orb" style="--s:32px"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4.5" cy="6" r="1.3" fill="#fff"/><circle cx="4.5" cy="12" r="1.3" fill="#fff"/><circle cx="4.5" cy="18" r="1.3" fill="#fff"/></svg></span><span>Smart Lists</span></button>
-    <button class="lc-tab" id="tab-compose"><span class="orb sym-orb" style="--s:32px"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5Z"/></svg></span><span>Compose</span></button>
-  </div>
+  
 
   <div class="lc-top">
-    <button class="lc-iconbtn" id="btn-rail" aria-label="Open the mail rail — categories and people"><span class="orb sym-orb" style="--s:40px" role="img" aria-label="Mail rail"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9.5 4v16"/></svg></span><span class="lc-badge" id="rail-badge" hidden></span></button>
+    <button class="lc-iconbtn" id="btn-cats" aria-label="Mail categories — Inbox, Unread, Sent, Scheduled, Smart Posts, Drafts"><span class="orb sym-orb" style="--s:40px" role="img" aria-label="Mail categories"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v5a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5"/><path d="M3 14l2.5-7h13L21 14"/><path d="M12 3v7m0 0-2.8-2.8M12 10l2.8-2.8"/></svg></span><span class="lc-badge" id="cats-badge" hidden></span></button>
     <div class="who">
       <button class="lc-iconbtn" data-open-card="naya" aria-label="Open Naya's contact card"><span class="orb nb-official" data-letter="N" style="--s:48px" role="img" aria-label="Naya"></span></button>
       <div><div class="nm">Naya</div><div class="st">● awake now</div></div>
     </div>
+  
+    <button class="lc-iconbtn" id="btn-contacts" aria-label="Active Contacts — people online now and recently"><span class="orb sym-orb" style="--s:40px" role="img" aria-label="Active Contacts"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5S13.9 16 14.5 19"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.7c2.3.2 4.3 1.6 5 4.3"/></svg></span></button>
+    <button class="lc-iconbtn" id="btn-lists" aria-label="Smart Lists — your lists by category, and search the whole network"><span class="orb sym-orb" style="--s:40px" role="img" aria-label="Smart Lists"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4.5" cy="6" r="1.3" fill="#fff"/><circle cx="4.5" cy="12" r="1.3" fill="#fff"/><circle cx="4.5" cy="18" r="1.3" fill="#fff"/></svg></span></button>
   </div>
 
   <div class="lc-dayline"><button class="lc-iconbtn" data-open-card="shawn" aria-label="Your card"><span class="orb nb-official" data-letter="S" style="--s:40px"></span></button><div class="ib-stamp lc-stamp-plaque"><span class="live-dot" style="background:#c62828;border-radius:50%;display:inline-block"></span><span class="ib-stamp-rel">Friday, December</span><span class="lc-tile" style="--tc:#07925f">4</span><span aria-hidden="true">,</span><span aria-label="2026" style="display:inline-flex;gap:2px"><span class="lc-tile" style="--tc:#c2410c">2</span><span class="lc-tile" style="--tc:#ffffff">0</span><span class="lc-tile" style="--tc:#c2410c">2</span><span class="lc-tile" style="--tc:#3f51b5">6</span></span><span class="lc-time" id="lc-clock">6:45 PM</span></div></div>
@@ -1958,7 +2502,7 @@ body{background:#010102;font-family:"Marcellus",Georgia,serif;color:#fff}
       <div class="lc-typing" id="typing"><span class="jewel" style="--jc:#7d00e6;--jcg:rgba(125,0,230,.72)"></span><span class="jewel" style="--jc:#7d00e6;--jcg:rgba(125,0,230,.72)"></span><span class="jewel" style="--jc:#7d00e6;--jcg:rgba(125,0,230,.72)"></span></div>
     </div>
    </section>
-   <section class="lc-face" id="face-mail"><div class="lc-conv"><div class="lc-facehead"><span class="jewel" style="--jc:#0f52ba;--jcg:rgba(15,82,186,.72)"></span><h3>Smart Mail</h3></div><p class="lc-empty" style="margin-top:0">Your mail lives in the rail — Inbox · Unread · Sent · Scheduled · Smart Posts · Drafts.</p><div id="mail-list"></div></div></section>
+   <section class="lc-face" id="face-mail"><div class="lc-conv"><div class="lc-facehead"><span class="jewel" style="--jc:#0f52ba;--jcg:rgba(15,82,186,.72)"></span><h3>Smart Mail</h3></div><p class="lc-empty" style="margin-top:0">Your mail lives behind the folder orb — Inbox · Unread · Sent · Scheduled · Smart Posts · Drafts.</p><div id="mail-list"></div></div></section>
    <section class="lc-face" id="face-post"><div class="lc-conv"><div class="lc-facehead"><span class="jewel" style="--jc:#07925f;--jcg:rgba(7,146,95,.72)"></span><h3>Your Feeds</h3></div><p class="lc-empty" style="margin-top:0">What you send as a Post lands on the feed you chose.</p><div id="post-list"></div></div></section>
    <section class="lc-face" id="face-note"><div class="lc-conv"><div class="lc-facehead"><span class="jewel" style="--jc:#d4a017;--jcg:rgba(212,160,23,.72)"></span><h3>Manual Notes</h3></div><p class="lc-empty" style="margin-top:0">Yours, in your Smart Vault — organized automatically, linked to this day. What you send as a Note lands here.</p><div id="note-list"></div></div></section>
   </div>
@@ -1982,7 +2526,7 @@ body{background:#010102;font-family:"Marcellus",Georgia,serif;color:#fff}
     </div>
     <div class="lc-modebanner" id="modebanner" role="status"></div>
     <div class="lc-dest" id="dest-mail"><p class="lab">Mail it to — pick a name, or type one:</p><div class="lc-combo"><input class="lc-search lc-combo-in" id="addr-in" type="text" placeholder="Type a name, or pick from the list" autocomplete="off" aria-label="Mail it to — pick a name, or type one"><div class="lc-combo-list" id="addr-list" hidden></div></div></div>
-    <div class="lc-dest" id="dest-post"><p class="lab">You choose where it lands when you send — Personal, Business, or one of your Worlds.</p><div class="lc-mp"><button class="lc-mp-row" id="mp-toggle" type="button" aria-pressed="false"><span class="jewel" style="--jc:#d4a017;--jcg:rgba(212,160,23,.72)"></span><span>Mail + Post — they get the link, never the post</span></button><div id="mp-who" hidden><p class="lab">Mail the link to — pick a name, or type one:</p><div class="lc-combo"><input class="lc-search lc-combo-in" id="mp-in" type="text" placeholder="Type a name, or pick from the list" autocomplete="off" aria-label="Mail the link to — pick a name, or type one"><div class="lc-combo-list" id="mp-list" hidden></div></div></div></div></div>
+    <div class="lc-dest" id="dest-post"><div class="lc-mp"><button class="lc-mp-row" id="mp-toggle" type="button" aria-pressed="false"><span class="jewel" style="--jc:#d4a017;--jcg:rgba(212,160,23,.72)"></span><span>Mail + Post — they get the link, never the post</span></button><div id="mp-who" hidden><p class="lab">Mail the link to — pick a name, or type one:</p><div class="lc-combo"><input class="lc-search lc-combo-in" id="mp-in" type="text" placeholder="Type a name, or pick from the list" autocomplete="off" aria-label="Mail the link to — pick a name, or type one"><div class="lc-combo-list" id="mp-list" hidden></div></div></div></div></div>
     <div class="lc-dest" id="dest-note"><p class="lab">Smart Vault · Manual Note · Friday, December 4</p></div>
   </div>
 
@@ -1995,12 +2539,10 @@ body{background:#010102;font-family:"Marcellus",Georgia,serif;color:#fff}
 
   </div>
   <div class="lc-panel" id="panel-contacts" role="dialog" aria-label="Active Contacts">
-    <div class="lc-crow"><h2 style="flex:1">Active Contacts</h2><button class="lc-iconbtn" data-close aria-label="Close — back to the conversation"><span class="orb sym-orb" style="--s:40px"><svg viewBox="0 0 24 24" width="17" height="17" stroke="#fff" stroke-width="2.4" fill="none"><path d="M5 5l14 14M19 5L5 19"/></svg></span></button></div>
-    <input class="lc-search" id="search-contacts" type="search" placeholder="Search active contacts…" aria-label="Search active contacts">
-    <div class="scroll2" id="contacts-list"></div>
-  </div>
-
-  <div class="lc-panel" id="panel-lists" role="dialog" aria-label="Smart Lists">
+     <div class="scroll2"><section class="rail-people" aria-label="Connect with Like Minds">
+<p class="group-label">Your worlds &amp; NayaNET — connect with like minds</p><div class="rail-people-head"><b>Connect with Like Minds</b><button class="lc-iconbtn" data-close aria-label="Close — back to the conversation"><span class="orb sym-orb" style="--s:40px"><svg viewBox="0 0 24 24" width="17" height="17" stroke="#fff" stroke-width="2.4" fill="none"><path d="M5 5l14 14M19 5L5 19"/></svg></span></button></div><label class="pill search" style="--c:#0f52ba;--cg:rgba(15,82,186,.72)"><span class="jwrap s36"><span class="jscale"><span class="jewel" style="--jc:#0f52ba;--jcg:rgba(15,82,186,.72)" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></span></span></span><input type="search" id="pcRailSearch" class="pc-rail-search" placeholder="Search people…" aria-label="Search people" autocomplete="off"></label><div class="hub-people-list" id="hubPeopleList"><p class="hub-people-empty">Your people show here — with their match, ready to message.</p></div><p class="hub-people-status" data-pc-profile-call-status></p>
+</section></div>
+   </div>    <div class="lc-panel" id="panel-lists" role="dialog" aria-label="Smart Lists">
     <div class="lc-crow"><h2 style="flex:1">Smart Lists</h2><button class="lc-iconbtn" data-close aria-label="Close — back to the conversation"><span class="orb sym-orb" style="--s:40px"><svg viewBox="0 0 24 24" width="17" height="17" stroke="#fff" stroke-width="2.4" fill="none"><path d="M5 5l14 14M19 5L5 19"/></svg></span></button></div>
     <div id="list-cats" style="margin-bottom:10px"><button class="lc-chip" data-cat="Personal" aria-pressed="true" style="--pc:#8e24aa;--pcg:rgba(142,36,170,.5)">Personal</button><button class="lc-chip" data-cat="Business" aria-pressed="false" style="--pc:#0f52ba;--pcg:rgba(15,82,186,.5)">Business</button><button class="lc-chip" data-cat="Worlds" aria-pressed="false" style="--pc:#d4a017;--pcg:rgba(212,160,23,.5)">Worlds</button></div>
     <input class="lc-search" id="search-network" type="search" placeholder="Search the whole network…" aria-label="Search the whole network">
@@ -2017,7 +2559,14 @@ body{background:#010102;font-family:"Marcellus",Georgia,serif;color:#fff}
     <div class="lc-crow"><span style="flex:1"></span><button class="lc-iconbtn" data-close aria-label="Close card"><span class="orb sym-orb" style="--s:40px"><svg viewBox="0 0 24 24" width="17" height="17" stroke="#fff" stroke-width="2.4" fill="none"><path d="M5 5l14 14M19 5L5 19"/></svg></span></button></div>
     <div class="scroll2 lc-card" id="card-body"></div>
   </div>
-  <div class="lc-panel" id="panel-dest" role="dialog" aria-label="Choose where this goes">
+  <div class="lc-panel mail-stage" id="panel-cats" role="dialog" aria-label="Mail categories">     <div class="lc-crow"><h2 style="flex:1">Mail</h2><button class="lc-iconbtn" data-close aria-label="Close — back to the conversation"><span class="orb sym-orb" style="--s:40px"><svg viewBox="0 0 24 24" width="17" height="17" stroke="#fff" stroke-width="2.4" fill="none"><path d="M5 5l14 14M19 5L5 19"/></svg></span></button></div>     <div class="scroll2"><nav class="ml-rail" aria-label="Mail folders">
+  <button data-cat="inbox" class="ml-folder on" type="button" aria-pressed="true" style="--fc:#0f52ba;--fch:#0f52ba;--fcl:#0f52ba"><span class="ml-ficon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v5a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5"/><path d="M3 14l2.5-7h13L21 14"/><path d="M12 3v7m0 0-2.8-2.8M12 10l2.8-2.8"/></svg></span><span class="ml-fname">INBOX</span></button>
+  <button data-cat="unread" class="ml-folder" type="button" aria-pressed="false" style="--fc:#07925f;--fch:#07925f;--fcl:#07925f"><span class="ml-ficon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="m3.5 7.5 8.5 6 8.5-6"/><circle cx="18.5" cy="5.5" r="3" fill="currentColor" stroke="#050607" stroke-width="1.2"/></svg></span><span class="ml-fname">UNREAD</span></button>
+  <button data-cat="sent" class="ml-folder" type="button" aria-pressed="false" style="--fc:#8e24aa;--fch:#8e24aa;--fcl:#8e24aa"><span class="ml-ficon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m21.5 2.5-6.8 19-3.8-8.6-8.4-3.8z"/><path d="M21.5 2.5 10.9 12.9"/><path d="M3 20.5c2.8-.8 5-2.6 6.6-4.6"/></svg></span><span class="ml-fname">SENT</span></button>
+  <button data-cat="scheduled" class="ml-folder" type="button" aria-pressed="false" style="--fc:#d4a017;--fch:#d4a017;--fcl:#d4a017"><span class="ml-ficon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/><circle cx="12" cy="14.8" r="3.4"/><path d="M12 13.2v1.7l1.3 1.3"/></svg></span><span class="ml-fname">SCHEDULED</span></button>
+  <button data-cat="posts" class="ml-folder" type="button" aria-pressed="false" style="--fc:#c2410c;--fch:#c2410c;--fcl:#c2410c"><span class="ml-ficon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.8" fill="currentColor" stroke="none"/><path d="M8.6 8.6a4.8 4.8 0 0 0 0 6.8M15.4 8.6a4.8 4.8 0 0 1 0 6.8M5.8 5.8a8.8 8.8 0 0 0 0 12.4M18.2 5.8a8.8 8.8 0 0 1 0 12.4"/></svg></span><span class="ml-fname">SMART POSTS</span></button>
+  <button data-cat="drafts" class="ml-folder" type="button" aria-pressed="false" style="--fc:#6d28d9;--fch:#6d28d9;--fcl:#6d28d9"><span class="ml-ficon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4z"/><path d="M13 7l3 3"/><path d="M4 21h6"/></svg></span><span class="ml-fname">DRAFTS</span></button>
+</nav></div>   </div>    <div class="lc-panel" id="panel-dest" role="dialog" aria-label="Choose where this goes">
     <div class="lc-crow"><h2 style="flex:1" id="dest-title">Post it where?</h2><button class="lc-iconbtn" data-close aria-label="Close — back to writing"><span class="orb sym-orb" style="--s:40px"><svg viewBox="0 0 24 24" width="17" height="17" stroke="#fff" stroke-width="2.4" fill="none"><path d="M5 5l14 14M19 5L5 19"/></svg></span></button></div>
     <p class="sub" id="dest-sub">Pick the feed — the post lands there the moment you choose.</p>
     <div class="scroll2">
@@ -2097,7 +2646,7 @@ if(!store.lastChat){ store.lastChat={}; }
 if(!store.pings){ store.pings=[]; }
 var dest='dm', addr='wrena', feed='Personal', crown=false, crownSrc=null, rimIdx=3;
 var addrName='Wrena', mcat='Personal', mailPost=false, mpAddr='wrena', mpLabel='Wrena', pendingPing=null, curMailCat='inbox', schedItem=null, sheetFor='post', partner='naya';
-var MAILCATS=[['inbox','Inbox','#0f52ba'],['unread','Unread','#c62828'],['sent','Sent','#7d00e6'],['scheduled','Scheduled','#d4a017'],['posts','Smart Posts','#07925f'],['drafts','Drafts','#c2410c']];
+
 var SPECTRUM=['#7d00e6','#0f52ba','#07925f','#d4a017','#c2410c','#c62828','#a21caf'];
 function esc(t){ return t.replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
 function tiles(n){ return String(n).split('').map(function(d){return '<span class="lc-tile">'+d+'</span>';}).join(''); }
@@ -2213,7 +2762,7 @@ var banner=document.getElementById('modebanner');
 var MODEC={mail:'#0f52ba',post:'#07925f',note:'#d4a017'};
 function updateBanner(){ if(dest==='dm'){ banner.className='lc-modebanner'; banner.innerHTML=''; return; }
   var c=MODEC[dest]; banner.style.setProperty('--bc',c); banner.style.setProperty('--bcg',c+'66');
-  var txt = dest==='mail' ? 'Mail — to '+(addrName||PEOPLE[addr].alias) : dest==='post' ? 'Post — you pick the feed when you send' : 'Note — files itself into your Smart Vault';
+  var txt = dest==='mail' ? 'Mail — to '+(addrName||PEOPLE[addr].alias) : dest==='post' ? 'Post' : 'Note — files itself into your Smart Vault';
   banner.innerHTML='<span class="jewel" style="--jc:'+c+';--jcg:'+c+'"></span><span>'+txt+'</span>'; banner.classList.add('on'); }
 function setDest(d){ dest=d;
   document.getElementById('dest-mail').classList.toggle('on', d==='mail');
@@ -2293,23 +2842,22 @@ function blocksHTML(m){ return (m.blocks||[m.text]).map(function(b){ return '<p>
       conv.insertBefore(row, document.getElementById('typing'));
     }); }
   function catCount(c){ if(c==='inbox') return store.received.length; if(c==='unread') return store.received.filter(function(m){ return !m.read; }).length; if(c==='sent') return store.mail.length; if(c==='scheduled') return store.scheduled.length; if(c==='posts') return store.posts.length; if(c==='drafts') return composerBlocks().length?1:0; return 0; }
-  function renderRailCounts(){ MAILCATS.forEach(function(c){ var s=document.getElementById('railn-'+c[0]); if(s){ var n=catCount(c[0]); s.innerHTML = n? spTiles(n, c[2]) : ''; } });
-    var un=catCount('unread'); var badge=document.getElementById('rail-badge'); if(badge){ badge.hidden=!un; badge.textContent=un||''; } }
-  function renderRailPressed(){ document.querySelectorAll('.lc-railrow').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-cat')===curMailCat?'true':'false'); }); }
+  function renderRailCounts(){ var un=catCount('unread'); var badge=document.getElementById('cats-badge'); if(badge){ badge.hidden=!un; badge.textContent=un||''; } }
+  function renderRailPressed(){ document.querySelectorAll('#panel-cats .ml-folder').forEach(function(b){ var on=b.getAttribute('data-cat')===curMailCat; b.classList.toggle('on',on); b.setAttribute('aria-pressed', on?'true':'false'); }); }
   function setCat(c){ curMailCat=c; renderRailPressed(); renderMailView(); }
   function mailCard(head, m, meta){ return '<div class="lc-readback"><h3>'+head+'</h3>'+(m.img? '<img src="'+m.img+'" alt="" style="width:100%;height:auto;display:block;border-radius:10px;margin-bottom:8px">' : '')+blocksHTML(m)+'<p class="meta">'+meta+'</p></div>'; }
   function renderMailView(){ var el=document.getElementById('mail-list'); if(!el) return; var h='';
     if(curMailCat==='inbox'||curMailCat==='unread'){ var items=store.received.filter(function(m){ return curMailCat==='inbox' || !m.read; });
       h = items.length? items.map(function(m){ var p=PEOPLE[m.from]||{alias:m.from}; return '<div class="lc-readback lc-inbox'+(m.read?'':' unread')+'" data-inbox="'+store.received.indexOf(m)+'" tabindex="0" role="button" aria-label="Mail from '+esc(p.alias)+(m.read?'':', unread')+'"><h3>'+(m.read?'':'<span class="jewel" style="--jc:#c62828;--jcg:#c62828"></span> ')+'From '+esc(p.alias)+' · '+esc(m.cat||'Personal')+' mail</h3>'+blocksHTML(m)+'<p class="meta">'+(m.read?'Read':'Unread — tap to mark read')+' · Friday, December 4</p></div>'; }).join('') : '<p class="lc-empty">'+(curMailCat==='unread'?'Nothing unread — you are caught up.':'Your inbox is empty.')+'</p>'; }
-    else if(curMailCat==='sent'){ h = store.mail.length? store.mail.map(function(m){ var p=PEOPLE[m.to]||{alias:m.toName||'Someone'}; return mailCard('To '+esc(p.alias)+' · '+esc(m.cat||'Personal')+' mail', m, 'Delivered · Friday, December 4'); }).join('') : '<p class="lc-empty">No mail sent yet — write above, choose MAIL, send.</p>'; }
+    else if(curMailCat==='sent'){ h = store.mail.length? store.mail.map(function(m){ var p=PEOPLE[m.to]||{alias:m.toName||'Someone'}; return mailCard('To '+esc(p.alias)+' · '+esc(m.cat||'Personal')+' mail', m, 'Delivered · Friday, December 4'); }).join('') : '<p class="lc-empty">No mail sent yet.</p>'; }
     else if(curMailCat==='scheduled'){ h = store.scheduled.length? store.scheduled.map(function(m, i){ return '<div class="lc-readback"><h3>'+(m.kind==='post'?'Post':'Mail')+' · scheduled</h3>'+blocksHTML(m)+'<p class="meta">'+(m.kind==='mail'?('To '+(m.toName||'—')+' · '):'')+'Waiting for you to send it</p><button type="button" class="lc-pill" data-sendnow="'+i+'" style="--pc:#d4a017;--pcg:rgba(212,160,23,.45)">Send now</button></div>'; }).join('') : '<p class="lc-empty">Nothing scheduled — write something, tap the clock in the box, and it waits here.</p>'; }
     else if(curMailCat==='drafts'){ var bs=composerBlocks(); h = bs.length? '<div class="lc-readback"><h3>Draft · in the composer now</h3>'+bs.map(function(b){ return '<p>'+jewelize(b)+'</p>'; }).join('')+'<p class="meta">'+bs.length+(bs.length===1?' block':' blocks')+' · unsent</p><button type="button" class="lc-pill" data-gowrite="1" style="--pc:#c2410c;--pcg:rgba(194,65,12,.45)">Back to writing</button></div>' : '<p class="lc-empty">No draft — what you write in the composer waits here until you send it.</p>'; }
     el.innerHTML=h; wireOrbs(el); wireCards(el); }
 function renderStores(){
-  rb('post-list', store.posts, 'No posts yet — write above, choose POST, send.', function(m, i){ return smartPostHTML(m, i); });
+  rb('post-list', store.posts, 'No posts yet.', function(m, i){ return smartPostHTML(m, i); });
   var pl=document.getElementById('post-list'); wireOrbs(pl); wireCards(pl);
   var pintro=document.querySelector('#face-post .lc-empty'); if(pintro) pintro.style.display = store.posts.length? 'none' : '';
-  rb('note-list', store.notes, 'No Manual Notes yet — write above, choose NOTE, send.', function(m){ return '<div class="lc-readback"><h3>Manual Note · filed under '+m.cat+'</h3>'+blocksHTML(m)+'<p class="meta">Smart Vault · Friday, December 4</p></div>'; });
+  rb('note-list', store.notes, 'No Manual Notes yet.', function(m){ return '<div class="lc-readback"><h3>Manual Note · filed under '+m.cat+'</h3>'+blocksHTML(m)+'<p class="meta">Smart Vault · Friday, December 4</p></div>'; });
   renderMailView(); renderRailCounts();
 }
 renderStores();
@@ -2346,32 +2894,90 @@ function openPanel(id){ document.querySelectorAll('.lc-panel').forEach(function(
 document.querySelectorAll('[data-close]').forEach(function(b){ b.addEventListener('click',function(){ openPanel(null); }); });
 function personRow(id, extra){ var p=PEOPLE[id];
   return '<button class="lc-person" data-open-card="'+id+'"><span class="orb nb-official" data-letter="'+p.letter+'" style="--s:48px"></span><span class="pn">'+p.alias+'</span>'+(extra||'')+'<span class="ps'+(p.status==='recent'?' recent':'')+'">'+(p.status==='online'?'online now':p.status==='recent'?'recent':'')+'</span></button>'; }
-function likeMindsCardHTML(id){ var p=PEOPLE[id];
-  function ball(act, svg){ return '<button class="lc-iconbtn" data-card-act="'+act+'" data-id="'+id+'" aria-label="'+act+' with '+p.alias+'"><span class="orb sym-orb" style="--s:60px">'+svg+'</span></button>'; }
-  var dm='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="2"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12z"/></svg>';
-  var mail='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5L12 13l8.5-6.5"/></svg>';
-  var audio='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="2"><path d="M4 10v4h3l5 4V6l-5 4H4z"/><path d="M15 9a4.5 4.5 0 0 1 0 6M17.5 6.5a8 8 0 0 1 0 11"/></svg>';
-  var video='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="6" width="12" height="12" rx="2"/><path d="M15 10.5l6-3.5v10l-6-3.5"/></svg>';
-  return '<div class="lc-pcard" data-chat="'+id+'" role="button" tabindex="0" aria-label="Chat with '+p.alias+'">'
-    +'<div class="lc-pcard-top"><span class="orb nb-official" data-letter="'+p.letter+'" style="--s:64px"></span>'
-    +'<span class="lc-pcard-match"><span style="font-size:17px;margin-right:6px">Your match</span>'+tiles(p.match)+'<span class="lc-tile" style="--tc:#ffffff">%</span></span></div>'
-    +'<div class="alias">'+p.alias+'</div><div class="real">'+p.name+'</div><div class="from">'+p.from+' · '+(p.status==='online'?'online now':p.status==='recent'?'recently online':'offline')+'</div>'
-    +(p.connected ? '' : '<button class="lc-pill" data-connect="'+id+'" style="--pc:#c2410c;--pcg:rgba(194,65,12,.4)">CONNECT</button>')
-    +'<div class="lc-balls">'+ball('dm',dm)+ball('mail',mail)+ball('audio',audio)+ball('video',video)+'</div></div>'; }
-function renderContacts(filter){ var el=document.getElementById('contacts-list');
-  var ids=ACTIVE.filter(function(id){ return !filter || PEOPLE[id].alias.toLowerCase().indexOf(filter)>=0; });
-  ids.sort(function(a,b){ var d=((store.lastChat&&store.lastChat[b])||0)-((store.lastChat&&store.lastChat[a])||0); return d!==0? d : ACTIVE.indexOf(a)-ACTIVE.indexOf(b); });
-  el.innerHTML = ids.map(likeMindsCardHTML).join('') || '<p class="lc-empty">Nobody in the active set matches.</p>';
-  wireOrbs(el);
-  el.querySelectorAll('[data-chat]').forEach(function(card){ card.addEventListener('click',function(){ openConversation(card.getAttribute('data-chat')); }); });
-  el.querySelectorAll('[data-connect]').forEach(function(bn){ bn.addEventListener('click',function(e){ e.stopPropagation(); PEOPLE[bn.getAttribute('data-connect')].connected=true; bn.outerHTML='<p style="font-size:17px;color:#2fe89a">Connected ✓</p>'; }); });
-  el.querySelectorAll('[data-card-act]').forEach(function(b){ b.addEventListener('click',function(e){ e.stopPropagation(); var id=b.getAttribute('data-id'), act=b.getAttribute('data-card-act');
-    if(act==='dm'){ openConversation(id); }
-    else if(act==='mail'){ addr=id; addrName=PEOPLE[id].alias; var ai=document.getElementById('addr-in'); if(ai) ai.value=PEOPLE[id].alias; openPanel(null); setMode('mail'); }
-    else { openPanel(null); } }); });
+/* ===== HARVEST: the Like Minds card functions, verbatim from the Hub build
+   (restore-candidate15-barpc.html L9739-9828; harvest-likeminds/MANIFEST.md).
+   esc() is the module’s own. ===== */
+var PC_GEM_NUM={A:1,B:2,C:3,D:4,E:5,F:6,G:7,H:6,I:5,J:4,K:3,L:2,M:1,N:1,O:2,P:3,Q:4,R:5,S:6,T:7,U:6,V:5,W:4,X:3,Y:2,Z:1};
+var PC_GEM_COL={1:'#c62828',2:'#c2410c',3:'#d4a017',4:'#07925f',5:'#0e7490',6:'#3f51b5',7:'#8e24aa'};
+function pcColorFor(name){ var L=String((name||'?').charAt(0)).toUpperCase(); return PC_GEM_COL[PC_GEM_NUM[L]||1]; }
+function pcPctBlock(pct){
+  /* r66: the Code Set .pct-block (gov demo L2376): digit .tiles + .pct-sign — just the percentage, no "match" word, never plain text. */
+  var s=String(pct), h='<span class="tiles">';
+  for(var i=0;i<s.length;i++){ var d=s.charCodeAt(i)-48; if(d<0||d>9) continue; h+='<span class="tile d'+d+'"><span class="cap"></span><span class="num">'+d+'</span></span>'; }
+  return h+'</span><span class="pct-sign">%</span>';
 }
+function pcCardBase(p, live){
+  var init=(p.alias||'?')[0].toUpperCase();
+  /* r66 (items 25/32, family 7): the card IS the Code Set's .person construction (gov demo L2372-2383) —
+     theme-board person root carrying the peoplescope scope token, rim-light, .person-top > .who >
+     orb.nb-official[data-pc-orb][data-letter] + .nm. The orb keeps data-pc-orb, so the existing delegated
+     orb handler opens the profile exactly as before; the orb is filled by the engine sweep (seam D).
+     Per-person colour: --pc (the Hub's legacy per-card var) + the source demo's own inline --c/--cg pair
+     (--cg = the person's colour at .4 alpha, the demo's exact pattern; hex->rgba is Hub glue, not CSS). */
+  var mark = '';
+  var _c=pcColorFor(p.alias);
+  var _cg='rgba('+parseInt(_c.slice(1,3),16)+','+parseInt(_c.slice(3,5),16)+','+parseInt(_c.slice(5,7),16)+',.4)';
+  return '<article class="theme-board person peoplescope" data-pc-alias="'+esc(p.alias)+'" style="--pc:'+_c+';--c:'+_c+';--cg:'+_cg+'">'
+    + '<span class="rim-light" aria-hidden="true"></span>'
+    + '<div class="person-top"><div class="who"><span class="orb nb-official" data-pc-orb="'+esc(p.alias)+'" data-letter="'+esc(init)+'" role="img" aria-label="'+esc(p.alias)+' \u2014 tap the initials to learn about them"></span></div>'
+    + '</div>'
+    + '<div class="person-name"><span class="nm" data-pc-orb="'+esc(p.alias)+'" role="button" aria-label="Open profile: '+esc(p.alias)+'" title="Open profile" style="cursor:pointer">'+esc(p.alias)+'</span></div>'
+    + '</article>';
+}
+function pcCardWithConnect(p, live){
+  var base=pcCardBase(p, live);
+  /* r66 (items 25/32, family 7): line 1 = .person-top (who + .pct-block top-right); line 2 = .icons —
+     the four contact actions as REAL buttons (data-pc-act, the Hub's delegated handler, unchanged in effect)
+     wrapping the source demo's jwrap s42 / jewel / SVG spans verbatim (gov L2379-2382): instant message
+     sapphire, mail gold, audio emerald, video PURPLE #5e166e (the purple moves from the removed i to the
+     video play ball — source provenance, gov L2412). NO i/info button anywhere on the card: the orb
+     (data-pc-orb) is the about path. NO CONNECT in the row (standing law, unchanged). */
+  var pct=(typeof p.pct==='number')?p.pct:null;
+  var pctHtml=(pct===null)?'':'<div class="pct-block" role="img" aria-label="'+pct+' percent">'+pcPctBlock(pct)+'</div>';
+  var acts=[['chat','\u270e','#0f52ba','DM'],['mail','\u2709','#d4a017','Mail'],['audio','\u266a','#07925f','Audio'],['video','\u25b6','#8e24aa','Video']];
+  var jewelCol={chat:['#0f52ba','rgba(15,82,186,.72)','<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2.2-2.9A8 8 0 1 1 21 12z"/></svg>'],mail:['#d4a017','rgba(212,160,23,.72)','<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="M3.5 8l8.5 6 8.5-6"/></svg>'],audio:['#07925f','rgba(7,146,95,.72)','<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="#fff" stroke="none"/><path d="M15.5 9.2a4 4 0 0 1 0 5.6M18.2 6.8a7.6 7.6 0 0 1 0 10.4"/></svg>'],video:['#5e166e','rgba(94,22,110,.72)','<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 5.8v12.4L18.5 12z" fill="#fff" stroke="none"/></svg>']};
+  var _actsBtns='';
+  for(var i=0;i<acts.length;i++){
+    var jc=jewelCol[acts[i][0]];
+    _actsBtns+='<button type="button" class="pc-act-btn" data-pc-act="'+acts[i][0]+'" style="--ac:'+acts[i][2]+'" aria-label="'+acts[i][3]+' '+esc(p.alias)+'" title="'+acts[i][3]+' '+esc(p.alias)+'"><span class="jwrap s42"><span class="jscale"><span class="jewel" style="--jc:'+jc[0]+';--jcg:'+jc[1]+'" aria-hidden="true">'+jc[2]+'</span></span></span></button>';
+  }
+  var pn=base.indexOf('<div class="person-name">');
+  if(pn<0) return base;
+  var hd=base.slice(0, pn);
+  var tl=base.slice(pn);
+  var tc=hd.lastIndexOf('</div>');
+  hd=hd.slice(0, tc)+pctHtml+hd.slice(tc);
+  var ae=tl.lastIndexOf('</article>');
+  return hd+tl.slice(0, ae)+'<div class="icons">'+_actsBtns+'</div>'+tl.slice(ae);
+}
+/* ---- RW GLUE (the retarget wiring; the cards above are the source's own) ----
+   Module records -> the source's record shape {alias, pct, nut}. Search follows
+   the source rule (alias, or a nutshell word starting with the query). Order is
+   the source's: match %, highest first. */
+function pcRecord(id){ var p=PEOPLE[id]; return {alias:id, pct:(typeof p.match==='number'?p.match:null), nut:p.name+' \u2014 '+p.from}; }
+function renderContacts(filter){ var el=document.getElementById('hubPeopleList'); if(!el) return;
+  var q=(filter||'').trim().toLowerCase();
+  var recs=ACTIVE.map(pcRecord).filter(function(r){ if(!q) return true;
+    if(r.alias.indexOf(q)>=0) return true;
+    return r.nut.toLowerCase().split(/[^a-z]+/).some(function(w){ return w && w.indexOf(q)===0; }); });
+  recs.sort(function(a,b){ return (b.pct||0)-(a.pct||0); });
+  el.innerHTML = recs.map(function(r){ return pcCardWithConnect(r, false); }).join('') || '<p class="hub-people-empty">Nobody in the active set matches.</p>';
+  wireOrbs(el); }
 renderContacts('');
-document.getElementById('search-contacts').addEventListener('input',function(e){ renderContacts(e.target.value.trim().toLowerCase()); });
+document.getElementById('pcRailSearch').addEventListener('input',function(e){ renderContacts(e.target.value); });
+/* the four balls + the orb, wired the module's way (source: openMsgPanel):
+   chat -> the conversation, mail -> the composer addressed, audio/video ->
+   the source's own honest status line, orb/name -> the person's card. */
+document.getElementById('panel-contacts').addEventListener('click',function(e){
+  var act=e.target.closest('[data-pc-act]');
+  if(act){ var card=act.closest('[data-pc-alias]'); if(!card) return; var id=card.getAttribute('data-pc-alias'); var kind=act.getAttribute('data-pc-act');
+    if(kind==='chat'){ openConversation(id); }
+    else if(kind==='mail'){ addr=id; addrName=PEOPLE[id].alias; var ai=document.getElementById('addr-in'); if(ai) ai.value=PEOPLE[id].alias; openPanel(null); setMode('mail'); }
+    else { var st=document.querySelector('[data-pc-profile-call-status]'); if(st) st.textContent = kind==='audio' ? "Audio calls aren't here yet \u2014 they arrive with Smart Meet. Message them for now." : "Video calls aren't here yet \u2014 they arrive with Smart Meet. Message them for now."; }
+    return; }
+  var orb=e.target.closest('[data-pc-orb]');
+  if(orb){ openCard(orb.getAttribute('data-pc-orb')); }
+});
 var curCat='Personal';
 function renderLists(filter){ var el=document.getElementById('lists-list'); var html='';
   if(!filter){ html += LISTS[curCat].map(function(id){ return personRow(id); }).join(''); }
@@ -2428,17 +3034,12 @@ document.getElementById('btn-later').addEventListener('click', function(){
   setMode('mail'); setCat('scheduled');
 });
 /* ---- the one rail ---- */
-var railCats=document.getElementById('rail-cats');
-MAILCATS.forEach(function(c){ var b=document.createElement('button'); b.type='button'; b.className='lc-person lc-railrow'; b.setAttribute('data-cat',c[0]); b.setAttribute('aria-pressed', c[0]===curMailCat?'true':'false');
-  b.innerHTML='<span class="jewel" style="--jc:'+c[2]+';--jcg:'+c[2]+'"></span><span class="pn">'+c[1]+'</span><span class="lc-railn" id="railn-'+c[0]+'"></span>';
-  b.addEventListener('click',function(){ pickCat(c[0]); });
-  railCats.appendChild(b); });
-function closeRail(){ document.getElementById('rail').classList.remove('on'); }
+/* the real folder pills (harvested): a tap picks the category */
+document.querySelectorAll('#panel-cats .ml-folder').forEach(function(b){ b.addEventListener('click',function(){ pickCat(b.getAttribute('data-cat')); }); });
+function closeRail(){ document.getElementById('panel-cats').classList.remove('on'); }
 function pickCat(c){ closeRail(); if(c==='posts'){ setMode('post'); return; } setMode('mail'); setCat(c); }
-document.getElementById('btn-rail').addEventListener('click',function(){ document.getElementById('rail').classList.toggle('on'); });
-document.getElementById('rail-x').addEventListener('click', closeRail);
-document.getElementById('rail-contacts').addEventListener('click',function(){ closeRail(); document.getElementById('search-contacts').value=''; renderContacts(''); openPanel('panel-contacts'); });
-document.getElementById('rail-lists').addEventListener('click',function(){ closeRail(); document.getElementById('search-network').value=''; renderLists(''); openPanel('panel-lists'); });
+document.getElementById('btn-cats').addEventListener('click',function(){ renderRailCounts(); openPanel('panel-cats'); });
+
 renderRailCounts(); renderRailPressed(); renderPings();
 /* ---- mail face actions: mark read · send now · back to writing ---- */
 document.getElementById('mail-list').addEventListener('click', function(e){
@@ -2459,10 +3060,9 @@ document.getElementById('post-list').addEventListener('click', function(e){
   else if(act==='postcomment'){ var ta2=art.querySelector('.lc-sp-cbox textarea'); var t=ta2? ta2.value.trim() : ''; if(!t) return; (m.comments=m.comments||[]).push({who:'shawn', text:t}); save(); renderStores(); }
   else if(act==='share'){ spPing(m, null); flashBtn(b, 'Link in DM'); }
 });
-/* ---- the top tabs ---- */
-document.getElementById('tab-contacts').addEventListener('click',function(){ document.getElementById('search-contacts').value=''; renderContacts(''); openPanel('panel-contacts'); });
-document.getElementById('tab-lists').addEventListener('click',function(){ document.getElementById('search-network').value=''; renderLists(''); openPanel('panel-lists'); });
-document.getElementById('tab-compose').addEventListener('click',function(){ openPanel(null); closeRail(); var ta=blocksEl.querySelector('textarea'); if(ta){ ta.focus(); ta.scrollIntoView({block:'nearest'}); } });
+/* ---- the top doors: Active Contacts / Smart Lists (PRE listeners, verbatim) ---- */
+document.getElementById('btn-contacts').addEventListener('click',function(){ var si=document.getElementById('pcRailSearch'); if(si) si.value=''; renderContacts(''); openPanel('panel-contacts'); });
+document.getElementById('btn-lists').addEventListener('click',function(){ document.getElementById('search-network').value=''; renderLists(''); openPanel('panel-lists'); });
 /* ---- tap a person -> their conversation, in the centre chat ---- */
 function openConversation(id){ var p=PEOPLE[id]; if(!p) return; partner=id; store.lastChat=store.lastChat||{}; store.lastChat[id]=Date.now(); save();
   var whoBtn=document.querySelector('.lc-top .who .lc-iconbtn'); if(whoBtn) whoBtn.setAttribute('data-open-card', id);
