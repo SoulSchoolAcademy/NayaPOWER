@@ -26369,6 +26369,10 @@ header.top > div{width:44px!important;min-width:44px!important}
 #uhChooser .uh-ch{width:100%}
 .lens-tab .lens-words{display:none!important}
 }
+#uhChooser .uh-ch-jewel .orb{--s:36px;width:36px;height:36px}
+@media (max-width:640px){
+#uhChooser .uh-ch > button{display:flex!important;align-items:center!important}
+}
 @media (max-width:640px){
 #cvr{overflow:hidden}
 #cvr img{transform:scale(1.3)}
@@ -26424,7 +26428,7 @@ header.top > div{width:44px!important;min-width:44px!important}
     for (var i = 0; i < btns.length; i++) {
       var lbl = btns[i].querySelector('.lbl');
       if (lbl && lbl.textContent.trim() === label) {
-        var ball = btns[i].querySelector('.ball');
+        var ball = btns[i].querySelector('.ball') || btns[i].querySelector('.orb');
         if (ball) return ball.cloneNode(true);
       }
     }
@@ -26537,7 +26541,21 @@ header.top > div{width:44px!important;min-width:44px!important}
         window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' }); }
       return; }
   }, true);
-  function dressAll(){ try { nameFeedBtn(); dressLensTabs(); dressChooser(); micPowercast(); } catch (e) {} }
+
+  /* — Neither closes BOTH bars (Shawn's ruling): the page's own branch
+       closes the drawer + messenger panel; the people rail joined this
+       menu later and was never added to it. The chassis' own closer,
+       added alongside — nothing invented. — */
+  function completeNeither(){
+    var it = document.querySelector('#hubMenuChoices [data-hub-menu="neither"]');
+    if (!it || it.getAttribute('data-hub-restore-neither') === '1') return;
+    it.setAttribute('data-hub-restore-neither', '1');
+    it.addEventListener('click', function(){
+      var api = window.NayaChassis || {};
+      if (api.closeRightRail) api.closeRightRail();
+    });
+  }
+  function dressAll(){ try { nameFeedBtn(); dressLensTabs(); dressChooser(); micPowercast(); completeNeither(); } catch (e) {} }
   var ch = document.getElementById('uhChooser');
   if (ch) new MutationObserver(dressAll).observe(ch, { attributes: true, attributeFilter: ['class'], childList: true, subtree: true });
   var n = 0;
