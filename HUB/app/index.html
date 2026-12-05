@@ -26379,6 +26379,23 @@ header.top > div{width:44px!important;min-width:44px!important}
 }
 #uhChooser .uh-ch-jewel .ico{display:inline-flex}
 #uhChooser .uh-ch-jewel .ico svg{width:36px;height:36px}
+/* — Hub Bar arrangement (Shawn 19:03-19:07): two-and-two, one family — */
+header.top .powercast-topbtn{border-color:#8e24aa!important;box-shadow:0 10px 20px rgba(0,0,0,.8),0 0 20px rgba(142,36,170,.72),inset 0 1px 0 rgba(255,255,255,.25)!important}
+header.top .notif-light{border:1px solid rgba(212,160,23,.9)!important;background:#050607;box-shadow:0 0 18px rgba(212,160,23,.45),0 4px 12px rgba(0,0,0,.5)}
+header.top #uhFeedBtn{background:#050607;box-shadow:0 0 0 3px #050607,0 0 0 5px rgba(255,255,255,.25),0 10px 20px rgba(0,0,0,.8),0 0 20px rgba(15,82,186,.72)!important}
+@media (min-width:641px){
+header.top [data-hub-menu-btn]{order:1}
+header.top #uhFeedBtn{order:2}
+header.top .powercast-topbtn{margin-left:auto}
+}
+/* — Smart Tabs: evident glyphs + fitted mobile bars (Shawn 19:07-19:08) — */
+.lens-tab .tab-jewel svg{width:15px;height:15px;display:block}
+@media (max-width:640px){
+.lens-tab .lens-words{display:block!important}
+.lens-tab{flex:1 1 0;min-width:0;padding-left:8px;padding-right:8px}
+.lens-tab .lens-words b{font-size:13px;white-space:nowrap}
+.lens-tab .tab-jewel{margin-right:5px}
+}
 @media (max-width:640px){
 #cvr{overflow:hidden}
 #cvr img{transform:scale(1.3)}
@@ -26510,10 +26527,24 @@ header.top > div{width:44px!important;min-width:44px!important}
   /* — Smart Tabs: hover names everywhere; ACTIVITY wears the bottom bar's
        own emerald (Shawn: emerald green, never pink) — */
   function dressLensTabs(){
+    /* — Evident glyphs for the Smart Tabs (Shawn 19:07): COLLECTIVE = the
+       many (the CONNECT seg's people), PERSONAL = the one (the sidebar
+       Personal ball's person), ACTIVITY = the doing (the ACTIVITY seg's
+       pulse) — every path harvested from the page's own family. — */
+    var NAMES = { collective: 'Collective Feed', personal: 'Personal Feed', activity: 'Activity Feed' };
+    function segSvg(key){ var sg = document.querySelector('.notif-seg[data-notif="' + key + '"]'); return sg ? sg.querySelector('svg') : null; }
     var tabs = document.querySelectorAll('.lens-tab');
     for (var i = 0; i < tabs.length; i++) {
-      var tx = (tabs[i].textContent || '').trim();
-      if (tx && !tabs[i].title) tabs[i].title = tx;
+      var lens = tabs[i].getAttribute('data-lens');
+      if (lens && NAMES[lens]) { tabs[i].title = NAMES[lens]; tabs[i].setAttribute('aria-label', NAMES[lens]); }
+      var jewel = tabs[i].querySelector('.tab-jewel');
+      if (jewel && !jewel.querySelector('svg')) {
+        var srcSvg = null;
+        if (lens === 'collective') srcSvg = segSvg('plus-connect');
+        if (lens === 'activity') srcSvg = segSvg('activity');
+        if (lens === 'personal') { var pb = sidebarBall('Personal'); if (pb) srcSvg = pb.querySelector('svg'); }
+        if (srcSvg) { jewel.innerHTML = ''; jewel.appendChild(srcSvg.cloneNode(true)); }
+      }
     }
     var act = document.querySelector('.lens-tab[data-lens="activity"] .lens-orb');
     var seg = document.querySelector('.notif-seg[data-notif="activity"]');
