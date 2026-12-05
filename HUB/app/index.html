@@ -17249,7 +17249,7 @@ window.uhR23Overlay = function(title, html){
 <div class="fc-plusitem" role="menuitem" data-hub-menu="people" style="--mc:#0f52ba"><span class="fc-pi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg></span><span class="hub-menu-label">Like Minds</span></div>
 
 <div class="fc-plusitem" role="menuitem" data-hub-menu="sidebar" style="--mc:#8e24aa"><span class="fc-pi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span><span class="hub-menu-label">Open sidebar</span></div>
-<div class="fc-plusitem" role="menuitem" data-hub-menu="neither" style="--mc:#07925f"><span class="fc-pi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M6.5 6.5l11 11"/></svg></span><span class="hub-menu-label">Neither</span></div>
+<div class="fc-plusitem" role="menuitem" data-hub-menu="messenger" style="--mc:#8e24aa"><span class="fc-pi-ico"><span class="fc-n-letter">N</span></span><span class="hub-menu-label">Naya</span></div>
 
 </div>
 <style id="hub-followup-20261119">
@@ -26352,15 +26352,6 @@ body .main-show .hero.hero-folded ~ .lens-tabs{top:0!important}
 .gboard-body li{list-style:none!important;padding-left:0!important}
 .gboard-body li::before{content:none!important;display:none!important}
 .gboard-body li .jewel, .gboard-body li .orb{float:left;margin:3px 10px 6px 0}
-body header.top{top:0!important}
-@media (min-width:641px){ #pname{margin-left:-6px} }
-@media (max-width:640px){
-header.top{justify-content:space-evenly!important}
-header.top > div{width:44px!important;min-width:44px!important}
-.notif-bar .notif-lbl{display:none!important}
-.notif-bar .notif-seg{justify-content:center!important}
-.ph-head{align-content:center!important}
-}
 @media (max-width:640px){
 #cvr{overflow:hidden}
 #cvr img{transform:scale(1.3)}
@@ -26504,32 +26495,7 @@ header.top > div{width:44px!important;min-width:44px!important}
     }
   }
 
-
-  /* — PowerCast wears a microphone (Shawn 17:52: the waves emblem read as
-       another notification). The button's own svg keeps its attrs; only its
-       paths are swapped, once. — */
-  function micPowercast(){
-    var btn = document.querySelector('.powercast-topbtn'); if (!btn) return;
-    var svg = btn.querySelector('svg'); if (!svg || svg.getAttribute('data-mic') === '1') return;
-    svg.innerHTML = '<path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/><path d="M8 22h8"/>'; svg.setAttribute('data-mic', '1');
-  }
-  /* — Bottom-bar destinations, Shawn's 17:07 ruling: CONNECT opens the
-       Like Minds bar; ECOSYSTEM pulls up to the Smart Tabs. Capture-phase
-       delegation stops the segs' superseded handlers. — */
-  document.addEventListener('click', function(e){
-    if (!e.target.closest) return;
-    var pc = e.target.closest('.notif-seg[data-notif="plus-connect"]');
-    if (pc) { e.preventDefault(); e.stopPropagation();
-      if (window.NayaChassis && window.NayaChassis.openRightRail) window.NayaChassis.openRightRail();
-      return; }
-    var eco = e.target.closest('.notif-seg[data-notif="eco"]');
-    if (eco) { e.preventDefault(); e.stopPropagation();
-      var tabs = document.querySelector('.lens-tabs');
-      if (tabs) { var y = tabs.getBoundingClientRect().top + window.scrollY - 76;
-        window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' }); }
-      return; }
-  }, true);
-  function dressAll(){ try { nameFeedBtn(); dressLensTabs(); dressChooser(); micPowercast(); } catch (e) {} }
+  function dressAll(){ try { nameFeedBtn(); dressLensTabs(); dressChooser(); } catch (e) {} }
   var ch = document.getElementById('uhChooser');
   if (ch) new MutationObserver(dressAll).observe(ch, { attributes: true, attributeFilter: ['class'], childList: true, subtree: true });
   var n = 0;
