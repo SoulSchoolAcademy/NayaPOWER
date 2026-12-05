@@ -26386,13 +26386,10 @@ header.top #uhFeedBtn{background:#050607;box-shadow:0 0 0 3px #050607,0 0 0 5px 
 @media (min-width:641px){
 header.top [data-hub-menu-btn]{order:1}
 header.top #uhFeedBtn{order:2}
-header.top > div:has(.powercast-topbtn){order:4;margin-left:auto}
-header.top .notif-light{order:5}
+header.top .powercast-topbtn{margin-left:auto}
 }
 /* — Smart Tabs: evident glyphs + fitted mobile bars (Shawn 19:07-19:08) — */
 .lens-tab .tab-jewel svg{width:15px;height:15px;display:block}
-.lens-tab .lens-words{min-width:0;overflow:hidden}
-.lens-tab .lens-words b{display:block;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:640px){
 .lens-tab .lens-words{display:block!important}
 .lens-tab{flex:1 1 0;min-width:0;padding-left:8px;padding-right:8px}
@@ -26538,7 +26535,7 @@ header.top .notif-light{order:5}
     function segSvg(key){ var sg = document.querySelector('.notif-seg[data-notif="' + key + '"]'); return sg ? sg.querySelector('svg') : null; }
     var tabs = document.querySelectorAll('.lens-tab');
     for (var i = 0; i < tabs.length; i++) {
-      var lens = tabs[i].classList.contains('lens-activity') ? 'activity' : (tabs[i].classList.contains('lens-personal') ? 'personal' : (tabs[i].classList.contains('lens-collective') ? 'collective' : tabs[i].getAttribute('data-lens')));
+      var lens = tabs[i].getAttribute('data-lens');
       if (lens && NAMES[lens]) { tabs[i].title = NAMES[lens]; tabs[i].setAttribute('aria-label', NAMES[lens]); }
       var jewel = tabs[i].querySelector('.tab-jewel');
       if (jewel && !jewel.querySelector('svg')) {
@@ -26549,7 +26546,7 @@ header.top .notif-light{order:5}
         if (srcSvg) { jewel.innerHTML = ''; jewel.appendChild(srcSvg.cloneNode(true)); }
       }
     }
-    var act = document.querySelector('.lens-tab.lens-activity .lens-orb, .lens-tab[data-lens="activity"] .lens-orb');
+    var act = document.querySelector('.lens-tab[data-lens="activity"] .lens-orb');
     var seg = document.querySelector('.notif-seg[data-notif="activity"]');
     if (act && seg) {
       var col = getComputedStyle(seg).getPropertyValue('--nc');
