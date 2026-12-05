@@ -36547,7 +36547,10 @@ body.f29-deck-open.f40-bar-nav #os-f15-deck .os-f15-arrow{visibility:hidden!impo
 #os-se-num .reel.d9{box-shadow:0 18px 34px rgba(0,0,0,.85),0 0 40px rgba(162,28,175,.55),inset 0 1px 0 rgba(255,255,255,.35) !important;}
 /* Item 3 (plate): the plate paints ABOVE the dial's tick ring, so no tick
    can strike through its readout. */
-.fam-gauge-overlay .gauge-digital{z-index:40 !important;}
+.fam-gauge-overlay .gauge-digital{z-index:60 !important;background:linear-gradient(180deg,#0b0b10,#050508) !important;opacity:1 !important;}
+/* (the plate's glass translucency let the dial's tick ring print through its
+   own readout — the checker's "plate prints on itself". The plate is a
+   readout box: its ground is solid, its numbers print on it alone.) */
 /* Item 3 (plate): ONE readout — the second % pill under the gauge is gone;
    the gauge's own digital plate is the single plate. */
 #famGaugeSecond{display:none !important;}
