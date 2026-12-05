@@ -6853,3 +6853,18 @@ body.sp-deck-on #top.gr-stage{padding-top:8px!important}
   }
 })();
 </script>
+
+<!-- PI-FIX34 seam (appended, wins by order) -->
+<style id="pi-fix34-css">
+/* PI-FIX34 — the "+ MAKE A NOTE ON THIS BOARD" pill (.sp-note-btn) clipped at 390.
+   Measured on the staged bytes (Chromium, project d90fa7da…, 390px): the pill's box
+   already sits exactly inside its board (btn right 341 = board inner right 341), but
+   the label is 319px of nowrap text in a 238px text area (17px, weight 800,
+   letter-spacing .1em, padding 13px 26px; btn scrollW 345 vs clientW 290), so the
+   board cut the label mid-word ("…ON THIS BOA"). Fix, this pill only: the label
+   wraps inside the pill's own width instead of running off — same pill, same words,
+   same 17px — and the side padding tightens to 14px so the wrapped lines sit
+   centred with air. At widths where the label fits on one line, it stays one line.
+   Nothing else changes. */
+.sp-note-btn{white-space:normal !important;line-height:1.3;padding-left:14px;padding-right:14px}
+</style>
