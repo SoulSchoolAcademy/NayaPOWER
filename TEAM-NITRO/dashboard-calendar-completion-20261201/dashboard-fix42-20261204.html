@@ -36615,9 +36615,13 @@ html.fix8-lock:not(.fix8-drill-open) .dash-shell{height:100dvh !important;overfl
     /* settle gate: the overlay must hold one size across two ticks and the
        data must have landed before any orb is moved — a push computed
        against a still-growing gauge would strand the orbs too far out. */
-    if (Math.abs(orr.width - lastOvW) > 1) { lastOvW = orr.width; ovStable = 0; return; }
-    lastOvW = orr.width; ovStable++;
-    if (ovStable < 2 || !window._dashDataLanded) return;
+    if (Math.abs(orr.width - lastOvW) > 1) { lastOvW = orr.width; ovStable = 0; }
+    else ovStable++;
+    if (!window._dashDataLanded || orr.width < 120) return;
+    /* featuring a metric grows the gauge into that metric's dial — the ring
+       must re-clear against the GROWN bezel at once, not after two stable
+       ticks; the two-tick wait guards only the boot growth. */
+    if (ovStable < 2 && !window._featuredMetric) return;
     var cx = orr.left + orr.width/2, cy = orr.top + orr.height/2, R = orr.width/2;
     var gap = GAP();
     nodes.forEach(function(n){
@@ -36672,7 +36676,13 @@ html.fix8-lock:not(.fix8-drill-open) .dash-shell{height:100dvh !important;overfl
       }
     } catch(e){}
   }
-  function tick(){ clearFlip(); pillsLane(); enforce(); featuredDup(); plateGuard(); }
+  var lastFeatKey = '__boot';
+  function tick(){
+    clearFlip(); pillsLane(); enforce(); featuredDup(); plateGuard();
+    var k = window._featuredMetric ? window._featuredMetric.key : null;
+    if (k !== lastFeatKey) { lastFeatKey = k;
+      setTimeout(enforce, 350); setTimeout(enforce, 800); setTimeout(enforce, 1400); }
+  }
   if (typeof window.ldLayoutNodes === 'function' && !window.ldLayoutNodes._f42) {
     var orig = window.ldLayoutNodes;
     var wrapped = function(){ var r = orig.apply(this, arguments); setTimeout(tick, 30); return r; };
