@@ -2504,6 +2504,35 @@ body.hc-connect-off .rail-people{display:none !important}
 #panel-contacts .person .orb.nb-official{--s:84px;width:84px;height:84px}
 #panel-contacts .hub-people-list{max-height:none;overflow:visible}
 
+
+/* ===== RW3 · SHAWN'S EYE ROUND (2026-12-05) — module layer only; the harvested Code Set above is untouched ===== */
+/* 1 · the conversation IS the feed's intelligent board: the board takes the row's full width like a feed
+   board, and the words sit on a RAISED inner board — light fill + deep shadow define it, never an outline. */
+.lc-row .gboard-rboard{max-width:none}
+.lc-row.them .lc-msgcol,.lc-row.mine .lc-msgcol{align-items:stretch}
+.lc-msg .gboard-body{padding:8px 20px 20px}
+.lc-msg .elevated-card,.lc-block .elevated-card{padding:20px 22px;border-color:rgba(255,255,255,.42);
+ background:radial-gradient(130% 95% at 16% 0%,rgba(255,255,255,.16),rgba(255,255,255,0) 55%),linear-gradient(145deg,#2f323b 0%,#1e1f26 52%,#14151a 100%);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -12px 20px rgba(0,0,0,.42),0 16px 30px rgba(0,0,0,.55)}
+.lc-msg .elevated-card p{line-height:1.65}
+.lc-msg .elevated-card>.jewel{flex:none;margin-top:3px}
+/* the read-back cards (mail in Sent/Inbox, notes) carry the same raised board treatment */
+.lc-readback{padding:20px 22px;border-color:rgba(255,255,255,.42);
+ background:radial-gradient(130% 95% at 16% 0%,rgba(255,255,255,.13),rgba(255,255,255,0) 55%),linear-gradient(145deg,#2b2e36 0%,#1c1d24 52%,#131419 100%);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.20),inset 0 -12px 20px rgba(0,0,0,.42),0 16px 30px rgba(0,0,0,.5)}
+/* 3 · NO FILL, NO FLAT: a pressed pill stays obsidian — its colour lives in the rim + glow (Design Laws §5) */
+.lc-pill[aria-pressed="true"],#list-cats .lc-chip[aria-pressed="true"]{background:radial-gradient(circle at 32% 28%,#3b3e48,#0b0c10 74%);color:#fff;border-color:var(--pc);
+ box-shadow:0 0 0 1.5px var(--pc),0 0 20px var(--pcg),inset 0 2px 5px rgba(255,255,255,.30),inset 0 -6px 10px rgba(0,0,0,.55)}
+/* 4 · hover LIGHTS the person: lift + glow in their own colour, unmissable at a glance */
+.lc-person{--prc:#8e24aa;--prcg:rgba(142,36,170,.35)}
+.lc-person:hover{transform:translateY(-3px);border-color:var(--prc);background:linear-gradient(180deg,#20212a,#101116);
+ box-shadow:0 0 0 1.5px var(--prc),0 12px 26px rgba(0,0,0,.55),0 0 30px var(--prcg),inset 0 0 24px var(--prcg)}
+/* 6 · every block can be exited: the remove jewel sits in the block's own corner */
+.lc-block{position:relative}
+.lc-block-x{position:absolute;top:10px;right:10px;z-index:6;background:none;border:0;padding:0;cursor:pointer;line-height:0}
+.lc-block textarea{padding-right:42px}
+/* the send sheet carries the pickers now — their labels ride the panel */
+#panel-dest .lab{font-size:17px;margin:12px 0 6px;color:#e8eaf2}
 </style></head>
 <body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <radialGradient id="gGold" cx="0.35" cy="0.3" r="0.95"><stop offset="0" stop-color="#fff3c4"/><stop offset="0.45" stop-color="#ffd94d"/><stop offset="0.78" stop-color="#d4a017"/><stop offset="1" stop-color="#8a5f02"/></radialGradient>
@@ -2524,8 +2553,8 @@ body.hc-connect-off .rail-people{display:none !important}
       <div><div class="nm">Naya</div></div>
     </div>
   
-    <button class="lc-iconbtn" id="btn-contacts" title="Active Contacts" aria-label="Active Contacts — people online now and recently"><span class="orb sym-orb" style="--s:40px" role="img" aria-label="Active Contacts"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5S13.9 16 14.5 19"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.7c2.3.2 4.3 1.6 5 4.3"/></svg></span></button>
     <button class="lc-iconbtn" id="btn-lists" title="Smart Lists" aria-label="Smart Lists — your lists by category, and search the whole network"><span class="orb sym-orb" style="--s:40px" role="img" aria-label="Smart Lists"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4.5" cy="6" r="1.3" fill="#fff"/><circle cx="4.5" cy="12" r="1.3" fill="#fff"/><circle cx="4.5" cy="18" r="1.3" fill="#fff"/></svg></span></button>
+    <button class="lc-iconbtn" id="btn-contacts" title="Active Contacts" aria-label="Active Contacts — people online now and recently"><span class="orb sym-orb" style="--s:40px" role="img" aria-label="Active Contacts"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5S13.9 16 14.5 19"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.7c2.3.2 4.3 1.6 5 4.3"/></svg></span></button>
   </div>
 
   <div class="lc-dayline"><div class="ib-stamp lc-stamp-plaque"><span class="live-dot" style="background:#c62828;border-radius:50%;display:inline-block"></span><span class="ib-stamp-rel">Friday, December</span><span class="lc-tile" style="--tc:#07925f">4</span><span aria-hidden="true">,</span><span aria-label="2026" style="display:inline-flex;gap:2px"><span class="lc-tile" style="--tc:#c2410c">2</span><span class="lc-tile" style="--tc:#ffffff">0</span><span class="lc-tile" style="--tc:#c2410c">2</span><span class="lc-tile" style="--tc:#3f51b5">6</span></span><span class="lc-time" id="lc-clock">6:45 PM</span></div></div>
@@ -2535,19 +2564,19 @@ body.hc-connect-off .rail-people{display:none !important}
     <div class="lc-conv" id="conv">
       <div class="lc-row them"><button class="lc-iconbtn" data-open-card="naya" aria-label="Naya's card"><span class="orb nb-official" data-letter="N" style="--s:48px"></span></button>
         <div class="gboard-rboard lc-msg arrive" style="--dc:#7d00e6;--rim-delay:0s"><div class="gboard-head"><span class="jewel" style="--jc:#7d00e6;--jcg:rgba(125,0,230,.72)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2.2-2.9A8 8 0 1 1 21 12z"/></svg></span><h3>Naya</h3></div>
-        <div class="gboard-body"><div class="elevated-stack"><div class="elevated-card"><p>Good evening, Shawn. This room is alive now — every message a board of graphite and light, handed back and forth between us.</p></div></div></div></div></div>
+        <div class="gboard-body"><div class="elevated-stack"><div class="elevated-card"><span class="jewel" style="--jc:#7d00e6;--jcg:rgba(125,0,230,.72)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2.2-2.9A8 8 0 1 1 21 12z"/></svg></span><p>Good evening, Shawn. This room is alive now — every message a board of graphite and light, handed back and forth between us.</p></div></div></div></div></div>
       <div class="lc-row mine"><button class="lc-iconbtn" data-open-card="shawn" aria-label="Your card"><span class="orb nb-official" data-letter="S" style="--s:48px"></span></button>
         <div class="gboard-rboard lc-msg" style="--dc:#0f52ba;--rim-delay:-7s"><div class="gboard-head"><span class="jewel" style="--jc:#0f52ba;--jcg:rgba(15,82,186,.72)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2.2-2.9A8 8 0 1 1 21 12z"/></svg></span><h3>Shawn</h3></div>
-        <div class="gboard-body"><div class="elevated-stack"><div class="elevated-card"><p>Show me the most beautiful DM interface anyone has ever seen.</p></div></div></div></div></div>
+        <div class="gboard-body"><div class="elevated-stack"><div class="elevated-card"><span class="jewel" style="--jc:#0f52ba;--jcg:rgba(15,82,186,.72)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2.2-2.9A8 8 0 1 1 21 12z"/></svg></span><p>Show me the most beautiful DM interface anyone has ever seen.</p></div></div></div></div></div>
       <div class="lc-row them"><button class="lc-iconbtn" data-open-card="naya" aria-label="Naya's card"><span class="orb nb-official" data-letter="N" style="--s:48px"></span></button>
         <div class="gboard-rboard lc-msg" style="--dc:#07925f;--rim-delay:-14s"><div class="gboard-head"><span class="jewel" style="--jc:#07925f;--jcg:rgba(7,146,95,.72)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2.2-2.9A8 8 0 1 1 21 12z"/></svg></span><h3>Naya</h3></div>
-        <div class="gboard-body"><div class="elevated-stack"><div class="elevated-card"><p>The builders are here — and every word in this room is a jewel, lit up and alive. Write below, and watch your own words land as a living board. Send the same object as Mail, a Post, or a Note — its face never changes, only where it goes.</p></div></div></div></div></div>
+        <div class="gboard-body"><div class="elevated-stack"><div class="elevated-card"><span class="jewel" style="--jc:#07925f;--jcg:rgba(7,146,95,.72)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2.2-2.9A8 8 0 1 1 21 12z"/></svg></span><p>The builders are here — and every word in this room is a jewel, lit up and alive. Write below, and watch your own words land as a living board. Send the same object as Mail, a Post, or a Note — its face never changes, only where it goes.</p></div></div></div></div></div>
       <div class="lc-typing" id="typing"><span class="jewel" style="--jc:#7d00e6;--jcg:rgba(125,0,230,.72)"></span><span class="jewel" style="--jc:#7d00e6;--jcg:rgba(125,0,230,.72)"></span><span class="jewel" style="--jc:#7d00e6;--jcg:rgba(125,0,230,.72)"></span></div>
     </div>
    </section>
-   <section class="lc-face" id="face-mail"><div class="lc-conv"><div class="lc-facehead"><span class="jewel" style="--jc:#0f52ba;--jcg:rgba(15,82,186,.72)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="M3.5 8l8.5 6 8.5-6"/></svg></span><h3>Smart Mail</h3></div><p class="lc-empty" style="margin-top:0">Your mail lives behind the folder orb — Inbox · Unread · Sent · Scheduled · Smart Posts · Drafts.</p><div id="mail-list"></div></div></section>
-   <section class="lc-face" id="face-post"><div class="lc-conv"><div class="lc-facehead"><span class="jewel" style="--jc:#07925f;--jcg:rgba(7,146,95,.72)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.8" fill="#fff"/><path d="M8.5 15.5a5 5 0 0 1 0-7M15.5 8.5a5 5 0 0 1 0 7M6 18a9.4 9.4 0 0 1 0-12M18 6a9.4 9.4 0 0 1 0 12"/></svg></span><h3>Your Feeds</h3></div><p class="lc-empty" style="margin-top:0">What you send as a Post lands on the feed you chose.</p><div id="post-list"></div></div></section>
-   <section class="lc-face" id="face-note"><div class="lc-conv"><div class="lc-facehead"><span class="jewel" style="--jc:#d4a017;--jcg:rgba(212,160,23,.72)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></span><h3>Manual Notes</h3></div><p class="lc-empty" style="margin-top:0">Yours, in your Smart Vault — organized automatically, linked to this day. What you send as a Note lands here.</p><div id="note-list"></div></div></section>
+   <section class="lc-face" id="face-mail"><div class="lc-conv"><div class="lc-facehead"><span class="jewel" style="--jc:#0f52ba;--jcg:rgba(15,82,186,.72)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="M3.5 8l8.5 6 8.5-6"/></svg></span><h3>Smart Mail</h3></div><div id="mail-list"></div></div></section>
+   <section class="lc-face" id="face-post"><div class="lc-conv"><div class="lc-facehead"><span class="jewel" style="--jc:#07925f;--jcg:rgba(7,146,95,.72)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.8" fill="#fff"/><path d="M8.5 15.5a5 5 0 0 1 0-7M15.5 8.5a5 5 0 0 1 0 7M6 18a9.4 9.4 0 0 1 0-12M18 6a9.4 9.4 0 0 1 0 12"/></svg></span><h3>Your Feeds</h3></div><div id="post-list"></div></div></section>
+   <section class="lc-face" id="face-note"><div class="lc-conv"><div class="lc-facehead"><span class="jewel" style="--jc:#d4a017;--jcg:rgba(212,160,23,.72)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></span><h3>Manual Notes</h3></div><div id="note-list"></div></div></section>
   </div>
 
   <div class="lc-composer" id="composer">
@@ -2567,10 +2596,6 @@ body.hc-connect-off .rail-people{display:none !important}
       <button class="lc-iconbtn" id="btn-mic" title="Dictate" aria-label="Dictate — speak and your words land in the board"><span class="orb sym-orb" style="--s:40px"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg></span></button>
       <button class="lc-iconbtn" id="btn-send" title="Send" aria-label="Send — sends every block you wrote, in order" style="display:none"><span class="orb sym-orb" style="--s:40px"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="2"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4 18-7z"/></svg></span></button>
     </div>
-    <div class="lc-modebanner" id="modebanner" role="status"></div>
-    <div class="lc-dest" id="dest-mail"><p class="lab">Mail it to — pick a name, or type one:</p><div class="lc-combo"><input class="lc-search lc-combo-in" id="addr-in" type="text" placeholder="Type a name, or pick from the list" autocomplete="off" aria-label="Mail it to — pick a name, or type one"><div class="lc-combo-list" id="addr-list" hidden></div></div></div>
-    <div class="lc-dest" id="dest-post"><div class="lc-mp"><button class="lc-mp-row" id="mp-toggle" type="button" aria-pressed="false"><span class="jewel" style="--jc:#d4a017;--jcg:rgba(212,160,23,.72)"></span><span>Mail + Post — they get the link, never the post</span></button><div id="mp-who" hidden><p class="lab">Mail the link to — pick a name, or type one:</p><div class="lc-combo"><input class="lc-search lc-combo-in" id="mp-in" type="text" placeholder="Type a name, or pick from the list" autocomplete="off" aria-label="Mail the link to — pick a name, or type one"><div class="lc-combo-list" id="mp-list" hidden></div></div></div></div></div>
-    <div class="lc-dest" id="dest-note"><p class="lab">Smart Vault · Manual Note · Friday, December 4</p></div>
   </div>
 
   <nav class="lc-switch" aria-label="One app — choose DM, Mail, Post or Note">
@@ -2612,14 +2637,16 @@ body.hc-connect-off .rail-people{display:none !important}
 </nav></div>   </div>    <div class="lc-panel" id="panel-dest" role="dialog" aria-label="Choose where this goes">
     <div class="lc-crow"><h2 style="flex:1" id="dest-title">Post it where?</h2><button class="lc-iconbtn" data-close aria-label="Close — back to writing"><span class="orb sym-orb" style="--s:40px"><svg viewBox="0 0 24 24" width="17" height="17" stroke="#fff" stroke-width="2.4" fill="none"><path d="M5 5l14 14M19 5L5 19"/></svg></span></button></div>
     <p class="sub" id="dest-sub">Pick the feed — the post lands there the moment you choose.</p>
+    <div id="dest-addr" hidden><p class="lab">Mail it to — pick a name, or type one:</p><div class="lc-combo"><input class="lc-search lc-combo-in" id="addr-in" type="text" placeholder="Type a name, or pick from the list" autocomplete="off" aria-label="Mail it to — pick a name, or type one"><div class="lc-combo-list" id="addr-list" hidden></div></div></div>
+    <div id="dest-mp" hidden><div class="lc-mp"><button class="lc-mp-row" id="mp-toggle" type="button" aria-pressed="false"><span class="jewel" style="--jc:#d4a017;--jcg:rgba(212,160,23,.72)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="M3.5 8l8.5 6 8.5-6"/></svg></span><span>Mail + Post — they get the link, never the post</span></button><div id="mp-who" hidden><p class="lab">Mail the link to — pick a name, or type one:</p><div class="lc-combo"><input class="lc-search lc-combo-in" id="mp-in" type="text" placeholder="Type a name, or pick from the list" autocomplete="off" aria-label="Mail the link to — pick a name, or type one"><div class="lc-combo-list" id="mp-list" hidden></div></div></div></div></div>
     <div class="scroll2">
-      <button class="lc-person" data-dest="Personal"><span class="jewel" style="--jc:#07925f;--jcg:rgba(7,146,95,.72)"></span><span class="pn">Personal</span><span class="ps" id="dest-sub-personal">Your personal feed</span></button>
-      <button class="lc-person" data-dest="Business"><span class="jewel" style="--jc:#0f52ba;--jcg:rgba(15,82,186,.72)"></span><span class="pn">Business</span><span class="ps" id="dest-sub-business">Your business feed</span></button>
-      <button class="lc-person" id="dest-world" aria-expanded="false"><span class="jewel" style="--jc:#d4a017;--jcg:rgba(212,160,23,.72)"></span><span class="pn">World</span><span class="ps">Pick your world</span></button>
+      <button class="lc-person" data-dest="Personal" style="--prc:#07925f;--prcg:rgba(7,146,95,.35)"><span class="jewel" style="--jc:#07925f;--jcg:rgba(7,146,95,.72)"></span><span class="pn">Personal</span><span class="ps" id="dest-sub-personal">Your personal feed</span></button>
+      <button class="lc-person" data-dest="Business" style="--prc:#0f52ba;--prcg:rgba(15,82,186,.35)"><span class="jewel" style="--jc:#0f52ba;--jcg:rgba(15,82,186,.72)"></span><span class="pn">Business</span><span class="ps" id="dest-sub-business">Your business feed</span></button>
+      <button class="lc-person" id="dest-world" aria-expanded="false" style="--prc:#d4a017;--prcg:rgba(212,160,23,.35)"><span class="jewel" style="--jc:#d4a017;--jcg:rgba(212,160,23,.72)"></span><span class="pn">World</span><span class="ps">Pick your world</span></button>
       <div id="world-list" hidden>
-        <button class="lc-person" data-world="Naya Academy"><span class="jewel" style="--jc:#d4a017;--jcg:rgba(212,160,23,.72)"></span><span class="pn">Naya Academy</span><span class="ps">Your world</span></button>
-        <button class="lc-person" data-world="AI Masterclass"><span class="jewel" style="--jc:#d4a017;--jcg:rgba(212,160,23,.72)"></span><span class="pn">AI Masterclass</span><span class="ps">Your world</span></button>
-        <button class="lc-person" data-world="Fast Action Club"><span class="jewel" style="--jc:#d4a017;--jcg:rgba(212,160,23,.72)"></span><span class="pn">Fast Action Club</span><span class="ps">Your world</span></button>
+        <button class="lc-person" data-world="Naya Academy" style="--prc:#d4a017;--prcg:rgba(212,160,23,.35)"><span class="jewel" style="--jc:#d4a017;--jcg:rgba(212,160,23,.72)"></span><span class="pn">Naya Academy</span><span class="ps">Your world</span></button>
+        <button class="lc-person" data-world="AI Masterclass" style="--prc:#d4a017;--prcg:rgba(212,160,23,.35)"><span class="jewel" style="--jc:#d4a017;--jcg:rgba(212,160,23,.72)"></span><span class="pn">AI Masterclass</span><span class="ps">Your world</span></button>
+        <button class="lc-person" data-world="Fast Action Club" style="--prc:#d4a017;--prcg:rgba(212,160,23,.35)"><span class="jewel" style="--jc:#d4a017;--jcg:rgba(212,160,23,.72)"></span><span class="pn">Fast Action Club</span><span class="ps">Your world</span></button>
       </div>
     </div>
   </div>
@@ -2730,7 +2757,7 @@ function msgBoard(who, text, c, withHead, arrive, crownHere, delay){
   var b=document.createElement('div'); b.className='gboard-rboard lc-msg'+(arrive?' arrive':'');
   b.style.setProperty('--dc',c); b.style.setProperty('--rim-delay',(delay||0)+'s');
   b.innerHTML=(withHead?'<div class="gboard-head"><span class="jewel" style="--jc:'+c+';--jcg:'+c+'"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2.2-2.9A8 8 0 1 1 21 12z"/></svg></span><h3>'+p.alias+'</h3></div>':'')+
-   '<div class="gboard-body"><div class="elevated-stack"><div class="elevated-card">'+(crownHere&&crownSrc?'<div style="width:100%"><img src="'+crownSrc+'" alt="" style="width:100%;height:auto;display:block;border-radius:12px;margin-bottom:8px"></div>':'')+'<p>'+jewelize(text)+'</p></div></div></div>';
+   '<div class="gboard-body"><div class="elevated-stack"><div class="elevated-card"><span class="jewel" style="--jc:'+c+';--jcg:'+c+'"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2.2-2.9A8 8 0 1 1 21 12z"/></svg></span>'+(crownHere&&crownSrc?'<div style="width:100%"><img src="'+crownSrc+'" alt="" style="width:100%;height:auto;display:block;border-radius:12px;margin-bottom:8px"></div>':'')+'<p>'+jewelize(text)+'</p></div></div></div>';
   return b;
 }
 /* One sent object = one group: the sender's orb once, then one board per written block,
@@ -2754,6 +2781,7 @@ function wireCards(root){ root.querySelectorAll('[data-open-card]').forEach(func
 /* ---- composer blocks ---- */
 var blocksEl=document.getElementById('blocks');
 var boxctl=document.getElementById('boxctl');
+var PLACE={dm:'Write…',mail:'Write your mail…',post:'Write your post…',note:'Write your note…'};
 var FOCUSC=[['#7d00e6','rgba(125,0,230,.5)'],['#0f52ba','rgba(15,82,186,.5)'],['#07925f','rgba(7,146,95,.5)'],['#d4a017','rgba(212,160,23,.5)'],['#c2410c','rgba(194,65,12,.5)'],['#c62828','rgba(198,40,40,.5)'],['#a21caf','rgba(162,28,175,.5)']];
 /* Dictation + Send live INSIDE the typing box, at its end: the control row seats itself
    inside the last block's card, and moves down as blocks are added underneath. */
@@ -2761,8 +2789,9 @@ function placeCtl(){ var cards=blocksEl.querySelectorAll('.elevated-card'); if(c
 function addBlock(text){
   var d=document.createElement('div'); d.className='gboard-rboard lc-block';
   var fc=FOCUSC[blocksEl.children.length % FOCUSC.length]; d.style.setProperty('--fc',fc[0]); d.style.setProperty('--fcg',fc[1]);
-  d.innerHTML='<div class="gboard-body"><div class="elevated-stack"><div class="elevated-card" style="width:100%"><textarea rows="1" placeholder="Write…" aria-label="Message block">'+(text?esc(text):'')+'</textarea></div></div></div>';
+  d.innerHTML='<div class="gboard-body"><div class="elevated-stack"><div class="elevated-card" style="width:100%"><textarea rows="1" placeholder="'+(PLACE[dest]||'Write…')+'" aria-label="Message block">'+(text?esc(text):'')+'</textarea></div></div></div><button type="button" class="lc-block-x" aria-label="Remove this block"><span class="orb sym-orb" style="--s:30px"><svg viewBox="0 0 24 24" width="14" height="14" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></span></button>';
   blocksEl.appendChild(d);
+  d.querySelector('.lc-block-x').addEventListener('click',function(){ if(blocksEl.children.length>1){ d.remove(); } else { var t0=d.querySelector('textarea'); t0.value=''; t0.style.height='auto'; t0.focus(); } placeCtl(); syncSend(); renderRailCounts(); });
   placeCtl();
   var ta=d.querySelector('textarea');
   ta.addEventListener('input',function(){ ta.style.height='auto'; ta.style.height=ta.scrollHeight+'px'; syncSend(); renderRailCounts(); });
@@ -2774,7 +2803,7 @@ function composerBlocks(){ return Array.prototype.map.call(blocksEl.querySelecto
 function composerText(){ return composerBlocks().join('\n'); }
 var sendBtn=document.getElementById('btn-send');
 function syncSend(){ sendBtn.style.display = composerText() ? '' : 'none'; }
-document.getElementById('btn-plus').addEventListener('click',function(){ var ta=addBlock(''); ta.focus(); ta.scrollIntoView({block:'nearest'}); });
+document.getElementById('btn-plus').addEventListener('click',function(){ var ta=addBlock(''); var cp=document.getElementById('composer'); if(cp) cp.scrollTop=cp.scrollHeight; ta.focus(); ta.scrollIntoView({block:'nearest'}); });
 document.getElementById('btn-media').addEventListener('click',function(){ document.getElementById('lc-file').click(); });
 document.getElementById('lc-file').addEventListener('change',function(){ var f=this.files&&this.files[0]; if(!f) return; var rd=new FileReader(); rd.onload=function(){ crownSrc=rd.result; crown=true; var im=document.getElementById('crown-img'); im.src=crownSrc; document.getElementById('crown').classList.add('on'); }; rd.readAsDataURL(f); this.value=''; });
 document.getElementById('crown-x').addEventListener('click',function(){ crown=false; crownSrc=null; document.getElementById('crown-img').removeAttribute('src'); document.getElementById('crown').classList.remove('on'); });
@@ -2786,6 +2815,7 @@ function buildCombo(inId, listId, onPick){
     Object.keys(PEOPLE).forEach(function(id){ if(id==='shawn') return; var p=PEOPLE[id];
       if(f && p.alias.toLowerCase().indexOf(f)<0) return;
       var b=document.createElement('button'); b.type='button'; b.className='lc-person';
+      b.style.setProperty('--prc', pcColorFor(p.alias)); b.style.setProperty('--prcg', pcColorFor(p.alias)+'59');
       b.innerHTML='<span class="orb nb-official" data-letter="'+p.letter+'" style="--s:40px"></span><span class="pn">'+p.alias+'</span><span class="ps'+(p.status==='recent'?' recent':'')+'">'+(p.status==='online'?'online now':p.status==='recent'?'recent':'')+'</span>';
       b.addEventListener('click',function(){ inp.value=p.alias; list.hidden=true; onPick(id, p.alias); });
       list.appendChild(b); });
@@ -2794,25 +2824,13 @@ function buildCombo(inId, listId, onPick){
   inp.addEventListener('input', function(){ renderList(); onPick(resolvePerson(inp.value), inp.value.trim()); });
   inp.addEventListener('blur', function(){ setTimeout(function(){ list.hidden=true; }, 200); });
 }
-buildCombo('addr-in','addr-list', function(id, label){ if(id){ addr=id; addrName=PEOPLE[id].alias; } else { addr='custom'; addrName=label; } updateBanner(); });
+buildCombo('addr-in','addr-list', function(id, label){ if(id){ addr=id; addrName=PEOPLE[id].alias; } else { addr='custom'; addrName=label; } });
 buildCombo('mp-in','mp-list', function(id, label){ if(id){ mpAddr=id; mpLabel=PEOPLE[id].alias; } else { mpAddr=null; mpLabel=label; } });
 var mpToggle=document.getElementById('mp-toggle');
 mpToggle.addEventListener('click', function(){ mailPost=!mailPost; mpToggle.setAttribute('aria-pressed', mailPost?'true':'false'); document.getElementById('mp-who').hidden=!mailPost; });
-/* The destination banner: the mode's face, stated inside the composer where the citizen
-   is writing — unmistakable at a glance (Mail → who it goes to · Post → which feed ·
-   Note → the Vault). DM needs no banner: the conversation itself is the face. */
-var banner=document.getElementById('modebanner');
-var MODEC={mail:'#0f52ba',post:'#07925f',note:'#d4a017'};
-function updateBanner(){ if(dest==='dm'){ banner.className='lc-modebanner'; banner.innerHTML=''; return; }
-  var c=MODEC[dest]; banner.style.setProperty('--bc',c); banner.style.setProperty('--bcg',c+'66');
-  var txt = dest==='mail' ? 'Mail — to '+(addrName||PEOPLE[addr].alias) : dest==='post' ? 'Post' : 'Note — files itself into your Smart Vault';
-  banner.innerHTML='<span class="jewel" style="--jc:'+c+';--jcg:'+c+'"></span><span>'+txt+'</span>'; banner.classList.add('on'); }
-function setDest(d){ dest=d;
-  document.getElementById('dest-mail').classList.toggle('on', d==='mail');
-  document.getElementById('dest-post').classList.toggle('on', d==='post');
-  document.getElementById('dest-note').classList.toggle('on', d==='note');
-  updateBanner();
-}
+/* RW3: no standing banner, no standing destination sections in the composer — the composer is
+   the writing board only. The destination is chosen at SEND, in the sheet (openDestSheet). */
+function setDest(d){ dest=d; }
 /* ---- the jewel picker ---- */
 (function(){ var grid=document.getElementById('emoji-grid'), sys=document.getElementById('emoji-sys');
   function insert(ch){ var tas=blocksEl.querySelectorAll('textarea'); var ta=tas[tas.length-1]; if(!ta) return;
@@ -2927,6 +2945,8 @@ sendBtn.addEventListener('click',function(){ if(dest==='post'||dest==='mail'){ o
 /* ---- mode switch ---- */
 function setMode(m){ document.querySelectorAll('.lc-mode').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-mode')===m?'true':'false'); });
   ['dm','mail','post','note'].forEach(function(f){ document.getElementById('face-'+f).classList.toggle('on', f===m); });
+  blocksEl.querySelectorAll('textarea').forEach(function(t){ t.setAttribute('placeholder', PLACE[m]||'Write…'); });
+  var bl=document.getElementById('btn-later'); if(bl) bl.style.display = m==='dm' ? 'none' : '';
   if(m==='post') setDest('post'); else if(m==='note') setDest('note'); else if(m==='mail') setDest('mail'); else setDest('dm');
   var RN={mail:'Smart Mail',post:'Your Feeds',note:'Manual Notes'}; var rnEl=document.querySelector('.lc-top .nm'); if(rnEl) rnEl.textContent = m==='dm' ? (PEOPLE[partner] ? PEOPLE[partner].alias : 'Naya') : RN[m]; document.getElementById('scroll').scrollTop=0; }
 document.querySelectorAll('.lc-mode').forEach(function(b){ b.addEventListener('click',function(){ setMode(b.getAttribute('data-mode')); }); });
@@ -2936,7 +2956,7 @@ function openPanel(id){ document.querySelectorAll('.lc-panel').forEach(function(
 /* lists door = the Smart Lists top tab now. */
 document.querySelectorAll('[data-close]').forEach(function(b){ b.addEventListener('click',function(){ openPanel(null); }); });
 function personRow(id, extra){ var p=PEOPLE[id];
-  return '<button class="lc-person" data-open-card="'+id+'"><span class="orb nb-official" data-letter="'+p.letter+'" style="--s:48px"></span><span class="pn">'+p.alias+'</span>'+(extra||'')+'<span class="ps'+(p.status==='recent'?' recent':'')+'">'+(p.status==='online'?'online now':p.status==='recent'?'recent':'')+'</span></button>'; }
+  return '<button class="lc-person" data-open-card="'+id+'" style="--prc:'+pcColorFor(p.alias)+';--prcg:'+pcColorFor(p.alias)+'59"><span class="orb nb-official" data-letter="'+p.letter+'" style="--s:48px"></span><span class="pn">'+p.alias+'</span>'+(extra||'')+'<span class="ps'+(p.status==='recent'?' recent':'')+'">'+(p.status==='online'?'online now':p.status==='recent'?'recent':'')+'</span></button>'; }
 /* ===== HARVEST: the Like Minds card functions, verbatim from the Hub build
    (restore-candidate15-barpc.html L9739-9828; harvest-likeminds/MANIFEST.md).
    esc() is the module’s own. ===== */
@@ -3026,7 +3046,7 @@ function renderLists(filter){ var el=document.getElementById('lists-list'); var 
   if(!filter){ html += LISTS[curCat].map(function(id){ return personRow(id); }).join(''); }
   else { var hits=Object.keys(PEOPLE).filter(function(id){ return id!=='shawn' && PEOPLE[id].alias.toLowerCase().indexOf(filter)>=0; });
     html += hits.map(function(id){ var inList = LISTS[curCat].indexOf(id)>=0;
-      return '<div class="lc-person" style="cursor:default"><span class="orb nb-official" data-letter="'+PEOPLE[id].letter+'" style="--s:48px"></span><span class="pn">'+PEOPLE[id].alias+'</span>'+(inList?'<span class="ps">in '+curCat+'</span>':'<button class="lc-chip" data-add="'+id+'">+ Add to '+curCat+'</button>')+'</div>'; }).join('') || '<p class="lc-empty">No one in the network matches.</p>'; }
+      return '<div class="lc-person" style="cursor:default;--prc:'+pcColorFor(PEOPLE[id].alias)+';--prcg:'+pcColorFor(PEOPLE[id].alias)+'59"><span class="orb nb-official" data-letter="'+PEOPLE[id].letter+'" style="--s:48px"></span><span class="pn">'+PEOPLE[id].alias+'</span>'+(inList?'<span class="ps">in '+curCat+'</span>':'<button class="lc-chip" data-add="'+id+'">+ Add to '+curCat+'</button>')+'</div>'; }).join('') || '<p class="lc-empty">No one in the network matches.</p>'; }
   el.innerHTML=html; wireOrbs(el); wireCards(el);
   el.querySelectorAll('[data-add]').forEach(function(b){ b.addEventListener('click',function(){ var id=b.getAttribute('data-add'); if(LISTS[curCat].indexOf(id)<0) LISTS[curCat].push(id); renderLists(document.getElementById('search-network').value.trim().toLowerCase()); }); });
 }
@@ -3058,8 +3078,12 @@ function openCard(id){ var p=PEOPLE[id]; var el=document.getElementById('card-bo
 }
 /* ---- the send-time destination sheet ---- */
 function openDestSheet(kind){ sheetFor=kind; var post = kind==='post';
-  document.getElementById('dest-title').textContent = post? 'Post it where?' : 'File this mail where?';
-  document.getElementById('dest-sub').textContent = post? 'Pick the feed — the post lands there the moment you choose.' : 'Pick the folder — this mail files there the moment you choose.';
+  document.getElementById('dest-addr').hidden = post;
+  document.getElementById('dest-mp').hidden = !post;
+  document.getElementById('dest-title').textContent = post? 'Post it where?' : 'Send this mail — to whom, filed where?';
+  document.getElementById('dest-sub').textContent = post? 'Pick the feed — the post lands there the moment you choose.' : 'Pick who it goes to, then its folder — the mail lands the moment you choose.';
+  var dg = post? '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.8" fill="#fff"/><path d="M8.5 15.5a5 5 0 0 1 0-7M15.5 8.5a5 5 0 0 1 0 7M6 18a9.4 9.4 0 0 1 0-12M18 6a9.4 9.4 0 0 1 0 12"/></svg>' : '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="M3.5 8l8.5 6 8.5-6"/></svg>';
+  document.querySelectorAll('#panel-dest .scroll2 .jewel').forEach(function(j){ j.innerHTML=dg; });
   document.getElementById('dest-sub-personal').textContent = post? 'Your personal feed' : 'Your personal mail';
   document.getElementById('dest-sub-business').textContent = post? 'Your business feed' : 'Your work mail';
   document.getElementById('world-list').hidden=true; document.getElementById('dest-world').setAttribute('aria-expanded','false');
@@ -3071,7 +3095,7 @@ document.getElementById('dest-world').addEventListener('click',function(){ var w
 /* ---- Later: the stack waits in Scheduled ---- */
 document.getElementById('btn-later').addEventListener('click', function(){
   var blocks=composerBlocks(); if(!blocks.length) return;
-  if(dest==='dm'){ banner.style.setProperty('--bc','#d4a017'); banner.style.setProperty('--bcg','rgba(212,160,23,.4)'); banner.innerHTML='<span class="jewel" style="--jc:#d4a017;--jcg:#d4a017"></span><span>Later is for Mail, Post and Note — pick one below, then tap the clock.</span>'; banner.classList.add('on'); setTimeout(updateBanner, 2400); return; }
+  if(dest==='dm'){ return; }
   store.scheduled.unshift({kind:dest, to:addr, toName:addrName, blocks:blocks, text:blocks.join('\n'), img:(crown&&crownSrc)?crownSrc:null});
   save(); blocksEl.innerHTML=''; addBlock(''); crown=false; crownSrc=null; document.getElementById('crown-img').removeAttribute('src'); document.getElementById('crown').classList.remove('on'); syncSend(); renderStores();
   setMode('mail'); setCat('scheduled');
@@ -3120,6 +3144,10 @@ function openConversation(id){ var p=PEOPLE[id]; if(!p) return; partner=id; stor
   var sc2=document.getElementById('scroll'); sc2.scrollTop=sc2.scrollHeight;
 }
 wireCards(document);
+/* RW3 boot: the Hub ADD doors land here with #face=post|note|mail — open on that face.
+   On the DM face, park the conversation at its newest board, clear of the composer. */
+var __fh=(location.hash||'').match(/face=(post|note|mail)/);
+if(__fh){ setMode(__fh[1]); } else { var __bl=document.getElementById('btn-later'); if(__bl) __bl.style.display='none'; var __sc=document.getElementById('scroll'); if(__sc) __sc.scrollTop=__sc.scrollHeight; }
 })();
 </script>
 </body></html>
