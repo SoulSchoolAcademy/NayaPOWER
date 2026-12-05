@@ -26379,6 +26379,9 @@ header.top > div{width:44px!important;min-width:44px!important}
 #uhChooser .uh-ch > button small{flex:0 0 calc(100% - 48px);margin-left:48px}
 }
 @media (max-width:640px){
+#uhChooser .uh-ch > button{height:auto!important;min-height:66px}
+}
+@media (max-width:640px){
 #cvr{overflow:hidden}
 #cvr img{transform:scale(1.3)}
 .ph-head{min-height:330px;align-content:center;row-gap:6px}
@@ -26429,7 +26432,7 @@ header.top > div{width:44px!important;min-width:44px!important}
        inside each nav button. The chooser entries are dressed with clones
        of those exact balls — the sidebar is the source (Shawn 16:47). — */
   function sidebarBall(label){
-    var btns = document.querySelectorAll('.rail.left .nav-btn, .rail .nav-btn');
+    var btns = document.querySelectorAll('.rail.left .nav-btn');
     for (var i = 0; i < btns.length; i++) {
       var lbl = btns[i].querySelector('.lbl');
       if (lbl && lbl.textContent.trim() === label) {
