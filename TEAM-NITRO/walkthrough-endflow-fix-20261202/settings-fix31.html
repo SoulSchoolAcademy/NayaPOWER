@@ -4902,5 +4902,194 @@ function fx15InitialColour(ch){
 })();
 
 </script>
+<script id="fx34-alignment">
+/* ═══ SETTINGS FIX34 — THE ALIGNMENT SEAM · 2026-12-05 ═══
+   (appended seam; base = settings-fix31 bytes verbatim, nothing above
+   changed; strip this seam and fix31 returns byte for byte.)
+
+   SHAWN'S ORDER 2026-12-05 ~11:02–11:04 MST: "create the ultimate aligned
+   settings system and page that is actually aligned with the walkthrough…
+   making sure that we're not doubling things up and that everything is
+   talking to each other and actually parts of each other."
+   Audit: settings-alignment-20261205/ALIGNMENT-AUDIT.md.
+
+   THIS SEAM CLOSES THREE AUDIT VERDICTS:
+   1. D-1 DOUBLED — the page shipped THREE implementations of the same
+      profile fields: the FX22 board (the one visible surface), the FX5
+      read-back board inside #view-profile (17 rows, a DIFFERENT source
+      order — it could show different values for the same citizen), and
+      the FIX4 driver's 14-question flow (a second field system: different
+      keys — nationality/needs/offers — different questions, and an age
+      vocabulary deliberately never bridged to the walk's). FIX31 masked
+      #2 and #3; this seam REMOVES them from the DOM — the #fx5-readback
+      board and the #view-profile view itself — and keeps removing them
+      if anything re-creates them. One citizen, one record, one surface.
+      (FX5's render() no-ops without its view; FIX31's guard no-ops
+      without its view; the driver's only door to the view was already
+      intercepted by FIX31.)
+   2. WALK-ONLY — the walk's Step-11 category picks (F-cats) were written
+      to a Vault row no page read. This seam seats a "Categories" row on
+      the one visible board, directly under "Connect with", carrying the
+      citizen's own F-cats value or an honest "Not set yet" — the same
+      read the FIX19 join once did, restored on the single surface.
+   3. SETTINGS-ONLY + WRONG STORE — Page Privacy (FX20) lived only in
+      localStorage on this subdomain, where the pages it governs can
+      never read it. This seam gives the same taps a record home: one
+      Vault row 'IB-VAULT-<alias>-F-pageprivacy' in the walk's own fx7
+      shape (FX32's Settings-born pattern), written on every privacy tap
+      and read back on load — if the Vault holds privacy values, they
+      win over this device's local copy and the FX20 board re-renders
+      from them. localStorage remains FX20's working store; the Vault
+      row is the citizen's record of the same fact.
+
+   NOT touched, by the audit's own verdicts: Package (no writer exists
+   anywhere — its record home is Shawn's open ruling W-1, not invented
+   here) · the FX33 board (gated by that same ruling) · the thumbnail
+   (device furniture) · Skills display on the board (its editing home
+   is the walk/Skills — the mirror shows it verbatim).
+
+   Probe surface: window.__fx34Report(). */
+(function () {
+  'use strict';
+  var FIELD_PRIVACY = 'pageprivacy';
+  var PRIV_KEY = 'naya.pageprivacy.v1';
+  var PRIV_PAGES = ['personal', 'business', 'space', 'about', 'skills'];
+  var st = { alias: '', stage: 'init', removedFx5: 0, removedProfile: 0, cats: { stage: 'init', value: '' }, privacy: { stage: 'init', fromVault: false, saves: 0, verified: 0 }, errors: [] };
+  window.__fx34Report = function () { return JSON.parse(JSON.stringify(st)); };
+
+  /* config + alias + REST helpers: FX32's own code, verbatim pattern */
+  function cfg() { return window.NayaLiveFeedConfig || { url: 'https://dahisasgpfvziswqvmvm.supabase.co', key: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRhaGlzYXNncGZ2emlzd3F2bXZtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc2MjM3ODgsImV4cCI6MjEwMzE5OTc4OH0.zX2r3T23sKebUMBdNg-4Noxos8JFOHaK2rRwqAVXU_s' }; }
+  function resolveAlias() {
+    try { if (window.__nayaAlias) return String(window.__nayaAlias).trim().toLowerCase(); } catch (e) {}
+    try { var a = (localStorage.getItem('nayanet_smart_alias') || '').trim().toLowerCase(); if (a) return a; } catch (e) {}
+    var seg = (location.pathname.split('/')[1] || '').trim().toLowerCase();
+    return /^[a-z0-9][a-z0-9-]{0,62}$/.test(seg) ? seg : '';
+  }
+  function hh(extra) { var c = cfg(); var h = { 'apikey': c.key, 'Authorization': 'Bearer ' + c.key }; if (extra) Object.keys(extra).forEach(function (k) { h[k] = extra[k]; }); return h; }
+  function IB(field) { return 'IB-VAULT-' + st.alias + '-F-' + field; }
+  function getRows() {
+    var c = cfg(); if (!c || !st.alias) return Promise.reject(new Error('no config or alias'));
+    return fetch(c.url + '/rest/v1/hub_smart_notes?select=ib_id,title,nutshell,author&author=eq.' + encodeURIComponent(st.alias), { headers: hh(), cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('GET HTTP ' + r.status); return r.json(); });
+  }
+  function rowValue(rows, field) {
+    var v = '';
+    (rows || []).forEach(function (r) { if (String(r.ib_id || '') === IB(field)) v = String(r.nutshell || ''); });
+    return v;
+  }
+  function writeRow(field, title, value) {
+    return getRows().then(function (rows) {
+      var exists = (rows || []).some(function (r) { return String(r.ib_id || '') === IB(field); });
+      var c = cfg();
+      if (exists) {
+        return fetch(c.url + '/rest/v1/hub_smart_notes?ib_id=eq.' + encodeURIComponent(IB(field)), { method: 'PATCH', headers: hh({ 'Content-Type': 'application/json', 'Prefer': 'return=representation' }), body: JSON.stringify({ nutshell: value, human_note: value }) })
+          .then(function (r) { if (!r.ok) throw new Error('PATCH HTTP ' + r.status); });
+      }
+      var row = { ib_id: IB(field), title: title, nutshell: value, human_note: value, source: 'vault-citizen-save', author: st.alias, note_created: new Date().toISOString() };
+      return fetch(c.url + '/rest/v1/hub_smart_notes', { method: 'POST', headers: hh({ 'Content-Type': 'application/json', 'Prefer': 'return=representation' }), body: JSON.stringify(row) })
+        .then(function (r) { if (!r.ok && r.status !== 409) throw new Error('POST HTTP ' + r.status); });
+    });
+  }
+  function verifyRow(field, value, tries) {
+    return getRows().then(function (rows) {
+      if (rowValue(rows, field).trim() === String(value).trim()) return true;
+      if (tries > 0) return new Promise(function (res) { setTimeout(function () { res(verifyRow(field, value, tries - 1)); }, 1000); });
+      return false;
+    }).catch(function () { return false; });
+  }
+
+  /* ── 1 · DE-DOUBLING: the FX5 mirror board and the questionnaire view
+         are removed from the DOM, and stay removed ── */
+  function dedupe() {
+    var fx5 = document.getElementById('fx5-readback');
+    if (fx5) { fx5.remove(); st.removedFx5++; }
+    var vp = document.getElementById('view-profile');
+    if (vp) { vp.remove(); st.removedProfile++; }
+  }
+
+  /* ── 2 · CATEGORIES: the walk's F-cats gets its seat on the one board ── */
+  function seatCats() {
+    var board = document.getElementById('fx22-vault');
+    if (!board || board.querySelector('[data-fx34-cats]')) return;
+    var connectRow = null;
+    board.querySelectorAll('.fx22-row').forEach(function (r) {
+      var nm = r.querySelector('.fx22-name');
+      if (nm && nm.textContent.trim() === 'Connect with') connectRow = r;
+    });
+    if (!connectRow) return;
+    var row = connectRow.cloneNode(true);
+    row.setAttribute('data-fx34-cats', '1');
+    row.setAttribute('data-field', 'Categories');
+    row.querySelectorAll('button').forEach(function (b) { b.remove(); });
+    var nm = row.querySelector('.fx22-name'); if (nm) nm.textContent = 'Categories';
+    var vl = row.querySelector('.fx22-val'); if (vl) vl.textContent = st.cats.value || 'Not set yet';
+    connectRow.parentNode.insertBefore(row, connectRow.nextSibling);
+    st.cats.stage = 'seated';
+  }
+
+  /* ── 3 · PAGE PRIVACY: one fact, two homes made one record ── */
+  function privDefaults() { return { personal: 'private', business: 'private', space: 'private', about: 'private', skills: 'private' }; }
+  function privLoadLocal() {
+    var s = privDefaults();
+    try {
+      var raw = JSON.parse(localStorage.getItem(PRIV_KEY) || 'null');
+      if (raw && typeof raw === 'object') PRIV_PAGES.forEach(function (k) { if (raw[k] === 'public' || raw[k] === 'private') s[k] = raw[k]; });
+    } catch (e) {}
+    return s;
+  }
+  function applyPrivacyFromVault(rows) {
+    var raw = rowValue(rows, FIELD_PRIVACY);
+    if (!raw) { st.privacy.stage = 'no-vault-row'; return; }
+    var parsed = null;
+    try { parsed = JSON.parse(raw); } catch (e) {}
+    if (!parsed || typeof parsed !== 'object') { st.privacy.stage = 'vault-row-unparseable'; return; }
+    var s = privLoadLocal(); var changed = false;
+    PRIV_PAGES.forEach(function (k) { if ((parsed[k] === 'public' || parsed[k] === 'private') && s[k] !== parsed[k]) { s[k] = parsed[k]; changed = true; } });
+    if (changed) {
+      try { localStorage.setItem(PRIV_KEY, JSON.stringify(s)); } catch (e) {}
+      var board = document.getElementById('fx20-privacy');
+      if (board) board.remove(); /* FX20's own observer re-injects it from the updated store */
+      st.privacy.fromVault = true;
+    }
+    st.privacy.stage = 'applied-from-vault';
+  }
+  function syncPrivacyToVault() {
+    var value = JSON.stringify(privLoadLocal());
+    writeRow(FIELD_PRIVACY, 'Page privacy — pageprivacy [pageprivacy]', value)
+      .then(function () { return verifyRow(FIELD_PRIVACY, value, 3); })
+      .then(function (ok) { st.privacy.saves++; if (ok) st.privacy.verified++; st.privacy.stage = ok ? 'saved-verified' : 'saved-unverified'; })
+      .catch(function (e) { st.errors.push('privacy-save: ' + e.message); });
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target && e.target.closest ? e.target.closest('.fx20-ctl') : null;
+    if (t) setTimeout(syncPrivacyToVault, 450);
+  }, true);
+
+  function boot() {
+    st.alias = resolveAlias();
+    dedupe();
+    if (window.MutationObserver) {
+      var pending = false;
+      new MutationObserver(function () {
+        if (pending) return; pending = true;
+        setTimeout(function () { pending = false; dedupe(); seatCats(); }, 250);
+      }).observe(document.body, { childList: true, subtree: true });
+    }
+    var n = 0;
+    var iv = setInterval(function () { dedupe(); seatCats(); if (++n > 80) clearInterval(iv); }, 1500);
+    if (!st.alias) { st.errors.push('no-alias'); st.stage = 'no-alias'; return; }
+    getRows().then(function (rows) {
+      st.cats.value = rowValue(rows, 'cats').trim();
+      st.cats.stage = st.cats.value ? 'loaded' : 'loaded-empty';
+      applyPrivacyFromVault(rows);
+      seatCats();
+      st.stage = 'applied';
+    }).catch(function (e) { st.errors.push('getRows: ' + e.message); st.stage = 'rows-failed'; });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(boot, 300); });
+  else setTimeout(boot, 300);
+})();
+</script>
+
 </body>
 </html>
