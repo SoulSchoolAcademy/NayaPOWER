@@ -26312,9 +26312,7 @@ setTimeout(boot, 2000);
 </script>
 
 <style id="hub-restore-20261204-css">
-/* RESTORE 2026-12-04 — Shawn's eye-list on the landed rebuild. All rules are
-   the page's own constructions re-scoped or recalibrated; nothing invented. */
-#phOrb .n-letter{
+#phOrb.n-letter, #phOrb .n-letter{
         position:relative; z-index:1;
         font-size:calc(var(--s) * .54);
         background:
@@ -26328,156 +26326,181 @@ setTimeout(boot, 2000);
           drop-shadow(0 .050em 0 #54585f)
           drop-shadow(0 .075em .06em rgba(0,0,0,.95));
       }
-.fc-pi-ico .fc-n-letter{font-family:"Marcellus",Georgia,serif;font-size:19px;line-height:1;color:#fff}
-/* Hub Bar icons ~12% smaller so nothing clips (his spec: 10-15% smaller) */
-#notif-light{width:39px!important;height:39px!important;min-height:39px!important}
-#notif-light .nl-ball{width:19px!important;height:19px!important}
-.powercast-topbtn{font-size:15px!important}
-/* cover top-right row (the Academy/link pills) ~12% smaller, same construction */
-#hiLinkRow .mw-mship-btn{font-size:15px!important;padding:7px 13px!important}
+.fc-n-letter{font-family:Marcellus,serif;font-size:19px;color:#fff;line-height:1}
+.notif-light{width:44px!important;height:44px!important}
+.notif-light .nl-ball{width:22px!important;height:22px!important}
+#hiLinkRow a, #hiLinkRow button{font-size:15px!important;padding:7px 13px!important}
 #hiLinkRow .jwrap{transform:scale(.88)}
-/* name sits closer to the initial — one locked unit (was 22px, now ~12px) */
-.ph-head{column-gap:10px!important}
-/* the chooser: three at a time, scroll for the rest; sidebar-clone jewels */
-#uhChooser .uh-ch{max-height:212px!important;overflow-y:auto!important}
-#uhChooser .uh-ch button{display:flex!important;align-items:center!important;gap:12px!important}
-#uhChooser .uh-ch button .uh-ch-ico{display:none!important}
-#uhChooser .uh-ch .uh-ch-jewel{flex:none;display:inline-flex}
-.hub-restore-ghead{font-size:13px;letter-spacing:.16em;color:#b9b9c4;padding:8px 4px 3px;font-weight:700}
-.hub-restore-sub{display:flex!important;margin-left:56px!important;width:calc(100% - 56px)!important;min-height:44px!important}
-/* Nutshell points: ONE bullet — the jewel floats at the point's top corner,
-   the text reads beside it and wraps underneath at full board width */
-.gboard-body ul{padding-left:0!important;margin-left:0!important}
-.gboard-body li{list-style:none!important;padding-left:0!important;text-indent:0!important}
-.gboard-body li::before{content:none!important}
-.gboard-body li .jewel,.gboard-body li .orb{float:left!important;margin:3px 10px 6px 0!important}
+.ph-head{column-gap:4px}
+body .lens-tabs{top:0!important}
+body .main-show .hero.hero-folded ~ .lens-tabs{top:0!important}
+#uhChooser .uh-ch{max-height:212px;overflow-y:auto}
+#uhChooser .uh-ch > button{display:flex;align-items:center;gap:10px;text-align:left}
+#uhChooser .uh-ch-ico{display:none!important}
+#uhChooser .uh-ch-jewel{flex:none;display:inline-flex}
+#uhChooser .uh-ch-jewel .ball{width:36px;height:36px}
+.hub-restore-ghead{padding:8px 14px 2px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#9fb4cc}
+#uhChooser .r37-worldsub{padding-left:20px}
+#uhFeedBtn{width:44px!important;height:44px!important;min-width:44px!important;border-radius:50%!important;padding:0!important;display:inline-flex!important;align-items:center;justify-content:center;font-size:0!important}
+#uhFeedBtn .uh-feed-chev{display:none!important}
+#uhFeedBtn svg{width:22px;height:22px}
+#uhFeedBtn .ball{width:30px;height:30px}
+.powercast-topbtn{width:44px!important;height:44px!important;min-width:44px!important;border-radius:50%!important;padding:0!important;display:inline-flex!important;align-items:center;justify-content:center;font-size:0!important}
+.powercast-topbtn svg{width:22px;height:22px}
+[data-hub-menu-btn]{width:44px!important;height:44px!important;min-width:44px!important;border-radius:50%!important}
+.gboard-body ul{padding-left:0!important}
+.gboard-body li{list-style:none!important;padding-left:0!important}
+.gboard-body li::before{content:none!important;display:none!important}
+.gboard-body li .jewel, .gboard-body li .orb{float:left;margin:3px 10px 6px 0}
 @media (max-width:640px){
-  /* the feed row is icons only: menu · Feed (title: Smart Feeds) · notif · PowerCast */
-  #uhFeedBtn{font-size:0!important;gap:0!important;padding:0 13px!important}
-  #uhFeedBtn svg{width:24px!important;height:24px!important}
-  .powercast-topbtn{font-size:0!important;padding:0 11px!important}
-  .powercast-topbtn svg{width:22px!important;height:22px!important}
-  /* the mobile cover: the same picture, wider; the portal composition centred */
-  #cvr{overflow:hidden!important}
-  #cvr img{transform:scale(1.3)}
-  .ph-head{min-height:330px!important;align-content:center!important;row-gap:6px!important}
-  /* bottom bar: icons only (names on hover/title), one size, even spacing */
-  .notif-bar .notif-seg{font-size:0!important}
-  .notif-bar .notif-row{justify-content:space-evenly!important}
-  .notif-bar .jwrap,.notif-bar .jewel{width:50px!important;height:50px!important}
-  .notif-bar .jewel svg{width:58%!important;height:58%!important}
+#cvr{overflow:hidden}
+#cvr img{transform:scale(1.3)}
+.ph-head{min-height:330px;align-content:center;row-gap:6px}
+.lens-tab{flex:1 1 0!important;font-size:0!important;justify-content:center!important}
+.lens-tab .lens-orb{margin:0!important}
+.notif-bar .notif-seg{font-size:0!important;gap:0!important}
+.notif-bar .notif-row{justify-content:space-evenly!important}
+.notif-bar .notif-seg .jewel{width:50px!important;height:50px!important}
+.notif-bar .notif-seg .jewel svg{width:58%!important;height:58%!important}
 }
 </style>
 <script id="hub-restore-20261204">
-/* RESTORE 2026-12-04 — persistent guardians in the page's own idiom
-   (hub-refine's standing-interval pattern): the notification ball re-seats
-   if a late bar rebuild ever wipes it; the Feed chooser is dressed with the
-   sidebar's own jewels, current hub first, three at a time; the Worlds
-   sub-level groups Your Worlds (created) over Naya Worlds (joined). */
+/* HUB RESTORE SEAM v2 (Shawn's eye-list, 2026-12-04). Every part below is
+   the page's own machinery, re-seated or re-dressed — nothing invented. */
 (function(){
-  "use strict";
-  /* — the notification ball, r50's own construction — */
+  'use strict';
+  /* — the notification ball: r50's own construction, re-seated if a later
+       unit clears it (observed live: present at +15s, gone at +35s) — */
+  var MAIL_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5l8.5 6 8.5-6"/></svg>';
   function seatLight(){
     if (document.getElementById('notif-light')) return;
-    var feed = document.querySelector('.top .hub-obsidian-btn');
-    if (!feed || !feed.parentNode) return;
+    var bar = document.querySelector('header.top.btnset') || document.querySelector('header.top');
+    if (!bar) return;
     var seg = document.querySelector('.notif-seg[data-notif="mail"]');
-    var cnt = seg ? seg.querySelector('.notif-count') : null;
-    var n = cnt ? (parseInt(cnt.textContent || '0', 10) || 0) : 0;
+    var n = 0;
+    if (seg) { var m = (seg.textContent || '').match(/(\d+)/); if (m) n = parseInt(m[1], 10) || 0; }
     var b = document.createElement('button');
-    b.className = 'notif-light' + (n > 0 ? '' : ' seen'); b.type = 'button'; b.id = 'notif-light';
-    b.setAttribute('aria-label', 'Notifications: mail and messages are waiting. Opens Messages.');
-    b.innerHTML = '<span class="nl-ball" aria-hidden="true"></span><span class="nl-count" aria-hidden="true">' + n + '</span>';
-    b.addEventListener('click', function(){ var m = document.querySelector('.notif-seg[data-notif="mail"]'); if (m) m.click(); });
-    feed.parentNode.insertBefore(b, feed.nextSibling);
+    b.className = 'notif-light' + (n > 0 ? '' : ' seen');
+    b.id = 'notif-light'; b.type = 'button';
+    b.setAttribute('aria-label', 'Notifications');
+    b.innerHTML = '<span class="nl-ball">' + MAIL_SVG + '</span>' + (n > 0 ? '<span class="nl-count">' + n + '</span>' : '');
+    b.addEventListener('click', function(){ if (seg) seg.click(); });
+    bar.appendChild(b);
   }
-  function syncLight2(){
-    var l = document.getElementById('notif-light'); if (!l) return;
+  function syncLight(){
+    var nl = document.getElementById('notif-light'); if (!nl) return;
     var seg = document.querySelector('.notif-seg[data-notif="mail"]');
-    var cnt = seg ? seg.querySelector('.notif-count') : null;
-    var n = cnt ? (parseInt(cnt.textContent || '0', 10) || 0) : 0;
-    var c = l.querySelector('.nl-count'); if (c) c.textContent = n;
-    l.classList.toggle('seen', n <= 0);
+    var n = 0;
+    if (seg) { var m = (seg.textContent || '').match(/(\d+)/); if (m) n = parseInt(m[1], 10) || 0; }
+    nl.classList.toggle('seen', !(n > 0));
+    var c = nl.querySelector('.nl-count');
+    if (n > 0 && !c) { c = document.createElement('span'); c.className = 'nl-count'; nl.appendChild(c); }
+    if (c) c.textContent = n > 0 ? String(n) : '';
   }
-  setInterval(function(){ seatLight(); syncLight2(); }, 2000);
-  seatLight();
-  /* — the Feed button carries its hover name — */
-  function nameFeedBtn(){
-    var b = document.getElementById('uhFeedBtn');
-    if (b) { b.title = 'Smart Feeds'; b.setAttribute('aria-label', 'Smart Feeds'); }
-  }
-  nameFeedBtn(); setTimeout(nameFeedBtn, 3000);
-  /* — the chooser, dressed from the sidebar's own buttons — */
-  var HOME_PATHS = '<path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/>';
-  function sidebarJewel(label){
+  setInterval(function(){ try { seatLight(); syncLight(); } catch (e) {} }, 2000);
+
+  /* — the sidebar's flowing jewel: a `.ball` (marbleflow + white glyph)
+       inside each nav button. The chooser entries are dressed with clones
+       of those exact balls — the sidebar is the source (Shawn 16:47). — */
+  function sidebarBall(label){
     var btns = document.querySelectorAll('.rail.left .nav-btn, .rail .nav-btn');
-    for (var i = 0; i < btns.length; i++){
-      if ((btns[i].innerText || '').trim().indexOf(label) === 0){
-        var jw = btns[i].querySelector('.jwrap');
-        if (jw) return jw.cloneNode(true);
+    for (var i = 0; i < btns.length; i++) {
+      var lbl = btns[i].querySelector('.lbl');
+      if (lbl && lbl.textContent.trim() === label) {
+        var ball = btns[i].querySelector('.ball');
+        if (ball) return ball.cloneNode(true);
       }
     }
     return null;
   }
-  function dressButton(btn, label, swapHome){
-    if (!btn || btn.querySelector('.uh-ch-jewel')) return;
-    var jw = sidebarJewel(label);
-    if (!jw) return;
-    if (swapHome){
-      var svg = jw.querySelector('svg');
-      if (svg) svg.innerHTML = HOME_PATHS;
-    }
-    var wrap = document.createElement('span');
-    wrap.className = 'uh-ch-jewel'; wrap.appendChild(jw);
-    btn.insertBefore(wrap, btn.firstChild);
-  }
-  var VIEW2BTN = { collective: 'Home Hub', personal: 'Personal Hub', business: 'Business Hub', world: 'Worlds', news: 'News Hub' };
+  var HOME_PATHS = '<path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/>';
+  var DRESS = [
+    { name: 'Home Hub',     from: 'Hub' },
+    { name: 'Personal Hub', from: 'Personal' },
+    { name: 'Business Hub', from: 'Business / Work' },
+    { name: 'Worlds',       from: 'Your World' },
+    { name: 'News Hub',     from: 'Intel Today' }
+  ];
   function chooserBtn(name){
     var bs = document.querySelectorAll('#uhChooser .uh-ch > button');
-    for (var i = 0; i < bs.length; i++){
+    for (var i = 0; i < bs.length; i++) {
       var b = bs[i].querySelector('b');
       if (b && b.textContent.trim() === name) return bs[i];
     }
     return null;
+  }
+  function dressButton(name, fromLabel, swapHome){
+    var btn = chooserBtn(name); if (!btn) return;
+    if (btn.querySelector('.uh-ch-jewel')) return;
+    var ball = sidebarBall(fromLabel); if (!ball) return;
+    if (swapHome) { var svg = ball.querySelector('svg'); if (svg) svg.innerHTML = HOME_PATHS; }
+    var wrap = document.createElement('span');
+    wrap.className = 'uh-ch-jewel'; wrap.appendChild(ball);
+    btn.insertBefore(wrap, btn.firstChild);
+  }
+  function reorderCurrent(){
+    var v = window.uhView || 'collective';
+    var map = { collective: 'Home Hub', personal: 'Personal Hub', business: 'Business Hub', world: 'Worlds', news: 'News Hub' };
+    var name = map[v]; if (!name) return;
+    var btn = chooserBtn(name); if (!btn) return;
+    var list = btn.parentNode;
+    if (list && list.firstElementChild !== btn) list.insertBefore(btn, list.firstElementChild);
   }
   function groupWorlds(){
     var c = document.getElementById('uhChooser'); if (!c) return;
     if (c.querySelector('.hub-restore-ghead')) return;
     var sub = c.querySelector('.r37-worldsub'); if (!sub) return;
     var created = {};
-    c.querySelectorAll('.amd-worlds button').forEach(function(b){ created[(b.textContent || '').trim()] = true; });
-    var yours = [], nayas = [];
-    sub.querySelectorAll('button').forEach(function(b){
-      (created[(b.textContent || '').trim()] ? yours : nayas).push(b);
-    });
-    var frag = document.createDocumentFragment();
-    var h1 = document.createElement('div'); h1.className = 'hub-restore-ghead'; h1.textContent = 'Your Worlds'; frag.appendChild(h1);
-    yours.forEach(function(b){ frag.appendChild(b); });
-    var h2 = document.createElement('div'); h2.className = 'hub-restore-ghead'; h2.textContent = 'Naya Worlds'; frag.appendChild(h2);
-    nayas.forEach(function(b){ frag.appendChild(b); });
-    sub.appendChild(frag);
+    var amd = c.querySelectorAll('.amd-worlds button');
+    for (var i = 0; i < amd.length; i++) created[(amd[i].textContent || '').trim()] = true;
+    var rows = sub.querySelectorAll('button');
+    var yours = document.createElement('div'); yours.className = 'hub-restore-ghead'; yours.textContent = 'Your Worlds';
+    var nayas = document.createElement('div'); nayas.className = 'hub-restore-ghead'; nayas.textContent = 'Naya Worlds';
+    var yN = 0, nN = 0, firstY = null, firstN = null;
+    for (var k = 0; k < rows.length; k++) {
+      var nm = (rows[k].textContent || '').trim();
+      if (created[nm]) { if (!firstY) firstY = rows[k]; yN++; } else { if (!firstN) firstN = rows[k]; nN++; }
+    }
+    if (firstY && yN) sub.insertBefore(yours, firstY);
+    if (firstN && nN) sub.insertBefore(nayas, firstN);
   }
   function dressChooser(){
-    var c = document.getElementById('uhChooser'); if (!c) return;
-    dressButton(chooserBtn('Home Hub'), 'Hub', true);
-    dressButton(chooserBtn('Personal Hub'), 'Personal', false);
-    dressButton(chooserBtn('Business Hub'), 'Business / Work', false);
-    dressButton(chooserBtn('Worlds'), 'Your World', false);
-    dressButton(chooserBtn('News Hub'), 'Intel Today', false);
-    var cur = VIEW2BTN[window.uhView || 'collective'];
-    var first = chooserBtn(cur);
-    var ch = c.querySelector('.uh-ch');
-    if (first && ch && ch.firstElementChild !== first) ch.insertBefore(first, ch.firstElementChild);
-    groupWorlds();
+    for (var i = 0; i < DRESS.length; i++) dressButton(DRESS[i].name, DRESS[i].from, DRESS[i].name === 'Home Hub');
+    reorderCurrent(); groupWorlds();
   }
-  var mo = new MutationObserver(function(){ dressChooser(); });
-  function watchChooser(){
-    var c = document.getElementById('uhChooser');
-    if (c) { mo.observe(c, { attributes: true, attributeFilter: ['class'] }); dressChooser(); }
-    else setTimeout(watchChooser, 1500);
+
+  /* — Feed button: hover name + a harvested glyph ball if it has none — */
+  function nameFeedBtn(){
+    var fb = document.getElementById('uhFeedBtn'); if (!fb) return;
+    fb.title = 'Smart Feeds'; fb.setAttribute('aria-label', 'Smart Feeds');
+    if (!fb.querySelector('svg')) {
+      var ball = sidebarBall('Hub');
+      if (ball) { fb.appendChild(ball); }
+    }
   }
-  watchChooser();
-  var n = 0, iv = setInterval(function(){ dressChooser(); if (++n > 90) clearInterval(iv); }, 1000);
+
+  /* — Smart Tabs: hover names everywhere; ACTIVITY wears the bottom bar's
+       own emerald (Shawn: emerald green, never pink) — */
+  function dressLensTabs(){
+    var tabs = document.querySelectorAll('.lens-tab');
+    for (var i = 0; i < tabs.length; i++) {
+      var tx = (tabs[i].textContent || '').trim();
+      if (tx && !tabs[i].title) tabs[i].title = tx;
+    }
+    var act = document.querySelector('.lens-tab[data-lens="activity"] .lens-orb');
+    var seg = document.querySelector('.notif-seg[data-notif="activity"]');
+    if (act && seg) {
+      var col = getComputedStyle(seg).getPropertyValue('--nc');
+      if (col) act.style.setProperty('--mc', col.trim());
+    }
+  }
+
+  function dressAll(){ try { nameFeedBtn(); dressLensTabs(); dressChooser(); } catch (e) {} }
+  var ch = document.getElementById('uhChooser');
+  if (ch) new MutationObserver(dressAll).observe(ch, { attributes: true, attributeFilter: ['class'], childList: true, subtree: true });
+  var n = 0;
+  var iv = setInterval(function(){ dressAll(); if (++n > 90) clearInterval(iv); }, 1000);
+  dressAll();
 })();
 </script>
 </body>
