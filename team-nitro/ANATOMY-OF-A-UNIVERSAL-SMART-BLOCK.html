@@ -2638,6 +2638,43 @@ button.orb, .orb-btn{ cursor:pointer; border:none; background:none; padding:0; f
   .ib-vid .vid-poster.ar-poster-169{aspect-ratio:16/9;height:auto;min-height:0}
   .prov-table{width:100%;border-collapse:collapse;color:#fff;font-size:17px}
   .prov-table td,.prov-table th{border:1px solid rgba(255,255,255,.25);padding:8px 10px;text-align:left;vertical-align:top}
+  /* TOP BOARD SEAM (2026-12-05, Shawn's eye) — no harvested byte edited.
+     The opening board is the intelligent block itself (§3B's construction:
+     .gboard-rboard outer board, .elevated-card inner board and bullet
+     boards). The seam carries only what the harvest does not provide for
+     this seat:
+     (1) THE GLOW — the old board's soft outer glow, transplanted onto the
+     wrapper with its own values (the .ib-layer box-shadow and the
+     ib-breathe keyframes), so the board inside keeps its own hover light;
+     (2) THE HEADER ROW — the reference block's top row: label left, the
+     OFFICIAL N right, and the DATE AND TIME at the TOP CENTRE (his small
+     difference, 2026-12-05 10:14 MST — up out of the middle, so the text
+     gets the room); at phone width the date takes its own centred line
+     at the very top. Label and date in the file's label idiom (white,
+     700 / letterspaced, 17px floor); the dot is the purple jewel colour;
+     (3) THE STANDARD'S TYPE — headline 25 / subheadline 19, the file's
+     own scale (§2.3), flat white, on the inner board above the bullets;
+     (4) THE INNER BOARD — an elevated card seated as a board (display
+     only; its background, border, radius and shadow are the harvested
+     .elevated-card values, untouched);
+     (5) THE LASER — the gboard's own white-diamond rim light (§3B
+     ::after, "a clean white line of light runs slowly around the whole
+     outside edge"), re-lit for this featured board only: later harvested
+     spans set its animation to none, and this file never landed the
+     source's @property --a registration, so the seam drives the same
+     conic — copied stop for stop — with the template's registered orbit
+     angle (--oa, @property-landed at the top of this file) at 24s. */
+  .topboard-glow{--lc:#f4efff;border-radius:18px;box-shadow:0 14px 30px rgba(0,0,0,.56),0 0 34px -8px var(--lc);animation:ib-breathe 6.5s ease-in-out infinite}
+  .topboard-head{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding:18px 22px 12px}
+  .topboard-label{justify-self:start;font-size:17px;font-weight:700;letter-spacing:.22em;color:#fff}
+  .topboard-date{justify-self:center;display:inline-flex;align-items:center;font-size:17px;letter-spacing:.05em;color:#fff;white-space:nowrap}
+  .topboard-dot{flex:none;width:11px;height:11px;border-radius:50%;margin-right:9px;background:radial-gradient(circle at 38% 30%, #c07dff, #7d00e6 55%, #2a0050);box-shadow:0 0 10px rgba(125,0,230,.8)}
+  .topboard-head .orb{margin:0;justify-self:end}
+  .topboard-h{font-family:Marcellus,serif;font-size:25px;font-weight:400;line-height:1.35;color:#fff;margin:2px 0 8px}
+  .topboard-sub{font-size:19px;line-height:1.6;color:#fff;margin:0 0 18px}
+  .btnset .elevated-card.topboard-inner{display:block}
+  .btnset .gboard-rboard.topboard::after{background:conic-gradient(from var(--oa,0deg), transparent 0deg, transparent 64%, rgba(255,255,255,.30) 76%, rgba(255,255,255,.78) 84%, #ffffff 88%, rgba(255,255,255,.78) 92%, rgba(255,255,255,.30) 97%, transparent 99.5%);animation:orbit-spin 24s linear infinite}
+  @media (max-width:560px){.topboard-head{grid-template-columns:1fr auto}.topboard-date{grid-column:1/-1;grid-row:1}.topboard-label{grid-row:2}.topboard-head .orb{grid-row:2}}
 </style>
 </head>
 <body class="member-signed-in">
@@ -2647,13 +2684,84 @@ button.orb, .orb-btn{ cursor:pointer; border:none; background:none; padding:0; f
 <p class="anat-sub">One frame. One block. Every page. — the format every Naya builds with, automatically.</p>
 
 <!-- ============ 0. IN A NUTSHELL ============ -->
-<div class="depth-thirds lay-full">
-  <div class="ib-layer"><div class="ib-layer-body">
-    <div class="b-script">In a Nutshell</div>
-    <p>Every page in NayaNET is built from one universal smart block. The frame around it never changes — the same edges, the same flow, the same back-and-forth buttons, the same N seats. Only the middle changes. The middle is a row of cells, and each cell can hold text, an image, a video, or a player. Choose the row's shape, fill the cells, and the page is built — beautiful and mobile-perfect, every time, because the format does the work.</p>
-    <button type="button" class="ib-n ib-n--small" aria-label="The N"><img src="https://skills.nayanet.app/img/a17ebf80e4e59bd9a.webp" alt="The red N" /></button>
-  </div></div>
+<!-- TOP BOARD (2026-12-05, Shawn's eye): the intelligent block itself,
+     seated whole — outer board, raised inner board, bullet boards — from
+     this file's own §3B construction, per his governing reference (the
+     live feed's IN A NUTSHELL board). The red ball is out; the OFFICIAL
+     N (Code Set span + builder, below) sits in the header seat. The date
+     and time ride at the TOP CENTRE (his small difference, 10:14 MST),
+     and the words follow his standard: headline + subheadline + two
+     bullet boards. The soft outer glow he named good is carried by the
+     wrapper (TOP BOARD SEAM in the presentation glue). -->
+<div class="btnset topboard-glow">
+<article class="gboard-rboard topboard">
+  <div class="topboard-head"><span class="topboard-label">IN A NUTSHELL</span><span class="topboard-date"><span class="topboard-dot"></span><span id="topboard-date"></span></span><span class="orb nb-official" id="n-orb" style="--s:34px" role="img" aria-label="The official N — black obsidian marble, aluminium rim, etched N"></span></div>
+  <div class="gboard-body">
+    <div class="elevated-card topboard-inner">
+      <h3 class="topboard-h">Every page in NayaNET is built from one universal smart block.</h3>
+      <p class="topboard-sub">Choose the row's shape, fill the cells, and the page is built — beautiful and mobile-perfect, every time, because the format does the work.</p>
+      <div class="elevated-stack">
+      <section class="elevated-card"><span class="jewel" style="--jc:#7d00e6;--jcg:#7d00e6"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.8" fill="#fff"/><path d="M8.5 15.5a5 5 0 0 1 0-7M15.5 8.5a5 5 0 0 1 0 7M6 18a9.4 9.4 0 0 1 0-12M18 6a9.4 9.4 0 0 1 0 12"/></svg></span><p>The frame around it never changes — the same edges, the same flow, the same back-and-forth buttons, the same N seats. Only the middle changes.</p></section>
+      <section class="elevated-card"><span class="jewel" style="--jc:#0f52ba;--jcg:#0f52ba"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.8" fill="#fff"/><path d="M8.5 15.5a5 5 0 0 1 0-7M15.5 8.5a5 5 0 0 1 0 7M6 18a9.4 9.4 0 0 1 0-12M18 6a9.4 9.4 0 0 1 0 12"/></svg></span><p>The middle is a row of cells, and each cell can hold text, an image, a video, or a player.</p></section>
+      </div>
+    </div>
+  </div>
+</article>
 </div>
+<script>
+(function(){
+    /* The official N — its own builder, harvested byte for byte from
+       full-set-8.html (same builder as Anatomy of a Smart Note).
+       The stone turns; the etched letter never does. */
+    function orbHTML(inner){
+            return '<span class="cast"></span>' +
+                   '<span class="back"></span>' +
+                   '<span class="under"></span>' +
+                   '<span class="halo"></span>' +
+                   '<span class="ring ring-outer"><span class="comet-spill"></span><span class="comet-tail"></span><span class="comet-filament"></span><span class="comet-head head-a"></span><span class="comet-head head-b"></span></span>' +
+                   '<span class="rim"></span>' +
+                   '<span class="segs"></span>' +
+                   '<span class="core"><span class="marble"></span><span class="core-shade"></span></span>' +
+                   '<span class="ring ring-inner"></span>' +
+                   '<span class="glyph">' + inner + '</span>' +
+                   '<span class="sheen"></span>' +
+                   '<span class="ripple"></span>';
+          }
+    function fillOrb(el, inner){
+            el.innerHTML = orbHTML(inner);
+            var sz = parseFloat(getComputedStyle(el).getPropertyValue('--s')) || 96;
+            el.classList.toggle('tiny', sz <= 28);
+            return el;
+          }
+    var nOrbEl = document.getElementById('n-orb');
+    if (nOrbEl) fillOrb(nOrbEl, '<span class="n-letter">N</span>');
+  })();
+</script>
+<script>
+  (function(){
+  /* press response — the Code Set's own orb press idiom (its I-ball
+     binder in Naya_Code_Set__6.html, "the same surge as the N"),
+     bound here to the seated N. */
+  var nOrbPress = document.getElementById('n-orb');
+  if (nOrbPress) {
+    nOrbPress.addEventListener('pointerdown', function(){ nOrbPress.classList.add('surging','pressing'); });
+    ['pointerup','pointerleave','pointercancel'].forEach(function(ev){
+      nOrbPress.addEventListener(ev, function(){ nOrbPress.classList.remove('surging','pressing'); });
+    });
+  }
+  /* the board's date and time, live — seated at the top centre in the
+     reference block's own format (weekday, month day · year · time). */
+  var tbDate = document.getElementById('topboard-date');
+  if (tbDate) {
+    var now = new Date();
+    var days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+    var months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    var hh = now.getHours(), ap = hh >= 12 ? 'PM' : 'AM'; hh = hh % 12 || 12;
+    var mm = ('0' + now.getMinutes()).slice(-2);
+    tbDate.textContent = days[now.getDay()] + ', ' + months[now.getMonth()] + ' ' + now.getDate() + ' \u00B7 ' + now.getFullYear() + ' \u00B7 ' + hh + ':' + mm + ' ' + ap;
+  }
+  })();
+</script>
 
 <!-- ============ 1. THE FRAME ============ -->
 <h2 class="anat-h">1 · THE FRAME — the part that never changes</h2>
@@ -3394,6 +3502,7 @@ button.orb, .orb-btn{ cursor:pointer; border:none; background:none; padding:0; f
       <tr><td>Layout ratios ⅔·⅓, ⅓·⅔, FULL</td><td>The harvested .depth-thirds grid with its column ratios changed — anatomy presentation, named honestly</td><td>.depth-thirds (1fr 1fr 1fr) is harvested; .lay-21 / .lay-12 / .lay-full are this file's marked glue</td></tr>
       <tr><td>The Writing Block (Post / Mail / Note)</td><td>The live feed’s intelligent board itself — gboard-rboard + section stack in colour order + Rate the Intelligence + social row — as harvested in the mail lane from the Hub board (smartPostHTML / spSections), governed by Shawn’s screenshots of 2026-12-05 09:19 MST</td><td>Source file proof-module-rw.html, 359,128 B, sha256 41176f38d6c19d9a… · the board rules extracted verbatim (164 rules + the .btnset root), 44,147 B, sha256 33c587758b51292b…</td></tr>
       <tr><td>Design-laws check</td><td>check-design-laws.py run on this file and on the live source: the identical 29 findings, all inside the harvested CSS (the template's own small caption/label rules, live today). Carried verbatim under the byte-for-byte law; this file introduces zero new violations.</td><td>29 = 29, diffed finding-by-finding</td></tr>
+      <tr><td>The opening board (In a Nutshell) — the intelligent block itself, seated at the top</td><td>Outer board, raised inner board and bullet boards: this file's own §3B Writing Block construction (.gboard-rboard + .elevated-card), per Shawn's governing reference — the live feed's IN A NUTSHELL board (2026-12-05 ~10:05 MST), with his two rulings of 10:14–10:20 MST: the date and time at the top centre, and the words in his standard form (headline + subheadline + two bullet boards, the board's own sentences re-cut, none invented). The N in its header seat: the OFFICIAL N — span and builder harvested byte for byte from the Naya Code Set (its .orb CSS already rides in this file's harvested styles). The travelling white rim light is the gboard's own white-diamond ::after, re-lit for this board by the marked TOP BOARD SEAM; the soft outer glow is the old board's own, transplanted to the wrapper by the same seam.</td><td>proof-module-rw.html 359,128 B · sha256 41176f38d6c19d9a… · Naya_Code_Set__6.html 375,110 B · sha256 f7ecb95735595834…</td></tr>
       <tr><td>⚠ The Player cell</td><td>NOT harvested — no live player construction exists on the portal/welcome surface today (checked 2026-12-05). Assembled from the Naya Code Set's media parts inside a harvested board.</td><td>FLAGGED — the one non-harvested cell in this anatomy</td></tr>
     </table>
     <button type="button" class="ib-n ib-n--small" aria-label="The N"><img src="https://skills.nayanet.app/img/a17ebf80e4e59bd9a.webp" alt="The red N" /></button>
