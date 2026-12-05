@@ -36618,10 +36618,10 @@ html.fix8-lock:not(.fix8-drill-open) .dash-shell{height:100dvh !important;overfl
     if (Math.abs(orr.width - lastOvW) > 1) { lastOvW = orr.width; ovStable = 0; }
     else ovStable++;
     if (!window._dashDataLanded || orr.width < 120) return;
-    /* featuring a metric grows the gauge into that metric's dial — the ring
-       must re-clear against the GROWN bezel at once, not after two stable
-       ticks; the two-tick wait guards only the boot growth. */
-    if (ovStable < 2 && !window._featuredMetric) return;
+    /* No stability wait: the correction is target-seeking in both
+       directions, so a tick taken mid-growth is corrected by the next one.
+       (Feature changes rebuild the orb nodes, wiping offsets and the
+       featured class alike — the 500ms tick re-applies both promptly.) */
     var cx = orr.left + orr.width/2, cy = orr.top + orr.height/2, R = orr.width/2;
     var gap = GAP();
     nodes.forEach(function(n){
@@ -36688,7 +36688,7 @@ html.fix8-lock:not(.fix8-drill-open) .dash-shell{height:100dvh !important;overfl
     var wrapped = function(){ var r = orig.apply(this, arguments); setTimeout(tick, 30); return r; };
     wrapped._f42 = true; window.ldLayoutNodes = wrapped;
   }
-  setInterval(tick, 900);
+  setInterval(tick, 500);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ setTimeout(tick, 300); });
   else setTimeout(tick, 300);
 })();
