@@ -35,6 +35,8 @@ Notifications, two layers, one system. Layer one: the citizen enters their regul
 
 The four clones and their index. This same interface is made one time and cloned to four homes, each at its own address: Smart Mail (the mail), Smart Post (creating a post opens the same interface and the writing becomes the post), Your Notes (the citizen's own writing, dictation, and uploads, kept in their Smart Vault, auto-organized, never posted or mailed), and Naya Notes (written by Naya at the citizen's ask and filed by her). The Calendar is the day-by-day index of all four: the lists of Naya Notes and Notes, every post by day, every mail by day, all reachable from the calendar. A citizen can start a new Note from the calendar; a Naya Note cannot be started there — Naya makes those.
 
+The four homes, refined (Shawn, 2026-12-05 13:25 MST). Smart Mail's own address includes the DMs — the Messenger lives inside Smart Mail's place, switched by the bottom MESSENGER | MAIL toggle. Smart Post, at its own address, ends in the destination choice — “Now where do you want to post?” — the collective, your personal, your business, one of your worlds, or somebody else's feed. Your Notes take dictation, writing, and image/file uploads into the Smart Vault. Naya Notes run on the same notes interface Naya herself uses; once she has made one, the citizen can view it, edit it, and add to it — origination stays Naya's. And projects sync the faces: everything across all four — notes, Naya notes, posts, mail, images, files — saves into the Vault, and a project gathers its own into one home where they talk to each other.
+
 
 ## What It Means
 
