@@ -28137,10 +28137,10 @@ header.top .powercast-topbtn svg{width:24px!important;height:24px!important}
       +'<option'+(kindSel==='Audio Hub'?' selected':'')+'>Audio Hub</option>'
       +'<option'+(kindSel==='Podcast Hub'?' selected':'')+'>Podcast Hub</option>'
       +'<option'+(kindSel==='World'?' selected':'')+'>World</option></select></label>'
-      +'<label class="aw-check"><input type="checkbox" id="awWorldAuto"> Auto Content for the new world — pull in what is relatable, relevant and valuable</label>'
+      +'<label class="aw-check"><input type="checkbox" id="awWorldAuto"> Auto Content for the new world — ON: the web pours in on its subject. OFF: only your own content</label>'
       +'</fieldset>'
       +'<label class="aw-check"><input type="checkbox" id="awRank"> Rankings on this '+(kind==='post'?'post':'feed')+' — off unless you turn them on</label>'
-      +'<label class="aw-check"><input type="checkbox" id="awAuto"> Auto Content on this feed — pull in what is relatable, relevant and valuable</label>';
+      +'<label class="aw-check"><input type="checkbox" id="awAuto"> Auto Content on this feed — ON: the web pours in on this subject, only what is relatable, relevant and valuable. OFF: only the source itself</label>';
     return h;
   }
   function readPlacement(){
@@ -29684,7 +29684,7 @@ header.top .powercast-topbtn svg{width:24px!important;height:24px!important}
     var kindWord={ podcast:'Podcast', music:'Music', audio:'Audio', video:'Video', image:'Image', article:'Blog' }[kind];
     return '<label class="aw-lbl">'+srcLabel+'<br><input type="text" class="aw-inp" data-wf="src" placeholder="Paste it here"></label>'
       +'<label class="aw-lbl">World name<br><input type="text" class="aw-inp" data-wf="wname" placeholder="Name the new world"></label>'
-      +'<label class="aw-check"><input type="checkbox" data-wf="auto"> Auto Content — the world also pulls in related content, only what is relatable, relevant and valuable</label>'
+      +'<label class="aw-check"><input type="checkbox" data-wf="auto"> Auto Content — ON: the web pours in on this subject, only what is relatable, relevant and valuable. OFF: only your own content fills this world</label>'
       +'<label class="aw-check"><input type="checkbox" data-wf="rank"> Rankings on — the value rating shows on this feed\'s posts (off unless you choose it)</label>'
       +'<p><button class="aw-btn" data-wf="go" type="button">Create the '+kindWord+' World</button></p>'
       +(kind==='video'?'<p style="font-size:17px;color:#fff">YouTube channels: use the ADD menu\'s Smart Feed button — Video kind — the proven YouTube door stands the feed up in YOUR FEEDS.</p>':'');
