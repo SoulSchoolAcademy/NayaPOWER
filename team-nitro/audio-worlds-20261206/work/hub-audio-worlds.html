@@ -28138,6 +28138,7 @@ header.top .powercast-topbtn svg{width:24px!important;height:24px!important}
       +'<option'+(kindSel==='Podcast Hub'?' selected':'')+'>Podcast Hub</option>'
       +'<option'+(kindSel==='World'?' selected':'')+'>World</option></select></label>'
       +'<label class="aw-check"><input type="checkbox" id="awWorldAuto"> Auto Content for the new world — ON: the web pours in on its subject. OFF: only your own content</label>'
+      +'<label class="aw-check"><input type="checkbox" id="awWorldPrivate"> Private world — only its members see it. Public is the default: anyone can see a public world, even without logging in</label>'
       +'</fieldset>'
       +'<label class="aw-check"><input type="checkbox" id="awRank"> Rankings on this '+(kind==='post'?'post':'feed')+' — off unless you turn them on</label>'
       +'<label class="aw-check"><input type="checkbox" id="awAuto"> Auto Content on this feed — ON: the web pours in on this subject, only what is relatable, relevant and valuable. OFF: only the source itself</label>';
@@ -28153,7 +28154,8 @@ header.top .powercast-topbtn svg{width:24px!important;height:24px!important}
       var nm=document.getElementById('awWorldName');
       var kd=document.getElementById('awWorldKind');
       var wa=document.getElementById('awWorldAuto');
-      out.newWorld={name:(nm&&nm.value.trim())||'', kind:kd?kd.value:'World', autoContent:!!(wa&&wa.checked)};
+      var pv=document.getElementById('awWorldPrivate');
+      out.newWorld={name:(nm&&nm.value.trim())||'', kind:kd?kd.value:'World', autoContent:!!(wa&&wa.checked), private:!!(pv&&pv.checked)};
     }
     if(v.indexOf('world:')===0){ out.type='world'; out.worldId=v.slice(6); }
     return out;
@@ -28180,6 +28182,11 @@ header.top .powercast-topbtn svg{width:24px!important;height:24px!important}
          this world's About substance (vision - goal - motto) */
       var B=window.__awfBasics; window.__awfBasics=null;
       if(B){ w.vision=B.vision||''; w.goal=B.goal||''; w.motto=B.motto||''; }
+      /* the world's own address + visibility + admin seat (the six
+         rulings): named by the citizen, public unless switched off */
+      w.address='nayanet.app/'+(slugify(w.name)||slugify(feed.name));
+      w.private=!!pl.newWorld.private;
+      w.admins=[]; w.creatorAdmin=true;
       var worlds=lsGet(WORLDS_KEY,[]); worlds.push(w); lsSet(WORLDS_KEY,worlds);
       feed.home={type:'world', worldId:w.wid};
       if(pl.newWorld.autoContent && !pl.autoContent){ feed.autoContent=true; feed.autoFromWorld=true; }
@@ -28205,6 +28212,42 @@ header.top .powercast-topbtn svg{width:24px!important;height:24px!important}
     }
     return 'your Personal';
   }
+/* --- world limits, who may create, addresses (Shawn 2026-12-06
+     ~16:33-16:37 MST, all six gaps closed): Power holds 10 worlds,
+     Pro 100, Max unlimited — created and joined counted together, as
+     the pricing page states it. Paid members create worlds; free
+     members can join. A world is named by its citizen and lives at
+     nayanet.app/<name>, taken only if available. The staged tier seam
+     reads the plan from the store key the membership system will own
+     at the production fold; the default citizen here is Power. --- */
+  function slugify(name){ return String(name||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,''); }
+  function addressTaken(slug){ if(!slug) return false; return lsGet(WORLDS_KEY,[]).some(function(w){ return w.address==='nayanet.app/'+slug; }); }
+  function worldTier(){
+    var t='Power';
+    try{ t=localStorage.getItem('nayanet.hub.awplan.v1')||'Power'; }catch(e){}
+    if(t==='Free') return {name:'Free', limit:0};
+    if(t==='Pro') return {name:'Pro', limit:100};
+    if(t==='Max') return {name:'Max', limit:Infinity};
+    return {name:'Power', limit:10};
+  }
+  function worldsHeld(){
+    var ws=lsGet(WORLDS_KEY,[]), conn=lsGet(CONN_KEY,{});
+    var created=ws.filter(function(w){ return !w.createdBy || w.createdBy==='you'; }).length;
+    var joined=ws.filter(function(w){ return w.createdBy && w.createdBy!=='you' && conn[w.wid]; }).length;
+    return created+joined;
+  }
+  function createGate(){
+    var tier=worldTier();
+    if(tier.limit===0) return 'free';
+    if(worldsHeld()>=tier.limit) return 'cap';
+    return '';
+  }
+  function gateWords(){
+    var tier=worldTier();
+    if(tier.limit===0) return 'Creating worlds is for paid members. Free members can join worlds — the Join door is open to you.';
+    return 'You hold '+worldsHeld()+' worlds. '+tier.name+' holds '+tier.limit+' — created and joined counted together, as the pricing page states it.';
+  }
+
   function worldById(wid){
     var ws=lsGet(WORLDS_KEY,[]);
     for(var i=0;i<ws.length;i++) if(ws[i].wid===wid) return ws[i];
@@ -29160,7 +29203,8 @@ header.top .powercast-topbtn svg{width:24px!important;height:24px!important}
     var w=worldById(wid); if(!w) return;
     var conn=lsGet(CONN_KEY,{});
     viewHead(view, w.name, w.kind+' · '+(conn[wid]?'You are connected to this world':'Act here — post, comment, save — and you are connected')
-      +' · Auto Content '+(w.autoContent?'on':'off')+' in this world');
+      +' · Auto Content '+(w.autoContent?'on':'off')+' in this world'
+      +' · '+(w.address||('nayanet.app/'+slugify(w.name)))+(w.private?' · Private world':' · Public world'));
     /* the world's basics — its About substance, asked the walkthrough
        way at creation (any of them may be skipped, and it shows) */
     if(w.vision || w.goal || w.motto){
@@ -29313,6 +29357,93 @@ header.top .powercast-topbtn svg{width:24px!important;height:24px!important}
       d.textContent=date+' · '+title;
       list.appendChild(d);
       tt.value=''; dd.value='';
+    });
+    /* YOUR PLACE IN THIS WORLD — leave, delete, hand over, admins
+       (Shawn 2026-12-06 ~16:35-16:37 MST): a member can leave; the
+       creator can delete, behind a major confirmation in our own
+       frame — "Do you know what you're doing?" — never a native
+       dialog; hand-over = grant another citizen admin, then the
+       creator can turn off their own admin; admins are multiple and
+       the creator sets each one's level (posting - editing -
+       commenting) and can change it. */
+    var place=document.createElement('div');
+    place.className='aw-strip'; place.setAttribute('data-aw-place','');
+    var isCreator=(!w.createdBy || w.createdBy==='you');
+    var admins=w.admins||[];
+    var LEVELS=['posting','editing','commenting'];
+    var ph='<div style="color:#fff;font-size:19px">Your place in this world</div>';
+    if(!isCreator && conn[wid]){
+      ph+='<p><button class="aw-btn" type="button" data-aw-leave>Leave this world</button></p>';
+    }
+    ph+='<div style="color:#fff;font-size:19px;margin-top:12px">Admins</div>';
+    if(isCreator && w.creatorAdmin!==false) ph+='<p style="color:#fff;font-size:17px;margin:6px 0 0">You — creator, admin</p>';
+    if(w.creatorAdmin===false) ph+='<p style="color:#fff;font-size:17px;margin:6px 0 0">You handed over admin — you stand in this world as a member now.</p>';
+    if(!admins.length) ph+='<p style="color:#fff;font-size:17px;margin:6px 0 0">No other admins yet.</p>';
+    admins.forEach(function(a, ai){
+      ph+='<p style="color:#fff;font-size:17px;margin:8px 0 0">'+esc(a.name)+' — admin · level: '
+        +(isCreator && w.creatorAdmin!==false
+          ? '<select class="aw-inp" data-aw-adminlevel="'+ai+'" style="width:auto">'
+            +LEVELS.map(function(L){ return '<option value="'+L+'"'+(a.level===L?' selected':'')+'>'+L+'</option>'; }).join('')+'</select>'
+          : esc(a.level||'posting'))
+        +'</p>';
+    });
+    if(isCreator && w.creatorAdmin!==false){
+      ph+='<label class="aw-lbl">Give admin to<br><input type="text" class="aw-inp" data-aw-adminname placeholder="The citizen\'s name"></label>'
+        +'<label class="aw-lbl">Their level<br><select class="aw-inp" data-aw-adminnewlevel style="width:auto">'
+        +LEVELS.map(function(L){ return '<option value="'+L+'">'+L+'</option>'; }).join('')+'</select></label>'
+        +'<p><button class="aw-btn" type="button" data-aw-admingrant>Grant admin</button></p>'
+        +(admins.length?'<p><button class="aw-btn" type="button" data-aw-adminoff>Turn off my admin — hand over</button></p>':'')
+        +'<p><button class="aw-btn" type="button" data-aw-delete>Delete this world</button></p>';
+    }
+    place.innerHTML=ph;
+    view.appendChild(place);
+    function saveWorld(mut){
+      var ws=lsGet(WORLDS_KEY,[]);
+      ws.forEach(function(x){ if(x.wid===wid) mut(x); });
+      lsSet(WORLDS_KEY, ws);
+    }
+    var leaveBtn=place.querySelector('[data-aw-leave]');
+    if(leaveBtn) leaveBtn.addEventListener('click', function(){
+      var c=lsGet(CONN_KEY,{}); delete c[wid]; lsSet(CONN_KEY, c);
+      renderBar(); openWorldsHome();
+    });
+    var grantBtn=place.querySelector('[data-aw-admingrant]');
+    if(grantBtn) grantBtn.addEventListener('click', function(){
+      var nm=(place.querySelector('[data-aw-adminname]').value||'').trim(); if(!nm) return;
+      var lv=place.querySelector('[data-aw-adminnewlevel]').value;
+      saveWorld(function(x){ x.admins=x.admins||[]; x.admins.push({name:nm, level:lv}); });
+      openWorld(wid);
+    });
+    [].slice.call(place.querySelectorAll('[data-aw-adminlevel]')).forEach(function(sel){
+      sel.addEventListener('change', function(){
+        var ai=Number(sel.getAttribute('data-aw-adminlevel'));
+        saveWorld(function(x){ if(x.admins && x.admins[ai]) x.admins[ai].level=sel.value; });
+      });
+    });
+    var offBtn=place.querySelector('[data-aw-adminoff]');
+    if(offBtn) offBtn.addEventListener('click', function(){
+      saveWorld(function(x){ x.creatorAdmin=false; });
+      openWorld(wid);
+    });
+    var delBtn=place.querySelector('[data-aw-delete]');
+    if(delBtn) delBtn.addEventListener('click', function(){
+      openPanel('Delete this world',
+        '<h3>Do you know what you\'re doing?</h3>'
+        +'<p>Deleting <strong>'+esc(w.name)+'</strong> removes the world, its feeds, and its place in everyone\'s worlds. This cannot be undone.</p>'
+        +'<p><button class="aw-btn" id="awDelNo">Keep the world</button> '
+        +'<button class="aw-btn" id="awDelYes">Yes — delete this world</button></p>');
+      wire('awDelNo', function(b){ b.addEventListener('click', function(){ closePanel(); }); });
+      wire('awDelYes', function(b){ b.addEventListener('click', function(){
+        var fids=w.feedIds||[];
+        var ws=lsGet(WORLDS_KEY,[]).filter(function(x){ return x.wid!==wid; });
+        lsSet(WORLDS_KEY, ws);
+        var fs=lsGet(FEEDS_KEY,[]).filter(function(f){ return fids.indexOf(f.fid)<0; });
+        lsSet(FEEDS_KEY, fs);
+        var c=lsGet(CONN_KEY,{}); delete c[wid]; lsSet(CONN_KEY, c);
+        var wm=lsGet(WM_KEY,[]).filter(function(p){ return p.wid!==wid; }); lsSet(WM_KEY, wm);
+        var we=lsGet(WE_KEY,[]).filter(function(e){ return e.wid!==wid; }); lsSet(WE_KEY, we);
+        closePanel(); renderBar(); openWorldsHome();
+      }); });
     });
     view.scrollIntoView({behavior:'smooth', block:'start'});
   }
@@ -29685,6 +29816,7 @@ header.top .powercast-topbtn svg{width:24px!important;height:24px!important}
     return '<label class="aw-lbl">'+srcLabel+'<br><input type="text" class="aw-inp" data-wf="src" placeholder="Paste it here"></label>'
       +'<label class="aw-lbl">World name<br><input type="text" class="aw-inp" data-wf="wname" placeholder="Name the new world"></label>'
       +'<label class="aw-check"><input type="checkbox" data-wf="auto"> Auto Content — ON: the web pours in on this subject, only what is relatable, relevant and valuable. OFF: only your own content fills this world</label>'
+      +'<label class="aw-check"><input type="checkbox" data-wf="priv"> Private world — only its members see it. Public is the default: anyone can see a public world, even without logging in</label>'
       +'<label class="aw-check"><input type="checkbox" data-wf="rank"> Rankings on — the value rating shows on this feed\'s posts (off unless you choose it)</label>'
       +'<p><button class="aw-btn" data-wf="go" type="button">Create the '+kindWord+' World</button></p>'
       +(kind==='video'?'<p style="font-size:17px;color:#fff">YouTube channels: use the ADD menu\'s Smart Feed button — Video kind — the proven YouTube door stands the feed up in YOUR FEEDS.</p>':'');
@@ -29696,10 +29828,14 @@ header.top .powercast-topbtn svg{width:24px!important;height:24px!important}
       var src=(box.querySelector('[data-wf="src"]').value||'').trim();
       var wname=(box.querySelector('[data-wf="wname"]').value||'').trim();
       if(!src){ go.textContent='Add the link or topic first'; return; }
-      var hubKind={ podcast:'Podcast Hub', music:'Music Hub', audio:'Audio Hub', video:'World', image:'World' }[kind];
+      var g=createGate();
+      if(g){ go.textContent=gateWords(); return; }
+      var slug=slugify(wname);
+      if(slug && addressTaken(slug)){ go.textContent='The address nayanet.app/'+slug+' is taken — name the world something else.'; return; }
+      var hubKind={ podcast:'Podcast Hub', music:'Music Hub', audio:'Audio Hub', video:'World', image:'World', article:'World' }[kind];
       var ac=box.querySelector('[data-wf="auto"]').checked;
       var pl={ type:'new', ratingsOn:box.querySelector('[data-wf="rank"]').checked, autoContent:ac,
-               newWorld:{ name:wname, kind:hubKind, autoContent:ac } };
+               newWorld:{ name:wname, kind:hubKind, autoContent:ac, private:box.querySelector('[data-wf="priv"]').checked } };
       go.textContent='Creating…'; go.disabled=true;
       setTimeout(function(){ if(go.disabled){ go.disabled=false; go.textContent='Create — try again'; } }, 20000);
       /* a new world always walks the basics first (vision - goal -
@@ -29743,6 +29879,7 @@ header.top .powercast-topbtn svg{width:24px!important;height:24px!important}
     row.style.cssText='border-top:1px solid #ffffff1f;padding:12px 0';
     row.innerHTML='<p style="color:#fff;font-size:19px;margin:4px 0"><strong>'+esc(w.name)+'</strong> · '+esc(w.kind)+'</p>'
       +(w.motto?'<p style="color:#fff;font-size:17px;margin:2px 0">Motto — '+esc(w.motto)+'</p>':'')
+      +'<p style="color:#fff;font-size:17px;margin:2px 0">'+(w.address?esc(w.address)+' · ':'')+(w.private?'Private world':'Public world')+'</p>'
       +'<p style="color:#fff;font-size:17px;margin:2px 0">'+esc(tag)+' · Auto Content '+(w.autoContent?'on':'off')+' · '+(w.feedIds||[]).length+' feed(s) inside</p>'
       +'<p><button class="aw-btn" type="button">Open the world</button></p>';
     row.querySelector('.aw-btn').addEventListener('click', function(){ openWorld(w.wid); });
@@ -29777,7 +29914,7 @@ header.top .powercast-topbtn svg{width:24px!important;height:24px!important}
     var s2=doorSection(2, 'Join a World', 'worlds picked for you, with their reasons');
     view.appendChild(s2);
     var worlds=lsGet(WORLDS_KEY,[]), conn=lsGet(CONN_KEY,{});
-    var joinable=worlds.filter(function(w){ return w.createdBy && w.createdBy!=='you' && !conn[w.wid]; });
+    var joinable=worlds.filter(function(w){ return w.createdBy && w.createdBy!=='you' && !conn[w.wid] && !w.private; });
     if(!joinable.length){
       s2.__body.innerHTML='<p style="color:#fff;font-size:19px">No worlds to recommend yet. Recommendations grow from your topics and from the worlds citizens open up — when one fits you, it stands here with its reason.</p>';
     } else {
@@ -29805,6 +29942,14 @@ header.top .powercast-topbtn svg{width:24px!important;height:24px!important}
     view.appendChild(s3);
     var created=worlds.filter(function(w){ return !w.createdBy || w.createdBy==='you'; });
     var joined=worlds.filter(function(w){ return w.createdBy && w.createdBy!=='you' && conn[w.wid]; });
+    var tier=worldTier();
+    var countLine=document.createElement('p');
+    countLine.style.cssText='color:#fff;font-size:17px';
+    countLine.setAttribute('data-aw-count','');
+    countLine.textContent = tier.limit===0
+      ? 'Free membership — joining worlds is open to you; creating worlds is for paid members.'
+      : ('You hold '+worldsHeld()+' worlds'+(isFinite(tier.limit)?(' of '+tier.limit+' ('+tier.name+')'):' ('+tier.name+' — no limit)')+' — created and joined counted together.');
+    s3.__body.appendChild(countLine);
     if(!created.length && !joined.length){
       s3.__body.innerHTML='<p style="color:#fff;font-size:19px">No worlds yet. Create one above, or join one — it will stand here.</p>';
     }
@@ -29825,7 +29970,19 @@ header.top .powercast-topbtn svg{width:24px!important;height:24px!important}
      own overlay frame; the walk app itself is a different surface —
      named in the report.) */
   function gateCreate(pl, fn){
-    if(pl && pl.type==='new') openBasicsWalk(fn);
+    if(pl && pl.type==='new'){
+      var g=createGate();
+      if(g){ openPanel('Your worlds', '<h3>Your worlds</h3><p>'+esc(gateWords())+'</p>'); return; }
+      var nm=document.getElementById('awWorldName');
+      var slug=slugify(nm?nm.value:'');
+      if(slug && addressTaken(slug)){
+        panelError('The address nayanet.app/'+slug+' is taken — name the world something else.');
+        var go=document.getElementById('awfGo');
+        if(go){ go.disabled=false; go.textContent=go.getAttribute('data-label')||'Create the feed'; }
+        return;
+      }
+      openBasicsWalk(fn);
+    }
     else fn();
   }
   function openBasicsWalk(done){
