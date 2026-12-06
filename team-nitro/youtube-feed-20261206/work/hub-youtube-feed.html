@@ -27675,6 +27675,12 @@ header.top .powercast-topbtn svg{width:24px!important;height:24px!important}
   function feedAnchor(){
     var card=document.querySelector('.ib-card');
     if(card&&card.parentElement) return card.parentElement;
+    var prov=document.getElementById('feed-provenance-line');
+    if(prov){
+      var el=prov;
+      for(var i=0;i<6&&el.parentElement;i++){ el=el.parentElement; if(el.offsetWidth>300) return el; }
+      return prov.parentElement;
+    }
     return null;
   }
   function ensureSeats(){
