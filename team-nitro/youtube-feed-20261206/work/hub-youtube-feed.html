@@ -27822,7 +27822,24 @@ header.top .powercast-topbtn svg{width:24px!important;height:24px!important}
     stamp.innerHTML='<span class="ib-stamp-date" style="color:#fff;font-size:17px">'+esc(fmtDate(v.published))+'</span><span style="color:#fff;font-size:17px"> · '+esc(channelName)+' · YouTube Feed</span>';
     art.appendChild(stamp);
 
-    /* the social row: a live card's own row, cloned and rewired */
+    /* The social row is the Hub's OWN board-action system:
+       BoardActions.enhance(board, id, title) seats the board's head
+       actions and appends the real bottom bar — LOVE · LIKE primo
+       pills with jewel hearts and count badges, COMMENT unfolding the
+       board's own comment box, + SHARE INTEL opening the real share
+       dialog, and the Rate the Intelligence rows — the exact
+       construction every Hub post carries, its state kept in the Hub's
+       own device store (nayanet-board-actions-v1). The seam only falls
+       back to its own row + seat if that system is somehow absent. */
+    var head=document.createElement('div');
+    head.className='ib-head';
+    head.innerHTML='<span style="color:#fff;font-size:17px">'+esc(channelName)+' · YouTube</span>';
+    art.insertBefore(head, art.firstChild);
+    if(window.BoardActions && window.BoardActions.enhance){
+      try{ window.BoardActions.enhance(art, 'yt-'+v.id, v.title); return art; }catch(e){}
+    }
+
+    /* fallback: a live card's own row, cloned and rewired */
     var row;
     if(tpl){
       row=tpl.cloneNode(true);
