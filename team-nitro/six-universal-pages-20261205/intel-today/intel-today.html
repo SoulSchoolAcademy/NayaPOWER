@@ -5273,7 +5273,7 @@ body{margin:0;padding:0;background:#030304;color:#fff;font-family:Marcellus,seri
 .it-dayboard .it-sub{font-size:19px;color:#fff;margin:0 0 10px}
 .it-dayboard .it-count{font-size:17px;color:#fff}
 /* — The deck: pages behind pages — */
-.it-deck{position:relative;min-height:340px;margin:26px 4px 8px}
+.it-deck{position:relative;min-height:480px;margin:26px 4px 8px}
 .it-cover{position:absolute;inset:0;margin:0 auto;max-width:860px;width:100%;text-align:left;background:none;border:none;padding:0;cursor:pointer;transition:transform .45s ease,opacity .45s ease}
 .it-cover .intel-board{pointer-events:none;height:100%;overflow:hidden}
 .it-cover[data-pos="0"]{transform:translateY(0) scale(1);z-index:3;opacity:1}
@@ -5445,6 +5445,8 @@ function renderCover(r, idx, pos){
   var rb=art.querySelector('.ib-rateboard'); if(rb) rb.remove();
   var ba=art.querySelector('.board-actions'); if(ba) ba.remove();
   var title=art.querySelector('.ib-title'); if(title) title.textContent=r.title||'Untitled Intelligence';
+  var csub=art.querySelector('.ib-subtitle');
+  if(csub){ var cs=(String(r.nutshell||'').replace(/\s+/g,' ').match(/[^.!?]+[.!?]+/)||[''])[0].trim(); csub.textContent = cs ? '\u201C'+cs+'\u201D' : ''; }
   var date=effDate(r), sn=snOf(r);
   var stamp=art.querySelector('.ib-stamp'); if(stamp && date) stamp.innerHTML=stampHTML(date, sn);
   var nutStack=art.querySelector('.ib-nutshell');
