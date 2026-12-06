@@ -5451,5 +5451,1569 @@ window.__cloneReport = function () { return window.__cloneState; };
 })();
 
 </script>
+<script>
+/* ============================================================
+   THE UNIVERSAL BUILDER ENGINE — v2 (universal-builder-20261205)
+   v2 adds THE SMART FORMATTING SYSTEM (Shawn, 2026-12-05
+   ~10:14–10:20 MST): smart pages — customizable pages already
+   formatted beautiful; whatever content goes in, it comes out
+   beautiful. See FORMATTING-STANDARD.md in this lane.
+   ONE engine, hosted six ways: Story · Add a Page · About ·
+   Skills · Intel Today · Daily Reports. A consumer's gap
+   extends THIS engine; it is never forked per surface.
+   FIX ROUND (2026-12-05, from the independent check, PASS 8/10):
+   - the change-image form LEADS WITH UPLOAD (Shawn's law:
+     upload first; the library alongside; a pasted link last).
+   - the note fill is SECTION-AWARE: a Smart Note lands WHOLE —
+     every section it carries becomes its own labelled board,
+     in the anatomy's order and colour flow, words verbatim.
+   - TEXT EDITING LIVES IN THE BOARD: tap a text board and it
+     becomes editable where it sits (Shawn's stated best);
+     the docked panel editor is gone. Zero native dialogs.
+   SWITCHER FIX (2026-12-05, six-pages lane, Shawn ~18:20 MST —
+   the cell-type pop-up was "terrible"): NO POP-UP AT ALL.
+   openCellMenu no longer appends a fixed .ub-panel to
+   document.body. The type choice opens IN-BOARD: a graphite
+   board panel seated INSIDE the cell's own .ib-layer (absolute
+   inset, so the layout never moves), the choices as real jewel
+   pill buttons — URL · Video · Image · Text board — and a URL
+   cell type is added (a cell may BE a link). The deck gear taps
+   route to the same in-board switcher (DeckAdapter.
+   openCellSwitcherForSlot) instead of the template's #swapPop
+   overlay. Panel construction provenance: the woven graphite
+   surface is the Code Set .fmt-card background/border/shadow
+   (Naya_Code_Set__6.html, .fmt-card) and the buttons are the
+   Code Set .btnset .pill construction (obsidian pill, own-colour
+   rim + glow, jewel dot from .btnset .jewel) — taken, not
+   invented. Colours flow in spectrum order (§3.2): URL purple,
+   Video sapphire, Image emerald, Text board gold.
+   REFINEMENT (2026-12-05 ~18:21 MST, Shawn's screenshots from
+   the proof host): the five native-dialog flows are replaced
+   EVERYWHERE in this engine's builder paths — this engine
+   already contained zero native-dialog calls
+   (grep-verified, before count 0; the screenshot dialogs live
+   in the anatomy demo build, whose own recurrence pass removed
+   them there — see MAKER-switcher.md). What this pass adds:
+   (a) the video form's platform choices carry ICONS (jewel
+   chips), not words; (b) a member's tap on a board's words
+   routes to the in-board switcher text form — the deck's
+   #textPop overlay no longer opens on builder paths;
+   (c) THE SAVE FRAME: the Save button sits in the bar beside
+   the destination row — List · Vault · Project as jewel
+   buttons, Vault lit by default — one tap saves, quietly, in
+   the board (no confirm, no "add another?" question; adding a
+   block stays its own standing button). Destinations wire to
+   their real homes: Vault = this engine's IB-VAULT row;
+   List = the citizen's smart_lists / smart_list_items rows
+   (auto-organized "Saved Blocks" list, created if absent);
+   Project = a project_intel_items row inside one of the
+   citizen's OWN projects (projects table; existing projects
+   only — no creation inside the save frame).
+   LIBRARY BINDING (2026-12-05 ~18:41 MST): the switcher
+   panel's graphite surface is re-taken from Doc 1 (the
+   Anatomy of the Universal Smart Block, staged
+   anatomy-readability-20261205/staged/doc1-smart-block.html,
+   496,945 B, sha b8f1da27…) — its .elevated-card background
+   and shadow, verbatim — superseding the Code Set .fmt-card
+   take of the first pass, because Doc 1 is now the source of
+   truth for library parts. The jewel pill buttons remain the
+   Code Set .btnset .pill construction (Doc 1 carries no pill
+   rule — grep-verified, named in the maker report).
+
+   THE LAWS IT IS BUILT UNDER (Shawn, 2026-12-05):
+   - THE CELL LAW (09:34 MST): the LAYOUT chooses the shape;
+     every CELL chooses its own content, freely, in any
+     combination — a thirds row can be all images, all video,
+     all text, or any mix. A cell's type is a per-cell property
+     set by the cell's own button (add text / add image /
+     add video); swapping a cell never disturbs the layout.
+   - FULL = TEXT ONLY (09:35 MST): the full-width block is the
+     full-page text feature (Child Note, Grandma Note, any
+     whole-width words). No full image, no full video — its
+     cell button offers text only.
+   - THE SMART FORMATTING STANDARD (2026-12-05 ~10:14 MST):
+     a text board's DEFAULT form is HEADLINE + SUBHEADLINE,
+     then TWO bullet points (three when they fit, one when
+     they must) — each point on its own raised inner board
+     with its jewel bullet. Every board is a CHAPTER; a
+     continuation board runs bullet points bare (no headline
+     repeated); the next chapter returns to headline form.
+     The form is NEVER FORCED: per board the citizen chooses
+     Headline · Points · Raw text, and switching form never
+     loses a word. Long text poured in AUTO-FLOWS into the
+     rhythm across as many boards as it takes.
+   - VIDEO IN BOTH ORIENTATIONS (2026-12-05 ~10:21 MST):
+     a video cell holds 16:9 landscape AND 9:16 vertical —
+     a vertical video stands in its cell at true 9:16.
+   - THE STARTING-TEMPLATE RULE: a fresh block arrives wearing
+     structured demo content; the citizen edits it into theirs.
+   - SAVE = PERSIST: the block model lives in the citizen's own
+     Vault store (hub_smart_notes, author = alias, source
+     'vault-citizen-save' — the walk's own store), written with
+     the proven fx7 row contract (GET, then PATCH or POST).
+     A save that dies on reload is a fail, never a shortcut.
+   - NO MODEL ROW = THE WALK OWNS THE PAGE. The engine touches
+     nothing until the owner first saves; from that save on,
+     the model row is the page's block source of truth.
+
+   PROVENANCE (byte-for-byte law — parts, not renditions):
+   - The gear button: the template's own .tool-btn construction
+     + SVG, verbatim from the Skills template (Anatomy SN-4960,
+     § frame — CSS .tool-btn / markup .swap-btn).
+   - videoEmbed(): verbatim from the template source (About/
+     Skills staged universal builds — YouTube · Instagram ·
+     TikTok · Facebook · direct media; anything else refused).
+   - Cell boards: the template's .ib-layer / .ib-layer-body /
+     .b-script markup, as harvested in the Anatomy file.
+   - Layouts: .depth-thirds (1fr 1fr 1fr) harvested; .lay-21 /
+     .lay-12 / .lay-full column ratios as marked in the Anatomy.
+   - The store write: the fx7 row contract, verbatim pattern
+     from the Settings fix7 seam (proven Settings→Vault
+     write-back, carried in the staged About build's setfix2).
+   ============================================================ */
+(function () {
+  'use strict';
+
+  var CFG = { url: 'https://dahisasgpfvziswqvmvm.supabase.co', key: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRhaGlzYXNncGZ2emlzd3F2bXZtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc2MjM3ODgsImV4cCI6MjEwMzE5OTc4OH0.zX2r3T23sKebUMBdNg-4Noxos8JFOHaK2rRwqAVXU_s' };
+  var BASE = CFG.url + '/rest/v1/hub_smart_notes';
+  var GEAR = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5 5l1.8 1.8M17.2 17.2L19 19M19 5l-1.8 1.8M6.8 17.2L5 19"/></svg>';
+  var LAYOUTS = {
+    t3:   { name: 'Thirds',        glyph: '⅓ · ⅓ · ⅓', cells: 3, spans: [1, 1, 1] },
+    t21:  { name: 'Two-thirds + third', glyph: '⅔ · ⅓', cells: 2, spans: [2, 1] },
+    t12:  { name: 'Third + two-thirds', glyph: '⅓ · ⅔', cells: 2, spans: [1, 2] },
+    full: { name: 'Full — the text feature', glyph: 'FULL', cells: 1, spans: [3] }
+  };
+  var DEMO_TEXT = 'Structured demo content — this is what a fresh block arrives wearing. Edit it into yours: tap the gear, choose text, image, or video.';
+  var EMPTY_TEXT = 'Empty slot — waiting for content. Tap the gear: add text, add an image, or add a video.';
+
+  /* ============================================================
+     THE SMART FORMATTING CORE (v2) — the words are the citizen's;
+     the form is the system's gift. A text cell carries a FORM:
+       headline — headline (the topic) + subheadline (the hook)
+                  + bullet points, each on its own raised board.
+       bullets  — bullet points bare (a continuation chapter).
+       raw      — the citizen's words as they wrote them.
+     INVARIANT: cell.text ALWAYS holds the cell's full composed
+     plain text, in order — so every seat (deck, host, store)
+     reads the same words, and switching form re-seats the same
+     sentences; nothing typed is ever destroyed by a form switch.
+     Legacy cells (v1: {type:'text', text}) normalize to raw.
+     ============================================================ */
+  var SPECTRUM = ['#8e24aa', '#0f52ba', '#07925f', '#d4a017', '#c2410c', '#c62828', '#a21caf']; /* §3.1 deep palette, §3.2 flow order */
+  /* THE WITHIN-BOARD POINT FLOW (fix round, 2026-12-05): a point
+     jewel takes its board's seat colour, then steps forward through
+     the spectrum — but the flow SKIPS index 6 (magenta #a21caf):
+     magenta is out of the rendered boards entirely (U1), so the
+     step after red wraps to purple. Seats themselves are untouched:
+     pointColour(seat, 0) is always SPECTRUM[seat]. */
+  function pointColour(base, i) {
+    var idx = ((typeof base === 'number' ? base : 0) % SPECTRUM.length + SPECTRUM.length) % SPECTRUM.length;
+    if (idx === 6) idx = 0;
+    for (var n = 0; n < i; n++) { idx = (idx + 1) % SPECTRUM.length; if (idx === 6) idx = 0; }
+    return SPECTRUM[idx];
+  }
+  var DEMO_HEADLINE = 'Your headline — the topic, in one line.';
+  var DEMO_SUB = 'The hook — what this is about, and why it is worth the read.';
+  var DEMO_POINTS = ['The first point — said plainly, on its own board.', 'The second point — the next true thing.', 'The third point — when there is room for one more.'];
+
+  function sentencesOf(text) {
+    var t = String(text == null ? '' : text).replace(/\s+/g, ' ').trim();
+    if (!t) return [];
+    return t.split(/(?<=[.!?])\s+/).map(function (s) { return s.trim(); }).filter(Boolean);
+  }
+  /* group sentences into at most maxPoints points, order kept,
+     every sentence seated — points share sentences evenly */
+  function groupPoints(sents, maxPoints) {
+    if (!sents.length) return [];
+    var n = Math.min(maxPoints, sents.length), per = Math.ceil(sents.length / n), out = [];
+    for (var i = 0; i < sents.length; i += per) out.push(sents.slice(i, i + per).join(' '));
+    return out;
+  }
+  function normCell(cell) {
+    if (!cell || cell.type !== 'text') return cell;
+    if (cell.form === 'headline' || cell.form === 'bullets' || cell.form === 'raw') {
+      if (typeof cell.text !== 'string') cell.text = composedText(cell);
+      return cell;
+    }
+    var nc = { type: 'text', label: cell.label || '', form: 'raw', headline: '', sub: '', points: [], text: cell.text || '' };
+    if (typeof cell.jewel === 'number') nc.jewel = cell.jewel; /* a section board's place in the colour flow survives */
+    return nc;
+  }
+  function composedText(cell) {
+    if (!cell) return '';
+    if (cell.form === 'headline') return [cell.headline, cell.sub].concat(cell.points || []).filter(function (x) { return x && String(x).trim(); }).join(' ');
+    if (cell.form === 'bullets') return (cell.points || []).filter(function (x) { return x && String(x).trim(); }).join(' ');
+    return cell.text || '';
+  }
+  /* re-seat one cell's words into a new form — the sentences
+     survive verbatim, in order; only the presentation changes */
+  function seatForm(cell, form) {
+    var words = composedText(normCell(cell) || cell);
+    var s = sentencesOf(words);
+    var out = { type: 'text', label: (cell && cell.label) || '', form: form, headline: '', sub: '', points: [] };
+    if (cell && typeof cell.jewel === 'number') out.jewel = cell.jewel;
+    if (form === 'headline') { out.headline = s[0] || ''; out.sub = s[1] || ''; out.points = groupPoints(s.slice(2), 3); }
+    else if (form === 'bullets') { out.points = groupPoints(s, 3); }
+    out.text = words;
+    return out;
+  }
+  function blockTextCells(block) {
+    var out = [];
+    (block.cells || []).forEach(function (c, i) { if (c && c.type === 'text') out.push({ cell: c, index: i }); });
+    return out;
+  }
+  function primaryForm(block) {
+    var tcs = blockTextCells(block);
+    return tcs.length ? normCell(tcs[0].cell).form : null;
+  }
+  /* re-seat a whole BOARD's words into a form — a row's text
+     cells are one flow: headline form seats headline+hook in
+     the first text cell and the points in the cells after it
+     (writing across the row); raw gathers the words into the
+     first text cell; bullets spread the points across cells */
+  function flowForm(block, form) {
+    var tcs = blockTextCells(block);
+    if (!tcs.length) return block;
+    var words = tcs.map(function (x) { return composedText(normCell(x.cell)); }).filter(function (x) { return x && x.trim(); }).join(' ');
+    var s = sentencesOf(words);
+    function seat(x, f, headline, sub, points) {
+      var nc = normCell(x.cell);
+      nc.form = f; nc.headline = headline || ''; nc.sub = sub || ''; nc.points = points || [];
+      nc.text = composedText(nc);
+      block.cells[x.index] = nc;
+    }
+    if (form === 'raw') {
+      tcs.forEach(function (x, j) { var nc = normCell(x.cell); nc.form = 'raw'; nc.headline = ''; nc.sub = ''; nc.points = []; nc.text = j === 0 ? words : ''; block.cells[x.index] = nc; });
+    } else if (form === 'headline') {
+      var rest = s.slice(2);
+      if (tcs.length === 1) { seat(tcs[0], 'headline', s[0] || '', s[1] || '', groupPoints(rest, 3)); }
+      else {
+        seat(tcs[0], 'headline', s[0] || '', s[1] || '', []);
+        var others = tcs.slice(1), per = Math.ceil(rest.length / others.length) || 0;
+        others.forEach(function (x, j) { seat(x, 'bullets', '', '', groupPoints(rest.slice(j * per, (j + 1) * per), 3)); });
+      }
+    } else if (form === 'bullets') {
+      var per2 = Math.ceil(s.length / tcs.length) || 0;
+      tcs.forEach(function (x, j) { seat(x, 'bullets', '', '', groupPoints(s.slice(j * per2, (j + 1) * per2), 3)); });
+    }
+    return block;
+  }
+  function headlineDemo(label) {
+    var c = { type: 'text', label: label, form: 'headline', headline: DEMO_HEADLINE, sub: DEMO_SUB, points: DEMO_POINTS.slice(0, 2) };
+    c.text = composedText(c); return c;
+  }
+  function bulletsDemo(label) {
+    var c = { type: 'text', label: label, form: 'bullets', headline: '', sub: '', points: DEMO_POINTS.slice(0, 3) };
+    c.text = composedText(c); return c;
+  }
+  /* AUTO-FLOW: a long passage becomes chapter boards in the
+     rhythm — chapter 1 in headline form (topic, hook, two
+     points), continuations in bare points (three to a board),
+     across as many boards as it takes. The words are seated,
+     never rewritten. */
+  function autoFlow(text, baseTitle) {
+    var s = sentencesOf(text);
+    if (!s.length) return [];
+    var blocks = [], rest = s.slice(2), n = 1;
+    var c1 = { type: 'text', label: baseTitle || 'Chapter 1', form: 'headline', headline: s[0], sub: s[1] || '', points: [] };
+    if (rest.length) {
+      if (rest.length <= 4) { c1.points = groupPoints(rest, Math.min(2, rest.length)); rest = []; }
+      else { c1.points = groupPoints(rest.slice(0, 4), 2); rest = rest.slice(4); }
+    }
+    c1.text = composedText(c1);
+    blocks.push({ id: uid(), title: baseTitle || 'Chapter 1', layout: 'full', origin: 'flow', removed: false, cells: [c1] });
+    while (rest.length) {
+      n++;
+      var chunk = rest.slice(0, 6); rest = rest.slice(6);
+      var cc = { type: 'text', label: 'Chapter ' + n, form: 'bullets', headline: '', sub: '', points: groupPoints(chunk, 3) };
+      cc.text = composedText(cc);
+      blocks.push({ id: uid(), title: 'Chapter ' + n, layout: 'full', origin: 'flow', removed: false, cells: [cc] });
+    }
+    return blocks;
+  }
+  /* the formatting CSS — sizes are the law's own scale (25/19/17);
+     the point board mirrors the harvested .ib-layer construction
+     (135deg graphite gradient, inset top light, deep shadow) */
+  var fmtStyleDone = false;
+  function ensureFmtStyle() {
+    if (fmtStyleDone || document.getElementById('ub-fmt-style')) { fmtStyleDone = true; return; }
+    fmtStyleDone = true;
+    var st = document.createElement('style'); st.id = 'ub-fmt-style';
+    st.textContent =
+      '.ub-fmt-h{font-family:Marcellus,Georgia,serif;font-size:25px;line-height:1.25;color:#fff;margin:8px 0 4px;text-shadow:0 1px 0 #000,0 0 14px rgba(255,250,235,.25)}'
+      + '.ub-fmt-sub{font-family:Marcellus,Georgia,serif;font-size:19px;line-height:1.4;color:#fff;opacity:.92;margin:0 0 10px}'
+      + '.ub-fmt-points{display:flex;flex-direction:column;gap:10px;width:100%;margin-top:6px}'
+      + '.ub-fmt-point{display:flex;gap:12px;align-items:flex-start;text-align:left;background:linear-gradient(135deg,rgba(255,255,255,.08),rgba(255,255,255,.02) 42%,rgba(0,0,0,.35)),linear-gradient(135deg,#1a1a23,#0b0c10);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:12px 14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.20),0 10px 22px rgba(0,0,0,.5)}'
+      + '.ub-fmt-point p{margin:0;font-size:17px;line-height:1.45}'
+      + '.ub-jewel{width:22px;height:22px;flex:0 0 22px;border-radius:50%;margin-top:2px;border:1.5px solid #8e24aa}'
+      + '.ub-vidwrap{width:100%}.ub-v916{aspect-ratio:9/16;max-width:300px;margin:0 auto}.ub-v169{aspect-ratio:16/9}'
+      + '.ub-vidwrap iframe,.ub-vidwrap video{width:100%;height:100%;display:block;border:0;border-radius:14px;background:#000;object-fit:contain}'
+      + '.ub-fmt-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}'
+      + '.ub-fmtsel{background:rgba(255,255,255,.24)!important;border-color:#fff!important}'
+      /* EDIT IN THE BOARD: the fields live where the words live,
+         in the board's own construction — same graphite, same
+         scale (25/19/17), no docked panel, no native dialog */
+      + '.ub-editing .ub-in{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.32);color:#fff;width:100%;box-sizing:border-box;border-radius:10px;padding:10px 12px;margin:0 0 10px;font-family:inherit;font-size:17px}'
+      + '.ub-editing .ub-ibf-h{font-family:Marcellus,Georgia,serif;font-size:25px;line-height:1.25}'
+      + '.ub-editing .ub-ibf-s{font-family:Marcellus,Georgia,serif;font-size:19px;line-height:1.4}'
+      + '.ub-fmt-point textarea{flex:1 1 auto;min-width:0;background:transparent;border:0;color:#fff;font-family:inherit;font-size:17px;line-height:1.45;resize:vertical;min-height:26px;padding:2px 4px}'
+      + '.ub-fmt-point textarea:focus{outline:1.5px solid rgba(255,255,255,.45);border-radius:6px}'
+      + '.ub-ibf-bar{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}'
+      /* THE IN-BOARD SWITCHER — seated inside the cell's own board
+         (absolute inset of the .ib-layer, which is positioned), so
+         opening it cannot move any surrounding cell. Graphite:
+         Code Set .fmt-card verbatim surface; buttons: Code Set
+         .btnset .pill + .jewel, verbatim construction. */
+      + '.ub-switcher{position:absolute;inset:8px;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:10px;padding:14px;text-align:center;overflow:auto;border-radius:16px;color:#fff;font-family:inherit;background:linear-gradient(135deg,rgba(255,255,255,.08) 0%,rgba(255,255,255,.015) 34%,transparent 56%,rgba(0,0,0,.42) 100%),repeating-linear-gradient(45deg,rgba(255,255,255,.045) 0 1px,transparent 1px 6px),repeating-linear-gradient(135deg,rgba(255,255,255,.03) 0 1px,transparent 1px 6px),repeating-linear-gradient(45deg,rgba(0,0,0,.36) 0 1px,transparent 1px 6px),linear-gradient(145deg,#22242a 0%,#17181c 30%,#121317 54%,#0b0c0e 80%,#060607 100%);border:1.5px solid rgba(255,255,255,.78);box-shadow:0 20px 36px rgba(0,0,0,.82),0 6px 14px rgba(0,0,0,.65),inset 0 2px 0 rgba(255,255,255,.58),inset 0 -1px 0 rgba(0,0,0,.88)}'
+      + '.ub-plats{display:flex;gap:8px;justify-content:center;margin:0 0 10px}'
+      + '.ub-plat{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;cursor:pointer;background:linear-gradient(180deg,#121218 0%,#0a0a0e 48%,#050607 100%);border:1.5px solid rgba(255,255,255,.55);box-shadow:0 8px 16px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.30),inset 0 -6px 10px rgba(0,0,0,.55);padding:0}'
+      + '.ub-plat:hover{transform:translateY(-2px)}'
+      + '.ub-plat.ub-sw-on{border-color:#d4a017;box-shadow:0 8px 16px rgba(0,0,0,.8),0 0 18px rgba(212,160,23,.5),inset 0 1px 0 rgba(255,255,255,.30)}'
+      + '.ub-destrow{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:8px}'
+      + '.ub-destrow .ub-sw-btn{padding:7px 14px}'
+      + '.ub-sw-btn.ub-sw-on{box-shadow:0 10px 20px rgba(0,0,0,.8),0 0 26px var(--cg),inset 0 1px 0 rgba(255,255,255,.4),inset 0 -8px 14px rgba(0,0,0,.55);outline:2px solid var(--c)}'
+      + '.ub-projsel{max-width:300px;margin:4px 0 0}'
+      + '.ub-sw-t{font-family:Marcellus,Georgia,serif;font-size:19px;line-height:1.3;color:#fff;margin:0;text-align:center;text-shadow:0 1px 0 #000}'
+      + '.ub-sw-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}'
+      + '.ub-sw-btn{--c:#8e24aa;--cg:rgba(142,36,170,.45);display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;background:linear-gradient(180deg,#121218 0%,#0a0a0e 48%,#050607 100%);color:#fff;border:1.5px solid var(--c);border-radius:999px;padding:9px 16px;font-size:17px;font-family:inherit;box-shadow:0 10px 20px rgba(0,0,0,.8),0 0 20px var(--cg),inset 0 1px 0 rgba(255,255,255,.30),inset 0 -8px 14px rgba(0,0,0,.55);text-shadow:0 2px 0 rgba(0,0,0,.85);transition:transform .25s ease,box-shadow .25s ease}'
+      + '.ub-sw-btn:hover{transform:translateY(-2px)}'
+      + '.ub-sw-btn:active{transform:scale(.97)}'
+      + '.ub-sw-btn i{width:18px;height:18px;flex:0 0 18px;border-radius:50%;border:1.5px solid var(--c);background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.85),transparent 46%),radial-gradient(circle at 50% 50%,var(--c),#050607 82%);box-shadow:0 0 10px var(--cg)}'
+      + '.ub-sw-form{width:100%;max-width:430px}'
+      + '.ub-switcher .ub-in{width:100%;box-sizing:border-box;font-size:17px;padding:10px 12px;margin:0 0 10px;border-radius:10px;border:1px solid rgba(255,255,255,.32);background:rgba(10,10,14,.85);color:#fff;font-family:inherit}'
+      + '.ub-switcher .ub-btn{font-size:17px;padding:9px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;cursor:pointer;margin:4px 6px 4px 0;font-family:inherit}';
+    document.head.appendChild(st);
+  }
+
+  function hh(extra) { var h = { 'apikey': CFG.key, 'Authorization': 'Bearer ' + CFG.key }; if (extra) for (var k in extra) h[k] = extra[k]; return h; }
+  function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function escA(s) { return esc(s).replace(/"/g, '&quot;'); }
+  function uid() { return 'b' + Date.now().toString(36) + Math.floor(Math.random() * 1e4).toString(36); }
+
+  /* videoEmbed — verbatim from the template source (the swap
+     flow settled by Shawn: paste a link from YouTube, Instagram,
+     TikTok or Facebook and the video shows in the slot; direct
+     media files play in a <video> tag; anything else refused). */
+  function videoEmbed(url) {
+    var u = (url || '').trim();
+    var m = u.match(/(?:youtube\.com\/watch\?[^#]*v=|youtu\.be\/|youtube\.com\/embed\/|youtube\.com\/shorts\/)([A-Za-z0-9_-]{6,})/);
+    if (m) return 'https://www.youtube-nocookie.com/embed/' + m[1] + '?playsinline=1&rel=0';
+    m = u.match(/instagram\.com\/(?:p|reel|reels)\/([A-Za-z0-9_-]+)/);
+    if (m) return 'https://www.instagram.com/' + (u.indexOf('/reel') !== -1 ? 'reel' : 'p') + '/' + m[1] + '/embed/';
+    m = u.match(/tiktok\.com\/@[^\/]+\/video\/(\d+)/);
+    if (m) return 'https://www.tiktok.com/embed/v2/' + m[1];
+    m = u.match(/facebook\.com\/(?:[^\/]+\/videos\/(\d+)|watch\/?\?[^#]*v=(\d+)|reel\/(\d+))/);
+    if (m) return 'https://www.facebook.com/plugins/video.php?href=' + encodeURIComponent('https://www.facebook.com/watch/?v=' + (m[1] || m[2] || m[3])) + '&show_text=false&width=560';
+    if (/^https?:\/\/.+\.(mp4|webm|mov)(\?.*)?$/.test(u)) return u;
+    return null;
+  }
+
+  /* ---------- identity ---------- */
+  function pageAliasFromUrl() {
+    var parts = location.pathname.split('/').filter(Boolean);
+    for (var i = parts.length - 1; i >= 0; i--) {
+      var p = decodeURIComponent(parts[i]).toLowerCase();
+      if (/^[a-z0-9][a-z0-9_-]*$/.test(p) && ['about', 'skills', 'settings', 'index', 'index.html', 'host'].indexOf(p) < 0) return p;
+    }
+    var q = new URLSearchParams(location.search).get('alias');
+    if (q) return q.toLowerCase();
+    return '';
+  }
+  function viewerAlias() {
+    var q = new URLSearchParams(location.search).get('viewer');
+    if (q) return q.toLowerCase();
+    try { var w = JSON.parse(localStorage.getItem('naya.walk.v1') || 'null'); if (w && w.alias) return String(w.alias).toLowerCase(); } catch (e) {}
+    try { var s = JSON.parse(localStorage.getItem('naya.settings.v1') || 'null'); if (s && s.alias) return String(s.alias).toLowerCase(); } catch (e) {}
+    if (window.__viewerAlias) return String(window.__viewerAlias).toLowerCase();
+    return '';
+  }
+
+  /* ---------- the store (fx7 row contract) ---------- */
+  function readRow(ibId) {
+    return fetch(BASE + '?ib_id=eq.' + encodeURIComponent(ibId) + '&select=ib_id,title,nutshell', { headers: hh(), cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('GET HTTP ' + r.status); return r.json(); })
+      .then(function (rows) { return (rows && rows[0]) || null; });
+  }
+  function writeRow(ibId, title, alias, jsonText) {
+    return readRow(ibId).then(function (existing) {
+      if (existing) {
+        return fetch(BASE + '?ib_id=eq.' + encodeURIComponent(ibId), { method: 'PATCH', headers: hh({ 'Content-Type': 'application/json', 'Prefer': 'return=representation' }), body: JSON.stringify({ nutshell: jsonText, human_note: jsonText }) })
+          .then(function (r) { if (!r.ok) throw new Error('PATCH HTTP ' + r.status); });
+      }
+      var row = { ib_id: ibId, title: title, nutshell: jsonText, human_note: jsonText, source: 'vault-citizen-save', author: alias, note_created: new Date().toISOString() };
+      return fetch(BASE, { method: 'POST', headers: hh({ 'Content-Type': 'application/json', 'Prefer': 'return=representation' }), body: JSON.stringify(row) })
+        .then(function (r) { if (!r.ok) throw new Error('POST HTTP ' + r.status); });
+    });
+  }
+  function listRows(alias, ibPrefix) {
+    return fetch(BASE + '?author=eq.' + encodeURIComponent(alias) + '&source=eq.vault-citizen-save&ib_id=like.' + encodeURIComponent(ibPrefix + '*') + '&select=ib_id,title,nutshell&order=ib_id', { headers: hh(), cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('GET HTTP ' + r.status); return r.json(); });
+  }
+  /* THE NOTE'S SECTIONS — the anatomy's fixed order (§16 spine
+     with the SN-4466 positions: What It's Not right after the
+     Nutshell; Why It Matters + How It Connects after What It
+     Means; How to Apply after How It Connects, before What's
+     In It For You). The Nutshell itself is seat 0. Colours flow
+     down the seats in the spectrum order (purple→blue→green→
+     gold→orange→red→magenta, cycling) — never repeated back to
+     back, never chosen by taste. */
+  /* THE SECTION SEATS (Shawn's canonical mapping, 2026-12-05
+     ~11:44 MST): the colour attaches to the SECTION, the same on
+     every board everywhere — never to the seat a section happens
+     to land in. Child PURPLE · Grandma BLUE · What It Means
+     GREEN · Why It Matters GOLD · How It Connects ORANGE · What
+     It's Not RED · How to Apply PURPLE · What's In It For You
+     BLUE. Magenta is out entirely. (Seats are SPECTRUM indices;
+     the positional flow this replaces seated What It's Not blue,
+     Child green, Grandma gold, What It Means orange, Why It
+     Matters red, How It Connects MAGENTA.) */
+  var NOTE_SECTIONS = [
+    { col: 'what_its_not',       label: "WHAT IT'S NOT",       seat: 5 },
+    { col: 'child_note',         label: 'CHILD',               seat: 0 },
+    { col: 'grandma_note',       label: 'GRANDMA',             seat: 1 },
+    { col: 'what_it_means',      label: 'WHAT IT MEANS',       seat: 2 },
+    { col: 'why_it_matters',     label: 'WHY IT MATTERS',      seat: 3 },
+    { col: 'how_it_connects',    label: 'HOW IT CONNECTS',     seat: 4 },
+    { col: 'how_it_applies',     label: 'HOW TO APPLY',        seat: 0 },
+    { col: 'whats_in_it_for_you', label: "WHAT'S IN IT FOR YOU", seat: 1 }
+  ];
+  var NOTE_SELECT = 'ib_id,title,nutshell,human_note,topic,child_note,grandma_note,what_it_means,whats_in_it_for_you,what_its_not,why_it_matters,how_it_connects,how_it_applies';
+  function fetchNotes(topic) {
+    var q = topic ? ('&topic=eq.' + encodeURIComponent(topic)) : '';
+    return fetch(BASE + '?select=' + NOTE_SELECT + '&order=note_created.desc&limit=24' + q, { headers: hh(), cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('GET HTTP ' + r.status); return r.json(); });
+  }
+
+  /* ---------- the model ---------- */
+  function demoCells(layout, title, libImg, form) {
+    function txt(label, text) { return { type: 'text', label: label || title || 'New Block', text: text || DEMO_TEXT }; }
+    function img(src) { return { type: 'image', src: src || '', ar: '916' }; }
+    function ftxt(f) { return f === 'bullets' ? bulletsDemo(title || 'New Block') : headlineDemo(title || 'New Block'); }
+    if (form === 'headline' || form === 'bullets') {
+      if (layout === 'full') return [ftxt(form)];
+      if (layout === 't21') return [ftxt(form), img(libImg)];
+      if (layout === 't12') return [img(libImg), ftxt(form)];
+      /* thirds written across: the first cell carries the chosen
+         form; the last cell continues it in points */
+      return [ftxt(form), img(libImg), bulletsDemo(title || 'New Block')];
+    }
+    if (layout === 'full') return [txt(title || 'New Block', DEMO_TEXT)];
+    if (layout === 't21') return [txt(title || 'New Block'), img(libImg)];
+    if (layout === 't12') return [img(libImg), txt(title || 'New Block')];
+    return [txt(title || 'New Block'), img(libImg), txt(title || 'New Block')];
+  }
+  function emptyCells(layout) {
+    var n = LAYOUTS[layout].cells, out = [];
+    for (var i = 0; i < n; i++) out.push({ type: 'empty' });
+    return out;
+  }
+  function newBlock(layout, title, cells) {
+    return { id: uid(), title: title || 'New Block', layout: layout, origin: 'free', removed: false, cells: cells || demoCells(layout, title) };
+  }
+  /* THE FILL PATH (Intel Today · Daily Reports · any note feed):
+     a Smart Note becomes a block — its title the board's name,
+     its nutshell the words, in the FULL text feature layout
+     (words are the note's content; Shawn's FULL rule). */
+  function blockFromNote(note) {
+    var body = note.nutshell || note.human_note || '';
+    var title = note.title || 'Smart Note';
+    var s = sentencesOf(body), cell;
+    if (s.length > 1) {
+      /* the note lands in the standard form: its title is the
+         headline (the topic), its first sentence the hook, the
+         rest the points — every word seated, none rewritten.
+         This board is the note's IN A NUTSHELL seat (seat 0 of
+         the colour flow). */
+      cell = { type: 'text', label: 'IN A NUTSHELL', form: 'headline', headline: title, sub: s[0], points: groupPoints(s.slice(1), 3), jewel: 0 };
+      cell.text = composedText(cell);
+    } else {
+      cell = { type: 'text', label: 'IN A NUTSHELL', text: body, jewel: 0 };
+    }
+    return { id: 'note-' + String(note.ib_id || uid()), title: title, layout: 'full', origin: 'note', removed: false, cells: [cell] };
+  }
+  /* A Smart Note lands WHOLE (the fix round, from checker §11):
+     the nutshell board first, then EACH section the note carries
+     as its own labelled board, in the anatomy's fixed order,
+     its words verbatim from the store. A section the note does
+     not carry is honestly absent — never invented, never a
+     placeholder. Each section seats as bare points in the
+     formatting system, its jewel holding its place in the
+     colour flow. */
+  function sectionCell(label, body, seat) {
+    var cell = { type: 'text', label: label, form: 'bullets', headline: '', sub: '', points: groupPoints(sentencesOf(body), 3), jewel: seat % SPECTRUM.length };
+    cell.text = composedText(cell);
+    return cell;
+  }
+  function blocksFromNote(note) {
+    var blocks = [blockFromNote(note)];
+    var base = 'note-' + String(note.ib_id || uid());
+    NOTE_SECTIONS.forEach(function (sec) {
+      var body = note[sec.col];
+      if (body && String(body).trim()) {
+        blocks.push({ id: base + '-' + sec.col, title: sec.label, layout: 'full', origin: 'note', removed: false, cells: [sectionCell(sec.label, body, sec.seat)] });
+      }
+    });
+    return blocks;
+  }
+
+  /* ============================================================
+     STANDALONE RENDERER — the engine's own host rendering, used
+     by Add a Page · Add a Story · Intel Today · Daily Reports,
+     and any future host. Boards are the template's .ib-layer
+     construction; rows are .depth-thirds with the layout ratios.
+     ============================================================ */
+  /* EDIT IN THE BOARD — the editor IS the board. When a text
+     cell is being edited, its own areas become the fields:
+     the headline edited where the headline sits (25px), the
+     hook where the hook sits (19px), each point inside its own
+     raised point board with its jewel. Form tabs ride along
+     inside the board; Done keeps the words, from the board. */
+  function boardEditorHTML(state) {
+    var tabs = '<div class="ub-fmt-tabs">' + ['headline', 'bullets', 'raw'].map(function (f) {
+        return '<button type="button" class="ub-btn' + (state.form === f ? ' ub-fmtsel' : '') + '" data-ief="' + f + '">' + (f === 'headline' ? 'Headline' : (f === 'bullets' ? 'Points' : 'Raw text')) + '</button>';
+      }).join('') + '</div>';
+    var fields = '';
+    function pointFields() {
+      var pts = (state.points && state.points.length) ? state.points.slice() : [''];
+      var base = (typeof state.jewel === 'number') ? state.jewel : 0;
+      return '<div class="ub-fmt-points">' + pts.map(function (p, i) {
+        var col = pointColour(base, i);
+        return '<div class="ub-fmt-point"><span class="ub-jewel" style="border-color:' + col + ';background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.8),transparent 46%),radial-gradient(circle at 50% 50%,' + col + ',#050607 80%);box-shadow:0 0 12px ' + col + '59,0 6px 14px rgba(0,0,0,.55)"></span><textarea data-ibf="point" rows="2" placeholder="Point ' + (i + 1) + '">' + esc(p) + '</textarea></div>';
+      }).join('') + '</div>';
+    }
+    if (state.form === 'headline') {
+      fields = '<input class="ub-in ub-ibf-h" data-ibf="headline" placeholder="Headline — the topic" value="' + escA(state.headline || '') + '" />'
+        + '<input class="ub-in ub-ibf-s" data-ibf="sub" placeholder="Subheadline — the hook: what it is about, why read it" value="' + escA(state.sub || '') + '" />'
+        + pointFields();
+    } else if (state.form === 'bullets') {
+      fields = pointFields();
+    } else {
+      fields = '<textarea class="ub-in" data-ibf="raw" rows="5" placeholder="Your words, as you write them">' + esc(state.text || '') + '</textarea>';
+    }
+    return tabs + fields
+      + '<div class="ub-ibf-bar"><button type="button" class="ub-btn" data-ub="cell-done">Done — keep these words</button><button type="button" class="ub-btn" data-ub="cell-cancel">Cancel</button></div>';
+  }
+  function cellHTML(cell, block, ci, editing, editCtx) {
+    var gear = editing ? '<button class="swap-btn tool-btn ub-cell-gear" type="button" data-cell="' + ci + '" aria-label="Change this cell — text, image or video">' + GEAR + '</button>' : '';
+    /* THE EDITOR BELONGS TO THE CELL BEING EDITED, whatever it
+       holds today: entering board edit on an image, video or
+       empty cell converts it — the words seat in the board in
+       place, and Done keeps them as the cell's text. (The Cell
+       Law: every cell chooses its content freely, in any
+       combination — a media cell must be able to become text.) */
+    if (editCtx && editCtx.ci === ci) {
+      return '<div class="ib-layer"><div class="ib-layer-body ub-fmt ub-editing"><div class="b-script">' + esc(editCtx.state.label || block.title || '') + '</div>' + boardEditorHTML(editCtx.state) + '</div></div>';
+    }
+    if (!cell || cell.type === 'empty') {
+      return '<div class="ib-layer"><div class="ib-layer-body"><div class="b-script">' + esc(block.title || 'Block') + '</div><p>' + EMPTY_TEXT + '</p></div>' + gear + '</div>';
+    }
+    if (cell.type === 'text') {
+      var nc = normCell(cell);
+      if (nc.form === 'headline' || nc.form === 'bullets') {
+        var pts = (nc.points || []).filter(function (p) { return p && String(p).trim(); });
+        var hasContent = (nc.headline && nc.headline.trim()) || (nc.sub && nc.sub.trim()) || pts.length;
+        if (hasContent) {
+          var inner = '<div class="b-script">' + esc(nc.label || block.title || '') + '</div>';
+          if (nc.form === 'headline') {
+            if (nc.headline) inner += '<div class="ub-fmt-h">' + esc(nc.headline) + '</div>';
+            if (nc.sub) inner += '<div class="ub-fmt-sub">' + esc(nc.sub) + '</div>';
+          }
+          if (pts.length) {
+            var jbase = (typeof nc.jewel === 'number') ? nc.jewel : 0;
+            inner += '<div class="ub-fmt-points">' + pts.map(function (p, i) {
+              var col = pointColour(jbase, i);
+              return '<div class="ub-fmt-point"><span class="ub-jewel" style="border-color:' + col + ';background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.8),transparent 46%),radial-gradient(circle at 50% 50%,' + col + ',#050607 80%);box-shadow:0 0 12px ' + col + '59,0 6px 14px rgba(0,0,0,.55)"></span><p>' + esc(p) + '</p></div>';
+            }).join('') + '</div>';
+          }
+          return '<div class="ib-layer"><div class="ib-layer-body ub-fmt" data-form="' + nc.form + '">' + inner + '</div>' + gear + '</div>';
+        }
+      }
+      return '<div class="ib-layer"><div class="ib-layer-body"><div class="b-script">' + esc(cell.label || block.title || '') + '</div><p>' + esc(cell.text) + '</p></div>' + gear + '</div>';
+    }
+    if (cell.type === 'url') {
+      return '<div class="ib-layer"><div class="ib-layer-body"><div class="b-script">' + esc(cell.label || block.title || 'Link') + '</div><p><a href="' + escA(cell.src) + '" target="_blank" rel="noopener" style="color:#fff;text-shadow:0 1px 0 #000">' + esc(cell.src) + '</a></p></div>' + gear + '</div>';
+    }
+    if (cell.type === 'image') {
+      var ar = cell.ar === '169' ? ' ar-169' : ' ar-916';
+      return '<div class="ib-layer ib-img"><div class="ib-layer-body"><img class="ib-img-el' + ar + '" src="' + escA(cell.src) + '" alt="' + escA(block.title || 'Image') + '" /></div>' + gear + '</div>';
+    }
+    if (cell.type === 'video') {
+      /* both orientations, by law: 16:9 wide and 9:16 vertical —
+         a vertical video stands in its cell at true 9:16 */
+      var vAr = cell.ar === '916' ? '916' : '169';
+      var media;
+      if (/\.(mp4|webm|mov)(\?.*)?$/.test(cell.src)) media = '<video controls playsinline preload="metadata" src="' + escA(cell.src) + '"></video>';
+      else media = '<iframe class="vidframe" src="' + escA(cell.src) + '" allow="encrypted-media; picture-in-picture" allowfullscreen title="Video"></iframe>';
+      return '<div class="ib-layer ib-img ib-vid"><div class="ib-layer-body"><div class="ub-vidwrap ' + (vAr === '916' ? 'ub-v916' : 'ub-v169') + '" data-ar="' + vAr + '">' + media + '</div></div>' + gear + '</div>';
+    }
+    return '';
+  }
+  function rowHTML(block, editing, editCtx) {
+    var lay = block.layout === 't3' ? '' : (block.layout === 't21' ? ' lay-21' : (block.layout === 't12' ? ' lay-12' : ' lay-full'));
+    var cells = block.cells.map(function (c, i) { return cellHTML(c, block, i, editing, editCtx); }).join('');
+    var bar = '';
+    if (editing) {
+      var fmtCtl = '';
+      if (blockTextCells(block).length) {
+        fmtCtl = '<span class="ub-fmtctl">Form: <button type="button" class="ub-btn" data-ub="bform" data-form="headline">Headline</button>'
+          + '<button type="button" class="ub-btn" data-ub="bform" data-form="bullets">Points</button>'
+          + '<button type="button" class="ub-btn" data-ub="bform" data-form="raw">Raw text</button></span>';
+      }
+      bar = '<div class="ub-blockbar"><span class="ub-blockname">' + esc(block.title || 'Block') + ' · ' + LAYOUTS[block.layout].glyph + '</span>'
+        + '<button type="button" class="ub-btn" data-ub="add-after">+ Add a smart block</button>'
+        + '<button type="button" class="ub-btn" data-ub="pour-after">Pour in words</button>'
+        + fmtCtl
+        + '<button type="button" class="ub-btn ub-danger" data-ub="remove-block">Remove this block</button></div>';
+    }
+    return '<div class="ub-block" data-bid="' + block.id + '"><div class="depth-thirds' + lay + '">' + cells + '</div>' + bar + '</div>';
+  }
+
+  /* ============================================================
+     THE IN-BOARD CELL-TYPE SWITCHER (the fix, 2026-12-05).
+     One panel, both hosts (standalone + deck). It is a board
+     inside the cell's own frame — never document.body, never
+     position:fixed, never a native dialog. It closes when the
+     choice is made or when Close is tapped.
+     ============================================================ */
+  var SW_TYPES = [
+    { t: 'url',   label: 'URL',        col: '#8e24aa', cg: 'rgba(142,36,170,.45)' },
+    { t: 'video', label: 'Video',      col: '#0f52ba', cg: 'rgba(15,82,186,.45)' },
+    { t: 'image', label: 'Image',      col: '#07925f', cg: 'rgba(7,146,95,.45)' },
+    { t: 'text',  label: 'Text board', col: '#d4a017', cg: 'rgba(212,160,23,.45)' }
+  ];
+  /* THE PLATFORM ICONS (refinement, Shawn ~18:21 MST): the
+     video form's platform choices carry their icons — jewel
+     chips, never words on a gray box. Tapping a chip lights it
+     and focuses the link field; the embed itself still resolves
+     from the pasted link (videoEmbed), so the chip is a guide,
+     never a gate. */
+  var PLATFORMS = [
+    { k: 'youtube',   name: 'YouTube',   svg: '<svg viewBox="0 0 24 24" width="20" height="20" fill="#fff" aria-hidden="true"><path d="M22 12s0-3.3-.4-4.8c-.2-.9-.9-1.6-1.8-1.8C18.3 5 12 5 12 5s-6.3 0-7.8.4c-.9.2-1.6.9-1.8 1.8C2 8.7 2 12 2 12s0 3.3.4 4.8c.2.9.9 1.6 1.8 1.8 1.5.4 7.8.4 7.8.4s6.3 0 7.8-.4c.9-.2 1.6-.9 1.8-1.8.4-1.5.4-4.8.4-4.8zM10 15.5v-7l6 3.5-6 3.5z"/></svg>' },
+    { k: 'tiktok',    name: 'TikTok',    svg: '<svg viewBox="0 0 24 24" width="20" height="20" fill="#fff" aria-hidden="true"><path d="M16.6 3c.4 2.2 1.8 3.6 4.1 3.9v3c-1.6 0-3-.5-4.1-1.3v6.6c0 3.9-2.6 6.3-6 6.3-3.2 0-5.6-2.3-5.6-5.4 0-3.3 2.8-5.7 6.2-5.4v3.1c-1.7-.3-3.1.8-3.1 2.3 0 1.3 1 2.3 2.4 2.3 1.5 0 2.6-1.1 2.6-2.9V3h3.5z"/></svg>' },
+    { k: 'instagram', name: 'Instagram', svg: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.3" fill="#fff" stroke="none"/></svg>' },
+    { k: 'facebook',  name: 'Facebook',  svg: '<svg viewBox="0 0 24 24" width="20" height="20" fill="#fff" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.7c0-.9.3-1.6 1.7-1.6h1.5V4.2c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.7H7.8V14h2.7v8h3z"/></svg>' }
+  ];
+  function platChipsHTML() {
+    return '<div class="ub-plats">' + PLATFORMS.map(function (p) {
+      return '<button type="button" class="ub-plat" data-plat="' + p.k + '" aria-label="' + p.name + '" title="' + p.name + '">' + p.svg + '</button>';
+    }).join('') + '</div>';
+  }
+  function wirePlats(form, input) {
+    form.querySelectorAll('[data-plat]').forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        form.querySelectorAll('[data-plat]').forEach(function (c) { c.classList.toggle('ub-sw-on', c === chip); });
+        if (input) input.focus();
+      });
+    });
+  }
+  function switcherHTML(isFull) {
+    var btns = SW_TYPES.filter(function (x) { return !isFull || x.t === 'text'; }).map(function (x) {
+      return '<button type="button" class="ub-sw-btn" data-swt="' + x.t + '" style="--c:' + x.col + ';--cg:' + x.cg + '"><i></i>' + x.label + '</button>';
+    }).join('');
+    return '<p class="ub-sw-t">This cell — what should it be?</p>'
+      + '<div class="ub-sw-row">' + btns + '</div>'
+      + (isFull ? '<p class="ub-sw-t">The FULL block is the text feature — words only, by law.</p>' : '')
+      + '<div class="ub-sw-form"></div>'
+      + '<button type="button" class="ub-btn" data-swx="1">Close</button>';
+  }
+  function closeSwitchers() { document.querySelectorAll('.ub-switcher').forEach(function (p) { p.remove(); }); }
+  /* Deck seat: the panel mounts BESIDE the cell — a sibling of
+     its .ib-layer inside the boards container, absolutely
+     positioned over the cell's exact box. Two reasons, both
+     proven in the harness: (1) the deck template's capture-phase
+     chapter-tap handler treats ANY tap inside an .ib-img board
+     as a chapter tap, so a panel inside an image board could
+     never be tapped; (2) a sibling cannot disturb the layer's
+     own layout. The panel still lives inside the board's frame
+     area, in the page — never on document.body, never fixed. */
+  function mountSwitcherOver(layerEl, isFull) {
+    closeSwitchers();
+    var parent = layerEl.parentElement;
+    if (parent && getComputedStyle(parent).position === 'static') parent.style.position = 'relative';
+    var panel = document.createElement('div');
+    panel.className = 'ub-switcher';
+    panel.setAttribute('data-ub-switcher', '1');
+    panel.style.inset = 'auto';
+    panel.style.left = (layerEl.offsetLeft + 8) + 'px';
+    panel.style.top = (layerEl.offsetTop + 8) + 'px';
+    panel.style.width = Math.max(0, layerEl.offsetWidth - 16) + 'px';
+    /* the panel seats AT the cell and takes the height its
+       content needs (a phone board can be shorter than the four
+       buttons) — absolute, so the layout still never moves */
+    panel.style.height = 'auto';
+    panel.style.minHeight = Math.max(0, layerEl.offsetHeight - 16) + 'px';
+    panel.innerHTML = switcherHTML(isFull);
+    parent.appendChild(panel);
+    return panel;
+  }
+  function mountSwitcher(layerEl, isFull) {
+    closeSwitchers();
+    var panel = document.createElement('div');
+    panel.className = 'ub-switcher';
+    panel.setAttribute('data-ub-switcher', '1');
+    panel.innerHTML = switcherHTML(isFull);
+    layerEl.appendChild(panel);
+    return panel;
+  }
+
+  /* A standalone editing session over a model, rendered into a
+     root element. Used by every non-deck host. */
+  function StandaloneSession(opts) {
+    ensureFmtStyle();
+    this.root = opts.root; this.model = opts.model; this.editing = !!opts.editing;
+    this.onSave = opts.onSave || function () {};
+    this.lib = opts.library || [];
+    this.msgEl = opts.msgEl || null;
+    this.editBid = null; this.editCi = -1; this.editState = null; /* the board being edited in place */
+    var self = this;
+    this.root.addEventListener('click', function (e) { self.onClick(e); });
+  }
+  StandaloneSession.prototype.say = function (t) { if (this.msgEl) this.msgEl.textContent = t; };
+  StandaloneSession.prototype.render = function () {
+    var self = this;
+    this.root.innerHTML = this.model.blocks.filter(function (b) { return !b.removed; }).map(function (b) {
+        return rowHTML(b, self.editing, (self.editBid === b.id && self.editState) ? { ci: self.editCi, state: self.editState } : null);
+      }).join('')
+      + (this.editing ? '<div class="ub-blockbar ub-addbar"><button type="button" class="ub-btn" data-ub="add-end">+ Add a smart block</button><button type="button" class="ub-btn" data-ub="pour">Pour in words — auto-format</button></div>' : '');
+  };
+  StandaloneSession.prototype.clearBoardEdit = function () { this.editBid = null; this.editCi = -1; this.editState = null; };
+  StandaloneSession.prototype.blockEl = function (e) { var el = e.target.closest ? e.target.closest('.ub-block') : null; return el; };
+  StandaloneSession.prototype.getBlock = function (el) {
+    var id = el.getAttribute('data-bid');
+    return this.model.blocks.filter(function (b) { return b.id === id; })[0] || null;
+  };
+  StandaloneSession.prototype.onClick = function (e) {
+    if (!this.editing) return;
+    var gear = e.target.closest ? e.target.closest('.ub-cell-gear') : null;
+    var act = e.target.closest ? e.target.closest('[data-ub]') : null;
+    if (gear) { var bel = this.blockEl(e); if (bel) this.openCellMenu(bel, parseInt(gear.getAttribute('data-cell'), 10)); return; }
+    /* the in-board editor's own controls */
+    var ief = e.target.closest ? e.target.closest('[data-ief]') : null;
+    if (ief) {
+      var ibel = this.blockEl(e);
+      if (ibel) this.switchBoardForm(ibel, ief.getAttribute('data-ief'));
+      return;
+    }
+    if (act) {
+      var kind = act.getAttribute('data-ub');
+      if (kind === 'cell-done') { var bd = this.blockEl(e); if (bd) this.doneBoardEdit(bd); }
+      else if (kind === 'cell-cancel') { this.clearBoardEdit(); this.render(); this.say('Left as it was.'); }
+      else if (kind === 'add-end') this.openChooser(null);
+      else if (kind === 'add-after') { var b2 = this.blockEl(e); if (b2) this.openChooser(this.getBlock(b2)); }
+      else if (kind === 'pour') this.openPour(null);
+      else if (kind === 'pour-after') { var b4 = this.blockEl(e); if (b4) this.openPour(this.getBlock(b4)); }
+      else if (kind === 'bform') { var b5 = this.blockEl(e); if (b5) { var blk = this.getBlock(b5); if (blk) { this.clearBoardEdit(); flowForm(blk, act.getAttribute('data-form')); this.render(); this.say('Same words, new form — nothing was lost. Save to keep it.'); } } }
+      else if (kind === 'remove-block') { var b3 = this.blockEl(e); if (b3) this.removeBlock(this.getBlock(b3), act); }
+      return;
+    }
+    /* TAP THE BOARD, IT BECOMES EDITABLE: a tap on a text
+       cell's body (not on a control, not inside a field) opens
+       that board's words for editing, right where they sit */
+    if (e.target.closest && !e.target.closest('input,textarea,select,button,a')) {
+      var body = e.target.closest('.ib-layer-body');
+      if (body) {
+        var layer = body.closest('.ib-layer');
+        var bel2 = this.blockEl(e);
+        if (layer && bel2 && layer.parentNode) {
+          var ci = Array.prototype.indexOf.call(layer.parentNode.children, layer);
+          var blk2 = this.getBlock(bel2);
+          if (blk2 && blk2.cells[ci] && blk2.cells[ci].type === 'text' && !(this.editBid === blk2.id && this.editCi === ci)) {
+            this.enterBoardEdit(blk2, ci);
+          }
+        }
+      }
+    }
+  };
+  StandaloneSession.prototype.openChooser = function (afterBlock) {
+    var self = this;
+    closePanels();
+    /* THE CHAPTER RHYTHM, in plain words: every board is a
+       chapter. After a headline chapter, the next one defaults
+       to continuing in points; the citizen can always choose
+       a fresh headline instead. The first chapter of a page
+       defaults to headline form. */
+    var visible = this.model.blocks.filter(function (b) { return !b.removed; });
+    var prev = null, chapter = 1;
+    if (afterBlock) { prev = afterBlock; chapter = visible.indexOf(afterBlock) + 2; }
+    else if (visible.length) { prev = visible[visible.length - 1]; chapter = visible.length + 1; }
+    var prevForm = prev ? primaryForm(prev) : null;
+    var formChoice = prevForm === 'headline' ? 'bullets' : 'headline';
+    var heading;
+    if (!prev) heading = 'Chapter 1 — a chapter opens with a headline and the hook, then the points.';
+    else if (prevForm === 'headline') heading = 'Chapter ' + chapter + ' — continue with points, or start a new headline?';
+    else heading = 'Chapter ' + chapter + ' — start a new headline, or continue with points?';
+    var panel = document.createElement('div'); panel.className = 'ub-panel';
+    panel.innerHTML = '<p class="ub-panel-t">' + esc(heading) + '</p>'
+      + '<div class="ub-fmt-tabs"><button type="button" class="ub-btn" data-fm="headline">Start a new headline</button><button type="button" class="ub-btn" data-fm="bullets">Continue with points</button></div>'
+      + '<p class="ub-panel-t">Choose the block — the layout is the shape; every cell then chooses its own content.</p>'
+      + Object.keys(LAYOUTS).map(function (k) {
+          return '<button type="button" class="ub-lay" data-lay="' + k + '"><span class="ub-laybars">' + LAYOUTS[k].spans.map(function (s) { return '<i style="flex:' + s + '"></i>'; }).join('') + '</span><span>' + LAYOUTS[k].glyph + ' — ' + LAYOUTS[k].name + '</span></button>';
+        }).join('')
+      + '<button type="button" class="ub-btn" data-x="1">Cancel</button>';
+    document.body.appendChild(panel);
+    function markFm() {
+      panel.querySelectorAll('[data-fm]').forEach(function (b) { b.classList.toggle('ub-fmtsel', b.getAttribute('data-fm') === formChoice); });
+    }
+    markFm();
+    panel.addEventListener('click', function (e) {
+      var fm = e.target.closest ? e.target.closest('[data-fm]') : null;
+      if (fm) { formChoice = fm.getAttribute('data-fm'); markFm(); return; }
+      var lay = e.target.closest ? e.target.closest('[data-lay]') : null;
+      if (lay) {
+        var title = prev ? 'Chapter ' + chapter : 'New Block';
+        var nb = newBlock(lay.getAttribute('data-lay'), title, demoCells(lay.getAttribute('data-lay'), title, self.lib[0], formChoice));
+        if (afterBlock) { var ix = self.model.blocks.indexOf(afterBlock); self.model.blocks.splice(ix + 1, 0, nb); }
+        else self.model.blocks.push(nb);
+        closePanels(); self.render(); self.say('Block added — it lands behind. Fill its cells, then Save.');
+      }
+      if (e.target.closest && e.target.closest('[data-x]')) closePanels();
+    });
+  };
+  /* AUTO-FLOW, hosted: pour the words in; the page formats
+     them into chapters. Nothing is rewritten — only seated. */
+  StandaloneSession.prototype.openPour = function (afterBlock) {
+    var self = this;
+    closePanels();
+    var panel = document.createElement('div'); panel.className = 'ub-panel';
+    panel.innerHTML = '<p class="ub-panel-t">Pour in your words — paste or dictate it all. The page formats it into chapters for you: a headline and the hook, then the points, board after board, as many as it takes.</p>'
+      + '<textarea class="ub-in" rows="7" placeholder="Say it all — the formatting is done for you"></textarea>'
+      + '<button type="button" class="ub-btn" data-go="pour">Format it into chapters</button>'
+      + '<button type="button" class="ub-btn" data-x="1">Cancel</button>';
+    document.body.appendChild(panel);
+    var ta = panel.querySelector('textarea'); ta.focus();
+    panel.addEventListener('click', function (e) {
+      if (e.target.closest && e.target.closest('[data-x]')) { closePanels(); return; }
+      var go = e.target.closest ? e.target.closest('[data-go="pour"]') : null;
+      if (!go) return;
+      var blocks = autoFlow(ta.value);
+      if (!blocks.length) { ta.focus(); return; }
+      if (afterBlock) { var ix = self.model.blocks.indexOf(afterBlock); self.model.blocks.splice.apply(self.model.blocks, [ix + 1, 0].concat(blocks)); }
+      else self.model.blocks.push.apply(self.model.blocks, blocks);
+      closePanels(); self.render();
+      self.say('Your words are in — ' + blocks.length + (blocks.length === 1 ? ' chapter' : ' chapters') + ', formatted. Edit any board, swap a board for a picture or a video, or Save.');
+    });
+  };
+  /* EDIT IN THE BOARD (Shawn's stated best, the fix round):
+     "the board itself should just all of a sudden boom — it
+     becomes editable. They can edit right in the board. The
+     text right there." The board's own areas become the fields;
+     Done keeps the words, from the board. Switching form from
+     the board's own tabs re-seats the words being written —
+     never loses one. Media choices still live in the cell's
+     summoned panel; the WORDS moved in-board. */
+  StandaloneSession.prototype.enterBoardEdit = function (block, ci) {
+    var cur = block.cells[ci];
+    var state = (cur && cur.type === 'text') ? JSON.parse(JSON.stringify(normCell(cur))) : { type: 'text', label: block.title || '', form: 'headline', headline: '', sub: '', points: [] };
+    if (!state.label) state.label = block.title || '';
+    this.editBid = block.id; this.editCi = ci; this.editState = state;
+    closePanels();
+    this.render();
+    var f = this.root.querySelector('.ub-editing [data-ibf]');
+    if (f) f.focus();
+    this.say('Editing right in the board — the words are where they live. Done keeps them.');
+  };
+  StandaloneSession.prototype.harvestBoard = function (blockEl) {
+    var st = this.editState; if (!st) return null;
+    function val(el) { return el ? el.value.replace(/\s+/g, ' ').trim() : ''; }
+    var c = { type: 'text', label: st.label, form: st.form, headline: '', sub: '', points: [] };
+    if (typeof st.jewel === 'number') c.jewel = st.jewel;
+    if (st.form === 'headline') {
+      c.headline = val(blockEl.querySelector('[data-ibf="headline"]'));
+      c.sub = val(blockEl.querySelector('[data-ibf="sub"]'));
+      c.points = Array.prototype.map.call(blockEl.querySelectorAll('[data-ibf="point"]'), function (t) { return val(t); }).filter(Boolean);
+    } else if (st.form === 'bullets') {
+      c.points = Array.prototype.map.call(blockEl.querySelectorAll('[data-ibf="point"]'), function (t) { return val(t); }).filter(Boolean);
+    } else {
+      c.text = val(blockEl.querySelector('[data-ibf="raw"]'));
+    }
+    if (st.form !== 'raw') c.text = composedText(c);
+    return c;
+  };
+  StandaloneSession.prototype.switchBoardForm = function (blockEl, nf) {
+    if (!this.editState || nf === this.editState.form) return;
+    var harvested = this.harvestBoard(blockEl);
+    if (!harvested) return;
+    this.editState = seatForm(harvested, nf);
+    this.render();
+    var f = this.root.querySelector('.ub-editing [data-ibf]');
+    if (f) f.focus();
+  };
+  StandaloneSession.prototype.doneBoardEdit = function (blockEl) {
+    var block = this.getBlock(blockEl); if (!block) return;
+    var cell = this.harvestBoard(blockEl);
+    if (!cell || !composedText(cell)) { var f = blockEl.querySelector('[data-ibf]'); if (f) f.focus(); return; }
+    block.cells[this.editCi] = cell;
+    this.clearBoardEdit();
+    this.render();
+    this.say('Words kept — edited right in the board, in the ' + (cell.form === 'headline' ? 'headline' : (cell.form === 'bullets' ? 'points' : 'raw text')) + ' form. Save to keep them on the page.');
+  };
+  StandaloneSession.prototype.removeBlock = function (block, btn) {
+    if (!block) return;
+    if (!btn.getAttribute('data-armed')) { btn.setAttribute('data-armed', '1'); btn.textContent = 'Tap again to remove it'; return; }
+    block.removed = true; this.render(); this.say('Block removed. Save to make it stay removed.');
+  };
+  StandaloneSession.prototype.openCellMenu = function (blockEl, ci) {
+    var block = this.getBlock(blockEl); if (!block) return;
+    var self = this;
+    closePanels();
+    var isFull = block.layout === 'full';
+    /* IN-BOARD, never a pop-up: the panel seats inside this
+       cell's own .ib-layer (absolute inset), so the row, the
+       board and every surrounding cell keep their exact
+       geometry while it is open and after the switch. */
+    var layers = blockEl.querySelectorAll('.ib-layer');
+    var layer = layers && layers[ci];
+    if (!layer) return;
+    var panel = mountSwitcher(layer, isFull);
+    var form = panel.querySelector('.ub-sw-form');
+    panel.addEventListener('click', function (e) {
+      var t = e.target.closest ? e.target.closest('[data-swt]') : null;
+      if (e.target.closest && e.target.closest('[data-swx]')) { panel.remove(); return; }
+      if (!t) return;
+      var type = t.getAttribute('data-swt');
+      if (type === 'text') {
+        /* the words are edited IN THE BOARD, never in a panel */
+        self.enterBoardEdit(block, ci);
+      } else if (type === 'url') {
+        form.innerHTML = '<input class="ub-in" type="url" placeholder="Paste the link — https://…" />'
+          + '<button type="button" class="ub-btn" data-go="url">Use this link</button>';
+        var uIn = form.querySelector('input[type=url]');
+        var curU = block.cells[ci];
+        if (curU && curU.type === 'url') uIn.value = curU.src || '';
+        uIn.focus();
+      } else if (type === 'image') {
+        /* UPLOAD FIRST (Shawn's law) — unchanged from the old
+           unit; only its seat moved, from pop-up to in-board. */
+        form.innerHTML = '<label class="ub-btn ub-file">Upload a picture<input type="file" accept="image/*" hidden /></label>'
+          + (self.lib.length ? '<select class="ub-in ub-lib"><option value="">…or pick from your library</option>' + self.lib.map(function (src, i) { return '<option value="' + i + '">Library image ' + (i + 1) + '</option>'; }).join('') + '</select>' : '')
+          + '<input class="ub-in" type="url" placeholder="…or paste an image link, if you have one" />'
+          + '<button type="button" class="ub-btn" data-go="image">Use image</button>';
+        var fileIn = form.querySelector('input[type=file]');
+        fileIn.addEventListener('change', function () {
+          var f = fileIn.files && fileIn.files[0]; if (!f) return;
+          downscale(f, function (dataUrl) { block.cells[ci] = { type: 'image', src: dataUrl, ar: '916' }; closeSwitchers(); self.render(); self.say('Picture in. Save to keep it.'); });
+        });
+        form.querySelector('.ub-lib') && form.querySelector('.ub-lib').addEventListener('change', function () {
+          var v = this.value; if (v !== '') form.querySelector('input[type=url]').value = self.lib[parseInt(v, 10)];
+        });
+      } else if (type === 'video') {
+        form.innerHTML = platChipsHTML()
+          + '<input class="ub-in" type="url" placeholder="Paste the video link" />'
+          + '<div class="ub-fmt-tabs"><button type="button" class="ub-btn" data-vf="169">Wide — 16:9</button><button type="button" class="ub-btn" data-vf="916">Vertical — 9:16</button></div>'
+          + '<button type="button" class="ub-btn" data-go="video">Use video</button>';
+        var vIn = form.querySelector('input[type=url]');
+        wirePlats(form, vIn);
+        var curV = block.cells[ci];
+        form.dataset.ar = (curV && curV.type === 'video' && curV.ar === '916') ? '916' : '169';
+        var markVf = function () { form.querySelectorAll('[data-vf]').forEach(function (b) { b.classList.toggle('ub-fmtsel', b.getAttribute('data-vf') === form.dataset.ar); }); };
+        markVf();
+        form.querySelectorAll('[data-vf]').forEach(function (b) { b.addEventListener('click', function () { form.dataset.ar = b.getAttribute('data-vf'); form.dataset.arManual = '1'; markVf(); }); });
+        vIn.addEventListener('change', function () { if (!form.dataset.arManual) { form.dataset.ar = /shorts/.test(vIn.value) ? '916' : '169'; markVf(); } });
+      }
+    });
+    form.addEventListener('click', function (e) {
+      var go = e.target.closest ? e.target.closest('[data-go]') : null; if (!go) return;
+      var kind = go.getAttribute('data-go');
+      if (kind === 'url') {
+        var u = form.querySelector('input[type=url]').value.trim();
+        if (!/^https?:\/\//i.test(u)) { form.querySelector('input[type=url]').focus(); self.say('That is not a link I can seat — it needs to start with http.'); return; }
+        block.cells[ci] = { type: 'url', src: u, label: block.title || '' };
+      } else if (kind === 'image') {
+        var iu = form.querySelector('input[type=url]').value.trim();
+        if (!iu) { form.querySelector('input[type=url]').focus(); return; }
+        block.cells[ci] = { type: 'image', src: iu, ar: '916' };
+      } else if (kind === 'video') {
+        var vu = form.querySelector('input[type=url]').value.trim();
+        var emb = videoEmbed(vu);
+        if (!emb) { form.querySelector('input[type=url]').focus(); self.say('That link is not a video I can seat — YouTube, TikTok, Instagram, Facebook, or a media file.'); return; }
+        block.cells[ci] = { type: 'video', src: emb, ar: form.dataset.ar === '916' ? '916' : '169' };
+      } else { return; }
+      closeSwitchers(); self.render(); self.say('Cell set. The layout never moved. Save to keep it.');
+    });
+  };
+  function closePanels() { document.querySelectorAll('.ub-panel').forEach(function (p) { p.remove(); }); }
+  function downscale(file, done) {
+    var r = new FileReader();
+    r.onload = function () {
+      var img = new Image();
+      img.onload = function () {
+        var max = 720, w = img.width, h = img.height;
+        if (w > max) { h = Math.round(h * max / w); w = max; }
+        var c = document.createElement('canvas'); c.width = w; c.height = h;
+        c.getContext('2d').drawImage(img, 0, 0, w, h);
+        done(c.toDataURL('image/jpeg', 0.82));
+      };
+      img.onerror = function () { done(r.result); };
+      img.src = r.result;
+    };
+    r.readAsDataURL(file);
+  }
+
+  /* ============================================================
+     THE DECK ADAPTER — About · Skills (and any deck host built
+     on the same template). The deck's own machinery does the
+     per-slot work (its gears, its swap panel, its text editor);
+     the engine adds what the deck never had: owner identity,
+     block add/remove with the layout chooser, and persistence
+     of the whole block model to the citizen's Vault store.
+     ============================================================ */
+  /* The deck's Navigation-Law capture handler (template, 2026-12-02)
+     advances the chapter on ANY tap inside an image board — the board
+     element itself carries .ib-img — which swallows the member gear
+     and "+ Behind" taps on image/video boards before the template's
+     own swap handler can see them (proven in the harness: a gear tap
+     moved the chapter instead of opening the swap panel). In edit
+     mode the engine restores those taps to the template's OWN
+     openSwap machinery — capture phase, registered at engine boot,
+     before the nav handler's DOMContentLoaded registration. Visitor
+     taps are untouched: the chapter still advances as designed. */
+  var gearTapGuardDone = false;
+  function gearTapGuard(){
+    if (gearTapGuardDone) return; gearTapGuardDone = true;
+    document.addEventListener('click', function(ev){
+      if (!document.body.classList.contains('member-signed-in')) return;
+      var t = ev.target; if (!t || !t.closest) return;
+      if (t.closest('#swapPop') || t.closest('#textPop') || t.closest('#ubBar') || t.closest('.ub-switcher')) return;
+      var sw = t.closest('.swap-btn'), ad = t.closest('.add-btn');
+      var btn = sw || ad;
+      if (!btn) {
+        /* no gear under this tap — the words-tap route below
+           (REFINEMENT) is the only other thing the guard does */
+        var adp0 = window.__ubAdapter;
+        var pe0 = t.closest('#screen-slide .ib-layer-body p');
+        if (pe0 && adp0 && adp0.editing && typeof adp0.openCellSwitcherForSlot === 'function') {
+          var lyr0 = pe0.closest('.ib-layer'); var gb0 = lyr0 ? lyr0.querySelector('.swap-btn') : null;
+          if (gb0) { ev.preventDefault(); ev.stopImmediatePropagation(); adp0.openCellSwitcherForSlot(gb0.getAttribute('data-slot'), 'text'); }
+        }
+        return;
+      }
+      ev.preventDefault(); ev.stopImmediatePropagation();
+      /* SWITCHER FIX: a SWAP gear opens the in-board switcher
+         (the engine's own panel inside the cell's board) — the
+         template's #swapPop overlay is never opened for a cell
+         type change again. Add-behind keeps its own flow. */
+      var adp = window.__ubAdapter;
+      if (sw && adp && adp.editing && typeof adp.openCellSwitcherForSlot === 'function') { adp.openCellSwitcherForSlot(btn.getAttribute('data-slot')); return; }
+      /* REFINEMENT: a member's tap on a board's WORDS opens the
+         in-board text form (the switcher's Text board form) —
+         the deck template's #textPop overlay no longer opens
+         on builder paths. */
+      var pe = t.closest('#screen-slide .ib-layer-body p');
+      if (pe && adp && adp.editing && typeof adp.openCellSwitcherForSlot === 'function') {
+        var lyr = pe.closest('.ib-layer'); var gb = lyr ? lyr.querySelector('.swap-btn') : null;
+        if (gb) { ev.preventDefault(); ev.stopImmediatePropagation(); adp.openCellSwitcherForSlot(gb.getAttribute('data-slot'), 'text'); return; }
+      }
+      if (typeof window.openSwap !== 'function') return;
+      window.openSwap(btn.getAttribute('data-slot'), ad ? 'add' : 'swap');
+    }, true);
+  }
+
+  var SLOT_ORDER = ['A', 'C', 'B']; /* visual order: left · centre · right */
+  function DeckAdapter(page) {
+    this.page = page; this.alias = pageAliasFromUrl(); this.viewer = viewerAlias();
+    this.owner = !!this.alias && this.viewer === this.alias;
+    this.editing = false; this.model = null; this.baseline = null; this.ready = false;
+    this.saveDest = 'vault'; this.projects = null; this.projId = ''; /* THE SAVE FRAME: destination defaults to the Vault */
+    this.state = { alias: this.alias, viewer: this.viewer, owner: this.owner, applied: false, savedRow: null, errors: [] };
+    window.__ub = this.state;
+  }
+  DeckAdapter.prototype.ibId = function () { return 'IB-VAULT-' + this.alias + '-B-' + this.page; };
+  DeckAdapter.prototype.waitReady = function () {
+    var self = this, tries = 0;
+    var iv = setInterval(function () {
+      tries++;
+      var seamDone = !window.__universal || window.__universal.appliedAt || (window.__universal && window.__universal.errors && window.__universal.errors.length);
+      if ((typeof GROUPS !== 'undefined' && seamDone) || tries > 60) { clearInterval(iv); self.boot(); }
+    }, 400);
+  };
+  DeckAdapter.prototype.slotCellDefault = function (i, slot) {
+    var g = GROUPS[i];
+    var key = i + '-' + slot;
+    if (typeof RUNTIME_VID !== 'undefined' && RUNTIME_VID[key]) return { type: 'video', src: RUNTIME_VID[key] };
+    if (typeof RUNTIME_IMG !== 'undefined' && RUNTIME_IMG[key]) return { type: 'image', src: RUNTIME_IMG[key], ar: '916' };
+    if (typeof RUNTIME_TXT !== 'undefined' && RUNTIME_TXT[key] !== undefined) return { type: 'text', label: g.t, text: RUNTIME_TXT[key] };
+    var even = (i % 2 === 0); /* deck parity: index-even = image·text·image */
+    if (slot === 'C') {
+      if (even) return { type: 'text', label: g.t, text: g.a || '' };
+      var cs = (typeof slideSrc === 'function') ? slideSrc(i, 'C') : null;
+      return cs ? { type: 'image', src: cs, ar: '916' } : { type: 'text', label: g.t, text: g.a || '' };
+    }
+    if (even) { var s = (typeof slideSrc === 'function') ? slideSrc(i, slot) : null; return s ? { type: 'image', src: s, ar: '916' } : { type: 'empty' }; }
+    return { type: 'text', label: g.t, text: (slot === 'A' ? g.a : g.b) || '' };
+  };
+  DeckAdapter.prototype.captureBaseline = function () {
+    var self = this;
+    this.baseline = GROUPS.map(function (g, i) {
+      return { group: JSON.parse(JSON.stringify(g)), cells: SLOT_ORDER.map(function (s) { return self.slotCellDefault(i, s); }) };
+    });
+    this.model = { v: 1, kind: 'deck', page: this.page, blocks: this.baseline.map(function (b, i) {
+      return { id: 'native-' + i, title: GROUPS[i].t, layout: 't3', origin: 'native', nativeIndex: i, removed: false, cells: b.cells };
+    }) };
+  };
+  DeckAdapter.prototype.boot = function () {
+    var self = this;
+    if (typeof GROUPS === 'undefined') { this.state.errors.push('no-GROUPS'); return; }
+    this.captureBaseline();
+    readRow(this.ibId()).then(function (row) {
+      if (row && row.nutshell) {
+        try {
+          var m = JSON.parse(row.nutshell);
+          if (m && m.blocks && m.blocks.length) { self.model = m; self.state.savedRow = self.ibId(); }
+        } catch (e) { self.state.errors.push('model-parse'); }
+      }
+    }).catch(function (e) { self.state.errors.push('model-read: ' + e.message); })
+    .then(function () { self.applyModel(); self.seatUI(); self.ready = true; self.state.applied = true; });
+  };
+  DeckAdapter.prototype.applyModel = function () {
+    var self = this;
+    var newGroups = [], deckIndex = {};
+    /* clear the runtime seats wholesale — the model is the truth */
+    ['RUNTIME_IMG', 'RUNTIME_VID', 'RUNTIME_TXT'].forEach(function (k) { if (typeof window[k] === 'object' && window[k]) { for (var key in window[k]) delete window[k][key]; } });
+    this.model.blocks.forEach(function (b) {
+      if (b.removed) return;
+      var d = newGroups.length; deckIndex[b.id] = d;
+      var g;
+      if (b.origin === 'native' && self.baseline[b.nativeIndex]) g = JSON.parse(JSON.stringify(self.baseline[b.nativeIndex].group));
+      else { g = { t: b.title, img: null, a: '', b: '', d: b.cells.filter(function (c) { return c.type === 'text'; }).map(function (c) { return [c.label || b.title, c.text]; }) }; }
+      newGroups.push(g);
+      /* seat the cells — layout decides which slots exist */
+      var seats = b.layout === 't3' ? SLOT_ORDER : (b.layout === 'full' ? ['C'] : ['A', 'B']);
+      b.cells.forEach(function (cell, ci) {
+        var slot = seats[ci]; if (!slot || !cell) return;
+        var key = d + '-' + slot;
+        if (cell.type === 'image' && cell.src) RUNTIME_IMG[key] = cell.src;
+        else if (cell.type === 'video' && cell.src) RUNTIME_VID[key] = cell.src;
+        else if (cell.type === 'text') RUNTIME_TXT[key] = cell.text;
+        else if (cell.type === 'empty') RUNTIME_TXT[key] = EMPTY_TEXT;
+      });
+    });
+    this.deckIndex = deckIndex;
+    GROUPS.length = 0; newGroups.forEach(function (g) { GROUPS.push(g); });
+    if (typeof TOTAL !== 'undefined') { try { TOTAL = newGroups.length; } catch (e) {} }
+    if (typeof current !== 'undefined' && current >= newGroups.length) current = Math.max(0, newGroups.length - 1);
+    this.wrapRender();
+    if (typeof renderSlide === 'function') renderSlide();
+    if (typeof saveDepthStore === 'function') { try { saveDepthStore(); } catch (e) {} }
+  };
+  DeckAdapter.prototype.wrapRender = function () {
+    if (this._wrapped || typeof renderSlide !== 'function') return;
+    this._wrapped = true;
+    var self = this, orig = renderSlide;
+    renderSlide = function () {
+      orig();
+      var main = document.getElementById('slideMain');
+      if (main) {
+        main.classList.remove('ub-t21', 'ub-t12', 'ub-full');
+        var b = self.blockAtDeck(current);
+        if (b && b.layout !== 't3') main.classList.add('ub-' + b.layout);
+      }
+      self.refreshBar();
+    };
+  };
+  DeckAdapter.prototype.blockAtDeck = function (d) {
+    var seen = -1;
+    for (var i = 0; i < this.model.blocks.length; i++) { if (!this.model.blocks[i].removed) { seen++; if (seen === d) return this.model.blocks[i]; } }
+    return null;
+  };
+  DeckAdapter.prototype.captureCurrent = function () {
+    /* read the live deck back into the model — the native gears
+       write the RUNTIME maps; the model learns from them */
+    var self = this, d = -1;
+    this.model.blocks.forEach(function (b) {
+      if (b.removed) return; d++;
+      var seats = b.layout === 't3' ? SLOT_ORDER : (b.layout === 'full' ? ['C'] : ['A', 'B']);
+      seats.forEach(function (slot, ci) {
+        var key = d + '-' + slot;
+        var prev = b.cells[ci];
+        if (RUNTIME_VID[key]) {
+          var nv = { type: 'video', src: RUNTIME_VID[key] };
+          if (prev && prev.type === 'video' && prev.src === RUNTIME_VID[key] && prev.ar) nv.ar = prev.ar; /* orientation survives the deck round-trip */
+          b.cells[ci] = nv;
+        }
+        else if (RUNTIME_IMG[key]) b.cells[ci] = { type: 'image', src: RUNTIME_IMG[key], ar: '916' };
+        else if (RUNTIME_TXT[key] !== undefined) {
+          /* if the deck still shows exactly the cell's composed
+             words, the cell's FORM survives untouched; words the
+             citizen rewrote in the deck's own editor come back
+             as their raw text — their words are the truth */
+          if (prev && prev.type === 'text' && composedText(normCell(prev)) === RUNTIME_TXT[key]) { /* keep form */ }
+          else b.cells[ci] = { type: 'text', label: b.title, text: RUNTIME_TXT[key] };
+        }
+      });
+    });
+  };
+  /* THE IN-BOARD SWITCHER, deck seat: the panel mounts inside
+     the tapped board's own .ib-layer (absolute inset — the deck
+     geometry cannot move), offers URL · Video · Image · Text
+     board as jewel pills, and applies the choice to the model
+     cell AND the deck's RUNTIME maps in place, then re-renders
+     the same slide. The deck template has no URL renderer of
+     its own, so a URL cell seats its link as the board's words
+     in the deck while the model keeps type:'url' (standalone
+     hosts render it as a true link board) — named, not hidden. */
+  DeckAdapter.prototype.openCellSwitcherForSlot = function (slot, preset) {
+    if (!this.editing || !this.model) return;
+    var self = this;
+    ensureFmtStyle();
+    var block = (typeof current !== 'undefined') ? this.blockAtDeck(current) : null;
+    if (!block) return;
+    var seats = block.layout === 't3' ? SLOT_ORDER : (block.layout === 'full' ? ['C'] : ['A', 'B']);
+    var ci = seats.indexOf(slot);
+    if (ci < 0 || !block.cells[ci] && ci >= block.cells.length) return;
+    var gearBtn = document.querySelector('.swap-btn[data-slot="' + slot + '"]');
+    var layer = gearBtn ? gearBtn.closest('.ib-layer') : null;
+    if (!layer) return;
+    var isFull = block.layout === 'full';
+    var panel = mountSwitcherOver(layer, isFull);
+    var form = panel.querySelector('.ub-sw-form');
+    var key = (typeof current !== 'undefined' ? current : 0) + '-' + slot;
+    function apply(kind, payload) {
+      if (kind === 'text') {
+        delete RUNTIME_IMG[key]; delete RUNTIME_VID[key];
+        RUNTIME_TXT[key] = payload;
+        block.cells[ci] = { type: 'text', label: block.title, text: payload };
+      } else if (kind === 'image') {
+        delete RUNTIME_VID[key]; delete RUNTIME_TXT[key];
+        RUNTIME_IMG[key] = payload;
+        block.cells[ci] = { type: 'image', src: payload, ar: '916' };
+      } else if (kind === 'video') {
+        delete RUNTIME_IMG[key]; delete RUNTIME_TXT[key];
+        RUNTIME_VID[key] = payload;
+        block.cells[ci] = { type: 'video', src: payload, ar: '169' };
+      } else if (kind === 'url') {
+        delete RUNTIME_IMG[key]; delete RUNTIME_VID[key];
+        RUNTIME_TXT[key] = payload;
+        block.cells[ci] = { type: 'url', src: payload, label: block.title };
+      }
+      closeSwitchers();
+      if (typeof renderSlide === 'function') renderSlide();
+      self.note('Cell set to ' + kind + '. The layout never moved. Save & lock to keep it.');
+    }
+    panel.addEventListener('click', function (e) {
+      if (e.target.closest && e.target.closest('[data-swx]')) { panel.remove(); return; }
+      var t = e.target.closest ? e.target.closest('[data-swt]') : null;
+      if (!t) return;
+      var type = t.getAttribute('data-swt');
+      if (type === 'text') {
+        var cur = (typeof RUNTIME_TXT !== 'undefined' && RUNTIME_TXT[key] !== undefined) ? RUNTIME_TXT[key] : ((block.cells[ci] && block.cells[ci].text) || '');
+        form.innerHTML = '<textarea class="ub-in" rows="4" placeholder="Your words for this board">' + esc(cur) + '</textarea>'
+          + '<button type="button" class="ub-btn" data-go="text">Use text</button>';
+        form.querySelector('textarea').focus();
+      } else if (type === 'url') {
+        form.innerHTML = '<input class="ub-in" type="url" placeholder="Paste the link — https://…" />'
+          + '<button type="button" class="ub-btn" data-go="url">Use this link</button>';
+        form.querySelector('input').focus();
+      } else if (type === 'video') {
+        form.innerHTML = platChipsHTML()
+          + '<input class="ub-in" type="url" placeholder="Paste the video link" />'
+          + '<button type="button" class="ub-btn" data-go="video">Use video</button>';
+        wirePlats(form, form.querySelector('input'));
+        form.querySelector('input').focus();
+      } else if (type === 'image') {
+        var libOpts = '';
+        if (typeof EMBED !== 'undefined' && EMBED.slides) {
+          libOpts = '<select class="ub-in" data-lib="1"><option value="">…or choose from our library</option>' + EMBED.slides.map(function (src, i) { return '<option value="' + i + '">' + esc((typeof LIB_LABELS !== 'undefined' && LIB_LABELS[i]) || ('Library image ' + (i + 1))) + '</option>'; }).join('') + '</select>';
+        }
+        form.innerHTML = '<button type="button" class="ub-btn" data-up="1">Upload a picture</button><input type="file" accept="image/*" hidden />'
+          + libOpts
+          + '<input class="ub-in" type="url" placeholder="…or paste an image link" />'
+          + '<button type="button" class="ub-btn" data-go="image">Use image</button>';
+        var fi = form.querySelector('input[type=file]');
+        form.querySelector('[data-up]').addEventListener('click', function () { fi.click(); });
+        fi.addEventListener('change', function () {
+          var f = fi.files && fi.files[0]; if (!f) return;
+          downscale(f, function (dataUrl) { apply('image', dataUrl); });
+        });
+        var sel = form.querySelector('[data-lib]');
+        if (sel) sel.addEventListener('change', function () { if (sel.value !== '') apply('image', EMBED.slides[parseInt(sel.value, 10)]); });
+      }
+    });
+    form.addEventListener('click', function (e) {
+      var go = e.target.closest ? e.target.closest('[data-go]') : null; if (!go) return;
+      var kind = go.getAttribute('data-go');
+      if (kind === 'text') {
+        var tx = form.querySelector('textarea').value;
+        apply('text', tx);
+      } else if (kind === 'url') {
+        var u = form.querySelector('input[type=url]').value.trim();
+        if (!/^https?:\/\//i.test(u)) { form.querySelector('input[type=url]').focus(); self.note('That is not a link I can seat — it needs to start with http.'); return; }
+        apply('url', u);
+      } else if (kind === 'video') {
+        var vu = form.querySelector('input[type=url]').value.trim();
+        var emb = videoEmbed(vu);
+        if (!emb) { form.querySelector('input[type=url]').focus(); self.note('That link is not a video I can seat — YouTube, TikTok, Instagram, Facebook, or a media file.'); return; }
+        apply('video', emb);
+      } else if (kind === 'image') {
+        var iu = form.querySelector('input[type=url]').value.trim();
+        if (!iu) { form.querySelector('input[type=url]').focus(); return; }
+        apply('image', iu);
+      }
+    });
+    if (preset) { var pb = panel.querySelector('[data-swt="' + preset + '"]'); if (pb) pb.click(); }
+  };
+  DeckAdapter.prototype.seatUI = function () {
+    if (!this.owner) return;
+    var self = this;
+    var style = document.createElement('style'); style.id = 'ub-style';
+    style.textContent =
+      '#ubBar{margin:0 0 14px;padding:12px 14px;border:1px solid rgba(255,255,255,.16);border-radius:14px;background:rgba(255,255,255,.04)}'
+      + '.ub-btn{font-size:17px;padding:9px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;cursor:pointer;margin:4px 6px 4px 0;font-family:inherit}'
+      + '.ub-btn:hover{background:rgba(255,255,255,.16)}'
+      + '.ub-msg{font-size:17px;color:#fff;margin:8px 0 0}'
+      + '.ub-in{width:100%;box-sizing:border-box;font-size:17px;padding:10px 12px;margin:0 0 10px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(10,10,14,.85);color:#fff;font-family:inherit}'
+      + '.ub-lay{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin:0 0 8px}'
+      + '.ub-laybars{display:inline-flex;gap:3px;width:90px;height:16px}.ub-laybars i{display:block;background:rgba(255,255,255,.55);border-radius:2px}'
+      + '#slideMain.ub-t21 #slideBoardsB{flex:1 1 0}#slideMain.ub-t21 #slideBoardsA{flex:2 1 0}#slideMain.ub-t21 .pm-art{display:none}'
+      + '#slideMain.ub-t12 #slideBoardsA{flex:1 1 0}#slideMain.ub-t12 #slideBoardsB{flex:2 1 0}#slideMain.ub-t12 .pm-art{display:none}'
+      + '#slideMain.ub-full #slideBoardsA,#slideMain.ub-full #slideBoardsB{display:none}';
+    document.head.appendChild(style);
+    var bar = document.createElement('div'); bar.id = 'ubBar';
+    var host = document.querySelector('#screen-slide .panel-body') || document.getElementById('screen-slide');
+    if (host) host.insertBefore(bar, host.firstChild);
+    this.bar = bar; this.refreshBar();
+    bar.addEventListener('click', function (e) {
+      var btn = e.target.closest ? e.target.closest('[data-ub]') : null; if (!btn) return;
+      var act = btn.getAttribute('data-ub');
+      if (act === 'edit') self.enterEdit();
+      else if (act === 'save') self.save();
+      else if (act === 'add') self.toggleChooser();
+      else if (act === 'flow') self.toggleFlow();
+      else if (act === 'flowgo') self.runFlow();
+      else if (act === 'bform') self.setBlockForm(btn.getAttribute('data-form'));
+      else if (act === 'remove') self.removeCurrent(btn);
+      else if (act === 'lay') self.addBlock(btn.getAttribute('data-lay'));
+      else if (act === 'dest') self.setDest(btn.getAttribute('data-dest'));
+    });
+    bar.addEventListener('change', function (e) {
+      if (e.target && e.target.id === 'ubProjSel') self.projId = e.target.value;
+    });
+  };
+  DeckAdapter.prototype.refreshBar = function () {
+    if (!this.bar) return;
+    ensureFmtStyle(); /* the destination row's jewel pills are styled by the fmt sheet — it must exist from the first bar render, not only after a switcher panel opens (caught on the save-frame screenshot, 2026-12-05) */
+    var self = this;
+    var b = (typeof current !== 'undefined') ? this.blockAtDeck(current) : null;
+    if (!this.editing) {
+      this.bar.innerHTML = '<button type="button" class="ub-btn" data-ub="edit">✦ Edit this page</button>'
+        + '<p class="ub-msg">This is your page. Edit it — change pictures, words, videos; add a smart block; take one away. Save, and it stays.</p>';
+    } else {
+      this.bar.innerHTML = '<button type="button" class="ub-btn" data-ub="save">Save &amp; lock</button>'
+        + '<button type="button" class="ub-btn" data-ub="add">+ Add a smart block</button>'
+        + '<button type="button" class="ub-btn" data-ub="flow">Pour in words</button>'
+        + '<button type="button" class="ub-btn" data-ub="remove">Remove this block</button>'
+        + '<span class="ub-msg">Now editing: ' + esc(b ? b.title : '') + (b ? ' · ' + LAYOUTS[b.layout].glyph : '') + ' — the gears on each board change that board.</span>'
+        + (b && blockTextCells(b).length ? '<span class="ub-msg">Form of this block: <button type="button" class="ub-btn" data-ub="bform" data-form="headline">Headline</button><button type="button" class="ub-btn" data-ub="bform" data-form="bullets">Points</button><button type="button" class="ub-btn" data-ub="bform" data-form="raw">Raw text</button></span>' : '')
+        + '<div class="ub-destrow"><span class="ub-msg">Save to:</span>'
+        + [['list', 'List', '#8e24aa', 'rgba(142,36,170,.45)'], ['vault', 'Vault', '#0f52ba', 'rgba(15,82,186,.45)'], ['project', 'Project', '#07925f', 'rgba(7,146,95,.45)']].map(function (d) {
+            return '<button type="button" class="ub-sw-btn' + (self.saveDest === d[0] ? ' ub-sw-on' : '') + '" data-ub="dest" data-dest="' + d[0] + '" style="--c:' + d[2] + ';--cg:' + d[3] + '"><i></i>' + d[1] + '</button>';
+          }).join('')
+        + (self.saveDest === 'project' ? (self.projects && self.projects.length
+            ? '<select class="ub-in ub-projsel" id="ubProjSel">' + self.projects.map(function (p) { return '<option value="' + escA(p.id) + '"' + (self.projId === p.id ? ' selected' : '') + '>' + esc(p.name) + '</option>'; }).join('') + '</select>'
+            : '<span class="ub-msg">' + (self.projects === null ? 'Reading your projects…' : 'You have no projects yet — this save will go to your Vault.') + '</span>') : '')
+        + '</div>'
+        + '<div class="ub-chooser" hidden></div><div class="ub-flowbox" hidden></div><p class="ub-msg ub-note"></p>';
+    }
+  };
+  DeckAdapter.prototype.enterEdit = function () {
+    this.editing = true;
+    if (this.projects === null) this.loadProjects();
+    if (window.NayaMember && NayaMember.setSignedIn) NayaMember.setSignedIn(true);
+    this.refreshBar();
+    if (typeof renderSlide === 'function') renderSlide();
+  };
+  DeckAdapter.prototype.exitEdit = function () {
+    this.editing = false;
+    if (window.NayaMember && NayaMember.setSignedIn) NayaMember.setSignedIn(false);
+    this.refreshBar();
+    if (typeof renderSlide === 'function') renderSlide();
+  };
+  DeckAdapter.prototype.toggleChooser = function () {
+    var ch = this.bar.querySelector('.ub-chooser'); if (!ch) return;
+    if (!ch.hidden) { ch.hidden = true; return; }
+    ch.innerHTML = '<p class="ub-msg">Choose the block — the layout is the shape; every cell then chooses its own content.</p>'
+      + Object.keys(LAYOUTS).map(function (k) {
+          return '<button type="button" class="ub-btn ub-lay" data-ub="lay" data-lay="' + k + '"><span class="ub-laybars">' + LAYOUTS[k].spans.map(function (s) { return '<i style="flex:' + s + '"></i>'; }).join('') + '</span><span>' + LAYOUTS[k].glyph + ' — ' + LAYOUTS[k].name + '</span></button>';
+        }).join('');
+    ch.hidden = false;
+  };
+  DeckAdapter.prototype.toggleFlow = function () {
+    var fb = this.bar.querySelector('.ub-flowbox'); if (!fb) return;
+    if (!fb.hidden) { fb.hidden = true; return; }
+    fb.innerHTML = '<p class="ub-msg">Pour in your words — paste or dictate it all. The page formats it into chapters for you: a headline and the hook, then the points, board after board, as many as it takes.</p>'
+      + '<textarea class="ub-in" rows="6" placeholder="Say it all — the formatting is done for you"></textarea>'
+      + '<button type="button" class="ub-btn" data-ub="flowgo">Format it into chapters</button>';
+    fb.hidden = false;
+    var ta = fb.querySelector('textarea'); if (ta) ta.focus();
+  };
+  DeckAdapter.prototype.runFlow = function () {
+    var fb = this.bar.querySelector('.ub-flowbox'); if (!fb) return;
+    var ta = fb.querySelector('textarea'); if (!ta) return;
+    var blocks = autoFlow(ta.value);
+    if (!blocks.length) { ta.focus(); return; }
+    this.captureCurrentSafe();
+    var cur = this.blockAtDeck(current);
+    var ix = cur ? this.model.blocks.indexOf(cur) : this.model.blocks.length - 1;
+    this.model.blocks.splice.apply(this.model.blocks, [ix + 1, 0].concat(blocks));
+    this.applyModel();
+    current = this.model.blocks.slice(0, this.model.blocks.indexOf(blocks[0])).filter(function (x) { return !x.removed; }).length;
+    if (typeof renderSlide === 'function') renderSlide();
+    if (typeof show === 'function') { try { show('slide'); } catch (e) {} }
+    this.note('Your words are in — ' + blocks.length + (blocks.length === 1 ? ' chapter' : ' chapters') + ', formatted. Save & lock to keep them.');
+  };
+  DeckAdapter.prototype.setBlockForm = function (form) {
+    var b = this.blockAtDeck(current); if (!b) return;
+    this.captureCurrentSafe();
+    flowForm(b, form);
+    this.applyModel();
+    if (typeof renderSlide === 'function') renderSlide();
+    this.note('Same words, new form — nothing was lost. Save & lock to keep it.');
+  };
+  DeckAdapter.prototype.addBlock = function (layout) {
+    var libImg = (typeof EMBED !== 'undefined' && EMBED.slides && EMBED.slides[6]) || '';
+    var nb = newBlock(layout, 'New Block', demoCells(layout, 'New Block', libImg, 'headline'));
+    var cur = this.blockAtDeck(current);
+    var ix = cur ? this.model.blocks.indexOf(cur) : this.model.blocks.length - 1;
+    /* CAPTURE BEFORE SPLICE (the addBlock scramble, named in
+       REGRESSION-FIX-REPORT.md): captureCurrent reads the RUNTIME
+       maps, which are keyed by deck POSITION — capture while the
+       model still sits in pre-insertion order, so every block
+       learns its OWN cells. The splice then moves positions, and
+       applyModel re-seats the maps from the model wholesale, so
+       every later capture reads correctly-keyed seats. runFlow,
+       setBlockForm and removeCurrent already capture first —
+       addBlock was the one that spliced first. */
+    this.captureCurrentSafe();
+    this.model.blocks.splice(ix + 1, 0, nb);
+    this.applyModel();
+    current = this.model.blocks.slice(0, this.model.blocks.indexOf(nb)).filter(function (x) { return !x.removed; }).length;
+    if (typeof renderSlide === 'function') renderSlide();
+    if (typeof show === 'function') { try { show('slide'); } catch (e) {} }
+    this.note('Block added behind this one — it wears the demo for now. Change its boards with their gears, then Save & lock.');
+  };
+  DeckAdapter.prototype.captureCurrentSafe = function () { try { this.captureCurrent(); } catch (e) {} };
+  DeckAdapter.prototype.removeCurrent = function (btn) {
+    var b = this.blockAtDeck(current); if (!b) return;
+    if (!btn.getAttribute('data-armed')) { btn.setAttribute('data-armed', '1'); btn.textContent = 'Tap again to remove “' + b.title + '”'; return; }
+    this.captureCurrentSafe();
+    b.removed = true;
+    this.applyModel();
+    if (typeof renderSlide === 'function') renderSlide();
+    this.note('“' + b.title + '” is out. Save & lock to make it stay out.');
+  };
+  DeckAdapter.prototype.note = function (t) { var n = this.bar && this.bar.querySelector('.ub-note'); if (n) n.textContent = t; };
+  /* THE SAVE DESTINATIONS' REAL HOMES (Shawn, 2026-12-05
+     ~18:30 MST) — plain REST against the same store the engine
+     already uses, with the fx7 headers. List: smart_lists +
+     smart_list_items. Project: projects + project_intel_items. */
+  function restJSON(path, method, body, extraHeaders) {
+    var hdrs = body ? { 'Content-Type': 'application/json', 'Prefer': 'return=representation' } : {};
+    if (extraHeaders) for (var k in extraHeaders) hdrs[k] = extraHeaders[k];
+    return fetch(CFG.url + '/rest/v1/' + path, {
+      method: method || 'GET',
+      headers: hh(hdrs),
+      body: body ? JSON.stringify(body) : undefined, cache: 'no-store'
+    }).then(function (r) { if (!r.ok) throw new Error((method || 'GET') + ' ' + path.split('?')[0] + ' HTTP ' + r.status); return r.status === 204 ? null : r.json(); });
+  }
+  DeckAdapter.prototype.loadProjects = function () {
+    var self = this;
+    restJSON('projects?owner_alias=eq.' + encodeURIComponent(this.alias) + '&select=id,name&order=created_at').then(function (rows) {
+      self.projects = rows || [];
+      if (self.projects.length && !self.projId) self.projId = self.projects[0].id;
+      if (self.editing) self.refreshBar();
+    }).catch(function (e) { self.projects = []; self.state.errors.push('projects-load: ' + e.message); });
+  };
+  DeckAdapter.prototype.saveToList = function (ibId, title) {
+    var self = this;
+    var find = 'smart_lists?owner_alias=eq.' + encodeURIComponent(this.alias) + '&title=eq.' + encodeURIComponent('Saved Blocks') + '&select=id,title';
+    return restJSON(find).then(function (rows) {
+      if (rows && rows.length) return rows[0];
+      return restJSON('smart_lists', 'POST', { owner_alias: self.alias, title: 'Saved Blocks', category: 'Builder', source: 'citizen' }).then(function (made) { return made && made[0]; });
+    }).then(function (list) {
+      if (!list || !list.id) throw new Error('list home did not answer');
+      return restJSON('smart_list_items', 'POST', { list_id: list.id, owner_alias: self.alias, item_kind: 'smart_note', item_ref: ibId /* the list store's kind for a saved block — its check constraint allows text/person/smart_note (probed 2026-12-05) */, label: title, text: title })
+        .then(function () { return list; });
+    });
+  };
+  DeckAdapter.prototype.saveToProject = function (ibId, title) {
+    var selfP = this;
+    var proj = (this.projects || []).filter(function (p) { return p.id === selfP.projId; })[0];
+    if (!proj) return Promise.reject(new Error('no project chosen'));
+    return restJSON('project_intel_items?on_conflict=project_id,item_key', 'POST', {
+      project_id: proj.id, item_key: 'builder-block:' + ibId, title: title, state: 'queued', /* the PI store's state vocabulary (probed 2026-12-05): in-motion/queued/done-proven/summary/needs-his-hands/blocked — a block filed into a project is queued work */
+      detail: 'Saved from the Universal Builder — ' + this.page + '. The block model itself lives in the Vault as ' + ibId + '.',
+      note_refs: [ibId]
+    }, { Prefer: 'resolution=merge-duplicates,return=representation' }).then(function () { return proj; }); /* saving the same block to the same project twice updates its one PI item — the (project_id, item_key) unique key the PI lane's own upserts use */
+  };
+  DeckAdapter.prototype.setDest = function (d) {
+    this.saveDest = d;
+    if (d === 'project' && this.projects === null) this.loadProjects();
+    this.refreshBar();
+    this.note(d === 'vault' ? 'Saving goes to your Vault — auto-organized.' : (d === 'list' ? 'Saving adds this page to your Saved Blocks list.' : 'Saving files this page into the project you choose.'));
+  };
+  DeckAdapter.prototype.save = function () {
+    /* THE SAVE FRAME (Shawn, 2026-12-05 ~18:21 + ~18:30 MST):
+       one tap on Save — which sits in this bar beside the
+       destination row — and the save is a QUIET in-board state.
+       No dialog, no "add another?" question, ever. The block
+       model always lands in the Vault (its content home); the
+       chosen destination additionally files it where the
+       citizen pointed: their list, or their project. */
+    var self = this;
+    this.captureCurrentSafe();
+    var json = JSON.stringify(this.model);
+    var ibId = this.ibId(), title = 'Universal Builder — ' + this.page;
+    var dest = this.saveDest;
+    this.note('Saving…');
+    writeRow(ibId, title, this.alias, json).then(function () {
+      self.state.savedRow = ibId;
+      if (dest === 'list') return self.saveToList(ibId, title).then(function (list) { return 'your list “' + (list.title || 'Saved Blocks') + '”'; });
+      if (dest === 'project') {
+        if (self.projId) return self.saveToProject(ibId, title).then(function (proj) { return 'your project “' + proj.name + '”'; });
+        return 'your Vault (no project to file into yet)';
+      }
+      return 'your Vault';
+    }).then(function (where) {
+      self.exitEdit();
+      self.note('');
+      var m = self.bar.querySelector('.ub-msg'); if (m) m.textContent = 'Saved — to ' + where + '. Your page is locked; reload and it is still here.';
+    }).catch(function (e) {
+      self.state.errors.push('save: ' + e.message);
+      self.note('That did not save (' + e.message + ') — your edits are still on screen. Try Save again.');
+    });
+  };
+
+  /* ---------- public API ---------- */
+  window.NayaBuilder = {
+    version: 2,
+    LAYOUTS: LAYOUTS,
+    videoEmbed: videoEmbed,
+    blockFromNote: blockFromNote,
+    blocksFromNote: blocksFromNote,
+    noteSections: NOTE_SECTIONS,
+    newBlock: newBlock,
+    demoCells: demoCells,
+    emptyCells: emptyCells,
+    autoFlow: autoFlow,
+    sentencesOf: sentencesOf,
+    groupPoints: groupPoints,
+    normTextCell: normCell,
+    composedText: composedText,
+    setCellForm: seatForm,
+    setBlockForm: flowForm,
+    primaryForm: primaryForm,
+    fetchNotes: fetchNotes,
+    listRows: listRows,
+    readRow: readRow,
+    writeRow: writeRow,
+    pageAliasFromUrl: pageAliasFromUrl,
+    viewerAlias: viewerAlias,
+    StandaloneSession: StandaloneSession,
+    attachDeck: function (page) { gearTapGuard(); var a = new DeckAdapter(page); a.waitReady(); return a; },
+    slugify: function (t) { return String(t || 'page').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || 'page'; }
+  };
+})();
+
+</script>
+<script>window.__ubAdapter = window.NayaBuilder && NayaBuilder.attachDeck("about");</script>
 </body>
 </html>
