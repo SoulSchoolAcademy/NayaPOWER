@@ -6703,6 +6703,383 @@ body.sp-deck-on #top.gr-stage{padding-top:8px!important}
 #sp-door-grid .sp-kind-chip{font-size:19px;padding:14px 22px}
 #sp-home-questions select.sp-qta{width:100%;box-sizing:border-box}
 </style>
+
+<style id="pi-final-css">
+/* PI-FINAL (2026-12-06): finish-to-ten seam. The permanent install card is out;
+   install is our own framed pop-up (see pi-final-js), never a card on the page. */
+#naya-inst{display:none!important}
+/* ── Install App — Projects pop-up: our own frame, shows until installed, never after ── */
+#pi-inst-pop{position:fixed;left:50%;bottom:92px;transform:translate(-50%,18px);width:min(440px,calc(100vw - 20px));z-index:9990;opacity:0;pointer-events:none;transition:opacity .28s ease,transform .28s ease}
+#pi-inst-pop.pi-on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.pi-inst-card{display:flex;gap:12px;align-items:flex-start;background:linear-gradient(160deg,#1b1626,#100d18);border:1px solid rgba(212,160,23,.55);border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.65),0 0 0 1px rgba(0,0,0,.4);padding:16px}
+.pi-inst-gem{color:#d4a017;font-size:20px;line-height:1.2}
+.pi-inst-n{width:44px;height:44px;border-radius:50%;flex:0 0 auto;box-shadow:0 4px 14px rgba(0,0,0,.5)}
+.pi-inst-main{flex:1;min-width:0}
+.pi-inst-title{color:#fff;font-size:19px;font-weight:800;letter-spacing:.02em}
+.pi-inst-line{color:#e8e2f2;font-size:17px;line-height:1.45;margin-top:4px}
+.pi-inst-steps{color:#cfc6e4;font-size:17px;line-height:1.45;margin-top:8px}
+.pi-inst-go{background:linear-gradient(160deg,#3b2a63,#241a3f);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:10px 20px;font-size:17px;font-weight:800;cursor:pointer;white-space:nowrap}
+.pi-inst-x{background:transparent;color:#cfc6e4;border:1px solid rgba(255,255,255,.25);border-radius:999px;width:38px;height:38px;font-size:19px;line-height:1;cursor:pointer;flex:0 0 auto}
+/* ── Deck nav button text seats inside its button (item 7 census: BACK +2px, CLOSE +10px at 390) ── */
+#sp-deck-nav .sp-deck-btn{padding-left:6px;padding-right:6px}
+/* ── The block's date, seated in the full note view (census item 3): a centred
+   digit-tile line — every digit on its own raised tile, the block's own format.
+   All text 17px: no new sub-17 declarations from this seam. ── */
+.pi-nv-date{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px;padding:12px 12px 4px;font-size:17px;color:#f2ead8;letter-spacing:.02em;text-align:center}
+.pi-nv-date:empty{display:none}
+.pi-tile{display:inline-flex;align-items:center;justify-content:center;min-width:19px;height:25px;margin:0 1px;padding:0 2px;border-radius:5px;background:linear-gradient(165deg,#34343e,#121218);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(0,0,0,.65),0 2px 4px rgba(0,0,0,.45);font-size:17px;font-weight:600;color:#ffffff}
+/* the Post host board inside the Add board: a board on a board, compact */
+#pi-final-add .pi-post-host{margin-top:14px;padding:12px 14px}
+#pi-final-add .pi-post-host h2{font-size:19px;margin:0 0 4px}
+/* ── Add to this project board ── */
+.pi-add-doors{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 6px}
+.pi-add-doors .gr-btn{width:100%}
+.pi-add-panel{margin-top:10px}
+#pi-final-add .gr-board-sub{max-width:60ch}
+
+/* item 7, add-board state: the CLOSE deck button was flex-shrunk 4px under its text
+   (sw99/cw95 in the finish walk) — the label never wraps, the button never shrinks. */
+#sp-deck-nav .sp-deck-btn{white-space:nowrap;flex:0 0 auto}
+
+</style>
+<script id="pi-final-js">
+/* PI-FINAL (2026-12-06) — finish-to-ten seam. Appended only; the build above is untouched.
+   1) The permanent "Install Projects" card is OUT (Shawn's order).
+   2) Install is our own framed pop-up — "Install App — Projects" — shown until the citizen
+      installs, and NEVER after: the installed state is remembered (accepted prompt,
+      the appinstalled event, or running standalone all mark it, persisted in localStorage).
+   3) Question progress reads position first: "Question X of M · N answered".
+   4) Autosave: question answers save through the build's own SAVE ANSWER path as you type;
+      the note composer's draft is kept as you type and restored if you come back to it.
+   5) "Add to this project" board: Page · World · Smart Notes · Naya Notes · Post ·
+      Business Dashboard · Calendar — every door works through the build's own paths. */
+(function(){
+'use strict';
+function $(id){ return document.getElementById(id); }
+function visible(el){ return !!(el && el.getClientRects && el.getClientRects().length); }
+
+/* ── 1 · permanent install card out ─────────────────────────────── */
+function killCard(){ var el=$('naya-inst'); if(el && el.parentNode) el.parentNode.removeChild(el); }
+killCard();
+var ko=new MutationObserver(killCard);
+ko.observe(document.documentElement,{childList:true,subtree:true});
+setTimeout(function(){ ko.disconnect(); killCard(); },6000);
+
+/* ── 2 · Install App — Projects pop-up ──────────────────────────── */
+var LS_INST='naya-installed-projects';
+function isStandalone(){ try{ return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone===true; }catch(e){ return false; } }
+function instDone(){ if(isStandalone()) return true; try{ return localStorage.getItem(LS_INST)==='1'; }catch(e){ return false; } }
+var deferred=null, pop=null, popShown=false;
+function hidePop(){ if(pop) pop.classList.remove('pi-on'); }
+function markInstalled(){ try{ localStorage.setItem(LS_INST,'1'); }catch(e){} hidePop(); }
+window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); deferred=e; maybeShowPop(); });
+window.addEventListener('appinstalled', markInstalled);
+function buildPop(){
+  if(pop) return pop;
+  pop=document.createElement('div');
+  pop.id='pi-inst-pop';
+  pop.setAttribute('role','dialog');
+  pop.setAttribute('aria-label','Install App — Projects');
+  var brandImg=document.querySelector('.naya-brand-img');
+  var nSeat= brandImg && brandImg.getAttribute('src')
+    ? '<img class="pi-inst-n" src="'+brandImg.getAttribute('src')+'" alt="" aria-hidden="true">'
+    : '<span class="pi-inst-gem" aria-hidden="true">&#9670;</span>';
+  pop.innerHTML='<div class="pi-inst-card">'
+    + nSeat
+    +'<div class="pi-inst-main"><div class="pi-inst-title">Install App — Projects</div>'
+    +'<div class="pi-inst-line">Put Projects on your home screen — one tap away. Once it is installed, this never pops up again.</div>'
+    +'<div class="pi-inst-steps" hidden>Open your browser menu and tap <b>Install app</b> or <b>Add to Home Screen</b> — Projects lands on your home screen, and this pop-up is done for good.</div></div>'
+    +'<button type="button" class="pi-inst-go">Install</button>'
+    +'<button type="button" class="pi-inst-x" aria-label="Not now">&times;</button></div>';
+  document.body.appendChild(pop);
+  pop.querySelector('.pi-inst-go').addEventListener('click', function(){
+    if(deferred){
+      var d=deferred; deferred=null;
+      d.prompt();
+      d.userChoice.then(function(c){ if(c && c.outcome==='accepted') markInstalled(); else hidePop(); });
+    } else {
+      var st=pop.querySelector('.pi-inst-steps'); if(st) st.hidden=false;
+    }
+  });
+  pop.querySelector('.pi-inst-x').addEventListener('click', hidePop);
+  return pop;
+}
+function maybeShowPop(){
+  if(instDone() || popShown) return;
+  buildPop(); pop.classList.add('pi-on'); popShown=true;
+}
+if(!instDone()) setTimeout(maybeShowPop, 2200);
+
+/* ── 3 · question progress: position first, answered kept honest ── */
+function updProg(){
+  var pe=$('sp-fix7-progress'), ce=$('sp-fix7-count');
+  if(!pe && !ce) return;
+  /* total + count from the questions board's own counter (never rewritten here);
+     answered is re-derived from the ANSWERED chips when every question is rendered,
+     because the board's counter lags the device-save path. */
+  var qc=$('sp-q-count');
+  var src=(qc && qc.textContent) || '';
+  var m=src.match(/(\d+)\s*of\s*(\d+)/);
+  var total=m ? +m[2] : 13;
+  var answered=m ? +m[1] : 0;
+  var blocks=document.querySelectorAll('.sp-qblock');
+  var chips=0, cur=null;
+  for(var i=0;i<blocks.length;i++){
+    if(blocks[i].textContent.indexOf('ANSWERED ✓')>-1) chips++;
+    if(visible(blocks[i])){
+      var t=blocks[i].textContent.replace(/\s+/g,' ');
+      var mm=t.match(/(\d+)\.\s/);
+      if(mm) cur=+mm[1];
+    }
+  }
+  if(chips>answered) answered=chips;
+  var txt= cur ? ('Question '+cur+' of '+total+' · '+answered+' answered')
+               : (answered+' of '+total+' answered');
+  if(pe && pe.textContent!==txt) pe.textContent=txt;
+  if(ce && ce.textContent!==txt) ce.textContent=txt;
+}
+/* ── 8) The block's own date, seated in the full note view (census item 3) ──
+   The view shipped with no date seat at all. The seam seats the intelligent
+   block's digit-tile date line at the top of the board body, fed from the
+   note's own created_at through the build's own read path (window.get).
+   No date is ever invented: if the note can't be read back, the line stays
+   empty and hidden. */
+var nvDateEl=null;
+function tileDateHTML(d){
+  var days=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  var months=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var h=d.getHours(), ap=h>=12?'PM':'AM'; h=h%12; if(h===0) h=12;
+  var mins=('0'+d.getMinutes()).slice(-2);
+  var s=days[d.getDay()]+', '+months[d.getMonth()]+' '+d.getDate()+', '+d.getFullYear()+' · '+h+':'+mins+' '+ap;
+  return s.replace(/[0-9]/g, function(ch){ return '<span class="pi-tile">'+ch+'</span>'; });
+}
+function seatNoteDate(){
+  var view=$('sp-note-view'); if(!view || view.hidden) return;
+  var body=view.querySelector('.gboard-body'); if(!body) return;
+  if(!nvDateEl || !nvDateEl.isConnected){
+    nvDateEl=document.createElement('div');
+    nvDateEl.className='pi-nv-date'; nvDateEl.id='pi-nv-date';
+    body.insertBefore(nvDateEl, body.firstChild);
+  }
+  var titleEl=$('sp-nv-title');
+  var title=titleEl ? titleEl.textContent.trim() : '';
+  if(!title || nvDateEl.getAttribute('data-for')===title) return;
+  nvDateEl.setAttribute('data-for', title);
+  nvDateEl.innerHTML='';
+  /* the build's own read helper is closure-private (probed: window.get is
+     undefined), so the seam reads through the same public REST the page is
+     configured with — base + anon key lifted from the page's own config. */
+  var cfg=findSb(); if(!cfg) return;
+  var a=aliasNow();
+  var url=cfg.base+'/naya_notes?select=created_at,title&order=created_at.desc&limit=50'+(a ? '&owner_alias=eq.'+encodeURIComponent(a) : '');
+  fetch(url, {headers:{apikey:cfg.key, Authorization:'Bearer '+cfg.key}})
+  .then(function(r){ return r.json(); })
+  .then(function(rows){
+    if(!rows || !rows.length || nvDateEl.getAttribute('data-for')!==title) return;
+    var hit=null;
+    for(var i=0;i<rows.length;i++){ if((rows[i].title||'').trim()===title){ hit=rows[i]; break; } }
+    if(!hit || !hit.created_at) return;
+    nvDateEl.innerHTML=tileDateHTML(new Date(hit.created_at));
+  }).catch(function(){});
+}
+var sbCfg=null;
+function findSb(){
+  if(sbCfg) return sbCfg;
+  var scripts=document.querySelectorAll('script');
+  for(var i=0;i<scripts.length;i++){
+    var t=scripts[i].textContent||'';
+    var b=t.match(/SB='(https:[^']+)'/);
+    var k=t.match(/ANON='(eyJ[^']+)'/);
+    if(b && k){ sbCfg={base:b[1], key:k[1]}; return sbCfg; }
+  }
+  return null;
+}
+setInterval(function(){ updProg(); seatNoteDate(); }, 700);
+
+/* ── 4 · autosave ───────────────────────────────────────────────── */
+document.addEventListener('input', function(e){
+  var t=e.target; if(!t) return;
+  /* question answers: save through the build's own SAVE ANSWER button */
+  if(t.closest){
+    var qb=t.closest('.sp-qblock');
+    if(qb && (t.tagName==='TEXTAREA' || t.tagName==='INPUT')){
+      clearTimeout(t._piAutoT);
+      t._piAutoT=setTimeout(function(){
+        if(!t.value || !t.value.trim()) return;
+        if(t.dataset.piSaved===t.value) return;
+        var btns=qb.querySelectorAll('button'), btn=null;
+        for(var i=0;i<btns.length;i++){ if(/SAVE ANSWER/i.test(btns[i].textContent)){ btn=btns[i]; break; } }
+        if(btn){ t.dataset.piSaved=t.value; btn.click(); }
+      }, 900);
+    }
+  }
+  /* note composer draft: kept as you type */
+  if(t.id && t.id.indexOf('sp-nc-')===0){
+    clearTimeout(window._piNcT);
+    window._piNcT=setTimeout(saveDraft, 500);
+  }
+}, true);
+var NC_IDS=['sp-nc-title','sp-nc-nutshell','sp-nc-body'];
+function saveDraft(){
+  var d={}, any=false;
+  NC_IDS.forEach(function(id){ var el=$(id); if(el){ d[id]=el.value; if(el.value) any=true; } });
+  var st=$('sp-nc-states'); if(st) d['sp-nc-states']=st.value;
+  try{ if(any) localStorage.setItem('pi-nc-draft-v1', JSON.stringify(d)); }catch(e){}
+}
+function restoreDraft(){
+  var raw=null; try{ raw=localStorage.getItem('pi-nc-draft-v1'); }catch(e){}
+  if(!raw) return;
+  var d; try{ d=JSON.parse(raw); }catch(e){ return; }
+  NC_IDS.forEach(function(id){
+    var el=$(id);
+    if(el && !el.value && d[id]){ el.value=d[id]; el.dispatchEvent(new Event('input',{bubbles:true})); }
+  });
+}
+var ncWasOpen=false;
+setInterval(function(){
+  var open=visible($('sp-nc-save'));
+  if(open && !ncWasOpen) restoreDraft();
+  if(!open && ncWasOpen){
+    /* composer closed: if it closed by saving, the status said so and fields clear — drop the draft */
+    var nut=$('sp-nc-nutshell');
+    if(nut && !nut.value){ try{ localStorage.removeItem('pi-nc-draft-v1'); }catch(e){} }
+  }
+  ncWasOpen=open;
+}, 800);
+
+/* ── 5 · Add to this project ────────────────────────────────────── */
+function boardOf(el){ while(el && el.tagName!=='SECTION') el=el.parentElement; return el; }
+function goBoard(el){
+  if(!el) return;
+  if(window.spDeckShowEl && window.spDeckShowEl(el)) return;
+  /* the deck's registry is closed over — for a board it does not hold (this seam's own),
+     seat it directly: it takes .sp-on, its siblings give it up. The deck's own NEXT
+     re-seats from its index afterwards, so navigation stays consistent. */
+  var frames=document.querySelectorAll('#pj-project>.sp-deck-frame');
+  var found=false;
+  for(var i=0;i<frames.length;i++){
+    if(frames[i]===el){ el.classList.add('sp-on'); found=true; }
+    else frames[i].classList.remove('sp-on');
+  }
+  if(!found) el.scrollIntoView({behavior:'smooth', block:'start'});
+}
+function aliasNow(){
+  try{
+    var q=new URLSearchParams(location.search).get('me');
+    if(q) return q;
+    return localStorage.getItem('nayanet_smart_name') || '';
+  }catch(e){ return ''; }
+}
+var addDone=false;
+function insertAddBoard(){
+  if(addDone) return;
+  var urlIn=$('pj-url'); if(!urlIn) return;
+  var linksSec=boardOf(urlIn); if(!linksSec || !linksSec.parentNode) return;
+  addDone=true;
+  var sec=document.createElement('section');
+  sec.className='gr-board sp-deck-frame'; sec.id='pi-final-add';
+  sec.style.setProperty('--sc','#2fe89e');
+  sec.innerHTML='<div class="gr-board-cover"><div class="gr-board-num" aria-hidden="true"><span class="orb" data-orb="add" style="--s:42px" aria-hidden="true"></span></div>'
+    +'<h2>Add to this project</h2>'
+    +'<p class="gr-board-sub">One tap adds it — and once it is added, this project keeps receiving it. Everything you add gathers here, in one place.</p></div>'
+    +'<div class="gr-board-body">'
+    +'<div class="pi-add-doors">'
+    +'<button type="button" class="gr-btn" data-door="page">+ PAGE</button>'
+    +'<button type="button" class="gr-btn" data-door="world">+ WORLD</button>'
+    +'<button type="button" class="gr-btn" data-door="smart">+ SMART NOTES</button>'
+    +'<button type="button" class="gr-btn" data-door="naya">+ NAYA NOTE</button>'
+    +'<button type="button" class="gr-btn" data-door="post">+ POST</button>'
+    +'<button type="button" class="gr-btn" data-door="dash">+ BUSINESS DASHBOARD</button>'
+    +'<button type="button" class="gr-btn" data-door="cal">+ CALENDAR</button>'
+    +'</div>'
+    +'<div class="pi-add-panel" id="pi-add-page-panel" hidden>'
+    +'<div class="pj-addrow"><input class="gr-input" id="pi-add-page-name" type="text" maxlength="300" placeholder="Name the page…">'
+    +'<input class="gr-input" id="pi-add-page-url" type="url" placeholder="Its address — https://…">'
+    +'<button type="button" class="gr-btn" id="pi-add-page-go">ADD PAGE</button></div>'
+    +'</div>'
+    +'<p class="gr-status" id="pi-add-status" aria-live="polite"></p>'
+    /* the Post host: a real board named Post, so the build's own note machinery
+       (which names a note for the board that asked) files posts as [Post]. */
+    +'<section class="gr-board pi-post-host" style="--sc:#e84fff"><h2>Post</h2>'
+    +'<div class="gr-board-body"><p class="gr-note">A post for this project — written on the same board as every note, filed under Post.</p></div></section>'
+    +'</div>';
+  linksSec.parentNode.insertBefore(sec, linksSec);
+  var status=$('pi-add-status');
+  function say(msg){ if(status) status.textContent=msg; }
+  function fileLink(url, label){
+    var u=$('pj-url'), l=$('pj-url-label'), b=$('pj-url-btn');
+    if(!u || !b){ say('The Links board is not ready yet — try again in a moment.'); return false; }
+    goBoard(boardOf(u));
+    u.value=url; if(l) l.value=label;
+    var stEl=$('pj-links-status');
+    var st0=stEl ? stEl.textContent : '';
+    b.click();
+    /* The build confirms a filed link in its own status line and its list. A
+       click that lands before the build's project state has loaded throws
+       inside the build's handler and files NOTHING — while an optimistic
+       "added" here would be a lie. So: keep clicking the build's own button
+       until the build itself confirms, and only then say so. */
+    var tries=0;
+    (function confirm(){
+      var st=$('pj-links-status');
+      var list=$('pj-smartlinks');
+      var seen=(list && label && list.textContent.indexOf(label)>=0) || (st && st.textContent==='Link added.' && st.textContent!==st0);
+      if(seen){ say(label+' added — it sits in the Links board, and this project keeps it from here on.'); return; }
+      if(++tries<=8){ setTimeout(function(){ u.value=url; if(l) l.value=label; b.click(); confirm(); }, 2000); }
+      else say('That did not save — the Links board never confirmed it. Nothing was filed; try again in a moment.');
+    })();
+    return true;
+  }
+  function notesSec(){ var st=$('pj-notes-status'); return st ? boardOf(st) : null; }
+  /* the build seats each board's own note button as its boards render — a door
+     tapped in the first seconds can arrive before its button does. Retry for a
+     few seconds through the build's own button, never a substitute path. */
+  function clickNoteBtnWhenReady(findBtn, warmMsg){
+    var tries=0;
+    (function attempt(){
+      var b=findBtn();
+      if(b){ b.click(); return; }
+      if(++tries<=12) setTimeout(attempt, 400);
+      else say(warmMsg);
+    })();
+  }
+  sec.addEventListener('click', function(e){
+    var btn=e.target.closest ? e.target.closest('[data-door]') : null;
+    if(!btn) return;
+    var door=btn.getAttribute('data-door'), a=aliasNow();
+    if(door==='page'){ var p=$('pi-add-page-panel'); if(p) p.hidden=!p.hidden; var n=$('pi-add-page-name'); if(n && !p.hidden) n.focus(); }
+    if(door==='world'){ goBoard(linksSec); var w=$('pj-world'); if(w) w.focus(); say('Paste the world\u2019s address in the Links board — CONNECT A WORLD joins this project to it.'); }
+    if(door==='smart'){ goBoard(notesSec()); say('Bring in your notes — tap FILE HERE on any note and it files into this project.'); }
+    if(door==='naya'){ goBoard(notesSec()); clickNoteBtnWhenReady(function(){ var ns=notesSec(); return ns ? ns.querySelector('.sp-note-btn') : null; }, 'The Notes board is still opening — tap + MAKE A NOTE ON THIS BOARD there.'); }
+    if(door==='post'){ clickNoteBtnWhenReady(function(){ return sec.querySelector('.pi-post-host .sp-note-btn'); }, 'The Post board is still warming up — give it a second and tap POST again.'); }
+    if(door==='dash'){ var du='https://dashboard.nayanet.app/'+(a||''); if(fileLink(du,'Business Dashboard')){ window.open(du,'_blank'); } }
+    if(door==='cal'){ var cu='https://calendar.nayanet.app/'+(a||''); if(fileLink(cu,'Calendar')){ window.open(cu,'_blank'); } }
+  });
+  var go=$('pi-add-page-go');
+  if(go) go.addEventListener('click', function(){
+    var name=($('pi-add-page-name').value||'').trim();
+    var url=($('pi-add-page-url').value||'').trim();
+    if(!url){ say('Give the page its address first — every page in this project carries its own address.'); return; }
+    fileLink(url, name ? ('Page — '+name) : 'Page');
+  });
+  /* entry button on the heart board, so the doors are one tap from the project home */
+  var secs=document.querySelectorAll('section.gr-board'), heart=null;
+  for(var i=0;i<secs.length;i++){ var h=secs[i].querySelector('h2'); if(h && /heart of this project/i.test(h.textContent)){ heart=secs[i]; break; } }
+  if(heart){
+    var body=heart.querySelector('.gr-board-body') || heart;
+    var eb=document.createElement('button');
+    eb.type='button'; eb.className='gr-btn'; eb.textContent='+ ADD TO THIS PROJECT';
+    eb.style.marginTop='10px';
+    eb.addEventListener('click', function(){ goBoard(sec); });
+    body.appendChild(eb);
+  }
+}
+var amo=new MutationObserver(insertAddBoard);
+amo.observe(document.documentElement,{childList:true,subtree:true});
+insertAddBoard();
+})();
+
+</script>
 </body>
 </html>
 
