@@ -21082,7 +21082,7 @@ window.R42 = {version:'r42', glideBlocked:function(){ return window.__r42GlideBl
 /* LN-FIX 2026-12-05: pill row at phone width — news scope pills size to
    their full labels and the row wraps; no label is ever clipped. */
 @media (max-width:640px){
-.lens-tabs:has(> [data-r75-scope]){display:flex!important;flex-wrap:wrap!important;justify-content:center!important}
+.lens-tabs:has(> [data-r75-scope]){display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;justify-content:center!important}
 .lens-tabs .lens-tab[data-r75-scope]{flex:0 1 auto!important}
 .lens-tabs .lens-tab[data-r75-scope] b{white-space:nowrap!important}
 }
