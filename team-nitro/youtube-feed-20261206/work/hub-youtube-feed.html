@@ -27709,6 +27709,8 @@ header.top .powercast-topbtn svg{width:24px!important;height:24px!important}
 
   /* --- the Your Feeds bar + the feed view, seated in the feed column --- */
   function feedAnchor(){
+    var sf=document.querySelector('.show-feed');
+    if(sf) return sf;
     var card=document.querySelector('.ib-card');
     if(card&&card.parentElement) return card.parentElement;
     var prov=document.getElementById('feed-provenance-line');
@@ -27717,7 +27719,7 @@ header.top .powercast-topbtn svg{width:24px!important;height:24px!important}
       for(var i=0;i<6&&el.parentElement;i++){ el=el.parentElement; if(el.offsetWidth>300) return el; }
       return prov.parentElement;
     }
-    return null;
+    return document.querySelector('.main-show');
   }
   function ensureSeats(){
     var anchor=feedAnchor(); if(!anchor) return null;
