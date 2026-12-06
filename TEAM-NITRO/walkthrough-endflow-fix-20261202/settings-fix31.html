@@ -5091,5 +5091,205 @@ function fx15InitialColour(ch){
 })();
 </script>
 
+<!-- fx35 — Shawn's Settings page, from his seat (2026-12-06).
+     One module, page-side only, in the page's own fx idiom:
+     1) the About/story board (#fx31-story) leaves Settings — its three
+        stranded SETTINGS fields (Faith · Sport · Team) are reparented into
+        the record board first, editors intact (they are element-bound);
+     2) the record board keeps only the 13 settings fields, split into two
+        boards so each board is one screen;
+     3) view-home becomes a sideways deck — one board at a time, stepped by
+        the page's own Back/Forward arrows and the foot N ("Next setting");
+     4) record rows get a clean grid: label, full readable answer, edit
+        ball in one aligned column;
+     5) the closing N is centred in its foot.
+     No store writes, no record changes — presentation and membership only. -->
+<style id="fx35-style">
+#view-home .fx35-off{display:none !important}
+#fx22-vault .fx22-row, #fx35-record2 .fx22-row{
+  display:grid !important;
+  grid-template-columns:minmax(0,1fr) 92px;
+  grid-template-areas:"name btn" "val btn";
+  column-gap:12px; align-items:center;
+}
+#fx22-vault .fx22-name, #fx35-record2 .fx22-name{grid-area:name;min-width:0}
+#fx22-vault .fx22-val, #fx35-record2 .fx22-val{
+  grid-area:val; min-width:0; white-space:normal;
+  overflow-wrap:break-word; word-break:normal; line-height:1.35;
+}
+#fx22-vault .fx22-row > button, #fx35-record2 .fx22-row > button{
+  grid-area:btn; justify-self:end; width:86px; box-sizing:border-box;
+}
+#fx22-vault .fx22-row > .fx31-editor, #fx35-record2 .fx22-row > .fx31-editor{
+  grid-column:1 / -1; width:100%;
+}
+#fx31-story{display:none !important}
+#view-home .sr-q-foot{flex-direction:column !important; align-items:center !important; justify-content:center !important; width:100%}
+#view-home .sr-q-foot .sr-q-n{left:50% !important; transform:translateX(-50%)}
+.fx35-pos{font-size:17px; color:rgba(255,255,255,.72); letter-spacing:.06em; text-align:center; padding:10px 0 4px; flex:0 0 auto; width:100%}
+#setlinks-board .sl-row{padding:8px 0}
+#setlinks-board .sl-head{margin:0 0 4px}
+#setlinks-board .sl-lab{margin:0 0 6px}
+#setlinks-board .sl-in{margin:0 0 6px; padding:8px 12px}
+</style>
+<script>
+(function () {
+  'use strict';
+  var MOVE = ['Faith', 'Sport', 'Team'];
+  var DROP = ['Skills', 'Gift', "What's in it for you", 'Connect with', 'Categories', 'Package', 'Industry'];
+  var BOARD_B = ['Gender', 'Faith', 'Ethnicity', 'Sport', 'Team', 'What you want to use Naya for'];
+  var DECK = [
+    ['fx22-vault', 'Your record'],
+    ['fx35-record2', 'Your record — the rest'],
+    ['fx20-privacy', 'Page privacy'],
+    ['setlinks-board', 'Your links'],
+    ['fx32-connect', 'Your Hub'],
+    ['fx33-board', 'Connect your AI']
+  ];
+  var applied = false, deckIdx = 0, boards = [];
+
+  function rowsOf(board) { return Array.prototype.slice.call(board.querySelectorAll('.fx22-row')); }
+  function labelOf(r) { return (r.getAttribute('data-field') || '').trim(); }
+  function findRow(board, label) {
+    var rs = rowsOf(board);
+    for (var i = 0; i < rs.length; i++) if (labelOf(rs[i]) === label) return rs[i];
+    return null;
+  }
+
+  function ready() {
+    var fx22 = document.getElementById('fx22-vault');
+    var fx31 = document.getElementById('fx31-story');
+    if (!fx22 || !fx31) return false;
+    if (!findRow(fx22, 'Country')) return false; /* fx31 board-1 enhancement done */
+    return true;
+  }
+
+  function apply() {
+    if (applied) return true;
+    var home = document.getElementById('view-home');
+    var fx22 = document.getElementById('fx22-vault');
+    var fx31 = document.getElementById('fx31-story');
+    if (!home || !fx22 || !fx31) return false;
+    var body22 = fx22.querySelector('.ib-layer-body');
+    if (!body22) return false;
+
+    /* 1 — rescue the three settings fields out of the story board */
+    var eth = findRow(fx22, 'Ethnicity');
+    var faith = findRow(fx31, 'Faith'), sport = findRow(fx31, 'Sport'), team = findRow(fx31, 'Team');
+    if (faith) body22.insertBefore(faith, eth || null);
+    if (sport) { if (eth && eth.nextSibling) body22.insertBefore(sport, eth.nextSibling); else body22.appendChild(sport); }
+    if (team) { if (sport && sport.nextSibling) body22.insertBefore(team, sport.nextSibling); else body22.appendChild(team); }
+
+    /* 2 — the story board leaves Settings entirely. fx31's boot loop
+       rebuilds it on a timer, so a standing observer removes every
+       rebuild on sight (the CSS above also keeps it invisible). */
+    fx31.remove();
+    if (window.MutationObserver) {
+      var mo = new MutationObserver(function () {
+        var s = document.getElementById('fx31-story');
+        if (s) s.remove();
+      });
+      mo.observe(home, { childList: true });
+    }
+
+    /* 3 — the record board keeps only settings fields */
+    DROP.forEach(function (label) {
+      var r = findRow(fx22, label);
+      if (r) r.remove();
+    });
+
+    /* 4 — split the record: second board, same dress */
+    var boardB = fx22.cloneNode(true);
+    boardB.id = 'fx35-record2';
+    var bodyB = boardB.querySelector('.ib-layer-body');
+    Array.prototype.slice.call(bodyB.children).forEach(function (c) { c.remove(); });
+    var kick = document.createElement('div');
+    kick.className = 'sr-kicker';
+    kick.textContent = 'From Your Walkthrough — The Rest';
+    bodyB.appendChild(kick);
+    BOARD_B.forEach(function (label) {
+      var r = findRow(fx22, label);
+      if (r) bodyB.appendChild(r);
+    });
+    fx22.parentNode.insertBefore(boardB, fx22.nextSibling);
+
+    /* 5 — the sideways deck */
+    boards = [];
+    DECK.forEach(function (pair) {
+      var el = document.getElementById(pair[0]);
+      if (el) boards.push({ el: el, name: pair[1] });
+    });
+    var pos = document.createElement('div');
+    pos.className = 'fx35-pos';
+    pos.id = 'fx35-pos';
+    if (boards.length) boards[0].el.parentNode.insertBefore(pos, boards[0].el);
+    show(0);
+
+    /* movement: the page's own arrows + the foot N, on the home view only */
+    document.addEventListener('click', function (e) {
+      if (!homeVisible()) return;
+      var nav = e.target && e.target.closest ? e.target.closest('.floatnav') : null;
+      if (nav) {
+        var btns = nav.querySelectorAll('.naya-btn');
+        var btn = e.target.closest('.naya-btn');
+        if (btn && btns.length === 2) {
+          e.preventDefault(); e.stopPropagation();
+          show(deckIdx + (btn === btns[0] ? -1 : 1));
+        }
+        return;
+      }
+      var n = e.target && e.target.closest ? e.target.closest('#view-home .sr-q-foot .sr-q-n') : null;
+      if (n) { e.preventDefault(); e.stopPropagation(); show(deckIdx + 1); }
+    }, true);
+
+    applied = true;
+    try { localStorage.setItem('naya_settings_fx35', JSON.stringify({ stage: 'applied', boards: boards.map(function (b) { return b.el.id; }) })); } catch (e) {}
+    return true;
+  }
+
+  function homeVisible() {
+    var home = document.getElementById('view-home');
+    if (!home || home.hidden) return false;
+    var r = home.getBoundingClientRect();
+    return r.height > 0;
+  }
+
+  function show(i) {
+    if (!boards.length) return;
+    deckIdx = ((i % boards.length) + boards.length) % boards.length;
+    boards.forEach(function (b, j) { b.el.classList.toggle('fx35-off', j !== deckIdx); });
+    var pos = document.getElementById('fx35-pos');
+    if (pos) pos.textContent = 'Board ' + (deckIdx + 1) + ' of ' + boards.length + ' · ' + boards[deckIdx].name;
+    var pb = document.querySelector('.panel-body');
+    if (pb) pb.scrollTop = 0;
+    /* the deck wraps, so the arrows are always live — the app's own
+       stepper disables them at its ends, and fx35 owns them on home */
+    Array.prototype.forEach.call(document.querySelectorAll('.floatnav .naya-btn'), function (b) { b.removeAttribute('disabled'); });
+  }
+
+  var tries = 0;
+  var iv = setInterval(function () {
+    tries++;
+    if (ready() && apply()) { clearInterval(iv); return; }
+    if (tries > 50) {
+      /* settle for whatever boards exist — deck over present boards only */
+      var fx22 = document.getElementById('fx22-vault');
+      if (fx22 && !applied) {
+        var home = document.getElementById('view-home');
+        boards = [];
+        DECK.forEach(function (pair) { var el = document.getElementById(pair[0]); if (el) boards.push({ el: el, name: pair[1] }); });
+        if (boards.length > 1) {
+          var pos = document.createElement('div');
+          pos.className = 'fx35-pos'; pos.id = 'fx35-pos';
+          boards[0].el.parentNode.insertBefore(pos, boards[0].el);
+          applied = true; show(0);
+        }
+      }
+      clearInterval(iv);
+    }
+  }, 1200);
+})();
+</script>
+<!-- /fx35 -->
 </body>
 </html>
