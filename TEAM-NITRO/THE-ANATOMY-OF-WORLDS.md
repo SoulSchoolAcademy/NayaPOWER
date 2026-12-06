@@ -11,11 +11,11 @@
 
 **The gaps — named, not filled.** Where today's teaching is silent, this document says *not yet ruled* and invents nothing:
 - **World limits — RULED (Shawn, 2026-12-06 ~16:33 MST, from the pricing page): a Power citizen holds 10 worlds · a Pro citizen 100 · a Max citizen unlimited.** (Create + join together, as the pricing page states it.)
-- Whether a created world gets its own citizen-named address the way a created page does — *not yet ruled* for worlds.
-- Who may create — whether creation is open to every citizen or gated by anything — *not yet ruled*.
-- Whether a world carries its own private/public setting beyond the placement choice at creation — *not yet ruled*.
-- The exact flow for leaving a world, and whether a creator can delete or hand over a world they created — *not yet ruled*. (The citizen's connection controls — turn off · keep · filter — ARE ruled; see §5.)
-- Moderation inside a world — *not yet ruled*.
+- **A world's address — RULED (Shawn, 2026-12-06 ~16:35 MST): nayanet.app/<the name the citizen gives the world>. They name it; if it's available, they can use it.**
+- **Who may create — RULED (same call): paid members create worlds; free members can join worlds.**
+- **Private or public — RULED (same call): a switch, the citizen's choice. A created world is PUBLIC by default; the citizen can turn it private. We optimize for being found either way — within our network and for the search engines; public means the world can be seen without being logged into NayaNET.**
+- **Leaving, deleting, handing over — RULED (same call): a citizen can leave a world. The creator can delete the world — behind a major confirmation ("Do you know what you're doing?"). Hand-over: the creator gives another citizen admin, then can turn off their own admin — that is the hand-over, and the same door serves selling (below). (The citizen's connection controls — turn off · keep · filter — ARE ruled; see §5.)**
+- **Admins and moderation — RULED (same call): a world can have multiple admins; the creator sets each one's level — moderator levels such as posting · editing · commenting, whatever level the creator chooses — and can change the levels. FUTURE, named by Shawn (not today's build): the world marketplace — people sell their pages/worlds in the marketplace; the buyer pays, the transaction happens, and the seller is taken off as the transfer completes.
 
 **Where it lives:** local `~/workspace/team-nitro/THE-ANATOMY-OF-WORLDS.md` · GitHub + Smart Note filing into the anatomy series is the captain's step, on Shawn's word. This document is the builders' instruction — the working Worlds interface remains the citizen-facing deliverable.
 
