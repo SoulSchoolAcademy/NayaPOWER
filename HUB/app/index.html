@@ -9475,7 +9475,7 @@ window.NayaNotif = window.NayaNotif || {
       o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', 'Install NayaNET as an app');
       o.innerHTML =
         '<div class="naya-install-card">' +
-        '<span class="orb nb-official naya-install-icon naya-install-orb" style="--s:96px" role="img" aria-label="NayaNET"></span>' +
+        '<img class="naya-install-icon" src="/icon-192.png" alt="NayaNET" width="96" height="96">' +
         '<div class="naya-install-title">Install NayaNET</div>' +
         '<div class="naya-install-sub">Your intelligent hub, on your home screen — one tap away, no login, ever. Any page can become an app: install it from here, from the sidebar, or from Settings.</div>' +
         '<button type="button" class="primo theme-purple elev-2 naya-install-go" id="naya-install-go">Install the app</button>' +
@@ -26693,60 +26693,5 @@ header.top .powercast-topbtn svg{width:30px!important;height:30px!important}
   dressAll();
 })();
 </script>
-
-<style id="hub-initials-fit-20261205">
-/* ═══ HUB INITIALS FIT (2026-12-05, Shawn's order) ═══
-   The standard (proven in the finished Mail/Messenger app): the letter sits
-   at 0.80 of the ball's RENDERED box, dead-centre, and the ball never
-   shrinks. Before: letters were sized off --s while the rendered ball
-   measures 1.01-1.06x --s (font/box 0.755-0.797), the glyph carried a
-   translateY(.060-.078em) drop plus a .100em bottom shadow (letters sat
-   LOW), and the metal gradient's dark mid-band (#3c4048) made small
-   letters read dim/black. This block fixes all three, initials only. */
-/* 1 · centre the glyph layer; kill the downward translate */
-.orb:not(.has-photo) .glyph{display:flex!important;align-items:center;justify-content:center}
-.orb .glyph::before{transform:none!important}
-/* 2 · the letter fill: the same metal, its dark band lifted bright */
-.orb .n-letter,.peoplescope .orb .glyph::before,#phOrb .glyph::before,.ph-intro-orb .glyph::before{
-  background:
-    repeating-linear-gradient(180deg, rgba(255,255,255,.18) 0px, rgba(255,255,255,0) 1px, rgba(20,22,28,.10) 1.5px, rgba(20,22,28,0) 2.5px),
-    linear-gradient(112deg, transparent 30%, rgba(255,255,255,.55) 46%, rgba(255,255,255,.08) 58%, transparent 74%),
-    linear-gradient(158deg,#ffffff 4%,#f2f4f7 26%,#c9ced6 44%,#9aa1ab 56%,#e8ebef 72%,#ffffff 84%,#c3c8d0 100%)!important;
-  -webkit-background-clip:text!important;background-clip:text!important}
-/* 3 · the shadow stack no longer drags the letter down */
-.orb .n-letter{filter:drop-shadow(0 -.028em 0 rgba(255,255,255,1)) drop-shadow(0 .018em 0 #a9adb5) drop-shadow(0 .038em 0 #54585f) drop-shadow(0 .055em .06em rgba(0,0,0,.95))!important;line-height:1!important}
-/* 4 · size: font = 0.80 x the RENDERED ball, per family */
-.ph-intro-orb .n-letter,.ph-intro-orb .glyph::before{font-size:calc(var(--s)*.80)!important}
-#phOrb .glyph::before{font-size:calc(var(--s)*.82)!important}
-.peoplescope .orb .glyph::before{font-size:calc(var(--s)*.81)!important}
-/* 5 · the other initial families, same standard */
-.fc-pick-av,.fc-chat-av{font-size:32px!important}
-.intel-avatar{font-size:calc(var(--av)*.80)!important}
-.orb.i-orb .glyph::before{font-size:calc(var(--s)*.80)!important}
-.ball:not(.big):not(.dot){font-size:calc(var(--s)*.80)}
-/* 6 · the install slot: the real N orb, the img's own 96x96 seat */
-.naya-install-orb{border-radius:50%!important;border:none!important;box-shadow:0 10px 26px rgba(0,0,0,.65),0 0 30px rgba(142,36,170,.4)!important}
-</style>
-<script id="hub-initials-fit-install">
-/* Install overlay: dress the real-N orb in the logo slot with the page's own
-   fillOrb (the img it replaces could break; the constructed N cannot).
-   The overlay's show/hide logic is untouched — another lane's scope. */
-(function(){
-  function dress(){
-    var o=document.querySelector('.naya-install-orb');
-    if(!o || o.querySelector('.glyph')) return;
-    if(typeof fillOrb==='function'){ try{ fillOrb(o,'<span class="n-letter">N</span>'); }catch(e){} }
-  }
-  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',dress); else dress();
-  [400,1200,2600].forEach(function(t){ setTimeout(dress,t); });
-  /* the overlay is built on demand — dress the orb the moment it lands.
-     No cutoff: a citizen may open Install minutes into the session and the
-     orb must still dress (checker fix, 2026-12-05). */
-  if(window.MutationObserver){ try{
-    var mo=new MutationObserver(function(){ dress(); });
-    mo.observe(document.documentElement,{childList:true,subtree:true});
-  }catch(e){} }
-})();
-</script>
-</body></body>
+</body>
 </html>
