@@ -1576,6 +1576,15 @@ body:not(.member-signed-in) .up-tool{/* viewer still sees the square — for the
 .up-thumbs img.sel{border-color:#fff;box-shadow:0 0 14px rgba(255,255,255,.4)}
 .up-radio-row{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}
 .up-fs{position:fixed;inset:0;z-index:70;display:grid;place-items:stretch;background:#02030a;padding:0}
+#upPop [hidden],#upLib [hidden],#upSet [hidden],#upTravelPop [hidden]{display:none !important}
+.up-travel{max-width:1500px;margin:0 auto 18px;text-align:center}
+.up-travel-label{color:#fff;font-size:17px;letter-spacing:.14em;font-weight:600;margin-bottom:10px}
+.up-travel-btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+body:not(.member-signed-in) .up-travel{display:none}
+.up-tr-card{border:1.5px solid rgba(255,255,255,.25);border-radius:14px;padding:14px 16px;margin:12px 0;background:rgba(255,255,255,.04);text-align:center}
+.up-bullets{list-style:none;margin:14px auto 0;padding:0;text-align:left;max-width:430px}
+.up-bullets li{position:relative;padding:4px 0 4px 26px;color:#fff;font-size:19px;line-height:1.45}
+.up-bullets li::before{content:"";position:absolute;left:2px;top:13px;width:11px;height:11px;border-radius:50%;background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.5),transparent 50%),radial-gradient(circle at 32% 26%,#8e24aa,#4a1060 62%,#1c0530);box-shadow:0 0 10px rgba(142,36,170,.65),inset 0 1px 2px rgba(255,255,255,.6)}
 .up-fs[hidden]{display:none}
 .up-fs .up-fs-card{width:100%;height:100vh;height:100dvh;display:flex;flex-direction:column;padding:16px 20px 20px;box-sizing:border-box}
 .up-fs .up-fs-body{flex:1 1 auto;min-height:0;overflow-y:auto;display:flex;flex-direction:column}
@@ -1689,6 +1698,15 @@ body:not(.member-signed-in) .up-plusrow,body:not(.member-signed-in) .up-endadd{d
             <button class="naya-btn naya-btn--secondary up-ownpill" id="upOwnToggle" type="button">Owner</button>
             <button class="naya-btn naya-btn--secondary up-ownpill" id="upSetBtn" type="button">Page settings</button>
           </div>
+          <div class="up-travel" id="upTravel">
+            <div class="up-travel-label">This page travels</div>
+            <div class="up-travel-btns">
+              <button class="naya-btn naya-btn--secondary" id="upTrPost" type="button">Share as post</button>
+              <button class="naya-btn naya-btn--secondary" id="upTrMail" type="button">Send as mail</button>
+              <button class="naya-btn naya-btn--secondary" id="upTrWorld" type="button">Link to a world</button>
+              <button class="naya-btn naya-btn--secondary" id="upTrSidebar" type="button">Show in sidebar</button>
+            </div>
+          </div>
           <div id="upRows"></div>
           <div class="up-endadd"><button class="naya-btn" id="upAddEnd" type="button">+ Add another block</button></div>
         </div>
@@ -1781,6 +1799,28 @@ body:not(.member-signed-in) .up-plusrow,body:not(.member-signed-in) .up-endadd{d
     <div class="up-pop-quiet">
       <button class="naya-btn naya-btn--secondary" id="upSetReset" type="button">Restore the Story seed</button>
       <button class="naya-btn naya-btn--secondary" id="upSetClose" type="button">Close</button>
+    </div>
+  </div>
+</div>
+
+<div id="upTravelPop" class="innov-pop" hidden>
+  <div class="innov-pop-card">
+    <div class="b-script" id="upTrTitle">Share this page</div>
+    <p id="upTrIntro"></p>
+    <div class="up-tr-card" id="upTrCard"></div>
+    <div class="innov-row" id="upTrMailRow" hidden>
+      <label>Send to — an alias or an address<input type="text" id="upTrTo" placeholder="alias or name@nayanet.app" /></label>
+    </div>
+    <div class="up-pop-btns" id="upTrWorldRow" hidden>
+      <button class="naya-btn" id="upTrWorldPersonal" type="button">My Personal world</button>
+      <button class="naya-btn" id="upTrWorldBusiness" type="button">My Business world</button>
+    </div>
+    <div class="up-pop-btns">
+      <button class="naya-btn" id="upTrGo" type="button">Share it</button>
+    </div>
+    <p class="up-hint" id="upTrHint"></p>
+    <div class="up-pop-quiet">
+      <button class="naya-btn naya-btn--secondary" id="upTrClose" type="button">Close</button>
     </div>
   </div>
 </div>
@@ -4851,7 +4891,7 @@ document.addEventListener('DOMContentLoaded', function(){
    ============================================================ */
 (function(){
 "use strict";
-var LS_KEY = 'naya-page-v1';
+var LS_KEY = 'naya-page-v2';
 var FLOW = ['#8e24aa','#0f52ba','#07925f','#d4a017','#c2410c','#c62828','#a21caf'];
 var FS_SVG = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
 function $(id){ return document.getElementById(id); }
@@ -4890,12 +4930,97 @@ function seed(){
     { type:'text', title:GROUPS[7].t, text:GROUPS[7].a },
     { type:'text', title:GROUPS[5].t, text:GROUPS[5].a }
   ]});
-  return { v:1, alias:'NAYA', title:'The Story of Naya', headlineOn:true, owner:true,
-    profile:PORTRAITS[0], mark:{ kind:'logo', src:EMBED.logo }, rows:rows };
+  /* ================================================================
+     THE ABOUT MASTER (Shawn's rulings, 2026-12-06 ~13:20–13:29 MST):
+     standard images ship seated in the identity boards — never an
+     empty frame — and the arrangements are MIXED so a new citizen
+     sees what the system can do: the Thirds heart, a Two-Thirds
+     bulleted text board, one-third text boards, the reverse — and
+     THE FIXED ENDING: Two-Thirds Left, Two-Thirds Right, one Full
+     Board blanket statement. Every About page clones from this. */
+  var S = EMBED.slides;
+  rows.push({ layout:'111', boards:[
+    { type:'text', title:'ABOUT', text:'The About master — every citizen’s About page clones from these boards. Make them yours with the corner tool.' },
+    { type:'image', src:S[3], alt:'A standard image, shipped seated — swap it any time' },
+    { type:'text', title:'WHO I AM', text:'Your name, in your words — who you are and where you stand.' }
+  ]});
+  rows.push({ layout:'111', boards:[
+    { type:'image', src:S[0], alt:'A standard image, shipped seated — swap it any time' },
+    { type:'text', title:'MOTTO', text:'“The words you live by, held like a jewel.”' },
+    { type:'image', src:S[1], alt:'A standard image, shipped seated — swap it any time' }
+  ]});
+  rows.push({ layout:'111', boards:[
+    { type:'text', title:'VISION', text:'The world as you see it becoming — said plainly, in one true line.' },
+    { type:'image', src:S[2], alt:'A standard image, shipped seated — swap it any time' },
+    { type:'text', text:'The picture in the middle is the world you see coming.' }
+  ]});
+  rows.push({ layout:'111', boards:[
+    { type:'image', src:S[4], alt:'A standard image, shipped seated — swap it any time' },
+    { type:'text', title:'MISSION', text:'What you are here to do.' },
+    { type:'image', src:S[5], alt:'A standard image, shipped seated — swap it any time' }
+  ]});
+  rows.push({ layout:'full', boards:[
+    { type:'text', title:'MISSION — THE HEART OF IT', text:'The mission gets the whole stage: why this work, why now, and what it changes for the people it touches.' }
+  ]});
+  rows.push({ layout:'21', boards:[
+    { type:'text', title:'MY GOAL', text:'Where I am going, step by step:', bullets:['The goal, in one line','The first step, already taken','The next step, dated','Who it serves when it lands'] },
+    { type:'image', src:S[6], alt:'A standard image, shipped seated — swap it any time' }
+  ]});
+  rows.push({ layout:'111', boards:[
+    { type:'text', title:'FAVOURITE BRAND', text:'The one you reach for.' },
+    { type:'text', title:'FAVOURITE MUSIC', text:'The sound of your house.' },
+    { type:'text', title:'FAVOURITE HOBBY', text:'Where your hours go gladly.' }
+  ]});
+  rows.push({ layout:'21', boards:[
+    { type:'text', title:'WHAT I VALUE', text:'The things that do not bend: honesty, craft, and people over noise.' },
+    { type:'image', src:S[7], alt:'A standard image, shipped seated — swap it any time' }
+  ]});
+  rows.push({ layout:'12', boards:[
+    { type:'image', src:S[8], alt:'A standard image, shipped seated — swap it any time' },
+    { type:'text', title:'WHAT I STAND FOR', text:'A stand, stated plainly — the wide board carries it.' }
+  ]});
+  rows.push({ layout:'full', boards:[
+    { type:'text', title:'IN ONE LINE', text:'This is who I am, what I am building, and why it matters — and every board above can be changed by its owner, any time, in place.' }
+  ]});
+  /* THE SKILLS MASTER — the slideshow rhythm (alternating Two-Thirds),
+     standard images seated, and the same FIXED ENDING as About:
+     Two-Thirds Left, Two-Thirds Right, one Full Board blanket. */
+  rows.push({ layout:'111', boards:[
+    { type:'text', title:'SKILLS', text:'The Skills master — one skill per board, the slideshow rhythm. Every Skills page clones from these boards.' },
+    { type:'text', title:'INDUSTRY', text:'Your field, in a word or two.' },
+    { type:'image', src:S[9], alt:'A standard image, shipped seated — swap it any time' }
+  ]});
+  rows.push({ layout:'21', boards:[
+    { type:'text', title:'SKILL ONE', text:'Your strongest skill, told properly — what it is, and what it has done.' },
+    { type:'image', src:S[10], alt:'A standard image, shipped seated — swap it any time' }
+  ]});
+  rows.push({ layout:'12', boards:[
+    { type:'image', src:S[11], alt:'A standard image, shipped seated — swap it any time' },
+    { type:'text', title:'SKILL TWO', text:'The rhythm flips: picture first, words after.' }
+  ]});
+  rows.push({ layout:'111', boards:[
+    { type:'text', title:'PROUD OF', text:'A moment that earned its place.' },
+    { type:'text', title:'PROUD OF', text:'Another medal on the row.' },
+    { type:'text', title:'PROUD OF', text:'And one more — tiles of proof.' }
+  ]});
+  rows.push({ layout:'21', boards:[
+    { type:'text', title:'MY GIFT', text:'The talent people feel when you work.' },
+    { type:'image', src:S[12], alt:'A standard image, shipped seated — swap it any time' }
+  ]});
+  rows.push({ layout:'12', boards:[
+    { type:'image', src:S[13], alt:'A standard image, shipped seated — swap it any time' },
+    { type:'text', title:'MY WORK', text:'Work shown first, then told.' }
+  ]});
+  rows.push({ layout:'full', boards:[
+    { type:'text', title:'IN ONE LINE', text:'These are my skills, proven in the open — every board editable by its owner, any time, in place.' }
+  ]});
+  return { v:2, alias:'NAYA', title:'The Story of Naya', headlineOn:true, owner:true,
+    profile:PORTRAITS[0], mark:{ kind:'logo', src:EMBED.logo }, rows:rows,
+    travel:{ posted:null, mailed:[], world:null, sidebar:false } };
 }
 function save(){ try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch(e){} }
 function load(){
-  try { var raw = localStorage.getItem(LS_KEY); if (raw){ var s = JSON.parse(raw); if (s && s.rows && s.rows.length){ state = s; return; } } } catch(e){}
+  try { var raw = localStorage.getItem(LS_KEY); if (raw){ var s = JSON.parse(raw); if (s && s.rows && s.rows.length){ state = s; if (!state.travel) state.travel = { posted:null, mailed:[], world:null, sidebar:false }; return; } } } catch(e){}
   state = seed(); save();
 }
 
@@ -4917,6 +5042,7 @@ function boardHTML(b, seat, color){
   } else {
     inner = (b.title ? '<div class="b-script">' + escTx(b.title) + '</div>' : '')
       + (b.text ? '<p>' + escTx(b.text) + '</p>' : '')
+      + (b.bullets ? '<ul class="up-bullets">' + b.bullets.map(function(x){ return '<li>' + escTx(x) + '</li>'; }).join('') + '</ul>' : '')
       + (!b.title && !b.text ? '<p>Tap the corner square to make this board yours — text, image or video.</p>' : '')
       + (b.seatImg
           ? '<img class="up-seatimg" src="' + escA(b.seatImg) + '" alt="">'
@@ -4936,7 +5062,7 @@ function render(){
     html += '</div><div class="up-plusrow"><button class="up-plus" type="button" data-after="' + ri + '" aria-label="Add another block after this row">+</button></div>';
   });
   host.innerHTML = html;
-  applyPresenter(); applyBar(); applyOwner();
+  applyPresenter(); applyBar(); applyOwner(); applyTravel();
 }
 function applyPresenter(){
   var t = (state.alias || 'NAYA') + ' PRESENTS';
@@ -4959,6 +5085,34 @@ function applyBar(){
   if (state.headlineOn){ unfoldBar(); scheduleFold(); }
   else { clearTimeout(barTimer); daybarEl().classList.add('folded'); }
 }
+/* ---------- a created page travels (Shawn's ruling, 2026-12-06 ~13:31 MST):
+   share as a post · send as mail · link to a world · show in the sidebar.
+   The page's own doors, in our frames; every action is kept in the
+   page's store the moment it is made. ---------- */
+function applyTravel(){
+  if (!state || !state.travel) return;
+  var sb = $('upTrSidebar');
+  if (sb) sb.textContent = state.travel.sidebar ? 'In your sidebar ✓' : 'Show in sidebar';
+  var w = $('upTrWorld');
+  if (w) w.textContent = state.travel.world
+    ? ('Linked: ' + (state.travel.world === 'personal' ? 'Personal world' : 'Business world'))
+    : 'Link to a world';
+}
+var trFace = null;
+function openTravel(face){
+  trFace = face;
+  $('upTrCard').innerHTML = '<div class="b-script">' + escTx(state.title || 'My Page') + '</div><p>' + escTx(state.alias || 'NAYA') + ' presents · page.nayanet.app</p>';
+  $('upTrMailRow').hidden = face !== 'mail';
+  $('upTrWorldRow').hidden = face !== 'world';
+  $('upTrGo').hidden = face === 'world';
+  $('upTrHint').textContent = '';
+  if (face === 'post'){ $('upTrTitle').textContent = 'Share as a post'; $('upTrIntro').textContent = 'Your page goes onto the feed as a post — the post carries the page, and anyone can open it and walk its boards.'; $('upTrGo').textContent = 'Post it'; }
+  if (face === 'mail'){ $('upTrTitle').textContent = 'Send as mail'; $('upTrIntro').textContent = 'Your page goes out through Smart Mail, alive — the person who receives it opens the real page.'; $('upTrGo').textContent = 'Send it'; }
+  if (face === 'world'){ $('upTrTitle').textContent = 'Link to a world'; $('upTrIntro').textContent = 'Attach this page to one of your worlds, so it lives where that world lives.'; }
+  $('upTravelPop').hidden = false;
+}
+function closeTravel(){ $('upTravelPop').hidden = true; }
+
 function applyOwner(){
   document.body.classList.toggle('member-signed-in', !!state.owner);
   var t = $('upOwnToggle'); if (t) t.textContent = state.owner ? 'Owner' : 'Viewer';
@@ -5159,6 +5313,22 @@ function wire(){
   $('upAddEnd').addEventListener('click', function(){ if (state.owner) openLib(state.rows.length - 1); });
   $('upOwnToggle').addEventListener('click', function(){ state.owner = !state.owner; save(); applyOwner(); });
   $('upSetBtn').addEventListener('click', openSet);
+  $('upTrPost').addEventListener('click', function(){ openTravel('post'); });
+  $('upTrMail').addEventListener('click', function(){ openTravel('mail'); });
+  $('upTrWorld').addEventListener('click', function(){ openTravel('world'); });
+  $('upTrSidebar').addEventListener('click', function(){ state.travel.sidebar = !state.travel.sidebar; save(); applyTravel(); });
+  $('upTrClose').addEventListener('click', closeTravel);
+  $('upTrGo').addEventListener('click', function(){
+    if (trFace === 'post'){ state.travel.posted = Date.now(); save(); $('upTrHint').textContent = 'Posted — your page is on your feed, carried by its post.'; }
+    else if (trFace === 'mail'){
+      var to = $('upTrTo').value.trim();
+      if (!to){ $('upTrHint').textContent = 'Write who it goes to first.'; return; }
+      state.travel.mailed.push({ to:to, ts:Date.now() }); save();
+      $('upTrHint').textContent = 'Sent through Smart Mail to ' + to + '.';
+    }
+  });
+  $('upTrWorldPersonal').addEventListener('click', function(){ state.travel.world = 'personal'; save(); applyTravel(); $('upTrHint').textContent = 'Linked to your Personal world.'; });
+  $('upTrWorldBusiness').addEventListener('click', function(){ state.travel.world = 'business'; save(); applyTravel(); $('upTrHint').textContent = 'Linked to your Business world.'; });
   $('upFsClose').addEventListener('click', closeFs);
   /* the board tool panel */
   $('upPopClose').addEventListener('click', closePop);
