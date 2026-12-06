@@ -911,6 +911,7 @@ body > .naya-frame, body > .frame-light{z-index:-1}
       <div class="gr-hero-cover">
         <p class="gr-hero-quote">&ldquo;Everything about one project, on one page.&rdquo;</p>
         <h1>Your Projects</h1>
+        <p class="gr-note" id="pj-me-line" style="margin-top:10px;"></p>
         <p style="margin-top:16px;"><button type="button" class="gr-btn btn-obs" id="sp-plus"><span class="orb" data-orb="plus" aria-hidden="true"></span>PROJECT</button></p>
         <p class="gr-note" style="margin-top:10px;">Step 1, Step 2, Step 3 — name it, then walk it. Click Next through the frames.</p>
       </div>
@@ -923,6 +924,12 @@ body > .naya-frame, body > .frame-light{z-index:-1}
         <p class="gr-board-sub">Name it — its page exists. Everything else files in after.</p>
       </div>
       <div class="gr-board-body">
+        <div class="gr-field" id="pj-identity" hidden>
+          <label class="gr-label" for="pj-my-name">First — your smart name, so NayaNET files your projects under you</label>
+          <input class="gr-input" id="pj-my-name" type="text" maxlength="60" placeholder="e.g. yourname">
+          <p style="margin-top:10px;"><button type="button" class="gr-btn" id="pj-my-name-save">THAT'S ME</button></p>
+          <p class="gr-note">Your projects, notes and lists are gathered under this name — the same name you use across NayaNET.</p>
+        </div>
         <div class="gr-field">
           <label class="gr-label" for="pj-new-name">Project name</label>
           <input class="gr-input" id="pj-new-name" type="text" maxlength="120" placeholder="e.g. Kitchen remodel">
@@ -1029,17 +1036,32 @@ body > .naya-frame, body > .frame-light{z-index:-1}
     </section>
     <div style="text-align:center;margin:0 0 16px;scroll-margin-top:170px;"><button type="button" class="gr-btn btn-obs" id="sp-walk-open" style="scroll-margin-top:170px;"><span class="orb" data-orb="enter" aria-hidden="true"></span>WALK THIS PROJECT →</button><p class="gr-note" style="margin-top:10px;">One framed block at a time — pick your kind, then click Next through them. Walking it IS the project intelligence.</p></div>
 
-    <section class="gr-board" style="--sc:#a06bff">
+    <section class="gr-board" style="--sc:#e84fff">
       <div class="gr-board-cover">
-        <div class="gr-board-num" aria-hidden="true"><span class="orb" data-orb="gauge" style="--s:42px" aria-hidden="true"></span></div>
-        <h2>The project in numbers</h2>
-        <p class="gr-board-sub">This project's own dashboard — counted from its real lists, notes, links and people.</p>
+        <div class="gr-board-num" aria-hidden="true"><span class="orb" data-orb="heart" style="--s:42px" aria-hidden="true"></span></div>
+        <h2>The heart of this project</h2>
+        <p class="gr-board-sub">Why this project exists, what done looks like, and the future it is growing toward — your own words, from when you created it and walked it.</p>
       </div>
       <div class="gr-board-body">
-        <div class="pj-orbs" id="pj-orbs"></div>
-        <p class="gr-note" id="pj-numbers-line" style="margin-top:14px;"></p>
+        <div id="pj-heart"><div class="gr-empty">Reading the heart…</div></div>
+        <p style="margin-top:14px;"><button type="button" class="gr-btn ghost" id="pj-heart-walk">WALK THIS PROJECT →</button></p>
       </div>
     </section>
+
+    <section class="gr-board" style="--sc:#2fe89e">
+      <div class="gr-board-cover">
+        <div class="gr-board-num" aria-hidden="true"><span class="orb" data-orb="spark" style="--s:42px" aria-hidden="true"></span></div>
+        <h2>Start here — three steps</h2>
+        <p class="gr-board-sub">New to this project? Do these, in order. Each one takes a minute — and you can skip any of them.</p>
+      </div>
+      <div class="gr-board-body">
+        <div class="pj-step"><div class="pj-step-n" style="--jc:#8e24aa">1</div><div class="pj-step-main"><h3>Bring in your notes</h3><p>File the notes this project needs — pick from your own Smart Notes and Naya notes, or write a new one on the Notes board. Notes are optional: skip this and the project still works.</p><button type="button" class="gr-btn ghost" id="pj-step-notes">GO TO YOUR NOTES</button></div></div>
+        <div class="pj-step"><div class="pj-step-n" style="--jc:#0f52ba">2</div><div class="pj-step-main"><h3>Add your first to-do</h3><p>The first step from your walkthrough is already waiting in your to-dos. Add the next thing that needs doing, and tap its circle when it is done.</p><button type="button" class="gr-btn ghost" id="pj-step-todos">GO TO YOUR TO-DOS</button></div></div>
+        <div class="pj-step"><div class="pj-step-n" style="--jc:#07925f">3</div><div class="pj-step-main"><h3>Connect your world</h3><p>If this project belongs to one of your worlds, your business, or your space, connect it — then everything about it gathers in one place.</p><button type="button" class="gr-btn ghost" id="pj-step-world">CONNECT A WORLD</button></div></div>
+      </div>
+    </section>
+
+    
 
     <section class="gr-board" style="--sc:#3fb8ff">
       <div class="gr-board-cover">
@@ -1134,7 +1156,8 @@ body > .naya-frame, body > .frame-light{z-index:-1}
         <div id="pj-notes"><div class="gr-empty">Reading the notes…</div></div>
         <h3 style="font-size:17px;font-weight:900;color:#fff;margin:22px 0 6px;">Mini-block notes — tap one to open the full note</h3>
         <div id="sp-mininotes"><div class="gr-empty">Reading the mini-block notes…</div></div>
-        <h3 style="font-size:17px;font-weight:900;color:#fff;margin:22px 0 6px;">File one of your notes</h3>
+        <h3 style="font-size:17px;font-weight:900;color:#fff;margin:22px 0 6px;">Bring in your notes</h3>
+        <p class="gr-note">These are your own notes — your Smart Notes and your Naya notes, gathered from your pages. Tap FILE HERE and a note joins this project; it still lives in its own home too. Adding notes is optional — skip this board and the project works without them.</p>
         <div id="pj-note-picker"><div class="gr-empty">Reading your notes…</div></div>
         <p class="gr-status" id="pj-notes-status" aria-live="polite"></p>
       </div>
@@ -1153,6 +1176,7 @@ body > .naya-frame, body > .frame-light{z-index:-1}
           <input class="gr-input" id="pj-url-label" type="text" maxlength="300" placeholder="Call it… (optional)" style="flex:0 1 220px;">
           <button type="button" class="gr-btn" id="pj-url-btn">ADD LINK</button>
         </div>
+        <p class="gr-note">Connect a world — if this project belongs to one of your worlds, your business, or your space, paste its address here and the project joins it. Everything about the project then gathers in one place.</p>
         <div class="pj-addrow">
           <input class="gr-input" id="pj-world" type="url" placeholder="Connect a world — paste its address, https://…">
           <input class="gr-input" id="pj-world-label" type="text" maxlength="300" placeholder="Name the world…" style="flex:0 1 220px;">
@@ -1215,6 +1239,18 @@ body > .naya-frame, body > .frame-light{z-index:-1}
         <p class="sp-vault-count" id="pj-vault-counts">Reading the vault…</p>
         <div id="pj-vault-groups"></div>
         <p class="gr-status" id="pj-vault-status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="gr-board" style="--sc:#a06bff">
+      <div class="gr-board-cover">
+        <div class="gr-board-num" aria-hidden="true"><span class="orb" data-orb="gauge" style="--s:42px" aria-hidden="true"></span></div>
+        <h2>The project so far</h2>
+        <p class="gr-board-sub">One line that says where this project stands. The project itself is in the boards — this is only the count.</p>
+      </div>
+      <div class="gr-board-body">
+        <div class="pj-orbs" id="pj-orbs"></div>
+        <p class="gr-note" id="pj-numbers-line" style="margin-top:14px;"></p>
       </div>
     </section>
 
@@ -1308,32 +1344,567 @@ body > .naya-frame, body > .frame-light{z-index:-1}
   </div>
 
   </div>
-  <div id="sp-note-comp" class="sp-note-overlay" hidden>
-    <div class="sp-note-card" role="dialog" aria-label="Make a note">
-      <h3 id="sp-nc-title">Make a note</h3>
-      <p id="sp-nc-block">On this board</p>
-      <div class="sp-w-field"><label for="sp-nc-nutshell">Nutshell — the note in one line</label><input class="gr-input" id="sp-nc-nutshell" type="text" maxlength="200" placeholder="e.g. The guitar needs new strings"></div>
-      <div class="sp-w-field"><label for="sp-nc-body">What it means — the note itself</label><textarea class="gr-input" id="sp-nc-body" rows="4" maxlength="4000" placeholder="Write the note…"></textarea></div>
-      <div class="sp-w-field"><label>State — the project’s own states</label><div id="sp-nc-states"></div></div>
-      <p class="gr-status" id="sp-nc-status" aria-live="polite"></p>
-      <div class="frame-btnrow"><button type="button" class="gr-btn" id="sp-nc-save">SAVE NOTE</button><button type="button" class="gr-btn ghost" id="sp-nc-cancel">CANCEL</button></div>
-    </div>
+  <style id="pi-wb-css">
+/* HARVESTED: the feed intelligent-board (gboard) construction, from the mail lane’s harvested copy of the Hub board — see provenance. */
+.btnset{
+  color-scheme: dark;
+  --bg:#030304;
+  --ink:#ffffff;
+  --ink-soft:rgba(255,255,255,.94);
+  --ink-dim:rgba(255,255,255,.82);
+  --purple:#8e24aa; --indigo:#3f51b5; --cyan:#0e7490; --green:#07925f; --gold:#d4a017;
+  --blue:#0f52ba; --orange:#c2410c; --red:#c62828; --magenta:#a21caf; --violet:#6d28d9;
+}
+.btnset .jewel{--jc:#eda900; --jcg:rgba(237,169,0,.72); position:relative; flex:none; display:flex; align-items:center; justify-content:center; width:26px; height:26px; margin-top:1px; border-radius:50%; overflow:hidden; isolation:isolate; border:2.1px solid var(--jc); background:radial-gradient(circle at 38% 30%, color-mix(in srgb,var(--jc) 92%, #000 0%) 0%, color-mix(in srgb,var(--jc) 76%, #000 24%) 46%, color-mix(in srgb,var(--jc) 30%, #000 70%) 100%); box-shadow:0 6px 12px rgba(0,0,0,.72),0 2px 3px rgba(0,0,0,.5),0 0 0 1px color-mix(in srgb,var(--jc) 55%, transparent),0 0 16px var(--jcg); transition:transform .3s ease,box-shadow .3s ease}
+.btnset .jewel::before{content:""; position:absolute; inset:-22%; z-index:0; border-radius:50%; background:conic-gradient(from 210deg, color-mix(in srgb,var(--jc) 58%, #000 42%), #0a0812 30%, color-mix(in srgb,var(--jc) 82%, #000 18%) 52%, #0a0812 74%, color-mix(in srgb,var(--jc) 58%, #000 42%)); animation:jewel-flow 10s linear infinite}
+.btnset .jewel::after{content:""; position:absolute; inset:0; z-index:1; border-radius:50%; background:linear-gradient(135deg, color-mix(in srgb,var(--jc) 36%, transparent) 0%, transparent 48%), radial-gradient(circle at 72% 84%, rgba(0,0,0,.52) 0%, transparent 56%); box-shadow:inset -4px -5px 9px rgba(0,0,0,.68), inset 2px 3px 7px color-mix(in srgb,var(--jc) 42%, transparent)}
+.btnset .jewel .jt{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;font-size:17px;font-weight:800;line-height:1;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.85)}
+/* fxp3-20261201 — Mail Lane PRESENTATION P3 (message boards).
+   Harvested from THE NAYA CODE — Naya_Code_Set__3.html (373,119 B, sha256 752c022f…)
+   per presentation-harvest-plan/HARVEST-PLAN.md §6 round P3. The span lands VERBATIM;
+   a checker re-runs the plan's extraction rule (sed line range | sha256sum) and must
+   get the listed fingerprint in the built file.
+   C4 OMISSION, NAMED: the S3 line-1677 full-bleed rule (the 100vw /
+   calc(50% - 50vw) breakout on .gboard-note) is NOT landed —
+   the plan's S3 span starts at line 1678, after that rule; landing it would overflow
+   the conversation panel horizontally.
+   C3: colours that REACH a render are Deep Palette only — the renderer sets --c/--cg
+   per sender from nmColorFor (Deep Palette gem values); S3's own defaults
+   (--c:#5e166e / #7d00e6) sit inside the verbatim span as dormant defaults, overridden
+   inline on every rendered board. */
+/* S3 — Intelligent board, verbatim from __3 lines 1678-1773 (sha256 826f3724…). */
+  /* THE INTELLIGENT BOARDS — harvested from the Hub Ultimate Intelligent
+     Block build (Hub___Ultimate_Intelligent_Block.html · d9ff8a1f…), its
+     final cascade state: .gboard (deep graphite surface, last definition
+     wins), .rboard (the section board: own colour mixed at the rim, full
+     colour + light pooled underneath when lit) and .elevated-card (the
+     inner elevated board holding each piece of text, jewel-ball bullet).
+     Copied declaration for declaration from that build — not recreated.
+     Scoped to the Smart Note demo only; nothing else on this page moves. */
+  .btnset .gboard-note{--c:#5e166e; --cg:rgba(94,22,110,.4); border-radius:18px; padding:20px 20px 14px; position:relative; isolation:isolate; overflow:hidden;
+    background:
+      linear-gradient(180deg, #010102 0%, #040405 54px, rgba(4,4,6,.82) 92px, transparent 148px),
+      linear-gradient(135deg, rgba(255,255,255,.045) 0%, rgba(255,255,255,.008) 30%, transparent 54%, rgba(0,0,0,.45) 100%),
+      repeating-linear-gradient(45deg, rgba(255,255,255,.020) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(135deg, rgba(255,255,255,.016) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(45deg, rgba(0,0,0,.22) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(135deg, rgba(0,0,0,.20) 0 1px, transparent 1px 6px),
+      radial-gradient(900px 340px at 18% -40px, rgba(255,255,255,.03), transparent 62%),
+      linear-gradient(145deg,#222329 0%,#17181b 26%,#101114 48%,#0b0b0d 72%,#070708 88%,#040405 100%);
+    background-size:auto,auto,12px 12px,12px 12px,12px 12px,12px 12px,auto,auto;
+    border:1.5px solid color-mix(in srgb,var(--c) 68%, #fff 14%); box-shadow:0 0 0 1px rgba(0,0,0,.90),0 24px 48px rgba(0,0,0,.72), inset 0 2px 0 rgba(255,255,255,.5), inset 0 -1px 0 rgba(0,0,0,.88); transition:transform .3s ease, box-shadow .3s ease, border-color .3s ease}
+.btnset .gboard-note>*{position:relative; z-index:1}
+.btnset .gboard-note:hover,.btnset .gboard-note.lit{transform:translateY(-3px); border-color:var(--c); box-shadow:0 0 0 1px rgba(0,0,0,.90),0 32px 48px -10px color-mix(in srgb, var(--c) 68%, transparent),0 22px 44px rgba(0,0,0,.88), inset 0 2px 0 rgba(255,255,255,.5), inset 0 -1px 0 rgba(0,0,0,.88)}
+.btnset .gboard-stack{display:grid;gap:16px;margin-top:16px}
+.btnset .gboard-rboard{--c:#7d00e6;
+    background:
+      linear-gradient(180deg, #010102 0%, #040405 54px, rgba(4,4,6,.82) 92px, transparent 148px),
+      linear-gradient(135deg, rgba(255,255,255,.045) 0%, rgba(255,255,255,.008) 30%, transparent 54%, rgba(0,0,0,.45) 100%),
+      repeating-linear-gradient(45deg, rgba(255,255,255,.020) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(135deg, rgba(255,255,255,.016) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(45deg, rgba(0,0,0,.22) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(135deg, rgba(0,0,0,.20) 0 1px, transparent 1px 6px),
+      radial-gradient(900px 340px at 18% -40px, rgba(255,255,255,.03), transparent 62%),
+      linear-gradient(145deg,#222329 0%,#17181b 26%,#101114 48%,#0b0b0d 72%,#070708 88%,#040405 100%);
+    background-size:auto,auto,12px 12px,12px 12px,12px 12px,12px 12px,auto,auto;
+    border:1.5px solid color-mix(in srgb, var(--c) 68%, #fff 14%); border-radius:18px; overflow:hidden; transition:box-shadow .35s ease, border-color .35s ease}
+.btnset .gboard-rboard.lit,.btnset .gboard-rboard:hover{border-color:var(--c);box-shadow:0 0 0 1px rgba(0,0,0,.90),0 32px 48px -10px color-mix(in srgb, var(--c) 68%, transparent),0 22px 44px rgba(0,0,0,.88), inset 0 2px 0 rgba(255,255,255,.5), inset 0 -1px 0 rgba(0,0,0,.88)}
+/* WHITE DIAMOND RIM — outer boards only: a clean white line of
+     light runs slowly around the whole outside edge of the note
+     board and of each of its section boards — the same white
+     diamond light as the "One code" board. The small inner
+     elevated cards never carry it. (Inset 0, not -1.5px: both
+     boards clip at their edge, so the ring sits just inside.) */
+  .btnset .gboard-rboard{position:relative}
+.btnset .gboard-note::after,.btnset .gboard-rboard::after{
+    content:"";position:absolute;inset:0;border-radius:18px;padding:2px;pointer-events:none;z-index:2;
+    background:conic-gradient(from var(--a,0deg), transparent 0deg, transparent 64%, rgba(255,255,255,.30) 76%, rgba(255,255,255,.78) 84%, #ffffff 88%, rgba(255,255,255,.78) 92%, rgba(255,255,255,.30) 97%, transparent 99.5%);
+    -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);mask-composite:exclude;
+    opacity:.9;animation:chase 10s linear infinite;}
+.btnset .gboard-head{width:100%;display:flex;align-items:center;gap:16px;text-align:left;cursor:pointer;background:none;border:0;color:#fff;font:inherit;padding:18px 20px;min-height:56px}
+.btnset .gboard-head h3{font-family:"Marcellus",Georgia,serif;font-weight:400;font-size:24px;line-height:1.15;flex:1;color:#fff;margin:0}
+.btnset .gboard-head .chev{color:#fff;font-size:20px;transition:transform .3s;flex:0 0 auto}
+.btnset .gboard-rboard.closed .gboard-head .chev{transform:rotate(-90deg)}
+.btnset .gboard-body{padding:2px 22px 22px}
+.btnset .gboard-rboard.closed .gboard-body{display:none}
+.btnset .elevated-stack{display:grid;gap:16px;margin-top:4px;list-style:none;padding:0}
+.btnset .elevated-card{
+    display:flex;gap:14px;align-items:flex-start;text-align:left;
+    background:
+      linear-gradient(135deg, rgba(255,255,255,.08) 0%, rgba(255,255,255,.015) 34%, transparent 56%, rgba(0,0,0,.42) 100%),
+      repeating-linear-gradient(45deg, rgba(255,255,255,.045) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(135deg, rgba(255,255,255,.03) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(45deg, rgba(0,0,0,.36) 0 1px, transparent 1px 6px),
+      linear-gradient(145deg,#22242a 0%,#17181c 30%,#121317 54%,#0b0c0e 80%,#060607 100%);
+    border:1.5px solid rgba(255,255,255,.78);
+    border-radius:16px;
+    padding:20px;
+    box-shadow:0 20px 36px rgba(0,0,0,.82),0 6px 14px rgba(0,0,0,.65), inset 0 2px 0 rgba(255,255,255,.58), inset 0 -1px 0 rgba(0,0,0,.88);
+    transition:transform .3s ease, box-shadow .3s ease, border-color .3s ease;}
+.btnset .elevated-card p{color:#fff;line-height:1.7;font-size:17px;margin:0}
+.btnset .elevated-card p strong{color:#fff}
+.btnset .elevated-card:hover,.btnset .elevated-card.lit{
+    transform:translateY(-3px);
+    border-color:var(--ec,#fff);
+    box-shadow:0 28px 44px -10px var(--ecg,rgba(255,255,255,.35)),0 20px 36px rgba(0,0,0,.88), inset 0 2px 0 rgba(255,255,255,.58), inset 0 -1px 0 rgba(0,0,0,.88);}
+/* the jewel bullet inside an elevated card: white light at rest, its own
+     colour glowing behind only when the card is hovered or lit — the
+     Ultimate build's final bullet state, verbatim */
+  .btnset .elevated-card .jewel{box-shadow:0 6px 12px rgba(0,0,0,.72),0 2px 3px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.45),0 0 14px rgba(255,255,255,.38)}
+.btnset .elevated-card:hover .jewel,.btnset .elevated-card.lit .jewel,.btnset .elevated-card .jewel:hover{
+    box-shadow:0 8px 14px rgba(0,0,0,.78),0 2px 3px rgba(0,0,0,.5),0 0 0 1px color-mix(in srgb,var(--jc) 55%, transparent),0 10px 22px -4px var(--jcg),0 0 22px var(--jcg);
+    transform:translateY(-2px);}
+/* P3 SEAM — no harvested byte edited. The board element keeps the nm-bubble
+   class as a behaviour hook (plan C6); legacy .nm-bubble rules carrying
+   !important (fx-era border/background/shadow, the fx15 inner-<p> board, the
+   fxnext 78% cap) would fight the harvested presentation, so the seam
+   re-asserts S3's own .gboard-note declarations — copied declaration for
+   declaration from the span above — with !important at ID specificity, on
+   reader boards only. Two-way distinction = the base bubble's own offsets
+   (mine 48px left / theirs 48px right; 8px at phone width, its phone rule). */
+#nmMsgList .gboard-note{width:auto!important;max-width:none!important;flex:none}
+#nmMsgList .gboard-note.nm-bubble{border:1.5px solid color-mix(in srgb,var(--c) 68%, #fff 14%)!important;border-radius:18px!important;padding:20px 20px 14px!important;background:linear-gradient(180deg, #010102 0%, #040405 54px, rgba(4,4,6,.82) 92px, transparent 148px),linear-gradient(135deg, rgba(255,255,255,.045) 0%, rgba(255,255,255,.008) 30%, transparent 54%, rgba(0,0,0,.45) 100%),repeating-linear-gradient(45deg, rgba(255,255,255,.020) 0 1px, transparent 1px 6px),repeating-linear-gradient(135deg, rgba(255,255,255,.016) 0 1px, transparent 1px 6px),repeating-linear-gradient(45deg, rgba(0,0,0,.22) 0 1px, transparent 1px 6px),repeating-linear-gradient(135deg, rgba(0,0,0,.20) 0 1px, transparent 1px 6px),radial-gradient(900px 340px at 18% -40px, rgba(255,255,255,.03), transparent 62%),linear-gradient(145deg,#222329 0%,#17181b 26%,#101114 48%,#0b0b0d 72%,#070708 88%,#040405 100%)!important;background-size:auto,auto,12px 12px,12px 12px,12px 12px,12px 12px,auto,auto!important;box-shadow:0 0 0 1px rgba(0,0,0,.90),0 24px 48px rgba(0,0,0,.72), inset 0 2px 0 rgba(255,255,255,.5), inset 0 -1px 0 rgba(0,0,0,.88)!important}
+#nmMsgList .gboard-note.nm-bubble:hover{transform:translateY(-3px)!important;border-color:var(--c)!important;box-shadow:0 0 0 1px rgba(0,0,0,.90),0 32px 48px -10px color-mix(in srgb, var(--c) 68%, transparent),0 22px 44px rgba(0,0,0,.88), inset 0 2px 0 rgba(255,255,255,.5), inset 0 -1px 0 rgba(0,0,0,.88)!important}
+#nmMsgList .gboard-note.mine{margin-left:48px!important;margin-right:0!important}
+#nmMsgList .gboard-note.theirs{margin-right:48px!important;margin-left:0!important}
+#nmMsgList .gboard-note .nm-bubble-meta{margin:0 0 14px!important;padding:0!important}
+#nmMsgList .gboard-note .elevated-card p{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important;margin:0!important;line-height:1.7!important}
+#nmMsgList .gboard-note .nm-reacts{margin-top:14px}
+/* fxp7-20261201 — Mail Lane PRESENTATION P7 (mail long form + formats).
+   Harvested from THE NAYA CODE — Naya_Code_Set__3.html per HARVEST-PLAN
+   P7. S18 Three Formats CSS (lines 1352-1392, sha256 4e19a644…) lands
+   below with the NAMED OMISSIONS marked in place (whole lines 1358,
+   1372, 1373, 1389, 1390 omitted — elements that render nowhere on the
+   mail surfaces — and only the font-size declaration omitted on lines
+   1365, 1375, 1376, 1379, 1386, 1387, whose elements DO render and are
+   floored at 17px by the seam; every other byte verbatim, in order).
+   S18's HTML definition
+   section and S17 stars are SKIPPED BY NAME (census in MAKER-REPORT-P7:
+   no definitions-board surface and no rating surface exists on the mail
+   page). S3 .gboard CSS landed at P3 and is not re-landed. The seams
+   follow the verbatim span. */
+  /* THE THREE FORMATS — official definition board, beside the Anatomy.
+     Same family: graphite board, inner elevated cards, jewel bullets.
+     Each format carries one deep colour: Smart Note cyan, Smart Post
+     purple, Naya Note green. */
+  .fmt-grid{position:relative;display:grid;gap:14px;margin:18px 0 4px}
+/* P7 SEAMS — no harvested byte edited.
+   (1) PALETTE (plan C3): the span's --fc defaults ride __3's bright
+   :root vars. On the surfaces P7 renders, --fc is set inline per sender
+   (letter head) or by this seam to the Smart Post deep purple (compose),
+   and --fc-hi is routed to white — no bright value renders.
+   (2) TEXT FLOOR (Laws §2.3, plan C9): the span's furniture sizes
+   (13/15/16px) are floored at 17px on every element P7 actually renders.
+   The dormant lines (.fmt-card/.fmt-tag/.fmt-share/.fmt-note-line —
+   no such element renders on the mail surfaces) stay verbatim in the
+   span and render nowhere.
+   (3) BOARD SEAM (P3 D4 pattern): legacy .ml-read rules outrank S3's
+   normal declarations, so the seam re-asserts S3's own .gboard-note
+   border / background stack / shadow / padding — declaration for
+   declaration from the landed P3 span — at .mail-stage specificity on
+   the letter article only. The article keeps its .ml-read seating
+   (max-height, overflow, radius family) — it is a pane, not a feed
+   board; flex:none keeps it unclipped in its column like P3's boards. */
+.mail-stage .ml-postwrap .fmt-media, .mail-stage .ml-postwrap .fmt-addrow, .mail-stage .ml-postwrap .fmt-extra{--fc:#8e24aa;--fc-hi:#ffffff;--fc-glow:rgba(142,36,170,.34)}
+.mail-stage .ml-read.gboard-note{border:1.5px solid color-mix(in srgb, var(--c) 68%, #fff 14%) !important;border-width:1.5px !important;background:linear-gradient(180deg, #010102 0%, #040405 54px, rgba(4,4,6,.82) 92px, transparent 148px),linear-gradient(135deg, rgba(255,255,255,.045) 0%, rgba(255,255,255,.008) 30%, transparent 54%, rgba(0,0,0,.45) 100%),repeating-linear-gradient(45deg, rgba(255,255,255,.020) 0 1px, transparent 1px 6px),repeating-linear-gradient(135deg, rgba(255,255,255,.016) 0 1px, transparent 1px 6px),repeating-linear-gradient(45deg, rgba(0,0,0,.22) 0 1px, transparent 1px 6px),repeating-linear-gradient(135deg, rgba(0,0,0,.20) 0 1px, transparent 1px 6px),radial-gradient(900px 340px at 18% -40px, rgba(255,255,255,.03), transparent 62%),linear-gradient(145deg,#222329 0%,#17181b 26%,#101114 48%,#0b0b0d 72%,#070708 88%,#040405 100%) !important;background-size:auto,auto,12px 12px,12px 12px,12px 12px,12px 12px,auto,auto !important;box-shadow:0 0 0 1px rgba(0,0,0,.90),0 24px 48px rgba(0,0,0,.72), inset 0 2px 0 rgba(255,255,255,.5), inset 0 -1px 0 rgba(0,0,0,.88) !important;flex:none}
+.mail-stage .ml-read .gboard-rboard{flex:none}
+/* === char 223706-223811 selector: .btnset .gboard-note::after,.btnset .gboard-rboard::after,.btnset .theme-board .rim-light === */
+.btnset .gboard-note::after,.btnset .gboard-rboard::after,.btnset .theme-board .rim-light{animation:none}
+/* === char 224052-224247 selector: .btnset .gboard-note === */
+.btnset .gboard-note{width:100vw;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);border-radius:0;padding-left:max(20px, calc(50vw - 430px));padding-right:max(20px, calc(50vw - 430px))}
+/* === char 224842-226138 selector: .btnset .gboard-note === */
+.btnset .gboard-note{--c:#5e166e; --cg:rgba(94,22,110,.4); border-radius:18px; padding:20px 20px 14px; position:relative; isolation:isolate; overflow:hidden;
+    background:
+      linear-gradient(180deg, #010102 0%, #040405 54px, rgba(4,4,6,.82) 92px, transparent 148px),
+      linear-gradient(135deg, rgba(255,255,255,.045) 0%, rgba(255,255,255,.008) 30%, transparent 54%, rgba(0,0,0,.45) 100%),
+      repeating-linear-gradient(45deg, rgba(255,255,255,.020) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(135deg, rgba(255,255,255,.016) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(45deg, rgba(0,0,0,.22) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(135deg, rgba(0,0,0,.20) 0 1px, transparent 1px 6px),
+      radial-gradient(900px 340px at 18% -40px, rgba(255,255,255,.03), transparent 62%),
+      linear-gradient(145deg,#222329 0%,#17181b 26%,#101114 48%,#0b0b0d 72%,#070708 88%,#040405 100%);
+    background-size:auto,auto,12px 12px,12px 12px,12px 12px,12px 12px,auto,auto;
+    border:1.5px solid color-mix(in srgb,var(--c) 68%, #fff 14%); box-shadow:0 0 0 1px rgba(0,0,0,.90),0 24px 48px rgba(0,0,0,.72), inset 0 2px 0 rgba(255,255,255,.5), inset 0 -1px 0 rgba(0,0,0,.88); transition:transform .3s ease, box-shadow .3s ease, border-color .3s ease}
+/* === char 226141-226193 selector: .btnset .gboard-note>* === */
+.btnset .gboard-note>*{position:relative; z-index:1}
+/* === char 226196-226496 selector: .btnset .gboard-note:hover,.btnset .gboard-note.lit === */
+.btnset .gboard-note:hover,.btnset .gboard-note.lit{transform:translateY(-3px); border-color:var(--c); box-shadow:0 0 0 1px rgba(0,0,0,.90),0 32px 48px -10px color-mix(in srgb, var(--c) 68%, transparent),0 22px 44px rgba(0,0,0,.88), inset 0 2px 0 rgba(255,255,255,.5), inset 0 -1px 0 rgba(0,0,0,.88)}
+/* === char 226499-226559 selector: .btnset .gboard-stack === */
+.btnset .gboard-stack{display:grid;gap:16px;margin-top:16px}
+/* === char 226562-227622 selector: .btnset .gboard-rboard === */
+.btnset .gboard-rboard{--c:#7d00e6;
+    background:
+      linear-gradient(180deg, #010102 0%, #040405 54px, rgba(4,4,6,.82) 92px, transparent 148px),
+      linear-gradient(135deg, rgba(255,255,255,.045) 0%, rgba(255,255,255,.008) 30%, transparent 54%, rgba(0,0,0,.45) 100%),
+      repeating-linear-gradient(45deg, rgba(255,255,255,.020) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(135deg, rgba(255,255,255,.016) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(45deg, rgba(0,0,0,.22) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(135deg, rgba(0,0,0,.20) 0 1px, transparent 1px 6px),
+      radial-gradient(900px 340px at 18% -40px, rgba(255,255,255,.03), transparent 62%),
+      linear-gradient(145deg,#222329 0%,#17181b 26%,#101114 48%,#0b0b0d 72%,#070708 88%,#040405 100%);
+    background-size:auto,auto,12px 12px,12px 12px,12px 12px,12px 12px,auto,auto;
+    border:1.5px solid color-mix(in srgb, var(--c) 68%, #fff 14%); border-radius:18px; overflow:hidden; transition:box-shadow .35s ease, border-color .35s ease}
+/* === char 227625-227900 selector: .btnset .gboard-rboard.lit,.btnset .gboard-rboard:hover === */
+.btnset .gboard-rboard.lit,.btnset .gboard-rboard:hover{border-color:var(--c);box-shadow:0 0 0 1px rgba(0,0,0,.90),0 32px 48px -10px color-mix(in srgb, var(--c) 68%, transparent),0 22px 44px rgba(0,0,0,.88), inset 0 2px 0 rgba(255,255,255,.5), inset 0 -1px 0 rgba(0,0,0,.88)}
+/* === char 228285-228326 selector: .btnset .gboard-rboard === */
+.btnset .gboard-rboard{position:relative}
+/* === char 228329-228975 selector: .btnset .gboard-note::after,.btnset .gboard-rboard::after === */
+.btnset .gboard-note::after,.btnset .gboard-rboard::after{
+    content:"";position:absolute;inset:0;border-radius:18px;padding:2px;pointer-events:none;z-index:2;
+    background:conic-gradient(from var(--a,0deg), transparent 0deg, transparent 64%, rgba(255,255,255,.30) 76%, rgba(255,255,255,.78) 84%, #ffffff 88%, rgba(255,255,255,.78) 92%, rgba(255,255,255,.30) 97%, transparent 99.5%);
+    -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);mask-composite:exclude;
+    opacity:.9;animation:chase 10s linear infinite;}
+/* === char 228978-229165 selector: .btnset .gboard-head === */
+.btnset .gboard-head{width:100%;display:flex;align-items:center;gap:16px;text-align:left;cursor:pointer;background:none;border:0;color:#fff;font:inherit;padding:18px 20px;min-height:56px}
+/* === char 229168-229305 selector: .btnset .gboard-head h3 === */
+.btnset .gboard-head h3{font-family:"Marcellus",Georgia,serif;font-weight:400;font-size:24px;line-height:1.15;flex:1;color:#fff;margin:0}
+/* === char 229308-229400 selector: .btnset .gboard-head .chev === */
+.btnset .gboard-head .chev{color:#fff;font-size:20px;transition:transform .3s;flex:0 0 auto}
+/* === char 229403-229477 selector: .btnset .gboard-rboard.closed .gboard-head .chev === */
+.btnset .gboard-rboard.closed .gboard-head .chev{transform:rotate(-90deg)}
+/* === char 229480-229523 selector: .btnset .gboard-body === */
+.btnset .gboard-body{padding:2px 22px 22px}
+/* === char 229526-229582 selector: .btnset .gboard-rboard.closed .gboard-body === */
+.btnset .gboard-rboard.closed .gboard-body{display:none}
+/* === char 229941-230028 selector: .btnset .elevated-stack === */
+.btnset .elevated-stack{display:grid;gap:16px;margin-top:4px;list-style:none;padding:0}
+/* === char 230031-230928 selector: .btnset .elevated-card === */
+.btnset .elevated-card{
+    display:flex;gap:14px;align-items:flex-start;text-align:left;
+    background:
+      linear-gradient(135deg, rgba(255,255,255,.08) 0%, rgba(255,255,255,.015) 34%, transparent 56%, rgba(0,0,0,.42) 100%),
+      repeating-linear-gradient(45deg, rgba(255,255,255,.045) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(135deg, rgba(255,255,255,.03) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(45deg, rgba(0,0,0,.36) 0 1px, transparent 1px 6px),
+      linear-gradient(145deg,#22242a 0%,#17181c 30%,#121317 54%,#0b0c0e 80%,#060607 100%);
+    border:1.5px solid rgba(255,255,255,.78);
+    border-radius:16px;
+    padding:20px;
+    box-shadow:0 20px 36px rgba(0,0,0,.82),0 6px 14px rgba(0,0,0,.65), inset 0 2px 0 rgba(255,255,255,.58), inset 0 -1px 0 rgba(0,0,0,.88);
+    transition:transform .3s ease, box-shadow .3s ease, border-color .3s ease;}
+/* === char 230931-231007 selector: .btnset .elevated-card p === */
+.btnset .elevated-card p{color:#fff;line-height:1.7;font-size:17px;margin:0}
+/* === char 231010-231053 selector: .btnset .elevated-card p strong === */
+.btnset .elevated-card p strong{color:#fff}
+/* === char 231056-231345 selector: .btnset .elevated-card:hover,.btnset .elevated-card.lit === */
+.btnset .elevated-card:hover,.btnset .elevated-card.lit{
+    transform:translateY(-3px);
+    border-color:var(--ec,#fff);
+    box-shadow:0 28px 44px -10px var(--ecg,rgba(255,255,255,.35)),0 20px 36px rgba(0,0,0,.88), inset 0 2px 0 rgba(255,255,255,.58), inset 0 -1px 0 rgba(0,0,0,.88);}
+/* === char 231548-231704 selector: .btnset .elevated-card .jewel === */
+.btnset .elevated-card .jewel{box-shadow:0 6px 12px rgba(0,0,0,.72),0 2px 3px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.45),0 0 14px rgba(255,255,255,.38)}
+/* === char 231707-232021 selector: .btnset .elevated-card:hover .jewel,.btnset .elevated-card.lit .jewel,.btnset .elevated-card .jewel:hover === */
+.btnset .elevated-card:hover .jewel,.btnset .elevated-card.lit .jewel,.btnset .elevated-card .jewel:hover{
+    box-shadow:0 8px 14px rgba(0,0,0,.78),0 2px 3px rgba(0,0,0,.5),0 0 0 1px color-mix(in srgb,var(--jc) 55%, transparent),0 10px 22px -4px var(--jcg),0 0 22px var(--jcg);
+    transform:translateY(-2px);}
+/* === char 232054-232097 selector: .btnset .gboard-body === */
+.btnset .gboard-body{padding:2px 14px 18px}
+/* === char 232102-232138 selector: .btnset .elevated-card === */
+.btnset .elevated-card{padding:16px}
+/* === char 232143-232186 selector: .btnset .gboard-head === */
+.btnset .gboard-head{gap:12px;padding:16px}
+/* === char 232191-232230 selector: .btnset .gboard-head h3 === */
+.btnset .gboard-head h3{font-size:21px}
+/* === char 232278-232361 selector: .btnset .gboard-note,.btnset .gboard-rboard,.btnset .elevated-card === */
+.btnset .gboard-note,.btnset .gboard-rboard,.btnset .elevated-card{transition:none}
+/* === char 232362-232485 selector: .btnset .gboard-note:hover,.btnset .gboard-note.lit,.btnset .elevated-card:hover,.btnset .elevated-card.lit === */
+.btnset .gboard-note:hover,.btnset .gboard-note.lit,.btnset .elevated-card:hover,.btnset .elevated-card.lit{transform:none}
+/* === char 240582-240626 selector: .btnset .gboard-note === */
+.btnset .gboard-note{padding:16px 16px 12px}
+/* === char 240631-240686 selector: .btnset .gboard-head === */
+.btnset .gboard-head{padding:14px 16px;min-height:52px}
+/* === char 240691-240734 selector: .btnset .gboard-body === */
+.btnset .gboard-body{padding:2px 16px 16px}
+/* === char 223706-223811 selector: .btnset .gboard-note::after,.btnset .gboard-rboard::after,.btnset .theme-board .rim-light === */
+.btnset .gboard-note::after,.btnset .gboard-rboard::after,.btnset .theme-board .rim-light{animation:none}
+/* === char 231548-231704 selector: .btnset .elevated-card .jewel === */
+.btnset .elevated-card .jewel{box-shadow:0 6px 12px rgba(0,0,0,.72),0 2px 3px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.45),0 0 14px rgba(255,255,255,.38)}
+/* === char 231707-232021 selector: .btnset .elevated-card:hover .jewel,.btnset .elevated-card.lit .jewel,.btnset .elevated-card .jewel:hover === */
+.btnset .elevated-card:hover .jewel,.btnset .elevated-card.lit .jewel,.btnset .elevated-card .jewel:hover{
+    box-shadow:0 8px 14px rgba(0,0,0,.78),0 2px 3px rgba(0,0,0,.5),0 0 0 1px color-mix(in srgb,var(--jc) 55%, transparent),0 10px 22px -4px var(--jcg),0 0 22px var(--jcg);
+    transform:translateY(-2px);}
+/* D7 — the reader sits IN its grid column: no takeover overlap, no clipped rail.
+   width:100% of the grid area (proven by probe: auto sizes to fit-content and
+   overflows the frame; 100% lands the board inside its column) */
+.mail-stage .ml-panes>.ml-read.gboard-note{width:100%!important;margin-left:0!important;left:auto!important}
+/* D7c — message boards never take the feed's full-bleed treatment inside mail */
+.mail-stage .nm-bubble.gboard-note{margin-left:0!important;margin-right:0!important;padding-left:20px;padding-right:20px}
+/* 9 ─ A: the message text is READING on an elevated inner board — never
+   an input. A base seam flattens every bubble paragraph into a flat
+   black box with a thin coloured outline (the input look). Two moves,
+   both the Code Set's own board construction:
+   (a) inside an .elevated-card — the real messages' inner board, jewel
+       plus text — the paragraph is plain reading text again; the card
+       is the board;
+   (b) a paragraph sitting directly in a bubble (the example
+       conversation) becomes the elevated inner board itself: the Code
+       Set .gboard-rboard background stack verbatim, its border rule
+       (color-mix of the board's own colour — here the bubble's --cc),
+       and its lit shadow. */
+.mail-stage .elevated-card p{background:transparent !important;border:0 !important;box-shadow:none !important;padding:0 !important;margin:0 !important;border-radius:0 !important;}
+/* 19 ─ ALL BACKGROUNDS GRAPHITE (Shawn, ~13:06 + ~13:11 MST): "You
+   didn't do graphite boards either. They're all black. Can't see
+   them." + "The background, all the background should be graphite.
+   All the backgrounds are black. There's no graphite in the back."
+   §12 put the Code Set theme-board stack on the stage; the PANES
+   painted their own flat #050607 over it, and the message boards
+   carried a flat near-black gradient. Now: every background surface
+   — the top bar, the panes, the reader, the message boards — takes
+   the harvested graphite stacks (theme-board stack for surfaces,
+   .gboard-rboard stack for boards), and the boards keep the rboard's
+   own elevated shadow so they sit RAISED, not flat. Black obsidian
+   stays where the law puts it: the balls and icons. */
+.naya-topbar{
+  background:linear-gradient(180deg, #020203 0%, #050607 34px, rgba(5,6,7,.60) 58px, transparent 96px),
+    linear-gradient(135deg, rgba(255,255,255,.085) 0%, transparent 54%, rgba(0,0,0,.28) 100%),
+    repeating-linear-gradient(45deg, rgba(255,255,255,.058) 0 1px, transparent 1px 6px),
+    repeating-linear-gradient(135deg, rgba(255,255,255,.042) 0 1px, transparent 1px 6px),
+    repeating-linear-gradient(45deg, rgba(0,0,0,.29) 0 1px, transparent 1px 6px),
+    repeating-linear-gradient(135deg, rgba(0,0,0,.25) 0 1px, transparent 1px 6px),
+    linear-gradient(145deg,#383b41 0%,#2a2c30 28%,#202126 52%,#151619 78%,#0a0b0d 100%) !important;}
+/* 5/6 ─ ITEMS 7 + 8: measured on this build, not patched with more CSS.
+   Item 7: the build already carries width:fit-content + max-width:88%
+   on the bubbles (#nmReader #nmMsgList .nm-bubble, v11 seam) and the
+   list is a flex column under this seam's earlier draft — the boards
+   still measured full list width at 390 (291-292px), because a board's
+   fit-content is driven by its widest row (the meta row: orb + long
+   alias + time + buttons) and, for the example boards, by rows inside
+   the .pres-mock wrapper. A further speculative layer would be
+   accumulation, not a cure — see EXAMPLE-TRAP-FIX.md.
+   Item 8: the stamp's container was already widened by the v13 seam
+   (.nm-reader-head > div:has(.fx15-head-lines) takes a full row); on
+   v13 the unit measures 292px wide in its two-group phone form (date
+   row + time row, the same form the Hub itself shows at 390) with no
+   mid-unit crush. The unit itself is never touched. */
+
+
+/* ═══ C20 — ITEM 6 FIRST PAINT ONLY (fleet re-seat 2026-12-04,
+   checker verdict CHECKER-VERDICT-C19: GOES BACK 7/10 — steady
+   state whole, first paint truncated). This seam REPLACES the
+   C19 seam in place: every C19 rule below is carried verbatim
+   (Item 6 steady geometry + Item 7 board-hug, untouched), and
+   the first-paint cure is added on top. Container sizing and
+   boot gating only — no new parts, no new objects: the header
+   pills and the message boards keep their harvested construction
+   (Code Set __6 .gboard-rboard board + elevated inner card; the
+   family pill anatomy).
+
+   THE BOOT DEFECT, from the checker's own timeline probe
+   (checker-c19/firstpaint-output.txt): the band is absent while
+   the app boots, then appears in states C19 never governed —
+   (1) FOUR pills: the SPACES pill is only hidden after an
+       800ms tagging sweep sets data-ov-spaces on it;
+   (2) a SQUEEZED seat: the band is moved into .naya-topbar
+       while both corner buttons still occupy the bar (~272px
+       for the band), before the 600ms plus-bottom sweep frees
+       the width — labels measure cw/sw 51/94, 32/61, 32/65,
+       46/85 (truncated);
+   (3) C19's flex rule was scoped to .naya-topbar, so the band's
+       first seat (after #mmTabsHost, in the mail stage) took
+       the old grid rules (h73, labels spilling past their pills).
+   The whole 3-pill layout (119/90/112, cw=sw) arrived only
+   seconds later. A citizen sees clipped header words at boot.
+
+   THE CURE, three moves, all in this seam:
+   (a) GATE: at phone width the band paints NOTHING until the
+       guard script below proves the settled state — band seated
+       in the top bar, exactly 3 visible pills, every label
+       whole (scrollWidth <= clientWidth, scrollHeight <=
+       clientHeight), one height, stable across two ticks.
+       Absence during boot is the build's own behaviour (the
+       checker's probe saw the band absent for ~11s); what the
+       citizen must never see is a truncated band. The guard
+       stays armed after reveal: if a later rail rebuild (fresh
+       QA nodes) re-truncates a label for two ticks, the band
+       re-gates until whole again.
+   (b) GEOMETRY IN EVERY SEAT: the C19 flex geometry now applies
+       to #ovSecondRow wherever it sits, not only in the top bar,
+       so no intermediate seat can spill or truncate.
+   (c) SPACES OUT FROM THE FIRST PAINT: the QA order is the
+       build's own fixed qaDefs order (contacts, lists, spaces),
+       so the band's 3rd child is the SPACES pill — hidden by CSS
+       from creation, the same end state the tagging sweep
+       produces seconds later. It lives inside Smart Lists, per
+       the standing ruling; nothing about its job changes. */
+
+/* (a) THE GATE — phone only; desktop rendering is untouched. */
+@media (max-width:640px){
+  #ovSecondRow:not(.c20-ready){display:none !important;}
+.lc-iconbtn:focus-visible,.lc-pill:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.lc-dayline .lc-tile{min-width:19px;height:24px;padding:0 2px}
+.lc-tile{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:26px;padding:0 3px;border-radius:6px;background:linear-gradient(180deg,#171720,#0f0f15 55%,#020203);border:1.5px solid var(--tc,#7d00e6);box-shadow:0 4px 8px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.35);font-size:17px;font-weight:700;color:#fff}
+.lc-row .gboard-rboard{max-width:280px;min-width:120px}
+.lc-msg{position:relative;--dc:#7d00e6;--rim-d:60s}
+.lc-msg::before{content:"";position:absolute;inset:0;border-radius:22px;padding:2.5px;pointer-events:none;z-index:3;
+ background:conic-gradient(from var(--a,0deg),transparent 0 70%,var(--dc) 84%,#ffffff 94%,#ffffff 97%,transparent 100%);
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+ animation:chase var(--rim-d) linear infinite;animation-delay:var(--rim-delay,0s)}
+.lc-msg.arrive{--rim-d:24s}
+.lc-msg .gboard-head{cursor:default;min-height:0;padding:10px 14px 2px;gap:10px}
+.lc-msg .gboard-head h3{font-size:19px}
+.lc-msg .gboard-body{padding:2px 12px 12px}
+.lc-msg .elevated-card p{margin:0;font-size:17px;line-height:1.45;color:#fff}
+.lc-typing .jewel{animation:lc-rise 1.2s ease-in-out infinite}
+.lc-typing .jewel:nth-child(2){animation-delay:.2s}
+.lc-typing .jewel:nth-child(3){animation-delay:.4s}
+.lc-pill{font-family:inherit;font-size:17px;font-weight:700;letter-spacing:.03em;color:#fff;background:#050607;border:2px solid var(--pc,#7d00e6);border-radius:999px;padding:8px 14px;cursor:pointer;box-shadow:0 8px 16px rgba(0,0,0,.8),0 0 14px var(--pcg,rgba(125,0,230,.4))}
+.lc-pill[aria-pressed="true"]{background:var(--pc);text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.lc-readback{border-radius:16px;padding:12px 14px;margin:0 0 10px;background:#101013;border:1px solid rgba(255,255,255,.12)}
+.lc-readback h3{margin:0 0 4px;font-size:19px;font-weight:400}
+.lc-readback p{margin:0;font-size:17px;line-height:1.45}
+.lc-readback .meta{color:#d4a017;font-size:17px;margin-top:4px}
+.lc-block .elevated-stack{width:100%}
+.lc-block .elevated-card{flex-wrap:wrap}
+.lc-msgcol{display:flex;flex-direction:column;gap:8px;min-width:0;flex:1}
+.lc-row.them .lc-msgcol{align-items:flex-start}
+.lc-row.mine .lc-msgcol{align-items:flex-end}
+.lc-pill{transition:transform .3s,box-shadow .3s}
+.lc-pill:hover{transform:translateY(-2px)}
+.lc-msg{transition:transform .3s,box-shadow .3s}
+.lc-msg:hover{transform:translateY(-2px)}
+.lc-readback{transition:transform .3s,box-shadow .3s}
+.lc-readback:hover{transform:translateY(-2px);box-shadow:0 14px 24px rgba(0,0,0,.85)}
+.lc-dayline .lc-tile{min-width:15px;height:21px;padding:0 1px}
+/* ===== COMPLETION ROUND: Smart Post · send-time destinations · recipient combo · Later · the one rail ===== */
+.lc-sp{margin:0 0 16px}
+.lc-sp .gboard-head{cursor:default}
+.lc-sp-feedline{margin:0 0 2px;font-size:17px;color:#fff}
+.lc-sp-feedline b{color:#d4a017;font-weight:400}
+.lc-sp-sec h4{display:flex;align-items:center;gap:9px;margin:0 0 5px;font-size:17px;font-weight:400;letter-spacing:.1em;color:#fff}
+.lc-sp-sec h4 .jewel{width:22px;height:22px}
+.lc-sp-sec p{margin:0;font-size:17px;line-height:1.45;color:#fff}
+.lc-sp-nut p{font-size:19px;text-align:center;line-height:1.5}
+.lc-sp-imgcard{padding:10px}
+.lc-sp-imgcard img{display:block;width:100%;height:auto;border-radius:10px}
+.lc-sp-rate{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:14px 2px 0}
+.lc-sp-ratelab{font-size:17px;margin-right:4px}
+.lc-sp-star{background:none;border:0;padding:2px;cursor:pointer;line-height:0;transition:transform .3s}
+.lc-sp-star:hover{transform:translateY(-2px)}
+.lc-sp-star svg{width:26px;height:26px;fill:rgba(255,255,255,.07);stroke:#d4a017;stroke-width:1.3}
+.lc-sp-star.on svg{fill:url(#gGold)}
+.lc-sp-social{display:flex;gap:8px;flex-wrap:wrap;margin:10px 2px 0}
+.lc-sp-act{display:inline-flex;align-items:center;gap:7px}
+.lc-sp-act svg{width:19px;height:19px;display:block}
+.lc-sp-act .lc-tile{min-width:20px;height:24px}
+.lc-sp-comments{margin:10px 2px 0}
+.lc-sp-comment{display:flex;gap:8px;align-items:flex-start;margin:0 0 8px}
+.lc-sp-cbub{flex:1;padding:10px 12px}
+.lc-sp-cbub p{margin:0;font-size:17px;line-height:1.45}
+.lc-sp-cbub .who{color:#d4a017;margin:0 0 2px}
+.lc-sp-cbox{display:none;gap:8px;align-items:flex-start;margin:10px 2px 0}
+.lc-sp-cbox.on{display:flex}
+.lc-sp-cbox textarea{flex:1;min-height:44px;background:#050607;border:1.5px solid rgba(255,255,255,.3);border-radius:12px;color:#fff;font-family:inherit;font-size:17px;padding:10px;outline:none;resize:none}
+.lc-sp-cbox textarea::placeholder{color:#fff}
+.lc-sp-cbox textarea:focus{border-color:#fff;box-shadow:0 0 14px rgba(255,255,255,.25)}
+.lc-sp-linkchip{margin-top:8px;display:inline-flex;align-items:center;gap:7px}
+.lc-sp-linkchip svg{width:18px;height:18px}
+@keyframes lc-sp-flash{0%,100%{box-shadow:0 0 0 0 rgba(212,160,23,0)}
+.lc-sp-flash{animation:lc-sp-flash 1.8s ease}
+.lc-inbox .jewel svg{position:relative;z-index:2;width:58%;height:58%;display:block;margin:auto;filter:drop-shadow(0 1px 2px rgba(0,0,0,.8))}
+.lc-facehead .jewel svg,.gboard-head .jewel svg{position:relative;z-index:2;width:58%;height:58%;display:block;margin:auto;filter:drop-shadow(0 1px 2px rgba(0,0,0,.8))}
+.lc-sp-sec h4 .jewel svg{position:relative;z-index:2;width:58%;height:58%;display:block;margin:auto;filter:drop-shadow(0 1px 2px rgba(0,0,0,.8))}
+/* (d) The lists menu's buttons take the pill construction (.lc-pill's own
+       values: obsidian, 2px colour border, colour glow) and light in their
+       own colour on hover - flat is a law break. */
+#list-cats .lc-chip,#lists-list .lc-chip{font-weight:700;border:2px solid var(--pc,#7d00e6);background:#050607;padding:8px 14px;box-shadow:0 8px 16px rgba(0,0,0,.8),0 0 14px var(--pcg,rgba(125,0,230,.4));transition:transform .3s,box-shadow .3s,border-color .3s}
+.lc-mailhead .jewel{margin-top:0}
+/* L4617 */
+.gboard-note.gbscope::after,.gbscope .gboard-rboard::after,.gbscope .theme-board .rim-light{animation:none}
+/* L4714 */
+.peoplescope .jewel{--jc:#eda900; --jcg:rgba(237,169,0,.72); position:relative; flex:none; display:flex; align-items:center; justify-content:center; width:26px; height:26px; margin-top:1px; border-radius:50%; overflow:hidden; isolation:isolate; border:2.1px solid var(--jc); background:radial-gradient(circle at 38% 30%, color-mix(in srgb,var(--jc) 92%, #000 0%) 0%, color-mix(in srgb,var(--jc) 76%, #000 24%) 46%, color-mix(in srgb,var(--jc) 30%, #000 70%) 100%); box-shadow:0 6px 12px rgba(0,0,0,.72),0 2px 3px rgba(0,0,0,.5),0 0 0 1px color-mix(in srgb,var(--jc) 55%, transparent),0 0 16px var(--jcg); transition:transform .3s ease,box-shadow .3s ease}
+/* L4715 */
+.peoplescope .jewel::before{content:""; position:absolute; inset:-22%; z-index:0; border-radius:50%; background:conic-gradient(from 210deg, color-mix(in srgb,var(--jc) 58%, #000 42%), #0a0812 30%, color-mix(in srgb,var(--jc) 82%, #000 18%) 52%, #0a0812 74%, color-mix(in srgb,var(--jc) 58%, #000 42%)); animation:jewel-flow 10s linear infinite}
+/* L4716 */
+.peoplescope .jewel::after{content:""; position:absolute; inset:0; z-index:1; border-radius:50%; background:linear-gradient(135deg, color-mix(in srgb,var(--jc) 36%, transparent) 0%, transparent 48%), radial-gradient(circle at 72% 84%, rgba(0,0,0,.52) 0%, transparent 56%); box-shadow:inset -4px -5px 9px rgba(0,0,0,.68), inset 2px 3px 7px color-mix(in srgb,var(--jc) 42%, transparent)}
+/* L4718 */
+.peoplescope .jewel svg{position:relative;z-index:2;width:58%;height:58%;display:block;margin:auto;filter:drop-shadow(0 1px 2px rgba(0,0,0,.8))}
+/* L4719 */
+.peoplescope .jewel .jt{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;font-size:17px;font-weight:800;line-height:1;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.85)}
+/* L4724 */
+.peoplescope .jwrap .jewel{display:flex}
+/* L4727 */
+.peoplescope .jwrap.s36 .jewel{width:36px;height:36px}
+/* L4729 */
+.peoplescope .jwrap.s42 .jewel{width:42px;height:42px}
+/* L21411 */
+.show-feed .gboard-note, .show-feed .gboard-rboard, .show-feed .r52-inner,
+.intel-board .r52-inner, .show-feed .ib-blocktop, .intel-board .ib-blocktop,
+.show-feed .theme-board, #hubPeopleList .theme-board, .person.peoplescope,
+.gboard-note, .gboard-rboard, .theme-board {
+  background:
+      repeating-linear-gradient(90deg, rgba(255,255,255,.052) 0 1px, transparent 1px 3px),
+      repeating-linear-gradient(45deg, rgba(255,255,255,.042) 0 2px, transparent 2px 5px),
+      repeating-linear-gradient(-45deg, rgba(0,0,0,.38) 0 2px, transparent 2px 5px),
+      linear-gradient(150deg,#1d1d24 0%,#0a0a0f 52%,#030304 100%) !important;}
+/* L21440 */
+.person.peoplescope .icons .jewel { width: 52px; height: 52px;}
+/* L22698 */
+.rail-people .pill.search .jwrap.s36 .jewel{width:36px;height:36px}
+/* L22699 */
+.rail-people .pill.search .jewel{--jc:#eda900; --jcg:rgba(237,169,0,.72); position:relative; flex:none; display:flex; align-items:center; justify-content:center; width:26px; height:26px; margin-top:1px; border-radius:50%; overflow:hidden; isolation:isolate; border:2.1px solid var(--jc); background:radial-gradient(circle at 38% 30%, color-mix(in srgb,var(--jc) 92%, #000 0%) 0%, color-mix(in srgb,var(--jc) 76%, #000 24%) 46%, color-mix(in srgb,var(--jc) 30%, #000 70%) 100%); box-shadow:0 6px 12px rgba(0,0,0,.72),0 2px 3px rgba(0,0,0,.5),0 0 0 1px color-mix(in srgb,var(--jc) 55%, transparent),0 0 16px var(--jcg); transition:transform .3s ease,box-shadow .3s ease}
+/* L22700 */
+.rail-people .pill.search .jewel::before{content:""; position:absolute; inset:-22%; z-index:0; border-radius:50%; background:conic-gradient(from 210deg, color-mix(in srgb,var(--jc) 58%, #000 42%), #0a0812 30%, color-mix(in srgb,var(--jc) 82%, #000 18%) 52%, #0a0812 74%, color-mix(in srgb,var(--jc) 58%, #000 42%)); animation:jewel-flow 10s linear infinite}
+/* L22701 */
+.rail-people .pill.search .jewel svg{position:relative;z-index:2;width:58%;height:58%;display:block;margin:auto;filter:drop-shadow(0 1px 2px rgba(0,0,0,.8))}
+/* L22702 */
+.rail-people .pill.search .jewel:hover{ box-shadow:0 8px 14px rgba(0,0,0,.78),0 2px 3px rgba(0,0,0,.5),0 0 0 1px color-mix(in srgb,var(--jc) 55%, transparent),0 10px 22px -4px var(--jcg),0 0 22px var(--jcg); transform:translateY(-2px);}
+</style>
+  <style id="pi-wb-host-css">.pi-wb-slot{margin:16px 0}
+.pi-wb-slot[hidden]{display:none}
+.pi-wb-field{width:100%;box-sizing:border-box;background:#050607;border:1.5px solid rgba(255,255,255,.3);border-radius:12px;color:#fff;font-family:inherit;font-size:17px;padding:10px;outline:none;resize:vertical}
+.pi-wb-field::placeholder{color:#fff;opacity:.75}
+.pi-wb-field:focus{border-color:#fff;box-shadow:0 0 14px rgba(255,255,255,.25)}
+.pi-wb-slot .sp-nv-empty{color:#fff}
+.pi-wb-slot .gboard-rboard{overflow:hidden}
+.pi-wb-slot .gboard-body{overflow:hidden}
+#sp-note-comp .elevated-stack,#sp-note-view .elevated-stack{display:grid !important;min-width:0;grid-template-columns:minmax(0,1fr) !important}
+#sp-note-comp .elevated-card,#sp-note-view .elevated-card{width:100% !important;max-width:100% !important;box-sizing:border-box;min-width:0}
+.pi-wb-slot .lc-sp-sec{flex-wrap:wrap}
+.pi-wb-slot .lc-sp-sec .pi-wb-field{flex:1 1 150px;min-width:0}
+.pj-step{display:flex;gap:16px;align-items:flex-start;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.pj-step:last-child{border-bottom:0}
+.pj-step-n{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-family:Marcellus,Georgia,serif;font-size:19px;color:#fff;border:2px solid var(--jc,#8e24aa);box-shadow:0 0 14px var(--jc,#8e24aa)}
+.pj-step-main{flex:1}
+.pj-step-main h3{margin:0 0 4px;font-size:19px;color:#fff;font-weight:400}
+.pj-step-main p{margin:0 0 10px;font-size:17px;line-height:1.45;color:#fff}
+.pj-heart-row{padding:12px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.pj-heart-row:last-child{border-bottom:0}
+.pj-heart-row h3{margin:0 0 4px;font-size:19px;color:var(--hc,#fff);font-weight:400}
+.pj-heart-row p{margin:0;font-size:17px;line-height:1.5;color:#fff}</style>
+  <div id="sp-note-comp" class="pi-wb-slot" hidden>
+    <div class="btnset"><article class="gboard-rboard lc-msg lc-sp" style="--dc:#0f52ba">
+      <div class="gboard-head"><span class="jewel" style="--jc:#0f52ba;--jcg:#0f52ba"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="M3.5 8l8.5 6 8.5-6"/></svg></span><h3 id="sp-nc-title">Make a note</h3></div>
+      <div class="gboard-body">
+        <p class="lc-sp-feedline" id="sp-nc-block">On this board</p>
+        <div class="elevated-stack">
+          <section class="elevated-card lc-sp-sec lc-sp-nut"><h4><span class="jewel" style="--jc:#7d00e6;--jcg:#7d00e6"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.8" fill="#fff"/><path d="M8.5 15.5a5 5 0 0 1 0-7M15.5 8.5a5 5 0 0 1 0 7M6 18a9.4 9.4 0 0 1 0-12M18 6a9.4 9.4 0 0 1 0 12"/></svg></span>In a Nutshell</h4><input class="pi-wb-field" id="sp-nc-nutshell" type="text" maxlength="200" placeholder="The note in one line — e.g. The guitar needs new strings"></section>
+          <section class="elevated-card lc-sp-sec"><h4><span class="jewel" style="--jc:#d4a017;--jcg:#d4a017"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.8" fill="#fff"/><path d="M8.5 15.5a5 5 0 0 1 0-7M15.5 8.5a5 5 0 0 1 0 7M6 18a9.4 9.4 0 0 1 0-12M18 6a9.4 9.4 0 0 1 0 12"/></svg></span>What It Means</h4><textarea class="pi-wb-field" id="sp-nc-body" rows="4" maxlength="4000" placeholder="Write the note…"></textarea></section>
+          <section class="elevated-card lc-sp-sec"><h4><span class="jewel" style="--jc:#07925f;--jcg:#07925f"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.8" fill="#fff"/><path d="M8.5 15.5a5 5 0 0 1 0-7M15.5 8.5a5 5 0 0 1 0 7M6 18a9.4 9.4 0 0 1 0-12M18 6a9.4 9.4 0 0 1 0 12"/></svg></span>State — the project’s own states</h4><div id="sp-nc-states"></div></section>
+        </div>
+        <p class="gr-status" id="sp-nc-status" aria-live="polite"></p>
+        <div class="frame-btnrow"><button type="button" class="gr-btn" id="sp-nc-save">SAVE NOTE</button><button type="button" class="gr-btn ghost" id="sp-nc-cancel">CANCEL</button></div>
+      </div>
+    </article></div>
   </div>
-  <div id="sp-note-view" class="sp-note-overlay" hidden>
-    <div class="sp-note-card" role="dialog" aria-label="Note">
-      <h3 id="sp-nv-title">Note</h3>
-      <div class="sp-nv-sec"><h4>Nutshell</h4><p id="sp-nv-nutshell"></p></div>
-      <div class="sp-nv-sec"><h4>What It Means</h4><p id="sp-nv-body"></p></div>
-      <div class="sp-nv-sec"><h4>Child</h4><p class="sp-nv-empty">Not filled yet — this note was written as a nutshell and a note. Edit it to add the plain-words version.</p></div>
-      <div class="sp-nv-sec"><h4>Grandma</h4><p class="sp-nv-empty">Not filled yet — edit the note to add it in grandma’s words.</p></div>
-      <div class="sp-nv-sec"><h4>Why It Matters</h4><p class="sp-nv-empty">Not filled yet — edit the note to say why it matters.</p></div>
-      <div class="sp-nv-sec"><h4>How It Connects</h4><p class="sp-nv-empty">Not filled yet — edit the note to say what it connects to.</p></div>
-      <div class="sp-nv-sec"><h4>How to Apply</h4><p class="sp-nv-empty">Not filled yet — edit the note to say what to do with it.</p></div>
-      <div class="sp-nv-sec"><h4>What’s In It For You</h4><p class="sp-nv-empty">Not filled yet — edit the note to say what you get from it.</p></div>
-      <div class="sp-nv-sec"><h4>State — the project’s own states</h4><div id="sp-nv-states"></div></div>
-      <p class="gr-status" id="sp-nv-status" aria-live="polite"></p>
-      <div class="frame-btnrow"><button type="button" class="gr-btn" id="sp-nv-edit">EDIT THIS NOTE</button><button type="button" class="gr-btn ghost" id="sp-nv-close">CLOSE</button></div>
-    </div>
+  <div id="sp-note-view" class="pi-wb-slot" hidden>
+    <div class="btnset"><article class="gboard-rboard lc-msg lc-sp" style="--dc:#0f52ba">
+      <div class="gboard-head"><span class="jewel" style="--jc:#0f52ba;--jcg:#0f52ba"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="M3.5 8l8.5 6 8.5-6"/></svg></span><h3 id="sp-nv-title">Note</h3></div>
+      <div class="gboard-body">
+        <div class="elevated-stack">
+          <section class="elevated-card lc-sp-sec lc-sp-nut"><h4><span class="jewel" style="--jc:#7d00e6;--jcg:#7d00e6"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.8" fill="#fff"/><path d="M8.5 15.5a5 5 0 0 1 0-7M15.5 8.5a5 5 0 0 1 0 7M6 18a9.4 9.4 0 0 1 0-12M18 6a9.4 9.4 0 0 1 0 12"/></svg></span>In a Nutshell</h4><p id="sp-nv-nutshell"></p></section>
+          <section class="elevated-card lc-sp-sec"><h4><span class="jewel" style="--jc:#d4a017;--jcg:#d4a017"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.8" fill="#fff"/><path d="M8.5 15.5a5 5 0 0 1 0-7M15.5 8.5a5 5 0 0 1 0 7M6 18a9.4 9.4 0 0 1 0-12M18 6a9.4 9.4 0 0 1 0 12"/></svg></span>What It Means</h4><p id="sp-nv-body"></p></section>
+          <section class="elevated-card lc-sp-sec"><h4><span class="jewel" style="--jc:#0f52ba;--jcg:#0f52ba"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.8" fill="#fff"/><path d="M8.5 15.5a5 5 0 0 1 0-7M15.5 8.5a5 5 0 0 1 0 7M6 18a9.4 9.4 0 0 1 0-12M18 6a9.4 9.4 0 0 1 0 12"/></svg></span>Child</h4><p class="sp-nv-empty">Not filled yet — this note was written as a nutshell and a note. Edit it to add the plain-words version.</p></section>
+          <section class="elevated-card lc-sp-sec"><h4><span class="jewel" style="--jc:#07925f;--jcg:#07925f"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.8" fill="#fff"/><path d="M8.5 15.5a5 5 0 0 1 0-7M15.5 8.5a5 5 0 0 1 0 7M6 18a9.4 9.4 0 0 1 0-12M18 6a9.4 9.4 0 0 1 0 12"/></svg></span>Grandma</h4><p class="sp-nv-empty">Not filled yet — edit the note to add it in grandma’s words.</p></section>
+          <section class="elevated-card lc-sp-sec"><h4><span class="jewel" style="--jc:#c2410c;--jcg:#c2410c"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.8" fill="#fff"/><path d="M8.5 15.5a5 5 0 0 1 0-7M15.5 8.5a5 5 0 0 1 0 7M6 18a9.4 9.4 0 0 1 0-12M18 6a9.4 9.4 0 0 1 0 12"/></svg></span>Why It Matters</h4><p class="sp-nv-empty">Not filled yet — edit the note to say why it matters.</p></section>
+          <section class="elevated-card lc-sp-sec"><h4><span class="jewel" style="--jc:#0e7490;--jcg:#0e7490"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.8" fill="#fff"/><path d="M8.5 15.5a5 5 0 0 1 0-7M15.5 8.5a5 5 0 0 1 0 7M6 18a9.4 9.4 0 0 1 0-12M18 6a9.4 9.4 0 0 1 0 12"/></svg></span>How It Connects</h4><p class="sp-nv-empty">Not filled yet — edit the note to say what it connects to.</p></section>
+          <section class="elevated-card lc-sp-sec"><h4><span class="jewel" style="--jc:#c62828;--jcg:#c62828"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.8" fill="#fff"/><path d="M8.5 15.5a5 5 0 0 1 0-7M15.5 8.5a5 5 0 0 1 0 7M6 18a9.4 9.4 0 0 1 0-12M18 6a9.4 9.4 0 0 1 0 12"/></svg></span>How to Apply</h4><p class="sp-nv-empty">Not filled yet — edit the note to say what to do with it.</p></section>
+          <section class="elevated-card lc-sp-sec"><h4><span class="jewel" style="--jc:#a21caf;--jcg:#a21caf"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.8" fill="#fff"/><path d="M8.5 15.5a5 5 0 0 1 0-7M15.5 8.5a5 5 0 0 1 0 7M6 18a9.4 9.4 0 0 1 0-12M18 6a9.4 9.4 0 0 1 0 12"/></svg></span>What’s In It For You</h4><p class="sp-nv-empty">Not filled yet — edit the note to say what you get from it.</p></section>
+          <section class="elevated-card lc-sp-sec"><h4><span class="jewel" style="--jc:#07925f;--jcg:#07925f"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.8" fill="#fff"/><path d="M8.5 15.5a5 5 0 0 1 0-7M15.5 8.5a5 5 0 0 1 0 7M6 18a9.4 9.4 0 0 1 0-12M18 6a9.4 9.4 0 0 1 0 12"/></svg></span>State — the project’s own states</h4><div id="sp-nv-states"></div></section>
+        </div>
+        <p class="gr-status" id="sp-nv-status" aria-live="polite"></p>
+        <div class="frame-btnrow"><button type="button" class="gr-btn" id="sp-nv-edit">EDIT THIS NOTE</button><button type="button" class="gr-btn ghost" id="sp-nv-close">CLOSE</button></div>
+      </div>
+    </article></div>
   </div>
 
 <!-- NayaNET install strip — every Naya page installs like an app -->
@@ -1919,7 +2490,7 @@ var WALK=['#a06bff','#3fb8ff','#2fe89e','#ffbf3d','#ff9a5a','#ff5e6c','#e84fff']
 
 function spUrl(p){ var u=location.href.split('#')[0].replace(/([?&])p=[^&]*/,'$1').replace(/[?&]$/,''); if(p){ u+=(u.indexOf('?')>-1?'&':'?')+'p='+p; } return u; }
 function slug(s){ return String(s||'').toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,''); }
-function smartName(){ try{ return (localStorage.getItem('nayanet_smart_name')||'').trim(); }catch(e){ return ''; } }
+function smartName(){ try{ var q=new URLSearchParams(location.search).get('me'); if(q){ localStorage.setItem('nayanet_smart_name', q); } return (localStorage.getItem('nayanet_smart_name')||'').trim(); }catch(e){ return ''; } }
 var ME_KEYS=[];
 (function(){ var n=smartName(); if(n){ ME_KEYS.push(slug(n)); ME_KEYS.push(n.toLowerCase()); } ME_KEYS.push('flagship-personal'); })();
 var ME = ME_KEYS[0]==='flagship-personal' ? 'flagship-personal' : ME_KEYS[0];
@@ -2092,6 +2663,7 @@ if(createBtn) createBtn.addEventListener('click', function(){
   var vision=(document.getElementById('pj-new-vision').value||'').trim();
 
   var st=document.getElementById('pj-create-status');
+  if(!smartName()){ st.textContent='First, your smart name (at the top of this board) — your projects are filed under your name.'; var idf=document.getElementById('pj-my-name'); if(idf){ idf.scrollIntoView({behavior:'smooth', block:'center'}); idf.focus(); } return; }
   if(!name){ st.textContent='Give the project a name first.'; return; }
   createBtn.disabled=true; st.textContent='Creating…';
   post('/projects', {owner_alias:ME, name:name, motto:motto||null}).then(function(rows){
@@ -2148,12 +2720,8 @@ function renderNumbers(events){
     ['To-dos open', open], ['To-dos done', done], ['People', 1+S.members.length],
     ['Intelligence', spIntelTotal()]
   ];
-  stats.forEach(function(s, i){
-    var o=el('div','pj-orb');
-    var c=el('div','pj-digits'); String(s[1]).split('').forEach(function(d){ var t=el('span','tile',d); t.style.setProperty('--tile-c', TILE_COLORS[i%TILE_COLORS.length]); c.appendChild(t); });
-    o.appendChild(c); o.appendChild(el('div','pj-orb-l', s[0]));
-    orbs.appendChild(o);
-  });
+  /* PI-REBUILD: no orb wall. The counts live in the summary line below —
+     one honest sentence, never the headline of the project. */
   var line=document.getElementById('pj-numbers-line');
   var last=events && events.length ? events[0] : null;
   var dp=S.intel.filter(function(i){ return i.state==='done-proven'; }).length;
@@ -2502,7 +3070,7 @@ function removeList(l, btn){
 }
 function renderNotes(){
   var wrap=document.getElementById('pj-notes'); wrap.innerHTML='';
-  if(!S.notesFiled.length) wrap.appendChild(el('div','gr-empty','No notes filed here yet — pick one below.'));
+  if(!S.notesFiled.length) wrap.appendChild(el('div','gr-empty','No notes in this project yet. Bring one in below, write a new one above — or skip notes entirely.'));
   S.notesFiled.forEach(function(l){
     var row=el('div','pj-row');
     var tag=el('span','pj-kindtag', l.b_kind==='smart_note'?'SMART NOTE':'NAYA NOTE');
@@ -2551,7 +3119,7 @@ function renderNotePicker(){
   }
   S.myNotes.forEach(function(n){ pickerRow('naya_note', n.id, n.title||'Naya Note', '#2fe89e'); });
   S.mySmart.forEach(function(n){ pickerRow('smart_note', n.id, noteTitleFromSmart(n.content), '#a06bff'); });
-  if(!any) wrap.appendChild(el('div','gr-empty','All of your notes are already filed here — or none exist yet. Notes you write on your pages will appear here to file.'));
+  if(!any) wrap.appendChild(el('div','gr-empty','Nothing to bring in right now — every note you own is already in this project, or you have not written any yet. Notes you write on your pages will appear here.'));
 }
 function fileNote(kind, id, title, dest){
   var st=document.getElementById('pj-notes-status');
@@ -3549,10 +4117,16 @@ function spOpenNoteComposer(block, editId, preTitle, preBody, preState){
   document.getElementById('sp-nc-body').value=preBody||'';
   document.getElementById('sp-nc-status').textContent='';
   spStateButtons(document.getElementById('sp-nc-states'), SP_NOTE_STATE, function(s){ SP_NOTE_STATE=s; });
-  document.getElementById('sp-note-comp').hidden=false; document.body.style.overflow='hidden';
+  var comp=document.getElementById('sp-note-comp');
+  var host=window.SP_NOTE_HOST||null;
+  if(!host){ var nb=document.getElementById('pj-notes'); if(nb) host=nb.closest('.gr-board-body'); }
+  if(host && comp.parentNode!==host) host.appendChild(comp);
+  comp.hidden=false;
+  comp.scrollIntoView({behavior:'smooth', block:'center'});
   document.getElementById('sp-nc-nutshell').focus();
+  var art=comp.querySelector('article'); if(art) art.scrollLeft=0;
 }
-function spCloseNoteComposer(){ document.getElementById('sp-note-comp').hidden=true; document.body.style.overflow=''; }
+function spCloseNoteComposer(){ document.getElementById('sp-note-comp').hidden=true; }
 function spSaveNote(){
   var nut=(document.getElementById('sp-nc-nutshell').value||'').trim();
   var body=(document.getElementById('sp-nc-body').value||'').trim();
@@ -3620,10 +4194,14 @@ function spOpenNoteView(id, title){
     spStateButtons(document.getElementById('sp-nv-states'), cur, function(s){
       spSaveIntelState('note-state:'+id, 'Note state', (n.title||'').replace(/^\[[^\]]+\]\s*/,''), 90, s).then(function(){ document.getElementById('sp-nv-status').textContent='State set — '+s+'.'; }).catch(function(){ document.getElementById('sp-nv-status').textContent='That did not save — try again.'; });
     });
-    document.getElementById('sp-note-view').hidden=false; document.body.style.overflow='hidden';
+    var vw=document.getElementById('sp-note-view');
+    var nb2=document.getElementById('pj-notes'); var host2=nb2?nb2.closest('.gr-board-body'):null;
+    if(host2 && vw.parentNode!==host2) host2.appendChild(vw);
+    vw.hidden=false;
+    vw.scrollIntoView({behavior:'smooth', block:'center'});
   }).catch(function(){ document.getElementById('sp-nv-status').textContent='That note could not be read back.'; });
 }
-function spCloseNoteView(){ document.getElementById('sp-note-view').hidden=true; document.body.style.overflow=''; }
+function spCloseNoteView(){ document.getElementById('sp-note-view').hidden=true; }
 function spAddNoteButtons(){
   var boards=document.querySelectorAll('#pj-project section.gr-board .gr-board-body');
   boards.forEach(function(body){
@@ -3631,7 +4209,7 @@ function spAddNoteButtons(){
     var sec=body.closest('section'); var h2=sec?sec.querySelector('h2'):null;
     var block=h2?h2.textContent.trim():'Project';
     var b=el('button','gr-btn ghost sp-note-btn','+ MAKE A NOTE ON THIS BOARD'); b.type='button'; b.style.margin='10px 0 14px';
-    b.addEventListener('click', function(){ spOpenNoteComposer(block, null); });
+    b.addEventListener('click', function(){ window.SP_NOTE_HOST=body; spOpenNoteComposer(block, null); });
     body.insertBefore(b, body.firstChild);
   });
 }
@@ -3843,7 +4421,11 @@ function spOpenHomeNoteView(draftIdx, liveNote){
     statesWrap.innerHTML=''; statesWrap.appendChild(spHomeStateChip(cur));
     var hint=el('div','pj-row-s','States change on the note’s own project hub.'); statesWrap.appendChild(hint);
   }
-  document.getElementById('sp-note-view').hidden=false; document.body.style.overflow='hidden';
+  var vw2=document.getElementById('sp-note-view');
+  var hm=document.getElementById('sp-home-mininotes'); var host3=hm?hm.closest('.gr-board-body'):null;
+  if(host3 && vw2.parentNode!==host3) host3.appendChild(vw2);
+  vw2.hidden=false;
+  vw2.scrollIntoView({behavior:'smooth', block:'center'});
 }
 /* File the landing's held answers + draft notes into a just-created project.
    Same rows as the hub flow (citizen:q01..q14 intel rows; naya_note +
@@ -3929,8 +4511,20 @@ function spFileHomeToProject(p){
   }
   return chain;
 }
+function spRenderIdentity(){
+  var line=document.getElementById('pj-me-line'); var nm=smartName();
+  if(line) line.textContent=nm?('Gathered under '+nm+' — your projects, and the ones you are a member of.'):'';
+  var idb=document.getElementById('pj-identity'); if(idb) idb.hidden=!!nm;
+  var sv=document.getElementById('pj-my-name-save');
+  if(sv && !sv.dataset.bound){ sv.dataset.bound='1'; sv.addEventListener('click', function(){
+    var v=(document.getElementById('pj-my-name').value||'').trim(); if(!v) return;
+    try{ localStorage.setItem('nayanet_smart_name', v); }catch(e){}
+    location.reload();
+  }); }
+}
 function spRenderHome(){
   spRenderHomeQuestions();
+  spRenderIdentity();
   spRenderDoorBoard(); /* PI-FIX33: the door board is built on arrival (the PI-FIX13 #5e lesson, carried over from the kind board it replaces). */
   spStateButtons(document.getElementById('sp-home-states-pick'), SP_HOME_NOTE_STATE, function(s){ SP_HOME_NOTE_STATE=s; });
   spRenderHomeMinis();
@@ -3938,6 +4532,67 @@ function spRenderHome(){
   var sv=document.getElementById('sp-home-note-save');
   if(sv && !sv.dataset.bound){ sv.dataset.bound='1'; sv.addEventListener('click', spSaveHomeNote); }
 }
+/* PI-REBUILD — the heart of the project, and a way to jump to a board. */
+function spHeartAnswer(n){ return (S.spQuestions||{})['citizen:q'+('0'+n).slice(-2)]||''; }
+function spRenderHeart(){
+  var wrap=document.getElementById('pj-heart'); if(!wrap||!S.project) return;
+  wrap.innerHTML='';
+  var doorRow=null, direct={};
+  (S.intel||[]).forEach(function(r){
+    if(r.item_key==='citizen:door') doorRow=r;
+    if(r.item_key==='citizen:mission') direct.mission=r.detail;
+    if(r.item_key==='citizen:goal') direct.goal=r.detail;
+    if(r.item_key==='citizen:vision') direct.vision=r.detail;
+  });
+  var door=null;
+  if(doorRow){ for(var i=0;i<SP_DOORS.length;i++){ if(SP_DOORS[i].label===doorRow.detail) door=SP_DOORS[i]; } }
+  var mission=direct.mission||'', goal=direct.goal||'', vision=direct.vision||'';
+  if(door){ var sm=door.summary||{};
+    if(!mission && sm.mission) mission=spHeartAnswer(sm.mission);
+    if(!goal && sm.goal) goal=spHeartAnswer(sm.goal);
+    if(!vision && sm.vision) vision=spHeartAnswer(sm.vision);
+  }
+  var meta=[];
+  if(door) meta.push(door.label+' — '+door.line);
+  var kind=spKindById(S.spKind); if(kind) meta.push('Template: '+kind.title);
+  if(meta.length) wrap.appendChild(el('p','gr-note', meta.join(' · ')));
+  function row(label, color, text){
+    var r=el('div','pj-heart-row'); r.style.setProperty('--hc', color);
+    r.appendChild(el('h3',null,label));
+    r.appendChild(el('p',null,(text&&text.trim())?text:'Not written yet — walk this project and answer in your own words, and it lands here.'));
+    wrap.appendChild(r);
+  }
+  row('Mission — what this project is for', '#d4a017', mission);
+  row('Goal — what done looks like', '#07925f', goal);
+  row('Vision — what it looks like when it is alive', '#a21caf', vision);
+}
+var _spRenderIntelForHeart=renderIntel;
+renderIntel=function(){ _spRenderIntelForHeart(); spRenderHeart(); };
+function spGoToBoard(title){
+  var target=null;
+  document.querySelectorAll('#pj-project section.gr-board').forEach(function(sec){
+    var h=sec.querySelector('h2'); if(h && h.textContent.indexOf(title)===0) target=sec;
+  });
+  if(!target) return;
+  if(window.spDeckShowEl && window.spDeckShowEl(target)) return;
+  if(document.body.classList.contains('sp-deck-on')){
+    var c=document.querySelector('#sp-deck-nav .sp-deck-close');
+    if(c){ c.click(); setTimeout(function(){ target.scrollIntoView({behavior:'smooth', block:'start'}); }, 80); return; }
+  }
+  target.scrollIntoView({behavior:'smooth', block:'start'});
+}
+(function(){
+  function wire(id, title, after){
+    var b=document.getElementById(id); if(!b) return;
+    b.addEventListener('click', function(){ spGoToBoard(title); if(after) setTimeout(after, 450); });
+  }
+  wire('pj-step-notes','Notes');
+  wire('pj-step-todos','To-dos');
+  wire('pj-step-world','Links', function(){ var w=document.getElementById('pj-world'); if(w) w.focus(); });
+  var hw=document.getElementById('pj-heart-walk');
+  if(hw) hw.addEventListener('click', function(){ var o=document.getElementById('sp-walk-open'); if(o) o.click(); });
+})();
+
 /* v6 fix — the hub mini-note reload race (latent v5, exposed by the v6
    reload check): spRenderMiniNotes runs only from spRenderQuestions, which
    runs only from the intel load — but S.notesFiled arrives with the LINKS
@@ -3983,7 +4638,7 @@ function spHomeDoor(){ try{ return localStorage.getItem(SP_DOOR_KEY)||''; }catch
 function spSaveHomeDoor(id){ try{ if(id) localStorage.setItem(SP_DOOR_KEY, id); else localStorage.removeItem(SP_DOOR_KEY); }catch(e){} }
 var SP_DOORS=[
  {id:'you', label:'You', glyph:'user', line:'You are the project.', kindDefault:'',
-  summary:{goal:7, mission:3, plan:5, first:10, people:8},
+  summary:{goal:7, vision:3, plan:5, first:10, people:8},
   questions:[
    {q:"What part of you is this project about?", choices:["My health","My family","My home","My team or club","My community","A cause","My personal brand","Who I'm becoming"], kindMap:{"My health":"health","My family":"family","My home":"family","My team or club":"sports-team","My community":"community","A cause":"cause","My personal brand":"personal-brand"}},
    {q:"Where are you right now — honestly?"},
@@ -4021,7 +4676,7 @@ var SP_DOORS=[
    {q:"What does DONE look like for stage one?"},
    {q:"Your first step."}]},
  {id:'create', label:'Create', glyph:'spark', line:'You are creating something new.', kindDefault:'',
-  summary:{goal:9, mission:4, plan:7, first:10, people:3},
+  summary:{goal:9, vision:4, plan:7, first:10, people:3},
   questions:[
    {q:"What are you creating?"},
    {q:"What kind?", choices:["A book","Art","Music","Photography","A podcast or channel","Food","A garden","A trip","An event"], kindMap:{"A book":"book","Art":"art","Music":"music","Photography":"photography","A podcast or channel":"podcast","Food":"cooking","A garden":"gardening","A trip":"travel","An event":"planning-an-event"}},
@@ -4081,11 +4736,13 @@ window.spDoorSummaryLines=function(){
   out.push(['Door', d.label+' — '+d.line]);
   var a=spHomeAnswers();
   function ans(n){ return (a[spHomeQKey(n)]||a[spQKey(n)]||'').trim(); }
-  var gl=ans(d.summary.goal), ml=ans(d.summary.mission), pl=ans(d.summary.plan), fs=ans(d.summary.first), pp=ans(d.summary.people);
+  var gl=ans(d.summary.goal), ml=ans(d.summary.mission), vl=ans(d.summary.vision), pl=ans(d.summary.plan), fs=ans(d.summary.first), pp=ans(d.summary.people);
   var fm=document.getElementById('pj-new-mission'); if(fm && fm.value.trim()) ml=fm.value.trim();
   var fg=document.getElementById('pj-new-goal'); if(fg && fg.value.trim()) gl=fg.value.trim();
+  var fv=document.getElementById('pj-new-vision'); if(fv && fv.value.trim()) vl=fv.value.trim();
   if(gl) out.push(['Goal', gl]);
   if(ml) out.push(['Mission', ml]);
+  if(vl) out.push(['Vision', vl]);
   if(pl) out.push(['Plan', pl]);
   if(fs) out.push(['First step', fs]);
   if(pp) out.push(['People', pp]);
@@ -4424,11 +5081,17 @@ function spRenderVault(){
     main.appendChild(el('div','pj-row-t', l.b_label||'Smart Link'));
     row.appendChild(main); return row;
   });
-  group('Notes', notes, function(l){
-    var row=el('div','pj-row'); var main=el('div','pj-row-main');
-    main.appendChild(el('div','pj-row-t', l.b_label||'Note'));
-    row.appendChild(main); return row;
-  });
+  (function(){
+    var byTag={}, order=[];
+    notes.forEach(function(l){ var m=(l.b_label||'').match(/^\[([^\]]+)\]\s*/); var t=m?m[1]:'Notes'; if(!byTag[t]){ byTag[t]=[]; order.push(t); } byTag[t].push(l); });
+    order.forEach(function(t){
+      group(order.length>1?('Notes — '+t):'Notes', byTag[t], function(l){
+        var row=el('div','pj-row'); var main=el('div','pj-row-main');
+        main.appendChild(el('div','pj-row-t', l.b_label||'Note'));
+        row.appendChild(main); return row;
+      });
+    });
+  })();
   group('Smart notes', smart, function(l){
     var row=el('div','pj-row'); var main=el('div','pj-row-main');
     main.appendChild(el('div','pj-row-t', l.b_label||'Smart note'));
@@ -4456,11 +5119,7 @@ var _spRenderNumbersOrig=renderNumbers;
 renderNumbers=function(events){
   _spRenderNumbersOrig(events);
   var orbs=document.getElementById('pj-orbs'); if(!orbs) return;
-  [['Files',S.files.length],['Images',S.images.length]].forEach(function(s,i){
-    var o=el('div','pj-orb');
-    var c=el('div','pj-digits'); String(s[1]).split('').forEach(function(d){ var t=el('span','tile',d); t.style.setProperty('--tile-c', TILE_COLORS[(7+i)%TILE_COLORS.length]); c.appendChild(t); });
-    o.appendChild(c); o.appendChild(el('div','pj-orb-l', s[0])); orbs.appendChild(o);
-  });
+  /* PI-REBUILD: the files/images orbs are gone with the wall — the summary line carries every count. */
 };
 /* ——— (d) Hub ADD entry — the Hub's own plus button, four-create menu ———
    The live Hub file carries no ADD button in its bottom bar (BB_LINKS is 12
@@ -4641,7 +5300,7 @@ function summaryLines(isHome){
     var tpl=$('sp-kind-preview'); var tt=tpl?tpl.textContent.replace(/\s+/g,' ').trim():'';
     if(tt){ var ttm=tt.match(/^(.*?) — template note (SN-\d+)/); lines.push(['Template', ttm?ttm[1]+' — template note '+ttm[2]:tt.split(' — ')[0]]); }
   }
-  var nm=$('pj-new-name'); lines.push(['Project name', (nm&&nm.value.trim())||'Not named yet']);
+  var nm=$('pj-new-name'); lines.push(['Project name', (nm&&nm.value.trim())||'Not named yet — give it a name on the first frame']);
   var cnt=$(isHome?'sp-home-q-count':'sp-q-count'); lines.push(['Questions answered', cnt?cnt.textContent.trim().split(' — ')[0]:'0 answered']);
   var mine=$('pj-mine'); lines.push(['Your projects', mine?String(mine.children.length)+' listed':'—']);
   var vault=$('pj-vault-counts'); if(vault && vault.textContent.trim() && !isHome) lines.push(['Vault', vault.textContent.trim()]);
@@ -4726,10 +5385,12 @@ function build(){
     });
     secs.forEach(function(el){ mark(el); });
     [back,hero2,walkBtn,nums,search,intel2,qBoard2].forEach(function(el){ if(el) mark(el); });
-    newItems.push({els:[back,hero2,walkBtn,nums].filter(Boolean), title:'This project'});
+    newItems.push({els:[back,hero2,walkBtn].filter(Boolean), title:'This project'});
+    var heartB=boardByH2('The heart of this project'); if(heartB) newItems.push({els:[heartB], title:'The heart of this project'});
+    var stepsB=boardByH2('Start here'); if(stepsB) newItems.push({els:[stepsB], title:'Start here — three steps'});
     newItems.push({els:[search,intel2].filter(Boolean), title:'Project intelligence'});
     qFrames('sp-questions','sp-q-count').forEach(function(q){ newItems.push(q); });
-    var restTitles=['Your days of learning','Production','Sub-projects','Lists','Notes','Links','Files','Images','Your Smart Vault','To-dos','People','Project feed','Live updates']; /* PI-FIX10: the daily loop is its own deck frame, right after the questions — never inside the question board, where it would sit under every question frame. PI-FIX13 #5a: board heading renamed so it no longer duplicates the card heading "What you learned, day by day". */
+    var restTitles=['Your days of learning','Production','Sub-projects','Lists','Notes','Links','Files','Images','Your Smart Vault','The project so far','To-dos','People','Project feed','Live updates']; /* PI-FIX10: the daily loop is its own deck frame, right after the questions — never inside the question board, where it would sit under every question frame. PI-FIX13 #5a: board heading renamed so it no longer duplicates the card heading "What you learned, day by day". */
     restTitles.forEach(function(t){
       var b=boardByH2(t); if(b) newItems.push({els:[b], title:t});
     });
@@ -4815,6 +5476,7 @@ if(projEl) mo.observe(projEl, {attributes:true, attributeFilter:['hidden']});
 build(); show(0);
 /* PI-FIX7: the deck's jump — USE THIS KIND takes them to the first question frame of the picked template. */
 window.spDeckGoToFirstQuestion=function(){ for(var i=0;i<items.length;i++){ if(items[i].q){ deckClosed=false; show(i); return true; } } return false; };
+window.spDeckShowEl=function(el){ if(!el) return false; for(var i=0;i<items.length;i++){ if(items[i].els && items[i].els.indexOf(el)>-1){ deckClosed=false; show(i); return true; } } return false; };
 /* ?new=project deep link: the door frame (PI-FIX33 — the four doors
    need no panel opened; the frame itself is the pick). */
 try{ if(new URLSearchParams(location.search).get('new')==='project'){
@@ -6041,6 +6703,383 @@ body.sp-deck-on #top.gr-stage{padding-top:8px!important}
 #sp-door-grid .sp-kind-chip{font-size:19px;padding:14px 22px}
 #sp-home-questions select.sp-qta{width:100%;box-sizing:border-box}
 </style>
+
+<style id="pi-final-css">
+/* PI-FINAL (2026-12-06): finish-to-ten seam. The permanent install card is out;
+   install is our own framed pop-up (see pi-final-js), never a card on the page. */
+#naya-inst{display:none!important}
+/* ── Install App — Projects pop-up: our own frame, shows until installed, never after ── */
+#pi-inst-pop{position:fixed;left:50%;bottom:92px;transform:translate(-50%,18px);width:min(440px,calc(100vw - 20px));z-index:9990;opacity:0;pointer-events:none;transition:opacity .28s ease,transform .28s ease}
+#pi-inst-pop.pi-on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.pi-inst-card{display:flex;gap:12px;align-items:flex-start;background:linear-gradient(160deg,#1b1626,#100d18);border:1px solid rgba(212,160,23,.55);border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.65),0 0 0 1px rgba(0,0,0,.4);padding:16px}
+.pi-inst-gem{color:#d4a017;font-size:20px;line-height:1.2}
+.pi-inst-n{width:44px;height:44px;border-radius:50%;flex:0 0 auto;box-shadow:0 4px 14px rgba(0,0,0,.5)}
+.pi-inst-main{flex:1;min-width:0}
+.pi-inst-title{color:#fff;font-size:19px;font-weight:800;letter-spacing:.02em}
+.pi-inst-line{color:#e8e2f2;font-size:17px;line-height:1.45;margin-top:4px}
+.pi-inst-steps{color:#cfc6e4;font-size:17px;line-height:1.45;margin-top:8px}
+.pi-inst-go{background:linear-gradient(160deg,#3b2a63,#241a3f);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:10px 20px;font-size:17px;font-weight:800;cursor:pointer;white-space:nowrap}
+.pi-inst-x{background:transparent;color:#cfc6e4;border:1px solid rgba(255,255,255,.25);border-radius:999px;width:38px;height:38px;font-size:19px;line-height:1;cursor:pointer;flex:0 0 auto}
+/* ── Deck nav button text seats inside its button (item 7 census: BACK +2px, CLOSE +10px at 390) ── */
+#sp-deck-nav .sp-deck-btn{padding-left:6px;padding-right:6px}
+/* ── The block's date, seated in the full note view (census item 3): a centred
+   digit-tile line — every digit on its own raised tile, the block's own format.
+   All text 17px: no new sub-17 declarations from this seam. ── */
+.pi-nv-date{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px;padding:12px 12px 4px;font-size:17px;color:#f2ead8;letter-spacing:.02em;text-align:center}
+.pi-nv-date:empty{display:none}
+.pi-tile{display:inline-flex;align-items:center;justify-content:center;min-width:19px;height:25px;margin:0 1px;padding:0 2px;border-radius:5px;background:linear-gradient(165deg,#34343e,#121218);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(0,0,0,.65),0 2px 4px rgba(0,0,0,.45);font-size:17px;font-weight:600;color:#ffffff}
+/* the Post host board inside the Add board: a board on a board, compact */
+#pi-final-add .pi-post-host{margin-top:14px;padding:12px 14px}
+#pi-final-add .pi-post-host h2{font-size:19px;margin:0 0 4px}
+/* ── Add to this project board ── */
+.pi-add-doors{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 6px}
+.pi-add-doors .gr-btn{width:100%}
+.pi-add-panel{margin-top:10px}
+#pi-final-add .gr-board-sub{max-width:60ch}
+
+/* item 7, add-board state: the CLOSE deck button was flex-shrunk 4px under its text
+   (sw99/cw95 in the finish walk) — the label never wraps, the button never shrinks. */
+#sp-deck-nav .sp-deck-btn{white-space:nowrap;flex:0 0 auto}
+
+</style>
+<script id="pi-final-js">
+/* PI-FINAL (2026-12-06) — finish-to-ten seam. Appended only; the build above is untouched.
+   1) The permanent "Install Projects" card is OUT (Shawn's order).
+   2) Install is our own framed pop-up — "Install App — Projects" — shown until the citizen
+      installs, and NEVER after: the installed state is remembered (accepted prompt,
+      the appinstalled event, or running standalone all mark it, persisted in localStorage).
+   3) Question progress reads position first: "Question X of M · N answered".
+   4) Autosave: question answers save through the build's own SAVE ANSWER path as you type;
+      the note composer's draft is kept as you type and restored if you come back to it.
+   5) "Add to this project" board: Page · World · Smart Notes · Naya Notes · Post ·
+      Business Dashboard · Calendar — every door works through the build's own paths. */
+(function(){
+'use strict';
+function $(id){ return document.getElementById(id); }
+function visible(el){ return !!(el && el.getClientRects && el.getClientRects().length); }
+
+/* ── 1 · permanent install card out ─────────────────────────────── */
+function killCard(){ var el=$('naya-inst'); if(el && el.parentNode) el.parentNode.removeChild(el); }
+killCard();
+var ko=new MutationObserver(killCard);
+ko.observe(document.documentElement,{childList:true,subtree:true});
+setTimeout(function(){ ko.disconnect(); killCard(); },6000);
+
+/* ── 2 · Install App — Projects pop-up ──────────────────────────── */
+var LS_INST='naya-installed-projects';
+function isStandalone(){ try{ return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone===true; }catch(e){ return false; } }
+function instDone(){ if(isStandalone()) return true; try{ return localStorage.getItem(LS_INST)==='1'; }catch(e){ return false; } }
+var deferred=null, pop=null, popShown=false;
+function hidePop(){ if(pop) pop.classList.remove('pi-on'); }
+function markInstalled(){ try{ localStorage.setItem(LS_INST,'1'); }catch(e){} hidePop(); }
+window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); deferred=e; maybeShowPop(); });
+window.addEventListener('appinstalled', markInstalled);
+function buildPop(){
+  if(pop) return pop;
+  pop=document.createElement('div');
+  pop.id='pi-inst-pop';
+  pop.setAttribute('role','dialog');
+  pop.setAttribute('aria-label','Install App — Projects');
+  var brandImg=document.querySelector('.naya-brand-img');
+  var nSeat= brandImg && brandImg.getAttribute('src')
+    ? '<img class="pi-inst-n" src="'+brandImg.getAttribute('src')+'" alt="" aria-hidden="true">'
+    : '<span class="pi-inst-gem" aria-hidden="true">&#9670;</span>';
+  pop.innerHTML='<div class="pi-inst-card">'
+    + nSeat
+    +'<div class="pi-inst-main"><div class="pi-inst-title">Install App — Projects</div>'
+    +'<div class="pi-inst-line">Put Projects on your home screen — one tap away. Once it is installed, this never pops up again.</div>'
+    +'<div class="pi-inst-steps" hidden>Open your browser menu and tap <b>Install app</b> or <b>Add to Home Screen</b> — Projects lands on your home screen, and this pop-up is done for good.</div></div>'
+    +'<button type="button" class="pi-inst-go">Install</button>'
+    +'<button type="button" class="pi-inst-x" aria-label="Not now">&times;</button></div>';
+  document.body.appendChild(pop);
+  pop.querySelector('.pi-inst-go').addEventListener('click', function(){
+    if(deferred){
+      var d=deferred; deferred=null;
+      d.prompt();
+      d.userChoice.then(function(c){ if(c && c.outcome==='accepted') markInstalled(); else hidePop(); });
+    } else {
+      var st=pop.querySelector('.pi-inst-steps'); if(st) st.hidden=false;
+    }
+  });
+  pop.querySelector('.pi-inst-x').addEventListener('click', hidePop);
+  return pop;
+}
+function maybeShowPop(){
+  if(instDone() || popShown) return;
+  buildPop(); pop.classList.add('pi-on'); popShown=true;
+}
+if(!instDone()) setTimeout(maybeShowPop, 2200);
+
+/* ── 3 · question progress: position first, answered kept honest ── */
+function updProg(){
+  var pe=$('sp-fix7-progress'), ce=$('sp-fix7-count');
+  if(!pe && !ce) return;
+  /* total + count from the questions board's own counter (never rewritten here);
+     answered is re-derived from the ANSWERED chips when every question is rendered,
+     because the board's counter lags the device-save path. */
+  var qc=$('sp-q-count');
+  var src=(qc && qc.textContent) || '';
+  var m=src.match(/(\d+)\s*of\s*(\d+)/);
+  var total=m ? +m[2] : 13;
+  var answered=m ? +m[1] : 0;
+  var blocks=document.querySelectorAll('.sp-qblock');
+  var chips=0, cur=null;
+  for(var i=0;i<blocks.length;i++){
+    if(blocks[i].textContent.indexOf('ANSWERED ✓')>-1) chips++;
+    if(visible(blocks[i])){
+      var t=blocks[i].textContent.replace(/\s+/g,' ');
+      var mm=t.match(/(\d+)\.\s/);
+      if(mm) cur=+mm[1];
+    }
+  }
+  if(chips>answered) answered=chips;
+  var txt= cur ? ('Question '+cur+' of '+total+' · '+answered+' answered')
+               : (answered+' of '+total+' answered');
+  if(pe && pe.textContent!==txt) pe.textContent=txt;
+  if(ce && ce.textContent!==txt) ce.textContent=txt;
+}
+/* ── 8) The block's own date, seated in the full note view (census item 3) ──
+   The view shipped with no date seat at all. The seam seats the intelligent
+   block's digit-tile date line at the top of the board body, fed from the
+   note's own created_at through the build's own read path (window.get).
+   No date is ever invented: if the note can't be read back, the line stays
+   empty and hidden. */
+var nvDateEl=null;
+function tileDateHTML(d){
+  var days=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  var months=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var h=d.getHours(), ap=h>=12?'PM':'AM'; h=h%12; if(h===0) h=12;
+  var mins=('0'+d.getMinutes()).slice(-2);
+  var s=days[d.getDay()]+', '+months[d.getMonth()]+' '+d.getDate()+', '+d.getFullYear()+' · '+h+':'+mins+' '+ap;
+  return s.replace(/[0-9]/g, function(ch){ return '<span class="pi-tile">'+ch+'</span>'; });
+}
+function seatNoteDate(){
+  var view=$('sp-note-view'); if(!view || view.hidden) return;
+  var body=view.querySelector('.gboard-body'); if(!body) return;
+  if(!nvDateEl || !nvDateEl.isConnected){
+    nvDateEl=document.createElement('div');
+    nvDateEl.className='pi-nv-date'; nvDateEl.id='pi-nv-date';
+    body.insertBefore(nvDateEl, body.firstChild);
+  }
+  var titleEl=$('sp-nv-title');
+  var title=titleEl ? titleEl.textContent.trim() : '';
+  if(!title || nvDateEl.getAttribute('data-for')===title) return;
+  nvDateEl.setAttribute('data-for', title);
+  nvDateEl.innerHTML='';
+  /* the build's own read helper is closure-private (probed: window.get is
+     undefined), so the seam reads through the same public REST the page is
+     configured with — base + anon key lifted from the page's own config. */
+  var cfg=findSb(); if(!cfg) return;
+  var a=aliasNow();
+  var url=cfg.base+'/naya_notes?select=created_at,title&order=created_at.desc&limit=50'+(a ? '&owner_alias=eq.'+encodeURIComponent(a) : '');
+  fetch(url, {headers:{apikey:cfg.key, Authorization:'Bearer '+cfg.key}})
+  .then(function(r){ return r.json(); })
+  .then(function(rows){
+    if(!rows || !rows.length || nvDateEl.getAttribute('data-for')!==title) return;
+    var hit=null;
+    for(var i=0;i<rows.length;i++){ if((rows[i].title||'').trim()===title){ hit=rows[i]; break; } }
+    if(!hit || !hit.created_at) return;
+    nvDateEl.innerHTML=tileDateHTML(new Date(hit.created_at));
+  }).catch(function(){});
+}
+var sbCfg=null;
+function findSb(){
+  if(sbCfg) return sbCfg;
+  var scripts=document.querySelectorAll('script');
+  for(var i=0;i<scripts.length;i++){
+    var t=scripts[i].textContent||'';
+    var b=t.match(/SB='(https:[^']+)'/);
+    var k=t.match(/ANON='(eyJ[^']+)'/);
+    if(b && k){ sbCfg={base:b[1], key:k[1]}; return sbCfg; }
+  }
+  return null;
+}
+setInterval(function(){ updProg(); seatNoteDate(); }, 700);
+
+/* ── 4 · autosave ───────────────────────────────────────────────── */
+document.addEventListener('input', function(e){
+  var t=e.target; if(!t) return;
+  /* question answers: save through the build's own SAVE ANSWER button */
+  if(t.closest){
+    var qb=t.closest('.sp-qblock');
+    if(qb && (t.tagName==='TEXTAREA' || t.tagName==='INPUT')){
+      clearTimeout(t._piAutoT);
+      t._piAutoT=setTimeout(function(){
+        if(!t.value || !t.value.trim()) return;
+        if(t.dataset.piSaved===t.value) return;
+        var btns=qb.querySelectorAll('button'), btn=null;
+        for(var i=0;i<btns.length;i++){ if(/SAVE ANSWER/i.test(btns[i].textContent)){ btn=btns[i]; break; } }
+        if(btn){ t.dataset.piSaved=t.value; btn.click(); }
+      }, 900);
+    }
+  }
+  /* note composer draft: kept as you type */
+  if(t.id && t.id.indexOf('sp-nc-')===0){
+    clearTimeout(window._piNcT);
+    window._piNcT=setTimeout(saveDraft, 500);
+  }
+}, true);
+var NC_IDS=['sp-nc-title','sp-nc-nutshell','sp-nc-body'];
+function saveDraft(){
+  var d={}, any=false;
+  NC_IDS.forEach(function(id){ var el=$(id); if(el){ d[id]=el.value; if(el.value) any=true; } });
+  var st=$('sp-nc-states'); if(st) d['sp-nc-states']=st.value;
+  try{ if(any) localStorage.setItem('pi-nc-draft-v1', JSON.stringify(d)); }catch(e){}
+}
+function restoreDraft(){
+  var raw=null; try{ raw=localStorage.getItem('pi-nc-draft-v1'); }catch(e){}
+  if(!raw) return;
+  var d; try{ d=JSON.parse(raw); }catch(e){ return; }
+  NC_IDS.forEach(function(id){
+    var el=$(id);
+    if(el && !el.value && d[id]){ el.value=d[id]; el.dispatchEvent(new Event('input',{bubbles:true})); }
+  });
+}
+var ncWasOpen=false;
+setInterval(function(){
+  var open=visible($('sp-nc-save'));
+  if(open && !ncWasOpen) restoreDraft();
+  if(!open && ncWasOpen){
+    /* composer closed: if it closed by saving, the status said so and fields clear — drop the draft */
+    var nut=$('sp-nc-nutshell');
+    if(nut && !nut.value){ try{ localStorage.removeItem('pi-nc-draft-v1'); }catch(e){} }
+  }
+  ncWasOpen=open;
+}, 800);
+
+/* ── 5 · Add to this project ────────────────────────────────────── */
+function boardOf(el){ while(el && el.tagName!=='SECTION') el=el.parentElement; return el; }
+function goBoard(el){
+  if(!el) return;
+  if(window.spDeckShowEl && window.spDeckShowEl(el)) return;
+  /* the deck's registry is closed over — for a board it does not hold (this seam's own),
+     seat it directly: it takes .sp-on, its siblings give it up. The deck's own NEXT
+     re-seats from its index afterwards, so navigation stays consistent. */
+  var frames=document.querySelectorAll('#pj-project>.sp-deck-frame');
+  var found=false;
+  for(var i=0;i<frames.length;i++){
+    if(frames[i]===el){ el.classList.add('sp-on'); found=true; }
+    else frames[i].classList.remove('sp-on');
+  }
+  if(!found) el.scrollIntoView({behavior:'smooth', block:'start'});
+}
+function aliasNow(){
+  try{
+    var q=new URLSearchParams(location.search).get('me');
+    if(q) return q;
+    return localStorage.getItem('nayanet_smart_name') || '';
+  }catch(e){ return ''; }
+}
+var addDone=false;
+function insertAddBoard(){
+  if(addDone) return;
+  var urlIn=$('pj-url'); if(!urlIn) return;
+  var linksSec=boardOf(urlIn); if(!linksSec || !linksSec.parentNode) return;
+  addDone=true;
+  var sec=document.createElement('section');
+  sec.className='gr-board sp-deck-frame'; sec.id='pi-final-add';
+  sec.style.setProperty('--sc','#2fe89e');
+  sec.innerHTML='<div class="gr-board-cover"><div class="gr-board-num" aria-hidden="true"><span class="orb" data-orb="add" style="--s:42px" aria-hidden="true"></span></div>'
+    +'<h2>Add to this project</h2>'
+    +'<p class="gr-board-sub">One tap adds it — and once it is added, this project keeps receiving it. Everything you add gathers here, in one place.</p></div>'
+    +'<div class="gr-board-body">'
+    +'<div class="pi-add-doors">'
+    +'<button type="button" class="gr-btn" data-door="page">+ PAGE</button>'
+    +'<button type="button" class="gr-btn" data-door="world">+ WORLD</button>'
+    +'<button type="button" class="gr-btn" data-door="smart">+ SMART NOTES</button>'
+    +'<button type="button" class="gr-btn" data-door="naya">+ NAYA NOTE</button>'
+    +'<button type="button" class="gr-btn" data-door="post">+ POST</button>'
+    +'<button type="button" class="gr-btn" data-door="dash">+ BUSINESS DASHBOARD</button>'
+    +'<button type="button" class="gr-btn" data-door="cal">+ CALENDAR</button>'
+    +'</div>'
+    +'<div class="pi-add-panel" id="pi-add-page-panel" hidden>'
+    +'<div class="pj-addrow"><input class="gr-input" id="pi-add-page-name" type="text" maxlength="300" placeholder="Name the page…">'
+    +'<input class="gr-input" id="pi-add-page-url" type="url" placeholder="Its address — https://…">'
+    +'<button type="button" class="gr-btn" id="pi-add-page-go">ADD PAGE</button></div>'
+    +'</div>'
+    +'<p class="gr-status" id="pi-add-status" aria-live="polite"></p>'
+    /* the Post host: a real board named Post, so the build's own note machinery
+       (which names a note for the board that asked) files posts as [Post]. */
+    +'<section class="gr-board pi-post-host" style="--sc:#e84fff"><h2>Post</h2>'
+    +'<div class="gr-board-body"><p class="gr-note">A post for this project — written on the same board as every note, filed under Post.</p></div></section>'
+    +'</div>';
+  linksSec.parentNode.insertBefore(sec, linksSec);
+  var status=$('pi-add-status');
+  function say(msg){ if(status) status.textContent=msg; }
+  function fileLink(url, label){
+    var u=$('pj-url'), l=$('pj-url-label'), b=$('pj-url-btn');
+    if(!u || !b){ say('The Links board is not ready yet — try again in a moment.'); return false; }
+    goBoard(boardOf(u));
+    u.value=url; if(l) l.value=label;
+    var stEl=$('pj-links-status');
+    var st0=stEl ? stEl.textContent : '';
+    b.click();
+    /* The build confirms a filed link in its own status line and its list. A
+       click that lands before the build's project state has loaded throws
+       inside the build's handler and files NOTHING — while an optimistic
+       "added" here would be a lie. So: keep clicking the build's own button
+       until the build itself confirms, and only then say so. */
+    var tries=0;
+    (function confirm(){
+      var st=$('pj-links-status');
+      var list=$('pj-smartlinks');
+      var seen=(list && label && list.textContent.indexOf(label)>=0) || (st && st.textContent==='Link added.' && st.textContent!==st0);
+      if(seen){ say(label+' added — it sits in the Links board, and this project keeps it from here on.'); return; }
+      if(++tries<=8){ setTimeout(function(){ u.value=url; if(l) l.value=label; b.click(); confirm(); }, 2000); }
+      else say('That did not save — the Links board never confirmed it. Nothing was filed; try again in a moment.');
+    })();
+    return true;
+  }
+  function notesSec(){ var st=$('pj-notes-status'); return st ? boardOf(st) : null; }
+  /* the build seats each board's own note button as its boards render — a door
+     tapped in the first seconds can arrive before its button does. Retry for a
+     few seconds through the build's own button, never a substitute path. */
+  function clickNoteBtnWhenReady(findBtn, warmMsg){
+    var tries=0;
+    (function attempt(){
+      var b=findBtn();
+      if(b){ b.click(); return; }
+      if(++tries<=12) setTimeout(attempt, 400);
+      else say(warmMsg);
+    })();
+  }
+  sec.addEventListener('click', function(e){
+    var btn=e.target.closest ? e.target.closest('[data-door]') : null;
+    if(!btn) return;
+    var door=btn.getAttribute('data-door'), a=aliasNow();
+    if(door==='page'){ var p=$('pi-add-page-panel'); if(p) p.hidden=!p.hidden; var n=$('pi-add-page-name'); if(n && !p.hidden) n.focus(); }
+    if(door==='world'){ goBoard(linksSec); var w=$('pj-world'); if(w) w.focus(); say('Paste the world\u2019s address in the Links board — CONNECT A WORLD joins this project to it.'); }
+    if(door==='smart'){ goBoard(notesSec()); say('Bring in your notes — tap FILE HERE on any note and it files into this project.'); }
+    if(door==='naya'){ goBoard(notesSec()); clickNoteBtnWhenReady(function(){ var ns=notesSec(); return ns ? ns.querySelector('.sp-note-btn') : null; }, 'The Notes board is still opening — tap + MAKE A NOTE ON THIS BOARD there.'); }
+    if(door==='post'){ clickNoteBtnWhenReady(function(){ return sec.querySelector('.pi-post-host .sp-note-btn'); }, 'The Post board is still warming up — give it a second and tap POST again.'); }
+    if(door==='dash'){ var du='https://dashboard.nayanet.app/'+(a||''); if(fileLink(du,'Business Dashboard')){ window.open(du,'_blank'); } }
+    if(door==='cal'){ var cu='https://calendar.nayanet.app/'+(a||''); if(fileLink(cu,'Calendar')){ window.open(cu,'_blank'); } }
+  });
+  var go=$('pi-add-page-go');
+  if(go) go.addEventListener('click', function(){
+    var name=($('pi-add-page-name').value||'').trim();
+    var url=($('pi-add-page-url').value||'').trim();
+    if(!url){ say('Give the page its address first — every page in this project carries its own address.'); return; }
+    fileLink(url, name ? ('Page — '+name) : 'Page');
+  });
+  /* entry button on the heart board, so the doors are one tap from the project home */
+  var secs=document.querySelectorAll('section.gr-board'), heart=null;
+  for(var i=0;i<secs.length;i++){ var h=secs[i].querySelector('h2'); if(h && /heart of this project/i.test(h.textContent)){ heart=secs[i]; break; } }
+  if(heart){
+    var body=heart.querySelector('.gr-board-body') || heart;
+    var eb=document.createElement('button');
+    eb.type='button'; eb.className='gr-btn'; eb.textContent='+ ADD TO THIS PROJECT';
+    eb.style.marginTop='10px';
+    eb.addEventListener('click', function(){ goBoard(sec); });
+    body.appendChild(eb);
+  }
+}
+var amo=new MutationObserver(insertAddBoard);
+amo.observe(document.documentElement,{childList:true,subtree:true});
+insertAddBoard();
+})();
+
+</script>
 </body>
 </html>
 
@@ -6191,3 +7230,18 @@ body.sp-deck-on #top.gr-stage{padding-top:8px!important}
   }
 })();
 </script>
+
+<!-- PI-FIX34 seam (appended, wins by order) -->
+<style id="pi-fix34-css">
+/* PI-FIX34 — the "+ MAKE A NOTE ON THIS BOARD" pill (.sp-note-btn) clipped at 390.
+   Measured on the staged bytes (Chromium, project d90fa7da…, 390px): the pill's box
+   already sits exactly inside its board (btn right 341 = board inner right 341), but
+   the label is 319px of nowrap text in a 238px text area (17px, weight 800,
+   letter-spacing .1em, padding 13px 26px; btn scrollW 345 vs clientW 290), so the
+   board cut the label mid-word ("…ON THIS BOA"). Fix, this pill only: the label
+   wraps inside the pill's own width instead of running off — same pill, same words,
+   same 17px — and the side padding tightens to 14px so the wrapped lines sit
+   centred with air. At widths where the label fits on one line, it stays one line.
+   Nothing else changes. */
+.sp-note-btn{white-space:normal !important;line-height:1.3;padding-left:14px;padding-right:14px}
+</style>
