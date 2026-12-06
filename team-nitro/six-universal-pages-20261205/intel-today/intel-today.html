@@ -5265,7 +5265,11 @@ rule (0-2-0) outranked .r51-door's absolute seat (0-1-0) and dropped the door to
    (2) the blocktop grid rule below is the one-post shell's own rule — it
    re-asserts grid over clone.css's final display:none — but it needs the
    #op-feed ancestor this page did not have, so at 390 the headline fell
-   back to a centred full-width flex seat instead of the live block's. */
+   back to a centred full-width flex seat instead of the live block's.
+   The deck covers ride the same seat: .it-cover is full-bleed (no 860px
+   cap) and the deck has no side margin, so a cover article lands at the
+   reference's own x (its margin:6px seat) instead of being pushed right
+   by a centred 860px button box. */
 html,body{overflow-x:hidden}
 body{margin:0;padding:0;background:#030304;color:#fff;font-family:Marcellus,serif}
 #op-feed .intel-board .ib-blocktop{display:grid!important}
@@ -5286,8 +5290,8 @@ body{margin:0;padding:0;background:#030304;color:#fff;font-family:Marcellus,seri
 .it-dayboard .it-sub{font-size:19px;color:#fff;margin:0 0 10px}
 .it-dayboard .it-count{font-size:17px;color:#fff}
 /* — The deck: pages behind pages — */
-.it-deck{position:relative;min-height:480px;margin:26px 4px 8px}
-.it-cover{position:absolute;inset:0;margin:0 auto;max-width:860px;width:100%;text-align:left;background:none;border:none;padding:0;cursor:pointer;transition:transform .45s ease,opacity .45s ease}
+.it-deck{position:relative;min-height:480px;margin:26px 0 8px}
+.it-cover{position:absolute;inset:0;margin:0 auto;max-width:none;width:100%;text-align:left;background:none;border:none;padding:0;cursor:pointer;transition:transform .45s ease,opacity .45s ease}
 .it-cover .intel-board{pointer-events:none;height:100%;overflow:hidden}
 .it-cover[data-pos="0"]{transform:translateY(0) scale(1);z-index:3;opacity:1}
 .it-cover[data-pos="1"]{transform:translateY(18px) scale(.965);z-index:2;opacity:.75}
