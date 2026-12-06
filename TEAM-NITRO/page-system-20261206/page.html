@@ -1577,6 +1577,25 @@ body:not(.member-signed-in) .up-tool{/* viewer still sees the square — for the
 .up-radio-row{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}
 .up-fs{position:fixed;inset:0;z-index:70;display:grid;place-items:stretch;background:#02030a;padding:0}
 #upPop [hidden],#upLib [hidden],#upSet [hidden],#upTravelPop [hidden]{display:none !important}
+/* THE GROUND — Shawn's ruling (2026-12-06 ~13:55 MST): take the flow and
+   make it ten-star. A deep blue energy runs gently behind the boards —
+   raised depth, real-machine realism, and SUBTLE: felt, never stared at.
+   The boards and their content keep the eye; the ground only breathes. */
+#screen-page .panel-body{
+  background:
+    radial-gradient(120% 60% at 50% -10%, rgba(15,82,186,.30), rgba(15,82,186,0) 60%),
+    radial-gradient(90% 50% at 85% 30%, rgba(59,74,143,.22), rgba(59,74,143,0) 65%),
+    radial-gradient(100% 55% at 12% 68%, rgba(15,82,186,.17), rgba(15,82,186,0) 62%),
+    radial-gradient(70% 40% at 50% 115%, rgba(142,36,170,.10), rgba(142,36,170,0) 60%),
+    linear-gradient(180deg,#070a18 0%,#05060d 45%,#04050a 100%);
+  background-size:180% 180%,160% 160%,170% 170%,150% 150%,100% 100%;
+  animation:upFlow 34s ease-in-out infinite alternate;
+}
+@keyframes upFlow{
+  from{ background-position:50% 0%,85% 30%,12% 68%,50% 100%,0 0; }
+  to{ background-position:42% 12%,78% 42%,20% 56%,56% 92%,0 0; }
+}
+@media (prefers-reduced-motion: reduce){ #screen-page .panel-body{ animation:none; } }
 .up-travel{max-width:1500px;margin:0 auto 18px;text-align:center}
 .up-travel-label{color:#fff;font-size:17px;letter-spacing:.14em;font-weight:600;margin-bottom:10px}
 .up-travel-btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
@@ -1604,6 +1623,50 @@ body:not(.member-signed-in) .up-plusrow,body:not(.member-signed-in) .up-endadd{d
   #screen-page .up-board .ib-n{width:48px;height:48px}
   #screen-page .up-board .ib-n img{width:48px;height:48px}
   .up-lib-grid{grid-template-columns:1fr}
+}
+
+/* ============ FIX ROUND — the independent checker's verdict, 2026-12-06 ============ */
+/* D3: the base leaves #screen-slide displayed while inactive — a dead strip
+   of the deck sat on every screen as a lined lozenge. Inactive screens are
+   gone, full stop. */
+#screen-cover:not(.active),#screen-slide:not(.active){display:none !important}
+/* D1+D2: the headline (presenter stack + travel bar) shows on entry, then
+   folds away and the boards go full screen. The daybar stays as the standing
+   compact corner bar; tapping it brings the stack back. */
+#screen-page .up-present,#screen-page .up-travel{max-height:360px;transition:max-height .9s ease,opacity .7s ease,padding .9s ease,margin .9s ease;overflow:hidden}
+#screen-page .up-wrap.head-folded .up-present,#screen-page .up-wrap.head-folded .up-travel{max-height:0;opacity:0;padding-top:0;padding-bottom:0;margin-top:0;margin-bottom:0;pointer-events:none}
+#screen-page .up-wrap.head-gone .up-present,#screen-page .up-wrap.head-gone .up-travel{display:none}
+/* D4: the EQ stands beside the chapter title, never clipped. */
+.up-station-row{display:flex;align-items:center;justify-content:center;gap:12px}
+.up-station-row .hero-eq{position:static;flex:none;margin:0}
+/* D10: the viewer's corner square is an expand seat, not the owner's tool. */
+#screen-page .up-expand{position:absolute;top:8px;right:8px;z-index:6;width:44px;height:44px;min-height:44px;padding:0;flex:none;display:grid;place-items:center;border-radius:50%;cursor:pointer;border:none;background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.32),transparent 48%),radial-gradient(circle at 32% 26%,#454c66,#101018 58%,#050508);box-shadow:0 6px 16px rgba(0,0,0,.65),0 0 14px rgba(255,255,255,.18),inset 0 2px 3px rgba(255,255,255,.55),inset 0 -7px 12px rgba(0,0,0,.75);transition:transform .18s ease,filter .18s ease}
+#screen-page .up-expand:hover{transform:scale(1.07);filter:brightness(1.2)}
+.up-fs .up-expand{display:none}
+.up-fs-top{justify-content:space-between;align-items:center}
+.up-fs-count{color:#fff;font-size:17px;letter-spacing:.12em}
+/* D7+D8+D9: my panels take the family's woven graphite dress, keep room to
+   scroll, seat the picture picker in a tidy grid, and dress every control —
+   no native chrome. */
+#upPop .innov-pop-card,#upLib .innov-pop-card,#upSet .innov-pop-card,#upTravelPop .innov-pop-card{max-height:92dvh;background:linear-gradient(160deg,rgba(255,255,255,.06),transparent 30%),repeating-linear-gradient(93deg,#17141d 0 2px,#100d15 2px 5px),linear-gradient(135deg,#17171f,#0a0a10);border:2px solid rgba(255,255,255,.30);border-radius:22px;box-shadow:0 0 0 1px rgba(0,0,0,.85),0 24px 60px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.16)}
+.up-thumbs{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 4px}
+.up-thumbs img{width:56px;height:56px;border-radius:50%;object-fit:cover;cursor:pointer;border:2px solid rgba(255,255,255,.35);flex:none;background:#000}
+.up-thumbs img.sel{border-color:#fff;box-shadow:0 0 0 3px rgba(87,182,255,.35),0 0 16px rgba(87,182,255,.45)}
+.up-filebtn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:999px;border:1.5px solid rgba(255,255,255,.45);background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.20),transparent 55%),linear-gradient(180deg,#1b1b26,#0a0a10);color:#fff;font-size:17px;cursor:pointer;overflow:hidden}
+.up-filebtn input[type="file"]{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:0;width:100%}
+.innov-row select{appearance:none;-webkit-appearance:none;background:#050607 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center/16px;border:1.5px solid rgba(255,255,255,.35);border-radius:12px;color:#fff;font-size:17px;padding:10px 38px 10px 12px;width:100%;box-sizing:border-box}
+#upSetHeadline{appearance:none;-webkit-appearance:none;width:48px;height:27px;border-radius:999px;background:#26262f;border:1.5px solid rgba(255,255,255,.45);position:relative;cursor:pointer;vertical-align:-8px;transition:background .18s ease;padding:0}
+#upSetHeadline::after{content:"";position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .18s ease;box-shadow:0 2px 6px rgba(0,0,0,.5)}
+#upSetHeadline:checked{background:#8e24aa}
+#upSetHeadline:checked::after{left:23px}
+@media(max-width:900px){
+  .up-present{gap:8px;margin-bottom:12px}
+  .up-ownpill{padding:8px 16px;min-height:40px}
+  .up-travel{margin-bottom:12px}
+  .up-travel-label{margin-bottom:8px}
+  .up-travel-btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .up-travel-btns .naya-btn{min-width:0;padding-left:2px;padding-right:2px;letter-spacing:0;white-space:nowrap;overflow:hidden}
+  .up-travel-btns .naya-btn{padding:8px 10px;min-height:40px}
 }
 
 </style>
@@ -1693,8 +1756,7 @@ body:not(.member-signed-in) .up-plusrow,body:not(.member-signed-in) .up-endadd{d
         <div class="up-wrap">
           <div class="up-present">
             <div class="onair"><span class="onair-dot"></span><span id="upPresenter">NAYA PRESENTS</span></div>
-            <div class="hero-eq" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
-            <div class="station" id="upStation">THE STORY OF NAYA</div>
+            <div class="up-station-row"><div class="station" id="upStation">THE STORY OF NAYA</div><div class="hero-eq" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div></div>
             <button class="naya-btn naya-btn--secondary up-ownpill" id="upOwnToggle" type="button">Owner</button>
             <button class="naya-btn naya-btn--secondary up-ownpill" id="upSetBtn" type="button">Page settings</button>
           </div>
@@ -1712,8 +1774,8 @@ body:not(.member-signed-in) .up-plusrow,body:not(.member-signed-in) .up-endadd{d
         </div>
       </div>
       <div class="floatnav">
-        <button class="naya-btn naya-btn--secondary" id="btnBackPage" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.5 4.5 7 12l7.5 7.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 4.5 12 12l7.5 7.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity=".5"/></svg></button>
-        <button class="naya-btn naya-btn--secondary" id="btnFwdPage" aria-label="Forward"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9.5 4.5 17 12l-7.5 7.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.5 4.5 12 12l-7.5 7.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity=".5"/></svg></button>
+        <button class="naya-btn naya-btn--secondary up-back" id="btnBackPage" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.5 4.5 7 12l7.5 7.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 4.5 12 12l7.5 7.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity=".5"/></svg></button>
+        <button class="naya-btn naya-btn--secondary up-fwd" id="btnFwdPage" aria-label="Forward"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9.5 4.5 17 12l-7.5 7.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.5 4.5 12 12l-7.5 7.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity=".5"/></svg></button>
       </div>
     </section>
 
@@ -1730,7 +1792,7 @@ body:not(.member-signed-in) .up-plusrow,body:not(.member-signed-in) .up-endadd{d
       <button class="naya-btn" id="upPopSeatImg" type="button">Add image at the N</button>
     </div>
     <div class="innov-row" id="upPopImgRow" hidden>
-      <label>Upload an image<input type="file" id="upPopFile" accept="image/*" /></label>
+      <label class="up-filebtn">Upload an image<input type="file" id="upPopFile" accept="image/*" /></label>
       <label>Or choose from the library<select id="upPopLib"></select></label>
       <button class="naya-btn" id="upPopImgGo" type="button">Use this image</button>
     </div>
@@ -1784,7 +1846,7 @@ body:not(.member-signed-in) .up-plusrow,body:not(.member-signed-in) .up-endadd{d
     <div class="innov-row">
       <label>Your profile picture — top-left corner</label>
       <div class="up-thumbs" id="upSetProfileThumbs"></div>
-      <label>Or upload your own<input type="file" id="upSetProfileFile" accept="image/*" /></label>
+      <label class="up-filebtn">Upload your own picture<input type="file" id="upSetProfileFile" accept="image/*" /></label>
     </div>
     <div class="innov-row">
       <label>Top-right corner mark</label>
@@ -1794,7 +1856,7 @@ body:not(.member-signed-in) .up-plusrow,body:not(.member-signed-in) .up-endadd{d
         <button class="naya-btn naya-btn--secondary" id="upMarkOwn" type="button">My own picture</button>
       </div>
       <div class="up-thumbs" id="upSetMarkThumbs" hidden></div>
-      <label id="upMarkOwnRow" hidden>Upload your picture or logo<input type="file" id="upSetMarkFile" accept="image/*" /></label>
+      <label id="upMarkOwnRow" class="up-filebtn" hidden>Upload your picture or logo<input type="file" id="upSetMarkFile" accept="image/*" /></label>
     </div>
     <div class="up-pop-quiet">
       <button class="naya-btn naya-btn--secondary" id="upSetReset" type="button">Restore the Story seed</button>
@@ -1827,7 +1889,7 @@ body:not(.member-signed-in) .up-plusrow,body:not(.member-signed-in) .up-endadd{d
 
 <div id="upFs" class="up-fs" hidden>
   <div class="up-fs-card">
-    <div class="up-fs-top"><button class="depth-x" id="upFsClose" type="button" aria-label="Close full screen">×</button></div>
+    <div class="up-fs-top"><span class="up-fs-count" id="upFsCount"></span><button class="depth-x" id="upFsClose" type="button" aria-label="Close full screen">×</button></div>
     <div class="up-fs-body" id="upFsBody"></div>
   </div>
 </div>
@@ -5049,7 +5111,7 @@ function boardHTML(b, seat, color){
           : '<button class="ib-n up-n" type="button" aria-label="The N — tap for the next screen"><img src="' + escA(EMBED.ball) + '" alt="The red N"></button>');
   }
   return '<div class="ib-layer up-board" data-type="' + b.type + '" style="--lc:' + color + '"><div class="ib-layer-body">' + inner + '</div>'
-    + '<button class="up-tool" type="button" aria-label="Change this board">' + FS_SVG + '</button></div>';
+    + '<button class="' + (state.owner ? 'up-tool' : 'up-expand fs-btn') + '" type="button" aria-label="' + (state.owner ? 'Change this board' : 'Open full screen') + '">' + FS_SVG + '</button></div>';
 }
 function render(){
   var host = $('upRows'); if (!host) return;
@@ -5082,8 +5144,39 @@ function rightSlot(){
 function applyBar(){
   if (!$('screen-page') || !$('screen-page').classList.contains('active')) return;
   setBar(state.title, leftSlot(), rightSlot());
-  if (state.headlineOn){ unfoldBar(); scheduleFold(); }
-  else { clearTimeout(barTimer); daybarEl().classList.add('folded'); }
+  /* The daybar is the page's standing compact corner bar — profile LEFT,
+     logo RIGHT — and it stays. The HEADLINE is the presenter stack: it
+     shows on entry, then folds away and the boards go full screen.
+     Tapping the daybar brings the stack back. */
+  clearTimeout(barTimer); unfoldBar();
+  if (state.headlineOn){ unfoldHead(); } else { foldHead(); }
+}
+var headTimer = null, goneTimer = null;
+function headWrap(){ return document.querySelector('#screen-page .up-wrap'); }
+function foldHead(){
+  var w = headWrap(); if (!w) return;
+  w.classList.add('head-folded');
+  clearTimeout(goneTimer);
+  goneTimer = setTimeout(function(){ if (w.classList.contains('head-folded')) w.classList.add('head-gone'); }, 980);
+}
+function unfoldHead(){
+  var w = headWrap(); if (!w) return;
+  clearTimeout(goneTimer);
+  w.classList.remove('head-gone');
+  requestAnimationFrame(function(){ w.classList.remove('head-folded'); });
+  scheduleHeadFold();
+}
+var foldArmPending = false;
+function scheduleHeadFold(){
+  clearTimeout(headTimer);
+  if (!(state && state.headlineOn)) return;
+  /* the fold clock starts when the page is truly up (load), not at parse —
+     the headline is seen on entry, then folds */
+  if (document.readyState !== 'complete'){
+    if (!foldArmPending){ foldArmPending = true; window.addEventListener('load', function(){ foldArmPending = false; scheduleHeadFold(); }); }
+    return;
+  }
+  headTimer = setTimeout(foldHead, 6000);
 }
 /* ---------- a created page travels (Shawn's ruling, 2026-12-06 ~13:31 MST):
    share as a post · send as mail · link to a world · show in the sidebar.
@@ -5100,6 +5193,7 @@ function applyTravel(){
 }
 var trFace = null;
 function openTravel(face){
+  clearTimeout(headTimer);
   trFace = face;
   $('upTrCard').innerHTML = '<div class="b-script">' + escTx(state.title || 'My Page') + '</div><p>' + escTx(state.alias || 'NAYA') + ' presents · page.nayanet.app</p>';
   $('upTrMailRow').hidden = face !== 'mail';
@@ -5111,11 +5205,11 @@ function openTravel(face){
   if (face === 'world'){ $('upTrTitle').textContent = 'Link to a world'; $('upTrIntro').textContent = 'Attach this page to one of your worlds, so it lives where that world lives.'; }
   $('upTravelPop').hidden = false;
 }
-function closeTravel(){ $('upTravelPop').hidden = true; }
+function closeTravel(){ $('upTravelPop').hidden = true; scheduleHeadFold(); }
 
 function applyOwner(){
   document.body.classList.toggle('member-signed-in', !!state.owner);
-  var t = $('upOwnToggle'); if (t) t.textContent = state.owner ? 'Owner' : 'Viewer';
+  var t = $('upOwnToggle'); if (t) t.textContent = state.owner ? 'OWNER' : 'VIEWER';
   var sb = $('upSetBtn'); if (sb) sb.style.display = state.owner ? '' : 'none';
 }
 
@@ -5138,14 +5232,18 @@ function advance(){ goRow(curRow + 1); }
 
 /* ---------- full screen (the viewer's corner square) ---------- */
 function openFs(boardEl){
+  clearTimeout(headTimer);
   var body = $('upFsBody'); if (!body) return;
   var clone = boardEl.cloneNode(true);
-  var tool = clone.querySelector('.up-tool'); if (tool) tool.remove();
+  var tool = clone.querySelector('.up-tool, .up-expand'); if (tool) tool.remove();
   var n = clone.querySelector('.up-n'); if (n) n.style.pointerEvents = 'none';
   body.innerHTML = ''; body.appendChild(clone);
+  var all = document.querySelectorAll('#upRows .up-board');
+  var idx = Array.prototype.indexOf.call(all, boardEl);
+  var c = $('upFsCount'); if (c) c.textContent = 'Board ' + (idx + 1) + ' of ' + all.length;
   $('upFs').hidden = false;
 }
-function closeFs(){ $('upFs').hidden = true; $('upFsBody').innerHTML = ''; }
+function closeFs(){ $('upFs').hidden = true; $('upFsBody').innerHTML = ''; scheduleHeadFold(); }
 
 /* ---------- the owner tool (the corner square, owner's form) ---------- */
 var popRef = null, popSeatMode = false;
@@ -5157,6 +5255,7 @@ function fillLib(){
   sel.innerHTML = items.map(function(it){ return '<option value="' + escA(it[0]) + '">' + escTx(it[1]) + '</option>'; }).join('');
 }
 function openPop(ri, bi, seatMode){
+  clearTimeout(headTimer);
   popRef = { ri:ri, bi:bi }; popSeatMode = !!seatMode;
   var b = state.rows[ri].boards[bi];
   $('upPopImgRow').hidden = true; $('upPopVidRow').hidden = true; $('upPopHint').textContent = '';
@@ -5166,7 +5265,7 @@ function openPop(ri, bi, seatMode){
   fillLib();
   $('upPop').hidden = false;
 }
-function closePop(){ $('upPop').hidden = true; popRef = null; }
+function closePop(){ $('upPop').hidden = true; popRef = null; scheduleHeadFold(); }
 function fileToDataURL(file, cb){
   var reader = new FileReader();
   reader.onload = function(){
@@ -5223,6 +5322,7 @@ function openEditor(ri, bi){
 /* ---------- the library of four (how blocks are ADDED) ---------- */
 var libAfter = 0, libLayout = '111';
 function openLib(afterIdx){
+  clearTimeout(headTimer);
   libAfter = afterIdx; libLayout = '111';
   var btns = document.querySelectorAll('#upLibGrid .up-lib-btn');
   btns.forEach(function(x){ x.classList.toggle('sel', x.getAttribute('data-layout') === '111'); });
@@ -5231,7 +5331,7 @@ function openLib(afterIdx){
   $('upLibHint').textContent = '';
   $('upLib').hidden = false;
 }
-function closeLib(){ $('upLib').hidden = true; }
+function closeLib(){ $('upLib').hidden = true; scheduleHeadFold(); }
 function addRowFromLib(){
   var counts = { '111':3, '21':2, '12':2, 'full':1 };
   var boards = [];
@@ -5258,6 +5358,7 @@ function fillThumbs(host, list, current, cb){
   });
 }
 function openSet(){
+  clearTimeout(headTimer);
   $('upSetAlias').value = state.alias || '';
   $('upSetTitle').value = state.title || '';
   $('upSetHeadline').checked = !!state.headlineOn;
@@ -5268,7 +5369,7 @@ function openSet(){
   $('upSet').hidden = false;
 }
 function openSetRefresh(){ if (!$('upSet').hidden) openSet(); }
-function closeSet(){ $('upSet').hidden = true; }
+function closeSet(){ $('upSet').hidden = true; scheduleHeadFold(); }
 
 /* ---------- screen plumbing ---------- */
 function showPage(){
@@ -5286,9 +5387,23 @@ show = function(name){
 
 /* ---------- wiring ---------- */
 function wire(){
+  /* the page screen is its own world: no click inside it may reach the
+     deck's document-level handlers (its .fs-btn delegation would open the
+     deck's own full-screen view over ours). Our own handlers sit deeper
+     in the bubble path or on the elements themselves, so they fire first. */
+  $('screen-page').addEventListener('click', function(e){ e.stopPropagation(); });
+  /* the corner bar is the page screen's standing furniture (profile left,
+     logo right): the deck's own fold timer must never fold it away here */
+  setInterval(function(){
+    if ($('screen-page').classList.contains('active')){
+      var db = document.querySelector('.daybar');
+      if (db && db.classList.contains('folded')) db.classList.remove('folded');
+    }
+  }, 2000);
   $('upRows').addEventListener('click', function(e){
+    e.stopPropagation();
     var rowEl = e.target.closest('.up-row');
-    var tool = e.target.closest('.up-tool');
+    var tool = e.target.closest('.up-tool, .up-expand');
     if (tool && rowEl){
       var ri = parseInt(rowEl.getAttribute('data-row'), 10);
       var bi = Array.prototype.indexOf.call(rowEl.children, tool.closest('.up-board'));
@@ -5311,8 +5426,14 @@ function wire(){
   $('btnFwdPage').addEventListener('click', advance);
   $('btnBackPage').addEventListener('click', function(){ goRow(curRow - 1); });
   $('upAddEnd').addEventListener('click', function(){ if (state.owner) openLib(state.rows.length - 1); });
-  $('upOwnToggle').addEventListener('click', function(){ state.owner = !state.owner; save(); applyOwner(); });
+  $('upOwnToggle').addEventListener('click', function(){ state.owner = !state.owner; save(); render(); });
   $('upSetBtn').addEventListener('click', openSet);
+  var daybar = document.querySelector('.daybar');
+  if (daybar) daybar.addEventListener('click', function(){ if ($('screen-page').classList.contains('active')) unfoldHead(); });
+  var head = document.querySelector('#screen-page .up-present');
+  if (head){ head.addEventListener('pointerdown', function(){ clearTimeout(headTimer); }); head.addEventListener('click', function(){ scheduleHeadFold(); }); }
+  var trav = $('upTravel');
+  if (trav){ trav.addEventListener('pointerdown', function(){ clearTimeout(headTimer); }); trav.addEventListener('click', function(){ scheduleHeadFold(); }); }
   $('upTrPost').addEventListener('click', function(){ openTravel('post'); });
   $('upTrMail').addEventListener('click', function(){ openTravel('mail'); });
   $('upTrWorld').addEventListener('click', function(){ openTravel('world'); });
