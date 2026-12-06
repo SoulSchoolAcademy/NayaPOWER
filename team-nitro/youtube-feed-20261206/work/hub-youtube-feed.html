@@ -27617,53 +27617,89 @@ header.top .powercast-topbtn svg{width:24px!important;height:24px!important}
     else { openPanel(text); }
   }
 
-  /* --- channel resolution + feed fetch (public RSS; relay for CORS) --- */
-  function relay(url){
-    return 'https://api.allorigins.win/raw?url='+encodeURIComponent(url);
+  /* --- channel resolution + feed fetch ---
+     The channel's public RSS is the source. Two honest transport facts of
+     the staged proof: browsers cannot read youtube.com cross-origin, so
+     the page rides public relays (rss2json for the feed itself; allorigins
+     with retries for handle resolution). Production rides our own worker
+     relay instead — follow-on, named in the lane report. */
+  function fetchAO(url, mode){
+    var u = mode==='get'
+      ? 'https://api.allorigins.win/get?url='+encodeURIComponent(url)
+      : 'https://api.allorigins.win/raw?url='+encodeURIComponent(url);
+    return fetch(u).then(function(r){ if(!r.ok) throw new Error('ao '+r.status); return mode==='get'?r.json():r.text(); })
+      .then(function(d){ return mode==='get' ? (d && d.contents) || '' : d; });
   }
-  function fetchText(url){
-    return fetch(relay(url)).then(function(r){ if(!r.ok) throw new Error('relay '+r.status); return r.text(); })
-      .catch(function(){ return fetch('https://corsproxy.io/?url='+encodeURIComponent(url)).then(function(r){ if(!r.ok) throw new Error('relay2 '+r.status); return r.text(); }); });
+  function fetchTextRetry(url){
+    var modes=['raw','get','raw','get'];
+    var chain=Promise.reject(new Error('start'));
+    modes.forEach(function(mode){
+      chain=chain.catch(function(){ return fetchAO(url, mode).then(function(t){ if(!t || t.length<2000) throw new Error('thin'); return t; }); });
+    });
+    return chain.catch(function(){
+      return fetch('https://api.codetabs.com/v1/proxy?quest='+encodeURIComponent(url))
+        .then(function(r){ if(!r.ok) throw new Error('ct '+r.status); return r.text(); });
+    });
   }
   function resolveChannelId(raw){
     var m=raw.match(/UC[\w-]{22}/);
-    if(m && /channel\/UC|^[^\n]*UC[\w-]{22}/.test(raw)) return Promise.resolve(m[0]);
-    if(m && raw.trim()===m[0]) return Promise.resolve(m[0]);
+    if(m && (raw.trim()===m[0] || /channel\/UC/.test(raw))) return Promise.resolve(m[0]);
     var url=raw;
     if(!/^https?:\/\//i.test(url)) url='https://www.youtube.com/'+url.replace(/^\//,'');
     if(!/youtube\.com/i.test(url)) return Promise.reject(new Error('not-youtube'));
-    return fetchText(url).then(function(html){
-      var mm=html.match(/"externalId":"(UC[\w-]{22})"/)||html.match(/"channelId":"(UC[\w-]{22})"/)||html.match(/youtube\.com\/channel\/(UC[\w-]{22})/);
+    return fetchTextRetry(url).then(function(html){
+      var mm=html.match(/"externalId":"(UC[\w-]{22})"/)||html.match(/"channelId":"(UC[\w-]{22})"/)||html.match(/youtube\.com\/channel\/(UC[\w-]{22})/)||html.match(/"channelId\\":\\"(UC[\w-]{22})\\"/);
       if(!mm) throw new Error('unresolved');
       return mm[1];
     });
+  }
+  function rssEntriesFromXml(xml){
+    var doc=new DOMParser().parseFromString(xml,'text/xml');
+    if(doc.querySelector('parsererror')) throw new Error('bad-feed');
+    var titleEl=doc.querySelector('feed > title');
+    var name=titleEl?titleEl.textContent.trim():'';
+    var entries=[].slice.call(doc.querySelectorAll('entry')).slice(0,15).map(function(en){
+      var idEl=en.getElementsByTagName('yt:videoId')[0];
+      var tEl=en.querySelector('title');
+      var pEl=en.querySelector('published');
+      var lEl=en.querySelector('link[rel="alternate"]');
+      return { id:idEl?idEl.textContent:'', title:tEl?tEl.textContent:'', published:pEl?pEl.textContent:'', link:lEl?lEl.getAttribute('href'):'' };
+    }).filter(function(v){ return v.id; });
+    return {name:name, entries:entries};
+  }
+  function fetchFeed(cid){
+    var rss='https://www.youtube.com/feeds/videos.xml?channel_id='+cid;
+    return fetch('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(rss))
+      .then(function(r){ if(!r.ok) throw new Error('r2j '+r.status); return r.json(); })
+      .then(function(d){
+        if(!d || d.status!=='ok' || !d.items || !d.items.length) throw new Error('r2j empty');
+        var entries=d.items.slice(0,15).map(function(it){
+          var id='';
+          if(it.guid && it.guid.indexOf('yt:video:')===0) id=it.guid.slice(9);
+          if(!id && it.link){ var mm=it.link.match(/[?&]v=([\w-]{6,})/); if(mm) id=mm[1]; }
+          var iso='';
+          try{ iso=new Date(String(it.pubDate||'').replace(' ','T')+'Z').toISOString(); }catch(e){}
+          return { id:id, title:it.title||'', published:iso, link:it.link||'' };
+        }).filter(function(v){ return v.id; });
+        if(!entries.length) throw new Error('r2j no entries');
+        return { name:(d.feed && d.feed.title) || '', entries:entries };
+      })
+      .catch(function(){ return fetchTextRetry(rss).then(rssEntriesFromXml); });
   }
   function createFeed(raw){
     if(!raw){ panelError('Enter a channel first — a link like youtube.com/@channel.'); return; }
     var btn=document.getElementById('ytfGo'); if(btn){ btn.textContent='Creating…'; btn.disabled=true; }
     resolveChannelId(raw).then(function(cid){
-      return fetchText('https://www.youtube.com/feeds/videos.xml?channel_id='+cid).then(function(xml){
-        var doc=new DOMParser().parseFromString(xml,'text/xml');
-        if(doc.querySelector('parsererror')) throw new Error('bad-feed');
-        var titleEl=doc.querySelector('feed > title');
-        var name=titleEl?titleEl.textContent.trim():'';
-        if(!name) throw new Error('bad-feed');
-        var entries=[].slice.call(doc.querySelectorAll('entry')).slice(0,15).map(function(en){
-          var idEl=en.getElementsByTagName('yt:videoId')[0];
-          var tEl=en.querySelector('title');
-          var pEl=en.querySelector('published');
-          var lEl=en.querySelector('link[rel="alternate"]');
-          return { id:idEl?idEl.textContent:'', title:tEl?tEl.textContent:'', published:pEl?pEl.textContent:'', link:lEl?lEl.getAttribute('href'):'' };
-        }).filter(function(v){ return v.id; });
-        if(!entries.length) throw new Error('empty-feed');
+      return fetchFeed(cid).then(function(feed){
+        if(!feed.name || !feed.entries.length) throw new Error('empty-feed');
         var feeds=lsGet(FEEDS_KEY,[]);
         if(!feeds.some(function(f){ return f.cid===cid; })){
-          feeds.push({cid:cid, name:name, url:raw});
+          feeds.push({cid:cid, name:feed.name, url:raw});
           lsSet(FEEDS_KEY,feeds);
         }
         closePanel();
         renderBar();
-        openFeed(cid, name, entries);
+        openFeed(cid, feed.name, feed.entries);
       });
     }).catch(function(err){
       if(btn){ btn.textContent='Create the feed'; btn.disabled=false; }
@@ -27717,15 +27753,8 @@ header.top .powercast-topbtn svg{width:24px!important;height:24px!important}
     });
   }
   function loadAndOpen(f){
-    fetchText('https://www.youtube.com/feeds/videos.xml?channel_id='+f.cid).then(function(xml){
-      var doc=new DOMParser().parseFromString(xml,'text/xml');
-      var entries=[].slice.call(doc.querySelectorAll('entry')).slice(0,15).map(function(en){
-        var idEl=en.getElementsByTagName('yt:videoId')[0];
-        var tEl=en.querySelector('title'); var pEl=en.querySelector('published');
-        var lEl=en.querySelector('link[rel="alternate"]');
-        return { id:idEl?idEl.textContent:'', title:tEl?tEl.textContent:'', published:pEl?pEl.textContent:'', link:lEl?lEl.getAttribute('href'):'' };
-      }).filter(function(v){ return v.id; });
-      openFeed(f.cid, f.name, entries);
+    fetchFeed(f.cid).then(function(feed){
+      openFeed(f.cid, feed.name || f.name, feed.entries);
     }).catch(function(){ openFeed(f.cid, f.name, []); });
   }
   function fmtDate(iso){
