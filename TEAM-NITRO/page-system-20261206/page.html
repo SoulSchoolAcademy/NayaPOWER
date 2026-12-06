@@ -1580,20 +1580,29 @@ body:not(.member-signed-in) .up-tool{/* viewer still sees the square — for the
 /* THE GROUND — Shawn's ruling (2026-12-06 ~13:55 MST): take the flow and
    make it ten-star. A deep blue energy runs gently behind the boards —
    raised depth, real-machine realism, and SUBTLE: felt, never stared at.
-   The boards and their content keep the eye; the ground only breathes. */
+   The boards and their content keep the eye; the ground only breathes.
+   Second pass (same ruling, captain's steer): the ground is a MACHINE
+   SURFACE — a fine carbon weave over the metal, one machined ring turning
+   far behind the frame like a gauge bezel, and one light source at the
+   top-left laying its falloff across the whole ground. Every layer is
+   dim on purpose: depth you feel, never a picture you look at. */
 #screen-page .panel-body{
   background:
+    radial-gradient(closest-side, rgba(0,0,0,0) 76%, rgba(165,195,255,.055) 79%, rgba(165,195,255,.018) 81%, rgba(0,0,0,0) 84%),
+    repeating-linear-gradient(45deg, rgba(255,255,255,.020) 0 1px, rgba(0,0,0,0) 1px 3px),
+    repeating-linear-gradient(-45deg, rgba(0,0,0,.15) 0 1px, rgba(0,0,0,0) 1px 3px),
+    radial-gradient(55% 38% at 16% -4%, rgba(120,165,255,.11), rgba(120,165,255,0) 70%),
     radial-gradient(120% 60% at 50% -10%, rgba(15,82,186,.30), rgba(15,82,186,0) 60%),
     radial-gradient(90% 50% at 85% 30%, rgba(59,74,143,.22), rgba(59,74,143,0) 65%),
     radial-gradient(100% 55% at 12% 68%, rgba(15,82,186,.17), rgba(15,82,186,0) 62%),
     radial-gradient(70% 40% at 50% 115%, rgba(142,36,170,.10), rgba(142,36,170,0) 60%),
-    linear-gradient(180deg,#070a18 0%,#05060d 45%,#04050a 100%);
-  background-size:180% 180%,160% 160%,170% 170%,150% 150%,100% 100%;
+    linear-gradient(158deg,#0a0e20 0%,#05060d 48%,#030409 100%);
+  background-size:920px 920px,6px 6px,6px 6px,180% 180%,180% 180%,160% 160%,170% 170%,150% 150%,100% 100%;
   animation:upFlow 34s ease-in-out infinite alternate;
 }
 @keyframes upFlow{
-  from{ background-position:50% 0%,85% 30%,12% 68%,50% 100%,0 0; }
-  to{ background-position:42% 12%,78% 42%,20% 56%,56% 92%,0 0; }
+  from{ background-position:-140px -260px,0 0,0 0,50% 0%,50% 0%,85% 30%,12% 68%,50% 100%,0 0; }
+  to{ background-position:-110px -220px,1px 1px,1px 1px,44% 10%,42% 12%,78% 42%,20% 56%,56% 92%,0 0; }
 }
 @media (prefers-reduced-motion: reduce){ #screen-page .panel-body{ animation:none; } }
 .up-travel{max-width:1500px;margin:0 auto 18px;text-align:center}
@@ -1668,6 +1677,18 @@ body:not(.member-signed-in) .up-plusrow,body:not(.member-signed-in) .up-endadd{d
   .up-travel-btns .naya-btn{min-width:0;padding-left:0;padding-right:0;letter-spacing:0;white-space:normal;line-height:1.25;text-align:center;font-size:16px}
   .up-travel-btns .naya-btn{padding:8px 10px;min-height:40px}
 }
+/* ============ OWNER CHROME, SUMMONED — the captain's Showpiece note, 2026-12-06.
+   At rest the screen is the page. The owner's door is one quiet ball in the
+   frame's bottom-left corner; the toggle and Page settings live inside the
+   panel it summons, never standing in the presentation. ============ */
+.up-owner-ball{position:fixed;left:14px;bottom:14px;width:38px;height:38px;border-radius:50%;border:none;cursor:pointer;z-index:60;background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.30),transparent 48%),radial-gradient(circle at 32% 26%,#454c66,#101018 58%,#050508);box-shadow:0 6px 16px rgba(0,0,0,.65),0 0 14px rgba(255,255,255,.20),inset 0 2px 3px rgba(255,255,255,.5),inset 0 -7px 12px rgba(0,0,0,.75);transition:transform .18s ease,filter .18s ease}
+.up-owner-ball::after{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:rgba(255,255,255,.9);box-shadow:0 0 8px rgba(255,255,255,.65)}
+.up-owner-ball:hover{filter:brightness(1.2)}
+.up-owner-ball:active{transform:scale(.92)}
+body:not(.member-signed-in) .up-owner-ball{opacity:.55}
+#upOwnerPop .innov-pop-card{width:min(300px,92vw)}
+.up-owner-btns{flex-direction:column;align-items:stretch}
+.up-owner-btns .naya-btn{width:100%}
 
 </style>
 </head>
@@ -1756,9 +1777,7 @@ body:not(.member-signed-in) .up-plusrow,body:not(.member-signed-in) .up-endadd{d
         <div class="up-wrap">
           <div class="up-present">
             <div class="onair"><span class="onair-dot"></span><span id="upPresenter">NAYA PRESENTS</span></div>
-            <div class="up-station-row"><div class="station" id="upStation">THE STORY OF NAYA</div><div class="hero-eq" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div></div>
-            <button class="naya-btn naya-btn--secondary up-ownpill" id="upOwnToggle" type="button">Owner</button>
-            <button class="naya-btn naya-btn--secondary up-ownpill" id="upSetBtn" type="button">Page settings</button>
+            <div class="up-station-row"><div class="station" id="upStation">THE STORY OF NAYA</div><div class="hero-eq" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
           </div>
           <div class="up-travel" id="upTravel">
             <div class="up-travel-label">This page travels</div>
@@ -1776,6 +1795,23 @@ body:not(.member-signed-in) .up-plusrow,body:not(.member-signed-in) .up-endadd{d
       <div class="floatnav">
         <button class="naya-btn naya-btn--secondary up-back" id="btnBackPage" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.5 4.5 7 12l7.5 7.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 4.5 12 12l7.5 7.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity=".5"/></svg></button>
         <button class="naya-btn naya-btn--secondary up-fwd" id="btnFwdPage" aria-label="Forward"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9.5 4.5 17 12l-7.5 7.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.5 4.5 12 12l-7.5 7.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity=".5"/></svg></button>
+      </div>
+      <!-- Owner chrome is SUMMONED, never standing (Showpiece law): one quiet
+           ball in the frame's bottom-left corner opens the owner's panel.
+           At rest, the screen is the page. -->
+      <button id="upOwnerBall" class="up-owner-ball" type="button" aria-label="Owner controls"></button>
+      <div id="upOwnerPop" class="innov-pop" hidden>
+        <div class="innov-pop-card">
+          <div class="b-script">Your page</div>
+          <p>Build as the owner, or step back and see it as a visitor does.</p>
+          <div class="up-pop-btns up-owner-btns">
+            <button class="naya-btn naya-btn--secondary" id="upOwnToggle" type="button">Owner</button>
+            <button class="naya-btn naya-btn--secondary" id="upSetBtn" type="button">Page settings</button>
+          </div>
+          <div class="up-pop-quiet">
+            <button class="naya-btn naya-btn--secondary" id="upOwnerClose" type="button">Close</button>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -5105,7 +5141,7 @@ function boardHTML(b, seat, color){
     inner = (b.title ? '<div class="b-script">' + escTx(b.title) + '</div>' : '')
       + (b.text ? '<p>' + escTx(b.text) + '</p>' : '')
       + (b.bullets ? '<ul class="up-bullets">' + b.bullets.map(function(x){ return '<li>' + escTx(x) + '</li>'; }).join('') + '</ul>' : '')
-      + (!b.title && !b.text ? '<p>Tap the corner square to make this board yours — text, image or video.</p>' : '')
+      + (!b.title && !b.text && !b.bullets ? '<p>Tap the corner square to make this board yours — text, image or video.</p>' : '')
       + (b.seatImg
           ? '<img class="up-seatimg" src="' + escA(b.seatImg) + '" alt="">'
           : '<button class="ib-n up-n" type="button" aria-label="The N — tap for the next screen"><img src="' + escA(EMBED.ball) + '" alt="The red N"></button>');
@@ -5206,6 +5242,8 @@ function openTravel(face){
   $('upTravelPop').hidden = false;
 }
 function closeTravel(){ $('upTravelPop').hidden = true; scheduleHeadFold(); }
+function openOwner(){ clearTimeout(headTimer); $('upOwnerPop').hidden = false; }
+function closeOwner(){ $('upOwnerPop').hidden = true; scheduleHeadFold(); }
 
 function applyOwner(){
   document.body.classList.toggle('member-signed-in', !!state.owner);
@@ -5427,7 +5465,10 @@ function wire(){
   $('btnBackPage').addEventListener('click', function(){ goRow(curRow - 1); });
   $('upAddEnd').addEventListener('click', function(){ if (state.owner) openLib(state.rows.length - 1); });
   $('upOwnToggle').addEventListener('click', function(){ state.owner = !state.owner; save(); render(); });
-  $('upSetBtn').addEventListener('click', openSet);
+  $('upSetBtn').addEventListener('click', function(){ closeOwner(); openSet(); });
+  $('upOwnerBall').addEventListener('click', function(){ if ($('upOwnerPop').hidden) openOwner(); else closeOwner(); });
+  $('upOwnerClose').addEventListener('click', closeOwner);
+  $('upOwnerPop').addEventListener('click', function(e){ if (e.target === this) closeOwner(); });
   var daybar = document.querySelector('.daybar');
   if (daybar) daybar.addEventListener('click', function(){ if ($('screen-page').classList.contains('active')) unfoldHead(); });
   var head = document.querySelector('#screen-page .up-present');
