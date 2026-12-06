@@ -10,7 +10,7 @@
 - The family format, voice and language: `THE-ANATOMY-OF-A-SMART-APP-PAGE.md` (SN-2655) · `THE-NAYA-DESIGN-LAWS.md` (the rule book) · the Universal Page System rulings of 2026-12-06 (the boards every world's pages are built from).
 
 **The gaps — named, not filled.** Where today's teaching is silent, this document says *not yet ruled* and invents nothing:
-- Whether there is a limit on how many worlds a citizen can create or join — *not yet ruled*.
+- **World limits — RULED (Shawn, 2026-12-06 ~16:33 MST, from the pricing page): a Power citizen holds 10 worlds · a Pro citizen 100 · a Max citizen unlimited.** (Create + join together, as the pricing page states it.)
 - Whether a created world gets its own citizen-named address the way a created page does — *not yet ruled* for worlds.
 - Who may create — whether creation is open to every citizen or gated by anything — *not yet ruled*.
 - Whether a world carries its own private/public setting beyond the placement choice at creation — *not yet ruled*.
