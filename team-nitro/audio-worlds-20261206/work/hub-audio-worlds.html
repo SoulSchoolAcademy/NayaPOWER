@@ -27949,7 +27949,8 @@ header.top .powercast-topbtn svg{width:24px!important;height:24px!important}
 (function(){
   var FEEDS_KEY='nayanet.hub.awfeeds.v1', WORLDS_KEY='nayanet.hub.awworlds.v1',
       LIB_KEY='nayanet.hub.awlibrary.v1', POSTS_KEY='nayanet.hub.awposts.v1',
-      CONN_KEY='nayanet.hub.awconnect.v1', TALK_KEY='nayanet.hub.awtalk.v1';
+      CONN_KEY='nayanet.hub.awconnect.v1', TALK_KEY='nayanet.hub.awtalk.v1',
+      WM_KEY='nayanet.hub.awworldmsg.v1', WE_KEY='nayanet.hub.awworldevents.v1';
   var R2J='https://api.rss2json.com/v1/api.json?rss_url=';
   function lsGet(k,d){ try{ var v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ return d; } }
   function lsSet(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); return true; }catch(e){ return false; } }
@@ -29228,6 +29229,70 @@ header.top .powercast-topbtn svg{width:24px!important;height:24px!important}
         ? shared.map(function(s){ return '<div style="border-top:1px solid #ffffff1f;padding:8px 0;color:#fff;font-size:17px">'+esc(s.text)+' <span class="aw-src">· in '+esc(s.feed)+'</span></div>'; }).join('')
         : '<p style="color:#fff;font-size:17px">What citizens share into this world gathers here — the conversation on its feeds is the first of it.</p>');
     view.appendChild(collective);
+    /* A WORLD IS A CONTEXT (Shawn 2026-12-06 ~15:33 MST): from inside
+       a world you still reach everything — but the doors follow the
+       world you stand in. Message here shows THIS world's messages;
+       sharing here posts AS this world; the calendar here is this
+       world's calendar. Staged scope, honestly: these doors are the
+       world's own, scoped by the world's own records — what is made
+       here exists only here. The Hub's global Message and Calendar
+       apps take the same scoping at the production fold. */
+    var doors=document.createElement('div');
+    doors.className='aw-strip'; doors.setAttribute('data-aw-doors','');
+    var wposts=lsGet(WM_KEY,[]).filter(function(p){ return p.wid===wid; });
+    var wevents=lsGet(WE_KEY,[]).filter(function(e){ return e.wid===wid; });
+    function lineFor(p){
+      return '<div style="border-top:1px solid #ffffff1f;padding:8px 0;color:#fff;font-size:17px">'+esc(p.text)
+        +' <span class="aw-src">· '+(p.kind==='share'?('Posted as '+esc(w.name)):('You · in '+esc(w.name)))+'</span></div>';
+    }
+    doors.innerHTML='<div style="color:#fff;font-size:19px">In this world — the doors follow the world</div>'
+      +'<p style="color:#fff;font-size:17px">You are standing in <strong>'+esc(w.name)+'</strong>. What you message, share and schedule here belongs to this world — and you act as this world.</p>'
+      +'<div style="color:#fff;font-size:19px;margin-top:14px">Messages — '+esc(w.name)+'</div>'
+      +'<div data-aw-wmsgs>'+(wposts.filter(function(p){ return p.kind==='message'; }).map(lineFor).join('')||'<p style="color:#fff;font-size:17px">No messages in this world yet.</p>')+'</div>'
+      +'<textarea class="aw-talkbox" data-aw-wmsgbox placeholder="Message this world…" aria-label="Message this world"></textarea>'
+      +'<p><button class="aw-btn" data-aw-wmsgpost type="button">Send to this world</button></p>'
+      +'<div style="color:#fff;font-size:19px;margin-top:14px">Share — as '+esc(w.name)+'</div>'
+      +'<div data-aw-wshares>'+(wposts.filter(function(p){ return p.kind==='share'; }).map(lineFor).join('')||'<p style="color:#fff;font-size:17px">Nothing shared as this world yet.</p>')+'</div>'
+      +'<textarea class="aw-talkbox" data-aw-wsharebox placeholder="Share something as this world…" aria-label="Share as this world"></textarea>'
+      +'<p><button class="aw-btn" data-aw-wsharepost type="button">Share as '+esc(w.name)+'</button></p>'
+      +'<div style="color:#fff;font-size:19px;margin-top:14px">Calendar — '+esc(w.name)+'</div>'
+      +'<div data-aw-wevents>'+(wevents.map(function(e){ return '<div style="border-top:1px solid #ffffff1f;padding:8px 0;color:#fff;font-size:17px">'+esc(e.date)+' · '+esc(e.title)+'</div>'; }).join('')||'<p style="color:#fff;font-size:17px">Nothing on this world\'s calendar yet.</p>')+'</div>'
+      +'<label class="aw-lbl">Event<br><input type="text" class="aw-inp" data-aw-wevtitle placeholder="Name the event"></label>'
+      +'<label class="aw-lbl">Day<br><input type="date" class="aw-inp" data-aw-wevdate></label>'
+      +'<p><button class="aw-btn" data-aw-wevpost type="button">Add to this world\'s calendar</button></p>';
+    view.appendChild(doors);
+    function pushWorldPost(kind, boxSel, listSel, emptyText){
+      var ta=doors.querySelector(boxSel);
+      var t=(ta.value||'').trim(); if(!t) return;
+      var all=lsGet(WM_KEY,[]);
+      var rec={wid:wid, kind:kind, text:t, ts:Date.now(), as:w.name};
+      all.push(rec); lsSet(WM_KEY, all);
+      if(connect(wid, (kind==='share'?'shared as ':'messaged in ')+w.name)) renderBar();
+      var list=doors.querySelector(listSel);
+      if(list.querySelector('p')) list.innerHTML='';
+      var d=document.createElement('div');
+      d.innerHTML=lineFor(rec);
+      list.appendChild(d.firstElementChild);
+      ta.value='';
+    }
+    doors.querySelector('[data-aw-wmsgpost]').addEventListener('click', function(){ pushWorldPost('message', '[data-aw-wmsgbox]', '[data-aw-wmsgs]'); });
+    doors.querySelector('[data-aw-wsharepost]').addEventListener('click', function(){ pushWorldPost('share', '[data-aw-wsharebox]', '[data-aw-wshares]'); });
+    doors.querySelector('[data-aw-wevpost]').addEventListener('click', function(){
+      var tt=doors.querySelector('[data-aw-wevtitle]');
+      var dd=doors.querySelector('[data-aw-wevdate]');
+      var title=(tt.value||'').trim(), date=dd.value||'';
+      if(!title||!date) return;
+      var all=lsGet(WE_KEY,[]);
+      all.push({wid:wid, title:title, date:date, ts:Date.now()}); lsSet(WE_KEY, all);
+      if(connect(wid, 'scheduled in '+w.name)) renderBar();
+      var list=doors.querySelector('[data-aw-wevents]');
+      if(list.querySelector('p')) list.innerHTML='';
+      var d=document.createElement('div');
+      d.style.cssText='border-top:1px solid #ffffff1f;padding:8px 0;color:#fff;font-size:17px';
+      d.textContent=date+' · '+title;
+      list.appendChild(d);
+      tt.value=''; dd.value='';
+    });
     view.scrollIntoView({behavior:'smooth', block:'start'});
   }
 
