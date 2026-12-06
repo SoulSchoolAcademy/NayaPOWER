@@ -5254,10 +5254,23 @@ rule (0-2-0) outranked .r51-door's absolute seat (0-1-0) and dropped the door to
 
 /* INTEL TODAY SHELL — page shell only (the note construction is the clone's).
    Body/feed seating copied from the one-post shell: body #030304, the post's
-   own full-bleed feed rule centres content. */
+   own full-bleed feed rule centres content.
+   FIX1 (checker GOES BACK 5/10, item 2): the deck + note views seat
+   FULL-BLEED outside .it-wrap, inside a #op-feed wrapper shaped exactly as
+   the one-post shell seats its post (#op-feed.btnset.show-feed > .clone-seat).
+   Two reasons, both measured by the checker: (1) the article's own
+   .btnset .gboard-note{width:100vw;margin-left:calc(50% - 50vw)} rule only
+   lands at x~=0 when every ancestor is full viewport width — inside the
+   900px wrap it seated at x=334 and ran off the right edge at 1440;
+   (2) the blocktop grid rule below is the one-post shell's own rule — it
+   re-asserts grid over clone.css's final display:none — but it needs the
+   #op-feed ancestor this page did not have, so at 390 the headline fell
+   back to a centred full-width flex seat instead of the live block's. */
 html,body{overflow-x:hidden}
 body{margin:0;padding:0;background:#030304;color:#fff;font-family:Marcellus,serif}
 #op-feed .intel-board .ib-blocktop{display:grid!important}
+#op-feed{padding-bottom:48px}
+.it-narrow{max-width:900px;margin:0 auto;padding:0 12px}
 .clone-seat .rate-row:has(> .rate-stars[data-rate-row="Value"]){--sc:#7d00e6;--scg:rgba(125,0,230,.72)}
 .clone-seat .rate-row:has(> .rate-stars[data-rate-row="Intelligence"]){--sc:#001e8a;--scg:rgba(0,30,138,.72)}
 .clone-seat .board-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
@@ -5314,15 +5327,17 @@ body{margin:0;padding:0;background:#030304;color:#fff;font-family:Marcellus,seri
 </defs></svg>
 <div class="it-wrap">
 <div class="it-dayboard"><h1>INTEL TODAY</h1><p class="it-sub" id="it-daytitle">THE DAY’S SMART NOTES</p><div class="ib-stamp" id="it-dayline" style="justify-content:center"></div><p class="it-count" id="it-count">Reading today’s Smart Notes…</p></div>
+</div>
+<div id="op-feed" class="btnset show-feed">
 <section id="view-day">
-<div class="it-deck clone-seat btnset show-feed" id="it-deck"></div>
-<div class="it-pills" id="it-pills"></div>
-<p class="it-state" id="it-state">Reading the day’s Smart Notes from the store…</p>
+<div class="it-deck clone-seat" id="it-deck"></div>
+<div class="it-narrow"><div class="it-pills" id="it-pills"></div>
+<p class="it-state" id="it-state">Reading the day’s Smart Notes from the store…</p></div>
 </section>
 <section id="view-note" hidden>
-<div class="it-nav"><button type="button" class="it-pill" id="it-back" style="--pc:#8e24aa">← THE DAY</button><span class="it-count2" id="it-counter"></span><span><button type="button" class="it-pill" id="it-prev" style="--pc:#0f52ba">← OVER</button> <button type="button" class="it-pill" id="it-next" style="--pc:#07925f">OVER →</button></span></div>
-<div class="clone-seat btnset show-feed"><div class="it-note-slot" id="it-note-slot"></div></div>
-<div class="it-nav" style="margin-top:14px"><button type="button" class="it-pill" id="it-back2" style="--pc:#8e24aa" onclick="document.getElementById('it-back').click()">← THE DAY</button><span><button type="button" class="it-pill" style="--pc:#0f52ba" onclick="document.getElementById('it-prev').click()">← OVER</button> <button type="button" class="it-pill" style="--pc:#07925f" onclick="document.getElementById('it-next').click()">OVER →</button></span></div>
+<div class="it-narrow"><div class="it-nav"><button type="button" class="it-pill" id="it-back" style="--pc:#8e24aa">← THE DAY</button><span class="it-count2" id="it-counter"></span><span><button type="button" class="it-pill" id="it-prev" style="--pc:#0f52ba">← OVER</button> <button type="button" class="it-pill" id="it-next" style="--pc:#07925f">OVER →</button></span></div></div>
+<div class="clone-seat"><div class="it-note-slot" id="it-note-slot"></div></div>
+<div class="it-narrow"><div class="it-nav" style="margin-top:14px"><button type="button" class="it-pill" id="it-back2" style="--pc:#8e24aa" onclick="document.getElementById('it-back').click()">← THE DAY</button><span><button type="button" class="it-pill" style="--pc:#0f52ba" onclick="document.getElementById('it-prev').click()">← OVER</button> <button type="button" class="it-pill" style="--pc:#07925f" onclick="document.getElementById('it-next').click()">OVER →</button></span></div></div>
 </section>
 </div>
 <template id="note-template">
