@@ -29171,6 +29171,19 @@ header.top .powercast-topbtn svg{width:24px!important;height:24px!important}
         +(w.goal?'<p style="color:#fff;font-size:17px;margin:6px 0 0">Goal — '+esc(w.goal)+'</p>':'');
       view.appendChild(basics);
     }
+    /* the world's Skills stand on its page, in the generic wording,
+       with the door to update them (the same door as everywhere) */
+    var skills=document.createElement('div');
+    skills.className='aw-strip'; skills.setAttribute('data-aw-worldskills','');
+    var wsk=w.skills||{};
+    skills.innerHTML='<div style="color:#fff;font-size:19px">Skills — this world</div>'
+      +(wsk.offers?'<p style="color:#fff;font-size:17px;margin:8px 0 0">What this world offers — '+esc(wsk.offers)+'</p>':'')
+      +(wsk.learn?'<p style="color:#fff;font-size:17px;margin:6px 0 0">What people can learn here — '+esc(wsk.learn)+'</p>':'')
+      +(wsk.best?'<p style="color:#fff;font-size:17px;margin:6px 0 0">What this world does best — '+esc(wsk.best)+'</p>':'')
+      +((!wsk.offers && !wsk.learn && !wsk.best)?'<p style="color:#fff;font-size:17px;margin:8px 0 0">Not written yet — we recommend it; it is never forced.</p>':'')
+      +'<p><button class="aw-btn" type="button">Update this world\'s Skills</button></p>';
+    skills.querySelector('.aw-btn').addEventListener('click', function(){ openWorldSkills(wid); });
+    view.appendChild(skills);
     var feeds=(w.feedIds||[]).map(feedById).filter(Boolean);
     /* the Auto Organizer: categories across this world's feeds */
     var cats=['All'];
@@ -29259,7 +29272,14 @@ header.top .powercast-topbtn svg{width:24px!important;height:24px!important}
       +'<div data-aw-wevents>'+(wevents.map(function(e){ return '<div style="border-top:1px solid #ffffff1f;padding:8px 0;color:#fff;font-size:17px">'+esc(e.date)+' · '+esc(e.title)+'</div>'; }).join('')||'<p style="color:#fff;font-size:17px">Nothing on this world\'s calendar yet.</p>')+'</div>'
       +'<label class="aw-lbl">Event<br><input type="text" class="aw-inp" data-aw-wevtitle placeholder="Name the event"></label>'
       +'<label class="aw-lbl">Day<br><input type="date" class="aw-inp" data-aw-wevdate></label>'
-      +'<p><button class="aw-btn" data-aw-wevpost type="button">Add to this world\'s calendar</button></p>';
+      +'<p><button class="aw-btn" data-aw-wevpost type="button">Add to this world\'s calendar</button></p>'
+      +'<div style="color:#fff;font-size:19px;margin-top:14px">Connections — '+esc(w.name)+'</div>'
+      +'<div data-aw-wconn>'
+      +((!w.createdBy || w.createdBy==='you')?'<div style="border-top:1px solid #ffffff1f;padding:8px 0;color:#fff;font-size:17px">You <span class="aw-src">· you created this world</span></div>':'')
+      +(conn[wid]?'<div style="border-top:1px solid #ffffff1f;padding:8px 0;color:#fff;font-size:17px">You <span class="aw-src">· connected — '+esc(conn[wid].via||'by taking part')+'</span></div>':'')
+      +(((w.createdBy && w.createdBy!=='you') && !conn[wid])?'<p style="color:#fff;font-size:17px">You are not connected to this world yet — take part here, and you are.</p>':'')
+      +'</div>'
+      +'<p style="color:#fff;font-size:17px">These are this world\'s connections — the people gathered here — not your personal list. On this device the record is yours alone; across the network the world\'s citizens stand here.</p>';
     view.appendChild(doors);
     function pushWorldPost(kind, boxSel, listSel, emptyText){
       var ta=doors.querySelector(boxSel);
@@ -29875,14 +29895,51 @@ header.top .powercast-topbtn svg{width:24px!important;height:24px!important}
     el.setAttribute('data-aw-fresh','');
     el.innerHTML='<div style="color:#fff;font-size:19px">Your feed is standing — cover and all.</div>'
       +'<p style="color:#fff;font-size:17px;line-height:1.5">One part is yours to write: the About. For a world, the basics — vision, goal, motto — are its About, asked the walkthrough way when you create it. Keep this feed\'s About current and the feed stays truly yours.</p>'
-      +'<p><button class="aw-btn" type="button">Got it</button></p>';
-    el.querySelector('.aw-btn').addEventListener('click', function(){ el.remove(); });
+      +(feed.home && feed.home.type==='world'
+        ? '<p style="color:#fff;font-size:17px;line-height:1.5">And we recommend you update this world\'s Skills too — what this world offers, what people can learn here, what it does best. One tap takes you there; ignoring it costs nothing.</p>'
+          +'<p><button class="aw-btn" type="button" data-aw-skillsrec>Update this world\'s Skills</button></p>'
+        : '')
+      +'<p><button class="aw-btn" type="button" data-aw-freshok>Got it</button></p>';
+    el.querySelector('[data-aw-freshok]').addEventListener('click', function(){ el.remove(); });
+    var sk=el.querySelector('[data-aw-skillsrec]');
+    if(sk) sk.addEventListener('click', function(){ openWorldSkills(feed.home.worldId); });
     return el;
   }
   function coverAndFresh(view, feed){
     view.appendChild(coverBanner(feed));
     var fs=freshStrip(feed);
     if(fs) view.appendChild(fs);
+  }
+
+  /* --- a world's Skills, in the generic wording (captain's call,
+     2026-12-06 ~15:34 MST: the Skills door stays on every page — same
+     doors everywhere — and on a world or business page its questions
+     speak to the page, not the person): what this world offers, what
+     people can learn here, what it does best. Recommended at the end
+     of creation; never a forced step. --- */
+  function openWorldSkills(wid){
+    var w=worldById(wid); if(!w) return;
+    var sk=w.skills||{};
+    openPanel('Skills — '+w.name,
+      '<h3>Skills — '+esc(w.name)+'</h3>'
+      +'<p>The same Skills door as everywhere — with the questions worded for a world.</p>'
+      +'<label class="aw-lbl">What does this world offer?<br><textarea id="awSkOffers" class="aw-talkbox" placeholder="What this world offers…">'+esc(sk.offers||'')+'</textarea></label>'
+      +'<label class="aw-lbl">What can people learn here?<br><textarea id="awSkLearn" class="aw-talkbox" placeholder="What people can learn here…">'+esc(sk.learn||'')+'</textarea></label>'
+      +'<label class="aw-lbl">What does this world do best?<br><textarea id="awSkBest" class="aw-talkbox" placeholder="What this world does best…">'+esc(sk.best||'')+'</textarea></label>'
+      +'<p><button id="awSkSave" class="aw-btn">Save</button></p>');
+    wire('awSkSave', function(btn){
+      btn.addEventListener('click', function(){
+        var ws=lsGet(WORLDS_KEY,[]);
+        ws.forEach(function(x){
+          if(x.wid===wid) x.skills={ offers:(document.getElementById('awSkOffers').value||'').trim(),
+            learn:(document.getElementById('awSkLearn').value||'').trim(),
+            best:(document.getElementById('awSkBest').value||'').trim() };
+        });
+        lsSet(WORLDS_KEY, ws);
+        closePanel();
+        openWorld(wid);
+      });
+    });
   }
 
   /* ============ BLOG / RSS — A SITE'S WRITING, IN OUR FORMAT ============
