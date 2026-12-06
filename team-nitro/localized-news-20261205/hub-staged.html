@@ -21076,6 +21076,16 @@ window.R42 = {version:'r42', glideBlocked:function(){ return window.__r42GlideBl
 .ib-source-btn{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:1.5px solid #0f52ba;background:linear-gradient(180deg,#1a1a22 0%,#0a0a0f 55%,#050507 100%);color:#fff;font-size:17px;font-weight:700;letter-spacing:.02em;text-decoration:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 -6px 12px rgba(0,0,0,.55),0 8px 18px rgba(0,0,0,.55);transition:transform .25s ease,box-shadow .25s ease}
 .ib-source-btn::before{content:"";width:11px;height:11px;flex:none;border-radius:50%;background:radial-gradient(circle at 36% 30%,#7db4ff 0%,#0f52ba 55%,#062a5e 100%);box-shadow:0 0 10px rgba(15,82,186,.8),inset 0 1px 2px rgba(255,255,255,.5)}
 .ib-source-btn:hover{transform:translateY(-3px);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 -6px 12px rgba(0,0,0,.55),0 0 30px rgba(15,82,186,.55),0 12px 22px rgba(0,0,0,.6)}
+/* LN-FIX 2026-12-05: the source row after the board-preservation rework
+   seats it above the nutshell board — keep its headline-area spacing. */
+.intel-board>.ib-sources.bp-nut-sources{margin:2px 0 14px}
+/* LN-FIX 2026-12-05: pill row at phone width — news scope pills size to
+   their full labels and the row wraps; no label is ever clipped. */
+@media (max-width:640px){
+.lens-tabs:has(> [data-r75-scope]){display:flex!important;flex-wrap:wrap!important;justify-content:center!important}
+.lens-tabs .lens-tab[data-r75-scope]{flex:0 1 auto!important}
+.lens-tabs .lens-tab[data-r75-scope] b{white-space:nowrap!important}
+}
 </style>
 <script id="r75-news" type="text/plain" data-boot-unit="r75-news" data-boot-phase="4">
 /* r75 — item 22, the in-Hub news view (the captain's RULING 2, 2026-12-02,
@@ -24896,6 +24906,16 @@ try{
     if (top){
       var stamp = top.querySelector('.ib-stamp');
       var truth = top.querySelector('.ib-truth');
+      /* LN-FIX 2026-12-05 (tap-proof L6): a news board's source BUTTONS
+         (.ib-sources, built by intelBoard in the headline area) must
+         survive this rework — move the row, untouched, to directly
+         above the nutshell board (headline area, above the layers
+         stack) before the strip below removes .ib-blocktop. */
+      var srcRow = top.querySelector('.ib-sources');
+      if (srcRow && nut.parentNode){
+        srcRow.classList.add('bp-nut-sources');
+        nut.parentNode.insertBefore(srcRow, nut);
+      }
       if (stamp || truth){
         var row = nut.querySelector('.bp-nut-stamp');
         if (!row){
