@@ -23,3 +23,5 @@ Chapter 1 = **0** · 2 = +1 · 3 = +2 · 4 = +3 · 5 = +4 · 6 = +5 · 7 = +6 ·
 `work/wisdom-story-walk.html` — 3,662,033 B · sha256 `e46c4390e6f8c6dbbfad8672e589d2ae0fe07347d1f4a2017ce7a2bf705b7ccc` · staged on branch `wisdom-series-eye-20261207`:
 https://naya-proof-host.nayapower.workers.dev/idproof-owner-20261203?file=team-nitro%2Fwisdom-series-production-20261207%2Fwork%2Fwisdom-story-walk.html&ref=wisdom-series-eye-20261207
 (served == local proven after publishing — appended below.)
+
+**Served == local — PROVEN 2026-12-07 17:42 UTC:** the staged URL fetched from the proof host hashes to `e46c4390e6f8c6dbbfad8672e589d2ae0fe07347d1f4a2017ce7a2bf705b7ccc` — identical to the local file. Published as commit `9d491fa18da206d958d959c818701fade5327a3d` (walk + this record, blob read-back PASS).
