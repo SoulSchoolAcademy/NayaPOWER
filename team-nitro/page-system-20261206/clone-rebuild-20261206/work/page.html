@@ -1507,6 +1507,215 @@ button.ib-n{transition:transform .18s ease,box-shadow .18s ease,filter .18s ease
   #fsView .depth-seal, #fsView .depth-seal img{width:44px;height:44px}
 }
 </style>
+<style id="universal-powercast-deck-css">
+/* POWERCAST DECK CSS — harvested from powercast-live.html (the live PowerCast
+   page) by fixround/harvest_powercast.py: every deck-family rule, re-rooted
+   under .pc-block for seating inside a chapter board. Construction verbatim. */
+.pc-block .pc-sentinel{position:absolute;top:0;left:0;right:0;height:1px;pointer-events:none}
+.pc-block{position:relative;margin:14px -16px 0;width:calc(100% + 32px);
+  display:flex;flex-direction:column;min-height:calc(100vh - 160px);
+  border-radius:22px;overflow:hidden;
+  background:linear-gradient(180deg,#101014,#060608);
+  box-shadow:inset 0 1px rgba(255,255,255,.14),inset 0 -2px 6px rgba(0,0,0,.7),
+    0 34px 90px rgba(0,0,0,.7),0 4px 18px rgba(0,0,0,.5)}
+.pc-block .promax::before{content:"";position:absolute;inset:0;border-radius:22px;padding:1.5px;pointer-events:none;z-index:5;
+  background:linear-gradient(135deg,#fbfbfc,#86868f 20%,#f0f0f3 40%,#63636c 60%,#dedde3 80%,#92929b);
+  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude}
+.pc-block .pm-top{display:flex;align-items:center;justify-content:space-between;padding:14px 20px 0}
+.pc-block .np-tag{font-size:10px;font-weight:800;letter-spacing:.34em;color:#fff;opacity:.92}
+.pc-block .deck-status{display:inline-flex;align-items:center;gap:8px;font-size:10px;font-weight:800;
+  letter-spacing:.22em;color:#fff;opacity:.85}
+.pc-block .deck-status::before{content:"";width:8px;height:8px;border-radius:50%;background:#3a3a40;
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.6)}
+.pc-block .deck-status.live{opacity:1}
+.pc-block .deck-status.live::before{background:#ff3b30;box-shadow:0 0 10px rgba(255,59,48,.9);animation:blink 1.6s infinite}
+.pc-block .pm-main{display:flex;gap:30px;padding:10px 30px 18px 22px;align-items:stretch;flex:1 1 auto;min-height:0}
+.pc-block .pm-art{flex:2 1 0;min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:center;position:relative}
+.pc-block .pm-art-frame{position:relative;margin:auto;max-width:100%;line-height:0;flex:1 1 0;min-height:0;
+  border-radius:18px;
+  box-shadow:0 42px 90px rgba(0,0,0,.78),0 12px 28px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.16)}
+.pc-block .pm-art-blur{position:absolute;inset:0;border-radius:16px;background-size:cover;background-position:center;
+  filter:blur(30px) brightness(.5) saturate(1.25);transform:scale(1.04)}
+.pc-block .pm-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;border-radius:14px;
+  border:10px solid #07070a;background:#07070a;
+  box-shadow:inset 0 1px rgba(255,255,255,.14),0 14px 40px rgba(0,0,0,.55)}
+.pc-block .pm-cap{display:flex;align-items:center;gap:12px;padding:10px 4px 0}
+.pc-block .onair{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;font-size:11px;font-weight:800;
+  letter-spacing:.18em;color:#fff;border-radius:999px;white-space:nowrap;
+  border:1px solid rgba(255,255,255,.35);background:linear-gradient(180deg,#17171b,#0a0a0d);
+  box-shadow:inset 0 1px rgba(255,255,255,.16),0 0 12px rgba(255,255,255,.08)}
+.pc-block .onair-dot{width:8px;height:8px;border-radius:50%;background:#ff3b30;flex:0 0 8px;
+  box-shadow:0 0 10px rgba(255,59,48,.9);animation:blink 1.6s infinite}
+.pc-block .onair.sm{padding:7px 14px;font-size:11px}
+.pc-block .hero-eq{display:flex;align-items:flex-end;gap:3px;height:20px;margin-left:auto}
+.pc-block .hero-eq span{width:4px;border-radius:2px;background:linear-gradient(180deg,var(--cyan),var(--purple));
+  box-shadow:0 0 8px rgba(60,168,255,.7);animation:eqb 1.1s ease-in-out infinite}
+.pc-block .hero-eq span:nth-child(1){height:40%;animation-delay:0s}
+.pc-block .hero-eq span:nth-child(2){height:90%;animation-delay:.15s}
+.pc-block .hero-eq span:nth-child(3){height:60%;animation-delay:.3s}
+.pc-block .hero-eq span:nth-child(4){height:100%;animation-delay:.45s}
+.pc-block .hero-eq span:nth-child(5){height:50%;animation-delay:.6s}
+.pc-block .pm-cap .station{font-size:12px;font-weight:900;letter-spacing:.3em;color:#fff}
+.pc-block .pm-side{flex:0 0 360px;min-width:300px;align-self:stretch;
+  display:flex;flex-direction:column;justify-content:space-evenly;gap:10px;
+  background:linear-gradient(180deg,rgba(255,255,255,.05),transparent 22%),
+    repeating-linear-gradient(93deg,#141118 0 2px,#100d15 2px 5px);
+  border:1px solid rgba(255,255,255,.22);border-radius:22px;padding:20px 22px;
+  box-shadow:0 0 0 1px rgba(0,0,0,.85),0 24px 60px rgba(0,0,0,.6),
+    inset 0 1px 0 rgba(255,255,255,.14),inset 0 -1px 0 rgba(0,0,0,.7),0 0 36px rgba(139,92,246,.07)}
+.pc-block .ticker{overflow:hidden;white-space:nowrap;position:relative;
+  background:linear-gradient(180deg,#000000,#08070c 55%,#030304);
+  border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:12px 16px;margin:10px 18px 0;
+  box-shadow:inset 0 3px 14px rgba(0,0,0,.95),inset 0 -1px 0 rgba(255,255,255,.05),0 1px 0 rgba(255,255,255,.04)}
+.pc-block .ticker::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,.022) 0 1px,transparent 1px 3px)}
+.pc-block .tick-track{display:inline-flex;gap:64px;white-space:nowrap;will-change:transform}
+.pc-block .ticker:not(.scroll) .pc-tickb{display:none}
+.pc-block .ticker.scroll .tick-track{animation:tickmove 16s linear infinite;animation-play-state:paused}
+.pc-block .promax.playing .ticker.scroll .tick-track{animation-play-state:running}
+.pc-block .tick-track span{font-family:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:18px;font-weight:700;color:#ffffff;letter-spacing:.12em;
+  text-shadow:0 1px 0 #000,0 0 1px rgba(0,0,0,.8)}
+.pc-block .orb-wrap{width:clamp(200px,30vh,280px);height:clamp(200px,30vh,280px);max-width:72vw;max-height:72vw;margin:4px auto;flex:0 0 auto;position:relative}
+.pc-block .pc-voice{width:100%;height:100%;display:block;
+  filter:drop-shadow(0 0 18px rgba(255,250,240,.28))}
+.pc-block .deck-ctl{display:flex;align-items:center;justify-content:center;gap:8px;margin:6px 0}
+.pc-block .hbtn{--ig:#8b5cf6;width:54px;height:54px;flex:0 0 54px;border-radius:50%;cursor:pointer;color:#fff;font-size:14px;
+  border:2px solid rgba(255,255,255,.35);
+  background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.30),transparent 46%),
+    conic-gradient(from 210deg,#33333b,#17171c,#26262d,#141418,#2e2e36,#17171c,#33333b);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.45),inset 0 -3px 6px rgba(0,0,0,.6),
+    0 0 14px rgba(255,255,255,.08),0 5px 14px rgba(0,0,0,.6);
+  transition:all .15s ease;-webkit-tap-highlight-color:transparent;
+  display:inline-flex;align-items:center;justify-content:center;position:relative}
+.pc-block .hbtn small{font-size:9px;font-weight:800;opacity:.75}
+.pc-block .hbtn:hover{border-color:var(--ig);color:#fff;
+  box-shadow:inset 0 1px rgba(255,255,255,.22),0 0 24px var(--ig)}
+.pc-block .hbtn:active{transform:scale(.9);border-color:var(--ig);
+  box-shadow:inset 0 1px rgba(255,255,255,.22),0 0 24px var(--ig)}
+.pc-block .hbtn.on{border-color:var(--cyan);color:#fff;
+  box-shadow:inset 0 1px rgba(255,255,255,.22),0 0 20px rgba(60,168,255,.65)}
+.pc-block .hero-play{flex:0 0 84px;width:84px;height:84px;font-size:27px;border-radius:50%;cursor:pointer;color:#fff;font-size:22px;
+  border:2px solid rgba(255,255,255,.4);
+  background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.32),transparent 48%),
+    conic-gradient(from 210deg,#38383f,#191920,#2b2b33,#15151a,#33333b,#191920,#38383f);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.5),inset 0 -4px 8px rgba(0,0,0,.6),
+    0 0 18px rgba(255,255,255,.1),0 7px 18px rgba(0,0,0,.6);
+  transition:all .15s ease;-webkit-tap-highlight-color:transparent}
+.pc-block .hero-play:hover{border-color:#3ca8ff;color:#fff;
+  box-shadow:inset 0 1px rgba(255,255,255,.26),0 0 32px rgba(60,168,255,.75)}
+.pc-block .hero-play:active{transform:scale(.92);border-color:#3ca8ff;
+  box-shadow:inset 0 1px rgba(255,255,255,.26),0 0 32px rgba(60,168,255,.75)}
+.pc-block .deck-seekrow{display:flex;align-items:center;gap:10px;margin:8px 0 2px;
+  font-size:11px;color:#d7d7de;font-variant-numeric:tabular-nums}
+.pc-block .hero-seek{position:relative;flex:1;height:26px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pc-block .hero-seek::before{content:"";position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);
+  height:6px;border-radius:3px;background:rgba(255,255,255,.14);box-shadow:inset 0 1px 3px rgba(0,0,0,.5)}
+.pc-block .hero-seek-fill{position:absolute;left:0;top:50%;transform:translateY(-50%);height:6px;width:0%;border-radius:3px;
+  background:linear-gradient(90deg,#8b5cf6,#3ca8ff,#40d3bb);box-shadow:0 0 12px rgba(60,168,255,.8)}
+.pc-block .pm-tools{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:6px 18px 18px}
+.pc-block .toolbtn{--ig:#8b5cf6;min-height:44px;border-radius:12px;cursor:pointer;
+  border:2px solid rgba(255,255,255,.35);background:linear-gradient(180deg,#1b1b20,#0c0c0f);
+  box-shadow:inset 0 1px rgba(255,255,255,.18),inset 0 -2px 5px rgba(0,0,0,.45),0 0 12px rgba(255,255,255,.07);
+  color:#fff;font-weight:800;font-size:12px;letter-spacing:.06em;font-family:inherit;
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  transition:all .15s ease;-webkit-tap-highlight-color:transparent}
+.pc-block .toolbtn:hover{color:#fff;border-color:var(--ig);
+  box-shadow:inset 0 1px rgba(255,255,255,.2),0 0 20px var(--ig)}
+.pc-block .toolbtn:active{transform:scale(.96);border-color:var(--ig);
+  box-shadow:inset 0 1px rgba(255,255,255,.2),0 0 20px var(--ig)}
+.pc-block .toolbtn.on{color:#fff;border-color:var(--cyan);
+  box-shadow:inset 0 1px rgba(255,255,255,.2),0 0 18px rgba(60,168,255,.6)}
+.pc-block .toolbtn.saved{color:#fff;border-color:#ff5d7a;
+  box-shadow:inset 0 1px rgba(255,255,255,.2),0 0 18px rgba(255,93,122,.55)}
+.pc-block .toolbtn .n{font-size:11px;background:rgba(139,92,246,.25);border-radius:999px;padding:2px 8px}
+.pc-block .toolbtn .n:empty{display:none}
+@media (min-height:1000px){.pc-block .orb-wrap{width:280px;height:280px}.pc-block .hero-play{flex-basis:92px;width:92px;height:92px;font-size:30px}}
+@media (max-height:1000px){.pc-block .orb-wrap{width:200px;height:200px}.pc-block .pc-upnext .pc-upnext-list{max-height:110px;overflow-y:auto}.pc-block .hero-play{flex-basis:76px;width:76px;height:76px;font-size:24px}.pc-block .hbtn{width:50px;height:50px;flex-basis:50px}.pc-block .ticker{margin-top:6px;padding:9px 14px}.pc-block .pm-tools{margin:2px 18px 12px}.pc-block .pm-main{padding:6px 24px 10px 18px}.pc-block .pm-side{padding:14px 18px}}
+@media (max-height:860px){.pc-block .orb-wrap{width:180px;height:180px}.pc-block .pc-upnext .pc-upnext-list{max-height:96px}}
+@media (max-width:720px){.pc-block .pm-main{flex-direction:column}.pc-block .pm-side{flex:0 0 auto;min-width:0;align-self:stretch;justify-content:flex-start}.pc-block .orb-wrap{width:196px;height:196px}.pc-block .hbtn{width:52px;height:52px}.pc-block .hero-play{width:76px;height:76px}.pc-block .pm-tools{grid-template-columns:1fr 1fr}.pc-block .tick-track span{font-size:15px}}
+.pc-block .upnext{width:100%;max-width:340px;margin:0 auto;}
+.pc-block .upnext .pc-upnext-list{max-height:168px;overflow-y:auto}
+.pc-block background:linear-gradient(180deg, .pc-block #0a0810, .pc-block #060409);
+  border:1px solid var(--line);border-radius:14px;padding:10px 12px;
+  box-shadow:inset 0 2px 10px rgba(0, .pc-block 0, .pc-block .85)}
+.upnext-head{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.pc-block .upnext-head span:first-child{font-size:10px;font-weight:900;letter-spacing:.3em;color:#fff}
+.pc-block .upnext-head .n{font-size:10px;font-weight:800;color:#fff;background:rgba(60,168,255,.3);
+  border-radius:999px;padding:1px 8px}
+.pc-block .upnext-head .n:empty{display:none}
+@keyframes blink{50%{opacity:.4}}
+@keyframes eqb{50%{transform:scaleY(.35)}}
+@keyframes tickmove{to{transform:translateX(calc(-50% - 32px))}}
+@keyframes eq{0%,100%{height:6px}50%{height:20px}}
+
+</style>
+<style id="universal-audio-css">
+/* CHAPTER AUDIO GLUE — the seat the harvested PowerCast deck stands in.
+   The deck's own CSS (powercast-deck.css, harvested verbatim) carries the
+   player; this block only seats it inside a chapter board: the seat fills
+   the board's picture space, the deck stacks for a one-third seat, the
+   audio+video block stands one-third player / two-thirds video, the
+   corner mini-player rides the story's settled audio law, and the
+   recorder's status line speaks in the panel. Family materials only:
+   obsidian, graphite, flat crisp white, the colour flow. */
+.pc-seat{position:absolute;inset:0;z-index:6;border-radius:inherit;overflow:hidden auto;background:linear-gradient(160deg,#101014,#17171d 55%,#0c0c10);scrollbar-width:thin}
+.pc-seat .pc-block{position:relative;width:100%;min-height:100%;margin:0;border-radius:0}
+.pc-seat .pm-main{flex-direction:column;gap:8px}
+/* the base's own slide rules size every .pm-art-frame for the chapter
+   boards (flex:1 1 auto, ID-stacked selectors up to #screen-slide
+   #slideMain). The seat's art thumb is a different seat with a
+   different size — these two rules carry !important on purpose, the
+   only rank the base's stack cannot outbid. */
+#screen-slide .pc-seat .pm-art{flex:0 0 auto !important}
+#screen-slide .pc-seat .pm-art-frame{width:118px !important;height:118px !important;flex:0 0 auto !important;aspect-ratio:auto !important}
+/* the base gives every slide .pm-art a portrait min-height (the chapter
+   boards' 9:16 law) and hides every slide .pm-cap — the deck's art is a
+   thumbnail and its cap carries ON AIR + the chapter's name, so inside
+   the seat both laws lift */
+#screen-slide.active .pc-seat .pm-art{min-height:0 !important}
+#screen-slide .pc-seat .pm-cap{display:flex !important}
+.pc-seat .orb-wrap{width:104px;height:104px;margin:0 auto}
+.pc-seat .orb-wrap canvas{width:100%;height:100%}
+.pc-seat .pm-tools{flex-wrap:wrap}
+.pc-seat .upnext{display:none}
+.pc-seat .pc-block.playing .onair{opacity:1}
+.pc-seat .onair{opacity:.45;transition:opacity .3s ease}
+.pc-remove{position:absolute;top:6px;right:6px;z-index:7;width:28px;height:28px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(10,10,14,.72);color:#fff;font-size:14px;line-height:1;cursor:pointer;display:none;align-items:center;justify-content:center}
+.pc-seat.owner .pc-remove{display:inline-flex}
+/* the audio+video block: one-third exact player, two-thirds video.
+   The video element itself lives in the floating dock (it must never
+   be torn out with a re-rendered board); the slot holds its space. */
+.pc-seat .pc-block.pc-av .pm-main{flex-direction:row;align-items:stretch}
+.pc-seat .pc-block.pc-av .pc-av-slot{flex:2 1 0;min-width:0;border-radius:14px;background:#000;aspect-ratio:16/9;align-self:flex-start}
+#storyVidDock{position:fixed;z-index:900;border-radius:14px;overflow:hidden;background:#000;display:none;pointer-events:none;box-shadow:0 10px 26px rgba(0,0,0,.5)}
+#storyVidDock video{width:100%;height:100%;object-fit:contain;background:#000;display:block}
+.pc-seat .pc-block.pc-av .pm-side{flex:1 1 0;min-width:150px}
+.pc-seat .pc-block.pc-av .pm-art{display:none}
+@media(max-width:640px){
+  .pc-seat .pc-block.pc-av .pm-main{flex-direction:column}
+  .pc-seat .pc-block.pc-av .pc-av-slot{flex:0 0 auto;height:180px}
+}
+/* the corner mini-player — the settled audio law: play starts in the
+   chapter; the corner keeps it playing while the citizen clicks through */
+#storyMini{position:fixed;right:12px;bottom:86px;z-index:2147483000;width:248px;max-width:calc(100vw - 24px);border-radius:16px;padding:10px 12px;color:#fff;background:linear-gradient(160deg,#17171d,#0d0d11);border:1px solid rgba(255,255,255,.22);box-shadow:0 14px 34px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.14);font-family:inherit}
+#storyMini[hidden]{display:none}
+#storyMini .sm-title{font-size:12.5px;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0 0 6px}
+#storyMini .sm-row{display:flex;align-items:center;gap:8px}
+#storyMini .sm-btn{flex:0 0 auto;width:36px;height:36px;border-radius:50%;border:1.5px solid rgba(255,255,255,.45);background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.30),transparent 50%),conic-gradient(from 210deg,#38383f,#191920,#2b2b33,#15151a,#33333b,#191920,#38383f);color:#fff;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+#storyMini .sm-stop{width:30px;height:30px;font-size:11px}
+#storyMini .sm-bar{flex:1 1 auto;height:5px;border-radius:3px;background:rgba(255,255,255,.18);overflow:hidden}
+#storyMini .sm-fill{height:100%;width:0%;background:#d4a017;border-radius:3px}
+#storyMini .sm-vid{width:100%;border-radius:10px;overflow:hidden;margin:0 0 8px;background:#000;aspect-ratio:16/9}
+/* recorder + panel bits, in the seam's own panel language */
+.pc-rec-status{padding:10px 12px;color:#fff;font-size:14.5px;display:flex;align-items:center;gap:9px}
+.pc-rec-dot{flex:0 0 auto;width:11px;height:11px;border-radius:50%;background:#5a5a64}
+.pc-rec-dot.live{background:#ff4d5e;box-shadow:0 0 10px rgba(255,77,94,.8);animation:pcPulse 1.1s ease-in-out infinite}
+@keyframes pcPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.3)}}
+.pc-note{padding:2px 12px 8px;color:rgba(255,255,255,.72);font-size:13px;line-height:1.45}
+
+</style>
 </head>
 <body>
 <div class="royal-frame" aria-hidden="true"><div class="rf-et top"></div><div class="rf-es left"></div><div class="rf-es right"></div><div class="rf-rim"></div><div class="rf-corner tl"></div><div class="rf-corner tr"></div><div class="rf-corner bl"></div><div class="rf-corner br"></div><div class="rf-n top"></div></div>
@@ -4611,6 +4820,7 @@ document.addEventListener('DOMContentLoaded', function(){
     var slide = document.getElementById('screen-slide');
     if (!slide || !slide.classList.contains('active')) return;
     var n = ev.target.closest('.ib-nwrap, .ib-n, .ib-img, .pm-nwrap, .pm-n');
+    if (n && ev.target.closest('.pc-block')) n = null; /* STORY AUDIO: the deck's taps drive the player, never the walk */
     if (n && slide.contains(n)){
       ev.preventDefault(); ev.stopImmediatePropagation();
       var f = document.getElementById('btnForward'); if (f) f.click();
@@ -4859,8 +5069,9 @@ body:not(.member-signed-in) .clone-tool{display:none!important}
      Naya Code): one small tool ball in the TOP-LEFT corner of EACH
      board — on the board screens AND on the cover — shown only to the
      owner through the base's own member gate. Its dropdown says
-     exactly four things — Add image · Add video · Edit text · Delete
-     this board — as living Hub-style rows, and each choice does its
+     Add image · Add video · Add audio (injected by the ported
+     PowerCast engine) · Edit text · Add Smart Block (the board
+     library, below) · Delete this board — as living Hub-style rows, and each choice does its
      one thing IN PLACE: the image seats in the board's picture space,
      the video seats and plays there, the words become editable on the
      board's own brushed-aluminium surface at full board space, and
@@ -5229,6 +5440,7 @@ function attachTools(){
         rowHTML('image', FLOW.purple, SVG.img, 'Add image') +
         rowHTML('video', FLOW.sapphire, SVG.vid, 'Add video') +
         rowHTML('text', FLOW.emerald, SVG.txt, 'Edit text') +
+        rowHTML('smart', FLOW.gold, SVG.plus, 'Add Smart Block') +
         rowHTML('delete', FLOW.red, SVG.del, 'Delete this board');
       m.addEventListener('click', function(ev){ ev.stopPropagation(); });
       stage.appendChild(m);
@@ -5322,6 +5534,7 @@ function doAct(t, act){
     return;
   }
   if (act === 'text'){ openTextEditor(t); return; }
+  if (act === 'smart'){ plus.click(); return; } /* Add Smart Block = the page's own board library — the same panel the plus opens; nothing new is invented */
   if (act === 'delete'){ askDelete(t); return; }
 }
 function commitVideo(t, inp){
@@ -5545,6 +5758,595 @@ applyPresenter();
 barForCover();
 applyCoverStore();
 syncChrome();
+})();
+
+</script>
+<script id="universal-audio">
+/* POWERCAST VOICE CANVAS — harvested from powercast-live.html (the VOICE CANVAS
+   section, near-verbatim) by fixround/harvest_powercast.py. Adapter: each block
+   owns its canvas; `playing` is read from the story audio engine each frame. */
+function pcVoice(canvas, isPlaying){
+  const cv = canvas, cx = cv.getContext("2d");
+  let amp = .12, tt = 0, voiceAmp = .07, burstS = .3, playing = false;
+  function sizeCv(){ const r = cv.getBoundingClientRect(), d = Math.min(2, window.devicePixelRatio || 1);
+    if (r.width > 0){ cv.width = r.width * d; cv.height = r.height * d; cx.setTransform(d, 0, 0, d, 0, 0); } }
+function drawWave(c,x){
+  const r=c.getBoundingClientRect();if(r.width===0)return;
+  const W=r.width,H=r.height,cx0=W/2,cy0=H/2,R=Math.min(W,H)*.5;
+  x.clearRect(0,0,W,H);
+  /* speech-syllable burst envelope: the "talking" driver */
+  const raw=Math.abs(Math.sin(tt*1.9)*.6+Math.sin(tt*3.1+1.2)*.3+Math.sin(tt*.7+.5)*.4);
+  burstS+=(Math.min(1,raw)-burstS)*.09;
+  const target=playing?(.3+.7*burstS):.09;
+  voiceAmp+=(target-voiceAmp)*.08;
+  const A=voiceAmp;
+  /* diamond aura: light diffused through the stone */
+  let g=x.createRadialGradient(cx0,cy0,0,cx0,cy0,R);
+  g.addColorStop(0,"rgba(255,250,240,"+(.16*A+.04).toFixed(3)+")");
+  g.addColorStop(.6,"rgba(232,228,248,"+(.07*A+.02).toFixed(3)+")");
+  g.addColorStop(1,"rgba(255,255,255,0)");
+  x.fillStyle=g;x.fillRect(0,0,W,H);
+  /* chrome datum ring */
+  x.beginPath();x.arc(cx0,cy0,R*.9,0,6.3);
+  x.strokeStyle="rgba(255,255,255,.32)";x.lineWidth=1.5;x.stroke();
+  /* facet ring: cut-diamond shimmer, slow rotation */
+  const NF=60;
+  for(let i=0;i<NF;i++){
+    const a0=i/NF*Math.PI*2+tt*.12;
+    const shim=Math.pow(Math.max(0,Math.sin(a0*4+tt*1.4)),3);
+    const al=.03+.24*shim*(.35+.65*A);
+    x.beginPath();
+    x.arc(cx0,cy0,R*.8,a0,a0+Math.PI*2/NF*.72);
+    x.strokeStyle="rgba(255,255,255,"+al.toFixed(3)+")";
+    x.lineWidth=3;x.lineCap="butt";
+    x.stroke();
+  }
+  /* voice rings: white diamond, platinum, champagne */
+  const rings=[
+    {rr:.6,col:"255,255,255",w:3,a:.95,sp:1},
+    {rr:.44,col:"232,232,240",w:2.2,a:.75,sp:-1.4},
+    {rr:.3,col:"247,234,208",w:1.8,a:.62,sp:2.2}
+  ];
+  x.lineCap="round";x.lineJoin="round";
+  rings.forEach((rg,ri)=>{
+    x.beginPath();
+    const N=140;
+    for(let k=0;k<=N;k++){
+      const a0=k/N*Math.PI*2;
+      const wob=Math.sin(a0*3+tt*(1.6+ri*.4)*rg.sp+ri*2)*.5
+               +Math.sin(a0*7-tt*1.1*rg.sp)*.3
+               +Math.sin(a0*13+tt*2.3)*.2;
+      const rad=R*rg.rr*(1+wob*A*.5);
+      const px=cx0+Math.cos(a0)*rad,py=cy0+Math.sin(a0)*rad;
+      if(k===0)x.moveTo(px,py);else x.lineTo(px,py);
+    }
+    x.closePath();
+    x.strokeStyle="rgba("+rg.col+","+rg.a.toFixed(2)+")";
+    x.lineWidth=rg.w;
+    x.shadowColor="rgba("+rg.col+",.9)";x.shadowBlur=playing?22:8;
+    x.stroke();
+  });
+  x.shadowBlur=0;
+  /* diamond core: white-hot heart */
+  const core=R*.12*(1+A*.8);
+  const cg=x.createRadialGradient(cx0,cy0,0,cx0,cy0,core*2.6);
+  cg.addColorStop(0,"rgba(255,255,255,"+(.9*A+.25).toFixed(3)+")");
+  cg.addColorStop(.4,"rgba(255,250,242,"+(.35*A+.08).toFixed(3)+")");
+  cg.addColorStop(1,"rgba(255,255,255,0)");
+  x.fillStyle=cg;x.beginPath();x.arc(cx0,cy0,core*2.6,0,6.3);x.fill();
+  /* sparkle glints: twinkling 4-point stars */
+  x.lineCap="round";
+  for(let sgi=0;sgi<4;sgi++){
+    const ga=sgi*Math.PI/4+tt*.25;
+    const twk=.35+.65*Math.abs(Math.sin(tt*2.1+sgi*1.7));
+    const len=core*(2.2+2.6*A*twk);
+    x.beginPath();
+    x.moveTo(cx0-Math.cos(ga)*len,cy0-Math.sin(ga)*len);
+    x.lineTo(cx0+Math.cos(ga)*len,cy0+Math.sin(ga)*len);
+    x.strokeStyle="rgba(255,255,255,"+(.5*twk*(.3+.7*A)).toFixed(3)+")";
+    x.lineWidth=1.6;
+    x.shadowColor="rgba(255,255,255,.9)";x.shadowBlur=12;
+    x.stroke();
+  }
+  x.shadowBlur=0;
+}
+function wave(){tt+=.025;const tgt=playing?1:.12;amp+=(tgt-amp)*.05;
+  drawWave(cv,cx);
+  requestAnimationFrame(wave);}
+  sizeCv();
+  var was = false;
+  (function loop(){ tt += .016; playing = !!isPlaying();
+    if (cv.isConnected){ was = true;
+      if (cv.getBoundingClientRect().width > 0){ sizeCv(); drawWave(cv, cx); }
+    } else if (was){ return; } /* the block left the page: stop, never leak a loop */
+    requestAnimationFrame(loop); })();
+}
+
+/* CHAPTER AUDIO — the story seam's audio extension (Shawn's ruling,
+   2026-12-07 ~13:04 MST: "now we can easily add audio to any chapter").
+   Every chapter board's editor gains Add audio. The block it seats is
+   the real PowerCast ProMax deck — markup, CSS and the voice-canvas
+   rings harvested from the live PowerCast page (fixround/
+   harvest_powercast.py) — wired to one page-level engine:
+   - Upload (MP3 or whatever) or Record yourself, in-frame, our
+     controls only. A take seats the deck in that board's seat and it
+     plays THAT chapter.
+   - The audio+video block: one-third exact player + two-thirds video,
+     the video playing THROUGH the player — one media, one transport.
+   - The mini-player law: play starts in the chapter; when the citizen
+     clicks through, the corner mini-player keeps it playing, with
+     pause/stop in the corner. Coming back re-docks the full deck.
+   Storage is the story's own: 'naya-page-audio-v1' — never the
+   editor's shared keys. Every save is read back before it is called
+   saved; an oversize take plays now and is named volatile, never
+   silently dropped. */
+(function(){
+'use strict';
+var DECK = "<section class=\"promax pc-block\" aria-label=\"PowerCast \u2014 chapter audio\">\n    <div class=\"pc-sentinel\"></div>\n    <div class=\"pm-top\"><span class=\"np-tag\">POWERCAST</span><span class=\"deck-status pc-status\">READY</span></div>\n    <div class=\"ticker pc-ticker\" hidden><div class=\"tick-track pc-ticktrack\"><span class=\"pc-ticka\"></span><span class=\"pc-tickb\" aria-hidden=\"true\"></span></div></div>\n    <div class=\"pm-main\">\n      <div class=\"pm-art\">\n       <div class=\"pm-art-frame\">\n        <div class=\"pm-art-blur pc-art-blur\"></div>\n        <img class=\"pc-art-img\" alt=\"\" src=\"{{ART}}\">\n       </div>\n        <div class=\"pm-cap\">\n          <div class=\"onair\"><span class=\"onair-dot\"></span>ON AIR</div>\n          <div class=\"hero-eq\" aria-hidden=\"true\"><span></span><span></span><span></span><span></span><span></span></div>\n          <div class=\"station\">{{STATION}}</div>\n        </div>\n      </div>\n      <div class=\"pm-side\">\n        <div class=\"orb-wrap\"><canvas class=\"pc-voice\"></canvas></div>\n        <div class=\"deck-ctl\">\n          <button class=\"hbtn pc-prev\" aria-label=\"Previous\">&#9198;</button>\n          <button class=\"hbtn pc-back\" aria-label=\"Back 15 seconds\">&#8630;<small>15</small></button>\n          <button class=\"hero-play pc-play\" aria-label=\"Play or pause\">&#9654;</button>\n          <button class=\"hbtn pc-fwd\" aria-label=\"Forward 30 seconds\"><small>30</small>&#8631;</button>\n          <button class=\"hbtn pc-next\" aria-label=\"Next\">&#9197;</button>\n                  </div>\n        <div class=\"deck-seekrow\">\n          <span class=\"pc-tcur\">0:00</span>\n          <div class=\"hero-seek pc-seek\"><div class=\"hero-seek-fill pc-fill\"></div></div>\n          <span class=\"pc-tdur\">0:00</span>\n        </div>\n        <div class=\"upnext pc-upnext\">\n          <div class=\"upnext-head\"><span>UP NEXT</span><span class=\"n pc-upnext-n\"></span></div>\n          <div class=\"pc-upnext-list\"></div>\n        </div>\n      </div>\n    </div>\n    <div class=\"pm-tools\">\n      <button class=\"toolbtn pc-shuffle\" aria-label=\"Shuffle\">&#8646; Shuffle</button>\n      <button class=\"toolbtn pc-plist\" aria-label=\"Playlist\">&#9776; Playlist <span class=\"n pc-plist-n\"></span></button>\n      <button class=\"toolbtn pc-save\" aria-label=\"Save episode\">&#9825; Save</button>\n      <button class=\"toolbtn pc-share\" aria-label=\"Share episode\">&#10150; Share</button>\n    </div>\n  </section>";
+var AKEY = 'naya-page-audio-v1';
+var FLOW = { purple:'#8e24aa', sapphire:'#0f52ba', emerald:'#07925f', gold:'#d4a017', red:'#c62828' };
+var SVG = {
+  audio:'<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6"/><path d="M18 6.8a7.4 7.4 0 0 1 0 10.4"/></svg>',
+  up:'<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15.5v-10M7 9.8L12 4.8l5 5"/><path d="M4.5 19.5h15"/></svg>',
+  rec:'<svg viewBox="0 0 24 24" width="19" height="19" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="5.5" fill="#fff"/></svg>',
+  vid:'<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="13" height="13" rx="2.5"/><path d="M16 10.2l5-2.7v9l-5-2.7"/></svg>',
+  go:'<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg>',
+  del:'<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5h16M9.5 6V4.8A.8.8 0 0 1 10.3 4h3.4a.8.8 0 0 1 .8.8V6M6.5 6.5l.8 12A2 2 0 0 0 9.3 20.4h5.4a2 2 0 0 0 2-1.9l.8-12M10 10.5v6M14 10.5v6"/></svg>'
+};
+function $(q, r){ return (r || document).querySelector(q); }
+function $$(q, r){ return Array.prototype.slice.call((r || document).querySelectorAll(q)); }
+
+/* ---------- the story's own audio store ---------- */
+var db = { e:{}, s:[] };
+try{ var raw = JSON.parse(localStorage.getItem(AKEY) || 'null'); if (raw && raw.e) db = raw; }catch(e){}
+function persist(){
+  try{ localStorage.setItem(AKEY, JSON.stringify(db));
+    return localStorage.getItem(AKEY) === JSON.stringify(db);
+  }catch(err){ return false; }
+}
+function keyOf(idx, slot){ return idx + '-' + slot; }
+function saveEntry(key, entry){
+  db.e[key] = entry;
+  if (!persist()){
+    entry.volatile = true; /* plays now; named honestly; never silently kept */
+    try{ delete db.e[key]; persist(); }catch(e){}
+    db.e[key] = entry;
+    return false;
+  }
+  return true;
+}
+
+/* ---------- shared chrome: the seam's own panel + toast elements ---------- */
+function toast2(msg){
+  var t = $('.clone-toast'); if (!t) return;
+  t.textContent = msg; t.classList.add('show');
+  if (t._tm) clearTimeout(t._tm);
+  t._tm = setTimeout(function(){ t.classList.remove('show'); }, 3000);
+}
+function openPanel2(html, wide){
+  var p = $('.clone-panel'); if (!p) return;
+  p.innerHTML = '<div class="clone-card' + (wide ? ' wide' : '') + '">' + html + '</div>';
+  p.hidden = false;
+}
+function closePanel2(){ var p = $('.clone-panel'); if (p){ p.hidden = true; p.innerHTML = ''; } }
+function row2(act, color, glyph, label){
+  return '<button type="button" class="clone-row" data-act="' + act + '" style="--c:' + color + ';--cg:' + color + '8c"><span class="ball"><span class="marbleflow"></span>' + glyph + '</span><span class="lbl">' + label + '</span></button>';
+}
+function wireRows(scope, fn){
+  $$('[data-act]', scope).forEach(function(r){ r.addEventListener('click', function(){ fn(r.getAttribute('data-act'), r); }); });
+}
+
+/* ---------- the engine: one media heart for the whole story ---------- */
+var host = document.createElement('div');
+host.id = 'storyAudioHost'; host.style.display = 'none';
+document.body.appendChild(host);
+var aEl = document.createElement('audio'); aEl.preload = 'metadata'; host.appendChild(aEl);
+/* the video never lives inside a board: the walk re-renders its boards
+   on every step, and a media element torn out with its board is paused
+   by the browser. It lives in a floating dock that stands exactly over
+   the block's video seat — and over the mini-player's frame when the
+   citizen clicks through — so the picture never leaves the document
+   and never stops. */
+var vDock = document.createElement('div');
+vDock.id = 'storyVidDock';
+var vEl = document.createElement('video'); vEl.preload = 'metadata'; vEl.setAttribute('playsinline', '');
+vDock.appendChild(vEl);
+document.body.appendChild(vDock);
+var eng = { key:null, kind:null, media:null };
+function chapterTitle(idx){
+  var g = (typeof GROUPS !== 'undefined') && GROUPS[idx];
+  return (g && g.t) ? g.t : ('Chapter ' + (idx + 1));
+}
+function engLoad(key){
+  var entry = db.e[key]; if (!entry) return false;
+  if (eng.media && eng.key !== key){ try{ eng.media.pause(); }catch(e){} }
+  eng.key = key; eng.kind = entry.kind;
+  eng.media = entry.kind === 'av' ? vEl : aEl;
+  var other = entry.kind === 'av' ? aEl : vEl;
+  try{ other.pause(); }catch(e){}
+  eng.media.src = entry.kind === 'av' ? entry.video : entry.src;
+  try{ eng.media.load(); }catch(e){}
+  dockVideo(); refreshDecks();
+  return true;
+}
+function engStop(){
+  if (eng.media){ try{ eng.media.pause(); eng.media.removeAttribute('src'); eng.media.load(); }catch(e){} }
+  eng.key = null; eng.kind = null; eng.media = null;
+  vDock.style.display = 'none';
+  refreshDecks(); refreshMini();
+}
+function engToggle(key){
+  if (eng.key !== key || !eng.media){ if (!engLoad(key)) return; }
+  if (eng.media.paused) { var p = eng.media.play(); if (p && p.catch) p.catch(function(){ toast2('That audio could not play here.'); }); }
+  else eng.media.pause();
+  refreshDecks(); refreshMini();
+}
+[aEl, vEl].forEach(function(m){
+  ['play', 'pause', 'ended', 'loadedmetadata'].forEach(function(ev){
+    m.addEventListener(ev, function(){ refreshDecks(); refreshMini(); });
+  });
+});
+
+/* ---------- the corner mini-player ---------- */
+var mini = document.createElement('div');
+mini.id = 'storyMini'; mini.hidden = true;
+mini.innerHTML = '<div class="sm-vid"></div><p class="sm-title"></p>' +
+  '<div class="sm-row"><button type="button" class="sm-btn sm-toggle" aria-label="Play or pause">&#9654;</button>' +
+  '<div class="sm-bar"><div class="sm-fill"></div></div>' +
+  '<button type="button" class="sm-btn sm-stop" aria-label="Stop">&#9632;</button></div>';
+document.body.appendChild(mini);
+$('.sm-toggle', mini).addEventListener('click', function(){ if (eng.key) engToggle(eng.key); });
+$('.sm-stop', mini).addEventListener('click', function(){ engStop(); });
+function onEngineChapter(){
+  if (!eng.key) return false;
+  var idx = parseInt(eng.key.split('-')[0], 10);
+  var slide = $('#screen-slide');
+  if (!slide || !slide.classList.contains('active')) return false;
+  if (typeof END_MODE !== 'undefined' && END_MODE) return false;
+  if (typeof window.current !== 'number' || window.current !== idx) return false;
+  var dv = $('#depthView');
+  if (dv && !dv.hidden && dv.offsetParent !== null) return false; /* depth open: the corner keeps the controls */
+  return true;
+}
+function refreshMini(){
+  var show = !!eng.key && !onEngineChapter();
+  mini.hidden = !show;
+  if (!show){ if (eng.kind === 'av') dockVideo(); return; }
+  var idx = parseInt(eng.key.split('-')[0], 10);
+  $('.sm-title', mini).textContent = chapterTitle(idx) + ' — chapter audio';
+  $('.sm-toggle', mini).innerHTML = (eng.media && !eng.media.paused) ? '&#10074;&#10074;' : '&#9654;';
+  var vid = $('.sm-vid', mini);
+  vid.style.display = eng.kind === 'av' ? '' : 'none';
+  if (eng.kind === 'av') dockVideo();
+}
+function placeDock(r){
+  if (!r || r.width < 8 || r.height < 8){ vDock.style.display = 'none'; return; }
+  vDock.style.display = 'block';
+  vDock.style.left = r.left + 'px'; vDock.style.top = r.top + 'px';
+  vDock.style.width = r.width + 'px'; vDock.style.height = r.height + 'px';
+}
+function dockVideo(){
+  if (eng.kind !== 'av' || !eng.key){ vDock.style.display = 'none'; return; }
+  if (onEngineChapter()){
+    var slot = $('.pc-seat[data-key="' + eng.key + '"] .pc-av-slot');
+    if (slot){ placeDock(slot.getBoundingClientRect()); return; }
+  }
+  if (!mini.hidden) placeDock($('.sm-vid', mini).getBoundingClientRect());
+  else vDock.style.display = 'none';
+}
+
+/* ---------- seating the deck in a chapter board ---------- */
+function slotHostEl(slot){
+  if (slot === 'A'){ var c = $('#slideBoardsA'); return c ? (c.querySelector('.ib-layer') || c) : null; }
+  if (slot === 'B'){ var c2 = $('#slideBoardsB'); return c2 ? (c2.querySelector('.ib-layer') || c2) : null; }
+  return $('#slideMain .pm-art-frame');
+}
+function plateOf(hostEl){
+  var img = hostEl ? hostEl.querySelector('img') : null;
+  return img ? (img.getAttribute('src') || '') : '';
+}
+function seatAll(){
+  var slide = $('#screen-slide');
+  if (!slide || !slide.classList.contains('active')) return;
+  if (typeof END_MODE !== 'undefined' && END_MODE) return;
+  if (typeof window.current !== 'number') return;
+  var idx = window.current;
+  ['A', 'B', 'C'].forEach(function(slot){
+    var key = keyOf(idx, slot), h = slotHostEl(slot);
+    if (!h) return;
+    var seat = h.querySelector(':scope > .pc-seat');
+    var entry = db.e[key];
+    if (!entry){ if (seat) seat.remove(); return; }
+    if (seat && seat.getAttribute('data-key') === key){ markOwner(seat, h); return; }
+    if (seat) seat.remove();
+    seat = document.createElement('div');
+    seat.className = 'pc-seat'; seat.setAttribute('data-key', key);
+    var html = DECK.replace('{{ART}}', plateOf(h)).replace('{{STATION}}', chapterTitle(idx));
+    if (entry.kind === 'av') html = html.replace('class="promax pc-block"', 'class="promax pc-block pc-av"');
+    seat.innerHTML = html + '<button type="button" class="pc-remove" aria-label="Remove this audio">&#10005;</button>';
+    if (entry.kind === 'av'){
+      var main = $('.pm-main', seat);
+      var slotDiv = document.createElement('div'); slotDiv.className = 'pc-av-slot';
+      main.insertBefore(slotDiv, main.firstChild);
+    }
+    h.appendChild(seat);
+    wireDeck(seat, key);
+    markOwner(seat, h);
+    var cv = $('.pc-voice', seat);
+    if (cv && typeof pcVoice === 'function') pcVoice(cv, function(){ return eng.key === key && !!eng.media && !eng.media.paused; });
+    if (eng.key === key) dockVideo();
+    refreshDeck(seat, key);
+  });
+}
+function markOwner(seat, h){ seat.classList.toggle('owner', !!h.querySelector('.clone-tool')); }
+function fmt(t){
+  if (!isFinite(t) || t < 0) t = 0;
+  var m = Math.floor(t / 60), s = Math.floor(t % 60);
+  return m + ':' + (s < 10 ? '0' : '') + s;
+}
+function refreshDeck(seat, key){
+  var mine = eng.key === key && !!eng.media;
+  var playing = mine && !eng.media.paused;
+  seat.classList.toggle('playing', playing);
+  $('.pc-play', seat).innerHTML = playing ? '&#10074;&#10074;' : '&#9654;';
+  $('.pc-status', seat).textContent = mine ? (playing ? 'PLAYING' : (eng.media.ended ? 'READY' : (eng.media.readyState ? 'PAUSED' : 'READY'))) : 'READY';
+  var cur = mine ? eng.media.currentTime : 0, dur = mine ? eng.media.duration : 0;
+  $('.pc-tcur', seat).textContent = fmt(cur);
+  $('.pc-tdur', seat).textContent = fmt(dur);
+  var fill = $('.pc-fill', seat);
+  if (fill) fill.style.width = (dur > 0 ? (cur / dur * 100) : 0) + '%';
+  var sv = $('.pc-save', seat);
+  if (sv) sv.innerHTML = (db.s.indexOf(key) >= 0 ? '&#9829;' : '&#9825;') + ' Save';
+  var up = $('.pc-upnext', seat), list = $('.pc-upnext-list', seat), cnt = $('.pc-upnext-n', seat);
+  if (up && list){
+    var nx = nextAudioChapter(parseInt(key.split('-')[0], 10));
+    if (nx >= 0){ up.style.display = ''; list.textContent = chapterTitle(nx); if (cnt) cnt.textContent = ''; }
+    else up.style.display = 'none';
+  }
+  var pc = $('.pc-plist-n', seat);
+  if (pc) pc.textContent = '(' + Object.keys(db.e).length + ')';
+}
+function refreshDecks(){ $$('.pc-seat').forEach(function(seat){ refreshDeck(seat, seat.getAttribute('data-key')); }); }
+function nextAudioChapter(fromIdx){
+  var keys = Object.keys(db.e).map(function(k){ return parseInt(k.split('-')[0], 10); }).sort(function(a, b){ return a - b; });
+  for (var i = 0; i < keys.length; i++) if (keys[i] > fromIdx) return keys[i];
+  return -1;
+}
+function prevAudioChapter(fromIdx){
+  var keys = Object.keys(db.e).map(function(k){ return parseInt(k.split('-')[0], 10); }).sort(function(a, b){ return b - a; });
+  for (var i = 0; i < keys.length; i++) if (keys[i] < fromIdx) return keys[i];
+  return -1;
+}
+function jumpWalk(target){
+  if (typeof window.current !== 'number') return;
+  var steps = target - window.current, n = Math.abs(steps);
+  var btn = $(steps > 0 ? '#btnForward' : '#btnBack');
+  if (!btn || !n) return;
+  var i = 0;
+  (function step(){ if (i++ >= n) { setTimeout(seatAll, 250); return; } btn.click(); setTimeout(step, 160); })();
+}
+function wireDeck(seat, key){
+  var idx = parseInt(key.split('-')[0], 10);
+  $('.pc-play', seat).addEventListener('click', function(){ engToggle(key); });
+  $('.pc-back', seat).addEventListener('click', function(){ if (eng.key !== key && !engLoad(key)) return; eng.media.currentTime = Math.max(0, eng.media.currentTime - 15); });
+  $('.pc-fwd', seat).addEventListener('click', function(){ if (eng.key !== key && !engLoad(key)) return; eng.media.currentTime = Math.min(eng.media.duration || 1e9, eng.media.currentTime + 30); });
+  $('.pc-seek', seat).addEventListener('click', function(e){
+    if (eng.key !== key && !engLoad(key)) return;
+    var r = this.getBoundingClientRect(); if (!r.width || !isFinite(eng.media.duration)) return;
+    eng.media.currentTime = ((e.clientX - r.left) / r.width) * eng.media.duration;
+  });
+  $('.pc-prev', seat).addEventListener('click', function(){ var p = prevAudioChapter(idx); if (p >= 0) jumpWalk(p); else toast2('No earlier chapter carries audio yet.'); });
+  $('.pc-next', seat).addEventListener('click', function(){ var n = nextAudioChapter(idx); if (n >= 0) jumpWalk(n); else toast2('No later chapter carries audio yet.'); });
+  $('.pc-save', seat).addEventListener('click', function(){
+    var i = db.s.indexOf(key);
+    if (i >= 0){ db.s.splice(i, 1); toast2('Taken off your saved list.'); }
+    else { db.s.push(key); toast2('Saved — this chapter’s audio is in your saved list.'); }
+    persist(); refreshDeck(seat, key);
+  });
+  $('.pc-share', seat).addEventListener('click', function(){
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(location.href).then(function(){ toast2('Link copied — share the story.'); }, function(){ toast2('Copy the page link from your address bar to share.'); });
+    } else toast2('Copy the page link from your address bar to share.');
+  });
+  $('.pc-shuffle', seat).addEventListener('click', function(){ toast2('The story plays in chapter order — there is no shuffle on the ladder.'); });
+  $('.pc-plist', seat).addEventListener('click', function(){ openChaptersPanel(); });
+  $('.pc-remove', seat).addEventListener('click', function(){
+    delete db.e[key];
+    var si = db.s.indexOf(key); if (si >= 0) db.s.splice(si, 1);
+    persist();
+    if (eng.key === key) engStop();
+    seatAll();
+    toast2('Audio taken off this board. The board is yours again.');
+  });
+}
+function openChaptersPanel(){
+  var keys = Object.keys(db.e).sort(function(a, b){ return parseInt(a, 10) - parseInt(b, 10); });
+  if (!keys.length){ toast2('No chapter carries audio yet.'); return; }
+  var html = keys.map(function(k){
+    var idx = parseInt(k.split('-')[0], 10);
+    return row2('go-' + idx, FLOW.sapphire, SVG.audio, chapterTitle(idx));
+  }).join('');
+  openPanel2(html);
+  var p = $('.clone-panel');
+  wireRows(p, function(act){ if (act.indexOf('go-') === 0){ closePanel2(); jumpWalk(parseInt(act.slice(3), 10)); } });
+}
+
+/* ---------- the editor's new row: Add audio ---------- */
+var lastTool = null;
+document.addEventListener('click', function(e){
+  var t = e.target && e.target.closest ? e.target.closest('.clone-tool') : null;
+  if (t) lastTool = t;
+}, true);
+function targetFromTool(tool){
+  if (!tool) return null;
+  if (tool.closest('#screen-cover')) return { kind:'cover' };
+  if (tool.closest('#slideBoardsA')) return { kind:'slide', slot:'A' };
+  if (tool.closest('#slideBoardsB')) return { kind:'slide', slot:'B' };
+  if (tool.closest('#slideMain')) return { kind:'slide', slot:'C' };
+  return null;
+}
+var stageEl = $('.stage');
+if (stageEl){
+  new MutationObserver(function(){
+    $$('.clone-menu', stageEl).forEach(function(m){
+      if (m.querySelector('[data-act="audio"]')) return;
+      var row = document.createElement('button');
+      row.type = 'button'; row.className = 'clone-row'; row.setAttribute('data-act', 'audio');
+      row.setAttribute('style', '--c:' + FLOW.gold + ';--cg:' + FLOW.gold + '8c');
+      row.innerHTML = '<span class="ball"><span class="marbleflow"></span>' + SVG.audio + '</span><span class="lbl">Add audio</span>';
+      row.addEventListener('click', function(ev){
+        ev.stopPropagation();
+        var target = targetFromTool(lastTool);
+        m.remove();
+        if (!target || target.kind !== 'slide'){ toast2('Audio seats on a chapter — open any chapter and add it there.'); return; }
+        openAudioPanel(target);
+      });
+      m.appendChild(row);
+      var r = m.getBoundingClientRect();
+      if (r.bottom > window.innerHeight - 6) m.style.top = Math.max(6, parseFloat(m.style.top || '0') - (r.bottom - window.innerHeight + 10)) + 'px';
+    });
+  }).observe(stageEl, { childList:true, subtree:true });
+}
+
+/* ---------- the Add audio panel: upload · record · audio+video ---------- */
+var fileInput = document.createElement('input');
+fileInput.type = 'file'; fileInput.accept = 'audio/*'; fileInput.style.display = 'none';
+document.body.appendChild(fileInput);
+var pendingTarget = null;
+fileInput.addEventListener('change', function(){
+  var f = fileInput.files && fileInput.files[0];
+  fileInput.value = '';
+  if (!f || !pendingTarget) return;
+  var rd = new FileReader();
+  rd.onload = function(){
+    seatAudio(pendingTarget, { kind:'audio', src:String(rd.result), name:f.name });
+    pendingTarget = null;
+  };
+  rd.onerror = function(){ toast2('That file could not be read.'); pendingTarget = null; };
+  rd.readAsDataURL(f);
+});
+function seatAudio(target, entry){
+  if (typeof window.current !== 'number') return;
+  var key = keyOf(window.current, target.slot);
+  var kept = saveEntry(key, entry);
+  seatAll();
+  toast2(kept ? 'Saved — this chapter now carries its audio.' : 'That audio is too large to keep on this page — it plays now, but it will not stay after a reload.');
+}
+function openAudioPanel(target){
+  if (typeof window.current !== 'number') return;
+  var key = keyOf(window.current, target.slot);
+  var has = !!db.e[key];
+  var html = row2('upload', FLOW.gold, SVG.up, 'Upload audio') +
+             row2('record', FLOW.sapphire, SVG.rec, 'Record yourself') +
+             row2('av', FLOW.purple, SVG.vid, 'Audio + Video block') +
+             (has ? row2('remove', FLOW.red, SVG.del, 'Remove this board’s audio') : '') +
+             '<div class="pc-note">Upload an MP3 (or any audio file), record your own voice in this frame, or seat the audio+video block — one-third player, two-thirds video, one transport. The block takes this board’s seat; your audio plays from this chapter, and the corner mini-player keeps it playing while you click through.</div>';
+  openPanel2(html);
+  var p = $('.clone-panel');
+  wireRows(p, function(act){
+    if (act === 'upload'){ pendingTarget = target; closePanel2(); fileInput.click(); }
+    else if (act === 'record'){ openRecordPanel(target); }
+    else if (act === 'av'){ openAvPanel(target); }
+    else if (act === 'remove'){
+      delete db.e[key]; persist();
+      if (eng.key === key) engStop();
+      closePanel2(); seatAll();
+      toast2('Audio taken off this board.');
+    }
+  });
+}
+function openAvPanel(target){
+  var html = '<div class="clone-urlrow"><input class="clone-url" type="url" inputmode="url" placeholder="Paste a direct video file link (mp4 or webm)" aria-label="Video file link"></div>' +
+             row2('go', FLOW.emerald, SVG.go, 'Seat the Audio + Video block') +
+             '<div class="pc-note">The video stands two-thirds wide and its sound plays THROUGH the player — one play, one pause, one seek for both. It needs a direct video file; a watch-page link cannot be driven by the player’s transport.</div>';
+  openPanel2(html, true);
+  var p = $('.clone-panel'), inp = $('.clone-url', p);
+  if (inp) inp.focus();
+  wireRows(p, function(act){
+    if (act !== 'go') return;
+    var url = inp ? inp.value.trim() : '';
+    if (!/\.(mp4|webm|m4v|mov)(\?|#|$)/i.test(url)){ toast2('That link is not a direct video file — the audio+video block needs an mp4 or webm file.'); return; }
+    closePanel2();
+    seatAudio(target, { kind:'av', video:url, name:'Audio + Video' });
+  });
+}
+
+/* ---------- record yourself, in-frame, our controls only ---------- */
+var rec = { mr:null, stream:null, chunks:[], timer:null, secs:0, blob:null };
+function openRecordPanel(target){
+  var html = '<div class="pc-rec-status"><span class="pc-rec-dot"></span><span class="pc-rec-txt">Ready when you are.</span></div>' +
+             row2('rec', FLOW.red, SVG.rec, 'Start recording') +
+             row2('use', FLOW.emerald, SVG.go, 'Use this recording') +
+             row2('back', FLOW.sapphire, SVG.audio, 'Back') +
+             '<div class="pc-note">Your voice is recorded right here, in this frame — nothing leaves the page until you seat it on the chapter.</div>';
+  openPanel2(html);
+  var p = $('.clone-panel');
+  var useRow = $('[data-act="use"]', p); if (useRow) useRow.style.display = 'none';
+  wireRows(p, function(act, row){
+    if (act === 'back'){ stopRec(true); openAudioPanel(target); }
+    else if (act === 'rec'){ if (rec.mr) stopRec(false); else startRec(p, target); }
+    else if (act === 'use'){
+      if (!rec.blob) return;
+      var rd = new FileReader();
+      rd.onload = function(){ stopRec(true); closePanel2(); seatAudio(target, { kind:'audio', src:String(rd.result), name:'Your recording' }); };
+      rd.readAsDataURL(rec.blob);
+    }
+  });
+}
+function recStatus(p, txt, live){
+  var t = $('.pc-rec-txt', p), d = $('.pc-rec-dot', p);
+  if (t) t.textContent = txt;
+  if (d) d.classList.toggle('live', !!live);
+}
+function startRec(p, target){
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined'){
+    toast2('Recording isn’t available in this browser — upload the chapter’s audio instead.');
+    return;
+  }
+  navigator.mediaDevices.getUserMedia({ audio:true }).then(function(stream){
+    rec.stream = stream; rec.chunks = []; rec.blob = null; rec.secs = 0;
+    rec.mr = new MediaRecorder(stream);
+    rec.mr.ondataavailable = function(e){ if (e.data && e.data.size) rec.chunks.push(e.data); };
+    rec.mr.onstop = function(){
+      if (rec.stream){ rec.stream.getTracks().forEach(function(t){ t.stop(); }); rec.stream = null; }
+      if (rec.timer){ clearInterval(rec.timer); rec.timer = null; }
+      rec.mr = null;
+      if (rec.chunks.length){
+        rec.blob = new Blob(rec.chunks, { type: rec.chunks[0].type || 'audio/webm' });
+        recStatus(p, 'Your take is ready — ' + rec.secs + 's. Use it, or record again.', false);
+        var u = $('[data-act="use"]', p); if (u) u.style.display = '';
+      }
+      var r = $('[data-act="rec"] .lbl', p); if (r) r.textContent = 'Start recording';
+    };
+    rec.mr.start(250);
+    recStatus(p, 'Recording… 0s', true);
+    var r = $('[data-act="rec"] .lbl', p); if (r) r.textContent = 'Stop recording';
+    rec.timer = setInterval(function(){ rec.secs++; recStatus(p, 'Recording… ' + rec.secs + 's', true); }, 1000);
+  }).catch(function(){
+    toast2('The microphone could not be reached here — upload the chapter’s audio instead.');
+  });
+}
+function stopRec(discard){
+  if (rec.mr){ try{ rec.mr.stop(); }catch(e){} }
+  if (rec.timer){ clearInterval(rec.timer); rec.timer = null; }
+  if (rec.stream){ rec.stream.getTracks().forEach(function(t){ t.stop(); }); rec.stream = null; }
+  if (discard){ rec.blob = null; rec.chunks = []; }
+}
+
+/* ---------- keep the seats + the mini true as the citizen moves ---------- */
+var slideEl = $('#screen-slide');
+if (slideEl) new MutationObserver(function(){ setTimeout(seatAll, 120); }).observe(slideEl, { childList:true, subtree:true });
+setInterval(function(){
+  seatAll();
+  refreshMini();
+  dockVideo();
+  if (eng.media && eng.key){
+    var f = $('.sm-fill', mini);
+    if (f && isFinite(eng.media.duration) && eng.media.duration > 0) f.style.width = (eng.media.currentTime / eng.media.duration * 100) + '%';
+    refreshDecks();
+  }
+}, 450);
+seatAll();
 })();
 
 </script>
