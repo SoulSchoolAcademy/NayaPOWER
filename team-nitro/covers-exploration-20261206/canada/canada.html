@@ -462,8 +462,10 @@
     + '</svg>';
   var homeLine = document.getElementById('homeLine');
   function setLabel(s){
+    if (window.__canadaCustom && window.__canadaCustom.seated) return; /* the citizen's own cover holds the plaque */
     placeName.style.opacity = 0;
     setTimeout(function(){
+      if (window.__canadaCustom && window.__canadaCustom.seated) return;
       placeName.innerHTML = s.name;
       var g = GEO[s.id] || {};
       homeLine.innerHTML = FLAG_SVG + '<span>' + (g.city || s.sub || '') + ' · ' + (g.region || '') + ' · ' + COUNTRY + '</span>';
@@ -709,6 +711,7 @@
     window.__canadaCustom = { seated:false, name:null, width:null, height:null, duration:null };
     document.getElementById('removeCustom').style.display = 'none';
     upStatus.textContent = 'Your cover is removed \u2014 the Canada journey is back.';
+    if (cur.scene) setLabel(cur.scene);
   });
   upFile.addEventListener('change', function(){
     var f = upFile.files && upFile.files[0];
@@ -737,6 +740,8 @@
       var p = customVid.play(); if (p && p.catch) p.catch(function(){});
       customVid.classList.add('on');
       window.__canadaCustom = { seated:true, name:f.name, width:w, height:h, duration:Math.round(d * 10) / 10 };
+      placeName.innerHTML = 'Your Active Home Cover';
+      homeLine.innerHTML = FLAG_SVG + '<span>Your cover, seated &middot; ' + COUNTRY + '</span>';
       document.getElementById('removeCustom').style.display = '';
       upStatus.innerHTML = '<span class="ok">Your cover is seated.</span> ' + f.name + ' \u00b7 1920 \u00d7 640 \u00b7 ' + Math.round(d) + ' seconds \u2014 it is playing in your cover now.';
     });
