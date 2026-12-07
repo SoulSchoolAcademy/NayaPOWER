@@ -4682,11 +4682,11 @@ body:not(.member-signed-in) .clone-tool{display:none!important}
 @keyframes clone-chase{to{--a:360deg}}
 @keyframes clone-jewel-flow{to{transform:rotate(360deg)}}
 @keyframes clone-shimmer{0%,72%{left:-90%}100%{left:170%}}
-.clone-menu{position:absolute;top:58px;left:10px;z-index:36;width:min(252px,calc(100% - 20px));box-sizing:border-box;padding:8px;border-radius:18px;border:1px solid #252B39;background:linear-gradient(180deg,#171B25,#0B0D12 72%);box-shadow:0 26px 54px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.16),inset 0 -10px 20px rgba(0,0,0,.55)}
+.clone-menu{position:absolute;top:0;left:0;z-index:58;width:min(252px,calc(100% - 20px));max-height:calc(100% - 12px);overflow:auto;box-sizing:border-box;padding:8px;border-radius:18px;border:1px solid #252B39;background:linear-gradient(180deg,#171B25,#0B0D12 72%);box-shadow:0 26px 54px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.16),inset 0 -10px 20px rgba(0,0,0,.55)}
 .clone-menu[hidden]{display:none!important}
 .clone-row{--c:#8e24aa;--cg:rgba(142,36,170,.55);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:flex-start;gap:10px;width:100%;box-sizing:border-box;min-height:52px;padding:6px 14px 6px 6px;border-radius:16px;border:1.5px solid var(--c);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 26%,#0a0a0e 74%) 0%,#0c0c10 55%,#050607 100%);color:#fff;font-family:Marcellus,serif;font-size:17px;letter-spacing:.04em;text-align:left;cursor:pointer;box-shadow:0 10px 20px rgba(0,0,0,.84),0 14px 20px -10px var(--cg),inset 0 1px 0 rgba(255,255,255,.20),inset 0 -6px 12px rgba(0,0,0,.55);text-shadow:0 2px 0 rgba(0,0,0,.85);transition:transform .25s cubic-bezier(.34,1.56,.64,1),box-shadow .25s ease}
 .clone-row + .clone-row{margin-top:8px}
-.clone-row::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--a),transparent 0deg,var(--c) 42deg,transparent 88deg,transparent 178deg,rgba(255,255,255,.85) 218deg,transparent 262deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;animation:clone-chase 7s linear infinite;opacity:.5;pointer-events:none}
+.clone-row::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;background:conic-gradient(from var(--a),transparent 0deg,var(--c) 34deg,rgba(255,255,255,.95) 58deg,var(--c) 82deg,transparent 124deg,transparent 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;animation:clone-chase 7s linear infinite;opacity:.95;pointer-events:none}
 .clone-row::after{content:"";position:absolute;top:0;bottom:0;width:42%;left:-90%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.13),transparent);animation:clone-shimmer 5.2s ease-in-out infinite;pointer-events:none}
 .clone-row:hover{transform:translateY(-1px);box-shadow:0 14px 26px rgba(0,0,0,.85),0 0 22px var(--cg),0 16px 24px -8px var(--cg),inset 0 1px 0 rgba(255,255,255,.28),inset 0 -6px 12px rgba(0,0,0,.55)}
 .clone-row:hover::before{opacity:1}
@@ -4698,9 +4698,9 @@ body:not(.member-signed-in) .clone-tool{display:none!important}
 
 /* ---- PANELS — one in-frame stage overlay for every ask: black card,
    white text, real depth, light on open. Wide where the job is wide. ---- */
-.clone-panel{position:absolute;inset:0;z-index:60;display:grid;place-items:center;background:rgba(3,4,7,.5);padding:14px;box-sizing:border-box}
+.clone-panel{position:absolute;inset:0;z-index:60;display:grid;place-items:center;background:rgba(3,4,7,.5);padding:14px;box-sizing:border-box;pointer-events:none}
 .clone-panel[hidden]{display:none!important}
-.clone-card{width:min(440px,94%);max-height:92%;overflow:auto;box-sizing:border-box;padding:18px;border-radius:20px;border:1px solid #252B39;background:linear-gradient(180deg,#171B25,#0B0D12 72%);box-shadow:0 30px 64px rgba(0,0,0,.8),0 0 24px rgba(142,36,170,.22),inset 0 1px 0 rgba(255,255,255,.18),inset 0 -12px 24px rgba(0,0,0,.55)}
+.clone-card{pointer-events:auto;width:min(440px,94%);max-height:92%;overflow:auto;box-sizing:border-box;padding:18px;border-radius:20px;border:1px solid #252B39;background:linear-gradient(180deg,#171B25,#0B0D12 72%);box-shadow:0 30px 64px rgba(0,0,0,.8),0 0 24px rgba(142,36,170,.22),inset 0 1px 0 rgba(255,255,255,.18),inset 0 -12px 24px rgba(0,0,0,.55)}
 .clone-card.wide{width:min(620px,96%)}
 .clone-title{font-family:Marcellus,serif;font-size:25px;font-weight:600;color:#fff;margin:0 0 8px}
 .clone-note{font-size:17px;line-height:1.45;color:#fff;margin:6px 0 12px}
@@ -4731,6 +4731,94 @@ body:not(.member-signed-in) .clone-tool{display:none!important}
 .clone-toast.show{opacity:1}
 .clone-filehide{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 
+/* ---- EDIT TEXT fills the board's content space: the editor wrap
+   stretches to the full width of the board's body (the body centres
+   its children by default, which left the editor content-width). The
+   board's heading line above and the N's reserved strip below are the
+   frame's own furniture and stay outside the editable region. ---- */
+.ib-layer-body > .clone-editwrap{align-self:stretch}
+/* the chosen action in a confirmation panel (Delete this board, confirmed
+   by Save): the row stands lit in its own colour until Save is tapped */
+.clone-row.sel{border-color:var(--c);box-shadow:0 0 0 1.5px var(--c),0 10px 26px rgba(0,0,0,.5),0 0 22px -4px var(--c)}
+
+/* ---- REAL GRAPHITE — the woven-carbon construction harvested verbatim
+   from the Business of Naya v3 boards (.board / .inner / .edge): a 5px
+   plain weave (0deg + 90deg threads) crossed by a 12px twill (45deg,
+   -45deg) over a 135deg graphite gradient, light at top-left. Three
+   tiers by board size — the biggest board lightest — stamped per screen
+   by the seam (clone-gL / clone-gM / clone-gS) on every text-carrying
+   board: text layers in every arrangement + the cover's text board. ---- */
+.ib-layer.clone-gL,.pm-cover-text.clone-gL{
+  background-color:#43434e;
+  background-image:
+    radial-gradient(120% 90% at 18% 8%, rgba(255,255,255,.13), rgba(255,255,255,0) 55%),
+    linear-gradient(135deg, rgba(255,255,255,.17) 0%, rgba(255,255,255,.04) 34%, rgba(255,255,255,0) 56%),
+    repeating-linear-gradient(0deg, rgba(255,255,255,.075) 0px, rgba(255,255,255,.075) 2px, rgba(0,0,0,.05) 2px, rgba(0,0,0,.05) 3px, rgba(0,0,0,.14) 3px, rgba(0,0,0,.14) 5px),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.06) 0px, rgba(255,255,255,.06) 2px, rgba(0,0,0,.045) 2px, rgba(0,0,0,.045) 3px, rgba(0,0,0,.12) 3px, rgba(0,0,0,.12) 5px),
+    repeating-linear-gradient(45deg, rgba(255,255,255,.032) 0px, rgba(255,255,255,.032) 6px, rgba(0,0,0,.032) 6px, rgba(0,0,0,.032) 12px),
+    repeating-linear-gradient(-45deg, rgba(255,255,255,.026) 0px, rgba(255,255,255,.026) 6px, rgba(0,0,0,.026) 6px, rgba(0,0,0,.026) 12px),
+    linear-gradient(135deg, #5c5c68 0%, #454552 52%, #33333d 100%);
+}
+.ib-layer.clone-gM,.pm-cover-text.clone-gM{
+  background-color:#373741;
+  background-image:
+    radial-gradient(120% 90% at 18% 8%, rgba(255,255,255,.10), rgba(255,255,255,0) 55%),
+    linear-gradient(135deg, rgba(255,255,255,.14) 0%, rgba(255,255,255,.03) 34%, rgba(255,255,255,0) 56%),
+    repeating-linear-gradient(0deg, rgba(255,255,255,.065) 0px, rgba(255,255,255,.065) 2px, rgba(0,0,0,.05) 2px, rgba(0,0,0,.05) 3px, rgba(0,0,0,.13) 3px, rgba(0,0,0,.13) 5px),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.052) 0px, rgba(255,255,255,.052) 2px, rgba(0,0,0,.042) 2px, rgba(0,0,0,.042) 3px, rgba(0,0,0,.11) 3px, rgba(0,0,0,.11) 5px),
+    repeating-linear-gradient(45deg, rgba(255,255,255,.028) 0px, rgba(255,255,255,.028) 6px, rgba(0,0,0,.028) 6px, rgba(0,0,0,.028) 12px),
+    repeating-linear-gradient(-45deg, rgba(255,255,255,.022) 0px, rgba(255,255,255,.022) 6px, rgba(0,0,0,.022) 6px, rgba(0,0,0,.022) 12px),
+    linear-gradient(135deg, #4d4d59 0%, #393945 52%, #2b2b34 100%);
+}
+.ib-layer.clone-gS,.pm-cover-text.clone-gS{
+  background-color:#2c2c35;
+  background-image:
+    linear-gradient(135deg, rgba(255,255,255,.13) 0%, rgba(255,255,255,.03) 36%, rgba(255,255,255,0) 58%),
+    repeating-linear-gradient(0deg, rgba(255,255,255,.06) 0px, rgba(255,255,255,.06) 2px, rgba(0,0,0,.05) 2px, rgba(0,0,0,.05) 3px, rgba(0,0,0,.13) 3px, rgba(0,0,0,.13) 5px),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.05) 0px, rgba(255,255,255,.05) 2px, rgba(0,0,0,.042) 2px, rgba(0,0,0,.042) 3px, rgba(0,0,0,.115) 3px, rgba(0,0,0,.115) 5px),
+    repeating-linear-gradient(45deg, rgba(255,255,255,.026) 0px, rgba(255,255,255,.026) 6px, rgba(0,0,0,.026) 6px, rgba(0,0,0,.026) 12px),
+    linear-gradient(135deg, #3f3f4b 0%, #2f2f39 55%, #23232c 100%);
+}
+.pm-cover-text.clone-gL,.pm-cover-text.clone-gM,.pm-cover-text.clone-gS{border-radius:18px}
+
+/* ---- STACKED LAYOUT (max-width:900px) — boards keep the proportion
+   they were seated with. The base's later fold-fit rule compresses
+   the stacked slide boards into equal shares of the fold
+   (min-height:0 !important), so a picture seated 9:16 renders as a
+   thin strip in a squat board; and the cover's side pictures, seated
+   9:16, letterbox into thin strips inside wide short figures. The
+   base's own first design for the stack was: every board at least as
+   tall as its width demands, the panel walking one board at a time.
+   Restored here, seam-last: slide boards take the base's own
+   min-height formula (now honoured), and the cover's side boards
+   stand at their seated 9:16 with the picture filling them whole.
+   Desktop (min-width:901px) is untouched. ---- */
+@media(max-width:900px){
+  /* Slide stack — the base's own design rule (harvest line 569) restored,
+     scoped to the ACTIVE slide screen: unscoped it also inflates the
+     always-laid-out inactive slide screen and squeezes the cover screen
+     to 0 in the shared .inner column (measured). Panel scrolls (the
+     base's own scroll-snap at line 571 rides along). */
+  #screen-slide.active .slide-boards{flex:none!important;height:auto;min-height:calc((100vw - 68px)*16/9)!important}
+  #screen-slide.active .panel-body{overflow-y:auto}
+  /* The tall stack must be REACHABLE: the definite flex chain between the
+     scrolling panel-body and the boards clips spill (measured: panel
+     scrollHeight 797 against 2,478 of boards). Free the chain to content
+     height so the panel scrolls the whole stack, and give the centre art
+     board the same full proportion instead of a squeezed 0. */
+  #screen-slide.active .showcase{flex:none!important;height:auto}
+  #screen-slide.active .promax{flex:none!important;height:auto}
+  #screen-slide.active #slideMain{flex:none!important;height:auto}
+  #screen-slide.active .pm-art{flex:none!important;height:auto;min-height:calc((100vw - 68px)*16/9)}
+  /* Cover stack — free the grid chain so the side pictures take their
+     seated 9:16 (the base's own cover rule at <=900, line 502, gives the
+     slide art frame aspect-ratio:9/16; the cover figures carry none and
+     their grid rows squeeze them). */
+  #screen-cover .promax{flex:none;height:auto}
+  #screen-cover .pm-main.cover-thirds{flex:none;height:auto;grid-template-rows:auto auto auto;align-content:start}
+  #screen-cover .pm-cover-img{aspect-ratio:9/16;height:auto}
+}
+
 </style>
 <script id="clone-js">
 /* PAGE-SYSTEM SEAM — the only added script. The base above is the live Story
@@ -4741,16 +4829,20 @@ body:not(.member-signed-in) .clone-tool{display:none!important}
      the citizen stands on it — nothing else opens; editing is a separate act)
    - "<alias> presents" with the living ball on the cover
    - profile picture LEFT, page mark RIGHT in the day bar
-   - THE OWNER EDIT LAYER (Shawn's spec, 2026-12-07): no board-level edit
-     pills anywhere; ONE small toolbar bottom-right — on the board screens
-     AND on the cover, the owner's first board, edited through the same
-     door (its picture and its saying, saved to the same store, read back
-     before they are called saved); its dropdown says
-     exactly three things — Add image · Add video · Edit text — and each
-     choice does its one thing IN PLACE: the image seats in the board's
-     centre slot, the video seats and plays there, the words become
-     editable on the board itself with Save right beside them. Every save
-     is read back from the store before it is called saved. */
+   - THE OWNER EDIT LAYER (Shawn's spec, 2026-12-07, rebuilt on the
+     Naya Code): one small tool ball in the TOP-LEFT corner of EACH
+     board — on the board screens AND on the cover — shown only to the
+     owner through the base's own member gate. Its dropdown says
+     exactly four things — Add image · Add video · Edit text · Delete
+     this board — as living Hub-style rows, and each choice does its
+     one thing IN PLACE: the image seats in the board's picture space,
+     the video seats and plays there, the words become editable on the
+     board's own brushed-aluminium surface at full board space, and
+     delete takes the WHOLE board (the entire walk step) out of the
+     walk, journalled so it stays out across reloads. The dropdown
+     itself lives on the stage, seated under its tool, so no board's
+     own box can clip its rows. Every save is read back from the store
+     before it is called saved. */
 (function(){
 'use strict';
 var KEY = 'naya-page-clone-v1';
@@ -4828,12 +4920,15 @@ store.added.forEach(function(en){
   var at = Math.max(0, Math.min(en.at, GROUPS.length));
   GROUPS.splice(at, 0, en.chapter);
 });
-/* the owner's own adds, replayed in the order they were made:
+/* the owner's own ops, replayed in the order they were made:
    pos 'after'/'before' splice at the recorded index; 'replace' swaps
-   the chapter that stood at that index for the new one. */
+   the chapter that stood at that index for the new one; 'delete'
+   takes the whole chapter that stood at that index out of the walk. */
 store.ops.forEach(function(op){
-  if (!op || !op.chapter) return;
+  if (!op) return;
   var at = Math.max(0, Math.min(op.at, GROUPS.length));
+  if (op.pos === 'delete'){ GROUPS.splice(at, 1); return; }
+  if (!op.chapter) return;
   if (op.pos === 'replace') GROUPS.splice(at, 1, op.chapter);
   else GROUPS.splice(at, 0, op.chapter);
 });
@@ -4947,6 +5042,12 @@ function toast(msg){
   if (toastTimer) clearTimeout(toastTimer);
   toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2800);
 }
+/* a toast belongs to the screen that raised it: navigating clears it,
+   so a "Deleted" from three boards ago never lingers over this one */
+function clearToast(){
+  if (toastTimer){ clearTimeout(toastTimer); toastTimer = null; }
+  toastEl.classList.remove('show');
+}
 
 var fileInput = document.createElement('input');
 fileInput.type = 'file'; fileInput.accept = 'image/*'; fileInput.className = 'clone-filehide';
@@ -4999,25 +5100,45 @@ function currentTargets(){
   return list;
 }
 
-/* ---- deleted boards stay out of the walk, across reloads ---- */
+/* ---- deleted cover boards stay out of the cover, across reloads.
+   (Slide boards are deleted whole — the chapter leaves GROUPS and the
+   ops journal replays the removal; see askDelete.) ---- */
 function applyDeleted(){
-  if (onCover()){
-    var ce = coverEls();
-    store.coverHidden.forEach(function(slot){ if (ce[slot]) ce[slot].classList.add('clone-deleted'); });
-    return;
-  }
-  ['A','B','C'].forEach(function(slot){
-    var outer = slideOuter(slot);
-    if (outer) outer.classList.toggle('clone-deleted', !!store.deleted[current + '-' + slot]);
-  });
+  if (!onCover()) return;
+  var ce = coverEls();
+  store.coverHidden.forEach(function(slot){ if (ce[slot]) ce[slot].classList.add('clone-deleted'); });
 }
 
 /* ---- the toolbar on each board, and its dropdown ---- */
-var openMenuEl = null;
-function closeMenu(){ if (openMenuEl){ openMenuEl.remove(); openMenuEl = null; } }
+var openMenuEl = null, openMenuFor = null;
+function closeMenu(){ if (openMenuEl){ openMenuEl.remove(); openMenuEl = null; openMenuFor = null; } }
 document.addEventListener('click', function(e){
   if (openMenuEl && !e.target.closest('.clone-menu') && !e.target.closest('.clone-tool')) closeMenu();
 }, true);
+window.addEventListener('resize', function(){ closeMenu(); stampGraphite(); });
+/* The menu lives on the STAGE, not inside the board: a board's own box
+   can clip it (the cover's picture boards carry overflow:hidden, and a
+   short board is shorter than the menu), which left the menu's lower
+   rows cut off. On the stage it opens whole, seated under its tool —
+   or above it when the stage's foot is near — while the tool itself
+   never leaves the board's top-left corner. */
+function placeMenu(m, anchor){
+  var sr = stage.getBoundingClientRect(), tr = anchor.getBoundingClientRect();
+  var mw = m.offsetWidth, mh = m.offsetHeight;
+  var left = tr.left - sr.left;
+  var top = tr.bottom - sr.top + 8;
+  /* open downward unless the menu would run past the stage's foot or
+     past the visible fold while it fits whole above the tool instead */
+  var pastStage = top + mh > sr.height - 6;
+  var pastFold = tr.bottom + 8 + mh > window.innerHeight - 6;
+  var fitsAbove = tr.top - 8 - mh >= 0;
+  if ((pastStage || pastFold) && fitsAbove) top = tr.top - sr.top - mh - 8;
+  if (left + mw > sr.width - 6) left = sr.width - mw - 6;
+  if (left < 6) left = 6;
+  if (top < 6) top = 6;
+  m.style.left = left + 'px';
+  m.style.top = top + 'px';
+}
 function attachTools(){
   currentTargets().forEach(function(t){
     if (t.host.querySelector(':scope > .clone-tool')) return;
@@ -5027,7 +5148,7 @@ function attachTools(){
     b.innerHTML = SVG.tool;
     b.addEventListener('click', function(e){
       e.stopPropagation(); e.preventDefault();
-      if (openMenuEl && openMenuEl.parentNode === t.host){ closeMenu(); return; }
+      if (openMenuEl && openMenuFor === t){ closeMenu(); return; }
       closeMenu();
       var m = document.createElement('div');
       m.className = 'clone-menu'; m.setAttribute('role','menu');
@@ -5037,8 +5158,9 @@ function attachTools(){
         rowHTML('text', FLOW.emerald, SVG.txt, 'Edit text') +
         rowHTML('delete', FLOW.red, SVG.del, 'Delete this board');
       m.addEventListener('click', function(ev){ ev.stopPropagation(); });
-      t.host.appendChild(m);
-      openMenuEl = m;
+      stage.appendChild(m);
+      openMenuEl = m; openMenuFor = t;
+      placeMenu(m, b);
       m.querySelectorAll('[data-act]').forEach(function(row){
         row.addEventListener('click', function(){
           var act = row.getAttribute('data-act');
@@ -5051,7 +5173,29 @@ function attachTools(){
   });
   applyDeleted();
 }
-function syncChrome(){ attachTools(); }
+function syncChrome(){ closeMenu(); closePanel(); clearToast(); attachTools(); stampGraphite(); }
+/* ---- REAL GRAPHITE tier stamp: every text-carrying board is measured
+   against the stage itself and tiered by size — a board filling the
+   stage takes the lightest woven-carbon tier (clone-gL), a small seat
+   the darkest (clone-gS). Absolute bands, so the gradient reads the
+   same across the whole page: biggest board lightest, everywhere.
+   Re-stamped on every render and every resize. ---- */
+function stampGraphite(){
+  var stageEl = document.querySelector('.stage');
+  if (!stageEl) return;
+  var sr = stageEl.getBoundingClientRect();
+  var stageArea = sr.width * sr.height;
+  if (stageArea <= 0) return;
+  document.querySelectorAll('.ib-layer:not(.ib-img), .pm-cover-text').forEach(function(e){
+    var r = e.getBoundingClientRect();
+    var a = r.width * r.height;
+    if (a <= 4000) return;
+    var f = a / stageArea;
+    e.classList.toggle('clone-gL', f >= 0.45);
+    e.classList.toggle('clone-gM', f >= 0.16 && f < 0.45);
+    e.classList.toggle('clone-gS', f < 0.16);
+  });
+}
 
 /* ---- THE COVER — the owner's first page, edited through the same door.
    Its seats: the lead picture (left, #coverImgL), the saying (the centre
@@ -5087,10 +5231,8 @@ function doAct(t, act){
     pendingTarget = t;
     openPanel('<div class="clone-title">Add image</div>' +
       '<p class="clone-note">Your picture seats in the middle of this board — its picture space.</p>' +
-      rowHTML('choose', FLOW.purple, SVG.img, 'Choose file') +
-      '<div style="height:8px"></div>' + rowHTML('cancel', FLOW.sapphire, SVG.go, 'Not now'));
+      rowHTML('choose', FLOW.purple, SVG.img, 'Choose file'));
     panel.querySelector('[data-act="choose"]').addEventListener('click', function(){ closePanel(); fileInput.click(); });
-    panel.querySelector('[data-act="cancel"]').addEventListener('click', closePanel);
     return;
   }
   if (act === 'video'){
@@ -5099,13 +5241,11 @@ function doAct(t, act){
       '<div class="clone-title">Add video</div>' +
       '<p class="clone-note">Paste the link — YouTube, Instagram, TikTok, Facebook, or a direct video file. The video seats on this board and plays there.</p>' +
       '<div class="clone-urlrow"><input class="clone-url" type="url" inputmode="url" placeholder="Paste the video link" aria-label="Video link"></div>' +
-      rowHTML('go', FLOW.sapphire, SVG.go, 'Show it on this board') +
-      '<div style="height:8px"></div>' + rowHTML('cancel', FLOW.purple, SVG.go, 'Not now'), true);
+      rowHTML('go', FLOW.sapphire, SVG.go, 'Show it on this board'), true);
     var inp = panel.querySelector('.clone-url');
     setTimeout(function(){ inp.focus(); }, 30);
     panel.querySelector('[data-act="go"]').addEventListener('click', function(){ commitVideo(t, inp); });
     inp.addEventListener('keydown', function(e){ if (e.key === 'Enter'){ e.preventDefault(); commitVideo(t, inp); } });
-    panel.querySelector('[data-act="cancel"]').addEventListener('click', closePanel);
     return;
   }
   if (act === 'text'){ openTextEditor(t); return; }
@@ -5223,10 +5363,10 @@ function openTextEditor(t){
 function askDelete(t){
   openPanel('<div class="clone-title">Delete this board?</div>' +
     '<p class="clone-note">This board comes out of the page. The rest of the walk stays exactly as it is.</p>' +
-    rowHTML('yes', FLOW.red, SVG.del, 'Delete this board') +
-    '<div style="height:8px"></div>' + rowHTML('no', FLOW.purple, SVG.go, 'Keep it'));
-  panel.querySelector('[data-act="no"]').addEventListener('click', closePanel);
-  panel.querySelector('[data-act="yes"]').addEventListener('click', function(){
+    rowHTML('del', FLOW.red, SVG.del, 'Delete this board') +
+    '<div style="height:8px"></div>' + rowHTML('save', FLOW.emerald, SVG.go, 'Save'));
+  panel.querySelector('[data-act="del"]').classList.add('sel');
+  panel.querySelector('[data-act="save"]').addEventListener('click', function(){
     closePanel();
     if (t.kind === 'cover'){
       if (store.coverHidden.indexOf(t.slot) === -1) store.coverHidden.push(t.slot);
@@ -5234,8 +5374,18 @@ function askDelete(t){
       toast('Deleted — the board is out of the cover.');
       return;
     }
-    store.deleted[current + '-' + t.slot] = true;
-    save(); applyDeleted();
+    /* a board is the whole walk step — every panel of it. The chapter
+       leaves GROUPS, the removal is journalled as an op so a cold
+       reload replays the same walk, and the citizen lands on the
+       board that followed it. */
+    if (GROUPS.length <= 1){ toast('This is the page\u2019s only board \u2014 it stays.'); return; }
+    var idx = current;
+    GROUPS.splice(idx, 1);
+    TOTAL = GROUPS.length;
+    store.ops.push({ pos:'delete', at: idx }); save();
+    if (current > GROUPS.length - 1) current = GROUPS.length - 1;
+    show('slide');
+    renderSlide();
     toast('Deleted — the board is out of the walk.');
   });
 }
@@ -5246,11 +5396,11 @@ var addPos = 'after';
 plus.addEventListener('click', function(){
   openPanel('<div class="clone-title">Add a board</div>' +
     '<p class="clone-note">Where should the new board stand?</p>' +
-    rowHTML('before', FLOW.sapphire, SVG.before, 'Before this one') +
-    rowHTML('after', FLOW.purple, SVG.after, 'After this one') +
+    rowHTML('before', FLOW.sapphire, SVG.before, 'Add before') +
+    rowHTML('after', FLOW.purple, SVG.after, 'Add after') +
     rowHTML('replace', FLOW.gold, SVG.replace, 'Replace this one') +
-    '<div style="height:8px"></div>' + rowHTML('cancel', FLOW.emerald, SVG.go, 'Not now'));
-  panel.querySelector('[data-act="cancel"]').addEventListener('click', closePanel);
+    '<div style="height:8px"></div>' + rowHTML('delete', FLOW.red, SVG.del, 'Delete this board'));
+  panel.querySelector('[data-act="delete"]').addEventListener('click', function(){ askDelete({ kind:'slide' }); });
   ['before','after','replace'].forEach(function(pos){
     panel.querySelector('[data-act="' + pos + '"]').addEventListener('click', function(){
       addPos = pos;
@@ -5260,8 +5410,8 @@ plus.addEventListener('click', function(){
         rowHTML('tt-left', FLOW.sapphire, SVG.img, 'Two-Thirds Left') +
         rowHTML('tt-right', FLOW.emerald, SVG.img, 'Two-Thirds Right') +
         rowHTML('full', FLOW.gold, SVG.img, 'Full Board') +
-        '<div style="height:8px"></div>' + rowHTML('cancel', FLOW.red, SVG.go, 'Not now'));
-      panel.querySelector('[data-act="cancel"]').addEventListener('click', closePanel);
+        '<div style="height:8px"></div>' + rowHTML('delete', FLOW.red, SVG.del, 'Delete this board'));
+      panel.querySelector('[data-act="delete"]').addEventListener('click', function(){ askDelete({ kind:'slide' }); });
       ['thirds','tt-left','tt-right','full'].forEach(function(layout){
         panel.querySelector('[data-act="' + layout + '"]').addEventListener('click', function(){ createBoard(layout, addPos); });
       });
