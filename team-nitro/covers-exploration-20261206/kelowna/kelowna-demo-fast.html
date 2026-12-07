@@ -48,6 +48,14 @@
     text-shadow:0 1px 0 rgba(0,0,0,.65),0 2px 6px rgba(0,0,0,.9),0 4px 16px rgba(0,0,0,.6)}
   #placeName .dot{color:var(--gold)}
   #placeName .sub{font-size:17px;opacity:.94}
+  /* THE WEATHER — Shawn's exception to the one-label rule
+     (2026-12-06 ~18:48 MST): place name + the weather number,
+     nothing else. The citizen never enters weather; the system
+     knows it from their set home. Small, beneath the place name,
+     same obsidian plaque, never competing with it. */
+  #wx{font-size:17px;line-height:1.25;margin-top:2px;color:#fff;opacity:.92;
+    text-shadow:0 1px 0 rgba(0,0,0,.65),0 2px 6px rgba(0,0,0,.9)}
+  #wx .deg{color:var(--gold)}
   @media (max-width:520px){
     #placeLabel{right:10px;padding:8px 12px 7px;max-width:76%}
     #placeName{font-size:17px;white-space:normal}
@@ -82,7 +90,7 @@
   <div id="dark"></div>
   <canvas id="life"></canvas>
   <div id="vig"></div>
-  <div id="placeLabel"><div id="placeName"></div></div>
+  <div id="placeLabel"><div id="placeName"></div><div id="wx" hidden></div></div>
 </div>
 
 <script>
@@ -151,13 +159,15 @@ function sceneFor(hour, weekday, epochMin){
   const step = Math.floor(epochMin / DWELL_MIN);
   return BY_SLUG[list[step % list.length]];
 }
-/* TWO CLOCKS (Shawn's law, 2026-12-06): the SCENES circulate at a
-   watchable pace — 6.5s each, all 18 in about two minutes, then
+/* TWO CLOCKS (Shawn's law, final pace 2026-12-06 ~18:57 MST — his
+   eye, third look: 6.5s was too fast to feel; NINE SECONDS per
+   scene is completion, superseding the earlier 5-7s ruling): the
+   SCENES circulate at 9s each, all 18 in about 2 min 42 s, then
    the loop comes round again from a different starting point —
    while the DAY underneath runs at REAL speed (see frame(): the
    grade is the true local hour, never compressed), and the
    weather rides the scenes. */
-const SCENE_SEC = 6.5;
+const SCENE_SEC = 9;
 function sceneForDemo(elapsedSec){
   if(SETTINGS.mode==='place') return BY_SLUG[SETTINGS.place] ?? 6;
   const n = SCENES.length;
@@ -346,6 +356,31 @@ function frame(ts){
     }
   }
 }
+
+/* THE WEATHER READOUT — fetched live at load from the keyless
+   Open-Meteo API for Kelowna (49.89, -119.50), the cover's own
+   place — never the viewer's location. If the fetch fails, the
+   readout stays hidden: nothing shows rather than a fake number. */
+(function(){
+  const WMO = {0:'Clear',1:'Mainly clear',2:'Partly cloudy',3:'Overcast',45:'Fog',48:'Fog',
+    51:'Light drizzle',53:'Drizzle',55:'Drizzle',56:'Freezing drizzle',57:'Freezing drizzle',
+    61:'Light rain',63:'Rain',65:'Heavy rain',66:'Freezing rain',67:'Freezing rain',
+    71:'Light snow',73:'Snow',75:'Heavy snow',77:'Snow grains',
+    80:'Light showers',81:'Showers',82:'Heavy showers',85:'Snow showers',86:'Snow showers',
+    95:'Thunderstorm',96:'Thunderstorm',99:'Thunderstorm'};
+  fetch('https://api.open-meteo.com/v1/forecast?latitude=49.89&longitude=-119.50&current=temperature_2m,weather_code&timezone=America%2FVancouver')
+    .then(r=>{ if(!r.ok) throw new Error('wx'); return r.json(); })
+    .then(j=>{
+      const c = j && j.current; if(!c || typeof c.temperature_2m !== 'number') return;
+      const cond = WMO[c.weather_code]; if(!cond) return;
+      const deg = Math.round(c.temperature_2m);
+      const num = (deg<0 ? '\u2212'+Math.abs(deg) : ''+deg) + '\u00B0';
+      const el = $('wx');
+      el.innerHTML = '<span class="deg">' + num + '</span> <span class="dot" style="color:var(--gold)">\u00B7</span> ' + cond;
+      el.hidden = false;
+    })
+    .catch(()=>{ /* show nothing — never a fake number */ });
+})();
 
 window.addEventListener('resize', sizeCanvas);
 sizeCanvas();
