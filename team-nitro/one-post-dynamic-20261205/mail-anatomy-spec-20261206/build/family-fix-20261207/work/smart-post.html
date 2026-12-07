@@ -21012,6 +21012,19 @@ try{ var dmap=JSON.parse(localStorage.getItem('ua-demo-vid-v1')||'{}'); var dall
         article.insertBefore(row, playBtn || null);
         if (panel) article.insertBefore(panel, playBtn || null);
       }
+      /* POST RATING GATE (Shawn's law, fix 2026-12-07): the value /
+         intelligence rating lives on Smart Notes ONLY. On a post it
+         renders ONLY when the creator turned rankings on at creation —
+         the saved object carries that choice as s.rankings, off by
+         default (absent = off). The factory row (or the reference-board
+         fallback clone) carries the rate section in; the post layer
+         takes it out here, in its own landed render path, unless the
+         flag is set. The Smart Note path never passes through this
+         layer and is untouched. */
+      if (row && !(window.__mailSaved && window.__mailSaved.rankings === true)) {
+        var rsec = row.querySelector('.rate-section');
+        if (rsec) rsec.remove();
+      }
       if (playBtn) playBtn.textContent = 'Play post aloud';
       /* the saved object tells the post's truth */
       var s = window.__mailSaved;
