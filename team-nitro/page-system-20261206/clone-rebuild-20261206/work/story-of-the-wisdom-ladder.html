@@ -6318,6 +6318,42 @@ if (depthBodyEl){
   }, true);
 }
 
+
+/* ---- ENTRY AT ZERO — the circle (Shawn's live walk, 2026-12-07
+   ~15:22 MST: "It should have started with zero"). The reader always
+   lands on the ZERO chapter first. From zero, Back descends
+   (−1, −2, … −9) and the down side closes its circle: Back from −9
+   returns to zero — never out to the cover, never landing mid-ladder.
+   Forward ascends (+1, +2, … +9) to the closing board, exactly as
+   before. The base's entry doors (the cover's forward button and its
+   red N) hard-set the old first chapter; the seam corrects the
+   landing in a microtask — same frame, before anything paints. ---- */
+var ZERO_IDX = 0;
+for (var zi = 0; zi < GROUPS.length; zi++){
+  if (/·\s*\[?0\]?\s*—/.test(GROUPS[zi].t || '')){ ZERO_IDX = zi; break; }
+}
+current = ZERO_IDX;
+document.addEventListener('click', function(e){
+  if (!e.target || !e.target.closest) return;
+  var isEntryDoor = !!e.target.closest('#btnForwardCover, #coverN');
+  var isBack = !!e.target.closest('#btnBack');
+  if (!isEntryDoor && !isBack) return;
+  var wasCover = onCover();
+  var atBottom = isBack && !wasCover && current === 0;
+  if (!wasCover && !atBottom) return;
+  Promise.resolve().then(function(){
+    if (wasCover && !onCover() && screens.slide && screens.slide.classList.contains('active')){
+      if (current !== ZERO_IDX){ current = ZERO_IDX; renderSlide(); }
+    } else if (atBottom && onCover()){
+      /* Back from the bottom tried to leave for the cover — the circle
+         says the down side ends at zero */
+      current = ZERO_IDX;
+      show('slide');
+      renderSlide();
+    }
+  });
+}, true);
+
 applyMode();
 applyPresenter();
 barForCover();
