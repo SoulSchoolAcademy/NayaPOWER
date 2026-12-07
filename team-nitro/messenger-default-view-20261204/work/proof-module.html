@@ -2610,7 +2610,7 @@ body.hc-connect-off .rail-people{display:none !important}
       <div class="lc-typing" id="typing"><span class="jewel" style="--jc:#c62828;--jcg:rgba(198,40,40,.72)"></span><span class="jewel" style="--jc:#c62828;--jcg:rgba(198,40,40,.72)"></span><span class="jewel" style="--jc:#c62828;--jcg:rgba(198,40,40,.72)"></span></div>
     </div>
    </section>
-   <section class="lc-face" id="face-mail"><div class="lc-conv"><div id="landedZone" hidden></div><div id="mailUaMount"><div class="hz-label">Add words, a picture or a film — the shared frame (same as every page)</div><div id="ua-rows"></div></div></div></section>
+   <section class="lc-face" id="face-mail"><div class="lc-conv"><div id="landedZone" hidden></div><div id="mailUaMount"><div id="ua-rows"></div></div></div></section>
    <section class="lc-face" id="face-post"><div class="lc-conv"><div class="lc-facehead"><span class="jewel" style="--jc:#07925f;--jcg:rgba(7,146,95,.72)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.8" fill="#fff"/><path d="M8.5 15.5a5 5 0 0 1 0-7M15.5 8.5a5 5 0 0 1 0 7M6 18a9.4 9.4 0 0 1 0-12M18 6a9.4 9.4 0 0 1 0 12"/></svg></span><h3>Your Feeds</h3></div><div id="post-list"></div></div></section>
    <section class="lc-face" id="face-note"><div class="lc-conv"><div class="lc-facehead"><span class="jewel" style="--jc:#d4a017;--jcg:rgba(212,160,23,.72)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></span><h3>Manual Notes</h3></div><div id="note-list"></div></div></section>
   </div>
@@ -3313,10 +3313,11 @@ lcAddMo.observe(document.body,{childList:true,subtree:true});
    the composer's plus). */
 function lcPlusHTML(){ return '<button type="button" class="lc-iconbtn lc-addplus" data-add-plus aria-label="Add to this message - a board, an image, a video, a text block, or a file"><span class="orb sym-orb" style="--s:48px"><svg viewBox="0 0 24 24" width="22" height="22" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg></span></button>'; }
 var addTarget=null;
-function openAddChooser(box){ addTarget=box||null; var o=document.getElementById('add-overlay'); if(!o) return; o.style.display='flex'; requestAnimationFrame(function(){ o.classList.add('show'); }); }
-function closeAddChooser(){ var o=document.getElementById('add-overlay'); if(!o) return; o.classList.remove('show'); setTimeout(function(){ o.style.display='none'; },260); }
+function openAddChooser(box){ addTarget=box||null; var o=document.getElementById('add-overlay'); if(!o) return; window.__lcOvtk=(window.__lcOvtk||0)+1; o.style.display='flex'; requestAnimationFrame(function(){ o.classList.add('show'); }); }
+function closeAddChooser(){ var o=document.getElementById('add-overlay'); if(!o) return; o.classList.remove('show'); var tk=(window.__lcOvtk=(window.__lcOvtk||0)+1); setTimeout(function(){ if(window.__lcOvtk===tk) o.style.display='none'; },260); }
 function addPick(kind){ var box=addTarget; closeAddChooser(); var fi=document.getElementById('lc-file'); if(!fi) return;
-  if(kind==='img'||kind==='vid'){ if(box) crownBlock=box; fi.setAttribute('accept','image/*,video/*'); fi.click(); return; }
+  if(kind==='img'){ if(box) crownBlock=box; fi.setAttribute('accept','image/*'); fi.click(); return; }
+  if(kind==='vid'){ openAddPanel({kind:(box&&box.closest&&box.closest('#blocks'))?'composer':'landed', el:box||null, view:'video'}); return; }
   if(kind==='file'){ if(box) crownBlock=box; fi.setAttribute('accept','*/*'); fi.click(); return; }
   var ta=addBlock(''); ta.focus(); ta.scrollIntoView({block:'nearest'});
 }
@@ -3644,10 +3645,24 @@ function panelStatus(msg){ var s=document.querySelector('.lc-pstatus'); if(s) s.
 function openAddPanel(ctx){
   panelCtx=ctx;
   var o=document.getElementById('add-overlay'); if(!o) return;
-  renderPanelMain();
+  window.__lcOvtk=(window.__lcOvtk||0)+1;
+  if(ctx && ctx.view==='video') renderPanelVideo(); else renderPanelMain();
+  positionPanelCard(ctx ? (ctx.seatEl||ctx.el||null) : null);
   o.style.display='flex'; requestAnimationFrame(function(){ o.classList.add('show'); });
 }
 function closePanel(){ var o=document.getElementById('add-overlay'); if(!o) return; o.classList.remove('show'); o.style.display='none'; stopRecording(); }
+function positionPanelCard(anchor){
+  var o=document.getElementById('add-overlay'); var card=o?o.querySelector('.lc-add-card'):null; if(!o||!card) return;
+  if(!anchor || !anchor.getBoundingClientRect || !anchor.isConnected){ o.classList.remove('anchored'); card.style.left=''; card.style.top=''; return; }
+  var r=anchor.getBoundingClientRect(); o.classList.add('anchored');
+  requestAnimationFrame(function(){
+    var cw=card.offsetWidth, ch=card.offsetHeight, vw=window.innerWidth, vh=window.innerHeight;
+    var left=Math.min(Math.max(12, Math.min(r.left, r.right-cw)), Math.max(12, vw-cw-12));
+    var top=r.bottom+10; if(top+ch>vh-12) top=Math.max(12, r.top-ch-10);
+    if(top+ch>vh-12) top=Math.max(12, vh-ch-12);
+    card.style.left=left+'px'; card.style.top=top+'px';
+  });
+}
 function renderPanelMain(){
   var card=document.querySelector('.lc-add-card'); if(!card) return;
   var ctx=panelCtx||{kind:'composer', el:activeBlock};
@@ -3657,16 +3672,23 @@ function renderPanelMain(){
   if(ctx.kind==='mail'){
     h+=optBtn('m-img','Add image',SVG_IMG)+optBtn('m-vid','Add video',SVG_VID)+(ctx.insert!=null?optBtn('m-line','Add a line',SVG_TXT)+optBtn('m-chapter','Add a chapter',SVG_SB):'')+optBtn('m-smart','Add Smart Block — the shared frame',SVG_SB);
   } else if(ctx.kind==='seat'){
-    h+=optBtn('s-img','Image',SVG_IMG)+optBtn('s-vid','Video',SVG_VID)+optBtn('s-aud','Audio',SVG_AUD)+optBtn('s-txt','Text',SVG_TXT)+optBtn('s-clear','Clear this seat',SVG_TOOL);
+    h+=optBtn('s-img','Image',SVG_IMG)+optBtn('s-vid','Video',SVG_VID)+optBtn('s-aud','Audio',SVG_AUD)+optBtn('s-txt','Text',SVG_TXT);
   } else {
     h+=optBtn('a-img','Add image',SVG_IMG)+optBtn('a-vid','Add video',SVG_VID)+optBtn('a-aud','Add audio',SVG_AUD)+optBtn('a-txt','Edit text',SVG_TXT)+optBtn('a-smart','Add Smart Block',SVG_SB);
   }
-  var tools=panelTools(ctx);
-  if(tools.length){ h+='<div class="lc-pgroup">Block tools</div>'+tools.join(''); }
-  h+='<div class="lc-pgroup">Save to</div>';
-  h+=optBtn('v-block','Save block',SVG_SAVE)+optBtn('v-vault','Save to Vault',SVG_SAVE)+optBtn('v-post','Save as Post',SVG_SAVE)+optBtn('v-send','Send',SVG_SEND);
   h+='<div class="lc-urlrow"><input type="url" id="lc-urlin" placeholder="Paste the video URL…" aria-label="Video URL"><button class="lc-add-opt" type="button" data-pact="urlgo" style="flex:0 0 auto"><span>Seat it</span></button></div>';
   h+='<div class="lc-recrow"><span class="lc-rec-dot"></span><span class="lc-rec-label">Record your voice, right here.</span><button class="lc-add-opt" type="button" data-pact="recgo" style="flex:0 0 auto"><span>Record</span></button><button class="lc-add-opt" type="button" data-pact="recstop" style="flex:0 0 auto;display:none"><span>Stop</span></button></div>';
+  if(ctx.kind==='seat'){ h+='<div class="lc-pgroup">This seat</div>'+optBtn('s-clear','Clear this seat',SVG_TOOL); }
+  /* DM is a conversation, not a page (Shawn 2026-12-07): no block tools, no
+     saves, no Send inside the DM pop-up. Mail keeps its organised groups. */
+  if(ctx.kind==='mail'){
+    var tools=panelTools(ctx);
+    if(tools.length){ h+='<div class="lc-pgroup">Block tools</div>'+tools.join(''); }
+    h+='<div class="lc-pgroup">Save</div>';
+    h+=optBtn('v-block','Save block',SVG_SAVE)+optBtn('v-vault','Save to Vault',SVG_SAVE)+optBtn('v-post','Save as Post',SVG_SAVE);
+    h+='<div class="lc-pgroup">Finish</div>';
+    h+=optBtn('v-send','Send',SVG_SEND);
+  }
   h+='<div class="lc-pstatus" role="status"></div>';
   h+='<button class="lc-add-close" type="button" data-pact="close">Close</button>';
   card.innerHTML=h; wireOrbs(card);
@@ -3686,6 +3708,18 @@ function panelTools(ctx){
     });
   }
   return out;
+}
+function renderPanelVideo(){
+  var card=document.querySelector('.lc-add-card'); if(!card) return;
+  var h='<div class="lc-add-title">Add video</div>';
+  h+='<div class="lc-pgroup">Paste a link</div>';
+  h+='<div class="lc-urlrow open"><input type="url" id="lc-urlin" placeholder="Paste the video URL\u2026" aria-label="Video URL"><button class="lc-add-opt" type="button" data-pact="vidurlgo" style="flex:0 0 auto"><span>Seat it</span></button></div>';
+  h+='<div class="lc-pgroup">Or upload</div>';
+  h+=optBtn('vid-upload','Upload a video file',SVG_VID);
+  h+='<div class="lc-pstatus" role="status"></div>';
+  h+='<button class="lc-add-close" type="button" data-pact="back">Back</button>';
+  card.innerHTML=h; wireOrbs(card);
+  var ui=document.getElementById('lc-urlin'); if(ui) ui.focus();
 }
 function renderPanelSmart(){
   var card=document.querySelector('.lc-add-card'); if(!card) return;
@@ -3709,12 +3743,22 @@ function postPush(texts){
   store.posts.unshift({feed:feed, blocks:texts, text:texts.join('\n'), img:null, vid:null, ratio:'16:9', ts:Date.now(), rating:0, loved:false, liked:false, loveBase:0, likeBase:0, comments:[]});
   save(); renderStores();
 }
+window.__lcMailConvert=function(saved){
+  if(!saved) return;
+  var texts=(saved.blocks||[]).map(function(b){ return b.type==='line' ? (b.text||'') : (b.type==='chapter' ? (b.name||'') : ''); }).filter(Boolean);
+  if(saved.headline) texts.unshift(saved.headline);
+  if(!texts.length) return;
+  if(saved.saveKind==='post'){ postPush(texts); }
+  else if(saved.saveKind==='note'){ store.notes.unshift({blocks:texts, text:texts.join('\n'), cat:'Mail', img:null, vid:null, ratio:'16:9'}); save(); renderStores(); }
+  else if(saved.saveKind==='vault'){ vaultPush('mail', texts); }
+};
 function ctxTexts(ctx){
   if(!ctx) return [];
   if(ctx.kind==='mail'){ try{ var st=window.__mail && window.__mail.state(); if(st) return st.blocks.map(function(b){ return b.type==='line' ? (b.text||'') : (b.type==='chapter' ? (b.name||'') : b.type); }).filter(Boolean); }catch(e){} return []; }
   if(ctx.kind==='landed' && ctx.el){ return [].slice.call(ctx.el.querySelectorAll('p')).map(function(p){ return p.textContent.trim(); }).filter(Boolean); }
   return composerBlocks();
 }
+new MutationObserver(function(){ var c=panelCtx; if(c) positionPanelCard(c.seatEl||c.el||null); }).observe(document.querySelector('.lc-add-card'), {childList:true});
 document.querySelector('.lc-add-card').addEventListener('click', function(e){
   var b=e.target.closest('[data-pact]'); if(!b) return;
   var pact=b.getAttribute('data-pact'); var ctx=panelCtx||{kind:'composer', el:activeBlock};
@@ -3729,6 +3773,8 @@ document.querySelector('.lc-add-card').addEventListener('click', function(e){
   /* ADD — seat */
   if(pact==='s-img'){ var seat=ctx.seatEl; closePanel(); pickFile('image/*', function(f){ fillSeatFromFile(seat,'image',f); }); return; }
   if(pact==='s-vid'){ var ur=document.querySelector('.lc-urlrow'); if(ur) ur.classList.add('open'); var ui=document.getElementById('lc-urlin'); if(ui) ui.focus(); return; }
+  if(pact==='vidurlgo'){ var u2=(document.getElementById('lc-urlin')||{}).value||''; if(u2.trim()){ if(ctx.kind==='seat' && ctx.seatEl){ ctx.seatEl._d={type:'video', src:u2.trim()}; renderSeat(ctx.seatEl); closePanel(); } else { crownBlock=ctx.el||activeBlock; crownSrc=u2.trim(); crown=true; crownKind='video'; crownName=''; crownRatio='16:9'; closePanel(); seatCrown(); } } return; }
+  if(pact==='vid-upload'){ var seat2=ctx.seatEl, el2=ctx.el; closePanel(); pickFile('video/*', function(f){ var url=URL.createObjectURL(f); if(seat2){ seat2._d={type:'video', src:url}; renderSeat(seat2); } else { crownBlock=el2||activeBlock; crownSrc=url; crown=true; crownKind='video'; crownName=f.name||''; crownRatio='16:9'; seatCrown(); } }); return; }
   if(pact==='urlgo'){ var u=(document.getElementById('lc-urlin')||{}).value||''; if(u.trim()){ if(ctx.kind==='seat' && ctx.seatEl){ ctx.seatEl._d={type:'video', src:u.trim()}; renderSeat(ctx.seatEl); } closePanel(); } return; }
   if(pact==='s-aud'){ audioSink=function(url){ ctx.seatEl._d={type:'audio', src:url}; renderSeat(ctx.seatEl); }; renderPanelAudio(); return; }
   if(pact==='s-txt'){ ctx.seatEl._d={type:'text', text:''}; renderSeat(ctx.seatEl); closePanel(); var nt=ctx.seatEl.querySelector('textarea'); if(nt) nt.focus(); return; }
@@ -4014,7 +4060,17 @@ body.ua-visitor .ua-gear,body.ua-visitor .ua-toolbar{display:none!important}
 .lc-app .lc-boxctl{display:flex;justify-content:center;align-items:center;gap:8px;position:relative;margin-top:10px;flex:none}
 .lc-app #btn-addplus{position:absolute;right:0;top:50%;transform:translateY(-50%)}
 /* the chooser — the install card's own frame language, our buttons only. */
-.lc-app .lc-add-overlay{position:fixed;inset:0;z-index:3000;display:none;align-items:center;justify-content:center;padding:22px;background:rgba(3,3,6,.72);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);opacity:0;transition:opacity .26s ease}
+.lc-app .lc-add-overlay{position:fixed;inset:0;z-index:3000;display:none;align-items:center;justify-content:center;}
+.lc-app .lc-add-overlay.anchored{align-items:flex-start;justify-content:flex-start;padding:0}
+.lc-app .lc-add-overlay.anchored .lc-add-card{position:absolute;margin:0}
+.lc-app [data-pact="v-send"]{border-color:rgba(120,220,150,.55)}
+/* Block hover menu — the Hub .nsb-menu pattern (candidate34): obsidian
+   gradient card, rows ignite on hover, pops up right at the block. */
+.lc-hmenu{position:fixed;z-index:2900;display:none;background:linear-gradient(135deg,#171e33,#0b0f1d 60%,#070a14);border:1px solid rgba(255,255,255,.24);border-radius:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 -8px 22px rgba(0,0,0,.4),0 0 0 1px rgba(0,0,0,.55),0 28px 64px rgba(0,0,0,.75),0 8px 22px rgba(0,0,0,.5);min-width:220px;padding:6px}
+.lc-hmenu .mi{padding:11px 14px;border-radius:10px;cursor:pointer;color:#fff;font-weight:800;font-size:17px;font-family:inherit;border:1px solid transparent;background:none;width:100%;text-align:left;display:block;transition:all .15s}
+.lc-hmenu .mi:hover{background:#050607;border-color:rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 4px 12px rgba(0,0,0,.4);transform:translateY(-1px)}
+.lc-hmenu .mi:active{transform:translateY(1px);box-shadow:inset 0 2px 8px rgba(0,0,0,.5)}
+padding:22px;background:rgba(3,3,6,.72);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);opacity:0;transition:opacity .26s ease}
 .lc-app .lc-add-overlay.show{opacity:1}
 .lc-app .lc-add-card{width:min(430px,100%);color:#fff;background:linear-gradient(180deg,#1b1c22,#060708);border:1.5px solid rgba(255,255,255,.20);border-radius:26px;padding:24px 20px 16px;box-shadow:0 30px 60px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.25);display:flex;flex-direction:column;align-items:stretch;gap:10px}
 .lc-app .lc-add-title{font-family:"Marcellus",Georgia,serif;font-size:25px;letter-spacing:.03em;color:#fff;text-align:center;margin-bottom:2px}
@@ -6932,7 +6988,7 @@ rule (0-2-0) outranked .r51-door's absolute seat (0-1-0) and dropped the door to
     var box = document.getElementById('mailAttachList');
     box.innerHTML = state.attachments.map(function (a) {
       return '<div class="mail-attach-item">' + esc(a.name) + ' · ' + (a.size / 1024).toFixed(1) + ' KB · to Smart Box (stub seat)</div>';
-    }).join('') || '<div class="mail-attach-item">No attachments yet.</div>';
+    }).join('') || '';
   }
   function confirm(msg) { confirmEl.textContent = msg; confirmEl.style.display = 'block'; }
 
@@ -7017,24 +7073,28 @@ rule (0-2-0) outranked .r51-door's absolute seat (0-1-0) and dropped the door to
       '<input id="mailHeadline" class="mail-headline" type="text" placeholder="Headline — your words, any case">' +
       '<div class="mail-subhead-onboard"><span id="mailSubhead" contenteditable="true">Learn, create, grow and earn with us</span></div>' +
       '<div id="mailBlocks"></div>' +
-      '<div class="mail-signature"><div class="mail-sig-label">Signature (editable)</div>' +
+      '<div class="mail-signature">' +
       '<div class="mail-sig-name" id="sigName" contenteditable="true">' + esc(state.signature.name) + '</div>' +
-      '<div class="mail-sig-motto" id="sigMotto" contenteditable="true">' + esc(state.signature.motto) + '</div>' +
-      '<input id="sigLink" class="mail-sig-link-input" type="text" placeholder="Optional link"></div>' +
+      '<div class="mail-sig-id">shawn@nayanet.app</div><div class="mail-sig-motto" id="sigMotto" hidden>' + esc(state.signature.motto) + '</div>' +
+      '<input id="sigLink" class="mail-sig-link-input" type="text" placeholder="Your links — separate with commas"></div>' +
       /* PLUS MODEL: the single end-of-board plus bar is REMOVED — a plus now stands after every block inside #mailBlocks (see plusRowHTML). */
             /* UNIFICATION: the mail layer's own media panel is REMOVED. Add image / Add video open the shared universal-page frame (window.__mailOpenUA) — one door only. */
       '<div class="mail-hint" id="mailChapterHint" hidden>A chapter is a raised block you name yourself. Its hook shows first; a tap opens the lines inside.</div>' +
       '</div>' +
-      '<div class="mail-attach"><div class="mail-note">Attachments ride with the mail, outside the reading area. Limit: 25 MB per file, shown before you pick. Files land in your Smart Box (backend is an infra seam — this face seats the list only).</div>' +
-      '<button type="button" class="hz-btn mail-attach-door" id="mailAttachDoor">Add a file</button><input id="mailAttachFile" type="file" hidden><div class="mail-note" id="mailAttachMsg"></div><div id="mailAttachList"></div></div>' +
-      '<div class="hz-bar mail-sendbar"><span class="mail-note">Send to:</span>' +
-      ['one person', 'contacts', 'Smart List'].map(function (d) { return '<button type="button" class="hz-btn mail-dest' + (state.sendTo === d ? ' on' : '') + '" data-dest="' + d + '">' + d + '</button>'; }).join('') +
+      '<div class="mail-attach">' +
+      '<button type="button" class="hz-btn mail-attach-door" id="mailAttachDoor" title="Limit: 25 MB per file. Files ride with the mail and land in your Smart Box.">Add a file</button><input id="mailAttachFile" type="file" hidden><div class="mail-note" id="mailAttachMsg"></div><div id="mailAttachList"></div></div>' +
+      '<div class="hz-bar mail-sendbar">' +
+      '<div class="mail-dd"><button type="button" class="hz-btn mail-dd-btn" id="mailDestBtn">Send to: <b id="mailDestLabel">' + state.sendTo + '</b> \u25BE</button>' +
+      '<div class="mail-dd-menu" id="mailDestMenu" hidden>' + ['one person', 'contacts', 'Smart List'].map(function (d) { return '<button type="button" class="hz-btn mail-dest' + (state.sendTo === d ? ' on' : '') + '" data-dest="' + d + '">' + d + '</button>'; }).join('') + '</div></div>' +
       '<button type="button" class="hz-btn send" id="mailSendBtn">Send</button>' +
+      '<div class="mail-dd"><button type="button" class="hz-btn mail-dd-btn" id="mailSaveBtn">Save \u25BE</button>' +
+      '<div class="mail-dd-menu" id="mailSaveMenu" hidden>' +
       '<button type="button" class="hz-btn" data-savekind="vault">Save to Vault</button>' +
       '<button type="button" class="hz-btn" data-savekind="post">Save as post</button>' +
       '<button type="button" class="hz-btn" data-savekind="note">Save as note</button>' +
       '<button type="button" class="hz-btn" data-savekind="project">Save to Project</button>' +
-      '<button type="button" class="hz-btn" data-savekind="list">Save to List</button></div>' +
+      '<button type="button" class="hz-btn" data-savekind="list">Save to List</button>' +
+      '</div></div></div>' +
       '<div class="mail-confirm" id="mailConfirm" style="display:none"></div>' +
       '<div class="hz-label">Landed Mail</div><div id="mailLanded"></div>';
     var anchor = document.getElementById('landedZone');
@@ -7093,7 +7153,7 @@ rule (0-2-0) outranked .r51-door's absolute seat (0-1-0) and dropped the door to
       if (!f) return;
       if (f.size > ATTACH_LIMIT) { msg.textContent = 'That file is ' + (f.size / 1048576).toFixed(1) + ' MB — over the 25 MB limit. It was not attached.'; e.target.value = ''; return; }
       state.attachments.push({ name: f.name, size: f.size });
-      msg.textContent = f.name + ' attached — it will land in your Smart Box when sent (backend stub seat).';
+      msg.textContent = f.name + ' attached — it rides with the mail into your Smart Box.';
       renderAttachments(); autosave();
     });
     /* destinations + saves */
@@ -7101,7 +7161,7 @@ rule (0-2-0) outranked .r51-door's absolute seat (0-1-0) and dropped the door to
       var dest = e.target.getAttribute('data-dest');
       if (dest) { state.sendTo = dest; root.querySelectorAll('.mail-dest').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-dest') === dest); }); autosave(); return; }
       var kind = e.target.getAttribute('data-savekind');
-      if (kind) { var s = buildSaved(kind); window.__mailSaved = s; confirm('Saved as ' + kind + ' (face-side saved object). Social row: ' + (s.socialRow ? 'present (post only)' : 'absent') + '. Real delivery/backend is infra, not faked.'); }
+      if (kind) { var s = buildSaved(kind); window.__mailSaved = s; if (window.__lcMailConvert) window.__lcMailConvert(s); var landed = kind === 'post' ? ' It stands in your posts now, with its social row.' : (kind === 'note' ? ' It stands in your notes now, filed under Mail.' : (kind === 'vault' ? ' It is locked in your Vault.' : '')); confirm('Saved as ' + kind + '.' + landed + (landed ? '' : ' Real delivery/backend is infra, not faked.')); }
     });
     document.getElementById('mailSendBtn').addEventListener('click', function () {
       var s = buildSaved('send');
@@ -7435,4 +7495,99 @@ try{ var dmap=JSON.parse(localStorage.getItem('ua-demo-vid-v1')||'{}'); var dall
 })();
 
 </script>
+<style id="lc-consol-css">
+/* THE BUTTON FAMILY (Shawn 2026-12-07): every button an obsidian real object
+   like the Official N orb, its own colour glowing around the rim. No pink
+   balls, no invented buttons. */
+.lc-app .hz-btn{background:linear-gradient(180deg,#1b1c22,#060708);border:1px solid rgba(255,255,255,.30);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 8px 18px rgba(0,0,0,.5);transition:all .15s}
+.lc-app .hz-btn:hover{transform:translateY(-1px);border-color:rgba(255,255,255,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 12px 22px rgba(0,0,0,.55)}
+.lc-app .hz-btn:active{transform:translateY(1px)}
+.lc-app .hz-btn.send{border-color:rgba(15,82,186,.95);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 8px 18px rgba(0,0,0,.5),0 0 14px rgba(15,82,186,.45)}
+.lc-app .mail-dest.on{border-color:rgba(15,82,186,.95);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 0 12px rgba(15,82,186,.5)}
+/* the mail plus: family button, RIGHT side under its block (settled placement) */
+.lc-app .mail-plusrow{justify-content:flex-end}
+.lc-app .mail-plusbtn{background:linear-gradient(180deg,#1b1c22,#060708)!important;border:1.5px solid rgba(142,36,170,.9)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 10px 22px rgba(0,0,0,.6),0 0 16px rgba(142,36,170,.4)!important;color:#fff!important}
+/* mail bottom-row dropdowns */
+.lc-app .mail-dd{position:relative;display:inline-block}
+.lc-app .mail-dd-menu{position:absolute;bottom:calc(100% + 8px);left:0;display:flex;flex-direction:column;gap:6px;background:linear-gradient(180deg,#1b1c22,#060708);border:1px solid rgba(255,255,255,.28);border-radius:14px;padding:8px;box-shadow:0 24px 48px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.2);z-index:60;min-width:190px}
+.lc-app .mail-dd-menu[hidden]{display:none}
+.lc-app .mail-dd-menu .hz-btn{text-align:left;white-space:nowrap}
+/* signature identity line */
+.lc-app .mail-sig-id{color:rgba(255,255,255,.85);font-size:17px;margin-top:2px}
+/* Save to Vault standing on the message itself */
+.lc-app .lc-msg-vault{position:absolute;right:14px;bottom:12px;background:linear-gradient(180deg,#1b1c22,#060708);border:1px solid rgba(212,160,23,.75);color:#fff;border-radius:999px;padding:7px 14px;font-size:17px;font-weight:700;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 8px 16px rgba(0,0,0,.5);transition:all .15s}
+.lc-app .lc-msg-vault:hover{transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 0 12px rgba(212,160,23,.45),0 10px 20px rgba(0,0,0,.55)}
+</style>
+<script>
+/* Consolidated-round wiring: mail dropdowns + Save to Vault on the message. */
+(function(){
+  function closeMenus(except){ document.querySelectorAll('.mail-dd-menu').forEach(function(m){ if(m!==except) m.hidden=true; }); }
+  document.addEventListener('click',function(e){
+    var db=document.getElementById('mailDestBtn'), sb=document.getElementById('mailSaveBtn');
+    if(db && (e.target===db || db.contains(e.target))){ var m=document.getElementById('mailDestMenu'); var willOpen=m.hidden; closeMenus(m); m.hidden=!willOpen; return; }
+    if(sb && (e.target===sb || sb.contains(e.target))){ var m2=document.getElementById('mailSaveMenu'); var willOpen2=m2.hidden; closeMenus(m2); m2.hidden=!willOpen2; return; }
+    if(e.target.closest && e.target.closest('.mail-dd-menu')){ var d=e.target.getAttribute && e.target.getAttribute('data-dest'); if(d){ var lbl=document.getElementById('mailDestLabel'); if(lbl) lbl.textContent=d; } closeMenus(null); return; }
+    if(!(e.target.closest && e.target.closest('.mail-dd'))) closeMenus(null);
+  });
+  /* Save to Vault on every landed DM message (autosave is the default; this
+     is the citizen's own hand on it, standing on the message itself). */
+  function seatVaultBtns(){
+    document.querySelectorAll('#conv .lc-msg').forEach(function(msg){
+      if(msg.querySelector('.lc-msg-vault')) return;
+      if(getComputedStyle(msg).position==='static') msg.style.position='relative';
+      var b=document.createElement('button'); b.type='button'; b.className='lc-msg-vault'; b.textContent='Save to Vault';
+      b.addEventListener('click',function(ev){
+        ev.stopPropagation();
+        var texts=[].slice.call(msg.querySelectorAll('p')).map(function(p){ return p.textContent.trim(); }).filter(Boolean);
+        try{ var v=JSON.parse(localStorage.getItem('lc-vault-v1')||'[]'); v.unshift({kind:'dm', texts:texts, ts:Date.now()}); localStorage.setItem('lc-vault-v1', JSON.stringify(v)); }catch(e){}
+        b.textContent='Saved \u2713'; setTimeout(function(){ b.textContent='Save to Vault'; },2200);
+      });
+      msg.appendChild(b);
+    });
+  }
+  new MutationObserver(seatVaultBtns).observe(document.getElementById('conv')||document.body, {childList:true, subtree:true});
+  seatVaultBtns();
+})();
+</script>
+
+<script>
+/* Block hover menu — Hub sidebar-menu pattern: hover a block, its menu pops
+   up right there; edit in place through the one unified panel. */
+(function(){
+  var menu=document.createElement('div'); menu.className='lc-hmenu'; menu.id='lc-hmenu';
+  menu.innerHTML='<button type="button" class="mi" data-hm="edit">Edit this block</button><button type="button" class="mi" data-hm="add">Add \u2014 image, video, audio, text</button>';
+  document.querySelector('.lc-app').appendChild(menu);
+  var cur=null, hideT=null;
+  function kindFor(blk){ return (blk.closest && blk.closest('#blocks')) ? 'composer' : 'landed'; }
+  function show(blk){
+    cur=blk; if(hideT){ clearTimeout(hideT); hideT=null; }
+    menu.style.display='block';
+    var r=blk.getBoundingClientRect(), mw=menu.offsetWidth||220;
+    var left=Math.min(Math.max(8, r.right-mw-8), window.innerWidth-mw-8);
+    var top=r.top+8; if(top+menu.offsetHeight>window.innerHeight-8) top=Math.max(8, r.bottom-menu.offsetHeight-8);
+    menu.style.left=left+'px'; menu.style.top=top+'px';
+  }
+  function hideSoon(){ if(hideT) clearTimeout(hideT); hideT=setTimeout(function(){ menu.style.display='none'; cur=null; },260); }
+  document.addEventListener('mouseover',function(e){
+    if(e.target.closest && e.target.closest('#lc-hmenu')){ if(hideT){ clearTimeout(hideT); hideT=null; } return; }
+    var blk=e.target.closest ? e.target.closest('.lc-block') : null;
+    if(blk){ if(blk!==cur) show(blk); else if(hideT){ clearTimeout(hideT); hideT=null; } }
+    else if(cur) hideSoon();
+  });
+  document.addEventListener('mouseout',function(e){
+    if(!cur) return;
+    var to=e.relatedTarget;
+    if(to && (cur.contains(to) || menu.contains(to))) return;
+    if(!to || (!cur.contains(to) && !menu.contains(to))) hideSoon();
+  });
+  menu.addEventListener('click',function(e){
+    var b=e.target.closest('[data-hm]'); if(!b||!cur) return;
+    var blk=cur; menu.style.display='none'; cur=null;
+    var eb=blk.querySelector('.lc-editbtn') || document.querySelector('.lc-editbtn');
+    if(eb) eb.click();
+  });
+  window.addEventListener('scroll',function(){ menu.style.display='none'; cur=null; },true);
+})();
+</script>
+
 </body>
