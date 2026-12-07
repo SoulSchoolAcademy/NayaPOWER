@@ -4819,6 +4819,32 @@ body:not(.member-signed-in) .clone-tool{display:none!important}
   #screen-cover .pm-cover-img{aspect-ratio:9/16;height:auto}
 }
 
+/* ---- ROUND 2 — THE VISIBLE SURFACE AT <=900px. Two measured facts
+   from the captain's walk at 765x562: (1) a text board's words are
+   vertically CENTRED in a board far taller than the frame, so the
+   board's top — the slice in frame when the board is reached — is
+   bare weave and its heading sits below the fold; (2) on a SHORT
+   screen (765x562: a ~390px frame) the width-driven board height
+   (~1240px) means only a horizontal slice of a portrait image is
+   ever in frame at once. Fixes: text words start at the board's top
+   in the stack (heading + text in frame the moment the board is
+   reached, at every stacked height); and on short screens the image
+   boards take the frame's height (measured: the slide panel frame is
+   300px of a 562px viewport — 100dvh minus 280px of chrome, padding
+   included) and the 9:16 width that follows from it, centred — the
+   WHOLE portrait stands in frame. Portrait
+   phones (390x844) and tall tablets (765x1024) are untouched by the
+   short-screen block: their width caps exceed the board width. ---- */
+@media(max-width:900px){
+  #screen-slide.active .slide-boards .ib-layer:not(.ib-img) .ib-layer-body{justify-content:flex-start}
+  #screen-slide.active #slideTextCenter .ib-layer-body{justify-content:flex-start}
+}
+@media(max-width:900px) and (max-height:700px){
+  #screen-slide.active .slide-boards:has(> .ib-layer.ib-img){width:min(100%,calc((100dvh - 280px)*9/16));margin-inline:auto;min-height:calc(100dvh - 280px)!important}
+  #screen-slide.active .pm-art{width:min(100%,calc((100dvh - 280px)*9/16));margin-inline:auto;min-height:0}
+  #screen-cover .pm-cover-img{width:min(100%,calc((100dvh - 180px)*9/16));margin-inline:auto}
+}
+
 </style>
 <script id="clone-js">
 /* PAGE-SYSTEM SEAM — the only added script. The base above is the live Story
@@ -4852,7 +4878,46 @@ try{
   var raw = localStorage.getItem(KEY);
   if (raw){ var p = JSON.parse(raw); if (p && typeof p === 'object'){ for (var k in store){ if (p[k] !== undefined) store[k] = p[k]; } } }
 }catch(e){}
-function save(){ try{ localStorage.setItem(KEY, JSON.stringify(store)); }catch(e){} }
+/* Every journalled op carries an id (legacy ops get a content hash), and
+   every save MERGES with what is stored right now before writing: the
+   store is one whole-store JSON, so a second tab holding an older
+   in-memory copy would otherwise overwrite this tab's journal wholesale
+   — an add saved early survives, a delete saved later is silently
+   dropped, and the deleted board walks again after reload. Merging by
+   op id makes a journalled op un-droppable by any stale copy. */
+var opSeq = 0;
+function opId(op){
+  if (!op) return 'x';
+  if (op.id) return op.id;
+  try{
+    var s = JSON.stringify(op), h = 0;
+    for (var i = 0; i < s.length; i++){ h = ((h << 5) - h + s.charCodeAt(i)) | 0; }
+    return 'h' + h;
+  }catch(e){ return 'x'; }
+}
+function newOpId(){ return 'op' + Date.now().toString(36) + '-' + (opSeq++); }
+function save(){
+  try{
+    var rawNow = localStorage.getItem(KEY);
+    if (rawNow){
+      var p = JSON.parse(rawNow);
+      if (p && Array.isArray(p.ops)){
+        var seen = {};
+        store.ops.forEach(function(o){ seen[opId(o)] = 1; });
+        p.ops.forEach(function(o){ if (!seen[opId(o)]){ store.ops.push(o); seen[opId(o)] = 1; } });
+      }
+      if (p && Array.isArray(p.coverHidden))
+        p.coverHidden.forEach(function(s){ if (store.coverHidden.indexOf(s) === -1) store.coverHidden.push(s); });
+    }
+  }catch(e){}
+  try{ localStorage.setItem(KEY, JSON.stringify(store)); }catch(e){}
+}
+function opStored(id){
+  try{
+    var p = JSON.parse(localStorage.getItem(KEY) || '{}');
+    return (p.ops || []).some(function(o){ return opId(o) === id; });
+  }catch(e){ return false; }
+}
 
 var MASTERS = [
 { t:'The Thirds Board', img:14, layout:'thirds',
@@ -4924,8 +4989,12 @@ store.added.forEach(function(en){
    pos 'after'/'before' splice at the recorded index; 'replace' swaps
    the chapter that stood at that index for the new one; 'delete'
    takes the whole chapter that stood at that index out of the walk. */
+var replayedOps = {};
 store.ops.forEach(function(op){
   if (!op) return;
+  var oid = opId(op);
+  if (replayedOps[oid]) return; /* a merged journal never replays an op twice */
+  replayedOps[oid] = 1;
   var at = Math.max(0, Math.min(op.at, GROUPS.length));
   if (op.pos === 'delete'){ GROUPS.splice(at, 1); return; }
   if (!op.chapter) return;
@@ -5150,6 +5219,10 @@ function attachTools(){
       e.stopPropagation(); e.preventDefault();
       if (openMenuEl && openMenuFor === t){ closeMenu(); return; }
       closeMenu();
+      closePanel(); /* one open thing at a time: a leftover panel (z 60)
+        sits ABOVE the menu (z 58) and swallows its rows' taps wherever
+        the two overlap — the old build passed its drive only because
+        the menu happened to seat clear of the panel card. */
       var m = document.createElement('div');
       m.className = 'clone-menu'; m.setAttribute('role','menu');
       m.innerHTML =
@@ -5321,7 +5394,16 @@ function openTextEditor(t){
     if (!p){ toast('This cover carries no words of its own.'); return; }
     var cur = (typeof RUNTIME_TXT !== 'undefined' && RUNTIME_TXT[COVER_TXT_KEY] !== undefined) ? RUNTIME_TXT[COVER_TXT_KEY] : p.textContent;
     var ed = makeEditor(cur, 'Edit the cover words', function(text){
+      var before = {};
+      try{ before = JSON.parse(JSON.stringify(RUNTIME_TXT)); }catch(e){}
       RUNTIME_TXT[COVER_TXT_KEY] = text;
+      /* the cover's words are the cover's alone: no slide board's text
+         key may move when the saying is saved (snapshot guard) */
+      Object.keys(RUNTIME_TXT).forEach(function(k){
+        if (k !== COVER_TXT_KEY && before[k] !== RUNTIME_TXT[k]){
+          if (before[k] === undefined) delete RUNTIME_TXT[k]; else RUNTIME_TXT[k] = before[k];
+        }
+      });
       saveDepthStore();
       var ok = storeHolds('txt', COVER_TXT_KEY, text);
       var np = document.createElement('p');
@@ -5340,12 +5422,34 @@ function openTextEditor(t){
   /* a <p> only ever lives in a text board (never inside .ib-img), so an
      in-place swap is safe there; image boards take the full overlay,
      seated on the outer frame, outside the nav law's reach. */
-  var key = current + '-' + slot;
+  var boardIdx = current; /* the board stood on, captured at OPEN time */
+  var key = boardIdx + '-' + slot;
+  /* Seed from the board's own DATA (the saved swap, else the master
+     words) — never from the rendered <p>: the base's fit pass rewrites
+     rendered text with ellipses as boards resize, and seeding from the
+     render would save the truncated words back as the board's text. */
   var cur = (typeof RUNTIME_TXT !== 'undefined' && RUNTIME_TXT[key] !== undefined) ? RUNTIME_TXT[key]
-    : (p ? p.textContent : (slot === 'A' ? GROUPS[current].a : (slot === 'B' ? GROUPS[current].b : GROUPS[current].a)));
+    : (slot === 'B' ? GROUPS[boardIdx].b : GROUPS[boardIdx].a);
+  if (cur === undefined || cur === null) cur = p ? p.textContent : '';
   var ed = makeEditor(cur, 'Edit these words', function(text){
-    aimAt(slot);
-    applyTextSwap(text);
+    /* The write addresses EXACTLY this board: the key is the board index
+       captured when the editor opened, written directly — never routed
+       through the base's shared SWAP slot or the live `current`, either
+       of which another board's act can move between open and save. A
+       snapshot guard restores any other text key that somehow moved:
+       one board's edit may change one board's words, no other's. */
+    var before = {};
+    try{ before = JSON.parse(JSON.stringify(RUNTIME_TXT)); }catch(e){}
+    delete RUNTIME_IMG[key];
+    delete RUNTIME_VID[key];
+    RUNTIME_TXT[key] = text;
+    Object.keys(RUNTIME_TXT).forEach(function(k){
+      if (k !== key && before[k] !== RUNTIME_TXT[k]){
+        if (before[k] === undefined) delete RUNTIME_TXT[k]; else RUNTIME_TXT[k] = before[k];
+      }
+    });
+    saveDepthStore();
+    if (current === boardIdx) renderSlide();
     toast(storeHolds('txt', key, text) ? 'Saved.' : 'That save did not land — try again.');
   });
   if (p){ p.parentNode.replaceChild(ed.wrap, p); }
@@ -5382,11 +5486,14 @@ function askDelete(t){
     var idx = current;
     GROUPS.splice(idx, 1);
     TOTAL = GROUPS.length;
-    store.ops.push({ pos:'delete', at: idx }); save();
+    var delOp = { id: newOpId(), pos:'delete', at: idx };
+    store.ops.push(delOp); save();
+    if (!opStored(delOp.id)) save(); /* one retry, then the toast tells the truth */
     if (current > GROUPS.length - 1) current = GROUPS.length - 1;
     show('slide');
     renderSlide();
-    toast('Deleted — the board is out of the walk.');
+    toast(opStored(delOp.id) ? 'Deleted — the board is out of the walk.'
+      : 'That delete could not be saved — the store did not take it.');
   });
 }
 
@@ -5424,7 +5531,7 @@ function createBoard(layout, pos){
   if (pos === 'replace') GROUPS.splice(idx, 1, ch);
   else GROUPS.splice(idx, 0, ch);
   TOTAL = GROUPS.length;
-  store.ops.push({ pos: pos, at: idx, chapter: ch }); save();
+  store.ops.push({ id: newOpId(), pos: pos, at: idx, chapter: ch }); save();
   closePanel();
   current = idx;
   show('slide');
