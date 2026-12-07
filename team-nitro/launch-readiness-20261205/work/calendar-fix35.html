@@ -4649,6 +4649,139 @@ body {
     linear-gradient(180deg, color-mix(in srgb, var(--dc, #fff) 13%, #040407) 0%, color-mix(in srgb, var(--dc, #fff) 7%, #040407) 55%, color-mix(in srgb, var(--dc, #fff) 5%, #040407) 100%);
 }
 </style>
+<style id="cal-facelift-20261207">
+/* ============ THE FACELIFT — SHAWN'S LANGUAGE, THE WHOLE CALENDAR (2026-12-07) ============
+   (1) THE CHECKERBOARD IS HIS TWO FAVOURITES COMBINED — "Both are great…
+   maybe do a combination of both. Maybe that's the checkered thing."
+   Odd squares: the instant message board's brushed aluminum (the r77
+   stack, as seated in round 1). Even squares: the intelligent board's
+   own stack, BYTE-VERBATIM from the Smart Block library build
+   (fixed.html, sha d5ddf856…), .btnset .gboard-note — all eight layers
+   and its background-size, unchanged. The two favourites alternate;
+   that alternation IS the checkerboard. (Supersedes round 1's
+   lighter-fall even squares.)
+   (2) THE HEADER BANDS join the material: the month name band
+   (.monthbar) and the day header band (.daybar) carry the same
+   aluminum — no black band over aluminum boards. (The daybar's older
+   "black gloss obsidian" follow-on is superseded by Shawn's word today.)
+   (3) THE POSITION DOTS BECOME REAL LIGHTS: .sb-dots buttons were flat
+   circles (#0b0b12, white rim; the lit one flat day-colour). Now the
+   unlit are glass beads and the lit one is a living jewel light —
+   built from this file's own .live-dot radial construction (light at
+   35%/30%, white core into the colour, darkened base) with a slow
+   breathing glow. Position meaning unchanged; only the surface lives.
+   (4) THE TIMELINE ROWS GET FLOWING JEWELS: .tl-jewel was a flat 12px
+   diamond in the day colour. Now it is the intelligent board's jewel
+   bullet — the .btnset .jewel construction from the Smart Block
+   library build (base radial, flowing conic ::before under
+   @keyframes jewel-flow, gloss ::after), at 20px — coloured per row
+   in the colour flow purple -> blue -> green -> gold -> orange ->
+   red, cycling by 6, never repeated back-to-back, no adjacent
+   near-dupes. The colours are this calendar's own day colours.
+   (5) BUTTONS ALIGNED, A LITTLE SMALLER: Back to Month and Your Stats
+   take one height (40px, was 46/44), one pill weight; text stays 17. */
+
+/* (1) even squares = the intelligent board, verbatim */
+#screen-month .grid .cell:nth-child(even) {
+  background:
+    linear-gradient(180deg, #010102 0%, #040405 54px, rgba(4,4,6,.82) 92px, transparent 148px),
+      linear-gradient(135deg, rgba(255,255,255,.045) 0%, rgba(255,255,255,.008) 30%, transparent 54%, rgba(0,0,0,.45) 100%),
+      repeating-linear-gradient(45deg, rgba(255,255,255,.020) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(135deg, rgba(255,255,255,.016) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(45deg, rgba(0,0,0,.22) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(135deg, rgba(0,0,0,.20) 0 1px, transparent 1px 6px),
+      radial-gradient(900px 340px at 18% -40px, rgba(255,255,255,.03), transparent 62%),
+      linear-gradient(145deg,#222329 0%,#17181b 26%,#101114 48%,#0b0b0d 72%,#070708 88%,#040405 100%);
+  background-size: auto,auto,12px 12px,12px 12px,12px 12px,12px 12px,auto,auto;
+}
+.elite-cal .mc-day:nth-child(even) {
+  background:
+    linear-gradient(180deg, #010102 0%, #040405 54px, rgba(4,4,6,.82) 92px, transparent 148px),
+      linear-gradient(135deg, rgba(255,255,255,.045) 0%, rgba(255,255,255,.008) 30%, transparent 54%, rgba(0,0,0,.45) 100%),
+      repeating-linear-gradient(45deg, rgba(255,255,255,.020) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(135deg, rgba(255,255,255,.016) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(45deg, rgba(0,0,0,.22) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(135deg, rgba(0,0,0,.20) 0 1px, transparent 1px 6px),
+      radial-gradient(900px 340px at 18% -40px, rgba(255,255,255,.03), transparent 62%),
+      linear-gradient(145deg,#222329 0%,#17181b 26%,#101114 48%,#0b0b0d 72%,#070708 88%,#040405 100%) !important;
+  background-size: auto,auto,12px 12px,12px 12px,12px 12px,12px 12px,auto,auto !important;
+}
+#screen-month .grid .cell.blank {
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.052) 0 1px, transparent 1px 3px),
+      repeating-linear-gradient(45deg, rgba(255,255,255,.042) 0 2px, transparent 2px 5px),
+      repeating-linear-gradient(-45deg, rgba(0,0,0,.38) 0 2px, transparent 2px 5px),
+    linear-gradient(150deg,#13131a 0%,#06060a 52%,#020202 100%);
+}
+
+/* (2) header bands */
+.monthbar {
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.052) 0 1px, transparent 1px 3px),
+      repeating-linear-gradient(45deg, rgba(255,255,255,.042) 0 2px, transparent 2px 5px),
+      repeating-linear-gradient(-45deg, rgba(0,0,0,.38) 0 2px, transparent 2px 5px),
+    linear-gradient(150deg,#13131a 0%,#06060a 52%,#020202 100%);
+}
+#screen-day .daybar {
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.052) 0 1px, transparent 1px 3px),
+      repeating-linear-gradient(45deg, rgba(255,255,255,.042) 0 2px, transparent 2px 5px),
+      repeating-linear-gradient(-45deg, rgba(0,0,0,.38) 0 2px, transparent 2px 5px),
+    linear-gradient(150deg,#1d1d24 0%,#0a0a0f 52%,#030304 100%) !important;
+}
+
+/* (5) the two header buttons, one line, one height, a little smaller */
+.daybar > .backbtn.eye { height: 40px !important; padding: 0 12px !important; }
+.daybar > .backbtn.eye .jewel { width: 30px !important; height: 30px !important; }
+.stats-btn { min-height: 40px !important; padding: 0 16px !important; }
+
+/* (3) position lights */
+.sb-dots button {
+  background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.9) 0%, rgba(178,184,198,.38) 34%, rgba(42,44,54,.92) 78%, #101016 100%) !important;
+  border: 1px solid rgba(255,255,255,.55) !important;
+  box-shadow: inset 0 -2px 3px rgba(0,0,0,.65), inset 0 1px 1px rgba(255,255,255,.55), 0 2px 4px rgba(0,0,0,.55) !important;
+}
+.sb-dots button.lit {
+  background: radial-gradient(circle at 35% 30%, #ffffff 0%, color-mix(in srgb, var(--dc,#3fb8ff) 82%, #ffffff) 30%, var(--dc,#3fb8ff) 62%, color-mix(in srgb, var(--dc,#3fb8ff) 45%, #000000) 100%) !important;
+  border-color: rgba(255,255,255,.9) !important;
+  box-shadow: 0 0 14px var(--dc,#3fb8ff), 0 0 30px color-mix(in srgb, var(--dc,#3fb8ff) 55%, transparent), inset 0 -2px 4px rgba(0,0,0,.35), inset 0 1px 2px rgba(255,255,255,.85) !important;
+  animation: sb-live-pulse 2.6s ease-in-out infinite;
+}
+@keyframes sb-live-pulse {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.28); }
+}
+
+/* (4) timeline jewels — the intelligent board's jewel bullet, verbatim construction */
+@keyframes jewel-flow { to { transform: rotate(360deg); } }
+.tl-slot .tl-jewel {
+  --jc: #8e24aa; --jcg: rgba(142,36,170,.72);
+  position: relative !important; flex: none !important;
+  width: 20px !important; height: 20px !important;
+  transform: none !important; border-radius: 50% !important;
+  overflow: hidden; isolation: isolate;
+  border: 2px solid var(--jc);
+  background: radial-gradient(circle at 38% 30%, color-mix(in srgb,var(--jc) 92%, #000 0%) 0%, color-mix(in srgb,var(--jc) 76%, #000 24%) 46%, color-mix(in srgb,var(--jc) 30%, #000 70%) 100%) !important;
+  box-shadow: 0 6px 12px rgba(0,0,0,.72), 0 2px 3px rgba(0,0,0,.5), 0 0 0 1px color-mix(in srgb,var(--jc) 55%, transparent), 0 0 16px var(--jcg) !important;
+}
+.tl-slot .tl-jewel::before {
+  content: ""; position: absolute; inset: -22%; z-index: 0; border-radius: 50%;
+  background: conic-gradient(from 210deg, color-mix(in srgb,var(--jc) 58%, #000 42%), #0a0812 30%, color-mix(in srgb,var(--jc) 82%, #000 18%) 52%, #0a0812 74%, color-mix(in srgb,var(--jc) 58%, #000 42%));
+  animation: jewel-flow 10s linear infinite;
+}
+.tl-slot .tl-jewel::after {
+  content: ""; position: absolute; inset: 0; z-index: 1; border-radius: 50%;
+  background: linear-gradient(135deg, color-mix(in srgb,var(--jc) 36%, transparent) 0%, transparent 48%), radial-gradient(circle at 72% 84%, rgba(0,0,0,.52) 0%, transparent 56%);
+  box-shadow: inset -4px -5px 9px rgba(0,0,0,.68), inset 2px 3px 7px color-mix(in srgb,var(--jc) 42%, transparent);
+}
+.r2-tlbody .tl-slot:nth-child(6n+1) .tl-jewel { --jc:#8e24aa; --jcg:rgba(142,36,170,.72); }
+.r2-tlbody .tl-slot:nth-child(6n+2) .tl-jewel { --jc:#3fb8ff; --jcg:rgba(63,184,255,.72); }
+.r2-tlbody .tl-slot:nth-child(6n+3) .tl-jewel { --jc:#07925f; --jcg:rgba(7,146,95,.72); }
+.r2-tlbody .tl-slot:nth-child(6n+4) .tl-jewel { --jc:#d4a017; --jcg:rgba(212,160,23,.72); }
+.r2-tlbody .tl-slot:nth-child(6n+5) .tl-jewel { --jc:#c2410c; --jcg:rgba(194,65,12,.72); }
+.r2-tlbody .tl-slot:nth-child(6n+6) .tl-jewel { --jc:#c62828; --jcg:rgba(198,40,40,.72); }
+</style>
+
 </head>
   <body>
     <div id="app">
