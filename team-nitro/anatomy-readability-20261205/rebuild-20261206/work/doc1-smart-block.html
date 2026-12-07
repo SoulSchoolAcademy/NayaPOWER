@@ -2784,7 +2784,7 @@ button.orb, .orb-btn{ cursor:pointer; border:none; background:none; padding:0; f
 .ub-edit{min-height:64px;outline:none;color:#fff;font-size:17px;line-height:1.5;padding:6px 2px}
 .ub-bar{display:flex;align-items:center;gap:12px;margin-top:10px;flex-wrap:wrap}
 .ub-kept{color:#fff;font-size:17px;opacity:.92}
-.ub-bar button,.ub-pick .ub-up,.ub-vidrow button,.ub-home button{
+.ub-bar button,.ub-vidrow button,.ub-home button,.ub-done-i,.lc-pick-row button{
   background:linear-gradient(160deg,#17181f,#0a0a10 60%,#050607);color:#fff;
   border:1.5px solid #0f52ba;border-radius:999px;padding:8px 16px;font-size:17px;
   font-family:Marcellus,serif;cursor:pointer;box-shadow:0 8px 18px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.14)}
@@ -2804,6 +2804,11 @@ button.orb, .orb-btn{ cursor:pointer; border:none; background:none; padding:0; f
 .ub-plus:hover{transform:translateY(-1px);box-shadow:0 10px 22px rgba(0,0,0,.6),0 0 18px rgba(255,255,255,.42)}
 .ub-plus:active{transform:translateY(1px)}
 .demo-menu.ub-addmenu{top:auto;bottom:44px}
+#lc-pick{margin:10px 0 4px;background:linear-gradient(135deg,#17171f,#0a0a10);border:1.5px solid #8e24aa;border-radius:16px;padding:12px;box-shadow:0 14px 30px rgba(0,0,0,.56)}
+.lc-pick-lib{display:flex;gap:10px;flex-wrap:wrap}
+.lc-pick-lib img{width:84px;height:112px;object-fit:cover;border-radius:12px;cursor:pointer;border:1.5px solid rgba(255,255,255,.25)}
+.lc-pick-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.lc-pick-row input{flex:1 1 220px;background:#0a0a10;color:#fff;border:1.5px solid rgba(255,255,255,.3);border-radius:12px;padding:10px 12px;font-size:17px;font-family:Marcellus,serif}
 </style>
 </head>
 <body class="member-signed-in">
@@ -4172,7 +4177,6 @@ button.orb, .orb-btn{ cursor:pointer; border:none; background:none; padding:0; f
 <div class="depth-thirds lay-full"><div class="btnset rec-wrap"><article class="gboard-rboard rec-board"><div class="gboard-body"><div class="elevated-card rec-inner"><div class="ib-layer-body"><div class="b-script">The One Board, Un-Posted</div><div class="elevated-stack"><section class="elevated-card"><span class="jewel" style="--jc:#7d00e6;--jcg:#7d00e6"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.8" fill="#fff"/><path d="M8.5 15.5a5 5 0 0 1 0-7M15.5 8.5a5 5 0 0 1 0 7M6 18a9.4 9.4 0 0 1 0-12M18 6a9.4 9.4 0 0 1 0 12"/></svg></span><p>The composer, seated whole from the current module (ca1): the intelligent block itself in its editable state.</p></section><section class="elevated-card"><span class="jewel" style="--jc:#0f52ba;--jcg:#0f52ba"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.8" fill="#fff"/><path d="M8.5 15.5a5 5 0 0 1 0-7M15.5 8.5a5 5 0 0 1 0 7M6 18a9.4 9.4 0 0 1 0-12M18 6a9.4 9.4 0 0 1 0 12"/></svg></span><p>Its head carries the section jewel and the section’s name — here the Post face, so the first block wears the first section’s name — and its card is the block’s own elevated card.</p></section><section class="elevated-card"><span class="jewel" style="--jc:#07925f;--jcg:#07925f"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.8" fill="#fff"/><path d="M8.5 15.5a5 5 0 0 1 0-7M15.5 8.5a5 5 0 0 1 0 7M6 18a9.4 9.4 0 0 1 0-12M18 6a9.4 9.4 0 0 1 0 12"/></svg></span><p>One block to start; Add a block puts another of the same block underneath. It is not a form that turns into a post — it IS the post, not yet sent.</p></section></div></div></div></div></article></div></div>
 <div class="s3b-seat" id="s3b-composer-seat"><div class="lc-composer" id="composer">
     
-    <input type="file" id="lc-file" accept="image/*,video/*" hidden="">
     <div class="lc-comp-main">
       <button class="lc-iconbtn" data-open-card="shawn" title="You" aria-label="Your living initial — you, about to write" data-wired="1"><span class="orb nb-official" data-letter="S" style="--s:48px"><span class="cast"></span><span class="back"></span><span class="under"></span><span class="halo"></span><span class="ring ring-outer"><span class="comet-spill"></span><span class="comet-tail"></span><span class="comet-filament"></span><span class="comet-head head-a"></span><span class="comet-head head-b"></span></span><span class="rim"></span><span class="segs"></span><span class="core"><span class="marble"></span><span class="core-shade"></span></span><span class="ring ring-inner"></span><span class="glyph"><span class="n-letter">S</span></span><span class="sheen"></span><span class="ripple"></span></span></button>
       <div class="lc-comp-right"><div id="blocks"><div class="gboard-rboard lc-block" style="--c: #7d00e6; --fc: #7d00e6; --fcg: rgba(125,0,230,.5);"><div class="gboard-head"><span class="jewel" style="--jc:#7d00e6;--jcg:#7d00e6" aria-hidden="true"></span><h3 class="lc-block-sec">In a Nutshell</h3></div><div class="gboard-body"><div class="elevated-stack"><div class="elevated-card" style="width:100%;--ec:#7d00e6;--ecg:rgba(125,0,230,.72)"><span class="jewel" style="--jc:#7d00e6;--jcg:#7d00e6" aria-hidden="true"></span><textarea rows="1" placeholder="Write your post…" aria-label="Message block"></textarea><div class="lc-boxctl" id="boxctl">
@@ -4318,7 +4322,7 @@ function ubRender(layer){
   if(en.kind==='text'){
     layer.classList.remove('ib-img','ib-vid');
     body.innerHTML='';
-    var bs=document.createElement('div'); bs.className='b-script'; bs.textContent='Your Board';
+    var bs=document.createElement('div'); bs.className='b-script'; bs.textContent=layer.getAttribute('data-ubch')?'Chapter':'Your Board';
     var p=document.createElement('p'); p.textContent=en.words||'';
     body.appendChild(bs); body.appendChild(p);
     body.insertAdjacentHTML('beforeend','<span class="orb nb-official rec-n" role="img" aria-label="The official N — black obsidian marble, aluminium rim, etched N"></span>');
@@ -4355,6 +4359,8 @@ var UB_ICONS={
   video:'<span class="jewel ub-j" style="--jc:#07925f;--jcg:#07925f"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="3"/><path d="M10.2 9.3l4.8 2.7-4.8 2.7z" fill="#fff" stroke="none"/></svg></span>',
   save:'<span class="jewel ub-j" style="--jc:#d4a017;--jcg:#d4a017"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.8h12V20l-6-3.8L6 20z"/></svg></span>'
 };
+var UB_ICON_CHAPTER='<span class="jewel ub-j" style="--jc:#d4a017;--jcg:#d4a017"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M5 7h14M5 12h14M5 17h9"/></svg></span>';
+var UB_ICON_REMOVE='<span class="jewel ub-j" style="--jc:#c62828;--jcg:#c62828"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></span>';
 document.addEventListener('click',function(e){
   var g=e.target.closest('.tool-btn');
   if(!g){ if(!e.target.closest('.demo-menu')) ubCloseMenus(); return; }
@@ -4364,7 +4370,8 @@ document.addEventListener('click',function(e){
   menu.innerHTML='<button type="button" data-act="text">'+UB_ICONS.text+'Text board</button>'
     +'<button type="button" data-act="image">'+UB_ICONS.image+'Add image</button>'
     +'<button type="button" data-act="video">'+UB_ICONS.video+'Add video</button>'
-    +'<button type="button" data-act="save" class="ub-savebtn">'+UB_ICONS.save+'Save</button>';
+    +'<button type="button" data-act="save" class="ub-savebtn">'+UB_ICONS.save+'Save</button>'
+    +(ubId(layer).charAt(0)==='x'?'<button type="button" data-act="remove">'+UB_ICON_REMOVE+'Remove this block</button>':'');
   layer.appendChild(menu);
 });
 document.addEventListener('click',function(e){
@@ -4377,17 +4384,24 @@ document.addEventListener('click',function(e){
     var words=(store[id]&&store[id].words)||ubWordsOf(layer);
     if(!words || body.querySelector('img.ib-img-el')) words='Your words land here — write them, and the board itself changes as you write.';
     layer.classList.remove('ib-img','ib-vid');
-    body.innerHTML='<div class="b-script">Your Board</div><div class="ub-edit" contenteditable="true"></div><div class="ub-bar"><span class="ub-kept">Kept as you write — autosave is on.</span><button type="button" class="ub-done">Done</button></div>';
+    body.innerHTML='<div class="b-script">'+(layer.getAttribute('data-ubch')?'Chapter':'Your Board')+'</div><div class="ub-edit" contenteditable="true"></div><div class="ub-bar"><span class="ub-kept">Kept as you write — autosave is on.</span><button type="button" class="ub-done">Done</button></div>';
     var ed=body.querySelector('.ub-edit'); ed.textContent=words; ed.focus();
     store[id]={kind:'text', words:words}; ubSave(store);
   }
   if(act==='image'){
     layer.classList.remove('ib-vid');
-    body.innerHTML='<div class="b-script">Your Board</div><div class="ub-pick"><button type="button" class="ub-up">Upload an image</button><div class="ub-lib"><img src="https://skills.nayanet.app/img/a36598f216af3bea6.webp" alt="From the library" /><img src="https://skills.nayanet.app/img/a8816c41b997683d7.webp" alt="From the library" /><img src="https://skills.nayanet.app/img/a78683afdfc63b069.webp" alt="From the library" /></div><input type="file" class="ub-file" accept="image/*" hidden /></div>';
+    body.innerHTML='<div class="b-script">Your Board</div><div class="ub-pick"><div class="ub-note">Pick one you already have — or paste an image link below.</div><div class="ub-lib"><img src="https://skills.nayanet.app/img/a36598f216af3bea6.webp" alt="From the library" /><img src="https://skills.nayanet.app/img/a8816c41b997683d7.webp" alt="From the library" /><img src="https://skills.nayanet.app/img/a78683afdfc63b069.webp" alt="From the library" /></div><div class="ub-vidrow"><input type="text" class="ub-imgurl" placeholder="or paste an image link" aria-label="Image link" /><button type="button" class="ub-done-i">Seat the picture</button></div></div>';
   }
   if(act==='video'){
     body.innerHTML='<div class="b-script">Your Board</div><div class="ub-vidrow"><input type="text" class="ub-url" placeholder="Paste a video address" aria-label="Video URL — YouTube, TikTok, Instagram, Facebook" /><button type="button" class="ub-done-v">Add the video</button></div><div class="ub-note">YouTube, Instagram, TikTok and Facebook addresses each seat in their own way.</div>';
     var inp=body.querySelector('.ub-url'); if(inp) inp.focus();
+  }
+  if(act==='remove'){
+    var rid=id; delete store[rid];
+    if(store.__ubrows) store.__ubrows=store.__ubrows.filter(function(r){ return r.html.indexOf('data-ubid="'+rid+'"')<0; });
+    ubSave(store);
+    var rowEl=layer.closest('.depth-thirds'); if(rowEl) rowEl.remove(); else layer.remove();
+    return;
   }
   if(act==='save'){
     layer.querySelectorAll('.ub-home').forEach(function(n){n.remove();});
@@ -4405,8 +4419,8 @@ document.addEventListener('input',function(e){
 document.addEventListener('click',function(e){
   var done=e.target.closest('.ub-done');
   if(done){ ubRender(ubLayerOf(done)); return; }
-  var up=e.target.closest('.ub-up');
-  if(up){ var f=up.closest('.ub-pick').querySelector('.ub-file'); if(f) f.click(); return; }
+  var di=e.target.closest('.ub-done-i');
+  if(di){ var li2=ubLayerOf(di), iu=di.closest('.ub-pick').querySelector('.ub-imgurl'); var iv=iu?iu.value.trim():''; if(!iv) return; var si=ubLoad(); si[ubId(li2)]={kind:'image', src:iv}; ubSave(si); ubRender(li2); return; }
   var lib=e.target.closest('.ub-lib img');
   if(lib){ var l1=ubLayerOf(lib); var s1=ubLoad(); s1[ubId(l1)]={kind:'image', src:lib.getAttribute('src')}; ubSave(s1); ubRender(l1); return; }
   var dv=e.target.closest('.ub-done-v');
@@ -4428,13 +4442,12 @@ document.addEventListener('click',function(e){
   var add=e.target.closest('.ub-add');
   if(add){ var la=ubLayerOf(add); if(la) ubOpenAddMenu(la); return; }
 });
-document.addEventListener('change',function(e){
-  var f=e.target.closest('.ub-file'); if(!f) return;
-  var file=f.files && f.files[0]; if(!file) return;
-  var layer=ubLayerOf(f), rd=new FileReader();
-  rd.onload=function(){ var s=ubLoad(); s[ubId(layer)]={kind:'image', src:rd.result}; ubSave(s); ubRender(layer); };
-  rd.readAsDataURL(file);
+document.addEventListener('keydown',function(e){
+  if(e.key!=='Enter') return;
+  var vu=e.target.closest('.ub-url'); if(vu){ var bv=vu.closest('.ub-vidrow').querySelector('.ub-done-v'); if(bv){ e.preventDefault(); bv.click(); } return; }
+  var iu2=e.target.closest('.ub-imgurl'); if(iu2){ var bi=iu2.closest('.ub-pick').querySelector('.ub-done-i'); if(bi){ e.preventDefault(); bi.click(); } return; }
 });
+var DEMO_CH='<div class="btnset rec-wrap" data-ubch="1"><article class="gboard-rboard rec-board"><div class="gboard-body"><div class="elevated-card rec-inner"><div class="ib-layer-body"><div class="b-script">New Chapter</div><p>A new chapter starts here — a titled part of the whole, holding the blocks that belong to it. Tap the gear and write it into yours: every change is kept the moment you make it.</p><span class="orb nb-official rec-n" role="img" aria-label="The official N — black obsidian marble, aluminium rim, etched N"></span></div></div></div></article><button class="swap-btn tool-btn" type="button" aria-label="Member tools">'+GEAR+'</button></div>';
 var DEMO_TXT='<div class="btnset rec-wrap"><article class="gboard-rboard rec-board"><div class="gboard-body"><div class="elevated-card rec-inner"><div class="ib-layer-body"><div class="b-script">New Block</div><p>Structured demo content — this is what a fresh block arrives wearing. Edit it into yours: tap the gear, choose text, image, or video. Every change is kept the moment you make it.</p><span class="orb nb-official rec-n" role="img" aria-label="The official N — black obsidian marble, aluminium rim, etched N"></span></div></div></div></article><button class="swap-btn tool-btn" type="button" aria-label="Member tools">'+GEAR+'</button></div>';
 var DEMO_IMG=function(src){return '<div class="ib-layer ib-img"><div class="ib-layer-body"><img class="ib-img-el" src="'+src+'" alt="Demo image" /></div><button class="swap-btn tool-btn" type="button" aria-label="Member tools">'+GEAR+'</button></div>';};
 var DEMO_VID='<div class="ib-layer"><div class="ib-layer-body"><div class="b-script">Your Board</div><div class="ub-vidrow"><input type="text" class="ub-url" placeholder="Paste a video address" aria-label="Video URL — YouTube, TikTok, Instagram, Facebook" /><button type="button" class="ub-done-v">Add the video</button></div><div class="ub-note">YouTube, Instagram, TikTok and Facebook addresses each seat in their own way.</div></div><button class="swap-btn tool-btn" type="button" aria-label="Member tools">'+GEAR+'</button></div>';
@@ -4454,6 +4467,7 @@ function ubOpenAddMenu(layer){
   ubCloseMenus();
   var menu=document.createElement('div'); menu.className='demo-menu ub-addmenu';
   menu.innerHTML='<button type="button" data-add-act="text">'+UB_ICONS.text+'Text block</button>'
+    +'<button type="button" data-add-act="chapter">'+UB_ICON_CHAPTER+'Add chapter</button>'
     +'<button type="button" data-add-act="image">'+UB_ICONS.image+'Add image</button>'
     +'<button type="button" data-add-act="video">'+UB_ICONS.video+'Add video</button>';
   layer.appendChild(menu);
@@ -4462,7 +4476,8 @@ function ubAddBlock(layer, kind){
   var anchor=ubId(layer);
   var row=document.createElement('div');
   row.className='depth-thirds lay-full';
-  if(kind==='image') row.innerHTML=DEMO_IMG('https://skills.nayanet.app/img/a36598f216af3bea6.webp');
+  if(kind==='chapter') row.innerHTML=DEMO_CH;
+  else if(kind==='image') row.innerHTML=DEMO_IMG('https://skills.nayanet.app/img/a36598f216af3bea6.webp');
   else if(kind==='video') row.innerHTML=DEMO_VID;
   else row.innerHTML=DEMO_TXT;
   var st=ubLoad(), seq=st.__ubx||1;
@@ -4475,7 +4490,7 @@ function ubAddBlock(layer, kind){
   ubSeatPluses(row);
   row.scrollIntoView({behavior:'smooth',block:'center'});
   var nl=row.querySelector('.ib-layer, .rec-wrap');
-  if(kind==='text' && nl){
+  if((kind==='text'||kind==='chapter') && nl){
     var g=nl.querySelector('.tool-btn');
     if(g){ g.click(); var mb=nl.querySelector('.demo-menu button[data-act="text"]'); if(mb) mb.click(); }
   }
@@ -4585,8 +4600,6 @@ document.addEventListener('click', function(e){
     body.insertAdjacentHTML('beforeend', '<span class="orb nb-official rec-n" role="img" aria-label="The official N — black obsidian marble, aluminium rim, etched N"></span>');
     return;
   }
-  var up = e.target.closest('.demo-up');
-  if (up){ var f = up.closest('.demo-pick').querySelector('.demo-file'); if (f) f.click(); return; }
   var lib = e.target.closest('.demo-lib img');
   if (lib){ seatImage(layerOf(lib), lib.getAttribute('src')); return; }
   var dv = e.target.closest('.demo-done-v');
@@ -4604,13 +4617,6 @@ document.addEventListener('click', function(e){
     var bar = document.querySelector('.addbar'); if (bar) bar.scrollIntoView({behavior:'smooth', block:'center'});
     return;
   }
-});
-document.addEventListener('change', function(e){
-  var f = e.target.closest('.demo-file'); if (!f) return;
-  var file = f.files && f.files[0]; if (!file) return;
-  var layer = layerOf(f), rd = new FileReader();
-  rd.onload = function(){ seatImage(layer, rd.result); };
-  rd.readAsDataURL(file);
 });
 
 /* S3B — ca1's composer, wired in place (fix round, 2026-12-05). The
@@ -4663,23 +4669,28 @@ if (seat) {
     if (d.firstElementChild) blocksEl.appendChild(d.firstElementChild);
     refreshHeads(); syncSend();
   });
-  var fileIn = seat.querySelector('#lc-file');
+  function seatLC(src){
+    var stack = blocksEl.querySelector('.lc-block .elevated-stack'); if (!stack) return;
+    var old = stack.querySelector('.lc-sp-imgcard'); if (old) old.remove();
+    var mc = document.createElement('div');
+    mc.className = 'elevated-card lc-sp-imgcard';
+    mc.innerHTML = '<div class="lc-media" style="aspect-ratio:16 / 9"><img src="' + src + '" alt=""></div>';
+    mc.title = 'Tap to remove this image';
+    mc.addEventListener('click', function(){ mc.remove(); });
+    stack.insertBefore(mc, stack.firstChild);
+  }
   var mediaBtn = seat.querySelector('#btn-media');
-  if (mediaBtn && fileIn) mediaBtn.addEventListener('click', function(){ fileIn.click(); });
-  if (fileIn) fileIn.addEventListener('change', function(){
-    var f = fileIn.files && fileIn.files[0]; if (!f) return;
-    var rd = new FileReader();
-    rd.onload = function(){
-      var stack = blocksEl.querySelector('.lc-block .elevated-stack'); if (!stack) return;
-      var old = stack.querySelector('.lc-sp-imgcard'); if (old) old.remove();
-      var mc = document.createElement('div');
-      mc.className = 'elevated-card lc-sp-imgcard';
-      mc.innerHTML = '<div class="lc-media" style="aspect-ratio:16 / 9"><img src="' + rd.result + '" alt=""></div>';
-      mc.title = 'Tap to remove this image';
-      mc.addEventListener('click', function(){ mc.remove(); });
-      stack.insertBefore(mc, stack.firstChild);
-    };
-    rd.readAsDataURL(f);
+  if (mediaBtn) mediaBtn.addEventListener('click', function(){
+    var old = seat.querySelector('#lc-pick'); if (old){ old.remove(); return; }
+    var pk = document.createElement('div'); pk.id = 'lc-pick';
+    pk.innerHTML = '<div class="lc-pick-lib"><img src="https://skills.nayanet.app/img/a36598f216af3bea6.webp" alt="From the library" /><img src="https://skills.nayanet.app/img/a8816c41b997683d7.webp" alt="From the library" /><img src="https://skills.nayanet.app/img/a78683afdfc63b069.webp" alt="From the library" /></div><div class="lc-pick-row"><input type="text" class="lc-pick-url" placeholder="or paste an image link" aria-label="Image link"><button type="button" class="lc-pick-seat">Seat the picture</button></div>';
+    seat.querySelector('.lc-composer').appendChild(pk);
+    pk.addEventListener('click', function(ev){
+      ev.stopPropagation();
+      var im = ev.target.closest('.lc-pick-lib img'); if (im){ seatLC(im.getAttribute('src')); pk.remove(); return; }
+      if (ev.target.closest('.lc-pick-seat')){ var u = pk.querySelector('.lc-pick-url').value.trim(); if (u){ seatLC(u); pk.remove(); } }
+    });
+    pk.addEventListener('keydown', function(ev){ if (ev.key==='Enter' && ev.target.closest('.lc-pick-url')){ var u = pk.querySelector('.lc-pick-url').value.trim(); if (u){ seatLC(u); pk.remove(); } } });
   });
   function flash(el){
     if (!el) return;
