@@ -4781,6 +4781,215 @@ body {
 .r2-tlbody .tl-slot:nth-child(6n+5) .tl-jewel { --jc:#c2410c; --jcg:rgba(194,65,12,.72); }
 .r2-tlbody .tl-slot:nth-child(6n+6) .tl-jewel { --jc:#c62828; --jcg:rgba(198,40,40,.72); }
 </style>
+<style id="cal-facelift3-20261207">
+/* ============ FACELIFT ROUND 3 - THE COLD-LAND FIXES (2026-12-07) ============
+   The captain's fresh-eyes walk at 1920 failed round 2 on five points;
+   this seam closes them. Root cause of the round-2 render gap, in plain
+   words: round 2 proved COMPUTED VALUES, and the values were true - but
+   both harvested falls bottom out at #020202-#030304 and the intelligent
+   board's first layer is an opaque black cap sized for a wide board
+   (54/92/148px), so on a calendar cell the two "different" materials
+   rendered within a few RGB points of pure black and the checkerboard
+   sat below the threshold of sight. The eye was right; the proof was
+   measuring the wrong thing. Round 3 keeps both favourites, sets the
+   checkerboard step by MEASURED PIXELS (Shawn's darker/lighter
+   checkerboard: the odd fall one step up from its board, the even fall
+   further up because the board stack's own cap and dark hatch eat
+   light at cell scale), compresses the cap to cell scale, and proves
+   PIXELS, not values.
+   (1) THE CHECKERBOARD, VISIBLE: odd squares = the instant message
+   board's r77 grain (byte-verbatim) over its fall one step up;
+   even squares = the intelligent board's stack - grain, sheen, radial
+   layers verbatim, its black cap compressed to the cell and its fall
+   lifted until the alternation measures a clear step. The booking
+   squares follow.
+   (2) THE BANDS: the December band (.monthbar) and the day header
+   (.daybar) carry the same lifted aluminum - no black band anywhere.
+   (3) ONE PILL FAMILY: Back to Month and Your Stats take the identical
+   shell - the stats pill's own construction (999px radius, the pill
+   fall, the 1.5px day-colour rim, the pill shadow) at one 40px height.
+   The back button keeps its eye jewel and words as CONTENT inside the
+   shared shell; its old 50%-radius oval and radial disc face go.
+   (4) SOLID JEWELS: the timeline bullet's flowing conic is masked to
+   the outer rim, so the ball's own solid radial face shows - a solid
+   jewel ball whose light flows AROUND its edge, not a ring around a
+   black centre. Colours keep the .r2-tlbody cycling from round 2.
+   (5) THE DURATION CHOOSER: the booking form's "How long?" pills, in
+   the form family's own .r2-kind pill language (markup + wiring are
+   base edits E1/E2, recorded in calendar-fix35-r3.diff; the native
+   <select> is gone from the file). */
+
+/* (1) the ground, one step up with the squares */
+body {
+  background:
+    radial-gradient(120% 70% at 50% -10%, rgba(255, 255, 255, 0.05), transparent 55%),
+    radial-gradient(90% 60% at 50% 115%, rgba(106, 108, 255, 0.05), transparent 60%),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.052) 0 1px, transparent 1px 3px),
+      repeating-linear-gradient(45deg, rgba(255,255,255,.042) 0 2px, transparent 2px 5px),
+      repeating-linear-gradient(-45deg, rgba(0,0,0,.38) 0 2px, transparent 2px 5px),
+    linear-gradient(150deg,#1e1e28 0%,#0b0b12 52%,#030304 100%);
+}
+#screen-month {
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.052) 0 1px, transparent 1px 3px),
+      repeating-linear-gradient(45deg, rgba(255,255,255,.042) 0 2px, transparent 2px 5px),
+      repeating-linear-gradient(-45deg, rgba(0,0,0,.38) 0 2px, transparent 2px 5px),
+    linear-gradient(150deg,#1e1e28 0%,#0b0b12 52%,#030304 100%);
+}
+
+/* (1) odd squares - the instant message board, one step up */
+#screen-month .grid .cell {
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.052) 0 1px, transparent 1px 3px),
+      repeating-linear-gradient(45deg, rgba(255,255,255,.042) 0 2px, transparent 2px 5px),
+      repeating-linear-gradient(-45deg, rgba(0,0,0,.38) 0 2px, transparent 2px 5px),
+    linear-gradient(150deg,#232330 0%,#101019 52%,#050506 100%);
+}
+/* (1) even squares - the intelligent board, cap compressed, one step up */
+#screen-month .grid .cell:nth-child(even) {
+  background:
+    linear-gradient(180deg, #010102 0%, #040405 16px, rgba(4,4,6,.82) 28px, transparent 44px),
+      linear-gradient(135deg, rgba(255,255,255,.045) 0%, rgba(255,255,255,.008) 30%, transparent 54%, rgba(0,0,0,.45) 100%),
+      repeating-linear-gradient(45deg, rgba(255,255,255,.020) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(135deg, rgba(255,255,255,.016) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(45deg, rgba(0,0,0,.22) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(135deg, rgba(0,0,0,.20) 0 1px, transparent 1px 6px),
+      radial-gradient(900px 340px at 18% -40px, rgba(255,255,255,.03), transparent 62%),
+      linear-gradient(145deg,#3d3e4a 0%,#2a2b33 26%,#1e1f24 48%,#141417 72%,#0e0e11 88%,#070708 100%);
+  background-size: auto,auto,12px 12px,12px 12px,12px 12px,12px 12px,auto,auto;
+}
+#screen-month .grid .cell.blank {
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.052) 0 1px, transparent 1px 3px),
+      repeating-linear-gradient(45deg, rgba(255,255,255,.042) 0 2px, transparent 2px 5px),
+      repeating-linear-gradient(-45deg, rgba(0,0,0,.38) 0 2px, transparent 2px 5px),
+    linear-gradient(150deg,#1e1e28 0%,#0b0b12 52%,#030304 100%);
+}
+.elite-cal .mc-day {
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.052) 0 1px, transparent 1px 3px),
+      repeating-linear-gradient(45deg, rgba(255,255,255,.042) 0 2px, transparent 2px 5px),
+      repeating-linear-gradient(-45deg, rgba(0,0,0,.38) 0 2px, transparent 2px 5px),
+    linear-gradient(150deg,#232330 0%,#101019 52%,#050506 100%) !important;
+}
+.elite-cal .mc-day:nth-child(even) {
+  background:
+    linear-gradient(180deg, #010102 0%, #040405 16px, rgba(4,4,6,.82) 28px, transparent 44px),
+      linear-gradient(135deg, rgba(255,255,255,.045) 0%, rgba(255,255,255,.008) 30%, transparent 54%, rgba(0,0,0,.45) 100%),
+      repeating-linear-gradient(45deg, rgba(255,255,255,.020) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(135deg, rgba(255,255,255,.016) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(45deg, rgba(0,0,0,.22) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(135deg, rgba(0,0,0,.20) 0 1px, transparent 1px 6px),
+      radial-gradient(900px 340px at 18% -40px, rgba(255,255,255,.03), transparent 62%),
+      linear-gradient(145deg,#3d3e4a 0%,#2a2b33 26%,#1e1f24 48%,#141417 72%,#0e0e11 88%,#070708 100%) !important;
+  background-size: auto,auto,12px 12px,12px 12px,12px 12px,12px 12px,auto,auto !important;
+}
+
+/* (2) the bands join the material */
+.monthbar {
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.052) 0 1px, transparent 1px 3px),
+      repeating-linear-gradient(45deg, rgba(255,255,255,.042) 0 2px, transparent 2px 5px),
+      repeating-linear-gradient(-45deg, rgba(0,0,0,.38) 0 2px, transparent 2px 5px),
+    linear-gradient(150deg,#232330 0%,#101019 52%,#050506 100%);
+}
+#screen-day .daybar {
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.052) 0 1px, transparent 1px 3px),
+      repeating-linear-gradient(45deg, rgba(255,255,255,.042) 0 2px, transparent 2px 5px),
+      repeating-linear-gradient(-45deg, rgba(0,0,0,.38) 0 2px, transparent 2px 5px),
+    linear-gradient(150deg,#232330 0%,#101019 52%,#050506 100%) !important;
+}
+
+/* (3) one pill family for the two header buttons */
+.daybar > .backbtn.eye {
+  height: 40px !important; min-height: 40px !important;
+  border-radius: 999px !important;
+  background: linear-gradient(180deg, #17171f 0%, #0a0a11 62%, #060609 100%) !important;
+  border: 1.5px solid color-mix(in srgb, var(--dc,#3fb8ff) 68%, transparent) !important;
+  box-shadow: 0 0 12px color-mix(in srgb, var(--dc,#3fb8ff) 20%, transparent), inset 0 1px 0 rgba(255,255,255,.28), inset 0 -6px 10px rgba(0,0,0,.5), 0 5px 12px rgba(0,0,0,.5) !important;
+  padding: 0 18px 0 8px !important; gap: 10px !important;
+}
+.daybar > .backbtn.eye .jewel { width: 26px !important; height: 26px !important; flex: none !important; }
+.stats-btn {
+  height: 40px !important; min-height: 40px !important;
+  border-radius: 999px !important;
+  background: linear-gradient(180deg, #17171f 0%, #0a0a11 62%, #060609 100%) !important;
+  border: 1.5px solid color-mix(in srgb, var(--dc,#3fb8ff) 68%, transparent) !important;
+  box-shadow: 0 0 12px color-mix(in srgb, var(--dc,#3fb8ff) 20%, transparent), inset 0 1px 0 rgba(255,255,255,.28), inset 0 -6px 10px rgba(0,0,0,.5), 0 5px 12px rgba(0,0,0,.5) !important;
+  padding: 0 18px !important;
+  font-size: 17px !important; letter-spacing: .06em !important;
+}
+
+/* (4) solid timeline jewels - the flow rides the rim, the face is solid */
+.tl-slot .tl-jewel {
+  background: radial-gradient(circle at 38% 30%, color-mix(in srgb,var(--jc) 52%, #ffffff) 0%, var(--jc) 40%, color-mix(in srgb,var(--jc) 60%, #000) 76%, color-mix(in srgb,var(--jc) 30%, #000) 100%) !important;
+  border: 1.5px solid color-mix(in srgb,var(--jc) 78%, #ffffff 22%) !important;
+  box-shadow: 0 4px 9px rgba(0,0,0,.6), 0 0 14px var(--jcg), inset 0 -3px 6px rgba(0,0,0,.45), inset 0 2px 3px rgba(255,255,255,.35) !important;
+}
+.tl-slot .tl-jewel::before {
+  inset: 0 !important;
+  background: conic-gradient(from 210deg, transparent 0deg, rgba(255,255,255,.9) 42deg, transparent 96deg, color-mix(in srgb,var(--jc) 72%, #ffffff) 186deg, transparent 246deg, rgba(255,255,255,.55) 322deg, transparent 360deg) !important;
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
+  animation: jewel-flow 7s linear infinite;
+}
+.tl-slot .tl-jewel::after {
+  background: radial-gradient(circle at 34% 26%, rgba(255,255,255,.85) 0%, rgba(255,255,255,.16) 26%, transparent 48%), radial-gradient(circle at 74% 86%, rgba(0,0,0,.5) 0%, transparent 55%) !important;
+  box-shadow: inset -3px -4px 7px rgba(0,0,0,.5), inset 2px 3px 6px rgba(255,255,255,.22) !important;
+}
+
+/* (5) the duration chooser pills - the form family's own pill language */
+.mc-dur-label { font-size: 19px !important; font-weight: 800 !important; color: #fff !important; text-shadow: 0 1px 0 #000, 0 2px 3px rgba(0,0,0,.7) !important; }
+.r3-dur { display: inline-flex !important; gap: 10px !important; flex-wrap: wrap !important; }
+.r3-dur-btn {
+  font-size: 17px !important; font-weight: 800 !important; color: #fff !important;
+  background: linear-gradient(135deg, #232330 0%, #0b0b12 55%, #050507 100%) !important;
+  border: 2px solid color-mix(in srgb, var(--dc,#8e24aa) 60%, transparent) !important;
+  border-radius: 999px !important; padding: 9px 18px !important; cursor: pointer !important;
+  box-shadow: inset 0 1.5px 0 rgba(255,255,255,.45), inset 0 -4px 8px rgba(0,0,0,.55), 0 6px 14px rgba(0,0,0,.55) !important;
+  text-shadow: 0 1px 0 #000, 0 2px 3px rgba(0,0,0,.7) !important;
+  transition: transform .25s ease, box-shadow .25s ease, filter .25s ease !important;
+}
+.r3-dur-btn:hover { transform: translateY(-2px) !important; filter: brightness(1.22) !important; }
+.r3-dur-btn:active { transform: scale(.97) !important; }
+.r3-dur-btn[aria-pressed="true"] {
+  filter: brightness(1.3) !important;
+  border-color: color-mix(in srgb, var(--dc,#8e24aa) 80%, #ffffff 20%) !important;
+  box-shadow: inset 0 1.5px 0 rgba(255,255,255,.55), inset 0 -4px 8px rgba(0,0,0,.5), 0 0 24px color-mix(in srgb, var(--dc,#8e24aa) 55%, transparent), 0 8px 18px rgba(0,0,0,.6) !important;
+}
+/* the cover chooser's upload tile is a <button> now (E6) - same tile face */
+#coverChooserGrid .cc-upload { font: inherit; text-align: center; }
+
+/* (1b) the phone step: at phone width the two falls converge (measured:
+   the r77 grain's white threads lift the dark side while the board
+   stack's dark hatch drags the light side down), so the odd fall drops
+   one further step under 700px only - the desktop step is untouched. */
+@media (max-width: 700px) {
+  #screen-month .grid .cell {
+    background:
+      repeating-linear-gradient(90deg, rgba(255,255,255,.052) 0 1px, transparent 1px 3px),
+      repeating-linear-gradient(45deg, rgba(255,255,255,.042) 0 2px, transparent 2px 5px),
+      repeating-linear-gradient(-45deg, rgba(0,0,0,.38) 0 2px, transparent 2px 5px),
+      linear-gradient(150deg,#1b1b24 0%,#0a0a10 52%,#040405 100%);
+  }
+  #screen-month .grid .cell.blank {
+    background:
+      repeating-linear-gradient(90deg, rgba(255,255,255,.052) 0 1px, transparent 1px 3px),
+      repeating-linear-gradient(45deg, rgba(255,255,255,.042) 0 2px, transparent 2px 5px),
+      repeating-linear-gradient(-45deg, rgba(0,0,0,.38) 0 2px, transparent 2px 5px),
+      linear-gradient(150deg,#14141d 0%,#08080e 52%,#020203 100%);
+  }
+  .elite-cal .mc-day {
+    background:
+      repeating-linear-gradient(90deg, rgba(255,255,255,.052) 0 1px, transparent 1px 3px),
+      repeating-linear-gradient(45deg, rgba(255,255,255,.042) 0 2px, transparent 2px 5px),
+      repeating-linear-gradient(-45deg, rgba(0,0,0,.38) 0 2px, transparent 2px 5px),
+      linear-gradient(150deg,#1b1b24 0%,#0a0a10 52%,#040405 100%) !important;
+  }
+}
+</style>
+
 
 </head>
   <body>
@@ -4823,7 +5032,7 @@ body {
      behind the day's slides (item 12/A3): this layer sits behind
      them in the frame, never as its own slide, never behind wisdom.
      Change cover stays reachable, bottom-right, on every slide. -->
-          <div class="day-cover-bg" id="dayCoverBg" aria-hidden="true"><img id="coverImg" src="https://naya-proof-host.nayapower.workers.dev/?file=TEAM-NITRO/day-view-v18-fix-20261117/thursday_green.jpg&amp;ref=calendar/day-followon-fix12-20261119&amp;cb=db902b7106c4179803408305222306b16c0d9249&amp;t=1795123417" alt=""></div><span class="cover-strip-label" id="coverStripLabel" aria-hidden="true">Thursday</span><button type="button" class="pill cover-change" id="coverChangeBtn">Change cover</button><input type="file" id="coverFile" accept="image/*"><div class="cover-chooser" id="coverChooser" hidden role="dialog" aria-label="Choose a cover"><p class="cc-title">Choose a cover</p><div class="cc-grid" id="coverChooserGrid"></div><p class="cc-note">Your choice stays on this day.</p></div><div class="wisdom-banner smart-block" id="wisdomBanner"><button type="button" class="slide-back" data-sb="prev" aria-label="Back">&#8249; Back</button>
+          <div class="day-cover-bg" id="dayCoverBg" aria-hidden="true"><img id="coverImg" src="https://naya-proof-host.nayapower.workers.dev/?file=TEAM-NITRO/day-view-v18-fix-20261117/thursday_green.jpg&amp;ref=calendar/day-followon-fix12-20261119&amp;cb=db902b7106c4179803408305222306b16c0d9249&amp;t=1795123417" alt=""></div><span class="cover-strip-label" id="coverStripLabel" aria-hidden="true">Thursday</span><button type="button" class="pill cover-change" id="coverChangeBtn">Change cover</button><div class="cover-chooser" id="coverChooser" hidden role="dialog" aria-label="Choose a cover"><p class="cc-title">Choose a cover</p><div class="cc-grid" id="coverChooserGrid"></div><p class="cc-note">Your choice stays on this day.</p></div><div class="wisdom-banner smart-block" id="wisdomBanner"><button type="button" class="slide-back" data-sb="prev" aria-label="Back">&#8249; Back</button>
             <div class="wq-label">Wisdom of the day</div>
             <div class="greet-row"><span class="greet-layout"><span class="avatar-jewel" aria-hidden="true">S</span><span class="greet-hello" id="greetHello"></span></span></div><blockquote id="wisdomQuote"></blockquote><div class="dayteach" id="dayTeach"></div><div class="sb-nav"><div class="nav-left"></div><div class="nav-right"></div></div><div class="wq-store">Naya wisdom — from the Naya store</div><div class="sb-dots"></div>
           </div>
@@ -6236,13 +6445,19 @@ body {
               document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") closeCoverChooser(); });
             }
 
-            var cf = $("coverFile");
-            if (cf) cf.addEventListener("change", function () {
-              var file = cf.files && cf.files[0]; if (!file) return;
-              var r = new FileReader();
-              r.onload = function () { applyCover(r.result, "Your photo"); closeCoverChooser(); }; /* FIX11 item 15 — saved to this day only */
-              r.readAsDataURL(file);
-            });
+            /* R3 - no native file input lives in the page: the picker
+               input is created for the tap and removed after (see
+               r3TransientFile); this delegated listener catches its
+               change, exactly as the direct binding did. */
+            if (!window.__cfWired) { window.__cfWired = true;
+              document.addEventListener("change", function (ev) {
+                var cf = ev.target; if (!cf || cf.id !== "coverFile") return;
+                var file = cf.files && cf.files[0]; if (!file) return;
+                var r = new FileReader();
+                r.onload = function () { applyCover(r.result, "Your photo"); closeCoverChooser(); }; /* FIX11 item 15 - saved to this day only */
+                r.readAsDataURL(file);
+              });
+            }
             /* FIX3 — cover-image retry (named note 3): the cover photo
                failed to load/decode once (transient). One retry, 800ms later,
                with a cache-buster, per distinct cover URL — never a loop. */
@@ -6391,11 +6606,13 @@ body {
           for (var i = 0; i < 7; i++) {
             h += '<button type="button" class="cc-tile" data-cc="' + i + '" aria-label="' + WEEKDAYS[i] + ' cover"><img src="' + COVER_DAY[i] + '" style="background:' + DAY_COLORS[i] + '" alt=""><span>' + WEEKDAY_ABBR[i] + '</span></button>';
           }
-          h += '<label class="cc-tile cc-upload" id="coverChooserUpload" for="coverFile" tabindex="0" role="button" aria-label="Use your own photo"><span class="cc-plus">+</span><span>Your photo</span></label>';
+          h += '<button type="button" class="cc-tile cc-upload" id="coverChooserUpload" aria-label="Use your own photo"><span class="cc-plus">+</span><span>Your photo</span></button>';
           g.innerHTML = h;
           g.addEventListener("click", function (ev) {
             var t = ev.target.closest("[data-cc]");
             if (t) { var idx = parseInt(t.getAttribute("data-cc"), 10); applyCover(COVER_DAY[idx], WEEKDAYS[idx]); closeCoverChooser(); return; }
+            var u = ev.target.closest("#coverChooserUpload");
+            if (u) { ev.preventDefault(); r3TransientFile("coverFile", null); return; }
           });
           /* FIX4 — "Your photo" is a <label for="coverFile"> now: the tap opens
              the OS picker natively (a programmatic click on the display:none
@@ -6403,7 +6620,7 @@ body {
           g.addEventListener("keydown", function (ev) {
             if (ev.key !== "Enter" && ev.key !== " ") return;
             var u = ev.target.closest("#coverChooserUpload");
-            if (u) { ev.preventDefault(); var f = $("coverFile"); if (f) f.click(); }
+            if (u) { ev.preventDefault(); r3TransientFile("coverFile", null); }
           });
         }
         function markCoverChooser() {
@@ -6418,6 +6635,22 @@ body {
            applyCover, so the visible cover, its strip label and the saved
            choice can never drift apart again. */
         function coverLabelFor(src) { for (var i = 0; i < 7; i++) { if (COVER_DAY[i] === src) return WEEKDAYS[i]; } return "Your photo"; }
+        /* R3 - the transient file picker: our buttons create the OS
+           picker input for the moment of the tap only; no native file
+           input lives in the page at rest. onFile (optional) receives
+           the chosen file; without it the change simply bubbles to the
+           delegated listeners, as the old markup inputs' changes did. */
+        function r3TransientFile(id, onFile) {
+          var old = document.getElementById(id); if (old && old.parentNode) old.parentNode.removeChild(old);
+          var f = document.createElement("input");
+          f.type = "file"; f.id = id; f.accept = "image/*"; f.style.display = "none";
+          f.addEventListener("change", function () {
+            var file = f.files && f.files[0];
+            if (file && onFile) onFile(file);
+            setTimeout(function () { if (f.parentNode) f.parentNode.removeChild(f); }, 50);
+          });
+          document.body.appendChild(f); f.click();
+        }
         function applyCover(src, label) { var ci = $("coverImg"); if (ci) ci.src = src; var lb = $("coverStripLabel"); if (lb) lb.textContent = label || coverLabelFor(src); try { LS.set("nayacal.cover.v1." + keyOf(sel), { src: src }); } catch (e) {} }
         function preloadCovers() { if (window.__coversPreloaded) return; window.__coversPreloaded = true; for (var i = 0; i < COVER_DAY.length; i++) { var im = new Image(); im.src = COVER_DAY[i]; } }
         function dayShow(a) {
@@ -6585,8 +6818,7 @@ body {
             '<textarea class="ink-input" id="journalInlineText" placeholder="How was this day?…" aria-label="Journal entry" maxlength="1000"></textarea>' +
             '<div class="frow" style="margin-top:10px">' +
             '<button type="button" class="pill" id="journalDictateBtn">Dictate</button>' +
-            '<label class="pill" for="journalImageInput" style="display:inline-flex;align-items:center;justify-content:center;cursor:pointer">Add image</label>' +
-            '<input type="file" id="journalImageInput" accept="image/*" hidden>' +
+            '<button type="button" class="pill" id="journalAddImg" style="display:inline-flex;align-items:center;justify-content:center;cursor:pointer">Add image</button>' +
             '<button type="submit" class="bookbtn">Save entry</button></div>' +
             '<p class="none-line" id="journalInlineNote" style="text-align:left">Your words save as you write — nothing typed is lost. Images stay with this day.</p></form>' +
             '<div class="ink-timeline" id="journalTimeline">' + items + "</div>";
@@ -7031,17 +7263,19 @@ body {
             });
             var db = $("journalDictateBtn");
             if (db) db.addEventListener("click", function () { startDictate(jt, $("journalInlineNote")); });
-            var ji = $("journalImageInput");
-            if (ji) ji.addEventListener("change", function () {
-              var file = ji.files && ji.files[0]; if (!file) return;
-              var r = new FileReader();
-              r.onload = function () {
-                (journal[k] = journal[k] || []).push({ text: "", img: r.result, at: Date.now() });
-                saveStores();
-                renderCategories(lastApptRows, lastTl); renderNotifBar(); renderNotifDetail(); dayShow(dayBlock);
-              };
-              r.readAsDataURL(file);
-            });
+            var jl = $("journalAddImg");
+            if (jl && !jl.__r3Wired) { jl.__r3Wired = true; jl.addEventListener("click", function (ev) {
+              ev.preventDefault();
+              r3TransientFile("journalImageInput", function (file) {
+                var r = new FileReader();
+                r.onload = function () {
+                  (journal[k] = journal[k] || []).push({ text: "", img: r.result, at: Date.now() });
+                  saveStores();
+                  renderCategories(lastApptRows, lastTl); renderNotifBar(); renderNotifDetail(); dayShow(dayBlock);
+                };
+                r.readAsDataURL(file);
+              });
+            }); }
           }
           /* FIX26 items 12+13 — the review lists' mini searches filter
              their own list as you type; Your Notes saves into
@@ -7636,8 +7870,8 @@ body {
             var per = 6;
             var pageTimes = times.slice(page * per, page * per + per);
             var left = times.length - (page + 1) * per;
-            body += '<div class="mc-dur"><label for="mcDur">How long?</label><select id="mcDur">' +
-              [15, 30, 60].map(function (v) { return '<option value="' + v + '"' + (v === __mc.dur ? " selected" : "") + ">" + v + " minutes</option>"; }).join("") + "</select></div>";
+            body += '<div class="mc-dur"><span class="mc-dur-label">How long?</span><div class="r3-dur" role="group" aria-label="How long?">' +
+              [15, 30, 60].map(function (v) { return '<button type="button" class="r3-dur-btn" data-mc-dur="' + v + '" aria-pressed="' + (v === __mc.dur) + '">' + v + " minutes</button>"; }).join("") + "</div></div>";
             body += times.length
               ? '<div class="mc-times">' + pageTimes.map(function (t) { return mcTimePill(t, dc); }).join("") +
                 (left > 0
@@ -7817,6 +8051,8 @@ body {
               mcRenderCal(); mcRenderForm();
               return;
             }
+            var du = t.closest("[data-mc-dur]");
+            if (du) { __mc.dur = parseInt(du.getAttribute("data-mc-dur"), 10) || 30; __mc.time = null; __mc.timePage = 0; __mc.refused = null; mcRenderCal(); mcRenderForm(); return; }
             var kd = t.closest(".r2-kind");
             if (kd) { __mc.kind = kd.getAttribute("data-kind"); __mc.meet = __mc.kind === "meet"; __mc.refused = null; mcRenderCal(); mcRenderForm(); return; }
             var mr = t.closest(".r2-more");
