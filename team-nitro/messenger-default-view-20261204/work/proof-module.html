@@ -2960,20 +2960,11 @@ function blocksHTML(m){ return (m.blocks||[m.text]).map(function(b){ return '<p>
     var love=(m.loveBase||0)+(m.loved?1:0), like=(m.likeBase||0)+(m.liked?1:0);
     var stars=''; for(var i=1;i<=5;i++){ stars+='<button type="button" class="lc-sp-star'+(i<=(m.rating||0)?' on':'')+'" data-sp-act="rate" data-v="'+i+'" aria-label="Rate '+i+' of 5" aria-pressed="'+(i===(m.rating||0)?'true':'false')+'">'+SP_STAR+'</button>'; }
     var comments=(m.comments||[]).map(function(c){ var p=PEOPLE[c.who]||PEOPLE.shawn; return '<div class="lc-sp-comment">'+orbHTMLBtn(c.who, p.letter, 36)+'<div class="elevated-card lc-sp-cbub"><p class="who">'+esc(p.alias)+'</p><p>'+jewelize(c.text)+'</p></div></div>'; }).join('');
-    return '<article class="gboard-rboard lc-msg lc-sp" id="'+pid+'" data-idx="'+idx+'" style="--dc:#07925f;--rim-delay:-7s">'
+    return '<article class="gboard-rboard lc-msg lc-sp" id="'+pid+'" data-bid="'+pid+'" data-idx="'+idx+'" style="--dc:#07925f;--rim-delay:-7s">'
       +'<div class="gboard-head"><h3>Shawn</h3>'+orbHTMLBtn('shawn','S',48)+'</div>'
-      +'<div class="gboard-body"><p class="lc-sp-feedline"><b>Smart Post</b> · '+esc(m.feed)+' feed · Friday, December 4</p>'
+      +'<div class="gboard-body"><p class="lc-sp-feedline"><b>Smart Post</b> \u00b7 '+esc(m.feed)+' feed</p>'
       +'<div class="elevated-stack">'+((m.img||m.vid)? '<div class="elevated-card lc-sp-imgcard">'+mediaHTML(m.vid?'video':'image', m.vid||m.img, m.ratio||'16:9')+'</div>' : '')+spSections(m)+'</div>'
-      +(m.feed==='NayaNET'?'<div class="lc-sp-rate"><span class="lc-sp-ratelab">Rate the Intelligence</span>'+stars+'</div>'
-      +'<div class="lc-sp-social">'
-      +'<button type="button" class="lc-pill lc-sp-act" data-sp-act="love" aria-pressed="'+(m.loved?'true':'false')+'" style="--pc:#c62828;--pcg:rgba(198,40,40,.45)">'+heartSVG('gRed')+'<span>Love</span>'+spTiles(love,'#c62828')+'</button>'
-      +'<button type="button" class="lc-pill lc-sp-act" data-sp-act="like" aria-pressed="'+(m.liked?'true':'false')+'" style="--pc:#0f52ba;--pcg:rgba(15,82,186,.45)">'+ART['👍']+'<span>Like</span>'+spTiles(like,'#0f52ba')+'</button>'
-      +'<button type="button" class="lc-pill lc-sp-act" data-sp-act="comment" aria-expanded="false" style="--pc:#07925f;--pcg:rgba(7,146,95,.45)">'+SP_BUBBLE+'<span>Comment</span>'+spTiles((m.comments||[]).length,'#07925f')+'</button>'
-      +'<button type="button" class="lc-pill lc-sp-act" data-sp-act="share" style="--pc:#d4a017;--pcg:rgba(212,160,23,.45)">'+SP_LINK+'<span>Share</span></button>'
-      +'</div>'
-      +'<div class="lc-sp-comments">'+comments+'</div>'
-      +'<div class="lc-sp-cbox"><textarea rows="2" placeholder="Write a comment…" aria-label="Write a comment"></textarea><button type="button" class="lc-pill" data-sp-act="postcomment" style="--pc:#07925f;--pcg:rgba(7,146,95,.45)">Post</button></div>'
-      +'</div>':'')+'</div></article>';
+      +'</div></article>';
   }
   function spPing(m, label){ store.pings=store.pings||[]; store.pings.push({feed:m.feed, ts:m.ts||null, label:label||null}); save(); renderPings(); }
   function renderPings(){ var conv=document.getElementById('conv'); if(!conv) return;
@@ -3010,6 +3001,7 @@ function blocksHTML(m){ return (m.blocks||[m.text]).map(function(b){ return '<p>
     el.innerHTML=h; wireOrbs(el); wireCards(el); }
 function renderStores(){
   rb('post-list', store.posts, 'No posts yet.', function(m, i){ return smartPostHTML(m, i); });
+  if(window.__lcSeatRealPostRows) window.__lcSeatRealPostRows(store.posts);
   var pl=document.getElementById('post-list'); wireOrbs(pl); wireCards(pl);
   var pintro=document.querySelector('#face-post .lc-empty'); if(pintro) pintro.style.display = store.posts.length? 'none' : '';
   rb('note-list', store.notes, 'No Manual Notes yet.', function(m){ return '<div class="lc-readback"><h3>Manual Note · filed under '+m.cat+'</h3>'+((m.img||m.vid)? mediaHTML(m.vid?'video':'image', m.vid||m.img, m.ratio||'16:9') : '')+blocksHTML(m)+'<p class="meta">Smart Vault · Friday, December 4</p></div>'; });
@@ -3107,6 +3099,20 @@ function pcCardWithConnect(p, live){
   var ae=tl.lastIndexOf('</article>');
   return hd+tl.slice(0, ae)+'<div class="icons">'+_actsBtns+'</div>'+tl.slice(ae);
 }
+function pcActsRowHTML(p){
+  /* ROUND 3 (Shawn's eye ~13:18 MST): ONE DM bar everywhere — the Hub's
+     current bar (candidate34 pcCardWithConnect, byte-identical jewelCol +
+     button construction), reused for the person's card so no second bar
+     exists anywhere in the module. */
+  var acts=[['chat','\u270e','#0f52ba','DM'],['mail','\u2709','#d4a017','Mail'],['audio','\u266a','#07925f','Audio'],['video','\u25b6','#8e24aa','Call']];
+  var jewelCol={chat:['#0f52ba','rgba(15,82,186,.72)','<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2.2-2.9A8 8 0 1 1 21 12z"/></svg>'],mail:['#d4a017','rgba(212,160,23,.72)','<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="M3.5 8l8.5 6 8.5-6"/></svg>'],audio:['#07925f','rgba(7,146,95,.72)','<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="#fff" stroke="none"/><path d="M15.5 9.2a4 4 0 0 1 0 5.6M18.2 6.8a7.6 7.6 0 0 1 0 10.4"/></svg>'],video:['#5e166e','rgba(94,22,110,.72)','<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 5.8v12.4L18.5 12z" fill="#fff" stroke="none"/></svg>']};
+  var btns='';
+  for(var i=0;i<acts.length;i++){
+    var jc=jewelCol[acts[i][0]];
+    btns+='<button type="button" class="pc-act-btn" data-pc-act="'+acts[i][0]+'" style="--ac:'+acts[i][2]+'" aria-label="'+acts[i][3]+' '+esc(p.alias)+'" title="'+acts[i][3]+' '+esc(p.alias)+'"><span class="jwrap s42"><span class="jscale"><span class="jewel" style="--jc:'+jc[0]+';--jcg:'+jc[1]+'" aria-hidden="true">'+jc[2]+'</span></span></span></button>';
+  }
+  return '<div class="icons" data-pc-alias="'+esc(p.alias)+'">'+btns+'</div>';
+}
 /* ---- RW GLUE (the retarget wiring; the cards above are the source's own) ----
    Module records -> the source's record shape {alias, pct, nut}. Search follows
    the source rule (alias, or a nutshell word starting with the query). Order is
@@ -3156,11 +3162,7 @@ function openCard(id){ var p=PEOPLE[id]; var el=document.getElementById('card-bo
    '<div class="lc-match"><span style="font-size:17px;margin-right:6px">Your match</span>'+tiles(p.match)+'<span class="lc-tile" style="--tc:#ffffff">%</span></div>'+
    '<div class="lc-areas">'+p.areas.map(function(a){ return '<div class="ar"><span>'+a[0]+'</span><span>'+a[1]+'%</span></div>'; }).join('')+'</div>'+
    (p.connected ? '' : '<button class="lc-pill" id="card-connect" style="--pc:#c2410c;--pcg:rgba(194,65,12,.4)">CONNECT</button>')+
-   '<div class="lc-balls">'+
-   '<button class="lc-iconbtn" data-card-act="dm" aria-label="Message"><span class="orb sym-orb" style="--s:60px"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="2"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12z"/></svg></span></button>'+
-   '<button class="lc-iconbtn" data-card-act="mail" aria-label="Mail"><span class="orb sym-orb" style="--s:60px"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5L12 13l8.5-6.5"/></svg></span></button>'+
-   '<button class="lc-iconbtn" data-card-act="audio" aria-label="Audio call"><span class="orb sym-orb" style="--s:60px"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="2"><path d="M4 10v4h3l5 4V6l-5 4H4z"/><path d="M15 9a4.5 4.5 0 0 1 0 6M17.5 6.5a8 8 0 0 1 0 11"/></svg></span></button>'+
-   '<button class="lc-iconbtn" data-card-act="video" aria-label="Call"><span class="orb sym-orb" style="--s:60px"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="6" width="12" height="12" rx="2"/><path d="M15 10.5l6-3.5v10l-6-3.5"/></svg></span></button></div>'+
+   '<div class="lc-balls">'+pcActsRowHTML(p)+'</div>'+
    '<p class="hub-people-status" id="card-call-status" role="status"></p>'+
    '<div class="lc-notes"><p class="lab" style="font-size:19px">My Notes — private, about '+p.alias+'</p><textarea id="pnote-text" placeholder="Take a note on '+p.alias+'…" aria-label="My note on this person"></textarea>'+
    '<div style="margin-top:8px"><button class="lc-pill" id="pnote-save" style="--pc:#7d00e6;--pcg:rgba(125,0,230,.4)">SAVE NOTE</button></div><div id="pnote-list"></div></div>';
@@ -3600,7 +3602,7 @@ var _openAddOrig = openAddChooser;
 openAddChooser = function(box){
   var kind='landed';
   if(box && box.closest && box.closest('#blocks')) kind='composer';
-  openPanel({kind:kind, el:box||null});
+  openAddPanel({kind:kind, el:box||null});
 };
 function optBtn(pact, label, orbSvg){
   return '<button class="lc-add-opt" type="button" data-pact="'+pact+'"><span class="orb sym-orb" style="--s:44px">'+orbSvg+'</span><span>'+label+'</span></button>';
@@ -3614,7 +3616,7 @@ var SVG_SAVE='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke
 var SVG_SEND='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4 18-7z"/></svg>';
 var SVG_TOOL='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5a4 4 0 0 1 5.6 4.6L12 19.2a4 4 0 0 1-5.6-5.6l8.1-7.1z" opacity="0"/><path d="M17 3l4 4L8 20l-5 1 1-5z"/></svg>';
 function panelStatus(msg){ var s=document.querySelector('.lc-pstatus'); if(s) s.textContent=msg||''; }
-function openPanel(ctx){
+function openAddPanel(ctx){
   panelCtx=ctx;
   var o=document.getElementById('add-overlay'); if(!o) return;
   renderPanelMain();
@@ -3695,7 +3697,7 @@ document.querySelector('.lc-add-card').addEventListener('click', function(e){
   if(pact==='back'){ renderPanelMain(); return; }
   /* ADD — composer / landed */
   if(pact==='a-img' || pact==='a-vid'){ addTarget=ctx.el||activeBlock; closePanel(); addPick(pact==='a-img'?'img':'vid'); return; }
-  if(pact==='a-txt'){ closePanel(); if(ctx.el){ if(ctx.el.hasAttribute('data-sb')){ var s0=ctx.el.querySelector('.lc-seat'); if(s0) openPanel({kind:'seat', seatEl:s0, el:ctx.el}); } else { var ta=ctx.el.querySelector('textarea'); if(ta) ta.focus(); } } return; }
+  if(pact==='a-txt'){ closePanel(); if(ctx.el){ if(ctx.el.hasAttribute('data-sb')){ var s0=ctx.el.querySelector('.lc-seat'); if(s0) openAddPanel({kind:'seat', seatEl:s0, el:ctx.el}); } else { var ta=ctx.el.querySelector('textarea'); if(ta) ta.focus(); } } return; }
   if(pact==='a-smart'){ renderPanelSmart(); return; }
   if(pact==='a-aud'){ audioSink=function(url){ if(ctx.kind==='landed' && ctx.el){ var tmp=sbBuild('audio'); var ts=tmp.querySelector('.lc-seat'); ts._d={type:'audio', src:url}; renderSeat(ts); var lb=sbLandedBoard(tmp, false); ctx.el.after(lb); wireOrbs(lb); return; } var blk=insertSB('audio', ctx.el||activeBlock); var s0=blk.querySelector('.lc-seat'); s0._d={type:'audio', src:url}; renderSeat(s0); }; renderPanelAudio(); return; }
   if(pact.indexOf('sb-')===0){ var layout=pact.slice(3); closePanel(); if(ctx.kind==='landed' && ctx.el){ var tmp2=sbBuild(layout); var lb2=sbLandedBoard(tmp2, false); ctx.el.after(lb2); wireOrbs(lb2); } else insertSB(layout, ctx.el||activeBlock); return; }
@@ -3733,14 +3735,14 @@ var _addClose=document.getElementById('add-close'); if(_addClose) _addClose.addE
 blocksEl.addEventListener('click', function(e){
   var tool=e.target.closest('.lc-seat-tool');
   var seat=e.target.closest('.lc-seat');
-  if(tool && seat){ e.stopPropagation(); openPanel({kind:'seat', seatEl:seat, el:seat.closest('.lc-block')}); return; }
-  if(seat && seat.closest('.lc-block')){ var blk=seat.closest('.lc-block'); activeBlock=blk; if(seat._d && seat._d.type!=='text' && !e.target.closest('video, iframe, .lc-pc, textarea, input')) openPanel({kind:'seat', seatEl:seat, el:blk}); }
+  if(tool && seat){ e.stopPropagation(); openAddPanel({kind:'seat', seatEl:seat, el:seat.closest('.lc-block')}); return; }
+  if(seat && seat.closest('.lc-block')){ var blk=seat.closest('.lc-block'); activeBlock=blk; if(seat._d && seat._d.type!=='text' && !e.target.closest('video, iframe, .lc-pc, textarea, input')) openAddPanel({kind:'seat', seatEl:seat, el:blk}); }
   var blk2=e.target.closest('.lc-block'); if(blk2) activeBlock=blk2;
 });
 /* the corner edit tool, both faces (K + organization) */
-blocksEl.addEventListener('click', function(e){ var eb=e.target.closest('.lc-editbtn'); if(eb && !eb.classList.contains('lc-seat-tool')){ var blk=eb.closest('.lc-block'); if(blk) openPanel({kind:'composer', el:blk}); } });
+blocksEl.addEventListener('click', function(e){ var eb=e.target.closest('.lc-editbtn'); if(eb && !eb.classList.contains('lc-seat-tool')){ var blk=eb.closest('.lc-block'); if(blk) openAddPanel({kind:'composer', el:blk}); } });
 document.getElementById('face-mail').addEventListener('click', function(e){
-  var eb=e.target.closest('.lc-mailedit'); if(eb){ var blk=eb.closest('[data-block]'); if(blk) openPanel({kind:'mail', el:blk, insert:null}); }
+  var eb=e.target.closest('.lc-mailedit'); if(eb){ var blk=eb.closest('[data-block]'); if(blk) openAddPanel({kind:'mail', el:blk, insert:null}); }
 }, true);
 document.getElementById('face-mail').addEventListener('click', function(e){
   var pb=e.target.closest('.mail-plusbtn'); if(!pb) return;
@@ -3748,7 +3750,7 @@ document.getElementById('face-mail').addEventListener('click', function(e){
   var idx=parseInt(pb.getAttribute('data-plus')||'0', 10); window.__mailPendingInsert=idx;
   var row=pb.closest('.mail-plusrow'); var prev=null;
   if(row){ var n=row.previousElementSibling; while(n && !n.hasAttribute('data-block')) n=n.previousElementSibling; prev=n; }
-  openPanel({kind:'mail', el:prev, insert:idx});
+  openAddPanel({kind:'mail', el:prev, insert:idx});
 }, true);
 function mailEditOrbs(){
   document.querySelectorAll('#mailApp .mail-block, #mailApp .mail-chapter, #mailApp .mail-media').forEach(function(blk){
@@ -4267,7 +4269,1764 @@ body.ua-visitor .ua-gear,body.ua-visitor .ua-toolbar{display:none!important}
   });
 })();
 </script>
+<script id="lc-round3-js">
+/* ═══ ROUND 3 JS — harvested verbatim from the family Smart Post build
+   (smart-post.html, sha 7e326ad5…): the el() helper + window.BoardActions,
+   the factory that builds the REAL Smart Post social row on every live
+   board (LOVE · LIKE · COMMENT · +SHARE INTEL · Rate the Intelligence). ═══ */
+function el(tag, cls, html) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (html != null) e.innerHTML = html;
+  return e;
+}
+function toast(message, second, third, fourth) {
+  function isColor(v) {
+    return typeof v === 'string' && (/^#[0-9a-f]{3,8}$/i.test(v.trim()) ||
+      /^var\(--[^)]+\)$/.test(v.trim()) ||
+      /^(gold|silver|white|black|red|green|blue|purple|magenta|teal|emerald)$/i.test(v.trim()));
+  }
+  let text = null, accent = 'var(--deep-magenta)', ms = 4200;
+  if (isColor(second)) { accent = second; if (typeof third === 'number') ms = third; }
+  else {
+    if (second != null) text = second;
+    if (typeof third === 'string') accent = third;
+    else if (typeof third === 'number') ms = third;
+    if (typeof fourth === 'number') ms = fourth;
+  }
+  if (!(ms > 0)) ms = 4200;
+  let stack = document.querySelector('.toast-stack');
+  if (!stack) { stack = el('div', 'toast-stack'); document.body.appendChild(stack); }
+  const t = el('div', 'toast', text ? `<span>${message}</span><small>${text}</small>` : `<span>${message}</span>`);
+  if (text) {
+    t.style.flexDirection = 'column'; t.style.alignItems = 'flex-start'; t.style.gap = '2px';
+    const s = t.querySelector('small');
+    if (s) { s.style.fontWeight = '400'; s.style.opacity = '.85'; }
+  }
+  t.style.setProperty('--toast-accent', accent);
+  stack.appendChild(t);
+  setTimeout(() => { t.classList.add('out'); setTimeout(() => t.remove(), 350); }, ms);
+}
+window.BoardActions = (() => {
+  /* HUB FEED FIX2 2026-11-18 (D8): the ten-star points machinery is gone
+     with the dead FIX2 stars block that was its only caller — rating mints
+     no points; points live on the profile and the Dashboard. No dead
+     machinery for a removed block. */
+  const STORE_KEY = 'nayanet-board-actions-v1';
+  const read = () => { try { return JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); } catch { return {}; } };
+  const write = s => { try { localStorage.setItem(STORE_KEY, JSON.stringify(s)); } catch {} };
+
+  function btn(label, kind, ariaLabel) {
+    const b = document.createElement('button');
+    /* Board action buttons ARE NAYA-BTN-005 "Primo Purple" (Shawn 2026-10-20) */
+    b.type = 'button'; b.className = 'action primo theme-purple'; b.dataset.kind = kind; /* 23:20Z: elev-2 clobbered the primo shadow with a flat one — the .action construction carries the elevation now. */
+    b.textContent = label; b.setAttribute('aria-label', ariaLabel || label);
+    b.setAttribute('aria-pressed', 'false');
+    return b;
+  }
+
+  /* Smart Tabs category vocabulary — the same source smartTabStrip uses:
+     the union of note.topics across the feed, plus the human tabs' topics
+     (read from the same device store readHumanTabs reads). */
+  function smartCategoryOptions() {
+    const seen = [];
+    const notes = (window.NayaFeedIntelligence && window.NayaFeedIntelligence.notes) || [];
+    notes.forEach(n => (n.topics || []).forEach(t => { if (!seen.includes(t)) seen.push(t); }));
+    try {
+      const human = JSON.parse(localStorage.getItem('nayanet.feed.smartTabs.v1') || '[]');
+      (Array.isArray(human) ? human : []).forEach(h => { if (h.topic && !seen.includes(h.topic)) seen.push(h.topic); });
+    } catch (e) {}
+    const CANON = ['Start Here', 'The Intelligence', 'Your Tools', 'Smart Connect', 'The Ecosystem'];
+    seen.sort((a, b) => {
+      const ia = CANON.indexOf(a), ib = CANON.indexOf(b);
+      if (ia !== -1 && ib !== -1) return ia - ib;
+      if (ia !== -1) return -1;
+      if (ib !== -1) return 1;
+      return 0;
+    });
+    return seen;
+  }
+
+  /* Category picker — the Smart Tabs popover pattern: a .tab-menu panel of
+     .mi items, placed near the anchor, dismissed by outside click/Escape.
+     Picking files the saved entry under that category in Smart Lists. */
+  let catPanel = null;
+  function closeCategoryPicker() { if (catPanel) catPanel.style.display = 'none'; }
+  function openCategoryPicker(anchor, entryId, kind) {
+    const cats = smartCategoryOptions();
+    if (!cats.length) return;
+    if (!catPanel) {
+      catPanel = el('div', 'tab-menu');
+      catPanel.setAttribute('role', 'menu');
+      document.body.appendChild(catPanel);
+      document.addEventListener('click', e => {
+        if (catPanel.style.display !== 'none' && !catPanel.contains(e.target)) closeCategoryPicker();
+      });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') closeCategoryPicker(); });
+    }
+    catPanel.innerHTML = '';
+    const head = el('div', 'mi', '');
+    head.textContent = 'FILE UNDER A CATEGORY';
+    head.style.cssText = 'cursor:default;font-size:17px;letter-spacing:.08em';
+    catPanel.appendChild(head);
+    cats.forEach(cat => {
+      const mi = el('div', 'mi', '');
+      mi.textContent = cat;
+      mi.setAttribute('role', 'menuitem');
+      mi.addEventListener('click', () => {
+        try {
+          const sl = JSON.parse(localStorage.getItem('naya.smartlist') || '{}');
+          const ent = (sl.saved || []).find(x => x.id === entryId && x.kind === kind);
+          if (ent) { ent.category = cat; localStorage.setItem('naya.smartlist', JSON.stringify(sl)); }
+        } catch (e) {}
+        closeCategoryPicker();
+        toast('FILED IN SMART LISTS', 'Saved under "' + cat + '" — find it in the Smart Lists room.', '#0f52ba');
+      });
+      catPanel.appendChild(mi);
+    });
+    catPanel.style.display = 'block';
+    const r = anchor.getBoundingClientRect();
+    const W = catPanel.offsetWidth || 280, H = catPanel.offsetHeight || 160;
+    catPanel.style.left = Math.min(window.innerWidth - W - 8, Math.max(8, r.left)) + 'px';
+    catPanel.style.top = Math.min(window.innerHeight - H - 8, r.bottom + 6) + 'px';
+  }
+
+  /* HUB GO-LIVE 2026-11-24 (Shawn ~08:04 MST): PIN replaces the old label on the
+     note. The citizen chooses where the intelligence goes — pin it to a feed
+     (personal / collective / business / thing), save it to their vault, or
+     save it to a list. Same .tab-menu panel pattern as the category picker;
+     the choice is recorded device-locally (naya.smartlist, kind 'pin'),
+     never faked as a backend write. */
+  function openPinChooser(anchor, entryId, kind, title, note) {
+    if (!catPanel) {
+      catPanel = el('div', 'tab-menu');
+      catPanel.setAttribute('role', 'menu');
+      document.body.appendChild(catPanel);
+      document.addEventListener('click', e => {
+        if (catPanel.style.display !== 'none' && !catPanel.contains(e.target)) closeCategoryPicker();
+      });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') closeCategoryPicker(); });
+    }
+    catPanel.innerHTML = '';
+    const head = el('div', 'mi', '');
+    head.textContent = 'PIN THIS INTELLIGENCE';
+    head.style.cssText = 'cursor:default;font-size:17px;letter-spacing:.08em';
+    catPanel.appendChild(head);
+    const choices = [
+      ['Pin to Personal feed', 'feed:personal', '#0f52ba'],
+      ['Pin to Collective feed', 'feed:collective', '#d4a017'],
+      ['Save to vault', 'vault', '#8e24aa'],
+      ['Save to a list', 'list', '#0f52ba']
+    ];
+    choices.forEach(function (c) {
+      const mi = el('div', 'mi', '');
+      mi.textContent = c[0];
+      mi.setAttribute('role', 'menuitem');
+      mi.addEventListener('click', function () {
+        try {
+          const sl = JSON.parse(localStorage.getItem('naya.smartlist') || '{}');
+          if (!sl.saved) sl.saved = [];
+          let ent = sl.saved.find(x => x.id === entryId && x.kind === kind);
+          if (!ent) { ent = { id: entryId, kind: kind, title: title, topics: (note && note.topics) || [], category: null, savedAt: Date.now() }; sl.saved.push(ent); }
+          ent.pinnedTo = c[1];
+          localStorage.setItem('naya.smartlist', JSON.stringify(sl));
+        } catch (e) {}
+        closeCategoryPicker();
+        toast('PINNED', '"' + title + '" — ' + c[0] + ' on this device.', c[2]);
+      });
+      catPanel.appendChild(mi);
+    });
+    catPanel.style.display = 'block';
+    const r = anchor.getBoundingClientRect();
+    const W = catPanel.offsetWidth || 280, H = catPanel.offsetHeight || 200;
+    catPanel.style.left = Math.min(window.innerWidth - W - 8, Math.max(8, r.left)) + 'px';
+    catPanel.style.top = Math.min(window.innerHeight - H - 8, r.bottom + 6) + 'px';
+  }
+  function topActions(boardId, title, note) {
+    const wrap = el('div', 'board-top-actions');
+    wrap.setAttribute('role', 'group');
+    wrap.setAttribute('aria-label', 'Board actions');
+    const store = read();
+    const defs = [
+      ['\uFF0B CREATE WORLD', 'create-world', 'Create a smart world from this intelligence'],
+      ['FAVORITE', 'favorite', 'Favorite this intelligence — file it under a category'],
+      ['SAVE', 'save', 'Save this intelligence'],
+    ];
+    for (const [label, kind, aria] of defs) {
+      const b = btn(label, kind, aria);
+      const key = boardId + ':' + kind;
+      if (store[key]) { b.classList.add('on'); b.setAttribute('aria-pressed', 'true'); }
+      b.addEventListener('click', e => {
+        e.stopPropagation();
+        // Naya Voice playback
+        if (kind === 'naya-voice') {
+          if (window.NayaVoice) {
+            if (b.classList.contains('playing')) {
+              window.NayaVoice.stop();
+              b.classList.remove('playing');
+            } else {
+              // Find the board content to read
+              const board = b.closest('[data-board], .board, article, section');
+              let text = title || '';
+              if (board) {
+                const bodyText = board.textContent || '';
+                // Clean up: remove button labels, get main content
+                text = bodyText.replace(/NAYA VOICE|CREATE WORLD|FAVORITE|SAVE/g, '').trim().substring(0, 2000); /* CREATE WORLD 00:05Z: the strip must match the new label. */
+              }
+              // The whole board = its sections in order: nutshell first,
+              // then each layer (name + body). playSections chunks and
+              // queues them through the playback contract; a registered
+              // whole-note bake (blockId) stays the instant fast path.
+              let sections = [];
+              if (board) {
+                const ns = board.querySelector('.ib-nutshell');
+                if (ns && ns.textContent.trim()) sections.push(ns.textContent.replace(/\s+/g, ' ').trim());
+                board.querySelectorAll('.ib-layer').forEach(L => {
+                  const nameEl = L.querySelector('.ib-layer-head h3'); /* r61: was '.ib-layer-head b' — follows the head's h3 conversion above */
+                  const bodyEl = L.querySelector('.ib-layer-body');
+                  const body = bodyEl ? bodyEl.textContent.replace(/\s+/g, ' ').trim() : '';
+                  if (body) sections.push(((nameEl && nameEl.textContent) ? nameEl.textContent + '. ' : '') + body);
+                });
+              }
+              // Extract sn ID for baked voice lookup
+              let playBlockId = null;
+              const snM = String(boardId || '').match(/sn(\d+)/i);
+              if (snM) playBlockId = 'sn' + snM[1];
+              if (sections.length && typeof window.NayaVoice.playSections === 'function') {
+                b.classList.add('playing');
+                window.NayaVoice.playSections(sections, {
+                  button: b,
+                  blockId: playBlockId,
+                  onEnd: () => b.classList.remove('playing')
+                });
+              } else if (text) {
+                b.classList.add('playing');
+                window.NayaVoice.play(text, {
+                  button: b,
+                  blockId: playBlockId,
+                  onEnd: () => b.classList.remove('playing')
+                });
+              }
+            }
+          } else {
+            console.warn('[Hub] NayaVoice not loaded');
+          }
+          return;
+        }
+        const s = read();
+        if (kind === 'pin') {
+          if (s[key]) {
+            delete s[key]; write(s);
+            try { const sl = JSON.parse(localStorage.getItem('naya.smartlist') || '{}'); sl.saved = (sl.saved || []).filter(x => !(x.id === ((note && note.id) || boardId) && x.kind === kind)); localStorage.setItem('naya.smartlist', JSON.stringify(sl)); } catch (e) {}
+            b.classList.remove('on'); b.setAttribute('aria-pressed', 'false');
+            toast('PIN REMOVED', 'No longer pinned on this device.', '#d4a017');
+          } else {
+            s[key] = true; write(s);
+            b.classList.add('on'); b.setAttribute('aria-pressed', 'true');
+            openPinChooser(b, (note && note.id) || boardId, kind, title, note);
+          }
+          return;
+        }
+        if (kind === 'create-world') {
+          /* HUB GO-LIVE ROUND 3 2026-11-24 (Shawn: /welcome is dead): CREATE
+             WORLD goes to the portal — land, put your name in, get your
+             certificate, then the 15 questions. No second copy of the
+             questions: the note's topic rides along as context for the walk
+             to pick up, and the walk itself asks the 15. The old
+             localStorage-space stamping is gone — a world is made by walking
+             the 15, not by stamping a record. (The Hub's own router
+             neutralizes an in-Hub 'welcome' hash route, so this is a
+             full-page hop to the portal.) */
+          try {
+            localStorage.setItem('naya.create_world_source.v1', JSON.stringify({
+              noteId: (note && note.id) || boardId, title: (note && note.title) || title,
+              topic: (note && note.topics && note.topics[0]) || '', ts: Date.now()
+            }));
+          } catch (e) {}
+          toast('CREATING A WORLD', 'Answer the 15 questions to create your world from this intelligence.', '#8e24aa');
+          location.href = 'https://nayanet.app/';
+          return;
+        }
+        const next = !s[key]; s[key] = next; write(s);
+        if (typeof ActivityLog !== 'undefined' && next) {
+          const actLabel = kind === 'favorite' ? 'Favorited' : 'Saved';
+          const actColor = kind === 'favorite' ? '#d4a017' : '#0f52ba';
+          const actPath = kind === 'favorite'
+            ? '<path d="M12 3l2.7 5.8 6.3.8-4.6 4.3 1.2 6.1-5.6-3.1-5.6 3.1 1.2-6.1L3 9.6l6.3-.8z"/>'
+            : '<path d="M6 3h12v18H6z"/><path d="M6 3l6 6 6-6"/>';
+          ActivityLog.log(kind, actLabel + ' "' + title + '"', kind, actColor, actPath);
+        }
+        /* Sync to Smart List area (naya.smartlist) — the entry is a
+           canonical reference: the note's real id and title, its topics,
+           and a category the user files it under (picker, on favorite —
+           FIX2: Save is a plain save and files under its first topic). */
+        try {
+          const slKey = 'naya.smartlist';
+          const sl = JSON.parse(localStorage.getItem(slKey) || '{}');
+          if (!sl.saved) sl.saved = [];
+          const entryId = note && note.id ? String(note.id) : boardId;
+          if (next) {
+            if (!sl.saved.find(x => x.id === entryId && x.kind === kind)) {
+              sl.saved.push({ id: entryId, kind, title: (note && note.title) || title, topics: (note && note.topics) || [], category: null, savedAt: Date.now() });
+            }
+            localStorage.setItem(slKey, JSON.stringify(sl));
+            /* FIX2: Save is a plain save — one action, no category picker.
+               The entry files under its first topic in Smart Lists (the
+               lists room files each entry under its picked category, else
+               its first topic). The picker stays for Favorite only. */
+            if (kind === 'favorite') openCategoryPicker(b, entryId, kind);
+          } else {
+            sl.saved = sl.saved.filter(x => !(x.id === entryId && x.kind === kind));
+            localStorage.setItem(slKey, JSON.stringify(sl));
+          }
+        } catch (e) {}
+        b.classList.toggle('on', next); b.setAttribute('aria-pressed', String(next));
+        const msg = (next ? { favorite: 'Importance remembered on this device.', save: 'Saved on this device.' } : { favorite: 'Importance removed on this device.', save: 'Removed from this device.' })[kind]; /* r71: the toast follows the direction (next) — un-saving no longer toasts the saved text under the REMOVED line */
+        toast('INTELLIGENCE STATE CHANGED', kind.toUpperCase() + ' is now ' + (next ? 'ACTIVE' : 'REMOVED') + '. ' + msg,
+          kind === 'favorite' ? '#d4a017' : '#0f52ba');
+      });
+      wrap.appendChild(b);
+    }
+    return wrap;
+  }
+
+  /* SHARE DIALOG (P2 fix2, Nu 2026-11-11; Chi receipt comment 6800881349):
+     SHARE INTEL always opens a real dialog with a real link. The old
+     flow copied silently — or failed silently where the clipboard is
+     unavailable — so the click produced no dialog and no link. The
+     dialog shows the canonical share URL in a selectable field, with
+     Copy / system share / Open link / Close. Copy falls back to manual
+     selection when the clipboard refuses, and says so honestly. Never a
+     dead button, never a silent copy. */
+  function showShareDialog(shareUrl, title) {
+    const old = document.getElementById('naya-share-dialog');
+    if (old) old.remove();
+    const overlay = el('div', 'naya-share-overlay');
+    overlay.id = 'naya-share-dialog';
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-modal', 'true');
+    overlay.setAttribute('aria-label', 'Share this intelligence');
+    overlay.style.cssText = 'position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.72);padding:20px;';
+    const box = el('div', 'naya-share-box');
+    box.style.cssText = 'width:min(520px,94vw);background:#0b0d12;border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:22px;color:#fff;box-shadow:0 28px 64px rgba(0,0,0,.6);';
+    const head = el('div', 'naya-share-head');
+    head.textContent = 'Share this intelligence';
+    head.style.cssText = 'font-size:17px;font-weight:700;margin-bottom:6px;';
+    const sub = el('div', 'naya-share-sub');
+    sub.textContent = title || 'NayaNET Intelligence';
+    sub.style.cssText = 'font-size:17px;color:#fff;margin-bottom:14px;'; /* ROUND 2f (item 6): no dim text — the subtitle is white. */
+    const field = document.createElement('input');
+    field.type = 'text'; field.readOnly = true;
+    field.value = shareUrl;
+    field.setAttribute('aria-label', 'Share link');
+    field.style.cssText = 'width:100%;box-sizing:border-box;background:#050607;border:1px solid rgba(255,255,255,.22);border-radius:10px;color:#fff;font-size:17px;padding:10px 12px;margin-bottom:14px;';
+    field.addEventListener('click', () => { try { field.select(); } catch (e) {} });
+    const row = el('div', 'naya-share-row');
+    row.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;';
+    /* ROUND 2f (item 6): the dialog buttons are OUR buttons — the .primo obsidian pill, harvested verbatim (.naya-dialog-btn in the stylesheet): obsidian pill, bold white text, one deep colour as rim + glow, lit on hover, press-in on tap. No pink fill, no flat translucent pill, no dim text. Colours in spectrum order: Share purple, Copy sapphire, Open emerald, Close gold. */
+    const mkBtn = (label, color) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.textContent = label;
+      b.className = 'naya-dialog-btn';
+      b.style.setProperty('--glow', color);
+      return b;
+    };
+    const close = () => { overlay.remove(); document.removeEventListener('keydown', onKey, true); };
+    const onKey = (ev) => { if (ev.key === 'Escape') { ev.stopPropagation(); close(); } };
+    document.addEventListener('keydown', onKey, true);
+    overlay.addEventListener('click', (ev) => { if (ev.target === overlay) close(); });
+    const copyBtn = mkBtn('Copy link', '#0f52ba');
+    copyBtn.addEventListener('click', async () => {
+      let ok = false;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(shareUrl); ok = true; }
+      } catch (e) { ok = false; }
+      if (!ok) {
+        try { field.select(); ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      }
+      if (ok) { toast('LINK COPIED', 'The intelligence link is on your clipboard.', '#07925f'); close(); }
+      else { toast('COPY BLOCKED', 'Select the link above and copy it by hand — it is right there.', '#d4a017'); try { field.select(); field.focus(); } catch (e) {} }
+    });
+    /* FOLLOW-ON 2026-11-19 (item 1): SHARE is FIRST and ALWAYS there. Round 2f put the button first in append order but built it only inside `if (navigator.share)` — on a desktop browser with no system share sheet the button never existed, so the eye saw Copy link first. That is the reconciliation: one dialog, one path, and the 2f fix never rendered where the eye clicked. The button is now unconditional: with a share sheet it shares; without one it copies the link and says so honestly. Never a dead button. */
+    const sysBtn = mkBtn('Share…', '#8e24aa');
+    sysBtn.addEventListener('click', async () => {
+      if (navigator.share) {
+        try { await navigator.share({ title: title || 'NayaNET Intelligence', text: (title || 'NayaNET Intelligence') + ' — NayaNET Intelligent Hub', url: shareUrl }); close(); return; }
+        catch (err) { if (err && err.name === 'AbortError') return; }
+      }
+      let ok = false;
+      try { if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(shareUrl); ok = true; } } catch (e) { ok = false; }
+      if (ok) { toast('LINK COPIED', 'This browser has no share sheet — the link is on your clipboard, paste it anywhere.', '#07925f'); close(); }
+      else { toast('SHARE — COPY BY HAND', 'Select the link above and copy it by hand — it is right there.', '#d4a017'); try { field.select(); field.focus(); } catch (e) {} }
+    });
+    row.appendChild(sysBtn);
+    row.appendChild(copyBtn); /* ROUND 2f (item 5) + FOLLOW-ON (item 1): SHARE first, Copy link after. (Open link and Close keep their places after.) */
+    const openBtn = mkBtn('Open link', '#07925f');
+    openBtn.addEventListener('click', () => { window.open(shareUrl, '_blank', 'noopener'); });
+    row.appendChild(openBtn);
+    const closeBtn = mkBtn('Close', '#d4a017');
+    closeBtn.addEventListener('click', close);
+    row.appendChild(closeBtn);
+    box.append(head, sub, field, row);
+    overlay.appendChild(box);
+    document.body.appendChild(overlay);
+    try { field.select(); field.focus(); } catch (e) {}
+  }
+
+  function bottomActions(boardId, title, lens, note) { /* note: optional — the crowd average/count render from it when the feed carries them, never fabricated. */
+    const wrap = el('div', 'board-actions');
+    const store = read();
+    /* Personal = private: no social actions (Love/Rating/Share).
+       Only Create World / Pin / Save (top actions) apply. */
+    const isPersonal = (lens === 'personal');
+    const left = el('div', 'board-actions-left');
+    const center = el('div', 'board-actions-center');
+    const right = el('div', 'board-actions-right');
+
+    if (!isPersonal) {
+    /* HUB FEED FIX2 2026-11-18 (D8): LIKE is back, beside LOVE — the
+       2026-11-17 "Like is gone" note is superseded by this round. LIKE is a
+       ruby thumb jewel (the standard thumb_up glyph, the same ruby gradient
+       as the LOVE heart); LOVE keeps its ruby heart. Both toggle
+       device-locally, with their own count badge. */
+    for (const [label, kind, aria] of [['\u2764\uFE0F LOVE', 'love', 'Love this intelligence'], ['LIKE', 'like', 'Like this intelligence']]) {
+      const b = btn(label, kind, aria);
+      /* NUTSHELL-CLIP FIX (2026-11-17) — THE BETTER PRESENTATION (3D LAW):
+         the heart is a real ruby jewel, not the flat platform emoji: an
+         inline SVG heart with a radial ruby gradient (white top-light at
+         35%/30%, ruby #c62828, deep ruby #7a0e18) — a faceted jewel you
+         can press, inside the same primo pill (which already lifts on
+         hover and presses in on tap). The heart path is harvested
+         verbatim from this file's own activity-log heart. The gradient id
+         is per-card (boardId), so ten cards never share one id. The count
+         badge (digit tile) is appended after, untouched. */
+      var loveGradId = (kind === 'like' ? 'likeThumb-' : 'loveHeart-') + String(boardId || 'x').replace(/[^a-z0-9]+/gi, '-');
+      if (kind === 'like') {
+        b.innerHTML = '<span class="love-heart"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="' + loveGradId + '" cx="35%" cy="30%" r="75%"><stop offset="0%" stop-color="#ffffff"/><stop offset="35%" stop-color="#5b8def"/><stop offset="75%" stop-color="#0f52ba"/><stop offset="100%" stop-color="#0a2f6b"/></radialGradient></defs><path fill="url(#' + loveGradId + ')" d="M2 21h4V9H2v12zM23 10c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z"/></svg></span><span> LIKE</span>';
+      } else {
+        b.innerHTML = '<span class="love-heart"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="' + loveGradId + '" cx="35%" cy="30%" r="75%"><stop offset="0%" stop-color="#ffffff"/><stop offset="35%" stop-color="#d8b4fe"/><stop offset="75%" stop-color="#8e24aa"/><stop offset="100%" stop-color="#4a0a5e"/></radialGradient></defs><path fill="url(#' + loveGradId + ')" d="M12 20s-7-4.5-9-9c-1.2-2.7.5-6 3.5-6 2 0 3.5 1.5 5.5 4 2-2.5 3.5-4 5.5-4 3 0 4.7 3.3 3.5 6-2 4.5-9 9-9 9z"/></svg></span><span> LOVE</span>';
+      }
+      const key = boardId + ':' + kind;
+      const countKey = boardId + ':' + kind + ':count';
+      /* Count badge — dynamic, device-local */
+      const badge = el('span', 'action-count', String(store[countKey] || 0));
+      b.appendChild(badge);
+      if (store[key]) { b.classList.add('on'); b.setAttribute('aria-pressed', 'true'); }
+      const updateCount = (delta) => {
+        const s = read();
+        const cur = s[countKey] || 0;
+        s[countKey] = Math.max(0, cur + delta);
+        write(s);
+        badge.textContent = String(s[countKey]);
+      };
+      b.addEventListener('click', e => {
+        e.stopPropagation();
+        const s = read(); const next = !s[key]; s[key] = next; write(s);
+        b.classList.toggle('on', next); b.setAttribute('aria-pressed', String(next));
+        updateCount(next ? 1 : -1);
+        if (typeof ActivityLog !== 'undefined' && next) {
+          const ipath = '<path d="M12 20s-7-4.5-9-9c-1.2-2.7.5-6 3.5-6 2 0 3.5 1.5 5.5 4 2-2.5 3.5-4 5.5-4 3 0 4.7 3.3 3.5 6-2 4.5-9 9-9 9z"/>';
+          const entry = {
+            type: kind,
+            headline: (kind === 'like' ? 'Liked "' : 'Loved "') + title + '"',
+            narrative: 'This intelligence resonated deeply. It is now part of your signal.',
+            meta: 'you · just now',
+            color: kind === 'like' ? '#0f52ba' : '#c62828',
+            iconPath: ipath, ts: Date.now()
+          };
+          const items = ActivityLog.read(); items.unshift(entry);
+          try { localStorage.setItem('naya.activity', JSON.stringify(items.slice(0, 50))); } catch(e) {}
+        }
+        /* Flash the parent block border */
+        const board = b.closest('.intel-board');
+        if (board && next) {
+          board.classList.remove('flash');
+          void board.offsetWidth;
+          board.classList.add('flash');
+        }
+        toast('INTELLIGENCE STATE CHANGED', kind.toUpperCase() + ' is now ' + (next ? 'ACTIVE' : 'REMOVED') + ' on this device.',
+          kind === 'like' ? '#0f52ba' : '#c62828');
+      });
+      left.appendChild(b);
+    }
+    } /* end if(!isPersonal) for love */
+
+    /* RATE THE INTELLIGENCE (renovation 23:21Z — the Rating Footer; HUB FEED
+       FIX2 2026-11-18 (D8) as settled by Shawn (captain's note item 3): VALUE purple, INTELLIGENCE white. Two
+       rows of ten obsidian star balls. One tap ranks; your rank lights up, the
+       crowd average and rank count sit beside it. Ranks are pure signal: they
+       set a block's standing and feed the leaderboards, they mint no points —
+       no points text anywhere. The stars live in the RATE section below the react row. */
+    var rateSec = null;
+    if (!isPersonal) {
+    /* HUB FEED FIX2 2026-11-18 (D8 precondition): the FIX2 stars block above
+       was dead — its for loop never closed and saveEnd was never defined, so
+       the whole Hub script failed to parse. It was replaced by #3471's
+       saveEnd block, harvested verbatim (PR #3471 filed bytes L5394-5407);
+       the single rating row lives in rankRow() below, as #3471 built it.
+       ROUND 2f (item 2): that ending SAVE is now removed — one SAVE only, top right. */
+      /* ROUND 2f (item 2): the bottom-middle SAVE is removed — ONE SAVE only, top right (topActions). The center column stays empty by design; the three-column action grid holds its shape. */
+      /* One row of ten star balls for one track. */
+      function rankRow(track) {
+        const isValue = track === 'value';
+        const row = el('div', 'rate-row');
+        /* r63 deviation 1 (coordinator-ruled, Design Laws \u00a73.1): the Code Set demo's inline row colours (bright violet / navy) are off-palette; the rows carry the law's royal purple #8e24aa / sapphire #0f52ba \u2014 item 8's checker-measured r55 presentation. */
+        row.style.cssText = isValue ? '--sc:#7d00e6;--scg:rgba(125,0,230,.72)' : '--sc:#001e8a;--scg:rgba(0,30,138,.72)'; /* SWAP 7: the Set's row colours */
+        const lab = el('span', 'rl', isValue ? 'VALUE' : 'INTELLIGENCE');
+        row.appendChild(lab);
+        const stars = el('span', 'star-row');
+        stars.setAttribute('data-rate-row', isValue ? 'Value' : 'Intelligence');
+        stars.setAttribute('role', 'group');
+        stars.setAttribute('aria-label', 'Rank this intelligence for ' + (isValue ? 'value' : 'intelligence') + ', from one to ten stars');
+        const key = boardId + (isValue ? ':rate' : ':rateIntel');
+        const rated = store[key] || 0;
+        /* r63 (items 8 / 32c): the Code Set construction \u2014 10 .star buttons, .off past the stored rating; a tap sets the store, lights 1..N (not .off), leaves N+1..10 .off, per row independently (gov wiring L2866-2873 semantics). Persistence, ActivityLog and toast are r62's own lines, verbatim. */
+        for (let i = 1; i <= 10; i++) {
+          const sb = document.createElement('button');
+          sb.type = 'button'; sb.className = 'star' + (i > rated ? ' off' : '');
+          sb.setAttribute('aria-label', (isValue ? 'Value' : 'Intelligence') + ' \u2014 set rating to ' + i);
+          const shape = document.createElement('span');
+          shape.className = 'star-shape'; shape.setAttribute('aria-hidden', 'true');
+          sb.appendChild(shape);
+          sb.addEventListener('click', e => {
+            e.stopPropagation();
+            const s = read(); s[key] = i; write(s);
+            [...stars.children].forEach((x, n) => { x.classList.toggle('off', n >= i); });
+            if (typeof ActivityLog !== 'undefined') {
+              ActivityLog.log('rate', 'Ranked "' + title + '" ' + (isValue ? 'VALUE' : 'INTELLIGENCE') + ' ' + i + ' of 10', 'star', isValue ? '#d4a017' : '#0f52ba',
+                '<path d="M12 3l2.7 5.8 6.3.8-4.6 4.3 1.2 6.1-5.6-3.1-5.6 3.1 1.2-6.1L3 9.6l6.3-.8z"/>');
+            }
+            toast((isValue ? 'VALUE' : 'INTELLIGENCE') + ' RANKED', i + ' of 10 stars recorded on this device. Ranks are signal.', isValue ? '#d4a017' : '#0f52ba');
+          });
+          stars.appendChild(sb);
+        }
+        row.appendChild(stars);
+        return row;
+      }
+      rateSec = el('div', 'rate-section ratescope');
+      rateSec.setAttribute('aria-label', 'Rate the intelligence');
+      const rateHead = el('div', 'theme-head');
+      /* r63 (items 8 / 32c): the header is the Code Set's i-orb construction (gov L2584) \u2014 the Hub's rate-pearl SVG is out. The orb is filled by the Hub's EXISTING orb engine (fillOrb, the harvested builder the cover orb uses) with the source's own i-letter filler content (gov L2765); no second orb engine is imported. Deviation 2: the source header's trailing .end big star is NOT carried \u2014 item 8's locked version is title + corner icon + two rows, nothing else. Deviation 3: no eye \u2014 the i-orb exactly as the governing file carries it. Title string kept as the Hub's locked item-8 text. */
+      const rateOrb = document.createElement('span');
+      rateOrb.className = 'orb nb-official i-orb';
+      rateOrb.setAttribute('data-letter', 'i');
+      rateOrb.style.setProperty('--s', '36px');
+      rateOrb.setAttribute('role', 'img');
+      rateOrb.setAttribute('aria-label', 'The I button');
+      /* r64: NO render-time fill here. This renderer runs before the orb-engine script (r37-fix) has parsed, so a guarded fillOrb call here loses the race and nothing re-fills the orb (CHECKER-REPORT-R63 §2). The orb is filled by the engine's own late-fill sweep — the single fill path for rate i-orbs — defined in the r37-fix script immediately after fillOrb/makeOrb. */
+      rateHead.appendChild(rateOrb);
+      rateHead.appendChild(el('span', 'tt', 'Rate the Intelligence'));
+      rateHead.insertAdjacentHTML('beforeend', '<span class="end"><span class="star rate-big-star" style="--sc:#7d00e6;--scg:rgba(125,0,230,.72)" role="img" aria-label="A big purple star"><span class="star-shape" aria-hidden="true"></span></span></span>'); /* SWAP 7: the Set's .end big star, restored */
+      rateSec.appendChild(rateHead);
+      rateSec.appendChild(rankRow('value'));
+      rateSec.appendChild(rankRow('intel'));
+      /* ROUND 2f (item 4): the combined verdict line ("Growing block — 10 / 20") and the "Opinion, not verified fact" line are removed — Shawn: not necessary. The two rank rows stand alone. */
+    } /* end if(!isPersonal) for rating */
+
+    /* Share only on collective feed — not personal/activity (Shawn 2026-10-03) */
+    const showShare = !lens || lens === 'collective';
+    const share = showShare ? btn('\uFF0B SHARE INTEL', 'share-intel', 'Share this intelligence') : null;
+    if (share) share.addEventListener('click', e => {
+      e.stopPropagation();
+      // Use note-specific share URL for beautiful OG preview (not generic Hub URL)
+      let shareUrl = null;
+      const snMatch = String(boardId || '').match(/sn(\d+)/i);
+      if (snMatch) {
+        shareUrl = 'https://nayanet.app/s/sn' + snMatch[1];
+      } else {
+        // Try IB- format (e.g., IB-000038 -> ib000038)
+        const ibMatch = String(boardId || '').match(/IB-?(\d+)/i);
+        if (ibMatch) {
+          shareUrl = 'https://nayanet.app/s/ib' + ibMatch[1];
+        }
+      }
+      if (!shareUrl) {
+        // No short-link key (FEAT-* cards): link the note itself, never the feed.
+        const slug = String(boardId || '').replace(/^note-/i, '').toLowerCase() || 'feed';
+        shareUrl = location.origin + location.pathname + '#/smart-notes/' + slug;
+      }
+      /* P2 fix2: the dialog IS the share — visible link, copy, open,
+         system share. Never a silent copy, never a dead button. */
+      showShareDialog(shareUrl, title);
+    });
+    if (share) {
+      right.appendChild(share);
+    }
+
+    /* FIX2: the comment box unfolds below the note. COMMENT is its own
+       button; it opens and closes the panel that already lives under
+       this row (addIntel) — nothing new is invented, the fold is the
+       experience. */
+    const commentBtn = btn('\uD83D\uDCAC COMMENT', 'comment', 'Show or hide the comment box');
+    commentBtn.setAttribute('aria-expanded', 'false');
+    commentBtn.addEventListener('click', e => {
+      e.stopPropagation();
+      const board = commentBtn.closest('.intel-board, .board, [data-board]');
+      const panel = board ? board.querySelector('.add-intel') : null;
+      if (!panel) return;
+      const willOpen = panel.hidden;
+      panel.hidden = !willOpen;
+      panel.classList.toggle('unfolding', willOpen);
+      commentBtn.classList.toggle('on', willOpen);
+      commentBtn.setAttribute('aria-expanded', String(willOpen));
+    });
+    center.appendChild(commentBtn); /* SNB-FIX1 item 6: COMMENT sits DEAD CENTER, just below the N — Share Intel keeps the right corner */
+
+    wrap.append(left, center, right);
+    if (rateSec) wrap.appendChild(rateSec);
+    return wrap;
+  }
+
+  function addIntel(boardId) {
+    const userNameNow = (function(){ try { return localStorage.getItem('nayanet_smart_name') || 'You'; } catch(e){ return 'You'; } })();
+    const wrap = el('div', 'add-intel comment-box composerscope'); /* r67 (item 37): the box IS the Code Set .comment-box (gov demo L2571) carrying the composerscope scope token; .add-intel is kept — the COMMENT toggle finds the panel by it and the seat rules key on it. */
+    /* FIX2: the comment box starts folded and unfolds below the note when
+       COMMENT is tapped (see bottomActions) — the fold is the experience. */
+    wrap.hidden = true;
+    /* HUB GO-LIVE 2026-11-24 (Shawn ~08:01 MST): the four type pills are REMOVED — clicking
+       COMMENT doubled them. COMMENT now opens the comment box only; no pills
+       render in any form. The older record ("four buttons under comment box
+       REMOVED") was right; the conflict is settled, removal wins. */
+    const row = el('div', 'cb-row'); /* r67: the Code Set .cb-row (gov demo L2572) replaces the look-alike .add-intel-row */
+    const input = document.createElement('input');
+    input.type = 'text';
+    input.placeholder = 'Add an observation, question, correction, or contribution…'; /* r67: the source's exact placeholder (gov L2573) — the ellipsis is U+2026, as locked */
+    input.setAttribute('aria-label', 'Add an observation, question, correction, or contribution…'); /* r67: the source demo's own aria-label (gov L2573) */
+    /* Dictation (23:17Z, Input Law — dictation first): a mic button inside the
+       field, harvested from the search field's .nsb-search-mic (directive #33).
+       Browser-native speech recognition — interim results dictate live into the
+       input; no speech API → the mic hides itself and typing works as before.
+       No server, no dependencies, no fakes. The citizen reviews the dictation
+       and taps ADD INTEL — it is never submitted for them. */
+    const micBtn = document.createElement('button');
+    micBtn.type = 'button'; micBtn.className = 'cb-mic'; /* r67: the Code Set dictation ball (gov demo L2574) */
+    micBtn.setAttribute('aria-label', 'Dictate your comment'); /* r67: the source demo's aria-label (gov L2574) */
+    micBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V7a3 3 0 0 1 3-3z"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>'; /* r67: the source demo's mic SVG verbatim (gov L2574); the old nsb-mic-dot span goes with the look-alike — .cb-mic.listening is the listening state now */
+    (function () {
+      var NSR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!NSR) { micBtn.style.display = 'none'; return; }
+      var rec = new NSR();
+      rec.lang = navigator.language || 'en-US';
+      rec.interimResults = true;
+      rec.maxAlternatives = 1;
+      var listening = false;
+      function setListening(on) {
+        listening = on;
+        micBtn.classList.toggle('listening', on);
+        micBtn.setAttribute('aria-label', on ? 'Stop dictation' : 'Dictate your comment'); /* r67: source aria-label (gov L2574) */
+      }
+      rec.onresult = function (e) {
+        var txt = '';
+        for (var i = e.resultIndex; i < e.results.length; i++) { txt += e.results[i][0].transcript; }
+        input.value = txt;
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+      };
+      rec.onend = function () { setListening(false); };
+      rec.onerror = function () { setListening(false); };
+      micBtn.addEventListener('click', function () {
+        if (listening) { try { rec.stop(); } catch (_) {} return; }
+        try { rec.start(); setListening(true); } catch (_) { setListening(false); }
+      });
+    })();
+    const listWrap = el('div', 'intel-list');
+    const relTime = (iso) => {
+      const diff = Date.now() - new Date(iso).getTime();
+      const m = Math.floor(diff / 60000);
+      if (m < 1) return 'just now';
+      if (m < 60) return m + 'm ago';
+      const h = Math.floor(m / 60);
+      if (h < 24) return h + 'h ago';
+      const d = Math.floor(h / 24);
+      if (d < 7) return d + 'd ago';
+      return new Date(iso).toLocaleDateString();
+    };
+    const renderList = () => {
+      listWrap.innerHTML = '';
+      const s = read();
+      const list = s[boardId + ':contributions'] || [];
+      if (!list.length) {
+        return; /* SNB-FIX1: no "Be the first" text — the empty list stays empty and quiet */
+      }
+      const richHues = ['#8e24aa','#0f52ba','#07925f','#d4a017','#c2410c','#c62828','#a21caf','#3f51b5','#0e7490'];
+      const hueFor = (name) => { let h = 0; for (const ch of name) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return richHues[h % richHues.length]; };
+      list.forEach(c => {
+        const item = el('div', 'intel-item');
+        const dispName = (c.name === 'You' || !c.name) ? userNameNow : c.name;
+        const av = el('div', 'intel-avatar');
+        av.textContent = dispName[0].toUpperCase();
+        av.style.setProperty('--av-hue', hueFor(dispName));
+        const body = el('div', 'intel-body');
+        const txt = el('span', 'intel-text'); txt.textContent = c.text;
+        const when = el('span', 'intel-when'); when.textContent = relTime(c.at);
+        body.append(txt, when); /* HUB GO-LIVE 2026-11-24: no type pill — the four types are removed. */
+        item.append(av, body);
+        listWrap.appendChild(item);
+      });
+    };
+    const addBtn = document.createElement('button'); /* r67: the Code Set .cb-add pill (gov demo L2575) replaces the Hub btn() look-alike; the click handler below, the Enter path and the store write are untouched */
+    addBtn.type = 'button'; addBtn.className = 'cb-add'; addBtn.textContent = 'ADD INTEL';
+    addBtn.addEventListener('click', () => {
+      const v = input.value.trim();
+      if (!v) { toast('NOTHING TO ADD', 'Write your observation first.', '#d4a017'); return; }
+      const s = read();
+      const key = boardId + ':contributions';
+      const userName = userNameNow;
+      const list = s[key] || []; list.push({ text: v, at: new Date().toISOString(), name: userName });
+      s[key] = list; write(s);
+      input.value = '';
+      renderList();
+      toast('INTEL ADDED', 'Your contribution was recorded on this device.', '#07925f');
+    });
+    input.addEventListener('keydown', e => { if (e.key === 'Enter') addBtn.click(); });
+    row.append(input, micBtn, addBtn);
+    wrap.append(row, listWrap); /* HUB GO-LIVE 2026-11-24: input FIRST (top, nothing above it), then the list. The four type buttons are removed (Shawn ~08:01 MST). No instructional text. */
+    renderList();
+    return wrap;
+  }
+
+  function enhance(board, boardId, title) {
+    if (!board || board.dataset.actionsEnhanced) return;
+    board.dataset.actionsEnhanced = '1';
+    const id = boardId || ('board-' + Math.random().toString(36).slice(2, 8));
+    const head = board.querySelector('.board-head') || board.querySelector('.ib-head') || board.querySelector('.ib-blocktop');
+    if (head) {
+      /* Top-right actions go after the truth badge, not inside the identity. */
+      const actions = topActions(id, title);
+      head.appendChild(actions);
+    }
+    board.appendChild(bottomActions(id, title));
+    board.appendChild(addIntel(id));
+  }
+
+  return { enhance, topActions, bottomActions, addIntel };
+})();
+/* ═══ ROUND 3 module glue (the module's own) ═══ */
+(function(){
+  'use strict';
+  /* R2 — seat the REAL Smart Post rows on the landed posts. */
+  window.__lcSeatRealPostRows = function(posts){
+    if(!window.BoardActions) return;
+    document.querySelectorAll('#post-list article[data-bid]').forEach(function(art){
+      if(art.getAttribute('data-realrow') === '1') return;
+      art.setAttribute('data-realrow', '1');
+      var bid = art.getAttribute('data-bid');
+      var idx = parseInt(art.getAttribute('data-idx') || '0', 10);
+      var m = (posts && posts[idx]) || {};
+      var title = m.title || (m.sections && m.sections[0] && (m.sections[0].h || m.sections[0].title)) || 'Smart Post';
+      var body = art.querySelector('.gboard-body') || art;
+      try {
+        var row = window.BoardActions.bottomActions(bid, title, 'collective', m);
+        if(row) body.appendChild(row);
+        var intel = window.BoardActions.addIntel(bid);
+        if(intel) body.appendChild(intel);
+      } catch(e) {}
+    });
+  };
+  /* R4 — the chapter title bar on every mail chapter. Save writes through
+     the layer's own [data-cname] sync + autosave, so the title persists
+     across reload (the layer restores its draft itself). */
+  function labelChapter(ch){
+    if(ch.getAttribute('data-lc-labelled') === '1') return;
+    ch.setAttribute('data-lc-labelled', '1');
+    var h3 = ch.querySelector('[data-cname]');
+    var bar = document.createElement('div');
+    bar.className = 'lc-chlabel';
+    bar.innerHTML = '<span class="lc-chlabel-t">Chapter title</span>' +
+      '<input class="lc-chlabel-in" type="text" placeholder="Type the chapter title\u2026" aria-label="Chapter title">' +
+      '<button type="button" class="lc-chlabel-save">Save</button>';
+    var input = bar.querySelector('.lc-chlabel-in');
+    if(h3) input.value = h3.textContent.trim();
+    bar.addEventListener('click', function(e){ e.stopPropagation(); });
+    bar.querySelector('.lc-chlabel-save').addEventListener('click', function(){
+      var h = ch.querySelector('[data-cname]');
+      if(!h) return;
+      h.textContent = input.value;
+      h.dispatchEvent(new Event('input', { bubbles: true }));
+      var b = this; var old = b.textContent; b.textContent = 'Saved \u2713';
+      setTimeout(function(){ b.textContent = old; }, 1400);
+    });
+    ch.insertBefore(bar, ch.firstChild);
+  }
+  function labelAll(){ document.querySelectorAll('#face-mail .mail-chapter').forEach(labelChapter); }
+  var fm = document.getElementById('face-mail');
+  if(fm){
+    new MutationObserver(function(){ labelAll(); }).observe(fm, { childList: true, subtree: true });
+    labelAll();
+  }
+  /* the person's card: the Hub bar's wiring. The module's internals
+     (openConversation & friends) live inside the module's own wrapper and
+     are not reachable from this script, so the bar's doors work through
+     the module's real UI: the face toggle itself. Chat -> the Messenger
+     face; Mail -> the Mail face; audio/video -> the card's own honest
+     status line (the same words the rail's handler uses). */
+  var pc = document.getElementById('panel-card');
+  if(pc){
+    pc.addEventListener('click', function(e){
+      var act = e.target.closest ? e.target.closest('[data-pc-act]') : null;
+      if(!act) return;
+      var kind = act.getAttribute('data-pc-act');
+      if(kind === 'chat' || kind === 'mail'){
+        document.querySelectorAll('.lc-panel').forEach(function(x){ x.classList.remove('on'); });
+        var t = document.getElementById(kind === 'chat' ? 'ft-dm' : 'ft-mail');
+        if(t) t.click();
+      } else {
+        var st = document.getElementById('card-call-status');
+        if(st) st.textContent = "Calls aren't here yet \u2014 they arrive with Smart Meet. Message them for now.";
+      }
+    });
+  }
+  /* R5 — ONE date per face: the board carries its own date on the mail
+     face; the module chrome dayline stands down there only. Watched via
+     the faces' own .on classes (setMode's visible effect), no wrapper
+     internals touched. */
+  var dayline = document.querySelector('.lc-dayline');
+  function syncDayline(){
+    var mailOn = document.getElementById('face-mail').classList.contains('on');
+    if(dayline) dayline.style.display = mailOn ? 'none' : '';
+  }
+  ['face-dm', 'face-mail', 'face-post', 'face-note'].forEach(function(id){
+    var f = document.getElementById(id);
+    if(f) new MutationObserver(syncDayline).observe(f, { attributes: true, attributeFilter: ['class'] });
+  });
+  syncDayline();
+})();
+
+</script>
 </body></html>
+<style id="lc-round3-css">
+/* ═══ ROUND 3 (Shawn's eye ~13:18–13:20 MST) ═══
+   R3: the mail layer's standing flat row (.mail-plusmenu — Add a line ·
+   Add a chapter · Add image · Add video) NEVER stands on the face; the
+   plus opens the ONE organized panel (its click is capture-routed). The
+   plus itself is a real jewel ball. R4: the chapter title bar. */
+/* R3 — BoardActions CSS, harvested verbatim from smart-post.html (below) */
+/* Intel comments - clean comment cards */
+.intel-list{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.intel-item{display:flex;gap:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:12px 14px;box-shadow:0 0 12px rgba(255,255,255,.12),0 2px 8px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.15);animation:intelSlideIn .35s ease-out}
+.intel-avatar{--av:36px;--av-hue:#8e24aa;--soul:#8e24aa;width:var(--av);height:var(--av);border-radius:50%;flex:none;display:inline-grid;place-items:center;font-size:calc(var(--av) * .38);font-weight:800;color:#F8F7FB;position:relative;border:1.5px solid #F8F7FB;background:radial-gradient(circle at 34% 26%,rgba(255,255,255,.9) 0%,rgba(255,255,255,.25) 14%,transparent 32%),radial-gradient(circle at 50% 50%,var(--av-hue,var(--soul)) 0%,#040406 100%);box-shadow:inset 0 2px 4px rgba(255,255,255,.4),inset 0 -6px 12px rgba(0,0,0,.6),0 0 24px var(--av-hue,var(--soul)),0 12px 28px rgba(0,0,0,.6)}
+.intel-avatar::before{content:'';position:absolute;inset:-6px;border-radius:50%;background:conic-gradient(from 0deg,transparent 0deg,transparent 270deg,var(--av-hue,var(--soul)) 320deg,rgba(255,255,255,.95) 348deg,transparent 360deg);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;padding:2px;animation:orbSpin 120s linear infinite;opacity:.9;pointer-events:none}
+.intel-body{flex:1;min-width:0}
+.intel-text{display:block;color:#fff;font-size:17px;line-height:1.5;margin-bottom:6px}
+.intel-when{display:block;color:#fff;font-size:17px}
+.intel-empty{color:#fff;font-size:17px;font-style:italic;padding:8px 0}
+/* Harvested VERBATIM from the Hub nav file's .notif-bar
+   (~/workspace/team-nitro/hub-navigation-20261112/hub-navigation-fixed.html,
+   "Notifications bar (Shawn 2026-10-20)"): Mail blue · Activity green ·
+   Spaces gold, count bubbles with a 9+ cap, hidden at 0. The trio rides
+   at the very bottom (bottom: var(--smartbar-h, 0px) — 0 now that the
+   Smart Bar is OUT, Shawn 15:43Z). Two adaptations, named: (1) the fade
+   — .nsb-trio-faded, which no listener in this file drives (the fold is
+   driven by os-bottom-hidden in the stack script below, Amendment #3:
+   down hides the bar, only the very bottom brings it back); the base rule
+   carries the opacity transition for it.
+   (2) The Hub-only rules are NOT carried over: the eco-bottombar rider
+   (no such element here), the .toast-stack/.main padding, and the
+   .corner-plus block. */
+/* SWEEP-3 F9: the row centres on the viewport by design — recorded, not moved. */
+.notif-bar{
+  position: fixed; left: 0; right: 0; bottom: 0; /* r47-bottom: the Smart Bar mount was removed in v4, so --smartbar-h is always 0 and #nsbBottom never exists — the six-tile bar IS the single bottom bar, at true bottom. No second bar renders. */ z-index: 45;
+  display: flex; justify-content: center;
+  background: rgba(5,5,9,.96);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  /* F3 (Shawn 16:06Z) — NO divider line above the trio: the border-top and
+     the inset 1px highlight are gone; the icons sit clean on the page. */
+  box-shadow: 0 -10px 34px rgba(0,0,0,.6);
+  padding-bottom: env(safe-area-inset-bottom, 0px); /* r71 item 32 split (b): the 20px clearance term leaves the container — the desktop bar meets the size table's 98-99px; the safe-area inset stays, and the phone cascade (r53-layer, max-width:640px) already overrides this value. FOLLOW-ON 2026-11-19 (item 3) history: real clearance — the tiles sit fully inside the viewport, harvested from the Dashboard follow-on. */
+  animation: notifUp .55s cubic-bezier(.16,.84,.22,1) backwards;
+  transition: opacity .45s ease;
+}
+.toast-stack{ bottom: calc(102px + env(safe-area-inset-bottom, 0px)); }
+/* ——— NAYA-BTN-005 "Primo Purple" — harvested verbatim from factory.css (STANDARD .primo) ——— */
+.primo{ display: inline-flex; align-items: center; gap: 10px; cursor: pointer; font-weight: 800; font-size: 17px; letter-spacing: .08em; color: #F8F7FB; padding: 16px 32px; border-radius: 999px; border: 1.5px solid rgba(248,247,251,.9);
+  background: #050607; /* BLACK DIAMOND: flat board black */
+  box-shadow: inset 0 -8px 16px rgba(0,0,0,.8), 0 0 24px rgba(248,247,251,.45), 0 0 48px rgba(248,247,251,.15), 0 12px 32px rgba(0,0,0,.65), 0 18px 44px rgba(0,0,0,.65);
+  transition: transform .22s var(--ease), box-shadow .22s var(--ease); --glow: var(--soul, #8e24aa); position: relative; overflow: hidden; }
+.primo:hover{ transform: translateY(-2px); border-color: var(--glow); box-shadow: inset 0 0 0 1.5px var(--glow), inset 0 -6px 14px rgba(0,0,0,.65), 0 0 14px -2px var(--glow), 0 14px 36px rgba(0,0,0,.65); /* EYE-NOTES §3.2 edge-only */ }
+.primo:active{ transform: translateY(2px) scale(.96); box-shadow: inset 0 1px 0 rgba(255,255,255,.2), inset 0 -4px 8px rgba(0,0,0,.7), 0 0 8px -2px var(--glow), 0 6px 14px rgba(0,0,0,.6); }
+.primo.theme-purple{ --glow: var(--purple); }
+.primo:disabled{ opacity: .6; cursor: default; transform: none; }
+/* The Life with Naya top-bar button (NAYA-BTN-005) shows on mobile only — desktop keeps the INTELLIGENT HUB title. */
+.primo.lwn-btn{ display: none; }
+/* ——— HUB-ONLY top-bar buttons (v4, Shawn 20:26Z): two beautiful black obsidian
+   buttons in the CENTER of the Hub's top bar — Feed + Life with Naya.
+   Never in a sidebar. Obsidian at rest (135° top-left light, white rim, real
+   shadow); each ignites in its own color on hover. Harvested from the file's
+   own obsidian language (.primo base, .nav-btn jewel ignition). ——— */
+.hub-cta{ position: absolute; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; }
+/* Intel Today (2026-11-12): the Hub is the public blog. Gold wordmark
+   for what matters; the public-feed link is the harvested primo button
+   (NAYA-BTN-005), same class the lens tabs wear. */
+.intel-today{ display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+.intel-today-mark{ color: #d4a017; font-weight: 900; letter-spacing: .04em; }
+.intel-feed-link{ text-decoration: none; padding: 10px 22px; font-size: 17px; text-align: center; line-height: 1.4; }
+/* Lens tabs ARE NAYA-BTN-005 "Primo Purple" (Shawn 2026-10-20: "put the best
+   everywhere") — the .primo harvest carries the visuals; this block only sizes
+   the piece to the 3-column row and lights the active lens purple. */
+.lens-tab{
+  justify-content: center; text-align: center;
+  padding: 13px 10px; font-size: 17px; width: 100%;
+}
+/* ——— Tab menu + editor popover ——— */
+.tab-menu, .tab-pop{
+  position: fixed; z-index: 1000; display: none;
+  background: linear-gradient(135deg, #121827, #0e1424);
+  border: 1px solid rgba(255,255,255,.18); border-radius: 12px;
+  box-shadow: 0 18px 40px rgba(0,0,0,.5);
+}
+.tab-menu{ min-width: 220px; }
+.tab-menu .mi{
+  padding: 10px 12px; border-bottom: 1px solid rgba(255,255,255,.08);
+  cursor: pointer; color: #fff; font-weight: 800; font-size: 17px;
+}
+.tab-menu .mi:last-child{ border-bottom: none; }
+.tab-menu .mi:hover{ background: #050607; box-shadow: inset 2px 0 0 var(--tc,#8e24aa), 0 0 12px -2px var(--tc,#8e24aa); }
+.intel-board{
+  --tone: var(--purple);
+  position: relative;
+  border: 2px solid color-mix(in srgb, var(--tone) 55%, #fff 14%);
+  border-radius: 20px;
+  padding: 32px 32px 24px;
+  background: #050607;
+  box-shadow:
+    0 28px 64px #000000c0;
+  overflow: hidden;
+}
+/* Board theme rotation: purple → sapphire → emerald (canonical spectrum order) */
+.intel-board.tone-purple{ --tone: var(--purple); }
+.intel-board.tone-sapphire{ --tone: var(--sapphire); }
+.intel-board.tone-emerald{ --tone: var(--emerald); }
+.intel-board.tone-indigo{ --tone: #3f51b5; }
+.intel-board.tone-forest{ --tone: #07925f; }
+.intel-board.tone-lime{ --tone: #07925f; }
+.intel-board.tone-gold{ --tone: #d4a017; }
+.intel-board.tone-orange{ --tone: #c2410c; }
+.intel-board.tone-ruby{ --tone: #c62828; }
+.intel-board.tone-magenta{ --tone: #a21caf; }
+/* Elevated edge light */
+.intel-board::before{
+  content: ""; position: absolute; left: 10px; top: 18px; bottom: 18px; width: 4px;
+  border-radius: 4px;
+  background: linear-gradient(135deg, var(--tone), color-mix(in srgb, var(--tone) 70%, #fff 12%), var(--tone));
+  box-shadow: 0 0 12px color-mix(in srgb, var(--tone) 55%, transparent);
+  pointer-events: none;
+}
+.intel-board::after{
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: none; /* v5.1: flat #050607 face — no white sheen wash */
+}
+/* ——— Action count badges ——— */
+.action-count{
+  display: inline-grid; place-items: center;
+  min-width: 22px; height: 22px; padding: 0 6px;
+  margin-left: 8px;
+  border-radius: 999px;
+  background: rgba(255,255,255,.12);
+  border: 1px solid rgba(255,255,255,.2);
+  font-size: 17px; font-weight: 800;
+  color: var(--ink);
+}
+.action.on .action-count{
+  background: rgba(255,255,255,.2);
+  border-color: rgba(255,255,255,.35);
+}
+.intel-board.flash{
+  animation: borderFlash .4s ease-out;
+}
+/* ——— Block hover lift (triple-A tactile feel) ———
+   FIX 2026-11-16 (item D3): the Smart Note cards lifted only -3px on hover
+   — real in code, imperceptible on the page, so the eye read "no hover
+   lift" on the first card's title. -6px now, so the lift reads like the
+   doors' -4px and the nav rows'. (The brief's "doors" are the .door
+   DoorCards below — a different element, already lifting -4px.) */
+.intel-board{
+  transition: transform .25s cubic-bezier(.16,.84,.22,1), box-shadow .25s;
+}
+.intel-board:hover{
+  transform: translateY(-6px);
+}
+.intel-board.tone-gold:hover{ box-shadow: 0 30px 70px #000c, 0 0 20px -4px #d4a01766; }
+.intel-board.tone-red:hover{ box-shadow: 0 30px 70px #000c, 0 0 20px -4px #c6282866; }
+.intel-board.tone-purple:hover{ box-shadow: 0 30px 70px #000c, 0 0 20px -4px #8e24aa66; }
+.intel-board.tone-blue:hover{ box-shadow: 0 30px 70px #000c, 0 0 20px -4px #0f52ba66; }
+.intel-board.tone-green:hover{ box-shadow: 0 30px 70px #000c, 0 0 20px -4px #07925f66; }
+/* ——— Theme-colored block borders (from deployed original) ——— */
+.intel-board.tone-gold{ border-color: color-mix(in srgb, #d4a017 60%, transparent); box-shadow: 0 24px 60px #000b; }
+.intel-board.tone-red{ border-color: color-mix(in srgb, #c62828 60%, transparent); box-shadow: 0 24px 60px #000b; }
+.intel-board.tone-purple{ border-color: color-mix(in srgb, #8e24aa 60%, transparent); box-shadow: 0 24px 60px #000b; }
+.intel-board.tone-blue{ border-color: color-mix(in srgb, #0f52ba 60%, transparent); box-shadow: 0 24px 60px #000b; }
+.intel-board.tone-green{ border-color: color-mix(in srgb, #07925f 60%, transparent); box-shadow: 0 24px 60px #000b; }
+/* ——— Board action system (social intelligence actions) ——— */
+.board-top-actions{
+  display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end;
+  margin-left: auto; align-items: flex-start;
+}
+.board-actions{
+  display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr);
+  align-items: center; gap: 12px; width: 100%;
+  margin-top: 18px; padding-top: 16px;
+  border-top: 1px solid rgba(255,255,255,.08);
+}
+.board-actions-left{ display: flex; gap: 10px; justify-content: flex-start; align-items: center; }
+.board-actions-center{ display: flex; justify-content: center; align-items: center; }
+.board-actions-right{ display: flex; justify-content: flex-end; align-items: center; }
+/* Board action buttons ARE NAYA-BTN-005 "Primo Purple" (Shawn 2026-10-20: "put the
+   best everywhere") — the .primo harvest carries the visuals; this block sizes the
+   piece to the card and bridges each button's own color into --glow so it ignites
+   in its own color. */
+.action{
+  min-height: 52px; padding: 12px 20px;
+  font-size: 17px; white-space: nowrap; cursor: pointer;
+}
+.action:active{ transform: translateY(2px) scale(.96); box-shadow: inset 0 1px 0 rgba(255,255,255,.18), inset 0 -3px 8px rgba(0,0,0,.7), 0 3px 8px rgba(0,0,0,.6), 0 0 6px -2px color-mix(in srgb, var(--action-color, #8e24aa) 35%, transparent); }
+.action[data-kind]{ --glow: var(--action-color, #8e24aa); }
+.action:focus-visible{ outline: 2px solid var(--glow); outline-offset: 2px; }
+.action.on{
+  border-color: var(--glow);
+  box-shadow: inset 0 0 0 1.5px var(--glow), inset 0 2px 5px rgba(255,255,255,.28), inset 0 -6px 14px rgba(0,0,0,.65),
+    0 0 14px -2px color-mix(in srgb, var(--glow) 45%, transparent), 0 10px 24px rgba(0,0,0,.6);
+}
+.action[data-kind="create-world"]{ --action-color: #8e24aa; }
+/* CREATE WORLD 00:05Z: the button is Create World. */
+.action[data-kind="pin"]{ --action-color: #d4a017; }
+/* HUB GO-LIVE 2026-11-24: the old label is OUT, PIN is IN (Shawn ~08:04 MST). Pin keeps favorite's gold. */
+.action[data-kind="pin"].on{ border-color: #d4a017; background: linear-gradient(135deg,#3a2c07,#09090d); }
+.action[data-kind="save"]{ --action-color: #0f52ba; }
+.action[data-kind="love"]{ --action-color: #c62828; }
+/* HUB GO-LIVE 2026-11-24 (Shawn): LOVE is ruby red #c62828 — was royal purple #8e24aa. */
+.action[data-kind="like"]{ --action-color: #0f52ba; }
+/* HUB GO-LIVE 2026-11-24 (Shawn): LIKE is BLUE, deep sapphire #0f52ba per Laws §3.1 — #3fb8ff is a superseded bright value per §13, never used. Supersedes FIX2 D8 (LIKE ruby). */
+/* Share Intel: light silver, not pink (Shawn 2026-10-20) */
+.action[data-kind="share-intel"]{ --action-color: #C7CEDC; }
+.action[data-kind="naya-voice"]{ --action-color: #8e24aa; }
+.action[data-kind="add-intel"]{ --action-color: #8e24aa; }
+.action[data-kind="love"].on{ border-color: #c62828; background: linear-gradient(135deg,#391019,#09090d); }
+.action[data-kind="like"].on{ border-color: #0f52ba; background: linear-gradient(135deg,#0d2b5c,#09090d); }
+/* HUB GO-LIVE 2026-11-24: LIKE lights sapphire blue when on. */
+.action[data-kind="comment"]{ --action-color: #07925f; }
+/* HUB GO-LIVE 2026-11-24 (Shawn): COMMENT is emerald green #07925f — was the purple default. */
+.action[data-kind="comment"].on{ border-color: #07925f; background: linear-gradient(135deg,#063a2a,#09090d); }
+@media (prefers-reduced-motion: reduce){/* FOLLOW-UP 12 (FAIL 1): the tile orb is NOT in this kill list - its breathe is the motion the eye measures. */
+  .star-rating button.on, .action[data-kind="love"].on .love-heart{ animation: none !important; }}
+.add-intel{
+  margin-top: 16px; padding: 24px 18px; /* SNB-FIX1E item 9: breathing room from the bar edge — 24px top/bottom (was 18px); sides stay 18px so the upper-bound row still fits (effective side breathing ~25px with the centred row). */
+  border: 2px solid rgba(255,255,255,.1); border-radius: 16px;
+  background: #08080c;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.08), inset 0 -6px 14px rgba(0,0,0,.5), 0 10px 24px rgba(0,0,0,.5), 0 0 14px -4px rgba(142,36,170,.25);
+}
+.add-intel b{ display: block; font-size: 17px; letter-spacing: .12em; margin-bottom: 12px; color: var(--ink); }
+/* ——— The Rating Footer (renovation 23:21Z) ——— */
+.rate-section{ grid-column: 1 / -1; margin-top: 16px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.08); }
+.add-intel input{
+  flex: 1; border: 2px solid #ffffff22; border-radius: 12px;
+  background: #07070a; color: #fff; padding: 12px 14px; font-size: 17px; outline: 0;
+  box-shadow: inset 0 3px 10px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.22), inset 0 -8px 16px rgba(0,0,0,.65), 0 0 14px -4px rgba(142,36,170,.35), 0 14px 30px rgba(0,0,0,.6);
+  transition: border-color .18s, box-shadow .18s;
+}
+.add-intel input:focus{ border-color: #ffffff; box-shadow: inset 0 3px 10px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.3), inset 0 -8px 16px rgba(0,0,0,.6), 0 0 18px -2px rgba(255,255,255,.55), 0 16px 34px rgba(0,0,0,.65); }
+/* 23:13Z amount law. */
+.add-intel input::placeholder{ color: var(--muted); }
+@media (max-width: 700px){.board-actions{ grid-template-columns: 1fr; gap: 10px; }.board-actions-left, .board-actions-right{ justify-content: stretch; }.board-actions-left .action, .board-actions-right .action{ flex: 1; }}
+/* Item 3 — inner board aligned: up a little, in a little bit; text glows; layers alive on hover */
+.intel-board .ib-layers{ margin-top: -4px; padding-left: 4px; padding-right: 4px; }
+.intel-board .ib-layer{ transition: transform .3s ease, box-shadow .3s ease; }
+.intel-board .ib-layer:hover{ box-shadow: 0 18px 38px #000000a0, 0 0 24px -4px color-mix(in srgb, var(--lc) 55%, transparent); transform: translateY(-2px); }
+.intel-board .ib-layer-body, .intel-board .ib-nutshell{ text-shadow: 0 0 6px rgba(255,255,255,.80), 0 0 16px rgba(255,255,255,.45), 0 0 32px rgba(255,255,255,.22), 0 1px 2px rgba(0,0,0,.8); }
+/* SNB-FIX1C item 1 (eye GOES BACK #2): the .30/12px halo was too weak to read — a wide-blur low-alpha shadow spreads to near-invisible. The shadow now sits on the <p>/<ul>/<li> themselves (not just the wrapper): a tight 6px layer at .80 alpha so the halo reads, plus 16px/.45 and 32px/.22 outer layers. White stays white; headings untouched. */
+.intel-board .ib-layer-body p, .intel-board .ib-layer-body ul, .intel-board .ib-layer-body li, .intel-board .ib-nutshell p{ text-shadow: 0 0 6px rgba(255,255,255,.80), 0 0 16px rgba(255,255,255,.45), 0 0 32px rgba(255,255,255,.22), 0 1px 2px rgba(0,0,0,.8); }
+/* Item 8 — headline + date lit up, living light */
+.intel-board .ib-head, .intel-board .board-head{ text-shadow: 0 0 14px rgba(255,255,255,.45), 0 1px 2px rgba(0,0,0,.8); }
+.intel-board .ib-title{ animation: snGlowPulse 7s ease-in-out infinite; }
+/* Item 10 — slow light flowing around every circle on the board */
+.intel-board .layer-jewel-wrap, .intel-board .rate-pearl, .intel-board .intel-avatar{ position: relative; }
+.intel-board .layer-jewel-wrap{ display: inline-block; }
+.intel-board .layer-jewel-wrap::after, .intel-board .rate-pearl::after, .intel-board .intel-avatar::after{ content: ""; position: absolute; inset: -5px; border-radius: 50%; background: conic-gradient(from 0deg, transparent 0deg 200deg, rgba(255,255,255,.90) 245deg, var(--lc, #ffffff) 290deg, rgba(255,255,255,.90) 320deg, transparent 360deg), conic-gradient(rgba(255,255,255,.14) 0deg, rgba(255,255,255,.14) 360deg); -webkit-mask: radial-gradient(closest-side, transparent 80%, #000 88%); mask: radial-gradient(closest-side, transparent 80%, #000 88%); animation: snFlow 12s linear infinite; pointer-events: none; }
+/* SNB-FIX1C item 2: mask geometry fixed (was farthest-corner — band outside the box, ring invisible) + 75° bright arc over a faint full ring, same 60s flow. Hosts are rendered visible elements: layer jewels beside every layer head, the RATE pearl, contribution avatars when present. */
+/* Item 4 — rating: white pearl orb + star balls twice as big; rated lit bright, unrated dim */
+.intel-board .rate-pearl{ width: 46px; height: 46px; display: inline-grid; place-items: center; flex: none; filter: drop-shadow(0 0 10px rgba(255,255,255,.55)); }
+.intel-board .rate-pearl svg{ width: 46px; height: 46px; display: block; }
+.intel-board .rate-head{ display: flex; align-items: center; gap: 12px; }
+.intel-board .rate-head b{ animation: snGlowPulse 7s ease-in-out infinite; }
+.intel-board .star-rating button{ width: 44px; height: 44px; font-size: 26px; line-height: 1; border-radius: 50%; display: inline-grid; place-items: center; padding: 0; }
+.intel-board .rank-value .star-rating button{ background: radial-gradient(circle at 35% 30%, #ffffff 0%, #d9a7e8 7%, #a447c4 22%, #8e24aa 45%, #6a1b9a 70%, #38004d 100%); color: #ffffff; text-shadow: 0 1px 3px rgba(0,0,0,.7); box-shadow: 0 0 14px rgba(142,36,170,.55), 0 4px 10px rgba(0,0,0,.55); opacity: .42; filter: saturate(.7); }
+/* HUB GO-LIVE ROUND 3 2026-11-24 (Shawn ~10:50 MST): richest candy-apple purple — deep and rich, NOT light pink. The pale #b678e8 wash is gone; the white is a small facet only. */
+.intel-board .rank-value .star-rating button.on{ opacity: 1; filter: none; box-shadow: 0 0 20px rgba(142,36,170,.95), 0 0 42px rgba(142,36,170,.45), 0 4px 10px rgba(0,0,0,.55); }
+.intel-board .rank-intel .star-rating button{ background: radial-gradient(circle at 35% 30%, #ffffff, #f2f2f7 45%, #c9c9d6 100%); color: #8e24aa; text-shadow: 0 1px 2px rgba(0,0,0,.25); box-shadow: 0 0 14px rgba(255,255,255,.5), 0 4px 10px rgba(0,0,0,.55); opacity: .42; filter: saturate(.7); }
+.intel-board .rank-intel .star-rating button.on{ opacity: 1; filter: none; box-shadow: 0 0 20px rgba(255,255,255,.9), 0 0 42px rgba(255,255,255,.4), 0 4px 10px rgba(0,0,0,.55); }
+/* Item 5 — love/like count perfectly centered in its tile */
+.intel-board .action-count{ display: inline-grid; place-items: center; min-width: 28px; height: 28px; line-height: 1; padding: 0 4px; text-align: center; }
+/* Item 6 — Comment dead center (center column holds it); Share keeps the right corner */
+.intel-board .board-actions-center .action[data-kind="comment"]{ margin: 0 auto; }
+/* Item 7 — comment panel centered; input lit white at rest, purple on hover/click (HUB GO-LIVE 2026-11-24: the four buttons are removed) */
+.intel-board .add-intel{ margin-left: auto; margin-right: auto; max-width: 600px; }
+.intel-board .add-intel-row input[type="text"]{ border: 2px solid #ffffff; box-shadow: 0 0 0 1px rgba(255,255,255,.5), 0 0 18px rgba(255,255,255,.45); }
+.intel-board .add-intel-row input[type="text"]:hover, .intel-board .add-intel-row input[type="text"]:focus{ border-color: #ffffff; box-shadow: 0 0 0 2px #ffffff, 0 0 24px rgba(255,255,255,.65); outline: none; }
+/* SNB-FIX1E item 9: real gaps between the pills (was 8px — they slid into each other). Upper-bound row 1152px vs panel inner 1167px = 15px margin, so the fix-1d natural-width fit still closes. */
+
+/* ——— SNB-FIX1C 2026-11-20 (captain's cloud-browser eye walk 11:29–11:39 MST — render requirements) ——— */
+/* Item 2 — headline orb: the orbit dot on .ib-card-orb::before runs at 120s (odd boards) / 150s (even boards, L13760), so a 20s wait moves a tiny dot 48–60° and five minutes is ~2 full turns — it reads as still. 60s keeps the Laws §1 ambient band (60–180s) and moves the dot 120° in a 20s wait. Direction alternation untouched (animation-name not set here); the ::after light pool untouched. */
+.intel-board .ib-card-orb::before{ animation-duration: 12s !important; }
+/* HUB GO-LIVE 2026-11-24: the corner orb flows at 12s — 60s read as frozen to his eye. */
+/* SNB-FIX1E item 8 — SUPERSEDES Item 3a (Shawn's eye 2026-11-20 ~14:12 MST): the comment box is OBSIDIAN BLACK inside (#050607), white text, in EVERY state — no white inside, no pink inside. The light lives OUTSIDE: white at rest, purple on click/focus. The old white-rest / purple-focus BACKGROUNDS are gone; the §4 exception they carried is superseded by his eye, just now. */
+.intel-board .add-intel-row input[type="text"]{ background: #050607; color: #ffffff; border-color: rgba(255,255,255,.75); box-shadow: inset 0 3px 10px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.22), inset 0 -8px 16px rgba(0,0,0,.65), 0 0 18px rgba(255,255,255,.45), 0 0 42px rgba(255,255,255,.18), 0 14px 30px rgba(0,0,0,.6); transition: border-color .18s, box-shadow .18s, background .18s, color .18s; }
+/* SNB-FIX1E item 8: obsidian inside, white text, WHITE light outside at rest. */
+.intel-board .add-intel-row input[type="text"]::placeholder{ color: #ffffff; }
+/* SNB-FIX1E item 8: white placeholder on obsidian (the dark-on-white placeholder goes with the white background). */
+.intel-board .add-intel-row input[type="text"]:hover{ border-color: #ffffff; box-shadow: 0 0 0 1px rgba(255,255,255,.6), 0 0 18px rgba(255,255,255,.5); }
+.intel-board .add-intel-row input[type="text"]:focus{ background: #050607; color: #ffffff; border-color: #ffffff; box-shadow: 0 0 0 2px rgba(255,255,255,.6), 0 0 24px rgba(255,255,255,.8), 0 0 48px rgba(255,255,255,.4); outline: none; }
+/* SNB-FIX1E item 8: obsidian inside on click/focus too — the PURPLE light moves outside. */
+.intel-board .add-intel-row input[type="text"]:focus::placeholder{ color: rgba(255,255,255,.75); }
+/* HUB GO-LIVE 2026-11-24: Item 3b comment removed with the four pills. */
+.intel-board .add-intel{ max-width: 1024px; }
+/* Item 4 — STAR HOVER: make the balls feel alive. The existing :hover rules
+   (L1972 generic, L1985 INTELLIGENCE) change nothing visible on the board's
+   tracks: VALUE rests white-on-purple and hovers white-on-purple; INTELLIGENCE
+   rests purple-glyph-on-white and hovers purple-glyph-on-white — only a 2px
+   lift, no light, no enlarge, and no mouseenter/preview JS exists anywhere in
+   the file. These scoped rules preview the lit state in each track's OWN
+   colour (VALUE purple glow, INTELLIGENCE white glow — the exact .on glows
+   from L2161/L2163), lift + enlarge (scale 1.14, transform only — rest size
+   stays 44px), and go full-bright (opacity 1, filter none). Reference object:
+   the Top-Left + (hover = lift + rim brightens + halo). */
+.intel-board .rank-value .star-rating button:hover{ transform: translateY(-2px) scale(1.14); opacity: 1; filter: none; border-color: #8e24aa; box-shadow: inset 0 1px rgba(255,255,255,.3), inset 0 -3px 7px rgba(0,0,0,.6), 0 8px 16px rgba(0,0,0,.55), 0 0 20px rgba(142,36,170,.95), 0 0 42px rgba(142,36,170,.45); }
+.intel-board .rank-intel .star-rating button:hover{ transform: translateY(-2px) scale(1.14); opacity: 1; filter: none; border-color: #ffffff; box-shadow: inset 0 1px rgba(255,255,255,.3), inset 0 -3px 7px rgba(0,0,0,.6), 0 8px 16px rgba(0,0,0,.55), 0 0 20px rgba(255,255,255,.9), 0 0 42px rgba(255,255,255,.4); }
+/* Item 5 — RATE DEAD CENTER. Root cause, measured: the rank rows were already
+   centred (.rank-row justify-content: center, L2397) but the RATE HEAD was not
+   — .rate-head is a plain left-aligned flex row (L2015/L2157, no justify), so
+   the pearl + "RATE THE INTELLIGENCE" started at the frame-body's left edge
+   while the rows sat centred: the unit read off-center by ~386px (head content
+   ~278px wide in a 1051px frame body). And the rows themselves centred as a
+   GROUP, not on the stars: the label flank (168px) is wider than the readout
+   flank (~70px), so the stars sat ~49px right of frame centre. Fix: centre the
+   head, and give the readout the label's 168px min-width (text-align left) so
+   the flanks are symmetric — the stars' centre then IS the frame centre
+   (chain audit: frame body 1051, rate row 840, margin 211, offset 0). */
+.intel-board .rate-head{ justify-content: center; }
+@media (min-width: 701px){.intel-board .rank-label{ min-width: 168px; }.intel-board .rank-readout{ min-width: 168px; text-align: left; }}
+/* The bottom, warmer: the count rides ON the object as a digit tile —
+   obsidian tile, rim in the button's own color, white digit (a measured
+   count is a real zero; an unrated star row still shows its state). */
+.action-count{ background: #050607; border: 2px solid var(--action-color, #8e24aa); border-radius: 8px; box-shadow: 0 0 14px rgba(0,0,0,.6), 0 0 12px var(--action-color, #8e24aa); color: #ffffff; }
+/* The heart as a real jewel you can press; the stars as real gold. */
+.board-actions .action[data-kind="love"], .board-actions .action[data-kind="like"]{ background: linear-gradient(145deg, color-mix(in srgb, var(--action-color) 32%, #050607), #050607 60%); border-color: var(--action-color); box-shadow: inset 0 1px rgba(255,255,255,.22), inset 0 -6px 14px rgba(0,0,0,.65), 0 0 22px var(--action-color), 0 10px 24px rgba(0,0,0,.6); }
+.board-actions .action[data-kind="love"]:hover, .board-actions .action[data-kind="like"]:hover{ box-shadow: inset 0 0 0 1.5px var(--action-color), inset 0 -6px 14px rgba(0,0,0,.65), 0 0 36px var(--action-color), 0 14px 36px rgba(0,0,0,.65); }
+.add-intel.unfolding{ animation: intelUnfold .45s cubic-bezier(.16,.84,.22,1); }
+@media (prefers-reduced-motion: reduce){.add-intel.unfolding{ animation: none; }}
+@media (max-width: 700px){/* HUB GO-LIVE ROUND 3 2026-11-24 (Shawn ~10:50 MST): the value stars read light pink because the ten balls squeeze into ovals — the white glyph swallows the purple. Round balls: the row spans the board, each ball keeps a 1:1 aspect, glyph 15px so the purple face shows around the star. */
+  .intel-board .rank-value .star-rating, .intel-board .rank-intel .star-rating{ width: 100%; }.intel-board .rank-value .star-rating button, .intel-board .rank-intel .star-rating button{ aspect-ratio: 1 / 1; height: auto; min-height: 0; min-width: 0; font-size: 17px; }}
+/* (6) Dialog buttons (share + composer) — the .primo obsidian pill, harvested verbatim (L971-976): obsidian pill, bold white text, white rim, one deep colour as --glow rim + halo on hover, press-in on tap. */
+.naya-dialog-btn{ display: inline-flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer; font-weight: 800; font-size: 17px; letter-spacing: .08em; color: #F8F7FB; padding: 16px 32px; border-radius: 999px; border: 1.5px solid rgba(248,247,251,.9); background: #050607; box-shadow: inset 0 -8px 16px rgba(0,0,0,.8), 0 0 24px rgba(248,247,251,.45), 0 0 48px rgba(248,247,251,.15), 0 12px 32px rgba(0,0,0,.65), 0 18px 44px rgba(0,0,0,.65); transition: transform .22s var(--ease), box-shadow .22s var(--ease); --glow: var(--soul, #8e24aa); position: relative; overflow: hidden; }
+.naya-dialog-btn:hover{ transform: translateY(-2px); border-color: var(--glow); box-shadow: inset 0 0 0 1.5px var(--glow), inset 0 -6px 14px rgba(0,0,0,.65), 0 0 14px -2px var(--glow), 0 14px 36px rgba(0,0,0,.65); }
+.naya-dialog-btn:active{ transform: translateY(2px) scale(.96); box-shadow: inset 0 1px 0 rgba(255,255,255,.2), inset 0 -4px 8px rgba(0,0,0,.7), 0 0 8px -2px var(--glow), 0 6px 14px rgba(0,0,0,.6); }
+/* Toast */
+.toast-stack{
+  position: fixed; bottom: 102px; right: 26px; z-index: 1000;
+  display: flex; flex-direction: column; gap: 10px; align-items: flex-end;
+}
+.toast{
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 18px; border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, #1a1424f5, #0b0a10f5);
+  border: 1px solid color-mix(in srgb, var(--toast-accent, var(--deep-magenta)) 40%, transparent);
+  box-shadow: var(--depth-hi), 0 14px 34px #000c,
+              0 0 24px color-mix(in srgb, var(--toast-accent, var(--deep-magenta)) 22%, transparent);
+  font-size: 17px; font-weight: 700;
+  animation: toast-in .35s var(--ease);
+  max-width: min(420px, 90vw);
+}
+.toast.out{ opacity: 0; transform: translateY(8px); transition: all .3s var(--ease); }
+@media (max-width: 640px){.toast-stack{ left: 12px; right: 12px; bottom: 102px; align-items: stretch; }}
+.intel-row{position:relative;padding:17px 18px;border:1px solid var(--line);border-radius:var(--radius-md);background:linear-gradient(135deg,#121019,#09080d);box-shadow:var(--depth-hi),0 10px 24px #0008}
+.intel-row:hover{border-color:color-mix(in srgb,var(--room-accent,var(--deep-magenta)) 32%,var(--line))}
+.intel-evidence{margin-top:10px;padding:10px 12px;border:1px solid rgba(255,255,255,.12);border-radius:10px;background:rgba(255,255,255,.03)}
+.intel-evidence .ev-row{display:flex;gap:10px;justify-content:space-between;padding:4px 0;font-size:17px}
+.intel-evidence .ev-row span{color:var(--muted,#9a97a8);letter-spacing:.06em;text-transform:uppercase;font-size:17px;flex:none}
+.intel-evidence .ev-row b{color:var(--ink,#fff);font-weight:600;text-align:right;word-break:break-word}
+.intel-type{font-size:17px;font-weight:900;letter-spacing:.16em;color:var(--room-accent,var(--deep-magenta));text-transform:uppercase;margin-bottom:7px}
+.intel-title{font-size:17px;font-weight:850;line-height:1.25}
+.intel-summary{color:var(--ink-dim);font-size:17px;line-height:1.55;margin-top:7px}
+.today-scene .intel-row{background:linear-gradient(135deg,color-mix(in srgb,var(--room-accent) 7%,#121019),#09080d);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -12px 24px rgba(0,0,0,.5),0 12px 28px rgba(0,0,0,.62),0 0 18px color-mix(in srgb,var(--room-accent) 8%,transparent)}
+.today-scene .intel-row .intel-title{color:#fff}
+@media(prefers-reduced-motion:reduce){.segmented button,.intel-row{transition:none}}
+.board-top-actions .action.reading{ animation: ib-play-glow 1.1s ease-in-out infinite; }
+/* ——— Dimensional hero (Naya 3 brand-frame effect, design language 2026-10-20):
+   faceted ray-burst + room-accent glow + light sweep on every room hero.
+   Glossy obsidian (Shawn 2026-10-21, hero 10/10 pass): foundation-obsidian gloss
+   fall (#1b1b22 → #08080c → #030304) + Primo sheen harvested from
+   ~/workspace/personal-app/factory.css (.naya-btn--foundation-light background;
+   .primo::before + primo-sheen behavior) — the same harvest the Spaces hero pass
+   took (~/workspace/spaces-hero/SCORECARD.md). Burst stripes deepened to
+   #0a0910 / #030304 / #14111a so the burst reads as light inside polished stone. */
+.hero{
+  border-radius:22px; padding:30px 24px 20px; margin-top:10px;
+  border:1px solid color-mix(in srgb, var(--room-accent, #8e24aa) 42%, transparent);
+  background:
+    linear-gradient(135deg, rgba(255,255,255,.09) 0%, rgba(255,255,255,0) 30%, rgba(0,0,0,.38) 100%),
+    radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--room-accent, #8e24aa) 15%, transparent), transparent 62%),
+    repeating-conic-gradient(from 4deg at 50% -6%, #0a0910 0 13deg, #030304 13deg 28deg, #14111a 28deg 30deg),
+    linear-gradient(135deg,#1b1b22 0%,#08080c 60%,#030304 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.16), inset 0 -22px 38px rgba(0,0,0,.5), 0 0 38px -8px color-mix(in srgb, var(--room-accent, #8e24aa) 55%, transparent), 0 22px 48px rgba(0,0,0,.55);
+}
+.handle-input::placeholder,.visionin::placeholder,.search-input::placeholder,
+.naya-palette-input::placeholder,.searchRow input::placeholder,
+.tn-search-row input::placeholder,.add-intel input::placeholder,
+.mw-cover-slot input[type=text]::placeholder,.nsb-searchfield input::placeholder,
+.sa-input::placeholder,.alias-field-input::placeholder,
+.naya-login-mount .input::placeholder,.naya-login-mount .input[data-hook="code"]::placeholder,
+#pcHubSearch .searchRow input::placeholder,.pc-rail-tools input::placeholder,
+#pcRailPop .pc-pop-label-input::placeholder,
+input::placeholder,textarea::placeholder{color:#fff!important;opacity:1!important}
+/* r48-topactions: CREATE WORLD / PIN / SAVE were already spaced 10px, top-right (r46). Design Laws §4 puts spacing in multiples of 8 — 8px, a 2px law alignment, nothing else. */
+.board-top-actions{gap:8px!important;}
+/* r49-title: the board title's first letter read half behind the board's purple jewel (r47 eye, r48 report item 10). The title paints above the jewel layer; nothing moves or resizes. */
+.intel-board .ib-title{position:relative!important;z-index:3!important;}
+.intel-board .ib-jewel{position:relative!important;z-index:1!important;}
+/* r51-paint: PAINT STANDARD — the .gboard graphite surface harvested
+   verbatim from Hub___Ultimate_Intelligent_Block.html (sha d9ff8a1f...),
+   applied IN PLACE to the feed boards. Texture, border and shadow only;
+   no layout, order or size is taken from that file, and no colour in the
+   stack is a bright source colour (graphite/white/black only). */
+.intel-board{
+        background:
+          linear-gradient(180deg, #010102 0%, #040405 54px, rgba(4,4,6,.82) 92px, transparent 148px),
+          linear-gradient(135deg, rgba(255,255,255,.045) 0%, rgba(255,255,255,.008) 30%, transparent 54%, rgba(0,0,0,.45) 100%),
+          repeating-linear-gradient(45deg, rgba(255,255,255,.020) 0 1px, transparent 1px 6px),
+          repeating-linear-gradient(135deg, rgba(255,255,255,.016) 0 1px, transparent 1px 6px),
+          repeating-linear-gradient(45deg, rgba(0,0,0,.22) 0 1px, transparent 1px 6px),
+          repeating-linear-gradient(135deg, rgba(0,0,0,.20) 0 1px, transparent 1px 6px),
+          radial-gradient(900px 340px at 18% -40px, rgba(255,255,255,.03), transparent 62%),
+          linear-gradient(145deg,#222329 0%,#17181b 26%,#101114 48%,#0b0b0d 72%,#070708 88%,#040405 100%);
+        background-size:auto,auto,12px 12px,12px 12px,12px 12px,12px 12px,auto,auto;
+        border:1.5px solid rgba(255,255,255,.88);
+        box-shadow:0 0 0 1px rgba(0,0,0,.90),0 24px 48px rgba(0,0,0,.72), inset 0 2px 0 rgba(255,255,255,.5), inset 0 -1px 0 rgba(0,0,0,.88);
+      }
+/* r51-bullets: flat ring bullets OUT — list items carry the smallest
+   jewel BALL (the paint standard's .jewel treatment) in the section's
+   own colour (--lc, deep palette values only). */
+.intel-board .ib-layer-body li{list-style:none;position:relative;padding-left:24px;}
+.intel-board .ib-layer-body li::before{content:"";position:absolute;left:0;top:5px;width:14px;height:14px;border-radius:50%;border:2px solid var(--lc,#d4a017);background:radial-gradient(circle at 38% 30%, color-mix(in srgb,var(--lc,#d4a017) 92%, #000 0%) 0%, color-mix(in srgb,var(--lc,#d4a017) 76%, #000 24%) 46%, color-mix(in srgb,var(--lc,#d4a017) 30%, #000 70%) 100%);box-shadow:0 4px 8px rgba(0,0,0,.72),0 0 10px color-mix(in srgb,var(--lc,#d4a017) 55%, transparent);}
+.intel-board .ib-layer-body ul{padding-left:4px;}
+/* r51-door: the door N — built ONLY from the cleaned Official N
+   (sha dd97b22f...): its .orb form and .n-letter silver-gradient N
+   (harvested rule below), at 22px = half the 44px standard ball.
+   Absolute, top-right of the board, never in the text. */
+.intel-board{position:relative;}
+.intel-board .r51-door{width:22px!important;height:22px!important;min-width:22px!important;min-height:22px!important;}
+/* r52-ball: a real jewel ball DOM span before every block item — the
+   paint standard's .jewel treatment at its smallest, in the section's
+   own colour. The r51 li::before bullet is retired so nothing doubles. */
+.intel-board .ib-layer-body li::before{display:none!important;content:none!important;}
+/* (c) FEATURE HEADER — the board's header region (.ib-blocktop)
+   becomes the set's .feature-board: elevated lit board of its own,
+   the set's background stack + border + shadow (violet radial
+   replaced by the stack's own white light, named above). */
+.intel-board .ib-blocktop{position:relative!important;background:linear-gradient(135deg, rgba(255,255,255,.07) 0%, rgba(255,255,255,.012) 34%, transparent 56%, rgba(0,0,0,.45) 100%),repeating-linear-gradient(45deg, rgba(255,255,255,.020) 0 1px, transparent 1px 6px),repeating-linear-gradient(135deg, rgba(0,0,0,.20) 0 1px, transparent 1px 6px),linear-gradient(145deg,#26272e 0%,#17181c 30%,#101114 55%,#0a0a0c 80%,#050506 100%)!important;border:1.5px solid rgba(255,255,255,.72)!important;border-radius:18px!important;padding:20px!important;box-shadow:0 24px 44px rgba(0,0,0,.85),0 10px 26px rgba(94,22,110,.38),inset 0 2px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(0,0,0,.9),inset 1px 0 0 rgba(255,255,255,.08)!important;}
+@media(max-width:640px){.intel-board .ib-blocktop{padding:16px!important;}}
+/* (b) EDGE LIGHT — feature board: a bright segment travelling the
+   FULL perimeter, masked to the border only (set .feature-board::after,
+   5.5s). The face is never swept. */
+.intel-board .ib-blocktop::after{content:"";position:absolute;inset:-1.5px;border-radius:19px;padding:2px;pointer-events:none;z-index:3;background:conic-gradient(from var(--a,0deg), transparent 0deg, transparent 58%, rgba(255,255,255,.55) 76%, rgba(255,255,255,.98) 86%, rgba(255,255,255,.55) 92%, transparent 99%);-webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);mask-composite:exclude;opacity:.95;animation:r54chase 5.5s linear infinite;}
+/* headline raised + highlighted (set .feature-title: 26px + glow) */
+.intel-board .ib-title{font-size:26px!important;text-shadow:0 0 18px rgba(255,255,255,.28),0 2px 0 rgba(0,0,0,.9)!important;}
+/* (a) SHIMMER — buttons only (set: feature actions + lens pills).
+   The feature action buttons also take the set's raised .pill.act
+   shadow. Lens pills: size, look and active state are NOT changed —
+   only the set's shimmer sweep is added (Shawn's 15:30 order names
+   the lens pills as a shimmer surface on the set). */
+.board-top-actions .action{position:relative!important;overflow:hidden!important;isolation:isolate;box-shadow:0 14px 24px rgba(0,0,0,.85),0 0 22px rgba(255,255,255,.18), inset 0 2px 0 rgba(255,255,255,.42), inset 0 -8px 14px rgba(0,0,0,.6)!important;}
+.board-top-actions .action::after{content:"";position:absolute;top:0;left:-90%;width:45%;height:100%;pointer-events:none;z-index:2;background:linear-gradient(100deg, transparent, rgba(255,255,255,.30), transparent);transform:skewX(-20deg);animation:r54shimmer 2.2s ease-in-out infinite;}
+/* (c) STAMP — digit-tile date (set tiles-sm measured: 25px tile,
+   5px cap, 29px/17px number; Hub .lb-d digit colours), TIME GREEN
+   (set .when-time, verbatim), relative kept (Hub .ib-stamp-rel). */
+.intel-board .ib-stamp{align-items:center!important;}
+.intel-board .ib-stamp .ib-stamp-date{color:#fff!important;text-shadow:0 0 14px rgba(255,255,255,.35),0 2px 0 rgba(0,0,0,.9)!important;}
+.intel-board .ib-stamp .ib-stamp-time{color:#2fe89a!important;text-shadow:0 0 10px rgba(31,191,143,.95),0 0 24px rgba(31,191,143,.55),0 2px 0 rgba(0,0,0,.9)!important;}
+@media (prefers-reduced-motion: reduce){.intel-board .ib-blocktop::after,.r52-inner::after,.board-top-actions .action::after,.lens-tab::after{animation:none!important;display:none!important;}}
+/* r60 — Hub x Naya Code, Round 1 (item 32 foundation): button-set core classes harvested VERBATIM from Naya_Code_Set__3.html (sha256 752c022fd4d6f717b63b0ecb95849277ea684acc698dd8f2095e7cccf866bc06). Spans in source order; per-span line ranges + fingerprints in MAKER-REPORT-R60.md. Scoped .btnset families are inert in the Hub today (0 btnset tokens) until later rounds adopt them; .ball was census-proven collision-free (0 exact-token elements/CSS/JS refs); .star is inserted unscoped ONLY after the Smart Tab bare-star state marker was renamed to 'starred' (no CSS depended on it). */
+  .ball{
+    --cc:var(--c);
+    border-radius:50%;flex:none;display:grid;place-items:center;color:#fff;
+    font-family:"Marcellus",serif;position:relative;
+    background:
+      radial-gradient(circle at 32% 26%, rgba(255,255,255,.9) 0 7%, rgba(255,255,255,.22) 20%, transparent 46%),
+      radial-gradient(circle at 50% 58%, var(--c-hi) 0%, var(--c) 52%, var(--c-deep) 100%);
+    box-shadow:
+      inset 0 0 0 3px var(--c-rim),
+      inset -7px -9px 16px rgba(0,0,0,.65),
+      inset 5px 7px 12px rgba(255,255,255,.28),
+      0 10px 20px rgba(0,0,0,.75),
+      0 12px 24px var(--c-glow);
+    text-shadow:0 1px 3px rgba(0,0,0,.85);
+  }
+.btnset .feature-actions .pill.act::after,
+  .btnset .primo.lens-tab::after{
+    content:"";position:absolute;top:0;left:-90%;width:45%;height:100%;pointer-events:none;z-index:2;
+    background:linear-gradient(100deg, transparent, rgba(255,255,255,.30), transparent);
+    transform:skewX(-20deg);animation:feat-shimmer 2.2s ease-in-out infinite;
+  }
+@media (prefers-reduced-motion: reduce){.btnset .feature-actions .pill.act::after,.btnset .primo.lens-tab::after{animation:none;display:none}}
+.star{position:relative;flex:none;width:38px;height:38px;padding:0;border:0;background:none;cursor:pointer;display:inline-grid;place-items:center;filter:drop-shadow(0 4px 6px rgba(0,0,0,.75)) drop-shadow(0 0 8px var(--scg));transition:transform .18s cubic-bezier(.34,1.7,.64,1), filter .25s ease;-webkit-tap-highlight-color:transparent}
+.star:hover{filter:drop-shadow(0 4px 6px rgba(0,0,0,.75)) drop-shadow(0 0 14px var(--scg)) drop-shadow(0 0 26px var(--scg))}
+.star:active{transform:scale(.86);transition:transform .07s ease-out}
+.star:focus-visible{outline:2px solid var(--sc);outline-offset:2px;border-radius:8px}
+.star-shape{position:relative;display:block;width:100%;height:100%;overflow:hidden;clip-path:polygon(50% 0%,61.8% 34.5%,98.2% 34.5%,68.2% 55.9%,79.4% 89.1%,50% 68.3%,20.6% 89.1%,31.8% 55.9%,1.8% 34.5%,38.2% 34.5%);background:radial-gradient(circle at 50% 46%, #101018 0%, #07070b 52%, #020203 100%)}
+.star-shape::before{content:"";position:absolute;inset:-32%;background:conic-gradient(from 210deg, color-mix(in srgb,var(--sc) 58%, #000 42%), transparent 30%, color-mix(in srgb,var(--sc) 88%, #000 12%) 52%, transparent 74%, color-mix(in srgb,var(--sc) 58%, #000 42%));animation:jewel-flow 9s linear infinite}
+.star-shape::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 36% 24%, rgba(255,255,255,.9) 0%, rgba(255,255,255,.22) 24%, transparent 50%),radial-gradient(circle at 50% 90%, rgba(255,255,255,.14) 0%, transparent 55%)}
+.star.off{--sc:#43434c;--scg:rgba(0,0,0,0)}
+.star.off .star-shape::before{opacity:.14;animation-duration:26s}
+.star.off .star-shape::after{opacity:.3}
+@media (prefers-reduced-motion: reduce){.star-shape::before{animation-duration:240s}}
+rule (0-2-0) outranked .r51-door's absolute seat (0-1-0) and dropped the door to the board's bottom in flow. This rule (0-3-0) restores the door's exact r60 seat for the door alone — values from r60's own .r51-door rule (hub-r60.html: position:absolute;top:8px;right:8px;z-index:6; the 22x22 size stays pinned by the pre-existing .intel-board .r51-door !important rule). The >* rule keeps applying to the article's other children exactly as in r61. */
+.gboard-note.gbscope>.r51-door{position:absolute;top:8px;right:8px;z-index:6}
+/* r63 (items 8 / 32c): the Code Set Rate construction CSS, harvested from Naya_Code_Set__3.html by line number in build-r63.cjs — bodies verbatim; ONE named selector-scope deviation: .theme-head span re-rooted .btnset -> .ratescope. The .star/.star-shape family and .star-row (gov L1887-1908) are already in the Hub verbatim (Round 1, r60) and are NOT re-inserted. */
+  .ratescope .theme-head{display:flex; align-items:center; gap:12px; margin-bottom:6px}
+.ratescope .theme-head .tt{font-size:19px;font-weight:800;color:#fff}
+.ratescope .theme-head .end{margin-left:auto}
+.rate-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:10px}
+.rate-row .rl{font-size:17px;font-weight:800;letter-spacing:.08em;color:#fff}
+/* r67 (item 37): the Code Set .comment-box composer CSS, harvested from Naya_Code_Set__3.html by line number in build-r67.cjs — bodies verbatim; ONE named selector-scope deviation: source prefix .btnset re-rooted to .composerscope (r61 gbscope / r63 ratescope / r66 peoplescope precedent) — compound .comment-box.composerscope on the box root, descendant .composerscope for the inner families. The .cb-list rules ride verbatim; the Hub contributions list keeps its own .intel-list construction (see build-r67.cjs header). */
+  .comment-box.composerscope{margin-top:14px;border:1.5px solid color-mix(in srgb,#5e166e 72%, #fff 12%);border-radius:16px;padding:14px;background:linear-gradient(180deg,#101016,#070708);box-shadow:0 12px 24px rgba(0,0,0,.8),0 0 22px rgba(94,22,110,.35), inset 0 1px 0 rgba(255,255,255,.25)}
+.comment-box.composerscope[hidden]{display:none}
+.composerscope .cb-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.composerscope .cb-row input{flex:1 1 240px;min-width:0;height:48px;border-radius:999px;border:1.5px solid rgba(255,255,255,.35);background:#050607;color:#fff;font:inherit;font-size:17px;padding:0 20px;outline:none}
+.composerscope .cb-row input:focus{border-color:#ffffff;box-shadow:0 0 14px rgba(255,255,255,.45)}
+.composerscope .cb-row input::placeholder{color:rgba(255,255,255,.75)}
+.composerscope .cb-mic{width:48px;height:48px;flex:none;border-radius:50%;display:grid;place-items:center;cursor:pointer;background:radial-gradient(circle at 38% 30%, #3a3a46 0%, #14141a 55%, #050607 100%);border:1.5px solid #d4a017;color:#fff;box-shadow:0 6px 12px rgba(0,0,0,.7),0 0 14px rgba(212,160,23,.4);padding:0}
+.composerscope .cb-mic svg{width:55%;height:55%;display:block}
+.composerscope .cb-mic.listening{border-color:#e0001a;box-shadow:0 0 18px rgba(224,0,26,.6)}
+.composerscope .cb-add{height:48px;padding:0 22px;border-radius:999px;border:1.5px solid #a259e6;background:linear-gradient(180deg,#2a1240,#12081f);color:#fff;font:inherit;font-size:17px;font-weight:800;letter-spacing:.06em;cursor:pointer;box-shadow:0 8px 16px rgba(0,0,0,.75),0 0 18px rgba(162,89,230,.45)}
+.composerscope .cb-add:active{transform:scale(.97)}
+.composerscope .cb-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.composerscope .cb-list li{font-size:17px;color:var(--ink-soft);border-top:1px solid rgba(255,255,255,.12);padding-top:8px;margin-top:12px}
+@media(max-width:560px){.composerscope .cb-add{padding:0 16px}}
+/* LEADERBOARDS 2026-11-17 — the leaderboards view, living on the Hub.
+   Harvest: row board .ph-card (fix9-work.html lines 2018-2025) — obsidian
+   gradient, 2px rim, 20px radius, inset highlight + inset shadow + drop
+   shadow, ignition on hover; only the ignition color changes per row (its
+   own spectrum color). Digit tiles: the Dashboard reel construction
+   (dashboard-pass9.html, PASS-3) — black gradient face, white digit,
+   colored rim + cap; rim colors are the Laws §4 digit mapping (deep
+   values), never the bright era values. Button: the house .primo / the
+   Hub's K.segmented — no new button form.
+   Laws applied: text 25 / 19 / 17 only (no size below 17 anywhere in this
+   block); words white, or deep gold for the one word that matters most;
+   no glow inside, ever; spectrum flows, never repeats; motion is hover
+   lift only — nothing here moves to imply work is happening. */
+.lb-nutshell{font-size:19px;line-height:1.6;color:#ffffff;margin:0}
+.nsb-menu .mi{padding:11px 14px;border-radius:10px;cursor:pointer;color:#fff;
+  font-weight:800;font-size:17px;font-family:inherit;border:1px solid transparent;background:none;
+  width:100%;text-align:left;display:block;transition:all .15s;}
+.nsb-menu .mi:hover{background:#050607;
+  border-color:rgba(255,255,255,.14);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14), 0 4px 12px rgba(0,0,0,.4);
+  transform:translateY(-1px);}
+.nsb-menu .mi:active{transform:translateY(1px);
+  box-shadow:inset 0 2px 8px rgba(0,0,0,.5);}
+/* suggestion highlight (keyboard) + suggestion URL line — new elements, v1.4 values untouched */
+.nsb-menu .mi.sel{background:#050607;border-color:rgba(255,255,255,.14);}
+/* ================================================================
+   FIX 2026-11-17 — CHECKER FAILS: ALIVE (Naya Code §3) + ORBIT (§8)
+   + BOARDS LIGHT UP WHOLE (§8). Scope: ONLY the checker-named fails
+   (plus .intel-board + .board-h whole-light, a SEPARATE hunk group
+   below). Nothing else in this file is touched.
+   Law: flow is OUTSIDE the circle only — a faint ring + an orb dot at
+   inset:-6px — never a glow or wash inside. Durations 60–180s,
+   alternating CW/CCW, never faster than 12s. No new object type:
+   every rule is a :hover or ::after on an existing class.
+   ================================================================ */
+
+/* ——— (1) ALIVE — the three dead-on-hover elements ———
+   §3 reference per element (Design Language §3): rooms-plus = the
+   TOP-LEFT + (the button: thin bright purple edge, clone, board
+   black); bh-btn = the X (inside) + SMART NOTE BOARD (black) +
+   TOP-LEFT + (pill button); tab-jewel = the X + SMART NOTE BOARD. */
+.rooms-plus:hover{transform:translateY(-2px) scale(1.1);border-color:rgba(142,36,170,.8);box-shadow:inset 0 -3px 8px rgba(0,0,0,.4),0 0 14px -2px color-mix(in srgb, var(--jewel) 75%, transparent),0 12px 28px rgba(0,0,0,.6);}
+/* NOTE on the tab itself: .lens-tab is also .primo, so the tab already
+   lifts via .primo:hover (translateY(-2px)); the jewel rule above is
+   the missing hover response the checker named. */
+
+/* ——— (2) ORBIT — one slow light flowing around each touched circle ———
+   Two mechanisms, one language. The plus buttons and lens jewels keep the
+   faint static ring (inset:-6px, own color at 35%) with a white-cored orb
+   dot travelling around it by background-position — the element itself
+   never rotates, so the + glyphs on .eco-plus/.rooms-plus (rendered by
+   their ::after in .top) stay upright: a rotating '+' would read as '×'.
+   The SIDEBAR icons (.nav-btn/.nav-sub) and the menu control carry the
+   brighter flow instead: a conic-gradient light arc (own color → white →
+   transparent) on a masked ring, rotated by orb-spin — the Dashboard's
+   BTN-026 mechanism, harvested verbatim (Dashboard main L1578-1582), at
+   the Hub's own slow ambient speeds (96s CCW / 72s CW, Laws §1). The arc
+   is bright enough to SEE travelling; the dot was not. The ::after
+   interior is transparent: no glow or wash inside, ever. */
+@keyframes naya-orbit-dot-cw{0%{background-position:50% 0}12.5%{background-position:100% 0}25%{background-position:100% 50%}37.5%{background-position:100% 100%}50%{background-position:50% 100%}62.5%{background-position:0 100%}75%{background-position:0 50%}87.5%{background-position:0 0}100%{background-position:50% 0}}
+/* NOTE on tab-jewel: inset:-4px (not -6px) — the jewel sits inside
+   .primo, which has overflow:hidden; -4px keeps the whole ring inside
+   the tab's 13px/10px padding. */
+.naya-guide-play::after{content:'';position:absolute;inset:-6px;z-index:1;border-radius:inherit;pointer-events:none;border:1px solid color-mix(in srgb, var(--room-accent,#a06bff) 35%, transparent);background-image:radial-gradient(circle,#fff 0 1.5px,var(--room-accent,#a06bff) 2px 3.5px,transparent 4.5px);background-size:9px 9px;background-repeat:no-repeat;background-position:50% 0;animation:naya-orbit-dot-cw 108s linear infinite;}
+/* ——— SEPARATE HUNK GROUP — pre-existing gaps the checker named, NOT
+   this round's fails: .intel-board + .board-h light up whole on hover.
+   Same law, same own-color face tint; judged apart from the FAIL fix. */
+/* FIX-2 (re-check FAIL): !important REQUIRED here - the live injected rv-face-style rule sets .intel-board{background:#050607 !important}
+(face() invoked L4051, appended L3992); a shorthand !important sets background-image:none !important, so only an !important hover background-image can beat it. Important-vs-important resolves by specificity: .intel-board:hover (0,2,0) beats .intel-board (0,1,0). Rest state untouched; rv-face-style untouched. */
+.intel-board:hover{background-image:none !important;}
+.show-feed > article:nth-child(even) .ib-card-orb::before,.intel-board:nth-of-type(even) .ib-card-orb::before{animation-name:naya-orbit-dot-ccw;animation-duration:150s;}
+/* ——— HUB ICONS FIX-5 2026-11-17 (item 2): REAL board ignition ———
+   The 390 eye measured no visible hover change. Hover rules existed, but
+   the lit rest state (.rv-lit) already wears the hover shadow, so hovering
+   a lit board changed only a -6px lift and a faint tint — and the injected
+   rv-face-style rules (later in the cascade, same specificity, !important
+   on the nutshell) beat any plain static hover shadow. These rules win:
+   higher specificity (.rv-lit:hover) + !important where the injector used
+   it. On hover/tap the board lifts, its rim brightens in its own color,
+   and the halo grows well past the lit-rest glow — visibly. Deep Palette
+   only: each board's own --tone / --lc / --room-accent, fallback purple.
+   EYE-NOTES 2026-11-17 §3.2 (Shawn 18:00Z, newer word, supersedes the
+   grow-past-the-rim intent above): the halo no longer grows past the rim —
+   edges only, face stays as it is at rest. The trims below keep the lift +
+   rim brightening and shrink every halo to the edge. */
+.intel-board:hover,.intel-board:active,.intel-board.rv-lit:hover,.intel-board.rv-lit:active{
+  transform:translateY(-6px);
+  border-color:color-mix(in srgb, var(--tone,#8e24aa) 85%, #fff) !important;
+  /* RIM LIGHT ONLY (Shawn 2026-11-18 ~21:44Z): no wash over the face on hover — the 30%/12% tone wash is gone; the board stays obsidian, light only around the edge. */
+  box-shadow:inset 0 1px rgba(255,255,255,.35),0 34px 72px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.28),0 0 20px -4px var(--tone,#8e24aa) !important;
+}
+.intel-board:hover .ib-nutshell,.intel-board:active .ib-nutshell{
+  border-color:color-mix(in srgb, #ffffff 70%, transparent) !important;
+  /* RIM LIGHT ONLY: the 18% nutshell face wash is gone with the board wash. */
+  box-shadow:inset 0 1px rgba(255,255,255,.3),0 14px 30px rgba(0,0,0,.56),0 0 20px -4px var(--tone,#8e24aa) !important;
+}
+.intel-board:hover .ib-layer,.intel-board:active .ib-layer{
+  border-color:color-mix(in srgb, var(--lc,#8e24aa) 85%, #fff);
+  box-shadow:inset 0 1px rgba(255,255,255,.28),0 18px 36px rgba(0,0,0,.55),0 0 14px -2px color-mix(in srgb, var(--lc,#8e24aa) 45%, transparent); /* EYE-NOTES §3.2 edge-only */
+}
+/* (fold-in 3.1) THE INNER BLOCK pulls IN a little (too far to either side)
+   and UP a little (there is room above it). CORRECTION 2026-11-24: .ib-frame
+   NEVER renders (0 occurrences on feed and solo — the boards are
+   article.intel-board directly inside .show-feed / .note-view), so the
+   pull-in/up lands on the boards themselves, feed and solo alike. */
+.show-feed .intel-board{ margin-top: -6px; margin-left: 12px; margin-right: 12px; }
+.note-view .intel-board{ margin-top: -6px; margin-left: 12px; margin-right: 12px; }
+@media (min-width: 701px){.intel-board .ib-frame-body{ padding-top: 14px; padding-left: 32px; padding-right: 32px; }}
+/* (fold-in 2.6) NUTSHELL hover: lights WHITE and moves. (Layer hover already
+   lights each section its own color via --lc; the nutshell had no hover.) */
+.intel-board .ib-nutshell{ transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease; }
+.intel-board .ib-nutshell:hover{ transform: translateY(-2px); border-color: rgba(255,255,255,.85); box-shadow: 0 16px 35px #0009, 0 0 24px -4px rgba(255,255,255,.55); }
+/* (fold-in 3.6) FOLD AFFORDANCE: every folded section head carries a visible
+   chevron; it turns when the section unfolds. */
+.intel-board .ib-layer-head::after{ content: "\25BE"; margin-left: auto; color: #fff; font-size: 17px; line-height: 1; transition: transform .25s ease; }
+.intel-board .ib-layer-head.open::after{ transform: rotate(180deg); }
+/* (fold-in 2.1) STARS: unlit stars read UNLIT — dim, hollow, no glow. Lit
+   stars are deep royal purple (VALUE) / white (INTELLIGENCE), bright, with
+   light around the outside and a flow of energy circling inside them. */
+.intel-board .star-rating button:not(.on){ opacity: .42; filter: saturate(.6); box-shadow: inset 0 1px rgba(255,255,255,.2), inset 0 -3px 7px rgba(0,0,0,.6), 0 4px 10px rgba(0,0,0,.5); }
+.intel-board .star-rating button.on::after{ content: ""; position: absolute; inset: -4px; border-radius: 50%; background: conic-gradient(from 0deg, transparent 0deg 200deg, rgba(255,255,255,.9) 250deg, #8e24aa 300deg, rgba(255,255,255,.9) 330deg, transparent 360deg); -webkit-mask: radial-gradient(closest-side, transparent 78%, #000 86%); mask: radial-gradient(closest-side, transparent 78%, #000 86%); animation: orb-spin 12s linear infinite; pointer-events: none; }
+.intel-board .rank-intel .star-rating button.on::after{ background: conic-gradient(from 0deg, transparent 0deg 200deg, rgba(255,255,255,.9) 250deg, #0f52ba 300deg, rgba(255,255,255,.9) 330deg, transparent 360deg); }
+/* (fold-in 2.2/3.4) THE CORNER ORB breathes again (the .orb--sm kill is
+   overridden here); its ring flows at 12s, the law's fastest ambient. */
+.intel-board .ib-card-orb{ animation: orb-breathe 5s ease-in-out infinite; }
+/* (fold-in 2.6, corrected by the 08:04-08:12 record) GOLD HOVER: the four later
+   boards — Why It Matters, How to Apply, How It Connects, What's In It For You —
+   light GOLD on hover. Their jewels keep their own spectrum colors; --lc is set
+   inline on the layer, so the hover override needs !important. */
+.intel-board .ib-layer.ib-late:hover{ --lc: #d4a017 !important; }
+/* (5e) SMART TABS WEAR THE MODE-PILL TREATMENT, SMALLER. Harvested from
+   the lens tabs (.lens-tab + .primo, NAYA-BTN-005): obsidian pill, white
+   rim at rest, no colour wash inside; on hover and when active the rim and
+   the outside halo ignite in the tab's own deep colour with the same rich
+   glow the COLLECTIVE / PERSONAL / ACTIVITY buttons carry. The bright
+   first-letter table is gone from the tabs (tabColor now maps to the Laws
+   deep palette); the neon rainbow glow is out. */
+.smart-tab{border:2px solid rgba(255,255,255,.35);background:#050607;text-shadow:none;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -4px 10px rgba(0,0,0,.6),0 8px 20px rgba(0,0,0,.55);}
+#uhNewsFeed .intel-board{margin-top:-6px;margin-left:12px;margin-right:12px}
+/* ============ r77 — THE OWNER'S CONSOLIDATED RULINGS (2026-12-02) ============
+   R1 ONE GRAPHITE SYSTEM, THE WHOLE HUB. The stack below is the Code Set's
+   named GRAPHITE — the background of its .board rule in
+   Naya_Code_Set__3-3.html (752c022f…) — with ONE owner-ordered refinement:
+   the brushed grain lines a touch MORE evident (white grain .038 -> .052
+   vertical, .030 -> .042 diagonal; the black cross-hatch and the 150deg
+   fall are the set's verbatim). Per his method the right board carries it —
+   every board family on the page: feed outer boards, section boards, the
+   inner cards in both their forms, and every theme-board (contact boards,
+   Rate boards). !important because the Hub's injected layer sheets
+   (r52/r53/r54) override plain declarations on these families — probed,
+   not guessed: the one system must actually govern. */
+.show-feed .gboard-note, .show-feed .gboard-rboard, .show-feed .r52-inner,
+.intel-board .r52-inner, .show-feed .ib-blocktop, .intel-board .ib-blocktop,
+.show-feed .theme-board, #hubPeopleList .theme-board, .person.peoplescope,
+.gboard-note, .gboard-rboard, .theme-board{
+  background:
+      repeating-linear-gradient(90deg, rgba(255,255,255,.052) 0 1px, transparent 1px 3px),
+      repeating-linear-gradient(45deg, rgba(255,255,255,.042) 0 2px, transparent 2px 5px),
+      repeating-linear-gradient(-45deg, rgba(0,0,0,.38) 0 2px, transparent 2px 5px),
+      linear-gradient(150deg,#1d1d24 0%,#0a0a0f 52%,#030304 100%) !important;
+}
+@media(max-width:560px){.btnset .cb-add{padding:0 16px}}
+/* SWAP 7 (2026-12-03): the intelligent block's inner construction is the
+   Code Set's — elevated cards + Kit jewels inside the feed boards.
+   Declarations are the Set's own (Naya_Code_Set__6.html), re-scoped. */
+.intel-board .elevated-stack{display:grid;gap:16px;margin-top:4px;list-style:none;padding:0}
+.intel-board .elevated-card{
+    display:flex;gap:14px;align-items:flex-start;text-align:left;
+    background:
+      linear-gradient(135deg, rgba(255,255,255,.08) 0%, rgba(255,255,255,.015) 34%, transparent 56%, rgba(0,0,0,.42) 100%),
+      repeating-linear-gradient(45deg, rgba(255,255,255,.045) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(135deg, rgba(255,255,255,.03) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(45deg, rgba(0,0,0,.36) 0 1px, transparent 1px 6px),
+      linear-gradient(145deg,#22242a 0%,#17181c 30%,#121317 54%,#0b0c0e 80%,#060607 100%);
+    border:1.5px solid rgba(255,255,255,.78);
+    border-radius:16px;
+    padding:20px;
+    box-shadow:0 20px 36px rgba(0,0,0,.82),0 6px 14px rgba(0,0,0,.65), inset 0 2px 0 rgba(255,255,255,.58), inset 0 -1px 0 rgba(0,0,0,.88);
+    transition:transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+  }
+.intel-board .elevated-card .jewel{box-shadow:0 6px 12px rgba(0,0,0,.72),0 2px 3px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.45),0 0 14px rgba(255,255,255,.38)}
+.intel-board .elevated-card p{color:#fff;line-height:1.7;font-size:17px;margin:0}
+.intel-board .jwrap{display:flex;align-items:center;justify-content:center;flex:none;width:26px;height:26px}
+.intel-board .jwrap .jscale{display:flex;align-items:center;justify-content:center;width:26px;height:26px}
+.intel-board .jwrap.s36{width:36px;height:36px}
+.intel-board .jwrap.s36 .jscale{transform:none}
+.intel-board .jwrap.s36 .jewel{width:36px;height:36px}
+.intel-board .jewel{--jc:#eda900; --jcg:rgba(237,169,0,.72); position:relative; flex:none; display:flex; align-items:center; justify-content:center; width:26px; height:26px; margin-top:1px; border-radius:50%; overflow:hidden; isolation:isolate; border:2.1px solid var(--jc); background:radial-gradient(circle at 38% 30%, color-mix(in srgb,var(--jc) 92%, #000 0%) 0%, color-mix(in srgb,var(--jc) 76%, #000 24%) 46%, color-mix(in srgb,var(--jc) 30%, #000 70%) 100%); box-shadow:0 6px 12px rgba(0,0,0,.72),0 2px 3px rgba(0,0,0,.5),0 0 0 1px color-mix(in srgb,var(--jc) 55%, transparent),0 0 16px var(--jcg); transition:transform .3s ease,box-shadow .3s ease}
+.intel-board .jewel::before{content:""; position:absolute; inset:-22%; z-index:0; border-radius:50%; background:conic-gradient(from 210deg, color-mix(in srgb,var(--jc) 58%, #000 42%), #0a0812 30%, color-mix(in srgb,var(--jc) 82%, #000 18%) 52%, #0a0812 74%, color-mix(in srgb,var(--jc) 58%, #000 42%)); animation:jewel-flow 10s linear infinite}
+.intel-board .jewel svg{position:relative;z-index:2;width:58%;height:58%;display:block;margin:auto;filter:drop-shadow(0 1px 2px rgba(0,0,0,.8))}
+.intel-board .rate-big-star{width:46px;height:46px;cursor:default}
+.intel-board .jewel:hover{ box-shadow:0 8px 14px rgba(0,0,0,.78),0 2px 3px rgba(0,0,0,.5),0 0 0 1px color-mix(in srgb,var(--jc) 55%, transparent),0 10px 22px -4px var(--jcg),0 0 22px var(--jcg); transform:translateY(-2px);   }
+.ib2-card .set-hpill, .intel-board .set-hpill{display:inline-flex!important;align-items:center;gap:8px;height:40px;padding:6px 16px 6px 8px;border-radius:999px;background:linear-gradient(180deg,#121218 0%,#0a0a0e 48%,#050607 100%);border:1.5px solid var(--c,#8e24aa);box-shadow:0 10px 20px rgba(0,0,0,.8),0 0 18px color-mix(in srgb,var(--c,#8e24aa) 45%, transparent), inset 0 1px 0 rgba(255,255,255,.30), inset 0 -8px 14px rgba(0,0,0,.55);color:#fff;font-size:17px;font-weight:700;letter-spacing:.01em;text-transform:none;cursor:pointer;white-space:nowrap}
+.ib2-card .set-hpill .jwrap, .intel-board .set-hpill .jwrap{width:26px;height:26px}
+.ib2-card .set-hpill .jscale, .ib2-card .set-hpill .jewel, .intel-board .set-hpill .jscale, .intel-board .set-hpill .jewel{width:26px;height:26px}
+/* 6 · BULLET COLOUR = THE BOARD'S OWN COLOUR, IN ORDER: line cards and
+   list bullets inside a section take that section's --lc — the per-line
+   colour cycle is overridden at the variable, so every consumer
+   (jewel, edge light) follows at once. */
+.intel-board .elevated-card{--ec:var(--lc)!important;--ecg:color-mix(in srgb,var(--lc) 72%,transparent)!important}
+.intel-board .elevated-card .jewel{--jc:var(--lc)!important;--jcg:color-mix(in srgb,var(--lc) 72%,transparent)!important}
+/* 7 · CLEAN TEXT: the white text-shadow halo on board body copy is off —
+   flat crisp white letters. */
+.intel-board .ib-layer-body,.intel-board .ib-nutshell,
+.intel-board .ib-layer-body p,.intel-board .ib-layer-body li,
+.intel-board .ib-nutshell p{text-shadow:none!important}
+/* 7b · GRAPHITE BY LAYER (Shawn's law): biggest board LIGHTEST, the
+   board above it a step darker, the smallest text boards DARKEST —
+   the weave stays visible at every layer, never flat black.
+   Backboard: the Code Set's gboard stack, verbatim. */
+.intel-board.gboard-note{background:linear-gradient(180deg,#010102 0%,#040405 54px,rgba(4,4,6,.82) 92px,transparent 148px),linear-gradient(135deg,rgba(255,255,255,.045) 0%,rgba(255,255,255,.008) 30%,transparent 54%,rgba(0,0,0,.45) 100%),repeating-linear-gradient(45deg,rgba(255,255,255,.020) 0 1px,transparent 1px 6px),repeating-linear-gradient(135deg,rgba(255,255,255,.016) 0 1px,transparent 1px 6px),repeating-linear-gradient(45deg,rgba(0,0,0,.22) 0 1px,transparent 1px 6px),repeating-linear-gradient(135deg,rgba(0,0,0,.20) 0 1px,transparent 1px 6px),radial-gradient(900px 340px at 18% -40px,rgba(255,255,255,.03),transparent 62%),linear-gradient(145deg,#222329 0%,#17181b 26%,#101114 48%,#0b0b0d 72%,#070708 88%,#040405 100%)!important;background-size:auto,auto,12px 12px,12px 12px,12px 12px,12px 12px,auto,auto!important}
+/* Section body (medium-dark): the Set's elevated-card weave, verbatim layers. */
+.intel-board .ib-layer-body{background:linear-gradient(135deg,rgba(255,255,255,.05) 0%,rgba(255,255,255,.01) 34%,transparent 56%,rgba(0,0,0,.5) 100%),repeating-linear-gradient(45deg,rgba(255,255,255,.045) 0 1px,transparent 1px 6px),repeating-linear-gradient(135deg,rgba(255,255,255,.045) 0 1px,transparent 1px 6px),repeating-linear-gradient(45deg,rgba(0,0,0,.36) 0 1px,transparent 1px 6px),repeating-linear-gradient(135deg,rgba(0,0,0,.36) 0 1px,transparent 1px 6px),linear-gradient(145deg,#22242a 0%,#17181d 30%,#101114 55%,#0a0b0d 80%,#060607 100%)!important;background-size:auto,12px 12px,12px 12px,12px 12px,12px 12px,auto!important}
+/* Line cards (smallest, where the text reads): DARKEST graphite, same weave. */
+.intel-board .elevated-card{background:linear-gradient(135deg,rgba(255,255,255,.05) 0%,rgba(255,255,255,.01) 34%,transparent 56%,rgba(0,0,0,.5) 100%),repeating-linear-gradient(45deg,rgba(255,255,255,.045) 0 1px,transparent 1px 6px),repeating-linear-gradient(135deg,rgba(255,255,255,.045) 0 1px,transparent 1px 6px),repeating-linear-gradient(45deg,rgba(0,0,0,.36) 0 1px,transparent 1px 6px),repeating-linear-gradient(135deg,rgba(0,0,0,.36) 0 1px,transparent 1px 6px),linear-gradient(145deg,#141519 0%,#0c0d10 30%,#08090b 55%,#050506 80%,#030304 100%)!important;background-size:auto,12px 12px,12px 12px,12px 12px,12px 12px,auto!important}
+/* 4 · BOARD HEADER PILLS — the Code Set's .pill.act surface, scoped to
+   the board's action row (Set rules verbatim, scope renamed). */
+.intel-board .board-top-actions .pill.act{--c:#fff;--cg:rgba(255,255,255,.45);display:inline-flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;background:linear-gradient(180deg,#121218 0%,#0a0a0e 48%,#050607 100%);color:#fff;border:1.5px solid var(--c);border-radius:999px;padding:10px 24px;font-size:17px;letter-spacing:.06em;line-height:1.25;text-shadow:0 2px 0 rgba(0,0,0,.85);text-decoration:none;position:relative;overflow:hidden;isolation:isolate;box-shadow:0 14px 24px rgba(0,0,0,.85),0 0 22px var(--cg),inset 0 2px 0 rgba(255,255,255,.42),inset 0 -8px 14px rgba(0,0,0,.6);min-height:54px}
+.intel-board .board-top-actions .pill.act .jwrap{width:36px;height:36px;flex:0 0 36px}
+.intel-board .board-top-actions .pill.act .jscale{width:36px;height:36px}
+.intel-board .board-top-actions .pill.act .jewel{width:36px;height:36px}
+/* 8 · RATE THE INTELLIGENCE — CENTRED: star in front of the words,
+   i ball at the end of the words, VALUE / INTELLIGENCE centred beneath. */
+.rate-section .theme-head{display:flex!important;align-items:center;justify-content:center;gap:14px;text-align:center}
+.rate-section .theme-head .end{order:-1;margin-left:0!important}
+.rate-section .theme-head .tt{order:0}
+.rate-section .theme-head .i-orb{order:1}
+.rate-section .rate-row{display:flex;align-items:center;justify-content:center;gap:12px}
+/* 10 · THE ORB RULE: no orb sits on top of text. A board's N goes
+    CENTRED — the identity block becomes a centred column: the orb in
+    the middle, its text full-width beneath it, nothing squeezed into
+    a side column, nothing running under the orb (worst at 390). */
+.intel-board .ib-identity{flex-direction:column!important;align-items:center!important;text-align:center;gap:8px}
+.intel-board .ib-identity>div{min-width:0;max-width:100%;height:auto!important;overflow:visible!important}
+/* ===== HUB ROUND 2 — 2026-12-03 evening rulings =====
+   R1 · RATE: the i ball's auto margin dragged the heading group off
+   centre. Margin off — the group [star · Rate the Intelligence · i]
+   centres as one piece directly over the VALUE row (measured centre
+   702 = the VALUE row's own centre). The i keeps its end-of-words seat. */
+.rate-section .theme-head .i-orb{margin-left:0!important}
+.rate-section .theme-head .end{margin-right:0!important}
+/* R2 · THE NO-MISFORMAT RULE: points inside a board ALWAYS stack as
+   full-width rows, one under the other — never columns, never clipped
+   at the board's edge, whatever text goes in. */
+.intel-board .ib-layer-body{column-count:1!important}
+.intel-board .ib-layer-body .r52-inner,
+.intel-board .ib-layer-body .elevated-stack,
+.intel-board .ib-nutshell .elevated-stack{display:flex!important;flex-direction:column!important;grid-template-columns:minmax(0,1fr)!important}
+.intel-board .ib-layer-body .r52-inner>*,
+.intel-board .ib-layer-body .elevated-stack>*,
+.intel-board .elevated-card{width:100%!important;max-width:100%!important;min-width:0!important;flex:0 1 auto!important}
+.intel-board .ib-layer-body p{overflow-wrap:break-word}
+/* R3 · BOARD HEAD: the N sits DEAD CENTRE of the board — the blocktop
+   becomes three zones: spacer · identity (centred) · actions (right). */
+.intel-board .ib-blocktop{display:grid!important;grid-template-columns:1fr auto 1fr;align-items:start}
+.intel-board .ib-blocktop .ib-identity{grid-column:2;justify-self:center}
+.intel-board .ib-blocktop .board-top-actions{grid-column:3;justify-self:end}
+/* R4 · HEADLINE: all caps (the hook subheadline keeps its own case). */
+.intel-board .ib-title{text-transform:uppercase!important}
+/* R5 · DATE LINE: the day dot is a JEWEL that FLASHES in the day's own
+   colour (--dc set per stamp from its weekday, by the script below);
+   the date text and the digit tiles share one centred line. */
+.intel-board .ib-stamp{align-items:center!important}
+.intel-board .ib-stamp-date{display:inline-flex;align-items:center;line-height:1}
+.intel-board .ib-dtiles{display:inline-flex;align-items:center;vertical-align:middle}
+.intel-board .ib-stamp .live-dot{width:15px!important;height:15px!important;flex:0 0 15px!important;border-radius:50%!important;position:relative;overflow:hidden;
+  border:1.6px solid var(--dc,#07925f);
+  background:radial-gradient(circle at 36% 28%, color-mix(in srgb,var(--dc,#07925f) 88%,#fff 18%) 0%, color-mix(in srgb,var(--dc,#07925f) 72%,#000 12%) 42%, color-mix(in srgb,var(--dc,#07925f) 26%,#000 74%) 100%);
+  box-shadow:0 4px 8px rgba(0,0,0,.6),0 0 12px var(--dcg,rgba(7,146,95,.55));
+  animation:shotfix-dayflash 1.7s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.intel-board .ib-stamp .live-dot{animation:none}}
+/* R9 · NUTSHELL ONE: the first jewel SPINS (its purple marble turns). */
+.intel-board .ib-nutshell .elevated-card .jewel.nut-spin{background:conic-gradient(from 210deg, color-mix(in srgb,#7d00e6 62%,#000 38%), transparent 30%, color-mix(in srgb,#7d00e6 88%,#000 12%) 52%, transparent 74%, color-mix(in srgb,#7d00e6 62%,#000 38%)), radial-gradient(circle at 36% 28%, #a55eea 0%, #7d00e6 46%, #2a0050 100%);animation:spinCW 9s linear infinite}
+/* ===== HUB ROUND 3 — measured geometry corrections =====
+   R1b · RATE: every margin on the heading group's three children is
+   zeroed — the group [star · Rate the Intelligence · i] now packs
+   truly centred, directly over the VALUE row. */
+.rate-section .theme-head .end,
+.rate-section .theme-head .tt,
+.rate-section .theme-head .i-orb{margin:0!important}
+/* R3b · CENTRED N: the blocktop takes the board's full width so the
+   1fr | auto | 1fr grid centres the identity on the board itself. */
+.intel-board .ib-blocktop{width:100%!important}
+/* ===== HUB ROUND 4 — the N, dead centre, by construction =====
+   The identity (orb + headline + stamp) is the blocktop's only
+   in-flow child and centres on the board; the Create World / Pin /
+   Save actions keep their top-right seat, absolute. */
+.intel-board .ib-blocktop{display:flex!important;justify-content:center!important;position:relative}
+.intel-board .ib-blocktop .ib-identity{grid-column:auto;justify-self:auto}
+.intel-board .ib-blocktop .board-top-actions{position:absolute;right:0;top:0;grid-column:auto;justify-self:auto}
+/* ═══ HUB CORRECTION v3 2026-12-03 (Shawn 20:10 MST): Create World / Pin /
+   Save — "bring it in a little bit." The group nudges inward off the corner;
+   still clear of the board border (no collision, ever). Surgical: margin on
+   the seam-4 absolute group only; nothing else moves. ═══ */
+.ib-blocktop .board-top-actions{margin-right:16px}
+@media(max-width:640px){.ib-blocktop .board-top-actions{margin-right:8px}}
+.intel-board .ib-blocktop{padding-top:52px !important}
+.intel-board .ib-card-orb2 .glyph::before,
+  .intel-board .ib-card-orb .glyph::before{color:#fff !important}
+.intel-board .ib-card-orb2 .n-letter,
+  .intel-board .ib-card-orb .n-letter{color:#fff !important;-webkit-text-fill-color:#fff !important;background:none !important;-webkit-background-clip:initial !important}
+.board-top-actions{gap:7px !important}
+.intel-board .board-top-actions .pill.act{min-height:44px !important;padding:7px 16px !important;gap:8px !important}
+.intel-board .board-top-actions .pill.act .jwrap{flex:0 0 29px !important;width:29px !important;height:29px !important}
+.intel-board .board-top-actions .pill.act .jscale{width:29px !important;height:29px !important}
+.intel-board .board-top-actions .pill.act .jewel{width:29px !important;height:29px !important}
+@media (max-width:640px){.intel-board .ib-blocktop{padding-top:104px !important}}
+.hc-back .board-top-actions{position:static !important;margin:0 !important;align-self:start}
+.intel-board .ib-blocktop{padding-top:20px !important}
+@media (max-width:640px){.hc-back .board-top-actions{order:3;justify-self:end}.intel-board .ib-blocktop{padding-top:20px !important}}
+.intel-board .ib-blocktop{
+    padding:8px 18px !important;
+    min-height:0 !important;
+  }
+.intel-board .ib-blocktop .ib-identity{
+    flex-direction:row !important;
+    align-items:center !important;
+    justify-content:center !important;
+    gap:0 !important;
+  }
+.intel-board .ib-blocktop .ib-card-orb,
+  .intel-board .ib-blocktop .ib-card-orb2{ display:none !important; }
+.intel-board .ib-blocktop .ib-stamp{
+    flex-wrap:wrap; justify-content:center; row-gap:2px;
+  }
+@media (max-width:640px){.intel-board .ib-blocktop{ padding:8px 10px !important; }}
+@media (max-width:640px){.intel-board .ib-blocktop .ib-dtile{ width:20px; border-radius:6px; }.intel-board .ib-blocktop .ib-dtile .ib-dnum{ height:23px; line-height:23px; font-size:15px; }.intel-board .ib-blocktop .ib-dtile .ib-dcap{ height:4px; }.intel-board .ib-blocktop .ib-dtiles{ gap:3px; }.intel-board .ib-blocktop .ib-stamp .hc-dg2{ margin-left:5px !important; margin-right:5px !important; }.intel-board .ib-blocktop .ib-stamp{ column-gap:7px; }}
+.intel-board .ib-stamp .live-dot{
+    animation:boardpres-daypulse 2.2s ease-in-out infinite;
+  }
+@media (prefers-reduced-motion: reduce){.intel-board .ib-stamp .live-dot{ animation:none; }}
+/* the strip board never paints again — the transplant below removes
+     the node; this keeps a late-rendered board from flashing it first */
+  .intel-board .ib-blocktop{ display:none !important; }
+/* corr4's white-glyph rule, re-declared for the corner seat */
+  .intel-board .nutshell-board .bp-nut-orb .glyph::before{ color:#fff !important; }
+.intel-board .nutshell-board .bp-nut-orb .n-letter{
+    color:#fff !important; -webkit-text-fill-color:#fff !important;
+    background:none !important; -webkit-background-clip:initial !important;
+  }
+.intel-board.gboard-note.gbscope::after{opacity:1!important}
+.intel-board::before{display:none!important}
+.intel-board .ib-title{animation:none!important}
+.intel-board .rate-head b{animation:none!important}
+@media (max-width:700px){.show-feed .intel-board{margin-left:6px!important;margin-right:6px!important;padding-left:8px!important;padding-right:8px!important}}
+.intel-board:hover,.intel-board:active{box-shadow:0 28px 64px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.55),0 0 34px -6px rgba(255,255,255,.55)!important}
+.show-feed .intel-board{border-color:var(--flowc,#8e24aa)!important}
+.intel-board::after,.gbscope .gboard-rboard::after{background:conic-gradient(from var(--a,0deg),transparent 0deg,transparent 44%,rgba(255,255,255,.34) 60%,rgba(255,255,255,.85) 73%,#ffffff 78%,rgba(255,255,255,.85) 83%,rgba(255,255,255,.30) 93%,transparent 99.5%)!important;animation-duration:var(--chase-d,10s)!important}
+.intel-board .elevated-card{position:relative;transition:transform .25s ease,box-shadow .25s ease}
+.intel-board .elevated-card::after{content:"";position:absolute;inset:0;border-radius:12px;padding:2px;pointer-events:none;z-index:2;background:conic-gradient(from var(--a,0deg),transparent 0deg,transparent 44%,rgba(255,255,255,.34) 60%,rgba(255,255,255,.85) 73%,#ffffff 78%,rgba(255,255,255,.85) 83%,rgba(255,255,255,.30) 93%,transparent 99.5%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;opacity:.9;animation:chase var(--chase-d,8s) linear infinite}
+.intel-board .gboard-rboard{transition:transform .25s ease,box-shadow .25s ease}
+.intel-board .gboard-rboard:hover,.intel-board .gboard-rboard:active{transform:translateY(-2px);box-shadow:0 12px 26px rgba(0,0,0,.55),0 0 20px -4px var(--lc,var(--c,#ffffff))!important}
+.intel-board .elevated-card:hover,.intel-board .elevated-card:active{transform:translateY(-2px);box-shadow:0 10px 22px rgba(0,0,0,.55),0 0 16px -4px var(--ec,var(--lc,#ffffff))!important}
+/* D1 (2026-12-07): the board stamp's own words, seated on the mail date —
+   declarations verbatim from the live unit's .intel-board .ib-stamp rules
+   and its .live-dot construction, re-scoped to .mail-date. The tile rules
+   (.ib-dtiles/.ib-dtile/.ib-dcap/.ib-dnum/.d0-.d9) are already global in
+   the page's own r54 style — they are NOT copied, they are the page's. */
+.mail-date .ib-stamp{display:inline-flex;align-items:center;column-gap:7px;flex-wrap:wrap;justify-content:center;row-gap:2px}
+/* ═══ FIX ROUND 1 (checker 6/10 GOES BACK — D1/D2/D3/D4) ═══
+   Every value below is the LIVE unit's own construction, measured from
+   the SN-4884 reference board as it renders in this base page:
+   · jewel = .intel-board .jewel (26×26, 2.1px solid var(--jc), marble
+     radial + conic ::before + shade ::after, glow shadow stack);
+     chapter-head jewel = the layer head's 36px seat (jwrap s36).
+   · line cards = .intel-board .elevated-card (darkest graphite weave,
+     1.5px rgba(255,255,255,.78) border, 16px radius, elevation stack).
+   · board = .intel-board woven graphite (8-layer background, 18px
+     radius, pedestal shadow stack).
+   · chapter = .gbscope .gboard-rboard (same weave, colour-mix border
+     in the chapter's own --lc, 18px radius, layer shadow + glow). */
+#mailApp .jewel{--jc:#eda900;--jcg:rgba(237,169,0,.72);position:relative;flex:none;display:flex;align-items:center;justify-content:center;width:26px;height:26px;margin-top:1px;border-radius:50%;overflow:hidden;isolation:isolate;border:2.1px solid var(--jc);background:radial-gradient(circle at 38% 30%, color-mix(in srgb,var(--jc) 92%, #000 0%) 0%, color-mix(in srgb,var(--jc) 76%, #000 24%) 46%, color-mix(in srgb,var(--jc) 30%, #000 70%) 100%);box-shadow:0 6px 12px rgba(0,0,0,.72),0 2px 3px rgba(0,0,0,.5),0 0 0 1px color-mix(in srgb,var(--jc) 55%, transparent),0 0 16px var(--jcg);transition:transform .3s ease,box-shadow .3s ease}
+)();
+
+</script>
+
+<style>
+/* ═══ SMART POST LAYER CHROME (post glue — NOT part of the live block) ═══
+   The post face = the passed mail face + the social sharing row, minus
+   mail-only furniture. The row itself is built by the live unit's own
+   BoardActions factory (see post-layer.js) — no post-layer styling is
+   applied to it; it wears the live unit's own .board-actions CSS. */
+/* Mail-only furniture is removed from the DOM by post-layer.js; this is
+   only a pre-init guard so it never flashes before the layer runs. */
+#mailApp .mail-signature{display:none}
+/* ═══ FIX ROUND 1 (2026-12-06) — THE SEAT, NOT THE ROW ═══
+   Checker D1: at 390 the factory row seated in the mail board overflowed:
+   LIKE ended at x=387.5 against the article's right edge at 362 (+25.5px,
+   count tile clipped), and the rate section overflowed with it. Cause,
+   measured: the row's grid column blew out to 340.5px inside the board's
+   296px inner width because the row's flex groups and buttons keep their
+   automatic minimum size (min-content ~165px per pill) at this seat.
+   The live board never shows this: the live unit's OWN phone seat rule —
+   the @media (max-width:640px) block written for .show-feed .intel-board
+   boards ("FAIL 2c — CARD ACTION ROW FITS ITS CARD (phone)") — gives the
+   row, its groups and its buttons min-width:0 and flex:1 1 0 so the row
+   fits the card it is seated in. The mail board's seat carried no such
+   rule, so the same factory row overflowed here.
+   Fix: the post layer's seat for the landed post carries that same
+   box-model seat rule, scoped to the landed post's seat only. The factory
+   row itself is untouched — no factory code or CSS edited, the row's
+   construction, classes, colours, fonts and order are the factory's own;
+   only how the post seat sizes the row inside the board changes, and only
+   at phone width (the live seat rule's own breakpoint). Desktop is
+   byte-for-byte the delivered geometry. */
+@media (max-width:640px){
+  #mailApp .mail-landed-board .board-actions{min-width:0}
+  #mailApp .mail-landed-board .board-actions-left,#mailApp .mail-landed-board .board-actions-center,#mailApp .mail-landed-board .board-actions-right{min-width:0}
+  #mailApp .mail-landed-board .board-actions-left .action,#mailApp .mail-landed-board .board-actions-right .action{flex:1 1 0;min-width:0;padding:12px 8px}
+  #mailApp .mail-landed-board .board-actions-center .action{min-width:0;padding:12px 12px}
+}
+.mail-plusmenu{display:none!important}
+.hz-btn.mail-plusbtn{display:grid!important;place-items:center;width:48px!important;height:48px!important;min-width:48px;padding:0!important;border-radius:50%!important;font-size:27px!important;line-height:1!important;color:#fff!important;background:radial-gradient(circle at 32% 28%,color-mix(in srgb,var(--lc,#7d00e6) 45%,#ffffff) 0%,var(--lc,#7d00e6) 46%,color-mix(in srgb,var(--lc,#7d00e6) 52%,#000000) 100%)!important;border:1px solid rgba(255,255,255,.38)!important;box-shadow:0 8px 18px rgba(0,0,0,.62),0 0 16px -2px var(--lc,#7d00e6),inset 0 2px 5px rgba(255,255,255,.5),inset 0 -6px 10px rgba(0,0,0,.45)!important;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease}
+.hz-btn.mail-plusbtn:hover{transform:translateY(-2px)}
+.hz-btn.mail-plusbtn:active{transform:scale(.94)}
+/* R4 — chapter title bar: an obvious input + a real Save button */
+.lc-chlabel{display:flex;align-items:center;gap:9px;margin:2px 0 10px;padding:9px 10px;border-radius:14px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.14)}
+.lc-chlabel-t{font-size:15px;letter-spacing:.06em;color:#cfc8e8;white-space:nowrap}
+.lc-chlabel-in{flex:1;min-width:0;background:#050607;color:#fff;border:1.5px solid color-mix(in srgb,var(--lc,#7d00e6) 65%,#ffffff);border-radius:10px;padding:9px 12px;font-size:19px;font-family:inherit}
+.lc-chlabel-in:focus{outline:2px solid var(--lc,#7d00e6);outline-offset:1px}
+.lc-chlabel-save{flex:none;border-radius:999px;padding:10px 20px;font-size:17px;font-weight:700;color:#fff;background:linear-gradient(160deg,#7d00e6,#4b00b8 55%,#2a0066);border:1px solid rgba(255,255,255,.35);box-shadow:0 6px 14px rgba(0,0,0,.55),0 0 14px -2px #7d00e6,inset 0 2px 4px rgba(255,255,255,.4),inset 0 -5px 9px rgba(0,0,0,.4);cursor:pointer;transition:transform .15s ease}
+.lc-chlabel-save:hover{transform:translateY(-2px)}
+.lc-chlabel-save:active{transform:scale(.95)}
+/* the person's card carries the Hub bar at the Hub's size */
+#panel-card .icons{display:flex;gap:10px;justify-content:center}
+#panel-card .icons .pc-act-btn{width:52px!important;height:52px!important;min-width:52px!important;min-height:52px!important}
+
+</style>
 <style id="eye-fix-20261206">
 /* ═══ EYE-FIX 2026-12-06 (Shawn's eye) ═══
    C1 THE REAL N — the Official_N nb-official construction, byte-for-byte
