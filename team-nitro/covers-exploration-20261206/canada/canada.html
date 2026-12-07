@@ -123,22 +123,31 @@
      (Kluane - Yukon), greatslave (Great Slave Lake - Northwest
      Territories). Aurora's clips are night imagery keyed to the
      dusk slot — its only honest state.
-     CLIP COUNT (2026-12-06 completion round): moraine 6/6 · niagara
-     6/6 · lakelouise 5/6 (dusk single take; its B failed the audit —
-     light raced to night — regen owed) · peggys 2/6 (pair REGENERATED
-     v2 after Shawn's direction catch) · longbeach 2/6 · athabasca 2/6 ·
-     emerald 2/6 · cathedral 2/6 · aurora 2/6 (A flagged in the audit —
-     viewpoint morph, regen owed; B verified true) = 29 clips, plus
-     moraine-timelapse.mp4 behind the ?timelapse=1 door. */
+     CLIP COUNT (2026-12-06 completion + refinement rounds): grid
+     30/140 — moraine 6/6 · niagara 6/6 · lakelouise 6/6 · peggys 2/6 ·
+     longbeach 2/6 · athabasca 2/6 · emerald 2/6 · cathedral 3/6 (dawn
+     deer take added) · aurora 1/6 (A pulled after failing the audit
+     twice — viewpoint morph; replacement concept: a corona-overhead
+     vantage, next round; the verified B carries the scene) — plus
+     three CLOSE bonus takes beyond the grid (emerald loon in SLOW
+     motion · lakelouise geese · longbeach eagle) = 33 clips in
+     rotation, plus moraine-timelapse.mp4 behind the ?timelapse=1 door.
+     TECHNIQUE (Shawn's refinement, 2026-12-06 ~20:34-21:04 MST): the
+     combination is the method — timelapse, slow motion, aerial,
+     close animal, standard — chosen per scene for realism; the
+     PUSH-IN (moving into the scene, like travelling into the forest)
+     is his favourite effect and leads new takes, with super
+     close-ups of animals and aerial perspectives the other two
+     named favourites. Sound of Home rides every scene (amb field). */
   var SCENES = [
     { id:"moraine",    name:"Moraine Lake",    sub:"Alberta",          amb:"water", lead:"day",   perspective:"Scene",
       states:{ dawn:["moraine-dawn-loop.mp4","moraine-dawn-loop-b.mp4"],
                day:["moraine-loop.mp4","moraine-loop-b.mp4"],
                dusk:["moraine-dusk-loop.mp4","moraine-dusk-loop-b.mp4"] } },
     { id:"lakelouise", name:"Lake Louise",     sub:"Alberta",          amb:"water", lead:"dawn",  perspective:"Human",
-      states:{ dawn:["lakelouise-loop.mp4","lakelouise-loop-b.mp4"],
+      states:{ dawn:["lakelouise-loop.mp4","lakelouise-loop-b.mp4","lakelouise-loop-c.mp4"],
                day:["lakelouise-day-loop.mp4","lakelouise-day-loop-b.mp4"],
-               dusk:["lakelouise-dusk-loop.mp4"] } },
+               dusk:["lakelouise-dusk-loop.mp4","lakelouise-dusk-loop-b.mp4"] } },
     { id:"niagara",    name:"Niagara Falls",   sub:"Ontario",          amb:"falls", lead:"day",   perspective:"Scene",
       states:{ dawn:["niagara-dawn-loop.mp4","niagara-dawn-loop-b.mp4"],
                day:["niagara-loop.mp4","niagara-loop-b.mp4"],
@@ -146,15 +155,16 @@
     { id:"peggys",     name:"Peggy's Cove",    sub:"Nova Scotia",      amb:"ocean", lead:"dusk",  perspective:"Scene",
       states:{ day:["peggys-loop.mp4","peggys-loop-b.mp4"] } },
     { id:"longbeach",  name:"Long Beach",      sub:"Tofino \u00b7 British Columbia", amb:"ocean", lead:"dusk", perspective:"Human",
-      states:{ dusk:["longbeach-loop.mp4","longbeach-loop-b.mp4"] } },
+      states:{ dusk:["longbeach-loop.mp4","longbeach-loop-b.mp4","longbeach-loop-c.mp4"] } },
     { id:"athabasca",  name:"Athabasca Valley", sub:"Alberta",         amb:"wind",  lead:"day",   perspective:"Sky",
       states:{ day:["athabasca-loop.mp4","athabasca-loop-b.mp4"] } },
     { id:"emerald",    name:"Emerald Lake",    sub:"British Columbia", amb:"water", lead:"dawn",  perspective:"Animal",
-      states:{ dawn:["emerald-loop.mp4","emerald-loop-b.mp4"] } },
+      states:{ dawn:["emerald-loop.mp4","emerald-loop-b.mp4","emerald-loop-c.mp4"] } },
     { id:"cathedral",  name:"Cathedral Grove", sub:"British Columbia", amb:"forest", lead:"day",  perspective:"Eco",
-      states:{ day:["cathedral-loop.mp4","cathedral-loop-b.mp4"] } },
+      states:{ dawn:["cathedral-dawn-loop.mp4"],
+               day:["cathedral-loop.mp4","cathedral-loop-b.mp4"] } },
     { id:"aurora",     name:"Prairie Sky",     sub:"Saskatchewan",     amb:"night", lead:"night", perspective:"Human",
-      states:{ dusk:["aurora-loop.mp4","aurora-loop-b.mp4"] } }
+      states:{ dusk:["aurora-loop-b.mp4"] } }
   ];
   var byId = {};
   SCENES.forEach(function(s){ byId[s.id] = s; });
