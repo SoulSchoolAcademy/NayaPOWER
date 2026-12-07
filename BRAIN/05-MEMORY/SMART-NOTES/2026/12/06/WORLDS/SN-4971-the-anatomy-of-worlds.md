@@ -10,7 +10,7 @@ A world is a place you stand, not a page you look at — you create one on any s
 
 ## In a Nutshell
 
-A world is a context, not a page: the world you are standing in decides what the shared doors show and who you act as. Declared on Shawn's order, 2026-12-06, and written in full in THE-ANATOMY-OF-WORLDS.md, Worlds opens as a full interface with three doors in his order — Create a World · Join a World · See Your Worlds — showing three lists: the worlds you can create, the worlds you can join, and the worlds you have joined. Creating is your own world, on any subject you want; the defining difference between created worlds is Auto Content on or off. A feed is a world, and the moment you take action in one — post, comment, interact — you are connected to it.
+A world is a context, not a page: the world you are standing in decides what the shared doors show and who you act as. Declared on Shawn's order, 2026-12-06, and written in full in THE-ANATOMY-OF-WORLDS, Worlds opens as a full interface with three doors in his order — Create a World · Join a World · See Your Worlds — showing three lists: the worlds you can create, the worlds you can join, and the worlds you have joined; creating is your own world, on any subject you want, and the defining difference between created worlds is Auto Content on or off. A feed is a world, and the moment you take action in one — post, comment, interact — you are connected to it.
 
 ## Human
 
