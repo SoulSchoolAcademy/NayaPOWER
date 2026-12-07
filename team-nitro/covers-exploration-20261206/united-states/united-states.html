@@ -118,9 +118,7 @@
     <div id="homeLine"></div>
     <div id="wxLine"></div>
   </div>
-  (m) => '<div id="soundWrap">' + m + '<div id="volPanel"><span>Volume</span>' +
-    '<input id="volSlider" type="range" min="0" max="100" value="70" aria-label="Sound volume">' +
-    '<span id="volVal">70</span></div></div>'
+  <div id="soundWrap"><button id="soundBtn" type="button" aria-pressed="false">Sound <span class="dot">·</span> Off</button><div id="volPanel"><span>Volume</span><input id="volSlider" type="range" min="0" max="100" value="70" aria-label="Sound volume"><span id="volVal">70</span></div></div>
 </div>
 <script>
 (function(){
