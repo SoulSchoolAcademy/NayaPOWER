@@ -41,8 +41,10 @@
   #vig{position:absolute;inset:0;pointer-events:none;
     background:radial-gradient(ellipse 120% 105% at 50% 42%, rgba(0,0,0,0) 68%, rgba(0,0,0,.16) 100%)}
 
-  /* THE ONE LABEL — top right: the place on screen, and beneath it
-     the weather readout (Shawn's ruling: the number on the cover). */
+  /* THE ONE LABEL — top-left: the SCENE on screen (its name, its
+     place, the day line). The HOME's weather rides in its own pill
+     at top-right (#homeWx), labelled as home weather — the two
+     never borrow each other's truth. */
   #placeLabel{position:absolute;top:calc(12px + env(safe-area-inset-top));left:12px;z-index:5;cursor:pointer;
     max-width:82%;padding:9px 16px 8px;text-align:left;
     background:linear-gradient(145deg,#15181c,#050607 60%);
@@ -52,9 +54,27 @@
     text-shadow:0 1px 2px rgba(0,0,0,.92),0 0 1px rgba(0,0,0,.95)}
   #placeName .dot{color:var(--gold)}
   #placeName .sub{font-size:17px;opacity:.94}
-  #wxLine{font-size:17px;line-height:1.25;margin-top:2px;color:#fff;display:none;
+  /* FIRST FRAME — the lead scene's own poster stands in the cover
+     from the first paint; no black void while the takes stream. */
+  #firstFrame{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+  /* THE DAY LINE — the calendar made visible in the plaque: the
+     real date, the season, and the sun's light state, all driven
+     by the same sunState()/season machinery that tunes the cover. */
+  #dayLine{font-size:17px;line-height:1.25;margin-top:2px;color:#fff;opacity:.94;
     text-shadow:0 1px 2px rgba(0,0,0,.92),0 0 1px rgba(0,0,0,.95)}
-  #wxLine .deg{color:var(--gold)}
+  /* HOME WEATHER — its own pill, top-right, labelled as the HOME's
+     weather (the demo home: Kelowna). The plaque names the SCENE;
+     this pill never pretends to be the scene's sky. */
+  #homeWx{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;z-index:5;display:none;
+    padding:9px 16px 8px;font-size:17px;line-height:1.25;color:#fff;white-space:nowrap;
+    background:linear-gradient(145deg,#15181c,#050607 60%);
+    border:1px solid rgba(212,160,23,.55);border-radius:14px;
+    box-shadow:0 10px 28px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,255,255,.14), 0 0 18px rgba(212,160,23,.16);
+    text-shadow:0 1px 2px rgba(0,0,0,.92),0 0 1px rgba(0,0,0,.95)}
+  #homeWx .deg{color:var(--gold)}
+  @media (max-width:520px){
+    #homeWx{top:auto;bottom:112px;right:10px;padding:8px 12px 7px}
+  }
   @media (max-width:520px){
     #placeLabel{left:10px;padding:8px 12px 7px;max-width:76%}
     #placeName{font-size:17px;white-space:normal}
@@ -75,7 +95,7 @@
   /* COVER POLISH ROUND — plaque home line, living pulse, volume pill */
   #homeLine{font-size:17px;line-height:1.25;margin-top:1px;color:#fff;
     text-shadow:0 1px 2px rgba(0,0,0,.92),0 0 1px rgba(0,0,0,.95)}
-  #wxLine .pulse{display:inline-block;width:7px;height:7px;border-radius:50%;
+  #homeWx .pulse{display:inline-block;width:7px;height:7px;border-radius:50%;
     background:var(--gold);margin-right:7px;vertical-align:2px;
     box-shadow:0 0 8px rgba(212,160,23,.9);animation:plPulse 2.6s ease-in-out infinite}
   @keyframes plPulse{0%,100%{opacity:.45;transform:scale(.82)}50%{opacity:1;transform:scale(1.12)}}
@@ -129,20 +149,20 @@
     text-shadow:0 1px 2px rgba(0,0,0,.92),0 0 1px rgba(0,0,0,.95)}
   #promptBtn .dot{color:var(--gold)}
   #promptBtn:active{transform:scale(.97)}
-  #promptPanel{position:absolute;inset:10px;z-index:8;display:none;overflow:auto;
+  #promptPanel{position:fixed;top:12px;bottom:12px;left:12px;right:12px;max-width:760px;margin:0 auto;z-index:50;display:none;
     padding:18px 18px 14px;border-radius:16px;color:#fff;
     background:linear-gradient(150deg,#171b20,#050607 62%);
     border:1px solid rgba(212,160,23,.6);
     box-shadow:0 22px 50px rgba(0,0,0,.75), inset 0 1px 0 rgba(255,255,255,.14), 0 0 24px rgba(212,160,23,.18)}
-  #promptPanel.open{display:block}
+  #promptPanel.open{display:flex;flex-direction:column}
   #promptPanel h2{font-size:19px;font-weight:400;margin:0 26px 8px 0}
   #promptPanel p{font-size:17px;line-height:1.45;margin:0 0 10px}
   #promptText{white-space:pre-wrap;font-size:17px;line-height:1.5;
     background:#0a0d10;border:1px solid rgba(255,255,255,.22);border-radius:12px;
-    padding:12px 14px;margin:0 0 12px;max-height:118px;overflow:auto}
+    padding:12px 14px;margin:0 0 12px;flex:0 1 auto;min-height:0;overflow:auto}
   .specLine{font-size:17px;line-height:1.5;margin:0 0 4px}
   .specLine b{color:var(--gold);font-weight:400}
-  .panelRow{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .panelRow{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:12px}
   .pBtn{cursor:pointer;padding:9px 16px;border-radius:999px;color:#fff;
     font-family:'Marcellus',Georgia,serif;font-size:17px;
     border:1px solid rgba(212,160,23,.6);
@@ -152,13 +172,10 @@
   .pBtn:active{transform:scale(.97)}
   #promptClose{position:absolute;top:10px;right:10px;width:30px;height:30px;padding:0;
     border-radius:50%;font-size:17px;line-height:1}
-  /* On a phone the cover box is 420 tall — shorter than the panel's
-     own content. The panel takes the screen there (still our frame,
-     still opened from the cover), so Copy and Upload stand in reach
-     without scrolling a letterbox. */
-  @media (max-width:520px){
-    #promptPanel{position:fixed;inset:12px;z-index:50}
-  }
+  /* The panel takes the screen at EVERY width (the phone behaviour
+     is the model): fixed to the viewport, the prompt text scrolls
+     inside its own box, and the Copy / Upload row is pinned to the
+     panel's foot — always in reach, never below a fold. */
   #upStatus{font-size:17px;line-height:1.45;margin-top:10px;min-height:24px}
   #upStatus .ok{color:var(--gold)}
   #customVid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;
@@ -168,9 +185,9 @@
 </head>
 <body>
 <div id="cover">
+  <img id="firstFrame" alt="" src="https://naya-proof-host.nayapower.workers.dev/idproof-owner-20261203?ref=covers-proof-20261206&file=team-nitro%2Fcovers-exploration-20261206%2Fcanada%2Fposter-moraine.jpg">
   <video id="layerA" class="loopVid" muted playsinline preload="auto"></video>
   <video id="layerB" class="loopVid" muted playsinline preload="auto"></video>
-  <video id="customVid" muted loop playsinline preload="auto"></video>
   <div id="sunGrade"></div>
   <div id="wxGrade"></div>
   <canvas id="wxCanvas"></canvas>
@@ -178,8 +195,9 @@
   <div id="placeLabel">
     <div id="placeName"></div>
     <div id="homeLine"></div>
-    <div id="wxLine"></div>
+    <div id="dayLine"></div>
   </div>
+  <div id="homeWx"></div>
   <div id="soundWrap"><button id="soundBtn" type="button" aria-pressed="false">Sound <span class="dot">·</span> Off</button><div id="volPanel"><span id="volLabel">Volume</span><button class="volStep" id="volDown" type="button" aria-label="Volume down">&minus;</button><div id="volTicks" role="group" aria-label="Volume level, 0 to 10"></div><span id="volVal">7</span><button class="volStep" id="volUp" type="button" aria-label="Volume up">+</button></div></div>
   <button id="promptBtn" type="button">Prompt for Active Home Covers</button>
   <div id="promptPanel" role="dialog" aria-label="Prompt for Active Home Covers">
@@ -275,24 +293,46 @@
      missing the wanted state falls back through day, dawn, dusk —
      the fallback is reported, never hidden. */
   function stateFor(part){ return part === 'night' ? 'dusk' : part; }
+  /* SEASON SELECTION — a scene's WINTER takes register as
+     scene.winter = { dawn:[...], day:[...], dusk:[...] } beside its
+     states, and in winter they are preferred in the same fallback
+     order. AUDIT 2026-12-07 (frame-checked, every rotation take):
+     NO scene in the Canada set holds a winter-grade take today —
+     every lake is open water, every shore green or autumn-gold;
+     snow lives only on the high peaks. So the registry stands
+     empty, the sun/weather grading carries the season, and the
+     tuning hook reports seasonTake 'none-registered' — the owed
+     winter media is named scene by scene in the lane report.
+     The selection never claims a season the media doesn't have. */
   function resolveTakes(scene){
     var want = stateFor(sunState().part);
     var order = [want, 'day', 'dawn', 'dusk'], seen = {};
+    var winter = seasonName() === 'winter';
+    if (winter && scene.winter){
+      for (var wi = 0; wi < order.length; wi++){
+        var wt = scene.winter[order[wi]];
+        if (wt && wt.length) return { state: order[wi], want: want, fallback: order[wi] !== want, takes: wt, seasonTake: 'winter' };
+      }
+    }
     for (var i = 0; i < order.length; i++){
       if (seen[order[i]]) continue; seen[order[i]] = 1;
       var t = scene.states[order[i]];
-      if (t && t.length) return { state: order[i], want: want, fallback: order[i] !== want, takes: t };
+      if (t && t.length) return { state: order[i], want: want, fallback: order[i] !== want, takes: t,
+        seasonTake: winter ? 'none-registered' : 'standard' };
     }
     return null;
   }
 
   var layers = [document.getElementById('layerA'), document.getElementById('layerB')];
+  /* The preloader stays DETACHED — it warms the cache from outside
+     the document, so the served page carries no dead media element
+     (a src-less in-DOM video reports "Unable to play media." — that
+     element is gone from this page entirely). */
   var preloader = document.createElement('video');
-  preloader.muted = true; preloader.preload = 'auto'; preloader.style.display = 'none';
-  document.getElementById('cover').appendChild(preloader);
+  preloader.muted = true; preloader.preload = 'auto';
 
   var placeName = document.getElementById('placeName');
-  var wxLine = document.getElementById('wxLine');
+  var homeWxEl = document.getElementById('homeWx');
   var sunGrade = document.getElementById('sunGrade');
   var wxGrade = document.getElementById('wxGrade');
   var wxCanvas = document.getElementById('wxCanvas');
@@ -305,7 +345,7 @@
   if (qs.get('timelapse') === '1'){ byId.moraine.states.day = ["moraine-timelapse.mp4"]; }
 
   /* ---------- THE HOME (demo home: Kelowna, BC) ---------- */
-  var HOME = { lat: 49.888, lon: -119.496, tz: 'America/Vancouver' };
+  var HOME = { name: "Kelowna", lat: 49.888, lon: -119.496, tz: 'America/Vancouver' };
 
   /* ---------- TRUE SUN — the real minute, the real sky ---------- */
   function sunState(){
@@ -337,6 +377,34 @@
     if (h >= 10 && h < 17) return 'day';
     if (h >= 17 && h < 21) return 'dusk';
     return 'night';
+  }
+  /* THE SEASON + THE DAY LINE — the calendar, stated in words.
+     seasonName() is the one season source: the tuning hook and the
+     winter-take selection both read it. lightWords() names the
+     sun's state the way a person would say it. The day line stands
+     in the plaque so the tuning can be SEEN, not just trusted —
+     its words change when the day changes. */
+  function seasonName(){
+    var m = parseInt(new Intl.DateTimeFormat('en-CA',{timeZone:HOME.tz,month:'numeric'}).format(new Date()), 10);
+    return m>=3&&m<=5 ? 'spring' : m>=6&&m<=8 ? 'summer' : m>=9&&m<=11 ? 'autumn' : 'winter';
+  }
+  function lightWords(sun){
+    if (sun.part === 'dawn') return 'Dawn light';
+    if (sun.part === 'dusk') return 'Dusk light';
+    if (sun.part === 'night') return 'Night';
+    if (sun.hour < 10) return 'Morning light';
+    if (sun.hour < 12) return 'Late morning light';
+    if (sun.hour < 14) return 'Midday light';
+    if (sun.hour < 17) return 'Afternoon light';
+    return 'Evening light';
+  }
+  var dayLineText = '';
+  function renderDayLine(){
+    var sun = sunState();
+    var dateStr = new Intl.DateTimeFormat('en-CA',{timeZone:HOME.tz,weekday:'long',month:'long',day:'numeric'}).format(new Date());
+    var season = seasonName();
+    dayLineText = dateStr + ' · ' + season.charAt(0).toUpperCase() + season.slice(1) + ' · ' + lightWords(sun);
+    document.getElementById('dayLine').textContent = dayLineText;
   }
   function applySunGrade(sun){
     var e = sun.elev, bg, op;
@@ -385,10 +453,12 @@
       })
       .catch(function(){ applyTuning(); });
   }
+  var homeWxText = '';
   function renderWx(){
     if (wx.temp == null || wx.code == null) return;
-    wxLine.innerHTML = '<span class="pulse"></span><span class="deg">' + wx.temp + '°</span> · ' + (WX_TEXT[wx.code] || '');
-    wxLine.style.display = 'block';
+    homeWxText = 'Home · ' + HOME.name + ' — ' + wx.temp + '° · ' + (WX_TEXT[wx.code] || '');
+    homeWxEl.innerHTML = '<span class="pulse"></span>Home · ' + HOME.name + ' &mdash; <span class="deg">' + wx.temp + '°</span> · ' + (WX_TEXT[wx.code] || '');
+    homeWxEl.style.display = 'block';
   }
 
   /* ---------- WEATHER CANVAS — rain streaks / snow drift ---------- */
@@ -461,15 +531,25 @@
     + '<rect x="47" y="68" width="6" height="18" fill="#d80621" transform="translate(18 9) scale(0.155) translate(-50 -50)"/>'
     + '</svg>';
   var homeLine = document.getElementById('homeLine');
+  var POSTERS = { moraine:'poster-moraine.jpg', lakelouise:'poster-lakelouise.jpg', niagara:'poster-niagara.jpg',
+    peggys:'poster-peggys.jpg', longbeach:'poster-longbeach.jpg', athabasca:'poster-athabasca.jpg',
+    emerald:'poster-emerald.jpg', cathedral:'poster-cathedral.jpg', aurora:'poster-aurora.jpg' };
+  var firstFrame = document.getElementById('firstFrame');
+  var labelFirst = true;
+  function fillLabel(s){
+    placeName.innerHTML = s.name;
+    var g = GEO[s.id] || {};
+    homeLine.innerHTML = FLAG_SVG + '<span>' + (g.city || s.sub || '') + ' · ' + (g.region || '') + ' · ' + COUNTRY + '</span>';
+    if (POSTERS[s.id]) firstFrame.src = HOST + DIR + POSTERS[s.id];
+    placeName.style.opacity = 1;
+  }
   function setLabel(s){
     if (window.__canadaCustom && window.__canadaCustom.seated) return; /* the citizen's own cover holds the plaque */
+    if (labelFirst){ labelFirst = false; fillLabel(s); return; } /* first paint: the plaque stands filled, never fades in from empty */
     placeName.style.opacity = 0;
     setTimeout(function(){
       if (window.__canadaCustom && window.__canadaCustom.seated) return;
-      placeName.innerHTML = s.name;
-      var g = GEO[s.id] || {};
-      homeLine.innerHTML = FLAG_SVG + '<span>' + (g.city || s.sub || '') + ' · ' + (g.region || '') + ' · ' + COUNTRY + '</span>';
-      placeName.style.opacity = 1;
+      fillLabel(s);
     }, 450);
   }
 
@@ -496,7 +576,7 @@
       cur.takeIdx = takeIdx;
       window.__canadaScene = scene.id;
       window.__canadaTake = file;
-      window.__canadaChain.push({ scene: scene.id, state: res.state, take: file, rate: Math.round(rate*100)/100, at: Math.round(performance.now()/100)/10 });
+      window.__canadaChain.push({ scene: scene.id, state: res.state, take: file, seasonTake: res.seasonTake || null, rate: Math.round(rate*100)/100, at: Math.round(performance.now()/100)/10 });
       warmNext(scene, takeIdx);
     }
     if (off.readyState >= 3) go();
@@ -538,6 +618,11 @@
     }
     cur.sceneStart = performance.now();
     setLabel(cur.scene);
+    /* Prime the idle layer with the chain's next take, so no video
+       element in the page ever sits source-less ("Unable to play
+       media."). playTake re-points it when its turn comes. */
+    var res0 = resolveTakes(cur.scene);
+    if (res0 && res0.takes.length) layers[0].src = HOST + DIR + res0.takes[1 % res0.takes.length];
     playTake(cur.scene, 0);
   }
 
@@ -545,6 +630,7 @@
   function applyTuning(){
     var sun = sunState();
     applySunGrade(sun);
+    renderDayLine();
     var kind = wxKind();
     wxGrade.className = kind === 'clear' ? '' : kind;
     if (kind === 'rain' || kind === 'snow'){ wxCanvas.classList.add('on'); startWx(kind); }
@@ -552,9 +638,12 @@
     if (audio.on && cur.scene) setAmbience(kind === 'rain' ? 'rain' : cur.scene.amb);
     var calParts = new Intl.DateTimeFormat('en-CA',{timeZone:HOME.tz,month:'numeric',day:'numeric',year:'numeric'}).formatToParts(new Date());
     var cal = {}; calParts.forEach(function(p){ cal[p.type] = p.value; });
-    var season = (function(m){ return m>=3&&m<=5 ? 'spring' : m>=6&&m<=8 ? 'summer' : m>=9&&m<=11 ? 'autumn' : 'winter'; })(parseInt(cal.month,10));
+    var season = seasonName();
     window.__canadaTuning = { hour: Math.round(sun.hour*100)/100, sunElev: Math.round(sun.elev*10)/10,
-      date: cal.year + '-' + cal.month + '-' + cal.day, season: season,
+      date: cal.year + '-' + cal.month + '-' + cal.day, season: season, dayLine: dayLineText,
+      homeWx: homeWxText || null,
+      seasonTake: cur.scene ? (resolveTakes(cur.scene) || {}).seasonTake : null,
+      winterScenes: SCENES.filter(function(s){ return !!s.winter; }).length,
       daypart: sun.part, wxCode: wx.code, wxText: wx.code != null ? (WX_TEXT[wx.code]||'') : null,
       temp: wx.temp, wxKind: kind, leadScene: order.length ? order[0].id : null,
       scene: window.__canadaScene || null, take: window.__canadaTake || null,
@@ -698,16 +787,31 @@
     else done();
   });
   var upFile = document.getElementById('upFile');
-  var customVid = document.getElementById('customVid');
+  /* The citizen's cover element is created ON DEMAND — it exists
+     only while a custom cover is seated, so the served page never
+     carries a dead, source-less video element. */
+  var customVid = null;
+  function ensureCustomVid(){
+    if (customVid) return customVid;
+    var v = document.createElement('video');
+    v.id = 'customVid'; v.muted = true; v.loop = true; v.preload = 'auto';
+    v.setAttribute('playsinline', '');
+    document.getElementById('cover').insertBefore(v, document.getElementById('sunGrade'));
+    customVid = v;
+    return v;
+  }
   var upStatus = document.getElementById('upStatus');
   var customURL = null;
   window.__canadaCustom = { seated:false, name:null, width:null, height:null, duration:null };
   document.getElementById('uploadBtn').addEventListener('click', function(){ upFile.click(); });
   document.getElementById('removeCustom').addEventListener('click', function(){
-    customVid.classList.remove('on');
-    try { customVid.pause(); } catch(e){}
+    if (customVid){
+      customVid.classList.remove('on');
+      try { customVid.pause(); } catch(e){}
+      customVid.remove();
+      customVid = null;
+    }
     if (customURL){ URL.revokeObjectURL(customURL); customURL = null; }
-    customVid.removeAttribute('src'); customVid.load();
     window.__canadaCustom = { seated:false, name:null, width:null, height:null, duration:null };
     document.getElementById('removeCustom').style.display = 'none';
     upStatus.textContent = 'Your cover is removed \u2014 the Canada journey is back.';
@@ -736,9 +840,10 @@
       }
       if (customURL) URL.revokeObjectURL(customURL);
       customURL = url;
-      customVid.src = url;
-      var p = customVid.play(); if (p && p.catch) p.catch(function(){});
-      customVid.classList.add('on');
+      var cv = ensureCustomVid();
+      cv.src = url;
+      var p = cv.play(); if (p && p.catch) p.catch(function(){});
+      cv.classList.add('on');
       window.__canadaCustom = { seated:true, name:f.name, width:w, height:h, duration:Math.round(d * 10) / 10 };
       placeName.innerHTML = 'Your Active Home Cover';
       homeLine.innerHTML = FLAG_SVG + '<span>Your cover, seated &middot; ' + COUNTRY + '</span>';
