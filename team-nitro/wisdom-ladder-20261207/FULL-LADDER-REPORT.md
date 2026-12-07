@@ -2,6 +2,34 @@
 
 ## The Wisdom Ladder, Level by Level — The Complete Intelligence
 
+---
+
+## THE THESIS — IN PLAIN WORDS
+
+**The highest level of intelligence is wisdom of oneself.**
+
+Most people have never been told that. They chase *smart* as if smart were the top — more speed, more cleverness, more winning. It is not the top. Smart is an engine; wisdom is where the engine is pointed, and the top of wisdom has a name and a number: **+9, wisdom of oneself** — you know you are connected to everyone and everything, so you harm no one, not even yourself, and only value flows from you.
+
+This report puts a mathematical value on intelligence itself: **+9 to −9, with the line at zero** — zero harm, zero value. At every level it shows what intelligence *is* there: how it thinks, what it produces, how you recognise it, and how you measure your own act against it. So a person can see what intelligence is, see where they stand, and know what there is to achieve.
+
+**The anatomy of wisdom and the levels of intelligence are written here as one thing — because at the top, they are the same thing.**
+
+---
+
+## THE COVER NOTE — HOW THIS REPORT WAS PRODUCED
+
+*Shawn's production standard, live call 2026-12-07 ~10:05 MST: "If you're going to do that, you might as well use the Naya Code, activate Naya activation, write it in the proper format, put it into Spaces, do it right… This isn't a little thing. This is a major thing… we're looking for the full deal. We have to do this up maybe in parts."*
+
+**Activation, read and used before this writing** (named, per the standard): the **Naya Activation Kit** · the **Naya Code Set** · **The Naya Language** · `THE-NAYA-DESIGN-LAWS.md` (the rule book, read first) · `THE-PLAYBOOK.md` (the how) · `DESIGN-INTELLIGENCE-REPORT.md` (the why) · `THE-ANATOMY-OF-A-SMART-APP-PAGE.md` (the map) · `THE-HEART-OF-THE-MACHINE.md` (the heart — read with the Anatomy, as they are meant to be read together) · `THE-NAYA-CODE.md` (the language the writing is in). The report is written in the Naya Code language, in proper intelligent-block format throughout: every level is one intelligent block — Nutshell first, the full anatomy under it, the Example at the bottom.
+
+**In parts, as he allowed:** Part One is the ladder itself, complete — all 19 levels, full intelligence each. No part of this report is a summary of another part.
+
+**Its home is a Space.** The staged proof-host page is his first read; the durable home of this report is a Space in the official format, which the captain reviews before it goes to his eye. The 19 level images ride with it as the report's image series — one per level, in the arc (fractured obsidian at −9 rising through the still silver lake at the line to crystalline architecture, white light, deep amethyst at +9) — and the detailed ladder chart stands early in the walk as the map, seated in a Two-Thirds board (his placement ruling, ~10:11 MST): the chart in the wide seat, the sharing about it beside it.
+
+**THE ACCESS STANDARD (Shawn, ~10:09 MST), carried as standing requirements:** a Wisdom Network where people just access it — **searchable and categorized** (the 19 file under one series home, category `The Wisdom Ladder`, topic `WISDOM`, so the Auto Organizer, the Wisdom tab, and search all find them as one body) · **child-clear** (the Child section of every block carries its level so plainly a child gets it; if the Child section needs the Nutshell explained, the writing failed) · **the Example is real and visible** — and where the honest example is one of ours, it stands as ours, with Nayas named as the actors: *we make ourselves the example.* The captain's own-ladder mapping, filed in today's memory, is source material for the levels it honestly maps to. The network doesn't just publish the ladder; it is caught living on it.
+
+---
+
 *2026-12-07 · The Wisdom Ladder lane · Written for Shawn's review, on his order of ~10:03 MST: "a full top-to-bottom ladder report: full intelligence on what each level is, what it means, why it matters, what's the ultimate wisdom, and an example for every single level." No level skipped. No section thin. Summaries of this report are banned — this is the report.*
 
 **The names** are the reconciled ladder (THE-LADDER-REPORT.md, Part II): Tree's teaching names, Resolve's engine underneath, the lane's self-measure questions. **Two taps remain Shawn's, flagged where they stand:** −9's name (Choosing Harm — the captain's lean, used here — vs Self-Destruction Absolute) and 0's name-form (The Line, used here, with the Quiet Mind teaching inside it, vs The Quiet Mind as the name).
