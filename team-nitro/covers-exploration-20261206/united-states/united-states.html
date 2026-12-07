@@ -101,6 +101,7 @@
 <body>
 <div id="cover">
   <video class="loopVid" data-scene="denali"      muted playsinline preload="auto"></video>
+  <video class="loopVid" data-scene="napali"      muted playsinline preload="auto"></video>
   <video class="loopVid" data-scene="grandcanyon" muted playsinline preload="auto"></video>
   <video class="loopVid" data-scene="yosemite"    muted playsinline preload="auto"></video>
   <video class="loopVid" data-scene="redwoods"    muted playsinline preload="auto"></video>
@@ -152,6 +153,7 @@
      Eco (inside the living system). */
   var SCENES = [
     { id:"denali",      name:"Denali",                 sub:"Alaska",               lat:63.455, lon:-150.865, tz:"America/Anchorage", amb:"wind",  lead:"dawn", persp:"Scene", states:["dawn","day","dusk"] },
+    { id:"napali",      name:"Na Pali Coast",          sub:"Hawaii",               lat:22.150, lon:-159.650, tz:"Pacific/Honolulu",  amb:"water", lead:"day",  persp:"Sky",   states:["dawn","day","dusk"] },
     { id:"grandcanyon", name:"Grand Canyon",           sub:"Arizona",              lat:36.107, lon:-112.113, tz:"America/Phoenix",   amb:"wind",  lead:"dawn", persp:"Scene"  },
     { id:"yosemite",    name:"Yosemite Valley",        sub:"California",           lat:37.745, lon:-119.593, tz:"America/Los_Angeles", amb:"water", lead:"day",  persp:"Human"  },
     { id:"redwoods",    name:"Redwood Forest",         sub:"California",           lat:41.302, lon:-124.005, tz:"America/Los_Angeles", amb:"night", lead:"day",  persp:"Eco"    },
@@ -372,7 +374,7 @@
     return rot;
   }
   /* THE PLAQUE'S FULL HOME (polish round): flag + city · state · country. */
-  var GEO = { denali:{city:"Denali Park",region:"Alaska"}, grandcanyon:{city:"Grand Canyon Village",region:"Arizona"}, yosemite:{city:"Yosemite Village",region:"California"}, redwoods:{city:"Crescent City",region:"California"}, yellowstone:{city:"Yellowstone",region:"Wyoming"}, smokies:{city:"Gatlinburg",region:"Tennessee"}, monument:{city:"Monument Valley",region:"Utah"}, bigsur:{city:"Big Sur",region:"California"} };
+  var GEO = { denali:{city:"Denali Park",region:"Alaska"}, napali:{city:"Kalalau",region:"Hawaii"}, grandcanyon:{city:"Grand Canyon Village",region:"Arizona"}, yosemite:{city:"Yosemite Village",region:"California"}, redwoods:{city:"Crescent City",region:"California"}, yellowstone:{city:"Yellowstone",region:"Wyoming"}, smokies:{city:"Gatlinburg",region:"Tennessee"}, monument:{city:"Monument Valley",region:"Utah"}, bigsur:{city:"Big Sur",region:"California"} };
   var COUNTRY = "United States", FLAG = "🇺🇸";
   var homeLine = document.getElementById('homeLine');
   function currentScene(){
