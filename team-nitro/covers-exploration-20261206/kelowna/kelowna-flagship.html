@@ -17,18 +17,18 @@
   #cover{position:relative;width:100%;height:420px;overflow:hidden;background:#000}
   @media (min-width:1024px){ #cover{height:495px} }
 
-  /* Living takes stacked; the player cross-fades between states,
-     never cuts. Only the active take is visible. The slow transform
-     drift (JS, per-minute) breathes the framing so the chained take
-     never aligns with itself twice inside a minute. */
+  /* Living takes stacked; the player cross-fades between states and
+     between the chained takes of a state, never cuts. Only the
+     active take is visible. The slow transform drift (JS, per-minute)
+     breathes the framing so the chain never aligns with itself. */
   .loopVid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;
     opacity:0;transition:opacity 1.8s ease-in-out, transform 1.6s linear;will-change:transform}
   .loopVid.on{opacity:1}
-  /* The deer stands at the pool's left edge; on a phone's centre
+  /* The deer stands at the pool's left bank; on a phone's centre
      slice that bank falls outside the frame, so during the visit
      the framing leans gently toward her (masked by the crossfade). */
-  #vidDeer{object-position:50% center}
-  @media (max-width:1023px){ #vidDeer{object-position:17% center} }
+  .deerVid{object-position:50% center}
+  @media (max-width:1023px){ .deerVid{object-position:17% center} }
 
   /* Rain grade: soft grey light over the day loop when rain plays. */
   #rainGrade{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 1.8s ease-in-out;
@@ -39,8 +39,8 @@
   #rainCanvas.on{opacity:1}
 
   /* Slow light drift: a warm breath of light that wanders the scene
-     across the minute, so no two passes of the take share the same
-     light. Position/opacity are driven from JS. */
+     across the minute, so no two passes share the same light.
+     Position/opacity are driven from JS. */
   #lightDrift{position:absolute;inset:0;pointer-events:none;opacity:.10;
     background:radial-gradient(ellipse 95% 75% at 50% 38%, rgba(255,216,150,.50), rgba(255,216,150,0) 62%);
     background-size:165% 165%;background-position:50% 38%}
@@ -85,10 +85,14 @@
 </head>
 <body>
 <div id="cover">
-  <video id="vidDawn" class="loopVid" autoplay muted loop playsinline preload="auto"></video>
-  <video id="vidDay"  class="loopVid" autoplay muted loop playsinline preload="auto"></video>
-  <video id="vidDusk" class="loopVid" autoplay muted loop playsinline preload="auto"></video>
-  <video id="vidDeer" class="loopVid" autoplay muted loop playsinline preload="auto"></video>
+  <video id="vidDawnA" class="loopVid" autoplay muted playsinline preload="auto"></video>
+  <video id="vidDawnB" class="loopVid" autoplay muted playsinline preload="auto"></video>
+  <video id="vidDayA"  class="loopVid" autoplay muted playsinline preload="auto"></video>
+  <video id="vidDayB"  class="loopVid" autoplay muted playsinline preload="auto"></video>
+  <video id="vidDuskA" class="loopVid" autoplay muted playsinline preload="auto"></video>
+  <video id="vidDuskB" class="loopVid" autoplay muted playsinline preload="auto"></video>
+  <video id="vidDeerDay"  class="loopVid deerVid" autoplay muted loop playsinline preload="auto"></video>
+  <video id="vidDeerDusk" class="loopVid deerVid" autoplay muted loop playsinline preload="auto"></video>
   <div id="rainGrade"></div>
   <canvas id="rainCanvas"></canvas>
   <div id="lightDrift"></div>
@@ -104,38 +108,63 @@
 (function(){
   "use strict";
   var HOST = "https://naya-proof-host.nayapower.workers.dev/idproof-owner-20261203?ref=covers-proof-20261206&file=";
-  /* V2 TAKES — each state take is a BOOMERANG (forward + reversed,
-     cross-blended at the join): the motion never cuts and the cycle
-     doubles invisibly. Chained with the per-minute drift below, one
-     full minute of a scene reads as one continuous real minute. */
-  var SRC = {
-    dawn: HOST + "team-nitro%2Fcovers-exploration-20261206%2Fkelowna%2Fwaterfall-dawn-boom.mp4",
-    day:  HOST + "team-nitro%2Fcovers-exploration-20261206%2Fkelowna%2Fwaterfall-day-boom.mp4",
-    dusk: HOST + "team-nitro%2Fcovers-exploration-20261206%2Fkelowna%2Fwaterfall-dusk-boom.mp4",
-    deer: HOST + "team-nitro%2Fcovers-exploration-20261206%2Fkelowna%2Fwaterfall-deer-loop.mp4"
+  var DIR = "team-nitro%2Fcovers-exploration-20261206%2Fkelowna%2F";
+  /* V3 TAKES — FORWARD ONLY, NEVER BOOMERANG (Shawn's ruling,
+     2026-12-06 ~19:44 MST: "It would be better if the water wasn't
+     going backwards and forwards"). Each state carries TWO distinct
+     forward takes of the same scene; the chain alternates them
+     (A → B → A → B) under the per-minute drift and wandering light,
+     so a full minute never visibly repeats and the water never
+     runs uphill. Every take is a forward generation whose tail is
+     cross-blended into its own head — no reversed frame exists. */
+  var TAKES = {
+    dawn: [HOST + DIR + "waterfall-dawn-loop.mp4",   HOST + DIR + "waterfall-dawn-loop-b.mp4"],
+    day:  [HOST + DIR + "waterfall-loop.mp4",        HOST + DIR + "waterfall-day-loop-b.mp4"],
+    dusk: [HOST + DIR + "waterfall-dusk-loop.mp4",   HOST + DIR + "waterfall-dusk-loop-b.mp4"]
+  };
+  var DEER_SRC = {
+    day:  HOST + DIR + "waterfall-deer-loop-v3.mp4",
+    dusk: HOST + DIR + "waterfall-deer-dusk-loop.mp4"
   };
   var RATE = 0.875; /* Shawn: "slow it down just a little bit" */
-  var vids = { dawn: document.getElementById('vidDawn'),
-               day:  document.getElementById('vidDay'),
-               dusk: document.getElementById('vidDusk'),
-               deer: document.getElementById('vidDeer') };
-  Object.keys(vids).forEach(function(k){
-    vids[k].src = SRC[k];
-    vids[k].addEventListener('loadedmetadata', function(){ try{ vids[k].playbackRate = RATE; }catch(e){} });
-  });
 
-  var rainGrade = document.getElementById('rainGrade');
-  var rainCanvas = document.getElementById('rainCanvas');
-  var lightDrift = document.getElementById('lightDrift');
-  var lifeCanvas = document.getElementById('lifeCanvas');
-  var wxLine = document.getElementById('wxLine');
+  function el(id){ return document.getElementById(id); }
+  var pairs = {
+    dawn: { els: [el('vidDawnA'), el('vidDawnB')], cur: 0 },
+    day:  { els: [el('vidDayA'),  el('vidDayB')],  cur: 0 },
+    dusk: { els: [el('vidDuskA'), el('vidDuskB')], cur: 0 }
+  };
+  var deerEls = { day: el('vidDeerDay'), dusk: el('vidDeerDusk') };
+  Object.keys(pairs).forEach(function(s){
+    pairs[s].els.forEach(function(v, i){
+      v.src = TAKES[s][i];
+      v.addEventListener('loadedmetadata', function(){ try{ v.playbackRate = RATE; }catch(e){} });
+    });
+  });
+  Object.keys(deerEls).forEach(function(k){
+    deerEls[k].src = DEER_SRC[k];
+    deerEls[k].addEventListener('loadedmetadata', function(){ try{ deerEls[k].playbackRate = RATE; }catch(e){} });
+  });
+  function allVids(){
+    var out = [];
+    Object.keys(pairs).forEach(function(s){ pairs[s].els.forEach(function(v){ out.push(v); }); });
+    out.push(deerEls.day, deerEls.dusk);
+    return out;
+  }
+  function playV(v){ var p = v.play(); if (p && p.catch) p.catch(function(){}); }
+
+  var rainGrade = el('rainGrade');
+  var rainCanvas = el('rainCanvas');
+  var lightDrift = el('lightDrift');
+  var lifeCanvas = el('lifeCanvas');
+  var wxLine = el('wxLine');
   var qs = new URLSearchParams(location.search);
 
   /* ---------- THE STATE MACHINE ----------
      Time comes from Kelowna's real clock (America/Vancouver).
      Weather comes live from Open-Meteo for Kelowna (49.888, -119.496).
      Rain overrides the day base: rain is a layered weather system
-     over the day loop (streaks + pool rings + soft grey grade).
+     over the day takes (streaks + pool rings + soft grey grade).
      Test hooks: ?forceHour=7&forceWeather=rain|clear
                  ?forceEvent=deer  (fires the deer visit ~4s in)   */
   var RAIN_CODES = {51:1,53:1,55:1,56:1,57:1,61:1,63:1,65:1,66:1,67:1,80:1,81:1,82:1,95:1,96:1,99:1};
@@ -156,30 +185,86 @@
   function baseForHour(h){
     if (h >= 5 && h < 10) return 'dawn';
     if (h >= 10 && h < 17) return 'day';
-    return 'dusk'; /* evening + deep night ride the dusk loop */
+    return 'dusk'; /* evening + deep night ride the dusk takes */
   }
 
   var state = { base:null, mode:null, hour:null, wxCode:null, temp:null };
   var evt = { active:false, name:null, count:0, nextAt:0, endsAt:0 };
+  var shownState = null; /* the state whose pair is on screen */
+
+  function feedState(){ return state.mode === 'rain' ? 'day' : state.base; }
+  function deerVariant(){ return state.base === 'dusk' ? 'dusk' : 'day'; }
+
+  function curEl(s){ return pairs[s].els[pairs[s].cur]; }
+
+  /* Show state s: fade its current take in, the old state's out. */
+  function showState(s){
+    if (shownState === s) return;
+    var old = shownState;
+    shownState = s;
+    var v = curEl(s);
+    if (v.ended || (v.duration && v.currentTime >= v.duration - 0.05)) { try{ v.currentTime = 0; }catch(e){} }
+    v.classList.add('on');
+    try{ v.playbackRate = RATE; }catch(e){}
+    playV(v);
+    if (old){
+      var ov = curEl(old);
+      ov.classList.remove('on');
+      setTimeout(function(){ if (!ov.classList.contains('on')) { try{ ov.pause(); }catch(e){} } }, 1900);
+    }
+    syncDeerWarmth();
+  }
+
+  /* Chain: when the shown take nears its end, cross-fade to the
+     OTHER distinct forward take of the same state. A → B → A → B. */
+  var chainBusy = false;
+  function chainTick(){
+    if (!shownState || chainBusy) return;
+    var p = pairs[shownState], v = p.els[p.cur];
+    if (!v.duration || isNaN(v.duration)) return;
+    if (v.duration - v.currentTime > 2.0 && !v.ended) return;
+    chainBusy = true;
+    var nxt = p.els[1 - p.cur];
+    try{ nxt.currentTime = 0; }catch(e){}
+    try{ nxt.playbackRate = RATE; }catch(e){}
+    playV(nxt);
+    nxt.classList.add('on');
+    v.classList.remove('on');
+    p.cur = 1 - p.cur;
+    setTimeout(function(){ if (!v.classList.contains('on')) { try{ v.pause(); }catch(e){} } chainBusy = false; }, 1900);
+    paint();
+  }
+  setInterval(chainTick, 250);
+
+  /* Keep the deer take for the current base warm (playing, hidden),
+     so a visit fades in on a moving scene; park the other variant. */
+  function syncDeerWarmth(){
+    var want = deerVariant();
+    Object.keys(deerEls).forEach(function(k){
+      if (k === want) playV(deerEls[k]);
+      else if (!deerEls[k].classList.contains('on')) { try{ deerEls[k].pause(); }catch(e){} }
+    });
+  }
 
   function paint(){
     var raining = (state.mode === 'rain');
-    var showVid = evt.active ? 'deer' : (raining ? 'day' : state.base);
-    Object.keys(vids).forEach(function(k){
-      var v = vids[k];
-      if (k === showVid){
-        v.classList.add('on');
-        try{ v.playbackRate = RATE; }catch(e){}
-        var p = v.play(); if(p&&p.catch) p.catch(function(){});
-      } else v.classList.remove('on');
+    var variant = deerVariant();
+    Object.keys(deerEls).forEach(function(k){
+      deerEls[k].classList.toggle('on', evt.active && k === variant);
     });
     rainGrade.classList.toggle('on', raining && !evt.active);
     rainCanvas.classList.toggle('on', raining && !evt.active);
     if (raining && !evt.active) startRain(); else stopRain();
+    var p = shownState ? pairs[shownState] : null;
     window.__flagshipState = { mode: state.mode, base: state.base, hour: state.hour,
-      wxCode: state.wxCode, temp: state.temp, video: showVid, rate: RATE,
+      wxCode: state.wxCode, temp: state.temp, rate: RATE,
+      video: evt.active ? ('deer-' + variant) : shownState,
+      deerVariant: evt.active ? variant : null,
+      chain: p ? { state: shownState, take: p.cur,
+                   src: (TAKES[shownState][p.cur] || '').split('%2F').pop() } : null,
       event: evt.active ? evt.name : null, eventCount: evt.count };
     window.__flagshipEvent = { active: evt.active, name: evt.name, count: evt.count,
+      variant: evt.active ? variant : null,
       nextInSec: evt.active ? 0 : Math.max(0, Math.round((evt.nextAt - Date.now())/1000)) };
   }
 
@@ -189,6 +274,8 @@
     var raining = qs.has('forceWeather') ? (qs.get('forceWeather') === 'rain')
                                           : !!(state.wxCode != null && RAIN_CODES[state.wxCode]);
     state.base = base; state.mode = raining ? 'rain' : base; state.hour = h;
+    showState(feedState());
+    syncDeerWarmth();
     if (audio.on) setAmbience(raining && !evt.active ? 'rain' : 'water');
     paint();
   }
@@ -215,19 +302,22 @@
 
   /* ---------- LIFE EVENTS — the habits schedule ----------
      The place occasionally changes the way a real place does.
-     A deer comes to drink at dawn/day: irregular, every ~50–100s,
-     stays ~18s, then the garden returns. No deer in the rain.   */
+     THE DEER KEEPS DAWN AND DUSK (Shawn's ruling, 2026-12-06
+     ~19:46 MST): she is crepuscular — she drinks at dawn and at
+     day, and she visits the lantern-lit pool at dusk too.
+     Irregular, every ~50–100s, stays ~18s. No deer in the rain. */
   function scheduleDeer(delayMs){
     evt.nextAt = Date.now() + delayMs;
     setTimeout(fireDeer, delayMs);
   }
   function fireDeer(){
     if (evt.active) return;
-    if (state.mode === 'rain' || (state.base !== 'dawn' && state.base !== 'day')){
+    if (state.mode === 'rain' || !state.base){
       scheduleDeer(20000 + Math.random()*20000); return; /* wrong moment: check back */
     }
     evt.active = true; evt.name = 'deer'; evt.count++;
     evt.endsAt = Date.now() + 18000;
+    syncDeerWarmth();
     paint();
     setTimeout(endDeer, 18000);
   }
@@ -239,11 +329,11 @@
   if (qs.get('forceEvent') === 'deer'){ evt.nextAt = Date.now() + 4000; setTimeout(fireDeer, 4000); }
   else scheduleDeer(45000 + Math.random()*45000); /* first visit inside the first minute or so */
 
-  /* ---------- THE MINUTE — drift that chains the take ----------
+  /* ---------- THE MINUTE — drift that chains the takes ----------
      Over each minute the framing breathes (scale/translate on a
      two-minute cycle) and a warm light wanders slowly, while the
-     rate breathes a hair either side of 0.875. The boomerang's
-     motion therefore never repeats in the same frame or light. */
+     rate breathes a hair either side of 0.875. The chained takes
+     therefore never repeat in the same frame or light. */
   var driftStart = Date.now();
   function driftTick(){
     var el = (Date.now() - driftStart)/1000;
@@ -251,11 +341,11 @@
     var scale = 1.035 + 0.028 * Math.sin(ph);
     var tx = 7 * Math.sin(ph * 0.7 + 1.3), ty = 4.5 * Math.cos(ph * 0.5 + 0.4);
     var tr = 'scale(' + scale.toFixed(4) + ') translate(' + tx.toFixed(1) + 'px,' + ty.toFixed(1) + 'px)';
-    Object.keys(vids).forEach(function(k){ if (vids[k].classList.contains('on')) vids[k].style.transform = tr; });
+    allVids().forEach(function(v){ if (v.classList.contains('on')) v.style.transform = tr; });
     lightDrift.style.opacity = (0.09 + 0.05 * (0.5 + 0.5 * Math.sin(el * 0.045 + 1.0))).toFixed(3);
     lightDrift.style.backgroundPosition = (50 + 9 * Math.sin(el * 0.021)).toFixed(1) + '% ' + (38 + 6 * Math.cos(el * 0.016)).toFixed(1) + '%';
     var r = RATE + 0.015 * Math.sin(el * 0.05);
-    Object.keys(vids).forEach(function(k){ try{ vids[k].playbackRate = r; }catch(e){} });
+    allVids().forEach(function(v){ try{ v.playbackRate = r; }catch(e){} });
     window.__flagshipRate = +r.toFixed(3);
   }
   setInterval(driftTick, 1000); driftTick();
@@ -280,7 +370,7 @@
     return c;
   })();
   function sizeLife(){
-    var c = document.getElementById('cover');
+    var c = el('cover');
     lifeCanvas.width = c.clientWidth; lifeCanvas.height = c.clientHeight;
     if (!flies.length){
       for (var i=0;i<24;i++) flies.push({
@@ -346,7 +436,7 @@
      (lower band of the frame, where the water sits).        */
   var rainCtx = rainCanvas.getContext('2d'), rainRun = false, drops = [], rings = [];
   function sizeRain(){
-    var c = document.getElementById('cover');
+    var c = el('cover');
     rainCanvas.width = c.clientWidth; rainCanvas.height = c.clientHeight;
   }
   function startRain(){
@@ -418,7 +508,7 @@
     audio.gain.gain.linearRampToValueAtTime(kind === 'rain' ? .11 : .16, t + .8);
     audio.rainGain.gain.linearRampToValueAtTime(kind === 'rain' ? .05 : 0, t + .8);
   }
-  var soundBtn = document.getElementById('soundBtn');
+  var soundBtn = el('soundBtn');
   soundBtn.addEventListener('click', function(){
     if (!audio.on){
       if (!audio.ctx && !buildAudio()) return;
@@ -438,7 +528,8 @@
   });
 
   document.addEventListener('touchstart', function(){
-    Object.keys(vids).forEach(function(k){ var p = vids[k].play(); if(p&&p.catch) p.catch(function(){}); });
+    allVids().forEach(function(v){ if (v.classList.contains('on')) playV(v); });
+    syncDeerWarmth();
   }, { once:true, passive:true });
 
   sizeLife();
