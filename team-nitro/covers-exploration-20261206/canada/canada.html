@@ -19,10 +19,11 @@
   #cover{position:relative;width:100%;height:420px;overflow:hidden;background:#000}
   @media (min-width:1024px){ #cover{height:495px} }
 
-  /* Living loops stacked; scenes cross-fade at the settled pace,
-     never slideshow snaps. Only the tuned-in scene is visible. */
+  /* Two living layers; takes and scenes cross-fade between them,
+     never a cut, never a slideshow snap. A slow drift breathes on
+     the active layer so no two passes are ever pixel-identical. */
   .loopVid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;
-    opacity:0;transition:opacity 1.8s ease-in-out}
+    opacity:0;transition:opacity 1.6s ease-in-out}
   .loopVid.on{opacity:1}
 
   /* TRUE SUN GRADE — computed from the home's real coordinates and
@@ -74,12 +75,8 @@
 </head>
 <body>
 <div id="cover">
-  <video class="loopVid" data-scene="moraine"    muted loop playsinline preload="auto"></video>
-  <video class="loopVid" data-scene="lakelouise" muted loop playsinline preload="auto"></video>
-  <video class="loopVid" data-scene="niagara"    muted loop playsinline preload="auto"></video>
-  <video class="loopVid" data-scene="peggys"     muted loop playsinline preload="auto"></video>
-  <video class="loopVid" data-scene="longbeach"  muted loop playsinline preload="auto"></video>
-  <video class="loopVid" data-scene="aurora"     muted loop playsinline preload="auto"></video>
+  <video id="layerA" class="loopVid" muted playsinline preload="auto"></video>
+  <video id="layerB" class="loopVid" muted playsinline preload="auto"></video>
   <div id="sunGrade"></div>
   <div id="wxGrade"></div>
   <canvas id="wxCanvas"></canvas>
@@ -95,25 +92,39 @@
   "use strict";
   var HOST = "https://naya-proof-host.nayapower.workers.dev/idproof-owner-20261203?ref=covers-proof-20261206&file=";
   var DIR = "team-nitro%2Fcovers-exploration-20261206%2Fcanada%2F";
-  var SCENE_SEC = 9; /* the settled pace — Shawn's eye, 2026-12-06 ~18:57 MST */
 
-  /* The vault: Canada's iconic places, each a living loop.
-     ambience: the sound the place makes. lead: the daypart whose
-     hour brings this scene to the front of the rotation. */
+  /* THE MINUTE CYCLE — Shawn, 2026-12-06 ~19:28 MST: a living scene
+     holds about a minute, then the flow moves to the next scene,
+     "a continuous flow with the day, not a loop." The old 9-second
+     pace belongs to the stills demo only. Within the minute the
+     scene sustains continuous life by CHAINED TAKES: separately
+     generated takes of the same place (different motion, the life
+     event generated into the B takes), boomerang variants on the
+     calm scenes, a fresh playback-rate jitter on every take, and a
+     slow drift — so no identical 8 seconds ever repeats.          */
+  var SCENE_HOLD_SEC = 60;
+
   var SCENES = [
-    { id:"moraine",    name:"Moraine Lake",    sub:"Alberta",          amb:"water", lead:"day"   },
-    { id:"lakelouise", name:"Lake Louise",     sub:"Alberta",          amb:"water", lead:"dawn"  },
-    { id:"niagara",    name:"Niagara Falls",   sub:"Ontario",          amb:"falls", lead:"day"   },
-    { id:"peggys",     name:"Peggy's Cove",    sub:"Nova Scotia",      amb:"ocean", lead:"dusk"  },
-    { id:"longbeach",  name:"Long Beach",      sub:"Tofino · British Columbia", amb:"ocean", lead:"dusk" },
-    { id:"aurora",     name:"Prairie Sky",     sub:"Saskatchewan",     amb:"night", lead:"night" }
+    { id:"moraine",    name:"Moraine Lake",    sub:"Alberta",          amb:"water", lead:"day",
+      takes:["moraine-loop.mp4","moraine-loop-boom.mp4","moraine-loop-b.mp4"] },
+    { id:"lakelouise", name:"Lake Louise",     sub:"Alberta",          amb:"water", lead:"dawn",
+      takes:["lakelouise-loop.mp4","lakelouise-loop-b.mp4"] },
+    { id:"niagara",    name:"Niagara Falls",   sub:"Ontario",          amb:"falls", lead:"day",
+      takes:["niagara-loop.mp4","niagara-loop-b.mp4"] },
+    { id:"peggys",     name:"Peggy's Cove",    sub:"Nova Scotia",      amb:"ocean", lead:"dusk",
+      takes:["peggys-loop.mp4","peggys-loop-b.mp4"] },
+    { id:"longbeach",  name:"Long Beach",      sub:"Tofino · British Columbia", amb:"ocean", lead:"dusk",
+      takes:["longbeach-loop.mp4","longbeach-loop-b.mp4"] },
+    { id:"aurora",     name:"Prairie Sky",     sub:"Saskatchewan",     amb:"night", lead:"night",
+      takes:["aurora-loop.mp4","aurora-loop-boom.mp4","aurora-loop-b.mp4"] }
   ];
-  var vids = {};
-  SCENES.forEach(function(s){
-    var v = document.querySelector('video[data-scene="' + s.id + '"]');
-    v.src = HOST + DIR + s.id + "-loop.mp4";
-    vids[s.id] = v;
-  });
+  var byId = {};
+  SCENES.forEach(function(s){ byId[s.id] = s; });
+
+  var layers = [document.getElementById('layerA'), document.getElementById('layerB')];
+  var preloader = document.createElement('video');
+  preloader.muted = true; preloader.preload = 'auto'; preloader.style.display = 'none';
+  document.getElementById('cover').appendChild(preloader);
 
   var placeName = document.getElementById('placeName');
   var wxLine = document.getElementById('wxLine');
@@ -125,9 +136,7 @@
   /* ---------- THE HOME (demo home: Kelowna, BC) ---------- */
   var HOME = { lat: 49.888, lon: -119.496, tz: 'America/Vancouver' };
 
-  /* ---------- TRUE SUN — the real minute, the real sky ----------
-     Solar elevation from the home's coordinates and the date.
-     The grade follows it: warm at low sun, deep at night.        */
+  /* ---------- TRUE SUN — the real minute, the real sky ---------- */
   function sunState(){
     var now = new Date();
     if (qs.has('forceHour')){
@@ -143,16 +152,12 @@
     var doy = Math.floor((Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate()) - start)/864e5);
     var decl = -23.44 * Math.cos((2*Math.PI/365) * (doy + 10)) * Math.PI/180;
     var lat = HOME.lat * Math.PI/180;
-    /* solar time ≈ clock time for the demo home (lon near tz meridian);
-       hour angle from local solar noon */
-    var solarNoon = 12 - (HOME.lon - (-120))/15; /* PST meridian -120 */
+    var solarNoon = 12 - (HOME.lon - (-120))/15;
     var ha = (hour - solarNoon) * 15 * Math.PI/180;
     var elev = Math.asin(Math.sin(lat)*Math.sin(decl) + Math.cos(lat)*Math.cos(decl)*Math.cos(ha)) * 180/Math.PI;
-    /* The daypart is read off the SUN, not the clock: in a Kelowna
-       December the sun is gone by five, and the tuning must know it. */
     var part;
     if (elev > 12) part = 'day';
-    else if (elev > -8) part = hour < 12 ? 'dawn' : 'dusk'; /* low sun / twilight */
+    else if (elev > -8) part = hour < 12 ? 'dawn' : 'dusk';
     else part = 'night';
     return { elev: elev, hour: hour, part: part };
   }
@@ -172,9 +177,7 @@
     sunGrade.style.background = bg; sunGrade.style.opacity = op;
   }
 
-  /* ---------- LIVING WEATHER — tuned in, live ----------
-     Open-Meteo for the home; the state tunes grade + canvas +
-     ambience across every scene, the way weather covers a country. */
+  /* ---------- LIVING WEATHER — tuned in, live ---------- */
   var RAIN_CODES = {51:1,53:1,55:1,56:1,57:1,61:1,63:1,65:1,66:1,67:1,80:1,81:1,82:1,95:1,96:1,99:1};
   var SNOW_CODES = {71:1,73:1,75:1,77:1,85:1,86:1};
   var WX_TEXT = {0:"Clear sky",1:"Mainly clear",2:"Partly cloudy",3:"Overcast",45:"Fog",48:"Fog",
@@ -183,7 +186,7 @@
     71:"Light snow",73:"Snow",75:"Heavy snow",77:"Snow grains",80:"Light showers",
     81:"Showers",82:"Heavy showers",85:"Snow showers",86:"Snow showers",
     95:"Thunderstorm",96:"Thunderstorm",99:"Thunderstorm"};
-  var wx = { code:null, temp:null, kind:'clear' };
+  var wx = { code:null, temp:null };
 
   function wxKind(){
     if (qs.has('forceWeather')){
@@ -209,7 +212,7 @@
         if (j && j.current){ wx.code = j.current.weather_code; wx.temp = Math.round(j.current.temperature_2m); }
         renderWx(); applyTuning();
       })
-      .catch(function(){ applyTuning(); /* no weather: the sun alone tunes */ });
+      .catch(function(){ applyTuning(); });
   }
   function renderWx(){
     if (wx.temp == null || wx.code == null) return;
@@ -247,47 +250,103 @@
   function stopWx(){ wxRun = false; if (ctx) ctx.clearRect(0,0,wxCanvas.width,wxCanvas.height); }
   window.addEventListener('resize', function(){ if (wxRun) sizeCanvas(); });
 
-  /* ---------- THE ROTATION — tuned to the hour ----------
-     Life matched to the hour: the scene whose light belongs to
-     this part of the day leads; the rest follow in vault order.
-     Scenes hold the settled 9 seconds and cross-fade — and each
-     new pass starts one step later, never the identical spin. */
-  var order = [], idx = 0, timer = null;
-  function buildOrder(part, pass){
+  /* ---------- THE FLOW — minute cycle, chained takes ----------
+     The rotation is tuned to the hour: the scene whose light
+     belongs to this part of the day leads. A scene holds ~60s;
+     the move to the next scene happens at a take boundary, so a
+     hold runs 60–70s — duration serves presence, not a grid.
+     Test hook: ?scene=<id> pins one scene for the seam proof.   */
+  var order = [], orderIdx = 0, pass = 0;
+  var cur = { scene:null, takeIdx:0, layer:0, sceneStart:0, driftIn:true };
+  window.__canadaChain = [];
+
+  function buildOrder(part, passNo){
     var leadIdx = 0;
-    SCENES.forEach(function(s,i){ if (s.lead === part) leadIdx = i; });
-    /* first scene of this daypart in vault order leads */
     for (var i=0;i<SCENES.length;i++) if (SCENES[i].lead === part){ leadIdx = i; break; }
     var rot = [];
-    for (var k=0;k<SCENES.length;k++) rot.push(SCENES[(leadIdx + pass + k) % SCENES.length]);
+    for (var k=0;k<SCENES.length;k++) rot.push(SCENES[(leadIdx + passNo + k) % SCENES.length]);
     return rot;
   }
-  function showScene(s){
-    SCENES.forEach(function(o){
-      var v = vids[o.id];
-      if (o.id === s.id){ v.classList.add('on'); var p = v.play(); if (p && p.catch) p.catch(function(){}); }
-      else v.classList.remove('on');
-    });
+  function pinnedScene(){ return qs.has('scene') && byId[qs.get('scene')] ? byId[qs.get('scene')] : null; }
+
+  function nextScene(){
+    var pin = pinnedScene();
+    if (pin) return pin;
+    orderIdx++;
+    if (orderIdx >= order.length){ pass++; order = buildOrder(sunState().part, pass); orderIdx = 0; }
+    return order[orderIdx];
+  }
+
+  function setLabel(s){
     placeName.style.opacity = 0;
     setTimeout(function(){
       placeName.innerHTML = s.name + ' <span class="dot">·</span> <span class="sub">' + s.sub + '</span>';
       placeName.style.opacity = 1;
     }, 450);
-    if (audio.on) setAmbience(wxKind() === 'rain' ? 'rain' : s.amb);
-    window.__canadaScene = s.id;
   }
-  var pass = 0;
-  function startRotation(){
-    var sun = sunState();
-    order = buildOrder(sun.part, pass);
-    idx = 0;
-    showScene(order[0]);
-    if (timer) clearInterval(timer);
-    timer = setInterval(function(){
-      idx++;
-      if (idx >= order.length){ pass++; order = buildOrder(sunState().part, pass); idx = 0; }
-      showScene(order[idx]);
-    }, SCENE_SEC * 1000);
+
+  function playTake(scene, takeIdx){
+    var file = scene.takes[takeIdx % scene.takes.length];
+    var off = layers[1 - cur.layer], on = layers[cur.layer];
+    var rate = 0.94 + Math.random() * 0.12; /* fresh jitter every take */
+    off.src = HOST + DIR + file;
+    off.playbackRate = rate;
+    off.loop = false;
+    var started = false;
+    function go(){
+      if (started) return; started = true;
+      var p = off.play(); if (p && p.catch) p.catch(function(){});
+      off.classList.add('on'); on.classList.remove('on');
+      on.onended = null; /* the retired layer must never advance the chain */
+      setTimeout(function(){ try { on.pause(); } catch(e){} }, 2000);
+      /* the slow drift: breathe in on one scene, out on the next */
+      off.style.transition = 'opacity 1.6s ease-in-out, transform ' + Math.round(SCENE_HOLD_SEC + 12) + 's linear';
+      off.style.transform = cur.driftIn ? 'scale(1.045)' : 'scale(1.0)';
+      cur.layer = 1 - cur.layer;
+      cur.takeIdx = takeIdx;
+      window.__canadaScene = scene.id;
+      window.__canadaTake = file;
+      window.__canadaChain.push({ scene: scene.id, take: file, rate: Math.round(rate*100)/100, at: Math.round(performance.now()/100)/10 });
+      warmNext(scene, takeIdx);
+    }
+    if (off.readyState >= 3) go();
+    else off.addEventListener('canplay', go, { once:true });
+    off.onended = function(){ advance(); };
+    /* safety: if 'ended' never lands, advance on schedule anyway */
+    clearTimeout(cur.safety);
+    cur.safety = setTimeout(function(){ advance(); }, 26000);
+  }
+
+  function warmNext(scene, takeIdx){
+    var next = scene.takes[(takeIdx + 1) % scene.takes.length];
+    preloader.src = HOST + DIR + next;
+  }
+
+  function advance(){
+    var now = performance.now();
+    var heldSec = (now - cur.sceneStart) / 1000;
+    if (heldSec >= SCENE_HOLD_SEC){
+      var ns = nextScene();
+      cur.scene = ns; cur.sceneStart = now; cur.driftIn = !cur.driftIn;
+      setLabel(ns);
+      if (audio.on) setAmbience(wxKind() === 'rain' ? 'rain' : ns.amb);
+      playTake(ns, 0);
+      applyTuning();
+    } else {
+      playTake(cur.scene, cur.takeIdx + 1);
+    }
+  }
+
+  function startFlow(){
+    var pin = pinnedScene();
+    if (pin){ order = [pin]; orderIdx = 0; cur.scene = pin; }
+    else {
+      order = buildOrder(sunState().part, 0);
+      orderIdx = 0; cur.scene = order[0];
+    }
+    cur.sceneStart = performance.now();
+    setLabel(cur.scene);
+    playTake(cur.scene, 0);
   }
 
   /* ---------- THE TUNING — sun + weather over the whole vault ---------- */
@@ -296,23 +355,17 @@
     applySunGrade(sun);
     var kind = wxKind();
     wxGrade.className = kind === 'clear' ? '' : kind;
-    wxGrade.id = 'wxGrade';
     if (kind === 'rain' || kind === 'snow'){ wxCanvas.classList.add('on'); startWx(kind); }
     else { wxCanvas.classList.remove('on'); stopWx(); }
-    if (audio.on) setAmbience(kind === 'rain' ? 'rain' : (currentScene() ? currentScene().amb : 'water'));
+    if (audio.on && cur.scene) setAmbience(kind === 'rain' ? 'rain' : cur.scene.amb);
     window.__canadaTuning = { hour: Math.round(sun.hour*100)/100, sunElev: Math.round(sun.elev*10)/10,
       daypart: sun.part, wxCode: wx.code, wxText: wx.code != null ? (WX_TEXT[wx.code]||'') : null,
       temp: wx.temp, wxKind: kind, leadScene: order.length ? order[0].id : null,
-      scene: window.__canadaScene || null };
-  }
-  function currentScene(){
-    for (var i=0;i<SCENES.length;i++) if (SCENES[i].id === window.__canadaScene) return SCENES[i];
-    return null;
+      scene: window.__canadaScene || null, take: window.__canadaTake || null,
+      holdSec: SCENE_HOLD_SEC };
   }
 
-  /* ---------- SOUND OF HOME — opt-in, procedural, per place ----------
-     Water: low brown noise, breathing. Falls: fuller, brighter.
-     Ocean: slow swells. Night: near-silent air. Rain: patter on top. */
+  /* ---------- SOUND OF HOME — opt-in, procedural, per place ---------- */
   var audio = { on:false, ctx:null, gain:null, rainGain:null, lp:null, lfoG:null };
   function buildAudio(){
     var AC = window.AudioContext || window.webkitAudioContext;
@@ -356,7 +409,7 @@
       if (!audio.ctx && !buildAudio()) return;
       audio.ctx.resume();
       audio.on = true;
-      setAmbience(wxKind() === 'rain' ? 'rain' : (currentScene() ? currentScene().amb : 'water'));
+      setAmbience(wxKind() === 'rain' ? 'rain' : (cur.scene ? cur.scene.amb : 'water'));
       soundBtn.innerHTML = 'Sound <span class="dot">·</span> On';
       soundBtn.setAttribute('aria-pressed','true');
     } else {
@@ -370,10 +423,10 @@
   });
 
   document.addEventListener('touchstart', function(){
-    SCENES.forEach(function(s){ var p = vids[s.id].play(); if (p && p.catch) p.catch(function(){}); });
+    layers.forEach(function(v){ var p = v.play(); if (p && p.catch) p.catch(function(){}); });
   }, { once:true, passive:true });
 
-  startRotation();       /* the hour chooses the lead scene */
+  startFlow();           /* the hour chooses the lead scene */
   applyTuning();         /* the sun tunes the light */
   fetchWeather();        /* then the live sky tunes the rest */
   setInterval(applyTuning, 60000);
