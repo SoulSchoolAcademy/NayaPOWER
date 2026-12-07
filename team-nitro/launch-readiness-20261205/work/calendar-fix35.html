@@ -4989,6 +4989,192 @@ body {
   }
 }
 </style>
+<style id="cal-facelift4-20261207">
+/* ============ FACELIFT ROUND 4 - THE SECOND COLD-LAND (2026-12-07) ============
+   The captain's cold-land of round 3 (1920x1000, rendered screen) failed
+   the checkerboard AGAIN: at 100% zoom all 31 squares read uniform
+   near-black; the alternation showed only at 2x zoom (weave vs smooth).
+   Round 3's pixel step (22.7 vs 37.2) is still near-black territory -
+   three rounds of "lift one step" is a failed approach, so this round
+   changes it: the alternation is STRUCTURAL at cell scale.
+   WHY NOT THE VERBATIM STACKS: the favourites were measured at their
+   own scale for this report. The intelligent board's stack, rendered
+   on a 300px board swatch, sits at RGB ~(4,4,5) across most of its
+   face - the board is beautiful because it is large, lit by its
+   content, and read whole; a calendar cell cut from it is a black
+   square. The instant message board's verbatim fall renders ~17.
+   Neither stack, verbatim, can make a readable 150px (or 52px) cell.
+   So the cells are built from the favourites' INGREDIENTS at cell
+   scale - a scale adaptation of the harvest, named as such, not a new
+   invention and not a verbatim claim:
+   ODD  = the message board's woven grain (its three r77 layers; the
+          thread alphas raised .052/.042/.38 -> .10/.07/.30 so the weave
+          reads at cell size) over a graphite fall lifted into the
+          visible range, its sheen falling from the top-left.
+   EVEN = the intelligent board's construction (top shade, its fine
+          45/135 hatch layers, its corner radial) with the board-scale
+          black cap become a 22px top shade, its fall lifted, and ONE
+          diagonal sheen band crossing the cell from the top-right -
+          the opposite diagonal from the odd side.
+   The alternation is therefore threefold: weave vs smooth, dark vs
+   light, sheen \ vs sheen /. Measured target (probe-proven before
+   this seam was written): odd median ~45-52, even ~58-65 with a sheen
+   peak ~110, at 150px and at 52px alike.
+   (2) THE BANDS take the even construction one step down (the band
+   fall) - the same material family, no near-black band.
+   (3) ONE BASELINE: the headliner grid centres its items, which put
+   Your Stats ~(row height - 40)/2 below the absolutely-seated Back to
+   Month. The grid now starts its items at the top, so both buttons'
+   tops sit on the daybar's padding line - measured equal.
+   (4) THE COMET: round 3's rim arc moved in pixels but not to the eye
+   - its sectors were dim and its static gloss (white .85) read as THE
+   highlight, standing still. The rim now carries a comet: a bright
+   bead head with a wide white arc tail, turning at 2.8s, and the
+   static gloss is dimmed to .5 so it stops impersonating the light.
+   (5) THE BOOKING TRUTHS (base edits F1-F7): typed words survive every
+   form rebuild; passed hours say "Passed", never "Open". */
+
+/* (1) odd squares - the woven favourite, at cell scale */
+#screen-month .grid .cell {
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.10) 0 1px, transparent 1px 3px),
+      repeating-linear-gradient(45deg, rgba(255,255,255,.07) 0 2px, transparent 2px 5px),
+      repeating-linear-gradient(-45deg, rgba(0,0,0,.30) 0 2px, transparent 2px 5px),
+    linear-gradient(115deg, rgba(255,255,255,.10) 0%, transparent 34%),
+    linear-gradient(150deg,#343440 0%,#1f1f2a 46%,#15151f 78%,#0e0e14 100%);
+}
+/* (1) even squares - the sheen favourite, at cell scale */
+#screen-month .grid .cell:nth-child(even) {
+  background:
+    linear-gradient(180deg, rgba(0,0,0,.55) 0, rgba(0,0,0,.18) 10px, transparent 22px),
+      linear-gradient(245deg, transparent 30%, rgba(255,255,255,.17) 46%, rgba(255,255,255,.05) 54%, transparent 68%),
+      repeating-linear-gradient(45deg, rgba(255,255,255,.035) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(135deg, rgba(255,255,255,.028) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(45deg, rgba(0,0,0,.16) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(135deg, rgba(0,0,0,.14) 0 1px, transparent 1px 6px),
+      radial-gradient(120% 90% at 82% -30%, rgba(255,255,255,.07), transparent 60%),
+      linear-gradient(145deg,#555664 0%,#3c3d49 30%,#31323c 52%,#26272f 76%,#1c1d24 100%);
+  background-size: auto,auto,12px 12px,12px 12px,12px 12px,12px 12px,auto,auto;
+}
+.elite-cal .mc-day {
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.10) 0 1px, transparent 1px 3px),
+      repeating-linear-gradient(45deg, rgba(255,255,255,.07) 0 2px, transparent 2px 5px),
+      repeating-linear-gradient(-45deg, rgba(0,0,0,.30) 0 2px, transparent 2px 5px),
+    linear-gradient(115deg, rgba(255,255,255,.10) 0%, transparent 34%),
+    linear-gradient(150deg,#343440 0%,#1f1f2a 46%,#15151f 78%,#0e0e14 100%) !important;
+}
+.elite-cal .mc-day:nth-child(even) {
+  background:
+    linear-gradient(180deg, rgba(0,0,0,.55) 0, rgba(0,0,0,.18) 10px, transparent 22px),
+      linear-gradient(245deg, transparent 30%, rgba(255,255,255,.17) 46%, rgba(255,255,255,.05) 54%, transparent 68%),
+      repeating-linear-gradient(45deg, rgba(255,255,255,.035) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(135deg, rgba(255,255,255,.028) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(45deg, rgba(0,0,0,.16) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(135deg, rgba(0,0,0,.14) 0 1px, transparent 1px 6px),
+      radial-gradient(120% 90% at 82% -30%, rgba(255,255,255,.07), transparent 60%),
+      linear-gradient(145deg,#555664 0%,#3c3d49 30%,#31323c 52%,#26272f 76%,#1c1d24 100%) !important;
+  background-size: auto,auto,12px 12px,12px 12px,12px 12px,12px 12px,auto,auto !important;
+}
+
+/* (2) the bands - the same sheen material, one step down */
+.monthbar {
+  background:
+    linear-gradient(180deg, rgba(0,0,0,.5) 0, rgba(0,0,0,.15) 10px, transparent 22px),
+      linear-gradient(245deg, transparent 30%, rgba(255,255,255,.15) 46%, rgba(255,255,255,.04) 54%, transparent 68%),
+      repeating-linear-gradient(45deg, rgba(255,255,255,.035) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(135deg, rgba(255,255,255,.028) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(45deg, rgba(0,0,0,.16) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(135deg, rgba(0,0,0,.14) 0 1px, transparent 1px 6px),
+      linear-gradient(145deg,#454650 0%,#30313c 34%,#21222a 58%,#16171c 100%);
+  background-size: auto,auto,12px 12px,12px 12px,12px 12px,12px 12px,auto;
+}
+#screen-day .daybar {
+  background:
+    linear-gradient(180deg, rgba(0,0,0,.5) 0, rgba(0,0,0,.15) 10px, transparent 22px),
+      linear-gradient(245deg, transparent 30%, rgba(255,255,255,.15) 46%, rgba(255,255,255,.04) 54%, transparent 68%),
+      repeating-linear-gradient(45deg, rgba(255,255,255,.035) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(135deg, rgba(255,255,255,.028) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(45deg, rgba(0,0,0,.16) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(135deg, rgba(0,0,0,.14) 0 1px, transparent 1px 6px),
+      linear-gradient(145deg,#454650 0%,#30313c 34%,#21222a 58%,#16171c 100%) !important;
+  background-size: auto,auto,12px 12px,12px 12px,12px 12px,12px 12px,auto !important;
+}
+
+/* (3) one baseline for the two header buttons */
+#screen-day .official-headliner { align-items: start !important; }
+#screen-day .official-headliner .stats-btn { align-self: start !important; }
+
+/* (4) the comet on the rim - bead head, arc tail, 2.8s */
+.tl-slot .tl-jewel::before {
+  inset: 0 !important;
+  background:
+    radial-gradient(circle 3.2px at 50% 2.2px, rgba(255,255,255,1) 0%, rgba(255,255,255,.85) 55%, transparent 78%),
+    conic-gradient(from 210deg, transparent 0deg, rgba(255,255,255,.28) 26deg, rgba(255,255,255,.95) 58deg, rgba(255,255,255,.35) 84deg, transparent 118deg, color-mix(in srgb,var(--jc) 72%, #ffffff) 196deg, transparent 252deg, rgba(255,255,255,.5) 326deg, transparent 360deg) !important;
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
+  animation: jewel-flow 2.8s linear infinite !important;
+}
+/* the gloss steps back - a sheen, not the highlight */
+.tl-slot .tl-jewel::after {
+  background: radial-gradient(circle at 34% 26%, rgba(255,255,255,.5) 0%, rgba(255,255,255,.10) 26%, transparent 48%), radial-gradient(circle at 74% 86%, rgba(0,0,0,.5) 0%, transparent 55%) !important;
+}
+
+/* (5b) passed hours read passed */
+.tl-slot.tl-past { cursor: default !important; opacity: .62; }
+.tl-slot.tl-past .tl-jewel { filter: saturate(.45) brightness(.8); }
+.tl-slot .tl-passed { font-size: 17px !important; font-weight: 700 !important; color: rgba(255,255,255,.55) !important; text-shadow: 0 1px 0 #000 !important; }
+
+/* (1b) phone scale: the cells stand ~150px tall and the day header
+   stacks ~224px tall, so the falls keep their light lower down - the
+   lower halves must not sink to black at phone aspect */
+@media (max-width: 700px) {
+  #screen-month .grid .cell {
+    background:
+      repeating-linear-gradient(90deg, rgba(255,255,255,.12) 0 1px, transparent 1px 3px),
+      repeating-linear-gradient(45deg, rgba(255,255,255,.08) 0 2px, transparent 2px 5px),
+      repeating-linear-gradient(-45deg, rgba(0,0,0,.30) 0 2px, transparent 2px 5px),
+      linear-gradient(115deg, rgba(255,255,255,.10) 0%, transparent 34%),
+      linear-gradient(150deg,#383846 0%,#23232f 46%,#17171f 78%,#101017 100%);
+  }
+  #screen-month .grid .cell:nth-child(even) {
+    background:
+      linear-gradient(180deg, rgba(0,0,0,.55) 0, rgba(0,0,0,.18) 10px, transparent 22px),
+      linear-gradient(245deg, transparent 30%, rgba(255,255,255,.17) 46%, rgba(255,255,255,.05) 54%, transparent 68%),
+      linear-gradient(160deg, transparent 52%, rgba(255,255,255,.11) 76%, transparent 94%),
+      repeating-linear-gradient(45deg, rgba(255,255,255,.035) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(135deg, rgba(255,255,255,.028) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(45deg, rgba(0,0,0,.16) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(135deg, rgba(0,0,0,.14) 0 1px, transparent 1px 6px),
+      radial-gradient(120% 90% at 82% -30%, rgba(255,255,255,.07), transparent 60%),
+      linear-gradient(145deg,#595a68 0%,#41424f 30%,#35363f 52%,#2a2b33 76%,#202128 100%);
+    background-size: auto,auto,auto,12px 12px,12px 12px,12px 12px,12px 12px,auto,auto;
+  }
+  .monthbar {
+    background:
+      linear-gradient(180deg, rgba(0,0,0,.5) 0, rgba(0,0,0,.15) 10px, transparent 22px),
+      linear-gradient(245deg, transparent 30%, rgba(255,255,255,.15) 46%, rgba(255,255,255,.04) 54%, transparent 68%),
+      repeating-linear-gradient(45deg, rgba(255,255,255,.035) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(135deg, rgba(255,255,255,.028) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(45deg, rgba(0,0,0,.16) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(135deg, rgba(0,0,0,.14) 0 1px, transparent 1px 6px),
+      linear-gradient(145deg,#4a4b57 0%,#34353f 34%,#26272f 58%,#1d1e26 100%);
+    background-size: auto,auto,12px 12px,12px 12px,12px 12px,12px 12px,auto;
+  }
+  #screen-day .daybar {
+    background:
+      linear-gradient(180deg, rgba(0,0,0,.5) 0, rgba(0,0,0,.15) 10px, transparent 22px),
+      linear-gradient(245deg, transparent 30%, rgba(255,255,255,.15) 46%, rgba(255,255,255,.04) 54%, transparent 68%),
+      repeating-linear-gradient(45deg, rgba(255,255,255,.035) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(135deg, rgba(255,255,255,.028) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(45deg, rgba(0,0,0,.16) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(135deg, rgba(0,0,0,.14) 0 1px, transparent 1px 6px),
+      linear-gradient(145deg,#4a4b57 0%,#34353f 34%,#26272f 58%,#1d1e26 100%) !important;
+    background-size: auto,auto,12px 12px,12px 12px,12px 12px,12px 12px,auto !important;
+  }
+}
+</style>
+
 
 
 </head>
@@ -6285,6 +6471,16 @@ body {
             return fmtTime(String(dd.getHours()).padStart(2, "0") + ":" + String(dd.getMinutes()).padStart(2, "0"));
           }
           var tl = "";
+          /* R4 - the timeline and the booking flow must agree: an hour the
+             flow cannot book is not "Open". Bookable = the flow's own free
+             times (mcFreeTimes at the finest step) hold a time in that
+             hour; a past day has none. Passed hours say "Passed" and stop
+             being bookable slots (the tl-past guards in F7). */
+          var kp4 = k.split("-");
+          var tDay4 = new Date(parseInt(kp4[0], 10), parseInt(kp4[1], 10) - 1, parseInt(kp4[2], 10));
+          var pastDay4 = k < keyOf(new Date());
+          var freeHour4 = {};
+          if (!pastDay4) { mcFreeTimes(tDay4, 15).forEach(function (t) { freeHour4[parseInt(t.split(":")[0], 10)] = true; }); }
           for (var h = 6; h <= 21; h++) {
             var hh = h % 12; if (hh === 0) hh = 12;
             var hlabel = hh + " " + (h < 12 ? "AM" : "PM");
@@ -6299,9 +6495,10 @@ body {
                hour shows its real booking (never invented); an open hour
                says so honestly. Tapping a slot opens the book-a-time
                flow for that hour (openBookFor, wired once below). */
-            tl += '<div class="tl-slot' + (inHour.length ? ' tl-booked' : '') + '" role="button" tabindex="0" data-slot="' + String(h).padStart(2, "0") + ':00" aria-label="Book ' + hlabel + (inHour.length ? ' — ' + inHour.length + ' booked' : ' — open') + '">' +
+            var passed4 = !inHour.length && !freeHour4[h];
+            tl += '<div class="tl-slot' + (inHour.length ? ' tl-booked' : '') + (passed4 ? ' tl-past' : '') + '"' + (passed4 ? ' aria-disabled="true"' : ' role="button" tabindex="0"') + ' data-slot="' + String(h).padStart(2, "0") + ':00" aria-label="' + (passed4 ? hlabel + ' — passed' : 'Book ' + hlabel + (inHour.length ? ' — ' + inHour.length + ' booked' : ' — open')) + '">' +
               '<span class="tl-hour">' + hlabel + '</span><span class="tl-jewel" aria-hidden="true"></span><span class="tl-state">' +
-              (chips.join(" ") || '<span class="tl-open">Open — tap to book</span>') + "</span></div>";
+              (chips.join(" ") || (passed4 ? '<span class="tl-passed">Passed</span>' : '<span class="tl-open">Open — tap to book</span>')) + "</span></div>";
           }
           return tl;
         }
@@ -7777,10 +7974,11 @@ body {
           document.addEventListener("click", function (ev) {
             if (ev.target.closest("[data-join]")) return;
             var s = ev.target.closest(".tl-slot");
+            if (s && s.classList.contains("tl-past")) return;
             if (s) openBookFor(s.getAttribute("data-slot"));
           });
           document.addEventListener("keydown", function (ev) {
-            if ((ev.key !== "Enter" && ev.key !== " ") || !ev.target.classList || !ev.target.classList.contains("tl-slot")) return;
+            if ((ev.key !== "Enter" && ev.key !== " ") || !ev.target.classList || !ev.target.classList.contains("tl-slot") || ev.target.classList.contains("tl-past")) return;
             ev.preventDefault();
             openBookFor(ev.target.getAttribute("data-slot"));
           });
@@ -7815,7 +8013,7 @@ body {
           var ap = parseInt(p[0], 10) >= 12 ? "PM" : "AM";
           return WEEKDAYS[day.getDay()] + ", " + MONTHS[day.getMonth()] + " " + day.getDate() + " · " + h12 + ":" + p[1] + " " + ap + " · " + dur + " minutes";
         }
-        var __mc = { day: null, time: null, dur: 30, meet: false, edit: null, kind: null, timePage: 0, confirmed: null, refused: null };
+        var __mc = { day: null, time: null, dur: 30, meet: false, edit: null, kind: null, timePage: 0, confirmed: null, refused: null, draftT: null, draftW: null, _rT: "", _rW: "" };
         function mcMinutes(t) { var p = String(t).split(":"); return parseInt(p[0], 10) * 60 + parseInt(p[1], 10); }
         function mcFreeTimes(day, durMin) {
           var k = keyOf(day);
@@ -7889,25 +8087,40 @@ body {
         }
         function mcRenderForm() {
           var form = $("eliteForm"); if (!form) return;
+          /* R4 - the form is rebuilt on every choice (kind, duration, time),
+             and the rebuild used to wipe whatever the citizen had typed:
+             the inputs were seeded from the edited appointment only, never
+             from the live fields, so clicking the meeting type cleared the
+             form. Capture first: if the live fields differ from what this
+             function last rendered, the citizen typed them - keep the
+             words in __mc.draftT/draftW and seed the rebuild from there. */
+          var ti = $("mcTitle"), wi = $("mcWho");
+          if (ti && (ti.value !== (__mc._rT || "") || (wi && wi.value !== (__mc._rW || "")))) {
+            __mc.draftT = ti.value; __mc.draftW = wi ? wi.value : "";
+          }
           if (__mc.confirmed) { mcRenderConfirm(); return; }
           if (!__mc.day || !__mc.time) {
+            __mc._rT = ""; __mc._rW = "";
             if (__mc.refused && __mc.day) { form.hidden = false; form.innerHTML = '<p class="r2-refused">' + escapeHTML(__mc.refused) + "</p>"; return; }
             form.hidden = true; form.innerHTML = ""; return;
           }
           var d = __mc.day;
           var kindLabel = r2KindLabel(__mc.kind);
+          var seedT = __mc.draftT != null ? __mc.draftT : (__mc.edit ? __mc.edit.title : "");
+          var seedW = __mc.draftW != null ? __mc.draftW : (__mc.edit ? (__mc.edit.who || "") : "");
           form.hidden = false;
           form.innerHTML =
             (__mc.refused ? '<p class="r2-refused">' + escapeHTML(__mc.refused) + "</p>" : "") +
-            '<p class="mc-chosen">' + r2WhenLine(d, __mc.time, __mc.dur) + " · " + kindLabel + "</p>" +
-            '<input type="text" id="mcTitle" placeholder="What is it?" aria-label="What is it?" maxlength="80" value="' + escapeHTML(__mc.edit ? __mc.edit.title : "").replace(/"/g, "&quot;") + '" />' +
-            '<input type="text" id="mcWho" placeholder="Who is it with?" aria-label="Who is it with?" maxlength="80" value="' + escapeHTML(__mc.edit ? (__mc.edit.who || "") : "").replace(/"/g, "&quot;") + '" />' +
+            '<p class="mc-chosen">' + r2WhenLine(d, __mc.time, __mc.dur) + " \u00b7 " + kindLabel + "</p>" +
+            '<input type="text" id="mcTitle" placeholder="What is it?" aria-label="What is it?" maxlength="80" value="' + escapeHTML(seedT).replace(/"/g, "&quot;") + '" />' +
+            '<input type="text" id="mcWho" placeholder="Who is it with?" aria-label="Who is it with?" maxlength="80" value="' + escapeHTML(seedW).replace(/"/g, "&quot;") + '" />' +
             '<button type="button" class="elite-bookpill" id="mcBook">' + (__mc.edit ? "Save the change" : "Book") + "</button>";
+          __mc._rT = seedT; __mc._rW = seedW;
         }
         function mcOpen(day, meet) {
           var cal = $("eliteCal"); if (!cal) return;
           __mc.day = day || sel; __mc.time = null; __mc.meet = !!meet; __mc.edit = null;
-          __mc.kind = meet ? "meet" : null; __mc.timePage = 0; __mc.confirmed = null; __mc.refused = null;
+          __mc.kind = meet ? "meet" : null; __mc.timePage = 0; __mc.confirmed = null; __mc.refused = null; __mc.draftT = null; __mc.draftW = null; __mc._rT = ""; __mc._rW = "";
           cal.hidden = false;
           mcRenderCal(); mcRenderForm();
           var b = $("tileBookBtn"); if (b) b.setAttribute("aria-expanded", "true");
@@ -7948,6 +8161,7 @@ body {
           rems.push({ day: k, time: __mc.time, remindAt: mcMinutes(__mc.time) - 30, title: title, who: who, created: new Date().toISOString() });
           if (rems.length > 50) rems = rems.slice(-50);
           LS.set(LS_KEYS.remind, rems);
+          __mc.draftT = null; __mc.draftW = null;
           __mc.confirmed = { day: __mc.day, time: __mc.time, dur: __mc.dur, title: title, who: who, kind: __mc.kind };
           __mc.refused = null;
           r2RefreshTiles();
