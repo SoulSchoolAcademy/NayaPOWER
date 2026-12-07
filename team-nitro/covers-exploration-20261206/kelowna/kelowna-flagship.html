@@ -17,10 +17,12 @@
   #cover{position:relative;width:100%;height:420px;overflow:hidden;background:#000}
   @media (min-width:1024px){ #cover{height:495px} }
 
-  /* Living loops stacked; the player cross-fades between states,
-     never cuts. Only the active loop is visible. */
+  /* Living takes stacked; the player cross-fades between states,
+     never cuts. Only the active take is visible. The slow transform
+     drift (JS, per-minute) breathes the framing so the chained take
+     never aligns with itself twice inside a minute. */
   .loopVid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;
-    opacity:0;transition:opacity 1.8s ease-in-out}
+    opacity:0;transition:opacity 1.8s ease-in-out, transform 1.6s linear;will-change:transform}
   .loopVid.on{opacity:1}
 
   /* Rain grade: soft grey light over the day loop when rain plays. */
@@ -30,6 +32,16 @@
   /* Rain itself: streaks + pool rings, drawn on canvas. */
   #rainCanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity 1.2s ease-in-out}
   #rainCanvas.on{opacity:1}
+
+  /* Slow light drift: a warm breath of light that wanders the scene
+     across the minute, so no two passes of the take share the same
+     light. Position/opacity are driven from JS. */
+  #lightDrift{position:absolute;inset:0;pointer-events:none;opacity:.10;
+    background:radial-gradient(ellipse 95% 75% at 50% 38%, rgba(255,216,150,.50), rgba(255,216,150,0) 62%);
+    background-size:165% 165%;background-position:50% 38%}
+
+  /* Life layer: procedural fireflies (dusk) + distant birds (dawn/day). */
+  #lifeCanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 
   #vig{position:absolute;inset:0;pointer-events:none;
     background:radial-gradient(ellipse 120% 105% at 50% 42%, rgba(0,0,0,0) 55%, rgba(0,0,0,.42) 100%)}
@@ -71,8 +83,11 @@
   <video id="vidDawn" class="loopVid" autoplay muted loop playsinline preload="auto"></video>
   <video id="vidDay"  class="loopVid" autoplay muted loop playsinline preload="auto"></video>
   <video id="vidDusk" class="loopVid" autoplay muted loop playsinline preload="auto"></video>
+  <video id="vidDeer" class="loopVid" autoplay muted loop playsinline preload="auto"></video>
   <div id="rainGrade"></div>
   <canvas id="rainCanvas"></canvas>
+  <div id="lightDrift"></div>
+  <canvas id="lifeCanvas"></canvas>
   <div id="vig"></div>
   <div id="placeLabel">
     <div id="placeName">The Waterfall Garden <span class="dot">·</span> <span class="sub">Kelowna</span></div>
@@ -84,18 +99,30 @@
 (function(){
   "use strict";
   var HOST = "https://naya-proof-host.nayapower.workers.dev/idproof-owner-20261203?ref=covers-proof-20261206&file=";
+  /* V2 TAKES — each state take is a BOOMERANG (forward + reversed,
+     cross-blended at the join): the motion never cuts and the cycle
+     doubles invisibly. Chained with the per-minute drift below, one
+     full minute of a scene reads as one continuous real minute. */
   var SRC = {
-    dawn: HOST + "team-nitro%2Fcovers-exploration-20261206%2Fkelowna%2Fwaterfall-dawn-loop.mp4",
-    day:  HOST + "team-nitro%2Fcovers-exploration-20261206%2Fkelowna%2Fwaterfall-loop.mp4",
-    dusk: HOST + "team-nitro%2Fcovers-exploration-20261206%2Fkelowna%2Fwaterfall-dusk-loop.mp4"
+    dawn: HOST + "team-nitro%2Fcovers-exploration-20261206%2Fkelowna%2Fwaterfall-dawn-boom.mp4",
+    day:  HOST + "team-nitro%2Fcovers-exploration-20261206%2Fkelowna%2Fwaterfall-day-boom.mp4",
+    dusk: HOST + "team-nitro%2Fcovers-exploration-20261206%2Fkelowna%2Fwaterfall-dusk-boom.mp4",
+    deer: HOST + "team-nitro%2Fcovers-exploration-20261206%2Fkelowna%2Fwaterfall-deer-loop.mp4"
   };
+  var RATE = 0.875; /* Shawn: "slow it down just a little bit" */
   var vids = { dawn: document.getElementById('vidDawn'),
                day:  document.getElementById('vidDay'),
-               dusk: document.getElementById('vidDusk') };
-  Object.keys(vids).forEach(function(k){ vids[k].src = SRC[k]; });
+               dusk: document.getElementById('vidDusk'),
+               deer: document.getElementById('vidDeer') };
+  Object.keys(vids).forEach(function(k){
+    vids[k].src = SRC[k];
+    vids[k].addEventListener('loadedmetadata', function(){ try{ vids[k].playbackRate = RATE; }catch(e){} });
+  });
 
   var rainGrade = document.getElementById('rainGrade');
   var rainCanvas = document.getElementById('rainCanvas');
+  var lightDrift = document.getElementById('lightDrift');
+  var lifeCanvas = document.getElementById('lifeCanvas');
   var wxLine = document.getElementById('wxLine');
   var qs = new URLSearchParams(location.search);
 
@@ -104,7 +131,8 @@
      Weather comes live from Open-Meteo for Kelowna (49.888, -119.496).
      Rain overrides the day base: rain is a layered weather system
      over the day loop (streaks + pool rings + soft grey grade).
-     Test hooks: ?forceHour=7&forceWeather=rain|clear             */
+     Test hooks: ?forceHour=7&forceWeather=rain|clear
+                 ?forceEvent=deer  (fires the deer visit ~4s in)   */
   var RAIN_CODES = {51:1,53:1,55:1,56:1,57:1,61:1,63:1,65:1,66:1,67:1,80:1,81:1,82:1,95:1,96:1,99:1};
   var WX_TEXT = {0:"Clear sky",1:"Mainly clear",2:"Partly cloudy",3:"Overcast",45:"Fog",48:"Fog",
     51:"Light drizzle",53:"Drizzle",55:"Drizzle",56:"Freezing drizzle",57:"Freezing drizzle",
@@ -127,24 +155,37 @@
   }
 
   var state = { base:null, mode:null, hour:null, wxCode:null, temp:null };
+  var evt = { active:false, name:null, count:0, nextAt:0, endsAt:0 };
+
+  function paint(){
+    var raining = (state.mode === 'rain');
+    var showVid = evt.active ? 'deer' : (raining ? 'day' : state.base);
+    Object.keys(vids).forEach(function(k){
+      var v = vids[k];
+      if (k === showVid){
+        v.classList.add('on');
+        try{ v.playbackRate = RATE; }catch(e){}
+        var p = v.play(); if(p&&p.catch) p.catch(function(){});
+      } else v.classList.remove('on');
+    });
+    rainGrade.classList.toggle('on', raining && !evt.active);
+    rainCanvas.classList.toggle('on', raining && !evt.active);
+    if (raining && !evt.active) startRain(); else stopRain();
+    window.__flagshipState = { mode: state.mode, base: state.base, hour: state.hour,
+      wxCode: state.wxCode, temp: state.temp, video: showVid, rate: RATE,
+      event: evt.active ? evt.name : null, eventCount: evt.count };
+    window.__flagshipEvent = { active: evt.active, name: evt.name, count: evt.count,
+      nextInSec: evt.active ? 0 : Math.max(0, Math.round((evt.nextAt - Date.now())/1000)) };
+  }
+
   function applyState(){
     var h = kelownaHour();
     var base = baseForHour(h);
     var raining = qs.has('forceWeather') ? (qs.get('forceWeather') === 'rain')
                                           : !!(state.wxCode != null && RAIN_CODES[state.wxCode]);
-    var mode = raining ? 'rain' : base;
-    var showVid = raining ? 'day' : base;
-    Object.keys(vids).forEach(function(k){
-      var v = vids[k];
-      if (k === showVid){ v.classList.add('on'); var p = v.play(); if(p&&p.catch) p.catch(function(){}); }
-      else v.classList.remove('on');
-    });
-    rainGrade.classList.toggle('on', raining);
-    rainCanvas.classList.toggle('on', raining);
-    if (raining) startRain(); else stopRain();
-    if (audio.on) setAmbience(raining ? 'rain' : 'water');
-    state.base = base; state.mode = mode; state.hour = h;
-    window.__flagshipState = { mode: mode, base: base, hour: h, wxCode: state.wxCode, temp: state.temp, video: showVid };
+    state.base = base; state.mode = raining ? 'rain' : base; state.hour = h;
+    if (audio.on) setAmbience(raining && !evt.active ? 'rain' : 'water');
+    paint();
   }
 
   function fetchWeather(){
@@ -166,6 +207,134 @@
     wxLine.innerHTML = '<span class="deg">' + state.temp + '°</span> · ' + (WX_TEXT[state.wxCode] || '');
     wxLine.style.display = 'block';
   }
+
+  /* ---------- LIFE EVENTS — the habits schedule ----------
+     The place occasionally changes the way a real place does.
+     A deer comes to drink at dawn/day: irregular, every ~50–100s,
+     stays ~18s, then the garden returns. No deer in the rain.   */
+  function scheduleDeer(delayMs){
+    evt.nextAt = Date.now() + delayMs;
+    setTimeout(fireDeer, delayMs);
+  }
+  function fireDeer(){
+    if (evt.active) return;
+    if (state.mode === 'rain' || (state.base !== 'dawn' && state.base !== 'day')){
+      scheduleDeer(20000 + Math.random()*20000); return; /* wrong moment: check back */
+    }
+    evt.active = true; evt.name = 'deer'; evt.count++;
+    evt.endsAt = Date.now() + 18000;
+    paint();
+    setTimeout(endDeer, 18000);
+  }
+  function endDeer(){
+    evt.active = false; evt.name = null;
+    paint();
+    scheduleDeer(50000 + Math.random()*50000); /* ~50–100s of quiet garden */
+  }
+  if (qs.get('forceEvent') === 'deer'){ evt.nextAt = Date.now() + 4000; setTimeout(fireDeer, 4000); }
+  else scheduleDeer(45000 + Math.random()*45000); /* first visit inside the first minute or so */
+
+  /* ---------- THE MINUTE — drift that chains the take ----------
+     Over each minute the framing breathes (scale/translate on a
+     two-minute cycle) and a warm light wanders slowly, while the
+     rate breathes a hair either side of 0.875. The boomerang's
+     motion therefore never repeats in the same frame or light. */
+  var driftStart = Date.now();
+  function driftTick(){
+    var el = (Date.now() - driftStart)/1000;
+    var ph = (el % 120)/120 * Math.PI * 2;
+    var scale = 1.035 + 0.028 * Math.sin(ph);
+    var tx = 7 * Math.sin(ph * 0.7 + 1.3), ty = 4.5 * Math.cos(ph * 0.5 + 0.4);
+    var tr = 'scale(' + scale.toFixed(4) + ') translate(' + tx.toFixed(1) + 'px,' + ty.toFixed(1) + 'px)';
+    Object.keys(vids).forEach(function(k){ if (vids[k].classList.contains('on')) vids[k].style.transform = tr; });
+    lightDrift.style.opacity = (0.09 + 0.05 * (0.5 + 0.5 * Math.sin(el * 0.045 + 1.0))).toFixed(3);
+    lightDrift.style.backgroundPosition = (50 + 9 * Math.sin(el * 0.021)).toFixed(1) + '% ' + (38 + 6 * Math.cos(el * 0.016)).toFixed(1) + '%';
+    var r = RATE + 0.015 * Math.sin(el * 0.05);
+    Object.keys(vids).forEach(function(k){ try{ vids[k].playbackRate = r; }catch(e){} });
+    window.__flagshipRate = +r.toFixed(3);
+  }
+  setInterval(driftTick, 1000); driftTick();
+
+  /* ---------- LIFE LAYER — fireflies + distant birds ----------
+     Fireflies (dusk only): soft warm POINTS — a radial-gradient
+     sprite, tiny, pulsing gently, drifting slowly. Never streaks:
+     the canvas is cleared every frame and a fly moves <0.4px/frame.
+     Birds (dawn/day, dry only): a small distant flock crosses the
+     upper sky every ~22–45s, silhouettes far away and slow.      */
+  var lifeCtx = lifeCanvas.getContext('2d'), lifeRun = true;
+  var flies = [], flock = null, nextFlockAt = Date.now() + 9000 + Math.random()*12000;
+  var flySprite = (function(){
+    var c = document.createElement('canvas'); c.width = c.height = 32;
+    var g = c.getContext('2d');
+    var gr = g.createRadialGradient(16,16,0,16,16,16);
+    gr.addColorStop(0,'rgba(255,214,130,1)');
+    gr.addColorStop(0.25,'rgba(255,190,90,.75)');
+    gr.addColorStop(0.6,'rgba(255,170,70,.18)');
+    gr.addColorStop(1,'rgba(255,170,70,0)');
+    g.fillStyle = gr; g.fillRect(0,0,32,32);
+    return c;
+  })();
+  function sizeLife(){
+    var c = document.getElementById('cover');
+    lifeCanvas.width = c.clientWidth; lifeCanvas.height = c.clientHeight;
+    if (!flies.length){
+      for (var i=0;i<24;i++) flies.push({
+        x: Math.random(), y: 0.25 + Math.random()*0.65,
+        ph: Math.random()*Math.PI*2, ps: 2.6 + Math.random()*2.2,
+        dx: (Math.random()-0.5)*0.00016, dy: (Math.random()-0.5)*0.00010,
+        s: 7 + Math.random()*6 });
+    }
+  }
+  function lifeTick(now){
+    if (!lifeRun) return;
+    var w = lifeCanvas.width, h = lifeCanvas.height;
+    if (!w) { sizeLife(); w = lifeCanvas.width; h = lifeCanvas.height; }
+    lifeCtx.clearRect(0,0,w,h);
+    var mode = state.mode, base = state.base;
+    /* fireflies — the dusk garden only */
+    if (mode === 'dusk'){
+      flies.forEach(function(f){
+        f.x += f.dx + Math.sin(now*0.00022 + f.ph)*0.00006;
+        f.y += f.dy + Math.cos(now*0.00017 + f.ph)*0.00004;
+        if (f.x < 0.02) f.x = 0.02; if (f.x > 0.98) f.x = 0.98;
+        if (f.y < 0.15) f.y = 0.15; if (f.y > 0.92) f.y = 0.92;
+        var pulse = Math.pow(0.5 + 0.5 * Math.sin(now*0.001 * (3.6/f.ps) + f.ph), 2.2);
+        if (pulse < 0.03) return;
+        lifeCtx.globalAlpha = pulse * 0.9;
+        var s = f.s * (0.85 + 0.3 * pulse);
+        lifeCtx.drawImage(flySprite, f.x*w - s/2, f.y*h - s/2, s, s);
+      });
+      lifeCtx.globalAlpha = 1;
+    }
+    /* birds — dawn/day, never in rain, never during the deer visit */
+    if ((base === 'dawn' || base === 'day') && mode !== 'rain' && !evt.active){
+      if (!flock && now > nextFlockAt){
+        var n = 3 + Math.floor(Math.random()*3), birds = [], dir = Math.random() < 0.5 ? 1 : -1;
+        for (var i=0;i<n;i++) birds.push({ o: i*(16+Math.random()*10), dy: (Math.random()-0.5)*22, s: 5.5 + Math.random()*2.5, ph: Math.random()*6 });
+        flock = { t0: now, dur: 12000 + Math.random()*3000, dir: dir, y: h*(0.10 + Math.random()*0.13), birds: birds };
+      }
+      if (flock){
+        var p = (now - flock.t0)/flock.dur;
+        if (p >= 1){ flock = null; nextFlockAt = now + 22000 + Math.random()*23000; }
+        else {
+          var headX = flock.dir > 0 ? -40 + p*(w+80) : w + 40 - p*(w+80);
+          lifeCtx.strokeStyle = 'rgba(18,22,30,.55)'; lifeCtx.lineWidth = 1.3; lifeCtx.lineCap = 'round';
+          flock.birds.forEach(function(b){
+            var bx = headX - flock.dir * b.o, by = flock.y + b.dy + Math.sin(now*0.001 + b.ph)*2;
+            var flap = Math.sin(now*0.011 + b.ph) * b.s * 0.5;
+            lifeCtx.beginPath();
+            lifeCtx.moveTo(bx - b.s, by);
+            lifeCtx.quadraticCurveTo(bx - b.s*0.4, by - flap, bx, by);
+            lifeCtx.quadraticCurveTo(bx + b.s*0.4, by - flap, bx + b.s, by);
+            lifeCtx.stroke();
+          });
+        }
+      }
+    } else flock = null;
+    requestAnimationFrame(lifeTick);
+  }
+  requestAnimationFrame(lifeTick);
+  window.addEventListener('resize', sizeLife);
 
   /* ---------- RAIN — the layered weather system ----------
      Streaks fall through the scene; rings bloom on the pool
@@ -205,7 +374,7 @@
     })();
   }
   function stopRain(){ rainRun = false; rainCtx && rainCtx.clearRect(0,0,rainCanvas.width,rainCanvas.height); }
-  window.addEventListener('resize', function(){ if (rainRun) sizeRain(); });
+  window.addEventListener('resize', function(){ if (rainRun) sizeRain(); sizeLife(); });
 
   /* ---------- SOUND — opt-in, procedural, matched to the state ----------
      Water: brown noise through a low pass with a slow breathing gain.
@@ -250,7 +419,7 @@
       if (!audio.ctx && !buildAudio()) return;
       audio.ctx.resume();
       audio.on = true;
-      setAmbience(state.mode === 'rain' ? 'rain' : 'water');
+      setAmbience(state.mode === 'rain' && !evt.active ? 'rain' : 'water');
       soundBtn.innerHTML = 'Sound <span class="dot">·</span> On';
       soundBtn.setAttribute('aria-pressed','true');
     } else {
@@ -267,9 +436,10 @@
     Object.keys(vids).forEach(function(k){ var p = vids[k].play(); if(p&&p.catch) p.catch(function(){}); });
   }, { once:true, passive:true });
 
+  sizeLife();
   applyState();            /* time decides immediately */
   fetchWeather();          /* then live weather may override */
-  setInterval(applyState, 60000);
+  setInterval(applyState, 60000);   /* the minute is the unit */
   setInterval(fetchWeather, 900000);
   window.__flagshipReady = true;
 })();
