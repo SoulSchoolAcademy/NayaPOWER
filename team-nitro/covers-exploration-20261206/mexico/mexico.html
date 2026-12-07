@@ -93,24 +93,49 @@
   var HOST = "https://naya-proof-host.nayapower.workers.dev/idproof-owner-20261203?ref=covers-proof-20261206&file=";
   var DIR = "team-nitro%2Fcovers-exploration-20261206%2Fmexico%2F";
 
-  /* THE MINUTE CYCLE — Shawn, 2026-12-06 ~19:28 MST: a living scene
-     holds about a minute, then the flow moves to the next scene,
-     "a continuous flow with the day, not a loop." The old 9-second
-     pace belongs to the stills demo only. Within the minute the
-     scene sustains continuous life by CHAINED TAKES: separately
-     generated takes of the same place (different motion, the life
-     event generated into the B takes), boomerang variants on the
-     calm scenes, a fresh playback-rate jitter on every take, and a
-     slow drift — so no identical 8 seconds ever repeats.          */
-  var SCENE_HOLD_SEC = 60;
+  /* THE RHYTHM — settled 2026-12-06 ~20:14 MST (supersedes the
+     minute cycle): 25 SECONDS per scene, one continuous journey
+     through the set. A minute per scene was too long for AI
+     footage — the loop got caught and the glitches surfaced;
+     25s is long enough for the light to shift and the water to
+     tell its story, short enough the seam never shows. Within
+     the hold the scene sustains continuous life by CHAINED
+     TAKES: separately generated takes of the same place
+     (different motion, the life event generated into the B
+     takes), a fresh playback-rate jitter on every take, and a
+     slow drift. FORWARD ONLY, forever (Shawn's ruling,
+     2026-12-06 ~19:44 MST): no reversed/boomerang takes
+     anywhere in this vault — the water never runs backwards.
+     ROUND 2 (2026-12-06 ~20:5x MST): every take below PASSED
+     the Ultra-Realism Acceptance Check (locked-off camera,
+     forward only, no morphing, anatomy holds). Scenes whose
+     takes never passed — Baja, Popocatépetl, Gran Desierto de
+     Altar — are NOT in this set; they are named gaps in
+     BUILD-RECORD.md, not slipped in. 21 scenes ride below.   */
+  var SCENE_HOLD_SEC = 25;
 
   var SCENES = [
-    { id:"chichen",    name:"Chich\u00e9n Itz\u00e1",  sub:"Yucat\u00e1n",            amb:"forest", lead:"dawn",  view:"Human \u00b7 standing on the plaza", takes:["chichen-loop.mp4","chichen-loop-boom.mp4"] },
-    { id:"tulum",      name:"Tulum",           sub:"Quintana Roo",       amb:"ocean",  lead:"day",   view:"Scene \u00b7 the wide shore", takes:["tulum-loop.mp4","tulum-loop-boom.mp4"] },
-    { id:"copper",     name:"Copper Canyon",   sub:"Chihuahua",          amb:"water",  lead:"day",   view:"Sky \u00b7 drift over the ridges", takes:["copper-loop.mp4","copper-loop-boom.mp4"] },
-    { id:"monarch",    name:"Monarch Forest",  sub:"Michoac\u00e1n",          amb:"forest", lead:"day",   view:"Animal \u00b7 butterfly height, inside the system", takes:["monarch-loop.mp4","monarch-loop-boom.mp4"] },
+    { id:"chichen",    name:"Chich\u00e9n Itz\u00e1",  sub:"Yucat\u00e1n",            amb:"forest", lead:"dawn",  view:"Human \u00b7 standing on the plaza", takes:["chichen-loop.mp4","chichen-loop-b.mp4"] },
+    { id:"tulum",      name:"Tulum",           sub:"Quintana Roo",       amb:"ocean",  lead:"day",   view:"Scene \u00b7 the wide shore", takes:["tulum-loop.mp4","tulum-loop-b.mp4"] },
+    { id:"copper",     name:"Copper Canyon",   sub:"Chihuahua",          amb:"water",  lead:"day",   view:"Sky \u00b7 drift over the ridges", takes:["copper-loop.mp4","copper-loop-b.mp4"] },
+    { id:"monarch",    name:"Monarch Forest",  sub:"Michoac\u00e1n",          amb:"forest", lead:"day",   view:"Animal \u00b7 butterfly height, inside the system", takes:["monarch-loop.mp4","monarch-loop-b.mp4"] },
     { id:"xochimilco", name:"Xochimilco",      sub:"Mexico City",        amb:"water",  lead:"dusk",  view:"Human \u00b7 boat level on the canal", takes:["xochimilco-loop.mp4"] },
-    { id:"agave",      name:"Agave Fields",    sub:"Jalisco",            amb:"water",  lead:"dusk",  view:"Scene \u00b7 rows to the volcano", takes:["agave-loop.mp4","agave-loop-boom.mp4"] }
+    { id:"agave",      name:"Agave Fields",    sub:"Jalisco",            amb:"water",  lead:"dusk",  view:"Scene \u00b7 rows to the volcano", takes:["agave-loop.mp4"] },
+    { id:"cenote",     name:"Cenote",          sub:"Yucat\u00e1n",            amb:"water",  lead:"day",   view:"Eco \u00b7 inside the light shaft", takes:["cenote-loop.mp4","cenote-loop-b.mp4"] },
+    { id:"oaxaca",     name:"Oaxaca",          sub:"Oaxaca",             amb:"night",  lead:"dusk",  view:"Human \u00b7 street level at evening", takes:["oaxaca-loop.mp4"] },
+    { id:"mangrove",   name:"Sian Ka'an",      sub:"Quintana Roo",       amb:"water",  lead:"day",   view:"Animal \u00b7 at the waterline", takes:["mangrove-loop.mp4","mangrove-loop-b.mp4"] },
+    { id:"sancristobal", name:"San Crist\u00f3bal de las Casas", sub:"Chiapas", amb:"forest", lead:"dawn",  view:"Human \u00b7 highland town in morning mist", takes:["sancristobal-loop.mp4","sancristobal-loop-b.mp4"] },
+    { id:"holbox",     name:"Isla Holbox",     sub:"Quintana Roo",       amb:"ocean",  lead:"day",   view:"Sky \u00b7 the sandbar sea from above", takes:["holbox-loop-b.mp4"] },
+    { id:"sumidero",   name:"Sumidero Canyon", sub:"Chiapas",            amb:"water",  lead:"day",   view:"Sky \u00b7 drift through the canyon", takes:["sumidero-loop.mp4","sumidero-loop-b.mp4"] },
+    { id:"teotihuacan", name:"Teotihuac\u00e1n",   sub:"Estado de M\u00e9xico",  amb:"water",  lead:"dawn",  view:"Scene \u00b7 the pyramids at first light", takes:["teotihuacan-loop.mp4","teotihuacan-loop-b.mp4"] },
+    { id:"bacalar",    name:"Bacalar",         sub:"Quintana Roo",       amb:"ocean",  lead:"day",   view:"Eco \u00b7 at the waterline of the lagoon", takes:["bacalar-loop.mp4","bacalar-loop-b.mp4"] },
+    { id:"hierveelagua", name:"Hierve el Agua", sub:"Oaxaca",            amb:"water",  lead:"day",   view:"Scene \u00b7 the stone falls and pools", takes:["hierveelagua-loop.mp4","hierveelagua-loop-b.mp4"] },
+    { id:"guanajuato", name:"Guanajuato",      sub:"Guanajuato",         amb:"night",  lead:"dusk",  view:"Scene \u00b7 the colour-hilled city at dusk", takes:["guanajuato-loop.mp4"] },
+    { id:"patzcuaro",  name:"Lake P\u00e1tzcuaro",  sub:"Michoac\u00e1n",          amb:"water",  lead:"dawn",  view:"Human \u00b7 the butterfly-net fishermen", takes:["patzcuaro-loop.mp4"] },
+    { id:"palenque",   name:"Palenque",        sub:"Chiapas",            amb:"forest", lead:"dawn",  view:"Eco \u00b7 ruins in the jungle mist", takes:["palenque-loop.mp4","palenque-loop-b.mp4"] },
+    { id:"tamul",      name:"Cascada de Tamul", sub:"San Luis Potos\u00ed",   amb:"water",  lead:"day",   view:"Eco \u00b7 the turquoise river and falls", takes:["tamul-loop.mp4","tamul-loop-b.mp4"] },
+    { id:"orizaba",    name:"Pico de Orizaba", sub:"Veracruz",           amb:"water",  lead:"dawn",  view:"Scene \u00b7 the great peak at dawn", takes:["orizaba-loop.mp4","orizaba-loop-b.mp4"] },
+    { id:"mexicocitynight", name:"Mexico City", sub:"Mexico City",       amb:"night",  lead:"night", view:"Scene \u00b7 the city lights at night", takes:["mexicocitynight-loop.mp4","mexicocitynight-loop-b.mp4"] }
   ];
   var byId = {};
   SCENES.forEach(function(s){ byId[s.id] = s; });
