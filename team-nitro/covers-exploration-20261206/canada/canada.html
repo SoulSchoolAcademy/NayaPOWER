@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<link rel="icon" href="data:,">
 <title>Intelligent Cover — Canada · The First Country Vault</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&display=swap" rel="stylesheet">
@@ -147,7 +148,13 @@
     var solarNoon = 12 - (HOME.lon - (-120))/15; /* PST meridian -120 */
     var ha = (hour - solarNoon) * 15 * Math.PI/180;
     var elev = Math.asin(Math.sin(lat)*Math.sin(decl) + Math.cos(lat)*Math.cos(decl)*Math.cos(ha)) * 180/Math.PI;
-    return { elev: elev, hour: hour, part: partForHour(hour) };
+    /* The daypart is read off the SUN, not the clock: in a Kelowna
+       December the sun is gone by five, and the tuning must know it. */
+    var part;
+    if (elev > 12) part = 'day';
+    else if (elev > -8) part = hour < 12 ? 'dawn' : 'dusk'; /* low sun / twilight */
+    else part = 'night';
+    return { elev: elev, hour: hour, part: part };
   }
   function partForHour(h){
     if (h >= 5 && h < 10) return 'dawn';
