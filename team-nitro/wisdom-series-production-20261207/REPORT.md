@@ -86,3 +86,5 @@ Served == local is proven after publishing by sha comparison against the proof-h
 - Variant B: https://naya-proof-host.nayapower.workers.dev/idproof-owner-20261203?file=team-nitro%2Fwisdom-series-production-20261207%2Fwork%2Fwisdom-series-oneblock.html&ref=wisdom-series-eye-20261207
 
 Staged only. The captain cold-lands both pages before Shawn's eye; his eye is the verdict.
+
+**Served == local — PROVEN 2026-12-07 17:32 UTC:** both staged URLs fetched from the proof host and hashed — Variant A served sha256 `a25e14937781795d8a253966ad7d14e02f94bab2dae17f01cab4a11f6dd5a776` == local; Variant B served sha256 `0da2851ae28c1e447d075d20fe7f9cade789c1be8482a747e97c1f5429c65c6a` == local. GitHub: branch `wisdom-series-eye-20261207`, first commit `38841f373beeaaeae2c528b404618b0c540cc861` (all three files blob read-back PASS at publish).
