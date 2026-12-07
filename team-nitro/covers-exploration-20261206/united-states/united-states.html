@@ -74,6 +74,7 @@
 </head>
 <body>
 <div id="cover">
+  <video class="loopVid" data-scene="denali"      muted playsinline preload="auto"></video>
   <video class="loopVid" data-scene="grandcanyon" muted playsinline preload="auto"></video>
   <video class="loopVid" data-scene="yosemite"    muted playsinline preload="auto"></video>
   <video class="loopVid" data-scene="redwoods"    muted playsinline preload="auto"></video>
@@ -101,8 +102,11 @@
      minute cycle): 25 SECONDS per scene, 24 scenes, one 10-MINUTE
      JOURNEY per country. Inside the 25 seconds the takes chain
      A→B→A — all FORWARD, never reversed (Ultra-Realism Rule 1).
-     This vault carries the journey's first 7 scenes so far; the
-     remaining 17 join as the 144-clip program completes.
+     This vault carries the journey's first 8 scenes so far; the
+     remaining 16 join as the 144-clip program completes. Denali
+     (scene 8) is the first COMPLETE scene: dawn, day and dusk take
+     pairs, the sun selecting the state — the shape every scene
+     takes as the completion rounds land.
      (sceneSec is a verification hook, like forceHour.) */
   var SCENE_SEC = qs.has('sceneSec') ? parseFloat(qs.get('sceneSec')) : 25;
   var RATE = 0.9; /* slowed a touch — his eye on the flagship */
@@ -118,6 +122,7 @@
      Sky (the slow drift above) · Animal (at creature height) ·
      Eco (inside the living system). */
   var SCENES = [
+    { id:"denali",      name:"Denali",                 sub:"Alaska",               lat:63.455, lon:-150.865, tz:"America/Anchorage", amb:"wind",  lead:"dawn", persp:"Scene", states:["dawn","day","dusk"] },
     { id:"grandcanyon", name:"Grand Canyon",           sub:"Arizona",              lat:36.107, lon:-112.113, tz:"America/Phoenix",   amb:"wind",  lead:"dawn", persp:"Scene"  },
     { id:"yosemite",    name:"Yosemite Valley",        sub:"California",           lat:37.745, lon:-119.593, tz:"America/Los_Angeles", amb:"water", lead:"day",  persp:"Human"  },
     { id:"redwoods",    name:"Redwood Forest",         sub:"California",           lat:41.302, lon:-124.005, tz:"America/Los_Angeles", amb:"night", lead:"day",  persp:"Eco"    },
@@ -127,22 +132,55 @@
     { id:"bigsur",      name:"Big Sur",                sub:"California",           lat:36.270, lon:-121.808, tz:"America/Los_Angeles", amb:"ocean", lead:"dusk", persp:"Scene"  }
   ];
   var vids = {}, takeIdx = {}, takeFlips = 0;
+  /* STATE-AWARE TAKES (the 144-clip program): a scene may carry
+     dawn / day / dusk take pairs. The sun's daypart for the scene
+     selects the state — night rides the dusk takes. A scene missing
+     the wanted state falls back to the states it has (day first),
+     and the fallback is REPORTED in __usaTuning, never hidden.
+     Scenes without a `states` list carry their day pair only.
+     File shape: <id>-loop[-b].mp4 for day, <id>-<state>-loop[-b].mp4
+     for dawn/dusk. Sources are set lazily when a scene is shown —
+     the vault streams one scene at a time, never all at once. */
+  var stateOf = {}, wantOf = {}, fallbackOf = {};
+  function takeFile(id, state, idx){
+    return HOST + DIR + id + (state && state !== "day" ? "-" + state : "")
+         + "-loop" + (idx ? "-b" : "") + ".mp4";
+  }
+  function stateFor(scene){
+    var part = sunState(scene).part;
+    if (part === "night") part = "dusk";
+    var has = scene.states || ["day"];
+    if (has.indexOf(part) >= 0) return { state: part, want: part, fallback: false };
+    var fb = has.indexOf("day") >= 0 ? "day" : has[0];
+    return { state: fb, want: part, fallback: true };
+  }
+  function ensureState(s){
+    var st = stateFor(s);
+    wantOf[s.id] = st.want; fallbackOf[s.id] = st.fallback;
+    if (stateOf[s.id] !== st.state){
+      stateOf[s.id] = st.state; takeIdx[s.id] = 0;
+      var v = vids[s.id];
+      v.src = takeFile(s.id, st.state, 0);
+      v.playbackRate = RATE;
+      if (s.id === window.__usaScene){ var p = v.play(); if (p && p.catch) p.catch(function(){}); }
+    }
+    return st;
+  }
   SCENES.forEach(function(s){
     var v = document.querySelector('video[data-scene="' + s.id + '"]');
     takeIdx[s.id] = 0;
-    v.src = HOST + DIR + s.id + "-loop.mp4";
     v.playbackRate = RATE;
     v.addEventListener('ended', function(){
       /* chain the 25 seconds: take A, take B, take A… — two DISTINCT
-         FORWARD takes of the same scene alternating, so the dwell
-         never catches a repeat and nothing ever runs backwards.
-         (All seven scenes carry two forward takes since the
+         FORWARD takes of the same scene AND state alternating, so the
+         dwell never catches a repeat and nothing ever runs backwards.
+         (All scenes carry two forward takes per state since the
          rules pass of 2026-12-06 ~20:14 MST replaced the four v1
          boomerang B takes with real forward generations, each made
          with the Ultra-Realism Master Block verbatim.) */
       takeIdx[s.id] = takeIdx[s.id] ? 0 : 1;
       takeFlips++;
-      v.src = HOST + DIR + s.id + (takeIdx[s.id] ? "-loop-b.mp4" : "-loop.mp4");
+      v.src = takeFile(s.id, stateOf[s.id] || "day", takeIdx[s.id]);
       v.playbackRate = RATE;
       if (s.id === window.__usaScene){ var p = v.play(); if (p && p.catch) p.catch(function(){}); }
     });
@@ -309,6 +347,7 @@
     return null;
   }
   function showScene(s){
+    ensureState(s);
     SCENES.forEach(function(o){
       var v = vids[o.id];
       if (o.id === s.id){
@@ -345,6 +384,7 @@
   function applyTuning(){
     var s = currentScene(); if (!s) return;
     var sun = sunState(s);
+    ensureState(s); /* the hour may have carried the scene into a new state */
     applySunGrade(sun);
     var w = sceneWx(s), kind = wxKindOf(w);
     wxGrade.className = kind === 'clear' ? '' : kind;
@@ -354,6 +394,8 @@
     if (audio.on) setAmbience(kind === 'rain' ? 'rain' : s.amb);
     window.__usaTuning = { scene: s.id, persp: s.persp, hourThere: Math.round(sun.hour*100)/100,
       sunElev: Math.round(sun.elev*10)/10, daypart: sun.part,
+      state: stateOf[s.id] || null, stateWant: wantOf[s.id] || null,
+      stateFallback: !!fallbackOf[s.id],
       wxCode: w ? w.code : null, wxText: w && w.code != null ? (WX_TEXT[w.code]||'') : null,
       temp: w ? w.temp : null, wxKind: kind, takeFlips: takeFlips,
       sceneSec: SCENE_SEC };
