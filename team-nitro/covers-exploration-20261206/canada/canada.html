@@ -41,19 +41,83 @@
   #vig{position:absolute;inset:0;pointer-events:none;
     background:radial-gradient(ellipse 120% 105% at 50% 42%, rgba(0,0,0,0) 68%, rgba(0,0,0,.16) 100%)}
 
-  /* THE ONE LABEL — top-left: the SCENE on screen (its name, its
-     place, the day line). The HOME's weather rides in its own pill
-     at top-right (#homeWx), labelled as home weather — the two
-     never borrow each other's truth. */
+  /* THE PLAQUE, REBUILT AS SEPARATE ONE-LINE BLOCKS (presentation
+     round, 2026-12-07 — Shawn: one line each, never three lines
+     crammed in one big block with bullet joins). #placeLabel is
+     only the stack now; every block stands on its own board, and
+     a name appears ONCE: Block 1 the place (flag badge at its
+     top-right corner) · Block 2 the HOME temperature in digit
+     tiles, labelled as home weather · Block 3 the day line. */
   #placeLabel{position:absolute;top:calc(12px + env(safe-area-inset-top));left:12px;z-index:5;cursor:pointer;
-    max-width:82%;padding:9px 16px 8px;text-align:left;
+    max-width:84%;display:flex;flex-direction:column;gap:8px;align-items:flex-start;text-align:left}
+  /* THE BOARD — the cover's own board construction, the family
+     every block stands on: obsidian gradient, gold rim, deep
+     shadow, one inset light from the top-left, the gold halo,
+     breathing on the family's own glow beat. */
+  .covBlock{position:relative;padding:9px 16px 8px;
     background:linear-gradient(145deg,#15181c,#050607 60%);
     border:1px solid rgba(212,160,23,.55);border-radius:14px;
-    box-shadow:0 10px 28px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,255,255,.14), 0 0 18px rgba(212,160,23,.16)}
+    box-shadow:0 10px 28px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,255,255,.14), 0 0 18px rgba(212,160,23,.16);
+    animation:plGlow 7s ease-in-out infinite}
+  /* BLOCK 1 — THE PLACE: one line, the place's name and its
+     country, nothing duplicated anywhere on the surface. */
+  #placeBlock{padding-right:66px}
   #placeName{font-size:19px;line-height:1.2;color:#fff;white-space:nowrap;transition:opacity .9s ease-in-out;
     text-shadow:0 1px 2px rgba(0,0,0,.92),0 0 1px rgba(0,0,0,.95)}
-  #placeName .dot{color:var(--gold)}
-  #placeName .sub{font-size:17px;opacity:.94}
+  /* THE FLAG BADGE — the flag as a small jewel standing at the
+     place block's top-right corner: an obsidian bezel with a gold
+     rim and a top-left light holds the cloth; the leaf inside is
+     drawn with its true eleven points (see FLAG_SVG). */
+  #flagBadge{position:absolute;top:-9px;right:-9px;padding:3px;border-radius:9px;line-height:0;
+    background:linear-gradient(145deg,#2b3038,#0a0c0f 65%);
+    border:1px solid rgba(212,160,23,.7);
+    box-shadow:0 6px 16px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,255,255,.3), 0 0 14px rgba(212,160,23,.25)}
+  #flagBadge svg{display:block;width:48px;height:24px;border-radius:4px;box-shadow:0 1px 4px rgba(0,0,0,.5)}
+  /* BLOCK 2 — THE TEMPERATURE: the HOME's temperature in the Hub's
+     own digit tiles — the .os-mini-tile construction harvested
+     from hub-candidate34 (the pcTiles tiles: base, cap, readout,
+     and the per-digit colour classes d0-d9), scoped to this
+     block; the words beside them label it HOME weather, so it
+     never reads as the scene's temperature. */
+  #tempBlock{display:none;align-items:center;gap:9px;font-size:17px;line-height:1.25;color:#fff;
+    text-shadow:0 1px 2px rgba(0,0,0,.92),0 0 1px rgba(0,0,0,.95)}
+  #tempBlock .pulse{display:inline-block;width:7px;height:7px;border-radius:50%;flex:0 0 auto;
+    background:var(--gold);box-shadow:0 0 8px rgba(212,160,23,.9);animation:plPulse 2.6s ease-in-out infinite}
+  #tempTiles{display:inline-flex;gap:3px;align-items:flex-start}
+  #tempBlock .os-mini-tile{display:inline-block;width:34px;border-radius:6px;overflow:hidden;vertical-align:top;background:linear-gradient(180deg,#171720,#0f0f15 55%,#020203);border:1.5px solid rgba(255,255,255,.9);box-shadow:0 4px 10px rgba(0,0,0,.7),0 0 10px rgba(255,255,255,.18),inset 0 1px 0 rgba(255,255,255,.35);}
+  #tempBlock .os-mini-tile .cap{display:block;height:5px;background:linear-gradient(180deg,#ffffff,#c9c9cf 55%,#8a8a90);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -1px 2px rgba(0,0,0,.35);}
+  #tempBlock .os-mini-tile .rd{display:block;height:34px;line-height:34px;text-align:center;font-size:30px;font-weight:900;color:#fff;text-shadow:0 0 8px rgba(134,126,152,.65),0 0 16px rgba(255,255,255,.25);}
+  #tempBlock .os-mini-tile.d0{border-color:#fff;box-shadow:0 4px 10px rgba(0,0,0,.7),0 0 12px rgba(255,255,255,.45),inset 0 1px 0 rgba(255,255,255,.35);}
+  #tempBlock .os-mini-tile.d0 .cap{background:linear-gradient(180deg,#fff,#d9d9de 55%,#9a9aa0);}
+  #tempBlock .os-mini-tile.d1{border-color:#c62828;box-shadow:0 4px 10px rgba(0,0,0,.7),0 0 12px rgba(198,40,40,.5),inset 0 1px 0 rgba(255,255,255,.35);}
+  #tempBlock .os-mini-tile.d1 .cap{background:linear-gradient(180deg,#c62828,#c62828 55%,#c62828);}
+  #tempBlock .os-mini-tile.d2{border-color:#c2410c;box-shadow:0 4px 10px rgba(0,0,0,.7),0 0 12px rgba(194,65,12,.5),inset 0 1px 0 rgba(255,255,255,.35);}
+  #tempBlock .os-mini-tile.d2 .cap{background:linear-gradient(180deg,#c2410c,#c2410c 55%,#c2410c);}
+  #tempBlock .os-mini-tile.d3{border-color:#d4a017;box-shadow:0 4px 10px rgba(0,0,0,.7),0 0 12px rgba(212,160,23,.5),inset 0 1px 0 rgba(255,255,255,.35);}
+  #tempBlock .os-mini-tile.d3 .cap{background:linear-gradient(180deg,#d4a017,#d4a017 55%,#d4a017);}
+  #tempBlock .os-mini-tile.d4{border-color:#07925f;box-shadow:0 4px 10px rgba(0,0,0,.7),0 0 12px rgba(7,146,95,.5),inset 0 1px 0 rgba(255,255,255,.35);}
+  #tempBlock .os-mini-tile.d4 .cap{background:linear-gradient(180deg,#07925f,#07925f 55%,#045033);}
+  #tempBlock .os-mini-tile.d5{border-color:#0e7490;box-shadow:0 4px 10px rgba(0,0,0,.7),0 0 12px rgba(14,116,144,.5),inset 0 1px 0 rgba(255,255,255,.35);}
+  #tempBlock .os-mini-tile.d5 .cap{background:linear-gradient(180deg,#0e7490,#0e7490 55%,#0e7490);}
+  #tempBlock .os-mini-tile.d6{border-color:#3f51b5;box-shadow:0 4px 10px rgba(0,0,0,.7),0 0 12px rgba(63,81,181,.5),inset 0 1px 0 rgba(255,255,255,.35);}
+  #tempBlock .os-mini-tile.d6 .cap{background:linear-gradient(180deg,#3f51b5,#3f51b5 55%,#3f51b5);}
+  #tempBlock .os-mini-tile.d7{border-color:#8e24aa;box-shadow:0 4px 10px rgba(0,0,0,.7),0 0 12px rgba(142,36,170,.5),inset 0 1px 0 rgba(255,255,255,.35);}
+  #tempBlock .os-mini-tile.d7 .cap{background:linear-gradient(180deg,#6d28d9,#8e24aa 55%,#4d0f5e);}
+  #tempBlock .os-mini-tile.d8{border-color:#6d28d9;box-shadow:0 4px 10px rgba(0,0,0,.7),0 0 12px rgba(109,40,217,.5),inset 0 1px 0 rgba(255,255,255,.35);}
+  #tempBlock .os-mini-tile.d8 .cap{background:linear-gradient(180deg,#ffffff,#6d28d9 55%,#6d28d9);}
+  #tempBlock .os-mini-tile.d9{border-color:#a21caf;box-shadow:0 4px 10px rgba(0,0,0,.7),0 0 12px rgba(162,28,175,.5),inset 0 1px 0 rgba(255,255,255,.35);}
+  #tempBlock .os-mini-tile.d9 .cap{background:linear-gradient(180deg,#a21caf,#a21caf 55%,#a21caf);}
+  @media (max-width:768px){
+    #tempBlock .os-mini-tile{width:24px;border-radius:4px;}
+    #tempBlock .os-mini-tile .cap{height:4px;}
+    #tempBlock .os-mini-tile .rd{height:26px;line-height:26px;font-size:22px;}
+  }
+  @media (max-width:520px){
+    #placeLabel{left:10px;max-width:88%}
+    #placeName{font-size:17px}
+    #placeBlock{padding-right:62px}
+    #flagBadge svg{width:44px;height:22px}
+  }
   /* FIRST FRAME — the lead scene's own poster stands in the cover
      from the first paint; no black void while the takes stream. */
   #firstFrame{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
@@ -62,28 +126,11 @@
      by the same sunState()/season machinery that tunes the cover. */
   #dayLine{font-size:17px;line-height:1.25;margin-top:2px;color:#fff;opacity:.94;
     text-shadow:0 1px 2px rgba(0,0,0,.92),0 0 1px rgba(0,0,0,.95)}
-  /* HOME WEATHER — its own pill, top-right, labelled as the HOME's
-     weather (the demo home: Kelowna). The plaque names the SCENE;
-     this pill never pretends to be the scene's sky. */
-  #homeWx{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;z-index:5;display:none;
-    padding:9px 16px 8px;font-size:17px;line-height:1.25;color:#fff;white-space:nowrap;
-    background:linear-gradient(145deg,#15181c,#050607 60%);
-    border:1px solid rgba(212,160,23,.55);border-radius:14px;
-    box-shadow:0 10px 28px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,255,255,.14), 0 0 18px rgba(212,160,23,.16);
-    text-shadow:0 1px 2px rgba(0,0,0,.92),0 0 1px rgba(0,0,0,.95)}
-  #homeWx .deg{color:var(--gold)}
-  @media (max-width:520px){
-    #homeWx{top:auto;bottom:112px;right:10px;padding:8px 12px 7px}
-  }
-  @media (max-width:520px){
-    #placeLabel{left:10px;padding:8px 12px 7px;max-width:76%}
-    #placeName{font-size:17px;white-space:normal}
-    #placeName .sub{font-size:17px}
-  }
 
-  /* SOUND OF HOME — opt-in, our frame language, bottom-left corner.
-     Off by default; never autoplays. */
-  #soundBtn{position:absolute;left:12px;bottom:12px;z-index:6;cursor:pointer;
+
+  /* SOUND OF HOME — opt-in, our frame language. Off by default;
+     never autoplays. Its furniture is the sound dock (below). */
+  #soundBtn{cursor:pointer;
     padding:8px 14px;border-radius:999px;border:1px solid rgba(212,160,23,.55);
     background:linear-gradient(145deg,#15181c,#050607 60%);color:#fff;
     font-family:'Marcellus',Georgia,serif;font-size:17px;letter-spacing:.02em;
@@ -93,27 +140,14 @@
   #soundBtn:active{transform:scale(.97)}
 
   /* COVER POLISH ROUND — plaque home line, living pulse, volume pill */
-  #homeLine{font-size:17px;line-height:1.25;margin-top:1px;color:#fff;
-    text-shadow:0 1px 2px rgba(0,0,0,.92),0 0 1px rgba(0,0,0,.95)}
-  #homeWx .pulse{display:inline-block;width:7px;height:7px;border-radius:50%;
-    background:var(--gold);margin-right:7px;vertical-align:2px;
-    box-shadow:0 0 8px rgba(212,160,23,.9);animation:plPulse 2.6s ease-in-out infinite}
   @keyframes plPulse{0%,100%{opacity:.45;transform:scale(.82)}50%{opacity:1;transform:scale(1.12)}}
-  #placeLabel{animation:plGlow 7s ease-in-out infinite}
   @keyframes plGlow{0%,100%{box-shadow:0 10px 28px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,255,255,.14), 0 0 14px rgba(212,160,23,.13)}50%{box-shadow:0 10px 28px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,255,255,.14), 0 0 24px rgba(212,160,23,.26)}}
-  #soundWrap{position:absolute;left:12px;bottom:12px;z-index:6;display:flex;align-items:center;gap:8px}
-  #soundBtn{position:static}
-  /* THE FLAG — a real flag graphic in the plaque's home line
-     (official Canada update, 2026-12-07: the flag belongs in the
-     cover — drawn, not an emoji). */
-  #homeLine{display:flex;align-items:center;gap:8px}
-  .flagSvg{flex:0 0 auto;width:40px;height:20px;border-radius:3px;
-    border:1px solid rgba(255,255,255,.35);box-shadow:0 2px 6px rgba(0,0,0,.55)}
-  /* VOLUME — 0 TO 10, VISIBLE FROM ARRIVAL (official Canada update,
-     2026-12-07). Shawn's ruling: a control you can't see doesn't
-     exist. The native slider is retired: ten jewel ticks and −/+
-     steppers in the pill family, standing beside Sound from the
-     first frame, sound off or on. 0 = true silence (Sound Law v2). */
+  /* VOLUME — 0 TO 10, ONE TAP FROM THE SOUND ICON (presentation
+     round, 2026-12-07). The pill itself is unchanged — ten jewel
+     ticks and −/+ steppers in the pill family — but it now lives
+     in the sound dock: the tiny sound icon opens it in-frame, and
+     closed, the cover is clean. The native slider stays retired.
+     0 = true silence (Sound Law v2). */
   #volPanel{display:flex;align-items:center;gap:7px;padding:7px 11px;border-radius:999px;
     border:1px solid rgba(212,160,23,.55);background:linear-gradient(145deg,#15181c,#050607 60%);
     box-shadow:0 10px 28px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,255,255,.14), 0 0 18px rgba(212,160,23,.16);
@@ -136,48 +170,26 @@
     #volPanel{gap:5px;padding:7px 9px}
     .tick{width:6px}
   }
-  /* PROMPT FOR ACTIVE HOME COVERS (official Canada update,
-     2026-12-07) — the button stands in the cover area; its panel is
-     our own frame, seated over the cover, black board, white words,
-     gold light. The prompt it hands over and the upload it accepts
-     are ONE format — proven by round trip in the lane report. */
-  #promptBtn{position:absolute;right:12px;bottom:64px;z-index:6;cursor:pointer;
-    padding:8px 14px;border-radius:999px;border:1px solid rgba(212,160,23,.55);
-    background:linear-gradient(145deg,#15181c,#050607 60%);color:#fff;
-    font-family:'Marcellus',Georgia,serif;font-size:17px;letter-spacing:.02em;
-    box-shadow:0 10px 28px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,255,255,.14), 0 0 18px rgba(212,160,23,.16);
-    text-shadow:0 1px 2px rgba(0,0,0,.92),0 0 1px rgba(0,0,0,.95)}
-  #promptBtn .dot{color:var(--gold)}
-  #promptBtn:active{transform:scale(.97)}
-  #promptPanel{position:fixed;top:12px;bottom:12px;left:12px;right:12px;max-width:760px;margin:0 auto;z-index:50;display:none;
-    padding:18px 18px 14px;border-radius:16px;color:#fff;
-    background:linear-gradient(150deg,#171b20,#050607 62%);
-    border:1px solid rgba(212,160,23,.6);
-    box-shadow:0 22px 50px rgba(0,0,0,.75), inset 0 1px 0 rgba(255,255,255,.14), 0 0 24px rgba(212,160,23,.18)}
-  #promptPanel.open{display:flex;flex-direction:column}
-  #promptPanel h2{font-size:19px;font-weight:400;margin:0 26px 8px 0}
-  #promptPanel p{font-size:17px;line-height:1.45;margin:0 0 10px}
-  #promptText{white-space:pre-wrap;font-size:17px;line-height:1.5;
-    background:#0a0d10;border:1px solid rgba(255,255,255,.22);border-radius:12px;
-    padding:12px 14px;margin:0 0 12px;flex:0 1 auto;min-height:0;overflow:auto}
-  .specLine{font-size:17px;line-height:1.5;margin:0 0 4px}
-  .specLine b{color:var(--gold);font-weight:400}
-  .panelRow{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:12px}
-  .pBtn{cursor:pointer;padding:9px 16px;border-radius:999px;color:#fff;
-    font-family:'Marcellus',Georgia,serif;font-size:17px;
-    border:1px solid rgba(212,160,23,.6);
-    background:linear-gradient(145deg,#232830,#0b0d10 62%);
-    box-shadow:0 8px 20px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.18);
-    text-shadow:0 1px 2px rgba(0,0,0,.9)}
-  .pBtn:active{transform:scale(.97)}
-  #promptClose{position:absolute;top:10px;right:10px;width:30px;height:30px;padding:0;
-    border-radius:50%;font-size:17px;line-height:1}
-  /* The panel takes the screen at EVERY width (the phone behaviour
-     is the model): fixed to the viewport, the prompt text scrolls
-     inside its own box, and the Copy / Upload row is pinned to the
-     panel's foot — always in reach, never below a fold. */
-  #upStatus{font-size:17px;line-height:1.45;margin-top:10px;min-height:24px}
-  #upStatus .ok{color:var(--gold)}
+  /* THE SOUND DOCK — the cover's only sound furniture at rest
+     (presentation round): ONE tiny sound icon, bottom-right, on
+     the cover's own furniture — clear of the profile's top-left
+     corner and the logo's top-right. Tapping it opens the dock
+     in-frame: the Sound toggle and the volume pill. Closed, the
+     cover is clean — icon only. The ball is the pill family's own
+     ball (the .volStep construction, standing as one ball). */
+  #soundDock{position:absolute;right:12px;bottom:12px;z-index:6;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+  #volDock{display:none;flex-direction:column;align-items:flex-end;gap:8px}
+  #volDock.open{display:flex}
+  #soundIcon{width:44px;height:44px;border-radius:50%;cursor:pointer;padding:0;display:grid;place-items:center;
+    border:1px solid rgba(212,160,23,.6);color:#fff;
+    background:radial-gradient(circle at 35% 30%,#3a3f46,#14171c 62%,#050607);
+    box-shadow:0 6px 16px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,255,255,.25), 0 0 12px rgba(212,160,23,.14)}
+  #soundIcon svg{width:23px;height:23px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.8))}
+  #soundIcon .gOn{display:none}
+  #soundIcon.on{box-shadow:0 6px 16px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,255,255,.25), 0 0 20px rgba(212,160,23,.5)}
+  #soundIcon.on .gOn{display:block}
+  #soundIcon.on .gOff{display:none}
+  #soundIcon:active{transform:scale(.93)}
   #customVid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;
     opacity:0;transition:opacity 1.6s ease-in-out;pointer-events:none}
   #customVid.on{opacity:1}
@@ -193,28 +205,25 @@
   <canvas id="wxCanvas"></canvas>
   <div id="vig"></div>
   <div id="placeLabel">
-    <div id="placeName"></div>
-    <div id="homeLine"></div>
-    <div id="dayLine"></div>
-  </div>
-  <div id="homeWx"></div>
-  <div id="soundWrap"><button id="soundBtn" type="button" aria-pressed="false">Sound <span class="dot">·</span> Off</button><div id="volPanel"><span id="volLabel">Volume</span><button class="volStep" id="volDown" type="button" aria-label="Volume down">&minus;</button><div id="volTicks" role="group" aria-label="Volume level, 0 to 10"></div><span id="volVal">7</span><button class="volStep" id="volUp" type="button" aria-label="Volume up">+</button></div></div>
-  <button id="promptBtn" type="button">Prompt for Active Home Covers</button>
-  <div id="promptPanel" role="dialog" aria-label="Prompt for Active Home Covers">
-    <button class="pBtn" id="promptClose" type="button" aria-label="Close">&times;</button>
-    <h2>Prompt for Active Home Covers</h2>
-    <p>Your Canada cover is yours by default. For a cover of your own, copy this prompt into your Muse or ChatGPT, name your place, and bring back the file it makes &mdash; the upload below accepts exactly this format.</p>
-    <div id="promptText"></div>
-    <p class="specLine"><b>File</b> &middot; MP4 video (H.264) &middot; up to 50 MB &middot; <b>Size</b> &middot; 1920 &times; 640 pixels &mdash; the cover&rsquo;s own 3:1 frame</p>
-    <p class="specLine"><b>Length</b> &middot; 20 to 60 seconds, looping seamlessly &middot; <b>Sound</b> &middot; none &mdash; your cover carries the sound of home itself</p>
-    <div class="panelRow">
-      <button class="pBtn" id="copyPrompt" type="button">Copy the prompt</button>
-      <button class="pBtn" id="uploadBtn" type="button">Upload your Active Home Cover</button>
-      <button class="pBtn" id="removeCustom" type="button" style="display:none">Remove my cover</button>
+    <div id="placeBlock" class="covBlock">
+      <div id="placeName"></div>
+      <span id="flagBadge"></span>
     </div>
-    <input id="upFile" type="file" accept="video/mp4,.mp4" style="display:none">
-    <p id="upStatus"></p>
+    <div id="tempBlock" class="covBlock">
+      <span class="pulse"></span><span id="homeLabel"></span><span id="tempTiles"></span><span id="wxWord"></span>
+    </div>
+    <div id="dayBlock" class="covBlock">
+      <div id="dayLine"></div>
+    </div>
   </div>
+  <div id="soundDock">
+    <div id="volDock">
+      <button id="soundBtn" type="button" aria-pressed="false">Sound <span class="dot">·</span> Off</button>
+      <div id="volPanel"><span id="volLabel">Volume</span><button class="volStep" id="volDown" type="button" aria-label="Volume down">&minus;</button><div id="volTicks" role="group" aria-label="Volume level, 0 to 10"></div><span id="volVal">7</span><button class="volStep" id="volUp" type="button" aria-label="Volume up">+</button></div>
+    </div>
+    <button id="soundIcon" type="button" aria-label="Sound and volume" aria-expanded="false" aria-haspopup="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.2v5.6h3.4L12 19V5L7.4 9.2H4z" fill="#fff"/><g class="gOff" stroke="#fff" stroke-width="1.7" stroke-linecap="round" fill="none"><path d="M15.2 9.6l5 5M20.2 9.6l-5 5"/></g><g class="gOn" stroke="#ffe9a8" stroke-width="1.7" stroke-linecap="round" fill="none"><path d="M15.6 9.2a4.1 4.1 0 010 5.6"/><path d="M18 6.6a7.6 7.6 0 010 10.8"/></g></svg></button>
+  </div>
+  <input id="upFile" type="file" accept="video/mp4,.mp4" style="display:none">
 </div>
 <script>
 (function(){
@@ -332,7 +341,7 @@
   preloader.muted = true; preloader.preload = 'auto';
 
   var placeName = document.getElementById('placeName');
-  var homeWxEl = document.getElementById('homeWx');
+  var tempBlockEl = document.getElementById('tempBlock');
   var sunGrade = document.getElementById('sunGrade');
   var wxGrade = document.getElementById('wxGrade');
   var wxCanvas = document.getElementById('wxCanvas');
@@ -454,11 +463,25 @@
       .catch(function(){ applyTuning(); });
   }
   var homeWxText = '';
+  /* THE TEMPERATURE IN TILES — the Hub's pcTiles construction:
+     one .os-mini-tile per digit, wearing its digit's colour class;
+     the minus and the degree sign ride the base (white) tile. */
+  function tempTiles(temp){
+    var s = String(temp) + '°', h = '';
+    for (var i = 0; i < s.length; i++){
+      var c = s.charAt(i);
+      if (c >= '0' && c <= '9') h += '<span class="os-mini-tile d' + c + '"><span class="cap"></span><span class="rd">' + c + '</span></span>';
+      else h += '<span class="os-mini-tile"><span class="cap"></span><span class="rd">' + (c === '-' ? '−' : c) + '</span></span>';
+    }
+    return h;
+  }
   function renderWx(){
     if (wx.temp == null || wx.code == null) return;
     homeWxText = 'Home · ' + HOME.name + ' — ' + wx.temp + '° · ' + (WX_TEXT[wx.code] || '');
-    homeWxEl.innerHTML = '<span class="pulse"></span>Home · ' + HOME.name + ' &mdash; <span class="deg">' + wx.temp + '°</span> · ' + (WX_TEXT[wx.code] || '');
-    homeWxEl.style.display = 'block';
+    document.getElementById('homeLabel').textContent = 'Home · ' + HOME.name;
+    document.getElementById('tempTiles').innerHTML = tempTiles(wx.temp);
+    document.getElementById('wxWord').textContent = WX_TEXT[wx.code] || '';
+    tempBlockEl.style.display = 'flex';
   }
 
   /* ---------- WEATHER CANVAS — rain streaks / snow drift ---------- */
@@ -518,28 +541,37 @@
     return order[orderIdx];
   }
 
-  /* THE PLAQUE'S FULL HOME (polish round): flag + city · province/state · country. */
+  /* SCENE GEOGRAPHY (data retained): city · province per scene.
+     The place block now speaks ONE line — the scene's name and
+     its country — so this table no longer renders; it stays as
+     the set's geographic record. */
   var GEO = { moraine:{city:"Banff",region:"Alberta"}, lakelouise:{city:"Lake Louise",region:"Alberta"}, niagara:{city:"Niagara Falls",region:"Ontario"}, peggys:{city:"Peggy's Cove",region:"Nova Scotia"}, longbeach:{city:"Tofino",region:"British Columbia"}, aurora:{city:"Saskatoon",region:"Saskatchewan"}, athabasca:{city:"Jasper",region:"Alberta"}, emerald:{city:"Field",region:"British Columbia"}, cathedral:{city:"Port Alberni",region:"British Columbia"} };
   var COUNTRY = "Canada";
-  /* THE FLAG, DRAWN — red bars, white square, the maple leaf.
-     One leaf path, the cover's own colours; never an emoji. */
-  var FLAG_SVG = '<svg class="flagSvg" viewBox="0 0 36 18" aria-label="Flag of Canada" role="img">'
-    + '<rect x="0" y="0" width="36" height="18" fill="#ffffff"/>'
-    + '<rect x="0" y="0" width="9" height="18" fill="#d80621"/>'
-    + '<rect x="27" y="0" width="9" height="18" fill="#d80621"/>'
-    + '<path fill="#d80621" transform="translate(18 9) scale(0.155) translate(-50 -50)" d="M50 4 L57 20 L70 12 L66 28 L80 24 L70 38 L86 38 L74 50 L84 55 L68 62 L72 78 L60 68 L57 86 L50 74 L43 86 L40 68 L28 78 L32 62 L16 55 L26 50 L14 38 L30 38 L20 24 L34 28 L30 12 L43 20 Z"/>'
-    + '<rect x="47" y="68" width="6" height="18" fill="#d80621" transform="translate(18 9) scale(0.155) translate(-50 -50)"/>'
+  /* THE FLAG, CRAFTED — true 2:1 proportions: red bars, white
+     square, and the maple leaf drawn as the leaf actually is —
+     eleven points (the crown point, five pairs down the sides)
+     and a real stem — under a sheen laid from the top-left, so
+     light falls on the cloth. Never an emoji, never a blob. */
+  var FLAG_SVG = '<svg viewBox="0 0 40 20" aria-label="Flag of Canada" role="img">'
+    + '<defs><linearGradient id="flagSheen" x1="0" y1="0" x2="1" y2="1">'
+    + '<stop offset="0" stop-color="#ffffff" stop-opacity=".34"/>'
+    + '<stop offset=".45" stop-color="#ffffff" stop-opacity=".05"/>'
+    + '<stop offset="1" stop-color="#000000" stop-opacity=".14"/>'
+    + '</linearGradient></defs>'
+    + '<rect x="0" y="0" width="40" height="20" fill="#ffffff"/>'
+    + '<rect x="0" y="0" width="10" height="20" fill="#d80621"/>'
+    + '<rect x="30" y="0" width="10" height="20" fill="#d80621"/>'
+    + '<path fill="#d80621" transform="translate(20 10) scale(0.165) translate(-50 -51)" d="M50 2 L57 16 L67 10 L66 26 L82 22 L76 40 L93 44 L79 56 L84 68 L68 68 L66 82 L56 76 L53 84 L53 100 L47 100 L47 84 L44 76 L34 82 L32 68 L16 68 L21 56 L7 44 L24 40 L18 22 L34 26 L33 10 L43 16 Z"/>'
+    + '<rect x="0" y="0" width="40" height="20" fill="url(#flagSheen)"/>'
     + '</svg>';
-  var homeLine = document.getElementById('homeLine');
+  document.getElementById('flagBadge').innerHTML = FLAG_SVG;
   var POSTERS = { moraine:'poster-moraine.jpg', lakelouise:'poster-lakelouise.jpg', niagara:'poster-niagara.jpg',
     peggys:'poster-peggys.jpg', longbeach:'poster-longbeach.jpg', athabasca:'poster-athabasca.jpg',
     emerald:'poster-emerald.jpg', cathedral:'poster-cathedral.jpg', aurora:'poster-aurora.jpg' };
   var firstFrame = document.getElementById('firstFrame');
   var labelFirst = true;
   function fillLabel(s){
-    placeName.innerHTML = s.name;
-    var g = GEO[s.id] || {};
-    homeLine.innerHTML = FLAG_SVG + '<span>' + (g.city || s.sub || '') + ' · ' + (g.region || '') + ' · ' + COUNTRY + '</span>';
+    placeName.textContent = s.name + ' · ' + COUNTRY;
     if (POSTERS[s.id]) firstFrame.src = HOST + DIR + POSTERS[s.id];
     placeName.style.opacity = 1;
   }
@@ -717,6 +749,7 @@
       soundBtn.innerHTML = 'Sound <span class="dot">·</span> Off';
       soundBtn.setAttribute('aria-pressed','false');
     }
+    syncSoundIcon();
     paintVol();
   });
 
@@ -759,33 +792,48 @@
   document.getElementById('volUp').addEventListener('click', function(){ setVolLevel(volLevel + 1); });
   paintVol();
 
-  /* ---------- PROMPT FOR ACTIVE HOME COVERS ----------
-     ONE format, both directions: the prompt below demands exactly
-     what the upload accepts — MP4 (H.264) · 1920×640 · 20–60 s
-     seamless loop · silent · ≤ 50 MB. The round trip is proven in
-     the lane report with a test file built to this spec. Seating
-     here is in-page (the citizen's cover for this visit); saving a
-     custom cover to the citizen's account is the cover-service
-     fold, Shawn's promotion tap — named, not hidden. */
-  var PROMPT_TEXT = "Create an Active Home Cover for my NayaNET home \u2014 a living scene of my place: [NAME YOUR PLACE \u2014 for example, \u201cthe harbour at Tofino, British Columbia, at dawn\u201d].\n\n"
-    + "Deliver it as ONE video file in exactly this format:\n"
-    + "\u2022 File: MP4 (H.264)\n"
-    + "\u2022 Size: 1920 \u00d7 640 pixels (3:1 \u2014 the cover\u2019s own frame)\n"
-    + "\u2022 Length: 20 to 60 seconds, looping seamlessly \u2014 the last frame flows into the first\n"
-    + "\u2022 Sound: none\n"
-    + "\u2022 File size: up to 50 MB\n\n"
-    + "The scene: one real place, alive \u2014 water moving, light shifting, weather true to the place. Photorealistic and calm, gentle continuous motion for the whole length. No text, no logos, no slideshow, no cuts.\n\n"
-    + "Give me the MP4 file itself when it is ready, so I can upload it to my cover.";
-  document.getElementById('promptText').textContent = PROMPT_TEXT;
-  var promptPanel = document.getElementById('promptPanel');
-  document.getElementById('promptBtn').addEventListener('click', function(){ promptPanel.classList.add('open'); });
-  document.getElementById('promptClose').addEventListener('click', function(){ promptPanel.classList.remove('open'); });
-  document.getElementById('copyPrompt').addEventListener('click', function(){
-    var st = document.getElementById('upStatus');
-    function done(){ st.innerHTML = '<span class="ok">The prompt is copied</span> \u2014 paste it into your Muse or ChatGPT.'; }
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(PROMPT_TEXT).then(done, done);
-    else done();
+  /* THE SOUND ICON — the cover's only sound furniture at rest.
+     One tap opens the dock (Sound toggle + the volume pill) in
+     the cover's own frame; a second tap closes it and the cover
+     is clean again — icon only. Its face follows the sound:
+     crossed speaker at rest (off by default), waves when on. */
+  var soundIcon = document.getElementById('soundIcon');
+  var volDock = document.getElementById('volDock');
+  soundIcon.addEventListener('click', function(){
+    var open = volDock.classList.toggle('open');
+    soundIcon.setAttribute('aria-expanded', open ? 'true' : 'false');
   });
+  function syncSoundIcon(){ soundIcon.classList.toggle('on', !!audio.on); }
+
+  /* ---------- THE SETTINGS PAYLOAD — PROMPT FOR ACTIVE HOME COVERS ----------
+     PRESENTATION ROUND (2026-12-07): Shawn ruled the Prompt
+     button OFF the cover — "those buttons only should be in the
+     settings. The prompt for active home covers goes in
+     settings." The cover surface carries no prompt door at all.
+     The payload lives here, verbatim, as data: when the cover
+     folds into the Default Cover Service (Shawn's promotion
+     tap), SETTINGS seats this payload — the prompt, the spec,
+     and the upload door — in the citizen's Settings, its home.
+     ONE format, both directions: the prompt demands exactly
+     what the upload accepts — MP4 (H.264) · 1920×640 · 20–60 s
+     seamless loop · silent · ≤ 50 MB. The validator still lives
+     in this file, reachable through __canadaCoverDoor, and the
+     lane drive proves it (reject-by-name + seat-the-spec) even
+     though its door now waits in Settings. Seating here is
+     in-page for the visit; saving a custom cover to the
+     citizen's account is the cover-service fold. */
+  var PROMPT_TEXT = "Create an Active Home Cover for my NayaNET home — a living scene of my place: [NAME YOUR PLACE — for example, “the harbour at Tofino, British Columbia, at dawn”].\n\n"
+    + "Deliver it as ONE video file in exactly this format:\n"
+    + "• File: MP4 (H.264)\n"
+    + "• Size: 1920 × 640 pixels (3:1 — the cover’s own frame)\n"
+    + "• Length: 20 to 60 seconds, looping seamlessly — the last frame flows into the first\n"
+    + "• Sound: none\n"
+    + "• File size: up to 50 MB\n\n"
+    + "The scene: one real place, alive — water moving, light shifting, weather true to the place. Photorealistic and calm, gentle continuous motion for the whole length. No text, no logos, no slideshow, no cuts.\n\n"
+    + "Give me the MP4 file itself when it is ready, so I can upload it to my cover.";
+  window.__canadaSettingsPayload = { title: 'Prompt for Active Home Covers', prompt: PROMPT_TEXT,
+    spec: 'MP4 (H.264) · exactly 1920 × 640 px · 20–60 s seamless loop · silent · ≤ 50 MB',
+    home: 'Settings — seated at the cover-service fold, on Shawn’s promotion tap' };
   var upFile = document.getElementById('upFile');
   /* The citizen's cover element is created ON DEMAND — it exists
      only while a custom cover is seated, so the served page never
@@ -800,11 +848,10 @@
     customVid = v;
     return v;
   }
-  var upStatus = document.getElementById('upStatus');
+  function coverStatus(msg){ window.__canadaCustomStatus = msg; }
   var customURL = null;
   window.__canadaCustom = { seated:false, name:null, width:null, height:null, duration:null };
-  document.getElementById('uploadBtn').addEventListener('click', function(){ upFile.click(); });
-  document.getElementById('removeCustom').addEventListener('click', function(){
+  function removeCustomCover(){
     if (customVid){
       customVid.classList.remove('on');
       try { customVid.pause(); } catch(e){}
@@ -813,18 +860,21 @@
     }
     if (customURL){ URL.revokeObjectURL(customURL); customURL = null; }
     window.__canadaCustom = { seated:false, name:null, width:null, height:null, duration:null };
-    document.getElementById('removeCustom').style.display = 'none';
-    upStatus.textContent = 'Your cover is removed \u2014 the Canada journey is back.';
+    coverStatus('Your cover is removed — the Canada journey is back.');
     if (cur.scene) setLabel(cur.scene);
-  });
+  }
+  /* THE DOOR — its handle for Settings. open() raises the file
+     choice; remove() unseats. On this staged surface nothing
+     visible points here: the door's home is Settings. */
+  window.__canadaCoverDoor = { open: function(){ upFile.click(); }, remove: removeCustomCover };
   upFile.addEventListener('change', function(){
     var f = upFile.files && upFile.files[0];
     if (!f) return;
-    function fail(msg){ upStatus.textContent = msg; window.__canadaCustom.error = msg; }
+    function fail(msg){ coverStatus(msg); window.__canadaCustom.error = msg; }
     if (!/\.mp4$/i.test(f.name) && f.type !== 'video/mp4')
-      return fail('That file is not an MP4 \u2014 the cover takes one format: MP4 (H.264), 1920 \u00d7 640, 20 to 60 seconds.');
+      return fail('That file is not an MP4 — the cover takes one format: MP4 (H.264), 1920 × 640, 20 to 60 seconds.');
     if (f.size > 50 * 1024 * 1024)
-      return fail('That file is over 50 MB \u2014 the cover\u2019s limit. Export it again at 1920 \u00d7 640 and it will fit.');
+      return fail('That file is over 50 MB — the cover’s limit. Export it again at 1920 × 640 and it will fit.');
     var url = URL.createObjectURL(f);
     var probe = document.createElement('video');
     probe.muted = true; probe.preload = 'metadata';
@@ -832,11 +882,11 @@
       var w = probe.videoWidth, h = probe.videoHeight, d = probe.duration;
       if (w !== 1920 || h !== 640){
         URL.revokeObjectURL(url);
-        return fail('That video is ' + w + ' \u00d7 ' + h + ' \u2014 the cover\u2019s frame is exactly 1920 \u00d7 640. Export it at that size and upload it again.');
+        return fail('That video is ' + w + ' × ' + h + ' — the cover’s frame is exactly 1920 × 640. Export it at that size and upload it again.');
       }
       if (!(d >= 19.5 && d <= 60.5)){
         URL.revokeObjectURL(url);
-        return fail('That video runs ' + Math.round(d) + ' seconds \u2014 the cover takes 20 to 60 seconds, looping seamlessly.');
+        return fail('That video runs ' + Math.round(d) + ' seconds — the cover takes 20 to 60 seconds, looping seamlessly.');
       }
       if (customURL) URL.revokeObjectURL(customURL);
       customURL = url;
@@ -845,14 +895,12 @@
       var p = cv.play(); if (p && p.catch) p.catch(function(){});
       cv.classList.add('on');
       window.__canadaCustom = { seated:true, name:f.name, width:w, height:h, duration:Math.round(d * 10) / 10 };
-      placeName.innerHTML = 'Your Active Home Cover';
-      homeLine.innerHTML = FLAG_SVG + '<span>Your cover, seated &middot; ' + COUNTRY + '</span>';
-      document.getElementById('removeCustom').style.display = '';
-      upStatus.innerHTML = '<span class="ok">Your cover is seated.</span> ' + f.name + ' \u00b7 1920 \u00d7 640 \u00b7 ' + Math.round(d) + ' seconds \u2014 it is playing in your cover now.';
+      placeName.textContent = 'Your Active Home Cover · ' + COUNTRY;
+      coverStatus('Your cover is seated. ' + f.name + ' · 1920 × 640 · ' + Math.round(d) + ' seconds — it is playing in your cover now.');
     });
     probe.addEventListener('error', function(){
       URL.revokeObjectURL(url);
-      fail('That file could not be read as a video \u2014 the cover takes an MP4 (H.264) file.');
+      fail('That file could not be read as a video — the cover takes an MP4 (H.264) file.');
     });
     probe.src = url;
   });
