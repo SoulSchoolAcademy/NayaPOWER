@@ -99,27 +99,59 @@
      pace belongs to the stills demo only. Within the minute the
      scene sustains continuous life by CHAINED TAKES: separately
      generated takes of the same place (different motion, the life
-     event generated into the B takes), boomerang variants on the
-     calm scenes, a fresh playback-rate jitter on every take, and a
+     event generated into the B takes), a fresh playback-rate
+     jitter on every take, forward takes only, and a
      slow drift — so no identical 8 seconds ever repeats.          */
   var SCENE_HOLD_SEC = 60;
 
+  /* THE TWELVE SIGNATURE SCENES — production math: 12 scenes x 3 light
+     states (dawn/day/dusk) x 2 forward takes = 72 clips. Forward only:
+     boomerangs retired (the water never runs backwards). In rotation
+     now: the nine scenes with clips. Roster, stills ready, clips queued:
+     bigwhite (Big White - BC), myra (Myra Canyon - BC), maligne
+     (Spirit Island, Maligne Lake - Alberta). Aurora's clips are night
+     imagery keyed to the dusk slot — its only honest state. */
   var SCENES = [
-    { id:"moraine",    name:"Moraine Lake",    sub:"Alberta",          amb:"water", lead:"day",
-      takes:["moraine-loop.mp4","moraine-loop-boom.mp4","moraine-loop-b.mp4"] },
-    { id:"lakelouise", name:"Lake Louise",     sub:"Alberta",          amb:"water", lead:"dawn",
-      takes:["lakelouise-loop.mp4","lakelouise-loop-b.mp4"] },
-    { id:"niagara",    name:"Niagara Falls",   sub:"Ontario",          amb:"falls", lead:"day",
-      takes:["niagara-loop.mp4","niagara-loop-b.mp4"] },
-    { id:"peggys",     name:"Peggy's Cove",    sub:"Nova Scotia",      amb:"ocean", lead:"dusk",
-      takes:["peggys-loop.mp4","peggys-loop-b.mp4"] },
-    { id:"longbeach",  name:"Long Beach",      sub:"Tofino · British Columbia", amb:"ocean", lead:"dusk",
-      takes:["longbeach-loop.mp4","longbeach-loop-b.mp4"] },
-    { id:"aurora",     name:"Prairie Sky",     sub:"Saskatchewan",     amb:"night", lead:"night",
-      takes:["aurora-loop.mp4","aurora-loop-boom.mp4","aurora-loop-b.mp4"] }
+    { id:"moraine",    name:"Moraine Lake",    sub:"Alberta",          amb:"water", lead:"day",   perspective:"Scene",
+      states:{ dawn:["moraine-dawn-loop.mp4","moraine-dawn-loop-b.mp4"],
+               day:["moraine-loop.mp4","moraine-loop-b.mp4"],
+               dusk:["moraine-dusk-loop.mp4","moraine-dusk-loop-b.mp4"] } },
+    { id:"lakelouise", name:"Lake Louise",     sub:"Alberta",          amb:"water", lead:"dawn",  perspective:"Human",
+      states:{ dawn:["lakelouise-loop.mp4","lakelouise-loop-b.mp4"] } },
+    { id:"niagara",    name:"Niagara Falls",   sub:"Ontario",          amb:"falls", lead:"day",   perspective:"Scene",
+      states:{ dawn:["niagara-dawn-loop.mp4","niagara-dawn-loop-b.mp4"],
+               day:["niagara-loop.mp4","niagara-loop-b.mp4"] } },
+    { id:"peggys",     name:"Peggy's Cove",    sub:"Nova Scotia",      amb:"ocean", lead:"dusk",  perspective:"Scene",
+      states:{ day:["peggys-loop.mp4","peggys-loop-b.mp4"] } },
+    { id:"longbeach",  name:"Long Beach",      sub:"Tofino \u00b7 British Columbia", amb:"ocean", lead:"dusk", perspective:"Human",
+      states:{ dusk:["longbeach-loop.mp4","longbeach-loop-b.mp4"] } },
+    { id:"athabasca",  name:"Athabasca Valley", sub:"Alberta",         amb:"wind",  lead:"day",   perspective:"Sky",
+      states:{ day:["athabasca-loop.mp4","athabasca-loop-b.mp4"] } },
+    { id:"emerald",    name:"Emerald Lake",    sub:"British Columbia", amb:"water", lead:"dawn",  perspective:"Animal",
+      states:{ dawn:["emerald-loop.mp4","emerald-loop-b.mp4"] } },
+    { id:"cathedral",  name:"Cathedral Grove", sub:"British Columbia", amb:"forest", lead:"day",  perspective:"Eco",
+      states:{ day:["cathedral-loop.mp4","cathedral-loop-b.mp4"] } },
+    { id:"aurora",     name:"Prairie Sky",     sub:"Saskatchewan",     amb:"night", lead:"night", perspective:"Human",
+      states:{ dusk:["aurora-loop.mp4","aurora-loop-b.mp4"] } }
   ];
   var byId = {};
   SCENES.forEach(function(s){ byId[s.id] = s; });
+
+  /* THE STATE — the sun chooses which light of the scene plays.
+     Night rides the dusk state under the night grade. A scene
+     missing the wanted state falls back through day, dawn, dusk —
+     the fallback is reported, never hidden. */
+  function stateFor(part){ return part === 'night' ? 'dusk' : part; }
+  function resolveTakes(scene){
+    var want = stateFor(sunState().part);
+    var order = [want, 'day', 'dawn', 'dusk'], seen = {};
+    for (var i = 0; i < order.length; i++){
+      if (seen[order[i]]) continue; seen[order[i]] = 1;
+      var t = scene.states[order[i]];
+      if (t && t.length) return { state: order[i], want: want, fallback: order[i] !== want, takes: t };
+    }
+    return null;
+  }
 
   var layers = [document.getElementById('layerA'), document.getElementById('layerB')];
   var preloader = document.createElement('video');
@@ -286,7 +318,9 @@
   }
 
   function playTake(scene, takeIdx){
-    var file = scene.takes[takeIdx % scene.takes.length];
+    var res = resolveTakes(scene);
+    if (!res) return;
+    var file = res.takes[takeIdx % res.takes.length];
     var off = layers[1 - cur.layer], on = layers[cur.layer];
     var rate = 0.94 + Math.random() * 0.12; /* fresh jitter every take */
     off.src = HOST + DIR + file;
@@ -306,7 +340,7 @@
       cur.takeIdx = takeIdx;
       window.__canadaScene = scene.id;
       window.__canadaTake = file;
-      window.__canadaChain.push({ scene: scene.id, take: file, rate: Math.round(rate*100)/100, at: Math.round(performance.now()/100)/10 });
+      window.__canadaChain.push({ scene: scene.id, state: res.state, take: file, rate: Math.round(rate*100)/100, at: Math.round(performance.now()/100)/10 });
       warmNext(scene, takeIdx);
     }
     if (off.readyState >= 3) go();
@@ -318,7 +352,9 @@
   }
 
   function warmNext(scene, takeIdx){
-    var next = scene.takes[(takeIdx + 1) % scene.takes.length];
+    var res = resolveTakes(scene);
+    if (!res) return;
+    var next = res.takes[(takeIdx + 1) % res.takes.length];
     preloader.src = HOST + DIR + next;
   }
 
@@ -362,6 +398,9 @@
       daypart: sun.part, wxCode: wx.code, wxText: wx.code != null ? (WX_TEXT[wx.code]||'') : null,
       temp: wx.temp, wxKind: kind, leadScene: order.length ? order[0].id : null,
       scene: window.__canadaScene || null, take: window.__canadaTake || null,
+      state: cur.scene ? (resolveTakes(cur.scene) || {}).state : null,
+      stateWant: stateFor(sun.part),
+      stateFallback: cur.scene ? !!((resolveTakes(cur.scene) || {}).fallback) : null,
       holdSec: SCENE_HOLD_SEC };
   }
 
@@ -394,7 +433,8 @@
     return true;
   }
   var AMB = { water:{g:.14, f:420, swell:.05}, falls:{g:.22, f:900, swell:.03},
-              ocean:{g:.16, f:520, swell:.09}, night:{g:.05, f:300, swell:.02}, rain:{g:.11, f:420, swell:.05} };
+              ocean:{g:.16, f:520, swell:.09}, night:{g:.05, f:300, swell:.02}, rain:{g:.11, f:420, swell:.05},
+              wind:{g:.07, f:600, swell:.06}, forest:{g:.06, f:500, swell:.04} };
   function setAmbience(kind){
     if (!audio.ctx) return;
     var a = AMB[kind] || AMB.water, t = audio.ctx.currentTime;
