@@ -4700,6 +4700,17 @@ body:not(.member-signed-in) .clone-toolbar{display:none!important}
 .clone-saveball:hover{box-shadow:0 9px 20px rgba(0,0,0,.55),0 0 14px rgba(142,36,170,.5),inset 0 1px 0 rgba(255,255,255,.36),inset 0 -5px 10px rgba(0,0,0,.5)}
 .clone-saveball:active{transform:scale(.95)}
 
+/* ---- the cover seat: on the cover the nav pair rides at the far edges,
+   mid-height, and the forward button stands where the toolbar sits on
+   the boards — so there the whole family raises one notch, same corner,
+   same order (menu above toolbar above plus), and no tap is covered ---- */
+.stage.clone-on-cover .clone-toolbar{bottom:212px}
+.stage.clone-on-cover .clone-menu,.stage.clone-on-cover .clone-pop{bottom:266px}
+
+/* ---- the cover's own editor: the same lit frame, sized to its column ---- */
+.pm-cover-text .clone-editwrap{margin:6px 0 2px}
+.pm-cover-text .clone-textedit{min-height:110px;padding:10px 10px 50px;font-size:17px;line-height:1.45}
+
 /* ---- the quiet word: save confirmations and honest failures ---- */
 .clone-toast{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:40;max-width:86%;padding:10px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:linear-gradient(180deg,#33373f,#14161a);box-shadow:0 14px 30px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.22);color:#fff;font-family:Marcellus,serif;font-size:17px;text-align:center;opacity:0;pointer-events:none;transition:opacity .25s ease}
 .clone-toast.show{opacity:1}
@@ -4725,7 +4736,10 @@ body:not(.member-signed-in) .clone-toolbar{display:none!important}
    - "<alias> presents" with the living ball on the cover
    - profile picture LEFT, page mark RIGHT in the day bar
    - THE OWNER EDIT LAYER (Shawn's spec, 2026-12-07): no board-level edit
-     pills anywhere; ONE small toolbar bottom-right; its dropdown says
+     pills anywhere; ONE small toolbar bottom-right — on the board screens
+     AND on the cover, the owner's first board, edited through the same
+     door (its picture and its saying, saved to the same store, read back
+     before they are called saved); its dropdown says
      exactly three things — Add image · Add video · Edit text — and each
      choice does its one thing IN PLACE: the image seats in the board's
      centre slot, the video seats and plays there, the words become
@@ -4829,14 +4843,23 @@ var _barForCover = barForCover, _barForSlide = barForSlide;
 barForCover = function(){ setBar('The Story of Naya', profileHTML(), markHTML()); };
 barForSlide = function(){ setBar(GROUPS[current].t, profileHTML(), markHTML()); };
 
-/* ---- the toolbar lives on the board screen only ---- */
+/* ---- the toolbar lives on the board screens AND the cover: the cover
+        is the owner's first board, and its edit door is the same door ---- */
 var toolbarEl = null, menuEl = null;
 function syncChrome(){
   if (!toolbarEl) return;
   var onSlide = screens.slide && screens.slide.classList.contains('active');
+  var onCover = screens.cover && screens.cover.classList.contains('active');
   var end = (typeof END_MODE !== 'undefined' && END_MODE);
-  toolbarEl.style.display = (onSlide && !end) ? '' : 'none';
-  if (!onSlide || end) closeAllPops();
+  var visible = onCover || (onSlide && !end);
+  toolbarEl.style.display = visible ? '' : 'none';
+  if (!visible) closeAllPops();
+  /* On the cover the nav pair rides at the far edges, mid-height — the
+     forward button stands exactly where the toolbar sits on the boards.
+     The family keeps its seat and its order, raised one notch on the
+     cover only, so the forward button's tap is never covered. */
+  var st = document.querySelector('.stage');
+  if (st) st.classList.toggle('clone-on-cover', !!onCover);
 }
 
 /* ---- arrangements ride the base's own render; a layout tap seats the
@@ -4956,6 +4979,66 @@ function storeHolds(bucket, key, value){
 }
 function aimAtCentre(){ SWAP.mode = 'swap'; SWAP.slot = 'C'; SWAP.el = null; }
 
+/* ---- THE COVER — the owner's first board, edited through the same door ----
+   The base's own cover swap branches write only to the screen (root-cause
+   item 4 in the rebuild report), and its slot-'cover' media paths aim at a
+   video frame (#videoPoster / #videoFrame) that the current cover no
+   longer carries — the landed cover is image · text · image by ruling,
+   with no video player on it. So cover edits ride the same DEPTH store
+   the boards use, under cover keys nothing else reads, with the same
+   read-back-verified save. The cover's seats: the lead picture (left,
+   #coverImgL), the saying (the centre words), and the red-N ball at the
+   right — a brand mark, not a seat. The cover takes NO video: there is
+   no video slot anywhere in its structure, so the video act on the
+   cover answers honestly instead of faking a seat. */
+var COVER_IMG_KEY = 'cover-img', COVER_TXT_KEY = 'cover-saying';
+function onCover(){ return !!(screens.cover && screens.cover.classList.contains('active')); }
+function coverSayingEl(){ return document.querySelector('#screen-cover .cover-saying'); }
+function applyCoverStore(){
+  if (typeof RUNTIME_IMG !== 'undefined' && RUNTIME_IMG[COVER_IMG_KEY]){
+    var l = document.getElementById('coverImgL');
+    if (l) l.src = RUNTIME_IMG[COVER_IMG_KEY];
+  }
+  if (typeof RUNTIME_TXT !== 'undefined' && RUNTIME_TXT[COVER_TXT_KEY] !== undefined){
+    var s = coverSayingEl();
+    if (s) s.textContent = RUNTIME_TXT[COVER_TXT_KEY];
+  }
+}
+function seatCoverImage(url){
+  var l = document.getElementById('coverImgL');
+  if (l) l.src = url;
+  RUNTIME_IMG[COVER_IMG_KEY] = url;
+  saveDepthStore();
+  toast(storeHolds('img', COVER_IMG_KEY, url) ? 'Saved — your picture is on the cover.' : 'That picture could not be saved. Try a smaller one.');
+}
+function openCoverTextEditor(){
+  var p = coverSayingEl();
+  if (!p){ toast('This cover carries no words of its own.'); return; }
+  var cur = (typeof RUNTIME_TXT !== 'undefined' && RUNTIME_TXT[COVER_TXT_KEY] !== undefined) ? RUNTIME_TXT[COVER_TXT_KEY] : p.textContent;
+  var wrap = document.createElement('div');
+  wrap.className = 'clone-editwrap';
+  var ta = document.createElement('textarea');
+  ta.className = 'clone-textedit'; ta.value = cur;
+  ta.setAttribute('aria-label','Edit the cover words');
+  var sv = document.createElement('button');
+  sv.type = 'button'; sv.className = 'clone-saveball'; sv.textContent = 'Save';
+  sv.setAttribute('aria-label','Save the cover words');
+  sv.addEventListener('click', function(ev){
+    ev.stopPropagation();
+    var text = ta.value;
+    RUNTIME_TXT[COVER_TXT_KEY] = text;
+    saveDepthStore();
+    var ok = storeHolds('txt', COVER_TXT_KEY, text);
+    var np = document.createElement('p');
+    np.className = 'cover-saying'; np.textContent = text;
+    wrap.parentNode.replaceChild(np, wrap);
+    toast(ok ? 'Saved.' : 'That save did not land — try again.');
+  });
+  wrap.appendChild(ta); wrap.appendChild(sv);
+  p.parentNode.replaceChild(wrap, p);
+  ta.focus();
+}
+
 /* ---- ADD IMAGE: our raised Choose-file button, then the image seats ---- */
 menu.querySelector('[data-act="image"]').addEventListener('click', function(){
   closeAllPops(); imgPop.hidden = false;
@@ -4984,6 +5067,7 @@ fileInput.addEventListener('change', function(){
         if (url.length <= 1800000) break;
         maxDim = Math.round(maxDim * 0.7); q = 0.78;
       }
+      if (onCover()){ seatCoverImage(url); return; }
       aimAtCentre();
       applyImageSwap(url);
       toast(storeHolds('img', current + '-C', url) ? 'Saved — your picture is on the board.' : 'That picture could not be saved. Try a smaller one.');
@@ -4996,7 +5080,9 @@ fileInput.addEventListener('change', function(){
 
 /* ---- ADD VIDEO: one URL box, nothing else; the video seats and plays ---- */
 menu.querySelector('[data-act="video"]').addEventListener('click', function(){
-  closeAllPops(); vidPop.hidden = false;
+  closeAllPops();
+  if (onCover()){ toast('The cover is words and pictures — a video stands on any board inside.'); return; }
+  vidPop.hidden = false;
   var inp = vidPop.querySelector('.clone-url');
   inp.value = ''; setTimeout(function(){ inp.focus(); }, 30);
 });
@@ -5021,6 +5107,7 @@ vidPop.querySelector('.clone-url').addEventListener('keydown', function(e){ if (
 /* ---- EDIT TEXT: the words become editable on the board, Save beside them ---- */
 menu.querySelector('[data-act="text"]').addEventListener('click', function(){
   closeAllPops();
+  if (onCover()){ openCoverTextEditor(); return; }
   var hosts = ['slideBoardsA','slideBoardsB','slideTextCenter'];
   var opened = 0, firstTa = null;
   hosts.forEach(function(id){
@@ -5102,6 +5189,7 @@ function createBoard(layout){
 applyMode();
 applyPresenter();
 barForCover();
+applyCoverStore();
 syncChrome();
 })();
 
