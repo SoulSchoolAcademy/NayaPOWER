@@ -62,8 +62,20 @@
      flashing in the day-of-week colour (refinement round,
      2026-12-07: the day line text block is GONE — the day
      speaks in colour, never in a text block). */
-  #placeLabel{position:absolute;top:calc(12px + env(safe-area-inset-top));left:12px;z-index:5;cursor:pointer;
-    max-width:84%;display:flex;flex-direction:column;gap:8px;align-items:flex-start;text-align:left}
+  /* PLACEMENT (Shawn's ruling, 2026-12-07 ~11:47 MST, from the
+     ACTUAL cover area on the live Hub): the flag + place +
+     temperature cluster stands in the BOTTOM-RIGHT corner of
+     the cover, all in one spot, with the volume ball right
+     beside it. The left side already carries the citizen's
+     points (top-left) and profile + name (bottom-left); the
+     bottom-right of the real cover is empty, and the opposite
+     side makes the balance. #brGroup is that one spot: the
+     block stack and the sound dock in a row, bottoms aligned.
+     The top corners stay exactly as the live cover has them. */
+  #brGroup{position:absolute;right:12px;bottom:12px;z-index:6;display:flex;flex-direction:row;
+    align-items:flex-end;gap:10px;max-width:calc(100% - 24px)}
+  #placeLabel{position:relative;cursor:pointer;min-width:0;
+    display:flex;flex-direction:column;gap:8px;align-items:flex-end;text-align:left}
   /* THE BOARD — the cover's own board construction, the family
      every block stands on: obsidian gradient, gold rim, deep
      shadow, one inset light from the top-left, the gold halo,
@@ -76,7 +88,7 @@
   /* BLOCK 1 — THE PLACE: one line, the place's name and its
      country, nothing duplicated anywhere on the surface. */
   #placeBlock{padding-right:66px}
-  #placeName{font-size:19px;line-height:1.2;color:#fff;white-space:nowrap;transition:opacity .9s ease-in-out;
+  #placeName{font-size:19px;line-height:1.2;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:min(68vw,560px);transition:opacity .9s ease-in-out;
     text-shadow:0 1px 2px rgba(0,0,0,.92),0 0 1px rgba(0,0,0,.95)}
   /* THE FLAG BADGE — the flag as a small jewel standing at the
      place block's top-right corner: an obsidian bezel with a gold
@@ -143,7 +155,6 @@
     #tempBlock .os-mini-tile .rd{height:26px;line-height:26px;font-size:22px;}
   }
   @media (max-width:520px){
-    #placeLabel{left:10px;max-width:88%}
     #placeName{font-size:17px}
     #placeBlock{padding-right:62px}
     #flagBadge svg{width:44px;height:22px}
@@ -198,15 +209,18 @@
     #volPanel{gap:5px;padding:7px 9px}
     .tick{width:6px}
   }
-  /* THE SOUND DOCK — the cover's only sound furniture at rest
-     (presentation round): ONE tiny sound icon, bottom-right, on
-     the cover's own furniture — clear of the profile's top-left
-     corner and the logo's top-right. Tapping it opens the dock
-     in-frame: the Sound toggle and the volume pill. Closed, the
-     cover is clean — icon only. The ball is the pill family's own
-     ball (the .volStep construction, standing as one ball). */
-  #soundDock{position:absolute;right:12px;bottom:12px;z-index:6;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
-  #volDock{display:none;flex-direction:column;align-items:flex-end;gap:8px}
+  /* THE SOUND DOCK — the cover's only sound furniture at rest:
+     ONE tiny sound ball standing BESIDE the bottom-right cluster
+     in #brGroup (Shawn's placement ruling, 2026-12-07) — clear
+     of the profile's top-left corner and the logo's top-right.
+     Tapping it opens the dock in-frame ALONG THE BOTTOM, to the
+     ball's left: the Sound toggle and the volume pill in a row,
+     so the open dock never covers the cluster beside it. Closed,
+     the corner is clean — blocks and the ball only. The ball is
+     the pill family's own ball (the .volStep construction,
+     standing as one ball), unmoved and unredesigned. */
+  #soundDock{position:relative;order:-1;display:flex;flex-direction:row;align-items:flex-end;gap:8px;flex:0 0 auto}
+  #volDock{display:none;flex-direction:row;align-items:center;gap:8px}
   #volDock.open{display:flex}
   #soundIcon{width:44px;height:44px;border-radius:50%;cursor:pointer;padding:0;display:grid;place-items:center;
     border:1px solid rgba(212,160,23,.6);color:#fff;
@@ -232,6 +246,7 @@
   <div id="wxGrade"></div>
   <canvas id="wxCanvas"></canvas>
   <div id="vig"></div>
+  <div id="brGroup">
   <div id="placeLabel">
     <div id="placeBlock" class="covBlock">
       <div id="placeName"></div>
@@ -247,6 +262,7 @@
       <div id="volPanel"><span id="volLabel">Volume</span><button class="volStep" id="volDown" type="button" aria-label="Volume down">&minus;</button><div id="volTicks" role="group" aria-label="Volume level, 0 to 10"></div><span id="volVal">7</span><button class="volStep" id="volUp" type="button" aria-label="Volume up">+</button></div>
     </div>
     <button id="soundIcon" type="button" aria-label="Sound and volume" aria-expanded="false" aria-haspopup="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.2v5.6h3.4L12 19V5L7.4 9.2H4z" fill="#fff"/><g class="gOff" stroke="#fff" stroke-width="1.7" stroke-linecap="round" fill="none"><path d="M15.2 9.6l5 5M20.2 9.6l-5 5"/></g><g class="gOn" stroke="#ffe9a8" stroke-width="1.7" stroke-linecap="round" fill="none"><path d="M15.6 9.2a4.1 4.1 0 010 5.6"/><path d="M18 6.6a7.6 7.6 0 010 10.8"/></g></svg></button>
+  </div>
   </div>
   <input id="upFile" type="file" accept="video/mp4,.mp4" style="display:none">
 </div>
