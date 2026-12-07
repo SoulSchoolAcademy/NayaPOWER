@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<link rel="icon" href="data:,">
+<title>Intelligent Cover — United States · Country Vault</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&display=swap" rel="stylesheet">
+<style>
+  :root{ --gold:#d4a017; }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{background:#000}
+  body{font-family:'Marcellus',Georgia,'Times New Roman',serif;color:#fff;padding:0 10px}
+
+  /* THE COVER BOX — the live Hub's own geometry (measured #cvr):
+     fluid width, 420px tall on phone, 495px on wide screens;
+     the phone shows the centre slice of the 1920×640 scene. */
+  #cover{position:relative;width:100%;height:420px;overflow:hidden;background:#000}
+  @media (min-width:1024px){ #cover{height:495px} }
+
+  /* Living scenes stacked; scenes cross-fade, never slideshow snaps.
+     Only the tuned-in scene is visible. */
+  .loopVid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;
+    opacity:0;transition:opacity 1.8s ease-in-out}
+  .loopVid.on{opacity:1}
+
+  /* TRUE SUN GRADE — computed from the scene's own coordinates and
+     the real minute there; rides lightly, the loops carry their light. */
+  #sunGrade{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 2.4s ease-in-out}
+  /* Weather grade: the scene's live sky. */
+  #wxGrade{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 1.8s ease-in-out}
+  #wxGrade.rain{opacity:1;background:linear-gradient(180deg, rgba(88,102,118,.34), rgba(52,64,78,.22) 55%, rgba(30,40,52,.30))}
+  #wxGrade.snow{opacity:1;background:linear-gradient(180deg, rgba(190,205,225,.16), rgba(160,180,205,.08) 60%, rgba(140,160,190,.14))}
+  #wxGrade.fog{opacity:1;background:linear-gradient(180deg, rgba(200,205,210,.28), rgba(180,185,190,.18) 55%, rgba(160,165,170,.22))}
+  /* Weather itself: rain streaks / snow drift, drawn on canvas. */
+  #wxCanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity 1.2s ease-in-out}
+  #wxCanvas.on{opacity:1}
+
+  #vig{position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(ellipse 120% 105% at 50% 42%, rgba(0,0,0,0) 55%, rgba(0,0,0,.42) 100%)}
+
+  /* THE ONE LABEL — top right: the place on screen, and beneath it
+     the weather readout (Shawn's ruling: the number on the cover). */
+  #placeLabel{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;z-index:5;
+    max-width:82%;padding:9px 16px 8px;text-align:right;
+    background:linear-gradient(145deg,#15181c,#050607 60%);
+    border:1px solid rgba(212,160,23,.55);border-radius:14px;
+    box-shadow:0 10px 28px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,255,255,.14), 0 0 18px rgba(212,160,23,.16)}
+  #placeName{font-size:19px;line-height:1.2;color:#fff;white-space:nowrap;transition:opacity .9s ease-in-out;
+    text-shadow:0 1px 0 rgba(0,0,0,.65),0 2px 6px rgba(0,0,0,.9),0 4px 16px rgba(0,0,0,.6)}
+  #placeName .dot{color:var(--gold)}
+  #placeName .sub{font-size:17px;opacity:.94}
+  #wxLine{font-size:17px;line-height:1.25;margin-top:2px;color:#fff;display:none;
+    text-shadow:0 1px 0 rgba(0,0,0,.65),0 2px 6px rgba(0,0,0,.9)}
+  #wxLine .deg{color:var(--gold)}
+  @media (max-width:520px){
+    #placeLabel{right:10px;padding:8px 12px 7px;max-width:76%}
+    #placeName{font-size:17px;white-space:normal}
+    #placeName .sub{font-size:17px}
+  }
+
+  /* SOUND OF HOME — opt-in, our frame language, bottom-left corner.
+     Off by default; never autoplays. */
+  #soundBtn{position:absolute;left:12px;bottom:12px;z-index:6;cursor:pointer;
+    padding:8px 14px;border-radius:999px;border:1px solid rgba(212,160,23,.55);
+    background:linear-gradient(145deg,#15181c,#050607 60%);color:#fff;
+    font-family:'Marcellus',Georgia,serif;font-size:17px;letter-spacing:.02em;
+    box-shadow:0 10px 28px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,255,255,.14), 0 0 18px rgba(212,160,23,.16);
+    text-shadow:0 1px 0 rgba(0,0,0,.65),0 2px 6px rgba(0,0,0,.9)}
+  #soundBtn .dot{color:var(--gold)}
+  #soundBtn:active{transform:scale(.97)}
+</style>
+</head>
+<body>
+<div id="cover">
+  <video class="loopVid" data-scene="grandcanyon" muted playsinline preload="auto"></video>
+  <video class="loopVid" data-scene="yosemite"    muted playsinline preload="auto"></video>
+  <video class="loopVid" data-scene="yellowstone" muted playsinline preload="auto"></video>
+  <video class="loopVid" data-scene="smokies"     muted playsinline preload="auto"></video>
+  <video class="loopVid" data-scene="monument"    muted playsinline preload="auto"></video>
+  <video class="loopVid" data-scene="bigsur"      muted playsinline preload="auto"></video>
+  <div id="sunGrade"></div>
+  <div id="wxGrade"></div>
+  <canvas id="wxCanvas"></canvas>
+  <div id="vig"></div>
+  <div id="placeLabel">
+    <div id="placeName"></div>
+    <div id="wxLine"></div>
+  </div>
+  <button id="soundBtn" type="button" aria-pressed="false">Sound <span class="dot">·</span> Off</button>
+</div>
+<script>
+(function(){
+  "use strict";
+  var HOST = "https://naya-proof-host.nayapower.workers.dev/idproof-owner-20261203?ref=covers-proof-20261206&file=";
+  var DIR = "team-nitro%2Fcovers-exploration-20261206%2Funited-states%2F";
+  var qs = new URLSearchParams(location.search);
+  /* THE MINUTE CYCLE — Shawn, 2026-12-06 ~19:28 MST: a scene holds
+     about a minute and flows to the next; inside the minute the
+     takes chain forward-and-back so no repeat can be caught.
+     (sceneSec is a verification hook, like forceHour.) */
+  var SCENE_SEC = qs.has('sceneSec') ? parseFloat(qs.get('sceneSec')) : 60;
+  var RATE = 0.9; /* slowed a touch — his eye on the flagship */
+
+  /* The vault: America's iconic living scenes, west to east and back.
+     Each carries its OWN coordinates and timezone — the scene on
+     screen is tuned by its own sun and its own sky.
+     amb: the sound the place makes. lead: the daypart whose hour
+     brings this scene to the front of the rotation. */
+  var SCENES = [
+    { id:"grandcanyon", name:"Grand Canyon",           sub:"Arizona",              lat:36.107, lon:-112.113, tz:"America/Phoenix",   amb:"wind",  lead:"dawn" },
+    { id:"yosemite",    name:"Yosemite Valley",        sub:"California",           lat:37.745, lon:-119.593, tz:"America/Los_Angeles", amb:"water", lead:"day"  },
+    { id:"yellowstone", name:"Grand Prismatic Spring", sub:"Yellowstone · Wyoming", lat:44.525, lon:-110.838, tz:"America/Denver",   amb:"water", lead:"day"  },
+    { id:"smokies",     name:"Great Smoky Mountains",  sub:"Tennessee",            lat:35.613, lon:-83.553,  tz:"America/New_York",  amb:"wind",  lead:"dawn" },
+    { id:"monument",    name:"Monument Valley",        sub:"Utah",                 lat:36.983, lon:-110.112, tz:"America/Denver",    amb:"wind",  lead:"dusk" },
+    { id:"bigsur",      name:"Big Sur",                sub:"California",           lat:36.270, lon:-121.808, tz:"America/Los_Angeles", amb:"ocean", lead:"dusk" }
+  ];
+  var vids = {}, takeIdx = {}, takeFlips = 0;
+  SCENES.forEach(function(s){
+    var v = document.querySelector('video[data-scene="' + s.id + '"]');
+    takeIdx[s.id] = 0;
+    v.src = HOST + DIR + s.id + "-loop.mp4";
+    v.playbackRate = RATE;
+    v.addEventListener('ended', function(){
+      /* chain the minute: A forward, B back, A forward… B is A
+         reversed, so each take begins exactly where the last ended */
+      takeIdx[s.id] = takeIdx[s.id] ? 0 : 1;
+      takeFlips++;
+      v.src = HOST + DIR + s.id + (takeIdx[s.id] ? "-loop-b.mp4" : "-loop.mp4");
+      v.playbackRate = RATE;
+      if (s.id === window.__usaScene){ var p = v.play(); if (p && p.catch) p.catch(function(){}); }
+    });
+    vids[s.id] = v;
+  });
+
+  var placeName = document.getElementById('placeName');
+  var wxLine = document.getElementById('wxLine');
+  var sunGrade = document.getElementById('sunGrade');
+  var wxGrade = document.getElementById('wxGrade');
+  var wxCanvas = document.getElementById('wxCanvas');
+
+  /* ---------- TRUE SUN — NOAA solar math, per scene ----------
+     Elevation from the scene's coordinates and the real minute
+     there. The daypart is read off the sun, not the clock. */
+  function tzOffsetMin(tz, date){
+    var s = new Intl.DateTimeFormat('en-US',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit',
+      hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(date);
+    var m = s.match(/(\d+)\/(\d+)\/(\d+), (\d+):(\d+):(\d+)/);
+    var asUTC = Date.UTC(+m[3], +m[1]-1, +m[2], +m[4]%24, +m[5], +m[6]);
+    return Math.round((asUTC - date.getTime())/60000);
+  }
+  function localHour(tz, date){
+    var p = new Intl.DateTimeFormat('en-CA',{timeZone:tz,hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(date);
+    var hh = 0, mm = 0;
+    p.forEach(function(x){ if (x.type==='hour') hh = parseInt(x.value,10)%24; if (x.type==='minute') mm = parseInt(x.value,10); });
+    return hh + mm/60;
+  }
+  function sunState(scene){
+    var now = new Date();
+    if (qs.has('forceHour')){
+      var fh = parseFloat(qs.get('forceHour'));
+      return { elev: fh >= 6 && fh <= 18 ? 35 : (fh >= 5 && fh < 6) || (fh > 18 && fh <= 20) ? 2 : -18,
+               hour: fh, part: partForHour(fh) };
+    }
+    var hour = localHour(scene.tz, now);
+    var doy = Math.floor((Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate())
+                - Date.UTC(now.getUTCFullYear(),0,0))/864e5);
+    var gamma = 2*Math.PI/365 * (doy - 1 + (hour - 12)/24);
+    var eqtime = 229.18 * (0.000075 + 0.001868*Math.cos(gamma) - 0.032077*Math.sin(gamma)
+                 - 0.014615*Math.cos(2*gamma) - 0.040849*Math.sin(2*gamma));
+    var decl = 0.006918 - 0.399912*Math.cos(gamma) + 0.070257*Math.sin(gamma)
+               - 0.006758*Math.cos(2*gamma) + 0.000907*Math.sin(2*gamma)
+               - 0.002697*Math.cos(3*gamma) + 0.00148*Math.sin(3*gamma);
+    var offset = tzOffsetMin(scene.tz, now);
+    var tst = hour*60 + eqtime + 4*scene.lon - offset; /* true solar time, minutes */
+    var haDeg = tst/4 - 180; if (haDeg < -180) haDeg += 360;
+    var lat = scene.lat * Math.PI/180, ha = haDeg * Math.PI/180;
+    var elev = Math.asin(Math.sin(lat)*Math.sin(decl) + Math.cos(lat)*Math.cos(decl)*Math.cos(ha)) * 180/Math.PI;
+    var part;
+    if (elev > 12) part = 'day';
+    else if (elev > -8) part = haDeg < 0 ? 'dawn' : 'dusk';
+    else part = 'night';
+    return { elev: elev, hour: hour, part: part };
+  }
+  function partForHour(h){
+    if (h >= 5 && h < 10) return 'dawn';
+    if (h >= 10 && h < 17) return 'day';
+    if (h >= 17 && h < 21) return 'dusk';
+    return 'night';
+  }
+  function applySunGrade(sun){
+    var e = sun.elev, bg, op;
+    if (e > 20){ bg = 'rgba(0,0,0,0)'; op = 0; }
+    else if (e > 6){ bg = 'linear-gradient(180deg, rgba(255,176,92,.20), rgba(255,140,60,.06) 55%, rgba(30,30,60,.08))'; op = .55; }
+    else if (e > -1){ bg = 'linear-gradient(180deg, rgba(255,140,80,.26), rgba(120,80,140,.14) 55%, rgba(16,20,48,.20))'; op = .8; }
+    else if (e > -8){ bg = 'linear-gradient(180deg, rgba(38,52,96,.30), rgba(22,30,64,.22) 55%, rgba(8,12,32,.30))'; op = .9; }
+    else { bg = 'linear-gradient(180deg, rgba(10,16,44,.34), rgba(6,10,30,.26) 55%, rgba(2,4,18,.36))'; op = 1; }
+    sunGrade.style.background = bg; sunGrade.style.opacity = op;
+  }
+
+  /* ---------- LIVING WEATHER — per scene, live ----------
+     Open-Meteo for the scene on screen; the state tunes grade +
+     canvas + ambience, the way weather covers a place. */
+  var RAIN_CODES = {51:1,53:1,55:1,56:1,57:1,61:1,63:1,65:1,66:1,67:1,80:1,81:1,82:1,95:1,96:1,99:1};
+  var SNOW_CODES = {71:1,73:1,75:1,77:1,85:1,86:1};
+  var WX_TEXT = {0:"Clear sky",1:"Mainly clear",2:"Partly cloudy",3:"Overcast",45:"Fog",48:"Fog",
+    51:"Light drizzle",53:"Drizzle",55:"Drizzle",56:"Freezing drizzle",57:"Freezing drizzle",
+    61:"Light rain",63:"Rain",65:"Heavy rain",66:"Freezing rain",67:"Freezing rain",
+    71:"Light snow",73:"Snow",75:"Heavy snow",77:"Snow grains",80:"Light showers",
+    81:"Showers",82:"Heavy showers",85:"Snow showers",86:"Snow showers",
+    95:"Thunderstorm",96:"Thunderstorm",99:"Thunderstorm"};
+  var wxCache = {}; /* sceneId -> {code,temp,at} */
+
+  function sceneWx(scene){
+    if (qs.has('forceWeather')){
+      var f = qs.get('forceWeather');
+      return { code: f === 'rain' ? 63 : f === 'snow' ? 73 : f === 'fog' ? 45 : 0,
+               temp: f === 'snow' ? -4 : 9 };
+    }
+    return wxCache[scene.id] || null;
+  }
+  function wxKindOf(w){
+    if (!w || w.code == null) return 'clear';
+    if (RAIN_CODES[w.code]) return 'rain';
+    if (SNOW_CODES[w.code]) return 'snow';
+    if (w.code === 45 || w.code === 48) return 'fog';
+    return 'clear';
+  }
+  function fetchWeather(scene){
+    if (qs.has('forceWeather')){ applyTuning(); return; }
+    var c = wxCache[scene.id];
+    if (c && Date.now() - c.at < 900000){ applyTuning(); return; }
+    fetch("https://api.open-meteo.com/v1/forecast?latitude=" + scene.lat + "&longitude=" + scene.lon + "&current=temperature_2m,weather_code")
+      .then(function(r){ return r.json(); })
+      .then(function(j){
+        if (j && j.current) wxCache[scene.id] = { code: j.current.weather_code, temp: Math.round(j.current.temperature_2m), at: Date.now() };
+        if (currentScene() && currentScene().id === scene.id) applyTuning();
+      })
+      .catch(function(){ /* no weather: the sun alone tunes */ });
+  }
+  function renderWx(scene){
+    var w = sceneWx(scene);
+    if (!w || w.temp == null || w.code == null) return;
+    wxLine.innerHTML = '<span class="deg">' + w.temp + '°</span> · ' + (WX_TEXT[w.code] || '');
+    wxLine.style.display = 'block';
+  }
+
+  /* ---------- WEATHER CANVAS — rain streaks / snow drift ---------- */
+  var ctx = wxCanvas.getContext('2d'), wxRun = false, drops = [], flakes = [];
+  function sizeCanvas(){
+    var c = document.getElementById('cover');
+    wxCanvas.width = c.clientWidth; wxCanvas.height = c.clientHeight;
+  }
+  function startWx(kind){
+    stopWx(); sizeCanvas(); wxRun = true;
+    var w = wxCanvas.width, h = wxCanvas.height, i;
+    drops = []; flakes = [];
+    if (kind === 'rain') for (i=0;i<130;i++) drops.push({x:Math.random()*w, y:Math.random()*h, l:10+Math.random()*14, s:9+Math.random()*7});
+    if (kind === 'snow') for (i=0;i<110;i++) flakes.push({x:Math.random()*w, y:Math.random()*h, r:1+Math.random()*2.2, s:.5+Math.random()*1.1, ph:Math.random()*6.28});
+    (function tick(){
+      if (!wxRun) return;
+      var w = wxCanvas.width, h = wxCanvas.height;
+      ctx.clearRect(0,0,w,h);
+      if (kind === 'rain'){
+        ctx.strokeStyle = 'rgba(200,218,235,.5)'; ctx.lineWidth = 1; ctx.beginPath();
+        drops.forEach(function(d){ ctx.moveTo(d.x, d.y); ctx.lineTo(d.x-1.5, d.y+d.l); d.y += d.s; d.x -= .6; if (d.y > h){ d.y = -16; d.x = Math.random()*w; } });
+        ctx.stroke();
+      } else if (kind === 'snow'){
+        ctx.fillStyle = 'rgba(240,246,255,.85)';
+        flakes.forEach(function(f){ f.ph += .012; f.y += f.s; f.x += Math.sin(f.ph)*.5; if (f.y > h){ f.y = -4; f.x = Math.random()*w; } ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.283); ctx.fill(); });
+      }
+      requestAnimationFrame(tick);
+    })();
+  }
+  function stopWx(){ wxRun = false; if (ctx) ctx.clearRect(0,0,wxCanvas.width,wxCanvas.height); }
+  window.addEventListener('resize', function(){ if (wxRun) sizeCanvas(); });
+
+  /* ---------- THE ROTATION — the minute cycle ----------
+     The scene whose light belongs to this part of the day (at the
+     lead scene's own sky) opens the vault; then the minutes flow
+     in vault order, each pass starting one step later. */
+  var order = [], idx = 0, timer = null, pass = 0;
+  function buildOrder(part, p){
+    var leadIdx = 0;
+    for (var i=0;i<SCENES.length;i++) if (SCENES[i].lead === part){ leadIdx = i; break; }
+    var rot = [];
+    for (var k=0;k<SCENES.length;k++) rot.push(SCENES[(leadIdx + p + k) % SCENES.length]);
+    return rot;
+  }
+  function currentScene(){
+    for (var i=0;i<SCENES.length;i++) if (SCENES[i].id === window.__usaScene) return SCENES[i];
+    return null;
+  }
+  function showScene(s){
+    SCENES.forEach(function(o){
+      var v = vids[o.id];
+      if (o.id === s.id){
+        v.classList.add('on');
+        var p = v.play(); if (p && p.catch) p.catch(function(){});
+      } else {
+        v.classList.remove('on');
+        setTimeout(function(){ if (o.id !== window.__usaScene) v.pause(); }, 1900);
+      }
+    });
+    window.__usaScene = s.id;
+    placeName.style.opacity = 0;
+    setTimeout(function(){
+      placeName.innerHTML = s.name + ' <span class="dot">·</span> <span class="sub">' + s.sub + '</span>';
+      placeName.style.opacity = 1;
+    }, 450);
+    renderWx(s);
+    applyTuning();
+    fetchWeather(s);
+  }
+  function startRotation(){
+    order = buildOrder(sunState(SCENES[0]).part, pass);
+    idx = 0;
+    showScene(order[0]);
+    if (timer) clearInterval(timer);
+    timer = setInterval(function(){
+      idx++;
+      if (idx >= order.length){ pass++; order = buildOrder(sunState(SCENES[0]).part, pass); idx = 0; }
+      showScene(order[idx]);
+    }, SCENE_SEC * 1000);
+  }
+
+  /* ---------- THE TUNING — the scene's own sun + sky ---------- */
+  function applyTuning(){
+    var s = currentScene(); if (!s) return;
+    var sun = sunState(s);
+    applySunGrade(sun);
+    var w = sceneWx(s), kind = wxKindOf(w);
+    wxGrade.className = kind === 'clear' ? '' : kind;
+    wxGrade.id = 'wxGrade';
+    if (kind === 'rain' || kind === 'snow'){ wxCanvas.classList.add('on'); startWx(kind); }
+    else { wxCanvas.classList.remove('on'); stopWx(); }
+    if (audio.on) setAmbience(kind === 'rain' ? 'rain' : s.amb);
+    window.__usaTuning = { scene: s.id, hourThere: Math.round(sun.hour*100)/100,
+      sunElev: Math.round(sun.elev*10)/10, daypart: sun.part,
+      wxCode: w ? w.code : null, wxText: w && w.code != null ? (WX_TEXT[w.code]||'') : null,
+      temp: w ? w.temp : null, wxKind: kind, takeFlips: takeFlips,
+      sceneSec: SCENE_SEC };
+  }
+
+  /* ---------- SOUND OF HOME — opt-in, procedural, per place ----------
+     Water: low brown noise, breathing. Ocean: slow swells.
+     Wind: open air moving. Night: near-silent air. Rain: patter. */
+  var audio = { on:false, ctx:null, gain:null, rainGain:null, lp:null, lfoG:null };
+  function buildAudio(){
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return false;
+    var ctxA = new AC();
+    function brown(){
+      var b = ctxA.createBuffer(1, ctxA.sampleRate*2, ctxA.sampleRate), d = b.getChannelData(0), last = 0;
+      for (var i=0;i<d.length;i++){ var w = Math.random()*2-1; last = (last + .02*w)/1.02; d[i] = last*3.2; }
+      return b;
+    }
+    var src = ctxA.createBufferSource(); src.buffer = brown(); src.loop = true;
+    var lp = ctxA.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 420;
+    var g = ctxA.createGain(); g.gain.value = 0;
+    var lfo = ctxA.createOscillator(); lfo.frequency.value = .13;
+    var lfoG = ctxA.createGain(); lfoG.gain.value = .05;
+    lfo.connect(lfoG); lfoG.connect(g.gain);
+    src.connect(lp); lp.connect(g); g.connect(ctxA.destination); src.start(); lfo.start();
+    var rsrc = ctxA.createBufferSource();
+    var rb = ctxA.createBuffer(1, ctxA.sampleRate*2, ctxA.sampleRate), rd = rb.getChannelData(0);
+    for (var j=0;j<rd.length;j++) rd[j] = Math.random()*2-1;
+    rsrc.buffer = rb; rsrc.loop = true;
+    var bp = ctxA.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 1800; bp.Q.value = .45;
+    var rg = ctxA.createGain(); rg.gain.value = 0;
+    rsrc.connect(bp); bp.connect(rg); rg.connect(ctxA.destination); rsrc.start();
+    audio.ctx = ctxA; audio.gain = g; audio.rainGain = rg; audio.lp = lp; audio.lfoG = lfoG;
+    return true;
+  }
+  var AMB = { water:{g:.14, f:420, swell:.05}, ocean:{g:.16, f:520, swell:.09},
+              wind:{g:.09, f:650, swell:.08}, night:{g:.05, f:300, swell:.02}, rain:{g:.11, f:420, swell:.05} };
+  function setAmbience(kind){
+    if (!audio.ctx) return;
+    var a = AMB[kind] || AMB.water, t = audio.ctx.currentTime;
+    audio.gain.gain.linearRampToValueAtTime(a.g, t + .8);
+    audio.lp.frequency.linearRampToValueAtTime(a.f, t + .8);
+    audio.lfoG.gain.linearRampToValueAtTime(a.swell, t + .8);
+    audio.rainGain.gain.linearRampToValueAtTime(kind === 'rain' ? .05 : 0, t + .8);
+  }
+  var soundBtn = document.getElementById('soundBtn');
+  soundBtn.addEventListener('click', function(){
+    if (!audio.on){
+      if (!audio.ctx && !buildAudio()) return;
+      audio.ctx.resume();
+      audio.on = true;
+      var s = currentScene();
+      setAmbience(s ? s.amb : 'water');
+      soundBtn.innerHTML = 'Sound <span class="dot">·</span> On';
+      soundBtn.setAttribute('aria-pressed','true');
+    } else {
+      var t = audio.ctx.currentTime;
+      audio.gain.gain.linearRampToValueAtTime(0, t + .4);
+      audio.rainGain.gain.linearRampToValueAtTime(0, t + .4);
+      audio.on = false;
+      soundBtn.innerHTML = 'Sound <span class="dot">·</span> Off';
+      soundBtn.setAttribute('aria-pressed','false');
+    }
+  });
+
+  document.addEventListener('touchstart', function(){
+    var s = currentScene();
+    if (s){ var p = vids[s.id].play(); if (p && p.catch) p.catch(function(){}); }
+  }, { once:true, passive:true });
+
+  startRotation();       /* the hour chooses the lead scene */
+  setInterval(function(){ if (currentScene()){ applyTuning(); fetchWeather(currentScene()); } }, 60000);
+  window.__usaReady = true;
+})();
+</script>
+</body>
+</html>
