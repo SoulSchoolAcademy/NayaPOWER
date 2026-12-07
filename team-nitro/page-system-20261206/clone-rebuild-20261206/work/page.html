@@ -4656,13 +4656,16 @@ document.addEventListener('DOMContentLoaded', function(){
 .tool-btn{display:none!important}
 #swapPop,#textPop{display:none!important}
 
-/* ---- the plus (unchanged seat, part of the one furniture family) ---- */
-.clone-plus{position:absolute;right:14px;bottom:88px;z-index:30;width:56px;height:56px;border-radius:50%;border:1px solid rgba(142,36,170,.9);background:radial-gradient(circle at 32% 28%,#3a3f47,#14161a 62%,#0a0b0d);box-shadow:0 10px 22px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.18);display:grid;place-items:center;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease}
+/* ---- the plus — one notch above the toolbar in the same corner family ---- */
+.clone-plus{position:absolute;right:14px;bottom:76px;z-index:30;width:56px;height:56px;border-radius:50%;border:1px solid rgba(142,36,170,.9);background:radial-gradient(circle at 32% 28%,#3a3f47,#14161a 62%,#0a0b0d);box-shadow:0 10px 22px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.18);display:grid;place-items:center;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease}
 .clone-plus:active{transform:scale(.97)}
 body:not(.member-signed-in) .clone-plus{display:none!important}
 
-/* ---- ONE small elegant toolbar, bottom-right, above the plus ---- */
-.clone-toolbar{position:absolute;right:14px;bottom:156px;z-index:31;display:flex;align-items:center;padding:5px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:linear-gradient(180deg,#3a3f47,#191c20 55%,#0c0d10);box-shadow:0 12px 26px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.22),inset 0 -8px 14px rgba(0,0,0,.45);opacity:.82;transition:opacity .18s ease,box-shadow .18s ease}
+/* ---- ONE small elegant toolbar, in the bottom-right corner itself —
+   the corner-most element of the family (Shawn's placement ruling,
+   2026-12-07: "the bottom corner, right corner"), the plus stacked
+   above it, the dropdown above the plus ---- */
+.clone-toolbar{position:absolute;right:14px;bottom:16px;z-index:31;display:flex;align-items:center;padding:5px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:linear-gradient(180deg,#3a3f47,#191c20 55%,#0c0d10);box-shadow:0 12px 26px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.22),inset 0 -8px 14px rgba(0,0,0,.45);opacity:.82;transition:opacity .18s ease,box-shadow .18s ease}
 .clone-toolbar:hover,.clone-toolbar:focus-within{opacity:1;box-shadow:0 14px 30px rgba(0,0,0,.6),0 0 0 1px rgba(142,36,170,.35),0 0 18px rgba(142,36,170,.35),inset 0 1px 0 rgba(255,255,255,.25),inset 0 -8px 14px rgba(0,0,0,.45)}
 body:not(.member-signed-in) .clone-toolbar{display:none!important}
 .clone-toolball{width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:radial-gradient(circle at 32% 26%,#5a616c,#23262c 58%,#101216);box-shadow:0 5px 12px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.35),inset 0 -5px 9px rgba(0,0,0,.5);display:grid;place-items:center;cursor:pointer;padding:0;transition:transform .15s ease,box-shadow .15s ease}
@@ -4670,7 +4673,7 @@ body:not(.member-signed-in) .clone-toolbar{display:none!important}
 .clone-toolball:active{transform:scale(.93);box-shadow:0 2px 6px rgba(0,0,0,.6),inset 0 2px 7px rgba(0,0,0,.65),inset 0 -1px 0 rgba(255,255,255,.15)}
 
 /* ---- the dropdown: exactly three items, nothing else ---- */
-.clone-menu{position:absolute;right:14px;bottom:210px;z-index:32;min-width:212px;padding:8px;border-radius:18px;border:1px solid rgba(255,255,255,.18);background:linear-gradient(180deg,#33373f,#15171b 60%,#0b0c0f);box-shadow:0 22px 44px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.22),inset 0 -10px 18px rgba(0,0,0,.5)}
+.clone-menu{position:absolute;right:14px;bottom:142px;z-index:32;min-width:212px;padding:8px;border-radius:18px;border:1px solid rgba(255,255,255,.18);background:linear-gradient(180deg,#33373f,#15171b 60%,#0b0c0f);box-shadow:0 22px 44px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.22),inset 0 -10px 18px rgba(0,0,0,.5)}
 .clone-menu[hidden]{display:none!important}
 .clone-menu-item{display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:linear-gradient(180deg,#2c3037,#14161a);box-shadow:0 6px 14px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.16);color:#fff;font-family:Marcellus,serif;font-size:19px;text-align:left;cursor:pointer;transition:box-shadow .15s ease,transform .15s ease}
 .clone-menu-item + .clone-menu-item{margin-top:8px}
@@ -4679,7 +4682,7 @@ body:not(.member-signed-in) .clone-toolbar{display:none!important}
 .clone-menu-item svg{flex:0 0 auto}
 
 /* ---- the two one-purpose popovers (image door / video box) ---- */
-.clone-pop{position:absolute;right:14px;bottom:210px;z-index:32;width:252px;box-sizing:border-box;padding:14px;border-radius:18px;border:1px solid rgba(255,255,255,.18);background:linear-gradient(180deg,#33373f,#15171b 60%,#0b0c0f);box-shadow:0 22px 44px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.22),inset 0 -10px 18px rgba(0,0,0,.5)}
+.clone-pop{position:absolute;right:14px;bottom:142px;z-index:32;width:252px;box-sizing:border-box;padding:14px;border-radius:18px;border:1px solid rgba(255,255,255,.18);background:linear-gradient(180deg,#33373f,#15171b 60%,#0b0c0f);box-shadow:0 22px 44px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.22),inset 0 -10px 18px rgba(0,0,0,.5)}
 .clone-pop[hidden]{display:none!important}
 .clone-pop-row{display:flex;gap:8px;align-items:stretch}
 .clone-choose{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;box-sizing:border-box;padding:13px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:linear-gradient(180deg,#434953,#1b1e23 60%,#101216);box-shadow:0 8px 18px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.28),inset 0 -6px 12px rgba(0,0,0,.45);color:#fff;font-family:Marcellus,serif;font-size:19px;cursor:pointer;transition:box-shadow .15s ease,transform .15s ease}
@@ -4700,12 +4703,12 @@ body:not(.member-signed-in) .clone-toolbar{display:none!important}
 .clone-saveball:hover{box-shadow:0 9px 20px rgba(0,0,0,.55),0 0 14px rgba(142,36,170,.5),inset 0 1px 0 rgba(255,255,255,.36),inset 0 -5px 10px rgba(0,0,0,.5)}
 .clone-saveball:active{transform:scale(.95)}
 
-/* ---- the cover seat: on the cover the nav pair rides at the far edges,
-   mid-height, and the forward button stands where the toolbar sits on
-   the boards — so there the whole family raises one notch, same corner,
-   same order (menu above toolbar above plus), and no tap is covered ---- */
-.stage.clone-on-cover .clone-toolbar{bottom:212px}
-.stage.clone-on-cover .clone-menu,.stage.clone-on-cover .clone-pop{bottom:266px}
+/* ---- the corner stack clears the cover's own furniture by geometry:
+   on the cover the forward button rides the right edge at bottom
+   143–201 (stage-relative, probed at 390) — the stack's top (the plus,
+   76–132) stands clear beneath it, so the family keeps ONE seat on the
+   cover and on every board: toolbar 16–66, plus 76–132, menu/pop from
+   142 up. No cover raise, no second seat. ---- */
 
 /* ---- the cover's own editor: the same lit frame, sized to its column ---- */
 .pm-cover-text .clone-editwrap{margin:6px 0 2px}
@@ -4854,12 +4857,11 @@ function syncChrome(){
   var visible = onCover || (onSlide && !end);
   toolbarEl.style.display = visible ? '' : 'none';
   if (!visible) closeAllPops();
-  /* On the cover the nav pair rides at the far edges, mid-height — the
-     forward button stands exactly where the toolbar sits on the boards.
-     The family keeps its seat and its order, raised one notch on the
-     cover only, so the forward button's tap is never covered. */
-  var st = document.querySelector('.stage');
-  if (st) st.classList.toggle('clone-on-cover', !!onCover);
+  /* The corner stack keeps ONE seat on the cover and on every board —
+     the toolbar in the bottom-right corner itself, the plus above it.
+     On the cover the forward button rides the right edge at bottom
+     143–201 (stage-relative, probed at 390), clear above the stack's
+     top at 132, so no cover raise is needed and no tap is covered. */
 }
 
 /* ---- arrangements ride the base's own render; a layout tap seats the
