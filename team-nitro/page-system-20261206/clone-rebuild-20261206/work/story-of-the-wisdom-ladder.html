@@ -6430,11 +6430,13 @@ new MutationObserver(function(){ seatPushers(); }).observe(document.body, { chil
 .pc-seat{position:absolute;inset:0;z-index:6;border-radius:inherit;overflow:hidden auto;background:linear-gradient(160deg,#101014,#17171d 55%,#0c0c10);scrollbar-width:thin}
 .pc-seat .pc-block{position:relative;width:100%;min-height:100%;margin:0;border-radius:0}
 .pc-seat .pm-main{flex-direction:column;gap:8px}
-/* the base's own slide rules give every .pm-art-frame flex:1 1 auto at
-   ID specificity — the seat's art thumb must out-rank them, so these
-   two rules carry the #screen-slide prefix on purpose */
-#screen-slide .pc-seat .pm-art{flex:0 0 auto}
-#screen-slide .pc-seat .pm-art-frame{width:118px;height:118px;flex:0 0 auto;aspect-ratio:auto}
+/* the base's own slide rules size every .pm-art-frame for the chapter
+   boards (flex:1 1 auto, ID-stacked selectors up to #screen-slide
+   #slideMain). The seat's art thumb is a different seat with a
+   different size — these two rules carry !important on purpose, the
+   only rank the base's stack cannot outbid. */
+#screen-slide .pc-seat .pm-art{flex:0 0 auto !important}
+#screen-slide .pc-seat .pm-art-frame{width:118px !important;height:118px !important;flex:0 0 auto !important;aspect-ratio:auto !important}
 .pc-seat .orb-wrap{width:104px;height:104px;margin:0 auto}
 .pc-seat .orb-wrap canvas{width:100%;height:100%}
 .pc-seat .pm-tools{flex-wrap:wrap}
