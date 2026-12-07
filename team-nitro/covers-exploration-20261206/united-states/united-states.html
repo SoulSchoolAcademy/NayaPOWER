@@ -475,7 +475,7 @@
     var a = AMB[kind] || AMB.water, t = audio.ctx.currentTime;
     audio.gain.gain.linearRampToValueAtTime(a.g * volFactor(), t + .8);
     audio.lp.frequency.linearRampToValueAtTime(a.f, t + .8);
-    audio.lfoG.gain.linearRampToValueAtTime(a.swell, t + .8);
+    audio.lfoG.gain.linearRampToValueAtTime(a.swell * volFactor(), t + .8);
     audio.rainGain.gain.linearRampToValueAtTime((kind === 'rain' ? .05 : 0) * volFactor(), t + .8);
   }
   var soundBtn = document.getElementById('soundBtn');

@@ -541,6 +541,7 @@
     var t = audio.ctx.currentTime;
     audio.gain.gain.linearRampToValueAtTime((kind === 'rain' ? .11 : .16) * volFactor(), t + .8);
     audio.rainGain.gain.linearRampToValueAtTime((kind === 'rain' ? .05 : 0) * volFactor(), t + .8);
+    if (audio.lfoG) audio.lfoG.gain.linearRampToValueAtTime(.05 * volFactor(), t + .8);
   }
   var soundBtn = el('soundBtn');
   soundBtn.addEventListener('click', function(){
