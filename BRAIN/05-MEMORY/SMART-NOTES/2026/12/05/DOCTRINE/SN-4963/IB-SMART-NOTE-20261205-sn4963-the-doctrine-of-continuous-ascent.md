@@ -10,11 +10,11 @@ We do not ensure it once. We ensure it continuously.
 
 ## Nutshell
 
-We do not ensure it once. We ensure it continuously.
+We do not ensure it once — we ensure it continuously.
 
-NayaNET is never the same system it was yesterday. It is in continuous ascent — changing state every moment, becoming more intelligent, and becoming more secure because it is performing at a higher level.
+NayaNET is never the same system it was yesterday: it is in continuous ascent — changing state every moment, becoming more intelligent, and becoming more secure because it is performing at a higher level.
 
-Security and performance are not a trade we balance. They are one climb, scored on two axes, and neither axis is allowed to buy the other: 10 out of 10 secure, and 10 out of 10 in speed, performance, and effectiveness — or the work is not done.
+Security and performance are not a trade we balance — they are one climb, scored on two axes, and neither axis is allowed to buy the other: 10 out of 10 secure, and 10 out of 10 in speed, performance, and effectiveness — or the work is not done.
 
 ## Human
 
