@@ -2549,6 +2549,21 @@ body.hc-connect-off .rail-people{display:none !important}
 .lc-crowncard .lc-crown-x{top:8px;right:8px}
 .lc-readback .lc-media{margin-bottom:8px}
 </style>
+<style>
+/* HUBBAR seam 2026-12-07 — date spacing, day colour, ticking clock, notif kinds */
+.lc-main .lc-dayline .ib-stamp{gap:12px}
+.lc-dayline .ib-dtiles{margin:0 4px}
+.lc-dayline .ib-stamp-time{margin-left:8px;letter-spacing:.05em}
+.lc-dayname{font-weight:800}
+.lc-colon{animation:lcblink 1s steps(1) infinite}
+@keyframes lcblink{50%{opacity:.2}}
+.nl-kind{margin:0 0 16px;padding:10px 12px;border:1.5px solid rgba(255,255,255,.14);border-radius:14px;background:linear-gradient(180deg,#171720,#0f0f15 55%,#020203)}
+.nl-kind>.nt-lab{font-size:19px;margin-bottom:2px}
+.nl-email-row{margin:4px 0 14px}
+.nl-email-row .nt-lab{margin-bottom:6px}
+.nl-email-row input{width:100%}
+#panel-lists #lists-note{margin:0 0 10px}
+</style>
 </head>
 <body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <radialGradient id="gGold" cx="0.35" cy="0.3" r="0.95"><stop offset="0" stop-color="#fff3c4"/><stop offset="0.45" stop-color="#ffd94d"/><stop offset="0.78" stop-color="#d4a017"/><stop offset="1" stop-color="#8a5f02"/></radialGradient>
@@ -2565,12 +2580,13 @@ body.hc-connect-off .rail-people{display:none !important}
 
   <div class="lc-top">
     <button class="lc-iconbtn" id="btn-cats" title="Mail categories" aria-label="Mail categories — Inbox, Unread, Sent, Scheduled, Smart Posts, Drafts"><span class="orb sym-orb" style="--s:40px" role="img" aria-label="Mail categories"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v5a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5"/><path d="M3 14l2.5-7h13L21 14"/><path d="M12 3v7m0 0-2.8-2.8M12 10l2.8-2.8"/></svg></span><span class="lc-badge" id="cats-badge" hidden></span></button>
-    <div class="who">
+    <button class="lc-iconbtn" id="btn-lists" title="Smart Lists" aria-label="Smart Lists — your lists by category, and search the whole network"><span class="orb sym-orb" style="--s:40px" role="img" aria-label="Smart Lists"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4.5" cy="6" r="1.3" fill="#fff"/><circle cx="4.5" cy="12" r="1.3" fill="#fff"/><circle cx="4.5" cy="18" r="1.3" fill="#fff"/></svg></span></button>
+  <div class="who">
       <div><div class="nm">Naya</div></div>
     </div>
   
-    <button class="lc-iconbtn" id="btn-lists" title="Smart Lists" aria-label="Smart Lists — your lists by category, and search the whole network"><span class="orb sym-orb" style="--s:40px" role="img" aria-label="Smart Lists"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4.5" cy="6" r="1.3" fill="#fff"/><circle cx="4.5" cy="12" r="1.3" fill="#fff"/><circle cx="4.5" cy="18" r="1.3" fill="#fff"/></svg></span></button>
-    <button class="lc-iconbtn" id="btn-contacts" title="Active Contacts" aria-label="Active Contacts — people online now and recently"><span class="orb sym-orb" style="--s:40px" role="img" aria-label="Active Contacts"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5S13.9 16 14.5 19"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.7c2.3.2 4.3 1.6 5 4.3"/></svg></span></button>
+    
+    <button class="lc-iconbtn" id="btn-contacts" title="Connect with Like Minds" aria-label="Connect with Like Minds — people who match your world, ready to message"><span class="orb sym-orb" style="--s:40px" role="img" aria-label="Active Contacts"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5S13.9 16 14.5 19"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.7c2.3.2 4.3 1.6 5 4.3"/></svg></span></button>
     <button class="lc-iconbtn" id="btn-notif" title="Notifications" aria-label="Notifications — Smart Mail, per person, per list, per conversation"><span class="orb sym-orb" style="--s:40px" role="img" aria-label="Notifications"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5a6 6 0 0 1 12 0c0 4 1.5 5.5 1.5 5.5h-15S6 13.5 6 9.5"/><path d="M10 19a2.2 2.2 0 0 0 4 0"/></svg></span></button>
   </div>
 
@@ -2654,7 +2670,8 @@ body.hc-connect-off .rail-people{display:none !important}
    </div>    <div class="lc-panel" id="panel-lists" role="dialog" aria-label="Smart Lists">
     <div class="lc-crow"><h2 style="flex:1">Smart Lists</h2><button class="lc-iconbtn" data-close aria-label="Close — back to the conversation"><span class="orb sym-orb" style="--s:40px"><svg viewBox="0 0 24 24" width="17" height="17" stroke="#fff" stroke-width="2.4" fill="none"><path d="M5 5l14 14M19 5L5 19"/></svg></span></button></div>
     <button class="lc-chip" id="btn-list-dmbar" type="button" style="--pc:#7d00e6;--pcg:rgba(125,0,230,.5);margin-bottom:10px">DM bar — this list’s people</button>
-    <div id="list-cats" style="margin-bottom:10px"><button class="lc-chip" data-cat="Personal" aria-pressed="true" style="--pc:#8e24aa;--pcg:rgba(142,36,170,.5)">Personal</button><button class="lc-chip" data-cat="Business" aria-pressed="false" style="--pc:#0f52ba;--pcg:rgba(15,82,186,.5)">Business</button><button class="lc-chip" data-cat="Worlds" aria-pressed="false" style="--pc:#d4a017;--pcg:rgba(212,160,23,.5)">Worlds</button></div>
+    <div id="list-cats" style="margin-bottom:10px"><button class="lc-chip" data-cat="Family" aria-pressed="true" style="--pc:#8e24aa;--pcg:rgba(142,36,170,.5)">Family</button><button class="lc-chip" data-cat="Team Naya" aria-pressed="false" style="--pc:#0f52ba;--pcg:rgba(15,82,186,.5)">Team Naya</button><button class="lc-chip" data-cat="All my people" aria-pressed="false" style="--pc:#d4a017;--pcg:rgba(212,160,23,.5)">All my people</button></div>
+    <p class="sub" id="lists-note">Your real lists — the people in your world, in the groups they belong to.</p>
     <input class="lc-search" id="search-network" type="search" placeholder="Search the whole network…" aria-label="Search the whole network">
     <div class="scroll2" id="lists-list"></div>
   </div>
@@ -2662,19 +2679,25 @@ body.hc-connect-off .rail-people{display:none !important}
 
   <div class="lc-panel" id="panel-notif" role="dialog" aria-label="Notifications">
     <div class="lc-crow"><h2 style="flex:1">Notifications</h2><button class="lc-iconbtn" data-close aria-label="Close — back to the conversation"><span class="orb sym-orb" style="--s:40px"><svg viewBox="0 0 24 24" width="17" height="17" stroke="#fff" stroke-width="2.4" fill="none"><path d="M5 5l14 14M19 5L5 19"/></svg></span></button></div>
-    <div class="scroll2 lc-notif">
-      
-      <div class="nl-toggle-row"><div><div class="nt-lab">Wrena</div><div class="nt-sub">Email me when her Smart Mail arrives</div></div><label class="nl-switch"><input type="checkbox" data-nt="person-wrena" checked><span class="nl-track"></span><span class="nl-knob"></span></label></div>
-      
-      <div class="nl-toggle-row"><div><div class="nt-lab">Family — Smart List</div><div class="nt-sub">Email me when Smart Mail arrives from anyone in this list</div></div><label class="nl-switch"><input type="checkbox" data-nt="list-family" checked><span class="nl-track"></span><span class="nl-knob"></span></label></div>
-      
-      <div class="nl-toggle-row"><div><div class="nt-lab">This conversation — Naya</div><div class="nt-sub">Email me about this conversation</div></div><label class="nl-switch"><input type="checkbox" data-nt="conv-naya"><span class="nl-track"></span><span class="nl-knob"></span></label></div>
-      
-      
-      
-      
+    <div class="scroll2 lc-notif"><p class="sub">Choose what reaches you. Every kind has two doors — email, and right here in NayaNET. Off means off: nothing arrives on that door.</p><div class="nl-kind"><div class="nt-lab">Messages</div><div class="nt-sub">When somebody messages you</div><div class="nl-toggle-row"><div><div class="nt-lab">Email</div><div class="nt-sub">Email me</div></div><label class="nl-switch"><input type="checkbox" data-nt="messages-email" checked><span class="nl-track"></span><span class="nl-knob"></span></label></div><div class="nl-toggle-row"><div><div class="nt-lab">In NayaNET</div><div class="nt-sub">Notify me here, in the system</div></div><label class="nl-switch"><input type="checkbox" data-nt="messages-net" checked><span class="nl-track"></span><span class="nl-knob"></span></label></div></div><div class="nl-kind"><div class="nt-lab">Smart Mail</div><div class="nt-sub">When Smart Mail arrives for you</div><div class="nl-toggle-row"><div><div class="nt-lab">Email</div><div class="nt-sub">Email me</div></div><label class="nl-switch"><input type="checkbox" data-nt="mail-email"><span class="nl-track"></span><span class="nl-knob"></span></label></div><div class="nl-toggle-row"><div><div class="nt-lab">In NayaNET</div><div class="nt-sub">Notify me here, in the system</div></div><label class="nl-switch"><input type="checkbox" data-nt="mail-net" checked><span class="nl-track"></span><span class="nl-knob"></span></label></div></div><div class="nl-kind"><div class="nt-lab">My Smart Lists</div><div class="nt-sub">When someone in one of your lists messages you</div><div class="nl-toggle-row"><div><div class="nt-lab">Email</div><div class="nt-sub">Email me</div></div><label class="nl-switch"><input type="checkbox" data-nt="lists-email"><span class="nl-track"></span><span class="nl-knob"></span></label></div><div class="nl-toggle-row"><div><div class="nt-lab">In NayaNET</div><div class="nt-sub">Notify me here, in the system</div></div><label class="nl-switch"><input type="checkbox" data-nt="lists-net"><span class="nl-track"></span><span class="nl-knob"></span></label></div></div><div class="nl-email-row" id="nl-email-row"><div class="nt-lab">Email my notifications to</div><input class="lc-search" id="nl-email" data-ne="notify" type="email" placeholder="you@example.com" autocomplete="email" aria-label="Email address for notifications"></div>
     </div>
   </div>
+  <script>
+/* HUBBAR seam 2026-12-07 — the email field lives with the Email toggles:
+   shown when any Email door is open, hidden when all are off. Persistence
+   itself is the FINAL seam's (lc-notif-v1, data-nt / data-ne). */
+(function(){
+  function syncEmailRow(){
+    var row=document.getElementById('nl-email-row'); if(!row) return;
+    var any=false;
+    document.querySelectorAll('#panel-notif [data-nt]').forEach(function(inp){ if(/-email$/.test(inp.getAttribute('data-nt')) && inp.checked) any=true; });
+    row.style.display = any ? '' : 'none';
+  }
+  document.querySelectorAll('#panel-notif [data-nt]').forEach(function(inp){ inp.addEventListener('change', syncEmailRow); });
+  window.addEventListener('load', function(){ setTimeout(syncEmailRow, 350); });
+  syncEmailRow();
+})();
+</script>
   <div class="lc-panel" id="panel-emoji" role="dialog" aria-label="Emoji — the jewel set">
     <div class="lc-crow"><h2 style="flex:1">Jewels</h2><button class="lc-iconbtn" data-close aria-label="Close — back to the conversation"><span class="orb sym-orb" style="--s:40px"><svg viewBox="0 0 24 24" width="17" height="17" stroke="#fff" stroke-width="2.4" fill="none"><path d="M5 5l14 14M19 5L5 19"/></svg></span></button></div>
     <div class="scroll2"><div class="lc-emoji-grid" id="emoji-grid"></div>
@@ -2764,7 +2787,7 @@ var PEOPLE = {
   resolve:{letter:'R',alias:'Resolve',name:'Resolve Narzan',from:'Team Naya',match:91,areas:[['Systems',93],['Building',89]],status:'offline',connected:false}
 };
 var ACTIVE = ['naya','wrena','terra','ruth','emesa'];
-var LISTS = {Personal:['wrena','ruth','jordyn'],Business:['terra','resolve'],Worlds:['emesa','vera']};
+var LISTS = (function(){ function byFrom(f){ return Object.keys(PEOPLE).filter(function(id){ return id!=='shawn' && PEOPLE[id].from===f; }); } var all=Object.keys(PEOPLE).filter(function(id){ return id!=='shawn'; }); return {'Family':byFrom('Family'),'Team Naya':byFrom('Team Naya'),'All my people':all}; })();
 var FEEDS = ['Personal','Business','NayaNET'];
 var store = {mail:[],posts:[],notes:[]};
 try{ var s = localStorage.getItem('lc-store-v1'); if(s) store = JSON.parse(s); }catch(e){}
@@ -2939,11 +2962,13 @@ function setDest(d){ dest=d; }
   });
 })();
 /* ---- the day line: the Hub's own date, taken as-is — live date in digit
-   tiles + live time (Shawn's ruling: day/time dynamic and accurate) ---- */
-(function(){ var DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']; var MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December']; var lastDay='';
+   tiles + live time (Shawn's ruling: day/time dynamic and accurate).
+   2026-12-07: the day wears its day colour (Monday = orange, the 1-7 cycle),
+   the clock ticks every second with blinking colons so it LOOKS alive. ---- */
+(function(){ var DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']; var MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December']; var DAYCOL=['#c62828','#c2410c','#d4a017','#07925f','#0e7490','#3f51b5','#8e24aa']; var lastDay='';
  function tiles(n){ return '<span class="ib-dtiles" aria-hidden="true">'+String(n).split('').map(function(x){ return '<span class="ib-dtile d'+x+'"><span class="ib-dcap"></span><span class="ib-dnum">'+x+'</span></span>'; }).join('')+'</span>'; }
- function tick(){ var d=new Date(); var el=document.getElementById('lc-clock'); if(el){ var h=d.getHours()%12||12; el.textContent=h+':'+String(d.getMinutes()).padStart(2,'0')+' '+(d.getHours()>=12?'PM':'AM'); } var dl=document.getElementById('lc-dateline'); var key=d.getFullYear()+'-'+d.getMonth()+'-'+d.getDate(); if(dl && key!==lastDay){ lastDay=key; dl.innerHTML=DAYS[d.getDay()]+', '+MONTHS[d.getMonth()]+' '+tiles(d.getDate())+', '+tiles(d.getFullYear()); } }
- tick(); setInterval(tick,20000); })();
+ function tick(){ var d=new Date(); var el=document.getElementById('lc-clock'); if(el){ var hh=d.getHours()%12||12; el.innerHTML=hh+'<span class="lc-colon">:</span>'+String(d.getMinutes()).padStart(2,'0')+'<span class="lc-colon">:</span>'+String(d.getSeconds()).padStart(2,'0')+' '+(d.getHours()>=12?'PM':'AM'); } var dl=document.getElementById('lc-dateline'); var key=d.getFullYear()+'-'+d.getMonth()+'-'+d.getDate(); if(dl && key!==lastDay){ lastDay=key; dl.innerHTML='<span class="lc-dayname" style="color:'+DAYCOL[d.getDay()]+'">'+DAYS[d.getDay()]+'</span>, '+MONTHS[d.getMonth()]+' '+tiles(d.getDate())+', '+tiles(d.getFullYear()); } }
+ tick(); setInterval(tick,1000); })();
 /* ---- read-back faces ---- */
 function rb(listId, items, emptyMsg, fmt){ var el=document.getElementById(listId); if(!items.length){ el.innerHTML='<p class="lc-empty">'+emptyMsg+'</p>'; return; }
   el.innerHTML=items.map(fmt).join(''); }
@@ -3083,7 +3108,7 @@ function pcCardWithConnect(p, live){
      (data-pc-orb) is the about path. NO CONNECT in the row (standing law, unchanged). */
   var pct=(typeof p.pct==='number')?p.pct:null;
   var pctHtml=(pct===null)?'':'<div class="pct-block" role="img" aria-label="'+pct+' percent">'+pcPctBlock(pct)+'</div>';
-  var acts=[['chat','\u270e','#0f52ba','DM'],['mail','\u2709','#d4a017','Mail'],['audio','\u266a','#07925f','Audio'],['video','\u25b6','#8e24aa','Call']];
+  var acts=[['chat','\u270e','#0f52ba','DM'],['mail','\u2709','#d4a017','Mail'],['audio','\u266a','#07925f','Audio'],['video','\u25b6','#8e24aa','Video']];
   var jewelCol={chat:['#0f52ba','rgba(15,82,186,.72)','<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2.2-2.9A8 8 0 1 1 21 12z"/></svg>'],mail:['#d4a017','rgba(212,160,23,.72)','<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="M3.5 8l8.5 6 8.5-6"/></svg>'],audio:['#07925f','rgba(7,146,95,.72)','<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="#fff" stroke="none"/><path d="M15.5 9.2a4 4 0 0 1 0 5.6M18.2 6.8a7.6 7.6 0 0 1 0 10.4"/></svg>'],video:['#5e166e','rgba(94,22,110,.72)','<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 5.8v12.4L18.5 12z" fill="#fff" stroke="none"/></svg>']};
   var _actsBtns='';
   for(var i=0;i<acts.length;i++){
@@ -3104,7 +3129,7 @@ function pcActsRowHTML(p){
      current bar (candidate34 pcCardWithConnect, byte-identical jewelCol +
      button construction), reused for the person's card so no second bar
      exists anywhere in the module. */
-  var acts=[['chat','\u270e','#0f52ba','DM'],['mail','\u2709','#d4a017','Mail'],['audio','\u266a','#07925f','Audio'],['video','\u25b6','#8e24aa','Call']];
+  var acts=[['chat','\u270e','#0f52ba','DM'],['mail','\u2709','#d4a017','Mail'],['audio','\u266a','#07925f','Audio'],['video','\u25b6','#8e24aa','Video']];
   var jewelCol={chat:['#0f52ba','rgba(15,82,186,.72)','<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2.2-2.9A8 8 0 1 1 21 12z"/></svg>'],mail:['#d4a017','rgba(212,160,23,.72)','<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="M3.5 8l8.5 6 8.5-6"/></svg>'],audio:['#07925f','rgba(7,146,95,.72)','<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="#fff" stroke="none"/><path d="M15.5 9.2a4 4 0 0 1 0 5.6M18.2 6.8a7.6 7.6 0 0 1 0 10.4"/></svg>'],video:['#5e166e','rgba(94,22,110,.72)','<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 5.8v12.4L18.5 12z" fill="#fff" stroke="none"/></svg>']};
   var btns='';
   for(var i=0;i<acts.length;i++){
@@ -3141,7 +3166,7 @@ document.getElementById('panel-contacts').addEventListener('click',function(e){
   var orb=e.target.closest('[data-pc-orb]');
   if(orb){ openCard(orb.getAttribute('data-pc-orb')); }
 });
-var curCat='Personal';
+var curCat='Family';
 function renderLists(filter){ var el=document.getElementById('lists-list'); var html='';
   if(!filter){ html += LISTS[curCat].map(function(id){ return personRow(id); }).join(''); }
   else { var hits=Object.keys(PEOPLE).filter(function(id){ return id!=='shawn' && PEOPLE[id].alias.toLowerCase().indexOf(filter)>=0; });
