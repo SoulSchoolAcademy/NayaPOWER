@@ -14,9 +14,9 @@ Being right feels good for a minute; telling the truth keeps working for years, 
 
 ## In a Nutshell
 
-1. Truth is measured against what really happened, not against who argued loudest or who hoped hardest.
-2. A correction received early is free information; the same correction discovered late arrives as damage.
-3. The honest sentence is usually the short one: I checked this, I did not check that, and here is where the two meet.
+1) Truth is measured against what really happened, not against who argued loudest or who hoped hardest.
+2) A correction received early is free information; the same correction discovered late arrives as damage.
+3) The honest sentence is usually the short one: I checked this, I did not check that, and here is where the two meet.
 
 ## Child Note
 
