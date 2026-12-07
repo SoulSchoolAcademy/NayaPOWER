@@ -2842,7 +2842,7 @@ function placeCtl(){ var cards=blocksEl.querySelectorAll('.elevated-card'); if(c
    the same object: same labels, same colours, same order. */
 var LC_SECTIONS=[['In a Nutshell','#7d00e6'],['Child Note','#7d00e6'],['Grandma Note','#0f52ba'],['What It Means','#07925f'],['Why It Matters','#d4a017'],['How It Connects','#c2410c'],["What It's Not",'#c62828'],['How to Apply','#7d00e6'],["What's In It For You",'#0f52ba']];
 function blockSec(i){ return LC_SECTIONS[Math.min(i,LC_SECTIONS.length-1)]; }
-function blockLabel(i){ if(dest==='post') return blockSec(i)[0]; if(dest==='mail') return 'Smart Mail'; if(dest==='note') return 'Manual Note'; return 'Message'; }
+function blockLabel(i){ if(dest==='post') return blockSec(i)[0]; if(dest==='mail') return 'Smart Mail'; if(dest==='note') return 'Manual Note'; return (typeof PEOPLE!=='undefined'&&PEOPLE.shawn&&PEOPLE.shawn.name)||'Shawn'; } /* the composer is headed by the sender's name — Shawn's ruling 2026-12-07 */
 function rgbOf(hex){ var n=parseInt(hex.slice(1),16); return ((n>>16)&255)+','+((n>>8)&255)+','+(n&255); }
 /* The media crown, in the landed boards' own media string: full board width,
    aspect-true — 16:9 landscape or 9:16 vertical. */
