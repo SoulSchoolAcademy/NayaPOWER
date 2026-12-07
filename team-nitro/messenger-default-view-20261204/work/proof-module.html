@@ -2789,6 +2789,12 @@ var PEOPLE = {
 var ACTIVE = ['naya','wrena','terra','ruth','emesa'];
 var LISTS = (function(){ function byFrom(f){ return Object.keys(PEOPLE).filter(function(id){ return id!=='shawn' && PEOPLE[id].from===f; }); } var all=Object.keys(PEOPLE).filter(function(id){ return id!=='shawn'; }); return {'Family':byFrom('Family'),'Team Naya':byFrom('Team Naya'),'All my people':all}; })();
 var FEEDS = ['Personal','Business','NayaNET'];
+/* RATING SEATING RULE (Shawn, 2026-12-07 ~16:17 MST): a post carries the
+   rating row only when it is a PUBLIC Smart Post. Public feeds = the
+   NayaNET network feed and the World feeds; Personal and Business are the
+   citizen's own feeds — private, no rating row. A mail saved as a post is
+   never a public Smart Post (postPush flags it false explicitly). */
+function lcPublicFeed(f){ return f==='NayaNET' || (typeof f==='string' && f.indexOf('World')===0); }
 var store = {mail:[],posts:[],notes:[]};
 try{ var s = localStorage.getItem('lc-store-v1'); if(s) store = JSON.parse(s); }catch(e){}
 function save(){ try{ localStorage.setItem('lc-store-v1', JSON.stringify(store)); }catch(e){} }
@@ -3041,7 +3047,7 @@ function doSend(){
   var eff = fromSched? schedItem.kind : dest;
   if(eff==='dm'){ store.lastChat=store.lastChat||{}; store.lastChat[partner]=Date.now(); var conv=document.getElementById('conv'); var row=lcMsgGroupMine(blocks); conv.insertBefore(row, document.getElementById('typing')); wireOrbs(row); wireCards(row); }
   if(eff==='mail'){ store.mail.unshift({to:fromSched?schedItem.to:addr, toName:fromSched?schedItem.toName:addrName, cat:mcat, blocks:blocks, text:text, img:img, vid:vid, ratio:ratio}); }
-  if(eff==='post'){ store.posts.unshift({feed:feed, blocks:blocks, text:text, img:img, vid:vid, ratio:ratio, ts:Date.now(), rating:0, loved:false, liked:false, loveBase:0, likeBase:0, comments:[]}); if(mailPost && !fromSched && mpLabel) pendingPing={post:store.posts[0], label:mpLabel}; }
+  if(eff==='post'){ store.posts.unshift({feed:feed, blocks:blocks, text:text, img:img, vid:vid, ratio:ratio, ts:Date.now(), rating:0, publicSmartPost:lcPublicFeed(feed), loved:false, liked:false, loveBase:0, likeBase:0, comments:[]}); if(mailPost && !fromSched && mpLabel) pendingPing={post:store.posts[0], label:mpLabel}; }
   if(eff==='note'){ store.notes.unshift({blocks:blocks,text:text,cat:'Personal',img:img,vid:vid,ratio:ratio}); }
   if(fromSched){ var si=store.scheduled.indexOf(schedItem); if(si>=0) store.scheduled.splice(si,1); schedItem=null; }
   save(); renderStores();
@@ -3653,15 +3659,17 @@ function openAddPanel(ctx){
 function closePanel(){ var o=document.getElementById('add-overlay'); if(!o) return; o.classList.remove('show'); o.style.display='none'; stopRecording(); }
 function positionPanelCard(anchor){
   var o=document.getElementById('add-overlay'); var card=o?o.querySelector('.lc-add-card'):null; if(!o||!card) return;
-  if(!anchor || !anchor.getBoundingClientRect || !anchor.isConnected){ o.classList.remove('anchored'); card.style.left=''; card.style.top=''; return; }
-  var r=anchor.getBoundingClientRect(); o.classList.add('anchored');
-  requestAnimationFrame(function(){
-    var cw=card.offsetWidth, ch=card.offsetHeight, vw=window.innerWidth, vh=window.innerHeight;
-    var left=Math.min(Math.max(12, Math.min(r.left, r.right-cw)), Math.max(12, vw-cw-12));
-    var top=r.bottom+10; if(top+ch>vh-12) top=Math.max(12, r.top-ch-10);
-    if(top+ch>vh-12) top=Math.max(12, vh-ch-12);
-    card.style.left=left+'px'; card.style.top=top+'px';
-  });
+  /* PANEL ANCHOR RULE (Shawn, live on his phone, 2026-12-07 ~16:19-16:20
+     MST): the old formula aligned the card to the anchor block's LEFT edge —
+     tap the plus at the bottom-RIGHT of a block and the menu flung to the
+     LEFT, the opposite side from where he was adding. His ruling: the
+     pop-up belongs where the tap happened, "at least it should be in the
+     center" — and the Add-panel standard seats these panels CENTRED IN THE
+     SCREEN. So the card no longer anchors to any edge: the overlay's own
+     flex centring seats it dead centre, on both faces, at every width.
+     Small dropdowns (Send-to · Save) keep their natural anchor at their
+     button; the block hover menu keeps its seat at its block. */
+  o.classList.remove('anchored'); card.style.left=''; card.style.top='';
 }
 function renderPanelMain(){
   var card=document.querySelector('.lc-add-card'); if(!card) return;
@@ -3740,7 +3748,9 @@ function vaultPush(kind, texts){
   try{ var v=JSON.parse(localStorage.getItem('lc-vault-v1')||'[]'); v.unshift({kind:kind, texts:texts, ts:Date.now()}); localStorage.setItem('lc-vault-v1', JSON.stringify(v)); }catch(e){}
 }
 function postPush(texts){
-  store.posts.unshift({feed:feed, blocks:texts, text:texts.join('\n'), img:null, vid:null, ratio:'16:9', ts:Date.now(), rating:0, loved:false, liked:false, loveBase:0, likeBase:0, comments:[]});
+  /* A mail saved as a post: NEVER a public Smart Post — no rating row,
+     whatever feed the composer happens to sit on (Shawn, 2026-12-07). */
+  store.posts.unshift({feed:feed, blocks:texts, text:texts.join('\n'), img:null, vid:null, ratio:'16:9', ts:Date.now(), rating:0, publicSmartPost:false, loved:false, liked:false, loveBase:0, likeBase:0, comments:[]});
   save(); renderStores();
 }
 window.__lcMailConvert=function(saved){
@@ -4839,7 +4849,19 @@ window.BoardActions = (() => {
        set a block's standing and feed the leaderboards, they mint no points —
        no points text anywhere. The stars live in the RATE section below the react row. */
     var rateSec = null;
-    if (!isPersonal) {
+    /* RATING SEATING RULE (Shawn, 2026-12-07 ~16:17 MST): "Just take the
+       rating off. We're not going to use it — except Smart Posts, the
+       public ones. The rest we don't need it. We know we have it; if
+       people ask for it on mail or posts, we can just activate it."
+       The rating row seats ONLY when the surface is a public Smart Post —
+       signalled by note.publicSmartPost === true on the post object the
+       caller passes in. Every other surface (a mail saved as a post, a
+       private post, a note, a mail, any board enhanced without a post)
+       gets NO rating row. The rating machinery below is NOT removed —
+       it stays in the kit, dormant, and seats again the moment a surface
+       is flagged public. Default is OFF: no flag, no rating. */
+    const showRate = !!note && note.publicSmartPost === true;
+    if (!isPersonal && showRate) {
     /* HUB FEED FIX2 2026-11-18 (D8 precondition): the FIX2 stars block above
        was dead — its for loop never closed and saveEnd was never defined, so
        the whole Hub script failed to parse. It was replaced by #3471's
