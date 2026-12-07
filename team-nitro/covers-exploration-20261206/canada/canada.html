@@ -139,7 +139,7 @@
   #promptPanel p{font-size:17px;line-height:1.45;margin:0 0 10px}
   #promptText{white-space:pre-wrap;font-size:17px;line-height:1.5;
     background:#0a0d10;border:1px solid rgba(255,255,255,.22);border-radius:12px;
-    padding:12px 14px;margin:0 0 12px;max-height:38%;overflow:auto}
+    padding:12px 14px;margin:0 0 12px;max-height:118px;overflow:auto}
   .specLine{font-size:17px;line-height:1.5;margin:0 0 4px}
   .specLine b{color:var(--gold);font-weight:400}
   .panelRow{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
@@ -180,11 +180,8 @@
     <h2>Prompt for Active Home Covers</h2>
     <p>Your Canada cover is yours by default. For a cover of your own, copy this prompt into your Muse or ChatGPT, name your place, and bring back the file it makes &mdash; the upload below accepts exactly this format.</p>
     <div id="promptText"></div>
-    <p class="specLine"><b>File</b> &middot; MP4 video (H.264)</p>
-    <p class="specLine"><b>Size</b> &middot; 1920 &times; 640 pixels &mdash; the cover&rsquo;s own 3:1 frame</p>
-    <p class="specLine"><b>Length</b> &middot; 20 to 60 seconds, looping seamlessly</p>
-    <p class="specLine"><b>Sound</b> &middot; none &mdash; your cover carries the sound of home itself</p>
-    <p class="specLine"><b>File size</b> &middot; up to 50 MB</p>
+    <p class="specLine"><b>File</b> &middot; MP4 video (H.264) &middot; up to 50 MB &middot; <b>Size</b> &middot; 1920 &times; 640 pixels &mdash; the cover&rsquo;s own 3:1 frame</p>
+    <p class="specLine"><b>Length</b> &middot; 20 to 60 seconds, looping seamlessly &middot; <b>Sound</b> &middot; none &mdash; your cover carries the sound of home itself</p>
     <div class="panelRow">
       <button class="pBtn" id="copyPrompt" type="button">Copy the prompt</button>
       <button class="pBtn" id="uploadBtn" type="button">Upload your Active Home Cover</button>
@@ -453,8 +450,8 @@
     + '<rect x="0" y="0" width="36" height="18" fill="#ffffff"/>'
     + '<rect x="0" y="0" width="9" height="18" fill="#d80621"/>'
     + '<rect x="27" y="0" width="9" height="18" fill="#d80621"/>'
-    + '<path fill="#d80621" transform="translate(18 9) scale(0.115) translate(-50 -52)" d="M50 2 L56 17 L68 9 L64 25 L78 21 L68 35 L84 35 L72 47 L82 51 L66 59 L70 75 L58 65 L56 84 L51 71 L50 74 L49 71 L44 84 L42 65 L30 75 L34 59 L18 51 L28 47 L16 35 L32 35 L22 21 L36 25 L32 9 L44 17 Z"/>'
-    + '<rect x="48.6" y="60" width="2.8" height="14" fill="#d80621" transform="translate(18 9) scale(0.115) translate(-50 -52)"/>'
+    + '<path fill="#d80621" transform="translate(18 9) scale(0.155) translate(-50 -50)" d="M50 4 L57 20 L70 12 L66 28 L80 24 L70 38 L86 38 L74 50 L84 55 L68 62 L72 78 L60 68 L57 86 L50 74 L43 86 L40 68 L28 78 L32 62 L16 55 L26 50 L14 38 L30 38 L20 24 L34 28 L30 12 L43 20 Z"/>'
+    + '<rect x="47" y="68" width="6" height="18" fill="#d80621" transform="translate(18 9) scale(0.155) translate(-50 -50)"/>'
     + '</svg>';
   var homeLine = document.getElementById('homeLine');
   function setLabel(s){
