@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Intelligent Cover — The Flagship · The Waterfall Garden, Kelowna</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&display=swap" rel="stylesheet">
+<style>
+  :root{ --gold:#d4a017; }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{background:#000}
+  body{font-family:'Marcellus',Georgia,'Times New Roman',serif;color:#fff;padding:0 10px}
+
+  /* THE COVER BOX — the live Hub's own geometry (measured #cvr):
+     fluid width, 420px tall on phone, 495px on wide screens. */
+  #cover{position:relative;width:100%;height:420px;overflow:hidden;background:#000}
+  @media (min-width:1024px){ #cover{height:495px} }
+
+  /* Living loops stacked; the player cross-fades between states,
+     never cuts. Only the active loop is visible. */
+  .loopVid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;
+    opacity:0;transition:opacity 1.8s ease-in-out}
+  .loopVid.on{opacity:1}
+
+  /* Rain grade: soft grey light over the day loop when rain plays. */
+  #rainGrade{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 1.8s ease-in-out;
+    background:linear-gradient(180deg, rgba(88,102,118,.34), rgba(52,64,78,.22) 55%, rgba(30,40,52,.30))}
+  #rainGrade.on{opacity:1}
+  /* Rain itself: streaks + pool rings, drawn on canvas. */
+  #rainCanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity 1.2s ease-in-out}
+  #rainCanvas.on{opacity:1}
+
+  #vig{position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(ellipse 120% 105% at 50% 42%, rgba(0,0,0,0) 55%, rgba(0,0,0,.42) 100%)}
+
+  /* THE ONE LABEL — top right: the place, and beneath it the weather
+     readout (Shawn's ruling: the number right on the cover). */
+  #placeLabel{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;z-index:5;
+    max-width:82%;padding:9px 16px 8px;text-align:right;
+    background:linear-gradient(145deg,#15181c,#050607 60%);
+    border:1px solid rgba(212,160,23,.55);border-radius:14px;
+    box-shadow:0 10px 28px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,255,255,.14), 0 0 18px rgba(212,160,23,.16)}
+  #placeName{font-size:19px;line-height:1.2;color:#fff;white-space:nowrap;
+    text-shadow:0 1px 0 rgba(0,0,0,.65),0 2px 6px rgba(0,0,0,.9),0 4px 16px rgba(0,0,0,.6)}
+  #placeName .dot{color:var(--gold)}
+  #placeName .sub{font-size:17px;opacity:.94}
+  #wxLine{font-size:17px;line-height:1.25;margin-top:2px;color:#fff;display:none;
+    text-shadow:0 1px 0 rgba(0,0,0,.65),0 2px 6px rgba(0,0,0,.9)}
+  #wxLine .deg{color:var(--gold)}
+  @media (max-width:520px){
+    #placeLabel{right:10px;padding:8px 12px 7px;max-width:76%}
+    #placeName{font-size:17px;white-space:normal}
+    #placeName .sub{font-size:17px}
+  }
+
+  /* SOUND — opt-in, our frame language, bottom-left corner.
+     Off by default; never autoplays. */
+  #soundBtn{position:absolute;left:12px;bottom:12px;z-index:6;cursor:pointer;
+    padding:8px 14px;border-radius:999px;border:1px solid rgba(212,160,23,.55);
+    background:linear-gradient(145deg,#15181c,#050607 60%);color:#fff;
+    font-family:'Marcellus',Georgia,serif;font-size:17px;letter-spacing:.02em;
+    box-shadow:0 10px 28px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,255,255,.14), 0 0 18px rgba(212,160,23,.16);
+    text-shadow:0 1px 0 rgba(0,0,0,.65),0 2px 6px rgba(0,0,0,.9)}
+  #soundBtn .dot{color:var(--gold)}
+  #soundBtn:active{transform:scale(.97)}
+</style>
+</head>
+<body>
+<div id="cover">
+  <video id="vidDawn" class="loopVid" autoplay muted loop playsinline preload="auto"></video>
+  <video id="vidDay"  class="loopVid" autoplay muted loop playsinline preload="auto"></video>
+  <video id="vidDusk" class="loopVid" autoplay muted loop playsinline preload="auto"></video>
+  <div id="rainGrade"></div>
+  <canvas id="rainCanvas"></canvas>
+  <div id="vig"></div>
+  <div id="placeLabel">
+    <div id="placeName">The Waterfall Garden <span class="dot">·</span> <span class="sub">Kelowna</span></div>
+    <div id="wxLine"></div>
+  </div>
+  <button id="soundBtn" type="button" aria-pressed="false">Sound <span class="dot">·</span> Off</button>
+</div>
+<script>
+(function(){
+  "use strict";
+  var HOST = "https://naya-proof-host.nayapower.workers.dev/idproof-owner-20261203?ref=covers-proof-20261206&file=";
+  var SRC = {
+    dawn: HOST + "team-nitro%2Fcovers-exploration-20261206%2Fkelowna%2Fwaterfall-dawn-loop.mp4",
+    day:  HOST + "team-nitro%2Fcovers-exploration-20261206%2Fkelowna%2Fwaterfall-loop.mp4",
+    dusk: HOST + "team-nitro%2Fcovers-exploration-20261206%2Fkelowna%2Fwaterfall-dusk-loop.mp4"
+  };
+  var vids = { dawn: document.getElementById('vidDawn'),
+               day:  document.getElementById('vidDay'),
+               dusk: document.getElementById('vidDusk') };
+  Object.keys(vids).forEach(function(k){ vids[k].src = SRC[k]; });
+
+  var rainGrade = document.getElementById('rainGrade');
+  var rainCanvas = document.getElementById('rainCanvas');
+  var wxLine = document.getElementById('wxLine');
+  var qs = new URLSearchParams(location.search);
+
+  /* ---------- THE STATE MACHINE ----------
+     Time comes from Kelowna's real clock (America/Vancouver).
+     Weather comes live from Open-Meteo for Kelowna (49.888, -119.496).
+     Rain overrides the day base: rain is a layered weather system
+     over the day loop (streaks + pool rings + soft grey grade).
+     Test hooks: ?forceHour=7&forceWeather=rain|clear             */
+  var RAIN_CODES = {51:1,53:1,55:1,56:1,57:1,61:1,63:1,65:1,66:1,67:1,80:1,81:1,82:1,95:1,96:1,99:1};
+  var WX_TEXT = {0:"Clear sky",1:"Mainly clear",2:"Partly cloudy",3:"Overcast",45:"Fog",48:"Fog",
+    51:"Light drizzle",53:"Drizzle",55:"Drizzle",56:"Freezing drizzle",57:"Freezing drizzle",
+    61:"Light rain",63:"Rain",65:"Heavy rain",66:"Freezing rain",67:"Freezing rain",
+    71:"Light snow",73:"Snow",75:"Heavy snow",77:"Snow grains",80:"Light showers",
+    81:"Showers",82:"Heavy showers",85:"Snow showers",86:"Snow showers",
+    95:"Thunderstorm",96:"Thunderstorm",99:"Thunderstorm"};
+
+  function kelownaHour(){
+    if (qs.has('forceHour')) return parseInt(qs.get('forceHour'),10);
+    try {
+      var s = new Intl.DateTimeFormat('en-CA',{timeZone:'America/Vancouver',hour:'2-digit',hour12:false}).format(new Date());
+      return parseInt(s,10) % 24;
+    } catch(e){ return new Date().getHours(); }
+  }
+  function baseForHour(h){
+    if (h >= 5 && h < 10) return 'dawn';
+    if (h >= 10 && h < 17) return 'day';
+    return 'dusk'; /* evening + deep night ride the dusk loop */
+  }
+
+  var state = { base:null, mode:null, hour:null, wxCode:null, temp:null };
+  function applyState(){
+    var h = kelownaHour();
+    var base = baseForHour(h);
+    var raining = qs.has('forceWeather') ? (qs.get('forceWeather') === 'rain')
+                                          : !!(state.wxCode != null && RAIN_CODES[state.wxCode]);
+    var mode = raining ? 'rain' : base;
+    var showVid = raining ? 'day' : base;
+    Object.keys(vids).forEach(function(k){
+      var v = vids[k];
+      if (k === showVid){ v.classList.add('on'); var p = v.play(); if(p&&p.catch) p.catch(function(){}); }
+      else v.classList.remove('on');
+    });
+    rainGrade.classList.toggle('on', raining);
+    rainCanvas.classList.toggle('on', raining);
+    if (raining) startRain(); else stopRain();
+    if (audio.on) setAmbience(raining ? 'rain' : 'water');
+    state.base = base; state.mode = mode; state.hour = h;
+    window.__flagshipState = { mode: mode, base: base, hour: h, wxCode: state.wxCode, temp: state.temp, video: showVid };
+  }
+
+  function fetchWeather(){
+    if (qs.has('forceWeather')){
+      state.wxCode = qs.get('forceWeather') === 'rain' ? 63 : 0;
+      state.temp = qs.get('forceWeather') === 'rain' ? 9 : 14;
+      renderWx(); applyState(); return;
+    }
+    fetch("https://api.open-meteo.com/v1/forecast?latitude=49.888&longitude=-119.496&current=temperature_2m,weather_code")
+      .then(function(r){ return r.json(); })
+      .then(function(j){
+        if (j && j.current){ state.wxCode = j.current.weather_code; state.temp = Math.round(j.current.temperature_2m); }
+        renderWx(); applyState();
+      })
+      .catch(function(){ applyState(); /* no weather: time alone decides, readout stays hidden */ });
+  }
+  function renderWx(){
+    if (state.temp == null || state.wxCode == null) return;
+    wxLine.innerHTML = '<span class="deg">' + state.temp + '°</span> · ' + (WX_TEXT[state.wxCode] || '');
+    wxLine.style.display = 'block';
+  }
+
+  /* ---------- RAIN — the layered weather system ----------
+     Streaks fall through the scene; rings bloom on the pool
+     (lower band of the frame, where the water sits).        */
+  var rainCtx = rainCanvas.getContext('2d'), rainRun = false, drops = [], rings = [];
+  function sizeRain(){
+    var c = document.getElementById('cover');
+    rainCanvas.width = c.clientWidth; rainCanvas.height = c.clientHeight;
+  }
+  function startRain(){
+    if (rainRun) return; rainRun = true; sizeRain();
+    drops = []; rings = [];
+    for (var i=0;i<130;i++) drops.push({x:Math.random()*rainCanvas.width, y:Math.random()*rainCanvas.height, l:10+Math.random()*14, s:9+Math.random()*7});
+    (function tick(){
+      if (!rainRun) return;
+      var w = rainCanvas.width, h = rainCanvas.height;
+      rainCtx.clearRect(0,0,w,h);
+      rainCtx.strokeStyle = 'rgba(200,218,235,.5)'; rainCtx.lineWidth = 1;
+      rainCtx.beginPath();
+      drops.forEach(function(d){
+        rainCtx.moveTo(d.x, d.y); rainCtx.lineTo(d.x-1.5, d.y+d.l);
+        d.y += d.s; d.x -= 0.6;
+        if (d.y > h){ d.y = -16; d.x = Math.random()*w; }
+      });
+      rainCtx.stroke();
+      if (Math.random() < .55 && rings.length < 46)
+        rings.push({x:Math.random()*w, y:h*0.86 + Math.random()*h*0.12, r:1, a:.55});
+      rainCtx.strokeStyle = 'rgba(205,225,240,.6)';
+      rings = rings.filter(function(r){ return r.a > .02; });
+      rings.forEach(function(r){
+        rainCtx.globalAlpha = r.a;
+        rainCtx.beginPath(); rainCtx.ellipse(r.x, r.y, r.r*2.1, r.r*0.62, 0, 0, Math.PI*2); rainCtx.stroke();
+        r.r += .55; r.a -= .012;
+      });
+      rainCtx.globalAlpha = 1;
+      requestAnimationFrame(tick);
+    })();
+  }
+  function stopRain(){ rainRun = false; rainCtx && rainCtx.clearRect(0,0,rainCanvas.width,rainCanvas.height); }
+  window.addEventListener('resize', function(){ if (rainRun) sizeRain(); });
+
+  /* ---------- SOUND — opt-in, procedural, matched to the state ----------
+     Water: brown noise through a low pass with a slow breathing gain.
+     Rain: brighter band noise patter over the water bed.
+     Off by default. Never autoplays.                                  */
+  var audio = { on:false, ctx:null, gain:null, rainGain:null };
+  function buildAudio(){
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return false;
+    var ctx = new AC();
+    function noiseBuffer(){
+      var b = ctx.createBuffer(1, ctx.sampleRate*2, ctx.sampleRate), d = b.getChannelData(0), last = 0;
+      for (var i=0;i<d.length;i++){ var w = Math.random()*2-1; last = (last + .02*w)/1.02; d[i] = last*3.2; }
+      return b;
+    }
+    var src = ctx.createBufferSource(); src.buffer = noiseBuffer(); src.loop = true;
+    var lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 420;
+    var g = ctx.createGain(); g.gain.value = 0;
+    var lfo = ctx.createOscillator(); lfo.frequency.value = .13;
+    var lfoG = ctx.createGain(); lfoG.gain.value = .05;
+    lfo.connect(lfoG); lfoG.connect(g.gain);
+    src.connect(lp); lp.connect(g); g.connect(ctx.destination); src.start(); lfo.start();
+    var rsrc = ctx.createBufferSource();
+    var rb = ctx.createBuffer(1, ctx.sampleRate*2, ctx.sampleRate), rd = rb.getChannelData(0);
+    for (var j=0;j<rd.length;j++) rd[j] = Math.random()*2-1;
+    rsrc.buffer = rb; rsrc.loop = true;
+    var bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 1800; bp.Q.value = .45;
+    var rg = ctx.createGain(); rg.gain.value = 0;
+    rsrc.connect(bp); bp.connect(rg); rg.connect(ctx.destination); rsrc.start();
+    audio.ctx = ctx; audio.gain = g; audio.rainGain = rg;
+    return true;
+  }
+  function setAmbience(kind){
+    if (!audio.ctx) return;
+    var t = audio.ctx.currentTime;
+    audio.gain.gain.linearRampToValueAtTime(kind === 'rain' ? .11 : .16, t + .8);
+    audio.rainGain.gain.linearRampToValueAtTime(kind === 'rain' ? .05 : 0, t + .8);
+  }
+  var soundBtn = document.getElementById('soundBtn');
+  soundBtn.addEventListener('click', function(){
+    if (!audio.on){
+      if (!audio.ctx && !buildAudio()) return;
+      audio.ctx.resume();
+      audio.on = true;
+      setAmbience(state.mode === 'rain' ? 'rain' : 'water');
+      soundBtn.innerHTML = 'Sound <span class="dot">·</span> On';
+      soundBtn.setAttribute('aria-pressed','true');
+    } else {
+      var t = audio.ctx.currentTime;
+      audio.gain.gain.linearRampToValueAtTime(0, t + .4);
+      audio.rainGain.gain.linearRampToValueAtTime(0, t + .4);
+      audio.on = false;
+      soundBtn.innerHTML = 'Sound <span class="dot">·</span> Off';
+      soundBtn.setAttribute('aria-pressed','false');
+    }
+  });
+
+  document.addEventListener('touchstart', function(){
+    Object.keys(vids).forEach(function(k){ var p = vids[k].play(); if(p&&p.catch) p.catch(function(){}); });
+  }, { once:true, passive:true });
+
+  applyState();            /* time decides immediately */
+  fetchWeather();          /* then live weather may override */
+  setInterval(applyState, 60000);
+  setInterval(fetchWeather, 900000);
+  window.__flagshipReady = true;
+})();
+</script>
+</body>
+</html>
