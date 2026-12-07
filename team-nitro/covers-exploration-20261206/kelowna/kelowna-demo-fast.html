@@ -20,10 +20,10 @@
   @media (min-width:1024px){ #cover{height:495px} }
 
   .scene{position:absolute;inset:-2.5%;background-size:cover;background-position:center;
-    opacity:0;transition:opacity 2.5s ease-in-out;will-change:opacity,transform;
+    opacity:0;transition:opacity 1.8s ease-in-out;will-change:opacity,transform;
     filter:brightness(var(--bright)) saturate(var(--sat));transform:scale(1.04)}
-  .scene.on{opacity:1;animation:drift 20s ease-in-out infinite alternate}
-  @keyframes drift{from{transform:scale(1.04) translate(0,0)}to{transform:scale(1.09) translate(-0.7%,0.9%)}}
+  .scene.on{opacity:1;animation:drift 18s ease-in-out infinite alternate}
+  @keyframes drift{from{transform:scale(1.045) translate(0,0)}to{transform:scale(1.10) translate(-0.9%,1.1%)}}
 
   #tint{position:absolute;inset:0;pointer-events:none;opacity:0}
   #warmth{position:absolute;inset:0;pointer-events:none;opacity:0}
@@ -88,7 +88,7 @@
 <script>
 'use strict';
 /* ================================================================
-   INTELLIGENT COVER — Kelowna · DEMONSTRATION CUT (fast pacing, for the eye)
+   INTELLIGENT COVER — Kelowna · DEMONSTRATION CUT (two clocks: scenes ~2 min, day real time)
    A cover is a cover: no logo, no controls, nothing on its face
    but the place itself and one elegant label, top right, naming
    the place on screen. It runs on the viewer's real local time,
@@ -151,14 +151,20 @@ function sceneFor(hour, weekday, epochMin){
   const step = Math.floor(epochMin / DWELL_MIN);
   return BY_SLUG[list[step % list.length]];
 }
-/* DEMO PACING — the whole set circulates at a watchable rhythm:
-   ~9 seconds per scene, flowing Kelowna -> BC -> Canada and back.
-   Production pace is a Settings value; this cut exists so the
-   motion can be SEEN in a single viewing. */
-const SCENE_SEC = 9;
+/* TWO CLOCKS (Shawn's law, 2026-12-06): the SCENES circulate at a
+   watchable pace — 6.5s each, all 18 in about two minutes, then
+   the loop comes round again from a different starting point —
+   while the DAY underneath runs at REAL speed (see frame(): the
+   grade is the true local hour, never compressed), and the
+   weather rides the scenes. */
+const SCENE_SEC = 6.5;
 function sceneForDemo(elapsedSec){
   if(SETTINGS.mode==='place') return BY_SLUG[SETTINGS.place] ?? 6;
-  return Math.floor(elapsedSec / SCENE_SEC) % SCENES.length;
+  const n = SCENES.length;
+  const step = Math.floor(Math.max(0, elapsedSec) / SCENE_SEC);
+  const loop = Math.floor(step / n), pos = step % n;
+  const off = (loop * 7) % n;  // 7 is coprime with 18: every loop starts somewhere new
+  return (((pos + off) % n) + n) % n;  // positive-safe: a first-frame rAF timestamp can precede DEMO_T0
 }
 
 /* Light keyframes: [hour, brightness, saturation, darkness, warmth, sunGlow, stars, fireflies, dayFactor] */
@@ -197,11 +203,11 @@ function nowParts(){
            weekday: d.getDay(),
            epochMin: Math.floor(d.getTime()/60000) };
 }
-/* DEMO CLOCK — the first frame opens on the real current local
-   light (Kelowna's real time for its owner), then the day flows:
-   a full 24-hour light cycle in ~3 minutes, looping. */
+/* THE DAY CLOCK IS REAL TIME — frame one is Kelowna's true light
+   this minute, and the grade moves at real speed from there: the
+   loops gradually darken and lighten with the actual sun through
+   the day. DEMO_T0 only paces the scene loop (the other clock). */
 const DEMO_T0 = performance.now();
-const START_HOUR = (()=>{ const d=new Date(); return d.getHours()+d.getMinutes()/60+d.getSeconds()/3600; })();
 
 /* ---------------- canvas life ---------------- */
 const cv = $('life'), cx = cv.getContext('2d');
@@ -222,9 +228,9 @@ const GLINTS=[]; for(let i=0;i<110;i++) GLINTS.push({x:Math.random(),y:Math.rand
 let birds=[], nextBird = performance.now()+1200;
 function spawnBirds(now){
   const n = 3+Math.floor(Math.random()*4), y = H*(.10+Math.random()*.18), dir = Math.random()<.5?1:-1;
-  const sp = (0.35+Math.random()*0.3)*(W/900+0.4);
+  const sp = (0.9+Math.random()*0.5)*(W/900+0.4);
   birds=[]; for(let i=0;i<n;i++) birds.push({x: dir>0? -40-i*26-Math.random()*20 : W+40+i*26+Math.random()*20, y:y+(Math.random()*22-11), o:i});
-  birds.dir=dir; birds.sp=sp; nextBird = now + 3500 + Math.random()*4000;
+  birds.dir=dir; birds.sp=sp; nextBird = now + 1200 + Math.random()*2000;
 }
 
 let curScene = -1, lastTs = 0;
@@ -242,7 +248,7 @@ function frame(ts){
   const dt = Math.min(50, ts-lastTs||16); lastTs=ts;
   const np = nowParts();
   const elapsed = (ts - DEMO_T0) / 1000;
-  const hour = frozenT!==null ? frozenT : (START_HOUR + elapsed * (24/180)) % 24;
+  const hour = frozenT!==null ? frozenT : np.hour;
   const g = grade(hour);
 
   const want = frozenT!==null ? sceneFor(hour, np.weekday, Math.floor(hour*60)) : sceneForDemo(elapsed);
@@ -281,7 +287,7 @@ function frame(ts){
   if(g.day>.08){
     cx.save(); cx.globalCompositeOperation='screen';
     for(let i=0;i<3;i++){
-      const bx = W*(.06+i*.13) + Math.sin(t*.16+i*2.1)*W*.02;
+      const bx = W*(.06+i*.13) + Math.sin(t*.22+i*2.1)*W*.03;
       const grad = cx.createLinearGradient(bx,0,bx+W*.34,H*.85);
       const a = .05+g.sun*.10;
       grad.addColorStop(0,'rgba(255,224,150,'+a+')'); grad.addColorStop(1,'rgba(255,224,150,0)');
@@ -296,7 +302,7 @@ function frame(ts){
     const wtr = sc.water, moon = g.day<=.03;
     for(const gl of GLINTS){
       const y = H*(wtr.y0 + gl.y*(wtr.y1-wtr.y0));
-      const x = ((gl.x + t*.012*(1+gl.l/30))%1)*W;
+      const x = ((gl.x + t*.03*(1+gl.l/30))%1)*W;
       const tw = Math.max(0, Math.sin(t*2.1+gl.p));
       const a = tw*tw * (moon? .16 : .30) * wtr.amt * (0.25+0.75*Math.max(g.day, moon?.6:0));
       if(a<.015) continue;
@@ -307,7 +313,7 @@ function frame(ts){
     }
     cx.globalAlpha=1;
   }
-  if(g.day>.25 && ts>nextBird && birds.length===0) spawnBirds(ts);
+  if(g.day>.18 && ts>nextBird && birds.length===0) spawnBirds(ts);
   if(birds.length){
     cx.strokeStyle='rgba(12,14,18,.85)'; cx.lineWidth=1.6; cx.lineCap='round';
     let alive=false;
