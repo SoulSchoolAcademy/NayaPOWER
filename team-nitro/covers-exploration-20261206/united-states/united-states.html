@@ -76,6 +76,7 @@
 <div id="cover">
   <video class="loopVid" data-scene="grandcanyon" muted playsinline preload="auto"></video>
   <video class="loopVid" data-scene="yosemite"    muted playsinline preload="auto"></video>
+  <video class="loopVid" data-scene="redwoods"    muted playsinline preload="auto"></video>
   <video class="loopVid" data-scene="yellowstone" muted playsinline preload="auto"></video>
   <video class="loopVid" data-scene="smokies"     muted playsinline preload="auto"></video>
   <video class="loopVid" data-scene="monument"    muted playsinline preload="auto"></video>
@@ -96,25 +97,34 @@
   var HOST = "https://naya-proof-host.nayapower.workers.dev/idproof-owner-20261203?ref=covers-proof-20261206&file=";
   var DIR = "team-nitro%2Fcovers-exploration-20261206%2Funited-states%2F";
   var qs = new URLSearchParams(location.search);
-  /* THE MINUTE CYCLE — Shawn, 2026-12-06 ~19:28 MST: a scene holds
-     about a minute and flows to the next; inside the minute the
-     takes chain forward-and-back so no repeat can be caught.
+  /* THE RHYTHM — Shawn, 2026-12-06 ~20:14 MST (supersedes the
+     minute cycle): 25 SECONDS per scene, 24 scenes, one 10-MINUTE
+     JOURNEY per country. Inside the 25 seconds the takes chain
+     A→B→A — all FORWARD, never reversed (Ultra-Realism Rule 1).
+     This vault carries the journey's first 7 scenes so far; the
+     remaining 17 join as the 144-clip program completes.
      (sceneSec is a verification hook, like forceHour.) */
-  var SCENE_SEC = qs.has('sceneSec') ? parseFloat(qs.get('sceneSec')) : 60;
+  var SCENE_SEC = qs.has('sceneSec') ? parseFloat(qs.get('sceneSec')) : 25;
   var RATE = 0.9; /* slowed a touch — his eye on the flagship */
 
   /* The vault: America's iconic living scenes, west to east and back.
      Each carries its OWN coordinates and timezone — the scene on
      screen is tuned by its own sun and its own sky.
      amb: the sound the place makes. lead: the daypart whose hour
-     brings this scene to the front of the rotation. */
+     brings this scene to the front of the rotation.
+     persp: the PERSPECTIVE (Presence Algorithm v2, Layer 7) — the
+     place seen as it has never been seen, each true to the place:
+     Scene (the wide establishing view) · Human (standing in it) ·
+     Sky (the slow drift above) · Animal (at creature height) ·
+     Eco (inside the living system). */
   var SCENES = [
-    { id:"grandcanyon", name:"Grand Canyon",           sub:"Arizona",              lat:36.107, lon:-112.113, tz:"America/Phoenix",   amb:"wind",  lead:"dawn" },
-    { id:"yosemite",    name:"Yosemite Valley",        sub:"California",           lat:37.745, lon:-119.593, tz:"America/Los_Angeles", amb:"water", lead:"day"  },
-    { id:"yellowstone", name:"Grand Prismatic Spring", sub:"Yellowstone · Wyoming", lat:44.525, lon:-110.838, tz:"America/Denver",   amb:"water", lead:"day"  },
-    { id:"smokies",     name:"Great Smoky Mountains",  sub:"Tennessee",            lat:35.613, lon:-83.553,  tz:"America/New_York",  amb:"wind",  lead:"dawn" },
-    { id:"monument",    name:"Monument Valley",        sub:"Utah",                 lat:36.983, lon:-110.112, tz:"America/Denver",    amb:"wind",  lead:"dusk" },
-    { id:"bigsur",      name:"Big Sur",                sub:"California",           lat:36.270, lon:-121.808, tz:"America/Los_Angeles", amb:"ocean", lead:"dusk" }
+    { id:"grandcanyon", name:"Grand Canyon",           sub:"Arizona",              lat:36.107, lon:-112.113, tz:"America/Phoenix",   amb:"wind",  lead:"dawn", persp:"Scene"  },
+    { id:"yosemite",    name:"Yosemite Valley",        sub:"California",           lat:37.745, lon:-119.593, tz:"America/Los_Angeles", amb:"water", lead:"day",  persp:"Human"  },
+    { id:"redwoods",    name:"Redwood Forest",         sub:"California",           lat:41.302, lon:-124.005, tz:"America/Los_Angeles", amb:"night", lead:"day",  persp:"Eco"    },
+    { id:"yellowstone", name:"Grand Prismatic Spring", sub:"Yellowstone · Wyoming", lat:44.525, lon:-110.838, tz:"America/Denver",   amb:"water", lead:"day",  persp:"Animal" },
+    { id:"smokies",     name:"Great Smoky Mountains",  sub:"Tennessee",            lat:35.613, lon:-83.553,  tz:"America/New_York",  amb:"wind",  lead:"dawn", persp:"Sky"    },
+    { id:"monument",    name:"Monument Valley",        sub:"Utah",                 lat:36.983, lon:-110.112, tz:"America/Denver",    amb:"wind",  lead:"dusk", persp:"Scene"  },
+    { id:"bigsur",      name:"Big Sur",                sub:"California",           lat:36.270, lon:-121.808, tz:"America/Los_Angeles", amb:"ocean", lead:"dusk", persp:"Scene"  }
   ];
   var vids = {}, takeIdx = {}, takeFlips = 0;
   SCENES.forEach(function(s){
@@ -123,8 +133,13 @@
     v.src = HOST + DIR + s.id + "-loop.mp4";
     v.playbackRate = RATE;
     v.addEventListener('ended', function(){
-      /* chain the minute: A forward, B back, A forward… B is A
-         reversed, so each take begins exactly where the last ended */
+      /* chain the 25 seconds: take A, take B, take A… — two DISTINCT
+         FORWARD takes of the same scene alternating, so the dwell
+         never catches a repeat and nothing ever runs backwards.
+         (All seven scenes carry two forward takes since the
+         rules pass of 2026-12-06 ~20:14 MST replaced the four v1
+         boomerang B takes with real forward generations, each made
+         with the Ultra-Realism Master Block verbatim.) */
       takeIdx[s.id] = takeIdx[s.id] ? 0 : 1;
       takeFlips++;
       v.src = HOST + DIR + s.id + (takeIdx[s.id] ? "-loop-b.mp4" : "-loop.mp4");
@@ -276,10 +291,11 @@
   function stopWx(){ wxRun = false; if (ctx) ctx.clearRect(0,0,wxCanvas.width,wxCanvas.height); }
   window.addEventListener('resize', function(){ if (wxRun) sizeCanvas(); });
 
-  /* ---------- THE ROTATION — the minute cycle ----------
+  /* ---------- THE ROTATION — the 10-minute journey ----------
      The scene whose light belongs to this part of the day (at the
-     lead scene's own sky) opens the vault; then the minutes flow
-     in vault order, each pass starting one step later. */
+     lead scene's own sky) opens the vault; then the journey flows
+     in vault order, 25 seconds a scene, each pass starting one
+     step later. */
   var order = [], idx = 0, timer = null, pass = 0;
   function buildOrder(part, p){
     var leadIdx = 0;
@@ -336,7 +352,7 @@
     if (kind === 'rain' || kind === 'snow'){ wxCanvas.classList.add('on'); startWx(kind); }
     else { wxCanvas.classList.remove('on'); stopWx(); }
     if (audio.on) setAmbience(kind === 'rain' ? 'rain' : s.amb);
-    window.__usaTuning = { scene: s.id, hourThere: Math.round(sun.hour*100)/100,
+    window.__usaTuning = { scene: s.id, persp: s.persp, hourThere: Math.round(sun.hour*100)/100,
       sunElev: Math.round(sun.elev*10)/10, daypart: sun.part,
       wxCode: w ? w.code : null, wxText: w && w.code != null ? (WX_TEXT[w.code]||'') : null,
       temp: w ? w.temp : null, wxKind: kind, takeFlips: takeFlips,
