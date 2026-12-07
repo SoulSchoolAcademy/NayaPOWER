@@ -6335,23 +6335,29 @@ for (var zi = 0; zi < GROUPS.length; zi++){
 current = ZERO_IDX;
 document.addEventListener('click', function(e){
   if (!e.target || !e.target.closest) return;
-  var isEntryDoor = !!e.target.closest('#btnForwardCover, #coverN');
-  var isBack = !!e.target.closest('#btnBack');
-  if (!isEntryDoor && !isBack) return;
-  var wasCover = onCover();
-  var atBottom = isBack && !wasCover && current === 0;
-  if (!wasCover && !atBottom) return;
-  Promise.resolve().then(function(){
-    if (wasCover && !onCover() && screens.slide && screens.slide.classList.contains('active')){
-      if (current !== ZERO_IDX){ current = ZERO_IDX; renderSlide(); }
-    } else if (atBottom && onCover()){
-      /* Back from the bottom tried to leave for the cover — the circle
-         says the down side ends at zero */
-      current = ZERO_IDX;
-      show('slide');
-      renderSlide();
-    }
-  });
+  if (e.target.closest('#btnForwardCover, #coverN')){
+    if (!onCover()) return;
+    /* The seam takes the entry doors over at the capture phase — before
+       the base handler can land the reader on the old first chapter —
+       and performs the same entry at zero. (A microtask deferral does
+       not work here: the browser runs a microtask checkpoint after
+       each listener, before the event reaches its target.) */
+    e.stopPropagation();
+    e.preventDefault();
+    current = ZERO_IDX;
+    renderSlide();
+    show('slide');
+    return;
+  }
+  if (e.target.closest('#btnBack') && !onCover() && current === 0){
+    /* Back from the bottom chapter: the base would leave for the
+       cover; the circle says the down side ends at zero */
+    e.stopPropagation();
+    e.preventDefault();
+    current = ZERO_IDX;
+    show('slide');
+    renderSlide();
+  }
 }, true);
 
 applyMode();
