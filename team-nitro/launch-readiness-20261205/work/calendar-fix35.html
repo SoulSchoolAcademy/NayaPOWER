@@ -4545,6 +4545,110 @@ html::-webkit-scrollbar-thumb{background:var(--dc,#3fb8ff);border-radius:999px;b
 #screen-day .note-search{min-height:0!important;height:48px!important}
 #screen-day .your-view .pill[aria-pressed="true"]{border-color:#07925f!important;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.45),inset 0 -4px 8px rgba(0,0,0,.55),0 0 16px rgba(7,146,95,.5),0 8px 18px rgba(0,0,0,.6)!important}
 </style>
+<style id="cal-brushed-aluminum-20261207">
+/* ============ BRUSHED ALUMINUM — THE CALENDAR, ONE MATERIAL (2026-12-07) ============
+   Shawn's ruling: the calendar's black squares and its flat-black grounds
+   become brushed aluminum — "almost like a checkerboard for the calendar,
+   but brushed aluminum" — and the whole calendar carries the feel,
+   grounds and back pages included, so it never lands on flat black.
+
+   HARVESTED SOURCE (the instant message board's surface, Shawn's named
+   favourite): the board stack governing .gboard-note in the Smart Mail
+   family build — smart-mail.html (sha fba37704…), its r77 layer, itself
+   the Code Set's named board background with the owner-ordered grain
+   refinement. The three grain layers below are BYTE-VERBATIM from that
+   stack; the dark squares carry its fall BYTE-VERBATIM
+   (150deg, #1d1d24 -> #0a0a0f -> #030304). The light squares shift only
+   the fall, one step lighter in the same family — the darker/lighter
+   checkerboard Shawn ordered. The ground shifts the same fall one shade
+   DEEPER, so squares and ground read as one aluminum object.
+
+   Marks preserved: only `background` is set here. Today / selected /
+   event marks live in border, box-shadow, opacity and child elements —
+   untouched, so every mark keeps its meaning on the aluminum. Blank
+   (padding) cells take the ground's deeper aluminum so they recede
+   instead of standing as checker seats. */
+
+/* THE GROUND — body, and the month screen's field: never flat black. */
+body {
+  background:
+    radial-gradient(120% 70% at 50% -10%, rgba(255, 255, 255, 0.05), transparent 55%),
+    radial-gradient(90% 60% at 50% 115%, rgba(106, 108, 255, 0.05), transparent 60%),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.052) 0 1px, transparent 1px 3px),
+      repeating-linear-gradient(45deg, rgba(255,255,255,.042) 0 2px, transparent 2px 5px),
+      repeating-linear-gradient(-45deg, rgba(0,0,0,.38) 0 2px, transparent 2px 5px),
+    linear-gradient(150deg,#13131a 0%,#06060a 52%,#020202 100%);
+}
+#screen-month {
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.052) 0 1px, transparent 1px 3px),
+      repeating-linear-gradient(45deg, rgba(255,255,255,.042) 0 2px, transparent 2px 5px),
+      repeating-linear-gradient(-45deg, rgba(0,0,0,.38) 0 2px, transparent 2px 5px),
+    linear-gradient(150deg,#13131a 0%,#06060a 52%,#020202 100%);
+}
+
+/* THE DAY SQUARES — brushed aluminum checkerboard (7-column grid:
+   nth-child parity IS the checkerboard). */
+#screen-month .grid .cell {
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.052) 0 1px, transparent 1px 3px),
+      repeating-linear-gradient(45deg, rgba(255,255,255,.042) 0 2px, transparent 2px 5px),
+      repeating-linear-gradient(-45deg, rgba(0,0,0,.38) 0 2px, transparent 2px 5px),
+    linear-gradient(150deg,#1d1d24 0%,#0a0a0f 52%,#030304 100%);
+}
+#screen-month .grid .cell:nth-child(even) {
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.052) 0 1px, transparent 1px 3px),
+      repeating-linear-gradient(45deg, rgba(255,255,255,.042) 0 2px, transparent 2px 5px),
+      repeating-linear-gradient(-45deg, rgba(0,0,0,.38) 0 2px, transparent 2px 5px),
+    linear-gradient(150deg,#2a2a35 0%,#14141d 52%,#070709 100%);
+}
+#screen-month .grid .cell.blank {
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.052) 0 1px, transparent 1px 3px),
+      repeating-linear-gradient(45deg, rgba(255,255,255,.042) 0 2px, transparent 2px 5px),
+      repeating-linear-gradient(-45deg, rgba(0,0,0,.38) 0 2px, transparent 2px 5px),
+    linear-gradient(150deg,#13131a 0%,#06060a 52%,#020202 100%);
+}
+
+/* The elite-cal day squares (booking grid) — same material, same board. */
+.elite-cal .mc-day {
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.052) 0 1px, transparent 1px 3px),
+      repeating-linear-gradient(45deg, rgba(255,255,255,.042) 0 2px, transparent 2px 5px),
+      repeating-linear-gradient(-45deg, rgba(0,0,0,.38) 0 2px, transparent 2px 5px),
+    linear-gradient(150deg,#1d1d24 0%,#0a0a0f 52%,#030304 100%) !important;
+}
+.elite-cal .mc-day:nth-child(even) {
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.052) 0 1px, transparent 1px 3px),
+      repeating-linear-gradient(45deg, rgba(255,255,255,.042) 0 2px, transparent 2px 5px),
+      repeating-linear-gradient(-45deg, rgba(0,0,0,.38) 0 2px, transparent 2px 5px),
+    linear-gradient(150deg,#2a2a35 0%,#14141d 52%,#070709 100%) !important;
+}
+
+/* THE BACK PAGES — the day and door screens keep their day-colour light
+   (their own radial layers, verbatim) over the same aluminum: the grain
+   is laid under the tint, over their own deep fall, so scrolling from
+   view to view never lands on flat black. */
+#screen-day {
+  background:
+    radial-gradient(110% 55% at 50% -6%, color-mix(in srgb, var(--dc, #fff) 22%, transparent), transparent 60%),
+    radial-gradient(90% 50% at 50% 112%, color-mix(in srgb, var(--dc, #fff) 10%, transparent), transparent 62%),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.052) 0 1px, transparent 1px 3px),
+      repeating-linear-gradient(45deg, rgba(255,255,255,.042) 0 2px, transparent 2px 5px),
+      repeating-linear-gradient(-45deg, rgba(0,0,0,.38) 0 2px, transparent 2px 5px),
+    linear-gradient(180deg, color-mix(in srgb, var(--dc, #fff) 15%, #040407) 0%, color-mix(in srgb, var(--dc, #fff) 9%, #040407) 46%, color-mix(in srgb, var(--dc, #fff) 6%, #040407) 100%);
+}
+#screen-door {
+  background:
+    radial-gradient(110% 55% at 50% -6%, color-mix(in srgb, var(--dc, #fff) 20%, transparent), transparent 60%),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.052) 0 1px, transparent 1px 3px),
+      repeating-linear-gradient(45deg, rgba(255,255,255,.042) 0 2px, transparent 2px 5px),
+      repeating-linear-gradient(-45deg, rgba(0,0,0,.38) 0 2px, transparent 2px 5px),
+    linear-gradient(180deg, color-mix(in srgb, var(--dc, #fff) 13%, #040407) 0%, color-mix(in srgb, var(--dc, #fff) 7%, #040407) 55%, color-mix(in srgb, var(--dc, #fff) 5%, #040407) 100%);
+}
+</style>
 </head>
   <body>
     <div id="app">
