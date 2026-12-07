@@ -6022,9 +6022,13 @@ rule (0-2-0) outranked .r51-door's absolute seat (0-1-0) and dropped the door to
 .lc-chlabel-save{flex:none;border-radius:999px;padding:10px 20px;font-size:17px;font-weight:700;color:#fff;background:linear-gradient(160deg,#7d00e6,#4b00b8 55%,#2a0066);border:1px solid rgba(255,255,255,.35);box-shadow:0 6px 14px rgba(0,0,0,.55),0 0 14px -2px #7d00e6,inset 0 2px 4px rgba(255,255,255,.4),inset 0 -5px 9px rgba(0,0,0,.4);cursor:pointer;transition:transform .15s ease}
 .lc-chlabel-save:hover{transform:translateY(-2px)}
 .lc-chlabel-save:active{transform:scale(.95)}
-/* the person's card carries the Hub bar at the Hub's size */
+/* the person's card carries the Hub bar at the Hub's size, on the Hub's
+   own button ground (the rail's #hubPeopleList rule, mirrored for the
+   card's scope — same declarations, so the bar is one bar everywhere) */
 #panel-card .icons{display:flex;gap:10px;justify-content:center}
-#panel-card .icons .pc-act-btn{width:52px!important;height:52px!important;min-width:52px!important;min-height:52px!important}
+#panel-card .icons .pc-act-btn{flex:none;width:52px!important;height:52px!important;min-width:52px!important;min-height:52px!important;border-radius:50%;display:grid;place-items:center;padding:0;background:linear-gradient(135deg,#07070b,#020203);border:1.5px solid var(--ac,#8e24aa);color:#fff;font-size:17px;line-height:1;text-shadow:0 1px 0 rgba(0,0,0,.6),0 0 8px rgba(255,255,255,.35);box-shadow:0 4px 10px rgba(0,0,0,.55),0 0 10px -2px var(--ac,#8e24aa);cursor:pointer;font-family:inherit;transition:transform .18s ease,box-shadow .3s ease}
+#panel-card .icons .pc-act-btn:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(0,0,0,.55),0 0 18px -2px var(--ac,#8e24aa)}
+#panel-card .icons .pc-act-btn:active{transform:scale(.97);box-shadow:0 2px 6px rgba(0,0,0,.55),0 0 8px -2px var(--ac,#8e24aa)}
 
 </style>
 <style id="eye-fix-20261206">
