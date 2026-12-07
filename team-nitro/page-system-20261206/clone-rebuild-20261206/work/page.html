@@ -4636,44 +4636,105 @@ document.addEventListener('DOMContentLoaded', function(){
 });
 </script>
 <style id="clone-css">
-/* PAGE-SYSTEM SEAM — the only added CSS. Everything visual reuses the base's
-   own classes; this block carries only what the base does not have: the stage
-   anchor, the three arrangement seatings, the plus, the owner ball, the
-   presenter dot spacing, and the panel form rows (in the base's palette). */
+/* PAGE-SYSTEM SEAM — the only added CSS. The base above is the live Story of
+   Naya, byte for byte. This seam carries: the stage anchor, the three
+   arrangement seatings, the plus + board library, the presenter dot, and
+   the OWNER EDIT LAYER (Shawn's spec, 2026-12-07): no board-level edit
+   pills anywhere, ONE small toolbar bottom-right, a three-item dropdown
+   (Add image · Add video · Edit text), in-place editing only. All chrome
+   is real-object construction in the page's own graphite/aluminium
+   language: raised gradients, lit rims, deep shadows, press-in physics. */
 .stage{position:relative}
 #slideMain.arr-tt-left #slideBoardsA{display:none!important}
 #slideMain.arr-tt-right #slideBoardsB{display:none!important}
 #slideMain.arr-full #slideBoardsA,#slideMain.arr-full #slideBoardsB{display:none!important}
 #slideMain.arr-full .pm-art{flex:1 1 auto}
+.clone-presenter-dot{margin-right:8px}
+
+/* ---- the big behind buttons die: no board-level edit pills, anywhere ---- */
+.add-btn{display:none!important}
+.tool-btn{display:none!important}
+#swapPop,#textPop{display:none!important}
+
+/* ---- the plus (unchanged seat, part of the one furniture family) ---- */
 .clone-plus{position:absolute;right:14px;bottom:88px;z-index:30;width:56px;height:56px;border-radius:50%;border:1px solid rgba(142,36,170,.9);background:radial-gradient(circle at 32% 28%,#3a3f47,#14161a 62%,#0a0b0d);box-shadow:0 10px 22px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.18);display:grid;place-items:center;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease}
 .clone-plus:active{transform:scale(.97)}
 body:not(.member-signed-in) .clone-plus{display:none!important}
-.clone-ball{position:absolute;left:14px;bottom:88px;z-index:30;width:52px;height:52px;margin:0;padding:0;background:none;border:0;cursor:pointer}
-body:not(.member-signed-in) .clone-ball{opacity:.55}
-.clone-presenter-dot{margin-right:8px}
+
+/* ---- ONE small elegant toolbar, bottom-right, above the plus ---- */
+.clone-toolbar{position:absolute;right:14px;bottom:156px;z-index:31;display:flex;align-items:center;padding:5px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:linear-gradient(180deg,#3a3f47,#191c20 55%,#0c0d10);box-shadow:0 12px 26px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.22),inset 0 -8px 14px rgba(0,0,0,.45);opacity:.82;transition:opacity .18s ease,box-shadow .18s ease}
+.clone-toolbar:hover,.clone-toolbar:focus-within{opacity:1;box-shadow:0 14px 30px rgba(0,0,0,.6),0 0 0 1px rgba(142,36,170,.35),0 0 18px rgba(142,36,170,.35),inset 0 1px 0 rgba(255,255,255,.25),inset 0 -8px 14px rgba(0,0,0,.45)}
+body:not(.member-signed-in) .clone-toolbar{display:none!important}
+.clone-toolball{width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:radial-gradient(circle at 32% 26%,#5a616c,#23262c 58%,#101216);box-shadow:0 5px 12px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.35),inset 0 -5px 9px rgba(0,0,0,.5);display:grid;place-items:center;cursor:pointer;padding:0;transition:transform .15s ease,box-shadow .15s ease}
+.clone-toolball:hover{box-shadow:0 6px 14px rgba(0,0,0,.6),0 0 12px rgba(142,36,170,.5),inset 0 1px 0 rgba(255,255,255,.4),inset 0 -5px 9px rgba(0,0,0,.5)}
+.clone-toolball:active{transform:scale(.93);box-shadow:0 2px 6px rgba(0,0,0,.6),inset 0 2px 7px rgba(0,0,0,.65),inset 0 -1px 0 rgba(255,255,255,.15)}
+
+/* ---- the dropdown: exactly three items, nothing else ---- */
+.clone-menu{position:absolute;right:14px;bottom:210px;z-index:32;min-width:212px;padding:8px;border-radius:18px;border:1px solid rgba(255,255,255,.18);background:linear-gradient(180deg,#33373f,#15171b 60%,#0b0c0f);box-shadow:0 22px 44px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.22),inset 0 -10px 18px rgba(0,0,0,.5)}
+.clone-menu[hidden]{display:none!important}
+.clone-menu-item{display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:linear-gradient(180deg,#2c3037,#14161a);box-shadow:0 6px 14px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.16);color:#fff;font-family:Marcellus,serif;font-size:19px;text-align:left;cursor:pointer;transition:box-shadow .15s ease,transform .15s ease}
+.clone-menu-item + .clone-menu-item{margin-top:8px}
+.clone-menu-item:hover{box-shadow:0 8px 18px rgba(0,0,0,.5),0 0 14px rgba(142,36,170,.45),inset 0 1px 0 rgba(255,255,255,.22)}
+.clone-menu-item:active{transform:scale(.98);box-shadow:0 2px 6px rgba(0,0,0,.55),inset 0 2px 8px rgba(0,0,0,.6)}
+.clone-menu-item svg{flex:0 0 auto}
+
+/* ---- the two one-purpose popovers (image door / video box) ---- */
+.clone-pop{position:absolute;right:14px;bottom:210px;z-index:32;width:252px;box-sizing:border-box;padding:14px;border-radius:18px;border:1px solid rgba(255,255,255,.18);background:linear-gradient(180deg,#33373f,#15171b 60%,#0b0c0f);box-shadow:0 22px 44px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.22),inset 0 -10px 18px rgba(0,0,0,.5)}
+.clone-pop[hidden]{display:none!important}
+.clone-pop-row{display:flex;gap:8px;align-items:stretch}
+.clone-choose{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;box-sizing:border-box;padding:13px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:linear-gradient(180deg,#434953,#1b1e23 60%,#101216);box-shadow:0 8px 18px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.28),inset 0 -6px 12px rgba(0,0,0,.45);color:#fff;font-family:Marcellus,serif;font-size:19px;cursor:pointer;transition:box-shadow .15s ease,transform .15s ease}
+.clone-choose:hover{box-shadow:0 10px 22px rgba(0,0,0,.55),0 0 16px rgba(142,36,170,.5),inset 0 1px 0 rgba(255,255,255,.32),inset 0 -6px 12px rgba(0,0,0,.45)}
+.clone-choose:active{transform:scale(.98);box-shadow:0 2px 6px rgba(0,0,0,.55),inset 0 2px 8px rgba(0,0,0,.6)}
+.clone-url{flex:1 1 auto;min-width:0;box-sizing:border-box;background:#f4f2ec;border:1px solid rgba(255,255,255,.65);border-radius:12px;padding:11px 12px;color:#14161a;font-family:Marcellus,serif;font-size:17px;box-shadow:inset 0 2px 6px rgba(0,0,0,.18),0 0 0 rgba(142,36,170,0);transition:box-shadow .15s ease}
+.clone-url::placeholder{color:#5c6068}
+.clone-url:focus{outline:none;box-shadow:inset 0 2px 6px rgba(0,0,0,.15),0 0 0 2px rgba(142,36,170,.75),0 0 16px rgba(142,36,170,.5)}
+.clone-goball{flex:0 0 auto;width:46px;border-radius:12px;border:1px solid rgba(255,255,255,.24);background:radial-gradient(circle at 32% 26%,#4a505b,#1d2025 60%,#0e1013);box-shadow:0 6px 14px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.3),inset 0 -5px 10px rgba(0,0,0,.5);color:#fff;font-family:Marcellus,serif;font-size:17px;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease}
+.clone-goball:hover{box-shadow:0 8px 18px rgba(0,0,0,.55),0 0 14px rgba(142,36,170,.5),inset 0 1px 0 rgba(255,255,255,.34),inset 0 -5px 10px rgba(0,0,0,.5)}
+.clone-goball:active{transform:scale(.95)}
+
+/* ---- edit text, in place, on the board ---- */
+.clone-editwrap{position:relative;margin:10px 0 4px}
+.clone-textedit{display:block;width:100%;box-sizing:border-box;min-height:132px;resize:vertical;background:#f7f5ef;border:1px solid rgba(255,255,255,.8);border-radius:14px;padding:14px 14px 54px;color:#14161a;font-family:Marcellus,serif;font-size:19px;line-height:1.5;text-align:center;box-shadow:inset 0 2px 8px rgba(0,0,0,.16),0 0 0 2px rgba(142,36,170,.55),0 0 20px rgba(142,36,170,.35)}
+.clone-textedit:focus{outline:none;box-shadow:inset 0 2px 8px rgba(0,0,0,.14),0 0 0 2px rgba(142,36,170,.85),0 0 26px rgba(142,36,170,.5)}
+.clone-saveball{position:absolute;right:10px;bottom:10px;padding:9px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:radial-gradient(circle at 32% 26%,#4a505b,#1d2025 60%,#0e1013);box-shadow:0 7px 16px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.32),inset 0 -5px 10px rgba(0,0,0,.5);color:#fff;font-family:Marcellus,serif;font-size:17px;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease}
+.clone-saveball:hover{box-shadow:0 9px 20px rgba(0,0,0,.55),0 0 14px rgba(142,36,170,.5),inset 0 1px 0 rgba(255,255,255,.36),inset 0 -5px 10px rgba(0,0,0,.5)}
+.clone-saveball:active{transform:scale(.95)}
+
+/* ---- the quiet word: save confirmations and honest failures ---- */
+.clone-toast{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:40;max-width:86%;padding:10px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:linear-gradient(180deg,#33373f,#14161a);box-shadow:0 14px 30px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.22);color:#fff;font-family:Marcellus,serif;font-size:17px;text-align:center;opacity:0;pointer-events:none;transition:opacity .25s ease}
+.clone-toast.show{opacity:1}
+
+/* ---- the board library, lifted to the same raised surface ---- */
+#cloneLib .innov-pop-card{background:linear-gradient(180deg,#33373f,#15171b 60%,#0b0c0f);border:1px solid rgba(255,255,255,.18);border-radius:20px;box-shadow:0 26px 54px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.22),inset 0 -12px 22px rgba(0,0,0,.5)}
+#cloneLib .naya-btn{background:linear-gradient(180deg,#434953,#1b1e23 60%,#101216);border:1px solid rgba(255,255,255,.18);box-shadow:0 8px 18px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.26),inset 0 -6px 12px rgba(0,0,0,.45);color:#fff}
+#cloneLib .naya-btn:hover{box-shadow:0 10px 22px rgba(0,0,0,.55),0 0 16px rgba(142,36,170,.5),inset 0 1px 0 rgba(255,255,255,.3),inset 0 -6px 12px rgba(0,0,0,.45)}
 .clone-title{font-family:Marcellus,serif;font-size:25px;font-weight:600;color:#fff;margin:0 0 10px}
 .clone-note{font-size:17px;line-height:1.45;color:#ffffff;margin:10px 0}
 .clone-rows{display:grid;gap:10px;margin:10px 0}
 .clone-rows .naya-btn{min-width:0;width:100%}
-.clone-input{width:100%;box-sizing:border-box;background:#14161a;border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:12px 14px;color:#fff;font-family:Marcellus,serif;font-size:17px;margin:6px 0 10px}
-.clone-input:focus{outline:2px solid rgba(255,255,255,.55);outline-offset:1px}
+.clone-filehide{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 
 </style>
 <script id="clone-js">
 /* PAGE-SYSTEM SEAM — the only added script. The base above is the live Story
    of Naya, byte for byte: its frame, stage, navigation and board machinery
-   (corner tool, add-behind, depth, fullscreen, persistence) run untouched.
-   This seam seats the page-system powers inside that structure:
+   run untouched. This seam seats the page-system powers inside it:
    - five master chapters appended to the walk (the four arrangements + close)
-   - the plus + board library (new boards enter the walk as chapters)
+   - the plus + board library (a layout tap seats the board in the walk and
+     the citizen stands on it — nothing else opens; editing is a separate act)
    - "<alias> presents" with the living ball on the cover
    - profile picture LEFT, page mark RIGHT in the day bar
-   - the owner ball: presenter name, owner/viewer mode, corner mark choice
-   Everything persists in one localStorage record; board content persists in
-   the base's own store (naya-innovations-fix2-v1). */
+   - THE OWNER EDIT LAYER (Shawn's spec, 2026-12-07): no board-level edit
+     pills anywhere; ONE small toolbar bottom-right; its dropdown says
+     exactly three things — Add image · Add video · Edit text — and each
+     choice does its one thing IN PLACE: the image seats in the board's
+     centre slot, the video seats and plays there, the words become
+     editable on the board itself with Save right beside them. Every save
+     is read back from the store before it is called saved. */
 (function(){
 'use strict';
 var KEY = 'naya-page-clone-v1';
+var DEPTH_KEY = 'naya-innovations-fix2-v1';
 var store = { alias:'NAYA', mode:'owner', mark:'logo', markImg:'', added:[], seeded:false };
 try{
   var raw = localStorage.getItem(KEY);
@@ -4724,18 +4785,18 @@ var MASTERS = [
   d:["The whole system in one view: four arrangements, one frame, one stage, and a plus that adds boards without limit.",
      "A system a citizen can hold in their head in one walk is a system they will actually use \u2014 and teach, and build on.",
      "It means your page is never finished and never stuck: it grows the way a document grows, one board at a time, exactly where you choose.",
-     "Use the corner tool on any board to change it; use the plus to add the next one; use the ball at the corner to make the page yours \u2014 your name, your mark, your mode.",
+     "Use the little toolbar at the corner to change the board you stand on; use the plus to add the next one; the page carries your name on its cover and your mark in its corner.",
      "You get a page that is truly yours \u2014 your name presenting it, your mark in its corner, your boards in its walk.",
      "This very page: the Story's own boards, then the four masters, then this board \u2014 and the next board in the walk can be yours."] }
 ];
 function starterChapter(layout){
   return { t:'New Board', img:13, layout:layout,
-    a:"A new board, added to your page. It stands empty of everything but a beginning \u2014 tap the tool in its corner and make it yours: an image, a video, or your own words.",
+    a:"A new board, added to your page. It stands here ready \u2014 tap the little toolbar at the corner and make it yours: an image, a video, or your own words.",
     b:"Boards are added one at a time, right where you stand in the walk, in any of the four arrangements. There is no limit \u2014 a page grows the way a document grows, board after board.",
     d:["A board added by the plus, in the arrangement you chose, at the place you chose.",
        "A page that can grow is a page that stays alive \u2014 new boards arrive the moment their content does.",
        "It means the page is yours to continue, not a finished thing you merely visit.",
-       "Tap the tool in the corner of this board and choose: image, video, or text. It changes in place and stays changed.",
+       "Tap the little toolbar at the corner of the stage and choose: image, video, or text. It changes in place and stays changed.",
        "You get room \u2014 exactly when you need it, exactly where you are standing.",
        "This board itself: added by a tap on the plus, like every board you will add after it."] };
 }
@@ -4767,14 +4828,20 @@ function markHTML(){
 var _barForCover = barForCover, _barForSlide = barForSlide;
 barForCover = function(){ setBar('The Story of Naya', profileHTML(), markHTML()); };
 barForSlide = function(){ setBar(GROUPS[current].t, profileHTML(), markHTML()); };
-function refreshBar(){
-  if (screens.cover.classList.contains('active')) barForCover();
-  else if (typeof END_MODE === 'undefined' || !END_MODE) barForSlide();
+
+/* ---- the toolbar lives on the board screen only ---- */
+var toolbarEl = null, menuEl = null;
+function syncChrome(){
+  if (!toolbarEl) return;
+  var onSlide = screens.slide && screens.slide.classList.contains('active');
+  var end = (typeof END_MODE !== 'undefined' && END_MODE);
+  toolbarEl.style.display = (onSlide && !end) ? '' : 'none';
+  if (!onSlide || end) closeAllPops();
 }
 
-/* ---- arrangements ride the base's own render ---- */
+/* ---- arrangements ride the base's own render; a layout tap seats the
+        board and NOTHING else opens (the add/swap wiring fault, fixed) ---- */
 var LAYOUT_CLASS = { 'tt-left':'arr-tt-left', 'tt-right':'arr-tt-right', 'full':'arr-full' };
-var pendingTool = false;
 function clearArr(){
   var main = document.getElementById('slideMain');
   if (main) main.classList.remove('arr-tt-left','arr-tt-right','arr-full');
@@ -4786,45 +4853,216 @@ renderSlide = function(){
   var g = GROUPS[current];
   var main = document.getElementById('slideMain');
   if (g && LAYOUT_CLASS[g.layout] && main) main.classList.add(LAYOUT_CLASS[g.layout]);
-  if (pendingTool){
-    pendingTool = false;
-    setTimeout(function(){
-      var gg = GROUPS[current];
-      if (gg && gg.layout === 'full'){
-        var img = document.getElementById('slideImg');
-        if (img && !img.hidden && img.getAttribute('src')){ openSwap('C','swap'); return; }
-      }
-      openSwap('A','swap');
-    }, 80);
-  }
+  syncChrome();
 };
 if (typeof showEnd === 'function'){
   var _showEnd = showEnd;
-  showEnd = function(){ clearArr(); _showEnd(); };
+  showEnd = function(){ clearArr(); _showEnd(); syncChrome(); };
 }
+var _show = show;
+show = function(name){ _show(name); syncChrome(); };
 
 /* ---- owner mode rides the base's own member gate ---- */
 function applyMode(){
   if (window.NayaMember) NayaMember.setSignedIn(store.mode === 'owner');
-  var mb = document.getElementById('cloneModeBtn');
-  if (mb) mb.textContent = store.mode === 'owner' ? 'Switch to VIEWER' : 'Switch to OWNER';
 }
 
-/* ---- the plus, the owner ball, and the two panels ---- */
+/* ---- the base's flat pop-up panels are deleted as a concept: the text
+        editor never opens, and no path in this seam calls the swap panel ---- */
+window.openTextEditor = function(){};
+
+/* ---- chrome: plus, toolbar, dropdown, the two one-purpose popovers ---- */
 var stage = document.querySelector('.stage');
-var ball = document.createElement('button');
-ball.type = 'button'; ball.className = 'clone-ball';
-ball.setAttribute('aria-label','Page settings');
-if (typeof storyOrb === 'function') ball.appendChild(storyOrb(52));
-else ball.innerHTML = '<span class="orb nb-official" style="--s:52px">' + orbHTML('<span class="n-letter">N</span>') + '</span>';
-stage.appendChild(ball);
+var SVG = {
+  plus:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>',
+  tool:'<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3.5a2.8 2.8 0 1 1 3.9 3.9L8.2 20.1a2 2 0 0 1-1 .5l-4 .9.9-4a2 2 0 0 1 .5-1L17 3.5z"/></svg>',
+  img:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16.5l-4.8-4.8a1.8 1.8 0 0 0-2.5 0L6 19.4"/></svg>',
+  vid:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="13" height="13" rx="2.5"/><path d="M16 10.2l5-2.7v9l-5-2.7"/></svg>',
+  txt:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5.5h14M12 5.5V19"/></svg>',
+  go:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg>'
+};
 
 var plus = document.createElement('button');
 plus.type = 'button'; plus.className = 'clone-plus';
 plus.setAttribute('aria-label','Add a board');
-plus.innerHTML = '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>';
+plus.innerHTML = SVG.plus;
 stage.appendChild(plus);
 
+var toolbar = document.createElement('div');
+toolbar.className = 'clone-toolbar';
+toolbar.innerHTML = '<button type="button" class="clone-toolball" aria-label="Change this board" aria-haspopup="true">' + SVG.tool + '</button>';
+stage.appendChild(toolbar);
+toolbarEl = toolbar;
+
+var menu = document.createElement('div');
+menu.className = 'clone-menu'; menu.hidden = true;
+menu.setAttribute('role','menu');
+menu.innerHTML =
+  '<button type="button" class="clone-menu-item" data-act="image">' + SVG.img + '<span>Add image</span></button>' +
+  '<button type="button" class="clone-menu-item" data-act="video">' + SVG.vid + '<span>Add video</span></button>' +
+  '<button type="button" class="clone-menu-item" data-act="text">' + SVG.txt + '<span>Edit text</span></button>';
+stage.appendChild(menu);
+menuEl = menu;
+
+var imgPop = document.createElement('div');
+imgPop.className = 'clone-pop'; imgPop.hidden = true;
+imgPop.innerHTML = '<button type="button" class="clone-choose">' + SVG.img + '<span>Choose file</span></button>';
+stage.appendChild(imgPop);
+
+var vidPop = document.createElement('div');
+vidPop.className = 'clone-pop'; vidPop.hidden = true;
+vidPop.innerHTML = '<div class="clone-pop-row"><input class="clone-url" type="url" inputmode="url" placeholder="Paste the video link" aria-label="Video link"><button type="button" class="clone-goball" aria-label="Show the video">' + SVG.go + '</button></div>';
+stage.appendChild(vidPop);
+
+var fileInput = document.createElement('input');
+fileInput.type = 'file'; fileInput.accept = 'image/*'; fileInput.className = 'clone-filehide';
+fileInput.setAttribute('aria-hidden','true'); fileInput.tabIndex = -1;
+stage.appendChild(fileInput);
+
+var toastEl = document.createElement('div');
+toastEl.className = 'clone-toast'; toastEl.setAttribute('role','status');
+stage.appendChild(toastEl);
+var toastTimer = null;
+function toast(msg){
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2800);
+}
+
+function closeAllPops(){
+  if (menuEl) menuEl.hidden = true;
+  imgPop.hidden = true; vidPop.hidden = true;
+}
+toolbar.querySelector('.clone-toolball').addEventListener('click', function(){
+  var opening = menu.hidden;
+  closeAllPops();
+  menu.hidden = !opening;
+});
+document.addEventListener('click', function(e){
+  if (!menu.hidden && !e.target.closest('.clone-menu') && !e.target.closest('.clone-toolbar')) menu.hidden = true;
+  if (!imgPop.hidden && !e.target.closest('.clone-pop') && !e.target.closest('.clone-menu')) imgPop.hidden = true;
+  if (!vidPop.hidden && !e.target.closest('.clone-pop') && !e.target.closest('.clone-menu')) vidPop.hidden = true;
+}, true);
+
+/* ---- save verification: a save is only a save when the store reads it back ---- */
+function storeHolds(bucket, key, value){
+  try{
+    var rawS = localStorage.getItem(DEPTH_KEY);
+    if (!rawS) return false;
+    var o = JSON.parse(rawS);
+    return !!(o && o[bucket] && o[bucket][key] === value);
+  }catch(e){ return false; }
+}
+function aimAtCentre(){ SWAP.mode = 'swap'; SWAP.slot = 'C'; SWAP.el = null; }
+
+/* ---- ADD IMAGE: our raised Choose-file button, then the image seats ---- */
+menu.querySelector('[data-act="image"]').addEventListener('click', function(){
+  closeAllPops(); imgPop.hidden = false;
+});
+imgPop.querySelector('.clone-choose').addEventListener('click', function(){ fileInput.click(); });
+fileInput.addEventListener('change', function(){
+  var f = this.files && this.files[0];
+  this.value = '';
+  if (!f) return;
+  imgPop.hidden = true;
+  var rd = new FileReader();
+  rd.onload = function(){
+    var img = new Image();
+    img.onload = function(){
+      /* Phone photos run to many megabytes as data URLs and silently burst
+         the store's quota — the old seam's saves evaporated on reload for
+         exactly this reason. Seat a sized copy: same picture, storable. */
+      var maxDim = 1280, q = 0.85, url = '';
+      for (var attempt = 0; attempt < 3; attempt++){
+        var s = Math.min(1, maxDim / Math.max(img.width, img.height));
+        var c = document.createElement('canvas');
+        c.width = Math.max(1, Math.round(img.width * s));
+        c.height = Math.max(1, Math.round(img.height * s));
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        url = c.toDataURL('image/jpeg', q);
+        if (url.length <= 1800000) break;
+        maxDim = Math.round(maxDim * 0.7); q = 0.78;
+      }
+      aimAtCentre();
+      applyImageSwap(url);
+      toast(storeHolds('img', current + '-C', url) ? 'Saved — your picture is on the board.' : 'That picture could not be saved. Try a smaller one.');
+    };
+    img.onerror = function(){ toast('That file is not a picture we can show.'); };
+    img.src = rd.result;
+  };
+  rd.readAsDataURL(f);
+});
+
+/* ---- ADD VIDEO: one URL box, nothing else; the video seats and plays ---- */
+menu.querySelector('[data-act="video"]').addEventListener('click', function(){
+  closeAllPops(); vidPop.hidden = false;
+  var inp = vidPop.querySelector('.clone-url');
+  inp.value = ''; setTimeout(function(){ inp.focus(); }, 30);
+});
+function commitVideo(){
+  var inp = vidPop.querySelector('.clone-url');
+  var embed = videoEmbed(inp.value.trim());
+  if (!embed){ inp.focus(); toast('That link is not a video we can show — YouTube, Instagram, TikTok, Facebook, or a direct video file.'); return; }
+  vidPop.hidden = true;
+  aimAtCentre();
+  applyVideoSwap(embed);
+  if (storeHolds('vid', current + '-C', embed)){
+    toast('Saved — your video is on the board.');
+    var v = document.querySelector('#slideMain video');
+    if (v && v.play) { var pr = v.play(); if (pr && pr.catch) pr.catch(function(){}); }
+  } else {
+    toast('That video could not be saved. Try again.');
+  }
+}
+vidPop.querySelector('.clone-goball').addEventListener('click', commitVideo);
+vidPop.querySelector('.clone-url').addEventListener('keydown', function(e){ if (e.key === 'Enter'){ e.preventDefault(); commitVideo(); } });
+
+/* ---- EDIT TEXT: the words become editable on the board, Save beside them ---- */
+menu.querySelector('[data-act="text"]').addEventListener('click', function(){
+  closeAllPops();
+  var hosts = ['slideBoardsA','slideBoardsB','slideTextCenter'];
+  var opened = 0, firstTa = null;
+  hosts.forEach(function(id){
+    var host = document.getElementById(id);
+    if (!host || host.hidden) return;
+    host.querySelectorAll('.ib-layer').forEach(function(layer){
+      var body = layer.querySelector('.ib-layer-body');
+      if (!body) return;
+      var ps = body.getElementsByTagName('p');
+      if (!ps.length) return;
+      var p = ps[0];
+      var btn = layer.querySelector('.swap-btn');
+      var slot = btn ? btn.getAttribute('data-slot') : null;
+      if (!slot) return;
+      var key = current + '-' + slot;
+      var cur = (typeof RUNTIME_TXT !== 'undefined' && RUNTIME_TXT[key] !== undefined) ? RUNTIME_TXT[key] : p.textContent;
+      var wrap = document.createElement('div');
+      wrap.className = 'clone-editwrap';
+      var ta = document.createElement('textarea');
+      ta.className = 'clone-textedit'; ta.value = cur;
+      ta.setAttribute('aria-label','Edit these words');
+      var sv = document.createElement('button');
+      sv.type = 'button'; sv.className = 'clone-saveball'; sv.textContent = 'Save';
+      sv.setAttribute('aria-label','Save these words');
+      sv.addEventListener('click', function(ev){
+        ev.stopPropagation();
+        SWAP.mode = 'swap'; SWAP.slot = slot; SWAP.el = null;
+        var text = ta.value;
+        applyTextSwap(text);
+        toast(storeHolds('txt', current + '-' + slot, text) ? 'Saved.' : 'That save did not land — try again.');
+      });
+      wrap.appendChild(ta); wrap.appendChild(sv);
+      p.parentNode.replaceChild(wrap, p);
+      opened++;
+      if (!firstTa) firstTa = ta;
+    });
+  });
+  if (opened && firstTa) firstTa.focus();
+  else toast('This board carries no words — add an image or a video.');
+});
+
+/* ---- the plus + board library: a layout tap seats the board, full stop ---- */
 function makePanel(id, html){
   var d = document.createElement('div');
   d.className = 'innov-pop'; d.id = id; d.hidden = true;
@@ -4836,104 +5074,37 @@ function makePanel(id, html){
 }
 var libPanel = makePanel('cloneLib',
   '<div class="clone-title">Add a board</div>' +
-  '<p class="clone-note">Choose the arrangement. The board is created in the walk \u2014 next after the board you are standing on, or at the board number you name.</p>' +
+  '<p class="clone-note">Choose the arrangement. The board appears in the walk, right after the board you are standing on — and you are standing on it, ready to fill from the little toolbar.</p>' +
   '<div class="clone-rows">' +
   '<button class="naya-btn" type="button" data-layout="thirds">Thirds board</button>' +
   '<button class="naya-btn" type="button" data-layout="tt-left">Two-Thirds Left</button>' +
   '<button class="naya-btn" type="button" data-layout="tt-right">Two-Thirds Right</button>' +
   '<button class="naya-btn" type="button" data-layout="full">Full Board</button>' +
   '</div>' +
-  '<p class="clone-note">Place at board number (optional \u2014 the cover is board 1)</p>' +
-  '<input id="clonePos" class="clone-input" type="number" min="1" step="1" placeholder="Next">' +
   '<button class="naya-btn naya-btn--secondary" type="button" data-close>Close</button>');
-var setPanel = makePanel('cloneSettings',
-  '<div class="clone-title">Page settings</div>' +
-  '<p class="clone-note">Your presenter name stands on the cover, beside the living ball.</p>' +
-  '<input id="cloneAlias" class="clone-input" type="text" maxlength="24" aria-label="Presenter name">' +
-  '<div class="clone-rows"><button class="naya-btn" type="button" id="cloneAliasSave">Save name</button></div>' +
-  '<p class="clone-note">Owner mode shows the board tools. Viewer mode hides them \u2014 the corner square still opens any board full screen.</p>' +
-  '<div class="clone-rows"><button class="naya-btn" type="button" id="cloneModeBtn">Switch to VIEWER</button></div>' +
-  '<p class="clone-note">The mark in the top-right corner of every screen.</p>' +
-  '<div class="clone-rows">' +
-  '<button class="naya-btn naya-btn--secondary" type="button" data-mark="logo">NayaNET logo</button>' +
-  '<button class="naya-btn naya-btn--secondary" type="button" data-mark="naya">A Naya picture</button>' +
-  '<button class="naya-btn naya-btn--secondary" type="button" data-mark="mine">Your own picture</button>' +
-  '</div>' +
-  '<input id="cloneMarkFile" type="file" accept="image/*" hidden>' +
-  '<button class="naya-btn naya-btn--secondary" type="button" data-close>Close</button>');
-
 plus.addEventListener('click', function(){ libPanel.hidden = false; });
 libPanel.querySelectorAll('[data-layout]').forEach(function(b){
   b.addEventListener('click', function(){ createBoard(b.getAttribute('data-layout')); });
 });
 function createBoard(layout){
-  var posEl = document.getElementById('clonePos');
-  var at = current + 1;
-  if (posEl && posEl.value){
-    var n = parseInt(posEl.value, 10);
-    if (!isNaN(n)) at = n - 1;
-  }
-  at = Math.max(0, Math.min(at, GROUPS.length));
+  var at = Math.max(0, Math.min(current + 1, GROUPS.length));
   var ch = starterChapter(layout);
   GROUPS.splice(at, 0, ch);
   TOTAL = GROUPS.length;
   store.added.push({ at: at, chapter: ch }); save();
   libPanel.hidden = true;
   current = at;
-  pendingTool = true;
   show('slide');
   renderSlide();
 }
-ball.addEventListener('click', function(){
-  document.getElementById('cloneAlias').value = store.alias;
-  applyMode();
-  setPanel.hidden = false;
-});
-document.getElementById('cloneAliasSave').addEventListener('click', function(){
-  var v = document.getElementById('cloneAlias').value.trim();
-  store.alias = v ? v : 'NAYA'; save();
-  applyPresenter();
-  setPanel.hidden = true;
-});
-document.getElementById('cloneModeBtn').addEventListener('click', function(){
-  store.mode = store.mode === 'owner' ? 'viewer' : 'owner'; save();
-  applyMode();
-});
-setPanel.querySelectorAll('[data-mark]').forEach(function(b){
-  b.addEventListener('click', function(){
-    var m = b.getAttribute('data-mark');
-    if (m === 'mine'){ document.getElementById('cloneMarkFile').click(); return; }
-    store.mark = m; save(); refreshBar();
-    setPanel.hidden = true;
-  });
-});
-document.getElementById('cloneMarkFile').addEventListener('change', function(){
-  var f = this.files && this.files[0];
-  if (!f) return;
-  var rd = new FileReader();
-  rd.onload = function(){
-    var img = new Image();
-    img.onload = function(){
-      var c = document.createElement('canvas');
-      var s = Math.min(1, 256 / Math.max(img.width, img.height));
-      c.width = Math.max(1, Math.round(img.width * s));
-      c.height = Math.max(1, Math.round(img.height * s));
-      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-      store.markImg = c.toDataURL('image/jpeg', 0.85);
-      store.mark = 'mine'; save(); refreshBar();
-      setPanel.hidden = true;
-    };
-    img.src = rd.result;
-  };
-  rd.readAsDataURL(f);
-  this.value = '';
-});
 
 /* ---- init: owner mode, presenter, corners (cover is on screen at boot) ---- */
 applyMode();
 applyPresenter();
 barForCover();
+syncChrome();
 })();
+
 
 </script>
 </body>
