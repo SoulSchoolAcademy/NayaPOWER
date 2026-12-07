@@ -87,7 +87,7 @@
      (official Canada update, 2026-12-07: the flag belongs in the
      cover — drawn, not an emoji). */
   #homeLine{display:flex;align-items:center;gap:8px}
-  .flagSvg{flex:0 0 auto;width:32px;height:16px;border-radius:3px;
+  .flagSvg{flex:0 0 auto;width:40px;height:20px;border-radius:3px;
     border:1px solid rgba(255,255,255,.35);box-shadow:0 2px 6px rgba(0,0,0,.55)}
   /* VOLUME — 0 TO 10, VISIBLE FROM ARRIVAL (official Canada update,
      2026-12-07). Shawn's ruling: a control you can't see doesn't
@@ -152,6 +152,13 @@
   .pBtn:active{transform:scale(.97)}
   #promptClose{position:absolute;top:10px;right:10px;width:30px;height:30px;padding:0;
     border-radius:50%;font-size:17px;line-height:1}
+  /* On a phone the cover box is 420 tall — shorter than the panel's
+     own content. The panel takes the screen there (still our frame,
+     still opened from the cover), so Copy and Upload stand in reach
+     without scrolling a letterbox. */
+  @media (max-width:520px){
+    #promptPanel{position:fixed;inset:12px;z-index:50}
+  }
   #upStatus{font-size:17px;line-height:1.45;margin-top:10px;min-height:24px}
   #upStatus .ok{color:var(--gold)}
   #customVid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;
