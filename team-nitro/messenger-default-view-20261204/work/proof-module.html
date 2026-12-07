@@ -2571,10 +2571,10 @@ body.hc-connect-off .rail-people{display:none !important}
   
     <button class="lc-iconbtn" id="btn-lists" title="Smart Lists" aria-label="Smart Lists — your lists by category, and search the whole network"><span class="orb sym-orb" style="--s:40px" role="img" aria-label="Smart Lists"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4.5" cy="6" r="1.3" fill="#fff"/><circle cx="4.5" cy="12" r="1.3" fill="#fff"/><circle cx="4.5" cy="18" r="1.3" fill="#fff"/></svg></span></button>
     <button class="lc-iconbtn" id="btn-contacts" title="Active Contacts" aria-label="Active Contacts — people online now and recently"><span class="orb sym-orb" style="--s:40px" role="img" aria-label="Active Contacts"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5S13.9 16 14.5 19"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.7c2.3.2 4.3 1.6 5 4.3"/></svg></span></button>
-    <button class="lc-iconbtn" id="btn-notif" title="Notifications" aria-label="Notifications — who emails you, per person, per list, per area"><span class="orb sym-orb" style="--s:40px" role="img" aria-label="Notifications"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5a6 6 0 0 1 12 0c0 4 1.5 5.5 1.5 5.5h-15S6 13.5 6 9.5"/><path d="M10 19a2.2 2.2 0 0 0 4 0"/></svg></span></button>
+    <button class="lc-iconbtn" id="btn-notif" title="Notifications" aria-label="Notifications — Smart Mail, per person, per list, per conversation"><span class="orb sym-orb" style="--s:40px" role="img" aria-label="Notifications"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5a6 6 0 0 1 12 0c0 4 1.5 5.5 1.5 5.5h-15S6 13.5 6 9.5"/><path d="M10 19a2.2 2.2 0 0 0 4 0"/></svg></span></button>
   </div>
 
-  <div class="lc-dayline"><div class="ib-stamp lc-stamp-plaque"><span class="live-dot" style="background:#c62828;border-radius:50%;display:inline-block"></span><span class="ib-stamp-rel">Friday, December</span><span class="lc-tile" style="--tc:#07925f">4</span><span aria-hidden="true">,</span><span aria-label="2026" style="display:inline-flex;gap:2px"><span class="lc-tile" style="--tc:#c2410c">2</span><span class="lc-tile" style="--tc:#ffffff">0</span><span class="lc-tile" style="--tc:#c2410c">2</span><span class="lc-tile" style="--tc:#3f51b5">6</span></span><span class="lc-time" id="lc-clock">6:45 PM</span></div></div>
+  <div class="lc-dayline"><div class="ib-stamp"><span class="live-dot" aria-hidden="true"></span><span class="ib-stamp-date" id="lc-dateline">Monday, December <span class="ib-dtiles" aria-hidden="true"><span class="ib-dtile d7"><span class="ib-dcap"></span><span class="ib-dnum">7</span></span></span>, <span class="ib-dtiles" aria-hidden="true"><span class="ib-dtile d2"><span class="ib-dcap"></span><span class="ib-dnum">2</span></span><span class="ib-dtile d0"><span class="ib-dcap"></span><span class="ib-dnum">0</span></span><span class="ib-dtile d2"><span class="ib-dcap"></span><span class="ib-dnum">2</span></span><span class="ib-dtile d6"><span class="ib-dcap"></span><span class="ib-dnum">6</span></span></span></span><span class="ib-stamp-time" id="lc-clock">6:45 PM</span></div></div>
 
   <div class="lc-scroll" id="scroll">
    <section class="lc-face on" id="face-dm">
@@ -2596,6 +2596,26 @@ body.hc-connect-off .rail-people{display:none !important}
    <section class="lc-face" id="face-note"><div class="lc-conv"><div class="lc-facehead"><span class="jewel" style="--jc:#d4a017;--jcg:rgba(212,160,23,.72)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></span><h3>Manual Notes</h3></div><div id="note-list"></div></div></section>
   </div>
 
+  <div class="lc-install-overlay" id="install-overlay" role="dialog" aria-modal="true" aria-label="Install this app" style="display:none">
+    <div class="lc-install-card">
+      <span class="orb nb-official" data-letter="N" style="--s:72px"></span>
+      <div class="lc-install-title" id="install-title">Install App — Messenger</div>
+      <p class="lc-install-sub">This app on your home screen — one tap away, with the real N.</p>
+  <div class="lc-installrow" id="install-row">
+    <button class="lc-install" id="install-dm" type="button" aria-label="Install App — Messenger"><span class="orb nb-official" data-letter="N" style="--s:44px"></span><span class="lc-install-lab">Install App — Messenger</span></button>
+    <button class="lc-install" id="install-mail" type="button" aria-label="Install App — Mail" style="display:none"><span class="orb nb-official" data-letter="N" style="--s:44px"></span><span class="lc-install-lab">Install App — Mail</span></button>
+    <p class="lc-install-status" id="install-status" role="status" style="display:none"></p>
+  </div>
+      <button class="lc-install-later" id="install-later" type="button">Not now</button>
+    </div>
+  </div>
+  <nav class="lc-switch" aria-label="One app — Messenger or Mail, two faces">
+    <span class="lc-facetoggle" role="group" aria-label="Messenger or Mail — one app, two faces"><button class="lc-ft on" id="ft-dm" type="button" aria-pressed="true">MESSENGER</button><button class="lc-ft" id="ft-mail" type="button" aria-pressed="false">MAIL</button></span>
+    <button class="lc-mode lc-mode-hidden" data-mode="dm" aria-pressed="true"><span class="orb sym-orb" style="--s:48px;--mc:#8e24aa"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="#fff" stroke-width="2"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12z"/><circle cx="9" cy="12" r="1.2" fill="#fff"/><circle cx="13" cy="12" r="1.2" fill="#fff"/></svg></span><span class="cap">DM</span></button>
+    <button class="lc-mode lc-mode-hidden" data-mode="mail" aria-pressed="false"><span class="orb sym-orb" style="--s:48px;--mc:#0f52ba"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5L12 13l8.5-6.5"/></svg></span><span class="cap">Mail</span></button>
+    
+    
+  </nav>
   <div class="lc-composer" id="composer">
     
     <input type="file" id="lc-file" accept="image/*,video/*" hidden>
@@ -2617,19 +2637,6 @@ body.hc-connect-off .rail-people{display:none !important}
   </div>
 
 
-  <div class="lc-installrow" id="install-row">
-    <button class="lc-install" id="install-dm" type="button" aria-label="Install App — Messenger"><span class="orb nb-official" data-letter="N" style="--s:44px"></span><span class="lc-install-lab">Install App — Messenger</span></button>
-    <button class="lc-install" id="install-mail" type="button" aria-label="Install App — Mail" style="display:none"><span class="orb nb-official" data-letter="N" style="--s:44px"></span><span class="lc-install-lab">Install App — Mail</span></button>
-    <p class="lc-install-status" id="install-status" role="status" style="display:none"></p>
-  </div>
-  <nav class="lc-switch" aria-label="One app — choose DM, Mail, Post or Note">
-    <span class="lc-facetoggle" role="group" aria-label="Messenger or Mail — one app, two faces"><button class="lc-ft on" id="ft-dm" type="button" aria-pressed="true">MESSENGER</button><button class="lc-ft" id="ft-mail" type="button" aria-pressed="false">MAIL</button></span>
-    <button class="lc-mode lc-mode-hidden" data-mode="dm" aria-pressed="true"><span class="orb sym-orb" style="--s:48px;--mc:#8e24aa"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="#fff" stroke-width="2"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12z"/><circle cx="9" cy="12" r="1.2" fill="#fff"/><circle cx="13" cy="12" r="1.2" fill="#fff"/></svg></span><span class="cap">DM</span></button>
-    <button class="lc-mode lc-mode-hidden" data-mode="mail" aria-pressed="false"><span class="orb sym-orb" style="--s:48px;--mc:#0f52ba"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5L12 13l8.5-6.5"/></svg></span><span class="cap">Mail</span></button>
-    <button class="lc-mode" data-mode="post" aria-pressed="false"><span class="orb sym-orb" style="--s:48px;--mc:#07925f"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="1.8" fill="#fff"/><path d="M8.5 15.5a5 5 0 0 1 0-7M15.5 8.5a5 5 0 0 1 0 7M6 18a9.4 9.4 0 0 1 0-12M18 6a9.4 9.4 0 0 1 0 12"/></svg></span><span class="cap">Post</span></button>
-    <button class="lc-mode" data-mode="note" aria-pressed="false"><span class="orb sym-orb" style="--s:48px;--mc:#d4a017"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="#fff" stroke-width="2"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></span><span class="cap">Note</span></button>
-  </nav>
-
   </div>
   <div class="lc-panel" id="panel-contacts" role="dialog" aria-label="Active Contacts">
      <div class="scroll2"><section class="rail-people" aria-label="Connect with Like Minds">
@@ -2647,16 +2654,16 @@ body.hc-connect-off .rail-people{display:none !important}
   <div class="lc-panel" id="panel-notif" role="dialog" aria-label="Notifications">
     <div class="lc-crow"><h2 style="flex:1">Notifications</h2><button class="lc-iconbtn" data-close aria-label="Close — back to the conversation"><span class="orb sym-orb" style="--s:40px"><svg viewBox="0 0 24 24" width="17" height="17" stroke="#fff" stroke-width="2.4" fill="none"><path d="M5 5l14 14M19 5L5 19"/></svg></span></button></div>
     <div class="scroll2 lc-notif">
-      <div class="nl-toggle-row"><div><div class="nt-lab">Notifications for all</div><div class="nt-sub">Every person, list and area below answers to this one switch</div></div><label class="nl-switch"><input type="checkbox" data-nt="all" checked><span class="nl-track"></span><span class="nl-knob"></span></label></div>
+      
       <div class="nl-toggle-row"><div><div class="nt-lab">Wrena</div><div class="nt-sub">Email me when her Smart Mail arrives</div></div><label class="nl-switch"><input type="checkbox" data-nt="person-wrena" checked><span class="nl-track"></span><span class="nl-knob"></span></label></div>
-      <div class="nt-types"><span class="nt-type"><span>Posts</span><label class="nl-switch nl-mini"><input type="checkbox" data-nt="person-wrena-posts" checked><span class="nl-track"></span><span class="nl-knob"></span></label></span><span class="nt-type"><span>Likes</span><label class="nl-switch nl-mini"><input type="checkbox" data-nt="person-wrena-likes" checked><span class="nl-track"></span><span class="nl-knob"></span></label></span><span class="nt-type"><span>Shares</span><label class="nl-switch nl-mini"><input type="checkbox" data-nt="person-wrena-shares"><span class="nl-track"></span><span class="nl-knob"></span></label></span></div>
+      
       <div class="nl-toggle-row"><div><div class="nt-lab">Family — Smart List</div><div class="nt-sub">Email me when Smart Mail arrives from anyone in this list</div></div><label class="nl-switch"><input type="checkbox" data-nt="list-family" checked><span class="nl-track"></span><span class="nl-knob"></span></label></div>
-      <div class="nt-types"><span class="nt-type"><span>Posts</span><label class="nl-switch nl-mini"><input type="checkbox" data-nt="list-family-posts" checked><span class="nl-track"></span><span class="nl-knob"></span></label></span><span class="nt-type"><span>Likes</span><label class="nl-switch nl-mini"><input type="checkbox" data-nt="list-family-likes"><span class="nl-track"></span><span class="nl-knob"></span></label></span><span class="nt-type"><span>Shares</span><label class="nl-switch nl-mini"><input type="checkbox" data-nt="list-family-shares" checked><span class="nl-track"></span><span class="nl-knob"></span></label></span></div>
+      
       <div class="nl-toggle-row"><div><div class="nt-lab">This conversation — Naya</div><div class="nt-sub">Email me about this conversation</div></div><label class="nl-switch"><input type="checkbox" data-nt="conv-naya"><span class="nl-track"></span><span class="nl-knob"></span></label></div>
-      <div class="nl-toggle-row"><div><div class="nt-lab">Personal — activity (Settings)</div><div class="nt-sub">Mail · DM · posts · likes · shares in my Personal area</div><input class="nt-email" type="email" data-ne="area-personal" placeholder="Email for Personal notifications" aria-label="Email for Personal notifications"></div><label class="nl-switch"><input type="checkbox" data-nt="area-personal" checked><span class="nl-track"></span><span class="nl-knob"></span></label></div>
-      <div class="nl-toggle-row"><div><div class="nt-lab">Business — activity (Settings)</div><div class="nt-sub">Mail · DM · posts · likes · shares in my Business area</div><input class="nt-email" type="email" data-ne="area-business" placeholder="Email for Business notifications" aria-label="Email for Business notifications"></div><label class="nl-switch"><input type="checkbox" data-nt="area-business"><span class="nl-track"></span><span class="nl-knob"></span></label></div>
-      <div class="nl-toggle-row"><div><div class="nt-lab">World — activity (Settings)</div><div class="nt-sub">Mail · DM · posts · likes · shares in my World area</div><input class="nt-email" type="email" data-ne="area-world" placeholder="Email for World notifications" aria-label="Email for World notifications"></div><label class="nl-switch"><input type="checkbox" data-nt="area-world"><span class="nl-track"></span><span class="nl-knob"></span></label></div>
-      <p class="nt-mail">Notifications go to the email you entered — here, and in Settings, under Notifications.</p>
+      
+      
+      
+      
     </div>
   </div>
   <div class="lc-panel" id="panel-emoji" role="dialog" aria-label="Emoji — the jewel set">
@@ -2800,7 +2807,7 @@ function msgBoard(who, text, c, withHead, arrive, crownHere, delay){
   var b=document.createElement('div'); b.className='gboard-rboard lc-msg'+(arrive?' arrive':'');
   b.style.setProperty('--dc',c); b.style.setProperty('--rim-delay',(delay||0)+'s');
   b.innerHTML=(withHead?'<div class="gboard-head"><span class="jewel" style="--jc:'+c+';--jcg:'+c+'"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2.2-2.9A8 8 0 1 1 21 12z"/></svg></span><h3>'+p.alias+'</h3></div>':'')+
-   '<div class="gboard-body"><div class="elevated-stack"><div class="elevated-card"><span class="jewel" style="--jc:'+c+';--jcg:'+c+'"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2.2-2.9A8 8 0 1 1 21 12z"/></svg></span>'+(crownHere&&crownSrc?mediaHTML(crownKind,crownSrc,crownRatio):'')+'<p>'+jewelize(text)+'</p></div></div></div>';
+   '<div class="gboard-body"><div class="elevated-stack"><div class="elevated-card"><span class="jewel" style="--jc:'+c+';--jcg:'+c+'"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2.2-2.9A8 8 0 1 1 21 12z"/></svg></span>'+'<p>'+jewelize(text)+'</p></div>'+(crownHere&&crownSrc?mediaHTML(crownKind,crownSrc,crownRatio):'')+'</div></div>';
   return b;
 }
 /* One sent object = one group: the sender's orb once, then one board per written block,
@@ -2840,7 +2847,8 @@ function rgbOf(hex){ var n=parseInt(hex.slice(1),16); return ((n>>16)&255)+','+(
 /* The media crown, in the landed boards' own media string: full board width,
    aspect-true — 16:9 landscape or 9:16 vertical. */
 function mediaHTML(kind,src,ratio){ var inner = kind==='video' ? '<video src="'+src+'" controls playsinline></video>' : '<img src="'+src+'" alt="">'; return '<div class="lc-media" style="aspect-ratio:'+(ratio==='9:16'?'9 / 16':'16 / 9')+'">'+inner+'</div>'; }
-function seatCrown(){ var old=document.getElementById('lc-crowncard'); if(old) old.remove(); if(!crown||!crownSrc) return; var first=blocksEl.querySelector('.lc-block .elevated-stack'); if(!first) return; var card=document.createElement('div'); card.className='elevated-card lc-sp-imgcard lc-crowncard'; card.id='lc-crowncard'; card.innerHTML=mediaHTML(crownKind,crownSrc,crownRatio)+'<button type="button" class="lc-block-x lc-crown-x" aria-label="Remove media"><span class="orb sym-orb" style="--s:30px"><svg viewBox="0 0 24 24" width="14" height="14" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></span></button>'; card.querySelector('.lc-crown-x').addEventListener('click',function(){ clearCrown(); }); first.insertBefore(card, first.firstChild); }
+var crownBlock=null;
+function seatCrown(){ if(!crown||!crownSrc) return; var target=(crownBlock&&crownBlock.isConnected)?crownBlock:null; var first=target?target.querySelector('.elevated-stack'):blocksEl.querySelector('.lc-block .elevated-stack'); if(!first) return; var oldIn=first.querySelector('.lc-crowncard'); if(oldIn) oldIn.remove(); var isComposer=(!target||target.classList.contains('lc-block')); if(isComposer){ var oc=document.getElementById('lc-crowncard'); if(oc) oc.remove(); } var card=document.createElement('div'); card.className='elevated-card lc-sp-imgcard lc-crowncard'; if(isComposer) card.id='lc-crowncard'; card.innerHTML=mediaHTML(crownKind,crownSrc,crownRatio)+'<button type="button" class="lc-block-x lc-crown-x" aria-label="Remove media"><span class="orb sym-orb" style="--s:30px"><svg viewBox="0 0 24 24" width="14" height="14" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></span></button>'; card.querySelector('.lc-crown-x').addEventListener('click',function(){ if(card.id==='lc-crowncard'){ clearCrown(); } else { crown=false; crownSrc=null; crownKind='image'; crownRatio='16:9'; card.remove(); } }); first.appendChild(card); }
 function clearCrown(){ crown=false; crownSrc=null; crownKind='image'; crownRatio='16:9'; var c=document.getElementById('lc-crowncard'); if(c) c.remove(); }
 function refreshBlockHeads(){ Array.prototype.forEach.call(blocksEl.children,function(d,i){ var s2=blockSec(i); d.style.setProperty('--c',s2[1]); d.style.setProperty('--fc',s2[1]); d.style.setProperty('--fcg','rgba('+rgbOf(s2[1])+',.5)'); var h=d.querySelector('.lc-block-sec'); if(h) h.textContent=blockLabel(i); d.querySelectorAll('.jewel').forEach(function(j){ j.style.setProperty('--jc',s2[1]); j.style.setProperty('--jcg',s2[1]); }); var card=d.querySelector('.elevated-card'); if(card){ card.style.setProperty('--ec',s2[1]); card.style.setProperty('--ecg','rgba('+rgbOf(s2[1])+',.72)'); } }); seatCrown(); }
 function addBlock(text){
@@ -2849,6 +2857,14 @@ function addBlock(text){
   d.style.setProperty('--c',s[1]); d.style.setProperty('--fc',s[1]); d.style.setProperty('--fcg','rgba('+rgbOf(s[1])+',.5)');
   d.innerHTML='<div class="gboard-head"><span class="jewel" style="--jc:'+s[1]+';--jcg:'+s[1]+'" aria-hidden="true"></span><h3 class="lc-block-sec">'+blockLabel(i)+'</h3></div><div class="gboard-body"><div class="elevated-stack"><div class="elevated-card" style="width:100%;--ec:'+s[1]+';--ecg:rgba('+rgbOf(s[1])+',.72)"><span class="jewel" style="--jc:'+s[1]+';--jcg:'+s[1]+'" aria-hidden="true"></span><textarea rows="1" placeholder="'+(PLACE[dest]||'Write…')+'" aria-label="Message block">'+(text?esc(text):'')+'</textarea></div></div></div><button type="button" class="lc-block-x" aria-label="Remove this block"><span class="orb sym-orb" style="--s:30px"><svg viewBox="0 0 24 24" width="14" height="14" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></span></button>';
   blocksEl.appendChild(d);
+  var addRow=document.createElement('div'); addRow.className='lc-addrow';
+  addRow.innerHTML='<button type="button" class="lc-iconbtn" data-add-img aria-label="Add image to this message"><span class="orb sym-orb" style="--s:30px"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l5.5-5 3.5 3.5L17 12l3 3.5"/></svg></span><span class="lc-addlab">Image</span></button>'
+  +'<button type="button" class="lc-iconbtn" data-add-vid aria-label="Add video to this message"><span class="orb sym-orb" style="--s:30px"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg></span><span class="lc-addlab">Video</span></button>'
+  +'<button type="button" class="lc-iconbtn" data-add-txt aria-label="Add a text block under this message"><span class="orb sym-orb" style="--s:30px"><svg viewBox="0 0 24 24" width="14" height="14" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg></span><span class="lc-addlab">Text block</span></button>';
+  d.appendChild(addRow);
+  addRow.querySelector('[data-add-img]').addEventListener('click',function(){ crownBlock=d; document.getElementById('lc-file').click(); });
+  addRow.querySelector('[data-add-vid]').addEventListener('click',function(){ crownBlock=d; document.getElementById('lc-file').click(); });
+  addRow.querySelector('[data-add-txt]').addEventListener('click',function(){ var t2=addBlock(''); t2.focus(); });
   d.querySelector('.lc-block-x').addEventListener('click',function(){ if(blocksEl.children.length>1){ d.remove(); } else { var t0=d.querySelector('textarea'); t0.value=''; t0.style.height='auto'; t0.focus(); } placeCtl(); refreshBlockHeads(); syncSend(); renderRailCounts(); });
   placeCtl();
   var ta=d.querySelector('textarea');
@@ -2921,8 +2937,12 @@ function setDest(d){ dest=d; }
     startRec(); live=true; orb.classList.add('surging'); btn.setAttribute('aria-label','Listening — tap to stop'); say('Listening — your words write themselves as you speak.');
   });
 })();
-/* ---- the day line clock: live time, green ---- */
-(function(){ function tick(){ var el=document.getElementById('lc-clock'); if(!el) return; var d=new Date(); var h=d.getHours()%12||12; var T=function(n,c){ return String(n).split('').map(function(x){ return '<span class="lc-tile" style="--tc:'+c+'">'+x+'</span>'; }).join(''); }; el.innerHTML=T(h,'#d4a017')+'<span style="color:#d4a017">:</span>'+T(String(d.getMinutes()).padStart(2,'0'),'#d4a017')+'<span style="color:#d4a017"> '+(d.getHours()>=12?'PM':'AM')+'</span>'; } tick(); setInterval(tick,20000); })();
+/* ---- the day line: the Hub's own date, taken as-is — live date in digit
+   tiles + live time (Shawn's ruling: day/time dynamic and accurate) ---- */
+(function(){ var DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']; var MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December']; var lastDay='';
+ function tiles(n){ return '<span class="ib-dtiles" aria-hidden="true">'+String(n).split('').map(function(x){ return '<span class="ib-dtile d'+x+'"><span class="ib-dcap"></span><span class="ib-dnum">'+x+'</span></span>'; }).join('')+'</span>'; }
+ function tick(){ var d=new Date(); var el=document.getElementById('lc-clock'); if(el){ var h=d.getHours()%12||12; el.textContent=h+':'+String(d.getMinutes()).padStart(2,'0')+' '+(d.getHours()>=12?'PM':'AM'); } var dl=document.getElementById('lc-dateline'); var key=d.getFullYear()+'-'+d.getMonth()+'-'+d.getDate(); if(dl && key!==lastDay){ lastDay=key; dl.innerHTML=DAYS[d.getDay()]+', '+MONTHS[d.getMonth()]+' '+tiles(d.getDate())+', '+tiles(d.getFullYear()); } }
+ tick(); setInterval(tick,20000); })();
 /* ---- read-back faces ---- */
 function rb(listId, items, emptyMsg, fmt){ var el=document.getElementById(listId); if(!items.length){ el.innerHTML='<p class="lc-empty">'+emptyMsg+'</p>'; return; }
   el.innerHTML=items.map(fmt).join(''); }
@@ -3070,7 +3090,7 @@ function pcCardWithConnect(p, live){
      (data-pc-orb) is the about path. NO CONNECT in the row (standing law, unchanged). */
   var pct=(typeof p.pct==='number')?p.pct:null;
   var pctHtml=(pct===null)?'':'<div class="pct-block" role="img" aria-label="'+pct+' percent">'+pcPctBlock(pct)+'</div>';
-  var acts=[['chat','\u270e','#0f52ba','DM'],['mail','\u2709','#d4a017','Mail'],['audio','\u266a','#07925f','Audio'],['video','\u25b6','#8e24aa','Video']];
+  var acts=[['chat','\u270e','#0f52ba','DM'],['mail','\u2709','#d4a017','Mail'],['audio','\u266a','#07925f','Audio'],['video','\u25b6','#8e24aa','Call']];
   var jewelCol={chat:['#0f52ba','rgba(15,82,186,.72)','<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2.2-2.9A8 8 0 1 1 21 12z"/></svg>'],mail:['#d4a017','rgba(212,160,23,.72)','<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="M3.5 8l8.5 6 8.5-6"/></svg>'],audio:['#07925f','rgba(7,146,95,.72)','<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="#fff" stroke="none"/><path d="M15.5 9.2a4 4 0 0 1 0 5.6M18.2 6.8a7.6 7.6 0 0 1 0 10.4"/></svg>'],video:['#5e166e','rgba(94,22,110,.72)','<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 5.8v12.4L18.5 12z" fill="#fff" stroke="none"/></svg>']};
   var _actsBtns='';
   for(var i=0;i<acts.length;i++){
@@ -3109,7 +3129,7 @@ document.getElementById('panel-contacts').addEventListener('click',function(e){
   if(act){ var card=act.closest('[data-pc-alias]'); if(!card) return; var id=card.getAttribute('data-pc-alias'); var kind=act.getAttribute('data-pc-act');
     if(kind==='chat'){ openConversation(id); }
     else if(kind==='mail'){ addr=id; addrName=PEOPLE[id].alias; var ai=document.getElementById('addr-in'); if(ai) ai.value=PEOPLE[id].alias; openPanel(null); setMode('mail'); }
-    else { var st=document.querySelector('[data-pc-profile-call-status]'); if(st) st.textContent = kind==='audio' ? "Audio calls aren't here yet \u2014 they arrive with Smart Meet. Message them for now." : "Video calls aren't here yet \u2014 they arrive with Smart Meet. Message them for now."; }
+    else { var st=document.querySelector('[data-pc-profile-call-status]'); if(st) st.textContent = kind==='audio' ? "Audio calls aren't here yet \u2014 they arrive with Smart Meet. Message them for now." : "Calls aren't here yet \u2014 they arrive with Smart Meet. Message them for now."; }
     return; }
   var orb=e.target.closest('[data-pc-orb]');
   if(orb){ openCard(orb.getAttribute('data-pc-orb')); }
@@ -3139,7 +3159,8 @@ function openCard(id){ var p=PEOPLE[id]; var el=document.getElementById('card-bo
    '<button class="lc-iconbtn" data-card-act="dm" aria-label="Message"><span class="orb sym-orb" style="--s:60px"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="2"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12z"/></svg></span></button>'+
    '<button class="lc-iconbtn" data-card-act="mail" aria-label="Mail"><span class="orb sym-orb" style="--s:60px"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5L12 13l8.5-6.5"/></svg></span></button>'+
    '<button class="lc-iconbtn" data-card-act="audio" aria-label="Audio call"><span class="orb sym-orb" style="--s:60px"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="2"><path d="M4 10v4h3l5 4V6l-5 4H4z"/><path d="M15 9a4.5 4.5 0 0 1 0 6M17.5 6.5a8 8 0 0 1 0 11"/></svg></span></button>'+
-   '<button class="lc-iconbtn" data-card-act="video" aria-label="Video call"><span class="orb sym-orb" style="--s:60px"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="6" width="12" height="12" rx="2"/><path d="M15 10.5l6-3.5v10l-6-3.5"/></svg></span></button></div>'+
+   '<button class="lc-iconbtn" data-card-act="video" aria-label="Call"><span class="orb sym-orb" style="--s:60px"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="6" width="12" height="12" rx="2"/><path d="M15 10.5l6-3.5v10l-6-3.5"/></svg></span></button></div>'+
+   '<p class="hub-people-status" id="card-call-status" role="status"></p>'+
    '<div class="lc-notes"><p class="lab" style="font-size:19px">My Notes — private, about '+p.alias+'</p><textarea id="pnote-text" placeholder="Take a note on '+p.alias+'…" aria-label="My note on this person"></textarea>'+
    '<div style="margin-top:8px"><button class="lc-pill" id="pnote-save" style="--pc:#7d00e6;--pcg:rgba(125,0,230,.4)">SAVE NOTE</button></div><div id="pnote-list"></div></div>';
   openPanel('panel-card'); wireOrbs(el);
@@ -3147,7 +3168,7 @@ function openCard(id){ var p=PEOPLE[id]; var el=document.getElementById('card-bo
   renderNotes();
   var sv=document.getElementById('pnote-save'); if(sv) sv.addEventListener('click',function(){ var t=document.getElementById('pnote-text').value.trim(); if(!t) return; var ns=pnotes(id); ns.unshift({day:'Friday, December 4',text:t}); try{ localStorage.setItem('lc-pnotes-'+id, JSON.stringify(ns)); }catch(e){} renderNotes(); });
   var cn=document.getElementById('card-connect'); if(cn) cn.addEventListener('click',function(){ p.connected=true; cn.outerHTML='<p style="font-size:17px;color:#2fe89a">Connected ✓</p>'; });
-  el.querySelectorAll('[data-card-act]').forEach(function(b){ b.addEventListener('click',function(){ var act=b.getAttribute('data-card-act'); openPanel(null); if(act==='dm'){ setMode('dm'); } if(act==='mail'){ addr=id; addrName=PEOPLE[id].alias; var ai=document.getElementById('addr-in'); if(ai) ai.value=PEOPLE[id].alias; setMode('mail'); } }); });
+  el.querySelectorAll('[data-card-act]').forEach(function(b){ b.addEventListener('click',function(){ var act=b.getAttribute('data-card-act'); if(act==='audio'||act==='video'){ var cs=document.getElementById('card-call-status'); if(cs) cs.textContent = act==='audio' ? "Audio calls aren't here yet \u2014 they arrive with Smart Meet. Message them for now." : "Calls aren't here yet \u2014 they arrive with Smart Meet. Message them for now."; return; } openPanel(null); if(act==='dm'){ setMode('dm'); } if(act==='mail'){ addr=id; addrName=PEOPLE[id].alias; var ai=document.getElementById('addr-in'); if(ai) ai.value=PEOPLE[id].alias; setMode('mail'); } }); });
 }
 /* ---- the send-time destination sheet ---- */
 function openDestSheet(kind){ sheetFor=kind; var post = kind==='post';
@@ -3222,6 +3243,35 @@ wireCards(document);
    On the DM face, park the conversation at its newest board, clear of the composer. */
 var __fh=(location.hash||'').match(/face=(post|note|mail)/);
 if(__fh){ setMode(__fh[1]); } else { var __bl=document.getElementById('btn-later'); if(__bl) __bl.style.display='none'; var __sc=document.getElementById('scroll'); if(__sc) __sc.scrollTop=__sc.scrollHeight; }
+/* ═══ EYE-FIX1 item 1 — THE ONE ADD SYSTEM ON EVERY LANDED MESSAGE BOX ═══
+   Every .lc-msg board (DM boards, Smart Mail blocks, landed posts) carries
+   the composer's own add row — the same markup (extracted verbatim from
+   addBlock's addRow.innerHTML at build time), the same wiring: Image/Video
+   set crownBlock to THIS box and open the shared #lc-file input (the
+   FileReader/crown path then seats the media below this box's block via
+   seatCrown); Text block calls the app's own addBlock(). This helper lives
+   INSIDE the app IIFE so crownBlock / addBlock / wireOrbs are the app's own
+   closure bindings — the same system, not a second path. stopPropagation
+   keeps a control tap from also firing the mail list's mark-read handler. */
+var LC_ADD_HTML = '<button type="button" class="lc-iconbtn" data-add-img aria-label="Add image to this message"><span class="orb sym-orb" style="--s:30px"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l5.5-5 3.5 3.5L17 12l3 3.5"/></svg></span><span class="lc-addlab">Image</span></button><button type="button" class="lc-iconbtn" data-add-vid aria-label="Add video to this message"><span class="orb sym-orb" style="--s:30px"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg></span><span class="lc-addlab">Video</span></button><button type="button" class="lc-iconbtn" data-add-txt aria-label="Add a text block under this message"><span class="orb sym-orb" style="--s:30px"><svg viewBox="0 0 24 24" width="14" height="14" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg></span><span class="lc-addlab">Text block</span></button>';
+function wireLandedBox(box){
+  if(!box || box.classList.contains('lc-block')) return;
+  if(box.querySelector('.lc-addrow')) return;
+  var addRow=document.createElement('div'); addRow.className='lc-addrow'; addRow.innerHTML=LC_ADD_HTML;
+  var host=box.querySelector('.gboard-body')||box; host.appendChild(addRow);
+  addRow.querySelector('[data-add-img]').addEventListener('click',function(e){ e.stopPropagation(); crownBlock=box; document.getElementById('lc-file').click(); });
+  addRow.querySelector('[data-add-vid]').addEventListener('click',function(e){ e.stopPropagation(); crownBlock=box; document.getElementById('lc-file').click(); });
+  addRow.querySelector('[data-add-txt]').addEventListener('click',function(e){ e.stopPropagation(); var t2=addBlock(''); t2.focus(); });
+  wireOrbs(addRow);
+}
+function wireLandedAll(root){ if(!root||!root.querySelectorAll) return; root.querySelectorAll('.lc-msg').forEach(wireLandedBox); }
+wireLandedAll(document);
+var lcAddMo=new MutationObserver(function(muts){ muts.forEach(function(m){ m.addedNodes.forEach(function(n){
+  if(n.nodeType!==1) return;
+  if(n.classList&&n.classList.contains('lc-msg')) wireLandedBox(n);
+  wireLandedAll(n);
+}); }); });
+lcAddMo.observe(document.body,{childList:true,subtree:true});
 })();
 </script>
 <style id="lc-final-css">
@@ -3243,6 +3293,14 @@ if(__fh){ setMode(__fh[1]); } else { var __bl=document.getElementById('btn-later
 .lc-app .lc-install:active{transform:translateY(1px) scale(.985)}
 .lc-app .lc-install-lab{font-family:"Marcellus",Georgia,serif;font-size:19px;color:#fff;letter-spacing:.03em;white-space:nowrap}
 .lc-app .lc-install-status{font-size:17px;color:#fff;text-align:center;margin:0}
+/* Install pop-up — the Hub's model in the app's own frame (Shawn 2026-12-06):
+   it pops up until installed; once installed it never pops up again. */
+.lc-app .lc-install-overlay{position:fixed;inset:0;z-index:3000;display:none;align-items:center;justify-content:center;padding:22px;background:rgba(3,3,6,.72);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);opacity:0;transition:opacity .26s ease}
+.lc-app .lc-install-overlay.show{opacity:1}
+.lc-app .lc-install-card{width:min(430px,100%);text-align:center;color:#fff;background:linear-gradient(180deg,#1b1c22,#060708);border:1.5px solid rgba(255,255,255,.20);border-radius:26px;padding:28px 22px 20px;box-shadow:0 30px 60px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.25);display:flex;flex-direction:column;align-items:center;gap:12px}
+.lc-app .lc-install-title{font-family:"Marcellus",Georgia,serif;font-size:25px;letter-spacing:.03em;color:#fff}
+.lc-app .lc-install-sub{font-size:17px;line-height:1.45;color:#fff;margin:0}
+.lc-app .lc-install-later{background:none;border:0;color:#fff;font-family:inherit;font-size:17px;padding:8px 14px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .lc-app #dict-status{font-size:17px;color:#2fe89a;margin:8px 2px 0}
 /* notifications — the harvested nl-switch (Lego library), emerald adaptation as seated in the Anatomy */
 .lc-app .lc-notif .nl-toggle-row{display:flex;align-items:center;justify-content:space-between;gap:14px;background:linear-gradient(180deg,#1d1e24,#101116);border:1px solid rgba(255,255,255,.20);border-radius:18px;box-shadow:0 12px 24px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.22);padding:14px 16px;margin:0 0 10px}
@@ -3277,6 +3335,7 @@ if(__fh){ setMode(__fh[1]); } else { var __bl=document.getElementById('btn-later
     if(idm) idm.style.display = m==='dm' ? '' : 'none';
     if(im) im.style.display = m==='mail' ? '' : 'none';
     if(row) row.style.display = (m==='dm'||m==='mail') ? '' : 'none';
+    var it=document.getElementById('install-title'); if(it) it.textContent = 'Install App — ' + (m==='dm' ? 'Messenger' : 'Mail');
     var cats=document.getElementById('btn-cats');
     if(cats) cats.style.display = m==='dm' ? 'none' : '';
     if(m==='dm'){ var pc=document.getElementById('panel-cats'); if(pc) pc.classList.remove('on'); }
@@ -3286,14 +3345,31 @@ if(__fh){ setMode(__fh[1]); } else { var __bl=document.getElementById('btn-later
   var mo=new MutationObserver(function(){ sync(); });
   document.querySelectorAll('.lc-mode').forEach(function(b){ mo.observe(b,{attributes:true,attributeFilter:['aria-pressed']}); });
   sync(); setTimeout(sync,300);
-  /* install — one click where the platform offers it; honest in-board words where it cannot */
+  /* install — the Hub's pop-up model (Shawn 2026-12-06): a pop-up in our own
+     frame; it pops up until installed, one click installs, once installed it
+     never pops up again. A dismiss is a decision — it never auto-asks again
+     on this device. Nothing about install sits on the page itself. */
   var deferred=null;
-  window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); deferred=e; });
+  window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); deferred=e; maybeAutoInstall(); });
+  var INST_KEY='lc-installed-v1', DISM_KEY='lc-install-dismissed-v1', installShown=false;
+  function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  function lsSet(k){ try{ localStorage.setItem(k,'1'); }catch(e){} }
+  function isInstalled(){ if(window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) return true; return lsGet(INST_KEY)==='1'; }
+  if(isInstalled()) lsSet(INST_KEY);
+  function showInstall(){ var o=document.getElementById('install-overlay'); if(!o || isInstalled()) return; installShown=true; o.style.display='flex'; requestAnimationFrame(function(){ o.classList.add('show'); }); }
+  function closeInstall(){ var o=document.getElementById('install-overlay'); if(!o) return; o.classList.remove('show'); setTimeout(function(){ o.style.display='none'; },260); }
+  function maybeAutoInstall(){ if(installShown || isInstalled() || lsGet(DISM_KEY)==='1') return; showInstall(); }
+  var iov=document.getElementById('install-overlay');
+  if(iov){ iov.addEventListener('click',function(e){ if(e.target===iov) closeInstall(); }); }
+  var ilt=document.getElementById('install-later');
+  if(ilt){ ilt.addEventListener('click',function(){ lsSet(DISM_KEY); closeInstall(); }); }
+  window.addEventListener('appinstalled',function(){ lsSet(INST_KEY); closeInstall(); });
+  setTimeout(maybeAutoInstall,900);
   function myOpen(id){ document.querySelectorAll('.lc-panel').forEach(function(p){ p.classList.remove('on'); }); if(id) document.getElementById(id).classList.add('on'); }
   function installStatus(msg){ var el=document.getElementById('install-status'); if(el){ el.textContent=msg||''; el.style.display=msg?'block':'none'; } }
   function doInstall(face){
-    if(window.matchMedia && window.matchMedia('(display-mode: standalone)').matches){ installStatus('Already installed — it lives on your home screen with the real N.'); return; }
-    if(deferred){ deferred.prompt(); deferred.userChoice.then(function(c){ installStatus(c&&c.outcome==='accepted' ? ('Installed — '+face+' is on your home screen.') : 'Not installed — the button stays here whenever you want it.'); deferred=null; }); }
+    if(window.matchMedia && window.matchMedia('(display-mode: standalone)').matches){ lsSet(INST_KEY); installStatus('Already installed — it lives on your home screen with the real N.'); return; }
+    if(deferred){ deferred.prompt(); deferred.userChoice.then(function(c){ if(c&&c.outcome==='accepted'){ lsSet(INST_KEY); installStatus('Installed — '+face+' is on your home screen.'); setTimeout(closeInstall,900); } else { installStatus('Not installed — no change was made.'); } deferred=null; }); }
     else { installStatus('On this device: open your browser menu and choose “Add to Home Screen” — '+face+' installs with the real N.'); }
   }
   var idm=document.getElementById('install-dm'); if(idm) idm.addEventListener('click',function(){ doInstall('Messenger'); });
@@ -3325,3 +3401,642 @@ if(__fh){ setMode(__fh[1]); } else { var __bl=document.getElementById('btn-later
 })();
 </script>
 </body></html>
+<style id="eye-fix-20261206">
+/* ═══ EYE-FIX 2026-12-06 (Shawn's eye) ═══
+   C1 THE REAL N — the Official_N nb-official construction, byte-for-byte
+   from Official_N.html (sha ba7dbf6f…), seated LAST so the app's divergent
+   overrides cannot repaint it. The rules between the markers are the
+   extracted source text, unedited. */
+/* ── OFFICIAL-N-EXTRACT-BEGIN ── */
+
+
+      /* ==== OFFICIAL v3 deltas — Shawn 2026-11-29 ~14:02 MST. On TOP of the harvested object. ==== */
+      /* (1) MORE OBSIDIAN BLACK, LESS LIGHT — the core gradient itself is darkened
+             (was --core-hi #3d3a4a / --core-mid #100e16 / --core-lo #030304, aluminum variant);
+             the harvested marble photo is darkened AND desaturated so the purple veins
+             go quiet instead of shouting; the white outer glow on .core is cut ~2/3. */
+      .orb.nb-official{ --core-hi:#141218; --core-mid:#08070c; --core-lo:#020203; --glow:rgba(220,225,235,.14); }
+
+      .orb.nb-official .core{
+        box-shadow:
+          inset 0 4px 10px rgba(0,0,0,.72),
+          inset 0 -8px 16px rgba(255,255,255,.05),
+          inset 3px 0 8px rgba(0,0,0,.45),
+          inset -3px 0 8px rgba(0,0,0,.35),
+          0 0 0 1px rgba(0,0,0,.75),
+          0 0 8px -4px rgba(255,255,255,.12);
+      }
+
+      .orb.nb-official .marble{ filter:brightness(.78) saturate(.50) contrast(1.04); }
+
+      /* (2) LESS PURPLE, LESS GLOWING LIGHT — the under-pool was white-silver in the file,
+             purple .42 in v2. v3: a faint cool-silver pool, no purple at all on the N.
+             The white flow comets around the rim are dimmed to .35 so the light is quiet. */
+      .orb.nb-official .under{
+        background:radial-gradient(ellipse, rgba(200,208,224,.14) 0%, rgba(160,168,190,.06) 46%, transparent 68%);
+        animation:none; opacity:.55;
+      }
+
+      .orb.nb-official .ring-outer{ opacity:.35; }
+
+      .orb.nb-official .glyph{ filter:drop-shadow(0 0 2px rgba(255,255,255,.12)) drop-shadow(0 2px 3px rgba(0,0,0,.6)); }
+
+      /* (3) LESS SHADOWING — the ball's own drop shadow is pulled in tight and lighter
+             (was 0 s*.10 / s*.16 blur, alpha .62 + a second 2px/3px .5 shadow). */
+      .orb.nb-official{
+        filter:drop-shadow(0 calc(var(--s)*.05) calc(var(--s)*.08) rgba(0,0,0,.38)) drop-shadow(0 1px 2px rgba(0,0,0,.35));
+      }
+
+      /* (4) ETCHED-IN LETTER, DEEPER CUT — v3 face (darker mid-steel, reads sunk);
+             D1 (checker GOES BACK): groove offset .026em -> .042em, harder edge (blur .8px -> .5px),
+             groove black .95 -> 1.0; top bevel -.012em -> -.020em, full white; stepped mid-shadows
+             .014em/.032em -> .022em/.050em; foot shadow .048em/.05em/.85 -> .075em/.06em/.95.
+             Letter stays .54em (bigger than harvested .50em) so it reads at 48px and 32px. */
+      .orb.nb-official .n-letter{
+        position:relative; z-index:1;
+        font-size:calc(var(--s) * .54);
+        background:
+          repeating-linear-gradient(180deg, rgba(255,255,255,.18) 0px, rgba(255,255,255,0) 1px, rgba(20,22,28,.14) 1.5px, rgba(20,22,28,0) 2.5px),
+          linear-gradient(112deg, transparent 30%, rgba(255,255,255,.50) 46%, rgba(255,255,255,.08) 58%, transparent 74%),
+          linear-gradient(158deg,#e8eaed 4%,#c2c6cd 26%,#83888f 44%,#4c5058 56%,#b7bbc2 72%,#dfe2e6 84%,#767b84 100%);
+        -webkit-background-clip:text; background-clip:text; color:transparent;
+        filter:
+          drop-shadow(0 -.020em 0 rgba(255,255,255,1))
+          drop-shadow(0 .022em 0 #a9adb5)
+          drop-shadow(0 .050em 0 #54585f)
+          drop-shadow(0 .075em .06em rgba(0,0,0,.95));
+      }
+
+      .orb.nb-official .glyph::before{
+        content:"N"; position:absolute; inset:0; z-index:0;
+        display:grid; place-items:center; pointer-events:none;
+        font-family:"Marcellus", Georgia, serif; font-weight:400; line-height:1;
+        font-size:calc(var(--s) * .54); color:rgba(0,0,0,1);
+        transform:translateY(.042em); filter:blur(.5px);
+      }
+
+      /* (6) CHECKERED RING — BLACK ALUMINUM, REAL. The harvested checker is bright
+             silver/white (#eef0f3 light facets) and reads like a graphic. v3 re-machines it:
+             light facets are brushed aluminum (#c9ccd2, darker, grain kept), dark facets are
+             near-black (#0b0b0e), the travelling metallic sweep is darkened, the white diamond
+             facets at the joints are dimmed (.35) so the ring reads as one solid black-metal
+             object with machined checks — not a bright pattern laid on top. */
+      .orb.nb-official .rim{
+        background:
+          repeating-conic-gradient(from 0deg, #c9ccd2 0deg 5deg, #0b0b0e 5deg 10deg),
+          repeating-conic-gradient(from 0deg, rgba(255,255,255,.14) 0deg 1deg, rgba(0,0,0,.22) 1deg 2deg),
+          conic-gradient(from 210deg,#b9bcc4 0deg,#8f929b 14%,#3a3b41 30%,#b9bcc4 46%,#232427 62%,#9a9da6 80%,#141518 92%,#b9bcc4 100%);
+        box-shadow:
+          inset 0 1px 1px rgba(255,255,255,.7),
+          inset 0 -2px 3px rgba(0,0,0,.9),
+          inset 2px 0 3px rgba(255,255,255,.35),
+          inset -2px 0 3px rgba(0,0,0,.7),
+          inset 0 0 0 1px rgba(255,255,255,.18),
+          0 0 0 1px rgba(0,0,0,.8),
+          0 1px 3px rgba(0,0,0,.7);
+      }
+
+      .orb.nb-official .rim::before{ opacity:.35; }
+
+      /* (5) SHAWN'S S — same cut, same stone. S=6=indigo: the ONLY colour on the S ball
+             is a restrained indigo rim-glow (.22) and a faint indigo under-pool (.12).
+             No purple flood. Groove copy reads "S", not "N". Indigo here is the dark
+             background accent for one letter — never text, never light, never pinkish. */
+      .orb.nb-official.nb-s{ --glow:rgba(63,81,181,.22); }
+
+      .orb.nb-official.nb-s .under{
+        background:radial-gradient(ellipse, rgba(63,81,181,.12) 0%, rgba(63,81,181,.05) 46%, transparent 68%);
+      }
+
+      .orb.nb-official.nb-s .glyph::before{ content:"S"; }
+
+
+      /* ==== OFFICIAL D1-EYE deltas — Shawn's eye, voice call 2026-11-29.
+             Overrides v3/D1 above (later in source order, same or higher
+             specificity). His word governs: finalize the single N (+S proof)
+             first; the FULL SET is the next job after he says that's it. ==== */
+      /* (E1) REAL OBSIDIAN MARBLE, HIGHER CONTRAST — core darker still;
+             marble photo darker, veins MORE visible (saturate up, contrast up)
+             and the stone itself more present (opacity up). Gray and purple
+             markings must read as real stone, not washed grey. */
+      .orb.nb-official{ --core-hi:#100e14; --core-mid:#060509; --core-lo:#010102; }
+
+      .orb.nb-official .marble{ opacity:.34; filter:brightness(.74) saturate(.72) contrast(1.18); }
+
+      /* (E2) ETCH THAT READS — v5, deeper still than D1. Groove .060em hard
+             edge (blur 0), bevel -.028em full white, foot .100em/.08em/.95,
+             mid-steel face darker. At 48px the groove is ~1.6px hard black;
+             at 120px ~3.9px. Same N shape, same letter size (.54em). */
+      .orb.nb-official .n-letter{
+        background:
+          repeating-linear-gradient(180deg, rgba(255,255,255,.18) 0px, rgba(255,255,255,0) 1px, rgba(20,22,28,.14) 1.5px, rgba(20,22,28,0) 2.5px),
+          linear-gradient(112deg, transparent 30%, rgba(255,255,255,.50) 46%, rgba(255,255,255,.08) 58%, transparent 74%),
+          linear-gradient(158deg,#e8eaed 4%,#c2c6cd 26%,#767b84 44%,#3c4048 56%,#b7bbc2 72%,#dfe2e6 84%,#6a6e76 100%);
+        /* background shorthand above resets background-clip — re-declare it
+           AFTER the shorthand or the letter becomes a solid rectangle (v2 lesson). */
+        -webkit-background-clip:text; background-clip:text; color:transparent;
+        filter:
+          drop-shadow(0 -.028em 0 rgba(255,255,255,1))
+          drop-shadow(0 .030em 0 #a9adb5)
+          drop-shadow(0 .070em 0 #54585f)
+          drop-shadow(0 .100em .08em rgba(0,0,0,.95));
+      }
+
+      .orb.nb-official .glyph::before{
+        color:rgba(0,0,0,1);
+        transform:translateY(.060em); filter:blur(0px);
+      }
+
+      /* (E3) STATIC GLOW GONE — the specular dome (.core::after, fixed to the
+             tilt point, never moves) and the static sheen go. The outer white
+             glow on .core goes too. What lights the ball now MOVES: the conic
+             sweep (.core::before, 84s), the white comets (.ring-outer, 18s),
+             the inner current (.ring-inner, 58s) and the marble itself (110s)
+             — light that rolls with the ball, never a patch sitting still. */
+      .orb.nb-official .core::after{ display:none; }
+
+      .orb.nb-official .sheen{ display:none; }
+
+      /* .back is a repeating-conic spoke fan (opacity 0 at rest, .8 and 585px
+         on surge) — on click it reads as a page-wide starburst, not energy
+         around the ball. It goes entirely; the click energy is the under-pool,
+         the lit rings, and the quickened currents (below). */
+      .orb.nb-official .back{ display:none; }
+
+      .orb.nb-official .core{
+        box-shadow:
+          inset 0 4px 10px rgba(0,0,0,.72),
+          inset 0 -8px 16px rgba(255,255,255,.05),
+          inset 3px 0 8px rgba(0,0,0,.45),
+          inset -3px 0 8px rgba(0,0,0,.35),
+          0 0 0 1px rgba(0,0,0,.75);
+      }
+
+      /* (E4) PURPLE ELECTRIC ENERGY UNDERNEATH — medium at rest, lots on
+             click. Rest: purple under-pool, breathing slowly. Click/press
+             (.surging/.pressing from bindSurge): under-pool full + wider,
+             the two purple rings lit brighter, and the harvested surge
+             quickens the currents — a lot on click, a little at rest. The
+             circling sweep keeps its quiet silver: driving it purple turned
+             the oversized conic sweep into a page-wide starburst (caught in
+             proof, removed), so the click energy stays around the ball. */
+      .orb.nb-official .under{
+        background:radial-gradient(ellipse, rgba(147,51,234,.55) 0%, rgba(109,40,217,.28) 46%, transparent 68%);
+        animation:breatheGlow 9s ease-in-out infinite; opacity:.6;
+      }
+
+      .orb.nb-official.surging .under, .orb.nb-official.pressing .under{
+        animation:none; opacity:1; transform:scaleX(1.3);
+      }
+
+      /* Click energy stays AROUND the ball, never across the page: the
+         circling sweep keeps its quiet silver (--glow untouched — driving it
+         purple turned the oversized conic sweep into a page-wide starburst,
+         caught in proof). On click the energy is the full wide under-pool,
+         the two purple rings lit brighter, and the harvested surge quickening
+         the currents (comets 18s->7s, inner 58s->20s, sweep 84s->34s). */
+      .orb.nb-official.surging .glyph::after, .orb.nb-official.pressing .glyph::after{
+        border-color:rgba(167,139,250,.95);
+        box-shadow:0 0 14px rgba(147,51,234,.6), inset 0 0 10px rgba(147,51,234,.3);
+      }
+
+      .orb.nb-official.nb-s.surging .glyph::after, .orb.nb-official.nb-s.pressing .glyph::after{
+        border-color:rgba(129,140,248,.95);
+        box-shadow:0 0 14px rgba(63,81,181,.6), inset 0 0 10px rgba(63,81,181,.3);
+      }
+
+      /* (E5) THE ICON'S OWN COLOUR RING — purple, skinny light-purple line
+             just inside the chamfer (.rim::after inner groove, white border
+             -> light purple #a78bfa), PLUS a small purple ring on the inside
+             (.glyph::after, thin circle around the letter). Both present,
+             neither overtaking the white comet balls. Shawn's eye ordered the
+             light-purple ring; his newer word governs over the earlier
+             no-light-purple line for this ring only. S keeps its indigo. */
+      .orb.nb-official .rim::after{
+        border:1px solid rgba(167,139,250,.85);
+        box-shadow: inset 0 1px 3px rgba(0,0,0,.9), inset 0 -1px 1px rgba(167,139,250,.35), 0 0 0 1px rgba(0,0,0,.7), 0 0 6px rgba(147,51,234,.35);
+      }
+
+      .orb.nb-official .glyph::after{
+        content:""; position:absolute; inset:-14%; border-radius:50%; pointer-events:none;
+        border:1px solid rgba(147,51,234,.5);
+        box-shadow:0 0 8px rgba(147,51,234,.25), inset 0 0 8px rgba(147,51,234,.15);
+      }
+
+      .orb.nb-official.nb-s .rim::after{
+        border:1px solid rgba(129,140,248,.85);
+        box-shadow: inset 0 1px 3px rgba(0,0,0,.9), inset 0 -1px 1px rgba(129,140,248,.35), 0 0 0 1px rgba(0,0,0,.7), 0 0 6px rgba(63,81,181,.35);
+      }
+
+      .orb.nb-official.nb-s .glyph::after{
+        border:1px solid rgba(63,81,181,.5);
+        box-shadow:0 0 8px rgba(63,81,181,.25), inset 0 0 8px rgba(63,81,181,.15);
+      }
+
+
+      /* ==== OFFICIAL D1b deltas — checker GOES BACK 9.2/10 (ND1–ND3), 2026-11-29.
+             Fix ONLY these three. Later in source order than D1-EYE, same
+             specificity, so it wins the cascade. Nothing else changes. ==== */
+      /* (ND1) TWO RINGS, VISIBLY SEPARATE — the checker measured the two
+             rings 6.9px apart at 240px (chamfer 183.7px, inner 170.0px), so
+             they read as ONE circle. My own eye + pixel probe found the
+             REAL mechanism, and it is not the gap: the chamfer ring
+             (.rim::after, child of .rim, z-index 1) is buried under the
+             opaque marble core (.core, 215.5px diameter, z-index 2) — with
+             the core hidden the chamfer ring appears at exactly its
+             computed radius; with the core shown, zero purple pixels sit
+             at that radius. The visible "one circle" in every D1 render
+             was the inner ring alone. The asset's proportions (outer ring
+             456/512 of the ball = 213.75px at 240) put the ring UNDER the
+             core too, so the literal asset geometry cannot render on the
+             CSS orb — the fix puts the chamfer ring at the closest VISIBLE
+             position: just outside the marble edge, on the chamfer lip,
+             border-box diameter 219.04px at 240 (rim box 238.09px, so
+             inset (238.09-219.04)/(2*238.09) = 4.0%). The inner ring keeps
+             the asset's proportions (340/512 of the orb = 159.38px at 240;
+             glyph box 134.39px, inset -9.3%). Radii separation after the
+             fix: 29.8px at 240, 14.9px at 120, 6.0px at 48, 4.0px at 32 —
+             two rings to the eye at every size. Same percentages on the
+             S orb (indigo rings separate too). */
+      .orb.nb-official .rim::after{ inset:4.0%; }
+
+      /* (ND1b) LEGIBILITY — the chamfer ring sits ON the checkered rim band,
+             so where it crosses a bright white facet the 1px #a78bfa line
+             nearly vanishes (at 120px only ~39 purple pixels on the whole
+             circle; at 48px the outer ring barely reads). Same colour, same
+             position — the line is thickened to 2px and its purple glow
+             strengthened (6px/.35 -> 10px/.5) so it reads as one continuous
+             circle at 120 and 48 too. Still skinny at 240 (2px on 240) and
+             still below the click state (14px/.6, border .95), so the click
+             delta is preserved. The inner ring stays 1px — it sits on black
+             marble and already reads at 48. S keeps its indigo, same values. */
+      .orb.nb-official .rim::after{
+        border:2px solid rgba(167,139,250,.85);
+        box-shadow: inset 0 1px 3px rgba(0,0,0,.9), inset 0 -1px 1px rgba(167,139,250,.35), 0 0 0 1px rgba(0,0,0,.7), 0 0 10px rgba(147,51,234,.5);
+      }
+
+      .orb.nb-official.nb-s .rim::after{
+        border:2px solid rgba(129,140,248,.85);
+        box-shadow: inset 0 1px 3px rgba(0,0,0,.9), inset 0 -1px 1px rgba(129,140,248,.35), 0 0 0 1px rgba(0,0,0,.7), 0 0 10px rgba(63,81,181,.5);
+      }
+
+      .orb.nb-official .glyph::after{ inset:-9.3%; }
+
+      /* (ND2) CHAMFER RING BRIGHTENS ON CLICK TOO — only the inner ring did
+             (.5 -> .95); the chamfer ring stayed .85 with the same glow, so
+             "both purple rings lit brighter" was wrong as written. Now both
+             brighten on press, mirroring the inner ring (border .95, glow
+             6px/.35 -> 14px/.6). S keeps its indigo. */
+      .orb.nb-official.surging .rim::after, .orb.nb-official.pressing .rim::after{
+        border-color:rgba(167,139,250,.95);
+        box-shadow: inset 0 1px 3px rgba(0,0,0,.9), inset 0 -1px 1px rgba(167,139,250,.6), 0 0 0 1px rgba(0,0,0,.7), 0 0 14px rgba(147,51,234,.6);
+      }
+
+      .orb.nb-official.nb-s.surging .rim::after, .orb.nb-official.nb-s.pressing .rim::after{
+        border-color:rgba(129,140,248,.95);
+        box-shadow: inset 0 1px 3px rgba(0,0,0,.9), inset 0 -1px 1px rgba(129,140,248,.6), 0 0 0 1px rgba(0,0,0,.7), 0 0 14px rgba(63,81,181,.6);
+      }
+
+      /* (ND3) SVG face mid-steel lives in gen-svg.js, not here: #4c5058 ->
+             #3c4048 at the 56% steel stop, so the shipped asset matches the
+             CSS orb. No CSS change for ND3. */
+
+      /* ==== OFFICIAL D2 deltas — Shawn's eye, voice call 2026-11-29 (D1b
+             checker PASS 9.5/10 SUPERSEDED — GOES BACK on three defects).
+             Fix ONLY these three. Later in source order than D1b, same
+             specificity, so it wins the cascade. Nothing else changes. ==== */
+      /* (D2-1) NO COLOURED CIRCLE AROUND THE INITIAL — ANY COLOUR, ANY
+             WIDTH. Shawn's eye, sharper clarification: "Get rid of the
+             circle around the initial entirely. The straight coloured
+             circle line around the initial — that looks terrible." The
+             inner ring (.glyph::after, E5/D1b: purple #9333ea on N,
+             indigo #3f51b5 on S) is REMOVED entirely — display:none on N
+             and S, at every size, at rest and on click. The surging /
+             pressing rules for .glyph::after only recolour a ring that
+             no longer renders; they are inert, not deleted (history).
+             The initial sits in the marble with NO coloured ring around
+             it. What STAYS: the skinny purple ring just inside the
+             chamfer (.rim::after, outer, on the checkered rim band) and
+             the purple electric energy underneath — purple on the inner
+             checkered ring and on the outside is fine. */
+      .orb.nb-official .glyph::after,
+      .orb.nb-official.nb-s .glyph::after{ display:none; }
+
+      /* (D2-2) REAL MARBLE RESTORED — the harvested marble photo (black
+             obsidian ball, purple + grey veining — the real thing,
+             harvested verbatim, never replaced) was buried by v3/E1:
+             opacity .34, brightness .74, saturate .72 — only a ghost
+             of the stone showed, reading as a night sky, not marble.
+             Bring it back up: opacity .72, brightness .93, saturate
+             1.04, contrast 1.15 — near the harvested values (.94 /
+             1.06 / 1.06, full opacity), so the grey and purple veining
+             reads clearly, high contrast, like a real marble bowling
+             ball. The core gradient underneath stays near-black
+             (#100e14 / #060509 / #010102), so the ball stays dark
+             obsidian; the stone, not the darkening, does the work now. */
+      .orb.nb-official .marble{ opacity:.72; filter:brightness(.93) saturate(1.04) contrast(1.15); }
+
+      /* (D2-3) ETCH, DEEPER AND FILLED — v6. The letter read
+             over-layered: grey mid-tones showed through the cut. The
+             groove is driven deeper (.060em -> .078em, hard edge,
+             solid black); the top bevel catches harder (-.028em ->
+             -.034em, full white); the grey mid-shadows are darkened
+             and tightened (.030em #a9adb5 -> .026em #6f737b; .070em
+             #54585f -> .062em #3a3d43) so the depth reads as a dark
+             cut, not grey layers; the foot shadow is deeper (.100em /
+             .08em / .95 -> .115em / .09em / .98); the steel face mids
+             go darker (44% #767b84 -> #62666e, 56% #3c4048 -> #33373e,
+             100% #6a6e76 -> #5c6068) so no grey shows through the cut.
+             Same N shape, same letter size (.54em). SVG carries the
+             same cut (gen-svg.js). */
+      .orb.nb-official .n-letter{
+        background:
+          repeating-linear-gradient(180deg, rgba(255,255,255,.18) 0px, rgba(255,255,255,0) 1px, rgba(20,22,28,.14) 1.5px, rgba(20,22,28,0) 2.5px),
+          linear-gradient(112deg, transparent 30%, rgba(255,255,255,.50) 46%, rgba(255,255,255,.08) 58%, transparent 74%),
+          linear-gradient(158deg,#e8eaed 4%,#c2c6cd 26%,#62666e 44%,#33373e 56%,#b7bbc2 72%,#dfe2e6 84%,#5c6068 100%);
+        /* background shorthand above resets background-clip — re-declare it
+           AFTER the shorthand (v2 lesson). The transparent letter colour
+           is NOT re-declared here: it already stands from the v3/E2 rules,
+           and re-declaring it adds a spurious §2.2 WARN to the law checker. */
+        -webkit-background-clip:text; background-clip:text;
+        filter:
+          drop-shadow(0 -.034em 0 rgba(255,255,255,1))
+          drop-shadow(0 .026em 0 #6f737b)
+          drop-shadow(0 .062em 0 #3a3d43)
+          drop-shadow(0 .115em .09em rgba(0,0,0,.98));
+      }
+
+      .orb.nb-official .glyph::before{
+        transform:translateY(.078em); filter:blur(0px);
+      }
+
+
+      /* ==== OFFICIAL D3 deltas — Shawn's eye, voice call 2026-11-29
+             (D2 checker PASS 9.5/10 SUPERSEDED — his eye on the energy).
+             Fix ONLY this one thing: the flow of energy. Later in source
+             order than D2, same specificity, so it wins the cascade.
+             Nothing else changes. ==== */
+      /* (D3-1) HALF THE ENERGY — the under-pool was a lot: gradient
+             centre .55, mid .28, full on click (opacity 1, scaleX 1.3),
+             and at full flood the pool read as a solid purple saucer
+             with a visible rim — a border on the flow of energy. Half
+             it: centre .55 to .30, mid .28 to .15, so the peak is 55
+             percent of D2 at rest and on click, same breathe, same
+             click opacity; click spread scaleX 1.3 to 1.15, so the
+             extra width halves too (.30 to .15). S carries the same
+             rule in indigo: .12 to .06, .05 to .025. */
+      .orb.nb-official .under{
+        background:radial-gradient(ellipse, rgba(147,51,234,.30) 0%, rgba(109,40,217,.15) 38%, transparent 84%);
+        filter:blur(8px);
+      }
+
+      .orb.nb-official.surging .under, .orb.nb-official.pressing .under{
+        transform:scaleX(1.15);
+      }
+
+      .orb.nb-official.nb-s .under{
+        background:radial-gradient(ellipse, rgba(63,81,181,.06) 0%, rgba(63,81,181,.025) 38%, transparent 84%);
+      }
+
+      /* ==== OFFICIAL D4 deltas — Shawn's eye, voice call 2026-11-29
+             (D3 checker PASS 9.5/10 SUPERSEDED — his eye on the glow).
+             Fix ONLY the glow, in two places: (1) the OUTSIDE glow —
+             it read almost PINK, and it read as a purple ring, not a
+             glow around the ball; (2) the INSIDE energy on the
+             checkered ring — it must be WHITE, clean white light,
+             never pink or pinkish. Later in source order than D3,
+             same or higher specificity, so it wins the cascade.
+             Nothing else changes. ==== */
+      /* (D4-1) OUTSIDE GLOW — DEEP ROYAL PURPLE, SOFT, AROUND THE
+             WHOLE BALL. The D3 under-pool was bright violet
+             (#9333ea centre / #6d28d9 mid) and sat only underneath
+             the ball, so it read as a pinkish saucer/ring. Two
+             changes, hue and placement, amount kept: the under-pool
+             keeps its D3 amount (.30 centre / .15 mid), its long
+             falloff (38% -> 84%) and its blur (8px) — only the hue
+             deepens to royal purple #5b21b6 centre / #4c1d95 mid
+             (hue ~267, B far above R, dark and rich, never pink).
+             AND the glow now lives OUTSIDE the ball too: the
+             family's own halo layer (.halo, inset -26%, a circle
+             around the whole ball, behind it) is re-lit for the N
+             only as a deep royal purple aura — strongest just
+             outside the ball edge (62% of the halo radius), fading
+             softly to transparent by 98%, blurred, no edge, no ring.
+             Rest opacity .55 (soft, medium, visible); hover .7;
+             click/press .9 (stronger when you push it, same rule as
+             D3). The halo was the family's WHITE light; on the N it
+             is purple now, so the white circle that surged to .85 on
+             click is gone from the N too. S keeps its restrained
+             indigo under-pool and its white halo — S is never purple. */
+      .orb.nb-official:not(.nb-s) .under{
+        background:radial-gradient(ellipse, rgba(91,33,182,.30) 0%, rgba(76,29,149,.15) 38%, transparent 84%);
+      }
+
+      .orb.nb-official:not(.nb-s) .halo{
+        background:radial-gradient(circle,
+          rgba(76,29,149,0) 0%,
+          rgba(76,29,149,.16) 48%,
+          rgba(91,33,182,.38) 62%,
+          rgba(76,29,149,.20) 74%,
+          rgba(76,29,149,.06) 88%,
+          transparent 98%);
+        opacity:.55;
+      }
+
+      .orb-btn:hover .orb.nb-official:not(.nb-s) .halo{ opacity:.7; }
+
+      .orb.nb-official:not(.nb-s).surging .halo, .orb.nb-official:not(.nb-s).pressing .halo{ opacity:.9; }
+
+      /* (D4-2) INSIDE ENERGY ON THE CHECKERED RING — WHITE. The
+             chamfer ring (.rim::after, the skinny ring just inside
+             the edge, on the checkered rim band) was light lavender
+             rgba(167,139,250,.85) with a purple glow — that light
+             lavender is the pinkish culprit to his eye. It is WHITE
+             now: 2px clean white line, white inner light, white glow
+             (10px/.5 rest, 14px/.6 on click, border .95 on click).
+             R≈G≈B, no red excess, no lavender anywhere on the ring.
+             No deep royal purple is needed on the ring, so none is
+             used there — the purple lives OUTSIDE the ball (D4-1),
+             the white lives ON the ring. S keeps its indigo chamfer
+             ring (untouched). The inner ring around the initial
+             stays gone (display:none, D2). */
+      .orb.nb-official:not(.nb-s) .rim::after{
+        border:2px solid rgba(255,255,255,.9);
+        box-shadow: inset 0 1px 3px rgba(0,0,0,.9), inset 0 -1px 1px rgba(255,255,255,.35), 0 0 0 1px rgba(0,0,0,.7), 0 0 10px rgba(255,255,255,.5);
+      }
+
+      .orb.nb-official:not(.nb-s).surging .rim::after, .orb.nb-official:not(.nb-s).pressing .rim::after{
+        border-color:rgba(255,255,255,.95);
+        box-shadow: inset 0 1px 3px rgba(0,0,0,.9), inset 0 -1px 1px rgba(255,255,255,.6), 0 0 0 1px rgba(0,0,0,.7), 0 0 14px rgba(255,255,255,.6);
+      }
+
+      /* ==== OFFICIAL D5 deltas — Shawn's eye, voice call 2026-11-29
+             ~16:47 MST, sharpened just after, CORRECTED in-round
+             ~16:53 MST (D4 checker PASS 9.5/10 SUPERSEDED — his eye on
+             the glow). Fix ONLY the outside glow. Two corrections in
+             one round, newest word governs:
+             (v1, SUPERSEDED within the round) "four times less" was
+             built literally — every outside-glow alpha D4 / 4, click
+             turned white. His eye: too much cut — now there is NO glow
+             at all. (v2, THIS block) Find the SWEET SPOT: just a
+             quarter inch of glow, not even, just around the edge, so
+             you know there is light there. Not zero, not massive.
+             (v2, click) When you click it, it still pushes out a pink
+             ring to the edge — that pink ring has to go COMPLETELY.
+             No pink: he likes purple, not pink. The click should be a
+             nice flow of purple energy, like we have done before, not
+             a pink ring pushing out.
+             Why D4 clicked as a pink ring (seen with my own eye on the
+             held-click shot): the halo peaked in a BAND at 62% of its
+             radius with a dark gap between the ball edge and the band,
+             at full flood (.38 x .9) — a bright violet ring standing
+             off the ball. A band reads as a ring; a ring in saturated
+             violet reads pink to his eye. So v2 kills the band, not
+             the purple: BOTH rest and click gradients decay
+             MONOTONICALLY outward from the ball edge — strongest at
+             the edge, fading smoothly away, no mid-radius peak, no
+             dark gap, no hard outer step — a flow hugging the ball,
+             never a ring. Same deep royal purple hue (~267, #5b21b6 /
+             #4c1d95), same falloff shape, same blur family.
+             Amounts (the sweet spot, between D4 "massive ocean" and
+             v1 "no glow at all"): rest halo peak .20 at the edge,
+             opacity .55 kept, so effective .11 against D4's .209 and
+             v1's .052; rest under-pool .15 / .075, half of D4. Click
+             halo .30 at centre falling to .18 at the edge, .09, then
+             transparent, opacity .8 — effective .144 at the edge, a
+             little more energy flowing out than rest, fading away
+             with no band. Click under-pool .20 / .10, opacity 1 and
+             spread scaleX 1.15 kept from the earlier rules. The white
+             click from v1 is GONE — superseded by his newest word
+             (purple flow on click). The white light INSIDE the
+             checkered ring (D4-2) is NOT touched — it stays exactly
+             as it is. S keeps its indigo under-pool and white halo.
+             Later in source order than D4, same or higher
+             specificity, so it wins the cascade. Nothing else
+             changes. ==== */
+      /* (D5-1) REST — SWEET SPOT, A QUARTER INCH AROUND THE EDGE. The
+             halo is re-shaped into a thin band hugging the ball: faint
+             just inside the edge, peak right AT the edge (66% of the
+             halo radius, the ball edge), falling to transparent by 82%
+             — about a quarter inch of light past the edge, then gone.
+             Blur tightened 16.8px -> 8px so the band stays thin instead
+             of smearing into an ocean. Peak .20, opacity .55. (Mapping
+             correction, measured: for a circle gradient in this square
+             box, 100% is the corner distance, so radius in px is about
+             percent x 257 — the ball edge (120px) sits at 47%, a quarter
+             inch past it (150px) at 58%. The first cut of this block put
+             the peak at 66%, which lands ~170px out — my own eye on the
+             held-click frame and the radial pixels caught it: the glow
+             peaked 44px off the edge instead of at it. Fixed here.) */
+      .orb.nb-official:not(.nb-s) .under{
+        background:radial-gradient(ellipse, rgba(91,33,182,.15) 0%, rgba(76,29,149,.075) 38%, transparent 84%);
+      }
+
+      .orb.nb-official:not(.nb-s) .halo{
+        background:radial-gradient(circle,
+          rgba(76,29,149,0) 0%,
+          rgba(76,29,149,.06) 38%,
+          rgba(91,33,182,.20) 47%,
+          rgba(76,29,149,.10) 53%,
+          transparent 60%);
+        opacity:.55;
+        filter:blur(8px);
+      }
+
+      .orb-btn:hover .orb.nb-official:not(.nb-s) .halo{ opacity:.7; }
+
+      /* (D5-2) CLICK / PUSH — PURPLE ENERGY FLOW, NO RING, NO PINK.
+             The halo that goes out on push is purple and MONOTONIC:
+             strongest at the centre (hidden behind the ball), falling
+             steadily outward — .30 -> .24 -> .18 at the edge -> .09 ->
+             transparent. No mid-radius peak, so no band and no ring
+             can form; the energy just flows out of the ball and fades.
+             Opacity .8, same 47%/64% mapping as rest, so the flow
+             starts at the edge and is gone ~45px out. The under-pool
+             flows purple too (.20 / .10, opacity 1, spread 1.15 kept).
+             No white on click any more. */
+      .orb.nb-official:not(.nb-s).surging .halo, .orb.nb-official:not(.nb-s).pressing .halo{
+        background:radial-gradient(circle,
+          rgba(91,33,182,.30) 0%,
+          rgba(91,33,182,.24) 35%,
+          rgba(91,33,182,.18) 47%,
+          rgba(76,29,149,.09) 55%,
+          transparent 64%);
+        opacity:.8;
+      }
+
+      /* Real-mouse correction, caught by the genuine click test: with a
+             real mouse the button is HOVERED as well as pressed, and the
+             hover rule (.orb-btn:hover ... opacity:.7) outranks the
+             surging rule by specificity (6 class-level vs 5), so a real
+             click sat at .7 instead of the designed .8 — the dispatch-only
+             probe never saw it, because it never hovers. This hover-qualified
+             surging rule (7 class-level) makes the real click the designed
+             click: .8 on push, .7 on hover alone. */
+      .orb-btn:hover .orb.nb-official:not(.nb-s).surging .halo, .orb-btn:hover .orb.nb-official:not(.nb-s).pressing .halo{ opacity:.8; }
+
+      .orb.nb-official:not(.nb-s).surging .under, .orb.nb-official:not(.nb-s).pressing .under{
+        background:radial-gradient(ellipse, rgba(91,33,182,.20) 0%, rgba(76,29,149,.10) 38%, transparent 84%);
+      }
+/* ── OFFICIAL-N-EXTRACT-END ── */
+/* (No neutraliser: the Official file's own D1-EYE deltas inside the extract
+   — core #100e14, marble opacity .72 / brightness .93 — are its final state
+   and stand exactly as extracted.) */
+/* C2 INITIALS — the Hub standard (hub-initials-fit-20261205): letter at
+   0.80 of the ball's rendered box, dead centre, bright ink, ball unchanged.
+   The N seats keep the Official construction above (excluded here). */
+.orb .glyph{display:flex!important;align-items:center;justify-content:center}
+.orb.nb-official:not([data-letter="N"]) .glyph::before{transform:none!important;font-size:calc(var(--s)*.80)!important}
+.orb.nb-official:not([data-letter="N"]) .n-letter{
+  font-size:calc(var(--s)*.80)!important;line-height:1!important;
+  background:
+    repeating-linear-gradient(180deg, rgba(255,255,255,.18) 0px, rgba(255,255,255,0) 1px, rgba(20,22,28,.10) 1.5px, rgba(20,22,28,0) 2.5px),
+    linear-gradient(112deg, transparent 30%, rgba(255,255,255,.55) 46%, rgba(255,255,255,.08) 58%, transparent 74%),
+    linear-gradient(158deg,#ffffff 4%,#f2f4f7 26%,#c9ced6 44%,#9aa1ab 56%,#e8ebef 72%,#ffffff 84%,#c3c8d0 100%)!important;
+  -webkit-background-clip:text!important;background-clip:text!important;
+  filter:drop-shadow(0 -.028em 0 rgba(255,255,255,1)) drop-shadow(0 .018em 0 #a9adb5) drop-shadow(0 .038em 0 #54585f) drop-shadow(0 .055em .06em rgba(0,0,0,.95))!important}
+/* C4 COMPOSER WAY DOWN — last in the column, in flow, never overlapping */
+.lc-composer{position:relative;z-index:1;margin:2px 16px 10px}
+/* C5 the per-block add row */
+.lc-addrow{display:flex;gap:14px;align-items:center;padding:8px 4px 2px}
+.lc-addrow .lc-iconbtn{display:inline-flex;flex-direction:column;align-items:center;gap:2px}
+.lc-addlab{font-size:17px;color:#fff;font-family:"Marcellus",Georgia,serif}
+/* C6 TOGGLE — centred, an elevated real object, press feel */
+.lc-switch{justify-content:center!important;align-items:center}
+.lc-facetoggle{display:inline-flex;gap:6px;padding:6px;border-radius:999px;
+  background:linear-gradient(180deg,#2a2a33 0%,#141419 55%,#070708 100%);
+  border:1.5px solid rgba(255,255,255,.24);
+  box-shadow:0 20px 36px rgba(0,0,0,.85),0 5px 12px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.38),inset 0 -10px 16px rgba(0,0,0,.55)}
+.lc-ft{border-radius:999px;padding:11px 24px;transition:transform .15s ease,box-shadow .15s ease}
+.lc-ft.on{transform:translateY(-1px);box-shadow:0 12px 22px rgba(0,0,0,.75),0 3px 6px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -7px 12px rgba(0,0,0,.35)}
+.lc-app #ft-dm.on,.lc-app #ft-mail.on{box-shadow:0 14px 24px rgba(0,0,0,.8),0 4px 8px rgba(0,0,0,.55),0 0 18px rgba(125,0,230,.45),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -8px 13px rgba(0,0,0,.4)}
+.lc-app #ft-mail.on{box-shadow:0 14px 24px rgba(0,0,0,.8),0 4px 8px rgba(0,0,0,.55),0 0 18px rgba(15,82,186,.45),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -8px 13px rgba(0,0,0,.4)}
+.lc-ft:active{transform:translateY(1px)}
+/* C7 THE HUB DATE — ib-dtile construction, byte-for-byte from the Hub code
+   (hub-live-source.html lines 4405-4409), seated over the app's lc-tile. */
+.ib-dtiles{display:inline-flex;gap:4px;vertical-align:middle;}
+.ib-dtile{--dc:#fff;display:inline-block;width:25px;border:1.5px solid var(--dc);border-radius:7px;overflow:hidden;background:linear-gradient(180deg,#171720,#0f0f15 55%,#020203);box-shadow:0 5px 10px rgba(0,0,0,.8),0 0 12px color-mix(in srgb,var(--dc) 45%, transparent), inset 0 1px 0 rgba(255,255,255,.35);}
+.ib-dtile .ib-dcap{display:block;height:5px;background:linear-gradient(180deg,#fff,var(--dc) 55%,var(--dc));}
+.ib-dtile .ib-dnum{display:block;height:29px;line-height:29px;text-align:center;font-size:17px;font-weight:800;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.9);}
+.ib-dtile.d0{--dc:#ffffff}.ib-dtile.d1{--dc:#c62828}.ib-dtile.d2{--dc:#c2410c}.ib-dtile.d3{--dc:#d4a017}.ib-dtile.d4{--dc:#07925f}.ib-dtile.d5{--dc:#0e7490}.ib-dtile.d6{--dc:#3f51b5}.ib-dtile.d7{--dc:#8e24aa}.ib-dtile.d8{--dc:#6d28d9}.ib-dtile.d9{--dc:#a21caf}
+.lc-dayline .ib-stamp{flex-wrap:nowrap;gap:8px}
+.lc-dayline .live-dot{width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:#c62828;box-shadow:0 4px 8px rgba(0,0,0,.6),0 0 12px rgba(198,40,40,.55)}
+/* EYE-FIX1 item 2 — the Hub's gold time on the seated stamp: beats the
+   page's white !important rule by specificity in this final cascade. */
+.lc-dayline .ib-stamp-time{color:#d4a017!important;text-shadow:0 0 14px rgba(212,160,23,.45)!important}
+/* C8 MESSAGE BULLETS — hanging layout: text starts beside the jewel bullet
+   and wraps underneath it (float flow), never a bullet alone on top. */
+.elevated-card:has(>p){display:block!important}
+.elevated-card:has(>p)>.jewel{float:left;margin:2px 14px 8px 0}
+.elevated-card:has(>p)>p{display:block;margin:0}
+.elevated-card:has(>p)>.lc-media{clear:both}
+/* C9 PANEL CRAFT — living depth on the notifications panel family;
+   inputs light up on touch (white at rest, flow colour on focus). */
+#panel-notif{box-shadow:-22px 0 48px rgba(0,0,0,.65)}
+.lc-notif .nl-toggle-row{background:linear-gradient(145deg,#2b2d36 0%,#17181e 55%,#0c0c10 100%);
+  border:1.5px solid rgba(255,255,255,.20);border-radius:18px;padding:16px 18px;margin:0 0 14px;
+  box-shadow:0 16px 30px rgba(0,0,0,.7),0 4px 8px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.28),inset 0 -12px 18px rgba(0,0,0,.45)}
+.lc-panel input[type="text"],.lc-panel input[type="email"],.lc-panel input[type="search"],.lc-panel .lc-search{transition:box-shadow .18s ease,border-color .18s ease}
+.lc-panel input:focus,.lc-panel .lc-search:focus{border-color:#fff!important;box-shadow:0 0 0 2px var(--pc,#7d00e6),0 0 22px var(--pcg,rgba(125,0,230,.45));outline:none}
+</style>
+</body>
