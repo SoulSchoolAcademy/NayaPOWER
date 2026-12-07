@@ -646,10 +646,14 @@
   function paintVol(){
     tickEls.forEach(function(el, i){ el.classList.toggle('on', i < volLevel); });
     volVal.textContent = volLevel;
-    window.__canadaVolume = { level: volLevel, factor: volLevel / 10, soundOn: audio.on,
-      ctxState: audio.ctx ? audio.ctx.state : null,
-      gain: audio.gain ? Math.round(audio.gain.gain.value * 10000) / 10000 : null };
   }
+  /* The volume hook is LIVE (a getter, never a snapshot): any read
+     sees the gain and the context state as they stand that instant,
+     ramps and the Off-suspend included. */
+  Object.defineProperty(window, '__canadaVolume', { configurable: true,
+    get: function(){ return { level: volLevel, factor: volLevel / 10, soundOn: audio.on,
+      ctxState: audio.ctx ? audio.ctx.state : null,
+      gain: audio.gain ? Math.round(audio.gain.gain.value * 10000) / 10000 : null }; } });
   function setVolLevel(n){
     volLevel = Math.max(0, Math.min(10, n));
     audio.vol = volLevel / 10;
