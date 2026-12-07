@@ -213,15 +213,24 @@
      ONE tiny sound ball standing BESIDE the bottom-right cluster
      in #brGroup (Shawn's placement ruling, 2026-12-07) — clear
      of the profile's top-left corner and the logo's top-right.
-     Tapping it opens the dock in-frame ALONG THE BOTTOM, to the
-     ball's left: the Sound toggle and the volume pill in a row,
-     so the open dock never covers the cluster beside it. Closed,
+     Tapping it opens the dock in-frame ABOVE the ball: the
+     Sound toggle and the volume pill in a column whose right
+     edge is the ball's — the panels reach LEFT over the scene,
+     never over the cluster standing to the ball's right. On
+     narrow screens the group stacks (cluster above, ball row
+     below) and the dock opens ALONG THE BOTTOM to the ball's
+     left instead — same law, no overlap at any width. Closed,
      the corner is clean — blocks and the ball only. The ball is
      the pill family's own ball (the .volStep construction,
      standing as one ball), unmoved and unredesigned. */
-  #soundDock{position:relative;order:-1;display:flex;flex-direction:row;align-items:flex-end;gap:8px;flex:0 0 auto}
-  #volDock{display:none;flex-direction:row;align-items:center;gap:8px}
+  #soundDock{position:relative;order:-1;display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex:0 0 auto}
+  #volDock{display:none;flex-direction:column;align-items:flex-end;gap:8px}
   #volDock.open{display:flex}
+  @media (max-width:640px){
+    #brGroup{flex-direction:column;align-items:flex-end}
+    #soundDock{flex-direction:row;align-items:center}
+    #volDock{flex-direction:row;align-items:center}
+  }
   #soundIcon{width:44px;height:44px;border-radius:50%;cursor:pointer;padding:0;display:grid;place-items:center;
     border:1px solid rgba(212,160,23,.6);color:#fff;
     background:radial-gradient(circle at 35% 30%,#3a3f46,#14171c 62%,#050607);
