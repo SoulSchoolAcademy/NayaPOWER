@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Intelligence — NayaNET</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Jost:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Marcellus&display=swap" rel="stylesheet" />
+<style id="harvest-bar-css">
+/* ═══ HARVESTED VERBATIM from the live PI base (project.nayanet.app,
+   1,800,911 B, sha aa8feeab…): the style blocks carrying the Hub bottom
+   bar (.notif-bar) + the family orb rules (sp-fix17/18/19). Not retyped. ═══ */
+
+/* NAYA NAV — exact Reports pattern */
+
+/* NAYA NAV v1 + bottom ecosystem bar (shared chrome, mobile-first 2026-10-03) */
+/* ═══════════════════════════════════════════════════════════════
+   NAYA NAV v1 — standalone room navigation (2026-10-03).
+   Sticky topbar: left + → rooms drawer, right + → NayaNET drawer,
+   centered brand → Hub. Identical in every room. No dependencies.
+   VISUAL LAW: rest = silver-white luminous; hover = ignite identity color.
+   ═══════════════════════════════════════════════════════════════ */
+.naya-left-cluster{display:flex;align-items:center;gap:10px;flex:none}
+.naya-hub-back{display:inline-flex;align-items:center;height:44px;padding:0 16px;border-radius:14px;border:1px solid rgba(232,234,242,.42);background:linear-gradient(145deg,rgba(26,20,36,.9),rgba(11,10,16,.9));color:#fff;font:800 13px Inter,system-ui,sans-serif;letter-spacing:.06em;text-decoration:none;box-shadow:0 0 16px -6px rgba(255,255,255,.45),0 8px 20px rgba(0,0,0,.6);transition:border-color .15s ease,box-shadow .15s ease;-webkit-tap-highlight-color:transparent}
+.naya-hub-back:hover{border-color:#7c3aed;box-shadow:0 0 20px -2px #7c3aed,0 0 6px #7c3aed,0 8px 20px rgba(0,0,0,.6)}
+.naya-hub-back:active{border-color:#7c3aed;box-shadow:0 0 20px -2px #7c3aed,0 0 6px #7c3aed,0 8px 20px rgba(0,0,0,.6);transform:scale(.97)}
+.naya-hub-back:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.naya-topbar{position:sticky;top:0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px;padding:calc(10px + env(safe-area-inset-top, 0px)) 16px 10px;background:linear-gradient(180deg,rgba(11,10,16,.99),rgba(11,10,16,.99));border-bottom:1px solid rgba(255,255,255,.08);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)} /* PI-FIX13 #5c: solid, not .80-fade — content scrolling under the bar read half-clipped through the translucent bottom edge. */
+.naya-corner-btn{flex:none;width:44px;height:44px;border-radius:14px;border:1px solid rgba(232,234,242,.42);background:linear-gradient(145deg,rgba(26,20,36,.9),rgba(11,10,16,.9));color:#fff;cursor:pointer;display:grid;place-items:center;padding:0;box-shadow:0 0 16px -6px rgba(255,255,255,.45),0 8px 20px rgba(0,0,0,.6);transition:border-color .15s ease,box-shadow .15s ease;-webkit-tap-highlight-color:transparent}
+.naya-corner-btn:hover{border-color:#7c3aed;box-shadow:0 0 20px -2px #7c3aed,0 0 6px #7c3aed,0 8px 20px rgba(0,0,0,.6)}
+.naya-corner-btn:active{border-color:#7c3aed;box-shadow:0 0 20px -2px #7c3aed,0 0 6px #7c3aed,0 8px 20px rgba(0,0,0,.6);transform:scale(.94)}
+.naya-corner-btn svg{width:20px;height:20px}
+.naya-corner-btn[aria-expanded="true"]{border-color:#0d9e6f;box-shadow:0 0 18px rgba(85,227,154,.35)}
+.naya-brand{margin:0 auto;background:none;border:none;cursor:pointer;color:#fff;display:flex;align-items:center;gap:11px;padding:6px 8px;font-family:inherit;-webkit-tap-highlight-color:transparent}
+.naya-brand:hover .naya-brand-text b{color:#d9d4ff}
+.naya-brand:active .naya-brand-text b{color:#d9d4ff}
+.naya-brand:active{transform:scale(.97)}
+.naya-brand-img{width:46px;height:46px;border-radius:12px;flex:none;object-fit:cover;box-shadow:0 8px 24px rgba(0,0,0,.6),0 0 26px rgba(216,108,255,.27)}
+.naya-brand-text b{display:block;font-size:13px;letter-spacing:.14em;text-align:left;font-weight:700}
+.naya-drawer{position:fixed;top:0;bottom:0;z-index:70;width:300px;max-width:84vw;display:flex;flex-direction:column;gap:6px;padding:calc(22px + env(safe-area-inset-top, 0px)) 16px calc(16px + env(safe-area-inset-bottom, 0px));background:linear-gradient(180deg,rgba(13,12,18,.97),rgba(7,7,11,.97));border-right:1px solid rgba(255,255,255,.08);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);overflow-y:auto;overscroll-behavior:contain;transition:transform .25s ease}
+.naya-drawer-left{left:0;transform:translateX(-102%);box-shadow:30px 0 60px rgba(0,0,0,.8)}
+.naya-drawer-right{right:0;transform:translateX(102%);box-shadow:-30px 0 60px rgba(0,0,0,.8);border-right:none;border-left:1px solid rgba(255,255,255,.08)}
+body[data-naya-drawer="left"] .naya-drawer-left{transform:none;}
+body[data-naya-drawer="right"] .naya-drawer-right{transform:none;}
+body[data-naya-drawer="left"] 
+body[data-naya-drawer="right"] 
+.naya-drawer-kicker{font-size:11px;letter-spacing:.28em;color:#8a8a96;padding:0 10px 10px;margin:0}
+/* ——— Drawer buttons: silver-luminous at rest, ignite identity color on hover ——— */
+.naya-drawer-btn{--nc:#7c3aed;position:relative;min-height:48px;border:1px solid rgba(232,234,242,.30);border-radius:12px;background:rgba(255,255,255,.03);padding:0 12px;display:flex;align-items:center;gap:12px;color:#e8eaf2;font-size:16px;text-align:left;cursor:pointer;text-decoration:none;width:100%;font-family:inherit;box-shadow:0 0 14px -6px rgba(255,255,255,.35),inset 0 1px 0 rgba(255,255,255,.08);transition:border-color .15s ease,box-shadow .15s ease,background .15s ease,color .15s ease,transform .1s ease;-webkit-tap-highlight-color:transparent}
+.naya-drawer-btn:hover{border-color:var(--nc);background:rgba(255,255,255,.05);color:#fff;box-shadow:0 0 20px -2px var(--nc),0 0 6px var(--nc),inset 0 1px 0 rgba(255,255,255,.12)}
+.naya-drawer-btn:active{border-color:var(--nc);background:rgba(255,255,255,.05);color:#fff;box-shadow:0 0 20px -2px var(--nc),0 0 6px var(--nc),inset 0 1px 0 rgba(255,255,255,.12);transform:scale(.98)}
+.naya-drawer-btn.naya-active{border-color:var(--nc);background:rgba(255,255,255,.06);color:#fff;box-shadow:0 0 22px -2px var(--nc),0 0 6px var(--nc),inset 0 1px 0 rgba(255,255,255,.12)}
+.naya-drawer-btn.naya-active::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:3px;background:var(--nc);box-shadow:0 0 12px var(--nc)}
+.naya-drawer-btn.naya-ext{font-size:12px;letter-spacing:.18em;font-weight:700}
+.naya-drawer-privacy{margin-top:auto;padding:12px 8px 2px;color:#8a8a96;font-size:11px;letter-spacing:.12em;line-height:1.7;border-top:1px solid rgba(255,255,255,.07)}
+.naya-drawer-backdrop{position:fixed;inset:0;z-index:65;background:rgba(3,3,6,.66);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);opacity:0;pointer-events:none;transition:opacity .25s ease}
+body[data-naya-drawer] .naya-drawer-backdrop{opacity:1;pointer-events:auto}
+body.naya-drawer-open{overflow:hidden}
+.naya-drawer-btn:focus-visible,.naya-corner-btn:focus-visible,.naya-brand:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.naya-drawer,.naya-drawer-backdrop{transition:none}}
+
+/* PI-FIX6 — the Hub's bottom bar, harvested VERBATIM from live Hub R12
+   (https://nayanet.app/hub, 24,968,311 B, sha b3685e05…, lines 304–407 + orbit
+   keyframes 15244–15245 + has-notif reserve 3804–3808 + label-hide 16186). Nothing retyped. */
+   /* Harvested VERBATIM from the Hub nav file's .notif-bar
+   (~/workspace/team-nitro/hub-navigation-20261112/hub-navigation-fixed.html,
+   "Notifications bar (Shawn 2026-10-20)"): Mail blue · Activity green ·
+   Spaces gold, count bubbles with a 9+ cap, hidden at 0. The trio rides
+   at the very bottom (bottom: var(--smartbar-h, 0px) — 0 now that the
+   Smart Bar is OUT, Shawn 15:43Z). Two adaptations, named: (1) the fade
+   — .nsb-trio-faded, which no listener in this file drives (the fold is
+   driven by os-bottom-hidden in the stack script below, Amendment #3:
+   down hides the bar, only the very bottom brings it back); the base rule
+   carries the opacity transition for it.
+   (2) The Hub-only rules are NOT carried over: the eco-bottombar rider
+   (no such element here), the .toast-stack/.main padding, and the
+   .corner-plus block. */
+/* SWEEP-3 F9: the row centres on the viewport by design — recorded, not moved. */
+.notif-bar {
+  position: fixed; left: 0; right: 0; bottom: var(--smartbar-h, 0px); z-index: 45;
+  display: flex; justify-content: center;
+  background: rgba(5,5,9,.96);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  /* F3 (Shawn 16:06Z) — NO divider line above the trio: the border-top and
+     the inset 1px highlight are gone; the icons sit clean on the page. */
+  box-shadow: 0 -10px 34px rgba(0,0,0,.6);
+  padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px)); /* FOLLOW-ON 2026-11-19 (item 3): real clearance — the tiles sit fully inside the viewport, harvested from the Dashboard follow-on. */
+  animation: notifUp .55s cubic-bezier(.16,.84,.22,1) backwards;
+  transition: opacity .45s ease;
+}
+.notif-bar.nsb-trio-faded{opacity:0;pointer-events:none;}
+@keyframes notifUp { from { transform: translateY(100%); opacity: 0; } to { transform: none; opacity: 1; } }
+.notif-row { display: flex; gap: 40px /* A9 (2026-11-17): depth + separation — 6×54px + 5×40px = 524px, inside 640px. */; width: 100%; max-width: 640px; padding: 12px 14px 10px; justify-content: center; }
+.notif-seg {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px;
+  padding: 2px 6px 0; cursor: pointer; background: none; border: none;
+  color: #ffffff; font-family: inherit; transition: transform .12s;
+  -webkit-tap-highlight-color: transparent;
+}
+.notif-seg:active { transform: scale(.94); }
+/* SWEEP-3 F8: no gloss layer in the bytes — flat board black plus rim plus glow. Whether the rim-light IS the gloss is Shawn's eye call; do not invent a swoosh. */
+.notif-tile {
+  position: relative; z-index: 0; width: 54px; height: 54px; border-radius: 16px; /* MODEL TILE (blob 9a006c47, 22:48Z + 23:00Z): harvested verbatim — 16px, not the Hub's 26px squircle */
+  display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(130% 140% at 30% 18%, color-mix(in srgb, var(--nc) 36%, #12121a), #07070b 78%); /* MODEL: the ball face — own-color top-left light, obsidian body */
+  border: 1.5px solid color-mix(in srgb, var(--nc) 62%, rgba(255,255,255,.12)); /* MODEL: the 62% rim */
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.38),
+    inset 0 -9px 15px rgba(0,0,0,.6),
+    inset 1px 0 0 rgba(255,255,255,.07),
+    0 7px 16px rgba(0,0,0,.6),
+    0 12px 28px rgba(0,0,0,.55),
+    0 0 17px color-mix(in srgb, var(--nc) 42%, transparent); /* MODEL: the around-glow, restrained */
+  color: #ffffff;
+  transition: box-shadow .3s, border-color .3s, transform .22s cubic-bezier(.16,.84,.22,1);
+}
+.notif-tile::before { display: none; } /* MODEL (Personal L32407): no clone layer — the later rule wins, exactly as in the model file. */
+.notif-tile::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; border: 1.5px solid color-mix(in srgb, var(--nc) 45%, transparent); transform: translate(1px, 1px); box-shadow: 0 4px 10px rgba(0,0,0,.5); /* EYE-NOTES-FIX §3.3(a)(b): radius follows the squircle; the clone shadow brought in tight */
+  background: #050607; /* BLACK DIAMOND: the wash is out — ::before is now the clone layer */
+
+}
+/* EYE-NOTES-FIX 2026-11-17 §3.3 + Amendment #1 (the ultimate bar) + #2 (the
+   right amount of elegance): the slow turning flow around every tile — the
+   orbit from this morning, taken from the hamburger and the brand mark
+   (the same travelling-dot object, never a rotating element, so the glyph
+   stays upright). AMENDMENT #3 (2026-11-17 20:29Z): the filed flow was
+   VERIFIED against the morning orbit and differed in exactly one
+   declaration — it missed background-repeat:no-repeat, so the 9px dot
+   tiled into a dotted band instead of one dot travelling the ring. The
+   no-repeat is restored from the canonical object (hamburger .rail-toggle,
+   brand mark), verbatim. Odd tiles turn clockwise in 120s, even tiles counter in
+   150s, the same pair as the hamburger (120s CW) and the brand mark
+   (150s CCW) — one treatment, congruent on all six. Amendment #2: the
+   flow goes here and NOWHERE else new in this round — the sidebar icons,
+   the sub-tabs, the tab jewels, the top controls and the brand mark
+   already carry it where it belongs; piling it onto more places in this
+   round would be too much in one place. */
+.notif-tile::after{content:""; position:absolute; inset:-6px; z-index:-1; pointer-events:none; border-radius:inherit; border:1px solid color-mix(in srgb, var(--nc) 35%, transparent); background:conic-gradient(from 0deg,transparent 0deg,transparent 250deg,var(--nc) 300deg,rgba(255,255,255,.95) 330deg,transparent 360deg); -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0); -webkit-mask-composite:xor; mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0); mask-composite:exclude; padding:2px; animation:orb-spin 12s linear infinite, naya-breathe 6s ease-in-out infinite alternate;} /* MODEL (blob 9a006c47): the conic comet — a light that follows the line perfectly, 22:48Z. */
+.notif-seg:nth-child(even) .notif-tile::after{animation:naya-orbit-dot-ccw 150s linear infinite;}
+.notif-tile svg { width: 25px; height: 25px; color: #fff; filter: drop-shadow(0 2px 2px rgba(0,0,0,.7)); position: relative; transition: transform .22s, filter .22s; } /* MODEL: dark-only — the white glows in the middle are gone (22:48Z). */
+.notif-lbl { display: block; font-size: 17px; font-weight: 700; letter-spacing: .08em; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.9); white-space: nowrap; line-height: 1.2; } /* FOLLOW-ON 2026-11-19 (item 3): labels read — 17px bold white, harvested from the Dashboard follow-on (os-followup2-20261119). The 10.5px label was unreadable at 1920 and is gone. */
+.notif-count { position: absolute; top: 4px; right: 4px; min-width: 20px; height: 20px; padding: 0 2px; /* FOLLOW-ON 2026-11-19 (item 3): the ball is 20px with 11px numerals, inset top-right INSIDE the tile, rim-lit in the tile's colour — the Dashboard standard, sized down (ROUND 6) so it clears the glyph: the 26px ball covered the pulse line's rising edge, and its 1.7x landing flare left the tile. */
+  display: none; align-items: center; justify-content: center; border-radius: 999px; z-index: 2;
+  font-size: 11px; font-weight: 900; color: #fff; background: radial-gradient(130% 140% at 30% 18%, rgba(255,255,255,.22), #07070b 78%);
+  border: 1.5px solid var(--nc);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.4), inset 0 -3px 6px rgba(0,0,0,.6), 0 0 12px color-mix(in srgb, var(--nc) 55%, transparent), 0 3px 8px rgba(0,0,0,.5); } /* 23:11Z notification ball: black obsidian ball, white number, inside the tile, lit around in the tile's own color. */
+@keyframes notifLand { 0% { border-color:#fff; box-shadow: inset 0 -9px 15px rgba(0,0,0,.6), 0 7px 16px rgba(0,0,0,.6), 0 8px 18px rgba(0,0,0,.6), 0 0 0 1px #fff, 0 0 34px #fff, 0 0 50px color-mix(in srgb, var(--nc) 90%, transparent); } 100% { border-color: color-mix(in srgb, var(--nc) 88%, #ffffff); box-shadow: inset 0 -9px 15px rgba(0,0,0,.6), 0 7px 16px rgba(0,0,0,.6), 0 0 0 1px color-mix(in srgb, var(--nc) 30%, transparent), 0 0 26px color-mix(in srgb, var(--nc) 68%, transparent); } }
+@keyframes notifCountLand { 0% { transform: scale(1.15); } 100% { transform: scale(1); } } /* ROUND 6 2026-11-19 (defect 5): the 1.7x flare put the 26px ball half outside the tile's top edge — the straddle the eye saw. A 1.15x pop stays inside the tile and still reads as a landing. */
+.notif-seg.just-landed .notif-tile { animation: notifLand 1.4s ease-out 1; }
+.notif-seg.just-landed .notif-count { animation: notifCountLand .9s ease-out 1; } /* EYE-NOTES-FIX §3.3(d): the light-up is a once-off — bright and obvious when a notification lands, then it settles to the steady has-news glow. It never blinks forever. */
+.notif-seg.has-news .notif-tile {
+  border-color: color-mix(in srgb, var(--nc) 88%, #ffffff);
+  box-shadow: 0 7px 16px rgba(0,0,0,.6), 0 0 26px color-mix(in srgb, var(--nc) 68%, transparent); /* MODEL: the lit state, verbatim. */
+}
+/* HUB SIDEBARS+PLUS 2026-11-16 — the sixth tile (RIGHT + / CONNECT, Shawn
+   18:58Z): the six 54px tiles + 34px gaps measure 594px at desktop (fits
+   every desktop width) but overflow below 640px. Tiles drop to 46px below
+   640px (Personal's own 400px tile size), so the row measures 378px at
+   401-640px and 312px at <=400px — six tiles on ONE line at 390 (312 <= 390)
+   and at 320 (312 <= 320), nothing cut off, nothing wrapped. SWEEP-3 F4:
+   gap 8px -> 4px and row side padding 14px -> 8px below 400px. Measured,
+   not guessed. */
+@media (max-width:640px){ .notif-row{gap:10px;} .notif-tile{width:46px;height:46px;} .notif-seg{padding:2px 2px 0;} }
+@media (max-width:400px){ .notif-row{gap:4px;padding:12px 8px 10px;} .notif-tile{width:46px;height:46px;} .notif-seg{padding:2px 0 0;} }
+/* THE LINE (Personal correction, harvested): the page-wide button shadow's
+   inset top line is restated away on the seg itself. */
+.notif-seg{box-shadow: inset 0 -2px 8px rgba(0,0,0,.25), 0 6px 20px rgba(0,0,0,.4)!important;}
+@keyframes naya-orbit-dot-cw{0%{background-position:50% 0}12.5%{background-position:100% 0}25%{background-position:100% 50%}37.5%{background-position:100% 100%}50%{background-position:50% 100%}62.5%{background-position:0 100%}75%{background-position:0 50%}87.5%{background-position:0 0}100%{background-position:50% 0}}
+@keyframes naya-orbit-dot-ccw{0%{background-position:50% 0}12.5%{background-position:0 0}25%{background-position:0 50%}37.5%{background-position:0 100%}50%{background-position:50% 100%}62.5%{background-position:100% 100%}75%{background-position:100% 50%}87.5%{background-position:100% 0}100%{background-position:50% 0}}
+/* D6 — the fixed bottom bar must not cover content: when the bar is showing, the page
+   reserves exactly its measured height (desktop 124px, phone 90px) at the bottom, so
+   the last content scrolls fully clear of it. When hidden, no reserve. */
+body.has-notif:not(.os-bottom-hidden){padding-bottom:124px!important}
+@media(max-width:760px){body.has-notif:not(.os-bottom-hidden){padding-bottom:90px!important}}
+@media (max-width:640px){ .notif-lbl { display: none; } }
+#naya-notif-bar, #naya-notif-bar *{box-sizing:border-box} /* PI-FIX6: the Hub sets border-box globally (its line 164); PI does not — scoped to the bar so the row measures the same. */
+
+
+html,body{margin:0;padding:0;background:#060608;color:#f4f6fb;
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Segoe UI",sans-serif;}
+.gr-stage{position:relative;width:100%;margin:0;box-sizing:border-box;
+  padding:10px clamp(16px,4vw,64px) 40px;color:#f4f6fb;}
+.gr-stage *,.gr-stage *::before,.gr-stage *::after{box-sizing:border-box;}
+
+/* ---- hero ---- */
+.gr-hero{--sc:#a06bff;border-radius:22px;overflow:hidden;margin:6px 0 18px;
+  background:linear-gradient(180deg,#0d0c15 0%,#07070c 100%);
+  border:1px solid color-mix(in srgb, var(--sc) 38%, transparent);
+  box-shadow:inset 0 1px rgba(255,255,255,.06), 0 18px 44px rgba(0,0,0,.55);}
+.gr-hero-cover{padding:30px 24px 26px;position:relative;isolation:isolate;overflow:hidden;
+  background:
+    radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--sc) 20%, transparent), transparent 62%),
+    repeating-conic-gradient(from 4deg at 50% -6%, #0e0d13 0 13deg, #070609 13deg 28deg, #17141a 28deg 30deg);
+  border-bottom:1px solid color-mix(in srgb, var(--sc) 30%, transparent);}
+.gr-hero-cover::before{content:'';position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:linear-gradient(120deg, transparent 0 34%, rgba(255,255,255,.045) 35%, transparent 37% 100%);opacity:.45;}
+.gr-hero-cover > *{position:relative;z-index:1;}
+.gr-hero-cover{text-align:center;}
+.gr-hero-quote{font-family:Newsreader,Georgia,serif;font-style:italic;font-weight:500;font-size:20px;line-height:1.4;color:#f2f2f6;margin:0 0 12px;text-shadow:0 0 18px rgba(160,107,255,.45);}
+.gr-hero h1{font-size:24px;font-weight:900;color:#fff;margin:0;line-height:1.25;}
+
+
+/* ---- boards ---- */
+.gr-board{--sc:#3fb8ff;border-radius:22px;overflow:hidden;margin:0 0 22px;
+  background:linear-gradient(180deg,#0d0c15 0%,#07070c 100%);
+  border:1px solid color-mix(in srgb, var(--sc) 38%, transparent);
+  box-shadow:inset 0 1px rgba(255,255,255,.06), 0 18px 44px rgba(0,0,0,.55);}
+.gr-board-cover{padding:24px 22px 20px;position:relative;overflow:hidden;
+  background:
+    radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--sc) 20%, transparent), transparent 62%),
+    linear-gradient(180deg,#0e0d15 0%,#0a0a10 100%);
+  border-bottom:1px solid color-mix(in srgb, var(--sc) 30%, transparent);}
+.gr-board-cover > *{position:relative;}
+.gr-board-num{display:flex;align-items:center;margin-bottom:12px;}
+/* PI-FIX14: the board discs are family glyph orbs now (see [data-orb] in the markup) — the old ::before rules are removed: their #invite/#people/#sync selectors matched NO element in this file, so all 23 discs rendered empty. */
+.gr-board h2{font-size:24px;font-weight:900;color:#fff;margin:0 0 6px;line-height:1.3;}
+.gr-board-sub{font-size:17px;line-height:1.6;color:#E8E8EC;margin:0;}
+.gr-board-body{padding:20px 22px 24px;}
+.gr-board-body > .gr-btn{width:100%;text-align:center;}
+#gr-sync-note:empty{display:none;}
+.gr-note{font-size:17px;line-height:1.6;color:#E8E8EC;margin:0 0 14px;}
+.gr-note b{color:#fff;}
+
+
+/* ---- 3-day nudge banner ---- */
+.gr-nudge{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 16px;border-radius:16px;margin:0 0 18px;
+  background:linear-gradient(180deg,rgba(255,191,61,.10),rgba(255,191,61,.04));
+  border:1px solid rgba(255,191,61,.55);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 0 22px -6px #ffbf3d,0 10px 24px rgba(0,0,0,.4);}
+.gr-nudge[hidden]{display:none;}
+.gr-nudge-txt{flex:1;min-width:200px;font-size:17px;line-height:1.55;color:#E8E8EC;}
+.gr-nudge-txt b{color:#ffbf3d;}
+
+/* ---- invite extras ---- */
+.gr-founding{border-left:3px solid #ffbf3d;padding-left:12px;}
+.gr-chip.pending{border-color:rgba(255,255,255,.22);color:#9aa0b4;}
+.gr-chip.visited{border-color:#3fb8ff;color:#3fb8ff;box-shadow:0 0 12px -4px #3fb8ff;}
+.gr-row-status{font-size:17px;color:#9aa0b4;line-height:1.45;margin-top:2px;}
+.gr-board{transition:box-shadow .45s ease,border-color .45s ease;}
+.gr-board.flash{border-color:var(--sc);
+  box-shadow:inset 0 1px rgba(255,255,255,.06),0 18px 44px rgba(0,0,0,.55),0 0 34px -6px var(--sc);}
+
+/* ---- form ---- */
+.gr-field{margin-bottom:12px;}
+.gr-label{display:block;font-size:17px;font-weight:800;letter-spacing:.06em;color:#E8E8EC;margin-bottom:7px;}
+.gr-input{width:100%;padding:13px 16px;border-radius:14px;font-size:17px;font-family:inherit;
+  color:#fff;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.14);}
+.gr-input:focus{outline:none;border-color:var(--sc);box-shadow:0 0 18px -6px var(--sc);}
+.gr-input::placeholder{color:#6b7280;}
+textarea.gr-input{resize:vertical;min-height:110px;line-height:1.55;}
+.gr-btn{padding:13px 26px;border-radius:999px;font-size:17px;font-weight:800;letter-spacing:.1em;
+  cursor:pointer;font-family:inherit;color:#e8eaf2;white-space:nowrap;
+  background:linear-gradient(180deg,#161618,#0a0a0c);
+  border:1px solid color-mix(in srgb, var(--sc) 40%, transparent);
+  box-shadow:0 8px 24px -6px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.08);
+  transition:transform .15s, box-shadow .25s, border-color .25s;}
+.gr-btn:hover{transform:translateY(-2px);color:#fff;text-shadow:0 0 14px rgba(255,255,255,.7);
+  border-color:var(--sc);box-shadow:0 12px 32px -6px rgba(0,0,0,.7), 0 0 28px -4px var(--sc), inset 0 1px 0 rgba(255,255,255,.15);}
+.gr-btn:active{transform:translateY(0) scale(.98);}
+.gr-btn.small{padding:9px 16px;font-size:17px;}
+.gr-btn.ghost{border-color:rgba(255,255,255,.2);background:rgba(255,255,255,.03);}
+.gr-btn.ghost:hover{border-color:var(--sc);}
+.gr-x{background:none;border:none;color:#9aa0b4;font-size:16px;line-height:1;cursor:pointer;padding:6px 8px;border-radius:8px;}
+.gr-x:hover{color:#fff;background:rgba(255,255,255,.07);}
+
+/* ---- invites / contacts rows ---- */
+.gr-empty{font-size:17px;color:#9aa0b4;padding:18px 0 6px;text-align:center;line-height:1.6;}
+.gr-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  padding:14px 16px;border-radius:16px;margin-bottom:10px;
+  background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.10);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 8px 20px rgba(0,0,0,.35);}
+.gr-row-main{flex:1;min-width:180px;}
+.gr-row-name{font-size:17px;font-weight:800;color:#fff;line-height:1.35;}
+.gr-row-mail{font-size:17px;color:#E8E8EC;line-height:1.35;word-break:break-all;}
+.gr-row-link{font-size:17px;color:var(--sc);line-height:1.4;word-break:break-all;}
+.gr-chip{flex:none;font-size:17px;font-weight:900;letter-spacing:.1em;padding:4px 10px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.22);color:#E8E8EC;text-transform:uppercase;}
+.gr-chip.sent{border-color:#2fe89e;color:#2fe89e;box-shadow:0 0 12px -4px #2fe89e;}
+.gr-row-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+.gr-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:14px;border:1px solid rgba(255,255,255,.10);}
+.gr-table{width:100%;border-collapse:collapse;min-width:420px;}
+.gr-table th{font-size:17px;font-weight:800;letter-spacing:.1em;text-align:left;color:#E8E8EC;
+  padding:11px 14px;background:rgba(255,255,255,.04);border-bottom:1px solid rgba(255,255,255,.10);text-transform:uppercase;}
+.gr-table td{font-size:17px;color:#E8E8EC;padding:11px 14px;border-bottom:1px solid rgba(255,255,255,.06);vertical-align:middle;}
+.gr-table tr:last-child td{border-bottom:none;}
+.gr-table td b{color:#fff;}
+.gr-status{font-size:17px;color:#E8E8EC;margin:12px 0 0;line-height:1.55;min-height:20px;}
+.gr-status b{color:#2fe89e;}
+.gr-list-clean{margin:0 0 16px;padding:0;list-style:none;}
+.gr-list-clean li{font-size:17px;line-height:1.6;color:#E8E8EC;padding:8px 0 8px 26px;position:relative;border-bottom:1px solid rgba(255,255,255,.06);}
+.gr-list-clean li:last-child{border-bottom:none;}
+.gr-list-clean li::before{content:"◆";position:absolute;left:2px;color:var(--sc);font-size:11px;top:12px;}
+.gr-foot{font-size:17px;color:#9aa0b4;text-align:center;letter-spacing:.14em;font-weight:700;margin:26px 0 90px;line-height:2;}
+
+/* ---- toast ---- */
+.gr-toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(16px);z-index:120;
+  max-width:min(92vw,560px);padding:13px 20px;border-radius:999px;opacity:0;pointer-events:none;
+  background:rgba(10,10,14,.94);border:1.5px solid var(--tc,#a06bff);color:#fff;
+  font:600 13.5px Inter,system-ui,sans-serif;line-height:1.45;text-align:center;
+  box-shadow:0 0 22px color-mix(in srgb, var(--tc,#a06bff) 45%, transparent),0 10px 26px rgba(0,0,0,.6);
+  transition:opacity .25s,transform .25s;}
+.gr-toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+@media (max-width:640px){
+  .gr-stage{padding:10px 14px 34px;}
+  .gr-hero-cover{padding:24px 18px 20px;}
+  .gr-board-cover{padding:20px 18px 16px;}
+  .gr-board-body{padding:16px 18px 20px;}
+  .gr-row{align-items:flex-start;}
+  .gr-btn{width:100%;text-align:center;}
+  .gr-row-actions{width:100%;}
+  .gr-row-actions .gr-btn{width:auto;flex:1;}
+}
+@media (prefers-reduced-motion:reduce){.gr-btn,.gr-toast{transition:none}}
+
+
+/* ═══ PI-FIX2 — Shawn's eye 2026-11-25 ~17:45 + PI FLOW LAW 17:47-49 ═══
+   One frame at a time (deck), real NEXT/BACK pills, Hub bottom five with
+   fade-on-scroll, drawer + topbar nits. Harvested frame chrome untouched. */
+/* NEXT/BACK as real obsidian pills (§5): --sc was unset in the walk, so the
+   rim/glow compiled to nothing and they read as bare text. BACK sapphire,
+   NEXT royal purple — never the same colour twice in a row (§3.2). */
+#sp-w-back{--sc:#0f52ba}
+#sp-w-next{--sc:#8e24aa}
+#sp-w-done{--sc:#d4a017}
+#sp-walk .frame-foot .gr-btn{font-size:17px;padding:13px 26px}
+/* Deck: one frame at a time. Only .sp-deck-frame.sp-on shows; the page never
+   presents a stacked scroll-down. A frame fills the stage edge to edge and
+   scrolls internally (the walk's .frame-scroll pattern) — never the page. */
+body.sp-deck-on{overflow:hidden}
+#pj-home.sp-deck-on>.sp-deck-frame,#pj-project.sp-deck-on>.sp-deck-frame{display:none}
+#pj-home.sp-deck-on>.sp-deck-frame.sp-on,#pj-project.sp-deck-on>.sp-deck-frame.sp-on{display:block;overflow-y:auto;overscroll-behavior:contain;min-height:calc(100dvh - 292px);max-height:calc(100dvh - 292px);padding-bottom:180px}
+@media (min-width:1024px){#pj-home.sp-deck-on>.sp-deck-frame.sp-on,#pj-project.sp-deck-on>.sp-deck-frame.sp-on{min-height:calc(100vh - 340px);max-height:calc(100vh - 340px)}}
+/* Each question is its own themed frame: the board takes the question's own
+   deep colour (§3.1 spectrum, never twice in a row) while it is showing. */
+/* Deck nav — the walk's .frame-foot pattern, reused for home/project: BACK
+   pill (sapphire) + frame label + NEXT pill (purple). Never a second Next
+   inside the walk; this is the home/project equivalent of the walk foot. */
+#sp-deck-nav{position:fixed;left:0;right:0;bottom:88px;z-index:55;display:flex;align-items:center;justify-content:center;gap:12px;padding:0 12px;pointer-events:none}
+#sp-deck-nav .sp-deck-btn{pointer-events:auto;font-size:17px;padding:13px 22px}
+#sp-deck-nav .sp-deck-back{--sc:#0f52ba}
+#sp-deck-nav .sp-deck-next{--sc:#8e24aa}
+/* Bottom bar fades on scroll, returns ~1.5s after stopping (Anatomy §2.5). */
+.notif-bar{transition:opacity .45s ease,transform .45s ease}
+.notif-bar.sp-bb-hidden{opacity:0;transform:translateY(24px);pointer-events:none}
+/* Nit (c): NayaNET drawer must never scroll sideways. */
+.naya-drawer{overflow-x:hidden;overflow-y:auto}
+.naya-drawer-btn{overflow-wrap:anywhere;min-width:0}
+/* Nit (a): headings never slice under the sticky topbar. */
+.gr-board h2,.gr-hero h1{scroll-margin-top:140px}
+/* Nit (d): logo fallback — a real N jewel when the image fails. */
+.naya-brand.sp-logo-fallback::before{content:'N';width:46px;height:46px;border-radius:12px;flex:none;display:grid;place-items:center;font:900 25px Marcellus,Georgia,serif;color:#fff;background:radial-gradient(circle at 35% 30%,#8e24aa,#050607 75%);border:2px solid rgba(255,255,255,.4);box-shadow:0 0 22px rgba(142,36,170,.55),0 8px 20px rgba(0,0,0,.6)}
+/* Summary frame lines. */
+.sp-sum-line{font-size:19px;line-height:1.5;color:#fff;margin:0 0 12px}
+.sp-sum-line b{color:#d4a017}
+
+<style id="sp-fix17-css">
+/* ═══ PI-FIX17 — D1 banner clip + icon alignment + placeholders. Measured on
+   fix16 first (diag17/diag17b); one style block, nothing else changes. */
+/* D1: trim 12px above CREATE + mobile frame-1-only growth 62->44px. CREATE
+   bottom 571->559 (390) / 688->676 (1440); nav top 595->577 (390, 18px clear) /
+   700 (1440, 24px clear); banner 710-766 -> 692-748, 6px clear of the bar. */
+#pj-home .gr-board:has(#pj-new-name).sp-on .gr-board-num{margin-bottom:4px}
+#pj-home .gr-board:has(#pj-new-name).sp-on .gr-field{margin-bottom:4px}
+@media (max-width:1023px){
+#pj-home.sp-deck-on:has(.gr-hero.sp-deck-frame.sp-on){height:calc(100dvh - 430px)}
+}
+/* Placeholders white, not gray (§2.2). No ::placeholder rule exists in the
+   family; white is the family's text colour (inputs already render #fff). The
+   bare ::placeholder loses to the page's .gr-input::placeholder (#8f97ac), so
+   the override is scoped to the page's own containers (ID specificity). */
+#pj-home ::placeholder,#pj-project ::placeholder,#sp-walk ::placeholder,.gr-input::placeholder{color:#ffffff;opacity:.85}
+/* Top bar, phone only: the row needs 349px but the content box is 326px, so the
+   right corner + sticks 7px past the bar's right edge. 8px-grid fit. */
+@media (max-width:640px){
+.naya-topbar{padding-left:8px;padding-right:8px;gap:8px}
+.naya-topbar .naya-left-cluster{gap:8px}
+}
+/* Deck nav: equal height + centred alignment (CLOSE was 47 vs 48; NEXT sat 2px
+   high on some frames). Widths stay content-sized — different labels, by design;
+   no flex stretch (that would blow the centred group full-width at 1440). */
+#sp-deck-nav button{height:48px;align-self:center;margin-top:0;margin-bottom:0}
+#sp-walk .frame-foot{align-items:center}
+#sp-w-back,#sp-w-next{align-self:center}
+/* Orb glyph: the .glyph span's height:56% collapses to its content height
+   (measured 13.97px in a 32px orb, cy 3.5px high of the orb centre) — and the
+   orb grid has TWO in-flow children (.glyph + .ripple), so place-items:center
+   centres the PAIR and the glyph still rides ~4px high even as a square box.
+   Take the glyph out of the grid flow and centre it absolutely: left/top 50%
+   + translate(-50%,-50%) puts its centre exactly on the orb centre on every
+   orb size (the orb's --s token scales the box). The ripple stays in flow,
+   invisible at rest. Higher-specificity direct-child selector beats the file's
+   later re-declaration (line ~5337). */
+span.orb>span.glyph{width:calc(var(--s)*.56);height:calc(var(--s)*.56);position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0}
+.orb .glyph{width:calc(var(--s)*.56);height:calc(var(--s)*.56);position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0}
+/* Bottom bar, desktop only: equal seg widths (132px = widest label ECOSYSTEM
+   119px + seg padding, measured) so the tiles pitch evenly and the row centres.
+   Phone labels are hidden, so this only runs where labels show. */
+@media (min-width:1024px){
+#naya-notif-bar .notif-seg{flex:0 0 132px;display:flex;flex-direction:column;align-items:center}
+}
+/* Top-frame N emblem, phone only: 40x16 in the 16px edge strip reads as a cut
+   sliver; double it so the winged N reads whole. Desktop (161x64) untouched. */
+@media (max-width:640px){
+.royal-frame .rf-n.top{height:calc(var(--bw)*2);width:calc(var(--bw)*2*632/252)}
+}
+</style>
+<style id="sp-fix18-css">
+/* ═══ PI-FIX18 — official-set rollout (Shawn confirmed official 2026-11-29
+   ~19:26 MST). U13 Initial Ball Law + kind-chip glyphs + D1-1440 banner.
+   One style block after fix17; JS edits below; nothing else changes. */
+/* (1) THE OFFICIAL CUT — harvested byte-for-byte from the official lock
+   (element-family-vault/NayaNET-Element-Family-Locked-20261129-Full-Set-
+   GaugeSwap.html, 556,933 B, sha ee06238a...): the .orb.nb-official rules,
+   the N's own cut — darkened obsidian core, quiet silver under-pool, dimmed
+   flow, tight shadow, the deeper etched letter (.54em, reads at 48px),
+   the groove copy behind it, the re-machined black-aluminum checkered rim.
+   NOT harvested: the .nb-s rules (S glow rgba(63,81,181,.22) + "S" groove)
+   — in PI the glow comes from paintOrb() with the gematria colour (U13:
+   S = 6 = indigo #6675ff), and the groove "S" would be wrong behind a
+   two-letter initial. The .glyph::before groove below stays "N", exactly
+   as the lock ships it behind every letter in its own A–Z row. */
+.orb.nb-official{ --core-hi:#141218; --core-mid:#08070c; --core-lo:#020203; --glow:rgba(220,225,235,.14); }
+      .orb.nb-official .core{
+        box-shadow:
+          inset 0 4px 10px rgba(0,0,0,.72),
+          inset 0 -8px 16px rgba(255,255,255,.05),
+          inset 3px 0 8px rgba(0,0,0,.45),
+          inset -3px 0 8px rgba(0,0,0,.35),
+          0 0 0 1px rgba(0,0,0,.75),
+          0 0 8px -4px rgba(255,255,255,.12);
+      }
+      .orb.nb-official .marble{ filter:brightness(.78) saturate(.50) contrast(1.04); }
+      /* (2) LESS PURPLE, LESS GLOWING LIGHT — the under-pool was white-silver in the file,
+             purple .42 in v2. v3: a faint cool-silver pool, no purple at all on the N.
+             The white flow comets around the rim are dimmed to .35 so the light is quiet. */
+      .orb.nb-official .under{
+        background:radial-gradient(ellipse, rgba(200,208,224,.14) 0%, rgba(160,168,190,.06) 46%, transparent 68%);
+        animation:none; opacity:.55;
+      }
+      .orb.nb-official .ring-outer{ opacity:.35; }
+      .orb.nb-official .glyph{ filter:drop-shadow(0 0 2px rgba(255,255,255,.12)) drop-shadow(0 2px 3px rgba(0,0,0,.6)); }
+      /* (3) LESS SHADOWING — the ball's own drop shadow is pulled in tight and lighter
+             (was 0 s*.10 / s*.16 blur, alpha .62 + a second 2px/3px .5 shadow). */
+      .orb.nb-official{
+        filter:drop-shadow(0 calc(var(--s)*.05) calc(var(--s)*.08) rgba(0,0,0,.38)) drop-shadow(0 1px 2px rgba(0,0,0,.35));
+      }
+      /* (4) ETCHED-IN LETTER, DEEPER CUT — face: darker mid-steel (less white, reads sunk);
+             groove: dark cut-wall copy, offset further down (.026em), harder edge;
+             top bevel: one hard thin white edge catching the top-left light;
+             foot shadow: deep but TIGHT (no big .14em/.18em bloom — that was v2's softness).
+             Letter is BIGGER (.54em vs harvested .50em) so it reads at 48px and 32px —
+             the eye/I legibility correction from the same call, applied to the N. */
+      .orb.nb-official .n-letter{
+        position:relative; z-index:1;
+        font-size:calc(var(--s) * .54);
+        background:
+          repeating-linear-gradient(180deg, rgba(255,255,255,.18) 0px, rgba(255,255,255,0) 1px, rgba(20,22,28,.14) 1.5px, rgba(20,22,28,0) 2.5px),
+          linear-gradient(112deg, transparent 30%, rgba(255,255,255,.50) 46%, rgba(255,255,255,.08) 58%, transparent 74%),
+          linear-gradient(158deg,#e8eaed 4%,#c2c6cd 26%,#83888f 44%,#4c5058 56%,#b7bbc2 72%,#dfe2e6 84%,#767b84 100%);
+        -webkit-background-clip:text; background-clip:text; color:transparent;
+        filter:
+          drop-shadow(0 -.012em 0 rgba(255,255,255,.95))
+          drop-shadow(0 .014em 0 #a9adb5)
+          drop-shadow(0 .032em 0 #54585f)
+          drop-shadow(0 .048em .05em rgba(0,0,0,.85));
+      }
+      .orb.nb-official .glyph::before{
+        content:"N"; position:absolute; inset:0; z-index:0;
+        display:grid; place-items:center; pointer-events:none;
+        font-family:"Marcellus", Georgia, serif; font-weight:400; line-height:1;
+        font-size:calc(var(--s) * .54); color:rgba(0,0,0,.95);
+        transform:translateY(.026em); filter:blur(.8px);
+      }
+      /* (6) CHECKERED RING — BLACK ALUMINUM, REAL. The harvested checker is bright
+             silver/white (#eef0f3 light facets) and reads like a graphic. v3 re-machines it:
+             light facets are brushed aluminum (#c9ccd2, darker, grain kept), dark facets are
+             near-black (#0b0b0e), the travelling metallic sweep is darkened, the white diamond
+             facets at the joints are dimmed (.35) so the ring reads as one solid black-metal
+             object with machined checks — not a bright pattern laid on top. */
+      .orb.nb-official .rim{
+        background:
+          repeating-conic-gradient(from 0deg, #c9ccd2 0deg 5deg, #0b0b0e 5deg 10deg),
+          repeating-conic-gradient(from 0deg, rgba(255,255,255,.14) 0deg 1deg, rgba(0,0,0,.22) 1deg 2deg),
+          conic-gradient(from 210deg,#b9bcc4 0deg,#8f929b 14%,#3a3b41 30%,#b9bcc4 46%,#232427 62%,#9a9da6 80%,#141518 92%,#b9bcc4 100%);
+        box-shadow:
+          inset 0 1px 1px rgba(255,255,255,.7),
+          inset 0 -2px 3px rgba(0,0,0,.9),
+          inset 2px 0 3px rgba(255,255,255,.35),
+          inset -2px 0 3px rgba(0,0,0,.7),
+          inset 0 0 0 1px rgba(255,255,255,.18),
+          0 0 0 1px rgba(0,0,0,.8),
+          0 1px 3px rgba(0,0,0,.7);
+      }
+      .orb.nb-official .rim::before{ opacity:.35; }
+/* (D2-1, harvested byte-for-byte) NO COLOURED CIRCLE AROUND THE INITIAL,
+   ANY COLOUR, ANY WIDTH — Shawn's eye: "Get rid of the circle around the
+   initial entirely." The inner ring is removed; the initial sits in the
+   marble with no coloured ring around it. */
+      .orb.nb-official .glyph::after,
+      .orb.nb-official.nb-s .glyph::after{ display:none; }
+/* (2) PI glue (NOT harvested — wiring only): the old .pj-av circle (gradient
+   background, 2px coloured border, conic flow) must not paint over the
+   harvested ball. These rules only neutralise it where the ball lives. */
+.pj-av.orb{background:transparent;border:0;box-shadow:none;overflow:visible}
+.pj-av.orb::after{display:none}
+/* (3) Kind chips: glyph + label, centred. Glyph is the family's own svg,
+   white, from the U10 mapping — nothing invented. */
+.sp-kind-chip{display:inline-flex;align-items:center;gap:8px}
+.sp-kind-chip .sp-kind-glyph{display:inline-flex;width:20px;height:20px;flex:none;color:#fff}
+.sp-kind-chip .sp-kind-glyph svg{width:100%;height:100%;display:block}
+/* (4) D1-1440 (fix17 open item 1): the install strip sits 88px behind the
+   fixed bar on arrival at desktop (diag18b settled: y804-864 vs bar top
+   776). Desktop only: -40px #top padding-top (64->24; the empty band above
+   the headline), -48px banner margin-top (56->8), -6px deck-nav margin-top
+   (8->2). Total -94: banner 864->770, 6px clear of the bar. CREATE/nav move
+   up together, their 24px clearance is preserved. 390 untouched. */
+@media (min-width:1024px){
+#top.gr-stage{padding-top:24px}
+#naya-inst{margin-top:8px}
+#sp-deck-nav{margin-top:2px}
+}
+</style>
+<style id="sp-fix19-css">
+/* ═══ PI-FIX19 — D1-390 install banner (fix18 open item 1). Phone only.
+   The banner is 79px (3-line wrap), bottom 759 vs bar top 754 (-5px) on
+   arrival at 390. Its margin-top:56px is pure gap between the deck nav
+   (bottom 625) and the banner (top 681). 56->8, the exact trim fix18 proved
+   at desktop (56->8, 17/17, no harm): banner bottom 759->711, 43px clear of
+   the bar; even a 4-line wrap (+~20px) still clears by ~23px. Desktop
+   untouched — this rule is max-width:1023px only, and fix18's >=1024px rules
+   already set margin-top:8px there. Nothing else changes. */
+@media (max-width:1023px){
+#naya-inst{margin-top:8px}
+}
+</style>
+</style>
+<style id="redo-css">
+/* ═══ PI REDO (2026-12-06) — built from SN-4954, the Anatomy of a Project.
+   Constructions seated here are extracted, never invented:
+   · .pbtn — the Code Set pill declarations (Naya_Code_Set__6.html,
+     sha f7ecb957…, .btnset .pill span sha 628b792c4a72f3aad016342e0f52e0b693e9578c3b29c74c443a305cc36b1944), selector
+     retargeted, declarations the source's own; --c/--cg glue only.
+   · .r-board — the live base's own gboard woven-graphite background
+     (sha 281a3c40a7de5f5307ecea9826f088a323153f5d2e3fe8b2eebbc672e720e2ba) + its rim/shadow construction.
+   · .r-inner — the live base's own elevated-card background
+     (sha bae82af29238f5ea18ea23fb4f17652c1d8db748eb43140b6344ad6324ea0216), the raised inner board.
+   Navigation is IN AND OVER: screens slide sideways, one at a time.
+   There is no sidebar and no stacked downward page. ═══ */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font-family:'Marcellus',serif;color:#fff;background:
+      linear-gradient(135deg, rgba(255,255,255,.08) 0%, rgba(255,255,255,.015) 34%, transparent 56%, rgba(0,0,0,.42) 100%),
+      repeating-linear-gradient(45deg, rgba(255,255,255,.045) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(135deg, rgba(255,255,255,.03) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(45deg, rgba(0,0,0,.36) 0 1px, transparent 1px 6px),
+      linear-gradient(145deg,#22242a 0%,#17181c 30%,#121317 54%,#0b0c0e 80%,#060607 100%);background-color:#040405;overflow:hidden}
+.r-top{position:relative;z-index:5;text-align:center;padding:14px 16px 4px}
+.r-top h1{font-size:25px;font-weight:400;letter-spacing:.14em;margin:0;color:#fff}
+.r-top p{font-size:17px;margin:4px 0 0;color:#fff;opacity:.92}
+.r-deckwrap{position:absolute;inset:86px 0 118px;overflow:hidden}
+.r-deck{display:flex;height:100%;transition:transform .55s cubic-bezier(.22,.9,.26,1)}
+.r-screen{min-width:100%;height:100%;overflow-y:auto;padding:10px 14px 18px;display:flex;flex-direction:column;align-items:center}
+.r-board{--sc:#8e24aa;width:100%;max-width:860px;background:
+      linear-gradient(180deg, #010102 0%, #040405 54px, rgba(4,4,6,.82) 92px, transparent 148px),
+      linear-gradient(135deg, rgba(255,255,255,.045) 0%, rgba(255,255,255,.008) 30%, transparent 54%, rgba(0,0,0,.45) 100%),
+      repeating-linear-gradient(45deg, rgba(255,255,255,.020) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(135deg, rgba(255,255,255,.016) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(45deg, rgba(0,0,0,.22) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(135deg, rgba(0,0,0,.20) 0 1px, transparent 1px 6px),
+      radial-gradient(900px 340px at 18% -40px, rgba(255,255,255,.03), transparent 62%),
+      linear-gradient(145deg,#222329 0%,#17181b 26%,#101114 48%,#0b0b0d 72%,#070708 88%,#040405 100%);background-size:auto,auto,12px 12px,12px 12px,12px 12px,12px 12px,auto,auto;
+  border:1.5px solid color-mix(in srgb, var(--sc) 68%, #fff 14%);border-radius:22px;
+  box-shadow:0 0 0 1px rgba(0,0,0,.90),0 24px 48px rgba(0,0,0,.72), inset 0 2px 0 rgba(255,255,255,.5), inset 0 -1px 0 rgba(0,0,0,.88);
+  padding:20px 18px 18px;margin:auto 0}
+.r-board h2{font-size:25px;font-weight:400;text-align:center;margin:2px 0 6px;color:#fff}
+.r-board .r-sub{font-size:19px;text-align:center;margin:0 0 14px;line-height:1.45;color:#fff}
+.r-inner{background:
+      linear-gradient(135deg, rgba(255,255,255,.08) 0%, rgba(255,255,255,.015) 34%, transparent 56%, rgba(0,0,0,.42) 100%),
+      repeating-linear-gradient(45deg, rgba(255,255,255,.045) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(135deg, rgba(255,255,255,.03) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(45deg, rgba(0,0,0,.36) 0 1px, transparent 1px 6px),
+      linear-gradient(145deg,#22242a 0%,#17181c 30%,#121317 54%,#0b0c0e 80%,#060607 100%);background-size:auto,12px 12px,12px 12px,12px 12px,auto;
+  border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:16px;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.35), inset 0 -1px 0 rgba(0,0,0,.88), 0 12px 28px rgba(0,0,0,.45)}
+.r-label{font-size:17px;letter-spacing:.06em;margin:12px 0 6px;color:#fff}
+.r-input,.r-area{width:100%;font-family:inherit;font-size:19px;color:#fff;background:#0a0a10;border:1.5px solid rgba(255,255,255,.35);border-radius:12px;padding:12px 14px;outline:none}
+.r-input:focus,.r-area:focus{border-color:var(--sc,#8e24aa)}
+.r-area{min-height:84px;resize:vertical}
+.pbtn{--c:var(--sc,#ffffff);--cg:color-mix(in srgb, var(--sc,#ffffff) 45%, transparent);--c:#fff; --cg:rgba(255,255,255,.45); display:inline-flex; align-items:center; justify-content:center; gap:10px; cursor:pointer; background:linear-gradient(180deg, #121218 0%, #0a0a0e 48%, #050607 100%); color:#fff; border:1.5px solid var(--c); border-radius:999px; padding:10px 24px; font-size:17px; letter-spacing:.06em; box-shadow:0 10px 20px rgba(0,0,0,.8),0 0 20px var(--cg), inset 0 1px 0 rgba(255,255,255,.30), inset 0 -8px 14px rgba(0,0,0,.55); transition:transform .25s ease,box-shadow .25s ease; text-shadow:0 2px 0 rgba(0,0,0,.85); text-decoration:none}
+.pbtn:hover,.pbtn:focus-visible{transform:translateY(-3px); outline:none; background:linear-gradient(180deg, #16161e 0%, #0c0c11 48%, #050607 100%); box-shadow:0 16px 26px rgba(0,0,0,.85),0 0 38px var(--cg),0 0 78px var(--cg), inset 0 1px 0 rgba(255,255,255,.34), inset 0 -8px 14px rgba(0,0,0,.55)}
+.pbtn:active{transform:scale(.97)}
+.pbtn[disabled]{opacity:.55;pointer-events:none}
+.r-rowbtns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:16px}
+.r-choices{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:6px 0 4px}
+.r-choice{font-family:inherit;font-size:17px;color:#fff;background:linear-gradient(180deg,#121218,#050607);border:1.5px solid rgba(255,255,255,.4);border-radius:999px;padding:9px 18px;cursor:pointer;box-shadow:0 8px 18px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.25)}
+.r-choice.on{border-color:var(--sc,#8e24aa);box-shadow:0 0 16px color-mix(in srgb, var(--sc,#8e24aa) 55%, transparent),0 8px 18px rgba(0,0,0,.7)}
+.r-doors{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.r-door{font-family:inherit;text-align:center;color:#fff;cursor:pointer;border-radius:16px;padding:18px 12px;background:
+      linear-gradient(135deg, rgba(255,255,255,.08) 0%, rgba(255,255,255,.015) 34%, transparent 56%, rgba(0,0,0,.42) 100%),
+      repeating-linear-gradient(45deg, rgba(255,255,255,.045) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(135deg, rgba(255,255,255,.03) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(45deg, rgba(0,0,0,.36) 0 1px, transparent 1px 6px),
+      linear-gradient(145deg,#22242a 0%,#17181c 30%,#121317 54%,#0b0c0e 80%,#060607 100%);background-size:auto,12px 12px,12px 12px,12px 12px,auto;border:1.5px solid color-mix(in srgb, var(--dc) 68%, #fff 14%);box-shadow:0 14px 30px rgba(0,0,0,.6), inset 0 2px 0 rgba(255,255,255,.35);transition:transform .25s ease}
+.r-door:hover{transform:translateY(-3px)}
+.r-door.on{border-color:var(--dc);box-shadow:0 0 20px color-mix(in srgb, var(--dc) 50%, transparent),0 14px 30px rgba(0,0,0,.6)}
+.r-door b{display:block;font-size:25px;font-weight:400;margin-bottom:4px}
+.r-door span{font-size:17px;line-height:1.4;display:block}
+.r-prog{text-align:center;font-size:17px;letter-spacing:.08em;margin:0 0 8px;color:#fff}
+.r-q{font-size:25px;text-align:center;line-height:1.35;margin:6px 0 14px}
+.r-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.r-tile{border-radius:14px;padding:12px;background:linear-gradient(180deg,#14141b,#07070b);border:1.5px solid color-mix(in srgb, var(--tc,#fff) 55%, #fff 10%);box-shadow:0 10px 22px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.3)}
+.r-tile .r-kind{font-size:17px;letter-spacing:.08em;color:var(--tc,#fff);margin:0 0 4px}
+.r-tile .r-tt{font-size:19px;line-height:1.35;margin:0;color:#fff;word-break:break-word}
+.r-counts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:10px 0 14px}
+.r-count{font-size:17px;border:1.5px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 14px;background:#050607}
+.r-linkrow{display:flex;align-items:center;gap:12px;padding:12px 6px;border-bottom:1px solid rgba(255,255,255,.14)}
+.r-linkrow:last-child{border-bottom:none}
+.r-linkrow .r-lt{flex:1;font-size:19px;line-height:1.35}
+.r-linkrow .r-lt small{display:block;font-size:17px;opacity:.85}
+.r-empty{font-size:19px;text-align:center;line-height:1.5;padding:14px 6px}
+.r-status{font-size:17px;text-align:center;min-height:24px;margin:10px 0 0}
+.r-nav{position:absolute;left:0;right:0;bottom:64px;z-index:6;display:flex;align-items:center;justify-content:center;gap:14px;padding:6px 10px}
+.r-nav .r-screenname{font-size:17px;letter-spacing:.1em;min-width:120px;text-align:center}
+.r-navbtn{--sc:#ffffff;font-family:inherit;font-size:19px;color:#fff;background:linear-gradient(180deg,#121218,#050607);border:1.5px solid rgba(255,255,255,.55);border-radius:999px;width:52px;height:52px;cursor:pointer;box-shadow:0 10px 20px rgba(0,0,0,.75), inset 0 1px 0 rgba(255,255,255,.3)}
+.r-navbtn:active{transform:scale(.96)}
+.r-proj{width:100%;text-align:left;font-family:inherit;color:#fff;cursor:pointer;border-radius:14px;padding:14px 16px;margin:0 0 12px;background:linear-gradient(180deg,#14141b,#07070b);border:1.5px solid color-mix(in srgb, var(--pc,#8e24aa) 55%, #fff 10%);box-shadow:0 10px 22px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.3)}
+.r-proj b{font-size:25px;font-weight:400;display:block}
+.r-proj span{font-size:17px;display:block;margin-top:2px}
+.r-answer{padding:10px 6px;border-bottom:1px solid rgba(255,255,255,.14)}
+.r-answer:last-child{border-bottom:none}
+.r-answer .r-aq{font-size:17px;letter-spacing:.04em;opacity:.9;margin:0 0 2px}
+.r-answer .r-aa{font-size:19px;margin:0;line-height:1.45}
+@media (max-width:640px){ .r-doors{grid-template-columns:1fr 1fr} .r-top h1{font-size:19px;letter-spacing:.1em} }
+</style>
+</head>
+<body>
+<header class="r-top">
+  <h1>PROJECT INTELLIGENCE</h1>
+  <p id="r-me-line">Gathering your projects…</p>
+</header>
+
+<main class="r-deckwrap" id="r-deckwrap"><div class="r-deck" id="r-deck"><section class="r-screen" id="r-loading"><div class="r-board" style="--sc:#8e24aa"><h2>Gathering your projects…</h2><p class="r-sub">Everything you are working on, in one place — one moment.</p></div></section></div></main>
+
+<nav class="r-nav" aria-label="Screens">
+  <button type="button" class="r-navbtn" id="r-prev" aria-label="Previous screen">←</button>
+  <span class="r-screenname" id="r-screenname"></span>
+  <button type="button" class="r-navbtn" id="r-next" aria-label="Next screen">→</button>
+</nav>
+
+<nav id="naya-notif-bar" class="notif-bar" data-static="1" aria-label="Notifications"><div class="notif-row"><a class="notif-seg" data-notif="plus" id="sp-hub-add" style="--nc:#8e24aa" href="#" aria-label="ADD — open" title="ADD"><span class="notif-tile"><span class="orb" data-orb="plus" style="--s:40px" aria-hidden="true"></span><span class="notif-count">0</span></span><span class="notif-lbl">ADD</span></a><a class="notif-seg" data-notif="mail" style="--nc:#0f52ba" href="https://nayanet.app/rooms/mail" target="_blank" rel="noopener" aria-label="MAIL — open (opens in new tab)" title="MAIL"><span class="notif-tile"><span class="orb" data-orb="mail" style="--s:40px" aria-hidden="true"></span><span class="notif-count">0</span></span><span class="notif-lbl">MAIL</span></a><a class="notif-seg" data-notif="activity" style="--nc:#07925f" href="https://nayanet.app/hub/feed-activity" target="_blank" rel="noopener" aria-label="ACTIVITY — open (opens in new tab)" title="ACTIVITY"><span class="notif-tile"><span class="orb" data-orb="pulse" style="--s:40px" aria-hidden="true"></span><span class="notif-count">0</span></span><span class="notif-lbl">ACTIVITY</span></a><a class="notif-seg" data-notif="spaces" style="--nc:#d4a017" href="https://nayanet.app/rooms/spaces" target="_blank" rel="noopener" aria-label="WORLDS — open (opens in new tab)" title="WORLDS"><span class="notif-tile"><span class="orb" data-orb="globe" style="--s:40px" aria-hidden="true"></span><span class="notif-count">0</span></span><span class="notif-lbl">WORLDS</span></a><a class="notif-seg" data-notif="eco" id="sp-bb-eco" style="--nc:#c2410c" href="https://nayanet.app/hub" target="_blank" rel="noopener" aria-label="ECOSYSTEM — open (opens in new tab)" title="ECOSYSTEM"><span class="notif-tile"><span class="orb" data-orb="orbit" style="--s:40px" aria-hidden="true"></span><span class="notif-count">0</span></span><span class="notif-lbl">ECOSYSTEM</span></a><a class="notif-seg" data-notif="plusR" style="--nc:#c62828" href="https://nayanet.app/hub/connections" target="_blank" rel="noopener" aria-label="CONNECT — open (opens in new tab)" title="CONNECT"><span class="notif-tile"><span class="orb" data-orb="people" style="--s:40px" aria-hidden="true"></span><span class="notif-count">0</span></span><span class="notif-lbl">CONNECT</span></a></div></nav>
+
+<script id="harvest-orb-engine">
+/* ═══ HARVESTED VERBATIM from the live PI base: the Element Family orb
+   engine (script id="sp-fix14-family", sha c9ec63448ea95faefb624ec4cc4ca2b05c8b278e7a931b672de0b6d76a778ab0). Not retyped. ═══ */
+
+/* ===== PI-FIX14 — ELEMENT FAMILY LITERAL HARVEST (2026-11-28) =====
+   Blocks below are byte-identical to the Element Family source (see manifest). */
+      var GLYPHS = {
+        home: '<path d="M4 11.5 12 4l8 7.5"/><path d="M6.5 9.8V20h11V9.8"/><path d="M10 20v-5h4v5"/>',
+        user: '<circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.2-3.4 3.8-5 7-5s5.8 1.6 7 5"/>',
+        briefcase: '<rect x="3.5" y="8" width="17" height="11" rx="2"/><path d="M9 8V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/><path d="M3.5 13h17"/>',
+        globe: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17"/><path d="M12 3.5c2.6 2.3 3.9 5.2 3.9 8.5s-1.3 6.2-3.9 8.5c-2.6-2.3-3.9-5.2-3.9-8.5s1.3-6.2 3.9-8.5z"/>',
+        mail: '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M4 7.5l8 6 8-6"/>',
+        chat: '<path d="M12 4c4.7 0 8 2.9 8 6.4s-3.3 6.4-8 6.4c-1 0-2-.2-2.9-.5L5 18.6l.9-3.3C4.7 14.1 4 12.4 4 10.4 4 6.9 7.3 4 12 4z"/>',
+        note: '<path d="M6 3.5h8.5L19 8v12.5H6z"/><path d="M14.5 3.5V8H19"/><path d="M9 12.5h6M9 16.5h4"/>',
+        list: '<path d="M9.5 6H20M9.5 12H20M9.5 18H20"/><circle cx="5" cy="6" r="1.3" fill="currentColor" stroke="none"/><circle cx="5" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="5" cy="18" r="1.3" fill="currentColor" stroke="none"/>',
+        calendar: '<rect x="4" y="5.5" width="16" height="15" rx="2"/><path d="M4 10.5h16"/><path d="M8.5 3v4M15.5 3v4"/><circle cx="12" cy="15.5" r="1.4" fill="currentColor" stroke="none"/>',
+        gauge: '<path d="M4.5 19a8.5 8.5 0 1 1 15 0"/><path d="M12 14.5 16 9"/><circle cx="12" cy="14.5" r="1.5"/>',
+        vault: '<rect x="4" y="4" width="16" height="16" rx="3.5"/><circle cx="12" cy="12" r="4.4"/><path d="M12 9.5v2M12 12.5v2M9.5 12h2M12.5 12h2"/>',
+        clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5.2l3.4 2"/>',
+        people: '<circle cx="8" cy="9" r="3"/><circle cx="16.5" cy="9" r="3"/><path d="M2.8 19.5c.8-3 2.7-4.5 5.2-4.5s4.4 1.5 5.2 4.5"/><path d="M14 15.3c2.9-.6 5.2.9 6.2 4.2"/>',
+        chart: '<path d="M4 4v15.5h16"/><path d="M8.5 16v-4.5M12.5 16V8M16.5 16v-6.5"/>',
+        spark: '<path d="M12 3l1.9 5.4L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.6z"/><path d="M18.5 16.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/>',
+        gear: '<circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>',
+        crown: '<path d="M4 17 3 8.5 8 12l4-6.5L16 12l5-3.5L20 17z"/><path d="M4.5 20.5h15"/>',
+        moon: '<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/>',
+        sun: '<circle cx="12" cy="12" r="4"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M18.4 5.6l-1.8 1.8M7.4 16.6l-1.8 1.8"/>',
+        wave: '<path d="M2 9.5c2.5-3 5-3 7.5 0s5 3 7.5 0c1.4-1.7 3.2-2.3 5-1.4"/><path d="M2 15.5c2.5-3 5-3 7.5 0s5 3 7.5 0c1.4-1.7 3.2-2.3 5-1.4"/>',
+        heart: '<path d="M12 20.5S4 15.2 4 9.7C4 6.9 6 5 8.4 5c1.5 0 2.9.8 3.6 2 .7-1.2 2.1-2 3.6-2C18 5 20 6.9 20 9.7c0 5.5-8 10.8-8 10.8z"/>',
+        peak: '<path d="M3 19.5 9 9.5l4 5.8 2.8-3.8L21 19.5z"/><path d="M9 9.5 7.8 12h2.6z"/>',
+        eye: '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',
+        plus: '<path d="M12 5v14M5 12h14"/>',
+        grid: '<rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/>',
+        pulse: '<path d="M3 12h4l2.5-6.5 4 13L16 12h5"/>',
+        play: '<path d="M8 5.5v13l11-6.5z"/>',
+        music: '<path d="M9.5 18.5v-12l10-2v11.5"/><circle cx="7" cy="18.5" r="2.5"/><circle cx="17" cy="16" r="2.5"/>',
+        pencil: '<path d="M4 20l1.2-4.2L16.5 4.5a2.1 2.1 0 0 1 3 3L8.2 18.8z"/><path d="M14.5 6.5l3 3"/>',
+        info: '<circle cx="12" cy="12" r="8.5"/><path d="M12 11.2V16"/><circle cx="12" cy="7.9" r="1.25" fill="currentColor" stroke="none"/>',
+        trophy: '<path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 5.8H4.2A3.2 3.2 0 0 0 7.4 9M17 5.8h2.8A3.2 3.2 0 0 1 16.6 9"/><path d="M12 14v3.2M8.5 20.5h7M12 17.2l-1.6 3.3h3.2z"/>',
+        book: '<path d="M12 6.2C10.2 4.8 8 4.2 5 4.2v13.6c3 0 5.2.6 7 2 1.8-1.4 4-2 7-2V4.2c-3 0-5.2.6-7 2z"/><path d="M12 6.2v13.6"/>',
+        bolt: '<path d="M13 2.5 4.5 13.5H11L9.8 21.5 18.5 10H12z"/>',
+        target: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.8"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/>',
+        doc: '<path d="M6 3.5h8.5L19 8v12.5H6z"/><path d="M14.5 3.5V8H19"/><path d="M9 13h6M9 16.8h4"/>',
+        tag: '<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.6" cy="7.6" r="1.4" fill="currentColor" stroke="none"/>',
+        factory: '<path d="M4 20.5V10l5 3.2V10l5 3.2V6.7A1.7 1.7 0 0 1 15.7 5h2.6A1.7 1.7 0 0 1 20 6.7v13.8"/><path d="M3 20.5h18"/>',
+        search: '<circle cx="11" cy="11" r="6.5"/><path d="M15.8 15.8 20.5 20.5"/>',
+        chevR: '<path d="M9 5l7 7-7 7"/>',
+        enter: '<path d="M4 12h12.5M12.5 6l6 6-6 6"/>',
+        video: '<rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="M15.5 10.8 21.5 7v10l-6-3.8"/>',
+        share: '<circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="M8.3 10.7 15.2 6.8M8.3 13.3l6.9 3.9"/>',
+        save: '<path d="M6.5 3.5h11V21L12 16.6 6.5 21z"/>',
+        thumb: '<path d="M7 11.2V20H4.3v-8.8z"/><path d="M7 20h6.9c1.4 0 2.3-.8 2.6-2.1l1-4.4c.2-1-.5-1.9-1.5-1.9h-3.7l.8-4.1c.1-.6-.1-1.2-.6-1.6-.6-.5-1.4-.4-1.9.2L7 11.2"/>',
+        star: '<path d="M12 3.6l2.5 5.3 5.8.7-4.3 4 1.1 5.7L12 16.5l-5.1 2.8 1.1-5.7-4.3-4 5.8-.7z"/>',
+        orbit: '<circle cx="12" cy="12" r="2.7"/><circle cx="12" cy="4.6" r="1.9"/><circle cx="18.9" cy="16.2" r="1.9"/><circle cx="5.1" cy="16.2" r="1.9"/><path d="M12 6.5v2.8M17.3 14.9l-2.4-1.4M6.7 14.9l2.4-1.4"/>'
+      };
+      function svgFor(name){
+        return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + GLYPHS[name] + '</svg>';
+      }
+
+      /* ---------- the object builder: every icon is this, at any size ----------
+         ONE RING ONLY — per Shawn's eye on v5: the two solid outer rings are gone.
+         Layer order = the anatomy, back to front:
+         cast shadow → surge back → underglow → halo →
+         WHITE FLOW (clockwise, around the ring) →
+         THE ONE RIM — white/gray checkered, flowing slowly COUNTER-clockwise →
+         core [ spinning marble clockwise + fixed shade ] → INNER current (CW) →
+         glyph (dead centre, never spins) → sheen (follows tilt) → ripple.
+         Every icon uses this builder — hero N, family, Seven Days (Sun–Sat),
+         worlds, sidebar, buttons — so every icon carries the same motion. */
+      function orbHTML(inner){
+        return '<span class="cast"></span>' +
+               '<span class="back"></span>' +
+               '<span class="under"></span>' +
+               '<span class="halo"></span>' +
+               '<span class="ring ring-outer"><span class="comet-spill"></span><span class="comet-tail"></span><span class="comet-filament"></span><span class="comet-head head-a"></span><span class="comet-head head-b"></span></span>' +
+               '<span class="rim"></span>' +
+               '<span class="segs"></span>' +
+               '<span class="core"><span class="marble"></span><span class="core-shade"></span></span>' +
+               '<span class="ring ring-inner"></span>' +
+               '<span class="glyph">' + inner + '</span>' +
+               '<span class="sheen"></span>' +
+               '<span class="ripple"></span>';
+      }
+      function fillOrb(el, inner){
+        el.innerHTML = orbHTML(inner);
+        var sz = parseFloat(getComputedStyle(el).getPropertyValue('--s')) || 96;
+        el.classList.toggle('tiny', sz <= 28);
+        return el;
+      }
+      function makeOrb(inner, size, extraClass){
+        var s = document.createElement('span');
+        s.className = 'orb' + (extraClass ? ' ' + extraClass : '') + (size && size <= 28 ? ' tiny' : '');
+        if (size) s.style.setProperty('--s', size + 'px');
+        return fillOrb(s, inner);
+      }
+      /* tilt light — the highlight travels as the pointer moves across an object */
+      function bindTilt(host, orb){
+        host.addEventListener('pointermove', function(e){
+          var r = orb.getBoundingClientRect();
+          if (!r.width) return;
+          var x = Math.max(8, Math.min(92, (e.clientX - r.left) / r.width * 100));
+          var y = Math.max(8, Math.min(80, (e.clientY - r.top) / r.height * 100));
+          orb.style.setProperty('--mx', x + '%');
+          orb.style.setProperty('--my', y + '%');
+        });
+        host.addEventListener('pointerleave', function(){
+          orb.style.setProperty('--mx', '34%'); orb.style.setProperty('--my', '22%');
+        });
+      }
+      function surge(orb){
+        orb.classList.remove('rippling');
+        void orb.offsetWidth;
+        orb.classList.add('rippling');
+      }
+      function bindSurge(btn, orb){
+        function on(e){ orb.classList.add('surging'); orb.classList.add('pressing'); surge(orb); }
+        function off(){
+          orb.classList.remove('pressing');
+          setTimeout(function(){ orb.classList.remove('surging'); }, 200);
+        }
+        btn.addEventListener('pointerdown', on);
+        btn.addEventListener('pointerup', off);
+        btn.addEventListener('pointerleave', off);
+        btn.addEventListener('pointercancel', off);
+        btn.addEventListener('click', function(){ surge(orb); });
+      }
+
+      function paintOrb(orb, color){
+        orb.style.setProperty('--accent', color);
+        orb.style.setProperty('--glow', hexA(color, .55));
+        return orb;
+      }
+      function hexA(hex, a){
+        var r = parseInt(hex.slice(1,3),16), g = parseInt(hex.slice(3,5),16), b = parseInt(hex.slice(5,7),16);
+        return 'rgba(' + r + ',' + g + ',' + b + ',' + a + ')';
+      }
+      /* ---------- fill every [data-orb] object in the in-use panels ---------- */
+      document.querySelectorAll('[data-chev]').forEach(function(el){ el.innerHTML = svgFor('chevR'); });
+      /* each glyph keeps its own richest colour, everywhere it appears */
+      var COLOR_FOR = {
+        home:'#a78bfa', gauge:'#38bdf8', user:'#34d399', briefcase:'#fbbf24',
+        globe:'#818cf8', factory:'#fb923c', search:'#38bdf8', tag:'#fb4d5e',
+        grid:'#a78bfa', note:'#fbbf24', clock:'#38bdf8', chat:'#34d399',
+        calendar:'#fb4d5e', vault:'#a78bfa', spark:'#fbbf24', list:'#2dd4bf',
+        mail:'#fb923c', people:'#a78bfa', pulse:'#fb4d5e', heart:'#fb4d5e',
+        trophy:'#fbbf24', book:'#38bdf8', bolt:'#fbbf24', target:'#fb4d5e',
+        info:'#38bdf8', doc:'#818cf8', gear:'#ddd9ec', plus:'#e8e6f2',
+        enter:'#a78bfa', play:'#34d399', music:'#c084fc', pencil:'#fb923c', chart:'#38bdf8',
+        orbit:'#ea580c', video:'#fb4d5e', share:'#2dd4bf', save:'#fbbf24', thumb:'#fb923c', star:'#facc15'
+      };
+      document.querySelectorAll('[data-orb]').forEach(function(el){
+        var g = el.getAttribute('data-orb');
+        var inner = (g === 'n') ? '<span class="n-letter">N</span>' : svgFor(g);
+        fillOrb(el, inner);
+        if (!el.getAttribute('data-theme') && COLOR_FOR[g]) paintOrb(el, COLOR_FOR[g]);
+        if (el.getAttribute('data-theme') === 'crimson'){
+          el.style.setProperty('--accent', '#fb4d5e');
+          el.style.setProperty('--accent-deep', '#991b2e');
+          el.style.setProperty('--glow', 'rgba(251,77,94,.55)');
+          el.style.setProperty('--under', 'rgba(251,77,94,.45)');
+        }
+        var btn = el.closest('button');
+        if (btn) bindSurge(btn, el);
+      });
+
+      var BOTTOM = [
+        { id:'plus',  name:'ADD',       color:'#a855f7', word:'royal purple' },
+        { id:'mail',  name:'MAIL',      color:'#38bdf8', word:'sapphire' },
+        { id:'pulse', name:'ACTIVITY',  color:'#34d399', word:'emerald' },
+        { id:'globe', name:'WORLDS',    color:'#d4a017', word:'deep gold' },
+        { id:'orbit', name:'ECOSYSTEM', color:'#ea580c', word:'burnt orange' }
+      ];
+      var TILE_COLORS = ['#fb4d5e','#fb923c','#fbbf24','#34d399','#38bdf8','#a78bfa'];
+/* PI-FIX14 glue (NOT family — wiring only): paint the bar orbs with the
+   harvested BOTTOM colours (+ CONNECT from COLOR_FOR), bind press surge
+   + tilt light on the bar stops, and fill any [data-orb] as it appears
+   (static markup parsing in, plus the JS-built "Where you are at" board)
+   — empty ones only, so no orb is ever filled twice. */
+(function(){
+  var PI14_BAR=BOTTOM.slice(); PI14_BAR.push({id:"people",name:"CONNECT",color:COLOR_FOR.people,word:"violet"});
+  function PI14_fillNew(root){
+    var list=[];
+    if(root.matches&&root.matches("[data-orb]"))list.push(root);
+    if(root.querySelectorAll)root.querySelectorAll("[data-orb]").forEach(function(el){list.push(el);});
+    list.forEach(function(el){
+      if(el.innerHTML.trim())return;
+      var g=el.getAttribute("data-orb");
+      fillOrb(el,(g==="n")?'<span class="n-letter">N</span>':svgFor(g));
+      if(COLOR_FOR[g])paintOrb(el,COLOR_FOR[g]);
+      var seg=el.closest("#naya-notif-bar .notif-seg");
+      if(seg){
+        var idx=[].indexOf.call(document.querySelectorAll("#naya-notif-bar .notif-seg"),seg);
+        if(PI14_BAR[idx]){paintOrb(el,PI14_BAR[idx].color);el.style.setProperty("--under",hexA(PI14_BAR[idx].color,.45));}
+        bindSurge(seg,el); bindTilt(seg,el);
+      } else {
+        var btn=el.closest("button"); if(btn){bindSurge(btn,el); bindTilt(btn,el);}
+      }
+    });
+  }
+  function PI14_pass(){PI14_fillNew(document);}
+  if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",PI14_pass);}
+  if(document.body){new MutationObserver(function(muts){muts.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1)PI14_fillNew(n);});});}).observe(document.body,{childList:true,subtree:true});}
+})();
+
+</script>
+
+<script id="redo-app">
+/* ═══ PI REDO — the Anatomy of a Project (SN-4954) as a working surface.
+   A project is the link: world → project → pages, notes, posts, people,
+   all communicating in one place — the snapshot. Everything rendered here
+   is the citizen's own, read from the same store the live build uses
+   (projects · project_intel_items · object_links · project_members ·
+   naya_notes · hub_smart_notes · smart_links), written then read back. ═══ */
+var SB = 'https://dahisasgpfvziswqvmvm.supabase.co/rest/v1';
+var KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRhaGlzYXNncGZ2emlzd3F2bXZtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc2MjM3ODgsImV4cCI6MjEwMzE5OTc4OH0.zX2r3T23sKebUMBdNg-4Noxos8JFOHaK2rRwqAVXU_s';
+
+function smartName(){ try{ var q=new URLSearchParams(location.search).get('me'); if(q){ localStorage.setItem('nayanet_smart_name', q); } var sn=(localStorage.getItem('nayanet_smart_name')||'').trim(); if(!sn){ var sa=''; try{ sa=(window.__nayaAlias||localStorage.getItem('nayanet_smart_alias')||'').trim(); }catch(e){} if(sa){ sn=sa; try{ localStorage.setItem('nayanet_smart_name', sa); }catch(e){} } } return sn; }catch(e){ return ''; } }
+var ME = smartName();
+
+function req(method, path, body){
+  var opts={method:method, headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json'}};
+  if(body){ opts.body=JSON.stringify(body); opts.headers['Prefer']='return=representation'; }
+  return fetch(SB+path, opts).then(function(r){ if(!r.ok) throw new Error(method+' '+path+' → '+r.status); return r.status===204?[]:r.json(); });
+}
+function get(p){ return req('GET', p); }
+function post(p, b){ return req('POST', p, b); }
+function enc(s){ return encodeURIComponent(s); }
+function el(tag, cls, txt){ var e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; }
+function esc(s){ return (s==null?'':String(s)); }
+
+/* ── the four doors, walked AS THE USER (Shawn's redo words): the questions
+   a person would actually want to be asked, in the subject's own words. ── */
+var DOORS = [
+ {id:'you', label:'You', color:'#c9a227', line:'You are the project — becoming who you want to be.',
+  questions:[
+   {q:'What part of your life is this project about?', choices:['My health','My family','My home','My money','My work',"Who I'm becoming"]},
+   {q:'Where are you right now with it — honestly, in one line?'},
+   {q:'Who are you becoming through this?'},
+   {q:'Why does it matter to you — and why now?'},
+   {q:'What does life look like when it is working?'},
+   {q:'What needs to START?'},
+   {q:'What needs to STOP?'},
+   {q:"Who's in your corner on this?"},
+   {q:'By when do you want to feel the change?'},
+   {q:'Your very first step — today.'}]},
+ {id:'learn', label:'Learn', color:'#3fb8ff', line:'You are learning something new.',
+  questions:[
+   {q:'What do you want to learn?'},
+   {q:"What will you be able to DO once you've learned it?"},
+   {q:'What is it for?', choices:['School','A job','A certificate','My business','To teach others','Pure curiosity']},
+   {q:'Where are you starting from?', choices:['Brand new','A little','A fair bit','Advanced']},
+   {q:'How do you learn best?', choices:['Reading','Watching','Doing','Being taught','A mix']},
+   {q:'How much time can you give it each week?'},
+   {q:'By when do you want to have it?'},
+   {q:"Who's learning with you — or who can help when you're stuck?"},
+   {q:"How will you know you've really learned it?"},
+   {q:'Your first step.'}]},
+ {id:'build', label:'Build', color:'#2fe89e', line:'You are building something real.',
+  questions:[
+   {q:'What are you building?'},
+   {q:'Who is it for?'},
+   {q:'Why does it deserve to exist — what is the mission?'},
+   {q:'What does winning look like — and by when?'},
+   {q:'Where are you starting from?', choices:['Just an idea','Early','Already running','Stuck']},
+   {q:'What do you need most first?', choices:['Money','People','Skills','Time','Customers','A plan']},
+   {q:"Who's building it with you?"},
+   {q:'What does DONE look like for stage one?'},
+   {q:'What is the first thing that could get in your way?'},
+   {q:'Your first step.'}]},
+ {id:'create', label:'Create', color:'#e8792e', line:'You are creating something new.',
+  questions:[
+   {q:'What are you creating?'},
+   {q:"Who will experience it — who's it for?"},
+   {q:'What does it look and feel like when it is finished?'},
+   {q:'Where will it live?', choices:['NayaNET','My website','Social','In person','All of them']},
+   {q:'Where are you starting from?', choices:['A dream','Sketched','In progress','Almost there']},
+   {q:'What do you need to make it?'},
+   {q:'By when do you want it out in the world?'},
+   {q:'What does DONE look like?'},
+   {q:'Who could help you make it better?'},
+   {q:'Your first step.'}]}
+];
+function doorById(id){ for(var i=0;i<DOORS.length;i++) if(DOORS[i].id===id) return DOORS[i]; return DOORS[0]; }
+
+/* ── deck ── */
+var deck=document.getElementById('r-deck'), wrap=document.getElementById('r-deckwrap');
+var screens=[], cur=0;
+function setScreens(list){
+  deck.innerHTML=''; screens=list; cur=0;
+  list.forEach(function(s){ deck.appendChild(s.el); });
+  show(0);
+}
+function show(i){
+  if(i<0) i=0; if(i>screens.length-1) i=screens.length-1; cur=i;
+  if(screens[i] && screens[i].onShow) screens[i].onShow();
+  deck.style.transform='translateX('+(-i*100)+'%)';
+  document.getElementById('r-screenname').textContent=screens[i]?screens[i].name:'';
+  document.getElementById('r-prev').style.opacity=i===0?.35:1;
+  document.getElementById('r-next').style.opacity=i===screens.length-1?.35:1;
+}
+document.getElementById('r-prev').addEventListener('click', function(){ show(cur-1); });
+document.getElementById('r-next').addEventListener('click', function(){ show(cur+1); });
+var swipeX=null;
+wrap.addEventListener('pointerdown', function(e){ swipeX=e.clientX; });
+wrap.addEventListener('pointerup', function(e){ if(swipeX==null) return; var d=e.clientX-swipeX; swipeX=null; if(d<-60) show(cur+1); else if(d>60) show(cur-1); });
+
+function board(title, sub, color){
+  var s=el('section','r-screen');
+  var b=el('div','r-board'); b.style.setProperty('--sc', color||'#8e24aa');
+  if(title) b.appendChild(el('h2',null,title));
+  if(sub) b.appendChild(el('p','r-sub',sub));
+  var inner=el('div','r-inner'); b.appendChild(inner); s.appendChild(b);
+  return {el:s, inner:inner, board:b};
+}
+function pill(label, color, onClick){
+  var b=el('button','pbtn',label); b.type='button'; b.style.setProperty('--sc', color||'#8e24aa');
+  if(onClick) b.addEventListener('click', onClick);
+  return b;
+}
+function statusLine(parent){ var p=el('p','r-status'); p.setAttribute('aria-live','polite'); parent.appendChild(p); return p; }
+
+/* ═══ HOME — the citizen's own projects, and the door in ═══ */
+var draft={name:'', line:'', worldId:'', worldName:'', door:null, answers:{}};
+function homeScreens(projects){
+  var list=[];
+  /* — Your projects — */
+  var s1=board('Your projects', ME?('Everything you are working on, '+ME+'. Tap one to open it.'):'Sign in and your projects gather here.', '#8e24aa');
+  if(!projects.length){ s1.inner.appendChild(el('p','r-empty','No projects yet. Start one — it takes a minute, and everything about it gathers in one place.')); }
+  projects.forEach(function(p){
+    var c=el('button','r-proj'); c.style.setProperty('--pc','#8e24aa');
+    c.appendChild(el('b',null,p.name)); if(p.motto) c.appendChild(el('span',null,p.motto));
+    c.addEventListener('click', function(){ openProject(p.id); });
+    s1.inner.appendChild(c);
+  });
+  var st1=statusLine(s1.inner);
+  if(!ME) st1.textContent='Sign in first — once you are signed in, your projects file under your name automatically.';
+  list.push({name:'YOUR PROJECTS', el:s1.el});
+  /* — Start — */
+  var s2=board('Start a project','Name it, say it in one line, and put it on a world if it belongs to one.','#3fb8ff');
+  s2.inner.appendChild(el('p','r-label','Project name'));
+  var nm=el('input','r-input'); nm.id='r-new-name'; nm.maxLength=120; nm.placeholder='e.g. The Harbour Project'; nm.value=draft.name;
+  nm.addEventListener('input', function(){ draft.name=nm.value; }); s2.inner.appendChild(nm);
+  s2.inner.appendChild(el('p','r-label','One line about it (optional)'));
+  var ln=el('input','r-input'); ln.maxLength=200; ln.placeholder='e.g. Bring the old harbour back to life'; ln.value=draft.line;
+  ln.addEventListener('input', function(){ draft.line=ln.value; }); s2.inner.appendChild(ln);
+  s2.inner.appendChild(el('p','r-label','Its world (optional) — a project lives on a world'));
+  var wsel=el('div','r-choices');
+  function wchip(label, id){ var c=el('button','r-choice',label); c.type='button'; if(draft.worldId===id) c.classList.add('on');
+    c.addEventListener('click', function(){ draft.worldId=id; draft.worldName=''; wsel.querySelectorAll('.r-choice').forEach(function(x){x.classList.remove('on');}); c.classList.add('on'); wn.style.display='none'; });
+    return c; }
+  wsel.appendChild(wchip('No world yet',''));
+  projects.forEach(function(p){ wsel.appendChild(wchip(p.name, p.id)); });
+  wsel.appendChild(wchip('＋ A new world','__new'));
+  s2.inner.appendChild(wsel);
+  var wn=el('input','r-input'); wn.placeholder='Name the new world'; wn.style.display='none'; wn.maxLength=120;
+  wn.addEventListener('input', function(){ draft.worldName=wn.value; });
+  wsel.lastChild.addEventListener('click', function(){ wn.style.display=''; wn.focus(); });
+  s2.inner.appendChild(wn);
+  var st2=statusLine(s2.inner);
+  var nx=pill('PICK YOUR DOOR →','#3fb8ff', function(){ if(!draft.name.trim()){ st2.textContent='Give the project a name first.'; return; } show(cur+1); });
+  var rb=el('div','r-rowbtns'); rb.appendChild(nx); s2.inner.appendChild(rb);
+  list.push({name:'START', el:s2.el});
+  /* — Doors — */
+  var s3=board('Pick your door','Four ways to build on a project. Pick the one that sounds like you.','#c9a227');
+  var dg=el('div','r-doors');
+  DOORS.forEach(function(d){
+    var c=el('button','r-door'); c.style.setProperty('--dc', d.color);
+    c.appendChild(el('b',null,d.label)); c.appendChild(el('span',null,d.line));
+    if(draft.door===d.id) c.classList.add('on');
+    c.addEventListener('click', function(){ draft.door=d.id; dg.querySelectorAll('.r-door').forEach(function(x){x.classList.remove('on');}); c.classList.add('on'); });
+    dg.appendChild(c);
+  });
+  s3.inner.appendChild(dg);
+  var st3=statusLine(s3.inner);
+  var rb3=el('div','r-rowbtns'); rb3.appendChild(pill('ANSWER THE QUESTIONS →','#c9a227', function(){ if(!draft.door){ st3.textContent='Pick a door first.'; return; } buildFlow(); })); s3.inner.appendChild(rb3);
+  list.push({name:'PICK YOUR DOOR', el:s3.el});
+  return list;
+}
+function buildFlow(){
+  var d=doorById(draft.door); draft.answers={};
+  var base=homeScreensCache.slice(0,3);
+  var qs=d.questions.map(function(qq, i){
+    var s=board('Question '+(i+1)+' of '+d.questions.length, d.label+' — '+d.line, d.color);
+    s.inner.appendChild(el('p','r-q', qq.q));
+    var inp;
+    if(qq.choices){
+      inp=el('input','r-input'); inp.style.display='none';
+      var ch=el('div','r-choices');
+      qq.choices.forEach(function(c){ var b=el('button','r-choice',c); b.type='button';
+        b.addEventListener('click', function(){ draft.answers[i]=c; inp.value=c; ch.querySelectorAll('.r-choice').forEach(function(x){x.classList.remove('on');}); b.classList.add('on'); });
+        ch.appendChild(b); });
+      s.inner.appendChild(ch);
+      var or=el('p','r-label','Or say it in your own words'); s.inner.appendChild(or);
+    }
+    if(!inp){ inp=el('textarea','r-area'); inp.rows=3; }
+    inp.addEventListener('input', function(){ draft.answers[i]=inp.value; });
+    s.inner.appendChild(inp);
+    var rb=el('div','r-rowbtns');
+    rb.appendChild(pill(i===d.questions.length-1?'REVIEW →':'NEXT →', d.color, function(){ show(cur+1); }));
+    s.inner.appendChild(rb);
+    return {name:'QUESTION '+(i+1)+' OF '+d.questions.length, el:s.el};
+  });
+  /* — Review & create — */
+  var rv=board('Where you are at','Everything you said, in one place. Create it and it all gathers here.','#d4a017');
+  var sum=el('div'); rv.inner.appendChild(sum);
+  function fillSum(){ sum.innerHTML='';
+    sum.appendChild(el('p','r-answer','')); sum.lastChild.innerHTML='';
+    var a1=el('div','r-answer'); a1.appendChild(el('p','r-aq','PROJECT')); a1.appendChild(el('p','r-aa', draft.name+(draft.line?' — '+draft.line:''))); sum.appendChild(a1);
+    var a2=el('div','r-answer'); a2.appendChild(el('p','r-aq','DOOR')); a2.appendChild(el('p','r-aa', d.label+' — '+d.line)); sum.appendChild(a2);
+    d.questions.forEach(function(qq,i){ if(!draft.answers[i]) return; var a=el('div','r-answer'); a.appendChild(el('p','r-aq', qq.q)); a.appendChild(el('p','r-aa', draft.answers[i])); sum.appendChild(a); });
+  }
+  fillSum();
+  var st=statusLine(rv.inner);
+  var rb2=el('div','r-rowbtns');
+  rb2.appendChild(pill('CREATE PROJECT','#d4a017', function(){ createProject(st); }));
+  rv.inner.appendChild(rb2);
+  qs.push({name:'WHERE YOU ARE AT', el:rv.el, onShow:fillSum});
+  setScreens(base.concat(qs));
+  show(3);
+}
+var homeScreensCache=[];
+function createProject(st){
+  if(!ME){ st.textContent='Sign in first — once you are signed in, your projects file under your name automatically.'; return; }
+  var d=doorById(draft.door); st.textContent='Creating…';
+  var worldP=Promise.resolve(draft.worldId==='__new'?null:draft.worldId);
+  if(draft.worldId==='__new' && draft.worldName.trim()){
+    worldP=post('/projects', {owner_alias:ME, name:draft.worldName.trim(), motto:'A world'}).then(function(r){ return r[0].id; });
+  }
+  worldP.then(function(worldId){
+    return post('/projects', {owner_alias:ME, name:draft.name.trim(), motto:draft.line.trim()||null}).then(function(rows){
+      var p=rows[0]; var chain=Promise.resolve();
+      var items=[{project_id:p.id, item_key:'citizen:door', title:'Door', state:'in-motion', detail:d.label+' — '+d.line, sort:0}];
+      d.questions.forEach(function(qq,i){ if(draft.answers[i]) items.push({project_id:p.id, item_key:'citizen:q'+('0'+(i+1)).slice(-2), title:qq.q, state:'in-motion', detail:String(draft.answers[i]), sort:i+1}); });
+      items.forEach(function(it){ chain=chain.then(function(){ return post('/project_intel_items', it).catch(function(){ return null; }); }); });
+      if(worldId){ chain=chain.then(function(){ return post('/object_links', {owner_alias:ME, a_kind:'project', a_id:p.id, b_kind:'world', b_id:worldId, b_label:draft.worldName||'Its world'}).catch(function(){ return null; }); }); }
+      return chain.then(function(){ return get('/projects?id=eq.'+p.id); }).then(function(back){
+        if(!back.length) throw new Error('read-back failed');
+        openProject(p.id);
+      });
+    });
+  }).catch(function(e){ st.textContent='That did not save — check your connection and try again.'; });
+}
+
+/* ═══ PROJECT — the snapshot is the heart ═══ */
+var P=null, PLINKS=[], PMEMBERS=[], PINTEL=[];
+var KIND_LABEL={ 'naya_note':'YOUR NOTE', 'smart_note':'SMART NOTE', 'post':'POST', 'page':'PAGE', 'world':'WORLD', 'dashboard':'DASHBOARD', 'calendar':'CALENDAR' };
+var KIND_COLOR={ 'naya_note':'#3fb8ff', 'smart_note':'#c9a227', 'post':'#2fe89e', 'page':'#e8792e', 'world':'#d4a017', 'dashboard':'#8e24aa', 'calendar':'#07925f' };
+function openProject(id){
+  Promise.all([
+    get('/projects?id=eq.'+id),
+    get('/object_links?a_kind=eq.project&a_id=eq.'+id+'&order=created_at.asc'),
+    get('/project_members?project_id=eq.'+id+'&order=created_at.asc'),
+    get('/project_intel_items?project_id=eq.'+id+'&order=sort.asc')
+  ]).then(function(r){
+    P=r[0][0]; PLINKS=r[1]||[]; PMEMBERS=r[2]||[]; PINTEL=r[3]||[];
+    if(!P) return;
+    setScreens(projectScreens());
+    show(0);
+  }).catch(function(){});
+}
+function doorOf(){ var it=PINTEL.filter(function(x){ return x.item_key==='citizen:door'; })[0]; return it?it.detail:''; }
+function answersOf(){ return PINTEL.filter(function(x){ return /^citizen:q\d+$/.test(x.item_key); }); }
+function buildSnapshotScreen(){
+  var door=doorOf();
+  var sn=board(P.name, (P.motto?P.motto+' · ':'')+(door||'Your project, gathered in one place.'), '#d4a017');
+  var counts=el('div','r-counts');
+  function cnt(label, n){ var c=el('span','r-count', label+' · '+n); counts.appendChild(c); }
+  var byKind={}; PLINKS.forEach(function(l){ byKind[l.b_kind]=(byKind[l.b_kind]||0)+1; });
+  cnt('Notes', (byKind['naya_note']||0)+(byKind['smart_note']||0)); cnt('Posts', byKind['post']||0);
+  cnt('Pages', byKind['page']||0); cnt('Worlds', byKind['world']||0); cnt('People', PMEMBERS.length);
+  sn.inner.appendChild(counts);
+  if(!PLINKS.length && !PMEMBERS.length){
+    sn.inner.appendChild(el('p','r-empty','Nothing linked yet. A project is the link — add your notes, posts, pages and people, and they all stand here together, talking to each other.'));
+  } else {
+    var tg=el('div','r-tiles');
+    PLINKS.forEach(function(l){
+      var t=el('div','r-tile'); t.style.setProperty('--tc', KIND_COLOR[l.b_kind]||'#fff');
+      t.appendChild(el('p','r-kind', KIND_LABEL[l.b_kind]||l.b_kind.toUpperCase()));
+      t.appendChild(el('p','r-tt', l.b_label||'Linked'));
+      tg.appendChild(t);
+    });
+    PMEMBERS.forEach(function(m){
+      var t=el('div','r-tile'); t.style.setProperty('--tc','#c9a227');
+      t.appendChild(el('p','r-kind','PERSON')); t.appendChild(el('p','r-tt', m.member_label||m.member_ref));
+      tg.appendChild(t);
+    });
+    sn.inner.appendChild(tg);
+  }
+  var srb=el('div','r-rowbtns');
+  srb.appendChild(pill('＋ ADD TO THIS PROJECT','#d4a017', function(){ show(1); }));
+  srb.appendChild(pill('YOUR ANSWERS →','#3fb8ff', function(){ show(10); }));
+  sn.inner.appendChild(srb);
+  return {name:'SNAPSHOT', el:sn.el};
+}
+function refreshSnapshot(){
+  if(!P) return;
+  Promise.all([
+    get('/object_links?a_kind=eq.project&a_id=eq.'+P.id+'&order=created_at.asc'),
+    get('/project_members?project_id=eq.'+P.id+'&order=created_at.asc')
+  ]).then(function(r){
+    PLINKS=r[0]||[]; PMEMBERS=r[1]||[];
+    var ns=buildSnapshotScreen();
+    if(deck.children[0]) deck.replaceChild(ns.el, deck.children[0]);
+    screens[0]=ns;
+  }).catch(function(){});
+}
+function projectScreens(){
+  var list=[];
+  list.push(buildSnapshotScreen());
+  /* — Add hub — */
+  var ad=board('Add to '+P.name,'A project is always receiving. Pick what to link in — it stands in the snapshot the moment it is added.','#2fe89e');
+  var kinds=[['page','＋ Add a page'],['world','＋ Add a world'],['smart_note','＋ Add Smart Notes'],['naya_note','＋ Add your notes'],['post','＋ Add posts'],['dashboard','＋ Add your Dashboard'],['calendar','＋ Add your Calendar'],['person','＋ Add a person']];
+  var kg=el('div','r-doors');
+  kinds.forEach(function(k, i){
+    var c=el('button','r-door'); c.style.setProperty('--dc', KIND_COLOR[k[0]]||'#c9a227');
+    c.appendChild(el('b',null,k[1].replace('＋ ',''))); c.appendChild(el('span',null,'Link it into this project'));
+    c.addEventListener('click', function(){ show(2+i); });
+    kg.appendChild(c);
+  });
+  ad.inner.appendChild(kg);
+  list.push({name:'ADD', el:ad.el});
+  /* — Pickers (one screen per kind) — */
+  kinds.forEach(function(k){ list.push(pickerScreen(k[0])); });
+  /* — Answers — */
+  var an=board('Your answers','What you said when you started — your words, kept.','#3fb8ff');
+  var ans=answersOf();
+  if(!ans.length) an.inner.appendChild(el('p','r-empty','No answers yet.'));
+  ans.forEach(function(a){ var d=el('div','r-answer'); d.appendChild(el('p','r-aq', a.title)); d.appendChild(el('p','r-aa', a.detail||'')); an.inner.appendChild(d); });
+  list.push({name:'ANSWERS', el:an.el});
+  /* — Notes — */
+  var nt=board('Notes in this project','Your notes and Smart Notes, standing in the project.','#3fb8ff');
+  var notes=PLINKS.filter(function(l){ return l.b_kind==='naya_note'||l.b_kind==='smart_note'; });
+  if(!notes.length) nt.inner.appendChild(el('p','r-empty','No notes linked yet — add some from the Add screen.'));
+  notes.forEach(function(l){ var r=el('div','r-linkrow'); var lt=el('div','r-lt', l.b_label||'Note'); lt.appendChild(el('small',null, KIND_LABEL[l.b_kind])); r.appendChild(lt); nt.inner.appendChild(r); });
+  list.push({name:'NOTES', el:nt.el});
+  /* — Posts, pages & worlds — */
+  var pp=board('Posts, pages & worlds','Everything you have published or built that belongs to this project.','#e8792e');
+  var rest=PLINKS.filter(function(l){ return ['post','page','world','dashboard','calendar'].indexOf(l.b_kind)>=0; });
+  if(!rest.length) pp.inner.appendChild(el('p','r-empty','Nothing linked yet — add some from the Add screen.'));
+  rest.forEach(function(l){ var r=el('div','r-linkrow'); var lt=el('div','r-lt', l.b_label||'Linked'); lt.appendChild(el('small',null, KIND_LABEL[l.b_kind])); r.appendChild(lt); pp.inner.appendChild(r); });
+  list.push({name:'POSTS & PAGES', el:pp.el});
+  /* — People — */
+  var pe=board('People','Who is working on this with you.','#c9a227');
+  if(!PMEMBERS.length) pe.inner.appendChild(el('p','r-empty','Nobody yet — add a person from the Add screen.'));
+  PMEMBERS.forEach(function(m){ var r=el('div','r-linkrow'); r.appendChild(el('div','r-lt', m.member_label||m.member_ref)); pe.inner.appendChild(r); });
+  var home2=el('div','r-rowbtns'); home2.appendChild(pill('← ALL YOUR PROJECTS','#8e24aa', function(){ loadHome(); }));
+  pe.inner.appendChild(home2);
+  list.push({name:'PEOPLE', el:pe.el});
+  return list;
+}
+function pickerScreen(kind){
+  var titles={page:'Add a page', world:'Add a world', smart_note:'Add Smart Notes', naya_note:'Add your notes', post:'Add posts', dashboard:'Add your Dashboard', calendar:'Add your Calendar', person:'Add a person'};
+  var s=board(titles[kind], 'Only yours shows here. Tap ADD and it stands in the snapshot.', KIND_COLOR[kind]||'#fff');
+  var body=el('div'); body.appendChild(el('p','r-empty','Reading yours…')); s.inner.appendChild(body);
+  var linked={}; PLINKS.forEach(function(l){ if(l.b_kind===kind) linked[l.b_id]=true; });
+  function row(title, sub, id, onAdd){
+    var r=el('div','r-linkrow');
+    var lt=el('div','r-lt', title); if(sub){ var sm=el('small',null,sub); lt.appendChild(sm); }
+    r.appendChild(lt);
+    if(linked[id]){ r.appendChild(el('span','r-count','IN THE PROJECT')); }
+    else { var b=pill('ADD', KIND_COLOR[kind]||'#fff', function(){ onAdd(b); }); r.appendChild(b); }
+    return r;
+  }
+  function done(btn, id){ btn.textContent='IN THE PROJECT'; btn.setAttribute('disabled',''); linked[id]=true; refreshSnapshot(); }
+  function link(id, label, btn){
+    post('/object_links', {owner_alias:ME, a_kind:'project', a_id:P.id, b_kind:kind, b_id:id, b_label:label})
+      .then(function(){ return get('/object_links?a_kind=eq.project&a_id=eq.'+P.id+'&b_id=eq.'+enc(id)); })
+      .then(function(back){ if(back.length) done(btn, id); else btn.textContent='TRY AGAIN'; })
+      .catch(function(){ btn.textContent='TRY AGAIN'; });
+  }
+  function fill(rows, emptyMsg){
+    body.innerHTML='';
+    if(!rows.length){ body.appendChild(el('p','r-empty', emptyMsg)); return; }
+    rows.forEach(function(r){ body.appendChild(r); });
+  }
+  if(kind==='naya_note'){
+    get('/naya_notes?owner_alias=eq.'+enc(ME)+'&order=created_at.desc&limit=50').then(function(rows){
+      fill(rows.map(function(n){ return row(n.title||'Note', (n.body||'').slice(0,80), n.id, function(b){ link(n.id, n.title||'Note', b); }); }), 'You have no notes yet. Notes you write gather here, ready to link.');
+    }).catch(function(){ fill([], 'Your notes would not load — check your connection.'); });
+  } else if(kind==='smart_note' || kind==='post' || kind==='page'){
+    var src = kind==='smart_note'?'citizen-smart-note':(kind==='post'?'citizen-post':'citizen-page');
+    get('/hub_smart_notes?author=eq.'+enc(ME)+'&source=eq.'+src+'&order=created_at.desc&limit=50').then(function(rows){
+      fill(rows.map(function(n){ return row((n.title||'').replace(/^Page — /,''), n.nutshell||'', n.id, function(b){ link(n.id, (n.title||'').replace(/^Page — /,''), b); }); }),
+        kind==='page'?'You have no pages yet. Pages you create gather here.':(kind==='post'?'You have no posts yet. Posts you write gather here.':'You have no Smart Notes yet. Smart Notes you file gather here.'));
+    }).catch(function(){ fill([], 'That list would not load — check your connection.'); });
+  } else if(kind==='world'){
+    get('/projects?owner_alias=eq.'+enc(ME)+'&order=created_at.desc&limit=50').then(function(rows){
+      rows=rows.filter(function(p){ return p.id!==P.id; });
+      fill(rows.map(function(p){ return row(p.name, p.motto||'One of your worlds', p.id, function(b){ link(p.id, p.name, b); }); }), 'No other worlds yet. A world you start becomes a project you can link from.');
+    }).catch(function(){ fill([], 'Your worlds would not load — check your connection.'); });
+  } else if(kind==='dashboard' || kind==='calendar'){
+    var label = kind==='dashboard'?'My Dashboard':'My Calendar';
+    var sub = kind==='dashboard'?'Your numbers, linked into this project.':'Your days — from this project you see its notes, pages and URLs by day.';
+    fill([row(label, sub, kind, function(b){ link(kind, label, b); })], '');
+  } else if(kind==='person'){
+    body.innerHTML='';
+    body.appendChild(el('p','r-label','Their name'));
+    var inp=el('input','r-input'); inp.placeholder='e.g. Alex Rivers'; inp.maxLength=80; body.appendChild(inp);
+    var rb=el('div','r-rowbtns'); var st=statusLine(body);
+    rb.appendChild(pill('ADD PERSON','#c9a227', function(){
+      var v=inp.value.trim(); if(!v){ st.textContent='Write their name first.'; return; }
+      post('/project_members', {project_id:P.id, member_ref:v.toLowerCase().replace(/\s+/g,'-'), member_label:v, added_by:ME})
+        .then(function(){ return get('/project_members?project_id=eq.'+P.id+'&member_label=eq.'+enc(v)); })
+        .then(function(back){ if(back.length){ PMEMBERS.push(back[0]); refreshSnapshot(); st.textContent=v+' is in the project — see them on the Snapshot and People screens.'; inp.value=''; } else st.textContent='That did not save — try again.'; })
+        .catch(function(){ st.textContent='That did not save — try again.'; });
+    }));
+    body.appendChild(rb);
+  }
+  return {name:(titles[kind]||'ADD').toUpperCase(), el:s.el};
+}
+
+/* ── boot ── */
+function loadHome(){
+  if(!ME){ document.getElementById('r-me-line').textContent='Sign in and your projects gather here.'; homeScreensCache=homeScreens([]); setScreens(homeScreensCache); return; }
+  get('/projects?owner_alias=eq.'+enc(ME)+'&order=created_at.desc').then(function(rows){
+    document.getElementById('r-me-line').textContent='Gathered under '+ME+' — your projects, and the ones you are a member of.';
+    homeScreensCache=homeScreens(rows||[]); setScreens(homeScreensCache);
+    var pid=new URLSearchParams(location.search).get('p');
+    if(pid) openProject(pid);
+  }).catch(function(){ homeScreensCache=homeScreens([]); setScreens(homeScreensCache); });
+}
+loadHome();
+</script>
+</body>
+</html>
