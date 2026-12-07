@@ -122,17 +122,27 @@
      Newfoundland), churchill (Churchill - Manitoba), kluane
      (Kluane - Yukon), greatslave (Great Slave Lake - Northwest
      Territories). Aurora's clips are night imagery keyed to the
-     dusk slot — its only honest state. */
+     dusk slot — its only honest state.
+     CLIP COUNT (2026-12-06 completion round): moraine 6/6 · niagara
+     6/6 · lakelouise 5/6 (dusk single take; its B failed the audit —
+     light raced to night — regen owed) · peggys 2/6 (pair REGENERATED
+     v2 after Shawn's direction catch) · longbeach 2/6 · athabasca 2/6 ·
+     emerald 2/6 · cathedral 2/6 · aurora 2/6 (A flagged in the audit —
+     viewpoint morph, regen owed; B verified true) = 30 clips, plus
+     moraine-timelapse.mp4 behind the ?timelapse=1 door. */
   var SCENES = [
     { id:"moraine",    name:"Moraine Lake",    sub:"Alberta",          amb:"water", lead:"day",   perspective:"Scene",
       states:{ dawn:["moraine-dawn-loop.mp4","moraine-dawn-loop-b.mp4"],
                day:["moraine-loop.mp4","moraine-loop-b.mp4"],
                dusk:["moraine-dusk-loop.mp4","moraine-dusk-loop-b.mp4"] } },
     { id:"lakelouise", name:"Lake Louise",     sub:"Alberta",          amb:"water", lead:"dawn",  perspective:"Human",
-      states:{ dawn:["lakelouise-loop.mp4","lakelouise-loop-b.mp4"] } },
+      states:{ dawn:["lakelouise-loop.mp4","lakelouise-loop-b.mp4"],
+               day:["lakelouise-day-loop.mp4","lakelouise-day-loop-b.mp4"],
+               dusk:["lakelouise-dusk-loop.mp4"] } },
     { id:"niagara",    name:"Niagara Falls",   sub:"Ontario",          amb:"falls", lead:"day",   perspective:"Scene",
       states:{ dawn:["niagara-dawn-loop.mp4","niagara-dawn-loop-b.mp4"],
-               day:["niagara-loop.mp4","niagara-loop-b.mp4"] } },
+               day:["niagara-loop.mp4","niagara-loop-b.mp4"],
+               dusk:["niagara-dusk-loop.mp4","niagara-dusk-loop-b.mp4"] } },
     { id:"peggys",     name:"Peggy's Cove",    sub:"Nova Scotia",      amb:"ocean", lead:"dusk",  perspective:"Scene",
       states:{ day:["peggys-loop.mp4","peggys-loop-b.mp4"] } },
     { id:"longbeach",  name:"Long Beach",      sub:"Tofino \u00b7 British Columbia", amb:"ocean", lead:"dusk", perspective:"Human",
@@ -176,6 +186,12 @@
   var wxGrade = document.getElementById('wxGrade');
   var wxCanvas = document.getElementById('wxCanvas');
   var qs = new URLSearchParams(location.search);
+
+  /* THE TIMELAPSE DOOR (?timelapse=1): Moraine Lake's day slot plays the
+     TRUE TIMELAPSE — the scene's own graded stills (dawn -> day -> dusk
+     -> night) as smooth compressed time. Built 2026-12-06 on Shawn's
+     order; the realism comparison lives in BUILD-RECORD.md. */
+  if (qs.get('timelapse') === '1'){ byId.moraine.states.day = ["moraine-timelapse.mp4"]; }
 
   /* ---------- THE HOME (demo home: Kelowna, BC) ---------- */
   var HOME = { lat: 49.888, lon: -119.496, tz: 'America/Vancouver' };
