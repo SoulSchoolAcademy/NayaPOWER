@@ -1,0 +1,210 @@
+{
+ "stations": [
+  {
+   "current": 0,
+   "station": "INVITATION",
+   "mainClass": "pm-main",
+   "A": {
+    "visible": false,
+    "kind": "IMG",
+    "text": ""
+   },
+   "B": {
+    "visible": false,
+    "kind": "IMG",
+    "text": ""
+   },
+   "centre": {
+    "kind": "TEXT",
+    "text": "Your Story's Name"
+   },
+   "announce": false
+  },
+  {
+   "current": 1,
+   "station": "YOUR CHAPTER NAME",
+   "mainClass": "pm-main arr-full",
+   "A": {
+    "visible": false,
+    "kind": "TEXT",
+    "text": "A new board, added to your page. It stands here ready — tap "
+   },
+   "B": {
+    "visible": false,
+    "kind": "TEXT",
+    "text": "Boards are added one at a time, right where you stand in the"
+   },
+   "centre": {
+    "kind": "NONE",
+    "text": ""
+   },
+   "announce": true
+  },
+  {
+   "current": 2,
+   "station": "YOUR CHAPTER NAME",
+   "mainClass": "pm-main arr-tt-right",
+   "A": {
+    "visible": false,
+    "kind": "IMG",
+    "text": ""
+   },
+   "B": {
+    "visible": false,
+    "kind": "IMG",
+    "text": ""
+   },
+   "centre": {
+    "kind": "TEXT",
+    "text": "Your chapter opens here. This wide two-thirds board holds ab"
+   },
+   "announce": false
+  },
+  {
+   "current": 3,
+   "station": "YOUR CHAPTER NAME",
+   "mainClass": "pm-main",
+   "A": {
+    "visible": false,
+    "kind": "IMG",
+    "text": ""
+   },
+   "B": {
+    "visible": false,
+    "kind": "IMG",
+    "text": ""
+   },
+   "centre": {
+    "kind": "TEXT",
+    "text": "Your words between two pictures — about twenty words fit her"
+   },
+   "announce": false
+  },
+  {
+   "current": 4,
+   "station": "YOUR CHAPTER NAME",
+   "mainClass": "pm-main",
+   "A": {
+    "visible": false,
+    "kind": "TEXT",
+    "text": "A text board — about forty words fit on a side board like th"
+   },
+   "B": {
+    "visible": false,
+    "kind": "TEXT",
+    "text": "A text board — about forty words fit on a side board like th"
+   },
+   "centre": {
+    "kind": "TEXT",
+    "text": "A text board — about twenty words fit in the middle."
+   },
+   "announce": false
+  },
+  {
+   "current": 5,
+   "station": "YOUR CHAPTER NAME",
+   "mainClass": "pm-main",
+   "A": {
+    "visible": false,
+    "kind": "TEXT",
+    "text": "Words beside a picture — about forty words fit here."
+   },
+   "B": {
+    "visible": false,
+    "kind": "TEXT",
+    "text": "Words beside a picture — about forty words fit here."
+   },
+   "centre": {
+    "kind": "IMG",
+    "text": ""
+   },
+   "announce": false
+  },
+  {
+   "current": 6,
+   "station": "YOUR CHAPTER NAME",
+   "mainClass": "pm-main",
+   "A": {
+    "visible": false,
+    "kind": "TEXT",
+    "text": "Words beside a picture — about forty words fit here."
+   },
+   "B": {
+    "visible": false,
+    "kind": "TEXT",
+    "text": "Words beside a picture — about forty words fit here."
+   },
+   "centre": {
+    "kind": "IMG",
+    "text": ""
+   },
+   "announce": false
+  },
+  {
+   "current": 7,
+   "station": "YOUR CHAPTER NAME",
+   "mainClass": "pm-main",
+   "A": {
+    "visible": false,
+    "kind": "TEXT",
+    "text": "Words beside a picture — about forty words fit here."
+   },
+   "B": {
+    "visible": false,
+    "kind": "TEXT",
+    "text": "Words beside a picture — about forty words fit here."
+   },
+   "centre": {
+    "kind": "IMG",
+    "text": ""
+   },
+   "announce": false
+  },
+  {
+   "current": 8,
+   "station": "YOUR CHAPTER NAME",
+   "mainClass": "pm-main",
+   "A": {
+    "visible": false,
+    "kind": "TEXT",
+    "text": "The wisdom from this chapter: your chapter's one wisdom line"
+   },
+   "B": {
+    "visible": false,
+    "kind": "TEXT",
+    "text": ""
+   },
+   "centre": {
+    "kind": "IMG",
+    "text": ""
+   },
+   "announce": false
+  }
+ ],
+ "stationCount": 9,
+ "pageerrors": [],
+ "ending": [
+  {
+   "size": "one-third",
+   "line": "Learn. Create. Connect. And grow with us.",
+   "label": "Join",
+   "link": "https://nayanet.app/",
+   "w": 354
+  },
+  {
+   "size": "two-thirds",
+   "line": "Learn. Create. Connect. And grow with us.",
+   "label": "Join",
+   "link": "https://nayanet.app/",
+   "w": 354
+  },
+  {
+   "size": "full",
+   "line": "Learn. Create. Connect. And grow with us.",
+   "label": "Join",
+   "link": "https://nayanet.app/",
+   "w": 354
+  }
+ ],
+ "endingPageerrors": []
+}

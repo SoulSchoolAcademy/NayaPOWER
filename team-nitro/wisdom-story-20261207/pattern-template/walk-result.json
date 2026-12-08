@@ -1,5 +1,5 @@
 {
- "url": "http://127.0.0.1:8947/story-of-wisdom-final-form.html",
+ "url": "https://wisdomladder.nayanet.app/",
  "stations": [
   {
    "current": 0,
@@ -364,17 +364,17 @@
  },
  "pageerrors": [],
  "desktopF1": {
-  "current": 2,
+  "current": 1,
   "A": {
-   "w": 406,
-   "display": "flex"
+   "w": 0,
+   "display": "none"
   },
   "B": {
    "w": 0,
    "display": "none"
   },
-  "artW": 812,
-  "mainClass": "pm-main arr-tt-right"
+  "artW": 1234,
+  "mainClass": "pm-main arr-full"
  },
  "desktopPageerrors": [],
  "annotStations": []

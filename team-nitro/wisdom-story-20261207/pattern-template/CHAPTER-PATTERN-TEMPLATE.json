@@ -275,5 +275,119 @@
   "third side": "40 / 255",
   "third middle": "20 / 125",
   "closing": "40 / 255"
+ },
+ "identity": {
+  "book": "The chapter pattern of The Story of the Wisdom Ladder (Prologue unit, staged at wisdomladder.nayanet.app).",
+  "citizen": "The ADD A STORY starting template (Shawn's ruling 2026-12-08 ~08:47 MST): click Add a Story and the story starts in this pattern — every block changeable, deletable, addable, movable; a starting point, not a cage.",
+  "standaloneFile": "CHAPTER-PATTERN-TEMPLATE.html (story folder root) — the pattern unit standing alone: cover + announcement + F1..F6 + closing, neutral placeholders, mock images."
+ },
+ "family": {
+  "cover": {
+   "name": "Story Cover",
+   "arrangement": "IMAGE · TEXT · IMAGE — the page family's own cover screen: two one-third images flanking a middle text board; the name of the book stands in the masthead above the board, the story's opening line is the board's saying",
+   "seats": {
+    "cover-img (img store)": "left image (mock in the template)",
+    "cover-saying (txt store)": "the middle board — the opening line; the book's name rides the masthead (np-tag)",
+    "cover-img-r (img store)": "right image (mock in the template)"
+   },
+   "inTheRun": "The same arrangement opens the slide run as station 0 (thirds): img seats 0-A / 0-B, name board at txt 0-C.",
+   "stands": "The cover screen of CHAPTER-PATTERN-TEMPLATE.html — the first thing a reader sees, before the chapter pattern. Edited through the same doors as every board (the cover is the owner's first page in this family)."
+  },
+  "endingBlock": {
+   "name": "Ending block",
+   "kind": "Smart Block in the template master's block family (same graphite, same doors); file: pattern-template/ENDING-BLOCK.html",
+   "formats": [
+    {
+     "size": "one-third",
+     "primary": true,
+     "standsIn": "one seat of a thirds row"
+    },
+    {
+     "size": "two-thirds",
+     "primary": false,
+     "standsIn": "the wide seat of a two-thirds frame"
+    },
+    {
+     "size": "full",
+     "primary": false,
+     "standsIn": "a full page"
+    }
+   ],
+   "editableFields": {
+    "line": {
+     "default": "Learn. Create. Connect. And grow with us.",
+     "door": "the block's own edit door (tap the block, edit the words in place)"
+    },
+    "buttonLabel": {
+     "default": "Join",
+     "door": "the block's own edit door"
+    },
+    "link": {
+     "default": "the creator's own affiliate link — inserted when the block is added, swapped like an image through the same edit doors; on NayaNET's own stories the house link https://nayanet.app/",
+     "door": "the block's own edit door"
+    }
+   },
+   "hardCoded": "nothing — line, button label and link are all owner-editable fields; a citizen can point the button at their own website or social site instead of NayaNET",
+   "libraryRegistration": {
+    "library": "the page family's Smart Block library — the clone store's 'added' list in naya-page-clone-v1 (the same list that carries The Thirds Board, Two-Thirds Left, Two-Thirds Right, The Full Board), surfaced by the plus panel's Add Smart Block / Add a board doors",
+    "entriesToAdd": [
+     {
+      "name": "Ending Block — One-Third",
+      "size": "one-third",
+      "libraryEntry": {
+       "at": null,
+       "chapter": {
+        "t": "Ending Block",
+        "layout": "thirds",
+        "block": {
+         "type": "ending",
+         "size": "one-third",
+         "line": "Learn. Create. Connect. And grow with us.",
+         "buttonLabel": "Join",
+         "link": ""
+        }
+       }
+      }
+     },
+     {
+      "name": "Ending Block — Two-Thirds",
+      "size": "two-thirds",
+      "libraryEntry": {
+       "at": null,
+       "chapter": {
+        "t": "Ending Block",
+        "layout": "tt-right",
+        "block": {
+         "type": "ending",
+         "size": "two-thirds",
+         "line": "Learn. Create. Connect. And grow with us.",
+         "buttonLabel": "Join",
+         "link": ""
+        }
+       }
+      }
+     },
+     {
+      "name": "Ending Block — Full",
+      "size": "full",
+      "libraryEntry": {
+       "at": null,
+       "chapter": {
+        "t": "Ending Block",
+        "layout": "full",
+        "block": {
+         "type": "ending",
+         "size": "full",
+         "line": "Learn. Create. Connect. And grow with us.",
+         "buttonLabel": "Join",
+         "link": ""
+        }
+       }
+      }
+     }
+    ],
+    "phase5Wiring": "Add the three entries to the master library list; the Add a Story and Add a Page template lists offer the Ending block beside the chapter pattern; Add Smart Block offers it anywhere a citizen builds. The block renderer reads chapter.block{type:ending} and renders the graphite board + .naya-btn from ENDING-BLOCK.html; the edit door edits line, buttonLabel and link in place."
+   }
+  }
  }
 }
