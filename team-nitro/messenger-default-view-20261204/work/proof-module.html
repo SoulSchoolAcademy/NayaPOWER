@@ -8889,8 +8889,8 @@ function $$(s,r){ return [].slice.call((r||document).querySelectorAll(s)); }
 
 /* ───────── 1 · VOICE — bake on create; Play only when ready ─────────
    Shawn's standard (2026-12-08 14:54 MST): press Play → sound, at
-   once, on the FIRST play, every board, short or long. There is no
-   waiting state, and nothing on a board describes one. A board's
+   once, every board, short or long. There is no waiting state, and
+   nothing on a board describes one. A board's
    audio is baked when the board is created, arrives, or is saved —
    never on a press — through the worker's own doors: POST
    /synthesize (cache-first, the queue of record) and POST /stream
