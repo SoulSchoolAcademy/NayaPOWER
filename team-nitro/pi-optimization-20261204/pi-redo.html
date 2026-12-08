@@ -575,6 +575,23 @@ body{margin:0;font-family:'Marcellus',serif;color:#fff;background:
   border:1.5px solid color-mix(in srgb, var(--sc) 68%, #fff 14%);border-radius:22px;
   box-shadow:0 0 0 1px rgba(0,0,0,.90),0 24px 48px rgba(0,0,0,.72), inset 0 2px 0 rgba(255,255,255,.5), inset 0 -1px 0 rgba(0,0,0,.88);
   padding:20px 18px 18px;margin:auto 0}
+.r-board{transition:box-shadow .3s ease}
+@media (hover:hover){ .r-board:hover{box-shadow:0 0 0 1px rgba(0,0,0,.90),0 24px 48px rgba(0,0,0,.72),0 0 34px color-mix(in srgb, var(--sc) 30%, transparent), inset 0 2px 0 rgba(255,255,255,.5), inset 0 -1px 0 rgba(0,0,0,.88)} }
+.r-screen.r-in .r-board{animation:r-fade .45s ease both}
+@keyframes r-fade{from{opacity:.25}to{opacity:1}}
+.r-aboard{--ac:#d4a017;background:
+      linear-gradient(135deg, rgba(255,255,255,.08) 0%, rgba(255,255,255,.015) 34%, transparent 56%, rgba(0,0,0,.42) 100%),
+      repeating-linear-gradient(45deg, rgba(255,255,255,.045) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(135deg, rgba(255,255,255,.03) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(45deg, rgba(0,0,0,.36) 0 1px, transparent 1px 6px),
+      linear-gradient(145deg,#22242a 0%,#17181c 30%,#121317 54%,#0b0c0e 80%,#060607 100%);background-size:auto,12px 12px,12px 12px,12px 12px,auto;border:1.5px solid color-mix(in srgb, var(--ac) 55%, #fff 12%);border-radius:16px;padding:14px 16px;margin:0 0 12px;box-shadow:0 14px 30px rgba(0,0,0,.6),0 0 14px color-mix(in srgb, var(--ac) 26%, transparent), inset 0 2px 0 rgba(255,255,255,.35), inset 0 -1px 0 rgba(0,0,0,.88);transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.r-aboard:hover{transform:translateY(-3px);border-color:var(--ac);box-shadow:0 20px 38px rgba(0,0,0,.7),0 0 38px color-mix(in srgb, var(--ac) 42%, transparent), inset 0 2px 0 rgba(255,255,255,.35), inset 0 -1px 0 rgba(0,0,0,.88)}
+.r-aboard .r-aq{font-size:17px;letter-spacing:.04em;opacity:.9;margin:0 0 2px}
+.r-aboard .r-aa{font-size:19px;margin:0;line-height:1.45}
+.r-coverlabel{font-size:17px;letter-spacing:.08em;text-align:center;margin:16px 0 10px;color:#fff}
+.r-snaphead{display:flex;justify-content:center;margin:2px 0 10px}
+.r-board.r-cover{animation:r-coverglow 12s ease-in-out infinite alternate}
+@keyframes r-coverglow{from{box-shadow:0 0 0 1px rgba(0,0,0,.90),0 24px 48px rgba(0,0,0,.72),0 0 18px color-mix(in srgb, var(--sc) 22%, transparent), inset 0 2px 0 rgba(255,255,255,.5), inset 0 -1px 0 rgba(0,0,0,.88)}to{box-shadow:0 0 0 1px rgba(0,0,0,.90),0 24px 48px rgba(0,0,0,.72),0 0 40px color-mix(in srgb, var(--sc) 40%, transparent), inset 0 2px 0 rgba(255,255,255,.5), inset 0 -1px 0 rgba(0,0,0,.88)}}
 .r-board h2{font-size:25px;font-weight:400;text-align:center;margin:2px 0 6px;color:#fff}
 .r-board .r-sub{font-size:19px;text-align:center;margin:0 0 14px;line-height:1.45;color:#fff}
 .r-inner{background:
@@ -587,36 +604,58 @@ body{margin:0;font-family:'Marcellus',serif;color:#fff;background:
   box-shadow:inset 0 2px 0 rgba(255,255,255,.35), inset 0 -1px 0 rgba(0,0,0,.88), 0 12px 28px rgba(0,0,0,.45)}
 .r-label{font-size:17px;letter-spacing:.06em;margin:12px 0 6px;color:#fff}
 .r-input,.r-area{width:100%;font-family:inherit;font-size:19px;color:#fff;background:#0a0a10;border:1.5px solid rgba(255,255,255,.35);border-radius:12px;padding:12px 14px;outline:none}
-.r-input:focus,.r-area:focus{border-color:var(--sc,#8e24aa)}
+.r-input:focus,.r-area:focus{border-color:var(--sc,#8e24aa);box-shadow:0 0 18px color-mix(in srgb, var(--sc,#8e24aa) 40%, transparent), inset 0 1px 0 rgba(255,255,255,.2)}
 .r-area{min-height:84px;resize:vertical}
 .pbtn{--c:var(--sc,#ffffff);--cg:color-mix(in srgb, var(--sc,#ffffff) 45%, transparent);--c:#fff; --cg:rgba(255,255,255,.45); display:inline-flex; align-items:center; justify-content:center; gap:10px; cursor:pointer; background:linear-gradient(180deg, #121218 0%, #0a0a0e 48%, #050607 100%); color:#fff; border:1.5px solid var(--c); border-radius:999px; padding:10px 24px; font-size:17px; letter-spacing:.06em; box-shadow:0 10px 20px rgba(0,0,0,.8),0 0 20px var(--cg), inset 0 1px 0 rgba(255,255,255,.30), inset 0 -8px 14px rgba(0,0,0,.55); transition:transform .25s ease,box-shadow .25s ease; text-shadow:0 2px 0 rgba(0,0,0,.85); text-decoration:none}
 .pbtn:hover,.pbtn:focus-visible{transform:translateY(-3px); outline:none; background:linear-gradient(180deg, #16161e 0%, #0c0c11 48%, #050607 100%); box-shadow:0 16px 26px rgba(0,0,0,.85),0 0 38px var(--cg),0 0 78px var(--cg), inset 0 1px 0 rgba(255,255,255,.34), inset 0 -8px 14px rgba(0,0,0,.55)}
 .pbtn:active{transform:scale(.97)}
 .pbtn[disabled]{opacity:.55;pointer-events:none}
+/* — ELEVATION (2026-12-07, Shawn's eye — "flat and boring… no icons, no
+   depth"): every authored button below takes the family's own recipe —
+   the Code Set pill's construction (obsidian gradient, rim in its own
+   colour, light OUTSIDE as glow, deep down-right shadow, lift on hover,
+   scale .97 on press). The pill declarations above stay the harvested
+   originals; this glue only lets each pill carry its own screen colour,
+   as the laws require (one button, its own colour). — */
+.pbtn{--c:var(--sc,#ffffff);--cg:color-mix(in srgb, var(--sc,#ffffff) 45%, transparent)}
+.pbtn .orb{flex:none;pointer-events:none}
+/* the icon seat: an obsidian disc built from the pill's own recipe —
+   the engine's glyph (the family's artwork) centres inside it */
+.r-orbseat{--seatc:var(--sc,#ffffff);position:relative;z-index:0;display:inline-block;flex:none;pointer-events:none;border-radius:50%;background:linear-gradient(180deg,#121218 0%,#0a0a0e 48%,#050607 100%);border:1.5px solid color-mix(in srgb, var(--seatc) 65%, #fff 12%);box-shadow:0 8px 16px rgba(0,0,0,.75),0 0 14px color-mix(in srgb, var(--seatc) 35%, transparent), inset 0 1px 0 rgba(255,255,255,.30), inset 0 -6px 12px rgba(0,0,0,.55)}
+.r-choice .r-orbseat{--seatc:var(--cc)}
+.r-door .r-orbseat{--seatc:var(--dc)}
+.r-proj .r-orbseat{--seatc:var(--pc)}
 .r-rowbtns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:16px}
 .r-choices{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:6px 0 4px}
-.r-choice{font-family:inherit;font-size:17px;color:#fff;background:linear-gradient(180deg,#121218,#050607);border:1.5px solid rgba(255,255,255,.4);border-radius:999px;padding:9px 18px;cursor:pointer;box-shadow:0 8px 18px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.25)}
-.r-choice.on{border-color:var(--sc,#8e24aa);box-shadow:0 0 16px color-mix(in srgb, var(--sc,#8e24aa) 55%, transparent),0 8px 18px rgba(0,0,0,.7)}
+.r-choice{--cc:var(--sc,#8e24aa);display:inline-flex;align-items:center;gap:8px;font-family:inherit;font-size:17px;color:#fff;background:linear-gradient(180deg,#121218 0%,#0a0a0e 48%,#050607 100%);border:1.5px solid color-mix(in srgb, var(--cc) 62%, #fff 16%);border-radius:999px;padding:9px 18px;cursor:pointer;box-shadow:0 10px 20px rgba(0,0,0,.8),0 0 14px color-mix(in srgb, var(--cc) 32%, transparent), inset 0 1px 0 rgba(255,255,255,.30), inset 0 -8px 14px rgba(0,0,0,.55);text-shadow:0 2px 0 rgba(0,0,0,.85);transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.r-choice:hover{transform:translateY(-3px);border-color:var(--cc);box-shadow:0 16px 26px rgba(0,0,0,.85),0 0 38px color-mix(in srgb, var(--cc) 45%, transparent),0 0 78px color-mix(in srgb, var(--cc) 45%, transparent), inset 0 1px 0 rgba(255,255,255,.34), inset 0 -8px 14px rgba(0,0,0,.55)}
+.r-choice:active{transform:scale(.97)}
+.r-choice.on{border-color:var(--cc);box-shadow:0 0 16px color-mix(in srgb, var(--cc) 55%, transparent),0 0 42px color-mix(in srgb, var(--cc) 40%, transparent),0 10px 20px rgba(0,0,0,.8), inset 0 1px 0 rgba(255,255,255,.34), inset 0 -8px 14px rgba(0,0,0,.55)}
+.r-choice .orb{flex:none;pointer-events:none}
 .r-doors{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.r-door{font-family:inherit;text-align:center;color:#fff;cursor:pointer;border-radius:16px;padding:18px 12px;background:
+.r-door{display:flex;flex-direction:column;align-items:center;gap:8px;font-family:inherit;text-align:center;color:#fff;cursor:pointer;border-radius:16px;padding:18px 12px;background:
       linear-gradient(135deg, rgba(255,255,255,.08) 0%, rgba(255,255,255,.015) 34%, transparent 56%, rgba(0,0,0,.42) 100%),
       repeating-linear-gradient(45deg, rgba(255,255,255,.045) 0 1px, transparent 1px 6px),
       repeating-linear-gradient(135deg, rgba(255,255,255,.03) 0 1px, transparent 1px 6px),
       repeating-linear-gradient(45deg, rgba(0,0,0,.36) 0 1px, transparent 1px 6px),
-      linear-gradient(145deg,#22242a 0%,#17181c 30%,#121317 54%,#0b0c0e 80%,#060607 100%);background-size:auto,12px 12px,12px 12px,12px 12px,auto;border:1.5px solid color-mix(in srgb, var(--dc) 68%, #fff 14%);box-shadow:0 14px 30px rgba(0,0,0,.6), inset 0 2px 0 rgba(255,255,255,.35);transition:transform .25s ease}
-.r-door:hover{transform:translateY(-3px)}
-.r-door.on{border-color:var(--dc);box-shadow:0 0 20px color-mix(in srgb, var(--dc) 50%, transparent),0 14px 30px rgba(0,0,0,.6)}
+      linear-gradient(145deg,#22242a 0%,#17181c 30%,#121317 54%,#0b0c0e 80%,#060607 100%);background-size:auto,12px 12px,12px 12px,12px 12px,auto;border:1.5px solid color-mix(in srgb, var(--dc) 68%, #fff 14%);box-shadow:0 14px 30px rgba(0,0,0,.6),0 0 14px color-mix(in srgb, var(--dc) 28%, transparent), inset 0 2px 0 rgba(255,255,255,.35), inset 0 -1px 0 rgba(0,0,0,.88);transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.r-door:hover{transform:translateY(-3px);border-color:var(--dc);box-shadow:0 20px 38px rgba(0,0,0,.7),0 0 38px color-mix(in srgb, var(--dc) 45%, transparent),0 0 78px color-mix(in srgb, var(--dc) 35%, transparent), inset 0 2px 0 rgba(255,255,255,.35), inset 0 -1px 0 rgba(0,0,0,.88)}
+.r-door:active{transform:scale(.97)}
+.r-door.on{border-color:var(--dc);box-shadow:0 0 20px color-mix(in srgb, var(--dc) 50%, transparent),0 0 48px color-mix(in srgb, var(--dc) 38%, transparent),0 14px 30px rgba(0,0,0,.6), inset 0 2px 0 rgba(255,255,255,.35)}
+.r-door .orb{flex:none;pointer-events:none}
 .r-door b{display:block;font-size:25px;font-weight:400;margin-bottom:4px}
 .r-door span{font-size:17px;line-height:1.4;display:block}
 .r-prog{text-align:center;font-size:17px;letter-spacing:.08em;margin:0 0 8px;color:#fff}
 .r-q{font-size:25px;text-align:center;line-height:1.35;margin:6px 0 14px}
 .r-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-.r-tile{border-radius:14px;padding:12px;background:linear-gradient(180deg,#14141b,#07070b);border:1.5px solid color-mix(in srgb, var(--tc,#fff) 55%, #fff 10%);box-shadow:0 10px 22px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.3)}
+.r-tile{border-radius:14px;padding:12px;background:linear-gradient(180deg,#14141b,#07070b);border:1.5px solid color-mix(in srgb, var(--tc,#fff) 55%, #fff 10%);box-shadow:0 10px 22px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.3);transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.r-tile:hover{transform:translateY(-3px);border-color:var(--tc,#fff);box-shadow:0 16px 30px rgba(0,0,0,.7),0 0 30px color-mix(in srgb, var(--tc,#fff) 40%, transparent), inset 0 1px 0 rgba(255,255,255,.34)}
 .r-tile .r-kind{font-size:17px;letter-spacing:.08em;color:var(--tc,#fff);margin:0 0 4px}
 .r-tile .r-tt{font-size:19px;line-height:1.35;margin:0;color:#fff;word-break:break-word}
 .r-counts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:10px 0 14px}
-.r-count{font-size:17px;border:1.5px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 14px;background:#050607}
-.r-linkrow{display:flex;align-items:center;gap:12px;padding:12px 6px;border-bottom:1px solid rgba(255,255,255,.14)}
+.r-count{font-size:17px;color:#fff;border:1.5px solid rgba(255,255,255,.45);border-radius:999px;padding:6px 14px;background:linear-gradient(180deg,#121218 0%,#0a0a0e 48%,#050607 100%);box-shadow:0 8px 16px rgba(0,0,0,.75), inset 0 1px 0 rgba(255,255,255,.30), inset 0 -6px 12px rgba(0,0,0,.55);text-shadow:0 2px 0 rgba(0,0,0,.85)}
+.r-linkrow{display:flex;align-items:center;gap:12px;padding:12px 6px;border-bottom:1px solid rgba(255,255,255,.14);border-radius:10px;transition:background .25s ease}
+.r-linkrow:hover{background:rgba(255,255,255,.05)}
 .r-linkrow:last-child{border-bottom:none}
 .r-linkrow .r-lt{flex:1;font-size:19px;line-height:1.35}
 .r-linkrow .r-lt small{display:block;font-size:17px;opacity:.85}
@@ -624,9 +663,14 @@ body{margin:0;font-family:'Marcellus',serif;color:#fff;background:
 .r-status{font-size:17px;text-align:center;min-height:24px;margin:10px 0 0}
 .r-nav{position:absolute;left:0;right:0;bottom:64px;z-index:6;display:flex;align-items:center;justify-content:center;gap:14px;padding:6px 10px}
 .r-nav .r-screenname{font-size:17px;letter-spacing:.1em;min-width:120px;text-align:center}
-.r-navbtn{--sc:#ffffff;font-family:inherit;font-size:19px;color:#fff;background:linear-gradient(180deg,#121218,#050607);border:1.5px solid rgba(255,255,255,.55);border-radius:999px;width:52px;height:52px;cursor:pointer;box-shadow:0 10px 20px rgba(0,0,0,.75), inset 0 1px 0 rgba(255,255,255,.3)}
-.r-navbtn:active{transform:scale(.96)}
-.r-proj{width:100%;text-align:left;font-family:inherit;color:#fff;cursor:pointer;border-radius:14px;padding:14px 16px;margin:0 0 12px;background:linear-gradient(180deg,#14141b,#07070b);border:1.5px solid color-mix(in srgb, var(--pc,#8e24aa) 55%, #fff 10%);box-shadow:0 10px 22px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.3)}
+.r-navbtn{--sc:#ffffff;font-family:inherit;font-size:19px;color:#fff;background:linear-gradient(180deg,#121218 0%,#0a0a0e 48%,#050607 100%);border:1.5px solid rgba(255,255,255,.55);border-radius:999px;width:52px;height:52px;cursor:pointer;box-shadow:0 10px 20px rgba(0,0,0,.8),0 0 14px rgba(255,255,255,.22), inset 0 1px 0 rgba(255,255,255,.30), inset 0 -8px 14px rgba(0,0,0,.55);text-shadow:0 2px 0 rgba(0,0,0,.85);transition:transform .25s ease,box-shadow .25s ease}
+.r-navbtn:hover{transform:translateY(-3px);box-shadow:0 16px 26px rgba(0,0,0,.85),0 0 38px rgba(255,255,255,.30), inset 0 1px 0 rgba(255,255,255,.34), inset 0 -8px 14px rgba(0,0,0,.55)}
+.r-navbtn:active{transform:scale(.97)}
+.r-proj{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font-family:inherit;color:#fff;cursor:pointer;border-radius:14px;padding:14px 16px;margin:0 0 12px;background:linear-gradient(180deg,#14141b,#07070b);border:1.5px solid color-mix(in srgb, var(--pc,#8e24aa) 55%, #fff 10%);box-shadow:0 10px 22px rgba(0,0,0,.6),0 0 14px color-mix(in srgb, var(--pc,#8e24aa) 28%, transparent), inset 0 1px 0 rgba(255,255,255,.3);transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.r-proj:hover{transform:translateY(-3px);border-color:var(--pc,#8e24aa);box-shadow:0 16px 30px rgba(0,0,0,.7),0 0 38px color-mix(in srgb, var(--pc,#8e24aa) 45%, transparent), inset 0 1px 0 rgba(255,255,255,.34)}
+.r-proj:active{transform:scale(.97)}
+.r-proj .orb{flex:none;pointer-events:none}
+.r-proj .r-ptx{flex:1}
 .r-proj b{font-size:25px;font-weight:400;display:block}
 .r-proj span{font-size:17px;display:block;margin-top:2px}
 .r-answer{padding:10px 6px;border-bottom:1px solid rgba(255,255,255,.14)}
@@ -947,6 +991,7 @@ function show(i){
   if(i<0) i=0; if(i>screens.length-1) i=screens.length-1; cur=i;
   if(screens[i] && screens[i].onShow) screens[i].onShow();
   deck.style.transform='translateX('+(-i*100)+'%)';
+  screens.forEach(function(sc, j){ sc.el.classList.toggle('r-in', j===i); });
   document.getElementById('r-screenname').textContent=screens[i]?screens[i].name:'';
   document.getElementById('r-prev').style.opacity=i===0?.35:1;
   document.getElementById('r-next').style.opacity=i===screens.length-1?.35:1;
@@ -965,8 +1010,31 @@ function board(title, sub, color){
   var inner=el('div','r-inner'); b.appendChild(inner); s.appendChild(b);
   return {el:s, inner:inner, board:b};
 }
-function pill(label, color, onClick){
-  var b=el('button','pbtn',label); b.type='button'; b.style.setProperty('--sc', color||'#8e24aa');
+/* — ELEVATION glue: the family's own orb engine fills any [data-orb]
+   seat as it appears (harvested engine, untouched); colours cycle the
+   Deep Palette spectrum in order, never the same twice in a row. — */
+var SPECTRUM=['#8e24aa','#0f52ba','#07925f','#d4a017','#c2410c','#c62828','#a21caf','#3f51b5','#0e7490','#6d28d9'];
+function orbSeat(glyph, size){
+  size=size||26;
+  var w=document.createElement('span'); w.className='r-orbseat';
+  w.setAttribute('style','width:'+size+'px;height:'+size+'px'); w.setAttribute('aria-hidden','true');
+  var o=document.createElement('span'); o.className='orb'; o.setAttribute('data-orb', glyph||'star');
+  o.setAttribute('style','--s:'+size+'px');
+  w.appendChild(o); return w;
+}
+var CHOICE_GLYPHS={'My health':'heart','My family':'people','My home':'home','My money':'vault',"Who I'm becoming":'crown','School':'book','A job':'briefcase','A certificate':'trophy','My business':'factory','To teach others':'people','Pure curiosity':'eye','Brand new':'spark','A little':'wave','A fair bit':'chart','Advanced':'peak','Reading':'book','Watching':'video','Doing':'target','Being taught':'people','A mix':'grid','Just an idea':'spark','Early':'sun','Already running':'pulse','Stuck':'moon','Money':'vault','People':'people','Skills':'target','Time':'clock','Customers':'chart','A plan':'list','NayaNET':'orbit','My website':'globe','Social':'chat','In person':'people','All of them':'grid','A dream':'moon','Sketched':'pencil','In progress':'pulse','Almost there':'peak'};
+function chipEl(label, glyph, color){
+  var c=el('button','r-choice'); c.type='button';
+  c.style.setProperty('--cc', color||'#8e24aa');
+  c.appendChild(orbSeat(glyph||'star', 26));
+  c.appendChild(document.createTextNode(label));
+  return c;
+}
+function setPillLabel(b, t){ var l=b.querySelector('.r-plbl'); if(l) l.textContent=t; else b.textContent=t; }
+function pill(label, color, onClick, icon){
+  var b=el('button','pbtn'); b.type='button'; b.style.setProperty('--sc', color||'#8e24aa');
+  if(icon) b.appendChild(orbSeat(icon, 26));
+  var lb=el('span','r-plbl',label); b.appendChild(lb);
   if(onClick) b.addEventListener('click', onClick);
   return b;
 }
@@ -989,7 +1057,10 @@ function homeScreens(projects){
   if(!projects.length){ s1.inner.appendChild(el('p','r-empty','No projects yet. Start one — it takes a minute, and everything about it gathers in one place.')); }
   projects.forEach(function(p){
     var c=el('button','r-proj'); c.style.setProperty('--pc','#8e24aa');
-    c.appendChild(el('b',null,p.name)); if(p.motto) c.appendChild(el('span',null,p.motto));
+    c.appendChild(orbSeat('orbit', 36));
+    var ptx=el('span','r-ptx');
+    ptx.appendChild(el('b',null,p.name)); if(p.motto) ptx.appendChild(el('span',null,p.motto));
+    c.appendChild(ptx);
     c.addEventListener('click', function(){ openProject(p.id); });
     s1.inner.appendChild(c);
   });
@@ -1006,7 +1077,7 @@ function homeScreens(projects){
   ln.addEventListener('input', function(){ draft.line=ln.value; saveDraft(); }); s2.inner.appendChild(ln);
   s2.inner.appendChild(el('p','r-label','Its world (optional) — a project lives on a world'));
   var wsel=el('div','r-choices');
-  function wchip(label, id){ var c=el('button','r-choice',label); c.type='button'; if(draft.worldId===id) c.classList.add('on');
+  function wchip(label, id){ var c=chipEl(label, id===''?'orbit':(id==='__new'?'plus':'globe'), SPECTRUM[(wsel.childElementCount)%SPECTRUM.length]); if(draft.worldId===id) c.classList.add('on');
     c.addEventListener('click', function(){ draft.worldId=id; draft.worldName=''; wsel.querySelectorAll('.r-choice').forEach(function(x){x.classList.remove('on');}); c.classList.add('on'); wn.style.display='none'; saveDraft(); });
     return c; }
   wsel.appendChild(wchip('No world yet',''));
@@ -1020,7 +1091,7 @@ function homeScreens(projects){
   s2.inner.appendChild(wn);
   var st2=statusLine(s2.inner);
   if(draftRestored) st2.textContent='Your unfinished project is saved here — it saves itself as you go. Pick your door and keep going.';
-  var nx=pill('PICK YOUR DOOR →','#3fb8ff', function(){ if(!draft.name.trim()){ st2.textContent='Give the project a name first.'; return; } show(cur+1); });
+  var nx=pill('PICK YOUR DOOR →','#3fb8ff', function(){ if(!draft.name.trim()){ st2.textContent='Give the project a name first.'; return; } show(cur+1); }, 'enter');
   var rb=el('div','r-rowbtns'); rb.appendChild(nx); s2.inner.appendChild(rb);
   list.push({name:'START', el:s2.el});
   /* — Doors — */
@@ -1028,6 +1099,7 @@ function homeScreens(projects){
   var dg=el('div','r-doors');
   DOORS.forEach(function(d){
     var c=el('button','r-door'); c.style.setProperty('--dc', d.color);
+    c.appendChild(orbSeat(({'you':'user','learn':'book','build':'factory','create':'spark'})[d.id]||'star', 44));
     c.appendChild(el('b',null,d.label)); c.appendChild(el('span',null,d.line));
     if(draft.door===d.id) c.classList.add('on');
     c.addEventListener('click', function(){ draft.door=d.id; dg.querySelectorAll('.r-door').forEach(function(x){x.classList.remove('on');}); c.classList.add('on'); saveDraft(); });
@@ -1035,7 +1107,7 @@ function homeScreens(projects){
   });
   s3.inner.appendChild(dg);
   var st3=statusLine(s3.inner);
-  var rb3=el('div','r-rowbtns'); rb3.appendChild(pill('ANSWER THE QUESTIONS →','#c9a227', function(){ if(!draft.door){ st3.textContent='Pick a door first.'; return; } buildFlow(); })); s3.inner.appendChild(rb3);
+  var rb3=el('div','r-rowbtns'); rb3.appendChild(pill('ANSWER THE QUESTIONS →','#c9a227', function(){ if(!draft.door){ st3.textContent='Pick a door first.'; return; } buildFlow(); }, 'list')); s3.inner.appendChild(rb3);
   list.push({name:'PICK YOUR DOOR', el:s3.el});
   return list;
 }
@@ -1049,7 +1121,7 @@ function buildFlow(){
     var inp;
     if(qq.choices){
       var ch=el('div','r-choices');
-      qq.choices.forEach(function(c){ var b=el('button','r-choice',c); b.type='button';
+      qq.choices.forEach(function(c, ci){ var b=chipEl(c, CHOICE_GLYPHS[c]||'star', SPECTRUM[ci%SPECTRUM.length]);
         if(draft.answers[i]===c) b.classList.add('on');
         b.addEventListener('click', function(){ draft.answers[i]=c; inp.value=c; ch.querySelectorAll('.r-choice').forEach(function(x){x.classList.remove('on');}); b.classList.add('on'); saveDraft(); });
         ch.appendChild(b); });
@@ -1064,7 +1136,7 @@ function buildFlow(){
       saveDraft(); });
     s.inner.appendChild(inp);
     var rb=el('div','r-rowbtns');
-    rb.appendChild(pill(i===d.questions.length-1?'REVIEW →':'NEXT →', d.color, function(){ show(cur+1); }));
+    rb.appendChild(pill(i===d.questions.length-1?'REVIEW →':'NEXT →', d.color, function(){ show(cur+1); }, 'enter'));
     s.inner.appendChild(rb);
     return {name:'QUESTION '+(i+1)+' OF '+d.questions.length, el:s.el};
   });
@@ -1073,14 +1145,14 @@ function buildFlow(){
   var sum=el('div'); rv.inner.appendChild(sum);
   function fillSum(){ sum.innerHTML='';
     sum.appendChild(el('p','r-answer','')); sum.lastChild.innerHTML='';
-    var a1=el('div','r-answer'); a1.appendChild(el('p','r-aq','PROJECT')); a1.appendChild(el('p','r-aa', draft.name+(draft.line?' — '+draft.line:''))); sum.appendChild(a1);
-    var a2=el('div','r-answer'); a2.appendChild(el('p','r-aq','DOOR')); a2.appendChild(el('p','r-aa', d.label+' — '+d.line)); sum.appendChild(a2);
-    d.questions.forEach(function(qq,i){ if(!draft.answers[i]) return; var a=el('div','r-answer'); a.appendChild(el('p','r-aq', qq.q)); a.appendChild(el('p','r-aa', draft.answers[i])); sum.appendChild(a); });
+    var a1=el('div','r-aboard'); a1.style.setProperty('--ac','#d4a017'); a1.appendChild(el('p','r-aq','PROJECT')); a1.appendChild(el('p','r-aa', draft.name+(draft.line?' — '+draft.line:''))); sum.appendChild(a1);
+    var a2=el('div','r-aboard'); a2.style.setProperty('--ac','#d4a017'); a2.appendChild(el('p','r-aq','DOOR')); a2.appendChild(el('p','r-aa', d.label+' — '+d.line)); sum.appendChild(a2);
+    d.questions.forEach(function(qq,i){ if(!draft.answers[i]) return; var a=el('div','r-aboard'); a.style.setProperty('--ac', d.color); a.appendChild(el('p','r-aq', qq.q)); a.appendChild(el('p','r-aa', draft.answers[i])); sum.appendChild(a); });
   }
   fillSum();
   var st=statusLine(rv.inner);
   var rb2=el('div','r-rowbtns');
-  rb2.appendChild(pill('CREATE PROJECT','#d4a017', function(){ createProject(st); }));
+  rb2.appendChild(pill('CREATE PROJECT','#d4a017', function(){ createProject(st); }, 'spark'));
   rv.inner.appendChild(rb2);
   qs.push({name:'WHERE YOU ARE AT', el:rv.el, onShow:fillSum});
   setScreens(base.concat(qs));
@@ -1134,11 +1206,13 @@ function answersOf(){ return PINTEL.filter(function(x){ return /^citizen:q\d+$/.
 function buildSnapshotScreen(){
   var door=doorOf();
   var sn=board(P.name, (P.motto?P.motto+' · ':'')+(door||'Your project, gathered in one place.'), '#d4a017');
+  sn.board.classList.add('r-cover');
+  var snapHead=el('div','r-snaphead'); snapHead.appendChild(orbSeat('crown', 76)); sn.inner.appendChild(snapHead);
   var counts=el('div','r-counts');
   function cnt(label, n){ var c=el('span','r-count', label+' · '+n); counts.appendChild(c); }
   var byKind={}; PLINKS.forEach(function(l){ byKind[l.b_kind]=(byKind[l.b_kind]||0)+1; });
   cnt('Notes', (byKind['naya_note']||0)+(byKind['smart_note']||0)); cnt('Posts', byKind['post']||0);
-  cnt('Pages', byKind['page']||0); cnt('Worlds', byKind['world']||0); cnt('People', PMEMBERS.length);
+  cnt('Pages', byKind['page']||0); cnt('Worlds', byKind['world']||0); cnt('People', PMEMBERS.length); cnt('Answers', answersOf().length);
   sn.inner.appendChild(counts);
   if(!PLINKS.length && !PMEMBERS.length){
     sn.inner.appendChild(el('p','r-empty','Nothing linked yet. A project is the link — add your notes, posts, pages and people, and they all stand here together, talking to each other.'));
@@ -1157,9 +1231,14 @@ function buildSnapshotScreen(){
     });
     sn.inner.appendChild(tg);
   }
+  var ansB=answersOf();
+  if(ansB.length){
+    sn.inner.appendChild(el('p','r-coverlabel','WHERE YOU ARE AT — YOUR WORDS, KEPT'));
+    ansB.forEach(function(a){ var ab=el('div','r-aboard'); ab.style.setProperty('--ac','#d4a017'); ab.appendChild(el('p','r-aq', a.title)); ab.appendChild(el('p','r-aa', a.detail||'')); sn.inner.appendChild(ab); });
+  }
   var srb=el('div','r-rowbtns');
-  srb.appendChild(pill('＋ ADD TO THIS PROJECT','#d4a017', function(){ show(1); }));
-  srb.appendChild(pill('YOUR ANSWERS →','#3fb8ff', function(){ show(10); }));
+  srb.appendChild(pill('＋ ADD TO THIS PROJECT','#d4a017', function(){ show(1); }, 'plus'));
+  srb.appendChild(pill('YOUR ANSWERS →','#3fb8ff', function(){ show(10); }, 'list'));
   sn.inner.appendChild(srb);
   return {name:'SNAPSHOT', el:sn.el};
 }
@@ -1184,6 +1263,7 @@ function projectScreens(){
   var kg=el('div','r-doors');
   kinds.forEach(function(k, i){
     var c=el('button','r-door'); c.style.setProperty('--dc', KIND_COLOR[k[0]]||'#c9a227');
+    c.appendChild(orbSeat(({'page':'doc','world':'globe','smart_note':'spark','naya_note':'note','post':'chat','dashboard':'gauge','calendar':'calendar','person':'user'})[k[0]]||'star', 44));
     c.appendChild(el('b',null,k[1].replace('＋ ',''))); c.appendChild(el('span',null,'Link it into this project'));
     c.addEventListener('click', function(){ show(2+i); });
     kg.appendChild(c);
@@ -1196,7 +1276,7 @@ function projectScreens(){
   var an=board('Your answers','What you said when you started — your words, kept.','#3fb8ff');
   var ans=answersOf();
   if(!ans.length) an.inner.appendChild(el('p','r-empty','No answers yet.'));
-  ans.forEach(function(a){ var d=el('div','r-answer'); d.appendChild(el('p','r-aq', a.title)); d.appendChild(el('p','r-aa', a.detail||'')); an.inner.appendChild(d); });
+  ans.forEach(function(a){ var d=el('div','r-aboard'); d.style.setProperty('--ac','#3fb8ff'); d.appendChild(el('p','r-aq', a.title)); d.appendChild(el('p','r-aa', a.detail||'')); an.inner.appendChild(d); });
   list.push({name:'ANSWERS', el:an.el});
   /* — Notes — */
   var nt=board('Notes in this project','Your notes and Smart Notes, standing in the project.','#3fb8ff');
@@ -1214,7 +1294,7 @@ function projectScreens(){
   var pe=board('People','Who is working on this with you.','#c9a227');
   if(!PMEMBERS.length) pe.inner.appendChild(el('p','r-empty','Nobody yet — add a person from the Add screen.'));
   PMEMBERS.forEach(function(m){ var r=el('div','r-linkrow'); r.appendChild(el('div','r-lt', m.member_label||m.member_ref)); pe.inner.appendChild(r); });
-  var home2=el('div','r-rowbtns'); home2.appendChild(pill('← ALL YOUR PROJECTS','#8e24aa', function(){ loadHome(); }));
+  var home2=el('div','r-rowbtns'); home2.appendChild(pill('← ALL YOUR PROJECTS','#8e24aa', function(){ loadHome(); }, 'home'));
   pe.inner.appendChild(home2);
   list.push({name:'PEOPLE', el:pe.el});
   return list;
@@ -1229,17 +1309,17 @@ function pickerScreen(kind){
     var lt=el('div','r-lt', title); if(sub){ var sm=el('small',null,sub); lt.appendChild(sm); }
     r.appendChild(lt);
     if(linked[id]){ r.appendChild(el('span','r-count','IN THE PROJECT')); }
-    else { var b=pill('ADD', KIND_COLOR[kind]||'#fff', function(){ onAdd(b); }); r.appendChild(b); }
+    else { var b=pill('ADD', KIND_COLOR[kind]||'#fff', function(){ onAdd(b); }, 'plus'); r.appendChild(b); }
     return r;
   }
-  function done(btn, id){ btn.textContent='IN THE PROJECT'; btn.setAttribute('disabled',''); linked[id]=true; refreshSnapshot(); }
+  function done(btn, id){ setPillLabel(btn,'IN THE PROJECT'); btn.setAttribute('disabled',''); linked[id]=true; refreshSnapshot(); }
   function link(id, label, btn){
     if(btn.hasAttribute('disabled')) return;
-    btn.setAttribute('disabled',''); btn.textContent='ADDING…';
+    btn.setAttribute('disabled',''); setPillLabel(btn,'ADDING…');
     post('/object_links', {owner_alias:ME, a_kind:'project', a_id:P.id, b_kind:kind, b_id:id, b_label:label})
       .then(function(){ return get('/object_links?a_kind=eq.project&a_id=eq.'+P.id+'&b_id=eq.'+enc(id)); })
-      .then(function(back){ if(back.length) done(btn, id); else { btn.removeAttribute('disabled'); btn.textContent='TRY AGAIN'; } })
-      .catch(function(){ btn.removeAttribute('disabled'); btn.textContent='TRY AGAIN'; });
+      .then(function(back){ if(back.length) done(btn, id); else { btn.removeAttribute('disabled'); setPillLabel(btn,'TRY AGAIN'); } })
+      .catch(function(){ btn.removeAttribute('disabled'); setPillLabel(btn,'TRY AGAIN'); });
   }
   function fill(rows, emptyMsg){
     body.innerHTML='';
@@ -1273,12 +1353,21 @@ function pickerScreen(kind){
     var pb=pill('ADD PERSON','#c9a227', function(){
       if(pb.hasAttribute('disabled')) return;
       var v=inp.value.trim(); if(!v){ st.textContent='Write their name first.'; return; }
-      pb.setAttribute('disabled','');
-      post('/project_members', {project_id:P.id, member_ref:v.toLowerCase().replace(/\s+/g,'-'), member_label:v, added_by:ME})
+      pb.setAttribute('disabled',''); setPillLabel(pb,'ADDING…');
+      /* — a name, a username, or an email: a username resolves against
+         the citizens already in the store and files under their own
+         name; an email files as itself; a plain name files under its
+         own slug. Type it and it just adds them. — */
+      var isEmail=/.+@.+\..+/.test(v);
+      var resolveP = isEmail ? Promise.resolve(v)
+        : get('/projects?owner_alias=eq.'+enc(v)+'&limit=1').then(function(rows){ return (rows&&rows.length)?v:v.toLowerCase().replace(/\s+/g,'-'); }).catch(function(){ return v.toLowerCase().replace(/\s+/g,'-'); });
+      resolveP.then(function(ref){
+      post('/project_members', {project_id:P.id, member_ref:ref, member_label:v, added_by:ME})
         .then(function(){ return get('/project_members?project_id=eq.'+P.id+'&member_label=eq.'+enc(v)); })
-        .then(function(back){ pb.removeAttribute('disabled'); if(back.length){ PMEMBERS.push(back[0]); refreshSnapshot(); st.textContent=v+' is in the project — see them on the Snapshot and People screens.'; inp.value=''; } else st.textContent='That did not save — try again.'; })
-        .catch(function(){ pb.removeAttribute('disabled'); st.textContent='That did not save — try again.'; });
-    });
+        .then(function(back){ pb.removeAttribute('disabled'); setPillLabel(pb,'ADD PERSON'); if(back.length){ PMEMBERS.push(back[0]); refreshSnapshot(); st.textContent=v+' is in the project — see them on the Snapshot and People screens.'; inp.value=''; } else st.textContent='That did not save — try again.'; })
+        .catch(function(){ pb.removeAttribute('disabled'); setPillLabel(pb,'ADD PERSON'); st.textContent='That did not save — try again.'; });
+      });
+    }, 'user');
     rb.appendChild(pb);
     body.appendChild(rb);
   }
