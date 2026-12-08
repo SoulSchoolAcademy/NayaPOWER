@@ -1504,6 +1504,150 @@ button.ib-n{transition:transform .18s ease,box-shadow .18s ease,filter .18s ease
 </style>
 </head>
 <body>
+<script type="application/json" id="naya-baked-seed">{}</script>
+<script id="naya-bake-shim">
+
+/* PHASE 1.5 — THE BAKE (2026-12-07): the publish step this template was
+   missing. A baked file carries its whole door-seated state in the seed
+   element above — the page's three stores, exactly as the stores keep
+   them. The render path reads the seed through the storage door
+   itself: a store the browser has never written reads as the seed, so
+   a baked page renders cold — every board, word and picture — without
+   one byte of it being hydrated into localStorage. localStorage stays
+   the EDIT layer: the first edit after a bake writes only its
+   DIFFERENCE from the seed (a delta, small enough to always land under
+   the browser's ceiling), and every later read lays that difference
+   back over the seed — the edit wins, the baked rest stands. With no
+   seed (the unbaked master), storage is never patched and behaves
+   exactly as it always has. */
+(function(){
+  var SEED = {};
+  try {
+    var el = document.getElementById('naya-baked-seed');
+    if (el){
+      var o = JSON.parse(el.textContent || '{}');
+      if (o && o.stores && typeof o.stores === 'object') SEED = o.stores;
+    }
+  } catch(e){ SEED = {}; }
+  window.__NAYA_BAKED_SEED__ = SEED;
+  if (!Object.keys(SEED).length) return; /* nothing baked: storage untouched */
+  var KINDS = { 'naya-wisdom-prologue-depth-v1': 'depth', 'naya-wisdom-prologue-v1': 'clone' };
+  var TOMB = { __nayaDel: 1 };
+  function isTomb(v){ return !!v && typeof v === 'object' && !Array.isArray(v) && v.__nayaDel === 1 && Object.keys(v).length === 1; }
+  function eq(a, b){ try { return JSON.stringify(a) === JSON.stringify(b); } catch(e){ return a === b; } }
+  function isRef(v){ return !!v && typeof v === 'object' && !Array.isArray(v) && typeof v.__nayaRef === 'string' && Object.keys(v).length === 1; }
+  function diffMap(sm, nm){
+    sm = sm || {}; nm = nm || {}; var out = null, k;
+    var seedIndex = null; /* a value that MOVED (a board re-key carries every
+      later board's picture to a new key) is named in the delta by the seed
+      key it came from — never re-carried — so a re-key's delta stays a
+      few small names, not a second copy of the whole book. */
+    for (k in nm){
+      if (!eq(sm[k], nm[k])){
+        out = out || {};
+        if (!seedIndex){
+          seedIndex = {};
+          for (var sk in sm){ var sv = ''; try { sv = JSON.stringify(sm[sk]); } catch(e){} if (sv && !(sv in seedIndex)) seedIndex[sv] = sk; }
+        }
+        var nv = ''; try { nv = JSON.stringify(nm[k]); } catch(e){}
+        if (nv && (nv in seedIndex) && seedIndex[nv] !== k) out[k] = { __nayaRef: seedIndex[nv] };
+        else out[k] = nm[k];
+      }
+    }
+    for (k in sm){ if (!(k in nm)){ out = out || {}; out[k] = TOMB; } }
+    return out;
+  }
+  function applyMap(sm, dm){
+    var out = {}, k;
+    sm = sm || {}; dm = dm || {};
+    for (k in sm) out[k] = sm[k];
+    for (k in dm){
+      if (isTomb(dm[k])) delete out[k];
+      else if (isRef(dm[k])){ if (dm[k].__nayaRef in sm) out[k] = sm[dm[k].__nayaRef]; else delete out[k]; }
+      else out[k] = dm[k];
+    }
+    return out;
+  }
+  function opId(op){
+    if (!op) return 'x';
+    if (op.id) return op.id;
+    try {
+      var s = JSON.stringify(op), h = 0;
+      for (var i = 0; i < s.length; i++){ h = ((h << 5) - h + s.charCodeAt(i)) | 0; }
+      return 'h' + h;
+    } catch(e){ return 'x'; }
+  }
+  function diffStore(kind, seed, full){
+    var d = { __nayaDelta: 1 }, any = false, f, dm, i;
+    if (kind === 'depth'){
+      var fields = ['depth', 'img', 'vid', 'txt', 'aud', 'behind'];
+      for (i = 0; i < fields.length; i++){ f = fields[i]; dm = diffMap(seed[f], full[f]); if (dm){ d[f] = dm; any = true; } }
+    } else if (kind === 'audio'){
+      dm = diffMap(seed.e, full.e); if (dm){ d.e = dm; any = true; }
+      if (!eq(seed.s, full.s)){ d.s = full.s; any = true; }
+    } else if (kind === 'clone'){
+      var set = {}, scalars = ['alias', 'mode', 'mark', 'markImg', 'seeded', 'added', 'coverHidden'];
+      for (i = 0; i < scalars.length; i++){ f = scalars[i]; if (!eq(seed[f], full[f])){ set[f] = full[f]; any = true; } }
+      if (Object.keys(set).length) d.set = set;
+      dm = diffMap(seed.deleted, full.deleted); if (dm){ d.deleted = dm; any = true; }
+      dm = diffMap(seed.ann, full.ann); if (dm){ d.ann = dm; any = true; }
+      dm = diffMap(seed.btns, full.btns); if (dm){ d.btns = dm; any = true; }
+      var seedIds = {};
+      (seed.ops || []).forEach(function(o){ seedIds[opId(o)] = 1; });
+      var newOps = (full.ops || []).filter(function(o){ return !seedIds[opId(o)]; });
+      if (newOps.length){ d.ops = newOps; any = true; }
+    }
+    return any ? d : null;
+  }
+  function mergeStore(kind, seed, d){
+    var out = {}, k, i, f;
+    for (k in seed) out[k] = seed[k];
+    if (kind === 'depth'){
+      var fields = ['depth', 'img', 'vid', 'txt', 'aud', 'behind'];
+      for (i = 0; i < fields.length; i++){ f = fields[i]; if (d[f] || seed[f]) out[f] = applyMap(seed[f], d[f]); }
+    } else if (kind === 'audio'){
+      out.e = applyMap(seed.e, d.e);
+      if ('s' in d) out.s = d.s;
+    } else if (kind === 'clone'){
+      if (d.set) for (k in d.set) out[k] = d.set[k];
+      if (d.deleted || seed.deleted) out.deleted = applyMap(seed.deleted, d.deleted);
+      if (d.ann || seed.ann) out.ann = applyMap(seed.ann, d.ann);
+      if (d.btns || seed.btns) out.btns = applyMap(seed.btns, d.btns);
+      if (d.ops) out.ops = (seed.ops || []).concat(d.ops);
+    }
+    return out;
+  }
+  var rawGet = Storage.prototype.getItem;
+  var rawSet = Storage.prototype.setItem;
+  var rawRemove = Storage.prototype.removeItem;
+  Storage.prototype.getItem = function(k){
+    var v = rawGet.call(this, k);
+    if (this !== window.localStorage) return v;
+    var kind = KINDS[k];
+    if (!kind) return v;
+    var seedStr = SEED[k];
+    if (v === null) return (seedStr !== undefined) ? seedStr : null;
+    var p = null;
+    try { p = JSON.parse(v); } catch(e){}
+    if (p && p.__nayaDelta === 1){
+      try { return JSON.stringify(mergeStore(kind, (seedStr !== undefined) ? JSON.parse(seedStr) : {}, p)); } catch(e){ return v; }
+    }
+    return v; /* a full store in the edit layer wins whole, as before */
+  };
+  Storage.prototype.setItem = function(k, v){
+    if (this !== window.localStorage) return rawSet.call(this, k, v);
+    var kind = KINDS[k];
+    var seedStr = SEED[k];
+    if (!kind || seedStr === undefined) return rawSet.call(this, k, v);
+    var d = null, ok = true;
+    try { d = diffStore(kind, JSON.parse(seedStr), JSON.parse(v)); } catch(e){ ok = false; }
+    if (!ok) return rawSet.call(this, k, v);
+    if (!d){ rawRemove.call(this, k); return; } /* identical to the seed: the edit layer stays empty */
+    return rawSet.call(this, k, JSON.stringify(d));
+  };
+})();
+
+</script>
 <div class="royal-frame" aria-hidden="true"><div class="rf-et top"></div><div class="rf-es left"></div><div class="rf-es right"></div><div class="rf-rim"></div><div class="rf-corner tl"></div><div class="rf-corner tr"></div><div class="rf-corner bl"></div><div class="rf-corner br"></div><div class="rf-n top"></div></div>
 
 <div class="stage">
@@ -4586,6 +4730,42 @@ body:not(.member-signed-in) .clone-tool{display:none!important}
   #screen-cover .pm-cover-img{width:min(100%,calc((100dvh - 180px)*9/16));margin-inline:auto}
 }
 
+
+/* ---- FIX ROUND 4 — THE SIGNATURE SEAT (Shawn's Signature Law, 2026-12-08
+   ~12:23 MST; Daily/About checker evidence): on IMAGE layers the frame's
+   own rule already pins the .ib-n control absolute, bottom:22px, centred.
+   On TEXT layers the base instead leaves it static in the flow, so on a
+   tall board it stands right under the opening words — measured top gap
+   ~79-106px, bottom gap ~421-447px. Same pin, same 22px, same centre,
+   for the text layers of the slide boards and the centre text panel:
+   the control now signs every board at its bottom, and the text bodies
+   keep a clear strip above it so no word runs under the N. ---- */
+#screen-slide .slide-boards .ib-layer{position:relative}
+#screen-slide .slide-boards .ib-layer:not(.ib-img) .ib-n{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);margin:0}
+#screen-slide .slide-boards .ib-layer:not(.ib-img) .ib-n:active{transform:translateX(-50%) scale(.93)}
+#screen-slide #slideTextCenter .ib-layer:not(.ib-img) .ib-n{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);margin:0}
+#screen-slide #slideTextCenter .ib-layer:not(.ib-img) .ib-n:active{transform:translateX(-50%) scale(.93)}
+#screen-slide .slide-boards .ib-layer:not(.ib-img) .ib-layer-body{padding-bottom:96px}
+#screen-slide #slideTextCenter .ib-layer:not(.ib-img) .ib-layer-body{padding-bottom:96px}
+
+/* ---- FIX ROUND 4 — THE + BUTTON BOARD'S BUTTON: THE N BUTTON,
+   RECTANGLED (Shawn's Button DNA, 2026-12-08 ~12:31 MST: "you just make
+   a rectangle version of our N button, and that's basically all our
+   buttons"). Its construction is harvested from this file's own N
+   button (.ib-n / button.ib-n): the same layered shadow stack and
+   white-light edge glow the N carries today (0 0 0 2px white ring,
+   0 10px 20px black seat, 0 0 18px + 0 0 42px white glow), the same
+   .18s ease press with the N's own scale(.93) press-in, the same hover
+   brightening — carried into a rectangle standing on the board family's
+   own deep obsidian graphite (the clone-gL stack). Seated TOP AND
+   CENTRE of its board's text panel. The bottom of the board is the
+   N's place; the button never stands there. ---- */
+#screen-slide #slideTextCenter .ib-layer{position:relative}
+.clone-btn-slot{position:absolute;top:14px;left:0;right:0;z-index:5;display:flex;justify-content:center;margin:0}
+#screen-slide .ib-layer.clone-has-btn:not(.ib-img) .ib-layer-body,#screen-slide #slideTextCenter .ib-layer.clone-has-btn:not(.ib-img) .ib-layer-body{padding-top:88px}
+a.clone-board-btn{flex:none;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 30px;border-radius:18px;color:#fff;font-family:Marcellus,serif;font-size:19px;letter-spacing:.04em;text-align:center;text-shadow:0 1px 0 #000,0 0 12px rgba(255,250,235,.22);background-color:#0a0a0f;background-image:repeating-linear-gradient(90deg, rgba(255,255,255,.038) 0 1px, transparent 1px 3px),repeating-linear-gradient(45deg, rgba(255,255,255,.030) 0 2px, transparent 2px 5px),repeating-linear-gradient(-45deg, rgba(0,0,0,.38) 0 2px, transparent 2px 5px),linear-gradient(150deg,#1d1d24 0%,#0a0a0f 52%,#030304 100%);box-shadow:0 0 0 2px rgba(255,255,255,.55),0 10px 20px rgba(0,0,0,.6),0 0 18px rgba(255,255,255,.45),0 0 42px rgba(255,255,255,.18);transition:transform .18s ease,box-shadow .18s ease,filter .18s ease;-webkit-tap-highlight-color:transparent}
+a.clone-board-btn:hover{filter:brightness(1.06) saturate(1.15);box-shadow:0 0 0 2px rgba(255,255,255,.7),0 12px 24px rgba(0,0,0,.65),0 0 26px rgba(255,255,255,.6),0 0 54px rgba(255,255,255,.25)}
+a.clone-board-btn:active{transform:scale(.93);filter:brightness(1.12) saturate(1.2)}
 </style>
 <script id="clone-js">
 /* PAGE-SYSTEM SEAM — the only added script. The base above is the live Story
@@ -4614,7 +4794,7 @@ body:not(.member-signed-in) .clone-tool{display:none!important}
 'use strict';
 var KEY = 'naya-wisdom-prologue-v1';
 var DEPTH_KEY = 'naya-wisdom-prologue-depth-v1';
-var store = { alias:'NAYA', mode:'owner', mark:'logo', markImg:'', added:[], seeded:true, deleted:{}, coverHidden:[], ops:[] };
+var store = { alias:'NAYA', mode:'owner', mark:'logo', markImg:'', added:[], seeded:true, deleted:{}, coverHidden:[], btns:{}, ops:[] };
 try{
   var raw = localStorage.getItem(KEY);
   if (raw){ var p = JSON.parse(raw); if (p && typeof p === 'object'){ for (var k in store){ if (p[k] !== undefined) store[k] = p[k]; } } }
@@ -4746,6 +4926,7 @@ TOTAL = GROUPS.length;
 
 /* ---- presenter line: "<alias> presents" with the living ball ---- */
 function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+function escAttr(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'); }
 function applyPresenter(){
   var ds = document.getElementById('deckStatus');
   if (ds) ds.innerHTML = '<span class="onair-dot clone-presenter-dot" aria-hidden="true"></span>' + esc(store.alias.toUpperCase()) + ' PRESENTS';
@@ -4788,9 +4969,10 @@ var SVG = {
   go:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg>',
   before:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5.5L5.5 12l5.5 6.5M5.5 12H20"/></svg>',
   after:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 5.5l5.5 6.5-5.5 6.5M18.5 12H4"/></svg>',
-  replace:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.5L3.5 8 7 11.5M3.5 8H16a4 4 0 0 1 4 4v1.5M17 19.5l3.5-3.5-3.5-3.5M20.5 16H8a4 4 0 0 1-4-4"/></svg>'
+  replace:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.5L3.5 8 7 11.5M3.5 8H16a4 4 0 0 1 4 4v1.5M17 19.5l3.5-3.5-3.5-3.5M20.5 16H8a4 4 0 0 1-4-4"/></svg>',
+  bake:'<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10.5M7.3 10.3L12 15l4.7-4.7"/><path d="M4.5 19.5h15"/></svg>'
 };
-var FLOW = { purple:'#8e24aa', sapphire:'#0f52ba', emerald:'#07925f', gold:'#d4a017', red:'#c62828' };
+var FLOW = { purple:'#8e24aa', sapphire:'#0f52ba', emerald:'#07925f', gold:'#d4a017', orange:'#c2410c', red:'#c62828', magenta:'#a21caf', cyan:'#0e7490' };
 function rowHTML(act, color, glyph, label){
   return '<button type="button" class="clone-row" data-act="' + act + '" style="--c:' + color + ';--cg:' + color + '8c"><span class="ball"><span class="marbleflow"></span>' + glyph + '</span><span class="lbl">' + label + '</span></button>';
 }
@@ -4809,6 +4991,7 @@ renderSlide = function(){
   var main = document.getElementById('slideMain');
   if (g && LAYOUT_CLASS[g.layout] && main) main.classList.add(LAYOUT_CLASS[g.layout]);
   syncChrome();
+  renderBoardBtn();
 };
 if (typeof showEnd === 'function'){
   var _showEnd = showEnd;
@@ -4817,10 +5000,55 @@ if (typeof showEnd === 'function'){
 var _show = show;
 show = function(name){ _show(name); syncChrome(); };
 
-/* ---- owner mode rides the base's own member gate ---- */
-function applyMode(){
-  if (window.NayaMember) NayaMember.setSignedIn(store.mode === 'owner');
+/* ---- TWO MODES, STRUCTURAL (Shawn's ruling, 2026-12-08 ~09:40; FIX-ROUND-1
+   closes verdict item 7) ----
+   Viewer mode = the view only, NO editing affordances. Owner mode = only
+   the owner edits. The split is structural, never a hidden button:
+   - PAGE OWNER is data in the file, stamped at clone/creation time with
+     the creating citizen's id. This master is Naya's own template, so its
+     owner seat carries her alias; every clone re-stamps it for its citizen.
+   - The current citizen comes from the MEMBER SESSION — window.NayaMember,
+     the base's own hook (a host session may provide NayaMember.citizen();
+     the static seat is the 'naya-member-session' record) — NEVER from this
+     page's own store. The old store.mode flag (default 'owner', set from
+     itself) is gone: a fresh visitor is no longer the owner by default.
+   - Session citizen == page owner -> OWNER. Anyone else — a different
+     citizen, or no session at all — lands in VIEWER, by default, with no
+     storage hand-editing.
+   - In VIEWER mode the editing nodes are REMOVED from the DOM — the plus,
+     the panel, the file input, the per-board tool balls, menus, editors
+     and delete controls — not display:none. The view (walk, click in /
+     click over, pictures, text, audio playback) works whole. */
+var PAGE_OWNER = 'NAYA';
+window.PAGE_OWNER = PAGE_OWNER;
+try{ document.documentElement.setAttribute('data-page-owner', PAGE_OWNER); }catch(e){}
+var SESSION_KEY = 'naya-member-session';
+function sessionCitizen(){
+  try{ if (window.NayaMember && typeof NayaMember.citizen === 'function'){ var c = NayaMember.citizen(); if (c) return String(c); } }catch(e){}
+  try{ var s = localStorage.getItem(SESSION_KEY); if (s){ var o = JSON.parse(s); if (o && o.citizen) return String(o.citizen); } }catch(e){}
+  return null;
 }
+function isPageOwner(){ var c = sessionCitizen(); return !!c && c === PAGE_OWNER; }
+var modeOwner = false;
+var EDIT_SEL = '.clone-plus,.clone-panel,.clone-filehide,.clone-tool,.clone-menu,.clone-editwrap,.clone-editfull,.pc-remove,.tool-btn,.add-btn,.third-tool,#swapFile,#swapUrl,#swapText,#textEdit,#swapLib,input[type="file"][accept="audio/*"]';
+function stripEditingNodes(){
+  if (modeOwner) return;
+  closeMenu();
+  document.querySelectorAll(EDIT_SEL).forEach(function(n){ n.remove(); });
+}
+function applyMode(){
+  modeOwner = isPageOwner();
+  if (window.NayaMember) NayaMember.setSignedIn(modeOwner);
+  document.body.classList.toggle('page-owner', modeOwner);
+  document.body.classList.toggle('page-viewer', !modeOwner);
+  if (!modeOwner) stripEditingNodes();
+  return modeOwner;
+}
+window.refreshPageMode = applyMode;
+/* async seats are stripped on arrival too: in viewer mode an editing node
+   never stands, however it was seated (late renders, audio decks). */
+new MutationObserver(function(){ stripEditingNodes(); })
+  .observe(document.documentElement, { childList:true, subtree:true });
 /* the base's flat pop-up panels are deleted as a concept */
 window.openTextEditor = function(){};
 
@@ -5279,6 +5507,7 @@ function askDelete(t){
     if (GROUPS.length <= 1){ toast('This is the page\u2019s only board \u2014 it stays.'); return; }
     var idx = current;
     GROUPS.splice(idx, 1);
+    rekeyBtns('delete', idx);
     TOTAL = GROUPS.length;
     var delOp = { id: newOpId(), pos:'delete', at: idx };
     store.ops.push(delOp); save();
@@ -5291,6 +5520,57 @@ function askDelete(t){
   });
 }
 
+/* ---- THE BAKE (Phase 1.5, 2026-12-07) — the page's publish step.
+   One tap gathers everything the doors have seated and folds it into
+   this file's baked seed (the element the bake shim reads at load):
+   the depth store — boards' words, pictures, videos and behind
+   layers — taken from the page's own LIVE state, so a seat the
+   browser's storage ceiling refused to keep still bakes; the clone
+   store (added boards, the ops journal, the announcement seats, the
+   cover); and the audio store, read back through the storage door so
+   it carries its saved self. The download is this page, whole: opened
+   anywhere, in an empty browser, it renders everything that was
+   seated. The bake writes no content of its own — it only keeps what
+   the doors let in. ---- */
+function bakePage(){
+  try { save(); } catch(e){}
+  var stores = {};
+  try {
+    var behindClean = {};
+    if (typeof BEHIND !== 'undefined'){
+      for (var b in BEHIND){ behindClean[b] = (BEHIND[b] || []).filter(function(L){ return !L.cont; }); }
+    }
+    stores[DEPTH_KEY] = JSON.stringify({
+      depth: (typeof DEPTH_SWAP !== 'undefined') ? DEPTH_SWAP : {},
+      img: (typeof RUNTIME_IMG !== 'undefined') ? RUNTIME_IMG : {},
+      vid: (typeof RUNTIME_VID !== 'undefined') ? RUNTIME_VID : {},
+      txt: (typeof RUNTIME_TXT !== 'undefined') ? RUNTIME_TXT : {},
+      aud: (typeof RUNTIME_AUD !== 'undefined') ? RUNTIME_AUD : {},
+      behind: behindClean });
+  } catch(e){}
+  try { stores[KEY] = JSON.stringify(store); } catch(e){}
+  var seedText = '';
+  try { seedText = JSON.stringify({ v: 1, baked: new Date().toISOString(), stores: stores }).replace(/</g, String.fromCharCode(92) + 'u003c'); } catch(e){}
+  if (!seedText){ toast('That bake could not be made.'); return; }
+  toast('Baking this page — one moment…');
+  fetch(location.href, { cache: 'no-store' }).then(function(r){ return r.text(); }).then(function(src){
+    var re = /(<script type="application\/json" id="naya-baked-seed">)[\s\S]*?(<\/script>)/;
+    if (!re.test(src)){ toast('That bake could not be made — this page carries no seed to fill.'); return; }
+    var out = src.replace(re, function(m, open, close){ return open + seedText + close; });
+    var blob = new Blob([out], { type: 'text/html' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = (location.pathname.split('/').pop() || 'page.html');
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function(){ try { URL.revokeObjectURL(a.href); a.remove(); } catch(e){} }, 4000);
+    toast('Baked — the file that just downloaded is this page, with everything on it.');
+  }).catch(function(){
+    toast('That bake could not be made — open the page from its web address and try again.');
+  });
+}
+
+
 /* ---- the plus: WHERE first (before · after · replace), then the
         arrangement — every choice a living Hub-style row ---- */
 var addPos = 'after';
@@ -5300,28 +5580,54 @@ plus.addEventListener('click', function(){
     rowHTML('before', FLOW.sapphire, SVG.before, 'Add before') +
     rowHTML('after', FLOW.purple, SVG.after, 'Add after') +
     rowHTML('replace', FLOW.gold, SVG.replace, 'Replace this one') +
-    '<div style="height:8px"></div>' + rowHTML('delete', FLOW.red, SVG.del, 'Delete this board'));
+    '<div style="height:8px"></div>' + rowHTML('delete', FLOW.red, SVG.del, 'Delete this board') +
+    '<div style="height:8px"></div>' + rowHTML('bake', FLOW.emerald, SVG.bake, 'Bake this page'));
   panel.querySelector('[data-act="delete"]').addEventListener('click', function(){ askDelete({ kind:'slide' }); });
+  panel.querySelector('[data-act="bake"]').addEventListener('click', function(){ closePanel(); bakePage(); });
   ['before','after','replace'].forEach(function(pos){
     panel.querySelector('[data-act="' + pos + '"]').addEventListener('click', function(){
       addPos = pos;
       openPanel('<div class="clone-title">Add a board</div>' +
-        '<p class="clone-note">Which arrangement? One tap seats it ' + (pos === 'replace' ? 'in this board\u2019s place' : pos + ' this one') + ' — and you are standing on it, ready to fill.</p>' +
+        '<p class="clone-note">Which block? The whole library stands here — one tap seats it ' + (pos === 'replace' ? 'in this board\u2019s place' : pos + ' this one') + ' — and you are standing on it, ready to fill.</p>' +
         rowHTML('thirds', FLOW.purple, SVG.img, 'Thirds board') +
+        rowHTML('thirds-btn', FLOW.magenta, SVG.img, 'Thirds + Button') +
         rowHTML('tt-left', FLOW.sapphire, SVG.img, 'Two-Thirds Left') +
+        rowHTML('tt-left-btn', FLOW.cyan, SVG.img, 'Two-Thirds Left + Button') +
         rowHTML('tt-right', FLOW.emerald, SVG.img, 'Two-Thirds Right') +
+        rowHTML('tt-right-btn', FLOW.orange, SVG.img, 'Two-Thirds Right + Button') +
         rowHTML('full', FLOW.gold, SVG.img, 'Full Board') +
+        rowHTML('full-btn', FLOW.violet || '#6d28d9', SVG.img, 'Full Board + Button') +
+        '<div style="height:8px"></div>' +
+        rowHTML('audio-block', FLOW.gold, SVG_AUD, 'Add Audio block') +
         '<div style="height:8px"></div>' + rowHTML('delete', FLOW.red, SVG.del, 'Delete this board'));
+      /* SERVES-PAGES MAPPING (lock-in census, REPORT-SMART-BLOCK-LIBRARY-LOCKIN
+         §2): every library row names the pages it serves, stamped in the file
+         itself — the test "name the page it serves, or it is cut" runs
+         against these stamps, not against a report. */
+      var SERVES = { thirds: 'Intel Today, Daily Intelligence Reports, Add a Story, Add a Page, Skills, About', 'thirds-btn': 'Intel Today, Daily Intelligence Reports, Add a Story, Add a Page, Skills, About', 'tt-left': 'Intel Today, Daily Intelligence Reports, Add a Story, Add a Page, Skills, About', 'tt-left-btn': 'Intel Today, Daily Intelligence Reports, Add a Story, Add a Page, Skills, About', 'tt-right': 'Intel Today, Daily Intelligence Reports, Add a Story, Add a Page, Skills, About', 'tt-right-btn': 'Intel Today, Daily Intelligence Reports, Add a Story, Add a Page, Skills, About', full: 'Intel Today, Daily Intelligence Reports, Add a Story, Add a Page, Skills, About', 'full-btn': 'Intel Today, Daily Intelligence Reports, Add a Story, Add a Page, Skills, About', 'audio-block': 'Intel Today, Daily Intelligence Reports, Add a Story, Add a Page, Skills, About' };
+      Object.keys(SERVES).forEach(function(a){ var r = panel.querySelector('[data-act="' + a + '"]'); if (r) r.setAttribute('data-serves', SERVES[a]); });
       panel.querySelector('[data-act="delete"]').addEventListener('click', function(){ askDelete({ kind:'slide' }); });
       ['thirds','tt-left','tt-right','full'].forEach(function(layout){
         panel.querySelector('[data-act="' + layout + '"]').addEventListener('click', function(){ createBoard(layout, addPos); });
       });
+      [['thirds-btn','thirds'],['tt-left-btn','tt-left'],['tt-right-btn','tt-right'],['full-btn','full']].forEach(function(pair){
+        panel.querySelector('[data-act="' + pair[0] + '"]').addEventListener('click', function(){ createBoard(pair[1], addPos, btnStarter(pair[1])); openBtnEditor(); });
+      });
+      panel.querySelector('[data-act="audio-block"]').addEventListener('click', function(){
+        createBoard('thirds', addPos);
+        var ts = currentTargets(), t = null;
+        ts.forEach(function(x){ if (x.slot === 'B') t = x; });
+        if (!t && ts.length) t = ts[ts.length - 1];
+        if (t) openAudioPanel(t);
+      });
     });
   });
 });
-function createBoard(layout, pos){
+function createBoard(layout, pos, starter){
   var idx = pos === 'after' ? Math.min(current + 1, GROUPS.length) : current;
-  var ch = starterChapter(layout);
+  rekeyBtns(pos === 'replace' ? 'replace' : 'insert', idx);
+  var ch = starter || starterChapter(layout);
+  if (ch.btn){ if (!store.btns) store.btns = {}; store.btns[idx] = ch.btn; }
   if (pos === 'replace') GROUPS.splice(idx, 1, ch);
   else GROUPS.splice(idx, 0, ch);
   TOTAL = GROUPS.length;
@@ -5331,6 +5637,108 @@ function createBoard(layout, pos){
   show('slide');
   renderSlide();
   toast(pos === 'replace' ? 'Replaced — this board is yours to fill.' : 'Added — this board is yours to fill.');
+}
+/* the button seats follow their board through structural change —
+   candidate rekeyBoardStores' btns block, standing alone here because
+   this seam journals its boards through the ops replay instead. */
+function rekeyBtns(mode, idx){
+  if (!store.btns) return;
+  var btns2 = {};
+  Object.keys(store.btns).forEach(function(k){
+    var i = parseInt(k, 10);
+    if (isNaN(i)){ btns2[k] = store.btns[k]; return; }
+    if (mode === 'insert'){ btns2[i >= idx ? i + 1 : i] = store.btns[k]; }
+    else if (mode === 'delete'){ if (i < idx) btns2[i] = store.btns[k]; else if (i > idx) btns2[i - 1] = store.btns[k]; }
+    else if (mode === 'replace'){ if (i !== idx) btns2[i] = store.btns[k]; }
+  });
+  store.btns = btns2;
+}
+
+/* ---- FIX ROUND 4 — THE "+ BUTTON" TWINS (Shawn's Add-a-Board Menu Law,
+   2026-12-08 ~12:27 MST): a board-with-button is created ONLY by picking a
+   "+ Button" twin in the Add a board menu. The board carries ONE primo
+   button — the file's own N button, rectangled (Button DNA) — at the
+   TOP AND CENTRE of
+   its text panel. Its label and URL are the owner's words and destination,
+   set in the board's own edit panel at seat time and re-editable in place
+   (an owner tap on the button opens the panel; a visitor tap follows the
+   link). The seats journal in store.btns, keyed by board index and
+   re-keyed with the board like store.ann, so they survive reload. ---- */
+function btnStarter(layout){
+  var ch = starterChapter(layout);
+  ch.btn = { label:'Learn more', url:'https://nayanet.app/' };
+  return ch;
+}
+function boardBtnData(){
+  var g = GROUPS[current]; if (!g) return null;
+  if (store.btns && store.btns[current]) return store.btns[current];
+  return g.btn || null;
+}
+function renderBoardBtn(){
+  document.querySelectorAll('.clone-btn-slot').forEach(function(n){ n.remove(); });
+  if (typeof END_MODE !== 'undefined' && END_MODE) return;
+  if (onCover()) return;
+  var b = boardBtnData(); if (!b || !b.url) return;
+  /* host = the board's standing text panel: the centre text panel when it
+     stands, else a side text panel — always the first candidate whose
+     layer actually stands on the stage (a collapsed 0x0 seat at this
+     width/parity never takes the button). */
+  var cands = [];
+  var tc = document.getElementById('slideTextCenter');
+  if (tc && !tc.hidden){
+    var cb = tc.querySelector('.ib-layer:not(.ib-img) .ib-layer-body');
+    if (cb) cands.push(cb);
+  }
+  document.querySelectorAll('#screen-slide .slide-boards .ib-layer:not(.ib-img) .ib-layer-body').forEach(function(el){ cands.push(el); });
+  /* last resort, still top-and-centre of the block: the standing centre
+     panel itself, when this seat's standing panels are pictures only
+     (an odd seat on the phone, where the side boards fold away). */
+  if (tc && !tc.hidden){
+    var ab = tc.querySelector('.ib-layer .ib-layer-body');
+    if (ab && cands.indexOf(ab) === -1) cands.push(ab);
+  }
+  document.querySelectorAll('#screen-slide .slide-boards .ib-layer .ib-layer-body').forEach(function(el){ if (cands.indexOf(el) === -1) cands.push(el); });
+  var host = null;
+  for (var ci = 0; ci < cands.length; ci++){
+    var lr = cands[ci].closest('.ib-layer').getBoundingClientRect();
+    if (lr.width > 0 && lr.height > 0){ host = cands[ci]; break; }
+  }
+  if (!host && cands.length) host = cands[0];
+  if (!host) return;
+  var layerEl = host.closest('.ib-layer'); if (layerEl) layerEl.classList.add('clone-has-btn');
+  var slot = document.createElement('div'); slot.className = 'clone-btn-slot';
+  var a = document.createElement('a');
+  a.className = 'clone-board-btn';
+  a.href = b.url; a.textContent = b.label || 'Visit';
+  a.setAttribute('data-btn-label', b.label || '');
+  a.setAttribute('data-btn-url', b.url);
+  a.addEventListener('click', function(e){
+    if (modeOwner){ e.preventDefault(); e.stopPropagation(); openBtnEditor(); }
+  });
+  slot.appendChild(a);
+  host.insertBefore(slot, host.firstChild);
+}
+function openBtnEditor(){
+  var b = boardBtnData() || { label:'', url:'' };
+  var idx = current;
+  openPanel('<div class="clone-title">This board\u2019s button</div>' +
+    '<p class="clone-note">The button stands at the top and centre of this board. Its words and its destination are yours — any address, including your own site or social page. Save and they stand; the X changes nothing.</p>' +
+    '<label class="ann-lab">The button\u2019s words<input class="clone-url btn-f-label" type="text" value="' + escAttr(b.label || '') + '"></label>' +
+    '<label class="ann-lab">Where it goes<input class="clone-url btn-f-url" type="url" value="' + escAttr(b.url || '') + '"></label>' +
+    rowHTML('btnsave', FLOW.emerald, SVG.go, 'Save'));
+  panel.querySelector('[data-act="btnsave"]').addEventListener('click', function(){
+    var nb = { label: panel.querySelector('.btn-f-label').value.trim() || 'Visit', url: panel.querySelector('.btn-f-url').value.trim() };
+    if (!nb.url){ panel.querySelector('.btn-f-url').focus(); return; }
+    if (!store.btns) store.btns = {};
+    store.btns[idx] = nb;
+    if (GROUPS[idx]) GROUPS[idx].btn = nb;
+    save();
+    var ok = false;
+    try{ var p = JSON.parse(localStorage.getItem(KEY) || '{}'); ok = !!(p.btns && p.btns[idx] && p.btns[idx].url === nb.url && p.btns[idx].label === nb.label); }catch(e){}
+    closePanel();
+    if (current === idx) renderSlide();
+    toast(ok ? 'Saved — the button stands.' : 'That save did not land — try again.');
+  });
 }
 
 /* ---- FIX-PROLOGUE: THE DEPTH DOOR — the depth thirds' own ball opens
