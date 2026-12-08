@@ -8044,3 +8044,438 @@ try{ var dmap=JSON.parse(localStorage.getItem('ua-demo-vid-v1')||'{}'); var dall
 })();
 </script>
 </body>
+<style id="lc-restructure-css">
+/* ═══ CONVERSATION RESTRUCTURE (Shawn, live 2026-12-07 ~20:35–20:37 MST) ═══
+   From his screenshot of this build: the boards were full-width slabs,
+   his name and his S sat at opposite ends, the composer sat high, the
+   dictation stood outside the box, and the plus stood off to the side.
+   His words govern; where they supersede an earlier ruling, the newer
+   word wins (Design Laws §0). */
+
+/* 1 — MESSAGE BOARDS ARE TWO-THIRDS, STAGGERED. "Let's not do the
+   message boxes full width. Instead do them like two thirds each…
+   for Naya [the missing third] on the right… for Sean on the left…
+   you can just read down instead of full width." Naya's boards anchor
+   LEFT; Shawn's anchor RIGHT. DM conversation only (#conv) — the mail
+   and post faces keep their own boards. */
+#conv .lc-row .lc-msg{width:66.6667%;flex-grow:0}
+#conv .lc-row.them .lc-msgcol{align-items:flex-start}
+#conv .lc-row.mine .lc-msgcol{align-items:flex-end}
+
+/* 2 — NAME + INITIAL TOGETHER, MIRRORED AT THE OUTER EDGES (Shawn's
+   final word, ~20:38 MST, confirmed twice — it corrects the first
+   read of this ruling): on Shawn's right-anchored board his S initial
+   sits FURTHEST RIGHT, the outer edge, his name right beside it on
+   the inside; on Naya's left-anchored board her N orb sits furthest
+   left, her name beside it on the inside. Mirrored opposites — the
+   identity group hugs the edge the board is anchored to, together,
+   never split by the old flex:1 name box. */
+#conv .lc-msg.lc-mirror .gboard-head{flex-direction:row;justify-content:flex-end}
+#conv .lc-msg.lc-mirror .gboard-head h3{flex:0 1 auto}
+
+/* 6 — THE COMPOSER HEADER: the same mirrored together-rule — the
+   writing board is Shawn's own board, so his name + S initial sit
+   together at its right, the S outermost; the head's reserved right
+   padding keeps the block's × clear of the group. */
+#blocks .lc-block .gboard-head:has(> .lc-headorb){justify-content:flex-end}
+#blocks .lc-block .gboard-head:has(> .lc-headorb) h3{flex:0 1 auto}
+
+/* 3 — THE COMPOSER SITS LOWER. "You can bring that down more… you can
+   see more of the message board. You don't have to have it so high."
+   The writing board's head takes the message boards' own head rhythm
+   (10px 14px 2px, no forced min-height), the emptied control row stops
+   charging its standing margin, and the composer's height cap
+   tightens (44dvh → 36dvh, its own scroll keeps long pieces whole) —
+   every reclaimed pixel goes to the conversation above it. */
+#blocks .lc-block .gboard-head{padding:10px 54px 2px 14px;min-height:0}
+.lc-app .lc-boxctl{margin-top:2px}
+.lc-composer{max-height:36dvh}
+
+/* 4 — DICTATION INSIDE THE BOX. "The dictation should be inside that
+   box. Not on the outside. It should be inside where you write, just
+   on the inside on the right." The JS seam below seats #btn-mic in
+   the write field's card; the card keeps its text clear of it. */
+#blocks .elevated-card{position:relative}
+#blocks .elevated-card.lc-has-mic{padding-right:64px}
+#blocks .elevated-card.lc-has-mic #btn-mic{position:absolute;right:12px;top:14px;z-index:6}
+
+/* 5 — THE PLUS DIRECTLY UNDERNEATH. "You could have the plus button
+   just underneath… that's usually how it goes, just right underneath.
+   You have it over to the side." The composer's one plus now stands
+   centred on its own row, directly underneath the write box. */
+#composer .lc-plusrow{justify-content:center}
+</style>
+<script id="lc-restructure-js">
+/* CONVERSATION RESTRUCTURE — the dictation seat (Shawn 2026-12-07
+   ~20:35 MST): the mic lives INSIDE the write field, on the inside
+   right. It seats itself in the card of the block it dictates into —
+   dictation already targets the last block's textarea — and follows
+   as blocks are added or removed. One button, one seat: the node
+   itself moves, so its wiring (the dictation IIFE, the panel's
+   t-mic door) never changes hands. */
+(function(){
+  var micRef=null;
+  function seatMic(){
+    /* the send act rebuilds #blocks wholesale (innerHTML wipe + a fresh
+       block) — a mic seated in the old block would be discarded with
+       it. The seam keeps its own reference to the one button, so the
+       node (and its dictation wiring, which lives on the element)
+       survives the wipe and is re-seated into the new block. */
+    var mic=document.getElementById('btn-mic') || micRef; if(!mic) return; micRef=mic;
+    var tas=document.querySelectorAll('#blocks textarea'); var ta=tas[tas.length-1]; if(!ta) return;
+    var card=ta.closest('.elevated-card'); if(!card) return;
+    if(mic.parentElement!==card) card.appendChild(mic);
+    var cards=document.querySelectorAll('#blocks .elevated-card.lc-has-mic');
+    for(var i=0;i<cards.length;i++){ if(cards[i]!==card) cards[i].classList.remove('lc-has-mic'); }
+    card.classList.add('lc-has-mic');
+  }
+  if(document.readyState!=='loading') seatMic(); else document.addEventListener('DOMContentLoaded', seatMic);
+  document.addEventListener('DOMContentLoaded', seatMic);
+  window.addEventListener('load', seatMic);
+  var blocksEl=document.getElementById('blocks');
+  if(blocksEl) new MutationObserver(seatMic).observe(blocksEl, {childList:true});
+  var main=document.querySelector('.lc-comp-main');
+  if(main) new MutationObserver(seatMic).observe(main, {childList:true});
+  setTimeout(seatMic, 600); setTimeout(seatMic, 1600);
+})();
+</script>
+
+<style id="lc-mail-css">
+/* ═══ SMART MAIL — THE CLEAN EDITOR (Shawn, live 2026-12-07
+   ~20:39–20:53 MST, on his screenshots of this face) ═══ */
+
+/* 2 — THE CHAPTER TITLE FIELD DIES. The R4 seam's .lc-chlabel bar is
+   deleted from the composer (the JS seam strips the nodes; this rule
+   guarantees it never paints). The headline stays — it is what shows
+   at the top of the sent mail. */
+#face-mail .lc-chlabel{display:none!important}
+
+/* 6 — THE PLACEHOLDER SECTION NEVER STANDS. The shared frame's mount
+   leaves the face until it holds real media or its own frame is
+   opened through Add image / Add video (the JS seam shows it then).
+   Nobody should wonder "do I have to fill this out?" */
+#mailUaMount{display:none}
+#mailUaMount.lc-ua-show{display:block}
+
+/* 1 — THE ADDRESS LINE: above the writing area, the recipient's alias
+   pre-filled and shown, fully editable — "Dear Mr. …", "Hey John",
+   like a real professional email. */
+.lc-addressrow{display:flex;align-items:baseline;gap:10px;margin:0 0 12px}
+.lc-addressee{flex:1;min-width:0;font-family:Marcellus,serif;font-size:19px;color:#fff;outline:none}
+.lc-addressee:empty::before{content:attr(data-ph);color:rgba(255,255,255,.88)}
+
+/* 3 — THE WRITING AREA SAYS ONE THING: "Type your message." */
+#mailBlocks .mail-text:empty::before{content:'Type your message.';color:rgba(255,255,255,.88)}
+/* the chapter's own name and hook seats speak too (the layer's own
+   words for them: "a raised block you name yourself. Its hook shows
+   first") — guidance inside the seats, not a field above them. */
+#mailBlocks [data-cname]:empty::before{content:'Name this chapter';color:rgba(255,255,255,.88)}
+#mailBlocks [data-chook]:empty::before{content:'Its hook — the line that opens it';color:rgba(255,255,255,.88)}
+#mailSubhead:empty::before{content:attr(data-ph);color:rgba(255,255,255,.88)}
+
+/* 9 — THE SEND CLUSTER: ONE cluster at the bottom right — Send to,
+   then Save immediately inside it, then Send at the corner. The old
+   destination dropdown (three duplicate entries) leaves the bar; the
+   one Send-to control (item 10) takes its seat. */
+.lc-app .mail-sendbar{justify-content:flex-end;flex-wrap:wrap;align-items:center}
+.lc-app .mail-sendbar .mail-dd:has(> #mailDestBtn){display:none}
+#lcSendTo{order:1}
+.lc-app .mail-sendbar .mail-dd:has(> #mailSaveBtn){order:2}
+.lc-app .mail-sendbar #mailSendBtn{order:3}
+
+/* 10 — SEND TO IS ONE CONTROL: a search field + a dropdown — recent
+   and active people first, then the saved lists. White and calm
+   (item 11): the pill family's white dress, no pink anywhere. */
+#lcSendTo{position:relative;display:inline-flex;align-items:stretch;gap:0}
+#lcSendToInput{background:#050607;border:1.5px solid #fff;border-right:0;border-radius:999px 0 0 999px;padding:10px 6px 10px 20px;color:#fff;font-size:17px;min-width:0;width:190px;box-shadow:inset 0 2px 8px rgba(0,0,0,.6)}
+#lcSendToInput:focus{outline:none;box-shadow:inset 0 2px 8px rgba(0,0,0,.6),0 0 22px rgba(255,255,255,.25)}
+#lcSendToBtn{background:linear-gradient(180deg,#121218 0%,#0a0a0e 48%,#050607 100%);border:1.5px solid #fff;border-radius:0 999px 999px 0;color:#fff;font-size:17px;padding:10px 16px;cursor:pointer;box-shadow:0 10px 20px rgba(0,0,0,.8),0 0 20px rgba(255,255,255,.45),inset 0 1px 0 rgba(255,255,255,.30),inset 0 -8px 14px rgba(0,0,0,.55)}
+#lcSendToMenu{position:absolute;right:0;bottom:calc(100% + 8px);min-width:250px;max-height:300px;overflow:auto;background:linear-gradient(180deg,#1b1c22,#060708);border:1.5px solid rgba(255,255,255,.28);border-radius:14px;box-shadow:0 24px 48px rgba(0,0,0,.7),0 0 12px rgba(255,255,255,.12);padding:6px;z-index:60}
+#lcSendToMenu[hidden]{display:none}
+.lc-st-group{font-size:17px;color:#fff;letter-spacing:.08em;padding:10px 12px 4px}
+.lc-st-row{display:flex;width:100%;align-items:center;gap:10px;background:none;border:1px solid transparent;border-radius:10px;color:#fff;font-size:17px;font-family:inherit;padding:10px 12px;cursor:pointer;text-align:left}
+.lc-st-row:hover{background:#050607;border-color:rgba(255,255,255,.14)}
+.lc-st-row .lc-st-status{margin-left:auto;color:rgba(255,255,255,.88);font-size:17px}
+
+/* 12 — BUTTONS ARE REAL OBJECTS. Send carried a thinner recipe than
+   Save (a later seam shaved its shadow) — both now carry the Code
+   Set pill recipe whole, the same depth and glow, rim colour the
+   only difference (Send sapphire · Save gold, the family colours). */
+#mailApp #mailSendBtn, #mailApp #mailSaveBtn{display:inline-flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;background:linear-gradient(180deg,#121218 0%,#0a0a0e 48%,#050607 100%);color:#fff;border:1.5px solid var(--c,#fff);border-radius:999px;padding:10px 24px;font-size:17px;letter-spacing:.06em;box-shadow:0 10px 20px rgba(0,0,0,.8),0 0 20px var(--cg,rgba(255,255,255,.45)),inset 0 1px 0 rgba(255,255,255,.30),inset 0 -8px 14px rgba(0,0,0,.55);transition:transform .25s ease,box-shadow .25s ease;text-shadow:0 2px 0 rgba(0,0,0,.85)}
+#mailApp #mailSendBtn{--c:#0f52ba;--cg:rgba(15,82,186,.55)}
+#mailApp #mailSaveBtn{--c:#d4a017;--cg:rgba(212,160,23,.55)}
+#mailApp #mailSendBtn:hover, #mailApp #mailSaveBtn:hover{transform:translateY(-3px);background:linear-gradient(180deg,#16161e 0%,#0c0c11 48%,#050607 100%);box-shadow:0 16px 26px rgba(0,0,0,.85),0 0 38px var(--cg),0 0 78px var(--cg),inset 0 1px 0 rgba(255,255,255,.34),inset 0 -8px 14px rgba(0,0,0,.55)}
+#mailApp #mailSendBtn:active, #mailApp #mailSaveBtn:active{transform:scale(.97)}
+
+/* 13 — REAL GRAPHITE. The mail backboard takes the family's woven
+   carbon at the strength the elevated cards carry it (the harvested
+   stack: top light, the 45/135 weave at .045/.03/.36, the 145°
+   graphite ramp) — woven, gradient, a real material, not flat
+   blue-black. 14 — the blue wash cones down with it: the signature's
+   link inputs trade their blue rims for calm white. */
+#mailApp .mail-board{position:relative;background:linear-gradient(180deg,#010102 0%,#040405 54px,rgba(4,4,6,.82) 92px,transparent 148px),linear-gradient(135deg,rgba(255,255,255,.08) 0%,rgba(255,255,255,.015) 34%,transparent 56%,rgba(0,0,0,.42) 100%),repeating-linear-gradient(45deg,rgba(255,255,255,.045) 0 1px,transparent 1px 6px),repeating-linear-gradient(135deg,rgba(255,255,255,.03) 0 1px,transparent 1px 6px),repeating-linear-gradient(45deg,rgba(0,0,0,.36) 0 1px,transparent 1px 6px),repeating-linear-gradient(135deg,rgba(0,0,0,.20) 0 1px,transparent 1px 6px),radial-gradient(900px 340px at 18% -40px,rgba(255,255,255,.03),transparent 62%),linear-gradient(145deg,#22242a 0%,#17181c 30%,#121317 54%,#0b0c0e 80%,#060607 100%);background-size:auto,auto,12px 12px,12px 12px,12px 12px,12px 12px,auto,auto}
+.lc-app .sig-pair .sig-label,.lc-app .sig-pair .sig-url{border-color:rgba(255,255,255,.35)}
+.lc-app .sig-pair .sig-label:focus,.lc-app .sig-pair .sig-url:focus{border-color:#fff;box-shadow:inset 0 2px 8px rgba(0,0,0,.6),0 0 0 2px rgba(255,255,255,.35),0 0 22px rgba(255,255,255,.25)}
+
+/* 15 — TYPE ON THE SCALE: the headline takes the 25 seat (Marcellus,
+   the display face), white first, like every headline in the family. */
+#mailApp .mail-headline{font-size:25px}
+
+/* 8 — THE ROYAL SIGNATURE. The tagline is WHITE, never grey — its
+   text and its empty placeholder alike; the same cure reaches the
+   title's placeholder. "Founder" wears royal purple; the rest of the
+   title keeps its gold. Add a link goes white (item 11). Each part
+   carries its own × (the JS seam seats them) — have it or not. */
+.lc-app .mail-sig-tagline{color:#fff}
+.lc-app #sigTagline:empty:before,.lc-app #sigMotto:empty:before{color:#fff}
+.lc-app .sig-role-a{color:#9d4dff}
+.lc-app .sig-add{--c:#fff;--cg:rgba(255,255,255,.45)}
+.lc-app .mail-signature{position:relative}
+.lc-sig-x{position:absolute;width:30px;height:30px;border-radius:50%;border:1.5px solid rgba(198,40,40,.85);background:#0a0a0e;color:#fff;font-size:17px;line-height:1;cursor:pointer;box-shadow:0 0 10px rgba(198,40,40,.35);display:grid;place-items:center;z-index:5;padding:0}
+
+/* 16 — DICTATION INSIDE THE EMAIL BOX. The board's mic leaves the
+   bottom corner and seats inside the writing box, inside right (the
+   JS seam positions it in the first block's card — the very card its
+   click dictates into); the writing keeps clear of it. */
+#mail-dict.lc-mic-seated{position:absolute;z-index:6}
+#mailBlocks .lc-mic-card .mail-text{padding-right:52px}
+</style>
+<script id="lc-mail-js">
+/* SMART MAIL — THE CLEAN EDITOR, the working seam (Shawn 2026-12-07
+   ~20:39–20:53 MST). Everything here drives the mail layer through
+   its own doors: its state (window.__mail.state()), its Remove /
+   Add-a-line / Add-a-chapter buttons, its autosave kick. */
+(function(){
+  function $(s, r){ return (r||document).querySelector(s); }
+  function $$(s, r){ return [].slice.call((r||document).querySelectorAll(s)); }
+  function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+  function mailState(){ try{ return window.__mail ? window.__mail.state() : null; }catch(e){ return null; } }
+  function kickSave(){ var h=document.getElementById('mailHeadline'); if(h) h.dispatchEvent(new Event('input',{bubbles:true})); }
+
+  /* ── 1 · THE ADDRESS LINE ─────────────────────────────── */
+  var addrDone=false;
+  function seatAddress(){
+    if(addrDone) return;
+    var board=document.getElementById('mailBoard'), blocks=document.getElementById('mailBlocks');
+    if(!board || !blocks) return;
+    var st=mailState(); if(!st) return;
+    var nm=document.querySelector('.lc-top .nm');
+    var partner=(nm && nm.textContent.trim() && nm.textContent.trim()!=='Smart Mail') ? nm.textContent.trim() : '';
+    if(!partner){ var th=document.querySelector('#conv .lc-msg.them .gboard-head h3'); partner=th ? th.textContent.trim() : 'Naya'; }
+    var row=document.createElement('div'); row.className='lc-addressrow';
+    row.innerHTML='<span class="lc-addressee" id="lcAddressee" contenteditable="true" data-ph="Address it — a name, or Dear \u2026"></span>';
+    board.insertBefore(row, blocks);
+    var el=row.querySelector('#lcAddressee');
+    el.textContent = st.addressee || partner;
+    if(!st.addressee) st.addressee = el.textContent;
+    el.addEventListener('input', function(){ st.addressee = el.textContent.trim(); kickSave(); });
+    addrDone=true;
+  }
+
+  /* ── 2 · CHAPTER TITLE BARS: strip them as they appear ── */
+  function stripChlabels(root){
+    $$('.lc-chlabel', root||document).forEach(function(b){ b.remove(); });
+  }
+
+  /* ── 5a · THE PRE-PLACED BLOCK GOES (through its own Remove) ── */
+  var pristineDone=false;
+  function dropPristine(){
+    if(pristineDone) return;
+    var st=mailState(); if(!st || !st.blocks) return;
+    if(st.blocks.length===1 && st.blocks[0].type==='line' && !(st.blocks[0].text||'').trim()){
+      var btn=document.querySelector('#mailBlocks .mail-block [data-act="remove"]');
+      if(btn){ btn.click(); pristineDone=true; }
+    } else pristineDone=true;
+  }
+
+  /* ── 6 · THE UA MOUNT STANDS ONLY WHEN IT HOLDS SOMETHING ── */
+  function uaVisibility(){
+    var mount=document.getElementById('mailUaMount'); if(!mount) return;
+    var media=mount.querySelector('.ua-content img, .ua-content iframe');
+    var frame=mount.querySelector('.ua-frame');
+    var editing=frame && !frame.hidden && frame.innerHTML.trim().length>0;
+    mount.classList.toggle('lc-ua-show', !!(media || editing || mount.dataset.opened==='1'));
+  }
+  function wrapUA(){
+    if(typeof window.__mailOpenUA!=='function' || window.__mailOpenUA.__lcWrapped) return;
+    var orig=window.__mailOpenUA;
+    var wrapped=function(kind){ var m=document.getElementById('mailUaMount'); if(m) m.dataset.opened='1'; uaVisibility(); return orig(kind); };
+    wrapped.__lcWrapped=true;
+    window.__mailOpenUA=wrapped;
+  }
+
+  /* ── 10 · SEND TO — ONE CONTROL ───────────────────────── */
+  var sendToDone=false;
+  function peopleRows(){
+    var seen={}, out=[];
+    /* the current conversation partner is the most recent contact of
+       all — she heads the Recent group. */
+    var th=document.querySelector('#conv .lc-row.them .gboard-head');
+    if(th){
+      var orb=th.querySelector('[data-open-card]'), h3=th.querySelector('h3');
+      var pid=orb ? orb.getAttribute('data-open-card') : null;
+      if(pid && h3){ seen[pid]=1; out.push({ name: h3.textContent.trim(), status: '' }); }
+    }
+    $$('.lc-person').forEach(function(p){
+      var id=p.getAttribute('data-open-card'); if(!id || seen[id] || id==='shawn') return; seen[id]=1;
+      var n=p.querySelector('.pn'), s=p.querySelector('.ps');
+      out.push({ name: n ? n.textContent.trim() : id, status: s ? s.textContent.trim() : '' });
+    });
+    var rank=function(x){ return x.status==='online now' ? 0 : (x.status==='recent' ? 1 : 2); };
+    return out.sort(function(a,b){ return rank(a)-rank(b); });
+  }
+  function seatSendTo(){
+    if(sendToDone) return;
+    var bar=$('.mail-sendbar'); if(!bar) return;
+    var st=mailState(); if(!st) return;
+    var wrap=document.createElement('div'); wrap.id='lcSendTo';
+    wrap.innerHTML='<input id="lcSendToInput" type="text" autocomplete="off" aria-label="Send to — search a name or a list" placeholder="Send to — search a name or a list">'
+      +'<button type="button" id="lcSendToBtn" aria-label="Choose who this mail goes to">\u25be</button>'
+      +'<div id="lcSendToMenu" hidden></div>';
+    bar.insertBefore(wrap, bar.firstChild);
+    var input=wrap.querySelector('#lcSendToInput'), btn=wrap.querySelector('#lcSendToBtn'), menu=wrap.querySelector('#lcSendToMenu');
+    input.value = st.sendTo || '';
+    function commit(v){
+      v=(v||'').trim(); if(!v) return;
+      var legacy=['one person','contacts','Smart List'];
+      if(legacy.indexOf(v)>-1){
+        var lb=document.querySelector('.mail-dest[data-dest="'+v+'"]'); if(lb) lb.click();
+      } else { st.sendTo=v; kickSave(); }
+      var lab=document.getElementById('mailDestLabel'); if(lab) lab.textContent=v;
+      input.value=v; menu.hidden=true;
+    }
+    function buildMenu(filter){
+      var f=(filter||'').toLowerCase(); var h='';
+      var ppl=peopleRows().filter(function(p){ return !f || p.name.toLowerCase().indexOf(f)>-1; });
+      if(ppl.length){ h+='<div class="lc-st-group">Recent</div>'+ppl.map(function(p){ return '<button type="button" class="lc-st-row" data-st="'+esc(p.name)+'" data-g="people">'+esc(p.name)+(p.status?'<span class="lc-st-status">'+esc(p.status)+'</span>':'')+'</button>'; }).join(''); }
+      var lists=$$('#list-cats [data-cat]').map(function(c){ return c.getAttribute('data-cat'); }).filter(function(n){ return !f || n.toLowerCase().indexOf(f)>-1; });
+      if(lists.length){ h+='<div class="lc-st-group">Saved lists — in Connections</div>'+lists.map(function(n){ return '<button type="button" class="lc-st-row" data-st="'+esc(n)+'" data-g="lists">'+esc(n)+'</button>'; }).join(''); }
+      menu.innerHTML=h || '<div class="lc-st-group">No match — press Enter to use what you typed</div>';
+      $$('.lc-st-row', menu).forEach(function(r){ r.addEventListener('click', function(){ commit(r.getAttribute('data-st')); }); });
+    }
+    btn.addEventListener('click', function(){ if(menu.hidden){ buildMenu(''); menu.hidden=false; } else menu.hidden=true; });
+    input.addEventListener('input', function(){ buildMenu(input.value); menu.hidden=false; });
+    input.addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); commit(input.value); } if(e.key==='Escape'){ menu.hidden=true; } });
+    document.addEventListener('click', function(e){ if(!wrap.contains(e.target)) menu.hidden=true; });
+    sendToDone=true;
+  }
+
+  /* ── 5b · ADD A LINE / ADD A CHAPTER IN THE PLUS PANEL ── */
+  function panelRows(){
+    var card=document.querySelector('.lc-add-card'); if(!card) return;
+    if(!card.querySelector('[data-pact="m-edit"]') || !card.querySelector('[data-pact="bd-after"]')) return;
+    if(card.querySelector('[data-pact="lc-addline"]')) return;
+    var sep=card.querySelector('.clone-sep'); if(!sep) return;
+    var mk=function(pact, color, glyph, label){
+      var b=document.createElement('button'); b.type='button'; b.className='clone-row'; b.setAttribute('data-pact', pact);
+      b.setAttribute('style','--c:'+color+';--cg:'+color+'8c');
+      b.innerHTML='<span class="ball"><span class="marbleflow"></span>'+glyph+'</span><span class="lbl">'+label+'</span>';
+      return b;
+    };
+    var lineGlyph='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 6h14M5 12h14M5 18h8"/></svg>';
+    var chapGlyph='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9.5h18M3 15h18"/></svg>';
+    /* order: Add a line, then Add a chapter, then the separator line */
+    sep.parentNode.insertBefore(mk('lc-addline','#0f52ba',lineGlyph,'Add a line'), sep);
+    sep.parentNode.insertBefore(mk('lc-addchapter','#d4a017',chapGlyph,'Add a chapter'), sep);
+  }
+  function panelClick(e){
+    var b=e.target.closest ? e.target.closest('[data-pact]') : null; if(!b) return;
+    var pact=b.getAttribute('data-pact');
+    if(pact!=='lc-addline' && pact!=='lc-addchapter') return;
+    var st=mailState(); if(!st) return;
+    var idx=(typeof window.__mailPendingInsert==='number') ? window.__mailPendingInsert : st.blocks.length;
+    if(idx<0 || idx>st.blocks.length) idx=st.blocks.length;
+    var kind=(pact==='lc-addline') ? 'line' : 'chapter';
+    var door=document.querySelector('[data-padd="'+kind+'"][data-at="'+idx+'"]');
+    var close=document.querySelector('.lc-add-card [data-pact="close"]');
+    if(close) close.click();
+    if(door) door.click();
+    if(kind==='chapter'){
+      /* his word: a chapter of THREE lines — the layer's chapter is
+         born with two; its own Add-a-line door gives it the third. */
+      setTimeout(function(){
+        var blocks=$$('#mailBlocks [data-block]');
+        var ch=blocks[idx];
+        if(ch){ var add=ch.querySelector('[data-act="addline"]'); if(add) add.click(); }
+      }, 400);
+    }
+  }
+
+  /* ── 8 · THE ROYAL SIGNATURE ──────────────────────────── */
+  function dressMotto(){
+    var motto=document.getElementById('sigMotto'); if(!motto) return;
+    if(document.activeElement===motto) return;
+    if(motto.querySelector('.sig-role-a')) return;
+    var text=motto.textContent.trim(); if(!text) return;
+    var m=text.match(/^(\S+)([\s\S]*)$/); if(!m) return;
+    motto.innerHTML='<span class="sig-role-a">'+esc(m[1])+'</span><span class="sig-role-b">'+esc(m[2])+'</span>';
+  }
+  var sigXDone={};
+  function seatSigX(key, el, clear){
+    if(sigXDone[key] || !el) return;
+    var host=document.querySelector('#mailApp .mail-signature'); if(!host) return;
+    var x=document.createElement('button'); x.type='button'; x.className='lc-sig-x'; x.dataset.sigx=key;
+    x.textContent='\u00d7'; x.setAttribute('aria-label','Remove this part of the signature');
+    host.appendChild(x); sigXDone[key]=x;
+    x.addEventListener('click', function(){ clear(); placeSigX(); });
+    el.addEventListener('input', placeSigX);
+  }
+  function placeSigX(){
+    var host=document.querySelector('#mailApp .mail-signature'); if(!host) return;
+    [['name','sigName'],['motto','sigMotto'],['tagline','sigTagline']].forEach(function(pair){
+      var x=sigXDone[pair[0]], el=document.getElementById(pair[1]); if(!x || !el) return;
+      var has=el.textContent.trim().length>0;
+      x.style.display=has ? '' : 'none';
+      if(has){ x.style.top=(el.offsetTop + Math.max(0,(el.offsetHeight-30)/2))+'px'; x.style.right='0px'; }
+    });
+  }
+  function seatSig(){
+    var nameEl=document.getElementById('sigName'), mottoEl=document.getElementById('sigMotto'), tagEl=document.getElementById('sigTagline');
+    if(nameEl) seatSigX('name', nameEl, function(){ nameEl.textContent=''; nameEl.dispatchEvent(new Event('input',{bubbles:true})); });
+    if(mottoEl) seatSigX('motto', mottoEl, function(){ mottoEl.textContent=''; mottoEl.dispatchEvent(new Event('input',{bubbles:true})); });
+    if(tagEl) seatSigX('tagline', tagEl, function(){ tagEl.textContent=''; tagEl.dispatchEvent(new Event('input',{bubbles:true})); });
+    placeSigX(); dressMotto();
+  }
+
+  /* ── 16 · THE MIC INSIDE THE WRITING BOX ─────────────── */
+  function seatMailMic(){
+    var dict=document.getElementById('mail-dict');
+    var board=document.getElementById('mailBoard');
+    if(!dict || !board) return;
+    var micBtn=document.querySelector('#mailBlocks [data-act="mic"]');
+    var card=micBtn ? micBtn.closest('.mail-block, .mail-line') : null;
+    $$('#mailBlocks .lc-mic-card').forEach(function(c){ if(c!==card) c.classList.remove('lc-mic-card'); });
+    if(!card){ dict.style.display='none'; return; }
+    dict.style.display='';
+    dict.classList.add('lc-mic-seated');
+    card.classList.add('lc-mic-card');
+    var br=board.getBoundingClientRect(), cr=card.getBoundingClientRect();
+    dict.style.top=(cr.top-br.top+10)+'px';
+    dict.style.left=(cr.right-br.left-52)+'px';
+  }
+
+  /* ── boot + watchers ──────────────────────────────────── */
+  function boot(){
+    seatAddress(); dropPristine(); seatSendTo(); seatSig(); wrapUA(); uaVisibility(); seatMailMic(); stripChlabels();
+    var sub=document.getElementById('mailSubhead');
+    if(sub && !sub.getAttribute('data-ph')) sub.setAttribute('data-ph','Subheadline — a line under your headline');
+  }
+  var tries=0;
+  var iv=setInterval(function(){ tries++; boot(); if(tries>40) clearInterval(iv); }, 300);
+  if(document.readyState!=='loading') boot(); else document.addEventListener('DOMContentLoaded', boot);
+  document.addEventListener('DOMContentLoaded', function(){ setTimeout(boot, 800); });
+  var fm=document.getElementById('face-mail');
+  if(fm) new MutationObserver(function(){ stripChlabels(fm); setTimeout(seatMailMic, 60); }).observe(fm, {childList:true, subtree:true});
+  var mb=document.getElementById('mailBlocks');
+  if(mb) new MutationObserver(function(){ setTimeout(seatMailMic, 60); uaVisibility(); }).observe(mb, {childList:true, subtree:true});
+  var card=document.querySelector('.lc-add-card');
+  if(card){ new MutationObserver(panelRows).observe(card, {childList:true}); card.addEventListener('click', panelClick); }
+  var sig=document.querySelector('#mailApp .mail-signature');
+  if(sig) new MutationObserver(function(){ seatSig(); }).observe(sig, {childList:true, subtree:true});
+  var mottoEl=document.getElementById('sigMotto');
+  if(mottoEl) mottoEl.addEventListener('blur', dressMotto);
+  window.addEventListener('resize', function(){ seatMailMic(); placeSigX(); });
+  var ft=document.getElementById('ft-mail');
+  if(ft) ft.addEventListener('click', function(){ setTimeout(function(){ boot(); seatMailMic(); placeSigX(); }, 700); });
+})();
+</script>
