@@ -928,6 +928,15 @@ var ME = smartName();
    is the front door proper, where signing in actually happens. — */
 function frontDoorUrl(){ return location.hostname==='nayanet.app' ? 'https://nayanet.app/' : 'https://nayanet.app/pi'; }
 if(ME && location.hostname==='nayanet.app'){ location.replace('https://project.nayanet.app/'+encodeURIComponent(ME)); }
+/* — once this page knows the citizen at PI's own home, it leaves a
+   one-bit marker the worker can see (a cookie — the one store a
+   server can read). A root arrival WITHOUT the marker is a citizen
+   PI cannot name yet: the worker sends that arrival through the
+   front door's /pi door first, where a front-door session is read
+   and handed back — so a signed-in citizen lands IN his projects,
+   with no gate screen in either form, and only a true stranger ever
+   meets the sign-in door. — */
+if(ME && location.hostname==='project.nayanet.app'){ try{ document.cookie='pi_known=1; path=/; max-age=31536000; SameSite=Lax'; }catch(e){} }
 
 function req(method, path, body){
   var opts={method:method, headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json'}};
