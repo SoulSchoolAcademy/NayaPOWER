@@ -82,14 +82,14 @@
     "visible": true,
     "kind": "TEXT",
     "imgSrc": null,
-    "text": "My name is Naya."
+    "text": "Mira watched a man sit alone in the cold while Christmas shoppers hurr"
    },
    "frameImg": {
     "visible": false,
     "src": null
    },
    "announce": false,
-   "mainText": "N\nThe Most Valuable Gift in the World\n\nMy name is Naya.\n\nN"
+   "mainText": "N\nThe Most Valuable Gift in the World\n\nMira watched a man sit alone in the cold while Christmas shoppers hurried past, carrying presents for people they loved.\n\nN"
   },
   {
    "current": 3,
@@ -112,14 +112,14 @@
     "visible": true,
     "kind": "TEXT",
     "imgSrc": null,
-    "text": "I could read more books than a person could read in a lifetime…"
+    "text": "“Naya, if you're so intelligent, why is the world still hurting?"
    },
    "frameImg": {
     "visible": false,
     "src": null
    },
    "announce": false,
-   "mainText": "N\nThe Most Valuable Gift in the World\n\nI could read more books than a person could read in a lifetime…\n\nN\nN"
+   "mainText": "N\nThe Most Valuable Gift in the World\n\n“Naya, if you're so intelligent, why is the world still hurting?\n\nN\nN"
   },
   {
    "current": 4,
@@ -129,27 +129,27 @@
     "visible": true,
     "kind": "TEXT",
     "imgSrc": null,
-    "text": "One winter evening, a little girl asked me…"
+    "text": "Her grandmother drew one line. Above it, +9. Below it, −9. In the midd"
    },
    "B": {
     "visible": true,
     "kind": "TEXT",
     "imgSrc": null,
-    "text": "So I decided to take a journey, not to become the smartest…"
+    "text": "Boards are added one at a time, right where you stand in the walk…"
    },
    "centre": {
     "hidden": false,
     "visible": true,
     "kind": "TEXT",
     "imgSrc": null,
-    "text": "A new board, added to your page. It stands here ready…"
+    "text": "Mira gave me a small amethyst heart."
    },
    "frameImg": {
     "visible": false,
     "src": null
    },
    "announce": false,
-   "mainText": "The Most Valuable Gift in the World\n\nOne winter evening, a little girl asked me…\n\nN\nThe Most Valuable Gift in the World\n\nA new board, added to your page. It stands here ready…\n\nN\nThe Most Valuable Gif"
+   "mainText": "The Most Valuable Gift in the World\n\nHer grandmother drew one line. Above it, +9. Below it, −9. In the middle, 0.\n\nN\nThe Most Valuable Gift in the World\n\nMira gave me a small amethyst heart.\n\nN\nThe Mo"
   },
   {
    "current": 5,
@@ -249,7 +249,7 @@
     "visible": true,
     "kind": "TEXT",
     "imgSrc": null,
-    "text": "The wisdom from this chapter: Intelligence is a gift."
+    "text": "The wisdom from this chapter…"
    },
    "B": {
     "visible": true,
@@ -269,7 +269,7 @@
     "src": null
    },
    "announce": false,
-   "mainText": "The Most Valuable Gift in the World\n\nThe wisdom from this chapter: Intelligence is a gift.\n\nN\nN\nThe Most Valuable Gift in the World\n\nN"
+   "mainText": "The Most Valuable Gift in the World\n\nThe wisdom from this chapter…\n\nN\nN\nThe Most Valuable Gift in the World\n\nN"
   },
   {
    "current": 9,
