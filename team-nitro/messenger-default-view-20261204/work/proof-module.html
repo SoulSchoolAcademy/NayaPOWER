@@ -8691,7 +8691,7 @@ document.addEventListener('click',function(e){
     if(pc) pc.classList.remove('fixr2-shut');
   }
 },true);
-if(pc) new MutationObserver(function(){ if(pc.classList.contains('on')) pc.classList.remove('fixr2-shut'); }).observe(pc,{attributes:true,attributeFilter:['class']});
+if(pc) new MutationObserver(function(){ if(pc.classList.contains('on') && pc.classList.contains('fixr2-shut')) pc.classList.remove('fixr2-shut'); }).observe(pc,{attributes:true,attributeFilter:['class']});
 
 /* ── ITEM 2 — FEED COMPOSER CARD ("Write your post…"): the X law.
    The card is the composer block whose textarea carries the post
@@ -8830,3 +8830,377 @@ document.addEventListener('click', function(e){
 })();
 </script>
 
+
+<style id="fix5-css">
+/* ═══ FIX5 (Shawn, live walk 2026-12-08 ~14:12–14:16 MST) ═══
+   Five cures on the living-conversation proof build:
+   1 · VOICE — the board Play buttons reach Naya's render service
+       (bake on arrival/save, cache-first, instant; never a robot).
+   2 · SAVE — a real Save on the boards: deep house object, press-in,
+       persists across reload, visibly confirms.
+   3 · TYPING GLITCH — mail dictation no longer rebuilds the whole
+       composer on every interim result, and dictated words land
+       with their spaces (the jam in his screenshot).
+   4 · COMPOSER SIMPLICITY — headline + name are the furniture; the
+       subheadline is an optional line: a blinking caret, an X to
+       take it away, the plus to bring it back. Never hard-coded.
+   5 · THE MIC AT THE WRITING SPOT — inside the box, where the
+       writing begins, not parked in a corner. */
+
+/* 2 — SAVE IS A REAL OBJECT (his screenshot: "the save button looks
+   really flat too"). Depth, gold rim and glow, a lit top edge, and a
+   true press-in on tap — the pill family's full recipe, deepened. */
+#mailApp #mailSaveBtn{background:linear-gradient(180deg,#1c1c24 0%,#101016 46%,#050607 100%);border:1.5px solid #d4a017;box-shadow:0 14px 26px rgba(0,0,0,.88),0 0 26px rgba(212,160,23,.50),inset 0 2px 0 rgba(255,255,255,.40),inset 0 -10px 16px rgba(0,0,0,.62)}
+#mailApp #mailSaveBtn:hover{transform:translateY(-3px);box-shadow:0 18px 30px rgba(0,0,0,.9),0 0 42px rgba(212,160,23,.55),0 0 84px rgba(212,160,23,.35),inset 0 2px 0 rgba(255,255,255,.42),inset 0 -10px 16px rgba(0,0,0,.6)}
+#mailApp #mailSaveBtn:active{transform:scale(.96);box-shadow:0 5px 10px rgba(0,0,0,.85),0 0 16px rgba(212,160,23,.45),inset 0 3px 9px rgba(0,0,0,.7),inset 0 -2px 4px rgba(255,255,255,.10)}
+
+/* 4 — THE OPTIONAL SUBHEADLINE: no label, no stock line — an empty
+   line shows only a blinking caret, the invitation to write. Its X
+   stands at the row's right; the row is the board's own graphite. */
+#mailApp #mailSubhead:empty::before{content:'';display:inline-block;width:2px;height:1.05em;background:#fff;vertical-align:-0.16em;animation:fix5blink 1.05s steps(1) infinite}
+@keyframes fix5blink{50%{opacity:0}}
+#mailApp .mail-subhead-onboard{position:relative}
+#mailApp .fix5-subx{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;border:1.5px solid rgba(198,40,40,.85);background:radial-gradient(circle at 38% 30%,#2a2a33 0%,#101016 58%,#050607 100%);color:#fff;font-size:16px;line-height:1;cursor:pointer;box-shadow:0 6px 12px rgba(0,0,0,.65),0 0 10px rgba(198,40,40,.35),inset 0 1px 0 rgba(255,255,255,.3);display:grid;place-items:center;z-index:5;padding:0}
+#mailApp .fix5-subx:active{transform:translateY(-50%) scale(.94)}
+#mailLanded .mail-subhead-onboard:empty{display:none}
+
+/* 5 — THE MIC AT THE WRITING SPOT. Mail: the writing begins at the
+   left of the block's first line — the mic stands there, and the
+   words keep clear of it on the left (the old inside-right seat and
+   its right padding step aside). DM write box: the same law — the
+   mic leaves the far corner for the start of the writing line. */
+#mailBlocks .lc-mic-card .mail-text{padding-left:56px;padding-right:18px}
+#blocks .elevated-card.lc-has-mic{padding-right:22px;padding-left:64px}
+#blocks .elevated-card.lc-has-mic #btn-mic{left:12px;right:auto;top:14px}
+</style>
+<script id="fix5-js">
+/* FIX5 — the working seam (Shawn 2026-12-08 ~14:12–14:16 MST).
+   Drives every face through its own doors: the board-voice player
+   (window.NayaBoardVoice), the mail layer's state + landed renderer
+   (window.__mail), the DM composer's own draft key (lc-draft-v1).
+   Nothing is rebuilt; the render service is the voice pipeline's own
+   worker — the same one the bake queue feeds. */
+(function(){
+"use strict";
+var VOICE='https://naya-voice.nayapower.workers.dev';
+function $(s,r){ return (r||document).querySelector(s); }
+function $$(s,r){ return [].slice.call((r||document).querySelectorAll(s)); }
+
+/* ───────── 1 · VOICE — Play reaches the render service ─────────
+   Cache-first by the service's own contract: POST /synthesize
+   answers {status:'ready', url} when the text is already baked —
+   Play then starts the cached mp3 at once. A text not yet baked is
+   queued by that same call; the board says her voice is being
+   prepared and plays the moment the bake lands — and from then on
+   it is a cache hit for everyone. Boards are pre-baked as they
+   arrive and at Save, so the tap is instant in the ordinary run.
+   The robotic device voice is never touched. */
+function statusOf(cluster,msg){ if(!cluster) return; var st=cluster.querySelector('.bv-status'); if(!st){ st=document.createElement('span'); st.className='bv-status'; st.setAttribute('role','status'); cluster.appendChild(st); } st.textContent=msg||''; }
+function clusterOfEl(el){ return el ? (el.closest ? (el.closest('.board-voice')||el.closest('.lc-msg,.mail-landed-board,.elevated-card')) : null) : null; }
+function synth(text){ return fetch(VOICE+'/synthesize',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:text})}).then(function(r){ return r.json(); }); }
+var NBV=null, origPlayText=null, origPlayMail=null;
+function playRendered(text, cluster, host){
+  statusOf(cluster,'');
+  synth(text).then(function(res){
+    if(res && res.status==='ready' && res.url){ if(host) host.setAttribute('data-voice-audio', res.url); NBV.playWith(res.url, cluster); return; }
+    var url=res && res.url; if(!url){ statusOf(cluster,'Her voice could not be reached just now.'); return; }
+    statusOf(cluster,'Her voice is being prepared — the first play takes a little longer; after that, it is instant.');
+    var t0=Date.now();
+    (function poll(){
+      fetch(url,{method:'HEAD'}).then(function(r){
+        if(r.ok){ if(host) host.setAttribute('data-voice-audio', url); NBV.playWith(url, cluster); }
+        else if(Date.now()-t0<240000) setTimeout(poll,2500);
+        else statusOf(cluster,'Her voice is still baking — try again in a moment.');
+      }).catch(function(){ if(Date.now()-t0<240000) setTimeout(poll,2500); });
+    })();
+  }).catch(function(){ statusOf(cluster,'Her voice could not be reached just now.'); });
+  return true;
+}
+function mailTextOf(saved){
+  if(!saved) return '';
+  var parts=[saved.headline, saved.subheadline];
+  (saved.blocks||[]).forEach(function(b){
+    if(b.type==='line') parts.push(b.text);
+    if(b.type==='chapter'){ parts.push(b.name); parts.push(b.hook); (b.lines||[]).forEach(function(l){ parts.push(l.text); }); }
+  });
+  if(saved.signature){ parts.push(saved.signature.name); parts.push(saved.signature.motto); }
+  return parts.filter(Boolean).join('. ');
+}
+function wireVoice(){
+  if(!window.NayaBoardVoice || NBV) return;
+  NBV=window.NayaBoardVoice; origPlayText=NBV.playText; origPlayMail=NBV.playMail;
+  NBV.playText=function(text, anchor){
+    var cluster=clusterOfEl(anchor);
+    var host=anchor && anchor.closest ? anchor.closest('.lc-msg,.mail-landed-board,.elevated-card') : null;
+    var url=(host && host.getAttribute('data-voice-audio'))||(cluster && cluster.getAttribute && cluster.getAttribute('data-voice-audio'));
+    if(url) return NBV.playWith(url, cluster);
+    if(NBV.source()==='naya' && text) return playRendered(text, cluster, host);
+    return origPlayText(text, anchor);
+  };
+  NBV.playMail=function(saved){
+    var cluster=document.querySelector('#mailLanded .board-voice');
+    var url=saved && saved.voice && saved.voice.audioUrl;
+    if(url) return NBV.playWith(url, cluster);
+    if(NBV.source()==='naya'){
+      var text=mailTextOf(saved);
+      if(text) return playRendered(text, cluster, document.querySelector('#mailLanded .mail-landed-board'));
+    }
+    return origPlayMail(saved);
+  };
+}
+/* Bake on arrival: every conversation board that lands is warmed
+   the moment it stands, so its Play is a cache hit. */
+var warmed={};
+function warmBytes(url){ /* pull the mp3 into the browser cache now,
+  so the tap on Play starts from cache — first sound at once. The
+  service serves these immutable, a year long. */
+  fetch(url).then(function(r){ return r.arrayBuffer(); }).catch(function(){});
+}
+function warmBoard(msg){
+  if(!msg) return;
+  var txt=''; msg.querySelectorAll('.elevated-card p').forEach(function(x){ txt+=x.textContent+' '; });
+  txt=txt.trim(); if(!txt || warmed[txt]) return; warmed[txt]=1;
+  synth(txt).then(function(res){ if(res && res.status==='ready' && res.url){ msg.setAttribute('data-voice-audio', res.url); warmBytes(res.url); } }).catch(function(){});
+}
+function warmAll(){ $$('#conv .lc-msg').forEach(warmBoard); }
+
+/* ───────── 2 · SAVE — real, persistent, confirmed ───────── */
+/* DM face: the composer's words are kept in its own draft store and
+   restored on return; the Save ball stands beside Dictate + Send
+   inside the composer cluster and makes it official, out loud. */
+var DM_DRAFT='lc-draft-v1', dmRestored=false;
+function dmFlash(msg){ var ds=document.getElementById('dict-status'); if(ds){ ds.style.display=''; ds.textContent=msg; setTimeout(function(){ ds.style.display='none'; },2600); } }
+function dmSave(official){
+  var texts=$$('#blocks textarea').map(function(t){ return t.value; });
+  try{ localStorage.setItem(DM_DRAFT, JSON.stringify({texts:texts, ts:Date.now()})); }catch(e){}
+  var joined=texts.map(function(t){ return t.trim(); }).filter(Boolean).join('\n');
+  if(joined) synth(joined).catch(function(){}); /* bake on save — Play is instant after */
+  if(official) dmFlash('Saved \u2713 — your words are kept, exactly as written.');
+}
+var dmSaveTimer=null;
+document.addEventListener('input', function(e){
+  if(e.target && e.target.closest && e.target.closest('#blocks')){ clearTimeout(dmSaveTimer); dmSaveTimer=setTimeout(function(){ dmSave(false); },400); }
+}, true);
+function seatDmSave(){
+  if(document.getElementById('btn-save-fix5')) return;
+  var cluster=$('.lc-comp-cluster.dm')||document.getElementById('boxctl'); if(!cluster) return;
+  var b=document.createElement('button'); b.type='button'; b.className='lc-iconbtn'; b.id='btn-save-fix5';
+  b.title='Save — make it official; your words are kept'; b.setAttribute('aria-label','Save — make it official; your words are kept');
+  b.innerHTML='<span class="orb sym-orb" style="--s:40px"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v5h7V3"/><path d="M8 21v-7h8v7"/></svg></span>';
+  cluster.appendChild(b);
+  b.addEventListener('click', function(){ dmSave(true); });
+}
+function restoreDmDraft(){
+  if(dmRestored) return;
+  var tas=$$('#blocks textarea'); if(!tas.length) return;
+  if(!(tas.length===1 && tas[0].value==='')) return; /* only into a pristine composer */
+  var d=null; try{ d=JSON.parse(localStorage.getItem(DM_DRAFT)||'null'); }catch(e){}
+  if(!d || !d.texts || !d.texts.some(function(t){ return (t||'').trim(); })) { dmRestored=true; return; }
+  dmRestored=true;
+  tas[0].value=d.texts[0]||'';
+  tas[0].style.height='auto'; tas[0].style.height=tas[0].scrollHeight+'px';
+  tas[0].dispatchEvent(new Event('input',{bubbles:true}));
+  for(var i=1;i<d.texts.length;i++){
+    var plus=document.getElementById('btn-addplus'); if(!plus) break;
+    /* add through the composer's own plus door, then fill the new block */
+    var before=$$('#blocks textarea').length; plus.click();
+    var chooser=$('#add-overlay [data-add-choice="txt"], #add-overlay [data-pact="a-txt"]');
+    if(chooser) chooser.click();
+    var now=$$('#blocks textarea');
+    if(now.length>before){ var nt=now[now.length-1]; nt.value=d.texts[i]||''; nt.style.height='auto'; nt.style.height=nt.scrollHeight+'px'; nt.dispatchEvent(new Event('input',{bubbles:true})); }
+  }
+}
+/* Mail face: a Save kind (or Send) now keeps the whole saved piece
+   in the mail's own store and stands its official board in the
+   Landed zone — and the store is restored on return, so a reload
+   proves the save instead of erasing it. */
+var MAIL_SAVED='smartmail-saved-v1', lastKeptTs=0, mailRestored=false;
+function keptList(){ try{ return JSON.parse(localStorage.getItem(MAIL_SAVED)||'[]'); }catch(e){ return []; } }
+function keepMail(saved){
+  if(!saved || !saved.ts || saved.ts===lastKeptTs) return;
+  lastKeptTs=saved.ts;
+  var list=keptList(); list.unshift(saved);
+  try{ localStorage.setItem(MAIL_SAVED, JSON.stringify(list.slice(0,20))); }catch(e){}
+  var text=mailTextOf(saved); if(text) synth(text).then(function(res){ if(res && res.status==='ready' && res.url) warmBytes(res.url); }).catch(function(){}); /* bake on save */
+}
+document.addEventListener('click', function(e){
+  var t=e.target; if(!t.closest) return;
+  if(!t.closest('#mailSaveMenu [data-savekind]') && !t.closest('#mailSendBtn')) return;
+  setTimeout(function(){
+    var saved=window.__mailSaved; keepMail(saved);
+    if(saved && t.closest && document.contains(t) && t.closest('#mailSaveMenu') && window.__mail){
+      /* a Save stands its board — official, in the Landed zone */
+      try{ window.__mail.renderLanded(saved); }catch(err){}
+    }
+  }, 350);
+}, true);
+function restoreMailKept(){
+  if(mailRestored) return;
+  var landed=document.getElementById('mailLanded'); if(!landed) return;
+  if(landed.querySelector('.mail-landed-board')) { mailRestored=true; return; }
+  var list=keptList(); if(!list.length) { mailRestored=true; return; }
+  mailRestored=true;
+  try{ window.__mail.renderLanded(list[0]); }catch(e){}
+}
+
+/* ───────── 3 · TYPING GLITCH — dictation, cured at the root ─────────
+   The mail layer's dictation wrote every interim result through a
+   full composer rebuild (renderComposer: the whole #mailBlocks
+   innerHTML torn down and rebuilt, several times a second) — the
+   flicker and churn he felt — and it concatenated the recognizer's
+   result segments with no spaces, so dictated words landed jammed
+   ("you.Right", "e-mail.So", as his screenshot shows). This seam
+   takes the mic door over: segments join with their spaces, and
+   each result writes the block's state and its own DOM node in
+   place — no rebuild, no caret loss. The recognizer is registered
+   in the layer's own dictation registry, so its Save-block stop
+   keeps working. */
+var myRecs={};
+function kickMailAutosave(){ var h=document.getElementById('mailHeadline'); if(h) h.dispatchEvent(new Event('input',{bubbles:true})); }
+function mailBlockNode(id){
+  var parts=id.split(':');
+  if(parts.length>1) return document.querySelector('#mailBlocks [data-cline="'+id+'"]');
+  return document.querySelector('#mailBlocks [data-text="'+id+'"]');
+}
+function mailGetSet(id){
+  var st=window.__mail && window.__mail.state(); if(!st) return null;
+  var parts=id.split(':'); var bid=parts[0]; var li=parts.length>1 ? +parts[1] : -1;
+  var blk=null; st.blocks.forEach(function(b){ if(b.id===bid) blk=b; });
+  if(!blk) return null;
+  return {
+    get:function(){ return li>-1 ? ((blk.lines[li]||{}).text||'') : (blk.text||''); },
+    set:function(v){
+      if(li>-1){ if(blk.lines[li]) blk.lines[li].text=v; } else blk.text=v;
+      var node=mailBlockNode(id);
+      if(node && node.textContent!==v){
+        var focused=(document.activeElement===node);
+        node.textContent=v;
+        if(focused){ try{ var r=document.createRange(); r.selectNodeContents(node); r.collapse(false); var sel=window.getSelection(); sel.removeAllRanges(); sel.addRange(r); }catch(e){} }
+      }
+      kickMailAutosave();
+    }
+  };
+}
+function myDictation(id, btn){
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR) return;
+  if(myRecs[id]){ try{ myRecs[id].rec.stop(); }catch(e){} return; }
+  var gs=mailGetSet(id); if(!gs) return;
+  var base=gs.get()||'';
+  var rec=new SR(); rec.lang=(window.__mailLangBCP47 ? window.__mailLangBCP47() : 'en-US'); rec.interimResults=true; rec.continuous=true;
+  rec.onresult=function(ev){
+    var txt='';
+    for(var i=0;i<ev.results.length;i++){ var s=ev.results[i][0].transcript; if(txt && !/\s$/.test(txt) && !/^\s/.test(s)) txt+=' '; txt+=s; }
+    gs.set((base ? base.replace(/\s+$/,'')+' ' : '')+txt);
+  };
+  var done=function(){ delete myRecs[id]; if(btn) btn.classList.remove('live'); };
+  rec.onend=done; rec.onerror=done;
+  myRecs[id]={rec:rec};
+  if(window.__mailDictation) window.__mailDictation[id]={rec:rec, stopped:false};
+  if(btn) btn.classList.add('live');
+  try{ rec.start(); }catch(e){ done(); }
+}
+document.addEventListener('click', function(e){
+  var btn=e.target.closest ? e.target.closest('#mailBlocks [data-act="mic"]') : null;
+  if(!btn) return;
+  e.stopPropagation(); e.preventDefault();
+  myDictation(btn.getAttribute('data-id'), btn);
+}, true);
+/* The seated mail mic (#mail-dict) proxies a click to the first
+   block's mic door — the interception above catches that click too,
+   so both doors run the cured dictation. */
+
+/* ───────── 4 · THE SUBHEADLINE — optional, never hard-coded ───────── */
+var SUB_OFF='smartmail-sub-off-v1';
+function subRow(){ return $('#mailApp .mail-subhead-onboard'); }
+function dressSubhead(){
+  var row=subRow(); var span=document.getElementById('mailSubhead');
+  if(!row || !span) return;
+  if(span.textContent.trim()==='Learn, create, grow and earn with us' && !(window.__mail && window.__mail.state() && window.__mail.state().subheadline)){
+    span.textContent=''; span.dispatchEvent(new Event('input',{bubbles:true})); /* the stock line was furniture, not his words */
+  }
+  span.removeAttribute('data-ph');
+  if(!row.querySelector('.fix5-subx')){
+    var x=document.createElement('button'); x.type='button'; x.className='fix5-subx'; x.textContent='\u00d7';
+    x.setAttribute('aria-label','Remove the subheadline — bring it back any time with the plus');
+    row.appendChild(x);
+    x.addEventListener('click', function(){
+      span.textContent=''; span.dispatchEvent(new Event('input',{bubbles:true}));
+      row.style.display='none';
+      try{ localStorage.setItem(SUB_OFF,'1'); }catch(e){}
+    });
+  }
+  var off=false; try{ off=localStorage.getItem(SUB_OFF)==='1'; }catch(e){}
+  if(off) row.style.display='none';
+}
+/* The bring-back door is the build's ONE plus: its unified panel —
+   the same panel that carries Add a line / Add a chapter on the
+   mail face (the mail layer's old inline plus menus never show, by
+   the unification seam's own word). The row seats beside them. */
+function injectSubPanel(){
+  var card=document.querySelector('.lc-add-card'); if(!card) return;
+  var row=subRow(); if(!row) return;
+  var hidden=(row.style.display==='none');
+  var existing=card.querySelector('[data-pact="fix5-subhead"]');
+  if(hidden && !existing && card.querySelector('[data-pact="lc-addline"]')){
+    var b=document.createElement('button'); b.type='button'; b.className='clone-row'; b.setAttribute('data-pact','fix5-subhead');
+    b.setAttribute('style','--c:#07925f;--cg:#07925f8c');
+    b.innerHTML='<span class="ball"><span class="marbleflow"></span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 6h14M5 12h10"/></svg></span><span class="lbl">Add a subheadline</span>';
+    var anchor=card.querySelector('[data-pact="lc-addchapter"]')||card.querySelector('[data-pact="lc-addline"]');
+    if(anchor && anchor.nextSibling) anchor.parentNode.insertBefore(b, anchor.nextSibling);
+    else if(anchor) anchor.parentNode.appendChild(b);
+    else card.appendChild(b);
+  }
+  if(!hidden && existing) existing.remove();
+}
+document.addEventListener('click', function(e){
+  var b=e.target.closest ? e.target.closest('[data-pact="fix5-subhead"]') : null;
+  if(!b) return;
+  e.stopPropagation();
+  var row=subRow(); if(row){ row.style.display=''; }
+  try{ localStorage.removeItem(SUB_OFF); }catch(err){}
+  var close=document.querySelector('.lc-add-card [data-pact="close"]'); if(close) close.click();
+  var span=document.getElementById('mailSubhead'); if(span) span.focus();
+}, true);
+
+/* ───────── 5 · THE MIC AT THE WRITING SPOT (mail) ─────────
+   The earlier seat parked #mail-dict at the writing card's inside
+   RIGHT (its far corner). The writing begins at the card's left —
+   the mic stands there now, at the first line, where the words
+   land. This seat runs after the older one on the same watchers. */
+function seatMicWritingSpot(){
+  var dict=document.getElementById('mail-dict');
+  var board=document.getElementById('mailBoard');
+  if(!dict || !board || !dict.classList.contains('lc-mic-seated')) return;
+  var card=$('#mailBlocks .lc-mic-card'); if(!card) return;
+  var br=board.getBoundingClientRect(), cr=card.getBoundingClientRect();
+  var top=(cr.top-br.top+10)+'px', left=(cr.left-br.left+12)+'px';
+  if(dict.style.top!==top) dict.style.top=top;
+  if(dict.style.left!==left) dict.style.left=left;
+}
+/* The older seat keeps re-parking the mic at the card's right edge
+   on its own watchers. This watch answers every write it makes to
+   the mic's style with the writing-spot seat — and stands down the
+   moment the seat already reads right, so the two never chase. */
+function watchMic(){
+  var dict=document.getElementById('mail-dict');
+  if(!dict || dict.__fix5Watched) return;
+  dict.__fix5Watched=true;
+  new MutationObserver(function(){ seatMicWritingSpot(); }).observe(dict, {attributes:true, attributeFilter:['style']});
+}
+
+/* ───────── boot + watchers ───────── */
+function boot5(){
+  wireVoice(); warmAll(); seatDmSave(); restoreDmDraft(); restoreMailKept(); dressSubhead(); injectSubPanel(); watchMic(); seatMicWritingSpot();
+}
+if(document.readyState!=='loading') boot5(); else document.addEventListener('DOMContentLoaded', boot5);
+document.addEventListener('DOMContentLoaded', function(){ setTimeout(boot5, 700); setTimeout(boot5, 1800); });
+setInterval(boot5, 1200);
+var convEl=document.getElementById('conv');
+if(convEl) new MutationObserver(function(){ setTimeout(warmAll, 300); }).observe(convEl, {childList:true, subtree:true});
+var mbEl=document.getElementById('mailBlocks');
+if(mbEl) new MutationObserver(function(){ setTimeout(seatMicWritingSpot, 160); }).observe(mbEl, {childList:true, subtree:true});
+var addCard=document.querySelector('.lc-add-card');
+if(addCard) new MutationObserver(function(){ setTimeout(injectSubPanel, 60); }).observe(addCard, {childList:true, subtree:true});
+})();
+</script>
