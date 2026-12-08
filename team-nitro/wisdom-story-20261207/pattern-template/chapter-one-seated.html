@@ -5551,7 +5551,7 @@ var SVG = {
   chapter:'<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h9"/></svg>',
   bake:'<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10.5M7.3 10.3L12 15l4.7-4.7"/><path d="M4.5 19.5h15"/></svg>'
 };
-var FLOW = { purple:'#8e24aa', sapphire:'#0f52ba', emerald:'#07925f', gold:'#d4a017', orange:'#c2410c', red:'#c62828', magenta:'#a21caf', cyan:'#0e7490' };
+var FLOW = { purple:'#8e24aa', sapphire:'#0f52ba', emerald:'#07925f', gold:'#d4a017', red:'#c62828', violet:'#6d28d9', magenta:'#a21caf', cyan:'#0e7490' };
 function rowHTML(act, color, glyph, label){
   return '<button type="button" class="clone-row" data-act="' + act + '" style="--c:' + color + ';--cg:' + color + '8c"><span class="ball"><span class="marbleflow"></span>' + glyph + '</span><span class="lbl">' + label + '</span></button>';
 }
@@ -6218,7 +6218,7 @@ plus.addEventListener('click', function(){
         rowHTML('tt-right', FLOW.emerald, SVG.img, 'Two-Thirds Right') +
         rowHTML('full', FLOW.gold, SVG.img, 'Full Board') +
         '<div style="height:8px"></div>' +
-        rowHTML('chapter', FLOW.orange, SVG.chapter, 'Chapter board') +
+        rowHTML('chapter', FLOW.violet, SVG.chapter, 'Chapter board') +
         rowHTML('text', FLOW.red, SVG.txt, 'Text board') +
         rowHTML('image', FLOW.magenta, SVG.img, 'Image board') +
         rowHTML('video', FLOW.cyan, SVG.vid, 'Video board') +
