@@ -5069,14 +5069,17 @@ body:not(.member-signed-in) .clone-tool{display:none!important}
      Naya Code): one small tool ball in the TOP-LEFT corner of EACH
      board — on the board screens AND on the cover — shown only to the
      owner through the base's own member gate. Its dropdown says
-     Add image · Add video · Add audio (injected by the ported
-     PowerCast engine) · Edit text · Add Smart Block (the board
-     library, below) · Delete this board — as living Hub-style rows, and each choice does its
+     exactly four things — Edit text · Add image · Add video ·
+     Add audio (the audio row injected by the ported PowerCast
+     engine) — as living Hub-style rows, and each choice does its
      one thing IN PLACE: the image seats in the board's picture space,
-     the video seats and plays there, the words become editable on the
-     board's own brushed-aluminium surface at full board space, and
-     delete takes the WHOLE board (the entire walk step) out of the
-     walk, journalled so it stays out across reloads. The dropdown
+     the video seats and plays there, and the words become editable
+     on the board's own brushed-aluminium surface at full board
+     space. Add Smart Block and Delete this board are NOT on this
+     menu (Shawn's ruling, 2026-12-07 ~16:43 MST): a Smart Block is
+     added from the plus, and delete — which takes the WHOLE board
+     (the entire walk step) out of the walk, journalled so it stays
+     out across reloads — lives on the plus alone. The dropdown
      itself lives on the stage, seated under its tool, so no board's
      own box can clip its rows. Every save is read back from the store
      before it is called saved. */
@@ -5242,11 +5245,13 @@ barForSlide = function(){ setBar(GROUPS[current].t, profileHTML(), markHTML()); 
    other viewer. The dropdown is the Hub's sidebar row (jewel ball with
    a flowing icon, the label, its own colour light, shimmer, and the
    Code Set's slow running light around the edge). Its items say exactly
-   four things — Add image · Add video · Edit text · Delete this board —
-   and each does its one thing IN PLACE on that board: the picture seats
-   in the board's picture space, the video seats and plays there, the
-   words become editable on the board's own brushed-aluminium surface
-   using its full space, and delete takes the board out of the walk.
+   four things — Edit text · Add image · Add video · Add audio (the
+   audio row is appended by the ported PowerCast engine) — and each
+   does its one thing IN PLACE on that board: the picture seats in
+   the board's picture space, the video seats and plays there, and
+   the words become editable on the board's own brushed-aluminium
+   surface using its full space. Delete is not one of them: it lives
+   on the plus alone (Shawn's ruling, 2026-12-07 ~16:43 MST).
    Every save is read back from the store before it is called saved. */
 var SVG = {
   tool:'<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3.5a2.8 2.8 0 1 1 3.9 3.9L8.2 20.1a2 2 0 0 1-1 .5l-4 .9.9-4a2 2 0 0 1 .5-1L17 3.5z"/></svg>',
@@ -5437,11 +5442,16 @@ function attachTools(){
       var m = document.createElement('div');
       m.className = 'clone-menu'; m.setAttribute('role','menu');
       m.innerHTML =
-        rowHTML('image', FLOW.purple, SVG.img, 'Add image') +
-        rowHTML('video', FLOW.sapphire, SVG.vid, 'Add video') +
         rowHTML('text', FLOW.emerald, SVG.txt, 'Edit text') +
-        rowHTML('smart', FLOW.gold, SVG.plus, 'Add Smart Block') +
-        rowHTML('delete', FLOW.red, SVG.del, 'Delete this board');
+        rowHTML('image', FLOW.purple, SVG.img, 'Add image') +
+        rowHTML('video', FLOW.sapphire, SVG.vid, 'Add video');
+      /* four rows only (Shawn's ruling, 2026-12-07 ~16:43 MST): the
+         ported audio engine appends its gold Add audio row beneath
+         these three, so the menu reads Edit text · Add image ·
+         Add video · Add audio. Add Smart Block is NOT here — you
+         never add a Smart Block to an individual board; it lives on
+         the plus. Delete this board is NOT here either — delete
+         lives on the plus (the board-level flow) alone. */
       m.addEventListener('click', function(ev){ ev.stopPropagation(); });
       stage.appendChild(m);
       openMenuEl = m; openMenuFor = t;
