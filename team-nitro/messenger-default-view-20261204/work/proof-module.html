@@ -7861,10 +7861,23 @@ try{ var dmap=JSON.parse(localStorage.getItem('ua-demo-vid-v1')||'{}'); var dall
 </script>
 
 <script>
-/* Block/message menu — the template menu's own form (clone rows), seated
-   at the block it belongs to. Composer block: Edit text · Add image ·
-   Add video · Add audio. Landed message: Edit text · Save to Vault ·
-   Save as note. No hovering pills anywhere. */
+/* THE MESSAGE MENU, GIVEN A HOME (Shawn, live call 2026-12-07 ~20:17-20:18 MST).
+   The old menu wandered: a mouseover over any block or landed message
+   summoned it uninvited ("it keeps randomly popping up on the page"),
+   and on landed messages it carried the condemned rows Edit text ·
+   Save to Vault · Save as note. Two faults, one cure:
+   1. THE ROWS — save rows do not live in a board/message menu. A landed
+      DM message carries the DM five only: Edit text · Add image ·
+      Add video · Add audio · Delete message. Saving a specific piece
+      lives in that piece's own dropdown (the mail Save dropdown);
+      everything else autosaves to the Vault by default.
+   2. THE HOME — this menu has exactly ONE home: the landed message it
+      belongs to. It opens ONLY on a deliberate tap on that message,
+      seats at that message, and closes on an outside tap, a second tap
+      on the same message, choosing a row, Escape, or scroll. Hover
+      never summons it; scrolling or tapping through the page never
+      summons it. Composer blocks are not served here at all — their
+      home is the tap-driven panel (edit door · seat tap · plus). */
 (function(){
   var FLOWH = { purple:'#8e24aa', sapphire:'#0f52ba', emerald:'#07925f', gold:'#d4a017', red:'#c62828' };
   var GH = {
@@ -7872,59 +7885,53 @@ try{ var dmap=JSON.parse(localStorage.getItem('ua-demo-vid-v1')||'{}'); var dall
     img:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16.5l-4.8-4.8a1.8 1.8 0 0 0-2.5 0L6 19.4"/></svg>',
     vid:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="13" height="13" rx="2.5"/><path d="M16 10.2l5-2.7v9l-5-2.7"/></svg>',
     aud:'<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6"/><path d="M18 6.8a7.4 7.4 0 0 1 0 10.4"/></svg>',
-    save:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v5h7V3"/><path d="M8 21v-7h8v7"/></svg>'
+    del:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5h16M9.5 6V4.8A.8.8 0 0 1 10.3 4h3.4a.8.8 0 0 1 .8.8V6M6.5 6.5l.8 12A2 2 0 0 0 9.3 20.4h5.4a2 2 0 0 0 2-1.9l.8-12M10 10.5v6M14 10.5v6"/></svg>'
   };
   function row(act, color, glyph, label){
     return '<button type="button" class="clone-row" data-hm="'+act+'" style="--c:'+color+';--cg:'+color+'8c"><span class="ball"><span class="marbleflow"></span>'+glyph+'</span><span class="lbl">'+label+'</span></button>';
   }
-  var menu=document.createElement('div'); menu.className='clone-menu lc-hmenu2'; menu.id='lc-hmenu';
+  var menu=document.createElement('div'); menu.className='clone-menu lc-hmenu2'; menu.id='lc-hmenu'; menu.style.display='none';
   document.querySelector('.lc-app').appendChild(menu);
-  var cur=null, curKind=null, hideT=null;
-  function fill(blk){
-    curKind = blk.classList.contains('lc-msg') ? 'msg' : 'block';
-    if(curKind==='msg'){
-      menu.innerHTML = row('edit',FLOWH.emerald,GH.txt,'Edit text') + row('vault',FLOWH.gold,GH.save,'Save to Vault') + row('note',FLOWH.sapphire,GH.save,'Save as note');
-    } else {
-      menu.innerHTML = row('edit',FLOWH.emerald,GH.txt,'Edit text') + row('img',FLOWH.purple,GH.img,'Add image') + row('vid',FLOWH.sapphire,GH.vid,'Add video') + row('aud',FLOWH.gold,GH.aud,'Add audio');
-    }
+  var cur=null, curIdx=-1;
+  function msgIndex(el){ return [].slice.call(document.querySelectorAll('#conv .lc-msg')).indexOf(el); }
+  function fill(){
+    menu.innerHTML = row('edit',FLOWH.emerald,GH.txt,'Edit text') + row('img',FLOWH.purple,GH.img,'Add image') + row('vid',FLOWH.sapphire,GH.vid,'Add video') + row('aud',FLOWH.gold,GH.aud,'Add audio') + row('del',FLOWH.red,GH.del,'Delete message');
   }
   function show(blk){
-    cur=blk; fill(blk); if(hideT){ clearTimeout(hideT); hideT=null; }
+    cur=blk; curIdx=msgIndex(blk); fill();
     menu.style.display='block';
     var r=blk.getBoundingClientRect(), mw=menu.offsetWidth||252;
     var left=Math.min(Math.max(8, r.right-mw-8), window.innerWidth-mw-8);
     var top=r.top+8; if(top+menu.offsetHeight>window.innerHeight-8) top=Math.max(8, r.bottom-menu.offsetHeight-8);
     menu.style.left=left+'px'; menu.style.top=top+'px';
   }
-  function hideSoon(){ if(hideT) clearTimeout(hideT); hideT=setTimeout(function(){ menu.style.display='none'; cur=null; },260); }
-  document.addEventListener('mouseover',function(e){
-    if(e.target.closest && e.target.closest('#lc-hmenu')){ if(hideT){ clearTimeout(hideT); hideT=null; } return; }
-    var blk=e.target.closest ? (e.target.closest('.lc-block') || e.target.closest('#conv .lc-msg')) : null;
-    if(blk){ if(blk!==cur) show(blk); else if(hideT){ clearTimeout(hideT); hideT=null; } }
-    else if(cur) hideSoon();
-  });
-  document.addEventListener('mouseout',function(e){
-    if(!cur) return;
-    var to=e.relatedTarget;
-    if(to && (cur.contains(to) || menu.contains(to))) return;
-    if(!to || (!cur.contains(to) && !menu.contains(to))) hideSoon();
+  function hide(){ menu.style.display='none'; cur=null; curIdx=-1; }
+  function isOpen(){ return !!cur && menu.style.display!=='none'; }
+  /* THE ONLY DOOR: a deliberate tap on the landed message itself.
+     Interactive children (players, buttons, links, fields) keep their
+     own taps and never summon the menu. Any other tap closes it. */
+  document.addEventListener('click',function(e){
+    if(e.target.closest && e.target.closest('#lc-hmenu')) return;
+    var msg=e.target.closest ? e.target.closest('#conv .lc-msg') : null;
+    if(msg){
+      if(e.target.closest('button, a, video, audio, input, textarea, select, iframe, .lc-pc, [data-open-card], [data-pc-orb]')) return;
+      if(isOpen() && msgIndex(msg)===curIdx){ hide(); return; }
+      show(msg); return;
+    }
+    if(isOpen()) hide();
   });
   menu.addEventListener('click',function(e){
     var b=e.target.closest('[data-hm]'); if(!b||!cur) return;
-    var blk=cur, kind=curKind, act=b.getAttribute('data-hm');
-    menu.style.display='none'; cur=null;
-    if(kind==='msg'){
-      var texts=[].slice.call(blk.querySelectorAll('p')).map(function(p){ return p.textContent.trim(); }).filter(Boolean);
-      if(act==='vault'){ try{ var v=JSON.parse(localStorage.getItem('lc-vault-v1')||'[]'); v.unshift({kind:'dm', texts:texts, ts:Date.now()}); localStorage.setItem('lc-vault-v1', JSON.stringify(v)); }catch(err){} return; }
-      if(act==='note'){ try{ store.notes.unshift({blocks:texts, text:texts.join('\n'), cat:'Personal', img:null, vid:null, ratio:'16:9'}); save(); renderStores(); }catch(err){} return; }
-      if(act==='edit'){ openAddPanel({kind:'landed', el:blk, door:'block'}); return; }
-      return;
-    }
-    if(act==='edit'){ var ta=blk.querySelector('textarea'); if(ta) ta.focus(); return; }
-    if(act==='img' || act==='vid'){ addTarget=blk; addPick(act); return; }
-    if(act==='aud'){ openAddPanel({kind:'composer', el:blk, door:'block'}); renderPanelAudio(); return; }
+    var blk=cur, act=b.getAttribute('data-hm');
+    hide();
+    if(act==='edit'){ openAddPanel({kind:'landed', el:blk, door:'block'}); return; }
+    if(act==='img'){ openAddPanel({kind:'landed', el:blk, door:'block'}); return; }
+    if(act==='vid'){ openAddPanel({kind:'landed', el:blk, door:'block', view:'video'}); return; }
+    if(act==='aud'){ openAddPanel({kind:'landed', el:blk, door:'block'}); return; }
+    if(act==='del'){ blk.remove(); return; }
   });
-  window.addEventListener('scroll',function(){ menu.style.display='none'; cur=null; },true);
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape' && isOpen()) hide(); });
+  window.addEventListener('scroll',function(){ if(isOpen()) hide(); },true);
 })();
 </script>
 
