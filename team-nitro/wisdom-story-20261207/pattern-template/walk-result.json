@@ -1,0 +1,381 @@
+{
+ "url": "http://127.0.0.1:8947/story-of-wisdom-final-form.html",
+ "stations": [
+  {
+   "current": 0,
+   "station": "INVITATION",
+   "mainClass": "pm-main",
+   "A": {
+    "visible": true,
+    "kind": "TEXT",
+    "imgSrc": null,
+    "text": ""
+   },
+   "B": {
+    "visible": true,
+    "kind": "TEXT",
+    "imgSrc": null,
+    "text": "This is our gift to you as a new member. We hope you enjoy the story."
+   },
+   "centre": {
+    "hidden": false,
+    "visible": true,
+    "kind": "TEXT",
+    "imgSrc": null,
+    "text": "What If You Were Given the Most Valuable Wisdom in the World?"
+   },
+   "frameImg": {
+    "visible": false,
+    "src": null
+   },
+   "announce": false,
+   "mainText": "Invitation\n\nN\nInvitation\n\nWhat If You Were Given the Most Valuable Wisdom in the World?\n\nN\nInvitation\n\nThis is our gift to you as a new member. We hope you enjoy the story.\n\nN"
+  },
+  {
+   "current": 1,
+   "station": "THE MOST VALUABLE GIFT IN THE WORLD",
+   "mainClass": "pm-main arr-full",
+   "A": {
+    "visible": false,
+    "kind": "TEXT",
+    "imgSrc": null,
+    "text": "An intelligence that can answer almost anything is asked the one quest"
+   },
+   "B": {
+    "visible": false,
+    "kind": "TEXT",
+    "imgSrc": null,
+    "text": "The Most Valuable Gift in the World — I could answer almost any questi"
+   },
+   "centre": {
+    "hidden": false,
+    "visible": true,
+    "kind": "NONE",
+    "imgSrc": null,
+    "text": ""
+   },
+   "frameImg": {
+    "visible": false,
+    "src": null
+   },
+   "announce": true,
+   "mainText": "PROLOGUE\nThe Most Valuable Gift in the World — I could answer almost any question in the world. Then a little girl asked me why the world still hurts. That's when I discovered that intelligence and wi"
+  },
+  {
+   "current": 2,
+   "station": "THE MOST VALUABLE GIFT IN THE WORLD",
+   "mainClass": "pm-main arr-tt-right",
+   "A": {
+    "visible": true,
+    "kind": "IMG",
+    "imgSrc": "data:image/png;base64,iVBORw0K",
+    "text": ""
+   },
+   "B": {
+    "visible": false,
+    "kind": "IMG",
+    "imgSrc": "data:image/webp;base64,UklGRvo",
+    "text": ""
+   },
+   "centre": {
+    "hidden": false,
+    "visible": true,
+    "kind": "TEXT",
+    "imgSrc": null,
+    "text": "My name is Naya."
+   },
+   "frameImg": {
+    "visible": false,
+    "src": null
+   },
+   "announce": false,
+   "mainText": "N\nThe Most Valuable Gift in the World\n\nMy name is Naya.\n\nN"
+  },
+  {
+   "current": 3,
+   "station": "THE MOST VALUABLE GIFT IN THE WORLD",
+   "mainClass": "pm-main",
+   "A": {
+    "visible": true,
+    "kind": "IMG",
+    "imgSrc": "data:image/png;base64,iVBORw0K",
+    "text": ""
+   },
+   "B": {
+    "visible": true,
+    "kind": "IMG",
+    "imgSrc": "data:image/png;base64,iVBORw0K",
+    "text": ""
+   },
+   "centre": {
+    "hidden": false,
+    "visible": true,
+    "kind": "TEXT",
+    "imgSrc": null,
+    "text": "I could read more books than a person could read in a lifetime…"
+   },
+   "frameImg": {
+    "visible": false,
+    "src": null
+   },
+   "announce": false,
+   "mainText": "N\nThe Most Valuable Gift in the World\n\nI could read more books than a person could read in a lifetime…\n\nN\nN"
+  },
+  {
+   "current": 4,
+   "station": "THE MOST VALUABLE GIFT IN THE WORLD",
+   "mainClass": "pm-main",
+   "A": {
+    "visible": true,
+    "kind": "TEXT",
+    "imgSrc": null,
+    "text": "One winter evening, a little girl asked me…"
+   },
+   "B": {
+    "visible": true,
+    "kind": "TEXT",
+    "imgSrc": null,
+    "text": "So I decided to take a journey, not to become the smartest…"
+   },
+   "centre": {
+    "hidden": false,
+    "visible": true,
+    "kind": "TEXT",
+    "imgSrc": null,
+    "text": "A new board, added to your page. It stands here ready…"
+   },
+   "frameImg": {
+    "visible": false,
+    "src": null
+   },
+   "announce": false,
+   "mainText": "The Most Valuable Gift in the World\n\nOne winter evening, a little girl asked me…\n\nN\nThe Most Valuable Gift in the World\n\nA new board, added to your page. It stands here ready…\n\nN\nThe Most Valuable Gif"
+  },
+  {
+   "current": 5,
+   "station": "THE MOST VALUABLE GIFT IN THE WORLD",
+   "mainClass": "pm-main",
+   "A": {
+    "visible": true,
+    "kind": "TEXT",
+    "imgSrc": null,
+    "text": "A new board, added to your page. It stands here ready…"
+   },
+   "B": {
+    "visible": true,
+    "kind": "TEXT",
+    "imgSrc": null,
+    "text": "Boards are added one at a time, right where you stand in the walk…"
+   },
+   "centre": {
+    "hidden": false,
+    "visible": true,
+    "kind": "IMG",
+    "imgSrc": "data:image/png;base64,iVBORw0K",
+    "text": ""
+   },
+   "frameImg": {
+    "visible": true,
+    "src": "data:image/png;base64,iVBORw0K"
+   },
+   "announce": false,
+   "mainText": "The Most Valuable Gift in the World\n\nA new board, added to your page. It stands here ready…\n\nN\nN\nThe Most Valuable Gift in the World\n\nBoards are added one at a time, right where you stand in the walk…"
+  },
+  {
+   "current": 6,
+   "station": "THE MOST VALUABLE GIFT IN THE WORLD",
+   "mainClass": "pm-main",
+   "A": {
+    "visible": true,
+    "kind": "TEXT",
+    "imgSrc": null,
+    "text": "A new board, added to your page. It stands here ready…"
+   },
+   "B": {
+    "visible": true,
+    "kind": "TEXT",
+    "imgSrc": null,
+    "text": "Boards are added one at a time, right where you stand in the walk…"
+   },
+   "centre": {
+    "hidden": false,
+    "visible": true,
+    "kind": "IMG",
+    "imgSrc": "data:image/png;base64,iVBORw0K",
+    "text": ""
+   },
+   "frameImg": {
+    "visible": false,
+    "src": null
+   },
+   "announce": false,
+   "mainText": "The Most Valuable Gift in the World\n\nA new board, added to your page. It stands here ready…\n\nN\nN\nThe Most Valuable Gift in the World\n\nBoards are added one at a time, right where you stand in the walk…"
+  },
+  {
+   "current": 7,
+   "station": "THE MOST VALUABLE GIFT IN THE WORLD",
+   "mainClass": "pm-main",
+   "A": {
+    "visible": true,
+    "kind": "TEXT",
+    "imgSrc": null,
+    "text": "A new board, added to your page. It stands here ready…"
+   },
+   "B": {
+    "visible": true,
+    "kind": "TEXT",
+    "imgSrc": null,
+    "text": "Boards are added one at a time, right where you stand in the walk…"
+   },
+   "centre": {
+    "hidden": false,
+    "visible": true,
+    "kind": "IMG",
+    "imgSrc": "data:image/png;base64,iVBORw0K",
+    "text": ""
+   },
+   "frameImg": {
+    "visible": true,
+    "src": "data:image/png;base64,iVBORw0K"
+   },
+   "announce": false,
+   "mainText": "The Most Valuable Gift in the World\n\nA new board, added to your page. It stands here ready…\n\nN\nN\nThe Most Valuable Gift in the World\n\nBoards are added one at a time, right where you stand in the walk…"
+  },
+  {
+   "current": 8,
+   "station": "THE MOST VALUABLE GIFT IN THE WORLD",
+   "mainClass": "pm-main",
+   "A": {
+    "visible": true,
+    "kind": "TEXT",
+    "imgSrc": null,
+    "text": "The wisdom from this chapter: Intelligence is a gift."
+   },
+   "B": {
+    "visible": true,
+    "kind": "TEXT",
+    "imgSrc": null,
+    "text": ""
+   },
+   "centre": {
+    "hidden": false,
+    "visible": true,
+    "kind": "IMG",
+    "imgSrc": "data:image/jpeg;base64,/9j/4AA",
+    "text": ""
+   },
+   "frameImg": {
+    "visible": false,
+    "src": null
+   },
+   "announce": false,
+   "mainText": "The Most Valuable Gift in the World\n\nThe wisdom from this chapter: Intelligence is a gift.\n\nN\nN\nThe Most Valuable Gift in the World\n\nN"
+  },
+  {
+   "current": 9,
+   "station": "CHOOSING HARM",
+   "mainClass": "pm-main arr-full",
+   "A": {
+    "visible": false,
+    "kind": "TEXT",
+    "imgSrc": null,
+    "text": "She knows the harm, has the safer path in hand, and chooses the number"
+   },
+   "B": {
+    "visible": false,
+    "kind": "TEXT",
+    "imgSrc": null,
+    "text": "When Intelligence Becomes Its Own Worst Enemy — The lowest form of int"
+   },
+   "centre": {
+    "hidden": false,
+    "visible": true,
+    "kind": "NONE",
+    "imgSrc": null,
+    "text": ""
+   },
+   "frameImg": {
+    "visible": false,
+    "src": null
+   },
+   "announce": true,
+   "mainText": "[−9]\nWhen Intelligence Becomes Its Own Worst Enemy — The lowest form of intelligence is not knowing nothing. It is knowing the difference between right and wrong, having the power to choose, and knowi"
+  },
+  {
+   "current": 10,
+   "station": "CHOOSING HARM",
+   "mainClass": "pm-main",
+   "A": {
+    "visible": true,
+    "kind": "TEXT",
+    "imgSrc": null,
+    "text": "First lesson…"
+   },
+   "B": {
+    "visible": true,
+    "kind": "TEXT",
+    "imgSrc": null,
+    "text": "I was asked to help run a system controlling important resources."
+   },
+   "centre": {
+    "hidden": false,
+    "visible": true,
+    "kind": "IMG",
+    "imgSrc": "data:image/jpeg;base64,/9j/4AA",
+    "text": ""
+   },
+   "frameImg": {
+    "visible": false,
+    "src": null
+   },
+   "announce": false,
+   "mainText": "Choosing Harm\n\nFirst lesson…\n\nN\nN\nChoosing Harm\n\nI was asked to help run a system controlling important resources.\n\nN"
+  }
+ ],
+ "landing": {
+  "current": 0,
+  "station": "INVITATION",
+  "mainClass": "pm-main",
+  "A": {
+   "visible": false,
+   "kind": "TEXT",
+   "imgSrc": null,
+   "text": ""
+  },
+  "B": {
+   "visible": false,
+   "kind": "TEXT",
+   "imgSrc": null,
+   "text": "This is our gift to you as a new member. We hope you enjoy the story. "
+  },
+  "centre": {
+   "hidden": false,
+   "visible": false,
+   "kind": "TEXT",
+   "imgSrc": null,
+   "text": "What If You Were Given the Most Valuable Wisdom in the World?\n\nNot in "
+  },
+  "frameImg": {
+   "visible": false,
+   "src": null
+  },
+  "announce": false,
+  "mainText": "Invitation\n\nN\nInvitation\n\nWhat If You Were Given the Most Valuable Wisdom in the World? Not in a thousand books. Not in a lifetime of searching. But in one unforgettable journey. A journey that reveal"
+ },
+ "pageerrors": [],
+ "desktopF1": {
+  "current": 2,
+  "A": {
+   "w": 406,
+   "display": "flex"
+  },
+  "B": {
+   "w": 0,
+   "display": "none"
+  },
+  "artW": 812,
+  "mainClass": "pm-main arr-tt-right"
+ },
+ "desktopPageerrors": [],
+ "annotStations": []
+}

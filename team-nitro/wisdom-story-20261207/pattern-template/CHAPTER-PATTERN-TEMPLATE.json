@@ -1,0 +1,279 @@
+{
+ "template": "CHAPTER-PATTERN",
+ "source": "Prologue unit of story-of-wisdom-final-form.html (staged, wisdomladder.nayanet.app)",
+ "use": "Clone per chapter; also the Add a Story starting template (Shawn, 2026-12-08).",
+ "frames": [
+  {
+   "seat": "door",
+   "op": {
+    "id": "opmxee749w-0",
+    "pos": "after",
+    "at": 1,
+    "chapter": {
+     "t": "The Most Valuable Gift in the World",
+     "img": 13,
+     "layout": "full",
+     "announce": {
+      "level": "Prologue",
+      "hook": "The Most Valuable Gift in the World — I could answer almost any question in the world. Then a little girl asked me why the world still hurts. That's when I discovered that intelligence and wisdom are not the same thing.",
+      "name": "The Most Valuable Gift in the World",
+      "nutshell": "An intelligence that can answer almost anything is asked the one question it cannot answer — and goes looking for wisdom."
+     },
+     "a": "An intelligence that can answer almost anything is asked the one question it cannot answer — and goes looking for wisdom.",
+     "b": "The Most Valuable Gift in the World — I could answer almost any question in the world. Then a little girl asked me why the world still hurts. That's when I discovered that intelligence and wisdom are not the same thing.",
+     "d": [
+      "The Chapter Board: a titled part of the whole, standing on its own screen, holding the blocks that belong to it.",
+      "A page without chapters is one long drop. A reader who cannot say where they are is a reader about to leave.",
+      "It means the page reads like a book, not a pile — every part named, and the name a promise the boards after it keep.",
+      "Write the chapter’s name into its words, then add its boards after it, one at a time, until the part is whole. Then open the next chapter.",
+      "You get a page that can grow forever without ever getting lost — and readers who always know where they stand.",
+      "The Story of Naya itself: chapter after chapter, each opening on a board like this one, each holding the boards that belong to it."
+     ]
+    }
+   },
+   "note": "announcement/cover: layout full, carries announce{level,hook,name,nutshell}"
+  },
+  {
+   "seat": "F1",
+   "op": {
+    "id": "oppat20261208-f1",
+    "pos": "after",
+    "at": 2,
+    "chapter": {
+     "t": "The Most Valuable Gift in the World",
+     "img": 13,
+     "layout": "tt-right",
+     "a": "A new board, added to your page. It stands here ready — tap the little toolbar on the board and make it yours: an image, a video, or your own words.",
+     "b": "Boards are added one at a time, right where you stand in the walk, in any of the four arrangements. There is no limit — a page grows the way a document grows, board after board.",
+     "d": [
+      "A board added by the plus, in the arrangement you chose, at the place you chose.",
+      "A page that can grow is a page that stays alive — new boards arrive the moment their content does.",
+      "It means the page is yours to continue, not a finished thing you merely visit.",
+      "Tap the little toolbar on the board and choose: image, video, or text. It changes in place and stays changed.",
+      "You get room — exactly when you need it, exactly where you are standing.",
+      "This board itself: added by a tap on the plus, like every board you will add after it."
+     ]
+    }
+   },
+   "layout": "tt-right",
+   "boards": "one-third IMAGE (A) + two-thirds TEXT (centre C); B hidden",
+   "seats": {
+    "img": [
+     "A"
+    ],
+    "txt": [
+     "C"
+    ]
+   }
+  },
+  {
+   "seat": "F2",
+   "op": {
+    "id": "oppat20261208-f2",
+    "pos": "after",
+    "at": 3,
+    "chapter": {
+     "t": "The Most Valuable Gift in the World",
+     "img": 13,
+     "layout": "thirds",
+     "a": "A new board, added to your page. It stands here ready — tap the little toolbar on the board and make it yours: an image, a video, or your own words.",
+     "b": "Boards are added one at a time, right where you stand in the walk, in any of the four arrangements. There is no limit — a page grows the way a document grows, board after board.",
+     "d": [
+      "A board added by the plus, in the arrangement you chose, at the place you chose.",
+      "A page that can grow is a page that stays alive — new boards arrive the moment their content does.",
+      "It means the page is yours to continue, not a finished thing you merely visit.",
+      "Tap the little toolbar on the board and choose: image, video, or text. It changes in place and stays changed.",
+      "You get room — exactly when you need it, exactly where you are standing.",
+      "This board itself: added by a tap on the plus, like every board you will add after it."
+     ]
+    }
+   },
+   "layout": "thirds",
+   "boards": "image . text . image",
+   "seats": {
+    "img": [
+     "A",
+     "B"
+    ],
+    "txt": [
+     "C"
+    ]
+   }
+  },
+  {
+   "seat": "F3",
+   "op": {
+    "id": "oppat20261208-f3",
+    "pos": "after",
+    "at": 4,
+    "chapter": {
+     "t": "The Most Valuable Gift in the World",
+     "img": 13,
+     "layout": "thirds",
+     "a": "A new board, added to your page. It stands here ready — tap the little toolbar on the board and make it yours: an image, a video, or your own words.",
+     "b": "Boards are added one at a time, right where you stand in the walk, in any of the four arrangements. There is no limit — a page grows the way a document grows, board after board.",
+     "d": [
+      "A board added by the plus, in the arrangement you chose, at the place you chose.",
+      "A page that can grow is a page that stays alive — new boards arrive the moment their content does.",
+      "It means the page is yours to continue, not a finished thing you merely visit.",
+      "Tap the little toolbar on the board and choose: image, video, or text. It changes in place and stays changed.",
+      "You get room — exactly when you need it, exactly where you are standing.",
+      "This board itself: added by a tap on the plus, like every board you will add after it."
+     ]
+    }
+   },
+   "layout": "thirds",
+   "boards": "text . text . text",
+   "seats": {
+    "txt": [
+     "A",
+     "B",
+     "C"
+    ]
+   }
+  },
+  {
+   "seat": "F4",
+   "op": {
+    "id": "oppat20261208-f4",
+    "pos": "after",
+    "at": 5,
+    "chapter": {
+     "t": "The Most Valuable Gift in the World",
+     "img": 13,
+     "layout": "thirds",
+     "a": "A new board, added to your page. It stands here ready — tap the little toolbar on the board and make it yours: an image, a video, or your own words.",
+     "b": "Boards are added one at a time, right where you stand in the walk, in any of the four arrangements. There is no limit — a page grows the way a document grows, board after board.",
+     "d": [
+      "A board added by the plus, in the arrangement you chose, at the place you chose.",
+      "A page that can grow is a page that stays alive — new boards arrive the moment their content does.",
+      "It means the page is yours to continue, not a finished thing you merely visit.",
+      "Tap the little toolbar on the board and choose: image, video, or text. It changes in place and stays changed.",
+      "You get room — exactly when you need it, exactly where you are standing.",
+      "This board itself: added by a tap on the plus, like every board you will add after it."
+     ]
+    }
+   },
+   "layout": "thirds",
+   "boards": "text . image . text",
+   "seats": {
+    "txt": [
+     "A",
+     "B"
+    ],
+    "img": [
+     "C"
+    ]
+   }
+  },
+  {
+   "seat": "F5",
+   "op": {
+    "id": "oppat20261208-f5",
+    "pos": "after",
+    "at": 6,
+    "chapter": {
+     "t": "The Most Valuable Gift in the World",
+     "img": 13,
+     "layout": "thirds",
+     "a": "A new board, added to your page. It stands here ready — tap the little toolbar on the board and make it yours: an image, a video, or your own words.",
+     "b": "Boards are added one at a time, right where you stand in the walk, in any of the four arrangements. There is no limit — a page grows the way a document grows, board after board.",
+     "d": [
+      "A board added by the plus, in the arrangement you chose, at the place you chose.",
+      "A page that can grow is a page that stays alive — new boards arrive the moment their content does.",
+      "It means the page is yours to continue, not a finished thing you merely visit.",
+      "Tap the little toolbar on the board and choose: image, video, or text. It changes in place and stays changed.",
+      "You get room — exactly when you need it, exactly where you are standing.",
+      "This board itself: added by a tap on the plus, like every board you will add after it."
+     ]
+    }
+   },
+   "layout": "thirds",
+   "boards": "text . image . text",
+   "seats": {
+    "txt": [
+     "A",
+     "B"
+    ],
+    "img": [
+     "C"
+    ]
+   }
+  },
+  {
+   "seat": "F6",
+   "op": {
+    "id": "oppat20261208-f6",
+    "pos": "after",
+    "at": 7,
+    "chapter": {
+     "t": "The Most Valuable Gift in the World",
+     "img": 13,
+     "layout": "thirds",
+     "a": "A new board, added to your page. It stands here ready — tap the little toolbar on the board and make it yours: an image, a video, or your own words.",
+     "b": "Boards are added one at a time, right where you stand in the walk, in any of the four arrangements. There is no limit — a page grows the way a document grows, board after board.",
+     "d": [
+      "A board added by the plus, in the arrangement you chose, at the place you chose.",
+      "A page that can grow is a page that stays alive — new boards arrive the moment their content does.",
+      "It means the page is yours to continue, not a finished thing you merely visit.",
+      "Tap the little toolbar on the board and choose: image, video, or text. It changes in place and stays changed.",
+      "You get room — exactly when you need it, exactly where you are standing.",
+      "This board itself: added by a tap on the plus, like every board you will add after it."
+     ]
+    }
+   },
+   "layout": "thirds",
+   "boards": "text . image . text",
+   "seats": {
+    "txt": [
+     "A",
+     "B"
+    ],
+    "img": [
+     "C"
+    ]
+   }
+  },
+  {
+   "seat": "close",
+   "op": {
+    "id": "opmxee84ba-4",
+    "pos": "after",
+    "at": 8,
+    "chapter": {
+     "t": "The Most Valuable Gift in the World",
+     "img": 13,
+     "layout": "thirds",
+     "a": "A new board, added to your page. It stands here ready — tap the little toolbar on the board and make it yours: an image, a video, or your own words.",
+     "b": "Boards are added one at a time, right where you stand in the walk, in any of the four arrangements. There is no limit — a page grows the way a document grows, board after board.",
+     "d": [
+      "A board added by the plus, in the arrangement you chose, at the place you chose.",
+      "A page that can grow is a page that stays alive — new boards arrive the moment their content does.",
+      "It means the page is yours to continue, not a finished thing you merely visit.",
+      "Tap the little toolbar on the board and choose: image, video, or text. It changes in place and stays changed.",
+      "You get room — exactly when you need it, exactly where you are standing.",
+      "This board itself: added by a tap on the plus, like every board you will add after it."
+     ]
+    }
+   },
+   "layout": "thirds",
+   "boards": "closing wisdom board: wisdom line text (A) + final image (centre C)",
+   "seats": {
+    "txt": [
+     "A",
+     "B"
+    ],
+    "img": [
+     "C"
+    ]
+   }
+  }
+ ],
+ "budgets": {
+  "two-thirds flowing": "100 words / 575 chars",
+  "two-thirds bullets": "60 / 335",
+  "third side": "40 / 255",
+  "third middle": "20 / 125",
+  "closing": "40 / 255"
+ }
+}

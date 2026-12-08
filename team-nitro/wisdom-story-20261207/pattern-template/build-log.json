@@ -1,0 +1,27 @@
+{
+ "new_sha": "3deba1f013438003fcf71dec1224cdd1663b7e9e2a7c65712e7c16f9fd05f85a",
+ "new_bytes": 76869430,
+ "ann_new": [
+  1,
+  9,
+  14,
+  19,
+  24,
+  29,
+  34,
+  39,
+  44,
+  49,
+  54,
+  59,
+  64,
+  69,
+  74,
+  79,
+  84,
+  89,
+  94,
+  99
+ ],
+ "tt_block": "/* TT GEOMETRY (2026-12-08): the wide seat truly takes two-thirds \u2014\n   the centre flexes 2 against the standing third's 1. Before this the\n   arrangement only hid the far third and the two standing boards\n   split the stage 50/50, so a \"two-thirds\" board was a half board.\n   Desktop stage only: on the phone the boards stack full-width, as\n   they always have. */\n@media (min-width:901px){\n  #slideMain.arr-tt-left .pm-art, #slideMain.arr-tt-right .pm-art{flex:2 1 0}\n}\n"
+}
