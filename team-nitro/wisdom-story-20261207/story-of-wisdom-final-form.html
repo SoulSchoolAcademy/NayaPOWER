@@ -1737,15 +1737,40 @@ button.ib-n{transition:transform .18s ease,box-shadow .18s ease,filter .18s ease
    exactly as it always has. */
 (function(){
   var SEED = {};
+  var SEED_STAMP = '';
   try {
     var el = document.getElementById('naya-baked-seed');
     if (el){
       var o = JSON.parse(el.textContent || '{}');
       if (o && o.stores && typeof o.stores === 'object') SEED = o.stores;
+      if (o && typeof o.baked === 'string') SEED_STAMP = o.baked;
     }
   } catch(e){ SEED = {}; }
   window.__NAYA_BAKED_SEED__ = SEED;
   if (!Object.keys(SEED).length) return; /* nothing baked: storage untouched */
+  /* BUILD-CHANGE GATE (2026-12-08): a returning browser can carry an edit
+     layer written against an OLDER bake — a full store (which the read path
+     below honours whole, line: "a full store in the edit layer wins whole")
+     or a delta keyed to the old seed's positions. Either one lays the old
+     book over the new seed, so a returning visitor keeps seeing the
+     previous build even though the server sends no-store and no service
+     worker exists. The bake stamp changes on every bake; when it differs
+     from the stamp this browser last ran, the old edit layer and the saved
+     reading position belong to a dead build: clear them once, stamp the
+     new build, and the new seed renders whole. Same-build reloads keep
+     their edits untouched: the stamp matches and nothing is cleared.
+     (Runs before the Storage patch below is installed, so these calls are
+     native; the stamp key is not a store kind and passes through after.) */
+  try {
+    var STAMP_KEY = 'naya-baked-stamp-v1';
+    if (SEED_STAMP && window.localStorage.getItem(STAMP_KEY) !== SEED_STAMP){
+      window.localStorage.removeItem('naya-innovations-fix2-v1');
+      window.localStorage.removeItem('naya-page-clone-v1');
+      window.localStorage.removeItem('naya-page-audio-v1');
+      window.localStorage.removeItem('naya-wisdom-ladder-pos-v1');
+      window.localStorage.setItem(STAMP_KEY, SEED_STAMP);
+    }
+  } catch(e){}
   var KINDS = { 'naya-innovations-fix2-v1': 'depth', 'naya-page-clone-v1': 'clone', 'naya-page-audio-v1': 'audio' };
   var TOMB = { __nayaDel: 1 };
   function isTomb(v){ return !!v && typeof v === 'object' && !Array.isArray(v) && v.__nayaDel === 1 && Object.keys(v).length === 1; }
