@@ -6032,7 +6032,18 @@ function openSeatDoor(kind){
    moves every later key down one, replace drops the old board's keys.
    Without this, a board that shifts into a deleted board's seat
    inherits the deleted board's saved words, and a board shifted by an
-   insertion leaves its words behind on its neighbour. */
+   insertion leaves its words behind on its neighbour.
+   PHASE1 FIX2 (2026-12-07) — the same act now also re-keys every other
+   board-indexed store the first pass left behind: the audio store
+   ('naya-page-audio-v1', keys idx-slot, remapped through the audio
+   engine's own hook so its in-memory deck follows in-session as well
+   as after a reload, with a direct localStorage remap as fallback),
+   the BEHIND store (keyed by bare board index), and the DEPTH_SWAP
+   store (keyed board-step-third, first component is the board index;
+   DEPTH_FULL / DEPTH_CONT share that key shape and ride along). The
+   Behind / depth UI stays disabled by design in this template — no
+   UI is re-enabled here; only the keyed data, if any exists, follows
+   its board exactly as the other stores do. */
 function rekeyBoardStores(mode, idx){
   function remap(map){
     if (!map) return;
@@ -6054,9 +6065,65 @@ function rekeyBoardStores(mode, idx){
       parsed.forEach(function(p){ if (p.i === idx) delete map[p.k]; });
     }
   }
+  function remapNumeric(map){
+    if (!map) return;
+    var parsed = [];
+    Object.keys(map).forEach(function(k){
+      if (/^\d+$/.test(k)) parsed.push({ k: k, i: parseInt(k, 10) });
+    });
+    if (mode === 'insert'){
+      parsed.sort(function(a, b){ return b.i - a.i; }).forEach(function(p){
+        if (p.i >= idx){ map[String(p.i + 1)] = map[p.k]; delete map[p.k]; }
+      });
+    } else if (mode === 'delete'){
+      parsed.forEach(function(p){ if (p.i === idx) delete map[p.k]; });
+      parsed.sort(function(a, b){ return a.i - b.i; }).forEach(function(p){
+        if (p.i > idx){ map[String(p.i - 1)] = map[p.k]; delete map[p.k]; }
+      });
+    } else if (mode === 'replace'){
+      parsed.forEach(function(p){ if (p.i === idx) delete map[p.k]; });
+    }
+  }
+  function shiftKey(k){
+    var m = /^(\d+)-(.+)$/.exec(k);
+    if (!m) return k;
+    var i = parseInt(m[1], 10);
+    if (mode === 'insert') return i >= idx ? (i + 1) + '-' + m[2] : k;
+    if (mode === 'delete'){ if (i === idx) return null; return i > idx ? (i - 1) + '-' + m[2] : k; }
+    if (mode === 'replace') return i === idx ? null : k;
+    return k;
+  }
   if (typeof RUNTIME_TXT !== 'undefined'){
     remap(RUNTIME_TXT); remap(RUNTIME_IMG); remap(RUNTIME_VID);
+  }
+  if (typeof BEHIND !== 'undefined') remapNumeric(BEHIND);
+  if (typeof DEPTH_SWAP !== 'undefined'){
+    remap(DEPTH_SWAP);
+    if (typeof DEPTH_FULL !== 'undefined') remap(DEPTH_FULL);
+    if (typeof DEPTH_CONT !== 'undefined') remap(DEPTH_CONT);
+  }
+  if (typeof RUNTIME_TXT !== 'undefined' || typeof BEHIND !== 'undefined' || typeof DEPTH_SWAP !== 'undefined'){
     if (typeof saveDepthStore === 'function') saveDepthStore();
+  }
+  /* the audio store: the engine's hook remaps its live db (entries, the
+     saved list, and the playing key) and persists; if the hook is not
+     there, remap the persisted store directly so a reload still lands
+     the deck on its own board. */
+  var audioDone = false;
+  try{
+    if (typeof window.__nayaAudioRekey === 'function'){ window.__nayaAudioRekey(mode, idx); audioDone = true; }
+  }catch(e){}
+  if (!audioDone){
+    try{
+      var araw = JSON.parse(localStorage.getItem('naya-page-audio-v1') || 'null');
+      if (araw && araw.e){
+        var ne = {};
+        Object.keys(araw.e).forEach(function(k){ var nk = shiftKey(k); if (nk) ne[nk] = araw.e[k]; });
+        araw.e = ne;
+        if (Array.isArray(araw.s)) araw.s = araw.s.map(shiftKey).filter(function(k){ return !!k; });
+        localStorage.setItem('naya-page-audio-v1', JSON.stringify(araw));
+      }
+    }catch(e){}
   }
   if (store.ann){
     var ann2 = {};
@@ -6368,6 +6435,36 @@ function saveEntry(key, entry){
   }
   return true;
 }
+/* PHASE1 FIX2 (2026-12-07) — the clone seam's rekeyBoardStores calls
+   this hook in the same structural act (insert / delete / replace) so
+   a board's audio follows the board exactly as its text/image/video
+   do: entries and the saved list are re-keyed, a playing deck's key
+   moves with it (or stops if its own board is the one gone), the
+   store is persisted, and the decks re-seat on the board now shown. */
+window.__nayaAudioRekey = function(mode, idx){
+  function shiftKey(k){
+    var m = /^(\d+)-(.+)$/.exec(k);
+    if (!m) return k;
+    var i = parseInt(m[1], 10);
+    if (mode === 'insert') return i >= idx ? (i + 1) + '-' + m[2] : k;
+    if (mode === 'delete'){ if (i === idx) return null; return i > idx ? (i - 1) + '-' + m[2] : k; }
+    if (mode === 'replace') return i === idx ? null : k;
+    return k;
+  }
+  var ne = {};
+  Object.keys(db.e).forEach(function(k){ var nk = shiftKey(k); if (nk) ne[nk] = db.e[k]; });
+  db.e = ne;
+  if (Array.isArray(db.s)) db.s = db.s.map(shiftKey).filter(function(k){ return !!k; });
+  try{
+    if (typeof eng !== 'undefined' && eng && eng.key){
+      var nek = shiftKey(eng.key);
+      if (nek) eng.key = nek; else engStop();
+    }
+  }catch(e){}
+  persist();
+  try{ seatAll(); }catch(e){}
+  try{ refreshMini(); }catch(e){}
+};
 
 /* ---------- shared chrome: the seam's own panel + toast elements ---------- */
 function toast2(msg){
