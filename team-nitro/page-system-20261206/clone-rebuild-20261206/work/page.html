@@ -4878,6 +4878,26 @@ body:not(.member-signed-in) .clone-plus{display:none!important}
 /* ---- THE TOOLBAR — one small real-object tool ball in the TOP-LEFT
    corner of EACH board (cover boards included). Owner-only: the gate is
    the base's own member gate (body.member-signed-in). ---- */
+/* PHASE1 FIX (2026-12-07) — at phone width the slide's floatnav band
+   (position:relative, z-index:3, in flow after the deck) overlaps the
+   centre board's top-left corner, and its transparent container ate
+   every tap meant for the centre board's tool beneath it. The nav
+   carries only its two buttons: the container stops taking taps and
+   the buttons keep them — the same pattern the cover's floatnav
+   already uses. The tool itself does not move. */
+#screen-slide .floatnav{pointer-events:none}
+#screen-slide .floatnav .naya-btn{pointer-events:auto}
+/* At phone width the same band also held the deck's scroll box shut
+   80px short of the stage's foot, which pushed the centre board's
+   top-left corner — its tool — below the box's visible edge, clipped
+   away where no tap could land. The nav leaves the flow and overlays
+   the foot instead (the cover's floatnav already stands this way),
+   the scroll box takes the stage's full height, and the centre board's
+   tool stands inside the visible deck from the cold frame. Its buttons
+   keep their taps; the band between them stays tap-transparent. */
+@media (max-width:900px){
+#screen-slide .floatnav{position:absolute;left:0;right:0;bottom:6px;z-index:40}
+}
 .clone-tool{position:absolute;top:10px;left:10px;z-index:35;width:40px;height:40px;border-radius:50%;border:1.5px solid rgba(255,255,255,.35);background:radial-gradient(circle at 36% 28%,#5a616c,#23262c 58%,#0a0b0d);box-shadow:0 8px 18px rgba(0,0,0,.6),inset -6px -8px 14px rgba(0,0,0,.6),inset 4px 5px 10px rgba(255,255,255,.22),0 0 0 1.5px rgba(142,36,170,.55),0 0 14px rgba(142,36,170,.35);display:grid;place-items:center;cursor:pointer;padding:0;transition:transform .15s ease,box-shadow .2s ease}
 .clone-tool:hover{box-shadow:0 10px 22px rgba(0,0,0,.65),inset -6px -8px 14px rgba(0,0,0,.6),inset 4px 5px 10px rgba(255,255,255,.3),0 0 0 1.5px rgba(142,36,170,.9),0 0 22px rgba(142,36,170,.6)}
 .clone-tool:active{transform:scale(.92)}
@@ -4908,10 +4928,17 @@ body:not(.member-signed-in) .clone-tool{display:none!important}
 
 /* ---- PANELS — one in-frame stage overlay for every ask: black card,
    white text, real depth, light on open. Wide where the job is wide. ---- */
-.clone-panel{position:absolute;inset:0;z-index:60;display:grid;place-items:center;background:rgba(3,4,7,.5);padding:14px;box-sizing:border-box;pointer-events:none}
+.clone-panel{position:absolute;inset:0;z-index:60;display:grid;place-items:center;background:rgba(3,4,7,.5);padding:14px;box-sizing:border-box;pointer-events:auto}
 .clone-panel[hidden]{display:none!important}
 .clone-card{pointer-events:auto;width:min(440px,94%);max-height:92%;overflow:auto;box-sizing:border-box;padding:18px;border-radius:20px;border:1px solid #252B39;background:linear-gradient(180deg,#171B25,#0B0D12 72%);box-shadow:0 30px 64px rgba(0,0,0,.8),0 0 24px rgba(142,36,170,.22),inset 0 1px 0 rgba(255,255,255,.18),inset 0 -12px 24px rgba(0,0,0,.55)}
 .clone-card.wide{width:min(620px,96%)}
+.clone-card{position:relative}
+.clone-x{position:absolute;top:10px;right:10px;z-index:5;width:40px;height:40px;border-radius:50%;border:1.5px solid rgba(255,255,255,.4);background:radial-gradient(circle at 36% 28%,#3a3f4a,#14161a 60%,#0a0b0d);color:#fff;font-size:22px;line-height:1;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 18px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.25)}
+.clone-x:hover{border-color:#fff}
+.clone-cancel{position:absolute;left:10px;bottom:10px;width:auto;padding-right:16px;min-height:46px}
+.ann-lab{display:block;color:#fff;font-family:Marcellus,serif;font-size:17px;margin:10px 0 4px}
+.ann-lab .clone-url{width:100%;margin-top:4px}
+.ann-ta{resize:vertical;min-height:74px}
 .clone-title{font-family:Marcellus,serif;font-size:25px;font-weight:600;color:#fff;margin:0 0 8px}
 .clone-note{font-size:17px;line-height:1.45;color:#fff;margin:6px 0 12px}
 .clone-orbit{--c:#0f52ba;position:relative;width:56px;height:56px;margin:2px auto 10px;border-radius:50%;display:grid;place-items:center;color:#fff;background:radial-gradient(circle at 36% 28%,color-mix(in srgb,var(--c) 88%,#fff 18%) 0%,color-mix(in srgb,var(--c) 72%,#000 12%) 38%,color-mix(in srgb,var(--c) 30%,#000 70%) 78%,#050607 100%);box-shadow:inset -8px -10px 20px rgba(0,0,0,.66),inset 5px 6px 14px color-mix(in srgb,var(--c) 42%,transparent),0 0 0 1.7px var(--c),0 0 26px rgba(15,82,186,.55),0 12px 22px rgba(0,0,0,.6)}
@@ -5095,7 +5122,7 @@ body:not(.member-signed-in) .clone-tool{display:none!important}
 'use strict';
 var KEY = 'naya-page-clone-v1';
 var DEPTH_KEY = 'naya-innovations-fix2-v1';
-var store = { alias:'NAYA', mode:'owner', mark:'logo', markImg:'', added:[], seeded:false, deleted:{}, coverHidden:[], ops:[] };
+var store = { alias:'NAYA', mode:'owner', mark:'logo', markImg:'', added:[], seeded:false, deleted:{}, coverHidden:[], ann:{}, ops:[] };
 try{
   var raw = localStorage.getItem(KEY);
   if (raw){ var p = JSON.parse(raw); if (p && typeof p === 'object'){ for (var k in store){ if (p[k] !== undefined) store[k] = p[k]; } } }
@@ -5241,6 +5268,55 @@ store.added.forEach(function(en){
   var at = Math.max(0, Math.min(en.at, GROUPS.length));
   GROUPS.splice(at, 0, en.chapter);
 });
+/* PHASE1 FIX (2026-12-07) — the frame's own insertions land BEFORE the
+   ops journal replays. The bake-split continuations and the seeded
+   announcement board used to be inserted lazily on the first render —
+   AFTER this replay — while every journalled op and every text/image/
+   video store key is recorded against the LIVE list, insertions and
+   all. Replaying an op at its live index into the shorter pre-seed
+   list, then inserting three boards in front of it at render, shifted
+   every added board +3 places (its saved words stayed behind, keyed to
+   the live index, and landed on a seeded board); and a citizen's own
+   Chapter board suppressed the announcement seed at render, so a board
+   vanished from the total. Running the same two insertions here, in
+   the render pass's own order (bake first, then the seed), makes the
+   replay list identical to the live list the ops were recorded on.
+   The render-time passes then find their work already done — the
+   split texts no longer end with the split-off remainder, and an
+   announcement board already stands — and change nothing. */
+(function(){
+  var jobs = [
+    { t: "You're Hired", rem: ' at the highest percentage, are already on their way.', ct: 'Already On Their Way' },
+    { t: 'Your Naya Node', rem: ' Node is alive \u2014 an active, intelligent vault that works for you every day. It is yours forever, and the vault itself is free.', ct: 'Yours Forever' }
+  ];
+  for (var j = jobs.length - 1; j >= 0; j--) {
+    for (var k = 0; k < GROUPS.length; k++) {
+      var g = GROUPS[k];
+      if (g.t === jobs[j].t && typeof g.a === 'string' && g.a.endsWith(jobs[j].rem)) {
+        g.a = g.a.slice(0, g.a.length - jobs[j].rem.length);
+        GROUPS.splice(k + 1, 0, { t: jobs[j].ct, layout: 'full', img: 13, a: jobs[j].rem.trim(), b: '', d: [jobs[j].rem.trim()] });
+        break;
+      }
+    }
+  }
+  var seedStands = false;
+  for (var i = 0; i < GROUPS.length; i++) if (GROUPS[i].announce) { seedStands = true; break; }
+  if (!seedStands) {
+    for (var m = 0; m < GROUPS.length; m++) {
+      if (GROUPS[m].t === 'Your Naya Node') {
+        GROUPS.splice(m, 0, { t: 'Your Naya Node', layout: 'full', img: 14,
+          announce: { level: 'A NEW CHAPTER OF THE RUN \u00B7 [ CHAPTER 10 ]',
+            hook: 'Nobody reads it \u2014 the key is yours, and only yours.',
+            name: 'YOUR NAYA NODE',
+            nutshell: 'In a nutshell: your own little computer in a locked room in the cloud \u2014 alive, sealed, and yours forever, holding everything about your world in one place that belongs to you.' },
+          a: 'In a nutshell: your own little computer in a locked room in the cloud \u2014 alive, sealed, and yours forever, holding everything about your world in one place that belongs to you.',
+          b: 'Nobody reads it \u2014 the key is yours, and only yours.',
+          d: ['The Announcement Board for Your Naya Node: the level, the hook, the name, and the nutshell, on one full board in the run.'] });
+        break;
+      }
+    }
+  }
+})();
 /* the owner's own ops, replayed in the order they were made:
    pos 'after'/'before' splice at the recorded index; 'replace' swaps
    the chapter that stood at that index for the new one; 'delete'
@@ -5356,6 +5432,9 @@ stage.appendChild(panel);
 function openPanel(html, wide){
   panel.innerHTML = '<div class="clone-card' + (wide ? ' wide' : '') + '">' + html + '</div>';
   panel.hidden = false;
+  var card = panel.firstElementChild;
+  if (card){ var x = document.createElement('button'); x.type = 'button'; x.className = 'clone-x'; x.setAttribute('aria-label','Close — change nothing'); x.innerHTML = '&times;';
+    x.addEventListener('click', function(ev){ ev.stopPropagation(); closePanel(); }); card.appendChild(x); }
 }
 function closePanel(){ panel.hidden = true; panel.innerHTML = ''; }
 panel.addEventListener('click', function(e){ if (e.target === panel) closePanel(); });
@@ -5512,6 +5591,42 @@ function attachTools(){
   applyDeleted();
 }
 function syncChrome(){ closeMenu(); closePanel(); clearToast(); attachTools(); stampGraphite(); }
+/* TAP ROUTING (Shawn's eye, 2026-12-07 ~19:57 MST): the base retired
+   its own text editor when this seam landed (window.openTextEditor is
+   a noop), but its #slideMain tap listener still read a tap on the
+   words as 'go to the inner board' — so tapping the centre board's
+   words to edit them opened the depth view instead. In capture, ahead
+   of every base listener: an open editor owns its taps, and an owner's
+   tap on a board's words opens that board's own editor, in place. */
+document.addEventListener('click', function(ev){
+  var t = ev.target;
+  if (!t || !t.closest) return;
+  if (t.closest('.clone-editwrap, .clone-editfull')){
+    if (t.closest('.clone-save, .clone-cancel, textarea, input, select, button')) return;
+    ev.stopPropagation(); ev.preventDefault(); return;
+  }
+  if (!window.NayaMember || !NayaMember.isSignedIn()) return;
+  if (document.querySelector('.clone-textedit')) return;
+  if (typeof panel !== 'undefined' && panel && !panel.hidden) return;
+  if (typeof END_MODE !== 'undefined' && END_MODE) return;
+  var slide = document.getElementById('screen-slide');
+  if (!slide || !slide.classList.contains('active')) return;
+  var pe = t.closest('#screen-slide .ib-layer-body p');
+  if (!pe) return;
+  if (t.closest('#depthView, .clone-menu, .clone-tool, button, a')) return;
+  var slot = pe.closest('#slideTextCenter') ? 'C' : (pe.closest('#slideBoardsA') ? 'A' : (pe.closest('#slideBoardsB') ? 'B' : null));
+  if (!slot) return;
+  ev.stopPropagation(); ev.preventDefault();
+  var tgt = { kind:'slide', slot: slot, host: slideHost(slot) };
+  if (slot === 'C' && typeof GROUPS !== 'undefined' && GROUPS[current] && GROUPS[current].announce){ openAnnounceEditor(tgt); return; }
+  openTextEditor(tgt);
+}, true);
+document.addEventListener('keydown', function(ev){
+  if (ev.key !== 'Escape') return;
+  if (typeof panel !== 'undefined' && panel && !panel.hidden){ closePanel(); return; }
+  var cn = document.querySelector('.clone-cancel');
+  if (cn) cn.click();
+});
 /* ---- REAL GRAPHITE tier stamp: every text-carrying board is measured
    against the stage itself and tiered by size — a board filling the
    stage takes the lightest woven-carbon tier (clone-gL), a small seat
@@ -5564,6 +5679,10 @@ function seatCoverImage(url, slot){
 /* ---- the acts ---- */
 var pendingTarget = null;
 function doAct(t, act){
+  if (t.kind === 'slide' && t.slot === 'C' && typeof GROUPS !== 'undefined' && GROUPS[current] && GROUPS[current].announce){
+    if (act === 'text'){ openAnnounceEditor(t); return; }
+    if (act === 'image' || act === 'video' || act === 'audio'){ clearAnnounce(); }
+  }
   if (act === 'image'){
     if (t.kind === 'cover' && t.slot === 'C'){ toast('The cover\u2019s middle board carries the words and the N — a picture seats on a picture board.'); return; }
     pendingTarget = t;
@@ -5638,7 +5757,7 @@ fileInput.addEventListener('change', function(){
 });
 
 /* ---- EDIT TEXT — on the board itself, its full space, its own surface ---- */
-function makeEditor(initial, ariaLabel, onSave){
+function makeEditor(initial, ariaLabel, onSave, onCancel){
   var wrap = document.createElement('div');
   wrap.className = 'clone-editwrap';
   var ta = document.createElement('textarea');
@@ -5650,10 +5769,57 @@ function makeEditor(initial, ariaLabel, onSave){
   sv.innerHTML = '<span class="ball"><span class="marbleflow"></span>' + SVG.go + '</span><span class="lbl">Save</span>';
   sv.setAttribute('aria-label','Save these words');
   sv.addEventListener('click', function(ev){ ev.stopPropagation(); onSave(ta.value); });
-  wrap.appendChild(ta); wrap.appendChild(sv);
-  return { wrap: wrap, ta: ta };
+  var cn = document.createElement('button');
+  cn.type = 'button'; cn.className = 'clone-row clone-cancel';
+  cn.style.setProperty('--c', FLOW.red); cn.style.setProperty('--cg', FLOW.red + '8c');
+  cn.innerHTML = '<span class="ball"><span class="marbleflow"></span>' + SVG.del + '</span><span class="lbl">Cancel</span>';
+  cn.setAttribute('aria-label','Cancel — change nothing');
+  cn.addEventListener('click', function(ev){ ev.stopPropagation(); if (onCancel) onCancel(); });
+  wrap.appendChild(ta); wrap.appendChild(sv); wrap.appendChild(cn);
+  return { wrap: wrap, ta: ta, sv: sv, cn: cn };
+}
+/* PHASE1 FIX (2026-12-07) — an editor's Save must be reachable where it
+   stands. On a tall phone board the in-place editor's Save row can seat
+   below the deck's visible edge (under the nav band, past the scroll
+   box's foot), so a tap at its own coordinates lands on whatever covers
+   that band and the save silently never happens. Once the editor is
+   seated, the deck's own scroll box brings its Save row into view —
+   the same scroll a citizen's thumb would make, done by the machine. */
+function bringSaveIntoView(ed){
+  if (!ed || !ed.sv || !ed.sv.scrollIntoView) return;
+  /* remember where every scroll box stood BEFORE the editor opened, so
+     closing the editor can put the deck back exactly there — scrolling
+     to the Save row must not leave the whole deck scrolled up under
+     the day bar, where the next board's tool would sit covered. */
+  if (!ed._scrolls){
+    ed._scrolls = [];
+    var n = ed.wrap;
+    while (n && n !== document.body){
+      if (n.scrollHeight > n.clientHeight + 1) ed._scrolls.push([n, n.scrollTop]);
+      n = n.parentElement;
+    }
+    var se = document.scrollingElement;
+    if (se) ed._scrolls.push([se, se.scrollTop]);
+  }
+  setTimeout(function(){ try{ ed.sv.scrollIntoView({ block:'center', inline:'nearest' }); }catch(e){} }, 60);
+}
+function restoreScrolls(ed){
+  if (!ed || !ed._scrolls) return;
+  ed._scrolls.forEach(function(pair){ try{ pair[0].scrollTop = pair[1]; }catch(e){} });
 }
 function openTextEditor(t){
+  /* PHASE1 FIX (2026-12-07) — one editor at a time, ever: a second open
+     while an editor already stands (a tool tap re-driven while editing)
+     used to seat a second, full-overlay editor beside the first, so two
+     Save/Cancel pairs stacked on one board. The standing editor simply
+     takes the focus instead. */
+  var existingEd = document.querySelector('.clone-textedit');
+  if (existingEd){ existingEd.focus(); return; }
+  function teardownEditor(e2){
+    var w = e2.wrap;
+    var holder = (w.closest ? (w.closest('.clone-editfull') || w) : w);
+    if (holder && holder.parentNode) holder.parentNode.removeChild(holder);
+  }
   if (t.kind === 'cover'){
     if (t.slot !== 'C'){ toast('This board is a picture — its words live in the middle board.'); return; }
     var p = coverSayingEl();
@@ -5675,10 +5841,18 @@ function openTextEditor(t){
       var np = document.createElement('p');
       np.className = 'cover-saying'; np.textContent = text;
       ed.wrap.parentNode.replaceChild(np, ed.wrap);
+      restoreScrolls(ed);
       attachTools();
       toast(ok ? 'Saved.' : 'That save did not land — try again.');
+    }, function(){
+      var np2 = document.createElement('p');
+      np2.className = 'cover-saying'; np2.textContent = cur;
+      if (ed.wrap.parentNode) ed.wrap.parentNode.replaceChild(np2, ed.wrap);
+      restoreScrolls(ed);
+      attachTools();
     });
     p.parentNode.replaceChild(ed.wrap, p);
+    bringSaveIntoView(ed);
     ed.ta.focus();
     return;
   }
@@ -5715,8 +5889,14 @@ function openTextEditor(t){
       }
     });
     saveDepthStore();
+    teardownEditor(ed);
     if (current === boardIdx) renderSlide();
+    restoreScrolls(ed);
     toast(storeHolds('txt', key, text) ? 'Saved.' : 'That save did not land — try again.');
+  }, function(){
+    teardownEditor(ed);
+    if (current === boardIdx) renderSlide();
+    restoreScrolls(ed);
   });
   if (p){ p.parentNode.replaceChild(ed.wrap, p); }
   else {
@@ -5726,7 +5906,40 @@ function openTextEditor(t){
     full.appendChild(ed.wrap);
     host.appendChild(full);
   }
+  bringSaveIntoView(ed);
   ed.ta.focus();
+}
+
+/* ---- THE ANNOUNCEMENT BOARD's own editor: the four seats, saved to
+   the board itself (and journalled in the clone store, so a reload
+   finds the owner's words, not the starter's) ---- */
+function escAttr(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'); }
+function clearAnnounce(){
+  if (!store.ann) store.ann = {};
+  store.ann[current] = null; save();
+  if (GROUPS[current]) delete GROUPS[current].announce;
+}
+function openAnnounceEditor(t){
+  var g = GROUPS[current]; if (!g || !g.announce) return;
+  var an = g.announce, idx = current;
+  openPanel('<div class="clone-title">Edit this announcement</div>' +
+    '<p class="clone-note">The four seats of the chapter board — the level, the hook, the name, and the nutshell. Save and they stand; the X changes nothing.</p>' +
+    '<label class="ann-lab">The level<input class="clone-url ann-f-level" type="text" value="' + escAttr(an.level) + '"></label>' +
+    '<label class="ann-lab">The hook<input class="clone-url ann-f-hook" type="text" value="' + escAttr(an.hook) + '"></label>' +
+    '<label class="ann-lab">The name<input class="clone-url ann-f-name" type="text" value="' + escAttr(an.name) + '"></label>' +
+    '<label class="ann-lab">The nutshell<textarea class="clone-url ann-ta ann-f-nut" rows="3">' + escTx(an.nutshell || '') + '</textarea></label>' +
+    rowHTML('annsave', FLOW.emerald, SVG.go, 'Save'));
+  panel.querySelector('[data-act="annsave"]').addEventListener('click', function(){
+    var na = { level: panel.querySelector('.ann-f-level').value, hook: panel.querySelector('.ann-f-hook').value, name: panel.querySelector('.ann-f-name').value, nutshell: panel.querySelector('.ann-f-nut').value };
+    if (GROUPS[idx]){ GROUPS[idx].announce = na; GROUPS[idx].a = na.nutshell; GROUPS[idx].b = na.hook; }
+    if (!store.ann) store.ann = {};
+    store.ann[idx] = na; save();
+    var ok = false;
+    try{ var p = JSON.parse(localStorage.getItem(KEY) || '{}'); ok = !!(p.ann && p.ann[idx] && p.ann[idx].name === na.name && p.ann[idx].nutshell === na.nutshell); }catch(e){}
+    closePanel();
+    if (current === idx) renderSlide();
+    toast(ok ? 'Saved.' : 'That save did not land — try again.');
+  });
 }
 
 /* ---- DELETE — one clear in-frame confirmation, then it is gone ---- */
@@ -5753,6 +5966,7 @@ function askDelete(t){
     var idx = current;
     GROUPS.splice(idx, 1);
     TOTAL = GROUPS.length;
+    rekeyBoardStores('delete', idx);
     var delOp = { id: newOpId(), pos:'delete', at: idx };
     store.ops.push(delOp); save();
     if (!opStored(delOp.id)) save(); /* one retry, then the toast tells the truth */
@@ -5810,8 +6024,55 @@ function openSeatDoor(kind){
   if (!t && ts.length) t = ts[ts.length - 1];
   if (t) doAct(t, kind);
 }
+/* PHASE1 FIX (2026-12-07) — saved content follows its board. The text/
+   image/video stores and the announcement seats are keyed by board
+   index, so a structural change (a board inserted, deleted, or
+   replaced) must re-key them in the same act: insert moves every key
+   at or after the seat up one, delete drops the gone board's keys and
+   moves every later key down one, replace drops the old board's keys.
+   Without this, a board that shifts into a deleted board's seat
+   inherits the deleted board's saved words, and a board shifted by an
+   insertion leaves its words behind on its neighbour. */
+function rekeyBoardStores(mode, idx){
+  function remap(map){
+    if (!map) return;
+    var parsed = [];
+    Object.keys(map).forEach(function(k){
+      var m = /^(\d+)-(.+)$/.exec(k);
+      if (m) parsed.push({ k: k, i: parseInt(m[1], 10), s: m[2] });
+    });
+    if (mode === 'insert'){
+      parsed.sort(function(a, b){ return b.i - a.i; }).forEach(function(p){
+        if (p.i >= idx){ map[(p.i + 1) + '-' + p.s] = map[p.k]; delete map[p.k]; }
+      });
+    } else if (mode === 'delete'){
+      parsed.forEach(function(p){ if (p.i === idx) delete map[p.k]; });
+      parsed.sort(function(a, b){ return a.i - b.i; }).forEach(function(p){
+        if (p.i > idx){ map[(p.i - 1) + '-' + p.s] = map[p.k]; delete map[p.k]; }
+      });
+    } else if (mode === 'replace'){
+      parsed.forEach(function(p){ if (p.i === idx) delete map[p.k]; });
+    }
+  }
+  if (typeof RUNTIME_TXT !== 'undefined'){
+    remap(RUNTIME_TXT); remap(RUNTIME_IMG); remap(RUNTIME_VID);
+    if (typeof saveDepthStore === 'function') saveDepthStore();
+  }
+  if (store.ann){
+    var ann2 = {};
+    Object.keys(store.ann).forEach(function(k){
+      var i = parseInt(k, 10);
+      if (isNaN(i)){ ann2[k] = store.ann[k]; return; }
+      if (mode === 'insert'){ ann2[i >= idx ? i + 1 : i] = store.ann[k]; }
+      else if (mode === 'delete'){ if (i < idx) ann2[i] = store.ann[k]; else if (i > idx) ann2[i - 1] = store.ann[k]; }
+      else if (mode === 'replace'){ if (i !== idx) ann2[i] = store.ann[k]; }
+    });
+    store.ann = ann2;
+  }
+}
 function createBoard(layout, pos, starter){
   var idx = pos === 'after' ? Math.min(current + 1, GROUPS.length) : current;
+  rekeyBoardStores(pos === 'replace' ? 'replace' : 'insert', idx);
   var ch = starter || starterChapter(layout);
   if (pos === 'replace') GROUPS.splice(idx, 1, ch);
   else GROUPS.splice(idx, 0, ch);
@@ -5865,6 +6126,10 @@ syncChrome();
   function ufRenderAnnounce() {
     var g = (typeof GROUPS !== 'undefined') ? GROUPS[current] : null;
     if (!g || !g.announce) return;
+    if (typeof store !== 'undefined' && store.ann && (current in store.ann)){
+      if (store.ann[current] === null) return; /* its owner converted this board — the announcement no longer stands */
+      g.announce = store.ann[current]; /* the owner's saved seats win over the starter's */
+    }
     var tc = document.getElementById('slideTextCenter');
     if (!tc) return;
     tc.innerHTML = ufAnnounceHTML(g);
@@ -6115,6 +6380,9 @@ function openPanel2(html, wide){
   var p = $('.clone-panel'); if (!p) return;
   p.innerHTML = '<div class="clone-card' + (wide ? ' wide' : '') + '">' + html + '</div>';
   p.hidden = false;
+  var card2 = p.firstElementChild;
+  if (card2){ var x2 = document.createElement('button'); x2.type = 'button'; x2.className = 'clone-x'; x2.setAttribute('aria-label','Close — change nothing'); x2.innerHTML = '&times;';
+    x2.addEventListener('click', function(ev){ ev.stopPropagation(); closePanel2(); }); card2.appendChild(x2); }
 }
 function closePanel2(){ var p = $('.clone-panel'); if (p){ p.hidden = true; p.innerHTML = ''; } }
 function row2(act, color, glyph, label){
