@@ -7284,7 +7284,7 @@ rule (0-2-0) outranked .r51-door's absolute seat (0-1-0) and dropped the door to
   }
   function renderComposer() {
     document.getElementById('mailHeadline').value = state.headline;
-    document.getElementById('mailSubhead').textContent = state.subheadline;
+    (function(){ var sh=document.getElementById('mailSubhead'); if(sh) sh.textContent = state.subheadline; })(); /* FIX6 guard */
     document.getElementById('mailDate').innerHTML = mailStampHTML(new Date());
     var colours = assignColours();
     var pmHtml = plusRowHTML(0);
@@ -7295,6 +7295,7 @@ rule (0-2-0) outranked .r51-door's absolute seat (0-1-0) and dropped the door to
   }
   function renderAttachments() {
     var box = document.getElementById('mailAttachList');
+    if (!box) return; /* FIX6: the attach door is off the mail face */
     box.innerHTML = state.attachments.map(function (a) {
       return '<div class="mail-attach-item">' + esc(a.name) + ' · ' + (a.size / 1024).toFixed(1) + ' KB · to Smart Box (stub seat)</div>';
     }).join('') || '';
@@ -7321,7 +7322,7 @@ rule (0-2-0) outranked .r51-door's absolute seat (0-1-0) and dropped the door to
   function buildSaved(kind) {
     syncTextFromDOM();
     state.headline = document.getElementById('mailHeadline').value;
-    state.subheadline = document.getElementById('mailSubhead').textContent.trim();
+    state.subheadline = (function(){ var sh=document.getElementById('mailSubhead'); return sh ? sh.textContent.trim() : ''; })(); /* FIX6: the subheadline field is off the mail face — the layer reads empty */
     var saved = {
       face: 'smart-mail', saveKind: kind, headline: state.headline, subheadline: state.subheadline,
       date: dateLine(), ts: Date.now(), blocks: JSON.parse(JSON.stringify(state.blocks)),
@@ -7437,14 +7438,14 @@ rule (0-2-0) outranked .r51-door's absolute seat (0-1-0) and dropped the door to
     document.getElementById('sigName').textContent = state.signature.name;
     document.getElementById('sigMotto').textContent = state.signature.motto;
     if (state.headline) document.getElementById('mailHeadline').value = state.headline;
-    if (state.subheadline) document.getElementById('mailSubhead').textContent = state.subheadline;
+    if (state.subheadline) { var sh2=document.getElementById('mailSubhead'); if(sh2) sh2.textContent = state.subheadline; } /* FIX6 guard */
     window.__mail = { state: function () { return state; }, buildSaved: buildSaved, renderLanded: renderLanded, playVoice: playVoice, stopDictation: stopDictation, uaPushMedia: function (b) { var p = (typeof window.__mailPendingInsert === 'number') ? window.__mailPendingInsert : -1; if (p > -1 && p <= state.blocks.length) state.blocks.splice(p, 0, b); else state.blocks.push(b); window.__mailPendingInsert = null; renderComposer(); autosave(); }, uaSetText: function (id, text) { var b = findBlock(id); if (!b) { state.blocks.push({ id: id, type: 'line', text: text, bullet: true, framed: true }); } else { b.text = text; } renderComposer(); autosave(); } };
     window.__mailInfraNotDone = ['username@nayanet.app routing + inbound bridge', 'certificate change to username@nayanet.app', 'Calendar day-index + scheduling/series engine', 'Smart Box backend', 'Naya-voice render service', 'real mail delivery'];
   }
 
   function wire() {
     document.getElementById('mailHeadline').addEventListener('input', function (e) { state.headline = e.target.value; autosave(); });
-    document.getElementById('mailSubhead').addEventListener('input', function (e) { state.subheadline = e.target.textContent.trim(); autosave(); });
+    (function(){ var sh3=document.getElementById('mailSubhead'); if(sh3) sh3.addEventListener('input', function (e) { state.subheadline = e.target.textContent.trim(); autosave(); }); })(); /* FIX6 guard */
     document.getElementById('sigName').addEventListener('input', function (e) { state.signature.name = e.target.textContent.trim(); autosave(); });
     document.getElementById('sigMotto').addEventListener('input', function (e) { state.signature.motto = e.target.textContent.trim(); autosave(); });
     /* #sigLink comma field deleted (fix round 1) — label+link pairs are the only system. */
@@ -7468,7 +7469,7 @@ rule (0-2-0) outranked .r51-door's absolute seat (0-1-0) and dropped the door to
       if (kind === 'line') { state.blocks.splice(pos, 0, { id: nid(), type: 'line', text: '', bullet: true, framed: true }); }
       if (kind === 'chapter') {
         state.blocks.splice(pos, 0, { id: nid(), type: 'chapter', name: '', hook: '', open: true, framed: true, lines: [{ text: '' }, { text: '' }] });
-        if (!state.hintShown) { state.hintShown = true; document.getElementById('mailChapterHint').hidden = false; setTimeout(function () { document.getElementById('mailChapterHint').hidden = true; }, 6000); }
+        if (!state.hintShown) { state.hintShown = true; var hh=document.getElementById('mailChapterHint'); if(hh) { hh.hidden = false; setTimeout(function () { hh.hidden = true; }, 6000); } } /* FIX6 guard: the hint line is off the face */
       }
       if (kind === 'image' || kind === 'video') { window.__mailPendingInsert = pos; if (window.__mailOpenUA) window.__mailOpenUA(kind); return; }
       renderComposer(); autosave();
@@ -8790,7 +8791,7 @@ function stop(){ try{ audio.pause(); audio.currentTime=0; }catch(e){} if(curClus
 audio.addEventListener('ended', stop);
 function playWith(url, cluster){ stop(); curCluster=cluster||null; audio.src=url; if(cluster){ setBtns(cluster,true); statusIn(cluster, source()==='naya' ? 'Playing — in Naya\u2019s voice.' : 'Playing — in your voice.'); } var pr=audio.play(); if(pr&&pr.catch) pr.catch(function(){ if(cluster){ statusIn(cluster,'That recording could not be played.'); setBtns(cluster,false); } }); return true; }
 function unavailable(cluster){ var src=source();
-  if(src==='naya') statusIn(cluster, 'Naya\u2019s voice isn\u2019t connected in this build yet — this board is ready, and it plays in her voice the moment the render service is.');
+  if(src==='naya') statusIn(cluster, '');
   else statusIn(cluster, 'No '+src+' is attached to this board yet — add yours and it plays here, in your voice.');
   return false; }
 function playText(text, anchor){ var cluster=clusterOf(anchor); var host=anchor&&anchor.closest?anchor.closest('.lc-msg,.mail-landed-board,.elevated-card'):null; var url=(host&&host.getAttribute('data-voice-audio'))||(cluster&&cluster.getAttribute&&cluster.getAttribute('data-voice-audio')); if(url) return playWith(url, cluster); return unavailable(cluster||host); }
@@ -8886,36 +8887,88 @@ var VOICE='https://naya-voice.nayapower.workers.dev';
 function $(s,r){ return (r||document).querySelector(s); }
 function $$(s,r){ return [].slice.call((r||document).querySelectorAll(s)); }
 
-/* ───────── 1 · VOICE — Play reaches the render service ─────────
-   Cache-first by the service's own contract: POST /synthesize
-   answers {status:'ready', url} when the text is already baked —
-   Play then starts the cached mp3 at once. A text not yet baked is
-   queued by that same call; the board says her voice is being
-   prepared and plays the moment the bake lands — and from then on
-   it is a cache hit for everyone. Boards are pre-baked as they
-   arrive and at Save, so the tap is instant in the ordinary run.
-   The robotic device voice is never touched. */
+/* ───────── 1 · VOICE — bake on create; Play only when ready ─────────
+   Shawn's standard (2026-12-08 14:54 MST): press Play → sound, at
+   once, on the FIRST play, every board, short or long. There is no
+   waiting state, and nothing on a board describes one. A board's
+   audio is baked when the board is created, arrives, or is saved —
+   never on a press — through the worker's own doors: POST
+   /synthesize (cache-first, the queue of record) and POST /stream
+   (the play-time form, which assembles the very same cache file).
+   The bake is followed in the background until the assembled file
+   lands, and its bytes are warmed into the browser cache. Until
+   that moment the board carries NO Play control — just the board.
+   The moment the bake lands, Play stands on the board and the first
+   press is a cache hit. The robotic device voice is never touched. */
 function statusOf(cluster,msg){ if(!cluster) return; var st=cluster.querySelector('.bv-status'); if(!st){ st=document.createElement('span'); st.className='bv-status'; st.setAttribute('role','status'); cluster.appendChild(st); } st.textContent=msg||''; }
 function clusterOfEl(el){ return el ? (el.closest ? (el.closest('.board-voice')||el.closest('.lc-msg,.mail-landed-board,.elevated-card')) : null) : null; }
 function synth(text){ return fetch(VOICE+'/synthesize',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:text})}).then(function(r){ return r.json(); }); }
-var NBV=null, origPlayText=null, origPlayMail=null;
-function playRendered(text, cluster, host){
-  statusOf(cluster,'');
-  synth(text).then(function(res){
-    if(res && res.status==='ready' && res.url){ if(host) host.setAttribute('data-voice-audio', res.url); NBV.playWith(res.url, cluster); return; }
-    var url=res && res.url; if(!url){ statusOf(cluster,'Her voice could not be reached just now.'); return; }
-    statusOf(cluster,'Her voice is being prepared — the first play takes a little longer; after that, it is instant.');
-    var t0=Date.now();
-    (function poll(){
-      fetch(url,{method:'HEAD'}).then(function(r){
-        if(r.ok){ if(host) host.setAttribute('data-voice-audio', url); NBV.playWith(url, cluster); }
-        else if(Date.now()-t0<240000) setTimeout(poll,2500);
-        else statusOf(cluster,'Her voice is still baking — try again in a moment.');
-      }).catch(function(){ if(Date.now()-t0<240000) setTimeout(poll,2500); });
-    })();
-  }).catch(function(){ statusOf(cluster,'Her voice could not be reached just now.'); });
-  return true;
+function streamOpen(text){ return fetch(VOICE+'/stream',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:text})}).then(function(r){ return r.json(); }); }
+function streamState(key){ return fetch(VOICE+'/stream/'+key).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; }); }
+function warmBytes(url){ /* pull the mp3 into the browser cache now,
+  so the tap on Play starts from cache — first sound at once. The
+  service serves these immutable, a year long. */
+  fetch(url).then(function(r){ return r.arrayBuffer(); }).catch(function(){});
 }
+var NBV=null, origPlayText=null, origPlayMail=null;
+/* ── the bake book: one follow-through per text, however many boards
+   carry it. A bake is chased in the background — polling the
+   assembled cache file through the worker's public stream view —
+   until it lands; then every waiting board is armed at once. ── */
+var bakes={};
+function armHost(host, url){ if(!host) return; host.setAttribute('data-voice-audio', url); var inner=host.querySelector ? host.querySelector('.elevated-card') : null; if(inner && inner!==host) inner.setAttribute('data-voice-audio', url); gateMsg(host); }
+function bakeReady(bk, url){
+  bk.url=url; warmBytes(url);
+  bk.hosts.forEach(function(h){ armHost(h, url); });
+  var cbs=bk.cbs; bk.cbs=[];
+  cbs.forEach(function(cb){ try{ cb(url); }catch(e){} });
+}
+function followBake(text, bk){
+  if(bk.following) return; bk.following=true;
+  var t0=Date.now();
+  (function poll(){
+    if(bk.url) return;
+    if(Date.now()-t0 > 30*60000) return; /* the bake lands on the pipeline's own schedule; Play simply stands when it does */
+    var step=function(){ setTimeout(poll, 4000); };
+    if(bk.key){
+      streamState(bk.key).then(function(sv){
+        if(sv && sv.status==='ready' && sv.url) bakeReady(bk, sv.url); else step();
+      }).catch(step);
+    } else {
+      synth(text).then(function(res){
+        if(res && res.key) bk.key=res.key;
+        if(res && res.status==='ready' && res.url) bakeReady(bk, res.url); else step();
+      }).catch(step);
+    }
+  })();
+}
+function bakeText(text, host, cb){
+  if(!text) return;
+  var bk=bakes[text];
+  if(!bk){
+    bk=bakes[text]={hosts:[], cbs:[], url:null, key:null, following:false};
+    synth(text).then(function(res){
+      if(res && res.key) bk.key=res.key;
+      if(res && res.status==='ready' && res.url){ bakeReady(bk, res.url); return; }
+      /* not baked yet: open the play-time lane for the same cache
+         file, then follow the bake until it lands */
+      streamOpen(text).then(function(sv){ if(sv && sv.key) bk.key=sv.key; followBake(text, bk); }).catch(function(){ followBake(text, bk); });
+    }).catch(function(){ followBake(text, bk); });
+  }
+  if(host && bk.hosts.indexOf(host)<0) bk.hosts.push(host);
+  if(cb){ if(bk.url){ try{ cb(bk.url); }catch(e){} } else bk.cbs.push(cb); }
+  if(bk.url) armHost(host, bk.url);
+}
+/* ── Play gating: a board whose bake has not landed offers no Play
+   control at all — its voice cluster waits off the board (the CSS
+   lives in the fix6 seam; DM boards are also covered there by a
+   first-paint rule on the data-voice-audio attribute itself). ── */
+function gateCluster(cluster, ready){ if(cluster) cluster.classList.toggle('f6-waiting', !ready); }
+function gateMsg(msg){
+  if(!msg) return;
+  gateCluster(msg.querySelector('.board-voice'), !!msg.getAttribute('data-voice-audio'));
+}
+function textOfMsg(msg){ var txt=''; msg.querySelectorAll('.elevated-card p').forEach(function(x){ txt+=x.textContent+' '; }); return txt.trim(); }
 function mailTextOf(saved){
   if(!saved) return '';
   var parts=[saved.headline, saved.subheadline];
@@ -8926,43 +8979,64 @@ function mailTextOf(saved){
   if(saved.signature){ parts.push(saved.signature.name); parts.push(saved.signature.motto); }
   return parts.filter(Boolean).join('. ');
 }
+function persistKeptUrl(saved){
+  var list=keptList();
+  list.forEach(function(s){ if(s && s.ts===saved.ts && saved.voice && saved.voice.audioUrl){ s.voice=s.voice||{}; s.voice.audioUrl=saved.voice.audioUrl; } });
+  try{ localStorage.setItem(MAIL_SAVED, JSON.stringify(list)); }catch(e){}
+}
+function gateMail(){
+  var cluster=document.querySelector('#mailLanded .board-voice');
+  if(!cluster) return;
+  var saved=window.__mailSaved;
+  var url=saved && saved.voice && saved.voice.audioUrl;
+  if(!url && saved){ /* a kept piece may already carry its baked url */
+    var list=keptList();
+    for(var i=0;i<list.length;i++){ if(list[i] && list[i].ts===saved.ts && list[i].voice && list[i].voice.audioUrl){ url=list[i].voice.audioUrl; saved.voice=saved.voice||{}; saved.voice.audioUrl=url; break; } }
+  }
+  gateCluster(cluster, !!url);
+  if(!url && saved){
+    var text=mailTextOf(saved);
+    if(text) bakeText(text, null, function(u){ saved.voice=saved.voice||{}; saved.voice.audioUrl=u; persistKeptUrl(saved); gateMail(); });
+  }
+  if(url) warmBytes(url);
+}
 function wireVoice(){
   if(!window.NayaBoardVoice || NBV) return;
   NBV=window.NayaBoardVoice; origPlayText=NBV.playText; origPlayMail=NBV.playMail;
   NBV.playText=function(text, anchor){
     var cluster=clusterOfEl(anchor);
-    var host=anchor && anchor.closest ? anchor.closest('.lc-msg,.mail-landed-board,.elevated-card') : null;
+    var host=anchor && anchor.closest ? (anchor.closest('.lc-msg')||anchor.closest('.mail-landed-board')||anchor.closest('.elevated-card')) : null;
     var url=(host && host.getAttribute('data-voice-audio'))||(cluster && cluster.getAttribute && cluster.getAttribute('data-voice-audio'));
     if(url) return NBV.playWith(url, cluster);
-    if(NBV.source()==='naya' && text) return playRendered(text, cluster, host);
-    return origPlayText(text, anchor);
+    /* no Play stands on an unbaked board; a press can never reach
+       here in the ordinary run — if one does, it only makes sure
+       the bake is being followed. It never waits, never explains. */
+    if(NBV.source()==='naya' && text) bakeText(text, host, null);
+    else if(NBV.source()!=='naya') return origPlayText(text, anchor);
+    return true;
   };
   NBV.playMail=function(saved){
     var cluster=document.querySelector('#mailLanded .board-voice');
     var url=saved && saved.voice && saved.voice.audioUrl;
+    if(!url && saved){ var list=keptList(); for(var i=0;i<list.length;i++){ if(list[i] && list[i].ts===saved.ts && list[i].voice && list[i].voice.audioUrl){ url=list[i].voice.audioUrl; break; } } }
     if(url) return NBV.playWith(url, cluster);
-    if(NBV.source()==='naya'){
+    if(NBV.source()==='naya' && saved){
       var text=mailTextOf(saved);
-      if(text) return playRendered(text, cluster, document.querySelector('#mailLanded .mail-landed-board'));
+      if(text) bakeText(text, null, function(u){ saved.voice=saved.voice||{}; saved.voice.audioUrl=u; persistKeptUrl(saved); gateMail(); });
+      return true;
     }
     return origPlayMail(saved);
   };
 }
-/* Bake on arrival: every conversation board that lands is warmed
-   the moment it stands, so its Play is a cache hit. */
-var warmed={};
-function warmBytes(url){ /* pull the mp3 into the browser cache now,
-  so the tap on Play starts from cache — first sound at once. The
-  service serves these immutable, a year long. */
-  fetch(url).then(function(r){ return r.arrayBuffer(); }).catch(function(){});
-}
+/* Bake on arrival: every conversation board that lands starts its
+   bake the moment it stands, and is gated until the bake lands. */
 function warmBoard(msg){
   if(!msg) return;
-  var txt=''; msg.querySelectorAll('.elevated-card p').forEach(function(x){ txt+=x.textContent+' '; });
-  txt=txt.trim(); if(!txt || warmed[txt]) return; warmed[txt]=1;
-  synth(txt).then(function(res){ if(res && res.status==='ready' && res.url){ msg.setAttribute('data-voice-audio', res.url); warmBytes(res.url); } }).catch(function(){});
+  var txt=textOfMsg(msg);
+  if(txt) bakeText(txt, msg, null);
+  gateMsg(msg);
 }
-function warmAll(){ $$('#conv .lc-msg').forEach(warmBoard); }
+function warmAll(){ $$('#conv .lc-msg').forEach(warmBoard); gateMail(); }
 
 /* ───────── 2 · SAVE — real, persistent, confirmed ───────── */
 /* DM face: the composer's words are kept in its own draft store and
@@ -8974,7 +9048,7 @@ function dmSave(official){
   var texts=$$('#blocks textarea').map(function(t){ return t.value; });
   try{ localStorage.setItem(DM_DRAFT, JSON.stringify({texts:texts, ts:Date.now()})); }catch(e){}
   var joined=texts.map(function(t){ return t.trim(); }).filter(Boolean).join('\n');
-  if(joined) synth(joined).catch(function(){}); /* bake on save — Play is instant after */
+  if(joined) bakeText(joined, null, null); /* bake on save — followed through in the background */
   if(official) dmFlash('Saved \u2713 — your words are kept, exactly as written.');
 }
 var dmSaveTimer=null;
@@ -9021,7 +9095,7 @@ function keepMail(saved){
   lastKeptTs=saved.ts;
   var list=keptList(); list.unshift(saved);
   try{ localStorage.setItem(MAIL_SAVED, JSON.stringify(list.slice(0,20))); }catch(e){}
-  var text=mailTextOf(saved); if(text) synth(text).then(function(res){ if(res && res.status==='ready' && res.url) warmBytes(res.url); }).catch(function(){}); /* bake on save */
+  var text=mailTextOf(saved); if(text) bakeText(text, null, function(url){ saved.voice=saved.voice||{}; saved.voice.audioUrl=url; persistKeptUrl(saved); gateMail(); }); /* bake on save — followed through until it lands; Play stands when it does */
 }
 document.addEventListener('click', function(e){
   var t=e.target; if(!t.closest) return;
@@ -9041,6 +9115,8 @@ function restoreMailKept(){
   var list=keptList(); if(!list.length) { mailRestored=true; return; }
   mailRestored=true;
   try{ window.__mail.renderLanded(list[0]); }catch(e){}
+  if(!window.__mailSaved) window.__mailSaved=list[0];
+  gateMail();
 }
 
 /* ───────── 3 · TYPING GLITCH — dictation, cured at the root ─────────
@@ -9202,5 +9278,78 @@ var mbEl=document.getElementById('mailBlocks');
 if(mbEl) new MutationObserver(function(){ setTimeout(seatMicWritingSpot, 160); }).observe(mbEl, {childList:true, subtree:true});
 var addCard=document.querySelector('.lc-add-card');
 if(addCard) new MutationObserver(function(){ setTimeout(injectSubPanel, 60); }).observe(addCard, {childList:true, subtree:true});
+})();
+</script>
+
+<style id="fix6-css">
+/* ═══ FIX6 (Shawn, live walk 2026-12-08 ~14:54–14:56 MST) ═══
+   1 · NO WAITING STATE — a board whose voice bake has not landed
+       carries no Play control at all; Play stands the moment the
+       bake lands, and the first press is a cache hit, on a short
+       board or a long one. (The bake follow-through lives in the
+       voice section of the fix5 seam, rewritten in this pass.)
+   2 · THE MAIL COMPOSER, CUT TO THE ESSENTIALS — a headline field,
+       the writing area, the plus underneath, the signature. The
+       subheadline furniture is off the mail face for good; the
+       attach door and the rest below the message area are off.
+   3 · THE SIGNATURE AS A MASTERPIECE — a presented piece: finished
+       typography on a gold-ruled card, fully editable, persisted
+       like everything else. */
+
+/* 1 — the gate: no data-voice-audio, no voice cluster (first paint,
+   before any script runs); the mail landed cluster obeys the same
+   law through its f6-waiting class. */
+#conv .lc-msg:not([data-voice-audio]) .board-voice{display:none!important}
+.board-voice.f6-waiting{display:none!important}
+
+/* 3 — THE SIGNATURE, PRESENTED (composer) */
+#mailApp .mail-signature{display:block;position:relative;margin:22px 0 4px;padding:22px 18px 18px;text-align:center;border:1px solid rgba(245,200,107,.30);border-radius:14px;background:linear-gradient(180deg,rgba(245,200,107,.07),rgba(255,255,255,.02) 55%,rgba(0,0,0,.25));box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -10px 18px rgba(0,0,0,.35),0 12px 24px rgba(0,0,0,.45)}
+#mailApp .mail-signature::before{content:'';position:absolute;top:-1px;left:50%;transform:translateX(-50%);width:132px;height:2px;background:linear-gradient(90deg,transparent,#f5c86b,transparent)}
+#mailApp .mail-sig-name{font-family:Marcellus,serif;font-size:30px;letter-spacing:.05em;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.65);outline:none}
+#mailApp .mail-sig-name::after{content:'◆';display:block;font-size:8px;line-height:1;color:rgba(245,200,107,.85);margin-top:7px}
+#mailApp .mail-sig-motto{display:block;font-family:Marcellus,serif;font-size:19px;letter-spacing:.06em;color:#f5c86b;margin-top:5px;outline:none}
+#mailApp .mail-sig-tagline{font-family:Marcellus,serif;font-size:16.5px;color:rgba(255,255,255,.88);margin-top:5px;outline:none}
+#mailApp .mail-sig-id{font-family:Marcellus,serif;font-size:13px;letter-spacing:.16em;color:rgba(245,200,107,.66);margin-top:6px;text-transform:uppercase}
+#mailApp .mail-signature [contenteditable]:focus{box-shadow:0 1px 0 rgba(245,200,107,.55)}
+#mailApp .sig-links{margin-top:10px}
+#mailApp .sig-pair{display:flex;gap:8px;justify-content:center;align-items:center;margin-top:6px}
+#mailApp .sig-pair input{background:transparent;border:none;border-bottom:1px solid rgba(255,255,255,.20);color:#fff;font-family:Marcellus,serif;font-size:15.5px;padding:3px 4px;text-align:center;outline:none}
+#mailApp .sig-pair input:focus{border-bottom-color:rgba(245,200,107,.7)}
+#mailApp .sig-pair-x{background:none;border:0;color:rgba(255,255,255,.55);cursor:pointer;font-size:15px}
+#mailApp .sig-add{margin-top:10px;background:none;border:1px solid rgba(245,200,107,.45);color:#f5c86b;border-radius:999px;padding:5px 16px;font-family:Marcellus,serif;font-size:14.5px;letter-spacing:.05em;cursor:pointer}
+/* 3 — THE SIGNATURE, PRESENTED (landed mail reads the same way) */
+#mailLanded .mail-signature{position:relative;text-align:center;margin-top:18px;padding:20px 18px 16px;border:1px solid rgba(245,200,107,.30);border-radius:14px;background:linear-gradient(180deg,rgba(245,200,107,.07),rgba(255,255,255,.02) 55%,rgba(0,0,0,.25));box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 12px 24px rgba(0,0,0,.45);font-family:Marcellus,serif;color:#fff}
+#mailLanded .mail-sig-name{font-family:Marcellus,serif;font-size:27px;letter-spacing:.05em;color:#fff}
+#mailLanded .mail-sig-name::after{content:'◆';display:block;font-size:8px;line-height:1;color:rgba(245,200,107,.85);margin-top:6px}
+#mailLanded .mail-sig-motto{color:#f5c86b;font-size:18px;letter-spacing:.06em;margin-top:4px}
+#mailLanded .mail-sig-tagline{color:rgba(255,255,255,.88);font-size:16px;margin-top:4px}
+#mailLanded .mail-sig-link a{color:#57a0ff;text-decoration:none}
+</style>
+<script id="fix6-js">
+/* FIX6 — the composer cut (Shawn 2026-12-08 ~14:56 MST). The mail
+   message area is ONLY: the headline field, the writing area (its
+   blocks, their plus rows, the mic at the writing spot), and the
+   signature. Everything else that stood in or below the message
+   area comes off: the subheadline row (no field, no stock line, no
+   X, no plus row brings it back), the attach door, the chapter
+   hint. The mail layer's own reads of that furniture were guarded
+   in this same pass, so the face runs clean without it. */
+(function(){
+"use strict";
+function cutComposer(){
+  var app=document.getElementById('mailApp'); if(!app) return;
+  var sub=app.querySelector('.mail-subhead-onboard'); if(sub) sub.remove();
+  var att=app.querySelector('.mail-attach'); if(att) att.remove();
+  var hint=document.getElementById('mailChapterHint'); if(hint) hint.remove();
+  var hl=document.getElementById('mailHeadline');
+  if(hl && hl.getAttribute('placeholder')!=='Enter your headline for your email') hl.setAttribute('placeholder','Enter your headline for your email');
+  /* the layer still carries a subheadline in its state; on this
+     face it is always empty — nothing writes it, nothing saves it */
+  try{ var st=window.__mail && window.__mail.state(); if(st && st.subheadline) st.subheadline=''; }catch(e){}
+  var prow=document.querySelector('[data-pact="fix5-subhead"]'); if(prow) prow.remove();
+}
+cutComposer();
+document.addEventListener('DOMContentLoaded', cutComposer);
+setInterval(cutComposer, 1500);
 })();
 </script>
