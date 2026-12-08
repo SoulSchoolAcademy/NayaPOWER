@@ -7099,6 +7099,30 @@ rule (0-2-0) outranked .r51-door's absolute seat (0-1-0) and dropped the door to
   state.blocks.push({ id: nid(), type: 'line', text: '', bullet: true, framed: true });
 
   function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
+  /* FIX7 rich text (Shawn's super-easy editor): a line may carry
+     sanitized HTML — bold, italic, links, lists — nothing else.
+     Everything not on the list is unwrapped or stripped, always. */
+  function sanitizeRich(html) {
+    var box = document.createElement('div'); box.innerHTML = String(html == null ? '' : html);
+    var ok = { B: 1, STRONG: 1, I: 1, EM: 1, U: 1, A: 1, UL: 1, OL: 1, LI: 1, BR: 1 };
+    (function walk(node) {
+      [].slice.call(node.childNodes).forEach(function (n) {
+        if (n.nodeType === 8) { n.remove(); return; }
+        if (n.nodeType !== 1) return;
+        if (!ok[n.tagName]) { walk(n); while (n.firstChild) node.insertBefore(n.firstChild, n); n.remove(); return; }
+        [].slice.call(n.attributes).forEach(function (a) { if (!(n.tagName === 'A' && a.name === 'href')) n.removeAttribute(a.name); });
+        if (n.tagName === 'A') { var h = n.getAttribute('href') || ''; if (!/^(https?:|mailto:)/i.test(h)) n.removeAttribute('href'); }
+        walk(n);
+      });
+    })(box);
+    return box.innerHTML;
+  }
+  function richOf(o) { return o && o.html ? sanitizeRich(o.html) : null; }
+  function captureRich(p, o) {
+    if (!o) return;
+    if (p.querySelector('b,strong,i,em,u,a,ul,ol,li')) { var h = sanitizeRich(p.innerHTML); if (h) o.html = h; else delete o.html; }
+    else if (o.html) delete o.html;
+  }
   function rgbOf(hex) { var h = hex.slice(1); return parseInt(h.slice(0, 2), 16) + ',' + parseInt(h.slice(2, 4), 16) + ',' + parseInt(h.slice(4, 6), 16); }
   function dateLine() {
     var d = new Date();
@@ -7188,6 +7212,7 @@ rule (0-2-0) outranked .r51-door's absolute seat (0-1-0) and dropped the door to
     var parts = [st.headline, st.subheadline];
     st.blocks.forEach(function (b) {
       if (b.type === 'line') parts.push(b.text);
+      if (b.type === 'headline' || b.type === 'subhead') parts.push(b.text);
       if (b.type === 'chapter') { parts.push(b.name); parts.push(b.hook); (b.lines || []).forEach(function (l) { parts.push(l.text); }); }
     });
     parts.push(st.signature.name); parts.push(st.signature.motto);
@@ -7229,7 +7254,7 @@ rule (0-2-0) outranked .r51-door's absolute seat (0-1-0) and dropped the door to
         /* FIX R1 D2: bullet off = NO jewel element at all (visible:
            plain indent via .mail-bullet-off), never an unstyled marker. */
         (b.bullet ? jewel(c.self) : '') +
-        '<p class="mail-text" contenteditable="true" data-text="' + b.id + '">' + esc(b.text) + '</p>' +
+        '<div class="mail-text" contenteditable="true" data-text="' + b.id + '">' + (richOf(b) || esc(b.text)) + '</div>' +
         '<div class="mail-blockbar"><button type="button" class="hz-btn mail-mini" data-act="bullet" data-id="' + b.id + '">Bullet: ' + (b.bullet ? 'on' : 'off') + '</button>' +
         '<button type="button" class="hz-btn mail-mini" data-act="mic" data-id="' + b.id + '">Dictate</button>' +
         '<button type="button" class="hz-btn mail-mini" data-act="read" data-id="' + b.id + '">Play</button>' +
@@ -7239,7 +7264,7 @@ rule (0-2-0) outranked .r51-door's absolute seat (0-1-0) and dropped the door to
       var lines = (b.lines || []).map(function (ln, i) {
         var lc = (c.lines && c.lines[i]) || FLOW[0];
         return '<div class="elevated-card mail-line" data-line="' + b.id + ':' + i + '" style="--ec:' + lc.hex + ';--ecg:rgba(' + rgbOf(lc.hex) + ',.72)">' + jewel(lc) +
-          '<p class="mail-text" contenteditable="true" data-cline="' + b.id + ':' + i + '">' + esc(ln.text) + '</p>' +
+          '<div class="mail-text" contenteditable="true" data-cline="' + b.id + ':' + i + '">' + (richOf(ln) || esc(ln.text)) + '</div>' +
           '<div class="mail-blockbar"><button type="button" class="hz-btn mail-mini" data-act="mic" data-id="' + b.id + ':' + i + '">Dictate</button>' +
           '<button type="button" class="hz-btn mail-mini" data-act="read" data-id="' + b.id + ':' + i + '">Play</button>' +
           '<button type="button" class="hz-btn mail-mini" data-act="save" data-id="' + b.id + ':' + i + '">Save block</button></div></div>';
@@ -7267,6 +7292,26 @@ rule (0-2-0) outranked .r51-door's absolute seat (0-1-0) and dropped the door to
         '<div class="mail-media-seat" style="aspect-ratio:' + ar + '">' + inner + '</div>' +
         '<div class="mail-blockbar"><span class="mail-note">' + (b.type === 'image' ? 'Image' : 'Video') + ' · ' + (b.ar === '916' ? '9:16' : '16:9') + ' · ' + (b.size || 'large') + '</span>' +
         ['small', 'medium', 'large'].map(function (s) { return '<button type="button" class="hz-btn mail-mini" data-act="size:' + s + '" data-id="' + b.id + '">' + s + '</button>'; }).join('') + '</div>' + ctl + '</div>';
+    }
+    if (b.type === 'headline') {
+      return '<div class="elevated-card mail-block mail-headline-block" data-block="' + b.id + '" style="--ec:#d4a017;--ecg:rgba(212,160,23,.72)">' +
+        '<div class="mail-text mail-headline-text" contenteditable="true" data-text="' + b.id + '" data-ph="Write your headline">' + (richOf(b) || esc(b.text)) + '</div>' + ctl + '</div>';
+    }
+    if (b.type === 'subhead') {
+      return '<div class="elevated-card mail-block mail-subhead-block" data-block="' + b.id + '" style="--ec:#0f52ba;--ecg:rgba(15,82,186,.72)">' +
+        '<div class="mail-text mail-subhead-text" contenteditable="true" data-text="' + b.id + '" data-ph="Write your subheadline">' + (richOf(b) || esc(b.text)) + '</div>' + ctl + '</div>';
+    }
+    if (b.type === 'audio') {
+      /* SHAWN'S AUDIO RULE: an audio BLOCK — the player seated on it,
+         upload and record right on the block. Never a bare file. */
+      return '<div class="elevated-card mail-block mail-audio-block" data-block="' + b.id + '" style="--ec:#07925f;--ecg:rgba(7,146,95,.72)">' +
+        '<div class="f7-player"><button type="button" class="f7-play" data-f7act="aplay" aria-label="Play this audio">&#9654;</button>' +
+        '<div class="f7-pmeta"><div class="f7-ptitle">' + esc(b.name || 'Audio') + '</div><div class="f7-pbar"><span class="f7-pfill"></span></div></div>' +
+        '<span class="f7-pdur"></span>' +
+        '<audio preload="metadata"' + (b.src ? ' src="' + esc(b.src) + '"' : '') + '></audio></div>' +
+        '<div class="mail-blockbar"><button type="button" class="hz-btn mail-mini" data-f7act="aupload">Upload audio</button>' +
+        '<button type="button" class="hz-btn mail-mini" data-f7act="arec">Record</button>' +
+        '<input type="file" accept="audio/*" hidden data-f7file><span class="mail-note" data-f7note></span></div>' + ctl + '</div>';
     }
     return '';
   }
@@ -7304,8 +7349,8 @@ rule (0-2-0) outranked .r51-door's absolute seat (0-1-0) and dropped the door to
 
   function findBlock(id) { return state.blocks.find(function (b) { return b.id === id; }); }
   function syncTextFromDOM() {
-    blocksEl.querySelectorAll('[data-text]').forEach(function (p) { var b = findBlock(p.getAttribute('data-text')); if (b) b.text = p.textContent; });
-    blocksEl.querySelectorAll('[data-cline]').forEach(function (p) { var parts = p.getAttribute('data-cline').split(':'); var b = findBlock(parts[0]); if (b && b.lines[+parts[1]]) b.lines[+parts[1]].text = p.textContent; });
+    blocksEl.querySelectorAll('[data-text]').forEach(function (p) { var b = findBlock(p.getAttribute('data-text')); if (b) { b.text = p.textContent; captureRich(p, b); } });
+    blocksEl.querySelectorAll('[data-cline]').forEach(function (p) { var parts = p.getAttribute('data-cline').split(':'); var b = findBlock(parts[0]); if (b && b.lines[+parts[1]]) { b.lines[+parts[1]].text = p.textContent; captureRich(p, b.lines[+parts[1]]); } });
     blocksEl.querySelectorAll('[data-cname]').forEach(function (p) { var b = findBlock(p.getAttribute('data-cname')); if (b) b.name = p.textContent.trim(); });
     blocksEl.querySelectorAll('[data-chook]').forEach(function (p) { var b = findBlock(p.getAttribute('data-chook')); if (b) b.hook = p.textContent.trim(); });
   }
@@ -7353,12 +7398,15 @@ rule (0-2-0) outranked .r51-door's absolute seat (0-1-0) and dropped the door to
       '<div class="mail-subhead-onboard">' + esc(saved.subheadline) + '</div>';
     saved.blocks.forEach(function (b) {
       var c = colours[b.id] || { self: FLOW[0] };
-      if (b.type === 'line' && b.text) html += '<div class="elevated-card mail-landed-block' + (b.bullet ? '' : ' mail-bullet-off') + '" style="--ec:' + c.self.hex + '">' + (b.bullet ? jewel(c.self) : '') + '<p>' + esc(b.text) + '</p></div>';
+      if (b.type === 'line' && b.text) html += '<div class="elevated-card mail-landed-block' + (b.bullet ? '' : ' mail-bullet-off') + '" style="--ec:' + c.self.hex + '">' + (b.bullet ? jewel(c.self) : '') + '<p>' + (richOf(b) || esc(b.text)) + '</p></div>';
+      if (b.type === 'headline' && b.text) html += '<h3 class="mail-landed-headline">' + (richOf(b) || esc(b.text)) + '</h3>';
+      if (b.type === 'subhead' && b.text) html += '<div class="mail-landed-subhead">' + (richOf(b) || esc(b.text)) + '</div>';
+      if (b.type === 'audio') html += '<div class="elevated-card mail-landed-block mail-audio-block" style="--ec:#07925f"><div class="f7-player"><button type="button" class="f7-play" data-f7act="aplay" aria-label="Play this audio">&#9654;</button><div class="f7-pmeta"><div class="f7-ptitle">' + esc(b.name || 'Audio') + '</div><div class="f7-pbar"><span class="f7-pfill"></span></div></div><span class="f7-pdur"></span><audio preload="metadata"' + (b.src ? ' src="' + esc(b.src) + '"' : '') + '></audio></div></div>';
       if (b.type === 'chapter') {
         /* FIX R1 D4: the landed chapter starts CLOSED — hook shown,
            tap on its head opens the lines, same gesture as the composer. */
         html += '<div class="mail-chapter" style="--lc:' + c.self.hex + '"><div class="mail-chapter-head" data-landed-toggle="1" style="--lc:' + c.self.hex + '">' + jewel(c.self) + '<h3>' + esc(b.name) + '</h3><span class="mail-chapter-hook">' + esc(b.hook) + '</span></div><div class="mail-chapter-body" hidden>' +
-          (b.lines || []).filter(function (l) { return l.text; }).map(function (l, i) { var lc = (c.lines && c.lines[i]) || FLOW[0]; return '<div class="elevated-card mail-line" style="--ec:' + lc.hex + '">' + jewel(lc) + '<p>' + esc(l.text) + '</p></div>'; }).join('') + '</div></div>';
+          (b.lines || []).filter(function (l) { return l.text; }).map(function (l, i) { var lc = (c.lines && c.lines[i]) || FLOW[0]; return '<div class="elevated-card mail-line" style="--ec:' + lc.hex + '">' + jewel(lc) + '<p>' + (richOf(l) || esc(l.text)) + '</p></div>'; }).join('') + '</div></div>';
       }
       if (b.type === 'image' && b.src) html += '<div class="mail-media mail-media-' + (b.size || 'large') + '"><div class="mail-media-seat" style="aspect-ratio:' + (b.ar === '916' ? '9 / 16' : '16 / 9') + '"><img alt="" src="' + esc(b.src) + '" style="display:block;width:100%;height:100%;object-fit:cover"></div></div>';
       if (b.type === 'video' && b.src) { var yt = String(b.src).match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([\w-]{6,})/); html += '<div class="mail-media mail-media-' + (b.size || 'large') + '"><div class="mail-media-seat" style="aspect-ratio:' + (b.ar === '916' ? '9 / 16' : '16 / 9') + '">' + (b.embed ? '<iframe src="' + esc(b.embed) + '" style="display:block;width:100%;height:100%;border:0" allowfullscreen></iframe>' : yt ? '<iframe src="https://www.youtube-nocookie.com/embed/' + yt[1] + '" style="display:block;width:100%;height:100%;border:0" allowfullscreen></iframe>' : '<video controls src="' + esc(b.src) + '" style="display:block;width:100%;height:100%"></video>') + '</div></div>'; }
@@ -7774,6 +7822,10 @@ try{ var dmap=JSON.parse(localStorage.getItem('ua-demo-vid-v1')||'{}'); var dall
     if (c.type === 'video' && c.embed && c.embed !== last.embed) {
       window.__mail.uaPushMedia({ id: 'ua' + Date.now(), type: 'video', src: c.url || '', embed: c.embed, ar: '169', size: 'large', framed: true });
       last.embed = c.embed; changed = true;
+    }
+    if (c.type === 'audio' && c.src && c.src !== last.src) {
+      window.__mail.uaPushMedia({ id: 'ua' + Date.now(), type: 'audio', src: c.src, name: c.name || 'Audio', framed: true });
+      last.src = c.src; changed = true;
     }
     if (c.type === 'text' && typeof c.text === 'string' && c.text && c.text !== last.text) {
       window.__mail.uaSetText(TEXT_BLOCK_ID, c.text);
@@ -9339,18 +9391,630 @@ if(addCard) new MutationObserver(function(){ setTimeout(injectSubPanel, 60); }).
 "use strict";
 function cutComposer(){
   var app=document.getElementById('mailApp'); if(!app) return;
-  var sub=app.querySelector('.mail-subhead-onboard'); if(sub) sub.remove();
-  var att=app.querySelector('.mail-attach'); if(att) att.remove();
+  /* Captain's Addition #3 (15:10 MST) refines the cut: there is no
+     fixed subheadline FIELD — the quiet word "Subheadline" sits
+     under the headline and is clicked to write in (fix7 dresses it);
+     and Add a file returns as the left end of the one bottom row
+     (Addition #2). The chapter hint stays off the face. */
   var hint=document.getElementById('mailChapterHint'); if(hint) hint.remove();
   var hl=document.getElementById('mailHeadline');
   if(hl && hl.getAttribute('placeholder')!=='Enter your headline for your email') hl.setAttribute('placeholder','Enter your headline for your email');
-  /* the layer still carries a subheadline in its state; on this
-     face it is always empty — nothing writes it, nothing saves it */
-  try{ var st=window.__mail && window.__mail.state(); if(st && st.subheadline) st.subheadline=''; }catch(e){}
   var prow=document.querySelector('[data-pact="fix5-subhead"]'); if(prow) prow.remove();
 }
 cutComposer();
 document.addEventListener('DOMContentLoaded', cutComposer);
 setInterval(cutComposer, 1500);
+})();
+</script>
+
+<style id="fix7-css">
+/* ═══ FIX7 (Captain's Additions #2 + #3 + Shawn's audio rule,
+   2026-12-08 14:57–15:17 MST) ═══
+   1 · ONE bottom row — Add a file at the left, then recipient ·
+       Save · Send at the right. No separate bar, never sticky.
+   2 · Both dropdowns are lit objects: every entry its own house
+       colour, lighting up on hover and when chosen.
+   3 · The subheadline is a quiet clickable word, not a field.
+   4 · The autosave line is alive. 5 · The editor bar rides the
+       selection. 6 · Audio seats as a player block. */
+
+/* ── 1 · the one bottom row ── */
+.lc-app .mail-sendbar{position:static!important;bottom:auto!important;z-index:auto!important;
+  background:transparent!important;border:none!important;border-radius:0!important;
+  box-shadow:none!important;padding:8px 2px 2px!important;margin:10px auto 0!important;
+  display:flex!important;flex-wrap:wrap;align-items:center;gap:10px;max-width:1064px}
+.lc-app .mail-sendbar .mail-attach{order:0;margin:0!important;padding:0!important;max-width:none;flex:0 1 auto}
+.lc-app .mail-sendbar #lcSendTo{order:1;margin-left:auto}
+.lc-app .mail-sendbar .mail-dd:has(> #mailSaveBtn){order:2}
+.lc-app .mail-sendbar #mailSendBtn{order:3}
+.lc-app .mail-sendbar #mailAttachList{flex-basis:100%}
+
+/* ── 2 · lit dropdowns ── */
+.lc-app .mail-dd-menu{background:linear-gradient(180deg,#1e2026,#08090c)!important;
+  border:1px solid rgba(255,255,255,.34)!important;border-radius:16px!important;padding:8px!important;
+  box-shadow:0 26px 52px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.25)!important;gap:6px!important;min-width:220px}
+.lc-app .mail-dd-menu .hz-btn{--c:#fff;--cg:rgba(255,255,255,.4);width:100%;justify-content:flex-start!important;
+  transition:transform .16s ease,box-shadow .16s ease,background .16s ease}
+.lc-app .mail-dd-menu [data-savekind="vault"]{--c:#8e24aa;--cg:rgba(142,36,170,.55)}
+.lc-app .mail-dd-menu [data-savekind="post"]{--c:#0f52ba;--cg:rgba(15,82,186,.55)}
+.lc-app .mail-dd-menu [data-savekind="note"]{--c:#07925f;--cg:rgba(7,146,95,.55)}
+.lc-app .mail-dd-menu [data-savekind="project"]{--c:#d4a017;--cg:rgba(212,160,23,.55)}
+.lc-app .mail-dd-menu [data-savekind="list"]{--c:#c2410c;--cg:rgba(194,65,12,.55)}
+.lc-app .mail-dd-menu .hz-btn:hover,.lc-app .mail-dd-menu .hz-btn:focus-visible{
+  transform:translateX(3px);background:linear-gradient(180deg,#22242e 0%,#101116 48%,#070708 100%)!important;
+  box-shadow:0 12px 24px rgba(0,0,0,.8),0 0 30px var(--cg),0 0 60px var(--cg),inset 0 1px 0 rgba(255,255,255,.4),inset 0 -8px 14px rgba(0,0,0,.55)!important;outline:none}
+.lc-app .mail-dd-menu .hz-btn.on{box-shadow:0 12px 24px rgba(0,0,0,.8),0 0 26px var(--cg),inset 0 1px 0 rgba(255,255,255,.4),inset 0 -8px 14px rgba(0,0,0,.55)!important}
+#lcSendTo{position:relative}
+#lcSendToMenu{position:absolute;top:calc(100% + 8px);right:0;min-width:250px;max-height:320px;overflow:auto;
+  background:linear-gradient(180deg,#1e2026,#08090c);border:1px solid rgba(255,255,255,.34);border-radius:16px;
+  padding:8px;box-shadow:0 26px 52px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.25);z-index:70}
+#lcSendToMenu[hidden]{display:none}
+#lcSendToMenu .lc-st-group{font-family:Marcellus,serif;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.5);padding:8px 10px 4px}
+#lcSendToMenu .lc-st-row{display:flex;width:100%;align-items:center;gap:8px;text-align:left;cursor:pointer;
+  background:linear-gradient(180deg,#14151b,#0a0a0e);color:#fff;border:1.5px solid rgba(15,82,186,.75);border-radius:999px;
+  padding:8px 16px;margin:3px 0;font-size:15.5px;font-family:Marcellus,serif;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 6px 14px rgba(0,0,0,.55);transition:all .16s ease}
+#lcSendToMenu .lc-st-row[data-g="lists"]{border-color:rgba(212,160,23,.8)}
+#lcSendToMenu .lc-st-row:hover,#lcSendToMenu .lc-st-row:focus-visible{transform:translateX(3px);
+  box-shadow:0 10px 20px rgba(0,0,0,.7),0 0 26px rgba(15,82,186,.5),inset 0 1px 0 rgba(255,255,255,.4);outline:none}
+#lcSendToMenu .lc-st-row[data-g="lists"]:hover{box-shadow:0 10px 20px rgba(0,0,0,.7),0 0 26px rgba(212,160,23,.55),inset 0 1px 0 rgba(255,255,255,.4)}
+#lcSendToMenu .lc-st-status{margin-left:auto;font-size:12.5px;color:#7be3b0}
+
+/* ── 3 · the quiet subheadline ── */
+.lc-app .mail-subhead-onboard{border:none!important;background:transparent!important;box-shadow:none!important;
+  padding:4px 2px 0!important;margin:2px 0 0!important;display:flex;align-items:center;gap:10px}
+.lc-app #mailSubhead{font-family:Marcellus,serif;font-size:17.5px;color:#fff;outline:none;min-width:40px;cursor:text}
+.lc-app #mailSubhead:empty::before{content:'Subheadline';color:rgba(255,255,255,.42);font-style:italic;transition:color .2s ease}
+.lc-app .mail-subhead-onboard:hover #mailSubhead:empty::before{color:rgba(245,200,107,.85)}
+.lc-app .f7-subx{flex:0 0 auto;width:24px;height:24px;border-radius:50%;border:1px solid rgba(255,255,255,.35);
+  background:linear-gradient(180deg,#1b1c22,#060708);color:#fff;cursor:pointer;font-size:14px;line-height:1;display:none}
+.lc-app .mail-subhead-onboard.has-text .f7-subx{display:inline-flex;align-items:center;justify-content:center}
+
+/* ── opening state: one writing space, one plus underneath ── */
+#mailBlocks.f7-pristine > .mail-plusrow:first-child{display:none}
+
+/* ── 4 · the autosave line, alive ── */
+#mailAutosaveNote{font-family:Marcellus,serif;color:#7be3b0;white-space:nowrap}
+#mailAutosaveNote::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;
+  background:#2fe89a;margin-right:7px;box-shadow:0 0 10px rgba(47,232,154,.9);animation:f7pulse 1.6s ease-in-out infinite;vertical-align:1px}
+@keyframes f7pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.72)}}
+
+/* ── 5 · the editor bar ── */
+#f7EditorBar{position:fixed;z-index:400;display:none;align-items:center;gap:6px;padding:7px 10px;
+  background:linear-gradient(180deg,#1e2026,#08090c);border:1px solid rgba(255,255,255,.34);border-radius:999px;
+  box-shadow:0 22px 44px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.25);transform:translateX(-50%)}
+#f7EditorBar.on{display:flex}
+#f7EditorBar button{cursor:pointer;border-radius:999px;border:1.5px solid rgba(255,255,255,.3);
+  background:linear-gradient(180deg,#17181d,#0a0a0e);color:#fff;font-family:Marcellus,serif;font-size:14.5px;
+  padding:6px 13px;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 6px 14px rgba(0,0,0,.5);transition:all .15s ease}
+#f7EditorBar button:hover{transform:translateY(-1px);border-color:rgba(245,200,107,.85);box-shadow:0 0 16px rgba(212,160,23,.45),inset 0 1px 0 rgba(255,255,255,.3)}
+#f7EditorBar button.f7-b{font-weight:700}
+#f7EditorBar button.f7-i{font-style:italic}
+#f7EditorBar button[aria-pressed="true"]{border-color:rgba(47,232,154,.9);box-shadow:0 0 16px rgba(7,146,95,.5),inset 0 1px 0 rgba(255,255,255,.3)}
+#f7EditorBar .f7-linkrow{display:none;align-items:center;gap:6px}
+#f7EditorBar.linking .f7-linkrow{display:flex}
+#f7EditorBar.linking .f7-main{display:none}
+#f7EditorBar .f7-main{display:flex;align-items:center;gap:6px}
+#f7LinkUrl{background:#0a0a0e;border:1px solid rgba(255,255,255,.35);border-radius:999px;color:#fff;
+  font-size:14.5px;padding:6px 13px;width:230px;outline:none;font-family:Marcellus,serif}
+.lc-app .mail-text a,#mailLanded a{color:#f5c86b;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.lc-app .mail-text a:hover,#mailLanded a:hover{text-shadow:0 0 12px rgba(245,200,107,.85)}
+.lc-app .mail-text[data-ph]:empty::before{content:attr(data-ph);color:rgba(255,255,255,.38)}
+.lc-app .mail-headline-text{font-family:Marcellus,serif;font-size:26px;line-height:1.25;color:#fff;outline:none}
+.lc-app .mail-subhead-text{font-family:Marcellus,serif;font-size:18.5px;color:rgba(255,255,255,.92);outline:none}
+#mailLanded .mail-landed-headline{font-family:Marcellus,serif;font-size:27px;color:#fff;margin:14px 0 2px}
+#mailLanded .mail-landed-subhead{font-family:Marcellus,serif;font-size:18.5px;color:rgba(255,255,255,.92);margin:2px 0 8px}
+
+/* ── 6 · the audio block player ── */
+.lc-app .f7-player{display:flex;align-items:center;gap:13px;padding:6px 2px}
+.lc-app .f7-play{flex:0 0 auto;width:48px;height:48px;border-radius:50%;cursor:pointer;color:#fff;font-size:17px;
+  background:linear-gradient(180deg,#121218,#050607);border:1.5px solid rgba(7,146,95,.95);
+  box-shadow:0 10px 20px rgba(0,0,0,.8),0 0 18px rgba(7,146,95,.5),inset 0 1px 0 rgba(255,255,255,.3),inset 0 -8px 14px rgba(0,0,0,.55);
+  display:inline-flex;align-items:center;justify-content:center;transition:all .18s ease}
+.lc-app .f7-play:hover{transform:translateY(-2px);box-shadow:0 14px 24px rgba(0,0,0,.85),0 0 30px rgba(7,146,95,.65),inset 0 1px 0 rgba(255,255,255,.35)}
+.lc-app .f7-pmeta{flex:1 1 auto;min-width:0}
+.lc-app .f7-ptitle{font-family:Marcellus,serif;font-size:16.5px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lc-app .f7-pbar{height:6px;border-radius:99px;background:rgba(255,255,255,.14);margin-top:7px;overflow:hidden}
+.lc-app .f7-pfill{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#07925f,#2fe89a);transition:width .2s linear}
+.lc-app .f7-pdur{font-family:Marcellus,serif;font-size:13.5px;color:rgba(255,255,255,.65);min-width:34px;text-align:right}
+.lc-app .f7-rec-on{border-color:rgba(198,40,40,.95)!important;box-shadow:0 0 16px rgba(198,40,40,.55)!important}
+
+/* the signature's tagline takes writing, like every other line */
+.lc-app #sigTagline{min-height:24px;cursor:text;outline:none}
+</style>
+
+<script id="fix7-js">
+(function(){
+'use strict';
+function $(s,r){ return (r||document).querySelector(s); }
+function $$(s,r){ return [].slice.call((r||document).querySelectorAll(s)); }
+function mailState(){ try{ return window.__mail ? window.__mail.state() : null; }catch(e){ return null; } }
+function kickAutosave(){ var hl=document.getElementById('mailHeadline'); if(hl) hl.dispatchEvent(new Event('input',{bubbles:true})); }
+
+/* ── the one bottom row + quiet subheadline + opening state ── */
+var seededLine=false;
+function applyFix7(){
+  var app=document.getElementById('mailApp'); if(!app) return;
+  var bar=app.querySelector('.mail-sendbar'), att=app.querySelector('.mail-attach');
+  if(att && bar && att.parentNode!==bar) bar.insertBefore(att, bar.firstChild);
+  try{ localStorage.removeItem('smartmail-sub-off-v1'); }catch(e){}
+  var row=app.querySelector('.mail-subhead-onboard');
+  if(row){
+    if(row.style.display==='none') row.style.display='';
+    var oldX=row.querySelector('.fix5-subx'); if(oldX) oldX.remove();
+    var sh=document.getElementById('mailSubhead');
+    var has=!!(sh && sh.textContent.trim());
+    row.classList.toggle('has-text', has);
+    if(!row.querySelector('.f7-subx')){
+      var x=document.createElement('button'); x.type='button'; x.className='f7-subx'; x.textContent='\u00d7';
+      x.setAttribute('aria-label','Clear the subheadline');
+      x.addEventListener('click', function(){ var s2=document.getElementById('mailSubhead'); if(s2){ s2.textContent=''; s2.dispatchEvent(new Event('input',{bubbles:true})); s2.focus(); } });
+      row.appendChild(x);
+    }
+  }
+  var st=mailState(), blocks=document.getElementById('mailBlocks');
+  if(st && blocks){
+    if(st.blocks.length===0 && !seededLine && window.__mail.uaPushMedia){
+      seededLine=true; window.__mailPendingInsert=null;
+      window.__mail.uaPushMedia({ id:'f7l'+Date.now(), type:'line', text:'', bullet:true, framed:true });
+    }
+    var pristine = st.blocks.length===1 && st.blocks[0].type==='line' && !(st.blocks[0].text||'').trim();
+    blocks.classList.toggle('f7-pristine', !!pristine);
+    /* a UA-seated audio block may carry a session blob: URL — make
+       it durable (a data URL) so the block still plays tomorrow */
+    st.blocks.forEach(function(b){
+      if(b.type==='audio' && b.src && b.src.indexOf('blob:')===0 && !b.__f7durable){
+        b.__f7durable=1;
+        fetch(b.src).then(function(r){ return r.blob(); }).then(function(bl){
+          var rd=new FileReader(); rd.onload=function(){ b.src=rd.result; kickAutosave(); }; rd.readAsDataURL(bl);
+        }).catch(function(){});
+      }
+    });
+  }
+  seatTaglineRescue();
+}
+
+/* ── the tagline takes writing (Captain's Addition #3 C) ── */
+function seatTaglineRescue(){
+  if(document.getElementById('sigTagline')) return;
+  var sig=document.querySelector('#mailApp .mail-signature'), motto=document.getElementById('sigMotto');
+  var st=mailState(); if(!sig || !motto || !st || !st.signature) return;
+  if(typeof st.signature.tagline!=='string') st.signature.tagline='';
+  var tag=document.createElement('div'); tag.className='mail-sig-tagline'; tag.id='sigTagline';
+  tag.contentEditable='true'; tag.setAttribute('data-ph','A tagline — anything you want');
+  tag.textContent=st.signature.tagline;
+  motto.insertAdjacentElement('afterend', tag);
+  tag.addEventListener('input', function(){ st.signature.tagline=tag.textContent.trim(); kickAutosave(); });
+}
+
+/* ── the autosave line, alive: relative time, ticking ── */
+var asBase='', asWhen=0;
+setInterval(function(){
+  var el=document.getElementById('mailAutosaveNote'); if(!el) return;
+  var t=el.textContent||'';
+  if(t && t.indexOf(' · saved ') === -1 && /^Draft autosaved/.test(t)){ asBase=t; asWhen=Date.now(); }
+  if(asWhen){
+    var s=Math.floor((Date.now()-asWhen)/1000);
+    var rel= s<3 ? 'just now' : (s<60 ? s+'s ago' : Math.floor(s/60)+'m ago');
+    var want=asBase+' · saved '+rel;
+    if(t!==want) el.textContent=want;
+  }
+},1000);
+
+/* ── the Add menu: exact order (Addition #3 E) ── */
+var PANEL_ORDER=['m-edit','m-headline','m-subhead','lc-addline','lc-addchapter','m-img','m-vid','m-aud','bd-before','bd-after','bd-replace','bd-delete'];
+var panelBusy=false;
+function mkRow(pact, color, glyph, label){
+  var b=document.createElement('button'); b.type='button'; b.className='clone-row'; b.setAttribute('data-pact', pact);
+  b.setAttribute('style','--c:'+color+';--cg:'+color+'8c');
+  b.innerHTML='<span class="ball"><span class="marbleflow"></span>'+glyph+'</span><span class="lbl">'+label+'</span>';
+  return b;
+}
+var HEAD_GLYPH='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 5v14M18 5v14M6 12h12"/></svg>';
+var SUB_GLYPH='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 7h14M5 12h9M5 17h11"/></svg>';
+function orderPanel(){
+  var card=document.querySelector('.lc-add-card'); if(!card || panelBusy) return;
+  if(!card.querySelector('[data-pact="m-edit"]') || !card.querySelector('[data-pact="bd-after"]')) return;
+  var status=card.querySelector('.lc-pstatus'); if(!status) return;
+  var cur=$$('.clone-row[data-pact]', card).map(function(r){ return r.getAttribute('data-pact'); });
+  var settled = cur.length===PANEL_ORDER.length && PANEL_ORDER.every(function(p, i){ return cur[i]===p; });
+  if(settled) return;
+  panelBusy=true; cardObs.disconnect();
+  if(!card.querySelector('[data-pact="m-headline"]'))
+    status.parentNode.insertBefore(mkRow('m-headline','#d4a017',HEAD_GLYPH,'Add headline'), status);
+  if(!card.querySelector('[data-pact="m-subhead"]'))
+    status.parentNode.insertBefore(mkRow('m-subhead','#0f52ba',SUB_GLYPH,'Add subheadline'), status);
+  var sep=card.querySelector('.clone-sep');
+  PANEL_ORDER.forEach(function(pact){
+    var row=card.querySelector('[data-pact="'+pact+'"]'); if(!row) return;
+    if(pact==='bd-before' && sep) card.insertBefore(sep, status);
+    card.insertBefore(row, status);
+  });
+  panelBusy=false; watchCard();
+}
+var cardObs=new MutationObserver(function(){ orderPanel(); });
+function watchCard(){ var card=document.querySelector('.lc-add-card'); if(card) cardObs.observe(card,{childList:true}); }
+document.addEventListener('DOMContentLoaded', watchCard); watchCard();
+
+function closePanel(){ var c=document.querySelector('.lc-add-card [data-pact="close"]'); if(c) c.click(); }
+function insertBlock(block){
+  if(!window.__mail || !window.__mail.uaPushMedia) return;
+  window.__mail.uaPushMedia(block);
+}
+document.addEventListener('click', function(e){
+  var b=e.target.closest ? e.target.closest('[data-pact]') : null; if(!b) return;
+  var pact=b.getAttribute('data-pact');
+  if(pact==='m-headline'){
+    e.stopPropagation(); closePanel();
+    var id='f7h'+Date.now();
+    insertBlock({ id:id, type:'headline', text:'', framed:true });
+    setTimeout(function(){ var el=document.querySelector('[data-text="'+id+'"]'); if(el) el.focus(); }, 220);
+  }
+  if(pact==='m-subhead'){
+    e.stopPropagation(); closePanel();
+    var sh=document.getElementById('mailSubhead');
+    var st=mailState();
+    if(sh && !(sh.textContent||'').trim()){ sh.scrollIntoView({behavior:'smooth', block:'center'}); setTimeout(function(){ sh.focus(); }, 250); }
+    else { var id2='f7s'+Date.now(); insertBlock({ id:id2, type:'subhead', text:'', framed:true });
+      setTimeout(function(){ var el2=document.querySelector('[data-text="'+id2+'"]'); if(el2) el2.focus(); }, 220); }
+  }
+  if(pact==='m-aud'){
+    /* SHAWN'S AUDIO RULE: Add audio seats an audio BLOCK with the
+       player on it — the shared frame has no audio door for mail,
+       so the block is seated directly, with Upload + Record on it. */
+    var card=document.querySelector('.lc-add-card');
+    if(card && card.querySelector('[data-pact="m-edit"]')){
+      e.stopPropagation(); e.preventDefault(); closePanel();
+      var id3='f7a'+Date.now();
+      insertBlock({ id:id3, type:'audio', src:'', name:'Audio', framed:true });
+      setTimeout(function(){ var blk=document.querySelector('#mailBlocks [data-block="'+id3+'"]'); if(blk) blk.scrollIntoView({behavior:'smooth', block:'center'}); }, 220);
+    }
+  }
+}, true);
+
+/* ── the super-easy editor (Addition #3 F) ── */
+var bar=null, linkUrl=null, savedRange=null, savedBlock=null;
+function buildBar(){
+  if(bar) return;
+  bar=document.createElement('div'); bar.id='f7EditorBar';
+  bar.innerHTML='<span class="f7-main">'
+    +'<button type="button" class="f7-b" data-f7cmd="bold" title="Bold">B</button>'
+    +'<button type="button" class="f7-i" data-f7cmd="italic" title="Italic">I</button>'
+    +'<button type="button" data-f7cmd="link" title="Make the selected words a link">Link</button>'
+    +'<button type="button" data-f7cmd="insertUnorderedList" title="Bullet list">&#8226; List</button>'
+    +'<button type="button" data-f7cmd="insertOrderedList" title="Numbered list">1. List</button>'
+    +'<button type="button" data-f7cmd="undo" title="Undo" aria-pressed="false">&#8630; Undo</button>'
+    +'<button type="button" data-f7cmd="redo" title="Redo" aria-pressed="false">Redo &#8631;</button>'
+    +'</span>'
+    +'<span class="f7-linkrow"><input id="f7LinkUrl" type="url" placeholder="Paste the address\u2026" aria-label="Link address">'
+    +'<button type="button" data-f7cmd="linkgo">Link it</button>'
+    +'<button type="button" data-f7cmd="linkback">Back</button></span>';
+  document.body.appendChild(bar);
+  linkUrl=bar.querySelector('#f7LinkUrl');
+  bar.addEventListener('mousedown', function(e){ e.preventDefault(); });
+  bar.addEventListener('click', function(e){
+    var btn=e.target.closest ? e.target.closest('[data-f7cmd]') : null; if(!btn) return;
+    var cmd=btn.getAttribute('data-f7cmd');
+    if(cmd==='link'){ bar.classList.add('linking'); setTimeout(function(){ linkUrl.focus(); },30); return; }
+    if(cmd==='linkback'){ bar.classList.remove('linking'); restoreSelection(); return; }
+    if(cmd==='linkgo'){
+      var url=(linkUrl.value||'').trim(); bar.classList.remove('linking');
+      if(url){ restoreSelection(); document.execCommand('createLink', false, url); afterCommand(); }
+      return;
+    }
+    if((cmd==='insertUnorderedList' || cmd==='insertOrderedList') && savedBlock){
+      /* a bare line has no block box for the browser to turn into a
+         list item — give it one first, then the command lands */
+      var hasBlockChild=[].some.call(savedBlock.childNodes, function(n){ return n.nodeType===1 && /^(DIV|P|UL|OL|LI|BLOCKQUOTE|H[1-6])$/.test(n.tagName); });
+      if(!hasBlockChild && savedBlock.childNodes.length){
+        var wrap=document.createElement('div');
+        while(savedBlock.firstChild) wrap.appendChild(savedBlock.firstChild);
+        savedBlock.appendChild(wrap);
+        restoreSelection();
+      }
+    }
+    document.execCommand(cmd, false, null);
+    if(cmd==='undo' || cmd==='redo'){ btn.setAttribute('aria-pressed', btn.getAttribute('aria-pressed')==='true' ? 'false' : 'true'); }
+    afterCommand();
+  });
+}
+function restoreSelection(){
+  if(savedRange){ var sel=window.getSelection(); sel.removeAllRanges(); sel.addRange(savedRange); }
+  if(savedBlock) savedBlock.focus();
+}
+function afterCommand(){
+  if(savedBlock) savedBlock.dispatchEvent(new Event('input',{bubbles:true}));
+  setTimeout(positionBar, 30);
+}
+function positionBar(){
+  var sel=window.getSelection(); if(!sel || sel.rangeCount===0) return;
+  var range=sel.getRangeAt(0);
+  var node=range.commonAncestorContainer;
+  var el=node.nodeType===1 ? node : node.parentElement;
+  var block=el && el.closest ? el.closest('#mailBlocks .mail-text') : null;
+  if(bar.classList.contains('linking')) return; /* the writer is typing the address — the bar stays */
+  if(!block || sel.isCollapsed){ bar.classList.remove('on'); return; }
+  savedRange=range.cloneRange(); savedBlock=block;
+  var r=range.getBoundingClientRect();
+  bar.classList.add('on');
+  var bw=bar.offsetWidth||340;
+  bar.style.left=Math.min(Math.max(r.left + r.width/2, bw/2 + 8), window.innerWidth - bw/2 - 8)+'px';
+  bar.style.top=Math.max(r.top - 64, 8)+'px';
+}
+var selTimer=null;
+document.addEventListener('selectionchange', function(){
+  buildBar();
+  clearTimeout(selTimer); selTimer=setTimeout(positionBar, 110);
+});
+
+/* ── audio blocks: play · upload · record ── */
+function fmtDur(a){ if(!a || !isFinite(a.duration)) return ''; var s=Math.round(a.duration); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2); }
+function wireAudio(a){
+  if(!a || a.__f7wired) return; a.__f7wired=true;
+  var player=a.closest('.f7-player'); if(!player) return;
+  var fill=player.querySelector('.f7-pfill'), dur=player.querySelector('.f7-pdur'), btn=player.querySelector('.f7-play');
+  a.addEventListener('loadedmetadata', function(){ if(dur) dur.textContent=fmtDur(a); });
+  a.addEventListener('timeupdate', function(){ if(fill && a.duration) fill.style.width=(100*a.currentTime/a.duration)+'%'; if(dur) dur.textContent=fmtDur(a); });
+  a.addEventListener('ended', function(){ if(btn) btn.innerHTML='&#9654;'; if(fill) fill.style.width='0'; });
+  a.addEventListener('play', function(){ if(btn) btn.innerHTML='&#10073;&#10073;'; });
+  a.addEventListener('pause', function(){ if(btn) btn.innerHTML='&#9654;'; });
+}
+function seatAudio(blockEl, src, name){
+  if(!blockEl) return;
+  var id=blockEl.getAttribute('data-block');
+  var st=mailState();
+  if(st && id){ var b=st.blocks.find(function(x){ return x.id===id; }); if(b){ b.src=src; if(name) b.name=name; } }
+  var a=blockEl.querySelector('audio'); if(a){ a.src=src; wireAudio(a); }
+  var t=blockEl.querySelector('.f7-ptitle'); if(t && name) t.textContent=name;
+  var note=blockEl.querySelector('[data-f7note]'); if(note) note.textContent='Seated — it plays right here.';
+  kickAutosave();
+}
+var recorder=null, recChunks=[], recBlock=null, recStream=null;
+document.addEventListener('click', function(e){
+  var btn=e.target.closest ? e.target.closest('[data-f7act]') : null; if(!btn) return;
+  var act=btn.getAttribute('data-f7act');
+  var blockEl=btn.closest('[data-block]') || btn.closest('.mail-landed-block') || btn.closest('.f7-player');
+  if(act==='aplay'){
+    var player=btn.closest('.f7-player'); var a=player ? player.querySelector('audio') : null;
+    if(!a || !a.src){ return; }
+    wireAudio(a);
+    if(a.paused) a.play(); else a.pause();
+  }
+  if(act==='aupload'){
+    var inp=blockEl ? blockEl.querySelector('[data-f7file]') : null; if(inp) inp.click();
+  }
+  if(act==='arec'){
+    if(recorder && recorder.state==='recording'){ recorder.stop(); btn.classList.remove('f7-rec-on'); btn.textContent='Record'; return; }
+    if(!navigator.mediaDevices || !window.MediaRecorder){ var n=blockEl.querySelector('[data-f7note]'); if(n) n.textContent='Recording is not available in this browser.'; return; }
+    navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+      recStream=stream; recChunks=[]; recBlock=blockEl;
+      recorder=new MediaRecorder(stream);
+      recorder.ondataavailable=function(ev){ if(ev.data && ev.data.size) recChunks.push(ev.data); };
+      recorder.onstop=function(){
+        if(recStream) recStream.getTracks().forEach(function(t){ t.stop(); });
+        var blob=new Blob(recChunks, {type: recorder.mimeType || 'audio/webm'});
+        var rd=new FileReader(); rd.onload=function(){ seatAudio(recBlock, rd.result, 'My recording'); }; rd.readAsDataURL(blob);
+      };
+      recorder.start(); btn.classList.add('f7-rec-on'); btn.textContent='Stop';
+    }).catch(function(){ var n2=blockEl.querySelector('[data-f7note]'); if(n2) n2.textContent='The microphone could not be reached.'; });
+  }
+});
+document.addEventListener('change', function(e){
+  var inp=e.target.closest ? e.target.closest('[data-f7file]') : null; if(!inp) return;
+  var f=inp.files && inp.files[0]; if(!f) return;
+  var blockEl=inp.closest('[data-block]');
+  var rd=new FileReader(); rd.onload=function(){ seatAudio(blockEl, rd.result, f.name); }; rd.readAsDataURL(f);
+});
+/* wire players as they appear (composer renders + landed renders) */
+var wireObs=new MutationObserver(function(){
+  $$('.f7-player audio').forEach(wireAudio);
+});
+wireObs.observe(document.documentElement, {childList:true, subtree:true});
+
+applyFix7();
+document.addEventListener('DOMContentLoaded', applyFix7);
+setInterval(applyFix7, 1200);
+})();
+</script>
+<style id="fix8-css">
+/* ═══ FIX8 (Shawn's finishing set, 2026-12-08 ~14:15–15:44 MST) ═══
+   F1 · the mail date stamp fits the phone — one line, no stranded
+   tile: the day line never wraps at 390 (tiles shrink, the words
+   and the time hold their line). */
+@media (max-width:480px){
+  .lc-app .mail-date{width:100%;overflow:hidden}
+  .lc-app .mail-date .ib-stamp{flex-wrap:nowrap!important;column-gap:5px;row-gap:0;max-width:100%}
+  .lc-app .mail-date .ib-stamp-date{white-space:nowrap}
+  .lc-app .mail-date .ib-stamp-time{white-space:nowrap}
+  .lc-app .mail-date .ib-dtiles{gap:3px}
+  .lc-app .mail-date .ib-dtile{width:19px;border-radius:6px}
+  .lc-app .mail-date .ib-dtile .ib-dcap{height:4px}
+  .lc-app .mail-date .ib-dtile .ib-dnum{height:22px;line-height:22px;font-size:14px}
+}
+/* 3 · the writing space says what it is — one quiet invitation,
+   only while the space is empty. */
+.lc-app #mailBlocks .mail-block:not(.mail-headline-block):not(.mail-subhead-block) .mail-text:empty::before,
+.lc-app #mailBlocks .mail-line .mail-text:empty::before{
+  content:'Type your message.';color:rgba(255,255,255,.42);pointer-events:none}
+/* 2 · the editor lives INSIDE the text box: when fix7's bar is
+   seated in a block (fix8-js), it stands as the block's own bottom
+   row — never a floating extra menu. */
+#f7EditorBar.f8-inbox{position:static!important;left:auto!important;top:auto!important;
+  transform:none!important;width:100%;margin:10px 0 2px;border-radius:18px;flex-wrap:wrap}
+/* F3 · the tapped detail view: the post, whole, on its own board —
+   the same board the feed shows, lifted into a sheet with an X. */
+#f8Detail{position:fixed;inset:0;z-index:600;display:none;align-items:flex-start;justify-content:center;
+  background:rgba(2,2,4,.84);padding:26px 14px;overflow-y:auto}
+#f8Detail.on{display:flex}
+#f8Detail .f8-detail-card{position:relative;width:100%;max-width:680px;margin-top:4vh}
+#f8Detail .f8-detail-x{position:absolute;top:-14px;right:-6px;z-index:2;width:38px;height:38px;border-radius:50%;
+  border:1.5px solid rgba(255,255,255,.4);color:#fff;font-size:18px;line-height:1;cursor:pointer;
+  background:linear-gradient(180deg,#1c1c24,#050607);box-shadow:0 10px 20px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.35)}
+#f8Detail .f8-detail-x:active{transform:scale(.94)}
+/* F5 root cure: two retired layers carry .mail-plusmenu{display:none!important}
+   (the old standing row) — that kill reaches the per-block menus too, so a
+   mail plus tap could never open its menu. An OPEN mail plus menu shows. */
+.lc-app #mailBlocks .mail-plusmenu:not([hidden]){display:flex!important}
+/* the mail plus menu carries the full twelve, in the house recipe */
+.lc-app #mailBlocks .mail-plusmenu{flex-direction:column;align-items:stretch;gap:6px;max-width:340px}
+.lc-app #mailBlocks .mail-plusmenu .hz-btn{justify-content:flex-start;width:100%}
+</style>
+<script id="fix8-js">
+(function(){
+'use strict';
+function $(s,r){ return (r||document).querySelector(s); }
+function $$(s,r){ return [].slice.call((r||document).querySelectorAll(s)); }
+function mailState(){ try{ return window.__mail ? window.__mail.state() : null; }catch(e){ return null; } }
+function nid8(p){ return p+Date.now()+Math.floor(Math.random()*999); }
+
+/* ── 1 · THE MAIL PLUS MENU — the exact twelve, in order ──
+   Every mail plus opens the same twelve doors the Add panel
+   carries (Shawn's order, nothing else). Media and block doors
+   land AT the plus's own position through the mail layer's own
+   insert door (__mailPendingInsert + uaPushMedia). */
+var MENU12=[
+  ['edit','Edit text'],['headline','Add headline'],['subhead','Add subheadline'],
+  ['line','Add line'],['chapter','Add chapter'],['image','Add image'],
+  ['video','Add video'],['audio','Add audio'],['before','Add before'],
+  ['after','Add after'],['replace','Replace this one'],['delete','Delete this board']
+];
+function dressMenu(menu){
+  if(!menu || menu.getAttribute('data-f8menu')) return;
+  var at=menu.getAttribute('data-plusmenu');
+  menu.setAttribute('data-f8menu','1');
+  menu.innerHTML=MENU12.map(function(it){
+    return '<button type="button" class="hz-btn" data-f8act="'+it[0]+'" data-at="'+at+'">'+it[1]+'</button>';
+  }).join('');
+}
+function dressMenus(){ $$('#mailBlocks .mail-plusmenu').forEach(dressMenu); }
+/* F5 root cure, second half: the mail layer's own plus toggle never
+   lands on the seated face (measured: a real tap and a synthetic
+   click both leave the menu hidden, same node, no re-render) — so
+   fix8 carries the toggle itself, deterministically: capture the
+   menu's state before the tap, then settle it to the toggled state
+   after every other handler has run. If the layer's own toggle
+   ever fires again, it lands on the same state — no fight. */
+var f8PlusStash=null;
+document.addEventListener('click', function(e){
+  var pb=e.target.closest ? e.target.closest('#mailBlocks [data-plus]') : null;
+  if(!pb){ f8PlusStash=null; return; }
+  var menu=document.querySelector('#mailBlocks [data-plusmenu="'+pb.getAttribute('data-plus')+'"]');
+  f8PlusStash=menu ? {menu:menu, wasHidden:menu.hidden} : null;
+}, true);
+document.addEventListener('click', function(){
+  if(!f8PlusStash) return;
+  var st=f8PlusStash; f8PlusStash=null;
+  $$('#mailBlocks .mail-plusmenu').forEach(function(m){ if(m!==st.menu) m.hidden=true; });
+  st.menu.hidden = st.wasHidden ? false : true;
+}, false);
+function focusBlockEl(el){ if(!el) return; el.scrollIntoView({behavior:'smooth',block:'center'});
+  setTimeout(function(){ el.focus(); try{ var r=document.createRange(); r.selectNodeContents(el); r.collapse(false); var s=getSelection(); s.removeAllRanges(); s.addRange(r); }catch(e){} },240); }
+function blockElAt(idx){ var st=mailState(); if(!st || idx<0 || idx>=st.blocks.length) return null;
+  return document.querySelector('#mailBlocks [data-block="'+st.blocks[idx].id+'"]'); }
+function editableOf(blockEl){ return blockEl ? (blockEl.querySelector('[data-text],[data-cname],[contenteditable="true"]')) : null; }
+function insertAt(pos, block){
+  if(!window.__mail || !window.__mail.uaPushMedia) return;
+  window.__mailPendingInsert=pos;
+  window.__mail.uaPushMedia(block);
+}
+document.addEventListener('click', function(e){
+  var b=e.target.closest ? e.target.closest('[data-f8act]') : null; if(!b) return;
+  var act=b.getAttribute('data-f8act'), at=parseInt(b.getAttribute('data-at'),10)||0;
+  var menu=b.closest('.mail-plusmenu'); if(menu) menu.hidden=true;
+  var st=mailState(); if(!st) return;
+  var anchorIdx=at-1; /* the block this plus stands under */
+  if(act==='edit'){ focusBlockEl(editableOf(blockElAt(anchorIdx)) || editableOf(blockElAt(0))); return; }
+  if(act==='headline'){ var id1=nid8('f8h'); insertAt(at,{id:id1,type:'headline',text:'',framed:true});
+    setTimeout(function(){ focusBlockEl(document.querySelector('[data-text="'+id1+'"]')); },260); return; }
+  if(act==='subhead'){ var sh=document.getElementById('mailSubhead');
+    if(sh && !(sh.textContent||'').trim()){ focusBlockEl(sh); return; }
+    var id2=nid8('f8s'); insertAt(at,{id:id2,type:'subhead',text:'',framed:true});
+    setTimeout(function(){ focusBlockEl(document.querySelector('[data-text="'+id2+'"]')); },260); return; }
+  if(act==='line'){ var id3=nid8('f8l'); insertAt(at,{id:id3,type:'line',text:'',bullet:true,framed:true});
+    setTimeout(function(){ focusBlockEl(document.querySelector('[data-text="'+id3+'"]')); },260); return; }
+  if(act==='chapter'){ insertAt(at,{id:nid8('f8c'),type:'chapter',name:'',hook:'',open:true,framed:true,lines:[{text:''},{text:''}]}); return; }
+  if(act==='image'||act==='video'){ window.__mailPendingInsert=at; if(window.__mailOpenUA) window.__mailOpenUA(act); return; }
+  if(act==='audio'){ var id4=nid8('f8a'); insertAt(at,{id:id4,type:'audio',src:'',name:'Audio',framed:true});
+    setTimeout(function(){ var blk=document.querySelector('#mailBlocks [data-block="'+id4+'"]'); if(blk) blk.scrollIntoView({behavior:'smooth',block:'center'}); },260); return; }
+  if(act==='before'){ var id5=nid8('f8l'); var pos=Math.max(anchorIdx,0); insertAt(pos,{id:id5,type:'line',text:'',bullet:true,framed:true});
+    setTimeout(function(){ focusBlockEl(document.querySelector('[data-text="'+id5+'"]')); },260); return; }
+  if(act==='after'){ var id6=nid8('f8l'); insertAt(at,{id:id6,type:'line',text:'',bullet:true,framed:true});
+    setTimeout(function(){ focusBlockEl(document.querySelector('[data-text="'+id6+'"]')); },260); return; }
+  if(act==='replace'){ var be=blockElAt(anchorIdx); var ed=editableOf(be);
+    if(ed){ ed.innerHTML=''; ed.dispatchEvent(new Event('input',{bubbles:true})); focusBlockEl(ed); } return; }
+  if(act==='delete'){ var be2=blockElAt(anchorIdx); if(!be2) return;
+    var rm=be2.querySelector('[data-act="remove"]'); if(rm){ rm.click(); } return; }
+}, true);
+
+/* ── 2 · THE EDITOR INSIDE THE TEXT BOX ──
+   fix7's bar is the editor; fix8 seats it. When the bar lights for
+   a selection inside a mail block, the bar moves INTO that block as
+   its bottom row. Any other tap in the blocks returns it to the
+   body first, so a re-render can never take it. */
+var barHome=null;
+function seatBar(){
+  var bar=document.getElementById('f7EditorBar'); if(!bar) return;
+  if(!barHome) barHome=bar.parentNode;
+  if(!bar.classList.contains('on')){ if(bar.parentNode!==barHome){ barHome.appendChild(bar); bar.classList.remove('f8-inbox'); } return; }
+  var sel=window.getSelection(); if(!sel || !sel.rangeCount) return;
+  var n=sel.getRangeAt(0).commonAncestorContainer;
+  var el=n.nodeType===1 ? n : n.parentElement;
+  var card=el && el.closest ? el.closest('#mailBlocks .mail-block, #mailBlocks .mail-line, #mailBlocks .mail-chapter') : null;
+  if(card && bar.parentNode!==card){ card.appendChild(bar); bar.classList.add('f8-inbox'); }
+}
+document.addEventListener('click', function(e){
+  var bar=document.getElementById('f7EditorBar'); if(!bar || !barHome) return;
+  if(bar.parentNode!==barHome && !(e.target.closest && e.target.closest('#f7EditorBar'))) barHome.appendChild(bar);
+}, true);
+setInterval(seatBar, 350);
+
+/* ── 16b · THE MIC AT THE WRITING SPOT ──
+   The seated mail mic stands where the writing begins — the left
+   of the block's first line — not the far corner. Runs after the
+   sendfix seat (its own interval), so the last word is the law's. */
+function micSpot(){
+  var dict=document.getElementById('mail-dict'), board=document.getElementById('mailBoard');
+  var card=document.querySelector('#mailBlocks .lc-mic-card');
+  if(!dict || !board || !card) return;
+  var br=board.getBoundingClientRect(), cr=card.getBoundingClientRect();
+  dict.style.left=(cr.left-br.left+10)+'px';
+  dict.style.top=(cr.top-br.top+10)+'px';
+}
+setInterval(micSpot, 900);
+
+/* ── F3 · TAP A POST → ITS DETAIL VIEW ──
+   A tap on a landed post/mail board's body lifts the same board
+   into a detail sheet (clone — the feed view and the detail view
+   are one board, so they always agree). Buttons, links and
+   editing fields keep their own taps. */
+function ensureDetail(){
+  var d=document.getElementById('f8Detail'); if(d) return d;
+  d=document.createElement('div'); d.id='f8Detail';
+  d.innerHTML='<div class="f8-detail-card"><button type="button" class="f8-detail-x" aria-label="Close the detail view">\u00d7</button><div class="f8-detail-body"></div></div>';
+  document.body.appendChild(d);
+  d.addEventListener('click', function(e){ if(e.target===d || (e.target.closest && e.target.closest('.f8-detail-x'))) d.classList.remove('on'); });
+  return d;
+}
+document.addEventListener('click', function(e){
+  if(e.target.closest && (e.target.closest('#f8Detail') || e.target.closest('button') || e.target.closest('a') ||
+      e.target.closest('input') || e.target.closest('select') || e.target.closest('textarea') ||
+      e.target.closest('[contenteditable="true"]') || e.target.closest('.mail-plusrow'))) return;
+  var board=e.target.closest ? e.target.closest('#mailLanded .mail-landed-block, #landedZone .gboard, #landedZone .lc-msg') : null;
+  if(!board) return;
+  var d=ensureDetail();
+  var body=d.querySelector('.f8-detail-body');
+  body.innerHTML='';
+  var clone=board.cloneNode(true);
+  clone.querySelectorAll('.board-voice, .mail-ctl, .mail-blockbar, .lc-mvcluster, .lc-plusrow, [data-act="remove"]').forEach(function(n){ n.remove(); });
+  clone.querySelectorAll('[contenteditable]').forEach(function(n){ n.removeAttribute('contenteditable'); });
+  body.appendChild(clone);
+  d.classList.add('on');
+}, true);
+
+dressMenus();
+document.addEventListener('DOMContentLoaded', dressMenus);
+var mb=document.getElementById('mailBlocks');
+if(mb) new MutationObserver(dressMenus).observe(mb, {childList:true, subtree:true});
+setInterval(dressMenus, 1500);
 })();
 </script>
