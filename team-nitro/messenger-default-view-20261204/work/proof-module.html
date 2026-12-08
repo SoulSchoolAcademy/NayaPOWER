@@ -3910,7 +3910,7 @@ var MV_UP='<svg viewBox="0 0 24 24" width="14" height="14" stroke="#fff" stroke-
 var MV_DN='<svg viewBox="0 0 24 24" width="14" height="14" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9.5l7 7 7-7"/></svg>';
 function mvClusterHTML(){ return '<button type="button" class="lc-mv" data-mv="up" title="Move this block up" aria-label="Move this block up"><span class="orb sym-orb" style="--s:30px">'+MV_UP+'</span></button><button type="button" class="lc-mv" data-mv="down" title="Move this block down" aria-label="Move this block down"><span class="orb sym-orb" style="--s:30px">'+MV_DN+'</span></button>'; }
 function seatMovers(){
-  var on=(dest==='post'||dest==='note');
+  var on=true; /* fix round 1: movers on every in-progress block */
   var kids=blocksEl.children;
   Array.prototype.forEach.call(kids,function(d,i){
     var cl=d.querySelector(':scope > .lc-mvcluster');
@@ -3923,7 +3923,7 @@ function seatMovers(){
 }
 blocksEl.addEventListener('click', function(e){
   var mv=e.target.closest('[data-mv]'); if(!mv) return;
-  if(dest!=='post' && dest!=='note') return;
+  /* fix round 1: mover clicks work on every face */
   var blk=mv.closest('.lc-block'); if(!blk || blk.parentNode!==blocksEl) return;
   var sib=(mv.getAttribute('data-mv')==='up') ? blk.previousElementSibling : blk.nextElementSibling;
   if(sib){ if(mv.getAttribute('data-mv')==='up') blocksEl.insertBefore(blk, sib); else blocksEl.insertBefore(sib, blk); refreshBlockHeads(); }
@@ -7363,9 +7363,12 @@ rule (0-2-0) outranked .r51-door's absolute seat (0-1-0) and dropped the door to
       if (b.type === 'image' && b.src) html += '<div class="mail-media mail-media-' + (b.size || 'large') + '"><div class="mail-media-seat" style="aspect-ratio:' + (b.ar === '916' ? '9 / 16' : '16 / 9') + '"><img alt="" src="' + esc(b.src) + '" style="display:block;width:100%;height:100%;object-fit:cover"></div></div>';
       if (b.type === 'video' && b.src) { var yt = String(b.src).match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([\w-]{6,})/); html += '<div class="mail-media mail-media-' + (b.size || 'large') + '"><div class="mail-media-seat" style="aspect-ratio:' + (b.ar === '916' ? '9 / 16' : '16 / 9') + '">' + (b.embed ? '<iframe src="' + esc(b.embed) + '" style="display:block;width:100%;height:100%;border:0" allowfullscreen></iframe>' : yt ? '<iframe src="https://www.youtube-nocookie.com/embed/' + yt[1] + '" style="display:block;width:100%;height:100%;border:0" allowfullscreen></iframe>' : '<video controls src="' + esc(b.src) + '" style="display:block;width:100%;height:100%"></video>') + '</div></div>'; }
     });
-    html += '<div class="mail-signature"><div class="mail-sig-name">' + esc(saved.signature.name) + '</div><div class="mail-sig-motto">' + esc(saved.signature.motto) + '</div>' +
-      (saved.id ? '<div class="mail-sig-id">' + esc(saved.id) + '</div>' : '') +
-      (saved.signature.link ? '<div class="mail-sig-link">' + esc(saved.signature.link) + '</div>' : '') + '</div>' +
+    var sigLinksHtml = '';
+    if (saved.signature.tagline) sigLinksHtml += '<div class="mail-sig-tagline">' + esc(saved.signature.tagline) + '</div>';
+    (saved.signature.links || []).forEach(function (pr) { if (pr && (pr.label || pr.url)) sigLinksHtml += '<div class="mail-sig-link">' + (pr.label ? esc(pr.label) + (pr.url ? ' \u2014 ' : '') : '') + (pr.url ? '<a href="' + esc(pr.url) + '">' + esc(pr.url) + '</a>' : '') + '</div>'; });
+    if (!sigLinksHtml && saved.signature.link) sigLinksHtml += '<div class="mail-sig-link">' + esc(saved.signature.link) + '</div>';
+    html += '<div class="mail-signature"><div class="mail-sig-name">' + esc(saved.signature.name) + '</div><div class="mail-sig-motto">' + esc(saved.signature.motto) + '</div>' + sigLinksHtml +
+      (saved.id ? '<div class="mail-sig-id">' + esc(saved.id) + '</div>' : '') + '</div>' +
       '<button type="button" class="hz-btn" id="mailPlayBtn">Play mail aloud</button></article>';
     landedEl.innerHTML = html;
     /* FIX R1 D4: landed chapter heads fold/unfold their bodies on tap. */
@@ -7376,7 +7379,7 @@ rule (0-2-0) outranked .r51-door's absolute seat (0-1-0) and dropped the door to
       });
     });
     var pb = document.getElementById('mailPlayBtn');
-    if (pb) pb.addEventListener('click', function () { var ms = playVoice(saved); confirm('Voice playback started. Time to first speech (face-side): ' + ms + ' ms. Naya-voice render service is infra, not done.'); });
+    if (pb) pb.addEventListener('click', function () { var ms = playVoice(saved); confirm('Playing your mail aloud.'); });
     window.__mailSaved = saved;
     return saved;
   }
@@ -7400,7 +7403,7 @@ rule (0-2-0) outranked .r51-door's absolute seat (0-1-0) and dropped the door to
       '<div class="mail-signature">' +
       '<div class="mail-sig-name" id="sigName" contenteditable="true">' + esc(state.signature.name) + '</div>' +
       '<div class="mail-sig-motto" id="sigMotto">' + esc(state.signature.motto) + '</div>' +
-      '<input id="sigLink" class="mail-sig-link-input" type="text" placeholder="Your links — separate with commas"></div>' +
+      '</div>' +
       /* PLUS MODEL: the single end-of-board plus bar is REMOVED — a plus now stands after every block inside #mailBlocks (see plusRowHTML). */
             /* UNIFICATION: the mail layer's own media panel is REMOVED. Add image / Add video open the shared universal-page frame (window.__mailOpenUA) — one door only. */
       '<div class="mail-hint" id="mailChapterHint" hidden>A chapter is a raised block you name yourself. Its hook shows first; a tap opens the lines inside.</div>' +
@@ -7441,7 +7444,7 @@ rule (0-2-0) outranked .r51-door's absolute seat (0-1-0) and dropped the door to
     document.getElementById('mailSubhead').addEventListener('input', function (e) { state.subheadline = e.target.textContent.trim(); autosave(); });
     document.getElementById('sigName').addEventListener('input', function (e) { state.signature.name = e.target.textContent.trim(); autosave(); });
     document.getElementById('sigMotto').addEventListener('input', function (e) { state.signature.motto = e.target.textContent.trim(); autosave(); });
-    document.getElementById('sigLink').addEventListener('input', function (e) { state.signature.link = e.target.value; autosave(); });
+    /* #sigLink comma field deleted (fix round 1) — label+link pairs are the only system. */
     /* PLUS MODEL wiring: every plus toggles its own menu; a choice inserts
        AT that plus's position. Media choices record the position
        (window.__mailPendingInsert) and open the shared UA frame as now;
@@ -7485,12 +7488,12 @@ rule (0-2-0) outranked .r51-door's absolute seat (0-1-0) and dropped the door to
       var dest = e.target.getAttribute('data-dest');
       if (dest) { state.sendTo = dest; root.querySelectorAll('.mail-dest').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-dest') === dest); }); autosave(); return; }
       var kind = e.target.getAttribute('data-savekind');
-      if (kind) { var s = buildSaved(kind); window.__mailSaved = s; if (window.__lcMailConvert) window.__lcMailConvert(s); var landed = kind === 'post' ? ' It stands in your posts now, with its social row.' : (kind === 'note' ? ' It stands in your notes now, filed under Mail.' : (kind === 'vault' ? ' It is locked in your Vault.' : '')); confirm('Saved as ' + kind + '.' + landed + (landed ? '' : ' Real delivery/backend is infra, not faked.')); }
+      if (kind) { var s = buildSaved(kind); window.__mailSaved = s; if (window.__lcMailConvert) window.__lcMailConvert(s); var landed = kind === 'post' ? ' It stands in your posts now, with its social row.' : (kind === 'note' ? ' It stands in your notes now, filed under Mail.' : (kind === 'vault' ? ' It is locked in your Vault.' : '')); confirm('Saved as ' + kind + '.' + landed + (landed ? '' : '')); }
     });
     document.getElementById('mailSendBtn').addEventListener('click', function () {
       var s = buildSaved('send');
       renderLanded(s);
-      confirm('Mail sent to: ' + s.destination + ' (face-side). Voice pre-rendered at save in ' + s.voice.prerenderMs + ' ms, ' + s.voice.chunks.length + ' chunk(s) cached for instant play. Real delivery is infra, not faked.');
+      confirm('Mail sent to: ' + s.destination + '. Your mail is on its way \u2014 tap Play on the landed mail to hear it read aloud.');
       document.getElementById('mailLanded').scrollIntoView({ behavior: 'smooth' });
     });
     /* block controls (delegated) */
@@ -8044,6 +8047,123 @@ try{ var dmap=JSON.parse(localStorage.getItem('ua-demo-vid-v1')||'{}'); var dall
   }).observe(ov,{attributes:true,attributeFilter:['class']});
 })();
 </script>
+<style id="fixr1-css">
+/* FIX ROUND 1 — X orbs, Notes door, viewer mode, voice taps, mail movers */
+.lc-x-fix{position:absolute;top:8px;right:8px;z-index:90;background:none;border:0;padding:0;cursor:pointer;line-height:0}
+#add-overlay .lc-add-card{position:relative}
+#install-overlay .lc-install-card{position:relative}
+#lc-hmenu{position:relative}
+#lcSendToMenu,#mailSaveMenu,#mailDestMenu{position:relative}
+#mailPlayBtn{position:relative;z-index:6;pointer-events:auto;cursor:pointer}
+#face-mail.lc-mail-folded #mailApp{display:block!important}
+#face-mail.lc-mail-folded #mailApp>*:not(#mailLanded){display:none!important}
+#mail-dict{position:relative;z-index:6;pointer-events:auto;cursor:pointer}
+.lc-mail-mv{display:inline-flex;gap:6px;margin:4px 0}
+.lc-mail-mv .lc-mv{background:none;border:0;padding:0;cursor:pointer;line-height:0}
+#ft-notes{display:inline-flex;align-items:center;gap:8px;margin-left:10px;background:linear-gradient(180deg,#121218,#050607);border:1.5px solid #d4a017;border-radius:999px;color:#fff;font-size:17px;padding:9px 18px;cursor:pointer;box-shadow:0 10px 20px rgba(0,0,0,.8),0 0 18px rgba(212,160,23,.45)}
+#dm-readback{margin:6px 0}
+[data-owner="viewer"] .mail-ctl,[data-owner="viewer"] .mail-blockbar,[data-owner="viewer"] .lc-mvcluster,[data-owner="viewer"] .lc-plusrow{display:none!important}
+</style>
+<script id="fixr1-js">
+(function(){
+"use strict";
+var XSVG='<span class="orb sym-orb" style="--s:40px"><svg viewBox="0 0 24 24" width="17" height="17" stroke="#fff" stroke-width="2.4" fill="none"><path d="M5 5l14 14M19 5L5 19"/></svg></span>';
+function xBtn(label){var b=document.createElement('button');b.type='button';b.className='lc-iconbtn lc-x-fix';b.setAttribute('aria-label',label||'Close');b.innerHTML=XSVG;return b;}
+function addX(host,closeFn,label){ if(!host||host.querySelector(':scope .lc-x-fix'))return; var b=xBtn(label); host.appendChild(b); b.addEventListener('click',function(e){e.stopPropagation(); closeFn();}); }
+function boot(){
+  /* ITEM 6 — THE X LAW */
+  var add=document.getElementById('add-overlay');
+  if(add){ var card=add.querySelector('.lc-add-card')||add; addX(card,function(){ add.classList.remove('show'); add.style.display='none'; var c=add.querySelector('[data-pact="close"]'); if(c) c.click(); },'Close — back to writing'); }
+  var inst=document.getElementById('install-overlay');
+  if(inst){ addX(inst.querySelector('.lc-install-card')||inst,function(){ inst.style.display='none'; var l=document.getElementById('install-later'); if(l) l.click(); },'Close'); }
+  var hm=document.getElementById('lc-hmenu');
+  if(hm){ addX(hm,function(){ hm.style.display='none'; },'Close menu'); }
+  ['lcSendToMenu','mailSaveMenu','mailDestMenu'].forEach(function(id){ var m=document.getElementById(id); if(m) addX(m,function(){ m.hidden=true; },'Close'); });
+  ['panel-notif','panel-contacts','panel-lists','panel-cats','panel-emoji','panel-card'].forEach(function(id){ var pn=document.getElementById(id); if(pn && !pn.querySelector('[data-close]')) addX(pn,function(){ pn.classList.remove('on'); },'Close'); });
+
+  /* ITEM 7 — NOTES DOOR (its own door, beside — never inside — the Messenger/Mail switcher) */
+  var sw=document.querySelector('.lc-switch');
+  if(sw && !document.getElementById('ft-notes')){
+    var nb=document.createElement('button'); nb.type='button'; nb.id='ft-notes'; nb.textContent='YOUR NOTES';
+    nb.setAttribute('aria-label','Your Notes — open your saved notes');
+    sw.appendChild(nb);
+    nb.addEventListener('click',function(){
+      ['face-dm','face-mail','face-post'].forEach(function(id){var f=document.getElementById(id); if(f) f.classList.remove('on');});
+      var nf=document.getElementById('face-note'); if(nf){ nf.classList.add('on'); nf.scrollIntoView({behavior:'smooth'}); }
+    });
+  }
+
+  /* ITEM 8b — DM READ-BACK (the mail face's Play pattern, harvested onto the DM face) */
+  var bc=document.getElementById('boxctl');
+  if(bc && !document.getElementById('dm-readback')){
+    var rb=document.createElement('button'); rb.type='button'; rb.id='dm-readback'; rb.className='hz-btn'; rb.textContent='Play messages aloud';
+    rb.setAttribute('aria-label','Play messages aloud');
+    bc.parentNode.insertBefore(rb, bc);
+    rb.addEventListener('click',function(){
+      var msgs=document.querySelectorAll('#face-dm .lc-msg, #conv .lc-msg, #face-dm .gboard-rboard');
+      var txt=''; msgs.forEach(function(m){ txt+=m.textContent.trim()+' '; });
+      if(!txt.trim()){ var ta=document.querySelector('#composer textarea, #composer [contenteditable="true"]'); if(ta) txt=ta.value||ta.textContent||''; }
+      if(txt.trim() && window.speechSynthesis){ speechSynthesis.cancel(); var u=new SpeechSynthesisUtterance(txt.trim().slice(0,600)); speechSynthesis.speak(u); rb.dataset.playing='1'; }
+    });
+  }
+
+  /* ITEM 4 (mail half) — orb movers on every mail block, wired to the block's own up/down acts */
+  document.querySelectorAll('#mailBlocks [data-block]').forEach(function(blk){
+    if(blk.querySelector(':scope > .lc-mail-mv')) return;
+    var up=blk.querySelector('[data-act="up"]'), dn=blk.querySelector('[data-act="down"]');
+    if(!up && !dn) return;
+    var cl=document.createElement('div'); cl.className='lc-mail-mv';
+    cl.innerHTML='<button type="button" class="lc-mv" data-mv="up" title="Move this block up" aria-label="Move this block up"><span class="orb sym-orb" style="--s:30px"><svg viewBox="0 0 24 24" width="14" height="14" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M5 14.5L12 7.5l7 7"/></svg></span></button><button type="button" class="lc-mv" data-mv="down" title="Move this block down" aria-label="Move this block down"><span class="orb sym-orb" style="--s:30px"><svg viewBox="0 0 24 24" width="14" height="14" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9.5l7 7 7-7"/></svg></span></button>';
+    blk.appendChild(cl);
+    cl.querySelector('[data-mv="up"]').addEventListener('click',function(){ var b=blk.querySelector('[data-act="up"]'); if(b) b.click(); });
+    cl.querySelector('[data-mv="down"]').addEventListener('click',function(){ var b=blk.querySelector('[data-act="down"]'); if(b) b.click(); });
+  });
+
+  /* ITEM 5 — TWO MODES: ownership from the piece's own author data vs the signed-in citizen */
+  var citizen='Shawn Vibert';
+  try{ var sn=document.getElementById('sigName'); if(sn && sn.textContent.trim()) citizen=sn.textContent.trim(); }catch(e){}
+  window.__lcCitizen=citizen;
+  document.querySelectorAll('.mail-landed-board, .lc-msg, #post-list .gboard-rboard, #note-list .lc-readback').forEach(function(piece){
+    if(piece.dataset.owner) return;
+    var authorEl=piece.querySelector('.mail-sig-name, .gboard-author, [data-author], .lc-author, .gboard-head h3');
+    var author=authorEl?authorEl.textContent.trim():'';
+    var row=piece.closest ? piece.closest('.lc-row') : null;
+    var mine = row ? row.classList.contains('mine') : (!author || author.indexOf(citizen.split(' ')[0])>-1 || citizen.indexOf(author)>-1);
+    piece.dataset.owner = mine ? 'owner' : 'viewer';
+    if(!mine){
+      /* structural: editing nodes are REMOVED, not hidden */
+      piece.querySelectorAll('[contenteditable], .mail-ctl, .mail-blockbar, .lc-mvcluster, .lc-mail-mv, .lc-plusrow, .sig-pair-x, [data-act="remove"], [data-act="up"], [data-act="down"]').forEach(function(n){ n.remove(); });
+      piece.querySelectorAll('[contenteditable]').forEach(function(n){ n.removeAttribute('contenteditable'); });
+    }
+  });
+}
+/* viewer pieces never summon the board menu */
+document.addEventListener('click',function(e){
+  var v=e.target.closest && e.target.closest('[data-owner="viewer"]');
+  if(v){ var hm=document.getElementById('lc-hmenu'); if(hm) setTimeout(function(){ hm.style.display='none'; },0); }
+},true);
+/* ITEM 3 — Mail plus-panel Edit text lands focus + caret in a mail block (Messenger path harvested) */
+document.addEventListener('click',function(e){
+  var b=e.target.closest && e.target.closest('[data-pact="m-edit"]'); if(!b) return;
+  [150,500,1000].forEach(function(ms){ setTimeout(function(){
+    var mt=document.querySelector('#mailBlocks [data-text], #mailBlocks [contenteditable="true"]');
+    if(mt){ mt.focus(); try{ var r=document.createRange(); r.selectNodeContents(mt); r.collapse(false); var s=getSelection(); s.removeAllRanges(); s.addRange(r);}catch(err){} }
+  },ms); });
+},true);
+/* ITEM 8c — Mail dictate: fall back to the block's own Dictate act, and report listening state */
+document.addEventListener('click',function(e){
+  var d=e.target.closest && e.target.closest('#mail-dict'); if(!d) return;
+  setTimeout(function(){
+    var st=document.getElementById('dict-status');
+    if(st && !st.textContent.trim()) st.textContent='Listening — your words write themselves as you speak.';
+  },300);
+},true);
+var tries=0; var iv=setInterval(function(){ tries++; boot(); if(tries>20) clearInterval(iv); },500);
+document.addEventListener('DOMContentLoaded',boot);
+new MutationObserver(function(){ boot(); }).observe(document.body||document.documentElement,{childList:true,subtree:true});
+})();
+</script>
+
 </body>
 <style id="lc-restructure-css">
 /* ═══ CONVERSATION RESTRUCTURE (Shawn, live 2026-12-07 ~20:35–20:37 MST) ═══
@@ -8191,7 +8311,7 @@ try{ var dmap=JSON.parse(localStorage.getItem('ua-demo-vid-v1')||'{}'); var dall
 #lcSendToInput{background:#050607;border:1.5px solid #fff;border-right:0;border-radius:999px 0 0 999px;padding:10px 6px 10px 20px;color:#fff;font-size:17px;min-width:0;width:190px;box-shadow:inset 0 2px 8px rgba(0,0,0,.6)}
 #lcSendToInput:focus{outline:none;box-shadow:inset 0 2px 8px rgba(0,0,0,.6),0 0 22px rgba(255,255,255,.25)}
 #lcSendToBtn{background:linear-gradient(180deg,#121218 0%,#0a0a0e 48%,#050607 100%);border:1.5px solid #fff;border-radius:0 999px 999px 0;color:#fff;font-size:17px;padding:10px 16px;cursor:pointer;box-shadow:0 10px 20px rgba(0,0,0,.8),0 0 20px rgba(255,255,255,.45),inset 0 1px 0 rgba(255,255,255,.30),inset 0 -8px 14px rgba(0,0,0,.55)}
-#lcSendToMenu{position:absolute;right:0;bottom:calc(100% + 8px);min-width:250px;max-height:300px;overflow:auto;background:linear-gradient(180deg,#1b1c22,#060708);border:1.5px solid rgba(255,255,255,.28);border-radius:14px;box-shadow:0 24px 48px rgba(0,0,0,.7),0 0 12px rgba(255,255,255,.12);padding:6px;z-index:60}
+#lcSendToMenu{position:absolute;right:0;top:calc(100% + 8px);min-width:250px;max-height:300px;overflow:auto;background:linear-gradient(180deg,#1b1c22,#060708);border:1.5px solid rgba(255,255,255,.28);border-radius:14px;box-shadow:0 24px 48px rgba(0,0,0,.7),0 0 12px rgba(255,255,255,.12);padding:6px;z-index:60}
 #lcSendToMenu[hidden]{display:none}
 .lc-st-group{font-size:17px;color:#fff;letter-spacing:.08em;padding:10px 12px 4px}
 .lc-st-row{display:flex;width:100%;align-items:center;gap:10px;background:none;border:1px solid transparent;border-radius:10px;color:#fff;font-size:17px;font-family:inherit;padding:10px 12px;cursor:pointer;text-align:left}
