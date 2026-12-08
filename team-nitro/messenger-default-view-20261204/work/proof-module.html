@@ -3665,6 +3665,7 @@ function openAddPanel(ctx){
   positionPanelCard(ctx ? (ctx.seatEl||ctx.el||null) : null);
   o.style.display='flex'; requestAnimationFrame(function(){ o.classList.add('show'); });
 }
+window.__lcOpenAddPanel = openAddPanel; /* DEAD-TAP CURE (checker GOES BACK 2026-12-07, U5): the wandering-menu script is a separate IIFE and cannot see this IIFE's openAddPanel (bare calls threw ReferenceError) — expose it as a window handle, in the style of window.__mail. */
 function closePanel(){ var o=document.getElementById('add-overlay'); if(!o) return; o.classList.remove('show'); o.style.display='none'; stopRecording(); }
 function positionPanelCard(anchor){
   var o=document.getElementById('add-overlay'); var card=o?o.querySelector('.lc-add-card'):null; if(!o||!card) return;
@@ -7924,10 +7925,10 @@ try{ var dmap=JSON.parse(localStorage.getItem('ua-demo-vid-v1')||'{}'); var dall
     var b=e.target.closest('[data-hm]'); if(!b||!cur) return;
     var blk=cur, act=b.getAttribute('data-hm');
     hide();
-    if(act==='edit'){ openAddPanel({kind:'landed', el:blk, door:'block'}); return; }
-    if(act==='img'){ openAddPanel({kind:'landed', el:blk, door:'block'}); return; }
-    if(act==='vid'){ openAddPanel({kind:'landed', el:blk, door:'block', view:'video'}); return; }
-    if(act==='aud'){ openAddPanel({kind:'landed', el:blk, door:'block'}); return; }
+    if(act==='edit'){ window.__lcOpenAddPanel({kind:'landed', el:blk, door:'block'}); return; }
+    if(act==='img'){ window.__lcOpenAddPanel({kind:'landed', el:blk, door:'block'}); return; }
+    if(act==='vid'){ window.__lcOpenAddPanel({kind:'landed', el:blk, door:'block', view:'video'}); return; }
+    if(act==='aud'){ window.__lcOpenAddPanel({kind:'landed', el:blk, door:'block'}); return; }
     if(act==='del'){ blk.remove(); return; }
   });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape' && isOpen()) hide(); });
