@@ -28663,22 +28663,8 @@ header.top .notif-light.seen .nl-dot{animation:none;opacity:.45;box-shadow:none}
      feed, same as a channel's.
    - Videos render as posts through the Hub's own BoardActions.
    Store persistence, connections and the creator's rankings choice
-   ride the ytf-world unit, unchanged.
-
-     CURE 2026-12-08 (Shawn's seat: "Creating…" sat forever on an
-     @handle paste; the panel read "low level quality design"):
-     - Transport rides OUR OWN worker relay (naya-yt-relay) for all
-     three legs; every fetch carries a hard timeout and createFeed
-     a 50-second deadline — a failure lands as a clean spoken
-     message in the panel, never a silent hang.
-     - The board wears the system's true woven graphite (the
-     r51-layer stack, harvested verbatim), the buttons are real
-     objects, the room header carries the title ONCE (in room mode
-     the board drops its own header), the Back to the Hub pill is
-     dressed as a real object while this room is open, and the
-     copy is cut to one line, the field, and the rankings toggle. */
+   ride the ytf-world unit, unchanged. */
 (function(){
-  injectPanelCss();
   var FEEDS_KEY='nayanet.hub.ytfeeds.v1', STATE_KEY='nayanet.hub.ytfeed.state.v1';
   var ME=''; try{ ME=window.__nayaAlias||localStorage.getItem('nayanet_smart_alias')||''; }catch(e){}
   function lsGet(k,d){ try{ var v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ return d; } }
@@ -28735,71 +28721,6 @@ header.top .notif-light.seen .nl-dot{animation:none;opacity:.45;box-shadow:none}
       if(n>40) clearInterval(iv);
     },150);
   }
-  /* --- [+9] panel dressing (cure). The graphite stack below is
-     the system's own woven board, harvested verbatim from the
-     r51-layer unit (.intel-board, the "GRAPHITE BY LAYER" rule:
-     biggest board lightest, the weave visible at every layer,
-     never flat black), scoped to this panel's board. --- */
-  var GBG='linear-gradient(180deg,#010102 0%,#040405 54px,rgba(4,4,6,.82) 92px,transparent 148px),linear-gradient(135deg,rgba(255,255,255,.045) 0%,rgba(255,255,255,.008) 30%,transparent 54%,rgba(0,0,0,.45) 100%),repeating-linear-gradient(45deg,rgba(255,255,255,.020) 0 1px,transparent 1px 6px),repeating-linear-gradient(135deg,rgba(255,255,255,.016) 0 1px,transparent 1px 6px),repeating-linear-gradient(45deg,rgba(0,0,0,.22) 0 1px,transparent 1px 6px),repeating-linear-gradient(135deg,rgba(0,0,0,.20) 0 1px,transparent 1px 6px),radial-gradient(900px 340px at 18% -40px,rgba(255,255,255,.03),transparent 62%),linear-gradient(145deg,#222329 0%,#17181b 26%,#101114 48%,#0b0b0d 72%,#070708 88%,#040405 100%)';
-  function injectPanelCss(){
-    if(document.getElementById('ytfPanelCss') || !document.head) return;
-    var st=document.createElement('style'); st.id='ytfPanelCss';
-    st.textContent=[
-      '#ytfBoard{background:'+GBG+';background-size:auto,auto,12px 12px,12px 12px,12px 12px,12px 12px,auto,auto;border:1.5px solid rgba(255,255,255,.88);box-shadow:0 0 0 1px rgba(0,0,0,.90),0 24px 48px rgba(0,0,0,.72),inset 0 2px 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(0,0,0,.88)}',
-      '#ytfBoard .amd-btn{background:linear-gradient(145deg,#23242a,#050607);box-shadow:0 0 14px rgba(142,36,170,.45),0 8px 18px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.35),inset 0 -10px 16px rgba(0,0,0,.5)}',
-      '#ytfBoard .amd-btn.gold{box-shadow:0 0 16px rgba(212,160,23,.5),0 8px 18px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.35),inset 0 -10px 16px rgba(0,0,0,.5)}',
-      '#ytfBoard .amd-btn:hover{box-shadow:0 0 22px rgba(142,36,170,.7),0 10px 22px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.4),inset 0 -10px 16px rgba(0,0,0,.5)}',
-      '#ytfBoard .amd-btn.gold:hover{box-shadow:0 0 24px rgba(212,160,23,.7),0 10px 22px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.4),inset 0 -10px 16px rgba(0,0,0,.5)}',
-      '#ytfBoard .amd-x{background:linear-gradient(145deg,#23242a,#050607);box-shadow:0 6px 14px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .25s ease,box-shadow .25s ease}',
-      '#ytfBoard .amd-x:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.45)}',
-      '#ytfBoard .amd-in{box-shadow:inset 0 2px 9px rgba(0,0,0,.8),inset 0 -1px 0 rgba(255,255,255,.07)}',
-      '#ytfBoard .amd-in:focus{box-shadow:0 0 14px rgba(255,255,255,.5),inset 0 2px 9px rgba(0,0,0,.8)}',
-      '#ytfRankRow{margin:16px 0 2px;line-height:1.45}',
-      '#uhRoom.ytf-room #uhRoomBar button{font-family:Marcellus,serif;font-size:17px;color:#fff;background:linear-gradient(145deg,#23242a,#050607);border:2px solid #d4a017;border-radius:999px;padding:9px 18px;cursor:pointer;box-shadow:0 0 14px rgba(212,160,23,.4),0 6px 16px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .25s ease,box-shadow .25s ease}',
-      '#uhRoom.ytf-room #uhRoomBar button:hover{transform:translateY(-2px);box-shadow:0 0 22px rgba(212,160,23,.65),0 8px 20px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.4)}',
-      '#uhRoom.ytf-room #uhRoomBar button:active{transform:scale(.97)}'
-    ].join('\n');
-    document.head.appendChild(st);
-  }
-  function markRoom(){ var r=document.getElementById('uhRoom'); if(r) r.classList.add('ytf-room'); }
-  function unmarkRoom(){ var r=document.getElementById('uhRoom'); if(r) r.classList.remove('ytf-room'); }
-  function wrapCloseRoom(){
-    if(typeof window.uhCloseRoom!=='function' || window.uhCloseRoom.__ytfRoom) return;
-    var orig=window.uhCloseRoom;
-    var wrapped=function(){ var r=orig.apply(this, arguments); unmarkRoom(); return r; };
-    wrapped.__ytfRoom=true;
-    window.uhCloseRoom=wrapped;
-  }
-  function paintRankPills(){
-    var off=document.getElementById('ytfRankOff'), on=document.getElementById('ytfRankOn');
-    if(!off || !on) return;
-    var pick=!!window.__ytfRankPick;
-    var base='font-family:Marcellus,serif;font-size:17px;padding:9px 20px;margin:10px 0 2px 10px;border-radius:999px;color:#fff;cursor:pointer;background:linear-gradient(145deg,#23242a,#050607);transition:transform .25s ease,box-shadow .25s ease;';
-    off.style.cssText=base+'border:2px solid '+(pick?'rgba(255,255,255,.35)':'#ffffff')+';box-shadow:'+(pick?'0 4px 10px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.25)':'0 0 14px rgba(255,255,255,.35),0 6px 14px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.4)')+';';
-    on.style.cssText=base+'border:2px solid '+(pick?'#d4a017':'rgba(255,255,255,.35)')+';box-shadow:'+(pick?'0 0 16px rgba(212,160,23,.6),0 6px 14px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.4)':'0 4px 10px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.25)')+';';
-  }
-  function dressRankRow(){
-    var row=document.getElementById('ytfRankRow'); if(!row) return;
-    if(!row.__ytfDressed){
-      row.__ytfDressed=true;
-      var span=row.querySelector('span');
-      if(span) span.textContent='Ratings belong to Smart Notes — on only if you want them.';
-      ['ytfRankOff','ytfRankOn'].forEach(function(id){
-        var b=document.getElementById(id);
-        if(b) b.addEventListener('click', function(){ setTimeout(paintRankPills, 40); });
-      });
-    }
-    paintRankPills();
-  }
-  function dressRankSoon(){
-    var n=0;
-    var iv=setInterval(function(){
-      n++;
-      dressRankRow();
-      if(!document.getElementById('ytfBoard') || n>40) clearInterval(iv);
-    }, 350);
-  }
-
   function openPanel(msg){
     var mine=myFeeds();
     var openRow='';
@@ -28808,24 +28729,22 @@ header.top .notif-light.seen .nl-dot{animation:none;opacity:.45;box-shadow:none}
         + mine.map(function(f,i){ return '<button type="button" class="amd-btn" data-ytf-open="'+i+'">Open &middot; '+esc(f.name)+'</button>'; }).join('')
         + '</div>';
     }
-    var inRoom=!!window.uhR23Overlay;
     var html='<div class="amd-board" id="ytfBoard">'
       +'<div style="display:flex;align-items:center;gap:14px;margin-bottom:6px">'
       +'<span id="ytfOrb" class="orb nb-official" style="--s:46px;flex:0 0 auto" aria-hidden="true"></span>'
-      +(inRoom?'<span style="flex:1 1 auto"></span>':'<h3 style="flex:1 1 auto;margin:0">YouTube Feed</h3>')
+      +'<h3 style="flex:1 1 auto;margin:0">YouTube Feed</h3>'
       +'<button type="button" class="amd-x" id="ytfX" aria-label="Close">&#10005;</button>'
       +'</div>'
-      +'<p style="margin:0 0 2px">Paste a channel &mdash; or type a keyword &mdash; and its videos arrive as posts.</p>'
+      +'<p>Paste a YouTube channel &mdash; or type a keyword &mdash; and its videos arrive on your YouTube feed as posts, in our format, so you can love, like, comment and share each one.</p>'
       + openRow
-      +'<p><label class="amd-lbl" for="ytfUrl" style="margin-top:10px">YouTube channel &mdash; or a keyword</label>'
-      +'<input id="ytfUrl" class="amd-in" type="text" placeholder="@channel &mdash; or a keyword"></p>'
+      +'<p><label class="amd-lbl" for="ytfUrl" style="margin-top:0">YouTube channel &mdash; or a keyword</label>'
+      +'<input id="ytfUrl" class="amd-in" type="text" placeholder="youtube.com/@channel &mdash; or a keyword, like lofi beats"></p>'
       +'<p id="ytfErr" style="color:#fff;font-size:17px;min-height:22px;margin:0">'+(msg?esc(msg):'')+'</p>'
       +'<div class="amd-btnrow"><button type="button" id="ytfGo" class="amd-btn gold">Create the feed</button></div>'
       +'</div>';
-    if(window.uhR23Overlay){ wrapCloseRoom(); window.uhR23Overlay('YouTube Feed', html); markRoom(); }
+    if(window.uhR23Overlay){ window.uhR23Overlay('YouTube Feed', html); }
     else { fallbackPanel(html); }
     wirePanel();
-    dressRankSoon();
     seatOrb();
   }
   function fallbackPanel(html){
@@ -28837,7 +28756,6 @@ header.top .notif-light.seen .nl-dot{animation:none;opacity:.45;box-shadow:none}
   }
   function closePanel(){
     if(window.uhCloseRoom) window.uhCloseRoom();
-    unmarkRoom();
     var p=document.getElementById('ytfPanel'); if(p) p.remove();
   }
   function wirePanel(){
@@ -28867,51 +28785,34 @@ header.top .notif-light.seen .nl-dot{animation:none;opacity:.45;box-shadow:none}
     else { openPanel(text); }
   }
 
-  /* --- channel resolution + feed fetch. TRANSPORT CURE
-     2026-12-08: browsers cannot read youtube.com cross-origin,
-     and the public relays the Dec-6 seam rode went down — the
-     @handle leg hung on "Creating…" forever in Shawn's own seat,
-     no result, no message. Every leg now rides OUR OWN worker
-     relay (naya-yt-relay), which fetches YouTube server-side:
-     /rss for the channel feed, /f for channel pages and search
-     pages. rss2json and the public page relays remain only as
-     last-resort fallbacks. EVERY fetch carries a hard timeout —
-     a hang is the defect. --- */
-  var RELAY='https://naya-yt-relay.nayapower.workers.dev';
-  function fetchTO(url, ms){
-    var ctl=('AbortController' in window)?new AbortController():null;
-    var to=setTimeout(function(){ if(ctl){ try{ ctl.abort(); }catch(e){} } }, ms||20000);
-    return fetch(url, ctl?{signal:ctl.signal}:{})
-      .then(function(r){ clearTimeout(to); if(!r.ok) throw new Error('http '+r.status); return r.text(); })
-      .catch(function(e){ clearTimeout(to); throw e; });
-  }
-  function notThin(t){ if(!t || t.length<2000) throw new Error('thin'); return t; }
-  function fetchRelay(url){ return fetchTO(RELAY+'/f?u='+encodeURIComponent(url), 25000).then(notThin); }
+  /* --- channel resolution + feed fetch (transport carried over from
+     the Dec-6 seam, proven in its drives): browsers cannot read
+     youtube.com cross-origin, so the staged page rides public relays
+     (rss2json primary for the feed; allorigins/codetabs for page
+     reads). Production rides our own worker relay — follow-on. --- */
   function fetchAO(url, mode){
     var u = mode==='get'
       ? 'https://api.allorigins.win/get?url='+encodeURIComponent(url)
       : 'https://api.allorigins.win/raw?url='+encodeURIComponent(url);
-    return fetchTO(u, 12000).then(function(t){
-      if(mode!=='get') return t;
-      var d=null; try{ d=JSON.parse(t); }catch(e){}
-      return (d && d.contents) || '';
-    });
+    return fetch(u).then(function(r){ if(!r.ok) throw new Error('ao '+r.status); return mode==='get'?r.json():r.text(); })
+      .then(function(d){ return mode==='get' ? (d && d.contents) || '' : d; });
   }
   function fetchTextRetry(url){
-    var chain=fetchRelay(url);
-    chain=chain.catch(function(){ return fetchRelay(url); });
-    ['raw','get'].forEach(function(mode){
-      chain=chain.catch(function(){ return fetchAO(url, mode).then(notThin); });
+    var modes=['raw','get','raw','get'];
+    var chain=Promise.reject(new Error('start'));
+    modes.forEach(function(mode){
+      chain=chain.catch(function(){ return fetchAO(url, mode).then(function(t){ if(!t || t.length<2000) throw new Error('thin'); return t; }); });
     });
     return chain.catch(function(){
-      return fetchTO('https://api.codetabs.com/v1/proxy?quest='+encodeURIComponent(url), 12000).then(notThin);
+      return fetch('https://api.codetabs.com/v1/proxy?quest='+encodeURIComponent(url))
+        .then(function(r){ if(!r.ok) throw new Error('ct '+r.status); return r.text(); });
     });
   }
   function resolveChannelId(raw){
     var m=raw.match(/UC[\w-]{22}/);
     if(m && (raw.trim()===m[0] || /channel\/UC/.test(raw))) return Promise.resolve(m[0]);
     var url=raw;
-    if(!/^https?:\/\//i.test(url)) url = /youtube\.com/i.test(url) ? 'https://'+url.replace(/^\//,'') : 'https://www.youtube.com/'+url.replace(/^\//,'');
+    if(!/^https?:\/\//i.test(url)) url='https://www.youtube.com/'+url.replace(/^\//,'');
     if(!/youtube\.com/i.test(url)) return Promise.reject(new Error('not-youtube'));
     return fetchTextRetry(url).then(function(html){
       var mm=html.match(/"externalId":"(UC[\w-]{22})"/)||html.match(/"channelId":"(UC[\w-]{22})"/)||html.match(/youtube\.com\/channel\/(UC[\w-]{22})/)||html.match(/"channelId\\":\\"(UC[\w-]{22})\\"/);
@@ -28935,23 +28836,20 @@ header.top .notif-light.seen .nl-dot{animation:none;opacity:.45;box-shadow:none}
   }
   function fetchFeed(cid){
     var rss='https://www.youtube.com/feeds/videos.xml?channel_id='+cid;
-    return fetchTO(RELAY+'/rss?cid='+cid, 25000).then(rssEntriesFromXml)
-      .catch(function(){
-        return fetchTO('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(rss), 15000)
-          .then(function(t){
-            var d=null; try{ d=JSON.parse(t); }catch(e){}
-            if(!d || d.status!=='ok' || !d.items || !d.items.length) throw new Error('r2j empty');
-            var entries=d.items.slice(0,15).map(function(it){
-              var id='';
-              if(it.guid && it.guid.indexOf('yt:video:')===0) id=it.guid.slice(9);
-              if(!id && it.link){ var mm=it.link.match(/[?&]v=([\w-]{6,})/); if(mm) id=mm[1]; }
-              var iso='';
-              try{ iso=new Date(String(it.pubDate||'').replace(' ','T')+'Z').toISOString(); }catch(e){}
-              return { id:id, title:it.title||'', published:iso, link:it.link||'' };
-            }).filter(function(v){ return v.id; });
-            if(!entries.length) throw new Error('r2j no entries');
-            return { name:(d.feed && d.feed.title) || '', entries:entries };
-          });
+    return fetch('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(rss))
+      .then(function(r){ if(!r.ok) throw new Error('r2j '+r.status); return r.json(); })
+      .then(function(d){
+        if(!d || d.status!=='ok' || !d.items || !d.items.length) throw new Error('r2j empty');
+        var entries=d.items.slice(0,15).map(function(it){
+          var id='';
+          if(it.guid && it.guid.indexOf('yt:video:')===0) id=it.guid.slice(9);
+          if(!id && it.link){ var mm=it.link.match(/[?&]v=([\w-]{6,})/); if(mm) id=mm[1]; }
+          var iso='';
+          try{ iso=new Date(String(it.pubDate||'').replace(' ','T')+'Z').toISOString(); }catch(e){}
+          return { id:id, title:it.title||'', published:iso, link:it.link||'' };
+        }).filter(function(v){ return v.id; });
+        if(!entries.length) throw new Error('r2j no entries');
+        return { name:(d.feed && d.feed.title) || '', entries:entries };
       })
       .catch(function(){ return fetchTextRetry(rss).then(rssEntriesFromXml); });
   }
@@ -29001,25 +28899,13 @@ header.top .notif-light.seen .nl-dot{animation:none;opacity:.45;box-shadow:none}
 
   function createFeed(raw){
     if(!raw){ panelError('Enter a channel first — a link like youtube.com/@channel — or a keyword.'); return; }
-    var btn=document.getElementById('ytfGo'); if(btn){ btn.textContent='Creating\u2026'; btn.disabled=true; }
-    /* A hard deadline on the whole creation (Shawn, 2026-12-08: the
-       button sat at "Creating…" forever). Whatever the transport
-       does, the citizen hears back inside 50 seconds — a feed, or
-       a clean spoken failure. Never silence. */
-    var settled=false;
-    var timer=setTimeout(function(){
-      if(settled) return; settled=true;
-      fail('That took too long — YouTube was slow to answer. Check the address, or try again in a moment.');
-    }, 50000);
-    function fail(msg){
-      if(settled) return; settled=true; clearTimeout(timer);
+    var btn=document.getElementById('ytfGo'); if(btn){ btn.textContent='Creating…'; btn.disabled=true; }
+    function fail(){
       var b=document.getElementById('ytfGo'); if(b){ b.textContent='Create the feed'; b.disabled=false; }
-      panelError(msg||'That could not be found — check the channel address, or try another keyword.');
+      panelError('That could not be found — check the channel address, or try another keyword.');
     }
     function done(f, feed){
-      if(settled) return;
-      if(!feed.entries.length){ fail(); return; }
-      settled=true; clearTimeout(timer);
+      if(!feed.entries.length) throw new Error('empty-feed');
       var feeds=lsGet(FEEDS_KEY,[]);
       if(!feeds.some(function(x){ return x.cid===f.cid; })){
         feeds.push(f);
@@ -29034,11 +28920,11 @@ header.top .notif-light.seen .nl-dot{animation:none;opacity:.45;box-shadow:none}
           if(!feed.name) throw new Error('empty-feed');
           done({cid:cid, name:feed.name, url:raw}, feed);
         });
-      }).catch(function(){ fail(); });
+      }).catch(fail);
     } else {
       searchKeyword(raw).then(function(feed){
         done({cid:kwCid(raw), name:raw, url:'keyword:'+raw}, feed);
-      }).catch(function(){ fail(); });
+      }).catch(fail);
     }
   }
 
