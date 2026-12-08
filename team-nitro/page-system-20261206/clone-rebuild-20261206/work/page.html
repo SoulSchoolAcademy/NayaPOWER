@@ -837,7 +837,9 @@ body.member-signed-in #screen-slide .ib-layer-body p{cursor:text}
 .depth-back{display:inline-flex;align-items:center;min-height:44px;padding:8px 20px;border-radius:999px;cursor:pointer;background:linear-gradient(135deg,#0b0c10,#050607);border:1.5px solid #8e24aa;color:#fff;font-family:"Cormorant Garamond",serif;font-size:19px;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.55),0 0 14px rgba(142,36,170,.35);transition:transform .3s ease,box-shadow .3s ease}
 .depth-back:hover{transform:translateY(-2px)}
 .depth-back:active{transform:scale(.97)}
-.depth-x{width:44px;height:44px;flex:none;border-radius:50%;cursor:pointer;background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.32),transparent 48%),radial-gradient(circle at 32% 26%,#454c66,#101018 58%,#050508);border:none;color:#fff;font-size:26px;line-height:1;display:grid;place-items:center;box-shadow:0 8px 20px rgba(0,0,0,.6),0 0 18px rgba(255,255,255,.28),inset 0 2px 3px rgba(255,255,255,.55),inset 0 -7px 12px rgba(0,0,0,.75);text-shadow:0 1px 2px rgba(0,0,0,.8);transition:transform .3s ease,filter .3s ease} /* FIX13: same harvested .orb3d ball as .fs-btn — the old 135deg linear wash + 1.5px white border read as a flat outline circle with a x in it. Applies to #fsClose and, sharing the class, #depthClose — same control, same defect, same treatment. */
+.depth-x{width:44px;height:44px;flex:none;border-radius:50%;cursor:pointer;background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.32),transparent 48%),radial-gradient(circle at 32% 26%,#454c66,#101018 58%,#050508);border:none;color:#fff;font-size:26px;line-height:1;display:grid;place-items:center;box-shadow:0 8px 20px rgba(0,0,0,.6),0 0 18px rgba(255,255,255,.28),inset 0 2px 3px rgba(255,255,255,.55),inset 0 -7px 12px rgba(0,0,0,.75);text-shadow:0 1px 2px rgba(0,0,0,.8);transition:transform .3s ease,filter .3s ease}
+#swapPop .innov-pop-card,#textPop .innov-pop-card{position:relative}
+.pop-x{position:absolute;top:10px;right:10px;z-index:5} /* FIX13: same harvested .orb3d ball as .fs-btn — the old 135deg linear wash + 1.5px white border read as a flat outline circle with a x in it. Applies to #fsClose and, sharing the class, #depthClose — same control, same defect, same treatment. */
 .depth-x:hover{transform:translateY(-2px);filter:brightness(1.15)} /* FIX13: the ball lights on touch, like .fs-btn:hover */
 .depth-x:active{transform:scale(.97)}
 .draft-tag{font-size:17px;letter-spacing:.14em;color:#fff;opacity:.85;white-space:nowrap}
@@ -2064,12 +2066,20 @@ function escTx(t){ return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').r
 /* EYE-VERDICT FIX (2026-11-24): no working-text marker anywhere visible — draftTag renders nothing. */
 function draftTag(g){ return ''; }
 function textPanelFor(g, txt, slot){
-  return '<div class="ib-layer"><div class="ib-layer-body">'
+  /* TT TEXT FORMS (2026-12-08, Shawn's law: the two-thirds board is a
+     TEXT board too): the wide centre seat of a Two-Thirds board renders
+     its words STRUCTURED — headline (the board's script title) +
+     sub-headline + bullets, or headline + flowing writing with a rule
+     line underneath — built by window.ufStructuredHTML in the UF seam.
+     Every other seat renders exactly as it always has. */
+  var ttWide = (slot === 'C' && (g.layout === 'tt-left' || g.layout === 'tt-right') && typeof window.ufStructuredHTML === 'function');
+  var content = ttWide ? '<div class="ib-content">' + window.ufStructuredHTML(txt) + '</div>' : '<p>' + txt + '</p>';
+  return '<div class="ib-layer"><div class="ib-layer-body' + (ttWide ? ' ib-structured' : '') + '">'
     + '<button class="swap-btn tool-btn" type="button" data-slot="' + slot + '" aria-label="Member tools — change this slot"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5 5l1.8 1.8M17.2 17.2L19 19M19 5l-1.8 1.8M6.8 17.2L5 19"/></svg></button>'
     + '<button class="add-btn" type="button" data-slot="' + slot + '">+ Behind</button>'
     + '<button class="fs-btn" type="button" aria-label="View full screen"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>'
     + '<div class="b-script">' + g.t + draftTag(g) + '</div>'
-    + '<p>' + txt + '</p>'
+    + content
     + '<button type="button" class="ib-n ib-n--small" aria-label="Go in — the full presentation behind this board"><img src="' + EMBED.ball + '" alt="The red N" /></button>'
     + '</div></div>';
 }
@@ -2465,6 +2475,7 @@ daybarEl().addEventListener('mouseleave', function(){ scheduleFold(); });
 
 <div id="swapPop" class="innov-pop" hidden>
   <div class="innov-pop-card">
+    <button class="depth-x pop-x" id="swapX" type="button" aria-label="Close">×</button>
     <div class="b-script" id="swapTitle">Swap this slot</div>
     <p id="swapHint">Change what this slot shows. Nothing leaves the page.</p>
     <div class="innov-row" id="swapImgRow"><label>Upload an image<input type="file" id="swapFile" accept="image/*" /></label><label>Or choose from our library<select id="swapLib"></select></label><p class="lib-note">Our library — the images in this presentation. Uploads stay on your device; there is no server backend in this static build.</p></div>
@@ -2475,6 +2486,7 @@ daybarEl().addEventListener('mouseleave', function(){ scheduleFold(); });
 </div>
 <div id="textPop" class="innov-pop" hidden>
   <div class="innov-pop-card">
+    <button class="depth-x pop-x" id="textX" type="button" aria-label="Close">×</button>
     <div class="b-script">Change this text</div>
     <p>Edit it, paste text in, or dictate — type, or use your device's voice typing. If it is longer than one screen, the rest goes behind — tap the red N to go in to it.</p>
     <div class="innov-row"><label>Text<textarea id="textEdit" rows="6"></textarea></label></div>
@@ -2788,6 +2800,7 @@ document.getElementById('textSave').addEventListener('click', function(){
   closeTextEditor();
 });
 document.getElementById('textCancel').addEventListener('click', closeTextEditor);
+document.getElementById('textX').addEventListener('click', closeTextEditor);
 document.getElementById('textPop').addEventListener('click', function(e){ if (e.target === this) closeTextEditor(); });
 /* OVERFLOW-BEHIND (TEXT SWAP + fit-perfect law, Shawn ~12:52 MST): if a
    board's text is ever longer than what fits on the first screen, the
@@ -2821,6 +2834,18 @@ function fitPanels(){
     if (!host || host.hidden) return;
     var body = host.querySelector('.ib-layer-body');
     if (!body) return;
+    /* TT TEXT FORMS (2026-12-08): a structured two-thirds text panel
+       fits by its own structure-aware pass in the UF seam — the plain
+       <p> truncation below would wreck its sub-headline and bullets.
+       The overflow contract is identical: what does not fit goes
+       behind the N, whole. */
+    if (body.classList.contains('ib-structured')){
+      var skey = current + '-' + slot;
+      var sfull = RUNTIME_TXT[skey];
+      if (sfull === undefined) sfull = slot === 'B' ? GROUPS[current].b : GROUPS[current].a;
+      if (window.ufFitStructured && sfull !== undefined && sfull !== null) window.ufFitStructured(body, sfull, skey, slot);
+      return;
+    }
     var p = body.querySelector('p');
     if (!p) return;
     var key = current + '-' + slot;
@@ -2979,6 +3004,7 @@ if (!window.__fix6FitListeners){
   if (__fix6Bar) __fix6Bar.addEventListener('transitionend', function(e){ if (e && e.propertyName === 'max-height' && typeof fitPanels === 'function') fitPanels(); });
 }
 document.getElementById('swapClose').addEventListener('click', closeSwap);
+document.getElementById('swapX').addEventListener('click', closeSwap);
 document.getElementById('swapPop').addEventListener('click', function(e){ if (e.target === this) closeSwap(); });
 /* Depth: the N is the end — tap it and go in. Layer 0 is the built-in
    Naya-note presentation; the user's own layers stack further behind. */
@@ -3576,7 +3602,23 @@ current = 0; renderSlide(); show('cover');
   document.getElementById('fsClose').addEventListener('click', closeFS);
   ov.addEventListener('click', function(e){ if (e.target === ov) closeFS(); });
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !ov.hidden) closeFS(); });
+  /* FIX-ROUND-1 (2026-12-08, verdict item 8): the walk's navigation-law
+     capture handler — registered on DOMContentLoaded, AFTER this module's
+     parse-time seat — matches a board tap and fires btnForward before this
+     module's bubble listener can run, so a tap on the fullscreen button
+     walked one frame instead of opening the view (proven by tracer:
+     btnForward.click() called from the nav handler, fsView still hidden).
+     The button's tap is claimed HERE, in capture, ahead of every advance
+     path, and routed to the module's own open logic (fsTap); the bubble
+     registration below stays for any path capture does not reach. */
   document.addEventListener('click', function(e){
+    var b0 = e.target && e.target.closest ? e.target.closest('.fs-btn') : null;
+    if (!b0) return;
+    e.stopImmediatePropagation(); e.stopPropagation();
+    fsTap(e);
+  }, true);
+  document.addEventListener('click', fsTap);
+  function fsTap(e){
     var btn = e.target && e.target.closest ? e.target.closest('.fs-btn') : null;
     if (!btn) return;
     var title = '', kind = '', payload = '';
@@ -3641,7 +3683,7 @@ current = 0; renderSlide(); show('cover');
     var srcLayer = layer || null;
     if (!srcLayer){ var tc2 = document.getElementById('slideTextCenter'); if (tc2 && !tc2.hidden){ srcLayer = tc2.querySelector('.ib-layer'); } }
     openFS(kind, title, payload, srcLayer);
-  });
+  }
 })();
 </script>
 
@@ -5001,6 +5043,26 @@ document.addEventListener('DOMContentLoaded', function(){
 #slideMain.arr-tt-right #slideBoardsB{display:none!important}
 #slideMain.arr-full #slideBoardsA,#slideMain.arr-full #slideBoardsB{display:none!important}
 #slideMain.arr-full .pm-art{flex:1 1 auto}
+/* TT GEOMETRY (2026-12-08): the wide seat truly takes two-thirds —
+   the centre flexes 2 against the standing third's 1. Before this the
+   arrangement only hid the far third and the two standing boards
+   split the stage 50/50, so a "two-thirds" board was a half board.
+   Desktop stage only: on the phone the boards stack full-width, as
+   they always have. */
+@media (min-width:901px){
+  #slideMain.arr-tt-left .pm-art, #slideMain.arr-tt-right .pm-art{flex:2 1 0}
+}
+/* TT TEXT FORMS (2026-12-08) — Shawn's law: the two-thirds board is a
+   text board: the board's script title is the headline; under it a
+   gold sub-headline and three or four bullets, or flowing writing
+   with a line underneath. Same Cormorant family, same pearl ink, the
+   family's deep gold — nothing new invented. */
+.ib-structured .ib-content{width:100%;max-width:660px}
+.ib-structured .ib-sub{font-family:'Cormorant Garamond',serif;font-weight:600;font-style:italic;font-size:clamp(23px,2.7vw,30px);line-height:1.3;color:#E8C97A;margin:4px 0 6px;text-shadow:0 1px 0 #000,0 0 14px rgba(232,201,122,.25)}
+.ib-structured ul.ib-bullets{list-style:none;margin:10px 0 0;padding:0;display:inline-block;text-align:left}
+.ib-structured ul.ib-bullets li{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(20px,2.3vw,26px);line-height:1.45;color:#f4efe3;position:relative;padding-left:28px;margin:8px 0;text-shadow:0 1px 0 #000,0 0 12px rgba(255,250,235,.22)}
+.ib-structured ul.ib-bullets li::before{content:'\2022';position:absolute;left:6px;color:#E8C97A}
+.ib-structured .ib-rule{width:46%;height:2px;border-radius:2px;margin:20px auto 2px;background:linear-gradient(90deg,rgba(232,201,122,0),#E8C97A,rgba(232,201,122,0))}
 .clone-presenter-dot{margin-right:8px}
 .pm-cover-text{position:relative}
 .slide-boards{position:relative}
@@ -5262,7 +5324,7 @@ body:not(.member-signed-in) .clone-tool{display:none!important}
 'use strict';
 var KEY = 'naya-page-clone-v1';
 var DEPTH_KEY = 'naya-innovations-fix2-v1';
-var store = { alias:'NAYA', mode:'owner', mark:'logo', markImg:'', added:[], seeded:false, deleted:{}, coverHidden:[], ann:{}, ops:[] };
+var store = { alias:'NAYA', mark:'logo', markImg:'', added:[], seeded:false, deleted:{}, coverHidden:[], ann:{}, ops:[] };
 try{
   var raw = localStorage.getItem(KEY);
   if (raw){ var p = JSON.parse(raw); if (p && typeof p === 'object'){ for (var k in store){ if (p[k] !== undefined) store[k] = p[k]; } } }
@@ -5309,7 +5371,7 @@ function opStored(id){
 }
 
 var MASTERS = [
-{ t:'The Thirds Board', img:14, layout:'thirds',
+{ t:'The Thirds Board', img:14, layout:'thirds', serves:'Intel Today, Daily Intelligence Reports, Add a Story, Add a Page, Skills, About',
   a:"Every page in this system is built from boards, and the Thirds board is the first of the four: three boards standing together on one screen \u2014 words, a picture, words \u2014 each one a third of the stage. The stage never scrolls. It holds one screen at a time, filled to the fold.",
   b:"This is the arrangement the Story itself walks in, board after board. The middle can carry a picture or carry words \u2014 the frame never changes, only what stands inside it. Tap a board to go in. Tap the arrow to click over.",
   d:["The Thirds board: one screen holding three boards side by side, each a third of the stage, inside the one frame that never changes.",
@@ -5318,7 +5380,7 @@ var MASTERS = [
      "Stand three boards in a row. A third takes a tall picture, nine by sixteen; words sit centred, with the N beneath them.",
      "You get pages that feel calm and certain \u2014 everything visible at once, nothing hiding below a fold you have to chase.",
      "The Story of Naya itself: chapter after chapter of Thirds \u2014 words, the framed picture, words \u2014 the whole book walked one screen at a time."] },
-{ t:'Two-Thirds Left', img:0, img2:2, layout:'tt-left',
+{ t:'Two-Thirds Left', img:0, img2:2, layout:'tt-left', serves:'Intel Today, Daily Intelligence Reports, Add a Story, Add a Page, Skills, About',
   a:"Two-Thirds Left gives the wide two-thirds of the stage to the centre board and keeps a narrow third standing at its right hand. The wide board carries the main thing \u2014 the long text, the film, the board that needs room to breathe \u2014 and the narrow board supports it.",
   b:"The narrow board on the right: a portrait, a note, a single strong picture in nine by sixteen. It does not compete with the wide board \u2014 it completes it, the way a caption completes a photograph.",
   d:["Two-Thirds Left: a wide board across the left two-thirds of the stage, a narrow board in the right third \u2014 one screen, no scroll.",
@@ -5327,7 +5389,7 @@ var MASTERS = [
      "Give the centre board the wide seat \u2014 it takes sixteen by nine \u2014 and stand one board in the right third. The left third steps away.",
      "You get emphasis without clutter: one main thing, clearly main, and one supporting thing, clearly beside it.",
      "A lesson with a film in the wide seat and the teacher's portrait standing narrow beside it \u2014 the film leads, the face reassures."] },
-{ t:'Two-Thirds Right', img:5, layout:'tt-right',
+{ t:'Two-Thirds Right', img:5, layout:'tt-right', serves:'Intel Today, Daily Intelligence Reports, Add a Story, Add a Page, Skills, About',
   a:"The narrow third stands on the left in this arrangement \u2014 a caption, a note, the short word that introduces what matters.",
   b:"Two-Thirds Right is the mirror of its brother: the wide board takes the right two-thirds of the stage and the narrow board stands at its left hand. The same stage, the same frame \u2014 the show simply stands the other way, and a page that alternates the two never feels repetitive.",
   d:["Two-Thirds Right: a narrow board in the left third, a wide board across the right two-thirds \u2014 the mirror of Two-Thirds Left.",
@@ -5336,7 +5398,7 @@ var MASTERS = [
      "Stand one board in the left third and give the centre board the wide seat on the right. The right-hand third steps away.",
      "You get rhythm: a page of boards that alternates like a conversation instead of marching in one straight line.",
      "A product standing wide on the right, its price and promise in the narrow third at its left \u2014 the eye lands on the words, then the thing."] },
-{ t:'The Full Board', img:1, img2:3, layout:'full',
+{ t:'The Full Board', img:1, img2:3, layout:'full', serves:'Intel Today, Daily Intelligence Reports, Add a Story, Add a Page, Skills, About',
   a:"The Full Board gives the whole stage to one board. One picture, one film, or one piece of writing standing alone inside the frame, with nothing beside it and nothing competing. This is the blanket statement \u2014 the cover, the declaration, the moment a page says one thing and says it completely.",
   b:"Full Boards stand back to back where a page is all one voice: Intel Today and the Daily Reports are built this way, one full board of text after another, the way a letter is written \u2014 each screen whole, each thought complete before the next.",
   d:["The Full Board: one board across the entire stage \u2014 a third, two-thirds and a third given to a single thing.",
@@ -5356,7 +5418,7 @@ var MASTERS = [
      "This very page: the Story's own boards, then the four masters, then this board \u2014 and the next board in the walk can be yours."] }
 ];
 function starterChapter(layout){
-  return { t:'New Board', img:13, layout:layout,
+  return { t:'New Board', img:13, layout:layout, serves:'Intel Today, Daily Intelligence Reports, Add a Story, Add a Page, Skills, About',
     a:"A new board, added to your page. It stands here ready \u2014 tap the little toolbar on the board and make it yours: an image, a video, or your own words.",
     b:"Boards are added one at a time, right where you stand in the walk, in any of the four arrangements. There is no limit \u2014 a page grows the way a document grows, board after board.",
     d:["A board added by the plus, in the arrangement you chose, at the place you chose.",
@@ -5367,7 +5429,7 @@ function starterChapter(layout){
        "This board itself: added by a tap on the plus, like every board you will add after it."] };
 }
 function chapterStarter(){
-  return { t:'New Chapter', img:13, layout:'full', announce:announceStarter(),
+  return { t:'New Chapter', img:13, layout:'full', serves:'Add a Story, Add a Page, Intel Today, Daily Intelligence Reports, Skills, About', announce:announceStarter(),
     a:"A new chapter starts here \u2014 a titled part of the whole, holding the blocks that belong to it. Tap the little toolbar on the board and write it into yours: every change is kept the moment you make it.",
     b:"Chapters are how the walk stays a journey: the reader always knows where they are, what this part is, and that the next part opens exactly where this one closes.",
     d:["The Chapter Board: a titled part of the whole, standing on its own screen, holding the blocks that belong to it.",
@@ -5390,7 +5452,7 @@ function announceStarter(){
     nutshell:'In a nutshell: a little preview of what this chapter is about \u2014 write yours here, in one or two plain sentences.' };
 }
 function textStarter(){
-  return { t:'New Block', img:13, layout:'full',
+  return { t:'New Block', img:13, layout:'full', serves:'Intel Today, Daily Intelligence Reports, Add a Story, Add a Page, Skills, About',
     a:"Structured demo content \u2014 this is what a fresh block arrives wearing. Edit it into yours: tap the little toolbar, choose text, image, or video. Every change is kept the moment you make it.",
     b:"Words are one of the three things a cell can hold \u2014 and the text board is the cell given wholly to them: no picture competing, no film waiting, just the words standing at their full size.",
     d:["The Text Board: one board given wholly to words \u2014 the library\u2019s word block, wearing its starter words until you write your own.",
@@ -5497,10 +5559,10 @@ barForSlide = function(){ setBar(GROUPS[current].t, profileHTML(), markHTML()); 
 /* ---- THE OWNER EDIT LAYER, rebuilt on the Naya Code (Shawn's corrected
    spec, 2026-12-07 10:18–10:43 MST). The toolbar lives ON EACH BOARD —
    one small tool ball in the board's top-left corner, cover boards
-   included — and shows only to the owner: ownership is read through the
-   base's own member gate (store.mode -> NayaMember.setSignedIn ->
-   body.member-signed-in), and the seam's CSS hides every tool from any
-   other viewer. The dropdown is the Hub's sidebar row (jewel ball with
+   included — and seats only for the owner: ownership is resolved
+   structurally (see TWO MODES below — the member session's citizen
+   against this page's stamped owner), and a viewer's DOM never carries
+   a tool at all: the editing nodes are removed, not hidden. The dropdown is the Hub's sidebar row (jewel ball with
    a flowing icon, the label, its own colour light, shimmer, and the
    Code Set's slow running light around the edge). Its items say exactly
    four things — Edit text · Add image · Add video · Add audio (the
@@ -5552,10 +5614,55 @@ if (typeof showEnd === 'function'){
 var _show = show;
 show = function(name){ _show(name); syncChrome(); };
 
-/* ---- owner mode rides the base's own member gate ---- */
-function applyMode(){
-  if (window.NayaMember) NayaMember.setSignedIn(store.mode === 'owner');
+/* ---- TWO MODES, STRUCTURAL (Shawn's ruling, 2026-12-08 ~09:40; FIX-ROUND-1
+   closes verdict item 7) ----
+   Viewer mode = the view only, NO editing affordances. Owner mode = only
+   the owner edits. The split is structural, never a hidden button:
+   - PAGE OWNER is data in the file, stamped at clone/creation time with
+     the creating citizen's id. This master is Naya's own template, so its
+     owner seat carries her alias; every clone re-stamps it for its citizen.
+   - The current citizen comes from the MEMBER SESSION — window.NayaMember,
+     the base's own hook (a host session may provide NayaMember.citizen();
+     the static seat is the 'naya-member-session' record) — NEVER from this
+     page's own store. The old store.mode flag (default 'owner', set from
+     itself) is gone: a fresh visitor is no longer the owner by default.
+   - Session citizen == page owner -> OWNER. Anyone else — a different
+     citizen, or no session at all — lands in VIEWER, by default, with no
+     storage hand-editing.
+   - In VIEWER mode the editing nodes are REMOVED from the DOM — the plus,
+     the panel, the file input, the per-board tool balls, menus, editors
+     and delete controls — not display:none. The view (walk, click in /
+     click over, pictures, text, audio playback) works whole. */
+var PAGE_OWNER = 'NAYA';
+window.PAGE_OWNER = PAGE_OWNER;
+try{ document.documentElement.setAttribute('data-page-owner', PAGE_OWNER); }catch(e){}
+var SESSION_KEY = 'naya-member-session';
+function sessionCitizen(){
+  try{ if (window.NayaMember && typeof NayaMember.citizen === 'function'){ var c = NayaMember.citizen(); if (c) return String(c); } }catch(e){}
+  try{ var s = localStorage.getItem(SESSION_KEY); if (s){ var o = JSON.parse(s); if (o && o.citizen) return String(o.citizen); } }catch(e){}
+  return null;
 }
+function isPageOwner(){ var c = sessionCitizen(); return !!c && c === PAGE_OWNER; }
+var modeOwner = false;
+var EDIT_SEL = '.clone-plus,.clone-panel,.clone-filehide,.clone-tool,.clone-menu,.clone-editwrap,.clone-editfull,.pc-remove,.tool-btn,.add-btn,.third-tool,#swapFile,#swapUrl,input[type="file"][accept="audio/*"]';
+function stripEditingNodes(){
+  if (modeOwner) return;
+  closeMenu();
+  document.querySelectorAll(EDIT_SEL).forEach(function(n){ n.remove(); });
+}
+function applyMode(){
+  modeOwner = isPageOwner();
+  if (window.NayaMember) NayaMember.setSignedIn(modeOwner);
+  document.body.classList.toggle('page-owner', modeOwner);
+  document.body.classList.toggle('page-viewer', !modeOwner);
+  if (!modeOwner) stripEditingNodes();
+  return modeOwner;
+}
+window.refreshPageMode = applyMode;
+/* async seats are stripped on arrival too: in viewer mode an editing node
+   never stands, however it was seated (late renders, audio decks). */
+new MutationObserver(function(){ stripEditingNodes(); })
+  .observe(document.documentElement, { childList:true, subtree:true });
 /* the base's flat pop-up panels are deleted as a concept */
 window.openTextEditor = function(){};
 
@@ -5688,6 +5795,7 @@ function placeMenu(m, anchor){
   m.style.top = top + 'px';
 }
 function attachTools(){
+  if (!modeOwner) return; /* viewer mode: the tool balls are never seated */
   currentTargets().forEach(function(t){
     if (t.host.querySelector(':scope > .clone-tool')) return;
     var b = document.createElement('button');
@@ -5716,6 +5824,13 @@ function attachTools(){
          the plus. Delete this board is NOT here either — delete
          lives on the plus (the board-level flow) alone. */
       m.addEventListener('click', function(ev){ ev.stopPropagation(); });
+      /* THE X LAW (FIX-ROUND-1, verdict item 8): the family's own .clone-x —
+         the same button openPanel appends — seated in the menu: visible,
+         closes the menu and changes nothing. */
+      var mx = document.createElement('button');
+      mx.type = 'button'; mx.className = 'clone-x'; mx.setAttribute('aria-label','Close — change nothing'); mx.innerHTML = '&times;';
+      mx.addEventListener('click', function(ev){ ev.stopPropagation(); closeMenu(); });
+      m.appendChild(mx);
       stage.appendChild(m);
       openMenuEl = m; openMenuFor = t;
       placeMenu(m, b);
@@ -5916,7 +6031,13 @@ function makeEditor(initial, ariaLabel, onSave, onCancel){
   cn.innerHTML = '<span class="ball"><span class="marbleflow"></span>' + SVG.del + '</span><span class="lbl">Cancel</span>';
   cn.setAttribute('aria-label','Cancel — change nothing');
   cn.addEventListener('click', function(ev){ ev.stopPropagation(); if (onCancel) onCancel(); });
-  wrap.appendChild(ta); wrap.appendChild(sv); wrap.appendChild(cn);
+  /* THE X LAW (FIX-ROUND-1, verdict item 8): the family's own .clone-x,
+     seated in the editor — closes it cleanly and changes nothing, exactly
+     as Cancel does (Save/Cancel behaviour untouched). */
+  var x = document.createElement('button');
+  x.type = 'button'; x.className = 'clone-x'; x.setAttribute('aria-label','Close — change nothing'); x.innerHTML = '&times;';
+  x.addEventListener('click', function(ev){ ev.stopPropagation(); if (onCancel) onCancel(); });
+  wrap.appendChild(ta); wrap.appendChild(sv); wrap.appendChild(cn); wrap.appendChild(x);
   return { wrap: wrap, ta: ta, sv: sv, cn: cn };
 }
 /* PHASE1 FIX (2026-12-07) — an editor's Save must be reachable where it
@@ -5926,6 +6047,42 @@ function makeEditor(initial, ariaLabel, onSave, onCancel){
    that band and the save silently never happens. Once the editor is
    seated, the deck's own scroll box brings its Save row into view —
    the same scroll a citizen's thumb would make, done by the machine. */
+/* FIX-ROUND-2 (verdict item 8) — the editor's X must stand where a tap can
+   reach it. At desktop widths the deck's scroll box centres the Save row and
+   pushes the editor's top under the day bar / above the deck's clip edge, so
+   the X (top:10 of the wrap) sat in the clipped strip and no tap landed on
+   it. After the scroll settles, seat the X inside the wrap's VISIBLE rect:
+   the intersection of every clipping ancestor, floored at the day bar's
+   bottom. The header furniture is never moved or restyled; at phone widths
+   the visible top is the wrap's own top and the X keeps its 10px seat. */
+function seatEditorX(ed){
+  if (!ed || !ed.wrap) return;
+  var x = ed.wrap.querySelector('.clone-x');
+  if (!x) return;
+  var wr = ed.wrap.getBoundingClientRect();
+  if (!wr.width && !wr.height) return;
+  var top = 8, bottom = window.innerHeight;
+  var n = ed.wrap.parentElement;
+  while (n && n !== document.body){
+    var cs = getComputedStyle(n);
+    if (/(hidden|auto|scroll|clip)/.test(cs.overflowY || '')){
+      var r = n.getBoundingClientRect();
+      if (r.top > top) top = r.top;
+      if (r.bottom > 0 && r.bottom < bottom) bottom = r.bottom;
+    }
+    n = n.parentElement;
+  }
+  var db = document.querySelector('.daybar');
+  if (db){
+    var dr = db.getBoundingClientRect();
+    if (dr.height && dr.bottom > top && dr.top < bottom) top = dr.bottom;
+  }
+  var want = top + 8 - wr.top;
+  var maxTop = bottom - 8 - 44 - wr.top;
+  if (want < 10) want = 10;
+  if (maxTop >= 10 && want > maxTop) want = maxTop;
+  x.style.top = want + 'px';
+}
 function bringSaveIntoView(ed){
   if (!ed || !ed.sv || !ed.sv.scrollIntoView) return;
   /* remember where every scroll box stood BEFORE the editor opened, so
@@ -5943,6 +6100,8 @@ function bringSaveIntoView(ed){
     if (se) ed._scrolls.push([se, se.scrollTop]);
   }
   setTimeout(function(){ try{ ed.sv.scrollIntoView({ block:'center', inline:'nearest' }); }catch(e){} }, 60);
+  setTimeout(function(){ try{ seatEditorX(ed); }catch(e){} }, 200);
+  setTimeout(function(){ try{ seatEditorX(ed); }catch(e){} }, 500);
 }
 function restoreScrolls(ed){
   if (!ed || !ed._scrolls) return;
@@ -6197,6 +6356,13 @@ plus.addEventListener('click', function(){
         rowHTML('image', FLOW.magenta, SVG.img, 'Image board') +
         rowHTML('video', FLOW.cyan, SVG.vid, 'Video board') +
         '<div style="height:8px"></div>' + rowHTML('delete', FLOW.red, SVG.del, 'Delete this board'));
+      /* SERVES-PAGES MAPPING (lock-in census, REPORT-SMART-BLOCK-LIBRARY-LOCKIN
+         §2): every library row names the pages it serves, stamped in the file
+         itself — the test "name the page it serves, or it is cut" runs
+         against these stamps, not against a report. */
+      var SERVES = { thirds: 'Intel Today, Daily Intelligence Reports, Add a Story, Add a Page, Skills, About', 'tt-left': 'Intel Today, Daily Intelligence Reports, Add a Story, Add a Page, Skills, About', 'tt-right': 'Intel Today, Daily Intelligence Reports, Add a Story, Add a Page, Skills, About', full: 'Intel Today, Daily Intelligence Reports, Add a Story, Add a Page, Skills, About',
+        chapter: 'Add a Story, Add a Page, Intel Today, Daily Intelligence Reports, Skills, About', text: 'Intel Today, Daily Intelligence Reports, Add a Story, Add a Page, Skills, About', image: 'Intel Today, Daily Intelligence Reports, Add a Story, Add a Page, Skills, About', video: 'Intel Today, Daily Intelligence Reports, Add a Story, Add a Page, Skills, About' };
+      Object.keys(SERVES).forEach(function(a){ var r = panel.querySelector('[data-act="' + a + '"]'); if (r) r.setAttribute('data-serves', SERVES[a]); });
       panel.querySelector('[data-act="delete"]').addEventListener('click', function(){ askDelete({ kind:'slide' }); });
       ['thirds','tt-left','tt-right','full'].forEach(function(layout){
         panel.querySelector('[data-act="' + layout + '"]').addEventListener('click', function(){ createBoard(layout, addPos); });
@@ -6440,11 +6606,89 @@ syncChrome();
     }
   }
   function ufSyncTotal() { if (typeof TOTAL !== "undefined" && TOTAL !== GROUPS.length) TOTAL = GROUPS.length; } /* ufSyncTotal */
+  /* TT TEXT FORMS (2026-12-08) — the structured renderer for the
+     two-thirds board's wide centre seat, called by textPanelFor.
+     The owner writes in the board's one text box, line by line:
+       line one            -> the sub-headline (gold, under the title)
+       lines starting "•"  -> the bullets (three or four)
+       any other lines     -> flowing writing
+     With no bullet lines the board is the flowing form: the writing
+     as one flowing piece, with the gold rule line underneath it. */
+  window.ufStructuredHTML = function (text) {
+    var lines = String(text == null ? '' : text).split(/\n+/).map(function (s) { return s.trim(); }).filter(function (s) { return s.length; });
+    var hasBullets = lines.some(function (l) { return l.charAt(0) === '\u2022'; });
+    if (!hasBullets) {
+      return '<p>' + escTx(lines.join(' ')) + '</p><div class="ib-rule" aria-hidden="true"></div>';
+    }
+    var out = '', i = 0, first = true;
+    while (i < lines.length && lines[i].charAt(0) !== '\u2022') {
+      if (first) { out += '<p class="ib-sub">' + escTx(lines[i]) + '</p>'; first = false; }
+      else out += '<p>' + escTx(lines[i]) + '</p>';
+      i++;
+    }
+    while (i < lines.length) {
+      if (lines[i].charAt(0) === '\u2022') {
+        out += '<ul class="ib-bullets">';
+        while (i < lines.length && lines[i].charAt(0) === '\u2022') { out += '<li>' + escTx(lines[i].replace(/^\u2022\s*/, '')) + '</li>'; i++; }
+        out += '</ul>';
+      } else { out += '<p>' + escTx(lines[i]) + '</p>'; i++; }
+    }
+    return out;
+  };
+  /* The structured panel's fit pass — the same contract as the base
+     fitPanels: the largest whole piece that fits stands on the board;
+     the rest goes behind the N (CONTINUED / BEHIND), word by word for
+     the flowing form, line by line for the bullets form so a bullet
+     is never cut in half. */
+  window.ufFitStructured = function (body, full, key, slot) {
+    var box = body.querySelector('.ib-content'); if (!box) return;
+    var marker = body.querySelector('.more-behind'); if (marker) marker.remove(); marker = null;
+    function fits() { return body.scrollHeight <= body.clientHeight + 1; }
+    function clearParked() {
+      if (typeof CONTINUED !== 'undefined' && CONTINUED[key] !== undefined) {
+        delete CONTINUED[key];
+        BEHIND[current] = (BEHIND[current] || []).filter(function (L) { return L.cont !== slot; });
+      }
+    }
+    box.innerHTML = window.ufStructuredHTML(full);
+    if (fits()) { clearParked(); return; }
+    var bulleted = String(full).indexOf('\u2022') !== -1;
+    var units = bulleted ? String(full).split(/\n+/).map(function (s) { return s.trim(); }).filter(function (s) { return s.length; })
+                         : String(full).split(/\s+/);
+    var joiner = bulleted ? '\n' : ' ';
+    var lo = 0, hi = units.length, best = 0;
+    while (lo <= hi) {
+      var mid = Math.floor((lo + hi) / 2);
+      box.innerHTML = window.ufStructuredHTML(units.slice(0, mid).join(joiner));
+      if (fits()) { best = mid; lo = mid + 1; } else hi = mid - 1;
+    }
+    if (best < 1) best = 1;
+    var rest = units.slice(best).join(joiner);
+    if (!rest) { box.innerHTML = window.ufStructuredHTML(full); clearParked(); return; }
+    box.innerHTML = window.ufStructuredHTML(units.slice(0, best).join(joiner));
+    marker = document.createElement('button');
+    marker.type = 'button'; marker.className = 'more-behind';
+    marker.textContent = '\u2026 more behind the N \u2192';
+    body.appendChild(marker);
+    if (!fits()) {
+      while (best > 1 && !fits()) { best--; box.innerHTML = window.ufStructuredHTML(units.slice(0, best).join(joiner)); rest = units.slice(best).join(joiner); }
+      if (!rest) { marker.remove(); box.innerHTML = window.ufStructuredHTML(full); clearParked(); return; }
+    }
+    CONTINUED[key] = rest;
+    BEHIND[current] = (BEHIND[current] || []).filter(function (L) { return L.cont !== slot; });
+    BEHIND[current].push({ kind: 'text', text: rest, cont: slot });
+    marker.setAttribute('data-layer', String(depthSteps(current).length + BEHIND[current].length - 1));
+  };
   function ufParityGuard() {
-    if (typeof current === 'undefined' || current % 2 === 0) return;
-    if (GROUPS[current] && GROUPS[current].announce) return; /* the announcement board stands full, as placed */
-    var main = document.getElementById('slideMain');
-    if (main) main.classList.remove('arr-tt-left', 'arr-tt-right', 'arr-full');
+    /* TT FIX (2026-12-08): an arrangement is AUTHOR intent. A board
+       set to Two-Thirds or Full — by the library or by its owner
+       through the plus — stands in that arrangement on EVERY seat of
+       the run. The old guard stripped the arrangement classes on odd
+       seats, which silently un-made the seeded Two-Thirds Left master
+       (it rendered as plain thirds) and every two-thirds board an
+       owner added after an even board. The run's alternating rhythm
+       still governs boards that carry no arrangement of their own:
+       renderSlide itself paints those by parity, untouched. */
   }
   function ufStripPills() { document.querySelectorAll('.more-behind').forEach(function (el) { el.remove(); }); }
   var ufBaked = false;
