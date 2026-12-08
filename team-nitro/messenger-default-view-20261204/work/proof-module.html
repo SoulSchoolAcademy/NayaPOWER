@@ -2580,6 +2580,8 @@ body.hc-connect-off .rail-people{display:none !important}
 </defs></svg><div class="btnset"><div class="lc-app" id="app">
   
   <div class="lc-main">
+  <div class="lc-dayline"><div class="ib-stamp"><span class="live-dot" aria-hidden="true"></span><span class="ib-stamp-date" id="lc-dateline">Monday, December <span class="ib-dtiles" aria-hidden="true"><span class="ib-dtile d7"><span class="ib-dcap"></span><span class="ib-dnum">7</span></span></span>, <span class="ib-dtiles" aria-hidden="true"><span class="ib-dtile d2"><span class="ib-dcap"></span><span class="ib-dnum">2</span></span><span class="ib-dtile d0"><span class="ib-dcap"></span><span class="ib-dnum">0</span></span><span class="ib-dtile d2"><span class="ib-dcap"></span><span class="ib-dnum">2</span></span><span class="ib-dtile d6"><span class="ib-dcap"></span><span class="ib-dnum">6</span></span></span></span><span class="ib-stamp-time" id="lc-clock">6:45 PM</span></div></div>
+
   
 
   <div class="lc-top">
@@ -2593,8 +2595,6 @@ body.hc-connect-off .rail-people{display:none !important}
     <button class="lc-iconbtn" id="btn-contacts" title="Connect with Like Minds" aria-label="Connect with Like Minds — people who match your world, ready to message"><span class="orb sym-orb" style="--s:40px" role="img" aria-label="Active Contacts"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5S13.9 16 14.5 19"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.7c2.3.2 4.3 1.6 5 4.3"/></svg></span></button>
     <button class="lc-iconbtn" id="btn-notif" title="Notifications" aria-label="Notifications — Smart Mail, per person, per list, per conversation"><span class="orb sym-orb" style="--s:40px" role="img" aria-label="Notifications"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5a6 6 0 0 1 12 0c0 4 1.5 5.5 1.5 5.5h-15S6 13.5 6 9.5"/><path d="M10 19a2.2 2.2 0 0 0 4 0"/></svg></span></button>
   </div>
-
-  <div class="lc-dayline"><div class="ib-stamp"><span class="live-dot" aria-hidden="true"></span><span class="ib-stamp-date" id="lc-dateline">Monday, December <span class="ib-dtiles" aria-hidden="true"><span class="ib-dtile d7"><span class="ib-dcap"></span><span class="ib-dnum">7</span></span></span>, <span class="ib-dtiles" aria-hidden="true"><span class="ib-dtile d2"><span class="ib-dcap"></span><span class="ib-dnum">2</span></span><span class="ib-dtile d0"><span class="ib-dcap"></span><span class="ib-dnum">0</span></span><span class="ib-dtile d2"><span class="ib-dcap"></span><span class="ib-dnum">2</span></span><span class="ib-dtile d6"><span class="ib-dcap"></span><span class="ib-dnum">6</span></span></span></span><span class="ib-stamp-time" id="lc-clock">6:45 PM</span></div></div>
 
   <div class="lc-scroll" id="scroll">
    <section class="lc-face on" id="face-dm">
@@ -7198,24 +7198,19 @@ rule (0-2-0) outranked .r51-door's absolute seat (0-1-0) and dropped the door to
     var text = mailPlainText(st);
     var chunks = text.match(/.{1,180}(?:\s|$)/g) || [text];
     var voiceName = null;
-    try { var vs = speechSynthesis.getVoices(); if (vs && vs.length) { var lvLang = (window.__mailLangBCP47 ? window.__mailLangBCP47() : 'en-US'); var mv = vs.filter(function (v) { return v.lang && v.lang.replace(/_/g, '-').toLowerCase().indexOf(lvLang.slice(0, 2).toLowerCase()) === 0; }); voiceName = (mv[0] || vs[0]).name; } } catch (e) {}
+    /* NAYA VOICE STANDARD (2026-12-08): no device TTS voice is resolved here. Playback renders in Naya's voice (default), the owner's own recording, or an upload — through window.NayaBoardVoice. */ voiceName = null;
     return { chunks: chunks.map(function (c) { return c.trim(); }).filter(Boolean), voiceName: voiceName, lang: (window.__mailLangBCP47 ? window.__mailLangBCP47() : 'en-US'), langCode: (window.__mailLangCode ? window.__mailLangCode() : 'en'), words: (window.__mailLV ? window.__mailLV.wordTimings(text) : []), reveal: 'word-write-out-v1 (timers from the pre-rendered word set)', eliteSeam: 'NayaSpeechEngine.synthesize({text, lang}) -> {audio, wordTimings} — server-side, awaiting Shawn gate',
-             engine: 'speechSynthesis (face-side seat) — Naya-voice render service is infra, not done',
+             engine: 'NayaVoice (settled standard) — Naya render service not connected in this proof build',
              prerenderMs: Math.round(((window.performance && performance.now) ? performance.now() : Date.now()) - t0) };
   }
   function playVoice(saved) {
-    var t0 = (window.performance && performance.now) ? performance.now() : Date.now();
-    var first = null;
-    (saved.voice.chunks || []).forEach(function (c, i) {
-      var u = new SpeechSynthesisUtterance(c);
-      u.lang = (saved.voice && saved.voice.lang) || (window.__mailLangBCP47 ? window.__mailLangBCP47() : 'en-US');
-      try { var pvs = speechSynthesis.getVoices() || []; var pv = pvs.filter(function (v) { return v.lang && v.lang.replace(/_/g, '-').toLowerCase().indexOf(u.lang.slice(0, 2).toLowerCase()) === 0; }); if (pv.length) u.voice = pv[0]; } catch (e) {}
-      if (i === 0 && window.__mailLV && window.__mailLV.beginReveal) window.__mailLV.beginReveal(saved);
-      if (i === 0) first = ((window.performance && performance.now) ? performance.now() : Date.now()) - t0;
-      try { speechSynthesis.speak(u); } catch (e) {}
-    });
-    saved.voice.timeToFirstSpeechMs = first;
-    return first;
+    /* NAYA VOICE STANDARD (2026-12-08): mail plays through Naya's
+       voice (default), the owner's own recording, or an upload —
+       never the device robotic TTS. The render service is not
+       connected in this proof build; the engine says so inside
+       the board, plainly, and never falls back to a robot. */
+    if (window.NayaBoardVoice) return window.NayaBoardVoice.playMail(saved);
+    return null;
   }
 
   /* ── Rendering ── */
@@ -7237,7 +7232,7 @@ rule (0-2-0) outranked .r51-door's absolute seat (0-1-0) and dropped the door to
         '<p class="mail-text" contenteditable="true" data-text="' + b.id + '">' + esc(b.text) + '</p>' +
         '<div class="mail-blockbar"><button type="button" class="hz-btn mail-mini" data-act="bullet" data-id="' + b.id + '">Bullet: ' + (b.bullet ? 'on' : 'off') + '</button>' +
         '<button type="button" class="hz-btn mail-mini" data-act="mic" data-id="' + b.id + '">Dictate</button>' +
-        '<button type="button" class="hz-btn mail-mini" data-act="read" data-id="' + b.id + '">Read back</button>' +
+        '<button type="button" class="hz-btn mail-mini" data-act="read" data-id="' + b.id + '">Play</button>' +
         '<button type="button" class="hz-btn mail-mini" data-act="save" data-id="' + b.id + '">Save block</button></div>' + ctl + '</div>';
     }
     if (b.type === 'chapter') {
@@ -7246,7 +7241,7 @@ rule (0-2-0) outranked .r51-door's absolute seat (0-1-0) and dropped the door to
         return '<div class="elevated-card mail-line" data-line="' + b.id + ':' + i + '" style="--ec:' + lc.hex + ';--ecg:rgba(' + rgbOf(lc.hex) + ',.72)">' + jewel(lc) +
           '<p class="mail-text" contenteditable="true" data-cline="' + b.id + ':' + i + '">' + esc(ln.text) + '</p>' +
           '<div class="mail-blockbar"><button type="button" class="hz-btn mail-mini" data-act="mic" data-id="' + b.id + ':' + i + '">Dictate</button>' +
-          '<button type="button" class="hz-btn mail-mini" data-act="read" data-id="' + b.id + ':' + i + '">Read back</button>' +
+          '<button type="button" class="hz-btn mail-mini" data-act="read" data-id="' + b.id + ':' + i + '">Play</button>' +
           '<button type="button" class="hz-btn mail-mini" data-act="save" data-id="' + b.id + ':' + i + '">Save block</button></div></div>';
       }).join('');
       return '<div class="mail-chapter' + (b.framed === false ? ' mail-unframed' : '') + '" data-block="' + b.id + '" style="--lc:' + c.self.hex + '">' +
@@ -7349,6 +7344,10 @@ rule (0-2-0) outranked .r51-door's absolute seat (0-1-0) and dropped the door to
     var colours = assignColours(); state = save;
     var html = '<article class="mail-landed-board">' +
       '<div class="mail-date" data-mail-date="1">' + mailStampHTML(new Date(saved.ts || Date.now())) + '</div>' +
+      '<div class="board-voice mail-boardvoice"><button type="button" class="bv-btn bv-play" id="mailPlayBtn" aria-label="Play this mail aloud — in Naya&rsquo;s voice">&#9654; Play</button>' +
+      '<button type="button" class="bv-btn bv-stop" id="mailStopBtn" aria-label="Stop playback" disabled>&#9632; Stop</button>' +
+      '<label class="bv-src">Voice <select id="mailVoiceSrc" aria-label="Voice for playback — Naya&rsquo;s voice by default, or your own recording or upload"><option value="naya">Naya&rsquo;s voice</option><option value="recording">My recording</option><option value="upload">My upload</option></select></label>' +
+      '<span class="bv-status" role="status"></span></div>' +
       '<h2 class="mail-landed-title">' + esc(saved.headline) + '</h2>' +
       '<div class="mail-subhead-onboard">' + esc(saved.subheadline) + '</div>';
     saved.blocks.forEach(function (b) {
@@ -7369,7 +7368,7 @@ rule (0-2-0) outranked .r51-door's absolute seat (0-1-0) and dropped the door to
     if (!sigLinksHtml && saved.signature.link) sigLinksHtml += '<div class="mail-sig-link">' + esc(saved.signature.link) + '</div>';
     html += '<div class="mail-signature"><div class="mail-sig-name">' + esc(saved.signature.name) + '</div><div class="mail-sig-motto">' + esc(saved.signature.motto) + '</div>' + sigLinksHtml +
       (saved.id ? '<div class="mail-sig-id">' + esc(saved.id) + '</div>' : '') + '</div>' +
-      '<button type="button" class="hz-btn" id="mailPlayBtn">Play mail aloud</button></article>';
+      '</article>';
     landedEl.innerHTML = html;
     /* FIX R1 D4: landed chapter heads fold/unfold their bodies on tap. */
     landedEl.querySelectorAll('[data-landed-toggle]').forEach(function (head) {
@@ -7379,7 +7378,11 @@ rule (0-2-0) outranked .r51-door's absolute seat (0-1-0) and dropped the door to
       });
     });
     var pb = document.getElementById('mailPlayBtn');
-    if (pb) pb.addEventListener('click', function () { var ms = playVoice(saved); confirm('Playing your mail aloud.'); });
+    if (pb) pb.addEventListener('click', function () { var ok = playVoice(saved); if (ok) confirm('Playing your mail aloud — in Naya\'s voice.'); });
+    var sb2 = document.getElementById('mailStopBtn');
+    if (sb2) sb2.addEventListener('click', function () { if (window.NayaBoardVoice) window.NayaBoardVoice.stop(); });
+    var vs2 = document.getElementById('mailVoiceSrc');
+    if (vs2 && window.NayaBoardVoice) { vs2.value = window.NayaBoardVoice.source(); vs2.addEventListener('change', function () { window.NayaBoardVoice.setSource(vs2.value); }); }
     window.__mailSaved = saved;
     return saved;
   }
@@ -7525,7 +7528,7 @@ rule (0-2-0) outranked .r51-door's absolute seat (0-1-0) and dropped the door to
         var getT = function () { return li > -1 ? blk.lines[li].text : blk.text; };
         var setT = function (v) { if (li > -1) blk.lines[li].text = v; else blk.text = v; renderComposer(); autosave(); };
         if (act === 'mic') { startDictation(id, getT, setT, btn); }
-        if (act === 'read') { try { (function () { var ru = new SpeechSynthesisUtterance(getT() || ''); ru.lang = (window.__mailLangBCP47 ? window.__mailLangBCP47() : 'en-US'); speechSynthesis.speak(ru); })(); } catch (err) {} }
+        if (act === 'read') { if (window.NayaBoardVoice) window.NayaBoardVoice.playText(getT() || '', btn); }
         if (act === 'save') { var was = !!activeRec[id]; stopDictation(id); autosave(); confirm('Block saved. Dictation for this block ' + (was ? 'was running and is now STOPPED.' : 'was not running.')); }
       }
     });
@@ -7906,7 +7909,7 @@ try{ var dmap=JSON.parse(localStorage.getItem('ua-demo-vid-v1')||'{}'); var dall
     menu.style.display='block';
     var r=blk.getBoundingClientRect(), mw=menu.offsetWidth||252;
     var left=Math.min(Math.max(8, r.right-mw-8), window.innerWidth-mw-8);
-    var top=r.top+8; if(top+menu.offsetHeight>window.innerHeight-8) top=Math.max(8, r.bottom-menu.offsetHeight-8);
+    var top=r.top+8; if(top+menu.offsetHeight>window.innerHeight-8) top=Math.max(8, r.bottom-menu.offsetHeight-8); top=Math.max(8, Math.min(top, window.innerHeight-menu.offsetHeight-8)); /* FIXR2: homed inside the viewport */
     menu.style.left=left+'px'; menu.style.top=top+'px';
   }
   function hide(){ menu.style.display='none'; cur=null; curIdx=-1; }
@@ -8060,8 +8063,6 @@ try{ var dmap=JSON.parse(localStorage.getItem('ua-demo-vid-v1')||'{}'); var dall
 #mail-dict{position:relative;z-index:6;pointer-events:auto;cursor:pointer}
 .lc-mail-mv{display:inline-flex;gap:6px;margin:4px 0}
 .lc-mail-mv .lc-mv{background:none;border:0;padding:0;cursor:pointer;line-height:0}
-#ft-notes{display:inline-flex;align-items:center;gap:8px;margin-left:10px;background:linear-gradient(180deg,#121218,#050607);border:1.5px solid #d4a017;border-radius:999px;color:#fff;font-size:17px;padding:9px 18px;cursor:pointer;box-shadow:0 10px 20px rgba(0,0,0,.8),0 0 18px rgba(212,160,23,.45)}
-#dm-readback{margin:6px 0}
 [data-owner="viewer"] .mail-ctl,[data-owner="viewer"] .mail-blockbar,[data-owner="viewer"] .lc-mvcluster,[data-owner="viewer"] .lc-plusrow{display:none!important}
 </style>
 <script id="fixr1-js">
@@ -8080,32 +8081,6 @@ function boot(){
   if(hm){ addX(hm,function(){ hm.style.display='none'; },'Close menu'); }
   ['lcSendToMenu','mailSaveMenu','mailDestMenu'].forEach(function(id){ var m=document.getElementById(id); if(m) addX(m,function(){ m.hidden=true; },'Close'); });
   ['panel-notif','panel-contacts','panel-lists','panel-cats','panel-emoji','panel-card'].forEach(function(id){ var pn=document.getElementById(id); if(pn && !pn.querySelector('[data-close]')) addX(pn,function(){ pn.classList.remove('on'); },'Close'); });
-
-  /* ITEM 7 — NOTES DOOR (its own door, beside — never inside — the Messenger/Mail switcher) */
-  var sw=document.querySelector('.lc-switch');
-  if(sw && !document.getElementById('ft-notes')){
-    var nb=document.createElement('button'); nb.type='button'; nb.id='ft-notes'; nb.textContent='YOUR NOTES';
-    nb.setAttribute('aria-label','Your Notes — open your saved notes');
-    sw.appendChild(nb);
-    nb.addEventListener('click',function(){
-      ['face-dm','face-mail','face-post'].forEach(function(id){var f=document.getElementById(id); if(f) f.classList.remove('on');});
-      var nf=document.getElementById('face-note'); if(nf){ nf.classList.add('on'); nf.scrollIntoView({behavior:'smooth'}); }
-    });
-  }
-
-  /* ITEM 8b — DM READ-BACK (the mail face's Play pattern, harvested onto the DM face) */
-  var bc=document.getElementById('boxctl');
-  if(bc && !document.getElementById('dm-readback')){
-    var rb=document.createElement('button'); rb.type='button'; rb.id='dm-readback'; rb.className='hz-btn'; rb.textContent='Play messages aloud';
-    rb.setAttribute('aria-label','Play messages aloud');
-    bc.parentNode.insertBefore(rb, bc);
-    rb.addEventListener('click',function(){
-      var msgs=document.querySelectorAll('#face-dm .lc-msg, #conv .lc-msg, #face-dm .gboard-rboard');
-      var txt=''; msgs.forEach(function(m){ txt+=m.textContent.trim()+' '; });
-      if(!txt.trim()){ var ta=document.querySelector('#composer textarea, #composer [contenteditable="true"]'); if(ta) txt=ta.value||ta.textContent||''; }
-      if(txt.trim() && window.speechSynthesis){ speechSynthesis.cancel(); var u=new SpeechSynthesisUtterance(txt.trim().slice(0,600)); speechSynthesis.speak(u); rb.dataset.playing='1'; }
-    });
-  }
 
   /* ITEM 4 (mail half) — orb movers on every mail block, wired to the block's own up/down acts */
   document.querySelectorAll('#mailBlocks [data-block]').forEach(function(blk){
@@ -8684,3 +8659,174 @@ new MutationObserver(function(){ boot(); }).observe(document.body||document.docu
   }, true);
 })();
 </script>
+
+<style id="fixr2-css">
+/* FIX ROUND 2 — contacts instant close · board menu homed · post-card X · DM playback state */
+#panel-contacts.fixr2-shut{transition:none!important;transform:translateX(106%)!important;visibility:hidden!important}
+#lc-hmenu{position:fixed}
+.lc-block.fixr2-closed{display:none!important}
+.lc-block.fixr2-postcard>.lc-block-x{display:none!important}
+</style>
+<script id="fixr2-js">
+(function(){
+"use strict";
+var XSVG='<span class="orb sym-orb" style="--s:40px"><svg viewBox="0 0 24 24" width="17" height="17" stroke="#fff" stroke-width="2.4" fill="none"><path d="M5 5l14 14M19 5L5 19"/></svg></span>';
+
+/* ── ITEM 1 — CONTACTS / CONNECT: its X closes it, instantly.
+   The panel's own [data-close] binding DOES remove .on (proven), but the
+   close then rides the .35s transform slide of the heaviest animated
+   subtree on the page (a full rail of orbiting people orbs); under staged
+   load the slide takes seconds of wall time and the panel reads as open.
+   At this seam the X also seats the panel in its closed position with no
+   transition, so the close lands the moment the X is tapped. Reopening
+   through any door clears the seat again. */
+var pc=document.getElementById('panel-contacts');
+document.addEventListener('click',function(e){
+  if(e.target.closest && e.target.closest('#panel-contacts [data-close]')){
+    if(pc){ pc.classList.remove('on'); pc.classList.add('fixr2-shut'); }
+  }
+},true);
+document.addEventListener('click',function(e){
+  if(e.target.closest && e.target.closest('#btn-contacts, #btn-list-dmbar')){
+    if(pc) pc.classList.remove('fixr2-shut');
+  }
+},true);
+if(pc) new MutationObserver(function(){ if(pc.classList.contains('on')) pc.classList.remove('fixr2-shut'); }).observe(pc,{attributes:true,attributeFilter:['class']});
+
+/* ── ITEM 2 — FEED COMPOSER CARD ("Write your post…"): the X law.
+   The card is the composer block whose textarea carries the post
+   placeholder. It gains the module's own X orb (the round-1 .lc-x-fix
+   construction); the block's smaller remove orb steps aside on this card
+   only, so one X stands in the corner. Tap -> the card closes (its words
+   stay in the block, unharmed). Its normal doors reopen it: the composer's
+   + door and plus panel, the feed doors, and the face switchers. */
+function isPostCard(blk){ var ta=blk.querySelector('textarea'); return !!ta && ta.getAttribute('placeholder')==='Write your post\u2026'; }
+function dressPostCard(){
+  document.querySelectorAll('#blocks .lc-block').forEach(function(blk){
+    var post=isPostCard(blk);
+    blk.classList.toggle('fixr2-postcard', post);
+    var x=blk.querySelector(':scope > .lc-x-fix');
+    if(post && !x){
+      x=document.createElement('button'); x.type='button'; x.className='lc-iconbtn lc-x-fix';
+      x.setAttribute('aria-label','Close — back to the feed'); x.innerHTML=XSVG;
+      blk.appendChild(x);
+      x.addEventListener('click',function(e){ e.stopPropagation(); blk.classList.add('fixr2-closed'); });
+    }
+    if(!post && x) x.remove();
+    if(!post) blk.classList.remove('fixr2-closed');
+  });
+}
+document.addEventListener('click',function(e){
+  if(e.target.closest && e.target.closest('#btn-addplus, #add-overlay, #panel-cats, .lc-ft')){
+    document.querySelectorAll('#blocks .lc-block.fixr2-closed').forEach(function(b){ b.classList.remove('fixr2-closed'); });
+  }
+},true);
+setInterval(dressPostCard,600); dressPostCard();
+
+})();
+</script>
+
+<style id="boardvoice-css">
+/* ═══ BOARD VOICE + SWITCHER LINE (Shawn, live walk 2026-12-08
+   ~11:43–11:44 MST) ═══
+   1 — the PLUS stands BESIDE the Messenger/Mail switcher, on the same
+   line — not in a row of its own — and the writing sits ALL THE WAY
+   DOWN FLUSH against that line: the switcher line takes order 2, the
+   composer order 3 with no top margin or band between them.
+   2 — playback lives INSIDE the message box: a Play + Stop cluster on
+   its own row inside the board's card; nothing about playback hangs
+   below the box. */
+.lc-switch{order:2 !important;padding:6px 0 2px !important}
+#composer{order:3}
+.lc-composer{margin-top:0 !important}
+.lc-switch #btn-addplus{position:static !important;transform:none !important;margin-left:12px;flex:none}
+.board-voice{display:flex;align-items:center;gap:10px;flex-wrap:wrap;flex:1 1 100%;margin-top:10px}
+.mail-boardvoice{margin:10px 0 2px}
+.bv-btn{display:inline-flex;align-items:center;gap:8px;cursor:pointer;background:linear-gradient(180deg,#121218 0%,#0a0a0e 48%,#050607 100%);color:#fff;border:1.5px solid rgba(255,255,255,.55);border-radius:999px;padding:8px 20px;font-size:17px;font-family:inherit;letter-spacing:.04em;box-shadow:0 10px 20px rgba(0,0,0,.8),0 0 16px rgba(255,255,255,.28),inset 0 1px 0 rgba(255,255,255,.30),inset 0 -8px 14px rgba(0,0,0,.55)}
+.bv-btn:active{transform:scale(.97)}
+.bv-btn[disabled]{opacity:.45;cursor:default;transform:none}
+.bv-src{display:inline-flex;align-items:center;gap:8px;font-size:17px;color:#fff}
+.bv-src select{font-size:17px;font-family:inherit;background:#050607;color:#fff;border:1.5px solid rgba(255,255,255,.3);border-radius:10px;padding:6px 8px}
+.bv-status{flex:1 1 100%;font-size:17px;color:#fff}
+.bv-status:empty{display:none}
+</style>
+<script id="boardvoice-js">
+(function(){
+"use strict";
+/* ── THE PLUS BESIDE THE SWITCHER (Shawn 2026-12-08 ~11:44 MST): the
+   one plus moves out of its own row at the composer's foot and stands
+   beside the Messenger/Mail switcher, on the switcher's line. The
+   node itself moves, so its Add wiring never changes hands (the same
+   seat pattern as the dictation mic). The emptied row is removed. ── */
+function seatPlus(){
+  var sw=document.querySelector('.lc-switch');
+  var bp=document.getElementById('btn-addplus');
+  if(sw && bp && bp.parentElement!==sw) sw.appendChild(bp);
+  var pr=document.querySelector('#composer .lc-plusrow');
+  if(pr && !pr.children.length) pr.remove();
+}
+seatPlus();
+document.addEventListener('DOMContentLoaded', seatPlus);
+setTimeout(seatPlus, 800); setTimeout(seatPlus, 2000);
+
+/* ── NAYA BOARD VOICE — the settled audio standard (2026-12-08):
+   playback on a board is in NAYA'S VOICE by default; the owner may
+   choose their own recording or an upload instead. The choice is one
+   stored setting (lc-voice-source-v1) that every board follows.
+   A board that carries audio (data-voice-audio, or a saved mail's
+   voice.audioUrl) plays it through one shared player with a real
+   STOP. A board with no audio yet says so inside the board, plainly.
+   THE ROBOTIC DEVICE TTS IS NEVER A FALLBACK — it is out. ── */
+var KEY='lc-voice-source-v1';
+var audio=new Audio();
+var curCluster=null;
+function source(){ try{ return localStorage.getItem(KEY)||'naya'; }catch(e){ return 'naya'; } }
+function setSource(v){ try{ localStorage.setItem(KEY, v||'naya'); }catch(e){}
+  document.querySelectorAll('.bv-src select').forEach(function(sel){ sel.value=source(); }); }
+function clusterOf(el){ return el ? (el.closest ? (el.closest('.board-voice')||el.closest('.lc-msg,.mail-landed-board,.elevated-card')) : null) : null; }
+function statusIn(cluster,msg){ if(!cluster) return; var st=cluster.querySelector('.bv-status'); if(!st){ st=document.createElement('span'); st.className='bv-status'; st.setAttribute('role','status'); cluster.appendChild(st); } st.textContent=msg||''; }
+function setBtns(cluster,playing){ if(!cluster) return; var p=cluster.querySelector('.bv-play'), s2=cluster.querySelector('.bv-stop'); if(p) p.disabled=!!playing; if(s2) s2.disabled=!playing; }
+function stop(){ try{ audio.pause(); audio.currentTime=0; }catch(e){} if(curCluster){ statusIn(curCluster,''); setBtns(curCluster,false); } curCluster=null; }
+audio.addEventListener('ended', stop);
+function playWith(url, cluster){ stop(); curCluster=cluster||null; audio.src=url; if(cluster){ setBtns(cluster,true); statusIn(cluster, source()==='naya' ? 'Playing — in Naya\u2019s voice.' : 'Playing — in your voice.'); } var pr=audio.play(); if(pr&&pr.catch) pr.catch(function(){ if(cluster){ statusIn(cluster,'That recording could not be played.'); setBtns(cluster,false); } }); return true; }
+function unavailable(cluster){ var src=source();
+  if(src==='naya') statusIn(cluster, 'Naya\u2019s voice isn\u2019t connected in this build yet — this board is ready, and it plays in her voice the moment the render service is.');
+  else statusIn(cluster, 'No '+src+' is attached to this board yet — add yours and it plays here, in your voice.');
+  return false; }
+function playText(text, anchor){ var cluster=clusterOf(anchor); var host=anchor&&anchor.closest?anchor.closest('.lc-msg,.mail-landed-board,.elevated-card'):null; var url=(host&&host.getAttribute('data-voice-audio'))||(cluster&&cluster.getAttribute&&cluster.getAttribute('data-voice-audio')); if(url) return playWith(url, cluster); return unavailable(cluster||host); }
+function playMail(saved){ var cluster=document.querySelector('#mailLanded .board-voice'); var url=saved&&saved.voice&&saved.voice.audioUrl; if(url) return playWith(url, cluster); return unavailable(cluster); }
+window.NayaBoardVoice={ source:source, setSource:setSource, playText:playText, playMail:playMail, playWith:playWith, stop:stop };
+
+/* ── PER-BOARD CONTROLS, INSIDE THE BOX (DM face): every message board
+   carries its own Play + Stop inside its card — nothing below the box,
+   no row of its own. Boards added later are dressed as they land. ── */
+function dressBoard(msg){
+  if(!msg || msg.querySelector(':scope .board-voice')) return;
+  var card=msg.querySelector('.elevated-card')||msg.querySelector('.gboard-body')||msg;
+  var cl=document.createElement('div'); cl.className='board-voice';
+  cl.innerHTML='<button type="button" class="bv-btn bv-play" aria-label="Play this message aloud — in Naya\u2019s voice">\u25B6 Play</button>'
+    +'<button type="button" class="bv-btn bv-stop" aria-label="Stop playback" disabled>\u25A0 Stop</button>'
+    +'<span class="bv-status" role="status"></span>';
+  card.appendChild(cl);
+}
+function dressAll(){ document.querySelectorAll('#conv .lc-msg').forEach(dressBoard); }
+dressAll();
+document.addEventListener('DOMContentLoaded', dressAll);
+var conv=document.getElementById('conv');
+if(conv) new MutationObserver(dressAll).observe(conv,{childList:true,subtree:true});
+setTimeout(dressAll, 800); setTimeout(dressAll, 2000);
+
+document.addEventListener('click', function(e){
+  var t=e.target;
+  var p=t.closest ? t.closest('.board-voice .bv-play') : null;
+  if(p){ if(p.id==='mailPlayBtn') return; /* the landed mail wires its own Play */
+    var msg=p.closest('.lc-msg'); var txt='';
+    if(msg){ msg.querySelectorAll('.elevated-card p').forEach(function(x){ txt+=x.textContent+' '; }); }
+    window.NayaBoardVoice.playText(txt.trim(), p);
+    return; }
+  var sp=t.closest ? t.closest('.board-voice .bv-stop') : null;
+  if(sp && sp.id!=='mailStopBtn'){ window.NayaBoardVoice.stop(); }
+}, true);
+})();
+</script>
+
