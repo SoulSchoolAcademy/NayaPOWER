@@ -8928,8 +8928,9 @@ function followBake(text, bk){
   var t0=Date.now();
   (function poll(){
     if(bk.url) return;
-    if(Date.now()-t0 > 30*60000) return; /* the bake lands on the pipeline's own schedule; Play simply stands when it does */
-    var step=function(){ setTimeout(poll, 4000); };
+    if(Date.now()-t0 > 6*3600000) return; /* the bake lands on the pipeline's own schedule; Play simply stands when it does */
+    var wait=(Date.now()-t0 < 10*60000) ? 4000 : 30000;
+    var step=function(){ setTimeout(poll, wait); };
     if(bk.key){
       streamState(bk.key).then(function(sv){
         if(sv && sv.status==='ready' && sv.url) bakeReady(bk, sv.url); else step();
