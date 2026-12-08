@@ -1676,6 +1676,7 @@ function show(name){
 var RUNTIME_IMG = {};
 var RUNTIME_VID = {};
 var RUNTIME_TXT = {};
+var RUNTIME_AUD = {};
 var BEHIND = {};
 /* FIX3-EYE - F2 poster-first video (2026-11-24). An embed URL used to
    return its iframe at once, so the YouTube player's internal assets
@@ -2718,7 +2719,7 @@ function saveDepthStore(){
   try {
     var behindClean = {};
     for (var b in BEHIND){ behindClean[b] = (BEHIND[b] || []).filter(function(L){ return !L.cont; }); }
-    localStorage.setItem(DEPTH_STORE_KEY, JSON.stringify({depth: DEPTH_SWAP, img: RUNTIME_IMG, vid: RUNTIME_VID, txt: RUNTIME_TXT, behind: behindClean}));
+    localStorage.setItem(DEPTH_STORE_KEY, JSON.stringify({depth: DEPTH_SWAP, img: RUNTIME_IMG, vid: RUNTIME_VID, txt: RUNTIME_TXT, aud: RUNTIME_AUD, behind: behindClean}));
   } catch (e) {}
 }
 function loadDepthStore(){
@@ -2731,6 +2732,7 @@ function loadDepthStore(){
       if (o.img) RUNTIME_IMG = o.img;
       if (o.vid) RUNTIME_VID = o.vid;
       if (o.txt) RUNTIME_TXT = o.txt;
+      if (o.aud) RUNTIME_AUD = o.aud;
       if (o.behind){ BEHIND = o.behind; for (var lb in BEHIND){ BEHIND[lb] = (BEHIND[lb] || []).filter(function(L){ return !L.cont; }); } } /* FIX5D: drop any persisted continuations on load */
     }
   } catch (e) {}
@@ -5231,6 +5233,7 @@ function attachTools(){
       m.innerHTML =
         rowHTML('image', FLOW.purple, SVG.img, 'Add image') +
         rowHTML('video', FLOW.sapphire, SVG.vid, 'Add video') +
+        rowHTML('audio', FLOW.gold, SVG_AUD, 'Add audio') +
         rowHTML('text', FLOW.emerald, SVG.txt, 'Edit text') +
         rowHTML('delete', FLOW.red, SVG.del, 'Delete this board');
       m.addEventListener('click', function(ev){ ev.stopPropagation(); });
@@ -5693,6 +5696,80 @@ function createBoard(layout, pos){
   }, true);
 })();
 
+
+/* ---- FIX-PROLOGUE: ADD AUDIO — the fourth function, on every board
+   (Shawn's matrix: all four functions work for each of them). The menu
+   row is the family's own rowHTML in gold; the panel mirrors the video
+   panel; the sound seats in its own player on the board's outer frame
+   and persists per board in the store's aud bucket. ---- */
+var SVG_AUD = '<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.4 5.6a9.3 9.3 0 0 1 0 12.8"/></svg>';
+var audInput = document.createElement('input');
+audInput.type = 'file'; audInput.accept = 'audio/*'; audInput.className = 'clone-filehide';
+audInput.setAttribute('aria-hidden', 'true'); audInput.tabIndex = -1;
+stage.appendChild(audInput);
+var audTarget = null;
+audInput.addEventListener('change', function(){
+  var f = audInput.files && audInput.files[0];
+  audInput.value = '';
+  if (!f || !audTarget) return;
+  var rd = new FileReader();
+  rd.onload = function(){ commitAudio(audTarget, String(rd.result || '')); };
+  rd.onerror = function(){ toast('That file could not be read.'); };
+  rd.readAsDataURL(f);
+});
+function audKey(t){ return t.kind === 'cover' ? 'cover-' + t.slot : current + '-' + t.slot; }
+function audHolds(key, value){
+  try { var o = JSON.parse(localStorage.getItem(DEPTH_KEY) || '{}');
+    return !!(o && o.aud && o.aud[key] === value); } catch (e) { return false; }
+}
+function commitAudio(t, srcIn){
+  var s = String(srcIn || '').trim();
+  if (!s){ toast('Paste an audio link, or choose a file.'); return; }
+  RUNTIME_AUD[audKey(t)] = s;
+  saveDepthStore();
+  seatAudio(t);
+  toast(audHolds(audKey(t), s) ? 'Saved — your audio is on the board.' : 'That audio could not be saved on this device.');
+}
+function openAudioPanel(t){
+  openPanel('<div class="clone-orbit">' + SVG_AUD + '</div>' +
+    '<div class="clone-title">Add audio</div>' +
+    '<p class="clone-note">Paste an audio link, or choose an audio file. The sound seats on this board, in its own player.</p>' +
+    '<div class="clone-urlrow"><input class="clone-url" type="url" inputmode="url" placeholder="Paste the audio link" aria-label="Audio link"></div>' +
+    rowHTML('choose', FLOW.gold, SVG_AUD, 'Choose file') +
+    rowHTML('go', FLOW.gold, SVG.go, 'Seat this audio'), true);
+  var inp = panel.querySelector('.clone-url');
+  setTimeout(function(){ inp.focus(); }, 30);
+  panel.querySelector('[data-act="choose"]').addEventListener('click', function(){ audTarget = t; closePanel(); audInput.click(); });
+  var go = function(){ var v = inp.value.trim(); if (!v){ inp.focus(); toast('Paste an audio link, or choose a file.'); return; } closePanel(); commitAudio(t, v); };
+  panel.querySelector('[data-act="go"]').addEventListener('click', go);
+  inp.addEventListener('keydown', function(e){ if (e.key === 'Enter'){ e.preventDefault(); go(); } });
+}
+stage.addEventListener('click', function(ev){
+  var row = ev.target && ev.target.closest ? ev.target.closest('[data-act="audio"]') : null;
+  if (!row) return;
+  ev.stopPropagation(); ev.preventDefault();
+  var t = openMenuFor;
+  closeMenu();
+  if (t) openAudioPanel(t);
+}, true);
+function seatAudio(t){
+  if (!t || !t.host) return;
+  var old = t.host.querySelector(':scope > .seated-audio');
+  if (old) old.remove();
+  var s = RUNTIME_AUD[audKey(t)];
+  if (!s) return;
+  var d = document.createElement('div');
+  d.className = 'seated-audio';
+  var a = document.createElement('audio');
+  a.controls = true; a.preload = 'metadata'; a.src = s;
+  a.setAttribute('aria-label', 'Audio on this board');
+  d.appendChild(a);
+  t.host.appendChild(d);
+}
+function seatAllAudio(){ currentTargets().forEach(seatAudio); }
+var _syncChromeAudio = syncChrome;
+syncChrome = function(){ _syncChromeAudio(); seatAllAudio(); };
+
 /* ---- init: owner mode, presenter, corners (cover is on screen at boot) ---- */
 applyMode();
 applyPresenter();
@@ -5713,6 +5790,12 @@ syncChrome();
   box-shadow:0 10px 20px rgba(0,0,0,.84),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -6px 12px rgba(16,16,20,.16);
 }
 .clone-row[data-act="choose"] .lbl,.clone-row[data-act="go"] .lbl,.clone-row.clone-save .lbl{color:#101014}
+</style>
+<style>
+/* FIX-PROLOGUE — the seated audio player: a dark pill on the board's own
+   frame, above the N, in the family's dress. */
+.seated-audio{position:absolute;left:50%;transform:translateX(-50%);bottom:66px;width:84%;z-index:7;background:linear-gradient(180deg,#1d1d24,#0a0a0f);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:5px 10px;box-shadow:0 10px 24px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.14)}
+.seated-audio audio{width:100%;height:34px;display:block}
 </style>
 </body>
 </html>
