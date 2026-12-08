@@ -8480,3 +8480,87 @@ try{ var dmap=JSON.parse(localStorage.getItem('ua-demo-vid-v1')||'{}'); var dall
   if(ft) ft.addEventListener('click', function(){ setTimeout(function(){ boot(); seatMailMic(); placeSigX(); }, 700); });
 })();
 </script>
+
+<style id="lc-sendfix-css">
+/* ═══ MAIL SEND FIX (Shawn's live finding, 2026-12-07 ~21:24 MST) ═══
+   He added an image, wrote his message, scrolled down to send — and
+   there was no Send to reach: the cluster sat at the very end of a
+   board grown enormous by the open shared frame, and what his eye
+   found instead was the plus and the signature ×s. Two laws:
+   1 — SEND IS ALWAYS THERE. The send cluster keeps its bottom-right
+   home and its family recipe, and it now RIDES at the bottom of the
+   mail face's scroll view (sticky) — present, visible and tappable
+   in every composer state: empty, writing, media added, scrolled
+   anywhere. Its menus open upward, as the Send-to menu already did.
+   2 — THE PLUS STANDS UNDER THE WRITE BOX. The mail plus row centres
+   under its block — directly underneath the writing, the placement
+   the DM composer already proved — never off at the board's edge. */
+.lc-app .mail-sendbar{position:sticky;bottom:10px;z-index:50;background:linear-gradient(180deg,#17181d 0%,#0c0c10 55%,#060607 100%);border:1.5px solid rgba(255,255,255,.30);border-radius:18px;padding:10px 12px;box-shadow:0 -14px 34px rgba(0,0,0,.55),0 18px 36px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.28)}
+.lc-app .mail-sendbar .mail-dd-menu{top:auto;bottom:calc(100% + 8px)}
+.lc-app .mail-plusrow{justify-content:center}
+</style>
+<script id="lc-sendfix-js">
+/* MAIL SEND FIX — the working seam (Shawn 2026-12-07 ~21:24 MST).
+   Drives the mail layer through its own doors only: its state
+   (window.__mail.state()), its draft key (smartmail-draft-v1 — the
+   very key its own autosave writes and restoreDraft reads), and its
+   Send button. Nothing in the layer is rebuilt or replaced. */
+(function(){
+  'use strict';
+  var DRAFT_KEY='smartmail-draft-v1';
+  function mailFaceOn(){ var f=document.getElementById('face-mail'); return !!(f && f.classList.contains('on')); }
+  /* The layer's autosave is debounced 120ms; an exit inside that
+     window (reload, tab hide, face leave) could strand the last
+     words. This flush writes the layer's own state to its own draft
+     key, whole — the same bytes its autosave would have written. */
+  function flushDraft(){
+    try{ if(window.__mail && window.__mail.state()) localStorage.setItem(DRAFT_KEY, JSON.stringify(window.__mail.state())); }catch(e){}
+  }
+  document.addEventListener('visibilitychange', function(){ if(document.visibilityState==='hidden') flushDraft(); });
+  window.addEventListener('pagehide', flushDraft);
+
+  /* ENTER SENDS (his words, ~21:25 MST: "I should be able to save
+     and then enter and it should send"). In the mail writing area —
+     a line, a chapter line, or the headline — Enter first autosaves
+     (the flush above), then sends, through the layer's own Send
+     button. Shift+Enter keeps the newline, exactly as the DM
+     composer has always worked. The plus is for ADDING, never the
+     send. The shared frame, the signature and the chapter name/hook
+     seats keep their own Enter — they are not the message body. */
+  document.addEventListener('keydown', function(e){
+    if(e.key!=='Enter' || e.shiftKey || e.isComposing) return;
+    if(!mailFaceOn()) return;
+    var t=e.target; if(!t || !t.closest) return;
+    if(t.closest('#mailUaMount')) return;
+    if(t.closest('.mail-signature')) return;
+    var inText = t.closest('#mailBlocks .mail-text');
+    var inHead = t.id==='mailHeadline';
+    if(!inText && !inHead) return;
+    e.preventDefault();
+    flushDraft();
+    var send=document.getElementById('mailSendBtn'); if(send) send.click();
+  }, true);
+
+  /* AN X NEVER KILLS THE WORDS (his question, ~21:25 MST, on the
+     composer's own × beside the S orb: "if I hit that X and it
+     deletes the composer completely then how do you ever compose a
+     message again?"). The shared composer's block × keeps its one
+     lawful job — it removes only its own block, and the composer
+     itself always stands (its own handler leaves a fresh block when
+     the last one goes). What it must never do is take the WORDS
+     with it: this capture-phase guard first seats the block's words
+     in the Vault store (lc-vault-v1 — the module's own autosave
+     home, where Enter already lands every sent piece), so nothing
+     written is ever lost to an ×. The media × (lc-crown-x) removes
+     media only and is not touched. */
+  document.addEventListener('click', function(e){
+    var x=e.target && e.target.closest ? e.target.closest('.lc-block-x') : null;
+    if(!x || x.classList.contains('lc-crown-x')) return;
+    var host=document.getElementById('blocks'); if(!host) return;
+    var blk=x.closest('.lc-block'); if(!blk || !host.contains(blk)) return;
+    var texts=[].slice.call(blk.querySelectorAll('textarea')).map(function(t){ return t.value.trim(); }).filter(Boolean);
+    if(!texts.length) return;
+    try{ var v=JSON.parse(localStorage.getItem('lc-vault-v1')||'[]'); v.unshift({kind:'composer-x', texts:texts, ts:Date.now()}); localStorage.setItem('lc-vault-v1', JSON.stringify(v)); }catch(err){}
+  }, true);
+})();
+</script>
