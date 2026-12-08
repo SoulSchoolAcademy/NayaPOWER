@@ -2630,13 +2630,17 @@ body.hc-connect-off .rail-people{display:none !important}
   </div>
   <div class="lc-add-overlay" id="add-overlay" role="dialog" aria-modal="true" aria-label="Add to this message" style="display:none">
     <div class="lc-add-card">
-      <div class="lc-add-title">Add to this message</div>
-      <button class="lc-add-opt" type="button" data-add-choice="board"><span class="orb sym-orb" style="--s:44px"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 12h18"/></svg></span><span class="lc-add-lab">Add board</span></button>
-      <button class="lc-add-opt" type="button" data-add-choice="img"><span class="orb sym-orb" style="--s:44px"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="3"/><circle cx="8.6" cy="9.6" r="1.3" fill="#fff"/><path d="M4 17.5l4.5-4 3.5 3 3.4-3.2L21 18"/></svg></span><span class="lc-add-lab">Add image</span></button>
-      <button class="lc-add-opt" type="button" data-add-choice="vid"><span class="orb sym-orb" style="--s:44px"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="13" height="13" rx="3"/><path d="M16 10.2l5-3v9.6l-5-3"/></svg></span><span class="lc-add-lab">Add video</span></button>
-      <button class="lc-add-opt" type="button" data-add-choice="txt"><span class="orb sym-orb" style="--s:44px"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6h14M5 12h14M5 18h8"/></svg></span><span class="lc-add-lab">Add text block</span></button>
-      <button class="lc-add-opt" type="button" data-add-choice="file"><span class="orb sym-orb" style="--s:44px"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg></span><span class="lc-add-lab">Add file</span></button>
-      <button class="lc-add-close" id="add-close" type="button">Close</button>
+      <div class="lc-panel-head"><span class="orb nb-official" data-letter="N" style="--s:52px"></span><div><div class="clone-title">Add</div></div></div>
+      <button type="button" class="clone-row" data-pact="a-txt" style="--c:#07925f;--cg:#07925f8c"><span class="ball"><span class="marbleflow"></span><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5.5h14M12 5.5V19"/></svg></span><span class="lbl">Edit text</span></button>
+      <button type="button" class="clone-row" data-pact="a-img" style="--c:#8e24aa;--cg:#8e24aa8c"><span class="ball"><span class="marbleflow"></span><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16.5l-4.8-4.8a1.8 1.8 0 0 0-2.5 0L6 19.4"/></svg></span><span class="lbl">Add image</span></button>
+      <button type="button" class="clone-row" data-pact="a-vid" style="--c:#0f52ba;--cg:#0f52ba8c"><span class="ball"><span class="marbleflow"></span><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="13" height="13" rx="2.5"/><path d="M16 10.2l5-2.7v9l-5-2.7"/></svg></span><span class="lbl">Add video</span></button>
+      <button type="button" class="clone-row" data-pact="a-aud" style="--c:#d4a017;--cg:#d4a0178c"><span class="ball"><span class="marbleflow"></span><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6"/><path d="M18 6.8a7.4 7.4 0 0 1 0 10.4"/></svg></span><span class="lbl">Add audio</span></button>
+      <div style="height:8px"></div>
+      <button type="button" class="clone-row" data-pact="bd-before" style="--c:#0f52ba;--cg:#0f52ba8c"><span class="ball"><span class="marbleflow"></span><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5.5L5.5 12l5.5 6.5M5.5 12H20"/></svg></span><span class="lbl">Add before</span></button>
+      <button type="button" class="clone-row" data-pact="bd-after" style="--c:#8e24aa;--cg:#8e24aa8c"><span class="ball"><span class="marbleflow"></span><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 5.5l5.5 6.5-5.5 6.5M18.5 12H4"/></svg></span><span class="lbl">Add after</span></button>
+      <button type="button" class="clone-row" data-pact="bd-replace" style="--c:#d4a017;--cg:#d4a0178c"><span class="ball"><span class="marbleflow"></span><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.5L3.5 8 7 11.5M3.5 8H16a4 4 0 0 1 4 4v1.5M17 19.5l3.5-3.5-3.5-3.5M20.5 16H8a4 4 0 0 1-4-4"/></svg></span><span class="lbl">Replace this one</span></button>
+      <button type="button" class="clone-row" data-pact="bd-delete" style="--c:#c62828;--cg:#c628288c"><span class="ball"><span class="marbleflow"></span><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5h16M9.5 6V4.8A.8.8 0 0 1 10.3 4h3.4a.8.8 0 0 1 .8.8V6M6.5 6.5l.8 12A2 2 0 0 0 9.3 20.4h5.4a2 2 0 0 0 2-1.9l.8-12M10 10.5v6M14 10.5v6"/></svg></span><span class="lbl">Delete this board</span></button>
+      <button class="lc-menu-close" id="add-close" type="button" data-pact="close">Close</button>
     </div>
   </div>
   <nav class="lc-switch" aria-label="One app — Messenger or Mail, two faces">
@@ -2894,7 +2898,7 @@ function addBlock(text){
   var i=blocksEl.children.length; var s=blockSec(i); if(dest==='dm') s=[s[0],'#3f51b5']; /* GEMATRIA (Shawn, item F): in a DM the writer's own colour heads his blocks — S = 6 = indigo blue (pcColorFor) — never the section purple, and never doubled. */
   var d=document.createElement('div'); d.className='gboard-rboard lc-block';
   d.style.setProperty('--c',s[1]); d.style.setProperty('--fc',s[1]); d.style.setProperty('--fcg','rgba('+rgbOf(s[1])+',.5)');
-  d.innerHTML='<div class="gboard-head">'+(dest==='dm'?'<button type="button" class="lc-editbtn" aria-label="Edit this block"><span class="orb sym-orb" style="--s:28px"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3l4 4L8 20l-5 1 1-5z"/></svg></span></button><h3 class="lc-block-sec">'+blockLabel(i)+'</h3><button class="lc-iconbtn lc-headorb" data-open-card="shawn" aria-label="Your card"><span class="orb nb-official" data-letter="S" style="--s:40px"></span></button>':'<button type="button" class="lc-editbtn" aria-label="Edit this block"><span class="orb sym-orb" style="--s:28px"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3l4 4L8 20l-5 1 1-5z"/></svg></span></button><span class="jewel" style="--jc:'+s[1]+';--jcg:'+s[1]+'"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2.2-2.9A8 8 0 1 1 21 12z"/></svg></span><h3 class="lc-block-sec">'+blockLabel(i)+'</h3>')+'</div><div class="gboard-body"><div class="elevated-stack"><div class="elevated-card" style="width:100%;--ec:'+s[1]+';--ecg:rgba('+rgbOf(s[1])+',.72)"><textarea rows="1" placeholder="'+(PLACE[dest]||'Write…')+'" aria-label="Message block">'+(text?esc(text):'')+'</textarea></div></div></div><button type="button" class="lc-block-x" aria-label="Remove this block"><span class="orb sym-orb" style="--s:30px"><svg viewBox="0 0 24 24" width="14" height="14" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></span></button>';
+  d.innerHTML='<div class="gboard-head">'+(dest==='dm'?'<h3 class="lc-block-sec">'+blockLabel(i)+'</h3><button class="lc-iconbtn lc-headorb" data-open-card="shawn" aria-label="Your card"><span class="orb nb-official" data-letter="S" style="--s:40px"></span></button>':'<span class="jewel" style="--jc:'+s[1]+';--jcg:'+s[1]+'"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2.2-2.9A8 8 0 1 1 21 12z"/></svg></span><h3 class="lc-block-sec">'+blockLabel(i)+'</h3>')+'</div><div class="gboard-body"><div class="elevated-stack"><div class="elevated-card" style="width:100%;--ec:'+s[1]+';--ecg:rgba('+rgbOf(s[1])+',.72)"><textarea rows="1" placeholder="'+(PLACE[dest]||'Write…')+'" aria-label="Message block">'+(text?esc(text):'')+'</textarea></div></div></div><button type="button" class="lc-block-x" aria-label="Remove this block"><span class="orb sym-orb" style="--s:30px"><svg viewBox="0 0 24 24" width="14" height="14" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></span></button>';
   blocksEl.appendChild(d);
   d.querySelector('.lc-block-x').addEventListener('click',function(){ if(blocksEl.children.length>1){ d.remove(); } else { var t0=d.querySelector('textarea'); t0.value=''; t0.style.height='auto'; t0.focus(); } placeCtl(); refreshBlockHeads(); syncSend(); renderRailCounts(); });
   var ta=d.querySelector('textarea'); activeBlock=d; ta.addEventListener('focus',function(){ activeBlock=d; });
@@ -3542,7 +3546,7 @@ function sbBuild(layout){
   var counts={full:1, thirds:3, 'twothirds-l':2, 'twothirds-r':2, audio:2, av:2};
   var d=document.createElement('div'); d.className='gboard-rboard lc-block lc-sbblock'; d.setAttribute('data-sb', layout); d._sbLayout=layout;
   d.style.setProperty('--c','#3f51b5'); d.style.setProperty('--fc','#3f51b5'); d.style.setProperty('--fcg','rgba(63,81,181,.5)');
-  d.innerHTML='<div class="gboard-head"><button type="button" class="lc-editbtn" aria-label="Edit this block">'+EDIT_ORB+'</button><h3 class="lc-sb-sec">Smart Block — '+SB_LAYOUTS[layout]+'</h3></div>'+
+  d.innerHTML='<div class="gboard-head"><h3 class="lc-sb-sec">Smart Block — '+SB_LAYOUTS[layout]+'</h3></div>'+
    '<div class="gboard-body"><div class="elevated-stack"><div class="elevated-card" style="width:100%"><div class="lc-sb sb-'+layout+'"></div></div></div></div>'+
    '<button type="button" class="lc-block-x" aria-label="Remove this block"><span class="orb sym-orb" style="--s:30px"><svg viewBox="0 0 24 24" width="14" height="14" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></span></button>';
   var grid=d.querySelector('.lc-sb');
@@ -3631,10 +3635,10 @@ function stopRecording(){ if(recCtx && recCtx.mr && recCtx.mr.state!=='inactive'
    plus or the block's corner edit tool. The board face stays clean. */
 var panelCtx=null, audioSink=null;
 var _openAddOrig = openAddChooser;
-openAddChooser = function(box){
+openAddChooser = function(box, door){
   var kind='landed';
   if(box && box.closest && box.closest('#blocks')) kind='composer';
-  openAddPanel({kind:kind, el:box||null});
+  openAddPanel({kind:kind, el:box||null, door:door||'plus'});
 };
 function optBtn(pact, label, orbSvg){
   return '<button class="lc-add-opt" type="button" data-pact="'+pact+'"><span class="orb sym-orb" style="--s:44px">'+orbSvg+'</span><span>'+label+'</span></button>';
@@ -3671,77 +3675,94 @@ function positionPanelCard(anchor){
      button; the block hover menu keeps its seat at its block. */
   o.classList.remove('anchored'); card.style.left=''; card.style.top='';
 }
+var FLOWM = { purple:'#8e24aa', sapphire:'#0f52ba', emerald:'#07925f', gold:'#d4a017', red:'#c62828', orange:'#c2410c' };
+function rowBtn(pact, color, glyph, label){
+  return '<button type="button" class="clone-row" data-pact="'+pact+'" style="--c:'+color+';--cg:'+color+'8c"><span class="ball"><span class="marbleflow"></span>'+glyph+'</span><span class="lbl">'+label+'</span></button>';
+}
+var GLYPH = {"img":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2.5\"/><circle cx=\"9\" cy=\"10\" r=\"1.8\"/><path d=\"M21 16.5l-4.8-4.8a1.8 1.8 0 0 0-2.5 0L6 19.4\"/></svg>","vid":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"5.5\" width=\"13\" height=\"13\" rx=\"2.5\"/><path d=\"M16 10.2l5-2.7v9l-5-2.7\"/></svg>","txt":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 5.5h14M12 5.5V19\"/></svg>","del":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 6.5h16M9.5 6V4.8A.8.8 0 0 1 10.3 4h3.4a.8.8 0 0 1 .8.8V6M6.5 6.5l.8 12A2 2 0 0 0 9.3 20.4h5.4a2 2 0 0 0 2-1.9l.8-12M10 10.5v6M14 10.5v6\"/></svg>","before":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M11 5.5L5.5 12l5.5 6.5M5.5 12H20\"/></svg>","after":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M13 5.5l5.5 6.5-5.5 6.5M18.5 12H4\"/></svg>","replace":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 4.5L3.5 8 7 11.5M3.5 8H16a4 4 0 0 1 4 4v1.5M17 19.5l3.5-3.5-3.5-3.5M20.5 16H8a4 4 0 0 1-4-4\"/></svg>","aud":"<svg viewBox=\"0 0 24 24\" width=\"19\" height=\"19\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z\"/><path d=\"M15.5 9a4.2 4.2 0 0 1 0 6\"/><path d=\"M18 6.8a7.4 7.4 0 0 1 0 10.4\"/></svg>","plus":"<svg viewBox=\"0 0 24 24\" width=\"26\" height=\"26\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.4\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M12 4v16M4 12h16\"/></svg>","go":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4.5 12.5l5 5L19.5 7\"/></svg>"};
+function panelHead(title, note){
+  return '<div class="lc-panel-head"><span class="orb nb-official" data-letter="N" style="--s:52px"></span><div><div class="clone-title">'+title+'</div>'+(note?'<p class="clone-note">'+note+'</p>':'')+'</div></div>';
+}
 function renderPanelMain(){
   var card=document.querySelector('.lc-add-card'); if(!card) return;
+  card.classList.remove('wide');
   var ctx=panelCtx||{kind:'composer', el:activeBlock};
-  var title = ctx.kind==='mail' ? 'This mail block' : (ctx.kind==='seat' ? 'This seat' : (ctx.kind==='landed' ? 'This message' : 'This block'));
-  var h='<div class="lc-add-title">'+title+'</div>';
-  h+='<div class="lc-pgroup">Add</div>';
-  if(ctx.kind==='mail'){
-    h+=optBtn('m-img','Add image',SVG_IMG)+optBtn('m-vid','Add video',SVG_VID)+(ctx.insert!=null?optBtn('m-line','Add a line',SVG_TXT)+optBtn('m-chapter','Add a chapter',SVG_SB):'')+optBtn('m-smart','Add Smart Block — the shared frame',SVG_SB);
-  } else if(ctx.kind==='seat'){
-    h+=optBtn('s-img','Image',SVG_IMG)+optBtn('s-vid','Video',SVG_VID)+optBtn('s-aud','Audio',SVG_AUD)+optBtn('s-txt','Text',SVG_TXT);
+  var door=ctx.door||'plus';
+  var h='';
+  if(ctx.kind==='seat'){
+    h+=panelHead('This seat','Fill it — the same doors as everywhere.');
+    h+=rowBtn('s-img',FLOWM.purple,GLYPH.img,'Image')+rowBtn('s-vid',FLOWM.sapphire,GLYPH.vid,'Video')+rowBtn('s-aud',FLOWM.gold,GLYPH.aud,'Audio')+rowBtn('s-txt',FLOWM.emerald,GLYPH.txt,'Text');
+  } else if(door==='block'){
+    /* THE PER-BLOCK MENU (Shawn, template walk ~16:40-16:45 MST): four
+       items, this order, these colours — and nothing else. */
+    h+=panelHead('This block','');
+    if(ctx.kind==='mail'){
+      h+=rowBtn('m-edit',FLOWM.emerald,GLYPH.txt,'Edit text')+rowBtn('m-img',FLOWM.purple,GLYPH.img,'Add image')+rowBtn('m-vid',FLOWM.sapphire,GLYPH.vid,'Add video')+rowBtn('m-aud',FLOWM.gold,GLYPH.aud,'Add audio');
+    } else {
+      h+=rowBtn('a-txt',FLOWM.emerald,GLYPH.txt,'Edit text')+rowBtn('a-img',FLOWM.purple,GLYPH.img,'Add image')+rowBtn('a-vid',FLOWM.sapphire,GLYPH.vid,'Add video')+rowBtn('a-aud',FLOWM.gold,GLYPH.aud,'Add audio');
+    }
   } else {
-    h+=optBtn('a-img','Add image',SVG_IMG)+optBtn('a-vid','Add video',SVG_VID)+optBtn('a-aud','Add audio',SVG_AUD)+optBtn('a-txt','Edit text',SVG_TXT)+optBtn('a-smart','Add Smart Block',SVG_SB);
-  }
-  h+='<div class="lc-urlrow"><input type="url" id="lc-urlin" placeholder="Paste the video URL…" aria-label="Video URL"><button class="lc-add-opt" type="button" data-pact="urlgo" style="flex:0 0 auto"><span>Seat it</span></button></div>';
-  h+='<div class="lc-recrow"><span class="lc-rec-dot"></span><span class="lc-rec-label">Record your voice, right here.</span><button class="lc-add-opt" type="button" data-pact="recgo" style="flex:0 0 auto"><span>Record</span></button><button class="lc-add-opt" type="button" data-pact="recstop" style="flex:0 0 auto;display:none"><span>Stop</span></button></div>';
-  if(ctx.kind==='seat'){ h+='<div class="lc-pgroup">This seat</div>'+optBtn('s-clear','Clear this seat',SVG_TOOL); }
-  /* DM is a conversation, not a page (Shawn 2026-12-07): no block tools, no
-     saves, no Send inside the DM pop-up. Mail keeps its organised groups. */
-  if(ctx.kind==='mail'){
-    var tools=panelTools(ctx);
-    if(tools.length){ h+='<div class="lc-pgroup">Block tools</div>'+tools.join(''); }
-    h+='<div class="lc-pgroup">Save</div>';
-    h+=optBtn('v-block','Save block',SVG_SAVE)+optBtn('v-vault','Save to Vault',SVG_SAVE)+optBtn('v-post','Save as Post',SVG_SAVE);
-    h+='<div class="lc-pgroup">Finish</div>';
-    h+=optBtn('v-send','Send',SVG_SEND);
+    /* THE PLUS — FOUR AND FOUR (Shawn, final, ~16:47-16:50 MST): the
+       per-block four, then the board four, in the template's look — and
+       NOTHING else in the area. No block tools, no Save To, no Send, no
+       Add a line, no Add Smart Block row: the board four IS the board
+       door (before/after open the template's arrangement step). The same
+       plus on DM · Mail · Post · Notes. */
+    h+=panelHead('Add','');
+    if(ctx.kind==='mail'){
+      h+=rowBtn('m-edit',FLOWM.emerald,GLYPH.txt,'Edit text')+rowBtn('m-img',FLOWM.purple,GLYPH.img,'Add image')+rowBtn('m-vid',FLOWM.sapphire,GLYPH.vid,'Add video')+rowBtn('m-aud',FLOWM.gold,GLYPH.aud,'Add audio');
+    } else {
+      h+=rowBtn('a-txt',FLOWM.emerald,GLYPH.txt,'Edit text')+rowBtn('a-img',FLOWM.purple,GLYPH.img,'Add image')+rowBtn('a-vid',FLOWM.sapphire,GLYPH.vid,'Add video')+rowBtn('a-aud',FLOWM.gold,GLYPH.aud,'Add audio');
+    }
+    h+='<div style="height:8px"></div>'
+      +rowBtn('bd-before',FLOWM.sapphire,GLYPH.before,'Add before')+rowBtn('bd-after',FLOWM.purple,GLYPH.after,'Add after')+rowBtn('bd-replace',FLOWM.gold,GLYPH.replace,'Replace this one')+rowBtn('bd-delete',FLOWM.red,GLYPH.del,'Delete this board');
   }
   h+='<div class="lc-pstatus" role="status"></div>';
-  h+='<button class="lc-add-close" type="button" data-pact="close">Close</button>';
+  h+='<button class="lc-menu-close" type="button" data-pact="close">Close</button>';
   card.innerHTML=h; wireOrbs(card);
 }
-function panelTools(ctx){
-  var out=[];
-  if(ctx.kind==='composer' && ctx.el){
-    out.push(optBtn('t-mic','Dictate',SVG_AUD));
-    out.push(optBtn('t-up','Move up',SVG_TOOL));
-    out.push(optBtn('t-down','Move down',SVG_TOOL));
-    out.push(optBtn('t-remove','Remove block',SVG_TOOL));
-  } else if(ctx.kind==='mail' && ctx.el){
-    var seen={};
-    ctx.el.querySelectorAll('button[data-act]').forEach(function(b){
-      var act=b.getAttribute('data-act'); if(seen[act] || act==='toggle' || act.indexOf('size:')===0) return; seen[act]=1;
-      out.push(optBtn('mt-'+act, b.textContent.trim(), SVG_TOOL));
-    });
-  }
-  return out;
+function renderPanelBoard(){
+  var card=document.querySelector('.lc-add-card'); if(!card) return;
+  card.classList.remove('wide');
+  /* THE BOARD PANEL — the template's plus panel, harvested (page.html):
+     Add a board · Where should the new board stand? */
+  var h=panelHead('Add a board','Where should the new board stand?');
+  h+=rowBtn('bd-before',FLOWM.sapphire,GLYPH.before,'Add before')+rowBtn('bd-after',FLOWM.purple,GLYPH.after,'Add after')+rowBtn('bd-replace',FLOWM.gold,GLYPH.replace,'Replace this one')
+    +'<div style="height:8px"></div>'+rowBtn('bd-delete',FLOWM.red,GLYPH.del,'Delete this board');
+  h+='<div class="lc-pstatus" role="status"></div><button class="lc-menu-close" type="button" data-pact="back">Back</button>';
+  card.innerHTML=h; wireOrbs(card);
+}
+function renderPanelArrange(pos){
+  var card=document.querySelector('.lc-add-card'); if(!card) return;
+  card.classList.remove('wide');
+  var ctx=panelCtx||{}; ctx.boardPos=pos;
+  var h=panelHead('Add a board','Which arrangement? One tap seats it '+(pos==='replace'?'in this board\u2019s place':pos+' this one')+' \u2014 and you are standing on it, ready to fill.');
+  h+=rowBtn('ar-thirds',FLOWM.purple,GLYPH.img,'Thirds board')+rowBtn('ar-twothirds-l',FLOWM.sapphire,GLYPH.img,'Two-Thirds Left')+rowBtn('ar-twothirds-r',FLOWM.emerald,GLYPH.img,'Two-Thirds Right')+rowBtn('ar-full',FLOWM.gold,GLYPH.img,'Full Board')
+    +'<div style="height:8px"></div>'+rowBtn('bd-delete',FLOWM.red,GLYPH.del,'Delete this board');
+  h+='<div class="lc-pstatus" role="status"></div><button class="lc-menu-close" type="button" data-pact="back">Back</button>';
+  card.innerHTML=h; wireOrbs(card);
 }
 function renderPanelVideo(){
   var card=document.querySelector('.lc-add-card'); if(!card) return;
-  var h='<div class="lc-add-title">Add video</div>';
-  h+='<div class="lc-pgroup">Paste a link</div>';
-  h+='<div class="lc-urlrow open"><input type="url" id="lc-urlin" placeholder="Paste the video URL\u2026" aria-label="Video URL"><button class="lc-add-opt" type="button" data-pact="vidurlgo" style="flex:0 0 auto"><span>Seat it</span></button></div>';
-  h+='<div class="lc-pgroup">Or upload</div>';
-  h+=optBtn('vid-upload','Upload a video file',SVG_VID);
+  card.classList.add('wide');
+  var h=panelHead('Add video','Paste a link, or upload the file.');
+  h+='<div class="clone-urlrow"><input type="url" class="clone-url" id="lc-urlin" placeholder="Paste the video URL\u2026" aria-label="Video URL"><button class="clone-row clone-gorow" type="button" data-pact="vidurlgo" style="--c:'+FLOWM.emerald+';--cg:'+FLOWM.emerald+'8c"><span class="ball"><span class="marbleflow"></span>'+GLYPH.go+'</span><span class="lbl">Seat it</span></button></div>';
+  h+=rowBtn('vid-upload',FLOWM.sapphire,GLYPH.vid,'Upload a video file');
   h+='<div class="lc-pstatus" role="status"></div>';
-  h+='<button class="lc-add-close" type="button" data-pact="back">Back</button>';
+  h+='<button class="lc-menu-close" type="button" data-pact="back">Back</button>';
   card.innerHTML=h; wireOrbs(card);
   var ui=document.getElementById('lc-urlin'); if(ui) ui.focus();
 }
-function renderPanelSmart(){
-  var card=document.querySelector('.lc-add-card'); if(!card) return;
-  var h='<div class="lc-add-title">Add a Smart Block — choose the arrangement</div>';
-  h+=optBtn('sb-full','Full Board',SVG_SB)+optBtn('sb-thirds','Thirds — three across',SVG_SB)+optBtn('sb-twothirds-l','Two-Thirds Left',SVG_SB)+optBtn('sb-twothirds-r','Two-Thirds Right',SVG_SB)+optBtn('sb-av','Audio + Video — one player, one picture, in sync',SVG_AUD);
-  h+='<div class="lc-pstatus" role="status"></div><button class="lc-add-close" type="button" data-pact="back">Back</button>';
-  card.innerHTML=h; wireOrbs(card);
-}
+function renderPanelSmart(){ renderPanelBoard(); }
 function renderPanelAudio(){
   var card=document.querySelector('.lc-add-card'); if(!card) return;
-  var h='<div class="lc-add-title">Add audio — two ways in</div>';
-  h+=optBtn('au-upload','Upload an audio file',SVG_AUD)+optBtn('au-record','Record it here',SVG_AUD);
+  card.classList.add('wide');
+  /* The universal audio panel, same three doors (template port):
+     Upload audio · Record yourself · Audio + Video block. */
+  var h=panelHead('Add audio','Three ways in \u2014 the same everywhere.');
+  h+=rowBtn('au-upload',FLOWM.gold,GLYPH.aud,'Upload audio')+rowBtn('au-record',FLOWM.sapphire,GLYPH.aud,'Record yourself')+rowBtn('au-av',FLOWM.purple,GLYPH.vid,'Audio + Video block');
   h+='<div class="lc-recrow"><span class="lc-rec-dot"></span><span class="lc-rec-label">Record your voice, right here.</span><button class="lc-add-opt" type="button" data-pact="recgo" style="flex:0 0 auto"><span>Record</span></button><button class="lc-add-opt" type="button" data-pact="recstop" style="flex:0 0 auto;display:none"><span>Stop</span></button></div>';
-  h+='<div class="lc-pstatus" role="status"></div><button class="lc-add-close" type="button" data-pact="back">Back</button>';
+  h+='<div class="lc-pstatus" role="status"></div><button class="lc-menu-close" type="button" data-pact="back">Back</button>';
   card.innerHTML=h; wireOrbs(card);
 }
 function vaultPush(kind, texts){
@@ -3777,12 +3798,48 @@ document.querySelector('.lc-add-card').addEventListener('click', function(e){
   /* ADD — composer / landed */
   if(pact==='a-img' || pact==='a-vid'){ addTarget=ctx.el||activeBlock; closePanel(); addPick(pact==='a-img'?'img':'vid'); return; }
   if(pact==='a-txt'){ closePanel(); if(ctx.el){ if(ctx.el.hasAttribute('data-sb')){ var s0=ctx.el.querySelector('.lc-seat'); if(s0) openAddPanel({kind:'seat', seatEl:s0, el:ctx.el}); } else { var ta=ctx.el.querySelector('textarea'); if(ta) ta.focus(); } } return; }
-  if(pact==='a-smart'){ renderPanelSmart(); return; }
+  if(pact==='a-smart'){ renderPanelBoard(); return; }
   if(pact==='a-aud'){ audioSink=function(url){ if(ctx.kind==='landed' && ctx.el){ var tmp=sbBuild('audio'); var ts=tmp.querySelector('.lc-seat'); ts._d={type:'audio', src:url}; renderSeat(ts); var lb=sbLandedBoard(tmp, false); ctx.el.after(lb); wireOrbs(lb); return; } var blk=insertSB('audio', ctx.el||activeBlock); var s0=blk.querySelector('.lc-seat'); s0._d={type:'audio', src:url}; renderSeat(s0); }; renderPanelAudio(); return; }
   if(pact.indexOf('sb-')===0){ var layout=pact.slice(3); closePanel(); if(ctx.kind==='landed' && ctx.el){ var tmp2=sbBuild(layout); var lb2=sbLandedBoard(tmp2, false); ctx.el.after(lb2); wireOrbs(lb2); } else insertSB(layout, ctx.el||activeBlock); return; }
+  /* BOARD PANEL — where the new board stands (template behaviour) */
+  if(pact==='bd-before' || pact==='bd-after' || pact==='bd-replace'){ renderPanelArrange(pact.slice(3)); return; }
+  if(pact==='bd-delete'){
+    var delEl=ctx.el||activeBlock;
+    closePanel();
+    if(ctx.kind==='mail' && delEl){ var rm=delEl.querySelector('button[data-act="remove"]'); if(rm){ rm.click(); return; } }
+    if(delEl){ var x=delEl.querySelector('.lc-block-x'); if(x){ x.click(); } else if(delEl.parentNode && delEl.closest('#conv')){ delEl.remove(); } else if(delEl.parentNode && delEl.parentNode!==blocksEl){ delEl.remove(); } else if(delEl.parentNode===blocksEl && blocksEl.children.length>1){ delEl.remove(); } }
+    return;
+  }
+  if(pact.indexOf('ar-')===0){
+    var layout=pact.slice(3); var pos=(panelCtx&&panelCtx.boardPos)||'after'; var anchor=ctx.el||activeBlock;
+    closePanel();
+    if(ctx.kind==='mail'){
+      var at=(ctx.insert!=null)?ctx.insert:0;
+      if(pos==='replace' && ctx.el){ var rmB=ctx.el.querySelector('button[data-act="remove"]'); if(rmB) rmB.click(); }
+      var lineBtn=document.querySelector('[data-padd="line"][data-at="'+at+'"]');
+      if(lineBtn) lineBtn.click();
+      return;
+    }
+    if(ctx.kind==='landed' && anchor && anchor.closest('#conv')){
+      var nb=sbLandedBoard(sbBuild(layout), false);
+      if(pos==='before') anchor.before(nb); else if(pos==='replace') anchor.replaceWith(nb); else anchor.after(nb);
+      wireOrbs(nb); return;
+    }
+    var blk2=insertSB(layout, anchor);
+    if(blk2 && pos==='before' && anchor && anchor.parentNode===blocksEl){ blocksEl.insertBefore(blk2, anchor); }
+    if(blk2 && pos==='replace' && anchor && anchor!==blk2 && anchor.parentNode===blocksEl){ anchor.remove(); }
+    return;
+  }
+  /* ADD — a line (composer): a fresh text block under this one */
+  if(pact==='a-line'){ closePanel(); var nb3=addBlock(''); if(nb3 && ctx.el && ctx.el.parentNode===blocksEl && ctx.el.nextElementSibling!==nb3){ blocksEl.insertBefore(nb3, ctx.el.nextElementSibling); } var nt3=nb3?nb3.querySelector('textarea'):null; if(nt3) nt3.focus(); return; }
+  /* ADD — audio + video block (the universal third door) */
+  if(pact==='au-av'){ closePanel(); if(ctx.kind==='landed' && ctx.el){ var lbA=sbLandedBoard(sbBuild('av'), false); ctx.el.after(lbA); wireOrbs(lbA); } else { insertSB('av', ctx.el||activeBlock); } return; }
+  /* ADD — mail audio + edit, through the mail layer's own doors */
+  if(pact==='m-aud'){ closePanel(); if(window.__mailOpenUA) window.__mailOpenUA('audio'); return; }
+  if(pact==='m-edit'){ closePanel(); if(ctx.el){ var mt=ctx.el.querySelector('textarea, [contenteditable="true"], input[type="text"]'); if(mt){ mt.focus(); if(mt.select) mt.select(); } } return; }
   /* ADD — seat */
   if(pact==='s-img'){ var seat=ctx.seatEl; closePanel(); pickFile('image/*', function(f){ fillSeatFromFile(seat,'image',f); }); return; }
-  if(pact==='s-vid'){ var ur=document.querySelector('.lc-urlrow'); if(ur) ur.classList.add('open'); var ui=document.getElementById('lc-urlin'); if(ui) ui.focus(); return; }
+  if(pact==='s-vid'){ renderPanelVideo(); return; }
   if(pact==='vidurlgo'){ var u2=(document.getElementById('lc-urlin')||{}).value||''; if(u2.trim()){ if(ctx.kind==='seat' && ctx.seatEl){ ctx.seatEl._d={type:'video', src:u2.trim()}; renderSeat(ctx.seatEl); closePanel(); } else { crownBlock=ctx.el||activeBlock; crownSrc=u2.trim(); crown=true; crownKind='video'; crownName=''; crownRatio='16:9'; closePanel(); seatCrown(); } } return; }
   if(pact==='vid-upload'){ var seat2=ctx.seatEl, el2=ctx.el; closePanel(); pickFile('video/*', function(f){ var url=URL.createObjectURL(f); if(seat2){ seat2._d={type:'video', src:url}; renderSeat(seat2); } else { crownBlock=el2||activeBlock; crownSrc=url; crown=true; crownKind='video'; crownName=f.name||''; crownRatio='16:9'; seatCrown(); } }); return; }
   if(pact==='urlgo'){ var u=(document.getElementById('lc-urlin')||{}).value||''; if(u.trim()){ if(ctx.kind==='seat' && ctx.seatEl){ ctx.seatEl._d={type:'video', src:u.trim()}; renderSeat(ctx.seatEl); } closePanel(); } return; }
@@ -3795,7 +3852,8 @@ document.querySelector('.lc-add-card').addEventListener('click', function(e){
   if(pact==='recgo'){ startRecording(document.querySelector('.lc-pstatus')); return; }
   if(pact==='recstop'){ stopRecording(); return; }
   /* ADD — mail (the layer's own machinery, through its own doors) */
-  if(pact==='m-img' || pact==='m-vid' || pact==='m-smart'){ var kind=(pact==='m-vid')?'video':'image'; closePanel(); if(window.__mailOpenUA) window.__mailOpenUA(kind); return; }
+  if(pact==='m-img' || pact==='m-vid'){ var kind=(pact==='m-vid')?'video':'image'; closePanel(); if(window.__mailOpenUA) window.__mailOpenUA(kind); return; }
+  if(pact==='m-smart'){ renderPanelBoard(); return; }
   if(pact==='m-line' || pact==='m-chapter'){ var at=(ctx.insert!=null)?ctx.insert:0; var sel='[data-padd="'+(pact==='m-line'?'line':'chapter')+'"][data-at="'+at+'"]'; var pb=document.querySelector(sel); closePanel(); if(pb) pb.click(); return; }
   /* TOOLS — composer */
   if(pact==='t-mic'){ closePanel(); var mb=document.getElementById('btn-mic'); if(mb) mb.click(); return; }
@@ -3821,9 +3879,9 @@ blocksEl.addEventListener('click', function(e){
   var blk2=e.target.closest('.lc-block'); if(blk2) activeBlock=blk2;
 });
 /* the corner edit tool, both faces (K + organization) */
-blocksEl.addEventListener('click', function(e){ var eb=e.target.closest('.lc-editbtn'); if(eb && !eb.classList.contains('lc-seat-tool')){ var blk=eb.closest('.lc-block'); if(blk) openAddPanel({kind:'composer', el:blk}); } });
+blocksEl.addEventListener('click', function(e){ var eb=e.target.closest('.lc-editbtn'); if(eb && !eb.classList.contains('lc-seat-tool')){ var blk=eb.closest('.lc-block'); if(blk) openAddPanel({kind:'composer', el:blk, door:'block'}); } });
 document.getElementById('face-mail').addEventListener('click', function(e){
-  var eb=e.target.closest('.lc-mailedit'); if(eb){ var blk=eb.closest('[data-block]'); if(blk) openAddPanel({kind:'mail', el:blk, insert:null}); }
+  var eb=e.target.closest('.lc-mailedit'); if(eb){ var blk=eb.closest('[data-block]'); if(blk) openAddPanel({kind:'mail', el:blk, insert:null, door:'block'}); }
 }, true);
 document.getElementById('face-mail').addEventListener('click', function(e){
   var pb=e.target.closest('.mail-plusbtn'); if(!pb) return;
@@ -3831,14 +3889,13 @@ document.getElementById('face-mail').addEventListener('click', function(e){
   var idx=parseInt(pb.getAttribute('data-plus')||'0', 10); window.__mailPendingInsert=idx;
   var row=pb.closest('.mail-plusrow'); var prev=null;
   if(row){ var n=row.previousElementSibling; while(n && !n.hasAttribute('data-block')) n=n.previousElementSibling; prev=n; }
-  openAddPanel({kind:'mail', el:prev, insert:idx});
+  openAddPanel({kind:'mail', el:prev, insert:idx, door:'plus'});
 }, true);
 function mailEditOrbs(){
-  document.querySelectorAll('#mailApp .mail-block, #mailApp .mail-chapter, #mailApp .mail-media').forEach(function(blk){
-    if(blk.querySelector(':scope > .lc-mailedit')) return;
-    var b=document.createElement('button'); b.type='button'; b.className='lc-mailedit'; b.setAttribute('aria-label','Edit this block'); b.innerHTML=EDIT_ORB;
-    blk.insertBefore(b, blk.firstChild); wireOrbs(b);
-  });
+  /* ONE DOOR PER BLOCK (Shawn ~16:32 MST): the mail edit orb is OFF —
+     the plus is the one door; words edit by tapping the block itself.
+     This pass now only removes orbs seated by earlier builds. */
+  document.querySelectorAll('#mailApp .lc-mailedit').forEach(function(b){ b.remove(); });
 }
 new MutationObserver(mailEditOrbs).observe(document.getElementById('face-mail'), {childList:true, subtree:true});
 mailEditOrbs();
@@ -5194,6 +5251,142 @@ window.BoardActions = (() => {
   syncDayline();
 })();
 
+</script>
+<style>
+/* ===== MENU MODEL ROUND (2026-12-07) — the template menu, harvested ===== */
+/* ---- THE DROPDOWN — the Hub's sidebar rows, harvested from
+   hub-candidate33-merged.html: .nav-row (row body) + .ball (jewel ball)
+   + .marbleflow (conic flow, @keyframes jewel-flow). Values verbatim
+   from that file; the Code Set's comet ring (@property --a chase) and
+   shimmer-sweep ride on top as Shawn's upgrade. ---- */
+@property --a{syntax:"<angle>";initial-value:0deg;inherits:false}
+@keyframes clone-chase{to{--a:360deg}}
+@keyframes clone-jewel-flow{to{transform:rotate(360deg)}}
+@keyframes clone-shimmer{0%,72%{left:-90%}100%{left:170%}}
+.clone-menu{position:absolute;top:0;left:0;z-index:58;width:min(252px,calc(100% - 20px));max-height:calc(100% - 12px);overflow:auto;box-sizing:border-box;padding:8px;border-radius:18px;border:1px solid #252B39;background:linear-gradient(180deg,#171B25,#0B0D12 72%);box-shadow:0 26px 54px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.16),inset 0 -10px 20px rgba(0,0,0,.55)}
+.clone-menu[hidden]{display:none!important}
+.clone-row{--c:#8e24aa;--cg:rgba(142,36,170,.55);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:flex-start;gap:10px;width:100%;box-sizing:border-box;min-height:52px;padding:6px 14px 6px 6px;border-radius:16px;border:1.5px solid var(--c);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 26%,#0a0a0e 74%) 0%,#0c0c10 55%,#050607 100%);color:#fff;font-family:Marcellus,serif;font-size:17px;letter-spacing:.04em;text-align:left;cursor:pointer;box-shadow:0 10px 20px rgba(0,0,0,.84),0 14px 20px -10px var(--cg),inset 0 1px 0 rgba(255,255,255,.20),inset 0 -6px 12px rgba(0,0,0,.55);text-shadow:0 2px 0 rgba(0,0,0,.85);transition:transform .25s cubic-bezier(.34,1.56,.64,1),box-shadow .25s ease}
+.clone-row + .clone-row{margin-top:8px}
+.clone-row::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;background:conic-gradient(from var(--a),transparent 0deg,var(--c) 34deg,rgba(255,255,255,.95) 58deg,var(--c) 82deg,transparent 124deg,transparent 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;animation:clone-chase 7s linear infinite;opacity:.95;pointer-events:none}
+.clone-row::after{content:"";position:absolute;top:0;bottom:0;width:42%;left:-90%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.13),transparent);animation:clone-shimmer 5.2s ease-in-out infinite;pointer-events:none}
+.clone-row:hover{transform:translateY(-1px);box-shadow:0 14px 26px rgba(0,0,0,.85),0 0 22px var(--cg),0 16px 24px -8px var(--cg),inset 0 1px 0 rgba(255,255,255,.28),inset 0 -6px 12px rgba(0,0,0,.55)}
+.clone-row:hover::before{opacity:1}
+.clone-row:active{transform:scale(.98)}
+.clone-row .ball{--s:40px;position:relative;width:var(--s);height:var(--s);flex:none;border-radius:50%;display:grid;place-items:center;isolation:isolate;color:#fff;background:radial-gradient(circle at 36% 28%,color-mix(in srgb,var(--c) 88%,#fff 18%) 0%,color-mix(in srgb,var(--c) 72%,#000 12%) 38%,color-mix(in srgb,var(--c) 30%,#000 70%) 78%,color-mix(in srgb,var(--c) 14%,#000 86%) 100%);box-shadow:inset -8px -10px 20px rgba(0,0,0,.66),inset 5px 6px 14px color-mix(in srgb,var(--c) 42%,transparent),0 0 0 1.7px var(--c),0 0 24px var(--cg),0 10px 18px rgba(0,0,0,.6);overflow:hidden}
+.clone-row .ball .marbleflow{position:absolute;inset:-22%;z-index:1;border-radius:50%;pointer-events:none;background:conic-gradient(from 210deg,color-mix(in srgb,var(--c) 62%,#000 38%),transparent 30%,color-mix(in srgb,var(--c) 88%,#000 12%) 52%,transparent 74%,color-mix(in srgb,var(--c) 62%,#000 38%));animation:clone-jewel-flow 240s linear infinite}
+.clone-row .ball svg{position:relative;z-index:2;width:58%;height:58%;display:block;filter:drop-shadow(0 1px 2px rgba(0,0,0,.8))}
+.clone-row .lbl{position:relative;z-index:2}
+
+/* ---- PANELS — one in-frame stage overlay for every ask: black card,
+   white text, real depth, light on open. Wide where the job is wide. ---- */
+.clone-panel{position:absolute;inset:0;z-index:60;display:grid;place-items:center;background:rgba(3,4,7,.5);padding:14px;box-sizing:border-box;pointer-events:none}
+.clone-panel[hidden]{display:none!important}
+.clone-card{pointer-events:auto;width:min(440px,94%);max-height:92%;overflow:auto;box-sizing:border-box;padding:18px;border-radius:20px;border:1px solid #252B39;background:linear-gradient(180deg,#171B25,#0B0D12 72%);box-shadow:0 30px 64px rgba(0,0,0,.8),0 0 24px rgba(142,36,170,.22),inset 0 1px 0 rgba(255,255,255,.18),inset 0 -12px 24px rgba(0,0,0,.55)}
+.clone-card.wide{width:min(620px,96%)}
+.clone-title{font-family:Marcellus,serif;font-size:25px;font-weight:600;color:#fff;margin:0 0 8px}
+.clone-note{font-size:17px;line-height:1.45;color:#fff;margin:6px 0 12px}
+.clone-orbit{--c:#0f52ba;position:relative;width:56px;height:56px;margin:2px auto 10px;border-radius:50%;display:grid;place-items:center;color:#fff;background:radial-gradient(circle at 36% 28%,color-mix(in srgb,var(--c) 88%,#fff 18%) 0%,color-mix(in srgb,var(--c) 72%,#000 12%) 38%,color-mix(in srgb,var(--c) 30%,#000 70%) 78%,#050607 100%);box-shadow:inset -8px -10px 20px rgba(0,0,0,.66),inset 5px 6px 14px color-mix(in srgb,var(--c) 42%,transparent),0 0 0 1.7px var(--c),0 0 26px rgba(15,82,186,.55),0 12px 22px rgba(0,0,0,.6)}
+.clone-orbit::before{content:"";position:absolute;inset:-6px;border-radius:50%;pointer-events:none;background:conic-gradient(from var(--a),transparent 0deg,var(--c) 42deg,transparent 88deg,transparent 178deg,rgba(255,255,255,.85) 218deg,transparent 262deg);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px));mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px));animation:clone-chase 6s linear infinite;opacity:.95}
+.clone-urlrow{display:flex;gap:10px;align-items:stretch;margin:4px 0 12px}
+.clone-url{flex:1 1 auto;min-width:0;box-sizing:border-box;background:#050607;border:1.5px solid #0f52ba;border-radius:14px;padding:14px 16px;color:#fff;font-family:Marcellus,serif;font-size:17px;box-shadow:inset 0 2px 8px rgba(0,0,0,.6),0 0 0 rgba(15,82,186,0);transition:box-shadow .2s ease,border-color .2s ease}
+.clone-url::placeholder{color:#fff;opacity:.55}
+.clone-url:focus{outline:none;border-color:#57a0ff;box-shadow:inset 0 2px 8px rgba(0,0,0,.6),0 0 0 2px rgba(15,82,186,.7),0 0 22px rgba(15,82,186,.55)}
+.clone-gorow{flex:0 0 auto;width:auto;padding-right:16px}
+/* the module's add card IS the template menu's card: centred by the
+   overlay's flex seat, the menu's own width and material. */
+.lc-app .lc-add-card{width:min(320px,94vw);padding:10px;border-radius:18px;border:1px solid #252B39;background:linear-gradient(180deg,#171B25,#0B0D12 72%);box-shadow:0 26px 54px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.16),inset 0 -10px 20px rgba(0,0,0,.55);gap:8px;max-height:92dvh;overflow-y:auto}
+.lc-app .lc-add-card.wide{width:min(460px,94vw);padding:18px}
+.lc-app .lc-add-card .clone-row{flex:none}
+.lc-panel-head{display:flex;align-items:center;gap:12px;padding:2px 4px 4px}
+.lc-panel-head .clone-title{margin:0;font-size:25px}
+.lc-panel-head .clone-note{margin:2px 0 0}
+.lc-menu-close{margin-top:2px;background:none;border:0;color:#fff;opacity:.75;font:inherit;font-size:17px;cursor:pointer;padding:6px;align-self:center}
+.lc-menu-close:hover{opacity:1}
+.lc-hmenu2{position:fixed;z-index:2900;display:none;width:min(252px,calc(100vw - 16px))}
+/* the mail plusrow's old inline menu never shows: the plus opens the ONE
+   unified panel; the hidden row remains only as click-through machinery
+   for Add a line / Add a chapter. */
+.lc-app .mail-plusmenu{display:none!important}
+/* BOARD GLOW = THE BOARD'S OWN COLOUR (Shawn ~16:29 MST): the under-glow
+   takes --dc, the speaker colour the board already carries (Naya red ·
+   Shawn indigo) — never one purple for everyone. */
+.lc-app .lc-msg{box-shadow:0 16px 30px rgba(0,0,0,.75),0 0 24px -6px var(--dc,#7d00e6)}
+.lc-app .lc-msg:hover{box-shadow:0 18px 34px rgba(0,0,0,.82),0 0 34px -4px var(--dc,#7d00e6)}
+/* THE CONVERSATION MIRRORS: my head reads from the right, theirs from
+   the left, all the way down the thread. */
+.lc-row.mine .gboard-head{flex-direction:row-reverse}
+/* COMPOSER ANATOMY (Shawn ~16:22-16:25 MST): dictate + enter INSIDE the
+   block at its far right; the plus alone below; no Save button — Enter
+   is the save. */
+.lc-comp-cluster{display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:flex-start;padding-top:4px}
+.lc-comp-cluster.mail{flex-direction:row;justify-content:flex-end;margin-top:12px;padding-top:0}
+/* BUTTONS — the module's own harvested .naya-dialog-btn dress (the Code
+   Set pill: obsidian, elevated, rim + glow in the button's own colour,
+   shimmer sweep) carried onto the mail face's buttons. */
+.lc-app .hz-btn:not(.mail-plusbtn){position:relative;overflow:hidden;background:#050607;border:1.5px solid var(--glow,rgba(248,247,251,.9));border-radius:999px;box-shadow:inset 0 -8px 16px rgba(0,0,0,.8),0 0 18px -4px var(--glow,rgba(248,247,251,.45)),0 12px 26px rgba(0,0,0,.6);font-weight:800;letter-spacing:.03em}
+.lc-app .hz-btn:not(.mail-plusbtn)::after{content:"";position:absolute;top:0;bottom:0;width:42%;left:-90%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.13),transparent);animation:clone-shimmer 5.2s ease-in-out infinite;pointer-events:none}
+.lc-app .hz-btn:not(.mail-plusbtn):hover{transform:translateY(-2px);box-shadow:inset 0 0 0 1.5px var(--glow,rgba(248,247,251,.9)),inset 0 -6px 14px rgba(0,0,0,.65),0 0 16px -2px var(--glow,rgba(248,247,251,.45)),0 14px 30px rgba(0,0,0,.6)}
+.lc-app .hz-btn:not(.mail-plusbtn):active{transform:translateY(1px)}
+.lc-app #mailSendBtn{--glow:#0f52ba}
+.lc-app #mailDestBtn{--glow:#8e24aa}
+.lc-app #mailSaveBtn{--glow:#d4a017}
+.lc-app .mail-attach-door{--glow:#07925f}
+.lc-app .mail-dd-menu .hz-btn{--glow:#d4a017;text-align:left}
+.lc-app .mail-dd-menu .hz-btn.mail-dest{--glow:#0f52ba}
+.lc-app .mail-dd-menu .hz-btn.mail-dest.on{box-shadow:inset 0 0 0 1.5px var(--glow),0 0 14px -2px var(--glow)}
+/* the links input takes the same family care */
+.lc-app .mail-sig-link-input{background:#050607;border:1.5px solid #0f52ba;border-radius:12px;padding:10px 14px;color:#fff;box-shadow:inset 0 2px 8px rgba(0,0,0,.6);font-size:17px}
+.lc-app .mail-sig-link-input:focus{outline:none;border-color:#57a0ff;box-shadow:inset 0 2px 8px rgba(0,0,0,.6),0 0 0 2px rgba(15,82,186,.7),0 0 22px rgba(15,82,186,.55)}
+/* SIGNATURE — alias + tagline, elegant (Shawn ~16:31 MST) */
+.lc-app .mail-sig-name{font-family:Marcellus,serif;font-size:25px;letter-spacing:.02em;color:#fff}
+.lc-app .mail-sig-motto{display:block;color:#f5c86b;font-family:Marcellus,serif;font-size:19px;margin-top:2px}
+.lc-app .mail-sig-id{color:rgba(255,255,255,.72);font-size:17px;margin-top:2px}
+</style>
+<script>
+/* COMPOSER ANATOMY (Shawn ~16:22-16:25 MST), applied over the built
+   composer: dictate + enter move INSIDE the block, far right; the
+   composer's Save ball is removed (Enter is the save); the plus stands
+   alone below the block; Enter also lands the message in the Vault
+   store — send and save are one act. The Mail board gains the same
+   inside cluster (dictate + enter). */
+(function(){
+  function ready(fn){ if(document.readyState!=='loading') fn(); else document.addEventListener('DOMContentLoaded', fn); }
+  ready(function(){
+    var main=document.querySelector('.lc-comp-main');
+    if(main && !main.querySelector('.lc-comp-cluster')){
+      var cl=document.createElement('div'); cl.className='lc-comp-cluster dm'; main.appendChild(cl);
+      ['btn-mic','btn-send'].forEach(function(id){ var b=document.getElementById(id); if(b) cl.appendChild(b); });
+    }
+    var sb=document.getElementById('btn-save'); if(sb) sb.remove();
+    var bl=document.getElementById('btn-later'); if(bl) bl.style.marginRight='auto';
+    function seatMailCluster(){
+      var board=document.getElementById('mailBoard');
+      if(!board || board.querySelector('.lc-comp-cluster')) return !!board;
+      var mc=document.createElement('div'); mc.className='lc-comp-cluster mail';
+      mc.innerHTML='<button type="button" class="lc-iconbtn" id="mail-dict" title="Dictate" aria-label="Dictate — speak and your words land in the mail"><span class="orb sym-orb" style="--s:40px"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg></span></button>'
+        +'<button type="button" class="lc-iconbtn" id="mail-enter" title="Enter — sends the mail and saves it" aria-label="Enter — sends the mail and saves it"><span class="orb sym-orb" style="--s:40px"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="2"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4 18-7z"/></svg></span></button>';
+      board.appendChild(mc);
+      mc.querySelector('#mail-dict').addEventListener('click',function(){ var mic=document.querySelector('#mailBlocks [data-act="mic"]'); if(mic) mic.click(); });
+      mc.querySelector('#mail-enter').addEventListener('click',function(){ var send=document.getElementById('mailSendBtn'); if(send) send.click(); });
+      return true;
+    }
+    if(!seatMailCluster()){ var tries=0; var iv=setInterval(function(){ tries++; if(seatMailCluster() || tries>24) clearInterval(iv); },500); }
+    /* ENTER IS THE SAVE: the send act and the save act are one. The
+       composer's own send persists the piece; this hook lands the same
+       words in the Vault store in the same act (capture phase, before
+       the composer clears). */
+    if(!window.__lcEnterSave){
+      window.__lcEnterSave=true;
+      function vaultOnEnter(){
+        var texts=[].slice.call(document.querySelectorAll('#blocks textarea')).map(function(t){ return t.value.trim(); }).filter(Boolean);
+        if(!texts.length) return;
+        try{ var v=JSON.parse(localStorage.getItem('lc-vault-v1')||'[]'); v.unshift({kind:'dm-enter', texts:texts, ts:Date.now()}); localStorage.setItem('lc-vault-v1', JSON.stringify(v)); }catch(e){}
+      }
+      document.addEventListener('click',function(e){ if(e.target.closest && e.target.closest('#btn-send')) vaultOnEnter(); },true);
+      document.addEventListener('keydown',function(e){ if(e.key==='Enter' && !e.shiftKey && e.target.tagName==='TEXTAREA' && e.target.closest('#blocks')) vaultOnEnter(); },true);
+    }
+  });
+})();
 </script>
 </body></html>
 <style id="lc-round3-css">
@@ -7097,7 +7290,7 @@ rule (0-2-0) outranked .r51-door's absolute seat (0-1-0) and dropped the door to
       '<div id="mailBlocks"></div>' +
       '<div class="mail-signature">' +
       '<div class="mail-sig-name" id="sigName" contenteditable="true">' + esc(state.signature.name) + '</div>' +
-      '<div class="mail-sig-id">shawn@nayanet.app</div><div class="mail-sig-motto" id="sigMotto" hidden>' + esc(state.signature.motto) + '</div>' +
+      '<div class="mail-sig-motto" id="sigMotto">' + esc(state.signature.motto) + '</div>' +
       '<input id="sigLink" class="mail-sig-link-input" type="text" placeholder="Your links — separate with commas"></div>' +
       /* PLUS MODEL: the single end-of-board plus bar is REMOVED — a plus now stands after every block inside #mailBlocks (see plusRowHTML). */
             /* UNIFICATION: the mail layer's own media panel is REMOVED. Add image / Add video open the shared universal-page frame (window.__mailOpenUA) — one door only. */
@@ -7553,38 +7746,44 @@ try{ var dmap=JSON.parse(localStorage.getItem('ua-demo-vid-v1')||'{}'); var dall
   });
   /* Save to Vault on every landed DM message (autosave is the default; this
      is the citizen's own hand on it, standing on the message itself). */
-  function seatVaultBtns(){
-    document.querySelectorAll('#conv .lc-msg').forEach(function(msg){
-      if(msg.querySelector('.lc-msg-vault')) return;
-      if(getComputedStyle(msg).position==='static') msg.style.position='relative';
-      var b=document.createElement('button'); b.type='button'; b.className='lc-msg-vault'; b.textContent='Save to Vault';
-      b.addEventListener('click',function(ev){
-        ev.stopPropagation();
-        var texts=[].slice.call(msg.querySelectorAll('p')).map(function(p){ return p.textContent.trim(); }).filter(Boolean);
-        try{ var v=JSON.parse(localStorage.getItem('lc-vault-v1')||'[]'); v.unshift({kind:'dm', texts:texts, ts:Date.now()}); localStorage.setItem('lc-vault-v1', JSON.stringify(v)); }catch(e){}
-        b.textContent='Saved \u2713'; setTimeout(function(){ b.textContent='Save to Vault'; },2200);
-      });
-      msg.appendChild(b);
-    });
-  }
+  function seatVaultBtns(){ /* RETIRED (Shawn ~16:25 MST): no hovering Save to Vault pill over a message, ever. Per-message save lives in the message's own menu; everything autosaves to the Vault by default. */ }
   new MutationObserver(seatVaultBtns).observe(document.getElementById('conv')||document.body, {childList:true, subtree:true});
   seatVaultBtns();
 })();
 </script>
 
 <script>
-/* Block hover menu — Hub sidebar-menu pattern: hover a block, its menu pops
-   up right there; edit in place through the one unified panel. */
+/* Block/message menu — the template menu's own form (clone rows), seated
+   at the block it belongs to. Composer block: Edit text · Add image ·
+   Add video · Add audio. Landed message: Edit text · Save to Vault ·
+   Save as note. No hovering pills anywhere. */
 (function(){
-  var menu=document.createElement('div'); menu.className='lc-hmenu'; menu.id='lc-hmenu';
-  menu.innerHTML='<button type="button" class="mi" data-hm="edit">Edit this block</button><button type="button" class="mi" data-hm="add">Add \u2014 image, video, audio, text</button>';
+  var FLOWH = { purple:'#8e24aa', sapphire:'#0f52ba', emerald:'#07925f', gold:'#d4a017', red:'#c62828' };
+  var GH = {
+    txt:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5.5h14M12 5.5V19"/></svg>',
+    img:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16.5l-4.8-4.8a1.8 1.8 0 0 0-2.5 0L6 19.4"/></svg>',
+    vid:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="13" height="13" rx="2.5"/><path d="M16 10.2l5-2.7v9l-5-2.7"/></svg>',
+    aud:'<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6"/><path d="M18 6.8a7.4 7.4 0 0 1 0 10.4"/></svg>',
+    save:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v5h7V3"/><path d="M8 21v-7h8v7"/></svg>'
+  };
+  function row(act, color, glyph, label){
+    return '<button type="button" class="clone-row" data-hm="'+act+'" style="--c:'+color+';--cg:'+color+'8c"><span class="ball"><span class="marbleflow"></span>'+glyph+'</span><span class="lbl">'+label+'</span></button>';
+  }
+  var menu=document.createElement('div'); menu.className='clone-menu lc-hmenu2'; menu.id='lc-hmenu';
   document.querySelector('.lc-app').appendChild(menu);
-  var cur=null, hideT=null;
-  function kindFor(blk){ return (blk.closest && blk.closest('#blocks')) ? 'composer' : 'landed'; }
+  var cur=null, curKind=null, hideT=null;
+  function fill(blk){
+    curKind = blk.classList.contains('lc-msg') ? 'msg' : 'block';
+    if(curKind==='msg'){
+      menu.innerHTML = row('edit',FLOWH.emerald,GH.txt,'Edit text') + row('vault',FLOWH.gold,GH.save,'Save to Vault') + row('note',FLOWH.sapphire,GH.save,'Save as note');
+    } else {
+      menu.innerHTML = row('edit',FLOWH.emerald,GH.txt,'Edit text') + row('img',FLOWH.purple,GH.img,'Add image') + row('vid',FLOWH.sapphire,GH.vid,'Add video') + row('aud',FLOWH.gold,GH.aud,'Add audio');
+    }
+  }
   function show(blk){
-    cur=blk; if(hideT){ clearTimeout(hideT); hideT=null; }
+    cur=blk; fill(blk); if(hideT){ clearTimeout(hideT); hideT=null; }
     menu.style.display='block';
-    var r=blk.getBoundingClientRect(), mw=menu.offsetWidth||220;
+    var r=blk.getBoundingClientRect(), mw=menu.offsetWidth||252;
     var left=Math.min(Math.max(8, r.right-mw-8), window.innerWidth-mw-8);
     var top=r.top+8; if(top+menu.offsetHeight>window.innerHeight-8) top=Math.max(8, r.bottom-menu.offsetHeight-8);
     menu.style.left=left+'px'; menu.style.top=top+'px';
@@ -7592,7 +7791,7 @@ try{ var dmap=JSON.parse(localStorage.getItem('ua-demo-vid-v1')||'{}'); var dall
   function hideSoon(){ if(hideT) clearTimeout(hideT); hideT=setTimeout(function(){ menu.style.display='none'; cur=null; },260); }
   document.addEventListener('mouseover',function(e){
     if(e.target.closest && e.target.closest('#lc-hmenu')){ if(hideT){ clearTimeout(hideT); hideT=null; } return; }
-    var blk=e.target.closest ? e.target.closest('.lc-block') : null;
+    var blk=e.target.closest ? (e.target.closest('.lc-block') || e.target.closest('#conv .lc-msg')) : null;
     if(blk){ if(blk!==cur) show(blk); else if(hideT){ clearTimeout(hideT); hideT=null; } }
     else if(cur) hideSoon();
   });
@@ -7604,9 +7803,18 @@ try{ var dmap=JSON.parse(localStorage.getItem('ua-demo-vid-v1')||'{}'); var dall
   });
   menu.addEventListener('click',function(e){
     var b=e.target.closest('[data-hm]'); if(!b||!cur) return;
-    var blk=cur; menu.style.display='none'; cur=null;
-    var eb=blk.querySelector('.lc-editbtn') || document.querySelector('.lc-editbtn');
-    if(eb) eb.click();
+    var blk=cur, kind=curKind, act=b.getAttribute('data-hm');
+    menu.style.display='none'; cur=null;
+    if(kind==='msg'){
+      var texts=[].slice.call(blk.querySelectorAll('p')).map(function(p){ return p.textContent.trim(); }).filter(Boolean);
+      if(act==='vault'){ try{ var v=JSON.parse(localStorage.getItem('lc-vault-v1')||'[]'); v.unshift({kind:'dm', texts:texts, ts:Date.now()}); localStorage.setItem('lc-vault-v1', JSON.stringify(v)); }catch(err){} return; }
+      if(act==='note'){ try{ store.notes.unshift({blocks:texts, text:texts.join('\n'), cat:'Personal', img:null, vid:null, ratio:'16:9'}); save(); renderStores(); }catch(err){} return; }
+      if(act==='edit'){ openAddPanel({kind:'landed', el:blk, door:'block'}); return; }
+      return;
+    }
+    if(act==='edit'){ var ta=blk.querySelector('textarea'); if(ta) ta.focus(); return; }
+    if(act==='img' || act==='vid'){ addTarget=blk; addPick(act); return; }
+    if(act==='aud'){ openAddPanel({kind:'composer', el:blk, door:'block'}); renderPanelAudio(); return; }
   });
   window.addEventListener('scroll',function(){ menu.style.display='none'; cur=null; },true);
 })();
