@@ -26748,53 +26748,5 @@ header.top .powercast-topbtn svg{width:30px!important;height:30px!important}
   }catch(e){} }
 })();
 </script>
-<style id="cvrFoldStyle">
-/* CANADA COVER FOLD (2026-12-07, Shawn's tap) - the Hub cover seat takes the
-   cover service's own seat geometry (420px phone / 495px wide - the geometry
-   the official cover was built and measured for) so the official cover stands
-   whole inside it, cluster and all. Scoped to the cover seat only. */
-#uhTop #cvr.ph-cover{height:420px!important;max-height:none!important}
-@media(min-width:1024px){#uhTop #cvr.ph-cover{height:495px!important}}
-#cvrCoverFrame{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;z-index:1;background:#0b0e12;overflow:hidden}
-</style>
-<script id="cvrFoldScript">
-/* CANADA COVER FOLD (2026-12-07, Shawn's tap) - the seat consumes the Default
-   Cover Service: the signed-in citizen's own official cover
-   (GET /cover/<alias>, worker naya-presence) stands in the seat, above the
-   baked image, below the seat's own furniture (Change cover, memberships).
-   No alias (a visitor) -> nothing changes; the baked cover stands as before.
-   The Hub's boot can rebuild the header while it restores the citizen's
-   world; the small guard below simply re-seats the frame if that rebuild
-   ever carries it away. It touches nothing else. */
-(function(){
-  function alias(){ try{ return (localStorage.getItem('nayanet_smart_alias')||'').trim(); }catch(e){ return ''; } }
-  function fold(){
-    try{
-      var a=alias(); if(!a) return;
-      var cvr=document.getElementById('cvr'); if(!cvr) return;
-      var h = window.innerWidth>=1024 ? '495px' : '420px';
-      try{ cvr.style.setProperty('height', h, 'important'); cvr.style.setProperty('max-height','none','important'); }catch(e){}
-      if(document.getElementById('cvrCoverFrame')) return;
-      var f=document.createElement('iframe');
-      f.id='cvrCoverFrame';
-      f.title='Your home cover';
-      f.setAttribute('allow','autoplay; fullscreen');
-      f.setAttribute('scrolling','no');
-      f.src='https://naya-presence.nayapower.workers.dev/cover/'+encodeURIComponent(a);
-      cvr.insertBefore(f, cvr.firstChild);
-    }catch(e){}
-  }
-  fold();
-  document.addEventListener('DOMContentLoaded', fold);
-  window.addEventListener('load', fold);
-  setTimeout(fold, 600); setTimeout(fold, 2000); setTimeout(fold, 5000);
-  setTimeout(fold, 12000); setTimeout(fold, 25000);
-  try{
-    var mo=new MutationObserver(function(){ fold(); });
-    mo.observe(document.documentElement,{childList:true,subtree:true});
-    setTimeout(function(){ try{ mo.disconnect(); }catch(e){} }, 60000);
-  }catch(e){}
-})();
-</script>
 </body></body>
 </html>
