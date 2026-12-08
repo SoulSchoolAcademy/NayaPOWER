@@ -914,6 +914,21 @@ var KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6
 function smartName(){ try{ var q=new URLSearchParams(location.search).get('me'); if(q){ localStorage.setItem('nayanet_smart_name', q); } var sn=(localStorage.getItem('nayanet_smart_name')||'').trim(); if(!sn){ var sa=''; try{ sa=(window.__nayaAlias||localStorage.getItem('nayanet_smart_alias')||'').trim(); }catch(e){} if(sa){ sn=sa; try{ localStorage.setItem('nayanet_smart_name', sa); }catch(e){} } } return sn; }catch(e){ return ''; } }
 var ME = smartName();
 
+/* — the front-door handoff (repair, 2026-12-08): a citizen's session
+   lives at the front door — nayanet.app, in that origin's own store.
+   This page served on that origin (at /pi) can read it; served at
+   project.nayanet.app it cannot, and the bare portal hands nothing
+   back — a citizen the front door knows arrived at PI's root as a
+   stranger, and the sign-in sent him in a circle. So: a citizen this
+   page CAN name, while on the front-door origin, is handed straight
+   to their projects at PI's own home, alias in the path — the worker
+   seats the alias on this device and PI's session is established.
+   And the way TO the front door from PI's home is the /pi door,
+   never the bare portal. On the front-door origin itself, the door
+   is the front door proper, where signing in actually happens. — */
+function frontDoorUrl(){ return location.hostname==='nayanet.app' ? 'https://nayanet.app/' : 'https://nayanet.app/pi'; }
+if(ME && location.hostname==='nayanet.app'){ location.replace('https://project.nayanet.app/'+encodeURIComponent(ME)); }
+
 function req(method, path, body){
   var opts={method:method, headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json'}};
   if(body){ opts.body=JSON.stringify(body); opts.headers['Prefer']='return=representation'; }
@@ -1373,9 +1388,11 @@ function pickerScreen(kind){
 /* — the bottom bar's ADD is this page's own door in: from home it opens
    START; inside a project it opens the project's Add screen — both live
    at deck position 1 by construction. The bar itself is harvested
-   byte-true; only the wiring is the app's. — */
+   byte-true; only the wiring is the app's. Signed out, the deck holds
+   only the sign-in screen and position 1 does not exist — ADD takes
+   the citizen to the front door instead. ADD is never a dead tap. — */
 var barAdd=document.getElementById('sp-hub-add');
-if(barAdd) barAdd.addEventListener('click', function(e){ e.preventDefault(); show(1); });
+if(barAdd) barAdd.addEventListener('click', function(e){ e.preventDefault(); if(!ME){ location.href=frontDoorUrl(); return; } show(1); });
 
 /* — a truly signed-out landing is ONE door: the front door's own
    sign-in. There is no PI-internal sign-in step and no project deck
@@ -1385,7 +1402,7 @@ if(barAdd) barAdd.addEventListener('click', function(e){ e.preventDefault(); sho
 function signInScreen(){
   var s=board('Your projects','Sign in at the front door, and your projects are waiting — they gather here, under your name.','#8e24aa');
   var rb=el('div','r-rowbtns');
-  rb.appendChild(pill('SIGN IN →','#8e24aa', function(){ location.href='https://nayanet.app/'; }, 'enter'));
+  rb.appendChild(pill('SIGN IN →','#8e24aa', function(){ location.href=frontDoorUrl(); }, 'enter'));
   s.inner.appendChild(rb);
   var st=statusLine(s.inner);
   st.textContent='One sign-in at the front door covers everything — Project Intelligence never asks you to sign in twice.';
