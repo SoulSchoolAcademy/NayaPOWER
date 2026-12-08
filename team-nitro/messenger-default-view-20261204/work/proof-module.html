@@ -1820,6 +1820,10 @@ body{background:#010102;font-family:"Marcellus",Georgia,serif;color:#fff}
  .lc-stamp-plaque{gap:3px;padding:5px 4px}
  .lc-dayline .lc-tile{min-width:15px;height:21px;padding:0 1px}
  .lc-time{letter-spacing:0}
+ .lc-main .lc-dayline .ib-stamp{gap:5px;flex-wrap:wrap;row-gap:4px}
+ .lc-dayline{white-space:normal}
+ .lc-dayline .ib-stamp-date{font-size:15px}
+ .lc-dayline .ib-stamp-time{margin-left:2px}
 }
 
 /* ===== COMPLETION ROUND: Smart Post · send-time destinations · recipient combo · Later · the one rail ===== */
@@ -3706,16 +3710,30 @@ function renderPanelMain(){
        per-block four, then the board four, in the template's look — and
        NOTHING else in the area. No block tools, no Save To, no Send, no
        Add a line, no Add Smart Block row: the board four IS the board
-       door (before/after open the template's arrangement step). The same
-       plus on DM · Mail · Post · Notes. */
+       door (before/after open the template's arrangement step).
+       CORRECTED (Shawn ~17:29-17:31 MST): DM is the carve-out — its plus
+       is FIVE rows (the add four + Delete message), no arrangement rows
+       at all; the full panel (Mail · Post · Notes · pages) keeps the
+       eight, split by a LINE after Add audio. */
     h+=panelHead('Add','');
     if(ctx.kind==='mail'){
       h+=rowBtn('m-edit',FLOWM.emerald,GLYPH.txt,'Edit text')+rowBtn('m-img',FLOWM.purple,GLYPH.img,'Add image')+rowBtn('m-vid',FLOWM.sapphire,GLYPH.vid,'Add video')+rowBtn('m-aud',FLOWM.gold,GLYPH.aud,'Add audio');
     } else {
       h+=rowBtn('a-txt',FLOWM.emerald,GLYPH.txt,'Edit text')+rowBtn('a-img',FLOWM.purple,GLYPH.img,'Add image')+rowBtn('a-vid',FLOWM.sapphire,GLYPH.vid,'Add video')+rowBtn('a-aud',FLOWM.gold,GLYPH.aud,'Add audio');
     }
-    h+='<div style="height:8px"></div>'
-      +rowBtn('bd-before',FLOWM.sapphire,GLYPH.before,'Add before')+rowBtn('bd-after',FLOWM.purple,GLYPH.after,'Add after')+rowBtn('bd-replace',FLOWM.gold,GLYPH.replace,'Replace this one')+rowBtn('bd-delete',FLOWM.red,GLYPH.del,'Delete this board');
+    if(ctx.kind!=='mail' && dest==='dm'){
+      /* DM — FIVE ROWS ONLY (Shawn ~17:29-17:31 MST): "Take those three off
+         for DM… I would just take out Add before and Add after and Replace
+         this one. With delete [staying]." The fifth row is about the
+         MESSAGE, never the board: "Just delete message." */
+      h+=rowBtn('dm-delete',FLOWM.red,GLYPH.del,'Delete message');
+    } else {
+      /* THE FULL PANEL — the add four above the LINE, the arrangement four
+         below it (Shawn ~17:31 MST: "the separator is a LINE directly
+         after Add audio"). */
+      h+='<div class="clone-sep" role="separator" aria-hidden="true"></div>'
+        +rowBtn('bd-before',FLOWM.sapphire,GLYPH.before,'Add before')+rowBtn('bd-after',FLOWM.purple,GLYPH.after,'Add after')+rowBtn('bd-replace',FLOWM.gold,GLYPH.replace,'Replace this one')+rowBtn('bd-delete',FLOWM.red,GLYPH.del,'Delete this board');
+    }
   }
   h+='<div class="lc-pstatus" role="status"></div>';
   h+='<button class="lc-menu-close" type="button" data-pact="close">Close</button>';
@@ -3803,6 +3821,15 @@ document.querySelector('.lc-add-card').addEventListener('click', function(e){
   if(pact.indexOf('sb-')===0){ var layout=pact.slice(3); closePanel(); if(ctx.kind==='landed' && ctx.el){ var tmp2=sbBuild(layout); var lb2=sbLandedBoard(tmp2, false); ctx.el.after(lb2); wireOrbs(lb2); } else insertSB(layout, ctx.el||activeBlock); return; }
   /* BOARD PANEL — where the new board stands (template behaviour) */
   if(pact==='bd-before' || pact==='bd-after' || pact==='bd-replace'){ renderPanelArrange(pact.slice(3)); return; }
+  if(pact==='dm-delete'){
+    /* DM Delete message: the block being composed goes (its own X path —
+       remove, or clear when it is the only block); a landed DM board the
+       plus was opened on goes as one message. No board language in DM. */
+    var delElD=ctx.el||activeBlock;
+    closePanel();
+    if(delElD){ var xD=delElD.querySelector('.lc-block-x'); if(xD){ xD.click(); } else if(delElD.parentNode && delElD.closest('#conv')){ delElD.remove(); } else if(delElD.parentNode && delElD.parentNode!==blocksEl){ delElD.remove(); } else if(delElD.parentNode===blocksEl && blocksEl.children.length>1){ delElD.remove(); } }
+    return;
+  }
   if(pact==='bd-delete'){
     var delEl=ctx.el||activeBlock;
     closePanel();
@@ -3871,6 +3898,37 @@ document.querySelector('.lc-add-card').addEventListener('click', function(e){
 document.getElementById('add-overlay').addEventListener('click', function(e){ if(e.target===this) closePanel(); });
 var _addClose=document.getElementById('add-close'); if(_addClose) _addClose.addEventListener('click', closePanel);
 /* seats: tap a seat (or its corner tool) to change what it carries */
+/* COMPOSER ARRANGEMENT — POST · NOTES ONLY (Shawn, 2026-12-07 ~17:28-17:31
+   MST): on the construction faces a citizen orders the blocks of the piece
+   being built before sending. The mover orbs live on the in-progress blocks
+   themselves — the mail layer's own on-block pattern — and swap through the
+   same DOM-order machinery the send walks. DM IS THE CARVE-OUT: dest 'dm'
+   seats nothing and strips anything seated; a DM's blocks land in order. */
+var MV_UP='<svg viewBox="0 0 24 24" width="14" height="14" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M5 14.5L12 7.5l7 7"/></svg>';
+var MV_DN='<svg viewBox="0 0 24 24" width="14" height="14" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9.5l7 7 7-7"/></svg>';
+function mvClusterHTML(){ return '<button type="button" class="lc-mv" data-mv="up" title="Move this block up" aria-label="Move this block up"><span class="orb sym-orb" style="--s:30px">'+MV_UP+'</span></button><button type="button" class="lc-mv" data-mv="down" title="Move this block down" aria-label="Move this block down"><span class="orb sym-orb" style="--s:30px">'+MV_DN+'</span></button>'; }
+function seatMovers(){
+  var on=(dest==='post'||dest==='note');
+  var kids=blocksEl.children;
+  Array.prototype.forEach.call(kids,function(d,i){
+    var cl=d.querySelector(':scope > .lc-mvcluster');
+    if(!on || kids.length<2){ if(cl) cl.remove(); return; }
+    if(!cl){ cl=document.createElement('div'); cl.className='lc-mvcluster'; cl.innerHTML=mvClusterHTML(); d.appendChild(cl); wireOrbs(cl); }
+    var up=cl.querySelector('[data-mv="up"]'), dn=cl.querySelector('[data-mv="down"]');
+    if(up) up.style.display = i===0 ? 'none' : '';
+    if(dn) dn.style.display = i===kids.length-1 ? 'none' : '';
+  });
+}
+blocksEl.addEventListener('click', function(e){
+  var mv=e.target.closest('[data-mv]'); if(!mv) return;
+  if(dest!=='post' && dest!=='note') return;
+  var blk=mv.closest('.lc-block'); if(!blk || blk.parentNode!==blocksEl) return;
+  var sib=(mv.getAttribute('data-mv')==='up') ? blk.previousElementSibling : blk.nextElementSibling;
+  if(sib){ if(mv.getAttribute('data-mv')==='up') blocksEl.insertBefore(blk, sib); else blocksEl.insertBefore(sib, blk); refreshBlockHeads(); }
+});
+new MutationObserver(function(){ seatMovers(); }).observe(blocksEl, {childList:true});
+var _rbhMv=refreshBlockHeads; refreshBlockHeads=function(){ _rbhMv(); seatMovers(); };
+seatMovers();
 blocksEl.addEventListener('click', function(e){
   var tool=e.target.closest('.lc-seat-tool');
   var seat=e.target.closest('.lc-seat');
@@ -3891,6 +3949,32 @@ document.getElementById('face-mail').addEventListener('click', function(e){
   if(row){ var n=row.previousElementSibling; while(n && !n.hasAttribute('data-block')) n=n.previousElementSibling; prev=n; }
   openAddPanel({kind:'mail', el:prev, insert:idx, door:'plus'});
 }, true);
+/* MAIL ARRANGEMENT (Shawn, 2026-12-07 ~17:28-17:31 MST): mail is
+   construction — its composing blocks carry the same mover orbs, wired to
+   the mail layer's OWN Move up / Move down buttons (the .mail-ctl
+   machinery the organization seam took off the board face), so the layer's
+   state, render and autosave do the work. Landed mail carries none. */
+function mailMovers(){
+  var host=document.getElementById('mailBlocks'); if(!host) return;
+  var kids=host.querySelectorAll(':scope > [data-block]');
+  kids.forEach(function(b, i){
+    var up=b.querySelector('button[data-act="up"]'), dn=b.querySelector('button[data-act="down"]');
+    var cl=b.querySelector(':scope > .lc-mvcluster');
+    if(!up || !dn || kids.length<2){ if(cl) cl.remove(); return; }
+    if(!cl){
+      cl=document.createElement('div'); cl.className='lc-mvcluster';
+      cl.innerHTML=mvClusterHTML();
+      cl.querySelector('[data-mv="up"]').addEventListener('click', function(e){ e.stopPropagation(); up.click(); });
+      cl.querySelector('[data-mv="down"]').addEventListener('click', function(e){ e.stopPropagation(); dn.click(); });
+      b.appendChild(cl); wireOrbs(cl);
+    }
+    var u2=cl.querySelector('[data-mv="up"]'), d2=cl.querySelector('[data-mv="down"]');
+    if(u2) u2.style.display = i===0 ? 'none' : '';
+    if(d2) d2.style.display = i===kids.length-1 ? 'none' : '';
+  });
+}
+new MutationObserver(function(){ mailMovers(); }).observe(document.getElementById('face-mail'), {childList:true, subtree:true});
+mailMovers();
 function mailEditOrbs(){
   /* ONE DOOR PER BLOCK (Shawn ~16:32 MST): the mail edit orb is OFF —
      the plus is the one door; words edit by tapping the block itself.
@@ -5267,6 +5351,11 @@ window.BoardActions = (() => {
 .clone-menu[hidden]{display:none!important}
 .clone-row{--c:#8e24aa;--cg:rgba(142,36,170,.55);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:flex-start;gap:10px;width:100%;box-sizing:border-box;min-height:52px;padding:6px 14px 6px 6px;border-radius:16px;border:1.5px solid var(--c);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 26%,#0a0a0e 74%) 0%,#0c0c10 55%,#050607 100%);color:#fff;font-family:Marcellus,serif;font-size:17px;letter-spacing:.04em;text-align:left;cursor:pointer;box-shadow:0 10px 20px rgba(0,0,0,.84),0 14px 20px -10px var(--cg),inset 0 1px 0 rgba(255,255,255,.20),inset 0 -6px 12px rgba(0,0,0,.55);text-shadow:0 2px 0 rgba(0,0,0,.85);transition:transform .25s cubic-bezier(.34,1.56,.64,1),box-shadow .25s ease}
 .clone-row + .clone-row{margin-top:8px}
+.clone-sep{height:1px;flex:0 0 auto;margin:1px 6px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.34),transparent)}
+.lc-mvcluster{position:absolute;top:10px;z-index:6;display:flex;gap:6px}
+#blocks .lc-mvcluster{right:48px}
+#mailApp .lc-mvcluster{right:10px}
+.lc-mv{background:none;border:0;padding:0;cursor:pointer;line-height:0}
 .clone-row::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;background:conic-gradient(from var(--a),transparent 0deg,var(--c) 34deg,rgba(255,255,255,.95) 58deg,var(--c) 82deg,transparent 124deg,transparent 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;animation:clone-chase 7s linear infinite;opacity:.95;pointer-events:none}
 .clone-row::after{content:"";position:absolute;top:0;bottom:0;width:42%;left:-90%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.13),transparent);animation:clone-shimmer 5.2s ease-in-out infinite;pointer-events:none}
 .clone-row:hover{transform:translateY(-1px);box-shadow:0 14px 26px rgba(0,0,0,.85),0 0 22px var(--cg),0 16px 24px -8px var(--cg),inset 0 1px 0 rgba(255,255,255,.28),inset 0 -6px 12px rgba(0,0,0,.55)}
@@ -5320,20 +5409,28 @@ window.BoardActions = (() => {
    is the save. */
 .lc-comp-cluster{display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:flex-start;padding-top:4px}
 .lc-comp-cluster.mail{flex-direction:row;justify-content:flex-end;margin-top:12px;padding-top:0}
-/* BUTTONS — the module's own harvested .naya-dialog-btn dress (the Code
-   Set pill: obsidian, elevated, rim + glow in the button's own colour,
-   shimmer sweep) carried onto the mail face's buttons. */
-.lc-app .hz-btn:not(.mail-plusbtn){position:relative;overflow:hidden;background:#050607;border:1.5px solid var(--glow,rgba(248,247,251,.9));border-radius:999px;box-shadow:inset 0 -8px 16px rgba(0,0,0,.8),0 0 18px -4px var(--glow,rgba(248,247,251,.45)),0 12px 26px rgba(0,0,0,.6);font-weight:800;letter-spacing:.03em}
-.lc-app .hz-btn:not(.mail-plusbtn)::after{content:"";position:absolute;top:0;bottom:0;width:42%;left:-90%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.13),transparent);animation:clone-shimmer 5.2s ease-in-out infinite;pointer-events:none}
-.lc-app .hz-btn:not(.mail-plusbtn):hover{transform:translateY(-2px);box-shadow:inset 0 0 0 1.5px var(--glow,rgba(248,247,251,.9)),inset 0 -6px 14px rgba(0,0,0,.65),0 0 16px -2px var(--glow,rgba(248,247,251,.45)),0 14px 30px rgba(0,0,0,.6)}
-.lc-app .hz-btn:not(.mail-plusbtn):active{transform:translateY(1px)}
-.lc-app #mailSendBtn{--glow:#0f52ba}
-.lc-app #mailDestBtn{--glow:#8e24aa}
-.lc-app #mailSaveBtn{--glow:#d4a017}
-.lc-app .mail-attach-door{--glow:#07925f}
-.lc-app .mail-dd-menu .hz-btn{--glow:#d4a017;text-align:left}
-.lc-app .mail-dd-menu .hz-btn.mail-dest{--glow:#0f52ba}
-.lc-app .mail-dd-menu .hz-btn.mail-dest.on{box-shadow:inset 0 0 0 1.5px var(--glow),0 0 14px -2px var(--glow)}
+/* BUTTONS — HARVESTED FROM THE CODE SET, VERBATIM (Shawn ~17:38-17:39 MST:
+   "where you click Send to: one person — you just did the plainest, lamest
+   buttons. Why don't you just do the good ones to start with?").
+   The dress below is the Code Set's own bar button — .btnset .pill in
+   Naya_Code_Set__6.html — declaration bodies byte-identical (the patch
+   asserts them against the source file; harvest-pill-codeset.txt holds
+   the extract). Only the selector is re-scoped to the mail controls and
+   the colour rides the Code Set's own variables: --c the rim, --cg the
+   glow. Send sapphire · Save gold · Send to purple · Add a file emerald.
+   This REPLACES the earlier reinterpretation (a thinner recipe that read
+   as plain flat pills on Shawn's screen). */
+.lc-app .mail-sendbar .hz-btn, .lc-app #mailAttachDoor, .lc-app #mailPlayBtn, .lc-app .sig-add{--c:#fff; --cg:rgba(255,255,255,.45); display:inline-flex; align-items:center; justify-content:center; gap:10px; cursor:pointer; background:linear-gradient(180deg, #121218 0%, #0a0a0e 48%, #050607 100%); color:#fff; border:1.5px solid var(--c); border-radius:999px; padding:10px 24px; font-size:17px; letter-spacing:.06em; box-shadow:0 10px 20px rgba(0,0,0,.8),0 0 20px var(--cg), inset 0 1px 0 rgba(255,255,255,.30), inset 0 -8px 14px rgba(0,0,0,.55); transition:transform .25s ease,box-shadow .25s ease; text-shadow:0 2px 0 rgba(0,0,0,.85); text-decoration:none}
+.lc-app .mail-sendbar .hz-btn:hover, .lc-app .mail-sendbar .hz-btn:focus-visible, .lc-app #mailAttachDoor:hover, .lc-app #mailAttachDoor:focus-visible, .lc-app #mailPlayBtn:hover, .lc-app #mailPlayBtn:focus-visible, .lc-app .sig-add:hover, .lc-app .sig-add:focus-visible{transform:translateY(-3px); outline:none; background:linear-gradient(180deg, #16161e 0%, #0c0c11 48%, #050607 100%); box-shadow:0 16px 26px rgba(0,0,0,.85),0 0 38px var(--cg),0 0 78px var(--cg), inset 0 1px 0 rgba(255,255,255,.34), inset 0 -8px 14px rgba(0,0,0,.55)}
+.lc-app .mail-sendbar .hz-btn:active, .lc-app #mailAttachDoor:active, .lc-app #mailPlayBtn:active, .lc-app .sig-add:active{transform:scale(.97)}
+.lc-app .mail-sendbar .hz-btn.mail-dest.on{box-shadow:0 14px 24px rgba(0,0,0,.85),0 0 22px var(--cg), inset 0 2px 0 rgba(255,255,255,.42), inset 0 -8px 14px rgba(0,0,0,.6)}
+.lc-app #mailSendBtn{--c:#0f52ba;--cg:rgba(15,82,186,.55)}
+.lc-app #mailDestBtn{--c:#8e24aa;--cg:rgba(142,36,170,.55)}
+.lc-app #mailSaveBtn{--c:#d4a017;--cg:rgba(212,160,23,.55)}
+.lc-app #mailAttachDoor{--c:#07925f;--cg:rgba(7,146,95,.55)}
+.lc-app #mailPlayBtn{--c:#0f52ba;--cg:rgba(15,82,186,.55)}
+.lc-app .mail-dd-menu .hz-btn{--c:#d4a017;--cg:rgba(212,160,23,.55);text-align:left;justify-content:flex-start}
+.lc-app .mail-dd-menu .hz-btn.mail-dest{--c:#0f52ba;--cg:rgba(15,82,186,.55)}
 /* the links input takes the same family care */
 .lc-app .mail-sig-link-input{background:#050607;border:1.5px solid #0f52ba;border-radius:12px;padding:10px 14px;color:#fff;box-shadow:inset 0 2px 8px rgba(0,0,0,.6);font-size:17px}
 .lc-app .mail-sig-link-input:focus{outline:none;border-color:#57a0ff;box-shadow:inset 0 2px 8px rgba(0,0,0,.6),0 0 0 2px rgba(15,82,186,.7),0 0 22px rgba(15,82,186,.55)}
@@ -7724,7 +7821,7 @@ try{ var dmap=JSON.parse(localStorage.getItem('ua-demo-vid-v1')||'{}'); var dall
 .lc-app .mail-plusbtn{background:linear-gradient(180deg,#1b1c22,#060708)!important;border:1.5px solid rgba(142,36,170,.9)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 10px 22px rgba(0,0,0,.6),0 0 16px rgba(142,36,170,.4)!important;color:#fff!important}
 /* mail bottom-row dropdowns */
 .lc-app .mail-dd{position:relative;display:inline-block}
-.lc-app .mail-dd-menu{position:absolute;bottom:calc(100% + 8px);left:0;display:flex;flex-direction:column;gap:6px;background:linear-gradient(180deg,#1b1c22,#060708);border:1px solid rgba(255,255,255,.28);border-radius:14px;padding:8px;box-shadow:0 24px 48px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.2);z-index:60;min-width:190px}
+.lc-app .mail-dd-menu{position:absolute;top:calc(100% + 8px);left:0;display:flex;flex-direction:column;gap:6px;background:linear-gradient(180deg,#1b1c22,#060708);border:1px solid rgba(255,255,255,.28);border-radius:14px;padding:8px;box-shadow:0 24px 48px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.2);z-index:60;min-width:190px}
 .lc-app .mail-dd-menu[hidden]{display:none}
 .lc-app .mail-dd-menu .hz-btn{text-align:left;white-space:nowrap}
 /* signature identity line */
@@ -7820,4 +7917,111 @@ try{ var dmap=JSON.parse(localStorage.getItem('ua-demo-vid-v1')||'{}'); var dall
 })();
 </script>
 
+<style>
+/* SIGNATURE BUILDER (Shawn ~17:37-17:38 MST): pairs, tagline, editable title */
+.lc-app .sig-links{margin-top:10px;display:flex;flex-direction:column;gap:8px}
+.lc-app .sig-pair{display:flex;gap:8px;align-items:center}
+.lc-app .sig-pair .sig-label,.lc-app .sig-pair .sig-url{background:#050607;border:1.5px solid #0f52ba;border-radius:12px;padding:10px 14px;color:#fff;box-shadow:inset 0 2px 8px rgba(0,0,0,.6);font-size:17px;min-width:0}
+.lc-app .sig-pair .sig-label{flex:0 1 34%}
+.lc-app .sig-pair .sig-url{flex:1 1 auto}
+.lc-app .sig-pair .sig-label:focus,.lc-app .sig-pair .sig-url:focus{outline:none;border-color:#57a0ff;box-shadow:inset 0 2px 8px rgba(0,0,0,.6),0 0 0 2px rgba(15,82,186,.7),0 0 22px rgba(15,82,186,.55)}
+.lc-app .sig-pair-x{flex:0 0 auto;width:34px;height:34px;border-radius:50%;border:1.5px solid rgba(198,40,40,.85);background:#0a0a0e;color:#fff;font-size:17px;line-height:1;cursor:pointer;box-shadow:0 0 10px rgba(198,40,40,.35)}
+.lc-app .sig-add{align-self:flex-start;margin-top:2px;--c:#8e24aa;--cg:rgba(142,36,170,.55)}
+.lc-app .mail-sig-tagline{color:rgba(255,255,255,.88);font-size:17px;font-family:Marcellus,serif;margin-top:2px}
+.lc-app #sigTagline:empty:before,.lc-app #sigMotto:empty:before{content:attr(data-ph);color:rgba(255,255,255,.38)}
+.lc-app .mail-signature .mail-sig-link a{color:#57a0ff;text-decoration:none}
+.lc-app .mail-signature .mail-sig-link a:hover{text-decoration:underline}
+.lc-app #mailApp .hz-note:has(> #mailAutosaveNote:empty){display:none}
+</style>
+<script>
+/* SIGNATURE BUILDER + FACE MANNERS (Shawn 2026-12-07 ~17:37-17:40 MST).
+   A module seam over the mail layer: the layer's own state.signature
+   carries the new fields (its draft autosave persists them, buildSaved
+   copies them); the layer's own sigName input listener is the save
+   trigger (a bubbled input event makes the layer autosave the whole
+   state, new fields included). */
+(function(){
+  function sigState(){ try{ return window.__mail ? window.__mail.state().signature : null; }catch(e){ return null; } }
+  function kickSave(){ var nEl=document.getElementById('sigName'); if(nEl) nEl.dispatchEvent(new Event('input',{bubbles:true})); }
+  function cleanNote(){
+    var note=document.querySelector('#mailApp .hz-note'); if(!note || note.dataset.cleaned) return;
+    note.dataset.cleaned='1';
+    Array.prototype.slice.call(note.childNodes).forEach(function(ch){ if(ch.nodeType===3) ch.remove(); });
+  }
+  function buildSig(){
+    var host=document.querySelector('#mailApp .mail-signature'); if(!host || host.dataset.sigbuilt) return;
+    var st=sigState(); if(!st) return;
+    host.dataset.sigbuilt='1';
+    var motto=document.getElementById('sigMotto');
+    if(motto){ motto.setAttribute('contenteditable','true'); motto.setAttribute('data-ph','Your title — write what you want'); }
+    if(typeof st.tagline!=='string') st.tagline='';
+    var tag=document.createElement('div');
+    tag.className='mail-sig-tagline'; tag.id='sigTagline'; tag.contentEditable='true';
+    tag.setAttribute('data-ph','A tagline — anything you want'); tag.textContent=st.tagline;
+    host.appendChild(tag);
+    tag.addEventListener('input',function(){ st.tagline=tag.textContent.trim(); kickSave(); });
+    var old=document.getElementById('sigLink'); if(old) old.style.display='none';
+    if(!Array.isArray(st.links) || !st.links.length){ st.links = st.link ? [{label:'', url:st.link}] : [{label:'', url:''}]; }
+    st.link='';
+    var wrap=document.createElement('div'); wrap.className='sig-links'; wrap.id='sigLinks'; host.appendChild(wrap);
+    function renderPairs(){
+      wrap.innerHTML='';
+      st.links.forEach(function(pair, i){
+        var row=document.createElement('div'); row.className='sig-pair';
+        var li=document.createElement('input'); li.type='text'; li.className='sig-label'; li.placeholder='Name it'; li.setAttribute('aria-label','Link label'); li.value=pair.label||'';
+        var ui=document.createElement('input'); ui.type='url'; ui.className='sig-url'; ui.placeholder='The link'; ui.setAttribute('aria-label','Link URL'); ui.value=pair.url||'';
+        var x=document.createElement('button'); x.type='button'; x.className='sig-pair-x'; x.setAttribute('aria-label','Remove this link'); x.textContent='\u00d7';
+        li.addEventListener('input',function(){ pair.label=li.value; kickSave(); });
+        ui.addEventListener('input',function(){ pair.url=ui.value; kickSave(); });
+        x.addEventListener('click',function(){
+          if(st.links.length>1){ st.links.splice(i,1); } else { pair.label=''; pair.url=''; }
+          renderPairs(); kickSave();
+        });
+        row.appendChild(li); row.appendChild(ui); row.appendChild(x);
+        wrap.appendChild(row);
+      });
+      var add=document.createElement('button'); add.type='button'; add.className='sig-add'; add.textContent='Add a link';
+      add.addEventListener('click',function(){
+        st.links.push({label:'',url:''}); renderPairs(); kickSave();
+        var labels=wrap.querySelectorAll('.sig-pair .sig-label'); var last=labels[labels.length-1]; if(last) last.focus();
+      });
+      wrap.appendChild(add);
+    }
+    renderPairs();
+  }
+  function dressLanded(){
+    var st=sigState(); if(!st) return;
+    document.querySelectorAll('#mailLanded .mail-signature').forEach(function(sigEl){
+      if(sigEl.dataset.full) return; sigEl.dataset.full='1';
+      var raw=sigEl.querySelector('.mail-sig-link'); if(raw) raw.style.display='none';
+      if(st.tagline){ var t=document.createElement('div'); t.className='mail-sig-tagline'; t.textContent=st.tagline; sigEl.appendChild(t); }
+      (st.links||[]).filter(function(p){ return p && p.url; }).forEach(function(p){
+        var d=document.createElement('div'); d.className='mail-sig-link';
+        var a=document.createElement('a'); a.href=p.url; a.textContent=p.label||p.url; a.target='_blank'; a.rel='noopener';
+        d.appendChild(a); sigEl.appendChild(d);
+      });
+    });
+  }
+  new MutationObserver(function(){ cleanNote(); buildSig(); dressLanded(); }).observe(document.body,{childList:true,subtree:true});
+  cleanNote(); buildSig(); dressLanded();
+  /* Escape closes the plus panel, wherever it was opened from. */
+  document.addEventListener('keydown',function(e){
+    if(e.key!=='Escape') return;
+    var o=document.getElementById('add-overlay');
+    if(o && o.classList.contains('show')){ var c=document.getElementById('add-close'); if(c) c.click(); else { o.classList.remove('show'); o.style.display='none'; } }
+  });
+  /* Opening the panel moves focus to its first row — unless a field in
+     it (the video URL input) already holds focus by its own design. */
+  var ov=document.getElementById('add-overlay');
+  if(ov) new MutationObserver(function(){
+    if(!ov.classList.contains('show')) return;
+    setTimeout(function(){
+      var ae=document.activeElement;
+      if(ae && (ae.tagName==='INPUT' || ae.tagName==='TEXTAREA')) return;
+      var first=ov.querySelector('.lc-add-card [data-pact]');
+      if(first) first.focus();
+    },80);
+  }).observe(ov,{attributes:true,attributeFilter:['class']});
+})();
+</script>
 </body>
