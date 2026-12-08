@@ -4959,17 +4959,20 @@ body:not(.member-signed-in) .clone-tool{display:none!important}
    by the seam (clone-gL / clone-gM / clone-gS) on every text-carrying
    board: text layers in every arrangement + the cover's text board. ---- */
 
-/* THE UNIVERSAL FRAME — unit introduction: the headline shows ~5s, then folds away (Shawn, 2026-12-07) */
+/* THE ANNOUNCEMENT BOARD (Shawn's ruling, 2026-12-07 ~19:35-19:39 MST): a chapter
+   opens on ONE FULL BOARD standing in the run — never a pop-up, never an overlay.
+   The board carries four named seats: the LEVEL (bracketed, in the gold caps
+   kicker) · the HOOK for the title · the NAME of the level (big CAPS headline) ·
+   the NUTSHELL (a little preview of what the level is about). Its material is the
+   right obsidian black: the measured graphite stack, rgb(10,10,15) family. */
 /* THE PILL IS ABOLISHED (Shawn, 2026-12-07): the "more behind the N" marker never renders in this template */
 .more-behind{display:none!important}
-.uf-intro{position:fixed;inset:0;z-index:2147482400;display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:0;transform:translateY(12px);transition:opacity .55s ease,transform .55s ease}
-.uf-intro.uf-on{opacity:1;transform:translateY(0)}
-.uf-intro.uf-fold{opacity:0;transform:translateY(-16px)}
-.uf-intro-card{background:linear-gradient(150deg,#1d1d24,#0a0a0f 52%,#030304);border:1px solid rgba(192,192,200,.55);border-radius:22px;box-shadow:0 24px 60px rgba(0,0,0,.65),0 0 34px rgba(192,192,200,.16);padding:34px 46px 30px;max-width:min(700px,88vw);text-align:center}
-.uf-intro-kicker{font-size:17px;letter-spacing:.34em;color:#d4a017;margin-bottom:14px}
-.uf-intro-title{font-size:clamp(26px,4.6vw,50px);line-height:1.08;color:#fff;text-transform:uppercase;letter-spacing:.02em}
-.uf-intro-parts{margin-top:16px;font-size:17px;line-height:1.5;color:#c6c6d0;letter-spacing:.04em}
-@media (max-width:640px){.uf-intro-card{padding:26px 22px 22px}}
+.uf-announce-layer{background-color:#0a0a0f;background-image:repeating-linear-gradient(90deg, rgba(255,255,255,.038) 0 1px, transparent 1px 3px),repeating-linear-gradient(45deg, rgba(255,255,255,.030) 0 2px, transparent 2px 5px),repeating-linear-gradient(-45deg, rgba(0,0,0,.38) 0 2px, transparent 2px 5px),linear-gradient(150deg,#1d1d24 0%,#0a0a0f 52%,#030304 100%)}
+.uf-announce-body{justify-content:center;text-align:center}
+.uf-announce-kicker{font-size:17px;letter-spacing:.34em;color:#d4a017;margin-bottom:16px;text-transform:uppercase}
+.uf-announce-hook{font-size:19px;line-height:1.45;color:#fff;font-style:italic;margin-bottom:14px}
+.uf-announce-name{font-family:Marcellus,serif;font-size:clamp(26px,4.6vw,50px);line-height:1.08;color:#fff;text-transform:uppercase;letter-spacing:.02em}
+.uf-announce-nut{margin-top:18px;font-size:19px;line-height:1.55;color:#fff}
 .ib-layer.clone-gL,.pm-cover-text.clone-gL{
   background-color:#0a0a0f;
   background-image:repeating-linear-gradient(90deg, rgba(255,255,255,.038) 0 1px, transparent 1px 3px),repeating-linear-gradient(45deg, rgba(255,255,255,.030) 0 2px, transparent 2px 5px),repeating-linear-gradient(-45deg, rgba(0,0,0,.38) 0 2px, transparent 2px 5px),linear-gradient(150deg,#1d1d24 0%,#0a0a0f 52%,#030304 100%);
@@ -5046,6 +5049,13 @@ body:not(.member-signed-in) .clone-tool{display:none!important}
   #screen-slide.active .slide-boards:has(> .ib-layer.ib-img){width:min(100%,calc((100dvh - 280px)*9/16));margin-inline:auto;min-height:calc(100dvh - 280px)!important}
   #screen-slide.active .pm-art{width:min(100%,calc((100dvh - 280px)*9/16));margin-inline:auto;min-height:0}
   #screen-cover .pm-cover-img{width:min(100%,calc((100dvh - 180px)*9/16));margin-inline:auto}
+}
+
+/* ANNOUNCEMENT BOARD — phone headroom (Shawn's correction round, 2026-12-07):
+   the board's own tools own its top corners; its words start clear below them. */
+@media(max-width:900px){
+  #screen-slide #slideTextCenter .ib-layer-body.uf-announce-body{padding:58px 16px 18px;justify-content:flex-start}
+  .uf-announce-kicker{letter-spacing:.18em;line-height:1.7;max-width:76%;margin-left:auto;margin-right:auto}
 }
 
 </style>
@@ -5190,7 +5200,7 @@ function starterChapter(layout){
        "This board itself: added by a tap on the plus, like every board you will add after it."] };
 }
 function chapterStarter(){
-  return { t:'New Chapter', img:13, layout:'full',
+  return { t:'New Chapter', img:13, layout:'full', announce:announceStarter(),
     a:"A new chapter starts here \u2014 a titled part of the whole, holding the blocks that belong to it. Tap the little toolbar on the board and write it into yours: every change is kept the moment you make it.",
     b:"Chapters are how the walk stays a journey: the reader always knows where they are, what this part is, and that the next part opens exactly where this one closes.",
     d:["The Chapter Board: a titled part of the whole, standing on its own screen, holding the blocks that belong to it.",
@@ -5199,6 +5209,18 @@ function chapterStarter(){
        "Write the chapter\u2019s name into its words, then add its boards after it, one at a time, until the part is whole. Then open the next chapter.",
        "You get a page that can grow forever without ever getting lost \u2014 and readers who always know where they stand.",
        "The Story of Naya itself: chapter after chapter, each opening on a board like this one, each holding the boards that belong to it."] };
+}
+/* THE ANNOUNCEMENT BOARD anatomy (Shawn, 2026-12-07 ~19:39 MST): a Chapter board
+   announces itself with four seats every author fills the same way — level (the
+   bracketed rung, carried in the gold caps kicker) · hook (the headline that makes
+   a reader want to walk in) · name (the level's name, big CAPS) · nutshell (a
+   little preview of what the level is about). The board stands in the run where
+   the author placed it; the frame fires nothing on any rhythm. */
+function announceStarter(){
+  return { level:'[ A NEW CHAPTER ]',
+    hook:'The hook for this chapter \u2014 the one line that makes a reader want to walk in.',
+    name:'NEW CHAPTER',
+    nutshell:'In a nutshell: a little preview of what this chapter is about \u2014 write yours here, in one or two plain sentences.' };
 }
 function textStarter(){
   return { t:'New Block', img:13, layout:'full',
@@ -5818,37 +5840,84 @@ syncChrome();
     var f = document.getElementById('btnForward');
     if (f) f.click();
   }, true);
-  /* ——— THE UNIVERSAL FRAME: unit introductions (Shawn, 2026-12-07) ———
-     One continuous run; a unit is 3 consecutive frames counted from the run's
-     start. Arriving at a unit's first frame shows its headline ~5s, then it
-     folds away. The overlay never takes a click: click in still advances. */
-  var ufLastIdx = -1, ufShowT = null, ufHideT = null;
-  function ufIntroEl() {
-    var el = document.getElementById('ufIntro');
-    if (!el) {
-      el = document.createElement('div'); el.id = 'ufIntro'; el.className = 'uf-intro';
-      el.innerHTML = '<div class="uf-intro-card"><div class="uf-intro-kicker">A NEW CHAPTER OF THE RUN</div><div class="uf-intro-title"></div><div class="uf-intro-parts"></div></div>';
-      document.body.appendChild(el);
-    }
-    return el;
+  /* ——— THE ANNOUNCEMENT BOARD (Shawn's ruling, 2026-12-07 ~19:35-19:39 MST) ———
+     The floating headline pop-up is GONE: nothing overlays the page, ever.
+     A chapter opens on one full board standing in the run — a board the author
+     placed (a Chapter board carrying the announce anatomy: level · hook · name ·
+     nutshell). The frame counts nothing and fires nothing: the render pass only
+     paints the centre of a frame whose own data carries an announcement, exactly
+     where the author put it. Stories of any shape work; nothing is forced into
+     any rhythm. Tapping the board (its N, like every board) advances into the
+     chapter — click in = click over = next frame. */
+  function ufAnnounceHTML(g) {
+    var an = g.announce;
+    return '<div class="ib-layer uf-announce-layer"><div class="ib-layer-body uf-announce-body">'
+      + '<button class="swap-btn tool-btn" type="button" data-slot="C" aria-label="Member tools — change this slot"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5 5l1.8 1.8M17.2 17.2L19 19M19 5l-1.8 1.8M6.8 17.2L5 19"/></svg></button>'
+      + '<button class="add-btn" type="button" data-slot="C">+ Behind</button>'
+      + '<button class="fs-btn" type="button" aria-label="View full screen"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>'
+      + '<div class="uf-announce-kicker">' + escTx(an.level || '') + '</div>'
+      + '<div class="uf-announce-hook">' + escTx(an.hook || '') + '</div>'
+      + '<div class="uf-announce-name">' + escTx(an.name || g.t || '') + '</div>'
+      + '<div class="uf-announce-nut">' + escTx(an.nutshell || '') + '</div>'
+      + '<button type="button" class="ib-n ib-n--small" aria-label="Go in — into this chapter"><img src="' + EMBED.ball + '" alt="The red N" /></button>'
+      + '</div></div>';
   }
-  function ufMaybeIntro() {
-    var i = (typeof current !== 'undefined') ? current : 0;
-    if (i === ufLastIdx) return; ufLastIdx = i;
-    var el = ufIntroEl();
-    if (ufShowT) { clearTimeout(ufShowT); ufShowT = null; }
-    if (ufHideT) { clearTimeout(ufHideT); ufHideT = null; }
-    if (i % 3 !== 0 || !GROUPS[i]) { el.classList.remove('uf-on'); el.classList.remove('uf-fold'); return; }
-    var parts = [];
-    for (var k = 0; k < 3 && (i + k) < GROUPS.length; k++) parts.push(GROUPS[i + k].t);
-    el.querySelector('.uf-intro-title').textContent = GROUPS[i].t;
-    el.querySelector('.uf-intro-parts').textContent = parts.join('  \u00B7  ');
-    el.classList.remove('uf-fold'); el.classList.add('uf-on');
-    ufShowT = setTimeout(function () { el.classList.add('uf-fold'); ufHideT = setTimeout(function () { el.classList.remove('uf-on'); el.classList.remove('uf-fold'); }, 700); }, 5000);
+  function ufRenderAnnounce() {
+    var g = (typeof GROUPS !== 'undefined') ? GROUPS[current] : null;
+    if (!g || !g.announce) return;
+    var tc = document.getElementById('slideTextCenter');
+    if (!tc) return;
+    tc.innerHTML = ufAnnounceHTML(g);
+    tc.hidden = false;
+    var img = document.getElementById('slideImg');
+    if (img) { img.style.display = 'none'; img.removeAttribute('src'); }
+    var bg = document.getElementById('slideBg');
+    if (bg) bg.style.backgroundImage = 'none';
+    var sv = document.getElementById('slideVideo');
+    if (sv) { sv.hidden = true; sv.innerHTML = ''; }
+    var frameSwap = document.querySelector('.slide-frame > .swap-btn[data-slot="C"]');
+    var frameAdd = document.querySelector('.slide-frame > .add-btn[data-slot="C"]');
+    if (frameSwap) frameSwap.style.display = 'none';
+    if (frameAdd) frameAdd.style.display = 'none';
+  }
+  document.addEventListener('click', function (ev) {
+    var layer = ev.target && ev.target.closest ? ev.target.closest('.uf-announce-layer') : null;
+    if (!layer) return;
+    if (ev.target.closest('button, a, input, select, textarea, audio, video')) return;
+    var slide = document.getElementById('screen-slide');
+    if (!slide || !slide.classList.contains('active')) return;
+    ev.preventDefault(); ev.stopPropagation();
+    var f = document.getElementById('btnForward');
+    if (f) f.click();
+  }, true);
+  /* The seeded example: the template's own walk carries ONE announcement board,
+     placed before 'Your Naya Node', with all four seats filled in that chapter's
+     own terms — the level in the gold caps kicker, the hook, the name in big
+     CAPS, and the nutshell preview. Placed by title, once, deterministically —
+     data, not cadence. */
+  var ufAnnounceSeeded = false;
+  function ufSeedAnnounce() {
+    if (ufAnnounceSeeded) return;
+    for (var i = 0; i < GROUPS.length; i++) if (GROUPS[i].announce) { ufAnnounceSeeded = true; return; }
+    for (var j = 0; j < GROUPS.length; j++) {
+      if (GROUPS[j].t === 'Your Naya Node') {
+        GROUPS.splice(j, 0, { t: 'Your Naya Node', layout: 'full', img: 14,
+          announce: { level: 'A NEW CHAPTER OF THE RUN \u00B7 [ CHAPTER 10 ]',
+            hook: 'Nobody reads it \u2014 the key is yours, and only yours.',
+            name: 'YOUR NAYA NODE',
+            nutshell: 'In a nutshell: your own little computer in a locked room in the cloud \u2014 alive, sealed, and yours forever, holding everything about your world in one place that belongs to you.' },
+          a: 'In a nutshell: your own little computer in a locked room in the cloud \u2014 alive, sealed, and yours forever, holding everything about your world in one place that belongs to you.',
+          b: 'Nobody reads it \u2014 the key is yours, and only yours.',
+          d: ['The Announcement Board for Your Naya Node: the level, the hook, the name, and the nutshell, on one full board in the run.'] });
+        ufAnnounceSeeded = true;
+        return;
+      }
+    }
   }
   function ufSyncTotal() { if (typeof TOTAL !== "undefined" && TOTAL !== GROUPS.length) TOTAL = GROUPS.length; } /* ufSyncTotal */
   function ufParityGuard() {
     if (typeof current === 'undefined' || current % 2 === 0) return;
+    if (GROUPS[current] && GROUPS[current].announce) return; /* the announcement board stands full, as placed */
     var main = document.getElementById('slideMain');
     if (main) main.classList.remove('arr-tt-left', 'arr-tt-right', 'arr-full');
   }
@@ -5876,8 +5945,7 @@ syncChrome();
     }
   }
   var ufRenderSlide = renderSlide;
-  renderSlide = function () { try { ufBakeSplit(); ufSyncTotal(); } catch (e) {} var r = ufRenderSlide.apply(this, arguments); try { ufMaybeIntro(); } catch (e) {} try { ufParityGuard(); ufStripPills(); setTimeout(ufStripPills, 400); } catch (e) {} return r; };
-  try { ufMaybeIntro(); } catch (e) {}
+  renderSlide = function () { try { ufBakeSplit(); ufSeedAnnounce(); ufSyncTotal(); } catch (e) {} var r = ufRenderSlide.apply(this, arguments); try { ufRenderAnnounce(); } catch (e) {} try { ufParityGuard(); ufStripPills(); setTimeout(ufStripPills, 400); } catch (e) {} return r; };
 })();
 
 </script>
