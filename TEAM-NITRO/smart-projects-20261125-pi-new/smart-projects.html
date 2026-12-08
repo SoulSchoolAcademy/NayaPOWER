@@ -1054,7 +1054,7 @@ function homeScreens(projects){
   var list=[];
   /* — Your projects — */
   var s1=board('Your projects', ME?('Everything you are working on, '+ME+'. Tap one to open it.'):'Sign in and your projects gather here.', '#8e24aa');
-  if(!projects.length){ s1.inner.appendChild(el('p','r-empty','No projects yet. Start one — it takes a minute, and everything about it gathers in one place.')); }
+  if(!projects.length){ s1.inner.appendChild(el('p','r-empty','No projects yet — tap Add below to start your first project. One name is all it takes, and everything about it gathers in one place.')); }
   projects.forEach(function(p){
     var c=el('button','r-proj'); c.style.setProperty('--pc','#8e24aa');
     c.appendChild(orbSeat('orbit', 36));
@@ -1067,48 +1067,20 @@ function homeScreens(projects){
   var st1=statusLine(s1.inner);
   if(!ME) st1.textContent='Sign in first — once you are signed in, your projects file under your name automatically.';
   list.push({name:'YOUR PROJECTS', el:s1.el});
-  /* — Start — */
-  var s2=board('Start a project','Name it, say it in one line, and put it on a world if it belongs to one.','#3fb8ff');
+  /* — Start — one field, one name, and the project exists (Shawn's
+     ruling, 2026-12-08: "start a project, project name, enter one name.
+     That's it." The one-line, the world choice and the door-pick are
+     not part of starting — a world is linked from inside the project,
+     on its Add screen, once the project exists.) — */
+  var s2=board('Start a project','One name is all it takes — type it, and your project exists. Everything about it gathers in one place.','#3fb8ff');
   s2.inner.appendChild(el('p','r-label','Project name'));
   var nm=el('input','r-input'); nm.id='r-new-name'; nm.maxLength=120; nm.placeholder='e.g. The Harbour Project'; nm.value=draft.name;
   nm.addEventListener('input', function(){ draft.name=nm.value; saveDraft(); }); s2.inner.appendChild(nm);
-  s2.inner.appendChild(el('p','r-label','One line about it (optional)'));
-  var ln=el('input','r-input'); ln.maxLength=200; ln.placeholder='e.g. Bring the old harbour back to life'; ln.value=draft.line;
-  ln.addEventListener('input', function(){ draft.line=ln.value; saveDraft(); }); s2.inner.appendChild(ln);
-  s2.inner.appendChild(el('p','r-label','Its world (optional) — a project lives on a world'));
-  var wsel=el('div','r-choices');
-  function wchip(label, id){ var c=chipEl(label, id===''?'orbit':(id==='__new'?'plus':'globe'), SPECTRUM[(wsel.childElementCount)%SPECTRUM.length]); if(draft.worldId===id) c.classList.add('on');
-    c.addEventListener('click', function(){ draft.worldId=id; draft.worldName=''; wsel.querySelectorAll('.r-choice').forEach(function(x){x.classList.remove('on');}); c.classList.add('on'); wn.style.display='none'; saveDraft(); });
-    return c; }
-  wsel.appendChild(wchip('No world yet',''));
-  projects.forEach(function(p){ wsel.appendChild(wchip(p.name, p.id)); });
-  wsel.appendChild(wchip('＋ A new world','__new'));
-  s2.inner.appendChild(wsel);
-  var wn=el('input','r-input'); wn.placeholder='Name the new world'; wn.style.display='none'; wn.maxLength=120;
-  wn.value=draft.worldName||''; if(draft.worldId==='__new') wn.style.display='';
-  wn.addEventListener('input', function(){ draft.worldName=wn.value; saveDraft(); });
-  wsel.lastChild.addEventListener('click', function(){ wn.style.display=''; wn.focus(); });
-  s2.inner.appendChild(wn);
   var st2=statusLine(s2.inner);
-  if(draftRestored) st2.textContent='Your unfinished project is saved here — it saves itself as you go. Pick your door and keep going.';
-  var nx=pill('PICK YOUR DOOR →','#3fb8ff', function(){ if(!draft.name.trim()){ st2.textContent='Give the project a name first.'; return; } show(cur+1); }, 'enter');
-  var rb=el('div','r-rowbtns'); rb.appendChild(nx); s2.inner.appendChild(rb);
+  if(draftRestored) st2.textContent='Your unfinished start is saved here — it saves itself as you go. Give it a name and it exists.';
+  var cb=pill('CREATE PROJECT →','#3fb8ff', function(){ createProjectQuick(st2, cb); }, 'spark');
+  var rb=el('div','r-rowbtns'); rb.appendChild(cb); s2.inner.appendChild(rb);
   list.push({name:'START', el:s2.el});
-  /* — Doors — */
-  var s3=board('Pick your door','Four ways to build on a project. Pick the one that sounds like you.','#c9a227');
-  var dg=el('div','r-doors');
-  DOORS.forEach(function(d){
-    var c=el('button','r-door'); c.style.setProperty('--dc', d.color);
-    c.appendChild(orbSeat(({'you':'user','learn':'book','build':'factory','create':'spark'})[d.id]||'star', 44));
-    c.appendChild(el('b',null,d.label)); c.appendChild(el('span',null,d.line));
-    if(draft.door===d.id) c.classList.add('on');
-    c.addEventListener('click', function(){ draft.door=d.id; dg.querySelectorAll('.r-door').forEach(function(x){x.classList.remove('on');}); c.classList.add('on'); saveDraft(); });
-    dg.appendChild(c);
-  });
-  s3.inner.appendChild(dg);
-  var st3=statusLine(s3.inner);
-  var rb3=el('div','r-rowbtns'); rb3.appendChild(pill('ANSWER THE QUESTIONS →','#c9a227', function(){ if(!draft.door){ st3.textContent='Pick a door first.'; return; } buildFlow(); }, 'list')); s3.inner.appendChild(rb3);
-  list.push({name:'PICK YOUR DOOR', el:s3.el});
   return list;
 }
 function buildFlow(){
@@ -1182,6 +1154,30 @@ function createProject(st){
       });
     });
   }).catch(function(e){ st.textContent='That did not save — check your connection and try again.'; });
+}
+
+/* — start = one name, created on the spot, proven by read-back. The
+   door/questions createProject above stays in the file untouched; the
+   home deck no longer routes a citizen through it to start. — */
+function createProjectQuick(st, btn){
+  if(!ME){ st.textContent='Sign in at the front door first — then your projects file under your name automatically.'; return; }
+  var name=(draft.name||'').trim();
+  if(!name){ st.textContent='Give the project a name first.'; return; }
+  if(btn && btn.hasAttribute('disabled')) return;
+  if(btn) btn.setAttribute('disabled','');
+  st.textContent='Creating…';
+  post('/projects', {owner_alias:ME, name:name, motto:null}).then(function(rows){
+    var p=rows[0];
+    return get('/projects?id=eq.'+p.id).then(function(back){
+      if(!back.length) throw new Error('read-back failed');
+      clearDraft();
+      draft.name=''; draft.line=''; draft.worldId=''; draft.worldName='';
+      openProject(p.id);
+    });
+  }).catch(function(){
+    if(btn) btn.removeAttribute('disabled');
+    st.textContent='That did not save — check your connection and try again.';
+  });
 }
 
 /* ═══ PROJECT — the snapshot is the heart ═══ */
@@ -1381,9 +1377,24 @@ function pickerScreen(kind){
 var barAdd=document.getElementById('sp-hub-add');
 if(barAdd) barAdd.addEventListener('click', function(e){ e.preventDefault(); show(1); });
 
+/* — a truly signed-out landing is ONE door: the front door's own
+   sign-in. There is no PI-internal sign-in step and no project deck
+   behind a nag — one sign-in at the front door covers everything, and
+   a citizen who arrives signed in (alias path, or remembered on this
+   device) never sees this screen at all. — */
+function signInScreen(){
+  var s=board('Your projects','Sign in at the front door, and your projects are waiting — they gather here, under your name.','#8e24aa');
+  var rb=el('div','r-rowbtns');
+  rb.appendChild(pill('SIGN IN →','#8e24aa', function(){ location.href='https://nayanet.app/'; }, 'enter'));
+  s.inner.appendChild(rb);
+  var st=statusLine(s.inner);
+  st.textContent='One sign-in at the front door covers everything — Project Intelligence never asks you to sign in twice.';
+  return {name:'SIGN IN', el:s.el};
+}
+
 /* ── boot ── */
 function loadHome(){
-  if(!ME){ document.getElementById('r-me-line').textContent='Sign in and your projects gather here.'; homeScreensCache=homeScreens([]); setScreens(homeScreensCache); return; }
+  if(!ME){ document.getElementById('r-me-line').textContent='Your projects gather here — sign in at the front door and they are waiting.'; homeScreensCache=[signInScreen()]; setScreens(homeScreensCache); return; }
   get('/projects?owner_alias=eq.'+enc(ME)+'&order=created_at.desc').then(function(rows){
     document.getElementById('r-me-line').textContent='Gathered under '+ME+' — your projects, and the ones you are a member of.';
     homeScreensCache=homeScreens(rows||[]); setScreens(homeScreensCache);
