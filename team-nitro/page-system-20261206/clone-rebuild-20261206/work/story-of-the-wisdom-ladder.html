@@ -3515,6 +3515,15 @@ function textForSection(sec){
 }
 function thirdLevelContent(d, lvl){
   if (!d) return d;
+  /* FIX-STORY2 D2 (2026-12-07): a descriptor born from a citizen's saved
+     swap (applyDepthSwap tags it swapped) stands AS SEATED at every
+     level — the level morph below exists to cycle the BUILT-IN thirds
+     through their picture/words alternates, and it was silently eating
+     saved edits: depth entry renders at level 2, where a saved text
+     swap morphed into a picture and a saved video into section words,
+     so the store held the citizen's words and no board ever showed
+     them. Built-in thirds carry no tag and morph exactly as before. */
+  if (d.swapped) return d;
   if (d.kind === 'text'){
     if (lvl === 2){ var src = imgForTextThird(d.sec); if (src) return {kind: 'img', src: src, label: GROUPS[DEPTH_BOARD].t + ' · picture for ' + d.head, near: firstSentence(d.txt), sec: d.sec}; }
     return d;
@@ -3533,9 +3542,9 @@ function thirdLevelContent(d, lvl){
 function applyDepthSwap(d, i){
   var sw = DEPTH_SWAP[depthSwapKey(i)];
   if (!sw) return d;
-  if (sw.kind === 'img') return {kind: 'img', src: sw.src, label: (d.label || GROUPS[DEPTH_BOARD].t) + ' · swapped', near: d.near || ''};
-  if (sw.kind === 'video') return {kind: 'video', src: sw.src, label: 'Video', near: d.near || ''};
-  return {kind: 'text', head: d.head || GROUPS[DEPTH_BOARD].t, txt: sw.text, sec: (d.sec !== undefined ? d.sec : 0), noDeeper: d.noDeeper};
+  if (sw.kind === 'img') return {kind: 'img', src: sw.src, label: (d.label || GROUPS[DEPTH_BOARD].t) + ' · swapped', near: d.near || '', sec: d.sec, swapped: true};
+  if (sw.kind === 'video') return {kind: 'video', src: sw.src, label: 'Video', near: d.near || '', sec: d.sec, swapped: true};
+  return {kind: 'text', head: d.head || GROUPS[DEPTH_BOARD].t, txt: sw.text, sec: (d.sec !== undefined ? d.sec : 0), noDeeper: d.noDeeper, swapped: true};
 }
 function thirdChrome(i, lvl){
   /* FIX5F — at Level 1 there is no previous level inside the third, so the
@@ -3551,7 +3560,7 @@ function thirdPanelHTML(d, lvl, i){
   var seal = '<span class="depth-seal" aria-hidden="true"><img src="' + EMBED.ball + '" alt="" /></span>';
   if (d.kind === 'text'){
     var shown = d.txt, deeper = '';
-    if (lvl === 1){ shown = firstSentence(d.txt); }
+    if (lvl === 1 && !d.swapped){ shown = firstSentence(d.txt); } /* FIX-STORY2 D2: a saved text swap shows its full words at level 1 too — the seam seats level 1 after a save, and first-sentence-only hid everything past the first sentence of the citizen's own edit */
     else if (lvl === 3){ deeper = '<p class="third-deeper">Deeper — ' + escTx(deeperLine(DEPTH_BOARD, d.sec, d.noDeeper)) + '</p>'; }
     return '<div class="ib-layer lvl' + lvl + '" data-third="' + i + '"><div class="ib-layer-body">' + chrome
       + '<div class="b-script">' + escTx(d.head) + '</div><p>' + escTx(shown) + '</p>' + deeper + seal + '</div></div>';
@@ -3612,7 +3621,7 @@ function fitDepthText(){
        the first-sentence display exactly as before. Desktop L1 panels
        are ~746px tall and never overflow, so desktop behaviour is
        unchanged. */
-    if (lvl === 1) full = firstSentence(full);
+    if (lvl === 1 && !(DEPTH_SWAP[key] && DEPTH_SWAP[key].kind === 'text')) full = firstSentence(full); /* FIX-STORY2 D2: same exemption in the fitter — a saved text swap is never cut to its first sentence; if the full words overflow, the generic split below carries the rest behind the N, as for any long text */
     var marker = b.querySelector('.more-behind');
     depthSetShown(p, full);
     if (marker) marker.remove();
@@ -5921,6 +5930,27 @@ function pinTitles(){
       }
     }
   });
+}
+
+/* FIX-STORY2 D1 (2026-12-07) — THE PIN GETS THE BASE'S OWN SETTLE
+   TRIGGERS. Poll-proven root cause on Chapter 10 · [0] at 1920: the
+   daybar folds on a .9s max-height transition when the cover gives way
+   to the slide, and every board box shrinks with it (the first board's
+   content box measured 641px at entry, 532px ~900ms later) — but
+   pinTitles only ran during the entry render, against the UNFOLDED
+   box, so it correctly measured "fits" and the pin never landed; the
+   settled board then stood with its title 38.6px above its edge until
+   any later resize happened to re-run the pass. The base solved this
+   exact shape for the FRONT fit (FIX6): re-run on fonts.ready,
+   fonts loadingdone, and the daybar's max-height transitionend. The
+   seam's measure pass now re-runs on the same three triggers.
+   pinTitles itself — the proven mechanism — is untouched. */
+if (!window.__storyPinListeners){
+  window.__storyPinListeners = true;
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ stampGraphite(); });
+  if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', function(){ stampGraphite(); });
+  var __pinBar = document.querySelector('.daybar');
+  if (__pinBar) __pinBar.addEventListener('transitionend', function(e){ if (e && e.propertyName === 'max-height') stampGraphite(); });
 }
 
 /* ---- THE COVER — the owner's first page, edited through the same door.
