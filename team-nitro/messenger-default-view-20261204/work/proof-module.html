@@ -10915,10 +10915,25 @@ new MutationObserver(function(){ boot(); }).observe(document.body||document.docu
 /* ── DM write box: no X beside the writer's name ── */
 #blocks .lc-block:has(.lc-headorb) .lc-block-x{display:none !important}
 /* Save centred inside the box */
-.f19b-dm-saverow{display:flex;justify-content:center;padding:10px 0 2px}
+.f19b-dm-saverow{display:flex;flex-direction:column;gap:8px;padding:10px 0 2px}
+.f19b-dm-actions{display:flex;align-items:center;gap:10px;justify-content:flex-end}
+.f19b-dm-actions .f19b-obsidian{padding:11px 20px}
+.f19b-dm-save.f19b-obsidian,.f19b-dm-enter.f19b-obsidian{cursor:pointer;background:linear-gradient(180deg,#34383f,#14161a 58%,#0a0b0d);color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:12px 30px;font-size:17px;letter-spacing:.05em;box-shadow:0 12px 24px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.24), inset 0 -6px 12px rgba(0,0,0,.6)}
+.f19b-dm-saverow #btn-addplus{position:static !important}
+.lc-comp-cluster.dm #btn-send{display:none !important}
 .f19b-dm-save{--c:#d4a017;--cg:rgba(212,160,23,.55);cursor:pointer;background:radial-gradient(circle at 30% 25%, color-mix(in srgb, var(--c) 62%, #ffffff 22%) 0%, var(--c) 58%, color-mix(in srgb, var(--c) 26%, #000000 74%) 100%);color:#fff;border:1.5px solid var(--c);border-radius:999px;padding:10px 30px;font-size:17px;letter-spacing:.05em;box-shadow:0 10px 20px rgba(0,0,0,.8),0 0 20px var(--cg), inset 0 2px 0 rgba(255,255,255,.5), inset 0 -8px 14px rgba(0,0,0,.55)}
 /* Send centred underneath the box · plus at the block's far corner */
-.f19b-dm-under{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:8px 2px 2px}
+.f19b-dm-under{display:flex;flex-direction:column;gap:10px;padding:8px 2px 2px}
+.f19b-dm-row1{display:flex;justify-content:space-between;align-items:center}
+.f19b-dm-row2{display:flex;justify-content:flex-end}
+.f19b-dm-under #btn-addplus{position:static !important}
+.f19b-dm-enter{cursor:pointer;background:linear-gradient(180deg,#34383f,#14161a 58%,#0a0b0d) !important;color:#fff;border:1px solid rgba(255,255,255,.18) !important;border-radius:14px !important;padding:13px 48px !important;font-size:17px;letter-spacing:.06em;box-shadow:0 12px 24px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.24), inset 0 -6px 12px rgba(0,0,0,.6)}
+.f19b-vnbtn{--c:#7a1fa2;--cg:rgba(122,31,162,.5);order:7;cursor:pointer;background:radial-gradient(circle at 30% 25%, color-mix(in srgb, var(--c) 62%, #ffffff 22%) 0%, var(--c) 58%, color-mix(in srgb, var(--c) 26%, #000000 74%) 100%);color:#fff;border:1.5px solid var(--c);border-radius:999px;padding:10px 20px;font-size:17px;box-shadow:0 10px 20px rgba(0,0,0,.8),0 0 20px var(--cg), inset 0 2px 0 rgba(255,255,255,.5), inset 0 -8px 14px rgba(0,0,0,.55)}
+.f19b-vnbtn-dm{--c:#7a1fa2;--cg:rgba(122,31,162,.5);cursor:pointer;background:radial-gradient(circle at 30% 25%, color-mix(in srgb, var(--c) 62%, #ffffff 22%) 0%, var(--c) 58%, color-mix(in srgb, var(--c) 26%, #000000 74%) 100%);color:#fff;border:1.5px solid var(--c);border-radius:999px;padding:9px 18px;font-size:17px;box-shadow:0 10px 20px rgba(0,0,0,.8),0 0 20px var(--cg), inset 0 2px 0 rgba(255,255,255,.5), inset 0 -8px 14px rgba(0,0,0,.55)}
+.f19b-rec-on{--c:#c62828 !important;--cg:rgba(198,40,40,.65) !important;animation:f19b-pulse 1.1s ease-in-out infinite}
+@keyframes f19b-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+.f19b-vn-card{padding:14px 16px;font-size:17px;color:#fff}
+.f19b-vn-voice{margin-top:8px}
 .f19b-dm-send{--c:#0f52ba;--cg:rgba(15,82,186,.55);grid-column:2;cursor:pointer;background:radial-gradient(circle at 30% 25%, color-mix(in srgb, var(--c) 62%, #ffffff 22%) 0%, var(--c) 58%, color-mix(in srgb, var(--c) 26%, #000000 74%) 100%);color:#fff;border:1.5px solid var(--c);border-radius:999px;padding:10px 30px;font-size:17px;letter-spacing:.05em;box-shadow:0 10px 20px rgba(0,0,0,.8),0 0 20px var(--cg), inset 0 2px 0 rgba(255,255,255,.5), inset 0 -8px 14px rgba(0,0,0,.55)}
 .f19b-dm-under #btn-addplus{grid-column:3;justify-self:end;position:static !important}
 .lc-comp-cluster.dm #btn-save-fix5{display:none !important}
@@ -10965,6 +10980,12 @@ new MutationObserver(function(){ boot(); }).observe(document.body||document.docu
 .f19b-sched-item{display:flex;justify-content:space-between;align-items:center;gap:10px;color:#fff;font-size:17px;padding:6px 2px}
 .f19b-sched-item.sent{color:#7be495}
 .f19b-sched-none{color:#fff;font-size:17px;opacity:.85}
+.f19b-folder-panel{z-index:400}
+.f19b-landed-actions{display:flex;gap:10px;align-items:center;margin-top:12px}
+.f19b-landed-actions .f19b-la{font-size:17px !important;padding:8px 16px !important}
+.f19b-la-flash{color:#7be495;font-size:17px}
+.f19b-item-actions{display:inline-flex;gap:6px;margin-left:auto}
+.f19b-item-actions .f19b-ia{font-size:17px !important;padding:4px 12px !important}
 .f19b-resp-text{width:100%;box-sizing:border-box;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.22);border-radius:12px;color:#fff;font-size:17px;padding:10px 12px;margin:4px 0 10px;resize:vertical}
 .f19b-resp-arm.f19b-armed{outline:2px solid #d4a017;outline-offset:1px}
 .f19b-resp-flash{color:#7be495;font-size:17px;text-align:center;margin-top:8px}
@@ -11309,25 +11330,31 @@ function dmSettle(){
   var body=gboard.querySelector('.gboard-body') || gboard;
   if(!body.querySelector('.f19b-dm-saverow')){
     var row=document.createElement('div'); row.className='f19b-dm-saverow';
-    var b=document.createElement('button'); b.type='button'; b.className='f19b-dm-save'; b.textContent='Save';
+    var left=document.createElement('span'); left.className='f19b-dm-left';
+    row.appendChild(left);
+    var acts=document.createElement('div'); acts.className='f19b-dm-actions';
+    var b=document.createElement('button'); b.type='button'; b.className='f19b-dm-save f19b-obsidian'; b.textContent='Save';
     b.setAttribute('aria-label','Save — make it official; your words are kept');
     b.addEventListener('click', function(){
       var real=document.getElementById('btn-save-fix5');
       if(real) real.click();
     });
-    row.appendChild(b); body.appendChild(row);
-  }
-  if(!blocks.parentElement.querySelector('.f19b-dm-under')){
-    var under=document.createElement('div'); under.className='f19b-dm-under';
-    var send=document.createElement('button'); send.type='button'; send.className='f19b-dm-send'; send.textContent='Send';
-    send.setAttribute('aria-label','Send this message');
+    acts.appendChild(b);
+    var send=document.createElement('button'); send.type='button'; send.className='f19b-dm-send f19b-dm-enter f19b-obsidian'; send.textContent='Enter';
+    send.setAttribute('aria-label','Enter — send this message');
     send.addEventListener('click', function(){
       var real=document.getElementById('btn-send'); if(real) real.click();
     });
-    under.appendChild(send);
+    acts.appendChild(send);
     var plus=document.getElementById('btn-addplus');
-    if(plus) under.appendChild(plus);
-    blocks.insertAdjacentElement('afterend', under);
+    if(plus) acts.appendChild(plus);
+    row.appendChild(acts);
+    body.appendChild(row);
+  } else {
+    /* the base re-seats the plus on its own renders — re-assert ours */
+    var acts2=body.querySelector('.f19b-dm-actions');
+    var plus2=document.getElementById('btn-addplus');
+    if(acts2 && plus2 && plus2.parentElement!==acts2) acts2.appendChild(plus2);
   }
 }
 
@@ -11353,6 +11380,17 @@ document.addEventListener('click', function(e){
   var p=e.target.closest ? e.target.closest('.board-voice .bv-play') : null;
   if(!p) return;
   var cl=p.closest('.board-voice'); var s=cl ? cl.querySelector('.bv-stop') : null;
+  var au=cl ? cl.querySelector('audio.f19b-vn-audio') : null;
+  if(au){
+    e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+    if(au.paused){
+      au.play(); p.innerHTML='■ Stop'; p.classList.add('f19b-playing');
+      au.onended=function(){ p.innerHTML='▶ Play'; p.classList.remove('f19b-playing'); };
+    } else {
+      au.pause(); p.innerHTML='▶ Play'; p.classList.remove('f19b-playing');
+    }
+    return;
+  }
   if(s && !s.disabled){
     e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
     s.disabled=false; s.click();
@@ -11557,12 +11595,114 @@ function menuSettle(){
       f.setAttribute('style','--fc:'+spec[2]+';--fch:'+spec[2]+';--fcl:'+spec[2]);
       f.setAttribute('aria-pressed','false');
       var nm=f.querySelector('.ml-fname'); if(nm) nm.textContent=spec[1];
-      f.addEventListener('click', function(){
+      (function(kind){ f.addEventListener('click', function(){
         var p=document.getElementById('panel-cats'); if(p) p.classList.remove('on');
-      });
+        openFolderPanel(kind);
+      }); })(spec[0]);
       rail.appendChild(f);
     });
   }
+  /* the Scheduler folder opens the Scheduler itself (the base folder
+     view never rendered the held mail — §9.13 of the report) */
+  if(!document.body.dataset.f19bSchedDoor){
+    document.body.dataset.f19bSchedDoor='1';
+    document.addEventListener('click', function(e){
+      var f=e.target && e.target.closest ? e.target.closest('#panel-cats [data-cat="scheduled"]') : null;
+      if(!f) return;
+      e.preventDefault(); e.stopPropagation();
+      var p=document.getElementById('panel-cats'); if(p) p.classList.remove('on');
+      openSchedPanel();
+    }, true);
+  }
+}
+
+/* ─────────── Spam + Trash — working folders ───────────
+   The base store has no spam/trash collections, so the seam keeps
+   the folders' records: a mail opened in the landed view carries
+   Trash and Mark-as-spam; the mail lands in the folder's own panel,
+   and Restore / Not spam takes it back out. */
+var FOLD_KEY='smartmail-folders-v1';
+function foldLoad(){ try{ return JSON.parse(localStorage.getItem(FOLD_KEY)||'null') || { trash:[], spam:[] }; }catch(e){ return { trash:[], spam:[] }; } }
+function foldSave(st){ try{ localStorage.setItem(FOLD_KEY, JSON.stringify(st)); }catch(e){} return foldLoad(); }
+function closeFolderPanel(){ var p=document.getElementById('f19bFolderPanel'); if(p) p.remove(); }
+function openFolderPanel(kind){
+  closeFolderPanel();
+  var st=foldLoad(); var items=st[kind] || [];
+  var p=document.createElement('div');
+  p.className='clone-panel f19b-folder-panel'; p.id='f19bFolderPanel';
+  p.setAttribute('role','dialog'); p.setAttribute('aria-label', kind==='trash' ? 'Trash' : 'Spam');
+  var rows = items.length ? items.map(function(x){
+    return '<div class="f19b-sched-item"><span>'+esc(x.headline||'Mail')+' · '+esc(fmtWhen(x.at))+'</span>'
+      +'<button type="button" class="f19b-kitbtn" data-fold-restore="'+x.id+'" aria-label="Take this mail back out">'+(kind==='trash'?'Restore':'Not spam')+'</button></div>';
+  }).join('') : '<div class="f19b-sched-none">'+(kind==='trash' ? 'Nothing in Trash.' : 'Nothing in Spam.')+'</div>';
+  p.innerHTML='<div class="clone-card">'
+    +'<button type="button" class="clone-x" data-f19b="x" aria-label="Close">✕</button>'
+    +'<div class="clone-orbit"><span class="clone-orb">'+(kind==='trash'?'♻':'⚠')+'</span></div>'
+    +'<div class="clone-title">'+(kind==='trash' ? 'Trash' : 'Spam')+'</div>'
+    +'<p class="clone-note">'+(kind==='trash' ? 'Mail you trashed waits here.' : 'Mail you marked as spam waits here.')+'</p>'
+    +'<div class="f19b-folder-items">'+rows+'</div>'
+    +'</div>';
+  document.body.appendChild(p);
+  p.addEventListener('click', function(e){
+    var t=e.target.closest('[data-f19b],[data-fold-restore]'); if(!t) return;
+    if(t.hasAttribute('data-fold-restore')){
+      var st2=foldLoad(); var id=t.getAttribute('data-fold-restore');
+      st2[kind]=st2[kind].filter(function(x){ return ''+x.id!==id; });
+      foldSave(st2); openFolderPanel(kind); return;
+    }
+    if(t.getAttribute('data-f19b')==='x') closeFolderPanel();
+  });
+}
+function landedActions(){
+  var lz=document.getElementById('mailLanded'); if(!lz) return;
+  var board=lz.querySelector('.mail-landed-board'); if(!board) return;
+  if(board.querySelector('.f19b-landed-actions')) return;
+  var row=document.createElement('div'); row.className='f19b-landed-actions';
+  row.innerHTML='<button type="button" class="f19b-kitbtn f19b-la" data-f19b-land="trash">Trash</button>'
+    +'<button type="button" class="f19b-kitbtn f19b-la" data-f19b-land="spam">Mark as spam</button>'
+    +'<span class="f19b-la-flash" hidden>Saved ✓</span>';
+  board.appendChild(row);
+  row.addEventListener('click', function(e){
+    var t=e.target.closest('[data-f19b-land]'); if(!t) return;
+    var kind=t.getAttribute('data-f19b-land');
+    var head=board.querySelector('.mail-headline, .f16-sb-title, h1, h2, h3');
+    var headline=head ? head.textContent.trim().slice(0,80) : board.textContent.trim().slice(0,80);
+    var st=foldLoad();
+    st[kind].unshift({ id: Date.now(), at: Date.now(), headline: headline });
+    foldSave(st);
+    var f=row.querySelector('.f19b-la-flash'); if(f){ f.hidden=false; setTimeout(function(){ f.hidden=true; }, 2000); }
+  });
+}
+/* inbox items carry the same two doors; a trashed/spammed mail
+   leaves the inbox view and waits in its folder until restored */
+function mailItemActions(){
+  var items=document.querySelectorAll('#face-mail .lc-mailblock[data-inbox]');
+  if(!items.length) return;
+  var st=foldLoad();
+  var filed={};
+  ['trash','spam'].forEach(function(k){ (st[k]||[]).forEach(function(x){ filed[x.mid]=k; }); });
+  items.forEach(function(it){
+    var h3=it.querySelector('h3');
+    var sender=h3 ? h3.textContent.trim() : 'Mail';
+    var mid='inbox-'+it.getAttribute('data-inbox')+'-'+sender;
+    if(filed[mid]){ it.style.display='none'; it.dataset.f19bFiled=filed[mid]; return; }
+    if(it.style.display==='none' && it.dataset.f19bFiled){ it.style.display=''; delete it.dataset.f19bFiled; }
+    if(it.querySelector('.f19b-item-actions')) return;
+    var head=it.querySelector('.gboard-head') || it;
+    var span=document.createElement('span'); span.className='f19b-item-actions';
+    span.innerHTML='<button type="button" class="f19b-kitbtn f19b-ia" data-f19b-item="trash">Trash</button>'
+      +'<button type="button" class="f19b-kitbtn f19b-ia" data-f19b-item="spam">Spam</button>';
+    head.appendChild(span);
+    span.addEventListener('click', function(e){
+      var t=e.target.closest('[data-f19b-item]'); if(!t) return;
+      e.preventDefault(); e.stopPropagation();
+      var kind=t.getAttribute('data-f19b-item');
+      var st2=foldLoad();
+      st2[kind].unshift({ id: Date.now(), at: Date.now(), mid: mid, headline: 'Mail from '+sender });
+      foldSave(st2);
+      it.style.display='none'; it.dataset.f19bFiled=kind;
+    });
+  });
 }
 
 /* ─────────── smart responder — the setup, in the house pattern ───────────
@@ -11636,6 +11776,87 @@ function openRespPanel(){
    route's delivery record (real delivery rides the module's own
    not-done bridge, named in the report). */
 var SCHED_KEY='smartmail-timed-v1';
+/* ─────────── Voice notes — Mail + DM ───────────
+   One recorder, house doors only: the note seats through the
+   mail module's own audio path (the real PowerCast deck) in Mail,
+   and as a conversation board in the DM, played by the one toggle. */
+var vnRec=null;
+function vnSupported(){ return !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder); }
+function vnButtonsReset(){
+  document.querySelectorAll('.f19b-vnbtn,.f19b-vnbtn-dm').forEach(function(b){
+    b.classList.remove('f19b-rec-on'); b.innerHTML='● Voice note';
+  });
+}
+function vnSeatMail(blob){
+  var file=new File([blob], 'voice-note.webm', { type: blob.type || 'audio/webm' });
+  var btn=document.querySelector('#mailBlocks [data-f8act="audio"]');
+  if(btn) btn.click();
+  setTimeout(function(){
+    var inp=document.getElementById('f16AudInput');
+    if(!inp) return;
+    var dt=new DataTransfer(); dt.items.add(file);
+    inp.files=dt.files;
+    inp.dispatchEvent(new Event('change', { bubbles: true }));
+  }, 450);
+}
+function vnSeatDM(blob){
+  var url=URL.createObjectURL(blob);
+  var host=document.getElementById('blocks'); if(!host) return;
+  var blk=document.createElement('div');
+  blk.className='lc-block f19b-vn-block';
+  blk.innerHTML='<div class="elevated-card f19b-vn-card">Voice note</div>'
+    +'<div class="board-voice f19b-vn-voice"><audio class="f19b-vn-audio" src="'+url+'" preload="metadata"></audio>'
+    +'<button type="button" class="bv-btn bv-play f19b-vn-play" aria-label="Play the voice note">▶ Play</button></div>';
+  host.appendChild(blk);
+  try{ blk.scrollIntoView({ block: 'end' }); }catch(e){}
+}
+function vnToggle(surface, btn){
+  if(vnRec){
+    try{ vnRec.mr.stop(); }catch(e){}
+    return;
+  }
+  if(!vnSupported()) return;
+  navigator.mediaDevices.getUserMedia({ audio: true }).then(function(stream){
+    var mr=new MediaRecorder(stream);
+    var chunks=[];
+    mr.ondataavailable=function(e){ if(e.data && e.data.size) chunks.push(e.data); };
+    mr.onstop=function(){
+      stream.getTracks().forEach(function(t){ t.stop(); });
+      var blob=new Blob(chunks, { type: mr.mimeType || 'audio/webm' });
+      var surf=vnRec ? vnRec.surface : surface;
+      vnRec=null; vnButtonsReset();
+      if(!blob.size) return;
+      if(surf==='dm') vnSeatDM(blob); else vnSeatMail(blob);
+    };
+    vnRec={ mr: mr, surface: surface };
+    mr.start();
+    if(btn){ btn.classList.add('f19b-rec-on'); btn.innerHTML='■ Stop'; }
+  }).catch(function(){ vnRec=null; vnButtonsReset(); });
+}
+function vnSettle(){
+  var bar=document.querySelector('.mail-sendbar');
+  if(bar && !bar.querySelector('.f19b-vnbtn')){
+    var b=document.createElement('button');
+    b.type='button'; b.className='f19b-vnbtn'; b.textContent='● Voice note';
+    b.setAttribute('aria-label','Record a voice note');
+    b.style.order='7';
+    b.addEventListener('click', function(){ vnToggle('mail', b); });
+    bar.appendChild(b);
+  }
+  var srow=document.querySelector('.f19b-dm-saverow');
+  if(srow && !srow.querySelector('.f19b-vnbtn-dm')){
+    var left=srow.querySelector('.f19b-dm-left');
+    if(left){
+      var d=document.createElement('button');
+      d.type='button'; d.className='f19b-vnbtn-dm'; d.textContent='● Voice note';
+      d.setAttribute('aria-label','Record a voice note');
+      d.addEventListener('click', function(){ vnToggle('dm', d); });
+      left.appendChild(d);
+    }
+  }
+}
+
+/* ─────────── Timed scheduling ─────────── */
 function schedLoad(){ try{ return JSON.parse(localStorage.getItem(SCHED_KEY)||'null') || { pending:[], sent:[] }; }catch(e){ return { pending:[], sent:[] }; } }
 function schedSave(st){ try{ localStorage.setItem(SCHED_KEY, JSON.stringify(st)); }catch(e){} return schedLoad(); }
 function schedFire(){
@@ -11776,6 +11997,9 @@ function settle(){
   try{ railSide(); }catch(e){}
   try{ menuSettle(); }catch(e){}
   try{ schedSettle(); }catch(e){}
+  try{ vnSettle(); }catch(e){}
+  try{ landedActions(); }catch(e){}
+  try{ mailItemActions(); }catch(e){}
   try{ respSettle(); }catch(e){}
   try{ menuExit(); }catch(e){}
   try{ orientSync(); }catch(e){}
