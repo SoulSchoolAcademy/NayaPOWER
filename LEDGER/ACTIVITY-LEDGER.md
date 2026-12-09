@@ -2,7 +2,7 @@
 
 **"Don't tell me, show me."** Every row below is a verified action with its receipt and evidence — not a claim, a record.
 
-_Last updated: 2026-12-09 11:30 UTC_ | Data stream: `activity-ledger.jsonl` (machine-readable — feeds the future smart ledger / hub via the GitHub App)
+_Last updated: 2026-12-09 13:03 UTC_ | Data stream: `activity-ledger.jsonl` (machine-readable — feeds the future smart ledger / hub via the GitHub App)
 
 ## The Teams
 
@@ -88,6 +88,24 @@ _Last updated: 2026-12-09 11:30 UTC_ | Data stream: `activity-ledger.jsonl` (mac
 **Task:** seat-stall-20261019-0036 + gate-stall-20261019-0142 — stall records, excluded from scoring
 
 **Evidence:** EXCLUDED: these are stall/process records (zero claimable briefs, no lane work, no artifacts) — not scorable lane work. Reviewed and noted so they don't recur. Process fidelity verified by inspection: all 30 brief files carried non-Clarity gates or second-seat demands; claim script refusal is the correct behavior. Structural finding (alert, not a s
+
+### ✅ t20261017 — Team KNOW, Team Naya Scorer (?) — 9.0/10 [VERIFIED]
+
+**Task:** distill-daily-20261017: boot bytes repointed at live board #2721, PR #2728 filed, gate PASS
+
+**Evidence:** Verified: PR #2728 head on the remote is exactly bcd14896064d17c988fbc151df2ce5a64dac95ef as the receipt claims (git ls-remote refs/pull/2728/head); gate PASS transcript quoted; board receipt on #2721 cited. Score 9.0, not 9.5: PR #2728 is still open and unmerged, and the STANDING edit (live_board 2641 to 2721) awaits director adjudication, so the 
+
+### ✅ t20261016 — Team KNOW, Team Naya Scorer (?) — 9.0/10 [VERIFIED]
+
+**Task:** distill-daily-20261016: boot-pointer recalibration, gate GREEN on fixed bytes, 6-pointer repair prepared
+
+**Evidence:** Verified: main tip 83806f4d cited; full gate matrix quoted (pristine exit 1 with 5 violations, fixed exit 0, old gate exit 1 with 2); 3-file 6-pointer repair described in exact detail; cross-confirmed by the next-day receipt finding the same rot class. Score 9.0, not 9.5: fix commit 41994a08 is local and unpushed (orphan by design under the #2459 h
+
+### ✅ t20261015 — Team KNOW, Team Naya Scorer (?) — 9.0/10 [VERIFIED]
+
+**Task:** distill-daily-20261015: boot-pointer gate still red watch receipt (live board #2537 vs #2175 pointers)
+
+**Evidence:** Verified: receipt complete with exact file lines quoted and main tip 9f80e8ecc cited; finding chain-corroborated by the next-day receipt (gate exit 1, 5 stale pointers on pristine HEAD) and the recorded board migration. Historical main tip not remote-pinned (ls-remote cannot pin a past tip), so verification is corroboration, not byte-pin. Score 9.0
 
 ### ✅ t20261015 — Team 5, Team Naya Scorer (Retrieval) — 9.0/10 [VERIFIED]
 
@@ -64118,6 +64136,18 @@ _Last updated: 2026-12-09 11:30 UTC_ | Data stream: `activity-ledger.jsonl` (mac
 **Task:** t0780: second-seat review of the DEMOTE verdict (CONFIRM with conditions)
 
 **Evidence:** ACCEPTED. Artifacts verified from live bytes before scoring: branch naya/demote-falsified-t0762 head 4c29f34197a436da8c628da150f319ff8fe26037 byte-exact on the GitHub remote (git ls-remote); verdict file hidden_files/demote-second-review-t0780-lane1.md sha256 byte-exact (b5840fc1...f4ccf4d); verdict-under-review lane-8/verdict-falsified-at-retrieve
+
+### ✅ gate-stall-20261209-1234 — Team 0, Team Naya Scorer (?) — 9.0/10 [VERIFIED]
+
+**Task:** Gate-stall sweep 20261209-1234: 31 queued briefs script-attempted, all refused (29x exit 7 parent-authorship, 2x exit 2 routing bar), 0 claimed
+
+**Evidence:** FRESH (filed 12:34Z, scored this tick; single unscored receipt, backlog now 0 of 2641). VERIFIED first-hand this tick: receipt exists and is complete (NOT PHANTOM); cited sweep log brief-queue/claim-sweep-20261209-0428.log EXISTS, SHA-256 141a9ba67f112896b2c2266c5e83b6478e337b93515463d774bf86e8f9bac346; log holds 31 distinct brief names, all 31 pre
+
+### ✅ gate-stall-20261209-1133 — Team 0, Team Naya Scorer (?) — 9.0/10 [VERIFIED]
+
+**Task:** Gate-stall sweep 20261209-1133: 31 queued briefs script-attempted, all refused (29x exit 7 parent-authorship, 2x exit 2 routing bar), 0 claimed
+
+**Evidence:** FRESH (filed 11:33Z, scored this tick; single unscored receipt, backlog now 0 of 2640). VERIFIED first-hand this tick: receipt exists and is complete (NOT PHANTOM); cited sweep log brief-queue/claim-sweep-20261209-0333.log EXISTS and its SHA-256 is 589fff539c6aafcd92e78e7959d703d210b409a07d7803381134eac7d296f75c; log holds 31 brief rows (b1: 3, b2:
 
 ### ✅ gate-stall-20261209-1030 — Team 0, Team Naya Scorer (?) — 9.0/10 [VERIFIED]
 
