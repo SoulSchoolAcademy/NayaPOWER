@@ -29808,6 +29808,157 @@ document.addEventListener('keydown', function(ev){
   }, true);
 })();
 </script>
+<style id="sfw-20261209-presets-css">
+/* ═══ SMART FEED PRESETS — PHONE RULE (Shawn 2026-12-09 15:48 MST) ═══
+   The Hub's phone switcher block (his decided design, 2026-12-08) shows
+   ONE tab full width at <=640px: the standing view tab when one stands.
+   The Personal preset seats a BUSINESS view tab for the DESKTOP
+   three-across row — on the phone that tab must not stand in for the
+   feed you are on, so here it is hidden and PERSONAL (the chosen feed)
+   is shown, exactly as the phone design intends. The :not(#uhViewTab)
+   in the second rule carries the same specificity key the base :has
+   rule itself uses; nothing outside the Personal preset is touched. */
+@media (max-width:640px){
+  .lens-tabs > #uhViewTab[data-sfw-preset="personal"]{display:none!important}
+  .lens-tabs:has(> #uhViewTab[data-sfw-preset="personal"]) > .lens-tab.lens-personal:not(#uhViewTab){display:flex!important}
+}
+</style>
+<script id="sfw-20261209-presets">
+/* ═══ SMART FEED PRESETS (Shawn 2026-12-09 15:48 MST) ═══
+   The chooser entries are PRESETS: the chosen feed stands FIRST and the
+   other two follow in the preset's own order. On the phone the chosen
+   feed is what you see; on desktop the three stand across in this order.
+     Home Hub     → COLLECTIVE · PERSONAL · ACTIVITY    (standing order, kept)
+     Personal Hub → PERSONAL · BUSINESS · COLLECTIVE    (THE FIX — the standing
+                    machinery carried PERSONAL · COLLECTIVE · ACTIVITY, which
+                    is not what Shawn ordered: "personal first and then
+                    business and then collective")
+     Business Hub → BUSINESS · PERSONAL · COLLECTIVE    (standing order, kept)
+     World Hub    → WORLD · PERSONAL · COLLECTIVE       (standing order, kept)
+     YouTube Hub  → YOUTUBE FEED · PERSONAL · COLLECTIVE (the YouTube seam's
+                    own raiseFeedTab order — named here so the standing lens
+                    observer, which compares the row against this function,
+                    stops fighting the seam's own order)
+     News Hub     → the exception: no feed mix. The news seam (r75) replaces
+                    the row with its scope pills LOCAL · PROVINCE ·
+                    COUNTRY/GLOBAL in that order, and this seam leaves
+                    uhTargetLensOrder('news') exactly as the machinery has
+                    it — the same function also labels the standing view tab.
+   Method: uhTargetLensOrder is wrapped to return the preset orders. The
+   base uhSetView already builds a standing view tab (#uhViewTab — a clone
+   of the COLLECTIVE tab, ACTIVITY hidden while it stands) for Business /
+   World / News, but it never builds one for the Personal view, whose
+   preset needs a BUSINESS tab standing second. So uhSetView is wrapped
+   once more: after the chain runs for 'personal', the base's own
+   construction seats a BUSINESS view tab and the row is ordered
+   PERSONAL · BUSINESS · COLLECTIVE with the '+' tab last. The clone
+   carries id 'uhViewTab', so the base machinery removes it and restores
+   ACTIVITY itself when the view changes, and the delegated lens handler
+   (which excludes #uhViewTab) leaves its own onclick in charge: a tap on
+   the BUSINESS tab goes to the Business view. The tab carries
+   data-sfw-preset="personal": the phone rule in the style block above
+   keeps the phone showing PERSONAL (the feed you are on) while the tab
+   stands in the desktop row, and the mark is removed the moment any
+   other view owns the tab. No feed content is invented; empty views
+   keep the standing honest fallback banner. */
+(function(){
+  'use strict';
+  var PRESETS = {
+    collective: ['COLLECTIVE','PERSONAL','ACTIVITY'],
+    personal:   ['PERSONAL','BUSINESS','COLLECTIVE'],
+    business:   ['BUSINESS','PERSONAL','COLLECTIVE'],
+    world:      ['WORLD','PERSONAL','COLLECTIVE'],
+    ytfeed:     ['YOUTUBE FEED','PERSONAL','COLLECTIVE']
+  };
+  var origOrder = window.uhTargetLensOrder;
+  window.uhTargetLensOrder = function(view){
+    if (PRESETS[view]) return PRESETS[view].slice();
+    return origOrder ? origOrder(view) : PRESETS.collective.slice();
+  };
+
+  function lensRow(){
+    var row = document.querySelector('.lens-tabs'); if (!row) return null;
+    var all = Array.prototype.slice.call(row.querySelectorAll('.lens-tab'));
+    var tabs = all.filter(function(t){ var b = t.querySelector('b'); return b && b.textContent.trim() && t.id !== 'uhViewTab'; });
+    if (tabs.length !== 3) return null;
+    var byLabel = function(lab){ var f = null; tabs.forEach(function(t){ var b = t.querySelector('b'); if (b && b.textContent.trim() === lab) f = t; }); return f; };
+    var extras = all.filter(function(t){ var b = t.querySelector('b'); return !(b && b.textContent.trim()) && t.id !== 'uhViewTab'; });
+    return { row: row, tabs: tabs, byLabel: byLabel, extras: extras };
+  }
+
+  function applyPersonalPreset(){
+    var L = lensRow(); if (!L) return;
+    var vt = document.getElementById('uhViewTab');
+    if (vt && vt.hasAttribute('data-ytf-view')) return; /* the YouTube seam owns the standing view tab — not ours to touch */
+    if (vt) {
+      /* a standing view tab (e.g. arrived from the Business view) is
+         relabelled in place — the base machinery's own move when
+         switching between view views; here it must read BUSINESS. */
+      var bb0 = vt.querySelector('b'); if (bb0) bb0.textContent = 'BUSINESS';
+      var jw0 = vt.querySelector('.tab-jewel'); if (jw0) jw0.style.setProperty('--jc', '#8e24aa');
+      vt.classList.remove('active');
+      vt.setAttribute('data-sfw-preset', 'personal');
+      vt.style.display = '';
+      vt.onclick = function(){ if (window.uhSetView) window.uhSetView('business'); };
+    } else {
+      var src = L.byLabel('COLLECTIVE') || L.tabs[0]; if (!src) return;
+      vt = src.cloneNode(true);
+      vt.id = 'uhViewTab';
+      var bb = vt.querySelector('b'); if (bb) bb.textContent = 'BUSINESS';
+      var jw = vt.querySelector('.tab-jewel'); if (jw) jw.style.setProperty('--jc', '#8e24aa');
+      vt.classList.remove('active');
+      vt.setAttribute('data-sfw-preset', 'personal');
+      vt.setAttribute('aria-label', 'Business — your business feed');
+      vt.onclick = function(){ if (window.uhSetView) window.uhSetView('business'); };
+      L.row.insertBefore(vt, L.row.firstChild);
+    }
+    var act = L.byLabel('ACTIVITY'); if (act) act.style.display = 'none';
+    var want = [L.byLabel('PERSONAL'), vt, L.byLabel('COLLECTIVE')].filter(Boolean);
+    want.forEach(function(t){ L.row.appendChild(t); });
+    L.extras.forEach(function(t){ L.row.appendChild(t); }); /* '+' quick-add stays last */
+  }
+
+  var prevSetView = window.uhSetView;
+  if (typeof prevSetView === 'function' && !prevSetView.__sfwPresets) {
+    var wrapped = function(view){
+      var r = prevSetView.apply(this, arguments);
+      if (view === 'personal') {
+        try { applyPersonalPreset(); } catch(e){}
+        /* the Hub re-renders the lens row after a view change; one
+           deferred re-apply (the r37 seams use the same pattern) keeps
+           the preset seated on the rendered row. Idempotent. */
+        setTimeout(function(){ if (window.uhView === 'personal') { try { applyPersonalPreset(); } catch(e){} } }, 600);
+      } else {
+        /* the preset mark belongs to the Personal view only: on any
+           other view the standing tab is that view's own (the base
+           relabels it), and the phone rule above must not follow it. */
+        var vt2 = document.getElementById('uhViewTab');
+        if (vt2 && vt2.hasAttribute('data-sfw-preset')) vt2.removeAttribute('data-sfw-preset');
+      }
+      return r;
+    };
+    wrapped.__sfwPresets = true;
+    window.uhSetView = wrapped;
+  }
+
+  /* Leaving Personal straight for the YouTube entry: the YouTube seam
+     will not raise its tab while a foreign view tab stands in the slot.
+     The preset's tab is ours, so it is stood down first (the base
+     machinery removes it and restores ACTIVITY on the collective view);
+     tabs owned by other views are left exactly as the machinery has
+     them. */
+  var prevYT = window.uhChooseYouTube;
+  if (typeof prevYT === 'function' && !prevYT.__sfwPresets) {
+    var ytWrapped = function(){
+      var vt3 = document.getElementById('uhViewTab');
+      if (vt3 && vt3.hasAttribute('data-sfw-preset') && window.uhSetView) { try { window.uhSetView('collective'); } catch(e){} }
+      return prevYT.apply(this, arguments);
+    };
+    ytWrapped.__sfwPresets = true;
+    window.uhChooseYouTube = ytWrapped;
+  }
+})();
+</script>
 
 </body>
 </html>
