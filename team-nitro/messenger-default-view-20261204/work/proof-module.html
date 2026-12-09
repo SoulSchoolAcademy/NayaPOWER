@@ -10357,7 +10357,7 @@ function $$(s,r){ return [].slice.call((r||document).querySelectorAll(s)); }
        piece. Cure 2 (state conversion, not resurrection) and
        Cure 3 (no fold on load; the foldbar keeps its promise). */
 
-var SM_STAMP='fix13-20261209T0215Z';
+var SM_STAMP='fix13-20261209T0245Z';
 window.__SM_BUILD_STAMP = SM_STAMP;
 var STAMP_KEY='smartmail-build-stamp-v1';
 
@@ -10933,7 +10933,11 @@ window.__SM_FIX12='fix12-20261209T0145Z';
 
 var APPARATUS = '#mailBlocks .mail-ctl, #mailBlocks .mail-blockbar, ' +
   '#mailBlocks .lc-mvcluster, #mailBlocks .lc-mail-mv, ' +
-  '#mailBlocks .board-voice, #mailBlocks .f11-pair';
+  '#mailBlocks .board-voice';
+/* FIX13 AMENDMENT (Shawn's continued walk, 19:08–19:15 MST): the
+   .f11-pair is NO LONGER apparatus — Add audio seats the PowerCast
+   pair by his word, so the pair stands. The button ROWS on blocks
+   (.mail-ctl / .mail-blockbar / move clusters) stay deleted. */
 
 function blockWords(b){
   if(!b) return '';
@@ -10948,15 +10952,21 @@ function blockWords(b){
   return (b.text||'').trim();
 }
 
-/* delete apparatus blocks from the mail state, keeping their words */
+/* delete apparatus blocks from the mail state, keeping their words.
+   FIX13 AMENDMENT (19:08–19:15 MST): headline, subheadline, image,
+   video and audio blocks are CONTENT again — the plus menu seats
+   them by his word — so they are kept whole. Only chapter blocks
+   (deleted by his word, 18:43) and unknown apparatus types are
+   merged into the writing board as words and deleted. */
+var KEEP_TYPES = { line:1, headline:1, subhead:1, image:1, video:1, audio:1 };
 function cleanState(){
   var m=window.__mail; if(!m || !m.state) return;
   var st; try{ st=m.state(); }catch(e){ return; }
   if(!st || !Array.isArray(st.blocks)) return;
-  if(!st.blocks.some(function(b){ return b && b.type!=='line'; })) return;
+  if(!st.blocks.some(function(b){ return b && !KEEP_TYPES[b.type]; })) return;
   var extra=[], keep=[];
   st.blocks.forEach(function(b){
-    if(b && b.type==='line'){ keep.push(b); }
+    if(b && KEEP_TYPES[b.type]){ keep.push(b); }
     else { var w=blockWords(b); if(w) extra.push(w); }
   });
   if(!keep.length){
@@ -11079,21 +11089,27 @@ document.addEventListener('click', function(e){
 function purge(){
   cleanState();
   $$(APPARATUS).forEach(function(n){ n.remove(); });
-  $$('#mailBlocks .mail-chapter, #mailBlocks .mail-audio-block, #mailBlocks .mail-media').forEach(function(n){ n.remove(); });
+  /* FIX13 AMENDMENT: only chapter DOM is deleted on sight — media
+     and audio blocks are content the plus menu seats by his word. */
+  $$('#mailBlocks .mail-chapter').forEach(function(n){ n.remove(); });
   var enter=document.getElementById('mail-enter'); if(enter) enter.remove();
   $$('#mailApp .sig-links, #mailApp .lc-sig-x').forEach(function(n){ n.remove(); });
   seatMic(); watchMic();
   purgeLanded(); watchLanded();
 }
 
-/* ── THE PLUS ADDS A PLAIN BOARD — one kind of thing only. The
-   click is taken in the capture phase, before the panel/menu
-   machinery can open: no panel, no chapter door, no choices —
-   a plain board lands under the last one and the words go there. ── */
+/* ── THE PLUS — FIX13 AMENDMENT (19:08–19:15 MST): the plus OPENS
+   THE MENU again. "If I hit plus, it's not even working anymore.
+   It just keeps adding one line instead of giving me the options
+   of what I want to add." His "you don't need five plus buttons"
+   meant ONE plus BUTTON — never one option. When fix13's menu
+   door is present it takes the click; the direct-add below stands
+   only as the fallback if the menu seam ever fails to load. ── */
 document.addEventListener('click', function(e){
   var pb=e.target && e.target.closest ? e.target.closest('#mailBlocks .mail-plusbtn') : null;
   if(!pb) return;
   e.preventDefault(); e.stopPropagation();
+  if(typeof window.__f13PlusMenu==='function'){ window.__f13PlusMenu(pb); return; }
   var m=window.__mail; if(!m || !m.uaPushMedia) return;
   var at=parseInt(pb.getAttribute('data-plus')||'0',10);
   window.__mailPendingInsert=at;
@@ -11150,10 +11166,12 @@ document.addEventListener('DOMContentLoaded', function(){ setTimeout(purge, 350)
 </script>
 
 <style id="fix13-css">
-/* ═══ FIX13 CSS — Shawn's phone walk of fix12 (2026-12-08 ~19:07 MST).
-   Layout corrections only. Everything fix12 deleted stays deleted;
-   the single thing restored is the headline LINE he ordered back
-   by name — never the old headline apparatus around it. ═══ */
+/* ═══ FIX13 CSS — Shawn's walks of fix12 (2026-12-08 19:07–19:15 MST).
+   The consolidated composer anatomy. Everything fix12 deleted
+   stays deleted; what returns returns by his name only: the
+   headline LINE, the plus MENU, the audio PAIR. ═══ */
+
+#mailBoard{position:relative}
 
 /* ── 1 · THE TOP BAR FITS ──
    A stamp seam forced nowrap on the board's date stamp, but the
@@ -11161,31 +11179,78 @@ document.addEventListener('DOMContentLoaded', function(){ setTimeout(purge, 350)
    off the left edge of the board and the time off the right edge
    of the phone ("on mobile you can't see the date and time").
    The stamp now wraps inside the board — every word and every
-   tile on the face, nothing clipped, nothing shrunk. */
+   tile on the face, nothing clipped, nothing shrunk. Send is not
+   in the top bar at all (it stands at the very bottom now); any
+   seat still in transit inside the board stays invisible until
+   fix13.js lands it in the bottom row. */
 .lc-app .mail-date .ib-stamp{flex-wrap:wrap!important;row-gap:4px!important;column-gap:7px!important;max-width:100%!important}
 .lc-app .mail-date .ib-stamp-date{white-space:normal!important}
 .lc-app .mail-date .ib-stamp-time{white-space:nowrap!important}
+#mailBoard .f9-sendseat{visibility:hidden}
 
-/* ── 2 · SEND LEAVES THE TOP-RIGHT SEAT ──
-   fix9 parked Send over the date ("the send crashes into the
-   date"). fix13.js parks the same seat at the foot of the board,
-   on the left, opposite the plus; this rule (higher specificity
-   than fix9's, NO !important — an !important here would defeat
-   the inline parking and drop the seat back to its static
-   position at the board's bottom) kills the old anchoring in
-   the moments before the first park lands. */
-#mailApp .f9-sendseat{top:auto;right:auto}
-
-/* ── 3 · THE HEADLINE BOX IS BACK ──
+/* ── 2 · THE HEADLINE BOX IS BACK ──
    "What it needs at the top, which you forgot, is the line
    where — when you write an email — the title of the email,
    what they actually get when they get your email. That box
-   is gone. I need that box back." fix12 hid the field on the
-   earlier misread ("I don't even want it all back" was about
-   the apparatus, not this line). One line, plain, the board's
-   own material (the base .mail-headline dress stands); fix13.js
-   seats it under the recipient line, over the writing board. */
+   is gone. I need that box back." One line, plain, the board's
+   own material; fix13.js seats it under the recipient line. */
 #mailApp #mailHeadline{display:block!important}
+
+/* ── 3 · THE BEGINNING MARKER ──
+   The purple jewel that shows where typing begins. fix13.js
+   seats it on the first writing board as a DOM-only marker —
+   it is never in the message data, so it never sends. Its
+   geometry is the house jewel's own (26px, rimmed, lit). */
+.mail-block .f13-marker{--jc:#8e24aa;--jcg:rgba(142,36,170,.72);position:relative;flex:none;display:flex;align-items:center;justify-content:center;width:26px;height:26px;margin-top:1px;border-radius:50%;overflow:hidden;isolation:isolate;border:2.1px solid var(--jc);background:radial-gradient(circle at 38% 30%,color-mix(in srgb,var(--jc) 92%,#000 0%) 0%,color-mix(in srgb,var(--jc) 76%,#000 24%) 46%,color-mix(in srgb,var(--jc) 30%,#000 70%) 100%);box-shadow:0 6px 12px rgba(0,0,0,.72),0 2px 3px rgba(0,0,0,.5),0 0 0 1px color-mix(in srgb,var(--jc) 55%,transparent),0 0 16px var(--jcg)}
+
+/* ── 4 · THE BOTTOM ROWS ──
+   The sendbar becomes the bottom-left row: [Add a file] [Save],
+   beside each other, left-aligned, nothing else standing on it —
+   the standing people picker leaves the face entirely (its menu
+   moves beside Send's arrow; the wrap that held it collapses).
+   Below it, the very bottom of the whole email: [Send] [arrow]. */
+.lc-app .mail-sendbar{justify-content:flex-start!important;gap:10px}
+#lcSendTo{display:none!important}
+#f13SendRow{display:flex;align-items:center;gap:10px;margin-top:10px;position:relative}
+#f13SendRow .f9-sendseat{position:static!important;top:auto!important;right:auto!important;left:auto!important;z-index:auto;visibility:visible}
+.f13-people{min-width:52px;padding:10px 14px;font-size:17px}
+#f13SendRow #lcSendToMenu{position:absolute;left:0;right:auto;top:auto;bottom:calc(100% + 10px);z-index:96}
+
+/* ── 5 · THE PLUS MENU ──
+   The clone-menu / clone-row house material (the add panel's
+   own), widened a touch for the eleven choices, seated in the
+   board over the foot; fix13.js parks its foot just above the
+   plus that opened it. */
+.f13-menu{left:auto!important;right:8px;width:min(302px,calc(100% - 16px));z-index:97}
+.f13-menu[hidden]{display:none}
+.f13-menu-head{display:flex;align-items:center;justify-content:space-between;padding:2px 4px 8px;font-family:Marcellus,serif;font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.75)}
+.f13-x{width:30px;height:30px;flex:none;border-radius:50%;border:1.5px solid rgba(255,255,255,.4);background:linear-gradient(180deg,#121218,#050607);color:#fff;font-size:14px;cursor:pointer;box-shadow:0 8px 16px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.3)}
+.f13-x:hover{transform:translateY(-1px);box-shadow:0 10px 20px rgba(0,0,0,.65),0 0 14px rgba(255,255,255,.35),inset 0 1px 0 rgba(255,255,255,.3)}
+.f13-sub{margin:8px 0 2px 16px}
+
+/* ── 6 · DICTATION, TWO STATES ──
+   While a take is live the mic wears the red live ring and the
+   recording dot — the same spot, visibly in its stop state. */
+#mail-dict.f13-live .orb{box-shadow:0 0 0 2px #c62828,0 0 24px rgba(198,40,40,.8),inset -6px -8px 16px rgba(0,0,0,.55)!important}
+#mail-dict.f13-live::after{content:'';position:absolute;top:1px;right:1px;width:10px;height:10px;border-radius:50%;background:#ff3b30;box-shadow:0 0 10px rgba(255,59,48,.95);animation:f13pulse 1.1s ease-in-out infinite}
+@keyframes f13pulse{0%,100%{opacity:1}50%{opacity:.35}}
+
+/* ── 7 · THE SIGNATURE FOLDS INTO AN "i" ON MOBILE ──
+   At phone width the graphite signature folds away and a small
+   "i" stands where it stood; the reclaimed height belongs to
+   the writing. Tapping the i opens the signature itself in a
+   panel with an X. Desktop keeps the full signature standing
+   and never shows the i. */
+#f13SigI{display:none;width:36px;height:36px;border-radius:50%;border:1.5px solid rgba(255,255,255,.45);background:linear-gradient(180deg,#17181d,#060708);color:#fff;font-family:Marcellus,serif;font-style:italic;font-size:19px;cursor:pointer;box-shadow:0 10px 20px rgba(0,0,0,.7),0 0 14px rgba(255,255,255,.22),inset 0 1px 0 rgba(255,255,255,.3);align-items:center;justify-content:center}
+.f13-sig-panel{position:absolute;left:10px;right:10px;bottom:10px;z-index:95;background:linear-gradient(180deg,#1b1c22,#060708);border:1.5px solid rgba(255,255,255,.3);border-radius:18px;padding:20px 16px 14px;box-shadow:0 24px 48px rgba(0,0,0,.78),inset 0 1px 0 rgba(255,255,255,.22)}
+.f13-sig-panel[hidden]{display:none}
+.f13-sig-x{position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:50%;border:1.5px solid rgba(255,255,255,.4);background:linear-gradient(180deg,#121218,#050607);color:#fff;font-size:14px;cursor:pointer;box-shadow:0 8px 16px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.3);z-index:2}
+.f13-sig-x:hover{transform:translateY(-1px);box-shadow:0 10px 20px rgba(0,0,0,.65),0 0 14px rgba(255,255,255,.35),inset 0 1px 0 rgba(255,255,255,.3)}
+@media (max-width:700px){
+  #mailBoard .mail-signature{display:none!important}
+  #f13SigPanel .mail-signature{display:block!important}
+  #f13SigI{display:flex!important;margin:12px auto 4px}
+}
 
 </style>
 <script id="fix13-js">
@@ -11193,28 +11258,28 @@ document.addEventListener('DOMContentLoaded', function(){ setTimeout(purge, 350)
 'use strict';
 function $(s,r){ return (r||document).querySelector(s); }
 function $$(s,r){ return [].slice.call((r||document).querySelectorAll(s)); }
+function mailState(){ try{ return window.__mail ? window.__mail.state() : null; }catch(e){ return null; } }
 
-/* ═══ FIX13 — Shawn's phone walk of fix12 (2026-12-08 ~19:07 MST) ═══
-   "Right now you got it all crashing into each other."
-   Layout corrections only — the fix12 deletions stand:
-   · Send LEAVES the top bar (it crashed into the date, and the
-     date/time could not be read whole at phone width). The top
-     bar now carries the date/time alone, fully visible (fix13.css
-     unwraps the stamp seam's nowrap so the stamp fits the board).
-   · Send stands at the BOTTOM OF THE BOARD, ON THE LEFT, the
-     plus opposite on the right — "you either send or you add
-     another block" — and the pair TRAVELS: a block added below
-     moves the foot, and Send moves down with it.
-   · The HEADLINE box is back at the top, the first thing: the
-     title of the email. Order on the face: top bar (date/time) ·
-     recipient line · HEADLINE · writing board · foot (Send left ·
-     plus right) · graphite signature.
-   · The board OPENS PLAIN — no bullet jewel leads the writing.
-     "I love that bullet point and it's beautiful, but you need
-     to start with where you can just start writing." The writer
-     clicks and writes — the person's name first, then the
-     message, in the one board. */
-window.__SM_FIX13='fix13-20261209T0215Z';
+/* ═══ FIX13 — Shawn's phone walk of fix12 + his continued walk
+   (2026-12-08 19:07–19:15 MST), one build. The fix12 deletions
+   stand (no per-board button rows, no chapter apparatus, nothing
+   stacked under the composer). The consolidated anatomy:
+   top bar (date/time alone, whole) · recipient DISPLAY line ·
+   HEADLINE box · writing board (jewel = beginning marker ·
+   plain text · mic inside right, start/stop) · [added blocks,
+   plain] · bottom-left row: Add a file · Save beside it · the
+   VERY bottom: Send · arrow (people chooser) beside it ·
+   signature folded to an "i" on mobile.
+   · THE PLUS OPENS THE MENU again — "it just keeps adding one
+     line instead of giving me the options" was our misread of
+     "you don't need five plus buttons" (one BUTTON, never one
+     option). Every choice seats its block.
+   · SEND IS THE FINAL ELEMENT — the very, very bottom of the
+     whole email, not of a block.
+   · THE JEWEL IS THE BEGINNING MARKER — composer-only
+     scaffolding. It never enters the message data, so it never
+     sends and never saves with the words. ═══ */
+window.__SM_FIX13='fix13-20261209T0245Z';
 
 /* ── THE HEADLINE'S HOME — under the recipient line, over the
    writing board. The field already lives in the board (the mail
@@ -11225,56 +11290,301 @@ function headlineHome(){
   if(row.nextElementSibling!==hl) row.parentElement.insertBefore(hl, row.nextSibling);
 }
 
-/* ── SEND AT THE FOOT OF THE BOARD ──
-   The seat stays a child of the board (a re-render of the blocks
-   can never destroy the button), parked on the last plus row's
-   own line: Send's left edge IS the row's left edge, its top IS
-   the row's top — flush, measured, nothing sticking out. The
-   plus stands at the row's right, as it always has. When a
-   block is added below, the last row moves down and the settle
-   re-parks Send on the new foot in the same breath. */
-function sendFoot(){
-  var btn=document.getElementById('mailSendBtn'); if(!btn) return;
-  var seat=btn.closest ? btn.closest('.f9-sendseat') : null;
-  if(!seat) seat=btn.parentElement;
-  var board=document.getElementById('mailBoard');
-  if(!seat || !board || seat.parentElement!==board) return;
-  var br=board.getBoundingClientRect(); if(!br.width) return;
-  var rows=$$('#mailBlocks .mail-plusrow'); if(!rows.length) return;
-  var last=rows[rows.length-1];
-  var pr=last.getBoundingClientRect(); if(!pr.width) return;
-  var cs=getComputedStyle(board);
-  var t=(pr.top-br.top-parseFloat(cs.borderTopWidth||'0'))+'px';
-  var l=(pr.left-br.left-parseFloat(cs.borderLeftWidth||'0'))+'px';
-  if(seat.style.top!==t) seat.style.top=t;
-  if(seat.style.left!==l) seat.style.left=l;
-  if(seat.style.right!=='auto') seat.style.right='auto';
+/* ── THE JEWEL IS THE BEGINNING MARKER — AND IT NEVER SENDS ──
+   "Where the purple icon thing is, it's good just to begin —
+   'oh, that's the beginning of where I start typing.' But when
+   they send it in the email, it doesn't go with it." The marker
+   is a DOM jewel seated on the first writing board by this seam
+   alone: the first board's state bullet is kept FALSE, so the
+   saved piece, the sent store and every rendered copy carry no
+   jewel at all. A bullet a writer deliberately adds to a later
+   board (the menu offers it) is content, and stays content. */
+function marker(){
+  var st=mailState(); if(!st || !Array.isArray(st.blocks)) return;
+  var first=null;
+  for(var i=0;i<st.blocks.length;i++){ if(st.blocks[i] && st.blocks[i].type==='line'){ first=st.blocks[i]; break; } }
+  if(!first) return;
+  if(first.bullet) first.bullet=false;
+  var card=document.querySelector('#mailBlocks [data-block="'+first.id+'"]');
+  if(!card) return;
+  $$('.jewel', card).forEach(function(j){ if(!j.classList.contains('f13-marker')) j.remove(); });
+  if(!card.querySelector('.f13-marker')){
+    var s=document.createElement('span');
+    s.className='jewel f13-marker'; s.setAttribute('aria-hidden','true');
+    s.style.setProperty('--jc','#8e24aa'); s.style.setProperty('--jcg','rgba(142,36,170,.72)');
+    card.insertBefore(s, card.firstChild);
+  }
 }
 
-/* ── THE BOARD OPENS PLAIN ──
-   Every seam that births a line block stamps bullet:true (the
-   base default, fix10's dirty-state conversion, fix11's panel
-   inserts, fix12's plus). The jewel is the bullet made visible;
-   it is beautiful, and it is not the opening state. The state
-   is set plain — so the next render draws plain too — and the
-   painted jewel comes off the standing face. A block that
-   wants a bullet can still take one from the menu; it is never
-   what a board opens with. */
-function plainBoards(){
-  var m=window.__mail;
-  if(m && m.state){
-    try{
-      var st=m.state();
-      (st.blocks||[]).forEach(function(b){ if(b && b.type==='line' && b.bullet) b.bullet=false; });
-    }catch(e){}
+/* ── THE BOTTOM OF THE EMAIL ──
+   One row above the bottom: [Add a file] [Save] — "the add a
+   file should be on the bottom left, and then save is beside
+   it — right beside it, not below it." The door moves into the
+   sendbar (its handler is by id; the Save menu stays inside the
+   sendbar, where the layer's own delegation hears it).
+   The very bottom: [Send] [arrow] — Send's seat moves whole
+   into this seam's row (fix9 leaves a seated button alone), and
+   the arrow beside it opens the house people menu. The standing
+   name-dropdown leaves the face: the input and its button are
+   hidden (fix13.css); the menu itself moves beside the arrow,
+   and the top line is the DISPLAY of who it's going to. */
+function seatBottom(){
+  var app=document.getElementById('mailApp'); if(!app) return;
+  var bar=app.querySelector('.mail-sendbar');
+  var door=document.getElementById('mailAttachDoor');
+  var saveBtn=document.getElementById('mailSaveBtn');
+  var saveDd=saveBtn && saveBtn.closest ? saveBtn.closest('.mail-dd') : null;
+  if(door && bar && saveDd && door.parentElement!==bar) bar.insertBefore(door, saveDd);
+  var row=document.getElementById('f13SendRow');
+  if(!row){
+    row=document.createElement('div'); row.id='f13SendRow'; row.className='f13-sendrow';
+    if(bar && bar.parentElement===app && bar.nextSibling) app.insertBefore(row, bar.nextSibling);
+    else app.appendChild(row);
+    var ab=document.createElement('button');
+    ab.type='button'; ab.id='f13PeopleBtn'; ab.className='hz-btn f13-people';
+    ab.setAttribute('aria-label','Choose who this mail goes to'); ab.textContent='▾';
+    ab.addEventListener('click', function(e){
+      e.preventDefault(); e.stopPropagation();
+      var b=document.getElementById('lcSendToBtn'); if(b) b.click();
+    });
+    row.appendChild(ab);
   }
-  $$('#mailBlocks .mail-block').forEach(function(card){
-    if(card.getAttribute('data-bullet')!=='off'){
-      card.setAttribute('data-bullet','off');
-      card.classList.add('mail-bullet-off');
+  var seat=app.querySelector('.f9-sendseat');
+  if(seat && seat.parentElement!==row) row.insertBefore(seat, row.firstChild);
+  var menu=document.getElementById('lcSendToMenu');
+  if(menu && menu.parentElement!==row) row.appendChild(menu);
+}
+/* the top line DISPLAYS the choice: a pick in the people menu
+   lands on the recipient line in the same breath (the seam's own
+   commit writes the hidden input + the state; this mirrors it
+   onto the display line, which is not a second picker). */
+document.addEventListener('click', function(e){
+  var r=e.target && e.target.closest ? e.target.closest('#lcSendToMenu .lc-st-row') : null;
+  if(!r) return;
+  setTimeout(function(){
+    var inp=document.getElementById('lcSendToInput');
+    var v=inp ? (inp.value||'').trim() : '';
+    if(!v) return;
+    var ad=document.getElementById('lcAddressee');
+    if(ad && ad.textContent.trim()!==v){
+      ad.textContent=v;
+      ad.dispatchEvent(new Event('input',{bubbles:true}));
     }
-    $$('.jewel', card).forEach(function(j){ j.remove(); });
+  }, 60);
+});
+
+/* ── THE PLUS OPENS THE MENU ──
+   House material — the clone-row language of the add panel:
+   lit buttons, each its own house colour, lighting on hover.
+   His standing choices; Add chapter stays OUT (his deletion).
+   The board the menu serves is the one the plus stands under
+   (the last board — the only plus that stands). Every choice
+   seats its block through the mail layer's own insert door. */
+var GLYPH={
+  edit:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5.5h14M12 5.5V19"/></svg>',
+  headline:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5h16M9.5 4.5v15M14.5 4.5v15M4 19.5h16"/></svg>',
+  subhead:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5.5h14M5 12h14M5 18.5h8"/></svg>',
+  line:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 6h14M5 12h14M5 18h8"/></svg>',
+  bullet:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="12" r="2.6"/><path d="M11.5 12H20"/></svg>',
+  image:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16.5l-4.8-4.8a1.8 1.8 0 0 0-2.5 0L6 19.4"/></svg>',
+  video:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="13" height="13" rx="2.5"/><path d="M16 10.2l5-2.7v9l-5-2.7"/></svg>',
+  audio:'<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6"/><path d="M18 6.8a7.4 7 0 0 1 0 10.4"/></svg>',
+  before:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5.5L5.5 12l5.5 6.5M5.5 12H20"/></svg>',
+  after:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 5.5l5.5 6.5-5.5 6.5M18.5 12H4"/></svg>',
+  replace:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.5L3.5 8 7 11.5M3.5 8H16a4 4 0 0 1 4 4v1.5M17 19.5l3.5-3.5-3.5-3.5M20.5 16H8a4 4 0 0 1-4-4"/></svg>',
+  delete:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5h16M9.5 6V4.8A.8.8 0 0 1 10.3 4h3.4a.8.8 0 0 1 .8.8V6M6.5 6.5l.8 12A2 2 0 0 0 9.3 20.4h5.4a2 2 0 0 0 2-1.9l.8-12M10 10.5v6M14 10.5v6"/></svg>'
+};
+var MENU_ITEMS=[
+  ['edit','Edit text','#07925f'],
+  ['headline','Add headline','#d4a017'],
+  ['subhead','Add subheadline','#0f52ba'],
+  ['line','Add line','#0f52ba'],
+  ['image','Add image','#8e24aa'],
+  ['video','Add video','#0f52ba'],
+  ['audio','Add audio','#d4a017'],
+  ['before','Add before','#0f52ba'],
+  ['after','Add after','#8e24aa'],
+  ['replace','Replace this one','#d4a017'],
+  ['delete','Delete this board','#c62828']
+];
+var f13Ctx=null;
+function menuEl(){
+  var m=document.getElementById('f13Menu');
+  if(m) return m;
+  var board=document.getElementById('mailBoard'); if(!board) return null;
+  m=document.createElement('div');
+  m.id='f13Menu'; m.className='clone-menu f13-menu'; m.hidden=true;
+  var h='<div class="f13-menu-head"><span>Add to this mail</span>'
+      + '<button type="button" class="f13-x" data-f13="close" aria-label="Close the Add menu">✕</button></div>';
+  MENU_ITEMS.forEach(function(it){
+    h+='<button type="button" class="clone-row" data-f13="'+it[0]+'" style="--c:'+it[2]+';--cg:'+it[2]+'8c">'
+      + '<span class="ball"><span class="marbleflow"></span>'+GLYPH[it[0]]+'</span><span class="lbl">'+it[1]+'</span></button>';
+    if(it[0]==='line'){
+      h+='<div class="f13-sub" id="f13LineSub" hidden>'
+        + '<button type="button" class="clone-row" data-f13="line-plain" style="--c:#0f52ba;--cg:#0f52ba8c"><span class="ball"><span class="marbleflow"></span>'+GLYPH.line+'</span><span class="lbl">Plain line</span></button>'
+        + '<button type="button" class="clone-row" data-f13="line-bullet" style="--c:#8e24aa;--cg:#8e24aa8c"><span class="ball"><span class="marbleflow"></span>'+GLYPH.bullet+'</span><span class="lbl">Bullet line</span></button>'
+        + '</div>';
+    }
   });
+  m.innerHTML=h;
+  board.appendChild(m);
+  return m;
+}
+function closeMenu(){ var m=document.getElementById('f13Menu'); if(m) m.hidden=true; }
+function focusText(id, delay){
+  setTimeout(function(){
+    var el=document.querySelector('#mailBlocks [data-text="'+id+'"]');
+    if(el){ el.scrollIntoView({block:'center'}); el.focus(); }
+  }, delay||240);
+}
+function insertAt(pos, block){
+  if(!window.__mail || !window.__mail.uaPushMedia) return;
+  window.__mailPendingInsert=pos;
+  window.__mail.uaPushMedia(block);
+}
+function nid(p){ return p+Date.now()+Math.floor(Math.random()*997); }
+function menuAction(act){
+  var st=mailState(); if(!st || !f13Ctx) return;
+  var at=f13Ctx.at, ai=f13Ctx.anchorIdx;
+  var anchor=st.blocks[ai] || null;
+  if(act==='line'){ var sub=document.getElementById('f13LineSub'); if(sub) sub.hidden=!sub.hidden; return; }
+  closeMenu();
+  if(act==='close') return;
+  if(act==='edit'){
+    if(!anchor) return;
+    if(anchor.type==='audio'){
+      setTimeout(function(){
+        var card=document.querySelector('#mailBlocks [data-block="'+anchor.id+'"]');
+        var comp=card ? card.querySelector('.f11-companion') : null;
+        if(comp){ comp.scrollIntoView({block:'center'}); comp.focus(); }
+      }, 240);
+    } else focusText(anchor.id);
+    return;
+  }
+  if(act==='headline'){ var id1=nid('f13h'); insertAt(at, {id:id1, type:'headline', text:'', framed:true}); focusText(id1); return; }
+  if(act==='subhead'){ var id2=nid('f13s'); insertAt(at, {id:id2, type:'subhead', text:'', framed:true}); focusText(id2); return; }
+  if(act==='line-plain'){ var id3=nid('f13l'); insertAt(at, {id:id3, type:'line', text:'', bullet:false, framed:true}); focusText(id3); return; }
+  if(act==='line-bullet'){ var id4=nid('f13l'); insertAt(at, {id:id4, type:'line', text:'', bullet:true, framed:true}); focusText(id4); return; }
+  if(act==='image'){ window.__mailPendingInsert=at; if(window.__mailOpenUA) window.__mailOpenUA('image'); return; }
+  if(act==='video'){ window.__mailPendingInsert=at; if(window.__mailOpenUA) window.__mailOpenUA('video'); return; }
+  if(act==='audio'){
+    var id5=nid('f13a');
+    insertAt(at, {id:id5, type:'audio', name:'Audio', src:'', companion:'', framed:true});
+    setTimeout(function(){
+      var card=document.querySelector('#mailBlocks [data-block="'+id5+'"]');
+      var comp=card ? card.querySelector('.f11-companion') : null;
+      if(comp){ comp.scrollIntoView({block:'center'}); comp.focus(); }
+    }, 1000);
+    return;
+  }
+  if(act==='before'){ var id6=nid('f13l'); insertAt(ai, {id:id6, type:'line', text:'', bullet:false, framed:true}); focusText(id6); return; }
+  if(act==='after'){ var id7=nid('f13l'); insertAt(at, {id:id7, type:'line', text:'', bullet:false, framed:true}); focusText(id7); return; }
+  if(act==='replace'){
+    if(ai<0) return;
+    st.blocks.splice(ai,1);
+    var id8=nid('f13l'); insertAt(ai, {id:id8, type:'line', text:'', bullet:false, framed:true}); focusText(id8);
+    return;
+  }
+  if(act==='delete'){
+    if(ai<0 || !anchor) return;
+    if(st.blocks.length>1){
+      st.blocks.splice(ai,1);
+      var f=st.blocks[0];
+      if(f && window.__mail && window.__mail.uaSetText) window.__mail.uaSetText(f.id, f.text||'');
+    } else if(window.__mail && window.__mail.uaSetText){
+      window.__mail.uaSetText(anchor.id, '');
+    }
+    return;
+  }
+}
+window.__f13PlusMenu=function(pb){
+  var m=menuEl(); if(!m || !pb) return;
+  if(!m.hidden){ closeMenu(); return; }
+  var at=parseInt(pb.getAttribute('data-plus')||'0',10);
+  f13Ctx={ at:at, anchorIdx:at-1 };
+  var sub=document.getElementById('f13LineSub'); if(sub) sub.hidden=true;
+  m.hidden=false;
+  var board=document.getElementById('mailBoard');
+  var br=board.getBoundingClientRect(), pr=pb.getBoundingClientRect();
+  var cs=getComputedStyle(board);
+  var top=(pr.top-br.top-parseFloat(cs.borderTopWidth||'0')-m.offsetHeight-8);
+  m.style.top=Math.max(6, top)+'px';
+};
+document.addEventListener('click', function(e){
+  var b=e.target && e.target.closest ? e.target.closest('#f13Menu [data-f13]') : null;
+  if(b){ menuAction(b.getAttribute('data-f13')); return; }
+  var m=document.getElementById('f13Menu');
+  if(m && !m.hidden && !(e.target.closest && (e.target.closest('#f13Menu') || e.target.closest('#mailBlocks .mail-plusbtn')))) closeMenu();
+});
+document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeMenu(); });
+
+/* ── DICTATION STARTS AND STOPS ──
+   "They can click the dictation button — and you should have
+   it where they can stop too… there's no way to stop." One
+   control, two states. fix12's door (registered before this
+   seam) starts the take on every tap — a fresh take, stopping
+   the old one first — so this seam owns the STATE: on a tap
+   while a take is live it stops the take the door just rolled
+   (the layer's own stopDictation answers whether anything was
+   live, which keeps the state honest if a take ended on its
+   own), and the mic stands visibly in its stop state — red
+   live ring, "Stop dictating" — while words are landing. */
+var f13Dict=false;
+function micState(on){
+  var d=document.getElementById('mail-dict'); if(!d) return;
+  d.classList.toggle('f13-live', on);
+  d.setAttribute('aria-label', on ? 'Stop dictating' : 'Dictate — speak and your words land in the mail');
+  d.title = on ? 'Stop dictating' : 'Dictate';
+}
+document.addEventListener('click', function(e){
+  var d=e.target && e.target.closest ? e.target.closest('#mail-dict') : null;
+  if(!d) return;
+  var t=$('#mailBlocks .mail-text');
+  var id=t ? t.getAttribute('data-text') : null;
+  if(f13Dict){
+    var stopped=(window.__mail && id) ? window.__mail.stopDictation(id) : false;
+    if(stopped){ f13Dict=false; micState(false); }
+    else { f13Dict=true; micState(true); }
+  } else { f13Dict=true; micState(true); }
+}, true);
+
+/* ── THE SIGNATURE FOLDS INTO AN "i" ON MOBILE ──
+   "The signature takes up too much space… it just folds up
+   into an 'i'. They click the i, they can see your signature
+   info." fix13.css folds the signature at phone width; the "i"
+   stands where it stood, and tapping it opens the signature
+   itself in a panel with an X (the real node moves in — its
+   editing and listeners ride along — and moves home on X).
+   Desktop keeps the full signature standing. */
+var sigHome=null;
+function seatSigFold(){
+  var sig=$('#mailBoard .mail-signature'); if(!sig) return;
+  if(document.getElementById('f13SigI')) return;
+  var i=document.createElement('button');
+  i.type='button'; i.id='f13SigI'; i.className='f13-sig-i';
+  i.setAttribute('aria-label','See the signature'); i.textContent='i';
+  sig.parentElement.insertBefore(i, sig.nextSibling);
+  i.addEventListener('click', openSigPanel);
+}
+function openSigPanel(){
+  var sig=$('#mailBoard .mail-signature'), board=document.getElementById('mailBoard');
+  if(!sig || !board) return;
+  if(!sigHome) sigHome={ parent:sig.parentElement, next:sig.nextElementSibling };
+  var p=document.getElementById('f13SigPanel');
+  if(!p){
+    p=document.createElement('div'); p.id='f13SigPanel'; p.className='f13-sig-panel';
+    p.innerHTML='<button type="button" class="f13-sig-x" aria-label="Close the signature">✕</button>';
+    p.querySelector('.f13-sig-x').addEventListener('click', closeSigPanel);
+    board.appendChild(p);
+  }
+  p.appendChild(sig);
+  p.hidden=false;
+}
+function closeSigPanel(){
+  var p=document.getElementById('f13SigPanel');
+  var sig=p ? p.querySelector('.mail-signature') : null;
+  if(sig && sigHome) sigHome.parent.insertBefore(sig, sigHome.next);
+  if(p) p.hidden=true;
 }
 
 /* ── A SENT MAIL LEAVES A FRESH COMPOSER — headline included ──
@@ -11300,7 +11610,7 @@ document.addEventListener('click', function(e){
   }, 900);
 }, true);
 
-function settle13(){ headlineHome(); sendFoot(); plainBoards(); }
+function settle13(){ headlineHome(); seatBottom(); seatSigFold(); marker(); }
 setInterval(settle13, 300);
 document.addEventListener('DOMContentLoaded', function(){ setTimeout(settle13, 350); });
 })();
