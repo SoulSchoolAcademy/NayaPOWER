@@ -6013,7 +6013,7 @@ function $$(s,r){ return [].slice.call((r||document).querySelectorAll(s)); }
        companionParts (+ companion text, back-compatible); the
        Text / Image tools switch that side between the text board
        and a chosen image (block.sideMode / block.sideImg). ═══ */
-window.__SM_FIX15='fix19-20261209T0825Z';
+window.__SM_FIX15='fix19-20261209T1015Z';
 
 function mailState(){ try{ return window.__mail ? window.__mail.state() : null; }catch(e){ return null; } }
 function kickAutosave(){ var h=document.getElementById('mailHeadline'); if(h) h.dispatchEvent(new Event('input',{bubbles:true})); }
@@ -6358,7 +6358,7 @@ function $$(s,r){ return [].slice.call((r||document).querySelectorAll(s)); }
        four arrangement boards (Thirds · Two-Thirds Left ·
        Two-Thirds Right · Full Board) carry the arrangement
        toggle, on the seated board; no other board carries one. ═══ */
-window.__SM_FIX16='fix19-20261209T0825Z';
+window.__SM_FIX16='fix19-20261209T1015Z';
 
 function mailState(){ try{ return window.__mail ? window.__mail.state() : null; }catch(e){ return null; } }
 function kickAutosave(){ var h=document.getElementById('mailHeadline'); if(h) h.dispatchEvent(new Event('input',{bubbles:true})); }
@@ -7053,7 +7053,7 @@ function $$(s,r){ return [].slice.call((r||document).querySelectorAll(s)); }
        the board, its other lines and their words are untouched.
        The house law: every board and line is removable by its
        owner. ═══ */
-window.__SM_FIX17='fix19-20261209T0825Z';
+window.__SM_FIX17='fix19-20261209T1015Z';
 
 function mailState(){ try{ return window.__mail ? window.__mail.state() : null; }catch(e){ return null; } }
 function kickAutosave(){ var h=document.getElementById('mailHeadline'); if(h) h.dispatchEvent(new Event('input',{bubbles:true})); }
@@ -7284,7 +7284,7 @@ document.addEventListener('DOMContentLoaded', function(){ setTimeout(settle17, 4
    saves are recorded in the seam registry and reported honestly. */
 (function(){
 'use strict';
-window.__SM_FIX18 = 'fix19-20261209T0825Z';
+window.__SM_FIX18 = 'fix19-20261209T1015Z';
 
 function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
 function lsGet(k){ try{ var v = localStorage.getItem(k); return v ? JSON.parse(v) : null; }catch(e){ return null; } }
@@ -7498,7 +7498,7 @@ var wrapIv = setInterval(function(){ wrapConvert(); enhanceLists(); if(++wrapTri
   setTimeout(function(){ clearInterval(iv); }, 20000);
 });
 
-window.__f18 = { version: 'fix19-20261209T0825Z', registry: readReg, enhanceLists: enhanceLists, enhanceMailList: enhanceMailList };
+window.__f18 = { version: 'fix19-20261209T1015Z', registry: readReg, enhanceLists: enhanceLists, enhanceMailList: enhanceMailList };
 })();
 
 </script>
@@ -7663,7 +7663,7 @@ window.__f18 = { version: 'fix19-20261209T0825Z', registry: readReg, enhanceList
        below that repairs exactly that malformed shape. ═══ */
 (function(){
 'use strict';
-window.__SM_FIX19 = 'fix19-20261209T0825Z';
+window.__SM_FIX19 = 'fix19-20261209T1015Z';
 function $(s, r){ return (r || document).querySelector(s); }
 function $$(s, r){ return [].slice.call((r || document).querySelectorAll(s)); }
 function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
@@ -10852,6 +10852,942 @@ new MutationObserver(function(){ boot(); }).observe(document.body||document.docu
 })();
 </script>
 
+
+<!-- FIX19B seam: dictation stop + invitation, small-editor kit, foot-row cluster, signature flourish + links, DM write box, one play toggle, the Ladder video panel, list cards -->
+<style id="fix19b-css">
+/* ═══ FIX19B — Shawn's walk rulings 2026-12-09 ~08:28–08:54 MST ═══
+   Dictation stop + invitation · small-editor kit · mail foot row
+   (Save · Add a file · Send, one sticky cluster, switcher sheen) ·
+   signature flourish + links · DM write box (no X, Save centred in
+   the box, Send centred under it, plus at the block's corner) ·
+   ONE play toggle below the text box · the Ladder's video panel ·
+   list cards = the person card adapted. All text ≥17px, white. */
+
+/* ── elite foot buttons: the switcher family's sheen (radial light at
+   30% 25%, colour deepening to near-black, inset top light) ── */
+.lc-app #mailApp #mailSendBtn,.lc-app #mailApp #mailSaveBtn,.lc-app #mailApp #mailAttachDoor{
+  background:radial-gradient(circle at 30% 25%, color-mix(in srgb, var(--c) 62%, #ffffff 22%) 0%, var(--c) 58%, color-mix(in srgb, var(--c) 26%, #000000 74%) 100%) !important;
+  box-shadow:0 12px 22px rgba(0,0,0,.8), 0 0 24px var(--cg), inset 0 2px 0 rgba(255,255,255,.5), inset 0 -10px 16px rgba(0,0,0,.55) !important;
+  color:#fff !important;
+}
+.lc-app #mailApp #mailSendBtn:hover,.lc-app #mailApp #mailSaveBtn:hover,.lc-app #mailApp #mailAttachDoor:hover{
+  background:radial-gradient(circle at 30% 25%, color-mix(in srgb, var(--c) 62%, #ffffff 34%) 0%, var(--c) 58%, color-mix(in srgb, var(--c) 26%, #000000 74%) 100%) !important;
+  box-shadow:0 16px 26px rgba(0,0,0,.85), 0 0 40px var(--cg), inset 0 2px 0 rgba(255,255,255,.55), inset 0 -10px 16px rgba(0,0,0,.55) !important;
+}
+/* the foot row: one cluster, Save first · Add a file · Send, sticky so
+   Send is reachable in EVERY state (dictating included) */
+.lc-app #mailApp #mailBoard .mail-sendbar.f19b-foot{position:sticky !important;bottom:0;z-index:45;display:flex !important;flex-direction:row !important;flex-wrap:wrap;gap:10px;align-items:center;justify-content:flex-start !important;background:linear-gradient(180deg, rgba(10,10,14,.88), rgba(5,6,7,.96));padding:10px 6px !important;border-radius:16px}
+.lc-app .mail-sendbar.f19b-foot #f13SendRow{order:3;flex:0 0 100%;background:transparent !important;padding:0 !important;margin:0 !important}
+.lc-app #mailApp #mailBoard .mail-sendbar.f19b-foot > *{position:relative !important;left:auto !important;right:auto !important;top:auto !important}
+.lc-app .mail-sendbar.f19b-foot .mail-dd:has(#mailSaveBtn){order:1}
+.lc-app .mail-sendbar.f19b-foot #mailAttachDoor{order:2}
+.lc-app .mail-sendbar.f19b-foot #mailSendBtn{order:3}
+.lc-app .mail-sendbar.f19b-foot .mail-dd:has(#mailDestBtn){order:4}
+.lc-app .mail-sendbar.f19b-foot #lcSendTo{order:5}
+.lc-app .mail-sendbar.f19b-foot .mail-attach{order:6;flex:0 0 100%}
+
+/* ── dictation lit state: the mic itself shows it, one more tap stops ── */
+.lc-app #mail-dict.f19b-dict-on,.lc-app .f19b-mic.f19b-dict-on{
+  outline:2px solid rgba(255,64,64,.9) !important;
+  box-shadow:0 0 0 4px rgba(255,64,64,.25), 0 0 22px rgba(255,64,64,.75) !important;
+  background:radial-gradient(circle at 35% 30%, #ff6b6b, #c62828 62%, #4a0606) !important;
+  color:#fff !important;
+}
+
+/* ── the small-editor kit: mic · Save · X, one family everywhere ── */
+.f19b-kit{display:inline-flex;gap:8px;align-items:center;margin:6px 0 2px}
+.f19b-kit .f19b-mic,.f19b-kit .f19b-x{width:38px;height:38px;border-radius:50%;display:inline-grid;place-items:center;cursor:pointer;color:#fff;background:radial-gradient(circle at 35% 30%, #2c2c38, #0a0a0e 70%);border:1.5px solid #7d00e6;box-shadow:0 0 14px rgba(125,0,230,.45), inset 0 1px 0 rgba(255,255,255,.35)}
+.f19b-kit .f19b-x{border-color:rgba(198,40,40,.85);box-shadow:0 0 12px rgba(198,40,40,.4), inset 0 1px 0 rgba(255,255,255,.3);font-size:19px;line-height:1}
+.f19b-kit .f19b-save{--c:#d4a017;--cg:rgba(212,160,23,.55);cursor:pointer;background:linear-gradient(180deg,#121218 0%,#0a0a0e 48%,#050607 100%);color:#fff;border:1.5px solid var(--c);border-radius:999px;padding:8px 20px;font-size:17px;letter-spacing:.05em;box-shadow:0 8px 16px rgba(0,0,0,.75),0 0 16px var(--cg), inset 0 1px 0 rgba(255,255,255,.3)}
+.f19b-linekit{display:flex;margin:4px 0 8px}
+
+/* ── signature: the flourish replaces the bare diamond dot ── */
+#mailApp .mail-sig-name::after,#mailLanded .mail-sig-name::after{content:none !important;display:none !important}
+.f19b-flourish{display:flex;align-items:center;justify-content:center;gap:10px;margin:9px auto 7px;max-width:340px}
+.f19b-flourish i{flex:1 1 auto;height:2px;background:linear-gradient(90deg, transparent, rgba(245,200,107,.9), transparent)}
+.f19b-flourish b{width:11px;height:11px;flex:0 0 auto;background:linear-gradient(135deg,#ffe9a8,#d4a017 55%,#7a5b06);transform:rotate(45deg);border-radius:2px;box-shadow:0 0 12px rgba(212,160,23,.75), inset 0 1px 1px rgba(255,255,255,.8)}
+.f19b-flourish em{width:7px;height:7px;flex:0 0 auto;background:linear-gradient(135deg,#ffe9a8,#d4a017);transform:rotate(45deg);border-radius:1px;opacity:.85}
+/* the plus lives in the signature board's bottom corner */
+#mailApp .mail-signature{position:relative;padding-bottom:30px}
+#mailApp .mail-signature .sig-add{position:absolute !important;right:10px;bottom:8px;width:40px !important;height:40px !important;min-width:40px;padding:0 !important;border-radius:50% !important;font-size:21px !important;line-height:1;display:grid !important;place-items:center;align-self:auto !important;margin:0 !important}
+.f19b-sig-save{--c:#d4a017;--cg:rgba(212,160,23,.55);cursor:pointer;background:linear-gradient(180deg,#121218 0%,#0a0a0e 48%,#050607 100%);color:#fff;border:1.5px solid var(--c);border-radius:999px;padding:8px 20px;font-size:17px;letter-spacing:.05em;box-shadow:0 8px 16px rgba(0,0,0,.75),0 0 16px var(--cg), inset 0 1px 0 rgba(255,255,255,.3);margin-top:8px;align-self:flex-start}
+
+/* ── DM write box: no X beside the writer's name ── */
+#blocks .lc-block:has(.lc-headorb) .lc-block-x{display:none !important}
+/* Save centred inside the box */
+.f19b-dm-saverow{display:flex;justify-content:center;padding:10px 0 2px}
+.f19b-dm-save{--c:#d4a017;--cg:rgba(212,160,23,.55);cursor:pointer;background:radial-gradient(circle at 30% 25%, color-mix(in srgb, var(--c) 62%, #ffffff 22%) 0%, var(--c) 58%, color-mix(in srgb, var(--c) 26%, #000000 74%) 100%);color:#fff;border:1.5px solid var(--c);border-radius:999px;padding:10px 30px;font-size:17px;letter-spacing:.05em;box-shadow:0 10px 20px rgba(0,0,0,.8),0 0 20px var(--cg), inset 0 2px 0 rgba(255,255,255,.5), inset 0 -8px 14px rgba(0,0,0,.55)}
+/* Send centred underneath the box · plus at the block's far corner */
+.f19b-dm-under{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:8px 2px 2px}
+.f19b-dm-send{--c:#0f52ba;--cg:rgba(15,82,186,.55);grid-column:2;cursor:pointer;background:radial-gradient(circle at 30% 25%, color-mix(in srgb, var(--c) 62%, #ffffff 22%) 0%, var(--c) 58%, color-mix(in srgb, var(--c) 26%, #000000 74%) 100%);color:#fff;border:1.5px solid var(--c);border-radius:999px;padding:10px 30px;font-size:17px;letter-spacing:.05em;box-shadow:0 10px 20px rgba(0,0,0,.8),0 0 20px var(--cg), inset 0 2px 0 rgba(255,255,255,.5), inset 0 -8px 14px rgba(0,0,0,.55)}
+.f19b-dm-under #btn-addplus{grid-column:3;justify-self:end;position:static !important}
+.lc-comp-cluster.dm #btn-save-fix5{display:none !important}
+
+/* ── ONE play toggle: the Stop button is gone everywhere ── */
+.board-voice .bv-stop{display:none !important}
+.board-voice .bv-play.f19b-playing{background:radial-gradient(circle at 32% 28%, #ff8a80, #c62828 58%, #4a0606) !important;border-color:rgba(255,120,120,.9) !important;color:#fff !important}
+
+/* ── the Ladder video panel rides the module's own clone-panel ── */
+.f19b-vidpanel .clone-card{max-width:430px;width:100%}
+.f19b-viderr{color:#fff;font-size:17px;line-height:1.45;margin:8px 0 0}
+.f19b-driving{opacity:0 !important;pointer-events:none !important}
+
+/* ── list cards: the person card, adapted (centred big initial, name
+   centred under it, no percentage chips) ── */
+.person.f19b-listcard .hub-person-main,.person.f19b-listcard .pc-main{flex-direction:column !important;align-items:center !important;text-align:center}
+.person.f19b-listcard .orb{--s:64px !important;width:64px !important;height:64px !important;font-size:27px !important}
+.person.f19b-listcard .pc-chips,.person.f19b-listcard .hub-chips,.person.f19b-listcard [class*="chip"]{display:none !important}
+.person.f19b-listcard .pc-name,.person.f19b-listcard .hub-person-name{font-size:19px !important}
+
+/* ── added images seat FITTED inside their board — the board's width,
+   aspect preserved, never overflowing the column or the screen ── */
+#mailBlocks .mail-block img{max-width:100% !important;height:auto !important}
+#mailBlocks .mail-media{max-width:100% !important}
+#mailBlocks .mail-media img{max-width:100% !important;height:auto !important}
+#mailBlocks .f16-cellbody img{max-width:100% !important;height:auto !important;object-fit:contain !important}
+/* a tall video stands tall; a wide one sits wide — the slot never
+   re-orients the film */
+#mailBlocks .f16-cellbody iframe.f19b-tall{aspect-ratio:9 / 16 !important;width:auto !important;max-width:100%;height:min(430px, 60vh);margin:0 auto}
+#mailBlocks .f16-cellbody iframe.f19b-wide{aspect-ratio:16 / 9 !important;width:100% !important;height:auto !important;min-height:0}
+
+/* ── people panel opens on the SAME side as its button ── */
+/* the rail is a layout column: flex order moves it to its button's side */
+.rail-people.f19b-rail-left{order:-1 !important}
+.rail-people.f19b-rail-right{order:99 !important}
+
+/* ── smart responder panel ── */
+.f19b-resp-panel{z-index:400}
+.f19b-sched-panel{z-index:400}
+.f19b-schedbtn{background:radial-gradient(circle at 30% 25%, #ffe9a8, #d4a017 60%, #7a5b00) !important;color:#fff !important;font-size:17px !important;border-radius:999px !important;padding:10px 18px !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.55), 0 4px 14px rgba(212,160,23,.45) !important;margin-left:10px}
+.f19b-sched-when{width:100%;box-sizing:border-box;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.22);border-radius:12px;color:#fff;font-size:17px;padding:10px 12px;margin:4px 0 10px;color-scheme:dark}
+.f19b-sched-go{width:100%;margin-top:10px}
+.f19b-sched-head{color:#fff;font-size:19px;margin:14px 0 6px}
+.f19b-sched-item{display:flex;justify-content:space-between;align-items:center;gap:10px;color:#fff;font-size:17px;padding:6px 2px}
+.f19b-sched-item.sent{color:#7be495}
+.f19b-sched-none{color:#fff;font-size:17px;opacity:.85}
+.f19b-resp-text{width:100%;box-sizing:border-box;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.22);border-radius:12px;color:#fff;font-size:17px;padding:10px 12px;margin:4px 0 10px;resize:vertical}
+.f19b-resp-arm.f19b-armed{outline:2px solid #d4a017;outline-offset:1px}
+.f19b-resp-flash{color:#7be495;font-size:17px;text-align:center;margin-top:8px}
+
+</style>
+<script>
+/* ═══════════════════════════════════════════════════════════════════
+   FIX19B — Shawn's walk rulings, 2026-12-09 ~08:28–08:54 MST.
+   (1) Dictation: the empty writing board invites "Start writing, or
+   click dictation." · the lit mic STOPS on a second tap (seam-owned
+   recognizer; the base mic never stopped) · Send stays reachable in
+   every state (the foot row is sticky — see fix19b.css).
+   (2) Every small editor carries the kit: mic (start/stop) · Save ·
+   X — headline, subheadline, line/bullet lines, the UA text panel,
+   the signature link editor.
+   (3) Mail foot row: Save first (far left) · Add a file right after ·
+   Send right there — one sticky cluster; the three buttons wear the
+   Messenger/Mail switcher family's sheen.
+   (4) Signature: an ornamental flourish (fine gold lines + diamond)
+   replaces the bare diamond dot; links live UNDER the tagline with a
+   plus in the board's bottom corner; the default link is the
+   citizen's own Join NayaNET link; links persist with the signature.
+   (5) DM write box: the X beside the writer's name is out; Save sits
+   DEAD CENTRE inside the box; Send sits CENTRED underneath; the plus
+   stands at the block's far corner underneath.
+   (6) Message boards carry ONE play toggle below the text box — tap
+   plays in Naya's voice, tap again stops. No Stop button anywhere.
+   (7) Add Video = THE LADDER'S PANEL + the Ladder's own videoEmbed
+   (verbatim from the template master page.html, derived from the
+   story build): YouTube (Shorts included), Instagram, TikTok,
+   Facebook, or a direct video file. The module's inline "Seat the
+   video" strip is removed from cells.
+   (8) List cards = the Hub person card adapted: centred big initial,
+   name centred under it, no percentage chips, same four buttons.
+   ═══════════════════════════════════════════════════════════════════ */
+window.__SM_FIX19B = 'fix19-20261209T1015Z';
+(function(){
+'use strict';
+function $(s, r){ return (r||document).querySelector(s); }
+function $$(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); }
+function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function mailState(){ try{ return window.__mail ? window.__mail.state() : null; }catch(e){ return null; } }
+function kick(){ var h=document.getElementById('mailHeadline'); if(h) h.dispatchEvent(new Event('input',{bubbles:true})); }
+function deepReplace(root, from, to){
+  if(!root || !from || from===to) return 0; var n=0;
+  (function walk(o, seen){
+    if(!o || typeof o!=='object' || seen.indexOf(o)>-1) return; seen.push(o);
+    Object.keys(o).forEach(function(k){
+      if(typeof o[k]==='string'){ if(o[k]===from){ o[k]=to; n++; } }
+      else walk(o[k], seen);
+    });
+  })(root, []);
+  return n;
+}
+
+/* ── THE LADDER'S videoEmbed — verbatim from the template master
+   (page.html, derived from story-of-the-wisdom-ladder.html); only the
+   name carries the seam suffix. Diffed in REPORT-FIX19.md. ── */
+function videoEmbed19(url){
+  var u = (url || '').trim();
+  var m = u.match(/(?:youtube\.com\/watch\?[^#]*v=|youtu\.be\/|youtube\.com\/embed\/|youtube\.com\/shorts\/)([A-Za-z0-9_-]{6,})/);
+  if (m) return 'https://www.youtube-nocookie.com/embed/' + m[1] + '?playsinline=1&rel=0';
+  m = u.match(/instagram\.com\/(?:p|reel|reels)\/([A-Za-z0-9_-]+)/);
+  if (m) return 'https://www.instagram.com/' + (u.indexOf('/reel') !== -1 ? 'reel' : 'p') + '/' + m[1] + '/embed/';
+  m = u.match(/tiktok\.com\/@[^\/]+\/video\/(\d+)/);
+  if (m) return 'https://www.tiktok.com/embed/v2/' + m[1];
+  m = u.match(/facebook\.com\/(?:[^\/]+\/videos\/(\d+)|watch\/?\?[^#]*v=(\d+)|reel\/(\d+))/);
+  if (m) return 'https://www.facebook.com/plugins/video.php?href=' + encodeURIComponent('https://www.facebook.com/watch/?v=' + (m[1] || m[2] || m[3])) + '&show_text=false&width=560';
+  if (/^https?:\/\/.+\.(mp4|webm|mov)(\?.*)?$/.test(u)) return u;
+  return null;
+}
+window.__videoEmbed19 = videoEmbed19;
+
+/* ─────────── dictation: one engine, the mic starts AND stops ─────────── */
+var rec=null, recBtn=null;
+function insertInto(target, txt){
+  if(!target || !txt) return;
+  if(target.tagName==='INPUT' || target.tagName==='TEXTAREA'){
+    var v=target.value||''; target.value = v + (v && !/\s$/.test(v) ? ' ' : '') + txt;
+    target.dispatchEvent(new Event('input',{bubbles:true})); return;
+  }
+  target.focus();
+  try{ document.execCommand('insertText', false, txt); }catch(e){ target.textContent=(target.textContent||'')+txt; }
+  target.dispatchEvent(new Event('input',{bubbles:true}));
+}
+function clearRec(){
+  if(recBtn){ recBtn.classList.remove('f19b-dict-on'); recBtn.removeAttribute('aria-pressed'); }
+  rec=null; recBtn=null;
+}
+function stopDictation(){
+  if(!rec) return; var r=rec; clearRec();
+  try{ r.stop(); }catch(e){ try{ r.abort(); }catch(e2){} }
+}
+function dictateToggle(btn, target){
+  if(rec){ stopDictation(); return; }
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!SR || !target) return;
+  var r;
+  try{ r=new SR(); }catch(e){ return; }
+  r.continuous=true; r.interimResults=false;
+  r.onresult=function(e){
+    for(var i=e.resultIndex;i<e.results.length;i++){
+      if(e.results[i].isFinal) insertInto(target, e.results[i][0].transcript);
+    }
+  };
+  r.onend=function(){ if(rec===r) clearRec(); };
+  r.onerror=function(){ if(rec===r) clearRec(); };
+  rec=r; recBtn=btn;
+  btn.classList.add('f19b-dict-on'); btn.setAttribute('aria-pressed','true');
+  try{ r.start(); }catch(e){ clearRec(); }
+}
+window.__dictate19 = { toggle: dictateToggle, stop: stopDictation, active: function(){ return !!rec; } };
+
+/* the mail mic (#mail-dict) is seam-driven now: capture the click so
+   the base starter never double-fires, and a second tap stops. */
+document.addEventListener('click', function(e){
+  var m = e.target.closest ? e.target.closest('#mail-dict') : null;
+  if(!m) return;
+  e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+  var block = m.closest('.mail-block');
+  var t = block ? block.querySelector('[data-text]') : null;
+  if(!t){ var ae=document.activeElement; if(ae && ae.closest && ae.closest('#mailBlocks')) t=ae.closest('.mail-block') ? ae.closest('.mail-block').querySelector('[data-text]') : null; }
+  if(!t) t = $('#mailBlocks .mail-block [data-text]');
+  dictateToggle(m, t);
+}, true);
+
+/* ─────────── (3) the foot row cluster ─────────── */
+function footRow(){
+  var bar=$('.mail-sendbar'); if(!bar) return;
+  /* the cluster lives in the one sticky bar: Save · Add a file in the
+     bar itself, and Send rides its own fix13 row seated into the bar
+     as a full-width child right after them (fix9 keeps Send in its
+     seat, fix13 keeps the seat in its row — both laws hold). */
+  var row=document.getElementById('f13SendRow');
+  if(row && row.parentElement!==bar) bar.appendChild(row);
+  bar.classList.add('f19b-foot');
+}
+
+/* ─────────── (1a) the writing board's invitation ─────────── */
+function invitation(){
+  $$('#mailBlocks .mail-block').forEach(function(bl){
+    var t=bl.querySelector('[data-text]');
+    if(t && !t.dataset.f19bPh){
+      t.dataset.f19bPh='1';
+      t.setAttribute('data-ph','Start writing, or click dictation.');
+    }
+  });
+}
+
+/* ─────────── (7a) the inline strip comes out of video cells ─────────── */
+function stripOut(){
+  $$('.f16-vidbox').forEach(function(box){
+    var d=document.createElement('div');
+    d.className='f16-blank';
+    d.textContent='No video yet — open the pencil and choose Add video to seat one by link.';
+    box.replaceWith(d);
+  });
+}
+
+/* ─────────── (4) signature: flourish + links under the tagline ─────────── */
+var SIG_DEFAULT = { label:'Join NayaNET', url:'https://nayanet.app/' };
+function flourishHTML(){ return '<div class="f19b-flourish" aria-hidden="true"><i></i><em></em><b></b><em></em><i></i></div>'; }
+function sigBuild(){
+  var host=$('#mailApp .mail-signature'); if(!host) return;
+  var name=document.getElementById('sigName');
+  if(name && !host.querySelector('.f19b-flourish')){
+    var f=document.createElement('div'); f.innerHTML=flourishHTML();
+    name.insertAdjacentElement('afterend', f.firstElementChild);
+  }
+  var st=mailState(); if(!st || !st.signature) return;
+  var sig=st.signature;
+  if(!sig.f19bSeeded){
+    sig.f19bSeeded=true;
+    if(!Array.isArray(sig.links) || !sig.links.some(function(p){ return p && p.url; })){
+      sig.links=[{ label:SIG_DEFAULT.label, url:SIG_DEFAULT.url }];
+    }
+    kick();
+  }
+  var wrap=document.getElementById('sigLinks');
+  if(wrap && wrap.querySelector('.sig-pair')){ dressSigAdd(host); addSigSave(wrap); return; }
+  if(!wrap){
+    wrap=document.createElement('div'); wrap.className='sig-links'; wrap.id='sigLinks';
+    var tag=document.getElementById('sigTagline');
+    if(tag) tag.insertAdjacentElement('afterend', wrap); else host.appendChild(wrap);
+  }
+  if(!Array.isArray(sig.links) || !sig.links.length) return;
+  $$('.sig-add', host).forEach(function(a){ a.remove(); });
+  function renderPairs(){
+    wrap.innerHTML='';
+    sig.links.forEach(function(pair, i){
+      var row=document.createElement('div'); row.className='sig-pair';
+      var li=document.createElement('input'); li.type='text'; li.className='sig-label'; li.placeholder='Name it'; li.setAttribute('aria-label','Link label'); li.value=pair.label||'';
+      var ui=document.createElement('input'); ui.type='url'; ui.className='sig-url'; ui.placeholder='The link'; ui.setAttribute('aria-label','Link URL'); ui.value=pair.url||'';
+      var x=document.createElement('button'); x.type='button'; x.className='sig-pair-x'; x.setAttribute('aria-label','Remove this link'); x.textContent='\u00d7';
+      li.addEventListener('input', function(){ pair.label=li.value; kick(); });
+      ui.addEventListener('input', function(){ pair.url=ui.value; kick(); });
+      x.addEventListener('click', function(){
+        if(sig.links.length>1) sig.links.splice(i,1); else { pair.label=''; pair.url=''; }
+        renderPairs(); kick();
+      });
+      row.appendChild(li); row.appendChild(ui); row.appendChild(x);
+      wrap.appendChild(row);
+    });
+    var add=document.createElement('button'); add.type='button'; add.className='sig-add'; add.textContent='+';
+    add.setAttribute('aria-label','Add a link below your signature');
+    add.addEventListener('click', function(){
+      sig.links.push({label:'',url:''}); renderPairs(); kick();
+      var labels=wrap.querySelectorAll('.sig-pair .sig-label'); var last=labels[labels.length-1]; if(last) last.focus();
+    });
+    host.appendChild(add);
+    addSigSave(wrap);
+  }
+  renderPairs();
+}
+function dressSigAdd(host){
+  var add=host.querySelector('.sig-add');
+  if(add && add.dataset.f19bPlus!=='1'){
+    add.dataset.f19bPlus='1'; add.textContent='+';
+    add.setAttribute('aria-label','Add a link below your signature');
+    if(add.parentElement!==host) host.appendChild(add);
+  }
+}
+function addSigSave(wrap){
+  if(!wrap || wrap.querySelector('.f19b-sig-save')) return;
+  var b=document.createElement('button'); b.type='button'; b.className='f19b-sig-save'; b.textContent='Save';
+  b.setAttribute('aria-label','Save your signature links');
+  b.addEventListener('click', function(){
+    kick();
+    var st=mailState();
+    var ok=false;
+    try{ var d=JSON.parse(localStorage.getItem('smartmail-draft-v1')||'null');
+      ok = !!(d && d.state && d.state.signature && Array.isArray(d.state.signature.links)); }catch(e){}
+    b.textContent = ok ? 'Saved \u2713' : 'Save';
+    setTimeout(function(){ b.textContent='Save'; }, 2200);
+  });
+  wrap.appendChild(b);
+}
+/* landed mail + the finished view carry the flourish and the links */
+function dressSigViews(){
+  $$('#mailLanded .mail-signature').forEach(function(sigEl){
+    if(sigEl.dataset.f19b) return; sigEl.dataset.f19b='1';
+    var nm=sigEl.querySelector('.mail-sig-name');
+    if(nm && !sigEl.querySelector('.f19b-flourish')){
+      var f=document.createElement('div'); f.innerHTML=flourishHTML();
+      nm.insertAdjacentElement('afterend', f.firstElementChild);
+    }
+  });
+  var card=$('#f19Preview .f19-prev-body');
+  if(card && !card.querySelector('.f19b-sig')){
+    var host=$('#mailApp .mail-signature'); var st=mailState();
+    if(host && st && st.signature){
+      var sig=st.signature;
+      var d=document.createElement('div'); d.className='mail-signature f19b-sig';
+      var links=(sig.links||[]).filter(function(p){ return p && p.url; }).map(function(p){
+        return '<div class="mail-sig-link"><a href="'+esc(p.url)+'" target="_blank" rel="noopener">'+esc(p.label||p.url)+'</a></div>';
+      }).join('');
+      d.innerHTML='<div class="mail-sig-name">'+esc(sig.name||'')+'</div>'+flourishHTML()
+        +'<div class="mail-sig-motto">'+esc(sig.motto||'')+'</div>'
+        +(sig.tagline ? '<div class="mail-sig-tagline">'+esc(sig.tagline)+'</div>' : '')
+        +links;
+      card.appendChild(d);
+    }
+  }
+}
+
+/* ─────────── (2) the small-editor kit ─────────── */
+var MIC_SVG='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
+function kitSaveFlash(btn){
+  kick();
+  btn.textContent='Saved \u2713';
+  setTimeout(function(){ btn.textContent='Save'; }, 2000);
+}
+function makeKit(target, opts){
+  opts=opts||{};
+  var kit=document.createElement('span'); kit.className='f19b-kit';
+  var mic=document.createElement('button'); mic.type='button'; mic.className='f19b-mic';
+  mic.setAttribute('aria-label','Dictate — tap to start, tap again to stop'); mic.innerHTML=MIC_SVG;
+  mic.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); dictateToggle(mic, target); });
+  var save=document.createElement('button'); save.type='button'; save.className='f19b-save'; save.textContent='Save';
+  save.setAttribute('aria-label','Save');
+  save.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); if(opts.onSave) opts.onSave(); kitSaveFlash(save); });
+  var x=document.createElement('button'); x.type='button'; x.className='f19b-x'; x.textContent='\u00d7';
+  x.setAttribute('aria-label', opts.xLabel || 'Clear this field');
+  x.addEventListener('click', function(e){
+    e.preventDefault(); e.stopPropagation();
+    if(opts.onX){ opts.onX(); return; }
+    if(target.tagName==='INPUT' || target.tagName==='TEXTAREA') target.value='';
+    else target.textContent='';
+    target.dispatchEvent(new Event('input',{bubbles:true}));
+  });
+  kit.appendChild(mic); kit.appendChild(save); kit.appendChild(x);
+  return kit;
+}
+function fieldKits(){
+  var hl=document.getElementById('mailHeadline');
+  if(hl && !hl.dataset.f19bKit){
+    hl.dataset.f19bKit='1';
+    hl.insertAdjacentElement('afterend', makeKit(hl, { xLabel:'Clear the headline' }));
+  }
+  var sub=document.getElementById('mailSubhead');
+  if(sub && !sub.dataset.f19bKit){
+    sub.dataset.f19bKit='1';
+    var holder=sub.closest('.mail-subhead-onboard') || sub.parentElement;
+    holder.appendChild(makeKit(sub, { xLabel:'Clear the sub-headline' }));
+  }
+}
+/* line + bullet-line editors: the kit stands under the line being edited */
+var lineKitEl=null;
+document.addEventListener('focusin', function(e){
+  var line=e.target.closest ? e.target.closest('[data-text^="f13l"],[data-text^="f13b"]') : null;
+  if(!line) return;
+  if(lineKitEl && lineKitEl.dataset.forLine===line.dataset.f19bLineId) return;
+  if(!line.dataset.f19bLineId) line.dataset.f19bLineId='L'+Math.random().toString(36).slice(2,8);
+  if(lineKitEl) lineKitEl.remove();
+  lineKitEl=makeKit(line, { xLabel:'Close this line editor', onX:function(){ line.blur(); if(lineKitEl) lineKitEl.remove(); lineKitEl=null; } });
+  lineKitEl.classList.add('f19b-linekit');
+  lineKitEl.dataset.forLine=line.dataset.f19bLineId;
+  line.insertAdjacentElement('afterend', lineKitEl);
+});
+/* the UA text panel carries the kit too */
+function uaKit(){
+  var frame=$('.ua-frame'); if(!frame || frame.hidden) return;
+  var ta=frame.querySelector('textarea');
+  if(ta && !frame.querySelector('.f19b-kit')){
+    var kit=makeKit(ta, { xLabel:'Close without saving', onX:function(){
+      var c=frame.querySelector('.f16-x,[data-uactrl="close"],.ua-x'); if(c) c.click(); else frame.hidden=true;
+    }, onSave:function(){
+      var s=frame.querySelector('[data-uactrl="save"],.ua-apply,.ua-save');
+      if(s) s.click();
+    }});
+    (frame.querySelector('.ua-card') || frame).appendChild(kit);
+  }
+  var s=frame.querySelector('[data-uactrl="save"],.ua-apply,.ua-save');
+  if(s && /^(apply|done|ok)$/i.test((s.textContent||'').trim())) s.textContent='Save';
+}
+
+/* ─────────── (5) the DM write box ─────────── */
+function dmSettle(){
+  var cluster=$('.lc-comp-cluster.dm'); if(!cluster) return;
+  var blocks=document.getElementById('blocks'); if(!blocks) return;
+  var gboard=blocks.querySelector('.lc-block'); if(!gboard) return;
+  var body=gboard.querySelector('.gboard-body') || gboard;
+  if(!body.querySelector('.f19b-dm-saverow')){
+    var row=document.createElement('div'); row.className='f19b-dm-saverow';
+    var b=document.createElement('button'); b.type='button'; b.className='f19b-dm-save'; b.textContent='Save';
+    b.setAttribute('aria-label','Save — make it official; your words are kept');
+    b.addEventListener('click', function(){
+      var real=document.getElementById('btn-save-fix5');
+      if(real) real.click();
+    });
+    row.appendChild(b); body.appendChild(row);
+  }
+  if(!blocks.parentElement.querySelector('.f19b-dm-under')){
+    var under=document.createElement('div'); under.className='f19b-dm-under';
+    var send=document.createElement('button'); send.type='button'; send.className='f19b-dm-send'; send.textContent='Send';
+    send.setAttribute('aria-label','Send this message');
+    send.addEventListener('click', function(){
+      var real=document.getElementById('btn-send'); if(real) real.click();
+    });
+    under.appendChild(send);
+    var plus=document.getElementById('btn-addplus');
+    if(plus) under.appendChild(plus);
+    blocks.insertAdjacentElement('afterend', under);
+  }
+}
+
+/* ─────────── (6) ONE play toggle ─────────── */
+function bvSync(){
+  $$('.board-voice').forEach(function(cl){
+    var p=cl.querySelector('.bv-play'), s=cl.querySelector('.bv-stop');
+    if(!p || !s) return;
+    var playing=!s.disabled;
+    if(playing && p.disabled) p.disabled=false;
+    var want=playing ? '\u25a0 Stop' : '\u25b6 Play';
+    if(p.textContent!==want) p.textContent=want;
+    p.classList.toggle('f19b-playing', playing);
+    /* the toggle lives BELOW the text box, never inside it */
+    var card=cl.closest('.elevated-card');
+    if(card){
+      var stack=card.closest('.elevated-stack') || card;
+      if(stack.parentElement) stack.parentElement.appendChild(cl);
+    }
+  });
+}
+document.addEventListener('click', function(e){
+  var p=e.target.closest ? e.target.closest('.board-voice .bv-play') : null;
+  if(!p) return;
+  var cl=p.closest('.board-voice'); var s=cl ? cl.querySelector('.bv-stop') : null;
+  if(s && !s.disabled){
+    e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+    s.disabled=false; s.click();
+    setTimeout(bvSync, 60);
+  }
+}, true);
+
+/* ─────────── (7) Add Video — the Ladder's panel ─────────── */
+var vidTarget=null; /* {cell: el} or {block: el} */
+function openVideoPanel(target){
+  vidTarget=target;
+  closeVideoPanel();
+  var ov=document.createElement('div');
+  ov.className='clone-panel f19b-vidpanel'; ov.id='f19bVidPanel';
+  ov.innerHTML='<div class="clone-card">'
+    +'<button type="button" class="clone-x" aria-label="Close — change nothing">&times;</button>'
+    +'<div class="clone-orbit" style="--c:#0f52ba"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg></div>'
+    +'<div class="clone-title">Add video</div>'
+    +'<p class="clone-note">Paste the link — YouTube, Instagram, TikTok, Facebook, or a direct video file. The video seats on this board and plays there.</p>'
+    +'<div class="clone-urlrow"><input class="clone-url" type="url" inputmode="url" placeholder="Paste the video link" aria-label="Video link"></div>'
+    +'<button type="button" class="clone-row" data-f19b="go" style="--c:#0f52ba"><span class="clone-ic"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>Show it on this board</button>'
+    +'<p class="f19b-viderr" hidden></p>'
+    +'</div>';
+  document.body.appendChild(ov);
+  var inp=ov.querySelector('.clone-url');
+  setTimeout(function(){ inp.focus(); }, 30);
+  ov.querySelector('.clone-x').addEventListener('click', closeVideoPanel);
+  ov.addEventListener('click', function(e){ if(e.target===ov) closeVideoPanel(); });
+  ov.querySelector('[data-f19b="go"]').addEventListener('click', function(){ commitVideo19(inp, ov); });
+  inp.addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); commitVideo19(inp, ov); } });
+  /* the exit: a cell that already holds a video can clear it here */
+  if(target && target.cell){
+    var c=cellModel(target.cell);
+    if(c && c.kind==='video' && c.embed){
+      var clr=document.createElement('button');
+      clr.type='button'; clr.className='clone-row'; clr.setAttribute('style','--c:#c62828;--cg:#c628288c');
+      clr.innerHTML='<span class="ball"><span class="marbleflow"></span><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></span><span class="lbl">Clear this video</span>';
+      clr.addEventListener('click', function(){
+        var cc=cellModel(target.cell);
+        if(cc){ cc.kind='text'; cc.embed=''; cc.href=''; cc.ratio=''; cc.text=cc.text||''; }
+        var holder=target.cell.querySelector('.f16-cellbody');
+        if(holder) holder.innerHTML='<div class="f16-text" contenteditable="true" data-ph="Write\u2026"></div>';
+        kick(); closeVideoPanel();
+      });
+      ov.querySelector('.clone-card').appendChild(clr);
+    }
+  }
+}
+function closeVideoPanel(){
+  var ov=document.getElementById('f19bVidPanel'); if(ov) ov.remove();
+}
+function cellModel(cellEl){
+  var st=mailState(); if(!st) return null;
+  var boardEl=cellEl.closest('[data-f16board]');
+  var id=boardEl ? boardEl.getAttribute('data-f16board') : null;
+  var ci=parseInt(cellEl.getAttribute('data-ci') || '-1', 10);
+  var sb=(st.blocks||[]).filter(function(x){ return x.type==='smartblock' && x.id===id; })[0];
+  return sb && sb.cells ? sb.cells[ci] : null;
+}
+function boardRecOf(cellEl){
+  var st=mailState(); if(!st) return null;
+  var boardEl=cellEl.closest('[data-f16board]');
+  var id=boardEl ? boardEl.getAttribute('data-f16board') : null;
+  return (st.blocks||[]).filter(function(x){ return x.type==='smartblock' && x.id===id; })[0] || null;
+}
+function commitVideo19(inp, ov){
+  var link=(inp.value||'').trim();
+  var embed=videoEmbed19(link);
+  var err=ov.querySelector('.f19b-viderr');
+  if(!embed){
+    err.hidden=false;
+    err.textContent='That link is not a video we can show — YouTube, Instagram, TikTok, Facebook, or a direct video file.';
+    inp.focus(); return;
+  }
+  var t=vidTarget;
+  var tall=/youtube\.com\/shorts\//.test(link);
+  if(t && t.cell && tall){
+    var rec=boardRecOf(t.cell);
+    var c0=cellModel(t.cell);
+    if(rec && rec.cells && rec.cells.some(function(x){ return x.kind==='audio'; }) && !(c0 && c0.kind==='audio')){
+      err.hidden=false;
+      err.textContent='Enter 16 by 9 only — the spot beside the player takes wide videos. A tall video belongs in a Video board.';
+      inp.focus(); return;
+    }
+  }
+  vidTarget=null;
+  closeVideoPanel();
+  if(!t) return;
+  if(t.cell){
+    var c=cellModel(t.cell);
+    if(c){ c.kind='video'; c.embed=embed; c.href=link; c.ratio = tall ? '9:16' : '16:9'; }
+    var holder=t.cell.querySelector('.f16-cellbody') || t.cell;
+    holder.innerHTML='<iframe class="'+(tall ? 'f19b-tall' : 'f19b-wide')+'" src="'+esc(embed)+'" allow="encrypted-media; picture-in-picture" allowfullscreen title="Your film"></iframe>';
+    kick();
+    return;
+  }
+  if(t.block){
+    /* seat through the composer's own UA machinery (its store path),
+       driven invisibly, then the Ladder's embed replaces its string */
+    t.block.dispatchEvent(new CustomEvent('f19b-video', { bubbles:true }));
+    driveBlockVideo(t.block, link, embed);
+  }
+}
+var driving=false;
+function driveBlockVideo(block, link, embed){
+  driving=true;
+  var tool=block.querySelector('.clone-tool');
+  if(tool) tool.click();
+  setTimeout(function(){
+    var row=$('[data-pact="a-vid"],[data-mact="a-vid"],[data-mact="m-vid"]');
+    if(row) row.click();
+    setTimeout(function(){
+      var frame=$('.ua-frame'); if(!frame){ driving=false; return; }
+      frame.classList.add('f19b-driving');
+      var urlInp=frame.querySelector('.ua-url, .ua-vidurl, input[type="url"], input[type="text"]');
+      if(urlInp){ urlInp.value=link; urlInp.dispatchEvent(new Event('input',{bubbles:true})); }
+      var det=/\/shorts\//.test(link) ? 'shorts' : (/youtube|youtu\.be/.test(link) ? 'youtube' : /instagram/.test(link) ? 'instagram' : /facebook|fb\.watch/.test(link) ? 'facebook' : /tiktok/.test(link) ? 'tiktok' : 'vimeo');
+      var pill=frame.querySelector('[data-uavid="'+det+'"]');
+      if(pill) pill.click();
+      setTimeout(function(){
+        var save=frame.querySelector('[data-uactrl="save"], .ua-seat, .ua-apply');
+        if(save) save.click();
+        setTimeout(function(){
+          frame.classList.remove('f19b-driving');
+          driving=false;
+          var st=mailState();
+          if(st){
+            var modEmbed=null;
+            var ifr=block.querySelector('iframe');
+            if(ifr) modEmbed=ifr.getAttribute('src');
+            if(modEmbed && modEmbed!==embed){
+              if(deepReplace(st, modEmbed, embed)) kick();
+              if(ifr) ifr.setAttribute('src', embed);
+            }
+          }
+        }, 700);
+      }, 350);
+    }, 450);
+  }, 350);
+}
+/* the board menus' Add video rows open the Ladder panel (capture, so
+   the old UA route never fires for video) */
+document.addEventListener('click', function(e){
+  if(driving) return;
+  var t=e.target;
+  var cellRow=t.closest ? t.closest('.f19-menu [data-f19act="video"]') : null;
+  var blockRow=t.closest ? t.closest('[data-pact="a-vid"],[data-mact="a-vid"],[data-mact="m-vid"]') : null;
+  if(!cellRow && !blockRow) return;
+  e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+  if(cellRow){
+    var cellEl=cellRow.closest('.f16-cell');
+    var menu=cellRow.closest('.f19-menu'); if(menu) menu.remove();
+    setTimeout(function(){ var f=$('.ua-frame'); if(f && !f.hidden && document.getElementById('f19bVidPanel')) f.hidden=true; }, 60);
+    if(cellEl) openVideoPanel({ cell: cellEl });
+    return;
+  }
+  var blockEl=blockRow.closest('.mail-block');
+  var ov=document.getElementById('add-overlay');
+  if(ov && ov.classList.contains('show')){ var c=document.getElementById('add-close'); if(c) c.click(); }
+  if(blockEl) openVideoPanel({ block: blockEl });
+}, true);
+
+/* ─────────── (8) list cards + the people panel's side ─────────── */
+function listCards(){
+  $$('[data-f14-picklist]').forEach(function(card){
+    if(card.classList.contains('f19b-listcard')) return;
+    card.classList.add('f19b-listcard');
+    var mark=card.querySelector('.pc-mark, .hub-person-mark');
+    if(mark && /\d+\s+(person|people)/.test(mark.textContent)) mark.style.display='none';
+  });
+}
+function railSide(){
+  var rail=$('.rail-people'); if(!rail) return;
+  var btn=document.getElementById('btn-contacts') || $('[data-open-people], #btn-people, .lc-people-btn');
+  var side='left';
+  if(btn){ var r=btn.getBoundingClientRect(); if(r.width && r.x > window.innerWidth/2) side='right'; }
+  rail.classList.toggle('f19b-rail-left', side==='left');
+  rail.classList.toggle('f19b-rail-right', side==='right');
+  rail.dataset.f19bSide=side;
+  /* the old sidebar never rides under the Hub bar */
+  $$('.lc-people-old, .old-sidebar, #oldSidebar').forEach(function(el){ el.style.display='none'; });
+}
+
+/* ─────────── the mail menu, as ruled 2026-12-09 ~09:55 ───────────
+   Inbox · Unread · Sent · Scheduler · Drafts · Spam · Trash.
+   SMART POSTS leaves the menu (it is not a folder of its own); the
+   scheduled folder is the Scheduler; Spam and Trash are added in the
+   house folder form. The base store has no spam/trash collections
+   (its catCount knows inbox/unread/sent/scheduled/posts/drafts), so
+   the new folders open on the rail's own close-and-show motion and
+   their list views are named as base work in the report. */
+function menuSettle(){
+  var rail=$('#panel-cats .ml-rail'); if(!rail) return;
+  var sched=rail.querySelector('[data-cat="scheduled"]');
+  if(sched){ var nm=sched.querySelector('.ml-fname'); if(nm && nm.textContent.trim()!=='SCHEDULER') nm.textContent='SCHEDULER'; }
+  var posts=rail.querySelector('[data-cat="posts"]');
+  if(posts) posts.style.display='none';
+  if(!rail.querySelector('[data-cat="spam"]') && sched){
+    [['spam','SPAM','#c62828'],['trash','TRASH','#8d9db6']].forEach(function(spec){
+      var f=sched.cloneNode(true);
+      f.setAttribute('data-cat', spec[0]);
+      f.setAttribute('style','--fc:'+spec[2]+';--fch:'+spec[2]+';--fcl:'+spec[2]);
+      f.setAttribute('aria-pressed','false');
+      var nm=f.querySelector('.ml-fname'); if(nm) nm.textContent=spec[1];
+      f.addEventListener('click', function(){
+        var p=document.getElementById('panel-cats'); if(p) p.classList.remove('on');
+      });
+      rail.appendChild(f);
+    });
+  }
+}
+
+/* ─────────── smart responder — the setup, in the house pattern ───────────
+   The citizen writes the reply once and arms it; both are kept in the
+   responder store and read back before anything is called saved. The
+   answering itself rides the inbound bridge the module's own record
+   lists as not done (window.__mailInfraNotDone: 'username@nayanet.app
+   routing + inbound bridge', 'real mail delivery') — this seam owns
+   and proves the setup, and names the trigger's blocker plainly. */
+var RESP_KEY='smartmail-responder-v1';
+function respLoad(){ try{ return JSON.parse(localStorage.getItem(RESP_KEY)||'null'); }catch(e){ return null; } }
+function respSave(st){ try{ localStorage.setItem(RESP_KEY, JSON.stringify(st)); }catch(e){} return respLoad(); }
+function respSettle(){
+  var rail=$('#panel-cats .ml-rail'); if(!rail) return;
+  if(rail.querySelector('[data-f19b="responder"]')) return;
+  var b=document.createElement('button');
+  b.type='button'; b.className='ml-folder'; b.setAttribute('data-f19b','responder');
+  b.setAttribute('style','--fc:#7e57c2;--fch:#7e57c2;--fcl:#7e57c2');
+  b.innerHTML='<span class="ml-fname">SMART RESPONDER</span>';
+  b.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); openRespPanel(); });
+  rail.appendChild(b);
+}
+function closeRespPanel(){ var p=document.getElementById('f19bRespPanel'); if(p) p.remove(); }
+function openRespPanel(){
+  closeRespPanel();
+  var st=respLoad() || { text:'', armed:false };
+  var p=document.createElement('div');
+  p.className='clone-panel f19b-resp-panel'; p.id='f19bRespPanel';
+  p.setAttribute('role','dialog'); p.setAttribute('aria-label','Smart Responder');
+  p.innerHTML='<div class="clone-card">'
+    +'<button type="button" class="clone-x" data-f19b="x" aria-label="Close">✕</button>'
+    +'<div class="clone-orbit"><span class="clone-orb">✦</span></div>'
+    +'<div class="clone-title">Smart Responder</div>'
+    +'<p class="clone-note">Write the reply once. While the responder is on, a new mail is answered with it in your name — once per person.</p>'
+    +'<textarea class="f19b-resp-text" rows="3" placeholder="Thank you — I have your mail, and I will answer soon."></textarea>'
+    +'<div class="f19b-kitrow">'
+    +'<button type="button" class="f19b-kitbtn" data-f19b="mic" aria-label="Dictate the reply">'+MIC_SVG+'</button>'
+    +'<button type="button" class="clone-row f19b-resp-arm" data-f19b="arm"></button>'
+    +'<button type="button" class="clone-row" data-f19b="save">Save</button>'
+    +'</div>'
+    +'<div class="f19b-resp-flash" hidden>Saved ✓</div>'
+    +'</div>';
+  document.body.appendChild(p);
+  var ta=p.querySelector('.f19b-resp-text'); ta.value=st.text||'';
+  var arm=p.querySelector('[data-f19b="arm"]');
+  function paintArm(){ var cur=respLoad() || st;
+    arm.textContent = cur.armed ? 'Responder is ON — tap to turn it off' : 'Turn the responder on';
+    arm.classList.toggle('f19b-armed', !!cur.armed); }
+  paintArm();
+  p.addEventListener('click', function(e){
+    var t=e.target.closest('[data-f19b]'); if(!t) return;
+    var act=t.getAttribute('data-f19b');
+    if(act==='x'){ closeRespPanel(); }
+    else if(act==='mic'){ dictateToggle(t, ta); }
+    else if(act==='arm'){ var cur=respLoad() || { text: ta.value, armed:false };
+      cur.text=ta.value; cur.armed=!cur.armed; respSave(cur); paintArm(); }
+    else if(act==='save'){ var cur=respLoad() || { armed:false };
+      cur.text=ta.value; var back=respSave(cur);
+      if(back && back.text===ta.value){ var f=p.querySelector('.f19b-resp-flash'); f.hidden=false;
+        setTimeout(function(){ f.hidden=true; }, 2200); } }
+  });
+}
+
+/* ─────────── timed scheduling — built in the house pattern ───────────
+   The base build only holds a mail in a folder (Later → Scheduled);
+   it has no time and no timed send, and the face never renders the
+   held item. This seam adds the missing half: a Schedule button in
+   the foot cluster, a panel with a real time picker, a scheduled
+   store, and a timer that fires at the set time. Firing moves the
+   mail from Waiting to the Sent log the panel shows — the proof
+   route's delivery record (real delivery rides the module's own
+   not-done bridge, named in the report). */
+var SCHED_KEY='smartmail-timed-v1';
+function schedLoad(){ try{ return JSON.parse(localStorage.getItem(SCHED_KEY)||'null') || { pending:[], sent:[] }; }catch(e){ return { pending:[], sent:[] }; } }
+function schedSave(st){ try{ localStorage.setItem(SCHED_KEY, JSON.stringify(st)); }catch(e){} return schedLoad(); }
+function schedFire(){
+  var st=schedLoad(); if(!st.pending.length) return;
+  var now=Date.now(); var due=st.pending.filter(function(x){ return x.at<=now; });
+  if(!due.length) return;
+  st.pending=st.pending.filter(function(x){ return x.at>now; });
+  due.forEach(function(x){ x.sentAt=now; st.sent.unshift(x); });
+  st.sent=st.sent.slice(0,6); schedSave(st);
+  var p=document.getElementById('f19bSchedPanel'); if(p) paintSchedLists(p);
+}
+function fmtWhen(ts){ try{ return new Date(ts).toLocaleString([], { weekday:'short', hour:'numeric', minute:'2-digit', month:'short', day:'numeric' }); }catch(e){ return ''+ts; } }
+function paintSchedLists(p){
+  var st=schedLoad();
+  var pend=p.querySelector('.f19b-sched-pending'); if(!pend) return;
+  pend.innerHTML = st.pending.length ? st.pending.map(function(x){
+    return '<div class="f19b-sched-item"><span>'+esc(x.headline||'Untitled mail')+' · '+esc(fmtWhen(x.at))+'</span>'
+      +'<button type="button" class="f19b-kitbtn" data-sched-cancel="'+x.id+'" aria-label="Cancel this scheduled mail">✕</button></div>';
+  }).join('') : '<div class="f19b-sched-none">Nothing waiting.</div>';
+  var sent=p.querySelector('.f19b-sched-sent'); if(!sent) return;
+  sent.innerHTML = st.sent.length ? st.sent.map(function(x){
+    return '<div class="f19b-sched-item sent"><span>Sent ✓ '+esc(x.headline||'Untitled mail')+' · '+esc(fmtWhen(x.sentAt||x.at))+'</span></div>';
+  }).join('') : '';
+}
+function closeSchedPanel(){ var p=document.getElementById('f19bSchedPanel'); if(p) p.remove(); }
+function openSchedPanel(){
+  closeSchedPanel();
+  var p=document.createElement('div');
+  p.className='clone-panel f19b-sched-panel'; p.id='f19bSchedPanel';
+  p.setAttribute('role','dialog'); p.setAttribute('aria-label','Schedule this mail');
+  var d=new Date(Date.now()+3600000); d.setSeconds(0,0);
+  var iso=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)+'T'+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);
+  p.innerHTML='<div class="clone-card">'
+    +'<button type="button" class="clone-x" data-f19b="x" aria-label="Close">✕</button>'
+    +'<div class="clone-orbit"><span class="clone-orb">◷</span></div>'
+    +'<div class="clone-title">Schedule this mail</div>'
+    +'<p class="clone-note">Pick the time. The mail waits, unsent, and goes at that time.</p>'
+    +'<input type="datetime-local" class="f19b-sched-when" value="'+iso+'">'
+    +'<div class="f19b-kitrow">'
+    +'<button type="button" class="clone-row" data-f19b="in1h">In 1 hour</button>'
+    +'<button type="button" class="clone-row" data-f19b="tom9">Tomorrow 9:00</button>'
+    +'</div>'
+    +'<button type="button" class="clone-row f19b-sched-go" data-f19b="go">Schedule it</button>'
+    +'<div class="f19b-resp-flash" hidden>Scheduled ✓</div>'
+    +'<div class="f19b-sched-head">Waiting</div><div class="f19b-sched-pending"></div>'
+    +'<div class="f19b-sched-sent"></div>'
+    +'</div>';
+  document.body.appendChild(p);
+  paintSchedLists(p);
+  p.addEventListener('click', function(e){
+    var t=e.target.closest('[data-f19b],[data-sched-cancel]'); if(!t) return;
+    if(t.hasAttribute('data-sched-cancel')){
+      var st=schedLoad(); var id=t.getAttribute('data-sched-cancel');
+      st.pending=st.pending.filter(function(x){ return ''+x.id!==id; });
+      schedSave(st); paintSchedLists(p); return;
+    }
+    var act=t.getAttribute('data-f19b'); var inp=p.querySelector('.f19b-sched-when');
+    if(act==='x'){ closeSchedPanel(); }
+    else if(act==='in1h'){ var dd=new Date(Date.now()+3600000); dd.setSeconds(0,0);
+      inp.value=dd.getFullYear()+'-'+('0'+(dd.getMonth()+1)).slice(-2)+'-'+('0'+dd.getDate()).slice(-2)+'T'+('0'+dd.getHours()).slice(-2)+':'+('0'+dd.getMinutes()).slice(-2); }
+    else if(act==='tom9'){ var dd2=new Date(Date.now()+86400000); dd2.setHours(9,0,0,0);
+      inp.value=dd2.getFullYear()+'-'+('0'+(dd2.getMonth()+1)).slice(-2)+'-'+('0'+dd2.getDate()).slice(-2)+'T09:00'; }
+    else if(act==='go'){
+      var at=inp.value ? new Date(inp.value).getTime() : 0;
+      if(!at || at<=Date.now()){ inp.focus(); return; }
+      var ms=mailState() || {};
+      var toEl=document.getElementById('lcSendToInput');
+      var item={ id: Date.now(), at: at, headline: ms.headline||'', to: toEl ? toEl.value : '',
+        blocks: ms.blocks || [], signature: ms.signature || null };
+      var st2=schedLoad(); st2.pending.push(item); schedSave(st2);
+      paintSchedLists(p);
+      var f=p.querySelector('.f19b-resp-flash'); f.hidden=false;
+      setTimeout(function(){ f.hidden=true; }, 2200);
+    }
+  });
+}
+function schedSettle(){
+  var row=document.getElementById('f13SendRow');
+  if(row && !row.querySelector('.f19b-schedbtn')){
+    var b=document.createElement('button');
+    b.type='button'; b.className='hz-btn f19b-schedbtn'; b.textContent='◷ Schedule';
+    b.setAttribute('aria-label','Schedule this mail for a time');
+    b.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); openSchedPanel(); });
+    row.appendChild(b);
+  }
+  schedFire();
+}
+setInterval(function(){ try{ schedFire(); }catch(e){} }, 4000);
+
+/* ─────────── exits: every cell can clear what it holds ─────────── */
+function menuExit(){
+  $$('.f19-menu').forEach(function(m){
+    if(m.querySelector('[data-f19b="clearcell"]')) return;
+    var row=document.createElement('button');
+    row.type='button'; row.className='clone-row'; row.setAttribute('data-f19b','clearcell');
+    row.setAttribute('style','--c:#c62828;--cg:#c628288c');
+    row.innerHTML='<span class="ball"><span class="marbleflow"></span><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></span><span class="lbl">Clear this cell</span>';
+    m.appendChild(row);
+  });
+}
+document.addEventListener('click', function(e){
+  var row=e.target.closest ? e.target.closest('[data-f19b="clearcell"]') : null;
+  if(!row) return;
+  e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+  var cellEl=row.closest('.f16-cell');
+  var menu=row.closest('.f19-menu'); if(menu) menu.remove();
+  if(!cellEl) return;
+  var c=cellModel(cellEl);
+  if(c){ c.kind='text'; c.embed=''; c.src=''; c.href=''; c.ratio=''; c.btn=null; c.pc=false; c.text=c.text||''; }
+  var holder=cellEl.querySelector('.f16-cellbody');
+  if(holder) holder.innerHTML='<div class="f16-text" contenteditable="true" data-ph="Write\u2026">'+esc(c ? c.text||'' : '')+'</div>';
+  kick();
+}, true);
+/* orientation survives reload: the model's ratio dresses the iframe */
+function orientSync(){
+  $$('#mailBlocks .f16-cell').forEach(function(cellEl){
+    var ifr=cellEl.querySelector('.f16-cellbody iframe');
+    if(!ifr || ifr.classList.contains('f19b-tall') || ifr.classList.contains('f19b-wide')) return;
+    var c=cellModel(cellEl);
+    if(c && c.kind==='video') ifr.classList.add(c.ratio==='9:16' ? 'f19b-tall' : 'f19b-wide');
+  });
+}
+
+/* ─────────── settle ─────────── */
+var queued=false;
+function settle(){
+  queued=false;
+  try{ footRow(); }catch(e){}
+  try{ invitation(); }catch(e){}
+  try{ stripOut(); }catch(e){}
+  try{ sigBuild(); }catch(e){}
+  try{ dressSigViews(); }catch(e){}
+  try{ fieldKits(); }catch(e){}
+  try{ uaKit(); }catch(e){}
+  try{ dmSettle(); }catch(e){}
+  try{ bvSync(); }catch(e){}
+  try{ listCards(); }catch(e){}
+  try{ railSide(); }catch(e){}
+  try{ menuSettle(); }catch(e){}
+  try{ schedSettle(); }catch(e){}
+  try{ respSettle(); }catch(e){}
+  try{ menuExit(); }catch(e){}
+  try{ orientSync(); }catch(e){}
+}
+function schedule(){ if(queued) return; queued=true; setTimeout(settle, 130); }
+new MutationObserver(schedule).observe(document.body, { childList:true, subtree:true, attributes:true, attributeFilter:['hidden','disabled','class'] });
+settle();
+setTimeout(settle, 600); setTimeout(settle, 1600); setTimeout(settle, 3200);
+setTimeout(settle, 5200); setTimeout(settle, 9000);
+})();
+</script>
+
 </body>
 <style id="lc-restructure-css">
 /* ═══ CONVERSATION RESTRUCTURE (Shawn, live 2026-12-07 ~20:35–20:37 MST) ═══
@@ -13017,7 +13953,7 @@ function $$(s,r){ return [].slice.call((r||document).querySelectorAll(s)); }
        piece. Cure 2 (state conversion, not resurrection) and
        Cure 3 (no fold on load; the foldbar keeps its promise). */
 
-var SM_STAMP='fix19-20261209T0825Z';
+var SM_STAMP='fix19-20261209T1015Z';
 window.__SM_BUILD_STAMP = SM_STAMP;
 var STAMP_KEY='smartmail-build-stamp-v1';
 
@@ -13939,7 +14875,7 @@ function mailState(){ try{ return window.__mail ? window.__mail.state() : null; 
    · THE JEWEL IS THE BEGINNING MARKER — composer-only
      scaffolding. It never enters the message data, so it never
      sends and never saves with the words. ═══ */
-window.__SM_FIX13='fix19-20261209T0825Z';
+window.__SM_FIX13='fix19-20261209T1015Z';
 
 /* ── THE HEADLINE'S HOME — under the recipient line, over the
    writing board. The field already lives in the board (the mail
