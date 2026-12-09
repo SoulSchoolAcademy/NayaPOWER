@@ -6013,7 +6013,7 @@ function $$(s,r){ return [].slice.call((r||document).querySelectorAll(s)); }
        companionParts (+ companion text, back-compatible); the
        Text / Image tools switch that side between the text board
        and a chosen image (block.sideMode / block.sideImg). ═══ */
-window.__SM_FIX15='fix20-20261209T1917Z';
+window.__SM_FIX15='fix20-20261209T1932Z';
 
 function mailState(){ try{ return window.__mail ? window.__mail.state() : null; }catch(e){ return null; } }
 function kickAutosave(){ var h=document.getElementById('mailHeadline'); if(h) h.dispatchEvent(new Event('input',{bubbles:true})); }
@@ -6358,7 +6358,7 @@ function $$(s,r){ return [].slice.call((r||document).querySelectorAll(s)); }
        four arrangement boards (Thirds · Two-Thirds Left ·
        Two-Thirds Right · Full Board) carry the arrangement
        toggle, on the seated board; no other board carries one. ═══ */
-window.__SM_FIX16='fix20-20261209T1917Z';
+window.__SM_FIX16='fix20-20261209T1932Z';
 
 function mailState(){ try{ return window.__mail ? window.__mail.state() : null; }catch(e){ return null; } }
 function kickAutosave(){ var h=document.getElementById('mailHeadline'); if(h) h.dispatchEvent(new Event('input',{bubbles:true})); }
@@ -7053,7 +7053,7 @@ function $$(s,r){ return [].slice.call((r||document).querySelectorAll(s)); }
        the board, its other lines and their words are untouched.
        The house law: every board and line is removable by its
        owner. ═══ */
-window.__SM_FIX17='fix20-20261209T1917Z';
+window.__SM_FIX17='fix20-20261209T1932Z';
 
 function mailState(){ try{ return window.__mail ? window.__mail.state() : null; }catch(e){ return null; } }
 function kickAutosave(){ var h=document.getElementById('mailHeadline'); if(h) h.dispatchEvent(new Event('input',{bubbles:true})); }
@@ -7284,7 +7284,7 @@ document.addEventListener('DOMContentLoaded', function(){ setTimeout(settle17, 4
    saves are recorded in the seam registry and reported honestly. */
 (function(){
 'use strict';
-window.__SM_FIX18 = 'fix20-20261209T1917Z';
+window.__SM_FIX18 = 'fix20-20261209T1932Z';
 
 function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
 function lsGet(k){ try{ var v = localStorage.getItem(k); return v ? JSON.parse(v) : null; }catch(e){ return null; } }
@@ -7498,7 +7498,7 @@ var wrapIv = setInterval(function(){ wrapConvert(); enhanceLists(); if(++wrapTri
   setTimeout(function(){ clearInterval(iv); }, 20000);
 });
 
-window.__f18 = { version: 'fix20-20261209T1917Z', registry: readReg, enhanceLists: enhanceLists, enhanceMailList: enhanceMailList };
+window.__f18 = { version: 'fix20-20261209T1932Z', registry: readReg, enhanceLists: enhanceLists, enhanceMailList: enhanceMailList };
 })();
 
 </script>
@@ -7663,7 +7663,7 @@ window.__f18 = { version: 'fix20-20261209T1917Z', registry: readReg, enhanceList
        below that repairs exactly that malformed shape. ═══ */
 (function(){
 'use strict';
-window.__SM_FIX19 = 'fix20-20261209T1917Z';
+window.__SM_FIX19 = 'fix20-20261209T1932Z';
 function $(s, r){ return (r || document).querySelector(s); }
 function $$(s, r){ return [].slice.call((r || document).querySelectorAll(s)); }
 function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
@@ -11022,7 +11022,7 @@ new MutationObserver(function(){ boot(); }).observe(document.body||document.docu
    (8) List cards = the Hub person card adapted: centred big initial,
    name centred under it, no percentage chips, same four buttons.
    ═══════════════════════════════════════════════════════════════════ */
-window.__SM_FIX19B = 'fix20-20261209T1917Z';
+window.__SM_FIX19B = 'fix20-20261209T1932Z';
 (function(){
 'use strict';
 function $(s, r){ return (r||document).querySelector(s); }
@@ -12030,13 +12030,13 @@ setTimeout(settle, 5200); setTimeout(settle, 9000);
   position:relative; flex:0 0 auto; width:26px; height:26px; border-radius:50%;
   overflow:hidden; display:inline-block; vertical-align:middle;
   border:1.5px solid var(--oc,#8e24aa);
-  box-shadow:0 0 10px var(--ocg,rgba(142,36,170,.55)), inset 0 1px 2px rgba(255,255,255,.5), inset 0 -4px 7px rgba(0,0,0,.55);
+  box-shadow:0 0 10px var(--ocg,rgba(142,36,170,.55)), 0 0 14px rgba(255,255,255,.10), 0 4px 10px rgba(0,0,0,.4), inset 0 1px 2px rgba(255,255,255,.5), inset 0 -4px 7px rgba(0,0,0,.55);
   background:radial-gradient(circle at 32% 28%, #3a3a44, #101014 58%, #050506);
 }
 #mailApp .f20-orb i, .f20-orb i{
   position:absolute; inset:-45%; border-radius:50%;
   background:conic-gradient(from 0deg, transparent 0 24%, var(--oc,#8e24aa) 38%, transparent 52%, var(--oc,#8e24aa) 74%, transparent 88%);
-  opacity:.9; animation:f20orbflow 7s linear infinite;
+  opacity:.9; animation:f20orbflow 60s linear infinite;
 }
 #mailApp .f20-orb svg, .f20-orb svg{
   position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
@@ -12283,6 +12283,86 @@ setTimeout(settle, 5200); setTimeout(settle, 9000);
   #mailApp .mail-sendbar #f13PeopleBtn{ padding:7px 6px !important; }
   #mailApp .mail-sendbar .f20-orb{ width:20px; height:20px; }
 }
+/* ═══ ELITE COMPONENT STANDARD (2026-12-09) — the rectangular family
+   member (.btn-obs anatomy) applied to every fix20 rectangular button,
+   and the family input member applied to every field in both faces.
+   Body: top-left white sheen over graphite/obsidian; white edge at
+   rest → the button's own colour edge on hover; inset depth stack;
+   real seat shadow; own-colour around-glow; press .07s ease-out. ═══ */
+#mailApp .mail-sendbar #mailSendBtn,
+#mailApp .mail-sendbar #mailSaveBtn,
+#mailApp .mail-sendbar #mailAttachDoor,
+#mailApp .mail-sendbar .f19b-schedbtn,
+#mailApp .mail-sendbar #f13PeopleBtn,
+#mailApp .mail-sendbar #f19PreviewBtn,
+#mailApp #f20NewMail,
+#mailApp .f20-picexit,
+.lc-block .gboard-body #btn-send,
+.f19b-dm-save,
+.f20-vnboard .f20-vn-play,
+#f20Drafts .f20-draft-row button{
+  border-radius:999px !important;
+  background:
+    radial-gradient(ellipse 90% 120% at 32% 18%, rgba(255,255,255,.14), transparent 55%),
+    linear-gradient(180deg,#1d192b,#0c0a15 55%,#050409) !important;
+  border:1px solid rgba(240,238,248,.55) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.4),
+    inset 0 -3px 7px rgba(0,0,0,.75),
+    inset 0 0 0 1px rgba(0,0,0,.65),
+    0 10px 20px rgba(0,0,0,.55),
+    0 0 18px -2px var(--cg, rgba(142,36,170,.5)) !important;
+  transition:transform .07s ease-out, border-color .25s ease, filter .25s ease !important;
+}
+#mailApp .mail-sendbar #mailSendBtn{ --cg:rgba(15,82,186,.55); }
+#mailApp .mail-sendbar #mailSaveBtn{ --cg:rgba(142,36,170,.5); }
+#mailApp .mail-sendbar #mailAttachDoor{ --cg:rgba(7,146,95,.5); }
+#mailApp #f20NewMail{ --cg:rgba(7,146,95,.5); }
+#mailApp .f20-picexit{ --cg:rgba(198,40,40,.5); }
+.lc-block .gboard-body #btn-send{ --cg:rgba(15,82,186,.55); }
+.f19b-dm-save{ --cg:rgba(142,36,170,.5); }
+#mailApp .mail-sendbar #mailSendBtn:hover,
+#mailApp .mail-sendbar #mailSaveBtn:hover,
+#mailApp .mail-sendbar #mailAttachDoor:hover,
+#mailApp .mail-sendbar .f19b-schedbtn:hover,
+#mailApp .mail-sendbar #f13PeopleBtn:hover,
+#mailApp .mail-sendbar #f19PreviewBtn:hover,
+#mailApp #f20NewMail:hover,
+#mailApp .f20-picexit:hover,
+.lc-block .gboard-body #btn-send:hover,
+.f19b-dm-save:hover{
+  border-color:var(--c,#8e24aa) !important;
+}
+/* ── the family input member: graphite inside, white text, an edge
+   that is a light (gold at rest, purple on focus), inset depth ── */
+#mailApp input:not([type="file"]):not([type="checkbox"]):not([type="radio"]),
+#mailApp textarea,
+.lc-face input:not([type="file"]):not([type="checkbox"]):not([type="radio"]),
+.lc-face textarea,
+.clone-panel input, .clone-panel textarea,
+.ua-frame input, .ua-frame textarea,
+.f19b-vidpanel input, .f19-namefield{
+  background:linear-gradient(180deg,#141725,#05060a) !important;
+  color:#fff !important;
+  border:1px solid rgba(244,209,78,.55) !important;
+  box-shadow:inset 0 2px 8px #000, 0 0 14px rgba(244,209,78,.22) !important;
+  caret-color:#fff;
+}
+#mailApp input:not([type="file"]):not([type="checkbox"]):not([type="radio"]):focus,
+#mailApp textarea:focus,
+.lc-face input:not([type="file"]):not([type="checkbox"]):not([type="radio"]):focus,
+.lc-face textarea:focus,
+.clone-panel input:focus, .ua-frame input:focus,
+.f19b-vidpanel input:focus, .f19-namefield:focus{
+  border-color:#8e24aa !important;
+  box-shadow:inset 0 2px 8px #000, 0 0 16px rgba(142,36,170,.45) !important;
+  outline:none;
+}
+#mailApp input:not([type="file"])::placeholder,
+#mailApp textarea::placeholder,
+.lc-face input:not([type="file"])::placeholder,
+.lc-face textarea::placeholder{ color:rgba(255,255,255,.65) !important; }
+
 /* 390: the one foot line still holds — tighter padding, same line */
 @media (max-width: 480px){
   #mailApp .hz-bar.mail-sendbar{ gap:6px !important; }
@@ -12318,7 +12398,7 @@ setTimeout(settle, 5200); setTimeout(settle, 9000);
    board menu renders whole at 390. ═══ */
 (function(){
 'use strict';
-window.__SM_FIX20 = 'fix20-20261209T1917Z';
+window.__SM_FIX20 = 'fix20-20261209T1932Z';
 function $(s, r){ return (r || document).querySelector(s); }
 function $$(s, r){ return [].slice.call((r || document).querySelectorAll(s)); }
 function orb(color, svg){
@@ -14866,7 +14946,7 @@ function $$(s,r){ return [].slice.call((r||document).querySelectorAll(s)); }
        piece. Cure 2 (state conversion, not resurrection) and
        Cure 3 (no fold on load; the foldbar keeps its promise). */
 
-var SM_STAMP='fix20-20261209T1917Z';
+var SM_STAMP='fix20-20261209T1932Z';
 window.__SM_BUILD_STAMP = SM_STAMP;
 var STAMP_KEY='smartmail-build-stamp-v1';
 
@@ -15788,7 +15868,7 @@ function mailState(){ try{ return window.__mail ? window.__mail.state() : null; 
    · THE JEWEL IS THE BEGINNING MARKER — composer-only
      scaffolding. It never enters the message data, so it never
      sends and never saves with the words. ═══ */
-window.__SM_FIX13='fix20-20261209T1917Z';
+window.__SM_FIX13='fix20-20261209T1932Z';
 
 /* ── THE HEADLINE'S HOME — under the recipient line, over the
    writing board. The field already lives in the board (the mail
