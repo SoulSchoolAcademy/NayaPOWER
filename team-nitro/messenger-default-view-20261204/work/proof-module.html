@@ -7640,8 +7640,9 @@ window.__f18 = { version: 'fix19-20261209T0825Z', registry: readReg, enhanceList
        (data-f16t / data-f16remove), so the acts are the module's
        existing functions, not new ones. Two adaptations only, both
        named by Shawn: Add audio seats the REAL PowerCast player
-       (the module's own pcPlayerHTML/wirePCPlayers, harvested in
-       the base from the PowerCast build), and Add button seats
+       (the module's own deck — carried verbatim below, as fix11's
+       seam carried it, because the base never exported it), and
+       Add button seats
        one N-family primo button under the cell's words.
    (3) THE BOARD CARRIES ITS OWN SAVE. A primo Save stands in
        every smart board's head; it syncs the board's words from
@@ -7721,7 +7722,6 @@ function openMenu19(cellEl){
   x.type = 'button'; x.className = 'clone-x'; x.setAttribute('aria-label', 'Close — change nothing'); x.innerHTML = '&times;';
   x.addEventListener('click', function(ev){ ev.stopPropagation(); m.remove(); });
   m.appendChild(x);
-  m.addEventListener('click', function(ev){ ev.stopPropagation(); });
   cellEl.appendChild(m);
   return m;
 }
@@ -7850,12 +7850,11 @@ function dressCells(){
       var cell = rec.cells[+cellEl.getAttribute('data-ci')]; if(!cell) return;
       var body = cellEl.querySelector('.f16-cellbody'); if(!body) return;
       /* the real PowerCast player, seated where a plain audio
-         element stood — the module's own player, wired by its
-         own wirePCPlayers */
+         element stood — the module's own deck (see PC19 below) */
       if(cell.kind === 'audio'){
-        if(cell.src && !body.querySelector('.lc-pc') && typeof window.pcPlayerHTML === 'function'){
-          body.innerHTML = window.pcPlayerHTML(cell.src);
-          if(typeof window.wirePCPlayers === 'function') window.wirePCPlayers(body);
+        if(cell.src && !body.querySelector('.lc-pc')){
+          body.innerHTML = pcHTML19(cell.src);
+          wirePCDeck19(body.querySelector('.lc-pc'));
         }
         var blank = body.querySelector('.f16-blank');
         if(blank && !cell.src) blank.textContent = 'No audio yet \u2014 tap the pencil and choose Add audio.';
@@ -7883,6 +7882,65 @@ function dressCells(){
       dressBtn(wrap, cell.btn, null);
     });
   });
+}
+
+/* ── THE POWERCast DECK, carried verbatim — the base's
+   pcPlayerHTML/wirePC pair lives inside the boardvoice closure
+   and was never exported (fix11's seam hit the same wall and
+   carried the same deck for mail's audio blocks; this is that
+   deck, byte for byte but for the 19 suffixes, and the module's
+   own global .lc-pc sheet styles it). ── */
+var PC19_PLAY = '&#9654;', PC19_PAUSE = '&#10074;&#10074;';
+function pcHTML19(src){
+  return '<div class="lc-pc"><div class="pm-side">' +
+  '<div class="orb-wrap"><canvas class="pc-voice"></canvas></div>' +
+  '<div class="deck-ctl">' +
+  '<button type="button" class="hbtn" data-pc="prev" aria-label="Previous">&#9198;</button>' +
+  '<button type="button" class="hbtn" data-pc="back" aria-label="Back 15 seconds">&#8630;<small>15</small></button>' +
+  '<button type="button" class="hero-play" data-pc="play" aria-label="Play or pause">' + PC19_PLAY + '</button>' +
+  '<button type="button" class="hbtn" data-pc="fwd" aria-label="Forward 30 seconds"><small>30</small>&#8631;</button>' +
+  '<button type="button" class="hbtn" data-pc="next" aria-label="Next">&#9197;</button></div>' +
+  '<div class="deck-seekrow"><span class="pc-tcur">0:00</span><div class="hero-seek" data-pc="seek"><div class="hero-seek-fill"></div></div><span class="pc-tdur">0:00</span></div>' +
+  '</div><audio class="pc-audio" preload="metadata" src="' + (src || '') + '"></audio></div>';
+}
+function pcFmt19(s){ if(!isFinite(s)) return '0:00'; s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
+function wirePCDeck19(pc){
+  if(!pc || pc.dataset.f19wired) return; pc.dataset.f19wired = '1';
+  var au = pc.querySelector('.pc-audio'); if(!au) return;
+  var play = pc.querySelector('[data-pc="play"]'), fill = pc.querySelector('.hero-seek-fill'),
+      tcur = pc.querySelector('.pc-tcur'), tdur = pc.querySelector('.pc-tdur'), seek = pc.querySelector('[data-pc="seek"]');
+  var cv = pc.querySelector('.pc-voice'), cx = cv ? cv.getContext('2d') : null, amp = .12, t0 = Date.now();
+  function draw(){
+    if(!cx || !cv.isConnected) return;
+    var w = cv.width = cv.clientWidth * 2 || 240, h = cv.height = cv.clientHeight * 2 || 240;
+    cx.clearRect(0, 0, w, h);
+    var t = (Date.now() - t0) / 1000, target = au.paused ? .12 : 1; amp += (target - amp) * .05;
+    for(var ri = 0; ri < 3; ri++){
+      cx.beginPath();
+      var R = Math.min(w, h) * .30 * (1 + ri * .22);
+      for(var k = 0; k <= 90; k++){ var a = k / 90 * Math.PI * 2; var wob = Math.sin(a * 3 + t * (1.6 + ri * .4)) * .5 + Math.sin(a * 7 - t * 1.1) * .3;
+        var rad = R * (1 + wob * amp * .10); var px = w / 2 + Math.cos(a) * rad, py = h / 2 + Math.sin(a) * rad;
+        if(k === 0) cx.moveTo(px, py); else cx.lineTo(px, py); }
+      cx.closePath();
+      cx.strokeStyle = 'rgba(150,110,255,' + (.55 - ri * .13) + ')'; cx.lineWidth = 2.4; cx.stroke();
+    }
+    var cg = cx.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, R * .9);
+    cg.addColorStop(0, 'rgba(255,255,255,' + (.25 + .55 * amp) + ')'); cg.addColorStop(1, 'rgba(255,255,255,0)');
+    cx.fillStyle = cg; cx.beginPath(); cx.arc(w / 2, h / 2, R * .9, 0, 6.3); cx.fill();
+    requestAnimationFrame(draw);
+  }
+  if(cx) requestAnimationFrame(draw);
+  au.addEventListener('play', function(){ play.innerHTML = PC19_PAUSE; });
+  au.addEventListener('pause', function(){ play.innerHTML = PC19_PLAY; });
+  au.addEventListener('ended', function(){ play.innerHTML = PC19_PLAY; });
+  au.addEventListener('loadedmetadata', function(){ if(isFinite(au.duration)) tdur.textContent = pcFmt19(au.duration); });
+  au.addEventListener('timeupdate', function(){ if(au.duration && fill) fill.style.width = (au.currentTime / au.duration * 100) + '%'; if(tcur) tcur.textContent = pcFmt19(au.currentTime); });
+  play.addEventListener('click', function(e){ e.stopPropagation(); if(au.paused) au.play().catch(function(){}); else au.pause(); });
+  pc.querySelector('[data-pc="back"]').addEventListener('click', function(e){ e.stopPropagation(); au.currentTime = Math.max(0, au.currentTime - 15); });
+  pc.querySelector('[data-pc="fwd"]').addEventListener('click', function(e){ e.stopPropagation(); au.currentTime = Math.min(au.duration || 1e9, au.currentTime + 30); });
+  seek.addEventListener('click', function(e){ e.stopPropagation(); if(!au.duration) return; var r = seek.getBoundingClientRect(); au.currentTime = ((e.clientX - r.left) / r.width) * au.duration; });
+  pc.querySelector('[data-pc="prev"]').addEventListener('click', function(e){ e.stopPropagation(); au.currentTime = 0; });
+  pc.querySelector('[data-pc="next"]').addEventListener('click', function(e){ e.stopPropagation(); au.currentTime = 0; });
 }
 
 /* ── (3) THE BOARD'S OWN SAVE ── */
@@ -8054,7 +8112,7 @@ function openPreview(){
       }
     });
   }
-  if(typeof window.wirePCPlayers === 'function') window.wirePCPlayers(body);
+  $$('.lc-pc', body).forEach(function(pc){ pc.removeAttribute('data-f19wired'); wirePCDeck19(pc); });
   ov.hidden = false;
 }
 function dressPreviewBtn(){
