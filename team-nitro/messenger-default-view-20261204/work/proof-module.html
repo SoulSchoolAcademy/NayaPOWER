@@ -2568,6 +2568,93 @@ body.hc-connect-off .rail-people{display:none !important}
 .nl-email-row input{width:100%}
 #panel-lists #lists-note{margin:0 0 10px}
 </style>
+
+<!-- FIX20B head seam: first-paint geometry + pending-draft door -->
+<style id="fix20b-head-css">
+/* ═══ FIX20B HEAD — FIRST-PAINT GEOMETRY (R2-4). This style sits in the
+   <head>, so it applies BEFORE the body's first paint: the ruled
+   one-row top bar and the DM Save/Send geometry are the page's first
+   geometry, not a settle that arrives ~14 s later when the body-end
+   fix20 seam finally executes. Rules mirrored from fix20.css (the
+   destination dress) so the early geometry and the settled geometry
+   are the same geometry. ═══ */
+.lc-dayline{ display:flex !important; align-items:center !important; gap:10px !important; }
+.lc-dayline .lc-top{ display:contents !important; }
+.lc-dayline #btn-contacts{ margin-left:auto !important; }
+.lc-dayline #btn-notif{ margin-left:0 !important; }
+.lc-top.f20-emptied{ display:none !important; }
+.lc-block .gboard-body .f19b-dm-saverow{
+  display:flex !important; align-items:center !important; justify-content:flex-end !important;
+  gap:10px !important; margin-top:8px !important; width:100%;
+}
+.lc-block .gboard-body .f19b-dm-actions{
+  display:inline-flex !important; align-items:center !important; gap:10px !important;
+  margin-left:auto !important;
+}
+.lc-block .gboard-body #btn-send{
+  display:inline-flex !important; visibility:visible !important; opacity:1 !important;
+  width:auto !important; height:auto !important; min-width:52px; min-height:44px;
+  align-items:center !important; justify-content:center !important; gap:8px !important;
+}
+.f19b-vnbtn-dm{ display:none !important; }
+
+</style>
+<script id="fix20b-head-js">
+/* ═══ FIX20B HEAD — runs before ANY body script.
+   (R2-4) FIRST PAINT: a MutationObserver registered in the <head>
+   merges the top bar and seats the DM send the moment those nodes are
+   parsed — synchronously in the mutation microtask, before the browser
+   paints them in the base's interim two-row geometry. The body-end
+   fix20 seam (which cannot execute until the whole 1.2 MB document has
+   parsed, ~14 s in the checker's runs) remains as the backstop.
+   (R2-1) PENDING DRAFT: a draft parked under f20b-pending-draft-v1
+   (a blank after New Mail, or an archived draft on Restore) is written
+   into smartmail-draft-v1 HERE — before the mail layer's restoreDraft
+   can read the key, and after the old page's pagehide flush (the base
+   send-fix seam re-saves its in-memory state on pagehide, which is
+   exactly what resurrected the draft in the parallel checker's run)
+   has already fired and gone. ═══ */
+(function(){
+'use strict';
+try{
+  var p = localStorage.getItem('f20b-pending-draft-v1');
+  if(p){ localStorage.setItem('smartmail-draft-v1', p); localStorage.removeItem('f20b-pending-draft-v1'); }
+}catch(e){}
+function mergeTop(){
+  var tops = document.querySelectorAll('.lc-top');
+  for(var i = 0; i < tops.length; i++){
+    var top = tops[i];
+    if(top.classList.contains('f20-emptied')) continue;
+    var host = top.parentElement; if(!host) continue;
+    var day = host.querySelector('.lc-dayline') || top.previousElementSibling;
+    if(!day || !day.classList || !day.classList.contains('lc-dayline')) continue;
+    var kids = [].slice.call(top.children);
+    for(var j = 0; j < kids.length; j++) day.appendChild(kids[j]);
+    top.classList.add('f20-emptied');
+  }
+}
+function dmSeat(){
+  var sends = document.querySelectorAll('#btn-send');
+  for(var i = sends.length - 1; i > 0; i--) sends[i].remove();
+  var blocks = document.getElementById('blocks'); if(!blocks) return;
+  var g = blocks.querySelector('.lc-block'); if(!g) return;
+  var body = g.querySelector('.gboard-body') || g;
+  var acts = body.querySelector('.f19b-dm-actions');
+  var send = document.getElementById('btn-send');
+  if(acts && send && send.parentElement !== acts) acts.appendChild(send);
+  var under = blocks.parentElement ? blocks.parentElement.querySelector('.f19b-dm-under') : null;
+  var plus = document.getElementById('btn-addplus');
+  if(under && plus && plus.parentElement !== under) under.appendChild(plus);
+  var pills = document.querySelectorAll('.f19b-vnbtn-dm');
+  for(var k = 0; k < pills.length; k++) pills[k].remove();
+}
+function early(){ try{ mergeTop(); }catch(e){} try{ dmSeat(); }catch(e){} }
+window.__F20B_EARLY = 'fix20b-20261209T2029Z';
+new MutationObserver(early).observe(document.documentElement, { childList:true, subtree:true });
+document.addEventListener('DOMContentLoaded', early);
+})();
+</script>
+
 </head>
 <body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <radialGradient id="gGold" cx="0.35" cy="0.3" r="0.95"><stop offset="0" stop-color="#fff3c4"/><stop offset="0.45" stop-color="#ffd94d"/><stop offset="0.78" stop-color="#d4a017"/><stop offset="1" stop-color="#8a5f02"/></radialGradient>
@@ -6013,7 +6100,7 @@ function $$(s,r){ return [].slice.call((r||document).querySelectorAll(s)); }
        companionParts (+ companion text, back-compatible); the
        Text / Image tools switch that side between the text board
        and a chosen image (block.sideMode / block.sideImg). ═══ */
-window.__SM_FIX15='fix21-20261209T1939Z';
+window.__SM_FIX15='fix20b-20261209T2029Z';
 
 function mailState(){ try{ return window.__mail ? window.__mail.state() : null; }catch(e){ return null; } }
 function kickAutosave(){ var h=document.getElementById('mailHeadline'); if(h) h.dispatchEvent(new Event('input',{bubbles:true})); }
@@ -6358,7 +6445,7 @@ function $$(s,r){ return [].slice.call((r||document).querySelectorAll(s)); }
        four arrangement boards (Thirds · Two-Thirds Left ·
        Two-Thirds Right · Full Board) carry the arrangement
        toggle, on the seated board; no other board carries one. ═══ */
-window.__SM_FIX16='fix21-20261209T1939Z';
+window.__SM_FIX16='fix20b-20261209T2029Z';
 
 function mailState(){ try{ return window.__mail ? window.__mail.state() : null; }catch(e){ return null; } }
 function kickAutosave(){ var h=document.getElementById('mailHeadline'); if(h) h.dispatchEvent(new Event('input',{bubbles:true})); }
@@ -7053,7 +7140,7 @@ function $$(s,r){ return [].slice.call((r||document).querySelectorAll(s)); }
        the board, its other lines and their words are untouched.
        The house law: every board and line is removable by its
        owner. ═══ */
-window.__SM_FIX17='fix21-20261209T1939Z';
+window.__SM_FIX17='fix20b-20261209T2029Z';
 
 function mailState(){ try{ return window.__mail ? window.__mail.state() : null; }catch(e){ return null; } }
 function kickAutosave(){ var h=document.getElementById('mailHeadline'); if(h) h.dispatchEvent(new Event('input',{bubbles:true})); }
@@ -7284,7 +7371,7 @@ document.addEventListener('DOMContentLoaded', function(){ setTimeout(settle17, 4
    saves are recorded in the seam registry and reported honestly. */
 (function(){
 'use strict';
-window.__SM_FIX18 = 'fix21-20261209T1939Z';
+window.__SM_FIX18 = 'fix20b-20261209T2029Z';
 
 function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
 function lsGet(k){ try{ var v = localStorage.getItem(k); return v ? JSON.parse(v) : null; }catch(e){ return null; } }
@@ -7498,7 +7585,7 @@ var wrapIv = setInterval(function(){ wrapConvert(); enhanceLists(); if(++wrapTri
   setTimeout(function(){ clearInterval(iv); }, 20000);
 });
 
-window.__f18 = { version: 'fix21-20261209T1939Z', registry: readReg, enhanceLists: enhanceLists, enhanceMailList: enhanceMailList };
+window.__f18 = { version: 'fix20b-20261209T2029Z', registry: readReg, enhanceLists: enhanceLists, enhanceMailList: enhanceMailList };
 })();
 
 </script>
@@ -7663,7 +7750,7 @@ window.__f18 = { version: 'fix21-20261209T1939Z', registry: readReg, enhanceList
        below that repairs exactly that malformed shape. ═══ */
 (function(){
 'use strict';
-window.__SM_FIX19 = 'fix21-20261209T1939Z';
+window.__SM_FIX19 = 'fix20b-20261209T2029Z';
 function $(s, r){ return (r || document).querySelector(s); }
 function $$(s, r){ return [].slice.call((r || document).querySelectorAll(s)); }
 function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
@@ -11022,7 +11109,7 @@ new MutationObserver(function(){ boot(); }).observe(document.body||document.docu
    (8) List cards = the Hub person card adapted: centred big initial,
    name centred under it, no percentage chips, same four buttons.
    ═══════════════════════════════════════════════════════════════════ */
-window.__SM_FIX19B = 'fix21-20261209T1939Z';
+window.__SM_FIX19B = 'fix20b-20261209T2029Z';
 (function(){
 'use strict';
 function $(s, r){ return (r||document).querySelector(s); }
@@ -12398,7 +12485,7 @@ setTimeout(settle, 5200); setTimeout(settle, 9000);
    board menu renders whole at 390. ═══ */
 (function(){
 'use strict';
-window.__SM_FIX20 = 'fix21-20261209T1939Z';
+window.__SM_FIX20 = 'fix20b-20261209T2029Z';
 function $(s, r){ return (r || document).querySelector(s); }
 function $$(s, r){ return [].slice.call((r || document).querySelectorAll(s)); }
 function orb(color, svg){
@@ -12818,7 +12905,7 @@ settle20();
 
 </style>
 <script id="fix21-js">
-window.__MAIL_FIX21 = "fix21-20261209T1939Z";
+window.__MAIL_FIX21 = "fix20b-20261209T2029Z";
 /* FIX21 — Smart Mail three mailboxes (Personal · Business · World), one
    interface, auto organizer, mail-as-feed. Seam appended after fix20.
    Data: reads the module's OWN mail stores (smartmail-saved-v1,
@@ -12959,6 +13046,279 @@ setTimeout(build, 1500); setTimeout(render, 2500);
 })();
 
 </script>
+
+<!-- FIX20B seam: New Mail archive+blank+visible Drafts, kits inside their fields, one-line 390 foot row -->
+<style id="fix20b-css">
+/* ═══ FIX20B — the four checker defects (R2-1…R2-4). One seam over
+   fix20/fix21; the family dress is the module's own (fix20/Elite).
+   No text-size declarations in this seam at all. ═══ */
+
+/* ── R2-1: the archived-drafts listing — same family dress as the
+   fix20 listing it replaces, rendered by the fix20b seam itself ── */
+#f20bDrafts{
+  margin:14px 0 4px; padding:12px 14px; border-radius:14px;
+  background:linear-gradient(180deg,#14141a,#0a0a0e);
+  border:1.5px solid #6d28d9;
+  box-shadow:0 10px 24px rgba(0,0,0,.5), 0 0 14px rgba(109,40,217,.35), inset 0 1px 0 rgba(255,255,255,.25);
+}
+#f20bDrafts .f20b-drafts-title{ color:#fff; font-weight:700; margin-bottom:8px; }
+#f20bDrafts .f20b-draft-row{
+  display:flex; align-items:center; gap:10px; padding:7px 0;
+  border-top:1px solid rgba(255,255,255,.14);
+}
+#f20bDrafts .f20b-draft-row .f20b-draft-meta{ flex:1 1 auto; color:#fff; }
+#f20bDrafts .f20b-draft-row button{
+  background:
+    radial-gradient(ellipse 90% 120% at 32% 18%, rgba(255,255,255,.14), transparent 55%),
+    linear-gradient(180deg,#1d192b,#0c0a15 55%,#050409);
+  color:#fff; border:1px solid rgba(240,238,248,.55); border-radius:999px;
+  padding:6px 14px; font-weight:600; cursor:pointer;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.4), inset 0 -3px 7px rgba(0,0,0,.75), 0 10px 20px rgba(0,0,0,.55);
+}
+#f20bDrafts .f20b-draft-row button:active{ transform:scale(.97); }
+/* the same listing, seated inside the Drafts folder view */
+.f20b-drafts-in-folder{ margin-top:12px; }
+.f20b-drafts-in-folder .f20b-draft-row{
+  display:flex; align-items:center; gap:10px; padding:7px 0;
+  border-top:1px solid rgba(255,255,255,.14);
+}
+.f20b-drafts-in-folder .f20b-draft-meta{ flex:1 1 auto; color:#fff; }
+.f20b-drafts-in-folder button{
+  background:linear-gradient(180deg,#1d192b,#0c0a15 55%,#050409); color:#fff;
+  border:1px solid rgba(240,238,248,.55); border-radius:999px; padding:6px 14px;
+  font-weight:600; cursor:pointer;
+}
+
+/* ── R2-2: a kit is part of its editor — it sits directly under its
+   field, inside the field's own board, never loose in the app ── */
+#mailApp .f19b-kit{ display:inline-flex !important; margin:6px 0 2px !important; }
+
+/* ── R2-3: THE 390 FOOT ROW IS ONE LINE. Icon-forward compact forms of
+   the same family buttons: the family orb (icon) carries the button,
+   the word moves to the button's title/aria-label (set by fix20b.js,
+   which wraps the label in .f20b-lab). Labels return at >600px.
+   Desktop layout is untouched (this block is ≤600px only). ── */
+@media (max-width: 600px){
+  #mailApp .hz-bar.mail-sendbar{
+    flex-wrap:nowrap !important; gap:3px !important; row-gap:0 !important;
+    padding:8px 6px !important;
+  }
+  #mailApp .mail-sendbar .mail-dd{ order:1 !important; flex:0 0 auto !important; }
+  #mailApp .mail-sendbar #mailAttachDoor{ order:2 !important; flex:0 0 auto !important; }
+  #mailApp .mail-sendbar #f19PreviewBtn{ order:3 !important; flex:0 0 auto !important; margin-left:0 !important; justify-content:center !important; }
+  #mailApp .mail-sendbar .f19b-schedbtn{ order:4 !important; flex:0 0 auto !important; margin-left:0 !important; }
+  #mailApp .mail-sendbar #mailSendBtn{ order:5 !important; flex:0 0 auto !important; }
+  #mailApp .mail-sendbar #f13PeopleBtn{ order:6 !important; flex:0 0 auto !important; }
+  #mailApp .mail-sendbar #mailSendBtn,
+  #mailApp .mail-sendbar #mailSaveBtn,
+  #mailApp .mail-sendbar #mailAttachDoor,
+  #mailApp .mail-sendbar .f19b-schedbtn,
+  #mailApp .mail-sendbar #f19PreviewBtn{
+    padding:6px 6px !important; gap:0 !important; min-width:0 !important;
+  }
+  #mailApp .mail-sendbar #f13PeopleBtn{ padding:6px 5px !important; gap:0 !important; min-width:0 !important; }
+  #mailApp .mail-sendbar .f20b-lab{ display:none !important; }
+  #mailApp .mail-sendbar .f20-orb{ width:22px !important; height:22px !important; }
+}
+
+</style>
+<script>
+/* ═══ FIX20B — MAKER ROUND 2. Four defects only:
+   R2-1 New Mail: archive + blank + visible Drafts, in every state.
+   R2-2 Small-editor kits: inside their own field, never a lone row.
+   R2-3 Foot row at 390: one line (icon-forward compact family forms).
+   R2-4 First paint: head seam (fix20b-head) — this body seam is the
+   backstop for R2-1…R2-3 and the listing renderer. ═══ */
+(function(){
+'use strict';
+window.__SM_FIX20B = 'fix20b-20261209T2029Z';
+function $(s, r){ return (r || document).querySelector(s); }
+function $$(s, r){ return [].slice.call((r || document).querySelectorAll(s)); }
+var DKEY = 'smartmail-draft-v1', AKEY = 'f20-drafts-v1', PKEY = 'f20b-pending-draft-v1';
+
+function readArch(){ try{ var a = JSON.parse(localStorage.getItem(AKEY) || '[]'); return Array.isArray(a) ? a : []; }catch(e){ return []; } }
+function liveDraft(){
+  try{ if(window.__mail && window.__mail.state()) return window.__mail.state(); }catch(e){}
+  try{ return JSON.parse(localStorage.getItem(DKEY) || 'null'); }catch(e){ return null; }
+}
+function hasContent(d){
+  if(!d) return false;
+  if(d.headline && String(d.headline).trim()) return true;
+  if(d.subheadline && String(d.subheadline).trim()) return true;
+  return (d.blocks || []).some(function(b){ return b && ((b.text && String(b.text).trim()) || b.src || b.type === 'image' || b.type === 'smartblock'); });
+}
+function blankOf(d){
+  var b = {};
+  try{ b = JSON.parse(JSON.stringify(d || {})); }catch(e){}
+  b.headline = ''; b.subheadline = '';
+  b.blocks = [{ id:'b' + Date.now(), type:'line', text:'', bullet:true, framed:true }];
+  b.attachments = [];
+  if(!b.signature) b.signature = { name:'', motto:'', link:'' };
+  return b;
+}
+function parkAndReload(draft){
+  try{ localStorage.setItem(PKEY, JSON.stringify(draft)); }catch(e){}
+  try{ localStorage.setItem(DKEY, JSON.stringify(draft)); }catch(e){}
+  location.reload();
+}
+/* ── R2-1 · NEW MAIL — capture phase, so this handler runs BEFORE the
+   fix20 handler on the button itself. The old failure had two roots:
+   (a) the base send-fix seam re-saves its in-memory state to the draft
+   key on pagehide, so removeItem + reload resurrected the draft;
+   (b) the listing was built inside a settle gated on the sendbar, so
+   in some states it never rendered. Cure: archive from the LIVE state,
+   park a BLANK draft (signature kept) under the pending key — the head
+   seam writes it into the draft key on the next load, after pagehide
+   has fired — and render the listing from this seam, ungated. ── */
+document.addEventListener('click', function(e){
+  var t = e.target && e.target.closest ? e.target.closest('#f20NewMail') : null;
+  if(!t) return;
+  e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+  var cur = liveDraft();
+  if(hasContent(cur)){
+    var arch = readArch();
+    arch.unshift({ ts: Date.now(), draft: JSON.parse(JSON.stringify(cur)) });
+    try{ localStorage.setItem(AKEY, JSON.stringify(arch.slice(0, 12))); }catch(e){}
+  }
+  parkAndReload(blankOf(cur));
+}, true);
+/* ── R2-1 · RESTORE — same pending-draft door, so a Restore tap cannot
+   be overwritten by the pagehide flush either. Handles this seam's
+   buttons and the legacy fix20 listing's Restore buttons. ── */
+document.addEventListener('click', function(e){
+  if(!e.target || !e.target.closest) return;
+  var rb = e.target.closest('[data-f20b-restore]');
+  var legacyRow = null;
+  if(!rb){
+    var lb = e.target.closest('#f20Drafts button');
+    if(lb && /restore/i.test(lb.textContent || '')){
+      var rows = $$('#f20Drafts .f20-draft-row');
+      var idx = rows.indexOf(lb.closest('.f20-draft-row'));
+      if(idx > 0) legacyRow = idx - 1; /* first row is the title row */
+      if(legacyRow === null && idx === 0) legacyRow = -1;
+    }
+  }
+  if(!rb && legacyRow === null) return;
+  var i = rb ? parseInt(rb.getAttribute('data-f20b-restore'), 10) : legacyRow;
+  var arch = readArch();
+  if(i < 0 || !arch[i]) return;
+  e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+  parkAndReload(arch[i].draft);
+}, true);
+
+/* ── R2-1 · THE LISTING — rendered by this seam whenever an archive
+   exists and the mail face is mounted; replaces the fix20 listing so
+   exactly one Drafts surface stands. ── */
+var lastArchSig = '';
+function renderDrafts(){
+  var app = document.getElementById('mailApp'); if(!app) return;
+  var arch = readArch();
+  var old = document.getElementById('f20Drafts'); if(old) old.remove();
+  var box = document.getElementById('f20bDrafts');
+  if(!arch.length){ if(box) box.remove(); lastArchSig = ''; return; }
+  var sig = arch.length + ':' + (arch[0] ? arch[0].ts : 0);
+  if(box && lastArchSig === sig && box.parentElement) return;
+  if(!box){
+    box = document.createElement('div'); box.id = 'f20bDrafts';
+    var board = document.getElementById('mailBoard');
+    if(board && board.parentElement === app) app.insertBefore(box, board.nextSibling);
+    else app.appendChild(box);
+  }
+  box.innerHTML = '';
+  var title = document.createElement('div'); title.className = 'f20b-drafts-title';
+  title.textContent = 'Drafts kept by New Mail'; box.appendChild(title);
+  arch.forEach(function(en, i){
+    var row = document.createElement('div'); row.className = 'f20b-draft-row';
+    var meta = document.createElement('span'); meta.className = 'f20b-draft-meta';
+    var words = '';
+    if(en.draft && Array.isArray(en.draft.blocks)) words = en.draft.blocks.map(function(b){ return (b && b.text) || ''; }).join(' ').trim().slice(0, 60);
+    meta.textContent = ((en.draft && en.draft.headline) || words || 'Untitled mail') + ' — ' + new Date(en.ts).toLocaleString();
+    var btn = document.createElement('button'); btn.type = 'button'; btn.textContent = 'Restore';
+    btn.setAttribute('data-f20b-restore', String(i));
+    btn.setAttribute('aria-label', 'Restore this draft into the composer');
+    row.appendChild(meta); row.appendChild(btn); box.appendChild(row);
+  });
+  lastArchSig = sig;
+}
+/* ── R2-1 · …and inside the Drafts FOLDER view, beside the composer's
+   own draft readback, so the archive is visible there too. ── */
+function renderDraftsInFolder(){
+  var arch = readArch(); if(!arch.length) return;
+  $$('.lc-readback').forEach(function(rb){
+    if(!/draft/i.test(rb.textContent || '')) return;
+    if(rb.querySelector('.f20b-drafts-in-folder')) return;
+    var box = document.createElement('div'); box.className = 'f20b-drafts-in-folder';
+    var title = document.createElement('div'); title.className = 'f20b-draft-meta';
+    title.textContent = 'Drafts kept by New Mail'; box.appendChild(title);
+    arch.forEach(function(en, i){
+      var row = document.createElement('div'); row.className = 'f20b-draft-row';
+      var meta = document.createElement('span'); meta.className = 'f20b-draft-meta';
+      meta.textContent = ((en.draft && en.draft.headline) || 'Untitled mail') + ' — ' + new Date(en.ts).toLocaleString();
+      var btn = document.createElement('button'); btn.type = 'button'; btn.textContent = 'Restore';
+      btn.setAttribute('data-f20b-restore', String(i));
+      row.appendChild(meta); row.appendChild(btn); box.appendChild(row);
+    });
+    rb.appendChild(box);
+  });
+}
+
+/* ── R2-2 · KITS INSIDE THEIR FIELD. A kit found loose (parented to the
+   app, the board, or the body — the signature-board capture) is the
+   headline kit displaced by fix20's wrap move: it goes directly after
+   the headline field itself, inside the field's own container. A line
+   kit separated from its line goes back after that line. ── */
+function seatKits(){
+  var hl = document.getElementById('mailHeadline');
+  $$('.f19b-kit').forEach(function(k){
+    var p = k.parentElement;
+    var loose = !p || p === document.body || p.id === 'mailApp' || p.id === 'mailBoard';
+    if(k.classList.contains('f19b-linekit')){
+      var prev = k.previousElementSibling;
+      var onLine = prev && (prev.hasAttribute('data-text') || prev.classList.contains('mail-text'));
+      if(!onLine && k.dataset.forLine){
+        var line = document.querySelector('[data-f19b-line-id="' + k.dataset.forLine + '"]');
+        if(line) line.insertAdjacentElement('afterend', k);
+      }
+      return;
+    }
+    if(loose && hl && k !== hl) hl.insertAdjacentElement('afterend', k);
+  });
+}
+
+/* ── R2-3 · wrap foot-row labels so the ≤600px compact form can carry
+   the button by its orb alone; the word stays in title + aria-label. ── */
+function wrapLabels(){
+  var bar = $('.mail-sendbar'); if(!bar) return;
+  ['#mailSaveBtn', '#mailAttachDoor', '#f19PreviewBtn', '.f19b-schedbtn', '#mailSendBtn'].forEach(function(sel){
+    var btn = bar.querySelector(sel); if(!btn || btn.querySelector('.f20b-lab')) return;
+    var label = '';
+    [].slice.call(btn.childNodes).forEach(function(n){
+      if(n.nodeType === 3 && n.textContent.trim()){
+        var s = document.createElement('span'); s.className = 'f20b-lab'; s.textContent = n.textContent;
+        label += n.textContent.trim(); btn.replaceChild(s, n);
+      }
+    });
+    if(label && !btn.getAttribute('aria-label')) btn.setAttribute('aria-label', label);
+    if(label && !btn.title) btn.title = label;
+  });
+}
+
+var busy = false;
+function settle20b(){
+  if(busy) return; busy = true;
+  try{ renderDrafts(); }catch(e){}
+  try{ renderDraftsInFolder(); }catch(e){}
+  try{ seatKits(); }catch(e){}
+  try{ wrapLabels(); }catch(e){}
+  busy = false;
+}
+new MutationObserver(settle20b).observe(document.documentElement, { childList:true, subtree:true });
+setInterval(settle20b, 700);
+document.addEventListener('DOMContentLoaded', settle20b);
+settle20b();
+})();
+</script>
+
 </body>
 <style id="lc-restructure-css">
 /* ═══ CONVERSATION RESTRUCTURE (Shawn, live 2026-12-07 ~20:35–20:37 MST) ═══
@@ -15124,7 +15484,7 @@ function $$(s,r){ return [].slice.call((r||document).querySelectorAll(s)); }
        piece. Cure 2 (state conversion, not resurrection) and
        Cure 3 (no fold on load; the foldbar keeps its promise). */
 
-var SM_STAMP='fix21-20261209T1939Z';
+var SM_STAMP='fix20b-20261209T2029Z';
 window.__SM_BUILD_STAMP = SM_STAMP;
 var STAMP_KEY='smartmail-build-stamp-v1';
 
@@ -16046,7 +16406,7 @@ function mailState(){ try{ return window.__mail ? window.__mail.state() : null; 
    · THE JEWEL IS THE BEGINNING MARKER — composer-only
      scaffolding. It never enters the message data, so it never
      sends and never saves with the words. ═══ */
-window.__SM_FIX13='fix21-20261209T1939Z';
+window.__SM_FIX13='fix20b-20261209T2029Z';
 
 /* ── THE HEADLINE'S HOME — under the recipient line, over the
    writing board. The field already lives in the board (the mail
