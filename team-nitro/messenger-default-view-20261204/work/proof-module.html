@@ -10331,3 +10331,492 @@ else document.addEventListener('DOMContentLoaded', function(){ f9Obs.observe(doc
 })();
 
 </script>
+
+<script id="fix10-js">
+(function(){
+'use strict';
+function $(s,r){ return (r||document).querySelector(s); }
+function $$(s,r){ return [].slice.call((r||document).querySelectorAll(s)); }
+
+/* ═══ FIX10 — THE TRAP CURE (Shawn 2026-12-08 17:38–17:41 MST) ═══
+   What he reported, from his seat: after sending he lands on the sent
+   screen and can not get back into the editor — "I can't even see the
+   interface because I'm stuck on that screen" — and a later screenshot
+   (17:40) shows the OLD page still running in his tab: grey
+   placeholders, a plus row between every board, the plus on the
+   switcher. Two roots, both cured here:
+   (A) A SITTING TAB RUNS A DEAD BUILD FOREVER. The server sends
+       no-store and there is no service worker, yet a tab opened
+       before a publish keeps executing the old bytes — this module
+       carried no version stamp, so nothing ever rescued it. Cure 1
+       (stamp + conversion, pre-boot) and Cure 4 (self-update check).
+   (B) HIS OWN SAVED STATE REBUILDS THE OLD SCREEN. The mail layer
+       restores his draft whole (the pile of boards the old build
+       left) and re-renders his last sent piece on every load — and
+       the fold observer then hides the whole composer behind that
+       piece. Cure 2 (state conversion, not resurrection) and
+       Cure 3 (no fold on load; the foldbar keeps its promise). */
+
+var SM_STAMP='fix10-20261209T0045Z';
+window.__SM_BUILD_STAMP = SM_STAMP;
+var STAMP_KEY='smartmail-build-stamp-v1';
+
+/* ── CURE 1+2 · STAMP & STATE CONVERSION — runs at parse time, BEFORE
+   DOMContentLoaded, hence before the mail layer's buildUI/restoreDraft
+   reads the draft. Same pattern as the book's bake-stamp cure: when
+   the stamp this browser last ran differs from this build's stamp,
+   the old build's state is converted once, never resurrected whole.
+   HIS SPEC for the opening state (2026-12-08 17:41 MST): "All they
+   should have is one board at the top after the headline, where you
+   just start writing your message, a blinker there; then under that,
+   on the far right underneath, a plus button — click it to add
+   another block — or you can just click save, and then click send."
+   So a legacy pile (more than one board, or any chapter/media board)
+   becomes: ONE writing board holding ALL his words in order — and
+   the original pile kept whole as a saved piece in smartmail-saved-v1,
+   standing in the Landed zone where he can open it. No word is lost;
+   formatting of the merged board is plain text, the kept piece holds
+   the original blocks exactly as they were. ── */
+function plainOf(b){
+  var t=(b.text||'').trim();
+  if(t) return t;
+  if(b.html){ var h=String(b.html).replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim(); if(h) return h; }
+  return '';
+}
+function convertLegacyDraft(){
+  var raw=null;
+  try{ raw=localStorage.getItem('smartmail-draft-v1'); }catch(e){}
+  if(!raw) return;
+  var d=null;
+  try{ d=JSON.parse(raw); }catch(e){ return; }
+  if(!d || !Array.isArray(d.blocks)) return;
+  var complex=false, parts=[];
+  d.blocks.forEach(function(b){
+    if(!b) return;
+    if(b.type==='line' || b.type==='headline' || b.type==='subhead'){
+      var t=plainOf(b); if(t) parts.push(t);
+    } else if(b.type==='chapter'){
+      complex=true;
+      if((b.name||'').trim()) parts.push(b.name.trim());
+      if((b.hook||'').trim()) parts.push(b.hook.trim());
+      (b.lines||[]).forEach(function(l){ var lt=plainOf(l); if(lt) parts.push(lt); });
+    } else { complex=true; }
+  });
+  var isPile = d.blocks.length>1 || complex;
+  if(!isPile) return;
+  /* keep the original whole, as a saved piece he can open */
+  try{
+    var list=[]; try{ list=JSON.parse(localStorage.getItem('smartmail-saved-v1')||'[]'); }catch(e){ list=[]; }
+    if(!Array.isArray(list)) list=[];
+    var already=list.some(function(s){ return s && s.__fromDraftConversion; });
+    if(!already){
+      var kept=JSON.parse(JSON.stringify(d));
+      kept.face='smart-mail'; kept.saveKind='vault';
+      kept.headline=kept.headline||''; kept.subheadline=kept.subheadline||'';
+      kept.signature=kept.signature||{name:'',motto:'',tagline:'',links:[]};
+      kept.attachments=kept.attachments||[];
+      kept.ts=kept.ts||Date.now();
+      kept.__fromDraftConversion=true;
+      list.unshift(kept);
+      localStorage.setItem('smartmail-saved-v1', JSON.stringify(list.slice(0,20)));
+    }
+  }catch(e){}
+  d.blocks=[{id:'cv'+Date.now(), type:'line', text:parts.join('\n'), bullet:true, framed:true}];
+  try{ localStorage.setItem('smartmail-draft-v1', JSON.stringify(d)); }catch(e){}
+}
+try{
+  var prevStamp=null;
+  try{ prevStamp=localStorage.getItem(STAMP_KEY); }catch(e){}
+  if(prevStamp!==SM_STAMP){
+    convertLegacyDraft();
+    try{ localStorage.setItem(STAMP_KEY, SM_STAMP); }catch(e){}
+  }
+}catch(e){}
+
+/* ── CURE 3a · NO FOLD ON LOAD — the fold ("after Send, the letter
+   owns the face") belongs to the moment right after a send in THIS
+   session. A board restored from the store at boot must never fold
+   the composer away: on load the composer stands, and the kept/sent
+   piece stands below it in the Landed zone where it belongs. ── */
+var sentThisSession=false;
+document.addEventListener('click', function(e){
+  if(e.target && e.target.closest && (e.target.closest('#mailSendBtn') || e.target.closest('#mailSaveMenu [data-savekind]'))) sentThisSession=true;
+}, true);
+function unfoldIfRestored(){
+  if(sentThisSession) return;
+  var face=document.getElementById('face-mail');
+  if(face && face.classList.contains('lc-mail-folded')) face.classList.remove('lc-mail-folded');
+}
+setInterval(unfoldIfRestored, 250);
+
+/* ── CURE 3b · THE FOLDBAR KEEPS ITS PROMISE — its label says "tap to
+   write another": tapping it delivers a FRESH composer (headline
+   empty, one empty writing board, landed zone cleared), not the
+   sent text back again. Same reset as the Compose-another door. ── */
+function freshComposer(){
+  var face=document.getElementById('face-mail'); if(face) face.classList.remove('lc-mail-folded');
+  var lz=document.getElementById('mailLanded'); if(lz) lz.innerHTML='';
+  try{
+    var st=window.__mail ? window.__mail.state() : null;
+    if(st && window.__mail.uaSetText){
+      st.headline=''; st.subheadline=''; st.blocks.length=0;
+      window.__mail.uaSetText('cvnew'+Date.now(), '');
+    }
+  }catch(e){}
+  var h=document.getElementById('mailHeadline');
+  if(h){ h.value=''; h.dispatchEvent(new Event('input',{bubbles:true})); }
+  var sh=document.getElementById('mailSubhead');
+  if(sh){ sh.textContent=''; sh.dispatchEvent(new Event('input',{bubbles:true})); }
+  var app=document.getElementById('mailApp'); if(app) app.scrollIntoView({behavior:'smooth'});
+  if(h) setTimeout(function(){ h.focus(); }, 350);
+}
+document.addEventListener('click', function(e){
+  if(e.target && e.target.closest && e.target.closest('#lc-mailfoldbar')){
+    sentThisSession=false;
+    setTimeout(freshComposer, 60);
+  }
+}, true);
+
+/* ── CURE 3c · SWITCHER-PLUS GUARD — fix9's plusHome polls on a 1s
+   interval; the boardvoice seat re-parks the plus beside the switcher
+   on its own timers. This guard watches the switcher itself, so the
+   plus is home the moment it lands there, and never stands on the
+   switcher in any state a user can reach. ── */
+function plusGuard(){
+  var bp=document.getElementById('btn-addplus'); if(!bp) return;
+  if(bp.closest && bp.closest('.lc-switch')){
+    var comp=document.getElementById('composer'); if(!comp) return;
+    var row=comp.querySelector('.lc-plusrow');
+    if(!row){ row=document.createElement('div'); row.className='lc-plusrow'; comp.appendChild(row); }
+    row.appendChild(bp);
+  }
+}
+setInterval(plusGuard, 400);
+function watchSwitcher(){
+  var sw=document.querySelector('.lc-switch');
+  if(sw) new MutationObserver(function(){ plusGuard(); }).observe(sw, {childList:true});
+  else setTimeout(watchSwitcher, 600);
+}
+watchSwitcher();
+
+/* ── CURE 4 · SELF-UPDATE — a sitting or cached copy of THIS build
+   checks its own address with no-store; if the served bytes carry a
+   different stamp, this copy is stale and the page hard-navigates
+   (cache-busted) to the fresh build. Once per target stamp per
+   session, so a server that keeps serving the old build can not
+   loop the tab. From this build onward, no tab runs a dead build
+   for longer than the check interval. ── */
+var jumpKey='smartmail-stamp-jumped';
+function stampCheck(){
+  try{
+    if(!window.fetch || location.protocol==='file:') return;
+    var u=new URL(location.href); u.hash=''; u.searchParams.set('_sb', String(Date.now()));
+    fetch(u.toString(), {cache:'no-store', credentials:'same-origin'}).then(function(r){ return r.text(); }).then(function(t){
+      var m=t.match(/SM_STAMP='([^']+)'/);
+      if(!m) return;
+      var fresh=m[1];
+      if(fresh===SM_STAMP) return;
+      var jumped=null;
+      try{ jumped=sessionStorage.getItem(jumpKey); }catch(e){}
+      if(jumped===fresh) return;
+      try{ sessionStorage.setItem(jumpKey, fresh); }catch(e){}
+      var dest=new URL(location.href); dest.searchParams.set('_sb', fresh);
+      location.replace(dest.toString());
+    }).catch(function(){});
+  }catch(e){}
+}
+setTimeout(stampCheck, 4000);
+setInterval(stampCheck, 60000);
+})();
+
+</script>
+
+
+
+
+<style id="fix11-css">
+/* ═══ FIX11 CSS — one board · visible Save · all graphite · elevated
+   + aligned · plus under the last block · the audio pair ═══ */
+/* (1) ONE MESSAGE, ONE BOARD — the pre-laid headline/subhead fields
+   come off the composer face. They remain in the DOM (the layer's
+   state reads them, empty) but they are not a second message part. */
+#mailApp #mailHeadline{display:none!important}
+#mailApp .mail-subhead-onboard{display:none!important}
+/* (4) ONE SYNCED COLUMN — every board, the signature, and the plus
+   row share the board's exact left/right edges. */
+#mailApp .mail-board{box-sizing:border-box}
+#mailApp #mailBlocks .mail-block,
+#mailApp #mailBlocks .mail-chapter,
+#mailApp #mailBlocks .mail-media,
+#mailApp .mail-signature{width:100%;box-sizing:border-box;margin-left:0;margin-right:0}
+/* the writing board is the ELEVATED card — raised, real shadow */
+#mailApp #mailBlocks .mail-block.elevated-card{box-shadow:0 18px 36px rgba(0,0,0,.55),0 4px 10px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.14)}
+/* (2) THE BOARD'S OWN SAVE, VISIBLE — the block bar stands on the
+   board: Save is a real, lit button; Dictate and Play ride with it. */
+#mailApp .mail-blockbar{display:flex!important;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+#mailApp .mail-blockbar [data-act="save"],#mailApp .mail-blockbar [data-act="savechapter"]{
+  background:linear-gradient(180deg,#7a1fd0,#4b00b8)!important;color:#fff!important;
+  border:1.5px solid rgba(190,140,255,.8)!important;border-radius:999px!important;
+  padding:7px 18px!important;font-size:15px!important;cursor:pointer;
+  box-shadow:0 6px 16px rgba(75,0,184,.45),inset 0 1px 0 rgba(255,255,255,.35)}
+#mailApp .mail-ctl{display:flex!important;gap:6px;flex-wrap:wrap;margin-top:8px}
+/* (5) THE PLUS ROW — far right, tight under the last block */
+#mailApp #mailBlocks .mail-plusrow{justify-content:flex-end;margin:6px 0 2px}
+/* (3) ALL GRAPHITE — the signature is a graphite board like every
+   other board: no gold glow, no floating gold block. */
+#mailApp .mail-signature,#mailLanded .mail-signature{
+  background:linear-gradient(145deg,#17181c 0%,#0d0e11 55%,#060708 100%)!important;
+  border:1.5px solid rgba(255,255,255,.20)!important;border-radius:16px!important;
+  box-shadow:0 14px 28px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.12)!important;color:#fff!important}
+#mailApp .mail-signature::before,#mailLanded .mail-sig-name::after{display:none!important}
+#mailApp .mail-sig-motto,#mailLanded .mail-sig-motto{color:rgba(255,255,255,.85)!important}
+#mailApp .mail-sig-id,#mailLanded .mail-sig-id{color:rgba(255,255,255,.55)!important}
+#mailApp .sig-add{border-color:rgba(255,255,255,.4)!important;color:#fff!important}
+/* (6) THE AUDIO PAIR — 1/3 player + 2/3 companion, one aligned block;
+   on narrow screens the pair stacks in the same column. */
+.f11-pair{display:flex;gap:14px;align-items:stretch;width:100%;box-sizing:border-box}
+.f11-third{flex:0 0 33.333%;min-width:0}
+.f11-twothirds{flex:1 1 auto;min-width:0;display:flex}
+.f11-companion{flex:1;background:linear-gradient(145deg,#17181c,#0b0c0f);border:1.5px solid rgba(255,255,255,.16);
+  border-radius:14px;padding:14px 16px;color:#fff;font-size:16.5px;outline:none;min-height:64px;box-sizing:border-box}
+.f11-companion:empty::before{content:attr(data-ph);color:rgba(255,255,255,.45)}
+@media (max-width:640px){ .f11-pair{flex-direction:column} .f11-third{flex:0 0 auto} }
+
+</style>
+<script id="fix11-js">
+(function(){
+'use strict';
+function $(s,r){ return (r||document).querySelector(s); }
+function $$(s,r){ return [].slice.call((r||document).querySelectorAll(s)); }
+/* ═══ FIX11 — ONE BOARD · SAVE→PLUS→SEND · ALL GRAPHITE · ELEVATED +
+   ALIGNED · PLUS UNDER THE LAST BLOCK · AUDIO = POWERCast PAIR ═══
+   Shawn 2026-12-08 17:44–17:54 MST. Layered over fix10 as a seam:
+   (1) the separate headline/subhead fields come OFF the opening
+   composer — one graphite board is the message; a headline is a
+   block you add behind the plus, never a pre-laid second part.
+   (2) Every board carries a VISIBLE Save (the layer's own Save-block
+   button, surfaced) — write → Save → plus → Save → Send.
+   (3) The signature joins the graphite family — no gold glow block.
+   (4) The writing board is the ELEVATED card, edges flush with every
+   other board in one synced column.
+   (5) Exactly ONE plus stands, far-right, directly under the LAST
+   content block — the signature is not a block and never anchors it.
+   (6) An audio block is a PAIR: one-third the real PowerCast player
+   (.lc-pc deck, the module's own pcPlayerHTML) + two-thirds a
+   companion board saying what the audio is about, editable, saved
+   with the block, carried into the sent piece. */
+window.__SM_FIX11='fix11-20261209T0115Z';
+
+function mailState(){ try{ return window.__mail ? window.__mail.state() : null; }catch(e){ return null; } }
+function kickAutosave(){ var h=document.getElementById('mailHeadline'); if(h) h.dispatchEvent(new Event('input',{bubbles:true})); }
+
+/* ── (5) ONE PLUS, UNDER THE LAST BLOCK ── */
+function settlePlus(){
+  var rows=$$('#mailBlocks .mail-plusrow');
+  rows.forEach(function(r,i){ r.style.display = (i===rows.length-1) ? 'flex' : 'none'; });
+}
+/* ── (6a) THE POWERCast DECK — the module's own pcPlayerHTML markup,
+   harvested verbatim (the boardvoice closure never exported it, so
+   mail blocks could not seat the real deck; this seam carries the
+   same deck + its transport wiring for mail's audio blocks). ── */
+var PC_PLAY='&#9654;', PC_PAUSE='&#10074;&#10074;';
+function pcHTML(src){
+  return '<div class="lc-pc"><div class="pm-side">'+
+  '<div class="orb-wrap"><canvas class="pc-voice"></canvas></div>'+
+  '<div class="deck-ctl">'+
+  '<button type="button" class="hbtn" data-pc="prev" aria-label="Previous">&#9198;</button>'+
+  '<button type="button" class="hbtn" data-pc="back" aria-label="Back 15 seconds">&#8630;<small>15</small></button>'+
+  '<button type="button" class="hero-play" data-pc="play" aria-label="Play or pause">'+PC_PLAY+'</button>'+
+  '<button type="button" class="hbtn" data-pc="fwd" aria-label="Forward 30 seconds"><small>30</small>&#8631;</button>'+
+  '<button type="button" class="hbtn" data-pc="next" aria-label="Next">&#9197;</button></div>'+
+  '<div class="deck-seekrow"><span class="pc-tcur">0:00</span><div class="hero-seek" data-pc="seek"><div class="hero-seek-fill"></div></div><span class="pc-tdur">0:00</span></div>'+
+  '</div><audio class="pc-audio" preload="metadata" src="'+(src||'')+'"></audio></div>';
+}
+function pcFmt(s){ if(!isFinite(s)) return '0:00'; s=Math.max(0,Math.round(s)); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2); }
+function wirePCDeck(pc){
+  if(!pc || pc.dataset.f11wired) return; pc.dataset.f11wired='1';
+  var au=pc.querySelector('.pc-audio'); if(!au) return;
+  var play=pc.querySelector('[data-pc="play"]'), fill=pc.querySelector('.hero-seek-fill'),
+      tcur=pc.querySelector('.pc-tcur'), tdur=pc.querySelector('.pc-tdur'), seek=pc.querySelector('[data-pc="seek"]');
+  var cv=pc.querySelector('.pc-voice'), cx=cv ? cv.getContext('2d') : null, amp=.12, t0=Date.now();
+  function draw(){
+    if(!cx || !cv.isConnected) return;
+    var w=cv.width=cv.clientWidth*2||240, h=cv.height=cv.clientHeight*2||240;
+    cx.clearRect(0,0,w,h);
+    var t=(Date.now()-t0)/1000, target=au.paused?.12:1; amp+= (target-amp)*.05;
+    for(var ri=0;ri<3;ri++){
+      cx.beginPath();
+      var R=Math.min(w,h)*.30*(1+ri*.22);
+      for(var k=0;k<=90;k++){ var a=k/90*Math.PI*2; var wob=Math.sin(a*3+t*(1.6+ri*.4))*.5+Math.sin(a*7-t*1.1)*.3;
+        var rad=R*(1+wob*amp*.10); var px=w/2+Math.cos(a)*rad, py=h/2+Math.sin(a)*rad;
+        if(k===0) cx.moveTo(px,py); else cx.lineTo(px,py); }
+      cx.closePath();
+      cx.strokeStyle='rgba(150,110,255,'+(.55-ri*.13)+')'; cx.lineWidth=2.4; cx.stroke();
+    }
+    var cg=cx.createRadialGradient(w/2,h/2,0,w/2,h/2,R*.9);
+    cg.addColorStop(0,'rgba(255,255,255,'+(.25+.55*amp)+')'); cg.addColorStop(1,'rgba(255,255,255,0)');
+    cx.fillStyle=cg; cx.beginPath(); cx.arc(w/2,h/2,R*.9,0,6.3); cx.fill();
+    requestAnimationFrame(draw);
+  }
+  if(cx) requestAnimationFrame(draw);
+  au.addEventListener('play', function(){ play.innerHTML=PC_PAUSE; });
+  au.addEventListener('pause', function(){ play.innerHTML=PC_PLAY; });
+  au.addEventListener('ended', function(){ play.innerHTML=PC_PLAY; });
+  au.addEventListener('loadedmetadata', function(){ if(isFinite(au.duration)) tdur.textContent=pcFmt(au.duration); });
+  au.addEventListener('timeupdate', function(){ if(au.duration && fill) fill.style.width=(au.currentTime/au.duration*100)+'%'; if(tcur) tcur.textContent=pcFmt(au.currentTime); });
+  play.addEventListener('click', function(e){ e.stopPropagation(); if(au.paused) au.play().catch(function(){}); else au.pause(); });
+  pc.querySelector('[data-pc="back"]').addEventListener('click', function(e){ e.stopPropagation(); au.currentTime=Math.max(0,au.currentTime-15); });
+  pc.querySelector('[data-pc="fwd"]').addEventListener('click', function(e){ e.stopPropagation(); au.currentTime=Math.min(au.duration||1e9, au.currentTime+30); });
+  seek.addEventListener('click', function(e){ e.stopPropagation(); if(!au.duration) return; var r=seek.getBoundingClientRect(); au.currentTime=((e.clientX-r.left)/r.width)*au.duration; });
+  pc.querySelector('[data-pc="prev"]').addEventListener('click', function(e){ e.stopPropagation(); au.currentTime=0; });
+  pc.querySelector('[data-pc="next"]').addEventListener('click', function(e){ e.stopPropagation(); au.currentTime=0; });
+}
+
+/* ── (6) THE AUDIO PAIR ── */
+function syncPCAudio(pair, blockEl){
+  var f7=blockEl.querySelector('.f7-player audio');
+  var pc=pair.querySelector('.lc-pc .pc-audio');
+  if(f7 && pc){
+    var fs=f7.getAttribute('src')||'', ps=pc.getAttribute('src')||'';
+    if(fs && fs!==ps){ pc.setAttribute('src', fs); }
+  }
+}
+function transformAudioBlock(blockEl, landed){
+  if(!blockEl || blockEl.querySelector('.f11-pair')) { if(blockEl) { var p0=blockEl.querySelector('.f11-pair'); if(p0) syncPCAudio(p0, blockEl); } return; }
+  var f7=blockEl.querySelector('.f7-player'); if(!f7) return;
+  var id=blockEl.getAttribute('data-block');
+  var src=''; var fa=f7.querySelector('audio'); if(fa) src=fa.getAttribute('src')||'';
+  var pair=document.createElement('div'); pair.className='f11-pair';
+  var left=document.createElement('div'); left.className='f11-third';
+  left.innerHTML=pcHTML(src);
+  var right=document.createElement('div'); right.className='f11-twothirds';
+  var comp=document.createElement('div'); comp.className='f11-companion';
+  comp.setAttribute('data-ph','What this audio is about…');
+  var ctext='';
+  if(landed){
+    try{ var sv=window.__mailSaved; if(sv){ var lb=(sv.blocks||[]).filter(function(x){ return x.type==='audio'; }); var idx=$$('#mailLanded .mail-audio-block').indexOf(blockEl); if(lb[idx]) ctext=lb[idx].companion||''; } }catch(e){}
+    comp.textContent=ctext;
+  } else {
+    var st=mailState(); var b=st && id ? st.blocks.find(function(x){ return x.id===id; }) : null;
+    ctext=(b && b.companion)||'';
+    comp.contentEditable='true';
+    comp.textContent=ctext;
+    comp.addEventListener('input', function(){
+      var st2=mailState(); if(!st2) return;
+      var b2=st2.blocks.find(function(x){ return x.id===id; });
+      if(b2){ b2.companion=comp.textContent.trim(); kickAutosave(); }
+    });
+  }
+  right.appendChild(comp);
+  pair.appendChild(left); pair.appendChild(right);
+  f7.style.display='none';
+  blockEl.insertBefore(pair, blockEl.firstChild);
+  wirePCDeck(pair.querySelector('.lc-pc'));
+  syncPCAudio(pair, blockEl);
+}
+function transformAllAudio(){
+  $$('#mailBlocks .mail-audio-block').forEach(function(el){ transformAudioBlock(el, false); });
+  $$('#mailLanded .mail-audio-block').forEach(function(el){ transformAudioBlock(el, true); });
+}
+/* ── DEAD PANEL DOORS, CURED — fix8 replaced the plus menus'
+   innerHTML, deleting the layer's [data-padd] door buttons that
+   fix7's panel rows (Add a line / Add a chapter) and the boardvoice
+   arrangement step (Add before / after / Replace) click through.
+   Those rows have been dead ever since — Shawn: "Any I've tested
+   right now, they don't [work]." These handlers seat the blocks
+   directly through the mail layer's own insert door. ── */
+var f11MailCtx=null;
+document.addEventListener('click', function(e){
+  var pb=e.target && e.target.closest ? e.target.closest('#mailBlocks .mail-plusbtn') : null;
+  if(!pb) return;
+  var idx=parseInt(pb.getAttribute('data-plus')||'0',10);
+  var row=pb.closest('.mail-plusrow'); var prev=null;
+  if(row){ var n=row.previousElementSibling; while(n && !n.hasAttribute('data-block')) n=n.previousElementSibling; prev=n; }
+  f11MailCtx={ insert: idx, anchorId: prev ? prev.getAttribute('data-block') : null };
+}, true);
+function f11InsertAt(pos, block){
+  if(!window.__mail || !window.__mail.uaPushMedia) return;
+  var st=mailState(); if(st){ if(pos<0) pos=0; if(pos>st.blocks.length) pos=st.blocks.length; }
+  window.__mailPendingInsert=pos;
+  window.__mail.uaPushMedia(block);
+}
+function f11AnchorIdx(st){
+  if(!st) return -1;
+  if(f11MailCtx && f11MailCtx.anchorId){
+    var i=st.blocks.findIndex(function(x){ return x.id===f11MailCtx.anchorId; });
+    if(i>-1) return i;
+  }
+  return st.blocks.length-1;
+}
+function f11ClosePanel(){ var c=document.querySelector('.lc-add-card [data-pact="close"]'); if(c) c.click(); }
+document.addEventListener('click', function(e){
+  var b=e.target && e.target.closest ? e.target.closest('[data-pact]') : null; if(!b) return;
+  var pact=b.getAttribute('data-pact');
+  var st=mailState(); if(!st) return;
+  if(pact==='lc-addline' || pact==='lc-addchapter'){
+    /* capture-phase stop: fix7's panelClick ALSO tries these rows
+       through the (sometimes briefly restored) [data-padd] doors —
+       both firing seats the block twice. This door is the one. */
+    e.stopPropagation(); e.preventDefault();
+    var pos=(typeof window.__mailPendingInsert==='number') ? window.__mailPendingInsert : st.blocks.length;
+    f11ClosePanel();
+    if(pact==='lc-addline'){
+      var id='f11l'+Date.now();
+      f11InsertAt(pos, { id:id, type:'line', text:'', bullet:true, framed:true });
+      setTimeout(function(){ var el=document.querySelector('[data-text="'+id+'"]'); if(el){ el.scrollIntoView({block:'center'}); el.focus(); } }, 260);
+    } else {
+      f11InsertAt(pos, { id:'f11c'+Date.now(), type:'chapter', name:'', hook:'', open:true, framed:true, lines:[{text:''},{text:''},{text:''}] });
+      setTimeout(function(){ var nm=document.querySelector('#mailBlocks .mail-chapter:last-of-type .mail-chapter-name'); if(nm){ nm.scrollIntoView({block:'center'}); } }, 260);
+    }
+    return;
+  }
+  if(pact.indexOf('ar-')===0 && f11MailCtx){
+    /* the arrangement step, for mail: seat a fresh line board
+       before / after / in place of the anchor block. */
+    e.stopPropagation(); e.preventDefault();
+    var ai=f11AnchorIdx(st);
+    var pos2 = (window.__f11ArrangePos==='before') ? ai : (window.__f11ArrangePos==='replace') ? ai : ai+1;
+    if(window.__f11ArrangePos==='replace' && ai>-1){
+      var anchorEl=document.querySelector('#mailBlocks [data-block="'+st.blocks[ai].id+'"]');
+      var rm=anchorEl ? anchorEl.querySelector('[data-act="remove"]') : null;
+      if(rm) rm.click();
+    }
+    f11ClosePanel();
+    var id2='f11l'+Date.now();
+    f11InsertAt(pos2, { id:id2, type:'line', text:'', bullet:true, framed:true });
+    setTimeout(function(){ var el2=document.querySelector('[data-text="'+id2+'"]'); if(el2){ el2.scrollIntoView({block:'center'}); el2.focus(); } }, 260);
+    f11MailCtx=null; window.__f11ArrangePos=null;
+    return;
+  }
+  if(pact==='bd-before' || pact==='bd-after' || pact==='bd-replace'){
+    window.__f11ArrangePos=pact.slice(3);
+  }
+}, true);
+
+/* ── SUBHEAD DOOR — with the pre-laid subhead field off the face,
+   the older doors try to focus that hidden field when it is empty
+   and seat nothing. This door seats a real subhead BLOCK instead,
+   like the headline door. ── */
+document.addEventListener('click', function(e){
+  var b=e.target && e.target.closest ? (e.target.closest('[data-f8act="subhead"]') || e.target.closest('[data-pact="m-subhead"]')) : null;
+  if(!b) return;
+  e.stopPropagation(); e.preventDefault();
+  var menu=b.closest('.mail-plusmenu'); if(menu) menu.hidden=true;
+  var close=document.querySelector('.lc-add-card [data-pact="close"]'); if(close) close.click();
+  if(!window.__mail || !window.__mail.uaPushMedia) return;
+  var at=b.getAttribute('data-at');
+  if(at!=null) window.__mailPendingInsert=parseInt(at,10);
+  var id='f11s'+Date.now();
+  window.__mail.uaPushMedia({ id:id, type:'subhead', text:'', framed:true });
+  setTimeout(function(){ var el=document.querySelector('[data-text="'+id+'"]'); if(el){ el.scrollIntoView({block:'center'}); el.focus(); } }, 260);
+}, true);
+
+function settle(){
+  settlePlus();
+  transformAllAudio();
+}
+setInterval(settle, 700);
+document.addEventListener('DOMContentLoaded', function(){ setTimeout(settle, 400); });
+})();
+
+</script>
