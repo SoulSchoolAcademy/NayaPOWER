@@ -6013,7 +6013,7 @@ function $$(s,r){ return [].slice.call((r||document).querySelectorAll(s)); }
        companionParts (+ companion text, back-compatible); the
        Text / Image tools switch that side between the text board
        and a chosen image (block.sideMode / block.sideImg). ═══ */
-window.__SM_FIX15='fix16-20261209T0405Z';
+window.__SM_FIX15='fix17-20261209T0442Z';
 
 function mailState(){ try{ return window.__mail ? window.__mail.state() : null; }catch(e){ return null; } }
 function kickAutosave(){ var h=document.getElementById('mailHeadline'); if(h) h.dispatchEvent(new Event('input',{bubbles:true})); }
@@ -6358,7 +6358,7 @@ function $$(s,r){ return [].slice.call((r||document).querySelectorAll(s)); }
        four arrangement boards (Thirds · Two-Thirds Left ·
        Two-Thirds Right · Full Board) carry the arrangement
        toggle, on the seated board; no other board carries one. ═══ */
-window.__SM_FIX16='fix16-20261209T0405Z';
+window.__SM_FIX16='fix17-20261209T0442Z';
 
 function mailState(){ try{ return window.__mail ? window.__mail.state() : null; }catch(e){ return null; } }
 function kickAutosave(){ var h=document.getElementById('mailHeadline'); if(h) h.dispatchEvent(new Event('input',{bubbles:true})); }
@@ -6942,6 +6942,286 @@ function settle16(){
 }
 setInterval(settle16, 600);
 document.addEventListener('DOMContentLoaded', function(){ setTimeout(settle16, 500); });
+})();
+
+</script>
+<!-- FIX17 -->
+<style id="f17css">
+/* ═══ FIX17 CSS — Shawn's correction on fix16, live on the call
+   (2026-12-08 ~21:36–21:38 MST):
+   (1) the featured Add Smart Block door fix16 stood in the
+       composer NEVER PAINTS — fix17.js keeps the node only as the
+       panel's door handle and takes it out of the composer; this
+       rule is the guarantee for the instant between fix16's
+       settle standing it up and fix17's settle taking it down;
+   (2) a line's end-X — the delete affordance for the companion
+       board's parts and the chapter board's lines: a small house
+       circle in Delete's own red rim, standing at the line's end.
+   The menu row itself needs no CSS of its own — it is a plain
+   .clone-row, the same component as every other row. ═══ */
+
+/* ── (1) THE FEATURED DOOR NEVER STANDS ── */
+#f16AddSB{display:none!important}
+
+/* ── (2) THE END-X — one small circle, Delete's red ── */
+.f17-x{position:absolute;z-index:6;width:28px;height:28px;border-radius:50%;
+  border:1.5px solid #c62828;padding:0;cursor:pointer;color:#fff;
+  font-family:Marcellus,serif;font-size:16px;line-height:1;display:grid;place-items:center;
+  background:linear-gradient(180deg,#17181d,#060708);
+  box-shadow:0 6px 14px rgba(0,0,0,.5),0 0 10px rgba(198,40,40,.4),inset 0 1px 0 rgba(255,255,255,.25);
+  transition:transform .15s ease,box-shadow .15s ease}
+.f17-x:active{box-shadow:0 3px 8px rgba(0,0,0,.5),0 0 14px rgba(198,40,40,.6),inset 0 1px 0 rgba(255,255,255,.25)}
+
+/* the companion board's parts — room at the end of the line,
+   the X centred on the line */
+#mailBlocks .f15-part{position:relative;padding-right:36px}
+.f17-partx{right:2px;top:50%;transform:translateY(-50%)}
+.f17-partx:hover{transform:translateY(-50%) scale(1.08)}
+.f17-partx:active{transform:translateY(-50%) scale(.94)}
+
+/* the chapter board's lines — the line is wrapped so its X
+   stands outside the citizen's words, at the line's end */
+.f17-chwrap{position:relative;width:100%}
+#mailBlocks .f17-chwrap .f16-ch-line{padding-right:42px}
+.f17-chx{right:7px;top:50%;transform:translateY(-50%)}
+.f17-chx:hover{transform:translateY(-50%) scale(1.08)}
+.f17-chx:active{transform:translateY(-50%) scale(.94)}
+
+/* ── (3) STEER 3 — SAVE PINNED IN THE CORNER, ITS MENU FLOATS ──
+   Diagnosis (measured on the fix16 bytes): the LC refine sheet
+   sets .mail-dd-menu{position:relative}, overriding the base
+   sheet's position:absolute — so the Save menu lays out IN FLOW
+   inside the sendbar. Opening it stretches the Save button's
+   .mail-dd wrapper to the menu's 220px, the wrapping flex sendbar
+   drops the button onto a new row, and the bottom panel inflates
+   (measured 144px → 460px tall, the button jumping from
+   (210,402) to (66,456)); picking a destination hides the menu
+   and everything snaps back up — the jump Shawn saw.
+   The cure, his shape ("put save in the corner"): the Save
+   control leaves the flow entirely — pinned to the top-right
+   corner of its panel, the panel's content keeping 118px clear
+   of that corner — and the menu floats beneath it again.
+   Nothing in the save path can move the button by a pixel, and
+   the button moves nothing else. (The !important is load-
+   bearing: fix7's sheet pins the sendbar position:static
+   !important — measured in the live cascade — so the corner
+   anchor needs the same weight to hold — and the board's id
+   in the selector, because the module's own sheets land after
+   this seam in the cascade, so order alone cannot be trusted;
+   measured again after the change: the bar computes relative
+   and the Save control's offsetParent is the bar itself.
+   Last detail: a sendfix rule flips sendbar menus upward
+   (bottom:calc(100% + 8px)); with the base sheet's downward
+   top also standing, the menu stretched between them and
+   squashed to 18px tall — the menu rule below clears bottom
+   so it hangs downward at full height, as the base sheet
+   designed it.) */
+.lc-app #mailBoard .mail-sendbar{position:relative!important;padding-right:118px!important}
+.lc-app .mail-sendbar .mail-dd:has(> #mailSaveBtn){position:absolute;top:8px;right:8px;z-index:70;margin:0}
+.lc-app #mailSaveMenu{position:absolute!important;top:calc(100% + 8px);bottom:auto!important;right:0;left:auto;z-index:80}
+
+</style>
+<script id="f17js">
+(function(){
+'use strict';
+function $(s,r){ return (r||document).querySelector(s); }
+function $$(s,r){ return [].slice.call((r||document).querySelectorAll(s)); }
+/* ═══ FIX17 — Shawn's correction on fix16, live on the call
+   (2026-12-08 ~21:36–21:38 MST), layered as a seam over fix16,
+   preserving every fix14 + fix15 + fix16 proof:
+   (1) ADD SMART BLOCK IS A ROW IN THE PLUS MENU, NOT A FEATURED
+       SECTION. "I said a smart block — you added a whole section,
+       like this big featured [thing], which looks beautiful and
+       all, but a smart block should be in the same plus menu,
+       just called [that], and you can have the same button, just
+       smaller." The full-width door fix16 stood in the composer
+       (before the signature) comes OUT; in its place, one
+       ordinary .clone-row named "Add Smart Block" sits in the
+       composer's plus menu in the media group, immediately after
+       Add audio (his placement, named on the same call), in the
+       same button component and size family as its neighbours.
+       Tapping it opens THE SAME "Add a board" panel fix16 built
+       — nothing about the panel, the boards or the seating
+       changes.
+   (2) EVERY LINE CARRIES ITS OWN END-X. His live case, in the
+       two-thirds companion board: he added lines with Add a line
+       and there was NO way to remove one — "there's no X… I got
+       a whole bunch of them and now I can't get rid of them."
+       Every part in the companion board (lines and blocks alike)
+       and every line in a chapter board's cell now carries a
+       delete X at its end; tapping it removes ONLY that line —
+       the board, its other lines and their words are untouched.
+       The house law: every board and line is removable by its
+       owner. ═══ */
+window.__SM_FIX17='fix17-20261209T0442Z';
+
+function mailState(){ try{ return window.__mail ? window.__mail.state() : null; }catch(e){ return null; } }
+function kickAutosave(){ var h=document.getElementById('mailHeadline'); if(h) h.dispatchEvent(new Event('input',{bubbles:true})); }
+
+/* ── (1a) THE FEATURED DOOR COMES OUT ──
+   fix16's settle stands the door up again whenever it is
+   missing, so this seam does not fight the recreation: the
+   newest node is kept OFF-DOM as the panel's door handle — its
+   own click listener (fix16's openSbPanel) is the one true
+   door into the panel — and taken out of the composer the
+   moment it appears (a MutationObserver, so it never paints;
+   the f17 CSS guard covers any remaining instant). */
+var sbHandle=null;
+function stripDoor(){
+  var b=document.getElementById('f16AddSB');
+  if(b){ sbHandle=b; b.remove(); }
+}
+var doorObs=null;
+function watchDoor(){
+  var board=document.getElementById('mailBoard');
+  if(!board || doorObs) return;
+  doorObs=new MutationObserver(stripDoor);
+  doorObs.observe(board, { childList:true, subtree:true });
+}
+function openSbPanel17(){
+  var p=document.getElementById('f16Panel');
+  if(p){ p.hidden=false; return; }
+  if(sbHandle){ sbHandle.click(); return; }
+  /* the door has not been stood up yet — wait for it briefly */
+  var tries=0;
+  var iv=setInterval(function(){
+    tries++;
+    var pp=document.getElementById('f16Panel');
+    if(pp){ pp.hidden=false; clearInterval(iv); return; }
+    if(sbHandle){ sbHandle.click(); clearInterval(iv); return; }
+    if(tries>24) clearInterval(iv);
+  }, 150);
+}
+
+/* ── (1b) THE ROW IN THE PLUS MENU ──
+   A plain clone-row in the media group, immediately after
+   Add audio, before the media|arrange separator — carrying
+   the purple fix16 itself gave the door (the seated board's
+   own rim colour). fix15's dressMenu may drop its separator
+   after the audio row before or after this row lands; the
+   settle re-seats the row directly after Add audio either
+   way, so the separator always ends up below it. */
+var SB_COLOR='#8e24aa';
+var SB_GLYPH='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 4v16"/></svg>';
+function dressSbRow(){
+  var m=document.getElementById('f13Menu'); if(!m) return;
+  var audio=m.querySelector('[data-f13="audio"]'); if(!audio) return;
+  var row=m.querySelector('[data-f17="smartblock"]');
+  if(!row){
+    row=document.createElement('button');
+    row.type='button'; row.className='clone-row';
+    row.setAttribute('data-f17','smartblock');
+    row.setAttribute('data-f15group','media');
+    row.style.setProperty('--c', SB_COLOR);
+    row.style.setProperty('--cg', SB_COLOR+'8c');
+    row.innerHTML='<span class="ball"><span class="marbleflow"></span>'+SB_GLYPH+'</span><span class="lbl">Add Smart Block</span>';
+    audio.insertAdjacentElement('afterend', row);
+  } else if(row.previousElementSibling!==audio){
+    audio.insertAdjacentElement('afterend', row);
+  }
+}
+document.addEventListener('click', function(e){
+  var row=e.target && e.target.closest ? e.target.closest('#f13Menu [data-f17="smartblock"]') : null;
+  if(!row) return;
+  var m=document.getElementById('f13Menu'); if(m) m.hidden=true;
+  openSbPanel17();
+});
+
+/* ── (2a) THE COMPANION BOARD'S PARTS — an X at the end of
+   every line and every block. The X is a sibling of the words
+   (never inside the contenteditable), so no saved text can
+   ever swallow it. Deleting re-reads the surviving parts from
+   the board itself — the same read fix15/fix16 sync from. ── */
+function syncComp17(blockEl){
+  var pair=blockEl.querySelector('.f11-pair'); if(!pair) return;
+  var id=blockEl.getAttribute('data-block');
+  var st=mailState(); if(!st || !id) return;
+  var rec=st.blocks.find(function(x){ return x.id===id; }); if(!rec) return;
+  var parts=$$('.f15-part', pair).map(function(w){
+    var t=w.querySelector('.f15-ptext');
+    return { t: w.getAttribute('data-f15part')||'line', text: t ? t.textContent.trim() : '' };
+  });
+  rec.companionParts=parts;
+  rec.companion=parts.map(function(p){ return p.text; }).filter(Boolean).join('\n');
+  kickAutosave();
+}
+function dressParts(){
+  $$('#mailBlocks .f15-part').forEach(function(part){
+    if(part.querySelector('.f17-partx')) return;
+    var x=document.createElement('button');
+    x.type='button'; x.className='f17-x f17-partx';
+    x.setAttribute('aria-label','Remove this line');
+    x.innerHTML='&times;';
+    part.appendChild(x);
+  });
+}
+
+/* ── (2b) THE CHAPTER BOARD'S LINES — the same law. Each line
+   is wrapped (the X stands outside the citizen's words), and
+   a delete re-reads the surviving lines in order and
+   renumbers their data-f16ch doors, so fix16's own input
+   listener keeps writing the right slots afterwards. ── */
+function dressChLines(){
+  $$('#mailBlocks .f16-ch-line').forEach(function(line){
+    var parent=line.parentElement;
+    if(!parent || parent.classList.contains('f17-chwrap')) return;
+    var wrap=document.createElement('div'); wrap.className='f17-chwrap';
+    parent.insertBefore(wrap, line);
+    wrap.appendChild(line);
+    var x=document.createElement('button');
+    x.type='button'; x.className='f17-x f17-chx';
+    x.setAttribute('aria-label','Remove this line');
+    x.innerHTML='&times;';
+    wrap.appendChild(x);
+  });
+}
+function deleteChLine(x){
+  var wrap=x.closest('.f17-chwrap'); if(!wrap) return;
+  var cellEl=x.closest('.f16-cell'); if(!cellEl) return;
+  var boardEl=x.closest('[data-f16board]'); if(!boardEl) return;
+  var st=mailState(); if(!st) return;
+  var rec=st.blocks.find(function(b){ return b.id===boardEl.getAttribute('data-f16board') && b.type==='smartblock'; });
+  if(!rec) return;
+  var cell=rec.cells[+cellEl.getAttribute('data-ci')];
+  if(!cell || cell.kind!=='chapter') return;
+  var lines=$$('.f16-ch-line', cellEl);
+  var idx=lines.indexOf(wrap.querySelector('.f16-ch-line'));
+  if(idx<0) return;
+  var texts=lines.map(function(l){ return l.textContent; });
+  texts.splice(idx,1);
+  cell.lines=texts;
+  wrap.remove();
+  $$('.f16-ch-line', cellEl).forEach(function(l, i){ l.setAttribute('data-f16ch','line:'+i); });
+  kickAutosave();
+}
+
+/* one capture door for both X kinds — taken in capture so the
+   tap never lands in the words first */
+document.addEventListener('click', function(e){
+  var t=e.target;
+  if(!(t && t.closest)) return;
+  var px=t.closest('.f17-partx');
+  if(px){
+    e.preventDefault(); e.stopPropagation();
+    var part=px.closest('.f15-part'); if(!part) return;
+    var blockEl=px.closest('[data-block]');
+    part.remove();
+    if(blockEl) syncComp17(blockEl);
+    return;
+  }
+  var cx=t.closest('.f17-chx');
+  if(cx){ e.preventDefault(); e.stopPropagation(); deleteChLine(cx); }
+}, true);
+
+function settle17(){
+  watchDoor();
+  stripDoor();
+  dressSbRow();
+  dressParts();
+  dressChLines();
+}
+setInterval(settle17, 500);
+document.addEventListener('DOMContentLoaded', function(){ setTimeout(settle17, 400); });
 })();
 
 </script>
@@ -11815,7 +12095,7 @@ function $$(s,r){ return [].slice.call((r||document).querySelectorAll(s)); }
        piece. Cure 2 (state conversion, not resurrection) and
        Cure 3 (no fold on load; the foldbar keeps its promise). */
 
-var SM_STAMP='fix16-20261209T0405Z';
+var SM_STAMP='fix17-20261209T0442Z';
 window.__SM_BUILD_STAMP = SM_STAMP;
 var STAMP_KEY='smartmail-build-stamp-v1';
 
@@ -12737,7 +13017,7 @@ function mailState(){ try{ return window.__mail ? window.__mail.state() : null; 
    · THE JEWEL IS THE BEGINNING MARKER — composer-only
      scaffolding. It never enters the message data, so it never
      sends and never saves with the words. ═══ */
-window.__SM_FIX13='fix16-20261209T0405Z';
+window.__SM_FIX13='fix17-20261209T0442Z';
 
 /* ── THE HEADLINE'S HOME — under the recipient line, over the
    writing board. The field already lives in the board (the mail
