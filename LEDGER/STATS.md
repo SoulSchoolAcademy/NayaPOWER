@@ -1,11 +1,11 @@
 # Smart Stats — Team Naya
 
-_Last updated: 2026-12-09 14:11 UTC_
+_Last updated: 2026-12-09 15:02 UTC_
 
 ## Actions: verified, not claimed
 
-- **Total scored actions:** 11783
-- ✅ Verified (8+): 11221
+- **Total scored actions:** 11788
+- ✅ Verified (8+): 11226
 - 🟡 Partial (5–7): 551
 - 🟠 Weak (<5): 4
 - 🚨 Phantom (claimed, never existed): 7
@@ -16,15 +16,15 @@ _Last updated: 2026-12-09 14:11 UTC_
 | Team | Agent | Actions | Avg score | Best |
 |------|-------|---------|-----------|------|
 | Team 1 | Naya Verity | 725 | 9.1 | 9.6 |
-| Team 2 | Naya Sage | 717 | 8.9 | 9.5 |
-| Team 3 | Naya Judge | 683 | 9.0 | 10 |
+| Team 2 | Naya Sage | 718 | 8.9 | 9.5 |
+| Team 3 | Naya Judge | 684 | 9.0 | 10 |
 | Team 4 | Naya Mason | 649 | 9.1 | 9.6 |
 | Team 5 | Naya Seeker | 814 | 9.0 | 9.6 |
 | Team 6 | Naya Heir | 469 | 9.0 | 9.6 |
 | Team 7 | Naya Conductor | 615 | 9.0 | 10 |
 | Team 8 | Naya Sentinel | 658 | 9.0 | 9.5 |
 | Team 9 | Naya Smith | 791 | 9.0 | 9.5 |
-| Team 10 | Naya Librarian | 1106 | 9.1 | 9.7 |
+| Team 10 | Naya Librarian | 1107 | 9.1 | 9.7 |
 | Team 11 | Naya Heart | 756 | 9.1 | 9.6 |
 | Team 12 | Naya Herald | 604 | 9.1 | 9.5 |
 
@@ -106,7 +106,7 @@ _Last updated: 2026-12-09 14:11 UTC_
 - **gate-stall-20261016-1008:** 4 actions, avg 9.1/10
 - **gate-stall-20261016-1013:** 3 actions, avg 8.8/10
 - **gate-stall-20261016-1027:** 2 actions, avg 8.8/10
-- **gap-gap-gate-stall-20261016-1013:** 2 actions, avg 9.2/10
+- **gap-gap-gate-stall-20261016-1013:** 3 actions, avg 9.2/10
 - **gate-stall-20261016-0332:** 2 actions, avg 8.8/10
 - **gate-stall-20261016-1037:** 3 actions, avg 8.8/10
 - **20261016-1100:** 1 actions, avg 8.5/10
@@ -1527,6 +1527,7 @@ _Last updated: 2026-12-09 14:11 UTC_
 - **gate-stall-20261209-1133:** 1 actions, avg 9.0/10
 - **gate-stall-20261209-1234:** 1 actions, avg 9.0/10
 - **gate-stall-20261209-1344:** 1 actions, avg 9.0/10
+- **gate-stall-20261209-1449:** 1 actions, avg 9.0/10
 - **scorer-20261014-1820:** 2 actions, avg 9.2/10
 - **scorer-20261014-1935:** 6 actions, avg 9.2/10
 - **scorer-20261014-1940:** 4 actions, avg 8.4/10
@@ -1775,7 +1776,7 @@ _Last updated: 2026-12-09 14:11 UTC_
 - **gap-t999-lane10:** 2 actions, avg 9.5/10
 - **gap-t999:** 2 actions, avg 9.5/10
 - **gap-t0462:** 1 actions, avg 9.0/10
-- **gap-gap-20261017-2350:** 1 actions, avg 9.5/10
+- **gap-gap-20261017-2350:** 2 actions, avg 9.5/10
 - **gap-lane-scorer-20261017-1110:** 1 actions, avg 9.5/10
 - **lane-scorer-20261018-0340:** 5 actions, avg 8.6/10
 - **lane-scorer-20261018-1110:** 4 actions, avg 8.5/10
@@ -2128,7 +2129,7 @@ _Last updated: 2026-12-09 14:11 UTC_
 - **scorer-20261015-0500:** 2 actions, avg 9.5/10
 - **lane-scorer-20261016-1300:** 3 actions, avg 9.3/10
 - **lane-scorer-20261016-1320:** 2 actions, avg 9.5/10
-- **gap-1432:** 1 actions, avg 9.5/10
+- **gap-1432:** 2 actions, avg 9.2/10
 - **gap-scorer-20261014-2301:** 1 actions, avg 9.3/10
 - **gap-t0802:** 3 actions, avg 9.2/10
 - **gap-scorer-20261014-2310:** 4 actions, avg 9.4/10
@@ -2201,7 +2202,7 @@ _Last updated: 2026-12-09 14:11 UTC_
 - **lane-scorer-20261015-0510:** 2 actions, avg 9.0/10
 - **gap-lane-scorer-20261015-0510-lane3:** 2 actions, avg 8.5/10
 - **gap-t1822:** 5 actions, avg 9.3/10
-- **gap-scorer-20261016-0340:** 2 actions, avg 9.5/10
+- **gap-scorer-20261016-0340:** 3 actions, avg 9.5/10
 - **gap-t0901:** 1 actions, avg 9.0/10
 - **gap-gap-t0901:** 1 actions, avg 9.0/10
 - **gap-t1822-lane3:** 2 actions, avg 9.2/10
