@@ -6013,7 +6013,7 @@ function $$(s,r){ return [].slice.call((r||document).querySelectorAll(s)); }
        companionParts (+ companion text, back-compatible); the
        Text / Image tools switch that side between the text board
        and a chosen image (block.sideMode / block.sideImg). ═══ */
-window.__SM_FIX15='fix20-20261209T1932Z';
+window.__SM_FIX15='fix21-20261209T1939Z';
 
 function mailState(){ try{ return window.__mail ? window.__mail.state() : null; }catch(e){ return null; } }
 function kickAutosave(){ var h=document.getElementById('mailHeadline'); if(h) h.dispatchEvent(new Event('input',{bubbles:true})); }
@@ -6358,7 +6358,7 @@ function $$(s,r){ return [].slice.call((r||document).querySelectorAll(s)); }
        four arrangement boards (Thirds · Two-Thirds Left ·
        Two-Thirds Right · Full Board) carry the arrangement
        toggle, on the seated board; no other board carries one. ═══ */
-window.__SM_FIX16='fix20-20261209T1932Z';
+window.__SM_FIX16='fix21-20261209T1939Z';
 
 function mailState(){ try{ return window.__mail ? window.__mail.state() : null; }catch(e){ return null; } }
 function kickAutosave(){ var h=document.getElementById('mailHeadline'); if(h) h.dispatchEvent(new Event('input',{bubbles:true})); }
@@ -7053,7 +7053,7 @@ function $$(s,r){ return [].slice.call((r||document).querySelectorAll(s)); }
        the board, its other lines and their words are untouched.
        The house law: every board and line is removable by its
        owner. ═══ */
-window.__SM_FIX17='fix20-20261209T1932Z';
+window.__SM_FIX17='fix21-20261209T1939Z';
 
 function mailState(){ try{ return window.__mail ? window.__mail.state() : null; }catch(e){ return null; } }
 function kickAutosave(){ var h=document.getElementById('mailHeadline'); if(h) h.dispatchEvent(new Event('input',{bubbles:true})); }
@@ -7284,7 +7284,7 @@ document.addEventListener('DOMContentLoaded', function(){ setTimeout(settle17, 4
    saves are recorded in the seam registry and reported honestly. */
 (function(){
 'use strict';
-window.__SM_FIX18 = 'fix20-20261209T1932Z';
+window.__SM_FIX18 = 'fix21-20261209T1939Z';
 
 function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
 function lsGet(k){ try{ var v = localStorage.getItem(k); return v ? JSON.parse(v) : null; }catch(e){ return null; } }
@@ -7498,7 +7498,7 @@ var wrapIv = setInterval(function(){ wrapConvert(); enhanceLists(); if(++wrapTri
   setTimeout(function(){ clearInterval(iv); }, 20000);
 });
 
-window.__f18 = { version: 'fix20-20261209T1932Z', registry: readReg, enhanceLists: enhanceLists, enhanceMailList: enhanceMailList };
+window.__f18 = { version: 'fix21-20261209T1939Z', registry: readReg, enhanceLists: enhanceLists, enhanceMailList: enhanceMailList };
 })();
 
 </script>
@@ -7663,7 +7663,7 @@ window.__f18 = { version: 'fix20-20261209T1932Z', registry: readReg, enhanceList
        below that repairs exactly that malformed shape. ═══ */
 (function(){
 'use strict';
-window.__SM_FIX19 = 'fix20-20261209T1932Z';
+window.__SM_FIX19 = 'fix21-20261209T1939Z';
 function $(s, r){ return (r || document).querySelector(s); }
 function $$(s, r){ return [].slice.call((r || document).querySelectorAll(s)); }
 function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
@@ -11022,7 +11022,7 @@ new MutationObserver(function(){ boot(); }).observe(document.body||document.docu
    (8) List cards = the Hub person card adapted: centred big initial,
    name centred under it, no percentage chips, same four buttons.
    ═══════════════════════════════════════════════════════════════════ */
-window.__SM_FIX19B = 'fix20-20261209T1932Z';
+window.__SM_FIX19B = 'fix21-20261209T1939Z';
 (function(){
 'use strict';
 function $(s, r){ return (r||document).querySelector(s); }
@@ -12398,7 +12398,7 @@ setTimeout(settle, 5200); setTimeout(settle, 9000);
    board menu renders whole at 390. ═══ */
 (function(){
 'use strict';
-window.__SM_FIX20 = 'fix20-20261209T1932Z';
+window.__SM_FIX20 = 'fix21-20261209T1939Z';
 function $(s, r){ return (r || document).querySelector(s); }
 function $$(s, r){ return [].slice.call((r || document).querySelectorAll(s)); }
 function orb(color, svg){
@@ -12781,6 +12781,184 @@ settle20();
 })();
 </script>
 
+
+<style id="fix21-css">
+/* FIX21 — mailbox switcher + mail feed (Elite Standard family). */
+.f21-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0 4px}
+.f21-boxbtn{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:46px;
+  padding:10px 18px;border-radius:999px;cursor:pointer;font:inherit;font-size:17px;color:#fff;
+  background:radial-gradient(90% 120% at 32% 18%,rgba(255,255,255,.14),rgba(255,255,255,0) 55%),
+    linear-gradient(180deg,#1d192b,#0c0a15 55%,#050409);
+  border:1px solid rgba(240,238,248,.55);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -3px 7px rgba(0,0,0,.75),inset 0 0 12px rgba(0,0,0,.65),
+    0 10px 20px rgba(0,0,0,.55),0 3px 6px rgba(0,0,0,.45);
+  transition:transform .07s ease-out,border-color .25s ease,box-shadow .25s ease}
+.f21-boxbtn:active{transform:translateY(2px) scale(.985)}
+.f21-boxbtn .f21-n{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;
+  padding:0 6px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#3a3358,#0a0812 70%);
+  border:1px solid rgba(240,238,248,.4);font-size:17px}
+.f21-boxbtn[data-box="personal"]{--c:#8e24aa;--cg:rgba(142,36,170,.55)}
+.f21-boxbtn[data-box="business"]{--c:#f4d14e;--cg:rgba(244,209,78,.45)}
+.f21-boxbtn[data-box="world"]{--c:#2e7cd6;--cg:rgba(46,124,214,.5)}
+.f21-boxbtn.on{border-color:var(--c);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -3px 7px rgba(0,0,0,.75),inset 0 0 12px rgba(0,0,0,.65),
+    0 10px 20px rgba(0,0,0,.55),0 3px 6px rgba(0,0,0,.45),0 0 18px var(--cg)}
+.f21-note{font-size:17px;color:rgba(255,255,255,.65)}
+.f21-feed{display:flex;flex-direction:column;gap:12px;max-height:46vh;overflow-y:auto;padding:12px 2px;margin:6px 0 14px}
+.f21-card{background:linear-gradient(180deg,#17141f,#0a0810);border:1px solid rgba(240,238,248,.22);
+  border-radius:16px;padding:14px 16px;box-shadow:0 8px 18px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.12)}
+.f21-cardtop{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.f21-from{font-weight:700;color:#fff;font-size:17px}
+.f21-src{font-size:17px;color:#cdbcf5;border:1px solid rgba(240,238,248,.3);border-radius:999px;padding:1px 8px}
+.f21-when{margin-left:auto;font-size:17px;color:rgba(255,255,255,.65)}
+.f21-title{font-size:19px;color:#fff;margin-top:6px}
+.f21-body{font-size:17px;color:rgba(255,255,255,.85);margin-top:4px}
+.f21-empty{font-size:17px;color:rgba(255,255,255,.75);border:1px dashed rgba(240,238,248,.3);
+  border-radius:16px;padding:18px;text-align:center}
+
+</style>
+<script id="fix21-js">
+window.__MAIL_FIX21 = "fix21-20261209T1939Z";
+/* FIX21 — Smart Mail three mailboxes (Personal · Business · World), one
+   interface, auto organizer, mail-as-feed. Seam appended after fix20.
+   Data: reads the module's OWN mail stores (smartmail-saved-v1,
+   smartmail-folders-v1, smartmail-timed-v1, smartmail-draft-v1) plus the
+   inbox store smartmail-inbox-v1. The organizer classifies from the
+   mail's own data only:
+     1. an explicit category/box field on the record wins;
+     2. else the sender's Smart-List membership: a sender on a list whose
+        name reads business (work/business/company/clients/team) files
+        Business; a sender on any other named list files Personal;
+     3. else World (the public/network mailbox).
+   Routing: #face=mail&box=personal|business|world lands on that mailbox;
+   window.__mailOrg = {classify, current, set}. */
+(function(){
+'use strict';
+var BOXES = ['personal','business','world'];
+var LABEL = {personal:'Personal', business:'Business', world:'World'};
+var cur = 'personal';
+function $(s, r){ return (r||document).querySelector(s); }
+function $all(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); }
+function store(k){ try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch(e){ return null; } }
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function listsBySender(){
+  var map = {};
+  $all('.lc-listcard, .lc-list, [data-list]').forEach(function(el){
+    var name = (el.getAttribute('data-list') || el.textContent || '').trim();
+    $all('[data-name], .lc-person-name, b, strong', el).forEach(function(n){
+      var who = (n.getAttribute('data-name') || n.textContent || '').trim();
+      if (who) (map[who.toLowerCase()] = map[who.toLowerCase()] || []).push(name);
+    });
+  });
+  try {
+    var saved = store('lc-lists-v1') || store('smartlists-v1');
+    if (saved && typeof saved === 'object') {
+      Object.keys(saved).forEach(function(listName){
+        var members = saved[listName];
+        if (Array.isArray(members)) members.forEach(function(m){
+          var who = (typeof m === 'string' ? m : (m && (m.name || m.who)) || '').trim();
+          if (who) (map[who.toLowerCase()] = map[who.toLowerCase()] || []).push(listName);
+        });
+      });
+    }
+  } catch(e){}
+  return map;
+}
+var BIZ = /(work|business|company|client|team|office|staff)/i;
+function classify(rec, listMap){
+  var explicit = String((rec && (rec.box || rec.category || rec.mailbox)) || '').toLowerCase();
+  if (BOXES.indexOf(explicit) >= 0) return explicit;
+  var from = String((rec && (rec.from || rec.sender || rec.who || rec.name)) || '').toLowerCase();
+  var lists = (listMap || listsBySender())[from] || [];
+  if (lists.length) return lists.some(function(n){ return BIZ.test(n); }) ? 'business' : 'personal';
+  return 'world';
+}
+function gather(){
+  var out = [];
+  function take(key, kind){
+    var v = store(key); if (!v) return;
+    var arr = Array.isArray(v) ? v : Object.keys(v).map(function(k){ var r = v[k]; if (r && typeof r === 'object') r._id = r._id || k; return r; });
+    arr.forEach(function(r){ if (r && typeof r === 'object') { r._src = kind; out.push(r); } });
+  }
+  take('smartmail-inbox-v1', 'Inbox');
+  take('smartmail-saved-v1', 'Saved');
+  take('smartmail-timed-v1', 'Scheduled');
+  take('smartmail-draft-v1', 'Drafts');
+  var folders = store('smartmail-folders-v1');
+  if (folders && typeof folders === 'object' && !Array.isArray(folders)) {
+    Object.keys(folders).forEach(function(f){
+      var arr = folders[f]; if (!Array.isArray(arr)) return;
+      arr.forEach(function(r){ if (r && typeof r === 'object') { r._src = f; out.push(r); } });
+    });
+  }
+  return out;
+}
+function title(r){ return String(r.headline || r.subject || r.title || r.h || '(no headline)'); }
+function bodyOf(r){
+  if (Array.isArray(r.blocks)) return r.blocks.map(function(b){ return b && (b.body || b.text || b.h) || ''; }).join(' ').trim();
+  return String(r.body || r.text || r.preview || '');
+}
+function when(r){ var t = r.ts || r.time || r.at || r.date || 0; var d = t ? new Date(t) : null; return d && !isNaN(d) ? d.toLocaleString() : ''; }
+function render(){
+  var feed = $('#f21Feed'); if (!feed) return;
+  var listMap = listsBySender();
+  var all = gather();
+  var mine = all.filter(function(r){ return classify(r, listMap) === cur; });
+  $all('.f21-boxbtn').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-box') === cur); });
+  var counts = {personal:0, business:0, world:0};
+  all.forEach(function(r){ counts[classify(r, listMap)]++; });
+  $all('.f21-boxbtn').forEach(function(b){ var n = b.querySelector('.f21-n'); if (n) n.textContent = counts[b.getAttribute('data-box')] || 0; });
+  if (!mine.length) {
+    feed.innerHTML = '<div class="f21-empty">No mail in ' + LABEL[cur] + ' yet. Mail the organizer files here will appear in this feed.</div>';
+    return;
+  }
+  feed.innerHTML = mine.map(function(r){
+    return '<article class="f21-card"><div class="f21-cardtop"><span class="f21-from">' + esc(r.from || r.sender || r.who || 'Mail') + '</span>' +
+      '<span class="f21-src">' + esc(r._src || '') + '</span><span class="f21-when">' + esc(when(r)) + '</span></div>' +
+      '<div class="f21-title">' + esc(title(r)) + '</div>' +
+      (bodyOf(r) ? '<div class="f21-body">' + esc(bodyOf(r)).slice(0, 220) + '</div>' : '') + '</article>';
+  }).join('');
+}
+function setBox(box, push){
+  if (BOXES.indexOf(box) < 0) box = 'personal';
+  cur = box; render();
+  if (push !== false) {
+    try { history.replaceState(null, '', '#face=mail&box=' + box); } catch(e){}
+  }
+  var feed = $('#f21Feed'); if (feed) feed.scrollTop = 0;
+}
+function build(){
+  var face = $('#face-mail'); if (!face || $('#f21Bar')) return;
+  var bar = document.createElement('div'); bar.id = 'f21Bar'; bar.className = 'f21-bar';
+  bar.innerHTML = BOXES.map(function(b){
+    return '<button type="button" class="f21-boxbtn" data-box="' + b + '">' + LABEL[b] + ' <span class="f21-n">0</span></button>';
+  }).join('') + '<span class="f21-note">Auto organizer on</span>';
+  var feed = document.createElement('div'); feed.id = 'f21Feed'; feed.className = 'f21-feed';
+  var head = $('.mail-topbar', face) || face.firstElementChild;
+  if (head && head.parentNode === face) { head.insertAdjacentElement('afterend', bar); }
+  else face.insertBefore(bar, face.firstChild);
+  bar.insertAdjacentElement('afterend', feed);
+  bar.addEventListener('click', function(e){
+    var b = e.target.closest('.f21-boxbtn'); if (b) setBox(b.getAttribute('data-box'));
+  });
+  var m = /[?&]?box=(personal|business|world)/.exec(location.hash || '');
+  if (m) cur = m[1];
+  setBox(cur, false);
+}
+function boot(){
+  build();
+  window.addEventListener('hashchange', function(){
+    var m = /box=(personal|business|world)/.exec(location.hash || '');
+    if (m && /face=mail/.test(location.hash || '')) setBox(m[1], false);
+  });
+}
+window.__mailOrg = { classify: function(r){ return classify(r, listsBySender()); }, set: setBox,
+  current: function(){ return cur; }, gather: gather, render: render };
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+setTimeout(build, 1500); setTimeout(render, 2500);
+})();
+
+</script>
 </body>
 <style id="lc-restructure-css">
 /* ═══ CONVERSATION RESTRUCTURE (Shawn, live 2026-12-07 ~20:35–20:37 MST) ═══
@@ -14946,7 +15124,7 @@ function $$(s,r){ return [].slice.call((r||document).querySelectorAll(s)); }
        piece. Cure 2 (state conversion, not resurrection) and
        Cure 3 (no fold on load; the foldbar keeps its promise). */
 
-var SM_STAMP='fix20-20261209T1932Z';
+var SM_STAMP='fix21-20261209T1939Z';
 window.__SM_BUILD_STAMP = SM_STAMP;
 var STAMP_KEY='smartmail-build-stamp-v1';
 
@@ -15868,7 +16046,7 @@ function mailState(){ try{ return window.__mail ? window.__mail.state() : null; 
    · THE JEWEL IS THE BEGINNING MARKER — composer-only
      scaffolding. It never enters the message data, so it never
      sends and never saves with the words. ═══ */
-window.__SM_FIX13='fix20-20261209T1932Z';
+window.__SM_FIX13='fix21-20261209T1939Z';
 
 /* ── THE HEADLINE'S HOME — under the recipient line, over the
    writing board. The field already lives in the board (the mail
