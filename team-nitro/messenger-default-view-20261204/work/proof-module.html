@@ -6013,7 +6013,7 @@ function $$(s,r){ return [].slice.call((r||document).querySelectorAll(s)); }
        companionParts (+ companion text, back-compatible); the
        Text / Image tools switch that side between the text board
        and a chosen image (block.sideMode / block.sideImg). ═══ */
-window.__SM_FIX15='fix15-20261209T0348Z';
+window.__SM_FIX15='fix16-20261209T0405Z';
 
 function mailState(){ try{ return window.__mail ? window.__mail.state() : null; }catch(e){ return null; } }
 function kickAutosave(){ var h=document.getElementById('mailHeadline'); if(h) h.dispatchEvent(new Event('input',{bubbles:true})); }
@@ -6204,6 +6204,744 @@ function settle15(){
 }
 setInterval(settle15, 600);
 document.addEventListener('DOMContentLoaded', function(){ setTimeout(settle15, 500); });
+})();
+
+</script>
+<!-- FIX16 -->
+<style id="f16css">
+/* ═══ FIX16 CSS — Shawn's live testing of fix15 (2026-12-08
+   20:47–20:54 MST): (1) Add video is stripped to the box and
+   nothing else — link field + Seat the video + one info button;
+   (2) Add image is just adding the image — choose from the
+   computer or pick one you already have; (3) ADD SMART BLOCK —
+   the book/page system's own "Add a board" panel (the module
+   already carries the template's .clone-* CSS verbatim; only the
+   X, harvested from the same template, is added here) opens in
+   the mail composer and seats a real smart board in the mail. ═══ */
+
+/* the template's X, verbatim from page.html (.clone-x) */
+.clone-x{position:absolute;top:10px;right:10px;z-index:5;width:40px;height:40px;border-radius:50%;border:1.5px solid rgba(255,255,255,.4);background:radial-gradient(circle at 36% 28%,#3a3f4a,#14161a 60%,#0a0b0d);color:#fff;font-size:22px;line-height:1;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 18px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.25)}
+.clone-x:hover{border-color:#fff}
+
+/* ── (1)+(2) THE SHARED FRAME, CLEANED ── */
+.ua-frame{position:relative}
+.f16-x{width:34px;height:34px;font-size:19px;top:8px;right:8px}
+/* the one small info button — a jewel ball, never a flat pill */
+.f16-info{flex:0 0 auto;width:38px;height:38px;border-radius:50%;border:1.5px solid #0f52ba;cursor:pointer;
+  color:#fff;font-family:Marcellus,serif;font-size:19px;font-style:italic;line-height:1;display:grid;place-items:center;
+  background:radial-gradient(circle at 36% 28%,color-mix(in srgb,#0f52ba 88%,#fff 18%) 0%,color-mix(in srgb,#0f52ba 72%,#000 12%) 38%,color-mix(in srgb,#0f52ba 30%,#000 70%) 78%,color-mix(in srgb,#0f52ba 14%,#000 86%) 100%);
+  box-shadow:inset -6px -8px 16px rgba(0,0,0,.66),inset 4px 5px 12px rgba(15,82,186,.42),0 0 0 1.5px rgba(15,82,186,.8),0 0 16px rgba(15,82,186,.45),0 8px 16px rgba(0,0,0,.6);transition:transform .15s ease}
+.f16-info:hover{transform:translateY(-1px)}
+.f16-info:active{transform:scale(.94)}
+.f16-srcnote{margin-top:10px;padding:10px 14px;border-radius:12px;border:1.5px solid rgba(15,82,186,.75);
+  background:linear-gradient(180deg,#101623,#07090f);color:#fff;font-size:17px;line-height:1.45;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 8px 18px rgba(0,0,0,.45)}
+
+/* ── (3) ADD SMART BLOCK — the door, the panel, the board ── */
+#mailBoard{position:relative}
+.f16-addsb{margin:14px 4px 4px;width:calc(100% - 8px)}
+.f16-panel{z-index:90}
+.f16-sboard{margin:12px 4px;border-radius:18px;padding:12px;color:#fff;font-family:Marcellus,serif;
+  background:linear-gradient(180deg,#17181d,#060708);border:1.5px solid rgba(142,36,170,.85);
+  box-shadow:0 16px 32px rgba(0,0,0,.6),0 0 18px rgba(142,36,170,.30),inset 0 1px 0 rgba(255,255,255,.16)}
+.f16-sb-head{display:flex;align-items:center;gap:8px;margin:0 2px 10px}
+.f16-sb-title{font-size:19px;letter-spacing:.03em;text-shadow:0 2px 0 rgba(0,0,0,.85)}
+.f16-sb-head .f16-arr{margin-left:auto}
+.f16-arr,.f16-sb-x{border-radius:999px;padding:6px 13px;font-size:14px;color:#fff;cursor:pointer;font-family:Marcellus,serif;
+  background:linear-gradient(180deg,#17181d,#060708);border:1.5px solid rgba(255,255,255,.35);
+  box-shadow:0 6px 14px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.25);transition:transform .15s ease}
+.f16-arr{border-color:#0f52ba;box-shadow:0 6px 14px rgba(0,0,0,.5),0 0 12px rgba(15,82,186,.45)}
+.f16-sb-x{border-color:#c62828;padding:6px 11px;box-shadow:0 6px 14px rgba(0,0,0,.5),0 0 12px rgba(198,40,40,.45)}
+.f16-arr:hover,.f16-sb-x:hover{transform:translateY(-1px)}
+.f16-arr:active,.f16-sb-x:active{transform:scale(.96)}
+.f16-cells{display:flex;gap:10px;align-items:stretch}
+.f16-cells.l-full{flex-direction:column}
+.f16-cells.l-tt-left .f16-cell:first-child{flex:2 1 0}
+.f16-cells.l-tt-right .f16-cell:last-child{flex:2 1 0}
+.f16-cell{flex:1 1 0;min-width:0;display:flex;flex-direction:column;border-radius:16px;padding:12px;
+  border:1.5px solid rgba(255,255,255,.24);
+  background:
+    repeating-linear-gradient(45deg,rgba(255,255,255,.030) 0 2px,transparent 2px 7px),
+    repeating-linear-gradient(-45deg,rgba(255,255,255,.030) 0 2px,transparent 2px 7px),
+    linear-gradient(145deg,#1c1d23 0%,#0b0c0f 60%,#060708 100%);
+  box-shadow:0 14px 28px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.13)}
+.f16-celltools{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}
+.f16-tool{border-radius:999px;padding:6px 13px;font-size:14px;color:#fff;cursor:pointer;font-family:Marcellus,serif;
+  background:linear-gradient(180deg,#17181d,#060708);border:1.5px solid rgba(255,255,255,.35);
+  box-shadow:0 6px 14px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.25);transition:transform .15s ease}
+.f16-tool[data-f16t="text"]{border-color:#8e24aa;box-shadow:0 6px 14px rgba(0,0,0,.5),0 0 12px rgba(142,36,170,.45)}
+.f16-tool[data-f16t="image"]{border-color:#a21caf;box-shadow:0 6px 14px rgba(0,0,0,.5),0 0 12px rgba(162,28,175,.45)}
+.f16-tool[data-f16t="video"]{border-color:#0e7490;box-shadow:0 6px 14px rgba(0,0,0,.5),0 0 12px rgba(14,116,144,.45)}
+.f16-tool[data-f16t="audio"]{border-color:#07925f;box-shadow:0 6px 14px rgba(0,0,0,.5),0 0 12px rgba(7,146,95,.45)}
+.f16-tool:hover{transform:translateY(-1px)}
+.f16-tool:active{transform:scale(.96)}
+.f16-tool.on{border-color:#fff}
+.f16-cellbody{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center}
+.f16-text{outline:none;color:#fff;font-size:17px;line-height:1.55;text-align:center;font-family:Marcellus,Georgia,serif;
+  white-space:pre-wrap;word-break:break-word;min-height:54px;width:100%}
+.f16-text:empty::before{content:attr(data-ph);color:rgba(255,255,255,.5)}
+.f16-cellbody img{display:block;width:100%;height:100%;max-height:340px;object-fit:cover;border-radius:12px}
+.f16-cellbody iframe{display:block;width:100%;min-height:200px;border:0;border-radius:12px}
+.f16-cellbody audio{width:100%}
+.f16-blank{color:rgba(255,255,255,.55);font-size:17px;text-align:center;line-height:1.45;padding:12px 6px}
+.f16-aname{font-size:17px;text-align:center;margin:0 0 8px;word-break:break-word}
+.f16-vidbox{display:flex;flex-direction:column;gap:8px;width:100%}
+.f16-vidrow{display:flex;gap:8px;align-items:stretch}
+.f16-vidrow .clone-url{flex:1 1 auto}
+.f16-viderr{color:#fff;font-size:17px;line-height:1.4;border:1.5px solid rgba(198,40,40,.8);border-radius:12px;padding:8px 12px;background:linear-gradient(180deg,#1a0d10,#0a0608)}
+/* the chapter cell — the announcement anatomy in miniature */
+.f16-ch-name{outline:none;font-size:25px;font-weight:600;text-align:center;color:#fff;width:100%;line-height:1.3}
+.f16-ch-name:empty::before{content:attr(data-ph);color:rgba(255,255,255,.5)}
+.f16-ch-hook{outline:none;font-size:17px;font-style:italic;text-align:center;color:#fff;width:100%;margin-top:4px;line-height:1.45}
+.f16-ch-hook:empty::before{content:attr(data-ph);color:rgba(255,255,255,.5)}
+.f16-ch-lines{display:flex;flex-direction:column;gap:8px;margin-top:10px;width:100%}
+.f16-ch-line{outline:none;font-size:17px;line-height:1.5;text-align:center;color:#fff;border:1.5px solid rgba(255,255,255,.26);
+  border-radius:14px;padding:10px 12px;background:linear-gradient(145deg,#22232b,#0c0d10);
+  box-shadow:0 10px 20px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.14);white-space:pre-wrap;word-break:break-word}
+.f16-ch-line:empty::before{content:attr(data-ph);color:rgba(255,255,255,.5)}
+.f16-ch-add{align-self:center;margin-top:10px}
+
+/* ── (4) THE COMPANION BOARD — no pill row; the content rises to
+   the top, aligned with the player; the boards' own plus stands
+   in the bottom of the box and opens the board menu's media
+   section (the same clone-menu component as #f13Menu). ── */
+#mailBlocks .f11-twothirds{position:relative}
+#mailBlocks .f15-parts{justify-content:flex-start;min-height:0}
+#mailBlocks .f11-companion{padding-bottom:56px}
+.f16-comp-plus{position:absolute;right:10px;bottom:10px;z-index:65}
+.f16-comp-menu{position:absolute;right:10px;bottom:60px;z-index:70;width:min(252px,calc(100vw - 20px))}
+.f16-comp-menu[hidden]{display:none!important}
+.f16-sidevid{border-radius:16px;border:1.5px solid rgba(255,255,255,.24);padding:12px;
+  background:
+    repeating-linear-gradient(45deg,rgba(255,255,255,.030) 0 2px,transparent 2px 7px),
+    repeating-linear-gradient(-45deg,rgba(255,255,255,.030) 0 2px,transparent 2px 7px),
+    linear-gradient(145deg,#1c1d23 0%,#0b0c0f 60%,#060708 100%);
+  box-shadow:0 14px 28px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.13)}
+.f16-sidevid iframe{display:block;width:100%;min-height:200px;border:0;border-radius:12px}
+.f16-sidevid[hidden]{display:none!important}
+
+</style>
+<script id="f16js">
+(function(){
+'use strict';
+function $(s,r){ return (r||document).querySelector(s); }
+function $$(s,r){ return [].slice.call((r||document).querySelectorAll(s)); }
+/* ═══ FIX16 — Shawn's live testing of fix15 (2026-12-08
+   20:47–20:54 MST), layered as a seam over fix15, preserving every
+   fix14 + fix15 proof:
+   (1) ADD VIDEO — STRIPPED TO THE BOX AND NOTHING ELSE. The shared
+       frame, once a mode is chosen, stands with only that mode's
+       panel: for video, the link field + Seat the video + ONE
+       small info (i) button. The platform pills are gone (the
+       platform is read from the link itself, with the engine's own
+       detection rule); the (i) explains the six sources. The
+       frame's "Where it lives" row, its corner Save and the ugly
+       "Remove this block" corner text are removed the moment the
+       frame is built — autosave already keeps everything, and
+       block deletion lives in the board plus-menu.
+   (2) ADD IMAGE — JUST ADD THE IMAGE. The panel is: Choose a
+       picture (from the computer) or pick one you already have.
+       The paste-a-link field, the "It goes to your Smart Box
+       first" detour, the Where-it-lives row, the corner Save and
+       the corner remove text are all gone.
+   (3) ADD SMART BLOCK — THE UNIVERSAL DOOR. A house button in the
+       mail composer opens THE "Add a board" panel of the book /
+       page system — its title, its note, its living rows, its
+       colours and its serves-stamps harvested from the template
+       of record (page.html, clone-rebuild-20261206) and carried on
+       the .clone-* CSS the module already holds verbatim. The
+       chosen board seats into the mail as a real block in the
+       mail's own block list (type "smartblock", riding autosave
+       and Save/Send with the mail) and every cell in it is
+       fillable — text, image, video, audio — so a citizen can
+       build a little story inside a mail. Toggle law: only the
+       four arrangement boards (Thirds · Two-Thirds Left ·
+       Two-Thirds Right · Full Board) carry the arrangement
+       toggle, on the seated board; no other board carries one. ═══ */
+window.__SM_FIX16='fix16-20261209T0405Z';
+
+function mailState(){ try{ return window.__mail ? window.__mail.state() : null; }catch(e){ return null; } }
+function kickAutosave(){ var h=document.getElementById('mailHeadline'); if(h) h.dispatchEvent(new Event('input',{bubbles:true})); }
+function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+/* the engine's own detection + embed rules, carried whole (the
+   step2 UA engine's detectPlat / ytId / parseVideo embed shapes) */
+function detectPlat(raw){ var u=String(raw||''); if(/\/shorts\//.test(u)) return 'shorts'; if(/youtube|youtu\.be/.test(u)) return 'youtube'; if(/instagram/.test(u)) return 'instagram'; if(/facebook|fb\.watch/.test(u)) return 'facebook'; if(/tiktok/.test(u)) return 'tiktok'; if(/vimeo/.test(u)) return 'vimeo'; return null; }
+function ytId(u){ var m=u.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([\w-]{6,})/); return m?m[1]:null; }
+function videoEmbed(raw){
+  var u=String(raw||'').trim();
+  if(!u) return {err:'Paste the link first — nothing was changed.'};
+  var host=''; try{ host=new URL(u).hostname.replace(/^www\./,''); }catch(e){ return {err:'That does not look like a link. Nothing was changed.'}; }
+  var m;
+  if(/youtube\.com|youtu\.be/.test(host)){ var id=ytId(u); if(!id) return {err:'That YouTube link has no video in it I can find. Nothing was changed.'}; return {embed:'https://www.youtube-nocookie.com/embed/'+id}; }
+  if(/instagram\.com/.test(host)){ m=u.match(/instagram\.com\/(?:p|reel|reels)\/([\w-]+)/); if(!m) return {err:'An Instagram link looks like instagram.com/reel/… — that one is not. Nothing was changed.'}; return {embed:'https://www.instagram.com/p/'+m[1]+'/embed'}; }
+  if(/facebook\.com|fb\.watch/.test(host)){ return {embed:'https://www.facebook.com/plugins/video.php?href='+encodeURIComponent(u)+'&show_text=false'}; }
+  if(/tiktok\.com/.test(host)){ m=u.match(/tiktok\.com\/@[^/]+\/video\/(\d+)/); if(!m) return {err:'A TikTok link looks like tiktok.com/@name/video/… — that one is not. Nothing was changed.'}; return {embed:'https://www.tiktok.com/embed/v2/'+m[1]}; }
+  if(/vimeo\.com/.test(host)){ m=u.match(/vimeo\.com\/(\d+)/); if(!m) return {err:'A Vimeo link looks like vimeo.com/123456 — that one is not. Nothing was changed.'}; return {embed:'https://player.vimeo.com/video/'+m[1]}; }
+  return {err:'I cannot place that link on any of the six platforms. Nothing was changed.'};
+}
+var SRC_NOTE='You can seat a film from YouTube, YouTube Shorts, Instagram, Facebook, TikTok or Vimeo — paste its link and tap Seat the video.';
+
+/* ── (1)+(2) THE SHARED FRAME, STRIPPED TO THE JOB ── */
+function addFrameX(frame){
+  if(frame.querySelector('.f16-x')) return;
+  var x=document.createElement('button');
+  x.type='button'; x.className='clone-x f16-x'; x.setAttribute('aria-label','Close — change nothing'); x.innerHTML='&times;';
+  x.addEventListener('click', function(e){ e.stopPropagation(); frame.hidden=true; });
+  frame.appendChild(x);
+}
+function toggleSrcNote(panel){
+  var n=panel.querySelector('.f16-srcnote');
+  if(n){ n.remove(); return; }
+  n=document.createElement('div'); n.className='f16-srcnote'; n.textContent=SRC_NOTE;
+  panel.appendChild(n);
+}
+function cleanPanel(frame, panel){
+  var vid=panel.querySelector('.ua-vidurl');
+  if(vid){
+    var chips=panel.querySelector('.ua-chips'); if(chips) chips.remove();
+    var row=vid.closest('.ua-rowflex');
+    if(row && !row.querySelector('.f16-info')){
+      var ib=document.createElement('button');
+      ib.type='button'; ib.className='f16-info'; ib.setAttribute('aria-label','Which video links work here'); ib.textContent='i';
+      ib.addEventListener('click', function(e){ e.stopPropagation(); toggleSrcNote(panel); });
+      row.appendChild(ib);
+    }
+    if(!vid.dataset.f16plat){ vid.dataset.f16plat='1';
+      var setP=function(){ var p=detectPlat(vid.value); if(p) frame._plat=p; };
+      vid.addEventListener('input', setP); setP();
+    }
+    addFrameX(frame);
+  }
+  var up=panel.querySelector('.ua-up');
+  if(up){
+    var rowf=up.closest('.ua-rowflex');
+    if(rowf) $$('.ua-small', rowf).forEach(function(n){ n.remove(); });
+    if(up.textContent!=='Choose a picture') up.textContent='Choose a picture';
+    var iu=panel.querySelector('.ua-imgurl');
+    if(iu){ var w=iu.parentElement; if(w && w!==panel) w.remove(); else iu.remove(); }
+    $$('.ua-small', panel).forEach(function(n){ if(/pick one you already have/i.test(n.textContent)) n.textContent='Or pick one you already have:'; });
+    addFrameX(frame);
+  }
+}
+function cleanFrame(frame){
+  if(!frame || !frame.innerHTML) return;
+  /* the moment the frame is built: the Where-it-lives row, the
+     corner Save and the Remove-this-block text come out — always. */
+  var dest=frame.querySelector('.ua-dest'); if(dest) dest.remove();
+  var rem=frame.querySelector('.ua-remove');
+  if(rem){ var w=rem.parentElement; if(w && w!==frame) w.remove(); else rem.remove(); }
+  var save=frame.querySelector('.ua-act[data-act="save"]'); if(save) save.remove();
+  var panel=frame.querySelector('.ua-panel');
+  if(panel && panel.children.length){
+    /* a mode is chosen — the panel stands alone, nothing else */
+    var acts=frame.querySelector('.ua-actions'); if(acts) acts.remove();
+    cleanPanel(frame, panel);
+  }
+  var note=frame.querySelector('.ua-note');
+  if(note && /Smart Box/.test(note.textContent)) note.textContent='Picture seated — autosaved.';
+}
+
+/* ── (3) ADD SMART BLOCK ── */
+var SVG16={
+  plus:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>',
+  img:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16.5l-4.8-4.8a1.8 1.8 0 0 0-2.5 0L6 19.4"/></svg>',
+  vid:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="13" height="13" rx="2.5"/><path d="M16 10.2l5-2.7v9l-5-2.7"/></svg>',
+  txt:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5.5h14M12 5.5V19"/></svg>',
+  chapter:'<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h9"/></svg>'
+};
+var FLOW16={ purple:'#8e24aa', sapphire:'#0f52ba', emerald:'#07925f', gold:'#d4a017', orange:'#c2410c', red:'#c62828', magenta:'#a21caf', cyan:'#0e7490' };
+var SERVES16='Intel Today, Daily Intelligence Reports, Add a Story, Add a Page, Skills, About';
+var SB_ROWS=[
+  ['thirds', FLOW16.purple, SVG16.img, 'Thirds board'],
+  ['tt-left', FLOW16.sapphire, SVG16.img, 'Two-Thirds Left'],
+  ['tt-right', FLOW16.emerald, SVG16.img, 'Two-Thirds Right'],
+  ['full', FLOW16.gold, SVG16.img, 'Full Board'],
+  ['chapter', FLOW16.orange, SVG16.chapter, 'Chapter board'],
+  ['text', FLOW16.red, SVG16.txt, 'Text board'],
+  ['image', FLOW16.magenta, SVG16.img, 'Image board'],
+  ['video', FLOW16.cyan, SVG16.vid, 'Video board']
+];
+var SB_TITLE={ 'thirds':'Thirds board', 'tt-left':'Two-Thirds Left', 'tt-right':'Two-Thirds Right', 'full':'Full Board',
+  'chapter':'Chapter board', 'text':'Text board', 'image':'Image board', 'video':'Video board' };
+var ARR4=['thirds','tt-left','tt-right','full'];
+function rowHTML16(act, color, glyph, label){
+  return '<button type="button" class="clone-row" data-act="'+act+'" data-serves="'+SERVES16+'" style="--c:'+color+';--cg:'+color+'8c"><span class="ball"><span class="marbleflow"></span>'+glyph+'</span><span class="lbl">'+label+'</span></button>';
+}
+function sbPanel(){
+  var p=document.getElementById('f16Panel'); if(p) return p;
+  var board=document.getElementById('mailBoard'); if(!board) return null;
+  p=document.createElement('div'); p.id='f16Panel'; p.className='clone-panel f16-panel'; p.hidden=true;
+  var h='<div class="clone-card"><div class="clone-title">Add a board</div>'
+    +'<p class="clone-note">Which block? The whole library stands here — one tap seats it after this one — and you are standing on it, ready to fill.</p>';
+  SB_ROWS.forEach(function(r, i){
+    if(i===4 || i===7) h+='<div style="height:8px"></div>';
+    h+=rowHTML16(r[0], r[1], r[2], r[3]);
+  });
+  h+='</div>';
+  p.innerHTML=h;
+  var card=p.firstElementChild;
+  var x=document.createElement('button');
+  x.type='button'; x.className='clone-x'; x.setAttribute('aria-label','Close — change nothing'); x.innerHTML='&times;';
+  x.addEventListener('click', function(ev){ ev.stopPropagation(); closeSbPanel(); });
+  card.appendChild(x);
+  p.addEventListener('click', function(e){
+    if(e.target===p){ closeSbPanel(); return; }
+    var row=e.target.closest ? e.target.closest('[data-act]') : null;
+    if(row) seatBoard(row.getAttribute('data-act'));
+  });
+  board.appendChild(p);
+  return p;
+}
+function openSbPanel(){ var p=sbPanel(); if(p) p.hidden=false; }
+function closeSbPanel(){ var p=document.getElementById('f16Panel'); if(p) p.hidden=true; }
+function sbButton(){
+  if(document.getElementById('f16AddSB')) return;
+  var board=document.getElementById('mailBoard'); if(!board) return;
+  var b=document.createElement('button');
+  b.type='button'; b.id='f16AddSB'; b.className='clone-row f16-addsb';
+  b.style.setProperty('--c', FLOW16.purple); b.style.setProperty('--cg', FLOW16.purple+'8c');
+  b.innerHTML='<span class="ball"><span class="marbleflow"></span>'+SVG16.plus+'</span><span class="lbl">Add Smart Block</span>';
+  var sig=board.querySelector('.mail-signature');
+  if(sig) board.insertBefore(b, sig); else board.appendChild(b);
+  b.addEventListener('click', openSbPanel);
+}
+function starterCells(kind){
+  function T(){ return {kind:'text', text:''}; }
+  switch(kind){
+    case 'thirds': return [T(), T(), T()];
+    case 'tt-left': case 'tt-right': return [T(), T()];
+    case 'full': case 'text': return [T()];
+    case 'chapter': return [{kind:'chapter', name:'', hook:'', lines:['']}];
+    case 'image': return [{kind:'image', src:''}];
+    case 'video': return [{kind:'video', src:'', embed:''}];
+  }
+  return [T()];
+}
+function seatBoard(kind){
+  closeSbPanel();
+  if(!window.__mail || !window.__mail.uaPushMedia) return;
+  var rec={ id:'f16sb'+Date.now()+Math.floor(Math.random()*997), type:'smartblock', layout:kind, cells:starterCells(kind), framed:true };
+  window.__mailPendingInsert=null;
+  window.__mail.uaPushMedia(rec);
+  setTimeout(settle16, 60);
+  setTimeout(function(){
+    var el=document.querySelector('[data-f16board="'+rec.id+'"]');
+    if(el) el.scrollIntoView({block:'center', behavior:'smooth'});
+  }, 800);
+}
+function findRec(id){
+  var st=mailState(); if(!st) return null;
+  return st.blocks.find(function(b){ return b.id===id && b.type==='smartblock'; }) || null;
+}
+/* cell doors — one shared pair of file inputs */
+var sbImgInput=document.createElement('input');
+sbImgInput.type='file'; sbImgInput.accept='image/*'; sbImgInput.hidden=true; sbImgInput.id='f16ImgInput';
+document.body.appendChild(sbImgInput);
+var sbAudInput=document.createElement('input');
+sbAudInput.type='file'; sbAudInput.accept='audio/*'; sbAudInput.hidden=true; sbAudInput.id='f16AudInput';
+document.body.appendChild(sbAudInput);
+var pendingCell=null;
+function readInto(input, cb){
+  var f=input.files && input.files[0]; input.value='';
+  if(!f) return;
+  var rd=new FileReader();
+  rd.onload=function(){ cb(rd.result, f); };
+  rd.readAsDataURL(f);
+}
+sbImgInput.addEventListener('change', function(){
+  readInto(sbImgInput, function(url){
+    if(!pendingCell) return;
+    var rec=findRec(pendingCell.id), cell=rec && rec.cells[pendingCell.ci];
+    if(cell){ cell.kind='image'; cell.src=url; kickAutosave(); refreshBoard(rec); }
+    pendingCell=null;
+  });
+});
+sbAudInput.addEventListener('change', function(){
+  readInto(sbAudInput, function(url, f){
+    if(!pendingCell) return;
+    var rec=findRec(pendingCell.id), cell=rec && rec.cells[pendingCell.ci];
+    if(cell){ cell.kind='audio'; cell.src=url; cell.name=f.name||'Audio'; kickAutosave(); refreshBoard(rec); }
+    pendingCell=null;
+  });
+});
+function cellBodyHTML(cell){
+  if(cell.kind==='image'){
+    return cell.src ? '<img alt="" src="'+esc(cell.src)+'" />' : '<div class="f16-blank">No picture yet — tap Image above and choose one.</div>';
+  }
+  if(cell.kind==='video'){
+    return cell.embed ? '<iframe src="'+esc(cell.embed)+'" allow="encrypted-media; picture-in-picture" allowfullscreen title="Your film"></iframe>'
+      : '<div class="f16-vidbox"><div class="f16-vidrow"><input class="clone-url f16-vurl" type="text" placeholder="Paste the link here" />'
+        +'<button type="button" class="ua-seat f16-vseat">Seat the video</button>'
+        +'<button type="button" class="f16-info f16-vinfo" aria-label="Which video links work here">i</button></div></div>';
+  }
+  if(cell.kind==='audio'){
+    return cell.src ? '<div class="f16-aname">'+esc(cell.name||'Audio')+'</div><audio controls src="'+esc(cell.src)+'"></audio>'
+      : '<div class="f16-blank">No audio yet — tap Audio above and choose a file.</div>';
+  }
+  if(cell.kind==='chapter'){
+    var lines=(cell.lines||['']).map(function(t, i){
+      return '<div class="f16-ch-line" contenteditable="true" data-f16ch="line:'+i+'" data-ph="Write a line…">'+esc(t)+'</div>';
+    }).join('');
+    return '<div class="f16-ch-name" contenteditable="true" data-f16ch="name" data-ph="Name this chapter">'+esc(cell.name||'')+'</div>'
+      +'<div class="f16-ch-hook" contenteditable="true" data-f16ch="hook" data-ph="Its hook — the line that opens it">'+esc(cell.hook||'')+'</div>'
+      +'<div class="f16-ch-lines">'+lines+'</div>'
+      +'<button type="button" class="f16-tool f16-ch-add" data-f16addline="1">Add a line</button>';
+  }
+  return '<div class="f16-text" contenteditable="true" data-ph="Write…">'+esc(cell.text||'')+'</div>';
+}
+function cellHTML(cell, ci){
+  var tools = cell.kind==='chapter' ? ''
+    : '<div class="f16-celltools">'
+      +'<button type="button" class="f16-tool'+(cell.kind==='text'?' on':'')+'" data-f16t="text">Text</button>'
+      +'<button type="button" class="f16-tool'+(cell.kind==='image'?' on':'')+'" data-f16t="image">Image</button>'
+      +'<button type="button" class="f16-tool'+(cell.kind==='video'?' on':'')+'" data-f16t="video">Video</button>'
+      +'<button type="button" class="f16-tool'+(cell.kind==='audio'?' on':'')+'" data-f16t="audio">Audio</button></div>';
+  return '<div class="f16-cell" data-ci="'+ci+'">'+tools+'<div class="f16-cellbody">'+cellBodyHTML(cell)+'</div></div>';
+}
+function layoutClass(layout){
+  if(layout==='thirds') return 'l-thirds';
+  if(layout==='tt-left') return 'l-tt-left';
+  if(layout==='tt-right') return 'l-tt-right';
+  return 'l-full';
+}
+function buildBoardEl(rec){
+  var el=document.createElement('div');
+  el.className='f16-sboard'; el.setAttribute('data-f16board', rec.id);
+  var isArr=ARR4.indexOf(rec.layout)>-1;
+  el.innerHTML='<div class="f16-sb-head"><span class="f16-sb-title">'+esc(SB_TITLE[rec.layout]||'Smart Block')+'</span>'
+    +(isArr ? '<button type="button" class="f16-arr" data-f16arr="1" aria-label="Toggle the arrangement">Arrange</button>' : '')
+    +'<button type="button" class="f16-sb-x" data-f16remove="1" aria-label="Remove this smart block">✕</button></div>'
+    +'<div class="f16-cells '+layoutClass(rec.layout)+'">'
+    +(rec.cells||[]).map(function(c, i){ return cellHTML(c, i); }).join('')
+    +'</div>';
+  el.dataset.f16built=rec.layout;
+  return el;
+}
+function refreshBoard(rec){
+  var old=document.querySelector('[data-f16board="'+rec.id+'"]');
+  if(!old) return;
+  var fresh=buildBoardEl(rec);
+  old.parentNode.replaceChild(fresh, old);
+}
+function seatSmartBoards(){
+  var st=mailState(); if(!st) return;
+  var host=document.getElementById('mailBlocks'); if(!host) return;
+  var seen={};
+  st.blocks.forEach(function(b, i){
+    if(!b || b.type!=='smartblock') return;
+    seen[b.id]=1;
+    var el=host.querySelector('[data-f16board="'+b.id+'"]');
+    if(el && el.dataset.f16built!==b.layout){ var fresh=buildBoardEl(b); el.parentNode.replaceChild(fresh, el); el=fresh; }
+    if(!el) el=buildBoardEl(b);
+    var plus=host.querySelector('[data-plus="'+i+'"]');
+    var plusRow=plus ? plus.closest('.mail-plusrow') : null;
+    if(plusRow && plusRow.nextElementSibling!==el) plusRow.insertAdjacentElement('afterend', el);
+    else if(!plusRow && el.parentNode!==host) host.appendChild(el);
+  });
+  $$('.f16-sboard', host).forEach(function(el){
+    if(!seen[el.getAttribute('data-f16board')]) el.remove();
+  });
+}
+/* smart board interactions — one delegated door */
+document.addEventListener('click', function(e){
+  var t=e.target;
+  var boardEl=t.closest ? t.closest('[data-f16board]') : null;
+  if(!boardEl) return;
+  var id=boardEl.getAttribute('data-f16board');
+  var rec=findRec(id); if(!rec) return;
+  if(t.closest('[data-f16remove]')){
+    var st=mailState(); var ix=st.blocks.indexOf(rec); if(ix>-1) st.blocks.splice(ix,1);
+    boardEl.remove(); kickAutosave(); return;
+  }
+  if(t.closest('[data-f16arr]')){
+    var order=['thirds','tt-left','tt-right','full'];
+    var nx=order[(order.indexOf(rec.layout)+1)%order.length];
+    /* the toggle turns the arrangement; cells that no longer fit
+       the shape wait in the board's stash and come back when the
+       shape opens again — nothing the citizen wrote is lost. */
+    rec.stash=rec.stash||[];
+    var want = nx==='thirds' ? 3 : (nx==='tt-left' || nx==='tt-right') ? 2 : 0;
+    if(want){
+      while(rec.cells.length>want) rec.stash.push(rec.cells.pop());
+      while(rec.cells.length<want && rec.stash.length) rec.cells.push(rec.stash.pop());
+      while(rec.cells.length<want) rec.cells.push({kind:'text', text:''});
+    } else {
+      while(rec.stash.length) rec.cells.push(rec.stash.pop());
+    }
+    rec.layout=nx; kickAutosave(); refreshBoard(rec); return;
+  }
+  var cellEl=t.closest('.f16-cell');
+  if(t.closest('[data-f16addline]') && cellEl){
+    var cell=rec.cells[+cellEl.getAttribute('data-ci')];
+    if(cell && cell.kind==='chapter'){ cell.lines=cell.lines||[]; cell.lines.push(''); kickAutosave(); refreshBoard(rec);
+      var lines=boardEl.querySelectorAll('.f16-ch-line'); var last=lines[lines.length-1]; if(last) last.focus(); }
+    return;
+  }
+  if(!cellEl) return;
+  var ci=+cellEl.getAttribute('data-ci'); var cell=rec.cells[ci]; if(!cell) return;
+  var tool=t.closest('[data-f16t]');
+  if(tool){
+    var a=tool.getAttribute('data-f16t');
+    if(a==='text'){ cell.kind='text'; kickAutosave(); refreshBoard(rec); return; }
+    if(a==='image'){ pendingCell={id:id, ci:ci}; sbImgInput.click(); return; }
+    if(a==='audio'){ pendingCell={id:id, ci:ci}; sbAudInput.click(); return; }
+    if(a==='video'){ cell.kind='video'; kickAutosave(); refreshBoard(rec); return; }
+    return;
+  }
+  if(t.closest('.f16-vinfo')){ toggleSrcNote(cellEl.querySelector('.f16-vidbox') || cellEl); return; }
+  if(t.closest('.f16-vseat')){
+    var inp=cellEl.querySelector('.f16-vurl');
+    var r=videoEmbed(inp ? inp.value : '');
+    var box=cellEl.querySelector('.f16-vidbox');
+    var oldErr=box ? box.querySelector('.f16-viderr') : null; if(oldErr) oldErr.remove();
+    if(r.err){ if(box){ var d=document.createElement('div'); d.className='f16-viderr'; d.textContent=r.err; box.appendChild(d); } return; }
+    cell.kind='video'; cell.src=inp.value.trim(); cell.embed=r.embed; kickAutosave(); refreshBoard(rec); return;
+  }
+});
+document.addEventListener('input', function(e){
+  var t=e.target;
+  var boardEl=t.closest ? t.closest('[data-f16board]') : null;
+  if(!boardEl) return;
+  var rec=findRec(boardEl.getAttribute('data-f16board')); if(!rec) return;
+  var cellEl=t.closest('.f16-cell'); if(!cellEl) return;
+  var cell=rec.cells[+cellEl.getAttribute('data-ci')]; if(!cell) return;
+  if(t.classList && t.classList.contains('f16-text')){ cell.text=t.textContent; kickAutosave(); return; }
+  var ch=t.getAttribute && t.getAttribute('data-f16ch');
+  if(ch && cell.kind==='chapter'){
+    if(ch==='name') cell.name=t.textContent.trim();
+    else if(ch==='hook') cell.hook=t.textContent.trim();
+    else if(ch.indexOf('line:')===0){ var li=+ch.slice(5); cell.lines=cell.lines||[]; cell.lines[li]=t.textContent; }
+    kickAutosave();
+  }
+});
+
+/* once a mode has been chosen the tab row is gone (the panel
+   stands alone) — so a later door tap for another mode rebuilds
+   the frame first, exactly as a fresh gear tap does. */
+var uaWrapped=false;
+function wrapUA(){
+  if(uaWrapped || !window.__mailOpenUA) return;
+  uaWrapped=true;
+  var orig=window.__mailOpenUA;
+  window.__mailOpenUA=function(kind){
+    orig(kind);
+    setTimeout(function(){
+      var cell=document.querySelector('#mailUaMount .ua-cell'); if(!cell) return;
+      var frame=cell.querySelector('.ua-frame'); if(!frame) return;
+      var ok = kind==='video' ? !!frame.querySelector('.ua-vidurl')
+             : kind==='image' ? !!frame.querySelector('.ua-up')
+             : kind==='text' ? !!frame.querySelector('.ua-edit') : true;
+      if(ok) return;
+      frame.hidden=true; frame.innerHTML='';
+      var gear=cell.querySelector('.ua-gear'); if(gear) gear.click();
+      var f2=cell.querySelector('.ua-frame');
+      var act=f2 && f2.querySelector('.ua-act[data-act="'+kind+'"]');
+      if(act) act.click();
+    }, 150);
+  };
+}
+
+/* ── (4) THE COMPANION BOARD'S OWN DOOR (Shawn, 2026-12-08
+   ~21:05–21:07 MST, refining fix15): the pill row at the top of
+   the two-thirds board is GONE — "We don't want that at all" —
+   and the board's content rises to the top, aligned with the
+   player beside it. In the bottom of the box stands THE PLUS
+   BUTTON — the same plus the message boards use, the same
+   component — and it opens part of the same board menu: its
+   media section, in the menu's own colours — Add video · Add
+   image · Add text · Add a line · Add a block — the features the
+   companion actually has, so inside the companion you can switch
+   what it holds (video, image, text) or add a line or a block.
+   "Why would you use a different one? Just use the same one." ── */
+var COMP_ROWS=[
+  ['video','Add video','#0f52ba', SVG16.vid],
+  ['image','Add image','#8e24aa', SVG16.img],
+  ['text','Add text','#07925f', SVG16.txt],
+  ['line','Add a line','#d4a017', '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6h14M5 12h14M5 18h8"/></svg>'],
+  ['block','Add a block','#c2410c', SVG16.chapter]
+];
+function compRec(blockEl){
+  if(!blockEl) return { b:null, landed:false };
+  var id=blockEl.getAttribute('data-block');
+  var st=mailState();
+  if(st && id){ var b=st.blocks.find(function(x){ return x.id===id; }); if(b) return { b:b, landed:false }; }
+  return { b:null, landed:false };
+}
+function focusEnd(el){ if(!el) return; el.focus(); try{ var r=document.createRange(); r.selectNodeContents(el); r.collapse(false); var s=getSelection(); s.removeAllRanges(); s.addRange(r); }catch(e){} }
+function syncComp16(blockEl){
+  var pair=blockEl.querySelector('.f11-pair'); if(!pair) return;
+  var rec=compRec(blockEl); if(!rec.b) return;
+  var parts=$$('.f15-part', pair).map(function(w){
+    var t=w.querySelector('.f15-ptext');
+    return { t: w.getAttribute('data-f15part')||'line', text: t ? t.textContent.trim() : '' };
+  });
+  if(parts.length){ rec.b.companionParts=parts; rec.b.companion=parts.map(function(p){ return p.text; }).filter(Boolean).join('\n'); }
+  kickAutosave();
+}
+var compSideInput=document.createElement('input');
+compSideInput.type='file'; compSideInput.accept='image/*'; compSideInput.hidden=true; compSideInput.id='f16CompImgInput';
+document.body.appendChild(compSideInput);
+var pendingCompBlock=null;
+compSideInput.addEventListener('change', function(){
+  var f=compSideInput.files && compSideInput.files[0]; compSideInput.value='';
+  if(!f || !pendingCompBlock) return;
+  var rd=new FileReader();
+  rd.onload=function(){ var rec=compRec(pendingCompBlock);
+    if(rec.b){ rec.b.sideImg=rd.result; rec.b.sideMode='image'; kickAutosave(); }
+    pendingCompBlock=null; };
+  rd.readAsDataURL(f);
+});
+function compVidHolder(pair){
+  var tw=pair.querySelector('.f11-twothirds'); if(!tw) return null;
+  var h=tw.querySelector('.f16-sidevid');
+  if(!h){ h=document.createElement('div'); h.className='f16-sidevid'; h.hidden=true; tw.appendChild(h); }
+  return h;
+}
+function renderCompVid(blockEl){
+  var pair=blockEl.querySelector('.f11-pair'); if(!pair) return;
+  var rec=compRec(blockEl); if(!rec.b) return;
+  var h=compVidHolder(pair); if(!h) return;
+  var comp=pair.querySelector('.f11-companion');
+  if(rec.b.sideMode==='video'){
+    if(comp) comp.classList.add('f15-hidden');
+    var simg=pair.querySelector('.f15-sideimg'); if(simg) simg.classList.remove('on');
+    h.hidden=false;
+    if(rec.b.sideEmbed){
+      if(h.dataset.embed!==rec.b.sideEmbed){
+        h.dataset.embed=rec.b.sideEmbed;
+        h.innerHTML='<iframe src="'+esc(rec.b.sideEmbed)+'" allow="encrypted-media; picture-in-picture" allowfullscreen title="Your film"></iframe>';
+      }
+    } else {
+      if(h.dataset.embed!=='box'){
+        h.dataset.embed='box';
+        h.innerHTML='<div class="f16-vidbox"><div class="f16-vidrow"><input class="clone-url f16-cvurl" type="text" placeholder="Paste the link here" />'
+          +'<button type="button" class="ua-seat f16-cvseat">Seat the video</button>'
+          +'<button type="button" class="f16-info f16-cvinfo" aria-label="Which video links work here">i</button></div></div>';
+      }
+    }
+  } else {
+    h.hidden=true;
+  }
+}
+function addPart16(blockEl, kind){
+  var pair=blockEl.querySelector('.f11-pair'); if(!pair) return;
+  var list=pair.querySelector('.f15-parts'); if(!list) return;
+  var wrap=document.createElement('div');
+  wrap.className='f15-part'+(kind==='block' ? ' f15-blockpart' : '');
+  wrap.setAttribute('data-f15part', kind);
+  var t=document.createElement('div'); t.className='f15-ptext';
+  t.setAttribute('data-ph', kind==='block' ? 'Write this block…' : 'Write a line…');
+  t.contentEditable='true';
+  wrap.appendChild(t); list.appendChild(wrap);
+  focusEnd(t); syncComp16(blockEl);
+}
+function closeCompMenus(except){
+  $$('.f16-comp-menu').forEach(function(m){ if(m!==except) m.hidden=true; });
+}
+function compMenu(blockEl){
+  var pair=blockEl.querySelector('.f11-pair'); if(!pair) return null;
+  var tw=pair.querySelector('.f11-twothirds'); if(!tw) return null;
+  var m=tw.querySelector('.f16-comp-menu');
+  if(m) return m;
+  m=document.createElement('div');
+  m.className='clone-menu f13-menu f16-comp-menu'; m.hidden=true;
+  m.innerHTML=COMP_ROWS.map(function(r){
+    return '<button type="button" class="clone-row" data-f16c="'+r[0]+'" style="--c:'+r[2]+';--cg:'+r[2]+'8c"><span class="ball"><span class="marbleflow"></span>'+r[3]+'</span><span class="lbl">'+r[1]+'</span></button>';
+  }).join('');
+  m.addEventListener('click', function(e){
+    var row=e.target.closest ? e.target.closest('[data-f16c]') : null;
+    if(!row) return;
+    e.stopPropagation();
+    m.hidden=true;
+    compAction(blockEl, row.getAttribute('data-f16c'));
+  });
+  tw.appendChild(m);
+  return m;
+}
+function compAction(blockEl, act){
+  var rec=compRec(blockEl);
+  if(act==='image'){ pendingCompBlock=blockEl; compSideInput.click(); return; }
+  if(act==='text'){ if(rec.b){ rec.b.sideMode='text'; kickAutosave(); } renderCompVid(blockEl); return; }
+  if(act==='video'){ if(rec.b){ rec.b.sideMode='video'; kickAutosave(); } renderCompVid(blockEl); return; }
+  if(act==='line' || act==='block'){
+    if(rec.b && rec.b.sideMode!=='text'){ rec.b.sideMode='text'; kickAutosave(); }
+    renderCompVid(blockEl);
+    /* stand the text board back up in the same breath, so the
+       new part can take the citizen's typing at once */
+    var pair=blockEl.querySelector('.f11-pair');
+    if(pair){
+      var comp=pair.querySelector('.f11-companion'); if(comp) comp.classList.remove('f15-hidden');
+      var simg=pair.querySelector('.f15-sideimg'); if(simg) simg.classList.remove('on');
+    }
+    addPart16(blockEl, act);
+    return;
+  }
+}
+function dressCompanions(){
+  /* the pill row comes out — and stays out */
+  $$('#mailBlocks .f15-side-tools').forEach(function(n){ n.remove(); });
+  $$('#mailBlocks .f11-pair').forEach(function(pair){
+    var blockEl=pair.closest('[data-block]'); if(!blockEl) return;
+    var tw=pair.querySelector('.f11-twothirds'); if(!tw) return;
+    if(!tw.querySelector('.f16-comp-plus')){
+      var plus=document.createElement('button');
+      plus.type='button'; plus.className='hz-btn mail-plusbtn f16-comp-plus';
+      plus.setAttribute('aria-label','Add to this board'); plus.textContent='+';
+      tw.appendChild(plus);
+    }
+    renderCompVid(blockEl);
+  });
+}
+document.addEventListener('click', function(e){
+  if(!(e.target.closest && (e.target.closest('.f16-comp-menu') || e.target.closest('.f16-comp-plus')))) closeCompMenus(null);
+  /* the companion's own video box — seat + info */
+  var seat=e.target.closest ? e.target.closest('.f16-cvseat') : null;
+  var info=e.target.closest ? e.target.closest('.f16-cvinfo') : null;
+  if(info){ var box=info.closest('.f16-vidbox'); if(box) toggleSrcNote(box); return; }
+  if(seat){
+    var pair=seat.closest('.f11-pair'); var blockEl=seat.closest('[data-block]');
+    var inp=pair ? pair.querySelector('.f16-cvurl') : null;
+    var r=videoEmbed(inp ? inp.value : '');
+    var box2=seat.closest('.f16-vidbox');
+    var oldErr=box2 ? box2.querySelector('.f16-viderr') : null; if(oldErr) oldErr.remove();
+    if(r.err){ if(box2){ var d=document.createElement('div'); d.className='f16-viderr'; d.textContent=r.err; box2.appendChild(d); } return; }
+    var rec=compRec(blockEl);
+    if(rec.b){ rec.b.sideVid=inp.value.trim(); rec.b.sideEmbed=r.embed; kickAutosave(); }
+    renderCompVid(blockEl);
+  }
+});
+
+/* the boards' plus carries older capture doors in this module
+   (the lc add panel on #face-mail; the f13 menu door on document
+   capture — registered first, so a document-capture listener of
+   ours would run second and both menus would open). The
+   companion's plus is the same component with its own door, so
+   its tap is taken at WINDOW capture — one step earlier in the
+   path — before either door can swallow it. */
+window.addEventListener('click', function(e){
+  var plus=e.target && e.target.closest ? e.target.closest('.f16-comp-plus') : null;
+  if(!plus) return;
+  e.preventDefault(); e.stopPropagation();
+  var blockEl=plus.closest('[data-block]'); if(!blockEl) return;
+  var m=compMenu(blockEl); if(!m) return;
+  var willOpen=m.hidden;
+  closeCompMenus(m);
+  m.hidden=!willOpen;
+}, true);
+
+function settle16(){
+  wrapUA();
+  dressCompanions();
+  $$('.ua-frame').forEach(cleanFrame);
+  $$('.ua-blank').forEach(function(p){
+    if(/pick its platform/.test(p.textContent)) p.textContent='No film yet — tap the gear, choose Add video, and paste its link.';
+  });
+  sbButton();
+  seatSmartBoards();
+}
+setInterval(settle16, 600);
+document.addEventListener('DOMContentLoaded', function(){ setTimeout(settle16, 500); });
 })();
 
 </script>
@@ -11077,7 +11815,7 @@ function $$(s,r){ return [].slice.call((r||document).querySelectorAll(s)); }
        piece. Cure 2 (state conversion, not resurrection) and
        Cure 3 (no fold on load; the foldbar keeps its promise). */
 
-var SM_STAMP='fix15-20261209T0348Z';
+var SM_STAMP='fix16-20261209T0405Z';
 window.__SM_BUILD_STAMP = SM_STAMP;
 var STAMP_KEY='smartmail-build-stamp-v1';
 
@@ -11678,7 +12416,7 @@ function blockWords(b){
    them by his word — so they are kept whole. Only chapter blocks
    (deleted by his word, 18:43) and unknown apparatus types are
    merged into the writing board as words and deleted. */
-var KEEP_TYPES = { line:1, headline:1, subhead:1, image:1, video:1, audio:1 };
+var KEEP_TYPES = { line:1, headline:1, subhead:1, image:1, video:1, audio:1, smartblock:1 };
 function cleanState(){
   var m=window.__mail; if(!m || !m.state) return;
   var st; try{ st=m.state(); }catch(e){ return; }
@@ -11999,7 +12737,7 @@ function mailState(){ try{ return window.__mail ? window.__mail.state() : null; 
    · THE JEWEL IS THE BEGINNING MARKER — composer-only
      scaffolding. It never enters the message data, so it never
      sends and never saves with the words. ═══ */
-window.__SM_FIX13='fix15-20261209T0348Z';
+window.__SM_FIX13='fix16-20261209T0405Z';
 
 /* ── THE HEADLINE'S HOME — under the recipient line, over the
    writing board. The field already lives in the board (the mail
