@@ -10920,7 +10920,8 @@ new MutationObserver(function(){ boot(); }).observe(document.body||document.docu
 .f19b-dm-actions .f19b-obsidian{padding:11px 20px}
 .f19b-dm-save.f19b-obsidian,.f19b-dm-enter.f19b-obsidian{cursor:pointer;background:linear-gradient(180deg,#34383f,#14161a 58%,#0a0b0d);color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:12px 30px;font-size:17px;letter-spacing:.05em;box-shadow:0 12px 24px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.24), inset 0 -6px 12px rgba(0,0,0,.6)}
 .f19b-dm-saverow #btn-addplus{position:static !important}
-.lc-comp-cluster.dm #btn-send{display:none !important}
+.f19b-dm-under{display:flex;flex-direction:row;justify-content:flex-end;padding:6px 2px 0}
+.f19b-dm-under #btn-addplus{position:static !important}
 .f19b-dm-save{--c:#d4a017;--cg:rgba(212,160,23,.55);cursor:pointer;background:radial-gradient(circle at 30% 25%, color-mix(in srgb, var(--c) 62%, #ffffff 22%) 0%, var(--c) 58%, color-mix(in srgb, var(--c) 26%, #000000 74%) 100%);color:#fff;border:1.5px solid var(--c);border-radius:999px;padding:10px 30px;font-size:17px;letter-spacing:.05em;box-shadow:0 10px 20px rgba(0,0,0,.8),0 0 20px var(--cg), inset 0 2px 0 rgba(255,255,255,.5), inset 0 -8px 14px rgba(0,0,0,.55)}
 /* Send centred underneath the box · plus at the block's far corner */
 .f19b-dm-under{display:flex;flex-direction:column;gap:10px;padding:8px 2px 2px}
@@ -11340,21 +11341,25 @@ function dmSettle(){
       if(real) real.click();
     });
     acts.appendChild(b);
-    var send=document.createElement('button'); send.type='button'; send.className='f19b-dm-send f19b-dm-enter f19b-obsidian'; send.textContent='Enter';
-    send.setAttribute('aria-label','Enter — send this message');
-    send.addEventListener('click', function(){
-      var real=document.getElementById('btn-send'); if(real) real.click();
-    });
-    acts.appendChild(send);
-    var plus=document.getElementById('btn-addplus');
-    if(plus) acts.appendChild(plus);
+    var sendReal=document.getElementById('btn-send');
+    if(sendReal) acts.appendChild(sendReal);
     row.appendChild(acts);
     body.appendChild(row);
   } else {
-    /* the base re-seats the plus on its own renders — re-assert ours */
+    /* the base re-seats its own buttons on its renders — re-assert ours */
     var acts2=body.querySelector('.f19b-dm-actions');
-    var plus2=document.getElementById('btn-addplus');
-    if(acts2 && plus2 && plus2.parentElement!==acts2) acts2.appendChild(plus2);
+    var send2=document.getElementById('btn-send');
+    if(acts2 && send2 && send2.parentElement!==acts2) acts2.appendChild(send2);
+  }
+  if(!blocks.parentElement.querySelector('.f19b-dm-under')){
+    var under=document.createElement('div'); under.className='f19b-dm-under';
+    var plusU=document.getElementById('btn-addplus');
+    if(plusU) under.appendChild(plusU);
+    blocks.insertAdjacentElement('afterend', under);
+  } else {
+    var under2=blocks.parentElement.querySelector('.f19b-dm-under');
+    var plusU2=document.getElementById('btn-addplus');
+    if(under2 && plusU2 && plusU2.parentElement!==under2) under2.appendChild(plusU2);
   }
 }
 
