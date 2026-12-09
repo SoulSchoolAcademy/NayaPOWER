@@ -6013,7 +6013,7 @@ function $$(s,r){ return [].slice.call((r||document).querySelectorAll(s)); }
        companionParts (+ companion text, back-compatible); the
        Text / Image tools switch that side between the text board
        and a chosen image (block.sideMode / block.sideImg). ═══ */
-window.__SM_FIX15='fix17-20261209T0442Z';
+window.__SM_FIX15='fix18-20261209T0518Z';
 
 function mailState(){ try{ return window.__mail ? window.__mail.state() : null; }catch(e){ return null; } }
 function kickAutosave(){ var h=document.getElementById('mailHeadline'); if(h) h.dispatchEvent(new Event('input',{bubbles:true})); }
@@ -6358,7 +6358,7 @@ function $$(s,r){ return [].slice.call((r||document).querySelectorAll(s)); }
        four arrangement boards (Thirds · Two-Thirds Left ·
        Two-Thirds Right · Full Board) carry the arrangement
        toggle, on the seated board; no other board carries one. ═══ */
-window.__SM_FIX16='fix17-20261209T0442Z';
+window.__SM_FIX16='fix18-20261209T0518Z';
 
 function mailState(){ try{ return window.__mail ? window.__mail.state() : null; }catch(e){ return null; } }
 function kickAutosave(){ var h=document.getElementById('mailHeadline'); if(h) h.dispatchEvent(new Event('input',{bubbles:true})); }
@@ -7053,7 +7053,7 @@ function $$(s,r){ return [].slice.call((r||document).querySelectorAll(s)); }
        the board, its other lines and their words are untouched.
        The house law: every board and line is removable by its
        owner. ═══ */
-window.__SM_FIX17='fix17-20261209T0442Z';
+window.__SM_FIX17='fix18-20261209T0518Z';
 
 function mailState(){ try{ return window.__mail ? window.__mail.state() : null; }catch(e){ return null; } }
 function kickAutosave(){ var h=document.getElementById('mailHeadline'); if(h) h.dispatchEvent(new Event('input',{bubbles:true})); }
@@ -7222,6 +7222,283 @@ function settle17(){
 }
 setInterval(settle17, 500);
 document.addEventListener('DOMContentLoaded', function(){ setTimeout(settle17, 400); });
+})();
+
+</script>
+<!-- FIX18 -->
+<style id="f18css">
+/* FIX18 — the seated mail list + full-fidelity dressing.
+   The board itself reuses fix16's .f16-sboard/.f16-cells/.f16-cell
+   classes (that sheet is global in this module); what follows is
+   only the wrapper, the injected full-record block, and the file
+   chip — in the module's own dark-glass language. */
+.f18-listwrap{ margin:14px 2px 26px; border:1px solid rgba(255,255,255,.14); border-radius:20px;
+  background:linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,.015));
+  padding:6px 10px 12px; }
+.f18-listhead{ display:flex; align-items:center; justify-content:space-between; padding:8px 6px 10px; }
+.f18-listtitle{ font-family:Marcellus,serif; font-size:19px; letter-spacing:.14em; text-transform:uppercase; color:#fff; }
+.f18-listx{ width:34px; height:34px; border-radius:50%; border:1px solid rgba(255,255,255,.25);
+  background:rgba(255,255,255,.05); color:#fff; font-size:15px; cursor:pointer; flex:none; }
+.f18-full{ margin-top:10px; display:flex; flex-direction:column; gap:10px; }
+.f18-board .f16-text{ white-space:pre-wrap; }
+.f18-attach{ display:flex; align-items:baseline; gap:9px; flex-wrap:wrap; border:1px solid rgba(212,160,23,.55);
+  border-radius:12px; padding:9px 12px; background:rgba(212,160,23,.07); }
+.f18-attach-k{ font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:#d4a017; }
+.f18-attach-name{ font-size:15px; color:#fff; word-break:break-all; }
+.f18-attach-meta{ font-size:13px; color:rgba(255,255,255,.65); }
+.f18-media img{ display:block; width:100%; border-radius:12px; }
+.f18-media iframe, .f18-media video{ display:block; width:100%; aspect-ratio:16/9; border:0; border-radius:12px; }
+.f18-audio audio{ width:100%; }
+.f18-aname{ font-size:14px; margin-bottom:6px; }
+.f18-chapter{ border:1px solid rgba(255,255,255,.14); border-radius:14px; padding:10px 12px; }
+.f18-chname{ font-family:Marcellus,serif; font-size:17px; margin-bottom:4px; }
+.f18-chhook{ font-size:14px; color:rgba(255,255,255,.7); margin-bottom:6px; }
+.f18-chline{ font-size:15px; padding:3px 0; }
+
+</style>
+<script id="f18js">
+/* FIX18 — SENT/LANDED RENDERING + FULL-FIDELITY SAVES.
+   fix17's function test proved the composer's own save record is
+   full-fidelity; every shortfall lived in the LC layer's consumers:
+   (a) writeSent wrote a texts-only sent record and the Sent view
+       renders into #mail-list — an element that existed nowhere;
+   (b) __lcMailConvert converted Vault/post/note saves to texts
+       only (headline + line), dropping smart-block cells, media
+       and the attached file.
+   fix18 is a seam in the same pattern as fix13–fix17:
+   1 · it SEATS the missing #mail-list mount inside the mail face
+       (in a wrapper with its own header + X), so the module's own
+       renderMailView finally has somewhere to render — Sent mail
+       can be opened;
+   2 · it wraps the send bridge's effect: when a mail is sent, the
+       full record (blocks incl. smart blocks, attachments) is
+       attached to the sent store entry, and the board + file are
+       rendered into the Sent article when the list renders;
+   3 · it wraps __lcMailConvert: after the original converter
+       lands its texts version (lists, counts and faces unchanged),
+       the full record is attached — the Vault entry itself
+       carries it, and post/note cards render the board, media
+       and file chip when opened.
+   Save to Project / Save to List: the module holds NO project or
+   list consumer (no surface, no store) — fix18 invents none; the
+   saves are recorded in the seam registry and reported honestly. */
+(function(){
+'use strict';
+window.__SM_FIX18 = 'fix18-20261209T0518Z';
+
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function lsGet(k){ try{ var v = localStorage.getItem(k); return v ? JSON.parse(v) : null; }catch(e){ return null; } }
+function lsSet(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+
+var REG_KEY = 'lc-full18-v1';
+function readReg(){ var r = lsGet(REG_KEY); if(!r || typeof r !== 'object') r = { saves: [], sent: [] }; if(!Array.isArray(r.saves)) r.saves = []; if(!Array.isArray(r.sent)) r.sent = []; return r; }
+function writeReg(r){ lsSet(REG_KEY, r); }
+
+/* ── read-only rendering of the full record ─────────────────── */
+var SB_TITLE18 = { 'thirds':'Thirds board', 'tt-left':'Two-Thirds Left', 'tt-right':'Two-Thirds Right', 'full':'Full Board', 'chapter':'Chapter board', 'text':'Text board', 'image':'Image board', 'video':'Video board' };
+function layoutClass18(layout){ if(layout === 'thirds') return 'l-thirds'; if(layout === 'tt-left') return 'l-tt-left'; if(layout === 'tt-right') return 'l-tt-right'; return 'l-full'; }
+function cellBodyRO(cell){
+  if(!cell) return '';
+  if(cell.kind === 'image') return cell.src ? '<img alt="" src="' + esc(cell.src) + '" />' : '<div class="f16-blank">No picture.</div>';
+  if(cell.kind === 'video'){
+    if(cell.embed) return '<iframe src="' + esc(cell.embed) + '" allow="encrypted-media; picture-in-picture" allowfullscreen title="Your film"></iframe>';
+    if(cell.src) return '<video controls src="' + esc(cell.src) + '"></video>';
+    return '<div class="f16-blank">No video.</div>';
+  }
+  if(cell.kind === 'audio') return cell.src ? '<div class="f16-aname">' + esc(cell.name || 'Audio') + '</div><audio controls src="' + esc(cell.src) + '"></audio>' : '<div class="f16-blank">No audio.</div>';
+  if(cell.kind === 'chapter'){
+    var lines = (cell.lines || []).map(function(t){ return '<div class="f16-ch-line">' + esc(t) + '</div>'; }).join('');
+    return '<div class="f16-ch-name">' + esc(cell.name || '') + '</div><div class="f16-ch-hook">' + esc(cell.hook || '') + '</div><div class="f16-ch-lines">' + lines + '</div>';
+  }
+  return '<div class="f16-text">' + esc(cell.text || '') + '</div>';
+}
+function boardHTML(rec){
+  var cells = (rec.cells || []).map(function(c, i){ return '<div class="f16-cell" data-ci="' + i + '"><div class="f16-cellbody">' + cellBodyRO(c) + '</div></div>'; }).join('');
+  return '<div class="f16-sboard f18-board" data-f18board="' + esc(rec.id || '') + '"><div class="f16-sb-head"><span class="f16-sb-title">' + esc(SB_TITLE18[rec.layout] || 'Smart Block') + '</span></div><div class="f16-cells ' + layoutClass18(rec.layout) + '">' + cells + '</div></div>';
+}
+function blockRO(b){
+  if(!b) return '';
+  if(b.type === 'smartblock') return boardHTML(b);
+  if(b.type === 'chapter'){
+    var lines = (b.lines || []).filter(function(l){ return l && l.text; }).map(function(l){ return '<div class="f18-chline">' + esc(l.text) + '</div>'; }).join('');
+    return '<div class="f18-chapter"><div class="f18-chname">' + esc(b.name || 'Chapter') + '</div>' + (b.hook ? '<div class="f18-chhook">' + esc(b.hook) + '</div>' : '') + lines + '</div>';
+  }
+  if(b.type === 'image' && b.src) return '<div class="f18-media"><img alt="" src="' + esc(b.src) + '" /></div>';
+  if(b.type === 'video' && b.src){
+    if(b.embed) return '<div class="f18-media"><iframe src="' + esc(b.embed) + '" allowfullscreen title="Your film"></iframe></div>';
+    var yt = String(b.src).match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([\w-]{6,})/);
+    if(yt) return '<div class="f18-media"><iframe src="https://www.youtube-nocookie.com/embed/' + yt[1] + '" allowfullscreen title="Your film"></iframe></div>';
+    return '<div class="f18-media"><video controls src="' + esc(b.src) + '"></video></div>';
+  }
+  if(b.type === 'audio') return '<div class="f18-audio"><div class="f18-aname">' + esc(b.name || 'Audio') + '</div>' + (b.src ? '<audio controls src="' + esc(b.src) + '"></audio>' : '') + '</div>';
+  return ''; /* line / headline / subhead already ride the base texts rendering */
+}
+function attachHTML(attachments){
+  return (attachments || []).map(function(a){
+    return '<div class="f18-attach"><span class="f18-attach-k">Attached file</span><span class="f18-attach-name">' + esc(a.name || 'file') + '</span><span class="f18-attach-meta">' + (a.size != null ? esc(a.size) + ' B · ' : '') + 'rides in the Smart Box</span></div>';
+  }).join('');
+}
+function fullHTML(full){
+  if(!full) return '';
+  var h = (full.blocks || []).map(blockRO).join('') + attachHTML(full.attachments);
+  return h ? '<div class="f18-full">' + h + '</div>' : '';
+}
+
+/* ── 1 · seat the missing #mail-list mount ──────────────────── */
+var curCat = 'inbox';
+function seatMailList(){
+  if(document.getElementById('mail-list')) return true;
+  var face = document.getElementById('face-mail'); if(!face) return false;
+  var conv = face.querySelector('.lc-conv') || face;
+  var wrap = document.createElement('div');
+  wrap.className = 'f18-listwrap'; wrap.id = 'f18ListWrap'; wrap.hidden = true;
+  wrap.innerHTML = '<div class="f18-listhead"><span class="f18-listtitle">Mail</span><button type="button" class="f18-listx" aria-label="Close the mail list">✕</button></div><div id="mail-list"></div>';
+  conv.appendChild(wrap);
+  wrap.querySelector('.f18-listx').addEventListener('click', function(){ wrap.hidden = true; });
+  var ml = wrap.querySelector('#mail-list');
+  new MutationObserver(function(){ enhanceMailList(); }).observe(ml, { childList: true });
+  return true;
+}
+if(!seatMailList()){
+  var seatObs = new MutationObserver(function(){ if(seatMailList()) seatObs.disconnect(); });
+  seatObs.observe(document.documentElement, { childList: true, subtree: true });
+  setTimeout(function(){ seatObs.disconnect(); }, 20000);
+}
+document.addEventListener('click', function(e){
+  var b = e.target && e.target.closest ? e.target.closest('#panel-cats .ml-folder') : null;
+  if(!b) return;
+  curCat = b.getAttribute('data-cat') || 'inbox';
+  var wrap = document.getElementById('f18ListWrap');
+  if(wrap){
+    if(curCat === 'posts'){ wrap.hidden = true; }
+    else {
+      wrap.hidden = false;
+      var t = wrap.querySelector('.f18-listtitle');
+      var nm = b.querySelector('.ml-fname');
+      if(t && nm) t.textContent = nm.textContent;
+    }
+  }
+  setTimeout(enhanceMailList, 400);
+}, true);
+
+function sentArticleHTML(entry, full){
+  var toName = entry.toName || 'Naya';
+  var cat = entry.cat || 'Personal';
+  var texts = (entry.blocks || []).map(function(t){ return '<p class="lc-sp-feedline">' + esc(t) + '</p>'; }).join('');
+  return '<article class="gboard-rboard lc-msg lc-mailblock" style="--dc:#0f52ba;--rim-delay:-7s">'
+    + '<div class="gboard-head"><span class="jewel" style="--jc:#0f52ba;--jcg:rgba(15,82,186,.72)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="M3.5 8l8.5 6 8.5-6"/></svg></span><h3>' + esc(toName) + '</h3></div>'
+    + '<div class="gboard-body"><p class="lc-sp-feedline"><b>Smart Mail</b> · To ' + esc(toName) + ' · ' + esc(cat) + ' mail</p>'
+    + '<div class="elevated-stack">' + texts + (full ? fullHTML(full) : '') + '</div>'
+    + '<p class="lc-mail-meta">Delivered</p></div></article>';
+}
+function enhanceMailList(){
+  var ml = document.getElementById('mail-list'); if(!ml) return;
+  if(curCat !== 'sent') return;
+  var st = lsGet('lc-store-v1'); var mails = (st && Array.isArray(st.mail)) ? st.mail : [];
+  if(!mails.length) return;
+  var reg = readReg();
+  /* The module's own renderMailView reads an in-memory store loaded
+     at boot — a mail sent THIS session is invisible to it until a
+     reload. When the stored sent list is fresher than what stands
+     rendered, the seam renders the Sent list itself, from the same
+     store the send bridge writes, full record and all. */
+  var marker = 'sent:' + mails.length + ':' + ((mails[0] && mails[0].full18 && mails[0].full18.ts) || (mails[0] && mails[0].text || '').length);
+  var arts = ml.querySelectorAll('article');
+  var reflected = arts.length === mails.length && Array.prototype.every.call(arts, function(a, i){
+    var f = mails[i] && mails[i].full18;
+    return !f || !!a.querySelector('.f18-full');
+  });
+  if(reflected){ ml.dataset.f18mark = marker; return; }
+  if(ml.dataset.f18mark === marker && arts.length) return;
+  ml.dataset.f18mark = marker;
+  ml.innerHTML = mails.map(function(entry){
+    var full = entry.full18 || null;
+    if(!full){
+      var head = (entry.blocks && entry.blocks[0]) || '';
+      for(var j = 0; j < reg.sent.length; j++){ if(reg.sent[j].headline && reg.sent[j].headline === head){ full = reg.sent[j]; break; } }
+    }
+    return sentArticleHTML(entry, full);
+  }).join('');
+}
+
+/* ── 2 · the send bridge carries the full record ────────────── */
+var lastSentTs = 0;
+document.addEventListener('click', function(e){
+  var b = e.target && e.target.closest ? e.target.closest('#mailSendBtn') : null;
+  if(!b) return;
+  setTimeout(function(){
+    var s = window.__mailSaved;
+    if(!s || s.saveKind !== 'send' || !s.ts || s.ts === lastSentTs) return;
+    lastSentTs = s.ts;
+    var full = { headline: s.headline || '', blocks: s.blocks || [], attachments: s.attachments || [], ts: s.ts };
+    var reg = readReg();
+    reg.sent = reg.sent.filter(function(x){ return x.ts !== s.ts; });
+    reg.sent.unshift(full); writeReg(reg);
+    var st = lsGet('lc-store-v1');
+    if(st && Array.isArray(st.mail) && st.mail.length){
+      var e0 = st.mail[0];
+      if(e0 && (!full.headline || (e0.text || '').indexOf(full.headline) > -1)){ e0.full18 = full; lsSet('lc-store-v1', st); }
+    }
+  }, 950);
+}, true);
+
+/* ── 3 · the save conversion carries the full record ────────── */
+function enrichSave(saved){
+  if(!saved || !saved.saveKind || saved.saveKind === 'send') return;
+  var kind = saved.saveKind;
+  var full = { headline: saved.headline || '', blocks: saved.blocks || [], attachments: saved.attachments || [], ts: saved.ts, saveKind: kind };
+  var reg = readReg();
+  reg.saves = reg.saves.filter(function(x){ return x.ts !== saved.ts; });
+  reg.saves.unshift(full); writeReg(reg);
+  if(kind === 'vault'){
+    var v = lsGet('lc-vault-v1');
+    if(Array.isArray(v) && v.length && v[0] && v[0].kind === 'mail'){ v[0].full18 = full; lsSet('lc-vault-v1', v); }
+  }
+  if(kind === 'post' || kind === 'note'){
+    var st = lsGet('lc-store-v1');
+    if(st){ var arr = kind === 'post' ? st.posts : st.notes; if(Array.isArray(arr) && arr.length && arr[0]){ arr[0].full18 = full; lsSet('lc-store-v1', st); } }
+    setTimeout(enhanceLists, 250);
+    setTimeout(enhanceLists, 900);
+  }
+  /* project / list: no consumer exists in the module — the save is
+     recorded in the registry above and nothing is faked. */
+}
+function enhanceLists(){
+  var reg = readReg();
+  [['post-list', 'post'], ['note-list', 'note']].forEach(function(pair){
+    var list = document.getElementById(pair[0]); if(!list) return;
+    var kind = pair[1];
+    Array.prototype.forEach.call(list.children, function(card){
+      if(card.querySelector && card.querySelector('.f18-full')) return;
+      var txt = card.textContent || '';
+      var full = null;
+      for(var j = 0; j < reg.saves.length; j++){ var sv = reg.saves[j]; if(sv.saveKind === kind && sv.headline && txt.indexOf(sv.headline) > -1){ full = sv; break; } }
+      if(!full) return;
+      var host = card.querySelector('.gboard-body') || card;
+      var tmp = document.createElement('div'); tmp.innerHTML = fullHTML(full);
+      var node = tmp.firstElementChild; if(node) host.appendChild(node);
+    });
+  });
+}
+function wrapConvert(){
+  var c = window.__lcMailConvert;
+  if(!c || c.__f18) return;
+  var w = function(saved){ var r = c(saved); try{ enrichSave(saved); }catch(e){} return r; };
+  w.__f18 = 1;
+  window.__lcMailConvert = w;
+}
+wrapConvert();
+var wrapTries = 0;
+var wrapIv = setInterval(function(){ wrapConvert(); enhanceLists(); if(++wrapTries > 12) clearInterval(wrapIv); }, 500);
+['post-list', 'note-list'].forEach(function(id){
+  var iv = setInterval(function(){
+    var el = document.getElementById(id);
+    if(el){ new MutationObserver(function(){ setTimeout(enhanceLists, 60); }).observe(el, { childList: true }); clearInterval(iv); }
+  }, 400);
+  setTimeout(function(){ clearInterval(iv); }, 20000);
+});
+
+window.__f18 = { version: 'fix18-20261209T0518Z', registry: readReg, enhanceLists: enhanceLists, enhanceMailList: enhanceMailList };
 })();
 
 </script>
@@ -12095,7 +12372,7 @@ function $$(s,r){ return [].slice.call((r||document).querySelectorAll(s)); }
        piece. Cure 2 (state conversion, not resurrection) and
        Cure 3 (no fold on load; the foldbar keeps its promise). */
 
-var SM_STAMP='fix17-20261209T0442Z';
+var SM_STAMP='fix18-20261209T0518Z';
 window.__SM_BUILD_STAMP = SM_STAMP;
 var STAMP_KEY='smartmail-build-stamp-v1';
 
@@ -13017,7 +13294,7 @@ function mailState(){ try{ return window.__mail ? window.__mail.state() : null; 
    · THE JEWEL IS THE BEGINNING MARKER — composer-only
      scaffolding. It never enters the message data, so it never
      sends and never saves with the words. ═══ */
-window.__SM_FIX13='fix17-20261209T0442Z';
+window.__SM_FIX13='fix18-20261209T0518Z';
 
 /* ── THE HEADLINE'S HOME — under the recipient line, over the
    writing board. The field already lives in the board (the mail
