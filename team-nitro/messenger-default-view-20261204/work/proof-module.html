@@ -5917,6 +5917,296 @@ window.__f14 = { version:'fix14', openBar:openBar, openMaker:openMaker, customLi
 })();
 
 </script>
+<!-- FIX15 -->
+<style id="f15css">
+/* ═══ FIX15 CSS — Shawn's live feedback on fix14 (2026-12-08
+   20:38–20:43 MST): (1) the board plus-menu is GROUPED with visible
+   separation and its colours run his flow in sequence, anchored on
+   Delete = red at the bottom; (2) the audio player's visual carries
+   the audio's REAL chosen image, not the empty grey orb; (3) the
+   two-thirds board beside the player is a real house text board —
+   woven graphite, centred, auto-formatted — with a switch to image
+   and room to add a line / add a block inside it. ═══ */
+
+/* ── (1) THE MENU GROUPS — a real separation between families:
+   a breathing gap + a hairline that fades at both ends. ── */
+#f13Menu .f15-sep{flex:0 0 auto;height:15px;position:relative;margin:1px 0}
+#f13Menu .f15-sep::before{content:'';position:absolute;left:8px;right:8px;top:7px;height:1.5px;border-radius:2px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent)}
+#f13Menu .clone-row{flex:0 0 auto}
+
+/* ── (2) THE PLAYER'S REAL IMAGE — the chosen picture fills the
+   player's circle; the voice rings keep flowing over it, quieter. ── */
+#mailApp .orb-wrap,#mailLanded .orb-wrap{overflow:visible}
+#mailApp .orb-wrap .f15-art,#mailLanded .orb-wrap .f15-art{position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;border-radius:50%;z-index:1;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.25)}
+#mailApp .orb-wrap .pc-voice,#mailLanded .orb-wrap .pc-voice{position:relative;z-index:2}
+#mailApp .orb-wrap.f15-hasart .pc-voice,#mailLanded .orb-wrap.f15-hasart .pc-voice{opacity:.45}
+.f15-arthint{margin-top:6px;text-align:center;font-size:14px;line-height:1.35;color:rgba(255,255,255,.78)}
+
+/* ── (3) THE TWO-THIRDS BOARD — woven graphite, centred writing.
+   The two-thirds column stacks: its tool row, then the board (or
+   the image that stands in its place). ── */
+#mailApp .f11-twothirds,#mailLanded .f11-twothirds{flex-direction:column}
+#mailApp .f11-companion,#mailLanded .f11-companion{
+  background:
+    repeating-linear-gradient(45deg,rgba(255,255,255,.030) 0 2px,transparent 2px 7px),
+    repeating-linear-gradient(-45deg,rgba(255,255,255,.030) 0 2px,transparent 2px 7px),
+    linear-gradient(145deg,#1c1d23 0%,#0b0c0f 60%,#060708 100%)!important;
+  border:1.5px solid rgba(255,255,255,.24)!important;border-radius:16px!important;
+  box-shadow:0 14px 28px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.13)!important;
+  text-align:center;padding:18px;min-height:120px}
+#mailApp .f11-companion:empty::before,#mailLanded .f11-companion:empty::before{color:rgba(255,255,255,.55)}
+.f15-parts{display:flex;flex-direction:column;gap:10px;justify-content:center;min-height:96px;width:100%}
+.f15-ptext{outline:none;color:#fff;font-size:17px;line-height:1.55;text-align:center;
+  font-family:Marcellus,Georgia,serif;white-space:pre-wrap;word-break:break-word}
+.f15-ptext:empty::before{content:attr(data-ph);color:rgba(255,255,255,.5)}
+.f15-blockpart{border:1.5px solid rgba(255,255,255,.26);border-radius:14px;padding:12px 14px;
+  background:linear-gradient(145deg,#22232b,#0c0d10);
+  box-shadow:0 10px 20px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.14)}
+/* the tool row — house pills, each its own deep colour, in flow */
+.f15-side-tools{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}
+.f15-tool{border-radius:999px;padding:6px 13px;font-size:14px;color:#fff;cursor:pointer;
+  background:linear-gradient(180deg,#17181d,#060708);border:1.5px solid rgba(255,255,255,.35);
+  box-shadow:0 6px 14px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.25);transition:transform .15s ease,box-shadow .15s ease}
+.f15-tool[data-f15t="mode-text"]{border-color:#8e24aa;box-shadow:0 6px 14px rgba(0,0,0,.5),0 0 12px rgba(142,36,170,.45)}
+.f15-tool[data-f15t="mode-image"]{border-color:#0f52ba;box-shadow:0 6px 14px rgba(0,0,0,.5),0 0 12px rgba(15,82,186,.45)}
+.f15-tool[data-f15t="add-line"]{border-color:#07925f;box-shadow:0 6px 14px rgba(0,0,0,.5),0 0 12px rgba(7,146,95,.45)}
+.f15-tool[data-f15t="add-block"]{border-color:#d4a017;box-shadow:0 6px 14px rgba(0,0,0,.5),0 0 12px rgba(212,160,23,.45)}
+.f15-tool:hover{transform:translateY(-1px)}
+.f15-tool:active{transform:scale(.96)}
+.f15-tool.on{border-color:#fff;box-shadow:0 6px 14px rgba(0,0,0,.5),0 0 16px rgba(255,255,255,.4)}
+/* the image that can stand in the text board's place */
+.f15-sideimg{display:none;border-radius:16px;overflow:hidden;border:1.5px solid rgba(255,255,255,.24);
+  box-shadow:0 14px 28px rgba(0,0,0,.5);min-height:180px}
+.f15-sideimg.on{display:block}
+.f15-sideimg img{display:block;width:100%;height:100%;min-height:180px;object-fit:cover}
+.f15-hidden{display:none!important}
+
+</style>
+<script id="f15js">
+(function(){
+'use strict';
+function $(s,r){ return (r||document).querySelector(s); }
+function $$(s,r){ return [].slice.call((r||document).querySelectorAll(s)); }
+/* ═══ FIX15 — Shawn's live feedback on fix14 (2026-12-08
+   20:38–20:43 MST), layered as a seam over fix14, preserving every
+   fix14 proof:
+   (1) THE BOARD PLUS-MENU — grouped with visible separation
+       (headline·subheadline·line | image·video·audio | before·after
+       | replace | delete alone at the bottom) and coloured by his
+       FLOW in one unbroken sequence, anchored on Delete = red at
+       the bottom and worked UP: …gold → orange → red → purple →
+       dark blue → light blue → green → gold → orange → red.
+       Top-down the rows therefore read: Edit green · Headline gold ·
+       Subheadline orange · Line red · Image purple · Video dark
+       blue · Audio light blue · Before green · After gold ·
+       Replace orange · Delete red — the flow never jumps and never
+       sits two unrelated colours together.
+   (2) THE AUDIO PLAYER'S REAL IMAGE — the player's circle carries
+       the audio's chosen picture (block.img): tap the circle to
+       choose or change it; a seated image shows at once, in the
+       composer and in the landed/sent piece alike.
+   (3) THE TWO-THIRDS BOARD — a real house text board: the parts
+       inside it are centred lines and elevated blocks the citizen
+       adds (Add a line · Add a block), saved with the block as
+       companionParts (+ companion text, back-compatible); the
+       Text / Image tools switch that side between the text board
+       and a chosen image (block.sideMode / block.sideImg). ═══ */
+window.__SM_FIX15='fix15-20261209T0348Z';
+
+function mailState(){ try{ return window.__mail ? window.__mail.state() : null; }catch(e){ return null; } }
+function kickAutosave(){ var h=document.getElementById('mailHeadline'); if(h) h.dispatchEvent(new Event('input',{bubbles:true})); }
+function focusEnd(el){ if(!el) return; el.focus(); try{ var r=document.createRange(); r.selectNodeContents(el); r.collapse(false); var s=getSelection(); s.removeAllRanges(); s.addRange(r); }catch(e){} }
+
+/* ── (1) THE MENU — groups + the flow ── */
+var FLOW15={ 'edit':'#07925f', 'headline':'#d4a017', 'subhead':'#c2410c', 'line':'#c62828',
+  'line-plain':'#8e24aa', 'line-bullet':'#0f52ba', 'image':'#8e24aa', 'video':'#0f52ba',
+  'audio':'#0e7490', 'before':'#07925f', 'after':'#d4a017', 'replace':'#c2410c', 'delete':'#c62828' };
+var GROUPS15={ 'headline':'text', 'subhead':'text', 'line':'text',
+  'image':'media', 'video':'media', 'audio':'media',
+  'before':'arrange', 'after':'arrange', 'replace':'replace', 'delete':'delete' };
+function dressMenu(){
+  var m=document.getElementById('f13Menu'); if(!m || m.dataset.f15) return;
+  m.dataset.f15='1';
+  $$('[data-f13]', m).forEach(function(b){
+    var act=b.getAttribute('data-f13'), c=FLOW15[act];
+    if(c){ b.style.setProperty('--c', c); b.style.setProperty('--cg', c+'8c'); }
+    if(GROUPS15[act]) b.setAttribute('data-f15group', GROUPS15[act]);
+  });
+  function row(act){ return m.querySelector('[data-f13="'+act+'"]'); }
+  function sep(afterEl){ if(!afterEl) return; var d=document.createElement('div');
+    d.className='f15-sep'; d.setAttribute('role','separator'); d.setAttribute('aria-hidden','true');
+    afterEl.insertAdjacentElement('afterend', d); }
+  sep(document.getElementById('f13LineSub') || row('line'));  /* text | media */
+  sep(row('audio'));                                          /* media | arrange */
+  sep(row('after'));                                          /* arrange | replace */
+  sep(row('replace'));                                        /* replace | delete, alone */
+}
+
+/* ── shared: the block record behind a pair ── */
+function blockOf(blockEl){
+  if(!blockEl) return { b:null, landed:false };
+  var landed = !!blockEl.closest('#mailLanded');
+  var id=blockEl.getAttribute('data-block');
+  var st=mailState();
+  if(!landed && st && id){ var b=st.blocks.find(function(x){ return x.id===id; }); if(b) return { b:b, landed:false }; }
+  try{ var sv=window.__mailSaved; if(sv){ var lb=(sv.blocks||[]).filter(function(x){ return x.type==='audio'; });
+    var idx=$$('#mailLanded .mail-audio-block').indexOf(blockEl); if(lb[idx]) return { b:lb[idx], landed:true }; } }catch(e){}
+  return { b:null, landed:landed };
+}
+
+/* ── (2) THE PLAYER'S REAL IMAGE ── */
+var artInput=document.createElement('input');
+artInput.type='file'; artInput.accept='image/*'; artInput.hidden=true; artInput.id='f15ArtInput';
+document.body.appendChild(artInput);
+var pendingArtBlock=null;
+artInput.addEventListener('change', function(){
+  var f=artInput.files && artInput.files[0]; artInput.value='';
+  if(!f || !pendingArtBlock) return;
+  var rd=new FileReader();
+  rd.onload=function(){ var rec=blockOf(pendingArtBlock);
+    if(rec.b){ rec.b.img=rd.result; kickAutosave(); }
+    pendingArtBlock=null; };
+  rd.readAsDataURL(f);
+});
+function applyArt(pair, blockEl, rec){
+  var wrap=pair.querySelector('.orb-wrap'); if(!wrap) return;
+  var img=(rec.b && rec.b.img) || '';
+  var im=wrap.querySelector('.f15-art');
+  if(img){
+    if(!im){ im=document.createElement('img'); im.className='f15-art'; im.alt=''; wrap.insertBefore(im, wrap.firstChild); }
+    if(im.getAttribute('src')!==img) im.setAttribute('src', img);
+    wrap.classList.add('f15-hasart');
+  } else { if(im) im.remove(); wrap.classList.remove('f15-hasart'); }
+  var third=pair.querySelector('.f11-third'); if(!third) return;
+  var hint=third.querySelector('.f15-arthint');
+  if(!rec.landed){
+    if(!hint){ hint=document.createElement('div'); hint.className='f15-arthint'; third.appendChild(hint); }
+    hint.textContent = img ? 'Tap the picture to change it' : 'Tap the circle to give this audio its picture';
+    if(!wrap.dataset.f15tap){ wrap.dataset.f15tap='1'; wrap.style.cursor='pointer';
+      wrap.addEventListener('click', function(e){ e.stopPropagation(); pendingArtBlock=wrap.closest('[data-block]'); artInput.click(); }); }
+  }
+}
+
+/* ── (3) THE TWO-THIRDS BOARD ── */
+var sideInput=document.createElement('input');
+sideInput.type='file'; sideInput.accept='image/*'; sideInput.hidden=true; sideInput.id='f15SideInput';
+document.body.appendChild(sideInput);
+var pendingSideBlock=null;
+sideInput.addEventListener('change', function(){
+  var f=sideInput.files && sideInput.files[0]; sideInput.value='';
+  if(!f || !pendingSideBlock) return;
+  var rd=new FileReader();
+  rd.onload=function(){ var rec=blockOf(pendingSideBlock);
+    if(rec.b){ rec.b.sideImg=rd.result; rec.b.sideMode='image'; kickAutosave(); }
+    pendingSideBlock=null; };
+  rd.readAsDataURL(f);
+});
+function partEl(p, landed){
+  var wrap=document.createElement('div');
+  wrap.className='f15-part'+(p.t==='block' ? ' f15-blockpart' : '');
+  wrap.setAttribute('data-f15part', p.t);
+  var t=document.createElement('div'); t.className='f15-ptext';
+  t.setAttribute('data-ph', p.t==='block' ? 'Write this block…' : 'Write a line…');
+  if(!landed) t.contentEditable='true';
+  t.textContent=p.text||'';
+  wrap.appendChild(t);
+  return wrap;
+}
+function syncComp(blockEl){
+  var pair=blockEl.querySelector('.f11-pair'); if(!pair) return;
+  var rec=blockOf(blockEl); if(!rec.b) return;
+  var parts=$$('.f15-part', pair).map(function(w){
+    var t=w.querySelector('.f15-ptext');
+    return { t: w.getAttribute('data-f15part')||'line', text: t ? t.textContent.trim() : '' };
+  });
+  rec.b.companionParts=parts;
+  rec.b.companion=parts.map(function(p){ return p.text; }).filter(Boolean).join('\n');
+  kickAutosave();
+}
+function refreshSide(pair, blockEl, rec){
+  var tw=pair.querySelector('.f11-twothirds'); if(!tw) return;
+  var comp=pair.querySelector('.f11-companion');
+  var holder=tw.querySelector('.f15-sideimg');
+  var mode=(rec.b && rec.b.sideMode) || 'text';
+  var img=(rec.b && rec.b.sideImg) || '';
+  if(mode==='image' && img){
+    if(!holder){ holder=document.createElement('div'); holder.className='f15-sideimg'; tw.appendChild(holder); }
+    holder.innerHTML=''; var im=document.createElement('img'); im.alt=''; im.src=img; holder.appendChild(im);
+    holder.classList.add('on'); if(comp) comp.classList.add('f15-hidden');
+    if(!rec.landed && !holder.dataset.f15tap){ holder.dataset.f15tap='1'; holder.style.cursor='pointer';
+      holder.addEventListener('click', function(){ pendingSideBlock=holder.closest('[data-block]'); sideInput.click(); }); }
+  } else {
+    if(holder) holder.classList.remove('on'); if(comp) comp.classList.remove('f15-hidden');
+  }
+  $$('.f15-tool', tw).forEach(function(b){
+    var a=b.getAttribute('data-f15t');
+    if(a==='mode-text') b.classList.toggle('on', mode!=='image');
+    if(a==='mode-image') b.classList.toggle('on', mode==='image');
+  });
+}
+function enhanceCompanion(pair, blockEl, rec){
+  var tw=pair.querySelector('.f11-twothirds'), comp=pair.querySelector('.f11-companion');
+  if(!tw || !comp) return;
+  if(comp.dataset.f15==='1'){ refreshSide(pair, blockEl, rec); return; }
+  comp.dataset.f15='1';
+  var b=rec.b, landed=rec.landed;
+  var parts=null;
+  if(b && Array.isArray(b.companionParts) && b.companionParts.length)
+    parts=b.companionParts.map(function(p){ return { t:p.t||'line', text:p.text||'' }; });
+  if(!parts){ var txt=(comp.textContent||'').trim();
+    parts = txt ? txt.split('\n').filter(function(s){ return s.trim(); }).map(function(s){ return { t:'line', text:s.trim() }; })
+                : [{ t:'line', text:'' }]; }
+  comp.removeAttribute('contenteditable');
+  comp.innerHTML='';
+  var list=document.createElement('div'); list.className='f15-parts'; comp.appendChild(list);
+  parts.forEach(function(p){ list.appendChild(partEl(p, landed)); });
+  if(!landed){
+    var bar=document.createElement('div'); bar.className='f15-side-tools';
+    bar.innerHTML='<button type="button" class="f15-tool" data-f15t="mode-text">Text</button>'
+      +'<button type="button" class="f15-tool" data-f15t="mode-image">Image</button>'
+      +'<button type="button" class="f15-tool" data-f15t="add-line">Add a line</button>'
+      +'<button type="button" class="f15-tool" data-f15t="add-block">Add a block</button>';
+    tw.insertBefore(bar, tw.firstChild);
+    bar.addEventListener('click', function(e){
+      var btn=e.target && e.target.closest ? e.target.closest('[data-f15t]') : null; if(!btn) return;
+      e.stopPropagation();
+      var act=btn.getAttribute('data-f15t'), rec2=blockOf(blockEl);
+      if(act==='add-line' || act==='add-block'){
+        var el=partEl({ t: act==='add-line' ? 'line' : 'block', text:'' }, false);
+        list.appendChild(el); focusEnd(el.querySelector('.f15-ptext')); syncComp(blockEl); return;
+      }
+      if(act==='mode-text'){ if(rec2.b){ rec2.b.sideMode='text'; kickAutosave(); } refreshSide(pair, blockEl, blockOf(blockEl)); return; }
+      if(act==='mode-image'){
+        if(rec2.b && rec2.b.sideImg){ rec2.b.sideMode='image'; kickAutosave(); refreshSide(pair, blockEl, blockOf(blockEl)); }
+        else { pendingSideBlock=blockEl; sideInput.click(); }
+        return;
+      }
+    });
+    /* fix11's own companion listener rewrites b.companion from the
+       board's textContent (no separators) — re-sync after it runs,
+       so companionParts stays the record and companion keeps its
+       line breaks. */
+    list.addEventListener('input', function(){ setTimeout(function(){ syncComp(blockEl); }, 0); });
+  }
+  refreshSide(pair, blockEl, rec);
+}
+
+function settle15(){
+  dressMenu();
+  $$('.f11-pair').forEach(function(pair){
+    var blockEl=pair.closest('[data-block]'); if(!blockEl) return;
+    var rec=blockOf(blockEl);
+    applyArt(pair, blockEl, rec);
+    enhanceCompanion(pair, blockEl, rec);
+  });
+}
+setInterval(settle15, 600);
+document.addEventListener('DOMContentLoaded', function(){ setTimeout(settle15, 500); });
+})();
+
+</script>
 </body></html>
 <style id="lc-round3-css">
 /* ═══ ROUND 3 (Shawn's eye ~13:18–13:20 MST) ═══
@@ -10787,7 +11077,7 @@ function $$(s,r){ return [].slice.call((r||document).querySelectorAll(s)); }
        piece. Cure 2 (state conversion, not resurrection) and
        Cure 3 (no fold on load; the foldbar keeps its promise). */
 
-var SM_STAMP='fix14-20261209T0252Z';
+var SM_STAMP='fix15-20261209T0348Z';
 window.__SM_BUILD_STAMP = SM_STAMP;
 var STAMP_KEY='smartmail-build-stamp-v1';
 
@@ -11709,7 +11999,7 @@ function mailState(){ try{ return window.__mail ? window.__mail.state() : null; 
    · THE JEWEL IS THE BEGINNING MARKER — composer-only
      scaffolding. It never enters the message data, so it never
      sends and never saves with the words. ═══ */
-window.__SM_FIX13='fix14-20261209T0252Z';
+window.__SM_FIX13='fix15-20261209T0348Z';
 
 /* ── THE HEADLINE'S HOME — under the recipient line, over the
    writing board. The field already lives in the board (the mail
