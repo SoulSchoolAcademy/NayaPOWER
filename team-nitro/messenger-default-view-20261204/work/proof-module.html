@@ -10357,7 +10357,7 @@ function $$(s,r){ return [].slice.call((r||document).querySelectorAll(s)); }
        piece. Cure 2 (state conversion, not resurrection) and
        Cure 3 (no fold on load; the foldbar keeps its promise). */
 
-var SM_STAMP='fix11-20261209T0215Z';
+var SM_STAMP='fix12-20261209T0145Z';
 window.__SM_BUILD_STAMP = SM_STAMP;
 var STAMP_KEY='smartmail-build-stamp-v1';
 
@@ -10817,6 +10817,334 @@ function settle(){
 }
 setInterval(settle, 700);
 document.addEventListener('DOMContentLoaded', function(){ setTimeout(settle, 400); });
+})();
+
+</script>
+
+<style id="fix12-css">
+/* ═══ FIX12 CSS — DELETION GUARDS (Shawn 2026-12-08 18:41–18:43 MST).
+   The apparatus is DELETED from the DOM by fix12.js on every render;
+   these rules are only the guard so no other seam can spray it back
+   onto the face between renders. Nothing here styles a survivor:
+   every selector below names something that must not exist on the
+   mail composer face at all. ═══ */
+#mailApp #mailBlocks .mail-ctl,
+#mailApp #mailBlocks .mail-blockbar,
+#mailApp #mailBlocks .lc-mvcluster,
+#mailApp #mailBlocks .lc-mail-mv,
+#mailApp #mailBlocks .board-voice,
+#mailApp #mailBlocks .mail-chapter,
+#mailApp #mailBlocks .mail-media,
+#mailApp .sig-links,
+#mailApp .lc-sig-x,
+#mail-enter{display:none!important}
+/* the headline/subhead fields stay off the face (his word: "I don't
+   even want it all back. I just want the top bar.") */
+#mailApp #mailHeadline{display:none!important}
+#mailApp .mail-subhead-onboard{display:none!important}
+/* ONE plus stands — the last plus row only, far right under the
+   last board (fix9/fix11 already settle this; restated as law). */
+#mailApp #mailBlocks .mail-plusrow{justify-content:flex-end!important}
+
+/* ── NO STACKING UNDER THE COMPOSER (his ruling, 18:45 MST) ──
+   The landed zone under the composer is deleted as a display:
+   fix12.js empties it on sight; empty it takes no room, and its
+   "Landed Mail" label never stands on the face. */
+#mailApp > .hz-label{display:none!important}
+#mailLanded:empty{display:none!important}
+
+/* ── ALIGNMENT (his ruling, 18:46 MST) ──
+   "The file button and the save buttons are not aligned with the
+   mail. They're sticking out the side of the edge." Every control
+   row sits in the same column as the mail board: same left edge,
+   same right edge, nothing overhanging. */
+/* measured on the face: #mailBoard stands inset in the host by
+   its own 18px margins (host 27..363, board 45..345 at 390 wide)
+   while the sendbar spanned the whole host — out past the board
+   on both sides. The row now takes the board's own margins, so
+   its edges ARE the board's edges. */
+#mailApp .mail-sendbar{box-sizing:border-box!important;width:auto!important;margin-left:18px!important;margin-right:18px!important}
+#mailApp .mail-attach{box-sizing:border-box!important}
+
+/* ── THE WRITING SITS RIGHT WITH THE MIC ──
+   Seating the mic marks the board .lc-mic-card, and an old
+   left-mic rule then squeezed the words into a narrow column
+   (56px reserved on the left for a mic that no longer sits
+   there). The mic sits on the RIGHT: the words keep their
+   normal left edge and reserve the right side for the mic. */
+#mailApp #mailBlocks .lc-mic-card .mail-text{padding-left:18px!important;padding-right:52px!important}
+
+/* ── THE RECIPIENT DROPDOWN IS OUR DROPDOWN (his ruling,
+   18:45 MST) ── "Is that the same dropdown that we use for the
+   plus button or in the sidebar menus? Those are not our
+   buttons." The send-to menu now carries the plus menu's own
+   material — the .clone-row language of the add panel: deep
+   layered gradient, a rim of light in each item's own house
+   colour (fix9-js assigns --c/--cg per row), glow on hover,
+   push-in on press. Same component language as the plus menu
+   and the sidebar menus — because it is the same house. */
+#lcSendToMenu{background:linear-gradient(180deg,#1b1c22,#060708)!important;
+  border:1.5px solid rgba(255,255,255,.28)!important;border-radius:14px!important;
+  box-shadow:0 24px 48px rgba(0,0,0,.7),0 0 12px rgba(255,255,255,.12)!important;padding:6px!important}
+#lcSendToMenu .lc-st-row{
+  background:linear-gradient(180deg,#262633 0%,#13131b 46%,#050607 100%)!important;
+  border:1.5px solid var(--c,#57a0ff)!important;border-radius:12px!important;color:#fff!important;
+  margin:4px 2px!important;width:calc(100% - 4px)!important;box-sizing:border-box!important;
+  box-shadow:0 10px 20px rgba(0,0,0,.8),0 0 16px var(--cg,rgba(87,160,255,.35)),
+    inset 0 2px 0 rgba(255,255,255,.4),inset 0 -8px 14px rgba(0,0,0,.6)!important;
+  text-shadow:0 2px 0 rgba(0,0,0,.85)!important;transition:transform .18s ease,box-shadow .18s ease!important}
+#lcSendToMenu .lc-st-row:hover{transform:translateY(-2px)!important;
+  box-shadow:0 14px 26px rgba(0,0,0,.9),0 0 30px var(--cg,rgba(87,160,255,.5)),
+    inset 0 2px 0 rgba(255,255,255,.5),inset 0 -8px 14px rgba(0,0,0,.55)!important}
+#lcSendToMenu .lc-st-row:active{transform:scale(.97)!important;
+  box-shadow:0 5px 10px rgba(0,0,0,.85),0 0 12px var(--cg,rgba(87,160,255,.4)),
+    inset 0 3px 9px rgba(0,0,0,.7)!important}
+
+</style>
+<script id="fix12-js">
+(function(){
+'use strict';
+function $(s,r){ return (r||document).querySelector(s); }
+function $$(s,r){ return [].slice.call((r||document).querySelectorAll(s)); }
+
+/* ═══ FIX12 — DELETION (Shawn 2026-12-08 18:41–18:43 MST) ═══
+   "This whole thing — delete it. Get rid of the whole thing. You
+   don't need any of this. Nobody told you to put it there."
+   The entire block/chapter apparatus in the mail composer is
+   DELETED — not hidden, not moved to a menu:
+   · every per-board button row (Move up · Move down · Framed: on ·
+     Remove · Bullet: on · Dictate · Play · the purple Save block /
+     Save chapter pills) and the move-orb clusters and caret pairs;
+   · chapter blocks and their naming scaffolding, "Add a line in
+     chapter", the stacked duplicate boards the apparatus made;
+   · the Enter shortcut button, the Add-a-file door, and the
+     signature link-editor rows standing on the face.
+   If saved state holds apparatus blocks, their WORDS are merged
+   into the one writing board (fix10's conversion already kept the
+   original pile whole as a saved piece) and the blocks themselves
+   are deleted from the state.
+   The plus now adds ONE kind of thing only: a plain board,
+   identical to the first — text, the mic inside it, nothing else.
+   What stands on the face: the top bar (date/time, Send top-right)
+   · the recipient line · ONE writing board · ONE Save (the
+   composer's own house-button Save, which actually saves) · ONE
+   plus · the graphite signature. Nothing below the plus. */
+window.__SM_FIX12='fix12-20261209T0145Z';
+
+var APPARATUS = '#mailBlocks .mail-ctl, #mailBlocks .mail-blockbar, ' +
+  '#mailBlocks .lc-mvcluster, #mailBlocks .lc-mail-mv, ' +
+  '#mailBlocks .board-voice, #mailBlocks .f11-pair';
+
+function blockWords(b){
+  if(!b) return '';
+  if(b.type==='chapter'){
+    var parts=[];
+    if((b.name||'').trim()) parts.push(b.name.trim());
+    if((b.hook||'').trim()) parts.push(b.hook.trim());
+    (b.lines||[]).forEach(function(l){ var t=(l&&l.text||'').trim(); if(t) parts.push(t); });
+    return parts.join('\n');
+  }
+  if(b.type==='image' || b.type==='video' || b.type==='audio') return '';
+  return (b.text||'').trim();
+}
+
+/* delete apparatus blocks from the mail state, keeping their words */
+function cleanState(){
+  var m=window.__mail; if(!m || !m.state) return;
+  var st; try{ st=m.state(); }catch(e){ return; }
+  if(!st || !Array.isArray(st.blocks)) return;
+  if(!st.blocks.some(function(b){ return b && b.type!=='line'; })) return;
+  var extra=[], keep=[];
+  st.blocks.forEach(function(b){
+    if(b && b.type==='line'){ keep.push(b); }
+    else { var w=blockWords(b); if(w) extra.push(w); }
+  });
+  if(!keep.length){
+    keep=[{ id:'f12'+Date.now(), type:'line', text:extra.join('\n'), bullet:true, framed:true }];
+    extra=[];
+  } else if(extra.length){
+    var f=keep[0];
+    f.text=((f.text||'').trim() ? String(f.text).replace(/\s+$/,'')+'\n' : '') + extra.join('\n');
+  }
+  st.blocks.length=0;
+  keep.forEach(function(b){ st.blocks.push(b); });
+  if(m.uaSetText) m.uaSetText(keep[0].id, keep[0].text);
+}
+
+/* ── THE MIC SEAT ──
+   The older mic seat hides #mail-dict whenever no board carries a
+   [data-act="mic"] button — and those buttons are deleted. So
+   fix12 seats the mic itself: inside the writing box, on the
+   RIGHT, over the one board. A style observer answers any later
+   hide in the same breath, so the mic never flickers off the
+   face. The mic is the only dictation control; there is no
+   Dictate button anywhere. */
+function seatMic(){
+  var dict=document.getElementById('mail-dict');
+  var board=document.getElementById('mailBoard');
+  var card=$('#mailBlocks .mail-block');
+  if(!dict || !board || !card) return;
+  $$('#mailBlocks .lc-mic-card').forEach(function(c){ if(c!==card) c.classList.remove('lc-mic-card'); });
+  if(!card.classList.contains('lc-mic-card')) card.classList.add('lc-mic-card');
+  if(!dict.classList.contains('lc-mic-seated')) dict.classList.add('lc-mic-seated');
+  var br=board.getBoundingClientRect(), cr=card.getBoundingClientRect();
+  if(cr.width){
+    var top=(cr.top-br.top+10)+'px', left=(cr.right-br.left-52)+'px';
+    if(dict.style.top!==top) dict.style.top=top;
+    if(dict.style.left!==left) dict.style.left=left;
+  }
+  if(dict.style.display==='none') dict.style.display='';
+}
+function watchMic(){
+  var dict=document.getElementById('mail-dict');
+  if(!dict || dict.__f12Watched) return;
+  dict.__f12Watched=true;
+  new MutationObserver(function(){ seatMic(); })
+    .observe(dict, {attributes:true, attributeFilter:['style','class']});
+}
+
+/* ── NO STACKING UNDER THE COMPOSER (his ruling, 18:45 MST) ──
+   "The message that I wrote definitely wouldn't display right
+   underneath. It's not a DM message back and forth." A sent or
+   saved message does NOT display under the composer: any board
+   rendered into the landed zone is deleted on sight, its label
+   goes with it, and the fold that swapped the composer for the
+   landed piece never stands. The piece itself lives in the mail
+   lists — see the send bridge below. */
+function purgeLanded(){
+  var lz=document.getElementById('mailLanded');
+  if(lz && lz.querySelector('.mail-landed-board')) lz.innerHTML='';
+  var face=document.getElementById('face-mail');
+  if(face && face.classList.contains('lc-mail-folded')) face.classList.remove('lc-mail-folded');
+  $$('#mailApp > .hz-label').forEach(function(n){ n.style.display='none'; });
+  var cf=document.getElementById('mailConfirm');
+  if(cf && /landed mail/.test(cf.textContent||'')){
+    cf.textContent=cf.textContent.replace(/\s*— tap Play on the landed mail to hear it read aloud\.?/, ' Find it any time in your Sent mail.');
+  }
+}
+function watchLanded(){
+  var lz=document.getElementById('mailLanded');
+  if(!lz || lz.__f12Watched) return;
+  lz.__f12Watched=true;
+  new MutationObserver(function(){ purgeLanded(); }).observe(lz, {childList:true, subtree:true});
+}
+
+/* ── THE SEND BRIDGE — a sent mail lands in the SENT LIST ──
+   The mail layer's own Send built the piece and stacked it under
+   the composer; the app's Sent folder never saw it. fix12 writes
+   the sent piece into the app's own mail store (lc-store-v1 —
+   the same store the Sent folder renders) and stands a FRESH
+   composer in its place. Nothing piles up under the composer. */
+var bridgedTs=0;
+function writeSent(saved){
+  try{
+    var raw=localStorage.getItem('lc-store-v1');
+    var store=raw ? JSON.parse(raw) : { mail:[], posts:[], notes:[] };
+    if(!store || typeof store!=='object') return;
+    if(!Array.isArray(store.mail)) store.mail=[];
+    var texts=(saved.blocks||[]).map(function(b){ return b && b.type==='line' ? (b.text||'') : ''; }).filter(Boolean);
+    if(saved.headline) texts.unshift(saved.headline);
+    if(!texts.length) return;
+    var toEl=document.getElementById('lcSendToInput');
+    var toName=(toEl && toEl.value.trim()) || saved.destination || 'Naya';
+    store.mail.unshift({ to:'naya', toName:toName, cat:'Personal', blocks:texts, text:texts.join('\n'), img:null, vid:null, ratio:'16:9' });
+    localStorage.setItem('lc-store-v1', JSON.stringify(store));
+  }catch(e){}
+}
+function freshComposer(){
+  var m=window.__mail; if(!m || !m.state || !m.uaSetText) return;
+  var st; try{ st=m.state(); }catch(e){ return; }
+  if(!st || !Array.isArray(st.blocks)) return;
+  var first=null;
+  st.blocks.forEach(function(b){ if(b && b.type==='line' && !first) first=b; });
+  if(!first) return;
+  st.blocks.length=0; st.blocks.push(first);
+  m.uaSetText(first.id, '');
+}
+document.addEventListener('click', function(e){
+  var b=e.target && e.target.closest ? e.target.closest('#mailSendBtn') : null;
+  if(!b) return;
+  setTimeout(function(){
+    var s=window.__mailSaved;
+    if(s && s.saveKind==='send' && s.ts && s.ts!==bridgedTs){
+      bridgedTs=s.ts;
+      writeSent(s);
+      freshComposer();
+      purgeLanded();
+    }
+  }, 600);
+}, true);
+
+/* delete the apparatus nodes from the composer's DOM */
+function purge(){
+  cleanState();
+  $$(APPARATUS).forEach(function(n){ n.remove(); });
+  $$('#mailBlocks .mail-chapter, #mailBlocks .mail-audio-block, #mailBlocks .mail-media').forEach(function(n){ n.remove(); });
+  var enter=document.getElementById('mail-enter'); if(enter) enter.remove();
+  $$('#mailApp .sig-links, #mailApp .lc-sig-x').forEach(function(n){ n.remove(); });
+  seatMic(); watchMic();
+  purgeLanded(); watchLanded();
+}
+
+/* ── THE PLUS ADDS A PLAIN BOARD — one kind of thing only. The
+   click is taken in the capture phase, before the panel/menu
+   machinery can open: no panel, no chapter door, no choices —
+   a plain board lands under the last one and the words go there. ── */
+document.addEventListener('click', function(e){
+  var pb=e.target && e.target.closest ? e.target.closest('#mailBlocks .mail-plusbtn') : null;
+  if(!pb) return;
+  e.preventDefault(); e.stopPropagation();
+  var m=window.__mail; if(!m || !m.uaPushMedia) return;
+  var at=parseInt(pb.getAttribute('data-plus')||'0',10);
+  window.__mailPendingInsert=at;
+  m.uaPushMedia({ id:'f12l'+Date.now(), type:'line', text:'', bullet:true, framed:true });
+  setTimeout(function(){
+    purge();
+    var els=$$('#mailBlocks .mail-text');
+    var t=els[els.length-1];
+    if(t){ t.scrollIntoView({block:'center'}); t.focus(); }
+  }, 90);
+}, true);
+
+/* ── THE MIC INSIDE THE BOX IS THE DICTATION DOOR ──
+   The layer's dictation listener keys on a click of the board's
+   old [data-act="mic"] button — a button that no longer exists.
+   The in-box mic therefore fires that same door itself: it lends
+   the listener a trigger for the length of one click and takes
+   it back in the same instant. No button ever stands on a board;
+   the mic in the box is the only dictation control, on the right,
+   where he writes. */
+document.addEventListener('click', function(e){
+  var d=e.target && e.target.closest ? e.target.closest('#mail-dict') : null;
+  if(!d) return;
+  var textEl=$('#mailBlocks .mail-text'); if(!textEl) return;
+  var id=textEl.getAttribute('data-text'); if(!id) return;
+  var board=textEl.closest('.mail-block') || textEl.parentNode; if(!board) return;
+  e.preventDefault(); e.stopPropagation();
+  var tmp=document.createElement('button');
+  tmp.type='button'; tmp.setAttribute('data-act','mic'); tmp.setAttribute('data-id', id);
+  tmp.style.display='none';
+  board.appendChild(tmp);
+  tmp.click();
+  tmp.remove();
+}, true);
+
+/* ── THE PANEL'S CHAPTER DOOR, IN MAIL, SEATS A PLAIN BOARD ──
+   (the shared add-panel is other faces' machinery too; in the mail
+   composer the chapter row is deleted from the panel whenever the
+   panel stands over the mail face, and fix11's old chapter handler
+   is answered by cleanState, which deletes any chapter block and
+   keeps only its words.) */
+function purgePanel(){
+  var face=document.getElementById('face-mail');
+  if(!face || face.offsetParent===null && !face.classList.contains('on')) return;
+  var card=document.querySelector('.lc-add-card'); if(!card) return;
+  $$('[data-pact="lc-addchapter"]', card).forEach(function(n){
+    var row=n.closest('button, .lc-add-row, li') || n; row.remove();
+  });
+}
+setInterval(function(){ purge(); purgePanel(); }, 300);
+document.addEventListener('DOMContentLoaded', function(){ setTimeout(purge, 350); });
 })();
 
 </script>
