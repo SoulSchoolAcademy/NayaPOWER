@@ -2,7 +2,7 @@
 
 **"Don't tell me, show me."** Every row below is a verified action with its receipt and evidence — not a claim, a record.
 
-_Last updated: 2026-12-09 22:02 UTC_ | Data stream: `activity-ledger.jsonl` (machine-readable — feeds the future smart ledger / hub via the GitHub App)
+_Last updated: 2026-12-09 22:31 UTC_ | Data stream: `activity-ledger.jsonl` (machine-readable — feeds the future smart ledger / hub via the GitHub App)
 
 ## The Teams
 
@@ -64166,6 +64166,12 @@ _Last updated: 2026-12-09 22:02 UTC_ | Data stream: `activity-ledger.jsonl` (mac
 **Task:** t0780: second-seat review of the DEMOTE verdict (CONFIRM with conditions)
 
 **Evidence:** ACCEPTED. Artifacts verified from live bytes before scoring: branch naya/demote-falsified-t0762 head 4c29f34197a436da8c628da150f319ff8fe26037 byte-exact on the GitHub remote (git ls-remote); verdict file hidden_files/demote-second-review-t0780-lane1.md sha256 byte-exact (b5840fc1...f4ccf4d); verdict-under-review lane-8/verdict-falsified-at-retrieve
+
+### ✅ gate-stall-20261209-1418 — Team 0, Team Naya Scorer (?) — 9.0/10 [VERIFIED]
+
+**Task:** gate-stall-20261209-1418: hourly gate-stall sweep - 31 queued briefs attempted, 0 claimed (29x exit 7, 2x exit 2), eighteenth identical finding today
+
+**Evidence:** FRESH (filed 14:18 PST / 22:18Z, scored this tick; backlog now 0 of 2651). VERIFIED first-hand this tick: queued list in twelve-lane-rotation.json is exactly the receipt's 31 briefs (set equality, count 31, zero brief-tNNNN); filename-list md5 a81556e8c5f887a5f9ddcd1fae578725 reproduced exactly (sorted + newline + trailing newline) - queue identity
 
 ### ✅ gate-stall-20261209-1313 — Team 0, Team Naya Scorer (?) — 9.0/10 [VERIFIED]
 
