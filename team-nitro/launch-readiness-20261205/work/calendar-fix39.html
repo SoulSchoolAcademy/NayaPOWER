@@ -5551,9 +5551,8 @@ body {
   #dayScroll .notif-slide .nblock{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:7px!important;padding:14px 8px!important;min-height:104px!important;width:auto!important}
   #dayScroll .notif-slide .nblock:nth-child(3),
   #dayScroll .notif-slide .nblock:nth-child(6){grid-column:1/-1}
-  #dayScroll .notif-slide .nb-ico{display:inline-flex;color:var(--sc,#fff)}
-  #dayScroll .notif-slide .nb-ico svg{width:30px;height:30px}
-  #dayScroll .notif-slide .nb-name{font-size:17px!important;color:#fff!important}
+  #dayScroll .notif-slide .nb-ico{display:inline-flex!important;color:var(--sc,#fff)}
+  #dayScroll .notif-slide .nb-ico svg{width:30px!important;height:30px!important}
 }
 
 /* (12) NEWS HUB (phone): Local / Provincial / Global stack
@@ -9755,15 +9754,37 @@ function bfMakeOrb(inner, size, extraClass){
           }
         });
       }
-      /* (8) the Notifications tiles wear their glyphs - harvested
-         from the worlds icons, never invented */
-      var labelToGlyph = { "Personal": "Personal feed", "Business": "Business feed", "Your Worlds": "Your world", "Mail": "Smart Mail" };
+      /* (8) the Notifications tiles wear their glyphs - the page's
+         own ICONS strings, read out of the page's own source and
+         seated verbatim, never invented */
+      var ICON_KEYS = { "Personal": "user", "Business": "briefcase", "Your Worlds": "worlds", "Smart Notes": "note", "Appointments": "calendar", "Mail": "mail" };
+      if (!window.__f39Icons) {
+        var allTxt = "";
+        document.querySelectorAll("script").forEach(function (sc) { allTxt += sc.textContent + String.fromCharCode(10); });
+        var found = {};
+        Object.keys(ICON_KEYS).forEach(function (label) {
+          /* ICONS are built by the page's icon() helper from inner
+             fragments - take the fragment and wrap it in the helper's
+             own svg shell, byte for byte */
+          var needle = ICON_KEYS[label] + ": icon('";
+          var at = allTxt.indexOf(needle);
+          if (at >= 0) {
+            var fragStart = at + needle.length;
+            var fragEnd = allTxt.indexOf("')", fragStart);
+            if (fragEnd > fragStart) {
+              var frag = allTxt.slice(fragStart, fragEnd).split(String.fromCharCode(92) + '"').join('"');
+              found[label] = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + frag + "</svg>";
+            }
+          }
+        });
+        window.__f39Icons = found;
+      }
       document.querySelectorAll("#dayScroll .notif-slide .nblock").forEach(function (nb) {
         if (nb.querySelector(".nb-ico")) return;
         var name = nb.querySelector(".nb-name");
         if (!name) return;
         var key = name.textContent.replace(/\s+/g, " ").trim();
-        var g = glyphs[labelToGlyph[key] || ""];
+        var g = window.__f39Icons[key];
         if (!g) return;
         var s = document.createElement("span");
         s.className = "nb-ico";
