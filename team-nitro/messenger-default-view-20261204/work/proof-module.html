@@ -6013,7 +6013,7 @@ function $$(s,r){ return [].slice.call((r||document).querySelectorAll(s)); }
        companionParts (+ companion text, back-compatible); the
        Text / Image tools switch that side between the text board
        and a chosen image (block.sideMode / block.sideImg). ═══ */
-window.__SM_FIX15='fix19-20261209T1015Z';
+window.__SM_FIX15='fix20-20261209T1917Z';
 
 function mailState(){ try{ return window.__mail ? window.__mail.state() : null; }catch(e){ return null; } }
 function kickAutosave(){ var h=document.getElementById('mailHeadline'); if(h) h.dispatchEvent(new Event('input',{bubbles:true})); }
@@ -6358,7 +6358,7 @@ function $$(s,r){ return [].slice.call((r||document).querySelectorAll(s)); }
        four arrangement boards (Thirds · Two-Thirds Left ·
        Two-Thirds Right · Full Board) carry the arrangement
        toggle, on the seated board; no other board carries one. ═══ */
-window.__SM_FIX16='fix19-20261209T1015Z';
+window.__SM_FIX16='fix20-20261209T1917Z';
 
 function mailState(){ try{ return window.__mail ? window.__mail.state() : null; }catch(e){ return null; } }
 function kickAutosave(){ var h=document.getElementById('mailHeadline'); if(h) h.dispatchEvent(new Event('input',{bubbles:true})); }
@@ -7053,7 +7053,7 @@ function $$(s,r){ return [].slice.call((r||document).querySelectorAll(s)); }
        the board, its other lines and their words are untouched.
        The house law: every board and line is removable by its
        owner. ═══ */
-window.__SM_FIX17='fix19-20261209T1015Z';
+window.__SM_FIX17='fix20-20261209T1917Z';
 
 function mailState(){ try{ return window.__mail ? window.__mail.state() : null; }catch(e){ return null; } }
 function kickAutosave(){ var h=document.getElementById('mailHeadline'); if(h) h.dispatchEvent(new Event('input',{bubbles:true})); }
@@ -7284,7 +7284,7 @@ document.addEventListener('DOMContentLoaded', function(){ setTimeout(settle17, 4
    saves are recorded in the seam registry and reported honestly. */
 (function(){
 'use strict';
-window.__SM_FIX18 = 'fix19-20261209T1015Z';
+window.__SM_FIX18 = 'fix20-20261209T1917Z';
 
 function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
 function lsGet(k){ try{ var v = localStorage.getItem(k); return v ? JSON.parse(v) : null; }catch(e){ return null; } }
@@ -7498,7 +7498,7 @@ var wrapIv = setInterval(function(){ wrapConvert(); enhanceLists(); if(++wrapTri
   setTimeout(function(){ clearInterval(iv); }, 20000);
 });
 
-window.__f18 = { version: 'fix19-20261209T1015Z', registry: readReg, enhanceLists: enhanceLists, enhanceMailList: enhanceMailList };
+window.__f18 = { version: 'fix20-20261209T1917Z', registry: readReg, enhanceLists: enhanceLists, enhanceMailList: enhanceMailList };
 })();
 
 </script>
@@ -7663,7 +7663,7 @@ window.__f18 = { version: 'fix19-20261209T1015Z', registry: readReg, enhanceList
        below that repairs exactly that malformed shape. ═══ */
 (function(){
 'use strict';
-window.__SM_FIX19 = 'fix19-20261209T1015Z';
+window.__SM_FIX19 = 'fix20-20261209T1917Z';
 function $(s, r){ return (r || document).querySelector(s); }
 function $$(s, r){ return [].slice.call((r || document).querySelectorAll(s)); }
 function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
@@ -11022,7 +11022,7 @@ new MutationObserver(function(){ boot(); }).observe(document.body||document.docu
    (8) List cards = the Hub person card adapted: centred big initial,
    name centred under it, no percentage chips, same four buttons.
    ═══════════════════════════════════════════════════════════════════ */
-window.__SM_FIX19B = 'fix19-20261209T1015Z';
+window.__SM_FIX19B = 'fix20-20261209T1917Z';
 (function(){
 'use strict';
 function $(s, r){ return (r||document).querySelector(s); }
@@ -12014,6 +12014,690 @@ new MutationObserver(schedule).observe(document.body, { childList:true, subtree:
 settle();
 setTimeout(settle, 600); setTimeout(settle, 1600); setTimeout(settle, 3200);
 setTimeout(settle, 5200); setTimeout(settle, 9000);
+})();
+</script>
+
+
+<!-- FIX20 seam: one-row top bar, DM Save/Send inside + Save dropdown (text/voice note), name orb at edge, plus inside right, voice pills deleted, toggle at bottom, board menu whole at 390, picture own exit, New Mail, editor kits in place, one-line family foot row, Preview at the bottom -->
+<style id="fix20-css">
+/* ═══ FIX20 — SHAWN'S MAIL + MESSENGER RULINGS (2026-12-09 10:47–11:14 MST).
+   One seam over fix19/fix19b. House family ONLY: obsidian/graphite body,
+   flow-of-energy orb icon, white readable glyph/text, press-in. No candy
+   pills anywhere in this seam. All seam text 17px (design-laws §2.3). ═══ */
+
+/* ── shared family dress ── */
+#mailApp .f20-orb, .f20-orb{
+  position:relative; flex:0 0 auto; width:26px; height:26px; border-radius:50%;
+  overflow:hidden; display:inline-block; vertical-align:middle;
+  border:1.5px solid var(--oc,#8e24aa);
+  box-shadow:0 0 10px var(--ocg,rgba(142,36,170,.55)), inset 0 1px 2px rgba(255,255,255,.5), inset 0 -4px 7px rgba(0,0,0,.55);
+  background:radial-gradient(circle at 32% 28%, #3a3a44, #101014 58%, #050506);
+}
+#mailApp .f20-orb i, .f20-orb i{
+  position:absolute; inset:-45%; border-radius:50%;
+  background:conic-gradient(from 0deg, transparent 0 24%, var(--oc,#8e24aa) 38%, transparent 52%, var(--oc,#8e24aa) 74%, transparent 88%);
+  opacity:.9; animation:f20orbflow 7s linear infinite;
+}
+#mailApp .f20-orb svg, .f20-orb svg{
+  position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+  width:15px; height:15px; color:#fff; z-index:2;
+  filter:drop-shadow(0 1px 2px rgba(0,0,0,.75));
+}
+@keyframes f20orbflow{ to{ transform:rotate(360deg); } }
+
+/* ═══ ITEM 1 — TOP BAR: ONE ROW ═══ */
+.lc-dayline{ display:flex !important; align-items:center !important; gap:10px !important; }
+.lc-dayline .lc-top{ display:contents !important; }
+.lc-dayline #btn-contacts{ margin-left:auto !important; }
+.lc-dayline #btn-notif{ margin-left:0 !important; }
+.lc-top.f20-emptied{ display:none !important; }
+
+/* ═══ ITEMS 2–7 — DM WRITE BOX ═══ */
+/* Save inside the box at its end, beside ONE visible paper-plane send */
+.lc-block .gboard-body .f19b-dm-saverow{
+  display:flex !important; align-items:center !important; justify-content:flex-end !important;
+  gap:10px !important; margin-top:8px !important; width:100%;
+}
+.lc-block .gboard-body .f19b-dm-actions{
+  display:inline-flex !important; align-items:center !important; gap:10px !important;
+  margin-left:auto !important;
+}
+/* the send the base hides at desktop: visible, family, beside Save */
+.lc-block .gboard-body #btn-send{
+  display:inline-flex !important; visibility:visible !important; opacity:1 !important;
+  width:auto !important; height:auto !important; min-width:52px; min-height:44px;
+  align-items:center !important; justify-content:center !important; gap:8px !important;
+  background:linear-gradient(180deg,#121218,#0a0a0e 48%,#050607) !important;
+  color:#fff !important; border:1.5px solid #0f52ba !important; border-radius:14px !important;
+  padding:9px 14px !important; font-size:17px !important; font-weight:600 !important;
+  box-shadow:0 0 14px rgba(15,82,186,.5), inset 0 1px 0 rgba(255,255,255,.28), inset 0 -6px 12px rgba(0,0,0,.5) !important;
+  cursor:pointer; position:relative !important; inset:auto !important; transform:none;
+}
+.lc-block .gboard-body #btn-send:active{ transform:scale(.97) !important; }
+.lc-block .gboard-body #btn-send .orb{ width:26px !important; height:26px !important; display:inline-block !important; visibility:visible !important; }
+/* Save wears the family dress too, with its dropdown caret */
+.f20-savewrap{ position:relative; display:inline-flex; }
+.f19b-dm-save{
+  display:inline-flex !important; align-items:center !important; gap:8px !important;
+  background:linear-gradient(180deg,#121218,#0a0a0e 48%,#050607) !important;
+  color:#fff !important; border:1.5px solid #8e24aa !important; border-radius:14px !important;
+  padding:9px 16px !important; font-size:17px !important; font-weight:600 !important;
+  box-shadow:0 0 14px rgba(142,36,170,.45), inset 0 1px 0 rgba(255,255,255,.28), inset 0 -6px 12px rgba(0,0,0,.5) !important;
+  cursor:pointer;
+}
+.f19b-dm-save:active{ transform:scale(.97); }
+.f20-savemenu{
+  position:absolute; right:0; bottom:calc(100% + 8px); z-index:90; min-width:230px;
+  background:linear-gradient(180deg,#14141a,#0a0a0e); border:1.5px solid #8e24aa; border-radius:14px;
+  box-shadow:0 10px 30px rgba(0,0,0,.6), 0 0 14px rgba(142,36,170,.4); padding:6px;
+}
+.f20-savemenu[hidden]{ display:none !important; }
+.f20-savemenu button{
+  display:flex; align-items:center; gap:9px; width:100%; text-align:left;
+  background:transparent; border:0; color:#fff; font-size:17px; font-weight:600;
+  padding:10px 12px; border-radius:10px; cursor:pointer;
+}
+.f20-savemenu button:hover{ background:rgba(142,36,170,.22); }
+/* the standalone voice-note pills are DELETED (items 6 + 11) */
+.f19b-vnbtn-dm, .mail-sendbar .f19b-vnbtn{ display:none !important; }
+/* item 4 — the writer's name orb hard against the block's right edge */
+.lc-block .gboard-head{ position:relative !important; }
+.lc-block .gboard-head .lc-headorb{
+  position:absolute !important; right:0 !important; left:auto !important;
+  top:50%; transform:translateY(-50%); margin:0 !important;
+}
+/* item 5 — plus just below the box, furthest right, INSIDE the block */
+.f19b-dm-under{
+  display:flex !important; justify-content:flex-end !important; align-items:center !important;
+  width:100% !important; padding:4px 2px 0 0 !important; margin:0 !important;
+}
+.f19b-dm-under #btn-addplus{
+  flex:0 0 auto !important; margin-left:auto !important; position:relative !important;
+  inset:auto !important;
+}
+/* item 7 — the write block sits closer to the bottom */
+.lc-comp-cluster.dm{ padding-bottom:2px !important; }
+.f19b-dm-saverow{ margin-bottom:0 !important; }
+/* the voice-note board Save's dropdown creates: text + one play toggle */
+.f20-vnboard{
+  display:flex; align-items:center; gap:10px; margin-top:10px;
+  background:linear-gradient(180deg,#14141a,#0a0a0e); border:1.5px solid #6d28d9;
+  border-radius:14px; padding:10px 14px; color:#fff;
+}
+.f20-vnboard .f20-vn-text{ flex:1 1 auto; font-size:17px; }
+.f20-vnboard .f20-vn-play{
+  display:inline-flex; align-items:center; gap:8px; flex:0 0 auto;
+  background:linear-gradient(180deg,#121218,#0a0a0e 48%,#050607); color:#fff;
+  border:1.5px solid #6d28d9; border-radius:999px; padding:8px 16px;
+  font-size:17px; font-weight:600; cursor:pointer;
+  box-shadow:0 0 12px rgba(109,40,217,.5), inset 0 1px 0 rgba(255,255,255,.28);
+}
+.f20-vnboard .f20-vn-play:active{ transform:scale(.97); }
+
+/* ═══ ITEM 12 — Messenger/Mail toggle at the BOTTOM ═══ */
+.lc-switch.f20-bottomswitch{
+  position:fixed !important; left:50% !important; transform:translateX(-50%) !important;
+  top:auto !important; z-index:120 !important;
+}
+
+/* ═══ F1 — THE BOARD MENU RENDERS WHOLE AT 390 ═══ */
+.clone-menu{ min-width:250px !important; }
+.clone-menu .clone-row{ width:100% !important; }
+.clone-menu .clone-row .lbl{ display:inline !important; visibility:visible !important; opacity:1 !important; }
+@media (max-width: 600px){
+  .clone-menu{
+    position:fixed !important; left:12px !important; right:12px !important;
+    width:auto !important; min-width:0 !important; z-index:999 !important;
+  }
+  .clone-menu .clone-x{ right:8px !important; left:auto !important; }
+}
+
+/* ═══ ITEMS 8–11 + 14 — MAIL FACE ═══ */
+/* ── item 11: the foot row — ONE tight line against the signature board ── */
+#mailApp .hz-bar.mail-sendbar{
+  display:flex !important; flex-wrap:nowrap !important; align-items:center !important;
+  gap:10px !important; margin-top:6px !important; padding:0 !important;
+  background:transparent !important; border:0 !important; box-shadow:none !important;
+  position:relative;
+}
+#mailApp .mail-sendbar #f13SendRow,
+#mailApp .mail-sendbar .f9-sendseat{ display:contents !important; }
+#mailApp .mail-sendbar #lcSendToMenu{
+  position:absolute !important; right:0 !important; bottom:calc(100% + 8px) !important;
+  top:auto !important; left:auto !important; z-index:60;
+}
+#mailApp .mail-sendbar .mail-dd{ order:1; flex:0 0 auto; }
+#mailApp .mail-sendbar #mailAttachDoor{ order:2; flex:0 0 auto; }
+#mailApp .mail-sendbar #f19PreviewBtn{ order:3; flex:0 0 auto; margin-left:auto !important; }
+#mailApp .mail-sendbar .f19b-schedbtn{ order:4; flex:0 0 auto; }
+#mailApp .mail-sendbar #mailSendBtn{ order:5; flex:0 0 auto; margin:0 !important; }
+#mailApp .mail-sendbar #f13PeopleBtn{ order:6; flex:0 0 auto; margin:0 !important; }
+#mailApp .mail-attach{ margin-top:8px; }
+/* family dress for every foot-row button — incl. item 14's Preview */
+#mailApp .mail-sendbar #mailSendBtn,
+#mailApp .mail-sendbar #mailSaveBtn,
+#mailApp .mail-sendbar #mailAttachDoor,
+#mailApp .mail-sendbar .f19b-schedbtn,
+#mailApp .mail-sendbar #f13PeopleBtn,
+#mailApp .mail-sendbar #f19PreviewBtn{
+  display:inline-flex !important; align-items:center !important; gap:9px !important;
+  background:linear-gradient(180deg,#121218,#0a0a0e 48%,#050607) !important;
+  color:#fff !important; border:1.5px solid var(--c,#8e24aa) !important;
+  border-radius:14px !important; padding:9px 16px !important;
+  font-size:17px !important; font-weight:600 !important; line-height:1.1 !important;
+  text-shadow:none !important; cursor:pointer; white-space:nowrap;
+  box-shadow:0 0 14px var(--cg,rgba(142,36,170,.45)), inset 0 1px 0 rgba(255,255,255,.28), inset 0 -6px 12px rgba(0,0,0,.5) !important;
+}
+#mailApp .mail-sendbar #mailSendBtn:hover,
+#mailApp .mail-sendbar #mailSaveBtn:hover,
+#mailApp .mail-sendbar #mailAttachDoor:hover,
+#mailApp .mail-sendbar .f19b-schedbtn:hover,
+#mailApp .mail-sendbar #f13PeopleBtn:hover,
+#mailApp .mail-sendbar #f19PreviewBtn:hover{ transform:translateY(-1px); filter:brightness(1.18); }
+#mailApp .mail-sendbar #mailSendBtn:active,
+#mailApp .mail-sendbar #mailSaveBtn:active,
+#mailApp .mail-sendbar #mailAttachDoor:active,
+#mailApp .mail-sendbar .f19b-schedbtn:active,
+#mailApp .mail-sendbar #f13PeopleBtn:active,
+#mailApp .mail-sendbar #f19PreviewBtn:active{ transform:scale(.97); }
+#mailApp .mail-sendbar .f19b-schedbtn{ --c:#c2410c; --cg:rgba(194,65,12,.5); }
+#mailApp .mail-sendbar #f19PreviewBtn{ --c:#0f52ba; --cg:rgba(15,82,186,.5); }
+#mailApp .mail-sendbar #f13PeopleBtn{ --c:#8e24aa; --cg:rgba(142,36,170,.5); padding:9px 12px !important; position:static !important; inset:auto !important; transform:none !important; }
+
+/* ── item 8: the picture's OWN exit, on the board itself ── */
+#mailApp #mailBlocks .mail-media{ position:relative; }
+#mailApp .f20-picexit{
+  position:absolute; top:10px; right:10px; z-index:30;
+  display:inline-flex; align-items:center; gap:8px;
+  background:linear-gradient(180deg,#121218,#0a0a0e 48%,#050607);
+  color:#fff; border:1.5px solid #c62828; border-radius:999px;
+  padding:7px 14px 7px 9px; font-size:17px; font-weight:600; cursor:pointer;
+  box-shadow:0 0 12px rgba(198,40,40,.5), inset 0 1px 0 rgba(255,255,255,.28);
+}
+#mailApp .f20-picexit:hover{ filter:brightness(1.25); }
+#mailApp .f20-picexit:active{ transform:scale(.97); }
+#mailApp .f20-picexit .f20-orb{ width:20px; height:20px; --oc:#c62828; --ocg:rgba(198,40,40,.55); }
+#mailApp .f20-picexit .f20-orb svg{ width:11px; height:11px; }
+#mailApp .f20-picmenu{
+  position:absolute; top:52px; right:10px; z-index:31; min-width:230px;
+  background:linear-gradient(180deg,#14141a,#0a0a0e); border:1.5px solid #c62828; border-radius:14px;
+  box-shadow:0 10px 30px rgba(0,0,0,.6), 0 0 14px rgba(198,40,40,.35); padding:6px;
+}
+#mailApp .f20-picmenu[hidden]{ display:none !important; }
+#mailApp .f20-picmenu button{
+  display:flex; align-items:center; gap:9px; width:100%; text-align:left;
+  background:transparent; border:0; color:#fff; font-size:17px; font-weight:600;
+  padding:10px 12px; border-radius:10px; cursor:pointer;
+}
+#mailApp .f20-picmenu button:hover{ background:rgba(198,40,40,.2); }
+
+/* ── item 9: New Mail, top-right of the mail face ── */
+#mailApp{ position:relative; }
+#mailApp #f20NewMail{
+  position:absolute; top:2px; right:2px; z-index:40;
+  display:inline-flex; align-items:center; gap:9px;
+  background:linear-gradient(180deg,#121218,#0a0a0e 48%,#050607);
+  color:#fff; border:1.5px solid #07925f; border-radius:14px;
+  padding:9px 16px; font-size:17px; font-weight:600; cursor:pointer;
+  box-shadow:0 0 14px rgba(7,146,95,.5), inset 0 1px 0 rgba(255,255,255,.28), inset 0 -6px 12px rgba(0,0,0,.5);
+}
+#mailApp #f20NewMail:hover{ transform:translateY(-1px); filter:brightness(1.18); }
+#mailApp #f20NewMail:active{ transform:scale(.97); }
+#mailApp #f20NewMail .f20-orb{ --oc:#07925f; --ocg:rgba(7,146,95,.55); }
+#f20Drafts{ margin-top:14px; }
+#f20Drafts .f20-draft-row{
+  display:flex; align-items:center; gap:10px; margin-top:8px;
+  background:linear-gradient(180deg,#121218,#0a0a0e 48%,#050607);
+  border:1.5px solid #6d28d9; border-radius:14px; padding:10px 14px; color:#fff;
+}
+#f20Drafts .f20-draft-row .f20-draft-meta{ flex:1 1 auto; font-size:17px; }
+#f20Drafts .f20-draft-row button{
+  background:linear-gradient(180deg,#121218,#0a0a0e 48%,#050607); color:#fff;
+  border:1.5px solid #8e24aa; border-radius:999px; padding:6px 14px;
+  font-size:17px; font-weight:600; cursor:pointer;
+}
+
+/* ── item 10/13: no control floats detached above its editor ── */
+.f19b-kit{ position:static !important; inset:auto !important; transform:none !important; }
+
+/* 390: the phone block column is 262px — five 17px family buttons plus
+   the dropdown cannot stand on one line inside it without clipping
+   (the fix19 defect). The cluster therefore wraps TIGHT inside the
+   column, nothing clipped, ruled order intact: Preview on its own line
+   at the top of the foot zone, Save · Add a file on the next line, and
+   Scheduler · Send · dropdown closing at the right corner. At desktop
+   widths the one line holds exactly as ruled. */
+@media (max-width: 600px){
+  #mailApp .hz-bar.mail-sendbar{ flex-wrap:wrap !important; row-gap:8px !important; gap:4px !important;
+    width:calc(100% + 38px) !important; margin-left:-19px !important; }
+  #mailApp .mail-sendbar #f19PreviewBtn{ order:0 !important; flex:0 0 100% !important; margin-left:0 !important; justify-content:center !important; }
+  #mailApp .mail-sendbar .mail-dd{ order:1 !important; }
+  #mailApp .mail-sendbar #mailAttachDoor{ order:2 !important; }
+  #mailApp .mail-sendbar .f19b-schedbtn{ order:4 !important; margin-left:auto !important; }
+  #mailApp .mail-sendbar #mailSendBtn{ order:5 !important; }
+  #mailApp .mail-sendbar #f13PeopleBtn{ order:6 !important; }
+  #mailApp .mail-sendbar #mailSendBtn,
+  #mailApp .mail-sendbar #mailSaveBtn,
+  #mailApp .mail-sendbar #mailAttachDoor,
+  #mailApp .mail-sendbar .f19b-schedbtn{ padding:7px 8px !important; gap:5px !important; }
+  #mailApp .mail-sendbar #f13PeopleBtn{ padding:7px 6px !important; }
+  #mailApp .mail-sendbar .f20-orb{ width:20px; height:20px; }
+}
+/* 390: the one foot line still holds — tighter padding, same line */
+@media (max-width: 480px){
+  #mailApp .hz-bar.mail-sendbar{ gap:6px !important; }
+  #mailApp .mail-sendbar #mailSendBtn,
+  #mailApp .mail-sendbar #mailSaveBtn,
+  #mailApp .mail-sendbar #mailAttachDoor,
+  #mailApp .mail-sendbar .f19b-schedbtn,
+  #mailApp .mail-sendbar #f19PreviewBtn{ padding:8px 10px !important; gap:6px !important; }
+  #mailApp .mail-sendbar #f13PeopleBtn{ padding:8px 9px !important; }
+  #mailApp .f20-orb{ width:22px; height:22px; }
+  #mailApp .f20-orb svg{ width:13px; height:13px; }
+  #mailApp #f20NewMail{ padding:8px 12px; }
+}
+
+</style>
+<script>
+/* ═══ FIX20 — SHAWN'S MAIL + MESSENGER RULINGS (2026-12-09 10:47–11:14 MST).
+   The base re-seats its own buttons on every render; fix19b re-asserted
+   on settle and lost at desktop width. This seam defeats the mechanism
+   at its root: a MutationObserver re-seats the ruled geometry within a
+   frame of ANY base render, at BOTH widths, forever — not on a timer's
+   luck. Items: (1) one-row top bar · (2) DM Save+Send inside the box,
+   one send only · (3) Save dropdown: Save as text / Save as voice note
+   (voice note made from the dictated words; text + note travel together)
+   · (4) name orb at the right edge, stray send-orb gone · (5) plus below
+   the box, furthest right, inside · (6) standalone Voice note pills
+   deleted · (7) freed lines reclaimed · (8) picture board's own exit:
+   remove / replace / convert, proven in the restored state · (9) New
+   Mail door, drafts preserved · (10/13) no detached floating editor
+   rows · (11) mail foot row one family line · (12) Messenger/Mail
+   toggle at the bottom · (14) Preview button at the bottom, the
+   top-corner "See it finished" control relocated + relabelled · (F1)
+   board menu renders whole at 390. ═══ */
+(function(){
+'use strict';
+window.__SM_FIX20 = 'fix20-20261209T1917Z';
+function $(s, r){ return (r || document).querySelector(s); }
+function $$(s, r){ return [].slice.call((r || document).querySelectorAll(s)); }
+function orb(color, svg){
+  return '<span class="f20-orb" style="--oc:' + color + ';--ocg:' + color + '8c" aria-hidden="true"><i></i>' + svg + '</span>';
+}
+var G = {
+  check:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/></svg>',
+  clip:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.5l-8.5 8.5a5.5 5.5 0 0 1-7.8-7.8L13 4.9a3.7 3.7 0 0 1 5.2 5.2l-8.2 8.2a1.85 1.85 0 0 1-2.6-2.6l7.4-7.4"/></svg>',
+  clock:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',
+  plane:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3L10.2 13.8M21 3l-6.8 18-3.4-7.2L3.6 10.4L21 3z"/></svg>',
+  eye:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+  plus:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg>',
+  x:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>',
+  mic:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>'
+};
+function addOrb(btn, color, svg){
+  if(!btn || btn.querySelector('.f20-orb')) return;
+  var s = document.createElement('span'); s.innerHTML = orb(color, svg);
+  btn.insertBefore(s.firstChild, btn.firstChild);
+}
+
+/* ── (1) TOP BAR: one row ── */
+function topBar(){
+  /* every face carries its own .lc-top/.lc-dayline pair — merge them all */
+  $$('.lc-top').forEach(function(top){
+    if(top.classList.contains('f20-emptied')) return;
+    var host = top.parentElement; if(!host) return;
+    var day = host.querySelector('.lc-dayline') || top.previousElementSibling;
+    if(!day || !day.classList || !day.classList.contains('lc-dayline')) return;
+    var kids = [].slice.call(top.children);
+    kids.forEach(function(k){ day.appendChild(k); });
+    top.classList.add('f20-emptied');
+  });
+}
+
+/* ── (2–7) DM WRITE BOX ── */
+function dmText(){
+  var g = $('#blocks .lc-block .gboard-body') || $('#blocks .lc-block');
+  var ta = g ? (g.querySelector('textarea') || g.querySelector('[contenteditable]')) : null;
+  return ta ? (ta.value != null ? ta.value : ta.textContent) || '' : '';
+}
+function dmSaveText(btn){
+  var real = document.getElementById('btn-save-fix5');
+  if(real) real.click();
+  if(btn){ var old = btn.textContent; btn.textContent = 'Saved \u2713';
+    setTimeout(function(){ btn.innerHTML = old; wireDmSave(btn); }, 2000); }
+}
+function dmSaveVoice(btn){
+  var words = dmText().trim();
+  var g = $('#blocks .lc-block');
+  if(!g) return;
+  if(!words){ if(btn){ var o = btn.innerHTML; btn.textContent = 'Write or dictate first'; setTimeout(function(){ btn.innerHTML = o; }, 1800); } return; }
+  $$('.f20-vnboard', g.parentElement).forEach(function(n){ n.remove(); });
+  var b = document.createElement('div'); b.className = 'f20-vnboard board-voice';
+  b.setAttribute('data-f20vn', '1');
+  b.innerHTML = '<button type="button" class="f20-vn-play">\u25b6 Play</button>'
+    + '<span class="f20-vn-text"></span>';
+  b.querySelector('.f20-vn-text').textContent = words;
+  var play = b.querySelector('.f20-vn-play');
+  play.addEventListener('click', function(){
+    if(play.classList.contains('f20-playing')){
+      try{ speechSynthesis.cancel(); }catch(e){}
+      play.textContent = '\u25b6 Play'; play.classList.remove('f20-playing'); return;
+    }
+    try{
+      var u = new SpeechSynthesisUtterance(words);
+      u.onend = function(){ play.textContent = '\u25b6 Play'; play.classList.remove('f20-playing'); };
+      speechSynthesis.cancel(); speechSynthesis.speak(u);
+      play.textContent = '\u25a0 Stop'; play.classList.add('f20-playing');
+    }catch(e){}
+  });
+  /* the note travels WITH its text: the words stay in the box AND on the note */
+  g.insertAdjacentElement('afterend', b);
+}
+function wireDmSave(btn){
+  if(!btn || btn.getAttribute('data-f20wired')) return;
+  btn.setAttribute('data-f20wired', '1');
+  if(!btn.querySelector('.f20-caret')){
+    var c = document.createElement('span'); c.className = 'f20-caret'; c.textContent = ' \u25be';
+    btn.appendChild(c);
+  }
+  btn.addEventListener('click', function(e){
+    e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+    var wrap = btn.closest('.f20-savewrap'); if(!wrap) return;
+    var menu = wrap.querySelector('.f20-savemenu');
+    if(menu) menu.hidden = !menu.hidden;
+  }, true);
+}
+function dmBox(){
+  /* exactly ONE send element in the DOM */
+  var sends = $$('#btn-send');
+  sends.slice(1).forEach(function(n){ n.remove(); });
+  var cluster = $('.lc-comp-cluster.dm'); if(!cluster) return;
+  var blocks = document.getElementById('blocks'); if(!blocks) return;
+  var g = blocks.querySelector('.lc-block'); if(!g) return;
+  var body = g.querySelector('.gboard-body') || g;
+  var acts = body.querySelector('.f19b-dm-actions');
+  var send = document.getElementById('btn-send');
+  if(acts && send && send.parentElement !== acts) acts.appendChild(send);
+  if(send && !send.querySelector('.f20-sendlabel')){
+    var l = document.createElement('span'); l.className = 'f20-sendlabel'; l.textContent = 'Send';
+    send.appendChild(l);
+  }
+  var save = body.querySelector('.f19b-dm-save');
+  if(save){
+    if(!save.closest('.f20-savewrap')){
+      var wrap = document.createElement('span'); wrap.className = 'f20-savewrap';
+      save.parentElement.insertBefore(wrap, save); wrap.appendChild(save);
+      var menu = document.createElement('div'); menu.className = 'f20-savemenu'; menu.hidden = true;
+      menu.innerHTML = '<button type="button" data-f20save="text">' + orb('#8e24aa', G.check) + 'Save as text</button>'
+        + '<button type="button" data-f20save="voice">' + orb('#6d28d9', G.mic) + 'Save as voice note</button>';
+      wrap.appendChild(menu);
+      menu.addEventListener('click', function(e){
+        var t = e.target.closest ? e.target.closest('[data-f20save]') : null; if(!t) return;
+        e.preventDefault(); e.stopPropagation();
+        menu.hidden = true;
+        if(t.getAttribute('data-f20save') === 'text') dmSaveText(save); else dmSaveVoice(save);
+      });
+    }
+    wireDmSave(save);
+  }
+  /* (6) the standalone voice-note pills are deleted, every settle */
+  $$('.f19b-vnbtn-dm').forEach(function(n){ n.remove(); });
+  /* (5) plus under the box, inside the under-row */
+  var under = blocks.parentElement ? blocks.parentElement.querySelector('.f19b-dm-under') : null;
+  var plus = document.getElementById('btn-addplus');
+  if(under && plus && plus.parentElement !== under) under.appendChild(plus);
+}
+
+/* ── (12) toggle at the bottom, aligned with the bottom bar ── */
+function toggleBottom(){
+  var sw = $('.lc-switch'); if(!sw || sw.classList.contains('f20-bottomswitch')) {
+    if(sw){ positionToggle(sw); }
+    return;
+  }
+  sw.classList.add('f20-bottomswitch'); positionToggle(sw);
+}
+function positionToggle(sw){
+  var dock = $('.lc-dock') || $('.lc-bottombar') || $('.lc-tabbar') || $('nav');
+  var h = 76;
+  if(dock){ var r = dock.getBoundingClientRect(); if(r.height > 20 && r.height < 160) h = Math.round(r.height) + 10; }
+  sw.style.bottom = h + 'px';
+}
+
+/* ── MAIL helpers ── */
+function mailState(){ try{ return window.__mail ? window.__mail.state() : null; }catch(e){ return null; } }
+function kickAutosave(){ var h = document.getElementById('mailHeadline'); if(h) h.dispatchEvent(new Event('input', {bubbles:true})); }
+function persistDraft(){
+  var st = mailState(); if(!st) return;
+  try{ localStorage.setItem('smartmail-draft-v1', JSON.stringify(st)); }catch(e){}
+  kickAutosave();
+}
+function blockIdFor(media){
+  var n = media, i = 0;
+  while(n && i < 5){ if(n.getAttribute && n.getAttribute('data-block')) return n.getAttribute('data-block'); n = n.parentElement; i++; }
+  var medias = $$('#mailBlocks .mail-media');
+  var st = mailState(); if(!st) return null;
+  var imgs = st.blocks.filter(function(b){ return b.type === 'image'; });
+  var idx = medias.indexOf(media);
+  return (idx >= 0 && imgs[idx]) ? imgs[idx].id : null;
+}
+function scopeFor(media){
+  var n = media, i = 0;
+  while(n && i < 4){
+    if(n.querySelector && n.querySelector('[data-act="delete"], [data-f8act="delete"], .mail-plusbtn')) return n;
+    n = n.parentElement; i++;
+  }
+  return media.parentElement;
+}
+function menuAct(media, act){
+  var sc = scopeFor(media); if(!sc) return false;
+  var sel = '[data-act="' + act + '"], [data-f8act="' + act + '"]';
+  var row = sc.querySelector(sel);
+  var plus = sc.querySelector('.mail-plusbtn');
+  if(plus && (!row || row.offsetParent === null)) plus.click();
+  setTimeout(function(){
+    var r2 = (scopeFor(media) || document).querySelector(sel);
+    if(r2) r2.click();
+  }, 180);
+  return !!plus || !!row;
+}
+function picHost(media){
+  /* the composer's .mail-media itself is display:none — the exit seats
+     on the first VISIBLE ancestor, the board the citizen actually sees */
+  var n = media, i = 0;
+  while(n && i < 5){
+    var r = n.getBoundingClientRect();
+    if(r.height > 0 && getComputedStyle(n).display !== 'none') return n;
+    n = n.parentElement; i++;
+  }
+  return media.parentElement || media;
+}
+function findPlus(media){
+  var n = media, i = 0;
+  while(n && i < 4){
+    var s = n.nextElementSibling;
+    while(s){
+      if(s.classList && s.classList.contains('mail-plusbtn')) return s;
+      if(s.querySelector){ var q = s.querySelector('.mail-plusbtn'); if(q) return q; }
+      s = s.nextElementSibling;
+    }
+    n = n.parentElement; i++;
+  }
+  return null;
+}
+function picRemove(media, id){
+  var plus = findPlus(media);
+  function verify(){
+    setTimeout(function(){
+      var st = mailState();
+      var inState = st && id && st.blocks.some(function(b){ return b.id === id; });
+      var inDom = document.querySelector('#mailBlocks .mail-media');
+      if(inState || (inDom && inDom === media)){
+        if(st && id){ st.blocks = st.blocks.filter(function(b){ return b.id !== id; }); persistDraft(); }
+        if(media.parentElement) media.remove();
+        setTimeout(function(){ if(document.querySelector('#mailBlocks .mail-media')) location.reload(); }, 900);
+      }
+    }, 1200);
+  }
+  if(plus){
+    plus.click();
+    setTimeout(function(){
+      var r = document.querySelector('#f13Menu [data-f13="delete"]');
+      if(r) r.click();
+      verify();
+    }, 550);
+  } else verify();
+}
+function picMenu(media){
+  var host = picHost(media);
+  if(host.querySelector('.f20-picexit')) return;
+  if(getComputedStyle(host).position === 'static') host.style.position = 'relative';
+  var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'f20-picexit';
+  btn.setAttribute('aria-label', 'Picture options — remove, replace, or change this picture');
+  btn.innerHTML = orb('#c62828', G.x) + '<span>Picture</span>';
+  var menu = document.createElement('div'); menu.className = 'f20-picmenu'; menu.hidden = true;
+  menu.innerHTML = '<button type="button" data-f20pic="remove">Remove picture</button>'
+    + '<button type="button" data-f20pic="replace">Replace picture</button>'
+    + '<button type="button" data-f20pic="video">Convert to video</button>'
+    + '<button type="button" data-f20pic="text">Convert to text</button>';
+  btn.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); menu.hidden = !menu.hidden; });
+  menu.addEventListener('click', function(e){
+    var t = e.target.closest ? e.target.closest('[data-f20pic]') : null; if(!t) return;
+    e.preventDefault(); e.stopPropagation(); menu.hidden = true;
+    var act = t.getAttribute('data-f20pic');
+    var id = blockIdFor(media);
+    if(act === 'remove'){
+      picRemove(media, id);
+    } else if(act === 'replace'){
+      menuAct(media, 'replace');
+    } else if(act === 'video' || act === 'text'){
+      /* the base serializes boards from the DOM, not from state.type —
+         a record-only conversion is silently reverted by its autosave.
+         Conversion therefore rides the base's own doors: the picture is
+         removed through its own delete path, then the target board type
+         is seated at the same place through the plus menu. */
+      var want = act;
+      picRemove(media, id);
+      setTimeout(function(){
+        var row = document.querySelector('#mailBlocks [data-f8act="' + (want === 'video' ? 'video' : 'line') + '"]');
+        if(row) row.click();
+      }, 2100);
+    }
+  });
+  host.appendChild(btn); host.appendChild(menu);
+}
+
+/* ── MAIL settle ── */
+function mailFace(){
+  var bar = $('.mail-sendbar'); if(!bar) return;
+  /* (14) Preview: the top-corner control moves INTO the foot row */
+  var pv = document.getElementById('f19PreviewBtn');
+  if(pv){
+    if(pv.parentElement !== bar) bar.appendChild(pv);
+    if(pv.textContent.trim() !== 'Preview') pv.textContent = 'Preview';
+    addOrb(pv, '#0f52ba', G.eye);
+  }
+  /* the send-to selector is not a foot-row item — it sits above the row */
+  var st3 = document.getElementById('lcSendTo');
+  if(st3 && st3.parentElement === bar && bar.parentElement) bar.parentElement.insertBefore(st3, bar);
+  /* the attach list is not a foot-row item either — it lives under the row */
+  var at = bar.querySelector('.mail-attach');
+  if(at && bar.parentElement) bar.parentElement.insertBefore(at, bar.nextSibling);
+  /* the base seats #f13SendRow as a SIBLING of the foot bar, inside
+     #mailBoard — the whole row moves into the bar (structure intact,
+     handlers are the base's own), and the CSS display:contents
+     dissolution then makes Send + its dropdown direct flex items */
+  var sr = document.getElementById('f13SendRow');
+  if(sr && sr.parentElement !== bar) bar.appendChild(sr);
+  /* (11) Save carries NO dropdown — the caret belongs to Send */
+  var sv = document.getElementById('mailSaveBtn');
+  if(sv){
+    $$('.mail-dd-caret, .caret, [class*="caret"]', sv).forEach(function(n){ n.remove(); });
+    if(/[\u25be\u25bc]/.test(sv.textContent)) sv.textContent = sv.textContent.replace(/[\u25be\u25bc]/g, '').trim();
+    addOrb(sv, '#8e24aa', G.check);
+  }
+  addOrb(document.getElementById('mailAttachDoor'), '#07925f', G.clip);
+  addOrb($('.f19b-schedbtn', bar), '#c2410c', G.clock);
+  addOrb(document.getElementById('mailSendBtn'), '#0f52ba', G.plane);
+  /* the mail foot bar's own standalone voice pill goes with the DM one */
+  $$('.f19b-vnbtn', bar).forEach(function(n){ n.remove(); });
+  /* (9) New Mail door */
+  var app = document.getElementById('mailApp');
+  if(app && !document.getElementById('f20NewMail')){
+    var nm = document.createElement('button'); nm.type = 'button'; nm.id = 'f20NewMail';
+    nm.innerHTML = orb('#07925f', G.plus) + '<span>New Mail</span>';
+    nm.setAttribute('aria-label', 'New Mail — start a blank mail; the mail you are writing stays in Drafts');
+    nm.addEventListener('click', function(){
+      try{
+        var cur = localStorage.getItem('smartmail-draft-v1');
+        if(cur){
+          var d = JSON.parse(cur);
+          var has = (d.headline && d.headline.trim()) || (d.blocks || []).some(function(b){ return (b.text && b.text.trim()) || b.src || b.type === 'image' || b.type === 'smartblock'; });
+          if(has){
+            var arch = []; try{ arch = JSON.parse(localStorage.getItem('f20-drafts-v1') || '[]'); }catch(e){}
+            arch.unshift({ ts: Date.now(), draft: d });
+            localStorage.setItem('f20-drafts-v1', JSON.stringify(arch.slice(0, 12)));
+          }
+        }
+        localStorage.removeItem('smartmail-draft-v1');
+      }catch(e){}
+      location.reload();
+    });
+    app.appendChild(nm);
+  }
+  /* archived drafts, listed with a Restore door */
+  if(app && !document.getElementById('f20Drafts')){
+    var arch2 = []; try{ arch2 = JSON.parse(localStorage.getItem('f20-drafts-v1') || '[]'); }catch(e){}
+    if(arch2.length){
+      var box = document.createElement('div'); box.id = 'f20Drafts';
+      box.innerHTML = '<div class="f20-draft-row"><span class="f20-draft-meta">Drafts kept by New Mail</span></div>';
+      arch2.forEach(function(en, i){
+        var row = document.createElement('div'); row.className = 'f20-draft-row';
+        var meta = document.createElement('span'); meta.className = 'f20-draft-meta';
+        meta.textContent = (en.draft.headline || 'Untitled mail') + ' — ' + new Date(en.ts).toLocaleString();
+        var rb = document.createElement('button'); rb.type = 'button'; rb.textContent = 'Restore';
+        rb.addEventListener('click', function(){
+          try{ localStorage.setItem('smartmail-draft-v1', JSON.stringify(en.draft)); }catch(e){}
+          location.reload();
+        });
+        row.appendChild(meta); row.appendChild(rb); box.appendChild(row);
+      });
+      app.appendChild(box);
+    }
+  }
+  /* (8) every picture board carries its own exit */
+  $$('#mailBlocks .mail-media').forEach(picMenu);
+  /* (10/13) small-editor kits sit inside their editor, never floating:
+     a kit standing loose in the board moves beside the field it edits */
+  $$('.f19b-kit').forEach(function(k){
+    if(k.parentElement === document.body){
+      var board = document.getElementById('mailBoard'); if(board) board.appendChild(k);
+    }
+  });
+  var hl = document.getElementById('mailHeadline');
+  var board2 = document.getElementById('mailBoard');
+  if(hl && board2){
+    $$('#mailBoard > .f19b-kit').forEach(function(k){
+      var wrap = hl.closest('div');
+      if(wrap && wrap.parentElement) wrap.parentElement.insertBefore(k, wrap.nextSibling);
+    });
+  }
+}
+
+var ticking = false;
+function settle20(){
+  if(ticking) return; ticking = true;
+  requestAnimationFrame(function(){
+    ticking = false;
+    try{ topBar(); }catch(e){}
+    try{ dmBox(); }catch(e){}
+    try{ toggleBottom(); }catch(e){}
+    try{ mailFace(); }catch(e){}
+  });
+}
+new MutationObserver(settle20).observe(document.documentElement, { childList:true, subtree:true });
+setInterval(settle20, 600);
+document.addEventListener('DOMContentLoaded', settle20);
+settle20();
 })();
 </script>
 
@@ -14182,7 +14866,7 @@ function $$(s,r){ return [].slice.call((r||document).querySelectorAll(s)); }
        piece. Cure 2 (state conversion, not resurrection) and
        Cure 3 (no fold on load; the foldbar keeps its promise). */
 
-var SM_STAMP='fix19-20261209T1015Z';
+var SM_STAMP='fix20-20261209T1917Z';
 window.__SM_BUILD_STAMP = SM_STAMP;
 var STAMP_KEY='smartmail-build-stamp-v1';
 
@@ -15104,7 +15788,7 @@ function mailState(){ try{ return window.__mail ? window.__mail.state() : null; 
    · THE JEWEL IS THE BEGINNING MARKER — composer-only
      scaffolding. It never enters the message data, so it never
      sends and never saves with the words. ═══ */
-window.__SM_FIX13='fix19-20261209T1015Z';
+window.__SM_FIX13='fix20-20261209T1917Z';
 
 /* ── THE HEADLINE'S HOME — under the recipient line, over the
    writing board. The field already lives in the board (the mail
