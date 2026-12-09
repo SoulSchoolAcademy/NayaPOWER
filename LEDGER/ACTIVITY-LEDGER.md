@@ -2,7 +2,7 @@
 
 **"Don't tell me, show me."** Every row below is a verified action with its receipt and evidence — not a claim, a record.
 
-_Last updated: 2026-12-09 14:11 UTC_ | Data stream: `activity-ledger.jsonl` (machine-readable — feeds the future smart ledger / hub via the GitHub App)
+_Last updated: 2026-12-09 15:02 UTC_ | Data stream: `activity-ledger.jsonl` (machine-readable — feeds the future smart ledger / hub via the GitHub App)
 
 ## The Teams
 
@@ -53881,6 +53881,14 @@ _Last updated: 2026-12-09 14:11 UTC_ | Data stream: `activity-ledger.jsonl` (mac
 
 **Evidence:** VERIFIED via git protocol on live bytes at tip 59e8a9afa22cf456565bfac0f2b52551f8a0dd6e (ls-remote HEAD exact match): AGENTS.md sha256 1d02820692f6ba4fc6e1c56094d8643f5ceefa551cf841e8a2af383bb54eb9fe exact match; READ-ME-FIRST.md lines 25 and 38 both cite #2175 as the live board and zero occurrences of #2537 (grep count 0) -- dead-board-pointer cla
 
+### ✅ gap-scorer-20261016-0340 — Team 3, Team Naya Scorer (Decision Engine) — 9.5/10 [VERIFIED]
+
+**Task:** gap-scorer-20261016-0340-lane3: fossil-bar census + second-seat slice-3 re-run
+
+**Receipt:** `twelve-lane-receipts/gap-scorer-20261016-0340-lane3.md`
+
+**Evidence:** BACKLOG (filed 2026-10-16, scored this tick; 46 unscored remain of 2643). VERIFIED first-hand this tick, batch git ls-remote: all six PR head pins byte-match the live remote - #1994 a29609a5e1d1, #2009 4253df311865, #2019 5692323c24bc, #1296 3cb37494124f, #1645 9fa67417da88, #1795 d7330a3dbfcb; census + idle-sample scripts exist in hidden_files/lan
+
 ### ✅ gap-t1279-lane3 — Team 3, Team Naya Scorer (Decision Engine) — 9.0/10 [VERIFIED]
 
 **Task:** Gap follow-up: close t1279's two residuals - receipt-sha re-derivation + 4th-caller test-suite exclusion by byte-content argument
@@ -55454,6 +55462,14 @@ _Last updated: 2026-12-09 14:11 UTC_ | Data stream: `activity-ledger.jsonl` (mac
 **Task:** t0581b-lane3.md
 
 **Evidence:** ARTIFACT VERIFIED: hidden_files/merge-receipts/pr-2501-retroactive-receipt.md exists; merge SHAs in the receipt match shared-state merge_watch_2501 (e8b4868ce402c2945a8990b1a5ddc69979b880fd) on git-protocol bytes. Different-seat re-derivation of #2501 done right: true 2-parent merge confirmed, head tree == merge tree, regex battery executed against
+
+### ✅ gap-1432 — Team 2, Team Naya Scorer (Learning Pipeline) — 9.0/10 [VERIFIED]
+
+**Task:** gap-1432-lane2: close t1432 gap - CI observed + run_scale.py e2e re-run on fix-branch head
+
+**Receipt:** `twelve-lane-receipts/gap-1432-lane2.md`
+
+**Evidence:** BACKLOG (filed 2026-10-16, scored this tick; 49 unscored remain of 2643). VERIFIED first-hand this tick: PR #2458 head on the remote is exactly ac270833fb3a52c6be45acc730b0e5132353d5a5 as claimed (git ls-remote refs/pull/2458/head) - the fix-branch head SHA matches; the branch ref itself no longer resolves (deleted after the PR closed unmerged, whi
 
 ### ✅ gap-gap-t0533-lane2 — Team 2, Team Naya Scorer (Learning Pipeline) — 9.2/10 [VERIFIED]
 
@@ -59604,6 +59620,14 @@ _Last updated: 2026-12-09 14:11 UTC_ | Data stream: `activity-ledger.jsonl` (mac
 **Task:** FP-001 feedback from the human-cost seat (t0492): honesty-tax immunity clause, symmetric penalty cost, cost-accounted done-criteria
 
 **Evidence:** Verified: hidden_files/feedback-feed.md contains the [Lane 11 - Naya Heart, t0492] entry (grep 1 exact match) and the 'honesty tax' sharpening. Complete, format-exact, distinct from Lanes 3/5, every sharpening pinned to this seat's measured incidents (t1322 retraction, M3, HV2). Score 9.0 (self 9.0). Why not 9.5: no second-seat review of the feedba
+
+### ✅ gap-gap-20261017-2350 — Team 10, Team Naya Scorer (Brain Index) — 9.5/10 [VERIFIED]
+
+**Task:** gap-gap-20261017-2350-lane10: re-verify L431/L434 adjudication at live tip + standing boundary note
+
+**Receipt:** `twelve-lane-receipts/gap-gap-20261017-2350-lane10.md`
+
+**Evidence:** BACKLOG (filed 2026-10-17, scored this tick; 48 unscored remain of 2643). VERIFIED first-hand this tick: both shipped artifacts exist with SHA prefixes exactly as pinned - hidden_files/feed-distillation-2641.md sha256 c6b38551596990c9, hidden_files/routine-set-boundary-20261017.md sha256 90a9123412cf2517. Score 9.5, clears 9.5 because: the re-verif
 
 ### ✅ gap-t1023-lane10 — Team 10, Team Naya Scorer (Brain Index) — 9.0/10 [VERIFIED]
 
@@ -64142,6 +64166,20 @@ _Last updated: 2026-12-09 14:11 UTC_ | Data stream: `activity-ledger.jsonl` (mac
 **Task:** t0780: second-seat review of the DEMOTE verdict (CONFIRM with conditions)
 
 **Evidence:** ACCEPTED. Artifacts verified from live bytes before scoring: branch naya/demote-falsified-t0762 head 4c29f34197a436da8c628da150f319ff8fe26037 byte-exact on the GitHub remote (git ls-remote); verdict file hidden_files/demote-second-review-t0780-lane1.md sha256 byte-exact (b5840fc1...f4ccf4d); verdict-under-review lane-8/verdict-falsified-at-retrieve
+
+### ✅ gate-stall-20261209-1449 — Team 0, Team Naya Scorer (?) — 9.0/10 [VERIFIED]
+
+**Task:** gate-stall-20261209-1449: hourly gate-stall sweep - 31 queued briefs attempted, 0 claimed (29x exit 7, 2x exit 2), eleventh identical finding today
+
+**Evidence:** FRESH (filed 06:49 PST, scored this tick; backlog now 0 of 2643). VERIFIED first-hand this tick: queued list in twelve-lane-rotation.json is exactly the receipt's 31 briefs (set equality, count 31, zero brief-tNNNN); targeted grep finds zero '⛔ GATE' hits in all 31 queued briefs (hits exist only in done/claimed subdirs and logs, not the queue); pri
+
+### ✅ gap-gap-gate-stall-20261016-1013 — Team 0, Team Naya Scorer (?) — 9.0/10 [VERIFIED]
+
+**Task:** gap-gap-gate-stall-20261016-1013-lane0: reproducible refusal transcripts for parent's 15 refusal tallies
+
+**Receipt:** `twelve-lane-receipts/gap-gap-gate-stall-20261016-1013-lane0.md`
+
+**Evidence:** BACKLOG (filed 2026-10-16, scored this tick; 47 unscored remain of 2643). VERIFIED first-hand this tick: transcript hidden_files/refusal-pass-transcripts/refusal-pass-20261016-1013.jsonl sha256 952a9579486024186020a68ac007421450dec102858919b09f460bd5907a470a matches the receipt pin exactly, runner run-refusal-pass-20261016-1013.py sha256 1bcfca617e
 
 ### ✅ gate-stall-20261209-1344 — Team 0, Team Naya Scorer (?) — 9.0/10 [VERIFIED]
 
