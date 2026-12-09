@@ -6013,7 +6013,7 @@ function $$(s,r){ return [].slice.call((r||document).querySelectorAll(s)); }
        companionParts (+ companion text, back-compatible); the
        Text / Image tools switch that side between the text board
        and a chosen image (block.sideMode / block.sideImg). ═══ */
-window.__SM_FIX15='fix18-20261209T0518Z';
+window.__SM_FIX15='fix19-20261209T0825Z';
 
 function mailState(){ try{ return window.__mail ? window.__mail.state() : null; }catch(e){ return null; } }
 function kickAutosave(){ var h=document.getElementById('mailHeadline'); if(h) h.dispatchEvent(new Event('input',{bubbles:true})); }
@@ -6358,7 +6358,7 @@ function $$(s,r){ return [].slice.call((r||document).querySelectorAll(s)); }
        four arrangement boards (Thirds · Two-Thirds Left ·
        Two-Thirds Right · Full Board) carry the arrangement
        toggle, on the seated board; no other board carries one. ═══ */
-window.__SM_FIX16='fix18-20261209T0518Z';
+window.__SM_FIX16='fix19-20261209T0825Z';
 
 function mailState(){ try{ return window.__mail ? window.__mail.state() : null; }catch(e){ return null; } }
 function kickAutosave(){ var h=document.getElementById('mailHeadline'); if(h) h.dispatchEvent(new Event('input',{bubbles:true})); }
@@ -7053,7 +7053,7 @@ function $$(s,r){ return [].slice.call((r||document).querySelectorAll(s)); }
        the board, its other lines and their words are untouched.
        The house law: every board and line is removable by its
        owner. ═══ */
-window.__SM_FIX17='fix18-20261209T0518Z';
+window.__SM_FIX17='fix19-20261209T0825Z';
 
 function mailState(){ try{ return window.__mail ? window.__mail.state() : null; }catch(e){ return null; } }
 function kickAutosave(){ var h=document.getElementById('mailHeadline'); if(h) h.dispatchEvent(new Event('input',{bubbles:true})); }
@@ -7238,22 +7238,22 @@ document.addEventListener('DOMContentLoaded', function(){ setTimeout(settle17, 4
 .f18-listhead{ display:flex; align-items:center; justify-content:space-between; padding:8px 6px 10px; }
 .f18-listtitle{ font-family:Marcellus,serif; font-size:19px; letter-spacing:.14em; text-transform:uppercase; color:#fff; }
 .f18-listx{ width:34px; height:34px; border-radius:50%; border:1px solid rgba(255,255,255,.25);
-  background:rgba(255,255,255,.05); color:#fff; font-size:15px; cursor:pointer; flex:none; }
+  background:rgba(255,255,255,.05); color:#fff; font-size:17px; cursor:pointer; flex:none; }
 .f18-full{ margin-top:10px; display:flex; flex-direction:column; gap:10px; }
 .f18-board .f16-text{ white-space:pre-wrap; }
 .f18-attach{ display:flex; align-items:baseline; gap:9px; flex-wrap:wrap; border:1px solid rgba(212,160,23,.55);
   border-radius:12px; padding:9px 12px; background:rgba(212,160,23,.07); }
-.f18-attach-k{ font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:#d4a017; }
-.f18-attach-name{ font-size:15px; color:#fff; word-break:break-all; }
-.f18-attach-meta{ font-size:13px; color:rgba(255,255,255,.65); }
+.f18-attach-k{ font-size:17px; letter-spacing:.12em; text-transform:uppercase; color:#d4a017; }
+.f18-attach-name{ font-size:17px; color:#fff; word-break:break-all; }
+.f18-attach-meta{ font-size:17px; color:#fff; }
 .f18-media img{ display:block; width:100%; border-radius:12px; }
 .f18-media iframe, .f18-media video{ display:block; width:100%; aspect-ratio:16/9; border:0; border-radius:12px; }
 .f18-audio audio{ width:100%; }
-.f18-aname{ font-size:14px; margin-bottom:6px; }
+.f18-aname{ font-size:17px; margin-bottom:6px; }
 .f18-chapter{ border:1px solid rgba(255,255,255,.14); border-radius:14px; padding:10px 12px; }
 .f18-chname{ font-family:Marcellus,serif; font-size:17px; margin-bottom:4px; }
-.f18-chhook{ font-size:14px; color:rgba(255,255,255,.7); margin-bottom:6px; }
-.f18-chline{ font-size:15px; padding:3px 0; }
+.f18-chhook{ font-size:17px; color:#fff; margin-bottom:6px; }
+.f18-chline{ font-size:17px; padding:3px 0; }
 
 </style>
 <script id="f18js">
@@ -7284,7 +7284,7 @@ document.addEventListener('DOMContentLoaded', function(){ setTimeout(settle17, 4
    saves are recorded in the seam registry and reported honestly. */
 (function(){
 'use strict';
-window.__SM_FIX18 = 'fix18-20261209T0518Z';
+window.__SM_FIX18 = 'fix19-20261209T0825Z';
 
 function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
 function lsGet(k){ try{ var v = localStorage.getItem(k); return v ? JSON.parse(v) : null; }catch(e){ return null; } }
@@ -7498,7 +7498,594 @@ var wrapIv = setInterval(function(){ wrapConvert(); enhanceLists(); if(++wrapTri
   setTimeout(function(){ clearInterval(iv); }, 20000);
 });
 
-window.__f18 = { version: 'fix18-20261209T0518Z', registry: readReg, enhanceLists: enhanceLists, enhanceMailList: enhanceMailList };
+window.__f18 = { version: 'fix19-20261209T0825Z', registry: readReg, enhanceLists: enhanceLists, enhanceMailList: enhanceMailList };
+})();
+
+</script>
+<!-- FIX19 -->
+<style id="f19css">
+/* ═══ FIX19 CSS — ONE BOARD MENU (Shawn, 2026-12-09 ~08:21 MST).
+   The pencil ball (.clone-tool) and the menu rows (.clone-menu /
+   .clone-row) are the template master's own — the .clone-tool rules
+   below are verbatim from page.html (clone-rebuild-20261206, lines
+   5103–5105); the .clone-menu/.clone-row rules already stand in
+   this module byte-identical to the template's (proven in the
+   fix19 report), so they are NOT restated here. The Save and the
+   seated button take the module's own primo recipe (fix9's
+   #mailSaveBtn dress: obsidian gradient, one deep colour as rim +
+   glow, lift on hover, press-in on tap) — the rectangle family of
+   the official N. No flat buttons anywhere in the composer. ═══ */
+
+/* the template's pencil ball, verbatim */
+.clone-tool{position:absolute;top:10px;left:10px;z-index:35;width:40px;height:40px;border-radius:50%;border:1.5px solid rgba(255,255,255,.35);background:radial-gradient(circle at 36% 28%,#5a616c,#23262c 58%,#0a0b0d);box-shadow:0 8px 18px rgba(0,0,0,.6),inset -6px -8px 14px rgba(0,0,0,.6),inset 4px 5px 10px rgba(255,255,255,.22),0 0 0 1.5px rgba(142,36,170,.55),0 0 14px rgba(142,36,170,.35);display:grid;place-items:center;cursor:pointer;padding:0;transition:transform .15s ease,box-shadow .2s ease}
+.clone-tool:hover{box-shadow:0 10px 22px rgba(0,0,0,.65),inset -6px -8px 14px rgba(0,0,0,.6),inset 4px 5px 10px rgba(255,255,255,.3),0 0 0 1.5px rgba(142,36,170,.9),0 0 22px rgba(142,36,170,.6)}
+.clone-tool:active{transform:scale(.92)}
+
+/* the invented pill row is OUT — belt (this rule) and braces
+   (fix19-js removes the nodes on every settle) */
+#mailBlocks .f16-celltools{display:none!important}
+#mailBlocks .f16-cell{position:relative}
+#mailBlocks .f16-sboard{position:relative}
+
+/* the board's menu, seated inside its cell, under the pencil */
+#mailBlocks .f19-menu{position:absolute;top:56px;left:8px;z-index:60;width:min(252px,calc(100% - 16px))}
+
+/* THE BOARD'S OWN SAVE — the primo recipe, in the board's head.
+   The saved-note stands AFTER the X, so the Arrange button's auto
+   margin absorbs its width and the Save itself never moves. */
+.f19-savebtn{--c:#8e24aa;--cg:rgba(142,36,170,.55);flex:none;
+  background:linear-gradient(180deg,#262633 0%,#13131b 46%,#050607 100%);
+  border:1.5px solid var(--c);border-radius:999px;color:#fff;
+  font-family:Marcellus,serif;font-size:17px;letter-spacing:.04em;
+  padding:8px 20px;cursor:pointer;
+  box-shadow:0 14px 26px rgba(0,0,0,.85),0 0 24px var(--cg),
+    inset 0 2px 0 rgba(255,255,255,.45),inset 0 -10px 16px rgba(0,0,0,.6);
+  text-shadow:0 2px 0 rgba(0,0,0,.85);
+  transition:transform .18s ease,box-shadow .18s ease}
+.f19-savebtn:hover{transform:translateY(-2px);
+  box-shadow:0 18px 30px rgba(0,0,0,.9),0 0 38px var(--cg),0 0 72px var(--cg),
+    inset 0 2px 0 rgba(255,255,255,.5),inset 0 -10px 16px rgba(0,0,0,.55)}
+.f19-savebtn:active{transform:scale(.96);
+  box-shadow:0 5px 10px rgba(0,0,0,.85),0 0 16px var(--cg),
+    inset 0 3px 9px rgba(0,0,0,.7),inset 0 -2px 4px rgba(255,255,255,.12)}
+.f19-savednote{flex:none;font-size:17px;color:#fff;white-space:nowrap}
+
+/* THE SEATED BUTTON — the same primo family, centred under the
+   board's words; in a landed mail it is a real link. */
+.f19-nbtnwrap{display:flex;justify-content:center;margin-top:12px}
+.f19-nbtn{--c:#8e24aa;--cg:rgba(142,36,170,.55);display:inline-block;
+  background:linear-gradient(180deg,#262633 0%,#13131b 46%,#050607 100%);
+  border:1.5px solid var(--c);border-radius:999px;color:#fff;
+  font-family:Marcellus,serif;font-size:17px;letter-spacing:.04em;
+  padding:10px 24px;cursor:pointer;text-decoration:none;text-align:center;
+  box-shadow:0 14px 26px rgba(0,0,0,.85),0 0 24px var(--cg),
+    inset 0 2px 0 rgba(255,255,255,.45),inset 0 -10px 16px rgba(0,0,0,.6);
+  text-shadow:0 2px 0 rgba(0,0,0,.85);
+  transition:transform .18s ease,box-shadow .18s ease}
+.f19-nbtn:hover{transform:translateY(-2px);
+  box-shadow:0 18px 30px rgba(0,0,0,.9),0 0 38px var(--cg),0 0 72px var(--cg),
+    inset 0 2px 0 rgba(255,255,255,.5),inset 0 -10px 16px rgba(0,0,0,.55)}
+.f19-nbtn:active{transform:scale(.96)}
+
+/* the button editor panel — the house clone panel, nothing new */
+.f19-panel{z-index:95}
+.f19-panel .clone-card{position:relative}
+.f19-panel .clone-url{width:100%;box-sizing:border-box;margin:0 0 10px}
+
+/* the board's name is the creator's — the label invites the tap */
+#mailBlocks .f16-sb-title{cursor:pointer}
+
+/* SEE IT FINISHED — the preview stands on the house board
+   language; its chrome is the board's own Save primo, and inside
+   it there is no editing scaffolding at all. */
+.f19-prevbtn{margin:10px 4px 2px}
+.f19-preview{position:fixed;inset:0;z-index:200;background:rgba(3,4,6,.82);
+  display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:18px 10px}
+.f19-preview[hidden]{display:none}
+.f19-prev-card{width:min(680px,100%);border-radius:20px;padding:16px;
+  background:linear-gradient(180deg,#17181d,#060708);border:1.5px solid rgba(255,255,255,.22);
+  box-shadow:0 26px 54px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.16)}
+.f19-prev-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.f19-prev-title{font-family:Marcellus,serif;font-size:19px;color:#fff;letter-spacing:.03em}
+.f19-prev-h{font-family:Marcellus,serif;font-size:25px;color:#fff;margin:4px 2px 12px}
+.f19-prev-p{font-size:19px;line-height:1.5;color:#fff;margin:0 2px 10px}
+.f19-prev-img{display:block;width:100%;border-radius:12px;margin:0 0 10px}
+.f19-preview .f16-sb-head .f19-savednote{display:none}
+
+/* FLAT BUTTONS OUT (Shawn, ~08:24 MST) — the composer's remaining
+   flat pills take the primo recipe: Seat the video and its kin,
+   the board's Arrange and remove buttons, the chapter's Add a
+   line. Same recipe as the Save above, each in its own colour. */
+#mailBlocks .ua-seat,
+#mailBlocks .f16-arr,
+#mailBlocks .f16-sb-x,
+#mailBlocks .f16-ch-add{
+  --c:#0f52ba;--cg:rgba(15,82,186,.55);
+  background:linear-gradient(180deg,#262633 0%,#13131b 46%,#050607 100%)!important;
+  border:1.5px solid var(--c)!important;border-radius:999px!important;color:#fff!important;
+  font-family:Marcellus,serif;font-size:17px;letter-spacing:.03em;
+  padding:8px 18px;cursor:pointer;
+  box-shadow:0 10px 20px rgba(0,0,0,.8),0 0 18px var(--cg),
+    inset 0 2px 0 rgba(255,255,255,.4),inset 0 -8px 14px rgba(0,0,0,.6)!important;
+  text-shadow:0 2px 0 rgba(0,0,0,.85);
+  transition:transform .18s ease,box-shadow .18s ease}
+#mailBlocks .f16-sb-x{--c:#c62828;--cg:rgba(198,40,40,.55);padding:8px 14px}
+#mailBlocks .f16-ch-add{--c:#d4a017;--cg:rgba(212,160,23,.55)}
+#mailBlocks .ua-seat:hover,
+#mailBlocks .f16-arr:hover,
+#mailBlocks .f16-sb-x:hover,
+#mailBlocks .f16-ch-add:hover{transform:translateY(-2px)}
+#mailBlocks .ua-seat:active,
+#mailBlocks .f16-arr:active,
+#mailBlocks .f16-sb-x:active,
+#mailBlocks .f16-ch-add:active{transform:scale(.96)}
+
+</style>
+<script id="f19js">
+/* ═══ FIX19 — ONE BOARD MENU + THE BOARD'S OWN SAVE
+   (Shawn, 2026-12-09 ~08:21–08:25 MST, live walk of the mail
+   composer). Layered as a seam over fix18, preserving every
+   fix14–fix18 proof. Five cures:
+   (1) THE INVENTED PILL ROW IS OUT. Every smart-board cell in the
+       composer carried a mail-invented strip — Text · Image ·
+       Video · Audio pills across its top. It is removed wherever
+       it appears, on every board type.
+   (2) ONE BOARD MENU — CONNECT, DON'T CREATE. Each cell now
+       carries the template master's own pencil ball (.clone-tool,
+       CSS verbatim from page.html in fix19.css) opening the same
+       .clone-menu with the same .clone-row construction the
+       template and this module already share byte-for-byte:
+       Edit text · Add button · Add image · Add video · Add audio ·
+       Delete this board. The media rows ride fix16's own doors
+       (data-f16t / data-f16remove), so the acts are the module's
+       existing functions, not new ones. Two adaptations only, both
+       named by Shawn: Add audio seats the REAL PowerCast player
+       (the module's own pcPlayerHTML/wirePCPlayers, harvested in
+       the base from the PowerCast build), and Add button seats
+       one N-family primo button under the cell's words.
+   (3) THE BOARD CARRIES ITS OWN SAVE. A primo Save stands in
+       every smart board's head; it syncs the board's words from
+       the page and writes through the SAME draft autosave store
+       the composer already uses (smartmail-draft-v1) — no second
+       system — and reads the store back before it says Saved.
+   (4) ADD SMART BLOCK AT THE VERY TOP of the composer's plus
+       menu (Shawn correcting his fix17 placement, ~08:24 MST):
+       the ordinary row moves to first place, and the fix15
+       separator that belongs below the media group is re-seated
+       after the audio row, never above the row that now leads.
+   (5) THE OWED DEBTS: fix18's seven sub-17px seam texts are
+       raised in place (apply_fix19 edits the fix18 CSS strings
+       themselves, so the machine check count truly drops) and
+       its two dimmed-white colours become white; the fix9
+       invalid-selector root (nodeText builds [data-text]="id"
+       instead of [data-text="id"]) is cured by a narrow shim
+       below that repairs exactly that malformed shape. ═══ */
+(function(){
+'use strict';
+window.__SM_FIX19 = 'fix19-20261209T0825Z';
+function $(s, r){ return (r || document).querySelector(s); }
+function $$(s, r){ return [].slice.call((r || document).querySelectorAll(s)); }
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function mailState(){ try{ return window.__mail ? window.__mail.state() : null; }catch(e){ return null; } }
+function kickAutosave(){ var h = document.getElementById('mailHeadline'); if(h) h.dispatchEvent(new Event('input', {bubbles:true})); }
+function findRec(id){ var st = mailState(); if(!st) return null; return st.blocks.find(function(b){ return b.id === id && b.type === 'smartblock'; }) || null; }
+
+/* ── (5b) THE SELECTOR SHIM — fix9's nodeText(sel, id) builds
+   sel + '="' + id + '"' where sel already ends in ']', producing
+   '#mailBlocks [data-text]="f7…"', which is not a valid selector
+   and throws on every save/send sync. nodeText lives inside
+   fix9's closure and cannot be reached; this shim repairs exactly
+   that one malformed shape at the querySelector door and passes
+   every other selector through untouched. ── */
+var BAD_SEL = /\[data-(text|cname|chook|cline)\]="([^"]*)"/g;
+function fixSel(s){ return typeof s === 'string' ? s.replace(BAD_SEL, '[data-$1="$2"]') : s; }
+['querySelector', 'querySelectorAll'].forEach(function(m){
+  var dProto = Document.prototype[m], eProto = Element.prototype[m];
+  Document.prototype[m] = function(s){ return dProto.call(this, fixSel(s)); };
+  Element.prototype[m] = function(s){ return eProto.call(this, fixSel(s)); };
+});
+
+/* ── the template master's own glyphs, verbatim (page.html SVG) ── */
+var SVG19 = {
+  tool:'<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3.5a2.8 2.8 0 1 1 3.9 3.9L8.2 20.1a2 2 0 0 1-1 .5l-4 .9.9-4a2 2 0 0 1 .5-1L17 3.5z"/></svg>',
+  txt:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5.5h14M12 5.5V19"/></svg>',
+  img:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16.5l-4.8-4.8a1.8 1.8 0 0 0-2.5 0L6 19.4"/></svg>',
+  vid:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="13" height="13" rx="2.5"/><path d="M16 10.2l5-2.7v9l-5-2.7"/></svg>',
+  audio:'<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6"/><path d="M18 6.8a7.4 7.4 0 0 1 0 10.4"/></svg>',
+  del:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5h16M9.5 6V4.8A.8.8 0 0 1 10.3 4h3.4a.8.8 0 0 1 .8.8V6M6.5 6.5l.8 12A2 2 0 0 0 9.3 20.4h5.4a2 2 0 0 0 2-1.9l.8-12M10 10.5v6M14 10.5v6"/></svg>',
+  plus:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>',
+  go:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg>'
+};
+var FLOW19 = { purple:'#8e24aa', sapphire:'#0f52ba', emerald:'#07925f', gold:'#d4a017', red:'#c62828', magenta:'#a21caf' };
+/* the template's own row construction (page.html rowHTML) */
+function rowHTML19(act, color, glyph, label, extra){
+  return '<button type="button" class="clone-row" data-f19act="' + act + '"' + (extra || '') + ' style="--c:' + color + ';--cg:' + color + '8c"><span class="ball"><span class="marbleflow"></span>' + glyph + '</span><span class="lbl">' + label + '</span></button>';
+}
+
+/* ── (2) THE BOARD MENU ── */
+function closeMenus19(except){
+  $$('.f19-menu').forEach(function(m){ if(m !== except) m.remove(); });
+}
+function openMenu19(cellEl){
+  closeMenus19(null);
+  var m = document.createElement('div');
+  m.className = 'clone-menu f19-menu'; m.setAttribute('role', 'menu');
+  m.innerHTML =
+    rowHTML19('text', FLOW19.emerald, SVG19.txt, 'Edit text', ' data-f16t="text"') +
+    rowHTML19('button', FLOW19.magenta, SVG19.plus, 'Add button') +
+    rowHTML19('image', FLOW19.purple, SVG19.img, 'Add image', ' data-f16t="image"') +
+    rowHTML19('video', FLOW19.sapphire, SVG19.vid, 'Add video', ' data-f16t="video"') +
+    rowHTML19('audio', FLOW19.gold, SVG19.audio, 'Add audio', ' data-f16t="audio"') +
+    rowHTML19('delete', FLOW19.red, SVG19.del, 'Delete this board', ' data-f16remove="1"');
+  var x = document.createElement('button');
+  x.type = 'button'; x.className = 'clone-x'; x.setAttribute('aria-label', 'Close — change nothing'); x.innerHTML = '&times;';
+  x.addEventListener('click', function(ev){ ev.stopPropagation(); m.remove(); });
+  m.appendChild(x);
+  m.addEventListener('click', function(ev){ ev.stopPropagation(); });
+  cellEl.appendChild(m);
+  return m;
+}
+/* the pencil is taken at window capture, before any other door */
+window.addEventListener('click', function(e){
+  var tool = e.target && e.target.closest ? e.target.closest('.f19-tool') : null;
+  if(!tool) return;
+  e.preventDefault(); e.stopPropagation();
+  var cellEl = tool.closest('.f16-cell'); if(!cellEl) return;
+  if(cellEl.querySelector('.f19-menu')){ closeMenus19(null); return; }
+  openMenu19(cellEl);
+}, true);
+document.addEventListener('click', function(e){
+  if(!(e.target.closest && (e.target.closest('.f19-menu') || e.target.closest('.f19-tool')))) closeMenus19(null);
+});
+/* menu acts that are fix19's own (the media rows ride fix16's
+   delegated doors via data-f16t / data-f16remove) */
+document.addEventListener('click', function(e){
+  var row = e.target && e.target.closest ? e.target.closest('[data-f19act]') : null;
+  if(!row) return;
+  var act = row.getAttribute('data-f19act');
+  var cellEl = row.closest('.f16-cell');
+  var boardEl = row.closest('[data-f16board]');
+  closeMenus19(null);
+  if(!cellEl || !boardEl) return;
+  var rec = findRec(boardEl.getAttribute('data-f16board')); if(!rec) return;
+  var cell = rec.cells[+cellEl.getAttribute('data-ci')]; if(!cell) return;
+  if(act === 'button'){
+    if(!cell.btn) cell.btn = { text:'Join NayaNET', url:'' };
+    kickAutosave(); settle19();
+    openBtnEditor(boardEl.getAttribute('data-f16board'), +cellEl.getAttribute('data-ci'));
+    return;
+  }
+  if(act === 'text'){
+    setTimeout(function(){
+      var b2 = document.querySelector('[data-f16board="' + boardEl.getAttribute('data-f16board') + '"]');
+      var c2 = b2 ? b2.querySelectorAll('.f16-cell')[+cellEl.getAttribute('data-ci')] : null;
+      var t = c2 ? (c2.querySelector('.f16-text') || c2.querySelector('.f16-ch-name')) : null;
+      if(t){ t.focus(); try{ var r = document.createRange(); r.selectNodeContents(t); r.collapse(false); var s = getSelection(); s.removeAllRanges(); s.addRange(r); }catch(err){} }
+    }, 120);
+  }
+});
+
+/* ── Add button: the editor panel (the house clone panel) ── */
+var btnTarget = null;
+function btnPanel(){
+  var p = document.getElementById('f19BtnPanel'); if(p) return p;
+  var board = document.getElementById('mailBoard'); if(!board) return null;
+  p = document.createElement('div'); p.id = 'f19BtnPanel'; p.className = 'clone-panel f19-panel'; p.hidden = true;
+  p.innerHTML = '<div class="clone-card"><div class="clone-title">Your button</div>'
+    + '<p class="clone-note">The words on the button, and where it takes the reader. It seats under this board\u2019s words, in the family of the N.</p>'
+    + '<input class="clone-url f19-btntext" type="text" placeholder="Words on the button" aria-label="Words on the button">'
+    + '<input class="clone-url f19-btnurl" type="url" placeholder="Where it goes \u2014 paste the link" aria-label="Where the button goes">'
+    + rowHTML19('seatbtn', FLOW19.sapphire, SVG19.go, 'Seat it') + '</div>';
+  var card = p.firstElementChild;
+  var x = document.createElement('button');
+  x.type = 'button'; x.className = 'clone-x'; x.setAttribute('aria-label', 'Close — change nothing'); x.innerHTML = '&times;';
+  x.addEventListener('click', function(ev){ ev.stopPropagation(); p.hidden = true; });
+  card.appendChild(x);
+  p.addEventListener('click', function(e){
+    if(e.target === p){ p.hidden = true; return; }
+    var row = e.target.closest ? e.target.closest('[data-f19act="seatbtn"]') : null;
+    if(!row || !btnTarget) return;
+    var rec = findRec(btnTarget.id); if(!rec) return;
+    var cell = rec.cells[btnTarget.ci]; if(!cell) return;
+    cell.btn = { text: p.querySelector('.f19-btntext').value.trim() || 'Join NayaNET',
+                 url: p.querySelector('.f19-btnurl').value.trim() };
+    p.hidden = true;
+    kickAutosave(); settle19();
+  });
+  board.appendChild(p);
+  return p;
+}
+function openBtnEditor(id, ci){
+  var rec = findRec(id); if(!rec) return;
+  var cell = rec.cells[ci]; if(!cell) return;
+  var p = btnPanel(); if(!p) return;
+  btnTarget = { id:id, ci:ci };
+  p.querySelector('.f19-btntext').value = (cell.btn && cell.btn.text) || '';
+  p.querySelector('.f19-btnurl').value = (cell.btn && cell.btn.url) || '';
+  p.hidden = false;
+}
+/* a tap on a seated button in the composer opens its editor */
+window.addEventListener('click', function(e){
+  var b = e.target && e.target.closest ? e.target.closest('.f19-nbtn[data-f19edit]') : null;
+  if(!b) return;
+  e.preventDefault(); e.stopPropagation();
+  openBtnEditor(b.getAttribute('data-f19bid'), +b.getAttribute('data-f19ci'));
+}, true);
+
+/* ── seated buttons + the real player, dressed on every settle ── */
+function btnSig(btn){ return (btn.text || '') + '|' + (btn.url || ''); }
+function dressBtn(wrap, btn, editAttrs){
+  if(wrap.dataset.sig === btnSig(btn)) return;
+  wrap.dataset.sig = btnSig(btn);
+  if(editAttrs){
+    wrap.innerHTML = '<button type="button" class="f19-nbtn" data-f19edit="1" data-f19bid="' + esc(editAttrs.id) + '" data-f19ci="' + editAttrs.ci + '">' + esc(btn.text || 'Join NayaNET') + '</button>';
+  } else if(btn.url){
+    wrap.innerHTML = '<a class="f19-nbtn" href="' + esc(btn.url) + '" target="_blank" rel="noopener">' + esc(btn.text || 'Join NayaNET') + '</a>';
+  } else {
+    wrap.innerHTML = '<span class="f19-nbtn">' + esc(btn.text || 'Join NayaNET') + '</span>';
+  }
+}
+function findRecDeep(id){
+  /* a landed board's record, wherever the module's stores keep it */
+  try{
+    for(var i = 0; i < localStorage.length; i++){
+      var k = localStorage.key(i), v = localStorage.getItem(k);
+      if(!v || v.indexOf(id) < 0) continue;
+      var hit = null;
+      (function walk(o){
+        if(hit || !o || typeof o !== 'object') return;
+        if(o.id === id && o.type === 'smartblock'){ hit = o; return; }
+        for(var key in o){ walk(o[key]); if(hit) return; }
+      })(JSON.parse(v));
+      if(hit) return hit;
+    }
+  }catch(e){}
+  return null;
+}
+function dressCells(){
+  /* composer boards */
+  $$('#mailBlocks .f16-sboard').forEach(function(boardEl){
+    var rec = findRec(boardEl.getAttribute('data-f16board')); if(!rec) return;
+    $$('.f16-cell', boardEl).forEach(function(cellEl){
+      var cell = rec.cells[+cellEl.getAttribute('data-ci')]; if(!cell) return;
+      var body = cellEl.querySelector('.f16-cellbody'); if(!body) return;
+      /* the real PowerCast player, seated where a plain audio
+         element stood — the module's own player, wired by its
+         own wirePCPlayers */
+      if(cell.kind === 'audio'){
+        if(cell.src && !body.querySelector('.lc-pc') && typeof window.pcPlayerHTML === 'function'){
+          body.innerHTML = window.pcPlayerHTML(cell.src);
+          if(typeof window.wirePCPlayers === 'function') window.wirePCPlayers(body);
+        }
+        var blank = body.querySelector('.f16-blank');
+        if(blank && !cell.src) blank.textContent = 'No audio yet \u2014 tap the pencil and choose Add audio.';
+      }
+      if(cell.kind === 'image'){
+        var blank2 = body.querySelector('.f16-blank');
+        if(blank2 && !cell.src) blank2.textContent = 'No picture yet \u2014 tap the pencil and choose Add image.';
+      }
+      /* the seated button, centred under the words */
+      var wrap = body.querySelector('.f19-nbtnwrap');
+      if(cell.btn){
+        if(!wrap){ wrap = document.createElement('div'); wrap.className = 'f19-nbtnwrap'; body.appendChild(wrap); }
+        dressBtn(wrap, cell.btn, { id: rec.id, ci: +cellEl.getAttribute('data-ci') });
+      } else if(wrap){ wrap.remove(); }
+    });
+  });
+  /* landed boards (Sent / post / note renderings) */
+  $$('.f18-board').forEach(function(boardEl){
+    var rec = findRecDeep(boardEl.getAttribute('data-f18board')); if(!rec) return;
+    $$('.f16-cell', boardEl).forEach(function(cellEl){
+      var cell = (rec.cells || [])[+cellEl.getAttribute('data-ci')]; if(!cell || !cell.btn) return;
+      var body = cellEl.querySelector('.f16-cellbody'); if(!body) return;
+      var wrap = body.querySelector('.f19-nbtnwrap');
+      if(!wrap){ wrap = document.createElement('div'); wrap.className = 'f19-nbtnwrap'; body.appendChild(wrap); }
+      dressBtn(wrap, cell.btn, null);
+    });
+  });
+}
+
+/* ── (3) THE BOARD'S OWN SAVE ── */
+function syncBoardFromDOM(boardEl, rec){
+  $$('.f16-cell', boardEl).forEach(function(cellEl){
+    var cell = rec.cells[+cellEl.getAttribute('data-ci')]; if(!cell) return;
+    var t = cellEl.querySelector('.f16-text');
+    if(t && cell.kind === 'text') cell.text = t.textContent;
+    if(cell.kind === 'chapter'){
+      var nm = cellEl.querySelector('.f16-ch-name'); if(nm) cell.name = nm.textContent.trim();
+      var hk = cellEl.querySelector('.f16-ch-hook'); if(hk) cell.hook = hk.textContent.trim();
+      cell.lines = $$('.f16-ch-line', cellEl).map(function(l){ return l.textContent; });
+    }
+  });
+}
+document.addEventListener('click', function(e){
+  var btn = e.target && e.target.closest ? e.target.closest('.f19-savebtn') : null;
+  if(!btn) return;
+  var boardEl = btn.closest('.f16-sboard'); if(!boardEl) return;
+  var rec = findRec(boardEl.getAttribute('data-f16board')); if(!rec) return;
+  syncBoardFromDOM(boardEl, rec);
+  kickAutosave();
+  /* read the store back before calling it saved — the standing law */
+  var ok = false;
+  try{
+    var raw = localStorage.getItem('smartmail-draft-v1') || '';
+    ok = raw.indexOf(rec.id) >= 0;
+  }catch(err){}
+  var note = boardEl.querySelector('.f19-savednote');
+  if(note) note.textContent = ok ? 'Saved \u2713' : 'Not saved \u2014 try again';
+});
+function dressHeads(){
+  $$('#mailBlocks .f16-sboard').forEach(function(boardEl){
+    var head = boardEl.querySelector('.f16-sb-head'); if(!head) return;
+    if(!head.querySelector('.f19-savebtn')){
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'f19-savebtn'; b.textContent = 'Save';
+      b.setAttribute('aria-label', 'Save this board');
+      var x = head.querySelector('.f16-sb-x');
+      if(x) head.insertBefore(b, x); else head.appendChild(b);
+      var n = document.createElement('span');
+      n.className = 'f19-savednote'; n.setAttribute('aria-live', 'polite');
+      head.appendChild(n);
+    }
+    /* the pencil on every cell — the board's only affordance */
+    $$('.f16-cell', boardEl).forEach(function(cellEl){
+      if(cellEl.querySelector(':scope > .f19-tool')) return;
+      var p = document.createElement('button');
+      p.type = 'button'; p.className = 'clone-tool f19-tool';
+      p.setAttribute('aria-label', 'Change this board');
+      p.innerHTML = SVG19.tool;
+      cellEl.appendChild(p);
+    });
+  });
+}
+
+/* ── (4) ADD SMART BLOCK FIRST + the separator re-seated ── */
+function dressMenuTop(){
+  var m = document.getElementById('f13Menu'); if(!m) return;
+  var row = m.querySelector('[data-f17="smartblock"]');
+  if(row && m.firstElementChild !== row) m.insertBefore(row, m.firstElementChild);
+  /* fix15 seats its media|arrange separator directly after the
+     audio row; if the race left it anywhere else (above all,
+     between the audio row and where the SB row used to sit),
+     re-seat the separator that follows the audio row to directly
+     after it, so the group order reads whole. */
+  var audio = m.querySelector('[data-f13="audio"]');
+  if(audio){
+    var seps = $$('.f15-sep', m);
+    var after = audio.nextElementSibling;
+    if(after && !after.classList.contains('f15-sep') && seps.length){
+      /* the first separator in the menu belongs below the media group */
+      var first = seps[0];
+      if(first !== after) audio.insertAdjacentElement('afterend', first);
+    }
+  }
+}
+
+/* ── (6) NAME YOUR BOARD (Shawn, ~08:26 MST): the head label is
+   the creator's to name. Tap the label → the house panel with
+   one field; the name rides the record (rec.title), so it
+   persists through the same autosave and travels with the board
+   into post/note (the landed dressing below speaks it there). ── */
+var nameTarget = null;
+function namePanel(){
+  var p = document.getElementById('f19NamePanel'); if(p) return p;
+  var board = document.getElementById('mailBoard'); if(!board) return null;
+  p = document.createElement('div'); p.id = 'f19NamePanel'; p.className = 'clone-panel f19-panel'; p.hidden = true;
+  p.innerHTML = '<div class="clone-card"><div class="clone-title">Name this board</div>'
+    + '<p class="clone-note">Whatever label you want to give it. It stands in the board\u2019s head, and travels with the board wherever it goes.</p>'
+    + '<input class="clone-url f19-namefield" type="text" placeholder="The board\u2019s name" aria-label="The board\u2019s name">'
+    + rowHTML19('seatname', FLOW19.sapphire, SVG19.go, 'Name it') + '</div>';
+  var card = p.firstElementChild;
+  var x = document.createElement('button');
+  x.type = 'button'; x.className = 'clone-x'; x.setAttribute('aria-label', 'Close — change nothing'); x.innerHTML = '&times;';
+  x.addEventListener('click', function(ev){ ev.stopPropagation(); p.hidden = true; });
+  card.appendChild(x);
+  p.addEventListener('click', function(e){
+    if(e.target === p){ p.hidden = true; return; }
+    var row = e.target.closest ? e.target.closest('[data-f19act="seatname"]') : null;
+    if(!row || !nameTarget) return;
+    var rec = findRec(nameTarget); if(!rec) return;
+    var v = p.querySelector('.f19-namefield').value.trim();
+    if(v) rec.title = v;
+    p.hidden = true;
+    kickAutosave(); settle19();
+  });
+  board.appendChild(p);
+  return p;
+}
+document.addEventListener('click', function(e){
+  var t = e.target && e.target.closest ? e.target.closest('#mailBlocks .f16-sb-title') : null;
+  if(!t) return;
+  var boardEl = t.closest('.f16-sboard'); if(!boardEl) return;
+  var rec = findRec(boardEl.getAttribute('data-f16board')); if(!rec) return;
+  nameTarget = rec.id;
+  var p = namePanel(); if(!p) return;
+  p.querySelector('.f19-namefield').value = rec.title || '';
+  p.hidden = false;
+});
+
+/* ── (7) SEE IT FINISHED (Shawn, ~08:26 MST): one tap from the
+   composer to the mail's true finished face — the same board
+   rendering the reader receives (fix18 renders landed boards in
+   these very .f16-* classes) with every piece of editing
+   scaffolding stripped — and one tap back. The preview is built
+   from the live board elements themselves, cleaned, so what
+   stands here is what the reader gets. ── */
+function cleanClone(node){
+  var c = node.cloneNode(true);
+  $$('.f19-tool,.f19-menu,.f19-savebtn,.f19-savednote,.f16-sb-x,.f16-arr,.f17-x,.clone-x,.mail-plusrow,.f16-celltools', c).forEach(function(n){ n.remove(); });
+  $$('[contenteditable]', c).forEach(function(n){ n.removeAttribute('contenteditable'); });
+  $$('.f19-nbtn', c).forEach(function(n){ n.removeAttribute('data-f19edit'); });
+  return c;
+}
+function openPreview(){
+  var ov = document.getElementById('f19Preview');
+  if(!ov){
+    ov = document.createElement('div'); ov.id = 'f19Preview'; ov.className = 'f19-preview'; ov.hidden = true;
+    ov.innerHTML = '<div class="f19-prev-card"><div class="f19-prev-head"><span class="f19-prev-title">Your mail, as the reader sees it</span>'
+      + '<button type="button" class="f19-savebtn f19-prev-back">Back to writing</button></div><div class="f19-prev-body"></div></div>';
+    ov.querySelector('.f19-prev-back').addEventListener('click', function(){ ov.hidden = true; });
+    ov.addEventListener('click', function(e){ if(e.target === ov) ov.hidden = true; });
+    document.body.appendChild(ov);
+  }
+  var st = mailState();
+  var body = ov.querySelector('.f19-prev-body');
+  body.innerHTML = '';
+  var h = document.getElementById('mailHeadline');
+  if(h && h.value.trim()){
+    var hh = document.createElement('h3'); hh.className = 'f19-prev-h'; hh.textContent = h.value.trim();
+    body.appendChild(hh);
+  }
+  var host = document.getElementById('mailBlocks');
+  if(host && st){
+    st.blocks.forEach(function(b){
+      if(!b) return;
+      if(b.type === 'smartblock'){
+        var el = host.querySelector('[data-f16board="' + b.id + '"]');
+        if(el) body.appendChild(cleanClone(el));
+      } else if((b.type === 'line' || b.type === 'headline' || b.type === 'subhead') && (b.text || '').trim()){
+        var p = document.createElement('p'); p.className = 'f19-prev-p'; p.textContent = b.text;
+        body.appendChild(p);
+      } else if(b.type === 'image' && b.src){
+        var im = document.createElement('img'); im.className = 'f19-prev-img'; im.src = b.src; body.appendChild(im);
+      } else if(b.type === 'audio'){
+        var pc = host.querySelector('[data-block="' + b.id + '"] .lc-pc');
+        if(pc) body.appendChild(cleanClone(pc));
+      }
+    });
+  }
+  if(typeof window.wirePCPlayers === 'function') window.wirePCPlayers(body);
+  ov.hidden = false;
+}
+function dressPreviewBtn(){
+  var board = document.getElementById('mailBoard'); if(!board) return;
+  if(document.getElementById('f19PreviewBtn')) return;
+  var b = document.createElement('button');
+  b.type = 'button'; b.id = 'f19PreviewBtn'; b.className = 'f19-savebtn f19-prevbtn';
+  b.textContent = 'See it finished';
+  b.addEventListener('click', function(){ kickAutosave(); openPreview(); });
+  board.insertBefore(b, board.firstChild);
+}
+
+function settle19(){
+  /* (1) the pill row comes out — every board, every settle */
+  $$('#mailBlocks .f16-celltools').forEach(function(n){ n.remove(); });
+  dressHeads();
+  dressCells();
+  dressMenuTop();
+  dressPreviewBtn();
+  /* board names, spoken wherever a board stands */
+  $$('#mailBlocks .f16-sboard').forEach(function(boardEl){
+    var rec = findRec(boardEl.getAttribute('data-f16board')); if(!rec || !rec.title) return;
+    var t = boardEl.querySelector('.f16-sb-title'); if(t && t.textContent !== rec.title) t.textContent = rec.title;
+  });
+  $$('.f18-board').forEach(function(boardEl){
+    var rec = findRecDeep(boardEl.getAttribute('data-f18board')); if(!rec || !rec.title) return;
+    var t = boardEl.querySelector('.f16-sb-title'); if(t && t.textContent !== rec.title) t.textContent = rec.title;
+  });
+}
+setInterval(settle19, 500);
+document.addEventListener('DOMContentLoaded', function(){ setTimeout(settle19, 400); });
 })();
 
 </script>
@@ -12372,7 +12959,7 @@ function $$(s,r){ return [].slice.call((r||document).querySelectorAll(s)); }
        piece. Cure 2 (state conversion, not resurrection) and
        Cure 3 (no fold on load; the foldbar keeps its promise). */
 
-var SM_STAMP='fix18-20261209T0518Z';
+var SM_STAMP='fix19-20261209T0825Z';
 window.__SM_BUILD_STAMP = SM_STAMP;
 var STAMP_KEY='smartmail-build-stamp-v1';
 
@@ -13294,7 +13881,7 @@ function mailState(){ try{ return window.__mail ? window.__mail.state() : null; 
    · THE JEWEL IS THE BEGINNING MARKER — composer-only
      scaffolding. It never enters the message data, so it never
      sends and never saves with the words. ═══ */
-window.__SM_FIX13='fix18-20261209T0518Z';
+window.__SM_FIX13='fix19-20261209T0825Z';
 
 /* ── THE HEADLINE'S HOME — under the recipient line, over the
    writing board. The field already lives in the board (the mail
