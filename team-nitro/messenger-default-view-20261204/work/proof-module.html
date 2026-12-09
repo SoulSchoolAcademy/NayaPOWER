@@ -10357,7 +10357,7 @@ function $$(s,r){ return [].slice.call((r||document).querySelectorAll(s)); }
        piece. Cure 2 (state conversion, not resurrection) and
        Cure 3 (no fold on load; the foldbar keeps its promise). */
 
-var SM_STAMP='fix12-20261209T0145Z';
+var SM_STAMP='fix13-20261209T0215Z';
 window.__SM_BUILD_STAMP = SM_STAMP;
 var STAMP_KEY='smartmail-build-stamp-v1';
 
@@ -11145,6 +11145,164 @@ function purgePanel(){
 }
 setInterval(function(){ purge(); purgePanel(); }, 300);
 document.addEventListener('DOMContentLoaded', function(){ setTimeout(purge, 350); });
+})();
+
+</script>
+
+<style id="fix13-css">
+/* ═══ FIX13 CSS — Shawn's phone walk of fix12 (2026-12-08 ~19:07 MST).
+   Layout corrections only. Everything fix12 deleted stays deleted;
+   the single thing restored is the headline LINE he ordered back
+   by name — never the old headline apparatus around it. ═══ */
+
+/* ── 1 · THE TOP BAR FITS ──
+   A stamp seam forced nowrap on the board's date stamp, but the
+   stamp is wider than the board at phone width: the weekday ran
+   off the left edge of the board and the time off the right edge
+   of the phone ("on mobile you can't see the date and time").
+   The stamp now wraps inside the board — every word and every
+   tile on the face, nothing clipped, nothing shrunk. */
+.lc-app .mail-date .ib-stamp{flex-wrap:wrap!important;row-gap:4px!important;column-gap:7px!important;max-width:100%!important}
+.lc-app .mail-date .ib-stamp-date{white-space:normal!important}
+.lc-app .mail-date .ib-stamp-time{white-space:nowrap!important}
+
+/* ── 2 · SEND LEAVES THE TOP-RIGHT SEAT ──
+   fix9 parked Send over the date ("the send crashes into the
+   date"). fix13.js parks the same seat at the foot of the board,
+   on the left, opposite the plus; this rule (higher specificity
+   than fix9's, NO !important — an !important here would defeat
+   the inline parking and drop the seat back to its static
+   position at the board's bottom) kills the old anchoring in
+   the moments before the first park lands. */
+#mailApp .f9-sendseat{top:auto;right:auto}
+
+/* ── 3 · THE HEADLINE BOX IS BACK ──
+   "What it needs at the top, which you forgot, is the line
+   where — when you write an email — the title of the email,
+   what they actually get when they get your email. That box
+   is gone. I need that box back." fix12 hid the field on the
+   earlier misread ("I don't even want it all back" was about
+   the apparatus, not this line). One line, plain, the board's
+   own material (the base .mail-headline dress stands); fix13.js
+   seats it under the recipient line, over the writing board. */
+#mailApp #mailHeadline{display:block!important}
+
+</style>
+<script id="fix13-js">
+(function(){
+'use strict';
+function $(s,r){ return (r||document).querySelector(s); }
+function $$(s,r){ return [].slice.call((r||document).querySelectorAll(s)); }
+
+/* ═══ FIX13 — Shawn's phone walk of fix12 (2026-12-08 ~19:07 MST) ═══
+   "Right now you got it all crashing into each other."
+   Layout corrections only — the fix12 deletions stand:
+   · Send LEAVES the top bar (it crashed into the date, and the
+     date/time could not be read whole at phone width). The top
+     bar now carries the date/time alone, fully visible (fix13.css
+     unwraps the stamp seam's nowrap so the stamp fits the board).
+   · Send stands at the BOTTOM OF THE BOARD, ON THE LEFT, the
+     plus opposite on the right — "you either send or you add
+     another block" — and the pair TRAVELS: a block added below
+     moves the foot, and Send moves down with it.
+   · The HEADLINE box is back at the top, the first thing: the
+     title of the email. Order on the face: top bar (date/time) ·
+     recipient line · HEADLINE · writing board · foot (Send left ·
+     plus right) · graphite signature.
+   · The board OPENS PLAIN — no bullet jewel leads the writing.
+     "I love that bullet point and it's beautiful, but you need
+     to start with where you can just start writing." The writer
+     clicks and writes — the person's name first, then the
+     message, in the one board. */
+window.__SM_FIX13='fix13-20261209T0215Z';
+
+/* ── THE HEADLINE'S HOME — under the recipient line, over the
+   writing board. The field already lives in the board (the mail
+   layer reads and writes it by id); only its seat changes. ── */
+function headlineHome(){
+  var hl=document.getElementById('mailHeadline'); if(!hl) return;
+  var row=document.querySelector('.lc-addressrow'); if(!row || !row.parentElement) return;
+  if(row.nextElementSibling!==hl) row.parentElement.insertBefore(hl, row.nextSibling);
+}
+
+/* ── SEND AT THE FOOT OF THE BOARD ──
+   The seat stays a child of the board (a re-render of the blocks
+   can never destroy the button), parked on the last plus row's
+   own line: Send's left edge IS the row's left edge, its top IS
+   the row's top — flush, measured, nothing sticking out. The
+   plus stands at the row's right, as it always has. When a
+   block is added below, the last row moves down and the settle
+   re-parks Send on the new foot in the same breath. */
+function sendFoot(){
+  var btn=document.getElementById('mailSendBtn'); if(!btn) return;
+  var seat=btn.closest ? btn.closest('.f9-sendseat') : null;
+  if(!seat) seat=btn.parentElement;
+  var board=document.getElementById('mailBoard');
+  if(!seat || !board || seat.parentElement!==board) return;
+  var br=board.getBoundingClientRect(); if(!br.width) return;
+  var rows=$$('#mailBlocks .mail-plusrow'); if(!rows.length) return;
+  var last=rows[rows.length-1];
+  var pr=last.getBoundingClientRect(); if(!pr.width) return;
+  var cs=getComputedStyle(board);
+  var t=(pr.top-br.top-parseFloat(cs.borderTopWidth||'0'))+'px';
+  var l=(pr.left-br.left-parseFloat(cs.borderLeftWidth||'0'))+'px';
+  if(seat.style.top!==t) seat.style.top=t;
+  if(seat.style.left!==l) seat.style.left=l;
+  if(seat.style.right!=='auto') seat.style.right='auto';
+}
+
+/* ── THE BOARD OPENS PLAIN ──
+   Every seam that births a line block stamps bullet:true (the
+   base default, fix10's dirty-state conversion, fix11's panel
+   inserts, fix12's plus). The jewel is the bullet made visible;
+   it is beautiful, and it is not the opening state. The state
+   is set plain — so the next render draws plain too — and the
+   painted jewel comes off the standing face. A block that
+   wants a bullet can still take one from the menu; it is never
+   what a board opens with. */
+function plainBoards(){
+  var m=window.__mail;
+  if(m && m.state){
+    try{
+      var st=m.state();
+      (st.blocks||[]).forEach(function(b){ if(b && b.type==='line' && b.bullet) b.bullet=false; });
+    }catch(e){}
+  }
+  $$('#mailBlocks .mail-block').forEach(function(card){
+    if(card.getAttribute('data-bullet')!=='off'){
+      card.setAttribute('data-bullet','off');
+      card.classList.add('mail-bullet-off');
+    }
+    $$('.jewel', card).forEach(function(j){ j.remove(); });
+  });
+}
+
+/* ── A SENT MAIL LEAVES A FRESH COMPOSER — headline included ──
+   The mail layer clears the board on send but leaves the typed
+   headline standing in its box; a fresh composer starts with an
+   empty headline too. The clear waits until the layer's own
+   save and fix12's sent-store bridge have read the headline
+   (they read it from the box at click time), and it fires only
+   on a confirmed fresh send — a blocked or empty send keeps
+   his words exactly where they stand. */
+var f13BridgedTs=0;
+document.addEventListener('click', function(e){
+  var b=e.target && e.target.closest ? e.target.closest('#mailSendBtn') : null;
+  if(!b) return;
+  setTimeout(function(){
+    var s=window.__mailSaved;
+    if(!s || s.saveKind!=='send' || !s.ts || s.ts===f13BridgedTs) return;
+    f13BridgedTs=s.ts;
+    var hl=document.getElementById('mailHeadline');
+    var m=window.__mail;
+    if(m && m.state){ try{ m.state().headline=''; }catch(e){} }
+    if(hl && hl.value){ hl.value=''; hl.dispatchEvent(new Event('input',{bubbles:true})); }
+  }, 900);
+}, true);
+
+function settle13(){ headlineHome(); sendFoot(); plainBoards(); }
+setInterval(settle13, 300);
+document.addEventListener('DOMContentLoaded', function(){ setTimeout(settle13, 350); });
 })();
 
 </script>
