@@ -9099,6 +9099,14 @@ var DM_DRAFT='lc-draft-v1', dmRestored=false;
 function dmFlash(msg){ var ds=document.getElementById('dict-status'); if(ds){ ds.style.display=''; ds.textContent=msg; setTimeout(function(){ ds.style.display='none'; },2600); } }
 function dmSave(official){
   var texts=$$('#blocks textarea').map(function(t){ return t.value; });
+  /* FIX9: never let a boot-time empty autosave clobber a kept draft
+     before restoreDmDraft has read it back — the restore is the
+     read-back half of Save, and an empty write in the first moments
+     of a load was erasing the words before they could return. */
+  if(!dmRestored && !texts.some(function(t){ return (t||'').trim(); })){
+    var kept=null; try{ kept=JSON.parse(localStorage.getItem(DM_DRAFT)||'null'); }catch(e){}
+    if(kept && kept.texts && kept.texts.some(function(t){ return (t||'').trim(); })) return;
+  }
   try{ localStorage.setItem(DM_DRAFT, JSON.stringify({texts:texts, ts:Date.now()})); }catch(e){}
   var joined=texts.map(function(t){ return t.trim(); }).filter(Boolean).join('\n');
   if(joined) bakeText(joined, null, null); /* bake on save — followed through in the background */
@@ -9120,7 +9128,7 @@ function seatDmSave(){
 function restoreDmDraft(){
   if(dmRestored) return;
   var tas=$$('#blocks textarea'); if(!tas.length) return;
-  if(!(tas.length===1 && tas[0].value==='')) return; /* only into a pristine composer */
+  if(!(tas.length===1 && tas[0].value==='')) { dmRestored=true; return; } /* only into a pristine composer; a composer that already holds words needs no restore */
   var d=null; try{ d=JSON.parse(localStorage.getItem(DM_DRAFT)||'null'); }catch(e){}
   if(!d || !d.texts || !d.texts.some(function(t){ return (t||'').trim(); })) { dmRestored=true; return; }
   dmRestored=true;
@@ -9303,7 +9311,7 @@ function seatMicWritingSpot(){
   if(!dict || !board || !dict.classList.contains('lc-mic-seated')) return;
   var card=$('#mailBlocks .lc-mic-card'); if(!card) return;
   var br=board.getBoundingClientRect(), cr=card.getBoundingClientRect();
-  var top=(cr.top-br.top+10)+'px', left=(cr.left-br.left+12)+'px';
+  var top=(cr.top-br.top+10)+'px', left=(cr.right-br.left-52)+'px'; /* FIX9: Shawn 16:47 — the mic stands on the RIGHT */
   if(dict.style.top!==top) dict.style.top=top;
   if(dict.style.left!==left) dict.style.left=left;
 }
@@ -9977,7 +9985,7 @@ function micSpot(){
   var card=document.querySelector('#mailBlocks .lc-mic-card');
   if(!dict || !board || !card) return;
   var br=board.getBoundingClientRect(), cr=card.getBoundingClientRect();
-  dict.style.left=(cr.left-br.left+10)+'px';
+  dict.style.left=(cr.right-br.left-52)+'px'; /* FIX9: Shawn 16:47 — the mic stands on the RIGHT */
   dict.style.top=(cr.top-br.top+10)+'px';
 }
 setInterval(micSpot, 900);
@@ -10017,4 +10025,309 @@ var mb=document.getElementById('mailBlocks');
 if(mb) new MutationObserver(dressMenus).observe(mb, {childList:true, subtree:true});
 setInterval(dressMenus, 1500);
 })();
+</script>
+
+<style id="fix9-css">
+/* ═══ FIX9 (Shawn's screenshot rulings, 2026-12-08 ~16:47–16:57 MST) ═══
+   1 · "Type your message." stands in WHITE — every writing-area
+   placeholder in the composer, no dim grey anywhere. */
+.lc-app #mailBlocks .mail-text:empty::before{color:#fff!important}
+.lc-app #mailBlocks [data-cname]:empty::before,
+.lc-app #mailBlocks [data-chook]:empty::before{color:#fff!important}
+.lc-app #mailSubhead:empty::before{color:#fff!important}
+.lc-app #sigTagline:empty:before,.lc-app #sigMotto:empty:before{color:#fff!important}
+.lc-app .lc-addressee:empty::before{color:#fff!important}
+
+/* 2 · THE PLUS — far right corner, never the middle of the page.
+   And in the mail blocks only ONE plus stands: the one after the
+   last block (fix9-js marks it .f9-last). No row of plus buttons
+   between boards, ever. */
+.lc-app .mail-plusrow{justify-content:flex-end!important}
+#composer .lc-plusrow{justify-content:flex-end!important}
+.lc-app #mailBlocks .mail-plusrow{display:none!important}
+.lc-app #mailBlocks .mail-plusrow.f9-last{display:flex!important;justify-content:flex-end!important}
+
+/* 3 · SEND — top right corner of the composer board, and ALIVE:
+   the primo button DNA (a rectangle version of the N): layered
+   material, edge glow in its own colour, lifts on hover, pushes
+   in on press. Save carries the same life in the bottom row.
+   Flat is a fail. */
+#mailBoard{position:relative}
+.f9-sendseat{position:absolute;top:10px;right:12px;z-index:30}
+.lc-app #mailSendBtn{--c:#0f52ba;--cg:rgba(15,82,186,.55)}
+.lc-app #mailSendBtn,.lc-app #mailSaveBtn{
+  background:linear-gradient(180deg,#262633 0%,#13131b 46%,#050607 100%)!important;
+  border:1.5px solid var(--c,#fff)!important;border-radius:999px!important;color:#fff!important;
+  box-shadow:0 14px 26px rgba(0,0,0,.85),0 0 24px var(--cg,rgba(255,255,255,.4)),
+    inset 0 2px 0 rgba(255,255,255,.45),inset 0 -10px 16px rgba(0,0,0,.6)!important;
+  text-shadow:0 2px 0 rgba(0,0,0,.85);transition:transform .18s ease,box-shadow .18s ease!important}
+.lc-app #mailSendBtn:hover,.lc-app #mailSaveBtn:hover{
+  transform:translateY(-2px)!important;
+  box-shadow:0 18px 30px rgba(0,0,0,.9),0 0 38px var(--cg,rgba(255,255,255,.5)),0 0 72px var(--cg,rgba(255,255,255,.35)),
+    inset 0 2px 0 rgba(255,255,255,.5),inset 0 -10px 16px rgba(0,0,0,.55)!important}
+.lc-app #mailSendBtn:active,.lc-app #mailSaveBtn:active{
+  transform:scale(.96)!important;
+  box-shadow:0 5px 10px rgba(0,0,0,.85),0 0 16px var(--cg,rgba(255,255,255,.4)),
+    inset 0 3px 9px rgba(0,0,0,.7),inset 0 -2px 4px rgba(255,255,255,.12)!important}
+
+/* 4 · DROPDOWN STANDARD — every dropdown looks like the Plus menu:
+   real lit material rows, each item in its OWN house colour
+   (fix9-js assigns --c per item), lighting up on hover. No basic
+   flat button dropdowns anywhere in the composer. */
+.lc-app .mail-dd-menu .hz-btn,
+.lc-app .mail-dd-menu [data-dest],
+#lcSendToMenu .lc-st-row{
+  background:linear-gradient(180deg,#1d1e26 0%,#101116 48%,#060708 100%)!important;
+  border:1.5px solid var(--c,#fff)!important;border-radius:999px!important;color:#fff!important;
+  box-shadow:0 8px 18px rgba(0,0,0,.65),0 0 14px -2px var(--cg,var(--c,rgba(255,255,255,.4))),
+    inset 0 1px 0 rgba(255,255,255,.35),inset 0 -6px 12px rgba(0,0,0,.5)!important;
+  transition:transform .16s ease,box-shadow .16s ease,background .16s ease!important}
+.lc-app .mail-dd-menu .hz-btn:hover,.lc-app .mail-dd-menu .hz-btn:focus-visible,
+.lc-app .mail-dd-menu [data-dest]:hover,.lc-app .mail-dd-menu [data-dest]:focus-visible,
+#lcSendToMenu .lc-st-row:hover,#lcSendToMenu .lc-st-row:focus-visible{
+  transform:translateX(3px)!important;background:linear-gradient(180deg,#22242e 0%,#101116 48%,#070708 100%)!important;
+  box-shadow:0 12px 24px rgba(0,0,0,.8),0 0 30px var(--cg,var(--c,rgba(255,255,255,.4))),0 0 60px var(--cg,var(--c,rgba(255,255,255,.3))),
+    inset 0 1px 0 rgba(255,255,255,.4),inset 0 -8px 14px rgba(0,0,0,.55)!important;outline:none}
+
+/* 5 · THE NEW-MAIL DOOR — a primo pill standing under the landed
+   piece, impossible to miss after a send. */
+.f9-newmail{display:inline-flex;align-items:center;gap:9px;margin:16px auto 4px;padding:11px 26px;
+  font-family:Marcellus,serif;font-size:17px;letter-spacing:.05em;color:#fff;cursor:pointer;
+  background:linear-gradient(180deg,#262633 0%,#13131b 46%,#050607 100%);
+  border:1.5px solid #d4a017;border-radius:999px;
+  box-shadow:0 14px 26px rgba(0,0,0,.85),0 0 24px rgba(212,160,23,.5),inset 0 2px 0 rgba(255,255,255,.45),inset 0 -10px 16px rgba(0,0,0,.6);
+  text-shadow:0 2px 0 rgba(0,0,0,.85);transition:transform .18s ease,box-shadow .18s ease}
+.f9-newmail:hover{transform:translateY(-2px);box-shadow:0 18px 30px rgba(0,0,0,.9),0 0 38px rgba(212,160,23,.55),0 0 72px rgba(212,160,23,.35),inset 0 2px 0 rgba(255,255,255,.5),inset 0 -10px 16px rgba(0,0,0,.55)}
+.f9-newmail:active{transform:scale(.96)}
+#mailLanded{text-align:center}
+#mailLanded .mail-landed-board{text-align:left}
+
+</style>
+<script id="fix9-js">
+(function(){
+'use strict';
+function $(s,r){ return (r||document).querySelector(s); }
+function $$(s,r){ return [].slice.call((r||document).querySelectorAll(s)); }
+var FLOW9=['#8e24aa','#0f52ba','#07925f','#d4a017','#c2410c','#c62828'];
+var FLOW9G=['rgba(142,36,170,.55)','rgba(15,82,186,.55)','rgba(7,146,95,.55)','rgba(212,160,23,.55)','rgba(194,65,12,.55)','rgba(198,40,40,.55)'];
+function mailState(){ try{ return window.__mail ? window.__mail.state() : null; }catch(e){ return null; } }
+
+/* ── 1 · "LANDED MAIL" — production scaffolding, off the reader's page ── */
+function killLandedLabel(){
+  $$('#mailApp .hz-label').forEach(function(l){ if(/landed/i.test(l.textContent||'')) l.remove(); });
+}
+
+/* ── 2 · THE SWITCHER CARRIES NO PLUS — the plus comes home to the
+   composer and stands at its far right (the .lc-plusrow is
+   flex-end by fix9-css). The boardvoice seat moved it beside the
+   switcher at ~11:44; Shawn's 16:57 ruling deletes it from there. */
+function plusHome(){
+  var bp=document.getElementById('btn-addplus'); if(!bp) return;
+  var sw=document.querySelector('.lc-switch');
+  if(sw && bp.parentElement===sw){
+    var comp=document.getElementById('composer'); if(!comp) return;
+    var row=comp.querySelector('.lc-plusrow');
+    if(!row){ row=document.createElement('div'); row.className='lc-plusrow'; comp.appendChild(row); }
+    row.appendChild(bp);
+  }
+}
+
+/* ── 3 · ONE PLUS IN THE MAIL — only the plusrow after the LAST
+   block stands (far right). Every plusrow between boards is gone
+   from view; its menu goes with it. Blocks exist only because he
+   added them with that one plus. */
+function lastPlus(){
+  var rows=$$('#mailBlocks .mail-plusrow');
+  rows.forEach(function(r,i){ r.classList.toggle('f9-last', i===rows.length-1); });
+}
+
+/* ── 4 · SEND — top right corner of the composer board ── */
+function sendTopRight(){
+  var btn=document.getElementById('mailSendBtn'), board=document.getElementById('mailBoard');
+  if(!btn || !board) return;
+  if(btn.closest && btn.closest('.f9-sendseat')) return;
+  var seat=document.createElement('div'); seat.className='f9-sendseat';
+  board.appendChild(seat); seat.appendChild(btn);
+}
+
+/* ── 5 · DROPDOWNS — each item its own house colour ── */
+function dressMenus9(){
+  $$('#lcSendToMenu .lc-st-row').forEach(function(r,i){
+    r.style.setProperty('--c', FLOW9[i%6]); r.style.setProperty('--cg', FLOW9G[i%6]);
+  });
+  $$('#mailDestMenu [data-dest]').forEach(function(r,i){
+    r.style.setProperty('--c', FLOW9[i%6]); r.style.setProperty('--cg', FLOW9G[i%6]);
+  });
+}
+
+/* ── 6 · THE TAGLINE WRITES TO THE LIVING STATE — the older seats
+   captured the signature object once; a draft restore swaps the
+   state object and their writes landed nowhere. This listener
+   reads the state at event time, so the typed tagline persists. */
+document.addEventListener('input', function(e){
+  if(!e.target || e.target.id!=='sigTagline') return;
+  var st=mailState(); if(st && st.signature) st.signature.tagline=e.target.textContent.trim();
+  var n=document.getElementById('sigName'); if(n) n.dispatchEvent(new Event('input',{bubbles:true}));
+}, true);
+
+/* ── 7 · EMPTY BLOCKS NEVER SEND — before a Save kind or Send is
+   honoured, the state is synced from the page (the layer syncs on
+   its own click too, but emptiness is judged on the words as they
+   stand) and every block with nothing in it is dropped. A chapter
+   with no name, no hook and no living line is empty. An audio or
+   media block with nothing seated is empty. One blank writing
+   block is re-seated if everything was empty, so the composer
+   never stands with no writing space at all. */
+function nodeText(sel, id){ var n=document.querySelector(sel+'="'+id+'"'); return n ? n.textContent : null; }
+function syncForPrune(st){
+  st.blocks.forEach(function(b){
+    if(b.type==='line' || b.type==='headline' || b.type==='subhead'){
+      var t=nodeText('#mailBlocks [data-text]', b.id); if(t!==null) b.text=t;
+    }
+    if(b.type==='chapter'){
+      var nm=nodeText('#mailBlocks [data-cname]', b.id); if(nm!==null) b.name=nm.trim();
+      var hk=nodeText('#mailBlocks [data-chook]', b.id); if(hk!==null) b.hook=hk.trim();
+      (b.lines||[]).forEach(function(l,i){ var t=nodeText('#mailBlocks [data-cline]', b.id+':'+i); if(t!==null) l.text=t; });
+    }
+  });
+}
+function htmlText(h){ return String(h||'').replace(/<[^>]*>/g,'').trim(); }
+function blockEmpty(b){
+  if(!b) return true;
+  if(b.type==='line' || b.type==='headline' || b.type==='subhead') return !(b.text||'').trim() && !htmlText(b.html);
+  if(b.type==='chapter'){
+    if((b.name||'').trim() || (b.hook||'').trim()) return false;
+    return !(b.lines||[]).some(function(l){ return (l.text||'').trim() || htmlText(l.html); });
+  }
+  if(b.type==='image' || b.type==='video' || b.type==='audio') return !b.src;
+  return false;
+}
+function prune(){
+  var st=mailState(); if(!st || !st.blocks) return;
+  syncForPrune(st);
+  var before=st.blocks.length;
+  st.blocks=st.blocks.filter(function(b){ return !blockEmpty(b); });
+  if(!st.blocks.length) st.blocks.push({id:'f9'+Date.now(), type:'line', text:'', bullet:true, framed:true});
+  if(st.blocks.length!==before && window.__mail && window.__mail.uaSetText){
+    var f=st.blocks[0];
+    if(f && f.type==='line') window.__mail.uaSetText(f.id, f.text||'');
+  }
+}
+document.addEventListener('click', function(e){
+  if(e.target.closest && (e.target.closest('#mailSendBtn') || e.target.closest('#mailSaveMenu [data-savekind]'))) prune();
+}, true);
+
+/* ── 8 · THE LANDED PIECE — no blank box, signature ONCE ── */
+function cleanLanded(){
+  var lz=document.getElementById('mailLanded'); if(!lz) return;
+  $$('.mail-landed-block, .mail-chapter, .mail-media', lz).forEach(function(n){
+    var hasMedia=n.querySelector('img, iframe, video, audio[src]');
+    if(!(n.textContent||'').trim() && !hasMedia) n.remove();
+  });
+  $$('li', lz).forEach(function(li){ if(!(li.textContent||'').trim()) li.remove(); });
+  $$('ul, ol', lz).forEach(function(l){ if(!(l.textContent||'').trim()) l.remove(); });
+  $$('.mail-signature', lz).forEach(function(sig){
+    var seen={};
+    $$('.mail-sig-tagline', sig).forEach(function(t){
+      var k=(t.textContent||'').trim();
+      if(seen[k]) t.remove(); else seen[k]=1;
+    });
+  });
+  seatNewMail();
+}
+
+/* ── 9 · COMPOSE ANOTHER MAIL — the door after a send ── */
+function seatNewMail(){
+  var lz=document.getElementById('mailLanded'); if(!lz) return;
+  if(!lz.querySelector('.mail-landed-board')) return;
+  if(document.getElementById('f9NewMail')) return;
+  var b=document.createElement('button');
+  b.type='button'; b.id='f9NewMail'; b.className='f9-newmail';
+  b.textContent='\u270e Compose another mail';
+  b.addEventListener('click', newMail);
+  lz.appendChild(b);
+}
+function newMail(){
+  var face=document.getElementById('face-mail'); if(face) face.classList.remove('lc-mail-folded');
+  var lz=document.getElementById('mailLanded'); if(lz) lz.innerHTML='';
+  var st=mailState();
+  if(st && window.__mail && window.__mail.uaSetText){
+    st.headline=''; st.subheadline=''; st.blocks.length=0;
+    window.__mail.uaSetText('f9new'+Date.now(), '');
+  }
+  var h=document.getElementById('mailHeadline');
+  if(h){ h.value=''; h.dispatchEvent(new Event('input',{bubbles:true})); }
+  var sh=document.getElementById('mailSubhead');
+  if(sh){ sh.textContent=''; sh.dispatchEvent(new Event('input',{bubbles:true})); }
+  var app=document.getElementById('mailApp'); if(app) app.scrollIntoView({behavior:'smooth'});
+  if(h) setTimeout(function(){ h.focus(); }, 350);
+}
+
+/* ── 10 · SIDEBAR FOLDERS — a tap while the composer face stands
+   takes him to that mail view (the folders live on the list face;
+   over the composer they read as dead buttons). */
+document.addEventListener('click', function(e){
+  var f=e.target.closest ? e.target.closest('#panel-cats .ml-folder') : null; if(!f) return;
+  var ftm=document.getElementById('ft-mail');
+  if(ftm && ftm.classList.contains('on')){
+    var dm=document.getElementById('ft-dm');
+    if(dm) setTimeout(function(){ dm.click(); }, 60);
+  }
+}, true);
+
+/* ── 11 · EDITOR LISTS — an empty list item can not survive a list
+   command: after the command lands, empty items (and a list left
+   with nothing in it) are removed from the block at once, so an
+   empty bullet is never standing there to be sent. */
+document.addEventListener('click', function(e){
+  var btn=e.target.closest ? e.target.closest('#f7EditorBar [data-f7cmd]') : null; if(!btn) return;
+  var cmd=btn.getAttribute('data-f7cmd');
+  if(cmd!=='insertUnorderedList' && cmd!=='insertOrderedList') return;
+  setTimeout(function(){
+    var sel=window.getSelection(); if(!sel || !sel.rangeCount) return;
+    var n=sel.getRangeAt(0).commonAncestorContainer;
+    var el=n.nodeType===1 ? n : n.parentElement;
+    var block=el && el.closest ? el.closest('#mailBlocks .mail-text') : null; if(!block) return;
+    $$('li', block).forEach(function(li){ if(!(li.textContent||'').trim()) li.remove(); });
+    $$('ul, ol', block).forEach(function(l){ if(!(l.textContent||'').trim()) l.remove(); });
+    block.dispatchEvent(new Event('input',{bubbles:true}));
+  }, 90);
+}, true);
+
+/* ── 12 · SAVE, MADE LOUD AND CERTAIN — every Save door in the mail
+   (a Save kind, a block's Save, a chapter's Save) writes the draft
+   IMMEDIATELY (no debounce window to lose a reload in) and reads
+   it back; the autosave line says so with the count of blocks. */
+function saveNow(){
+  var st=mailState(); if(!st) return;
+  syncForPrune(st);
+  try{ localStorage.setItem('smartmail-draft-v1', JSON.stringify(st)); }catch(e){}
+  var back=null;
+  try{ back=JSON.parse(localStorage.getItem('smartmail-draft-v1')||'null'); }catch(e){}
+  var el=document.getElementById('mailAutosaveNote');
+  if(el && back && Array.isArray(back.blocks)) el.textContent='Saved \u2713 \u2014 kept and read back, ' + back.blocks.length + (back.blocks.length===1 ? ' block' : ' blocks') + ', ' + new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',second:'2-digit'});
+}
+document.addEventListener('click', function(e){
+  if(!e.target.closest) return;
+  if(e.target.closest('#mailSaveMenu [data-savekind]') || e.target.closest('#mailBlocks [data-act="save"]') || e.target.closest('#mailBlocks [data-act="savechapter"]')){
+    setTimeout(saveNow, 200);
+  }
+}, true);
+
+/* ── dress + watch ── */
+var f9Busy=false;
+function dress9(){
+  if(f9Busy) return; f9Busy=true;
+  try{ killLandedLabel(); plusHome(); lastPlus(); sendTopRight(); dressMenus9(); cleanLanded(); }
+  catch(e){}
+  f9Busy=false;
+}
+dress9();
+document.addEventListener('DOMContentLoaded', dress9);
+setInterval(dress9, 1000);
+var f9Obs=new MutationObserver(function(){ setTimeout(dress9, 120); });
+if(document.body) f9Obs.observe(document.body, {childList:true, subtree:true});
+else document.addEventListener('DOMContentLoaded', function(){ f9Obs.observe(document.body, {childList:true, subtree:true}); });
+})();
+
 </script>
