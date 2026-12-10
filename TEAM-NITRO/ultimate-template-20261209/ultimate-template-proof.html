@@ -1099,6 +1099,7 @@ body{background:var(--bg);color:var(--ink);
 .tpl-screen-preview img.tpl-screen-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .tpl-screen-preview .tpl-screen-logo{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
 .tpl-screen-preview .tpl-screen-btnrow{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center}
+.tpl-screen-preview [hidden]{display:none !important}
 .tpl-seg{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
 .tpl-seg button{font-size:17px}
 .tpl-edit-orb{width:34px;height:34px;border-radius:50%;border:2px solid #fff;color:#fff;
@@ -1355,7 +1356,7 @@ function downloadPage(scope){
     say("Report downloaded as your-report.html.", $("#tpl-report-status")); return;
   }
   download("ultimate-template.html", new Blob([pageHTML()],{type:"text/html"}));
-  say("Page downloaded as ultimate-template.html — the page itself, as a real HTML file.");
+  say("Page downloaded as ultimate-template.html — this page, as it stands now, as a real HTML file.");
 }
 function savePDF(){
   var lines=[document.title,"","The Save Standard — Save as PDF, generated on this page."];
@@ -1446,9 +1447,10 @@ $$("[data-save-action]").forEach(function(btn){
 function setScreen(mode){
   var pv=$("#tpl-screen-preview"); if(!pv) return;
   pv.setAttribute("data-mode",mode);
-  $("#tpl-screen-img").hidden = (mode==="logo");
-  $("#tpl-screen-logo").style.display = (mode==="button")? "none":"flex";
-  $("#tpl-screen-btnrow").hidden = (mode!=="button");
+  var simg=$("#tpl-screen-img"), slogo=$("#tpl-screen-logo"), sbtn=$("#tpl-screen-btnrow");
+  if(simg) simg.hidden = (mode==="logo");
+  if(slogo){ slogo.hidden = (mode==="image-button"); slogo.style.display = (mode==="image-button")? "none":"flex"; }
+  if(sbtn) sbtn.hidden = (mode!=="image-button");
 }
 $$("[data-screen-mode]").forEach(function(b){ b.addEventListener("click",function(){ setScreen(b.getAttribute("data-screen-mode")==="image"?"image-logo":(b.getAttribute("data-screen-mode")==="button"?"image-button":"logo")); }); });
 setScreen("image-logo"); /* the book's pick for a hero screen: image-with-logo */
