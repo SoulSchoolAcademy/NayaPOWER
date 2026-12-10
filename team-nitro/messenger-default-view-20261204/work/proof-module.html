@@ -14016,12 +14016,12 @@ window.__f23 = { openSched: openSched23, version: 'fix24-20261210T1740Z' };
    ancestor), so Preview centres on the bar itself, vertically centred
    on the row. ── */
 @media (min-width: 601px){
-  #mailApp .mail-sendbar #f19PreviewBtn{
+  #mailApp #mailBoard .mail-sendbar #f19PreviewBtn{
     position:absolute !important; left:50% !important; top:50% !important;
     transform:translate(-50%,-50%) !important; margin:0 !important;
   }
-  #mailApp .mail-sendbar #f19PreviewBtn:hover{ transform:translate(-50%,-50%) !important; }
-  #mailApp .mail-sendbar #f19PreviewBtn:active{ transform:translate(-50%,-50%) scale(.97) !important; }
+  #mailApp #mailBoard .mail-sendbar #f19PreviewBtn:hover{ transform:translate(-50%,-50%) !important; }
+  #mailApp #mailBoard .mail-sendbar #f19PreviewBtn:active{ transform:translate(-50%,-50%) scale(.97) !important; }
 }
 
 /* ── Item 1 · folder-true cards ride the feed's own card anatomy ── */
@@ -14121,6 +14121,38 @@ document.addEventListener('click', function(e){
   setTimeout(function(){ renderFolder(cat); }, 350);
   setTimeout(function(){ renderFolder(cat); }, 950);
 }, false);
+/* Item 2 cure: the inherited Convert path removes the picture and
+   re-seats the new board through a timer that its own reload kills —
+   the conversion never lands. This capture door converts the block
+   in the mail layer's own state, persists it through the layer's own
+   draft key, and reloads so restoreDraft seats the converted board. */
+document.addEventListener('click', function(e){
+  var t = e.target && e.target.closest ? e.target.closest('.f20-picmenu [data-f20pic]') : null;
+  if (!t) return;
+  var act = t.getAttribute('data-f20pic');
+  if (act !== 'video' && act !== 'text') return;
+  if (!window.__mail) return;
+  var menu = t.closest('.f20-picmenu');
+  var host = menu ? menu.parentElement : null;
+  var media = host && host.querySelector ? host.querySelector('.mail-media') : null;
+  if (!media) media = document.querySelector('#mailBlocks .mail-media');
+  if (!media) return;
+  var st = window.__mail.state(); if (!st || !Array.isArray(st.blocks)) return;
+  var id = media.getAttribute('data-block');
+  var idx = st.blocks.findIndex(function(b){ return b && b.id === id; });
+  if (idx < 0) {
+    var medias = $('#mailBlocks .mail-media'); var mi = medias.indexOf(media);
+    var mbs = st.blocks.filter(function(b){ return b && (b.type === 'image' || b.type === 'video'); });
+    if (mi >= 0 && mbs[mi]) idx = st.blocks.indexOf(mbs[mi]);
+  }
+  if (idx < 0) return;
+  e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+  var b = st.blocks[idx];
+  if (act === 'video') { b.type = 'video'; }
+  else { st.blocks.splice(idx, 1, { id: b.id, type: 'line', text: '', bullet: false, framed: true }); }
+  try { localStorage.setItem('smartmail-draft-v1', JSON.stringify(st)); } catch(e2){}
+  setTimeout(function(){ location.reload(); }, 150);
+}, true);
 window.__f24 = { renderFolder: renderFolder, version: 'fix24-20261210T1740Z' };
 })();
 </script>
