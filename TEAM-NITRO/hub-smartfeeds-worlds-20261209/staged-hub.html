@@ -4948,7 +4948,7 @@ setInterval(function(){var bar=document.querySelector('.notif-bar');if(!bar)retu
 
 <div id="uhViewBanner"></div>
 </div>
-<div id="uhChooser" role="dialog" aria-modal="true" aria-label="Choose your feed"><div id="uhChooserCard"><button type="button" class="uh-x" onclick="window.uhCloseFeedChooser()" aria-label="Close">✕</button><h2>Choose your feed</h2><p>Home, your worlds, and the news — one tap.</p><div class="uh-ch"><button type="button" onclick="window.uhChoose('collective','/hub/feed')"><b>Home / Hub</b><small>Collective, Personal, Activity — the Hub hub</small></button><button type="button" onclick="window.uhChoose('personal','/hub/feed-personal')"><b>Personal — Shawn Vibert</b><small>Your personal feed</small></button><button type="button" onclick="window.uhChoose('business')"><b>Business — Your Business</b><small>Your business feed</small></button><button type="button" onclick="window.uhChoose('world')"><b>World — Your World</b><small>Your world, your personal feed, and the collective</small></button><button type="button" onclick="window.uhChoose('news')"><b>News</b><small>The news feed</small></button><button type="button" onclick="window.uhChoose('news')"><b>News Feed — local, province, global</b><small>Local news · Provincial news · Global news</small></button><button type="button" onclick="window.uhChooseYouTube()"><b>YouTube</b><small>YouTube — yours and the collective's</small></button></div></div></div>
+<div id="uhChooser" role="dialog" aria-modal="true" aria-label="Choose your feed"><div id="uhChooserCard"><button type="button" class="uh-x" onclick="window.uhCloseFeedChooser()" aria-label="Close">✕</button><h2>Choose your feed</h2><p>Home, your worlds, and the news — one tap.</p><div class="uh-ch"><button type="button" onclick="window.uhChoose('collective','/hub/feed')"><b>Home / Hub</b><small>Collective, Personal, Activity — the Hub hub</small></button><button type="button" onclick="window.uhChoose('personal','/hub/feed-personal')"><b>Personal — Shawn Vibert</b><small>Your personal feed</small></button><button type="button" onclick="window.uhChoose('business')"><b>Business — Your Business</b><small>Your business feed</small></button><button type="button" onclick="window.uhChoose('world')"><b>World — Your World</b><small>Your world, your personal feed, and the collective</small></button><button type="button" onclick="window.uhChoose('news')"><b>News Feed — local, province, global</b><small>Local news · Provincial news · Global news</small></button><button type="button" onclick="window.uhChooseYouTube()"><b>YouTube</b><small>YouTube — yours and the collective's</small></button></div></div></div>
 <div id="uhRoom" role="dialog" aria-modal="true" aria-label="Room"><div id="uhRoomCard"><div id="uhRoomBar"><h2 id="uhRoomTitle">Room</h2><button type="button" onclick="window.uhCloseRoom()">← Back to the Hub</button></div><iframe id="uhRoomFrame" title="Room"></iframe><div id="uhRoomBody" style="display:none"></div></div></div>
 <style id="uh-r11-top">
 /* R11 — Hub top restored to the correct picture (2026-11-25). Top only. */
@@ -29957,6 +29957,85 @@ document.addEventListener('keydown', function(ev){
     ytWrapped.__sfwPresets = true;
     window.uhChooseYouTube = ytWrapped;
   }
+})();
+</script>
+<script id="clickfix3-repoint-merge">
+/* ===== MERGE-20261209 — the rev3 REPOINTING seam, carried into the
+   preset-fix Hub candidate (Shawn's destination map, 2026-12-09) =====
+   Source, verbatim: the CLICKFIX3-20261209 seam of the click-audit rev3
+   candidate (click-audit-20261209/work/hub-candidate-clickfix3.html,
+   4,890,586 B, sha256 34140d56b4c58c6ca9ac69e11da4d6d6737cd53b01575017a4e0fe1ed17f041d;
+   independent checker PASS — CHECKER-VERDICT3.md), as written in its
+   builder build_clickfix3.py.
+   CARRIED, byte-for-byte: the preamble (the newest mail's proof base,
+   alias(), nav()), section A (the mail-route interceptor — window capture,
+   ahead of the page's document-capture routeFor, so the old mailURL()
+   router never fires) and section B (the drawer href map, re-applied on
+   DOM mutation). NOT carried: section B2 (rev3's two dead drawer buttons —
+   outside this round's scope; this base's Worlds door is another seam's
+   surface) and section C (rev3's Smart Feed dropdown — this base's chooser
+   and presets are the proven ones here, and C would replace them), nor
+   the C-only CSS. The ONE adaptation is the observer tail at the bottom,
+   commented where it sits. ===== */
+(function(){
+'use strict';
+var PROOF='https://naya-proof-host.nayapower.workers.dev/idproof-owner-20261203?file=team-nitro%2Fmessenger-default-view-20261204%2Fwork%2Fproof-module.html&ref=living-conversation-proof-20261204';
+function alias(){ try{ return localStorage.getItem('nayanet_smart_alias')||''; }catch(e){ return ''; } }
+function nav(url){ window.location.href=url; }
+
+/* ---------- A. MAIL ROUTES — everything to the NEWEST mail ---------- */
+window.addEventListener('click', function(e){
+  var t=e.target; if(!t||!t.closest) return;
+  var dest=null;
+  if(t.closest('#notif-light')) dest=PROOF+'#face=mail';
+  else if(t.closest('.notif-seg[data-notif="mail"]')) dest=PROOF+'#face=mail';
+  else if(t.closest('#msgbtn')) dest=PROOF+'#face=msg';
+  else{
+    var pi=t.closest('[data-hub-plus]');
+    if(pi){ var k=pi.getAttribute('data-hub-plus');
+      if(k==='mail') dest=PROOF+'#face=mail';
+      else if(k==='message') dest=PROOF+'#face=msg';
+      else if(k==='post') dest=PROOF+'#face=post';
+      else if(k==='note'||k==='note-cal') dest=PROOF+'#face=note';
+    }
+  }
+  if(dest){ e.preventDefault(); e.stopImmediatePropagation(); e.stopPropagation(); nav(dest); }
+}, true);
+
+/* ---------- B. DRAWER HREF REWRITES (Shawn's destination map) ---------- */
+function rowLabel(a){ var l=a.querySelector('.lbl'); return (l?l.textContent:a.textContent||'').replace(/\s+/g,' ').trim(); }
+function rewriteDrawer(){
+  var al=alias();
+  var links=document.querySelectorAll('a.nav-sub, a.nav-row');
+  for(var i=0;i<links.length;i++){
+    var a=links[i], lab=rowLabel(a), to=null;
+    if(lab==='Dashboard') to='https://dashboard.nayanet.app/'+al;
+    else if(lab==='Personal Page') to='#/hub/feed';
+    else if(lab==='Personal Mail') to=PROOF+'#face=mail&box=personal';
+    else if(lab==='Work Mail') to=PROOF+'#face=mail&box=business';
+    else if(lab==='World Mail') to=PROOF+'#face=mail&box=world';
+    else if(lab==='Personal DMs'||lab==='Work DMs'||lab==='World DMs') to=PROOF+'#face=msg';
+    else if(lab==='About Us') to='https://about.nayanet.app/'+al;
+    else if(lab==='Naya Academy') to='https://academy.nayanet.app/';
+    else if(lab==='Maxis "AI Score"') to='https://alscore.nayapower.workers.dev/';
+    if(to && a.getAttribute('href')!==to) a.setAttribute('href', to);
+  }
+}
+
+/* The shared tail, adapted in ONE respect: rev3's MutationObserver also
+   dressed its Smart Feed menu and seated its Personal stand-in tab (its
+   section C). This base's chooser and presets are its own proven seam,
+   so the observer here carries rewriteDrawer() only. arm() is rev3's
+   own text. */
+var mo=new MutationObserver(function(){
+  rewriteDrawer();
+});
+function arm(){
+  rewriteDrawer();
+  if(document.body) mo.observe(document.body, {childList:true, subtree:true});
+}
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', arm);
+else arm();
 })();
 </script>
 
