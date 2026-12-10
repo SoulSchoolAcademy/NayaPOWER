@@ -2669,7 +2669,7 @@ function dmSeat(){
   for(var k = 0; k < pills.length; k++) pills[k].remove();
 }
 function early(){ try{ mergeTop(); }catch(e){} try{ dmSeat(); }catch(e){} }
-window.__F20B_EARLY = 'fix25-20261210T1909Z';
+window.__F20B_EARLY = 'fix26-20261210T1955Z';
 new MutationObserver(early).observe(document.documentElement, { childList:true, subtree:true });
 document.addEventListener('DOMContentLoaded', early);
 })();
@@ -6120,7 +6120,7 @@ function $$(s,r){ return [].slice.call((r||document).querySelectorAll(s)); }
        companionParts (+ companion text, back-compatible); the
        Text / Image tools switch that side between the text board
        and a chosen image (block.sideMode / block.sideImg). ═══ */
-window.__SM_FIX15='fix25-20261210T1909Z';
+window.__SM_FIX15='fix26-20261210T1955Z';
 
 function mailState(){ try{ return window.__mail ? window.__mail.state() : null; }catch(e){ return null; } }
 function kickAutosave(){ var h=document.getElementById('mailHeadline'); if(h) h.dispatchEvent(new Event('input',{bubbles:true})); }
@@ -6465,7 +6465,7 @@ function $$(s,r){ return [].slice.call((r||document).querySelectorAll(s)); }
        four arrangement boards (Thirds · Two-Thirds Left ·
        Two-Thirds Right · Full Board) carry the arrangement
        toggle, on the seated board; no other board carries one. ═══ */
-window.__SM_FIX16='fix25-20261210T1909Z';
+window.__SM_FIX16='fix26-20261210T1955Z';
 
 function mailState(){ try{ return window.__mail ? window.__mail.state() : null; }catch(e){ return null; } }
 function kickAutosave(){ var h=document.getElementById('mailHeadline'); if(h) h.dispatchEvent(new Event('input',{bubbles:true})); }
@@ -7160,7 +7160,7 @@ function $$(s,r){ return [].slice.call((r||document).querySelectorAll(s)); }
        the board, its other lines and their words are untouched.
        The house law: every board and line is removable by its
        owner. ═══ */
-window.__SM_FIX17='fix25-20261210T1909Z';
+window.__SM_FIX17='fix26-20261210T1955Z';
 
 function mailState(){ try{ return window.__mail ? window.__mail.state() : null; }catch(e){ return null; } }
 function kickAutosave(){ var h=document.getElementById('mailHeadline'); if(h) h.dispatchEvent(new Event('input',{bubbles:true})); }
@@ -7391,7 +7391,7 @@ document.addEventListener('DOMContentLoaded', function(){ setTimeout(settle17, 4
    saves are recorded in the seam registry and reported honestly. */
 (function(){
 'use strict';
-window.__SM_FIX18 = 'fix25-20261210T1909Z';
+window.__SM_FIX18 = 'fix26-20261210T1955Z';
 
 function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
 function lsGet(k){ try{ var v = localStorage.getItem(k); return v ? JSON.parse(v) : null; }catch(e){ return null; } }
@@ -7605,7 +7605,7 @@ var wrapIv = setInterval(function(){ wrapConvert(); enhanceLists(); if(++wrapTri
   setTimeout(function(){ clearInterval(iv); }, 20000);
 });
 
-window.__f18 = { version: 'fix25-20261210T1909Z', registry: readReg, enhanceLists: enhanceLists, enhanceMailList: enhanceMailList };
+window.__f18 = { version: 'fix26-20261210T1955Z', registry: readReg, enhanceLists: enhanceLists, enhanceMailList: enhanceMailList };
 })();
 
 </script>
@@ -7770,7 +7770,7 @@ window.__f18 = { version: 'fix25-20261210T1909Z', registry: readReg, enhanceList
        below that repairs exactly that malformed shape. ═══ */
 (function(){
 'use strict';
-window.__SM_FIX19 = 'fix25-20261210T1909Z';
+window.__SM_FIX19 = 'fix26-20261210T1955Z';
 function $(s, r){ return (r || document).querySelector(s); }
 function $$(s, r){ return [].slice.call((r || document).querySelectorAll(s)); }
 function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
@@ -11129,7 +11129,7 @@ new MutationObserver(function(){ boot(); }).observe(document.body||document.docu
    (8) List cards = the Hub person card adapted: centred big initial,
    name centred under it, no percentage chips, same four buttons.
    ═══════════════════════════════════════════════════════════════════ */
-window.__SM_FIX19B = 'fix25-20261210T1909Z';
+window.__SM_FIX19B = 'fix26-20261210T1955Z';
 (function(){
 'use strict';
 function $(s, r){ return (r||document).querySelector(s); }
@@ -12505,7 +12505,7 @@ setTimeout(settle, 5200); setTimeout(settle, 9000);
    board menu renders whole at 390. ═══ */
 (function(){
 'use strict';
-window.__SM_FIX20 = 'fix25-20261210T1909Z';
+window.__SM_FIX20 = 'fix26-20261210T1955Z';
 function $(s, r){ return (r || document).querySelector(s); }
 function $$(s, r){ return [].slice.call((r || document).querySelectorAll(s)); }
 function orb(color, svg){
@@ -12925,7 +12925,7 @@ settle20();
 
 </style>
 <script id="fix21-js">
-window.__MAIL_FIX21 = "fix25-20261210T1909Z";
+window.__MAIL_FIX21 = "fix26-20261210T1955Z";
 /* FIX21 — Smart Mail three mailboxes (Personal · Business · World), one
    interface, auto organizer, mail-as-feed. Seam appended after fix20.
    Data: reads the module's OWN mail stores (smartmail-saved-v1,
@@ -13192,7 +13192,7 @@ setTimeout(build, 1500); setTimeout(render, 2500);
    backstop for R2-1…R2-3 and the listing renderer. ═══ */
 (function(){
 'use strict';
-window.__SM_FIX20B = 'fix25-20261210T1909Z';
+window.__SM_FIX20B = 'fix26-20261210T1955Z';
 function $(s, r){ return (r || document).querySelector(s); }
 function $$(s, r){ return [].slice.call((r || document).querySelectorAll(s)); }
 var DKEY = 'smartmail-draft-v1', AKEY = 'f20-drafts-v1', PKEY = 'f20b-pending-draft-v1';
@@ -13638,10 +13638,10 @@ settle20b();
    waiting") · Smart Responder out of the mail menu · feed bar gains
    Collective + a + to edit · signature plus removed (edit-or-X only) ·
    the lc-mailto handoff is consumed into the composer draft.
-   Stamp: fix25-20261210T1909Z ═══ */
+   Stamp: fix26-20261210T1955Z ═══ */
 (function(){
 'use strict';
-window.__SM_FIX23 = 'fix25-20261210T1909Z';
+window.__SM_FIX23 = 'fix26-20261210T1955Z';
 function $(s, r){ return (r || document).querySelector(s); }
 function $$(s, r){ return [].slice.call((r || document).querySelectorAll(s)); }
 function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
@@ -13995,7 +13995,7 @@ setInterval(settle23, 700);
 document.addEventListener('DOMContentLoaded', function(){ settle23(); consumeMailto(); });
 setTimeout(consumeMailto, 2500);
 settle23();
-window.__f23 = { openSched: openSched23, version: 'fix25-20261210T1909Z' };
+window.__f23 = { openSched: openSched23, version: 'fix26-20261210T1955Z' };
 })();
 </script>
 
@@ -14040,10 +14040,10 @@ window.__f23 = { openSched: openSched23, version: 'fix25-20261210T1909Z' };
    composer draft, each archive row carrying its own Restore door.
    Items 4+5 live in fix24.css; item 2 is an in-place root cure in the
    fix10 stamp conversion (media blocks survive conversion whole).
-   Stamp: fix25-20261210T1909Z ═══ */
+   Stamp: fix26-20261210T1955Z ═══ */
 (function(){
 'use strict';
-window.__SM_FIX24 = 'fix25-20261210T1909Z';
+window.__SM_FIX24 = 'fix26-20261210T1955Z';
 function $(s, r){ return (r || document).querySelector(s); }
 function $$(s, r){ return [].slice.call((r || document).querySelectorAll(s)); }
 function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
@@ -14155,7 +14155,7 @@ document.addEventListener('click', function(e){
   if (ln && window.__mail.uaSetText) window.__mail.uaSetText(ln.id, ln.text || '');
   else setTimeout(function(){ location.reload(); }, 150);
 }, true);
-window.__f24 = { renderFolder: renderFolder, version: 'fix25-20261210T1909Z' };
+window.__f24 = { renderFolder: renderFolder, version: 'fix26-20261210T1955Z' };
 })();
 </script>
 
@@ -14230,10 +14230,10 @@ window.__f24 = { renderFolder: renderFolder, version: 'fix25-20261210T1909Z' };
    the foot row becomes a three-column grid at desktop, Preview a
    static item in the centre column between two equal 1fr columns.
    No node is moved and no script of this seam touches the bar.
-   Stamp: fix25-20261210T1909Z ═══ */
+   Stamp: fix26-20261210T1955Z ═══ */
 (function(){
 'use strict';
-window.__SM_FIX25 = 'fix25-20261210T1909Z';
+window.__SM_FIX25 = 'fix26-20261210T1955Z';
 var landingAt = 0, toggleAt = 0, lastFolder = '';
 /* The organizer's exposed render door is the one external re-render
    path that can repaint the feed over a fresh folder landing (the
@@ -14294,10 +14294,242 @@ document.addEventListener('click', function(e){
     });
   }
 }, false);
-window.__f25 = { version: 'fix25-20261210T1909Z' };
+window.__f25 = { version: 'fix26-20261210T1955Z' };
 })();
 </script>
 
+
+<!-- FIX26 seam: (B) Notifications NAYANET/CAPS/graphite + Smart Lists docks on its button side; (C) Smart Button breathing-pulse treatment (packaged chassis + trigger, verbatim) seated on mail/messenger sidebar + dropdown items -->
+<style id="fix26-css">
+/* ═══ FIX26 CSS — (B) Notifications panel spec + placement law;
+   (C) Smart Button family treatment on sidebar/dropdown items.
+   The breathing-pulse chassis CSS is appended BELOW this block by
+   apply_fix26.cjs, byte-for-byte from the packaged treatment file
+   (elite-button-20261209/presspulse/entrance-pulse-treatment.css) —
+   never re-timed, never re-glowed. ═══ */
+
+/* ── B-1 · PLACEMENT LAW — Smart Lists opens on the SAME side as its
+   button. #btn-lists sits on the LEFT of the top bar (beside
+   #btn-cats); #panel-cats and #panel-emoji already dock left at
+   desktop, #panel-lists alone docked right. It docks left now,
+   same seat as its neighbours. (≤760px panels are full-width —
+   untouched.) ── */
+@media (min-width:761px){
+  #panel-lists{left:0;right:auto;transform:translateX(-106%);box-shadow:22px 0 48px rgba(0,0,0,.65)}
+  #panel-lists.on{transform:none}
+}
+
+/* ── B-2 · NOTIFICATIONS PANEL — Shawn's Round-3 presentation law:
+   "NAYANET" in big capitals · headlines in CAPS · a subheadline
+   under each headline · graphite inside · inner boards light and
+   move (already seated by the f14 seam, kept) · toggles green and
+   white, aligned (the harvested nl-switch, kept). ── */
+#panel-notif .f26-brand{font-family:"Marcellus",Georgia,serif;font-size:25px;line-height:1.15;
+  letter-spacing:.22em;color:#fff;text-align:center;margin:2px 0 14px;
+  text-shadow:0 1px 0 rgba(0,0,0,.85),0 0 14px rgba(255,255,255,.28),0 2px 6px rgba(0,0,0,.6)}
+#panel-notif .nl-kind > .nt-lab{text-transform:uppercase;letter-spacing:.06em}
+#panel-notif .nl-kind{background:
+  repeating-linear-gradient(45deg,rgba(255,255,255,.030) 0 2px,transparent 2px 7px),
+  linear-gradient(180deg,#1b1b22,#0f0f15 55%,#020203)}
+#panel-notif .nl-toggle-row{align-items:center}
+#panel-notif .nl-switch{flex:none;margin-left:auto}
+
+/* ── C · THE PRESSING PULSE ON THE MODULE'S OWN ITEMS — the packaged
+   keyframes (wholeForward + ebppGlow, appended below, unedited) run
+   on the sidebar / dropdown items that carry the ebpp seat. Same
+   duration, same easing, same glow stops as the chassis — the
+   module items keep their own graphite bodies and per-item colours
+   at rest and on hover; only the press pulse is the family's. ── */
+#panel-cats .ml-folder.pressing,
+#panel-lists .lc-chip.pressing,
+#list-cats .lc-chip.pressing,
+#lists-list .lc-chip.pressing,
+#mail-cats .lc-chip.pressing,
+.lc-hmenu .mi.pressing,
+#lc-hmenu .mi.pressing,
+#f13Menu .clone-row.pressing{
+  animation:wholeForward 1.35s cubic-bezier(.16,1,.3,1) both,
+            ebppGlow 1.35s cubic-bezier(.16,1,.3,1) both;
+}
+/* hover lights and moves the ONE item touched — the module's own
+   hover language already does this for folders and chips; the board
+   plus-menu rows take the same single-item lift here. */
+#f13Menu .clone-row{transition:transform .18s ease,box-shadow .25s ease,border-color .25s ease}
+#f13Menu .clone-row:hover{transform:translateY(-1px)}
+@media (prefers-reduced-motion: reduce){
+  #panel-cats .ml-folder.pressing,
+  #panel-lists .lc-chip.pressing,
+  #list-cats .lc-chip.pressing,
+  #lists-list .lc-chip.pressing,
+  #mail-cats .lc-chip.pressing,
+  .lc-hmenu .mi.pressing,
+  #lc-hmenu .mi.pressing,
+  #f13Menu .clone-row.pressing{animation:none}
+}
+
+/* ── PACKAGED CHASSIS (verbatim, entrance-pulse-treatment.css) ── */
+/* ================================================================
+   THE BREATHING PULSE — "entrance-pulse" treatment · CHASSIS layer
+   Recovered from the Naya entrance (wholeForward, entrance build of
+   2026-11-11, entrance-gate-deeplink-fixed-LIVE.html): the page went
+   IN, pushed BACK, then IN. Seated here on the official button: the
+   press is that same motion — a contained push of energy OUT and
+   back IN — with the glow held tight on the edge.
+   THIS BLOCK IS THE CHASSIS: body + contained glow + pulse.
+   It never touches the two citizen slots (label text, centre glyph).
+   ================================================================ */
+@keyframes wholeForward{
+  0%{ transform:translateZ(0) scale(1); }
+  38%{ transform:translateZ(160px) scale(1.035); }
+  100%{ transform:translateZ(0) scale(.985); opacity:.72; }
+}
+/* the contained edge glow, breathing on the pulse's own timeline:
+   out at 38% (the push), in at 100% (the settle). Max blur 18px —
+   the glow lives ON the edge, never washed across the background. */
+@keyframes ebppGlow{
+  0%{ box-shadow:
+    0 0 0 1px rgba(0,0,0,.92),
+    0 2px 4px rgba(0,0,0,.55),
+    0 10px 20px rgba(0,0,0,.7),
+    0 0 12px rgba(109,40,201,.22),
+    inset 0 1px 0 rgba(255,255,255,.38); }
+  38%{ box-shadow:
+    0 0 0 1px rgba(0,0,0,.92),
+    0 3px 6px rgba(0,0,0,.55),
+    0 14px 26px rgba(0,0,0,.7),
+    0 0 18px rgba(109,40,201,.5),
+    inset 0 1px 0 rgba(255,255,255,.4); }
+  100%{ box-shadow:
+    0 0 0 1px rgba(0,0,0,.92),
+    0 1px 2px rgba(0,0,0,.6),
+    0 5px 12px rgba(0,0,0,.75),
+    0 0 10px rgba(109,40,201,.18),
+    inset 0 1px 0 rgba(255,255,255,.3); }
+}
+/* REST — the winner's own elevation, with its glow pulled in to the
+   edge (was: 0 18px 44px rgba(109,40,201,.34) + 0 0 34px
+   rgba(109,40,201,.22) — a halo standing on the background). */
+.eb.ebpp{
+  box-shadow:
+    0 0 0 1px rgba(0,0,0,.92),
+    0 2px 4px rgba(0,0,0,.55),
+    0 12px 24px rgba(0,0,0,.75),
+    0 28px 52px rgba(0,0,0,.45),
+    0 0 14px rgba(109,40,201,.22),
+    inset 0 1px 0 rgba(255,255,255,.38);
+  transition:transform .18s ease, box-shadow .25s ease, opacity .18s ease;
+}
+.eb.ebpp:hover,.eb.ebpp:focus-visible{
+  box-shadow:
+    0 0 0 1px rgba(0,0,0,.92),
+    0 5px 7px rgba(0,0,0,.5),
+    0 20px 36px rgba(0,0,0,.8),
+    0 40px 72px rgba(0,0,0,.5),
+    0 0 18px rgba(109,40,201,.4),
+    inset 0 1px 0 rgba(255,255,255,.42);
+}
+/* THE PRESS — the harvested pulse, whole and visible on every click.
+   .pressing is seated by the treatment trigger and removed by the
+   pulse's own animationend, so the full out-and-in plays even on a
+   quick tap. The medallion's own pressing anatomy (cast, under, rim)
+   still answers underneath, on its own rules. */
+.eb.ebpp.pressing{
+  animation:
+    wholeForward 1.35s cubic-bezier(.16,1,.3,1) both,
+    ebppGlow 1.35s cubic-bezier(.16,1,.3,1) both;
+}
+/* HELD past the pulse (a long press) — the settled "in" seat: the
+   100% frame of the glow, a slight sink, no halo, no hold-flare. */
+.eb.ebpp:active{
+  transform:scale(.985);
+  box-shadow:
+    0 0 0 1px rgba(0,0,0,.92),
+    0 1px 2px rgba(0,0,0,.6),
+    0 5px 12px rgba(0,0,0,.75),
+    0 0 10px rgba(109,40,201,.18),
+    inset 0 1px 0 rgba(255,255,255,.3);
+}
+
+</style>
+<script id="fix26-js">
+/* ═══ FIX26 — MAKER ROUND (Group 2): (B) the Notifications panel
+   takes Shawn's Round-3 presentation (NAYANET brand line seated
+   here; CAPS + graphite in fix26-css) and the Smart Lists panel
+   docks on its button's side (fix26-css); (C) the Smart Button
+   family's breathing pulse is seated on the mail + messenger
+   sidebar / dropdown items: the ebpp seat class on each item, the
+   packaged chassis CSS above (verbatim), and the packaged trigger
+   below (verbatim) — plus a delegated twin of the same trigger so
+   items rendered after boot (chips, menu rows) carry the pulse too.
+   The delegated twin follows the packaged contract exactly:
+   pointerdown / Space / Enter seats .pressing, the pulse's own
+   animationend removes it, a press mid-pulse is ignored.
+   Stamp: fix26-20261210T1955Z ═══ */
+window.__SM_FIX26 = 'fix26-20261210T1955Z';
+(function(){
+  var ITEMS = '#panel-cats .ml-folder, #panel-lists .lc-chip, #list-cats .lc-chip, #lists-list .lc-chip, #mail-cats .lc-chip, .lc-hmenu .mi, #lc-hmenu .mi, #f13Menu .clone-row';
+  function seat(root){
+    (root || document).querySelectorAll(ITEMS).forEach(function(el){ el.classList.add('ebpp'); });
+  }
+  function brand(){
+    var panel = document.getElementById('panel-notif');
+    if (!panel || panel.querySelector('.f26-brand')) return;
+    var scroll = panel.querySelector('.lc-notif');
+    if (!scroll) return;
+    var d = document.createElement('div');
+    d.className = 'f26-brand'; d.textContent = 'NAYANET'; d.setAttribute('aria-hidden','true');
+    scroll.insertBefore(d, scroll.firstChild);
+  }
+  function settle(){ seat(document); brand(); }
+  settle();
+  var tries = 0;
+  var iv = setInterval(function(){ settle(); if (++tries > 20) clearInterval(iv); }, 500);
+  if (window.MutationObserver){
+    var mo = new MutationObserver(function(){ seat(document); });
+    mo.observe(document.body, { childList:true, subtree:true });
+    setTimeout(function(){ mo.disconnect(); }, 15000);
+  }
+  /* delegated twin of the packaged trigger (same contract) */
+  function fire(el){ if (el && !el.classList.contains('pressing')) el.classList.add('pressing'); }
+  document.addEventListener('pointerdown', function(e){
+    var el = e.target && e.target.closest ? e.target.closest('.ebpp') : null; fire(el);
+  }, true);
+  document.addEventListener('keydown', function(e){
+    if (e.key !== ' ' && e.key !== 'Enter') return;
+    var el = e.target && e.target.closest ? e.target.closest('.ebpp') : null; fire(el);
+  }, true);
+  document.addEventListener('animationend', function(e){
+    if (e.animationName === 'wholeForward' && e.target && e.target.classList && e.target.classList.contains('ebpp'))
+      e.target.classList.remove('pressing');
+  }, true);
+  window.__f26 = { version:'fix26-20261210T1955Z', seat:seat, brand:brand };
+})();
+</script>
+
+<script id="fix26-trigger">
+/* PACKAGED TRIGGER (verbatim, entrance-pulse-trigger.js) */
+/* THE BREATHING PULSE — trigger (entrance-pulse treatment).
+   pointerdown (or Space/Enter keydown) seats .pressing on the button;
+   the class stays for the WHOLE pulse and is removed by the pulse's
+   own animationend — never by pointerup — so a quick click still
+   shows the full out-and-in. A press that lands while a pulse is
+   already running is ignored (no restart, no stutter). */
+document.querySelectorAll(".ebpp").forEach(function (b) {
+  function fire() {
+    if (b.classList.contains("pressing")) return;
+    b.classList.add("pressing");
+  }
+  b.addEventListener("pointerdown", fire);
+  b.addEventListener("keydown", function (e) {
+    if (e.key === " " || e.key === "Enter") fire();
+  });
+  b.addEventListener("animationend", function (e) {
+    if (e.target === b && e.animationName === "wholeForward")
+      b.classList.remove("pressing");
+  });
+});
+
+</script>
 </body>
 <style id="lc-restructure-css">
 /* ═══ CONVERSATION RESTRUCTURE (Shawn, live 2026-12-07 ~20:35–20:37 MST) ═══
@@ -16459,7 +16691,7 @@ function $$(s,r){ return [].slice.call((r||document).querySelectorAll(s)); }
        piece. Cure 2 (state conversion, not resurrection) and
        Cure 3 (no fold on load; the foldbar keeps its promise). */
 
-var SM_STAMP='fix25-20261210T1909Z';
+var SM_STAMP='fix26-20261210T1955Z';
 window.__SM_BUILD_STAMP = SM_STAMP;
 var STAMP_KEY='smartmail-build-stamp-v1';
 
@@ -17383,7 +17615,7 @@ function mailState(){ try{ return window.__mail ? window.__mail.state() : null; 
    · THE JEWEL IS THE BEGINNING MARKER — composer-only
      scaffolding. It never enters the message data, so it never
      sends and never saves with the words. ═══ */
-window.__SM_FIX13='fix25-20261210T1909Z';
+window.__SM_FIX13='fix26-20261210T1955Z';
 
 /* ── THE HEADLINE'S HOME — under the recipient line, over the
    writing board. The field already lives in the board (the mail
