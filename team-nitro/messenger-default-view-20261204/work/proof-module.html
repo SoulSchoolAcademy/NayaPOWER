@@ -14151,7 +14151,9 @@ document.addEventListener('click', function(e){
   if (act === 'video') { b.type = 'video'; }
   else { st.blocks.splice(idx, 1, { id: b.id, type: 'line', text: '', bullet: false, framed: true }); }
   try { localStorage.setItem('smartmail-draft-v1', JSON.stringify(st)); } catch(e2){}
-  setTimeout(function(){ location.reload(); }, 150);
+  var ln = st.blocks.find(function(x){ return x && x.type === 'line'; });
+  if (ln && window.__mail.uaSetText) window.__mail.uaSetText(ln.id, ln.text || '');
+  else setTimeout(function(){ location.reload(); }, 150);
 }, true);
 window.__f24 = { renderFolder: renderFolder, version: 'fix24-20261210T1740Z' };
 })();
