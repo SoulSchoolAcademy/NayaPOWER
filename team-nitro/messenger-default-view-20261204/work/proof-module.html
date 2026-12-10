@@ -13521,7 +13521,7 @@ function fixCounts(){
   });
   $$('#f21Feed .f21-card').forEach(function(card){
     var src = card.querySelector('.f21-src');
-    if(src && src.textContent.trim() === 'Drafts') card.remove();
+    if(src && src.textContent.trim() === 'Drafts' && !card.classList.contains('f24-card')) card.remove();
   });
 }
 
