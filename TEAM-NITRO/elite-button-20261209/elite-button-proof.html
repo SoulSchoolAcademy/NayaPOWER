@@ -1259,6 +1259,87 @@
   animation:ebvShimmer 3.2s ease-in-out infinite;
 }
 
+/* ================================================================
+   THE BREATHING PULSE — "entrance-pulse" treatment · CHASSIS layer
+   Recovered from the Naya entrance (wholeForward, entrance build of
+   2026-11-11, entrance-gate-deeplink-fixed-LIVE.html): the page went
+   IN, pushed BACK, then IN. Seated here on the official button: the
+   press is that same motion — a contained push of energy OUT and
+   back IN — with the glow held tight on the edge.
+   THIS BLOCK IS THE CHASSIS: body + contained glow + pulse.
+   It never touches the two citizen slots (label text, centre glyph).
+   ================================================================ */
+@keyframes wholeForward{
+  0%{ transform:translateZ(0) scale(1); }
+  38%{ transform:translateZ(160px) scale(1.035); }
+  100%{ transform:translateZ(0) scale(.985); opacity:.72; }
+}
+/* the contained edge glow, breathing on the pulse's own timeline:
+   out at 38% (the push), in at 100% (the settle). Max blur 18px —
+   the glow lives ON the edge, never washed across the background. */
+@keyframes ebppGlow{
+  0%{ box-shadow:
+    0 0 0 1px rgba(0,0,0,.92),
+    0 2px 4px rgba(0,0,0,.55),
+    0 10px 20px rgba(0,0,0,.7),
+    0 0 12px rgba(109,40,201,.22),
+    inset 0 1px 0 rgba(255,255,255,.38); }
+  38%{ box-shadow:
+    0 0 0 1px rgba(0,0,0,.92),
+    0 3px 6px rgba(0,0,0,.55),
+    0 14px 26px rgba(0,0,0,.7),
+    0 0 18px rgba(109,40,201,.5),
+    inset 0 1px 0 rgba(255,255,255,.4); }
+  100%{ box-shadow:
+    0 0 0 1px rgba(0,0,0,.92),
+    0 1px 2px rgba(0,0,0,.6),
+    0 5px 12px rgba(0,0,0,.75),
+    0 0 10px rgba(109,40,201,.18),
+    inset 0 1px 0 rgba(255,255,255,.3); }
+}
+/* REST — the winner's own elevation, with its glow pulled in to the
+   edge (was: 0 18px 44px rgba(109,40,201,.34) + 0 0 34px
+   rgba(109,40,201,.22) — a halo standing on the background). */
+.eb.ebpp{
+  box-shadow:
+    0 0 0 1px rgba(0,0,0,.92),
+    0 2px 4px rgba(0,0,0,.55),
+    0 12px 24px rgba(0,0,0,.75),
+    0 28px 52px rgba(0,0,0,.45),
+    0 0 14px rgba(109,40,201,.22),
+    inset 0 1px 0 rgba(255,255,255,.38);
+  transition:transform .18s ease, box-shadow .25s ease, opacity .18s ease;
+}
+.eb.ebpp:hover,.eb.ebpp:focus-visible{
+  box-shadow:
+    0 0 0 1px rgba(0,0,0,.92),
+    0 5px 7px rgba(0,0,0,.5),
+    0 20px 36px rgba(0,0,0,.8),
+    0 40px 72px rgba(0,0,0,.5),
+    0 0 18px rgba(109,40,201,.4),
+    inset 0 1px 0 rgba(255,255,255,.42);
+}
+/* THE PRESS — the harvested pulse, whole and visible on every click.
+   .pressing is seated by the treatment trigger and removed by the
+   pulse's own animationend, so the full out-and-in plays even on a
+   quick tap. The medallion's own pressing anatomy (cast, under, rim)
+   still answers underneath, on its own rules. */
+.eb.ebpp.pressing{
+  animation:
+    wholeForward 1.35s cubic-bezier(.16,1,.3,1) both,
+    ebppGlow 1.35s cubic-bezier(.16,1,.3,1) both;
+}
+/* HELD past the pulse (a long press) — the settled "in" seat: the
+   100% frame of the glow, a slight sink, no halo, no hold-flare. */
+.eb.ebpp:active{
+  transform:scale(.985);
+  box-shadow:
+    0 0 0 1px rgba(0,0,0,.92),
+    0 1px 2px rgba(0,0,0,.6),
+    0 5px 12px rgba(0,0,0,.75),
+    0 0 10px rgba(109,40,201,.18),
+    inset 0 1px 0 rgba(255,255,255,.3);
+}
 </style>
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
@@ -1302,12 +1383,12 @@
 <body>
 <main class="homepage">
   <h1>THE ULTIMATE BUTTON</h1>
-  <div class="gboard stage-board" id="stageBoard"><button class="eb eb10 eb101 eb10--c2 eb--xl" id="heroJoin" type="button" ><span class="jwrap"><span class="jscale"><span class="orb nb-official" aria-hidden="true"><span class="cast"></span><span class="back"></span><span class="under"></span><span class="halo"></span><span class="ring ring-outer"><span class="comet-spill"></span><span class="comet-tail"></span><span class="comet-filament"></span><span class="comet-head head-a"></span><span class="comet-head head-b"></span></span><span class="rim"></span><span class="segs"></span><span class="core"><span class="marble"></span><span class="core-shade"></span></span><span class="ring ring-inner"></span><span class="glyph"><span class="n-letter">N</span></span><span class="sheen"></span><span class="ripple"></span></span></span></span><span class="eb-label">Join NayaNET</span></button></div>
+  <div class="gboard stage-board" id="stageBoard"><button class="eb ebpp eb10 eb101 eb10--c2 eb--xl" id="heroJoin" type="button" ><span class="jwrap"><span class="jscale"><span class="orb nb-official" aria-hidden="true"><span class="cast"></span><span class="back"></span><span class="under"></span><span class="halo"></span><span class="ring ring-outer"><span class="comet-spill"></span><span class="comet-tail"></span><span class="comet-filament"></span><span class="comet-head head-a"></span><span class="comet-head head-b"></span></span><span class="rim"></span><span class="segs"></span><span class="core"><span class="marble"></span><span class="core-shade"></span></span><span class="ring ring-inner"></span><span class="glyph"><span class="n-letter">N</span></span><span class="sheen"></span><span class="ripple"></span></span></span></span><span class="eb-label">Join NayaNET</span></button></div>
   <div class="plainline">The button — cut 2, the winner: black obsidian flow, silver N. The ball sits smaller now, the edges are machined graphite, and a fine white light shoots around the rim like lightning — then rests. Deep royal purple holds the bottom edge and underneath.</div>
   <div class="gboard">
     <div class="cut-row">
-    <div class="cut-cell"><button class="eb eb10 eb10--c2 eb--xl" id="cmpV10" type="button" ><span class="jwrap"><span class="jscale"><span class="orb nb-official" aria-hidden="true"><span class="cast"></span><span class="back"></span><span class="under"></span><span class="halo"></span><span class="ring ring-outer"><span class="comet-spill"></span><span class="comet-tail"></span><span class="comet-filament"></span><span class="comet-head head-a"></span><span class="comet-head head-b"></span></span><span class="rim"></span><span class="segs"></span><span class="core"><span class="marble"></span><span class="core-shade"></span></span><span class="ring ring-inner"></span><span class="glyph"><span class="n-letter">N</span></span><span class="sheen"></span><span class="ripple"></span></span></span></span><span class="eb-label">Join NayaNET</span></button><div class="plainline">v10 — the ball too big, the outside a slow thick band.</div></div>
-    <div class="cut-cell"><button class="eb eb10 eb101 eb10--c2 eb--xl" id="cmpV101" type="button" ><span class="jwrap"><span class="jscale"><span class="orb nb-official" aria-hidden="true"><span class="cast"></span><span class="back"></span><span class="under"></span><span class="halo"></span><span class="ring ring-outer"><span class="comet-spill"></span><span class="comet-tail"></span><span class="comet-filament"></span><span class="comet-head head-a"></span><span class="comet-head head-b"></span></span><span class="rim"></span><span class="segs"></span><span class="core"><span class="marble"></span><span class="core-shade"></span></span><span class="ring ring-inner"></span><span class="glyph"><span class="n-letter">N</span></span><span class="sheen"></span><span class="ripple"></span></span></span></span><span class="eb-label">Join NayaNET</span></button><div class="plainline">v10.1 — the smaller ball, the fine fast light.</div></div>
+    <div class="cut-cell"><button class="eb ebpp eb10 eb10--c2 eb--xl" id="cmpV10" type="button" ><span class="jwrap"><span class="jscale"><span class="orb nb-official" aria-hidden="true"><span class="cast"></span><span class="back"></span><span class="under"></span><span class="halo"></span><span class="ring ring-outer"><span class="comet-spill"></span><span class="comet-tail"></span><span class="comet-filament"></span><span class="comet-head head-a"></span><span class="comet-head head-b"></span></span><span class="rim"></span><span class="segs"></span><span class="core"><span class="marble"></span><span class="core-shade"></span></span><span class="ring ring-inner"></span><span class="glyph"><span class="n-letter">N</span></span><span class="sheen"></span><span class="ripple"></span></span></span></span><span class="eb-label">Join NayaNET</span></button><div class="plainline">v10 — the ball too big, the outside a slow thick band.</div></div>
+    <div class="cut-cell"><button class="eb ebpp eb10 eb101 eb10--c2 eb--xl" id="cmpV101" type="button" ><span class="jwrap"><span class="jscale"><span class="orb nb-official" aria-hidden="true"><span class="cast"></span><span class="back"></span><span class="under"></span><span class="halo"></span><span class="ring ring-outer"><span class="comet-spill"></span><span class="comet-tail"></span><span class="comet-filament"></span><span class="comet-head head-a"></span><span class="comet-head head-b"></span></span><span class="rim"></span><span class="segs"></span><span class="core"><span class="marble"></span><span class="core-shade"></span></span><span class="ring ring-inner"></span><span class="glyph"><span class="n-letter">N</span></span><span class="sheen"></span><span class="ripple"></span></span></span></span><span class="eb-label">Join NayaNET</span></button><div class="plainline">v10.1 — the smaller ball, the fine fast light.</div></div>
     </div>
   </div>
 
@@ -1321,7 +1402,7 @@
       <div class="gboard-head">[−9]</div>
       <div class="gboard-title">CHOOSING HARM</div>
       <p>I chose the number over the people. In the middle of the village stood a kitchen whose windows shone. Shelf upon shelf of bread waited in the lamplight, for every family, every child. And I was its keeper.</p>
-      <div class="gboard-btnrow"><button class="eb eb10 eb101 eb10--c2 eb--board" id="spreadJoin" type="button" ><span class="jwrap"><span class="jscale"><span class="orb nb-official" aria-hidden="true"><span class="cast"></span><span class="back"></span><span class="under"></span><span class="halo"></span><span class="ring ring-outer"><span class="comet-spill"></span><span class="comet-tail"></span><span class="comet-filament"></span><span class="comet-head head-a"></span><span class="comet-head head-b"></span></span><span class="rim"></span><span class="segs"></span><span class="core"><span class="marble"></span><span class="core-shade"></span></span><span class="ring ring-inner"></span><span class="glyph"><span class="n-letter">N</span></span><span class="sheen"></span><span class="ripple"></span></span></span></span><span class="eb-label">Join NayaNET</span></button></div>
+      <div class="gboard-btnrow"><button class="eb ebpp eb10 eb101 eb10--c2 eb--board" id="spreadJoin" type="button" ><span class="jwrap"><span class="jscale"><span class="orb nb-official" aria-hidden="true"><span class="cast"></span><span class="back"></span><span class="under"></span><span class="halo"></span><span class="ring ring-outer"><span class="comet-spill"></span><span class="comet-tail"></span><span class="comet-filament"></span><span class="comet-head head-a"></span><span class="comet-head head-b"></span></span><span class="rim"></span><span class="segs"></span><span class="core"><span class="marble"></span><span class="core-shade"></span></span><span class="ring ring-inner"></span><span class="glyph"><span class="n-letter">N</span></span><span class="sheen"></span><span class="ripple"></span></span></span></span><span class="eb-label">Join NayaNET</span></button></div>
       <p>The button sits in the board's flow, in the seat the plain pill held — not stuck, not floating.</p>
     </div>
     <div class="gboard spread-board">
@@ -1334,14 +1415,14 @@
   </section>
   <div class="blow-seat">
   <div class="plainline">The winner's ball, blown up.</div>
-  <div class="blow-scale"><button class="eb eb10 eb101 eb10--c2 eb10--blow" id="blowC2" type="button" ><span class="jwrap"><span class="jscale"><span class="orb nb-official" aria-hidden="true"><span class="cast"></span><span class="back"></span><span class="under"></span><span class="halo"></span><span class="ring ring-outer"><span class="comet-spill"></span><span class="comet-tail"></span><span class="comet-filament"></span><span class="comet-head head-a"></span><span class="comet-head head-b"></span></span><span class="rim"></span><span class="segs"></span><span class="core"><span class="marble"></span><span class="core-shade"></span></span><span class="ring ring-inner"></span><span class="glyph"><span class="n-letter">N</span></span><span class="sheen"></span><span class="ripple"></span></span></span></span><span class="eb-label">Join NayaNET</span></button></div>
+  <div class="blow-scale"><button class="eb ebpp eb10 eb101 eb10--c2 eb10--blow" id="blowC2" type="button" ><span class="jwrap"><span class="jscale"><span class="orb nb-official" aria-hidden="true"><span class="cast"></span><span class="back"></span><span class="under"></span><span class="halo"></span><span class="ring ring-outer"><span class="comet-spill"></span><span class="comet-tail"></span><span class="comet-filament"></span><span class="comet-head head-a"></span><span class="comet-head head-b"></span></span><span class="rim"></span><span class="segs"></span><span class="core"><span class="marble"></span><span class="core-shade"></span></span><span class="ring ring-inner"></span><span class="glyph"><span class="n-letter">N</span></span><span class="sheen"></span><span class="ripple"></span></span></span></span><span class="eb-label">Join NayaNET</span></button></div>
   </div>
   <div class="gboard">
     <div class="cut-row">
-    <div class="cut-cell"><button class="eb eb10 eb101 eb10--c2 eb--board eb10--sm" id="smC2" type="button" ><span class="jwrap"><span class="jscale"><span class="orb nb-official tiny" aria-hidden="true"><span class="cast"></span><span class="back"></span><span class="under"></span><span class="halo"></span><span class="ring ring-outer"><span class="comet-spill"></span><span class="comet-tail"></span><span class="comet-filament"></span><span class="comet-head head-a"></span><span class="comet-head head-b"></span></span><span class="rim"></span><span class="segs"></span><span class="core"><span class="marble"></span><span class="core-shade"></span></span><span class="ring ring-inner"></span><span class="glyph"><span class="n-letter">N</span></span><span class="sheen"></span><span class="ripple"></span></span></span></span><span class="eb-label">Join NayaNET</span></button><div class="plainline">The winner at a 44px ball — the N still reads.</div></div>
-    <div class="cut-cell"><button class="eb eb10 eb10--c1 eb--board eb10--sm" id="smV10C1" type="button" ><span class="jwrap"><span class="jscale"><span class="orb nb-official tiny" aria-hidden="true"><span class="cast"></span><span class="back"></span><span class="under"></span><span class="halo"></span><span class="ring ring-outer"><span class="comet-spill"></span><span class="comet-tail"></span><span class="comet-filament"></span><span class="comet-head head-a"></span><span class="comet-head head-b"></span></span><span class="rim"></span><span class="segs"></span><span class="core"><span class="marble"></span><span class="core-shade"></span></span><span class="ring ring-inner"></span><span class="glyph"><span class="n-letter">N</span></span><span class="sheen"></span><span class="ripple"></span></span></span></span><span class="eb-label">Join NayaNET</span></button><div class="plainline">The record — v10 cut 1 at 44px.</div></div>
-    <div class="cut-cell"><button class="eb eb10 eb10--c2 eb--board eb10--sm" id="smV10C2" type="button" ><span class="jwrap"><span class="jscale"><span class="orb nb-official tiny" aria-hidden="true"><span class="cast"></span><span class="back"></span><span class="under"></span><span class="halo"></span><span class="ring ring-outer"><span class="comet-spill"></span><span class="comet-tail"></span><span class="comet-filament"></span><span class="comet-head head-a"></span><span class="comet-head head-b"></span></span><span class="rim"></span><span class="segs"></span><span class="core"><span class="marble"></span><span class="core-shade"></span></span><span class="ring ring-inner"></span><span class="glyph"><span class="n-letter">N</span></span><span class="sheen"></span><span class="ripple"></span></span></span></span><span class="eb-label">Join NayaNET</span></button><div class="plainline">The record — v10 cut 2 at 44px.</div></div>
-    <div class="cut-cell"><button class="eb eb10 eb10--c3 eb--board eb10--sm" id="smV10C3" type="button" ><span class="jwrap"><span class="jscale"><span class="orb nb-official tiny" aria-hidden="true"><span class="cast"></span><span class="back"></span><span class="under"></span><span class="halo"></span><span class="ring ring-outer"><span class="comet-spill"></span><span class="comet-tail"></span><span class="comet-filament"></span><span class="comet-head head-a"></span><span class="comet-head head-b"></span></span><span class="rim"></span><span class="segs"></span><span class="core"><span class="marble"></span><span class="core-shade"></span></span><span class="ring ring-inner"></span><span class="glyph"><span class="n-letter">N</span></span><span class="sheen"></span><span class="ripple"></span></span></span></span><span class="eb-label">Join NayaNET</span></button><div class="plainline">The record — v10 cut 3 at 44px.</div></div>
+    <div class="cut-cell"><button class="eb ebpp eb10 eb101 eb10--c2 eb--board eb10--sm" id="smC2" type="button" ><span class="jwrap"><span class="jscale"><span class="orb nb-official tiny" aria-hidden="true"><span class="cast"></span><span class="back"></span><span class="under"></span><span class="halo"></span><span class="ring ring-outer"><span class="comet-spill"></span><span class="comet-tail"></span><span class="comet-filament"></span><span class="comet-head head-a"></span><span class="comet-head head-b"></span></span><span class="rim"></span><span class="segs"></span><span class="core"><span class="marble"></span><span class="core-shade"></span></span><span class="ring ring-inner"></span><span class="glyph"><span class="n-letter">N</span></span><span class="sheen"></span><span class="ripple"></span></span></span></span><span class="eb-label">Join NayaNET</span></button><div class="plainline">The winner at a 44px ball — the N still reads.</div></div>
+    <div class="cut-cell"><button class="eb ebpp eb10 eb10--c1 eb--board eb10--sm" id="smV10C1" type="button" ><span class="jwrap"><span class="jscale"><span class="orb nb-official tiny" aria-hidden="true"><span class="cast"></span><span class="back"></span><span class="under"></span><span class="halo"></span><span class="ring ring-outer"><span class="comet-spill"></span><span class="comet-tail"></span><span class="comet-filament"></span><span class="comet-head head-a"></span><span class="comet-head head-b"></span></span><span class="rim"></span><span class="segs"></span><span class="core"><span class="marble"></span><span class="core-shade"></span></span><span class="ring ring-inner"></span><span class="glyph"><span class="n-letter">N</span></span><span class="sheen"></span><span class="ripple"></span></span></span></span><span class="eb-label">Join NayaNET</span></button><div class="plainline">The record — v10 cut 1 at 44px.</div></div>
+    <div class="cut-cell"><button class="eb ebpp eb10 eb10--c2 eb--board eb10--sm" id="smV10C2" type="button" ><span class="jwrap"><span class="jscale"><span class="orb nb-official tiny" aria-hidden="true"><span class="cast"></span><span class="back"></span><span class="under"></span><span class="halo"></span><span class="ring ring-outer"><span class="comet-spill"></span><span class="comet-tail"></span><span class="comet-filament"></span><span class="comet-head head-a"></span><span class="comet-head head-b"></span></span><span class="rim"></span><span class="segs"></span><span class="core"><span class="marble"></span><span class="core-shade"></span></span><span class="ring ring-inner"></span><span class="glyph"><span class="n-letter">N</span></span><span class="sheen"></span><span class="ripple"></span></span></span></span><span class="eb-label">Join NayaNET</span></button><div class="plainline">The record — v10 cut 2 at 44px.</div></div>
+    <div class="cut-cell"><button class="eb ebpp eb10 eb10--c3 eb--board eb10--sm" id="smV10C3" type="button" ><span class="jwrap"><span class="jscale"><span class="orb nb-official tiny" aria-hidden="true"><span class="cast"></span><span class="back"></span><span class="under"></span><span class="halo"></span><span class="ring ring-outer"><span class="comet-spill"></span><span class="comet-tail"></span><span class="comet-filament"></span><span class="comet-head head-a"></span><span class="comet-head head-b"></span></span><span class="rim"></span><span class="segs"></span><span class="core"><span class="marble"></span><span class="core-shade"></span></span><span class="ring ring-inner"></span><span class="glyph"><span class="n-letter">N</span></span><span class="sheen"></span><span class="ripple"></span></span></span></span><span class="eb-label">Join NayaNET</span></button><div class="plainline">The record — v10 cut 3 at 44px.</div></div>
     </div>
   </div>
   <div class="refs-row">
@@ -1351,17 +1432,26 @@
   </div>
 </main>
 <script>
-  /* THE CLICK — press holds through the touch, then springs out. */
-  document.querySelectorAll(".eb10").forEach(function (b) {
-    b.addEventListener("pointerdown", function () { b.classList.add("pressing"); });
-    ["pointerup", "pointerleave", "pointercancel"].forEach(function (ev) {
-      b.addEventListener(ev, function () {
-        setTimeout(function () { b.classList.remove("pressing"); }, 120);
-      });
-    });
-    b.addEventListener("keydown", function (e) { if (e.key === " " || e.key === "Enter") b.classList.add("pressing"); });
-    b.addEventListener("keyup", function () { setTimeout(function () { b.classList.remove("pressing"); }, 120); });
+/* THE BREATHING PULSE — trigger (entrance-pulse treatment).
+   pointerdown (or Space/Enter keydown) seats .pressing on the button;
+   the class stays for the WHOLE pulse and is removed by the pulse's
+   own animationend — never by pointerup — so a quick click still
+   shows the full out-and-in. A press that lands while a pulse is
+   already running is ignored (no restart, no stutter). */
+document.querySelectorAll(".ebpp").forEach(function (b) {
+  function fire() {
+    if (b.classList.contains("pressing")) return;
+    b.classList.add("pressing");
+  }
+  b.addEventListener("pointerdown", fire);
+  b.addEventListener("keydown", function (e) {
+    if (e.key === " " || e.key === "Enter") fire();
   });
+  b.addEventListener("animationend", function (e) {
+    if (e.target === b && e.animationName === "wholeForward")
+      b.classList.remove("pressing");
+  });
+});
 </script>
 </body>
 </html>
