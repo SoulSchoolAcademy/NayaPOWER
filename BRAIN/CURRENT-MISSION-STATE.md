@@ -10,8 +10,8 @@
 >
 > **Canonical state lives on branch `naya/mission-state`** — rebuilt
 > every tick from the live plan, one current block, no append history
-> (16,369 bytes / 29 lines at 2026-12-02 05:08 PST, tip 09a59d0d;
-> branch head fe486566 at 2026-12-02 13:42 UTC).
+> (9,028 bytes / 18 lines at 2026-12-09 05:10 PST, tip 60e36df7;
+> branch head 2a83ad35 at 2026-12-09 13:10 UTC).
 >
 > **Do NOT copy the branch file onto main.** Its form fails the twin
 > parser (`tools/build_mission_state.py`) on all six required elements
