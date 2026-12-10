@@ -1499,5 +1499,64 @@ $$("[data-add-board]").forEach(function(b){
 })();
 
 </script>
+
+<!-- ===== NAYAVAULTSAVE SEAM (Maker-V) =====
+  ONE named seam. window.NayaVaultSave(pageMeta) implements the real Vault
+  store contract named in VAULT-STORE-NOTE.md: Supabase project
+  dahisasgpfvziswqvmvm, table hub_smart_notes, anon key scraped at runtime
+  from the live front door (nayanet.app/identity.html, SB_ANON_KEY — the
+  exact walk/Hub algorithm), source 'vault-citizen-save', author = citizen
+  alias, ib_id IB-VAULT-<alias>-LIB-<kind>-<slug>-<epoch-ms>. "Saved" is
+  declared only after a read-back sees the row (vault-save law, 2026-12-03).
+  pageMeta: {title, url, kind: 'page'|'report', summary?, citizen?}
+===== -->
+<script>
+window.NayaVaultSave = function (pageMeta) {
+  var SB = 'https://dahisasgpfvziswqvmvm.supabase.co/rest/v1/hub_smart_notes';
+  var meta = pageMeta || {};
+  var alias = meta.citizen || (new URLSearchParams(location.search).get('citizen')) || '';
+  try { alias = alias || (localStorage.getItem('nayanet_smart_alias') || '').trim().toLowerCase(); } catch (e) {}
+  if (!alias && window.PAGE_ALIAS) alias = String(window.PAGE_ALIAS).trim().toLowerCase();
+  if (!alias) alias = 'guest';
+  /* Maker-T's seated contract: pageMeta = {pageId, title, url, savedAt, html};
+     the report control carries data-page-id ending in '-report'. */
+  var kind = (meta.kind === 'report' || /-report$/.test(String(meta.pageId || ''))) ? 'report' : 'page';
+  var title = String(meta.title || document.title || 'Saved page');
+  var url = String(meta.url || location.href);
+  var slug = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || 'item';
+  var ib = 'IB-VAULT-' + alias + '-LIB-' + kind + '-' + slug + '-' + Date.now();
+  function scrapeKey(html) {
+    var ki = html.indexOf('SB_ANON_KEY'); if (ki < 0) throw new Error('SB_ANON_KEY not found');
+    var eq = html.indexOf('=', ki), q1 = -1, qc = '';
+    for (var i = eq + 1; i < eq + 40; i++) { if (html[i] === "'" || html[i] === '"') { q1 = i; qc = html[i]; break; } }
+    if (q1 < 0) throw new Error('key quote not found');
+    var k = html.slice(q1 + 1, html.indexOf(qc, q1 + 1));
+    if (k.split('.').length !== 3) throw new Error('scraped key is not a 3-part JWT');
+    return k;
+  }
+  function hh(key, extra) { var h = { 'apikey': key, 'Authorization': 'Bearer ' + key }; if (extra) for (var x in extra) h[x] = extra[x]; return h; }
+  return fetch('identity.html', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('no local identity'); return r.text(); })
+    .catch(function () { return fetch('https://nayanet.app/identity.html', { cache: 'no-store' }).then(function (r) { return r.text(); }); })
+    .then(function (html) {
+      var key = scrapeKey(html);
+      var row = { ib_id: ib, title: title, nutshell: String(meta.summary || title),
+        human_note: url, github_path: url, source: 'vault-citizen-save',
+        author: alias, note_created: meta.savedAt || new Date().toISOString() };
+      return fetch(SB, { method: 'POST', headers: hh(key, { 'Content-Type': 'application/json', 'Prefer': 'return=representation' }), body: JSON.stringify(row) })
+        .then(function (r) { if (!r.ok && r.status !== 409) throw new Error('vault POST ' + r.status); return key; });
+    })
+    .then(function (key) { /* read-back verification — saved means seen in the store */
+      return fetch(SB + '?select=ib_id,title&ib_id=eq.' + encodeURIComponent(ib), { headers: hh(key), cache: 'no-store' })
+        .then(function (r) { return r.json(); })
+        .then(function (rows) {
+          var seen = !!(rows && rows.length && rows[0].ib_id === ib);
+          window.__nayaVaultLastSave = { ib_id: ib, verified: seen, title: title, kind: kind };
+          if (!seen) throw new Error('save not visible on read-back');
+          return window.__nayaVaultLastSave;
+        });
+    });
+};
+</script>
+<!-- ===== END NAYAVAULTSAVE SEAM ===== -->
 </body>
 </html>
