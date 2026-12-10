@@ -2669,7 +2669,7 @@ function dmSeat(){
   for(var k = 0; k < pills.length; k++) pills[k].remove();
 }
 function early(){ try{ mergeTop(); }catch(e){} try{ dmSeat(); }catch(e){} }
-window.__F20B_EARLY = 'fix23-20261210T1541Z';
+window.__F20B_EARLY = 'fix24-20261210T1740Z';
 new MutationObserver(early).observe(document.documentElement, { childList:true, subtree:true });
 document.addEventListener('DOMContentLoaded', early);
 })();
@@ -6120,7 +6120,7 @@ function $$(s,r){ return [].slice.call((r||document).querySelectorAll(s)); }
        companionParts (+ companion text, back-compatible); the
        Text / Image tools switch that side between the text board
        and a chosen image (block.sideMode / block.sideImg). ═══ */
-window.__SM_FIX15='fix23-20261210T1541Z';
+window.__SM_FIX15='fix24-20261210T1740Z';
 
 function mailState(){ try{ return window.__mail ? window.__mail.state() : null; }catch(e){ return null; } }
 function kickAutosave(){ var h=document.getElementById('mailHeadline'); if(h) h.dispatchEvent(new Event('input',{bubbles:true})); }
@@ -6465,7 +6465,7 @@ function $$(s,r){ return [].slice.call((r||document).querySelectorAll(s)); }
        four arrangement boards (Thirds · Two-Thirds Left ·
        Two-Thirds Right · Full Board) carry the arrangement
        toggle, on the seated board; no other board carries one. ═══ */
-window.__SM_FIX16='fix23-20261210T1541Z';
+window.__SM_FIX16='fix24-20261210T1740Z';
 
 function mailState(){ try{ return window.__mail ? window.__mail.state() : null; }catch(e){ return null; } }
 function kickAutosave(){ var h=document.getElementById('mailHeadline'); if(h) h.dispatchEvent(new Event('input',{bubbles:true})); }
@@ -7160,7 +7160,7 @@ function $$(s,r){ return [].slice.call((r||document).querySelectorAll(s)); }
        the board, its other lines and their words are untouched.
        The house law: every board and line is removable by its
        owner. ═══ */
-window.__SM_FIX17='fix23-20261210T1541Z';
+window.__SM_FIX17='fix24-20261210T1740Z';
 
 function mailState(){ try{ return window.__mail ? window.__mail.state() : null; }catch(e){ return null; } }
 function kickAutosave(){ var h=document.getElementById('mailHeadline'); if(h) h.dispatchEvent(new Event('input',{bubbles:true})); }
@@ -7391,7 +7391,7 @@ document.addEventListener('DOMContentLoaded', function(){ setTimeout(settle17, 4
    saves are recorded in the seam registry and reported honestly. */
 (function(){
 'use strict';
-window.__SM_FIX18 = 'fix23-20261210T1541Z';
+window.__SM_FIX18 = 'fix24-20261210T1740Z';
 
 function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
 function lsGet(k){ try{ var v = localStorage.getItem(k); return v ? JSON.parse(v) : null; }catch(e){ return null; } }
@@ -7605,7 +7605,7 @@ var wrapIv = setInterval(function(){ wrapConvert(); enhanceLists(); if(++wrapTri
   setTimeout(function(){ clearInterval(iv); }, 20000);
 });
 
-window.__f18 = { version: 'fix23-20261210T1541Z', registry: readReg, enhanceLists: enhanceLists, enhanceMailList: enhanceMailList };
+window.__f18 = { version: 'fix24-20261210T1740Z', registry: readReg, enhanceLists: enhanceLists, enhanceMailList: enhanceMailList };
 })();
 
 </script>
@@ -7770,7 +7770,7 @@ window.__f18 = { version: 'fix23-20261210T1541Z', registry: readReg, enhanceList
        below that repairs exactly that malformed shape. ═══ */
 (function(){
 'use strict';
-window.__SM_FIX19 = 'fix23-20261210T1541Z';
+window.__SM_FIX19 = 'fix24-20261210T1740Z';
 function $(s, r){ return (r || document).querySelector(s); }
 function $$(s, r){ return [].slice.call((r || document).querySelectorAll(s)); }
 function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
@@ -11129,7 +11129,7 @@ new MutationObserver(function(){ boot(); }).observe(document.body||document.docu
    (8) List cards = the Hub person card adapted: centred big initial,
    name centred under it, no percentage chips, same four buttons.
    ═══════════════════════════════════════════════════════════════════ */
-window.__SM_FIX19B = 'fix23-20261210T1541Z';
+window.__SM_FIX19B = 'fix24-20261210T1740Z';
 (function(){
 'use strict';
 function $(s, r){ return (r||document).querySelector(s); }
@@ -12505,7 +12505,7 @@ setTimeout(settle, 5200); setTimeout(settle, 9000);
    board menu renders whole at 390. ═══ */
 (function(){
 'use strict';
-window.__SM_FIX20 = 'fix23-20261210T1541Z';
+window.__SM_FIX20 = 'fix24-20261210T1740Z';
 function $(s, r){ return (r || document).querySelector(s); }
 function $$(s, r){ return [].slice.call((r || document).querySelectorAll(s)); }
 function orb(color, svg){
@@ -12925,7 +12925,7 @@ settle20();
 
 </style>
 <script id="fix21-js">
-window.__MAIL_FIX21 = "fix23-20261210T1541Z";
+window.__MAIL_FIX21 = "fix24-20261210T1740Z";
 /* FIX21 — Smart Mail three mailboxes (Personal · Business · World), one
    interface, auto organizer, mail-as-feed. Seam appended after fix20.
    Data: reads the module's OWN mail stores (smartmail-saved-v1,
@@ -13192,7 +13192,7 @@ setTimeout(build, 1500); setTimeout(render, 2500);
    backstop for R2-1…R2-3 and the listing renderer. ═══ */
 (function(){
 'use strict';
-window.__SM_FIX20B = 'fix23-20261210T1541Z';
+window.__SM_FIX20B = 'fix24-20261210T1740Z';
 function $(s, r){ return (r || document).querySelector(s); }
 function $$(s, r){ return [].slice.call((r || document).querySelectorAll(s)); }
 var DKEY = 'smartmail-draft-v1', AKEY = 'f20-drafts-v1', PKEY = 'f20b-pending-draft-v1';
@@ -13638,10 +13638,10 @@ settle20b();
    waiting") · Smart Responder out of the mail menu · feed bar gains
    Collective + a + to edit · signature plus removed (edit-or-X only) ·
    the lc-mailto handoff is consumed into the composer draft.
-   Stamp: fix23-20261210T1541Z ═══ */
+   Stamp: fix24-20261210T1740Z ═══ */
 (function(){
 'use strict';
-window.__SM_FIX23 = 'fix23-20261210T1541Z';
+window.__SM_FIX23 = 'fix24-20261210T1740Z';
 function $(s, r){ return (r || document).querySelector(s); }
 function $$(s, r){ return [].slice.call((r || document).querySelectorAll(s)); }
 function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
@@ -13995,7 +13995,133 @@ setInterval(settle23, 700);
 document.addEventListener('DOMContentLoaded', function(){ settle23(); consumeMailto(); });
 setTimeout(consumeMailto, 2500);
 settle23();
-window.__f23 = { openSched: openSched23, version: 'fix23-20261210T1541Z' };
+window.__f23 = { openSched: openSched23, version: 'fix24-20261210T1740Z' };
+})();
+</script>
+
+
+<!-- FIX24 seam: folder-true landings (Unread/Sent/Drafts show their own records), desktop Preview dead centre, headline placeholder full white -->
+<style id="fix24-css">
+/* ═══ FIX24 — folder-true landings · desktop Preview centre · headline
+   placeholder full white. Family dress only; no text-size declarations. ═══ */
+
+/* ── Item 5 · the headline placeholder is WHITE when not highlighted
+   (Shawn's ruling). The 65% rule lives at #mailApp input::placeholder
+   (specificity 1,1,2) — this two-id rule wins on specificity + order. ── */
+#mailApp #mailHeadline::placeholder{ color:#fff !important; opacity:1 !important; }
+
+/* ── Item 4 · Preview sits DEAD CENTRE of the sendbar at desktop too.
+   At phone width the 390 one-line row already centres it (proven) and
+   is untouched. At desktop the bar is position:sticky (a positioned
+   ancestor), so Preview centres on the bar itself, vertically centred
+   on the row. ── */
+@media (min-width: 601px){
+  #mailApp .mail-sendbar #f19PreviewBtn{
+    position:absolute !important; left:50% !important; top:50% !important;
+    transform:translate(-50%,-50%) !important; margin:0 !important;
+  }
+  #mailApp .mail-sendbar #f19PreviewBtn:hover{ transform:translate(-50%,-50%) !important; }
+  #mailApp .mail-sendbar #f19PreviewBtn:active{ transform:translate(-50%,-50%) scale(.97) !important; }
+}
+
+/* ── Item 1 · folder-true cards ride the feed's own card anatomy ── */
+.f24-folderhead{ font-size:19px; color:#fff; padding:2px 2px 0; }
+.f24-card .f21-src{ color:#fff; }
+
+</style>
+<script id="fix24-js">
+/* ═══ FIX24 — MAKER ROUND (Group 2, Shawn 2026-12-10).
+   Item 1 · MENU LANDINGS ARE PROMISES: a folder tap renders THAT
+   folder's own records into the visible mail list (the organizer feed
+   at the top of the mail face) and into #mail-list — Inbox = received,
+   Unread = received-unread only, Sent = sent mail labelled Sent,
+   Drafts = the citizen's actual drafts: the New Mail archive
+   (f20-drafts-v1, the store the New Mail door writes) plus the live
+   composer draft, each archive row carrying its own Restore door.
+   Items 4+5 live in fix24.css; item 2 is an in-place root cure in the
+   fix10 stamp conversion (media blocks survive conversion whole).
+   Stamp: fix24-20261210T1740Z ═══ */
+(function(){
+'use strict';
+window.__SM_FIX24 = 'fix24-20261210T1740Z';
+function $(s, r){ return (r || document).querySelector(s); }
+function $$(s, r){ return [].slice.call((r || document).querySelectorAll(s)); }
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function jget(k, dflt){ try { var v = JSON.parse(localStorage.getItem(k) || 'null'); return v == null ? dflt : v; } catch(e){ return dflt; } }
+function bodyOf(r){
+  if (!r) return '';
+  if (Array.isArray(r.blocks)) return r.blocks.map(function(b){ return b ? String(b.text || b.body || b.h || '') : ''; }).join(' ').trim();
+  return String(r.body || r.text || r.preview || '');
+}
+function titleOf(r){ return String((r && (r.headline || r.subject || r.title || r.h)) || bodyOf(r).slice(0, 60) || '(no headline)'); }
+function whenOf(r){
+  var t = r && (r.ts || r.time || r.at || r.date || 0); var d = t ? new Date(t) : null;
+  return (d && !isNaN(d)) ? d.toLocaleString() : '';
+}
+function card(from, label, title, body, extra){
+  return '<article class="f21-card f24-card"><div class="f21-cardtop"><span class="f21-from">' + esc(from) + '</span>' +
+    '<span class="f21-src">' + esc(label) + '</span></div>' +
+    '<div class="f21-title">' + esc(title) + '</div>' +
+    (body ? '<div class="f21-body">' + esc(body).slice(0, 220) + '</div>' : '') + (extra || '') + '</article>';
+}
+function received(){
+  var out = [];
+  var inv = jget('smartmail-inbox-v1', []);
+  if (Array.isArray(inv)) inv.forEach(function(r){ if (r) out.push({ from: r.from || r.sender || 'Mail', title: titleOf(r), body: bodyOf(r), read: r.read === true, when: whenOf(r) }); });
+  var lc = jget('lc-store-v1', {});
+  if (lc && Array.isArray(lc.received)) lc.received.forEach(function(r){ if (r) out.push({ from: r.fromName || r.from || 'Mail', title: titleOf(r), body: bodyOf(r), read: r.read === true, when: '' }); });
+  return out;
+}
+function sent(){
+  var out = [];
+  var lc = jget('lc-store-v1', {});
+  if (lc && Array.isArray(lc.mail)) lc.mail.forEach(function(r){ if (r) out.push({ from: r.toName || r.to || 'Mail', title: titleOf(r), body: bodyOf(r), when: whenOf(r) }); });
+  var saved = jget('smartmail-saved-v1', []);
+  if (Array.isArray(saved)) saved.forEach(function(r){ if (r && r.saveKind === 'send') out.push({ from: r.destination || 'Sent mail', title: titleOf(r), body: bodyOf(r), when: whenOf(r) }); });
+  return out;
+}
+function drafts(){
+  var out = [];
+  var arch = jget('f20-drafts-v1', []);
+  if (Array.isArray(arch)) arch.forEach(function(en, i){
+    var d = (en && en.draft) || {};
+    out.push({ from: 'Draft', title: titleOf(d), body: bodyOf(d), when: whenOf({ ts: en && en.ts }),
+      extra: '<div style="margin-top:8px"><button type="button" class="clone-row" data-f20b-restore="' + i + '">Restore</button></div>' });
+  });
+  var live = jget('smartmail-draft-v1', null);
+  if (live && typeof live === 'object' && !Array.isArray(live)) {
+    var has = (live.headline && String(live.headline).trim()) || (live.blocks || []).some(function(b){ return b && ((b.text && String(b.text).trim()) || b.src); });
+    if (has) out.unshift({ from: 'Draft · in the composer now', title: titleOf(live), body: bodyOf(live), when: '', extra: '' });
+  }
+  return out;
+}
+var FOLDERS = {
+  inbox:  { label: 'Inbox',  rows: function(){ return received(); } },
+  unread: { label: 'Unread', rows: function(){ return received().filter(function(r){ return !r.read; }); } },
+  sent:   { label: 'Sent',   rows: function(){ return sent(); } },
+  drafts: { label: 'Drafts', rows: function(){ return drafts(); } }
+};
+function renderFolder(cat){
+  var F = FOLDERS[cat]; if (!F) return;
+  var rows = F.rows();
+  var html = '<div class="f24-folderhead">' + esc(F.label) + '</div>' + (rows.length
+    ? rows.map(function(r){ return card(r.from, F.label, r.title, r.body, r.extra); }).join('')
+    : '<div class="f21-empty">Nothing in ' + esc(F.label) + ' yet.</div>');
+  var feed = $('#f21Feed'); if (feed) feed.innerHTML = html;
+  var ml = $('#mail-list'); if (ml) ml.innerHTML = html;
+}
+/* Bubble phase: the base pickCat (registered earlier on the same
+   buttons) has already set the folder when this runs; the two timed
+   re-renders win over the late list enhancers in the older seams. */
+document.addEventListener('click', function(e){
+  var b = e.target && e.target.closest ? e.target.closest('#panel-cats .ml-folder') : null;
+  if (!b) return;
+  var cat = b.getAttribute('data-cat') || '';
+  if (!FOLDERS[cat]) return;
+  setTimeout(function(){ renderFolder(cat); }, 350);
+  setTimeout(function(){ renderFolder(cat); }, 950);
+}, false);
+window.__f24 = { renderFolder: renderFolder, version: 'fix24-20261210T1740Z' };
 })();
 </script>
 
@@ -16164,7 +16290,7 @@ function $$(s,r){ return [].slice.call((r||document).querySelectorAll(s)); }
        piece. Cure 2 (state conversion, not resurrection) and
        Cure 3 (no fold on load; the foldbar keeps its promise). */
 
-var SM_STAMP='fix23-20261210T1541Z';
+var SM_STAMP='fix24-20261210T1740Z';
 window.__SM_BUILD_STAMP = SM_STAMP;
 var STAMP_KEY='smartmail-build-stamp-v1';
 
@@ -16229,7 +16355,8 @@ function convertLegacyDraft(){
       localStorage.setItem('smartmail-saved-v1', JSON.stringify(list.slice(0,20)));
     }
   }catch(e){}
-  d.blocks=[{id:'cv'+Date.now(), type:'line', text:parts.join('\n'), bullet:true, framed:true}];
+  var keepMedia24=d.blocks.filter(function(b){ return b && (b.type==='image' || b.type==='video' || b.type==='audio'); });
+  d.blocks=[{id:'cv'+Date.now(), type:'line', text:parts.join('\n'), bullet:true, framed:true}].concat(keepMedia24);
   try{ localStorage.setItem('smartmail-draft-v1', JSON.stringify(d)); }catch(e){}
 }
 try{
@@ -17087,7 +17214,7 @@ function mailState(){ try{ return window.__mail ? window.__mail.state() : null; 
    · THE JEWEL IS THE BEGINNING MARKER — composer-only
      scaffolding. It never enters the message data, so it never
      sends and never saves with the words. ═══ */
-window.__SM_FIX13='fix23-20261210T1541Z';
+window.__SM_FIX13='fix24-20261210T1740Z';
 
 /* ── THE HEADLINE'S HOME — under the recipient line, over the
    writing board. The field already lives in the board (the mail
