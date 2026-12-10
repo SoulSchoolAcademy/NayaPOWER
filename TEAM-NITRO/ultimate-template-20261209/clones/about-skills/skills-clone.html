@@ -1099,6 +1099,7 @@ body{background:var(--bg);color:var(--ink);
 .tpl-screen-preview img.tpl-screen-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .tpl-screen-preview .tpl-screen-logo{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
 .tpl-screen-preview .tpl-screen-btnrow{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center}
+.tpl-screen-preview [hidden]{display:none !important}
 .tpl-seg{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
 .tpl-seg button{font-size:17px}
 .tpl-edit-orb{width:34px;height:34px;border-radius:50%;border:2px solid #fff;color:#fff;
@@ -1340,10 +1341,11 @@ $$("[data-action]").forEach(function(btn){
     var a=btn.getAttribute("data-action");
     if(a==="score"){
       var v=($("#tpl-score-input")||{}).value||"";
-      var h=0; for(var i=0;i<v.length;i++){ h=(h*31+v.charCodeAt(i))>>>0; }
-      var score=v? (h%101) : 0;
-      say(v? ("Demo score for \u201C"+v+"\u201D: "+score+" / 100 — the seated demo action ran. The real engine seats here when a clone is built.")
-           : "Type a link first — then Score It runs the demo action.", $("#tpl-score-result"));
+      /* Honest seat (coordination fix, 2026-12-10): NO invented number.
+         The template carries no scoring engine; a clone seats the real
+         one behind this same button. */
+      say(v? ("No scoring engine is seated in the template — in a clone, Score It runs the real engine on \u201C"+v+"\u201D. Nothing was scored here, and no number is invented.")
+           : "Type a link first — in a clone, Score It runs the real engine on it. The template itself scores nothing.", $("#tpl-score-result"));
     }
     if(a==="upload"){ var up=$("#tpl-upload-input"); if(up) up.click(); }
     if(a==="join"){ openSeat("seat-join"); }
@@ -1369,7 +1371,7 @@ function downloadPage(scope){
     say("Report downloaded as your-report.html.", $("#tpl-report-status")); return;
   }
   download("ultimate-template.html", new Blob([pageHTML()],{type:"text/html"}));
-  say("Page downloaded as ultimate-template.html — the page itself, as a real HTML file.");
+  say("Page downloaded as ultimate-template.html — this page, as it stands now, as a real HTML file.");
 }
 function savePDF(){
   var lines=[document.title,"","The Save Standard — Save as PDF, generated on this page."];
@@ -1460,9 +1462,10 @@ $$("[data-save-action]").forEach(function(btn){
 function setScreen(mode){
   var pv=$("#tpl-screen-preview"); if(!pv) return;
   pv.setAttribute("data-mode",mode);
-  $("#tpl-screen-img").hidden = (mode==="logo");
-  $("#tpl-screen-logo").style.display = (mode==="button")? "none":"flex";
-  $("#tpl-screen-btnrow").hidden = (mode!=="button");
+  var simg=$("#tpl-screen-img"), slogo=$("#tpl-screen-logo"), sbtn=$("#tpl-screen-btnrow");
+  if(simg) simg.hidden = (mode==="logo");
+  if(slogo){ slogo.hidden = (mode==="image-button"); slogo.style.display = (mode==="image-button")? "none":"flex"; }
+  if(sbtn) sbtn.hidden = (mode!=="image-button");
 }
 $$("[data-screen-mode]").forEach(function(b){ b.addEventListener("click",function(){ setScreen(b.getAttribute("data-screen-mode")==="image"?"image-logo":(b.getAttribute("data-screen-mode")==="button"?"image-button":"logo")); }); });
 setScreen("image-logo"); /* the book's pick for a hero screen: image-with-logo */
@@ -1473,7 +1476,7 @@ if(eo) eo.addEventListener("click",function(){ openSeat("seat-edit"); });
 var ea=$("#tpl-edit-apply");
 if(ea) ea.addEventListener("click",function(){
   var v=($("#tpl-edit-input")||{}).value||"";
-  var lbl=$("#tpl-settled-board .eb-label"); if(lbl&&v) lbl.textContent=v;
+  var orb=$("#tpl-edit-orb"); var lbl=orb&&orb.parentElement? orb.parentElement.querySelector(".eb-label") : null; if(lbl&&v) lbl.textContent=v;
   closeSeats(); say("Button updated. It still navigates; only its words changed.", $("#tpl-edit-status"));
 });
 var mo=$("#tpl-mode-owner"), mv=$("#tpl-mode-viewer");
@@ -1513,6 +1516,65 @@ $$("[data-add-board]").forEach(function(b){
 })();
 
 </script>
+
+<!-- ===== NAYAVAULTSAVE SEAM (Maker-V) =====
+  ONE named seam. window.NayaVaultSave(pageMeta) implements the real Vault
+  store contract named in VAULT-STORE-NOTE.md: Supabase project
+  dahisasgpfvziswqvmvm, table hub_smart_notes, anon key scraped at runtime
+  from the live front door (nayanet.app/identity.html, SB_ANON_KEY — the
+  exact walk/Hub algorithm), source 'vault-citizen-save', author = citizen
+  alias, ib_id IB-VAULT-<alias>-LIB-<kind>-<slug>-<epoch-ms>. "Saved" is
+  declared only after a read-back sees the row (vault-save law, 2026-12-03).
+  pageMeta: {title, url, kind: 'page'|'report', summary?, citizen?}
+===== -->
+<script>
+window.NayaVaultSave = function (pageMeta) {
+  var SB = 'https://dahisasgpfvziswqvmvm.supabase.co/rest/v1/hub_smart_notes';
+  var meta = pageMeta || {};
+  var alias = meta.citizen || (new URLSearchParams(location.search).get('citizen')) || '';
+  try { alias = alias || (localStorage.getItem('nayanet_smart_alias') || '').trim().toLowerCase(); } catch (e) {}
+  if (!alias && window.PAGE_ALIAS) alias = String(window.PAGE_ALIAS).trim().toLowerCase();
+  if (!alias) alias = 'guest';
+  /* Maker-T's seated contract: pageMeta = {pageId, title, url, savedAt, html};
+     the report control carries data-page-id ending in '-report'. */
+  var kind = (meta.kind === 'report' || /-report$/.test(String(meta.pageId || ''))) ? 'report' : 'page';
+  var title = String(meta.title || document.title || 'Saved page');
+  var url = String(meta.url || location.href);
+  var slug = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || 'item';
+  var ib = 'IB-VAULT-' + alias + '-LIB-' + kind + '-' + slug + '-' + Date.now();
+  function scrapeKey(html) {
+    var ki = html.indexOf('SB_ANON_KEY'); if (ki < 0) throw new Error('SB_ANON_KEY not found');
+    var eq = html.indexOf('=', ki), q1 = -1, qc = '';
+    for (var i = eq + 1; i < eq + 40; i++) { if (html[i] === "'" || html[i] === '"') { q1 = i; qc = html[i]; break; } }
+    if (q1 < 0) throw new Error('key quote not found');
+    var k = html.slice(q1 + 1, html.indexOf(qc, q1 + 1));
+    if (k.split('.').length !== 3) throw new Error('scraped key is not a 3-part JWT');
+    return k;
+  }
+  function hh(key, extra) { var h = { 'apikey': key, 'Authorization': 'Bearer ' + key }; if (extra) for (var x in extra) h[x] = extra[x]; return h; }
+  return fetch('identity.html', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('no local identity'); return r.text(); })
+    .catch(function () { return fetch('https://nayanet.app/identity.html', { cache: 'no-store' }).then(function (r) { return r.text(); }); })
+    .then(function (html) {
+      var key = scrapeKey(html);
+      var row = { ib_id: ib, title: title, nutshell: String(meta.summary || title),
+        human_note: url, github_path: url, source: 'vault-citizen-save',
+        author: alias, note_created: meta.savedAt || new Date().toISOString() };
+      return fetch(SB, { method: 'POST', headers: hh(key, { 'Content-Type': 'application/json', 'Prefer': 'return=representation' }), body: JSON.stringify(row) })
+        .then(function (r) { if (!r.ok && r.status !== 409) throw new Error('vault POST ' + r.status); return key; });
+    })
+    .then(function (key) { /* read-back verification — saved means seen in the store */
+      return fetch(SB + '?select=ib_id,title&ib_id=eq.' + encodeURIComponent(ib), { headers: hh(key), cache: 'no-store' })
+        .then(function (r) { return r.json(); })
+        .then(function (rows) {
+          var seen = !!(rows && rows.length && rows[0].ib_id === ib);
+          window.__nayaVaultLastSave = { ib_id: ib, verified: seen, title: title, kind: kind };
+          if (!seen) throw new Error('save not visible on read-back');
+          return window.__nayaVaultLastSave;
+        });
+    });
+};
+</script>
+<!-- ===== END NAYAVAULTSAVE SEAM ===== -->
 
 <script>
 /* ===== ABOUT/SKILLS CLONE MORPH — over = next SECTION =====
