@@ -13597,6 +13597,18 @@ settle20b();
    hidden, never removed: renderComposer writes to it unguarded. ── */
 #mailDate{ display:none !important; }
 
+/* ── FIX23d (continuation seat): the DM Save/Send row rides ABOVE the
+   fixed bottom switch (z-index 120) — in the citizen's rest state the
+   switch covered #btn-send at its centre and Send was not clickable
+   (F-F). The row is one unit; it paints and clicks above the toggle. ── */
+.f19b-dm-saverow{ position:relative; z-index:130; }
+.f19b-dm-actions{ position:relative; z-index:130; }
+@media (max-width: 600px){
+  /* the composer lifts clear of the toggle: its box ends above the
+     switch, the write box seated on the toggle cleanly (round 4) */
+  #composer{ margin-bottom:70px; }
+}
+
 /* ── FIX23 Scheduler panel (round 2 spec: A · B · C, X to close) ── */
 .f23-sched-panel{ z-index:420; }
 .f23-sched-panel .f23-sec{
@@ -13955,8 +13967,20 @@ function liftFeedBar(){
     face.insertBefore(feed, bar.nextElementSibling);
   }
 }
+/* ── FIX23d (continuation seat): the menu button must survive a folder
+   landing — the base mode-sync sets #btn-cats display:none when it
+   misreads the mode after a landing, leaving the citizen with a 0×0
+   menu button and no way back into the menu. On the mail face the
+   button is restored; on the DM face the base rule stands. ── */
+function guardCats(){
+  var cats = document.getElementById('btn-cats');
+  if (!cats) return;
+  var dm = /face=msg/.test(location.hash || '');
+  if (!dm && cats.style.display === 'none') cats.style.display = '';
+}
 function settle23(){
   if (busy23) return; busy23 = true;
+  try { guardCats(); } catch(e){}
   try { liftFeedBar(); } catch(e){}
   try { purgeVn(); } catch(e){}
   try { purgeResponderDoor(); } catch(e){}
