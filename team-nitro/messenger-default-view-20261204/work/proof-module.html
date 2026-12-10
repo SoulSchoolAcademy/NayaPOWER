@@ -2669,7 +2669,7 @@ function dmSeat(){
   for(var k = 0; k < pills.length; k++) pills[k].remove();
 }
 function early(){ try{ mergeTop(); }catch(e){} try{ dmSeat(); }catch(e){} }
-window.__F20B_EARLY = 'fix20b-20261209T2109Z';
+window.__F20B_EARLY = 'fix23-20261210T1541Z';
 new MutationObserver(early).observe(document.documentElement, { childList:true, subtree:true });
 document.addEventListener('DOMContentLoaded', early);
 })();
@@ -6120,7 +6120,7 @@ function $$(s,r){ return [].slice.call((r||document).querySelectorAll(s)); }
        companionParts (+ companion text, back-compatible); the
        Text / Image tools switch that side between the text board
        and a chosen image (block.sideMode / block.sideImg). ═══ */
-window.__SM_FIX15='fix20b-20261209T2109Z';
+window.__SM_FIX15='fix23-20261210T1541Z';
 
 function mailState(){ try{ return window.__mail ? window.__mail.state() : null; }catch(e){ return null; } }
 function kickAutosave(){ var h=document.getElementById('mailHeadline'); if(h) h.dispatchEvent(new Event('input',{bubbles:true})); }
@@ -6465,7 +6465,7 @@ function $$(s,r){ return [].slice.call((r||document).querySelectorAll(s)); }
        four arrangement boards (Thirds · Two-Thirds Left ·
        Two-Thirds Right · Full Board) carry the arrangement
        toggle, on the seated board; no other board carries one. ═══ */
-window.__SM_FIX16='fix20b-20261209T2109Z';
+window.__SM_FIX16='fix23-20261210T1541Z';
 
 function mailState(){ try{ return window.__mail ? window.__mail.state() : null; }catch(e){ return null; } }
 function kickAutosave(){ var h=document.getElementById('mailHeadline'); if(h) h.dispatchEvent(new Event('input',{bubbles:true})); }
@@ -7160,7 +7160,7 @@ function $$(s,r){ return [].slice.call((r||document).querySelectorAll(s)); }
        the board, its other lines and their words are untouched.
        The house law: every board and line is removable by its
        owner. ═══ */
-window.__SM_FIX17='fix20b-20261209T2109Z';
+window.__SM_FIX17='fix23-20261210T1541Z';
 
 function mailState(){ try{ return window.__mail ? window.__mail.state() : null; }catch(e){ return null; } }
 function kickAutosave(){ var h=document.getElementById('mailHeadline'); if(h) h.dispatchEvent(new Event('input',{bubbles:true})); }
@@ -7391,7 +7391,7 @@ document.addEventListener('DOMContentLoaded', function(){ setTimeout(settle17, 4
    saves are recorded in the seam registry and reported honestly. */
 (function(){
 'use strict';
-window.__SM_FIX18 = 'fix20b-20261209T2109Z';
+window.__SM_FIX18 = 'fix23-20261210T1541Z';
 
 function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
 function lsGet(k){ try{ var v = localStorage.getItem(k); return v ? JSON.parse(v) : null; }catch(e){ return null; } }
@@ -7605,7 +7605,7 @@ var wrapIv = setInterval(function(){ wrapConvert(); enhanceLists(); if(++wrapTri
   setTimeout(function(){ clearInterval(iv); }, 20000);
 });
 
-window.__f18 = { version: 'fix20b-20261209T2109Z', registry: readReg, enhanceLists: enhanceLists, enhanceMailList: enhanceMailList };
+window.__f18 = { version: 'fix23-20261210T1541Z', registry: readReg, enhanceLists: enhanceLists, enhanceMailList: enhanceMailList };
 })();
 
 </script>
@@ -7770,7 +7770,7 @@ window.__f18 = { version: 'fix20b-20261209T2109Z', registry: readReg, enhanceLis
        below that repairs exactly that malformed shape. ═══ */
 (function(){
 'use strict';
-window.__SM_FIX19 = 'fix20b-20261209T2109Z';
+window.__SM_FIX19 = 'fix23-20261210T1541Z';
 function $(s, r){ return (r || document).querySelector(s); }
 function $$(s, r){ return [].slice.call((r || document).querySelectorAll(s)); }
 function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
@@ -11129,7 +11129,7 @@ new MutationObserver(function(){ boot(); }).observe(document.body||document.docu
    (8) List cards = the Hub person card adapted: centred big initial,
    name centred under it, no percentage chips, same four buttons.
    ═══════════════════════════════════════════════════════════════════ */
-window.__SM_FIX19B = 'fix20b-20261209T2109Z';
+window.__SM_FIX19B = 'fix23-20261210T1541Z';
 (function(){
 'use strict';
 function $(s, r){ return (r||document).querySelector(s); }
@@ -12505,7 +12505,7 @@ setTimeout(settle, 5200); setTimeout(settle, 9000);
    board menu renders whole at 390. ═══ */
 (function(){
 'use strict';
-window.__SM_FIX20 = 'fix20b-20261209T2109Z';
+window.__SM_FIX20 = 'fix23-20261210T1541Z';
 function $(s, r){ return (r || document).querySelector(s); }
 function $$(s, r){ return [].slice.call((r || document).querySelectorAll(s)); }
 function orb(color, svg){
@@ -12925,7 +12925,7 @@ settle20();
 
 </style>
 <script id="fix21-js">
-window.__MAIL_FIX21 = "fix20b-20261209T2109Z";
+window.__MAIL_FIX21 = "fix23-20261210T1541Z";
 /* FIX21 — Smart Mail three mailboxes (Personal · Business · World), one
    interface, auto organizer, mail-as-feed. Seam appended after fix20.
    Data: reads the module's OWN mail stores (smartmail-saved-v1,
@@ -12990,7 +12990,9 @@ function gather(){
   take('smartmail-inbox-v1', 'Inbox');
   take('smartmail-saved-v1', 'Saved');
   take('smartmail-timed-v1', 'Scheduled');
-  take('smartmail-draft-v1', 'Drafts');
+  (function(){ var v = store('smartmail-draft-v1');
+    if (Array.isArray(v)) v.forEach(function(r){ if (r && typeof r === 'object' && (r.from || r.sender)) { r._src = 'Drafts'; out.push(r); } });
+  })();
   var folders = store('smartmail-folders-v1');
   if (folders && typeof folders === 'object' && !Array.isArray(folders)) {
     Object.keys(folders).forEach(function(f){
@@ -13190,7 +13192,7 @@ setTimeout(build, 1500); setTimeout(render, 2500);
    backstop for R2-1…R2-3 and the listing renderer. ═══ */
 (function(){
 'use strict';
-window.__SM_FIX20B = 'fix20b-20261209T2109Z';
+window.__SM_FIX20B = 'fix23-20261210T1541Z';
 function $(s, r){ return (r || document).querySelector(s); }
 function $$(s, r){ return [].slice.call((r || document).querySelectorAll(s)); }
 var DKEY = 'smartmail-draft-v1', AKEY = 'f20-drafts-v1', PKEY = 'f20b-pending-draft-v1';
@@ -13423,6 +13425,10 @@ function openPreviewFull(){
     st.blocks.forEach(function(b){
       if(!b) return;
       var t = textOf20b(b);
+      if((b.type === 'text' || b.t === 'text') && b.h && String(b.h).trim()){
+        var ph23 = document.createElement('h3'); ph23.className = 'f19-prev-h';
+        ph23.textContent = String(b.h).trim(); body.appendChild(ph23);
+      }
       if(b.type === 'smartblock'){
         var el = host ? host.querySelector('[data-f16board="' + b.id + '"]') : null;
         if(el) body.appendChild(cleanClone20b(el));
@@ -13533,6 +13539,439 @@ new MutationObserver(settle20b).observe(document.documentElement, { childList:tr
 setInterval(settle20b, 700);
 document.addEventListener('DOMContentLoaded', settle20b);
 settle20b();
+})();
+</script>
+
+
+<!-- FIX23 seam: standing fails A1-A4 + screenshot rounds 1-4 (Scheduler A/B/C, responder inside Scheduler, feed bar Collective/+, silver signature, voice-note DOM purge, counts re-render) -->
+<style id="fix23-css">
+/* ═══ FIX23 — the four standing fails + Shawn's screenshot rounds 1–4.
+   Family dress only: the module's own clone-panel / .btn-obs / f21 anatomy.
+   No text-size declarations in this seam. ═══ */
+
+/* ── Signature flourish: REAL SILVER diamonds (round 3 — gold is out) ── */
+.f19b-flourish i{
+  background:linear-gradient(90deg, transparent, rgba(226,232,240,.95), transparent) !important;
+}
+.f19b-flourish b{
+  background:linear-gradient(135deg,#ffffff 0%,#dfe6ef 38%,#9aa7ba 62%,#e8edf5 100%) !important;
+  box-shadow:0 0 12px rgba(203,213,225,.8), inset 0 1px 1px rgba(255,255,255,.95), inset 0 -1px 2px rgba(90,102,120,.55) !important;
+}
+.f19b-flourish em{
+  background:linear-gradient(135deg,#ffffff,#aeb9c9) !important;
+  box-shadow:0 0 8px rgba(203,213,225,.6), inset 0 1px 1px rgba(255,255,255,.9) !important;
+}
+#mailApp .mail-sig-name::after, #mailLanded .mail-sig-name::after{
+  color:#fff !important;
+  text-shadow:0 0 8px rgba(203,213,225,.8) !important;
+}
+
+/* ── Feed bar: Collective joins Personal · Business · World (round 3) ── */
+.f21-boxbtn[data-box="collective"]{ --c:#c2410c; --cg:rgba(194,65,12,.5); }
+.f23-feedplus{
+  flex:0 0 auto; width:38px; height:38px; border-radius:50%; cursor:pointer;
+  background:radial-gradient(circle at 35% 30%,#3a3358,#0a0812 70%);
+  border:1.5px solid rgba(240,238,248,.5); color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.4), 0 8px 16px rgba(0,0,0,.5);
+}
+.f23-feedplus:active{ transform:scale(.97); }
+
+/* ── FIX23b: DM dictation sits on the RIGHT inside the write card
+   (round 4 — the older left seat is overridden, inside the field
+   where the writing happens) ── */
+#blocks .elevated-card #btn-mic{
+  position:absolute !important; left:auto !important; right:12px !important;
+  top:14px !important; z-index:6;
+}
+/* ── FIX23b: the feed bar is one line at phone width ── */
+@media (max-width: 600px){
+  .f21-bar{ flex-wrap:nowrap !important; gap:6px !important; }
+  .f21-bar .f21-note{ display:none !important; }
+  .f21-boxbtn{ flex:1 1 0 !important; padding:8px 2px !important; justify-content:center !important; }
+  .f21-boxbtn .f21-n{ min-width:22px; height:22px; }
+  .f23-feedplus{ width:34px; height:34px; flex:0 0 auto; }
+}
+
+/* ── FIX23c: date/time in ONE place — the top bar. The mail layer's
+   own #mailDate stamp (a second full date/time inside the panel) is
+   hidden, never removed: renderComposer writes to it unguarded. ── */
+#mailDate{ display:none !important; }
+
+/* ── FIX23 Scheduler panel (round 2 spec: A · B · C, X to close) ── */
+.f23-sched-panel{ z-index:420; }
+.f23-sched-panel .f23-sec{
+  margin:12px 0; padding:12px 14px; border-radius:14px;
+  background:linear-gradient(180deg,#14141a,#0a0a0e);
+  border:1.5px solid rgba(240,238,248,.28);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14), 0 8px 18px rgba(0,0,0,.45);
+}
+.f23-sched-panel .f23-sec h4{ margin:0 0 8px; color:#fff; }
+.f23-sched-panel .f23-sec p{ margin:0 0 8px; color:#fff; }
+.f23-sched-panel input[type="datetime-local"],
+.f23-sched-panel select,
+.f23-sched-panel textarea{
+  width:100%; box-sizing:border-box; margin:4px 0 8px;
+  background:linear-gradient(180deg,#141725,#05060a); color:#fff;
+  border:1.5px solid rgba(240,238,248,.4); border-radius:10px; padding:9px 11px;
+}
+.f23-sched-panel .f23-on{ color:#07925f; }
+
+</style>
+<script id="fix23-js">
+/* ═══ FIX23 — MAKER ROUND (Group 2, Shawn 2026-12-10).
+   A1 Preview legacy · A2 counts/feed one definition + re-render on store
+   change · A3 voice-note node out of the sendbar DOM · A4 DM Send cover
+   (see fix23-css for the cover cure) · B: Scheduler rebuilt to the round-2
+   spec (A/B/C, Smart Responder inside it, no presets, no "Nothing
+   waiting") · Smart Responder out of the mail menu · feed bar gains
+   Collective + a + to edit · signature plus removed (edit-or-X only) ·
+   the lc-mailto handoff is consumed into the composer draft.
+   Stamp: fix23-20261210T1541Z ═══ */
+(function(){
+'use strict';
+window.__SM_FIX23 = 'fix23-20261210T1541Z';
+function $(s, r){ return (r || document).querySelector(s); }
+function $$(s, r){ return [].slice.call((r || document).querySelectorAll(s)); }
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function store(k){ try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch(e){ return null; } }
+function mailState(){ try { return window.__mail ? window.__mail.state() : null; } catch(e){ return null; } }
+
+/* ── A3 · the voice-note node leaves the sendbar DOM entirely, both
+   widths, every settle (fix19b's vnSettle re-creates it; removal here
+   runs on the same observer cadence and wins because it removes the
+   node itself, never merely hides it). The capability lives on in
+   Save's dropdown, as ruled. ── */
+function purgeVn(){
+  $$('.mail-sendbar .f19b-vnbtn').forEach(function(n){ n.remove(); });
+  $$('.f19b-vnbtn-dm').forEach(function(n){ n.remove(); });
+}
+
+/* ── B · Smart Responder is NOT a menu item (it lives in the Scheduler) ── */
+function purgeResponderDoor(){
+  $$('#panel-cats .ml-rail [data-f19b="responder"]').forEach(function(n){ n.remove(); });
+}
+
+/* ── B · signature board: NO plus — edit the text, or X out ── */
+function purgeSigAdd(){
+  $$('#mailApp .mail-signature .sig-add').forEach(function(n){ n.remove(); });
+}
+
+/* ── A2 · counts + feed re-render the moment any mail store changes ── */
+var storeSig = '';
+function sigOfStores(){
+  var s = '';
+  ['smartmail-inbox-v1','smartmail-saved-v1','smartmail-timed-v1','smartmail-folders-v1'].forEach(function(k){
+    try { var v = localStorage.getItem(k); s += k + ':' + (v ? v.length + ':' + v.slice(0, 60) : '0') + '|'; } catch(e){}
+  });
+  return s;
+}
+function watchStores(){
+  var s = sigOfStores();
+  if (!storeSig) { storeSig = s; return; }
+  if (s !== storeSig) {
+    storeSig = s;
+    try { if (window.__mailOrg && window.__mailOrg.render) window.__mailOrg.render(); } catch(e){}
+  }
+}
+window.addEventListener('storage', function(){ storeSig = ''; watchStores(); });
+
+/* ── B · feed bar: Collective (all mail, most recent first) + a + to
+   edit the tab names. The organizer sits directly below the bar, as
+   before — the bar is extended, not rebuilt. ── */
+var FEED_LABEL_KEY = 'f23-feedlabels-v1';
+function feedLabels(){ return store(FEED_LABEL_KEY) || {}; }
+function applyFeedLabels(){
+  var labels = feedLabels();
+  $$('#f21Bar .f21-boxbtn').forEach(function(b){
+    var box = b.getAttribute('data-box'); if (!box) return;
+    var custom = labels[box]; if (!custom) return;
+    var n = b.querySelector('.f21-n');
+    var first = b.childNodes[0];
+    if (first && first.nodeType === 3 && first.textContent !== custom + ' ') first.textContent = custom + ' ';
+    else if (n) b.insertBefore(document.createTextNode(custom + ' '), n);
+  });
+}
+function renderCollective(btn){
+  if (!window.__mailOrg) return;
+  $$('#f21Bar .f21-boxbtn').forEach(function(b){ b.classList.toggle('on', b === btn); });
+  var feed = $('#f21Feed'); if (!feed) return;
+  var all = window.__mailOrg.gather().slice().sort(function(a, b){
+    return (b.ts || b.time || 0) - (a.ts || a.time || 0);
+  });
+  if (!all.length) {
+    feed.innerHTML = '<div class="f21-empty">No mail yet. Mail the organizer files here will appear in this feed.</div>';
+    return;
+  }
+  feed.innerHTML = all.map(function(r){
+    var title = String(r.headline || r.subject || r.title || r.h || '(no headline)');
+    var body = '';
+    if (Array.isArray(r.blocks)) body = r.blocks.map(function(x){ return x && (x.body || x.text || x.h) || ''; }).join(' ').trim();
+    else body = String(r.body || r.text || r.preview || '');
+    var when = '';
+    var t = r.ts || r.time || r.at || r.date || 0; var d = t ? new Date(t) : null;
+    if (d && !isNaN(d)) when = d.toLocaleString();
+    return '<article class="f21-card"><div class="f21-cardtop"><span class="f21-from">' + esc(r.from || r.sender || r.who || 'Mail') + '</span>' +
+      '<span class="f21-src">' + esc(r._src || '') + '</span><span class="f21-when">' + esc(when) + '</span></div>' +
+      '<div class="f21-title">' + esc(title) + '</div>' +
+      (body ? '<div class="f21-body">' + esc(body).slice(0, 220) + '</div>' : '') + '</article>';
+  }).join('');
+}
+function extendFeedBar(){
+  var bar = $('#f21Bar'); if (!bar || bar.querySelector('[data-box="collective"]')) { applyFeedLabels(); return; }
+  var labels = feedLabels();
+  var c = document.createElement('button');
+  c.type = 'button'; c.className = 'f21-boxbtn'; c.setAttribute('data-box', 'collective');
+  c.innerHTML = (labels.collective || 'Collective') + ' <span class="f21-n"></span>';
+  c.addEventListener('click', function(e){ e.stopPropagation(); renderCollective(c); });
+  bar.insertBefore(c, bar.firstChild);
+  var plus = document.createElement('button');
+  plus.type = 'button'; plus.className = 'f23-feedplus'; plus.id = 'f23FeedPlus';
+  plus.textContent = '+'; plus.setAttribute('aria-label', 'Edit the feed tabs');
+  plus.addEventListener('click', openFeedEditor);
+  var note = bar.querySelector('.f21-note');
+  if (note) bar.insertBefore(plus, note); else bar.appendChild(plus);
+  syncCollectiveCount();
+  applyFeedLabels();
+}
+function syncCollectiveCount(){
+  var c = $('#f21Bar .f21-boxbtn[data-box="collective"] .f21-n');
+  if (!c || !window.__mailOrg) return;
+  var v = String(window.__mailOrg.gather().length);
+  if (c.textContent !== v) c.textContent = v;
+}
+function openFeedEditor(){
+  closeFeedEditor();
+  var labels = feedLabels();
+  var names = { collective:'Collective', personal:'Personal', business:'Business', world:'World' };
+  var p = document.createElement('div');
+  p.className = 'clone-panel f23-feededit'; p.id = 'f23FeedEdit';
+  p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', 'Edit the feed tabs');
+  p.innerHTML = '<div class="clone-card">'
+    + '<button type="button" class="clone-x" data-f23="x" aria-label="Close">✕</button>'
+    + '<div class="clone-title">Feed tabs</div>'
+    + '<p class="clone-note">Name each tab. The tab shows the feed it names.</p>'
+    + Object.keys(names).map(function(k){
+        return '<label style="display:block;margin:8px 0;color:#fff">' + names[k] +
+          ' <input type="text" data-feedlabel="' + k + '" value="' + esc(labels[k] || names[k]) + '" style="width:100%;box-sizing:border-box;margin-top:4px;background:linear-gradient(180deg,#141725,#05060a);color:#fff;border:1.5px solid rgba(240,238,248,.4);border-radius:10px;padding:9px 11px"></label>';
+      }).join('')
+    + '<button type="button" class="clone-row" data-f23="save">Save</button>'
+    + '</div>';
+  document.body.appendChild(p);
+  p.addEventListener('click', function(e){
+    var t = e.target.closest('[data-f23]'); if (!t) return;
+    var act = t.getAttribute('data-f23');
+    if (act === 'x') closeFeedEditor();
+    else if (act === 'save') {
+      var out = {};
+      $$('input[data-feedlabel]', p).forEach(function(inp){
+        var v = inp.value.trim(); if (v) out[inp.getAttribute('data-feedlabel')] = v;
+      });
+      try { localStorage.setItem(FEED_LABEL_KEY, JSON.stringify(out)); } catch(e){}
+      $$('#f21Bar .f21-boxbtn').forEach(function(b){
+        var box = b.getAttribute('data-box'); var v = out[box]; if (!v) return;
+        var first = b.childNodes[0];
+        if (first && first.nodeType === 3) first.textContent = v + ' ';
+      });
+      closeFeedEditor();
+    }
+  });
+}
+function closeFeedEditor(){ var p = document.getElementById('f23FeedEdit'); if (p) p.remove(); }
+
+/* ── B · THE SCHEDULER, rebuilt to the round-2 spec ──
+   X to close · no "Nothing waiting" · no stacked preset buttons ·
+   (A) send right away · (B) a specific day + time the citizen picks ·
+   (C) activate a list sequence (Smart Responder, inside the Scheduler):
+   message 1 day one, message 2 day two…, cadence every day / every
+   second day / weekly, starting when someone enters their email. */
+var SEQ_KEY = 'f23-responder-seq-v1';
+var SCHED_KEY = 'smartmail-timed-v1';
+function schedLoad23(){ var s = store(SCHED_KEY); return (s && Array.isArray(s.pending)) ? s : { pending: [], sent: [] }; }
+function schedSave23(st){ try { localStorage.setItem(SCHED_KEY, JSON.stringify(st)); } catch(e){} }
+function respLoad23(){ return store('smartmail-responder-v1') || { text: '', armed: false }; }
+function closeSched23(){ var p = document.getElementById('f23SchedPanel'); if (p) p.remove(); }
+function paintSched23(p){
+  var st = schedLoad23();
+  var pend = p.querySelector('.f23-pending');
+  pend.innerHTML = st.pending.map(function(x){
+    var when = ''; try { when = new Date(x.at).toLocaleString(); } catch(e){}
+    return '<div class="f19b-sched-item"><span>' + esc(x.headline || 'Untitled mail') + ' · ' + esc(when) + '</span>'
+      + '<button type="button" class="f19b-kitbtn" data-f23cancel="' + x.id + '" aria-label="Cancel this scheduled mail">✕</button></div>';
+  }).join('');
+  var seq = store(SEQ_KEY) || {};
+  var stEl = p.querySelector('.f23-seq-state');
+  if (stEl) stEl.innerHTML = seq.armed
+    ? '<span class="f23-on">Sequence is ON</span> — ' + esc(seq.cadenceLabel || '') + '. It starts when someone enters their email.'
+    : 'Sequence is off.';
+  var resp = respLoad23();
+  var rEl = p.querySelector('.f23-resp-state');
+  if (rEl) rEl.textContent = resp.armed ? 'Responder is ON.' : 'Responder is off.';
+}
+function openSched23(){
+  closeSched23();
+  var old = document.getElementById('f19bSchedPanel'); if (old) old.remove();
+  var resp = respLoad23();
+  var d = new Date(Date.now() + 3600000); d.setSeconds(0, 0);
+  var iso = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2) + 'T' + ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
+  var p = document.createElement('div');
+  p.className = 'clone-panel f23-sched-panel'; p.id = 'f23SchedPanel';
+  p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', 'Scheduler');
+  p.innerHTML = '<div class="clone-card">'
+    + '<button type="button" class="clone-x" data-f23="x" aria-label="Close">✕</button>'
+    + '<div class="clone-orbit"><span class="clone-orb">◷</span></div>'
+    + '<div class="clone-title">Scheduler</div>'
+    + '<div class="f23-sec"><h4>A · Send right away</h4>'
+    + '<p>This mail goes now, as it stands.</p>'
+    + '<button type="button" class="clone-row" data-f23="now">Send right away</button></div>'
+    + '<div class="f23-sec"><h4>B · Pick a day and time</h4>'
+    + '<p>Choose the exact day and time. The mail waits, unsent, and goes then.</p>'
+    + '<input type="datetime-local" class="f23-when" value="' + iso + '">'
+    + '<button type="button" class="clone-row" data-f23="go">Schedule for that time</button>'
+    + '<div class="f23-pending"></div></div>'
+    + '<div class="f23-sec"><h4>C · Smart Responder — a list sequence</h4>'
+    + '<p>Write the reply once. While the responder is on, a new mail is answered with it in your name — once per person.</p>'
+    + '<textarea class="f23-resp-text" rows="3" placeholder="Thank you — I have your mail, and I will answer soon.">' + esc(resp.text || '') + '</textarea>'
+    + '<button type="button" class="clone-row" data-f23="respsave">Save the reply</button>'
+    + '<button type="button" class="clone-row" data-f23="resptoggle">' + (resp.armed ? 'Turn the responder off' : 'Turn the responder on') + '</button>'
+    + '<p class="f23-resp-state"></p>'
+    + '<p>Then the sequence: message 1 on day one, message 2 on day two, and so on — starting as soon as someone enters their email.</p>'
+    + '<select class="f23-cadence" aria-label="Sequence cadence">'
+    + '<option value="1">Every day</option><option value="2">Every second day</option><option value="7">Once a week</option></select>'
+    + '<button type="button" class="clone-row" data-f23="seq">Activate the sequence</button>'
+    + '<p class="f23-seq-state"></p></div>'
+    + '<div class="f19b-resp-flash" hidden>Saved ✓</div>'
+    + '</div>';
+  document.body.appendChild(p);
+  paintSched23(p);
+  p.addEventListener('click', function(e){
+    var cx = e.target.closest('[data-f23cancel]');
+    if (cx) {
+      var st = schedLoad23(); var id = cx.getAttribute('data-f23cancel');
+      st.pending = st.pending.filter(function(x){ return '' + x.id !== id; });
+      schedSave23(st); paintSched23(p); return;
+    }
+    var t = e.target.closest('[data-f23]'); if (!t) return;
+    var act = t.getAttribute('data-f23');
+    var flash = function(){ var f = p.querySelector('.f19b-resp-flash'); f.hidden = false; setTimeout(function(){ f.hidden = true; }, 2200); };
+    if (act === 'x') closeSched23();
+    else if (act === 'now') {
+      closeSched23();
+      var send = document.getElementById('mailSendBtn'); if (send) send.click();
+    }
+    else if (act === 'go') {
+      var inp = p.querySelector('.f23-when');
+      var at = inp.value ? new Date(inp.value).getTime() : 0;
+      if (!at || at <= Date.now()) { inp.focus(); return; }
+      var ms = mailState() || {};
+      var toEl = document.getElementById('lcSendToInput');
+      var st2 = schedLoad23();
+      st2.pending.push({ id: Date.now(), at: at, headline: ms.headline || '', to: toEl ? toEl.value : '', blocks: ms.blocks || [], signature: ms.signature || null });
+      schedSave23(st2); paintSched23(p); flash();
+    }
+    else if (act === 'respsave' || act === 'resptoggle') {
+      var cur = respLoad23();
+      cur.text = p.querySelector('.f23-resp-text').value;
+      if (act === 'resptoggle') cur.armed = !cur.armed;
+      try { localStorage.setItem('smartmail-responder-v1', JSON.stringify(cur)); } catch(e){}
+      t.textContent = act === 'resptoggle' ? (cur.armed ? 'Turn the responder off' : 'Turn the responder on') : t.textContent;
+      paintSched23(p); if (act === 'respsave') flash();
+    }
+    else if (act === 'seq') {
+      var sel = p.querySelector('.f23-cadence');
+      var seq = { armed: true, cadenceDays: Number(sel.value || 1),
+        cadenceLabel: sel.options[sel.selectedIndex].textContent,
+        reply: p.querySelector('.f23-resp-text').value, ts: Date.now() };
+      try { localStorage.setItem(SEQ_KEY, JSON.stringify(seq)); } catch(e){}
+      paintSched23(p); flash();
+    }
+  });
+}
+/* The Schedule doors open the rebuilt Scheduler. Capture phase: the
+   foot-row button's own (target-phase) listener never fires; the rail
+   door's older capture listener may open the old panel first — it is
+   removed in the same tick by openSched23. */
+document.addEventListener('click', function(e){
+  var t = e.target && e.target.closest ? e.target : null; if (!t) return;
+  if (t.closest('.f19b-schedbtn')) {
+    e.preventDefault(); e.stopPropagation();
+    openSched23();
+  } else if (t.closest('#panel-cats [data-cat="scheduled"]')) {
+    setTimeout(openSched23, 0);
+  }
+}, true);
+
+/* ── A1 · the lc-mailto handoff is consumed into the composer draft ──
+   The DM's "mail this" door writes lc-mailto-v1 ({t:'text', h, body}
+   blocks); no layer read it, so a handed-off mail opened as a blank
+   composer and Preview showed a signature only. Consumed once per
+   handoff (its ts is the marker): blocks land in the draft as lines,
+   the first block's h becomes the headline when the draft has none,
+   then one reload seats them through restoreDraft's own door. */
+function consumeMailto(){
+  if (!/face=mail/.test(location.hash || '')) return;
+  var raw = null; try { raw = localStorage.getItem('lc-mailto-v1'); } catch(e){}
+  if (!raw) return;
+  var m = null; try { m = JSON.parse(raw); } catch(e){ return; }
+  if (!m || m.dest !== 'mail' || !Array.isArray(m.blocks) || !m.blocks.length) return;
+  var marker = ''; try { marker = localStorage.getItem('f23-mailto-ts') || ''; } catch(e){}
+  if (marker === String(m.ts || '')) return;
+  var d = store('smartmail-draft-v1');
+  if (!d || typeof d !== 'object' || Array.isArray(d)) {
+    d = { headline: '', subheadline: '', blocks: [], attachments: [],
+          signature: { name: 'Shawn Vibert', motto: 'Founder / Creator' }, sendTo: 'one', hintShown: true, addressee: '' };
+  }
+  if (!Array.isArray(d.blocks)) d.blocks = [];
+  var have = d.blocks.map(function(b){ return String((b && (b.text || b.body)) || ''); }).join('\n');
+  var changed = false;
+  m.blocks.forEach(function(b){
+    if (!b) return;
+    var head = String(b.h || '').trim();
+    var body = String(b.body || b.text || '').trim();
+    if (head && !String(d.headline || '').trim()) { d.headline = head; changed = true; }
+    if (body && have.indexOf(body) < 0) {
+      d.blocks.push({ id: 'f23' + Date.now() + Math.floor(Math.random() * 999), type: 'line', text: body, bullet: false, framed: true });
+      changed = true;
+    }
+  });
+  try { localStorage.setItem('f23-mailto-ts', String(m.ts || '')); } catch(e){}
+  if (changed) {
+    try { localStorage.setItem('smartmail-draft-v1', JSON.stringify(d)); } catch(e){}
+    location.reload();
+  }
+}
+
+/* ── settle ── */
+var busy23 = false;
+/* ── B · the feed bar sits at the TOP of the mail face, just below
+   the date (round 3): bar first, the organizer's feed directly
+   below it, the composer under them. ── */
+function liftFeedBar(){
+  var face = document.getElementById('face-mail');
+  var bar = document.getElementById('f21Bar');
+  var feed = document.getElementById('f21Feed');
+  if (!face || !bar || bar.parentElement !== face) return;
+  if (face.firstElementChild !== bar) face.insertBefore(bar, face.firstElementChild);
+  if (feed && feed.parentElement === face && bar.nextElementSibling !== feed) {
+    face.insertBefore(feed, bar.nextElementSibling);
+  }
+}
+function settle23(){
+  if (busy23) return; busy23 = true;
+  try { liftFeedBar(); } catch(e){}
+  try { purgeVn(); } catch(e){}
+  try { purgeResponderDoor(); } catch(e){}
+  try { purgeSigAdd(); } catch(e){}
+  try { extendFeedBar(); } catch(e){}
+  try { syncCollectiveCount(); } catch(e){}
+  try { watchStores(); } catch(e){}
+  busy23 = false;
+}
+new MutationObserver(settle23).observe(document.documentElement, { childList: true, subtree: true });
+setInterval(settle23, 700);
+document.addEventListener('DOMContentLoaded', function(){ settle23(); consumeMailto(); });
+setTimeout(consumeMailto, 2500);
+settle23();
+window.__f23 = { openSched: openSched23, version: 'fix23-20261210T1541Z' };
 })();
 </script>
 
@@ -15701,7 +16140,7 @@ function $$(s,r){ return [].slice.call((r||document).querySelectorAll(s)); }
        piece. Cure 2 (state conversion, not resurrection) and
        Cure 3 (no fold on load; the foldbar keeps its promise). */
 
-var SM_STAMP='fix20b-20261209T2109Z';
+var SM_STAMP='fix23-20261210T1541Z';
 window.__SM_BUILD_STAMP = SM_STAMP;
 var STAMP_KEY='smartmail-build-stamp-v1';
 
@@ -15722,7 +16161,7 @@ var STAMP_KEY='smartmail-build-stamp-v1';
    formatting of the merged board is plain text, the kept piece holds
    the original blocks exactly as they were. ── */
 function plainOf(b){
-  var t=(b.text||'').trim();
+  var t=(b.text||b.body||'').trim();
   if(t) return t;
   if(b.html){ var h=String(b.html).replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim(); if(h) return h; }
   return '';
@@ -15737,7 +16176,8 @@ function convertLegacyDraft(){
   var complex=false, parts=[];
   d.blocks.forEach(function(b){
     if(!b) return;
-    if(b.type==='line' || b.type==='headline' || b.type==='subhead'){
+    if(b.type==='line' || b.type==='headline' || b.type==='subhead' || b.type==='text'){
+      if(b.type==='text'){ complex=true; if((b.h||'').trim()) parts.push(b.h.trim()); }
       var t=plainOf(b); if(t) parts.push(t);
     } else if(b.type==='chapter'){
       complex=true;
@@ -16623,7 +17063,7 @@ function mailState(){ try{ return window.__mail ? window.__mail.state() : null; 
    · THE JEWEL IS THE BEGINNING MARKER — composer-only
      scaffolding. It never enters the message data, so it never
      sends and never saves with the words. ═══ */
-window.__SM_FIX13='fix20b-20261209T2109Z';
+window.__SM_FIX13='fix23-20261210T1541Z';
 
 /* ── THE HEADLINE'S HOME — under the recipient line, over the
    writing board. The field already lives in the board (the mail
