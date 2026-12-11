@@ -7824,29 +7824,32 @@ body.page-owner .clone-btn-edit{display:inline-flex}
 })();
 </script>
 
-<script id="queen-chapters-switch">
-/* ============ THE QUEEN — CHAPTERS SWITCH (Shawn, 2026-12-10 ~18:57 MST)
-   ONE template, a chapters on/off switch. Default OFF.
+<script id="queen-chapter-wiring">
+/* ============ THE QUEEN — CHAPTER WIRING (board-declared chapters)
+   There is NO chapters on/off switch on this page. The switch that
+   stood here (built 2026-12-10 ~18:57 MST) was removed on Shawn's
+   direct order, 2026-12-10 ~20:34 MST — "You have a chapter on
+   chapters off button that shouldn't be there" — refined the same
+   call: a chapters control is never a page-face switch; if a chapters
+   choice exists anywhere it lives in Settings or inside a board's
+   own context (the Chapter-board choice in the plus library is that
+   context, and it stands untouched). Chapter-ness follows the BOARD:
+   a Chapter Board carries chapters; a plain board is a plain board.
    NAV MAPPING (the base's own names):
      OVER    = window.__overForward — the click-over advance: the centre
                picture click (which clicks #btnForward) and the bottom
                Forward over-button itself.
-     FORWARD = window.__stepForward — the deck's step advance (board / N
-               taps), one board at a time.
-   OFF: OVER delegates to FORWARD — both land on the SAME destination.
-   ON:  OVER jumps to the NEXT CHAPTER opening (index 0, any board
-        carrying a chapter announcement, any HEADS opening in range);
-        FORWARD keeps the deck's own behaviour, untouched.
-   The switch itself is the base's own nav button (.naya-btn
-   .naya-btn--secondary, the floatnav family), seated in the deck's
-   floatnav row beside Back/Forward, labelled in words (the cover's own
-   nav row is untouched — the cover stays the Ladder's cover). State:
-   the Queen's own
-   key 'naya-queen-chapters-v1'. ============ */
+     FORWARD = window.__stepForward — the deck's step advance (board /
+               N taps), one board at a time. Untouched.
+   OVER jumps to the NEXT CHAPTER opening, computed from the live deck
+   itself (index 0, any board carrying a chapter announcement, any
+   HEADS opening in range) — the boards declare the chapters. Where no
+   later chapter opening exists, OVER steps with the deck
+   (__stepForward): a deck of plain boards walks board by board, and
+   the step itself owns the deck's end. No mode, no state key, no
+   page-face control. ============ */
 (function(){
 'use strict';
-var QKEY = 'naya-queen-chapters-v1';
-function chaptersOn(){ try { return localStorage.getItem(QKEY) === 'on'; } catch(e){ return false; } }
 function chapterOpenings(){
   var ks = [];
   if (typeof GROUPS !== 'undefined'){
@@ -7858,49 +7861,11 @@ function chapterOpenings(){
   return ks;
 }
 window.__overForward = function(){
-  if (!chaptersOn()){ if (window.__stepForward) window.__stepForward(); return; }
   if (typeof END_MODE !== 'undefined' && END_MODE){ goToLogin(); return; }
   var ks = chapterOpenings();
   for (var i = 0; i < ks.length; i++){ if (ks[i] > current){ current = ks[i]; renderSlide(); return; } }
-  showEnd();
+  if (window.__stepForward) window.__stepForward();
 };
-function syncSwitches(){
-  document.querySelectorAll('.queen-chapters-switch').forEach(function(b){
-    b.textContent = chaptersOn() ? 'Chapters · On' : 'Chapters · Off';
-    b.setAttribute('aria-pressed', chaptersOn() ? 'true' : 'false');
-  });
-}
-function seatSwitch(){
-  /* the switch stands in the DECK's nav row only (the slide screen's
-     floatnav, beside Back/Forward) — the cover stays exactly the
-     Ladder's cover. The row's own sizing would squeeze a labelled pill
-     into an orb and clip its words, so the seam carries one style rule
-     for its width (the base's centre-style pattern: a style element). */
-  if (!document.getElementById('queen-switch-style')){
-    var st = document.createElement('style'); st.id = 'queen-switch-style';
-    st.textContent = '#screen-slide .floatnav{flex-wrap:wrap}' + '.queen-switch-row{flex:0 0 100%;display:flex;justify-content:center;padding-top:2px}' + '#screen-slide .floatnav button.queen-chapters-switch{width:auto!important;height:48px!important;min-height:48px!important;border-radius:999px!important;flex:none!important;padding:0 16px!important;white-space:nowrap;font-size:13px}' + '#screen-slide .floatnav button.queen-chapters-switch::before{border-radius:999px!important}';
-    document.head.appendChild(st);
-  }
-  document.querySelectorAll('#screen-slide .floatnav').forEach(function(nav){
-    if (nav.querySelector('.queen-chapters-switch')) return;
-    var b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'naya-btn naya-btn--secondary queen-chapters-switch';
-    b.addEventListener('click', function(){
-      try { localStorage.setItem(QKEY, chaptersOn() ? 'off' : 'on'); } catch(e){}
-      syncSwitches();
-    });
-    /* the pill takes its own centred row under Back/Forward: in the
-       base's row it would run under the stage's plus orb and its words
-       would clip — a labelled switch must read whole. */
-    var row = document.createElement('div');
-    row.className = 'queen-switch-row';
-    row.appendChild(b);
-    nav.appendChild(row);
-  });
-  syncSwitches();
-}
-if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', seatSwitch); else seatSwitch();
 /* ARRIVAL-STATE DOOR (amendment, 2026-12-10 ~19:10 MST): the Queen's baked
    default is owner mode (the live Ladder's precedent — store.mode 'owner'
    in the code default AND the baked seed), so a cold arrival lands IN the
