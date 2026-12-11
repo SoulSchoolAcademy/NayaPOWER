@@ -8631,8 +8631,13 @@ function slotHostEl(slot){
   return document.querySelector('#slideMain .pm-art > .pm-art-frame');
 }
 function plateOf(hostEl){
-  var img = hostEl ? hostEl.querySelector('img') : null;
-  return img ? (img.getAttribute('src') || '') : '';
+  /* CURE 2026-12-11 (hard gate item 5, plate): the deck's plate is the
+     board's own picture — never its N. On a text board the only img in
+     the layer is the .ib-n ball; taking it as the plate stood the centre
+     deck 761px tall against the side decks' 582px. */
+  var imgs = hostEl ? hostEl.querySelectorAll('img') : [];
+  for (var i = 0; i < imgs.length; i++){ if (!imgs[i].closest('.ib-n')) return imgs[i].getAttribute('src') || ''; }
+  return '';
 }
 function seatAll(){
   var slide = $('#screen-slide');
