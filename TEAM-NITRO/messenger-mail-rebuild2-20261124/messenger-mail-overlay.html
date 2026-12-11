@@ -841,6 +841,21 @@ textarea.ml-input.mlx-body:focus{ border-color:var(--ml-blue); box-shadow:0 0 24
 })();
 </script>
 
+<style id="port1-css">
+/* PORT LANDING 1 — frame: centred date/time dayline + toggle bottom-most.
+   Tile/stamp system is the overlay's own global ib-* system (harvested). */
+.port-dayline{display:flex;align-items:center;justify-content:center;gap:10px;margin:10px 0 2px;white-space:nowrap;flex-shrink:0}
+.port-dayline .ib-stamp{display:inline-flex;align-items:center;flex-wrap:nowrap;gap:5px}
+.port-dayline .ib-stamp-date{font-size:17px;color:#fff}
+.port-dayline .ib-stamp-time{font-size:17px;color:#d4a017;text-shadow:0 0 14px rgba(212,160,23,.45)}
+.port-dayline .ib-dtile{width:19px}
+.port-dayline .ib-dtile .ib-dcap{height:4px}
+.port-dayline .ib-dtile .ib-dnum{font-size:13px;line-height:16px;height:16px}
+.port-dayline .live-dot{width:15px;height:15px;flex:0 0 15px;border-radius:50%;border:1.6px solid var(--dc,#07925f);background:radial-gradient(circle at 36% 28%, color-mix(in srgb,var(--dc,#07925f) 88%,#fff 18%) 0%, color-mix(in srgb,var(--dc,#07925f) 72%,#000 12%) 42%, color-mix(in srgb,var(--dc,#07925f) 26%,#000 74%) 100%);box-shadow:0 4px 8px rgba(0,0,0,.6),0 0 12px var(--dcg,rgba(7,146,95,.55))}
+.port-dayline .lc-colon{animation:port1blink 1s steps(1) infinite}
+@keyframes port1blink{50%{opacity:.15}}
+body .nm-toggle-dock{position:fixed !important;left:var(--bw,96px) !important;right:var(--bw,96px) !important;bottom:0 !important;margin:0 !important;z-index:50}
+</style>
 </head><body>
 <div class="royal-frame" aria-hidden="true"></div>
 <!-- SIMPLE NAVIGATION - pure HTML, always works -->
@@ -16602,4 +16617,28 @@ window.__trapFix = { tick: tick, ensureCompose: ensureCompose, state: S };
 })();
 </script>
 
+<script id="port1-js">
+/* PORT LANDING 1 — the day line: live date in digit tiles + live time,
+   the proof build's tick logic taken as-is (day wears its day colour,
+   clock ticks every second with blinking colons). Seats the band at the
+   top of the #app column and re-seats it if the column re-renders. */
+(function(){
+  var DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  var MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var DAYCOL=['#c62828','#c2410c','#d4a017','#07925f','#0e7490','#3f51b5','#8e24aa'];
+  var lastDay='';
+  function tiles(n){ return '<span class="ib-dtiles" aria-hidden="true">'+String(n).split('').map(function(x){ return '<span class="ib-dtile d'+x+'"><span class="ib-dcap"></span><span class="ib-dnum">'+x+'</span></span>'; }).join('')+'</span>'; }
+  function tick(){ var d=new Date(); var el=document.getElementById('lc-clock'); if(el){ var hh=d.getHours()%12||12; el.innerHTML=hh+'<span class="lc-colon">:</span>'+String(d.getMinutes()).padStart(2,'0')+'<span class="lc-colon">:</span>'+String(d.getSeconds()).padStart(2,'0')+' '+(d.getHours()>=12?'PM':'AM'); } var dl=document.getElementById('lc-dateline'); var key=d.getFullYear()+'-'+d.getMonth()+'-'+d.getDate(); if(dl && key!==lastDay){ lastDay=key; dl.innerHTML='<span class="lc-dayname" style="color:'+DAYCOL[d.getDay()]+'">'+DAYS[d.getDay()]+'</span>, '+MONTHS[d.getMonth()]+' '+tiles(d.getDate())+', '+tiles(d.getFullYear()); } }
+  function seat(){
+    if(document.querySelector('.port-dayline')) return;
+    var app=document.getElementById('app'); if(!app) return;
+    var band=document.createElement('div');
+    band.className='port-dayline';
+    band.innerHTML='<div class="ib-stamp"><span class="live-dot" aria-hidden="true"></span><span class="ib-stamp-date" id="lc-dateline"></span><span class="ib-stamp-time" id="lc-clock"></span></div>';
+    app.insertBefore(band, app.firstChild);
+    lastDay=''; tick();
+  }
+  seat(); tick(); setInterval(tick,1000); setInterval(seat,1500);
+})();
+</script>
 </body></html>
