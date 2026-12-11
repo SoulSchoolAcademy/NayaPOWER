@@ -15808,11 +15808,12 @@ function boot(){
     refineComposer(); dressBoards(); dressCards(); dressPopups();
     /* the organizer's seat at the top of the mail face is held by the seam
        CSS (flex order) — the face's own restructure layer owns DOM order */
-    /* one New Mail only: if the app's own stands in the mail face, ours rests */
+    /* one New Mail only: if the app's own stands anywhere on the page
+       (its header carries one at the top right), ours rests */
     var nm = $('#rp-newmail');
     if (nm){
-      var other = $all('#face-mail button, #face-mail a').some(function(b){
-        return b.id !== 'rp-newmail' && /New Mail/.test(b.textContent || '') && b.getBoundingClientRect().width > 0;
+      var other = $all('button, a').some(function(b){
+        return b.id !== 'rp-newmail' && !b.closest('#rp-org') && /New Mail/.test(b.textContent || '') && b.getBoundingClientRect().width > 0;
       });
       nm.style.display = other ? 'none' : '';
     }
