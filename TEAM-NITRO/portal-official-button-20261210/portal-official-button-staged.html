@@ -10082,11 +10082,13 @@ body.fp-returning #jumpBackIn.eb.eb::after, body.fp-returning #newAccountLine.eb
    winning translateY(20px) — the shift below replaces that seat at
    higher specificity, same media range, fresh view only; and the
    logo's top margin 10px -> 4px so the N ball stays
-   inside the disc). The returning stack keeps its own seats. */
+   inside the disc). Scoped to the fresh entrance only: the returning
+   stack and the newuser flow (taller, with the deed under the form)
+   keep their own seats, untouched. */
 .fp-orbhost{display:contents}
 @media (max-width:640px){
-body:not(.fp-returning) .portal > .core.orb .content{transform:translateY(71.7px)}
-body:not(.fp-returning) .portal .fp-enter-logo{margin-top:4px}
+body:not(.fp-returning):not(.fp-newuser) .portal > .core.orb .content{transform:translateY(71.7px)}
+body:not(.fp-returning):not(.fp-newuser) .portal .fp-enter-logo{margin-top:4px}
 }
 </style>
 </body>
