@@ -1451,6 +1451,22 @@
 }
 
 /* ================================================================
+   THE MARRIAGE — RING GEOMETRY FOR THE CONTROL-LAYER ORBS
+   (Amendments 1+2, 2026-12-10): the per-ball rows and the symbol
+   dropdown's mini-ball carry the pink build's ring geometry too —
+   core in at 13% (the .eb8 band, v8-compare.css line 132), the
+   inner current at the core's new edge, the groove at band×.55
+   (v8-compare.css lines 164–167, verbatim). The stage and seat
+   orbs get the identical seats from bb.js's dynamic rules. */
+.sb-ballrow .orb .core,.sb-dd-ic .orb .core{inset:13%}
+.sb-ballrow .orb .ring-inner,.sb-dd-ic .orb .ring-inner{inset:13.3%}
+.sb-ballrow .bb-orbhost .orb.nb-official .rim::after,
+.sb-dd-ic .bb-orbhost .orb.nb-official .rim::after{inset:7.15%;
+  border:1px solid rgba(255,255,255,.22);
+  box-shadow:inset 0 1px 3px rgba(0,0,0,.9),inset 0 -1px 1px rgba(255,255,255,.25),0 0 0 1px rgba(0,0,0,.7);
+  background:radial-gradient(circle at 50% 50%, transparent 62%, rgba(0,0,0,.38) 100%)}
+
+/* ================================================================
    THE ELITE DROPDOWN (fix round 2, Shawn's eye, 2026-12-10) —
    ONE component for every dropdown on the page (colour · graphite
    · symbol · centre · size · ball count). No native selects: a
@@ -2147,25 +2163,53 @@ document.querySelectorAll(".ebpp").forEach(function (b) {
            below overrides this, as it should. */
         out.push(orb + " .core::before{background:" + dep.conic + "}");
       }
+      /* THE MARRIAGE — THE PINK BUILD'S RING GEOMETRY (Amendments
+         1+2, Shawn, 2026-12-10 ~19:43–19:49 MST: "You lost the
+         border — it's gone. Even the checkered one we had before is
+         hidden now."). The checkered ring itself was never missing
+         from the chassis — the .orb.nb-official .rim rule carries
+         the verbatim 3-layer background (checkered repeating-conic
+         #c9ccd2/#0b0b0e + facet conic + silver conic) — but the
+         chassis seats the core at inset 5.1%, squeezing the ring
+         into a 5.1% band where the checker cannot read. The pink
+         build's seat (elite-button-20261209/proof/v8-compare.css
+         line 132: --eb8-band = 13% of the orb; line 134: the face
+         re-seated inside the band) gives the ring its width. These
+         rules restore THAT geometry on every stage/seat orb: core
+         in at 13%, the inner current hugging the core's new edge
+         (+.3, the chassis's own core->ring offset), and the groove
+         re-seated at the pink build's own seat (v8-compare.css
+         lines 164–167: inset = band×.55 = 7.15%, its border, its
+         shadows, its radial — verbatim). The ring stack itself
+         (background + facets at .35 + the 120s CCW spin, v8-compare
+         lines 139–161 = the chassis's nb-official rim rules) is
+         untouched: ONE element, ONE animation — the checkered base
+         and the silver front layer flow together in sync by
+         construction. */
+      out.push(orb + " .core{inset:13%}");
+      out.push(orb + " .ring-inner{inset:13.3%}");
+      out.push(orb + " .rim::after{inset:7.15%;border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 3px rgba(0,0,0,.9),inset 0 -1px 1px rgba(255,255,255,.25),0 0 0 1px rgba(0,0,0,.7);background:radial-gradient(circle at 50% 50%, transparent 62%, rgba(0,0,0,.38) 100%)}");
       if (ball.fill === "flow") {
         out.push(orb + " .marble{opacity:0}");
-        /* the bullet-orb flow, centre all the way out, in three
+        /* the bullet-orb flow, centre all the way out, in the
            harvested layers (adaptation: mounting only — these rules
            are scoped to the flow state instead of the donor's jewel /
            surging selectors; every value is the donor's own):
            1. INSIDE: the Hub jewel donor conic (bulletFlowGradient)
               at the donor's 10s tempo, on the core's inner-light seat.
-           2. OUTWARD: the medallion's own surging-state values,
-              verbatim from the chassis (.eb .orb.surging rules):
-              the .back rays (repeating-conic in --glow, radially
-              masked 26%->66%, seated at inset:-48% — energy seated
-              at the centre radiating past the ball's edge) come up
-              at opacity .8, scaled 1.06, rotated 26deg; the halo
-              rises to .85; the under-glow stretches scaleX(1.22).
+           2. THE BREATH OUTWARD, SOFT: the halo rises to .85 and the
+              under-glow stretches scaleX(1.22) — the medallion's own
+              surging values, verbatim from the chassis.
            3. THE EDGE: the surging tempo cuts, verbatim — the outer
-              comet ring to 7s, the inner current ring to 20s. */
+              comet ring to 7s, the inner current ring to 20s.
+           THE STARBURST IS OUT (Amendment 2, Shawn, 2026-12-10:
+           "the flow setting made it overdone" — of the .back spiky
+           rays behind the ball in his screenshot). The .back surge
+           rule seated by fix rounds 1–3 is REMOVED on his direct
+           word, which supersedes those rounds: in Flow the .back
+           stays at the chassis base (opacity 0) — no spikes, the
+           energy lives inside the ball and in its soft breath. */
         out.push(orb + " .core::before{background:" + bulletFlowGradient() + ";animation:ebSpinCW 10s linear infinite}");
-        out.push(orb + " .orb .back{opacity:.8;transform:scale(1.06) rotate(26deg);display:block}");
         out.push(orb + " .halo{opacity:.85}");
         out.push(orb + " .under{transform:scaleX(1.22)}");
         out.push(orb + " .ring-outer{animation-duration:7s}");
@@ -2210,6 +2254,28 @@ document.querySelectorAll(".ebpp").forEach(function (b) {
       out.push(btn + ".ebpp:hover," + btn + ".ebpp:focus-visible{box-shadow:0 0 0 1px rgba(0,0,0,.92),0 5px 7px rgba(0,0,0,.5),0 20px 36px rgba(0,0,0,.8),0 40px 72px rgba(0,0,0,.5),0 0 64px " + rgba(c, .8) + ",0 0 152px " + rgba(c, .55) + ",inset 0 1px 0 rgba(255,255,255,.42)}");
       out.push(btn + ".ebpp.pressing{animation:wholeForward 1.35s cubic-bezier(.16,1,.3,1) both,bbGlowF 1.35s cubic-bezier(.16,1,.3,1) both}");
       out.push(btn + ".ebpp:active{box-shadow:0 0 0 1px rgba(0,0,0,.92),0 1px 2px rgba(0,0,0,.6),0 5px 12px rgba(0,0,0,.75),0 0 36px " + rgba(c, .52) + ",0 0 84px " + rgba(c, .35) + ",inset 0 1px 0 rgba(255,255,255,.3)}");
+      /* THE PINK BUILD'S FRONT LAYER — THE EDGE LIGHT RUN, restored
+         verbatim (Amendment 2): elite-button-20261209/
+         elite-button-v101.css lines 1070–1082 (.eb10::before), with
+         its keyframes at line 1083 (@keyframes eb10RunCCW: --eb10-a
+         to −360deg) and @property --eb10-a at line 1052 — both
+         already in this page's chassis sheet. MEASURED VALUES: the
+         run travels COUNTERCLOCKWISE at 36s linear infinite, on a
+         rim band of padding var(--eb-rim) = 3px (the base seat,
+         v101.css line 34) — slow and thin, as Shawn named the pink
+         build ("it went slow around the edge… really nice"). The
+         conic carries the silver head (#f4f5f8 0deg → #a8abb4 34deg
+         → out at 84deg) and the deep-violet segment (#6d28d9 268deg,
+         #3b0f77 306deg) travelling together. In the chassis cascade
+         the eb101 bolt rule shadows this ::before on the stage
+         button (measured: eb101Bolt 4.2s wins); this dyn rule —
+         ID-scoped to the stage/seat featured button — restores the
+         run to that seat. The bottom-centre purple glow is NOT this
+         layer: it is the chassis's own .eb.eb101::after (v101.css
+         lines 1230–1240: conic centred 180deg, rgba(109,40,201,.85)
+         peak, eb101BottomPulse 5s) — measured present and untouched
+         on the stage button before and after this rule. */
+      out.push(btn + "::before{content:\"\";position:absolute;inset:0;border-radius:inherit;padding:3px;pointer-events:none;z-index:3;background:conic-gradient(from var(--eb10-a,0deg), #f4f5f8 0deg, #a8abb4 34deg, rgba(168,171,180,0) 84deg, transparent 150deg, transparent 196deg, rgba(59,15,119,0) 226deg, #6d28d9 268deg, #3b0f77 306deg, rgba(59,15,119,0) 338deg, transparent 360deg);-webkit-mask:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:eb10RunCCW 36s linear infinite;transition:filter .18s ease}");
     } else {
       for (i = 0; i < S.count; i++) {
         c = pal(S.balls[i].colour);
