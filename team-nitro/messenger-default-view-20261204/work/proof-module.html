@@ -2669,7 +2669,7 @@ function dmSeat(){
   for(var k = 0; k < pills.length; k++) pills[k].remove();
 }
 function early(){ try{ mergeTop(); }catch(e){} try{ dmSeat(); }catch(e){} }
-window.__F20B_EARLY = 'fix26-20261210T1955Z';
+window.__F20B_EARLY = 'fix27-20261210T2354Z';
 new MutationObserver(early).observe(document.documentElement, { childList:true, subtree:true });
 document.addEventListener('DOMContentLoaded', early);
 })();
@@ -6120,7 +6120,7 @@ function $$(s,r){ return [].slice.call((r||document).querySelectorAll(s)); }
        companionParts (+ companion text, back-compatible); the
        Text / Image tools switch that side between the text board
        and a chosen image (block.sideMode / block.sideImg). ═══ */
-window.__SM_FIX15='fix26-20261210T1955Z';
+window.__SM_FIX15='fix27-20261210T2354Z';
 
 function mailState(){ try{ return window.__mail ? window.__mail.state() : null; }catch(e){ return null; } }
 function kickAutosave(){ var h=document.getElementById('mailHeadline'); if(h) h.dispatchEvent(new Event('input',{bubbles:true})); }
@@ -6465,7 +6465,7 @@ function $$(s,r){ return [].slice.call((r||document).querySelectorAll(s)); }
        four arrangement boards (Thirds · Two-Thirds Left ·
        Two-Thirds Right · Full Board) carry the arrangement
        toggle, on the seated board; no other board carries one. ═══ */
-window.__SM_FIX16='fix26-20261210T1955Z';
+window.__SM_FIX16='fix27-20261210T2354Z';
 
 function mailState(){ try{ return window.__mail ? window.__mail.state() : null; }catch(e){ return null; } }
 function kickAutosave(){ var h=document.getElementById('mailHeadline'); if(h) h.dispatchEvent(new Event('input',{bubbles:true})); }
@@ -7160,7 +7160,7 @@ function $$(s,r){ return [].slice.call((r||document).querySelectorAll(s)); }
        the board, its other lines and their words are untouched.
        The house law: every board and line is removable by its
        owner. ═══ */
-window.__SM_FIX17='fix26-20261210T1955Z';
+window.__SM_FIX17='fix27-20261210T2354Z';
 
 function mailState(){ try{ return window.__mail ? window.__mail.state() : null; }catch(e){ return null; } }
 function kickAutosave(){ var h=document.getElementById('mailHeadline'); if(h) h.dispatchEvent(new Event('input',{bubbles:true})); }
@@ -7391,7 +7391,7 @@ document.addEventListener('DOMContentLoaded', function(){ setTimeout(settle17, 4
    saves are recorded in the seam registry and reported honestly. */
 (function(){
 'use strict';
-window.__SM_FIX18 = 'fix26-20261210T1955Z';
+window.__SM_FIX18 = 'fix27-20261210T2354Z';
 
 function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
 function lsGet(k){ try{ var v = localStorage.getItem(k); return v ? JSON.parse(v) : null; }catch(e){ return null; } }
@@ -7605,7 +7605,7 @@ var wrapIv = setInterval(function(){ wrapConvert(); enhanceLists(); if(++wrapTri
   setTimeout(function(){ clearInterval(iv); }, 20000);
 });
 
-window.__f18 = { version: 'fix26-20261210T1955Z', registry: readReg, enhanceLists: enhanceLists, enhanceMailList: enhanceMailList };
+window.__f18 = { version: 'fix27-20261210T2354Z', registry: readReg, enhanceLists: enhanceLists, enhanceMailList: enhanceMailList };
 })();
 
 </script>
@@ -7770,7 +7770,7 @@ window.__f18 = { version: 'fix26-20261210T1955Z', registry: readReg, enhanceList
        below that repairs exactly that malformed shape. ═══ */
 (function(){
 'use strict';
-window.__SM_FIX19 = 'fix26-20261210T1955Z';
+window.__SM_FIX19 = 'fix27-20261210T2354Z';
 function $(s, r){ return (r || document).querySelector(s); }
 function $$(s, r){ return [].slice.call((r || document).querySelectorAll(s)); }
 function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
@@ -11129,7 +11129,7 @@ new MutationObserver(function(){ boot(); }).observe(document.body||document.docu
    (8) List cards = the Hub person card adapted: centred big initial,
    name centred under it, no percentage chips, same four buttons.
    ═══════════════════════════════════════════════════════════════════ */
-window.__SM_FIX19B = 'fix26-20261210T1955Z';
+window.__SM_FIX19B = 'fix27-20261210T2354Z';
 (function(){
 'use strict';
 function $(s, r){ return (r||document).querySelector(s); }
@@ -12505,7 +12505,7 @@ setTimeout(settle, 5200); setTimeout(settle, 9000);
    board menu renders whole at 390. ═══ */
 (function(){
 'use strict';
-window.__SM_FIX20 = 'fix26-20261210T1955Z';
+window.__SM_FIX20 = 'fix27-20261210T2354Z';
 function $(s, r){ return (r || document).querySelector(s); }
 function $$(s, r){ return [].slice.call((r || document).querySelectorAll(s)); }
 function orb(color, svg){
@@ -12925,7 +12925,7 @@ settle20();
 
 </style>
 <script id="fix21-js">
-window.__MAIL_FIX21 = "fix26-20261210T1955Z";
+window.__MAIL_FIX21 = "fix27-20261210T2354Z";
 /* FIX21 — Smart Mail three mailboxes (Personal · Business · World), one
    interface, auto organizer, mail-as-feed. Seam appended after fix20.
    Data: reads the module's OWN mail stores (smartmail-saved-v1,
@@ -13192,7 +13192,7 @@ setTimeout(build, 1500); setTimeout(render, 2500);
    backstop for R2-1…R2-3 and the listing renderer. ═══ */
 (function(){
 'use strict';
-window.__SM_FIX20B = 'fix26-20261210T1955Z';
+window.__SM_FIX20B = 'fix27-20261210T2354Z';
 function $(s, r){ return (r || document).querySelector(s); }
 function $$(s, r){ return [].slice.call((r || document).querySelectorAll(s)); }
 var DKEY = 'smartmail-draft-v1', AKEY = 'f20-drafts-v1', PKEY = 'f20b-pending-draft-v1';
@@ -13638,10 +13638,10 @@ settle20b();
    waiting") · Smart Responder out of the mail menu · feed bar gains
    Collective + a + to edit · signature plus removed (edit-or-X only) ·
    the lc-mailto handoff is consumed into the composer draft.
-   Stamp: fix26-20261210T1955Z ═══ */
+   Stamp: fix27-20261210T2354Z ═══ */
 (function(){
 'use strict';
-window.__SM_FIX23 = 'fix26-20261210T1955Z';
+window.__SM_FIX23 = 'fix27-20261210T2354Z';
 function $(s, r){ return (r || document).querySelector(s); }
 function $$(s, r){ return [].slice.call((r || document).querySelectorAll(s)); }
 function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
@@ -13995,7 +13995,7 @@ setInterval(settle23, 700);
 document.addEventListener('DOMContentLoaded', function(){ settle23(); consumeMailto(); });
 setTimeout(consumeMailto, 2500);
 settle23();
-window.__f23 = { openSched: openSched23, version: 'fix26-20261210T1955Z' };
+window.__f23 = { openSched: openSched23, version: 'fix27-20261210T2354Z' };
 })();
 </script>
 
@@ -14040,10 +14040,10 @@ window.__f23 = { openSched: openSched23, version: 'fix26-20261210T1955Z' };
    composer draft, each archive row carrying its own Restore door.
    Items 4+5 live in fix24.css; item 2 is an in-place root cure in the
    fix10 stamp conversion (media blocks survive conversion whole).
-   Stamp: fix26-20261210T1955Z ═══ */
+   Stamp: fix27-20261210T2354Z ═══ */
 (function(){
 'use strict';
-window.__SM_FIX24 = 'fix26-20261210T1955Z';
+window.__SM_FIX24 = 'fix27-20261210T2354Z';
 function $(s, r){ return (r || document).querySelector(s); }
 function $$(s, r){ return [].slice.call((r || document).querySelectorAll(s)); }
 function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
@@ -14155,7 +14155,7 @@ document.addEventListener('click', function(e){
   if (ln && window.__mail.uaSetText) window.__mail.uaSetText(ln.id, ln.text || '');
   else setTimeout(function(){ location.reload(); }, 150);
 }, true);
-window.__f24 = { renderFolder: renderFolder, version: 'fix26-20261210T1955Z' };
+window.__f24 = { renderFolder: renderFolder, version: 'fix27-20261210T2354Z' };
 })();
 </script>
 
@@ -14230,10 +14230,10 @@ window.__f24 = { renderFolder: renderFolder, version: 'fix26-20261210T1955Z' };
    the foot row becomes a three-column grid at desktop, Preview a
    static item in the centre column between two equal 1fr columns.
    No node is moved and no script of this seam touches the bar.
-   Stamp: fix26-20261210T1955Z ═══ */
+   Stamp: fix27-20261210T2354Z ═══ */
 (function(){
 'use strict';
-window.__SM_FIX25 = 'fix26-20261210T1955Z';
+window.__SM_FIX25 = 'fix27-20261210T2354Z';
 var landingAt = 0, toggleAt = 0, lastFolder = '';
 /* The organizer's exposed render door is the one external re-render
    path that can repaint the feed over a fresh folder landing (the
@@ -14294,7 +14294,7 @@ document.addEventListener('click', function(e){
     });
   }
 }, false);
-window.__f25 = { version: 'fix26-20261210T1955Z' };
+window.__f25 = { version: 'fix27-20261210T2354Z' };
 })();
 </script>
 
@@ -14383,27 +14383,30 @@ window.__f25 = { version: 'fix26-20261210T1955Z' };
   38%{ transform:translateZ(160px) scale(1.035); }
   100%{ transform:translateZ(0) scale(.985); opacity:.72; }
 }
-/* the contained edge glow, breathing on the pulse's own timeline:
-   out at 38% (the push), in at 100% (the settle). Max blur 18px —
-   the glow lives ON the edge, never washed across the background. */
+/* the edge glow, breathing on the pulse's own timeline:
+   out at 38% (the push), in at 100% (the settle).
+   Glow: MEDIUM (Shawn, 2026-12-10) — resting halo ≈40–45 CSS px at 390; the contained setting between the original wash and the press-pulse round's millimetre. */
 @keyframes ebppGlow{
   0%{ box-shadow:
     0 0 0 1px rgba(0,0,0,.92),
     0 2px 4px rgba(0,0,0,.55),
     0 10px 20px rgba(0,0,0,.7),
-    0 0 12px rgba(109,40,201,.22),
+    0 0 43px rgba(109,40,201,.63),
+    0 0 101px rgba(109,40,201,.43),
     inset 0 1px 0 rgba(255,255,255,.38); }
   38%{ box-shadow:
     0 0 0 1px rgba(0,0,0,.92),
     0 3px 6px rgba(0,0,0,.55),
     0 14px 26px rgba(0,0,0,.7),
-    0 0 18px rgba(109,40,201,.5),
+    0 0 64px rgba(109,40,201,.86),
+    0 0 152px rgba(109,40,201,.60),
     inset 0 1px 0 rgba(255,255,255,.4); }
   100%{ box-shadow:
     0 0 0 1px rgba(0,0,0,.92),
     0 1px 2px rgba(0,0,0,.6),
     0 5px 12px rgba(0,0,0,.75),
-    0 0 10px rgba(109,40,201,.18),
+    0 0 36px rgba(109,40,201,.52),
+    0 0 84px rgba(109,40,201,.35),
     inset 0 1px 0 rgba(255,255,255,.3); }
 }
 /* REST — the winner's own elevation, with its glow pulled in to the
@@ -14415,7 +14418,8 @@ window.__f25 = { version: 'fix26-20261210T1955Z' };
     0 2px 4px rgba(0,0,0,.55),
     0 12px 24px rgba(0,0,0,.75),
     0 28px 52px rgba(0,0,0,.45),
-    0 0 14px rgba(109,40,201,.22),
+    0 0 50px rgba(109,40,201,.63),
+    0 0 118px rgba(109,40,201,.43),
     inset 0 1px 0 rgba(255,255,255,.38);
   transition:transform .18s ease, box-shadow .25s ease, opacity .18s ease;
 }
@@ -14425,7 +14429,8 @@ window.__f25 = { version: 'fix26-20261210T1955Z' };
     0 5px 7px rgba(0,0,0,.5),
     0 20px 36px rgba(0,0,0,.8),
     0 40px 72px rgba(0,0,0,.5),
-    0 0 18px rgba(109,40,201,.4),
+    0 0 64px rgba(109,40,201,.80),
+    0 0 152px rgba(109,40,201,.55),
     inset 0 1px 0 rgba(255,255,255,.42);
 }
 /* THE PRESS — the harvested pulse, whole and visible on every click.
@@ -14446,10 +14451,10 @@ window.__f25 = { version: 'fix26-20261210T1955Z' };
     0 0 0 1px rgba(0,0,0,.92),
     0 1px 2px rgba(0,0,0,.6),
     0 5px 12px rgba(0,0,0,.75),
-    0 0 10px rgba(109,40,201,.18),
+    0 0 36px rgba(109,40,201,.52),
+    0 0 84px rgba(109,40,201,.35),
     inset 0 1px 0 rgba(255,255,255,.3);
 }
-
 </style>
 <script id="fix26-js">
 /* ═══ FIX26 — MAKER ROUND (Group 2): (B) the Notifications panel
@@ -14464,8 +14469,8 @@ window.__f25 = { version: 'fix26-20261210T1955Z' };
    The delegated twin follows the packaged contract exactly:
    pointerdown / Space / Enter seats .pressing, the pulse's own
    animationend removes it, a press mid-pulse is ignored.
-   Stamp: fix26-20261210T1955Z ═══ */
-window.__SM_FIX26 = 'fix26-20261210T1955Z';
+   Stamp: fix27-20261210T2354Z ═══ */
+window.__SM_FIX26 = 'fix27-20261210T2354Z';
 (function(){
   var ITEMS = '#panel-cats .ml-folder, #panel-lists .lc-chip, #list-cats .lc-chip, #lists-list .lc-chip, #mail-cats .lc-chip, .lc-hmenu .mi, #lc-hmenu .mi, #f13Menu .clone-row';
   function seat(root){
@@ -14502,7 +14507,7 @@ window.__SM_FIX26 = 'fix26-20261210T1955Z';
     if (e.animationName === 'wholeForward' && e.target && e.target.classList && e.target.classList.contains('ebpp'))
       e.target.classList.remove('pressing');
   }, true);
-  window.__f26 = { version:'fix26-20261210T1955Z', seat:seat, brand:brand };
+  window.__f26 = { version:'fix27-20261210T2354Z', seat:seat, brand:brand };
 })();
 </script>
 
@@ -14530,6 +14535,224 @@ document.querySelectorAll(".ebpp").forEach(function (b) {
 });
 
 </script>
+
+<!-- FIX27 seam: D-1 floating row dismantled (headline kit inside the headline box; composer Save alone above the headline, right) · D-2 New Mail into the top bar on the date/time line + Messenger/Mail toggle flush at the very bottom (offset 0), write box/sendbar seated on it · D-3 feed tabs rebuilt as family ball-buttons (graphite ball + centre glyph, counts + edit kept) · pulse re-embedded MEDIUM per captain ruling (fix26 seam chassis/trigger replaced verbatim from the current presspulse package) -->
+<style id="fix27-css">
+/* FIX27 — the three checker-named defects (CHECKER-VERDICT-FIX26 addendum a/b/d/e/g)
+   + the captain's pulse ruling: the MEDIUM package governs (re-embedded in the
+   fix26 seam by apply_fix27.cjs, verbatim from the current presspulse files). */
+
+/* ── D-2b · the Messenger/Mail toggle is the BOTTOM-MOST element: flush at
+   the very bottom of the screen (bottom offset 0). The f20 positionToggle
+   measured the switcher's own nav as its dock and raised it 68px; that
+   inline style loses to this law. ── */
+.lc-switch.f20-bottomswitch{ bottom:0 !important; }
+/* the write box / sendbar seat ON the toggle, never below it: the faces
+   carry room at their foot so their last row rests above the switcher */
+.lc-composer{ margin-bottom:66px !important; }
+#mailApp{ padding-bottom:72px; }
+
+/* ── D-2a · New Mail lives IN the top bar, on the date/time line,
+   centred-right — never astride the composer's top border. ── */
+.lc-main .lc-dayline button#f20NewMail{
+  position:static !important; top:auto !important; right:auto !important;
+  flex:0 0 auto; margin-left:auto;
+  display:inline-flex; align-items:center; gap:9px;
+  background:linear-gradient(180deg,#121218,#0a0a0e 48%,#050607);
+  color:#fff; border:1.5px solid #07925f; border-radius:14px;
+  padding:9px 16px; font-size:17px; font-weight:600; cursor:pointer;
+  box-shadow:0 0 14px rgba(7,146,95,.5), inset 0 1px 0 rgba(255,255,255,.28), inset 0 -6px 12px rgba(0,0,0,.5);
+}
+.lc-main .lc-dayline button#f20NewMail:active{ transform:scale(.97); }
+
+/* ── D-1 · the headline board's own kit sits INSIDE the headline box:
+   mic on the right (writes live via the f19b dictation engine), its own
+   Save, its own X at the end of the box. The box is the field's own
+   wrapper (the f20b fieldwrap, or a fix27 wrap when the field stands
+   alone): the wrapper carries the field's border and background, the
+   field itself goes borderless inside it, and the kit stands in flow
+   at the box's right end. (An absolutely-positioned overlay was tried
+   first on this round: a standing seam reverts inline styles on kit
+   elements, so the seat is structural, not positional.) ── */
+.f27-headbox{ position:relative !important; display:block;
+  background:#050607; border:1.5px solid rgba(255,255,255,.35); border-radius:10px;
+  padding:0; margin-bottom:12px; box-sizing:border-box; }
+.f27-headbox #mailHeadline{ width:100%; box-sizing:border-box; border:0 !important;
+  background:transparent !important; margin:0 !important; box-shadow:none !important;
+  padding-right:190px !important; }
+.f27-headkit{ position:absolute !important; right:8px !important; bottom:9px !important;
+  margin:0 !important; z-index:30; }
+/* the mail foot row (sendbar) seats ON the toggle: its sticky foot
+   rests above the bottom-most switcher, never below it */
+.mail-sendbar.f19b-foot{ bottom:66px !important; }
+/* the composer-level Save stands ALONE just above the headline field,
+   on the RIGHT — a real family button (the f19b-save anatomy, harvested
+   values), flanked by no mic and no X. */
+.f27-saverow{ display:flex; justify-content:flex-end; margin:4px 0 6px; }
+.f27-composer-save{ --c:#d4a017; --cg:rgba(212,160,23,.55); cursor:pointer;
+  background:linear-gradient(180deg,#121218 0%,#0a0a0e 48%,#050607 100%); color:#fff;
+  border:1.5px solid var(--c); border-radius:999px; padding:8px 20px; font-size:17px;
+  letter-spacing:.05em; box-shadow:0 8px 16px rgba(0,0,0,.75),0 0 16px var(--cg), inset 0 1px 0 rgba(255,255,255,.3); }
+.f27-composer-save:active{ transform:scale(.97); }
+
+/* ── D-3 · the feed tabs carry the family anatomy: a raised graphite
+   ball with a centre glyph at the left of every tab (the module's own
+   ball construction — radial graphite body, rim in the tab's own
+   colour, white glyph as a real object), white at rest, the tab's own
+   colour lit when the tab is on. Counts and the + edit stay. ── */
+.f21-boxbtn .f27-ball{
+  flex:0 0 auto; width:30px; height:30px; border-radius:50%;
+  display:inline-grid; place-items:center; color:#fff;
+  background:radial-gradient(circle at 32% 26%, #3a3f47, #17191d 55%, #050607);
+  border:1.5px solid var(--c, rgba(240,238,248,.55));
+  box-shadow:0 6px 12px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.4), inset 0 -5px 9px rgba(0,0,0,.6);
+}
+.f21-boxbtn .f27-ball svg{ width:17px; height:17px; display:block; }
+.f21-boxbtn.on .f27-ball{ box-shadow:0 6px 12px rgba(0,0,0,.7), 0 0 16px var(--cg, rgba(255,255,255,.3)), inset 0 1px 0 rgba(255,255,255,.45), inset 0 -5px 9px rgba(0,0,0,.6); }
+
+</style>
+<script id="fix27-js">
+/* FIX27 — D-1 floating row dismantled · D-2 New Mail into the top bar +
+   toggle flush at the very bottom · D-3 feed tabs rebuilt as family
+   ball-buttons. Settle-driven, like every seam on this line: each tick
+   re-asserts the ruled seats against the seams that re-render them. */
+window.__SM_FIX27 = 'fix27-20261210T2354Z';
+(function(){
+'use strict';
+function $(s, r){ return (r||document).querySelector(s); }
+function $$(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); }
+var MIC = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
+var GLYPH = {
+  collective: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="8" cy="9" r="3"/><circle cx="16.5" cy="9" r="2.6"/><path d="M3.5 19c.7-3.2 2.4-4.8 4.5-4.8s3.8 1.6 4.5 4.8M13.5 14.6c2.3.1 4 1.6 4.7 4.4"/></svg>',
+  personal: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.8 3.4-5.6 7-5.6s6.2 1.8 7 5.6"/></svg>',
+  business: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="8" width="17" height="11" rx="2"/><path d="M9 8V6.5A2.5 2.5 0 0 1 11.5 4h1A2.5 2.5 0 0 1 15 6.5V8M3.5 13h17"/></svg>',
+  world: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.3 3.9 5.2 3.9 8.5s-1.3 6.2-3.9 8.5c-2.6-2.3-3.9-5.2-3.9-8.5s1.3-6.2 3.9-8.5"/></svg>'
+};
+function kick(hl){ if(hl) hl.dispatchEvent(new Event('input', {bubbles:true})); }
+
+/* ── D-1 ── */
+function headlineKit(){
+  var hl = document.getElementById('mailHeadline'); if(!hl || !hl.parentElement) return;
+  /* the f19b headline kit never stands: the field is pre-marked so the
+     f19b field-kit builder passes it by, and any kit it already seated
+     (stranded by the headline's moves — the floating row) is removed.
+     Kits that belong to other boxes stay: the sub-headline's onboard
+     kit, the UA frame's kit, and the line-editor kits (.f19b-linekit). */
+  hl.dataset.f19bKit = '1';
+  $$('#mailApp .f19b-kit:not(.f27-headkit):not(.f19b-linekit)').forEach(function(k){
+    if(!k.closest('.mail-subhead-onboard, .ua-frame')) k.remove();
+  });
+  /* the headline box: the field's own wrapper becomes the box; when the
+     field stands alone on the board it is wrapped first. The wrapper
+     carries the border, the field goes borderless inside it, and the
+     kit stands in flow at the box's right end.
+     The address row moves into the box above the field: the f13 seam's
+     headlineHome extracts the field to sit right after that row on
+     every settle — with the row inside the box and the field as its
+     next sibling, that law is satisfied where the field lives, and
+     the extraction stops. */
+  /* empty wraps from the field's earlier seats are removed */
+  $$('.f27-headbox').forEach(function(w){ if(!w.querySelector('#mailHeadline')) w.remove(); });
+  var board = hl.parentElement;
+  if(board.id === 'mailBoard' || board.id === 'mailBlocks' || board.tagName === 'SECTION'){
+    var wrap = document.createElement('div'); wrap.className = 'f27-headbox';
+    board.insertBefore(wrap, hl); wrap.appendChild(hl); board = wrap;
+  } else {
+    board.classList.add('f27-headbox');
+  }
+  var addr = document.querySelector('#mailBoard .lc-addressrow');
+  if(addr && addr.parentElement !== board) board.insertBefore(addr, hl);
+  if(addr && addr.nextElementSibling !== hl) board.insertBefore(hl, addr.nextSibling);
+  /* the composer-level Save: alone, just above the headline, on the right.
+     Singleton by id — the headline is re-wrapped by earlier seams, so the
+     row MOVES with it instead of multiplying. */
+  var row = document.getElementById('f27SaveRow');
+  if(!row){
+    row = document.createElement('div'); row.className = 'f27-saverow'; row.id = 'f27SaveRow';
+    var sv = document.createElement('button'); sv.type = 'button';
+    sv.className = 'f27-composer-save'; sv.textContent = 'Save';
+    sv.setAttribute('aria-label', 'Save this mail');
+    sv.addEventListener('click', function(){
+      kick(document.getElementById('mailHeadline'));
+      sv.textContent = 'Saved \u2713';
+      setTimeout(function(){ sv.textContent = 'Save'; }, 2000);
+    });
+    row.appendChild(sv);
+  }
+  if(board.parentElement && (row.parentElement !== board.parentElement || row.nextElementSibling !== board)) board.parentElement.insertBefore(row, board);
+  /* the headline's own kit, inside the headline box — singleton by id,
+     moved (never recreated) when an earlier seam re-wraps the field */
+  var kit = document.getElementById('f27HeadKit');
+  if(!kit){
+    kit = document.createElement('span'); kit.className = 'f19b-kit f27-headkit'; kit.id = 'f27HeadKit';
+    var mic = document.createElement('button'); mic.type = 'button'; mic.className = 'f19b-mic';
+    mic.setAttribute('aria-label', 'Dictate the headline — tap to start, tap again to stop'); mic.innerHTML = MIC;
+    mic.addEventListener('click', function(e){
+      e.preventDefault(); e.stopPropagation();
+      var h = document.getElementById('mailHeadline');
+      if(window.__dictate19 && h) window.__dictate19.toggle(mic, h);
+    });
+    var save = document.createElement('button'); save.type = 'button'; save.className = 'f19b-save'; save.textContent = 'Save';
+    save.setAttribute('aria-label', 'Save the headline');
+    save.addEventListener('click', function(e){
+      e.preventDefault(); e.stopPropagation();
+      kick(document.getElementById('mailHeadline'));
+      save.textContent = 'Saved \u2713';
+      setTimeout(function(){ save.textContent = 'Save'; }, 2000);
+    });
+    var x = document.createElement('button'); x.type = 'button'; x.className = 'f19b-x'; x.textContent = '\u00d7';
+    x.setAttribute('aria-label', 'Clear the headline');
+    x.addEventListener('click', function(e){
+      e.preventDefault(); e.stopPropagation();
+      var h = document.getElementById('mailHeadline');
+      if(h){ h.value = ''; kick(h); }
+    });
+    kit.appendChild(mic); kit.appendChild(save); kit.appendChild(x);
+  }
+  if(kit.parentElement !== board) board.appendChild(kit);
+  /* the kit's inline seat from the overlay attempt must not survive:
+     in flow, the box's flex row is the seat */
+  if(kit.style.left || kit.style.top){ kit.style.left = ''; kit.style.top = ''; kit.style.right = ''; }
+}
+
+/* ── D-2 ── */
+function topBarAndToggle(){
+  var day = $('.lc-dayline');
+  var nm = document.getElementById('f20NewMail');
+  if(nm && day && nm.parentElement !== day) day.appendChild(nm);
+  if(nm){
+    var mail = document.getElementById('face-mail');
+    nm.style.display = (mail && mail.classList.contains('on')) ? 'inline-flex' : 'none';
+  }
+  var sw = $('.lc-switch');
+  if(sw && sw.style.bottom !== '0px') sw.style.bottom = '0px';
+}
+
+/* ── D-3 ── */
+function feedTabs(){
+  $$('#f21Bar .f21-boxbtn').forEach(function(b){
+    var box = b.getAttribute('data-box');
+    /* keep exactly one label text node (the f23 relabel seam writes one) */
+    var texts = Array.prototype.slice.call(b.childNodes).filter(function(n){ return n.nodeType === 3 && n.textContent.trim(); });
+    if(texts.length > 1){
+      texts[0].textContent = texts[texts.length - 1].textContent;
+      texts.slice(1).forEach(function(n){ n.remove(); });
+    }
+    if(b.querySelector('.f27-ball')) return;
+    var ball = document.createElement('span'); ball.className = 'f27-ball';
+    ball.setAttribute('aria-hidden', 'true');
+    ball.innerHTML = GLYPH[box] || GLYPH.personal;
+    b.insertBefore(ball, b.firstChild);
+  });
+}
+
+function settle27(){ try{ headlineKit(); }catch(e){} try{ topBarAndToggle(); }catch(e){} try{ feedTabs(); }catch(e){} }
+setInterval(settle27, 300);
+document.addEventListener('DOMContentLoaded', function(){ setTimeout(settle27, 350); });
+settle27();
+})();
+</script>
+
 </body>
 <style id="lc-restructure-css">
 /* ═══ CONVERSATION RESTRUCTURE (Shawn, live 2026-12-07 ~20:35–20:37 MST) ═══
@@ -16691,7 +16914,7 @@ function $$(s,r){ return [].slice.call((r||document).querySelectorAll(s)); }
        piece. Cure 2 (state conversion, not resurrection) and
        Cure 3 (no fold on load; the foldbar keeps its promise). */
 
-var SM_STAMP='fix26-20261210T1955Z';
+var SM_STAMP='fix27-20261210T2354Z';
 window.__SM_BUILD_STAMP = SM_STAMP;
 var STAMP_KEY='smartmail-build-stamp-v1';
 
@@ -17615,7 +17838,7 @@ function mailState(){ try{ return window.__mail ? window.__mail.state() : null; 
    · THE JEWEL IS THE BEGINNING MARKER — composer-only
      scaffolding. It never enters the message data, so it never
      sends and never saves with the words. ═══ */
-window.__SM_FIX13='fix26-20261210T1955Z';
+window.__SM_FIX13='fix27-20261210T2354Z';
 
 /* ── THE HEADLINE'S HOME — under the recipient line, over the
    writing board. The field already lives in the board (the mail
