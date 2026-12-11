@@ -182,7 +182,7 @@ function renderEnd(){
     var personal = P.personal || ('/world/' + alias);
     var business = P.business || ('/world/' + alias + '/business');
     var space = P.space || ('/world/' + alias + '/space');
-    var urls = { Dashboard: personal + '#dashboard', Personal: personal, Business: business, Space: space, Hub: 'https://nayanet.app/' };
+    var urls = { Dashboard: personal + '#dashboard', Personal: personal, Business: business, Space: space, Hub: 'https://nayanet.app/hub' };
     if (urls[d]) window.location.href = urls[d];
   });
   var linkFace = document.getElementById('linkFace');
