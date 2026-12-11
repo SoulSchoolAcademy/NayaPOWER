@@ -7903,5 +7903,241 @@ setTimeout(syncOwnerDoor, 1500); setTimeout(syncOwnerDoor, 4000);
 new MutationObserver(syncOwnerDoor).observe(document.body, { attributes:true, attributeFilter:['class'] });
 })();
 </script>
+
+<style id="queen-seat-style">
+/* QUEEN SEAT ANATOMY (Shawn 2026-12-10 ~20:34-20:48 MST): every board layer
+   carries a seat UNDERNEATH it, in flow, never sticky. The seat holds the
+   board's own N on its side (first third / last third, balanced by layer
+   order) and, when a button is set, the real button in the same seat. All
+   parts are the build's own: the .ib-n ball, the .clone-btn-slot button,
+   the .clone-tog switch — moved or cloned, never redrawn. */
+/* the base layer is a row flex (body sole item, flex:1) — the seat must wrap
+   UNDERNEATH it: body and player take a full row, the seat takes the next */
+#screen-slide .ib-layer{flex-wrap:wrap}
+#screen-slide .ib-layer>.ib-layer-body{flex:1 1 100%;min-width:0}
+#screen-slide .ib-layer>.pc-seat{flex:1 1 100%;min-width:0}
+.queen-seat{display:flex;align-items:center;gap:16px;flex:1 1 100%;width:100%;height:auto;box-sizing:border-box;padding:14px 16px 16px;border-top:1px solid rgba(255,255,255,.14);position:relative;z-index:6}
+.queen-seat[data-side="right"]{flex-direction:row-reverse}
+.queen-seat .ib-n{position:static!important;left:auto!important;right:auto!important;bottom:auto!important;top:auto!important;transform:none!important;margin:0!important;flex:none}
+.queen-seat .ib-n:active{transform:scale(.93)!important}
+.queen-seat .clone-btn-slot{position:relative!important;flex:1 1 auto;display:flex;align-items:center;justify-content:center;margin:0!important;padding:0!important}
+.queen-seat .clone-board-btn:hover{filter:brightness(1.12)}
+</style>
+<script id="queen-seat-anatomy">
+/* ============ THE QUEEN — SEAT ANATOMY (2026-12-10 seat round) ============
+   Built only from this file's own parts:
+   - the seat's N is the layer's OWN .ib-n element, moved into the seat
+     (same node, same delegated tap behaviour: go in / step, the board's
+     normal behaviour — it carries no link of its own);
+   - the seat's button is the build's OWN .clone-btn-slot, moved by the
+     observer below from the text panel into the seat (for a board whose
+     B layer carries the audio player, the button seats in THAT layer's
+     seat — directly underneath the player; this is where board 0's
+     "Join NayaNET" lands, see the maker report, item 3);
+   - the per-block toggles added to the plus library are clones of the
+     arrangement rows' own .clone-tog switch, same markup, same words;
+   - the Smart Button page opened from a toggle-ON seating is the Queen's
+     seat copy — the same SB_PAGE the build's own seam points at, read
+     out of this file's own script text, never re-typed;
+   - Delete-last in the board's own edit menu is a DOM reorder of the
+     menu's own rows, nothing added, nothing removed;
+   - Add Audio visibility: when a new player seats, once the panel that
+     opened on top of it closes, the player is brought into view. */
+(function(){
+'use strict';
+var syncing = false, syncTimer = null;
+var queenBtnTog = { chapter:false, text:false, image:false, video:false, 'audio-block':false };
+var pendingSB = null, pendingSBAt = 0;
+var lastPcCount = -1, pendingAudioSeat = null;
+var sbOverlay2 = null;
+
+function sbPageUrl(){
+  var scripts = document.querySelectorAll('script');
+  for (var i = 0; i < scripts.length; i++){
+    var m = /SB_PAGE = '([^']+)'/.exec(scripts[i].textContent || '');
+    if (m) return m[1];
+  }
+  return null;
+}
+function openSmartButtonQueen(){
+  var url = sbPageUrl();
+  if (!url) return false;
+  if (!sbOverlay2){
+    sbOverlay2 = document.createElement('div');
+    sbOverlay2.className = 'clone-panel sb-overlay';
+    sbOverlay2.id = 'queenSbOverlay';
+    sbOverlay2.innerHTML = '<div class="clone-card"><div class="clone-row" id="queenSbBack"><span>Back to the board</span><span class="clone-state">Done</span></div><iframe id="queenSbFrame" title="Smart Button" style="width:100%;height:72vh;border:0;border-radius:14px;background:#0a0a0c"></iframe></div>';
+    sbOverlay2.hidden = true;
+    document.body.appendChild(sbOverlay2);
+    sbOverlay2.querySelector('#queenSbBack').addEventListener('click', function(){ sbOverlay2.hidden = true; });
+  }
+  var f = sbOverlay2.querySelector('#queenSbFrame');
+  if (!f.getAttribute('src')) f.setAttribute('src', url);
+  sbOverlay2.hidden = false;
+  return true;
+}
+function anyPanelVisible(){
+  var ps = document.querySelectorAll('.clone-panel');
+  for (var i = 0; i < ps.length; i++){ if (!ps[i].hidden && ps[i].id !== 'queenSbOverlay' && ps[i].offsetParent !== null) return ps[i]; }
+  return null;
+}
+function ballSrc(){
+  var img = document.querySelector('#screen-slide .ib-n img');
+  return img ? img.getAttribute('src') : null;
+}
+function makeDefaultN(){
+  var src = ballSrc(); if (!src) return null;
+  var b = document.createElement('button');
+  b.type = 'button'; b.className = 'ib-n ib-n--small queen-seat-default';
+  b.setAttribute('aria-label', 'Go in — the full presentation behind this board');
+  var im = document.createElement('img'); im.setAttribute('src', src); im.alt = 'The red N';
+  b.appendChild(im);
+  return b;
+}
+function seatForLayer(layer, idx){
+  var seat = layer.querySelector(':scope > .queen-seat');
+  if (!seat){
+    seat = document.createElement('div');
+    seat.className = 'queen-seat';
+    layer.appendChild(seat);
+  } else if (layer.lastElementChild !== seat){
+    layer.appendChild(seat); /* the seat stands last: underneath the body, underneath the player */
+  }
+  seat.setAttribute('data-side', (idx % 2 === 0) ? 'left' : 'right');
+  return seat;
+}
+function syncSeats(){
+  if (syncing) return;
+  var slide = document.querySelector('#screen-slide');
+  if (!slide) return;
+  syncing = true;
+  try {
+    var endMode = (typeof END_MODE !== 'undefined' && END_MODE);
+    var layers = Array.from(slide.querySelectorAll('.ib-layer'));
+    /* designated button layer: the one carrying the audio player, else the slot's own */
+    var slot = slide.querySelector('.clone-btn-slot');
+    var audioLayer = slide.querySelector('.ib-layer .pc-seat') ? slide.querySelector('.ib-layer .pc-seat').closest('.ib-layer') : null;
+    layers.forEach(function(layer, idx){
+      var seat = seatForLayer(layer, idx);
+      /* the layer's own N moves into the seat (End board's portal N stays where the base put it) */
+      var body = layer.querySelector(':scope > .ib-layer-body');
+      if (body && !endMode){
+        var n = body.querySelector(':scope > .ib-n');
+        if (n) seat.appendChild(n);
+      }
+      /* the real button seats here if this is the designated layer */
+      if (slot && !seat.contains(slot)){
+        var designated = audioLayer || slot.closest('.ib-layer');
+        if (designated === layer) seat.appendChild(slot);
+      }
+      /* OFF state: a seat with no N and no button gets the default N (the build's own ball) */
+      if (!endMode && !seat.querySelector('.ib-n') && !seat.querySelector('.clone-btn-slot')){
+        var dn = makeDefaultN();
+        if (dn) seat.appendChild(dn);
+      }
+      /* a seat that holds the button also holds its layer N on the side — if the
+         button arrived from another layer, this seat keeps its own N (already here) */
+    });
+    /* audio visibility: a newly seated player is remembered until it can be seen */
+    var pcs = slide.querySelectorAll('.pc-seat');
+    if (lastPcCount >= 0 && pcs.length > lastPcCount && pcs.length){
+      pendingAudioSeat = pcs[pcs.length - 1];
+    }
+    if (pcs.length) lastPcCount = pcs.length;
+    /* plus library: a toggle on every block row that lacks one */
+    document.querySelectorAll('.clone-panel [data-act]').forEach(function(row){
+      var act = row.getAttribute('data-act');
+      if (!(act in queenBtnTog)) return;
+      if (row.querySelector('.clone-tog')) return;
+      row.classList.add('has-tog');
+      var tg = document.createElement('span');
+      tg.className = 'clone-tog queen-tog';
+      tg.setAttribute('role', 'switch');
+      tg.setAttribute('aria-checked', queenBtnTog[act] ? 'true' : 'false');
+      tg.setAttribute('aria-label', 'Button on or off — on seats this board with its button, off seats it plain');
+      tg.innerHTML = '<i></i>';
+      tg.addEventListener('click', function(ev){
+        ev.stopPropagation(); ev.preventDefault();
+        queenBtnTog[act] = !queenBtnTog[act];
+        tg.setAttribute('aria-checked', queenBtnTog[act] ? 'true' : 'false');
+      });
+      row.appendChild(tg);
+      row.addEventListener('click', function(){
+        if (queenBtnTog[act]){ pendingSB = act; pendingSBAt = Date.now(); }
+      });
+    });
+    /* arrangement rows seated with ON: remember it too (base opens the button
+       editor; the seat round takes it one tap further, to the page itself) */
+    document.querySelectorAll('.clone-panel [data-act="thirds"], .clone-panel [data-act="tt-left"], .clone-panel [data-act="tt-right"], .clone-panel [data-act="full"]').forEach(function(row){
+      if (row.__queenWatched) return; row.__queenWatched = true;
+      row.addEventListener('click', function(){
+        var tg = row.querySelector('.clone-tog');
+        if (tg && tg.getAttribute('aria-checked') === 'true'){ pendingSB = row.getAttribute('data-act'); pendingSBAt = Date.now(); }
+      });
+    });
+    /* Delete last, alone, red — in the board's own edit menu */
+    document.querySelectorAll('.clone-menu').forEach(function(menu){
+      var del = menu.querySelector('[data-act="delete"]');
+      var aud = menu.querySelector('[data-act="audio"]');
+      if (del && aud && aud.compareDocumentPosition(del) & Node.DOCUMENT_POSITION_PRECEDING){
+        menu.appendChild(del); /* Delete stands after Add audio: last data row */
+      }
+    });
+    /* pending Smart Button: arrangement seating opens the base editor — take its
+       Smart Button row; other blocks open the page once panels settle */
+    if (pendingSB && Date.now() - pendingSBAt < 20000){
+      var sbRow = document.querySelector('.clone-panel [data-act="sbsmart"]');
+      if (sbRow && !anyPanelHidden(sbRow)){
+        pendingSB = null; sbRow.click();
+      } else if (!anyPanelVisible() && !(sbOverlay2 && !sbOverlay2.hidden)){
+        if (pendingAudioSeat){ bringAudioIntoView(); }
+        pendingSB = null; openSmartButtonQueen();
+      }
+    } else if (pendingSB){ pendingSB = null; }
+    /* pending audio view: once the panel on top closes, show the player */
+    if (pendingAudioSeat && !anyPanelVisible()) bringAudioIntoView();
+  } finally { syncing = false; }
+}
+function anyPanelHidden(el){
+  var p = el.closest('.clone-panel');
+  return !p || p.hidden;
+}
+function bringAudioIntoView(){
+  if (!pendingAudioSeat) return;
+  var el = pendingAudioSeat; pendingAudioSeat = null;
+  try { el.scrollIntoView({ block:'center', behavior:'smooth' }); } catch(e){ try { el.scrollIntoView(); } catch(e2){} }
+}
+function scheduleSync(){
+  if (syncTimer) return;
+  syncTimer = setTimeout(function(){ syncTimer = null; syncSeats(); }, 160);
+}
+/* The edit orb's own tap, rescued: with the slot seated, a board-level tap
+   handler in the base closes the button editor in the same tap (proven by
+   probe: the editor opens and is closed inside one dispatch; with the slot
+   momentarily in its old centre-body home the same tap opens the editor
+   and it stays open — and it stays open after the seat takes the slot
+   back). So a tap on a seated orb is re-delivered from the centre-body
+   home, through the orb's own handler, untouched in every other way. */
+document.addEventListener('click', function(ev){
+  if (ev.__queenOrb) return;
+  var t = ev.target;
+  var eo = (t && t.closest) ? t.closest('.queen-seat .clone-btn-edit') : null;
+  if (!eo) return;
+  ev.preventDefault(); ev.stopPropagation(); ev.stopImmediatePropagation();
+  var slot = eo.closest('.clone-btn-slot');
+  var host = document.querySelector('#slideTextCenter .ib-layer-body');
+  if (slot && host && slot.parentElement !== host) host.appendChild(slot);
+  var ev2 = new MouseEvent('click', { bubbles:true, cancelable:true });
+  ev2.__queenOrb = true;
+  eo.dispatchEvent(ev2);
+  scheduleSync();
+}, true);
+new MutationObserver(scheduleSync).observe(document.documentElement, { childList:true, subtree:true });
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', syncSeats); else syncSeats();
+setInterval(syncSeats, 1200);
+setTimeout(syncSeats, 2500); setTimeout(syncSeats, 5000);
+})();
+</script>
+
 </body>
 </html>
