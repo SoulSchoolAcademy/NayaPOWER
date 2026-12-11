@@ -30175,5 +30175,336 @@ header.top .powercast-topbtn .orb .halo, header.top #uhFeedBtn .orb .halo{
 body{background-image:linear-gradient(180deg, #010102 0%, #040405 54px, rgba(4,4,6,.82) 92px, transparent 148px), linear-gradient(135deg, rgba(255,255,255,.045) 0%, rgba(255,255,255,.008) 30%, transparent 54%, rgba(0,0,0,.45) 100%), repeating-linear-gradient(45deg, rgba(255,255,255,.020) 0 1px, transparent 1px 6px), repeating-linear-gradient(135deg, rgba(255,255,255,.016) 0 1px, transparent 1px 6px), repeating-linear-gradient(45deg, rgba(0,0,0,.22) 0 1px, transparent 1px 6px), repeating-linear-gradient(135deg, rgba(0,0,0,.20) 0 1px, transparent 1px 6px), radial-gradient(900px 340px at 18% -40px, rgba(255,255,255,.03), transparent 62%), linear-gradient(145deg,#222329 0%,#17181b 26%,#101114 48%,#0b0b0d 72%,#070708 88%,#040405 100%) !important;background-size:auto,auto,12px 12px,12px 12px,12px 12px,12px 12px,auto,auto !important}
 .intel-board.intel-board:not(:hover){background-image:linear-gradient(180deg, #010102 0%, #040405 54px, rgba(4,4,6,.82) 92px, transparent 148px), linear-gradient(135deg, rgba(255,255,255,.045) 0%, rgba(255,255,255,.008) 30%, transparent 54%, rgba(0,0,0,.45) 100%), repeating-linear-gradient(45deg, rgba(255,255,255,.020) 0 1px, transparent 1px 6px), repeating-linear-gradient(135deg, rgba(255,255,255,.016) 0 1px, transparent 1px 6px), repeating-linear-gradient(45deg, rgba(0,0,0,.22) 0 1px, transparent 1px 6px), repeating-linear-gradient(135deg, rgba(0,0,0,.20) 0 1px, transparent 1px 6px), radial-gradient(900px 340px at 18% -40px, rgba(255,255,255,.03), transparent 62%), linear-gradient(145deg,#222329 0%,#17181b 26%,#101114 48%,#0b0b0d 72%,#070708 88%,#040405 100%) !important;background-size:auto,auto,12px 12px,12px 12px,12px 12px,12px 12px,auto,auto !important}
 </style>
-</body>
+<!-- SBX-SIDEBAR-SEAM-START -->
+<style id="sbx-sidebar-css">
+/* SBX-SIDEBAR SEAM — restore the sidebar-button effect on the current Hub
+   candidate (staged-hub.html, 60fddb2c lineage; base of record for this
+   seam: sha 17864e73…, the candidate after the Hub lane's Wisdom Feed
+   rename seam). Shawn's ruling 2026-12-10 ~17:58–18:05 MST: the sidebar
+   buttons in his image are the right look — the effect went away on the
+   current Hub; restore it, do not invent a new one.
+   HARVEST, NOT INVENTION — every treatment below is taken from the
+   checker-proven sb-r2 seam (hub-smartbutton-alignment-20261210/
+   sb-r2-seam.css + sb-r2-seam.js; final verdict PASS, CHECKER-REPORT-R3)
+   and re-rooted to this candidate's seats. Adaptations are marked [SBX]:
+   [SBX-1] the rail rows (.rail .nav-row) are this build's WHERE YOU GO
+     sidebar, the surface in Shawn's image. They join the EFFECT seats
+     (edge-run, shimmer, hover/lit light, press, ball tempo) but NOT
+     the chassis body swap: v1 put them on the graphite chassis and
+     the rendered eye-check against Shawn's image failed it — his
+     rows are DARK-bodied with the colour at the rim, the ball and
+     the glow, and the candidate's own U6 rows are already exactly
+     that. The restoration is the effect, not a new body (his ruling:
+     use what's there). The pills DID need the chassis — their base
+     body is a light white-wash, wrong against the same image;
+   [SBX-2] F2's Deep Palette re-seats are addressed by pill ID (this
+     build seats the nine as #msgbtn…#joinbtn in .up-actions, not as
+     .hub-nine .pill.hub9); values are r2's F2 map, unchanged. The
+     pills' BALLS are not .hub-ico: this candidate's own J4 correction
+     (2026-12-03, hub-corr-20261203-css) seats a .jewel inside the
+     .hub-ico shell at runtime — the treatment follows the ball: the
+     jewels keep their J4 flow but are re-seated to the Deep Palette,
+     their #0a0812 dark stop is cured to #050607 (the sb-r2 F3 cure),
+     and they gain the missing sbBallBreathe;
+   [SBX-6] (v1, withdrawn with [SBX-3]) the sub-rows keep their U6
+     bodies like the main rows — effect layers only;
+   [SBX-3] (v1, withdrawn at the eye-check) the rows do NOT take the
+     capsule radius — Shawn's image rows are rounded rectangles, and
+     the candidate's own 16px corners already read as that image;
+     changing them was redesign, not restoration;
+   [SBX-4] the light running around the row's EDGE: the candidate's own
+     ball rim-arc crest windows generalised to the row's edge, turning
+     CCW at 60s (the sb-r2 motion anatomy: flow inside CW, edge light
+     CCW). v2 ring cut: gradient-border mask + @property angle run —
+     v1's radial mask smeared on wide rows (see the rule's own note);
+   [SBX-5] the rail balls keep the candidate's own marbleflow gradient
+     and rim arc — only their tempos are restored to the family's living
+     standard (flow 240s → 10s, the sbFlowCW tempo; rim arc 240s → 60s).
+     The balls' own glow stack (0 0 30px / 54px) is stronger than the
+     sbBallBreathe shadow, so the breathe is NOT forced onto rail balls;
+     it applies to the icon-ball seats exactly as in sb-r2.
+   NOT carried (out of this seam's scope, named not silent): sb-r2's
+   board-hover block and dropdown-chassis block; this seam puts NO rule
+   on .orb (sb-r2 F1 — the bottom-bar/lens orbs keep the base's own
+   breathing). */
+
+/* ---- colour token seats: each element keeps ITS OWN colour ---- */
+.up-act{--sb-c:var(--ac,#8e24aa)}
+.mw-mship-btn{--sb-c:var(--mc,#8e24aa)}
+.notif-seg{--sb-c:var(--nc,#8e24aa)}
+.lens-tab{--sb-c:var(--glow,#d4a017)}
+.pc-act-btn,.fc-plusitem,.bh-btn{--sb-c:var(--ac,#8e24aa)}
+.ph-connect{--sb-c:#07925f}
+.hli-s-go{--sb-c:#8e24aa}
+/* [SBX-1] the rail rows: --c is already the row's own --nav colour */
+.rail .nav-row{--sb-c:var(--c,#8e24aa)}
+
+/* [SBX-2] F2 — the nine pills' RENDERED tokens re-seated to the Deep
+   Palette (r2's F2 map, in the ICON-LIBRARY order). The pills carry
+   bright inline values (#245bff / #009e57 / #eda900 / #f04e00 / #e0001a /
+   #7d00e6 / #3f51b5 / #0e7c86 / #5e166e); a stylesheet !important custom
+   property beats the non-important inline one, so the render changes
+   and the base bytes stay untouched (the strip test still passes). */
+#msgbtn{--sb-c:#0f52ba;--ac:#0f52ba !important}
+#msgbtn .hub-ico{--ic:#0f52ba !important;--icg:rgba(15,82,186,.72) !important}
+#aboutbtn{--sb-c:#07925f;--ac:#07925f !important}
+#aboutbtn .hub-ico{--ic:#07925f !important;--icg:rgba(7,146,95,.72) !important}
+#myworldbtn{--sb-c:#d4a017;--ac:#d4a017 !important}
+#myworldbtn .hub-ico{--ic:#d4a017 !important;--icg:rgba(212,160,23,.72) !important}
+#skillsbtn{--sb-c:#c2410c;--ac:#c2410c !important}
+#skillsbtn .hub-ico{--ic:#c2410c !important;--icg:rgba(194,65,12,.72) !important}
+#connbtn{--sb-c:#c62828;--ac:#c62828 !important}
+#connbtn .hub-ico{--ic:#c62828 !important;--icg:rgba(198,40,40,.72) !important}
+#growthbtn{--sb-c:#8e24aa;--ac:#8e24aa !important}
+#growthbtn .hub-ico{--ic:#8e24aa !important;--icg:rgba(142,36,170,.72) !important}
+#sharebtn{--sb-c:#0f52ba;--ac:#0f52ba !important}
+#sharebtn .hub-ico{--ic:#0f52ba !important;--icg:rgba(15,82,186,.72) !important}
+#setbtn{--sb-c:#0e7490;--ac:#0e7490 !important}
+#setbtn .hub-ico{--ic:#0e7490 !important;--icg:rgba(14,116,144,.72) !important}
+#joinbtn{--sb-c:#8e24aa;--ac:#8e24aa !important}
+#joinbtn .hub-ico{--ic:#8e24aa !important;--icg:rgba(142,36,170,.72) !important}
+
+/* ---- keyframes (sb-r2, verbatim) ---- */
+@keyframes wholeForward{
+  0%{transform:translateZ(0) scale(1)}
+  38%{transform:translateZ(160px) scale(1.035)}
+  100%{transform:translateZ(0) scale(.985);opacity:.72}
+}
+@keyframes sbGlow{
+  0%{box-shadow:0 0 0 1px rgba(0,0,0,.92),0 2px 4px rgba(0,0,0,.55),0 10px 20px rgba(0,0,0,.7),0 0 12px color-mix(in srgb,var(--sb-c,#8e24aa) 22%,transparent),inset 0 1px 0 rgba(255,255,255,.38)}
+  38%{box-shadow:0 0 0 1px rgba(0,0,0,.92),0 3px 6px rgba(0,0,0,.55),0 14px 26px rgba(0,0,0,.7),0 0 18px color-mix(in srgb,var(--sb-c,#8e24aa) 50%,transparent),inset 0 1px 0 rgba(255,255,255,.4)}
+  100%{box-shadow:0 0 0 1px rgba(0,0,0,.92),0 1px 2px rgba(0,0,0,.6),0 5px 12px rgba(0,0,0,.75),0 0 10px color-mix(in srgb,var(--sb-c,#8e24aa) 18%,transparent),inset 0 1px 0 rgba(255,255,255,.3)}
+}
+@keyframes sbFlowCW{to{transform:rotate(360deg)}}
+@keyframes sbShimmer{0%{background-position:220% 0}100%{background-position:-120% 0}}
+@keyframes sbBallBreathe{
+  from{box-shadow:0 6px 12px rgba(0,0,0,.72),0 2px 3px rgba(0,0,0,.5),0 0 0 1px color-mix(in srgb,var(--sb-c,#8e24aa) 55%,transparent),0 0 10px color-mix(in srgb,var(--sb-c,#8e24aa) 35%,transparent)}
+  to{box-shadow:0 6px 12px rgba(0,0,0,.72),0 2px 3px rgba(0,0,0,.5),0 0 0 1px color-mix(in srgb,var(--sb-c,#8e24aa) 55%,transparent),0 0 16px color-mix(in srgb,var(--sb-c,#8e24aa) 60%,transparent)}
+}
+
+/* ---- (1) THE BODY: graphite Smart Button chassis (sb-r2 verbatim).
+   [SBX-1] the rail rows are NOT in this list — their own dark bodies
+   already match Shawn's image; they take the effect layers below. ---- */
+.up-act,.mw-mship-btn,.ph-connect,.ph-msg,.pc-act-btn,.btn,.bh-btn,.fc-plusitem,.hli-s-go,.pill.hub9{
+  position:relative;
+  background:
+    linear-gradient(168deg, rgba(255,255,255,.14) 0%, rgba(255,255,255,.04) 30%, transparent 56%),
+    linear-gradient(160deg,#2e2f36 0%,#26272d 38%,#1b1c21 68%,#121317 100%) !important;
+  box-shadow:
+    0 0 0 1px rgba(0,0,0,.92),
+    0 2px 4px rgba(0,0,0,.55),
+    0 12px 24px rgba(0,0,0,.75),
+    0 0 14px color-mix(in srgb,var(--sb-c,#8e24aa) 22%,transparent),
+    inset 0 1px 0 rgba(255,255,255,.38) !important;
+  transition:transform .18s ease, box-shadow .25s ease, opacity .18s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+/* [SBX-1] the rows keep their own bodies; the seam seats only the
+   transition the hover/press life needs */
+.rail .nav-row{
+  transition:transform .18s ease, box-shadow .25s ease, opacity .18s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+/* shimmer across the body (sb-r2; [SBX-1] rows join) */
+.up-act::before,.mw-mship-btn::before,.ph-connect::before,.ph-msg::before,.fc-plusitem::before,.rail .nav-row::before{
+  content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; z-index:0;
+  background:linear-gradient(115deg, transparent 30%, rgba(255,255,255,.10) 44%, rgba(255,255,255,.03) 52%, transparent 62%);
+  background-size:250% 100%; animation:sbShimmer 7s ease-in-out infinite;
+}
+.up-act>*,.mw-mship-btn>*,.ph-connect>*,.ph-msg>*,.fc-plusitem>*,.rail .nav-row>*{position:relative; z-index:1}
+/* [SBX-4] the light running around the row's edge, in the row's own
+   colour, CCW at 60s. v1 used the ball's radial rim mask — exact on a
+   circle, but on a wide row the ellipse mask smears the crest into a
+   coloured wedge (caught at the rendered eye-check). v2: the crest
+   windows are the ball arc's own (42–88° / 222–268°), the ring is cut
+   with the gradient-border mask (padding + mask-composite exclude —
+   a uniform 1.5px rim that follows the row's own corners exactly),
+   and the run is the conic's from-angle turning via a registered
+   @property (the element itself cannot rotate without breaking the
+   ring). Where @property is unsupported the rim light stands still —
+   the light is present either way. */
+@property --sbx-a{syntax:'<angle>'; initial-value:0deg; inherits:false}
+@keyframes sbxEdgeRun{to{--sbx-a:-360deg}}
+.rail .nav-row::after{
+  content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; z-index:2;
+  padding:1.5px;
+  background:conic-gradient(from var(--sbx-a,0deg), transparent 0deg, transparent 42deg, color-mix(in srgb,var(--sb-c,#8e24aa) 78%, #ffffff 22%) 62deg, transparent 88deg, transparent 222deg, color-mix(in srgb,var(--sb-c,#8e24aa) 78%, #ffffff 22%) 242deg, transparent 268deg, transparent 360deg);
+  -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite:exclude;
+  animation:sbxEdgeRun 60s linear infinite; opacity:.9;
+}
+
+/* hover / focus: the whole thing lifts and lights in its own colour
+   (sb-r2 verbatim; [SBX-1] rows join) */
+.up-act:hover,.up-act:focus-visible,.mw-mship-btn:hover,.mw-mship-btn:focus-visible,
+.ph-connect:hover,.ph-msg:hover,.pc-act-btn:hover,.btn:hover,.bh-btn:hover,.fc-plusitem:hover,
+.pill.hub9:hover,.pill.hub9:focus-visible,.rail .nav-row:hover,.rail .nav-row:focus-visible{
+  box-shadow:
+    0 0 0 1px rgba(0,0,0,.92),
+    0 5px 7px rgba(0,0,0,.5),
+    0 20px 36px rgba(0,0,0,.8),
+    0 0 18px color-mix(in srgb,var(--sb-c,#8e24aa) 40%,transparent),
+    inset 0 1px 0 rgba(255,255,255,.42) !important;
+}
+.rail .nav-row:hover{transform:translateY(-2px)}
+/* scroll-pass light-up (seated by the seam IntersectionObserver) */
+.up-act.sb-lit,.mw-mship-btn.sb-lit,.fc-plusitem.sb-lit,.lens-tab.sb-lit,.pill.hub9.sb-lit,.rail .nav-row.sb-lit{
+  box-shadow:
+    0 0 0 1px rgba(0,0,0,.92),
+    0 5px 7px rgba(0,0,0,.5),
+    0 16px 30px rgba(0,0,0,.75),
+    0 0 18px color-mix(in srgb,var(--sb-c,#8e24aa) 40%,transparent),
+    inset 0 1px 0 rgba(255,255,255,.42) !important;
+  transform:translateY(-2px);
+}
+/* the press: contained push out and back in (press-pulse treatment) */
+.sbp-pressing{
+  animation:wholeForward 1.35s cubic-bezier(.16,1,.3,1) both, sbGlow 1.35s cubic-bezier(.16,1,.3,1) both !important;
+}
+.up-act:active,.mw-mship-btn:active,.ph-connect:active,.ph-msg:active,.pc-act-btn:active,.btn:active,.bh-btn:active,.fc-plusitem:active,.pill.hub9:active,.rail .nav-row:active{
+  transform:scale(.985);
+}
+
+/* ---- (2) THE BALL: a REAL visible ball with metallic flow inside
+   (sb-r2 verbatim — one flow standard, top to bottom) ---- */
+.up-act .os-jewel,.mw-mship-ico,.fc-pi-ico,.pc-act-btn,.bh-icon,.board-icon{
+  --sb-c:var(--jc,var(--mc,var(--ac,#8e24aa)));
+  position:relative !important;
+  border-radius:50% !important;
+  overflow:hidden !important;
+  isolation:isolate;
+  border:2.1px solid var(--sb-c) !important;
+  background:radial-gradient(circle at 38% 30%, color-mix(in srgb,var(--sb-c) 92%, #000 0%) 0%, color-mix(in srgb,var(--sb-c) 76%, #000 24%) 46%, color-mix(in srgb,var(--sb-c) 30%, #000 70%) 100%) !important;
+  animation:sbBallBreathe 16s ease-in-out infinite alternate;
+  text-shadow:0 1px 2px rgba(0,0,0,.9) !important;
+}
+.pill.hub9 .hub-ico{--sb-c:inherit}
+.up-act .os-jewel::before,.mw-mship-ico::before,.fc-pi-ico::before,.pc-act-btn::before,.bh-icon::before,.board-icon::before{
+  content:"" !important; position:absolute !important; inset:-22% !important; z-index:0 !important; border-radius:50% !important; pointer-events:none;
+  background:conic-gradient(from 210deg, color-mix(in srgb,var(--sb-c) 58%, #000 42%), #050607 30%, color-mix(in srgb,var(--sb-c) 82%, #000 18%) 52%, #050607 74%, color-mix(in srgb,var(--sb-c) 58%, #000 42%)) !important;
+  animation:sbFlowCW 10s linear infinite !important;
+}
+.up-act .os-jewel::after,.mw-mship-ico::after,.fc-pi-ico::after,.pc-act-btn::after,.bh-icon::after,.board-icon::after{
+  content:"" !important; position:absolute !important; inset:0 !important; z-index:1 !important; border-radius:50% !important; pointer-events:none;
+  background:linear-gradient(135deg, color-mix(in srgb,var(--sb-c) 36%, transparent) 0%, transparent 48%), radial-gradient(circle at 72% 84%, rgba(0,0,0,.52) 0%, transparent 56%) !important;
+  box-shadow:inset -4px -5px 9px rgba(0,0,0,.68), inset 2px 3px 7px color-mix(in srgb,var(--sb-c) 42%, transparent) !important;
+  -webkit-mask:none !important; mask:none !important; padding:0 !important;
+}
+.up-act .os-jewel svg,.mw-mship-ico svg,.fc-pi-ico svg,.bh-icon svg,.board-icon svg{position:relative; z-index:2}
+
+/* [SBX-2] the nine pills' real balls — the J4 .jewel seats inside
+   .hub-ico. Their flow construction is already the family's (J4);
+   what they lost is the family's COLOUR (bright inline --jc), the
+   legal dark stop (theirs is #0a0812 — the sb-r2 F3 defect), and the
+   breathing. Re-seat the colour per pill (r2's F2 map), cure the
+   conic to the sb-r2 recipe (#050607 stops, sbFlowCW 10s), breathe. */
+#msgbtn .jewel{--jc:#0f52ba !important;--jcg:rgba(15,82,186,.72) !important}
+#aboutbtn .jewel{--jc:#07925f !important;--jcg:rgba(7,146,95,.72) !important}
+#myworldbtn .jewel{--jc:#d4a017 !important;--jcg:rgba(212,160,23,.72) !important}
+#skillsbtn .jewel{--jc:#c2410c !important;--jcg:rgba(194,65,12,.72) !important}
+#connbtn .jewel{--jc:#c62828 !important;--jcg:rgba(198,40,40,.72) !important}
+#growthbtn .jewel{--jc:#8e24aa !important;--jcg:rgba(142,36,170,.72) !important}
+#sharebtn .jewel{--jc:#0f52ba !important;--jcg:rgba(15,82,186,.72) !important}
+#setbtn .jewel{--jc:#0e7490 !important;--jcg:rgba(14,116,144,.72) !important}
+#joinbtn .jewel{--jc:#8e24aa !important;--jcg:rgba(142,36,170,.72) !important}
+.up-actions .jewel{--sb-c:var(--jc,#8e24aa); animation:sbBallBreathe 16s ease-in-out infinite alternate}
+.up-actions .jewel::before{
+  background:conic-gradient(from 210deg, color-mix(in srgb,var(--jc,#8e24aa) 58%, #000 42%), #050607 30%, color-mix(in srgb,var(--jc,#8e24aa) 82%, #000 18%) 52%, #050607 74%, color-mix(in srgb,var(--jc,#8e24aa) 58%, #000 42%)) !important;
+  animation:sbFlowCW 10s linear infinite !important;
+}
+
+/* [SBX-5] the rail balls: the candidate's own marbleflow + rim arc,
+   tempos restored to the family's living standard */
+.rail .nav-row .ball .marbleflow{animation-duration:10s !important}
+.rail .nav-row .ball::before{animation-duration:60s !important}
+</style>
+
+<script id="sbx-sidebar">
+window.__sbxSidebar = { seam: true, version: 'sbx-sidebar-1', errors: [], converted: 0, census: {}, lit: 0, presses: 0 };
+window.addEventListener('error', function(e){ try{ window.__sbxSidebar.errors.push(String(e.message||e.type)); }catch(x){} });
+(function(){
+  'use strict';
+  /* SBX-SIDEBAR — Smart Button press + scroll-pass aliveness for the
+     sidebar button family. Adapted from the checker-proven sb-r2 seam
+     script (hub-smartbutton-alignment-20261210/sb-r2-seam.js, verdict
+     PASS at R3): the press trigger is the press-pulse treatment trigger
+     (REPORT-PRESS-PULSE.md section 2.2) harvested in logic, generalised
+     to this candidate's sidebar seats by delegation: pointerdown (or
+     Space/Enter) seats .sbp-pressing; the class is removed by the
+     pulse's own animationend (wholeForward) — never by pointerup — so
+     a quick tap still shows the whole contained out-and-in. No
+     destination, handler or tap behaviour of any seat is touched:
+     this listener never prevents, stops or redirects anything.
+     [SBX] scope: the sidebar family only (rail rows, the nine pills,
+     membership + plus-menu seats) — sb-r2's board-hover seat is out of
+     this seam's scope and is not carried. */
+  var BTN_SEL = '.rail .nav-row,.up-act,.pill.hub9,.mw-mship-btn,.fc-plusitem,.ph-connect,.ph-msg';
+  var LIT_SEL = '.rail .nav-row,.up-act,.pill.hub9,.mw-mship-btn,.fc-plusitem,.lens-tab';
+  function fire(b){
+    if(!b || b.classList.contains('sbp-pressing')) return;
+    b.classList.add('sbp-pressing');
+    window.__sbxSidebar.presses++;
+  }
+  document.addEventListener('pointerdown', function(e){
+    var t = e.target; if(!t || !t.closest) return;
+    var b = t.closest(BTN_SEL); if(b) fire(b);
+  }, false);
+  document.addEventListener('keydown', function(e){
+    if(e.key !== ' ' && e.key !== 'Enter') return;
+    var t = e.target; if(!t || !t.closest) return;
+    var b = t.closest(BTN_SEL); if(b) fire(b);
+  }, false);
+  document.addEventListener('animationend', function(e){
+    if(e.animationName !== 'wholeForward') return;
+    var t = e.target;
+    if(t && t.classList && t.classList.contains('sbp-pressing')) t.classList.remove('sbp-pressing');
+  }, false);
+
+  /* Census + seat marker: count every converted element by its class
+     signature, so the checker can prove the conversion is whole. */
+  function seat(){
+    try{
+      var n = 0, cen = {};
+      document.querySelectorAll(BTN_SEL).forEach(function(el){
+        el.classList.add('sbp'); n++;
+        var k = (el.className && el.className.baseVal !== undefined) ? '' : String(el.className||'').trim().split(/\s+/).slice(0,2).join('.');
+        if(k) cen[k] = (cen[k]||0)+1;
+      });
+      window.__sbxSidebar.converted = n; window.__sbxSidebar.census = cen;
+    }catch(e){}
+  }
+  /* Scroll-pass aliveness: menu items light as they pass the middle
+     band of the viewport (Shawn: scrolling a menu, each item lights
+     up as you pass it). Pure class seat — no layout, no scroll
+     behaviour is changed. */
+  var io = null;
+  function observeLit(){
+    try{
+      if(!('IntersectionObserver' in window)) return;
+      if(!io){
+        io = new IntersectionObserver(function(entries){
+          entries.forEach(function(en){
+            if(en.isIntersecting){ en.target.classList.add('sb-lit'); window.__sbxSidebar.lit++; }
+            else en.target.classList.remove('sb-lit');
+          });
+        }, { rootMargin: '-38% 0px -38% 0px', threshold: 0 });
+      }
+      document.querySelectorAll(LIT_SEL + ':not([data-sbx-lit])').forEach(function(el){
+        el.setAttribute('data-sbx-lit','1'); io.observe(el);
+      });
+    }catch(e){}
+  }
+  var pending = false;
+  function soon(){ if(pending) return; pending = true; setTimeout(function(){ pending = false; seat(); observeLit(); }, 150); }
+  function boot(){
+    seat(); observeLit();
+    try{ new MutationObserver(soon).observe(document.body, { childList: true, subtree: true }); }catch(e){}
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();
+</script>
+
+<!-- SBX-SIDEBAR-SEAM-END --></body>
 </html>
