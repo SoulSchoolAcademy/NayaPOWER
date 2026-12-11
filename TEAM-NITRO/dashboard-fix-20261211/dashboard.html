@@ -37078,7 +37078,7 @@ body > #f42-pills-lane #os-ld-timepills button{
   #os-ld-nodes .os-ld-node[data-node="joins"],
   #os-ld-nodes .os-ld-node[data-node="posts"]{ margin-left:-10px; }
   body > #f42-pills-lane{ right:6px !important; }
-  body > #f42-pills-lane #os-ld-timepills button{ min-width:60px !important; padding:6px 6px !important; font-size:16px !important; }
+  body > #f42-pills-lane #os-ld-timepills button{ min-width:60px !important; padding:6px 6px !important; font-size:17px !important; }
 }
 </style>
 <script id="fix19-js">
@@ -37153,4 +37153,39 @@ body > #f42-pills-lane #os-ld-timepills button{
   setInterval(tick, 700);
 })();
 </script>
+<style id="fix20-css">
+/* ═══ FIX20 2026-12-11 — CURE ROUND (checker verdict FIX19: GOES BACK) ═══
+   Cause, named: the gauge's RENDERED bezel (r 82–89.5px at 390, 101–108px
+   at 1440) is wider than its layout box, and FIX19's phone ring transform
+   (translateX(-40px) scale(.94) on #os-ld-nodes + .82/.74 orb scales)
+   pulled the right/bottom orbs onto the bezel. The f42 var-driven
+   translate cannot cure this — its JS targets the layout radius and only
+   runs after data lands. Cure: seat each orb with a fixed translate in
+   this seam (specificity above the f42 var rule, later in the file, so
+   the var rule cannot override it; the f42 JS only writes the vars, so
+   nothing fights). Targets computed from the FIX19 checker's measured
+   centres (gauge centre 195,422.1 at 390; bezel outer 89.5): every orb's
+   DOM near-edge >= 103.8 (>= +14.3px over the bezel), orb-orb min gap
+   26.0px, pill clearance >= 24px. Phone translate values are the rendered
+   deltas divided by the container's .94 scale. Zoom stays 1; the marble /
+   checkered-rim / Deep-Palette construction is untouched. */
+@media (max-width:560px){
+  #os-constellation #os-ld-nodes .os-ld-node.os-ld-node[data-node="sales"]{translate:-56.8px -74.0px !important;}
+  #os-constellation #os-ld-nodes .os-ld-node.os-ld-node[data-node="joins"]{translate:-57.6px -56.7px !important;}
+  #os-constellation #os-ld-nodes .os-ld-node.os-ld-node[data-node="notes"]{translate:-14.4px -118.8px !important;}
+  #os-constellation #os-ld-nodes .os-ld-node.os-ld-node[data-node="invs"]{translate:28.9px 140.0px !important;}
+  #os-constellation #os-ld-nodes .os-ld-node.os-ld-node[data-node="posts"]{translate:-13.0px 94.2px !important;}
+  #os-constellation #os-ld-nodes .os-ld-node.os-ld-node[data-node="shares"]{translate:-34.3px 45.7px !important;}
+  #os-constellation #os-ld-nodes .os-ld-node.os-ld-node[data-node="comments"]{translate:-29.5px 19.1px !important;}
+  #os-constellation #os-ld-nodes .os-ld-node.os-ld-node[data-node="likes"]{translate:-12.8px -12.3px !important;}
+  #os-constellation #os-ld-nodes .os-ld-node.os-ld-node[data-node="saves"]{translate:-13.0px -12.7px !important;}
+}
+/* Desktop: Clicks (sales) was tangent to the bezel (~0.1px at 1440,
+   near-edge 108.1 vs bezel outer 108). Radial nudge out by ~8px along
+   its own ray (direction 0.174,-0.985 from the gauge centre) -> near-edge
+   ~116, a true +8px gap; no other desktop orb moves. */
+@media (min-width:561px){
+  #os-constellation #os-ld-nodes .os-ld-node.os-ld-node[data-node="sales"]{translate:1.5px -8.5px !important;}
+}
+</style>
 </body></body></html>
