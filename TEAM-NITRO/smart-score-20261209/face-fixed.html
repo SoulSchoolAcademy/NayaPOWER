@@ -9995,19 +9995,44 @@ function wave(){tt+=.025;const tgt=playing?1:.12;amp+=(tgt-amp)*.05;
      themselves. The only per-person variables in this text are numbers
      derived from the score itself, so one baked reading per band serves
      every input that lands in it. */
+  /* Each band's own voice — the long middle of the reading, in the band's
+     character: Emerging is a beginning, not a verdict; Developing has its
+     bones standing and its missing pieces specific; Advancing has a short
+     list left; Mastering holds the standard and polishes. Score and
+     standing only — never the thing scored. */
+  var BAND_VOICE = {
+    emerging:   'Emerging is the band where the climb begins, and there is real strength in starting honestly. A score in this band says the work has been measured against the full standard, perhaps for the first time, and the distance still to travel is now visible instead of hidden. That visibility is not bad news. It is the moment guessing ends and building can begin. Nothing about this band is final, and nothing about it is fixed. Scores move when the work moves, and this band exists so the first steps are clear, ordered, and possible. Stand here without discouragement. The standard has not moved away from you. It has simply been named, in full, so you know exactly what you are climbing toward, one honest step at a time, starting now, with the whole road ahead of you and every reason to walk it well.',
+    developing: 'Developing is the band where the shape of the work is already standing. The foundation is real, the direction is right, and the score is no longer asking whether you can build. It is asking how completely you will finish. A score in this band carries genuine achievement inside it, and it also carries a clear account of what is still missing. Both of those things are true at once, and holding both is what this band teaches. The missing pieces here are not mysteries. They are specific, they are named in your written report, and they can be worked in an order that wins the most ground first. Keep building on what already stands. Do not tear down what works. Add what is missing, strengthen what is thin, and watch this score turn into the proof of work already well begun.',
+    advancing:  'Advancing is the band of the nearly there. Most of the standard is standing, most of the work is done, and the score shows it. What separates this band from the top is not a rebuild and it is not a reinvention. It is a short, specific list of remaining gaps, each one named, each one closable. That is a good place to stand, and it is also a demanding one, because the closer you get to the top, the more the remaining details matter. Resist the temptation to call it finished early. The standard does not round up, and the last stretch is where careful work turns a strong score into a lasting one. Work the short list in order, check each fix as you make it, and let the score confirm what the work already knows about its own quality.',
+    mastering:  'Mastering is the band where the standard is held. A score here says the work stands at the level the standard describes, not near it, not almost, but at it. That is rare, and it is worth pausing to honour honestly, because reaching this band means the details were cared for when nobody would have noticed them being missed. Holding this band is its own discipline. Standards are not held by one strong result. They are held by returning, checking, and polishing, again and again, until holding the line becomes simply how the work is done. Stay precise here. Stay humble here. The top band is not a place to stop paying attention. It is the place where attention becomes the habit that keeps everything standing, long after the first celebration has passed and the quiet, steady work of keeping the standard carries on.'
+  };
+  /* The reading runs 300–500 words in EVERY variant (the settled standard,
+     2026-12-10 ~08:43): opening + the band's voice + the gates passage for
+     this score's branch + the climb passage + the pointer. The passages
+     are sized alike across branches, so the numeric slots — the only
+     variables — can never push a variant out of the range. */
   function bandReportText(res){
     var band = bandFor(res.score);
     var gatesDown = (res.gatesDown || []).length;
     var lines = ["You're " + band.name + '.', 'Your score is ' + fmtN(res.score) + ' out of 100. ' + BAND_OPEN[band.id]];
+    lines.push(BAND_VOICE[band.id]);
     if (res.score >= 95 && gatesDown === 0) {
-      lines.push('That meets the mark — 95 or better, with every one of the ten gates standing.');
+      lines.push('That meets the mark — 95 or better, with every one of the ten gates standing. The mark is the line the standard sets for work that is ready to stand as an example, and you have crossed it with nothing held back and nothing waived. Every gate standing matters as much as the number itself, because the gates guard the things a high total alone cannot prove. Hold this result the right way. Let it confirm the work, and then let the written report show you the few places where polish can still lift it further. A result like this is not the end of care. It is care, proven.');
+    } else if (gatesDown === 0) {
+      lines.push('Every one of the ten gates is standing — not one gate is down. That is ' + fmtN(95 - res.score) + ' points to the mark at 95, and the mark is the only distance left to close. That is a strong foundation to climb from, because the gates guard the things a total alone cannot prove, and yours are all in place. What remains between you and the mark is points, plain and clear, and points can be earned. Your written report shows where they stand, in the order that wins the most back first. Work that order steadily. Each fix moves the number, and the number will tell the truth about the work every time you score it again.');
     } else if (gatesDown === 1) {
-      lines.push('One of the ten gates is down — and one gate down sends the work back on its own, whatever the total says.');
-    } else if (gatesDown > 1) {
-      lines.push(gatesDown + ' of the ten gates are down — and one gate down sends the work back on its own, whatever the total says.');
+      lines.push('One of the ten gates is down — and one gate down sends the work back on its own, whatever the total says. Hear that the right way. A single gate down does not erase the rest of your score, and it does not describe the whole of your work. It marks the one place where the standard asks for a return, a fix, and another look. Gates guard the things a high total alone cannot prove, which is why one gate carries this much weight. Find it in your written report, give it your first attention, and make that fix before anything else. When that gate stands again, the rest of your score is free to speak for itself.');
+    } else {
+      lines.push(gatesDown + ' of the ten gates are down — and one gate down sends the work back on its own, whatever the total says. That count is information, not condemnation. Each gate down marks a place where the standard asks for a return and a fix, and every one of those places is named in your written report, in the order that matters most. Work them one at a time, first things first, and do not let the count discourage you. Gates rise the same way scores climb, by honest fixes, checked and proven. As each gate stands again, the ground under your score gets firmer, and the number you have already earned means more with every repair.');
     }
     var idx = BANDS.indexOf(band), next = BANDS[idx + 1];
-    if (next) lines.push('The next band, ' + next.name + ', starts at ' + next.min + ' — that is ' + fmtN(next.min - res.score) + ' points of climb from where you stand.');
+    if (next) {
+      lines.push('The next band, ' + next.name + ', starts at ' + next.min + ' — that is ' + fmtN(next.min - res.score) + ' points of climb from where you stand. That distance is not a wall. It is a road, and roads are walked one stretch at a time. You do not need to close all of it today. You need to close the next stretch, then the next, in the order your written report lays out. Each fix earns its points, each point moves the needle, and the needle never lies about the work behind it. Climb steadily, score again after each round of fixes, and let every new number show you how far the work has come.');
+    } else if (res.score >= 95) {
+      lines.push('You stand ' + fmtN(res.score - 95) + ' points above the mark at 95, and there is no band above this one to climb into. From here, the climb changes its shape. It is no longer about reaching the next band. It is about holding this one, deepening it, and letting the standard become the way the work is always done. Polish what your written report names, return and score again from time to time, and treat every small slip as information rather than failure. The top is not a finish line you cross once and forget. It is a standard you keep, on purpose, with attention.');
+    } else {
+      lines.push('The mark at 95 stands ' + fmtN(95 - res.score) + ' points above where you stand, and there is no band above this one to climb into. From here, the climb changes its shape. It is no longer about reaching the next band. It is about holding this one, deepening it, and letting the standard become the way the work is always done. Polish what your written report names, return and score again from time to time, and treat every small slip as information rather than failure. The top is not a finish line you cross once and forget. It is a standard you keep, on purpose, with attention.');
+    }
     lines.push('Your written report walks through every area — where the points stand, and what to do about each one. Read it, make the fixes, then score it again and watch the needle climb.');
     return { band: band, text: lines.join('\n\n') };
   }
