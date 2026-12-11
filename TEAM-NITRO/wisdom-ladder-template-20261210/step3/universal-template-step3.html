@@ -156,7 +156,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
 <link rel="icon" href="data:," />
-<title>Add a Story — The Chapter Pattern Template</title>
+<title>Add a Story — The Queen</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Jost:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
@@ -9172,7 +9172,7 @@ document.addEventListener('click', function(ev){
    {type:'naya-smart-button',label,url,centre}) the board applies it
    through bsave/renderBtns with no second editor anywhere. The listener
    below is that seam, live and waiting. */
-var SB_PAGE = 'smart-button-seat.html'; /* STEP2 (i5): this staged copy loads the staged seat copy beside it (smart-button-seat.html — the seat page + its postMessage emit); under tree-preserving staging the pair travel together. The proof-host ?file= single-file route breaks any relative seat path — the Step 1 named limitation, carried. */
+var SB_PAGE = 'https://naya-proof-host.nayapower.workers.dev/?file=TEAM-NITRO%2Fwisdom-ladder-template-20261210%2Fstep3%2Fsmart-button-seat.html&ref=wisdom-ladder-template-step3-20261210'; /* STEP2 (i5): this staged copy loads the staged seat copy beside it (smart-button-seat.html — the seat page + its postMessage emit); under tree-preserving staging the pair travel together. The proof-host ?file= single-file route breaks any relative seat path — the Step 1 named limitation, carried. CLOSING SWAP: SB_PAGE now points at the seat copy's published ?file= URL so the seam works under that route. */
 var sbOverlay = null, sbSlot = null;
 function openSmartButton(slot){
   if (slot) sbSlot = slot;
@@ -9659,7 +9659,7 @@ function openRowSmartButton(idx){
     rowOverlay.querySelector('#s2SbBack').addEventListener('click', function(){ rowOverlay.hidden = true; });
   }
   var f = rowOverlay.querySelector('#s2SbFrame');
-  if (!f.getAttribute('src')) f.setAttribute('src', 'smart-button-seat.html');
+  if (!f.getAttribute('src')) f.setAttribute('src', 'https://naya-proof-host.nayapower.workers.dev/?file=TEAM-NITRO%2Fwisdom-ladder-template-20261210%2Fstep3%2Fsmart-button-seat.html&ref=wisdom-ladder-template-step3-20261210');
   rowOverlay.hidden = false;
 }
 function capBallSize(size, n){
