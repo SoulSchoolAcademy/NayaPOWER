@@ -1523,6 +1523,33 @@
   box-shadow:0 20px 44px rgba(0,0,0,.8),0 4px 12px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.26)}
 .sb-dd-panel.up{top:auto;bottom:calc(100% + 6px)}
 .sb-dd-panel[hidden]{display:none}
+/* POPUP LAW (Shawn, 2026-12-11 ~09:31 MST): the panel's header —
+   the picker's name and its X. Sticky, so the exit never scrolls
+   away inside a long list (the symbol list runs 104 rows); the X
+   is a small graphite family button, white at rest, 32px — big
+   enough to find and tap, in the panel's own graphite language. */
+.sb-dd-head{position:sticky;top:-6px;z-index:3;display:flex;align-items:center;
+  justify-content:space-between;gap:10px;margin:-6px -6px 0;padding:9px 8px 9px 12px;
+  background:linear-gradient(165deg,#2e2f38,#191a1f 70%);
+  border-bottom:1px solid rgba(255,255,255,.16);border-radius:13px 13px 0 0}
+.sb-dd-head-t{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:15px;font-weight:600;
+  letter-spacing:.14em;color:#fff;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sb-dd-x{flex:0 0 32px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;
+  background:linear-gradient(165deg,#3a3b44,#17181d);color:#fff;cursor:pointer;
+  border:1.5px solid rgba(255,255,255,.55);
+  box-shadow:0 4px 10px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.3)}
+.sb-dd-x svg{width:16px;height:16px;display:block}
+.sb-dd-x:active{transform:scale(.94)}
+.sb-dd-x:focus-visible{outline:2px solid rgba(255,255,255,.85);outline-offset:2px}
+/* THE DOWNLOAD MENU — an anchored dropdown in the frame's header
+   row (never the Save/Default action bar): the trigger is a family
+   button, the panel opens anchored under it, right-aligned so it
+   never spills past the frame, with the same sticky X header. */
+.sb-dl-mount{margin-left:auto;margin-right:64px;flex:none}
+.sb-dl-dd{width:auto}
+.sb-dl-dd .sb-dd-btn{width:auto;padding:9px 14px}
+.sb-dl-dd .sb-dd-panel{left:auto;right:0}
+.sb-dd-sub{display:block;font-size:13.5px;font-weight:500;opacity:.72;letter-spacing:.01em}
 .sb-dd-gh{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:17px;font-weight:600;
   letter-spacing:.16em;color:#fff;opacity:.72;padding:10px 12px 4px}
 /* CONSOLIDATED FIX — OPTIONS ARE FAMILY BUTTONS (Shawn: "Why don't
@@ -1943,6 +1970,12 @@ html[data-depth="dark"] .sb-page{background:
   <div class="sb-page">
     <div class="sb-pop-x">
       <button type="button" class="bb-xbtn" id="sbClose" aria-label="Close the Smart Button page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <!-- DOWNLOAD (Shawn, 2026-12-11 ~09:08 MST): what a person
+           builds here downloads as a usable file — a transparent
+           PNG picture of the button/icon and the button's web
+           file. The menu mounts here, in the frame's header row —
+           the bottom action bar stays Save + Default only. -->
+      <div class="sb-dl-mount" id="bbDownload"></div>
     </div>
     <section class="sb-stage">
       <div id="bbStage" class="bb-stage-wrap"></div>
@@ -2814,6 +2847,10 @@ document.querySelectorAll(".ebpp").forEach(function (b) {
      format(v)->trigger word, icon(icEl, v), onChange(v)}.
      ================================================================ */
   var openDd = null;
+  var dlMenuClose = null;   /* the Download menu registers its closer
+                               here; an opening dropdown closes it, and
+                               it closes the open dropdown in return —
+                               one list open at a time, page-wide */
   function eliteSelect(mount, cfg) {
     var wrap = document.createElement("div");
     wrap.className = "sb-dd" + (cfg.iconic ? " sb-dd-iconic" : "") + (cfg.icon ? " sb-dd-hasicon" : "");
@@ -2831,6 +2868,24 @@ document.querySelectorAll(".ebpp").forEach(function (b) {
     panel.className = "sb-dd-panel"; panel.setAttribute("role", "listbox");
     panel.setAttribute("aria-label", cfg.ariaLabel); panel.tabIndex = -1; panel.hidden = true;
     wrap.appendChild(btn); wrap.appendChild(panel);
+    /* POPUP LAW (Shawn, 2026-12-11 ~09:31 MST — "when you have a pop
+       up, you need an X so it goes away"): every picker panel carries
+       a visible, working X in a header that NEVER scrolls away (the
+       header is sticky inside the panel), naming the list it closes.
+       A choice-list is a dropdown, not a popup — the panel stays
+       anchored to its trigger — and now it also has a findable exit
+       on a phone, where "tap outside" is a sliver. One cure here
+       covers every elite dropdown on the page. */
+    var ddHead = document.createElement("div"); ddHead.className = "sb-dd-head";
+    var ddHeadT = document.createElement("span"); ddHeadT.className = "sb-dd-head-t";
+    ddHeadT.textContent = cfg.ariaLabel;
+    var ddX = document.createElement("button");
+    ddX.type = "button"; ddX.className = "sb-dd-x";
+    ddX.setAttribute("aria-label", "Close the " + cfg.ariaLabel + " list");
+    ddX.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONS.close.svg + "</svg>";
+    ddX.addEventListener("click", function (e) { e.stopPropagation(); close(); btn.focus({ preventScroll: true }); });
+    ddHead.appendChild(ddHeadT); ddHead.appendChild(ddX);
+    panel.appendChild(ddHead);
     mount.appendChild(wrap);
 
     var flat = [];   /* selectable options, in list order */
@@ -2875,6 +2930,7 @@ document.querySelectorAll(".ebpp").forEach(function (b) {
     }
     function open() {
       if (openDd && openDd !== api) openDd.close();
+      if (dlMenuClose) dlMenuClose();
       isOpen = true; openDd = api;
       panel.hidden = false; wrap.classList.add("open");
       btn.setAttribute("aria-expanded", "true");
@@ -3379,6 +3435,566 @@ document.querySelectorAll(".ebpp").forEach(function (b) {
     syncControls(); renderAll();
   });
 
+  /* ================================================================
+     DOWNLOAD (Shawn, 2026-12-11 ~09:08 MST — "Put a downloadable
+     thing so you can download the button or the icon so it's
+     usable… all the Nayas and you guys can use it, or users just
+     want buttons for their sites"): what stands on the stage
+     downloads two ways, from the menu in the frame's header row —
+       · PICTURE (.png): a transparent render of the button/icon as
+         it stands, painted on a canvas FROM THE PAGE'S OWN LIVE
+         LAYERS — every layer's computed background, geometry and
+         filter is read off the real elements and repainted value
+         for value (the winner's construction, the citizen's
+         colours), glow and all, on transparency. Not a screenshot
+         and not a redraw: the same gradients, the same marble
+         texture image, the same glyph the stage itself carries.
+       · WEB FILE (.html): the seat's own snippet — the standalone
+         living button (the same file Save produces), via
+         snippetHTML() + download(), unchanged.
+     ================================================================ */
+  function splitTop(s, ch) {
+    var out = [], d = 0, cur = "";
+    for (var i = 0; i < s.length; i++) {
+      var c = s[i];
+      if (c === "(") d++; else if (c === ")") d--;
+      if (c === ch && d === 0) { out.push(cur); cur = ""; } else cur += c;
+    }
+    if (cur) out.push(cur);
+    return out;
+  }
+  function parseStops(parts) {
+    var stops = [];
+    parts.forEach(function (p) {
+      p = p.trim(); if (!p) return;
+      var m = p.match(/^(rgba?\([^)]*\)|hsla?\([^)]*\)|#[0-9a-fA-F]{3,8}|[a-zA-Z]+)\s*(.*)$/);
+      if (!m) return;
+      var col = m[1], rest = (m[2] || "").trim();
+      var poss = rest ? rest.split(/\s+/) : [];
+      function pv(t) {
+        if (t == null || t === "") return null;
+        if (t.slice(-1) === "%") return parseFloat(t) / 100;
+        if (t.slice(-3) === "deg") return parseFloat(t) / 360;
+        if (t.slice(-2) === "px") return parseFloat(t);
+        return parseFloat(t);
+      }
+      if (poss.length === 2) { stops.push({ c: col, o: pv(poss[0]) }); stops.push({ c: col, o: pv(poss[1]) }); }
+      else stops.push({ c: col, o: pv(poss[0]) });
+    });
+    if (!stops.length) return stops;
+    if (stops[0].o == null) stops[0].o = 0;
+    if (stops[stops.length - 1].o == null) stops[stops.length - 1].o = 1;
+    for (var i = 1; i < stops.length - 1; i++) {
+      if (stops[i].o != null) continue;
+      var j = i; while (stops[j].o == null) j++;
+      var a = stops[i - 1].o, b = stops[j].o, n = j - i + 1;
+      for (var k = i; k < j; k++) stops[k].o = a + (b - a) * (k - i + 1) / n;
+    }
+    return stops;
+  }
+  function gradOf(ctx, layer, bx) {
+    /* one CSS gradient layer -> a canvas gradient over box bx */
+    var open = layer.indexOf("("), close = layer.lastIndexOf(")");
+    if (open < 0 || close < 0) return null;
+    var kind = layer.slice(0, open).trim();
+    var parts = splitTop(layer.slice(open + 1, close), ",").map(function (s) { return s.trim(); });
+    var cx = bx.x + bx.w / 2, cy = bx.y + bx.h / 2;
+    if (kind === "linear-gradient" || kind === "repeating-linear-gradient") {
+      var ang = 180, first = parts[0];
+      if (/deg$/.test(first) && !/^(rgb|hsl|#)/.test(first)) { ang = parseFloat(first); parts.shift(); }
+      else if (/^to /.test(first)) {
+        var dirs = { "to top": 0, "to right": 90, "to bottom": 180, "to left": 270 };
+        ang = dirs[first] != null ? dirs[first] : 180; parts.shift();
+      }
+      var stops = parseStops(parts); if (!stops.length) return null;
+      var rad = ang * Math.PI / 180, dx = Math.sin(rad), dy = -Math.cos(rad);
+      var half = (Math.abs(bx.w * dx) + Math.abs(bx.h * dy)) / 2 || 1;
+      var g = ctx.createLinearGradient(cx - dx * half, cy - dy * half, cx + dx * half, cy + dy * half);
+      stops.forEach(function (s) { g.addColorStop(Math.max(0, Math.min(1, s.o)), s.c); });
+      return g;
+    }
+    if (kind === "radial-gradient" || kind === "repeating-radial-gradient") {
+      var pre = parts[0], stopsAt = 0, shape = "ellipse", sizeKw = "farthest-corner";
+      var px = 0.5, py = 0.5, rxE = null, ryE = null;
+      var hasPre = /^(circle|ellipse|closest|farthest)/.test(pre) || /^[\d.]+%/.test(pre) || /\sat\s/.test(pre);
+      if (hasPre) {
+        stopsAt = 1;
+        var toks = pre.split(/\s+/);
+        for (var i = 0; i < toks.length; i++) {
+          var t = toks[i];
+          if (t === "circle") shape = "circle";
+          else if (t === "ellipse") shape = "ellipse";
+          else if (/closest|farthest/.test(t)) sizeKw = t;
+          else if (t === "at") {
+            var nx = toks[i + 1], ny = toks[i + 2];
+            if (nx && nx.slice(-1) === "%") px = parseFloat(nx) / 100;
+            if (ny && ny.slice(-1) === "%") py = parseFloat(ny) / 100;
+            i += 2;
+          } else if (t.slice(-1) === "%") {
+            var v = parseFloat(t) / 100;
+            if (rxE == null) rxE = v * bx.w; else ryE = v * bx.h;
+          }
+        }
+      }
+      var stops = parseStops(parts.slice(stopsAt)); if (!stops.length) return null;
+      var ox = bx.x + px * bx.w, oy = bx.y + py * bx.h;
+      var dxl = Math.max(ox - bx.x, bx.x + bx.w - ox), dyl = Math.max(oy - bx.y, bx.y + bx.h - oy);
+      var rx, ry;
+      if (rxE != null) { rx = rxE; ry = ryE != null ? ryE : rxE; }
+      else if (shape === "circle") {
+        var rr = sizeKw === "closest-side" ? Math.min(ox - bx.x, bx.x + bx.w - ox, oy - bx.y, bx.y + bx.h - oy)
+          : Math.hypot(dxl, dyl);
+        rx = rr; ry = rr;
+      } else if (sizeKw === "closest-side") { rx = Math.min(ox - bx.x, bx.x + bx.w - ox); ry = Math.min(oy - bx.y, bx.y + bx.h - oy); }
+      else { rx = dxl * Math.SQRT2; ry = dyl * Math.SQRT2; }
+      if (rx <= 0 || ry <= 0) return null;
+      return { radial: { ox: ox, oy: oy, rx: rx, ry: ry, stops: stops } };
+    }
+    if (kind === "conic-gradient" || kind === "repeating-conic-gradient") {
+      if (!ctx.createConicGradient) return null;
+      var from = 0, firstC = parts[0];
+      var fm = firstC.match(/^from\s+(-?[\d.]+)deg$/);
+      if (fm) { from = parseFloat(fm[1]); parts.shift(); }
+      else if (/^from /.test(firstC)) { parts.shift(); }
+      var cstops = parseStops(parts); if (!cstops.length) return null;
+      return { conic: { from: from, cx: cx, cy: cy, stops: cstops, repeating: kind.indexOf("repeating") === 0 } };
+    }
+    return null;
+  }
+  function shapePath(ctx, bx, radiusStr) {
+    var p = new Path2D();
+    if (radiusStr && radiusStr.split(" ")[0] === "50%") {
+      p.ellipse(bx.x + bx.w / 2, bx.y + bx.h / 2, bx.w / 2, bx.h / 2, 0, 0, Math.PI * 2);
+      return p;
+    }
+    var r = 0;
+    if (radiusStr) { var m = radiusStr.match(/([\d.]+)px/); if (m) r = parseFloat(m[1]); }
+    r = Math.min(r, bx.w / 2, bx.h / 2);
+    if (ctx.roundRect) { p.roundRect(bx.x, bx.y, bx.w, bx.h, r); return p; }
+    p.rect(bx.x, bx.y, bx.w, bx.h); return p;
+  }
+  function fillConic(ctx, spec, bx, path, band) {
+    var stops = spec.stops, from = spec.from;
+    var g2 = ctx.createConicGradient((from - 90) * Math.PI / 180, spec.cx, spec.cy);
+    stops.forEach(function (s) { g2.addColorStop(Math.max(0, Math.min(1, s.o)), s.c); });
+    ctx.fillStyle = g2; ctx.fill(path, band ? "evenodd" : "nonzero");
+  }
+  function paintConicWedges(ctx, spec, bx, path, band) {
+    /* repeating-conic with hard stops: paint period wedges exactly */
+    var stops = spec.stops, period = stops[stops.length - 1].o;
+    if (!period || period <= 0 || period >= 1) { fillConic(ctx, spec, bx, path, band); return; }
+    var cx = spec.cx, cy = spec.cy, R = Math.hypot(bx.w, bx.h);
+    for (var t = 0; t < 1 - 1e-9; t += period) {
+      for (var i = 0; i < stops.length; i++) {
+        var a0 = t + stops[i].o, a1 = (i + 1 < stops.length) ? t + stops[i + 1].o : t + period;
+        if (a1 <= a0) continue;
+        var th0 = (spec.from + a0 * 360 - 90) * Math.PI / 180;
+        var th1 = (spec.from + Math.min(a1, 1) * 360 - 90) * Math.PI / 180;
+        var w = new Path2D();
+        w.moveTo(cx, cy);
+        w.arc(cx, cy, R, th0, th1);
+        w.closePath();
+        ctx.save();
+        ctx.clip(path, band ? "evenodd" : "nonzero");
+        ctx.fillStyle = stops[i].c;
+        ctx.fill(w);
+        ctx.restore();
+        if (a1 >= 1) break;
+      }
+    }
+  }
+  function boxOf(el, O) {
+    var r = el.getBoundingClientRect();
+    return { x: (r.left - O.x0) * O.K, y: (r.top - O.y0) * O.K, w: r.width * O.K, h: r.height * O.K };
+  }
+  function scaledFilter(f, K) {
+    if (!f || f === "none") return null;
+    return f.replace(/([\d.]+)px/g, function (m, v) { return (parseFloat(v) * K) + "px"; });
+  }
+  function paintBg(ctx, el, pseudo, O, images, bxOverride) {
+    var cs;
+    try { cs = getComputedStyle(el, pseudo || null); } catch (e) { return; }
+    var bg = cs.backgroundImage;
+    var hasBg = bg && bg !== "none";
+    var bx = bxOverride || boxOf(el, O);
+    if (bx.w <= 0 || bx.h <= 0) return;
+    var path = shapePath(ctx, bx, cs.borderRadius);
+    var band = false, padPx = 0;
+    var mc = (cs.maskComposite || cs.webkitMaskComposite || "");
+    if (mc.indexOf("exclude") >= 0 || mc.indexOf("xor") >= 0) {
+      band = true; padPx = parseFloat(cs.paddingTop) * O.K || 0;
+    }
+    var fillPath = path;
+    if (band && padPx > 0) {
+      var inner = { x: bx.x + padPx, y: bx.y + padPx, w: bx.w - 2 * padPx, h: bx.h - 2 * padPx };
+      var ip = shapePath(ctx, inner, cs.borderRadius);
+      fillPath = new Path2D(); fillPath.addPath(path); fillPath.addPath(ip);
+    }
+    ctx.save();
+    if (parseFloat(cs.opacity) < 1) ctx.globalAlpha = parseFloat(cs.opacity);
+    /* outer shadows first (the glow a button throws) */
+    var sh = cs.boxShadow;
+    if (sh && sh !== "none") {
+      splitTop(sh, ",").slice(0, 3).forEach(function (entry) {
+        var m = entry.trim().match(/^(rgba?\([^)]*\)|#[0-9a-fA-F]{3,8})\s+(-?[\d.]+)px\s+(-?[\d.]+)px\s+(-?[\d.]+)px\s+(-?[\d.]+)px(\s+inset)?/);
+        if (!m || m[6]) return;
+        ctx.save();
+        ctx.translate(100000, 0);
+        ctx.shadowColor = m[1];
+        ctx.shadowBlur = parseFloat(m[4]) * O.K;
+        ctx.shadowOffsetX = -100000 + parseFloat(m[2]) * O.K;
+        ctx.shadowOffsetY = parseFloat(m[3]) * O.K;
+        ctx.fillStyle = m[1];
+        ctx.fill(fillPath, band ? "evenodd" : "nonzero");
+        ctx.restore();
+      });
+    }
+    if (hasBg) {
+      var flt = scaledFilter(cs.filter, O.K);
+      if (flt) ctx.filter = flt;
+      ctx.save();
+      ctx.clip(fillPath, band ? "evenodd" : "nonzero");
+      var layers = splitTop(bg, ",").map(function (s) { return s.trim(); });
+      for (var li = layers.length - 1; li >= 0; li--) {
+        var layer = layers[li];
+        if (layer.indexOf("url(") === 0) {
+          var um = layer.match(/url\("?([^")]+)"?\)/);
+          var img = um && images[um[1]];
+          if (img) {
+            var iw = img.naturalWidth, ih = img.naturalHeight;
+            var sc = (cs.backgroundSize === "contain") ? Math.min(bx.w / iw, bx.h / ih) : Math.max(bx.w / iw, bx.h / ih);
+            var dw = iw * sc, dh = ih * sc;
+            var pos = (cs.backgroundPosition || "0% 0%").split(/\s+/);
+            var pxx = parseFloat(pos[0]) / 100 || 0, pyy = parseFloat(pos[1]) / 100 || 0;
+            ctx.drawImage(img, bx.x + (bx.w - dw) * pxx, bx.y + (bx.h - dh) * pyy, dw, dh);
+          }
+          continue;
+        }
+        if (layer.indexOf("repeating-linear-gradient") === 0) {
+          /* hard-stop hatch (the pill's woven lines, the rim ticks):
+             stroke the lines directly at their own spacing */
+          var innerL = layer.slice(layer.indexOf("(") + 1, layer.lastIndexOf(")"));
+          var lp = splitTop(innerL, ",").map(function (s) { return s.trim(); });
+          var lang = 180;
+          if (/deg$/.test(lp[0]) && !/^(rgb|hsl|#)/.test(lp[0])) { lang = parseFloat(lp[0]); lp.shift(); }
+          var lstops = parseStops(lp);
+          if (lstops.length >= 2) {
+            var lineCol = lstops[0].c;
+            var posArr = lp.map(function (s) { var mm = s.match(/([\d.]+)px\s*$/); return mm ? parseFloat(mm[1]) : null; });
+            var lineW = Math.max(1, ((posArr[1] != null ? posArr[1] : 1) - (posArr[0] != null ? posArr[0] : 0)) * O.K);
+            var perM = (lp.join(" ").match(/([\d.]+)px/g) || []);
+            var periodPx = perM.length ? parseFloat(perM[perM.length - 1]) * O.K : 6 * O.K;
+            var th = lang * Math.PI / 180, ux = Math.sin(th), uy = -Math.cos(th);
+            var pxn = Math.cos(th), pyn = Math.sin(th);
+            var diag = Math.hypot(bx.w, bx.h);
+            ctx.strokeStyle = lineCol; ctx.lineWidth = Math.max(1, lineW);
+            ctx.beginPath();
+            for (var d = -diag; d < diag; d += Math.max(2, periodPx)) {
+              var mx = bx.x + bx.w / 2 + pxn * d, my = bx.y + bx.h / 2 + pyn * d;
+              ctx.moveTo(mx - ux * diag, my - uy * diag);
+              ctx.lineTo(mx + ux * diag, my + uy * diag);
+            }
+            ctx.stroke();
+          }
+          continue;
+        }
+        var g = gradOf(ctx, layer, bx);
+        if (!g) continue;
+        if (g.radial) {
+          ctx.save();
+          ctx.translate(g.radial.ox, g.radial.oy);
+          ctx.scale(1, g.radial.ry / g.radial.rx);
+          var rg = ctx.createRadialGradient(0, 0, 0, 0, 0, g.radial.rx);
+          g.radial.stops.forEach(function (s) { rg.addColorStop(Math.max(0, Math.min(1, s.o)), s.c); });
+          ctx.fillStyle = rg;
+          ctx.fillRect(-g.radial.rx, -g.radial.rx, g.radial.rx * 2, g.radial.rx * 2);
+          ctx.restore();
+        } else if (g.conic) {
+          if (g.conic.repeating) paintConicWedges(ctx, g.conic, bx, fillPath, band);
+          else fillConic(ctx, g.conic, bx, fillPath, band);
+        } else {
+          ctx.fillStyle = g;
+          ctx.fill(fillPath, band ? "evenodd" : "nonzero");
+        }
+      }
+      ctx.restore();
+      ctx.filter = "none";
+    }
+    ctx.restore();
+  }
+  function paintText(ctx, el, O) {
+    var cs = getComputedStyle(el);
+    var bx = boxOf(el, O);
+    var txt = el.textContent;
+    if (!txt || !txt.trim()) return;
+    ctx.save();
+    var fsPx = parseFloat(cs.fontSize) * O.K;
+    ctx.font = cs.fontStyle + " " + cs.fontWeight + " " + fsPx + "px " + cs.fontFamily;
+    try { ctx.letterSpacing = (parseFloat(cs.letterSpacing) * O.K || 0) + "px"; } catch (e) {}
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    var fill = cs.color;
+    var bg = cs.backgroundImage;
+    if (bg && bg !== "none") {
+      var layers = splitTop(bg, ",").map(function (s) { return s.trim(); });
+      for (var i = layers.length - 1; i >= 0; i--) {
+        if (layers[i].indexOf("linear-gradient") === 0) {
+          var g = gradOf(ctx, layers[i], bx);
+          if (g && !g.radial && !g.conic) { fill = g; break; }
+        }
+      }
+    }
+    var flt = scaledFilter(cs.filter, O.K);
+    if (flt) ctx.filter = flt;
+    ctx.fillStyle = fill;
+    ctx.fillText(txt, bx.x + bx.w / 2, bx.y + bx.h / 2 + fsPx * 0.04);
+    ctx.restore();
+  }
+  function paintSvg(ctx, el, O, done) {
+    var bx = boxOf(el, O);
+    var cs = getComputedStyle(el);
+    var clone = el.cloneNode(true);
+    clone.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+    clone.setAttribute("width", Math.max(1, Math.round(bx.w)));
+    clone.setAttribute("height", Math.max(1, Math.round(bx.h)));
+    clone.setAttribute("color", cs.color);
+    var str = new XMLSerializer().serializeToString(clone);
+    var img = new Image();
+    img.onload = function () {
+      ctx.save();
+      var flt = scaledFilter(cs.filter, O.K);
+      if (flt) ctx.filter = flt;
+      ctx.drawImage(img, bx.x, bx.y, bx.w, bx.h);
+      ctx.restore();
+      done();
+    };
+    img.onerror = function () { done(); };
+    img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(str);
+  }
+  function paintEl(ctx, el, O, images, svgJobs) {
+    var cs = getComputedStyle(el);
+    if (cs.display === "none" || cs.visibility === "hidden") return;
+    if (el instanceof SVGElement) { svgJobs.push(el); return; }
+    /* background-clip:text (the glyph letters): the background
+       belongs to the TEXT only — paintText carries it; filling the
+       box would paint a slab behind the letter */
+    var clipText = (cs.backgroundClip || "").indexOf("text") >= 0
+      || (cs.webkitBackgroundClip || "").indexOf("text") >= 0;
+    if (!clipText) paintBg(ctx, el, null, O, images);
+    /* overflow:hidden clips the whole subtree — pseudos included
+       (the core's oversized rotating sheen is clipped by the core,
+       the marble layer by the core's circle) */
+    var clipped = cs.overflow === "hidden" || cs.overflowX === "hidden" || cs.overflowY === "hidden";
+    if (clipped) { ctx.save(); ctx.clip(shapePath(ctx, boxOf(el, O), cs.borderRadius)); }
+    paintPseudo(ctx, el, "::before", O, images);
+    var isLeaf = el.children.length === 0;
+    if (isLeaf && el.textContent && el.textContent.trim()) paintText(ctx, el, O);
+    var kids = el.children;
+    for (var i = 0; i < kids.length; i++) paintEl(ctx, kids[i], O, images, svgJobs);
+    paintPseudo(ctx, el, "::after", O, images);
+    if (clipped) ctx.restore();
+  }
+  /* a pseudo has its OWN box (inset + size against its element):
+     the core's sheen is a 160% box rotated over the core, its
+     gloss a 52% x 30% ellipse at 8%/7% — paint each pseudo at its
+     own resolved box, with its own transform, and when the box
+     matches the element's box, shaped by the element's radius */
+  function pseudoBox(el, pcs, O) {
+    var er = el.getBoundingClientRect();
+    /* a display:contents host has no box of its own — its
+       absolutely-positioned pseudo seats on the nearest ancestor
+       that does (the orb host's wedge seats on the wrap) */
+    var guard = 0;
+    while (er.width === 0 && er.height === 0 && el.parentElement && guard++ < 6) {
+      el = el.parentElement;
+      er = el.getBoundingClientRect();
+    }
+    function dim(v, base) {
+      if (!v || v === "auto") return null;
+      if (v.slice(-1) === "%") return parseFloat(v) / 100 * base;
+      var n = parseFloat(v); return isFinite(n) ? n : null;
+    }
+    var w = dim(pcs.width, er.width), h = dim(pcs.height, er.height);
+    var left = dim(pcs.left, er.width), right = dim(pcs.right, er.width);
+    var top = dim(pcs.top, er.height), bottom = dim(pcs.bottom, er.height);
+    if (w == null && left != null && right != null) w = er.width - left - right;
+    if (h == null && top != null && bottom != null) h = er.height - top - bottom;
+    if (w == null) w = er.width;
+    if (h == null) h = er.height;
+    var x = left != null ? er.left + left : (right != null ? er.right - right - w : er.left);
+    var y = top != null ? er.top + top : (bottom != null ? er.bottom - bottom - h : er.top);
+    return { x: (x - O.x0) * O.K, y: (y - O.y0) * O.K, w: w * O.K, h: h * O.K,
+             cssW: w, cssH: h, elW: er.width, elH: er.height };
+  }
+  function paintPseudo(ctx, el, pseudo, O, images) {
+    var pcs;
+    try { pcs = getComputedStyle(el, pseudo); } catch (e) { return; }
+    if (!pcs || pcs.display === "none" || pcs.visibility === "hidden") return;
+    if (!pcs.content || pcs.content === "none") return;
+    var bg = pcs.backgroundImage, sh = pcs.boxShadow;
+    var bgc = pcs.backgroundColor;
+    if ((!bg || bg === "none") && (!sh || sh === "none")
+        && (!bgc || bgc === "rgba(0, 0, 0, 0)")) return;
+    var pb = pseudoBox(el, pcs, O);
+    var ownRect = el.getBoundingClientRect();
+    var fullBox = ownRect.width > 0
+      && Math.abs(pb.cssW - pb.elW) < 2 && Math.abs(pb.cssH - pb.elH) < 2;
+    ctx.save();
+    if (fullBox) {
+      var ecs = getComputedStyle(el);
+      ctx.clip(shapePath(ctx, boxOf(el, O), ecs.borderRadius));
+    }
+    var tf = pcs.transform;
+    if (tf && tf.indexOf("matrix") === 0) {
+      var mm = tf.match(/matrix\(([^)]+)\)/)[1].split(",").map(function (s) { return parseFloat(s); });
+      if (mm.length === 6) {
+        var cx = pb.x + pb.w / 2, cy = pb.y + pb.h / 2;
+        ctx.translate(cx, cy);
+        ctx.transform(mm[0], mm[1], mm[2], mm[3], mm[4] * O.K, mm[5] * O.K);
+        ctx.translate(-cx, -cy);
+      }
+    }
+    paintBg(ctx, el, pseudo, O, images, pb);
+    ctx.restore();
+  }
+  function collectImageUrls(root) {
+    var urls = {};
+    (function walk(el) {
+      [null, "::before", "::after"].forEach(function (ps) {
+        try {
+          var bg = getComputedStyle(el, ps).backgroundImage;
+          var m = bg && bg.match(/url\("?([^")]+)"?\)/g);
+          if (m) m.forEach(function (u) { urls[u.replace(/^url\("?/, "").replace(/"?\)$/, "")] = true; });
+        } catch (e) {}
+      });
+      for (var i = 0; i < el.children.length; i++) walk(el.children[i]);
+    })(root);
+    return Object.keys(urls);
+  }
+  function downloadBlob(name, blob) {
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 600);
+  }
+  function stageRootEl() {
+    if (S.rect) return document.querySelector("#bbStage .bb-feat");
+    return document.querySelector("#bbStage .bb-ballrow") || document.querySelector("#bbStage .jwrap");
+  }
+  function downloadPNG() {
+    var root = stageRootEl();
+    if (!root) return Promise.resolve(false);
+    var urls = collectImageUrls(root);
+    var images = {};
+    var loads = urls.map(function (u) {
+      return new Promise(function (res) {
+        var im = new Image();
+        im.onload = function () { images[u] = im; res(); };
+        im.onerror = function () { res(); };
+        im.src = u;
+      });
+    });
+    return Promise.all(loads).then(function () {
+      var r = root.getBoundingClientRect();
+      var M = Math.max(28, Math.max(r.width, r.height) * 0.38);
+      var totalW = r.width + 2 * M, totalH = r.height + 2 * M;
+      var K = 1100 / Math.max(totalW, totalH);
+      var cv = document.createElement("canvas");
+      cv.width = Math.round(totalW * K); cv.height = Math.round(totalH * K);
+      var ctx = cv.getContext("2d");
+      var O = { x0: r.left - M, y0: r.top - M, K: K };
+      var svgJobs = [];
+      paintEl(ctx, root, O, images, svgJobs);
+      var chain = Promise.resolve();
+      svgJobs.forEach(function (svgel) {
+        chain = chain.then(function () {
+          return new Promise(function (res) { paintSvg(ctx, svgel, O, res); });
+        });
+      });
+      return chain.then(function () {
+        return new Promise(function (res) {
+          cv.toBlob(function (blob) {
+            if (!blob) { res(false); return; }
+            var slug = (S.label || "smart-button").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "smart-button";
+            downloadBlob(slug + ".png", blob);
+            res(true);
+          }, "image/png");
+        });
+      });
+    });
+  }
+  /* the menu itself — an anchored dropdown in the header row, the
+     family's own parts (sb-dd trigger + panel + the sticky X
+     header the popup law gave every picker) */
+  (function buildDownloadMenu() {
+    var mount = document.getElementById("bbDownload");
+    if (!mount) return;
+    var wrap = document.createElement("div");
+    wrap.className = "sb-dd sb-dl-dd";
+    var btn = document.createElement("button");
+    btn.type = "button"; btn.className = "sb-dd-btn";
+    btn.setAttribute("aria-haspopup", "true"); btn.setAttribute("aria-expanded", "false");
+    btn.setAttribute("aria-label", "Download this button");
+    var ic = document.createElement("span"); ic.className = "sb-dd-ic"; ic.setAttribute("aria-hidden", "true");
+    ic.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="19" height="19">' + ICONS.download.svg + "</svg>";
+    var val = document.createElement("span"); val.className = "sb-dd-val"; val.textContent = "Download";
+    var chev = document.createElement("span"); chev.className = "sb-dd-chev"; chev.setAttribute("aria-hidden", "true");
+    chev.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg>';
+    btn.appendChild(ic); btn.appendChild(val); btn.appendChild(chev);
+    var panel = document.createElement("div");
+    panel.className = "sb-dd-panel"; panel.setAttribute("role", "menu");
+    panel.setAttribute("aria-label", "Download"); panel.hidden = true;
+    var head = document.createElement("div"); head.className = "sb-dd-head";
+    var ht = document.createElement("span"); ht.className = "sb-dd-head-t"; ht.textContent = "Download";
+    var hx = document.createElement("button");
+    hx.type = "button"; hx.className = "sb-dd-x"; hx.setAttribute("aria-label", "Close the Download menu");
+    hx.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONS.close.svg + "</svg>";
+    head.appendChild(ht); head.appendChild(hx);
+    panel.appendChild(head);
+    function dlRow(act, title, sub) {
+      var row = document.createElement("div");
+      row.className = "sb-dd-opt"; row.setAttribute("role", "menuitem"); row.dataset.act = act;
+      row.style.setProperty("--oc", "rgba(255,255,255,.55)");
+      var tx = document.createElement("span");
+      tx.innerHTML = "";
+      tx.textContent = title;
+      var sb = document.createElement("span"); sb.className = "sb-dd-sub"; sb.textContent = sub;
+      var holder = document.createElement("span");
+      holder.appendChild(tx); holder.appendChild(sb);
+      row.appendChild(holder);
+      row.addEventListener("click", function () {
+        closeMenu();
+        if (act === "png") downloadPNG();
+        else {
+          var st = JSON.parse(JSON.stringify(S));
+          var slug = (st.label || "smart-button").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "smart-button";
+          download(slug + "-button.html", snippetHTML(st));
+        }
+      });
+      return row;
+    }
+    panel.appendChild(dlRow("png", "Picture (.png)", "The button as it stands — transparent, ready for any page"));
+    panel.appendChild(dlRow("html", "Web file (.html)", "The living button as code — drop it into any page"));
+    wrap.appendChild(btn); wrap.appendChild(panel);
+    mount.appendChild(wrap);
+    var isOpen = false;
+    function openMenu() {
+      if (openDd) openDd.close();
+      isOpen = true; panel.hidden = false; wrap.classList.add("open");
+      btn.setAttribute("aria-expanded", "true");
+    }
+    function closeMenu() {
+      if (!isOpen) return;
+      isOpen = false; panel.hidden = true; wrap.classList.remove("open");
+      btn.setAttribute("aria-expanded", "false");
+    }
+    dlMenuClose = closeMenu;
+    btn.addEventListener("click", function () { isOpen ? closeMenu() : openMenu(); });
+    hx.addEventListener("click", function (e) { e.stopPropagation(); closeMenu(); btn.focus({ preventScroll: true }); });
+    document.addEventListener("pointerdown", function (e) { if (isOpen && !wrap.contains(e.target)) closeMenu(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && isOpen) { closeMenu(); btn.focus({ preventScroll: true }); } });
+    window.__sbDownloadPNG = downloadPNG;
+  })();
+
   /* ---- go ---- */
   syncControls();
   renderAll();
@@ -3475,6 +4091,11 @@ document.querySelectorAll(".ebpp").forEach(function (b) {
   }
   toggle.addEventListener("click", function () { setOn(!on); });
   document.getElementById("sbClose").addEventListener("click", function () { pop.hidden = true; lockGround(false); });
+  /* POPUP LAW (Shawn, 2026-12-11 ~09:31 MST): tapping OUTSIDE the
+     frame also dismisses the page — a tap on the pop's own ground
+     (the dimmed ring around the centred frame) is the same act as
+     the X. No popup traps anyone: X, or outside, both get you out. */
+  pop.addEventListener("click", function (e) { if (e.target === pop) { pop.hidden = true; lockGround(false); } });
   document.getElementById("bbSave").addEventListener("click", function () {
     /* the builder's own Save fires first (its script runs first):
        the file downloads, the library keeps the button. Then the
