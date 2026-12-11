@@ -2669,7 +2669,7 @@ function dmSeat(){
   for(var k = 0; k < pills.length; k++) pills[k].remove();
 }
 function early(){ try{ mergeTop(); }catch(e){} try{ dmSeat(); }catch(e){} }
-window.__F20B_EARLY = 'fix27-20261210T2354Z';
+window.__F20B_EARLY = 'fix28-20261211T0156Z';
 new MutationObserver(early).observe(document.documentElement, { childList:true, subtree:true });
 document.addEventListener('DOMContentLoaded', early);
 })();
@@ -6120,7 +6120,7 @@ function $$(s,r){ return [].slice.call((r||document).querySelectorAll(s)); }
        companionParts (+ companion text, back-compatible); the
        Text / Image tools switch that side between the text board
        and a chosen image (block.sideMode / block.sideImg). ═══ */
-window.__SM_FIX15='fix27-20261210T2354Z';
+window.__SM_FIX15='fix28-20261211T0156Z';
 
 function mailState(){ try{ return window.__mail ? window.__mail.state() : null; }catch(e){ return null; } }
 function kickAutosave(){ var h=document.getElementById('mailHeadline'); if(h) h.dispatchEvent(new Event('input',{bubbles:true})); }
@@ -6465,7 +6465,7 @@ function $$(s,r){ return [].slice.call((r||document).querySelectorAll(s)); }
        four arrangement boards (Thirds · Two-Thirds Left ·
        Two-Thirds Right · Full Board) carry the arrangement
        toggle, on the seated board; no other board carries one. ═══ */
-window.__SM_FIX16='fix27-20261210T2354Z';
+window.__SM_FIX16='fix28-20261211T0156Z';
 
 function mailState(){ try{ return window.__mail ? window.__mail.state() : null; }catch(e){ return null; } }
 function kickAutosave(){ var h=document.getElementById('mailHeadline'); if(h) h.dispatchEvent(new Event('input',{bubbles:true})); }
@@ -7160,7 +7160,7 @@ function $$(s,r){ return [].slice.call((r||document).querySelectorAll(s)); }
        the board, its other lines and their words are untouched.
        The house law: every board and line is removable by its
        owner. ═══ */
-window.__SM_FIX17='fix27-20261210T2354Z';
+window.__SM_FIX17='fix28-20261211T0156Z';
 
 function mailState(){ try{ return window.__mail ? window.__mail.state() : null; }catch(e){ return null; } }
 function kickAutosave(){ var h=document.getElementById('mailHeadline'); if(h) h.dispatchEvent(new Event('input',{bubbles:true})); }
@@ -7391,7 +7391,7 @@ document.addEventListener('DOMContentLoaded', function(){ setTimeout(settle17, 4
    saves are recorded in the seam registry and reported honestly. */
 (function(){
 'use strict';
-window.__SM_FIX18 = 'fix27-20261210T2354Z';
+window.__SM_FIX18 = 'fix28-20261211T0156Z';
 
 function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
 function lsGet(k){ try{ var v = localStorage.getItem(k); return v ? JSON.parse(v) : null; }catch(e){ return null; } }
@@ -7605,7 +7605,7 @@ var wrapIv = setInterval(function(){ wrapConvert(); enhanceLists(); if(++wrapTri
   setTimeout(function(){ clearInterval(iv); }, 20000);
 });
 
-window.__f18 = { version: 'fix27-20261210T2354Z', registry: readReg, enhanceLists: enhanceLists, enhanceMailList: enhanceMailList };
+window.__f18 = { version: 'fix28-20261211T0156Z', registry: readReg, enhanceLists: enhanceLists, enhanceMailList: enhanceMailList };
 })();
 
 </script>
@@ -7770,7 +7770,7 @@ window.__f18 = { version: 'fix27-20261210T2354Z', registry: readReg, enhanceList
        below that repairs exactly that malformed shape. ═══ */
 (function(){
 'use strict';
-window.__SM_FIX19 = 'fix27-20261210T2354Z';
+window.__SM_FIX19 = 'fix28-20261211T0156Z';
 function $(s, r){ return (r || document).querySelector(s); }
 function $$(s, r){ return [].slice.call((r || document).querySelectorAll(s)); }
 function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
@@ -11129,7 +11129,7 @@ new MutationObserver(function(){ boot(); }).observe(document.body||document.docu
    (8) List cards = the Hub person card adapted: centred big initial,
    name centred under it, no percentage chips, same four buttons.
    ═══════════════════════════════════════════════════════════════════ */
-window.__SM_FIX19B = 'fix27-20261210T2354Z';
+window.__SM_FIX19B = 'fix28-20261211T0156Z';
 (function(){
 'use strict';
 function $(s, r){ return (r||document).querySelector(s); }
@@ -12505,7 +12505,7 @@ setTimeout(settle, 5200); setTimeout(settle, 9000);
    board menu renders whole at 390. ═══ */
 (function(){
 'use strict';
-window.__SM_FIX20 = 'fix27-20261210T2354Z';
+window.__SM_FIX20 = 'fix28-20261211T0156Z';
 function $(s, r){ return (r || document).querySelector(s); }
 function $$(s, r){ return [].slice.call((r || document).querySelectorAll(s)); }
 function orb(color, svg){
@@ -12925,7 +12925,7 @@ settle20();
 
 </style>
 <script id="fix21-js">
-window.__MAIL_FIX21 = "fix27-20261210T2354Z";
+window.__MAIL_FIX21 = "fix28-20261211T0156Z";
 /* FIX21 — Smart Mail three mailboxes (Personal · Business · World), one
    interface, auto organizer, mail-as-feed. Seam appended after fix20.
    Data: reads the module's OWN mail stores (smartmail-saved-v1,
@@ -12984,8 +12984,8 @@ function gather(){
   var out = [];
   function take(key, kind){
     var v = store(key); if (!v) return;
-    var arr = Array.isArray(v) ? v : Object.keys(v).map(function(k){ var r = v[k]; if (r && typeof r === 'object') r._id = r._id || k; return r; });
-    arr.forEach(function(r){ if (r && typeof r === 'object') { r._src = kind; out.push(r); } });
+    var arr = Array.isArray(v) ? v : [].concat.apply([], Object.keys(v).map(function(k){ var r = v[k]; if (Array.isArray(r)) return r; if (r && typeof r === 'object') { r._id = r._id || k; return [r]; } return []; }));
+    arr.forEach(function(r){ if (r && typeof r === 'object' && !Array.isArray(r)) { r._src = kind; out.push(r); } });
   }
   take('smartmail-inbox-v1', 'Inbox');
   take('smartmail-saved-v1', 'Saved');
@@ -13192,7 +13192,7 @@ setTimeout(build, 1500); setTimeout(render, 2500);
    backstop for R2-1…R2-3 and the listing renderer. ═══ */
 (function(){
 'use strict';
-window.__SM_FIX20B = 'fix27-20261210T2354Z';
+window.__SM_FIX20B = 'fix28-20261211T0156Z';
 function $(s, r){ return (r || document).querySelector(s); }
 function $$(s, r){ return [].slice.call((r || document).querySelectorAll(s)); }
 var DKEY = 'smartmail-draft-v1', AKEY = 'f20-drafts-v1', PKEY = 'f20b-pending-draft-v1';
@@ -13503,6 +13503,7 @@ function trueCounts(){
   function take(key){
     var v = null; try{ v = JSON.parse(localStorage.getItem(key) || 'null'); }catch(e){}
     if(Array.isArray(v)) v.forEach(function(r){ if(r && typeof r === 'object' && !Array.isArray(r)) classify(r); });
+    else if(v && typeof v === 'object') Object.keys(v).forEach(function(k){ if(Array.isArray(v[k])) v[k].forEach(function(r){ if(r && typeof r === 'object' && !Array.isArray(r)) classify(r); }); });
   }
   take('smartmail-inbox-v1'); take('smartmail-saved-v1'); take('smartmail-timed-v1');
   var f = null; try{ f = JSON.parse(localStorage.getItem('smartmail-folders-v1') || 'null'); }catch(e){}
@@ -13638,10 +13639,10 @@ settle20b();
    waiting") · Smart Responder out of the mail menu · feed bar gains
    Collective + a + to edit · signature plus removed (edit-or-X only) ·
    the lc-mailto handoff is consumed into the composer draft.
-   Stamp: fix27-20261210T2354Z ═══ */
+   Stamp: fix28-20261211T0156Z ═══ */
 (function(){
 'use strict';
-window.__SM_FIX23 = 'fix27-20261210T2354Z';
+window.__SM_FIX23 = 'fix28-20261211T0156Z';
 function $(s, r){ return (r || document).querySelector(s); }
 function $$(s, r){ return [].slice.call((r || document).querySelectorAll(s)); }
 function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
@@ -13995,7 +13996,7 @@ setInterval(settle23, 700);
 document.addEventListener('DOMContentLoaded', function(){ settle23(); consumeMailto(); });
 setTimeout(consumeMailto, 2500);
 settle23();
-window.__f23 = { openSched: openSched23, version: 'fix27-20261210T2354Z' };
+window.__f23 = { openSched: openSched23, version: 'fix28-20261211T0156Z' };
 })();
 </script>
 
@@ -14040,10 +14041,10 @@ window.__f23 = { openSched: openSched23, version: 'fix27-20261210T2354Z' };
    composer draft, each archive row carrying its own Restore door.
    Items 4+5 live in fix24.css; item 2 is an in-place root cure in the
    fix10 stamp conversion (media blocks survive conversion whole).
-   Stamp: fix27-20261210T2354Z ═══ */
+   Stamp: fix28-20261211T0156Z ═══ */
 (function(){
 'use strict';
-window.__SM_FIX24 = 'fix27-20261210T2354Z';
+window.__SM_FIX24 = 'fix28-20261211T0156Z';
 function $(s, r){ return (r || document).querySelector(s); }
 function $$(s, r){ return [].slice.call((r || document).querySelectorAll(s)); }
 function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
@@ -14155,7 +14156,7 @@ document.addEventListener('click', function(e){
   if (ln && window.__mail.uaSetText) window.__mail.uaSetText(ln.id, ln.text || '');
   else setTimeout(function(){ location.reload(); }, 150);
 }, true);
-window.__f24 = { renderFolder: renderFolder, version: 'fix27-20261210T2354Z' };
+window.__f24 = { renderFolder: renderFolder, version: 'fix28-20261211T0156Z' };
 })();
 </script>
 
@@ -14230,10 +14231,10 @@ window.__f24 = { renderFolder: renderFolder, version: 'fix27-20261210T2354Z' };
    the foot row becomes a three-column grid at desktop, Preview a
    static item in the centre column between two equal 1fr columns.
    No node is moved and no script of this seam touches the bar.
-   Stamp: fix27-20261210T2354Z ═══ */
+   Stamp: fix28-20261211T0156Z ═══ */
 (function(){
 'use strict';
-window.__SM_FIX25 = 'fix27-20261210T2354Z';
+window.__SM_FIX25 = 'fix28-20261211T0156Z';
 var landingAt = 0, toggleAt = 0, lastFolder = '';
 /* The organizer's exposed render door is the one external re-render
    path that can repaint the feed over a fresh folder landing (the
@@ -14294,7 +14295,7 @@ document.addEventListener('click', function(e){
     });
   }
 }, false);
-window.__f25 = { version: 'fix27-20261210T2354Z' };
+window.__f25 = { version: 'fix28-20261211T0156Z' };
 })();
 </script>
 
@@ -14469,10 +14470,10 @@ window.__f25 = { version: 'fix27-20261210T2354Z' };
    The delegated twin follows the packaged contract exactly:
    pointerdown / Space / Enter seats .pressing, the pulse's own
    animationend removes it, a press mid-pulse is ignored.
-   Stamp: fix27-20261210T2354Z ═══ */
-window.__SM_FIX26 = 'fix27-20261210T2354Z';
+   Stamp: fix28-20261211T0156Z ═══ */
+window.__SM_FIX26 = 'fix28-20261211T0156Z';
 (function(){
-  var ITEMS = '#panel-cats .ml-folder, #panel-lists .lc-chip, #list-cats .lc-chip, #lists-list .lc-chip, #mail-cats .lc-chip, .lc-hmenu .mi, #lc-hmenu .mi, #f13Menu .clone-row';
+  var ITEMS = '#panel-cats .ml-folder, #panel-lists .lc-chip, #list-cats .lc-chip, #lists-list .lc-chip, #mail-cats .lc-chip, .lc-hmenu .mi, #lc-hmenu .mi, #f13Menu .clone-row, #lc-hmenu .clone-row';
   function seat(root){
     (root || document).querySelectorAll(ITEMS).forEach(function(el){ el.classList.add('ebpp'); });
   }
@@ -14507,7 +14508,7 @@ window.__SM_FIX26 = 'fix27-20261210T2354Z';
     if (e.animationName === 'wholeForward' && e.target && e.target.classList && e.target.classList.contains('ebpp'))
       e.target.classList.remove('pressing');
   }, true);
-  window.__f26 = { version:'fix27-20261210T2354Z', seat:seat, brand:brand };
+  window.__f26 = { version:'fix28-20261211T0156Z', seat:seat, brand:brand };
 })();
 </script>
 
@@ -14616,7 +14617,7 @@ document.querySelectorAll(".ebpp").forEach(function (b) {
    toggle flush at the very bottom · D-3 feed tabs rebuilt as family
    ball-buttons. Settle-driven, like every seam on this line: each tick
    re-asserts the ruled seats against the seams that re-render them. */
-window.__SM_FIX27 = 'fix27-20261210T2354Z';
+window.__SM_FIX27 = 'fix28-20261211T0156Z';
 (function(){
 'use strict';
 function $(s, r){ return (r||document).querySelector(s); }
@@ -16914,7 +16915,7 @@ function $$(s,r){ return [].slice.call((r||document).querySelectorAll(s)); }
        piece. Cure 2 (state conversion, not resurrection) and
        Cure 3 (no fold on load; the foldbar keeps its promise). */
 
-var SM_STAMP='fix27-20261210T2354Z';
+var SM_STAMP='fix28-20261211T0156Z';
 window.__SM_BUILD_STAMP = SM_STAMP;
 var STAMP_KEY='smartmail-build-stamp-v1';
 
@@ -16951,7 +16952,7 @@ function convertLegacyDraft(){
   d.blocks.forEach(function(b){
     if(!b) return;
     if(b.type==='line' || b.type==='headline' || b.type==='subhead' || b.type==='text'){
-      if(b.type==='text'){ complex=true; if((b.h||'').trim()) parts.push(b.h.trim()); }
+      if(b.type==='text'){ complex=true; var bh28=(b.h||b.headline||''); if(String(bh28).trim()) parts.push(String(bh28).trim()); }
       var t=plainOf(b); if(t) parts.push(t);
     } else if(b.type==='chapter'){
       complex=true;
@@ -17838,7 +17839,7 @@ function mailState(){ try{ return window.__mail ? window.__mail.state() : null; 
    · THE JEWEL IS THE BEGINNING MARKER — composer-only
      scaffolding. It never enters the message data, so it never
      sends and never saves with the words. ═══ */
-window.__SM_FIX13='fix27-20261210T2354Z';
+window.__SM_FIX13='fix28-20261211T0156Z';
 
 /* ── THE HEADLINE'S HOME — under the recipient line, over the
    writing board. The field already lives in the board (the mail
@@ -18174,4 +18175,201 @@ setInterval(settle13, 300);
 document.addEventListener('DOMContentLoaded', function(){ setTimeout(settle13, 350); });
 })();
 
+</script>
+
+<style id="fix28-css">
+/* ═══ FIX28 CSS ═══
+   (1a) THE PICTURE BOARD STANDS. fix12's purge-era guard
+   (#mailApp #mailBlocks .mail-media{display:none!important}) was
+   written for the deleted apparatus and sweeps the REAL picture
+   board with it: the board renders 0x0 and its picture never
+   shows. Exempt .mail-media only — every other guarded class
+   stays guarded, exactly as fix12 left it. */
+#mailApp #mailBlocks .mail-media{display:block!important}
+/* (6) the body board's own kit stands at the foot of the board */
+#f28BodyKit{margin:10px 2px 2px;display:flex;gap:8px;justify-content:flex-end;align-items:center}
+</style>
+<script id="fix28-js">
+/* ═══ FIX28 — MAKER ROUND (the mail round's final cure pass).
+   (1b) Replace picture routes to the same upload door image-insert
+   uses (__mailOpenUA('image')) with the media block as the target:
+   the bridge seats the new picture at the old one's index and this
+   seam's settle swap removes the old block — src changed, position
+   kept. (2) New Mail: the live state is persisted BEFORE fix20's
+   handler archives the store copy (the archive can never lose the
+   last typed words to autosave lag), and after the handler's
+   reload the citizen lands back on the mail face's blank composer
+   instead of the Messenger room. (3) Preview guard: a legacy block
+   carrying its headline in b.headline is normalized to b.h at
+   Preview-open, so the headline renders on every restore path.
+   (5) the settle keeps the ebpp seat on late-built rows through
+   the treatment's own door (__f26.seat). (6) the body board's own
+   Save + X kit, in the headline kit's pattern (.f19b-kit anatomy),
+   seated at the foot of #mailBoard. Stamp: fix28-20261211T0156Z ═══ */
+window.__SM_FIX28 = 'fix28-20261211T0156Z';
+(function(){
+'use strict';
+function $(s, r){ return (r || document).querySelector(s); }
+function persistDraft(){
+  try { var st = window.__mail && window.__mail.state(); if (st) localStorage.setItem('smartmail-draft-v1', JSON.stringify(st)); } catch(e){}
+}
+
+/* ── (1b) Replace picture → the upload door, the block as target ── */
+var RP = null;
+document.addEventListener('click', function(e){
+  var b = e.target && e.target.closest ? e.target.closest('.f20-picmenu [data-f20pic="replace"]') : null;
+  if (!b) return;
+  var menu = b.closest('.f20-picmenu');
+  var host = menu ? menu.parentElement : null;
+  var media = null;
+  if (host) media = (host.classList && host.classList.contains('mail-media')) ? host : host.querySelector('.mail-media');
+  if (!media) media = $('#mailBlocks .mail-media');
+  e.stopPropagation(); e.preventDefault();
+  if (menu) menu.hidden = true;
+  if (!media || !window.__mail) return;
+  var st = window.__mail.state(); if (!st) return;
+  var id = media.getAttribute('data-block'), idx = -1, src = '';
+  st.blocks.forEach(function(x, i){ if (x && x.id === id) { idx = i; src = x.src || ''; } });
+  if (idx < 0) return;
+  var ids = {}; st.blocks.forEach(function(x){ if (x) ids[x.id] = 1; });
+  RP = { id:id, src:src, ids:ids, t0:Date.now() };
+  window.__mailPendingInsert = idx;
+  if (window.__mailOpenUA) window.__mailOpenUA('image');
+}, true);
+function rpSettle(){
+  if (!RP) return;
+  if (Date.now() - RP.t0 > 120000) { RP = null; return; }
+  var st = window.__mail && window.__mail.state(); if (!st) return;
+  var fresh = null;
+  st.blocks.forEach(function(x){ if (x && x.type === 'image' && !RP.ids[x.id] && (x.src || '') !== RP.src) fresh = x; });
+  if (fresh) {
+    var i = -1; st.blocks.forEach(function(x, j){ if (x && x.id === RP.id) i = j; });
+    if (i >= 0) {
+      st.blocks.splice(i, 1);
+      persistDraft();
+      var old = document.querySelector('#mailBlocks [data-block="' + RP.id + '"]');
+      if (old) old.remove();
+    }
+    RP = null; return;
+  }
+  var fr = $('#mailUaMount .ua-frame');
+  if (fr && fr.hidden && Date.now() - RP.t0 > 4000) RP = null; /* the door closed with no pick — no swap */
+}
+
+/* ── (2) New Mail: persist first, land back on the mail face ── */
+document.addEventListener('click', function(e){
+  var t = e.target && e.target.closest ? e.target.closest('#f20NewMail') : null;
+  if (!t) return;
+  persistDraft();
+  try { sessionStorage.setItem('f28-newmail', '1'); } catch(e){}
+  try { localStorage.setItem('f28-newmail-ts', String(Date.now())); } catch(e){}
+}, true);
+var nmT0 = Date.now(), nmOnSince = 0, nmLastClick = 0, nmDone = false;
+var nmNavReload = false;
+try { nmNavReload = ((performance.getEntriesByType('navigation')[0] || {}).type === 'reload'); } catch(e){}
+function nmLand(){
+  if (nmDone) return;
+  var fresh = false;
+  try { fresh = (Date.now() - (+localStorage.getItem('f28-newmail-ts') || 0)) < 30000; } catch(e){}
+  if (!fresh) { try { fresh = sessionStorage.getItem('f28-newmail') === '1'; } catch(e){} }
+  if (!fresh && nmNavReload) {
+    /* the handler's own archive is the signal that cannot be lost:
+       a fresh archive at the head of f20-drafts-v1 on a reload boot
+       means the citizen just tapped New Mail */
+    try { var arch = JSON.parse(localStorage.getItem('f20-drafts-v1') || '[]');
+      if (arch.length && (Date.now() - (arch[0].ts || 0)) < 15000) fresh = true; } catch(e){}
+  }
+  if (!fresh) { if (Date.now() - nmT0 > 30000) nmDone = true; return; }
+  var face = document.getElementById('face-mail');
+  var on = !!(face && face.classList.contains('on'));
+  if (on) {
+    if (!nmOnSince) nmOnSince = Date.now();
+    if (Date.now() - nmOnSince > 2500) {
+      nmDone = true;
+      try { localStorage.removeItem('f28-newmail-ts'); sessionStorage.removeItem('f28-newmail'); } catch(e){}
+    }
+    return;
+  }
+  nmOnSince = 0;
+  if (Date.now() - nmLastClick > 1400) {
+    var ft = document.getElementById('ft-mail');
+    if (ft) { nmLastClick = Date.now(); ft.click(); }
+  }
+  if (Date.now() - nmT0 > 30000) nmDone = true;
+}
+
+/* ── (3) Preview guard: legacy headline field normalized at open ── */
+window.addEventListener('click', function(e){
+  var t = e.target && e.target.closest ? e.target.closest('#f19PreviewBtn') : null;
+  if (!t) return;
+  var st = window.__mail && window.__mail.state(); if (!st) return;
+  (st.blocks || []).forEach(function(b){ if (b && b.headline && !b.h) b.h = b.headline; });
+}, true);
+
+/* ── (6) the body board's own Save + X kit (headline-kit pattern) ── */
+function seatBodyKit(){
+  var board = document.getElementById('mailBoard');
+  var blocks = document.getElementById('mailBlocks');
+  if (!board || !blocks || document.getElementById('f28BodyKit')) return;
+  var kit = document.createElement('div');
+  kit.className = 'f28-bodykit'; kit.id = 'f28BodyKit';
+  var bs = document.createElement('button');
+  bs.type = 'button'; bs.className = 'f19b-save'; bs.setAttribute('aria-label', 'Save the mail');
+  bs.innerHTML = '<span>Save</span>';
+  bs.addEventListener('click', function(){
+    persistDraft();
+    var sp = bs.querySelector('span'); if (!sp) return;
+    var old = sp.textContent; sp.textContent = 'Saved \u2713';
+    setTimeout(function(){ sp.textContent = old; }, 1400);
+  });
+  var bx = document.createElement('button');
+  bx.type = 'button'; bx.className = 'f19b-x'; bx.setAttribute('aria-label', 'Clear the body text');
+  bx.textContent = '\u2715';
+  bx.addEventListener('click', function(){
+    var st = window.__mail && window.__mail.state(); if (!st) return;
+    var done = false;
+    (st.blocks || []).forEach(function(b){
+      if (!b || (b.type !== 'line' && b.type !== 'text') || !(b.text || '')) return;
+      if (window.__mail.uaSetText) { window.__mail.uaSetText(b.id, ''); done = true; }
+      else b.text = '';
+    });
+    if (!done) {
+      $$('#mailBlocks [data-text]').forEach(function(el){ el.textContent = ''; el.dispatchEvent(new Event('input', { bubbles:true })); });
+    }
+    persistDraft();
+  });
+  kit.appendChild(bs); kit.appendChild(bx);
+  blocks.insertAdjacentElement('afterend', kit);
+}
+function $$(s, r){ return [].slice.call((r || document).querySelectorAll(s)); }
+
+function dedupePicChips(){
+  var board = document.getElementById('mailBlocks'); if (!board) return;
+  var chips = [].slice.call(board.querySelectorAll('.f20-picexit'));
+  if (chips.length < 2) return;
+  var keepSet = [];
+  $$('#mailBlocks .mail-media').forEach(function(media){
+    var inside = [].slice.call(media.querySelectorAll('.f20-picexit'));
+    if (inside.length) keepSet.push(inside[0]);
+  });
+  if (!keepSet.length) keepSet.push(chips[0]);
+  chips.forEach(function(c){
+    if (keepSet.indexOf(c) >= 0) return;
+    var host = c.parentElement;
+    if (host) {
+      var sibChips = [].slice.call(host.querySelectorAll(':scope > .f20-picexit'));
+      var sibMenus = [].slice.call(host.querySelectorAll(':scope > .f20-picmenu'));
+      var idx = sibChips.indexOf(c);
+      if (idx >= 0 && sibMenus[idx]) sibMenus[idx].remove();
+    }
+    c.remove();
+  });
+}
+function settle28(){
+  rpSettle(); nmLand(); seatBodyKit(); dedupePicChips();
+  try { if (window.__f26 && window.__f26.seat) window.__f26.seat(document); } catch(e){}
+}
+setInterval(settle28, 700);
+settle28();
+})();
 </script>
