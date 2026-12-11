@@ -1451,20 +1451,14 @@
 }
 
 /* ================================================================
-   THE MARRIAGE — RING GEOMETRY FOR THE CONTROL-LAYER ORBS
-   (Amendments 1+2, 2026-12-10): the per-ball rows and the symbol
-   dropdown's mini-ball carry the pink build's ring geometry too —
-   core in at 13% (the .eb8 band, v8-compare.css line 132), the
-   inner current at the core's new edge, the groove at band×.55
-   (v8-compare.css lines 164–167, verbatim). The stage and seat
-   orbs get the identical seats from bb.js's dynamic rules. */
-.sb-ballrow .orb .core,.sb-dd-ic .orb .core{inset:13%}
-.sb-ballrow .orb .ring-inner,.sb-dd-ic .orb .ring-inner{inset:13.3%}
-.sb-ballrow .bb-orbhost .orb.nb-official .rim::after,
-.sb-dd-ic .bb-orbhost .orb.nb-official .rim::after{inset:7.15%;
-  border:1px solid rgba(255,255,255,.22);
-  box-shadow:inset 0 1px 3px rgba(0,0,0,.9),inset 0 -1px 1px rgba(255,255,255,.25),0 0 0 1px rgba(0,0,0,.7);
-  background:radial-gradient(circle at 50% 50%, transparent 62%, rgba(0,0,0,.38) 100%)}
+   CONSOLIDATED FIX — NO MARRIAGE OVERRIDE (Shawn's exhibits,
+   2026-12-10 ~20:57 MST): the 13% ring seat for the control-layer
+   orbs is REMOVED with the rest of the rejected thick treatment.
+   The per-ball rows' and the symbol dropdown's mini-balls are
+   hosted inside .eb spans, so the chassis's own winner seats
+   style them directly: core inset 5.1%, ring-inner 5.4%, the
+   nb-official groove at 4.0% — the v10.1 proportions everywhere,
+   one geometry for every ball on the page. */
 
 /* ================================================================
    THE ELITE DROPDOWN (fix round 2, Shawn's eye, 2026-12-10) —
@@ -1484,6 +1478,11 @@
   border:1.5px solid rgba(255,255,255,.42);border-radius:12px;padding:8px 12px;cursor:pointer;
   box-shadow:0 6px 14px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.24),inset 0 -3px 7px rgba(0,0,0,.5);
   -webkit-tap-highlight-color:transparent;text-align:left}
+/* the trigger lights under the hand — white light at its edge,
+   its depth unbroken (ADDENDUM 3, item 12: triggers measured with
+   identical shadow at rest and hover — dead. Now they light.) */
+.sb-dd-btn:hover{border-color:rgba(255,255,255,.85);
+  box-shadow:0 6px 14px rgba(0,0,0,.6),0 0 14px rgba(255,255,255,.38),inset 0 1px 0 rgba(255,255,255,.34),inset 0 -3px 7px rgba(0,0,0,.5)}
 .sb-dd-btn:active{transform:scale(.98)}
 .sb-dd-btn:focus-visible{outline:2px solid rgba(255,255,255,.8);outline-offset:2px}
 .sb-dd-ic{width:28px;height:28px;flex:0 0 28px;border-radius:50%;display:grid;place-items:center;overflow:visible;
@@ -1517,6 +1516,7 @@
     text-overflow:clip;line-height:1.2;min-height:41px}
 }
 .sb-dd-panel{position:absolute;top:calc(100% + 6px);left:0;z-index:90;min-width:100%;width:max-content;
+  display:flex;flex-direction:column;gap:6px;
   max-width:min(330px,88vw);max-height:252px;overflow-y:auto;overscroll-behavior:contain;
   background:linear-gradient(165deg,#2e2f38,#15161b 62%,#0b0c0f);
   border:1.5px solid rgba(255,255,255,.5);border-radius:14px;padding:6px;box-sizing:border-box;
@@ -1525,17 +1525,28 @@
 .sb-dd-panel[hidden]{display:none}
 .sb-dd-gh{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:17px;font-weight:600;
   letter-spacing:.16em;color:#fff;opacity:.72;padding:10px 12px 4px}
-.sb-dd-opt{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:9px;cursor:pointer;
+/* CONSOLIDATED FIX — OPTIONS ARE FAMILY BUTTONS (Shawn: "Why don't
+   you use the button to create the buttons?"): every option is a
+   small graphite button in its own right — the trigger's own body
+   (same gradient, same lit white edge, same depth shadows), LIT
+   WHITE AT REST, never a plain text row on the panel. On hover /
+   under the hand it lights in its own colour (--oc) at its edge. */
+.sb-dd-opt{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:12px;cursor:pointer;
   font-family:Manrope,"Segoe UI",system-ui,sans-serif;font-size:17px;font-weight:600;color:#fff;
-  white-space:nowrap;-webkit-tap-highlight-color:transparent}
+  white-space:nowrap;-webkit-tap-highlight-color:transparent;
+  background:linear-gradient(160deg,#2b2c34,#141519 58%,#0a0b0d);
+  border:1.5px solid rgba(255,255,255,.42);
+  box-shadow:0 6px 14px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.24),inset 0 -3px 7px rgba(0,0,0,.5)}
 .sb-dd-opt .sb-dd-sw{width:18px;height:18px;flex:0 0 18px;border-radius:50%;
   border:1.5px solid rgba(255,255,255,.4);box-shadow:inset 0 1px 2px rgba(255,255,255,.35),0 2px 5px rgba(0,0,0,.55)}
 .sb-dd-opt .sb-dd-tick{margin-left:auto;flex:0 0 auto;width:18px;height:18px;visibility:hidden}
 .sb-dd-opt[aria-selected="true"] .sb-dd-tick{visibility:visible}
-/* the pass light: the item under the hand lights up whole, in its
-   own colour where it carries one (--oc), else the family purple */
+/* the pass light: the item under the hand lights up whole, its
+   EDGE running its own colour (--oc) — the symbol flow sequence,
+   the picked colour, the family purple only as the fallback */
 .sb-dd-opt.on{background:linear-gradient(160deg,#3d3e48,#1e1f26 62%,#121317);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 0 14px var(--oc,rgba(142,36,170,.5))}
+  border-color:var(--oc,rgba(142,36,170,.5));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 0 0 1.5px var(--oc,rgba(142,36,170,.5)),0 0 14px var(--oc,rgba(142,36,170,.5)),0 6px 14px rgba(0,0,0,.6)}
 .sb-dd-opt.dis{opacity:.32;pointer-events:none}
 .sb-dd-panel::-webkit-scrollbar{width:8px}
 .sb-dd-panel::-webkit-scrollbar-thumb{background:rgba(255,255,255,.28);border-radius:4px}
@@ -1630,13 +1641,19 @@ html[data-depth="dark"] .sb-page{background:
    the whole interface fits the fold, so nothing here scrolls and
    nothing can white out. The frame stands inside the ground. */
 .sb-pop{position:fixed;inset:0;z-index:60;overflow:hidden;padding:10px;box-sizing:border-box;
+  display:flex;flex-direction:column;
   background:
   radial-gradient(130% 95% at 28% -10%, rgba(255,255,255,.14) 0%, transparent 46%),
   linear-gradient(165deg,#35363e 0%,#26272d 38%,#1b1c21 72%,#141519 100%)}
 .sb-pop[hidden]{display:none}
 /* THE FRAME — one elevated board, edge-lit from the top-left,
-   real shadow down-right, the interface standing inside it */
-.sb-page{height:100%;display:flex;flex-direction:column;border-radius:22px;overflow:hidden;position:relative;
+   real shadow down-right, the interface standing inside it.
+   CONSOLIDATED FIX — FORMATTING GEOMETRY (Shawn, mobile first):
+   the frame HUGS the unit — its height is the unit's own height,
+   not the whole screen stretched over a void. The button stands
+   at the TOP, the controls sit JUST BELOW it, spacing even all
+   the way down to Save + Default. */
+.sb-page{height:auto;flex:0 1 auto;max-height:100%;display:flex;flex-direction:column;border-radius:22px;overflow:hidden;position:relative;
   border:1.5px solid rgba(255,255,255,.55);
   background:
     linear-gradient(135deg,rgba(255,255,255,.08) 0%,rgba(255,255,255,.015) 34%,transparent 56%,rgba(0,0,0,.42) 100%),
@@ -1645,12 +1662,13 @@ html[data-depth="dark"] .sb-page{background:
     linear-gradient(160deg,#232428,#101114 60%,#0a0b0d);
   box-shadow:0 24px 50px rgba(0,0,0,.8),0 4px 14px rgba(0,0,0,.55),
     inset 0 1px 0 rgba(255,255,255,.28),inset 0 -12px 24px rgba(0,0,0,.5)}
-.sb-pop-x{display:flex;justify-content:flex-start;padding:10px 12px 0}
+.sb-pop-x{display:flex;justify-content:flex-start;padding:8px 12px 0}
 .sb-pop-x .bb-xbtn{width:44px;height:44px}
-/* the stage takes the frame's breathing room: the button stands
-   centred in it, so the composition fills the frame evenly in
-   every mode instead of stacking at the top over a dead void */
-.sb-stage{flex:1 1 auto;display:flex;align-items:center;justify-content:center;padding:14px 6px 8px;min-height:0}
+/* the stage stands at the TOP of the frame — boom, the button
+   first — and the controls follow immediately below it; no
+   flex-grown void between the button and its controls (the
+   failed build measured a 182px stage→controls gap) */
+.sb-stage{flex:0 0 auto;display:flex;align-items:center;justify-content:center;padding:6px 6px 2px;min-height:0}
 .sb-stage .bb-stage-wrap{overflow:visible;padding:0}
 
 /* THE BUTTON, HUGE — the stage presentation, sized to the fold.
@@ -1698,7 +1716,7 @@ html[data-depth="dark"] .sb-page{background:
    rhythm, every row on one line, Save inside the fold. The library
    yields first: it is the only part allowed to compress, so Save
    never leaves the fold. */
-.sb-controls{gap:9px;margin-top:2px;padding:2px 16px 14px;width:100%;max-width:760px;margin-left:auto;margin-right:auto;
+.sb-controls{gap:8px;margin-top:0;padding:2px 16px 12px;width:100%;max-width:760px;margin-left:auto;margin-right:auto;
   box-sizing:border-box;flex:0 1 auto;min-height:0}
 .sb-page .bb-lab{min-width:104px}
 .sb-page .bb-row{gap:10px}
@@ -1719,8 +1737,20 @@ html[data-depth="dark"] .sb-page{background:
    from the top-left, a real ball knob that travels, the two states
    named at its sides, the live side lit and the resting side quiet.
    CENTRE rides it (Marble | Flow); RECTANGLE rides it (Off | On). */
-.sb-switch{display:inline-flex;align-items:center;gap:12px;background:none;border:none;padding:4px 2px;cursor:pointer}
-.sb-switch-side{font-family:Manrope,"Segoe UI",system-ui,sans-serif;font-size:17px;font-weight:700;color:#fff;opacity:.42;transition:opacity .25s ease}
+/* CONSOLIDATED FIX — the toggle is a FAMILY BUTTON, not a bare
+   switch (Shawn: "Why don't you use the button to create the
+   buttons?"): the whole control stands on the button's own
+   graphite pill body — lit white edge, real depth — and both
+   state words are LIT WHITE AT REST (the resting side quieter,
+   never dead); the live side stands at full light. */
+.sb-switch{display:inline-flex;align-items:center;gap:12px;cursor:pointer;
+  background:linear-gradient(160deg,#2b2c34,#141519 58%,#0a0b0d);
+  border:1.5px solid rgba(255,255,255,.42);border-radius:999px;padding:7px 16px;
+  box-shadow:0 6px 14px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.24),inset 0 -3px 7px rgba(0,0,0,.5)}
+.sb-switch:hover{border-color:rgba(255,255,255,.85);
+  box-shadow:0 6px 14px rgba(0,0,0,.6),0 0 14px rgba(255,255,255,.38),inset 0 1px 0 rgba(255,255,255,.34),inset 0 -3px 7px rgba(0,0,0,.5)}
+.sb-switch:active{transform:scale(.98)}
+.sb-switch-side{font-family:Manrope,"Segoe UI",system-ui,sans-serif;font-size:17px;font-weight:700;color:#fff;opacity:.62;transition:opacity .25s ease}
 .sb-switch[aria-checked="false"] .sb-switch-l{opacity:1}
 .sb-switch[aria-checked="true"] .sb-switch-r{opacity:1}
 .sb-switch-track{width:64px;height:36px;border-radius:999px;flex:0 0 auto;position:relative;
@@ -1787,8 +1817,9 @@ html[data-depth="dark"] .sb-page{background:
 .sb-ballshead #bbCountDd{width:132px;flex:0 0 auto}
 #bbBallRows{display:flex;flex-direction:column;gap:6px}
 .sb-ballrow{display:flex;align-items:center;gap:10px;padding:4px 10px 4px 4px;border-radius:14px;
-  border:1.5px solid rgba(255,255,255,.14);cursor:pointer;
-  background:linear-gradient(160deg,rgba(255,255,255,.03),rgba(0,0,0,.28))}
+  border:1.5px solid rgba(255,255,255,.38);cursor:pointer;
+  background:linear-gradient(160deg,#23242b,#101114 60%,#0a0b0d);
+  box-shadow:0 6px 14px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.2),inset 0 -3px 7px rgba(0,0,0,.45)}
 .sb-ballrow.on{border-color:rgba(255,255,255,.5);
   background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(0,0,0,.22));
   box-shadow:0 0 14px rgba(142,36,170,.35),inset 0 1px 0 rgba(255,255,255,.18)}
@@ -1797,6 +1828,15 @@ html[data-depth="dark"] .sb-page{background:
   width:18px;text-align:center;flex:0 0 auto}
 .sb-rowurl{flex:1 1 auto;min-width:0;padding:8px 12px;font-size:17px}
 .sb-controls .bb-actions{gap:14px}
+/* CONSOLIDATED FIX — Save + Default rest on the WINNER's contained
+   halo too: the chassis .ebpp rest rule carries the wide wash
+   (0 0 50px .63 / 0 0 118px .43) that Shawn rejected; the winner's
+   own rest values (0 18px 44px .34 over 0 0 34px .22, its violet)
+   govern every .ebpp rest state on this page. The press pulse
+   (ebppGlow, 1.35s, on press only) is the recovered entrance
+   pulse and is untouched. */
+.bb-actions .eb.ebpp{box-shadow:0 0 0 1px rgba(0,0,0,.92),0 2px 4px rgba(0,0,0,.55),0 12px 24px rgba(0,0,0,.75),0 28px 52px rgba(0,0,0,.45),0 18px 44px rgba(109,40,201,.34),0 0 34px rgba(109,40,201,.22),inset 0 1px 0 rgba(255,255,255,.38)}
+.bb-actions .eb.ebpp:hover,.bb-actions .eb.ebpp:focus-visible{box-shadow:0 0 0 1px rgba(0,0,0,.92),0 6px 10px rgba(0,0,0,.5),0 26px 48px rgba(0,0,0,.85),0 52px 92px rgba(0,0,0,.55),0 26px 58px rgba(109,40,201,.44),0 0 52px rgba(109,40,201,.36),inset 0 1px 0 rgba(255,255,255,.42)}
 
 /* the guidance — behind the i only; the face carries none of it */
 .sb-help{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;padding:18px;
@@ -2154,10 +2194,15 @@ document.querySelectorAll(".ebpp").forEach(function (b) {
      (presspulse/entrance-pulse-treatment.css, REPORT-GLOW-MEDIUM.md):
      two purple layers per stop, resting halo ≈40–45px at 390. */
   function glowKeyframes(name, c) {
+    /* CONSOLIDATED FIX: the pulse breathes INSIDE the winner's
+       contained halo geometry — the v10.1 winner's own offsets
+       (0 18px 44px / 0 0 34px, measured off the winner build);
+       only the alpha breathes. The old 101–152px wide washes
+       were the rejected treatment and are gone. */
     return "@keyframes " + name + "{"
-      + "0%{box-shadow:0 0 0 1px rgba(0,0,0,.92),0 2px 4px rgba(0,0,0,.55),0 10px 20px rgba(0,0,0,.7),0 0 43px " + rgba(c, .63) + ",0 0 101px " + rgba(c, .43) + ",inset 0 1px 0 rgba(255,255,255,.38)}"
-      + "38%{box-shadow:0 0 0 1px rgba(0,0,0,.92),0 3px 6px rgba(0,0,0,.55),0 14px 26px rgba(0,0,0,.7),0 0 64px " + rgba(c, .86) + ",0 0 152px " + rgba(c, .6) + ",inset 0 1px 0 rgba(255,255,255,.4)}"
-      + "100%{box-shadow:0 0 0 1px rgba(0,0,0,.92),0 1px 2px rgba(0,0,0,.6),0 5px 12px rgba(0,0,0,.75),0 0 36px " + rgba(c, .52) + ",0 0 84px " + rgba(c, .35) + ",inset 0 1px 0 rgba(255,255,255,.3)}}";
+      + "0%{box-shadow:0 0 0 1px rgba(0,0,0,.92),0 2px 4px rgba(0,0,0,.55),0 12px 24px rgba(0,0,0,.75),0 28px 52px rgba(0,0,0,.45),0 18px 44px " + rgba(c, .34) + ",0 0 34px " + rgba(c, .22) + ",inset 0 1px 0 rgba(255,255,255,.38)}"
+      + "38%{box-shadow:0 0 0 1px rgba(0,0,0,.92),0 3px 6px rgba(0,0,0,.55),0 14px 26px rgba(0,0,0,.7),0 28px 52px rgba(0,0,0,.45),0 18px 44px " + rgba(c, .55) + ",0 0 34px " + rgba(c, .38) + ",inset 0 1px 0 rgba(255,255,255,.4)}"
+      + "100%{box-shadow:0 0 0 1px rgba(0,0,0,.92),0 1px 2px rgba(0,0,0,.6),0 5px 12px rgba(0,0,0,.75),0 18px 40px " + rgba(c, .28) + ",0 0 30px " + rgba(c, .18) + ",inset 0 1px 0 rgba(255,255,255,.3)}}";
   }
   /* FIX ROUND 2 — THE BULLET-ORB FLOW, HARVESTED VERBATIM (Shawn,
      2026-12-10 ~18:59 MST: "take the bullet point flow energy that
@@ -2223,9 +2268,15 @@ document.querySelectorAll(".ebpp").forEach(function (b) {
          untouched: ONE element, ONE animation — the checkered base
          and the silver front layer flow together in sync by
          construction. */
-      out.push(orb + " .core{inset:13%}");
-      out.push(orb + " .ring-inner{inset:13.3%}");
-      out.push(orb + " .rim::after{inset:7.15%;border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 3px rgba(0,0,0,.9),inset 0 -1px 1px rgba(255,255,255,.25),0 0 0 1px rgba(0,0,0,.7);background:radial-gradient(circle at 50% 50%, transparent 62%, rgba(0,0,0,.38) 100%)}");
+      /* CONSOLIDATED FIX (Shawn's exhibits, 2026-12-10 ~20:57 MST):
+         the 13% marriage seat is REMOVED — it was the REJECTED
+         thicker, bolder border. The stage orb now stands on the
+         chassis's own seats, which ARE the v10.1 winner's geometry
+         (measured off elite-button-v101-single.html by the winner
+         probe: orb 44 / core 40 and orb 90 / core 81, band ratio
+         0.051): core inset 5.1%, ring-inner inset 5.4%, the
+         nb-official rim::after groove at inset 4.0% — thin and
+         fine, the winner's actual proportions, no override. */
       if (ball.fill === "flow") {
         out.push(orb + " .marble{opacity:0}");
         /* the bullet-orb flow, centre all the way out, in the
@@ -2287,32 +2338,17 @@ document.querySelectorAll(".ebpp").forEach(function (b) {
       var fdep = DEPTHS[S.balls[0].depth];
       if (fdep) out.push(btn + "{background:" + fdep.pill + "}");
       out.push(glowKeyframes("bbGlowF", c));
-      out.push(btn + ".ebpp{box-shadow:0 0 0 1px rgba(0,0,0,.92),0 2px 4px rgba(0,0,0,.55),0 12px 24px rgba(0,0,0,.75),0 28px 52px rgba(0,0,0,.45),0 0 50px " + rgba(c, .63) + ",0 0 118px " + rgba(c, .43) + ",inset 0 1px 0 rgba(255,255,255,.38)}");
-      out.push(btn + ".ebpp:hover," + btn + ".ebpp:focus-visible{box-shadow:0 0 0 1px rgba(0,0,0,.92),0 5px 7px rgba(0,0,0,.5),0 20px 36px rgba(0,0,0,.8),0 40px 72px rgba(0,0,0,.5),0 0 64px " + rgba(c, .8) + ",0 0 152px " + rgba(c, .55) + ",inset 0 1px 0 rgba(255,255,255,.42)}");
+      /* CONSOLIDATED FIX — the resting halo IS the v10.1 winner's
+         (measured off the winner build: 0 18px 44px at .34 over
+         0 0 34px at .22, the colour token substituted for the
+         winner's violet per this page's one-token rule); hover is
+         the winner's own hover geometry (0 26px 58px / 0 0 52px).
+         No wide wash anywhere. */
+      out.push(btn + ".ebpp{box-shadow:0 0 0 1px rgba(0,0,0,.92),0 2px 4px rgba(0,0,0,.55),0 12px 24px rgba(0,0,0,.75),0 28px 52px rgba(0,0,0,.45),0 18px 44px " + rgba(c, .34) + ",0 0 34px " + rgba(c, .22) + ",inset 0 1px 0 rgba(255,255,255,.38)}");
+      out.push(btn + ".ebpp:hover," + btn + ".ebpp:focus-visible{box-shadow:0 0 0 1px rgba(0,0,0,.92),0 6px 10px rgba(0,0,0,.5),0 26px 48px rgba(0,0,0,.85),0 52px 92px rgba(0,0,0,.55),0 26px 58px " + rgba(c, .44) + ",0 0 52px " + rgba(c, .36) + ",inset 0 1px 0 rgba(255,255,255,.42)}");
       out.push(btn + ".ebpp.pressing{animation:wholeForward 1.35s cubic-bezier(.16,1,.3,1) both,bbGlowF 1.35s cubic-bezier(.16,1,.3,1) both}");
-      out.push(btn + ".ebpp:active{box-shadow:0 0 0 1px rgba(0,0,0,.92),0 1px 2px rgba(0,0,0,.6),0 5px 12px rgba(0,0,0,.75),0 0 36px " + rgba(c, .52) + ",0 0 84px " + rgba(c, .35) + ",inset 0 1px 0 rgba(255,255,255,.3)}");
-      /* THE PINK BUILD'S FRONT LAYER — THE EDGE LIGHT RUN, restored
-         verbatim (Amendment 2): elite-button-20261209/
-         elite-button-v101.css lines 1070–1082 (.eb10::before), with
-         its keyframes at line 1083 (@keyframes eb10RunCCW: --eb10-a
-         to −360deg) and @property --eb10-a at line 1052 — both
-         already in this page's chassis sheet. MEASURED VALUES: the
-         run travels COUNTERCLOCKWISE at 36s linear infinite, on a
-         rim band of padding var(--eb-rim) = 3px (the base seat,
-         v101.css line 34) — slow and thin, as Shawn named the pink
-         build ("it went slow around the edge… really nice"). The
-         conic carries the silver head (#f4f5f8 0deg → #a8abb4 34deg
-         → out at 84deg) and the deep-violet segment (#6d28d9 268deg,
-         #3b0f77 306deg) travelling together. In the chassis cascade
-         the eb101 bolt rule shadows this ::before on the stage
-         button (measured: eb101Bolt 4.2s wins); this dyn rule —
-         ID-scoped to the stage/seat featured button — restores the
-         run to that seat. The bottom-centre purple glow is NOT this
-         layer: it is the chassis's own .eb.eb101::after (v101.css
-         lines 1230–1240: conic centred 180deg, rgba(109,40,201,.85)
-         peak, eb101BottomPulse 5s) — measured present and untouched
-         on the stage button before and after this rule. */
-      out.push(btn + "::before{content:\"\";position:absolute;inset:0;border-radius:inherit;padding:3px;pointer-events:none;z-index:3;background:conic-gradient(from var(--eb10-a,0deg), #f4f5f8 0deg, #a8abb4 34deg, rgba(168,171,180,0) 84deg, transparent 150deg, transparent 196deg, rgba(59,15,119,0) 226deg, #6d28d9 268deg, #3b0f77 306deg, rgba(59,15,119,0) 338deg, transparent 360deg);-webkit-mask:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:eb10RunCCW 36s linear infinite;transition:filter .18s ease}");
+      out.push(btn + ".ebpp:active{box-shadow:0 0 0 1px rgba(0,0,0,.92),0 1px 2px rgba(0,0,0,.6),0 5px 12px rgba(0,0,0,.75),0 12px 26px " + rgba(c, .3) + ",0 0 34px " + rgba(c, .25) + ",inset 0 1px 0 rgba(255,255,255,.3)}");
+      /* CONSOLIDATED FIX: no ::before override — the winner's own edge run stands: v10.1's eb101 bolt, a FINE 2px line, FAST (4.2s shoot-and-rest, CCW), measured on the winner build. The slow 36s / 3px eb10 run seated here was part of the rejected thick treatment. */
     } else {
       for (i = 0; i < S.count; i++) {
         c = pal(S.balls[i].colour);
@@ -2590,9 +2626,9 @@ document.querySelectorAll(".ebpp").forEach(function (b) {
   var depthDd = eliteSelect(document.getElementById("bbDepthDd"), {
     ariaLabel: "Graphite depth", iconic: true, value: "light",
     options: [
-      { v: "light", t: "Light — Silver Graphite" },
-      { v: "medium", t: "Medium — Dark Platinum" },
-      { v: "dark", t: "Dark — Almost Obsidian" }
+      { v: "light", t: "Light — Silver Graphite", oc: rgba(pal("white"), .5) },
+      { v: "medium", t: "Medium — Dark Platinum", oc: rgba(pal("white"), .5) },
+      { v: "dark", t: "Dark — Almost Obsidian", oc: rgba(pal("white"), .5) }
     ],
     format: function (v) { return v === "medium" ? "Medium" : v === "dark" ? "Dark" : "Light"; },
     icon: function (el, v) {
@@ -2607,12 +2643,22 @@ document.querySelectorAll(".ebpp").forEach(function (b) {
      number, every icon in the library seats in the ball's N area
      at the N's own quality (the click test). The trigger's icon is
      the ball itself in miniature, carrying the current centre. */
+  /* CONSOLIDATED FIX — THE SYMBOL COLOUR FLOW (Shawn): each symbol
+     option lights its OWN edge colour on hover, running the flow
+     sequence red → orange → gold → green → light blue → dark blue
+     → purple, then round again. Deep Palette hues only. Before
+     this, symbol options carried no --oc at all, so every letter
+     fell back to the same purple rgba(142,36,170,0.5) — A, D and G
+     measured identical. Now A=ruby red, B=burnt orange, C=gold,
+     D=emerald green, E=cyan, F=sapphire, G=royal purple, H=red… */
+  var FLOW7 = [pal("ruby"), pal("orange"), pal("gold"), pal("emerald"), pal("cyan"), pal("sapphire"), pal("grape")];
+  function flowOc(i) { return rgba(FLOW7[i % 7], .55); }
   var symbolDd = eliteSelect(document.getElementById("bbSymbolDd"), {
     ariaLabel: "Symbol — a letter, a number, or an icon", iconic: true, value: "L:N",
     groups: [
-      { label: "LETTERS", options: "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map(function (ch) { return { v: "L:" + ch, t: ch }; }) },
-      { label: "NUMBERS", options: "0123456789".split("").map(function (ch) { return { v: "N:" + ch, t: ch }; }) },
-      { label: "SYMBOLS & ICONS", options: Object.keys(ICONS).map(function (k) { return { v: "I:" + k, t: ICONS[k].name }; }) }
+      { label: "LETTERS", options: "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map(function (ch, i) { return { v: "L:" + ch, t: ch, oc: flowOc(i) }; }) },
+      { label: "NUMBERS", options: "0123456789".split("").map(function (ch, i) { return { v: "N:" + ch, t: ch, oc: flowOc(i) }; }) },
+      { label: "SYMBOLS & ICONS", options: Object.keys(ICONS).map(function (k, i) { return { v: "I:" + k, t: ICONS[k].name, oc: flowOc(i) }; }) }
     ],
     format: function (v) {
       if (v.charAt(0) === "I") return ICONS[v.slice(2)] ? ICONS[v.slice(2)].name : v.slice(2);
@@ -2639,9 +2685,9 @@ document.querySelectorAll(".ebpp").forEach(function (b) {
   var fillDd = eliteSelect(document.getElementById("bbFillDd"), {
     ariaLabel: "Centre treatment", value: "marble",
     options: [
-      { v: "marble", t: "Marble" },
-      { v: "flow", t: "Flow" },
-      { v: "zero", t: "Zero Point" }
+      { v: "marble", t: "Marble", oc: rgba(pal("white"), .5) },
+      { v: "flow", t: "Flow", oc: rgba(pal("grape"), .55) },
+      { v: "zero", t: "Zero Point", oc: rgba(pal("cyan"), .55) }
     ],
     onChange: function (v) { S.balls[S.active].fill = v; renderAll(); syncControls(); }
   });
