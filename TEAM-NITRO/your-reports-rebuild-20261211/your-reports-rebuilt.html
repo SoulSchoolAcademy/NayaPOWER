@@ -4298,9 +4298,61 @@ document.addEventListener('DOMContentLoaded', function(){
   sec.style.cssText = 'max-width:880px;margin:0 auto;padding:28px 18px 4px';
   sec.innerHTML = '<div style="font:600 25px Marcellus,serif;color:#fff;margin:0 0 6px">Your Reports — filed reports, live from the store</div>'
     + '<p id="yr-seam-line" style="font-size:17px;color:#fff;line-height:1.55;margin:0 0 18px">Reading the store…</p>'
+    + '<div id="yr-day-view"></div>'
     + '<div id="yr-seam-notes"></div><div id="feeds-seam-days"></div>';
   app.insertBefore(sec, app.firstChild);
   var line = sec.querySelector('#yr-seam-line'), notesHost = sec.querySelector('#yr-seam-notes');
+  /* CURE (fix round, checker Item 4): the seam's day buttons reload at
+     ?day=<date> and nothing read it. This boot now reads it: with a valid
+     ?day=, a day view opens at the top showing THAT day's reports — the
+     day's row (report_id + headline + lessons) from the same reports table
+     the seam's day buttons come from, plus any filed report notes the store
+     carries for that filed date (from the seam's own reportNotes data).
+     No ?day= = the proven default view, byte-for-byte behaviour unchanged.
+     The seam file itself stays byte-identical; this is this lane's boot. */
+  var dayParam = null;
+  try { dayParam = new URLSearchParams(location.search).get('day'); } catch(e){}
+  if (dayParam && !/^\d{4}-\d{2}-\d{2}$/.test(dayParam)) dayParam = null;
+  if (dayParam) {
+    var dayHost = sec.querySelector('#yr-day-view');
+    var SB_URL = 'https://dahisasgpfvziswqvmvm.supabase.co';
+    var SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRhaGlzYXNncGZ2emlzd3F2bXZtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc2MjM3ODgsImV4cCI6MjEwMzE5OTc4OH0.zX2r3T23sKebUMBdNg-4Noxos8JFOHaK2rRwqAVXU_s';
+    dayHost.innerHTML = '<article class="yr-note" style="background:#050607;border:2px solid #d4a017;border-radius:18px;padding:20px;margin:0 0 16px;box-shadow:6px 6px 18px rgba(0,0,0,.55)">'
+      + '<h3 style="font:600 25px Marcellus,serif;color:#fff;margin:0 0 8px">Reports for ' + esc(dayParam) + '</h3>'
+      + '<p style="font-size:17px;color:#fff;line-height:1.55;margin:0">Reading that day’s reports from the store…</p></article>';
+    var dayRowP = fetch(SB_URL + '/rest/v1/hub_daily_intelligence_reports?select=report_date,report_id,headline,lessons_summary&report_date=eq.' + encodeURIComponent(dayParam),
+      {headers:{'apikey':SB_KEY,'Authorization':'Bearer ' + SB_KEY,'Accept':'application/json'}})
+      .then(function(r){ if(!r.ok) throw new Error('store ' + r.status); return r.json(); });
+    Promise.all([dayRowP, window.FeedsSeam.reportNotes()]).then(function(res){
+      var rows = res[0] || [], filed = (res[1] || []).filter(function(n){ return String(n.created_at).slice(0,10) === dayParam; });
+      var back = new URL(location.href); back.searchParams.delete('day');
+      var h = '<article class="yr-note" id="yr-day-card" style="background:#050607;border:2px solid #d4a017;border-radius:18px;padding:20px;margin:0 0 16px;box-shadow:6px 6px 18px rgba(0,0,0,.55)">'
+        + '<h3 style="font:600 25px Marcellus,serif;color:#fff;margin:0 0 8px">Reports for ' + esc(dayParam) + '</h3>';
+      if (rows.length) {
+        rows.forEach(function(row){
+          var lessons = String(row.lessons_summary || '').replace(/[#*>]/g,'').replace(/\s+/g,' ').trim();
+          h += '<p style="font:600 19px Marcellus,serif;color:#fff;line-height:1.45;margin:0 0 8px">' + esc(row.headline || row.report_id || '') + '</p>'
+            + '<p style="font-size:17px;color:#fff;line-height:1.55;margin:0 0 10px">' + esc(row.report_id || '') + ' · the report filed in the reports table for ' + esc(dayParam) + '.</p>'
+            + (lessons ? '<p style="font-size:17px;color:#fff;line-height:1.55;margin:0 0 10px">' + esc(lessons.slice(0,700)) + (lessons.length > 700 ? '…' : '') + '</p>' : '');
+        });
+      } else {
+        h += '<p style="font-size:17px;color:#fff;line-height:1.55;margin:0 0 10px">No report row in the reports table carries this date.</p>';
+      }
+      if (filed.length) {
+        h += '<p style="font:600 19px Marcellus,serif;color:#fff;margin:12px 0 6px">Filed report notes for this day</p>';
+        filed.forEach(function(n){ h += '<p style="font-size:17px;color:#fff;line-height:1.55;margin:0 0 6px">' + esc(n.title) + ' · filed ' + esc(String(n.created_at).slice(0,10)) + '</p>'; });
+      } else {
+        h += '<p style="font-size:17px;color:#fff;line-height:1.55;margin:0 0 6px">No filed report notes in the store carry this filed date.</p>';
+      }
+      h += '<p style="margin:12px 0 0"><a href="' + esc(back.toString()) + '" style="font-size:17px;color:#fff">← All reports — no day selected</a></p></article>';
+      dayHost.innerHTML = h;
+      if (dayHost.scrollIntoView) dayHost.scrollIntoView();
+    }).catch(function(){
+      dayHost.innerHTML = '<article class="yr-note" style="background:#050607;border:2px solid #d4a017;border-radius:18px;padding:20px;margin:0 0 16px">'
+        + '<h3 style="font:600 25px Marcellus,serif;color:#fff;margin:0 0 8px">Reports for ' + esc(dayParam) + '</h3>'
+        + '<p style="font-size:17px;color:#fff;line-height:1.55;margin:0">That day’s store read did not land — nothing is dressed up as that day’s reports.</p></article>';
+    });
+  }
   Promise.all([window.FeedsSeam.reportNotes(), window.FeedsSeam.reportDays()]).then(function(res){
     var notes = res[0], days = res[1];
     var newestDay = days && days.length ? days[0].report_date : '—';
