@@ -7878,7 +7878,7 @@ function seatSwitch(){
      for its width (the base's centre-style pattern: a style element). */
   if (!document.getElementById('queen-switch-style')){
     var st = document.createElement('style'); st.id = 'queen-switch-style';
-    st.textContent = '.floatnav .queen-chapters-switch{width:auto!important;height:48px;flex:none;padding:0 14px;white-space:nowrap;font-size:13px}';
+    st.textContent = '#screen-slide .floatnav button.queen-chapters-switch{width:auto!important;height:48px!important;min-height:48px!important;border-radius:999px!important;flex:none!important;padding:0 16px!important;white-space:nowrap;font-size:13px}' + '#screen-slide .floatnav button.queen-chapters-switch::before{border-radius:999px!important}';
     document.head.appendChild(st);
   }
   document.querySelectorAll('#screen-slide .floatnav').forEach(function(nav){
