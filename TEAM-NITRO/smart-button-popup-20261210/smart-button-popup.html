@@ -1684,33 +1684,24 @@ html[data-depth="dark"] .sb-page{background:
 /* THE BUTTON, HUGE — the stage presentation, sized to the fold.
    One button, every view: the featured button at phone width spans
    most of the frame; the scale steps down as balls are added so
-   the row always fits — inside the fold, never by scrolling. */
-#bbStage .bb-feat{zoom:1.35}
-#bbStage .bb-feat:has(.bb-orb-1){zoom:1.22}
-#bbStage .bb-feat:has(.bb-orb-2){zoom:1.1}
-#bbStage .bb-feat:has(.bb-orb-3){zoom:1}
-#bbStage .bb-ballbtn{zoom:1.9}
-#bbStage .bb-ballrow:has(> :nth-child(2)) .bb-ballbtn{zoom:1.6}
-#bbStage .bb-ballrow:has(> :nth-child(3)) .bb-ballbtn{zoom:1.42}
-#bbStage .bb-ballrow:has(> :nth-child(4)) .bb-ballbtn{zoom:1.22}
+   the row always fits — inside the fold, never by scrolling.
+   REPLACEMENT ROUND (2026-12-10 ~22:11 MST): the presentation
+   scale is NO LONGER applied with CSS `zoom`. Zoom magnified a
+   36px seat whose checker segments (~1.6px of arc) had already
+   averaged into a smooth ring at raster size — the diagnosed cause
+   of the checkered flow missing from every screenshot Shawn took,
+   while computed-style probes kept "proving" it present. The stage
+   now seats the identical presentation sizes as REAL layout sizes
+   (bb.js stageFactor multiplies every seat value by exactly the
+   factor this table carried: feat 1.35/1.22/1.1/1 phone, 2.1/1.8/
+   1.55/1.3 desktop, 1.12 short-viewport single; balls 1.9/1.6/
+   1.42/1.22 phone, 2.6/2.2/1.9/1.6 desktop, 1.6/1.4/1.25/1.1 short)
+   — the same footprint, the donors' own way of sizing a ball. */
 @media (min-width:760px){
   .sb-pop{padding:10px}
-  #bbStage .bb-feat{zoom:2.1}
-  #bbStage .bb-feat:has(.bb-orb-1){zoom:1.8}
-  #bbStage .bb-feat:has(.bb-orb-2){zoom:1.55}
-  #bbStage .bb-feat:has(.bb-orb-3){zoom:1.3}
-  #bbStage .bb-ballbtn{zoom:2.6}
-  #bbStage .bb-ballrow:has(> :nth-child(2)) .bb-ballbtn{zoom:2.2}
-  #bbStage .bb-ballrow:has(> :nth-child(3)) .bb-ballbtn{zoom:1.9}
-  #bbStage .bb-ballrow:has(> :nth-child(4)) .bb-ballbtn{zoom:1.6}
 }
 /* short viewports: the composition steps down a breath, it never scrolls */
 @media (max-height:760px){
-  #bbStage .bb-feat{zoom:1.12}
-  #bbStage .bb-ballbtn{zoom:1.6}
-  #bbStage .bb-ballrow:has(> :nth-child(2)) .bb-ballbtn{zoom:1.4}
-  #bbStage .bb-ballrow:has(> :nth-child(3)) .bb-ballbtn{zoom:1.25}
-  #bbStage .bb-ballrow:has(> :nth-child(4)) .bb-ballbtn{zoom:1.1}
   .sb-controls{gap:7px}
 }
 
@@ -2456,6 +2447,43 @@ document.querySelectorAll(".ebpp").forEach(function (b) {
     });
   }
 
+  /* ---- REPLACEMENT ROUND — REAL SIZE, NEVER ZOOM (diagnosed
+     2026-12-10 ~22:11 MST, Shawn's eye voiding the Walk-6 PASS).
+     THE CAUSE of the missing checkered flow: the stage seated every
+     ball at the 36px layout seat and then magnified the button with
+     CSS `zoom` (popup.css: 1.35 at phone width, 2.1 at desktop, up
+     to 2.6 for lone balls). At the 36px seat the rim band is 1.8px
+     and one checker segment is ~1.6px of arc — the light and dark
+     segments rasterise into each other and average to a smooth grey
+     ring, and zoom then magnifies that already-averaged ring. The
+     checker was present in code and in computed style (which is all
+     the Walk-6 checker measured) and absent on the screen (which is
+     what Shawn photographed — in Chromium AND in his Safari shot;
+     the local build reproduces his screenshot's plain ball exactly).
+     Both donors seat their balls at REAL layout size — the winner's
+     size seats (--eb-orb per seat: 86px hero, 300px blow) and the
+     universal template's top N (--s, 96px default) — where a segment
+     is 4–13px and the checker reads. THE CURE: the stage now seats
+     the SAME presentation sizes as real layout sizes — every seat
+     value multiplied by exactly the factor the zoom table applied,
+     so the stage's footprint, widths and centring are unchanged —
+     and popup.css carries no zoom on the stage at all. A resize
+     re-render already stands below, so the factor tracks the
+     viewport live, exactly as the media-query zoom table did. ---- */
+  function stageFactor(stage, kind) {
+    if (!stage || stage.id !== "bbStage") return 1;
+    var w = window.innerWidth || 390, h = window.innerHeight || 844;
+    var n = Math.max(1, Math.min(4, S.count));
+    var wide = w >= 760, short = h <= 760;
+    if (kind === "feat") {
+      if (short && n === 1) return 1.12;
+      return wide ? [2.1, 1.8, 1.55, 1.3][n - 1] : [1.35, 1.22, 1.1, 1][n - 1];
+    }
+    if (short) return [1.6, 1.4, 1.25, 1.1][n - 1];
+    return wide ? [2.6, 2.2, 1.9, 1.6][n - 1] : [1.9, 1.6, 1.42, 1.22][n - 1];
+  }
+  function fx(v, f) { return Math.round(v * f * 100) / 100; }
+
   /* ---- render the featured button(s) into a stage ---- */
   function renderInto(stage, opts) {
     stage.innerHTML = "";
@@ -2467,11 +2495,12 @@ document.querySelectorAll(".ebpp").forEach(function (b) {
       var seat = RECT_SEATS[S.rectSize];
       var orbPx = S.count > 1 ? effBallPx() : seat.orb;
       var h = S.count > 1 ? Math.max(seat.h, orbPx + 20) : seat.h;
+      var FF = stageFactor(stage, "feat");
       var btn = document.createElement("button");
       btn.type = "button";
       btn.className = "eb ebpp eb10 eb101 eb10--c2 bb-feat";
-      btn.style.cssText = "--eb-h:" + h + "px;--eb-orb:" + orbPx + "px;--eb-fs:" + seat.fs
-        + "px;gap:" + (S.count > 1 ? 10 : seat.gap) + "px;padding:0 " + seat.pad + "px";
+      btn.style.cssText = "--eb-h:" + fx(h, FF) + "px;--eb-orb:" + fx(orbPx, FF) + "px;--eb-fs:" + fx(seat.fs, FF)
+        + "px;gap:" + fx(S.count > 1 ? 10 : seat.gap, FF) + "px;padding:0 " + fx(seat.pad, FF) + "px";
       btn.setAttribute("aria-label", S.label || "Smart Button");
       for (i = 0; i < S.count; i++) btn.appendChild(makeOrb(S.balls[i], i));
       var lab = document.createElement("span");
@@ -2496,10 +2525,11 @@ document.querySelectorAll(".ebpp").forEach(function (b) {
       bindPulse(btn);
     } else {
       var rowB = document.createElement("div"); rowB.className = "bb-ballrow";
+      var BF = stageFactor(stage, "ball");
       for (i = 0; i < S.count; i++) {
         var bb = document.createElement("button");
         bb.type = "button"; bb.className = "bb-ballbtn" + (i === S.active ? " bb-active" : "");
-        bb.dataset.i = i; bb.style.cssText = "--eb-orb:" + ballPx(i) + "px";
+        bb.dataset.i = i; bb.style.cssText = "--eb-orb:" + fx(ballPx(i), BF) + "px";
         bb.setAttribute("aria-label", "Ball " + (i + 1));
         /* the size must land on the HOST span, not only the button:
            the host carries the .eb classes, and the chassis's .eb
@@ -2508,7 +2538,7 @@ document.querySelectorAll(".ebpp").forEach(function (b) {
            which is why the stage previously rendered every ball at
            the default size whatever the size state said. */
         var host = hostOrb(makeOrb(S.balls[i], i));
-        host.style.cssText = "--eb-orb:" + ballPx(i) + "px";
+        host.style.cssText = "--eb-orb:" + fx(ballPx(i), BF) + "px";
         bb.appendChild(host);
         (function (el, idx) {
           /* WALK-6 ROOT-CAUSE FIX (Shawn: "You can't change any of
