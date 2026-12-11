@@ -527,7 +527,7 @@ textarea.visionin{padding:10px}
 <main class="p3-main">
 <h1 class="p3-question">"Welcome starts with your certificate."</h1>
 <p class="p3-note">This walk opens after your certificate. If this device does not know you yet, claim your Smart Identity first — thirty seconds, and this page will greet you by name.</p>
-<div class="p3-doors"><a class="p3-door" href="https://nayanet.nayapower.workers.dev/identity.html" style="--dc:#a06bff">Get My Certificate</a></div>
+<div class="p3-doors"><a class="p3-door" href="https://nayanet.app/identity.html" style="--dc:#a06bff">Get My Certificate</a></div>
 <p class="p3-note">Already certified on this device? Open your Hub once — it sets this device's memory — then come back, and the walk will know you.</p>
 </main>
 </section>
@@ -720,7 +720,7 @@ function renderEnd(){
     var personal = P.personal || ('/world/' + alias);
     var business = P.business || ('/world/' + alias + '/business');
     var space = P.space || ('/world/' + alias + '/space');
-    var urls = { Dashboard: personal + '#dashboard', Personal: personal, Business: business, Space: space, Hub: 'https://nayanet.app/' };
+    var urls = { Dashboard: personal + '#dashboard', Personal: personal, Business: business, Space: space, Hub: 'https://nayanet.app/hub' };
     if (urls[d]) window.location.href = urls[d];
   });
   var linkFace = document.getElementById('linkFace');
