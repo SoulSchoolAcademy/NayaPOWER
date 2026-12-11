@@ -9492,12 +9492,16 @@ new MutationObserver(syncOwnerDoor).observe(document.body, { attributes:true, at
 #screen-slide .ib-layer{flex-wrap:wrap}
 #screen-slide .ib-layer>.ib-layer-body{flex:1 1 100%;min-width:0}
 #screen-slide .ib-layer>.pc-seat{flex:1 1 100%;min-width:0}
-.queen-seat{display:flex;align-items:center;gap:16px;flex:1 1 100%;width:100%;height:auto;box-sizing:border-box;padding:14px 16px 16px;border-top:1px solid rgba(255,255,255,.14);position:relative;z-index:6}
+.queen-seat{display:flex;align-items:center;gap:16px;flex:1 1 100%;width:100%;height:auto;align-self:stretch;box-sizing:border-box;padding:14px 16px 16px;border-top:1px solid rgba(255,255,255,.14);position:relative;z-index:6}
 .queen-seat[data-side="right"]{flex-direction:row-reverse}
+.queen-seat.has-button{display:block}
+.queen-seat.has-button .clone-btn-slot{position:absolute!important;left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;transform:translate(-50%,-50%);flex:none}
 .queen-seat .ib-n{position:static!important;left:auto!important;right:auto!important;bottom:auto!important;top:auto!important;transform:none!important;margin:0!important;flex:none}
 .queen-seat .ib-n:active{transform:scale(.93)!important}
 .queen-seat .clone-btn-slot{position:relative!important;flex:1 1 auto;display:flex;align-items:center;justify-content:center;margin:0!important;padding:0!important}
+.queen-seat .clone-btn-edit{display:none!important}
 .queen-seat .clone-board-btn:hover{filter:brightness(1.12)}
+.queen-seat.has-button .ib-n,.queen-seat.has-button .queen-seat-default{display:none!important}
 </style>
 <script id="queen-seat-anatomy">
 /* ============ THE QUEEN — SEAT ANATOMY (2026-12-10 seat round) ============
@@ -9606,13 +9610,24 @@ function syncSeats(){
         var designated = audioLayer || slot.closest('.ib-layer');
         if (designated === layer) seat.appendChild(slot);
       }
+      /* button state, re-derived every sync: has-button centres the slot
+         on the board, hides this seat's N, and makes left/right seats
+         present identically (data-side no longer moves a seated button) */
+      var hasBtn = !!seat.querySelector('.clone-btn-slot');
+      seat.classList.toggle('has-button', hasBtn);
+      if (hasBtn){
+        var staleDefault = seat.querySelector('.queen-seat-default');
+        if (staleDefault) staleDefault.remove();
+      }
       /* OFF state: a seat with no N and no button gets the default N (the build's own ball) */
       if (!endMode && !seat.querySelector('.ib-n') && !seat.querySelector('.clone-btn-slot')){
         var dn = makeDefaultN();
         if (dn) seat.appendChild(dn);
       }
-      /* a seat that holds the button also holds its layer N on the side — if the
-         button arrived from another layer, this seat keeps its own N (already here) */
+      /* N RULE (Shawn 2026-12-11 ~12:08 MST): a seat that holds the button
+         holds NO N — .has-button hides the layer's own .ib-n and any
+         .queen-seat-default in this seat (style above); a seat with no
+         button shows its N as before. Never both. */
     });
     /* audio visibility: a newly seated player is remembered until it can be seen */
     var pcs = slide.querySelectorAll('.pc-seat');
@@ -9730,6 +9745,26 @@ window.addEventListener('click', function(ev){
   var t = ev.target;
   if (!t || !t.closest) return;
   if (t.closest('.queen-seat a.clone-board-btn')) ev.stopPropagation();
+}, true);
+/* STRAY AUDIO PANEL CURE (item 4): the shared panel starts hidden, closes
+   on board change, backdrop and X — and no observer/interval path in this
+   script opens a panel of any kind. */
+function queenSharedPanel(){
+  var ps = document.querySelectorAll('.clone-panel');
+  for (var i = 0; i < ps.length; i++){ if (!ps[i].classList.contains('sb-overlay')) return ps[i]; }
+  return null;
+}
+function queenCloseSharedPanel(){
+  var p = queenSharedPanel();
+  if (p && !p.hidden){ p.hidden = true; p.innerHTML = ''; }
+}
+queenCloseSharedPanel();
+document.addEventListener('click', function(ev){
+  var t = ev.target;
+  if (!t || !t.closest) return;
+  if (t.classList && t.classList.contains('clone-panel')){ queenCloseSharedPanel(); return; }
+  if (t.closest('.clone-panel .clone-x')){ queenCloseSharedPanel(); return; }
+  if (t.closest('#btnForward, #btnBack, .queen-seat .ib-n')) queenCloseSharedPanel();
 }, true);
 new MutationObserver(scheduleSync).observe(document.documentElement, { childList:true, subtree:true });
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', syncSeats); else syncSeats();
