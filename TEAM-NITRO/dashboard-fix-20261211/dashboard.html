@@ -36945,6 +36945,13 @@ body > #os-pts-toggle .os-pts-btn{ padding:20px 30px !important; font-size:22px 
   animation:none !important;
 }
 @media(max-width:640px){ .os-f13-arrow{ width:44px !important; height:44px !important; min-height:44px !important; } }
+/* the fit leeway (Shawn 08:53 MST — shrink / shift down / both, dealer's
+   choice, standard: looks pro, nothing crashes): on phones the ring
+   breathes in .94 and settles 6px down. The connector lines land under
+   the balls (z below), so the small endpoint shift stays hidden. */
+@media (max-width:560px){
+  .fam-gauge #os-ld-nodes{ transform:translateX(20px) scale(.94) translateY(6px) !important; transform-origin:center center; }
+}
 </style>
 <script id="os-fix17-js">
 /* FIX17 2026-12-11 — seat the PTS/%/MONEY toggle on <body> so its fixed
