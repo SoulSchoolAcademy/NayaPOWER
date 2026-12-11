@@ -9606,6 +9606,27 @@ new MutationObserver(syncOwnerDoor).observe(document.body, { attributes:true, at
    video — the deck seats in flow UNDER it instead of covering it whole.
    Picture and text boards keep the standing full-board deck. */
 .ib-layer:has(.ib-vid) > .pc-seat{position:relative!important;inset:auto!important}
+/* CURE2 2026-12-11 (re-check F2): the same player on every board. A deck
+   seated in the centre TEXT layer inherited that layer's line-height:0,
+   collapsing its station line, ON AIR pill and top row — the centre deck
+   stood 506 against the side decks' 582 (485.6 vs 515.6 at 390). The deck
+   block now carries the side boards' line-height:normal, so all three
+   decks measure the same height at both widths. */
+#screen-slide .pc-seat .pc-block{line-height:normal}
+/* CURE2 2026-12-11 (re-check F1): the full board's seat host — the seat
+   the seat script stands inside the board's own .pm-art, under its frame.
+   It takes no flex share (flex:none) and stretches to the art's width, so
+   the frame above it keeps its exact settled size. */
+#slideMain.arr-full .pm-art > .queen-seat{flex:none;align-self:stretch}
+/* CURE2 2026-12-11 (re-check F3): the left end board's phone seat — hidden
+   everywhere except the phone presentation of the end spread, where it
+   stands in flow under the spread carrying the left board's seat N. The
+   FIX8b layout itself is untouched: the pedestal board stays hidden, the
+   ball stays first, nothing scrolls that did not scroll. */
+#slideMain > .queen-seat.end-phone-seat{display:none}
+@media(max-width:900px){
+  #screen-slide.end-mode #slideMain > .queen-seat.end-phone-seat{display:flex}
+}
 </style>
 <script id="queen-seat-anatomy">
 /* ============ THE QUEEN — SEAT ANATOMY (2026-12-10 seat round) ============
@@ -9741,6 +9762,62 @@ function syncSeats(){
          .queen-seat-default in this seat (style above); a seat with no
          button shows its N as before. Never both. */
     });
+    /* CURE2 2026-12-11 (re-check F1): a created chapter board (layout
+       'full') stands as the single wide .pm-art frame. At desktop its
+       #slideTextCenter is hidden and empty — no .ib-layer stands, so the
+       layer loop above can give it no seat: the citizen's board read
+       0/0/0, no N, nowhere for its button to stand visibly (the button's
+       host picker falls back to a collapsed side layer). The cure stands
+       the build's OWN seat inside the board's own .pm-art, under the
+       frame: button absent -> the default N (the build's own ball);
+       button present -> the board's own slot moves here and the N goes,
+       under the same has-button law as every layer seat. At phone width
+       the centre layer stands inside the frame and already carries the
+       seat, so this host stands only when that layer does not. */
+    var tcEl = document.getElementById('slideTextCenter');
+    var artEl = tcEl ? tcEl.closest('.pm-art') : null;
+    var mainEl = document.getElementById('slideMain');
+    var tcLayer = tcEl ? tcEl.querySelector('.ib-layer') : null;
+    var tcStands = !!(tcEl && !tcEl.hidden && tcLayer && tcLayer.getBoundingClientRect().width > 0);
+    var fullSeat = artEl ? artEl.querySelector(':scope > .queen-seat.full-seat') : null;
+    if (!endMode && mainEl && artEl && mainEl.classList.contains('arr-full') && !tcStands){
+      if (!fullSeat){
+        fullSeat = document.createElement('div');
+        fullSeat.className = 'queen-seat full-seat';
+        artEl.appendChild(fullSeat);
+      } else if (artEl.lastElementChild !== fullSeat){ artEl.appendChild(fullSeat); }
+      var fSlot = slide.querySelector('.clone-btn-slot');
+      if (fSlot && !fullSeat.contains(fSlot)) fullSeat.appendChild(fSlot);
+      var fHas = !!fullSeat.querySelector('.clone-btn-slot');
+      fullSeat.classList.toggle('has-button', fHas);
+      if (fHas){
+        var fStale = fullSeat.querySelector('.queen-seat-default');
+        if (fStale) fStale.remove();
+      }
+      if (!fullSeat.querySelector('.ib-n') && !fHas){
+        var fDn = makeDefaultN();
+        if (fDn) fullSeat.appendChild(fDn);
+      }
+    } else if (fullSeat){ fullSeat.remove(); }
+    /* CURE2 2026-12-11 (re-check F3): the left end board's seat at phone
+       width. FIX8b hides the pedestal board on the phone end board (ball
+       first, no scroll — that layout stands); its seat N therefore had
+       nowhere to stand at 390px. The seat now stands in the phone
+       presentation of the end spread itself (CSS above shows it only at
+       <=900px in end mode), carrying the build's own default N — one
+       visible small N for the left board, as on desktop. */
+    var endSeat = mainEl ? mainEl.querySelector(':scope > .queen-seat.end-phone-seat') : null;
+    if (endMode && mainEl){
+      if (!endSeat){
+        endSeat = document.createElement('div');
+        endSeat.className = 'queen-seat end-phone-seat';
+        mainEl.appendChild(endSeat);
+      }
+      if (!endSeat.querySelector('.ib-n')){
+        var eDn = makeDefaultN();
+        if (eDn) endSeat.appendChild(eDn);
+      }
+    } else if (endSeat){ endSeat.remove(); }
     /* audio visibility: a newly seated player is remembered until it can be seen */
     var pcs = slide.querySelectorAll('.pc-seat');
     if (lastPcCount >= 0 && pcs.length > lastPcCount && pcs.length){
