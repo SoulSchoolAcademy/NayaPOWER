@@ -2123,7 +2123,7 @@ function renderEnd(){
   document.getElementById('slideBg').style.backgroundImage = 'none';
   document.getElementById('slideBoardsA').innerHTML = endImgBoard(EMBED.slides[12], 'The red N on its pedestal');
   var __fix9parts = END_TEXT.split(' — '); /* FIX9: the ten titles split from END_TEXT itself — one source of truth, never a retyped copy */
-  document.getElementById('slideBoardsB').innerHTML = '<div class="ib-layer"><div class="ib-layer-body">' + '<button class="fs-btn" type="button" aria-label="View full screen"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>' + '<div class="b-script">What comes next</div><p>' + __fix9parts[0] + ' — <span class="end-chapters" id="endChaptersList">' + __fix9parts[1] + '</span></p><div class="end-actions"><button class="naya-btn clone-board-btn end-login-btn" id="endLogin" type="button" data-go="portal">Naya</button></div></div></div>'; /* FIX8: the end text panel moves to B — the ball takes the middle (see R5) */
+  document.getElementById('slideBoardsB').innerHTML = '<div class="ib-layer"><div class="ib-layer-body">' + '<button class="fs-btn" type="button" aria-label="View full screen"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>' + '<div class="b-script">What comes next</div><p>' + __fix9parts[0] + ' — <span class="end-chapters" id="endChaptersList">' + __fix9parts[1] + '</span></p><div class="end-actions"><button class="naya-btn clone-board-btn end-login-btn" id="endLogin" type="button" data-go="portal">Naya</button></div><button type="button" class="ib-n ib-n--small" data-go="portal" aria-label="Back to login — the portal"><img src="' + EMBED.ball + '" alt="The red N" /></button></div></div>'; /* FIX8: the end text panel moves to B — the ball takes the middle (see R5) */
   document.getElementById('slideMain').classList.add('end-mode'); /* FIX8: end-board phone layout — scroll, one board at a time */
   document.getElementById('screen-slide').classList.add('end-mode');
   var __fix8sw = document.querySelector('.slide-frame > .swap-btn[data-slot="C"]'); if (__fix8sw) __fix8sw.style.display = 'none'; /* FIX8: the centre ball is not a swappable slide slot */
@@ -6438,6 +6438,11 @@ function save(){
   }catch(e){}
   try{ localStorage.setItem(KEY, JSON.stringify(store)); }catch(e){}
 }
+/* CURE 2026-12-11 (hard gate item 4): the button store seam is reachable —
+   the same store the Smart Button message handler writes is the store a
+   removal deletes from. Before this, store lived only inside this closure,
+   so a deletion at the seam silently no-opped and the button stood. */
+window.store = store; window.save = save;
 function opStored(id){
   try{
     var p = JSON.parse(localStorage.getItem(KEY) || '{}');
@@ -6702,7 +6707,13 @@ function coverEls(){
 function slideHost(slot){
   if (slot === 'A') return document.getElementById('slideBoardsA');
   if (slot === 'B') return document.getElementById('slideBoardsB');
-  return document.querySelector('#slideMain .pm-art-frame');
+  /* CURE 2026-12-11 (hard gate item 6): the middle board's tool stands on
+     the middle board itself (#slideTextCenter) whenever that board stands;
+     the old first-match '.pm-art-frame' could resolve inside another
+     board's seated player, leaving the middle board with no tool at all. */
+  var tc = document.getElementById('slideTextCenter');
+  if (tc && !tc.hidden && tc.querySelector('.ib-layer')) return tc;
+  return document.querySelector('#slideMain .pm-art > .pm-art-frame');
 }
 function slideOuter(slot){ return slideHost(slot); }
 function currentTargets(){
@@ -7723,6 +7734,10 @@ function btnStarter(layout){
 }
 function boardBtnData(){
   var g = GROUPS[current]; if (!g) return null;
+  /* CURE 2026-12-11 (hard gate item 4): an explicit removal at the store
+     seam — the group's button record cleared — wins over any stored copy,
+     so a removed button never resurrects from the shadow store. */
+  if (Object.prototype.hasOwnProperty.call(g, 'btn') && !g.btn) return null;
   if (store.btns && store.btns[current]) return store.btns[current];
   return g.btn || null;
 }
@@ -8095,17 +8110,12 @@ function seatEndBtn12(){
   });
   var par = btn.parentNode; if (!par) return;
   if (getComputedStyle(par).position === 'static') par.style.position = 'relative';
-  var orb = par.querySelector('.end-btn-edit');
-  if (!orb){
-    orb = document.createElement('button');
-    orb.type = 'button'; orb.className = 'clone-btn-edit end-btn-edit';
-    orb.textContent = '✎';
-    orb.setAttribute('aria-label', 'Edit this button');
-    orb.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); openEndBtnEditor12(); });
-    par.appendChild(orb);
-  }
-  orb.style.left = (btn.offsetLeft + btn.offsetWidth + 10) + 'px';
-  orb.style.top = (btn.offsetTop + btn.offsetHeight / 2) + 'px';
+  /* CURE 2026-12-11 (hard gate item 3): no pencil/edit orb stands on the
+     end board's face — editing the last board's button lives in the
+     creator, never beside the button; any orb an older build seated
+     here is taken off. */
+  var strayOrb = par.querySelector('.end-btn-edit');
+  if (strayOrb) strayOrb.remove();
 }
 function openEndBtnEditor12(){
   var b = endBtnData12();
@@ -8611,7 +8621,14 @@ function dockVideo(){
 function slotHostEl(slot){
   if (slot === 'A'){ var c = $('#slideBoardsA'); return c ? (c.querySelector('.ib-layer') || c) : null; }
   if (slot === 'B'){ var c2 = $('#slideBoardsB'); return c2 ? (c2.querySelector('.ib-layer') || c2) : null; }
-  return $('#slideMain .pm-art-frame');
+  /* CURE 2026-12-11 (hard gate item 5): centre audio seats in the CENTRE
+     board's own layer. The old first-match '#slideMain .pm-art-frame'
+     resolved to the art frame INSIDE another board's seated player once
+     one stood, so centre audio nested inside that player and moved it. */
+  var tcC = document.getElementById('slideTextCenter');
+  var layC = tcC ? tcC.querySelector('.ib-layer') : null;
+  if (layC) return layC;
+  return document.querySelector('#slideMain .pm-art > .pm-art-frame');
 }
 function plateOf(hostEl){
   var img = hostEl ? hostEl.querySelector('img') : null;
@@ -9251,7 +9268,7 @@ stampCover();
 /* THE LAST BOARD'S CENTRE N (F): the ball IS the board's N — the
    little signature N beneath it comes out, and the ball stands
    centred in its board (it stood ~109px high, over the signature). */
-#screen-slide.end-mode #slideTextCenter .ib-n{display:none}
+#screen-slide.end-mode #slideTextCenter .ib-n{display:block} /* CURE 2026-12-11 (hard gate item 2): the end centre board carries its small N like every board — button absent means exactly one visible N; the ball is the board's picture, the N beneath it is its door. The former display:none here is removed. */
 #screen-slide.end-mode #slideTextCenter .ib-layer{display:flex;flex-direction:column;justify-content:center}
 /* F (measured, final): the centring is carried by the flex layer
    above. Pixel proof on the rendered end board (desktop proof size):
@@ -9502,6 +9519,19 @@ new MutationObserver(syncOwnerDoor).observe(document.body, { attributes:true, at
 .queen-seat .clone-btn-edit{display:none!important}
 .queen-seat .clone-board-btn:hover{filter:brightness(1.12)}
 .queen-seat.has-button .ib-n,.queen-seat.has-button .queen-seat-default{display:none!important}
+/* CURE 2026-12-11 (hard gate item 1): the suppression travels with the slot
+   from the first painted frame — wherever a .clone-btn-slot stands (the
+   layer body included, before syncSeats moves it into the seat), that
+   board's N and the slot's pencil are hidden. No frame, at any moment,
+   shows button + N or button + pencil together. */
+.clone-btn-slot .clone-btn-edit{display:none!important}
+.ib-layer:has(.clone-btn-slot) .ib-n,.ib-layer:has(.clone-btn-slot) .queen-seat-default{display:none!important}
+/* CURE 2026-12-11 (hard gate item 3, belt): the end board's edit orb never renders on the board face. */
+.clone-btn-edit.end-btn-edit{display:none!important}
+/* CURE 2026-12-11 (hard gate item 2): the end centre board's N is SMALL —
+   44px like every signature N, not the 88px centre-door size. */
+#screen-slide.end-mode #slideTextCenter .end-ball .ib-n{width:44px!important;height:44px!important}
+#screen-slide.end-mode #slideTextCenter .end-ball .ib-n img{width:44px!important;height:44px!important}
 </style>
 <script id="queen-seat-anatomy">
 /* ============ THE QUEEN — SEAT ANATOMY (2026-12-10 seat round) ============
@@ -9594,9 +9624,9 @@ function syncSeats(){
   try {
     var endMode = (typeof END_MODE !== 'undefined' && END_MODE);
     var layers = Array.from(slide.querySelectorAll('.ib-layer'));
-    /* designated button layer: the one carrying the audio player, else the slot's own */
+    /* designated button layer: the slot's OWN layer — a button seats on the
+       board it was saved on, never relocated to the audio board (cure 2026-12-11) */
     var slot = slide.querySelector('.clone-btn-slot');
-    var audioLayer = slide.querySelector('.ib-layer .pc-seat') ? slide.querySelector('.ib-layer .pc-seat').closest('.ib-layer') : null;
     layers.forEach(function(layer, idx){
       var seat = seatForLayer(layer, idx);
       /* the layer's own N moves into the seat (End board's portal N stays where the base put it) */
@@ -9607,7 +9637,7 @@ function syncSeats(){
       }
       /* the real button seats here if this is the designated layer */
       if (slot && !seat.contains(slot)){
-        var designated = audioLayer || slot.closest('.ib-layer');
+        var designated = slot.closest('.ib-layer');
         if (designated === layer) seat.appendChild(slot);
       }
       /* button state, re-derived every sync: has-button centres the slot
