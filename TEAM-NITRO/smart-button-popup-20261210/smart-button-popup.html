@@ -2130,7 +2130,7 @@ document.querySelectorAll(".ebpp").forEach(function (b) {
     { key: "cyan",    name: "Deep Cyan",         hex: "#0e7490", rgb: [14, 116, 144] },
     { key: "violet",  name: "Deep Violet",       hex: "#6d28d9", rgb: [109, 40, 217] },
     { key: "black",   name: "Black",             hex: "#101014", rgb: [16, 16, 20] },
-    { key: "white",   name: "White",             hex: "#eef0f4", rgb: [238, 240, 244] }
+    { key: "white",   name: "White Light",       hex: "#eef0f4", rgb: [238, 240, 244] }
   ];
   function pal(key) { for (var i = 0; i < PALETTE.length; i++) if (PALETTE[i].key === key) return PALETTE[i]; return PALETTE[0]; }
   function rgba(c, a) { return "rgba(" + c.rgb[0] + "," + c.rgb[1] + "," + c.rgb[2] + "," + a + ")"; }
@@ -2138,7 +2138,21 @@ document.querySelectorAll(".ebpp").forEach(function (b) {
      (109,40,201) shoulders at (59,15,119) — roughly half the red,
      a third of the green, three-fifths of the blue. The same ratios
      shade any selected colour. */
-  function shade(c, a) { return "rgba(" + Math.round(c.rgb[0] * .5) + "," + Math.round(c.rgb[1] * .4) + "," + Math.round(c.rgb[2] * .6) + "," + a + ")"; }
+  function shade(c, a) {
+    /* WHITE LIGHT (Shawn, 2026-12-11 ~10:28 MST — "You put black but
+       you didn't know white light"): the multiplicative shade below
+       cuts green hardest (.4), so on a NEUTRAL colour it manufactures
+       a magenta-purple hue from white — white's bottom spot rendered
+       with purple shoulders (119,96,146, hue ~262°) and a pink streak
+       on the pill. A neutral colour's shoulder is a neutral grey at
+       the same depth: white light shades to silver-grey, never to a
+       colour it is not. Saturated colours keep the winner's ratios. */
+    if (Math.max(c.rgb[0], c.rgb[1], c.rgb[2]) - Math.min(c.rgb[0], c.rgb[1], c.rgb[2]) <= 16) {
+      var n = Math.round((c.rgb[0] + c.rgb[1] + c.rgb[2]) / 3 * .55);
+      return "rgba(" + n + "," + n + "," + n + "," + a + ")";
+    }
+    return "rgba(" + Math.round(c.rgb[0] * .5) + "," + Math.round(c.rgb[1] * .4) + "," + Math.round(c.rgb[2] * .6) + "," + a + ")";
+  }
   /* PURPLE ROUND (Shawn, 2026-12-11 ~07:51 MST): THE BOTTOM SPOT
      FOLLOWS THE COLOUR. The chassis .eb.eb101::after is the winner's
      "the bottom edge keeps its purple" — a conic wedge seated at
@@ -2166,6 +2180,14 @@ document.querySelectorAll(".ebpp").forEach(function (b) {
      the winner's own deep ratio (.54/.375/.55 of the peak). */
   function rimDeep(c) {
     const p = c.rgb;
+    /* WHITE LIGHT: same neutral rule as shade() — the rim's bottom
+       sector shoulders of a neutral colour are neutral silver-grey
+       (white's measured pre-cure shoulder was (129,96,134), hue
+       ~291°, a mauve that read pink on the pill's bottom edge). */
+    if (Math.max(p[0], p[1], p[2]) - Math.min(p[0], p[1], p[2]) <= 16) {
+      const nn = Math.round((p[0] + p[1] + p[2]) / 3 * .55);
+      return "#" + [nn, nn, nn].map(v => v.toString(16).padStart(2, "0")).join("");
+    }
     const d = [Math.round(p[0] * .54), Math.round(p[1] * .375), Math.round(p[2] * .55)];
     return "#" + d.map(v => v.toString(16).padStart(2, "0")).join("");
   }
