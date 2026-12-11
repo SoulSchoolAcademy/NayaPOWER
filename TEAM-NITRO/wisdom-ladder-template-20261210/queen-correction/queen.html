@@ -6794,6 +6794,7 @@ function attachTools(){
         rowHTML('image', FLOW.purple, SVG.img, 'Add image') +
         rowHTML('video', FLOW.sapphire, SVG.vid, 'Add video') +
         rowHTML('smartblock', FLOW.magenta, SVG.plus, 'Add Smart Block') +
+        rowHTML('btntog', FLOW.gold, SVG.go, 'Board button') +
         rowHTML('delete', FLOW.red, SVG.del, 'Delete this board');
       m.addEventListener('click', function(ev){ ev.stopPropagation(); });
       /* THE X LAW (cloned from the page template of record, page.html
@@ -6804,6 +6805,20 @@ function attachTools(){
       mx.type = 'button'; mx.className = 'clone-x'; mx.setAttribute('aria-label','Close — change nothing'); mx.innerHTML = '&times;';
       mx.addEventListener('click', function(ev){ ev.stopPropagation(); closeMenu(); });
       m.appendChild(mx);
+      /* CURE 2026-12-11 (walk, toggle): the Board button row carries the
+         build's own .clone-tog switch, stamped with the board's standing
+         state — the same switch the plus library rows carry. */
+      var btRow = m.querySelector('[data-act="btntog"]');
+      if (btRow && t.kind === 'slide'){
+        btRow.classList.add('has-tog');
+        var bd0 = boardBtnData();
+        var btTg = document.createElement('span');
+        btTg.className = 'clone-tog'; btTg.setAttribute('role', 'switch');
+        btTg.setAttribute('aria-checked', (bd0 && bd0.on !== false) ? 'true' : 'false');
+        btTg.setAttribute('aria-label', 'Button on or off for this board');
+        btTg.innerHTML = '<i></i>';
+        btRow.appendChild(btTg);
+      }
       stage.appendChild(m);
       openMenuEl = m; openMenuFor = t;
       placeMenu(m, b);
@@ -6973,6 +6988,18 @@ function doAct(t, act){
       save(); renderBoardBtn();
     }
     openBtnEditor();
+    return;
+  }
+  if (act === 'btntog'){
+    /* CURE 2026-12-11 (walk, toggle): ON/OFF for this board's button, in
+       the board's own menu. OFF keeps the record and stands the board
+       plain with its N; ON with a record seats it again at once; ON with
+       no record opens the creator — Save there seats it (the spec loop). */
+    var bd = boardBtnData();
+    var isOn = !!(bd && bd.on !== false);
+    if (isOn){ setBoardBtnOn(current, false); toast('Button off \u2014 this board stands plain, with its N.'); }
+    else if (bd){ setBoardBtnOn(current, true); toast('Button on \u2014 it stands on this board.'); }
+    else openBtnEditor();
     return;
   }
   if (act === 'smartblock'){ plus.click(); return; }
@@ -7164,9 +7191,13 @@ function askDelete(t){
   openPanel('<div class="clone-title">Delete this board?</div>' +
     '<p class="clone-note">This board comes out of the page. The rest of the walk stays exactly as it is.</p>' +
     rowHTML('del', FLOW.red, SVG.del, 'Delete this board') +
-    '<div style="height:8px"></div>' + rowHTML('save', FLOW.emerald, SVG.go, 'Save'));
-  panel.querySelector('[data-act="del"]').classList.add('sel');
-  panel.querySelector('[data-act="save"]').addEventListener('click', function(){
+    '<div style="height:8px"></div>' + rowHTML('keep', FLOW.emerald, SVG.go, 'Keep this board'));
+  /* CURE 2026-12-11 (walk, delete quirk): the deletion handler stood on
+     the green Save row and the red Delete row had none — Delete did
+     nothing and Save deleted. Now Delete deletes and the second row
+     only keeps the board (closes, changes nothing). */
+  panel.querySelector('[data-act="keep"]').addEventListener('click', function(){ closePanel(); });
+  panel.querySelector('[data-act="del"]').addEventListener('click', function(){
     closePanel();
     if (t.kind === 'cover'){
       if (store.coverHidden.indexOf(t.slot) === -1) store.coverHidden.push(t.slot);
@@ -7252,7 +7283,7 @@ window.__nayaBakePage = bakePage; /* BOOK FIX 12 (K): the public save/install bu
 /* ---- the plus: WHERE first (before · after · replace), then the
         arrangement — every choice a living Hub-style row ---- */
 var addPos = 'after';
-var btnTog = { thirds:true, 'tt-left':true, 'tt-right':true, full:true };
+var btnTog = { thirds:false, 'tt-left':false, 'tt-right':false, full:false }; /* CURE 2026-12-11 (walk, toggle): the button is OFF by default on a new board — the citizen turns it ON (toggle -> creator -> Save -> it seats). */
 plus.addEventListener('click', function(){
   openPanel('<div class="clone-title">Add a board</div>' +
     '<p class="clone-note">Where should the new board stand?</p>' +
@@ -7732,6 +7763,20 @@ function btnStarter(layout){
   ch.btn = { label:'Learn more', url:'https://nayanet.app/' };
   return ch;
 }
+function setBoardBtnOn(idx, on){
+  /* CURE 2026-12-11 (walk, toggle): the one flip both toggle homes use —
+     the record is kept (its words and destination survive an OFF), only
+     its on flag changes; the store seam and the group record move
+     together, the save is the build's own, and the board re-seats. */
+  var g = GROUPS[idx]; if (!g) return null;
+  var rec = (store.btns && store.btns[idx]) || g.btn || null;
+  if (!rec) return null;
+  var next = Object.assign({}, rec, { on: !!on });
+  if (!store.btns) store.btns = {};
+  store.btns[idx] = next; g.btn = next; save();
+  if (idx === current) renderBoardBtn();
+  return next;
+}
 function boardBtnData(){
   var g = GROUPS[current]; if (!g) return null;
   /* CURE 2026-12-11 (hard gate item 4): an explicit removal at the store
@@ -7932,7 +7977,7 @@ function renderBoardBtn(){
   document.querySelectorAll('.clone-btn-slot').forEach(function(n){ n.remove(); });
   if (typeof END_MODE !== 'undefined' && END_MODE) return;
   if (onCover()) return;
-  var b = boardBtnData(); if (!b || (!b.url && !b.on)) return;
+  var b = boardBtnData(); if (!b || b.on === false || (!b.url && !b.on)) return; /* CURE 2026-12-11: an explicit OFF (on === false) never seats */
   /* host = the board's standing text panel: the centre text panel when it
      stands, else a side text panel — always the first candidate whose
      layer actually stands on the stage (a collapsed 0x0 seat at this
@@ -7984,6 +8029,7 @@ function openBtnEditor(){
     '<label class="ann-lab">The button\u2019s words<input class="clone-url btn-f-label" type="text" value="' + escAttr(b.label || '') + '"></label>' +
     '<label class="ann-lab">Where it goes<input class="clone-url btn-f-url" type="url" value="' + escAttr(b.url || '') + '"></label>' +
     rowHTML('btnsave', FLOW.emerald, SVG.go, 'Save') +
+    '<div style="height:8px"></div>' + rowHTML('btntog', FLOW.gold, SVG.go, 'Button on / off') +
     '<div style="height:8px"></div>' + rowHTML('sbsmart', FLOW.magenta, SVG.plus, 'Smart Button — the official button page'));
   panel.querySelector('[data-act="btnsave"]').addEventListener('click', function(){
     var prevB = (store.btns && store.btns[idx]) || (GROUPS[idx] && GROUPS[idx].btn) || {};
@@ -7999,6 +8045,24 @@ function openBtnEditor(){
     if (current === idx) renderSlide();
     toast(ok ? 'Saved — the button stands.' : 'That save did not land — try again.');
   });
+  var btRow2 = panel.querySelector('[data-act="btntog"]');
+  if (btRow2){
+    btRow2.classList.add('has-tog');
+    var btTg2 = document.createElement('span');
+    btTg2.className = 'clone-tog'; btTg2.setAttribute('role', 'switch');
+    var bd2 = boardBtnData();
+    btTg2.setAttribute('aria-checked', (bd2 && bd2.on !== false) ? 'true' : 'false');
+    btTg2.setAttribute('aria-label', 'Button on or off for this board');
+    btTg2.innerHTML = '<i></i>';
+    btRow2.appendChild(btTg2);
+    btRow2.addEventListener('click', function(){
+      var cur2 = boardBtnData();
+      var on2 = !!(cur2 && cur2.on !== false);
+      if (on2){ setBoardBtnOn(idx, false); closePanel(); toast('Button off \u2014 this board stands plain, with its N.'); }
+      else if (cur2){ setBoardBtnOn(idx, true); closePanel(); toast('Button on \u2014 it stands on this board.'); }
+      else { btTg2.setAttribute('aria-checked', 'true'); toast('Set the button\u2019s words and destination, then Save \u2014 it stands.'); }
+    });
+  }
   panel.querySelector('[data-act="sbsmart"]').addEventListener('click', function(){
     sbSlotBoard = idx;
     closePanel();
@@ -8562,6 +8626,7 @@ aEl.addEventListener('error', function(){
   if (!eng.queue || !eng.key) return;
   eng.queue = false;
   try{ eng.media.pause(); }catch(e){}
+  toast2('That audio could not play here.'); /* CURE 2026-12-11 (walk, add audio): a failed voice chunk stopped the queue in silence — the board said READY forever. The failure is now told plainly. */
   refreshDecks(); refreshMini();
 }, true);
 
@@ -8672,7 +8737,7 @@ function seatAll(){
     refreshDeck(seat, key);
   });
 }
-function markOwner(seat, h){ seat.classList.toggle('owner', !!h.querySelector('.clone-tool')); }
+function markOwner(seat, h){ /* CURE 2026-12-11 (walk, deck X): the tool stands on the board's OUTER host, never inside the layer the deck seats in, so the old check never found it and the X never showed. Owner is the page's owner view (body.page-owner), as everywhere else in this build. */ var host = h.closest('#slideBoardsA, #slideBoardsB, #slideTextCenter, #slideMain'); seat.classList.toggle('owner', document.body.classList.contains('page-owner') || !!h.querySelector('.clone-tool') || !!(host && host.querySelector('.clone-tool'))); }
 function fmt(t){
   if (!isFinite(t) || t < 0) t = 0;
   var m = Math.floor(t / 60), s = Math.floor(t % 60);
@@ -9537,6 +9602,10 @@ new MutationObserver(syncOwnerDoor).observe(document.body, { attributes:true, at
    44px like every signature N, not the 88px centre-door size. */
 #screen-slide.end-mode #slideTextCenter .end-ball .ib-n{width:44px!important;height:44px!important}
 #screen-slide.end-mode #slideTextCenter .end-ball .ib-n img{width:44px!important;height:44px!important}
+/* CURE 2026-12-11 (walk, add audio): a board carrying a video keeps its
+   video — the deck seats in flow UNDER it instead of covering it whole.
+   Picture and text boards keep the standing full-board deck. */
+.ib-layer:has(.ib-vid) > .pc-seat{position:relative!important;inset:auto!important}
 </style>
 <script id="queen-seat-anatomy">
 /* ============ THE QUEEN — SEAT ANATOMY (2026-12-10 seat round) ============
@@ -9598,7 +9667,15 @@ function anyPanelVisible(){
 }
 function ballSrc(){
   var img = document.querySelector('#screen-slide .ib-n img');
-  return img ? img.getAttribute('src') : null;
+  if (img) return img.getAttribute('src');
+  /* CURE 2026-12-11 (walk, added boards): a fresh board may carry no
+     authored N anywhere in the slide — borrowing the picture from a
+     standing N then reads null and the seat stays N-less forever. Fall
+     back to the build's own embedded ball, the source the base itself
+     builds authored Ns from. */
+  try { if (typeof EMBED !== 'undefined' && EMBED && EMBED.ball) return EMBED.ball; } catch(e){}
+  var any = document.querySelector('.ib-n img');
+  return any ? any.getAttribute('src') : null;
 }
 function makeDefaultN(){
   var src = ballSrc(); if (!src) return null;
