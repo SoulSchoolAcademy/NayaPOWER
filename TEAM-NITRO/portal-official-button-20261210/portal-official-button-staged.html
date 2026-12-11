@@ -3194,7 +3194,7 @@ button.fp-circle-n:active{transform:scale(.97)}
           <form id="entryForm" class="fp-deed">
             <input id="userName" class="input" type="text" placeholder="Your name" autocomplete="name" autocapitalize="words" autofocus required>
             <button class="enter eb ebv eb10 eb101 eb102 eb--board" type="submit" style="--nc:#07925f" aria-label="Enter NayaNET"><span class="jwrap"><span class="jscale"><span class="orb nb-official" aria-hidden="true"><span class="cast"></span><span class="back"></span><span class="under"></span><span class="halo"></span><span class="ring ring-outer"><span class="comet-spill"></span><span class="comet-tail"></span><span class="comet-filament"></span><span class="comet-head head-a"></span><span class="comet-head head-b"></span></span><span class="rim"></span><span class="segs"></span><span class="core"><span class="marble"></span><span class="core-shade"></span></span><span class="ring ring-inner"></span><span class="glyph"><span class="n-letter">N</span></span><span class="sheen"></span><span class="ripple"></span></span></span></span><span class="eb-label"><span aria-hidden="true">→</span> Enter NayaNET <span aria-hidden="true">←</span></span><span class="eb-sheen"></span><span class="eb-shine"></span></button>
-            <a class="fp-enter-logo" href="https://anatomy.nayanet.app/" aria-label="Learn about NayaNET"><span class="orb nb-official" data-orb="n" style="--s:64px" role="img" aria-label="NayaNET"></span></a>
+            <a class="fp-enter-logo" href="https://anatomy.nayanet.app/" aria-label="Learn about NayaNET"><span class="eb eb10 eb101 eb10--c2 fp-orbhost" style="--eb-orb:64px"><span class="jwrap"><span class="jscale"><span class="orb nb-official" aria-hidden="true"><span class="cast"></span><span class="back"></span><span class="under"></span><span class="halo"></span><span class="ring ring-outer"><span class="comet-spill"></span><span class="comet-tail"></span><span class="comet-filament"></span><span class="comet-head head-a"></span><span class="comet-head head-b"></span></span><span class="rim"></span><span class="segs"></span><span class="core"><span class="marble"></span><span class="core-shade"></span></span><span class="ring ring-inner"></span><span class="glyph"><span class="n-letter">N</span></span><span class="sheen"></span><span class="ripple"></span></span></span></span></span></a>
           </form>
                     
 <style>
@@ -10064,6 +10064,29 @@ body.fp-returning #jumpBackIn.eb.eb::after, body.fp-returning #newAccountLine.eb
 #jumpBackIn.eb .orb, #newAccountLine.eb .orb, #entryForm .eb .orb{--s:var(--eb-orb)}
 #jumpBackIn.eb:hover .orb, #newAccountLine.eb:hover .orb, #entryForm .eb:hover .orb{
   filter:drop-shadow(0 calc(var(--s)*.10) calc(var(--s)*.16) rgba(0,0,0,.62)) drop-shadow(0 2px 3px rgba(0,0,0,.5));
+}
+</style>
+<style id="portal-name-ball-fix-20261211">
+/* ============ PORTAL NAME BALL FIX 20261211 — Shawn's eye 2026-12-11 ~08:04 MST, STAGED ============
+   The N on the entrance ball is now the OFFICIAL ball: the Smart Button
+   reference construction (elite-button v10.2 family) taken whole — the
+   same 719-char jwrap stack the entrance's three buttons carry, seated
+   standalone exactly as the Smart Button page seats its own standalone
+   ball: an .eb host with display:contents (the reference's .bb-orbhost
+   rule), so no pill face paints — only the ball, at its real 64px
+   layout size, no zoom. The CSS that paints it is the v102 file already
+   on this page verbatim (official-button seam). No new values.
+   CENTRING: in the fresh view the stack rides lower so the NAME FIELD's
+   centre lands on the disc's centre (probe-measured at 390px: input
+   centre y 363.73 vs disc centre y 417.39, under the phone seat's
+   winning translateY(20px) — the shift below replaces that seat at
+   higher specificity, same media range, fresh view only; and the
+   logo's top margin 10px -> 4px so the N ball stays
+   inside the disc). The returning stack keeps its own seats. */
+.fp-orbhost{display:contents}
+@media (max-width:640px){
+body:not(.fp-returning) .portal > .core.orb .content{transform:translateY(71.7px)}
+body:not(.fp-returning) .portal .fp-enter-logo{margin-top:4px}
 }
 </style>
 </body>
