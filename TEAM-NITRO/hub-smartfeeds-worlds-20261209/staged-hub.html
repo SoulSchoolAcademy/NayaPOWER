@@ -4948,7 +4948,7 @@ setInterval(function(){var bar=document.querySelector('.notif-bar');if(!bar)retu
 
 <div id="uhViewBanner"></div>
 </div>
-<div id="uhChooser" role="dialog" aria-modal="true" aria-label="Choose your feed"><div id="uhChooserCard"><button type="button" class="uh-x" onclick="window.uhCloseFeedChooser()" aria-label="Close">✕</button><h2>Choose your feed</h2><p>Home, your worlds, and the news — one tap.</p><div class="uh-ch"><button type="button" onclick="window.uhChoose('collective','/hub/feed')"><b>Home / Hub</b><small>Collective, Personal, Activity — the Hub hub</small></button><button type="button" onclick="window.uhChoose('personal','/hub/feed-personal')"><b>Personal — Shawn Vibert</b><small>Your personal feed</small></button><button type="button" onclick="window.uhChoose('business')"><b>Business — Your Business</b><small>Your business feed</small></button><button type="button" onclick="window.uhChoose('world')"><b>World — Your World</b><small>Your world, your personal feed, and the collective</small></button><button type="button" onclick="window.uhChoose('news')"><b>News Feed — local, province, global</b><small>Local news · Provincial news · Global news</small></button><button type="button" onclick="window.uhChooseYouTube()"><b>YouTube</b><small>YouTube — yours and the collective's</small></button></div></div></div>
+<div id="uhChooser" role="dialog" aria-modal="true" aria-label="Choose your feed"><div id="uhChooserCard"><button type="button" class="uh-x" onclick="window.uhCloseFeedChooser()" aria-label="Close">✕</button><h2>Choose your feed</h2><p>Home, your worlds, and the news — one tap.</p><div class="uh-ch"><button type="button" onclick="window.uhChoose('collective','/hub/feed')"><b>Home / Hub</b><small>Wisdom Feed, Personal, Activity — the Hub hub</small></button><button type="button" onclick="window.uhChoose('personal','/hub/feed-personal')"><b>Personal — Shawn Vibert</b><small>Your personal feed</small></button><button type="button" onclick="window.uhChoose('business')"><b>Business — Your Business</b><small>Your business feed</small></button><button type="button" onclick="window.uhChoose('world')"><b>World — Your World</b><small>Your world, your personal feed, and the collective</small></button><button type="button" onclick="window.uhChoose('news')"><b>News Feed — local, province, global</b><small>Local news · Provincial news · Global news</small></button><button type="button" onclick="window.uhChooseYouTube()"><b>YouTube</b><small>YouTube — yours and the collective's</small></button></div></div></div>
 <div id="uhRoom" role="dialog" aria-modal="true" aria-label="Room"><div id="uhRoomCard"><div id="uhRoomBar"><h2 id="uhRoomTitle">Room</h2><button type="button" onclick="window.uhCloseRoom()">← Back to the Hub</button></div><iframe id="uhRoomFrame" title="Room"></iframe><div id="uhRoomBody" style="display:none"></div></div></div>
 <style id="uh-r11-top">
 /* R11 — Hub top restored to the correct picture (2026-11-25). Top only. */
@@ -4988,7 +4988,7 @@ setInterval(function(){var bar=document.querySelector('.notif-bar');if(!bar)retu
 (function(){
 "use strict";
 window.uhLensTabs = function(stream){
-  var C=['collective','COLLECTIVE',"The whole network's smart-notes feed",'/hub/feed','#d4a017','\u2726'];
+  var C=['collective','WISDOM FEED',"The whole network's smart-notes feed",'/hub/feed','#d4a017','\u2726'];
   var P=['personal','PERSONAL','Your personal smart notes','/hub/feed-personal','#0f52ba','\u25C6'];
   var A=['activity','ACTIVITY','The activity going on in the network','/hub/feed-activity','#07925f','\u2605'];
   if(stream==='personal') return [P,C,A];
@@ -4996,7 +4996,7 @@ window.uhLensTabs = function(stream){
   return [C,P,A];
 };
 var VIEWS = {
-  collective:{name:'Collective', cover:'photo', label:'Collective — the whole network', person:'Naya', motto:'Together we grow'},
+  collective:{name:'Wisdom Feed', cover:'photo', label:'Wisdom Feed — the whole network', person:'Naya', motto:'Together we grow'},
   personal:{name:'Personal — Naya', cover:'photo', label:'Personal — your world', person:'Naya', motto:'Together we grow'},
   business:{name:'Business', cover:'gold', label:'Business — your business feed', person:'Your Business', motto:'Your business, your world — share it, grow it, run it from here.'},
   world:{name:'World', cover:'green', label:'World — your world feed', person:'Your World', motto:'Your world, your people — everything you love in one place.'},
@@ -5034,7 +5034,7 @@ function setPerson(name, motto){
   }
 }
 window.uhTargetLensOrder = function(view){
-  return {collective:['COLLECTIVE','PERSONAL','ACTIVITY'], personal:['PERSONAL','COLLECTIVE','ACTIVITY'], activity:['ACTIVITY','PERSONAL','COLLECTIVE'], business:['BUSINESS','PERSONAL','COLLECTIVE'], world:['WORLD','PERSONAL','COLLECTIVE'], news:['NEWS','PERSONAL','COLLECTIVE']}[view] || ['COLLECTIVE','PERSONAL','ACTIVITY'];
+  return {collective:['WISDOM FEED','PERSONAL','ACTIVITY'], personal:['PERSONAL','WISDOM FEED','ACTIVITY'], activity:['ACTIVITY','PERSONAL','WISDOM FEED'], business:['BUSINESS','PERSONAL','WISDOM FEED'], world:['WORLD','PERSONAL','WISDOM FEED'], news:['NEWS','PERSONAL','WISDOM FEED']}[view] || ['WISDOM FEED','PERSONAL','ACTIVITY'];
 };
 window.uhSetView = function(view){
   var v = VIEWS[view] || VIEWS.collective;
@@ -5062,7 +5062,7 @@ window.uhSetView = function(view){
     var vt = document.getElementById('uhViewTab');
     var tabByLabel = function(lab){ var f=null; tabs.forEach(function(t){ var bEl=t.querySelector('b'); if(bEl && bEl.textContent.trim()===lab) f=t; }); return f; };
     if(isViewTab && !vt){
-      var src = tabByLabel('COLLECTIVE') || tabs[0];
+      var src = tabByLabel('WISDOM FEED') || tabs[0];
       vt = src.cloneNode(true); vt.id = 'uhViewTab';
       var bb = vt.querySelector('b'); if(bb) bb.textContent = order[0];
       var jw = vt.querySelector('.tab-jewel'); if(jw) jw.style.setProperty('--jc', view==='business' ? '#8e24aa' : view==='world' ? '#07925f' : '#0f52ba');
@@ -5093,7 +5093,7 @@ window.uhSetView = function(view){
     document.querySelectorAll('.lens-tabs .lens-tab').forEach(function(t){
       var b=t.querySelector('b'); if(!b) return;
       var lab=b.textContent.trim();
-      var match=(view==='collective'&&lab==='COLLECTIVE')||(view==='personal'&&lab==='PERSONAL')||(view==='activity'&&lab==='ACTIVITY');
+      var match=(view==='collective'&&lab==='WISDOM FEED')||(view==='personal'&&lab==='PERSONAL')||(view==='activity'&&lab==='ACTIVITY');
       t.classList.toggle('active', !!match);
     });
   }
@@ -7900,7 +7900,7 @@ window.BoardActions = (() => {
     catPanel.appendChild(head);
     const choices = [
       ['Pin to Personal feed', 'feed:personal', '#0f52ba'],
-      ['Pin to Collective feed', 'feed:collective', '#d4a017'],
+      ['Pin to Wisdom Feed', 'feed:collective', '#d4a017'],
       ['Save to vault', 'vault', '#8e24aa'],
       ['Save to a list', 'list', '#0f52ba']
     ];
@@ -11069,7 +11069,7 @@ window.NayaJewels = (() => {
     /* — Lens: THREE buttons in one row, real navigation (HUB GO-LIVE ROUND 2 2026-11-24, Shawn ~10:41 MST: Collective · Personal · Activity, in this order. Business and Thing are not lenses — Business lives on the Personal page. ROUND 3: the Business/Thing routes are removed entirely; old links land on Collective. Worlds are reached from the bottom bar's WORLDS button, not as feed tabs.) — */
     const lens = el('nav', 'lens-tabs');
     lens.setAttribute('aria-label', 'Feed lens');
-    const tabs = (window.uhLensTabs ? window.uhLensTabs(stream) : [['collective', 'COLLECTIVE', 'The whole network\'s smart-notes feed', '/hub/feed', '#d4a017', '\u2726'], ['personal', 'PERSONAL', 'Your personal smart notes', '/hub/feed-personal', '#0f52ba', '\u25C6'], ['activity', 'ACTIVITY', 'The activity going on in the network', '/hub/feed-activity', '#07925f', '\u2605']]);
+    const tabs = (window.uhLensTabs ? window.uhLensTabs(stream) : [['collective', 'WISDOM FEED', 'The whole network\'s smart-notes feed', '/hub/feed', '#d4a017', '\u2726'], ['personal', 'PERSONAL', 'Your personal smart notes', '/hub/feed-personal', '#0f52ba', '\u25C6'], ['activity', 'ACTIVITY', 'The activity going on in the network', '/hub/feed-activity', '#07925f', '\u2605']]);
     tabs.forEach(([key, label, sub, path, color, glyph]) => {
       const b = el('button', 'primo theme-purple elev-2 lens-tab lens-' + key + (stream === key ? ' active' : ''));
       b.setAttribute('aria-current', stream === key ? 'true' : 'false');
@@ -14297,7 +14297,7 @@ function ConnectRoom() {
   askWrap.innerHTML =
     '<div class="board-h sh-board" style="--bc:#0f52ba;cursor:pointer;max-width:640px;margin:64px auto 48px;" onclick="uhOpenFeedChooser()">' +
       '<div class="bh-icon">?</div>' +
-      '<div class="bh-text"><h3>Feed</h3><p>choose your feed — Collective, Personal, Activity</p></div>' +
+      '<div class="bh-text"><h3>Feed</h3><p>choose your feed — Wisdom Feed, Personal, Activity</p></div>' +
       '<button class="bh-btn" type="button" onclick="event.stopPropagation();uhOpenFeedChooser()">Feed</button>' +
     '</div>';
   wrap.appendChild(askWrap);
@@ -26571,7 +26571,7 @@ function wrapSetView(){
 
 /* ---------- CREATE POST — the Smart Post composer ---------- */
 function destOptions(sel){
-  var o='<option value="collective"'+(sel==='collective'?' selected':'')+'>The Collective feed — everyone</option>'
+  var o='<option value="collective"'+(sel==='collective'?' selected':'')+'>The Wisdom Feed — everyone</option>'
       +'<option value="personal"'+(sel==='personal'?' selected':'')+'>Personal — only you</option>';
   state.worlds.forEach(function(w){ o+='<option value="world:'+esc(w.name)+'"'+(sel==='world:'+w.name?' selected':'')+'>World — '+esc(w.name)+'</option>'; });
   return o;
@@ -26668,7 +26668,7 @@ function openPost(){
     blocks.forEach(function(b){ var c=colMap[String(b.label||'').toUpperCase()]; if(c&&!row[c]) row[c]=b.body; });
     status(body,'Publishing…');
     postRow(row).then(function(){
-      status(body,'Published. Your post is live in '+(world?('the '+world+' world feed'):personal?'your Personal feed':'the Collective feed')+'.');
+      status(body,'Published. Your post is live in '+(world?('the '+world+' world feed'):personal?'your Personal feed':'the Wisdom Feed')+'.');
       loadWorldPosts().then(function(){ renderCreations(); });
       var btn=body.querySelector('#amdPublish'); btn.textContent='See it in the feed →';
       btn.onclick=function(){
@@ -27490,7 +27490,7 @@ header.top .powercast-topbtn svg{width:24px!important;height:24px!important}
        many (the CONNECT seg's people), PERSONAL = the one (the sidebar
        Personal ball's person), ACTIVITY = the doing (the ACTIVITY seg's
        pulse) — every path harvested from the page's own family. — */
-    var NAMES = { collective: 'Collective Feed', personal: 'Personal Feed', activity: 'Activity Feed' };
+    var NAMES = { collective: 'Wisdom Feed', personal: 'Personal Feed', activity: 'Activity Feed' };
     function segSvg(key){ var sg = document.querySelector('.notif-seg[data-notif="' + key + '"]'); return sg ? sg.querySelector('svg') : null; }
     var tabs = document.querySelectorAll('.lens-tab');
     for (var i = 0; i < tabs.length; i++) {
@@ -28324,7 +28324,7 @@ header.top .notif-light.seen .nl-dot{animation:none;opacity:.45;box-shadow:none}
     var vt=document.getElementById('uhViewTab');
     if(vt && !vt.hasAttribute('data-ytf-view')) return false; /* a room view owns the slot — not ours to touch */
     if(!vt){
-      var src=L.byLabel('COLLECTIVE')||L.tabs[0];
+      var src=L.byLabel('WISDOM FEED')||L.tabs[0];
       vt=src.cloneNode(true);
       vt.id='uhViewTab'; vt.setAttribute('data-ytf-view','1');
       /* the clone drops the lens-collective class: the Smart Tabs
@@ -28345,11 +28345,11 @@ header.top .notif-light.seen .nl-dot{animation:none;opacity:.45;box-shadow:none}
       var bb2=vt.querySelector('b'); if(bb2 && bb2.textContent.trim()!=='YOUTUBE FEED') bb2.textContent='YOUTUBE FEED';
       var act2=L.byLabel('ACTIVITY'); if(act2) act2.style.display='none';
     }
-    var pers=L.byLabel('PERSONAL'), coll=L.byLabel('COLLECTIVE');
+    var pers=L.byLabel('PERSONAL'), coll=L.byLabel('WISDOM FEED');
     var want=[vt,pers,coll].filter(Boolean);
     var vis=L.all.filter(function(t){ var b=t.querySelector('b'); return t.style.display!=='none' && b && b.textContent.trim(); });
     var curNames=vis.map(function(t){ return t.querySelector('b').textContent.trim(); }).join('|');
-    if(curNames!=='YOUTUBE FEED|PERSONAL|COLLECTIVE'){
+    if(curNames!=='YOUTUBE FEED|PERSONAL|WISDOM FEED'){
       want.forEach(function(t){ L.row.appendChild(t); });
       L.all.forEach(function(t){ if(want.indexOf(t)===-1) L.row.appendChild(t); });
     }
@@ -29585,7 +29585,7 @@ document.addEventListener('keydown', function(ev){
   var WORLDS = [
     { key: 'personal', label: 'Personal', color: '#0f52ba', hash: '#/hub/feed-personal' },
     { key: 'activity', label: 'Activity', color: '#07925f', hash: '#/hub/feed-activity' },
-    { key: 'collective', label: 'Collective', color: '#d4a017', hash: '#/hub/feed' }
+    { key: 'collective', label: 'Wisdom Feed', color: '#d4a017', hash: '#/hub/feed' }
   ];
   function augment(panel){
     if (!window.matchMedia || !window.matchMedia('(max-width: 640px)').matches) return;
@@ -29905,11 +29905,11 @@ document.addEventListener('keydown', function(ev){
 (function(){
   'use strict';
   var PRESETS = {
-    collective: ['COLLECTIVE','PERSONAL','ACTIVITY'],
-    personal:   ['PERSONAL','BUSINESS','COLLECTIVE'],
-    business:   ['BUSINESS','PERSONAL','COLLECTIVE'],
-    world:      ['WORLD','PERSONAL','COLLECTIVE'],
-    ytfeed:     ['YOUTUBE FEED','PERSONAL','COLLECTIVE']
+    collective: ['WISDOM FEED','PERSONAL','ACTIVITY'],
+    personal:   ['PERSONAL','BUSINESS','WISDOM FEED'],
+    business:   ['BUSINESS','PERSONAL','WISDOM FEED'],
+    world:      ['WORLD','PERSONAL','WISDOM FEED'],
+    ytfeed:     ['YOUTUBE FEED','PERSONAL','WISDOM FEED']
   };
   var origOrder = window.uhTargetLensOrder;
   window.uhTargetLensOrder = function(view){
@@ -29942,7 +29942,7 @@ document.addEventListener('keydown', function(ev){
       vt.style.display = '';
       vt.onclick = function(){ if (window.uhSetView) window.uhSetView('business'); };
     } else {
-      var src = L.byLabel('COLLECTIVE') || L.tabs[0]; if (!src) return;
+      var src = L.byLabel('WISDOM FEED') || L.tabs[0]; if (!src) return;
       vt = src.cloneNode(true);
       vt.id = 'uhViewTab';
       var bb = vt.querySelector('b'); if (bb) bb.textContent = 'BUSINESS';
@@ -29954,7 +29954,7 @@ document.addEventListener('keydown', function(ev){
       L.row.insertBefore(vt, L.row.firstChild);
     }
     var act = L.byLabel('ACTIVITY'); if (act) act.style.display = 'none';
-    var want = [L.byLabel('PERSONAL'), vt, L.byLabel('COLLECTIVE')].filter(Boolean);
+    var want = [L.byLabel('PERSONAL'), vt, L.byLabel('WISDOM FEED')].filter(Boolean);
     want.forEach(function(t){ L.row.appendChild(t); });
     L.extras.forEach(function(t){ L.row.appendChild(t); }); /* '+' quick-add stays last */
   }
