@@ -2570,6 +2570,27 @@ document.querySelectorAll(".ebpp").forEach(function (b) {
            housing (the clean-ball law stands) — told on the ball
            itself, not only by its row far below. */
         out.push(root + ' .bb-ballbtn[data-i="' + i + '"].bb-active{filter:drop-shadow(0 0 10px ' + rgba(c, .8) + ")}");
+        /* PURPLE FIX-2 (checker GOES BACK, CHECKER-VERDICT-PURPLE
+           item 3, orb-mode leg): the stage ball's bottom arc stayed
+           purple whatever colour was picked — the emerald ball's arc
+           sampled (80,46,136) hue 262°, the grape's own hue. The
+           carrier, proven by layer bisection on the served build
+           (fix2-diag2-probe.py): NOT the rim conic (the orb host is
+           display:contents — it has no box, its background cannot
+           paint) and NOT .under (killing it left the arc standing,
+           hue 265°, count 586) — it is the host's own ::after: the
+           chassis .eb101::after, "THE BOTTOM EDGE KEEPS ITS PURPLE",
+           the winner's violet wedge seated at 180° on every .eb101
+           element, and the orb host IS one (eb eb10 eb101). Killing
+           the host pseudos collapsed the arc (645 → ~2 saturated
+           pixels). The purple round's bottomSpot() cured this wedge
+           on the pill and on Save/Default, but dynRules never
+           emitted it for the orb hosts. It is emitted here now, per
+           ball, in THAT BALL's own colour — the winner's exact conic
+           geometry (same stops, same seat, same 2px band; the
+           chassis mask/animation stand untouched), only the colour
+           token substituted, the standing one-token rule. */
+        out.push(bottomSpot(root + ' .bb-ballbtn[data-i="' + i + '"] .bb-orbhost', c));
       }
     }
     return out.join("\n");
