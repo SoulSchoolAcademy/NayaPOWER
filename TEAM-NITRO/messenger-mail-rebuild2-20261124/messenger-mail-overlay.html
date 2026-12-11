@@ -868,6 +868,57 @@ body .nm-toggle-dock{position:fixed !important;left:var(--bw,96px) !important;ri
 .port2-savemenu button.port2-choice{display:block;width:100%;text-align:left;margin-top:6px;padding:10px 12px;border-radius:10px;border:1.5px solid rgba(255,255,255,.14);background:linear-gradient(135deg,#141419 0%,#050607 50%,#141419 100%);color:#fff;font-size:15px;cursor:pointer;font-family:inherit}
 .port2-savemenu button.port2-choice:hover{border-color:#d4a017}
 </style>
+<style id="port3-css">
+/* PORT LANDING 3 — mail set: composer whole. */
+.port3-topwrap{display:flex;align-items:center;gap:10px}
+.port3-savebtn{border-radius:999px;border:1.5px solid rgba(255,255,255,.35);background:linear-gradient(180deg,#f6d67c,#d4a017 55%,#8a5f04);color:#050607;font-weight:800;font-size:15px;padding:10px 22px;cursor:pointer;font-family:inherit;box-shadow:0 6px 18px rgba(0,0,0,.55)}
+.port3-savewrap{position:relative}
+.port3-panel{position:absolute;right:0;top:calc(100% + 10px);width:264px;background:linear-gradient(180deg,#171720,#0f0f15 55%,#020203);border:1.5px solid rgba(255,255,255,.16);border-radius:14px;box-shadow:0 16px 32px rgba(0,0,0,.85);padding:12px;z-index:80}
+.port3-panel h4{margin:0 26px 8px 0;font-size:15px;letter-spacing:.06em;color:#fff}
+.port3-panel .port3-x{position:absolute;top:6px;right:6px;width:32px;height:32px;border-radius:50%;border:1.5px solid rgba(255,255,255,.25);background:#050607;color:#fff;font-size:16px;cursor:pointer}
+.port3-panel button.port3-choice{display:block;width:100%;text-align:left;margin-top:6px;padding:10px 12px;border-radius:10px;border:1.5px solid rgba(255,255,255,.14);background:linear-gradient(135deg,#141419,#050607 50%,#141419);color:#fff;font-size:15px;cursor:pointer;font-family:inherit}
+.port3-panel button.port3-choice:hover{border-color:#d4a017}
+.port3-panel .port3-status{margin-top:8px;font-size:13px;color:#f6d67c;min-height:16px}
+.port3-kit{display:flex;gap:8px;margin-top:8px;align-items:center}
+.port3-kit button{border-radius:999px;border:1.5px solid rgba(255,255,255,.3);background:linear-gradient(135deg,#141419,#050607 50%,#141419);color:#fff;font-size:13px;font-weight:700;padding:6px 14px;cursor:pointer;font-family:inherit}
+.port3-kit .port3-saved{font-size:13px;color:#7ee2ae}
+.port3-bodykit{display:flex;align-items:center;gap:10px;margin-top:10px;position:relative}
+.port3-bodykit .port3-wc{font-size:13px;color:#cfd3e0}
+.port3-plus{width:40px;height:40px;border-radius:50%;border:1.5px solid rgba(255,255,255,.35);background:radial-gradient(120% 120% at 30% 24%,#3a3a46,#141419 42%,#050607 78%,#000);color:#fff;font-size:20px;cursor:pointer;line-height:1}
+.port3-menu{position:absolute;left:0;bottom:calc(100% + 8px);width:250px;background:linear-gradient(180deg,#171720,#0f0f15 55%,#020203);border:1.5px solid rgba(255,255,255,.16);border-radius:14px;box-shadow:0 16px 32px rgba(0,0,0,.85);padding:12px;z-index:80}
+.port3-menu h4{margin:0 26px 8px 0;font-size:15px;color:#fff}
+.port3-menu .port3-x{position:absolute;top:6px;right:6px;width:32px;height:32px;border-radius:50%;border:1.5px solid rgba(255,255,255,.25);background:#050607;color:#fff;font-size:16px;cursor:pointer}
+.port3-menu button.port3-mi{display:block;width:100%;text-align:left;margin-top:6px;padding:10px 12px;border-radius:10px;border:1.5px solid rgba(255,255,255,.14);background:linear-gradient(135deg,#141419,#050607 50%,#141419);color:#fff;font-size:15px;cursor:pointer;font-family:inherit}
+.port3-menu button.port3-mi:hover{border-color:#0f52ba}
+.port3-menu .port3-linkrow{display:flex;gap:6px;margin-top:8px}
+.port3-menu .port3-linkrow input{flex:1;min-width:0;background:#0b0b10;border:1.5px solid rgba(255,255,255,.2);border-radius:8px;color:#fff;padding:8px;font-size:14px}
+.port3-boards{margin-top:12px;display:flex;flex-direction:column;gap:12px}
+.port3-board{border:1.5px solid rgba(255,255,255,.16);border-radius:14px;background:linear-gradient(180deg,#12121a,#050607);padding:10px}
+.port3-board img,.port3-board video,.port3-board iframe{width:100%;border-radius:10px;display:block}
+.port3-board iframe{aspect-ratio:16/9;border:0}
+.port3-board .port3-brow{display:flex;gap:8px;margin-top:8px;justify-content:flex-end}
+.port3-board .port3-brow button{border-radius:999px;border:1.5px solid rgba(255,255,255,.3);background:#050607;color:#fff;font-size:13px;font-weight:700;padding:6px 14px;cursor:pointer;font-family:inherit}
+.port3-board .port3-onair{font-size:12px;letter-spacing:.14em;color:#ff5d5d;font-weight:800;margin-bottom:6px}
+.port3-board audio{width:100%}
+.port3-sig{margin-top:14px;border:1.5px solid rgba(255,255,255,.16);border-radius:14px;background:linear-gradient(180deg,#12121a,#050607);padding:12px}
+.port3-sig h4{margin:0 0 6px;font-size:14px;letter-spacing:.08em;color:#fff}
+.port3-sig .port3-sigbody{font-size:15px;color:#fff;line-height:1.55;white-space:pre-wrap}
+.port3-sig .port3-dia{color:#c0c6d4}
+.port3-sig textarea{width:100%;min-height:64px;background:#0b0b10;border:1.5px solid rgba(255,255,255,.2);border-radius:8px;color:#fff;padding:8px;font-size:15px;font-family:inherit}
+.port3-footpreview{border-radius:999px;border:1.5px solid rgba(255,255,255,.35);background:linear-gradient(135deg,#141419,#050607 50%,#141419);color:#fff;font-weight:800;font-size:14px;padding:10px 20px;cursor:pointer;font-family:inherit}
+.port3-pvpulse{outline:2px solid #d4a017!important;outline-offset:3px}
+.fx15-preview .port3-pvimg{max-width:120px;border-radius:8px;margin-top:6px}
+.fx15-preview .port3-pvsig{margin-top:6px;font-size:13px;color:#cfd3e0;white-space:pre-wrap}
+.port3-newmail{border-radius:999px;border:1.5px solid rgba(255,255,255,.35);background:linear-gradient(135deg,#141419,#050607 50%,#141419);color:#fff;font-weight:800;font-size:14px;padding:9px 18px;cursor:pointer;font-family:inherit;margin-left:8px}
+.port3-newmail:hover{border-color:#07925f}
+.ml-thread .port3-restore{margin-left:8px;border-radius:999px;border:1.5px solid #6d28d9;background:#050607;color:#fff;font-size:12px;font-weight:700;padding:4px 12px;cursor:pointer;font-family:inherit}
+.port3-drafts{margin:12px;border:1.5px solid rgba(109,40,217,.55);border-radius:14px;background:linear-gradient(180deg,#12121a,#050607);padding:12px}
+.port3-drafts h4{margin:0 0 8px;font-size:13px;letter-spacing:.08em;color:#fff}
+.port3-draft-row{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid rgba(255,255,255,.08)}
+.port3-draft-meta{flex:1;min-width:0;font-size:14px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.port3-draft-restore{border-radius:999px;border:1.5px solid #6d28d9;background:#050607;color:#fff;font-size:13px;font-weight:700;padding:6px 14px;cursor:pointer;font-family:inherit}
+.port3-draft-x{width:32px;height:32px;border-radius:50%;border:1.5px solid rgba(255,255,255,.25);background:#050607;color:#fff;font-size:15px;cursor:pointer}
+</style>
 </head><body>
 <div class="royal-frame" aria-hidden="true"></div>
 <!-- SIMPLE NAVIGATION - pure HTML, always works -->
@@ -16713,6 +16764,361 @@ window.__trapFix = { tick: tick, ensureCompose: ensureCompose, state: S };
     }
   }
   apply(); setInterval(apply, 800);
+})();
+</script>
+<script id="port3-js">
+/* PORT LANDING 3 — mail set. House seam pattern: poll + re-apply; every
+   control wires to the overlay's own stores and systems. */
+(function(){
+  function $(s, r){ return (r||document).querySelector(s); }
+  function $$(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); }
+  function me(){ return (window.__eliteMe) || localStorage.getItem('nayanet_smart_alias') || ''; }
+  function sigGet(){ try { return localStorage.getItem('nayanet.signature.v1') || ''; } catch(e){ return ''; } }
+  function sigSet(v){ try { localStorage.setItem('nayanet.signature.v1', v); } catch(e){} }
+  function sigDefault(){ var a = me(); return (a ? a + '\n' : '') + 'Sent with NayaNET'; }
+  function fields(modal){ return { sj: $('.mlx-subject', modal), bd: $('.mlx-body', modal) }; }
+  /* Drafts live in the citizen's own draft store — the overlay's seam-store
+     convention (fx13store pattern): a localStorage JSON store on the
+     citizen's device. The base layer's in-memory threads array is a boot
+     snapshot of the server read and is never written by a seam. */
+  var DRAFT_KEY = 'nayanet.mailDrafts.v1';
+  function draftsGet(){ try { var v = JSON.parse(localStorage.getItem(DRAFT_KEY) || '[]'); return Array.isArray(v) ? v : []; } catch(e){ return []; } }
+  function draftsSet(list){ try { localStorage.setItem(DRAFT_KEY, JSON.stringify(list)); return true; } catch(e){ return false; } }
+  function pushDraft(modal){
+    var f = fields(modal); if(!f.sj || !f.bd) return false;
+    var subject = f.sj.value.trim(), body = f.bd.value.trim();
+    if(!subject && !body) return false;
+    var list = draftsGet();
+    list.unshift({ id: 'draft-' + Date.now().toString(36), subject: subject || '(no subject)', body: body, ts: Date.now() });
+    return draftsSet(list.slice(0, 50));
+  }
+  function closePanel(){ var p = $('.port3-panel'); if(p && p.remove) p.remove(); }
+  function openSavePanel(wrap, modal){
+    closePanel();
+    var panel = document.createElement('div'); panel.className = 'port3-panel'; panel.setAttribute('role', 'menu');
+    panel.innerHTML = '<h4>Save — where to?</h4><button type="button" class="port3-x" aria-label="Close">\u00d7</button>'
+      + '<button type="button" class="port3-choice" data-p3save="drafts">Save to Drafts</button>'
+      + '<button type="button" class="port3-choice" data-p3save="note">Save as a note</button>'
+      + '<button type="button" class="port3-choice" data-p3save="post">Save as a post</button>'
+      + '<div class="port3-status" aria-live="polite"></div>';
+    wrap.appendChild(panel);
+    var status = $('.port3-status', panel);
+    $('.port3-x', panel).addEventListener('click', function(ev){ ev.stopPropagation(); closePanel(); });
+    $$('.port3-choice', panel).forEach(function(ch){
+      ch.addEventListener('click', function(ev){
+        ev.stopPropagation();
+        var kind = ch.getAttribute('data-p3save');
+        var f = fields(modal);
+        if(kind === 'drafts'){
+          status.textContent = pushDraft(modal) ? 'Saved to Drafts.' : 'Nothing to save yet — write something first.';
+        } else if(kind === 'post'){
+          var postBtn = $$('.ml-mode', modal).filter(function(b){ return /SMART POST/i.test(b.textContent || ''); })[0];
+          if(postBtn){ postBtn.click(); status.textContent = 'Now a Smart Post — Send posts it.'; }
+          else status.textContent = 'Post mode is not on this composer.';
+        } else if(kind === 'note'){
+          var subject = f.sj ? f.sj.value.trim() : '', body = f.bd ? f.bd.value.trim() : '';
+          if(!subject && !body){ status.textContent = 'Nothing to save yet — write something first.'; return; }
+          status.textContent = 'Saving as a note\u2026';
+          var done = function(ok, msg){ status.textContent = msg; };
+          try {
+            if(window.__eliteRpc){
+              window.__eliteRpc('hub_smart_notes', null).then(function(){}, function(){});
+              fetchNoteSave(subject, body, done);
+            } else done(false, 'Note saving is not reachable from here.');
+          } catch(e){ done(false, 'Note saving is not reachable from here.'); }
+        }
+      });
+    });
+  }
+  function fetchNoteSave(subject, body, done){
+    /* the page's own note path: an insert through its RPC helper when the
+       session door has settled; the outcome is reported, never faked. */
+    var alias = me();
+    if(!alias){ done(false, 'Sign in first — then Save as a note works.'); return; }
+    if(!window.__eliteRpcNow){ done(false, 'Note saving is not reachable from here.'); return; }
+    var SB = window.__eliteSB;
+    var tok = window.__eliteAuthToken && window.__eliteAuthToken();
+    if(!SB || !tok){ done(false, 'Sign in first — then Save as a note works.'); return; }
+    fetch(SB.url + '/rest/v1/hub_smart_notes', { method: 'POST', cache: 'no-store', headers: { 'apikey': SB.anon, 'Authorization': 'Bearer ' + tok, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' }, body: JSON.stringify({ owner_alias: alias, title: subject || 'Mail note', body: body, kind: 'note' }) })
+      .then(function(r){ done(r.ok, r.ok ? 'Saved as a note.' : 'The note could not be saved (' + r.status + ').'); })
+      .catch(function(){ done(false, 'The note could not be saved — the connection did not answer.'); });
+  }
+  function embedUrl(u){
+    var m;
+    if((m = u.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([\w-]{6,})/))) return 'https://www.youtube-nocookie.com/embed/' + m[1];
+    if((m = u.match(/vimeo\.com\/(\d+)/))) return 'https://player.vimeo.com/video/' + m[1];
+    if((m = u.match(/dailymotion\.com\/video\/([\w]+)/))) return 'https://www.dailymotion.com/embed/video/' + m[1];
+    return null;
+  }
+  function boardShell(cls){
+    var b = document.createElement('div'); b.className = 'port3-board ' + (cls || '');
+    return b;
+  }
+  function addPictureBoard(host, dataUrl){
+    var b = boardShell('port3-picboard');
+    b.innerHTML = '<img alt="Attached picture"><div class="port3-brow"><button type="button" class="port3-replace">Replace</button><button type="button" class="port3-remove">Remove</button></div>';
+    b.querySelector('img').src = dataUrl;
+    $('.port3-replace', b).addEventListener('click', function(){ pickImage(host, b); });
+    $('.port3-remove', b).addEventListener('click', function(){ b.remove(); });
+    host.appendChild(b);
+    return b;
+  }
+  var fileInput = null, fileTarget = null;
+  function pickImage(host, existing){
+    if(!fileInput){
+      fileInput = document.createElement('input'); fileInput.type = 'file'; fileInput.accept = 'image/*'; fileInput.style.display = 'none';
+      fileInput.setAttribute('aria-label', 'Choose a picture');
+      document.body.appendChild(fileInput);
+      fileInput.addEventListener('change', function(){
+        var file = fileInput.files && fileInput.files[0];
+        if(!file) return;
+        var rd = new FileReader();
+        rd.onload = function(){
+          if(fileTarget && fileTarget.board){ var img = fileTarget.board.querySelector('img'); if(img) img.src = String(rd.result); }
+          else if(fileTarget) addPictureBoard(fileTarget, String(rd.result));
+          fileTarget = null; fileInput.value = '';
+        };
+        rd.readAsDataURL(file);
+      });
+    }
+    fileTarget = existing ? { board: existing } : host;
+    fileInput.click();
+  }
+  function closeMenu(){ var m = $('.port3-menu'); if(m && m.remove) m.remove(); }
+  function openBodyMenu(kit, modal, boards){
+    closeMenu();
+    var menu = document.createElement('div'); menu.className = 'port3-menu'; menu.setAttribute('role', 'menu');
+    menu.innerHTML = '<h4>Add to this mail</h4><button type="button" class="port3-x" aria-label="Close">\u00d7</button>'
+      + '<button type="button" class="port3-mi" data-p3mi="edit">Edit text</button>'
+      + '<button type="button" class="port3-mi" data-p3mi="image">Add image</button>'
+      + '<button type="button" class="port3-mi" data-p3mi="video">Add video</button>'
+      + '<button type="button" class="port3-mi" data-p3mi="audio">Add audio</button>'
+      + '<button type="button" class="port3-mi" data-p3mi="block">Add Smart Block</button>'
+      + '<button type="button" class="port3-mi" data-p3mi="delete">Delete board</button>'
+      + '<div class="port3-linkrow" hidden><input type="url" placeholder="Paste the link here" aria-label="Paste the link here"><button type="button" class="port3-mi port3-addlink" style="width:auto">Add</button></div>';
+    kit.appendChild(menu);
+    $('.port3-x', menu).addEventListener('click', function(ev){ ev.stopPropagation(); closeMenu(); });
+    var linkRow = $('.port3-linkrow', menu), linkIn = $('input', linkRow), pendingKind = null;
+    $$('.port3-mi[data-p3mi]', menu).forEach(function(mi){
+      mi.addEventListener('click', function(ev){
+        ev.stopPropagation();
+        var k = mi.getAttribute('data-p3mi');
+        var f = fields(modal);
+        if(k === 'edit'){ closeMenu(); if(f.bd) f.bd.focus(); }
+        else if(k === 'image'){ closeMenu(); pickImage(boards, null); }
+        else if(k === 'video' || k === 'audio'){ pendingKind = k; linkRow.hidden = false; linkIn.focus(); }
+        else if(k === 'block'){
+          closeMenu();
+          var sec = $('.mlx-attachsec', modal) || $('.mlx-search', modal);
+          if(sec){ sec.scrollIntoView({ behavior: 'smooth', block: 'center' }); var s = $('.mlx-search', modal); if(s) s.focus(); }
+        }
+        else if(k === 'delete'){ if(f.bd) f.bd.value = ''; boards.innerHTML = ''; closeMenu(); }
+      });
+    });
+    $('.port3-addlink', menu).addEventListener('click', function(ev){
+      ev.stopPropagation();
+      var u = (linkIn.value || '').trim(); if(!u) return;
+      if(pendingKind === 'video'){
+        var b = boardShell('port3-vidboard'); var src = embedUrl(u);
+        if(src){ b.innerHTML = '<iframe allowfullscreen title="Video" src="' + src + '"></iframe>'; }
+        else if(/\.mp4($|\?)/.test(u)){ b.innerHTML = '<video controls src="' + u + '"></video>'; }
+        else { b.innerHTML = '<a href="' + u + '" target="_blank" rel="noopener" style="color:#fff">' + u + '</a>'; }
+        var row = document.createElement('div'); row.className = 'port3-brow'; row.innerHTML = '<button type="button">Remove</button>';
+        row.querySelector('button').addEventListener('click', function(){ b.remove(); });
+        b.appendChild(row); boards.appendChild(b);
+      } else if(pendingKind === 'audio'){
+        var ab = boardShell('port3-audboard');
+        ab.innerHTML = '<div class="port3-onair">ON AIR</div><audio controls src="' + u + '"></audio>';
+        var arow = document.createElement('div'); arow.className = 'port3-brow'; arow.innerHTML = '<button type="button">Remove</button>';
+        arow.querySelector('button').addEventListener('click', function(){ ab.remove(); });
+        ab.appendChild(arow); boards.appendChild(ab);
+      }
+      closeMenu();
+    });
+  }
+  function paintPreviewExtras(modal){
+    var pv = $('.fx15-preview', modal); if(!pv) return;
+    var img = $('.port3-picboard img', modal);
+    var pvImg = $('.port3-pvimg', pv);
+    if(img && img.src){ if(!pvImg){ pvImg = document.createElement('img'); pvImg.className = 'port3-pvimg'; pvImg.alt = 'Picture in this mail'; pv.appendChild(pvImg); } if(pvImg.src !== img.src) pvImg.src = img.src; }
+    else if(pvImg) pvImg.remove();
+    var sig = sigGet() || sigDefault();
+    var pvSig = $('.port3-pvsig', pv);
+    if(!pvSig){ pvSig = document.createElement('div'); pvSig.className = 'port3-pvsig'; pv.appendChild(pvSig); }
+    var sigText = '\u2014\n' + sig;
+    if(pvSig.textContent !== sigText) pvSig.textContent = sigText;
+  }
+  function enhanceModal(modal){
+    if(!modal || !modal.dataset) return;
+    if(!$('.mlx-subject', modal) && !$('.mlx-top', modal)) return;
+    if(modal.dataset.port3 === '1'){ paintPreviewExtras(modal); return; }
+    modal.dataset.port3 = '1';
+    var f = fields(modal);
+    /* (2) the one ruled Save, top-right, above the headline */
+    var top = $('.mlx-top', modal);
+    if(top && !$('.port3-savebtn', top)){
+      var wrap = document.createElement('span'); wrap.className = 'port3-savewrap';
+      var sb = document.createElement('button'); sb.type = 'button'; sb.className = 'port3-savebtn'; sb.textContent = 'Save';
+      sb.setAttribute('aria-label', 'Save — choose where to save this mail');
+      sb.addEventListener('click', function(ev){ ev.stopPropagation(); if($('.port3-panel')) closePanel(); else openSavePanel(wrap, modal); });
+      wrap.appendChild(sb);
+      var x = $('.mlx-x', top);
+      if(x) top.insertBefore(wrap, x); else top.appendChild(wrap);
+      /* (5b) New Mail inside the composer too — the overlay's composer is a
+         modal, so the archive-and-blank door must stand where the writing
+         happens: archive the live draft, close, reopen blank. */
+      if(!$('.port3-newmail-in', top)){
+        var nmb = document.createElement('button'); nmb.type = 'button'; nmb.className = 'port3-newmail port3-newmail-in'; nmb.textContent = 'New Mail';
+        nmb.setAttribute('aria-label', 'New Mail — archive this draft to Drafts and start blank');
+        nmb.addEventListener('click', function(){
+          pushDraft(modal);
+          var xx = $('.mlx-x', modal); if(xx) xx.click();
+          setTimeout(function(){ var b = $('[aria-label="Compose new mail"]'); if(b) b.click(); }, 350);
+        });
+        top.insertBefore(nmb, wrap);
+      }
+    }
+    /* (1) headline kit inside the subject field */
+    if(f.sj && !$('.port3-kit', modal)){
+      var field = f.sj.closest('.ml-field') || f.sj.parentElement;
+      var kit = document.createElement('div'); kit.className = 'port3-kit';
+      kit.innerHTML = '<button type="button" class="port3-hsave">Save</button><button type="button" class="port3-hx" aria-label="Clear the headline">\u00d7</button><span class="port3-saved" hidden>Headline saved \u2713</span>';
+      field.appendChild(kit);
+      var savedTag = $('.port3-saved', kit);
+      $('.port3-hsave', kit).addEventListener('click', function(){ f.sj.readOnly = true; savedTag.hidden = false; });
+      $('.port3-hx', kit).addEventListener('click', function(){ f.sj.value = ''; f.sj.readOnly = false; savedTag.hidden = true; f.sj.focus(); });
+    }
+    /* (3)+(4) body kit + boards host */
+    var boards = null;
+    if(f.bd && !$('.port3-bodykit', modal)){
+      var bkit = document.createElement('div'); bkit.className = 'port3-bodykit';
+      bkit.innerHTML = '<button type="button" class="port3-plus" aria-label="Add to this mail">+</button><span class="port3-wc">0 words</span>';
+      var msgsec = f.bd.closest('.mlx-msgsec') || f.bd.parentElement;
+      msgsec.appendChild(bkit);
+      boards = document.createElement('div'); boards.className = 'port3-boards';
+      msgsec.appendChild(boards);
+      var wc = $('.port3-wc', bkit);
+      var count = function(){ var v = f.bd.value.trim(); wc.textContent = (v ? v.split(/\s+/).length : 0) + ' words'; };
+      f.bd.addEventListener('input', count); count();
+      $('.port3-plus', bkit).addEventListener('click', function(ev){ ev.stopPropagation(); if($('.port3-menu')) closeMenu(); else openBodyMenu(bkit, modal, boards); });
+    }
+    if(!boards) boards = $('.port3-boards', modal);
+    /* (8) signature board */
+    var scroll = $('.fx13-compose-scroll', modal);
+    if(scroll && !$('.port3-sig', modal)){
+      var sig = document.createElement('div'); sig.className = 'port3-sig';
+      var render = function(){
+        var v = sigGet() || sigDefault();
+        sig.innerHTML = '<h4>SIGNATURE</h4><div class="port3-sigbody"></div><div class="port3-brow" style="display:flex;gap:8px;margin-top:8px;justify-content:flex-end"><button type="button" class="port3-sigedit" style="border-radius:999px;border:1.5px solid rgba(255,255,255,.3);background:#050607;color:#fff;font-size:13px;font-weight:700;padding:6px 14px;cursor:pointer;font-family:inherit">Edit</button></div>';
+        $('.port3-sigbody', sig).innerHTML = v.split('\n').map(function(l){ return l.replace(/</g, '&lt;'); }).join(' <span class="port3-dia">\u25c6</span> ');
+        $('.port3-sigedit', sig).addEventListener('click', function(){
+          sig.innerHTML = '<h4>SIGNATURE</h4><textarea aria-label="Your signature">' + (sigGet() || sigDefault()).replace(/</g, '&lt;') + '</textarea><div style="display:flex;gap:8px;margin-top:8px;justify-content:flex-end"><button type="button" class="port3-sigsave" style="border-radius:999px;border:1.5px solid rgba(255,255,255,.3);background:#050607;color:#fff;font-size:13px;font-weight:700;padding:6px 14px;cursor:pointer;font-family:inherit">Save</button><button type="button" class="port3-sigx" style="border-radius:999px;border:1.5px solid rgba(255,255,255,.3);background:#050607;color:#fff;font-size:13px;font-weight:700;padding:6px 14px;cursor:pointer;font-family:inherit">\u00d7</button></div>';
+          $('.port3-sigsave', sig).addEventListener('click', function(){ sigSet($('textarea', sig).value.trim()); render(); paintPreviewExtras(modal); });
+          $('.port3-sigx', sig).addEventListener('click', function(){ render(); });
+        });
+      };
+      render();
+      scroll.appendChild(sig);
+    }
+    /* (7) foot row: Preview dead centre */
+    var foot = $('.fx13-compose-foot', modal);
+    if(foot && !$('.port3-footpreview', foot)){
+      var pv = document.createElement('button'); pv.type = 'button'; pv.className = 'port3-footpreview'; pv.textContent = 'Preview';
+      pv.setAttribute('aria-label', 'Preview — see how this mail will read');
+      pv.addEventListener('click', function(){
+        var block = $('.fx15-preview', modal);
+        if(block){ block.scrollIntoView({ behavior: 'smooth', block: 'center' }); block.classList.add('port3-pvpulse'); setTimeout(function(){ block.classList.remove('port3-pvpulse'); }, 1400); }
+      });
+      var send = $('.mlx-send', foot);
+      if(send) foot.insertBefore(pv, send); else foot.appendChild(pv);
+    }
+    paintPreviewExtras(modal);
+  }
+  function enhanceFace(){
+    /* (5) New Mail door on the mail face + Restore on draft rows */
+    var stage = $('.mail-stage');
+    if(stage && !$('.port3-newmail')){
+      var composeBtn = $('[aria-label="Compose new mail"]');
+      if(composeBtn && composeBtn.parentElement){
+        var nm = document.createElement('button'); nm.type = 'button'; nm.className = 'port3-newmail'; nm.textContent = 'New Mail';
+        nm.setAttribute('aria-label', 'New Mail — start a blank mail; the mail you are writing stays in Drafts');
+        nm.addEventListener('click', function(){
+          var modal = $('.ml-modal.mlx');
+          if(modal){
+            pushDraft(modal);
+            var x = $('.mlx-x', modal); if(x) x.click();
+            setTimeout(function(){ var b = $('[aria-label="Compose new mail"]'); if(b) b.click(); }, 350);
+          } else {
+            var b2 = $('[aria-label="Compose new mail"]'); if(b2) b2.click();
+          }
+        });
+        composeBtn.parentElement.insertBefore(nm, composeBtn.nextSibling);
+      }
+    }
+    /* The Drafts panel stands on the mail face: every draft the citizen
+       saved (the one Save, or New Mail) listed with Restore + remove.
+       Restore opens the composer prefilled and takes the record out of
+       the store — it is the live draft again. */
+    var stageEl = $('.mail-stage');
+    if(stageEl){
+      var list = draftsGet();
+      var panel = $('.port3-drafts', stageEl);
+      if(list.length && !panel){
+        panel = document.createElement('section'); panel.className = 'port3-drafts';
+        panel.setAttribute('aria-label', 'Your drafts');
+        stageEl.appendChild(panel);
+      }
+      if(panel){
+        var sig = list.map(function(d){ return d.id; }).join(',');
+        if(panel.dataset.sig !== sig){
+          panel.dataset.sig = sig;
+          panel.innerHTML = '<h4>DRAFTS — KEPT BY NEW MAIL + SAVE</h4>';
+          list.forEach(function(d){
+            var row = document.createElement('div'); row.className = 'port3-draft-row';
+            var meta = document.createElement('span'); meta.className = 'port3-draft-meta';
+            meta.textContent = (d.subject || '(no subject)') + ' — ' + String(d.body || '').slice(0, 60);
+            var rb = document.createElement('button'); rb.type = 'button'; rb.className = 'port3-draft-restore'; rb.textContent = 'Restore';
+            rb.setAttribute('aria-label', 'Restore this draft in the composer');
+            (function(rec){
+              rb.addEventListener('click', function(){
+                var rest = draftsGet().filter(function(x){ return x.id !== rec.id; });
+                draftsSet(rest);
+                var b = $('[aria-label="Compose new mail"]'); if(b) b.click();
+                setTimeout(function(){
+                  var modal = $('.ml-modal.mlx'); if(!modal) return;
+                  var f = fields(modal);
+                  if(f.sj){ f.sj.value = rec.subject === '(no subject)' ? '' : rec.subject; f.sj.dispatchEvent(new Event('input', { bubbles: true })); }
+                  if(f.bd){ f.bd.value = rec.body || ''; f.bd.dispatchEvent(new Event('input', { bubbles: true })); }
+                }, 700);
+              });
+            })(d);
+            var xb = document.createElement('button'); xb.type = 'button'; xb.className = 'port3-draft-x'; xb.textContent = '\u00d7';
+            xb.setAttribute('aria-label', 'Remove this draft');
+            (function(rec){
+              xb.addEventListener('click', function(){
+                draftsSet(draftsGet().filter(function(x){ return x.id !== rec.id; }));
+              });
+            })(d);
+            row.appendChild(meta); row.appendChild(rb); row.appendChild(xb);
+            panel.appendChild(row);
+          });
+        }
+        if(!list.length) panel.remove();
+      }
+    }
+  }
+  document.addEventListener('click', function(e){
+    if($('.port3-panel') && !(e.target.closest && e.target.closest('.port3-savewrap'))) closePanel();
+    if($('.port3-menu') && !(e.target.closest && e.target.closest('.port3-bodykit'))) closeMenu();
+  });
+  function apply(){
+    try {
+      var modal = $('.ml-modal.mlx');
+      if(modal) enhanceModal(modal);
+      enhanceFace();
+    } catch(e){}
+  }
+  apply(); setInterval(apply, 900);
 })();
 </script>
 </body></html>
