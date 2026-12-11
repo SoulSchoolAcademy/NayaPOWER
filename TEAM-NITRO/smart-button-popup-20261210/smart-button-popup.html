@@ -1465,7 +1465,9 @@
 .sb-slot .orb .glyph svg{width:100%;height:100%;display:block}
 
 /* ================================================================
-   SMART BUTTON — THE PAGE LAYER (governing spec, Shawn, 2026-12-10).
+   SMART BUTTON — THE PAGE LAYER (governing spec, Shawn, 2026-12-10;
+   fix round, 2026-12-10 ~18:31 MST: EVERYTHING ABOVE THE FOLD,
+   ALL-GRAPHITE GROUND, THE PAGE FRAMED).
    Everything above this block in the page is the CHASSIS (the elite
    button's own CSS, byte-harvested) and the builder layer (bb.css).
    This layer seats only: the template board + its toggle, the
@@ -1474,7 +1476,48 @@
    the guidance behind the pearl-i. It never re-shapes the button —
    the stage scale below is this page's presentation seat, applied
    to the stage only; the button's own press animation is its own.
+
+   THE GROUND IS GRAPHITE, THE PAGE IS A FRAMED OBJECT: the pop-up
+   ground is graphite end to end (never black, never white — the
+   root canvas itself is graphite, so no scroll, overscroll, or
+   unpainted region can ever show white), and the page stands on it
+   as one framed board: elevated, edge-lit from the top-left, real
+   shadow down-right (Real Object Law). The whole interface — stage,
+   every control, Save — fits the fold at 390x844 and at desktop
+   height: the pop-up does not scroll at all.
    ================================================================ */
+
+/* the root canvas is graphite — white has nowhere to come from */
+html{background:#26272d}
+body{background:
+  radial-gradient(130% 95% at 28% -10%, rgba(255,255,255,.14) 0%, transparent 46%),
+  linear-gradient(165deg,#35363e 0%,#26272d 38%,#1b1c21 72%,#141519 100%);
+  min-height:100vh}
+
+/* THE GROUND FOLLOWS THE GRAPHITE DEPTH (Shawn, 2026-12-10): the
+   framed ground deepens with the depth selection — Medium is dark
+   platinum ground, Dark is almost-obsidian ground. Light (the
+   default above) is the winning silver-graphite ground. The frame
+   deepens one step less than the ground, so it always stands off
+   it as an object. */
+html[data-depth="medium"]{background:#1b1c21}
+html[data-depth="medium"] body,html[data-depth="medium"] .sb-pop{background:
+  radial-gradient(130% 95% at 28% -10%, rgba(255,255,255,.10) 0%, transparent 46%),
+  linear-gradient(165deg,#26272d 0%,#1b1c21 38%,#121317 72%,#0b0c0f 100%)}
+html[data-depth="medium"] .sb-page{background:
+    linear-gradient(135deg,rgba(255,255,255,.06) 0%,rgba(255,255,255,.012) 34%,transparent 56%,rgba(0,0,0,.46) 100%),
+    repeating-linear-gradient(45deg,rgba(255,255,255,.038) 0 1px,transparent 1px 6px),
+    repeating-linear-gradient(135deg,rgba(255,255,255,.025) 0 1px,transparent 1px 6px),
+    linear-gradient(160deg,#1b1c20,#0c0d10 60%,#070708)}
+html[data-depth="dark"]{background:#101114}
+html[data-depth="dark"] body,html[data-depth="dark"] .sb-pop{background:
+  radial-gradient(130% 95% at 28% -10%, rgba(255,255,255,.07) 0%, transparent 46%),
+  linear-gradient(165deg,#17181c 0%,#101114 40%,#08090b 75%,#050506 100%)}
+html[data-depth="dark"] .sb-page{background:
+    linear-gradient(135deg,rgba(255,255,255,.05) 0%,rgba(255,255,255,.01) 34%,transparent 56%,rgba(0,0,0,.5) 100%),
+    repeating-linear-gradient(45deg,rgba(255,255,255,.03) 0 1px,transparent 1px 6px),
+    repeating-linear-gradient(135deg,rgba(255,255,255,.02) 0 1px,transparent 1px 6px),
+    linear-gradient(160deg,#121317,#08090b 60%,#040405)}
 
 /* the template board's toggle (the host stand-in's switch) */
 .sb-toggle{display:inline-flex;align-items:center;gap:14px;background:linear-gradient(160deg,#26272c,#121317 60%,#0a0b0d);
@@ -1493,34 +1536,64 @@
 .sb-slot:empty{display:none}
 .sb-slot .bb-ballbtn{cursor:pointer}
 
-/* the pop-up — full screen, graphite, the button standing on it */
-.sb-pop{position:fixed;inset:0;z-index:60;background:#070708;overflow-y:auto}
+/* the pop-up — full screen on the graphite ground, NO SCROLL:
+   the whole interface fits the fold, so nothing here scrolls and
+   nothing can white out. The frame stands inside the ground. */
+.sb-pop{position:fixed;inset:0;z-index:60;overflow:hidden;padding:10px;box-sizing:border-box;
+  background:
+  radial-gradient(130% 95% at 28% -10%, rgba(255,255,255,.14) 0%, transparent 46%),
+  linear-gradient(165deg,#35363e 0%,#26272d 38%,#1b1c21 72%,#141519 100%)}
 .sb-pop[hidden]{display:none}
-.sb-page{min-height:100%;display:flex;flex-direction:column}
-.sb-pop-x{display:flex;justify-content:flex-start;padding:12px 14px 0}
-.sb-stage{flex:1 1 auto;display:flex;align-items:center;justify-content:center;padding:10px 6px 4px;min-height:42vh;position:relative}
+/* THE FRAME — one elevated board, edge-lit from the top-left,
+   real shadow down-right, the interface standing inside it */
+.sb-page{height:100%;display:flex;flex-direction:column;border-radius:22px;overflow:hidden;position:relative;
+  border:1.5px solid rgba(255,255,255,.55);
+  background:
+    linear-gradient(135deg,rgba(255,255,255,.08) 0%,rgba(255,255,255,.015) 34%,transparent 56%,rgba(0,0,0,.42) 100%),
+    repeating-linear-gradient(45deg,rgba(255,255,255,.045) 0 1px,transparent 1px 6px),
+    repeating-linear-gradient(135deg,rgba(255,255,255,.03) 0 1px,transparent 1px 6px),
+    linear-gradient(160deg,#232428,#101114 60%,#0a0b0d);
+  box-shadow:0 24px 50px rgba(0,0,0,.8),0 4px 14px rgba(0,0,0,.55),
+    inset 0 1px 0 rgba(255,255,255,.28),inset 0 -12px 24px rgba(0,0,0,.5)}
+.sb-pop-x{display:flex;justify-content:flex-start;padding:10px 12px 0}
+.sb-pop-x .bb-xbtn{width:44px;height:44px}
+/* the stage takes the frame's breathing room: the button stands
+   centred in it, so the composition fills the frame evenly in
+   every mode instead of stacking at the top over a dead void */
+.sb-stage{flex:1 1 auto;display:flex;align-items:center;justify-content:center;padding:14px 6px 8px;min-height:0}
 .sb-stage .bb-stage-wrap{overflow:visible;padding:0}
 
-/* THE BUTTON, HUGE — the stage presentation. One button, every view:
-   the featured button at phone width spans ~90% of the screen; the
-   scale steps down as balls are added so the row always fits. */
-#bbStage .bb-feat{zoom:1.55}
-#bbStage .bb-feat:has(.bb-orb-1){zoom:1.3}
-#bbStage .bb-feat:has(.bb-orb-2){zoom:1.15}
+/* THE BUTTON, HUGE — the stage presentation, sized to the fold.
+   One button, every view: the featured button at phone width spans
+   most of the frame; the scale steps down as balls are added so
+   the row always fits — inside the fold, never by scrolling. */
+#bbStage .bb-feat{zoom:1.35}
+#bbStage .bb-feat:has(.bb-orb-1){zoom:1.22}
+#bbStage .bb-feat:has(.bb-orb-2){zoom:1.1}
 #bbStage .bb-feat:has(.bb-orb-3){zoom:1}
-#bbStage .bb-ballbtn{zoom:2.5}
-#bbStage .bb-ballrow:has(> :nth-child(2)) .bb-ballbtn{zoom:2.1}
-#bbStage .bb-ballrow:has(> :nth-child(3)) .bb-ballbtn{zoom:1.85}
-#bbStage .bb-ballrow:has(> :nth-child(4)) .bb-ballbtn{zoom:1.5}
+#bbStage .bb-ballbtn{zoom:1.9}
+#bbStage .bb-ballrow:has(> :nth-child(2)) .bb-ballbtn{zoom:1.6}
+#bbStage .bb-ballrow:has(> :nth-child(3)) .bb-ballbtn{zoom:1.42}
+#bbStage .bb-ballrow:has(> :nth-child(4)) .bb-ballbtn{zoom:1.22}
 @media (min-width:760px){
-  #bbStage .bb-feat{zoom:2.4}
-  #bbStage .bb-feat:has(.bb-orb-1){zoom:1.9}
-  #bbStage .bb-feat:has(.bb-orb-2){zoom:1.6}
-  #bbStage .bb-feat:has(.bb-orb-3){zoom:1.35}
-  #bbStage .bb-ballbtn{zoom:3}
-  #bbStage .bb-ballrow:has(> :nth-child(2)) .bb-ballbtn{zoom:2.6}
-  #bbStage .bb-ballrow:has(> :nth-child(3)) .bb-ballbtn{zoom:2.2}
-  #bbStage .bb-ballrow:has(> :nth-child(4)) .bb-ballbtn{zoom:1.9}
+  .sb-pop{padding:16px}
+  #bbStage .bb-feat{zoom:2.1}
+  #bbStage .bb-feat:has(.bb-orb-1){zoom:1.8}
+  #bbStage .bb-feat:has(.bb-orb-2){zoom:1.55}
+  #bbStage .bb-feat:has(.bb-orb-3){zoom:1.3}
+  #bbStage .bb-ballbtn{zoom:2.6}
+  #bbStage .bb-ballrow:has(> :nth-child(2)) .bb-ballbtn{zoom:2.2}
+  #bbStage .bb-ballrow:has(> :nth-child(3)) .bb-ballbtn{zoom:1.9}
+  #bbStage .bb-ballrow:has(> :nth-child(4)) .bb-ballbtn{zoom:1.6}
+}
+/* short viewports: the composition steps down a breath, it never scrolls */
+@media (max-height:760px){
+  #bbStage .bb-feat{zoom:1.12}
+  #bbStage .bb-ballbtn{zoom:1.6}
+  #bbStage .bb-ballrow:has(> :nth-child(2)) .bb-ballbtn{zoom:1.4}
+  #bbStage .bb-ballrow:has(> :nth-child(3)) .bb-ballbtn{zoom:1.25}
+  #bbStage .bb-ballrow:has(> :nth-child(4)) .bb-ballbtn{zoom:1.1}
+  .sb-controls{gap:7px}
 }
 
 /* ONE BALL, CLEAN — the stage ball carries no ring, outline, or
@@ -1531,31 +1604,46 @@
    ring around the ball itself. */
 #bbStage .bb-ballbtn.bb-active{outline:none}
 
-/* the controls — minimal, pro, tight */
-.sb-controls{gap:13px;margin-top:6px;padding:0 14px 30px;width:100%;max-width:760px;margin-left:auto;margin-right:auto;box-sizing:border-box}
-.sb-page .bb-lab{min-width:118px}
-.sb-page .bb-in,.sb-page .bb-sel{min-width:0;flex:1 1 170px}
+/* the controls — composed tight and quiet: one hierarchy, even
+   rhythm, every row on one line, Save inside the fold. The library
+   yields first: it is the only part allowed to compress, so Save
+   never leaves the fold. */
+.sb-controls{gap:9px;margin-top:2px;padding:2px 16px 14px;width:100%;max-width:760px;margin-left:auto;margin-right:auto;
+  box-sizing:border-box;flex:0 1 auto;min-height:0}
+.sb-page .bb-lab{min-width:104px}
+.sb-page .bb-row{gap:10px}
+.sb-page .bb-in,.sb-page .bb-sel{min-width:0;flex:1 1 170px;padding:9px 14px}
 .sb-page .bb-actions{margin-top:2px}
-.sb-page .bb-lib{margin-top:10px}
+.sb-page .bb-lib{margin-top:6px;flex:0 1 auto;min-height:0;overflow-y:auto}
+.sb-page .bb-libitem{padding:8px 12px}
 #featLabel{caret-color:#fff;outline:none}
 #featLabel:focus{border-bottom:2px solid rgba(255,255,255,.65)}
 @media (max-width:760px){
-  .sb-page .bb-lab{min-width:118px;width:auto;text-align:right}
+  .sb-page .bb-lab{min-width:104px;width:auto;text-align:right}
 }
 
-/* the toggle, the action, and the size choices are family Smart
-   Buttons (the chassis anatomy, orb + label, breathing pulse via
-   the trigger). Their containers are layout only — no pill styling
-   of the page's own paints a control. */
+/* segmented seats (the BALLS count + per-ball tabs ride these) */
 .sb-seg{display:inline-flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center}
-.sb-seg .eb[aria-pressed="false"]{opacity:.72}
-.sb-seg .eb[aria-pressed="true"]{opacity:1;
-  box-shadow:0 0 0 1px rgba(0,0,0,.92),0 2px 4px rgba(0,0,0,.55),0 12px 24px rgba(0,0,0,.75),0 28px 52px rgba(0,0,0,.45),
-  0 0 34px rgba(142,36,170,.55),0 0 72px rgba(142,36,170,.32),inset 0 1px 0 rgba(255,255,255,.42)}
-#bbFillBtn[aria-pressed="false"],#bbRectBtn[aria-pressed="false"]{opacity:1}
-#bbFillBtn[aria-pressed="true"],#bbRectBtn[aria-pressed="true"]{
-  box-shadow:0 0 0 1px rgba(0,0,0,.92),0 2px 4px rgba(0,0,0,.55),0 12px 24px rgba(0,0,0,.75),0 28px 52px rgba(0,0,0,.45),
-  0 0 34px rgba(142,36,170,.55),0 0 72px rgba(142,36,170,.32),inset 0 1px 0 rgba(255,255,255,.42)}
+
+/* THE SWITCH — a real toggle, in the family: a graphite track lit
+   from the top-left, a real ball knob that travels, the two states
+   named at its sides, the live side lit and the resting side quiet.
+   CENTRE rides it (Marble | Flow); RECTANGLE rides it (Off | On). */
+.sb-switch{display:inline-flex;align-items:center;gap:12px;background:none;border:none;padding:4px 2px;cursor:pointer}
+.sb-switch-side{font-family:Manrope,"Segoe UI",system-ui,sans-serif;font-size:17px;font-weight:700;color:#fff;opacity:.42;transition:opacity .25s ease}
+.sb-switch[aria-checked="false"] .sb-switch-l{opacity:1}
+.sb-switch[aria-checked="true"] .sb-switch-r{opacity:1}
+.sb-switch-track{width:64px;height:36px;border-radius:999px;flex:0 0 auto;position:relative;
+  background:linear-gradient(160deg,#26272c,#121317 60%,#0a0b0d);
+  border:1.5px solid rgba(255,255,255,.4);
+  box-shadow:0 6px 14px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.22),inset 0 -3px 7px rgba(0,0,0,.55)}
+.sb-switch-knob{position:absolute;top:3px;left:3px;width:28px;height:28px;border-radius:50%;
+  background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.38),transparent 46%),conic-gradient(from 210deg,#3a3b44,#17171c,#2b2b33,#141418,#3a3b44);
+  box-shadow:0 4px 10px rgba(0,0,0,.65),inset 0 2px 3px rgba(255,255,255,.32);
+  transition:transform .28s cubic-bezier(.16,1,.3,1),box-shadow .28s ease}
+.sb-switch[aria-checked="true"] .sb-switch-knob{transform:translateX(28px);
+  box-shadow:0 4px 10px rgba(0,0,0,.65),0 0 14px rgba(142,36,170,.6),inset 0 2px 3px rgba(255,255,255,.32)}
+.sb-switch:focus-visible{outline:2px solid rgba(255,255,255,.75);outline-offset:3px;border-radius:12px}
 
 /* the ball selector: numbered family balls — the numeral sits in
    the N's seat on the same ball. Unchosen balls rest quieter; the
@@ -1569,7 +1657,7 @@
    Official ball's own construction, the N's seat carrying a proper
    little i, the marble swapped for pearl-white flowing energy.
    Quiet at the stage's top-right; the guidance lives behind it. */
-.sb-ibtn{position:absolute;top:2px;right:14px;z-index:5}
+.sb-ibtn{position:absolute;top:12px;right:14px;z-index:5}
 .sb-i{--nc:#eef0f4}
 .sb-i .marble{opacity:0}
 .sb-i .core::before{background:conic-gradient(from 210deg,transparent 0deg,rgba(238,240,244,.95) 24deg,rgba(20,20,28,.94) 58deg,
@@ -1631,27 +1719,44 @@
       </div>
 
       <div class="bb-row">
+        <span class="bb-lab">GRAPHITE</span>
+        <select class="bb-sel" id="bbDepthSel" aria-label="Graphite depth">
+          <option value="light" selected>Light — Silver Graphite</option>
+          <option value="medium">Medium — Dark Platinum</option>
+          <option value="dark">Dark — Almost Obsidian</option>
+        </select>
+      </div>
+
+      <div class="bb-row">
         <span class="bb-lab">SYMBOL</span>
         <select class="bb-sel" id="bbCentre" aria-label="Symbol — a letter, a number, or an icon"></select>
       </div>
 
       <div class="bb-row">
         <span class="bb-lab">CENTRE</span>
-        <button type="button" class="eb ebpp eb10 eb101 eb10--c2 eb--board" id="bbFillBtn" aria-pressed="false"><span class="jwrap"><span class="jscale"><span class="orb nb-official" aria-hidden="true"><span class="cast"></span><span class="back"></span><span class="under"></span><span class="halo"></span><span class="ring ring-outer"><span class="comet-spill"></span><span class="comet-tail"></span><span class="comet-filament"></span><span class="comet-head head-a"></span><span class="comet-head head-b"></span></span><span class="rim"></span><span class="segs"></span><span class="core"><span class="marble"></span><span class="core-shade"></span></span><span class="ring ring-inner"></span><span class="glyph"><span class="n-letter">N</span></span><span class="sheen"></span><span class="ripple"></span></span></span></span><span class="eb-label">Marble</span></button>
+        <button type="button" class="sb-switch" id="bbFillBtn" role="switch" aria-checked="false" aria-label="Centre — marble or flow energy">
+          <span class="sb-switch-side sb-switch-l">Marble</span>
+          <span class="sb-switch-track"><span class="sb-switch-knob"></span></span>
+          <span class="sb-switch-side sb-switch-r">Flow</span>
+        </button>
       </div>
 
       <div class="bb-row">
         <span class="bb-lab">SIZE</span>
-        <span class="sb-seg" id="bbSize">
-          <button type="button" class="eb ebpp eb10 eb101 eb10--c2 eb--board" data-v="S" aria-pressed="false"><span class="jwrap"><span class="jscale"><span class="orb nb-official" aria-hidden="true"><span class="cast"></span><span class="back"></span><span class="under"></span><span class="halo"></span><span class="ring ring-outer"><span class="comet-spill"></span><span class="comet-tail"></span><span class="comet-filament"></span><span class="comet-head head-a"></span><span class="comet-head head-b"></span></span><span class="rim"></span><span class="segs"></span><span class="core"><span class="marble"></span><span class="core-shade"></span></span><span class="ring ring-inner"></span><span class="glyph"><span class="n-letter">N</span></span><span class="sheen"></span><span class="ripple"></span></span></span></span><span class="eb-label">Small</span></button>
-          <button type="button" class="eb ebpp eb10 eb101 eb10--c2 eb--board" data-v="M" aria-pressed="true"><span class="jwrap"><span class="jscale"><span class="orb nb-official" aria-hidden="true"><span class="cast"></span><span class="back"></span><span class="under"></span><span class="halo"></span><span class="ring ring-outer"><span class="comet-spill"></span><span class="comet-tail"></span><span class="comet-filament"></span><span class="comet-head head-a"></span><span class="comet-head head-b"></span></span><span class="rim"></span><span class="segs"></span><span class="core"><span class="marble"></span><span class="core-shade"></span></span><span class="ring ring-inner"></span><span class="glyph"><span class="n-letter">N</span></span><span class="sheen"></span><span class="ripple"></span></span></span></span><span class="eb-label">Medium</span></button>
-          <button type="button" class="eb ebpp eb10 eb101 eb10--c2 eb--board" data-v="L" aria-pressed="false"><span class="jwrap"><span class="jscale"><span class="orb nb-official" aria-hidden="true"><span class="cast"></span><span class="back"></span><span class="under"></span><span class="halo"></span><span class="ring ring-outer"><span class="comet-spill"></span><span class="comet-tail"></span><span class="comet-filament"></span><span class="comet-head head-a"></span><span class="comet-head head-b"></span></span><span class="rim"></span><span class="segs"></span><span class="core"><span class="marble"></span><span class="core-shade"></span></span><span class="ring ring-inner"></span><span class="glyph"><span class="n-letter">N</span></span><span class="sheen"></span><span class="ripple"></span></span></span></span><span class="eb-label">Large</span></button>
-        </span>
+        <select class="bb-sel" id="bbSizeSel" aria-label="Size">
+          <option value="S">Small</option>
+          <option value="M" selected>Medium</option>
+          <option value="L">Large</option>
+        </select>
       </div>
 
       <div class="bb-row">
         <span class="bb-lab">RECTANGLE</span>
-        <button type="button" class="eb ebpp eb10 eb101 eb10--c2 eb--board" id="bbRectBtn" aria-pressed="false"><span class="jwrap"><span class="jscale"><span class="orb nb-official" aria-hidden="true"><span class="cast"></span><span class="back"></span><span class="under"></span><span class="halo"></span><span class="ring ring-outer"><span class="comet-spill"></span><span class="comet-tail"></span><span class="comet-filament"></span><span class="comet-head head-a"></span><span class="comet-head head-b"></span></span><span class="rim"></span><span class="segs"></span><span class="core"><span class="marble"></span><span class="core-shade"></span></span><span class="ring ring-inner"></span><span class="glyph"><span class="n-letter">N</span></span><span class="sheen"></span><span class="ripple"></span></span></span></span><span class="eb-label">Remove Rectangle</span></button>
+        <button type="button" class="sb-switch" id="bbRectBtn" role="switch" aria-checked="true" aria-label="Rectangle on or off">
+          <span class="sb-switch-side sb-switch-l">Off</span>
+          <span class="sb-switch-track"><span class="sb-switch-knob"></span></span>
+          <span class="sb-switch-side sb-switch-r">On</span>
+        </button>
       </div>
 
       <div class="bb-row">
@@ -1659,7 +1764,7 @@
         <input class="bb-in bb-url" id="bbUrl" type="url" placeholder="https://" aria-label="Link for the ball you are editing">
       </div>
 
-      <div class="bb-row">
+      <div class="bb-row" id="bbBallsRow">
         <span class="bb-lab">BALLS</span>
         <span class="sb-seg" id="bbCount">
           <button type="button" class="bb-ballbtn sb-numball" data-v="1" aria-pressed="true" style="--eb-orb:42px" aria-label="One ball"><span class="eb eb10 eb101 eb10--c2 bb-orbhost"><span class="jwrap"><span class="jscale"><span class="orb nb-official" aria-hidden="true"><span class="cast"></span><span class="back"></span><span class="under"></span><span class="halo"></span><span class="ring ring-outer"><span class="comet-spill"></span><span class="comet-tail"></span><span class="comet-filament"></span><span class="comet-head head-a"></span><span class="comet-head head-b"></span></span><span class="rim"></span><span class="segs"></span><span class="core"><span class="marble"></span><span class="core-shade"></span></span><span class="ring ring-inner"></span><span class="glyph"><span class="n-letter">N</span></span><span class="sheen"></span><span class="ripple"></span></span></span></span></span></button>
@@ -1687,11 +1792,12 @@
     <p class="plainline">Click the words on the button itself and type what it should say. Press Enter to commit it.</p>
     <p class="plainline">Pick a symbol — any letter, number, or icon seats itself in the middle of the ball, where the N sits, at the N's own quality.</p>
     <p class="plainline">Pick the colour — the family's deep rich colours. The colour you pick is the colour of the button's glow and its flow.</p>
+    <p class="plainline">Graphite is the ball's own material, in three depths: light silver graphite, medium dark platinum, dark almost-obsidian. The page's ground follows the depth you pick, and the centre stays clear at every depth.</p>
     <p class="plainline">Centre is a toggle: marble in the middle of the ball, or the flow of energy inside it.</p>
-    <p class="plainline">Remove Rectangle takes the box off — only the ball stands, and the ball is still the button.</p>
-    <p class="plainline">Size is small, medium, or large. Large shows only three balls across; medium can go to four.</p>
+    <p class="plainline">The Rectangle switch turns the box off — only the ball stands, and the ball is still the button. Balls can only be added with the rectangle off.</p>
+    <p class="plainline">Size is a dropdown: small, medium, or large. With four balls across, medium is the largest size; three or fewer can go large.</p>
     <p class="plainline">The link is where the ball takes people. The moment a link is entered it becomes a Smart Link — tracked, with its clicks in your Dashboard. In this staged build the link is saved with your button; the live Dashboard wiring is not faked here.</p>
-    <p class="plainline">With two, three, or four balls, tap a ball — on the stage, or in the BALLS row — to edit that one.</p>
+    <p class="plainline">With the rectangle off and two, three, or four balls standing, tap a ball — on the stage, or in the BALLS row — to edit that one. Each ball keeps its own colour, symbol, and link.</p>
     <p class="plainline">Save closes this page — your button stands on your page exactly as you set it, and the file of it downloads to keep.</p>
   </div>
 </div>
@@ -1817,8 +1923,49 @@ document.querySelectorAll(".ebpp").forEach(function (b) {
   };
   var BALL_SEATS = { S: 30, M: 36, L: 44 };  /* board / standard / sm-seat orbs */
 
+  /* ---- THE THREE GRAPHITE DEPTHS (Shawn, 2026-12-10 ~18:36 MST):
+     the ball's own material in three depths — Light, the winning
+     silver graphite (the chassis exactly as harvested: no override
+     is emitted for it) · Medium, dark platinum · Dark, almost
+     obsidian. A depth is a REAL material change, never a tint: the
+     core's light ramp (the chassis's own --core-hi/mid/lo), the
+     marble weave's light response (its filter), and — in rectangle
+     mode — the pill face itself, rebuilt from the chassis's own
+     layer stack (gloss · crosshatch grain · pooled light · graphite
+     ramp · machined rim) with the ramp and grain shifted down. The
+     rim, the segs, and the glyph keep their silver at every depth,
+     so the centre never gets swallowed. */
+  var DEPTHS = {
+    medium: {
+      hi: "#201c26", mid: "#100d14", lo: "#030304",
+      marble: "brightness(.38) saturate(.82) contrast(1.18)", mop: ".42",
+      conic: "conic-gradient(from 210deg,transparent 0deg,rgba(148,156,170,.26) 24deg,rgba(16,16,20,.96) 58deg,rgba(30,30,38,.85) 92deg,rgba(6,6,8,.97) 128deg,transparent 168deg,rgba(148,156,170,.15) 206deg,rgba(12,12,16,.96) 246deg,rgba(30,30,38,.4) 292deg,transparent 360deg)",
+      pill: "linear-gradient(168deg, rgba(255,255,255,.10) 0%, rgba(255,255,255,.03) 30%, transparent 56%) padding-box,"
+        + "repeating-linear-gradient(45deg, rgba(255,255,255,.07) 0 1px, transparent 1px 6px) padding-box,"
+        + "repeating-linear-gradient(135deg, rgba(255,255,255,.05) 0 1px, transparent 1px 6px) padding-box,"
+        + "repeating-linear-gradient(45deg, rgba(0,0,0,.46) 0 1px, transparent 1px 6px) padding-box,"
+        + "repeating-linear-gradient(135deg, rgba(0,0,0,.42) 0 1px, transparent 1px 6px) padding-box,"
+        + "radial-gradient(600px 220px at 22% -30px, rgba(255,255,255,.09), transparent 62%) padding-box,"
+        + "linear-gradient(160deg,#232429 0%,#1b1c20 38%,#121317 68%,#0b0c0f 100%) padding-box,"
+        + "conic-gradient(from 0deg,#d9d9e0 0deg,#83838e 26deg,#33333b 58deg,#101013 92deg,#050506 148deg,#17130f 168deg,#6d28c9 196deg,#3b0f77 214deg,#141416 240deg,#4a4a54 272deg,#f8f8fb 302deg,#f8f8fb 330deg,#9a9aa4 344deg,#d9d9e0 360deg) border-box"
+    },
+    dark: {
+      hi: "#100d13", mid: "#050408", lo: "#010102",
+      marble: "brightness(.22) saturate(.74) contrast(1.24)", mop: ".34",
+      conic: "conic-gradient(from 210deg,transparent 0deg,rgba(148,156,170,.15) 24deg,rgba(16,16,20,.96) 58deg,rgba(22,22,28,.88) 92deg,rgba(6,6,8,.97) 128deg,transparent 168deg,rgba(148,156,170,.09) 206deg,rgba(12,12,16,.96) 246deg,rgba(22,22,28,.3) 292deg,transparent 360deg)",
+      pill: "linear-gradient(168deg, rgba(255,255,255,.07) 0%, rgba(255,255,255,.02) 30%, transparent 56%) padding-box,"
+        + "repeating-linear-gradient(45deg, rgba(255,255,255,.05) 0 1px, transparent 1px 6px) padding-box,"
+        + "repeating-linear-gradient(135deg, rgba(255,255,255,.038) 0 1px, transparent 1px 6px) padding-box,"
+        + "repeating-linear-gradient(45deg, rgba(0,0,0,.52) 0 1px, transparent 1px 6px) padding-box,"
+        + "repeating-linear-gradient(135deg, rgba(0,0,0,.48) 0 1px, transparent 1px 6px) padding-box,"
+        + "radial-gradient(600px 220px at 22% -30px, rgba(255,255,255,.06), transparent 62%) padding-box,"
+        + "linear-gradient(160deg,#17181c 0%,#101114 38%,#0a0b0d 68%,#050506 100%) padding-box,"
+        + "conic-gradient(from 0deg,#d9d9e0 0deg,#83838e 26deg,#33333b 58deg,#101013 92deg,#050506 148deg,#17130f 168deg,#6d28c9 196deg,#3b0f77 214deg,#141416 240deg,#4a4a54 272deg,#f8f8fb 302deg,#f8f8fb 330deg,#9a9aa4 344deg,#d9d9e0 360deg) border-box"
+    }
+  };
+
   /* ---- state ---- */
-  function freshBall() { return { gt: "letter", g: "N", fill: "marble", colour: "grape", url: "" }; }
+  function freshBall() { return { gt: "letter", g: "N", fill: "marble", colour: "grape", depth: "light", url: "" }; }
   function freshState() {
     return { label: "Join NayaNET", rect: true, rectSize: "M", ballSize: "M", fold: true,
              count: 1, active: 0, balls: [freshBall(), freshBall(), freshBall(), freshBall()] };
@@ -1886,6 +2033,19 @@ document.querySelectorAll(".ebpp").forEach(function (b) {
       var orb = root + " .bb-orb-" + i;
       out.push(orb + "{--nc:" + c.hex + "}");
       out.push(orb + " .orb{--glow:" + rgba(c, .55) + "}");
+      var dep = DEPTHS[ball.depth];
+      if (dep) {
+        out.push(orb + " .orb{--core-hi:" + dep.hi + ";--core-mid:" + dep.mid + ";--core-lo:" + dep.lo + "}");
+        out.push(orb + " .marble{opacity:" + dep.mop + ";filter:" + dep.marble + "}");
+        /* the core face's own light: the EFFECTIVE chassis conic
+           (measured off the winner itself: silver .38/.22, graphite
+           sector at 92deg — not the older grape variant deeper in
+           the cascade) with only its light stops scaled down to the
+           depth, stop for stop — the face itself darkens, the rim
+           and glyph keep their silver. In flow mode the flow rule
+           below overrides this, as it should. */
+        out.push(orb + " .core::before{background:" + dep.conic + "}");
+      }
       if (ball.fill === "flow") {
         out.push(orb + " .marble{opacity:0}");
         out.push(orb + " .core::before{background:" + flowGradient(c) + "}");
@@ -1894,6 +2054,8 @@ document.querySelectorAll(".ebpp").forEach(function (b) {
     if (S.rect) {
       c = pal(S.balls[0].colour);
       var btn = root + " .bb-feat";
+      var fdep = DEPTHS[S.balls[0].depth];
+      if (fdep) out.push(btn + "{background:" + fdep.pill + "}");
       out.push(glowKeyframes("bbGlowF", c));
       out.push(btn + ".ebpp{box-shadow:0 0 0 1px rgba(0,0,0,.92),0 2px 4px rgba(0,0,0,.55),0 12px 24px rgba(0,0,0,.75),0 28px 52px rgba(0,0,0,.45),0 0 50px " + rgba(c, .63) + ",0 0 118px " + rgba(c, .43) + ",inset 0 1px 0 rgba(255,255,255,.38)}");
       out.push(btn + ".ebpp:hover," + btn + ".ebpp:focus-visible{box-shadow:0 0 0 1px rgba(0,0,0,.92),0 5px 7px rgba(0,0,0,.5),0 20px 36px rgba(0,0,0,.8),0 40px 72px rgba(0,0,0,.5),0 0 64px " + rgba(c, .8) + ",0 0 152px " + rgba(c, .55) + ",inset 0 1px 0 rgba(255,255,255,.42)}");
@@ -2017,26 +2179,44 @@ document.querySelectorAll(".ebpp").forEach(function (b) {
       b.setAttribute("aria-pressed", b.dataset.v === String(v) ? "true" : "false");
     });
   }
-  segWire("bbCount", function (v) { S.count = +v; if (S.active >= S.count) S.active = S.count - 1; renderAll(); syncControls(); });
+  segWire("bbCount", function (v) {
+    /* THE GATING LAW (Shawn, 2026-12-10): balls exist only in orb
+       mode. In rectangle mode the BALLS row is not in the document
+       at all (see syncControls) — and this guard means no path,
+       visible or not, can add a ball while the rectangle stands. */
+    if (S.rect) return;
+    S.count = +v; if (S.active >= S.count) S.active = S.count - 1; renderAll(); syncControls();
+  });
   /* the page's static numbered balls carry the pulse too (they are
      born in the markup, not in renderInto) */
   Array.prototype.forEach.call(document.querySelectorAll("#bbCount .bb-ballbtn"), bindPulse);
-  /* REMOVE RECTANGLE — a single action (governing spec, 2026-12-10):
-     tap it and the box comes off, only the ball stands; tap again
-     and the box returns. The button names the action it will take. */
+  /* RECTANGLE — a real toggle switch (fix round, 2026-12-10):
+     switch it OFF and the box comes off — only the ball stands, and
+     only then can balls be added. Switch it ON and the button is
+     whole again: simple mode, one ball, colour + symbol only, and
+     the BALLS row leaves the document entirely. */
   var rectBtn = document.getElementById("bbRectBtn");
-  rectBtn.addEventListener("click", function () { S.rect = !S.rect; renderAll(); syncControls(); });
-  /* SIZE — one control, the family's seats (governing spec): it
-     sets both size seats, and the size rules the count — Large
-     shows only three across, so a fourth ball comes off. */
-  segWire("bbSize", function (v) {
+  rectBtn.addEventListener("click", function () {
+    S.rect = !S.rect;
+    if (S.rect) { S.count = 1; S.active = 0; }
+    renderAll(); syncControls();
+  });
+  /* SIZE — a DROPDOWN (Shawn's correction, 2026-12-10): small ·
+     medium · large, one select. It sets both size seats, and the
+     mobile rule is enforced in the dropdown itself: four across
+     caps at medium (the Large option disables at count 4), and at
+     Large the fourth ball is not offered. */
+  var sizeSel = document.getElementById("bbSizeSel");
+  sizeSel.addEventListener("change", function () {
+    var v = sizeSel.value;
     S.rectSize = v; S.ballSize = v;
     if (v === "L" && S.count === 4) { S.count = 3; if (S.active > 2) S.active = 2; }
     renderAll(); syncControls();
   });
-  /* MARBLE OR FLOW — a single toggle (governing spec): the button
-     names the centre as it stands; one tap switches the active
-     ball's centre, marble for flow or flow for marble. */
+  /* MARBLE OR FLOW — a real toggle switch (fix round, 2026-12-10):
+     one tap flips the active ball's centre between marble and the
+     flow of energy; the switch's knob travels and aria-checked
+     names the state (checked = Flow). */
   var fillBtn = document.getElementById("bbFillBtn");
   fillBtn.addEventListener("click", function () {
     var b = S.balls[S.active];
@@ -2079,39 +2259,89 @@ document.querySelectorAll(".ebpp").forEach(function (b) {
     renderAll(); syncControls();
   });
 
+  /* GRAPHITE — the depth dropdown: the active ball's material
+     depth (in rectangle mode, the button's). The page's ground
+     follows the selection (syncControls seats data-depth on the
+     root, and the page layer's ground shades are keyed to it). */
+  var depthSel = document.getElementById("bbDepthSel");
+  depthSel.addEventListener("change", function () {
+    S.balls[S.active].depth = depthSel.value;
+    renderAll(); syncControls();
+  });
+
   document.getElementById("bbUrl").addEventListener("input", function (e) { S.balls[S.active].url = e.target.value; });
+
+  /* THE GATING LAW, kept in the layout itself: the BALLS row has a
+     home in the controls column; rectangle mode takes it OUT of the
+     document (not hidden, not disabled — absent), orb mode puts it
+     back. Its home and place are remembered from the markup. */
+  var ballsRow = document.getElementById("bbBallsRow");
+  var ballsHome = ballsRow ? ballsRow.parentNode : null;
+  var ballsNext = ballsRow ? ballsRow.nextSibling : null;
+  function seatCountGlyphs() {
+    /* the count balls carry their numerals in the N's seat (the
+       same swap makeOrb performs), seated while the row is home so
+       the glyphs travel with it in and out of the document */
+    if (!ballsRow) return;
+    Array.prototype.forEach.call(ballsRow.querySelectorAll("#bbCount .sb-numball"), function (b) {
+      var glyph = b.querySelector(".glyph");
+      if (!glyph) return;
+      glyph.innerHTML = '<span class="n-letter">' + b.dataset.v + "</span>";
+      glyph.setAttribute("data-twin", b.dataset.v);
+    });
+  }
 
   function syncControls() {
     segSet("bbCount", S.count);
-    segSet("bbSize", S.ballSize);
     segSet("bbFold", S.fold ? "fold" : "stay");
     var ball = S.balls[S.active];
-    /* the toggle + action buttons name the state as it stands */
-    fillBtn.querySelector(".eb-label").textContent = ball.fill === "marble" ? "Marble" : "Flow Energy";
-    fillBtn.setAttribute("aria-pressed", ball.fill === "flow" ? "true" : "false");
-    rectBtn.querySelector(".eb-label").textContent = S.rect ? "Remove Rectangle" : "Add Rectangle";
-    rectBtn.setAttribute("aria-pressed", S.rect ? "false" : "true");
+    /* the switches name their state as it stands: CENTRE checked =
+       Flow; RECTANGLE checked = the rectangle stands */
+    fillBtn.setAttribute("aria-checked", ball.fill === "flow" ? "true" : "false");
+    rectBtn.setAttribute("aria-checked", S.rect ? "true" : "false");
+    /* SIZE — the dropdown carries the value, and the mobile cap is
+       enforced in the dropdown: at four across, Large is disabled */
+    sizeSel.value = S.ballSize;
+    var optL = sizeSel.querySelector('option[value="L"]');
+    if (optL) optL.disabled = S.count === 4;
     /* the size rules the count: at Large the fourth ball is off */
     var c4 = document.querySelector('#bbCount [data-v="4"]');
     if (c4) c4.disabled = S.ballSize === "L";
+    /* GATING: rectangle ON — the BALLS row does not exist in the
+       document; rectangle OFF — it stands in its home again */
+    if (ballsRow) {
+      if (S.rect && ballsRow.parentNode) ballsRow.remove();
+      else if (!S.rect && !ballsRow.parentNode && ballsHome) ballsHome.insertBefore(ballsRow, ballsNext);
+    }
     centreSel.value = (ball.gt === "letter" ? "L:" : ball.gt === "number" ? "N:" : "I:") + ball.g;
     colourSel.value = ball.colour;
+    depthSel.value = ball.depth || "light";
+    /* the ground follows the depth of the ball being edited (in
+       rectangle mode that is the button itself) */
+    document.documentElement.dataset.depth = ball.depth || "light";
     document.getElementById("bbUrl").value = ball.url;
-    var tabs = document.getElementById("bbBallTabs"); tabs.innerHTML = "";
-    for (var i = 0; i < S.count; i++) {
-      /* the per-ball tab is that ball itself, in miniature — the
-         family's ball construction (makeOrb/hostOrb, the same parts
-         the stage uses), never a text pill. */
-      var t = document.createElement("button");
-      t.type = "button"; t.className = "bb-ballbtn sb-numball"; t.dataset.v = i;
-      t.style.cssText = "--eb-orb:42px";
-      t.setAttribute("aria-label", "Ball " + (i + 1));
-      t.setAttribute("aria-pressed", i === S.active ? "true" : "false");
-      t.appendChild(hostOrb(makeOrb(S.balls[i], i)));
-      bindPulse(t);
-      tabs.appendChild(t);
+    /* the tabs live inside the BALLS row: reach them through the
+       row itself, so this runs the same whether the row stands in
+       the document (orb mode) or is out of it (rectangle mode) */
+    var tabs = ballsRow ? ballsRow.querySelector("#bbBallTabs") : null;
+    if (tabs) {
+      tabs.innerHTML = "";
+      for (var i = 0; i < S.count; i++) {
+        /* the per-ball tab is that ball itself, in miniature — the
+           family's ball construction (makeOrb/hostOrb, the same parts
+           the stage uses), never a text pill. */
+        var t = document.createElement("button");
+        t.type = "button"; t.className = "bb-ballbtn sb-numball"; t.dataset.v = i;
+        t.style.cssText = "--eb-orb:42px";
+        t.setAttribute("aria-label", "Ball " + (i + 1));
+        t.setAttribute("aria-pressed", i === S.active ? "true" : "false");
+        t.appendChild(hostOrb(makeOrb(S.balls[i], i)));
+        bindPulse(t);
+        tabs.appendChild(t);
+      }
     }
-    document.getElementById("bbBallTabsRow").style.display = S.count > 1 ? "" : "none";
+    var tabsRow = ballsRow ? ballsRow.querySelector("#bbBallTabsRow") : null;
+    if (tabsRow) tabsRow.style.display = S.count > 1 ? "" : "none";
     var rsr = document.getElementById("bbRectSizeRow");
     if (rsr) rsr.style.display = S.rect ? "" : "none";
   }
@@ -2172,6 +2402,108 @@ document.querySelectorAll(".ebpp").forEach(function (b) {
     document.body.appendChild(a); a.click();
     setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 400);
   }
+  /* ================================================================
+     THE TEMPLATE SEAM — the contract the universal template (the
+     Queen) consumes, taken VERBATIM from the seat copy of record
+     (wisdom-ladder-template-20261210/step3/smart-button-seat.html,
+     its TEMPLATE SEAM + commit()): SmartButton.open({label,
+     symbol:{kind,value}, colour, flow, graphite, url, form}) loads
+     a button in; on Save the page returns the same shape via
+     SmartButton.onSave(result), the "smartbutton:save" window
+     event, and SmartButton.lastSaved; the page layer (popup.js)
+     adds the cross-frame leg — the parent postMessage
+     {type:'naya-smart-button', ...} the board's listener consumes.
+     Vocabulary is the seat's: sizes as words, colour as hex, flow
+     "marble"/"metallic", graphite in the seat's depth names —
+     plus ONE additive field, depth (Amendment 2's three graphite
+     depths: light/medium/dark), added without changing any
+     existing field's name or shape. The file download and the
+     on-device library stay — the contract is additive.
+     ================================================================ */
+  function sizeWord(s) { return s === "S" ? "small" : s === "L" ? "large" : "medium"; }
+  function sizeLetter(w) { return w === "small" ? "S" : w === "large" ? "L" : "M"; }
+  function depthGraphite(d) { return d === "medium" ? "platinum" : d === "dark" ? "obsidian" : "silver"; }
+  function graphiteDepth(g) { return g === "platinum" ? "medium" : g === "obsidian" ? "dark" : "light"; }
+  function colourKey(hex) {
+    if (!hex) return null;
+    var h = String(hex).toLowerCase();
+    for (var i = 0; i < PALETTE.length; i++) if (PALETTE[i].hex.toLowerCase() === h) return PALETTE[i].key;
+    return null;
+  }
+  function seamBall(ball) {
+    var hex = pal(ball.colour).hex;
+    return { glyph: ball.g, symbolKind: ball.gt, colour: hex, flowColour: hex,
+             flow: ball.fill === "flow" ? "metallic" : "marble", glyphFlow: false,
+             url: ball.url || "", ballSize: sizeWord(S.ballSize), depth: ball.depth || "light" };
+  }
+  function seamResult() {
+    var b0 = S.balls[0];
+    return {
+      label: S.label || "NayaNET",
+      symbol: { kind: b0.gt, value: b0.g },
+      colourFlow: pal(b0.colour).hex, flowColour: pal(b0.colour).hex,
+      ballStyle: b0.fill === "flow" ? "metallic" : "marble", glyphFlow: false,
+      graphite: depthGraphite(b0.depth), depth: b0.depth || "light",
+      url: b0.url || "",
+      form: (S.rect && S.count === 1) ? "button" : (S.count === 1 ? "logo" : "balls"),
+      rectSize: sizeWord(S.rectSize), ballSize: sizeWord(effBallSize()),
+      placement: "below-media",
+      balls: S.balls.slice(0, S.count).map(seamBall)
+    };
+  }
+  /* SmartButton.open's inbound leg: the seat's opts shape, applied
+     to this page's state, field for field as the seat applies them */
+  window.__sbApply = function (opts) {
+    opts = opts || {};
+    var i, ball;
+    if (opts.balls && opts.balls.length) {
+      S.count = Math.min(4, opts.balls.length);
+      if (S.count > 1) S.rect = false;
+      for (i = 0; i < S.count; i++) {
+        var x = opts.balls[i] || {};
+        ball = S.balls[i];
+        if (x.glyph != null) ball.g = String(x.glyph);
+        if (x.symbolKind) ball.gt = x.symbolKind;
+        var ck = colourKey(x.colour || x.flowColour); if (ck) ball.colour = ck;
+        if (x.flow) ball.fill = x.flow === "metallic" ? "flow" : "marble";
+        if (x.url != null) ball.url = String(x.url);
+        if (x.depth) ball.depth = x.depth;
+        else if (x.graphite) ball.depth = graphiteDepth(x.graphite);
+      }
+      if (opts.balls[0] && opts.balls[0].ballSize) { S.ballSize = sizeLetter(opts.balls[0].ballSize); S.rectSize = S.ballSize; }
+      S.active = 0;
+    } else if (opts.count) {
+      S.count = Math.min(4, Math.max(1, opts.count));
+      if (S.count > 1) S.rect = false;
+      if (S.active >= S.count) S.active = S.count - 1;
+    }
+    ball = S.balls[S.active];
+    if (opts.rectSize) { S.rectSize = sizeLetter(opts.rectSize); }
+    if (opts.label != null) S.label = String(opts.label);
+    if (opts.url != null) ball.url = String(opts.url);
+    var ck2 = colourKey(opts.colour); if (ck2) ball.colour = ck2;
+    if (opts.flow) ball.fill = opts.flow === "metallic" ? "flow" : "marble";
+    if (opts.depth) ball.depth = opts.depth;
+    else if (opts.graphite) ball.depth = graphiteDepth(opts.graphite);
+    if (opts.form) {
+      if (opts.form === "button") { S.rect = true; S.count = 1; S.active = 0; }
+      else if (opts.form === "logo") { S.rect = false; S.count = 1; S.active = 0; }
+      else if (opts.form === "balls") { S.rect = false; }
+    }
+    if (opts.symbol) {
+      var s = opts.symbol;
+      if (s.kind === "letter" || s.kind === "number") { ball.gt = s.kind; ball.g = String(s.value).slice(0, 1) || "N"; }
+      else if (s.kind === "icon") {
+        var v = String(s.value).toLowerCase();
+        for (var k in ICONS) {
+          if (k === v || ICONS[k].name.toLowerCase() === v) { ball.gt = "icon"; ball.g = k; break; }
+        }
+      }
+    }
+    syncControls(); renderAll();
+  };
+  window.__sbResult = seamResult;
+
   function doSave() {
     var st = JSON.parse(JSON.stringify(S));
     var slug = (st.label || "smart-button").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "smart-button";
@@ -2179,6 +2511,14 @@ document.querySelectorAll(".ebpp").forEach(function (b) {
     var list = libLoad();
     list.unshift({ name: st.label || "Smart Button", state: st, ts: Date.now() });
     libSave(list); renderLibrary();
+    /* THE SEAM, outbound (seat commit(), verbatim shape): the
+       finished button is handed back — lastSaved, the window
+       event, and onSave — and the page layer's listener posts it
+       to the parent frame. */
+    var result = seamResult();
+    if (window.SmartButton) window.SmartButton.lastSaved = result;
+    window.dispatchEvent(new CustomEvent("smartbutton:save", { detail: result }));
+    if (window.SmartButton && typeof window.SmartButton.onSave === "function") window.SmartButton.onSave(result);
   }
   document.getElementById("bbSave").addEventListener("click", doSave);
 
@@ -2214,7 +2554,9 @@ document.querySelectorAll(".ebpp").forEach(function (b) {
         return b;
       }
       var load = libBtn("Load", function () {
-        S = JSON.parse(JSON.stringify(item.state)); syncControls(); renderAll();
+        S = JSON.parse(JSON.stringify(item.state));
+        if (S.rect && S.count > 1) { S.count = 1; S.active = 0; }
+        syncControls(); renderAll();
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
       var del = libBtn("Delete", function () {
@@ -2227,6 +2569,7 @@ document.querySelectorAll(".ebpp").forEach(function (b) {
   }
 
   /* ---- go ---- */
+  seatCountGlyphs();
   syncControls();
   renderAll();
   renderLibrary();
@@ -2309,23 +2652,73 @@ document.querySelectorAll(".ebpp").forEach(function (b) {
        next. */
     document.getElementById("sbSeatDyn").textContent = window.__sbDyn("#slot-main");
   }
+  /* while the pop-up stands, the ground page cannot scroll behind
+     it — the pop-up itself never scrolls (the whole interface fits
+     the fold), so no scroll or overscroll anywhere can reveal
+     anything but the graphite ground */
+  function lockGround(v) { document.body.style.overflow = v ? "hidden" : ""; }
   function setOn(v) {
     on = v;
     toggle.setAttribute("aria-checked", v ? "true" : "false");
     word.textContent = v ? "On" : "Off";
-    if (v) { pop.hidden = false; }
-    else { pop.hidden = true; seat.innerHTML = ""; document.getElementById("sbSeatDyn").textContent = ""; }
+    if (v) { pop.hidden = false; lockGround(true); }
+    else { pop.hidden = true; lockGround(false); seat.innerHTML = ""; document.getElementById("sbSeatDyn").textContent = ""; }
   }
   toggle.addEventListener("click", function () { setOn(!on); });
-  document.getElementById("sbClose").addEventListener("click", function () { pop.hidden = true; });
+  document.getElementById("sbClose").addEventListener("click", function () { pop.hidden = true; lockGround(false); });
   document.getElementById("bbSave").addEventListener("click", function () {
     /* the builder's own Save fires first (its script runs first):
        the file downloads, the library keeps the button. Then the
        page closes, and the button stands on the board as set. */
     seatButton();
     pop.hidden = true;
+    lockGround(false);
   });
-  seat.addEventListener("click", function () { if (on) pop.hidden = false; });
+  seat.addEventListener("click", function () { if (on) { pop.hidden = false; lockGround(true); } });
+
+  /* ================================================================
+     THE TEMPLATE SEAM — the page layer's legs of the contract the
+     universal template consumes (taken verbatim from the seat copy
+     of record, wisdom-ladder-template-20261210/step3/
+     smart-button-seat.html): the SmartButton global the template
+     calls, and the cross-frame emit — on Save, the result is posted
+     to the parent frame as {type:'naya-smart-button', label, url,
+     centre, ...} with the full balls array, extended with the
+     additive depth field (Amendment 2). One flow, no second editor.
+     ================================================================ */
+  window.SmartButton = {
+    onSave: null, lastSaved: null,
+    open: function (opts) {
+      if (window.__sbApply) window.__sbApply(opts || {});
+      if (!on) setOn(true);
+      else { pop.hidden = false; lockGround(true); }
+    }
+  };
+  window.addEventListener("smartbutton:save", function (e) {
+    var d = e && e.detail; if (!d) return;
+    var b0 = (d.balls && d.balls[0]) || {};
+    var centre = { t: (b0.symbolKind === "icon" ? "icon" : "letter"), v: (b0.glyph || "N") };
+    var msg = {
+      type: "naya-smart-button",
+      label: d.label || "NayaNET",
+      url: b0.url || d.url || "",
+      centre: centre,
+      colourFlow: d.colourFlow, flowColour: d.flowColour, ballStyle: d.ballStyle,
+      graphite: d.graphite, depth: d.depth, form: d.form, rectSize: d.rectSize, ballSize: d.ballSize,
+      balls: (d.balls || []).map(function (b) {
+        var r = Object.assign({}, b);
+        r.rect = { on: (d.form === "button"), size: d.rectSize || "medium" };
+        return r;
+      })
+    };
+    window.__sbLastEmit = msg;
+    if (window.parent && window.parent !== window) window.parent.postMessage(msg, "*");
+  });
+
+  /* framed by the template, the editor opens in-frame — the seat
+     copy's own behaviour (its openPop at 350ms); standalone, the
+     page lands on the template board and its toggle, as specced. */
+  if (window.parent !== window) setTimeout(function () { setOn(true); }, 350);
 
   /* the page layer's test hook: the independent checker drives the
      same public controls a citizen uses; this only reports. */
