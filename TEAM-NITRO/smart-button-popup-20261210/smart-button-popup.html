@@ -1274,9 +1274,9 @@
   38%{ transform:translateZ(160px) scale(1.035); }
   100%{ transform:translateZ(0) scale(.985); opacity:.72; }
 }
-/* the edge glow, breathing on the pulse's own timeline:
-   out at 38% (the push), in at 100% (the settle).
-   Glow: MEDIUM (Shawn, 2026-12-10) — resting halo ≈40–45 CSS px at 390; the contained setting between the original wash and the press-pulse round's millimetre. */
+/* the contained edge glow, breathing on the pulse's own timeline:
+   out at 38% (the push), in at 100% (the settle). Max blur 18px —
+   the glow lives ON the edge, never washed across the background. */
 @keyframes ebppGlow{
   0%{ box-shadow:
     0 0 0 1px rgba(0,0,0,.92),
@@ -1842,15 +1842,14 @@ html[data-depth="dark"] .sb-page{background:
   width:18px;text-align:center;flex:0 0 auto}
 .sb-rowurl{flex:1 1 auto;min-width:0;padding:8px 12px;font-size:17px}
 .sb-controls .bb-actions{gap:14px}
-/* CONSOLIDATED FIX — Save + Default rest on the WINNER's contained
-   halo too: the chassis .ebpp rest rule carries the wide wash
-   (0 0 50px .63 / 0 0 118px .43) that Shawn rejected; the winner's
-   own rest values (0 18px 44px .34 over 0 0 34px .22, its violet)
-   govern every .ebpp rest state on this page. The press pulse
-   (ebppGlow, 1.35s, on press only) is the recovered entrance
-   pulse and is untouched. */
-.bb-actions .eb.ebpp{box-shadow:0 0 0 1px rgba(0,0,0,.92),0 2px 4px rgba(0,0,0,.55),0 12px 24px rgba(0,0,0,.75),0 28px 52px rgba(0,0,0,.45),0 18px 44px rgba(109,40,201,.34),0 0 34px rgba(109,40,201,.22),inset 0 1px 0 rgba(255,255,255,.38)}
-.bb-actions .eb.ebpp:hover,.bb-actions .eb.ebpp:focus-visible{box-shadow:0 0 0 1px rgba(0,0,0,.92),0 6px 10px rgba(0,0,0,.5),0 26px 48px rgba(0,0,0,.85),0 52px 92px rgba(0,0,0,.55),0 26px 58px rgba(109,40,201,.44),0 0 52px rgba(109,40,201,.36),inset 0 1px 0 rgba(255,255,255,.42)}
+/* WALK-6 / CAPTAIN'S ORDER — Save + Default stand on the WINNER'S
+   OWN treatment, whole: the consolidated round's override of their
+   rest/hover shadows (the contained 0 18px 44px .34 / 0 0 34px .22
+   geometry) is REMOVED. The chassis seated on this page IS the
+   winner build (elite-button-glowmedium-single.html) taken byte
+   for byte, so its .eb.ebpp rules — rest 0 0 50px .63 / 0 0 118px
+   .43, hover 0 0 64px .80 / 0 0 152px .55, the ebppGlow breathing
+   pulse on press — govern Save and Default directly, unadapted. */
 
 /* WALK-6 — THE TEMPLATE BOARD IS THE SAME ONE WIDTH: the chassis
    page furniture seats .homepage at max-width 1060px with 18px
@@ -2245,15 +2244,21 @@ document.querySelectorAll(".ebpp").forEach(function (b) {
      (presspulse/entrance-pulse-treatment.css, REPORT-GLOW-MEDIUM.md):
      two purple layers per stop, resting halo ≈40–45px at 390. */
   function glowKeyframes(name, c) {
-    /* CONSOLIDATED FIX: the pulse breathes INSIDE the winner's
-       contained halo geometry — the v10.1 winner's own offsets
-       (0 18px 44px / 0 0 34px, measured off the winner build);
-       only the alpha breathes. The old 101–152px wide washes
-       were the rejected treatment and are gone. */
+    /* WALK-6 / CAPTAIN'S ORDER — THE WINNER'S OWN PULSE, WHOLE:
+       these stops are the winner build's ebppGlow keyframes
+       (elite-button-glowmedium-single.html, its embedded BREATHING
+       PULSE treatment) with ONLY the colour token substituted —
+       the one-token rule. Every offset, blur and alpha is the
+       winner's own: 0% 0 0 43px .63 / 0 0 101px .43 · 38% 0 0 64px
+       .86 / 0 0 152px .60 · 100% 0 0 36px .52 / 0 0 84px .35. The
+       consolidated round's contained-geometry rewrite of these
+       stops (0 18px 44px / 0 0 34px) is REMOVED — it was the
+       rendition Shawn failed: "You even had it right before and
+       then you changed it." */
     return "@keyframes " + name + "{"
-      + "0%{box-shadow:0 0 0 1px rgba(0,0,0,.92),0 2px 4px rgba(0,0,0,.55),0 12px 24px rgba(0,0,0,.75),0 28px 52px rgba(0,0,0,.45),0 18px 44px " + rgba(c, .34) + ",0 0 34px " + rgba(c, .22) + ",inset 0 1px 0 rgba(255,255,255,.38)}"
-      + "38%{box-shadow:0 0 0 1px rgba(0,0,0,.92),0 3px 6px rgba(0,0,0,.55),0 14px 26px rgba(0,0,0,.7),0 28px 52px rgba(0,0,0,.45),0 18px 44px " + rgba(c, .55) + ",0 0 34px " + rgba(c, .38) + ",inset 0 1px 0 rgba(255,255,255,.4)}"
-      + "100%{box-shadow:0 0 0 1px rgba(0,0,0,.92),0 1px 2px rgba(0,0,0,.6),0 5px 12px rgba(0,0,0,.75),0 18px 40px " + rgba(c, .28) + ",0 0 30px " + rgba(c, .18) + ",inset 0 1px 0 rgba(255,255,255,.3)}}";
+      + "0%{box-shadow:0 0 0 1px rgba(0,0,0,.92),0 2px 4px rgba(0,0,0,.55),0 10px 20px rgba(0,0,0,.7),0 0 43px " + rgba(c, .63) + ",0 0 101px " + rgba(c, .43) + ",inset 0 1px 0 rgba(255,255,255,.38)}"
+      + "38%{box-shadow:0 0 0 1px rgba(0,0,0,.92),0 3px 6px rgba(0,0,0,.55),0 14px 26px rgba(0,0,0,.7),0 0 64px " + rgba(c, .86) + ",0 0 152px " + rgba(c, .60) + ",inset 0 1px 0 rgba(255,255,255,.4)}"
+      + "100%{box-shadow:0 0 0 1px rgba(0,0,0,.92),0 1px 2px rgba(0,0,0,.6),0 5px 12px rgba(0,0,0,.75),0 0 36px " + rgba(c, .52) + ",0 0 84px " + rgba(c, .35) + ",inset 0 1px 0 rgba(255,255,255,.3)}}";
   }
   /* FIX ROUND 2 — THE BULLET-ORB FLOW, HARVESTED VERBATIM (Shawn,
      2026-12-10 ~18:59 MST: "take the bullet point flow energy that
@@ -2405,16 +2410,19 @@ document.querySelectorAll(".ebpp").forEach(function (b) {
       var fdep = DEPTHS[S.balls[0].depth];
       if (fdep) out.push(btn + "{background:" + fdep.pill + "}");
       out.push(glowKeyframes("bbGlowF", c));
-      /* CONSOLIDATED FIX — the resting halo IS the v10.1 winner's
-         (measured off the winner build: 0 18px 44px at .34 over
-         0 0 34px at .22, the colour token substituted for the
-         winner's violet per this page's one-token rule); hover is
-         the winner's own hover geometry (0 26px 58px / 0 0 52px).
-         No wide wash anywhere. */
-      out.push(btn + ".ebpp{box-shadow:0 0 0 1px rgba(0,0,0,.92),0 2px 4px rgba(0,0,0,.55),0 12px 24px rgba(0,0,0,.75),0 28px 52px rgba(0,0,0,.45),0 18px 44px " + rgba(c, .34) + ",0 0 34px " + rgba(c, .22) + ",inset 0 1px 0 rgba(255,255,255,.38)}");
-      out.push(btn + ".ebpp:hover," + btn + ".ebpp:focus-visible{box-shadow:0 0 0 1px rgba(0,0,0,.92),0 6px 10px rgba(0,0,0,.5),0 26px 48px rgba(0,0,0,.85),0 52px 92px rgba(0,0,0,.55),0 26px 58px " + rgba(c, .44) + ",0 0 52px " + rgba(c, .36) + ",inset 0 1px 0 rgba(255,255,255,.42)}");
+      /* WALK-6 / CAPTAIN'S ORDER — the stage button's rest, hover
+         and held shadows are THE WINNER'S OWN RULES (glowmedium's
+         embedded .eb.ebpp treatment), with only the colour token
+         substituted: rest 0 0 50px .63 / 0 0 118px .43 · hover
+         0 0 64px .80 / 0 0 152px .55 · held 0 0 36px .52 / 0 0 84px
+         .35 — the winner's black elevation stack verbatim in each.
+         The consolidated round's substituted geometry (0 18px 44px
+         .34 / 0 0 34px .22, taken off a different build) is REMOVED:
+         the winner is never adapted to the page. */
+      out.push(btn + ".ebpp{box-shadow:0 0 0 1px rgba(0,0,0,.92),0 2px 4px rgba(0,0,0,.55),0 12px 24px rgba(0,0,0,.75),0 28px 52px rgba(0,0,0,.45),0 0 50px " + rgba(c, .63) + ",0 0 118px " + rgba(c, .43) + ",inset 0 1px 0 rgba(255,255,255,.38)}");
+      out.push(btn + ".ebpp:hover," + btn + ".ebpp:focus-visible{box-shadow:0 0 0 1px rgba(0,0,0,.92),0 5px 7px rgba(0,0,0,.5),0 20px 36px rgba(0,0,0,.8),0 40px 72px rgba(0,0,0,.5),0 0 64px " + rgba(c, .80) + ",0 0 152px " + rgba(c, .55) + ",inset 0 1px 0 rgba(255,255,255,.42)}");
       out.push(btn + ".ebpp.pressing{animation:wholeForward 1.35s cubic-bezier(.16,1,.3,1) both,bbGlowF 1.35s cubic-bezier(.16,1,.3,1) both}");
-      out.push(btn + ".ebpp:active{box-shadow:0 0 0 1px rgba(0,0,0,.92),0 1px 2px rgba(0,0,0,.6),0 5px 12px rgba(0,0,0,.75),0 12px 26px " + rgba(c, .3) + ",0 0 34px " + rgba(c, .25) + ",inset 0 1px 0 rgba(255,255,255,.3)}");
+      out.push(btn + ".ebpp:active{box-shadow:0 0 0 1px rgba(0,0,0,.92),0 1px 2px rgba(0,0,0,.6),0 5px 12px rgba(0,0,0,.75),0 0 36px " + rgba(c, .52) + ",0 0 84px " + rgba(c, .35) + ",inset 0 1px 0 rgba(255,255,255,.3)}");
       /* CONSOLIDATED FIX: no ::before override — the winner's own edge run stands: v10.1's eb101 bolt, a FINE 2px line, FAST (4.2s shoot-and-rest, CCW), measured on the winner build. The slow 36s / 3px eb10 run seated here was part of the rejected thick treatment. */
     } else {
       for (i = 0; i < S.count; i++) {
