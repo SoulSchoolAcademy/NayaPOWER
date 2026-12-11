@@ -7910,8 +7910,15 @@ function seatOwnerDoor(){
   });
   document.body.appendChild(b);
 }
-if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', seatOwnerDoor); else seatOwnerDoor();
-setTimeout(seatOwnerDoor, 1500); setTimeout(seatOwnerDoor, 4000);
+function syncOwnerDoor(){
+  if (document.body.classList.contains('member-signed-in')){ var d = document.querySelector('.queen-owner-door'); if (d) d.remove(); }
+  else seatOwnerDoor();
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', syncOwnerDoor); else syncOwnerDoor();
+setTimeout(syncOwnerDoor, 1500); setTimeout(syncOwnerDoor, 4000);
+/* the gate can also flip at runtime (the base's own hook,
+   NayaMember.setSignedIn(false)) — the door follows the signal, both ways. */
+new MutationObserver(syncOwnerDoor).observe(document.body, { attributes:true, attributeFilter:['class'] });
 })();
 </script>
 </body>
