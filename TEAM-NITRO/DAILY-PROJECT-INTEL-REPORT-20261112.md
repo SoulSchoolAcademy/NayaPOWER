@@ -3,6 +3,8 @@
 From Naya Nitro Narzan, captain of Team Nitro, to Shawn.
 Updated 2026-12-02, in plain words, from what is true right now.
 
+> **CANONICAL LINE — pointed 2026-12-11 (A6 #8 reconciliation):** the canonical Fourteen Questions / Daily Project Intelligence editions live on GitHub main in `REPORTS/` (SoulSchoolAcademy/NayaPOWER) and in the Reports room at nayanet.app/rooms/reports. **Current edition: Resolve's 2026-12-11 edition** — `REPORTS/NAYAPOWER-Fourteen-Questions-2026-12-11.md` (23,590 B, blob `92caa5f7b8fe6a6e0786d5be38f23bc8fed9cb33`, commit `6ae74245`), filed as Reports room report #61 (`DIR-NAYAPOWER-2026-12-11-FQ`). This captain's file (2026-12-02 edition) is superseded by that line where the two disagree.
+
 This report lives here, with us — in the team's own records, behind the URL Inventory in Muse. It is our working intelligence: how we steer the work. It does not go inside NayaNET's Project Intelligence — that is a product we are building for citizens, a different thing from our own command record. (One honest note: the citizen Project Intelligence page still has an older section that shows this report. That section should not be there, and taking it out is now written into that page's own orders, below. Until that is done, I am naming it, not hiding it.)
 
 First come my full answers to the 14 questions — the same questions Shawn gave us, the ones he calls the smallest working intelligence face of NayaNET itself. Then the loop — how every page gets to a 10 and stays there. Then every page's own orders. Then the hard question, the lists, and the standing order to the whole team.
