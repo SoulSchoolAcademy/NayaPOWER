@@ -10766,21 +10766,7 @@ html.os-calm .os-sl-graph::after,html.os-calm .os-ld-riverwrap::after,html.os-ca
 </section>
 <!-- FIX37 LEADERBOARD board section (inserted before the My Smart Link card).
      Same ph-card family as every board on this page. -->
-<section class="ph-card" id="os-lb-card" style="--ac:#ffd34d;">
-<h3><span class="os-jewel os-jewel-h" style="--jc:#ffd34d">★</span> Leaderboard</h3>
-<p class="os-note">Where you stand among every citizen — ranked by the same earned points this Dashboard counts, read live from the shared store.</p>
-<div class="ph-actions"><button class="ph-connect" id="os-lb-open" type="button">See the standings</button></div>
-<div id="os-lb-body" hidden>
-<div class="os-fieldwrap"><input class="os-input" id="os-lb-q" type="text" placeholder="Search a place or category…" autocomplete="off"></div>
-<div id="os-lb-cuts" role="group" aria-label="How many to show">
-<button type="button" class="os-lb-cut is-on" data-cut="5">Top 5</button><button type="button" class="os-lb-cut" data-cut="10">Top 10</button><button type="button" class="os-lb-cut" data-cut="25">Top 25</button>
-</div>
-<div id="os-lb-chips"></div>
-<div id="os-lb-list"><p class="os-note">Gathering the standings…</p></div>
-<div class="ph-actions"><button class="ph-connect" id="os-lb-save" type="button">Save this list</button></div>
-<p class="os-note" id="os-lb-fine">Ranked on earned points recorded in the shared store — creations 25 · Smart Notes 35 · saves 5 · invites 25 · joins 50 — the same values your own board counts. Likes, comments and shares ride each citizen&rsquo;s own ledger on their own device, so they are not ranked here yet.</p>
-</div>
-</section>
+
 <div class="ph-card" style="--ac:#ff5e6c;" id="os-sl-card">
 <h3><span class="os-jewel os-jewel-h" style="--jc:#ff5e6c">✦</span> My Smart Link<button class="os-info-btn" id="os-sl-info-btn" type="button" aria-expanded="false" aria-label="What is a Smart Link?">ⓘ</button></h3>
 <div class="os-info-panel" id="os-sl-info" hidden>A Smart Link is your own short NayaNET address — nayanet.app/your-name — that counts every click on the way through. Pick your name carefully — a claimed name can&rsquo;t be renamed later.</div>
@@ -36984,4 +36970,187 @@ body > #os-pts-toggle .os-pts-btn{ padding:20px 30px !important; font-size:22px 
   setInterval(function () { seat(); guard(); }, 600);
 })();
 </script>
-</body></html>
+<button id="fix19-lb-btn" type="button" aria-haspopup="true">Leaderboard</button>
+<div id="fix19-lb-overlay" hidden role="dialog" aria-modal="true" aria-label="Leaderboard"><div class="fix19-lb-panel"><button id="fix19-lb-close" type="button" aria-label="Close the leaderboard">×</button><section class="ph-card" id="os-lb-card" style="--ac:#ffd34d;">
+<h3><span class="os-jewel os-jewel-h" style="--jc:#ffd34d">★</span> Leaderboard</h3>
+<p class="os-note">Where you stand among every citizen — ranked by the same earned points this Dashboard counts, read live from the shared store.</p>
+<div class="ph-actions"><button class="ph-connect" id="os-lb-open" type="button">See the standings</button></div>
+<div id="os-lb-body" hidden>
+<div class="os-fieldwrap"><input class="os-input" id="os-lb-q" type="text" placeholder="Search a place or category…" autocomplete="off"></div>
+<div id="os-lb-cuts" role="group" aria-label="How many to show">
+<button type="button" class="os-lb-cut is-on" data-cut="5">Top 5</button><button type="button" class="os-lb-cut" data-cut="10">Top 10</button><button type="button" class="os-lb-cut" data-cut="25">Top 25</button>
+</div>
+<div id="os-lb-chips"></div>
+<div id="os-lb-list"><p class="os-note">Gathering the standings…</p></div>
+<div class="ph-actions"><button class="ph-connect" id="os-lb-save" type="button">Save this list</button></div>
+<p class="os-note" id="os-lb-fine">Ranked on earned points recorded in the shared store — creations 25 · Smart Notes 35 · saves 5 · invites 25 · joins 50 — the same values your own board counts. Likes, comments and shares ride each citizen&rsquo;s own ledger on their own device, so they are not ranked here yet.</p>
+</div>
+</section></div></div>
+
+<style id="fix19-css">
+/* ═══ FIX19 2026-12-11 — SHAWN'S LIVE-EYE ROUND ═══
+   (1) time pills: vertical, on the side of the constellation, fixed to the
+   viewport's right edge at the gauge's height — inside the first viewport
+   at scroll 0, no scrolling, phone and desktop. The pills ride in the
+   f42 lane element (so f42's own mover is satisfied) but the lane itself
+   is seated on <body> by the seam JS, exactly like FIX17 seats the toggle. */
+body > #f42-pills-lane{
+  position:fixed !important; right:10px !important; top:50% !important;
+  transform:translateY(-50%) !important; margin:0 !important; padding:0 !important;
+  display:flex !important; justify-content:flex-end !important; z-index:100 !important;
+}
+body > #f42-pills-lane #os-ld-timepills{
+  position:static !important; transform:none !important;
+  flex-direction:column !important; flex-wrap:nowrap !important;
+  gap:10px !important; width:auto !important; max-width:none !important; margin:0 !important;
+}
+body > #f42-pills-lane #os-ld-timepills button{
+  min-width:68px !important; min-height:44px !important; justify-content:center !important;
+}
+@media (min-width:901px){
+  body > #f42-pills-lane{ right:22px !important; }
+  body > #f42-pills-lane #os-ld-timepills button{ min-width:88px !important; }
+}
+/* (2) the Leaderboard button — the Smart Button family construction (the
+   FIX17 arrows' own seat: graphite body, the winner's checkered rim as a
+   border-box band), word on it, top right corner. Gold is the leaderboard's
+   own Deep Palette colour (#d4a017), carried as rim-glow only. */
+#fix19-lb-btn{
+  position:fixed; top:14px; right:14px; z-index:9000; cursor:pointer;
+  font-family:inherit; font-size:17px; font-weight:800; letter-spacing:.04em; color:#fff;
+  padding:13px 24px; border-radius:999px; border:2px solid transparent;
+  background:linear-gradient(180deg,#2b2b33,#0a0a0f) padding-box,
+             repeating-conic-gradient(from 0deg,#eef0f3 0deg 5deg,#6e7178 5deg 10deg) border-box;
+  box-shadow:0 12px 26px rgba(0,0,0,.65), 0 0 16px -2px rgba(212,160,23,.55),
+             inset 0 1px 0 rgba(255,255,255,.3);
+}
+#fix19-lb-btn:hover{ box-shadow:0 16px 32px rgba(0,0,0,.7), 0 0 26px 0 rgba(212,160,23,.8), inset 0 1px 0 rgba(255,255,255,.4); }
+#fix19-lb-btn:active{ transform:scale(.97); }
+/* the leaderboard VIEW: the same #os-lb-card board, whole, in a fixed room */
+#fix19-lb-overlay{
+  position:fixed; inset:0; z-index:9500; overflow-y:auto;
+  background:rgba(2,2,5,.78); padding:28px 12px 40px;
+}
+#fix19-lb-overlay[hidden]{ display:none !important; }
+.fix19-lb-panel{ position:relative; width:min(680px,94vw); margin:0 auto; }
+.fix19-lb-panel #os-lb-card{ width:100%; margin:0; }
+#fix19-lb-close{
+  position:absolute; top:10px; right:12px; z-index:5; cursor:pointer;
+  width:44px; height:44px; border-radius:50%; color:#fff; font-size:22px; line-height:1;
+  border:2px solid transparent;
+  background:linear-gradient(180deg,#2b2b33,#0a0a0f) padding-box,
+             repeating-conic-gradient(from 0deg,#eef0f3 0deg 5deg,#6e7178 5deg 10deg) border-box;
+  box-shadow:0 8px 18px rgba(0,0,0,.6);
+}
+/* (3) the orbs as a composition: deep obsidian marble bodies (the gauge
+   face's own marble, injected by the seam JS as .fix19-marble, harvested
+   from .g-marble at runtime — never a hand-graded gradient), the FIX17
+   checkered rim and Deep Palette rim-glow kept, balls slightly smaller on
+   a slightly wider ring so every orb holds clear air from the bezel and
+   from its neighbours. Zoom stays 1 — size is real layout via the CSS
+   `scale` property, never a zoom magnification. */
+#os-ld-nodes .os-ld-node{
+  background:
+    radial-gradient(circle at 35% 28%, #43434c 0%, #232329 34%, #101014 62%, #050506 100%) padding-box,
+    repeating-conic-gradient(from 0deg, #eef0f3 0deg 5deg, #6e7178 5deg 10deg) border-box !important;
+  scale:.92;
+}
+#os-ld-nodes .os-ld-node .fix19-marble{
+  position:absolute; inset:3px; border-radius:50%; pointer-events:none;
+  background-size:230% 230%; opacity:.55; z-index:0;
+  box-shadow:inset 0 6px 12px rgba(255,255,255,.14), inset 0 -10px 18px rgba(0,0,0,.75);
+  animation:fix19-marble-turn 150s linear infinite;
+}
+#os-ld-nodes .os-ld-node:nth-child(even) .fix19-marble{ animation-direction:reverse; }
+@keyframes fix19-marble-turn{ to{ transform:rotate(360deg); } }
+body > #f42-pills-lane #os-ld-timepills button{
+  font-size:19px !important; line-height:1.1 !important;
+  min-height:48px !important; height:48px !important; padding:10px 18px !important;
+}
+@media (max-width:560px){
+  .fam-gauge #os-ld-nodes{ transform:translateX(-40px) scale(.94) !important; transform-origin:center center; }
+  body > #f42-pills-lane #os-ld-timepills button{
+    font-size:17px !important; min-height:42px !important; height:42px !important; padding:8px 10px !important;
+  }
+  #os-ld-nodes .os-ld-node{ scale:.82; }
+  #os-ld-nodes .os-ld-node[data-node="notes"],
+  #os-ld-nodes .os-ld-node[data-node="invs"]{ scale:.74; margin-left:-12px; }
+  #os-ld-nodes .os-ld-node[data-node="joins"],
+  #os-ld-nodes .os-ld-node[data-node="posts"]{ margin-left:-10px; }
+  body > #f42-pills-lane{ right:6px !important; }
+  body > #f42-pills-lane #os-ld-timepills button{ min-width:60px !important; padding:6px 6px !important; font-size:16px !important; }
+}
+</style>
+<script id="fix19-js">
+/* FIX19 seam JS — (1) seat the pills lane on <body>, vertical, beside the
+   constellation (f42's mover is satisfied because the pills stay inside
+   #f42-pills-lane; the lane itself changes parent, like FIX17's toggle);
+   hide it in drill views like the toggle. (2) wire the Leaderboard button
+   to the board's own open control so the view loads its real standings.
+   (3) inject each orb's marble from the gauge face's own .g-marble. */
+(function () {
+  'use strict';
+  function seatLane() {
+    try {
+      var p = document.getElementById('os-ld-timepills');
+      if (!p) return;
+      var lane = p.parentElement;
+      if (!lane || lane.id !== 'f42-pills-lane') {
+        lane = document.createElement('div'); lane.id = 'f42-pills-lane';
+        document.body.appendChild(lane); lane.appendChild(p);
+      } else if (lane.parentNode !== document.body) {
+        document.body.appendChild(lane);
+      }
+    } catch (e) {}
+  }
+  function guard() {
+    try {
+      var lane = document.getElementById('f42-pills-lane'); if (!lane) return;
+      var drill = document.querySelector('[id$="-view"][aria-hidden="false"]');
+      var drawer = document.getElementById('os-ld-drawer');
+      var drawerOpen = !!(drawer && drawer.getAttribute('aria-hidden') === 'false');
+      var lbOpen = !document.getElementById('fix19-lb-overlay').hidden;
+      lane.style.visibility = (drill || drawerOpen || lbOpen) ? 'hidden' : '';
+    } catch (e) {}
+  }
+  function marble() {
+    try {
+      var gm = document.querySelector('.g-marble');
+      if (!gm) return;
+      var bg = getComputedStyle(gm).backgroundImage;
+      if (!bg || bg === 'none') return;
+      document.querySelectorAll('#os-ld-nodes .os-ld-node').forEach(function (n, i) {
+        if (n.querySelector('.fix19-marble')) return;
+        var m = document.createElement('span');
+        m.className = 'fix19-marble';
+        m.style.backgroundImage = bg;
+        m.style.backgroundPosition = ((i * 37) % 80) + '% ' + ((i * 53) % 80) + '%';
+        m.style.rotate = (i * 47) + 'deg';
+        n.insertBefore(m, n.firstChild);
+      });
+    } catch (e) {}
+  }
+  function wireLb() {
+    var btn = document.getElementById('fix19-lb-btn');
+    var ov = document.getElementById('fix19-lb-overlay');
+    var close = document.getElementById('fix19-lb-close');
+    if (!btn || !ov || btn._f19) return;
+    btn._f19 = true;
+    btn.addEventListener('click', function () {
+      ov.hidden = false;
+      var body = document.getElementById('os-lb-body');
+      var open = document.getElementById('os-lb-open');
+      if (body && body.hidden && open) open.click();
+      guard();
+    });
+    function shut() { ov.hidden = true; guard(); }
+    if (close) close.addEventListener('click', shut);
+    ov.addEventListener('click', function (e) { if (e.target === ov) shut(); });
+  }
+  function tick() { seatLane(); marble(); wireLb(); guard(); }
+  tick();
+  document.addEventListener('DOMContentLoaded', tick);
+  setInterval(tick, 700);
+})();
+</script>
+</body></body></html>
