@@ -932,6 +932,30 @@ body .nm-toggle-dock{position:fixed !important;left:var(--bw,96px) !important;ri
 .port4-menu button.port4-opt{display:block;width:100%;text-align:left;margin-top:6px;padding:9px 12px;border-radius:10px;border:1.5px solid rgba(255,255,255,.14);background:linear-gradient(135deg,#141419,#050607 50%,#141419);color:#fff;font-size:14px;cursor:pointer;font-family:inherit}
 .port4-menu button.port4-opt:hover{border-color:#d4a017}
 </style>
+<style id="port5-css">
+/* PORT LANDING 5 — confirm set: spam/trash, scheduler, notifications, plus X. */
+.port5-readeracts{display:flex;gap:8px;margin-top:10px}
+.port5-readeracts button{border-radius:999px;border:1.5px solid rgba(255,255,255,.3);background:linear-gradient(135deg,#141419,#050607 50%,#141419);color:#fff;font-size:13px;font-weight:700;padding:7px 16px;cursor:pointer;font-family:inherit}
+.port5-readeracts button:hover{border-color:#c62828}
+.port5-folders{display:flex;gap:8px;margin:12px 12px 0}
+.port5-folder{border-radius:999px;border:1.5px solid rgba(255,255,255,.3);background:linear-gradient(135deg,#141419,#050607 50%,#141419);color:#fff;font-size:14px;font-weight:800;padding:9px 16px;cursor:pointer;font-family:inherit}
+.port5-folder .port5-n{opacity:.85;margin-left:6px}
+.port5-panel{position:fixed;inset:0;background:rgba(2,2,3,.72);z-index:120;display:flex;align-items:flex-start;justify-content:center;padding:24px 12px}
+.port5-card{width:min(430px,100%);max-height:88vh;overflow:auto;background:linear-gradient(180deg,#171720,#0f0f15 55%,#020203);border:1.5px solid rgba(255,255,255,.16);border-radius:16px;box-shadow:0 24px 48px rgba(0,0,0,.85);padding:16px;position:relative}
+.port5-card h3{margin:0 30px 6px 0;font-size:18px;color:#fff}
+.port5-card h4{margin:16px 0 6px;font-size:14px;letter-spacing:.06em;color:#fff}
+.port5-card p{margin:4px 0 8px;font-size:14px;color:#cfd3e0;line-height:1.5}
+.port5-x{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;border:1.5px solid rgba(255,255,255,.25);background:#050607;color:#fff;font-size:17px;cursor:pointer}
+.port5-row{display:flex;align-items:center;gap:8px;padding:9px 0;border-top:1px solid rgba(255,255,255,.08)}
+.port5-row .port5-meta{flex:1;min-width:0;font-size:14px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.port5-row button,.port5-act{border-radius:999px;border:1.5px solid rgba(255,255,255,.3);background:#050607;color:#fff;font-size:13px;font-weight:700;padding:7px 14px;cursor:pointer;font-family:inherit}
+.port5-act.gold{background:linear-gradient(180deg,#f6d67c,#d4a017 55%,#8a5f04);color:#050607;border-color:rgba(255,255,255,.35)}
+.port5-card input[type="text"],.port5-card input[type="datetime-local"],.port5-card textarea{width:100%;box-sizing:border-box;background:#0b0b10;border:1.5px solid rgba(255,255,255,.2);border-radius:8px;color:#fff;padding:9px;font-size:15px;font-family:inherit;margin:4px 0 8px}
+.port5-card textarea{min-height:70px}
+.port5-state{font-size:14px;color:#7ee2ae}
+.port5-cad{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
+.nm-plus-x{position:absolute;top:-12px;right:-12px;width:32px;height:32px;border-radius:50%;border:1.5px solid rgba(255,255,255,.4);background:#050607;color:#fff;font-size:16px;cursor:pointer;line-height:1;z-index:2}
+</style>
 </head><body>
 <div class="royal-frame" aria-hidden="true"></div>
 <!-- SIMPLE NAVIGATION - pure HTML, always works -->
@@ -17267,6 +17291,228 @@ window.__trapFix = { tick: tick, ensureCompose: ensureCompose, state: S };
         chip.style.setProperty('--p4c', catColor(rec.cat));
       });
     } catch(e){}
+  }
+  apply(); setInterval(apply, 1200);
+})();
+</script>
+<script id="port5-js">
+/* PORT LANDING 5 — confirm set. House seam pattern throughout. */
+(function(){
+  function $(s, r){ return (r||document).querySelector(s); }
+  function $$(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); }
+  function store(k, d){ try { var v = JSON.parse(localStorage.getItem(k) || 'null'); return v == null ? d : v; } catch(e){ return d; } }
+  function save(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch(e){ return false; } }
+  function esc(s){ return String(s == null ? '' : s).replace(/</g, '&lt;'); }
+  function records(){ return (window.__mmMailThreads && window.__mmMailThreads()) || []; }
+  function recBySubject(subj){
+    var list = records();
+    for(var i = 0; i < list.length; i++){ if((list[i].subject || '') === subj) return list[i]; }
+    return null;
+  }
+  /* ---------- (1) Spam / Trash ---------- */
+  var ST_KEY = 'nayanet.mailSpamTrash.v1';
+  function stGet(){ var v = store(ST_KEY, {}); return v && typeof v === 'object' ? v : {}; }
+  function markedRecs(kind){
+    var m = stGet();
+    return records().filter(function(t){ return m[t.id] === kind; });
+  }
+  function openFolderPanel(kind){
+    closePanels();
+    var wrap = document.createElement('div'); wrap.className = 'port5-panel'; wrap.id = 'port5FolderPanel';
+    var card = document.createElement('div'); card.className = 'port5-card'; card.setAttribute('role', 'dialog'); card.setAttribute('aria-label', kind === 'spam' ? 'Spam' : 'Trash');
+    var recs = markedRecs(kind);
+    var h = '<button type="button" class="port5-x" aria-label="Close">\u00d7</button><h3>' + (kind === 'spam' ? 'Spam' : 'Trash') + '</h3>';
+    if(!recs.length) h += '<p>Nothing here. Mail you move here shows in this folder.</p>';
+    card.innerHTML = h;
+    recs.forEach(function(t){
+      var row = document.createElement('div'); row.className = 'port5-row';
+      row.innerHTML = '<span class="port5-meta">' + esc(t.subject || '(no subject)') + ' — ' + esc(t.from || '') + '</span>';
+      var rb = document.createElement('button'); rb.type = 'button'; rb.textContent = 'Restore';
+      rb.setAttribute('aria-label', 'Restore this mail to the inbox');
+      rb.addEventListener('click', function(){ var m = stGet(); delete m[t.id]; save(ST_KEY, m); openFolderPanel(kind); apply(); });
+      row.appendChild(rb); card.appendChild(row);
+    });
+    $('.port5-x', card).addEventListener('click', closePanels);
+    wrap.appendChild(card);
+    wrap.addEventListener('click', function(ev){ if(ev.target === wrap) closePanels(); });
+    document.body.appendChild(wrap);
+  }
+  function enhanceReader(){
+    var read = $('.ml-read');
+    if(!read || $('.port5-readeracts', read)) return;
+    var subjEl = $('.ml-read-subj', read);
+    if(!subjEl) return;
+    var acts = document.createElement('div'); acts.className = 'port5-readeracts';
+    acts.innerHTML = '<button type="button" data-p5mark="spam">Spam</button><button type="button" data-p5mark="trash">Trash</button>';
+    $$('button', acts).forEach(function(b){
+      b.addEventListener('click', function(){
+        var rec = recBySubject((subjEl.textContent || '').trim());
+        if(!rec) return;
+        var m = stGet(); m[rec.id] = b.getAttribute('data-p5mark'); save(ST_KEY, m);
+        apply();
+        var back = $('.ml-back, [class*=ml-back]', read) || $$('.ml-thread')[0];
+        if(back) back.click();
+      });
+    });
+    read.appendChild(acts);
+  }
+  function enhanceFolders(){
+    var stage = $('.mail-stage');
+    if(!stage) return;
+    var bar = $('.port5-folders', stage);
+    var m = stGet();
+    var ns = markedRecs('spam').length, nt = markedRecs('trash').length;
+    if(!bar){
+      bar = document.createElement('div'); bar.className = 'port5-folders';
+      var anchor = $('.port4-bar', stage);
+      if(anchor && anchor.nextSibling) stage.insertBefore(bar, anchor.nextSibling); else stage.insertBefore(bar, stage.firstChild);
+    }
+    var sig = ns + '/' + nt;
+    if(bar.dataset.sig !== sig){
+      bar.dataset.sig = sig;
+      bar.innerHTML = '';
+      [['spam', 'SPAM', ns], ['trash', 'TRASH', nt]].forEach(function(d){
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'port5-folder';
+        b.innerHTML = d[1] + '<span class="port5-n">' + d[2] + '</span>';
+        b.setAttribute('aria-label', 'Open the ' + d[1].toLowerCase() + ' folder');
+        b.addEventListener('click', function(){ openFolderPanel(d[0]); });
+        bar.appendChild(b);
+      });
+    }
+    /* marked mail leaves the list */
+    var marks = stGet();
+    $$('.ml-thread', stage).forEach(function(row){
+      var sj = $('.ml-thread-subj', row);
+      if(!sj) return;
+      var rec = recBySubject((sj.textContent || '').trim());
+      if(rec && marks[rec.id]) row.style.display = 'none';
+    });
+  }
+  /* ---------- (2) Scheduler + Smart Responder ---------- */
+  var SCHED_KEY = 'smartmail-timed-v1', RESP_KEY = 'smartmail-responder-v1', SEQ_KEY = 'f23-responder-seq-v1';
+  function schedGet(){ var s = store(SCHED_KEY, null); return (s && Array.isArray(s.pending)) ? s : { pending: [], sent: [] }; }
+  function openScheduler(){
+    closePanels();
+    var wrap = document.createElement('div'); wrap.className = 'port5-panel'; wrap.id = 'port5SchedPanel';
+    var card = document.createElement('div'); card.className = 'port5-card'; card.setAttribute('role', 'dialog'); card.setAttribute('aria-label', 'Scheduler');
+    var modal = $('.ml-modal.mlx');
+    var preSubject = '', preBody = '';
+    if(modal){ var sj = $('.mlx-subject', modal), bd = $('.mlx-body', modal); if(sj) preSubject = sj.value; if(bd) preBody = bd.value; }
+    card.innerHTML = '<button type="button" class="port5-x" aria-label="Close">\u00d7</button><h3>Scheduler</h3>'
+      + '<h4>A · Send right away</h4><p>This mail goes now, as it stands.</p>'
+      + '<button type="button" class="port5-act gold" data-p5sched="now">Send right away</button>'
+      + '<h4>B · Pick a day and time</h4><p>Choose the exact day and time. The mail waits, unsent, and goes then.</p>'
+      + '<input type="text" class="port5-sched-subj" placeholder="Headline" aria-label="Headline" value="' + esc(preSubject) + '">'
+      + '<input type="datetime-local" class="port5-sched-at" aria-label="Day and time">'
+      + '<button type="button" class="port5-act" data-p5sched="timed">Schedule this mail</button>'
+      + '<div class="port5-pending"></div>'
+      + '<h4>C · Smart Responder sequence</h4>'
+      + '<p>Message 1 on day one, message 2 on day two, and so on — it starts when someone enters their email.</p>'
+      + '<textarea class="port5-resp-text" placeholder="The responder message" aria-label="The responder message"></textarea>'
+      + '<div class="port5-cad"><button type="button" class="port5-act" data-p5cad="Every day">Every day</button><button type="button" class="port5-act" data-p5cad="Every second day">Every second day</button><button type="button" class="port5-act" data-p5cad="Weekly">Weekly</button></div>'
+      + '<div class="port5-state port5-seq-state"></div>'
+      + '<button type="button" class="port5-act" data-p5sched="arm">Turn the sequence on</button>';
+    wrap.appendChild(card);
+    document.body.appendChild(wrap);
+    var paint = function(){
+      var st = schedGet();
+      var pend = $('.port5-pending', card);
+      pend.innerHTML = '';
+      st.pending.forEach(function(x){
+        var row = document.createElement('div'); row.className = 'port5-row';
+        var when = ''; try { when = new Date(x.at).toLocaleString(); } catch(e){}
+        row.innerHTML = '<span class="port5-meta">' + esc(x.headline || 'Untitled mail') + ' · ' + esc(when) + '</span>';
+        var cb = document.createElement('button'); cb.type = 'button'; cb.textContent = '\u00d7'; cb.setAttribute('aria-label', 'Cancel this scheduled mail');
+        cb.addEventListener('click', function(){ var s2 = schedGet(); s2.pending = s2.pending.filter(function(y){ return y.id !== x.id; }); save(SCHED_KEY, s2); paint(); });
+        row.appendChild(cb); pend.appendChild(row);
+      });
+      var seq = store(SEQ_KEY, {}) || {};
+      var resp = store(RESP_KEY, { text: '', armed: false });
+      var rt = $('.port5-resp-text', card);
+      if(rt && document.activeElement !== rt && rt.value !== (resp.text || '')) rt.value = resp.text || '';
+      $('.port5-seq-state', card).textContent = seq.armed ? ('Sequence is ON — ' + (seq.cadenceLabel || '') + '. Responder is ' + (resp.armed ? 'ON.' : 'off.')) : 'Sequence is off.';
+      $('[data-p5sched="arm"]', card).textContent = seq.armed ? 'Turn the sequence off' : 'Turn the sequence on';
+    };
+    $('.port5-x', card).addEventListener('click', closePanels);
+    wrap.addEventListener('click', function(ev){ if(ev.target === wrap) closePanels(); });
+    $('[data-p5sched="now"]', card).addEventListener('click', function(){
+      closePanels();
+      if(!$('.ml-modal.mlx')){ var b = $('[aria-label="Compose new mail"]'); if(b) b.click(); }
+    });
+    $('[data-p5sched="timed"]', card).addEventListener('click', function(){
+      var subj = $('.port5-sched-subj', card).value.trim();
+      var at = $('.port5-sched-at', card).value;
+      if(!at) return;
+      var st = schedGet();
+      st.pending.unshift({ id: 'sched-' + Date.now().toString(36), headline: subj || 'Untitled mail', body: preBody || '', at: new Date(at).getTime() });
+      save(SCHED_KEY, st);
+      var m2 = $('.ml-modal.mlx');
+      if(m2){ var x = $('.mlx-x', m2); if(x) x.click(); }
+      paint();
+    });
+    $$('[data-p5cad]', card).forEach(function(b){
+      b.addEventListener('click', function(){
+        var seq = store(SEQ_KEY, {}) || {}; seq.cadenceLabel = b.getAttribute('data-p5cad'); save(SEQ_KEY, seq); paint();
+      });
+    });
+    $('[data-p5sched="arm"]', card).addEventListener('click', function(){
+      var seq = store(SEQ_KEY, {}) || {}; seq.armed = !seq.armed; save(SEQ_KEY, seq);
+      var resp = store(RESP_KEY, { text: '', armed: false }); resp.text = $('.port5-resp-text', card).value; resp.armed = !!seq.armed; save(RESP_KEY, resp);
+      paint();
+    });
+    $('.port5-resp-text', card).addEventListener('change', function(){
+      var resp = store(RESP_KEY, { text: '', armed: false }); resp.text = this.value; save(RESP_KEY, resp);
+    });
+    paint();
+  }
+  function enhanceSchedDoor(){
+    var stage = $('.mail-stage');
+    if(!stage || $('.port5-schedbtn', stage)) return;
+    var anchor = $('.port5-folders', stage) || $('.port4-bar', stage);
+    if(!anchor) return;
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'port5-folder port5-schedbtn'; b.textContent = 'Scheduler';
+    b.setAttribute('aria-label', 'Open the Scheduler');
+    b.addEventListener('click', openScheduler);
+    anchor.parentElement.insertBefore(b, anchor.nextSibling);
+  }
+  /* ---------- (3) Notifications panel ---------- */
+  function openNotifs(){
+    closePanels();
+    var threads = records();
+    var unreadMail = threads.filter(function(t){ return t.unread; }).length;
+    var convs = 0, unreadDm = 0;
+    try { var cv = (window.NayaMsgRebuild && window.NayaMsgRebuild.convs()) || []; convs = cv.length; unreadDm = cv.filter(function(c){ return c.unread; }).length; } catch(e){}
+    var wrap = document.createElement('div'); wrap.className = 'port5-panel'; wrap.id = 'port5NotifPanel';
+    var card = document.createElement('div'); card.className = 'port5-card'; card.setAttribute('role', 'dialog'); card.setAttribute('aria-label', 'Notifications');
+    var h = '<button type="button" class="port5-x" aria-label="Close">\u00d7</button><h3>Notifications</h3>';
+    if(!unreadMail && !unreadDm) h += '<p>You are all caught up — nothing unread.</p>';
+    if(unreadMail) h += '<div class="port5-row"><span class="port5-meta">' + unreadMail + ' unread mail</span></div>';
+    if(unreadDm) h += '<div class="port5-row"><span class="port5-meta">' + unreadDm + ' unread messages</span></div>';
+    h += '<p>' + convs + ' conversations on this page.</p>';
+    card.innerHTML = h;
+    $('.port5-x', card).addEventListener('click', closePanels);
+    wrap.appendChild(card);
+    wrap.addEventListener('click', function(ev){ if(ev.target === wrap) closePanels(); });
+    document.body.appendChild(wrap);
+  }
+  function enhanceBell(){
+    var bell = $('.notif-light');
+    if(!bell || bell.dataset.port5 === '1') return;
+    bell.dataset.port5 = '1';
+    bell.addEventListener('click', function(ev){ ev.stopPropagation(); openNotifs(); });
+  }
+  /* ---------- (4) plus menu X ---------- */
+  function enhancePlusMenu(){
+    var menu = $('.nm-plus-menu');
+    if(!menu || $('.nm-plus-x', menu)) return;
+    var x = document.createElement('button'); x.type = 'button'; x.className = 'nm-plus-x'; x.textContent = '\u00d7';
+    x.setAttribute('aria-label', 'Close the Create menu');
+    x.addEventListener('click', function(ev){ ev.stopPropagation(); menu.remove(); });
+    menu.appendChild(x);
+  }
+  function closePanels(){ $$('.port5-panel').forEach(function(p){ p.remove(); }); }
+  function apply(){
+    try { enhanceReader(); enhanceFolders(); enhanceSchedDoor(); enhanceBell(); enhancePlusMenu(); } catch(e){}
   }
   apply(); setInterval(apply, 1200);
 })();
