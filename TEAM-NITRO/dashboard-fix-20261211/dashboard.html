@@ -37188,4 +37188,311 @@ body > #f42-pills-lane #os-ld-timepills button{
   #os-constellation #os-ld-nodes .os-ld-node.os-ld-node[data-node="sales"]{translate:1.5px -8.5px !important;}
 }
 </style>
+<style id="lb21-css">
+/* ═══ LB21 2026-12-11 — THE LEADERBOARD, THE REAL DEAL (Shawn's order
+   2026-12-11 ~15:19 MST: the Dashboard looks right, the leaderboard
+   "sucks" — build it like a real one). PRESENTATION ONLY. FIX37's data
+   code, endpoints, load logic, the FIX19 overlay mechanics and the
+   #fix19-lb-btn are untouched; this seam restyles the board's own
+   elements and a post-processor (lb21-js) upgrades the PRESENTATION of
+   FIX37's rendered rows. Every part is harvested from this page:
+   · digit tiles — the page's own .os-mini-num / .os-mini-tile family
+     (obsidian tile, silver cap, white .rd digit, digit's own colour rim)
+   · rank medallions + citizen orbs — the FIX17 satellite construction
+     (#os-ld-nodes .os-ld-node): graphite ball body
+     radial-gradient(circle at 35% 28%, #55555f → #33333c → #1b1b21 →
+     #0c0c10) padding-box + the winner's checkered rim
+     repeating-conic-gradient(#eef0f3 / #6e7178) border-box + the turning
+     checkered band (::before, masked, 120s CCW, verbatim values) +
+     Deep Palette rim-glow in the object's own colour
+   · cuts — the PTS · % · MONEY pill standard (Laws §5): obsidian pill,
+     bold white, one deep colour as rim + glow
+   · colours — Deep Palette only (§3.1); the board's bright #ffd34d is
+     superseded by deep gold #d4a017 everywhere inside this board.
+   Podium: 1 deep gold #d4a017 · 2 the family's silver/chrome (the tile
+   cap / checkered rim metals) · 3 burnt orange #c2410c — each as rim +
+   glow on an obsidian object, never a fill. Spectrum flows down the
+   list (§3.2), never two same colours in a row. ═══ */
+#os-lb-card{ --ac:#d4a017; }
+#os-lb-card .os-jewel{ --jc:#d4a017 !important; }
+/* — the rows: real objects. Obsidian slab, board black inside, thin
+   bright rim, real shadow down-right, lights up whole on hover in the
+   row's own colour, depresses on touch (Laws §1, §4). — */
+#os-lb-card .os-lb-row{
+  display:flex; align-items:center; gap:12px;
+  padding:10px 14px; margin:8px 0; border-radius:18px;
+  background:linear-gradient(135deg,#17171d 0%,#050607 55%,#101016 100%);
+  border:1.5px solid rgba(255,255,255,.24);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.22),
+    inset 0 -10px 18px rgba(0,0,0,.55),
+    6px 10px 24px rgba(0,0,0,.65);
+  transition:transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+}
+#os-lb-card .os-lb-row:hover{
+  transform:translateY(-2px);
+  border-color:var(--lb-c,#d4a017);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.3),
+    inset 0 -10px 18px rgba(0,0,0,.5),
+    8px 14px 30px rgba(0,0,0,.7),
+    0 0 18px -2px var(--lb-c,#d4a017);
+}
+#os-lb-card .os-lb-row:active{ transform:scale(.97); }
+/* the is-you row: an object treatment — deep gold rim + glow, never the
+   old flat rgba(255,211,77,.10) wash */
+#os-lb-card .os-lb-row.is-you{
+  background:linear-gradient(135deg,#17171d 0%,#050607 55%,#101016 100%);
+  outline:none; border:2px solid #d4a017;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.3),
+    inset 0 -10px 18px rgba(0,0,0,.5),
+    6px 10px 24px rgba(0,0,0,.65),
+    0 0 18px -2px rgba(212,160,23,.75);
+}
+/* — the rank medallion: the FIX17 orb construction at medallion size — */
+#os-lb-card .os-lb-rank{
+  flex:0 0 auto; width:44px; height:44px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center; position:relative;
+  font-family:Marcellus,Georgia,serif; font-size:17px; font-weight:700; color:#fff;
+  text-shadow:0 1px 2px rgba(0,0,0,.85), 0 0 6px rgba(0,0,0,.6);
+  border:3px solid transparent;
+  background:
+    radial-gradient(circle at 35% 28%, #55555f 0%, #33333c 34%, #1b1b21 62%, #0c0c10 100%) padding-box,
+    repeating-conic-gradient(from 0deg, #eef0f3 0deg 5deg, #6e7178 5deg 10deg) border-box;
+  box-shadow:
+    inset 0 2px 5px rgba(255,255,255,.28),
+    inset 0 -8px 14px rgba(0,0,0,.55),
+    0 8px 16px rgba(0,0,0,.6),
+    0 0 12px -2px var(--lb-c,#d4a017);
+}
+#os-lb-card .os-lb-rank::before{
+  content:""; position:absolute; inset:0; border-radius:50%; pointer-events:none;
+  background:
+    repeating-conic-gradient(from 2.5deg, rgba(255,255,255,.85) 0deg .7deg, transparent .7deg 10deg),
+    repeating-conic-gradient(from 0deg, #c9ccd2 0deg 5deg, #0b0b0e 5deg 10deg);
+  -webkit-mask:radial-gradient(farthest-side, transparent calc(100% - 6px), #000 calc(100% - 5px));
+          mask:radial-gradient(farthest-side, transparent calc(100% - 6px), #000 calc(100% - 5px));
+  opacity:.5; animation:lb21-spinccw 120s linear infinite;
+}
+@keyframes lb21-spinccw{ to{ transform:rotate(-360deg); } }
+@keyframes lb21-spincw{ to{ transform:rotate(360deg); } }
+/* podium medallions: larger, their podium colour as rim + glow, and a
+   slow orbit ring around the ball (Laws §1: circles have flow) */
+#os-lb-card .lb21-podium .os-lb-rank{
+  width:54px; height:54px; font-size:19px;
+  box-shadow:
+    inset 0 2px 5px rgba(255,255,255,.34),
+    inset 0 -8px 14px rgba(0,0,0,.5),
+    0 10px 20px rgba(0,0,0,.65),
+    0 0 18px -1px var(--lb-c,#d4a017);
+}
+#os-lb-card .lb21-podium .os-lb-rank::after{
+  content:""; position:absolute; inset:-7px; border-radius:50%; pointer-events:none;
+  background:conic-gradient(from 0deg, transparent 0deg, transparent 298deg, var(--lb-c,#d4a017) 338deg, rgba(255,255,255,.95) 354deg, transparent 360deg);
+  -webkit-mask:radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px));
+          mask:radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px));
+  animation:lb21-spincw 60s linear infinite;
+}
+/* — the citizen monogram orb: the same ball family, the citizen's
+   letter seated where their picture will go (Laws §4.7) — */
+#os-lb-card .lb21-orb{
+  flex:0 0 auto; width:40px; height:40px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center; position:relative;
+  font-family:Marcellus,Georgia,serif; font-size:19px; color:#fff;
+  text-shadow:0 1px 2px rgba(0,0,0,.85);
+  border:3px solid transparent;
+  background:
+    radial-gradient(circle at 35% 28%, #55555f 0%, #33333c 34%, #1b1b21 62%, #0c0c10 100%) padding-box,
+    repeating-conic-gradient(from 0deg, #eef0f3 0deg 5deg, #6e7178 5deg 10deg) border-box;
+  box-shadow:
+    inset 0 2px 5px rgba(255,255,255,.28),
+    inset 0 -8px 14px rgba(0,0,0,.55),
+    0 8px 16px rgba(0,0,0,.6),
+    0 0 12px -2px var(--lb-c,#d4a017);
+}
+#os-lb-card .lb21-orb::before{
+  content:""; position:absolute; inset:0; border-radius:50%; pointer-events:none;
+  background:
+    repeating-conic-gradient(from 2.5deg, rgba(255,255,255,.85) 0deg .7deg, transparent .7deg 10deg),
+    repeating-conic-gradient(from 0deg, #c9ccd2 0deg 5deg, #0b0b0e 5deg 10deg);
+  -webkit-mask:radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
+          mask:radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
+  opacity:.5; animation:lb21-spinccw 120s linear infinite;
+}
+#os-lb-card .lb21-podium .lb21-orb{ width:46px; height:46px; }
+/* — the name: Marcellus, royal purple — the identity treatment
+   (Laws §2.1.6), layered so it sits ON the black as an object — */
+#os-lb-card .os-lb-alias{
+  flex:1 1 auto; min-width:0; color:#8e24aa;
+  font-family:Marcellus,Georgia,serif; font-size:19px; letter-spacing:.02em;
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+  text-shadow:0 1px 0 rgba(0,0,0,.9), 0 0 14px rgba(142,36,170,.45);
+}
+#os-lb-card .os-lb-you-tag{ color:#d4a017; font-size:17px; margin-left:6px; text-shadow:0 1px 0 rgba(0,0,0,.9); }
+/* — the points: the page's own digit tiles (lb21-js builds the markup),
+   with a small white PTS label — never plain text again (Laws §2.1.4) — */
+#os-lb-card .os-lb-pts{ flex:0 0 auto; display:flex; align-items:center; gap:8px; }
+#os-lb-card .lb21-pts-label{ color:#fff; font-size:17px; font-weight:700; letter-spacing:.1em; text-shadow:0 1px 0 rgba(0,0,0,.9); }
+/* — the slice header: white small-caps, letterspaced (Laws §2.1.9);
+   the citizen count rides in digit tiles (lb21-js) — */
+#os-lb-card .os-lb-slicename{
+  color:#fff; font-family:Marcellus,Georgia,serif; font-size:17px;
+  letter-spacing:.14em; text-transform:uppercase; margin:12px 0 4px;
+  display:flex; align-items:center; flex-wrap:wrap; gap:8px;
+  text-shadow:0 1px 0 rgba(0,0,0,.9);
+}
+#os-lb-card .os-lb-divider{ border-top:1px solid rgba(212,160,23,.45); box-shadow:0 1px 0 rgba(0,0,0,.6); margin:12px 0 4px; }
+/* — the cuts: PTS · % · MONEY pill anatomy (Laws §5), one deep colour
+   each, in spectrum order — Top 5 gold · Top 10 sapphire · Top 25
+   royal purple; the lit cut carries its colour as rim + glow — */
+#os-lb-card .os-lb-cut{
+  --cut-c:#d4a017;
+  background:linear-gradient(180deg,#17171d,#050607); color:#fff;
+  border:1.5px solid rgba(255,255,255,.35); border-radius:999px;
+  padding:8px 18px; font-size:17px; font-weight:700; letter-spacing:.03em; cursor:pointer;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.3), inset 0 -6px 12px rgba(0,0,0,.7), 0 8px 18px rgba(0,0,0,.55);
+  transition:transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+}
+#os-lb-card .os-lb-cut[data-cut="10"]{ --cut-c:#0f52ba; }
+#os-lb-card .os-lb-cut[data-cut="25"]{ --cut-c:#8e24aa; }
+#os-lb-card .os-lb-cut:hover{ border-color:var(--cut-c); transform:translateY(-1px); box-shadow:inset 0 1px 0 rgba(255,255,255,.35), inset 0 -6px 12px rgba(0,0,0,.65), 0 10px 22px rgba(0,0,0,.6), 0 0 14px -2px var(--cut-c); }
+#os-lb-card .os-lb-cut:active{ transform:scale(.97); }
+#os-lb-card .os-lb-cut.is-on{
+  background:linear-gradient(180deg,#17171d,#050607); color:#fff; border-color:var(--cut-c);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35), inset 0 2px 6px rgba(255,255,255,.15), inset 0 -8px 16px rgba(0,0,0,.8), 0 0 12px -1px var(--cut-c), 0 12px 26px rgba(0,0,0,.6);
+}
+/* — the chips: obsidian pills; each chip's own spectrum colour waits in
+   --lb-chip and lights as rim + glow on hover / when lit (§3.2 flow) — */
+#os-lb-card .os-lb-chip{
+  --lb-chip:#d4a017;
+  background:linear-gradient(180deg,#17171d,#050607); color:#fff;
+  border:1.5px solid rgba(255,255,255,.28); border-radius:999px;
+  padding:6px 14px; font-size:17px; cursor:pointer;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.25), inset 0 -5px 10px rgba(0,0,0,.7), 0 6px 14px rgba(0,0,0,.5);
+  transition:transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+}
+#os-lb-card .os-lb-chip:nth-child(10n+1){ --lb-chip:#8e24aa; }
+#os-lb-card .os-lb-chip:nth-child(10n+2){ --lb-chip:#0f52ba; }
+#os-lb-card .os-lb-chip:nth-child(10n+3){ --lb-chip:#07925f; }
+#os-lb-card .os-lb-chip:nth-child(10n+4){ --lb-chip:#d4a017; }
+#os-lb-card .os-lb-chip:nth-child(10n+5){ --lb-chip:#c2410c; }
+#os-lb-card .os-lb-chip:nth-child(10n+6){ --lb-chip:#c62828; }
+#os-lb-card .os-lb-chip:nth-child(10n+7){ --lb-chip:#a21caf; }
+#os-lb-card .os-lb-chip:nth-child(10n+8){ --lb-chip:#3f51b5; }
+#os-lb-card .os-lb-chip:nth-child(10n+9){ --lb-chip:#0e7490; }
+#os-lb-card .os-lb-chip:nth-child(10n+10){ --lb-chip:#6d28d9; }
+#os-lb-card .os-lb-chip:hover{ border-color:var(--lb-chip); transform:translateY(-1px); box-shadow:inset 0 1px 0 rgba(255,255,255,.3), inset 0 -5px 10px rgba(0,0,0,.65), 0 8px 18px rgba(0,0,0,.55), 0 0 12px -2px var(--lb-chip); }
+#os-lb-card .os-lb-chip:active{ transform:scale(.97); }
+#os-lb-card .os-lb-chip.is-on{
+  background:linear-gradient(180deg,#17171d,#050607); color:#fff; border-color:var(--lb-chip);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35), inset 0 -6px 12px rgba(0,0,0,.75), 0 0 12px -1px var(--lb-chip), 0 8px 18px rgba(0,0,0,.55);
+}
+/* — the search input joins the family (presentation only; its FIX37
+   handler is untouched) — */
+#os-lb-card #os-lb-q{
+  background:linear-gradient(135deg,#17171d,#050607); color:#fff;
+  font-family:Marcellus,Georgia,serif; font-size:17px;
+  border:1.5px solid rgba(255,255,255,.35); border-radius:14px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.2), inset 0 -6px 12px rgba(0,0,0,.6), 0 6px 14px rgba(0,0,0,.5);
+}
+#os-lb-card #os-lb-q:focus{ border-color:#d4a017; outline:none; box-shadow:inset 0 1px 0 rgba(255,255,255,.25), inset 0 -6px 12px rgba(0,0,0,.55), 0 0 14px -2px rgba(212,160,23,.7); }
+/* — phone fit (measured on the maker's first render): at 390 the
+   podium medallion + orb + 3 digit tiles + PTS label left the name
+   ~30px and "shawn" ellipsized. The seats shrink, the name keeps its
+   room; the tile construction itself is untouched. — */
+@media (max-width:560px){
+  #os-lb-card .os-lb-row{ gap:5px; padding:8px; }
+  #os-lb-card .os-lb-rank{ width:36px; height:36px; }
+  #os-lb-card .lb21-podium .os-lb-rank{ width:38px; height:38px; }
+  #os-lb-card .lb21-orb{ width:30px; height:30px; font-size:17px; }
+  #os-lb-card .lb21-podium .lb21-orb{ width:30px; height:30px; }
+  #os-lb-card .os-lb-alias{ font-size:17px; letter-spacing:0; }
+  /* the PTS label stacks under its tiles — the column costs no width,
+     so the name keeps the room the flat build gave it */
+  #os-lb-card .os-lb-pts{ flex-direction:column; align-items:center; gap:2px; }
+  #os-lb-card .lb21-pts-label{ letter-spacing:.04em; }
+}
+</style>
+<script id="lb21-js">
+/* ═══ LB21 2026-12-11 — the presentation post-processor. FIX37's
+   rowHtml builds plain markup; this seam upgrades the PRESENTATION of
+   its output — points into the page's own digit tiles, a monogram orb
+   from the FIX17 ball family seated before each name, the row's own
+   spectrum/podium colour seated as --lb-c — without touching FIX37's
+   data code, endpoints, or load logic. Idempotent: every upgraded row
+   carries data-lb21 and is never re-wrapped, so re-renders, cut
+   switches and search renders pass through cleanly. ═══ */
+(function(){
+  'use strict';
+  var SPECTRUM=['#8e24aa','#0f52ba','#07925f','#d4a017','#c2410c','#c62828','#a21caf','#3f51b5','#0e7490','#6d28d9'];
+  var PODIUM={1:'#d4a017',2:'#c9ccd2',3:'#c2410c'};
+  function tiles(num){
+    var s=String(num), h='<span class="os-mini-num" aria-hidden="true">';
+    for(var i=0;i<s.length;i++){ var d=s.charAt(i);
+      h+='<span class="os-mini-tile d'+d+'"><span class="cap"></span><span class="rd">'+d+'</span></span>'; }
+    return h+'</span>';
+  }
+  var spectrumNext=0;
+  function upgradeRow(row){
+    if(row.getAttribute('data-lb21')) return;
+    var rankEl=row.querySelector('.os-lb-rank'),
+        aliasEl=row.querySelector('.os-lb-alias'),
+        ptsEl=row.querySelector('.os-lb-pts');
+    if(!rankEl||!aliasEl||!ptsEl) return;
+    var rank=parseInt(rankEl.textContent.trim(),10);
+    var colour;
+    if(row.classList.contains('is-you')) colour='#d4a017';
+    else if(PODIUM[rank]) colour=PODIUM[rank];
+    else { colour=SPECTRUM[spectrumNext % SPECTRUM.length]; spectrumNext++; }
+    /* spectrum flow guard: never the same colour as the row above */
+    var prev=row.previousElementSibling;
+    if(prev && prev.classList && prev.classList.contains('os-lb-row') && !row.classList.contains('is-you') && !PODIUM[rank]){
+      var pc=prev.style.getPropertyValue('--lb-c');
+      if(pc && pc.trim()===colour){ colour=SPECTRUM[spectrumNext % SPECTRUM.length]; spectrumNext++; }
+    }
+    row.style.setProperty('--lb-c', colour);
+    if(PODIUM[rank]) row.classList.add('lb21-podium','lb21-p'+rank);
+    /* the citizen monogram orb — first letter of the displayed name */
+    var nameTxt='';
+    for(var i=0;i<aliasEl.childNodes.length;i++){
+      if(aliasEl.childNodes[i].nodeType===3){ nameTxt=aliasEl.childNodes[i].textContent; break; }
+    }
+    var orb=document.createElement('span');
+    orb.className='lb21-orb'; orb.setAttribute('aria-hidden','true');
+    orb.textContent=(nameTxt.trim().charAt(0)||'?').toUpperCase();
+    row.insertBefore(orb, aliasEl);
+    /* the points — digit tiles, never plain text */
+    var m=/(\d+)/.exec(ptsEl.textContent), score=m?m[1]:'0';
+    ptsEl.innerHTML=tiles(score)+'<span class="lb21-pts-label">PTS</span>';
+    ptsEl.setAttribute('aria-label', score+' points');
+    row.setAttribute('data-lb21','1');
+  }
+  function upgrade(){
+    var list=document.getElementById('os-lb-list'); if(!list) return;
+    var sn=list.querySelector('.os-lb-slicename');
+    if(sn && !sn.getAttribute('data-lb21')){
+      var mm=/^(.+?)\s·\s(\d+)\s(citizens?)$/.exec(sn.textContent.trim());
+      if(mm){
+        sn.textContent='';
+        sn.appendChild(document.createTextNode(mm[1]+' · '));
+        var wrap=document.createElement('span'); wrap.innerHTML=tiles(mm[2]);
+        sn.appendChild(wrap);
+        sn.appendChild(document.createTextNode(' '+mm[3]));
+      }
+      sn.setAttribute('data-lb21','1');
+    }
+    spectrumNext=0;
+    var rows=list.querySelectorAll('.os-lb-row');
+    for(var i=0;i<rows.length;i++) upgradeRow(rows[i]);
+  }
+  var list=document.getElementById('os-lb-list');
+  if(list){
+    new MutationObserver(upgrade).observe(list,{childList:true,subtree:true});
+  }
+  upgrade();
+  document.addEventListener('DOMContentLoaded', upgrade);
+})();
+</script>
+
 </body></body></html>
