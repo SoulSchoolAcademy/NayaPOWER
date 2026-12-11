@@ -37495,4 +37495,45 @@ body > #f42-pills-lane #os-ld-timepills button{
 })();
 </script>
 
+<style id="cap21-css">
+/* ═══ CAP21 2026-12-11 — THE UNDER-DIAL CAPTION GETS ITS OWN LANE
+   (Shawn's eye, 2026-12-11 ~15:38 MST, on his own Dashboard: under the
+   dial, near Shares and Creations, two caption lines print ON TOP of
+   each other — "…in the last 24 hours…" / "…failure").
+   DIAGNOSIS, measured on the served page (maker probes, this lane):
+   the tacho caption (.tn-tacho-cap) seats in the mount's flow directly
+   under the dial, margin-top 8px — the same band the bottom satellites
+   ring into. Reproduced: (1) 1440, stale-spine caption "Ledger
+   unavailable — score withheld until the connection returns." —
+   cap y577–606 × Shares orb y578–680 (overlap 98.6×27.5px) and
+   Creations orb (89.7×27.5px); (2) 390, flagship-community, Day mode,
+   live — the exact line from his screenshot, "Nothing gained in the
+   last 24 hours — quiet is rest, not failure." — cap y495.6–545.1 ×
+   Invites orb (11.0×10.8px). The state's own older cures cover only
+   [data-state="quiet"] (desktop margin 4px · phone 178px); the live
+   no-gain / no-data / birth-score lines and the stale line seat with
+   NO clearance rule at either width. #os-se-cap is NOT in this band
+   (measured y132–175, under the big number) — the collision is
+   caption ↔ bottom orbs, and this seam seats the caption only.
+   CURE: for every cap-on state, the caption's lane moves below the
+   orb ring — margin-top 215px desktop / 220px phone, tuned over
+   three measured iterations per width (300px phone overshot into
+   the toggle's band; 186px desktop still grazed Shares by 3.5px).
+   Final measured clearances (flagship-community, Day, live, the
+   no-gain line): caption top clears the lowest orb bottom by
+   51.8px (1440) / 23.2px (390), caption bottom clears the PTS
+   toggle by 42.1px / 43.8px, zero overlap in repeated samples.
+   The gauge cluster itself
+   — dial, bezel, needle, orbs, digit reels, PTS toggle, arrows — is
+   untouched; only the caption's seating (its margin in the mount's
+   flow) changes. The two state-scoped quiet rules stay as they are;
+   in the current build the quiet branch seats no caption at all. ═══ */
+@media (min-width:701px){
+  #tn-tacho-mount .tn-tacho.tn-cap-on .tn-tacho-cap{ margin-top:215px; }
+}
+@media (max-width:700px){
+  #tn-tacho-mount .tn-tacho.tn-cap-on .tn-tacho-cap{ margin-top:220px; }
+}
+</style>
+
 </body></body></html>
