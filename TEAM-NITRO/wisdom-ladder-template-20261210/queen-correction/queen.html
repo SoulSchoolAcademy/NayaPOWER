@@ -7838,8 +7838,10 @@ body.page-owner .clone-btn-edit{display:inline-flex}
         carrying a chapter announcement, any HEADS opening in range);
         FORWARD keeps the deck's own behaviour, untouched.
    The switch itself is the base's own nav button (.naya-btn
-   .naya-btn--secondary, the floatnav family), seated in every floatnav
-   row beside Back/Forward, labelled in words. State: the Queen's own
+   .naya-btn--secondary, the floatnav family), seated in the deck's
+   floatnav row beside Back/Forward, labelled in words (the cover's own
+   nav row is untouched — the cover stays the Ladder's cover). State:
+   the Queen's own
    key 'naya-queen-chapters-v1'. ============ */
 (function(){
 'use strict';
@@ -7869,12 +7871,21 @@ function syncSwitches(){
   });
 }
 function seatSwitch(){
-  document.querySelectorAll('.floatnav').forEach(function(nav){
+  /* the switch stands in the DECK's nav row only (the slide screen's
+     floatnav, beside Back/Forward) — the cover stays exactly the
+     Ladder's cover. The row's own sizing would squeeze a labelled pill
+     into an orb and clip its words, so the seam carries one style rule
+     for its width (the base's centre-style pattern: a style element). */
+  if (!document.getElementById('queen-switch-style')){
+    var st = document.createElement('style'); st.id = 'queen-switch-style';
+    st.textContent = '.floatnav .queen-chapters-switch{width:auto!important;height:48px;flex:none;padding:0 14px;white-space:nowrap;font-size:13px}';
+    document.head.appendChild(st);
+  }
+  document.querySelectorAll('#screen-slide .floatnav').forEach(function(nav){
     if (nav.querySelector('.queen-chapters-switch')) return;
     var b = document.createElement('button');
     b.type = 'button';
     b.className = 'naya-btn naya-btn--secondary queen-chapters-switch';
-    b.style.width = 'auto'; b.style.padding = '0 18px';
     b.addEventListener('click', function(){
       try { localStorage.setItem(QKEY, chaptersOn() ? 'off' : 'on'); } catch(e){}
       syncSwitches();
