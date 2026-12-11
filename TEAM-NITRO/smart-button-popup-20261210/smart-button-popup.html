@@ -1900,6 +1900,9 @@ document.querySelectorAll(".ebpp").forEach(function (b) {
     chat:     { name: "Chat",            svg: '<path d="M21 12a8 8 0 0 1-8 8H4l2.2-2.9A8 8 0 1 1 21 12z"/>' },
     audio:    { name: "Audio",           svg: '<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="#fff" stroke="none"/><path d="M15.5 9.2a4 4 0 0 1 0 5.6M18.2 6.8a7.6 7.6 0 0 1 0 10.4"/>' },
     play:     { name: "Play",            svg: '<path d="M8.5 5.8v12.4L18.5 12z" fill="#fff" stroke="none"/>' },
+    videocam: { name: "Video Camera",    svg: '<rect x="3" y="7" width="12" height="10" rx="2"/><path d="M15 10.5l6-3.2v9.4L15 13.5"/>' },
+    info:     { name: "Info",            svg: '<circle cx="12" cy="12" r="8.5"/><path d="M12 11.2V16"/><path d="M12 7.6v.4"/>' },
+    thumbs:   { name: "Thumbs Up",       svg: '<path d="M7 20.5v-9H4.2A1.2 1.2 0 0 0 3 12.7v6.6a1.2 1.2 0 0 0 1.2 1.2H7z"/><path d="M7 11.5l4.3-7.7c1.8-.1 3 1.1 2.7 2.9l-.6 3.3h6a1.9 1.9 0 0 1 1.9 2.3l-1.2 5.7a2.5 2.5 0 0 1-2.4 2H7"/>' },
     mic:      { name: "Mic",             svg: '<rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/>' },
     edit:     { name: "Edit Pencil",     svg: '<path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/>' },
     book:     { name: "Book (Story)",    svg: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>' },
@@ -2017,11 +2020,23 @@ document.querySelectorAll(".ebpp").forEach(function (b) {
       + "38%{box-shadow:0 0 0 1px rgba(0,0,0,.92),0 3px 6px rgba(0,0,0,.55),0 14px 26px rgba(0,0,0,.7),0 0 64px " + rgba(c, .86) + ",0 0 152px " + rgba(c, .6) + ",inset 0 1px 0 rgba(255,255,255,.4)}"
       + "100%{box-shadow:0 0 0 1px rgba(0,0,0,.92),0 1px 2px rgba(0,0,0,.6),0 5px 12px rgba(0,0,0,.75),0 0 36px " + rgba(c, .52) + ",0 0 84px " + rgba(c, .35) + ",inset 0 1px 0 rgba(255,255,255,.3)}}";
   }
-  function flowGradient(c) {
-    /* the c1 flow cut's own stop pattern, token substituted */
-    return "conic-gradient(from 210deg,transparent 0deg,rgba(172,178,190,.9) 24deg,rgba(20,20,28,.94) 58deg,"
-      + rgba(c, .88) + " 92deg,rgba(10,10,14,.95) 128deg,transparent 168deg,rgba(172,178,190,.55) 206deg,rgba(16,16,22,.94) 246deg,"
-      + rgba(c, .5) + " 292deg,transparent 360deg)";
+  /* FIX ROUND 2 — THE BULLET-ORB FLOW, HARVESTED VERBATIM (Shawn,
+     2026-12-10 ~18:59 MST: "take the bullet point flow energy that
+     flows from the center all the way out"). The value below is the
+     Hub jewel's own ::before background, byte for byte, from
+     elite-button-20261209/elite-button-v10.css line 101 (the donor
+     block the chassis header itself names: "the flow's mechanism is
+     the Hub jewel's verbatim"): conic from 210deg, the jewel colour
+     mixed 58%/82% with black, the #0a0812 field at 30%/74%. NO token
+     substitution is needed or made: the donor's own variable is its
+     colour seat, and this page seats that same variable per ball —
+     dynRules already emits --nc:<chosen colour> on every orb wrapper
+     (the chassis jewel rule itself reads --jc:var(--nc)). The donor's
+     tempo is jewel-flow 10s linear infinite (rotate 360deg); the
+     medallion seat's renamed twin keyframe is ebSpinCW (chassis
+     harvest renamed keyframes eb*, per its own header). */
+  function bulletFlowGradient() {
+    return "conic-gradient(from 210deg, color-mix(in srgb,var(--nc) 58%, #000 42%), #0a0812 30%, color-mix(in srgb,var(--nc) 82%, #000 18%) 52%, #0a0812 74%, color-mix(in srgb,var(--nc) 58%, #000 42%))";
   }
 
   /* dynamic, token-driven rules for one stage root */
@@ -2048,7 +2063,27 @@ document.querySelectorAll(".ebpp").forEach(function (b) {
       }
       if (ball.fill === "flow") {
         out.push(orb + " .marble{opacity:0}");
-        out.push(orb + " .core::before{background:" + flowGradient(c) + "}");
+        /* the bullet-orb flow, centre all the way out, in three
+           harvested layers (adaptation: mounting only — these rules
+           are scoped to the flow state instead of the donor's jewel /
+           surging selectors; every value is the donor's own):
+           1. INSIDE: the Hub jewel donor conic (bulletFlowGradient)
+              at the donor's 10s tempo, on the core's inner-light seat.
+           2. OUTWARD: the medallion's own surging-state values,
+              verbatim from the chassis (.eb .orb.surging rules):
+              the .back rays (repeating-conic in --glow, radially
+              masked 26%->66%, seated at inset:-48% — energy seated
+              at the centre radiating past the ball's edge) come up
+              at opacity .8, scaled 1.06, rotated 26deg; the halo
+              rises to .85; the under-glow stretches scaleX(1.22).
+           3. THE EDGE: the surging tempo cuts, verbatim — the outer
+              comet ring to 7s, the inner current ring to 20s. */
+        out.push(orb + " .core::before{background:" + bulletFlowGradient() + ";animation:ebSpinCW 10s linear infinite}");
+        out.push(orb + " .back{opacity:.8;transform:scale(1.06) rotate(26deg)}");
+        out.push(orb + " .halo{opacity:.85}");
+        out.push(orb + " .under{transform:scaleX(1.22)}");
+        out.push(orb + " .ring-outer{animation-duration:7s}");
+        out.push(orb + " .ring-inner{animation-duration:20s}");
       }
     }
     if (S.rect) {
