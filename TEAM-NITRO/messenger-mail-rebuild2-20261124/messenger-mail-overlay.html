@@ -856,6 +856,18 @@ textarea.ml-input.mlx-body:focus{ border-color:var(--ml-blue); box-shadow:0 0 24
 @keyframes port1blink{50%{opacity:.15}}
 body .nm-toggle-dock{position:fixed !important;left:var(--bw,96px) !important;right:var(--bw,96px) !important;bottom:0 !important;margin:0 !important;z-index:50}
 </style>
+<style id="port2-css">
+/* PORT LANDING 2 — messenger set: mic inside the writing box; DM Save. */
+#nmMsgView .cb-row{position:relative}
+#nmMsgView .cb-row #nmMic{position:absolute!important;right:10px!important;bottom:10px!important;z-index:4;margin:0}
+#nmMsgView #nmMsgBody{padding-right:72px}
+.port2-savewrap{position:relative;display:inline-flex}
+.port2-savemenu{position:absolute;right:0;bottom:calc(100% + 10px);width:252px;background:linear-gradient(180deg,#171720,#0f0f15 55%,#020203);border:1.5px solid rgba(255,255,255,.16);border-radius:14px;box-shadow:0 16px 32px rgba(0,0,0,.85);padding:12px;z-index:70}
+.port2-savemenu h4{margin:0 26px 8px 0;font-size:15px;letter-spacing:.06em;color:#fff;font-weight:700}
+.port2-savemenu .port2-x{position:absolute;top:6px;right:6px;width:32px;height:32px;border-radius:50%;border:1.5px solid rgba(255,255,255,.25);background:#050607;color:#fff;font-size:16px;cursor:pointer;line-height:1}
+.port2-savemenu button.port2-choice{display:block;width:100%;text-align:left;margin-top:6px;padding:10px 12px;border-radius:10px;border:1.5px solid rgba(255,255,255,.14);background:linear-gradient(135deg,#141419 0%,#050607 50%,#141419 100%);color:#fff;font-size:15px;cursor:pointer;font-family:inherit}
+.port2-savemenu button.port2-choice:hover{border-color:#d4a017}
+</style>
 </head><body>
 <div class="royal-frame" aria-hidden="true"></div>
 <!-- SIMPLE NAVIGATION - pure HTML, always works -->
@@ -16639,6 +16651,68 @@ window.__trapFix = { tick: tick, ensureCompose: ensureCompose, state: S };
     lastDay=''; tick();
   }
   seat(); tick(); setInterval(tick,1000); setInterval(seat,1500);
+})();
+</script>
+<script id="port2-js">
+/* PORT LANDING 2 — messenger set. Moves the overlay's own mic into the
+   writing box and stands a Save with the proof build's two choices beside
+   Send. Re-applies after the view re-renders (the house poll pattern). */
+(function(){
+  function peerAlias(){
+    var ta=document.getElementById('nmMsgBody');
+    var lbl=ta ? (ta.getAttribute('aria-label')||'') : '';
+    var a=lbl.replace(/^Write to\s+/,'').trim();
+    return a || 'this conversation';
+  }
+  function notesGet(alias){ try { var all=JSON.parse(localStorage.getItem('nayanet.personNotes.v1')||'{}'); return all[alias]||''; } catch(e){ return ''; } }
+  function notesSet(alias, text){ try { var all=JSON.parse(localStorage.getItem('nayanet.personNotes.v1')||'{}'); all[alias]=text; localStorage.setItem('nayanet.personNotes.v1', JSON.stringify(all)); return true; } catch(e){ return false; } }
+  function status(msg){ var n=document.getElementById('nmVoiceNote'); if(n) n.textContent=msg; }
+  function closeMenu(){ var m=document.querySelector('.port2-savemenu'); if(m) m.remove(); }
+  function openMenu(wrap){
+    closeMenu();
+    var menu=document.createElement('div'); menu.className='port2-savemenu'; menu.setAttribute('role','menu');
+    menu.innerHTML='<h4>Save</h4><button type="button" class="port2-x" aria-label="Close">\u00d7</button>'
+      +'<button type="button" class="port2-choice" data-port2save="text">Save as text</button>'
+      +'<button type="button" class="port2-choice" data-port2save="voice">Save as voice note</button>';
+    wrap.appendChild(menu);
+    menu.querySelector('.port2-x').addEventListener('click', function(ev){ ev.stopPropagation(); closeMenu(); });
+    menu.querySelectorAll('.port2-choice').forEach(function(ch){
+      ch.addEventListener('click', function(ev){
+        ev.stopPropagation();
+        var ta=document.getElementById('nmMsgBody');
+        var text=ta ? ta.value.trim() : '';
+        if(!text){ status('Write something first — then Save keeps it.'); closeMenu(); return; }
+        var alias=peerAlias();
+        var kind=ch.getAttribute('data-port2save');
+        var entry=(kind==='voice' ? '\ud83c\udf99 Voice note: ' : '') + text;
+        var prev=notesGet(alias);
+        var ok=notesSet(alias, prev ? prev + '\n\n' + entry : entry);
+        status(ok ? ('Saved as ' + (kind==='voice' ? 'voice note' : 'text') + ' — in your notes for ' + alias + '.') : 'Save could not write on this device.');
+        closeMenu();
+      });
+    });
+  }
+  document.addEventListener('click', function(e){
+    var m=document.querySelector('.port2-savemenu');
+    if(m && !(e.target.closest && e.target.closest('.port2-savewrap'))) closeMenu();
+  });
+  function apply(){
+    var view=document.getElementById('nmMsgView'); if(!view) return;
+    var ta=document.getElementById('nmMsgBody'); if(!ta) return;
+    var row=ta.closest('.cb-row');
+    var mic=document.getElementById('nmMic');
+    if(row && mic && mic.parentElement!==row) row.appendChild(mic);
+    var send=document.getElementById('nmMsgSend');
+    if(send && !document.getElementById('port2Save')){
+      var wrap=document.createElement('span'); wrap.className='port2-savewrap';
+      var b=document.createElement('button'); b.type='button'; b.id='port2Save'; b.className='nm-btn gold'; b.textContent='Save';
+      b.setAttribute('aria-label','Save — save as text or as a voice note');
+      b.addEventListener('click', function(ev){ ev.stopPropagation(); if(document.querySelector('.port2-savemenu')) closeMenu(); else openMenu(wrap); });
+      wrap.appendChild(b);
+      send.parentElement.insertBefore(wrap, send);
+    }
+  }
+  apply(); setInterval(apply, 800);
 })();
 </script>
 </body></html>
