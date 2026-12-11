@@ -7878,7 +7878,7 @@ function seatSwitch(){
      for its width (the base's centre-style pattern: a style element). */
   if (!document.getElementById('queen-switch-style')){
     var st = document.createElement('style'); st.id = 'queen-switch-style';
-    st.textContent = '#screen-slide .floatnav button.queen-chapters-switch{width:auto!important;height:48px!important;min-height:48px!important;border-radius:999px!important;flex:none!important;padding:0 16px!important;white-space:nowrap;font-size:13px}' + '#screen-slide .floatnav button.queen-chapters-switch::before{border-radius:999px!important}';
+    st.textContent = '#screen-slide .floatnav{flex-wrap:wrap}' + '.queen-switch-row{flex:0 0 100%;display:flex;justify-content:center;padding-top:2px}' + '#screen-slide .floatnav button.queen-chapters-switch{width:auto!important;height:48px!important;min-height:48px!important;border-radius:999px!important;flex:none!important;padding:0 16px!important;white-space:nowrap;font-size:13px}' + '#screen-slide .floatnav button.queen-chapters-switch::before{border-radius:999px!important}';
     document.head.appendChild(st);
   }
   document.querySelectorAll('#screen-slide .floatnav').forEach(function(nav){
@@ -7890,7 +7890,13 @@ function seatSwitch(){
       try { localStorage.setItem(QKEY, chaptersOn() ? 'off' : 'on'); } catch(e){}
       syncSwitches();
     });
-    nav.appendChild(b);
+    /* the pill takes its own centred row under Back/Forward: in the
+       base's row it would run under the stage's plus orb and its words
+       would clip — a labelled switch must read whole. */
+    var row = document.createElement('div');
+    row.className = 'queen-switch-row';
+    row.appendChild(b);
+    nav.appendChild(row);
   });
   syncSwitches();
 }
@@ -7910,7 +7916,7 @@ function seatOwnerDoor(){
   var b = document.createElement('button');
   b.type = 'button';
   b.className = 'naya-btn naya-btn--secondary queen-owner-door';
-  b.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:92px;z-index:58;width:auto;padding:0 22px;';
+  b.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:150px;z-index:58;width:auto;padding:0 22px;';
   b.textContent = 'Viewing only · Open the editor';
   b.setAttribute('aria-label', 'Viewing only — open the editor');
   b.addEventListener('click', function(){
