@@ -1465,13 +1465,18 @@
 .sb-slot .orb .glyph svg{width:100%;height:100%;display:block}
 
 /* ================================================================
-   SMART BUTTON POP-UP — the pop-up layer.
+   SMART BUTTON — THE PAGE LAYER (governing spec, Shawn, 2026-12-10).
    Everything above this block in the page is the CHASSIS (the elite
    button's own CSS, byte-harvested) and the builder layer (bb.css).
-   This layer only seats the harness frame, the toggle, the pop-up
-   shell, and the placement slots AROUND the chassis. It never
-   re-shapes the button.
+   This layer seats only: the template board + its toggle, the
+   full-screen pop-up the toggle opens, the stage presentation, the
+   controls' family seats, the saved button's seat on the board, and
+   the guidance behind the pearl-i. It never re-shapes the button —
+   the stage scale below is this page's presentation seat, applied
+   to the stage only; the button's own press animation is its own.
    ================================================================ */
+
+/* the template board's toggle (the host stand-in's switch) */
 .sb-toggle{display:inline-flex;align-items:center;gap:14px;background:linear-gradient(160deg,#26272c,#121317 60%,#0a0b0d);
   border:1.5px solid rgba(255,255,255,.35);border-radius:999px;padding:10px 22px 10px 12px;cursor:pointer;
   box-shadow:0 6px 14px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.22)}
@@ -1481,215 +1486,213 @@
 .sb-toggle[aria-checked="true"] .sb-toggle-knob{transform:translateX(6px);
   box-shadow:0 4px 10px rgba(0,0,0,.65),0 0 16px rgba(142,36,170,.55),inset 0 2px 3px rgba(255,255,255,.3)}
 .sb-toggle-word{font-family:Manrope,"Segoe UI",system-ui,sans-serif;font-size:19px;font-weight:700;color:#fff;min-width:34px;text-align:left}
-.sb-slot{display:flex;justify-content:center;width:100%;padding:10px 0 2px;min-height:0}
+/* the saved button's seat on the board — the button at its true
+   size, exactly as set (the stage's presentation scale does not
+   reach here) */
+.sb-slot{display:flex;justify-content:center;width:100%;padding:14px 0 4px;min-height:0}
 .sb-slot:empty{display:none}
-.sb-slot-main{padding-top:18px}
-.sb-media{height:150px;border-radius:14px;margin:8px auto;max-width:520px;position:relative;
-  background:linear-gradient(135deg,#26272c,#121317 60%,#0a0b0d);border:1.5px solid rgba(255,255,255,.28);
-  box-shadow:0 10px 22px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;gap:16px}
-.sb-media-image{background:linear-gradient(135deg,#3a2a12,#17130a 55%,#0a0b0d)}
-.sb-media-video{background:linear-gradient(135deg,#12283a,#0a1417 55%,#0a0b0d)}
-.sb-media-audio{height:84px;background:linear-gradient(135deg,#2a123a,#150a17 55%,#0a0b0d)}
-.sb-play{color:#fff;font-size:25px;text-shadow:0 2px 6px rgba(0,0,0,.8)}
-.sb-wave{display:inline-block;width:180px;height:26px;border-radius:999px;
-  background:repeating-linear-gradient(90deg,rgba(255,255,255,.75) 0 3px,transparent 3px 9px)}
-.sb-modal{z-index:70;align-items:flex-start;overflow-y:auto}
-.sb-modal-card{margin:auto}
-.sb-namewrap{position:relative;display:inline-flex;align-items:center}
-.sb-namewrap .bb-in{caret-color:#fff}
-.sb-caret{position:absolute;right:14px;width:3px;height:24px;background:#fff;border-radius:2px;pointer-events:none;
-  animation:sbBlink 1.06s steps(1) infinite}
-@keyframes sbBlink{0%,55%{opacity:1}56%,100%{opacity:0}}
+.sb-slot .bb-ballbtn{cursor:pointer}
+
+/* the pop-up — full screen, graphite, the button standing on it */
+.sb-pop{position:fixed;inset:0;z-index:60;background:#070708;overflow-y:auto}
+.sb-pop[hidden]{display:none}
+.sb-page{min-height:100%;display:flex;flex-direction:column}
+.sb-pop-x{display:flex;justify-content:flex-start;padding:12px 14px 0}
+.sb-stage{flex:1 1 auto;display:flex;align-items:center;justify-content:center;padding:10px 6px 4px;min-height:42vh;position:relative}
+.sb-stage .bb-stage-wrap{overflow:visible;padding:0}
+
+/* THE BUTTON, HUGE — the stage presentation. One button, every view:
+   the featured button at phone width spans ~90% of the screen; the
+   scale steps down as balls are added so the row always fits. */
+#bbStage .bb-feat{zoom:1.55}
+#bbStage .bb-feat:has(.bb-orb-1){zoom:1.3}
+#bbStage .bb-feat:has(.bb-orb-2){zoom:1.15}
+#bbStage .bb-feat:has(.bb-orb-3){zoom:1}
+#bbStage .bb-ballbtn{zoom:2.5}
+#bbStage .bb-ballrow:has(> :nth-child(2)) .bb-ballbtn{zoom:2.1}
+#bbStage .bb-ballrow:has(> :nth-child(3)) .bb-ballbtn{zoom:1.85}
+#bbStage .bb-ballrow:has(> :nth-child(4)) .bb-ballbtn{zoom:1.5}
+@media (min-width:760px){
+  #bbStage .bb-feat{zoom:2.4}
+  #bbStage .bb-feat:has(.bb-orb-1){zoom:1.9}
+  #bbStage .bb-feat:has(.bb-orb-2){zoom:1.6}
+  #bbStage .bb-feat:has(.bb-orb-3){zoom:1.35}
+  #bbStage .bb-ballbtn{zoom:3}
+  #bbStage .bb-ballrow:has(> :nth-child(2)) .bb-ballbtn{zoom:2.6}
+  #bbStage .bb-ballrow:has(> :nth-child(3)) .bb-ballbtn{zoom:2.2}
+  #bbStage .bb-ballrow:has(> :nth-child(4)) .bb-ballbtn{zoom:1.9}
+}
+
+/* ONE BALL, CLEAN — the stage ball carries no ring, outline, or
+   housing around it in any mode (Shawn's ruling: off means gone,
+   and the ball is never a ball inside a ball). The builder layer's
+   editing outline on the active ball does not paint on the stage;
+   which ball is being edited is told by the BALLS row, not by a
+   ring around the ball itself. */
+#bbStage .bb-ballbtn.bb-active{outline:none}
+
+/* the controls — minimal, pro, tight */
+.sb-controls{gap:13px;margin-top:6px;padding:0 14px 30px;width:100%;max-width:760px;margin-left:auto;margin-right:auto;box-sizing:border-box}
+.sb-page .bb-lab{min-width:118px}
+.sb-page .bb-in,.sb-page .bb-sel{min-width:0;flex:1 1 170px}
+.sb-page .bb-actions{margin-top:2px}
+.sb-page .bb-lib{margin-top:10px}
 #featLabel{caret-color:#fff;outline:none}
 #featLabel:focus{border-bottom:2px solid rgba(255,255,255,.65)}
-.sb-slot .bb-ballbtn{cursor:pointer}
+@media (max-width:760px){
+  .sb-page .bb-lab{min-width:118px;width:auto;text-align:right}
+}
+
+/* the toggle, the action, and the size choices are family Smart
+   Buttons (the chassis anatomy, orb + label, breathing pulse via
+   the trigger). Their containers are layout only — no pill styling
+   of the page's own paints a control. */
+.sb-seg{display:inline-flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center}
+.sb-seg .eb[aria-pressed="false"]{opacity:.72}
+.sb-seg .eb[aria-pressed="true"]{opacity:1;
+  box-shadow:0 0 0 1px rgba(0,0,0,.92),0 2px 4px rgba(0,0,0,.55),0 12px 24px rgba(0,0,0,.75),0 28px 52px rgba(0,0,0,.45),
+  0 0 34px rgba(142,36,170,.55),0 0 72px rgba(142,36,170,.32),inset 0 1px 0 rgba(255,255,255,.42)}
+#bbFillBtn[aria-pressed="false"],#bbRectBtn[aria-pressed="false"]{opacity:1}
+#bbFillBtn[aria-pressed="true"],#bbRectBtn[aria-pressed="true"]{
+  box-shadow:0 0 0 1px rgba(0,0,0,.92),0 2px 4px rgba(0,0,0,.55),0 12px 24px rgba(0,0,0,.75),0 28px 52px rgba(0,0,0,.45),
+  0 0 34px rgba(142,36,170,.55),0 0 72px rgba(142,36,170,.32),inset 0 1px 0 rgba(255,255,255,.42)}
+
+/* the ball selector: numbered family balls — the numeral sits in
+   the N's seat on the same ball. Unchosen balls rest quieter; the
+   chosen one stands lit; a ball the size rules out rests dimmest.
+   No rings, no housings. */
+.sb-numball{opacity:.68}
+.sb-numball[aria-pressed="true"]{opacity:1;filter:drop-shadow(0 0 9px rgba(142,36,170,.55))}
+.sb-numball:disabled{opacity:.26;cursor:default;filter:none}
+
+/* THE PEARL-i — the family's info ball (the certificate's i): the
+   Official ball's own construction, the N's seat carrying a proper
+   little i, the marble swapped for pearl-white flowing energy.
+   Quiet at the stage's top-right; the guidance lives behind it. */
+.sb-ibtn{position:absolute;top:2px;right:14px;z-index:5}
+.sb-i{--nc:#eef0f4}
+.sb-i .marble{opacity:0}
+.sb-i .core::before{background:conic-gradient(from 210deg,transparent 0deg,rgba(238,240,244,.95) 24deg,rgba(20,20,28,.94) 58deg,
+  rgba(238,240,244,.9) 92deg,rgba(10,10,14,.95) 128deg,transparent 168deg,rgba(238,240,244,.6) 206deg,rgba(16,16,22,.94) 246deg,
+  rgba(238,240,244,.55) 292deg,transparent 360deg)}
+
+/* the guidance — behind the i only; the face carries none of it */
+.sb-help{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;padding:18px;
+  background:rgba(4,4,6,.82)}
+.sb-help[hidden]{display:none}
+.sb-help-card{width:min(620px,94vw);max-height:92vh;overflow:auto;text-align:left}
+.sb-help-card .plainline{text-align:left;margin:12px auto}
 </style>
 <style id="bbDyn"></style>
 </head>
 <body>
 <!-- ================================================================
-     SMART BUTTON POP-UP — body.
-     The harness frame below is a PLAIN stand-in for the universal
-     template (the Ladder clone — another lane's build). The pop-up
-     itself is the component: it opens when the citizen turns the
-     button ON, and the button it shapes seats in the template at
-     the four lawful placements (below image / text / video / audio).
+     SMART BUTTON — THE PAGE (governing spec, Shawn, 2026-12-10).
+     The flow it lives in: a template board carries the Smart Button
+     toggle. Turn it ON and this page pops up, full screen — graphite,
+     the button standing on it huge, clean, no text around it. Simple
+     controls only: colour · symbol · centre · size · rectangle ·
+     link · balls · save. The label is edited on the button itself.
+     Save closes the page, and the button stands on their page as
+     set. No instructions on the face — guidance lives behind the
+     pearl-i. The stage IS the button (the chassis, driven by bb.js);
+     the page layer (popup.js/css) seats the board, the pop-up, and
+     the saved seat around it.
      ================================================================ -->
-<div class="homepage">
-  <h1>YOUR PAGE — TEMPLATE FRAME</h1>
-  <p class="plainline">This plain frame stands in for your page in the universal template. Your Smart Button is <strong>off</strong> until you turn it on — that is the default for every citizen.</p>
-
+<div class="homepage sb-host">
   <section class="gboard">
-    <div class="gboard-head">STEP 1 — YOUR IMAGE</div>
-    <div class="gboard-title">A picture sits here</div>
-    <div class="sb-media sb-media-image" aria-hidden="true"></div>
-    <div class="sb-slot" id="slot-image" data-slot="image"></div>
-  </section>
-
-  <section class="gboard">
-    <div class="gboard-head">STEP 2 — YOUR WORDS</div>
-    <div class="gboard-title">Your text sits here</div>
-    <p class="plainline">Three short lines about what this page is, in plain words anyone can follow. The button, when it is on, sits right below them.</p>
-    <div class="sb-slot" id="slot-text" data-slot="text"></div>
-  </section>
-
-  <section class="gboard">
-    <div class="gboard-head">STEP 3 — YOUR VIDEO</div>
-    <div class="gboard-title">A video sits here</div>
-    <div class="sb-media sb-media-video" aria-hidden="true"><span class="sb-play">&#9654;</span></div>
-    <div class="sb-slot" id="slot-video" data-slot="video"></div>
-  </section>
-
-  <section class="gboard">
-    <div class="gboard-head">STEP 4 — YOUR AUDIO</div>
-    <div class="gboard-title">An audio player sits here</div>
-    <div class="sb-media sb-media-audio" aria-hidden="true"><span class="sb-play">&#9654;</span><span class="sb-wave"></span></div>
-    <div class="sb-slot" id="slot-audio" data-slot="audio"></div>
-  </section>
-
-  <section class="gboard">
-    <div class="gboard-head">YOUR SMART BUTTON</div>
-    <div class="gboard-title">Turn it on, and it is already the NayaNET button</div>
+    <div class="gboard-head">TEMPLATE BOARD</div>
     <div class="bb-row">
       <span class="bb-lab">SMART BUTTON</span>
       <button type="button" class="sb-toggle" id="sbToggle" role="switch" aria-checked="false" aria-label="Smart Button on or off">
         <span class="sb-toggle-knob"></span><span class="sb-toggle-word" id="sbToggleWord">Off</span>
       </button>
-      <span class="bb-hint" id="sbToggleHint">Off is the default. Turn it on and the Smart Button page comes up — leave everything as it is, and your button is NayaNET with the N.</span>
     </div>
-    <div class="sb-slot sb-slot-main" id="slot-main" data-slot="main"></div>
+    <style id="sbSeatDyn"></style>
+    <div class="sb-slot sb-slot-main" id="slot-main"></div>
   </section>
 </div>
 
-<!-- ================= THE POP-UP ================= -->
-<div class="bb-modal sb-modal" id="sbModal" hidden role="dialog" aria-modal="true" aria-label="Smart Button page">
-  <div class="gboard bb-modal-card sb-modal-card">
-    <div class="bb-modal-x">
+<!-- ================= THE POP-UP PAGE ================= -->
+<div class="sb-pop" id="sbPop" hidden role="dialog" aria-modal="true" aria-label="Smart Button page">
+  <div class="sb-page">
+    <div class="sb-pop-x">
       <button type="button" class="bb-xbtn" id="sbClose" aria-label="Close the Smart Button page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
-    <div class="gboard-head">THE SMART BUTTON PAGE</div>
-    <div class="gboard-title">Your button, already sampled and ready to go</div>
-    <p class="plainline">Leave it as it stands and it is NayaNET with the N. Or shape it — every switch moves the button in front of you.</p>
-
-    <section class="gboard stage-board">
+    <section class="sb-stage">
       <div id="bbStage" class="bb-stage-wrap"></div>
+      <button type="button" class="bb-ballbtn sb-ibtn" id="sbInfo" style="--eb-orb:34px" aria-label="How the Smart Button works"><span class="eb eb10 eb101 eb10--c2 bb-orbhost sb-i"><span class="jwrap"><span class="jscale"><span class="orb nb-official" aria-hidden="true"><span class="cast"></span><span class="back"></span><span class="under"></span><span class="halo"></span><span class="ring ring-outer"><span class="comet-spill"></span><span class="comet-tail"></span><span class="comet-filament"></span><span class="comet-head head-a"></span><span class="comet-head head-b"></span></span><span class="rim"></span><span class="segs"></span><span class="core"><span class="marble"></span><span class="core-shade"></span></span><span class="ring ring-inner"></span><span class="glyph"><span class="n-letter">N</span></span><span class="sheen"></span><span class="ripple"></span></span></span></span></span></button>
     </section>
-    <div class="bb-row">
-      <span class="bb-lab">SEE IT AT</span>
-      <span class="bb-seg" id="bbStageW">
-        <button type="button" data-v="wide" aria-pressed="true">Wide</button>
-        <button type="button" data-v="phone" aria-pressed="false">Phone</button>
-      </span>
-      <span class="bb-hint">At phone width a button folds up into its ball — that is why the centre has to read at a glance.</span>
-    </div>
 
-    <div class="bb-controls">
+    <section class="bb-controls sb-controls">
       <div class="bb-row">
-        <span class="bb-lab">NAME</span>
-        <span class="sb-namewrap"><input class="bb-in" id="bbLabelIn" type="text" value="NayaNET" aria-label="Button name"><span class="sb-caret" aria-hidden="true"></span></span>
-      </div>
-      <p class="bb-hint">The cursor is blinking — type, press Enter, then Save. Or click the words on the button itself and type there.</p>
-
-      <div class="bb-row">
-        <span class="bb-lab">BALLS</span>
-        <span class="bb-seg" id="bbCount">
-          <button type="button" data-v="1" aria-pressed="true">One</button>
-          <button type="button" data-v="2" aria-pressed="false">Two</button>
-          <button type="button" data-v="3" aria-pressed="false">Three</button>
-          <button type="button" data-v="4" aria-pressed="false">Four</button>
-        </span>
-      </div>
-      <div class="bb-row" id="bbBallTabsRow" style="display:none">
-        <span class="bb-lab">EDITING</span>
-        <span class="bb-seg" id="bbBallTabs"></span>
-        <span class="bb-hint" id="bbActiveNote"></span>
+        <span class="bb-lab">COLOUR</span>
+        <select class="bb-sel" id="bbColourSel" aria-label="Colour flow"></select>
       </div>
 
       <div class="bb-row">
         <span class="bb-lab">SYMBOL</span>
         <select class="bb-sel" id="bbCentre" aria-label="Symbol — a letter, a number, or an icon"></select>
       </div>
-      <p class="bb-hint">Pick any letter, number, or icon — it seats itself in the middle of the ball, where the N sits, at the N's own quality.</p>
 
       <div class="bb-row">
-        <span class="bb-lab">BALL LOOK</span>
-        <span class="bb-seg" id="bbFill">
-          <button type="button" data-v="marble" aria-pressed="true">Marble</button>
-          <button type="button" data-v="flow" aria-pressed="false">Flow Energy</button>
-        </span>
+        <span class="bb-lab">CENTRE</span>
+        <button type="button" class="eb ebpp eb10 eb101 eb10--c2 eb--board" id="bbFillBtn" aria-pressed="false"><span class="jwrap"><span class="jscale"><span class="orb nb-official" aria-hidden="true"><span class="cast"></span><span class="back"></span><span class="under"></span><span class="halo"></span><span class="ring ring-outer"><span class="comet-spill"></span><span class="comet-tail"></span><span class="comet-filament"></span><span class="comet-head head-a"></span><span class="comet-head head-b"></span></span><span class="rim"></span><span class="segs"></span><span class="core"><span class="marble"></span><span class="core-shade"></span></span><span class="ring ring-inner"></span><span class="glyph"><span class="n-letter">N</span></span><span class="sheen"></span><span class="ripple"></span></span></span></span><span class="eb-label">Marble</span></button>
       </div>
 
       <div class="bb-row">
-        <span class="bb-lab">COLOUR FLOW</span>
-        <span class="bb-swatches" id="bbColours"></span>
-        <span class="bb-hint" id="bbColourName">Deep Royal Purple</span>
+        <span class="bb-lab">SIZE</span>
+        <span class="sb-seg" id="bbSize">
+          <button type="button" class="eb ebpp eb10 eb101 eb10--c2 eb--board" data-v="S" aria-pressed="false"><span class="jwrap"><span class="jscale"><span class="orb nb-official" aria-hidden="true"><span class="cast"></span><span class="back"></span><span class="under"></span><span class="halo"></span><span class="ring ring-outer"><span class="comet-spill"></span><span class="comet-tail"></span><span class="comet-filament"></span><span class="comet-head head-a"></span><span class="comet-head head-b"></span></span><span class="rim"></span><span class="segs"></span><span class="core"><span class="marble"></span><span class="core-shade"></span></span><span class="ring ring-inner"></span><span class="glyph"><span class="n-letter">N</span></span><span class="sheen"></span><span class="ripple"></span></span></span></span><span class="eb-label">Small</span></button>
+          <button type="button" class="eb ebpp eb10 eb101 eb10--c2 eb--board" data-v="M" aria-pressed="true"><span class="jwrap"><span class="jscale"><span class="orb nb-official" aria-hidden="true"><span class="cast"></span><span class="back"></span><span class="under"></span><span class="halo"></span><span class="ring ring-outer"><span class="comet-spill"></span><span class="comet-tail"></span><span class="comet-filament"></span><span class="comet-head head-a"></span><span class="comet-head head-b"></span></span><span class="rim"></span><span class="segs"></span><span class="core"><span class="marble"></span><span class="core-shade"></span></span><span class="ring ring-inner"></span><span class="glyph"><span class="n-letter">N</span></span><span class="sheen"></span><span class="ripple"></span></span></span></span><span class="eb-label">Medium</span></button>
+          <button type="button" class="eb ebpp eb10 eb101 eb10--c2 eb--board" data-v="L" aria-pressed="false"><span class="jwrap"><span class="jscale"><span class="orb nb-official" aria-hidden="true"><span class="cast"></span><span class="back"></span><span class="under"></span><span class="halo"></span><span class="ring ring-outer"><span class="comet-spill"></span><span class="comet-tail"></span><span class="comet-filament"></span><span class="comet-head head-a"></span><span class="comet-head head-b"></span></span><span class="rim"></span><span class="segs"></span><span class="core"><span class="marble"></span><span class="core-shade"></span></span><span class="ring ring-inner"></span><span class="glyph"><span class="n-letter">N</span></span><span class="sheen"></span><span class="ripple"></span></span></span></span><span class="eb-label">Large</span></button>
+        </span>
       </div>
 
       <div class="bb-row">
         <span class="bb-lab">RECTANGLE</span>
-        <span class="bb-seg" id="bbRect">
-          <button type="button" data-v="on" aria-pressed="true">On</button>
-          <button type="button" data-v="off" aria-pressed="false">Off — ball on its own</button>
-        </span>
-      </div>
-      <div class="bb-row">
-        <span class="bb-lab">ON MOBILE</span>
-        <span class="bb-seg" id="bbFold">
-          <button type="button" data-v="fold" aria-pressed="true">Folds to the ball</button>
-          <button type="button" data-v="stay" aria-pressed="false">Stays the full button</button>
-        </span>
-      </div>
-      <div class="bb-row" id="bbRectSizeRow">
-        <span class="bb-lab">RECTANGLE SIZE</span>
-        <span class="bb-seg" id="bbRectSize">
-          <button type="button" data-v="S" aria-pressed="false">Small</button>
-          <button type="button" data-v="M" aria-pressed="true">Medium</button>
-          <button type="button" data-v="L" aria-pressed="false">Large</button>
-        </span>
-      </div>
-      <div class="bb-row">
-        <span class="bb-lab">BALL SIZE</span>
-        <span class="bb-seg" id="bbBallSize">
-          <button type="button" data-v="S" aria-pressed="false">Small</button>
-          <button type="button" data-v="M" aria-pressed="true">Medium</button>
-          <button type="button" data-v="L" aria-pressed="false">Large</button>
-        </span>
-        <span class="bb-hint" id="bbCapNote"></span>
+        <button type="button" class="eb ebpp eb10 eb101 eb10--c2 eb--board" id="bbRectBtn" aria-pressed="false"><span class="jwrap"><span class="jscale"><span class="orb nb-official" aria-hidden="true"><span class="cast"></span><span class="back"></span><span class="under"></span><span class="halo"></span><span class="ring ring-outer"><span class="comet-spill"></span><span class="comet-tail"></span><span class="comet-filament"></span><span class="comet-head head-a"></span><span class="comet-head head-b"></span></span><span class="rim"></span><span class="segs"></span><span class="core"><span class="marble"></span><span class="core-shade"></span></span><span class="ring ring-inner"></span><span class="glyph"><span class="n-letter">N</span></span><span class="sheen"></span><span class="ripple"></span></span></span></span><span class="eb-label">Remove Rectangle</span></button>
       </div>
 
       <div class="bb-row">
         <span class="bb-lab">LINK</span>
-        <input class="bb-in bb-url" id="bbUrl" type="url" placeholder="https:// — where this ball takes people" aria-label="Link for the ball you are editing">
+        <input class="bb-in bb-url" id="bbUrl" type="url" placeholder="https://" aria-label="Link for the ball you are editing">
       </div>
-      <p class="bb-hint" id="sbLinkState">No link yet. The moment a link is entered it becomes a Smart Link — tracked, with its clicks in your Dashboard. In this staged build the link is saved with your button; the live Dashboard wiring is not faked here.</p>
+
+      <div class="bb-row">
+        <span class="bb-lab">BALLS</span>
+        <span class="sb-seg" id="bbCount">
+          <button type="button" class="bb-ballbtn sb-numball" data-v="1" aria-pressed="true" style="--eb-orb:42px" aria-label="One ball"><span class="eb eb10 eb101 eb10--c2 bb-orbhost"><span class="jwrap"><span class="jscale"><span class="orb nb-official" aria-hidden="true"><span class="cast"></span><span class="back"></span><span class="under"></span><span class="halo"></span><span class="ring ring-outer"><span class="comet-spill"></span><span class="comet-tail"></span><span class="comet-filament"></span><span class="comet-head head-a"></span><span class="comet-head head-b"></span></span><span class="rim"></span><span class="segs"></span><span class="core"><span class="marble"></span><span class="core-shade"></span></span><span class="ring ring-inner"></span><span class="glyph"><span class="n-letter">N</span></span><span class="sheen"></span><span class="ripple"></span></span></span></span></span></button>
+          <button type="button" class="bb-ballbtn sb-numball" data-v="2" aria-pressed="false" style="--eb-orb:42px" aria-label="Two balls"><span class="eb eb10 eb101 eb10--c2 bb-orbhost"><span class="jwrap"><span class="jscale"><span class="orb nb-official" aria-hidden="true"><span class="cast"></span><span class="back"></span><span class="under"></span><span class="halo"></span><span class="ring ring-outer"><span class="comet-spill"></span><span class="comet-tail"></span><span class="comet-filament"></span><span class="comet-head head-a"></span><span class="comet-head head-b"></span></span><span class="rim"></span><span class="segs"></span><span class="core"><span class="marble"></span><span class="core-shade"></span></span><span class="ring ring-inner"></span><span class="glyph"><span class="n-letter">N</span></span><span class="sheen"></span><span class="ripple"></span></span></span></span></span></button>
+          <button type="button" class="bb-ballbtn sb-numball" data-v="3" aria-pressed="false" style="--eb-orb:42px" aria-label="Three balls"><span class="eb eb10 eb101 eb10--c2 bb-orbhost"><span class="jwrap"><span class="jscale"><span class="orb nb-official" aria-hidden="true"><span class="cast"></span><span class="back"></span><span class="under"></span><span class="halo"></span><span class="ring ring-outer"><span class="comet-spill"></span><span class="comet-tail"></span><span class="comet-filament"></span><span class="comet-head head-a"></span><span class="comet-head head-b"></span></span><span class="rim"></span><span class="segs"></span><span class="core"><span class="marble"></span><span class="core-shade"></span></span><span class="ring ring-inner"></span><span class="glyph"><span class="n-letter">N</span></span><span class="sheen"></span><span class="ripple"></span></span></span></span></span></button>
+          <button type="button" class="bb-ballbtn sb-numball" data-v="4" aria-pressed="false" style="--eb-orb:42px" aria-label="Four balls"><span class="eb eb10 eb101 eb10--c2 bb-orbhost"><span class="jwrap"><span class="jscale"><span class="orb nb-official" aria-hidden="true"><span class="cast"></span><span class="back"></span><span class="under"></span><span class="halo"></span><span class="ring ring-outer"><span class="comet-spill"></span><span class="comet-tail"></span><span class="comet-filament"></span><span class="comet-head head-a"></span><span class="comet-head head-b"></span></span><span class="rim"></span><span class="segs"></span><span class="core"><span class="marble"></span><span class="core-shade"></span></span><span class="ring ring-inner"></span><span class="glyph"><span class="n-letter">N</span></span><span class="sheen"></span><span class="ripple"></span></span></span></span></span></button>
+        </span>
+        <span id="bbBallTabsRow" style="display:none"><span class="sb-seg" id="bbBallTabs"></span></span>
+      </div>
 
       <div class="bb-actions">
-        <button type="button" class="eb ebpp eb10 eb101 eb10--c2 eb--board" id="bbPreview"><span class="jwrap"><span class="jscale"><span class="orb nb-official" aria-hidden="true"><span class="cast"></span><span class="back"></span><span class="under"></span><span class="halo"></span><span class="ring ring-outer"><span class="comet-spill"></span><span class="comet-tail"></span><span class="comet-filament"></span><span class="comet-head head-a"></span><span class="comet-head head-b"></span></span><span class="rim"></span><span class="segs"></span><span class="core"><span class="marble"></span><span class="core-shade"></span></span><span class="ring ring-inner"></span><span class="glyph"><span class="n-letter">N</span></span><span class="sheen"></span><span class="ripple"></span></span></span></span><span class="eb-label">Preview</span></button>
-        <button type="button" class="eb ebpp eb10 eb101 eb10--c2 eb--board" id="sbDone"><span class="jwrap"><span class="jscale"><span class="orb nb-official" aria-hidden="true"><span class="cast"></span><span class="back"></span><span class="under"></span><span class="halo"></span><span class="ring ring-outer"><span class="comet-spill"></span><span class="comet-tail"></span><span class="comet-filament"></span><span class="comet-head head-a"></span><span class="comet-head head-b"></span></span><span class="rim"></span><span class="segs"></span><span class="core"><span class="marble"></span><span class="core-shade"></span></span><span class="ring ring-inner"></span><span class="glyph"><span class="n-letter">N</span></span><span class="sheen"></span><span class="ripple"></span></span></span></span><span class="eb-label">Done</span></button>
         <button type="button" class="eb ebpp eb10 eb101 eb10--c2 eb--board" id="bbSave"><span class="jwrap"><span class="jscale"><span class="orb nb-official" aria-hidden="true"><span class="cast"></span><span class="back"></span><span class="under"></span><span class="halo"></span><span class="ring ring-outer"><span class="comet-spill"></span><span class="comet-tail"></span><span class="comet-filament"></span><span class="comet-head head-a"></span><span class="comet-head head-b"></span></span><span class="rim"></span><span class="segs"></span><span class="core"><span class="marble"></span><span class="core-shade"></span></span><span class="ring ring-inner"></span><span class="glyph"><span class="n-letter">N</span></span><span class="sheen"></span><span class="ripple"></span></span></span></span><span class="eb-label">Save</span></button>
-        <button type="button" class="eb ebpp eb10 eb101 eb10--c2 eb--board" id="bbSaveGo"><span class="jwrap"><span class="jscale"><span class="orb nb-official" aria-hidden="true"><span class="cast"></span><span class="back"></span><span class="under"></span><span class="halo"></span><span class="ring ring-outer"><span class="comet-spill"></span><span class="comet-tail"></span><span class="comet-filament"></span><span class="comet-head head-a"></span><span class="comet-head head-b"></span></span><span class="rim"></span><span class="segs"></span><span class="core"><span class="marble"></span><span class="core-shade"></span></span><span class="ring ring-inner"></span><span class="glyph"><span class="n-letter">N</span></span><span class="sheen"></span><span class="ripple"></span></span></span></span><span class="eb-label">Save and Continue</span></button>
       </div>
-      <p class="bb-hint">Done seats the button on your page, in every placement below. Save also downloads it as a real file and keeps it in your library below.</p>
-    </div>
 
-    <section class="gboard">
-      <div class="gboard-head">YOUR BUTTON LIBRARY</div>
-      <div class="gboard-title">Every button you save, one click from the stage</div>
       <div class="bb-lib" id="bbLibrary"></div>
-      <p class="plainline" style="margin-top:18px">Your library lives on this page, on this device. Download a button to keep it as a file of your own, anywhere.</p>
     </section>
   </div>
 </div>
 
-<div class="bb-modal" id="bbModal" hidden role="dialog" aria-modal="true" aria-label="Button preview">
-  <div class="gboard bb-modal-card">
+<div class="sb-help" id="sbHelp" hidden role="dialog" aria-modal="true" aria-label="How the Smart Button works">
+  <div class="gboard sb-help-card">
     <div class="bb-modal-x">
-      <button type="button" class="bb-xbtn" id="bbPvClose" aria-label="Close preview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <button type="button" class="bb-xbtn" id="sbHelpClose" aria-label="Close help"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
-    <div class="gboard-head">PREVIEW</div>
-    <div class="gboard-title">Your button, as it will appear</div>
-    <div class="bb-modal-stage" id="bbPvStage"></div>
-    <p class="bb-url-show" id="bbPvUrl"></p>
+    <p class="plainline">Click the words on the button itself and type what it should say. Press Enter to commit it.</p>
+    <p class="plainline">Pick a symbol — any letter, number, or icon seats itself in the middle of the ball, where the N sits, at the N's own quality.</p>
+    <p class="plainline">Pick the colour — the family's deep rich colours. The colour you pick is the colour of the button's glow and its flow.</p>
+    <p class="plainline">Centre is a toggle: marble in the middle of the ball, or the flow of energy inside it.</p>
+    <p class="plainline">Remove Rectangle takes the box off — only the ball stands, and the ball is still the button.</p>
+    <p class="plainline">Size is small, medium, or large. Large shows only three balls across; medium can go to four.</p>
+    <p class="plainline">The link is where the ball takes people. The moment a link is entered it becomes a Smart Link — tracked, with its clicks in your Dashboard. In this staged build the link is saved with your button; the live Dashboard wiring is not faked here.</p>
+    <p class="plainline">With two, three, or four balls, tap a ball — on the stage, or in the BALLS row — to edit that one.</p>
+    <p class="plainline">Save closes this page — your button stands on your page exactly as you set it, and the file of it downloads to keep.</p>
   </div>
 </div>
 
@@ -1907,7 +1910,7 @@ document.querySelectorAll(".ebpp").forEach(function (b) {
   }
   function applyDyn() {
     document.getElementById("bbDyn").textContent =
-      dynRules("#bbStage") + "\n" + dynRules("#bbPvStage") + "\n" + dynRules("#sbStage");
+      dynRules("#bbStage") + "\n" + dynRules("#sbStage");
   }
 
   /* the treatment trigger's own logic, for buttons born after load */
@@ -1952,7 +1955,6 @@ document.querySelectorAll(".ebpp").forEach(function (b) {
         lab.addEventListener("click", function (e) { e.stopPropagation(); });
         lab.addEventListener("input", function () {
           S.label = lab.textContent.replace(/\s+$/,"");
-          document.getElementById("bbLabelIn").value = S.label;
           btn.setAttribute("aria-label", S.label || "Smart Button");
         });
         lab.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); lab.blur(); } });
@@ -1982,21 +1984,14 @@ document.querySelectorAll(".ebpp").forEach(function (b) {
     if (w) { var m = /bb-orb-(\d+)/.exec(w.className); if (m) return S.balls[+m[1]].url; }
     return S.balls[0].url;
   }
-  function seatNarrow(id) {
-    var el = document.getElementById(id);
-    return !!(el && el.clientWidth && el.clientWidth <= 560);
-  }
-  /* the stage presentation the citizen chose (SEE IT AT: Wide /
-     Phone). Folding is a property of that choice + the ON MOBILE
-     choice — never of the live viewport width: an edit re-renders the
-     stage in the SAME mode that was selected (Wide stays the featured
-     button at any width, so the name label stays on the stage while
-     typing). seatNarrow still governs the Preview stage, which shows
-     the button as it will sit on a real page. */
-  var stageW = "wide";
+  /* the stage is the page (Shawn's ruling, 2026-12-10): the editor
+     is what you land on, so the stage always renders the featured
+     button (or the ball row, rectangle off) — an edit re-renders the
+     stage in the same mode, so the name label stays on the stage
+     while typing, at any width. */
   function renderAll() {
     renderInto(document.getElementById("bbStage"),
-      { editable: true, folded: stageW === "phone" });
+      { editable: true, folded: false });
     applyDyn();
   }
   var rzT = null;
@@ -2008,6 +2003,7 @@ document.querySelectorAll(".ebpp").forEach(function (b) {
   /* ---- controls ---- */
   function segWire(id, fn) {
     var seg = document.getElementById(id);
+    if (!seg) return null;
     seg.addEventListener("click", function (e) {
       var b = e.target.closest("button"); if (!b || b.disabled) return;
       fn(b.dataset.v);
@@ -2016,23 +2012,38 @@ document.querySelectorAll(".ebpp").forEach(function (b) {
   }
   function segSet(id, v) {
     var seg = document.getElementById(id);
+    if (!seg) return;
     Array.prototype.forEach.call(seg.querySelectorAll("button"), function (b) {
       b.setAttribute("aria-pressed", b.dataset.v === String(v) ? "true" : "false");
     });
   }
   segWire("bbCount", function (v) { S.count = +v; if (S.active >= S.count) S.active = S.count - 1; renderAll(); syncControls(); });
-  segWire("bbRect", function (v) { S.rect = v === "on"; renderAll(); syncControls(); });
-  segWire("bbRectSize", function (v) { S.rectSize = v; renderAll(); });
-  segWire("bbBallSize", function (v) { S.ballSize = v; renderAll(); syncControls(); });
-  segWire("bbFill", function (v) { S.balls[S.active].fill = v; renderAll(); });
-  segWire("bbFold", function (v) { S.fold = v === "fold"; renderAll(); });
-  segWire("bbStageW", function (v) {
-    stageW = v;
-    var st = document.getElementById("bbStage");
-    if (v === "phone") { st.style.maxWidth = "390px"; st.style.margin = "0 auto"; st.classList.add("bb-stage-phone"); }
-    else { st.style.maxWidth = ""; st.style.margin = ""; st.classList.remove("bb-stage-phone"); }
-    renderAll();
+  /* the page's static numbered balls carry the pulse too (they are
+     born in the markup, not in renderInto) */
+  Array.prototype.forEach.call(document.querySelectorAll("#bbCount .bb-ballbtn"), bindPulse);
+  /* REMOVE RECTANGLE — a single action (governing spec, 2026-12-10):
+     tap it and the box comes off, only the ball stands; tap again
+     and the box returns. The button names the action it will take. */
+  var rectBtn = document.getElementById("bbRectBtn");
+  rectBtn.addEventListener("click", function () { S.rect = !S.rect; renderAll(); syncControls(); });
+  /* SIZE — one control, the family's seats (governing spec): it
+     sets both size seats, and the size rules the count — Large
+     shows only three across, so a fourth ball comes off. */
+  segWire("bbSize", function (v) {
+    S.rectSize = v; S.ballSize = v;
+    if (v === "L" && S.count === 4) { S.count = 3; if (S.active > 2) S.active = 2; }
+    renderAll(); syncControls();
   });
+  /* MARBLE OR FLOW — a single toggle (governing spec): the button
+     names the centre as it stands; one tap switches the active
+     ball's centre, marble for flow or flow for marble. */
+  var fillBtn = document.getElementById("bbFillBtn");
+  fillBtn.addEventListener("click", function () {
+    var b = S.balls[S.active];
+    b.fill = b.fill === "marble" ? "flow" : "marble";
+    renderAll(); syncControls();
+  });
+  segWire("bbFold", function (v) { S.fold = v === "fold"; renderAll(); });
   segWire("bbBallTabs", function (v) { S.active = +v; renderAll(); syncControls(); });
 
   var centreSel = document.getElementById("bbCentre");
@@ -2054,71 +2065,56 @@ document.querySelectorAll(".ebpp").forEach(function (b) {
     renderAll();
   });
 
-  var swWrap = document.getElementById("bbColours");
+  /* COLOUR — a dropdown (governing spec, 2026-12-10): pick the
+     colour by name; the colours are the family's deep rich set,
+     and the picked colour is what flows and glows in the button. */
+  var colourSel = document.getElementById("bbColourSel");
   PALETTE.forEach(function (c) {
-    var b = document.createElement("button");
-    b.type = "button"; b.className = "bb-sw"; b.dataset.key = c.key;
-    b.title = c.name; b.setAttribute("aria-label", c.name);
-    b.style.background = "radial-gradient(circle at 34% 28%,rgba(255,255,255,.5),transparent 46%),conic-gradient(from 210deg,"
-      + c.hex + "," + rgba(c, .55) + "," + c.hex + ")";
-    b.addEventListener("click", function () { S.balls[S.active].colour = c.key; renderAll(); syncControls(); });
-    swWrap.appendChild(b);
+    var o = document.createElement("option");
+    o.value = c.key; o.textContent = c.name;
+    colourSel.appendChild(o);
+  });
+  colourSel.addEventListener("change", function () {
+    S.balls[S.active].colour = colourSel.value;
+    renderAll(); syncControls();
   });
 
-  document.getElementById("bbLabelIn").addEventListener("input", function (e) {
-    S.label = e.target.value;
-    var lab = document.getElementById("featLabel"); if (lab) lab.textContent = S.label;
-    renderAll();
-  });
   document.getElementById("bbUrl").addEventListener("input", function (e) { S.balls[S.active].url = e.target.value; });
 
   function syncControls() {
-    document.getElementById("bbLabelIn").value = S.label;
-    segSet("bbCount", S.count); segSet("bbRect", S.rect ? "on" : "off");
-    segSet("bbRectSize", S.rectSize); segSet("bbBallSize", S.ballSize);
+    segSet("bbCount", S.count);
+    segSet("bbSize", S.ballSize);
     segSet("bbFold", S.fold ? "fold" : "stay");
     var ball = S.balls[S.active];
-    segSet("bbFill", ball.fill);
+    /* the toggle + action buttons name the state as it stands */
+    fillBtn.querySelector(".eb-label").textContent = ball.fill === "marble" ? "Marble" : "Flow Energy";
+    fillBtn.setAttribute("aria-pressed", ball.fill === "flow" ? "true" : "false");
+    rectBtn.querySelector(".eb-label").textContent = S.rect ? "Remove Rectangle" : "Add Rectangle";
+    rectBtn.setAttribute("aria-pressed", S.rect ? "false" : "true");
+    /* the size rules the count: at Large the fourth ball is off */
+    var c4 = document.querySelector('#bbCount [data-v="4"]');
+    if (c4) c4.disabled = S.ballSize === "L";
     centreSel.value = (ball.gt === "letter" ? "L:" : ball.gt === "number" ? "N:" : "I:") + ball.g;
+    colourSel.value = ball.colour;
     document.getElementById("bbUrl").value = ball.url;
-    document.getElementById("bbColourName").textContent = pal(ball.colour).name;
-    Array.prototype.forEach.call(swWrap.querySelectorAll(".bb-sw"), function (b) {
-      b.setAttribute("aria-pressed", b.dataset.key === ball.colour ? "true" : "false");
-    });
     var tabs = document.getElementById("bbBallTabs"); tabs.innerHTML = "";
     for (var i = 0; i < S.count; i++) {
+      /* the per-ball tab is that ball itself, in miniature — the
+         family's ball construction (makeOrb/hostOrb, the same parts
+         the stage uses), never a text pill. */
       var t = document.createElement("button");
-      t.type = "button"; t.dataset.v = i; t.textContent = "Ball " + (i + 1);
+      t.type = "button"; t.className = "bb-ballbtn sb-numball"; t.dataset.v = i;
+      t.style.cssText = "--eb-orb:42px";
+      t.setAttribute("aria-label", "Ball " + (i + 1));
       t.setAttribute("aria-pressed", i === S.active ? "true" : "false");
+      t.appendChild(hostOrb(makeOrb(S.balls[i], i)));
+      bindPulse(t);
       tabs.appendChild(t);
     }
     document.getElementById("bbBallTabsRow").style.display = S.count > 1 ? "" : "none";
-    document.getElementById("bbRectSizeRow").style.display = S.rect ? "" : "none";
-    document.getElementById("bbCapNote").textContent =
-      (S.count === 4 && S.ballSize === "L") ? "Four across — balls are capped at Medium so the row always fits the phone." : "";
-    document.getElementById("bbActiveNote").textContent = S.count > 1 ? "Editing ball " + (S.active + 1) + " of " + S.count + "." : "";
+    var rsr = document.getElementById("bbRectSizeRow");
+    if (rsr) rsr.style.display = S.rect ? "" : "none";
   }
-
-  /* ---- preview: the button as it will appear; clicking it tests
-     the link for real (opens the entered URL in a new tab) ---- */
-  var modal = document.getElementById("bbModal");
-  function openPreview() {
-    modal.hidden = false;
-    renderInto(document.getElementById("bbPvStage"), { folded: seatNarrow("bbPvStage"), onNav: function (url) {
-      if (url) window.open(url, "_blank", "noopener");
-    }});
-    applyDyn();
-    var urls = [];
-    for (var i = 0; i < S.count; i++) if (S.balls[i].url) urls.push("Ball " + (i + 1) + ": " + S.balls[i].url);
-    document.getElementById("bbPvUrl").textContent = urls.length
-      ? urls.join("  ·  ") + " — click the button to test the link."
-      : "No link yet — add a URL and Preview will test it for real.";
-  }
-  function closePreview() { modal.hidden = true; }
-  document.getElementById("bbPreview").addEventListener("click", openPreview);
-  document.getElementById("bbPvClose").addEventListener("click", closePreview);
-  modal.addEventListener("click", function (e) { if (e.target === modal) closePreview(); });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closePreview(); });
 
   /* ---- save: a real file (the button, self-contained) + the
      page library on this device ---- */
@@ -2185,16 +2181,13 @@ document.querySelectorAll(".ebpp").forEach(function (b) {
     libSave(list); renderLibrary();
   }
   document.getElementById("bbSave").addEventListener("click", doSave);
-  document.getElementById("bbSaveGo").addEventListener("click", function () {
-    doSave(); S = freshState(); syncControls(); renderAll();
-  });
 
   function renderLibrary() {
     var wrap = document.getElementById("bbLibrary"); wrap.innerHTML = "";
     var list = libLoad();
     if (!list.length) {
       var p = document.createElement("p"); p.className = "bb-empty";
-      p.textContent = "Nothing saved yet. Shape the button above, then Save — it lands here and downloads as a file.";
+      p.textContent = "Nothing saved yet.";
       wrap.appendChild(p); return;
     }
     list.forEach(function (item, idx) {
@@ -2208,16 +2201,23 @@ document.querySelectorAll(".ebpp").forEach(function (b) {
         + " · " + new Date(item.ts).toLocaleDateString();
       left.appendChild(nm); left.appendChild(meta);
       var btns = document.createElement("div"); btns.className = "bb-libbtns";
-      var load = document.createElement("button"); load.type = "button"; load.className = "bb-seg-x";
-      load.textContent = "Load";
-      load.style.cssText = "font-family:Manrope,system-ui,sans-serif;font-size:17px;font-weight:700;color:#fff;background:linear-gradient(160deg,#26272c,#121317);border:1.5px solid rgba(255,255,255,.35);border-radius:999px;padding:9px 18px;cursor:pointer";
-      load.addEventListener("click", function () {
+      /* the library's buttons are family Smart Buttons too — the
+         chassis anatomy (orb + label), like every control here */
+      function libBtn(word, fn) {
+        var b = document.createElement("button"); b.type = "button";
+        b.className = "eb ebpp eb10 eb101 eb10--c2 eb--board";
+        b.appendChild(hostOrb(makeOrb(freshBall(), 0)));
+        var s = document.createElement("span"); s.className = "eb-label"; s.textContent = word;
+        b.appendChild(s);
+        b.addEventListener("click", fn);
+        bindPulse(b);
+        return b;
+      }
+      var load = libBtn("Load", function () {
         S = JSON.parse(JSON.stringify(item.state)); syncControls(); renderAll();
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
-      var del = document.createElement("button"); del.type = "button"; del.textContent = "Delete";
-      del.style.cssText = load.style.cssText;
-      del.addEventListener("click", function () {
+      var del = libBtn("Delete", function () {
         var l = libLoad(); l.splice(idx, 1); libSave(l); renderLibrary();
       });
       btns.appendChild(load); btns.appendChild(del);
@@ -2230,99 +2230,106 @@ document.querySelectorAll(".ebpp").forEach(function (b) {
   syncControls();
   renderAll();
   renderLibrary();
+
+  /* the page layer's seat hook: the dynamic rules for one root,
+     generated from the state as it stands — the pop-up layer pins
+     them to the board's seat at Save, so the seated button keeps
+     the colour and fill it was saved with. */
+  window.__sbDyn = function (root) { return dynRules(root); };
 })();
 
 </script>
 <script>
 /* ================================================================
-   SMART BUTTON POP-UP — the pop-up layer driver.
-   The builder driver (bb.js) owns the citizen slots (label, centre,
-   colour token, sizes, multi-ball, save). This layer owns only the
-   pop-up behaviour: the template toggle (default OFF), opening and
-   closing the pop-up, the default name, the honest Smart Link
-   state line, and seating the shaped button into the template's
-   four placements + the main seat. It never edits the chassis.
+   SMART BUTTON — THE PAGE LAYER DRIVER (governing spec, Shawn,
+   2026-12-10). The builder driver (bb.js) owns the button: centre,
+   colour token, fill, sizes, balls, save. This layer owns the flow
+   the page lives in: the template board's toggle (default OFF),
+   opening and closing the pop-up, the default name — set on the
+   button itself, through its own editable label — the glyphs in
+   the page's static family balls (the BALLS selector's numerals
+   and the pearl-i: the same swap the builder's makeOrb performs),
+   seating the saved button on the board at Save, and the guidance,
+   which lives behind the i and nowhere on the face.
    ================================================================ */
 (function () {
   "use strict";
+
+  /* default state: NayaNET with the N — typed onto the button
+     itself, through the label's own input path, so the builder's
+     state follows. */
+  var feat = document.getElementById("featLabel");
+  if (feat) {
+    feat.textContent = "NayaNET";
+    feat.dispatchEvent(new Event("input", { bubbles: true }));
+  }
+
+  /* seat a character in a static ball's centre, in the N's seat */
+  function seatGlyph(ballBtn, ch) {
+    var glyph = ballBtn.querySelector(".glyph");
+    if (!glyph) return;
+    glyph.innerHTML = '<span class="n-letter">' + ch + "</span>";
+    glyph.setAttribute("data-twin", ch);
+  }
+  document.querySelectorAll("#bbCount .sb-numball").forEach(function (b) {
+    seatGlyph(b, b.dataset.v);
+  });
+  var info = document.getElementById("sbInfo");
+  seatGlyph(info, "i");
+
+  /* the guidance — behind the i only */
+  var help = document.getElementById("sbHelp");
+  info.addEventListener("click", function () { help.hidden = false; });
+  document.getElementById("sbHelpClose").addEventListener("click", function () { help.hidden = true; });
+  help.addEventListener("click", function (e) { if (e.target === help) help.hidden = true; });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") help.hidden = true; });
+
+  /* the flow: toggle ON opens the pop-up; Save seats the button on
+     the board exactly as set, and closes the page; the X closes
+     without seating; toggle OFF clears the seat. */
   var toggle = document.getElementById("sbToggle");
   var word = document.getElementById("sbToggleWord");
-  var hint = document.getElementById("sbToggleHint");
-  var modal = document.getElementById("sbModal");
+  var pop = document.getElementById("sbPop");
+  var seat = document.getElementById("slot-main");
   var on = false;
 
-  /* default state: NayaNET with the N. The builder's own default
-     label is the Join button's; the pop-up's default is NayaNET —
-     set it through the builder's own input, so its state follows. */
-  var labelIn = document.getElementById("bbLabelIn");
-  labelIn.value = "NayaNET";
-  labelIn.dispatchEvent(new Event("input", { bubbles: true }));
-
-  /* Enter in the name field = commit the name (the builder's stage
-     label does the same on its own Enter rule). */
-  labelIn.addEventListener("keydown", function (e) {
-    if (e.key === "Enter") { e.preventDefault(); labelIn.blur(); seatAll(); }
-  });
-
-  /* honest Smart Link state: staged build — the URL is carried with
-     the saved button; no live Dashboard wiring is claimed. */
-  var urlIn = document.getElementById("bbUrl");
-  var linkState = document.getElementById("sbLinkState");
-  urlIn.addEventListener("input", function () {
-    var u = urlIn.value.trim();
-    linkState.textContent = u
-      ? "Smart Link ready: " + u + " — in the live system this link is tracked, with its clicks in your Dashboard. In this staged build it is saved with your button; the Dashboard wiring itself is not faked here."
-      : "No link yet. The moment a link is entered it becomes a Smart Link — tracked, with its clicks in your Dashboard. In this staged build the link is saved with your button; the live Dashboard wiring is not faked here.";
-  });
-
-  /* seat the shaped button into every placement slot by cloning the
-     stage's rendered row (the chassis markup itself, never a copy
-     drawn by this layer). Clones are inert seats: tapping one while
-     the button is on re-opens the pop-up to edit. */
-  function seatAll() {
-    var stage = document.getElementById("bbStage");
-    var row = stage.querySelector(".bb-feat-row,.bb-ballrow");
-    document.querySelectorAll(".sb-slot").forEach(function (slot) {
-      slot.innerHTML = "";
-      if (!on || !row) return;
-      var clone = row.cloneNode(true);
-      clone.querySelectorAll("[id]").forEach(function (n) { n.removeAttribute("id"); });
-      var lab = clone.querySelector(".eb-label");
-      if (lab) { lab.removeAttribute("contenteditable"); }
-      slot.appendChild(clone);
-    });
+  function seatButton() {
+    var row = document.querySelector("#bbStage .bb-feat-row,#bbStage .bb-ballrow");
+    seat.innerHTML = "";
+    if (!row) return;
+    var clone = row.cloneNode(true);
+    clone.querySelectorAll("[id]").forEach(function (n) { n.removeAttribute("id"); });
+    var lab = clone.querySelector(".eb-label");
+    if (lab) lab.removeAttribute("contenteditable");
+    seat.appendChild(clone);
+    /* pin the treatment to the seat: the builder's dynamic rules
+       are scoped to the stage, so the seat gets its own copy,
+       generated from the state at Save — the seated button keeps
+       the colour and fill it was saved with, whatever is edited
+       next. */
+    document.getElementById("sbSeatDyn").textContent = window.__sbDyn("#slot-main");
   }
-  /* the builder re-renders its stage on every control change; keep
-     the seats in step (observer on the stage, rAF-throttled). */
-  var queued = false;
-  new MutationObserver(function () {
-    if (queued) return; queued = true;
-    requestAnimationFrame(function () { queued = false; seatAll(); });
-  }).observe(document.getElementById("bbStage"), { childList: true, subtree: true });
-
   function setOn(v) {
     on = v;
     toggle.setAttribute("aria-checked", v ? "true" : "false");
     word.textContent = v ? "On" : "Off";
-    hint.textContent = v
-      ? "On — your button is seated on this page, below the image, the words, the video, and the audio. Tap any seated button to shape it again."
-      : "Off is the default. Turn it on and the Smart Button page comes up — leave everything as it is, and your button is NayaNET with the N.";
-    if (v) { modal.hidden = false; }
-    seatAll();
+    if (v) { pop.hidden = false; }
+    else { pop.hidden = true; seat.innerHTML = ""; document.getElementById("sbSeatDyn").textContent = ""; }
   }
   toggle.addEventListener("click", function () { setOn(!on); });
-  document.getElementById("sbClose").addEventListener("click", function () { modal.hidden = true; });
-  document.getElementById("sbDone").addEventListener("click", function () { modal.hidden = true; seatAll(); });
-  modal.addEventListener("click", function (e) { if (e.target === modal) modal.hidden = true; });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape") modal.hidden = true; });
-  document.querySelectorAll(".sb-slot").forEach(function (slot) {
-    slot.addEventListener("click", function () { if (on) modal.hidden = false; });
+  document.getElementById("sbClose").addEventListener("click", function () { pop.hidden = true; });
+  document.getElementById("bbSave").addEventListener("click", function () {
+    /* the builder's own Save fires first (its script runs first):
+       the file downloads, the library keeps the button. Then the
+       page closes, and the button stands on the board as set. */
+    seatButton();
+    pop.hidden = true;
   });
+  seat.addEventListener("click", function () { if (on) pop.hidden = false; });
 
-  /* the pop-up layer's test hook: the independent checker drives
-     the same public controls a citizen uses; this only reports. */
-  window.__sbPopup = { isOn: function () { return on; }, seatAll: seatAll };
-  seatAll();
+  /* the page layer's test hook: the independent checker drives the
+     same public controls a citizen uses; this only reports. */
+  window.__sbPopup = { isOn: function () { return on; }, seatButton: seatButton };
 })();
 
 </script>
