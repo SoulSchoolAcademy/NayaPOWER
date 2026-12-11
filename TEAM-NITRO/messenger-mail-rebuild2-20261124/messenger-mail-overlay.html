@@ -919,6 +919,19 @@ body .nm-toggle-dock{position:fixed !important;left:var(--bw,96px) !important;ri
 .port3-draft-restore{border-radius:999px;border:1.5px solid #6d28d9;background:#050607;color:#fff;font-size:13px;font-weight:700;padding:6px 14px;cursor:pointer;font-family:inherit}
 .port3-draft-x{width:32px;height:32px;border-radius:50%;border:1.5px solid rgba(255,255,255,.25);background:#050607;color:#fff;font-size:15px;cursor:pointer}
 </style>
+<style id="port4-css">
+/* PORT LANDING 4 — organizer: mailboxes + auto organizer + one counts chain. */
+.port4-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 12px 0}
+.port4-pill{border-radius:999px;border:1.5px solid rgba(255,255,255,.3);background:linear-gradient(135deg,#141419,#050607 50%,#141419);color:#fff;font-size:14px;font-weight:800;padding:9px 16px;cursor:pointer;font-family:inherit}
+.port4-pill .port4-n{opacity:.85;font-weight:700;margin-left:6px}
+.port4-pill[aria-pressed="true"]{border-color:var(--p4c,#d4a017);box-shadow:0 0 14px -2px var(--p4c,#d4a017)}
+.port4-chip{margin-left:8px;border-radius:999px;border:1.5px solid var(--p4c,#0f52ba);background:#050607;color:#fff;font-size:11px;font-weight:800;letter-spacing:.06em;padding:3px 10px;cursor:pointer;font-family:inherit;vertical-align:middle}
+.port4-menu{position:absolute;width:230px;background:linear-gradient(180deg,#171720,#0f0f15 55%,#020203);border:1.5px solid rgba(255,255,255,.16);border-radius:14px;box-shadow:0 16px 32px rgba(0,0,0,.85);padding:12px;z-index:90}
+.port4-menu h4{margin:0 26px 8px 0;font-size:14px;color:#fff}
+.port4-menu .port4-x{position:absolute;top:6px;right:6px;width:30px;height:30px;border-radius:50%;border:1.5px solid rgba(255,255,255,.25);background:#050607;color:#fff;font-size:15px;cursor:pointer}
+.port4-menu button.port4-opt{display:block;width:100%;text-align:left;margin-top:6px;padding:9px 12px;border-radius:10px;border:1.5px solid rgba(255,255,255,.14);background:linear-gradient(135deg,#141419,#050607 50%,#141419);color:#fff;font-size:14px;cursor:pointer;font-family:inherit}
+.port4-menu button.port4-opt:hover{border-color:#d4a017}
+</style>
 </head><body>
 <div class="royal-frame" aria-hidden="true"></div>
 <!-- SIMPLE NAVIGATION - pure HTML, always works -->
@@ -17119,6 +17132,143 @@ window.__trapFix = { tick: tick, ensureCompose: ensureCompose, state: S };
     } catch(e){}
   }
   apply(); setInterval(apply, 900);
+})();
+</script>
+<script id="port4-js">
+/* PORT LANDING 4 — organizer. One gather, one category function: the pill
+   counts and the visible cards can never disagree. */
+(function(){
+  function $(s, r){ return (r||document).querySelector(s); }
+  function $$(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); }
+  var CAT_KEY = 'nayanet.mailCategories.v1';
+  var COLORS = { personal: '#0f52ba', business: '#d4a017', world: '#07925f' };
+  function catStore(){ try { var v = JSON.parse(localStorage.getItem(CAT_KEY) || '{}'); return v && typeof v === 'object' ? v : {}; } catch(e){ return {}; } }
+  function catSave(m){ try { localStorage.setItem(CAT_KEY, JSON.stringify(m)); } catch(e){} }
+  function me(){ return (window.__eliteMe) || localStorage.getItem('nayanet_smart_alias') || ''; }
+  /* THE category function — the single definition every count and card uses.
+     A thread's category: a world thread belongs to its world; a person
+     thread belongs to the category the organizer holds for the other
+     person (their stored category, else Personal). */
+  function categoryOf(t){
+    if(!t) return 'personal';
+    var store = catStore();
+    if(t.toKind === 'space' || t.fromKind === 'space') return 'world:' + (t.toLabel || t.to || t.from || 'World');
+    var other = (t.from === me()) ? (t.to || t.toLabel) : (t.from || t.toLabel);
+    if(other && store[other]) return store[other];
+    return 'personal';
+  }
+  function catLabel(cat){
+    if(cat === 'personal') return 'PERSONAL';
+    if(cat === 'business') return 'BUSINESS';
+    if(cat.indexOf('world:') === 0) return cat.slice(6).toUpperCase();
+    return cat.toUpperCase();
+  }
+  function catColor(cat){
+    if(cat === 'business') return COLORS.business;
+    if(cat.indexOf('world:') === 0) return COLORS.world;
+    return COLORS.personal;
+  }
+  /* THE gather — every record the page holds, the scheduled record
+     included, each with its category. Pills and cards both read this. */
+  function gather(){
+    var threads = (window.__mmMailThreads && window.__mmMailThreads()) || [];
+    return threads.map(function(t){ return { t: t, cat: categoryOf(t) }; });
+  }
+  var active = 'all';
+  function worldsOf(g){
+    var seen = {};
+    g.forEach(function(r){ if(r.cat.indexOf('world:') === 0) seen[r.cat] = true; });
+    return Object.keys(seen);
+  }
+  function renderBar(stage){
+    var g = gather();
+    var bar = $('.port4-bar', stage);
+    if(!bar){
+      bar = document.createElement('div'); bar.className = 'port4-bar';
+      bar.setAttribute('aria-label', 'Mailboxes — the auto organizer');
+      stage.insertBefore(bar, stage.firstChild);
+    }
+    var defs = [{ id: 'all', label: 'ALL', color: '#eef0f4' }, { id: 'personal', label: 'PERSONAL', color: COLORS.personal }, { id: 'business', label: 'BUSINESS', color: COLORS.business }];
+    worldsOf(g).forEach(function(w){ defs.push({ id: w, label: w.slice(6).toUpperCase(), color: COLORS.world }); });
+    var counts = { all: g.length, personal: 0, business: 0 };
+    g.forEach(function(r){ counts[r.cat] = (counts[r.cat] || 0) + 1; });
+    var sig = defs.map(function(d){ return d.id + ':' + (counts[d.id] || 0); }).join('|') + '@' + active;
+    if(bar.dataset.sig === sig) return;
+    bar.dataset.sig = sig;
+    bar.innerHTML = '';
+    defs.forEach(function(d){
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'port4-pill';
+      b.style.setProperty('--p4c', d.color);
+      b.setAttribute('aria-pressed', active === d.id ? 'true' : 'false');
+      b.setAttribute('data-p4cat', d.id);
+      b.innerHTML = d.label + '<span class="port4-n">' + (counts[d.id] || 0) + '</span>';
+      b.addEventListener('click', function(){ active = d.id; bar.dataset.sig = ''; apply(); });
+      bar.appendChild(b);
+    });
+  }
+  function closeMenu(){ var m = $('.port4-menu'); if(m && m.remove) m.remove(); }
+  function openMoveMenu(chip, t, cat){
+    closeMenu();
+    var menu = document.createElement('div'); menu.className = 'port4-menu'; menu.setAttribute('role', 'menu');
+    var store = catStore();
+    var other = (t.from === me()) ? (t.to || t.toLabel) : (t.from || t.toLabel);
+    var opts = [{ id: 'personal', label: 'Personal' }, { id: 'business', label: 'Business' }];
+    var g = gather();
+    worldsOf(g).forEach(function(w){ opts.push({ id: w, label: w.slice(6) }); });
+    menu.innerHTML = '<h4>Move to</h4><button type="button" class="port4-x" aria-label="Close">\u00d7</button>';
+    opts.forEach(function(o){
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'port4-opt'; b.textContent = o.label + (cat === o.id ? ' \u2713' : '');
+      b.addEventListener('click', function(){
+        if(other){ var s = catStore(); s[other] = o.id; catSave(s); }
+        closeMenu(); apply();
+      });
+      menu.appendChild(b);
+    });
+    $('.port4-x', menu).addEventListener('click', function(ev){ ev.stopPropagation(); closeMenu(); });
+    document.body.appendChild(menu);
+    var r = chip.getBoundingClientRect();
+    menu.style.left = Math.max(8, Math.min(window.innerWidth - 246, r.left)) + 'px';
+    menu.style.top = (r.bottom + 8) + 'px';
+  }
+  document.addEventListener('click', function(e){
+    if($('.port4-menu') && !(e.target.closest && (e.target.closest('.port4-menu') || e.target.closest('.port4-chip')))) closeMenu();
+  });
+  function apply(){
+    try {
+      var stage = $('.mail-stage');
+      if(!stage) return;
+      renderBar(stage);
+      var g = gather();
+      var rows = $$('.ml-thread', stage);
+      /* match rows to records by subject (the row shows the subject);
+         each record used once, in order. */
+      var used = {};
+      rows.forEach(function(row){
+        var sj = $('.ml-thread-subj', row);
+        var st = sj ? (sj.textContent || '').trim() : '';
+        var rec = null;
+        for(var i = 0; i < g.length; i++){
+          if(used[i]) continue;
+          if((g[i].t.subject || '') === st || st.indexOf(g[i].t.subject || '\u0000') === 0){ rec = g[i]; used[i] = true; break; }
+        }
+        if(!rec) return;
+        row.style.display = (active === 'all' || rec.cat === active) ? '' : 'none';
+        var chip = $('.port4-chip', row);
+        if(!chip){
+          chip = document.createElement('button'); chip.type = 'button'; chip.className = 'port4-chip';
+          chip.setAttribute('aria-label', 'Category — tap to move this mail to another mailbox');
+          (function(recRef){
+            chip.addEventListener('click', function(ev){ ev.stopPropagation(); openMoveMenu(chip, recRef.t, recRef.cat); });
+          })(rec);
+          var head = sj ? sj.parentElement : row;
+          head.appendChild(chip);
+        }
+        chip.textContent = catLabel(rec.cat);
+        chip.style.setProperty('--p4c', catColor(rec.cat));
+      });
+    } catch(e){}
+  }
+  apply(); setInterval(apply, 1200);
 })();
 </script>
 </body></html>
