@@ -3042,9 +3042,9 @@ window.__nmStatusHtml = statusHtml;
   box-shadow:0 0 10px var(--rpdc,#8e24aa); flex:none; }
 .rp-dd-opt .rp-dd-n{ margin-left:auto; color:#fff; opacity:.85; font-size:15px; }
 .rp-org-note{ color:#fff; font-size:15px; opacity:.92; }
-#rp-newmail{ margin-left:auto; background:linear-gradient(180deg,#2b2e33,#17191d); color:#fff;
-  border:1.5px solid rgba(255,255,255,.28); border-radius:999px; padding:9px 18px; font-size:17px;
-  cursor:pointer; box-shadow:0 10px 20px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.35); }
+/* the app's own header already carries New Mail at the top right (#f20NewMail,
+   part of the face) — the seam's duplicate rests, always */
+#rp-newmail{ display:none !important; }
 .rp-lists-row{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:9px; }
 .rp-lists-lab{ color:#fff; font-size:15px; opacity:.92; margin-right:2px; }
 .rp-chip{ background:#1a1d22; color:#fff; border:1.5px solid rgba(255,255,255,.22); border-radius:999px;
