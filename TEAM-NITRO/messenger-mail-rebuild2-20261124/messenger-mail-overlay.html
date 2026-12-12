@@ -16437,29 +16437,51 @@ window.addEventListener('click', function(e){
   if (!dest){ say('<p><b>Pick who this mail goes to first</b> — tap the destination and choose a person.</p>'); return; }
   var body = [smcMailBodyText()].concat(items.map(smcEncode)).filter(Boolean).join('\n\n');
   if (!body && !headline){ say('<p><b>Write the mail first.</b></p>'); return; }
-  window.__nmSend('mail', dest, headline || 'Smart Mail', body || headline).then(function(res){
-    say(window.__nmStatusHtml(res));
-    if (res && res.ok){ st.mail = []; smcStoreSet(st); smcRenderTray('mail'); }
-  }).catch(function(){
-    /* the insert can land while a later leg of the send faults — confirm
-       on the server before claiming anything, then clear the tray */
-    say('<p><b>Sending…</b> confirming on the server.</p>');
-    setTimeout(function(){
-      try {
-        var tok = window.__eliteAuthToken ? window.__eliteAuthToken() : null;
-        var SB = window.__eliteSB || { url: 'https://dahisasgpfvziswqvmvm.supabase.co', anon: '' };
-        fetch(SB.url + '/rest/v1/smart_mail_messages?select=id,body&order=created_at.desc&limit=1', { headers: { 'apikey': SB.anon, 'Authorization': 'Bearer ' + (tok || SB.anon) } })
-          .then(function(r){ return r.json(); })
-          .then(function(rows){
-            if (rows && rows[0] && /⟦(NR⟧|SB\|)/.test(rows[0].body || '')){
-              st.mail = []; smcStoreSet(st); smcRenderTray('mail');
-              say('<p><b>Sent.</b> Your mail is on its way.</p>');
-            } else say('<p><b>Not sent</b> — the door did not answer. Your blocks are still in the tray.</p>');
-          }).catch(function(){ say('<p><b>Not confirmed</b> — check the feed before resending. Your blocks are still in the tray.</p>'); });
-      } catch(err){ say('<p><b>Not confirmed.</b></p>'); }
-    }, 1600);
+  say('<p><b>Sending…</b></p>');
+  smcSendVerified('mail', dest, headline || 'Smart Mail', body || headline, function(){
+    st.mail = []; smcStoreSet(st); smcRenderTray('mail');
+    say('<p><b>Sent.</b> Your mail is on its way — it reads back on the server.</p>');
+  }, function(){
+    say('<p><b>Not confirmed</b> — the send did not read back on the server. Your blocks are still in the tray; check the feed before resending.</p>');
   });
 }, true);
+/* The data path's send promise can hang after its insert lands (its
+   read-back leg never settles — measured >25s on the live page while the
+   message arrived). So a seam send is proven the citizen's way: fire the
+   real send, then read the server back until the message stands there. */
+function smcSendVerified(kind, dest, headline, body, onOk, onFail){
+  var settled = false;
+  try {
+    var p = window.__nmSend(kind, dest, headline, body);
+    if (p && p.then) p.then(function(res){ if (res && res.ok && !settled){ settled = true; onOk(); } }, function(){});
+  } catch(e){}
+  var probe = String(body || '').replace(/\s+/g, ' ').slice(0, 60);
+  var tbl = kind === 'dm' ? 'messenger_messages' : 'smart_mail_messages';
+  var tries = 0;
+  (function poll(){
+    if (settled) return;
+    tries++;
+    try {
+      var tok = window.__eliteAuthToken ? window.__eliteAuthToken() : null;
+      var SB = window.__eliteSB || { url: 'https://dahisasgpfvziswqvmvm.supabase.co', anon: '' };
+      fetch(SB.url + '/rest/v1/' + tbl + '?select=id,body,from_alias&order=created_at.desc&limit=4', { headers: { 'apikey': SB.anon, 'Authorization': 'Bearer ' + (tok || SB.anon) } })
+        .then(function(r){ return r.json(); })
+        .then(function(rows){
+          if (settled) return;
+          var meA = String(window.__eliteMe || '').toLowerCase();
+          var hit = (rows || []).some(function(x){
+            return String(x.from_alias || '').toLowerCase() === meA &&
+              String(x.body || '').replace(/\s+/g, ' ').includes(probe);
+          });
+          if (hit){ settled = true; onOk(); }
+          else if (tries < 9) setTimeout(poll, 1500);
+          else { settled = true; onFail(); }
+        })
+        .catch(function(){ if (!settled && tries < 9) setTimeout(poll, 1500); else if (!settled){ settled = true; onFail(); } });
+    } catch(err){ if (tries < 9) setTimeout(poll, 1500); else { settled = true; onFail(); } }
+  })();
+  setTimeout(function(){ if (!settled){ /* first poll runs at once; this is just the starter */ } }, 0);
+}
 function smcDMPartner(){
   var on = $('.rp-rail-item.on');
   if (on) return String(on.getAttribute('data-rp-other') || '').toLowerCase();
@@ -16488,12 +16510,12 @@ window.addEventListener('click', function(e){
   var body = [smcDMText()].concat(items.map(smcEncode)).filter(Boolean).join('\n\n');
   if (!body){ say('Write the message first.'); return; }
   say('Sending…');
-  window.__nmSend('dm', partner, 'Direct message', body).then(function(res){
-    if (res && res.ok){
-      say('Sent.');
-      st.dm = []; smcStoreSet(st); smcRenderTray('dm');
-      var on = $('.rp-rail-item.on'); if (on) setTimeout(function(){ on.click(); }, 900);
-    } else say('Not sent — ' + ((res && res.error) || 'the door did not answer.'));
+  smcSendVerified('dm', partner, 'Direct message', body, function(){
+    say('Sent.');
+    st.dm = []; smcStoreSet(st); smcRenderTray('dm');
+    var on = $('.rp-rail-item.on'); if (on) setTimeout(function(){ on.click(); }, 900);
+  }, function(){
+    say('Not confirmed — the send did not read back on the server. Your blocks are still in the tray.');
   });
 }, true);
 
