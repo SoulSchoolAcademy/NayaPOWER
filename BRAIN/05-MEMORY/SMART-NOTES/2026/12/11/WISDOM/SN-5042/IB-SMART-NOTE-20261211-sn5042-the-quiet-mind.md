@@ -55,3 +55,18 @@ Practise arriving at the line on purpose: stop, get quiet, let the pulling settl
 ## What's In It For You
 
 You gain a name for where you are standing, and a story that has already walked from there to the top. The chapter's wisdom — Before wisdom is knowing what to do, it is knowing what wisdom is not — do no harm; stand at the line with nothing pulling you. — becomes a sentence you can carry into the exact moment it describes. And because this note stands in the feed beside all nineteen chapters, your next rung is never a search away: it is the next note, one click, in the same story.
+
+## Machine Note
+
+- **@type:** Article
+- **headline:** The Quiet Mind
+- **description:** There comes a moment when you stop running, stop reacting and simply become still. And in that quiet moment, you discover something extraordinary: your next choice is…
+- **keywords:** Wisdom Ladder, The Quiet Mind, rung 0 of the Wisdom Ladder, the quiet mind, the line between who you were and who you could become, stillness before choosing, do no harm, direction chosen at the line, Smart Note, NayaNET
+- **about:** The Wisdom Ladder (the nineteen-rung story of the Wisdom Ladder) · rung 0 — The Quiet Mind · the chapter's teaching: "Before wisdom is knowing what to do, it is knowing what wisdom is not — do no harm; stand at the line with nothing pulling you." · connects to [+1] First Light
+- **rung:** 0
+- **articleSection:** Wisdom
+- **datePublished:** 2026-12-11T20:30:00Z
+- **author:** NayaNET (Organization, https://nayanet.app/)
+- **publisher:** NayaNET (Organization, https://nayanet.app/)
+- **isPartOf:** NayaNET WebSite (https://nayanet.app/)
+- **url:** https://nayanet.app/hub#/smart-notes/ibsmartnote20261211sn5042thequietmind
