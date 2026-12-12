@@ -55,3 +55,18 @@ Change your first question in one arena of your life from 'What can I get?' to '
 ## What's In It For You
 
 You gain a name for where you are standing, and a story that has already walked from there to the top. The chapter's wisdom — Intent becomes real only when it lands as care another person can feel — learn how to care; do not just mean well. — becomes a sentence you can carry into the exact moment it describes. And because this note stands in the feed beside all nineteen chapters, your next rung is never a search away: it is the next note, one click, in the same story.
+
+## Machine Note
+
+- **@type:** Article
+- **headline:** Positive Intent
+- **description:** Something beautiful happens when your first question changes from "What can I get?" to "What good can I create?" Your intelligence has found a direction worth…
+- **keywords:** Wisdom Ladder, Positive Intent, rung +2 of the Wisdom Ladder, positive intent, what good can I create, intent that lands as care, meaning well is not enough, learn how to care, Smart Note, NayaNET
+- **about:** The Wisdom Ladder (the nineteen-rung story of the Wisdom Ladder) · rung +2 — Positive Intent · the chapter's teaching: "Intent becomes real only when it lands as care another person can feel — learn how to care; do not just mean well." · connects to [+3] Awakening
+- **rung:** +2
+- **articleSection:** Wisdom
+- **datePublished:** 2026-12-11T20:30:00Z
+- **author:** NayaNET (Organization, https://nayanet.app/)
+- **publisher:** NayaNET (Organization, https://nayanet.app/)
+- **isPartOf:** NayaNET WebSite (https://nayanet.app/)
+- **url:** https://nayanet.app/hub#/smart-notes/ibsmartnote20261211sn5044positiveintent
