@@ -55,3 +55,18 @@ Take one decision you are about to make for a single piece — one project, one 
 ## What's In It For You
 
 You gain a name for where you are standing, and a story that has already walked from there to the top. The chapter's wisdom — See the whole — the right move is the one that is right for everything it touches, not just the piece in front of you. — becomes a sentence you can carry into the exact moment it describes. And because this note stands in the feed beside all nineteen chapters, your next rung is never a search away: it is the next note, one click, in the same story.
+
+## Machine Note
+
+- **@type:** Article
+- **headline:** Integrated Intelligence
+- **description:** I spent so long trying to understand the pieces of the world that I almost missed its greatest secret. The extraordinary beauty of life is not in the pieces alone —…
+- **keywords:** Wisdom Ladder, Integrated Intelligence, rung +7 of the Wisdom Ladder, integrated intelligence, seeing the whole, how everything connects, the right move for everything it touches, Smart Note, NayaNET
+- **about:** The Wisdom Ladder (the nineteen-rung story of the Wisdom Ladder) · rung +7 — Integrated Intelligence · the chapter's teaching: "See the whole — the right move is the one that is right for everything it touches, not just the piece in front of you." · connects to [+8] Wisdom in Action
+- **rung:** +7
+- **articleSection:** Wisdom
+- **datePublished:** 2026-12-11T20:30:00Z
+- **author:** NayaNET (Organization, https://nayanet.app/)
+- **publisher:** NayaNET (Organization, https://nayanet.app/)
+- **isPartOf:** NayaNET WebSite (https://nayanet.app/)
+- **url:** https://nayanet.app/hub#/smart-notes/ibsmartnote20261211sn5049integratedintelligence
