@@ -17817,12 +17817,12 @@ function wireLens(){
       try{ var opt=$('#rp-hubdd-panel [data-rp-box="personal"]'); if(opt) opt.click(); }catch(e){}
     });
   });
-  /* keep the lens honest: Activity lit while the Messenger face is on */
+  /* keep the lens honest: exactly one lit — Activity while the Messenger
+     face is on, Personal while Mail is on (the Hub's own code in the page
+     also marks lens tabs; this invariant out-ranks it every tick) */
   setInterval(function(){ var f=dmFace(); if(!f) return; var on=f.classList.contains('on');
     tabs.forEach(function(t){ var tx=(t.textContent||'').toUpperCase();
-      if(/ACTIVITY/.test(tx)) t.classList.toggle('active', on);
-      if(/PERSONAL/.test(tx) && on) t.classList.remove('active');
-      if(/PERSONAL/.test(tx) && !on && !tabs.some(function(x){ return x.classList.contains('active'); })) t.classList.add('active'); });
+      t.classList.toggle('active', (on && /ACTIVITY/.test(tx)) || (!on && /PERSONAL/.test(tx))); });
   }, 1500);
 }
 function wireSearch(){
