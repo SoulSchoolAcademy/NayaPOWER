@@ -50,3 +50,77 @@ The lesson: how a place begins is how it will be trusted. Give first, and everyt
 
 ## Where It Stands Today
 **THE GIFT CHAIN IS LIVE AND PROVEN — 9/10 at the Diamond bar (independent checker, 2026-12-11).** A citizen who joins now receives the gift mail in their Smart Mail within seconds — "Welcome to NayaNET — here's your gift of wisdom" — with the Story of the Wisdom Ladder waiting at its link; the Hub's MAIL notification lights for them; the book opens; and the Wisdom Score stands ready in its staged home, its report now downloading as a real PDF in the numbered format. The one step that remains is Shawn's ear: the assessment goes fully live when he has heard its questions and approved them. Still to build: the Gift World's automatic membership, the gift's star in the inbox, the WISDOM-tab landing, and the Academy series remap. Full record: `project-intelligence/SECTION-01-WELCOME-CHAIN-REPORT.md`.
+
+---
+
+## Machine Note
+
+```json
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "The Welcome: Your Gift of Wisdom",
+  "description": "The Welcome is the front door of NayaNET, and it opens with a gift, not a sales pitch. A new citizen arrives, receives the Gift of Wisdom, and is carried — step by step, present by present — into their own world inside the network.",
+  "datePublished": "2026-12-12T19:34:19Z",
+  "articleSection": "NayaNET Library",
+  "keywords": "NayaNET Welcome, Gift of Wisdom, new citizen onboarding, front door of NayaNET, Wisdom Ladder book gift",
+  "topics": [
+    "Welcome",
+    "Onboarding",
+    "Gift of Wisdom"
+  ],
+  "about": [
+    {
+      "@type": "Thing",
+      "name": "The Welcome: Your Gift of Wisdom"
+    },
+    {
+      "@type": "WebSite",
+      "name": "NayaNET",
+      "url": "https://nayanet.app/"
+    }
+  ],
+  "mentions": [
+    {
+      "@type": "Thing",
+      "name": "The Portal"
+    },
+    {
+      "@type": "Thing",
+      "name": "About"
+    },
+    {
+      "@type": "Thing",
+      "name": "Smart Mail"
+    },
+    {
+      "@type": "Thing",
+      "name": "Settings"
+    }
+  ],
+  "author": {
+    "@type": "Organization",
+    "name": "NayaNET",
+    "url": "https://nayanet.app/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "NayaNET",
+    "url": "https://nayanet.app/"
+  },
+  "isPartOf": [
+    {
+      "@type": "CollectionPage",
+      "name": "NayaNET Library",
+      "url": "https://nayanet.app/hub"
+    },
+    {
+      "@type": "WebSite",
+      "name": "NayaNET",
+      "url": "https://nayanet.app/"
+    }
+  ],
+  "url": "https://nayanet.app/hub#/smart-notes/ibsmartnote20261212sn5059welcome",
+  "sameAs": "https://github.com/SoulSchoolAcademy/NayaPOWER/blob/main/BRAIN/05-MEMORY/SMART-NOTES/2026/12/12/NAYANET-LIBRARY/SN-5059/IB-SMART-NOTE-20261212-sn5059-welcome.md"
+}
+```
