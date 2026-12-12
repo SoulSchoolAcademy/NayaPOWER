@@ -55,3 +55,18 @@ Find the problem that has visited you three times. Write down the lesson it carr
 ## What's In It For You
 
 You gain a name for where you are standing, and a story that has already walked from there to the top. The chapter's wisdom — The pattern is not the mistake; refusing to learn is — the same lesson returns until it is learned. — becomes a sentence you can carry into the exact moment it describes. And because this note stands in the feed beside all nineteen chapters, your next rung is never a search away: it is the next note, one click, in the same story.
+
+## Machine Note
+
+- **@type:** Article
+- **headline:** The Destructive Pattern
+- **description:** Life keeps offering us lessons disguised as problems. Until we learn what they came to teach us, tomorrow can become another version of yesterday. That is the chapter…
+- **keywords:** Wisdom Ladder, The Destructive Pattern, rung −5 of the Wisdom Ladder, destructive pattern, refusing to learn, the same lesson returns, repeating problems, learn the lesson the problem carries, Smart Note, NayaNET
+- **about:** The Wisdom Ladder (the nineteen-rung story of the Wisdom Ladder) · rung −5 — The Destructive Pattern · the chapter's teaching: "The pattern is not the mistake; refusing to learn is — the same lesson returns until it is learned." · connects to [−4] Taking Value
+- **rung:** −5
+- **articleSection:** Wisdom
+- **datePublished:** 2026-12-11T20:30:00Z
+- **author:** NayaNET (Organization, https://nayanet.app/)
+- **publisher:** NayaNET (Organization, https://nayanet.app/)
+- **isPartOf:** NayaNET WebSite (https://nayanet.app/)
+- **url:** https://nayanet.app/hub#/smart-notes/ibsmartnote20261211sn5037thedestructivepattern
