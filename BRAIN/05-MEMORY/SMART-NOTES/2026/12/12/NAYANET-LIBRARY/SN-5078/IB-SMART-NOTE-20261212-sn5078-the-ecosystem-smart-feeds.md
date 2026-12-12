@@ -50,3 +50,86 @@ The lesson: the Hub is home. Learn to switch hubs and read their feeds, and the 
 
 ## Where It Stands Today
 **DOCUMENTS A WORKING THING TODAY** — the Hub is live, and today's deploy landed on it: the nine-hub switcher and the corrected destinations are the served page, and its score stands at 48/100. Named honestly: points do not rank the feed yet, and three cover items from Shawn's own eye — real icons on mobile, the initial medallion, the flashing menu — are in cure on this lane.
+
+---
+
+## Machine Note
+
+```json
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "The Ecosystem / Smart Feeds",
+  "description": "The Hub is the living centre of NayaNET: one home that switches whole — Wisdom, Personal, Business, your own World, News, YouTube, Video, Image, Music and Podcasts — and switching changes everything: the cover, the people at your side, the skills, the about, the settings. Each hub has its feed, and every feed fills and organizes itself.",
+  "datePublished": "2026-12-12T19:36:37Z",
+  "articleSection": "NayaNET Library",
+  "keywords": "The Hub, NayaNET ecosystem, Smart Feeds, nine hubs, Wisdom Personal Business World News feeds",
+  "topics": [
+    "The Hub",
+    "Ecosystem",
+    "Smart Feeds",
+    "Home"
+  ],
+  "about": [
+    {
+      "@type": "Thing",
+      "name": "The Ecosystem / Smart Feeds"
+    },
+    {
+      "@type": "WebSite",
+      "name": "NayaNET",
+      "url": "https://nayanet.app/"
+    }
+  ],
+  "mentions": [
+    {
+      "@type": "Thing",
+      "name": "Smart Covers"
+    },
+    {
+      "@type": "Thing",
+      "name": "Smart Mail"
+    },
+    {
+      "@type": "Thing",
+      "name": "Smart Notes — Knowledge That Organizes Itself"
+    },
+    {
+      "@type": "Thing",
+      "name": "Create a World"
+    },
+    {
+      "@type": "Thing",
+      "name": "Smart Tabs / The Auto Organizer"
+    },
+    {
+      "@type": "Thing",
+      "name": "Connections"
+    }
+  ],
+  "author": {
+    "@type": "Organization",
+    "name": "NayaNET",
+    "url": "https://nayanet.app/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "NayaNET",
+    "url": "https://nayanet.app/"
+  },
+  "isPartOf": [
+    {
+      "@type": "CollectionPage",
+      "name": "NayaNET Library",
+      "url": "https://nayanet.app/hub"
+    },
+    {
+      "@type": "WebSite",
+      "name": "NayaNET",
+      "url": "https://nayanet.app/"
+    }
+  ],
+  "url": "https://nayanet.app/hub#/smart-notes/ibsmartnote20261212sn5078theecosystemsmartfeeds",
+  "sameAs": "https://github.com/SoulSchoolAcademy/NayaPOWER/blob/main/BRAIN/05-MEMORY/SMART-NOTES/2026/12/12/NAYANET-LIBRARY/SN-5078/IB-SMART-NOTE-20261212-sn5078-the-ecosystem-smart-feeds.md"
+}
+```
