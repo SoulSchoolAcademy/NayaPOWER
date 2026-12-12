@@ -50,3 +50,85 @@ The lesson: the team serving you learns in public. When you want to know how thi
 
 ## Where It Stands Today
 **QUEUED BEHIND THIS SECTION'S COMPLETION** — the practice works: the notes are written and filed daily. But honesty requires the second half: the Top 25 artefact's live seating is disproven on the record — a generic demo serves at its seat today, and its address is not even carried in the board's record. Seating the real artefact and proving it by fetch is this section's open work.
+
+---
+
+## Machine Note
+
+```json
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Naya Notes",
+  "description": "Naya Notes are the notes the Nayas themselves file into the network: the distilled lessons of the work, the standing rulings, and the Top 25 — the living shelf where the most important notes stand where every citizen can reach them.",
+  "datePublished": "2026-12-12T19:35:42Z",
+  "articleSection": "NayaNET Library",
+  "keywords": "Naya Notes, notes filed by Nayas, Top 25, Daily Five, distilled lessons",
+  "topics": [
+    "Naya Notes",
+    "Distillation",
+    "Wisdom"
+  ],
+  "about": [
+    {
+      "@type": "Thing",
+      "name": "Naya Notes"
+    },
+    {
+      "@type": "WebSite",
+      "name": "NayaNET",
+      "url": "https://nayanet.app/"
+    }
+  ],
+  "mentions": [
+    {
+      "@type": "Thing",
+      "name": "Smart Notes — Knowledge That Organizes Itself"
+    },
+    {
+      "@type": "Thing",
+      "name": "Smart Blocks"
+    },
+    {
+      "@type": "Thing",
+      "name": "Smart Tabs / The Auto Organizer"
+    },
+    {
+      "@type": "Thing",
+      "name": "The Ecosystem / Smart Feeds"
+    },
+    {
+      "@type": "Thing",
+      "name": "Intel Today"
+    },
+    {
+      "@type": "Thing",
+      "name": "Your Reports"
+    }
+  ],
+  "author": {
+    "@type": "Organization",
+    "name": "NayaNET",
+    "url": "https://nayanet.app/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "NayaNET",
+    "url": "https://nayanet.app/"
+  },
+  "isPartOf": [
+    {
+      "@type": "CollectionPage",
+      "name": "NayaNET Library",
+      "url": "https://nayanet.app/hub"
+    },
+    {
+      "@type": "WebSite",
+      "name": "NayaNET",
+      "url": "https://nayanet.app/"
+    }
+  ],
+  "url": "https://nayanet.app/hub#/smart-notes/ibsmartnote20261212sn5070nayanotes",
+  "sameAs": "https://github.com/SoulSchoolAcademy/NayaPOWER/blob/main/BRAIN/05-MEMORY/SMART-NOTES/2026/12/12/NAYANET-LIBRARY/SN-5070/IB-SMART-NOTE-20261212-sn5070-naya-notes.md"
+}
+```
