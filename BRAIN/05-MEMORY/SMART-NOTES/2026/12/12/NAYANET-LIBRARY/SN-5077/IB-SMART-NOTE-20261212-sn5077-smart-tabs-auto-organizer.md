@@ -50,3 +50,77 @@ The lesson: you never dig here — you tap. Whatever arrives, the Auto Organizer
 
 ## Where It Stands Today
 **QUEUED BEHIND THIS SECTION'S COMPLETION** — the fixes are checker-passed, and one category is proven store-backed end to end: tap it, and thirty real boards render from the living store. Extending that behaviour to every tab is the open build, and the six category names and their order wait on Shawn's ruling — the maker refused to invent them, and that refusal stands.
+
+---
+
+## Machine Note
+
+```json
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Smart Tabs / The Auto Organizer",
+  "description": "Smart Tabs are the Auto Organizer: one strip of tabs that sorts everything beneath it into Smart Categories. Tap a tab, see that kind of thing — in the feed, in your mail, in your notes. Same strip, same behaviour, everywhere it stands.",
+  "datePublished": "2026-12-12T19:36:32Z",
+  "articleSection": "NayaNET Library",
+  "keywords": "Smart Tabs, Auto Organizer, Smart Categories, sorting the feed, organizing notes mail and content",
+  "topics": [
+    "Auto Organizer",
+    "Smart Tabs",
+    "Sorting"
+  ],
+  "about": [
+    {
+      "@type": "Thing",
+      "name": "Smart Tabs / The Auto Organizer"
+    },
+    {
+      "@type": "WebSite",
+      "name": "NayaNET",
+      "url": "https://nayanet.app/"
+    }
+  ],
+  "mentions": [
+    {
+      "@type": "Thing",
+      "name": "Smart Mail"
+    },
+    {
+      "@type": "Thing",
+      "name": "Smart Notes — Knowledge That Organizes Itself"
+    },
+    {
+      "@type": "Thing",
+      "name": "Create a Note"
+    },
+    {
+      "@type": "Thing",
+      "name": "The Ecosystem / Smart Feeds"
+    }
+  ],
+  "author": {
+    "@type": "Organization",
+    "name": "NayaNET",
+    "url": "https://nayanet.app/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "NayaNET",
+    "url": "https://nayanet.app/"
+  },
+  "isPartOf": [
+    {
+      "@type": "CollectionPage",
+      "name": "NayaNET Library",
+      "url": "https://nayanet.app/hub"
+    },
+    {
+      "@type": "WebSite",
+      "name": "NayaNET",
+      "url": "https://nayanet.app/"
+    }
+  ],
+  "url": "https://nayanet.app/hub#/smart-notes/ibsmartnote20261212sn5077smarttabsautoorganizer",
+  "sameAs": "https://github.com/SoulSchoolAcademy/NayaPOWER/blob/main/BRAIN/05-MEMORY/SMART-NOTES/2026/12/12/NAYANET-LIBRARY/SN-5077/IB-SMART-NOTE-20261212-sn5077-smart-tabs-auto-organizer.md"
+}
+```
