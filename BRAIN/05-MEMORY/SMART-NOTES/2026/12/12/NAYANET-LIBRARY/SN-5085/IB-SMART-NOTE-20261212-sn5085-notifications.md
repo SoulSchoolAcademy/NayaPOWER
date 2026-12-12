@@ -50,3 +50,84 @@ The lesson: you never have to patrol this network. Turn your attention to your l
 
 ## Where It Stands Today
 **QUEUED BEHIND THIS SECTION'S COMPLETION** — the lowest scored section on the board at 8/30, and the reason is plain: the live button still routes to the old mail instead of opening the citizen's notifications, and the panel itself has never been scored. This note waits for the cure it names: route the button to the real mail line, score the panel, prove the tap.
+
+---
+
+## Machine Note
+
+```json
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Notifications",
+  "description": "Notifications is the network's way of reaching a citizen when something that matters to them happens: a message, a connection, an event in their worlds. One button, standing on the shared bar of every page, opening a panel that tells them — plainly — what needs their eyes.",
+  "datePublished": "2026-12-12T19:37:39Z",
+  "articleSection": "NayaNET Library",
+  "keywords": "Notifications, notification button, notification panel, network alerts",
+  "topics": [
+    "Notifications",
+    "The Bell"
+  ],
+  "about": [
+    {
+      "@type": "Thing",
+      "name": "Notifications"
+    },
+    {
+      "@type": "WebSite",
+      "name": "NayaNET",
+      "url": "https://nayanet.app/"
+    }
+  ],
+  "mentions": [
+    {
+      "@type": "Thing",
+      "name": "Smart Mail"
+    },
+    {
+      "@type": "Thing",
+      "name": "The Smart Calendar"
+    },
+    {
+      "@type": "Thing",
+      "name": "Create a World"
+    },
+    {
+      "@type": "Thing",
+      "name": "The Ecosystem / Smart Feeds"
+    },
+    {
+      "@type": "Thing",
+      "name": "Connections"
+    },
+    {
+      "@type": "Thing",
+      "name": "The Dashboard: Points and Stats"
+    }
+  ],
+  "author": {
+    "@type": "Organization",
+    "name": "NayaNET",
+    "url": "https://nayanet.app/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "NayaNET",
+    "url": "https://nayanet.app/"
+  },
+  "isPartOf": [
+    {
+      "@type": "CollectionPage",
+      "name": "NayaNET Library",
+      "url": "https://nayanet.app/hub"
+    },
+    {
+      "@type": "WebSite",
+      "name": "NayaNET",
+      "url": "https://nayanet.app/"
+    }
+  ],
+  "url": "https://nayanet.app/hub#/smart-notes/ibsmartnote20261212sn5085notifications",
+  "sameAs": "https://github.com/SoulSchoolAcademy/NayaPOWER/blob/main/BRAIN/05-MEMORY/SMART-NOTES/2026/12/12/NAYANET-LIBRARY/SN-5085/IB-SMART-NOTE-20261212-sn5085-notifications.md"
+}
+```
