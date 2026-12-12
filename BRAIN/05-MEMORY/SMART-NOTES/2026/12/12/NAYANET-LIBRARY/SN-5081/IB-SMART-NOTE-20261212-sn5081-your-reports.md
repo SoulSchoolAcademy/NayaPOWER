@@ -50,3 +50,69 @@ The lesson: your days here are kept. Sixty days of reports stand on the record t
 
 ## Where It Stands Today
 **QUEUED BEHIND THIS SECTION'S COMPLETION** — the data seam underneath this room is cured and proven (sixty report days render), but the room itself was rejected by Shawn's eye and has been rebuilt from the old page on the family standard. His rejection stands until he lifts it on the rebuilt room — so this note waits, honestly, for that eye.
+
+---
+
+## Machine Note
+
+```json
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Your Reports",
+  "description": "Your Reports is the room of record: the Daily Intelligence Reports and the citizen's own reports, day after day — sixty days of them standing on the record today — each one openable, readable, and rendered from the same seam that feeds Intel Today.",
+  "datePublished": "2026-12-12T19:37:01Z",
+  "articleSection": "NayaNET Library",
+  "keywords": "Your Reports, Daily Intelligence Reports, room of record, citizen reports",
+  "topics": [
+    "Your Reports",
+    "Daily Intelligence",
+    "The Record"
+  ],
+  "about": [
+    {
+      "@type": "Thing",
+      "name": "Your Reports"
+    },
+    {
+      "@type": "WebSite",
+      "name": "NayaNET",
+      "url": "https://nayanet.app/"
+    }
+  ],
+  "mentions": [
+    {
+      "@type": "Thing",
+      "name": "Smart Notes — Knowledge That Organizes Itself"
+    },
+    {
+      "@type": "Thing",
+      "name": "Intel Today"
+    }
+  ],
+  "author": {
+    "@type": "Organization",
+    "name": "NayaNET",
+    "url": "https://nayanet.app/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "NayaNET",
+    "url": "https://nayanet.app/"
+  },
+  "isPartOf": [
+    {
+      "@type": "CollectionPage",
+      "name": "NayaNET Library",
+      "url": "https://nayanet.app/hub"
+    },
+    {
+      "@type": "WebSite",
+      "name": "NayaNET",
+      "url": "https://nayanet.app/"
+    }
+  ],
+  "url": "https://nayanet.app/hub#/smart-notes/ibsmartnote20261212sn5081yourreports",
+  "sameAs": "https://github.com/SoulSchoolAcademy/NayaPOWER/blob/main/BRAIN/05-MEMORY/SMART-NOTES/2026/12/12/NAYANET-LIBRARY/SN-5081/IB-SMART-NOTE-20261212-sn5081-your-reports.md"
+}
+```
