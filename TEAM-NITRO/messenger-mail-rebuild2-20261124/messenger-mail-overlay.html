@@ -2,6 +2,22 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Smart Mail — NayaNET</title>
+<meta name="description" content="Smart Mail is mail the intelligent way: your messages arrive as clear, beautiful boards, organized for you — private by design, and never read by anyone but you.">
+<meta name="keywords" content="smart mail, private email, NayaNET mail, messenger">
+<link rel="canonical" href="https://mail.nayanet.app/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NayaNET">
+<meta property="og:title" content="Smart Mail — NayaNET">
+<meta property="og:description" content="Smart Mail is mail the intelligent way: your messages arrive as clear, beautiful boards, organized for you — private by design, and never read by anyone but you.">
+<meta property="og:url" content="https://mail.nayanet.app/">
+<meta property="og:image" content="https://nayanet.app/images/intel-today-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Smart Mail — NayaNET">
+<meta name="twitter:description" content="Smart Mail is mail the intelligent way: your messages arrive as clear, beautiful boards, organized for you — private by design, and never read by anyone but you.">
+<meta name="twitter:image" content="https://nayanet.app/images/intel-today-cover.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"NayaNET","url":"https://nayanet.app/"},{"@type":"WebSite","name":"NayaNET","url":"https://nayanet.app/"},{"@type":"WebApplication","name":"Smart Mail — NayaNET","description":"Smart Mail is mail the intelligent way: your messages arrive as clear, beautiful boards, organized for you — private by design, and never read by anyone but you.","url":"https://mail.nayanet.app/","keywords":"smart mail, private email, NayaNET mail, messenger","isPartOf":{"@type":"WebSite","name":"NayaNET","url":"https://nayanet.app/"}}]}</script>
+<noscript><p>Smart Mail — NayaNET. Smart Mail is mail the intelligent way: your messages arrive as clear, beautiful boards, organized for you — private by design, and never read by anyone but you.</p></noscript>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&display=swap" rel="stylesheet">
 <style id="lc-harvest">.btnset{
   color-scheme: dark;
@@ -3758,7 +3774,7 @@ function renderStores(){
   if(window.__lcSeatRealPostRows) window.__lcSeatRealPostRows(store.posts);
   var pl=document.getElementById('post-list'); wireOrbs(pl); wireCards(pl);
   var pintro=document.querySelector('#face-post .lc-empty'); if(pintro) pintro.style.display = store.posts.length? 'none' : '';
-  rb('note-list', store.notes, 'No Manual Notes yet.', function(m){ return '<div class="lc-readback"><h3>Manual Note · filed under '+m.cat+'</h3>'+((m.img||m.vid)? mediaHTML(m.vid?'video':'image', m.vid||m.img, m.ratio||'16:9') : '')+blocksHTML(m)+'<p class="meta">Smart Vault · Friday, December 4</p></div>'; });
+  rb('note-list', store.notes, 'No Manual Notes yet.', function(m){ return '<div class="lc-readback"><h3>Manual Note · filed under '+m.cat+'</h3>'+((m.img||m.vid)? mediaHTML(m.vid?'video':'image', m.vid||m.img, m.ratio||'16:9') : '')+blocksHTML(m)+'<p class="meta">On this device · Friday, December 4</p></div>'; });
   renderMailView(); renderRailCounts();
 }
 renderStores();
@@ -4608,7 +4624,7 @@ document.querySelector('.lc-add-card').addEventListener('click', function(e){
   if(pact.indexOf('mt-')===0){ var act=pact.slice(3); var tb=ctx.el ? ctx.el.querySelector('button[data-act="'+act+'"]') : null; closePanel(); if(tb) tb.click(); return; }
   /* SAVE TO */
   if(pact==='v-block'){ if(ctx.kind==='mail' && ctx.el){ var sv=ctx.el.querySelector('button[data-act="save"], button[data-act="savechapter"]'); if(sv) sv.click(); panelStatus('Saved ✓ — the block is kept.'); } else { saveBlockNow(null); panelStatus('Saved ✓ — this block is kept.'); } return; }
-  if(pact==='v-vault'){ vaultPush(ctx.kind, ctxTexts(ctx)); panelStatus('Saved to your Vault ✓ — locked in, only yours.'); return; }
+  if(pact==='v-vault'){ vaultPush(ctx.kind, ctxTexts(ctx)); panelStatus('Saved on this device ✓ — kept in this browser, on this device only.'); return; }
   if(pact==='v-post'){ postPush(ctxTexts(ctx)); panelStatus('Saved as a Post ✓ — it stands in your posts.'); return; }
   if(pact==='v-send'){ closePanel(); if(ctx.kind==='mail'){ var msb=document.getElementById('mailSendBtn'); if(msb) msb.click(); } else if(dest==='dm'){ doSend(); } else { sendBtn.click(); } return; }
 });
@@ -5364,7 +5380,7 @@ window.BoardActions = (() => {
     const choices = [
       ['Pin to Personal feed', 'feed:personal', '#0f52ba'],
       ['Pin to Collective feed', 'feed:collective', '#d4a017'],
-      ['Save to vault', 'vault', '#8e24aa'],
+      ['Save on this device', 'vault', '#8e24aa'],
       ['Save to a list', 'list', '#0f52ba']
     ];
     choices.forEach(function (c) {
@@ -10913,7 +10929,7 @@ rule (0-2-0) outranked .r51-door's absolute seat (0-1-0) and dropped the door to
       var dest = e.target.getAttribute('data-dest');
       if (dest) { state.sendTo = dest; root.querySelectorAll('.mail-dest').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-dest') === dest); }); autosave(); return; }
       var kind = e.target.getAttribute('data-savekind');
-      if (kind) { var s = buildSaved(kind); window.__mailSaved = s; if (window.__lcMailConvert) window.__lcMailConvert(s); var landed = kind === 'post' ? ' It stands in your posts now, with its social row.' : (kind === 'note' ? ' It stands in your notes now, filed under Mail.' : (kind === 'vault' ? ' It is locked in your Vault.' : '')); confirm('Saved as ' + kind + '.' + landed + (landed ? '' : '')); }
+      if (kind) { var s = buildSaved(kind); window.__mailSaved = s; if (window.__lcMailConvert) window.__lcMailConvert(s); var landed = kind === 'post' ? ' It stands in your posts now, with its social row.' : (kind === 'note' ? ' It stands in your notes now, filed under Mail.' : (kind === 'vault' ? ' It is kept on this device, in this browser.' : '')); confirm('Saved as ' + (kind === 'vault' ? 'on this device' : kind) + '.' + landed + (landed ? '' : '')); }
     });
     document.getElementById('mailSendBtn').addEventListener('click', function () {
       var s = buildSaved('send');
@@ -11081,7 +11097,7 @@ function render(){
 var PLATS=[['youtube','YouTube'],['shorts','YouTube Shorts'],['instagram','Instagram'],['facebook','Facebook'],['tiktok','TikTok'],['vimeo','Vimeo']];
 function frameHTML(c){
   var chips=PLATS.map(function(p){ return '<button type="button" class="ua-chip'+(c.platform===p[0]?' on':'')+'" data-plat="'+p[0]+'">'+p[1]+'</button>'; }).join('');
-  var dests=[['list','Save to a List'],['vault','Save to your Vault'],['project','Save to a Project']].map(function(d){ return '<button type="button" class="ua-pill'+(model.dest===d[0]?' on':'')+'" data-dest="'+d[0]+'">'+d[1]+'</button>'; }).join('');
+  var dests=[['list','Save to a List'],['vault','Save on this device'],['project','Save to a Project']].map(function(d){ return '<button type="button" class="ua-pill'+(model.dest===d[0]?' on':'')+'" data-dest="'+d[0]+'">'+d[1]+'</button>'; }).join('');
   return '<div class="ua-actions">'
     +'<button type="button" class="ua-act" data-act="text">'+ICO_T+'<span>Text board</span></button>'
     +'<button type="button" class="ua-act" data-act="image">'+ICO_I+'<span>Add image</span></button>'
@@ -11115,7 +11131,7 @@ document.addEventListener('click', function(e){
   if(a==='image'){ panel(cell2,'<div class="ua-rowflex"><button type="button" class="ua-up">Upload an image</button><span class="ua-small">It goes to your Smart Box first.</span></div><div class="ua-small" style="margin:10px 0 6px">…or pick one you already have:</div><div class="ua-lib">'+LIB.map(function(s){ return '<img src="'+s+'" alt="From your library" />'; }).join('')+'</div><div style="margin-top:10px"><input class="ua-in ua-imgurl" type="text" placeholder="or paste an image link" /></div><input type="file" class="ua-file" accept="image/*" hidden />'); fr._mode='image'; }
   if(a==='video'){ panel(cell2,'<div class="ua-chips">'+PLATS.map(function(p){ return '<button type="button" class="ua-chip'+((fr._plat||'youtube')===p[0]?' on':'')+'" data-plat="'+p[0]+'">'+p[1]+'</button>'; }).join('')+'</div><div class="ua-rowflex"><input class="ua-in ua-vidurl" type="text" style="flex:1;min-width:200px" placeholder="Paste the link here" value="'+esc(c.url||'')+'" /><button type="button" class="ua-seat">Seat the video</button></div>'); fr._mode='video'; }
   if(a==='save'){
-    try{ localStorage.setItem('ua-home-'+model.dest, JSON.stringify({when:Date.now(), model:model})); var back=JSON.parse(localStorage.getItem('ua-home-'+model.dest)||'null'); say(cell2, back ? 'Kept in your '+(model.dest==='vault'?'Vault':model.dest==='list'?'List':'Project')+' — read back and confirmed. Your changes were already autosaved.' : 'Kept.'); }
+    try{ localStorage.setItem('ua-home-'+model.dest, JSON.stringify({when:Date.now(), model:model})); var back=JSON.parse(localStorage.getItem('ua-home-'+model.dest)||'null'); say(cell2, back ? 'Kept in '+(model.dest==='vault'?'this device':model.dest==='list'?'your List':'your Project')+' — read back and confirmed. Your changes were already autosaved.' : 'Kept.'); }
     catch(err){ say(cell2,'Kept here on your page.'); }
   }
 });
@@ -22155,7 +22171,7 @@ function settle(){
   seatSaveChip();
   mockScrollCure();
   removals();
-  seatPagerow();
+  void 0;
   migrateSmcTray();
   attachTools();
   applyEdits();
@@ -25790,4 +25806,2006 @@ function settle28(){
 setInterval(settle28, 700);
 settle28();
 })();
+</script>
+
+<style id="l5-hub-css">
+/* Hub CSS for the transplanted families — extracted by selector from the served Hub (ee3cae39…), file order, deduped. 282 rules. */
+.rail-toggle {
+  width: 48px; height: 48px; flex: 0 0 48px; position: relative; z-index: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,.3);
+  background: #050607;
+  color: #fff;
+  cursor: pointer;
+  display: grid; place-items: center;
+  transition: all .25s cubic-bezier(.16,.84,.22,1);
+  box-shadow:
+    0 0 18px rgba(255,255,255,.12),
+    0 4px 12px rgba(0,0,0,.5),
+    0 8px 20px rgba(0,0,0,.55);
+}
+.rail-toggle svg { filter: drop-shadow(0 2px 2px rgba(0,0,0,.7)); /* 22:48Z: dark-only — the white glow in the middle is gone. The nested ::before clone rule below is pre-existing malformed CSS (out of scope); only the filter line is touched. */
+/* BLACK DIAMOND (§3): clone layer behind the hamburger circle — the
+   three-line hamburger is NOT replaced, only made premium: board black,
+   stacked layers, real shadow. Flagged for Shawn's eye. */
+.rail-toggle::before{content:'';position:absolute;inset:0;z-index:-1;border-radius:inherit;background:#050607;border:1px solid rgba(255,255,255,.25);transform:translate(1px,1px);box-shadow:0 6px 14px rgba(0,0,0,.5);}
+  width: 26px; height: 26px;
+  transition: transform .25s cubic-bezier(.16,.84,.22,1);
+  filter: drop-shadow(0 0 5px rgba(255,255,255,.5));
+}
+.rail-toggle:hover {
+  transform: translateY(-2px) scale(1.06);
+  border-color: rgba(142,36,170,.7);
+  box-shadow:
+    0 0 14px -2px rgba(142,36,170,.55), /* EYE-NOTES §3.2 edge-only */
+    0 4px 16px rgba(0,0,0,.5),
+    0 8px 20px rgba(0,0,0,.55);
+}
+.rail-toggle:hover svg {
+  filter: drop-shadow(0 0 6px rgba(255,255,255,.8));
+}
+.powercast-topbtn{
+  --pc-purple:#8e24aa;
+  position:relative;z-index:0;
+  display:inline-flex;align-items:center;gap:8px;
+  min-height:48px;padding:0 22px;margin-right:10px;
+  border-radius:999px;cursor:pointer;
+  border:1.5px solid #8e24aa; /* deep purple rim — the button's own color (§3.1); pearl lavender #a78bfa is not in the palette */
+  background:#050607; /* BLACK DIAMOND: flat board black */
+  color:#fff;font-weight:800;font-size:17px;letter-spacing:.08em;
+  font-family:inherit;text-decoration:none;white-space:nowrap;
+  box-shadow:inset 0 -2px 4px rgba(0,0,0,.5),
+    0 8px 24px rgba(0,0,0,.5),0 0 28px rgba(142,36,170,.65),0 0 48px rgba(142,36,170,.30);
+  transition:all .22s cubic-bezier(.16,.84,.22,1);
+  -webkit-tap-highlight-color:transparent;
+}
+.powercast-topbtn::before{
+  content:'';position:absolute;inset:0;z-index:-1;
+  border-radius:999px;
+  border:1.5px solid rgba(142,36,170,.55);
+  background:#050607;
+  transform:translate(1px,1px);
+  box-shadow:0 10px 22px rgba(0,0,0,.5);
+}
+.powercast-topbtn:hover,.powercast-topbtn:focus-visible{
+/* BLACK DIAMOND (D1): second clone — Powercasts sits as high as Ask/Life. */
+.powercast-topbtn::after{content:'';position:absolute;inset:0;z-index:-2;border-radius:999px;background:#050607;border:1.5px solid rgba(142,36,170,.35);transform:translate(2px,2px);box-shadow:0 14px 30px rgba(0,0,0,.55);}
+.powercast-topbtn svg{width:18px;height:18px;flex:none;}
+  border-color:var(--pc-purple);color:#fff;transform:translateY(-2px);
+  box-shadow:inset 0 -2px 6px rgba(0,0,0,.4),
+    0 0 14px -2px rgba(142,36,170,.85),0 8px 24px rgba(0,0,0,.5); /* EYE-NOTES §3.2 edge-only */
+}
+.powercast-topbtn:active{transform:translateY(0) scale(.97);}
+@media (max-width:560px){ .powercast-topbtn{padding:0 14px;font-size:17px;min-height:44px;margin-right:8px;} }
+@media (max-width: 760px) {
+  .eco-menu { right: 12px; left: 12px; min-width: 0; max-width: none; }
+  /* r55 item 15: Powercasts belongs in the feed row at phone width too — the display:none that hid it <=760px is removed. */
+  /* Mobile top bar: plain + left, two black obsidian buttons center, + right (v4, Shawn 20:26Z).
+     Feed + Life with Naya, compact so both fit between the + buttons at 390.
+     The single purple Primo rule below is superseded; its desktop display:none
+     rule stays as a dead rule (the class is gone). Higher-specificity selectors:
+     this block sits before later base/runtime styles. */
+  .top .top-title { display: none; }
+  .top { justify-content: space-between; }
+  .top .top-spacer { display: none; }
+  .top .hub-cta { gap: 8px; }
+  .top .hub-obsidian-btn { padding: 10px 14px; font-size: 17px; }
+  .top .rooms-plus {
+    border-radius: 50%;
+    border: 1.5px solid rgba(142,36,170,.8);
+    background: #050607;
+  }
+  /* Left + mirrors the right + exactly (Shawn 2026-10-20): hide the SVG icon,
+     show the same real + glyph */
+  .top .rooms-plus svg { display: none; }
+  .top .rooms-plus::after { content: '+'; font-size: 30px; font-weight: 200; color: #fff; line-height: 1; }
+  /* Right + mirrors the left + exactly (Shawn 2026-10-20): same dark circle, same real + glyph */
+  .top .eco-plus svg { display: none; }
+  .top .eco-plus::after { content: '+'; font-size: 30px; font-weight: 200; color: #fff; line-height: 1; }
+  .sh-hero .sh-benefits { grid-template-columns: 1fr; gap: 14px; }
+}
+.shell.rail-right-open .top{z-index:70;}
+.lens-tab .tab-jewel{display:inline-grid;place-items:center;position:relative;z-index:0;flex:none;width:27px;height:27px;font-size:17px;line-height:1;color:#fff;background:#050607;border:1.5px solid var(--jc,#8e24aa);border-radius:8px;box-shadow:inset 0 -3px 6px rgba(0,0,0,.6),0 5px 12px rgba(0,0,0,.55),0 8px 18px rgba(0,0,0,.55),0 0 16px -2px var(--jc,#8e24aa);text-shadow:0 0 9px var(--jc,#8e24aa),0 1px 2px rgba(0,0,0,.65);}
+.lens-tab .tab-jewel::before{content:'';position:absolute;inset:0;z-index:-1;border-radius:inherit;background:#050607;border:1.5px solid color-mix(in srgb, var(--jc, #8e24aa) 45%, transparent);transform:translate(1px,1px);box-shadow:0 6px 14px rgba(0,0,0,.5);}
+.main-show .hero.hero-folded ~ .searchWrap{padding-top:0;}
+.main-show .hero.hero-folded ~ .lens-tabs{padding-top:8px;}
+.top {
+  position: sticky; top: 0; z-index: 30;
+  display: flex; align-items: center; gap: 14px;
+  padding: 13px 28px;
+  background: color-mix(in srgb, #050507 84%, transparent);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line-soft);
+}
+.primo { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; font-weight: 800; font-size: 17px; letter-spacing: .08em; color: #F8F7FB; padding: 16px 32px; border-radius: 999px; border: 1.5px solid rgba(248,247,251,.9);
+  background: #050607; /* BLACK DIAMOND: flat board black */
+  box-shadow: inset 0 -8px 16px rgba(0,0,0,.8), 0 0 24px rgba(248,247,251,.45), 0 0 48px rgba(248,247,251,.15), 0 12px 32px rgba(0,0,0,.65), 0 18px 44px rgba(0,0,0,.65);
+  transition: transform .22s var(--ease), box-shadow .22s var(--ease); --glow: var(--soul, #8e24aa); position: relative; overflow: hidden; }
+.primo:hover { transform: translateY(-2px); border-color: var(--glow); box-shadow: inset 0 0 0 1.5px var(--glow), inset 0 -6px 14px rgba(0,0,0,.65), 0 0 14px -2px var(--glow), 0 14px 36px rgba(0,0,0,.65); /* EYE-NOTES §3.2 edge-only */ }
+.primo:active { transform: translateY(2px) scale(.96); box-shadow: inset 0 1px 0 rgba(255,255,255,.2), inset 0 -4px 8px rgba(0,0,0,.7), 0 0 8px -2px var(--glow), 0 6px 14px rgba(0,0,0,.6); }
+.lens-tab:active { transform: translateY(2px) scale(.96); }
+.rail-toggle:active { transform: scale(.96); }
+.rail-toggle:hover { border-color: #6d28d9; box-shadow: inset 0 2px 3px rgba(255,255,255,.28), inset 0 -4px 8px rgba(0,0,0,.7), 0 8px 18px rgba(0,0,0,.55), 0 0 14px -2px rgba(166,107,255,.55); transform: translateY(-2px); }
+.rail-toggle:hover svg { filter: drop-shadow(0 2px 2px rgba(0,0,0,.7)); }
+.rail-toggle:hover::after { border-color: color-mix(in srgb, #6d28d9 80%, transparent); }
+.primo.theme-purple { --glow: var(--purple); }
+.primo:disabled { opacity: .6; cursor: default; transform: none; }
+.primo.lwn-btn { display: none; }
+.hub-obsidian-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; font-weight: 800; font-size: 17px; letter-spacing: .06em; color: #fff; padding: 11px 20px; border-radius: 999px; border: 1.5px solid rgba(255,255,255,.9); background: #050607; box-shadow: inset 0 -2px 4px rgba(0,0,0,.5), 0 8px 24px rgba(0,0,0,.5); transition: transform .22s var(--ease), box-shadow .22s var(--ease), border-color .22s var(--ease); --glow: #8e24aa; white-space: nowrap; }
+.hub-obsidian-btn:hover { transform: translateY(-2px); border-color: var(--glow); box-shadow: inset 0 -6px 14px rgba(0,0,0,.65), 0 0 14px -2px var(--glow), 0 12px 32px rgba(0,0,0,.65); }
+.hub-obsidian-btn:active { transform: translateY(1px) scale(.985); }
+.searchWrap { padding: 22px 28px 0; }
+.searchRow {
+  display: flex; align-items: center; gap: 12px;
+  background: linear-gradient(135deg, #050508, #0a0a10 55%, #050508);
+  border: 1.5px solid rgba(142,36,170,.55);
+  border-radius: var(--radius-lg);
+  padding: 13px 18px;
+  box-shadow: inset 0 3px 10px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.22), inset 0 -8px 16px rgba(0,0,0,.65), 0 0 14px -2px rgba(142,36,170,.3), 0 14px 30px rgba(0,0,0,.6); /* 23:13Z amount law: the 48px haze is a restrained rim light now. */
+}
+.searchRow:focus-within {
+  border-color: #ffffff;
+  box-shadow: inset 0 3px 10px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.3), inset 0 -8px 16px rgba(0,0,0,.6), 0 0 34px rgba(255,255,255,.6), 0 0 70px rgba(255,255,255,.2), 0 16px 34px rgba(0,0,0,.65);
+}
+.search-ico { color: var(--muted); display: grid; place-items: center; }
+.search-ico svg { width: 20px; height: 20px; }
+.searchRow input {
+  flex: 1; min-width: 0; background: transparent; border: 0; outline: 0;
+  color: var(--ink); font-size: 17px; font-family: var(--font);
+}
+.searchRow input::placeholder { color: #fff; opacity: 1; }
+@media (max-width: 900px) {
+  .shell { display: block; }
+  .rail.left {
+    position: fixed; top: 0; left: 0; bottom: 0;
+    width: min(300px, 84vw); height: 100dvh;
+    transform: translateX(-106%);
+    transition: transform var(--dur-med) var(--ease);
+    z-index: 60;
+    box-shadow: var(--depth-deep);
+  }
+  .shell.drawer-open .rail.left { transform: none; opacity: 1; pointer-events: auto; }
+  .shell.drawer-open .rail-left-x { display: grid; }
+  .shell.drawer-open .drawer-backdrop { display: block; }
+  body.drawer-open { overflow: hidden; }
+  .rail-toggle { display: grid; }
+  .top { padding: 11px 14px; gap: 10px; }
+  .top-title b { font-size: 17px; }
+  .top-status { font-size: 17px; }
+  .top-status span:last-child { display: none; }
+  .searchWrap { padding: 16px 14px 0; }
+  .shell-lens { padding: 14px 14px 0; }
+  .room-outlet { padding: 0 14px; }
+  .hero h1 { font-size: 25px; }
+  .hero-sub { font-size: 19px; }
+  .room-head h2 { font-size: 25px; }
+}
+@media (min-width: 1700px) {
+  .top, .searchWrap, .shell-lens, .room-outlet { padding-left: 44px; padding-right: 44px; }
+}
+.lens-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 0;
+  padding: 26px 0 8px;
+}
+.lens-tabs{position:sticky;top:0;z-index:29;background:#050607;box-shadow:0 12px 24px rgba(0,0,0,.55)}
+.main-show .hero.hero-folded ~ .lens-tabs{top:0}
+@media (min-width:901px){.lens-tabs{top:0}.main-show .hero.hero-folded ~ .lens-tabs{top:0}}
+.lens-tab {
+  justify-content: center; text-align: center;
+  padding: 13px 10px; font-size: 17px; width: 100%;
+}
+.lens-tab b { letter-spacing: .08em; }
+.lens-tab.lens-collective { --glow: #d4a017; }
+.lens-tab.lens-personal { --glow: #0f52ba; }
+.lens-tab.lens-activity { --glow: #8e24aa; }
+.lens-tab.active {
+  border-color: var(--glow); color: #fff;
+  box-shadow: inset 0 -6px 14px rgba(0,0,0,.65), 0 0 36px color-mix(in srgb, var(--glow) 75%, transparent), 0 14px 36px rgba(0,0,0,.65);
+}
+.lens-tabs { grid-template-columns: repeat(3, 1fr) 52px; }
+.lens-tab .lens-words { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 0; }
+.lens-tab .lens-sub { display: block; font-size: 17px; font-weight: 400; letter-spacing: 0; line-height: 1.3; color: #fff; text-transform: none; }
+.lens-tab.lens-add { --glow: #8e24aa; padding: 0; font-size: 30px; line-height: 1; }
+.lens-tab.lens-add span { font-weight: 800; }
+@media (max-width: 640px) {
+  .lens-tabs { grid-template-columns: repeat(3, 1fr) 44px; }
+  .lens-tab { gap: 6px; flex-direction: column; }
+  .lens-tab .tab-jewel { width: 22px; height: 22px; font-size: 17px; }
+  /* v2: the jewel stacks ABOVE the label at phone width. The jewel + label
+     row measured 124px in a 116px button ("COLLECTIVE" clipped to
+     "COLLECTI" in the v1 render) — no row arrangement fits, so the jewel
+     goes on top and the label takes the full width (103px < 116px). */
+}
+.smart-tabs {
+  display: flex; align-items: center; gap: 10px;
+  overflow-x: auto; scrollbar-width: none;
+  margin: 20px 0 0; padding: 12px 12px 18px; scroll-padding: 0 12px; /* EYE (g): the -6px pull cut the first/last tab labels at both edges — the strip now sits inside its box. */
+  border-bottom: 1px solid var(--line);
+  -webkit-mask-image: linear-gradient(90deg, #000, #000 calc(100% - 28px), transparent);
+  mask-image: linear-gradient(90deg, #000, #000 calc(100% - 28px), transparent);
+}
+.smart-tabs::-webkit-scrollbar { display: none; }
+.smart-tabs { scroll-behavior: smooth; -webkit-overflow-scrolling: touch; }
+.smart-tab { animation: tabIn .4s ease-out backwards; }
+.smart-tab:nth-child(1) { animation-delay: .05s; }
+.smart-tab:nth-child(2) { animation-delay: .1s; }
+.smart-tab:nth-child(3) { animation-delay: .15s; }
+.smart-tab:nth-child(4) { animation-delay: .2s; }
+.smart-tab:nth-child(5) { animation-delay: .25s; }
+.smart-tab:nth-child(6) { animation-delay: .3s; }
+.smart-tab:nth-child(7) { animation-delay: .35s; }
+.smart-tab:nth-child(8) { animation-delay: .4s; }
+.smart-tab {
+  --tc: #8e24aa;
+  flex: 0 0 auto; display: inline-flex; align-items: center; gap: 10px;
+  padding: 12px 20px; border-radius: 999px; cursor: pointer; user-select: none;
+  border: 2px solid color-mix(in srgb, var(--tc) 68%, rgba(255,255,255,.35)); background: rgba(0,0,0,.55);
+  color: #fff; font-family: inherit; font-weight: 900; font-size: 17px; letter-spacing: .03em;
+  white-space: nowrap;
+  box-shadow: 0 0 18px color-mix(in srgb, var(--tc) 45%, transparent), inset 0 1px rgba(255,255,255,.18), inset 0 0 0 1px color-mix(in srgb, var(--tc) 30%, transparent);
+  transition: box-shadow .25s, border-color .2s, text-shadow .25s, transform .18s;
+}
+.smart-tab .sn-label { white-space: nowrap; }
+.smart-tab .sn-mark { font-size: 17px; line-height: 1; }
+.smart-tab:hover, .smart-tab:focus-visible {
+  border-color: var(--tc); outline: none; transform: translateY(-2px);
+  box-shadow: 0 0 22px -2px var(--tc), 0 0 0 2px var(--tc) inset;
+  text-shadow: 0 0 10px var(--tc);
+}
+.smart-tab.active {
+  border-color: var(--tc);
+  box-shadow: 0 0 22px color-mix(in srgb, var(--tc) 55%, transparent), inset 0 0 0 1.5px color-mix(in srgb, var(--tc) 80%, transparent), inset 0 1px rgba(255,255,255,.2);
+  text-shadow: 0 0 10px color-mix(in srgb, var(--tc) 90%, transparent);
+}
+.smart-tab.active:hover {
+  border-color: var(--tc);
+  box-shadow: 0 0 22px -2px var(--tc), 0 0 0 2px var(--tc) inset;
+  text-shadow: 0 0 10px var(--tc);
+}
+.smart-tab .sn-more {
+  /* FIX-5a 2026-11-17 (amendment 3): no dot-only buttons — the ⋯ is a real
+     icon-object: obsidian circle, rim + glow in the tab's own --tc. */
+  border: 1.5px solid color-mix(in srgb, var(--tc,#8e24aa) 70%, rgba(255,255,255,.3));
+  background: linear-gradient(135deg,#17171f,#050607); color: #fff; border-radius: 50%;
+  width: 28px; height: 28px; min-width: 28px; min-height: 28px; padding: 0; display: inline-grid; place-items: center;
+  cursor: pointer; font-size: 17px; line-height: 1; font-family: inherit;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.28), inset 0 -3px 6px rgba(0,0,0,.6), 0 4px 10px rgba(0,0,0,.5), 0 0 12px color-mix(in srgb, var(--tc,#8e24aa) 40%, transparent);
+  transition: border-color .2s, box-shadow .2s, transform .15s;
+}
+.smart-tab .sn-more:hover { background: linear-gradient(135deg,#1f1f2a,#08080d); border-color: color-mix(in srgb, var(--tc,#8e24aa) 90%, #fff); box-shadow: inset 0 1px 0 rgba(255,255,255,.35), inset 0 -3px 6px rgba(0,0,0,.6), 0 0 18px color-mix(in srgb, var(--tc,#8e24aa) 55%, transparent), 0 4px 10px rgba(0,0,0,.5); transform: translateY(-1px); }
+.smart-tab .sn-more { position: relative; }
+.smart-tab .sn-more::after { content: ''; position: absolute; inset: -9px -12px; }
+.smart-tab.add-tab {
+  border-style: dashed; color: var(--muted);
+  padding: 12px 18px;
+}
+.smart-tab.add-tab:hover {
+  color: #fff; border-color: #fff; box-shadow: none; text-shadow: none;
+  transform: translateY(-2px);
+}
+.tab-menu, .tab-pop {
+  position: fixed; z-index: 1000; display: none;
+  background: linear-gradient(135deg, #121827, #0e1424);
+  border: 1px solid rgba(255,255,255,.18); border-radius: 12px;
+  box-shadow: 0 18px 40px rgba(0,0,0,.5);
+}
+.tab-menu { min-width: 220px; }
+.tab-menu .mi {
+  padding: 10px 12px; border-bottom: 1px solid rgba(255,255,255,.08);
+  cursor: pointer; color: #fff; font-weight: 800; font-size: 17px;
+}
+.tab-menu .mi:last-child { border-bottom: none; }
+.tab-menu .mi:hover { background: #050607; box-shadow: inset 2px 0 0 var(--tc,#8e24aa), 0 0 12px -2px var(--tc,#8e24aa); }
+.tab-pop { min-width: 300px; padding: 14px; color: #fff; }
+.tab-pop h3 { margin: 0 0 10px; font-size: 17px; }
+.tab-pop .row { display: grid; gap: 6px; margin: 8px 0; }
+.tab-pop label { font-size: 17px; color: var(--muted); display: grid; gap: 4px; }
+.tab-pop input {
+  padding: 10px; border-radius: 10px; border: 1px solid rgba(255,255,255,.2);
+  background: #0a0f1a; color: #e6ecff; font-size: 17px;
+}
+.tab-pop .toggles { display: flex; gap: 8px; margin: 8px 0; flex-wrap: wrap; }
+.tab-pop .tgl {
+  display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px;
+  border-radius: 10px; border: 1px solid rgba(255,255,255,.22);
+  background: rgba(0,0,0,.45); cursor: pointer; color: #fff; font-weight: 800; font-size: 17px;
+}
+.tab-pop .tgl.on {
+  box-shadow: 0 0 0 2px rgba(255,255,255,.3) inset, 0 0 18px rgba(124,77,255,.25);
+}
+.tab-pop .ft { display: flex; gap: 8px; justify-content: flex-end; margin-top: 10px; }
+.tab-pop .btn {
+  display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px;
+  border-radius: 10px; border: 1px solid rgba(255,255,255,.25);
+  background: rgba(0,0,0,.55); color: #fff; cursor: pointer; font-weight: 800; font-size: 17px;
+  box-shadow: inset 0 -3px 6px rgba(0,0,0,.6), 0 4px 10px rgba(0,0,0,.5), 0 8px 18px rgba(0,0,0,.55);
+  transition: transform .18s var(--ease), border-color .18s, box-shadow .18s;
+}
+.tab-pop .btn:hover, .tab-pop .btn:focus-visible { border-color: #8e24aa; box-shadow: inset 0 -3px 6px rgba(0,0,0,.6), 0 0 16px rgba(142,36,170,.55), 0 8px 16px rgba(0,0,0,.5); transform: translateY(-1px); }
+.tab-pop .btn.primary { background: linear-gradient(135deg, #6d28d9, #8e24aa); border-color: transparent; box-shadow: inset 0 -3px 6px rgba(0,0,0,.45), 0 4px 10px rgba(0,0,0,.5), 0 8px 18px rgba(0,0,0,.55), 0 0 18px rgba(142,36,170,.45); }
+.tab-pop .btn.primary:hover, .tab-pop .btn.primary:focus-visible { box-shadow: inset 0 -3px 6px rgba(0,0,0,.45), 0 0 14px -2px rgba(142,36,170,.7), 0 10px 20px rgba(0,0,0,.55); /* EYE-NOTES §3.2 edge-only */ transform: translateY(-1px); }
+.tab-pop {
+  position: fixed; z-index: 80; min-width: 270px; max-width: 330px;
+  background: var(--bg-elev); border: 1px solid var(--line); border-radius: 14px;
+  box-shadow: 0 18px 48px #000000c0; padding: 14px;
+}
+@media (prefers-reduced-motion: reduce) {
+  /* FOLLOW-UP 12 (FAIL 1): the tile orb is NOT in this kill list - its breathe is the motion the eye measures. */
+  .star-rating button.on, .action[data-kind="love"].on .love-heart { animation: none !important; }
+  .notif-tile::after, .nav-btn .ico::after, .nav-sub .ico::after, .rail-toggle::after, .eco-bb-ico::after, .fc-plusitem .fc-pi-ico::after, .ib-card-orb::before { animation: none !important; }
+}
+.ib-stamp {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  margin-top: 8px; font-size: 17px; font-weight: 700; letter-spacing: .03em;
+  font-variant-numeric: tabular-nums;
+}
+.ib-stamp .live-dot { width: 7px; height: 7px; flex: 0 0 7px; }
+@media (prefers-reduced-motion: reduce) {
+  .ib-stamp .live-dot { animation: none; }
+}
+@media (max-width: 640px) {
+  .lens-tabs { gap: 8px; }
+  .lens-tab { padding: 11px 6px; font-size: 17px; }
+  .lens-tab b { font-size: 17px; }
+  .smart-tab { font-size: 17px; padding: 7px 13px; }
+  /* Tab editor = true centered modal on phones (Shawn 2026-10-20: it opened
+     off-center and unusable). !important beats the JS placeNear inline styles. */
+  .tab-pop {
+    min-width: 0; max-width: 360px; width: calc(100vw - 32px);
+    left: 50% !important; right: auto; top: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    z-index: 2000;
+  }
+  .tab-menu { z-index: 2000; }
+  .tab-pop input { font-size: 17px; /* no iOS zoom-jump on focus */ }
+  .intel-board { padding: 22px 18px 18px; border-radius: 20px; }
+  .ib-title { font-size: 25px; }
+  .ib-layer-body p { font-size: 17px; }
+}
+.handle-input::placeholder,.visionin::placeholder,.search-input::placeholder,
+.naya-palette-input::placeholder,.searchRow input::placeholder,
+.tn-search-row input::placeholder,.add-intel input::placeholder,
+.mw-cover-slot input[type=text]::placeholder,.nsb-searchfield input::placeholder,
+.sa-input::placeholder,.alias-field-input::placeholder,
+.naya-login-mount .input::placeholder,.naya-login-mount .input[data-hook="code"]::placeholder,
+#pcHubSearch .searchRow input::placeholder,.pc-rail-tools input::placeholder,
+#pcRailPop .pc-pop-label-input::placeholder,
+input::placeholder,textarea::placeholder{color:#fff!important;opacity:1!important}
+@media (max-width:640px){.lens-tabs{margin-left:0!important;margin-right:0!important}}
+@media (min-width:641px){ .top{top:82px!important;} .lens-tabs{top:157px!important;} }
+.top{top:0!important;}
+.lens-tabs{top:68px!important;}
+.main-show .hero.hero-folded ~ .lens-tabs{top:68px!important;}
+@media(min-width:641px){.lens-tabs{top:75px!important;}.main-show .hero.hero-folded ~ .lens-tabs{top:75px!important;}}
+.top .rail-toggle{flex:0 0 auto!important;margin:0 4px 0 0!important;}
+.lens-tabs .lens-tab.active{background:#050607!important;background-image:none!important;border-color:var(--glow)!important;box-shadow:0 0 36px color-mix(in srgb,var(--glow) 55%,transparent),0 14px 36px rgba(0,0,0,.65)!important;}
+.lens-tabs .lens-tab{flex:1 1 0!important;min-width:0!important;letter-spacing:0!important;padding-left:2px!important;padding-right:2px!important;}
+.lens-tabs .lens-tab .lens-words{letter-spacing:0!important;}
+.smart-tab{min-height:52px!important;padding:10px 18px!important;background:#050607!important;border:1.5px solid color-mix(in srgb,var(--tc,#8e24aa) 72%, #000)!important;box-shadow:0 12px 24px rgba(0,0,0,.62),0 0 18px color-mix(in srgb,var(--tc,#8e24aa) 42%, transparent),inset 0 1px 0 rgba(255,255,255,.38),inset 0 -6px 12px rgba(0,0,0,.55)!important;color:#fff!important;}
+.smart-tab .sn-label{color:#fff!important;}
+.smart-tab .sn-more{color:var(--tc,#8e24aa)!important;text-shadow:0 0 10px color-mix(in srgb,var(--tc,#8e24aa) 65%, transparent);}
+.smart-tab.active{background:#050607!important;box-shadow:0 14px 28px rgba(0,0,0,.7),0 0 30px color-mix(in srgb,var(--tc,#8e24aa) 60%, transparent),inset 0 1px 0 rgba(255,255,255,.42),inset 0 -6px 12px rgba(0,0,0,.55)!important;}
+.lens-tab{overflow:hidden!important;}
+.lens-tab::after{content:"";position:absolute;top:0;left:-90%;width:45%;height:100%;pointer-events:none;z-index:2;background:linear-gradient(100deg, transparent, rgba(255,255,255,.30), transparent);transform:skewX(-20deg);animation:r54shimmer 2.2s ease-in-out infinite;}
+.lens-tabs .lens-tab:nth-child(2)::after{animation-delay:.35s}
+.lens-tabs .lens-tab:nth-child(3)::after{animation-delay:.7s}
+.intel-board .ib-stamp{align-items:center!important;}
+.intel-board .ib-stamp .ib-stamp-date{color:#fff!important;text-shadow:0 0 14px rgba(255,255,255,.35),0 2px 0 rgba(0,0,0,.9)!important;}
+.intel-board .ib-stamp .ib-stamp-time{color:#2fe89a!important;text-shadow:0 0 10px rgba(31,191,143,.95),0 0 24px rgba(31,191,143,.55),0 2px 0 rgba(0,0,0,.9)!important;}
+@media (prefers-reduced-motion: reduce){
+ .intel-board .ib-blocktop::after,.r52-inner::after,.board-top-actions .action::after,.lens-tab::after{animation:none!important;display:none!important;}
+}
+.btnset .pill{--c:#fff; --cg:rgba(255,255,255,.45); display:inline-flex; align-items:center; justify-content:center; gap:10px; cursor:pointer; background:linear-gradient(180deg, #121218 0%, #0a0a0e 48%, #050607 100%); color:#fff; border:1.5px solid var(--c); border-radius:999px; padding:10px 24px; font-size:17px; letter-spacing:.06em; box-shadow:0 10px 20px rgba(0,0,0,.8),0 0 20px var(--cg), inset 0 1px 0 rgba(255,255,255,.30), inset 0 -8px 14px rgba(0,0,0,.55); transition:transform .25s ease,box-shadow .25s ease; text-shadow:0 2px 0 rgba(0,0,0,.85); text-decoration:none}
+.btnset .pill:hover,.btnset .pill:focus-visible{transform:translateY(-3px); outline:none; background:linear-gradient(180deg, #16161e 0%, #0c0c11 48%, #050607 100%); box-shadow:0 16px 26px rgba(0,0,0,.85),0 0 38px var(--cg),0 0 78px var(--cg), inset 0 1px 0 rgba(255,255,255,.34), inset 0 -8px 14px rgba(0,0,0,.55)}
+.btnset .pill:active{transform:scale(.97)}
+.btnset .pill.demo-on{box-shadow:0 16px 26px rgba(0,0,0,.85),0 0 44px var(--cg),0 0 88px var(--cg), inset 0 1px 0 color-mix(in srgb,var(--c) 80%, transparent), inset 0 -8px 14px rgba(0,0,0,.55)}
+.btnset .jewel{--jc:#d4a017; --jcg:rgba(237,169,0,.72); position:relative; flex:none; display:flex; align-items:center; justify-content:center; width:26px; height:26px; margin-top:1px; border-radius:50%; overflow:hidden; isolation:isolate; border:2.1px solid var(--jc); background:radial-gradient(circle at 38% 30%, color-mix(in srgb,var(--jc) 92%, #000 0%) 0%, color-mix(in srgb,var(--jc) 76%, #000 24%) 46%, color-mix(in srgb,var(--jc) 30%, #000 70%) 100%); box-shadow:0 6px 12px rgba(0,0,0,.72),0 2px 3px rgba(0,0,0,.5),0 0 0 1px color-mix(in srgb,var(--jc) 55%, transparent),0 0 16px var(--jcg); transition:transform .3s ease,box-shadow .3s ease}
+.btnset .jewel::before{content:""; position:absolute; inset:-22%; z-index:0; border-radius:50%; background:conic-gradient(from 210deg, color-mix(in srgb,var(--jc) 58%, #000 42%), #0a0812 30%, color-mix(in srgb,var(--jc) 82%, #000 18%) 52%, #0a0812 74%, color-mix(in srgb,var(--jc) 58%, #000 42%)); animation:jewel-flow 10s linear infinite}
+.btnset .jewel::after{content:""; position:absolute; inset:0; z-index:1; border-radius:50%; background:linear-gradient(135deg, color-mix(in srgb,var(--jc) 36%, transparent) 0%, transparent 48%), radial-gradient(circle at 72% 84%, rgba(0,0,0,.52) 0%, transparent 56%); box-shadow:inset -4px -5px 9px rgba(0,0,0,.68), inset 2px 3px 7px color-mix(in srgb,var(--jc) 42%, transparent)}
+.btnset .jewel svg{position:relative;z-index:2;width:58%;height:58%;display:block;margin:auto;filter:drop-shadow(0 1px 2px rgba(0,0,0,.8))}
+.btnset .jewel .jt{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;font-size:17px;font-weight:800;line-height:1;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.85)}
+.btnset .jwrap .jewel{display:flex}
+.btnset .jwrap.s36 .jewel{width:36px;height:36px}
+.btnset .jwrap.s42 .jewel{width:42px;height:42px}
+.btnset .jwrap.s84 .jewel{width:84px;height:84px;box-shadow:0 14px 26px rgba(0,0,0,.78),0 3px 6px rgba(0,0,0,.5),0 0 0 1px color-mix(in srgb,var(--jc) 55%, transparent),0 0 26px var(--jcg)}
+.btnset .feature-actions .pill.act{
+    position:relative;overflow:hidden;isolation:isolate;
+    box-shadow:0 14px 24px rgba(0,0,0,.85),0 0 22px var(--cg), inset 0 2px 0 rgba(255,255,255,.42), inset 0 -8px 14px rgba(0,0,0,.6);
+  }
+.btnset .feature-actions-row .pill.act{flex:1 1 0}
+.btnset .feature-actions .pill.act::after,
+  .btnset .primo.lens-tab::after{
+    content:"";position:absolute;top:0;left:-90%;width:45%;height:100%;pointer-events:none;z-index:2;
+    background:linear-gradient(100deg, transparent, rgba(255,255,255,.30), transparent);
+    transform:skewX(-20deg);animation:feat-shimmer 2.2s ease-in-out infinite;
+  }
+.btnset .feature-actions-row .pill.act:nth-child(1)::after{animation-delay:.35s}
+.btnset .feature-actions-row .pill.act:nth-child(2)::after{animation-delay:.7s}
+@media (max-width:640px){
+    .btnset .feature-actions>.pill.act{width:100%}
+}
+@media (prefers-reduced-motion: reduce){
+    .btnset .feature-actions .pill.act::after,.btnset .primo.lens-tab::after{animation:none;display:none}
+}
+.btnset .elevated-card .jewel{box-shadow:0 6px 12px rgba(0,0,0,.72),0 2px 3px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.45),0 0 14px rgba(255,255,255,.38)}
+.btnset .elevated-card:hover .jewel,.btnset .elevated-card.lit .jewel,.btnset .elevated-card .jewel:hover{
+    box-shadow:0 8px 14px rgba(0,0,0,.78),0 2px 3px rgba(0,0,0,.5),0 0 0 1px color-mix(in srgb,var(--jc) 55%, transparent),0 10px 22px -4px var(--jcg),0 0 22px var(--jcg);
+    transform:translateY(-2px);
+  }
+.btnset ul.pts li:hover .jewel{transform:translateY(-2px); box-shadow:0 9px 16px rgba(0,0,0,.78),0 2px 3px rgba(0,0,0,.5),0 0 0 1px color-mix(in srgb,var(--jc) 55%, transparent),0 0 26px var(--jcg),0 0 44px var(--jcg)}
+.btnset .pill.top{height:40px;padding-top:0;padding-bottom:0}
+.btnset .pill.burger{height:54px;width:54px;padding:0;display:inline-grid;place-items:center}
+.btnset .pill.burger .jewel{margin-top:0}
+.btnset .pill.burger .jwrap{display:grid;place-items:center}
+.btnset .pill.top .jewel{margin-top:0}
+.top .top-title { flex: 1; min-width: 0; text-align: center; }
+@media (max-width: 640px) { .top .top-title { display: none; } }
+.hub-obsidian-btn { position: relative; z-index: 0; box-shadow: inset 0 -2px 4px rgba(0,0,0,.5), 0 8px 24px rgba(0,0,0,.5), 0 0 28px color-mix(in srgb, var(--glow) 65%, transparent), 0 0 48px color-mix(in srgb, var(--glow) 30%, transparent); /* 23:18Z: halos must READ at 1919px */ }
+.hub-obsidian-btn::before {
+  content: ''; position: absolute; inset: 0; z-index: -1;
+  border-radius: 999px;
+  border: 1.5px solid color-mix(in srgb, var(--glow) 55%, transparent);
+  background: #050607;
+  transform: translate(1px, 1px);
+  box-shadow: 0 10px 22px rgba(0,0,0,.5);
+}
+.hub-obsidian-btn .hb-ico { display: inline-flex; color: var(--glow); }
+.hub-obsidian-btn .hb-ico svg { width: 18px; height: 18px; }
+.hub-obsidian-btn::after{content:'';position:absolute;inset:0;z-index:-2;border-radius:999px;background:#050607;border:1.5px solid color-mix(in srgb, var(--glow) 35%, transparent);transform:translate(2px,2px);box-shadow:0 14px 30px rgba(0,0,0,.55);}
+.hub-obsidian-btn .hb-ico{color:#fff;}
+.hub-obsidian-btn:hover .hb-ico,.hub-obsidian-btn:focus-visible .hb-ico{color:var(--glow);}
+.hub-obsidian-btn .hb-ico svg.jewel g{transform:translate(6px,6px) scale(.5);}
+@media (min-width:1024px){.hub-obsidian-btn{min-width:184px;}}
+.lens-tab:hover .tab-jewel{transform:translateY(-2px) scale(1.08);border-color:var(--jc,#8e24aa);box-shadow:inset 0 -3px 6px rgba(0,0,0,.6),0 5px 12px rgba(0,0,0,.55),0 8px 18px rgba(0,0,0,.55),0 0 22px color-mix(in srgb, var(--jc,#8e24aa) 75%, transparent);color:#fff;text-shadow:0 0 12px rgba(255,255,255,.9),0 0 9px var(--jc,#8e24aa);}
+.rail-toggle::after{content:'';position:absolute;inset:-6px;z-index:1;border-radius:inherit;pointer-events:none;border:1px solid color-mix(in srgb, #6d28d9 35%, transparent);background:conic-gradient(from 0deg,transparent 0deg,transparent 250deg,#6d28d9 300deg,rgba(255,255,255,.95) 330deg,transparent 360deg);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude;padding:2px;animation:orb-spin 120s linear infinite, naya-breathe 6s ease-in-out infinite alternate;}
+.lens-tab .tab-jewel::after{content:'';position:absolute;inset:-4px;z-index:1;border-radius:inherit;pointer-events:none;border:1px solid color-mix(in srgb, var(--jc,#6d28d9) 35%, transparent);background-image:radial-gradient(circle,#fff 0 1.5px,var(--jc,#6d28d9) 2px 3.5px,transparent 4.5px);background-size:9px 9px;background-repeat:no-repeat;background-position:50% 0;animation:naya-orbit-dot-ccw 132s linear infinite;}
+.top .eco-plus::after,.top .rooms-plus::after{display:grid;place-items:center;}
+.top .eco-plus:hover::after,.top .rooms-plus:hover::after{color:#fff;text-shadow:0 0 12px rgba(255,255,255,.9);}
+@media (max-width:640px){ .top{top:82px!important;} .lens-tabs{top:150px!important;} .main-show .hero.hero-folded ~ .lens-tabs{top:150px!important;} .notif-bar{left:14px!important;right:14px!important; /* r47-bottom: the bar measured 10px in from each edge while the feed grid is 14px — now it sits on the same grid. */} }
+.lens-tab .lens-sub{display:none!important;}
+.lens-tab.lens-info{flex:none;width:44px;padding:13px 0;font-size:19px;}
+.lens-tabs{grid-template-columns:repeat(3,1fr) 52px 44px!important;}
+@media (max-width:640px){.lens-tabs{grid-template-columns:repeat(3,minmax(0,1fr)) 40px 36px!important;gap:6px!important;}.lens-tab.lens-info{width:36px;}}
+@media (max-width:640px){
+  .lens-tabs{grid-template-columns:repeat(3,minmax(0,1fr))!important;}
+  .lens-tab{flex-direction:column!important;gap:4px!important;padding:10px 2px!important;}
+  .lens-tab .tab-jewel{width:26px!important;height:26px!important;font-size:17px!important;}
+  .lens-tab b{letter-spacing:0!important;}
+  .lens-tab.lens-add,.lens-tab.lens-info{width:52px!important;justify-self:center!important;flex-direction:row!important;padding:13px 0!important;}
+}
+@media (max-width:640px){
+  .lens-tabs{gap:4px;margin-left:-24px;margin-right:-24px;}
+  .lens-tab{padding:13px 0; /* r47-lens: side padding 2px -> 0, the last slack out of the chrome, so the 17px label fits the 110px tab with room. */}
+  .lens-tab b{letter-spacing:0;}
+}
+.smart-tab{border:2px solid rgba(255,255,255,.35);background:#050607;text-shadow:none;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -4px 10px rgba(0,0,0,.6),0 8px 20px rgba(0,0,0,.55);}
+.smart-tab:hover,.smart-tab:focus-visible{border-color:var(--tc);transform:translateY(-2px);text-shadow:none;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 0 0 1.5px var(--tc),0 0 22px color-mix(in srgb,var(--tc) 55%,transparent),0 12px 28px rgba(0,0,0,.6);}
+.smart-tab.active{border-color:var(--tc);text-shadow:none;
+  box-shadow:inset 0 0 0 1.5px var(--tc),inset 0 -6px 14px rgba(0,0,0,.65),0 0 36px color-mix(in srgb,var(--tc) 75%,transparent),0 14px 36px rgba(0,0,0,.65);}
+.smart-tab.active:hover{border-color:var(--tc);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 0 0 1.5px var(--tc),0 0 22px color-mix(in srgb,var(--tc) 55%,transparent),0 12px 28px rgba(0,0,0,.6);}
+@media (max-width:640px){
+  #chassisSearch{scroll-margin-top:170px;}
+}
+@media (max-width:640px){
+  .lens-tabs{grid-template-columns:repeat(3,1fr) 32px;gap:2px;}
+  .lens-tab{min-width:0;letter-spacing:0;padding:13px 0;}
+  .lens-tab.lens-add{min-width:0;}
+  .lens-tab b{letter-spacing:0;}
+}
+.lens-tabs .lens-add,.lens-tabs .lens-info{display:none!important;}
+.lens-tabs{grid-template-columns:repeat(3,1fr)!important;}
+@media (max-width:640px){.lens-tabs{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important;}}
+.smart-tabs{scroll-behavior:auto!important;}
+#r39TopBar .rail-toggle{margin-left:4px;flex:0 0 auto;}
+#r39TopBar .rail-toggle:hover{transform:translateY(-2px) scale(1.06);}
+#r39TopBar .rail-toggle:active{transform:scale(.97);}
+.lens-tab b{font-size:17px!important; /* r47-lens: R44 raised this to 19px last-in-file, but 19px measures 116px in a 110px overflow:hidden tab — the final letter is cut. 17px measures ~104px and reads whole; it is the file's 17px floor, so readability stands. */}
+.btnset .jewel, .smart-tab .jewel, #mwCoverMships .jewel, .nav-sub .jewel{--jc:#d4a017; --jcg:rgba(237,169,0,.72); position:relative; flex:none; display:flex; align-items:center; justify-content:center; width:26px; height:26px; margin-top:1px; border-radius:50%; overflow:hidden; isolation:isolate; border:2.1px solid var(--jc); background:radial-gradient(circle at 38% 30%, color-mix(in srgb,var(--jc) 92%, #000 0%) 0%, color-mix(in srgb,var(--jc) 76%, #000 24%) 46%, color-mix(in srgb,var(--jc) 30%, #000 70%) 100%); box-shadow:0 6px 12px rgba(0,0,0,.72),0 2px 3px rgba(0,0,0,.5),0 0 0 1px color-mix(in srgb,var(--jc) 55%, transparent),0 0 16px var(--jcg); transition:transform .3s ease,box-shadow .3s ease}
+.btnset .jewel::before, .smart-tab .jewel::before, #mwCoverMships .jewel::before, .nav-sub .jewel::before{content:""; position:absolute; inset:-22%; z-index:0; border-radius:50%; background:conic-gradient(from 210deg, color-mix(in srgb,var(--jc) 58%, #000 42%), #0a0812 30%, color-mix(in srgb,var(--jc) 82%, #000 18%) 52%, #0a0812 74%, color-mix(in srgb,var(--jc) 58%, #000 42%)); animation:jewel-flow 10s linear infinite}
+.btnset .jewel::after, .smart-tab .jewel::after, #mwCoverMships .jewel::after, .nav-sub .jewel::after{content:""; position:absolute; inset:0; z-index:1; border-radius:50%; background:linear-gradient(135deg, color-mix(in srgb,var(--jc) 36%, transparent) 0%, transparent 48%), radial-gradient(circle at 72% 84%, rgba(0,0,0,.52) 0%, transparent 56%); box-shadow:inset -4px -5px 9px rgba(0,0,0,.68), inset 2px 3px 7px color-mix(in srgb,var(--jc) 42%, transparent)}
+.btnset .jewel svg, .smart-tab .jewel svg, #mwCoverMships .jewel svg, .nav-sub .jewel svg{position:relative;z-index:2;width:58%;height:58%;display:block;margin:auto;filter:drop-shadow(0 1px 2px rgba(0,0,0,.8))}
+.smart-tab .jewel{--jc:var(--tc,#8e24aa);--jcg:color-mix(in srgb,var(--tc,#8e24aa) 72%,transparent)}
+.smart-tab .sn-more{border:0;background:none;box-shadow:none;padding:0;width:26px;height:26px;min-width:26px;display:grid;place-items:center}
+.smart-tab .jt { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); z-index:2; font-size:17px; font-weight:800; line-height:1; color:#fff; text-shadow:0 2px 0 rgba(0,0,0,.85); }
+.top{align-items:center}
+@media (max-width:640px){
+    .btnset .feature-board{flex-wrap:wrap;padding:16px;gap:14px}
+    .btnset .feature-board .feature-head{flex:1 1 100%}
+    .btnset .feature-actions{flex:1 1 100%;flex-direction:column}
+    .btnset .feature-actions>.pill.act{width:100%}
+  }
+@media (prefers-reduced-motion: reduce){
+    .btnset .feature-board::after{animation:none}
+    .btnset .feature-actions .pill.act::after,.btnset .primo.lens-tab::after{animation:none;display:none}
+    .btnset .feature-when .day-ball .marble,.btnset .feature-when .day-ball .marble i{animation:none}
+    .btnset .gboard-note::after,.btnset .gboard-rboard::after,.btnset .theme-board .rim-light{animation:none}
+  }
+@media(max-width:560px){
+    .btnset .pill.act{min-height:48px;padding:8px 16px;gap:8px}
+    .btnset .gboard-note{padding:16px 16px 12px}
+    .btnset .gboard-head{padding:14px 16px;min-height:52px}
+    .btnset .gboard-body{padding:2px 16px 16px}
+    .note-actions{justify-content:flex-start}
+    .btnset .feature-title{font-size:24px}
+    .btnset .feature-sub{font-size:19px}
+    .btnset .cb-add{padding:0 16px}
+  }
+@media (prefers-reduced-motion: reduce){ .btnset .jewel::before{animation:none} .btnset .pill,.btnset .theme-board{transition:none} .btnset .notif-light .nl-ball,.btnset .notif-light .nl-count{animation:none} }
+.smart-tabs .smart-tab:not(.add-tab){--c:#fff; --cg:rgba(255,255,255,.45); display:inline-flex; align-items:center; justify-content:center; gap:10px; cursor:pointer; background:linear-gradient(180deg, #121218 0%, #0a0a0e 48%, #050607 100%)!important; color:#fff; border:1.5px solid var(--c)!important; border-radius:999px; padding:10px 24px!important; font-size:17px; letter-spacing:.06em; box-shadow:0 10px 20px rgba(0,0,0,.8),0 0 20px var(--cg), inset 0 1px 0 rgba(255,255,255,.30), inset 0 -8px 14px rgba(0,0,0,.55)!important; transition:transform .25s ease,box-shadow .25s ease; text-shadow:0 2px 0 rgba(0,0,0,.85); text-decoration:none; min-height:0!important; line-height:1.25}
+.smart-tabs .smart-tab:not(.add-tab):hover,.smart-tabs .smart-tab:not(.add-tab):focus-visible{transform:translateY(-3px); outline:none; background:linear-gradient(180deg, #16161e 0%, #0c0c11 48%, #050607 100%)!important; box-shadow:0 16px 26px rgba(0,0,0,.85),0 0 38px var(--cg),0 0 78px var(--cg), inset 0 1px 0 rgba(255,255,255,.34), inset 0 -8px 14px rgba(0,0,0,.55)!important}
+.smart-tabs .smart-tab.active:not(.add-tab){background:linear-gradient(180deg, #16161e 0%, #0c0c11 48%, #050607 100%)!important; box-shadow:0 16px 26px rgba(0,0,0,.85),0 0 38px var(--cg),0 0 78px var(--cg), inset 0 1px 0 rgba(255,255,255,.34), inset 0 -8px 14px rgba(0,0,0,.55)!important}
+.smart-tabs .smart-tab:not(.add-tab):active{transform:scale(.97)}
+.intel-board .ib-stamp{align-items:center!important}
+.intel-board .ib-stamp .live-dot{width:15px!important;height:15px!important;flex:0 0 15px!important;border-radius:50%!important;position:relative;overflow:hidden;
+  border:1.6px solid var(--dc,#07925f);
+  background:radial-gradient(circle at 36% 28%, color-mix(in srgb,var(--dc,#07925f) 88%,#fff 18%) 0%, color-mix(in srgb,var(--dc,#07925f) 72%,#000 12%) 42%, color-mix(in srgb,var(--dc,#07925f) 26%,#000 74%) 100%);
+  box-shadow:0 4px 8px rgba(0,0,0,.6),0 0 12px var(--dcg,rgba(7,146,95,.55));
+  animation:shotfix-dayflash 1.7s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.intel-board .ib-stamp .live-dot{animation:none}}
+.top .hub-obsidian-btn{min-width:0!important;width:auto!important;padding-left:16px!important;padding-right:18px!important;gap:9px!important;justify-content:center!important}
+.ib-stamp .hc-dg2{margin-left:11px !important;margin-right:11px !important}
+.intel-board .ib-blocktop .ib-stamp{
+    flex-wrap:wrap; justify-content:center; row-gap:2px;
+  }
+@media (max-width:640px){
+    .intel-board .ib-blocktop .ib-dtile{ width:20px; border-radius:6px; }
+    .intel-board .ib-blocktop .ib-dtile .ib-dnum{ height:23px; line-height:23px; font-size:17px; }
+    .intel-board .ib-blocktop .ib-dtile .ib-dcap{ height:4px; }
+    .intel-board .ib-blocktop .ib-dtiles{ gap:3px; }
+    .intel-board .ib-blocktop .ib-stamp .hc-dg2{ margin-left:5px !important; margin-right:5px !important; }
+    .intel-board .ib-blocktop .ib-stamp{ column-gap:7px; }
+  }
+.intel-board .ib-stamp .live-dot{
+    animation:boardpres-daypulse 2.2s ease-in-out infinite;
+  }
+@media (prefers-reduced-motion: reduce){
+    .intel-board .ib-stamp .live-dot{ animation:none; }
+  }
+.nutshell-board .bp-nut-stamp .ib-stamp{
+    margin-top:0; justify-content:center; text-align:center;
+  }
+@media (max-width:640px){
+    /* unit C's phone tile slimming, re-scoped to the stamp's new seat
+       (same values — the tiles keep their own scale, §2.3) */
+    .nutshell-board .bp-nut-stamp .ib-dtile{ width:20px; border-radius:6px; }
+    .nutshell-board .bp-nut-stamp .ib-dtile .ib-dnum{ height:23px; line-height:23px; font-size:17px; }
+    .nutshell-board .bp-nut-stamp .ib-dtile .ib-dcap{ height:4px; }
+    .nutshell-board .bp-nut-stamp .ib-dtiles{ gap:3px; }
+    .nutshell-board .bp-nut-stamp .ib-stamp .hc-dg2{ margin-left:5px !important; margin-right:5px !important; }
+    .nutshell-board .bp-nut-stamp .ib-stamp{ column-gap:7px; }
+  }
+@media (max-width:700px){
+  .room-outlet{padding-left:8px!important;padding-right:8px!important}
+  .show-feed .intel-board{margin-left:6px!important;margin-right:6px!important;padding-left:8px!important;padding-right:8px!important}
+  .show-feed .ib-frame-body{padding-left:4px!important;padding-right:4px!important}
+  .show-feed .ib-layers{padding-left:0!important;padding-right:0!important}
+  .show-feed .gboard-body{padding-left:6px!important;padding-right:6px!important}
+  .show-feed .ib-nutshell{padding-left:8px!important;padding-right:8px!important}
+  .show-feed .ib-layer-body{padding-left:8px!important;padding-right:8px!important}
+  .show-feed .elevated-card{padding-left:10px!important;padding-right:10px!important}
+  .lens-tabs{position:static!important}
+  html{scroll-padding-top:164px}
+}
+body .lens-tabs{top:0!important}
+body .main-show .hero.hero-folded ~ .lens-tabs{top:0!important}
+.powercast-topbtn{width:44px!important;height:44px!important;min-width:44px!important;border-radius:50%!important;padding:0!important;display:inline-flex!important;align-items:center;justify-content:center;font-size:0!important}
+.powercast-topbtn svg{width:22px;height:22px}
+body header.top{top:0!important}
+@media (max-width:640px){
+header.top{justify-content:space-evenly!important}
+header.top > div{width:44px!important;min-width:44px!important}
+.notif-bar .notif-lbl{display:none!important}
+.notif-bar .notif-seg{justify-content:center!important}
+.ph-head{align-content:center!important}
+}
+@media (max-width:640px){
+#uhChooser{left:8px!important;right:8px!important;width:auto!important}
+#uhChooser .uh-ch{width:100%}
+.lens-tab .lens-words{display:none!important}
+}
+header.top .powercast-topbtn{border-color:#8e24aa!important;box-shadow:0 10px 20px rgba(0,0,0,.8),0 0 20px rgba(142,36,170,.72),inset 0 1px 0 rgba(255,255,255,.25)!important}
+header.top .notif-light{border:0!important;background:none!important;box-shadow:none!important}
+header.top #uhFeedBtn{background:#050607;box-shadow:0 0 0 3px #050607,0 0 0 5px rgba(255,255,255,.25),0 10px 20px rgba(0,0,0,.8),0 0 20px rgba(15,82,186,.72)!important}
+@media (min-width:641px){
+header.top [data-hub-menu-btn]{order:1}
+header.top #uhFeedBtn{order:2}
+header.top > div:has(.powercast-topbtn){order:4;margin-left:auto}
+header.top .notif-light{order:5}
+}
+.lens-tab .tab-jewel svg{width:15px;height:15px;display:block}
+.lens-tab .lens-words{min-width:0;overflow:hidden}
+.lens-tab .lens-words b{display:block;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:640px){
+.lens-tab .lens-words{display:block!important}
+.lens-tab{flex:1 1 0;min-width:0;padding-left:8px;padding-right:8px}
+.lens-tab .lens-words b{font-size:17px;white-space:nowrap}
+.lens-tab .tab-jewel{margin-right:5px}
+}
+@media (max-width:640px){
+#cvr{overflow:hidden}
+#cvr img{transform:scale(1.3)}
+.ph-head{min-height:330px;align-content:center;row-gap:6px}
+.lens-tab{flex:1 1 0!important;font-size:0!important;justify-content:center!important}
+.lens-tab .lens-orb{margin:0!important}
+.notif-bar .notif-seg{font-size:0!important;gap:0!important}
+.notif-bar .notif-row{justify-content:space-evenly!important}
+.notif-bar .notif-seg .jewel{width:50px!important;height:50px!important}
+.notif-bar .notif-seg .jewel svg{width:58%!important;height:58%!important}
+}
+header.top [data-hub-menu-btn],header.top #uhFeedBtn,header.top .powercast-topbtn{background:radial-gradient(circle at 35% 30%,#2a2a32,#0a0a0e 70%)!important}
+header.top .powercast-topbtn{border:1px solid rgba(255,255,255,.3)!important;box-shadow:0 10px 20px rgba(0,0,0,.8),0 0 20px rgba(7,146,95,.72),inset 0 1px 0 rgba(255,255,255,.25)!important}
+header.top #uhFeedBtn .ball,header.top [data-hub-menu-btn] .ball{background:transparent!important;box-shadow:none!important}
+@media (max-width:640px){
+header.top [data-hub-menu-btn],header.top #uhFeedBtn,header.top .powercast-topbtn,header.top > div:has(.powercast-topbtn){width:38px!important;height:38px!important;min-width:38px!important;min-height:38px!important}
+header.top #uhFeedBtn .ball{width:26px!important;height:26px!important;min-width:26px!important;min-height:26px!important}
+
+}
+header.top [data-hub-menu-btn] svg,header.top #uhFeedBtn svg,header.top .powercast-topbtn svg{width:25px!important;height:25px!important;stroke-width:1.8}
+@media (max-width:640px){
+header.top [data-hub-menu-btn] svg,header.top #uhFeedBtn svg,header.top .powercast-topbtn svg{width:23px!important;height:23px!important}
+}
+header.top .powercast-topbtn{border:1px solid rgba(142,36,170,.9)!important;box-shadow:0 0 0 2px rgba(255,255,255,.30),0 10px 20px rgba(0,0,0,.8),0 0 22px rgba(142,36,170,.85),inset 0 1px 0 rgba(255,255,255,.25)!important;justify-content:center!important;align-items:center!important;gap:0!important}
+header.top .powercast-topbtn .orb{--s:35px;--oc:#8e24aa;--glow:rgba(142,36,170,.6);width:35px!important;height:35px!important;margin:0!important}
+header.top .powercast-topbtn .glyph{place-items:center!important}
+header.top .powercast-topbtn svg{position:absolute!important;left:50%;top:50%;transform:translate(-50%,-50%)}
+header.top .powercast-topbtn svg{width:28px!important;height:28px!important;filter:drop-shadow(0 2px 2px rgba(0,0,0,.7))}
+@media (max-width:640px){
+header.top .powercast-topbtn .orb{--s:30px;width:30px!important;height:30px!important}
+header.top .powercast-topbtn svg{width:24px!important;height:24px!important}
+}
+header.top .powercast-topbtn{border:1.5px solid #ffffff!important;background:radial-gradient(circle at 35% 30%,#30303a,#070709 72%)!important;box-shadow:0 0 0 2px rgba(255,255,255,.9),0 12px 22px rgba(0,0,0,.85),0 0 18px rgba(255,255,255,.4),inset 0 2px 3px rgba(255,255,255,.4),inset 0 -6px 10px rgba(0,0,0,.65)!important}
+header.top .notif-light .nl-ball{position:relative}
+header.top .notif-light .nl-dot{position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;z-index:2;background:radial-gradient(circle at 38% 30%,#ffffff,#ffd968 55%,#d4a017);box-shadow:0 0 10px rgba(255,217,104,.95),0 0 4px rgba(255,255,255,.85);animation:nl-dot-flash 1.6s ease-in-out infinite}
+header.top .notif-light.seen .nl-dot{animation:none;opacity:.45;box-shadow:none}
+.tab-pop,.tab-menu{background:linear-gradient(135deg,#1b1c21,#070708)!important;border:1px solid rgba(255,255,255,.24)!important;border-radius:16px!important;box-shadow:0 24px 48px rgba(0,0,0,.68),0 4px 12px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.22)!important}
+.tab-pop{padding:16px!important}
+.tab-pop h3{font-size:19px!important;margin:0 0 12px!important}
+.tab-pop .row{margin:10px 0!important}
+.tab-pop label{color:#ffffff!important}
+.tab-pop input{width:100%;box-sizing:border-box;background:#050607!important;border:1px solid rgba(255,255,255,.34)!important;border-radius:12px!important;padding:11px 12px!important;box-shadow:inset 0 2px 6px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.14);transition:border-color .18s,box-shadow .18s}
+.tab-pop input:focus,.tab-pop input:focus-visible{outline:none;border-color:#8e24aa!important;box-shadow:inset 0 2px 6px rgba(0,0,0,.75),0 0 0 2px rgba(142,36,170,.55),0 0 16px rgba(142,36,170,.5)}
+.tab-pop .toggles{gap:10px!important;margin:12px 0!important}
+.tab-pop .tgl{background:linear-gradient(135deg,#1e1f24,#08080a)!important;border:1px solid rgba(255,255,255,.32)!important;border-radius:999px!important;padding:10px 16px!important;box-shadow:0 6px 14px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.28),inset 0 -3px 6px rgba(0,0,0,.55);transition:transform .18s,box-shadow .18s,border-color .18s}
+.tab-pop .tgl:hover{transform:translateY(-1px);border-color:rgba(255,255,255,.55)!important}
+.tab-pop .tgl:active{transform:scale(.97)}
+.tab-pop .tgl.on{box-shadow:0 0 0 2px rgba(255,255,255,.4) inset,0 0 18px rgba(142,36,170,.6),0 6px 14px rgba(0,0,0,.55)!important;border-color:#ffffff!important}
+.tab-pop .ft{margin-top:14px!important;gap:10px!important}
+.tab-pop .btn{background:linear-gradient(135deg,#1e1f24,#08080a)!important;border:1px solid rgba(255,255,255,.38)!important;border-radius:999px!important;padding:11px 20px!important;box-shadow:0 8px 16px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.3),inset 0 -3px 6px rgba(0,0,0,.55)!important;transition:transform .18s,box-shadow .18s,border-color .18s}
+.tab-pop .btn:hover,.tab-pop .btn:focus-visible{transform:translateY(-1px);border-color:#ffffff!important;box-shadow:0 10px 20px rgba(0,0,0,.6),0 0 16px rgba(255,255,255,.35),inset 0 1px 0 rgba(255,255,255,.3)!important}
+.tab-pop .btn:active{transform:scale(.97)}
+.tab-pop .btn.primary{background:linear-gradient(135deg,#6d28d9,#8e24aa)!important;border-color:rgba(255,255,255,.45)!important;box-shadow:0 8px 16px rgba(0,0,0,.6),0 0 18px rgba(142,36,170,.5),inset 0 1px 0 rgba(255,255,255,.35),inset 0 -3px 6px rgba(0,0,0,.45)!important}
+.tab-menu .mi{transition:background .15s,box-shadow .15s}
+.main-show .hero .ib-stamp{ align-items:center!important; justify-content:center; width:fit-content; max-width:100%; margin:2px auto 10px; }
+.main-show .hero .ib-stamp .live-dot{ width:15px!important; height:15px!important; flex:0 0 15px!important; border-radius:50%!important; position:relative; overflow:hidden;
+  border:1.6px solid var(--dc,#07925f);
+  background:radial-gradient(circle at 36% 28%, color-mix(in srgb,var(--dc,#07925f) 88%,#fff 18%) 0%, color-mix(in srgb,var(--dc,#07925f) 72%,#000 12%) 42%, color-mix(in srgb,var(--dc,#07925f) 26%,#000 74%) 100%);
+  box-shadow:0 4px 8px rgba(0,0,0,.6),0 0 12px var(--dcg,rgba(7,146,95,.55));
+  animation:boardpres-daypulse 2.2s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce){ .main-show .hero .ib-stamp .live-dot{ animation:none; } }
+@media (max-width:640px){
+  .lens-tabs{grid-template-columns:minmax(0,1fr) 44px!important;gap:8px!important}
+  .lens-tab.lens-collective:not(.active),.lens-tab.lens-personal:not(.active),.lens-tab.lens-activity:not(.active){display:none!important}
+  .lens-tab{flex-direction:row!important}
+  .lens-tabs .lens-tab.lens-add{display:flex!important;align-items:center;justify-content:center;width:44px!important;justify-self:center!important}
+  .lens-tabs .lens-tab.lens-add span{font-size:26px!important;line-height:1!important}
+}
+@media (max-width:640px){
+
+  /* ——— 1 · SWITCHER: only the feed you are on, full width, jewel beside the word.
+     Restates + hardens c36 (2026-12-07, Shawn's decided design) so no earlier
+     phone cascade (the column/egg rules) can win in any state, and so the
+     standing view tab (Business / World / News / YouTube Feed) is the one shown. */
+  .lens-tabs{grid-template-columns:minmax(0,1fr) 44px!important;gap:8px!important}
+  .lens-tabs:has(> .lens-info){grid-template-columns:minmax(0,1fr) 44px 40px!important}
+  .lens-tabs .lens-tab{flex-direction:row!important}
+  .lens-tab.lens-collective:not(.active),
+  .lens-tab.lens-personal:not(.active),
+  .lens-tab.lens-activity:not(.active){display:none!important}
+  .lens-tabs .lens-tab .tab-jewel{width:27px!important;height:27px!important;flex:none!important}
+  .lens-tabs > .lens-tab.lens-add{display:flex!important;align-items:center!important;justify-content:center!important;width:44px!important;justify-self:center!important}
+  .lens-tabs > #uhViewTab{display:flex!important}
+  .lens-tabs:has(> #uhViewTab) > .lens-tab:not(#uhViewTab):not(.lens-add):not(.lens-info){display:none!important}
+
+  /* ——— 2 · TOP ICON ROW: the header fits the phone — no button half off the edge.
+     Kids keep their own sizes (<=44px), the row itself can never exceed the screen. */
+  header.top.btnset{box-sizing:border-box!important;width:100%!important;max-width:100vw!important;flex-wrap:nowrap!important}
+  header.top.btnset > *{flex:0 0 auto!important;min-width:0!important}
+  header.top .notif-light{width:44px!important;height:44px!important;flex:none!important}
+
+  /* ——— 3 · SMART TABS: a scrolled row reads deliberate — both edges fade,
+     the same treatment the Smart Bar row already wears (.nsb-row mask). */
+  .smart-tabs{-webkit-mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent)!important;
+    mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent)!important}
+
+  /* ——— 4 · BOARD TRIO (Create World · Pin · Save): one organised family.
+     Create World keeps the lead on its own row, centred; Pin and Save sit
+     underneath it, centred, EQUAL size, even 10px spacing. Nothing staggered,
+     nothing right-piled, nothing under the floating corner control's column. */
+  .intel-board .board-top-actions,
+  .ib2-card .board-top-actions{display:grid!important;grid-template-columns:1fr 1fr!important;
+    justify-items:center!important;align-items:center!important;gap:10px!important;
+    width:100%!important;margin-left:0!important}
+  .intel-board .board-top-actions > button[data-kind="create-world"],
+  .ib2-card .board-top-actions > button[data-kind="create-world"]{grid-column:1 / -1!important;justify-self:center!important}
+  .intel-board .board-top-actions > button[data-kind="favorite"],
+  .intel-board .board-top-actions > button[data-kind="save"],
+  .ib2-card .board-top-actions > button[data-kind="favorite"],
+  .ib2-card .board-top-actions > button[data-kind="save"]{width:100%!important;max-width:168px!important;justify-self:center!important;justify-content:center!important}
+
+  /* ——— 5 · BOTTOM BAR: six jewels, equal shares, room to breathe.
+     The jewel keeps its own colour and its round light; it simply stops
+     crowding its neighbours: 44px jewel centred in an equal share of the bar
+     (~60px pitch at 390), and its light disc hugs tighter (inset -16%). */
+  .notif-bar .notif-seg{flex:1 1 0!important;min-width:0!important}
+  .notif-bar .notif-seg .jwrap{width:44px!important;height:44px!important;margin:0 auto!important}
+  .notif-bar .notif-seg .jscale{width:44px!important;height:44px!important}
+  .notif-bar .notif-seg .jewel{width:44px!important;height:44px!important}
+  .notif-bar .notif-seg .jewel::before{inset:-16%!important}
+}
+@media (max-width:640px){
+  .lens-tabs > #uhViewTab[data-sfw-preset="personal"]{display:none!important}
+  .lens-tabs:has(> #uhViewTab[data-sfw-preset="personal"]) > .lens-tab.lens-personal:not(#uhViewTab){display:flex!important}
+}
+header.top .powercast-topbtn .orb, header.top #uhFeedBtn .orb{
+  --core-hi:#17121c; --core-mid:#08070c; --core-lo:#020203;
+}
+header.top .powercast-topbtn .orb .marble, header.top #uhFeedBtn .orb .marble{
+  filter:brightness(.42) saturate(.55) contrast(1.05)!important;
+}
+header.top .powercast-topbtn .orb .core::after, header.top #uhFeedBtn .orb .core::after{
+  opacity:.35!important; /* specular dome dimmed — no white pool in the middle */
+}
+header.top .powercast-topbtn .orb .halo, header.top #uhFeedBtn .orb .halo{
+  opacity:.14!important; /* white halo pulled back; the light lives outside */
+}
+.lens-tab{--sb-c:var(--glow,#d4a017)}
+.up-act.sb-lit,.mw-mship-btn.sb-lit,.fc-plusitem.sb-lit,.lens-tab.sb-lit,.pill.hub9.sb-lit,.rail .nav-row.sb-lit{
+  box-shadow:
+    0 0 0 1px rgba(0,0,0,.92),
+    0 5px 7px rgba(0,0,0,.5),
+    0 16px 30px rgba(0,0,0,.75),
+    0 0 18px color-mix(in srgb,var(--sb-c,#8e24aa) 40%,transparent),
+    inset 0 1px 0 rgba(255,255,255,.42) !important;
+  transform:translateY(-2px);
+}
+aside.rail, header.top, #naya-notif-bar, #uhTop{
+  background:
+   linear-gradient(115deg, rgba(255,255,255,.11) 0%, rgba(255,255,255,.02) 28%, rgba(0,0,0,.17) 55%, rgba(255,255,255,.055) 82%, rgba(0,0,0,.27) 100%),
+   repeating-linear-gradient(45deg, rgba(255,255,255,.04) 0 1px, transparent 1px 5px),
+   repeating-linear-gradient(135deg, rgba(0,0,0,.20) 0 1px, transparent 1px 5px),
+   linear-gradient(160deg,#33333c 0%,#232329 48%,#121216 100%)!important;
+  background-size:auto,10px 10px,10px 10px,auto!important;
+}
+</style>
+<style id="l5-notif-css">
+/* notif-panel.css — Area 27 seam. Re-skins ONLY #panel-notif in the mail/messenger module.
+   Laws: board black #050607 inside, no glow inside; light outside only, own colour;
+   white text only; 25/19/17 scale; hover = whole board lifts + lights in its own colour.
+   Colours (machine tokens): messages sapphire #0f52ba, mail deep gold #d4a017,
+   lists royal purple #8e24aa — spectrum order, never repeated back to back.
+   Toggles: emerald #07925f + white, one treatment, one aligned column. */
+
+#panel-notif{right:0;left:auto;box-shadow:-24px 0 48px rgba(0,0,0,.65)}
+#panel-notif .lc-notif{padding:8px 16px 24px}
+
+/* Headline — ONE headline only (rev4 cure 6): the panel h2 "Notifications"
+   in .lc-crow is the single 25px headline. The rev3 NAYANET brand block and
+   tagline are no longer created by the seam JS (duplicated headline + tagline
+   + two-line live line = four text layers before the first board). */
+/* rev4 cure 1 — TEXT AS OBJECT (§2.1 signature): every panel word carries the
+   family's layered treatment, harvested verbatim from the proof file's own
+   .btnset .tile .num rule (white halo + black depth edge). White stays white;
+   the layering is inherited by every leaf text node in the panel. */
+#panel-notif .lc-crow h2,#panel-notif .np-live,#panel-notif .nt-lab,#panel-notif .nt-sub,#panel-notif .nl-email-row input{text-shadow:0 0 16px rgba(255,255,255,.4),0 2px 0 rgba(0,0,0,.9)}
+#panel-notif .np-live{font-size:17px;color:#ffffff;text-align:center;margin:0 0 24px;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+/* rev4 cure 2 — POINT FIRST (§2.1 #4, §4 digit tile): the count is real digit
+   tiles, harvested verbatim from the proof file's .btnset .tile family
+   (same construction, cap, num and per-digit rim colours d0–d9; d0 = white
+   per the digit map). The number is the hero of the live line. */
+#panel-notif .np-tile{--c:#ffffff;--cg:rgba(255,255,255,.5);--cap1:color-mix(in srgb,#ffffff 55%,#ffffff);--cap2:color-mix(in srgb,#ffffff 55%,#000000);display:inline-block;width:46px;border-radius:11px;overflow:hidden;background:linear-gradient(180deg,#171720,#0f0f15 55%,#020203);border:2px solid var(--c);box-shadow:0 10px 18px rgba(0,0,0,.85),0 0 20px var(--cg),inset 0 1px 0 rgba(255,255,255,.35)}
+#panel-notif .np-tile .cap{display:block;height:9px;background:linear-gradient(180deg,var(--cap1),var(--c) 55%,var(--cap2))}
+#panel-notif .np-tile .num{display:block;height:52px;line-height:52px;text-align:center;font-family:"Marcellus",Georgia,serif;font-size:30px;color:#ffffff;text-shadow:0 0 16px rgba(255,255,255,.4),0 2px 0 rgba(0,0,0,.9)}
+#panel-notif .np-tile.d1{--c:#c62828;--cg:rgba(198,40,40,.72);--cap1:color-mix(in srgb,#c62828 55%,#ffffff);--cap2:color-mix(in srgb,#c62828 55%,#000000)}
+#panel-notif .np-tile.d2{--c:#c2410c;--cg:rgba(194,65,12,.72);--cap1:color-mix(in srgb,#c2410c 55%,#ffffff);--cap2:color-mix(in srgb,#c2410c 55%,#000000)}
+#panel-notif .np-tile.d3{--c:#d4a017;--cg:rgba(212,160,23,.72);--cap1:color-mix(in srgb,#d4a017 55%,#ffffff);--cap2:color-mix(in srgb,#d4a017 55%,#000000)}
+#panel-notif .np-tile.d4{--c:#07925f;--cg:rgba(7,146,95,.72);--cap1:color-mix(in srgb,#07925f 55%,#ffffff);--cap2:color-mix(in srgb,#07925f 55%,#000000)}
+#panel-notif .np-tile.d5{--c:#0e7490;--cg:rgba(14,116,144,.72);--cap1:color-mix(in srgb,#0e7490 55%,#ffffff);--cap2:color-mix(in srgb,#0e7490 55%,#000000)}
+#panel-notif .np-tile.d6{--c:#3f51b5;--cg:rgba(63,81,181,.72);--cap1:color-mix(in srgb,#3f51b5 55%,#ffffff);--cap2:color-mix(in srgb,#3f51b5 55%,#000000)}
+#panel-notif .np-tile.d7{--c:#8e24aa;--cg:rgba(142,36,170,.72);--cap1:color-mix(in srgb,#8e24aa 55%,#ffffff);--cap2:color-mix(in srgb,#8e24aa 55%,#000000)}
+#panel-notif .np-tile.d8{--c:#6d28d9;--cg:rgba(109,40,217,.72);--cap1:color-mix(in srgb,#6d28d9 55%,#ffffff);--cap2:color-mix(in srgb,#6d28d9 55%,#000000)}
+#panel-notif .np-tile.d9{--c:#a21caf;--cg:rgba(162,28,175,.72);--cap1:color-mix(in srgb,#a21caf 55%,#ffffff);--cap2:color-mix(in srgb,#a21caf 55%,#000000)}
+
+/* Section boards — graphite family boards, clear separation */
+#panel-notif .nl-kind{--nc:#0f52ba;background:linear-gradient(135deg,#1a1a20 0%,#050607 55%,#101116 100%);border:2px solid var(--nc);border-radius:20px;padding:16px;margin:0 0 24px;box-shadow:0 16px 32px rgba(0,0,0,.55);transition:transform .3s ease,box-shadow .3s ease}
+#panel-notif .nl-kind[data-nk="mail"]{--nc:#d4a017}
+#panel-notif .nl-kind[data-nk="lists"]{--nc:#8e24aa}
+/* rev4 cure 5 — RIMS AT FULL STRENGTH (§3.2): the module's own kind rules set
+   gold rgba(212,160,23,.45) and purple rgba(142,36,170,.5) border colours and
+   beat the seam on the rendered board. Full-strength own-colour rim, forced. */
+#panel-notif .lc-notif .nl-kind{border:2px solid var(--nc) !important}
+/* rev4 cure 3 — SPEAK IN ICONS (§2.4, §8): each kind head carries a jewel,
+   harvested verbatim from the proof file's .btnset .jewel construction
+   (same radial, border, shadow), in the kind's own colour, holding the
+   family's harvested glyph (inserted by the seam JS). */
+#panel-notif .lc-notif .nl-kind > .nt-lab.np-head{display:flex;align-items:center;gap:12px}
+#panel-notif .np-jewel{--jc:#0f52ba;--jcg:rgba(15,82,186,.72);position:relative;flex:none;display:flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;overflow:hidden;isolation:isolate;border:2.1px solid var(--jc);background:radial-gradient(circle at 38% 30%,color-mix(in srgb,var(--jc) 92%,#000 0%) 0%,color-mix(in srgb,var(--jc) 76%,#000 24%) 46%,color-mix(in srgb,var(--jc) 30%,#000 70%) 100%);box-shadow:0 6px 12px rgba(0,0,0,.72),0 2px 3px rgba(0,0,0,.5),0 0 0 1px color-mix(in srgb,var(--jc) 55%,transparent),0 0 16px var(--jcg)}
+#panel-notif .np-jewel svg{width:16px;height:16px;position:relative;z-index:2;filter:drop-shadow(0 1px 2px rgba(0,0,0,.8))}
+/* FIX (checker Defect 2): the board's hover light must be SEEN — a stronger
+   own-colour glow + lift, out-specifying the module's kind rules with
+   !important so the hover state lands instead of being overridden. */
+#panel-notif .lc-notif .nl-kind:hover{transform:translateY(-4px) !important;border-color:var(--nc) !important;box-shadow:0 24px 40px rgba(0,0,0,.6),0 0 36px var(--nc),0 0 12px var(--nc) !important}
+#panel-notif .nl-kind:active{transform:scale(.97)}
+
+/* Section headline in CAPS + quoted subheadline.
+   FIX (checker Defect 1): the module carries a higher-specificity nt-lab/nt-sub
+   rule that beat the seam's (1,1,0) declarations — rendered 19/17 instead of
+   the declared 25/19. These selectors out-specify it and carry !important so
+   the RENDERED size lands on the law (25/19), proven by computed style. */
+#panel-notif .lc-notif .nl-kind > .nt-lab.np-head{font-size:25px !important;color:#ffffff;letter-spacing:2px;margin:0 0 8px;line-height:1.25}
+#panel-notif .lc-notif .nl-kind > .nt-sub.np-quote{font-size:19px !important;color:#ffffff;margin:0 0 16px;line-height:1.4}
+
+/* Rows — properly separated, readable */
+/* rev4 cure 5b — the repeated white rim on every toggle row is resolved:
+   each row takes its own board's colour (--nc inherits from the kind board),
+   so the flow never repeats row after row (§3.2). */
+#panel-notif .nl-toggle-row{display:flex;align-items:center;justify-content:space-between;gap:16px;background:linear-gradient(135deg,#1a1a20 0%,#050607 60%,#101116 100%);border:1.5px solid var(--nc,#ffffff);border-radius:18px;padding:16px;margin:0 0 16px;box-shadow:0 12px 24px rgba(0,0,0,.5);transition:transform .3s ease,box-shadow .3s ease}
+#panel-notif .nl-toggle-row:last-child{margin-bottom:0}
+#panel-notif .nl-toggle-row:hover{transform:translateY(-2px);box-shadow:0 18px 32px rgba(0,0,0,.55),0 0 18px var(--nc)}
+#panel-notif .nl-toggle-row:active{transform:scale(.97)}
+/* Row labels only — scoped to the toggle rows so this rule can never reach
+   the kind headlines above (the unscoped version was Defect 1's root cause:
+   it tied .np-head/.np-quote on specificity (1,1,0) and won on file order). */
+#panel-notif .nl-toggle-row .nt-lab{font-size:19px;color:#ffffff;line-height:1.3}
+#panel-notif .nl-toggle-row .nt-sub{font-size:17px;color:#ffffff;line-height:1.35}
+#panel-notif .nl-email-row .nt-sub{font-size:17px;color:#ffffff;line-height:1.35}
+
+/* Toggles — ALL green and white, one treatment, aligned in a clean column */
+#panel-notif .nl-switch{position:relative;flex:none;width:62px;height:34px;display:inline-block}
+#panel-notif .nl-switch input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer;z-index:2}
+#panel-notif .nl-switch .nl-track{position:absolute;inset:0;border-radius:999px;background:linear-gradient(135deg,#1a1a20,#050607);border:1.5px solid #ffffff;box-shadow:0 4px 8px rgba(0,0,0,.6);transition:background .3s ease,box-shadow .3s ease}
+#panel-notif .nl-switch .nl-knob{position:absolute;top:4px;left:4px;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffffff,#ffffff 60%,#d4a017 130%);box-shadow:0 3px 8px rgba(0,0,0,.6);transition:left .3s ease}
+#panel-notif .nl-switch input:checked ~ .nl-track{background:linear-gradient(135deg,#07925f,#07925f);box-shadow:0 4px 8px rgba(0,0,0,.6),0 0 16px #07925f}
+#panel-notif .nl-switch input:checked ~ .nl-knob{left:32px;background:#ffffff}
+#panel-notif .nl-switch input:focus-visible ~ .nl-track{outline:2px solid #ffffff;outline-offset:3px}
+
+/* Email destination row */
+#panel-notif .nl-email-row{background:linear-gradient(135deg,#1a1a20 0%,#050607 60%,#101116 100%);border:1.5px solid var(--nc,#ffffff);border-radius:18px;padding:16px;margin:0 0 24px;box-shadow:0 12px 24px rgba(0,0,0,.5)}
+
+/* rev4 cure 4 — PHONE INTEGRITY (§9): the module's MESSENGER/MAIL face toggle
+   (.lc-switch) rendered ON the open panel at 390, clipping the SMART MAIL
+   Email row. While the panel is open the toggle is out of the panel entirely
+   (hidden), and the panel stacks above everything in the module. Desktop
+   closed state is untouched. */
+#panel-notif{z-index:60}
+.lc-app:has(#panel-notif.on) .lc-switch{visibility:hidden}
+#panel-notif .nl-email-row .nt-lab{margin:0 0 8px}
+#panel-notif .nl-email-row input{font-size:17px;color:#ffffff}
+
+/* Bell badge — real signal only (unread mail in the module DOM); hidden at zero */
+.np-badge{position:absolute;top:-4px;right:-4px;min-width:24px;height:24px;border-radius:999px;background:#07925f;color:#ffffff;font-size:17px;font-weight:700;display:none;align-items:center;justify-content:center;padding:0 6px;box-shadow:0 0 12px #07925f}
+.np-badge.on{display:inline-flex}
+#btn-notif{position:relative}
+
+@media (prefers-reduced-motion:reduce){
+  #panel-notif .nl-kind,#panel-notif .nl-toggle-row{transition:none}
+  #panel-notif .nl-kind:hover,#panel-notif .nl-toggle-row:hover{transform:none}
+}
+
+</style>
+<style id="l5-seam-css">
+/* ═══ LEG 5 SEAM DRESS — seats for the transplanted top on mail's own
+   page. Only seats and the fold: the parts themselves wear the Hub's
+   extracted CSS (l5-hub-css) and the module's own styles. ═══ */
+#l5-hold{display:none!important}
+/* The composer pinned at the very bottom: the module's own
+   margin-bottom:66px (!important) reserved the seat of the removed
+   bottom toggle; with the toggle gone the reservation goes, and the
+   composer closes the column. */
+#scroll{flex:1 1 auto;min-height:0}
+#composer{margin-bottom:0!important}
+#l5-top{display:flex;flex-direction:column;gap:10px;padding:10px 12px 6px;flex:none}
+#l5-bar{position:relative}
+#l5-bar .gb-stamp{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none;white-space:nowrap}
+#l5-lens{display:grid;grid-template-columns:1fr 1fr 1fr auto auto;gap:8px}
+#l5-lens .lens-tab.lens-face{width:auto;padding:13px 16px}
+#l5-tabs .smart-tabs{margin:0}
+.l5-showtop{display:none;margin:10px auto 2px;align-items:center;gap:8px;
+  background:linear-gradient(180deg,#1a1a1e,#0a0a0c);color:#fff;border:1px solid rgba(255,255,255,.28);
+  border-radius:999px;padding:10px 22px;font-size:17px;cursor:pointer;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 10px 24px rgba(0,0,0,.55)}
+body.l5-typing #l5-top{display:none}
+body.l5-typing .l5-showtop{display:flex}
+.l5-areas{margin-top:10px;border-top:1px solid rgba(255,255,255,.14);padding-top:8px}
+.l5-area-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:5px 2px}
+.l5-area-name{font-size:17px;color:#fff}
+.l5-pct{font-size:17px;color:#fff}
+@media (max-width:700px){
+  #l5-bar{flex-wrap:wrap}
+  #l5-bar .gb-stamp{position:static;transform:none;order:5;width:100%;text-align:center;pointer-events:none}
+  #l5-lens{grid-template-columns:1fr 1fr 1fr;grid-auto-rows:auto}
+  #l5-lens .lens-tab.lens-face{padding:11px 10px}
+}
+
+</style>
+<script id="l5-seam">
+/* ═══ LEG 5 SEAM — SMART MAIL · OPTION (b) · 2026-12-12 ═══
+   The base of this page is the mail module of record itself (served
+   build f75952fe…). The Hub is a read-only SOURCE: its bar dress, its
+   greeting stamp and its Smart Tabs system are transplanted INTO this
+   page, whole, below. The Hub's router never enters this page; the
+   address stays mail's own.
+
+   WHAT THIS SEAM REMOVES (the fake top, per leg3/MAIL-TOP-FORENSICS):
+   #smt-top whole (the QBS page-button row, the search/lens/tabs
+   stand-ins, the seconds dateline, the SMT chrome) · #smt-rail (the
+   fake people bar; the module's own #panel-contacts is the people bar
+   of record) · the stray "Naya" (.who) and its dayline · the visible
+   MESSENGER/MAIL toggle (.lc-switch — its two buttons AND the
+   module's .lc-mode buttons they work through are rescued into a
+   hidden hold first; they stay the module's own face-switch targets,
+   never rendered) · the SMT eco content inside #rp-rail-eco.
+   The SMT seam's REAL organs stay untouched: the official contact
+   card, the preview conversation, the composer wiring.
+
+   THE JOINTS ARE THE ONLY NEW CODE (marked JOINT below):
+   · tabs data-in  = the module's own mail records — __mailOrg.gather()
+     + window.__rpRealRecords, the feed's own data — each classified by
+     the module's own __mailOrg.classify() into Personal · Business ·
+     World, carried as the note topics the strip renders.
+   · tabs re-render out = the module's mail feed. In the Hub the
+     strip's rerender() calls window.NayaRouter.render(); the joint
+     below is that one call landing on __mailOrg + the feed cards.
+     No Hub router exists in this page.
+   · the lens row = Personal · Business · World → __mailOrg.set(box),
+     wearing the Hub's primo lens construction in the module's own box
+     colours (personal #8e24aa · business #0f52ba · world #d4a017 —
+     the colours the module's own counts and dots already speak).
+   · the people button in the PowerCast seat → clicks the module's own
+     #btn-contacts (rescued into the hold, wiring intact). No PowerCast
+     link stands in this bar.
+   · the bell → clicks the module's own #btn-notif (the §27 panel and
+     its H7 wiring; the staged re-skin rides it in its own script).
+   · the menu jewel → clicks the module's own #btn-lists when it
+     stands; otherwise it toggles the module's own #panel-lists.
+   · the Feed pill → the mail face, top of the feed (mail's home view).
+   · search → filters the module's own people rail (through its own
+     #pcRailSearch), the mail feed cards and the conversation boards.
+   · the typing fold (NEW wiring, named as such): typing in a composer
+     folds the top away; the "Show the top" button brings it back.
+   · the contact card: the per-area percentages are a NAMED GAP —
+     they live only in the base PEOPLE table, closure-scoped inside
+     the base face script and unreachable from this seam; the SMT
+     card's registry carries a single match %. Never invented. (The
+     module's base card, opened from conversation orbs, already
+     renders those rows in its own scope and stands untouched.) */
+(function () {
+  'use strict';
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return [].slice.call((r || document).querySelectorAll(s)); }
+
+  /* The Hub's own helpers, verbatim — they serve the transplanted
+     units below (HubView scope in the Hub; this seam's scope here). */
+  function el(tag, cls, html) {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (html != null) e.innerHTML = html;
+    return e;
+  }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+
+  /* ── THE GREETING STAMP — the Hub's, verbatim (no seconds) ── */
+  function tiles(txt) {
+    var out = '<span class="ib-dtiles" aria-hidden="true">';
+    String(txt).split('').forEach(function (ch) {
+      out += '<span class="ib-dtile d' + ch + '"><span class="ib-dcap"></span><span class="ib-dnum">' + ch + '</span></span>';
+    });
+    return out + '</span>';
+  }
+  function stampHTML() {
+    var d = new Date();
+    return '<span class="live-dot" aria-hidden="true"></span>' +
+      '<span class="ib-stamp-date">' + d.toLocaleDateString('en-US', { weekday: 'long' }) + ', ' +
+      d.toLocaleDateString('en-US', { month: 'long' }) + ' ' + tiles(d.getDate()) + ', ' + tiles(d.getFullYear()) + '</span>' +
+      '<span class="ib-stamp-time">' + d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) + '</span>';
+  }
+  function armStampTick() {
+    if (window._gbStampTick) return;
+    window._gbStampTick = setInterval(function () {
+      document.querySelectorAll('.gb-stamp').forEach(function (s) {
+        /* Re-render only when the minute turns — comparing serialized
+           HTML would churn against the R5 script's own dot colouring. */
+        var m = new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+        if (s._gbMin === m) return;
+        s._gbMin = m;
+        s.innerHTML = stampHTML(); /* the board standard carries no seconds */
+      });
+    }, 1000);
+  }
+
+  /* ── THE SMART TABS SYSTEM — the Hub's, verbatim and whole:
+     the store, sortedTabs, smartTabStrip, openTabMenu, openTabEditor,
+     snPill. activeSmartTab is the Hub's own state variable, declared
+     here as the Hub declares it in its scope. ── */
+  var activeSmartTab = 'all';
+  /* ═══ SMART TABS — topic navigation generated from the notes themselves.
+     System tabs (All + every topic present in this lens) are permanent.
+     Human tabs are named views saved on this device only (localStorage):
+     add, retarget (replace), or delete. Per the canonical Smart Tab law,
+     tabs are navigation intent — never intelligence storage — and
+     human-created tabs are visually distinguished from system tabs. ═══ */
+  const SMART_TAB_KEY = 'nayanet.feed.smartTabs.v1';
+
+  function readHumanTabs() {
+    try { const t = JSON.parse(localStorage.getItem(SMART_TAB_KEY)); return Array.isArray(t) ? t : []; }
+    catch (e) { return []; }
+  }
+  function writeHumanTabs(t) { try { localStorage.setItem(SMART_TAB_KEY, JSON.stringify(t)); } catch (e) { /* private mode — tabs stay session-only */ } }
+  /* r56 item 23: removed SYSTEM tabs persist on this device (own key), so
+     Remove on a built-in tab deletes it from the bar and it stays gone
+     after reload; clearing this key restores the full built-in set. */
+  const REMOVED_SYS_TAB_KEY = 'nayanet.feed.smartTabs.removedSys.v1';
+  function readRemovedSysTabs() { try { const t = JSON.parse(localStorage.getItem(REMOVED_SYS_TAB_KEY)); return Array.isArray(t) ? t : []; } catch (e) { return []; } }
+  function writeRemovedSysTabs(t) { try { localStorage.setItem(REMOVED_SYS_TAB_KEY, JSON.stringify(t)); } catch (e) { /* private mode */ } }
+  function topicSlug(s) { return 't-' + String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-'); }
+  /* ——— SmartTabs v9 (Naya 4's port): pro category ribbon ———
+     Per-tab spectrum color, 💜/⭐ priority markers, ⋯ menu per pill
+     (Edit / Heart / Star / Remove), ＋Add with editor dialog,
+     heart-first sort, localStorage persistence, keyboard nav. */
+  /* GEMATRIA COLOUR RULE (Shawn 2026-11-18 ~21:40Z; SN-2914 + GEMATRIA-COLOUR-CODE.md):
+     every smart tab takes its colour from the FIRST LETTER of its topic —
+     same letter, same colour, always. The old hash-of-the-whole-key spectrum
+     is gone: it is what made the tabs come out purple, purple, purple,
+     yellow, orange. 1 red #c62828 · 2 orange #c2410c · 3 gold #d4a017 ·
+     4 emerald #07925f · 5 cyan #0e7490 (verified byte-for-byte from the
+     fix-9 digit-5 tile, pricing-round10-fix9.html:925, .ct-reel.d5 — the
+     deck teal #40d3bb is the nearest system cyan, not the tile hex; see
+     maker report) · 6 indigo #6675ff · 7 royal purple #6d28d9. */
+  const GEMATRIA_NUM = { A:1, B:2, C:3, D:4, E:5, F:6, G:7, H:6, I:5, J:4, K:3, L:2, M:1, N:1, O:2, P:3, Q:4, R:5, S:6, T:7, U:6, V:5, W:4, X:3, Y:2, Z:1 };
+  const GEMATRIA_COLOR = { 1:'#c62828', 2:'#c2410c', 3:'#d4a017', 4:'#07925f', 5:'#0e7490', 6:'#6675ff', 7:'#6d28d9' };
+  /* HUB GO-LIVE ROUND 2 2026-11-24 — pill chakra colors (Shawn 2026-11-24 ~08:12Z):
+     the strip's topic pills take their color from their POSITION in the flow —
+     magenta, purple, blue, green, gold, orange, red, then cycling — the same
+     richest deep hues as the sidebar (Laws §3.1/§3.2). No two adjacent pills
+     share a color; no red-with-red. tabColor (gematria by first letter) is
+     kept for reference; the strip no longer calls it. */
+  const PILL_FLOW = ['#a21caf', '#8e24aa', '#0f52ba', '#07925f', '#d4a017', '#c2410c', '#c62828'];
+  function tabColor(key) {
+    const first = String(key || '').trim().charAt(0).toUpperCase();
+    var DEEP_TAB_COLOR={1:'#c62828',2:'#c2410c',3:'#d4a017',4:'#07925f',5:'#0e7490',6:'#3f51b5',7:'#8e24aa',8:'#6d28d9',9:'#a21caf'};
+    return DEEP_TAB_COLOR[GEMATRIA_NUM[first] || 7];
+  }
+  function sortedTabs(tabs) {
+    return tabs.slice().sort((a, b) =>
+      ((b.heart ? 2 : 0) + (b.star ? 1 : 0)) - ((a.heart ? 2 : 0) + (a.star ? 1 : 0)));
+  }
+  function placeNear(anchor, panel, oy) {
+    oy = oy || 8;
+    const r = anchor.getBoundingClientRect();
+    const W = panel.offsetWidth || 280, H = panel.offsetHeight || 160;
+    panel.style.left = Math.min(window.innerWidth - W - 8, Math.max(8, r.left)) + 'px';
+    panel.style.top = Math.min(window.innerHeight - H - 8, r.bottom + oy) + 'px';
+  }
+
+  /* Shared menu + editor (single instances, reused). */
+  const tabMenu = el('div', 'tab-menu');
+  tabMenu.setAttribute('role', 'menu');
+  tabMenu.setAttribute('aria-hidden', 'true');
+  tabMenu.style.display = 'none';
+  const tabPop = el('div', 'tab-pop');
+  tabPop.setAttribute('role', 'dialog');
+  tabPop.setAttribute('aria-modal', 'true');
+  tabPop.style.display = 'none';
+  let tabMenuTab = null, tabPopCreate = false;
+  function closeTabPanels() {
+    tabMenu.style.display = 'none';
+    tabPop.style.display = 'none';
+    tabMenu.setAttribute('aria-hidden', 'true');
+  }
+  document.addEventListener('click', e => {
+    if (!tabMenu.contains(e.target) && !tabPop.contains(e.target) &&
+        !e.target.closest('.smart-tab')) closeTabPanels();
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeTabPanels(); });
+
+/* Intel Today clusters (2026-11-12, Shawn 23:04Z + 23:10Z) — the six
+     categories the smart tabs auto-organize into. Same keyword lists and
+     same priority order as the worker (hub-worker-intel-today.js): a note
+     scores each cluster by keyword hits in its topics + title + opening
+     text; most hits wins; no hits lands in NayaNET / Naya, the home
+     cluster. Every note lands in exactly one category. */
+  const INTEL_CLUSTERS = [
+    { slug: 'intelligent-internet', label: 'The Intelligent Internet', keys: ['intelligent internet', 'new internet', 'intelligent layer', 'new net', 'intelligent net', 'civilization', 'portal', 'the new net'] },
+    { slug: 'ai-is-hiring', label: 'AI Is Hiring', keys: ['ai is hiring', 'hiring', 'taking jobs', 'jobs', 'get paid', 'earn', 'earning', 'revenue', 'pay your bills', 'pay their bills', 'money to pay'] },
+    { slug: 'nayanet-naya', label: 'NayaNET / Naya', keys: ['she is anaya', 'naya means', 'wise one', 'narzan', 'anaya'] },
+    { slug: 'smart-notes', label: 'Smart Notes / Learn in a Minute', keys: ['learn in a minute', 'learn anything', 'in about a minute', 'intelligent block', 'nutshell', 'smart note'] },
+    { slug: 'private-network', label: 'The Private Network / Your Vault', keys: ['private network', 'your vault', "we don't sell your data", "don't sell your data", 'no ads', 'not reading your mail', "don't read your mail", 'private secure vault', 'privacy', 'deleted by default', 'deletion by default', 'secure vault'] },
+    { slug: 'ambassador', label: 'Ambassador', keys: ['ambassador', 'invite the world', 'paid every wednesday', 'every wednesday', 'invite people', 'affiliate'] }
+  ];
+  function intelClusterOf(note) {
+    const hay = (((note.topics || []).join(' ')) + ' ' + (note.category || '') + ' ' + (note.title || '') + ' ' + String(note.subtitle || '').slice(0, 1200)).toLowerCase();
+    let best = null, bestScore = 0;
+    for (const c of INTEL_CLUSTERS) {
+      let s = 0;
+      for (const k of c.keys) { if (hay.indexOf(k) !== -1) s += (k.length > 12 ? 3 : (k.indexOf(' ') !== -1 ? 2 : 1)); }
+      if (s > bestScore) { bestScore = s; best = c.slug; }
+    }
+    return best || 'nayanet-naya';
+  }
+  function smartTabStrip(lensNotes, allNotes) {
+    const seen = [];
+    allNotes.forEach(n => (n.topics || []).forEach(t => { if (!seen.includes(t)) seen.push(t); }));
+    /* Canonical system-tab order: the onboarding journey. Unknown topics keep first-appearance order after. */
+    const CANON = ['Start Here', 'The Intelligence', 'Your Tools', 'Smart Connect', 'The Ecosystem'];
+    seen.sort((a, b) => {
+      const ia = CANON.indexOf(a), ib = CANON.indexOf(b);
+      if (ia !== -1 && ib !== -1) return ia - ib;
+      if (ia !== -1) return -1;
+      if (ib !== -1) return 1;
+      return 0;
+    });
+    /* System tabs: All + per-topic. Human tabs: stored with v9 shape. */
+    const humanStored = readHumanTabs();
+    /* Migrate old shape (no heart/star) to v9. */
+    humanStored.forEach(h => { if (h.heart === undefined) h.heart = false; if (h.star === undefined) h.star = false; });
+    /* System tab heart/star overrides (stored as kind='system-override'). */
+    const sysOverrides = {};
+    humanStored.forEach(h => { if (h.kind === 'system-override') sysOverrides[h.id] = h; });
+    const sysTabs = [{ id: 'all', label: (sysOverrides['all'] && sysOverrides['all'].label) || 'All', topic: (sysOverrides['all'] && sysOverrides['all'].topic) || null, url: (sysOverrides['all'] && sysOverrides['all'].url) || null, kind: 'system',
+        heart: !!(sysOverrides['all'] && sysOverrides['all'].heart),
+        star: !!(sysOverrides['all'] && sysOverrides['all'].star) }]
+      .concat(INTEL_CLUSTERS.map(c => { const ov = sysOverrides['cluster-' + c.slug]; return { id: 'cluster-' + c.slug, label: (ov && ov.label) || c.label, topic: (ov && ov.topic) || null, cluster: c.slug, kind: 'system', heart: !!(ov && ov.heart), star: !!(ov && ov.star), url: (ov && ov.url) || null }; }))
+      .concat(seen.map(t => {
+        const id = topicSlug(t);
+        const ov = sysOverrides[id];
+        return { id, label: (ov && ov.label) || t, topic: (ov && ov.topic) || t, kind: 'system',
+          heart: !!(ov && ov.heart), star: !!(ov && ov.star), url: (ov && ov.url) || null };
+      }));
+    const removedSysTabs = readRemovedSysTabs();
+    const sysTabsLive = sysTabs.filter(t => !removedSysTabs.includes(t.id));
+    const tabs = sortedTabs(
+      sysTabsLive.concat(humanStored.filter(h => h.kind !== 'system-override').map(h => ({ id: h.id, label: h.label, topic: h.topic, kind: 'human', heart: h.heart, star: h.star, url: h.url || null })))
+    );
+    if (!tabs.some(t => t.id === activeSmartTab)) activeSmartTab = 'all';
+
+    const bar = el('div', 'smart-tabs');
+    /* ROUND 10 (item 5a — the checker's traverse arithmetic): the traverse is
+       DEFINED as one end-to-end pass, scrollLeft 0 -> max, and the step is
+       computed from the strip's own live width on every tick, so the pass
+       always takes 120 seconds — the middle of the Laws §1 60-180s ambient
+       band — at any viewport, on any tab count. At the checker's measured
+       1920 geometry (scrollWidth 25,879px, clientWidth 1,268px, pass
+       24,611px) the step is 24,611 x 16 / 120,000 = 3.28px per 16ms tick,
+       i.e. 205px/s, i.e. a 120s pass by construction. The old 1px/50ms
+       (20px/s) made the same pass 1,230s — twelve times the claim and
+       outside the band. It turns back at each end instead of jumping.
+       A hand on the strip pauses it; the citizen's own scroll or tap
+       pauses it for 8 seconds. One interval only — the old one is
+       cleared on every re-render. */
+    /* AREA 19 FIX 2026-12-10 (Smart Tabs / Auto Organizer): the ROUND 10
+       constant-traverse marquee is REMOVED. It scrolled the tab strip
+       every 16ms, so no pill ever sat still: automated real-tap probes
+       timed out waiting for a stable element and coordinate taps landed
+       on moving pills (probe evidence: the-28-scorecard-20261210/group5/
+       area19-work/probe-tabs-phone.json) - the citizen-facing face of
+       Shawn's "SMART TABS - ALL DEAD" verdict. This restores the strip's
+       own FIX 2026-11-16 ruling, recorded directly below: a manual
+       scroller that rests at scrollLeft 0 with "All" fully in view.
+       Any interval a previous render started is cleared, none is set. */
+    try{ if(window._stMarquee){ clearInterval(window._stMarquee); window._stMarquee=null; } }catch(e){}
+    /* FIX 2026-11-16 (item A): the old "gentle auto-scroll" interval moved
+       bar.scrollLeft 1px every 30ms at rest, so the strip drifted right
+       after load and after every interaction and the first tab ("All") sat
+       clipped at the left edge — the selected tab never scrolled back into
+       view. The strip is a manual scroller now: it rests at scrollLeft 0
+       with "All" fully in view, and the citizen scrolls it. (The right-end
+       mid-pill clip is the scroller itself, and stays.) */
+    bar.setAttribute('role', 'tablist');
+    bar.setAttribute('aria-label', 'Smart Tabs — filter the feed by topic');
+    const rerender = () => { closeTabPanels(); window.NayaRouter.render(); };
+
+    function openTabMenu(t, anchor) {
+      tabMenuTab = t;
+      tabMenu.innerHTML = '';
+      [['edit', '\u270F\uFE0F Edit'], ['heart', '\uD83D\uDC9C Set Purple Heart'],
+       ['star', '\u2B50 Set Gold Star'], ['remove', '\u2715 Remove']].forEach(([act, label]) => {
+        const mi = el('div', 'mi', '');
+        mi.textContent = label; mi.setAttribute('data-act', act);
+        mi.addEventListener('click', () => tabMenuAction(act));
+        tabMenu.appendChild(mi);
+      });
+      if (!tabMenu.parentNode) document.body.appendChild(tabMenu);
+      tabMenu.style.display = 'block';
+      tabMenu.setAttribute('aria-hidden', 'false');
+      placeNear(anchor, tabMenu, 6);
+    }
+    function tabMenuAction(act) {
+      closeTabPanels();
+      const t = tabMenuTab; if (!t) return;
+      /* r56 item 23: the old guard that refused Remove on system tabs is
+         gone — Remove removes any tab (system removals persist via
+         readRemovedSysTabs/writeRemovedSysTabs). */
+      const h = readHumanTabs();
+      if (act === 'edit') { openTabEditor(t, false, null); }
+      else if (act === 'heart' || act === 'star') {
+        let x = h.find(x => x.id === t.id);
+        if (!x && t.kind === 'system') {
+          /* System tabs can earn heart/star too — store the override. */
+          x = { id: t.id, label: t.label, topic: t.topic, kind: 'system-override',
+                heart: false, star: false };
+          h.push(x);
+        }
+        if (x) { x.heart = (act === 'heart'); x.star = (act === 'star'); writeHumanTabs(h); rerender(); }
+      }
+      else if (act === 'remove') {
+        writeHumanTabs(h.filter(x => x.id !== t.id));
+        if (t.kind === 'system') { const rm = readRemovedSysTabs(); if (!rm.includes(t.id)) { rm.push(t.id); writeRemovedSysTabs(rm); } }
+        if (activeSmartTab === t.id) activeSmartTab = 'all';
+        rerender();
+      }
+    }
+    function openTabEditor(t, isCreate, anchor) {
+      tabPopCreate = isCreate;
+      tabPop.innerHTML = '';
+      const h3 = el('h3', '', isCreate ? 'Add Tab' : 'Edit Tab');
+      tabPop.appendChild(h3);
+      const row1 = el('div', 'row');
+      const lab1 = document.createElement('label');
+      lab1.innerHTML = 'Label ';
+      const inLabel = document.createElement('input');
+      inLabel.value = t ? t.label : ''; inLabel.placeholder = 'e.g., Design';
+      lab1.appendChild(inLabel); row1.appendChild(lab1); tabPop.appendChild(row1);
+      const row2 = el('div', 'row');
+      const lab2 = document.createElement('label');
+      lab2.innerHTML = 'Topic ';
+      const inTopic = document.createElement('input');
+      inTopic.value = t ? t.topic : ''; inTopic.placeholder = 'Topic to filter';
+      lab2.appendChild(inTopic); row2.appendChild(lab2); tabPop.appendChild(row2);
+      /* Topic suggestions: the real vocabulary — the same source the feed's
+         Smart Tabs and the save-time category picker use — so a human
+         tab's topic can actually match notes. Free text still allowed. */
+      const vocab = [];
+      ((window.NayaFeedIntelligence || {}).notes || []).forEach(n => (n.topics || []).forEach(t => { if (!vocab.includes(t)) vocab.push(t); }));
+      readHumanTabs().forEach(h => { if (h.topic && !vocab.includes(h.topic)) vocab.push(h.topic); });
+      if (vocab.length) {
+        const dl = document.createElement('datalist');
+        dl.id = 'tab-topic-vocab';
+        vocab.forEach(t => { const o = document.createElement('option'); o.value = t; dl.appendChild(o); });
+        inTopic.setAttribute('list', 'tab-topic-vocab');
+        tabPop.appendChild(dl);
+      }
+      const row3 = el('div', 'row');
+      const lab3 = document.createElement('label');
+      lab3.innerHTML = 'URL ';
+      const inUrl = document.createElement('input');
+      inUrl.value = t ? (t.url || '') : ''; inUrl.placeholder = 'Optional — tap opens this address';
+      lab3.appendChild(inUrl); row3.appendChild(lab3); tabPop.appendChild(row3);
+      const toggles = el('div', 'toggles');
+      const tHeart = el('div', 'tgl' + (t && t.heart ? ' on' : ''), '\uD83D\uDC9C Purple Heart');
+      const tStar = el('div', 'tgl' + (t && t.star ? ' on' : ''), '\u2B50 Gold Star');
+      tHeart.addEventListener('click', () => { tHeart.classList.toggle('on'); if (tHeart.classList.contains('on')) tStar.classList.remove('on'); });
+      tStar.addEventListener('click', () => { tStar.classList.toggle('on'); if (tStar.classList.contains('on')) tHeart.classList.remove('on'); });
+      toggles.append(tHeart, tStar); tabPop.appendChild(toggles);
+      const ft = el('div', 'ft');
+      const cancel = el('button', 'btn', 'Cancel');
+      const save = el('button', 'btn primary', 'Save');
+      cancel.addEventListener('click', closeTabPanels);
+      save.addEventListener('click', () => {
+        const label = inLabel.value.trim() || 'New';
+        const topic = inTopic.value.trim() || label;
+        const heart = tHeart.classList.contains('on'), star = tStar.classList.contains('on');
+        const h = readHumanTabs();
+        if (isCreate) {
+          const nt = { id: 'human-' + Date.now().toString(36), label, topic, heart, star, url: inUrl.value.trim() };
+          h.push(nt); writeHumanTabs(h); activeSmartTab = nt.id;
+        } else if (t) {
+          const x = h.find(x => x.id === t.id);
+          if (x) { x.label = label; x.topic = topic; x.heart = heart; x.star = star; x.url = inUrl.value.trim(); writeHumanTabs(h); } else if (t) { h.push({ id: t.id, label, topic, kind: 'system-override', heart, star, url: inUrl.value.trim() }); writeHumanTabs(h); }
+        }
+        closeTabPanels(); rerender();
+      });
+      ft.append(cancel, save); tabPop.appendChild(ft);
+      if (!tabPop.parentNode) document.body.appendChild(tabPop);
+      tabPop.style.display = 'block';
+      if (anchor) placeNear(anchor, tabPop, 6);
+      else { tabPop.style.left = '50%'; tabPop.style.top = '120px'; tabPop.style.transform = 'translateX(-50%)'; }
+      setTimeout(() => inLabel.focus(), 50);
+    }
+
+    /* SWAP 6b (2026-12-03): first-frame colours are the Set's too — the same
+       table paintSmartTabs repaints with, applied at build so a re-rendered
+       strip never flashes the old flow. */
+    let snPrevTc = null;
+    const SN_SET_COLORS = {'The Intelligence':'#07925f','Your Tools':'#d4a017','Smart Connect':'#c2410c','The Ecosystem':'#c62828','Report':'#3f51b5','Vision':'#70307f','Design':'#5e166e','Proof':'#0f52ba','Ambassador':'#07925f','Start Here':'#d4a017','The Private Network':'#c2410c','Your Vault':'#c62828','The Private Network / Your Vault':'#c2410c'};
+    const SN_SET_GLOW = {'#8e24aa':'rgba(142,36,170,.72)','#07925f':'rgba(7,146,95,.72)','#d4a017':'rgba(212,160,23,.72)','#c2410c':'rgba(194,65,12,.72)','#c62828':'rgba(198,40,40,.72)','#3f51b5':'rgba(63,81,181,.72)','#70307f':'rgba(112,48,127,.72)','#5e166e':'rgba(94,22,110,.72)','#0f52ba':'rgba(15,82,186,.72)'};
+    const SN_SET_CYCLE = ['#8e24aa','#0f52ba','#07925f','#d4a017','#c2410c','#c62828']; /* SHAWN'S FLOW LAW 2026-12-06 ~15:47 MST: purple, blue, green, gold, orange, red, back to purple — by position, cycling. Supersedes the per-label table for ORDER (his screenshot ran purple, purple, blue, purple, blue). */
+    function snSetTc(label, idx) {
+      let c = SN_SET_CYCLE[(idx || 0) % SN_SET_CYCLE.length]; /* flow law: colour by POSITION in the strip, never by label */
+      let guard = 0;
+      while (c === snPrevTc && guard < 8) { c = SN_SET_CYCLE[(SN_SET_CYCLE.indexOf(c) + 1) % SN_SET_CYCLE.length]; guard++; }
+      snPrevTc = c;
+      return c;
+    }
+    function snPill(t, idx) {
+      const b = el('button', 'smart-tab' + (t.id === activeSmartTab ? ' active' : '') +
+        (t.heart ? ' heart' : '') + (t.star ? ' starred' : ''));
+      const _stc = snSetTc(t.label, idx);
+      b.style.setProperty('--tc', _stc);
+      b.style.setProperty('--c', _stc);
+      b.style.setProperty('--cg', SN_SET_GLOW[_stc]);
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-selected', t.id === activeSmartTab ? 'true' : 'false');
+      b.title = t.kind === 'human' ? 'Your tab · ' + t.topic + ' · saved on this device'
+        : (t.cluster ? 'Category · ' + t.label + ' — Intel Today' : (t.topic ? 'Topic · ' + t.topic : 'The full feed — everything, newest first'));
+      b.innerHTML = '<span class="sn-label">' + esc(t.label) + '</span>' +
+        (t.heart ? '<span class="sn-mark" aria-hidden="true">\uD83D\uDC9C</span>' :
+         t.star ? '<span class="sn-mark" aria-hidden="true">\u2B50</span>' : '');
+      const more = el('button', 'sn-more', ''); more.innerHTML = '<span class="jwrap s26"><span class="jscale"><span class="jewel"><span class="jt">\u2026</span></span></span></span>';
+      more.type = 'button';
+      more.setAttribute('aria-label', 'Tab options for ' + t.label);
+      more.addEventListener('click', ev => { ev.stopPropagation(); openTabMenu(t, b); });
+      b.appendChild(more);
+      const go = () => { if (t.url) { window.location.href = t.url; return; } activeSmartTab = t.id; rerender(); };
+      b.addEventListener('click', go);
+      b.addEventListener('contextmenu', ev => { ev.preventDefault(); openTabMenu(t, b); });
+      /* Roving keyboard: arrows move, Home/End jump. */
+      b.addEventListener('keydown', ev => {
+        if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(ev.key)) return;
+        ev.preventDefault();
+        const pills = [...bar.querySelectorAll('.smart-tab')];
+        let n = pills.indexOf(b);
+        if (ev.key === 'ArrowRight') n = Math.min(pills.length - 1, n + 1);
+        else if (ev.key === 'ArrowLeft') n = Math.max(0, n - 1);
+        else if (ev.key === 'Home') n = 0;
+        else n = pills.length - 1;
+        if (pills[n]) pills[n].focus();
+      });
+      return b;
+    }
+
+    tabs.forEach((t, i) => bar.appendChild(snPill(t, i)));
+    const add = el('button', 'smart-tab add-tab');
+    add.setAttribute('aria-label', 'Add a tab');
+    add.title = 'Add your own tab';
+    add.innerHTML = '<span class="sn-label">\uFF0B Add</span>';
+    add.addEventListener('click', ev => { ev.stopPropagation(); openTabEditor(null, true, add); });
+    bar.appendChild(add);
+    bar.scrollLeft = 0; /* FIX 2026-11-16 (item A): "All" fully in view at rest, after interactions, after reload. */
+    /* AMENDMENT 2026-11-18 (D, Shawn 00:47Z): the tabs must scroll for a
+       mouse too. The overflow rule was already there (overflow-x:auto,
+       L1344) and touch/trackpad swipe already worked — but a desktop
+       wheel scrolls the PAGE vertically, so the row read as static and
+       clipped. A wheel over the strip now moves it sideways (deltaY →
+       scrollLeft), but only while the strip still has room to move that
+       way; at either end the page scrolls as normal. The fade edge and
+       the hidden scrollbar stay — the wheel is what desktop was missing. */
+    bar.addEventListener('wheel', function (ev) {
+      if (!ev.deltaY) return;
+      var max = bar.scrollWidth - bar.clientWidth;
+      if (max <= 0) return;
+      if ((ev.deltaY > 0 && bar.scrollLeft >= max) || (ev.deltaY < 0 && bar.scrollLeft <= 0)) return;
+      ev.preventDefault();
+      bar.scrollLeft = Math.max(0, Math.min(max, bar.scrollLeft + ev.deltaY));
+    }, { passive: false });
+    return { bar, tabs };
+  }
+
+  /* ═══ THE JOINTS ═══ */
+  var L5 = { built: false, stripEl: null, tabs: [], notes: [], sig: '' };
+  var BOXES = ['personal', 'business', 'world'];
+  var LABEL = { personal: 'Personal', business: 'Business', world: 'World' };
+  var BOXCOLOR = { personal: '#8e24aa', business: '#0f52ba', world: '#d4a017' };
+  var BOXGLYPH = { personal: '◆', business: '✦', world: '★' };
+
+  /* JOINT — re-render out: the one call that left the page in the Hub
+     lands here, on the module's own mail feed. */
+  window.NayaRouter = { render: function () { applyTabFilter(); } };
+  window.NayaFeedIntelligence = { notes: [] };
+
+  function faceMail() { var b = document.getElementById('ft-mail'); if (b) b.click(); }
+  function faceDM() { var b = document.getElementById('ft-dm'); if (b) b.click(); }
+
+  /* JOINT — tabs data-in: the feed's own records, classified by the
+     module's own organizer. */
+  function mailNotes() {
+    var out = [], seen = {};
+    function push(r) {
+      if (!r || typeof r !== 'object') return;
+      var box = 'world';
+      try { if (window.__mailOrg && window.__mailOrg.classify) box = window.__mailOrg.classify(r) || 'world'; } catch (e) {}
+      if (BOXES.indexOf(box) < 0) box = 'world';
+      var from = r.from || r.sender || r.who || r.from_alias || '';
+      var title = String(r.headline || r.subject || r.title || '').trim();
+      var body = String(r.body || r.snippet || r.preview || '').replace(/\s+/g, ' ').trim();
+      var id = 'l5n-' + (r._tid || r.id || r._id || (title + '|' + from));
+      if (seen[id]) return; seen[id] = 1;
+      out.push({ id: id, title: title || '(no headline)', subtitle: body.slice(0, 140), topics: [LABEL[box]], topic: LABEL[box], ts: r.ts || r.time || 0, _box: box });
+    }
+    try { if (window.__mailOrg) window.__mailOrg.gather().forEach(push); } catch (e) {}
+    try { (window.__rpRealRecords || []).forEach(push); } catch (e) {}
+    return out;
+  }
+
+  function rebuildStrip() {
+    var notes = mailNotes();
+    window.NayaFeedIntelligence.notes = notes;
+    L5.notes = notes;
+    L5.sig = notes.map(function (n) { return n.id; }).join('|');
+    var built = smartTabStrip(notes, notes);
+    L5.tabs = built.tabs;
+    if (L5.stripEl && L5.stripEl.parentNode) L5.stripEl.parentNode.replaceChild(built.bar, L5.stripEl);
+    else { var seat = $('#l5-tabs'); if (seat) seat.appendChild(built.bar); }
+    L5.stripEl = built.bar;
+  }
+  function refreshTabs() {
+    var notes = mailNotes();
+    window.NayaFeedIntelligence.notes = notes;
+    L5.notes = notes;
+    var sig = notes.map(function (n) { return n.id; }).join('|');
+    if (L5.stripEl && sig === L5.sig) return;
+    rebuildStrip();
+  }
+
+  /* JOINT — a tab stands on the MAIL: a box topic drives the module's
+     own organizer; any other topic or a cluster filters the feed's own
+     cards by their own words. */
+  function applyTabFilter() {
+    rebuildStrip();
+    var act = null;
+    for (var i = 0; i < L5.tabs.length; i++) if (L5.tabs[i].id === activeSmartTab) act = L5.tabs[i];
+    if (!act) act = L5.tabs[0];
+    var feed = $('#f21Feed'); if (!feed) return;
+    var cards = $$('.f21-card', feed);
+    function showAll() { cards.forEach(function (c) { c.style.display = ''; }); }
+    if (!act || act.id === 'all') { showAll(); return; }
+    if (act.topic) {
+      var box = String(act.topic).toLowerCase();
+      if (BOXES.indexOf(box) >= 0) {
+        if (window.__mailOrg) window.__mailOrg.set(box);
+        syncLens();
+        return; /* the module's own render() rebuilt the feed for this box */
+      }
+      var q = String(act.topic).toLowerCase();
+      cards.forEach(function (c) { c.style.display = c.textContent.toLowerCase().indexOf(q) >= 0 ? '' : 'none'; });
+      return;
+    }
+    if (act.cluster) {
+      var titles = {};
+      L5.notes.forEach(function (n) { try { if (intelClusterOf(n) === act.cluster) titles[n.title] = 1; } catch (e) {} });
+      cards.forEach(function (c) { var t = $('.f21-title', c); c.style.display = (t && titles[t.textContent.trim()]) ? '' : 'none'; });
+      return;
+    }
+    showAll();
+  }
+
+  function syncLens() {
+    var cur = null;
+    try { cur = window.__mailOrg ? window.__mailOrg.current() : null; } catch (e) {}
+    $$('#l5-lens .lens-tab[data-box]').forEach(function (b) {
+      var on = b.getAttribute('data-box') === cur;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-current', on ? 'true' : 'false');
+    });
+    var mailOn = !!($('#face-mail') && $('#face-mail').classList.contains('on'));
+    $$('#l5-lens .lens-tab[data-face]').forEach(function (b) {
+      b.classList.toggle('active', (b.getAttribute('data-face') === 'mail') === mailOn);
+    });
+  }
+
+  /* The cleanup — the fake top comes off, the real organs are rescued
+     first. Re-run on a decaying schedule: the module's own seams
+     settle over ~60s (the eco builder among them), and every re-run
+     is a no-op once the page stands clean. */
+  function cleanup() {
+    var hold = document.getElementById('l5-hold');
+    if (!hold) {
+      hold = el('div', '');
+      hold.id = 'l5-hold';
+      hold.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(hold);
+    }
+    ['btn-contacts', 'btn-notif', 'ft-mail', 'ft-dm'].forEach(function (id) {
+      var b = document.getElementById(id);
+      if (b && b.parentNode !== hold) hold.appendChild(b);
+    });
+    /* The face buttons work through the module's mode buttons: an
+       #ft-mail click clicks .lc-mode[data-mode="mail"], whose own
+       wiring switches the face. The mode buttons live inside
+       .lc-switch — rescue them into the hold before it is removed,
+       or the faces can never switch. */
+    $$('.lc-mode').forEach(function (b) {
+      if (b.parentNode !== hold) hold.appendChild(b);
+    });
+    var org = $('#rp-org'), fm = $('#face-mail'), f21 = $('#f21Bar');
+    if (org && fm && org.parentNode !== fm) {
+      if (f21 && f21.parentNode === fm) fm.insertBefore(org, f21);
+      else fm.insertBefore(org, fm.firstChild);
+    }
+    var nm = document.getElementById('f20NewMail'), app = document.getElementById('mailApp');
+    if (nm && app && nm.parentNode !== app) app.appendChild(nm);
+    /* The rail's people list is the mirror source for the contacts
+       panel's roster (the SMT engine renders the panel list, the rail
+       list mirrors it — mirrorRail bridges the two). The visible rail
+       goes; its list is rescued into the hold so the panel keeps the
+       full roster it stands with today. */
+    var spl = document.getElementById('smtPeopleList');
+    if (spl && spl.parentNode !== hold) hold.appendChild(spl);
+    var who = $('.lc-dayline .who') || $('.lc-top .who');
+    if (who) who.remove();
+    ['smt-top', 'smt-rail'].forEach(function (id) {
+      var n = document.getElementById(id);
+      if (n) n.remove();
+    });
+    var dl = $('.lc-dayline'); if (dl) dl.remove();
+    var sw = $('.lc-switch'); if (sw) sw.remove();
+    var eco = $('#rp-rail-eco .smt-eco'); if (eco) eco.remove();
+    /* The SMT eco builder re-injects its content on a 60s watch after
+       boot; an observer on the rail takes the content back out the
+       moment it lands, so the rail stands empty from the first pass. */
+    var rail = document.getElementById('rp-rail-eco');
+    if (rail && !rail._l5Watched) {
+      rail._l5Watched = true;
+      new MutationObserver(function () {
+        var e = rail.querySelector('.smt-eco');
+        if (e) e.remove();
+      }).observe(rail, { childList: true, subtree: true });
+    }
+  }
+
+  function glyphOf(id, size) {
+    var b = document.getElementById(id);
+    if (!b) return '';
+    var s = b.querySelector('svg');
+    if (!s) return b.innerHTML;
+    var c = s.cloneNode(true);
+    c.removeAttribute('width'); c.removeAttribute('height');
+    c.setAttribute('width', String(size)); c.setAttribute('height', String(size));
+    return c.outerHTML;
+  }
+
+  function assemble() {
+    if (L5.built) return;
+    L5.built = true;
+    cleanup();
+    var main = $('.lc-main');
+    if (!main) return;
+    var top = el('div', '');
+    top.id = 'l5-top';
+
+    /* ── the bar — the Hub's construction, seated on mail's own page ── */
+    var bar = el('header', 'top btnset');
+    bar.id = 'l5-bar';
+    var feedBtn = el('button', 'hub-obsidian-btn pill', '<span class="orb sym-orb r76-sym" style="--s:26px;--glow:rgba(15,82,186,.6)" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><circle cx="6" cy="18" r="1.7" fill="#fff" stroke="none"/><path d="M4.5 10.8a9.5 9.5 0 0 1 8.7 8.7M4.5 4.8a15.5 15.5 0 0 1 14.7 14.7"/></svg></span>Feed');
+    feedBtn.setAttribute('type', 'button');
+    feedBtn.setAttribute('aria-label', 'Feed — your mail feed');
+    feedBtn.setAttribute('title', 'Feed — your mail feed');
+    feedBtn.style.setProperty('--glow', '#0f52ba');
+    feedBtn.style.setProperty('--c', '#0f52ba');
+    feedBtn.style.setProperty('--cg', 'rgba(15,82,186,.72)');
+    feedBtn.setAttribute('id', 'uhFeedBtn');
+    /* JOINT — the Feed pill: mail's home view (the mail face, top). */
+    feedBtn.addEventListener('click', function () {
+      faceMail();
+      var sc = $('#scroll'); if (sc) sc.scrollTop = 0;
+    });
+    bar.appendChild(feedBtn);
+
+    /* the stamp, centred in the bar — the Hub's seat class, its own
+       stampHTML, its own minute tick (armStampTick below). */
+    var stamp = el('div', 'ib-stamp gb-stamp');
+    stamp.id = 'l5-stamp';
+    stamp.innerHTML = stampHTML();
+    stamp._gbMin = new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+    bar.appendChild(stamp);
+
+    var ecoWrap = el('div', '');
+    ecoWrap.style.cssText = 'position:relative;display:flex;';
+    /* JOINT — the people button in the PowerCast seat: the Hub's
+       powercast-topbtn dress, the module's own people glyph, and a
+       click that lands on the module's own #btn-contacts. */
+    var peopleBtn = el('button', 'powercast-topbtn pill', '<span class="orb sym-orb r76-sym" style="--s:26px;--glow:rgba(212,160,23,.6)" aria-hidden="true">' + glyphOf('btn-contacts', 20) + '</span>People');
+    peopleBtn.setAttribute('type', 'button');
+    peopleBtn.style.setProperty('--c', '#d4a017');
+    peopleBtn.style.setProperty('--cg', 'rgba(212,160,23,.72)');
+    peopleBtn.setAttribute('aria-label', 'People — your contacts');
+    peopleBtn.setAttribute('title', 'People — your contacts');
+    peopleBtn.addEventListener('click', function () {
+      var b = document.getElementById('btn-contacts');
+      if (b) b.click();
+    });
+    ecoWrap.appendChild(peopleBtn);
+    bar.appendChild(ecoWrap);
+
+    /* JOINT — the bell: the module's own bell glyph in the bar's jewel
+       dress; the click lands on the module's own #btn-notif (H7). */
+    var bellBtn = el('button', 'rail-toggle', glyphOf('btn-notif', 22));
+    bellBtn.setAttribute('type', 'button');
+    bellBtn.setAttribute('aria-label', 'Notifications');
+    bellBtn.setAttribute('title', 'Notifications');
+    bellBtn.addEventListener('click', function () {
+      var b = document.getElementById('btn-notif');
+      if (b) b.click();
+    });
+    bar.appendChild(bellBtn);
+
+    /* the menu jewel — the Hub's own construction, verbatim svg. */
+    var menuBtn = el('button', 'rail-toggle', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M9.5 6H20M9.5 12H20M9.5 18H20"/><circle cx="5" cy="6" r="1.3" fill="currentColor" stroke="none"/><circle cx="5" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="5" cy="18" r="1.3" fill="currentColor" stroke="none"/></svg>');
+    menuBtn.setAttribute('type', 'button');
+    menuBtn.setAttribute('aria-label', 'Smart Lists');
+    menuBtn.setAttribute('title', 'Smart Lists');
+    /* JOINT — the jewel opens the module's own Smart Lists. */
+    menuBtn.addEventListener('click', function () {
+      var b = document.getElementById('btn-lists');
+      if (b) { b.click(); return; }
+      var p = document.getElementById('panel-lists');
+      if (p) p.classList.toggle('open');
+    });
+    bar.appendChild(menuBtn);
+    top.appendChild(bar);
+
+    /* ── the search — the Hub's construction; the glyph is the Hub's
+       own search path. JOINT: the input filters this page's own
+       people, mail and conversation boards. ── */
+    var searchWrap = el('section', 'searchWrap');
+    searchWrap.innerHTML =
+      '<div class="searchRow" role="search">' +
+      '<span class="search-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg></span>' +
+      '<input type="search" id="chassisSearch" placeholder="Search your intelligence…" aria-label="Search your intelligence" autocomplete="off">' +
+      '</div>';
+    var searchInput = searchWrap.querySelector('input');
+    var searchTimer = null;
+    searchInput.addEventListener('input', function () {
+      if (searchTimer) clearTimeout(searchTimer);
+      searchTimer = setTimeout(function () {
+        var q = searchInput.value.trim().toLowerCase();
+        var rail = document.getElementById('pcRailSearch');
+        if (rail && rail.value !== searchInput.value) {
+          rail.value = searchInput.value;
+          rail.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+        $$('#f21Feed .f21-card').forEach(function (c) {
+          c.style.display = (!q || c.textContent.toLowerCase().indexOf(q) >= 0) ? '' : 'none';
+        });
+        $$('#rp-live-conv .lc-row').forEach(function (r) {
+          r.style.display = (!q || r.textContent.toLowerCase().indexOf(q) >= 0) ? '' : 'none';
+        });
+      }, 250);
+    });
+    top.appendChild(searchWrap);
+
+    /* ── the lens row — the Hub's primo lens construction; the three
+       lenses are the module's own boxes, in the module's own colours;
+       Mail · Messenger ride the row's end as its face seats. ── */
+    var lens = el('nav', 'lens-tabs');
+    lens.id = 'l5-lens';
+    lens.setAttribute('aria-label', 'Mail lens');
+    BOXES.forEach(function (key) {
+      var b = el('button', 'primo theme-purple elev-2 lens-tab lens-' + key);
+      b.setAttribute('type', 'button');
+      b.setAttribute('data-box', key);
+      b.setAttribute('aria-label', LABEL[key] + ' — your ' + LABEL[key].toLowerCase() + ' mail');
+      b.title = LABEL[key] + ' mail';
+      b.innerHTML = '<span class="tab-jewel" style="--jc:' + BOXCOLOR[key] + '">' + BOXGLYPH[key] + '</span><span class="lens-words"><b>' + LABEL[key].toUpperCase() + '</b></span>';
+      b.addEventListener('click', function () {
+        /* The module's face machinery settles async after a face click
+           and can re-state the box it held; the citizen's chosen box is
+           stated, then re-stated once the face has landed. */
+        faceMail();
+        if (window.__mailOrg) window.__mailOrg.set(key);
+        setTimeout(function () {
+          if (window.__mailOrg && window.__mailOrg.current() !== key) window.__mailOrg.set(key);
+          syncLens();
+        }, 220);
+        syncLens();
+        refreshTabs();
+      });
+      lens.appendChild(b);
+    });
+    [['mail', 'MAIL', 'Mail — the mail face'], ['dm', 'MESSENGER', 'Messenger — the conversation face']].forEach(function (f) {
+      var b = el('button', 'primo theme-purple elev-2 lens-tab lens-face');
+      b.setAttribute('type', 'button');
+      b.setAttribute('data-face', f[0]);
+      b.setAttribute('aria-label', f[2]);
+      b.title = f[2];
+      b.innerHTML = '<span class="lens-words"><b>' + f[1] + '</b></span>';
+      b.addEventListener('click', function () {
+        if (f[0] === 'mail') faceMail(); else faceDM();
+        syncLens();
+      });
+      lens.appendChild(b);
+    });
+    top.appendChild(lens);
+
+    /* ── the Smart Tabs seat — the transplanted strip stands here ── */
+    var tabsSeat = el('div', '');
+    tabsSeat.id = 'l5-tabs';
+    top.appendChild(tabsSeat);
+
+    var sc = $('#scroll');
+    if (sc && sc.parentNode === main) main.insertBefore(top, sc);
+    else main.insertBefore(top, main.firstChild);
+
+    /* the restore seat for the typing fold */
+    var showTop = el('button', 'l5-showtop', 'Show the top');
+    showTop.setAttribute('type', 'button');
+    showTop.setAttribute('aria-label', 'Show the top');
+    showTop.addEventListener('click', function () { document.body.classList.remove('l5-typing'); });
+    main.insertBefore(showTop, top.nextSibling);
+
+    rebuildStrip();
+    syncLens();
+    armStampTick();
+  }
+
+  /* JOINT — the typing fold (new wiring): typing in either composer
+     folds the top away; the restore button above brings it back.
+     The fold answers the citizen's hand only: the module's own boot
+     dispatches input events while it restores the draft, and those
+     must not fold the top before anyone has typed. A real hand —
+     a tap, a key, a focus inside a composer — arms the fold first. */
+  var citizenHand = false;
+  ['pointerdown', 'keydown', 'focusin'].forEach(function (type) {
+    document.addEventListener(type, function (e) {
+      var t = e.target;
+      if (t && t.closest && (t.closest('#composer') || t.closest('#mailApp'))) citizenHand = true;
+    }, true);
+  });
+  function foldCheck(e) {
+    if (!citizenHand) return;
+    var t = e.target;
+    if (t && t.closest && (t.closest('#composer') || t.closest('#mailApp'))) {
+      document.body.classList.add('l5-typing');
+    }
+  }
+  document.addEventListener('input', foldCheck);
+
+  /* THE CONTACT CARD — a named gap, honestly carried (leg-5 report):
+     the people bar's tap opens the SMT card (#smt-card), whose own
+     registry carries a single match percentage and no per-area rows.
+     The per-area percentages exist only in the base PEOPLE table,
+     which is closure-scoped inside the base face script — no window
+     path reaches it (probed: typeof PEOPLE === 'undefined';
+     __smtEngine.byAlias returns the seed record, pct only). The
+     module's OTHER card — the base openCard into #panel-card, opened
+     from conversation orbs — already renders per-area rows from that
+     table in its own scope, and stands untouched. Wiring the SMT
+     card's areas would require editing the module's own script or
+     inventing numbers; this seam does neither. */
+
+  /* boot — wait for the module's own organs, then stand the top.
+     The decaying re-runs outlast the module's settle seams (~60s). */
+  var tries = 0;
+  var iv = setInterval(function () {
+    tries++;
+    var ready = document.getElementById('btn-send') && window.__eliteThreads && document.getElementById('face-mail');
+    if (ready || tries > 75) { clearInterval(iv); assemble(); }
+  }, 400);
+  [1000, 3000, 6000, 12000, 25000, 45000, 75000].forEach(function (ms) {
+    setTimeout(function () { cleanup(); refreshTabs(); syncLens(); }, ms);
+  });
+})();
+
+</script>
+<script id="l5-notif-js">
+/* notif-panel.js — Area 27 seam.
+   Restructures ONLY #panel-notif, in place, from the module's own markup:
+   - headline becomes NAYANET in big capitals, with a plain tagline under it
+   - each kind board gets a CAPS headline + a quoted subheadline (the module's
+     own words, quoted — nothing invented)
+   - kinds are keyed data-nk so the seam CSS can light each in its own colour
+     (spectrum order: messages sapphire, mail gold, lists purple)
+   - a live line counts the doors open RIGHT NOW from the real checkboxes /
+     the module's own store (lc-notif-v1) — no signal, no number
+   - the bell badge mirrors the module's own unread-mail signal only:
+     #cats-badge (renderRailCounts) or unread inbox boards in the DOM.
+     Zero or no signal = badge hidden. Never an invented number.
+   Persistence is NOT re-implemented here: the module's FINAL seam already
+   persists every [data-nt] toggle and the [data-ne] email field to
+   localStorage 'lc-notif-v1'. This seam rides that store and reads it.
+   rev5 adds the ROUTING CURE (see wireRouting below): the notifications
+   door opens this panel in place and never routes to a mail page. */
+(function () {
+  'use strict';
+  var KINDS = [
+    { key: 'messages', caps: 'MESSAGES' },
+    { key: 'mail', caps: 'SMART MAIL' },
+    { key: 'lists', caps: 'MY SMART LISTS' }
+  ];
+  /* Harvested glyphs — verbatim from the module's own orbs in
+     notif-proof.html (DM orb / Mail orb / #btn-lists Smart Lists orb).
+     rev4 glyph cure (item 11): the lists glyph is the module's own
+     #btn-lists orb SVG, byte-for-byte in path/circle data (only the
+     source's width/height presentation attributes are dropped, exactly
+     as the mail glyph above was taken from its orb). */
+  var GLYPHS = {
+    messages: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12z"/><circle cx="9" cy="12" r="1.2" fill="#fff"/><circle cx="13" cy="12" r="1.2" fill="#fff"/></svg>',
+    mail: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5L12 13l8.5-6.5"/></svg>',
+    lists: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4.5" cy="6" r="1.3" fill="#fff"/><circle cx="4.5" cy="12" r="1.3" fill="#fff"/><circle cx="4.5" cy="18" r="1.3" fill="#fff"/></svg>'
+  };
+  var JEWELC = {
+    messages: ['#0f52ba', 'rgba(15,82,186,.72)'],
+    mail: ['#d4a017', 'rgba(212,160,23,.72)'],
+    lists: ['#8e24aa', 'rgba(142,36,170,.72)']
+  };
+  function tile(n) {
+    return String(n).split('').map(function (d) {
+      return '<span class="np-tile d' + d + '"><span class="cap"></span><span class="num">' + d + '</span></span>';
+    }).join('');
+  }
+
+  function build() {
+    var panel = document.getElementById('panel-notif');
+    if (!panel || panel.getAttribute('data-np-built') === '1') return;
+    var scroll = panel.querySelector('.lc-notif');
+    if (!scroll) return;
+
+    /* Headline row: the panel's own title becomes the brand headline. */
+    var h2 = panel.querySelector('.lc-crow h2');
+    if (h2) h2.textContent = 'Notifications';
+
+    /* rev4 cure 6 — ONE headline: the h2 above is the only headline.
+       The rev3 NAYANET brand block + tagline are NOT created any more
+       (duplicated 25px headlines + tagline + live line before board one). */
+    var live = document.createElement('p');
+    live.className = 'np-live';
+    live.id = 'np-live';
+    scroll.insertBefore(live, scroll.firstChild);
+
+    /* The module's long intro paragraph is replaced by the tagline above. */
+    var intro = scroll.querySelector('p.sub');
+    if (intro) intro.remove();
+
+    /* Kind boards: CAPS headline + quoted subheadline, keyed by colour. */
+    var kinds = scroll.querySelectorAll('.nl-kind');
+    kinds.forEach(function (kind, i) {
+      var meta = KINDS[i] || KINDS[KINDS.length - 1];
+      kind.setAttribute('data-nk', meta.key);
+      var lab = kind.querySelector(':scope > .nt-lab');
+      var sub = kind.querySelector(':scope > .nt-sub');
+      if (lab) {
+        lab.textContent = meta.caps; lab.classList.add('np-head');
+        /* rev4 cure 3 + glyph cure — harvested glyph in a harvested jewel,
+           per kind.
+           messages: the module's own DM orb glyph (chat bubble + dots).
+           mail: the module's own Mail orb glyph (envelope).
+           lists: the module's own #btn-lists Smart Lists orb glyph
+           (three lines + three bullet circles) — harvested verbatim;
+           the rev4 maker's "no harvested glyph exists" claim was proven
+           wrong by the rev4 re-scorer; no glyph invented. */
+        var glyph = GLYPHS[meta.key];
+        if (glyph) {
+          var j = document.createElement('span');
+          j.className = 'np-jewel';
+          j.setAttribute('aria-hidden', 'true');
+          j.style.setProperty('--jc', JEWELC[meta.key][0]);
+          j.style.setProperty('--jcg', JEWELC[meta.key][1]);
+          j.innerHTML = glyph;
+          lab.insertBefore(j, lab.firstChild);
+        }
+      }
+      if (sub) { sub.textContent = '\u201C' + sub.textContent.trim() + '\u201D'; sub.classList.add('np-quote'); }
+    });
+
+    panel.setAttribute('data-np-built', '1');
+    syncLive();
+    syncBadge();
+  }
+
+  /* Doors open now — counted from the real toggle state on this device. */
+  function syncLive() {
+    var live = document.getElementById('np-live');
+    if (!live) return;
+    var boxes = document.querySelectorAll('#panel-notif [data-nt]');
+    if (!boxes.length) { live.textContent = ''; return; }
+    var on = 0;
+    boxes.forEach(function (b) { if (b.checked) on++; });
+    /* rev4 cure 2 — point first: the counts ARE digit tiles, first in line. */
+    live.innerHTML = tile(on) + '<span>of</span>' + tile(boxes.length) +
+      '<span>doors open on this device</span>';
+  }
+
+  /* Bell badge — the module's unread-mail signal, or nothing. */
+  function unreadSignal() {
+    var badge = document.getElementById('cats-badge');
+    if (badge && !badge.hidden) {
+      var n = parseInt(badge.textContent, 10);
+      if (!isNaN(n) && n > 0) return n;
+    }
+    var unread = document.querySelectorAll('.lc-inbox.unread');
+    return unread.length;
+  }
+  function syncBadge() {
+    var bell = document.getElementById('btn-notif');
+    if (!bell) return;
+    var b = bell.querySelector('.np-badge');
+    if (!b) {
+      b = document.createElement('span');
+      b.className = 'np-badge';
+      b.setAttribute('aria-label', 'Unread mail');
+      bell.appendChild(b);
+    }
+    var n = unreadSignal();
+    if (n > 0) { b.textContent = n > 9 ? '9+' : String(n); b.classList.add('on'); }
+    else { b.textContent = ''; b.classList.remove('on'); }
+  }
+
+  /* rev5 ROUTING CURE (Section 27 first real round, 2026-12-11) — names are
+     promises (§27 note; Eleven Laws #5): the notifications door opens THIS
+     panel, in place; it never routes the citizen away to a mail page.
+     Built from the module's own mechanism (FINAL seam myOpen: remove .on
+     from every .lc-panel, add .on to #panel-notif — open-only, so calling
+     it twice can never close the panel):
+     1. #btn-notif (the bell) is bound by the seam as well as by the module,
+        so the door works even on a host where the module's own binding
+        script is absent or runs after the seam.
+     2. Any notifications-identified LINK whose href points at a mail
+        destination (the old behaviour on record: the button routes to the
+        old mail) is stopped — the click is preventDefault'd and the real
+        panel opens instead. A link counts as notifications-identified only
+        when its title, aria-label or text says Notifications; a link that
+        is honestly mail is untouched. */
+  function openPanel() {
+    document.querySelectorAll('.lc-panel').forEach(function (p) { p.classList.remove('on'); });
+    var panel = document.getElementById('panel-notif');
+    if (panel) panel.classList.add('on');
+  }
+  function isNotifMailLink(a) {
+    var id = ((a.getAttribute('title') || '') + ' ' + (a.getAttribute('aria-label') || '') + ' ' + (a.textContent || '')).toLowerCase();
+    if (id.indexOf('notification') === -1) return false;
+    var href = (a.getAttribute('href') || '').toLowerCase();
+    return href.indexOf('mail') !== -1;
+  }
+  function wireRouting() {
+    var bell = document.getElementById('btn-notif');
+    if (bell && bell.getAttribute('data-np-door') !== '1') {
+      bell.setAttribute('data-np-door', '1');
+      bell.addEventListener('click', function () { openPanel(); });
+    }
+    document.querySelectorAll('a[href]').forEach(function (a) {
+      if (!isNotifMailLink(a) || a.getAttribute('data-np-door') === '1') return;
+      a.setAttribute('data-np-door', '1');
+      a.addEventListener('click', function (e) { e.preventDefault(); openPanel(); });
+    });
+  }
+  /* The guard must hold for links seated at ANY time, not only links
+     present while the seam loads (the first rev5 probe proved a late-seated
+     link still navigated): one capture-phase delegated listener covers
+     every present and future link, forever. preventDefault in capture
+     phase runs before any navigation; openPanel is open-only, so the
+     direct binding above and this listener firing together is harmless. */
+  var routingGuardWired = false;
+  function wireRoutingGuard() {
+    if (routingGuardWired) return;
+    routingGuardWired = true;
+    document.addEventListener('click', function (e) {
+      var t = e.target;
+      var a = t && t.closest ? t.closest('a[href]') : null;
+      if (a && isNotifMailLink(a)) { e.preventDefault(); openPanel(); }
+    }, true);
+  }
+
+  function wire() {
+    wireRouting();
+    wireRoutingGuard();
+    document.querySelectorAll('#panel-notif [data-nt]').forEach(function (inp) {
+      inp.addEventListener('change', syncLive);
+    });
+    var obs = new MutationObserver(function () { syncBadge(); });
+    var rail = document.getElementById('panel-cats');
+    if (rail) obs.observe(rail, { childList: true, subtree: true, attributes: true });
+  }
+
+  function init() { build(); wire(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+  /* The module seats some content late; rebuild-check a few times, idempotent. */
+  var tries = 0;
+  var iv = setInterval(function () { build(); syncBadge(); wireRouting(); if (++tries > 20) clearInterval(iv); }, 500);
+})();
+
 </script>
