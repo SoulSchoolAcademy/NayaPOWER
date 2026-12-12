@@ -12571,5 +12571,90 @@ setInterval(syncSeats, 1200);
 setTimeout(syncSeats, 2500); setTimeout(syncSeats, 5000);
 })();
 </script>
+<style id="about-imgcure-style">
+/* ABOUT IMAGE CURE 2026-12-12 (Shawn's eye 06:58 + 07:00 + 07:01 MST): ONE shared board template
+   (imgBoardFor / textPanelFor + the queen-seat seam) reserves a bottom seat under EVERY board and
+   .ib-img-el / #slideImg / cover photos render object-fit:contain on #07070a — so every image board
+   letterboxes AND pillarboxes, with the old N standing in the band. Cure at that template level:
+   image boards fill edge-to-edge on all four sides (cover), no seat band, no N on/under a picture;
+   text boards keep their seat and receive the OFFICIAL N (see the script below). */
+#screen-slide .ib-layer.ib-img:not(:has(.ib-vid)) .ib-layer-body,
+#depthBody .ib-layer.ib-img:not(:has(.ib-vid)) .ib-layer-body,
+#fsView .ib-layer.ib-img:not(:has(.ib-vid)) .ib-layer-body{padding:0!important}
+.ib-layer.ib-img:not(:has(.ib-vid)) .ib-img-el{flex:1 1 auto!important;width:100%!important;height:100%!important;min-height:0!important;max-width:none!important;margin:0!important;object-fit:cover!important;object-position:50% 50%!important;background:transparent!important}
+#screen-slide.chapter-cover .ib-layer.ib-img .ib-img-el{object-fit:cover!important}
+#screen-slide:not(.end-mode) .ib-layer.ib-img .ib-img-el{object-fit:cover!important}
+.ib-layer.ib-img:not(:has(.ib-vid)) .ib-n{display:none!important}
+.ib-layer.ib-img:not(:has(.ib-vid)) .queen-seat{display:none!important}
+.ib-layer.end-ball .ib-layer-body::before,.ib-layer.end-ball .ib-layer-body::after{content:none!important;display:none!important}
+#slideImg{object-fit:cover!important;background:transparent!important}
+#screen-slide #slideMain.end-mode .ib-layer.end-ball .ib-img-el{flex:1 1 auto!important;height:100%!important;width:100%!important;object-fit:cover!important}
+#screen-cover .pm-cover-img{overflow:hidden!important}
+#screen-cover .pm-cover-photo{object-fit:cover!important;object-position:50% 50%!important;width:100%!important;height:100%!important;background:transparent!important}
+#screen-cover .pm-cover-ball{object-fit:cover!important;background:transparent!important}
+.ib-layer.ib-img:not(:has(.ib-vid)) .fill-spot{display:none!important}
+.ib-n .cure-orb,.depth-seal .cure-orb{display:flex;align-items:center;justify-content:center;width:100%;height:100%}
+.ib-n .cure-orb .jwrap,.depth-seal .cure-orb .jwrap{width:100%;height:100%}
+.cover-n-orb{display:flex;align-items:center;justify-content:center;margin:10px auto 0;cursor:pointer}
+</style>
+<script id="about-imgcure-js">
+/* ABOUT IMAGE CURE — OFFICIAL N TRANSPLANT 2026-12-12.
+   The current official N of record is the 719-char jwrap orb stack (sha256 1e8a97d1ce09e4113...),
+   harvested byte-for-byte from elite-button-v102.html, proven on the Portal entrance (Gate #22)
+   and ALREADY in this build as <template id="queenOrbTpl">. The small board Ns were <img> photos of
+   EMBED.ball (a17ebf80e4e59bd9a.webp, sha256 2a4b10fd...) run through a grayscale(.9) filter stack —
+   a different asset, and the build's own storySwapN() orb-swap never fires because it compares
+   img.src (absolute URL) to EMBED.ball (relative path). This script transplants the official orb
+   into every lawful N seat on TEXT boards (the .ib-n control, the depth N, the depth seal, and the
+   cover's centre N — a text board), at the seat's own size. Image boards get NO N (CSS above hides
+   their seat; this script never converts an N inside an image layer). Ball PICTURES seated as board
+   content stay pictures — full-bleed under the CSS above. */
+(function(){
+'use strict';
+function orbFor(size){
+  var tpl=document.getElementById('queenOrbTpl'); if(!tpl) return null;
+  var frag=tpl.content.cloneNode(true);
+  var span=document.createElement('span'); span.className='cure-orb'; span.appendChild(frag);
+  var orb=span.querySelector('.orb'); if(orb&&size) orb.style.setProperty('--s',size+'px');
+  return span;
+}
+function convertN(btn){
+  if(!btn||btn.dataset.cureN) return;
+  var layer=btn.closest('.ib-layer');
+  if(layer&&layer.classList.contains('ib-img')&&layer.querySelector('.ib-img-el')) return; /* image board: no N */
+  var img=btn.querySelector('img'); if(!img) return;
+  var size=btn.clientWidth||parseInt(getComputedStyle(btn).width,10)||44;
+  var orb=orbFor(size); if(!orb) return;
+  btn.dataset.cureN='1'; img.replaceWith(orb);
+}
+function convertSeal(seal){
+  if(!seal||seal.dataset.cureN) return;
+  var img=seal.querySelector('img'); if(!img) return;
+  var size=seal.clientWidth||44; var orb=orbFor(size); if(!orb) return;
+  seal.dataset.cureN='1'; img.replaceWith(orb);
+}
+function convertCover(){
+  var img=document.getElementById('coverN');
+  if(!img||img.dataset.cureN) return;
+  var size=img.clientWidth||60; var orb=orbFor(size); if(!orb) return;
+  img.dataset.cureN='1';
+  var host=document.createElement('span'); host.className='cover-n-orb'; host.id='coverNOrb';
+  host.setAttribute('role','button'); host.setAttribute('aria-label','The official N — tap to go to the next board');
+  host.appendChild(orb);
+  host.addEventListener('click',function(e){ e.stopPropagation(); img.click(); });
+  img.style.display='none'; img.parentNode.insertBefore(host,img);
+}
+function run(){
+  document.querySelectorAll('.ib-n').forEach(convertN);
+  document.querySelectorAll('.depth-seal').forEach(convertSeal);
+  convertCover();
+}
+document.addEventListener('DOMContentLoaded',function(){
+  run(); setTimeout(run,1200); setTimeout(run,3500);
+  var mo=new MutationObserver(function(){ run(); });
+  mo.observe(document.body,{childList:true,subtree:true});
+});
+})();
+</script>
 </body>
 </html>
