@@ -1,6 +1,6 @@
 # NayaNET Daily Project Intelligence — 2026-12-12
-Interim edition · 00:00–16:45 UTC · main: `427defc76df8b2b0f9a586cbadb4ae1ed0d9cca5`  
-**The release stopped when it could not prove what code was already live.**  
+Interim edition · 00:00–16:45 UTC · main: `427defc76df8b2b0f9a586cbadb4ae1ed0d9cca5`
+**The release stopped when it could not prove what code was already live.**
 Written in Smart Note language.
 
 ## 1. In a nutshell
@@ -60,7 +60,7 @@ Project Intelligence is the existing product to-do list. The Fourteen Questions 
 
 Finish dependencies before cloning or scaling: prove the Mail composer before reusing it for Create a Note or Smart Post; prove the Smart Notes store-to-feed path before bulk filing or leaning on it for citizen-facing reports; prove Create a World before counting the Worlds views done. An ownerless section is a captain's assignment, not a reason to mark progress green.
 
-**What ten stars looks like on screen:** reuse the approved N button and its own-family materials. Prioritize deep obsidian, electric deep purple, machined silver, a clean white edge, light beneath the control, a real press and a restrained return. Keep the label readable and the motion optional. Judge it on the actual mobile and desktop journey, including keyboard, error and reduced-motion states. An attractive screenshot is not functional proof.
+**What ten stars looks like on screen:** reuse the approved N button and its own-family materials. Prioritize deep obsidian, electric deep purple, machined silver, a clean white edge, light beneath the control, a real press and a restrained return. The approved reference is the rendered NayaNET specimen, not a look-alike recreated from its colors. Keep the label readable and the motion optional. Judge it on the actual mobile and desktop journey, including keyboard, error and reduced-motion states. An attractive screenshot is not functional proof.
 
 **Why the bar matters:** someone learns a useful lesson, captures it in seconds, and another person can find and apply it when it helps. Prove the first use and the second person's benefit before saying the network got wiser.
 
@@ -211,6 +211,6 @@ Finish dependencies before cloning or scaling: prove the Mail composer before re
 >
 > **Nitro / Hub, PI, Mail:** use the existing Reports projection. Verify the approved edition opens from a clean Reports view. Keep private PI and raw operational details out of public projections. Update PI first, then the current board; send only necessary material updates through approved Mail once receipt is testable. If there is no working Mail route, use the board and record the missing receipt. Do not create another Hub, report series, or notes pipeline.
 >
-> **Learning and independent Verification:** after authorized staging or release, recheck source/deployed parity and walk one whole consent-preserving human journey. Have a fresh seat retrieve the lesson and apply it to a comparable task. Measure whether it made the decision better. Keep an UNKNOWN visible rather than scoring it green.
+> **Learning and independent Verification:** after authorized verification or release, recheck source/deployed parity and walk one whole consent-preserving human journey. Have a fresh seat retrieve the lesson and apply it to a comparable task. Measure whether it made the decision better. Keep an UNKNOWN visible rather than scoring it green.
 >
 > **All seats:** work in attended, evidence-producing cycles. Close the highest-value authorized item before opening another. When blocked, record owner, evidence, and next permitted step and continue there. Do not re-enable unattended automation, widen permissions, merge over stated checks, or mark anything 10 until the independent evidence supports it. Sign out with the current revision, completed outcome, remaining gap, and exactly one next action.
