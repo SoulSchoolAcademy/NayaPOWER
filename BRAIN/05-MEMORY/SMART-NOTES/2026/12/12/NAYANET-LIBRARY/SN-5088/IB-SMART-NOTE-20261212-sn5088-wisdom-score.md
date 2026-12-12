@@ -50,3 +50,77 @@ The lesson: wisdom has rungs, and everyone stands somewhere. Take the assessment
 
 ## Where It Stands Today
 **QUEUED BEHIND THIS SECTION'S COMPLETION** — the assessment candidate is checker-passed for staging: perfect runs and capped runs both proven, without errors, at both widths. But the book itself stands at 73.3/100 under Shawn's eye, and the chapters' audio is 0 of 76 baked — the voice bake is the night lane's work. The note documents a working thing when the assessment stands live on a finished book.
+
+---
+
+## Machine Note
+
+```json
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Wisdom Score",
+  "description": "Wisdom Score is the assessment that reads a citizen's answers against the nineteen rungs of the Wisdom Ladder and shows them their standing — from the depths of choosing harm to the heights of the wise one — with the teaching of the rung they stand on, in the book's own voice.",
+  "datePublished": "2026-12-12T19:37:58Z",
+  "articleSection": "NayaNET Library",
+  "keywords": "Wisdom Score, Wisdom Ladder assessment, nineteen rungs, where you stand, School of Wisdom",
+  "topics": [
+    "Wisdom Score",
+    "School of Wisdom",
+    "The Ladder"
+  ],
+  "about": [
+    {
+      "@type": "Thing",
+      "name": "Wisdom Score"
+    },
+    {
+      "@type": "Thing",
+      "name": "Wisdom Ladder"
+    },
+    {
+      "@type": "WebSite",
+      "name": "NayaNET",
+      "url": "https://nayanet.app/"
+    }
+  ],
+  "mentions": [
+    {
+      "@type": "Thing",
+      "name": "Smart Notes — Knowledge That Organizes Itself"
+    },
+    {
+      "@type": "Thing",
+      "name": "Create a Story"
+    },
+    {
+      "@type": "Thing",
+      "name": "Smart Score"
+    }
+  ],
+  "author": {
+    "@type": "Organization",
+    "name": "NayaNET",
+    "url": "https://nayanet.app/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "NayaNET",
+    "url": "https://nayanet.app/"
+  },
+  "isPartOf": [
+    {
+      "@type": "CollectionPage",
+      "name": "NayaNET Library",
+      "url": "https://nayanet.app/hub"
+    },
+    {
+      "@type": "WebSite",
+      "name": "NayaNET",
+      "url": "https://nayanet.app/"
+    }
+  ],
+  "url": "https://nayanet.app/hub#/smart-notes/ibsmartnote20261212sn5088wisdomscore",
+  "sameAs": "https://github.com/SoulSchoolAcademy/NayaPOWER/blob/main/BRAIN/05-MEMORY/SMART-NOTES/2026/12/12/NAYANET-LIBRARY/SN-5088/IB-SMART-NOTE-20261212-sn5088-wisdom-score.md"
+}
+```
