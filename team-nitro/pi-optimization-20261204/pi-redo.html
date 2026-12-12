@@ -683,10 +683,10 @@ body{margin:0;font-family:'Marcellus',serif;color:#fff;background:
 <body>
 <header class="r-top">
   <h1>PROJECT INTELLIGENCE</h1>
-  <p id="r-me-line">Gathering your projects…</p>
+  <p id="r-me-line">Your projects gather here — sign in at the front door and they are waiting.</p>
 </header>
 
-<main class="r-deckwrap" id="r-deckwrap"><div class="r-deck" id="r-deck"><section class="r-screen" id="r-loading"><div class="r-board" style="--sc:#8e24aa"><h2>Gathering your projects…</h2><p class="r-sub">Everything you are working on, in one place — one moment.</p></div></section></div></main>
+<main class="r-deckwrap" id="r-deckwrap"><div class="r-deck" id="r-deck"><section class="r-screen" id="r-loading"><div class="r-board" style="--sc:#8e24aa"><h2>Your projects gather here</h2><p class="r-sub">Sign in at the front door, and your projects are waiting — they gather here, under your name. If this page stays like this, your browser could not start Project Intelligence — check your connection and try again.</p><div class="r-rowbtns"><a class="r-choice" style="--cc:#8e24aa;text-decoration:none" href="https://nayanet.app/pi">SIGN IN →</a></div></div></section></div></main>
 
 <nav class="r-nav" aria-label="Screens">
   <button type="button" class="r-navbtn" id="r-prev" aria-label="Previous screen">←</button>
@@ -941,7 +941,12 @@ if(ME && location.hostname==='project.nayanet.app'){ try{ document.cookie='pi_kn
 function req(method, path, body){
   var opts={method:method, headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json'}};
   if(body){ opts.body=JSON.stringify(body); opts.headers['Prefer']='return=representation'; }
-  return fetch(SB+path, opts).then(function(r){ if(!r.ok) throw new Error(method+' '+path+' → '+r.status); return r.status===204?[]:r.json(); });
+  /* — N-PI-2 (2026-12-11): a hung read must settle, never hang. A 10s
+     AbortController timeout turns a never-answering read into a
+     rejection, so the caller's catch can show its own state. — */
+  var ctrl=null, timer=null;
+  if(typeof AbortController!=='undefined'){ ctrl=new AbortController(); opts.signal=ctrl.signal; timer=setTimeout(function(){ try{ ctrl.abort(); }catch(e){} }, 10000); }
+  return fetch(SB+path, opts).then(function(r){ if(timer) clearTimeout(timer); if(!r.ok) throw new Error(method+' '+path+' → '+r.status); return r.status===204?[]:r.json(); }, function(e){ if(timer) clearTimeout(timer); throw e; });
 }
 function get(p){ return req('GET', p); }
 function post(p, b){ return req('POST', p, b); }
@@ -1418,6 +1423,19 @@ function signInScreen(){
   return {name:'SIGN IN', el:s.el};
 }
 
+/* — N-PI-2 (2026-12-11): a failed read gets its OWN screen — never the
+   empty home. "No projects yet" is only ever said when the read
+   succeeded and truly returned none. — */
+function errorScreen(){
+  var s=board("Couldn't gather your projects",'Check your connection and try again — your projects are still there, we just could not reach them this time.','#0f52ba');
+  var rb=el('div','r-rowbtns');
+  rb.appendChild(pill('TRY AGAIN →','#0f52ba', function(){ loadHome(); }, 'enter'));
+  s.inner.appendChild(rb);
+  var st=statusLine(s.inner);
+  st.textContent='This is a connection problem, not an empty account.';
+  return {name:'TRY AGAIN', el:s.el};
+}
+
 /* ── boot ── */
 function loadHome(){
   if(!ME){ document.getElementById('r-me-line').textContent='Your projects gather here — sign in at the front door and they are waiting.'; homeScreensCache=[signInScreen()]; setScreens(homeScreensCache); return; }
@@ -1426,7 +1444,7 @@ function loadHome(){
     homeScreensCache=homeScreens(rows||[]); setScreens(homeScreensCache);
     var pid=new URLSearchParams(location.search).get('p');
     if(pid) openProject(pid);
-  }).catch(function(){ homeScreensCache=homeScreens([]); setScreens(homeScreensCache); });
+  }).catch(function(){ document.getElementById('r-me-line').textContent="Couldn't gather your projects — check your connection and try again."; homeScreensCache=[errorScreen()]; setScreens(homeScreensCache); });
 }
 loadHome();
 </script>
