@@ -50,3 +50,77 @@ The lesson: time you can see is time you can trust. Book it, note it, and open a
 
 ## Where It Stands Today
 **DOCUMENTS A WORKING THING TODAY** — the Calendar is live, and today its own walk was proven: tapping a day and pressing Your Stats lands on the current Dashboard, exactly as named. It scores 54/100; the cured candidate is checker-passed on the staged line and its promotion is Shawn's tap.
+
+---
+
+## Machine Note
+
+```json
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "The Smart Calendar",
+  "description": "The Smart Calendar is the citizen's world in time: their days, appointments, notes, and seasons, presented as a living deck. Tap a day and you are inside it — its notes, its bookings, its reports — and one button, Your Stats, carries you from that day straight into your Dashboard for that day.",
+  "datePublished": "2026-12-12T19:35:05Z",
+  "articleSection": "NayaNET Library",
+  "keywords": "Smart Calendar, citizen calendar, days and appointments, Your Stats, living calendar deck",
+  "topics": [
+    "Calendar",
+    "Time",
+    "Schedule"
+  ],
+  "about": [
+    {
+      "@type": "Thing",
+      "name": "The Smart Calendar"
+    },
+    {
+      "@type": "WebSite",
+      "name": "NayaNET",
+      "url": "https://nayanet.app/"
+    }
+  ],
+  "mentions": [
+    {
+      "@type": "Thing",
+      "name": "Smart Notes — Knowledge That Organizes Itself"
+    },
+    {
+      "@type": "Thing",
+      "name": "The Ecosystem / Smart Feeds"
+    },
+    {
+      "@type": "Thing",
+      "name": "The Dashboard: Points and Stats"
+    },
+    {
+      "@type": "Thing",
+      "name": "Appointments and Booking"
+    }
+  ],
+  "author": {
+    "@type": "Organization",
+    "name": "NayaNET",
+    "url": "https://nayanet.app/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "NayaNET",
+    "url": "https://nayanet.app/"
+  },
+  "isPartOf": [
+    {
+      "@type": "CollectionPage",
+      "name": "NayaNET Library",
+      "url": "https://nayanet.app/hub"
+    },
+    {
+      "@type": "WebSite",
+      "name": "NayaNET",
+      "url": "https://nayanet.app/"
+    }
+  ],
+  "url": "https://nayanet.app/hub#/smart-notes/ibsmartnote20261212sn5065smartcalendar",
+  "sameAs": "https://github.com/SoulSchoolAcademy/NayaPOWER/blob/main/BRAIN/05-MEMORY/SMART-NOTES/2026/12/12/NAYANET-LIBRARY/SN-5065/IB-SMART-NOTE-20261212-sn5065-smart-calendar.md"
+}
+```
