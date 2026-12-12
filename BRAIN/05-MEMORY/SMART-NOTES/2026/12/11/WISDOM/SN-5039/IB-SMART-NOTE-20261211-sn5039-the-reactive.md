@@ -55,3 +55,18 @@ Install the pause: one breath between the trigger and your response — before t
 ## What's In It For You
 
 You gain a name for where you are standing, and a story that has already walked from there to the top. The chapter's wisdom — When impulse is in charge, wisdom is not home — the pause between feeling and acting is where a life is decided. — becomes a sentence you can carry into the exact moment it describes. And because this note stands in the feed beside all nineteen chapters, your next rung is never a search away: it is the next note, one click, in the same story.
+
+## Machine Note
+
+- **@type:** Article
+- **headline:** The Reactive
+- **description:** Between what the world does to you and what you do to the world lies a moment of extraordinary power. Learning to master that moment can change the course of your…
+- **keywords:** Wisdom Ladder, The Reactive, rung −3 of the Wisdom Ladder, the reactive, impulse in charge, the pause between feeling and acting, master the moment, one breath before responding, Smart Note, NayaNET
+- **about:** The Wisdom Ladder (the nineteen-rung story of the Wisdom Ladder) · rung −3 — The Reactive · the chapter's teaching: "When impulse is in charge, wisdom is not home — the pause between feeling and acting is where a life is decided." · connects to [−2] Self-Neglect
+- **rung:** −3
+- **articleSection:** Wisdom
+- **datePublished:** 2026-12-11T20:30:00Z
+- **author:** NayaNET (Organization, https://nayanet.app/)
+- **publisher:** NayaNET (Organization, https://nayanet.app/)
+- **isPartOf:** NayaNET WebSite (https://nayanet.app/)
+- **url:** https://nayanet.app/hub#/smart-notes/ibsmartnote20261211sn5039thereactive
