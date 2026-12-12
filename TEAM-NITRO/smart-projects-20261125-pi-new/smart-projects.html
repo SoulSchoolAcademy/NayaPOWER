@@ -570,6 +570,20 @@ body{margin:0;font-family:'Marcellus',serif;color:#fff;background:
    so the taller deck changes nothing else. — */
 @media (max-width:1100px){ .r-deckwrap{top:100px} }
 @media (max-width:640px){ .r-deckwrap{top:120px} }
+/* — the fx20 two-state rectangle control, taken verbatim from the Settings
+   build of record (sections-1-30 §28, the PAGE PRIVACY board's control —
+   ONE control system for the network, never a second one): rectangle,
+   radius 10px, two segments, the on-segment lit in the row's own colour.
+   In Settings it flips public/private; here the same control flips a
+   topic's findability (FINDABLE / EXCLUDED), persisted in the store. — */
+.fx20-row{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;box-sizing:border-box;margin:0 0 12px}
+.fx20-name{font-size:19px;font-weight:600;color:#fff;text-shadow:0 1px 0 #000,0 0 12px rgba(255,255,255,.22)}
+.fx20-sub{font-size:17px;color:#fff;opacity:.92;margin:2px 0 0}
+.fx20-ctl{display:inline-flex;flex:0 0 auto;padding:0;background:linear-gradient(135deg,#17171f,#0a0a10);border:2px solid var(--rc);border-radius:10px;overflow:hidden;cursor:pointer;box-shadow:0 6px 14px rgba(0,0,0,.5),0 0 16px -4px var(--rc);font-family:inherit;-webkit-tap-highlight-color:transparent;transition:transform .22s ease,box-shadow .3s ease}
+.fx20-ctl:hover{transform:translateY(-2px);box-shadow:0 10px 20px rgba(0,0,0,.6),0 0 22px -2px var(--rc)}
+.fx20-ctl:active{transform:scale(.97)}
+.fx20-seg{display:inline-flex;align-items:center;justify-content:center;padding:10px 14px;font-size:17px;font-weight:700;letter-spacing:.08em;color:#fff;background:transparent;transition:background .25s ease,box-shadow .25s ease}
+.fx20-seg.on{background:var(--rc);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -8px 16px rgba(0,0,0,.35),0 0 18px var(--rc);text-shadow:0 1px 2px rgba(0,0,0,.7)}
 .r-deck{display:flex;height:100%;transition:transform .55s cubic-bezier(.22,.9,.26,1)}
 .r-screen{min-width:100%;height:100%;overflow-y:auto;padding:10px 14px 30px;display:flex;flex-direction:column;align-items:center}
 .r-board{--sc:#8e24aa;width:100%;max-width:860px;background:
@@ -1123,6 +1137,22 @@ function homeScreens(projects){
      not part of starting — a world is linked from inside the project,
      on its Add screen, once the project exists.) — */
   var s2=board('Start a project','One name is all it takes — type it, and your project exists. Everything about it gathers in one place.','#3fb8ff');
+  /* — the four pillars (Shawn's definition of record, 2026-12-11): every
+     project stands on YOU, LEARN, BUILD or CREATE — it can BE the person,
+     or a thing to learn, to build, to create. The pick is offered here,
+     at the start, in the family's own choice chips; it is not forced
+     (one name still starts a project — the Dec-8 ruling stands), and an
+     unchosen pillar is shown honestly on the project, never assumed. — */
+  s2.inner.appendChild(el('p','r-label','Its pillar — what is this project?'));
+  var pch=el('div','r-choices');
+  var PILLAR_GLYPHS={'you':'user','learn':'book','build':'target','create':'spark'};
+  DOORS.forEach(function(d){
+    var b=chipEl(d.label.toUpperCase(), PILLAR_GLYPHS[d.id]||'star', d.color);
+    if(draft.door===d.id) b.classList.add('on');
+    b.addEventListener('click', function(){ draft.door=(draft.door===d.id?null:d.id); pch.querySelectorAll('.r-choice').forEach(function(x){ x.classList.remove('on'); }); if(draft.door) b.classList.add('on'); saveDraft(); });
+    pch.appendChild(b);
+  });
+  s2.inner.appendChild(pch);
   s2.inner.appendChild(el('p','r-label','Project name'));
   var nm=el('input','r-input'); nm.id='r-new-name'; nm.maxLength=120; nm.placeholder='e.g. The Harbour Project'; nm.value=draft.name;
   nm.addEventListener('input', function(){ draft.name=nm.value; saveDraft(); }); s2.inner.appendChild(nm);
@@ -1220,9 +1250,15 @@ function createProjectQuick(st, btn){
     var p=rows[0];
     return get('/projects?id=eq.'+p.id).then(function(back){
       if(!back.length) throw new Error('read-back failed');
-      clearDraft();
-      draft.name=''; draft.line=''; draft.worldId=''; draft.worldName='';
-      openProject(p.id);
+      /* — a chosen pillar is part of the project record from its first
+         moment: the same citizen:door item the door flow writes. — */
+      var finish=function(){
+        clearDraft();
+        draft.name=''; draft.line=''; draft.worldId=''; draft.worldName=''; draft.door=null; draft.answers={}; draft.answersDoor=null;
+        openProject(p.id);
+      };
+      if(draft.door){ var d0=doorById(draft.door); post('/project_intel_items', {project_id:p.id, item_key:'citizen:door', title:'Door', state:'in-motion', detail:d0.label+' — '+d0.line, sort:0}).catch(function(){ return null; }).then(finish); }
+      else finish();
     });
   }).catch(function(){
     if(btn) btn.removeAttribute('disabled');
@@ -1232,6 +1268,10 @@ function createProjectQuick(st, btn){
 
 /* ═══ PROJECT — the snapshot is the heart ═══ */
 var P=null, PLINKS=[], PMEMBERS=[], PINTEL=[];
+/* — the project deck's screen positions, by construction in
+   projectScreens(): snapshot 0 · add hub 1 · pickers 2–9 · answers 10 ·
+   notes 11 · posts & pages 12 · people 13 · findability 14 · pillar 15. — */
+var FIND_IDX=14, PILLAR_IDX=15;
 var KIND_LABEL={ 'naya_note':'YOUR NOTE', 'smart_note':'SMART NOTE', 'post':'POST', 'page':'PAGE', 'world':'WORLD', 'dashboard':'DASHBOARD', 'calendar':'CALENDAR' };
 var KIND_COLOR={ 'naya_note':'#3fb8ff', 'smart_note':'#c9a227', 'post':'#2fe89e', 'page':'#e8792e', 'world':'#d4a017', 'dashboard':'#8e24aa', 'calendar':'#07925f' };
 function openProject(id){
@@ -1260,6 +1300,35 @@ function buildSnapshotScreen(){
   cnt('Notes', (byKind['naya_note']||0)+(byKind['smart_note']||0)); cnt('Posts', byKind['post']||0);
   cnt('Pages', byKind['page']||0); cnt('Worlds', byKind['world']||0); cnt('People', PMEMBERS.length); cnt('Answers', answersOf().length);
   sn.inner.appendChild(counts);
+  /* — ITS PILLAR (the Anatomy pattern: a part stands in its place, in
+     order — the pillar is the project's foundation part). Real state
+     only: the pillar the citizen chose, or the honest not-chosen. — */
+  var pb=el('div','r-aboard'); pb.style.setProperty('--ac','#d4a017');
+  pb.appendChild(el('p','r-aq','ITS PILLAR'));
+  if(door){ pb.appendChild(el('p','r-aa', door)); }
+  else { pb.appendChild(el('p','r-aa','Not chosen yet — every project stands on a pillar: You, Learn, Build or Create.')); }
+  var prb=el('div','r-rowbtns'); prb.appendChild(pill(door?'CHANGE THE PILLAR →':'CHOOSE THE PILLAR →','#d4a017', function(){ show(PILLAR_IDX); }, 'crown')); pb.appendChild(prb);
+  sn.inner.appendChild(pb);
+  /* — THE PROJECT HUB (Shawn, 2026-12-06: "project intelligence needs
+     to be the hub to all these things"): every connection the project
+     really carries, counted from its own record — and the two that do
+     not exist yet in the system named honestly, never faked. — */
+  var hb=el('div','r-aboard'); hb.style.setProperty('--ac','#0f52ba');
+  hb.appendChild(el('p','r-aq','THE PROJECT HUB — EVERYTHING CONNECTS HERE'));
+  function hubLine(name, n){ hb.appendChild(el('p','r-aa', name+' · '+n)); }
+  hubLine('Your notes', byKind['naya_note']||0);
+  hubLine('Smart Notes', byKind['smart_note']||0);
+  hubLine('Posts', byKind['post']||0);
+  hubLine('Pages', byKind['page']||0);
+  hubLine('Worlds', byKind['world']||0);
+  hubLine('People — its connections', PMEMBERS.length);
+  hubLine('Answers — its story so far', answersOf().length);
+  hubLine('Dashboard', byKind['dashboard']||0);
+  hubLine('Calendar', byKind['calendar']||0);
+  hb.appendChild(el('p','r-aa','Mail · Not connected yet — mail does not link into a project yet.'));
+  hb.appendChild(el('p','r-aa','Story · Not connected yet — your story does not link into a project yet.'));
+  hb.appendChild(el('p','r-aa','Connections are made on the Add screen — pick what to link in and it stands here.'));
+  sn.inner.appendChild(hb);
   if(!PLINKS.length && !PMEMBERS.length){
     sn.inner.appendChild(el('p','r-empty','Nothing linked yet. A project is the link — add your notes, posts, pages and people, and they all stand here together, talking to each other.'));
   } else {
@@ -1285,6 +1354,7 @@ function buildSnapshotScreen(){
   var srb=el('div','r-rowbtns');
   srb.appendChild(pill('＋ ADD TO THIS PROJECT','#d4a017', function(){ show(1); }, 'plus'));
   srb.appendChild(pill('YOUR ANSWERS →','#3fb8ff', function(){ show(10); }, 'list'));
+  srb.appendChild(pill('FINDABILITY →','#0e7490', function(){ show(FIND_IDX); }, 'eye'));
   sn.inner.appendChild(srb);
   return {name:'SNAPSHOT', el:sn.el};
 }
@@ -1343,7 +1413,119 @@ function projectScreens(){
   var home2=el('div','r-rowbtns'); home2.appendChild(pill('← ALL YOUR PROJECTS','#8e24aa', function(){ loadHome(); }, 'home'));
   pe.inner.appendChild(home2);
   list.push({name:'PEOPLE', el:pe.el});
+  /* — Findability + Pillar — appended LAST so every position the older
+     screens are reached by (1, 10, …) keeps its number. — */
+  list.push(findabilityScreen());
+  list.push(pillarScreen());
   return list;
+}
+function patch(p, b){ return req('PATCH', p, b); }
+function rebuildScreen(idx, scr){
+  if(deck.children[idx]) deck.replaceChild(scr.el, deck.children[idx]);
+  screens[idx]=scr;
+}
+function refreshIntelThen(idx, builder){
+  return get('/project_intel_items?project_id=eq.'+P.id+'&order=sort.asc').then(function(rows){
+    PINTEL=rows||[];
+    rebuildScreen(idx, builder());
+    var snap=buildSnapshotScreen(); rebuildScreen(0, snap);
+    show(idx);
+  });
+}
+/* ═══ THE PILLAR — pick or change the one this project stands on ═══ */
+function pillarScreen(){
+  var s=board('Its pillar','Every project stands on one of the four pillars — it can be you, or a thing to learn, to build, to create. This is its North Star: what everything it gathers is for.','#d4a017');
+  var cur=doorOf();
+  var st=statusLine(s.inner);
+  if(cur) st.textContent='It stands on: '+cur;
+  var kg=el('div','r-doors');
+  var PILLAR_GLYPHS={'you':'user','learn':'book','build':'target','create':'spark'};
+  DOORS.forEach(function(d){
+    var c=el('button','r-door'); c.style.setProperty('--dc', d.color);
+    c.appendChild(orbSeat(PILLAR_GLYPHS[d.id]||'star', 44));
+    c.appendChild(el('b',null,d.label.toUpperCase())); c.appendChild(el('span',null,d.line));
+    c.addEventListener('click', function(){
+      st.textContent='Setting the pillar…';
+      var detail=d.label+' — '+d.line;
+      var existing=PINTEL.filter(function(x){ return x.item_key==='citizen:door'; })[0];
+      var write= existing ? patch('/project_intel_items?id=eq.'+existing.id, {detail:detail})
+                          : post('/project_intel_items', {project_id:P.id, item_key:'citizen:door', title:'Door', state:'in-motion', detail:detail, sort:0});
+      write.then(function(){ return refreshIntelThen(PILLAR_IDX, pillarScreen); })
+           .then(function(){ show(0); })
+           .catch(function(){ st.textContent='That did not save — check your connection and try again.'; });
+    });
+    kg.appendChild(c);
+  });
+  s.inner.appendChild(kg);
+  var rb=el('div','r-rowbtns'); rb.appendChild(pill('← BACK TO THE PROJECT','#8e24aa', function(){ show(0); }, 'home')); s.inner.appendChild(rb);
+  return {name:'PILLAR', el:s.el};
+}
+/* ═══ FINDABILITY — the discoverability law (Shawn, 2026-12-11):
+   "The more you put into it, the more you'll be found for that topic
+   or thing. And then you can exclude as well." What a project carries
+   on a topic is counted from its own real record — its name, its
+   answers, everything linked into it, its people — and that count is
+   its findability strength for the topic. The record lives in the
+   project's own intel items (citizen:topic), kept current because it
+   is re-read from the store on every open and after every change.
+   Excluding is the Settings build's own fx20 rectangle control, the
+   network's one control system: it flips the topic's state in the
+   store, and an excluded topic's strength no longer counts. ═══ */
+function topicPieces(){
+  var pieces=[];
+  if(P){ pieces.push(P.name||''); if(P.motto) pieces.push(P.motto); }
+  var dr=doorOf(); if(dr) pieces.push(dr);
+  answersOf().forEach(function(a){ pieces.push((a.title||'')+' '+(a.detail||'')); });
+  PLINKS.forEach(function(l){ pieces.push(l.b_label||''); });
+  PMEMBERS.forEach(function(m){ pieces.push(m.member_label||m.member_ref||''); });
+  return pieces;
+}
+function topicStrength(topic){
+  var t=(topic||'').trim().toLowerCase(); if(!t) return 0;
+  var n=0; topicPieces().forEach(function(p){ if(p.toLowerCase().indexOf(t)>=0) n++; });
+  return n;
+}
+function findabilityScreen(){
+  var s=board('Findability','The more you put into this project on a topic, the more you are found for that topic. These are its topics, and what it really carries on each — counted from its own record. Exclude a topic and you are not found for it.','#0e7490');
+  var topics=PINTEL.filter(function(x){ return x.item_key==='citizen:topic'; });
+  var st=statusLine(s.inner);
+  st.textContent='This is this project\u2019s findability record, kept in its own record and re-counted every time it opens. The network\u2019s search does not read it yet — when it does, this is exactly what it will read.';
+  if(!topics.length) s.inner.appendChild(el('p','r-empty','No topics yet — add the topics this project is putting work into, and what it carries on each is counted here.'));
+  topics.forEach(function(it, i){
+    var topic=it.detail||''; var excluded=it.state==='blocked';
+    var n=topicStrength(topic);
+    var row=el('div','fx20-row');
+    var left=el('div');
+    left.appendChild(el('span','fx20-name', topic));
+    left.appendChild(el('p','fx20-sub', excluded ? 'Excluded — its '+n+' piece'+(n===1?'':'s')+' no longer count.' : n+' piece'+(n===1?'':'s')+' carry this topic — strength '+n+'.'));
+    row.appendChild(left);
+    var ctl=el('button','fx20-ctl'); ctl.type='button'; ctl.style.setProperty('--rc', SPECTRUM[i%SPECTRUM.length]);
+    ctl.setAttribute('aria-label', 'Findability for '+topic+' — currently '+(excluded?'excluded':'findable')+'. Tap to change.');
+    [['FINDABLE', !excluded], ['EXCLUDED', excluded]].forEach(function(pair){
+      var seg=el('span','fx20-seg'+(pair[1]?' on':''), pair[0]); ctl.appendChild(seg);
+    });
+    ctl.addEventListener('click', function(){
+      ctl.setAttribute('disabled','');
+      patch('/project_intel_items?id=eq.'+it.id, {state: excluded?'in-motion':'blocked'})
+        .then(function(){ return refreshIntelThen(FIND_IDX, findabilityScreen); })
+        .catch(function(){ ctl.removeAttribute('disabled'); st.textContent='That did not save — check your connection and try again.'; });
+    });
+    row.appendChild(ctl);
+    s.inner.appendChild(row);
+  });
+  s.inner.appendChild(el('p','r-label','Add a topic this project is putting work into'));
+  var inp=el('input','r-input'); inp.placeholder='e.g. harbour restoration'; inp.maxLength=80; s.inner.appendChild(inp);
+  var rb=el('div','r-rowbtns');
+  var ab=pill('ADD TOPIC','#0e7490', function(){
+    var v=inp.value.trim(); if(!v){ st.textContent='Write the topic first.'; return; }
+    if(ab.hasAttribute('disabled')) return; ab.setAttribute('disabled','');
+    post('/project_intel_items', {project_id:P.id, item_key:'citizen:topic', title:'Topic', state:'in-motion', detail:v, sort:50})
+      .then(function(){ return refreshIntelThen(FIND_IDX, findabilityScreen); })
+      .catch(function(){ ab.removeAttribute('disabled'); st.textContent='That did not save — check your connection and try again.'; });
+  }, 'plus');
+  rb.appendChild(ab); s.inner.appendChild(rb);
+  var rb2=el('div','r-rowbtns'); rb2.appendChild(pill('← BACK TO THE PROJECT','#8e24aa', function(){ show(0); }, 'home')); s.inner.appendChild(rb2);
+  return {name:'FINDABILITY', el:s.el};
 }
 function pickerScreen(kind){
   var titles={page:'Add a page', world:'Add a world', smart_note:'Add Smart Notes', naya_note:'Add your notes', post:'Add posts', dashboard:'Add your Dashboard', calendar:'Add your Calendar', person:'Add a person'};
