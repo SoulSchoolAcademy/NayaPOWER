@@ -31,7 +31,40 @@ You get a stronger starting point than a blank page, and can focus on what you w
 ## Where It Stands Today
 The direct page rendered in a prior check. Hub discovery and the full build, save and reopen flow remain unverified. The source is the related Twelve Elements note, not a newly filed Section 31 record.
 
-## MACHINE LAYER (back end — never shown on the face)
+## Machine Note
+
+```json
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Smart APP Factory",
+  "description": "The Factory helps you turn a working example into a smart app or page of your own.",
+  "datePublished": "2026-12-12T22:59:15Z",
+  "articleSection": "NayaNET Library",
+  "keywords": "NayaNET Library, Smart Note, NayaNET",
+  "author": {
+    "@type": "Organization",
+    "name": "NayaNET",
+    "url": "https://nayanet.app/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "NayaNET",
+    "url": "https://nayanet.app/"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "NayaNET",
+    "url": "https://nayanet.app/"
+  },
+  "url": "https://nayanet.app/hub#/smart-notes/ibsmartnote20261212sn5089smartappfactory",
+  "topics": [
+    "Smart Factory",
+    "Building",
+    "Business"
+  ]
+}
+```
 
 **Entities:** the Factory · pages within pages · funnels · memberships and products · community and commerce.
 
