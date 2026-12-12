@@ -55,3 +55,18 @@ Before your next consequential move, lay out the real options and score them by 
 ## What's In It For You
 
 You gain a name for where you are standing, and a story that has already walked from there to the top. The chapter's wisdom — The best possible move is a practice, not a talent — think, weigh, then move. — becomes a sentence you can carry into the exact moment it describes. And because this note stands in the feed beside all nineteen chapters, your next rung is never a search away: it is the next note, one click, in the same story.
+
+## Machine Note
+
+- **@type:** Article
+- **headline:** Applied Intelligence
+- **description:** Of all the things you could do in this moment, somewhere there is a choice that could create more genuine value than the others. Learning to recognize it is one of…
+- **keywords:** Wisdom Ladder, Applied Intelligence, rung +6 of the Wisdom Ladder, applied intelligence, the best possible move, think weigh then move, the choice that creates the most genuine value, Smart Note, NayaNET
+- **about:** The Wisdom Ladder (the nineteen-rung story of the Wisdom Ladder) · rung +6 — Applied Intelligence · the chapter's teaching: "The best possible move is a practice, not a talent — think, weigh, then move." · connects to [+7] Integrated Intelligence
+- **rung:** +6
+- **articleSection:** Wisdom
+- **datePublished:** 2026-12-11T20:30:00Z
+- **author:** NayaNET (Organization, https://nayanet.app/)
+- **publisher:** NayaNET (Organization, https://nayanet.app/)
+- **isPartOf:** NayaNET WebSite (https://nayanet.app/)
+- **url:** https://nayanet.app/hub#/smart-notes/ibsmartnote20261211sn5048appliedintelligence
