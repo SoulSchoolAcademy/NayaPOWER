@@ -2637,7 +2637,7 @@ function depthLayers(boardIdx){
 }
 function openDepth(boardIdx){
   DEPTH_BOARD = boardIdx; DEPTH_IDX = 0; THIRD_LVL = [1, 1, 1];
-  document.getElementById('depthN').querySelector('img').src = EMBED.ball;
+  var dnImg = document.getElementById('depthN').querySelector('img'); if (dnImg) dnImg.src = EMBED.ball;
   renderDepth();
   document.getElementById('depthView').classList.add('cover-full');
   document.getElementById('depthView').hidden = false;
