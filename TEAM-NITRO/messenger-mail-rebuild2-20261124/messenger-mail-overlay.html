@@ -20264,7 +20264,7 @@ a.clone-board-btn:active{transform:scale(.93);filter:brightness(1.12) saturate(1
       repeating-linear-gradient(135deg, rgba(0,0,0,.20) 0 1px, transparent 1px 6px),
       radial-gradient(900px 340px at 18% -40px, rgba(255,255,255,.03), transparent 62%),
       linear-gradient(145deg,#222329 0%,#17181b 26%,#101114 48%,#0b0b0d 72%,#070708 88%,#040405 100%);border:1px solid rgba(255,255,255,.14);border-radius:18px;box-shadow:0 14px 28px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.08);padding:16px 18px;margin:10px 0;color:#fff}
-.qbs-board .qbs-section{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#fff;opacity:.92;margin:0 0 6px}
+.qbs-board .qbs-section{font-size:17px;letter-spacing:.14em;text-transform:uppercase;color:#fff;opacity:.92;margin:0 0 6px}
 .qbs-board .qbs-title{font-size:19px;font-weight:700;line-height:1.3;margin:0 0 6px;color:#fff}
 .qbs-board .qbs-text{font-size:17px;line-height:1.5;color:#fff;margin:0}
 .qbs-board .qbs-media{margin:10px 0}
@@ -20284,7 +20284,7 @@ a.clone-board-btn:active{transform:scale(.93);filter:brightness(1.12) saturate(1
 
 /* QBS: reader top-right actions — Pin · Save only */
 .qbs-topacts{position:absolute;top:10px;right:12px;display:flex;gap:8px;z-index:6}
-.qbs-pin-state{font-size:13px;color:#d4a017;letter-spacing:.08em;text-transform:uppercase}
+.qbs-pin-state{font-size:17px;color:#d4a017;letter-spacing:.08em;text-transform:uppercase}
 
 /* QBS: signature action row (Smart Buttons under the signature) */
 .qbs-sigacts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:12px 0 4px}
@@ -20331,7 +20331,7 @@ a.clone-board-btn:active{transform:scale(.93);filter:brightness(1.12) saturate(1
 .qbs-extra .clone-x{position:absolute;top:6px;right:6px;z-index:5}
 
 /* QBS: Pin · Save chips on the reader */
-.qbs-topacts .qbs-act{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(180deg,#2b2f36,#14161a);border:1px solid rgba(255,255,255,.22);border-radius:999px;color:#fff;font-size:14px;padding:6px 12px;cursor:pointer;box-shadow:0 6px 14px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.12)}
+.qbs-topacts .qbs-act{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(180deg,#2b2f36,#14161a);border:1px solid rgba(255,255,255,.22);border-radius:999px;color:#fff;font-size:17px;padding:6px 12px;cursor:pointer;box-shadow:0 6px 14px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.12)}
 .qbs-topacts .qbs-act.on{border-color:#d4a017;color:#d4a017}
 
 /* QBS: signature seats + the picker mount */
@@ -21382,7 +21382,7 @@ function applyEdits(){
       if (p && p.textContent !== store.edits[mid]) p.textContent = store.edits[mid];
     }
     if (store.extras[mid]) applyExtras(h, mid);
-    if (store.btns['conv:' + mid] && !h.querySelector(':scope .qbs-btnseat')){
+    if (store.btns['conv:' + mid] && !$all(':scope .qbs-btnseat', h).some(function(s){ return !(s.closest && s.closest('.qbs-board')); })){
       var seat = document.createElement('div'); seat.className = 'qbs-btnseat';
       (h.querySelector('.gboard-body') || h).appendChild(seat);
     }
@@ -21457,6 +21457,9 @@ function qbsBuildBtn(b, scope){
 }
 function seatBtnInto(key, seatEl, rec){
   if (!seatEl) return;
+  /* a wire board's seat belongs to the receipt renderer, which seats
+     the button the sender actually sent — never clear or re-seat it */
+  if (seatEl.closest && seatEl.closest('.qbs-wire')) return;
   var sig = JSON.stringify(rec || boardBtnData(key) || null);
   if (seatEl.getAttribute('data-qbs-btnsig') === sig && seatEl.firstChild) return;
   seatEl.setAttribute('data-qbs-btnsig', sig);
@@ -21475,7 +21478,10 @@ function renderBtns(){
   });
   $all('#rp-live-conv .gboard-rboard, #rp-reader .gboard-rboard').forEach(function(h){
     var mid = h.getAttribute('data-rp-mid') || h.getAttribute('data-mid') || '';
-    var seat = h.querySelector(':scope .qbs-btnseat');
+    /* the conversation board's OWN seat stands directly in its body —
+       a seat inside a rendered qbs board belongs to that board */
+    var seat = null;
+    $all(':scope .qbs-btnseat', h).forEach(function(s){ if (!seat && !(s.closest && s.closest('.qbs-board'))) seat = s; });
     if (seat) seatBtnInto('conv:' + mid, seat);
   });
   $all('.qbs-sigacts .clone-btn-slot').forEach(function(){});
