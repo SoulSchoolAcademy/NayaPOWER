@@ -55,3 +55,18 @@ Trace one of today's outcomes back to the choice that created it — honestly, w
 ## What's In It For You
 
 You gain a name for where you are standing, and a story that has already walked from there to the top. The chapter's wisdom — Once you can see the line, you can choose your side of it in every moment — awareness is the awakening. — becomes a sentence you can carry into the exact moment it describes. And because this note stands in the feed beside all nineteen chapters, your next rung is never a search away: it is the next note, one click, in the same story.
+
+## Machine Note
+
+- **@type:** Article
+- **headline:** Awakening
+- **description:** The world did not suddenly become different. You simply began to see what your choices were creating. And once you truly see the line, you discover the freedom to…
+- **keywords:** Wisdom Ladder, Awakening, rung +3 of the Wisdom Ladder, awakening, seeing the line, seeing what your choices create, awareness, choose your side of the line, Smart Note, NayaNET
+- **about:** The Wisdom Ladder (the nineteen-rung story of the Wisdom Ladder) · rung +3 — Awakening · the chapter's teaching: "Once you can see the line, you can choose your side of it in every moment — awareness is the awakening." · connects to [+4] Learning Intelligence
+- **rung:** +3
+- **articleSection:** Wisdom
+- **datePublished:** 2026-12-11T20:30:00Z
+- **author:** NayaNET (Organization, https://nayanet.app/)
+- **publisher:** NayaNET (Organization, https://nayanet.app/)
+- **isPartOf:** NayaNET WebSite (https://nayanet.app/)
+- **url:** https://nayanet.app/hub#/smart-notes/ibsmartnote20261211sn5045awakening
