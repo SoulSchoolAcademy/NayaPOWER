@@ -50,3 +50,77 @@ The lesson: a booking you can still see tomorrow is a promise the system kept. B
 
 ## Where It Stands Today
 **QUEUED BEHIND THIS SECTION'S COMPLETION** — its own end-to-end is checker-passed on the staged line at 19/30: booking persists after reload, on the right slide and timeline. The release gate stays open on three named proofs — invite delivery (waiting on Smart Mail connecting), cross-citizen booking, and Join-the-Meet — and the gate does not close until all three land.
+
+---
+
+## Machine Note
+
+```json
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Appointments and Booking",
+  "description": "Appointments and Booking is how time is promised inside the network: a citizen books a time on the Calendar, the booking persists — there after reload, on the day's timeline where it belongs — and the confirmation tells the plain truth about what has and has not been sent.",
+  "datePublished": "2026-12-12T19:37:30Z",
+  "articleSection": "NayaNET Library",
+  "keywords": "Appointments and Booking, book a time, calendar bookings, booking confirmation",
+  "topics": [
+    "Appointments",
+    "Booking",
+    "Calendar"
+  ],
+  "about": [
+    {
+      "@type": "Thing",
+      "name": "Appointments and Booking"
+    },
+    {
+      "@type": "WebSite",
+      "name": "NayaNET",
+      "url": "https://nayanet.app/"
+    }
+  ],
+  "mentions": [
+    {
+      "@type": "Thing",
+      "name": "Smart Mail"
+    },
+    {
+      "@type": "Thing",
+      "name": "The Smart Calendar"
+    },
+    {
+      "@type": "Thing",
+      "name": "Connections"
+    },
+    {
+      "@type": "Thing",
+      "name": "The Dashboard: Points and Stats"
+    }
+  ],
+  "author": {
+    "@type": "Organization",
+    "name": "NayaNET",
+    "url": "https://nayanet.app/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "NayaNET",
+    "url": "https://nayanet.app/"
+  },
+  "isPartOf": [
+    {
+      "@type": "CollectionPage",
+      "name": "NayaNET Library",
+      "url": "https://nayanet.app/hub"
+    },
+    {
+      "@type": "WebSite",
+      "name": "NayaNET",
+      "url": "https://nayanet.app/"
+    }
+  ],
+  "url": "https://nayanet.app/hub#/smart-notes/ibsmartnote20261212sn5084appointmentsandbooking",
+  "sameAs": "https://github.com/SoulSchoolAcademy/NayaPOWER/blob/main/BRAIN/05-MEMORY/SMART-NOTES/2026/12/12/NAYANET-LIBRARY/SN-5084/IB-SMART-NOTE-20261212-sn5084-appointments-and-booking.md"
+}
+```
