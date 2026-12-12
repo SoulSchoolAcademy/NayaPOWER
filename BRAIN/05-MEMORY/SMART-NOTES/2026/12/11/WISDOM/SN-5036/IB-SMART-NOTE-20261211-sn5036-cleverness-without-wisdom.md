@@ -55,3 +55,18 @@ Before your next clever move, find its bill: who pays for this win, in money, tr
 ## What's In It For You
 
 You gain a name for where you are standing, and a story that has already walked from there to the top. The chapter's wisdom — Being clever enough to take is not being wise enough to deserve — cleverness without wisdom always bills someone else. — becomes a sentence you can carry into the exact moment it describes. And because this note stands in the feed beside all nineteen chapters, your next rung is never a search away: it is the next note, one click, in the same story.
+
+## Machine Note
+
+- **@type:** Article
+- **headline:** Cleverness Without Wisdom
+- **description:** You can master the art of winning, accumulate a fortune and outsmart everyone around you — yet never understand that your greatest loss was the person you became…
+- **keywords:** Wisdom Ladder, Cleverness Without Wisdom, rung −6 of the Wisdom Ladder, cleverness without wisdom, winning at someone else's cost, find the bill for every win, clever enough to take, wise enough to deserve, Smart Note, NayaNET
+- **about:** The Wisdom Ladder (the nineteen-rung story of the Wisdom Ladder) · rung −6 — Cleverness Without Wisdom · the chapter's teaching: "Being clever enough to take is not being wise enough to deserve — cleverness without wisdom always bills someone else." · connects to [−5] The Destructive Pattern
+- **rung:** −6
+- **articleSection:** Wisdom
+- **datePublished:** 2026-12-11T20:30:00Z
+- **author:** NayaNET (Organization, https://nayanet.app/)
+- **publisher:** NayaNET (Organization, https://nayanet.app/)
+- **isPartOf:** NayaNET WebSite (https://nayanet.app/)
+- **url:** https://nayanet.app/hub#/smart-notes/ibsmartnote20261211sn5036clevernesswithoutwisdom
