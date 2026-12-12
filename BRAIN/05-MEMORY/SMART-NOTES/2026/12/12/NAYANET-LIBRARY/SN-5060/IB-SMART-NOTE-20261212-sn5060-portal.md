@@ -50,3 +50,81 @@ The lesson: an entrance earns trust when every door on it is real. Learn the Por
 
 ## Where It Stands Today
 **DOCUMENTS A WORKING THING TODAY** — the Portal is live and its doors work; it scores 71/100 on the Ultimate 100. The cured build — with the official N centred over the name — was ported onto the live bytes and LANDED 2026-12-11 ~22:58 MST under his tap (served build sha `1e75a26a…`; Gate #22 UP; report `project-intelligence/SECTION-02-PORTAL-REPORT.md`). **Update, 2026-12-12 (Item 37, step 1): the front-page Smart Button alignment stands LIVE on this entrance — current served build 18,503,929 B, sha `b5c19fff…` (Portal final2 + the two-languages SEO head). The delta census proved the Dec-10 Smart Button seam was already carried live by the Portal lineage, so no re-base was needed and nothing was published; step 1 = aligned on live. Independent checker verdict on the live bytes FILED — PASS · 9/10 (`one-button-rollout-20261212/frontpage/CHECKER-VERDICT.md`); deductions in one line: creator-UI generation path unproven (−0.5) · `SB_PARTS` runtime consumption gradcap-only (−0.5); the Dec-10 pulse wall-clock caveat is CLOSED (pulse completes at the 1683 ms reported endpoint, `.pressing` cleared by ~3.5 s, headless step-clock limit named); §11 86/27 inherited, zero new; zero page errors; closure of record `one-button-rollout-20261212/frontpage/STEP-1-CLOSURE.md`.**
+
+---
+
+## Machine Note
+
+```json
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "The Portal",
+  "description": "The Portal is NayaNET's entrance. From one page, a visitor can enter, create, and reach every part of the network — the buttons on it are not decorations; each one is a real door, made by the same Smart Button system that powers the whole network.",
+  "datePublished": "2026-12-12T19:34:30Z",
+  "articleSection": "NayaNET Library",
+  "keywords": "NayaNET Portal, network entrance, claim your name, Smart Button doors, NayaNET home page",
+  "topics": [
+    "Portal",
+    "Entrance",
+    "Identity"
+  ],
+  "about": [
+    {
+      "@type": "Thing",
+      "name": "The Portal"
+    },
+    {
+      "@type": "WebSite",
+      "name": "NayaNET",
+      "url": "https://nayanet.app/"
+    }
+  ],
+  "mentions": [
+    {
+      "@type": "Thing",
+      "name": "The Welcome: Your Gift of Wisdom"
+    },
+    {
+      "@type": "Thing",
+      "name": "About"
+    },
+    {
+      "@type": "Thing",
+      "name": "Smart Mail"
+    },
+    {
+      "@type": "Thing",
+      "name": "The Ecosystem / Smart Feeds"
+    },
+    {
+      "@type": "Thing",
+      "name": "The Dashboard: Points and Stats"
+    }
+  ],
+  "author": {
+    "@type": "Organization",
+    "name": "NayaNET",
+    "url": "https://nayanet.app/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "NayaNET",
+    "url": "https://nayanet.app/"
+  },
+  "isPartOf": [
+    {
+      "@type": "CollectionPage",
+      "name": "NayaNET Library",
+      "url": "https://nayanet.app/hub"
+    },
+    {
+      "@type": "WebSite",
+      "name": "NayaNET",
+      "url": "https://nayanet.app/"
+    }
+  ],
+  "url": "https://nayanet.app/hub#/smart-notes/ibsmartnote20261212sn5060portal",
+  "sameAs": "https://github.com/SoulSchoolAcademy/NayaPOWER/blob/main/BRAIN/05-MEMORY/SMART-NOTES/2026/12/12/NAYANET-LIBRARY/SN-5060/IB-SMART-NOTE-20261212-sn5060-portal.md"
+}
+```
