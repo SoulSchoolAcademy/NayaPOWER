@@ -45,7 +45,7 @@ Lambda left a clear [infrastructure handoff](https://github.com/SoulSchoolAcadem
 4. **Learning and PI:** show what got better in a real task and leave the next owner enough evidence to continue.
 
 ## 10. Decisions for Shawn
-No decision packet is ready for Shawn yet. If the provenance repair needs his authorization, bring him only the exact action, proof, expected effect and rollback. Keep the release held in the meantime.
+The checked-in standing production policy expired on October 29, 2026, and is not self-renewing. This is separate from the first failure; no superseding grant has been verified in this review. No decision packet is ready for Shawn yet. If the provenance repair needs his authorization, bring him only the exact action, proof, expected effect and rollback. Keep the release held in the meantime.
 
 ## 11. Tomorrow's single priority
 Establish independently verified production source provenance through Release Dock without bypassing the release gate.
@@ -53,6 +53,16 @@ Establish independently verified production source provenance through Release Do
 **Built from:** December 12 exact-revision checks and clean-checkout boot; December 12 direct Reports-room read; current team coordination and prior Dock receipts; [December 11 edition](https://github.com/SoulSchoolAcademy/NayaPOWER/blob/6ae74245f9d794c05c29f4354f8146b33e850916/REPORTS/NAYAPOWER-Fourteen-Questions-2026-12-11.md) for historical comparison only.
 
 ## Appendix: the fourteen-question work queue and execution order
+
+### How the Project Intelligence board drives the work
+
+Project Intelligence is the existing product to-do list. The Fourteen Questions govern how a row gets closed; the daily report tells people what changed. Do not turn the report into a second task board. Work the existing row and update it in the same pass: live destination, state and timestamp, single owner, next move, applicable human gate, and proof. Keep “written,” “staged,” “live,” and “live-proven” separate.
+
+Finish dependencies before cloning or scaling: prove the Mail composer before reusing it for Create a Note or Smart Post; prove the Smart Notes store-to-feed path before bulk filing or leaning on it for citizen-facing reports; prove Create a World before counting the Worlds views done. An ownerless section is a captain's assignment, not a reason to mark progress green.
+
+**What ten stars looks like on screen:** reuse the approved N button and its own-family materials. Prioritize deep obsidian, electric deep purple, machined silver, a clean white edge, light beneath the control, a real press and a restrained return. Keep the label readable and the motion optional. Judge it on the actual mobile and desktop journey, including keyboard, error and reduced-motion states. An attractive screenshot is not functional proof.
+
+**Why the bar matters:** someone learns a useful lesson, captures it in seconds, and another person can find and apply it when it helps. Prove the first use and the second person's benefit before saying the network got wiser.
 
 **One next action:** Release Dock assembles the evidence packet identifying the actual production source revision, the authorized source and the independent verifier. Keep the separate red checks moving.
 
@@ -195,7 +205,7 @@ Establish independently verified production source provenance through Release Do
 
 > **TEAM NAYA — FINISH THE RELEASE EVIDENCE AND THE CITIZEN PATH.** Start from live main and the live coordination board, not the last chat or an archived issue. Activate under the existing contract. Claim one unfinished item in PI; name your Judge and independent Verifier. If a seat already owns it, review or unblock their work rather than starting a duplicate.
 >
-> **Release Dock and Infra:** take provenance first. Write one packet with the first denial, exact source and served revision evidence, scope, rollback implications, independent checker, and the smallest human decision if one is required. Keep promotion held while there is missing evidence or a required red. Do not dispatch production or create a missing record from inference.
+> **Release Dock and Infra:** take provenance first. Write one packet with the first denial, exact source and served revision evidence, scope, rollback implications, independent checker, and the smallest human decision if one is required. Keep promotion held while there is missing evidence or a required red. Verify current authorization separately from the provenance repair. Do not dispatch production or create a missing record from inference.
 >
 > **LAW / Safety, Runtime, Intelligence Door:** close your separate failures in the existing paths. Keep security checks and privacy intact. For SN-5058, preserve the original note identity. Provide one readable receipt per lane: what changed, exact ref, checks, limitations, and what still needs verification.
 >
