@@ -50,3 +50,90 @@ The lesson: knowledge only compounds when it is filed where the system can organ
 
 ## Where It Stands Today
 **QUEUED BEHIND THIS SECTION'S COMPLETION** — honestly: filing and storing work today, but the leg that shows stored notes on the feed is broken on the record, and its cure lane is running now. The thirty notes of this very series are therefore held as a ready-to-file set, not claimed live. When the cure lands and filed means shown, this note documents a working thing.
+
+---
+
+## Machine Note
+
+```json
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Smart Notes — Knowledge That Organizes Itself",
+  "description": "A Smart Note is a piece of knowledge filed into the system as an intelligent block. The moment it lands, it organizes itself into its category, appears on the feed, surfaces in Intel Today, and rolls into the day's Daily Intelligence Report — one note, working in five places at once, with no extra effort from its author.",
+  "datePublished": "2026-12-12T19:35:11Z",
+  "articleSection": "NayaNET Library",
+  "keywords": "Smart Notes, intelligent blocks, knowledge that organizes itself, NayaNET feed, Daily Intelligence Report",
+  "topics": [
+    "Smart Notes",
+    "Knowledge",
+    "Wisdom",
+    "The Feed"
+  ],
+  "about": [
+    {
+      "@type": "Thing",
+      "name": "Smart Notes — Knowledge That Organizes Itself"
+    },
+    {
+      "@type": "Thing",
+      "name": "Smart Vault"
+    },
+    {
+      "@type": "WebSite",
+      "name": "NayaNET",
+      "url": "https://nayanet.app/"
+    }
+  ],
+  "mentions": [
+    {
+      "@type": "Thing",
+      "name": "Create a Note"
+    },
+    {
+      "@type": "Thing",
+      "name": "Smart Blocks"
+    },
+    {
+      "@type": "Thing",
+      "name": "Smart Tabs / The Auto Organizer"
+    },
+    {
+      "@type": "Thing",
+      "name": "The Ecosystem / Smart Feeds"
+    },
+    {
+      "@type": "Thing",
+      "name": "Intel Today"
+    },
+    {
+      "@type": "Thing",
+      "name": "Your Reports"
+    }
+  ],
+  "author": {
+    "@type": "Organization",
+    "name": "NayaNET",
+    "url": "https://nayanet.app/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "NayaNET",
+    "url": "https://nayanet.app/"
+  },
+  "isPartOf": [
+    {
+      "@type": "CollectionPage",
+      "name": "NayaNET Library",
+      "url": "https://nayanet.app/hub"
+    },
+    {
+      "@type": "WebSite",
+      "name": "NayaNET",
+      "url": "https://nayanet.app/"
+    }
+  ],
+  "url": "https://nayanet.app/hub#/smart-notes/ibsmartnote20261212sn5066smartnotes",
+  "sameAs": "https://github.com/SoulSchoolAcademy/NayaPOWER/blob/main/BRAIN/05-MEMORY/SMART-NOTES/2026/12/12/NAYANET-LIBRARY/SN-5066/IB-SMART-NOTE-20261212-sn5066-smart-notes.md"
+}
+```
