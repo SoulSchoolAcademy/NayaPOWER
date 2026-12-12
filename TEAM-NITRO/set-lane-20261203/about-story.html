@@ -2452,7 +2452,7 @@ document.getElementById('textPop').addEventListener('click', function(e){ if (e.
    text edited back to fitting length drops its continuation. */
 function openDepthAt(boardIdx, layerIdx){
   DEPTH_BOARD = boardIdx; DEPTH_IDX = layerIdx; THIRD_LVL = [1, 1, 1];
-  document.getElementById('depthN').querySelector('img').src = EMBED.ball;
+  var dnImg = document.getElementById('depthN').querySelector('img'); if (dnImg) dnImg.src = EMBED.ball;
   renderDepth();
   document.getElementById('depthView').classList.add('cover-full');
   document.getElementById('depthView').hidden = false;
@@ -5058,13 +5058,13 @@ window.__cloneReport = function () { return window.__cloneState; };
       var filledWalk = (window.__cloneState && window.__cloneState.filled) || [];
       CHAPTERS.forEach(function (field, i) {
         var g = GROUPS[i]; if (!g) return;
-        if (state.filled[field]) { g.b = ''; if (g.d) g.d = g.d.slice(0, 1); }
-        else { g.a = EMPTY_TEXT; g.b = EMPTY_TEXT; g.d = []; }
+        if (state.filled[field]) { g.b = ''; if (window.__cure3RestoreDepth) window.__cure3RestoreDepth(g); /* CURE3: depth layers are the board's depth, not example prose for the front — never slice them away */ }
+        else { g.a = EMPTY_TEXT; g.b = EMPTY_TEXT; if (window.__cure3RestoreDepth) window.__cure3RestoreDepth(g); /* CURE3: was g.d = [] — that strip killed depth (renderDepth 'kind' throw) */ }
       });
       var idG = GROUPS[GROUPS.length - 1];
       if (idG) {
-        if (filledWalk.indexOf('identity') >= 0) { idG.b = ''; if (idG.d) idG.d = idG.d.slice(0, 1); }
-        else { idG.a = EMPTY_TEXT; idG.b = EMPTY_TEXT; idG.d = []; }
+        if (filledWalk.indexOf('identity') >= 0) { idG.b = ''; if (window.__cure3RestoreDepth) window.__cure3RestoreDepth(idG); /* CURE3: keep the depth layers */ }
+        else { idG.a = EMPTY_TEXT; idG.b = EMPTY_TEXT; if (window.__cure3RestoreDepth) window.__cure3RestoreDepth(idG); /* CURE3: was idG.d = [] */ }
       }
       if (!(m && m.byWalk && m.byWalk[8])) {
         var sy = document.querySelector('.cover-saying');
@@ -6590,6 +6590,7 @@ window.__cloneReport = function () { return window.__cloneState; };
     });
     this.deckIndex = deckIndex;
     GROUPS.length = 0; newGroups.forEach(function (g) { GROUPS.push(g); });
+    if (window.__cure3RestoreDepth) GROUPS.forEach(function (g) { window.__cure3RestoreDepth(g); }); /* CURE3: the model carries no depth layers by design — rehydrate d from the build's own seed data after every apply, so a baseline captured after a citizen seam stripped d can never land depth-less groups */
     if (typeof TOTAL !== 'undefined') { try { TOTAL = newGroups.length; } catch (e) {} }
     if (typeof current !== 'undefined' && current >= newGroups.length) current = Math.max(0, newGroups.length - 1);
     this.wrapRender();
@@ -12655,6 +12656,35 @@ document.addEventListener('DOMContentLoaded',function(){
   mo.observe(document.body,{childList:true,subtree:true});
 });
 })();
+</script>
+<script id="about-cure3-js">
+/* CURE3 (2026-12-12) — DEPTH PRESERVATION. Diagnosis: SETFIX2's genericize() runs on every
+   applyCitizen (the FX23 Vault bridge landing, and again when DeckAdapter.applyModel re-runs
+   the citizen seams) and set GROUPS[i].d = [] for every unfilled chapter board (stations 0-9)
+   and sliced filled/identity boards to one layer — so depthSteps() returned 0 and renderDepth()
+   threw reading 'kind'. The saved deck model is NOT the corrupt source: DeckAdapter.save()
+   writes blocks of cells only (the model never carried d by design); applyModel rehydrates
+   native groups from its baseline snapshot, which genericize could already have poisoned.
+   Cure: this script runs at parse time, before any async seam can land, and snapshots every
+   group's pristine d (the build's own source data) by title. __cure3RestoreDepth puts those
+   layers back whenever a group's d is missing or shorter than the seed — merge, never replace:
+   a group whose d has grown beyond the seed is left exactly as it stands. */
+window.__cure3DepthSeed = {};
+window.__cure3RestoreDepth = function (g) {
+  try {
+    if (!g || !g.t) return;
+    var seed = window.__cure3DepthSeed[g.t];
+    if (!seed || !seed.length) return;
+    if (!Array.isArray(g.d) || g.d.length < seed.length) g.d = JSON.parse(JSON.stringify(seed));
+  } catch (e) {}
+};
+try {
+  if (typeof GROUPS !== 'undefined' && Array.isArray(GROUPS)) {
+    GROUPS.forEach(function (g) {
+      if (g && g.t && Array.isArray(g.d) && g.d.length) window.__cure3DepthSeed[g.t] = JSON.parse(JSON.stringify(g.d));
+    });
+  }
+} catch (e) {}
 </script>
 </body>
 </html>
