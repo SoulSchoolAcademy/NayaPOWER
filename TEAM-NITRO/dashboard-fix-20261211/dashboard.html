@@ -38042,4 +38042,323 @@ body > #f42-pills-lane #os-ld-timepills button{
 })();
 </script>
 
+
+<!-- ═══════════════════════════════════════════════════════════════
+   LB24 — THE LEADERBOARD AS A SMART FEED BLOCK (2026-12-12)
+   Shawn's order ~11:15–11:18 MST: the leaderboard is rebuilt out
+   of our building blocks — full page, gamification ×10, our parts
+   only. Spec: Master Directive §4 + Complete Spec §3.5/Part 8/9.
+   The scorecard (LEADERBOARD-BLOCK-REPORT.md §1) is the work list;
+   this seam is its items 1–10 built as ONE presentation layer.
+
+   WHAT THIS SEAM DOES (presentation + two data-true additions):
+   · The FIX19 overlay becomes the full-page Smart Viewer form:
+     carbon fiber ground (the mail face's weave — the values proven
+     in Team 1's fitted fixture, universal-smart-feed-block build),
+     the panel becomes the page, the card's chrome falls away.
+   · The block's fixed order is seated: STAMP (flashing day jewel
+     in the day's colour, laws §3.3 · day · date in the Dashboard's
+     digit tiles · time) → HEADLINE → SUBHEADLINE (the board's own
+     intro prose, lifted to law size/colour) → SEARCH at the top →
+     YOUR SCORES → the standings.
+   · YOUR SCORES board: the viewer's total in the Dashboard's own
+     digit tiles (.os-mini-num — the page's global component), their
+     rank, the exact gap to the citizen above, and their per-category
+     scores — read live from the SAME store with the SAME recipe
+     (the LB22 pattern; creations ×25 · notes ×35 · saves ×5 ·
+     invites ×25 · joins ×50, clicks the tiebreak).
+   · PODIUM: the top three rows of every ranked view are lifted
+     into podium seats (deep gold · silver · burnt orange steps,
+     the page's own medallion/orb rows, a jewel crown for #1) —
+     the rows stay inside #os-lb-list, so FIX37/LB22 membership
+     capture and LB21's tile upgrades keep working untouched.
+   · CUTS on one row (Spec §3.5); CATEGORIES on one scrolling row
+     (the Hub's Smart Tab behaviour); the list takes the viewport's
+     height and scrolls inside the board.
+   · The Save button takes the bottom seat (below the list); its
+     FIX37 handler is bound by id and survives the move.
+   WHAT IT NEVER TOUCHES: the FIX37 engine, LB21, LB22 (subjects,
+   honest-empty Likes/Comments/Shares), LB23 (search-clear cure),
+   the save flow, the Leaderboard button, TOTAL SCORE.
+   Appended AFTER lb23; nothing else in the file moves.
+   ═══════════════════════════════════════════════════════════════ -->
+<style id="lb24-css">
+/* — the full-page Viewer form: carbon fiber ground — */
+#fix19-lb-overlay{padding:0;align-items:flex-start;justify-content:center;overflow-y:auto;
+  background:
+   repeating-linear-gradient(45deg,rgba(255,255,255,.05) 0 2px,transparent 2px 5px),
+   repeating-linear-gradient(-45deg,rgba(0,0,0,.38) 0 2px,transparent 2px 5px),
+   linear-gradient(145deg,#14141a,#050607);}
+#fix19-lb-overlay .fix19-lb-panel{width:100%;max-width:920px;min-height:100dvh;margin:0;
+  background:transparent;border:0;border-radius:0;box-shadow:none;padding:20px 18px 48px;}
+#fix19-lb-close{position:fixed;top:14px;right:16px;z-index:60;}
+#os-lb-card{background:transparent;border:0;box-shadow:none;padding:0;margin:0;}
+#os-lb-card::before{display:none;}
+#os-lb-card h3 .os-jewel{--jc:#d4a017!important;}
+/* — seat 1: the stamp — */
+.lb24-stamp{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:2px 0 12px;}
+.lb24-jewel{width:14px;height:14px;border-radius:50%;flex:0 0 auto;
+  background:var(--lb24-day,#3f51b5);
+  box-shadow:0 0 10px var(--lb24-day,#3f51b5),0 0 22px var(--lb24-day,#3f51b5);
+  animation:lb24Pulse 1.6s ease-in-out infinite;}
+@keyframes lb24Pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.35);opacity:.72}}
+.lb24-day{font-family:Marcellus,serif;font-size:17px;letter-spacing:.14em;color:#fff;}
+.lb24-dot{color:#fff;font-weight:900;font-size:17px;line-height:1;}
+.lb24-time{font-size:17px;font-weight:700;color:#fff;letter-spacing:.04em;}
+.lb24-stamp .os-mini-num{gap:2px;}
+.lb24-stamp .os-mini-tile{width:20px;border-radius:4px;}
+.lb24-stamp .os-mini-tile .cap{height:4px;}
+.lb24-stamp .os-mini-tile .rd{height:22px;line-height:22px;font-size:19px;}
+/* — seat 2: the headline — */
+#os-lb-card h3{font-size:25px;display:flex;align-items:center;gap:10px;margin:0 0 6px;}
+#os-lb-card h3 .os-jewel{width:34px;height:34px;font-size:19px;flex:0 0 auto;}
+/* — seat 3: the subheadline (the board's own intro, at law size) — */
+#os-lb-card>p.os-note{font-size:19px;line-height:1.45;color:#fff;margin:0 0 16px;max-width:64ch;}
+/* — seat 4: search at the top of the block — */
+#os-lb-search{display:block;margin:0 0 14px;}
+#os-lb-q{width:100%;box-sizing:border-box;padding:13px 18px;font-size:17px;}
+/* — seat 5: your scores — */
+.lb24-you{border:1px solid rgba(212,160,23,.55);border-radius:20px;
+  padding:16px 16px 14px;margin:0 0 16px;
+  background:linear-gradient(160deg,#1d1d23,#0b0b0e);
+  box-shadow:0 18px 34px rgba(0,0,0,.55),0 0 24px rgba(212,160,23,.16),inset 0 1px 0 rgba(255,255,255,.14);}
+.lb24-you-head{display:flex;align-items:center;gap:9px;font-family:Marcellus,serif;
+  font-size:19px;letter-spacing:.1em;color:#fff;margin:0 0 12px;}
+.lb24-you-head .os-jewel{width:26px;height:26px;font-size:14px;flex:0 0 auto;}
+.lb24-you-main{display:flex;align-items:center;gap:14px 20px;flex-wrap:wrap;}
+.lb24-you-total{display:flex;flex-direction:column;align-items:flex-start;gap:6px;}
+.lb24-you-lab{font-size:12px;font-weight:700;letter-spacing:.14em;color:#fff;text-transform:uppercase;}
+.lb24-you-rank{font-family:Marcellus,serif;font-size:25px;color:#fff;line-height:1.1;}
+.lb24-you-gap{font-size:17px;color:#fff;}
+.lb24-you-cats{display:flex;flex-wrap:wrap;gap:12px 16px;margin-top:14px;}
+.lb24-you-cat{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:84px;}
+.lb24-you-cat .lb24-you-count{font-size:12px;color:#fff;}
+.lb24-you-note{font-size:17px;color:#fff;line-height:1.45;}
+/* — tabs: cuts on one row, categories on one scrolling row — */
+#os-lb-chips{margin:2px 0 10px;}
+#os-lb-cuts{display:flex;flex-wrap:nowrap;gap:8px;margin:10px 0 4px;}
+#os-lb-cuts .os-lb-cut{flex:1 1 0;justify-content:center;white-space:nowrap;padding:10px 2px;}
+#lb22-subjects{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;
+  padding:12px 2px 14px;margin:0 0 6px;scrollbar-width:thin;}
+#lb22-subjects .os-lb-sub{flex:0 0 auto;}
+/* — the list scrolls inside the board, at the viewport's height — */
+#os-lb-list{max-height:58dvh;border-radius:16px;}
+/* — the podium — */
+.lb24-podium{display:flex;align-items:flex-end;gap:10px;padding:10px 4px 2px;margin:0 0 10px;}
+.lb24-seat{flex:1 1 0;display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0;}
+.lb24-seat.s1{order:2;} .lb24-seat.s2{order:1;} .lb24-seat.s3{order:3;}
+.lb24-seat .os-lb-row{flex-direction:column;align-items:center;justify-content:flex-start;
+  text-align:center;width:100%;box-sizing:border-box;padding:12px 6px 10px;gap:7px;margin:0;}
+.lb24-seat .os-lb-pts{margin:0;flex-direction:column;align-items:center;gap:5px;}
+.lb24-seat .os-lb-alias{margin:0 auto;}
+.lb24-seat .os-jewel{width:26px;height:26px;font-size:14px;}
+.lb24-step{width:100%;border-radius:10px 10px 0 0;
+  background:linear-gradient(180deg,#26262d,#101014);
+  border:1px solid var(--lb24-step-c,#d4a017);
+  box-shadow:0 0 16px var(--lb24-step-g,rgba(212,160,23,.35)),inset 0 1px 0 rgba(255,255,255,.25);}
+.lb24-seat.s1 .lb24-step{height:42px;--lb24-step-c:#d4a017;--lb24-step-g:rgba(212,160,23,.4);}
+.lb24-seat.s2 .lb24-step{height:28px;--lb24-step-c:#c9ccd2;--lb24-step-g:rgba(201,204,210,.35);}
+.lb24-seat.s3 .lb24-step{height:18px;--lb24-step-c:#c2410c;--lb24-step-g:rgba(194,65,12,.4);}
+/* — the bottom seat: save, then the fine print at reading size — */
+#os-lb-save{display:flex;margin:14px auto 4px;}
+#os-lb-body .os-note{font-size:14px;line-height:1.55;color:#e8e8ec;}
+@media (max-width:560px){
+  #os-lb-list{max-height:52dvh;}
+  .lb24-podium{gap:6px;}
+  .lb24-seat .os-lb-row{padding:10px 3px 8px;}
+  #fix19-lb-overlay .fix19-lb-panel{padding:16px 12px 40px;}
+}
+</style>
+<script id="lb24-js">
+(function(){
+  'use strict';
+  var card=document.getElementById('os-lb-card');
+  var list=document.getElementById('os-lb-list');
+  var overlay=document.getElementById('fix19-lb-overlay');
+  if(!card||!list) return;
+  var DISP={'flagship-personal':'shawn'};
+  function disp(a){ return DISP[a]||a; }
+  /* the Dashboard's own digit tiles — the .os-mini component, built
+     exactly as the page builds it (LB21's construction). */
+  function tiles(n){
+    var s=String(Math.max(0,Math.round(Number(n)||0)));
+    var h='<span class="os-mini-num">';
+    for(var i=0;i<s.length;i++){ var d=s.charAt(i);
+      h+='<span class="os-mini-tile d'+d+'"><span class="cap"></span><span class="rd">'+d+'</span></span>'; }
+    return h+'</span>';
+  }
+  function tilesMed(n){
+    var s=String(Math.max(0,Math.round(Number(n)||0)));
+    var h='<span class="os-mini-num med">';
+    for(var i=0;i<s.length;i++){ var d=s.charAt(i);
+      h+='<span class="os-mini-tile d'+d+'"><span class="cap"></span><span class="rd">'+d+'</span></span>'; }
+    return h+'</span>';
+  }
+  /* ── seat 1: the stamp ── */
+  var DAYC=['#8e24aa','#c2410c','#d4a017','#0f52ba','#07925f','#c62828','#3f51b5']; /* laws §3.3, Sun..Sat */
+  var DAYN=['SUNDAY','MONDAY','TUESDAY','WEDNESDAY','THURSDAY','FRIDAY','SATURDAY'];
+  var stamp=document.createElement('div');
+  stamp.className='lb24-stamp';
+  stamp.setAttribute('aria-label','Today on the board');
+  card.insertBefore(stamp,card.firstChild);
+  function pad(n){ return (n<10?'0':'')+n; }
+  function renderStamp(){
+    var now=new Date();
+    stamp.style.setProperty('--lb24-day',DAYC[now.getDay()]);
+    var hr=now.getHours(), ap=hr>=12?'PM':'AM'; hr=hr%12; if(hr===0) hr=12;
+    stamp.innerHTML='<span class="lb24-jewel" aria-hidden="true"></span>'
+      +'<span class="lb24-day">'+DAYN[now.getDay()]+'</span>'
+      +tiles(Number(pad(now.getDate())))+'<span class="lb24-dot">·</span>'
+      +tiles(Number(pad(now.getMonth()+1)))+'<span class="lb24-dot">·</span>'
+      +tiles(now.getFullYear())
+      +'<span class="lb24-time">'+hr+':'+pad(now.getMinutes())+' '+ap+'</span>';
+  }
+  renderStamp();
+  setInterval(renderStamp,20000);
+  /* ── the Save button takes the bottom seat ── */
+  var save=document.getElementById('os-lb-save');
+  if(save && save.parentNode && list.parentNode){
+    list.parentNode.insertBefore(save,list.nextSibling);
+  }
+  /* ── seat 5: your scores (the LB22 pattern — same store, same recipe) ── */
+  var SB='https://dahisasgpfvziswqvmvm.supabase.co/rest/v1/';
+  var SK='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRhaGlzYXNncGZ2emlzd3F2bXZtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc2MjM3ODgsImV4cCI6MjEwMzE5OTc4OH0.zX2r3T23sKebUMBdNg-4Noxos8JFOHaK2rRwqAVXU_s';
+  var VALS={'wall':25,'note':35,'save':5,'inv':25,'join':50};
+  var you=document.createElement('div');
+  you.className='lb24-you';
+  you.id='lb24-you';
+  you.innerHTML='<div class="lb24-you-head"><span class="os-jewel" style="--jc:#d4a017" aria-hidden="true">★</span> Your scores</div>'
+    +'<div class="lb24-you-note">Reading your scores from the shared store…</div>';
+  var form=document.getElementById('os-lb-search');
+  if(form && form.parentNode) form.parentNode.insertBefore(you,form.nextSibling);
+  function api(path){
+    return fetch(SB+path,{headers:{'apikey':SK,'Authorization':'Bearer '+SK,'Accept':'application/json'}})
+      .then(function(r){ if(!r.ok) throw new Error('store '+r.status); return r.json(); });
+  }
+  function pageAll(path,order){
+    var rows=[];
+    function step(off){
+      return api(path+'&order='+order+'&limit=1000&offset='+off).then(function(b){
+        if(!Array.isArray(b)||!b.length) return rows;
+        rows=rows.concat(b);
+        if(b.length<1000) return rows;
+        return step(off+1000);
+      });
+    }
+    return step(0);
+  }
+  function kindOf(content){
+    try{ var j=JSON.parse(content||'{}'); if(j&&j.k) return j.k; }catch(e){}
+    return 'wall';
+  }
+  var youLoadedAt=0, youLoading=false;
+  function loadYou(){
+    if(youLoading) return;
+    if(youLoadedAt && (Date.now()-youLoadedAt)<120000) return;
+    youLoading=true;
+    Promise.all([
+      pageAll('smart_notes?select=owner_alias,content','id'),
+      pageAll('invites?select=inviter_alias','id'),
+      pageAll('smart_link_daily_stats?select=owner_alias,clicks,joins','day,link_id')
+    ]).then(function(res){
+      var cit={};
+      function C(a){ if(!cit[a]) cit[a]={alias:a,posts:0,notes:0,saves:0,invs:0,joins:0,clicks:0,score:0}; return cit[a]; }
+      res[0].forEach(function(r){ var c=C(r.owner_alias||''); var k=kindOf(r.content);
+        if(k==='wall')c.posts++; else if(k==='note')c.notes++; else if(k==='save')c.saves++; });
+      res[1].forEach(function(r){ C(r.inviter_alias||'').invs++; });
+      res[2].forEach(function(r){ var c=C(r.owner_alias||'');
+        c.joins+=(Number(r.joins)||0); c.clicks+=(Number(r.clicks)||0); });
+      Object.keys(cit).forEach(function(a){ var c=cit[a];
+        c.score=c.posts*VALS.wall+c.notes*VALS.note+c.saves*VALS.save+c.invs*VALS.inv+c.joins*VALS.join; });
+      var ranked=Object.keys(cit).map(function(a){return cit[a];})
+        .filter(function(c){return c.score>0;})
+        .sort(function(x,y){ return (y.score-x.score)||(y.clicks-x.clicks)||(x.alias<y.alias?-1:1); });
+      var REC=window.__nayaRecordAliasResolved||window.__nayaRecordAlias||'flagship-personal';
+      var me=cit[REC]||{alias:REC,posts:0,notes:0,saves:0,invs:0,joins:0,clicks:0,score:0};
+      var rank=0; for(var i=0;i<ranked.length;i++){ if(ranked[i].alias===REC){ rank=i+1; break; } }
+      var rankLine, gapLine;
+      if(rank>0){
+        rankLine='#'+rank+' of '+ranked.length+' citizens';
+        if(rank===1){
+          gapLine=ranked.length>1 ? (me.score-ranked[1].score)+' points ahead of #2 · '+disp(ranked[1].alias) : 'Top of the board';
+        } else {
+          gapLine=(ranked[rank-2].score-me.score)+' points behind #'+(rank-1)+' · '+disp(ranked[rank-2].alias);
+        }
+      } else {
+        rankLine='Not ranked yet';
+        gapLine='Your first points put you on the board.';
+      }
+      var cats=[
+        ['Creations',me.posts*VALS.wall,me.posts+(me.posts===1?' post':' posts')],
+        ['Smart Notes',me.notes*VALS.note,me.notes+(me.notes===1?' note':' notes')],
+        ['Saves',me.saves*VALS.save,me.saves+(me.saves===1?' save':' saves')],
+        ['Invites',me.invs*VALS.inv,me.invs+(me.invs===1?' invite':' invites')],
+        ['Joins',me.joins*VALS.join,me.joins+(me.joins===1?' join':' joins')],
+        ['Clicks',me.clicks,me.clicks+(me.clicks===1?' click':' clicks')]
+      ];
+      var h='<div class="lb24-you-head"><span class="os-jewel" style="--jc:#d4a017" aria-hidden="true">★</span> Your scores</div>';
+      h+='<div class="lb24-you-main"><div class="lb24-you-total">'+tilesMed(me.score)
+        +'<span class="lb24-you-lab">Your total · PTS</span></div>'
+        +'<div><div class="lb24-you-rank">'+rankLine+'</div>'
+        +'<div class="lb24-you-gap">'+gapLine+'</div></div></div>';
+      h+='<div class="lb24-you-cats">';
+      cats.forEach(function(c){
+        h+='<div class="lb24-you-cat">'+tiles(c[1])
+          +'<span class="lb24-you-lab">'+c[0]+'</span>'
+          +'<span class="lb24-you-count">'+c[2]+'</span></div>';
+      });
+      h+='</div>';
+      you.innerHTML=h;
+      youLoadedAt=Date.now(); youLoading=false;
+    }).catch(function(){
+      you.innerHTML='<div class="lb24-you-head"><span class="os-jewel" style="--jc:#d4a017" aria-hidden="true">★</span> Your scores</div>'
+        +'<div class="lb24-you-note">Your scores could not be read just now — nothing is invented. The standings below still read live from the shared store.</div>';
+      youLoading=false;
+    });
+  }
+  var lbBtn=document.getElementById('fix19-lb-btn');
+  if(lbBtn) lbBtn.addEventListener('click',function(){ renderStamp(); loadYou(); });
+  if(overlay && overlay.classList.contains('open')) loadYou();
+  /* ── the podium: the top three stand on steps ── */
+  function podium(){
+    if(list.querySelector('.lb24-podium')) return;
+    var rows=Array.prototype.slice.call(list.querySelectorAll('.os-lb-row'));
+    if(rows.length<2) return;
+    var top=[];
+    for(var i=0;i<rows.length && i<3;i++){
+      var rk=rows[i].querySelector('.os-lb-rank');
+      var n=rk?parseInt(rk.textContent,10):0;
+      if(n!==i+1) return; /* not a clean 1·2·3 head — leave the list as rendered */
+      top.push(rows[i]);
+    }
+    if(top.length<2) return;
+    var pod=document.createElement('div');
+    pod.className='lb24-podium';
+    top.forEach(function(row,idx){
+      var seat=document.createElement('div');
+      seat.className='lb24-seat s'+(idx+1);
+      if(idx===0){
+        var crown=document.createElement('span');
+        crown.className='os-jewel';
+        crown.setAttribute('style','--jc:#d4a017');
+        crown.setAttribute('aria-hidden','true');
+        crown.textContent='★';
+        seat.appendChild(crown);
+      }
+      seat.appendChild(row);
+      var step=document.createElement('div');
+      step.className='lb24-step';
+      step.setAttribute('aria-hidden','true');
+      seat.appendChild(step);
+      pod.appendChild(seat);
+    });
+    var head=list.querySelector('.os-lb-slicename');
+    if(head && head.parentNode===list) list.insertBefore(pod,head.nextSibling);
+    else list.insertBefore(pod,list.firstChild);
+  }
+  new MutationObserver(podium).observe(list,{childList:true});
+  podium();
+})();
+</script>
+
 </body></body></html>
