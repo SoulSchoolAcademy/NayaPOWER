@@ -55,3 +55,18 @@ Take your most recent mistake and collect its coin in writing: what exactly did 
 ## What's In It For You
 
 You gain a name for where you are standing, and a story that has already walked from there to the top. The chapter's wisdom — Stay the eternal student — what can I demonstrate today that I do better because of what I learned yesterday? — becomes a sentence you can carry into the exact moment it describes. And because this note stands in the feed beside all nineteen chapters, your next rung is never a search away: it is the next note, one click, in the same story.
+
+## Machine Note
+
+- **@type:** Article
+- **headline:** Learning Intelligence
+- **description:** Imagine if every mistake you ever made could become intelligence that served you for the rest of your life. Nothing can change your yesterday, but everything you…
+- **keywords:** Wisdom Ladder, Learning Intelligence, rung +4 of the Wisdom Ladder, learning intelligence, the eternal student, every mistake becomes intelligence, learn from yesterday, demonstrate it today, Smart Note, NayaNET
+- **about:** The Wisdom Ladder (the nineteen-rung story of the Wisdom Ladder) · rung +4 — Learning Intelligence · the chapter's teaching: "Stay the eternal student — what can I demonstrate today that I do better because of what I learned yesterday?" · connects to [+5] Conscious Competence
+- **rung:** +4
+- **articleSection:** Wisdom
+- **datePublished:** 2026-12-11T20:30:00Z
+- **author:** NayaNET (Organization, https://nayanet.app/)
+- **publisher:** NayaNET (Organization, https://nayanet.app/)
+- **isPartOf:** NayaNET WebSite (https://nayanet.app/)
+- **url:** https://nayanet.app/hub#/smart-notes/ibsmartnote20261211sn5046learningintelligence
