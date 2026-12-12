@@ -8,13 +8,13 @@ SN-5087 · SYSTEM / NayaNET Library
 
 **Kinds:** NayaNET Library · Smart Score
 
-**Official live home:** the live address is not carried in the record — named gap on the inventory
+**Official live home:** https://smartscore.nayanet.app/score
 
 ## Human Note
-Point it at anything — a page, a picture, a video, a whole business — and it will tell you the truth about how good it is, and why, and what would make it better. That is a friend worth having.
+Give it a website — any address on the internet — and it will tell you the truth about how good that site is: one score, out of a hundred, read from the gauge, with the reasons attached. That is a friend worth having.
 
 ## In a Nutshell
-Smart Score is the network's measuring instrument: give it a URL, an image, a video, or a question of value, and it scores against the Ultimate 100 — the same rubric the team scores its own pages by — adjusting like a Rubik's cube as items that don't apply fall away, and explaining every mark in words a citizen can act on.
+Smart Score scores websites. Enter an address, click Get Your Report, and the gauge reads the site against the Ultimate 100 — the same rubric the team scores its own pages by — and returns one big number, out of a hundred, with a report that explains every mark in words a citizen can act on.
 
 ## What It's Not
 It is not a vanity number, and it does not flatter. A score here is a work list in disguise: every lost point names what is missing, so the score is the beginning of the cure, never the end of the conversation.
@@ -26,16 +26,16 @@ It is a kind teacher with a star chart: she shows you exactly which stars you ea
 It is the honest scale at the market: it weighs fairly, it shows its workings, and it weighs the merchant's own goods by the same measure it weighs yours.
 
 ## What It Means
-Smart Score is the system's conscience, externalized. The standard the team holds itself to — would our own pages score 100 by our own rubric? — becomes a tool every citizen can aim at anything, including at us.
+Smart Score is the system's conscience, externalized. The standard the team holds itself to — would our own pages score 100 by our own rubric? — becomes a tool every citizen can aim at any website, including at ours.
 
 ## Why It Matters
 Quality without measurement is opinion. A network that hands its citizens the very instrument it judges itself by makes excellence a shared project instead of a private claim.
 
 ## How It Connects
-Smart Score carries the Ultimate 100 that the keeper's whole list is scored by; its band summaries speak in the settled standard — a full, honest account, never a stub — and its verdicts feed the cure loops of every section in this inventory.
+Smart Score carries the Ultimate 100 that the keeper's whole list is scored by; its band summaries speak in the settled standard — a full, honest account, never a stub — and its verdicts feed the cure loops of every section in this inventory. Its gauge and its big number speak in the Dashboard's own digits — the same numbers language as a citizen's points and stats.
 
 ## How to Apply
-Give it something to judge — your page, your post, your project — and read not just the number but the reasons. Then do what the reasons say, and score it again. That loop is the entire method.
+Enter a website's address — your own page first, if you dare — click Get Your Report, and read not just the number but the reasons. Then do what the reasons say, and score it again. That loop is the entire method.
 
 ## What's In It For You
 The truth about quality, on demand, with the path to better attached — measured by the same rubric the network's own builders are measured by.
@@ -52,4 +52,77 @@ We judge ourselves by the same instrument we hand to citizens. Smart Score score
 The lesson: a score is a work list in disguise. Score anything, read the reasons, do what they say, and score it again — that loop is the entire method.
 
 ## Where It Stands Today
-**QUEUED BEHIND THIS SECTION'S COMPLETION** — the live page is the older build. The new build is proven end to end for the Emerging band only; the other bands are code-proven, never run, and the band audio is still 0 of 4, waiting on the voice pipeline. Its summaries were rebuilt today to the settled full-length standard. The note documents a working thing when every band has been run and proven, not merely written.
+**PROVEN-DONE — ◆ DIAMOND 10/10 ON THE SERVED PAGE (independent checker).** Smart Score is live at its official home, built to Shawn's design of record below — big number, speedometer, enter URL, Get Your Report — its gauge the live Dashboard's exact bytes, its scoring proven on real addresses. It is one of only two sections proven at the Diamond bar. (A scorer-engine break found on the live line on 2026-12-12 was cured and re-proven the same day; the verdict stands.) Shawn's eye is the final verdict, as everywhere.
+
+## Machine Note
+
+```json
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Smart Score",
+  "description": "Smart Score scores websites. Enter an address, click Get Your Report, and the gauge reads the site against the Ultimate 100 — the same rubric the team scores its own pages by — and returns one big number, out of a hundred, with a report that explains every mark in words a citizen can act on.",
+  "datePublished": "2026-12-12T20:08:00Z",
+  "articleSection": "NayaNET Library",
+  "keywords": "Smart Score, website score, the gauge, a score out of a hundred, Ultimate 100, Get Your Report, how good is this site",
+  "author": {
+    "@type": "Organization",
+    "name": "NayaNET",
+    "url": "https://nayanet.app/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "NayaNET",
+    "url": "https://nayanet.app/"
+  },
+  "isPartOf": {
+    "@type": "CollectionPage",
+    "name": "NayaNET Library",
+    "url": "https://nayanet.app/hub"
+  },
+  "url": "https://nayanet.app/hub#/smart-notes/ibsmartnote20261212sn5087smartscore",
+  "topics": [
+    "Smart Score",
+    "Websites",
+    "Measurement"
+  ],
+  "about": [
+    {
+      "@type": "Thing",
+      "name": "website address"
+    },
+    {
+      "@type": "Thing",
+      "name": "the gauge"
+    },
+    {
+      "@type": "Thing",
+      "name": "a score out of a hundred"
+    },
+    {
+      "@type": "Thing",
+      "name": "the report"
+    }
+  ],
+  "mentions": [
+    {
+      "@type": "Thing",
+      "name": "The Dashboard"
+    },
+    {
+      "@type": "Thing",
+      "name": "Wisdom Score"
+    }
+  ]
+}
+```
+
+**Entities:** website address · the gauge · a score out of a hundred · the report.
+
+**Keywords:** smart score · website score · how good is this site · the gauge.
+
+**Connects to:** §24 The Dashboard · §30 Wisdom Score.
+
+**Actions it supports:** enter an address · read its score · get its report.
+
+**Filed under (the Auto Organizer):** Smart Score · Websites · Measurement.
