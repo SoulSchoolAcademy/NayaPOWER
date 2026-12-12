@@ -50,3 +50,81 @@ The lesson: one desk for everything you create means nothing you make depends on
 
 ## Where It Stands Today
 **QUEUED BEHIND THIS SECTION'S COMPLETION** — by the settled sequence, this section clones the finished Mail composer rather than building ahead of it; the composer is built and proven locally, and its checker re-verification is owed. The note documents a working thing when create → save → shown is proven end to end on the served pages.
+
+---
+
+## Machine Note
+
+```json
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Create a Note",
+  "description": "Create a Note is the composer where a citizen writes a Smart Note: a real editor — text, image, video, audio, smart blocks — with one clear Save, whose choices let the note land where it belongs: saved as a note, shared as a post, or sent as mail, from the same writing.",
+  "datePublished": "2026-12-12T19:35:19Z",
+  "articleSection": "NayaNET Library",
+  "keywords": "Create a Note, Smart Note composer, note editor, write a note, Smart Vault",
+  "topics": [
+    "Create",
+    "Composer",
+    "Writing"
+  ],
+  "about": [
+    {
+      "@type": "Thing",
+      "name": "Create a Note"
+    },
+    {
+      "@type": "Thing",
+      "name": "Smart Vault"
+    },
+    {
+      "@type": "WebSite",
+      "name": "NayaNET",
+      "url": "https://nayanet.app/"
+    }
+  ],
+  "mentions": [
+    {
+      "@type": "Thing",
+      "name": "Smart Mail"
+    },
+    {
+      "@type": "Thing",
+      "name": "Smart Notes — Knowledge That Organizes Itself"
+    },
+    {
+      "@type": "Thing",
+      "name": "Smart Blocks"
+    },
+    {
+      "@type": "Thing",
+      "name": "Smart Tabs / The Auto Organizer"
+    }
+  ],
+  "author": {
+    "@type": "Organization",
+    "name": "NayaNET",
+    "url": "https://nayanet.app/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "NayaNET",
+    "url": "https://nayanet.app/"
+  },
+  "isPartOf": [
+    {
+      "@type": "CollectionPage",
+      "name": "NayaNET Library",
+      "url": "https://nayanet.app/hub"
+    },
+    {
+      "@type": "WebSite",
+      "name": "NayaNET",
+      "url": "https://nayanet.app/"
+    }
+  ],
+  "url": "https://nayanet.app/hub#/smart-notes/ibsmartnote20261212sn5067createanote",
+  "sameAs": "https://github.com/SoulSchoolAcademy/NayaPOWER/blob/main/BRAIN/05-MEMORY/SMART-NOTES/2026/12/12/NAYANET-LIBRARY/SN-5067/IB-SMART-NOTE-20261212-sn5067-create-a-note.md"
+}
+```
