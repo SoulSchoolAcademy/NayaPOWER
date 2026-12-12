@@ -50,3 +50,73 @@ The lesson: you do not have to wander the world's video to find yours. Choose yo
 
 ## Where It Stands Today
 **QUEUED BEHIND THIS SECTION'S COMPLETION** — the staged presets render exactly as claimed, the strongest staged feed evidence on the board. But the signed-in feed walk is unexercised, and true hub autofill is not built yet — the scorecard names the media hubs as filter-only shells today. The note documents a working thing when the feed fills itself, proven from a citizen's seat.
+
+---
+
+## Machine Note
+
+```json
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "YouTube Feed",
+  "description": "The YouTube Feed is a hub of its own inside the Hub: a feed filled straight from YouTube on the subjects the citizen chooses, presented as living boards in the family frame — watchable, commentable, shareable, and savable like everything else here.",
+  "datePublished": "2026-12-12T19:36:24Z",
+  "articleSection": "NayaNET Library",
+  "keywords": "YouTube Feed, YouTube hub, video feed, media hubs, watchable boards",
+  "topics": [
+    "YouTube Feed",
+    "Video",
+    "Media Feeds"
+  ],
+  "about": [
+    {
+      "@type": "Thing",
+      "name": "YouTube Feed"
+    },
+    {
+      "@type": "WebSite",
+      "name": "NayaNET",
+      "url": "https://nayanet.app/"
+    }
+  ],
+  "mentions": [
+    {
+      "@type": "Thing",
+      "name": "Smart Blocks"
+    },
+    {
+      "@type": "Thing",
+      "name": "Smart Tabs / The Auto Organizer"
+    },
+    {
+      "@type": "Thing",
+      "name": "The Ecosystem / Smart Feeds"
+    }
+  ],
+  "author": {
+    "@type": "Organization",
+    "name": "NayaNET",
+    "url": "https://nayanet.app/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "NayaNET",
+    "url": "https://nayanet.app/"
+  },
+  "isPartOf": [
+    {
+      "@type": "CollectionPage",
+      "name": "NayaNET Library",
+      "url": "https://nayanet.app/hub"
+    },
+    {
+      "@type": "WebSite",
+      "name": "NayaNET",
+      "url": "https://nayanet.app/"
+    }
+  ],
+  "url": "https://nayanet.app/hub#/smart-notes/ibsmartnote20261212sn5076youtubefeed",
+  "sameAs": "https://github.com/SoulSchoolAcademy/NayaPOWER/blob/main/BRAIN/05-MEMORY/SMART-NOTES/2026/12/12/NAYANET-LIBRARY/SN-5076/IB-SMART-NOTE-20261212-sn5076-youtube-feed.md"
+}
+```
