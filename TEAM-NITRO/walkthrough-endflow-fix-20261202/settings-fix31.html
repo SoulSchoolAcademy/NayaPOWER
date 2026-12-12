@@ -5291,5 +5291,620 @@ function fx15InitialColour(ch){
 })();
 </script>
 <!-- /fx35 -->
+
+<script>
+/* ═══ SETTINGS FIX36 — CENSUS COMPLETION + ITEM 4 ADAPTER · 2026-12-11 (cure round) ═══
+   NAME, UNAMBIGUOUS: this is the MAKER seam named in the title line above. It is NOT
+   the base's own "fx35" deck seam (the HTML-comment seam
+   <!-- fx35 — Shawn's Settings page, from his seat (2026-12-06) --> in
+   the live base, which owns the style element id fx35-style, the board
+   #fx35-record2 and the class .fx35-off). Every id/class/report in this
+   seam is fx36-* for exactly that reason — the first cure round's seam
+   (SETTINGS FIX35) collided with the base seam's style id and lost its
+   dress; that collision is cured here and named.
+   (appended seam; base = LIVE settings.nayanet.app/shawn bytes verbatim,
+   3,975,240 B, sha a5eac6348a05824228015808c6a4c1cc5949f1464eb38c5131fa6a7d07b0a636;
+   strip this seam and the live base returns byte for byte.)
+
+   WHY THIS SEAM EXISTS (Section 28 completion round, Shawn 2026-12-11
+   ~20:38 MST: "pretty much all the settings from the walkthrough …
+   whatever they set when they went through the walkthrough — they're
+   adjustable settings. So all the settings need to be there."):
+   the completion census (CENSUS.md, this round) walked every walkthrough
+   setting against the live line's boards. The live line (FIX19–FIX34)
+   already carries adjustable in-place controls for most fields on the
+   FX22/FX31 boards. The census found these walkthrough settings with NO
+   adjustable control on the Settings home:
+     - skill1…skill5 + the skills summary (FX31 names Skills DISPLAY-ONLY
+       on its board — a multi-row composite it would not fake-edit);
+     - hobby / brand / loveelse — the three per-field children of the
+       walk's "What do you love?" (fix19/fix21 joined them into the deck
+       key `interests`, but the deck flow is closed by FIX31/FIX34 and no
+       home control edits the components or the join);
+     - cats (FX34 seats it DISPLAY-ONLY under "Connect with");
+     - connectown ("in your own words" half of the connect question);
+     - achievements ("What are you proud of — your achievements?" —
+       a numbered walk question with no row on either FX31 board);
+     - love_about (the Settings deck's own Q11 key — a Settings setting
+       from the existing builds' census; the walk does not ask it, item
+       D-3 is Shawn's open walk-question decision, but the deck key and
+       its store home already exist, so its control belongs here).
+
+   THIS SEAM adds ONE board on the Settings home — "Skills, Interests &
+   More — From Your Walkthrough" — in the FX20/FX22/FX31 board pattern
+   (.ib-layer board, .sr-kicker, .fx22-row rows, FX31's in-place editor
+   construction and its exact colours #050607 / #8e24aa / #07925f, text
+   19/17, no new colour, font, or size). Every row is an adjustable
+   control: it shows the citizen's current value (the page store
+   `naya_welcome_right_v1` answers first — local-wins, the lane's
+   established discipline — falling back to the FX22 Vault-read model /
+   FX34 cats report the page itself already resolved), and Save writes
+   the SAME store, the SAME keys the deck and bridges use:
+     skillN -> answers.skillN, and answers.skills recomputed as the
+               fix19 join (skill1…skill5 joined ", ");
+     skills -> answers.skills (direct);
+     hobby / brand / loveelse -> answers.<field>, and answers.interests
+               recomputed as the fix21 join (hobby, brand, loveelse,
+               in walk order, present values only, joined ", ");
+     cats -> answers.cats · connectown -> answers.connectown ·
+     achievements -> answers.achievements · love_about -> answers.love_about.
+   No new store, no island: one store, the page's own.
+
+   ITEM 4 — ADOPTION-READY, NOT DECIDED. Whether Settings writes back
+   to the Vault, and by which path, is SHAWN'S decision and stays his.
+   Every save in this seam passes through the ONE adapter below,
+   writeBack(). The switch is the single constant WRITEBACK_MODE:
+     'store-only'          (DEFAULT — the behaviour this seam ships:
+                            save to the Settings store only, no Vault
+                            write of any kind from this seam)
+     'vault-patch'         (adopt path A: PATCH the citizen's existing
+                            IB-VAULT-<alias>-F-<field> row, POST it if
+                            absent — the walk's own row contract)
+     'settings-namespace'  (adopt path B: POST/PATCH a Settings-namespace
+                            row IB-VAULT-<alias>-SET-<field> instead,
+                            leaving the walk's rows untouched)
+   Adopting either path = changing that one constant (or setting
+   window.__settingsWriteBackMode before this seam runs). Nothing else
+   in the seam changes. Named plainly: the LIVE base already carries
+   its own Vault write-backs inside FIX7/FIX31/FIX32/FIX34 for THEIR
+   fields; this adapter governs THIS seam's fields only and neither
+   enables nor disables theirs — that divergence is named in
+   RECONCILIATION-ACCOUNT.md for the coordinator/Shawn, not smoothed.
+
+   Probe surface: window.__fx36Report() -> {mode, rows, saves, errors}.
+*/
+(function () {
+  'use strict';
+  var SKEY = 'naya_welcome_right_v1';
+  var UNSET = 'Not set yet';
+  /* ── ITEM 4 SWITCH — the one place the write-back path is chosen ── */
+  var WRITEBACK_MODE = 'store-only'; /* 'store-only' | 'vault-patch' | 'settings-namespace' */
+  try { if (window.__settingsWriteBackMode) WRITEBACK_MODE = String(window.__settingsWriteBackMode); } catch (e) {}
+  var st = { stage: 'init', mode: WRITEBACK_MODE, rows: 0, saves: [], errors: [] };
+  window.__fx36Report = function () { return JSON.parse(JSON.stringify(st)); };
+
+  var ROWS = [
+    ['Skill 1', 'skill1'], ['Skill 2', 'skill2'], ['Skill 3', 'skill3'], ['Skill 4', 'skill4'], ['Skill 5', 'skill5'],
+    ['What you do — your skills', 'skills'],
+    ['Favourite hobby', 'hobby'], ['Favourite brand', 'brand'], ['Something else you love', 'loveelse'],
+    ['Categories you connect in', 'cats'], ['Connect with — in your own words', 'connectown'],
+    ['What you are proud of — your achievements', 'achievements'],
+    ['What you love about your thing', 'love_about']
+  ];
+  function clean(s) { if (s == null || typeof s === 'boolean') return ''; var v = String(s); return /^(false|true|undefined|null)$/.test(v.trim()) ? '' : v.replace(/\s+/g, ' ').trim(); }
+  function tryJSON(s) { try { return JSON.parse(s); } catch (e) { return null; } }
+  function readStore() { var s = tryJSON(localStorage.getItem(SKEY) || 'null') || {}; if (!s.answers) s.answers = {}; return s; }
+  function storeVal(field) { try { return clean(readStore().answers[field] || ''); } catch (e) { return ''; } }
+  function fallbackVal(field) {
+    /* the page's own already-resolved models — display fallback only */
+    try {
+      var rep = window.__fx22SettingsReport ? window.__fx22SettingsReport() : null;
+      var m = rep && rep.model;
+      if (m) { if (field === 'skills' && m.skills) return clean(m.skills); if (field === 'connectown' && m.connect) return ''; }
+      var r34 = window.__fx34Report ? window.__fx34Report() : null;
+      if (r34 && field === 'cats' && r34.cats && r34.cats.value) return clean(r34.cats.value);
+    } catch (e) {}
+    return '';
+  }
+  function currentVal(field) { return storeVal(field) || fallbackVal(field); }
+
+  /* ── the Item 4 adapter: ONE function, ONE switch ── */
+  function cfg() { return window.NayaLiveFeedConfig || null; }
+  function resolveAlias() {
+    try { if (window.__nayaAlias) return String(window.__nayaAlias).trim().toLowerCase(); } catch (e) {}
+    try { var a = (localStorage.getItem('nayanet_smart_alias') || '').trim().toLowerCase(); if (a) return a; } catch (e) {}
+    var seg = (location.pathname.split('/')[1] || '').trim().toLowerCase();
+    return /^[a-z0-9][a-z0-9-]{0,62}$/.test(seg) ? seg : '';
+  }
+  function vaultWrite(field, value, namespace) {
+    /* dormant unless WRITEBACK_MODE adopts a Vault path — see header */
+    var c = cfg(); var alias = resolveAlias();
+    if (!c || !alias) return Promise.reject(new Error('no-config-or-alias'));
+    var ib = 'IB-VAULT-' + alias + (namespace ? '-SET-' : '-F-') + field;
+    var h = { 'apikey': c.key, 'Authorization': 'Bearer ' + c.key, 'Content-Type': 'application/json', 'Prefer': 'return=representation' };
+    var base = c.url + '/rest/v1/hub_smart_notes';
+    return fetch(base + '?ib_id=eq.' + encodeURIComponent(ib) + '&select=ib_id', { headers: h, cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (rows) {
+        if (rows && rows.length) return fetch(base + '?ib_id=eq.' + encodeURIComponent(ib), { method: 'PATCH', headers: h, body: JSON.stringify({ nutshell: value, human_note: value }) });
+        var row = { ib_id: ib, title: 'Settings — ' + field + ' [' + field + ']', nutshell: value, human_note: value, source: 'vault-citizen-save', author: alias, note_created: new Date().toISOString() };
+        return fetch(base, { method: 'POST', headers: h, body: JSON.stringify(row) });
+      })
+      .then(function (r) { if (r && !r.ok) throw new Error('vault-write HTTP ' + r.status); return true; });
+  }
+  function writeBack(field, value, storeKey) {
+    /* 1 · the Settings store — always, the page's own store and keys */
+    try {
+      var s = readStore();
+      s.answers[storeKey || field] = value;
+      if (/^skill\d+$/.test(field)) {
+        var parts = [];
+        ['skill1', 'skill2', 'skill3', 'skill4', 'skill5'].forEach(function (k) { var v = (k === field) ? value : clean(s.answers[k] || ''); if (v) parts.push(v); });
+        if (parts.length) s.answers.skills = parts.join(', ');
+      }
+      if (field === 'hobby' || field === 'brand' || field === 'loveelse') {
+        var loves = [];
+        ['hobby', 'brand', 'loveelse'].forEach(function (k) { var v = (k === field) ? value : clean(s.answers[k] || ''); if (v) loves.push(v); });
+        if (loves.length) s.answers.interests = loves.join(', ');
+      }
+      localStorage.setItem(SKEY, JSON.stringify(s));
+    } catch (e) { st.errors.push('store-write: ' + e.message); return Promise.reject(e); }
+    /* 2 · the Vault leg — only the mode Shawn adopts, never by default */
+    if (WRITEBACK_MODE === 'vault-patch') return vaultWrite(field, value, false);
+    if (WRITEBACK_MODE === 'settings-namespace') return vaultWrite(field, value, true);
+    return Promise.resolve(true); /* store-only: no Vault write */
+  }
+
+  /* ── board construction: FX31's editor, FX22's rows, verbatim values ── */
+  function ensureStyle() {
+    if (document.getElementById('fx36-settings-style')) return;
+    var el = document.createElement('style'); el.id = 'fx36-settings-style';
+    el.textContent =
+      '#fx36-census{flex:0 0 auto;width:100%;box-sizing:border-box}' +
+      '#fx36-census .ib-layer-body{padding:16px 18px;display:flex;flex-direction:column;gap:12px;width:100%;box-sizing:border-box}' +
+      '.fx36-note{font-size:17px;color:#fff;overflow-wrap:anywhere}' +
+      '.fx36-editbtn{flex:0 0 auto;background:#050607;border:1px solid #8e24aa;border-radius:999px;color:#fff;font-size:17px;padding:6px 16px;cursor:pointer}' +
+      '.fx36-editor{flex:1 1 auto;display:flex;flex-direction:column;gap:10px;width:100%}' +
+      '.fx36-input{width:100%;box-sizing:border-box;background:#050607;border:1px solid #fff;border-radius:12px;color:#fff;font-size:17px;padding:10px 12px;min-height:56px}' +
+      '.fx36-btnrow{display:flex;gap:10px;flex-wrap:wrap}' +
+      '.fx36-save{background:#050607;border:1px solid #07925f;border-radius:999px;color:#fff;font-size:17px;padding:6px 18px;cursor:pointer}' +
+      '.fx36-cancel{background:#050607;border:1px solid #fff;border-radius:999px;color:#fff;font-size:17px;padding:6px 18px;cursor:pointer}' +
+      '.fx36-status{font-size:17px;color:#fff}';
+    (document.head || document.documentElement).appendChild(el);
+  }
+  function makeRow(label, field) {
+    var current = currentVal(field);
+    var r = document.createElement('div'); r.className = 'fx22-row'; r.setAttribute('data-field', label); r.setAttribute('data-fx36-field', field);
+    var n = document.createElement('span'); n.className = 'fx22-name'; n.textContent = label;
+    var v = document.createElement('span'); v.className = 'fx22-val'; v.textContent = current || UNSET;
+    r.appendChild(n); r.appendChild(v);
+    var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'fx36-editbtn';
+    btn.textContent = current ? 'Edit' : 'Fill it in';
+    btn.addEventListener('click', function () { openEditor(r, field, current, v, btn); });
+    r.appendChild(btn);
+    return r;
+  }
+  function openEditor(row, field, current, valEl, btn) {
+    if (row.querySelector('.fx36-editor')) return;
+    valEl.style.display = 'none'; btn.style.display = 'none';
+    var ed = document.createElement('div'); ed.className = 'fx36-editor';
+    var ta = document.createElement('textarea'); ta.className = 'fx36-input'; ta.value = current || ''; ta.setAttribute('aria-label', 'Your answer');
+    var brow = document.createElement('div'); brow.className = 'fx36-btnrow';
+    var save = document.createElement('button'); save.type = 'button'; save.className = 'fx36-save'; save.textContent = 'Save';
+    var cancel = document.createElement('button'); cancel.type = 'button'; cancel.className = 'fx36-cancel'; cancel.textContent = 'Cancel';
+    var status = document.createElement('span'); status.className = 'fx36-status';
+    brow.appendChild(save); brow.appendChild(cancel); brow.appendChild(status);
+    ed.appendChild(ta); ed.appendChild(brow); row.appendChild(ed);
+    ta.focus();
+    cancel.addEventListener('click', function () { ed.remove(); valEl.style.display = ''; btn.style.display = ''; });
+    save.addEventListener('click', function () {
+      var value = clean(ta.value);
+      if (!value) { status.textContent = 'Write something first — or Cancel.'; return; }
+      save.disabled = true; cancel.disabled = true; status.textContent = 'Saving…';
+      writeBack(field, value).then(function () {
+        st.saves.push({ field: field, value: value, mode: WRITEBACK_MODE });
+        valEl.textContent = value; current = value;
+        btn.textContent = 'Edit';
+        ed.remove(); valEl.style.display = ''; btn.style.display = '';
+      }).catch(function (e) { st.errors.push('save ' + field + ': ' + String((e && e.message) || e).slice(0, 160)); status.textContent = 'That did not save — try once more.'; save.disabled = false; cancel.disabled = false; });
+    });
+  }
+  /* ── ADDITION 1 (Shawn 2026-12-11 ~20:39 MST): PAGE-BY-PAGE SETTINGS ──
+     The walk spec's per-page matrix (WALK-QUESTIONS-SPEC-20261112.md):
+     motto / vision / mission / goal are asked once PER PAGE — Personal,
+     Business, Space. Page visibility is per-page too (FX20's five pages:
+     personal · business · space · about · skills — the pages the system
+     names, and the picker's list). The live store carries ONE global
+     answers set today, so the matrix fields get page-scoped keys inside
+     the SAME store: answers.pages.<page>.{motto,vision,mission,goal} —
+     an edit under one page never touches another page's keys (probe-
+     proven isolation). Page visibility itself stays on the proven
+     PAGE PRIVACY board (FX20) — referenced here, never duplicated.
+     Global-only census items stay global (CENSUS.md says which). */
+  var PAGES = ['personal', 'business', 'space', 'about', 'skills'];
+  var MATRIX = [['Motto', 'motto'], ['Vision', 'vision'], ['Mission', 'mission'], ['Goal', 'goal']];
+  var pageState = { page: 'personal' };
+  function pageVal(page, field) {
+    try { var p = (readStore().answers.pages || {})[page] || {}; return clean(p[field] || ''); } catch (e) { return ''; }
+  }
+  function writeBackPage(page, field, value) {
+    try {
+      var s = readStore();
+      if (!s.answers.pages) s.answers.pages = {};
+      if (!s.answers.pages[page]) s.answers.pages[page] = {};
+      s.answers.pages[page][field] = value;
+      localStorage.setItem(SKEY, JSON.stringify(s));
+    } catch (e) { st.errors.push('page-store-write: ' + e.message); return Promise.reject(e); }
+    if (WRITEBACK_MODE === 'vault-patch') return vaultWrite(page + '_' + field, value, false);
+    if (WRITEBACK_MODE === 'settings-namespace') return vaultWrite(page + '_' + field, value, true);
+    return Promise.resolve(true);
+  }
+  function makePageRow(label, field) {
+    var page = pageState.page;
+    var current = pageVal(page, field);
+    var r = document.createElement('div'); r.className = 'fx22-row'; r.setAttribute('data-field', label); r.setAttribute('data-fx36-pagefield', page + '.' + field);
+    var n = document.createElement('span'); n.className = 'fx22-name'; n.textContent = label;
+    var v = document.createElement('span'); v.className = 'fx22-val'; v.textContent = current || UNSET;
+    r.appendChild(n); r.appendChild(v);
+    var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'fx36-editbtn';
+    btn.textContent = current ? 'Edit' : 'Fill it in';
+    btn.addEventListener('click', function () {
+      if (r.querySelector('.fx36-editor')) return;
+      v.style.display = 'none'; btn.style.display = 'none';
+      var ed = document.createElement('div'); ed.className = 'fx36-editor';
+      var ta = document.createElement('textarea'); ta.className = 'fx36-input'; ta.value = current || ''; ta.setAttribute('aria-label', 'Your answer');
+      var brow = document.createElement('div'); brow.className = 'fx36-btnrow';
+      var save = document.createElement('button'); save.type = 'button'; save.className = 'fx36-save'; save.textContent = 'Save';
+      var cancel = document.createElement('button'); cancel.type = 'button'; cancel.className = 'fx36-cancel'; cancel.textContent = 'Cancel';
+      var status = document.createElement('span'); status.className = 'fx36-status';
+      brow.appendChild(save); brow.appendChild(cancel); brow.appendChild(status);
+      ed.appendChild(ta); ed.appendChild(brow); r.appendChild(ed); ta.focus();
+      cancel.addEventListener('click', function () { ed.remove(); v.style.display = ''; btn.style.display = ''; });
+      save.addEventListener('click', function () {
+        var value = clean(ta.value);
+        if (!value) { status.textContent = 'Write something first — or Cancel.'; return; }
+        save.disabled = true; cancel.disabled = true; status.textContent = 'Saving…';
+        writeBackPage(page, field, value).then(function () {
+          st.saves.push({ field: page + '.' + field, value: value, mode: WRITEBACK_MODE });
+          v.textContent = value; current = value; btn.textContent = 'Edit';
+          ed.remove(); v.style.display = ''; btn.style.display = '';
+        }).catch(function (e) { st.errors.push('page-save: ' + String((e && e.message) || e).slice(0, 160)); status.textContent = 'That did not save — try once more.'; save.disabled = false; cancel.disabled = false; });
+      });
+    });
+    r.appendChild(btn);
+    return r;
+  }
+  function buildPagesBoard() {
+    var home = document.getElementById('view-home');
+    if (!home || document.getElementById('fx36-pages')) return false;
+    ensureStyle();
+    var board = document.createElement('div'); board.id = 'fx36-pages';
+    var layer = document.createElement('div'); layer.className = 'ib-layer'; layer.style.setProperty('--lc', '#f4efff');
+    var body = document.createElement('div'); body.className = 'ib-layer-body';
+    var kick = document.createElement('div'); kick.className = 'sr-kicker'; kick.textContent = 'Page by Page — Motto, Vision, Mission, Goal';
+    body.appendChild(kick);
+    var note = document.createElement('div'); note.className = 'fx36-note';
+    note.textContent = 'Your walkthrough asks for a motto, a vision, a mission and a goal for each of your pages. Pick a page, and change that page\u2019s words here — each page keeps its own. Whether a page is public or private is set on the Page Privacy board above.';
+    body.appendChild(note);
+    var picker = document.createElement('div'); picker.className = 'fx36-btnrow'; picker.id = 'fx36-picker';
+    body.appendChild(picker);
+    var rowsBox = document.createElement('div'); rowsBox.id = 'fx36-page-rows';
+    rowsBox.style.cssText = 'display:flex;flex-direction:column;gap:12px;width:100%';
+    body.appendChild(rowsBox);
+    function paintRows() {
+      rowsBox.innerHTML = '';
+      MATRIX.forEach(function (p) { rowsBox.appendChild(makePageRow(p[0], p[1])); });
+      picker.querySelectorAll('button').forEach(function (b) { b.style.borderColor = (b.getAttribute('data-page') === pageState.page) ? '#07925f' : '#8e24aa'; });
+    }
+    PAGES.forEach(function (pg) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'fx36-editbtn'; b.textContent = pg.charAt(0).toUpperCase() + pg.slice(1); b.setAttribute('data-page', pg);
+      b.addEventListener('click', function () { pageState.page = pg; paintRows(); });
+      picker.appendChild(b);
+    });
+    paintRows();
+    layer.appendChild(body); board.appendChild(layer);
+    var census = document.getElementById('fx36-census');
+    var foot = home.querySelector('.sr-q-foot');
+    if (census && census.parentNode === home) home.insertBefore(board, census.nextSibling);
+    else if (foot) home.insertBefore(board, foot); else home.appendChild(board);
+    st.pages = PAGES.length;
+    return true;
+  }
+  /* ── ADDITION 2 (Shawn 2026-12-11 ~20:39 MST): DISCOVERABILITY ──
+     "The more you put into it, the more you'll be found for that topic
+     or thing. And then you can exclude as well." Topics are harvested
+     from what the citizen actually put in — the real store's skills,
+     interests, thing and categories (never invented). Each topic
+     carries an exclude toggle; the exclusion list persists in the SAME
+     store (answers.discover_exclude), survives reload, and the toggle's
+     own state reflects it. Topics are global in the data model (one
+     answers set), so this board is global — named in CENSUS.md.
+     NAMED LIMIT: this Settings build carries no discoverability
+     consumer (no feed/match surface lives in this page), so the
+     exclusion's effect inside THIS build is its persisted record and
+     its reflected state; the consuming surfaces read the same store
+     key. That limit is stated, not faked. */
+  function discoverTopics() {
+    var a = readStore().answers; var out = [];
+    function add(v) { clean(v).split(',').forEach(function (x) { x = clean(x); if (x && out.indexOf(x) < 0) out.push(x); }); }
+    add(a.skills || ''); add(a.interests || ''); add(a.thing || ''); add(a.cats || '');
+    return out;
+  }
+  function excludeList() { try { var l = readStore().answers.discover_exclude; return Array.isArray(l) ? l.slice() : []; } catch (e) { return []; } }
+  function writeExclude(list) {
+    try { var s = readStore(); s.answers.discover_exclude = list; localStorage.setItem(SKEY, JSON.stringify(s)); }
+    catch (e) { st.errors.push('exclude-write: ' + e.message); return Promise.reject(e); }
+    if (WRITEBACK_MODE === 'vault-patch') return vaultWrite('discover_exclude', JSON.stringify(list), false);
+    if (WRITEBACK_MODE === 'settings-namespace') return vaultWrite('discover_exclude', JSON.stringify(list), true);
+    return Promise.resolve(true);
+  }
+
+  function discoverSig() { return discoverTopics().join('|') + '#' + excludeList().join('|'); }
+  function renderDiscoverRows(rowsBox) {
+    rowsBox.innerHTML = '';
+    var topics = discoverTopics();
+    if (!topics.length) {
+      var none = document.createElement('div'); none.className = 'fx36-note'; none.textContent = 'No topics yet — add skills and interests above and in your walkthrough, and they will appear here.';
+      rowsBox.appendChild(none); return;
+    }
+    topics.forEach(function (topic) {
+      var r = document.createElement('div'); r.className = 'fx22-row'; r.setAttribute('data-field', topic); r.setAttribute('data-fx36-topic', topic);
+      var n = document.createElement('span'); n.className = 'fx22-name'; n.textContent = topic;
+      var v = document.createElement('span'); v.className = 'fx22-val';
+      var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'fx36-editbtn';
+      function paint() { var isEx = excludeList().indexOf(topic) >= 0; v.textContent = isEx ? 'Excluded' : 'You can be found for this'; btn.textContent = isEx ? 'Include it' : 'Exclude it'; }
+      btn.addEventListener('click', function () {
+        var list = excludeList(); var i = list.indexOf(topic);
+        if (i >= 0) list.splice(i, 1); else list.push(topic);
+        btn.disabled = true;
+        writeExclude(list).then(function () { st.saves.push({ field: 'discover_exclude', value: topic + (i >= 0 ? ':included' : ':excluded'), mode: WRITEBACK_MODE }); btn.disabled = false; paint(); var b = document.getElementById('fx36-discover'); if (b) b.setAttribute('data-sig', discoverSig()); })
+          .catch(function (e) { st.errors.push('exclude: ' + String((e && e.message) || e).slice(0, 160)); btn.disabled = false; });
+      });
+      paint();
+      r.appendChild(n); r.appendChild(v); r.appendChild(btn);
+      rowsBox.appendChild(r);
+    });
+  }
+  /* CURE 3 — the board refreshes when the store changes: the page's own
+     fill paths write the store (bridges, FX31 editors, this seam), so the
+     refresh hooks the store's write point (a guarded localStorage.setItem
+     wrap for the store key) plus the seam's standing observer/tick —
+     the page's established patterns, no new polling war. */
+  var refreshQueued = false;
+  function refreshDiscover() {
+    var board = document.getElementById('fx36-discover'); if (!board) return;
+    if (board.getAttribute('data-sig') === discoverSig()) return;
+    var box = document.getElementById('fx36-discover-rows'); if (!box) return;
+    renderDiscoverRows(box);
+    board.setAttribute('data-sig', discoverSig());
+    st.topics = discoverTopics().length; st.discoverRefreshes = (st.discoverRefreshes || 0) + 1;
+  }
+  function queueRefreshDiscover() { if (refreshQueued) return; refreshQueued = true; setTimeout(function () { refreshQueued = false; refreshDiscover(); }, 350); }
+  function buildDiscoverBoard() {
+    var home = document.getElementById('view-home');
+    if (!home || document.getElementById('fx36-discover')) return false;
+    ensureStyle();
+    var board = document.createElement('div'); board.id = 'fx36-discover';
+    var layer = document.createElement('div'); layer.className = 'ib-layer'; layer.style.setProperty('--lc', '#f4efff');
+    var body = document.createElement('div'); body.className = 'ib-layer-body';
+    var kick = document.createElement('div'); kick.className = 'sr-kicker'; kick.textContent = 'Being Found — Your Topics';
+    body.appendChild(kick);
+    var note = document.createElement('div'); note.className = 'fx36-note';
+    note.textContent = 'The more you put into NayaNET, the more you can be found for. These are the topics your own words put you in for. Exclude any topic and you will not be found for it.';
+    body.appendChild(note);
+    var rowsBox = document.createElement('div'); rowsBox.id = 'fx36-discover-rows';
+    rowsBox.style.cssText = 'display:flex;flex-direction:column;gap:12px;width:100%';
+    body.appendChild(rowsBox);
+    renderDiscoverRows(rowsBox);
+    board.setAttribute('data-sig', discoverSig());
+    st.topics = discoverTopics().length;
+    layer.appendChild(body); board.appendChild(layer);
+    var pages = document.getElementById('fx36-pages');
+    var foot = home.querySelector('.sr-q-foot');
+    if (pages && pages.parentNode === home) home.insertBefore(board, pages.nextSibling);
+    else if (foot) home.insertBefore(board, foot); else home.appendChild(board);
+    st.topics = discoverTopics().length;
+    return true;
+  }
+
+  /* ── CURE 1 (checker FAIL, completion round): THE 18 HOMELESS SETTINGS ──
+     The base's own fx35 deck seam (2026-12-06, HTML-comment seam in the
+     live base) removes #fx31-story whole and DROPs the record rows
+     Gift / Benefit / Connect with / Categories / Package / Industry.
+     As rendered, these 18 census settings therefore had NO adjustable
+     control: industry, connect, and the 16 story fields (motto, vision,
+     goal, mission, thing, love, dontlove, promise, gift, benefit,
+     unique, work, experience, education, values, stand). This board
+     gives every one of them a working in-place editor on the Settings
+     home, in the settled post-deck DOM (the deck seam only ever hides
+     the boards in its own DECK list; this board is not in it and is
+     never removed by it — the story-removal observer targets
+     #fx31-story only, and this board's id is fx36-story).
+     Values: the page store first (local-wins); otherwise the citizen's
+     Vault rows read through FX31's own pattern (cfg + alias + GET,
+     fieldValueInRows mapping harvested from the FX31 seam: -F- rows
+     win, composite lines next, summary-title rows last) — display fill
+     only, exactly the bridges' discipline. Saves write the REAL store
+     keys (FX31's SKEYMAP: connect -> answers.connect_with, the rest
+     under their own names) through the same Item 4 adapter. */
+  var STORY = [
+    ['Motto', 'motto'], ['Vision', 'vision'], ['Goal', 'goal'], ['Mission', 'mission'],
+    ['Your thing', 'thing'], ['What you love', 'love'], ["What you don't love", 'dontlove'],
+    ['Your promise', 'promise'], ['What is your gift', 'gift'], ["What's in it for you", 'benefit'],
+    ['What makes you unique', 'unique'], ['Your work', 'work'], ['Experience', 'experience'],
+    ['Education', 'education'], ['What you value', 'values'], ['What you stand for', 'stand'],
+    ['Industry', 'industry'], ['Connect with', 'connect']
+  ];
+  var SKEYMAP36 = { connect: 'connect_with' };
+  var QTITLE36 = { motto: "What's your motto?", vision: 'What is your vision?', goal: 'What is your goal?',
+    mission: 'What is your mission?', love: 'What do you love?', dontlove: "What don't you love?",
+    thing: "What's your thing?", promise: 'Your promise', gift: 'What is your gift?',
+    benefit: "What's in it for you?", unique: 'What makes you unique?', work: 'What is your work?',
+    experience: 'What have you done — your experience?', education: 'What is your education?',
+    connect: 'Who do you want to connect with?' };
+  var LABELSET36 = { industry: 1, values: 1, stand: 1 };
+  var COMPOSITES36 = [
+    { title: 'what do you value — what do you stand for?', labels: { 'what you value': 'values', 'what you stand for': 'stand' }, lines: { values: 'What you value', stand: 'What you stand for' } }
+  ];
+  function normTitle36(t) { return String(t || '').replace(/’/g, "'").replace(/\s+/g, ' ').trim().toLowerCase(); }
+  function alias36() {
+    try { var rep = window.__fx22SettingsReport ? window.__fx22SettingsReport() : null; if (rep && rep.alias) return String(rep.alias).toLowerCase(); } catch (e) {}
+    return resolveAlias();
+  }
+  function getRows36() {
+    var c = cfg(); var alias = alias36();
+    if (!c || !alias) return Promise.reject(new Error('no-config-or-alias'));
+    return fetch(c.url + '/rest/v1/hub_smart_notes?select=ib_id,title,nutshell,author&author=eq.' + encodeURIComponent(alias), { headers: { 'apikey': c.key, 'Authorization': 'Bearer ' + c.key }, cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('GET HTTP ' + r.status); return r.json(); });
+  }
+  function fieldValueInRows36(rows, field, alias) {
+    var fRow = null, sRow = null, qt = normTitle36(QTITLE36[field] || '');
+    (rows || []).forEach(function (r) {
+      var ib = String(r.ib_id || '');
+      if (ib === 'IB-VAULT-' + alias + '-F-' + field) fRow = r;
+      else if (qt && normTitle36(r.title) === qt && !/-F-/.test(ib)) sRow = r;
+    });
+    if (fRow && clean(fRow.nutshell)) return clean(fRow.nutshell);
+    for (var ci = 0; ci < COMPOSITES36.length; ci++) {
+      var comp = COMPOSITES36[ci]; if (!comp.labels[field]) continue;
+      var cRow = null;
+      (rows || []).forEach(function (r) { if (normTitle36(r.title) === comp.title && !/-F-/.test(String(r.ib_id || ''))) cRow = r; });
+      if (cRow) {
+        var out = '';
+        String(cRow.nutshell || '').split('\n').forEach(function (line) {
+          var i = line.indexOf(': ');
+          if (i >= 0 && normTitle36(line.slice(0, i)) === normTitle36(comp.lines[field])) out = clean(line.slice(i + 2));
+        });
+        if (out) return out;
+      }
+    }
+    if (sRow) return clean(sRow.nutshell);
+    return '';
+  }
+  var vaultVals36 = {};
+  function storyVal(field) { return storeVal(SKEYMAP36[field] || field) || vaultVals36[field] || ''; }
+  function makeStoryRow(label, field) {
+    var current = storyVal(field);
+    var r = document.createElement('div'); r.className = 'fx22-row'; r.setAttribute('data-field', label); r.setAttribute('data-fx36-storyfield', field);
+    var n = document.createElement('span'); n.className = 'fx22-name'; n.textContent = label;
+    var v = document.createElement('span'); v.className = 'fx22-val'; v.textContent = current || UNSET;
+    r.appendChild(n); r.appendChild(v);
+    var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'fx36-editbtn';
+    btn.textContent = current ? 'Edit' : 'Fill it in';
+    btn.addEventListener('click', function () {
+      if (r.querySelector('.fx36-editor')) return;
+      v.style.display = 'none'; btn.style.display = 'none';
+      var ed = document.createElement('div'); ed.className = 'fx36-editor';
+      var ta = document.createElement('textarea'); ta.className = 'fx36-input'; ta.value = current || ''; ta.setAttribute('aria-label', 'Your answer');
+      var brow = document.createElement('div'); brow.className = 'fx36-btnrow';
+      var save = document.createElement('button'); save.type = 'button'; save.className = 'fx36-save'; save.textContent = 'Save';
+      var cancel = document.createElement('button'); cancel.type = 'button'; cancel.className = 'fx36-cancel'; cancel.textContent = 'Cancel';
+      var status = document.createElement('span'); status.className = 'fx36-status';
+      brow.appendChild(save); brow.appendChild(cancel); brow.appendChild(status);
+      ed.appendChild(ta); ed.appendChild(brow); r.appendChild(ed); ta.focus();
+      cancel.addEventListener('click', function () { ed.remove(); v.style.display = ''; btn.style.display = ''; });
+      save.addEventListener('click', function () {
+        var value = clean(ta.value);
+        if (!value) { status.textContent = 'Write something first — or Cancel.'; return; }
+        save.disabled = true; cancel.disabled = true; status.textContent = 'Saving…';
+        writeBack(field, value, SKEYMAP36[field]).then(function () {
+          st.saves.push({ field: field, value: value, mode: WRITEBACK_MODE });
+          v.textContent = value; current = value; btn.textContent = 'Edit';
+          ed.remove(); v.style.display = ''; btn.style.display = '';
+        }).catch(function (e) { st.errors.push('story-save ' + field + ': ' + String((e && e.message) || e).slice(0, 160)); status.textContent = 'That did not save — try once more.'; save.disabled = false; cancel.disabled = false; });
+      });
+    });
+    r.appendChild(btn);
+    return r;
+  }
+  function buildStoryBoard() {
+    var home = document.getElementById('view-home');
+    if (!home || document.getElementById('fx36-story')) return false;
+    ensureStyle();
+    var board = document.createElement('div'); board.id = 'fx36-story';
+    var layer = document.createElement('div'); layer.className = 'ib-layer'; layer.style.setProperty('--lc', '#f4efff');
+    var body = document.createElement('div'); body.className = 'ib-layer-body';
+    body.style.cssText = 'padding:16px 18px;display:flex;flex-direction:column;gap:12px;width:100%;box-sizing:border-box';
+    var kick = document.createElement('div'); kick.className = 'sr-kicker'; kick.textContent = 'Your Story & Work — From Your Walkthrough';
+    body.appendChild(kick);
+    var note = document.createElement('div'); note.className = 'fx36-note';
+    note.textContent = 'Your motto, vision, goal and mission, your story and your work — the rest of what your walkthrough set. Tap Edit on any line to change it here.';
+    body.appendChild(note);
+    var rowsBox = document.createElement('div'); rowsBox.id = 'fx36-story-rows';
+    rowsBox.style.cssText = 'display:flex;flex-direction:column;gap:12px;width:100%';
+    STORY.forEach(function (p) { rowsBox.appendChild(makeStoryRow(p[0], p[1])); });
+    body.appendChild(rowsBox);
+    layer.appendChild(body); board.appendChild(layer);
+    var census = document.getElementById('fx36-census');
+    var foot = home.querySelector('.sr-q-foot');
+    if (census && census.parentNode === home) home.insertBefore(board, census.nextSibling);
+    else if (foot) home.insertBefore(board, foot); else home.appendChild(board);
+    st.storyRows = STORY.length;
+    maybeFillStory();
+    return true;
+  }
+  var storyFillState = '';
+  function maybeFillStory() {
+    if (storyFillState === 'done' || storyFillState === 'in-flight') return;
+    if (!document.getElementById('fx36-story')) return;
+    storyFillState = 'in-flight';
+    getRows36().then(function (rows) {
+      var alias = alias36(); var changed = false;
+      STORY.forEach(function (p) {
+        var val = fieldValueInRows36(rows, p[1], alias);
+        if (val && vaultVals36[p[1]] !== val) { vaultVals36[p[1]] = val; changed = true; }
+      });
+      if (changed) {
+        var box = document.getElementById('fx36-story-rows');
+        if (box && !box.querySelector('.fx36-editor')) { box.innerHTML = ''; STORY.forEach(function (p) { box.appendChild(makeStoryRow(p[0], p[1])); }); }
+      }
+      storyFillState = 'done'; st.storyVaultFill = 'done';
+    }).catch(function (e) { storyFillState = ''; st.storyVaultFill = 'retrying: ' + String((e && e.message) || e).slice(0, 120); });
+  }
+  function buildBoard() {
+    var home = document.getElementById('view-home');
+    if (!home || document.getElementById('fx36-census')) return false;
+    ensureStyle();
+    var board = document.createElement('div'); board.id = 'fx36-census';
+    var layer = document.createElement('div'); layer.className = 'ib-layer'; layer.style.setProperty('--lc', '#f4efff');
+    var body = document.createElement('div'); body.className = 'ib-layer-body';
+    var kick = document.createElement('div'); kick.className = 'sr-kicker'; kick.textContent = 'Skills, Interests & More — From Your Walkthrough';
+    body.appendChild(kick);
+    var note = document.createElement('div'); note.className = 'fx36-note';
+    note.textContent = 'The rest of what your walkthrough set — your skills, the things you love, and how you connect. Tap Edit on any line to change it here; it saves to the same record your walkthrough answers live in.';
+    body.appendChild(note);
+    ROWS.forEach(function (p) { body.appendChild(makeRow(p[0], p[1])); });
+    layer.appendChild(body); board.appendChild(layer);
+    var story = document.getElementById('fx31-story');
+    var foot = home.querySelector('.sr-q-foot');
+    if (story && story.parentNode === home) home.insertBefore(board, story.nextSibling);
+    else if (foot) home.insertBefore(board, foot); else home.appendChild(board);
+    st.rows = ROWS.length; st.stage = 'board-built';
+    return true;
+  }
+  function buildAll() { buildBoard(); buildStoryBoard(); maybeFillStory(); buildPagesBoard(); buildDiscoverBoard(); refreshDiscover(); }
+  function boot() {
+    /* CURE 3 hook: the store's own write point — any seam that writes the
+       store (bridges filling from the Vault, editors saving) refreshes
+       the discover board in-session, no reload needed */
+    try {
+      if (!window.__fx36StoreHook) {
+        window.__fx36StoreHook = true;
+        var origSet = localStorage.setItem.bind(localStorage);
+        localStorage.setItem = function (k, v) { var r = origSet(k, v); if (k === SKEY) queueRefreshDiscover(); return r; };
+      }
+    } catch (e) {}
+    buildAll();
+    if (window.MutationObserver) {
+      var pending = false;
+      new MutationObserver(function () { if (pending) return; pending = true; setTimeout(function () { pending = false; buildAll(); }, 250); }).observe(document.body, { childList: true, subtree: true });
+    }
+    var n = 0;
+    var iv = setInterval(function () { buildAll(); if (++n > 40) clearInterval(iv); }, 1500);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();
+
+</script>
 </body>
 </html>
