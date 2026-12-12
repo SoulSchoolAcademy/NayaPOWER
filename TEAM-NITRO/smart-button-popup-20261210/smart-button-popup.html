@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Smart Button — Pop-Up Page</title>
+<title>Smart Button — Create Your Own Living Button on NayaNET</title>
 <style id="bbChassisCss">
 /* ============================================================================
    THE ELITE BUTTON — ONE OFFICIAL PIECE · v9 · THE COLOUR CURE:
@@ -552,7 +552,7 @@
         background:conic-gradient(from 140deg,
           transparent 0deg, rgba(255,255,255,.95) 22deg, rgba(225,228,233,.85) 38deg, transparent 72deg,
           transparent 196deg, rgba(225,228,233,.85) 232deg, transparent 268deg, transparent 360deg);
-        animation:ebSpinCW 58s linear infinite;
+        animation:ebSpinCW 64s linear infinite;
         opacity:.68; mix-blend-mode:screen;
       }
 .eb .orb .rim {
@@ -1084,7 +1084,7 @@
     rgba(59,15,119,0) 338deg, transparent 360deg);
   -webkit-mask:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite:xor; mask-composite:exclude;
-  animation:eb10RunCCW 36s linear infinite;
+  animation:eb10RunCCW 72s linear infinite;
   transition:filter .18s ease;
 }
 @keyframes eb10RunCCW{ to{ --eb10-a:-360deg; } }
@@ -1346,6 +1346,42 @@
     0 0 84px rgba(109,40,201,.35),
     inset 0 1px 0 rgba(255,255,255,.3);
 }
+/* ═══ THE ALIVENESS STANDARD (adopted 2026-12-12, Item 41) — the chassis
+   states section, appended whole to the winner chassis; the ball's
+   construction above is untouched. #1 INSTANT PRESS: touch-action on
+   every pressable — zero tap delay (tap-highlight already stands in the
+   chassis). SIX-STATE RULE: disabled + loading designed here, in the
+   ball's own materials. G1 REDUCED MOTION: the block below, its pattern
+   cloned from the Hub board donor (hub-board-edit/index.html — the
+   family's 14 blocks). AMBIENT BAND 60–180s (#6/#7): ring-inner
+   58s→64s and the eb10 rim run 36s→72s were brought into band in this
+   round, and the Zero Point centre's turns 36s→72s / 48s→96s.
+   NAMED EXCEPTION: .ring-outer keeps ebSpinCW 18s — the checkered
+   outer flow is the button's signature energy, the feel Shawn's eye
+   chose as the winner; 18s is 1.5× slower than the standard's 12s
+   never-faster floor, and its period against the 120s rim IS the
+   counter-rotation anatomy. The Flow centre's quicker turns ride #21
+   (living centres — a seconds-long cycle), not the ambient band. */
+.eb,.eb .orb,.eb .jewel{touch-action:manipulation}
+/* DISABLED — the ball at rest in deep obsidian: flow stilled mid-pose,
+   colour drained, glow gone, no press, no lift. */
+.eb:disabled,.eb[disabled],.eb.is-disabled{cursor:default;pointer-events:none;filter:saturate(.22) brightness(.68)}
+.eb:disabled *,.eb[disabled] *,.eb.is-disabled *{animation-play-state:paused!important}
+.eb:disabled .orb .under,.eb[disabled] .orb .under,.eb.is-disabled .orb .under{opacity:0!important}
+.eb:disabled:hover,.eb[disabled]:hover,.eb.is-disabled:hover{transform:none}
+/* LOADING — the ball's own flow quickens (#20: no foreign spinner);
+   the object keeps its size and its seat, presses inert while it works. */
+.eb.is-loading,.eb[aria-busy="true"]{cursor:progress;pointer-events:none}
+.eb.is-loading .orb .core::before,.eb[aria-busy="true"] .orb .core::before{animation-duration:3s}
+.eb.is-loading .orb .marble,.eb[aria-busy="true"] .orb .marble{animation-duration:14s}
+.eb.is-loading .orb .ring-inner,.eb[aria-busy="true"] .orb .ring-inner{animation-duration:9s}
+.eb.is-loading .orb .ring-outer,.eb[aria-busy="true"] .orb .ring-outer{animation-duration:6s}
+/* G1 — REDUCED MOTION IS LAW (donor pattern: the Hub board's blocks —
+   durations collapse; the ambient layers rest in a calm static pose). */
+@media (prefers-reduced-motion: reduce){
+  .eb,.eb *,.eb *::before,.eb *::after{animation-duration:0.01ms!important;transition-duration:0.01ms!important}
+  .eb .orb .ring-outer,.eb .orb .ring-inner,.eb .orb .rim,.eb .orb .marble,.eb .orb .core::before,.eb .jewel::before{animation:none!important}
+}
 </style>
 <style id="bbPageCss">
   *{box-sizing:border-box;margin:0;padding:0}
@@ -1532,7 +1568,7 @@
   justify-content:space-between;gap:10px;margin:-6px -6px 0;padding:9px 8px 9px 12px;
   background:linear-gradient(165deg,#2e2f38,#191a1f 70%);
   border-bottom:1px solid rgba(255,255,255,.16);border-radius:13px 13px 0 0}
-.sb-dd-head-t{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:15px;font-weight:600;
+.sb-dd-head-t{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:17px;font-weight:600;
   letter-spacing:.14em;color:#fff;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sb-dd-x{flex:0 0 32px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;
   background:linear-gradient(165deg,#3a3b44,#17181d);color:#fff;cursor:pointer;
@@ -1549,7 +1585,7 @@
 .sb-dl-dd{width:auto}
 .sb-dl-dd .sb-dd-btn{width:auto;padding:9px 14px}
 .sb-dl-dd .sb-dd-panel{left:auto;right:0}
-.sb-dd-sub{display:block;font-size:13.5px;font-weight:500;opacity:.72;letter-spacing:.01em}
+.sb-dd-sub{display:block;font-size:17px;font-weight:500;opacity:.72;letter-spacing:.01em}
 .sb-dd-gh{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:17px;font-weight:600;
   letter-spacing:.16em;color:#fff;opacity:.72;padding:10px 12px 4px}
 /* CONSOLIDATED FIX — OPTIONS ARE FAMILY BUTTONS (Shawn: "Why don't
@@ -1920,13 +1956,13 @@ html[data-depth="dark"] .sb-page{background:
 .sb-h-title{font-size:25px;font-weight:800;letter-spacing:.01em;margin:2px 0 6px;color:#fff}
 .sb-h-lede{font-size:17px;line-height:1.45;margin:0 0 4px;color:#fff}
 .sb-sec{margin-top:18px;border-top:1px solid rgba(255,255,255,.14);padding-top:12px}
-.sb-hh{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:15px;font-weight:700;
+.sb-hh{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:17px;font-weight:700;
   letter-spacing:.18em;text-transform:uppercase;color:#fff;margin:0 0 9px}
 .sb-steps{list-style:none;counter-reset:sbstep;margin:0;padding:0}
 .sb-steps li{counter-increment:sbstep;position:relative;font-size:17px;line-height:1.45;
   margin:0 0 9px;padding-left:40px;color:#fff}
-.sb-steps li::before{content:counter(sbstep);position:absolute;left:0;top:1px;width:26px;height:26px;
-  border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:800;color:#fff;
+.sb-steps li::before{content:counter(sbstep);position:absolute;left:0;top:1px;width:30px;height:30px;
+  border-radius:50%;display:grid;place-items:center;font-size:17px;font-weight:800;color:#fff;
   background:radial-gradient(circle at 35% 30%, rgba(255,255,255,.4), transparent 48%),linear-gradient(160deg,#33343c,#141519 62%,#0a0b0d);
   border:1.5px solid rgba(255,255,255,.45);box-shadow:inset 0 1px 2px rgba(255,255,255,.35),0 3px 7px rgba(0,0,0,.6)}
 .sb-points{list-style:none;margin:0;padding:0}
@@ -1936,6 +1972,19 @@ html[data-depth="dark"] .sb-page{background:
 .sb-help-card b{font-weight:800}
 </style>
 <style id="bbDyn"></style>
+<meta name="description" content="The Smart Button is NayaNET's living button maker: choose your words, symbol and colours, and create a button that carries your link anywhere.">
+<link rel="canonical" href="https://smartbutton.nayanet.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NayaNET">
+<meta property="og:title" content="Smart Button — Create Your Own Living Button on NayaNET">
+<meta property="og:description" content="The Smart Button is NayaNET's living button maker: choose your words, symbol and colours, and create a button that carries your link anywhere.">
+<meta property="og:url" content="https://smartbutton.nayanet.app/">
+<meta property="og:image" content="https://nayanet.app/images/intel-today-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Smart Button — Create Your Own Living Button on NayaNET">
+<meta name="twitter:description" content="The Smart Button is NayaNET's living button maker: choose your words, symbol and colours, and create a button that carries your link anywhere.">
+<meta name="twitter:image" content="https://nayanet.app/images/intel-today-cover.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"NayaNET","url":"https://nayanet.app/"},{"@type":"WebSite","name":"NayaNET","url":"https://nayanet.app/"},{"@type":"WebApplication","name":"Smart Button — Create Your Own Living Button on NayaNET","description":"The Smart Button is NayaNET's living button maker: choose your words, symbol and colours, and create a button that carries your link anywhere.","url":"https://smartbutton.nayanet.app/","keywords":"smart button, button maker, NayaNET button","isPartOf":{"@type":"WebSite","name":"NayaNET","url":"https://nayanet.app/"}}]}</script>
 </head>
 <body>
 <!-- ================================================================
@@ -2090,7 +2139,7 @@ html[data-depth="dark"] .sb-page{background:
       <h3 class="sb-hh">The link</h3>
       <ul class="sb-points">
         <li>The link is where the ball takes people. The moment a link is entered it becomes a Smart Link — tracked, with its clicks in your Dashboard.</li>
-        <li>In this staged build the link is saved with your button; the live Dashboard wiring is not faked here.</li>
+        <li>Nothing here is a picture of a button — the file Save gives you is the living button itself, your link saved inside it.</li>
       </ul>
     </section>
     <section class="sb-sec">
@@ -2578,7 +2627,8 @@ document.querySelectorAll(".ebpp").forEach(function (b) {
            UNPROVEN-LINEAGE in the maker's report: a dark graphite
            disc, one lighter wedge segment sweeping from the centre,
            fine segment ticks on the orb's own .segs seat, both
-           turning SLOW (36s / 48s — the ambient law), the N/symbol
+           turning SLOW (72s / 96s — the Aliveness Standard's
+           ambient band, 60–180s), the N/symbol
            seated in the middle over it, energy breathing outward
            from the centre point (the halo at the surging value). */
         out.push(orb + " .marble{opacity:0}");
@@ -2586,8 +2636,8 @@ document.querySelectorAll(".ebpp").forEach(function (b) {
           + "conic-gradient(from 0deg, rgba(240,243,250,.55) 0deg, rgba(226,230,238,.22) 52deg, rgba(226,230,238,.05) 78deg, transparent 104deg, transparent 360deg),"
           + "repeating-conic-gradient(from 0deg, rgba(255,255,255,.055) 0deg 1.5deg, transparent 1.5deg 30deg),"
           + "conic-gradient(from 210deg, color-mix(in srgb,var(--nc) 13%, #000 87%) 0deg, #0a0a10 120deg, color-mix(in srgb,var(--nc) 8%, #000 92%) 210deg, #060609 300deg, color-mix(in srgb,var(--nc) 13%, #000 87%) 360deg)"
-          + ";animation:ebSpinCW 36s linear infinite}");
-        out.push(orb + " .segs{background:repeating-conic-gradient(from 0deg, rgba(232,235,242,.30) 0deg 2.5deg, transparent 2.5deg 30deg);animation:ebSpinCCW 48s linear infinite}");
+          + ";animation:ebSpinCW 72s linear infinite}");
+        out.push(orb + " .segs{background:repeating-conic-gradient(from 0deg, rgba(232,235,242,.30) 0deg 2.5deg, transparent 2.5deg 30deg);animation:ebSpinCCW 96s linear infinite}");
         out.push(orb + " .halo{opacity:.85}");
       }
     }
@@ -4156,5 +4206,6 @@ document.querySelectorAll(".ebpp").forEach(function (b) {
 })();
 
 </script>
+<noscript><main><h1>Smart Button — Create Your Own Living Button on NayaNET</h1><p>The Smart Button is NayaNET's living button maker: choose your words, symbol and colours, and create a button that carries your link anywhere.</p></main></noscript>
 </body>
 </html>
