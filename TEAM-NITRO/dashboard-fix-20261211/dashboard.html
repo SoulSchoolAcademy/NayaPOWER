@@ -37577,4 +37577,391 @@ body > #f42-pills-lane #os-ld-timepills button{
 }
 </style>
 
+<style id="lb22-css">
+/* ═══ LB22 2026-12-11 — THE ULTIMATE LEADERBOARD SYSTEM (Shawn's
+   orders 2026-12-11 ~17:22–17:24 MST): (1) every citizen name is
+   one of OUR BUTTONS, not purple text; (2) HIS ALIGNMENT CHECK —
+   every element in this board is our text, our buttons, or our
+   boards, yes or no; (3) the cut buttons sat in TWO rows — the
+   cuts are now Smart Tabs on ONE row; (4) the "Close the
+   leaderboard" button parked above the search box is OUT —
+   closing is the X (#fix19-lb-close) in its proper place;
+   (5) the tabs are PER SUBJECT — Top 5/10/25/Everyone IN a
+   subject; (6) the list is a SMART LIBRARY — the top rows show,
+   the rest scroll inside the board. Appended AFTER lb21cure-css;
+   nothing else in the file moves. FIX37's data code, endpoints
+   and load logic are untouched; the subject layer (lb22-js)
+   reads the SAME store through the SAME endpoints with the
+   SAME recipe and re-ranks FIX37's own rendered slice.
+   Harvested parts, never invented:
+   · name button — the page's own .primo pill (the PTS · % ·
+     MONEY anatomy, Laws §5): obsidian gradient, 999px radius,
+     1.5px rim, inset top light, bold white label; rim + glow in
+     the row's own deep colour (--lb-c, seated by LB21's JS with
+     the §3.2 never-two-same-adjacent flow preserved).
+   · tabs — the page's own Smart Tab component (.os-stats-tab,
+     in the bytes at the stats views: "SMART TABS, NOT INVENTED
+     TABS. Use the existing Smart Tab component" — Shawn,
+     2026-11-01): flex row, 20px-radius tab, obsidian body, white
+     label, the lit tab carries its own colour as rim + glow.
+     Tab colours deepened to the Deep Palette (§3.1) and given
+     the LB21 pill depth (inset top light, real shadow).
+   · subjects — the Dashboard's own stat areas (LD_NODES /
+     LD_VALUES in this page): Creations 25 · Smart Notes 35 ·
+     Saves 5 · Invites 25 · Joins 50, ranked on the shared
+     store; Clicks ranked on the raw clicks the same store
+     carries (smart_link_daily_stats). Likes · Comments ·
+     Shares have NO shared per-citizen store — the board's own
+     fine print has always said so — so those subjects show the
+     honest empty state, never a fabricated member. ═══ */
+/* — (1) the name is a button — */
+#os-lb-card .os-lb-alias{
+  color:#fff; font-weight:700;
+  background:linear-gradient(180deg,#1a1a22 0%,#0a0a0f 45%,#050607 100%);
+  border:1.5px solid var(--lb-c,#d4a017); border-radius:999px;
+  padding:6px 16px;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.35),
+    inset 0 2px 6px rgba(255,255,255,.15),
+    inset 0 -8px 16px rgba(0,0,0,.8),
+    0 0 12px -2px var(--lb-c,#d4a017),
+    0 8px 18px rgba(0,0,0,.55);
+  text-shadow:0 1px 0 rgba(0,0,0,.9);
+  flex:0 1 auto; margin-right:auto;
+  transition:transform .3s ease, box-shadow .3s ease, background .3s ease;
+}
+#os-lb-card .os-lb-alias:hover{
+  transform:translateY(-1px);
+  background:linear-gradient(180deg,#22222c 0%,#0d0d13 45%,#07080a 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.4),
+    inset 0 2px 6px rgba(255,255,255,.2),
+    inset 0 -8px 16px rgba(0,0,0,.75),
+    0 0 20px -2px var(--lb-c,#d4a017),
+    0 12px 24px rgba(0,0,0,.6);
+}
+#os-lb-card .os-lb-alias:active{ transform:scale(.97); }
+@media (max-width:560px){
+  #os-lb-card .os-lb-alias{
+    padding:5px 12px;
+    white-space:normal; overflow:visible; text-overflow:clip;
+    overflow-wrap:anywhere; line-height:1.3;
+  }
+}
+/* — (4) the parked close button is OUT (the X stays) — */
+#os-lb-card .ph-actions:has(> #os-lb-open){ display:none !important; }
+#os-lb-open{ display:none !important; }
+/* — (3) the cuts are Smart Tabs, ONE row — */
+#os-lb-card #os-lb-cuts{
+  display:flex; flex-wrap:nowrap; gap:8px; margin:12px 0 4px;
+}
+#os-lb-card .os-lb-cut{
+  --cut-c:#d4a017;
+  flex:1 1 0; min-width:0; text-align:center; white-space:nowrap;
+  background:linear-gradient(180deg,#17171d,#050607); color:#fff;
+  border:1.5px solid rgba(255,255,255,.35); border-radius:20px;
+  padding:9px 10px; font-size:17px; font-weight:700; letter-spacing:0; cursor:pointer;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.3), inset 0 -6px 12px rgba(0,0,0,.7), 0 8px 18px rgba(0,0,0,.55);
+  transition:transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+}
+#os-lb-card .os-lb-cut[data-cut="10"]{ --cut-c:#0f52ba; }
+#os-lb-card .os-lb-cut[data-cut="25"]{ --cut-c:#8e24aa; }
+#os-lb-card .os-lb-cut[data-cut="9999"]{ --cut-c:#07925f; }
+#os-lb-card .os-lb-cut:hover{ border-color:var(--cut-c); transform:translateY(-1px); box-shadow:inset 0 1px 0 rgba(255,255,255,.35), inset 0 -6px 12px rgba(0,0,0,.65), 0 10px 22px rgba(0,0,0,.6), 0 0 14px -2px var(--cut-c); }
+#os-lb-card .os-lb-cut:active{ transform:scale(.97); }
+#os-lb-card .os-lb-cut.is-on{
+  background:linear-gradient(180deg,#17171d,#050607); color:#fff; border-color:var(--cut-c);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35), inset 0 2px 6px rgba(255,255,255,.15), inset 0 -8px 16px rgba(0,0,0,.8), 0 0 12px -1px var(--cut-c), 0 12px 26px rgba(0,0,0,.6);
+}
+@media (max-width:560px){
+  #os-lb-card #os-lb-cuts{ gap:5px; }
+  #os-lb-card .os-lb-cut{ padding:9px 2px; }
+}
+/* — (5) the subject tabs: the same Smart Tab anatomy — */
+#lb22-subjects{
+  display:flex; flex-wrap:wrap; gap:8px; margin:10px 0 2px;
+}
+#lb22-subjects .lb22-subj{
+  --sub-c:#d4a017;
+  background:linear-gradient(180deg,#17171d,#050607); color:#fff;
+  border:1.5px solid rgba(255,255,255,.28); border-radius:20px;
+  padding:9px 14px; font-size:17px; font-weight:600; cursor:pointer;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.25), inset 0 -5px 10px rgba(0,0,0,.7), 0 6px 14px rgba(0,0,0,.5);
+  transition:transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+}
+#lb22-subjects .lb22-subj:hover{ border-color:var(--sub-c); transform:translateY(-1px); box-shadow:inset 0 1px 0 rgba(255,255,255,.3), inset 0 -5px 10px rgba(0,0,0,.65), 0 8px 18px rgba(0,0,0,.55), 0 0 12px -2px var(--sub-c); }
+#lb22-subjects .lb22-subj:active{ transform:scale(.97); }
+#lb22-subjects .lb22-subj.is-on{
+  border-color:var(--sub-c);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35), inset 0 -6px 12px rgba(0,0,0,.75), 0 0 12px -1px var(--sub-c), 0 8px 18px rgba(0,0,0,.55);
+}
+/* — (6) the Smart Library: top rows show, the rest scroll inside — */
+#os-lb-card #os-lb-list{
+  max-height:480px; overflow-y:auto; scrollbar-width:thin;
+  padding-right:2px;
+}
+@media (max-width:560px){
+  #os-lb-card #os-lb-list{ max-height:440px; }
+}
+</style>
+<script id="lb22-js">
+/* ═══ LB22 — the subject layer. FIX37 owns the overall board:
+   its load, its slices (place/category chips), its search, its
+   save. This seam adds the per-subject ranking ON TOP of the
+   slice FIX37 rendered: membership + cut are captured from
+   FIX37's own rendered rows, and the per-citizen components are
+   read from the SAME endpoints with the SAME recipe (FIX37's
+   V + kindOf, verbatim) so a subject's numbers trace to the
+   same store the overall numbers do. Overall is FIX37's own
+   render, untouched. ═══ */
+(function(){
+  'use strict';
+  var SB='https://dahisasgpfvziswqvmvm.supabase.co';
+  var KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRhaGlzYXNncGZ2emlzd3F2bXZtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc2MjM3ODgsImV4cCI6MjEwMzE5OTc4OH0.zX2r3T23sKebUMBdNg-4Noxos8JFOHaK2rRwqAVXU_s';
+  var V={wall:25,note:35,save:5,inv:25,join:50};
+  var DISPLAY={'flagship-personal':'shawn'};
+  var REV={'shawn':'flagship-personal'};
+  function REC(){ return window.__nayaRecordAliasResolved||window.__nayaRecordAlias||'flagship-personal'; }
+  function disp(a){ return DISPLAY[a]||a; }
+  function recOf(d){ return REV[d]||d; }
+  function esc(s){ return String(s).replace(/[&<>"']/g,function(ch){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]; }); }
+  var SUBJECTS=[
+    {k:'overall', label:'Overall',     c:'#d4a017'},
+    {k:'posts',   label:'Creations',   c:'#c2410c'},
+    {k:'notes',   label:'Smart Notes', c:'#0f52ba'},
+    {k:'saves',   label:'Saves',       c:'#8e24aa'},
+    {k:'invs',    label:'Invites',     c:'#3f51b5'},
+    {k:'joins',   label:'Joins',       c:'#d4a017'},
+    {k:'clicks',  label:'Clicks',      c:'#0e7490'},
+    {k:'likes',   label:'Likes',       c:'#c62828'},
+    {k:'comments',label:'Comments',    c:'#6d28d9'},
+    {k:'shares',  label:'Shares',      c:'#07925f'}
+  ];
+  var NOSTORE={likes:'Likes', comments:'Comments', shares:'Shares'};
+  var subj='overall', cit=null, slices=null, loading=null;
+  var captured={members:[], cut:5, sliceName:'Everyone'};
+
+  /* the Everyone tab — added before FIX37's DOMContentLoaded
+     wiring runs, so its own cut handler seats it (cut 9999 =
+     the whole slice, the library scrolls it) */
+  var cuts=document.getElementById('os-lb-cuts');
+  if(cuts && !cuts.querySelector('[data-cut="9999"]')){
+    var ev=document.createElement('button');
+    ev.type='button'; ev.className='os-lb-cut'; ev.setAttribute('data-cut','9999');
+    ev.textContent='Everyone'; cuts.appendChild(ev);
+  }
+  /* the parked close button's wrapper goes too (CSS :has does
+     this where supported; this is the belt-and-braces) */
+  var openBtn=document.getElementById('os-lb-open');
+  if(openBtn && openBtn.parentElement) openBtn.parentElement.style.display='none';
+  /* once FIX19's wiring has clicked it open and the body stands
+     visible, the button itself leaves the DOM — absent, not
+     merely hidden. (The body never hides again: only that
+     button toggled it, so nothing downstream needs it.) */
+  var detachT=setInterval(function(){
+    var body=document.getElementById('os-lb-body');
+    var ob=document.getElementById('os-lb-open');
+    if(!ob){ clearInterval(detachT); return; }
+    if(body && !body.hidden){ ob.remove(); clearInterval(detachT); }
+  },400);
+
+  /* the subject tab strip, seated between the place chips and
+     the library list */
+  var chips=document.getElementById('os-lb-chips'), list=document.getElementById('os-lb-list');
+  var strip=null;
+  if(chips && list){
+    strip=document.createElement('div');
+    strip.id='lb22-subjects'; strip.setAttribute('role','group');
+    strip.setAttribute('aria-label','Standings by subject');
+    strip.innerHTML=SUBJECTS.map(function(s){
+      return '<button type="button" class="lb22-subj'+(s.k==='overall'?' is-on':'')+'" data-subj="'+s.k+'" style="--sub-c:'+s.c+'">'+s.label+'</button>';
+    }).join('');
+    chips.parentNode.insertBefore(strip, list);
+    strip.addEventListener('click',function(e){
+      var b=e.target.closest?e.target.closest('.lb22-subj'):null; if(!b) return;
+      setSubject(b.getAttribute('data-subj'));
+    });
+  }
+
+  function api(path){
+    return fetch(SB+'/rest/v1/'+path,{headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'Accept':'application/json'}})
+      .then(function(r){ return r.text().then(function(t){ var j=null; try{ j=JSON.parse(t); }catch(e){}
+        if(!r.ok) throw new Error((j&&j.message)||('HTTP '+r.status)); return j; }); });
+  }
+  function pageAll(path,order){
+    var rows=[],off=0;
+    function step(){
+      return api(path+'&order='+order+'&limit=1000&offset='+off).then(function(b){
+        if(!Array.isArray(b)||!b.length) return rows;
+        rows=rows.concat(b); if(b.length<1000) return rows; off+=1000; return step();
+      });
+    }
+    return step();
+  }
+  function kindOf(content){ try{ var j=JSON.parse(content||'{}'); if(j&&j.k) return j.k; }catch(e){} return 'wall'; }
+  function loadCit(){
+    if(cit) return Promise.resolve(cit);
+    if(loading) return loading;
+    loading=Promise.all([
+      pageAll('smart_notes?select=owner_alias,content','id'),
+      pageAll('invites?select=inviter_alias','id'),
+      pageAll('smart_link_daily_stats?select=owner_alias,clicks,joins','day,link_id'),
+      pageAll('hub_smart_notes?select=ib_id,nutshell&or=(ib_id.like.IB-VAULT-*-F-country,ib_id.like.IB-VAULT-*-F-province,ib_id.like.IB-VAULT-*-F-city,ib_id.like.IB-VAULT-*-F-industry)','id')
+    ]).then(function(out){
+      var c={};
+      function C(a){ if(!c[a]) c[a]={alias:a,posts:0,notes:0,saves:0,invs:0,joins:0,clicks:0,score:0,place:{}}; return c[a]; }
+      out[0].forEach(function(r){ var x=C(r.owner_alias||''); var k=kindOf(r.content);
+        if(k==='wall')x.posts++; else if(k==='note')x.notes++; else if(k==='save')x.saves++; });
+      out[1].forEach(function(r){ C(r.inviter_alias||'').invs++; });
+      out[2].forEach(function(r){ var x=C(r.owner_alias||''); x.joins+=Number(r.joins||0); x.clicks+=Number(r.clicks||0); });
+      var pat=/^IB-VAULT-(.+)-F-(country|province|city|industry)$/;
+      out[3].forEach(function(r){ var m=pat.exec(r.ib_id||''); if(m){ var v=String(r.nutshell||'').trim(); if(v) C(m[1]).place[m[2]]=v; } });
+      Object.keys(c).forEach(function(a){ var x=c[a];
+        x.score=x.posts*V.wall+x.notes*V.note+x.saves*V.save+x.invs*V.inv+x.joins*V.join; });
+      cit=c;
+      /* slices built exactly as FIX37 builds them — record
+         aliases, widest membership for every named slice */
+      var sl={};
+      sl['Everyone']=Object.keys(c).filter(function(a){ return c[a].score>0; });
+      ['country','province','city','industry'].forEach(function(f){
+        var byVal={};
+        Object.keys(c).forEach(function(a){ var v=c[a].place[f]; if(v){ (byVal[v]=byVal[v]||[]).push(a); } });
+        Object.keys(byVal).forEach(function(v){ sl[v]=byVal[v]; });
+      });
+      slices=sl;
+      return cit;
+    });
+    return loading;
+  }
+  function valueOf(x,k){
+    if(!x) return 0;
+    if(k==='posts') return x.posts*V.wall;
+    if(k==='notes') return x.notes*V.note;
+    if(k==='saves') return x.saves*V.save;
+    if(k==='invs') return x.invs*V.inv;
+    if(k==='joins') return x.joins*V.join;
+    if(k==='clicks') return x.clicks;
+    return x.score;
+  }
+  function subjLabel(k){ for(var i=0;i<SUBJECTS.length;i++) if(SUBJECTS[i].k===k) return SUBJECTS[i].label; return 'Overall'; }
+
+  function capture(){
+    if(!list) return;
+    var rows=list.querySelectorAll('.os-lb-row');
+    if(!rows.length) return;
+    if(rows[0].hasAttribute('data-lb22subj')) return; /* my own render */
+    var members=[];
+    for(var i=0;i<rows.length;i++){
+      var al=rows[i].querySelector('.os-lb-alias');
+      if(!al||!al.childNodes.length) continue;
+      var name=al.childNodes[0].textContent.trim();
+      if(name && members.indexOf(name)<0) members.push(name);
+    }
+    /* a cut render shows only `cut` rows + maybe the your-place
+       row; the full slice membership is only visible at the
+       Everyone cut or in the header count — keep the WIDEST
+       membership seen for this slice */
+    var sn=list.querySelector('.os-lb-slicename');
+    var sliceName=captured.sliceName;
+    if(sn){ var m=/^(.+?)\s·/.exec(sn.textContent.trim()); if(m) sliceName=m[1]; }
+    var lit=document.querySelector('.os-lb-cut.is-on');
+    var cut=lit?Number(lit.getAttribute('data-cut')||5):5;
+    if(sliceName!==captured.sliceName || cut>=captured.members.length || members.length>=captured.members.length){
+      captured={members:members, cut:cut, sliceName:sliceName};
+    } else {
+      captured.cut=cut;
+    }
+    if(subj!=='overall') renderSubject();
+  }
+
+  function rowHtml(name,value,i,unit){
+    var you=recOf(name)===REC();
+    return '<div class="os-lb-row'+(you?' is-you':'')+'" data-lb22subj="1"><span class="os-lb-rank">'+(i+1)+'</span>'
+      +'<span class="os-lb-alias">'+esc(name)+(you?'<span class="os-lb-you-tag">— you</span>':'')+'</span>'
+      +'<span class="os-lb-pts">'+value+'<small>'+unit+'</small></span></div>';
+  }
+  function renderSubject(){
+    if(!list||subj==='overall') return;
+    var label=subjLabel(subj);
+    if(NOSTORE[subj]){
+      list.innerHTML='<div class="os-lb-slicename">'+esc(captured.sliceName)+' · '+esc(label)+'</div>'
+        +'<p class="os-note">No shared standings for '+esc(label.toLowerCase())+' yet — '
+        +esc(label.toLowerCase())+' ride each citizen&rsquo;s own ledger on their own device, so they are not ranked here yet. Nothing is invented to fill this list.</p>';
+      return;
+    }
+    loadCit().then(function(c){
+      if(subj==='overall') return;
+      var unit=subj==='clicks'?'CLICKS':'PTS';
+      /* membership: the full slice from the store-built slice
+         map; the captured render is the fallback (search slices
+         exist only as FIX37 renders) */
+      var memberRecs=(slices && slices[captured.sliceName])
+        ? slices[captured.sliceName].slice()
+        : captured.members.map(function(n){ return recOf(n); });
+      var ranked=memberRecs.map(function(rec){
+        var x=c[rec]; return {name:disp(rec), v:valueOf(x,subj), clicks:x?x.clicks:0, score:x?x.score:0};
+      }).filter(function(r){ return r.v>0; });
+      ranked.sort(function(a,b){
+        if(b.v!==a.v) return b.v-a.v;
+        if(b.score!==a.score) return b.score-a.score;
+        if(b.clicks!==a.clicks) return b.clicks-a.clicks;
+        return a.name<b.name?-1:1; });
+      var cut=captured.cut||5;
+      var html='<div class="os-lb-slicename">'+esc(captured.sliceName)+' · '+ranked.length+(ranked.length===1?' citizen':' citizens')+'</div>';
+      html+=ranked.slice(0,cut).map(function(r,i){ return rowHtml(r.name,r.v,i,unit); }).join('');
+      var myName=disp(REC());
+      var myIdx=-1;
+      for(var i=0;i<ranked.length;i++) if(ranked[i].name===myName){ myIdx=i; break; }
+      if(myIdx>=cut){
+        html+='<div class="os-lb-divider"></div>'+rowHtml(ranked[myIdx].name,ranked[myIdx].v,myIdx,unit);
+      } else if(myIdx<0 && memberRecs.indexOf(REC())>=0){
+        var me=c[REC()];
+        html+='<div class="os-lb-divider"></div><div class="os-lb-row is-you" data-lb22subj="1"><span class="os-lb-rank">–</span>'
+          +'<span class="os-lb-alias">'+esc(myName)+'<span class="os-lb-you-tag">— you · not ranked here yet</span></span>'
+          +'<span class="os-lb-pts">'+valueOf(me,subj)+'<small>'+unit+'</small></span></div>';
+      }
+      if(!ranked.length) html+='<p class="os-note">No citizens here yet in '+esc(label)+' — this list fills as citizens earn.</p>';
+      list.innerHTML=html;
+      if(subj==='clicks'){
+        var tries=0;
+        (function relabel(){
+          var labels=list.querySelectorAll('.lb21-pts-label');
+          for(var i=0;i<labels.length;i++) labels[i].textContent='CLICKS';
+          var pts=list.querySelectorAll('.os-lb-pts');
+          for(var j=0;j<pts.length;j++){
+            var a=pts[j].getAttribute('aria-label');
+            if(a) pts[j].setAttribute('aria-label', a.replace(' points',' clicks'));
+          }
+          if(++tries<8) setTimeout(relabel,250);
+        })();
+      }
+    }).catch(function(){
+      if(subj!=='overall'&&list) list.innerHTML='<p class="os-note">The standings could not be read just now. Nothing was invented — try again.</p>';
+    });
+  }
+
+  function setSubject(k){
+    subj=k;
+    if(strip){
+      var btns=strip.querySelectorAll('.lb22-subj');
+      for(var i=0;i<btns.length;i++) btns[i].classList.toggle('is-on', btns[i].getAttribute('data-subj')===k);
+    }
+    if(k==='overall'){
+      /* hand the board back to FIX37's own render */
+      var chip=document.querySelector('.os-lb-chip.is-on')||document.querySelector('.os-lb-cut.is-on');
+      if(chip) chip.click();
+      return;
+    }
+    if(NOSTORE[k]){ renderSubject(); return; }
+    if(!cit && list) list.innerHTML='<p class="os-note">Gathering the standings…</p>';
+    renderSubject();
+  }
+
+  if(list){
+    new MutationObserver(capture).observe(list,{childList:true,subtree:true});
+  }
+  capture();
+})();
+</script>
+
 </body></body></html>
