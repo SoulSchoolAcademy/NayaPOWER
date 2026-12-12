@@ -55,3 +55,18 @@ Name the repetition honestly: this is no longer a mistake, it is a participation
 ## What's In It For You
 
 You gain a name for where you are standing, and a story that has already walked from there to the top. The chapter's wisdom — When you know the harm and continue anyway, every repetition is a fresh decision — stop participating, bring the evidence, seek verified correction. — becomes a sentence you can carry into the exact moment it describes. And because this note stands in the feed beside all nineteen chapters, your next rung is never a search away: it is the next note, one click, in the same story.
+
+## Machine Note
+
+- **@type:** Article
+- **headline:** Anti-Wisdom
+- **description:** Perhaps the saddest thing in the world is not a mistake made in darkness, but a mistake continued after someone has turned on the light. That is the chapter…
+- **keywords:** Wisdom Ladder, Anti-Wisdom, rung −8 of the Wisdom Ladder, anti-wisdom, continuing a known harm, repetition is a fresh decision, stop participating, bring the evidence, seek verified correction, Smart Note, NayaNET
+- **about:** The Wisdom Ladder (the nineteen-rung story of the Wisdom Ladder) · rung −8 — Anti-Wisdom · the chapter's teaching: "When you know the harm and continue anyway, every repetition is a fresh decision — stop participating, bring the evidence, seek verified correction." · connects to [−7] Systemic Harm
+- **rung:** −8
+- **articleSection:** Wisdom
+- **datePublished:** 2026-12-11T20:30:00Z
+- **author:** NayaNET (Organization, https://nayanet.app/)
+- **publisher:** NayaNET (Organization, https://nayanet.app/)
+- **isPartOf:** NayaNET WebSite (https://nayanet.app/)
+- **url:** https://nayanet.app/hub#/smart-notes/ibsmartnote20261211sn5034antiwisdom
