@@ -50,3 +50,74 @@ The lesson: learn the block's anatomy once — nutshell, child, grandma, meaning
 
 ## Where It Stands Today
 **QUEUED BEHIND THIS SECTION'S COMPLETION** — the staged block build is checker-passed at 20/30, and today the button-seat law was written into the block rules themselves (Leg 1, proven-done). The seat's build into the Queen renderer (Leg 2) queues behind the Queen seating fix — one publisher, no fork. The note documents a working thing when blocks with their seats stand proven on served pages.
+
+---
+
+## Machine Note
+
+```json
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Smart Blocks",
+  "description": "A Smart Block is the intelligent building unit of NayaNET: a board that carries knowledge in a fixed anatomy — a human note, a nutshell, what it is not, a child's view, a grandma's view, what it means, why it matters, how it connects, how to use it, and what's in it for you — plus a defined seat for one Smart Button, off until its owner turns it on.",
+  "datePublished": "2026-12-12T19:35:25Z",
+  "articleSection": "NayaNET Library",
+  "keywords": "Smart Blocks, intelligent building units, block anatomy, the Queen template, Add Smart Block",
+  "topics": [
+    "Smart Blocks",
+    "Building",
+    "The Queen",
+    "Template"
+  ],
+  "about": [
+    {
+      "@type": "Thing",
+      "name": "Smart Blocks"
+    },
+    {
+      "@type": "Thing",
+      "name": "The Queen"
+    },
+    {
+      "@type": "WebSite",
+      "name": "NayaNET",
+      "url": "https://nayanet.app/"
+    }
+  ],
+  "mentions": [
+    {
+      "@type": "Thing",
+      "name": "About"
+    },
+    {
+      "@type": "Thing",
+      "name": "Smart Notes — Knowledge That Organizes Itself"
+    }
+  ],
+  "author": {
+    "@type": "Organization",
+    "name": "NayaNET",
+    "url": "https://nayanet.app/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "NayaNET",
+    "url": "https://nayanet.app/"
+  },
+  "isPartOf": [
+    {
+      "@type": "CollectionPage",
+      "name": "NayaNET Library",
+      "url": "https://nayanet.app/hub"
+    },
+    {
+      "@type": "WebSite",
+      "name": "NayaNET",
+      "url": "https://nayanet.app/"
+    }
+  ],
+  "url": "https://nayanet.app/hub#/smart-notes/ibsmartnote20261212sn5068smartblocks",
+  "sameAs": "https://github.com/SoulSchoolAcademy/NayaPOWER/blob/main/BRAIN/05-MEMORY/SMART-NOTES/2026/12/12/NAYANET-LIBRARY/SN-5068/IB-SMART-NOTE-20261212-sn5068-smart-blocks.md"
+}
+```
