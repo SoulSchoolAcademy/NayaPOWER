@@ -50,3 +50,81 @@ The lesson: belonging should be visible. Your shelf shows every place that is yo
 
 ## Where It Stands Today
 **QUEUED BEHIND THIS SECTION'S COMPLETION** — on the staged chain, a created world stands as a real shelf row, checker-proven in the 23/23 walk. The signed-in, own-worlds view — your shelf, with your worlds — is the owed proof, and it rides Section 15's round onto the served Hub.
+
+---
+
+## Machine Note
+
+```json
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Your Worlds",
+  "description": "Your Worlds is the citizen's shelf: every world they have founded or joined, standing as a real row in their own place — one tap to enter, its kind and its life visible at a glance.",
+  "datePublished": "2026-12-12T19:36:11Z",
+  "articleSection": "NayaNET Library",
+  "keywords": "Your Worlds, worlds shelf, worlds founded and joined, world memberships",
+  "topics": [
+    "Your Worlds",
+    "The Shelf",
+    "Memberships"
+  ],
+  "about": [
+    {
+      "@type": "Thing",
+      "name": "Your Worlds"
+    },
+    {
+      "@type": "WebSite",
+      "name": "NayaNET",
+      "url": "https://nayanet.app/"
+    }
+  ],
+  "mentions": [
+    {
+      "@type": "Thing",
+      "name": "About"
+    },
+    {
+      "@type": "Thing",
+      "name": "Create a World"
+    },
+    {
+      "@type": "Thing",
+      "name": "Worlds in Depth"
+    },
+    {
+      "@type": "Thing",
+      "name": "The Ecosystem / Smart Feeds"
+    },
+    {
+      "@type": "Thing",
+      "name": "Connections"
+    }
+  ],
+  "author": {
+    "@type": "Organization",
+    "name": "NayaNET",
+    "url": "https://nayanet.app/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "NayaNET",
+    "url": "https://nayanet.app/"
+  },
+  "isPartOf": [
+    {
+      "@type": "CollectionPage",
+      "name": "NayaNET Library",
+      "url": "https://nayanet.app/hub"
+    },
+    {
+      "@type": "WebSite",
+      "name": "NayaNET",
+      "url": "https://nayanet.app/"
+    }
+  ],
+  "url": "https://nayanet.app/hub#/smart-notes/ibsmartnote20261212sn5074yourworlds",
+  "sameAs": "https://github.com/SoulSchoolAcademy/NayaPOWER/blob/main/BRAIN/05-MEMORY/SMART-NOTES/2026/12/12/NAYANET-LIBRARY/SN-5074/IB-SMART-NOTE-20261212-sn5074-your-worlds.md"
+}
+```
