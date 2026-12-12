@@ -37970,4 +37970,106 @@ body > #f42-pills-lane #os-ld-timepills button{
 })();
 </script>
 
+<script id="lb23-js">
+/* ═══ LB23 2026-12-11 — SEARCH-CLEAR CURE (checker gap #1 from
+   the LB22 verdict; pre-existing FIX37 semantics, freeze-identical).
+   FIX37's search(q) opens with `if(!q) return;` — clearing
+   #os-lb-q returns silently, so state.slice stays 'Search: …'
+   and the board stays stuck on the search slice; the no-hits
+   "No citizens found" note sticks the same way. FIX37's state
+   lives inside its IIFE, so this seam works only through the
+   board's own public surface (place-chip clicks, the input
+   element) — it reaches into nothing.
+   Behaviour: track the last non-search slice from the rendered
+   .os-lb-slicename header (the same parse LB22's capture uses);
+   know the search state (a 'Search:' header OR the no-citizens
+   note); when the box is cleared (value trims to empty,
+   re-checked after ~50 ms so a mid-retype is never yanked) and
+   the board stands in a search state, click the place chip for
+   the tracked slice — FIX37 renders it at the CURRENT cut and
+   LB22 re-renders the CURRENT subject on top, exactly as if
+   the search had never been typed. Scope (coordinator, named
+   in the open): a place slice reached by search-as-navigation
+   is a real slice the citizen is standing on, NOT a search
+   state — clearing does not yank them off it.
+   Fallback, when the tracked slice has no chip (a slice reached
+   by an earlier search match): guarded value-restore — seat
+   the slice name in the box and dispatch 'input' so FIX37's
+   own search exact-matches it back, watch for its header, then
+   empty the box by property set only; last resort, the
+   Everyone chip. No CSS — none is needed; nothing else moves. ═══ */
+(function(){
+  'use strict';
+  var list=document.getElementById('os-lb-list');
+  var q=document.getElementById('os-lb-q');
+  if(!list||!q) return;
+  var lastSlice='Everyone', inSearch=false, guard=false, timer=null;
+
+  function headerName(){
+    var sn=list.querySelector('.os-lb-slicename');
+    if(!sn) return null;
+    var m=/^(.+?)\s·/.exec(sn.textContent.trim());
+    return m?m[1]:null;
+  }
+  function hasNoHitsNote(){
+    var notes=list.querySelectorAll('.os-note');
+    for(var i=0;i<notes.length;i++){
+      if(notes[i].textContent.indexOf('No citizens found for')>=0) return true;
+    }
+    return false;
+  }
+  function track(){
+    if(hasNoHitsNote()){ inSearch=true; return; }
+    var name=headerName();
+    if(name===null) return; /* a render with neither header nor
+      note (gathering, errors) changes nothing */
+    if(name.indexOf('Search:')===0){ inSearch=true; return; }
+    lastSlice=name; inSearch=false;
+  }
+  function chipFor(slice){
+    var chips=document.querySelectorAll('.os-lb-chip');
+    for(var i=0;i<chips.length;i++){
+      if(chips[i].getAttribute('data-slice')===slice) return chips[i];
+    }
+    return null;
+  }
+  function restore(){
+    var chip=chipFor(lastSlice);
+    if(chip){ chip.click(); return; }
+    /* guarded value-restore */
+    guard=true;
+    var target=lastSlice;
+    q.value=target;
+    q.dispatchEvent(new Event('input',{bubbles:true}));
+    var started=Date.now();
+    var watch=setInterval(function(){
+      if(headerName()===target){
+        clearInterval(watch);
+        q.value=''; /* property set only — no event, and FIX37
+          no-ops on empty anyway */
+        guard=false;
+        return;
+      }
+      if(Date.now()-started>2500){
+        clearInterval(watch);
+        q.value='';
+        guard=false;
+        var ev=chipFor('Everyone');
+        if(ev) ev.click();
+      }
+    },100);
+  }
+  new MutationObserver(track).observe(list,{childList:true,subtree:true});
+  track(); /* a render may already stand when the seam runs */
+  q.addEventListener('input',function(){
+    if(guard) return;
+    if(timer) clearTimeout(timer);
+    timer=setTimeout(function(){
+      if(guard) return;
+      if(String(q.value||'').trim()==='' && inSearch) restore();
+    },50);
+  });
+})();
+</script>
+
 </body></body></html>
