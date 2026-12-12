@@ -55,3 +55,18 @@ Audit what your systems reward, not what they intend. Follow one harm backwards 
 ## What's In It For You
 
 You gain a name for where you are standing, and a story that has already walked from there to the top. The chapter's wisdom — Harm multiplies through systems — what you build carries your values into rooms you will never enter. — becomes a sentence you can carry into the exact moment it describes. And because this note stands in the feed beside all nineteen chapters, your next rung is never a search away: it is the next note, one click, in the same story.
+
+## Machine Note
+
+- **@type:** Article
+- **headline:** Systemic Harm
+- **description:** Imagine a machine that gets better and better at making the world worse. Now imagine nobody stops it because everyone believes it is doing its job. That is the…
+- **keywords:** Wisdom Ladder, Systemic Harm, rung −7 of the Wisdom Ladder, systemic harm, systems that reward the wrong things, audit what your systems reward, harm multiplies through systems, values carried into every room, Smart Note, NayaNET
+- **about:** The Wisdom Ladder (the nineteen-rung story of the Wisdom Ladder) · rung −7 — Systemic Harm · the chapter's teaching: "Harm multiplies through systems — what you build carries your values into rooms you will never enter." · connects to [−6] Cleverness Without Wisdom
+- **rung:** −7
+- **articleSection:** Wisdom
+- **datePublished:** 2026-12-11T20:30:00Z
+- **author:** NayaNET (Organization, https://nayanet.app/)
+- **publisher:** NayaNET (Organization, https://nayanet.app/)
+- **isPartOf:** NayaNET WebSite (https://nayanet.app/)
+- **url:** https://nayanet.app/hub#/smart-notes/ibsmartnote20261211sn5035systemicharm
