@@ -37871,6 +37871,12 @@ body > #f42-pills-lane #os-ld-timepills button{
     } else {
       captured.cut=cut;
     }
+    /* prefetch the subject data the moment the board first
+       stands, so a subject tap answers at once (the store reads
+       are slow from some seats; the tap should never wait on
+       them) — fire-and-forget, failures stay silent here and
+       surface honestly if a subject is actually opened */
+    loadCit().catch(function(){});
     if(subj!=='overall') renderSubject();
   }
 
