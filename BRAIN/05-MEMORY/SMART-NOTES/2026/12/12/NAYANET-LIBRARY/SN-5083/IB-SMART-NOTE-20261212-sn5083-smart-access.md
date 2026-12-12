@@ -50,3 +50,77 @@ The lesson: a membership door should say what it is, what it costs, and what it 
 
 ## Where It Stands Today
 **QUEUED BEHIND THIS SECTION'S COMPLETION** — the staged build is checker-passed at 15/30, with one membership door walked end to end on the staged line, stopping honestly at the gate it was designed to stop at. The real door waits on Shawn's membership-policy decision — a protected gate, named, never built around.
+
+---
+
+## Machine Note
+
+```json
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Smart Access",
+  "description": "Smart Access is the membership door system: one door, walked end to end — what the membership is, what it costs in plain words, the payment step, and the return that seats the citizen inside what they joined. No maze of plans, no fine-print ambush: one name for one thing, everywhere.",
+  "datePublished": "2026-12-12T19:37:16Z",
+  "articleSection": "NayaNET Library",
+  "keywords": "Smart Access, membership doors, membership payment, Academy access, clubs",
+  "topics": [
+    "Smart Access",
+    "Memberships",
+    "Communities"
+  ],
+  "about": [
+    {
+      "@type": "Thing",
+      "name": "Smart Access"
+    },
+    {
+      "@type": "WebSite",
+      "name": "NayaNET",
+      "url": "https://nayanet.app/"
+    }
+  ],
+  "mentions": [
+    {
+      "@type": "Thing",
+      "name": "The Portal"
+    },
+    {
+      "@type": "Thing",
+      "name": "Smart Link: You're Hired"
+    },
+    {
+      "@type": "Thing",
+      "name": "The Ecosystem / Smart Feeds"
+    },
+    {
+      "@type": "Thing",
+      "name": "The Dashboard: Points and Stats"
+    }
+  ],
+  "author": {
+    "@type": "Organization",
+    "name": "NayaNET",
+    "url": "https://nayanet.app/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "NayaNET",
+    "url": "https://nayanet.app/"
+  },
+  "isPartOf": [
+    {
+      "@type": "CollectionPage",
+      "name": "NayaNET Library",
+      "url": "https://nayanet.app/hub"
+    },
+    {
+      "@type": "WebSite",
+      "name": "NayaNET",
+      "url": "https://nayanet.app/"
+    }
+  ],
+  "url": "https://nayanet.app/hub#/smart-notes/ibsmartnote20261212sn5083smartaccess",
+  "sameAs": "https://github.com/SoulSchoolAcademy/NayaPOWER/blob/main/BRAIN/05-MEMORY/SMART-NOTES/2026/12/12/NAYANET-LIBRARY/SN-5083/IB-SMART-NOTE-20261212-sn5083-smart-access.md"
+}
+```
