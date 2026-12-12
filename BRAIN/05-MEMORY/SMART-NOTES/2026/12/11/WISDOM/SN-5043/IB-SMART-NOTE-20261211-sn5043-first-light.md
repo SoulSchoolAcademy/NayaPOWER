@@ -55,3 +55,18 @@ Convert one good intention into one act of value today — small, real, and fini
 ## What's In It For You
 
 You gain a name for where you are standing, and a story that has already walked from there to the top. The chapter's wisdom — Good intentions are important, but they are only the beginning — the first act of value turns the light on. — becomes a sentence you can carry into the exact moment it describes. And because this note stands in the feed beside all nineteen chapters, your next rung is never a search away: it is the next note, one click, in the same story.
+
+## Machine Note
+
+- **@type:** Article
+- **headline:** First Light
+- **description:** You do not need to illuminate the entire world to begin changing it. You only need enough light to see your next step — and the courage to take it. That is the…
+- **keywords:** Wisdom Ladder, First Light, rung +1 of the Wisdom Ladder, first light, one small step, good intentions become an act of value, enough light to see the next step, courage to begin, Smart Note, NayaNET
+- **about:** The Wisdom Ladder (the nineteen-rung story of the Wisdom Ladder) · rung +1 — First Light · the chapter's teaching: "Good intentions are important, but they are only the beginning — the first act of value turns the light on." · connects to [+2] Positive Intent
+- **rung:** +1
+- **articleSection:** Wisdom
+- **datePublished:** 2026-12-11T20:30:00Z
+- **author:** NayaNET (Organization, https://nayanet.app/)
+- **publisher:** NayaNET (Organization, https://nayanet.app/)
+- **isPartOf:** NayaNET WebSite (https://nayanet.app/)
+- **url:** https://nayanet.app/hub#/smart-notes/ibsmartnote20261211sn5043firstlight
