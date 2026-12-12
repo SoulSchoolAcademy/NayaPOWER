@@ -20696,6 +20696,10 @@ var ICONS = QB_ICONS;
 /* the Smart Button page's one-dropdown-open registry — declared on that
    page directly above eliteSelect; carried so the function runs whole */
 var openDd = null;
+/* the Smart Button page's Download-menu closer registry — likewise
+   declared on that page above eliteSelect, whose open() calls it under
+   a truthiness guard; carried so the transplanted function runs whole */
+var dlMenuClose = null;
 function eliteSelect(mount, cfg) {
     var wrap = document.createElement("div");
     wrap.className = "sb-dd" + (cfg.iconic ? " sb-dd-iconic" : "") + (cfg.icon ? " sb-dd-hasicon" : "");
