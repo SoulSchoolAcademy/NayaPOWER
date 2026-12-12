@@ -37536,4 +37536,45 @@ body > #f42-pills-lane #os-ld-timepills button{
 }
 </style>
 
+<style id="lb21cure-css">
+/* ═══ LB21 CURE 2026-12-11 — TWO CHECKER-NAMED GAPS ONLY (checker
+   432ff5b7, CHECKER-VERDICT items 4 + 3-residual). Appended AFTER
+   cap21-css; nothing else in the file moves.
+   GAP 1 (item 4): at 390 the two longest Top-25 names ellipsized —
+   home-rework-preview-20261029 (scrollWidth 257 vs clientWidth 186)
+   and zzchecker-nope-000-f41 (197 vs 186). The LB21 alias rule set
+   white-space:nowrap + overflow:hidden + text-overflow:ellipsis.
+   CURE (phone seats only, the same ≤560px breakpoint LB21 used):
+   the alias wraps inside its row — no ellipsis, no hidden overflow,
+   hyphen/long-token breaks allowed, line-height gives the second
+   line room and the flex row grows with it (align-items:center in
+   the LB21 row rule). Desktop is untouched: at >560px every name
+   already fits on one line and keeps the LB21 rule verbatim.
+   GAP 2 (item 3 residual): #os-lb-card carries the inline
+   style="--ac:#ffd34d" from the untouched .ph-card family, which
+   beat LB21's plain #os-lb-card{--ac:#d4a017} rule, and the .ph-card
+   shadow stack (line ~30906) paints its first inset layer as
+   color-mix(var(--ac) 72%, transparent) — the bright-gold inset.
+   CURE, this card only: --ac forced to deep gold #d4a017 with
+   !important (beats the inline value), and the card's box-shadow
+   restated as the same .ph-card stack with that first inset layer
+   in deep gold — every other .ph-card on the page keeps its family
+   values untouched. ═══ */
+#os-lb-card{
+  --ac:#d4a017 !important;
+  box-shadow:
+    inset 0 2px 0 color-mix(in srgb, #d4a017 72%, transparent),
+    inset 0 -5px 13px rgba(0,0,0,.3),
+    0 0 0 1px rgba(255,255,255,.07),
+    0 16px 44px rgba(0,0,0,.55),
+    0 5px 18px rgba(0,0,0,.45) !important;
+}
+@media (max-width:560px){
+  #os-lb-card .os-lb-alias{
+    white-space:normal; overflow:visible; text-overflow:clip;
+    overflow-wrap:anywhere; line-height:1.3;
+  }
+}
+</style>
+
 </body></body></html>
