@@ -50,3 +50,82 @@ The lesson: you are presented here the way you choose, and your privacy stays in
 
 ## Where It Stands Today
 **DOCUMENTS A WORKING THING TODAY** — About pages are live for every citizen at their own address (the bare root address 404s today; that is a named defect, not a hidden one). The page scores 48/100; the race-cured build is staged and promotion-ready, waiting on Shawn's tap.
+
+---
+
+## Machine Note
+
+```json
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "About",
+  "description": "About is every citizen's personal page: the story of who they are, presented as an unfolding slideshow of boards — their words, their pictures, their world. It is created for them by the walk, and it belongs to them: they choose, page by page, what is private and what is public.",
+  "datePublished": "2026-12-12T19:34:36Z",
+  "articleSection": "NayaNET Library",
+  "keywords": "NayaNET About page, citizen profile, personal page, unfolding boards, private or public pages",
+  "topics": [
+    "About",
+    "Profile",
+    "Identity",
+    "Story"
+  ],
+  "about": [
+    {
+      "@type": "Thing",
+      "name": "About"
+    },
+    {
+      "@type": "Thing",
+      "name": "Skills"
+    },
+    {
+      "@type": "WebSite",
+      "name": "NayaNET",
+      "url": "https://nayanet.app/"
+    }
+  ],
+  "mentions": [
+    {
+      "@type": "Thing",
+      "name": "The Portal"
+    },
+    {
+      "@type": "Thing",
+      "name": "Smart Blocks"
+    },
+    {
+      "@type": "Thing",
+      "name": "Connections"
+    },
+    {
+      "@type": "Thing",
+      "name": "Settings"
+    }
+  ],
+  "author": {
+    "@type": "Organization",
+    "name": "NayaNET",
+    "url": "https://nayanet.app/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "NayaNET",
+    "url": "https://nayanet.app/"
+  },
+  "isPartOf": [
+    {
+      "@type": "CollectionPage",
+      "name": "NayaNET Library",
+      "url": "https://nayanet.app/hub"
+    },
+    {
+      "@type": "WebSite",
+      "name": "NayaNET",
+      "url": "https://nayanet.app/"
+    }
+  ],
+  "url": "https://nayanet.app/hub#/smart-notes/ibsmartnote20261212sn5061about",
+  "sameAs": "https://github.com/SoulSchoolAcademy/NayaPOWER/blob/main/BRAIN/05-MEMORY/SMART-NOTES/2026/12/12/NAYANET-LIBRARY/SN-5061/IB-SMART-NOTE-20261212-sn5061-about.md"
+}
+```
