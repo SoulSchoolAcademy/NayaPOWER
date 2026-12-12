@@ -55,3 +55,18 @@ Treat the first slip as the whole story in miniature: the small inaccuracy, the 
 ## What's In It For You
 
 You gain a name for where you are standing, and a story that has already walked from there to the top. The chapter's wisdom — Attention is an expression of care — the small things are not small; check what matters, in proportion to the stakes. — becomes a sentence you can carry into the exact moment it describes. And because this note stands in the feed beside all nineteen chapters, your next rung is never a search away: it is the next note, one click, in the same story.
+
+## Machine Note
+
+- **@type:** Article
+- **headline:** The First Slip
+- **description:** Great things rarely fall apart all at once. A little truth overlooked, a little care forgotten, a little promise broken — the things we call small are often where…
+- **keywords:** Wisdom Ladder, The First Slip, rung −1 of the Wisdom Ladder, the first slip, the importance of little things, attention is care, small things are not small, check what matters, Smart Note, NayaNET
+- **about:** The Wisdom Ladder (the nineteen-rung story of the Wisdom Ladder) · rung −1 — The First Slip · the chapter's teaching: "Attention is an expression of care — the small things are not small; check what matters, in proportion to the stakes." · connects to [0] The Quiet Mind
+- **rung:** −1
+- **articleSection:** Wisdom
+- **datePublished:** 2026-12-11T20:30:00Z
+- **author:** NayaNET (Organization, https://nayanet.app/)
+- **publisher:** NayaNET (Organization, https://nayanet.app/)
+- **isPartOf:** NayaNET WebSite (https://nayanet.app/)
+- **url:** https://nayanet.app/hub#/smart-notes/ibsmartnote20261211sn5041thefirstslip
