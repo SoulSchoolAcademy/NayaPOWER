@@ -50,3 +50,85 @@ The lesson: your privacy is set page by page, in plain choices, and the system k
 
 ## Where It Stands Today
 **QUEUED BEHIND THIS SECTION'S COMPLETION** — it scores 18/100, and the live address still lands on a demo page. The two staged lines were reconciled into one build of record today (checker owed on the unified build), one item waits on Shawn's ruling about how settings write back to the Vault, and promotion is his tap.
+
+---
+
+## Machine Note
+
+```json
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Settings",
+  "description": "Settings is the citizen's control room: their information, their preferences, and — at its heart — their privacy. Privacy here is per page, in plain rectangular choices: every page of a citizen's life can be private or public, as they decide, and what they save stays locked in their own Smart Vault.",
+  "datePublished": "2026-12-12T19:37:46Z",
+  "articleSection": "NayaNET Library",
+  "keywords": "Settings, citizen control room, privacy per page, Smart Vault, private or public",
+  "topics": [
+    "Settings",
+    "Privacy",
+    "Presence"
+  ],
+  "about": [
+    {
+      "@type": "Thing",
+      "name": "Settings"
+    },
+    {
+      "@type": "Thing",
+      "name": "Smart Vault"
+    },
+    {
+      "@type": "Thing",
+      "name": "Skills"
+    },
+    {
+      "@type": "WebSite",
+      "name": "NayaNET",
+      "url": "https://nayanet.app/"
+    }
+  ],
+  "mentions": [
+    {
+      "@type": "Thing",
+      "name": "About"
+    },
+    {
+      "@type": "Thing",
+      "name": "Smart Notes — Knowledge That Organizes Itself"
+    },
+    {
+      "@type": "Thing",
+      "name": "Create a Project"
+    },
+    {
+      "@type": "Thing",
+      "name": "Create a World"
+    }
+  ],
+  "author": {
+    "@type": "Organization",
+    "name": "NayaNET",
+    "url": "https://nayanet.app/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "NayaNET",
+    "url": "https://nayanet.app/"
+  },
+  "isPartOf": [
+    {
+      "@type": "CollectionPage",
+      "name": "NayaNET Library",
+      "url": "https://nayanet.app/hub"
+    },
+    {
+      "@type": "WebSite",
+      "name": "NayaNET",
+      "url": "https://nayanet.app/"
+    }
+  ],
+  "url": "https://nayanet.app/hub#/smart-notes/ibsmartnote20261212sn5086settings",
+  "sameAs": "https://github.com/SoulSchoolAcademy/NayaPOWER/blob/main/BRAIN/05-MEMORY/SMART-NOTES/2026/12/12/NAYANET-LIBRARY/SN-5086/IB-SMART-NOTE-20261212-sn5086-settings.md"
+}
+```
