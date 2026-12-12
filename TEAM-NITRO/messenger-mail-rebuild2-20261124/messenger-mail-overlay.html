@@ -16093,15 +16093,17 @@ window.__smcWirePC = function(root){
    re-runs because the face layers re-create these buttons and flip their
    labels back to "Save" after a save flash. */
 function smcSaveSweep(){
-  var menu = $('#mailSaveMenu');
-  if (menu){
-    var labels = ['Save the mail', 'Save as a post', 'Save to your notes'];
+  /* every #mailSaveMenu in the document (face layers can duplicate the id):
+     exactly the three ruled items, in order, nothing else */
+  var labels = ['Save the mail', 'Save as a post', 'Save to your notes'];
+  $all('#mailSaveMenu').forEach(function(menu){
     var items = $all('button, [role="menuitem"], a', menu);
     items.forEach(function(it, i){
       if (i < 3) { if (it.textContent.trim() !== labels[i]) it.textContent = labels[i]; }
       else if (it.parentElement) it.remove();
     });
-  }
+  });
+  var menu = $('#mailSaveMenu');
   $all('#face-mail button, #face-dm button').forEach(function(b){
     if (b.id === 'mailSaveBtn' || (menu && menu.contains(b))) return;
     var txt = (b.textContent || '').trim();
@@ -16557,6 +16559,16 @@ function smcSettle(){
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', smcSettle); else smcSettle();
 setInterval(smcSettle, 1200);
 setTimeout(smcSettle, 600);
+/* the face layers flip Save labels back after every save flash — an
+   observer keeps the ONE Save law between settle ticks */
+if (window.MutationObserver){
+  var smcObsT = null;
+  var smcObs = new MutationObserver(function(){
+    if (smcObsT) return;
+    smcObsT = setTimeout(function(){ smcObsT = null; smcSaveSweep(); }, 250);
+  });
+  smcObs.observe(document.documentElement, { childList: true, subtree: true, characterData: true });
+}
 
 /* ═══ SEAM D v2 · THE HUB'S WHOLE TOP BAR COMES OVER, WHOLE
    (Shawn 2026-12-11 ~18:00–18:08 MST — governs item 7 where they differ)
