@@ -50,3 +50,82 @@ The lesson: correspondence can be rich, organized, and private at once. If it ma
 
 ## Where It Stands Today
 **DOCUMENTS A WORKING THING TODAY** — the real port landed today: the new face now runs on the genuine mail path, real mail working, and the page's score climbed from 22 to 56/100. Named honestly: the page still titles itself "(STAGED)", its Add Audio seats a plain element instead of the real PowerCast player, and the fix round rides behind the port. The rook stands; it is not yet at ten stars.
+
+---
+
+## Machine Note
+
+```json
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Smart Mail",
+  "description": "Smart Mail is the network's mail and messages, organized the smart way: the Hub's organizer sits at the top, your hubs and lists are tabs, and every conversation is a living board you can enrich — text, image, video, audio, smart blocks — through one menu, the Queen's menu, everywhere.",
+  "datePublished": "2026-12-12T19:34:47Z",
+  "articleSection": "NayaNET Library",
+  "keywords": "Smart Mail, Smart Messenger, private messages, mail composer, conversation boards",
+  "topics": [
+    "Smart Mail",
+    "Messenger",
+    "Communication",
+    "Private"
+  ],
+  "about": [
+    {
+      "@type": "Thing",
+      "name": "Smart Mail"
+    },
+    {
+      "@type": "WebSite",
+      "name": "NayaNET",
+      "url": "https://nayanet.app/"
+    }
+  ],
+  "mentions": [
+    {
+      "@type": "Thing",
+      "name": "The Welcome: Your Gift of Wisdom"
+    },
+    {
+      "@type": "Thing",
+      "name": "Create a Note"
+    },
+    {
+      "@type": "Thing",
+      "name": "Smart Post"
+    },
+    {
+      "@type": "Thing",
+      "name": "The Ecosystem / Smart Feeds"
+    },
+    {
+      "@type": "Thing",
+      "name": "Connections"
+    }
+  ],
+  "author": {
+    "@type": "Organization",
+    "name": "NayaNET",
+    "url": "https://nayanet.app/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "NayaNET",
+    "url": "https://nayanet.app/"
+  },
+  "isPartOf": [
+    {
+      "@type": "CollectionPage",
+      "name": "NayaNET Library",
+      "url": "https://nayanet.app/hub"
+    },
+    {
+      "@type": "WebSite",
+      "name": "NayaNET",
+      "url": "https://nayanet.app/"
+    }
+  ],
+  "url": "https://nayanet.app/hub#/smart-notes/ibsmartnote20261212sn5063smartmail",
+  "sameAs": "https://github.com/SoulSchoolAcademy/NayaPOWER/blob/main/BRAIN/05-MEMORY/SMART-NOTES/2026/12/12/NAYANET-LIBRARY/SN-5063/IB-SMART-NOTE-20261212-sn5063-smart-mail.md"
+}
+```
