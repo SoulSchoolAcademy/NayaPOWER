@@ -50,3 +50,72 @@ The lesson: read Intel Today and you start the day knowing what your whole netwo
 
 ## Where It Stands Today
 **DOCUMENTS A WORKING THING TODAY** — the room is live and its seam is re-check-passed: a filed report now reaches the screen at both widths, without errors. It scores 15/100, and the standing gap is named: the daily filing itself must never go stale — a reports table that stops at an old date breaks this room's promise, and curing that gap is live work.
+
+---
+
+## Machine Note
+
+```json
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Intel Today",
+  "description": "Intel Today is the room where the day's Smart Notes land as intelligence: the distilled best of what the network wrote, learned, and decided in the last day, presented as the Queen's universal block so it reads the same way everything else does.",
+  "datePublished": "2026-12-12T19:36:54Z",
+  "articleSection": "NayaNET Library",
+  "keywords": "Intel Today, today's intelligence, daily Smart Notes highlights, intelligence room",
+  "topics": [
+    "Intel Today",
+    "Daily Intelligence"
+  ],
+  "about": [
+    {
+      "@type": "Thing",
+      "name": "Intel Today"
+    },
+    {
+      "@type": "WebSite",
+      "name": "NayaNET",
+      "url": "https://nayanet.app/"
+    }
+  ],
+  "mentions": [
+    {
+      "@type": "Thing",
+      "name": "Smart Notes — Knowledge That Organizes Itself"
+    },
+    {
+      "@type": "Thing",
+      "name": "The Ecosystem / Smart Feeds"
+    },
+    {
+      "@type": "Thing",
+      "name": "Your Reports"
+    }
+  ],
+  "author": {
+    "@type": "Organization",
+    "name": "NayaNET",
+    "url": "https://nayanet.app/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "NayaNET",
+    "url": "https://nayanet.app/"
+  },
+  "isPartOf": [
+    {
+      "@type": "CollectionPage",
+      "name": "NayaNET Library",
+      "url": "https://nayanet.app/hub"
+    },
+    {
+      "@type": "WebSite",
+      "name": "NayaNET",
+      "url": "https://nayanet.app/"
+    }
+  ],
+  "url": "https://nayanet.app/hub#/smart-notes/ibsmartnote20261212sn5080inteltoday",
+  "sameAs": "https://github.com/SoulSchoolAcademy/NayaPOWER/blob/main/BRAIN/05-MEMORY/SMART-NOTES/2026/12/12/NAYANET-LIBRARY/SN-5080/IB-SMART-NOTE-20261212-sn5080-intel-today.md"
+}
+```
