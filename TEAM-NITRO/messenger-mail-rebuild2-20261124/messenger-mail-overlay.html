@@ -16327,6 +16327,46 @@ function smcSeatToolbars(){
   }
 }
 
+/* ── the doors ride the composer's OWN plus (Shawn 2026-12-11 ~18:52 MST:
+   the separate "Add Smart Block" / "Numbered rows" toolbar buttons are
+   invented furniture — deleted. The panels open from the plus menu the
+   composer already has, and from the DM add overlay.) ── */
+function smcSeatPlusDoors(){
+  $all('.smc-tools').forEach(function(t){ t.remove(); });
+  $all('#mailBlocks [data-plusmenu]').forEach(function(menu){
+    if (menu.querySelector('[data-smc-plus]')) return;
+    var sib = menu.querySelector('button');
+    [['sb', 'Add Smart Block'], ['nr', 'Numbered rows']].forEach(function(d){
+      var b = document.createElement('button');
+      b.type = 'button';
+      if (sib) b.className = sib.className;
+      b.setAttribute('data-smc-plus', d[0]);
+      b.textContent = d[1];
+      b.addEventListener('click', function(ev){
+        ev.stopPropagation();
+        menu.hidden = true;
+        if (d[0] === 'sb') smcOpenSBPanel('mail', null); else smcOpenNRPanel('mail');
+      });
+      menu.appendChild(b);
+    });
+  });
+  $all('.lc-add-overlay').forEach(function(ov){
+    if (ov.querySelector('[data-smc-plus]')) return;
+    var host = ov.querySelector('.lc-add-menu, .lc-add-panel, [class*="add"]') || ov;
+    [['sb', 'Add Smart Block'], ['nr', 'Numbered rows']].forEach(function(d){
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'hz-btn';
+      b.setAttribute('data-smc-plus', d[0]);
+      b.textContent = d[1];
+      b.addEventListener('click', function(ev){
+        ev.stopPropagation();
+        if (d[0] === 'sb') smcOpenSBPanel('dm', null); else smcOpenNRPanel('dm');
+      });
+      host.appendChild(b);
+    });
+  });
+}
+
 /* ── the editor panel (dialog with a working X) ── */
 function smcClosePanel(){ var p = $('#smc-panel'); if (p) p.remove(); }
 function smcPanel(title){
@@ -16580,8 +16620,13 @@ function smcSettle(){
      is not a top-corner button; the top carries the hub choice (Personal
      default + dropdown), which the port seam's organizer already seats.
      The topbar builder stays in this file, unseated, for the record. */
-  smcSeatTrays(); smcSeatToolbars(); smcReceiptSweep();
-  smcSeatHubbar(); smcSeatChooser(); smcListsIconSweep(); smcSyncChooser();
+  smcSeatTrays(); smcReceiptSweep(); smcSeatPlusDoors();
+  smcSeatHubbar(); smcListsIconSweep();
+  /* the seam's own chooser row is REMOVED (Shawn 2026-12-11 ~18:54 MST:
+     there is ONE feed chooser — the bar itself; a duplicate chooser
+     underneath it is the defect he named). The bar's feed buttons drive
+     the organizer through smcSetHub. */
+  var dup = $('#smc-chooser'); if (dup) dup.remove();
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', smcSettle); else smcSettle();
 setInterval(smcSettle, 1200);
