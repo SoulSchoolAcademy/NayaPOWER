@@ -11152,32 +11152,7 @@ document.addEventListener('pointerdown',function(e){
 <div class="os-roomline">
 <a class="ph-connect" href="https://nayanet.app/rooms/reports">Reports room →</a>
 </div>
-<div class="ph-card stat-card" style="--ac:#ffbf3d;">
-<h3><span class="os-jewel os-jewel-h" style="--jc:#ffbf3d">📊</span> The report</h3>
-<div class="os-rcirc-row">
-<div class="os-rcirc-cell"><span class="os-rcirc" style="--ac:#d9a521"><b id="os-rep-posts">&hellip;</b></span><span class="os-rcirc-l">WALL POSTS</span></div>
-<div class="os-rcirc-cell"><span class="os-rcirc" style="--ac:#3fb8ff"><b id="os-rep-messages">&hellip;</b></span><span class="os-rcirc-l">MESSAGES</span></div>
-<div class="os-rcirc-cell"><span class="os-rcirc" style="--ac:#2fe89e"><b id="os-rep-invites">&hellip;</b></span><span class="os-rcirc-l">INVITES</span></div>
-<div class="os-rcirc-cell"><span class="os-rcirc" style="--ac:#ffbf3d"><b id="os-rep-people">&hellip;</b></span><span class="os-rcirc-l">PEOPLE</span></div>
-<div class="os-rcirc-cell"><span class="os-rcirc" style="--ac:#ff9a5a"><b id="os-rep-today">&hellip;</b></span><span class="os-rcirc-l">TODAY</span></div>
-<div class="os-rcirc-cell"><span class="os-rcirc" style="--ac:#ff5e6c"><b id="os-rep-week7">&hellip;</b></span><span class="os-rcirc-l">LAST 7 DAYS</span></div>
-<div class="os-rcirc-cell"><span class="os-rcirc" style="--ac:#ffbf3d"><b id="os-rep-busiest">&hellip;</b></span><span class="os-rcirc-l">BUSIEST DAY</span></div>
-</div>
-<p class="os-note" id="os-rep-posts-note">Reading&hellip;</p>
-<p class="os-note" id="os-rep-revenue">No payments connected — no revenue yet.</p>
-</div>
-<div class="ph-card stat-card" style="--ac:#ffbf3d;">
-<h3><span class="os-jewel os-jewel-h" style="--jc:#ffbf3d">◉</span> The mix</h3>
-<div class="os-mix">
-<div class="os-donut-wrap os-litobj" style="--ac:#ffbf3d;"><span class="os-donut-sheen"></span><div class="donut" id="os-rep-donut"></div><div class="os-donut-hole"><span class="donut-center" id="os-rep-total">&hellip;</span><span class="os-donut-cap" id="os-rep-total-cap">TOTAL</span></div></div>
-<div class="os-legend os-legend-bars">
-<div class="os-leg" style="--lc:#d9a521"><span class="os-leg-dot" style="background:#d9a521;color:#d9a521;"></span><span class="os-leg-name">Wall posts</span><b id="os-rep-leg-posts">&hellip;</b><span class="os-leg-bar"><i id="os-rep-bar-posts"></i></span></div>
-<div class="os-leg" style="--lc:#3fb8ff"><span class="os-leg-dot" style="background:#3fb8ff;color:#3fb8ff;"></span><span class="os-leg-name">Messages received</span><b id="os-rep-leg-messages">&hellip;</b><span class="os-leg-bar"><i id="os-rep-bar-messages"></i></span></div>
-<div class="os-leg" style="--lc:#2fe89e"><span class="os-leg-dot" style="background:#2fe89e;color:#2fe89e;"></span><span class="os-leg-name">Invites recorded</span><b id="os-rep-leg-invites">&hellip;</b><span class="os-leg-bar"><i id="os-rep-bar-invites"></i></span></div>
-<div class="os-leg" style="--lc:#ffbf3d"><span class="os-leg-dot" style="background:#ffbf3d;color:#ffbf3d;"></span><span class="os-leg-name">People around you</span><b id="os-rep-leg-people">&hellip;</b><span class="os-leg-bar"><i id="os-rep-bar-people"></i></span></div>
-</div>
-</div>
-</div>
+<!-- REPORTS-RESTORE 2026-12-12 — Shawn's order: The report, The mix and People boards DELETED (unrequested scroll-down sections; born with the page in its original Nov-2026 build, never ordered). The reports view is a slide again: header, the Reports room door, the status line. The trend card lives in the deck's Analytics frame (FIX15) and is untouched; loadReports' fills for the removed boards are null-guarded in the base code. -->
 <div class="ph-card stat-card" style="--ac:#ffbf3d;">
 <h3><span class="os-jewel os-jewel-h" style="--jc:#ffbf3d">📈</span> Your activity trend</h3>
 <div class="os-period" data-period-for="rep" role="group" aria-label="Chart period"><button type="button" class="on" data-period="7" style="--pc:#ffbf3d;">7 days</button><button type="button" data-period="30" style="--pc:#ffbf3d;">30 days</button><button type="button" data-period="0" style="--pc:#ffbf3d;">All</button></div>
@@ -11188,11 +11163,6 @@ document.addEventListener('pointerdown',function(e){
 <i class="os-beam"></i>
 </div>
 <div class="os-daylegend" id="os-rep-daylegend" title="Every day wears its own color"></div><p class="os-note" id="os-rep-week-note">Reading&hellip;</p>
-</div>
-<div class="ph-card" style="--ac:#2fe89e;">
-<h3><span class="os-jewel os-jewel-h" style="--jc:#2fe89e">👥</span> People</h3>
-<div id="os-rep-faces"><div class="os-skel"></div></div>
-<div class="ph-actions"><button class="ph-msg" type="button" data-os-go="people">See everyone</button></div>
 </div>
 <div class="os-status" id="os-rep-status">Computed live.</div>
 </div>
