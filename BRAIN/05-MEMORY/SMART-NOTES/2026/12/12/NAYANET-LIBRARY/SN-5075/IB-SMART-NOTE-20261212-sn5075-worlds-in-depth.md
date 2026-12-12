@@ -50,3 +50,85 @@ The lesson: a world is a whole place, not a label. Enter one and everything — 
 
 ## Where It Stands Today
 **QUEUED BEHIND THIS SECTION'S COMPLETION** — this section made the biggest climb on the board (1.0 to 16/30): the richest spec, its function proven through the chain walk. Its alignment rides Section 15's cure — the raw-glyph kind centres — and its own walk proof beyond the six in-world doors is still owed.
+
+---
+
+## Machine Note
+
+```json
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Worlds in Depth",
+  "description": "Worlds in Depth is the inside of a world: when you enter, everything changes to that world — its cover, its people on the side, its settings, its skills, its about — because a world is a whole place, not a label on the same feed.",
+  "datePublished": "2026-12-12T19:36:17Z",
+  "articleSection": "NayaNET Library",
+  "keywords": "Worlds in Depth, inside a world, world cover people settings skills, whole place worlds",
+  "topics": [
+    "Worlds",
+    "Depth",
+    "Exploring"
+  ],
+  "about": [
+    {
+      "@type": "Thing",
+      "name": "Worlds in Depth"
+    },
+    {
+      "@type": "WebSite",
+      "name": "NayaNET",
+      "url": "https://nayanet.app/"
+    }
+  ],
+  "mentions": [
+    {
+      "@type": "Thing",
+      "name": "Smart Mail"
+    },
+    {
+      "@type": "Thing",
+      "name": "Create a World"
+    },
+    {
+      "@type": "Thing",
+      "name": "Your Worlds"
+    },
+    {
+      "@type": "Thing",
+      "name": "Smart Tabs / The Auto Organizer"
+    },
+    {
+      "@type": "Thing",
+      "name": "The Ecosystem / Smart Feeds"
+    },
+    {
+      "@type": "Thing",
+      "name": "Connections"
+    }
+  ],
+  "author": {
+    "@type": "Organization",
+    "name": "NayaNET",
+    "url": "https://nayanet.app/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "NayaNET",
+    "url": "https://nayanet.app/"
+  },
+  "isPartOf": [
+    {
+      "@type": "CollectionPage",
+      "name": "NayaNET Library",
+      "url": "https://nayanet.app/hub"
+    },
+    {
+      "@type": "WebSite",
+      "name": "NayaNET",
+      "url": "https://nayanet.app/"
+    }
+  ],
+  "url": "https://nayanet.app/hub#/smart-notes/ibsmartnote20261212sn5075worldsindepth",
+  "sameAs": "https://github.com/SoulSchoolAcademy/NayaPOWER/blob/main/BRAIN/05-MEMORY/SMART-NOTES/2026/12/12/NAYANET-LIBRARY/SN-5075/IB-SMART-NOTE-20261212-sn5075-worlds-in-depth.md"
+}
+```
