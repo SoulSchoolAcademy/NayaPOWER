@@ -38380,4 +38380,170 @@ body > #f42-pills-lane #os-ld-timepills button{
 })();
 </script>
 
+
+<!-- ═══════════════════════════════════════════════════════════════
+   LB25 — THE RENDERED-WALK CURE ROUND (2026-12-12)
+   The captain's independent rendered walk of the live v2 build
+   (real browser, 1920px) proved the data end-to-end and found
+   five presentation defects. This seam cures exactly those five;
+   it is a pure insertion after LB24 — the FIX37 engine, LB21,
+   LB22, LB23 and LB24 stay byte-untouched.
+
+   1 · FULL PAGE MEANS FULL PAGE. LB24 capped the panel at
+       920px and centred it in a flex sense the block overlay
+       never had — the panel stood at the LEFT, ~47% of a wide
+       screen, the close × fixed to the screen's far corner.
+       Now the panel fills the viewport (width 100%, height
+       100%), and the × is seated on the view itself (absolute,
+       the panel's own top-right corner). At 390px it remains
+       exactly full.
+   2 · THE CATEGORY ROW. The subjects row showed a scrollbar
+       (scrollbar-width:thin) and, inside the 920px panel, the
+       Comments tab was cut and Shares stood off the edge. The
+       scrollbar is now hidden in both engines (the Smart Tabs
+       manner — the row still swipes/drifts), and at full-page
+       width all ten tabs stand inside the view at desktop.
+   3 · ONE EVERYONE. FIX37's place row rendered a lone small
+       "Everyone" chip under the cuts row, duplicating the cuts
+       row's Everyone state. The chip leaves the visible face;
+       it STAYS in the DOM because LB23's search-clear restore
+       clicks chips (Everyone is its last resort). The row
+       itself hides when no real place chip stands in it. The
+       way back from a place: clicking the place chip you are
+       standing on again returns to Everyone, through the
+       board's own chip (JS below).
+   4 · SAVE IN THE BOTTOM SEAT. The board becomes the Viewer's
+       column: a fixed head (stamp · headline · subheadline ·
+       search), ONE scroll region (the body: your scores · cuts
+       · places · subjects · the list · the fine print), and
+       Save alone in the bottom seat below the region (JS moves
+       it out of the body to stand as the card's last child; its
+       FIX37 handler is bound to the element and survives the
+       move). Nothing is positioned over the list, so no row can
+       be covered at any scroll position, in any browser.
+   5 · ONE CLICKS TRUTH, NAMED. Your Scores' Clicks (6,020)
+       sums EVERY smart_link_daily_stats row for the citizen —
+       the nine plan pages (power/pro/max × monthly/quarterly/
+       yearly, 4,082) included. The Dashboard's Smart Links
+       total (1,938) is the same store minus those nine plan
+       links: the page's own designed filter (its funnel sums
+       "found" BEFORE the PayPal-9 filter; the board total is
+       the filtered sum of the links the citizen shares).
+       6,020 − 4,082 = 1,938, proven against the store this
+       round. Neither number changes; the leaderboard now NAMES
+       its universe — the tile reads "Clicks · all links /
+       N clicks · every link", and a note beside the board's
+       fine print says why the two numbers differ.
+   ═══════════════════════════════════════════════════════════════ -->
+<style id="lb25-css">
+/* — 1 · the view fills the viewport; the × sits on the view — */
+#fix19-lb-overlay{overflow:hidden;}
+#fix19-lb-overlay .fix19-lb-panel{width:100%;max-width:none;height:100%;min-height:0;
+  display:flex;flex-direction:column;padding:20px 22px 14px;}
+#fix19-lb-close{position:absolute;top:14px;right:16px;z-index:60;}
+/* — 4 · the card is the view's column: fixed head, one scroll
+       region, Save in the bottom seat — */
+#os-lb-card{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;}
+.lb24-stamp,#os-lb-card h3,#os-lb-card>p.os-note,#os-lb-card>.os-fieldwrap{flex:none;}
+#os-lb-card>.os-fieldwrap{margin:0 0 14px;}
+#os-lb-body{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;
+  scrollbar-width:thin;-webkit-overflow-scrolling:touch;}
+#os-lb-card #os-lb-list{max-height:none;overflow:visible;}
+#os-lb-body>.ph-actions:empty{display:none;}
+#os-lb-save{flex:none;margin:12px auto 2px;}
+/* — 2 · the subjects row: no visible scrollbar, both engines — */
+#lb22-subjects{scrollbar-width:none;-ms-overflow-style:none;}
+#lb22-subjects::-webkit-scrollbar{display:none;width:0;height:0;}
+/* — 3 · one Everyone: the place row's chip leaves the face
+       (it stays in the DOM for LB23's restore clicks) — */
+#os-lb-chips .os-lb-chip[data-slice="Everyone"]{display:none;}
+#os-lb-chips:not(:has(.os-lb-chip:not([data-slice="Everyone"]))){display:none;}
+/* — 5 · the note that names the two clicks universes — */
+.lb25-clicks-note{font-size:17px;line-height:1.5;color:#fff;margin:10px 0 0;}
+@media (max-width:560px){
+  #fix19-lb-overlay .fix19-lb-panel{padding:16px 12px 10px;}
+}
+</style>
+<script id="lb25-js">
+(function(){
+  'use strict';
+  var card=document.getElementById('os-lb-card');
+  var body=document.getElementById('os-lb-body');
+  if(!card||!body) return;
+  /* 4a · Save takes the bottom seat — a direct child of the
+     card, after the scroll region. Its FIX37 click handler is
+     bound to the element itself, so the move keeps it live. */
+  var save=document.getElementById('os-lb-save');
+  if(save && save.parentNode!==card){
+    body.parentNode.insertBefore(save, body.nextSibling);
+  }
+  /* 4b · the search stands in the fixed head, before the region.
+     (LB24 seated Your Scores after the search's wrapper inside
+     the body; the wrapper's move leaves that seat standing —
+     the scores board opens the region, the search stays up.) */
+  var q=document.getElementById('os-lb-q');
+  var wrap=q&&q.parentNode;
+  if(wrap && wrap.parentNode===body && (' '+wrap.className+' ').indexOf(' os-fieldwrap ')>=0){
+    body.parentNode.insertBefore(wrap, body);
+  }
+  /* 3 · the way back from a place: clicking the place chip you
+     are standing on again returns to Everyone — through the
+     board's own (face-hidden) Everyone chip, the same click
+     LB23's restore uses. A pointerdown snapshot (capture) reads
+     the chip's state before FIX37's own handler re-renders it;
+     programmatic chip clicks (LB23's) carry no pointerdown and
+     never trigger this. */
+  var chips=document.getElementById('os-lb-chips');
+  if(chips){
+    var wasOn=null;
+    chips.addEventListener('pointerdown',function(e){
+      var b=e.target&&e.target.closest?e.target.closest('.os-lb-chip'):null;
+      wasOn=(b&&b.classList.contains('is-on')&&b.getAttribute('data-slice')!=='Everyone')
+        ? b.getAttribute('data-slice') : null;
+    },true);
+    chips.addEventListener('click',function(){
+      if(!wasOn) return;
+      var slice=wasOn; wasOn=null;
+      setTimeout(function(){
+        var on=chips.querySelector('.os-lb-chip.is-on');
+        if(on&&on.getAttribute('data-slice')===slice){
+          var ev=chips.querySelector('.os-lb-chip[data-slice="Everyone"]');
+          if(ev) ev.click();
+        }
+      },0);
+    });
+  }
+  /* 5 · Your Scores names its clicks universe. LB24 re-renders
+     the board's HTML on each read, so the relabel rides a
+     MutationObserver and is idempotent (once the label names
+     the universe, it no longer matches and is left alone). */
+  var you=document.getElementById('lb24-you');
+  if(you){
+    var fixClicks=function(){
+      var cats=you.querySelectorAll('.lb24-you-cat');
+      for(var i=0;i<cats.length;i++){
+        var lab=cats[i].querySelector('.lb24-you-lab');
+        var cnt=cats[i].querySelector('.lb24-you-count');
+        if(lab&&lab.textContent.trim()==='Clicks'){
+          lab.textContent='Clicks · all links';
+          if(cnt) cnt.textContent=cnt.textContent.replace(/clicks?\s*$/,'$& · every link');
+        }
+      }
+    };
+    new MutationObserver(fixClicks).observe(you,{childList:true,subtree:true});
+    fixClicks();
+  }
+  /* 5b · the note that names the difference, seated with the
+     board's own fine print at the end of the scroll region. */
+  var fine=document.getElementById('os-lb-fine');
+  if(fine && !document.getElementById('lb25-clicks-note')){
+    var note=document.createElement('p');
+    note.className='lb25-clicks-note';
+    note.id='lb25-clicks-note';
+    note.textContent='Clicks on this board count every link in the store, the nine plan pages included. The Smart Links total on your Dashboard leaves the plan pages out — it counts the links you share — so the two click numbers differ, and both are true of the set each one names.';
+    fine.parentNode.insertBefore(note, fine.nextSibling);
+  }
+})();
+</script>
+
 </body></body></html>
