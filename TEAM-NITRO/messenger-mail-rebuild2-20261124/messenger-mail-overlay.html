@@ -17367,6 +17367,9 @@ body .main-show .hero.hero-folded ~ .lens-tabs{top:0!important}
 #btn-lists{display:none!important}
 /* the "Draft autosaved" line — named in his removal screenshot, out */
 #mailAutosaveNote{display:none!important}
+/* one Save in the DM composer: the kit's own Save pill (eight-choice menu,
+   five choices never ruled) steps aside for the ruled Save (#smt-save) */
+#composer .f19b-dm-save{display:none!important}
 .smt-retired{display:none!important}
 
 /* ── the stack: chrome row · search · lens · smart tabs · organizer ── */
@@ -17801,6 +17804,9 @@ function adoptOrg(){
 function wireLens(){
   var tabs = $all('#smt-bar .lens-tab'); if(!tabs.length) return;
   function setActive(btn){ tabs.forEach(function(t){ t.classList.toggle('active', t===btn); }); }
+  /* exactly one lens lit: the harvested row arrives with the Hub's own
+     active mark on WISDOM FEED — clear all, then light the landing face */
+  tabs.forEach(function(t){ t.classList.remove('active'); });
   tabs.forEach(function(t){
     var tx=(t.textContent||'').toUpperCase();
     if(/PERSONAL/.test(tx)) t.classList.add('active');
@@ -17981,7 +17987,7 @@ function loadLivePeople(){
       var byA={}; (reg||[]).forEach(function(r){ byA[r.alias]=r; });
       var live = aliases.map(function(a){
         var r = byA[a] || {};
-        var p = { alias:a, nut: 'Connected with you on NayaNET', pct:null, live:true, name: r.name || '' };
+        var p = { alias:a, nut: 'Connected with you on NayaNET — a real conversation from your people feed', pct:null, live:true, name: r.name || '' };
         regPerson(p); return p;
       }).filter(function(p){ return !(window.PC_RAIL_SEED||[]).some(function(s){ return s.alias===p.alias; }); });
       window.PC_RAIL_LIVE = live;
@@ -18321,6 +18327,10 @@ function sweepInvented(){
   $all('#composer button, #composer [role="button"]').forEach(function(b){
     var tx = (b.textContent||'').trim();
     if(tx === 'Add Smart Block' || /^numbered rows$/i.test(tx)){ b.style.display = 'none'; b.setAttribute('data-smt-deleted','1'); }
+    /* one Save in the composer: the kit's own Save pill (its menu carries
+       eight choices, five of them never ruled) steps aside — the ruled
+       Save with exactly the three choices stands (#smt-save) */
+    if(b.id !== 'smt-save' && /^Save\s*[▾▼]?$/.test(tx)){ b.style.display = 'none'; b.setAttribute('data-smt-deleted','1'); }
   });
 }
 
