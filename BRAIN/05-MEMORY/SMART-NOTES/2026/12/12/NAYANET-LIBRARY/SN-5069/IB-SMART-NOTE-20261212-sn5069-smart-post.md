@@ -50,3 +50,81 @@ The lesson: in a network run on earned standing, being heard is built, not begge
 
 ## Where It Stands Today
 **QUEUED BEHIND THIS SECTION'S COMPLETION** — by the settled sequence, Smart Post clones the finished Mail composer; its send-chain design is filed and its readiness work done, but the build rides behind Section 5's completion, and points-weighted ranking is not built yet on the live feed. The note documents a working thing when post → feed, ranked by earned points, is proven live.
+
+---
+
+## Machine Note
+
+```json
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Smart Post",
+  "description": "Smart Post is the network's one way of posting: tap Add, choose which feed — Personal, Business, your World, or the Hub — and write in the official post board, the same rich composer as everywhere else. Points are law here: the more a citizen has earned, the more their post weighs in the feeds.",
+  "datePublished": "2026-12-12T19:35:32Z",
+  "articleSection": "NayaNET Library",
+  "keywords": "Smart Post, posting to feeds, official post board, points weight, Personal Business World Hub feeds",
+  "topics": [
+    "Smart Post",
+    "Publishing",
+    "Sharing"
+  ],
+  "about": [
+    {
+      "@type": "Thing",
+      "name": "Smart Post"
+    },
+    {
+      "@type": "WebSite",
+      "name": "NayaNET",
+      "url": "https://nayanet.app/"
+    }
+  ],
+  "mentions": [
+    {
+      "@type": "Thing",
+      "name": "Smart Mail"
+    },
+    {
+      "@type": "Thing",
+      "name": "Create a Note"
+    },
+    {
+      "@type": "Thing",
+      "name": "Smart Tabs / The Auto Organizer"
+    },
+    {
+      "@type": "Thing",
+      "name": "The Ecosystem / Smart Feeds"
+    },
+    {
+      "@type": "Thing",
+      "name": "The Dashboard: Points and Stats"
+    }
+  ],
+  "author": {
+    "@type": "Organization",
+    "name": "NayaNET",
+    "url": "https://nayanet.app/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "NayaNET",
+    "url": "https://nayanet.app/"
+  },
+  "isPartOf": [
+    {
+      "@type": "CollectionPage",
+      "name": "NayaNET Library",
+      "url": "https://nayanet.app/hub"
+    },
+    {
+      "@type": "WebSite",
+      "name": "NayaNET",
+      "url": "https://nayanet.app/"
+    }
+  ],
+  "url": "https://nayanet.app/hub#/smart-notes/ibsmartnote20261212sn5069smartpost",
+  "sameAs": "https://github.com/SoulSchoolAcademy/NayaPOWER/blob/main/BRAIN/05-MEMORY/SMART-NOTES/2026/12/12/NAYANET-LIBRARY/SN-5069/IB-SMART-NOTE-20261212-sn5069-smart-post.md"
+}
+```
