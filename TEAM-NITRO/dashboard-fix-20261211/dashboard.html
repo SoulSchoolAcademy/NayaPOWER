@@ -38081,6 +38081,12 @@ body > #f42-pills-lane #os-ld-timepills button{
    honest-empty Likes/Comments/Shares), LB23 (search-clear cure),
    the save flow, the Leaderboard button, TOTAL SCORE.
    Appended AFTER lb23; nothing else in the file moves.
+   V2 CURE (same day, independent checker FAIL 2f): the Your Scores
+   board anchored to a search-form id this page does not have and
+   never entered the DOM — re-anchored to the search input's own
+   wrapper with verified fallbacks; the subject-tab selector now
+   names LB22's real class (.lb22-subj); the stamp takes the law's
+   short day and clears the X seat so no tile can clip under it.
    ═══════════════════════════════════════════════════════════════ -->
 <style id="lb24-css">
 /* — the full-page Viewer form: carbon fiber ground — */
@@ -38096,7 +38102,7 @@ body > #f42-pills-lane #os-ld-timepills button{
 #os-lb-card::before{display:none;}
 #os-lb-card h3 .os-jewel{--jc:#d4a017!important;}
 /* — seat 1: the stamp — */
-.lb24-stamp{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:2px 0 12px;}
+.lb24-stamp{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:2px 0 12px;padding-right:54px;}
 .lb24-jewel{width:14px;height:14px;border-radius:50%;flex:0 0 auto;
   background:var(--lb24-day,#3f51b5);
   box-shadow:0 0 10px var(--lb24-day,#3f51b5),0 0 22px var(--lb24-day,#3f51b5);
@@ -38115,7 +38121,7 @@ body > #f42-pills-lane #os-ld-timepills button{
 /* — seat 3: the subheadline (the board's own intro, at law size) — */
 #os-lb-card>p.os-note{font-size:19px;line-height:1.45;color:#fff;margin:0 0 16px;max-width:64ch;}
 /* — seat 4: search at the top of the block — */
-#os-lb-search{display:block;margin:0 0 14px;}
+#os-lb-body .os-fieldwrap{margin:0 0 14px;}
 #os-lb-q{width:100%;box-sizing:border-box;padding:13px 18px;font-size:17px;}
 /* — seat 5: your scores — */
 .lb24-you{border:1px solid rgba(212,160,23,.55);border-radius:20px;
@@ -38140,7 +38146,7 @@ body > #f42-pills-lane #os-ld-timepills button{
 #os-lb-cuts .os-lb-cut{flex:1 1 0;justify-content:center;white-space:nowrap;padding:10px 2px;}
 #lb22-subjects{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;
   padding:12px 2px 14px;margin:0 0 6px;scrollbar-width:thin;}
-#lb22-subjects .os-lb-sub{flex:0 0 auto;}
+#lb22-subjects .lb22-subj{flex:0 0 auto;}
 /* — the list scrolls inside the board, at the viewport's height — */
 #os-lb-list{max-height:58dvh;border-radius:16px;}
 /* — the podium — */
@@ -38167,6 +38173,11 @@ body > #f42-pills-lane #os-ld-timepills button{
   .lb24-podium{gap:6px;}
   .lb24-seat .os-lb-row{padding:10px 3px 8px;}
   #fix19-lb-overlay .fix19-lb-panel{padding:16px 12px 40px;}
+  .lb24-stamp{gap:8px;}
+  .lb24-stamp .os-mini-tile{width:18px;}
+  .lb24-stamp .os-mini-tile .rd{height:20px;line-height:20px;font-size:17px;}
+  .lb24-day{font-size:15px;letter-spacing:.1em;}
+  .lb24-time{font-size:15px;}
 }
 </style>
 <script id="lb24-js">
@@ -38196,7 +38207,7 @@ body > #f42-pills-lane #os-ld-timepills button{
   }
   /* ── seat 1: the stamp ── */
   var DAYC=['#8e24aa','#c2410c','#d4a017','#0f52ba','#07925f','#c62828','#3f51b5']; /* laws §3.3, Sun..Sat */
-  var DAYN=['SUNDAY','MONDAY','TUESDAY','WEDNESDAY','THURSDAY','FRIDAY','SATURDAY'];
+  var DAYN=['SUN','MON','TUE','WED','THU','FRI','SAT']; /* the law's own short day (laws §2.5) */
   var stamp=document.createElement('div');
   stamp.className='lb24-stamp';
   stamp.setAttribute('aria-label','Today on the board');
@@ -38229,8 +38240,16 @@ body > #f42-pills-lane #os-ld-timepills button{
   you.id='lb24-you';
   you.innerHTML='<div class="lb24-you-head"><span class="os-jewel" style="--jc:#d4a017" aria-hidden="true">★</span> Your scores</div>'
     +'<div class="lb24-you-note">Reading your scores from the shared store…</div>';
-  var form=document.getElementById('os-lb-search');
-  if(form && form.parentNode) form.parentNode.insertBefore(you,form.nextSibling);
+  /* seated after the search seat — the input's own wrapper
+     (.os-fieldwrap; this page has no search form element — the v1
+     seam anchored to a form id that does not exist and the board
+     never entered the DOM: checker FAIL 2f, cured here with
+     fallbacks that are all verified elements of this page). */
+  var qEl=document.getElementById('os-lb-q');
+  var anchor=(qEl&&qEl.parentNode)||null;
+  if(anchor&&anchor.parentNode){ anchor.parentNode.insertBefore(you,anchor.nextSibling); }
+  else if(list.parentNode){ list.parentNode.insertBefore(you,list); }
+  else { card.appendChild(you); }
   function api(path){
     return fetch(SB+path,{headers:{'apikey':SK,'Authorization':'Bearer '+SK,'Accept':'application/json'}})
       .then(function(r){ if(!r.ok) throw new Error('store '+r.status); return r.json(); });
