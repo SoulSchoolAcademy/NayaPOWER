@@ -14,7 +14,7 @@ SN-5069 · SYSTEM / NayaNET Library
 A post is how you speak to the room. In this network, speaking is done properly: one way to post, the same everywhere, and what you say carries the weight your points have earned.
 
 ## In a Nutshell
-Smart Post is the network's one way of posting: tap Add, choose which feed — Personal, Business, your World, or the Hub — and write in the official post board, the same rich composer as everywhere else. Points are law here: the more a citizen has earned, the more their post weighs in the feeds.
+Smart Post is the network's one way of posting: tap Add, choose which feed — Personal, Business, your World, or the Hub — and write in the official post board, the same rich composer as everywhere else. Points are law here: the more a citizen has earned, the more their post weighs in the feeds. A post is how you speak to the room.
 
 ## What It's Not
 It is not a different flow on every page, and it never posts to Smart Notes by accident. Add means make a post — the same sentence, the same steps, on every surface in the network.
