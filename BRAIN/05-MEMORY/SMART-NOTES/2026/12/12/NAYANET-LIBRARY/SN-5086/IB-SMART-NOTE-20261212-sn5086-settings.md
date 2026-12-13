@@ -14,7 +14,7 @@ SN-5086 · SYSTEM / NayaNET Library
 Your house, your rules. Smart Settings is where the citizen governs their own place in the network — what is private, what is public, how they are known — and those choices are kept the way promises are kept.
 
 ## In a Nutshell
-Smart Settings is the citizen's control room: their information, their preferences, and — at its heart — their privacy. Privacy here is per page, in plain rectangular choices: every page of a citizen's life can be private or public, as they decide, and what they save stays locked in their own Smart Vault.
+Smart Settings is the citizen's control room: their information, their preferences, and — at its heart — their privacy. Privacy here is per page, in plain rectangular choices: every page of a citizen's life can be private or public, as they decide, and what they save stays locked in their own Smart Vault. Smart Settings is where the citizen governs their own place in the network — what is private, what is public, how they are known — and those choices are kept the way promises are kept.
 
 ## What It's Not
 It is not a maze of toggles designed to exhaust you into surrender, and privacy is never a premium feature or a buried default. The citizen's choices are the settings; the system merely keeps them faithfully.
