@@ -4,7 +4,7 @@
 **Kinds:** Library, Portal
 **Official live home:** https://nayanet.app/
 
-## The Human Note
+## Human Note
 This note teaches two things together, because they are one thing seen from two sides. The first is our Portal: NayaNET's own entrance, the beautiful front door of this whole network — the original. The second is the Smart Portal: the same entrance, given to every citizen as a template, so you can access it and build your own — your own portal pay page into your memberships, clubs, courses, lessons, and products. Ours is the living example. The Smart Portal is yours to build.
 
 ## In a Nutshell
@@ -13,13 +13,13 @@ The Naya Portal is NayaNET's own entrance — the beautiful front door of this n
 ## What It's Not
 It is not only NayaNET's front door — that was the thin teaching, and it is retired: the main Portal is one instance of the template, not the whole definition. A Smart Portal is not a page you must design and build from scratch, and it is not a cold, plain login box. It is a high-level, high-converting, beautiful entrance — ours proves it at the front of this network, and yours inherits it whole.
 
-## For a Child
+## Child Note
 Imagine the gate of a castle — big, beautiful, and easy to walk through. That gate is our Portal, the way into the whole kingdom. Now imagine every shopkeeper in the kingdom gets the same fine gate for their own shop, painted in their own colours, with their own picture on it. That is a Smart Portal: walk up, pay if the shop asks, step through, and you are inside.
 
-## For a Grandma
+## Grandma Note
 You know a good front door when you see one: warm light, a clear step, and no fumbling for the key. Our Portal is that door for the whole network — you came through it yourself. And here is the kind part: you do not have to build a door like it for your own club or course. It is given to you, ready-made — you put your name on it, choose your picture for behind it, and your people walk in the same easy way.
 
-## Ultimately, What It Means
+## What It Means
 An entrance is where trust begins, and NayaNET made its entrance so well that it became a gift: one door, designed once to the highest standard, standing at the front of the network as the original — and handed to every citizen as the Smart Portal, so nobody ever has to recreate it. Ours is the living example you can walk through today; yours is the same door, in your brand, in front of your own area. Learn this note and you can do both: access our Portal, and build your own.
 
 ## Why It Matters
@@ -28,7 +28,7 @@ Every membership site in the world needs a login entrance, and most people have 
 ## How It Connects
 Our Portal stands at nayanet.app, receiving the Welcome (Level 1) and opening onto the whole network. The Smart Portal is the same door in a citizen's hands — and Smart Clubs (Level 25) are Smart Portals: the place where your commerce and your community meet behind one door. A universal series of portal backgrounds is being made for these doors — the carbon fiber family raised to a high-tech mastery entrance, your own image behind it, the marble at the bottom kept — so a Smart Portal can fit any topic in the world and still be unmistakably yours. And if you want an affiliate program on your portal, it hooks into our Ambassador system, tracked through the Ambassador dashboard — a hookup available only to Naya Max citizens.
 
-## How to Apply / How to Use
+## How to Apply
 To access ours: come to nayanet.app, give your name, and walk in — you are standing in the original. To build yours: take the Smart Portal template, put your brand on it and your own background image behind it, set your area free or paid, and place it in front of your membership, club, course, lesson, or product. When a visitor arrives, they pay if it is paid, they log in, and they are in that area — the same easy steps you took at ours. And here is what makes this door a funnel with one step: creating a portal IS your email capture. The visitor puts in their email to pay — or to enter free — so the whole funnel collapses to one step: door, email, member. Straight in, boom, now they're a member. No separate landing page, no opt-in page, no checkout chain — free memberships given away or products behind the paywall, it is the same door.
 
 ## What's In It For You
