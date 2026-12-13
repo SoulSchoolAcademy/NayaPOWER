@@ -11,25 +11,25 @@ SN-5062 · SYSTEM / NayaNET Library
 **Official live home:** inside the Hub — https://nayanet.app/hub
 
 ## Human Note
-Every feed in the network wears a face. Smart Covers are how that face is chosen — by the citizen, from real choices, presented like the cover of a book you would be proud to hand someone.
+Every feed in the network wears a face. Smart Covers are how that face is chosen — by the citizen, from real choices, presented like the cover of a book you would be proud to hand someone. And the cover itself is alive: it tunes into your weather and your time of day, and it carries you through your country.
 
 ## In a Nutshell
-A Smart Cover is the living cover at the head of a citizen's hub: a journey through their country and their places, in film. It breathes with their day — morning feels like morning, and if it is snowing where they are, their cover snows. Smart Covers are how that face is chosen — by the citizen, from real choices, presented like the cover of a book you would be proud to hand someone.
+A Smart Cover is an active, live, living cover that's intelligent — the living cover at the head of your hub, tuned to you. It tunes into your weather — it shows the weather exactly where you're at, on your cover — and it tunes into your time of day, day and night. And it gives you a countrywide presentation of your country: an animated journey through your real country, showing its most beautiful places.
 
 ## What It's Not
-It is not a banner ad, and it is not a static photo stretched into place. A cover that cannot change, speak, or carry the citizen's own media is just wallpaper — and wallpaper is exactly what this system refuses to ship.
+It is not a banner ad, and it is not a static photo stretched into place. It is not a picture that sits still while your day changes around it. A cover that cannot change, speak, or carry the citizen's own media is just wallpaper — and wallpaper is exactly what this system refuses to ship.
 
 ## Child Note
-It is the cover of your own book — except this cover moves. It is a film journey through your country: morning when it is morning where you are, snowing when it snows. You pick the journey that makes people say "I want to open that one!"
+It is the cover of your own book — except this cover is alive. It knows your weather: if it is snowing where you are, your cover snows. It knows your time: morning looks like morning, and night looks like night. And it takes you on a trip through your whole country, showing you its most beautiful places. You pick the journey that makes people say "I want to open that one!"
 
 ## Grandma Note
-A home tells you about its people before a word is spoken — the garden, the door, the curtains. The cover is that first impression, kept tidy and chosen with pride.
+A home tells you about its people before a word is spoken — the garden, the door, the curtains. The cover is that first impression, kept tidy and chosen with pride — and it dresses for the day, the way a good host reads the sky before opening the door: it wears your weather and your hour.
 
 ## What It Means
-Smart Covers are the network's respect for first impressions, made into a system: every citizen's place announces itself alive — a real place, in its real weather, at the real time of day — in the same elegant frame, without anyone needing to be a designer.
+Smart Covers are the network's respect for first impressions, made into a system: a cover that tunes into your weather — the weather exactly where you're at — and into your time of day, day and night, while it carries you on an animated journey through your real country and its most beautiful places. An active, live, living cover that's intelligent — every citizen's place announces itself alive, in the same elegant frame, without anyone needing to be a designer.
 
 ## Why It Matters
-People judge a place in the first glance. When every cover in the network is beautiful and personal, the whole network feels like a kingdom of cared-for homes instead of a wall of identical boxes.
+People judge a place in the first glance. When every cover in the network is beautiful, personal, and alive — wearing the citizen's own weather and hour, travelling their own country — the whole network feels like a kingdom of cared-for homes instead of a wall of identical boxes.
 
 ## How It Connects
 Covers live at the head of the Hub (Section 20) and every hub a citizen owns; they are built from Smart Blocks (Section 10) and the Smart Button family, and they are the first thing Connections (Section 21) and visitors see of a citizen.
@@ -38,18 +38,18 @@ Covers live at the head of the Hub (Section 20) and every hub a citizen owns; th
 Your cover is already alive when you arrive. Change it with the small tool on the cover when you want a new journey, and set your links once behind the plus — from then on they live there, one tap away.
 
 ## What's In It For You
-Your place looks like yours — instantly, beautifully, and without design skill. And every place you visit greets you with the same care.
+Your cover shows your weather — the weather exactly where you're at, on your cover — and your time of day, day and night. Your country's most beautiful places journey across the head of your hub, so your place looks like yours: instantly, beautifully, and without design skill. And every place you visit greets you with the same care.
 
 ## Naya Note
 
-We seat beauty without asking the citizen to be a designer. The cover choices are real, the seating is the system's work, and the citizen's only job is to pick the one that feels like them.
+We seat beauty without asking the citizen to be a designer. The cover choices are real, the seating is the system's work, and the citizen's only job is to pick the one that feels like them. The tuning — the weather, the hour, the journey — is the system's work too: the cover stays alive on its own.
 
 ## The Learning
 
-The lesson: your place can look like yours in one choice. Pick the cover that feels like you; the system seats it, beautifully, for you.
+The lesson: your place can look like yours in one choice — and it stays alive by itself, wearing your weather and your hour. Pick the cover that feels like you; the system seats it, beautifully, for you.
 
 ## Where It Stands Today
-**THE CANADA COVER IS LIVE ON THE HUB** — the living journey stands at the head of the served Hub, its pieces proven at a citizen's own seat: the placeholder cure, the volume and corner tools, and the city weather plaque that names where the citizen lives. The United States journey, "Winter in America," stands in the live cover service, checker-passed. The longer Canada Grand Tour — 22 stops, coast to coast — is built and checker-passed but STAGED: it takes its seat after Shawn sees it, his eye the final gate. The one-cover-a-day job continues on its daily cadence.
+**THE ULTIMATE CANADA COVER IS LIVE ON THE HUB** — the Canada journey raised to the ultimate and seated on the live Hub cover on 2026-12-13: 29 stops, one continuous coast-to-coast-to-coast journey of 2 minutes 42 seconds, every stop badged by name, and the served tour proven byte-for-byte the ultimate build in an independent re-verification the same day. The United States journey, "Winter in America," the Mexico journey, and the United Kingdom's winter journey stand in the live cover service, each checker-passed. The one-cover-a-day job continues down the queue — France next — one country a day until Christmas. Named honestly: 17 of Canada's 29 stops are still-minutes; living takes for them are the growth path.
 
 ## Machine Note
 
@@ -58,10 +58,10 @@ The lesson: your place can look like yours in one choice. Pick the cover that fe
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": "Smart Covers",
-  "description": "A Smart Cover is the living cover at the head of a citizen's hub: a journey through their country and their places, in film. It breathes with their day — morning feels like morning, and if it is snowing where they are, their cover snows.",
+  "description": "A Smart Cover is an active, live, living cover that's intelligent — the living cover at the head of your hub, tuned to you. It tunes into your weather — it shows the weather exactly where you're at, on your cover — and it tunes into your time of day, day and night. And it gives you a countrywide presentation of your country: an animated journey through your real country, showing its most beautiful places.",
   "datePublished": "2026-12-12T19:43:00Z",
   "articleSection": "NayaNET Library",
-  "keywords": "Smart Covers, living cover, journey film, time of day, weather, Hub cover, country journey",
+  "keywords": "Smart Covers, living cover, intelligent cover, your weather, your time of day, day and night, animated journey, country journey, most beautiful places, Hub cover",
   "author": {
     "@type": "Organization",
     "name": "NayaNET",
@@ -81,7 +81,9 @@ The lesson: your place can look like yours in one choice. Pick the cover that fe
   "topics": [
     "Smart Covers",
     "Hub Cover",
-    "Journeys"
+    "Journeys",
+    "Weather",
+    "Time of Day"
   ],
   "about": [
     {
@@ -90,15 +92,19 @@ The lesson: your place can look like yours in one choice. Pick the cover that fe
     },
     {
       "@type": "Thing",
-      "name": "country journey film"
+      "name": "the weather exactly where you are"
     },
     {
       "@type": "Thing",
-      "name": "weather"
+      "name": "your time of day, day and night"
     },
     {
       "@type": "Thing",
-      "name": "time of day"
+      "name": "animated journey through your country"
+    },
+    {
+      "@type": "Thing",
+      "name": "your country's most beautiful places"
     },
     {
       "@type": "Thing",
@@ -130,9 +136,9 @@ The lesson: your place can look like yours in one choice. Pick the cover that fe
 }
 ```
 
-**Entities:** cover · country journey film · weather · time of day · points tile · the links plus.
+**Entities:** cover · your weather · your time of day · animated country journey · most beautiful places.
 
-**Keywords:** smart covers · living cover · journey · weather · morning and evening.
+**Keywords:** smart covers · living cover · intelligent cover · your weather · day and night · journey.
 
 **Connects to:** §20 The Ecosystem / Smart Feeds · §24 The Dashboard · §3 About · §28 Settings.
 
