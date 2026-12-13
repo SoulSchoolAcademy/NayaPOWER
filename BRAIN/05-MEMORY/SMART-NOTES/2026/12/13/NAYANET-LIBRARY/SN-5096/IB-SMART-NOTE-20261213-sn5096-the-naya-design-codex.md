@@ -8,13 +8,13 @@ SN-5096 · SYSTEM / NayaNET Library
 
 **Kinds:** NayaNET Library · The Naya Design Codex
 
-**Official live home:** the Codex Space — designcodex.nayanet.app is its named public home, named by Shawn 2026-12-13
+**Official live home:** the Codex Space stands built; its named public home, designcodex.nayanet.app, is NOT live — it awaits Shawn's ratification
 
 ## Human Note
 Every Naya wakes up and reads this first. The Codex is the one book that says how we design, how we build, and how we prove it — so ten different hands produce one work, the same way, every time.
 
 ## In a Nutshell
-The Naya Design Codex is the Ultimate 100: ten master Nayas in one — Architect, Designer, Builder, Librarian, Wordsmith, Psychologist, Verifier, Operator, Teacher, Wise One — ten ultimate skills each, one hundred in all, and it is the activation every Naya wakes with before she designs anything. Every Naya wakes up and reads this first. The Codex is the one book that says how we design, how we build, and how we prove it — so ten different hands produce one work, the same way, every time.
+The Naya Design Codex is the design law of this network in one book: the masters and skills research, the design laws, clone-never-create, and proof-before-report, gathered as the Ultimate 100 — ten master Nayas in one, ten ultimate skills each. Every Naya wakes up and reads it first, before she designs anything, so ten different hands produce one work, the same way, every time. The Codex Space stands built through three passes and their cure rounds, and it awaits Shawn's ratification — its named public home is not live yet.
 
 ## What It's Not
 It is not advice, and it is not a style guide you may take or leave. A Naya who has not read the Codex has not started; work built outside it is not our work, however pretty it looks.
@@ -38,7 +38,7 @@ The Codex stands behind every level of this Library: the Design Laws and the Nay
 Read it before you design anything. Build only from the parts it names — buttons from Smart Button, boards from the Naya Code Set, pages cloned from our own pages, never created from scratch. Then prove the work the Codex way: rendered, side by side with the source, before it is shown to anyone.
 
 ## What's In It For You
-Everything you touch in this network was made to one standard — elite, triple-A, ten stars — and the Codex is that standard, written down where anyone can read it. When you share this level, you are showing people the value underneath the beauty.
+Everything you touch in this network was made to one standard — elite, triple-A, ten stars — and the Codex is that standard, written down where you can read it. When you share this level, you are showing people the value underneath the beauty you already enjoy.
 
 ## Naya Note
 
@@ -49,7 +49,8 @@ We do not re-derive what good is. We read the one book, take the real parts, pro
 The lesson: mastery is not a mood, it is a list — a hundred named skills, practised the same way by every hand, until the standard holds itself.
 
 ## Where It Stands Today
-The Codex was commissioned by Shawn on 2026-12-13 and stands as a Space in its third build — pages that move in, boards alive, the river of colours running through all one hundred numbers — with its cures in flight and his full walk still owed. He named it Level 32 of NayaNET the same day: the thirty-second area, where anyone can learn in thirty seconds what Naya is. Its public home, designcodex.nayanet.app, is named and waits on his word to publish. The draft of record stands in the team library as THE-ULTIMATE-100-ROUND-TABLE-DRAFT; his corrections on the walk become the ratified hundred.
+The Codex was commissioned by Shawn on 2026-12-13 and stands as a Space built through three passes plus cure rounds — pages that move in, boards alive, the river of colours running through all one hundred numbers — with his full walk still owed. He named it Level 32 of NayaNET the same day: the thirty-second area, where anyone can learn in thirty seconds what Naya is. **The Codex awaits Shawn's ratification: it is not ratified yet, and its named public home, designcodex.nayanet.app, is NOT live.** The draft of record stands in the team library as THE-ULTIMATE-100-ROUND-TABLE-DRAFT; his corrections on the walk become the ratified hundred.
+**ACCURACY PASS, 2026-12-13: this note was checked line by line against the feature as it stands today and cured to the truth.**
 
 ---
 
@@ -60,10 +61,10 @@ The Codex was commissioned by Shawn on 2026-12-13 and stands as a Space in its t
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": "The Naya Design Codex",
-  "description": "The Naya Design Codex is the Ultimate 100: ten master Nayas in one — Architect, Designer, Builder, Librarian, Wordsmith, Psychologist, Verifier, Operator, Teacher, Wise One — ten ultimate skills each, one hundred in all, and it is the activation every Naya wakes with before she designs anything.",
+  "description": "The Naya Design Codex is the design law of this network in one book: the masters and skills research, the design laws, clone-never-create, and proof-before-report, gathered as the Ultimate 100 — ten master Nayas in one, ten ultimate skills each. Every Naya wakes up and reads it first, before she designs anything, so ten different hands produce one work, the same way, every time. The Codex Space stands built through three passes and their cure rounds, and it awaits Shawn's ratification — its named public home is not live yet.",
   "datePublished": "2026-12-13T16:47:00Z",
   "articleSection": "NayaNET Library",
-  "keywords": "Naya Design Codex, the Ultimate 100, ten masters, design laws, clone never create, proof before report",
+  "keywords": "Naya Design Codex, the Ultimate 100, ten masters, design laws, masters and skills research, clone never create, proof before report, ratification pending",
   "topics": [
     "Naya Design Codex",
     "Design",
