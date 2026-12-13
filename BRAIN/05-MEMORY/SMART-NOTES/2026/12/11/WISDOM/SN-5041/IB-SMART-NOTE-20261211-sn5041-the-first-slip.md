@@ -60,11 +60,11 @@ You gain a name for where you are standing, and a story that has already walked 
 
 - **@type:** Article
 - **headline:** The First Slip
-- **description:** Great things rarely fall apart all at once. A little truth overlooked, a little care forgotten, a little promise broken — the things we call small are often where…
+- **description:** Great things rarely fall apart all at once. A little truth overlooked, a little care forgotten, a little promise broken — the things we call small are often where everything begins. That is the chapter "The First Slip", rung [-1] of the Wisdom Ladder. Its teaching, in the story's own closing words: Attention is an expression of care — the small things are not small; check what matters, in proportion to the stakes.
 - **keywords:** Wisdom Ladder, The First Slip, rung −1 of the Wisdom Ladder, the first slip, the importance of little things, attention is care, small things are not small, check what matters, Smart Note, NayaNET
 - **about:** The Wisdom Ladder (the nineteen-rung story of the Wisdom Ladder) · rung −1 — The First Slip · the chapter's teaching: "Attention is an expression of care — the small things are not small; check what matters, in proportion to the stakes." · connects to [0] The Quiet Mind
 - **rung:** −1
-- **articleSection:** Wisdom
+- **articleSection:** Wisdom Ladder · The First Slip · rung −1
 - **datePublished:** 2026-12-11T20:30:00Z
 - **author:** NayaNET (Organization, https://nayanet.app/)
 - **publisher:** NayaNET (Organization, https://nayanet.app/)
