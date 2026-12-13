@@ -60,11 +60,11 @@ You gain a name for where you are standing, and a story that has already walked 
 
 - **@type:** Article
 - **headline:** Awakening
-- **description:** The world did not suddenly become different. You simply began to see what your choices were creating. And once you truly see the line, you discover the freedom to…
+- **description:** The world did not suddenly become different. You simply began to see what your choices were creating. And once you truly see the line, you discover the freedom to live above it. That is the chapter "Awakening", rung [+3] of the Wisdom Ladder. Its teaching, in the story's own closing words: Once you can see the line, you can choose your side of it in every moment — awareness is the awakening.
 - **keywords:** Wisdom Ladder, Awakening, rung +3 of the Wisdom Ladder, awakening, seeing the line, seeing what your choices create, awareness, choose your side of the line, Smart Note, NayaNET
 - **about:** The Wisdom Ladder (the nineteen-rung story of the Wisdom Ladder) · rung +3 — Awakening · the chapter's teaching: "Once you can see the line, you can choose your side of it in every moment — awareness is the awakening." · connects to [+4] Learning Intelligence
 - **rung:** +3
-- **articleSection:** Wisdom
+- **articleSection:** Wisdom Ladder · Awakening — The One Who Sees the Line · rung +3
 - **datePublished:** 2026-12-11T20:30:00Z
 - **author:** NayaNET (Organization, https://nayanet.app/)
 - **publisher:** NayaNET (Organization, https://nayanet.app/)
