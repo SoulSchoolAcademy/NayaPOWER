@@ -60,11 +60,11 @@ You gain a name for where you are standing, and a story that has already walked 
 
 - **@type:** Article
 - **headline:** First Light
-- **description:** You do not need to illuminate the entire world to begin changing it. You only need enough light to see your next step — and the courage to take it. That is the…
+- **description:** You do not need to illuminate the entire world to begin changing it. You only need enough light to see your next step — and the courage to take it. That is the chapter "First Light", rung [+1] of the Wisdom Ladder. Its teaching, in the story's own closing words: Good intentions are important, but they are only the beginning — the first act of value turns the light on.
 - **keywords:** Wisdom Ladder, First Light, rung +1 of the Wisdom Ladder, first light, one small step, good intentions become an act of value, enough light to see the next step, courage to begin, Smart Note, NayaNET
 - **about:** The Wisdom Ladder (the nineteen-rung story of the Wisdom Ladder) · rung +1 — First Light · the chapter's teaching: "Good intentions are important, but they are only the beginning — the first act of value turns the light on." · connects to [+2] Positive Intent
 - **rung:** +1
-- **articleSection:** Wisdom
+- **articleSection:** Wisdom Ladder · First Light · rung +1
 - **datePublished:** 2026-12-11T20:30:00Z
 - **author:** NayaNET (Organization, https://nayanet.app/)
 - **publisher:** NayaNET (Organization, https://nayanet.app/)
