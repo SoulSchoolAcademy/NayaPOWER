@@ -60,11 +60,11 @@ You gain a name for where you are standing, and a story that has already walked 
 
 - **@type:** Article
 - **headline:** Self-Neglect
-- **description:** Some of the most beautiful things in life are not destroyed in a single moment. They disappear quietly, while we are busy attending to everything except what matters.…
+- **description:** Some of the most beautiful things in life are not destroyed in a single moment. They disappear quietly, while we are busy attending to everything except what matters. That is the chapter "Self-Neglect", rung [-2] of the Wisdom Ladder. Its teaching, in the story's own closing words: What you love dies of quiet, not of conflict — wisdom is not blame; it is recognising what support is missing and helping make care possible.
 - **keywords:** Wisdom Ladder, Self-Neglect, rung −2 of the Wisdom Ladder, self-neglect, the slow drift, what you love dies of quiet, neglected care, name the support that is missing, Smart Note, NayaNET
 - **about:** The Wisdom Ladder (the nineteen-rung story of the Wisdom Ladder) · rung −2 — Self-Neglect · the chapter's teaching: "What you love dies of quiet, not of conflict — wisdom is not blame; it is recognising what support is missing and helping make care possible." · connects to [−1] The First Slip
 - **rung:** −2
-- **articleSection:** Wisdom
+- **articleSection:** Wisdom Ladder · Self-Neglect — The Slow Drift · rung −2
 - **datePublished:** 2026-12-11T20:30:00Z
 - **author:** NayaNET (Organization, https://nayanet.app/)
 - **publisher:** NayaNET (Organization, https://nayanet.app/)
