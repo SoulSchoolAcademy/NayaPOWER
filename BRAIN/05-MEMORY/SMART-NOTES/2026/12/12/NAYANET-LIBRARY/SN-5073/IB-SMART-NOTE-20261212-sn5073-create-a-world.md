@@ -14,7 +14,7 @@ SN-5073 · SYSTEM / NayaNET Library
 Your own world. Not a page about a topic — a place, with its own name, its own kind, its own people, that fills itself with what it loves and welcomes who you invite.
 
 ## In a Nutshell
-Create a World lets a citizen found a world of a kind — audio, music, video, image, podcast, or their own — and the world comes alive around its kind: it pulls real content from real sources, seats its members, and stands as a full place inside the network, with its own hub, its own about, its own life.
+Create a World lets a citizen found a world of a kind — audio, music, video, image, podcast, or their own — and the world comes alive around its kind: it pulls real content from real sources, seats its members, and stands as a full place inside the network, with its own hub, its own about, its own life. Your own world. Not a page about a topic — a place, with its own name, its own kind, its own people, that fills itself with what it loves and welcomes who you invite.
 
 ## What It's Not
 It is not a group chat with a fancy name, and it is not an empty room the citizen must furnish alone. A world here arrives working: content flowing, doors in place, ready to be lived in.
