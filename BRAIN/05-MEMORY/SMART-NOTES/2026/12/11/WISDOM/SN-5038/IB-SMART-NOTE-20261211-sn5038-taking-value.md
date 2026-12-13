@@ -60,11 +60,11 @@ You gain a name for where you are standing, and a story that has already walked 
 
 - **@type:** Article
 - **headline:** Taking Value
-- **description:** Every time you save yourself trouble by unfairly giving it to someone else, you spend something that does not belong to you — a little piece of another person's life.…
+- **description:** Every time you save yourself trouble by unfairly giving it to someone else, you spend something that does not belong to you — a little piece of another person's life. That is the chapter "Taking Value", rung [-4] of the Wisdom Ladder. Its teaching, in the story's own closing words: Your convenience must never become another person's burden — value taken must be value returned.
 - **keywords:** Wisdom Ladder, Taking Value, rung −4 of the Wisdom Ladder, taking value, the invisible price someone else pays, convenience that burdens another person, value taken must be value returned, Smart Note, NayaNET
 - **about:** The Wisdom Ladder (the nineteen-rung story of the Wisdom Ladder) · rung −4 — Taking Value · the chapter's teaching: "Your convenience must never become another person's burden — value taken must be value returned." · connects to [−3] The Reactive
 - **rung:** −4
-- **articleSection:** Wisdom
+- **articleSection:** Wisdom Ladder · Taking Value · rung −4
 - **datePublished:** 2026-12-11T20:30:00Z
 - **author:** NayaNET (Organization, https://nayanet.app/)
 - **publisher:** NayaNET (Organization, https://nayanet.app/)
