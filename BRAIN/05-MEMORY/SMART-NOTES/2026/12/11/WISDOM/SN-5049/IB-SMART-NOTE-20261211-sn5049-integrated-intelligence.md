@@ -60,11 +60,11 @@ You gain a name for where you are standing, and a story that has already walked 
 
 - **@type:** Article
 - **headline:** Integrated Intelligence
-- **description:** I spent so long trying to understand the pieces of the world that I almost missed its greatest secret. The extraordinary beauty of life is not in the pieces alone —…
+- **description:** I spent so long trying to understand the pieces of the world that I almost missed its greatest secret. The extraordinary beauty of life is not in the pieces alone — it is in how they all belong together. That is the chapter "Integrated Intelligence", rung [+7] of the Wisdom Ladder. Its teaching, in the story's own closing words: See the whole — the right move is the one that is right for everything it touches, not just the piece in front of you.
 - **keywords:** Wisdom Ladder, Integrated Intelligence, rung +7 of the Wisdom Ladder, integrated intelligence, seeing the whole, how everything connects, the right move for everything it touches, Smart Note, NayaNET
 - **about:** The Wisdom Ladder (the nineteen-rung story of the Wisdom Ladder) · rung +7 — Integrated Intelligence · the chapter's teaching: "See the whole — the right move is the one that is right for everything it touches, not just the piece in front of you." · connects to [+8] Wisdom in Action
 - **rung:** +7
-- **articleSection:** Wisdom
+- **articleSection:** Wisdom Ladder · Integrated Intelligence — Seeing the Whole · rung +7
 - **datePublished:** 2026-12-11T20:30:00Z
 - **author:** NayaNET (Organization, https://nayanet.app/)
 - **publisher:** NayaNET (Organization, https://nayanet.app/)
