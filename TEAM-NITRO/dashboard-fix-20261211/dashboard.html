@@ -17,7 +17,7 @@ window._osSpine = window._osSpine || { score: null, clicks: 0, joins: 0, updated
    Repeat loads show the real cached score immediately (refreshed when the
    fresh fetch lands); a first-ever load shows neutral dashes, never a fake
    value and never a loading word. Cache older than 24h is ignored. */
-(function(){ try{ var _c = JSON.parse(localStorage.getItem('naya_dash_spine_v1') || 'null'); if (_c && _c.rec === (window.__nayaRecordAlias || 'flagship-personal') && typeof _c.score === 'number' && isFinite(_c.score) && _c.savedAt && (Date.now() - _c.savedAt) < 86400000) { window._osSpine = { score: _c.score, clicks: _c.clicks || 0, joins: _c.joins || 0, deltas: _c.deltas || {}, updatedAt: _c.updatedAt || null, loading: false, cached: true }; } }catch(e){} })();
+(function(){ try{ var _c = JSON.parse(localStorage.getItem('naya_dash_spine_v1') || 'null'); if (_c && _c.rec === (window.__nayaRecordAlias || 'flagship-personal') && typeof _c.score === 'number' && isFinite(_c.score) && _c.savedAt && (Date.now() - _c.savedAt) < 300000) { window._osSpine = { score: _c.score, clicks: _c.clicks || 0, joins: _c.joins || 0, deltas: _c.deltas || {}, updatedAt: _c.updatedAt || null, loading: false, cached: true }; } }catch(e){} })();
 /* ═══ FIX PASS ROUND 6 (2026-11-15) — ONE SOURCE FOR THE MODE ═══
    Root cause of the eye's desync: the mode lived in three places that
    could disagree — window._dashMode (read by every render), the pill
@@ -17077,13 +17077,25 @@ init();
     var el = document.getElementById('os-hero-updated'); if (!el) return;
     var at = window._osHeroUpdatedAt || 0;
     if (!at){ el.textContent = ''; return; }
-    var s2 = Math.max(0, Math.round((Date.now() - at) / 1000));
-    el.textContent = s2 < 5 ? 'Updated just now' : 'Updated ' + s2 + 's ago';
+    /* DEFECT CURE 2026-12-13: human time — the page's own ldRel buckets
+       (just now · Xm ago · Xh ago · Xd ago · Xmo ago), never raw seconds
+       (the face read "Updated 572495s ago"). ldRel is scoped inside the
+       dashboard script, so its exact thresholds are mirrored here. */
+    var s2 = Math.max(0, Math.floor((Date.now() - at) / 1000));
+    var rel;
+    if (s2 < 60) rel = 'just now';
+    else { var m2 = Math.floor(s2/60); if (m2 < 60) rel = m2 + 'm ago';
+    else { var h2 = Math.floor(m2/60); if (h2 < 24) rel = h2 + 'h ago';
+    else { var d2 = Math.floor(h2/24); rel = d2 < 30 ? d2 + 'd ago' : Math.floor(d2/30) + 'mo ago'; } } }
+    el.textContent = 'Updated ' + rel;
   };
   window._osHeroPoll = function(){
     if (document.hidden) return;
     if (document.querySelector('.os-sales-view.open,.os-joins-view.open,.os-smartlink-view.open,#os-ld-drawer.open')) return;
-    if (window._featuredMetric) return;
+    /* DEFECT CURE 2026-12-13: no featured-metric early return — the poll
+       keeps the numbers and the stamp fresh WHILE a slide is featured
+       (that freeze was the stale face: 225 against the store's 250).
+       The drawer guards above still hold. */
     try{ if (typeof loadPointsBoard === 'function') loadPointsBoard(); }catch(e){}
     window._osHeroUpdatedAt = Date.now();
     try{ window._osHeroUpdatedText(); }catch(e){}
@@ -21903,6 +21915,13 @@ function ldLayoutNodes(){
     if (_gd3 && _gd3.clientWidth > 50) { gaugeR = _gd3.clientWidth / 2; }
   }
   var orbR = gaugeR + nd/2 + gap + 6;
+  /* DEFECT CURE 2026-12-13: chord floor — nine orbs share the ring, so
+     adjacent centres sit 2·orbR·sin(20°) apart; the radius never goes
+     below (nd/2)/sin(20°), the smallest ring on which neighbouring orbs
+     cannot touch. Binds only when the width cap has squeezed the gauge
+     hard; at desktop and phone sizes the natural radius stands. */
+  var _chordMin = (nd/2) / Math.sin(Math.PI/9);
+  if (orbR < _chordMin) orbR = _chordMin;
   /* ORB-RING FIX 2026-11-19 — the ring centres on the measured dial. */
   cx = _mCX; cy = _mCY;
   /* 2026-11-06 — FIX F8: constellation height follows the orbit that actually
@@ -21934,7 +21953,12 @@ function ldLayoutNodes(){
   var neededH = orbitH;
   var mountTrusted = mountH > 100;
   if (mountTrusted) neededH = Math.max(orbitH, mountH + 8);
-  if (!isHero && mountTrusted) {
+  /* DEFECT CURE 2026-12-13: the height is SET whenever the mount is
+     trusted — hero mode included. The old hero grow-only branch let a
+     transient tall measurement stand for the session, and since the
+     ring's centre is half the height, the orbs re-seated around a
+     wandering centre on every slide step. */
+  if (mountTrusted) {
     constel.style.height = neededH + 'px';
     H = neededH;
     cy = H/2;
@@ -21982,8 +22006,8 @@ function ldLayoutNodes(){
           var _f10or = _f10ov.getBoundingClientRect();
           var _f10nr = _f10num.getBoundingClientRect();
           var _f10kr = _f10n0.getBoundingClientRect();
-          var _f10h = _f10kr.width / _f10sc / 2;
-          var _f10over = (_f10nr.top - _f10kr.top) / _f10sc;
+          var _f10h = nd / 2; /* DEFECT CURE 2026-12-13: the node's half is a layout constant (the layout sets every kid to nd) — never the sales orb's live rect */
+          var _f10over = Math.max(0, _f10num.offsetTop || 0); /* DEFECT CURE 2026-12-13: the number's seat inside its node, in layout px — not a live rect of an orb being seated */
           var _f10pB = (_f10pr.top - _f10cr.top) / _f10sc + _f10pr.height / _f10sc;
           var _f10pT = (_f10pl.top - _f10cr.top) / _f10sc;
           var _f10Rg = _f10or.width / _f10sc / 2;
@@ -22002,6 +22026,21 @@ function ldLayoutNodes(){
   }
   var angles = [-90, -50, -10, 30, 70, 110, 150, 190, 230];
   var keys = ['sales', 'joins', 'notes', 'invs', 'posts', 'shares', 'comments', 'likes', 'saves'];
+  /* DEFECT CURE 2026-12-13 — seats computed ONCE. The first layout after
+     the data lands freezes the geometry for this environment; featured
+     steps replay it verbatim instead of re-measuring mid-swap rects
+     (the sales/notes steps raced a transient centre, +21px). A resize or
+     rotation changes the key and the geometry is honestly recomputed. */
+  try {
+    var _fzKey = String(window.innerWidth);
+    if (window._orbFrozen && window._orbFrozen.key === _fzKey) {
+      cx = window._orbFrozen.cx; cy = window._orbFrozen.cy;
+      rx = window._orbFrozen.rx; ry = window._orbFrozen.ry;
+      nd = window._orbFrozen.nd; gap = window._orbFrozen.gap;
+    } else if (window._dashDataLanded && !window._featuredMetric) {
+      window._orbFrozen = { key: _fzKey, cx: cx, cy: cy, rx: rx, ry: ry, nd: nd, gap: gap };
+    }
+  } catch(_fzE){}
   var layoutByKey = {};
   for (var k = 0; k < keys.length; k++){
     var a = angles[k] * Math.PI/180;
@@ -22020,6 +22059,11 @@ function ldLayoutNodes(){
     kids[i].style.animationDelay = ((i * 0.9) % 7) + 's';
     pts.push([pos.x, pos.y]);
   }
+  /* DEFECT CURE 2026-12-13: the seats this layout just wrote, stored.
+     The orbit tick replays these stored values — it never measures the
+     dial, the orbs, or anything the layout itself moves. */
+  window._orbSeats = { cx: cx, cy: cy, rx: rx, ry: ry, half: _f10Half, nd: nd, list: [] };
+  for (var _sk = 0; _sk < kids.length; _sk++){ window._orbSeats.list.push({ key: kids[_sk].getAttribute('data-node'), left: kids[_sk].style.left, top: kids[_sk].style.top }); }
   /* PASS-12 2026-11-11 (4)+(5): THE TIME PILLS GET THEIR OWN CLEAR LANE.
      Pass-11's rendered verdict (NOT PASS on fix 3, both widths): at 1440
      the pill column at right:0 crashed into the Smart Notes orb (Day pill
@@ -22068,6 +22112,7 @@ function ldLayoutNodes(){
     var _orbAngles = { sales:-90, joins:-50, notes:-10, invs:30, posts:70, shares:110, comments:150, likes:190, saves:230 };
     /* Store live values where the tick can read them fresh */
     window._orbCX = cx; window._orbCY = cy; window._orbR = rx; window._orbND = nd; window._orbGap = gap;
+    window._orbRY = ry; window._orbHalf = _f10Half;
     window._orbKids = kids; window._orbKeys = _orbKeys; window._orbAngles = _orbAngles;
     function _orbTick(){
       /* 2026-11-01 — Shawn: FIXED. Check drawer, not body, for viewpoint. */
@@ -22076,67 +22121,18 @@ function ldLayoutNodes(){
       if (!paused){
         /* PASS-3 2026-11-09 (19:35Z): the orbit is FROZEN — the orbs no longer spin around for no reason. They hold their laid-out angles, visible and readable, clear of the gauge rim. The tick still runs (lines and dots track), it just never advances the angle. */
         if (_orbA < -360) _orbA += 360;
+        /* DEFECT CURE 2026-12-13: NO MEASURING IN THE TICK. The old tick
+           re-measured the live dial rect every frame and rebuilt the ring
+           from it — including a second copy of the desktop squeeze that
+           read the sales orb's own rect — so the seats were re-derived
+           from the very elements being seated, and every slide step
+           landed the orbs somewhere new. The layout computes the seats
+           ONCE from the constellation box and stores the geometry; this
+           loop only replays the stored values (the angle stays frozen,
+           PASS-3), so a seat the layout wrote is the seat that stays. */
         var _cx = window._orbCX, _cy = window._orbCY, _r = window._orbR, _nd = window._orbND;
-        /* ORB-RING FIX 2026-11-19 — the tick re-measures the live dial every
-           frame, so the ring tracks the gauge through cap changes, translateY,
-           mount shrinks and fit re-scales; the stored values above are only
-           the seed. The dial's rect (visual px) is turned back into layout px
-           with the live scale, the same conversion ldLayoutNodes uses; when
-           the dial is not measurable the seed stands. The orbit radius is
-           rebuilt from the live gauge radius with the same gap the layout
-           uses, never clamped to a width cap (the fit wrapper, not the orbit,
-           owns fitting the viewport) — so the ring can never be pulled onto
-           the rim. */
-        try {
-          var _tg = document.getElementById('tn-tacho-mount');
-          var _td = _tg ? _tg.querySelector('svg.tn-tacho-dial') : null;
-          var _tc = document.getElementById('os-constellation');
-          if (_td && _tc && _td.clientWidth > 50) {
-            var _tr = _td.getBoundingClientRect(), _cr = _tc.getBoundingClientRect();
-            if (_tr.width > 50 && _cr.width > 0) {
-              var _ts = _tr.width / _td.clientWidth;
-              if (_ts > 0) {
-                _cx = (_tr.left + _tr.width / 2 - _cr.left) / _ts;
-                _cy = (_tr.top + _tr.height / 2 - _cr.top) / _ts;
-                var _tgr = (_tr.width / 2) / _ts;
-                var _tgap = (typeof window._orbGap === 'number') ? window._orbGap : 48;
-                _r = _tgr + _nd / 2 + _tgap + 6;
-                var _ry = _r, _half = _nd / 2;
-                try {
-                  if (window.innerWidth >= 1024 && document.body.classList.contains('os-hero-top') && !document.querySelector('[id$="-view"][aria-hidden="false"]')) {
-                    var _tp = document.getElementById('os-score-elegant');
-                    var _tq = document.querySelector('.os-ld-timepills');
-                    var _to = document.querySelector('.fam-gauge-overlay');
-                    var _tn0 = document.querySelector('#os-constellation .os-ld-node[data-node="sales"]');
-                    var _tnum = _tn0 ? _tn0.querySelector('.os-ld-n') : null;
-                    var _tc2 = document.getElementById('os-constellation');
-                    if (_tp && _tq && _to && _tn0 && _tnum && _tc2 && _ts > 0) {
-                      var _tcr = _tc2.getBoundingClientRect();
-                      var _tpr = _tp.getBoundingClientRect();
-                      var _tqr = _tq.getBoundingClientRect();
-                      var _tor = _to.getBoundingClientRect();
-                      var _tnr = _tnum.getBoundingClientRect();
-                      var _tkr = _tn0.getBoundingClientRect();
-                      var _th = _tkr.width / _ts / 2;
-                      var _tover = (_tnr.top - _tkr.top) / _ts;
-                      var _tpB = (_tpr.top - _tcr.top) / _ts + _tpr.height / _ts;
-                      var _tpT = (_tqr.top - _tcr.top) / _ts;
-                      var _tRg = _tor.width / _ts / 2;
-                      var _tm = 20;
-                      var _tryTop = (_cy - _th) - (_tpB + _tm) + Math.min(0, _tover);
-                      var _tryBot = ((_tpT - _tm) - _th - _cy) / 0.9397;
-                      var _tryBez = _tRg + _th + 13;
-                      var _try = Math.min(_tryTop, _tryBot);
-                      if (_try < _tryBez) _try = _tryBez;
-                      _ry = _try;
-                      _half = _th;
-                    }
-                  }
-                } catch(_t10e){}
-              }
-            }
-          }
-        } catch(_tme){}
+        var _ry = (typeof window._orbRY === 'number') ? window._orbRY : _r;
+        var _half = (typeof window._orbHalf === 'number') ? window._orbHalf : _nd / 2;
         var _kids = window._orbKids, _keys = window._orbKeys, _angs = window._orbAngles;
         var _lines = window._orbLines || [], _ge = window._orbGaugeEdge || 100;
         var _orbEdge = _nd/2 + 8; /* 2026-11-05 — line stops short of the rim (see above) */
@@ -23798,6 +23794,14 @@ function loadPointsBoard(_t){
       if (node.birth){ pts = LD_VALUES.birth; }
       else if (node.value){ pts = n*node.value; }
       else { pts = n; }
+      /* DEFECT CURE 2026-12-13: the Smart Notes orb reads the FEED store.
+         The loader's own count (smart_notes rows k='note' for this alias)
+         is 0, while the citizen's notes stand filed in hub_smart_notes by
+         the thousand — the orb takes its value from the feed store's
+         created_at list, windowed by the same ldInWindow rule as every
+         other orb. The points recipe and the score (the spine, over the
+         loader's own rows) are NOT touched. */
+      if (node.key === 'notes' && window._hubNoteTimes){ pts = ldInWindow(window._hubNoteTimes, w).length; }
       /* 2026-11-05 — PASS 1 (featured holder): the featured holder re-points
          the orbs. A link holder shows its own joins on the Joins orb and its
          own clicks in the Sales slot (labelled CLICKS — layout identical,
@@ -23845,7 +23849,7 @@ function loadPointsBoard(_t){
       /* v7.1 FIX 1b: the orb's unit is named everywhere it is read.
          Count-only orbs (Clicks/Joins on a featured link) say the count
          word — never "points". Points orbs say "points". */
-      var _isCount = (typeof window._featuredCountOnly === 'function') && window._featuredCountOnly(node.key);
+      var _isCount = (node.key === 'notes' && !!window._hubNoteTimes) || ((typeof window._featuredCountOnly === 'function') && window._featuredCountOnly(node.key));
       var _alAct = 'Open detail.';
       /* FIX PASS ROUND 6: the spoken label comes from the same display rule
          as the number (_osOrbAria over _osOrbDisplay) — a % orb never again
@@ -34240,55 +34244,12 @@ function fillOrb(el, inner){
     return true;
   }
   function fix9Relayout(){
-    if (!heroActive()) return;
-    var cons = document.getElementById('os-constellation');
-    if (!cons) return;
-    try { if (cons.clientHeight < 680) { cons.style.setProperty('height', (cons.clientHeight + 40) + 'px', 'important'); } } catch(e){}
-    var scale = cons.getBoundingClientRect().width / cons.clientWidth;
-    if (!(scale > 0)) return;
-    var dial = document.querySelector('#tn-tacho-mount svg.tn-tacho-dial');
-    var ov = document.querySelector('.fam-gauge-overlay');
-    var panel = document.getElementById('os-score-elegant');
-    var pills = document.querySelector('.os-ld-timepills');
-    if (!dial || !ov || !panel || !pills) return;
-    var cr = cons.getBoundingClientRect();
-    function L(r){ return {x:(r.left - cr.left)/scale, y:(r.top - cr.top)/scale, w:r.width/scale, h:r.height/scale}; }
-    var d = L(dial.getBoundingClientRect());
-    var o = L(ov.getBoundingClientRect());
-    var G = {x:d.x + d.w/2, y:d.y + d.h/2};
-    var Rg = o.w/2;
-    var dialR = d.w/2;
-    var nodes = document.querySelectorAll('#os-constellation .os-ld-node');
-    if (!nodes.length) return;
-    var half = nodes[0].getBoundingClientRect().width/scale/2;
-    var Brow = L(panel.getBoundingClientRect());
-    var panelBottom = Brow.y + Brow.h;
-    var P = cons.clientHeight; /* FIX21: the period pills sit beside the gauge now, so the orbit's lower bound is the constellation's own bottom — the lane the pills occupied when they sat at top:100%. */
-    var _f11n0 = document.querySelector('#os-constellation .os-ld-node[data-node="sales"]');
-    var _f11num = _f11n0 ? _f11n0.querySelector('.os-ld-n') : null;
-    var _f11over = 0;
-    try { if (_f11n0 && _f11num) { var _f11nr = _f11num.getBoundingClientRect(); var _f11kr = _f11n0.getBoundingClientRect(); _f11over = (_f11nr.top - _f11kr.top) / scale; } } catch(_f11e){}
-    var m = 20;
-    var rx = dialR + 191.5;
-    var ryTop = (G.y - half) - (panelBottom + m) + Math.min(0, _f11over);
-    var ryBot = ((P - m) - half - G.y)/0.9397;
-    var ryBez = Rg + half + 13;
-    var ry = Math.min(ryTop, ryBot);
-    if (ry < ryBez) ry = ryBez;
-    for (var i = 0; i < nodes.length; i++){
-      var n = nodes[i];
-      var k = n.getAttribute('data-node');
-      var a = ANGLES[k];
-      if (a === undefined) continue;
-      var r = a*Math.PI/180;
-      var wantL = (G.x + rx*Math.cos(r) - half);
-      var wantT = (G.y + ry*Math.sin(r) - half);
-      var curL = parseFloat(n.style.left) || 0;
-      var curT = parseFloat(n.style.top) || 0;
-      if (Math.abs(curL - wantL) > 1) n.style.left = wantL + 'px';
-      if (Math.abs(curT - wantT) > 1) n.style.top = wantT + 'px';
-    }
-    window._fix9 = {rx:rx, ry:ry, G:G, Rg:Rg, dialR:dialR, half:half, panelBottom:panelBottom, pillsTop:P, scale:scale, ryTop:ryTop, ryBot:ryBot, ryBez:ryBez, over:_f11over};
+    /* RETIRED by the DEFECT CURE 2026-12-13: fix9 re-seated every orb from
+       live rects on its own geometry, on a MutationObserver loop — the third
+       seat-writer in the fight that mangled the orbs on every slide step.
+       Seats now belong to ldLayoutNodes alone (deterministic, stored).
+       The Super Admin panel below is untouched. */
+    return;
   }
   try {
     if (typeof window.ldLayoutNodes === 'function') {
@@ -36547,15 +36508,15 @@ html.fix8-lock:not(.fix8-drill-open) .dash-shell{height:100dvh !important;overfl
    The var-driven translate replaces the older per-node translate nudges
    (same property, measured live instead of hardcoded). */
 #os-constellation #os-ld-nodes .os-ld-node[data-node]{translate:var(--f42tx,0px) var(--f42ty,0px) !important;}
-/* Item 2: the featured stat's value lives in the hero tiles only — its orb
-   keeps its ring and label, its numeral rests while it is featured. */
-#os-ld-nodes .os-ld-node.f42-feat .os-ld-n{visibility:hidden !important;}
+/* Item 2 RETIRED by the DEFECT CURE 2026-12-13: the featured orb's
+   numeral stays VISIBLE — hiding it was the numberless-orb defect
+   (Shawn's screenshot: the Smart Notes orb rendered numberless). The
+   rule is gone; the f42-feat class carries no visual effect now. */
 </style>
 <script id="f42-js">
 /* ═══ FIX42 seam JS — placement enforcement from RENDERED geometry.
-   Runs after every ldLayoutNodes and on a slow tick: (1) pushes each orb
-   radially out until its rendered circle clears the gauge bezel by GAP px;
-   (2) hides the featured orb's numeral (item 2); (3) moves the time pills
+   Runs after every ldLayoutNodes and on a slow tick: (1) held the orbs' radial clearance (RETIRED 2026-12-13 — the layout seats the orbs deterministically; see enforce());
+   (2) rested the featured orb's numeral (RETIRED 2026-12-13 — the numeral stays visible) (3) moves the time pills
    into their lane (item 1); (4) holds the drill gauge at the board gauge's
    size (item 7); (5) keeps the plate dark until the spine lands, so no
    boot-transient number ever prints (checker item 3); (6) retires FIX13's
@@ -36579,48 +36540,23 @@ html.fix8-lock:not(.fix8-drill-open) .dash-shell{height:100dvh !important;overfl
     c.parentNode.insertBefore(lane, c.nextSibling);
     lane.appendChild(p);
   }
-  /* (1) radial clearance, rendered-space */
-  var lastOvW = 0, ovStable = 0;
+  /* (1) radial clearance — RETIRED by the DEFECT CURE 2026-12-13.
+     This pusher measured rendered rects (float-bob phase included)
+     against a DIFFERENT circle (the gauge overlay's) than the layout's
+     own ring and shoved every orb radially on a 500ms tick — one of the
+     extra seat-writers that mangled the constellation on every slide
+     step. The layout now computes deterministic seats once, with chord
+     clearance, from the constellation box; there is nothing left to
+     enforce. The function stays as a no-op so every existing call site
+     (the tick, the featured-change timers, the layout wrapper) keeps
+     working unchanged; it also clears any stale push a pre-cure page
+     might still carry inline. */
   function enforce(){
-    var ov = document.querySelector('.fam-gauge-overlay');
-    var nodes = document.querySelectorAll('#os-ld-nodes .os-ld-node');
-    if (!ov || !nodes.length) return;
-    if (document.querySelector('[id$="-view"][aria-hidden="false"]')) return;
-    var orr = ov.getBoundingClientRect();
-    if (orr.width < 50) return;
-    /* settle gate: the overlay must hold one size across two ticks and the
-       data must have landed before any orb is moved — a push computed
-       against a still-growing gauge would strand the orbs too far out. */
-    if (Math.abs(orr.width - lastOvW) > 1) { lastOvW = orr.width; ovStable = 0; }
-    else ovStable++;
-    if (!window._dashDataLanded || orr.width < 120) return;
-    /* No stability wait: the correction is target-seeking in both
-       directions, so a tick taken mid-growth is corrected by the next one.
-       (Feature changes rebuild the orb nodes, wiping offsets and the
-       featured class alike — the 500ms tick re-applies both promptly.) */
-    var cx = orr.left + orr.width/2, cy = orr.top + orr.height/2, R = orr.width/2;
-    var gap = GAP();
-    nodes.forEach(function(n){
-      var r = n.getBoundingClientRect();
-      if (r.width < 10) return;
-      var ncx = r.left + r.width/2, ncy = r.top + r.height/2;
-      var dx = ncx - cx, dy = ncy - cy;
-      var dist = Math.sqrt(dx*dx + dy*dy);
-      if (dist < 1) return;
-      /* target-seeking, both directions: the orb's centre belongs at
-         R + r + GAP from the gauge's centre. The base is the node's CURRENT
-         computed translate, so the correction is exactly the measured
-         miss — never an accumulation. */
-      var miss = (R + r.width/2 + gap) - dist;
-      if (Math.abs(miss) <= 3) return;
-      var ct = getComputedStyle(n).translate || 'none';
-      var bx = 0, by = 0;
-      if (ct !== 'none') { var parts = ct.split(/\s+/); bx = parseFloat(parts[0]) || 0; by = parseFloat(parts[1]) || 0; }
-      var scale = r.width / (n.offsetWidth || r.width);
-      if (!(scale > 0)) scale = 1;
-      var add = miss / scale;
-      n.style.setProperty('--f42tx', (bx + (dx/dist) * add).toFixed(1) + 'px');
-      n.style.setProperty('--f42ty', (by + (dy/dist) * add).toFixed(1) + 'px');
+    document.querySelectorAll('#os-ld-nodes .os-ld-node').forEach(function(n){
+      if (n.style.getPropertyValue('--f42tx') || n.style.getPropertyValue('--f42ty')){
+        n.style.removeProperty('--f42tx');
+        n.style.removeProperty('--f42ty');
+      }
     });
   }
   /* (2) featured numeral rests */
@@ -37200,6 +37136,37 @@ body > #f42-pills-lane #os-ld-timepills button{
 }
 </style>
 
+<script id="dash-notes-feed-cure">
+/* DEFECT CURE 2026-12-13 — the Smart Notes orb reads the FEED store
+   (hub_smart_notes — where the citizen's filed notes actually stand,
+   7,655 at diagnosis) instead of the empty smart_notes k='note' count.
+   Same REST pattern + public anon key the leaderboard seam itself uses. */
+(function(){
+  var SB = 'https://dahisasgpfvziswqvmvm.supabase.co';
+  var KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRhaGlzYXNncGZ2emlzd3F2bXZtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc2MjM3ODgsImV4cCI6MjEwMzE5OTc4OH0.zX2r3T23sKebUMBdNg-4Noxos8JFOHaK2rRwqAVXU_s';
+  var tries = 0;
+  function go(){
+    tries++;
+    var times = [];
+    function page(off){
+      fetch(SB + '/rest/v1/hub_smart_notes?select=created_at&order=created_at.asc&limit=1000&offset=' + off, {
+        headers: { apikey: KEY, Authorization: 'Bearer ' + KEY }
+      }).then(function(r){ return r.json(); }).then(function(rows){
+        if (!rows) throw new Error('bad page');
+        rows.forEach(function(x){ var t = new Date(x.created_at).getTime(); if (t > 0) times.push(t); });
+        if (rows.length === 1000 && off < 30000) { page(off + 1000); return; }
+        if (!times.length) { if (tries < 8) setTimeout(go, 2500); return; }
+        window._hubNoteTimes = times;
+        window._hubNotesCount = times.length;
+        if (typeof window.loadPointsBoard === 'function') { try { window.loadPointsBoard(); } catch(e){} }
+      }).catch(function(){ if (tries < 8) setTimeout(go, 2500); });
+    }
+    page(0);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go);
+  else go();
+})();
+</script>
 
 
 <!-- ═══════════════════════════════════════════════════════════════
@@ -37282,15 +37249,15 @@ body > #f42-pills-lane #os-ld-timepills button{
 /* ── the room: the overlay becomes the page ─────────────────── */
 #fix19-lb-overlay{padding:0 !important;overflow:hidden !important;
   background:
-      linear-gradient(180deg, #010102 0%, #040405 54px, rgba(4,4,6,.82) 92px, transparent 148px),
       linear-gradient(135deg, rgba(255,255,255,.045) 0%, rgba(255,255,255,.008) 30%, transparent 54%, rgba(0,0,0,.45) 100%),
       repeating-linear-gradient(45deg, rgba(255,255,255,.020) 0 1px, transparent 1px 6px),
       repeating-linear-gradient(135deg, rgba(255,255,255,.016) 0 1px, transparent 1px 6px),
       repeating-linear-gradient(45deg, rgba(0,0,0,.22) 0 1px, transparent 1px 6px),
       repeating-linear-gradient(135deg, rgba(0,0,0,.20) 0 1px, transparent 1px 6px),
       radial-gradient(900px 340px at 18% -40px, rgba(255,255,255,.03), transparent 62%),
-      linear-gradient(145deg,#222329 0%,#17181b 26%,#101114 48%,#0b0b0d 72%,#070708 88%,#040405 100%);
-    background-size:auto,auto,12px 12px,12px 12px,12px 12px,12px 12px,auto,auto; !important;}
+      repeating-linear-gradient(45deg, rgba(255,255,255,.028) 0 6px, rgba(0,0,0,.16) 6px 12px),
+      linear-gradient(180deg,#2b2f36,#1d2025 55%,#14161a);
+    background-size:auto,12px 12px,12px 12px,12px 12px,12px 12px,auto,auto,auto; !important;}
 #fix19-lb-overlay .fix19-lb-panel{width:100% !important;max-width:none !important;
   height:100dvh;margin:0 !important;}
 #fix19-lb-overlay #os-lb-card{display:none !important;}
@@ -37298,15 +37265,15 @@ body > #f42-pills-lane #os-ld-timepills button{
 /* ── the board ──────────────────────────────────────────────── */
 .lbr-board{display:flex;flex-direction:column;height:100%;min-height:0;color:#fff;
   background:
-      linear-gradient(180deg, #010102 0%, #040405 54px, rgba(4,4,6,.82) 92px, transparent 148px),
       linear-gradient(135deg, rgba(255,255,255,.045) 0%, rgba(255,255,255,.008) 30%, transparent 54%, rgba(0,0,0,.45) 100%),
       repeating-linear-gradient(45deg, rgba(255,255,255,.020) 0 1px, transparent 1px 6px),
       repeating-linear-gradient(135deg, rgba(255,255,255,.016) 0 1px, transparent 1px 6px),
       repeating-linear-gradient(45deg, rgba(0,0,0,.22) 0 1px, transparent 1px 6px),
       repeating-linear-gradient(135deg, rgba(0,0,0,.20) 0 1px, transparent 1px 6px),
       radial-gradient(900px 340px at 18% -40px, rgba(255,255,255,.03), transparent 62%),
-      linear-gradient(145deg,#222329 0%,#17181b 26%,#101114 48%,#0b0b0d 72%,#070708 88%,#040405 100%);
-    background-size:auto,auto,12px 12px,12px 12px,12px 12px,12px 12px,auto,auto;}
+      repeating-linear-gradient(45deg, rgba(255,255,255,.028) 0 6px, rgba(0,0,0,.16) 6px 12px),
+      linear-gradient(180deg,#2b2f36,#1d2025 55%,#14161a);
+    background-size:auto,12px 12px,12px 12px,12px 12px,12px 12px,auto,auto,auto;}
 .lbr-head{flex:none;padding:10px 16px 4px 16px;text-align:center}
 .lbrwrap{max-width:920px;margin:0 auto;width:100%;box-sizing:border-box}
 .lbr-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;padding:4px 16px 16px;
@@ -37347,7 +37314,7 @@ body > #f42-pills-lane #os-ld-timepills button{
 .lbr-search::placeholder{color:#fff;opacity:.75}
 /* sections — the SFB section format */
 .lbr-sec{border:2px solid color-mix(in srgb, var(--lc,#8e24aa) 42%, #fff 8%);border-radius:18px;
-  padding:10px 14px;margin-top:8px;background:linear-gradient(145deg,#101016,#07070b);
+  padding:10px 14px;margin-top:8px;background:linear-gradient(180deg,#262a31,#1a1d22 55%,#14161a);
   box-shadow:inset 0 1px #ffffff1c, 0 14px 30px #00000090}
 .lbr-sec-h{display:flex;align-items:center;gap:8px;font-size:17px;letter-spacing:.07em;margin:0 0 6px;color:#fff}
 /* Your Scores */
@@ -37369,14 +37336,14 @@ body > #f42-pills-lane #os-ld-timepills button{
    sizing/positioning of the seats inside (below the clones). */
 #lbr-board .theme-board.peoplescope{--c:#fff; --cg:rgba(255,255,255,.4); border-radius:16px; padding:20px 20px 14px; position:relative; isolation:isolate; overflow:hidden;
     background:
-      linear-gradient(180deg, #020203 0%, #050607 34px, rgba(5,6,7,.60) 58px, transparent 96px),
       linear-gradient(135deg, rgba(255,255,255,.085) 0%, transparent 54%, rgba(0,0,0,.28) 100%),
       repeating-linear-gradient(45deg, rgba(255,255,255,.058) 0 1px, transparent 1px 6px),
       repeating-linear-gradient(135deg, rgba(255,255,255,.042) 0 1px, transparent 1px 6px),
       repeating-linear-gradient(45deg, rgba(0,0,0,.29) 0 1px, transparent 1px 6px),
       repeating-linear-gradient(135deg, rgba(0,0,0,.25) 0 1px, transparent 1px 6px),
-      linear-gradient(145deg,#383b41 0%,#2a2c30 28%,#202126 52%,#151619 78%,#0a0b0d 100%);
-    background-size:auto,auto,12px 12px,12px 12px,12px 12px,12px 12px,auto;
+      repeating-linear-gradient(45deg, rgba(255,255,255,.028) 0 6px, rgba(0,0,0,.16) 6px 12px),
+      linear-gradient(180deg,#2b2f36,#1d2025 55%,#14161a);
+    background-size:auto,12px 12px,12px 12px,12px 12px,12px 12px,auto,auto;
     border:1.5px solid color-mix(in srgb,var(--c) 72%, #fff 12%); box-shadow:0 14px 28px rgba(0,0,0,.82),0 0 24px var(--cg), inset 0 2px 0 rgba(255,255,255,.50), inset 0 3px 6px rgba(255,255,255,.08), inset 0 -1px 0 rgba(0,0,0,.85); transition:transform .3s ease, box-shadow .3s ease}
 #lbr-board .theme-board.peoplescope::before{content:""; position:absolute; inset:0; z-index:0; border-radius:inherit; pointer-events:none; opacity:.48; mix-blend-mode:overlay; background-image:radial-gradient(rgba(255,255,255,.20) .55px, transparent .7px), radial-gradient(rgba(0,0,0,.72) .55px, transparent .7px); background-size:7px 7px, 11px 11px; background-position:0 0, 3px 5px}
 #lbr-board .theme-board.peoplescope::after{content:""; position:absolute; inset:0; z-index:0; border-radius:inherit; pointer-events:none; background:linear-gradient(180deg, rgba(255,255,255,.20) 0, rgba(255,255,255,.03) 1px, transparent 3px), linear-gradient(112deg, transparent 0%, rgba(255,255,255,.055) 22%, transparent 40%), repeating-linear-gradient(45deg, rgba(255,255,255,.020) 0 1px, transparent 1px 6px), repeating-linear-gradient(135deg, rgba(0,0,0,.15) 0 1px, transparent 1px 6px); background-size:auto,auto,12px 12px,12px 12px}
@@ -37466,13 +37433,10 @@ body > #f42-pills-lane #os-ld-timepills button{
 #lbr-board .lbr-exp-card .who .nm{font-size:19px}
 }
 /* tabs — the Smart Tabs anatomy (SFB .sfb-tab), one family */
-.lbr-tabs{display:flex;gap:8px;overflow-x:auto;margin-top:6px;padding-bottom:2px;scrollbar-width:none;justify-content:center}
-.lbr-tabs::-webkit-scrollbar{display:none}
-.lbr-tabs.noscroll{overflow-x:auto;flex-wrap:nowrap}
-.lbr-tab{flex:none;height:44px;padding:0 14px;border-radius:999px;cursor:pointer;font-size:17px;
-  font-family:inherit;background:#0a0a0e;color:#fff;border:1.5px solid #ffffff55;white-space:nowrap}
-.lbr-tab:hover{box-shadow:0 0 12px color-mix(in srgb, var(--tc,#8e24aa) 40%, transparent)}
-.lbr-tab.on{border-color:var(--tc,#8e24aa);box-shadow:0 0 12px color-mix(in srgb, var(--tc,#8e24aa) 55%, transparent)}
+.lbr-smartbar{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:8px;padding:8px;border-radius:999px;background:linear-gradient(180deg,#17181d,#0c0d11);border:1px solid #2c2f36;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 10px 24px rgba(0,0,0,.35)}
+#lbr-cuts .os-pts-btn{padding:12px 22px;font-size:16px;letter-spacing:.06em}
+#lbr-cuts .os-pts-btn .os-mode-ico{font-size:15px}
+#lbr-cuts .os-pts-btn.active{border-color:var(--glow);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 2px 6px rgba(255,255,255,.15),inset 0 -8px 16px rgba(0,0,0,.8),0 0 18px var(--glow),0 10px 26px rgba(0,0,0,.6)}
 .lbr-tab:active{transform:scale(.97)}
 /* the list */
 .lbr-listhead{font-size:17px;letter-spacing:.07em;margin:2px 0 0;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
@@ -37535,9 +37499,8 @@ body > #f42-pills-lane #os-ld-timepills button{
      1 red · 2 orange · 3 gold · 4 green · 5 cyan · 6 indigo ·
      7 purple · 8 magenta · 9 white light · 10 red again */
   var STARFLOW=['#c62828','#c2410c','#d4a017','#07925f','#0e7490','#3f51b5','#8e24aa','#a21caf','#eef0f4','#c62828'];
-  /* star counts by cut (Shawn ~14:00 MST): Top 5 → 10 · Top 10 → 7 · Top 25 → 5 */
-  var STARCUTS={5:10,10:7,25:5};
-  var CUTS=[{n:5,label:'Top 5'},{n:10,label:'Top 10'},{n:25,label:'Top 25'},{n:9999,label:'Everyone'}];
+  
+  var CUTS=[{n:5,label:'Top Five',ico:'5',glow:'#d4a017'},{n:25,label:'Top 25',ico:'25',glow:'#0f52ba'},{n:9999,label:'Everyone',ico:'\u2605',glow:'#a06bff'}];
   var DAYC=['#8e24aa','#c2410c','#d4a017','#0f52ba','#07925f','#c62828','#3f51b5']; /* laws §3.3, Sun..Sat */
   var DAYN=['SUN','MON','TUE','WED','THU','FRI','SAT'];
 
@@ -37567,7 +37530,7 @@ body > #f42-pills-lane #os-ld-timepills button{
     + '</div></div>'
     + '<div class="lbr-scroll" id="lbr-scroll"><div class="lbrwrap">'
     +   '<section class="lbr-sec" style="--lc:#d4a017" id="lbr-you" aria-label="Your scores"></section>'
-    +   '<div class="lbr-tabs noscroll" id="lbr-cuts" role="group" aria-label="How many to show"></div>'
+    +   '<div class="lbr-smartbar noscroll" id="lbr-cuts" role="group" aria-label="How many to show"></div>'
     +   '<div id="lbr-list" aria-live="polite"></div>'
     + '</div></div>'
     + '<div class="lbr-foot"><div class="lbr-footrow">'
@@ -37706,22 +37669,37 @@ body > #f42-pills-lane #os-ld-timepills button{
 
   /* ── the stars — ONE row per person board, the Hub's rating
         element (.star-rating orbs, as on the VALUE/INTELLIGENCE
-        rows), coloured by the official level flow; the count is
-        the cut's count. Nowhere else on the face. ── */
-  function bandStars(rank){
-    if(rank<=5) return 10;
-    if(rank<=10) return 7;
-    if(rank<=25) return 5;
-    return 0;
+        rows). DEFECT CURE 2026-12-13 — the POINTS-BAND ALGORITHM
+        (Shawn's ruling, supersedes the rank-cut counts): one star =
+        10%; points run in a 1–1000 cycle — 100 pts light one star,
+        1000 light all ten, then the cycle restarts at the next level
+        up. The WHOLE row takes the band's colour (band 1 red · 2
+        orange · 3 gold · 4 green · 5 cyan · 6 indigo · 7 purple · 8
+        magenta · 9 white light · 10 red again — the STARFLOW); unlit
+        stars stay dim in the same family, the Hub's own pattern
+        (colour at .40 unlit on the dark disc; lit orbs wear the
+        Hub's jewel face — white core, the band colour at 55%,
+        deep edge, white glyph — as on the Rate the Intelligence rows).
+        Worked checks: 100→red/1 · 250→red/2 · 1000→red/10 ·
+        1500→orange/5 · 3000→gold/10. ── */
+  function starBand(score){
+    var s=Math.max(0, Math.floor(Number(score)||0));
+    if(s<=0) return {band:0, lit:0, color:STARFLOW[0]};
+    var band=Math.floor((s-1)/1000);
+    var lit=Math.floor((((s-1)%1000)+1)/100);
+    return {band:band, lit:lit, color:STARFLOW[band%10]};
   }
-  function starsHtml(n){
-    if(!n) return '';
+  function starsHtml(sb){
     var W=(listEl.clientWidth||390);
-    var s=Math.min(40, Math.floor((W - 28 - (n-1)*4) / n));
+    var s=Math.min(40, Math.floor((W - 28 - 9*4) / 10));
     if(s<20) s=20;
     var stars='';
-    for(var i=0;i<n;i++) stars+='<button type="button" data-star aria-label="star '+(i+1)+'" class="on" style="width:'+s+'px;height:'+s+'px;font-size:'+(s>=34?20:17)+'px;color:'+STARFLOW[i]+';border-color:'+STARFLOW[i]+'">★</button>';
-    return '<span class="star-rating">'+stars+'</span>';
+    for(var i=0;i<10;i++){
+      var on=i<sb.lit, c=sb.color;
+      if(on) stars+='<button type="button" data-star aria-label="star '+(i+1)+' of 10 \u2014 lit" class="on" style="width:'+s+'px;height:'+s+'px;font-size:'+(s>=34?20:17)+'px;color:#ffffff;border-color:'+c+';background:radial-gradient(circle at 35% 30%, #ffffff, '+c+' 55%, #050607);box-shadow:inset 0 1px rgba(255,255,255,.3), inset 0 -3px 7px rgba(0,0,0,.6), 0 5px 12px rgba(0,0,0,.55), 0 0 12px -2px '+c+'73">\u2605</button>';
+      else stars+='<button type="button" data-star aria-label="star '+(i+1)+' of 10" style="width:'+s+'px;height:'+s+'px;font-size:'+(s>=34?20:17)+'px;color:'+c+'66;border-color:'+c+'88">\u2605</button>';
+    }
+    return '<span class="star-rating" role="img" aria-label="'+sb.lit+' of 10 stars lit, band '+(sb.band+1)+'">'+stars+'</span>';
   }
   function rgba59(hex){ return 'rgba('+parseInt(hex.slice(1,3),16)+','+parseInt(hex.slice(3,5),16)+','+parseInt(hex.slice(5,7),16)+',.59)'; }
 
@@ -37738,15 +37716,14 @@ body > #f42-pills-lane #os-ld-timepills button{
     var you=r.c.alias===REC;
     var rank=i+1, col=RANKC[rank]||SPECTRUM[i%SPECTRUM.length];
     var open=state.openExp===r.c.alias;
-    var nStars=state.searchView?bandStars((state.slices['Everyone']||[]).findIndex(function(c){ return c.alias===r.c.alias; })+1)
-      :(STARCUTS[state.cut]?STARCUTS[state.cut]:bandStars(rank));
+    var sb1=starBand(r.v);
     return '<div class="lbr-rowwrap"><article class="theme-board person peoplescope lbr-person'+(you?' is-you':'')+'" data-exp="'+esc(r.c.alias)+'" aria-expanded="'+open+'" style="--pc:'+col+';--c:'+col+';--cg:'+rgba59(col)+'">'
       +'<span class="rim-light" aria-hidden="true"></span>'
       +'<div class="lbr-rowflex"><div class="who"><span class="jewel" data-card="'+esc(r.c.alias)+'" role="button" tabindex="0" aria-label="Open the contact card for '+esc(disp(r.c.alias))+'" style="--jc:'+col+';--jcg:'+rgba59(col)+'">'+esc(disp(r.c.alias).charAt(0).toUpperCase())+'</span></div>'
       +'<div class="lbr-rowmid"><div class="person-name"><span class="nm">'+esc(disp(r.c.alias))+(you?' · you':'')+'</span></div></div>'
       +'<div class="lbr-ranktiles" aria-label="Rank '+rank+'">'+tiles(rank)+'</div>'
       +'<div class="lbr-person-score">'+tilesMed(r.v)+'<span class="lbr-you-lab">PTS</span></div></div>'
-      +(nStars?'<div class="lbr-starrow">'+starsHtml(nStars)+'</div>':'')
+      +'<div class="lbr-starrow">'+starsHtml(sb1)+'</div>'
       +'</article>'
       +'<div class="lbr-exp'+(open?' open':'')+'" data-exp-for="'+esc(r.c.alias)+'">'+(open?cardHtml(r.c):'')+'</div></div>';
   }
@@ -37771,7 +37748,7 @@ body > #f42-pills-lane #os-ld-timepills button{
   /* ── tabs ── */
   function renderTabs(){
     cutsEl.innerHTML=CUTS.map(function(x){
-      return '<button type="button" class="lbr-tab'+(state.cut===x.n?' on':'')+'" style="--tc:#d4a017" data-cut="'+x.n+'" aria-pressed="'+(state.cut===x.n)+'">'+x.label+'</button>'; }).join('');
+      return '<button type="button" class="os-pts-btn primo'+(state.cut===x.n?' active':'')+'" style="--glow:'+x.glow+'" data-cut="'+x.n+'" aria-pressed="'+(state.cut===x.n)+'"><span class="os-mode-ico">'+x.ico+'</span>'+x.label+'</button>'; }).join('');
   }
 
   /* ── the list ── */
