@@ -18089,24 +18089,7 @@ function inMock(){ var mount = convMount(); if(!mount) return false;
   if(pendingPartner) return false; if(partnerOfConv()) return false;
   return !mount.querySelector('.lc-row:not([data-smt-mock])'); }
 function seatMock(){
-  return; /* CURE (leg-7 cure round): the fabricated preview conversation never seats — the mount carries real conversations or the honest empty state. */
-  if(!dmOn()) return;
-  var mount = convMount(); if(!mount) return;
-  if(mount.querySelector('[data-smt-mock]')) return;
-  if(partnerOfConv() || mount.querySelector('.lc-row')) return;   /* a real conversation owns the mount */
-  var empty = $('#rp-conv-empty'); if(empty) empty.hidden = true;
-  var note = el('div'); note.id='smt-mock-note'; note.setAttribute('data-smt-mock','1');
-  note.textContent = 'Preview conversation — here for your eye, so you can see exactly how messages look. Nothing here is a real message, and nothing is sent anywhere. Pick a real person from the people bar and this preview steps aside.';
-  var html = boardHtml({ from_alias:'naya', body:'Welcome in, Shawn. This is the preview conversation — it shows you exactly how your messages will look, in the same boards as the real thing.', id:'smt-mock-1' }) +
-    boardHtml({ from_alias: me()||'shawn', body:'Perfect — I can see how it reads. Clean, and the boards sit right.', id:'smt-mock-2' }) +
-    boardHtml({ from_alias:'naya', body:'Try it yourself: type below and press Enter — your words land right here, in a board of your own. When you pick a real person from the people bar, this preview steps aside and your real conversation takes its place.', id:'smt-mock-3' });
-  var holder = el('div'); holder.innerHTML = html;
-  [].slice.call(holder.children).forEach(function(n){ n.setAttribute('data-smt-mock','1');
-    /* the preview's orbs are not doors — the real card path stays for real boards */
-    $all('[data-open-card]', n).forEach(function(o){ o.removeAttribute('data-open-card'); });
-    mount.appendChild(n); });
-  mount.parentElement.insertBefore(note, mount);
-  log('mock seated');
+  return; /* LEG-8 (button-audit F-13): the fabricated-preview construction is OUT of the bytes entirely — this stub is all that stands. The mount carries real conversations or the honest empty state. */
 }
 function clearMock(){
   $all('[data-smt-mock]').forEach(function(n){ n.remove(); });
@@ -29457,3 +29440,22 @@ if(!window.__l7R20Boot()){ var __l7t = setInterval(function(){ if(window.__l7R20
 })();
 
 </script>
+
+<style id="l8-css">
+/* ═══ LEG-8 SEAM — the top cure + the carbon environment (2026-12-12) ═══ */
+/* (a) phone top: the stamp gets its own row; the crossing stands beside People */
+@media (max-width:760px){
+  header.top.btnset{flex-wrap:wrap!important;row-gap:6px!important}
+  header.top>div:has(.powercast-topbtn){width:auto!important;min-width:0!important;flex:0 0 auto!important}
+  #l5-stamp{order:99!important;flex:0 0 calc(100% + 20px)!important;width:calc(100% + 20px)!important;max-width:calc(100% + 20px)!important;justify-content:center!important;margin-top:2px!important;flex-wrap:nowrap!important;gap:4px!important;margin-inline:-10px!important}
+  #l5-stamp .ib-dtile{width:20px!important}
+  #l5-stamp .ib-dtile .ib-dnum{height:23px!important;line-height:23px!important;font-size:17px!important}
+  #l5-stamp .ib-dtile .ib-dcap{height:4px!important}
+  #l5-stamp .ib-dtiles{gap:2px!important}
+  #l5-stamp .ib-stamp-date{font-size:17px!important;letter-spacing:0!important}
+  #l5-stamp .ib-stamp-time{flex:none!important}
+}
+/* (b) the environment is carbon fiber in layered graphite — everywhere,
+   including the body field the desktop shell stands in */
+body{background-color:#0a0a0f!important;background-image:repeating-linear-gradient(90deg, rgba(255,255,255,.052) 0 1px, transparent 1px 3px),repeating-linear-gradient(45deg, rgba(255,255,255,.042) 0 2px, transparent 2px 5px),repeating-linear-gradient(-45deg, rgba(0,0,0,.38) 0 2px, transparent 2px 5px),linear-gradient(150deg,#1d1d24 0%,#0a0a0f 52%,#030304 100%)!important}
+</style>
