@@ -60,11 +60,11 @@ You gain a name for where you are standing, and a story that has already walked 
 
 - **@type:** Article
 - **headline:** Wisdom in Action
-- **description:** Success is creating something valuable. Mastery is creating something that continues producing value. Wisdom is knowing that people you may never meet could live…
+- **description:** Success is creating something valuable. Mastery is creating something that continues producing value. Wisdom is knowing that people you may never meet could live better lives because of what you chose to do today. That is the chapter "Wisdom in Action", rung [+8] of the Wisdom Ladder. Its teaching, in the story's own closing words: Mastery is wisdom under pressure, in action, when it costs — verified value, delivered.
 - **keywords:** Wisdom Ladder, Wisdom in Action, rung +8 of the Wisdom Ladder, wisdom in action, mastery, wisdom under pressure, verified value delivered, value that keeps producing value, Smart Note, NayaNET
 - **about:** The Wisdom Ladder (the nineteen-rung story of the Wisdom Ladder) · rung +8 — Wisdom in Action · the chapter's teaching: "Mastery is wisdom under pressure, in action, when it costs — verified value, delivered." · connects to [+9] Wisdom of Oneself
 - **rung:** +8
-- **articleSection:** Wisdom
+- **articleSection:** Wisdom Ladder · Wisdom in Action — The Master · rung +8
 - **datePublished:** 2026-12-11T20:30:00Z
 - **author:** NayaNET (Organization, https://nayanet.app/)
 - **publisher:** NayaNET (Organization, https://nayanet.app/)
