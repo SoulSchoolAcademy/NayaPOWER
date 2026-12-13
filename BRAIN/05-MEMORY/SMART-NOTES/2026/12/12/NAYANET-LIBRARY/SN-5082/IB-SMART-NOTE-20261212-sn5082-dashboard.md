@@ -11,45 +11,46 @@ SN-5082 · SYSTEM / NayaNET Library
 **Official live home:** https://dashboard.nayanet.app/
 
 ## Human Note
-Your numbers, told truthfully and beautifully. The Dashboard is the cockpit of your life in this network: what you have earned, what you have built, and where you stand — at a glance, without a spreadsheet in sight.
+Your numbers, told truthfully and beautifully. The Dashboard is the cockpit of your life in this network: what you have earned, what you have built, and where you stand — at a glance, without a spreadsheet in sight. It is live today, and this note teaches what stands on it — and names the one promise that is law but not yet wired into the feed.
 
 ## In a Nutshell
-Your Dashboard is the citizen's instrument panel: their TOTAL score standing tall in big digit tiles, the points and stats boards beneath it, their Smart Link board — every link they share and what it earned — and the Leaderboard, where every citizen's standing can be read. It is reached from the Calendar (Section 7) through Your Stats. The Dashboard is the cockpit of your life in this network: what you have earned, what you have built, and where you stand — at a glance, without a spreadsheet in sight.
+Your Dashboard is the citizen's live instrument panel: your TOTAL score standing tall in big digit tiles, the points and stats boards beneath it, your Smart Link board, and the Leaderboard, where every citizen's standing can be read. The Leaderboard of record ranks by points only, in one overall ranking, with rows of initial, name, and points in digit tiles under one star row — and flagship-personal stands at 250 points, rank number one of 26. It is reached from the Calendar (Level 7) through Your Stats, and a defect cure landed on its served build today.
 
 ## What It's Not
-It is not a vanity board, and its numbers are never decorative. Every figure here is the same figure the system itself counts by — the points that weigh a post, rank a citizen, and credit a Smart Link are these points.
+It is not a vanity board, and its numbers are never decorative. Every figure here is drawn from the same record the system itself counts by. And one honesty belongs here: points carrying weight is the law of this network, but points do not yet rank the Hub feed — the feed still ranks pinned-then-newest — so this note never teaches feed ranking by points as a standing fact.
 
 ## Child Note
 It is your star chart on the fridge — except it counts everything, never misses a star, and the Leaderboard standing beside it shows the whole class's chart too, so you can always see exactly where you stand.
 
 ## Grandma Note
-It is the household accounts, kept beautifully: every earning and kindness entered in the book, the totals honest, and the book open to you at any hour — for today, or for any day since you began.
+It is the household accounts, kept beautifully: every earning and kindness entered in the book, the totals honest, and the book open to you at any hour. The top of the book today reads 250 points for flagship-personal, first of 26 — a real standing, from the real record.
 
 ## What It Means
-Your Dashboard is where the network's promises become arithmetic. Points are law in this system — they decide weight, standing, and credit — and this is the room where the citizen can audit that law against their own life, any day, at a glance.
+Your Dashboard is where the network's promises become arithmetic. Points are law in this system — more points, more post weight is the rule — and this is the room where you can audit that law against your own life, at a glance. Where the wiring of that law is still owed, this note says so, because an instrument panel that overclaims is worse than none.
 
 ## Why It Matters
-People trust what they can check. A citizen who can see exactly what they earned and why — beautifully, instantly, for any day — never has to wonder whether the system is fair. They can see that it is.
+People trust what they can check. A citizen who can see exactly what they earned and where they stand — beautifully, instantly — never has to wonder whether the system is fair. They can see that it is.
 
 ## How It Connects
-Your Dashboard is reached from the Calendar (Section 7) through Your Stats; it counts what Smart Links (Section 6) earn, what Smart Notes (Section 8) and posts create, and its leaderboard ranks the citizens of Connections (Section 21) by the same points.
+Your Dashboard is reached from the Calendar (Level 7) through Your Stats; it counts what Smart Links (Level 6) earn and what Smart Notes (Level 8) and posts create, and its Leaderboard ranks the citizens of Connections (Level 21) by points only, in one overall ranking. The Smart Link match door is live in the network; the Dashboard's own link stats, however, rendered dashes at audit — so link earnings are taught as the design, with that stand named, not as proven numbers.
 
 ## How to Apply
-Open your Dashboard to see where you stand. Paste any address to make it a Smart Link, open the Leaderboard to see the whole field, and let the numbers tell you what to do more of.
+Open your Dashboard to see where you stand. Read your TOTAL in its digit tiles, check the points and stats boards, and open the Leaderboard to see the whole field. Let the numbers tell you what to do more of.
 
 ## What's In It For You
-Your standing in this network, proven to you daily: every point accounted for, every day retrievable, nothing about your own progress hidden from you.
+You get your standing in this network, proven to you on a live page: your TOTAL, your points, and your place on a Leaderboard that ranks by points only. You can check the top of that board yourself — flagship-personal, 250 points, number one of 26 — and know it came from the store of record, not from a story. You also get the honest exception in writing: your points do not yet rank the Hub feed, and you will be told the moment that changes.
 
 ## Naya Note
 
-We show a citizen their standing without hiding a single point. Every number on the Dashboard is accounted for, and any day's truth can be pulled back up and checked.
+We show a citizen their standing without hiding a single point. Every number on the Dashboard is accounted for — and where a promise is law but not yet wired, we name it instead of dressing it as done.
 
 ## The Learning
 
-The lesson: your standing is never a mystery. Check the Dashboard and every point is accounted for — today, or any day you choose.
+The lesson: your standing is never a mystery. Check the Dashboard and your points are accounted for — and the one unwired promise is named in plain words, not hidden.
 
 ## Where It Stands Today
-**THE FIX ROUND IS LIVE, AND THE LEADERBOARD STANDS REBUILT** — the served page passed an independent check in full, and the Leaderboard on it was rebuilt from the real points record, then rebuilt once more as a presentation in the network's own boards — live and checker-proven, the real standings standing (225 points at the top at last proof). Named honestly: an independent re-check of the newest Leaderboard face is still owed, and Shawn's eye is the final gate. The day-by-day framing this note once carried is retired: the Dashboard of record is the TOTAL in digit tiles, the points and stats boards, the Smart Link board, and the Leaderboard. **RENAMED BY SHAWN, 2026-12-13:** “The Dashboard: Points and Stats” becomes **Your Dashboard** — points and stats are what it holds, not its name.
+**LIVE, WITH A DEFECT CURE LANDED TODAY** — Your Dashboard stands live at dashboard.nayanet.app, and a defect cure landed today on its served build of record. The Leaderboard of record stands on it: points only, one overall ranking, rows of initial · name · points in digit tiles, one star row; flagship-personal = 250 points, rank #1 of 26 (store truth). The earlier figure in this note — 225 points at the top at last proof — is superseded by the store truth above. Named honestly: the Dashboard's own link stats rendered dashes at audit, and points do not yet rank the Hub feed (pinned-then-newest stands). **RENAMED BY SHAWN, 2026-12-13:** "The Dashboard: Points and Stats" becomes **Your Dashboard** — points and stats are what it holds, not its name.
+**ACCURACY PASS, 2026-12-13: this note was checked line by line against the feature as it stands today and cured to the truth.**
 ## Machine Note
 
 ```json
@@ -57,10 +58,10 @@ The lesson: your standing is never a mystery. Check the Dashboard and every poin
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": "Your Dashboard",
-  "description": "Your Dashboard is the citizen's instrument panel: their TOTAL score standing tall in big digit tiles, the points and stats boards beneath it, their Smart Link board — every link they share and what it earned — and the Leaderboard, where every citizen's standing can be read. It is reached from the Calendar (Section 7) through Your Stats.",
+  "description": "Your Dashboard is the citizen's live instrument panel: your TOTAL score standing tall in big digit tiles, the points and stats boards beneath it, your Smart Link board, and the Leaderboard, where every citizen's standing can be read. The Leaderboard of record ranks by points only, in one overall ranking, with rows of initial, name, and points in digit tiles under one star row — and flagship-personal stands at 250 points, rank number one of 26. It is reached from the Calendar (Level 7) through Your Stats, and a defect cure landed on its served build today.",
   "datePublished": "2026-12-12T20:03:00Z",
   "articleSection": "NayaNET Library",
-  "keywords": "Your Dashboard, points and stats, TOTAL score, digit tiles, Smart Link board, Leaderboard, my score",
+  "keywords": "Your Dashboard, points and stats, TOTAL score, digit tiles, Smart Link board, Leaderboard, points only ranking, flagship-personal 250 points",
   "author": {
     "@type": "Organization",
     "name": "NayaNET",
