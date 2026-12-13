@@ -29,10 +29,10 @@ Every membership site in the world needs a login entrance, and most people have 
 Our Portal stands at nayanet.app, receiving the Welcome (Level 1) and opening onto the whole network. The Smart Portal is the same door in a citizen's hands — and Smart Clubs (Level 25) are Smart Portals: the place where your commerce and your community meet behind one door. A universal series of portal backgrounds is being made for these doors — the carbon fiber family raised to a high-tech mastery entrance, your own image behind it, the marble at the bottom kept — so a Smart Portal can fit any topic in the world and still be unmistakably yours. And if you want an affiliate program on your portal, it hooks into our Ambassador system, tracked through the Ambassador dashboard — a hookup available only to Naya Max citizens.
 
 ## How to Apply / How to Use
-To access ours: come to nayanet.app, give your name, and walk in — you are standing in the original. To build yours: take the Smart Portal template, put your brand on it and your own background image behind it, set your area free or paid, and place it in front of your membership, club, course, lesson, or product. When a visitor arrives, they pay if it is paid, they log in, and they are in that area — the same easy steps you took at ours.
+To access ours: come to nayanet.app, give your name, and walk in — you are standing in the original. To build yours: take the Smart Portal template, put your brand on it and your own background image behind it, set your area free or paid, and place it in front of your membership, club, course, lesson, or product. When a visitor arrives, they pay if it is paid, they log in, and they are in that area — the same easy steps you took at ours. And here is what makes this door a funnel with one step: creating a portal IS your email capture. The visitor puts in their email to pay — or to enter free — so the whole funnel collapses to one step: door, email, member. Straight in, boom, now they're a member. No separate landing page, no opt-in page, no checkout chain — free memberships given away or products behind the paywall, it is the same door.
 
 ## What's In It For You
-You came through this door yourself — and you get this same door for your own products. And what you sell through it is yours: on your Smart Portal you keep 100% of the commission, with your own buy links — the house takes no cut of your own sales through your own portal. You never pay a builder to invent an entrance, and you never apologize for a clumsy one: your membership, your club, your course opens behind a world-class door that carries your brand and your picture. Your visitors get one clear way in — pay if it is paid, log in, and they are in — and you get to spend your time on what is behind the door, not on the door.
+You came through this door yourself — and you get this same door for your own products. And what you sell through it is yours: on your Smart Portal you keep 100% of the commission, with your own buy links — the house takes no cut of your own sales through your own portal. You never pay a builder to invent an entrance, and you never apologize for a clumsy one: your membership, your club, your course opens behind a world-class door that carries your brand and your picture. Your list builds itself at the door: every member arrives with their email already given, because giving it is how they came in. Your visitors get one clear way in — pay if it is paid, log in, and they are in — and you get to spend your time on what is behind the door, not on the door.
 
 ## Naya Note
 
@@ -54,7 +54,7 @@ The lesson: a great entrance is not a page, it is a template. Build the door onc
   "description": "The Naya Portal is NayaNET's own entrance — the beautiful front door of this network, and the original of a template every citizen gets. That template is the Smart Portal: your own portal pay page into your memberships, clubs, courses, lessons, and products — free or paid, you pay if it is paid, you log in, and boom, you are in that area. One entrance, made once and never recreated: ours carries our own products — the Academy, Mastery, and the Four Pillars — and yours carries your brand, with your own background image behind it.",
   "datePublished": "2026-12-12T19:34:30Z",
   "articleSection": "NayaNET Library",
-  "keywords": "Naya Portal, Smart Portal, portal template, portal pay page, paywall page, membership login page, citizen branded entrance, Smart Clubs, Academy, Mastery, Four Pillars",
+  "keywords": "Naya Portal, Smart Portal, portal template, portal pay page, paywall page, membership login page, citizen branded entrance, Smart Clubs, Academy, Mastery, Four Pillars, email capture, one-step funnel, door to member",
   "topics": [
     "Naya Portal",
     "Smart Portal",
@@ -69,6 +69,10 @@ The lesson: a great entrance is not a page, it is a template. Build the door onc
     {
       "@type": "Thing",
       "name": "Smart Portal"
+    },
+    {
+      "@type": "Thing",
+      "name": "Email Capture"
     },
     {
       "@type": "WebSite",
