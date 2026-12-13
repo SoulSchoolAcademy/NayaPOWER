@@ -14,7 +14,7 @@ SN-5074 · SYSTEM / NayaNET Library
 The worlds you have made and joined are yours — they should stand on a shelf you can see, the way your own books stand in your own room, each one a place you can walk back into. And a shelf is for sharing: from here you join the worlds that call you, and share the ones you love with your people.
 
 ## In a Nutshell
-Share Worlds is the citizen's shelf: every world they have founded or joined, standing as a real row in their own place — one tap to enter, its kind and its life visible at a glance — and the place where worlds are joined and shared, because 16 is join and share.
+Share Worlds is the citizen's shelf: every world they have founded or joined, standing as a real row in their own place — one tap to enter, its kind and its life visible at a glance — and the place where worlds are joined and shared, because 16 is join and share. The worlds you have made and joined are yours — they should stand on a shelf you can see, the way your own books stand in your own room, each one a place you can walk back into. And a shelf is for sharing: from here you join the worlds that call you, and share the ones you love with your people.
 
 ## What It's Not
 It is not a list of links, and it is not a graveyard of worlds you half-remember joining. A shelf you cannot trust — seeded, guessed, or showing someone else's worlds — is worse than no shelf at all.
