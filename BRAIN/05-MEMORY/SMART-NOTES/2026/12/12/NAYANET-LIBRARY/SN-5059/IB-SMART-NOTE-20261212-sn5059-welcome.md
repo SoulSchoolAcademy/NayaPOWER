@@ -14,7 +14,7 @@ SN-5059 · SYSTEM / NayaNET Library
 Welcome. Before anything is asked of you here, something is given to you. That is the first thing to know about this place, and it is on purpose.
 
 ## In a Nutshell
-The Welcome is the front door of NayaNET, and it opens with a gift, not a sales pitch. A new citizen arrives, receives the Gift of Wisdom, and is carried — step by step, present by present — into their own world inside the network.
+The Welcome is the front door of NayaNET, and it opens with a gift, not a sales pitch. A new citizen arrives, receives the Gift of Wisdom, and is carried — step by step, present by present — into their own world inside the network. Before anything is asked of you here, something is given to you — that is the first thing to know about this place, and it is on purpose.
 
 ## What It's Not
 It is not a sign-up form with a smile painted on it. It is not a funnel. Nobody is squeezed, rushed, or tricked at this door — a door that begins by taking could never be trusted with everything that comes after it.
