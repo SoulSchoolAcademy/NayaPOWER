@@ -49,17 +49,18 @@ The lesson: a great entrance is not a page, it is a template. Build the door onc
 ```json
 {
   "@context": "https://schema.org",
-  "@type": "CreativeWork",
-  "name": "Naya Portal",
+  "@type": "Article",
   "headline": "Naya Portal",
   "description": "The Naya Portal is NayaNET's own entrance — the beautiful front door of this network, and the original of a template every citizen gets. That template is the Smart Portal: your own portal pay page into your memberships, clubs, courses, lessons, and products — free or paid, you pay if it is paid, you log in, and boom, you are in that area. One entrance, made once and never recreated: ours carries our own products — the Academy, Mastery, and the Four Pillars — and yours carries your brand, with your own background image behind it.",
-  "url": "https://nayanet.app/hub#library/sn-5060",
   "datePublished": "2026-12-12T19:34:30Z",
-  "author": {
-    "@type": "Organization",
-    "name": "NayaNET Library"
-  },
+  "articleSection": "NayaNET Library",
   "keywords": "Naya Portal, Smart Portal, portal template, portal pay page, paywall page, membership login page, citizen branded entrance, Smart Clubs, Academy, Mastery, Four Pillars",
+  "topics": [
+    "Naya Portal",
+    "Smart Portal",
+    "Portal Template",
+    "Membership Entrance"
+  ],
   "about": [
     {
       "@type": "Thing",
@@ -70,12 +71,9 @@ The lesson: a great entrance is not a page, it is a template. Build the door onc
       "name": "Smart Portal"
     },
     {
-      "@type": "Thing",
-      "name": "Portal Template"
-    },
-    {
-      "@type": "Thing",
-      "name": "Membership Entrance"
+      "@type": "WebSite",
+      "name": "NayaNET",
+      "url": "https://nayanet.app/"
     }
   ],
   "mentions": [
@@ -85,9 +83,48 @@ The lesson: a great entrance is not a page, it is a template. Build the door onc
     },
     {
       "@type": "Thing",
+      "name": "About Us"
+    },
+    {
+      "@type": "Thing",
+      "name": "Smart Mail"
+    },
+    {
+      "@type": "Thing",
+      "name": "The Ecosystem / Smart Feeds"
+    },
+    {
+      "@type": "Thing",
+      "name": "Your Dashboard"
+    },
+    {
+      "@type": "Thing",
       "name": "Smart Clubs"
     }
   ],
-  "sameAs": "https://nayanet.app/"
+  "author": {
+    "@type": "Organization",
+    "name": "NayaNET",
+    "url": "https://nayanet.app/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "NayaNET",
+    "url": "https://nayanet.app/"
+  },
+  "isPartOf": [
+    {
+      "@type": "CollectionPage",
+      "name": "NayaNET Library",
+      "url": "https://nayanet.app/hub"
+    },
+    {
+      "@type": "WebSite",
+      "name": "NayaNET",
+      "url": "https://nayanet.app/"
+    }
+  ],
+  "url": "https://nayanet.app/hub#/smart-notes/ibsmartnote20261212sn5060portal",
+  "sameAs": "https://github.com/SoulSchoolAcademy/NayaPOWER/blob/main/BRAIN/05-MEMORY/SMART-NOTES/2026/12/12/NAYANET-LIBRARY/SN-5060/IB-SMART-NOTE-20261212-sn5060-portal.md"
 }
 ```
