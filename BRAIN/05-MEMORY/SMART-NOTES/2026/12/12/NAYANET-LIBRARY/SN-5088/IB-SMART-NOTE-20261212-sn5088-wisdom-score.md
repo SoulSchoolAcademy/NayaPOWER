@@ -14,7 +14,7 @@ SN-5088 · SYSTEM / NayaNET Library
 The last section is the mirror at the end of the climb: having walked the ladder from harm to wisdom, where do you stand? Wisdom Score answers — kindly, exactly, and with the next rung in view.
 
 ## In a Nutshell
-Wisdom Score is the assessment that reads a citizen's answers against the nineteen rungs of the Wisdom Ladder and shows them their standing — from the depths of choosing harm to the heights of the wise one — with the teaching of the rung they stand on, in the book's own voice.
+Wisdom Score is the assessment that reads a citizen's answers against the nineteen rungs of the Wisdom Ladder and shows them their standing — from the depths of choosing harm to the heights of the wise one — with the teaching of the rung they stand on, in the book's own voice. The last section is the mirror at the end of the climb: having walked the ladder from harm to wisdom, where do you stand? Wisdom Score answers — kindly, exactly, and with the next rung in view.
 
 ## What It's Not
 It is not a judgement of a person's worth, and it is never a sentence. A rung is a place you are standing, not a name you are given — and every rung on this ladder has a teaching and a way up.
