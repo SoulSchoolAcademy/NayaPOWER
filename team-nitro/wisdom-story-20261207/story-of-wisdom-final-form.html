@@ -9755,5 +9755,46 @@ body.page-owner .clone-btn-edit{display:inline-flex}
 })();
 </script>
 
+<script>
+/* chapterfix-r6 — THE MIDDLE CLICK GOES IN, NEVER TO THE CHAPTER
+   (Shawn's live-eye defect report, 2026-12-12 ~16:05 MST).
+   chapterfix-r5 bound the slide picture (#slideImg) to one-frame
+   advance after BOOK FIX 11 re-wired the forward end to a whole-
+   chapter jump. Two doors were left on that same chapter-jump path:
+   (1) the announcement board (.uf-announce-layer) — its centre tap
+   still calls btnForward.click(), i.e. __overForward, a whole-chapter
+   jump, from the MIDDLE board. Any author/owner-placed chapter board
+   carries an announce layer (chapterStarter ships one), so a middle
+   tap on such a board goes to the chapter instead of going in.
+   (2) the picture frame (#slideMain) — r5 guarded the img element
+   itself; the frame around it was left to fall through.
+   This seam mirrors r5 exactly: capture phase, ahead of every other
+   handler, a tap on either surface steps ONE frame via
+   window.__stepForward() and never reaches the chapter jump.
+   #slideImg itself stays r5's — this guard never steps for it
+   (r5's capture guard uses stopPropagation, which does not stop a
+   second listener on the same node; stepping here too walked +2,
+   caught by the r6 proof walk and cured in this final form).
+   Genuine doors keep their doors: the announce board's own button
+   (button/a/[data-go]) still opens its link; the frame's tools
+   (swap/add/fs/N) keep theirs. */
+(function(){
+  function guard(e){
+    if (!window.__stepForward) return;
+    var t = e.target;
+    if (!t || !t.closest) return;
+    if (t.closest('#slideImg')) return;
+    var inAnnounce = t.closest('.uf-announce-layer');
+    var inFrame = t.closest('#slideMain');
+    if (!inAnnounce && !inFrame) return;
+    if (t.closest('button, a, input, select, textarea, [data-go], .swap-btn, .add-btn, .fs-btn, .ib-n, audio, video, iframe, [contenteditable]')) return;
+    e.stopPropagation();
+    if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+    e.preventDefault();
+    window.__stepForward();
+  }
+  window.addEventListener('click', guard, true);
+})();
+</script>
 </body>
 </html>
