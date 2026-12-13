@@ -60,11 +60,11 @@ You gain a name for where you are standing, and a story that has already walked 
 
 - **@type:** Article
 - **headline:** The Quiet Mind
-- **description:** There comes a moment when you stop running, stop reacting and simply become still. And in that quiet moment, you discover something extraordinary: your next choice is…
+- **description:** There comes a moment when you stop running, stop reacting and simply become still. And in that quiet moment, you discover something extraordinary: your next choice is still unwritten. That is the chapter "The Quiet Mind", rung [0] of the Wisdom Ladder. Its teaching, in the story's own closing words: Before wisdom is knowing what to do, it is knowing what wisdom is not — do no harm; stand at the line with nothing pulling you.
 - **keywords:** Wisdom Ladder, The Quiet Mind, rung 0 of the Wisdom Ladder, the quiet mind, the line between who you were and who you could become, stillness before choosing, do no harm, direction chosen at the line, Smart Note, NayaNET
 - **about:** The Wisdom Ladder (the nineteen-rung story of the Wisdom Ladder) · rung 0 — The Quiet Mind · the chapter's teaching: "Before wisdom is knowing what to do, it is knowing what wisdom is not — do no harm; stand at the line with nothing pulling you." · connects to [+1] First Light
 - **rung:** 0
-- **articleSection:** Wisdom
+- **articleSection:** Wisdom Ladder · The Quiet Mind — The Quiet Mind With No Direction · rung 0
 - **datePublished:** 2026-12-11T20:30:00Z
 - **author:** NayaNET (Organization, https://nayanet.app/)
 - **publisher:** NayaNET (Organization, https://nayanet.app/)
