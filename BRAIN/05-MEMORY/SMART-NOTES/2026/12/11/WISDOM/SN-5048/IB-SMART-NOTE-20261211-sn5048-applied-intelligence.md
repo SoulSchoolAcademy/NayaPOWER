@@ -60,11 +60,11 @@ You gain a name for where you are standing, and a story that has already walked 
 
 - **@type:** Article
 - **headline:** Applied Intelligence
-- **description:** Of all the things you could do in this moment, somewhere there is a choice that could create more genuine value than the others. Learning to recognize it is one of…
+- **description:** Of all the things you could do in this moment, somewhere there is a choice that could create more genuine value than the others. Learning to recognize it is one of life's most powerful abilities. That is the chapter "Applied Intelligence", rung [+6] of the Wisdom Ladder. Its teaching, in the story's own closing words: The best possible move is a practice, not a talent — think, weigh, then move.
 - **keywords:** Wisdom Ladder, Applied Intelligence, rung +6 of the Wisdom Ladder, applied intelligence, the best possible move, think weigh then move, the choice that creates the most genuine value, Smart Note, NayaNET
 - **about:** The Wisdom Ladder (the nineteen-rung story of the Wisdom Ladder) · rung +6 — Applied Intelligence · the chapter's teaching: "The best possible move is a practice, not a talent — think, weigh, then move." · connects to [+7] Integrated Intelligence
 - **rung:** +6
-- **articleSection:** Wisdom
+- **articleSection:** Wisdom Ladder · Applied Intelligence · rung +6
 - **datePublished:** 2026-12-11T20:30:00Z
 - **author:** NayaNET (Organization, https://nayanet.app/)
 - **publisher:** NayaNET (Organization, https://nayanet.app/)
