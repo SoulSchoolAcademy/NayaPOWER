@@ -27809,3 +27809,650 @@ body.l5-typing .l5-showtop{display:flex}
 })();
 
 </script>
+
+<style id="l6-seam-css">
+/* ═══ LEG 6 SEAM CSS — SMART MAIL · SHAWN'S TWO CORRECTIONS · 2026-12-12 ═══
+   Steer 1: the Messenger board stands full width (no reserved side panel);
+   the conversations rail is a pop-over; the switch row is the hub switcher
+   (Mail · Messenger · Personal); the organizer's tabs are the mail boxes
+   (seeded through the tabs unit's own stores, in seam6.js).
+   Steer 2: the mail composer stands as the Hub's Smart Post block — the
+   shell classes and blocktop construction are the Hub's own (the page
+   already carries the harvested .intel-board / .ib-* dress); below the
+   block, ONE bar: the module's own Smart Button row (Add a file · Save ·
+   Preview · Schedule · Send) + the send-to dropdown.
+   Transplanted rule (1): .ib-subtitle — from the served Hub build
+   ee3cae39… (leg4/hub-served-now.html), sha256 of the rule
+   bc8faf4924b0fdd51d89751a74758428c5649130ef28c3cf9cf3235fff32d2a7 —
+   the one blocktop rule the mail page did not already carry. */
+
+/* ── the one transplanted Hub rule ── */
+.ib-subtitle{font-size:19px;color:#f2f2f6;text-align:center;margin:6px 0 2px;font-weight:500;letter-spacing:.02em;line-height:1.4}
+
+/* ── STEER 1b · the hub switcher row (the leg-5 lens row, re-purposed) ── */
+#l5-lens{grid-template-columns:1fr 1fr 1fr !important}
+#l5-lens .l6-hub{position:relative;flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;gap:8px}
+#l5-lens .l6-hub > span:last-child{font-weight:700;letter-spacing:.05em}
+@media (max-width:700px){
+  #l5-lens .l6-hub{display:none}
+  #l5-lens .l6-hub.on{display:flex}
+}
+
+/* ── STEER 1a · the conversations rail is a pop-over, never a standing panel ── */
+#rp-rail-dm{display:none !important}
+#rp-rail-dm.l6-open{display:block !important;position:fixed;top:118px;right:14px;width:248px;max-height:calc(100vh - 210px);overflow:auto;background:#101216;border:1.5px solid rgba(255,255,255,.16);border-radius:16px;padding:12px;z-index:34;box-shadow:0 18px 34px rgba(0,0,0,.75)}
+@media (max-width:700px){
+  #rp-rail-dm.l6-open{top:104px;right:10px;width:min(300px,86vw)}
+}
+/* the people button, tight in the board's top-right corner */
+#face-dm{position:relative}
+#l6-people{position:absolute;top:10px;right:12px;z-index:36}
+/* the pop-over's close, seated on the rail's own corner while it stands open */
+#l6-railx{position:fixed;top:124px;right:20px;z-index:37;display:none !important}
+body.l6-rail-open #l6-railx{display:flex !important}
+@media (max-width:700px){
+  #l6-railx{top:110px;right:16px}
+}
+
+/* ── STEER 2 · the composer as the Smart Post block ── */
+/* the blocktop orb's dress — the Hub's own .ib-card-orb rule, transplanted
+   verbatim from the served Hub bytes (leg4/hub-served-now.html, rule
+   sha256 11554120ca0ffef812c4c88871efa47a4a3d4bfa5dd9454763b25a79676c29b4);
+   the mail page carried only the breathe animation for this class, so the
+   orb stood size-less and hidden — the rule is the part, taken exact */
+.ib-card-orb{--s:42px!important;width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important;flex:none!important;margin:1px 0 0 18px!important;display:block!important;background:radial-gradient(circle at 34% 26%, #ffffff 0%, rgba(255,255,255,.95) 14%, rgba(255,255,255,.38) 28%, transparent 44%),radial-gradient(circle at 50% 60%, rgba(255,255,255,.22) 0%, transparent 48%),radial-gradient(circle at 50% 50%, var(--oc) 0%, color-mix(in srgb, var(--oc) 88%, #fff) 28%, color-mix(in srgb, var(--oc) 72%, #000) 68%, #050507 100%)!important;box-shadow:inset 0 -10px 20px rgba(0,0,0,.55),0 0 32px rgba(var(--oc-rgb),1),0 0 72px -6px rgba(var(--oc-rgb),.75),0 18px 38px rgba(0,0,0,.65)!important;filter:none!important;}
+/* the mail page carries its own suppression — .intel-board .ib-blocktop
+   .ib-card-orb{display:none!important} in the base bytes — which outranks
+   the Hub rule above (0,3,0 over 0,1,0). The same Hub dress, seated on
+   the composer's own board id (1,3,0), so the post block's orb stands
+   the way it stands on the Hub. Values identical, byte for byte. */
+#mailBoard.intel-board .ib-blocktop .ib-card-orb{--s:42px!important;width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important;flex:none!important;margin:1px 0 0 18px!important;display:block!important;background:radial-gradient(circle at 34% 26%, #ffffff 0%, rgba(255,255,255,.95) 14%, rgba(255,255,255,.38) 28%, transparent 44%),radial-gradient(circle at 50% 60%, rgba(255,255,255,.22) 0%, transparent 48%),radial-gradient(circle at 50% 50%, var(--oc) 0%, color-mix(in srgb, var(--oc) 88%, #fff) 28%, color-mix(in srgb, var(--oc) 72%, #000) 68%, #050507 100%)!important;box-shadow:inset 0 -10px 20px rgba(0,0,0,.55),0 0 32px rgba(var(--oc-rgb),1),0 0 72px -6px rgba(var(--oc-rgb),.75),0 18px 38px rgba(0,0,0,.65)!important;filter:none!important;}
+/* the mail module hides the blocktop inside its intel-boards —
+   .intel-board .ib-blocktop{display:none!important} in the base bytes,
+   its own comment: a transplant in the mail face removes the node from
+   its FEED cards. The composer is not a feed card: Shawn's cure seats
+   the post block whole on it (2026-12-12 ~13:13 MST), so this one
+   board, by its own id, stands its blocktop — laid out by the page's
+   own grid rule (1fr auto 1fr, the identity centred), dressed by the
+   page's own blocktop background. No other board is touched. */
+#mailBoard.intel-board .ib-blocktop{display:grid !important}
+/* New Mail stands in a head row above the block — never on its corner */
+#l6-apphead{display:flex;justify-content:flex-end;margin:0 0 10px}
+#l6-apphead #f20NewMail{position:static !important}
+/* blocktop glue (the block's own dress stands in the page already) */
+#mailBoard .ib-blocktop{margin:0 0 8px}
+#mailBoard .l6-titlewrap{flex:1;min-width:0}
+#mailBoard .ib-blocktop .mail-date{display:block !important;text-align:left;margin:6px 0 0}
+/* the clone seats sit IN their row (the Queen-clone absolute seat is for
+   Queen boards; in the signature row the seats are inline by the qbs
+   seam's own CSS — the absolute seat is what threw the Send clone across
+   the board's top: the layered send) */
+#mailApp .qbs-sigacts .clone-btn-slot{position:static !important}
+/* ── the ONE bar under the block ── */
+#l6-mailbar{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:14px 2px 6px}
+#l6-mailbar .qbs-sigacts{margin:0}
+#l6-mailbar .lc-addressrow{display:flex;align-items:center;gap:8px;color:#fff;font-size:17px}
+#l6-mailbar .mail-dd{position:relative}
+#l6-savemenu{position:relative;display:inline-flex}
+#l6-savemenu .mail-dd-menu{position:absolute;left:0;bottom:calc(100% + 8px);z-index:60}
+/* the retired foot generations never show a second bar */
+#l6-hold{display:none !important}
+
+</style>
+<script id="l6-seam">
+/* ═══ LEG 6 SEAM — SMART MAIL · SHAWN'S TWO CORRECTIONS · 2026-12-12 ═══
+   Base = the leg-5 build (the mail module of record). The Hub is a
+   read-only source. One renderer; the address stays mail's own.
+   STEER 1 (his live call, ~13:09 MST): (a) no reserved black panel on the
+   Messenger board — the conversations rail pops open from a people button
+   seated tight in the board's top-right corner; (b) the switch row is the
+   hub switcher — Mail · Messenger · Personal, the hub you are in marked,
+   on mobile only the hub you are in; (c) the organizer's tabs are the
+   mail boxes, never the post feed's topics — seeded through the tabs
+   unit's own stores (below, at parse time, before the first strip build).
+   STEER 2 (~13:13 MST + the 13:16 finishing details): the mail composer
+   IS the Hub's Smart Post block with the social row off — the block shell
+   and blocktop are the Hub's own construction; the module's headline,
+   subheadline (the email's optional first line) and date organs sit in
+   the block's seats; the signature module closes the block; below it ONE
+   bar — the module's own Smart Button row (Add a file · Save · Preview ·
+   Schedule · Send) + the send-to dropdown. The duplicate send generations
+   (the sticky hz foot, the f13 row, the mis-seated Send clone) retire to
+   a hidden hold, wired, never standing. */
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  /* ── STEER 1c · THE ORGANIZER'S TABS ARE THE MAIL BOXES ──
+     The tabs unit's own doors: its removed-system store retires the post
+     feed's cluster tabs (and the box topic tabs) on this page; its human
+     store carries the three boxes as standing tabs, so the strip reads
+     All · Personal · Business · World. A box tab's pill drives the leg-5
+     joint by its topic, like any tab. Seeded once per box — a citizen's
+     own removal of a box tab is respected (the seed mark stays). */
+  (function seedTabs() {
+    try {
+      var RK = 'nayanet.feed.smartTabs.removedSys.v1';
+      var removed = [];
+      try { removed = JSON.parse(localStorage.getItem(RK)) || []; } catch (e) { removed = []; }
+      if (!Array.isArray(removed)) removed = [];
+      ['cluster-intelligent-internet', 'cluster-ai-is-hiring', 'cluster-nayanet-naya',
+       'cluster-smart-notes', 'cluster-private-network', 'cluster-ambassador',
+       't-personal', 't-business', 't-world'].forEach(function (id) {
+        if (removed.indexOf(id) < 0) removed.push(id);
+      });
+      localStorage.setItem(RK, JSON.stringify(removed));
+      var HK = 'nayanet.feed.smartTabs.v1', MK = 'l6.boxtabs.seeded.v1';
+      var human = [], seeded = [];
+      try { human = JSON.parse(localStorage.getItem(HK)) || []; } catch (e) { human = []; }
+      try { seeded = JSON.parse(localStorage.getItem(MK)) || []; } catch (e) { seeded = []; }
+      if (!Array.isArray(human)) human = [];
+      if (!Array.isArray(seeded)) seeded = [];
+      var changed = false;
+      [['personal', 'Personal'], ['business', 'Business'], ['world', 'World']].forEach(function (pair) {
+        var topic = pair[1];
+        var stands = human.some(function (h) { return h && h.topic === topic; });
+        if (!stands && seeded.indexOf(topic) < 0) {
+          human.push({ id: 'l6-box-' + pair[0], label: topic, topic: topic, kind: 'human', heart: false, star: false, url: null });
+          seeded.push(topic); changed = true;
+        }
+      });
+      if (changed) {
+        localStorage.setItem(HK, JSON.stringify(human));
+        localStorage.setItem(MK, JSON.stringify(seeded));
+      }
+    } catch (e) { /* storage closed: the strip keeps its leg-5 face */ }
+  })();
+
+  function hold() {
+    var h = $('#l6-hold');
+    if (!h) {
+      h = document.createElement('div');
+      h.id = 'l6-hold';
+      h.setAttribute('aria-hidden', 'true');
+      ($('.lc-main') || document.body).appendChild(h);
+    }
+    return h;
+  }
+
+  /* ── STEER 1b · THE HUB SWITCHER ── */
+  var JEWEL = {
+    personal: '<span class="jewel" style="--jc:#07925f;--jcg:rgba(7,146,95,.72)" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l7 10-7 10L5 12z"/></svg></span>'
+  };
+  var HUBS = [
+    { id: 'mail', label: 'Mail', theme: 'theme-purple', jewel: '' },
+    { id: 'messenger', label: 'Messenger', theme: 'theme-white', jewel: '' },
+    { id: 'personal', label: 'Personal', theme: 'theme-green', jewel: JEWEL.personal }
+  ];
+  function currentHub() {
+    var dm = $('#face-dm'), mail = $('#face-mail');
+    if (dm && dm.classList.contains('on')) return 'messenger';
+    var box = 'world';
+    try { if (window.__mailOrg) box = __mailOrg.current(); } catch (e) {}
+    if (mail && mail.classList.contains('on') && box === 'personal') return 'personal';
+    return 'mail';
+  }
+  function syncSwitcher() {
+    var cur = currentHub();
+    $$('#l5-lens .l6-hub').forEach(function (b) {
+      var on = b.getAttribute('data-hub') === cur;
+      b.classList.toggle('on', on);
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-current', on ? 'true' : 'false');
+    });
+  }
+  function goHub(h) {
+    try {
+      if (h === 'messenger') { var dm = $('#ft-dm'); if (dm) dm.click(); }
+      else if (h === 'mail') { var m = $('#ft-mail'); if (m) m.click(); }
+      else if (h === 'personal') {
+        var m2 = $('#ft-mail'); if (m2) m2.click();
+        if (window.__mailOrg) __mailOrg.set('personal');
+        setTimeout(function () { try { __mailOrg.set('personal'); } catch (e) {} syncSwitcher(); }, 240);
+      }
+    } catch (e) {}
+    setTimeout(syncSwitcher, 80);
+    setTimeout(syncSwitcher, 600);
+  }
+  function buildSwitcher() {
+    var lens = $('#l5-lens');
+    if (!lens || lens.querySelector('.l6-hub')) return;
+    if (!lens.querySelector('.lens-tab')) return; /* leg 5 assembles first */
+    lens.innerHTML = '';
+    HUBS.forEach(function (h) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'primo elev-2 l6-hub ' + h.theme;
+      b.setAttribute('data-hub', h.id);
+      b.setAttribute('aria-label', h.label + ' hub');
+      b.innerHTML = h.jewel + '<span>' + h.label + '</span>';
+      b.addEventListener('click', function () { goHub(h.id); });
+      lens.appendChild(b);
+    });
+    syncSwitcher();
+  }
+
+  /* ── STEER 1a · THE RAIL POPS OPEN; NOTHING RESERVES ITS SPACE ── */
+  var PEOPLE_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.6"/><path d="M2.8 19.6c.8-3.2 3.2-4.8 6.2-4.8s5.4 1.6 6.2 4.8"/><circle cx="17" cy="9" r="2.7"/><path d="M16.4 14.9c2.3.2 4 1.6 4.7 4"/></svg>';
+  function setRail(open) {
+    var rail = $('#rp-rail-dm');
+    if (!rail) return;
+    if (open) seatRail(rail);
+    rail.classList.toggle('l6-open', !!open);
+    document.body.classList.toggle('l6-rail-open', !!open);
+  }
+  /* the rail's own dress seats it at the VIEWPORT's right edge (the
+     module's ≥1280px rule) — on a wide screen the app column is
+     narrower than the viewport, and the pop-over landed in the black
+     margin beside the board. Seat it over the board's own right edge
+     instead: positioning only, the module's panel untouched. On the
+     phone the face spans the viewport and the seat is the module's. */
+  function seatRail(rail) {
+    var face = $('#face-dm');
+    if (!face) return;
+    var fr = face.getBoundingClientRect();
+    var off = Math.max(14, Math.round(window.innerWidth - fr.right + 12));
+    rail.style.right = off + 'px';
+    var x = $('#l6-railx');
+    if (x) x.style.right = (off + 6) + 'px';
+  }
+  function buildRail() {
+    var face = $('#face-dm');
+    if (!face) return;
+    if (!$('#l6-people')) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.id = 'l6-people';
+      b.className = 'powercast-topbtn';
+      b.setAttribute('aria-label', 'Messages — your conversations');
+      b.title = 'Your conversations';
+      b.innerHTML = PEOPLE_SVG;
+      b.addEventListener('click', function () {
+        var rail = $('#rp-rail-dm');
+        setRail(!(rail && rail.classList.contains('l6-open')));
+      });
+      face.appendChild(b);
+    }
+    if (!$('#l6-railx')) {
+      var x = document.createElement('button');
+      x.type = 'button';
+      x.id = 'l6-railx';
+      x.className = 'powercast-topbtn';
+      x.setAttribute('aria-label', 'Close conversations');
+      x.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>';
+      x.addEventListener('click', function () { setRail(false); });
+      document.body.appendChild(x);
+    }
+    var rail = $('#rp-rail-dm');
+    if (rail && !rail.__l6wired) {
+      rail.__l6wired = true;
+      rail.addEventListener('click', function (ev) {
+        if (ev.target.closest && ev.target.closest('.rp-rail-item')) setTimeout(function () { setRail(false); }, 60);
+      });
+    }
+  }
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') setRail(false); });
+
+  /* ── STEER 2 · THE COMPOSER IS THE SMART POST BLOCK, SOCIAL OFF ── */
+  function buildComposer() {
+    var board = $('#mailBoard'), app = $('#mailApp');
+    if (!board || !app) return;
+    /* the block shell — the Hub's own classes + the Smart Post tone
+       (intelBoard: a smart-post carries emerald #07925f / rgba(7,146,95,.4)) */
+    if (!board.classList.contains('intel-board')) {
+      board.classList.add('intel-board', 'gboard-note', 'gbscope', 'tone-green');
+      board.style.setProperty('--c', '#07925f');
+      board.style.setProperty('--cg', 'rgba(7,146,95,.4)');
+    }
+    /* New Mail in a head row above the block — off its corner */
+    var nm = $('#f20NewMail');
+    if (nm) {
+      var head = $('#l6-apphead');
+      if (!head) {
+        head = document.createElement('div');
+        head.id = 'l6-apphead';
+        app.insertBefore(head, app.firstChild);
+      }
+      if (nm.parentElement !== head) head.appendChild(nm);
+    }
+    /* the blocktop — the Hub's construction: identity (orb + title wrap);
+       the module's own organs sit in the seats: the headline field, the
+       subheadline (the email's optional first line), the date stamp */
+    var top = board.querySelector(':scope > .ib-blocktop.l6-top');
+    if (!top) {
+      top = document.createElement('div');
+      top.className = 'ib-blocktop l6-top';
+      var ident = document.createElement('div');
+      ident.className = 'ib-identity';
+      var orb = document.createElement('span');
+      orb.className = 'orb orb--sm ib-card-orb';
+      orb.setAttribute('aria-hidden', 'true');
+      orb.style.setProperty('--oc', '#07925f');
+      orb.style.setProperty('--oc-rgb', '7,146,95');
+      orb.style.animation = 'orb-breathe 16s ease-in-out infinite';
+      var tw = document.createElement('div');
+      tw.className = 'l6-titlewrap';
+      ident.appendChild(orb);
+      ident.appendChild(tw);
+      top.appendChild(ident);
+      board.insertBefore(top, board.firstChild);
+    }
+    var tw2 = top.querySelector('.l6-titlewrap');
+    /* the headline's fieldwrap (.f27-headbox) is the module seam's own
+       seat and is NOT moved: leg 6's first build moved it into the title
+       wrap, and the seam answered by rebuilding its headbox around the
+       bar (diag6d: the bar carried the f27-headbox class with the
+       headline + head kit inside). The headline stands in the board's
+       head zone, directly under the blocktop — the seam's own seat. */
+    var sub = board.querySelector('.mail-subhead-onboard');
+    if (sub && sub.parentElement !== tw2) { sub.classList.add('ib-subtitle'); tw2.appendChild(sub); }
+    var date = $('#mailDate');
+    if (date) {
+      if (date.parentElement !== tw2) tw2.appendChild(date);
+      if (date.style.display === 'none') date.style.display = '';
+    }
+    /* THE BAR — the block's foot, seated as the board's last child:
+       the module's own Smart Button row, the addressee, the send-to
+       dropdown, the save menu's seat. (First build seated it after the
+       board in #mailApp; the f27 seam adopted that sibling as its
+       headbox — diag6d. Inside the board it is the block's foot, where
+       the module's own later seams already seat the send organs.) */
+    var bar = $('#l6-mailbar');
+    if (!bar) {
+      bar = document.createElement('div');
+      bar.id = 'l6-mailbar';
+      board.appendChild(bar);
+    } else if (bar.parentElement !== board) {
+      board.appendChild(bar);
+    }
+    var sig = app.querySelector('.qbs-sigacts');
+    if (sig && sig.parentElement !== bar) bar.appendChild(sig);
+    /* the addressee row is NOT moved: it is the f27 seam's headbox organ,
+       and the seam crowns whatever parent holds it as its headbox,
+       dragging the headline + head kit in (proven twice, diag6d/6e).
+       It stands in the headbox over the headline's field — stacked, not
+       overlapping (the base's own arrangement, probe6c) — and the walk
+       proves the two never intersect. */
+    var destDd = app.querySelector('.mail-dd:has(#mailDestBtn)');
+    if (destDd && destDd.parentElement !== bar) bar.appendChild(destDd);
+    var sm = $('#mailSaveMenu');
+    if (sm) {
+      var wrap = $('#l6-savemenu');
+      if (!wrap) {
+        wrap = document.createElement('span');
+        wrap.id = 'l6-savemenu';
+        bar.appendChild(wrap);
+      }
+      if (sm.parentElement !== wrap) wrap.appendChild(sm);
+    }
+    /* the sticky hz foot generation retires to the hold — wired, never
+       standing (the Smart Buttons in the bar dispatch to its organs).
+       The f27 Done row is NOT held: it is the seam's own save-state row,
+       the seam re-seats it on every rebuild (diag6e), and with New Mail
+       re-seated above the block the corner crash it figured in is cured
+       by the New Mail move alone. */
+    holdFoot(app);
+    focusFreshComposer(board);
+  }
+
+  function holdFoot(app) {
+    /* the OUTER send bar is the held element (it carries the f13 row
+       inside it); holding the inner row alone let the module rebuild
+       the row in place and left the bar standing in the board */
+    var foot = (app && app.querySelector('.mail-sendbar')) || $('#f13SendRow');
+    if (foot && foot.parentElement !== hold()) hold().appendChild(foot);
+  }
+
+  /* the module rebuilds its send foot on its own events, on its own
+     timing — a rebuild can land between assemble cycles and stand
+     visible until the next one. A guard watches the app (the leg-5
+     eco-guard pattern): the moment a foot stands outside the hold, it
+     is held. Debounced; our own moves are invisible to it. */
+  var l6GuardBusy = false;
+  function armFootGuard() {
+    var app = $('#mailApp');
+    if (!app || app.__l6Guarded) return;
+    app.__l6Guarded = true;
+    var t = null;
+    new MutationObserver(function () {
+      if (l6GuardBusy || t) return;
+      t = setTimeout(function () {
+        t = null;
+        l6GuardBusy = true;
+        try { holdFoot(app); } catch (e) {}
+        l6GuardBusy = false;
+      }, 200);
+    }).observe(app, { childList: true, subtree: true });
+  }
+
+  /* ── THE CURSOR STARTS AT THE BEGINNING OF THE MESSAGE (13:16) ──
+     New Mail (and a draft Restore) reload the page into a fresh composer;
+     a capture listener marks the door, and on the next load the cursor
+     lands at the start of the first message block (the headline if no
+     block stands yet). Once per door, never stolen at any other time. */
+  /* the listener rides WINDOW capture: the module's own click router
+     sits at window capture and stops propagation there, so no click
+     ever descends to document or the buttons for outside listeners
+     (proven, diag6l: window capture sees the click; document capture,
+     document bubble and button listeners all see nothing). A window
+     capture listener still fires — the router's stop is not immediate. */
+  window.addEventListener('click', function (ev) {
+    if (ev.target.closest && (ev.target.closest('#f20NewMail') || ev.target.closest('#f20Drafts'))) {
+      try { sessionStorage.setItem('l6.focus-composer', '1'); } catch (e) {}
+    }
+  }, true);
+  function focusFreshComposer(board) {
+    try {
+      if (sessionStorage.getItem('l6.focus-composer') !== '1') return;
+      var ed = board.querySelector('#mailBlocks [contenteditable="true"]');
+      var hl = $('#mailHeadline');
+      /* the cursor already stands in the composer and held through a
+         full assemble cycle — the door is done, clear the mark. (The
+         module's boot restores the mail face only transiently before
+         settling, and its settle steals focus to its rail; a focus
+         that merely landed once is not the citizen's cursor yet.) */
+      if ((ed && document.activeElement === ed) || (hl && document.activeElement === hl)) {
+        sessionStorage.removeItem('l6.focus-composer');
+        return;
+      }
+      var face = $('#face-mail');
+      if (!face || !face.classList.contains('on')) return;
+      var target = ed || hl;
+      if (!target) return;
+      target.focus();
+      try {
+        if (ed) { var sel = getSelection(); sel.selectAllChildren(ed); sel.collapseToStart(); }
+        else if (target.setSelectionRange) target.setSelectionRange(0, 0);
+      } catch (e) {}
+    } catch (e) {}
+  }
+
+  function assemble() {
+    buildSwitcher();
+    buildRail();
+    buildComposer();
+    syncSwitcher();
+    armFootGuard();
+  }
+
+  /* boot: leg 5 assembles first (its interval gates on the module's
+     organs); leg 6 polls for its top, then assembles; decaying re-runs
+     catch the module's late settle (idempotent). */
+  var tries = 0;
+  var iv = setInterval(function () {
+    tries++;
+    if ($('#l5-top') && $('#btn-send')) { assemble(); if (tries > 4) clearInterval(iv); }
+    if (tries > 90) clearInterval(iv);
+  }, 400);
+  [1500, 4000, 9000, 20000, 45000, 80000].forEach(function (ms) { setTimeout(assemble, ms); });
+  setInterval(function () { syncSwitcher(); buildRail(); buildComposer(); }, 3000);
+})();
+
+</script>
+
+<script id="l6h-seam">
+/* ═══ FACE-CURE HARDENING — TWO SETTLE RACES + ONE WIDTH, NAMED AND CLOSED ═══
+   Rides AFTER the leg-6 seam, which stands byte-identical. Two full
+   proof walks of the rebased build each passed 34/35, the single miss
+   rotating between two legs, both the same mechanism: the module's
+   async settle lands AFTER leg 6's one-shot sync, and nothing answers
+   it. (1) switch-to-mail: the hub mark is set on fixed timers (80 /
+   600 ms + a 3 s poll); the face's own settle can land the class
+   change after the last near timer, so the mark reads stale at the
+   walk's fixed sample. (2) composer-cursor-at-start: leg 6 lands the
+   cursor once and clears its door; the module's settle then steals
+   focus to its rail (activeElement = smt-rail-docked, measured) and
+   the cursor never comes back. Both cures below are observers, not
+   timers — the leg-5 eco-guard pattern, already proven on this page.
+   Neither touches leg 6's code, the module's code, or any wiring.
+   (3) THE COMPOSER BOARD FITS ITS COLUMN — found by the captain's
+   eye-check on the walk's own screenshots (the headline clipped at
+   the left on desktop) and proven by measurement: the served base's
+   board (class mail-board only) stands 988px inside its 1024px
+   column — margins 18px, radius 18px, padding 18px. Leg 6's shell
+   classes add .gboard-note, and a base full-bleed rule written for
+   note boards under the page's header — .btnset .gboard-note{width:
+   100vw; margin-left/right:calc(50% - 50vw); border-radius:0;
+   padding-left/right:max(20px, calc(50vw - 430px))} — then breaks
+   the board out to the whole viewport (1440px, centred on the
+   column, clipped both sides; the bar and headline follow it out).
+   The cure is sizing only, the one freedom the clone-and-edit law
+   grants: every property that rule touches is set back to the base
+   board's own measured values, so the board stands exactly as the
+   base stands. */
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  /* ── (3) THE BOARD TAKES ITS COLUMN'S WIDTH AGAIN ── */
+  var l6hStyle = document.createElement('style');
+  l6hStyle.id = 'l6h-style';
+  l6hStyle.textContent = '#mailBoard.gboard-note{width:auto;margin-left:18px;margin-right:18px;border-radius:18px;padding-left:18px;padding-right:18px}';
+  document.head.appendChild(l6hStyle);
+
+  /* ── (1) THE HUB MARK ANSWERS THE FACE ITSELF ──
+     Same current-hub logic leg 6 declares (face state + the module's
+     own organizer), re-stated here because leg 6's syncSwitcher is
+     closure-scoped. Idempotent: whenever leg 6's own sync runs, it
+     computes the identical mark. The observer fires on the class
+     change itself, so the mark can no longer read stale. */
+  function currentHub() {
+    var dm = $('#face-dm'), mail = $('#face-mail');
+    if (dm && dm.classList.contains('on')) return 'messenger';
+    var box = 'world';
+    try { if (window.__mailOrg) box = __mailOrg.current(); } catch (e) {}
+    if (mail && mail.classList.contains('on') && box === 'personal') return 'personal';
+    return 'mail';
+  }
+  function markHub() {
+    var cur = currentHub();
+    $$('#l5-lens .l6-hub').forEach(function (b) {
+      var on = b.getAttribute('data-hub') === cur;
+      b.classList.toggle('on', on);
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-current', on ? 'true' : 'false');
+    });
+  }
+  function armHubObserver() {
+    var dm = $('#face-dm'), mail = $('#face-mail');
+    if (!dm || !mail || dm.__l6hWatched) return;
+    dm.__l6hWatched = true;
+    var t = null;
+    var obs = new MutationObserver(function () {
+      if (t) return;
+      t = setTimeout(function () { t = null; markHub(); }, 60);
+    });
+    obs.observe(dm, { attributes: true, attributeFilter: ['class'] });
+    obs.observe(mail, { attributes: true, attributeFilter: ['class'] });
+    /* the box can change without a face-class change (the Personal
+       hub is a box state): a slow poll covers that one seam, and
+       stops once the page is old. */
+    var polls = 0;
+    var iv = setInterval(function () { markHub(); if (++polls > 40) clearInterval(iv); }, 1500);
+  }
+
+  /* ── (2) THE CURSOR GUARD — THE DOOR STAYS OPEN UNTIL THE CURSOR
+     STANDS, AND A CITIZEN'S HAND ANYWHERE ELSE CLOSES IT ──
+     My own timestamp rides beside leg 6's mark (its listener is
+     window-capture for the module-router reason leg 6 documents;
+     this one is the same). The guard re-lands the cursor whenever
+     the module's settle steals it, for the full 30 s from the door —
+     answered on the steal itself (a focusin on the rail) and on a
+     slow tick — and yields the instant the citizen's own hand works
+     anywhere outside the composer, or deliberately focuses another
+     field. (First form disarmed after two "stood" checks; the final
+     build's second walk caught a settle landing after the disarm —
+     the disarm is gone.) */
+  var TS_KEY = 'l6h.focus-ts';
+  window.addEventListener('click', function (ev) {
+    if (ev.target.closest && (ev.target.closest('#f20NewMail') || ev.target.closest('#f20Drafts'))) {
+      try { sessionStorage.setItem(TS_KEY, String(Date.now())); } catch (e) {}
+    }
+  }, true);
+  ['pointerdown', 'keydown'].forEach(function (type) {
+    document.addEventListener(type, function (e) {
+      var t = e.target;
+      if (t && t.closest && !t.closest('#mailApp')) {
+        try { sessionStorage.removeItem(TS_KEY); } catch (e) {}
+      }
+    }, true);
+  });
+  function landCursor() {
+    var board = $('#mailBoard');
+    if (!board) return false;
+    var ed = board.querySelector('#mailBlocks [contenteditable="true"]');
+    var hl = $('#mailHeadline');
+    var target = ed || hl;
+    if (!target) return false;
+    target.focus();
+    try {
+      if (ed) { var sel = getSelection(); sel.selectAllChildren(ed); sel.collapseToStart(); }
+      else if (target.setSelectionRange) target.setSelectionRange(0, 0);
+    } catch (e) {}
+    return true;
+  }
+  function guardFresh() {
+    var ts = 0;
+    try { ts = parseInt(sessionStorage.getItem(TS_KEY) || '0', 10); } catch (e) {}
+    if (!ts) return false;
+    if (Date.now() - ts > 30000) { try { sessionStorage.removeItem(TS_KEY); } catch (e) {} return false; }
+    var face = $('#face-mail');
+    return !!(face && face.classList.contains('on'));
+  }
+  /* The steal is answered the moment it happens (focusin on the rail
+     is the module's settle signature — measured twice), and a slow
+     tick covers the rest of the window. The guard never disarms on
+     "stood" — the second walk of the final build caught the settle
+     landing AFTER an early disarm (activeElement = smt-rail-docked).
+     It yields only when the citizen's own hand focuses something
+     else deliberate — another field, a button — or the window ends. */
+  document.addEventListener('focusin', function (e) {
+    if (!guardFresh()) return;
+    var t = e.target;
+    if (t && (t.id === 'smt-rail-docked' || (t.closest && t.closest('#smt-rail-docked')))) landCursor();
+  }, true);
+  function guardCursor() {
+    if (!guardFresh()) return;
+    var board = $('#mailBoard');
+    if (!board) return;
+    var ed = board.querySelector('#mailBlocks [contenteditable="true"]');
+    var hl = $('#mailHeadline');
+    var a = document.activeElement;
+    if ((ed && a === ed) || (hl && a === hl)) return;
+    if (!a || a === document.body || a.id === 'smt-rail-docked' || (a.closest && a.closest('#smt-rail-docked'))) { landCursor(); return; }
+    try { sessionStorage.removeItem(TS_KEY); } catch (e) {}
+  }
+  setInterval(guardCursor, 300);
+
+  var tries = 0;
+  var iv2 = setInterval(function () {
+    tries++;
+    armHubObserver();
+    if ($('#face-dm') && $('#face-dm').__l6hWatched) clearInterval(iv2);
+    if (tries > 90) clearInterval(iv2);
+  }, 400);
+})();
+
+</script>
