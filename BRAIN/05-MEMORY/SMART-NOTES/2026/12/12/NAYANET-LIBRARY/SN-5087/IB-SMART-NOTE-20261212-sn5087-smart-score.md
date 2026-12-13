@@ -14,7 +14,7 @@ SN-5087 · SYSTEM / NayaNET Library
 Give it a website — any address on the internet — and it will tell you the truth about how good that site is: one score, out of a hundred, read from the gauge, with the reasons attached. That is a friend worth having.
 
 ## In a Nutshell
-Smart Score scores websites. Enter an address, click Get Your Report, and the gauge reads the site against the Ultimate 100 — the same rubric the team scores its own pages by — and returns one big number, out of a hundred, with a report that explains every mark in words a citizen can act on.
+Smart Score scores websites. Enter an address, click Get Your Report, and the gauge reads the site against the Ultimate 100 — the same rubric the team scores its own pages by — and returns one big number, out of a hundred, with a report that explains every mark in words a citizen can act on. Give it a website — any address on the internet — and it will tell you the truth about how good that site is: one score, out of a hundred, read from the gauge, with the reasons attached.
 
 ## What It's Not
 It is not a vanity number, and it does not flatter. A score here is a work list in disguise: every lost point names what is missing, so the score is the beginning of the cure, never the end of the conversation.
