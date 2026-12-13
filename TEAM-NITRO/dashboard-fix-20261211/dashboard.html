@@ -37434,7 +37434,15 @@ body > #f42-pills-lane #os-ld-timepills button{
 .lbr-rowmid .person-name{text-align:left}
 .lbr-rowmid .person .nm,.lbr-rowmid .nm{text-align:left}
 .lbr-rowmid .star-rating{margin-top:6px}
-.lbr-rankno{font-size:19px;font-weight:800;color:#fff}
+.lbr-ranktiles{flex:none;display:flex;align-items:center}
+#lbr-you{background:none;border:0;box-shadow:none;padding:0}
+.lbr-yourank{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:17px}
+@media (max-width:600px){
+#lbr-board .lbr-ranktiles .os-mini-num{gap:3px}
+#lbr-board .lbr-ranktiles .os-mini-tile{width:22px;height:27px;border-radius:5px;border-width:1.5px}
+#lbr-board .lbr-ranktiles .os-mini-tile .cap{height:5px}
+#lbr-board .lbr-ranktiles .os-mini-tile .rd{height:22px;line-height:22px;font-size:20px}
+}
 .lbr-starrow{margin-top:8px}
 #lbr-board .lbr-rowmid .nm{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lbr-person-score{display:flex;flex-direction:column;align-items:flex-end;gap:2px;flex:none}
@@ -37687,15 +37695,25 @@ body > #f42-pills-lane #os-ld-timepills button{
     var me=state.cit[REC]||{alias:REC,posts:0,notes:0,saves:0,invs:0,joins:0,score:0};
     var rank=0; for(var i=0;i<all.length;i++){ if(all[i].alias===REC){ rank=i+1; break; } }
     youEl.innerHTML='<h3 class="lbr-sec-h">Your scores</h3>'
-      +'<div class="lbr-you-main"><div class="lbr-you-total">'+tilesMed(me.score)
-      +'<span class="lbr-you-lab">POINTS</span></div>'
-      +'<div><div class="lbr-you-rank">'+(rank?('#'+rank+' of '+all.length+' citizens'):'— of '+all.length+' citizens')+'</div></div></div>';
+      +'<article class="theme-board person peoplescope lbr-person is-you" style="--pc:#d4a017;--c:#d4a017;--cg:rgba(212,160,23,.59)">'
+      +'<span class="rim-light" aria-hidden="true"></span>'
+      +'<div class="lbr-rowflex"><div class="who"><span class="jewel" data-card="'+esc(REC)+'" role="button" tabindex="0" aria-label="Open your contact card" style="--jc:#d4a017;--jcg:rgba(212,160,23,.59)">'+esc(disp(REC).charAt(0).toUpperCase())+'</span></div>'
+      +'<div class="lbr-rowmid"><div class="person-name"><span class="nm">'+esc(disp(REC))+' · you</span></div>'
+      +'<div class="lbr-yourank">'+(rank?tiles(rank):'')+'<span>of '+all.length+' citizens</span></div></div>'
+      +'<div class="lbr-person-score">'+tilesMed(me.score)+'<span class="lbr-you-lab">POINTS</span></div></div>'
+      +'</article>';
   }
 
   /* ── the stars — ONE row per person board, the Hub's rating
         element (.star-rating orbs, as on the VALUE/INTELLIGENCE
         rows), coloured by the official level flow; the count is
         the cut's count. Nowhere else on the face. ── */
+  function bandStars(rank){
+    if(rank<=5) return 10;
+    if(rank<=10) return 7;
+    if(rank<=25) return 5;
+    return 0;
+  }
   function starsHtml(n){
     if(!n) return '';
     var W=(listEl.clientWidth||390);
@@ -37720,11 +37738,13 @@ body > #f42-pills-lane #os-ld-timepills button{
     var you=r.c.alias===REC;
     var rank=i+1, col=RANKC[rank]||SPECTRUM[i%SPECTRUM.length];
     var open=state.openExp===r.c.alias;
-    var nStars=(!state.searchView && STARCUTS[state.cut] && rank<=state.cut)?STARCUTS[state.cut]:0;
+    var nStars=state.searchView?bandStars((state.slices['Everyone']||[]).findIndex(function(c){ return c.alias===r.c.alias; })+1)
+      :(STARCUTS[state.cut]?STARCUTS[state.cut]:bandStars(rank));
     return '<div class="lbr-rowwrap"><article class="theme-board person peoplescope lbr-person'+(you?' is-you':'')+'" data-exp="'+esc(r.c.alias)+'" aria-expanded="'+open+'" style="--pc:'+col+';--c:'+col+';--cg:'+rgba59(col)+'">'
       +'<span class="rim-light" aria-hidden="true"></span>'
       +'<div class="lbr-rowflex"><div class="who"><span class="jewel" data-card="'+esc(r.c.alias)+'" role="button" tabindex="0" aria-label="Open the contact card for '+esc(disp(r.c.alias))+'" style="--jc:'+col+';--jcg:'+rgba59(col)+'">'+esc(disp(r.c.alias).charAt(0).toUpperCase())+'</span></div>'
-      +'<div class="lbr-rowmid"><div class="person-name"><span class="nm">#'+rank+' '+esc(disp(r.c.alias))+(you?' · you':'')+'</span></div></div>'
+      +'<div class="lbr-rowmid"><div class="person-name"><span class="nm">'+esc(disp(r.c.alias))+(you?' · you':'')+'</span></div></div>'
+      +'<div class="lbr-ranktiles" aria-label="Rank '+rank+'">'+tiles(rank)+'</div>'
       +'<div class="lbr-person-score">'+tilesMed(r.v)+'<span class="lbr-you-lab">PTS</span></div></div>'
       +(nStars?'<div class="lbr-starrow">'+starsHtml(nStars)+'</div>':'')
       +'</article>'
