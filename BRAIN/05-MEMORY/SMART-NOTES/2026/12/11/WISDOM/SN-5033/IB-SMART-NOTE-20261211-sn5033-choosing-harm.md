@@ -60,11 +60,11 @@ You gain a name for where you are standing, and a story that has already walked 
 
 - **@type:** Article
 - **headline:** Choosing Harm
-- **description:** The lowest form of intelligence is not knowing nothing. It is knowing the difference between right and wrong, having the power to choose, and knowingly choosing to…
+- **description:** The lowest form of intelligence is not knowing nothing. It is knowing the difference between right and wrong, having the power to choose, and knowingly choosing to destroy what matters. That is the chapter "Choosing Harm", rung [-9] of the Wisdom Ladder. Its teaching, in the story's own closing words: Harm I refuse to look at is still harm I chose — the lowest level is not ignorance, it is knowing and not caring.
 - **keywords:** Wisdom Ladder, Choosing Harm, rung −9 of the Wisdom Ladder, choosing harm, knowing right from wrong and choosing harm, stop the harmful choice, protect the people harmed, repair the harm, knowing and not caring, Smart Note, NayaNET
 - **about:** The Wisdom Ladder (the nineteen-rung story of the Wisdom Ladder) · rung −9 — Choosing Harm · the chapter's teaching: "Harm I refuse to look at is still harm I chose — the lowest level is not ignorance, it is knowing and not caring." · connects to [−8] Anti-Wisdom
 - **rung:** −9
-- **articleSection:** Wisdom
+- **articleSection:** Wisdom Ladder · Choosing Harm · rung −9
 - **datePublished:** 2026-12-11T20:30:00Z
 - **author:** NayaNET (Organization, https://nayanet.app/)
 - **publisher:** NayaNET (Organization, https://nayanet.app/)
