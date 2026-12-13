@@ -6870,13 +6870,18 @@ function chapterTitle(idx){
   var g = (typeof GROUPS !== 'undefined') && GROUPS[idx];
   return (g && g.t) ? g.t : ('Chapter ' + (idx + 1));
 }
-  /* CHAPTER VOICE (BOOK FIX 11 — audio lane manifest, 2026-12-09): a
-     Naya-voice entry carries no file of its own; her reading of the
-     chapter lives on the voice worker as ordered cache chunks, and
-     chapter play is those chunks in sequence. A chunk that is not
-     baked yet stops the sequence quietly — no fake progress, no error
-     theatre; the bake state is reported outside the book. */
-  var CHAPTER_AUDIO = {"0":["https://naya-voice.nayapower.workers.dev/cache-5db85b5bb1425631.mp3","https://naya-voice.nayapower.workers.dev/cache-86cc48aa3572adc6.mp3","https://naya-voice.nayapower.workers.dev/cache-5efb16e088d3d033.mp3","https://naya-voice.nayapower.workers.dev/cache-582d495a3c58de81.mp3"],"6":["https://naya-voice.nayapower.workers.dev/cache-c191a59639fe42a7.mp3","https://naya-voice.nayapower.workers.dev/cache-6a1dd0ef7f961b2c.mp3","https://naya-voice.nayapower.workers.dev/cache-33283cb32dc76842.mp3","https://naya-voice.nayapower.workers.dev/cache-fadede8cd031ec46.mp3","https://naya-voice.nayapower.workers.dev/cache-74244924a6b7ed78.mp3"],"12":["https://naya-voice.nayapower.workers.dev/cache-ba834dc77b1b2ee1.mp3","https://naya-voice.nayapower.workers.dev/cache-db3a1061876f26c3.mp3","https://naya-voice.nayapower.workers.dev/cache-bbcf1c64c5187422.mp3","https://naya-voice.nayapower.workers.dev/cache-045a55875e1bb225.mp3","https://naya-voice.nayapower.workers.dev/cache-24caf70db8c22a12.mp3"],"18":["https://naya-voice.nayapower.workers.dev/cache-c574fe46ffb0ec3b.mp3","https://naya-voice.nayapower.workers.dev/cache-75bb04b76f7501af.mp3","https://naya-voice.nayapower.workers.dev/cache-95aa5ef9b0164b24.mp3","https://naya-voice.nayapower.workers.dev/cache-aada055babeaba7e.mp3","https://naya-voice.nayapower.workers.dev/cache-793126345479c403.mp3"],"24":["https://naya-voice.nayapower.workers.dev/cache-e5621110e12f0e2a.mp3","https://naya-voice.nayapower.workers.dev/cache-5fddc01bd55d157d.mp3","https://naya-voice.nayapower.workers.dev/cache-1a7c3e1d35f704b5.mp3","https://naya-voice.nayapower.workers.dev/cache-da85d9aa2555e091.mp3","https://naya-voice.nayapower.workers.dev/cache-b011970ea4a6cf32.mp3"],"30":["https://naya-voice.nayapower.workers.dev/cache-39c93f3f6c78463f.mp3","https://naya-voice.nayapower.workers.dev/cache-a421995bcfb593eb.mp3","https://naya-voice.nayapower.workers.dev/cache-8b4eeb6ff8ec2055.mp3","https://naya-voice.nayapower.workers.dev/cache-950f2b6244099a44.mp3","https://naya-voice.nayapower.workers.dev/cache-0deec96e7eca7909.mp3"],"36":["https://naya-voice.nayapower.workers.dev/cache-520343b5bdb7bcf7.mp3","https://naya-voice.nayapower.workers.dev/cache-7051cb726f431bf5.mp3","https://naya-voice.nayapower.workers.dev/cache-2af4f81725e63113.mp3","https://naya-voice.nayapower.workers.dev/cache-f68433d8e7f13859.mp3","https://naya-voice.nayapower.workers.dev/cache-dcc54e238501b715.mp3","https://naya-voice.nayapower.workers.dev/cache-b01eadddbd115d79.mp3"],"42":["https://naya-voice.nayapower.workers.dev/cache-0aec5a6661b789f6.mp3","https://naya-voice.nayapower.workers.dev/cache-6c57c0c37295293a.mp3","https://naya-voice.nayapower.workers.dev/cache-1b8e626dfca2e9cf.mp3","https://naya-voice.nayapower.workers.dev/cache-e4322f8cb1b319d6.mp3","https://naya-voice.nayapower.workers.dev/cache-bcd4410cc2de1c5a.mp3","https://naya-voice.nayapower.workers.dev/cache-7d39b2dd4510bfd4.mp3","https://naya-voice.nayapower.workers.dev/cache-4f4f2f3e03d81fd5.mp3","https://naya-voice.nayapower.workers.dev/cache-c59df4f353fd72bd.mp3","https://naya-voice.nayapower.workers.dev/cache-593d736d6242b15e.mp3"],"50":["https://naya-voice.nayapower.workers.dev/cache-a90c06948a0d48a8.mp3","https://naya-voice.nayapower.workers.dev/cache-a7cdfd0d85c7cf23.mp3","https://naya-voice.nayapower.workers.dev/cache-78d6e933cf10962a.mp3","https://naya-voice.nayapower.workers.dev/cache-0ab292815094661d.mp3","https://naya-voice.nayapower.workers.dev/cache-9cf8dd472f7715c5.mp3","https://naya-voice.nayapower.workers.dev/cache-ca77259c6efe0f8f.mp3","https://naya-voice.nayapower.workers.dev/cache-c77e0dba3600284e.mp3","https://naya-voice.nayapower.workers.dev/cache-91e9ce3ff34d7a45.mp3"],"58":["https://naya-voice.nayapower.workers.dev/cache-99d3037b768b2650.mp3","https://naya-voice.nayapower.workers.dev/cache-82fe7e740da40f07.mp3","https://naya-voice.nayapower.workers.dev/cache-3e22151df0fddc90.mp3","https://naya-voice.nayapower.workers.dev/cache-eb909c13823961ad.mp3","https://naya-voice.nayapower.workers.dev/cache-078af69030b5c99a.mp3","https://naya-voice.nayapower.workers.dev/cache-7837c91f2c7ab967.mp3","https://naya-voice.nayapower.workers.dev/cache-a65db80d5cf2a52f.mp3","https://naya-voice.nayapower.workers.dev/cache-309aec5a120245ac.mp3","https://naya-voice.nayapower.workers.dev/cache-aa5e1e3880108064.mp3","https://naya-voice.nayapower.workers.dev/cache-ce718617c264f363.mp3","https://naya-voice.nayapower.workers.dev/cache-e50e94e03c3b6127.mp3"],"66":["https://naya-voice.nayapower.workers.dev/cache-3b4aa8280e89e6ed.mp3","https://naya-voice.nayapower.workers.dev/cache-8c65bada7a9706bb.mp3","https://naya-voice.nayapower.workers.dev/cache-2d1e610b2eae8cd0.mp3","https://naya-voice.nayapower.workers.dev/cache-fb1219f0165f3336.mp3","https://naya-voice.nayapower.workers.dev/cache-0ba46e1977e85c04.mp3"],"74":["https://naya-voice.nayapower.workers.dev/cache-6665123cec341052.mp3","https://naya-voice.nayapower.workers.dev/cache-d5bc4ed3855d8b85.mp3","https://naya-voice.nayapower.workers.dev/cache-168a4b1e86ab2ebd.mp3","https://naya-voice.nayapower.workers.dev/cache-5453dab1add74ec4.mp3","https://naya-voice.nayapower.workers.dev/cache-de19760c75ddfd52.mp3"],"82":["https://naya-voice.nayapower.workers.dev/cache-60e6ee58fdb69783.mp3","https://naya-voice.nayapower.workers.dev/cache-3a4ce3eedbb30f46.mp3","https://naya-voice.nayapower.workers.dev/cache-30fbe9f83aed4d31.mp3","https://naya-voice.nayapower.workers.dev/cache-e528d60b89e57805.mp3","https://naya-voice.nayapower.workers.dev/cache-81c7b2328a8d80ac.mp3"],"90":["https://naya-voice.nayapower.workers.dev/cache-1546835bacc8b94b.mp3","https://naya-voice.nayapower.workers.dev/cache-a247898aac81be40.mp3","https://naya-voice.nayapower.workers.dev/cache-2099cb36f88744cb.mp3","https://naya-voice.nayapower.workers.dev/cache-102146ebe38f4b12.mp3","https://naya-voice.nayapower.workers.dev/cache-108d8ecbfb7744d4.mp3","https://naya-voice.nayapower.workers.dev/cache-77549457894b240f.mp3","https://naya-voice.nayapower.workers.dev/cache-ca00660864f00f81.mp3","https://naya-voice.nayapower.workers.dev/cache-315848169fe0927b.mp3"],"98":["https://naya-voice.nayapower.workers.dev/cache-3a855b3eee4ccd81.mp3","https://naya-voice.nayapower.workers.dev/cache-5ae1d1becf251c0b.mp3","https://naya-voice.nayapower.workers.dev/cache-42332257b35eaf22.mp3","https://naya-voice.nayapower.workers.dev/cache-b433cc5ef5595170.mp3","https://naya-voice.nayapower.workers.dev/cache-eb21a7e2b97cf2d4.mp3","https://naya-voice.nayapower.workers.dev/cache-a6bc4166725523ef.mp3","https://naya-voice.nayapower.workers.dev/cache-e7f9dbb0c8837fd7.mp3","https://naya-voice.nayapower.workers.dev/cache-3ae1d188b8783137.mp3","https://naya-voice.nayapower.workers.dev/cache-00d123544bf2f3b9.mp3","https://naya-voice.nayapower.workers.dev/cache-b5621509100e5e4d.mp3","https://naya-voice.nayapower.workers.dev/cache-5d91890240d3b29c.mp3","https://naya-voice.nayapower.workers.dev/cache-3336891960ba9664.mp3","https://naya-voice.nayapower.workers.dev/cache-7a74352c931959c9.mp3","https://naya-voice.nayapower.workers.dev/cache-7e40807e47f8440d.mp3","https://naya-voice.nayapower.workers.dev/cache-310b2850e3d530f6.mp3","https://naya-voice.nayapower.workers.dev/cache-9044deca28fd4f9d.mp3","https://naya-voice.nayapower.workers.dev/cache-0edddef03df75298.mp3"],"110":["https://naya-voice.nayapower.workers.dev/cache-1795fb1886522609.mp3","https://naya-voice.nayapower.workers.dev/cache-e9d68840a478ae56.mp3","https://naya-voice.nayapower.workers.dev/cache-2bd5adb486be2ad9.mp3","https://naya-voice.nayapower.workers.dev/cache-80f52f55549d5e93.mp3","https://naya-voice.nayapower.workers.dev/cache-a4bad8d64b3a148b.mp3","https://naya-voice.nayapower.workers.dev/cache-0764b2fe6cf160df.mp3","https://naya-voice.nayapower.workers.dev/cache-17bb47ae5e7de007.mp3","https://naya-voice.nayapower.workers.dev/cache-99948f45a7f524f9.mp3","https://naya-voice.nayapower.workers.dev/cache-9efe2995fd6bc244.mp3","https://naya-voice.nayapower.workers.dev/cache-37223811db978cc8.mp3","https://naya-voice.nayapower.workers.dev/cache-c6a9ae202a827bcc.mp3","https://naya-voice.nayapower.workers.dev/cache-e3de657afbf51d1f.mp3","https://naya-voice.nayapower.workers.dev/cache-8038f92e7aa3e6d1.mp3","https://naya-voice.nayapower.workers.dev/cache-93222d4b5b46eaef.mp3"],"124":["https://naya-voice.nayapower.workers.dev/cache-41c8279dd27a51f3.mp3","https://naya-voice.nayapower.workers.dev/cache-b4053d178f2f6deb.mp3","https://naya-voice.nayapower.workers.dev/cache-edce95594b075979.mp3","https://naya-voice.nayapower.workers.dev/cache-b6ccfb094eed9a68.mp3","https://naya-voice.nayapower.workers.dev/cache-d7257b0fc4e4b69d.mp3","https://naya-voice.nayapower.workers.dev/cache-aa7ac54f815ef48a.mp3","https://naya-voice.nayapower.workers.dev/cache-7fbd6551999ad924.mp3","https://naya-voice.nayapower.workers.dev/cache-d5fdbad246e9207f.mp3","https://naya-voice.nayapower.workers.dev/cache-84d6e1cb50e73d8c.mp3","https://naya-voice.nayapower.workers.dev/cache-8caf22a0273bc9e7.mp3","https://naya-voice.nayapower.workers.dev/cache-29273cec6ed24c71.mp3","https://naya-voice.nayapower.workers.dev/cache-ec5ff94b000fb95d.mp3","https://naya-voice.nayapower.workers.dev/cache-bf8e4af9add93876.mp3","https://naya-voice.nayapower.workers.dev/cache-701ac729ee5c0941.mp3","https://naya-voice.nayapower.workers.dev/cache-40a8d87c6859ccb1.mp3","https://naya-voice.nayapower.workers.dev/cache-9d04ec8723f9dbb3.mp3","https://naya-voice.nayapower.workers.dev/cache-3fda8ea4fa541c0b.mp3","https://naya-voice.nayapower.workers.dev/cache-abffd0b536a8ec51.mp3","https://naya-voice.nayapower.workers.dev/cache-88e6316f78b545f5.mp3","https://naya-voice.nayapower.workers.dev/cache-1a90adffe40e5be3.mp3","https://naya-voice.nayapower.workers.dev/cache-bfc4cd396f7062c2.mp3","https://naya-voice.nayapower.workers.dev/cache-f2e809edbafac12e.mp3","https://naya-voice.nayapower.workers.dev/cache-e793d17ae5b6ba10.mp3","https://naya-voice.nayapower.workers.dev/cache-fcb7e066821740e2.mp3","https://naya-voice.nayapower.workers.dev/cache-ba3b944ac64acdc0.mp3","https://naya-voice.nayapower.workers.dev/cache-628c2719ec3e76a6.mp3"]};
+  /* CHAPTER VOICE (BOOK CURE r8, 2026-12-13) - the player is repointed
+   from the retired per-board chunk scheme (143 chunk keys, never
+   baked) to the chapter readings of record: one verified MP3 per
+   chapter in the voice cache (key = sha256(text)[:16]; bake receipt
+   BOOK-CURE-20261213 / BAKE-UPLOAD-RECEIPT-20261212). Each playable
+   chapter queues its own reading followed by every later playable
+   chapter's reading, so a chapter's end flows into the next chapter
+   through the queue advance below. The four chapters whose re-bakes
+   failed the word check - [0] (58), [+4] (90), [+5] (98), [+7] (124)
+   - carry NO entry: no queue forms and nothing plays; their
+   recordings are NOT wired in, exactly as the receipt stands. */
+  var CHAPTER_AUDIO = {"0": ["https://naya-voice.nayapower.workers.dev/cache-0269bc4c5a453e16.mp3", "https://naya-voice.nayapower.workers.dev/cache-0ddc0d41dfbe6481.mp3", "https://naya-voice.nayapower.workers.dev/cache-a6e8e65c2600dfa2.mp3", "https://naya-voice.nayapower.workers.dev/cache-f6b1756dbadbc527.mp3", "https://naya-voice.nayapower.workers.dev/cache-2095b1d7db4a56d8.mp3", "https://naya-voice.nayapower.workers.dev/cache-e6cc97dad2c652b7.mp3", "https://naya-voice.nayapower.workers.dev/cache-d57b7a7eb633fbc5.mp3", "https://naya-voice.nayapower.workers.dev/cache-fd57645b66d5e543.mp3", "https://naya-voice.nayapower.workers.dev/cache-c53948941a320769.mp3", "https://naya-voice.nayapower.workers.dev/cache-96dea0d2d1abe5bf.mp3", "https://naya-voice.nayapower.workers.dev/cache-626591936343b910.mp3", "https://naya-voice.nayapower.workers.dev/cache-98c75122dfe4e5df.mp3", "https://naya-voice.nayapower.workers.dev/cache-7d54feebd59d374d.mp3"], "6": ["https://naya-voice.nayapower.workers.dev/cache-0ddc0d41dfbe6481.mp3", "https://naya-voice.nayapower.workers.dev/cache-a6e8e65c2600dfa2.mp3", "https://naya-voice.nayapower.workers.dev/cache-f6b1756dbadbc527.mp3", "https://naya-voice.nayapower.workers.dev/cache-2095b1d7db4a56d8.mp3", "https://naya-voice.nayapower.workers.dev/cache-e6cc97dad2c652b7.mp3", "https://naya-voice.nayapower.workers.dev/cache-d57b7a7eb633fbc5.mp3", "https://naya-voice.nayapower.workers.dev/cache-fd57645b66d5e543.mp3", "https://naya-voice.nayapower.workers.dev/cache-c53948941a320769.mp3", "https://naya-voice.nayapower.workers.dev/cache-96dea0d2d1abe5bf.mp3", "https://naya-voice.nayapower.workers.dev/cache-626591936343b910.mp3", "https://naya-voice.nayapower.workers.dev/cache-98c75122dfe4e5df.mp3", "https://naya-voice.nayapower.workers.dev/cache-7d54feebd59d374d.mp3"], "12": ["https://naya-voice.nayapower.workers.dev/cache-a6e8e65c2600dfa2.mp3", "https://naya-voice.nayapower.workers.dev/cache-f6b1756dbadbc527.mp3", "https://naya-voice.nayapower.workers.dev/cache-2095b1d7db4a56d8.mp3", "https://naya-voice.nayapower.workers.dev/cache-e6cc97dad2c652b7.mp3", "https://naya-voice.nayapower.workers.dev/cache-d57b7a7eb633fbc5.mp3", "https://naya-voice.nayapower.workers.dev/cache-fd57645b66d5e543.mp3", "https://naya-voice.nayapower.workers.dev/cache-c53948941a320769.mp3", "https://naya-voice.nayapower.workers.dev/cache-96dea0d2d1abe5bf.mp3", "https://naya-voice.nayapower.workers.dev/cache-626591936343b910.mp3", "https://naya-voice.nayapower.workers.dev/cache-98c75122dfe4e5df.mp3", "https://naya-voice.nayapower.workers.dev/cache-7d54feebd59d374d.mp3"], "18": ["https://naya-voice.nayapower.workers.dev/cache-f6b1756dbadbc527.mp3", "https://naya-voice.nayapower.workers.dev/cache-2095b1d7db4a56d8.mp3", "https://naya-voice.nayapower.workers.dev/cache-e6cc97dad2c652b7.mp3", "https://naya-voice.nayapower.workers.dev/cache-d57b7a7eb633fbc5.mp3", "https://naya-voice.nayapower.workers.dev/cache-fd57645b66d5e543.mp3", "https://naya-voice.nayapower.workers.dev/cache-c53948941a320769.mp3", "https://naya-voice.nayapower.workers.dev/cache-96dea0d2d1abe5bf.mp3", "https://naya-voice.nayapower.workers.dev/cache-626591936343b910.mp3", "https://naya-voice.nayapower.workers.dev/cache-98c75122dfe4e5df.mp3", "https://naya-voice.nayapower.workers.dev/cache-7d54feebd59d374d.mp3"], "24": ["https://naya-voice.nayapower.workers.dev/cache-2095b1d7db4a56d8.mp3", "https://naya-voice.nayapower.workers.dev/cache-e6cc97dad2c652b7.mp3", "https://naya-voice.nayapower.workers.dev/cache-d57b7a7eb633fbc5.mp3", "https://naya-voice.nayapower.workers.dev/cache-fd57645b66d5e543.mp3", "https://naya-voice.nayapower.workers.dev/cache-c53948941a320769.mp3", "https://naya-voice.nayapower.workers.dev/cache-96dea0d2d1abe5bf.mp3", "https://naya-voice.nayapower.workers.dev/cache-626591936343b910.mp3", "https://naya-voice.nayapower.workers.dev/cache-98c75122dfe4e5df.mp3", "https://naya-voice.nayapower.workers.dev/cache-7d54feebd59d374d.mp3"], "30": ["https://naya-voice.nayapower.workers.dev/cache-e6cc97dad2c652b7.mp3", "https://naya-voice.nayapower.workers.dev/cache-d57b7a7eb633fbc5.mp3", "https://naya-voice.nayapower.workers.dev/cache-fd57645b66d5e543.mp3", "https://naya-voice.nayapower.workers.dev/cache-c53948941a320769.mp3", "https://naya-voice.nayapower.workers.dev/cache-96dea0d2d1abe5bf.mp3", "https://naya-voice.nayapower.workers.dev/cache-626591936343b910.mp3", "https://naya-voice.nayapower.workers.dev/cache-98c75122dfe4e5df.mp3", "https://naya-voice.nayapower.workers.dev/cache-7d54feebd59d374d.mp3"], "36": ["https://naya-voice.nayapower.workers.dev/cache-d57b7a7eb633fbc5.mp3", "https://naya-voice.nayapower.workers.dev/cache-fd57645b66d5e543.mp3", "https://naya-voice.nayapower.workers.dev/cache-c53948941a320769.mp3", "https://naya-voice.nayapower.workers.dev/cache-96dea0d2d1abe5bf.mp3", "https://naya-voice.nayapower.workers.dev/cache-626591936343b910.mp3", "https://naya-voice.nayapower.workers.dev/cache-98c75122dfe4e5df.mp3", "https://naya-voice.nayapower.workers.dev/cache-7d54feebd59d374d.mp3"], "42": ["https://naya-voice.nayapower.workers.dev/cache-fd57645b66d5e543.mp3", "https://naya-voice.nayapower.workers.dev/cache-c53948941a320769.mp3", "https://naya-voice.nayapower.workers.dev/cache-96dea0d2d1abe5bf.mp3", "https://naya-voice.nayapower.workers.dev/cache-626591936343b910.mp3", "https://naya-voice.nayapower.workers.dev/cache-98c75122dfe4e5df.mp3", "https://naya-voice.nayapower.workers.dev/cache-7d54feebd59d374d.mp3"], "50": ["https://naya-voice.nayapower.workers.dev/cache-c53948941a320769.mp3", "https://naya-voice.nayapower.workers.dev/cache-96dea0d2d1abe5bf.mp3", "https://naya-voice.nayapower.workers.dev/cache-626591936343b910.mp3", "https://naya-voice.nayapower.workers.dev/cache-98c75122dfe4e5df.mp3", "https://naya-voice.nayapower.workers.dev/cache-7d54feebd59d374d.mp3"], "66": ["https://naya-voice.nayapower.workers.dev/cache-96dea0d2d1abe5bf.mp3", "https://naya-voice.nayapower.workers.dev/cache-626591936343b910.mp3", "https://naya-voice.nayapower.workers.dev/cache-98c75122dfe4e5df.mp3", "https://naya-voice.nayapower.workers.dev/cache-7d54feebd59d374d.mp3"], "74": ["https://naya-voice.nayapower.workers.dev/cache-626591936343b910.mp3", "https://naya-voice.nayapower.workers.dev/cache-98c75122dfe4e5df.mp3", "https://naya-voice.nayapower.workers.dev/cache-7d54feebd59d374d.mp3"], "82": ["https://naya-voice.nayapower.workers.dev/cache-98c75122dfe4e5df.mp3", "https://naya-voice.nayapower.workers.dev/cache-7d54feebd59d374d.mp3"], "110": ["https://naya-voice.nayapower.workers.dev/cache-7d54feebd59d374d.mp3"]};
   var playQueue = [], playPos = 0;
   function chapterOf(idx){
     var ks = Object.keys(db.e).map(function(k){ return parseInt(k, 10); })
@@ -9857,6 +9862,102 @@ html.naya-boot.naya-live body{pointer-events:auto}
     }, 100);
     setTimeout(function(){ clearInterval(iv); }, 300000);
   }
+})();
+</script>
+<style id="bookcure-r8-css">
+/* BOOK CURE r8 (2026-12-13) - the middle board's button takes the TOP
+   seat: its margins rebalance for the top of the board (the chapterfix
+   seat below keeps its 16px foot margin for the foot it no longer
+   stands in). The N at the board's foot is untouched. */
+#screen-slide .chapterfix-midbtn{margin:2px auto 18px}
+</style>
+<script id="bookcure-r8-js">
+/* ========================================================================
+   BOOK CURE r8 - THE JOIN SEAT (Shawn's ruling, 2026-12-13 ~09:24 MST).
+   The middle board's button stood in the flow directly above the N at
+   the board's foot - measured on the live book at 2,904 px\u00b2 of overlap
+   on the [-9] opener (the button's lower 33px inside the N's box). His
+   ruling: the button stands at the TOP, in the middle of the middle
+   board; the words stay centred under it; the N keeps its own spot at
+   the bottom. This seam moves the standing button element (the same
+   Smart Button the chapterfix seam seats - same element, same door)
+   ahead of the chapter words on every pass. The seating seam below
+   only ever checks that the button stands inside the board, never
+   where, so the move persists; a re-render rebuilds the board, the
+   seating seam re-seats at the foot, and this pass lifts it again -
+   the passes converge with the button at the top.
+   THE PLAYER'S OWN TAP: the book's page-turn claims any tap that does
+   not land on a real button - including a tap on the player's seek
+   bar (a plain strip), which turned the page instead of seeking
+   (measured on the rendered book: seek-bar tap, chapter advanced, no
+   seek). The guard below stands on window capture, ahead of the
+   turn, on the lbr2 door's proven pattern: a tap on the seek bar
+   performs the deck's own seek (fraction of the bar x the media's
+   duration, on the shared audio element) and stops there - the page
+   never turns under the player's own controls.
+   ======================================================================== */
+(function(){
+  'use strict';
+  if (window.__bookcureR8) return;
+  window.__bookcureR8 = true;
+  function pass(){
+    var slide = document.getElementById('screen-slide');
+    if (!slide || !slide.classList.contains('active')) return;
+    if (typeof END_MODE !== 'undefined' && END_MODE) return;
+    var wrap = slide.querySelector('.chapterfix-midbtn');
+    if (!wrap || !wrap.parentElement) return;
+    var host = wrap.parentElement;
+    var anchor = host.querySelector('p') || host.querySelector('.ib-n');
+    if (anchor && wrap !== anchor && wrap.nextElementSibling !== anchor){
+      host.insertBefore(wrap, anchor);
+    }
+  }
+  if (typeof window.renderSlide === 'function' && !window.renderSlide.__bookcureR8){
+    var _rs = window.renderSlide;
+    var wrapped = function(){
+      var r = _rs.apply(this, arguments);
+      if (window.requestAnimationFrame) requestAnimationFrame(pass);
+      setTimeout(pass, 40);
+      setTimeout(pass, 250);
+      setTimeout(pass, 700);
+      setTimeout(pass, 1400);
+      return r;
+    };
+    wrapped.__bookcureR8 = true;
+    window.renderSlide = wrapped;
+  }
+  var se = document.getElementById('screen-slide');
+  if (se && window.MutationObserver){
+    var pend = null;
+    new MutationObserver(function(){
+      if (pend) clearTimeout(pend);
+      pend = setTimeout(function(){ pend = null; pass(); }, 150);
+    }).observe(se, { childList: true, subtree: true });
+  }
+  window.addEventListener('resize', pass);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', pass);
+  else pass();
+  setTimeout(pass, 500);
+  setTimeout(pass, 1600);
+  setInterval(pass, 1500);
+  /* the player's own tap (see the header): a seek-bar tap seeks. */
+  window.addEventListener('click', function(e){
+    var t = e.target;
+    var bar = (t && t.closest) ? t.closest('.pc-seek') : null;
+    if (!bar) return;
+    /* a seek-bar tap is the player's own, whatever the media state:
+       the turn is stopped first, then the seek is performed if the
+       chapter's length is known yet. */
+    e.preventDefault();
+    e.stopPropagation();
+    var a = document.querySelector('#storyAudioHost audio');
+    if (!a || !a.duration || !isFinite(a.duration)) return;
+    var r = bar.getBoundingClientRect();
+    if (!r.width) return;
+    var frac = (e.clientX - r.left) / r.width;
+    frac = Math.max(0, Math.min(1, frac));
+    try { a.currentTime = frac * a.duration; } catch (err) {}
+  }, true);
 })();
 </script>
 </body>
