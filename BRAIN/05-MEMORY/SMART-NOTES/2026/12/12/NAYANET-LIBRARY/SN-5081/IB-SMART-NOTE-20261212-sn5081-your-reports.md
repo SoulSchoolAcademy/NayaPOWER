@@ -14,7 +14,7 @@ SN-5081 · SYSTEM / NayaNET Library
 Your days, written back to you. Not surveillance — a mirror: the reports of what your network produced, what you produced, and what it all added up to, kept so any day can be revisited.
 
 ## In a Nutshell
-Your Reports is the room of record: the Daily Intelligence Reports and the citizen's own reports, day after day — sixty days of them standing on the record today — each one openable, readable, and rendered from the same seam that feeds Intel Today.
+Your Reports is the room of record: the Daily Intelligence Reports and the citizen's own reports, day after day — sixty days of them standing on the record today — each one openable, readable, and rendered from the same seam that feeds Intel Today. Your days, written back to you. Not surveillance — a mirror: the reports of what your network produced, what you produced, and what it all added up to, kept so any day can be revisited.
 
 ## What It's Not
 It is not an analytics dungeon, and it is not the team's paperwork imposed on the citizen. A report here is written to be read by the person it is about, in plain words, in the family format.
