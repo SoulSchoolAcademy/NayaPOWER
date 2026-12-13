@@ -1,4 +1,4 @@
-# The Welcome: Your Gift of Wisdom
+# Gift of Wisdom
 
 SN-5059 · SYSTEM / NayaNET Library
 
@@ -6,7 +6,7 @@ SN-5059 · SYSTEM / NayaNET Library
 
 **Category:** NayaNET Library
 
-**Kinds:** NayaNET Library · Welcome
+**Kinds:** NayaNET Library · Gift of Wisdom
 
 **Official live home:** https://nayanet.app/welcome
 
@@ -49,8 +49,7 @@ We give first. The gift at the door is not a promotion; it is how this network i
 The lesson: how a place begins is how it will be trusted. Give first, and everything after the door is built on solid ground.
 
 ## Where It Stands Today
-**THE GIFT CHAIN IS LIVE AND PROVEN — 9/10 at the Diamond bar (independent checker, 2026-12-11).** A citizen who joins now receives the gift mail in their Smart Mail within seconds — "Welcome to NayaNET — here's your gift of wisdom" — with the Story of the Wisdom Ladder waiting at its link; the Hub's MAIL notification lights for them; the book opens; and the Wisdom Score stands ready in its staged home, its report now downloading as a real PDF in the numbered format. The one step that remains is Shawn's ear: the assessment goes fully live when he has heard its questions and approved them. Still to build: the Gift World's automatic membership, the gift's star in the inbox, the WISDOM-tab landing, and the Academy series remap. Full record: `project-intelligence/SECTION-01-WELCOME-CHAIN-REPORT.md`.
-
+**THE GIFT CHAIN IS LIVE AND PROVEN — 9/10 at the Diamond bar (independent checker, 2026-12-11).** A citizen who joins now receives the gift mail in their Smart Mail within seconds — "Welcome to NayaNET — here's your gift of wisdom" — with the Story of the Wisdom Ladder waiting at its link; the Hub's MAIL notification lights for them; the book opens; and the Wisdom Score stands ready in its staged home, its report now downloading as a real PDF in the numbered format. The one step that remains is Shawn's ear: the assessment goes fully live when he has heard its questions and approved them. Still to build: the Gift World's automatic membership, the gift's star in the inbox, the WISDOM-tab landing, and the Academy series remap. Full record: `project-intelligence/SECTION-01-WELCOME-CHAIN-REPORT.md`. **RENAMED BY SHAWN, 2026-12-13:** Level 1 is just **Gift of Wisdom** — the Welcome is this area's story (the gift chain, the book, the welcome a citizen receives); the level's name is the gift.
 ---
 
 ## Machine Note
@@ -59,20 +58,20 @@ The lesson: how a place begins is how it will be trusted. Give first, and everyt
 {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "The Welcome: Your Gift of Wisdom",
+  "headline": "Gift of Wisdom",
   "description": "The Welcome is the front door of NayaNET, and it opens with a gift, not a sales pitch. A new citizen arrives, receives the Gift of Wisdom, and is carried — step by step, present by present — into their own world inside the network.",
   "datePublished": "2026-12-12T19:34:19Z",
   "articleSection": "NayaNET Library",
   "keywords": "NayaNET Welcome, Gift of Wisdom, new citizen onboarding, front door of NayaNET, Wisdom Ladder book gift",
   "topics": [
-    "Welcome",
+    "Gift of Wisdom",
     "Onboarding",
     "Gift of Wisdom"
   ],
   "about": [
     {
       "@type": "Thing",
-      "name": "The Welcome: Your Gift of Wisdom"
+      "name": "Gift of Wisdom"
     },
     {
       "@type": "WebSite",
