@@ -60,11 +60,11 @@ You gain a name for where you are standing, and a story that has already walked 
 
 - **@type:** Article
 - **headline:** The Destructive Pattern
-- **description:** Life keeps offering us lessons disguised as problems. Until we learn what they came to teach us, tomorrow can become another version of yesterday. That is the chapter…
+- **description:** Life keeps offering us lessons disguised as problems. Until we learn what they came to teach us, tomorrow can become another version of yesterday. That is the chapter "The Destructive Pattern", rung [-5] of the Wisdom Ladder. Its teaching, in the story's own closing words: The pattern is not the mistake; refusing to learn is — the same lesson returns until it is learned.
 - **keywords:** Wisdom Ladder, The Destructive Pattern, rung −5 of the Wisdom Ladder, destructive pattern, refusing to learn, the same lesson returns, repeating problems, learn the lesson the problem carries, Smart Note, NayaNET
 - **about:** The Wisdom Ladder (the nineteen-rung story of the Wisdom Ladder) · rung −5 — The Destructive Pattern · the chapter's teaching: "The pattern is not the mistake; refusing to learn is — the same lesson returns until it is learned." · connects to [−4] Taking Value
 - **rung:** −5
-- **articleSection:** Wisdom
+- **articleSection:** Wisdom Ladder · The Destructive Pattern — Refusing to Learn · rung −5
 - **datePublished:** 2026-12-11T20:30:00Z
 - **author:** NayaNET (Organization, https://nayanet.app/)
 - **publisher:** NayaNET (Organization, https://nayanet.app/)
