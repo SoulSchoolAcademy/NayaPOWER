@@ -11,45 +11,46 @@ SN-5081 · SYSTEM / NayaNET Library
 **Official live home:** https://nayanet.app/rooms/reports
 
 ## Human Note
-Your days, written back to you. Not surveillance — a mirror: the reports of what your network produced, what you produced, and what it all added up to, kept so any day can be revisited.
+Your days, written back to you. Not surveillance — a mirror: the reports of what your network produced, what you produced, and what it all added up to, kept so any day can be revisited. That is the design of this room — and this note teaches it honestly, including the plain truth that the room does not yet show you those reports today.
 
 ## In a Nutshell
-Your Reports is the room of record: the Daily Intelligence Reports and the citizen's own reports, day after day — sixty days of them standing on the record today — each one openable, readable, and rendered from the same seam that feeds Intel Today. Your days, written back to you. Not surveillance — a mirror: the reports of what your network produced, what you produced, and what it all added up to, kept so any day can be revisited.
+Your Reports is designed as the room of record: the day's reports, gathered day after day, so you can open a past day and read what your network produced, what you produced, and what it all added up to. It is fed by the same seam as Intel Today, with the day's Smart Notes distilled into the day's report and filed here in the family format. Today the room does not yet serve those reports — at the last live audit it served only install instructions — so this note teaches the design and states that stand plainly.
 
 ## What It's Not
-It is not an analytics dungeon, and it is not the team's paperwork imposed on the citizen. A report here is written to be read by the person it is about, in plain words, in the family format.
+It is not an analytics dungeon, and it is not the team's paperwork imposed on the citizen. A report here is designed to be read by the person it is about, in plain words, in the family format. And it is not a standing room of reports today — anyone who tells you sixty days of reports are openable there right now is ahead of the truth.
 
 ## Child Note
-It is your school report that you actually get to read — every day's work kept in a neat book, so you can flip back and see how far you have come.
+It is meant to be your school report that you actually get to read — every day's work kept in a neat book, so you can flip back and see how far you have come. The book is designed and the shelf is named; the reports are not standing on it yet.
 
 ## Grandma Note
-It is the family ledger and the diary in one: what happened, what was learned, what it meant — kept faithfully, so nothing the family did together is ever lost to forgetting.
+It is meant to be the family ledger and the diary in one: what happened, what was learned, what it meant — kept faithfully, so nothing the family did together is ever lost to forgetting. We will not pretend the ledger is open on the table before it is.
 
 ## What It Means
-Your Reports is the network's memory of itself, given back to its citizens. The collective intelligence does not only learn forward; it can look back — and so can you.
+Your Reports is the network's memory of itself, designed to be given back to its citizens. The collective intelligence does not only learn forward; it is built to look back — and so are you. A room of the day's reports, as a room, is the design of record — not an install page.
 
 ## Why It Matters
-Progress you cannot revisit cannot be trusted or repeated. A citizen who can open any past day and read what the system knew and did has proof — not promises — that the machine is working for them.
+Progress you cannot revisit cannot be trusted or repeated. A citizen who can open any past day and read what the system knew and did has proof — not promises — that the machine is working for them. That is why this room matters enough to build properly, and why its state is stated honestly until it stands.
 
 ## How It Connects
-Your Reports is fed by the same seam as Intel Today (Section 22): the day's Smart Notes (Section 8) distilled into the Daily Intelligence Report, filed here day after day, and presented in the Queen's universal block.
+Your Reports is designed to be fed by the same seam as Intel Today (Level 22): the day's Smart Notes (Level 8) distilled into the day's report, filed here day after day, and presented in the Queen's universal block. Intel Today carries the same honest stand today — a page that shows no intel yet — so the two rooms rise together on the same seam.
 
 ## How to Apply
-Open the room, choose a day, and read its report. Use it to remember, to verify, and to plan — the record is yours, and it goes back as far as the network does.
+When the room stands, you will open it, choose a day, and read its report — to remember, to verify, and to plan. Today, read this note as the design and the promise, and hold us to it: the record is meant to be yours, and it is not yet served.
 
 ## What's In It For You
-Your history in this network, kept and readable — every day accounted for, nothing vanished, the proof of your progress always one tap away.
+You get a history in this network that is designed to be kept and readable — every day accounted for, nothing vanished, the proof of your progress one tap away. You also get the truth about today: your reports room is not yet showing you those reports, and you will never be told otherwise. When it stands, you will be able to check your own past days yourself, in plain words, whenever you want.
 
 ## Naya Note
 
-We keep the record. Reports stand day after day, openable and readable, rendered from the same record the system runs on — history here is proof, not decoration.
+We keep the record — and we keep our word about the record. The reports room is designed, its seam is named, and its stand today is stated in this note without dressing: not yet served.
 
 ## The Learning
 
-The lesson: your days here are kept. Sixty days of reports stand on the record today, and your progress is something you can prove, not just remember.
+The lesson: your days here are meant to be kept, and a kept record you cannot yet open is a promise still being built — named as such, never sold as done.
 
 ## Where It Stands Today
-**QUEUED BEHIND THIS SECTION'S COMPLETION** — the data seam underneath this room is cured and proven (sixty report days render), but the room itself was rejected by Shawn's eye and has been rebuilt from the old page on the family standard. His rejection stands until he lifts it on the rebuilt room — so this note waits, honestly, for that eye.
+**TEACHES THE DESIGN; THE ROOM DOES NOT YET SERVE REPORTS** — at the whole-project audit's live fetch (2026-12-12) Your Reports served ONLY install instructions — no reports on the page — and scored 15/100 on the Ultimate 100 first pass. The earlier claim in this note that sixty days of reports stand openable and readable on the record today is retired: it described the seam underneath, not what the room served, and it does not stand as a live fact. The design of record stands: the day's reports, as a room, in the family format. The room itself was also rejected by Shawn's eye in an earlier round and rebuilt on the family standard; his rejection is lifted only by his eye on the rebuilt room.
+**ACCURACY PASS, 2026-12-13: this note was checked line by line against the feature as it stands today and cured to the truth.**
 
 ---
 
@@ -60,10 +61,10 @@ The lesson: your days here are kept. Sixty days of reports stand on the record t
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": "Your Reports",
-  "description": "Your Reports is the room of record: the Daily Intelligence Reports and the citizen's own reports, day after day — sixty days of them standing on the record today — each one openable, readable, and rendered from the same seam that feeds Intel Today.",
+  "description": "Your Reports is designed as the room of record: the day's reports, gathered day after day, so you can open a past day and read what your network produced, what you produced, and what it all added up to. It is fed by the same seam as Intel Today, with the day's Smart Notes distilled into the day's report and filed here in the family format. Today the room does not yet serve those reports — at the last live audit it served only install instructions — so this note teaches the design and states that stand plainly.",
   "datePublished": "2026-12-12T19:37:01Z",
   "articleSection": "NayaNET Library",
-  "keywords": "Your Reports, Daily Intelligence Reports, room of record, citizen reports",
+  "keywords": "Your Reports, Daily Intelligence Reports, room of record, citizen reports, reports room design",
   "topics": [
     "Your Reports",
     "Daily Intelligence",
