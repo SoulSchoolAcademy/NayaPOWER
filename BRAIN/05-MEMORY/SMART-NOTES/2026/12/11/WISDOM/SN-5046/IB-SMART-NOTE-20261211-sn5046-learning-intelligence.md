@@ -60,11 +60,11 @@ You gain a name for where you are standing, and a story that has already walked 
 
 - **@type:** Article
 - **headline:** Learning Intelligence
-- **description:** Imagine if every mistake you ever made could become intelligence that served you for the rest of your life. Nothing can change your yesterday, but everything you…
+- **description:** Imagine if every mistake you ever made could become intelligence that served you for the rest of your life. Nothing can change your yesterday, but everything you learn from it can change your tomorrow. That is the chapter "Learning Intelligence", rung [+4] of the Wisdom Ladder. Its teaching, in the story's own closing words: Stay the eternal student — what can I demonstrate today that I do better because of what I learned yesterday?
 - **keywords:** Wisdom Ladder, Learning Intelligence, rung +4 of the Wisdom Ladder, learning intelligence, the eternal student, every mistake becomes intelligence, learn from yesterday, demonstrate it today, Smart Note, NayaNET
 - **about:** The Wisdom Ladder (the nineteen-rung story of the Wisdom Ladder) · rung +4 — Learning Intelligence · the chapter's teaching: "Stay the eternal student — what can I demonstrate today that I do better because of what I learned yesterday?" · connects to [+5] Conscious Competence
 - **rung:** +4
-- **articleSection:** Wisdom
+- **articleSection:** Wisdom Ladder · Learning Intelligence — The Eternal Student · rung +4
 - **datePublished:** 2026-12-11T20:30:00Z
 - **author:** NayaNET (Organization, https://nayanet.app/)
 - **publisher:** NayaNET (Organization, https://nayanet.app/)
