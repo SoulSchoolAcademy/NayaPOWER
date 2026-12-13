@@ -14,7 +14,7 @@ SN-5068 · SYSTEM / NayaNET Library
 Everything you see in this network is built from one kind of brick — a brick that thinks. Learn the brick, and you understand the whole city.
 
 ## In a Nutshell
-A Smart Block is the intelligent building unit of NayaNET: a board that carries knowledge in a fixed anatomy — a human note, a nutshell, what it is not, a child's view, a grandma's view, what it means, why it matters, how it connects, how to use it, and what's in it for you — plus a defined seat for one Smart Button, off until its owner turns it on. Everything you see in this network is built from one kind of brick — a brick that thinks. Learn the brick, and you understand the whole city.
+A Smart Block is the intelligent building unit of NayaNET: a board that carries knowledge in a fixed anatomy — a human note, a nutshell, what it is not, a child's view, a grandma's view, what it means, why it matters, how it connects, how to use it, and what's in it for you — plus a defined seat for one Smart Button, off until its owner turns it on. The universal Smart Feed Block already stands in the live Hub feed, in its proven block order, with its stars ten across. Learn the brick, and you understand the whole city.
 
 ## What It's Not
 It is not a text box, and it is not a card template. A block is not finished when it looks tidy; it is finished when every section of its anatomy is filled and true — an empty section is a defect, not a style.
@@ -32,13 +32,13 @@ Smart Blocks are why one template can become every page. When knowledge itself h
 Without a standard block, every page invents its own way of explaining, and citizens must re-learn every room they enter. With it, the whole network reads the same way — understood in seconds, by a child or a grandma alike.
 
 ## How It Connects
-Blocks are what Smart Notes (Section 8) are made of, what the Queen template carries into every page, what About boards (Section 3) unfold into, and what a citizen can add — through Add Smart Block — inside a post, a mail, or a message.
+Blocks are what Smart Notes (Level 8) are made of, what the Queen template carries into every page, and what About boards (Level 3) unfold into. The block you meet most often today is the universal Smart Feed Block standing in the live Hub feed — the same block, in the same order, carrying the feed's posts. The standalone block module stands built beside it, ready to carry the same anatomy wherever a page is built.
 
 ## How to Apply
-When you create, choose Add Smart Block and fill its anatomy honestly. When you read, trust the shape: the nutshell first, the depth one tap deeper, the button seat there when its owner has turned it on.
+When you read, trust the shape: the nutshell first, the depth one tap deeper, the button seat there when its owner has turned it on. When you build with blocks, fill the anatomy honestly — every section, true — because a block with an empty section is not finished, wherever it stands.
 
 ## What's In It For You
-Everything you meet in this network explains itself the same clear way — and everything you make is born organized, presentable, and ready to travel anywhere in the system.
+Everything you meet in this network explains itself the same clear way, so you never have to re-learn how a page works. Everything you make is born organized and presentable, in the one form you already know how to read. And the block you learn once is the block you meet everywhere — in the feed, in a note, on a page — so your understanding travels with you.
 
 ## Naya Note
 
@@ -49,7 +49,8 @@ We speak in one anatomy. Every block — ours or a citizen's — carries the sam
 The lesson: learn the block's anatomy once — nutshell, child, grandma, meaning, why, connects, apply, for you — and you can read, and make, anything in this network.
 
 ## Where It Stands Today
-**QUEUED BEHIND THIS SECTION'S COMPLETION** — the staged block build is checker-passed at 20/30, and today the button-seat law was written into the block rules themselves (Leg 1, proven-done). The seat's build into the Queen renderer (Leg 2) queues behind the Queen seating fix — one publisher, no fork. The note documents a working thing when blocks with their seats stand proven on served pages.
+**STANDING IN THE LIVE FEED TODAY** — the universal Smart Feed Block stands in the live Hub feed, in its proven block order, with its stars ten across (proven in Hub Phase 2). The standalone block module was built and checker-passed (`mobile-optimization-20261212/build/`). Named honestly: a block has no live home of its own — blocks live inside the pages they build, and that is by design.
+**ACCURACY PASS, 2026-12-13: this note was checked line by line against the feature as it stands today and cured to the truth.**
 
 ---
 
@@ -60,10 +61,10 @@ The lesson: learn the block's anatomy once — nutshell, child, grandma, meaning
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": "Smart Blocks",
-  "description": "A Smart Block is the intelligent building unit of NayaNET: a board that carries knowledge in a fixed anatomy — a human note, a nutshell, what it is not, a child's view, a grandma's view, what it means, why it matters, how it connects, how to use it, and what's in it for you — plus a defined seat for one Smart Button, off until its owner turns it on.",
+  "description": "A Smart Block is the intelligent building unit of NayaNET: a board that carries knowledge in a fixed anatomy — a human note, a nutshell, what it is not, a child's view, a grandma's view, what it means, why it matters, how it connects, how to use it, and what's in it for you — plus a defined seat for one Smart Button, off until its owner turns it on. The universal Smart Feed Block already stands in the live Hub feed, in its proven block order, with its stars ten across. Learn the brick, and you understand the whole city.",
   "datePublished": "2026-12-12T19:35:25Z",
   "articleSection": "NayaNET Library",
-  "keywords": "Smart Blocks, intelligent building units, block anatomy, the Queen template, Add Smart Block",
+  "keywords": "Smart Blocks, intelligent building units, block anatomy, the Queen template, Smart Feed Block, live Hub feed",
   "topics": [
     "Smart Blocks",
     "Building",
