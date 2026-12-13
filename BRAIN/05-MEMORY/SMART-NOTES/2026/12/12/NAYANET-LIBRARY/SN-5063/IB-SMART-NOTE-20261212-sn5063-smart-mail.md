@@ -14,7 +14,7 @@ SN-5063 · SYSTEM / NayaNET Library
 Your mail is yours. That sentence is the whole foundation of this section: the system carries your letters faithfully, organizes them with intelligence — and never, ever reads them.
 
 ## In a Nutshell
-Smart Mail is the network's mail and messages, organized the smart way: the Hub's organizer sits at the top, your hubs and lists are tabs, and every conversation is a living board you can enrich — text, image, video, audio, smart blocks — through one menu, the Queen's menu, everywhere.
+Smart Mail is the network's mail and messages, organized the smart way: the Hub's organizer sits at the top, your hubs and lists are tabs, and every conversation is a living board you can enrich — text, image, video, audio, smart blocks — through one menu, the Queen's menu, everywhere. Your mail is yours. The system carries your letters faithfully, organizes them with intelligence — and never, ever reads them.
 
 ## What It's Not
 It is not an inbox that spies. There is no toggle, no exception, no fine print: mail and messages are private, full stop. And it is not a stripped-down clone of old email — a mail here is a board, as rich as anything else in the network.
