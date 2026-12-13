@@ -1,4 +1,4 @@
-# Appointments and Booking
+# Smart Booking
 
 SN-5084 · SYSTEM / NayaNET Library
 
@@ -6,7 +6,7 @@ SN-5084 · SYSTEM / NayaNET Library
 
 **Category:** NayaNET Library
 
-**Kinds:** NayaNET Library · Appointments and Booking
+**Kinds:** NayaNET Library · Smart Booking
 
 **Official live home:** rides the Calendar — https://calendar.nayanet.app/
 
@@ -14,7 +14,7 @@ SN-5084 · SYSTEM / NayaNET Library
 Time, promised between people. When someone books a moment with you, that promise should be kept by the system the way a good assistant keeps it: written down, confirmed honestly, and never lost.
 
 ## In a Nutshell
-Appointments and Booking is how time is promised inside the network: a citizen books a time on the Calendar, the booking persists — there after reload, on the day's timeline where it belongs — and the confirmation tells the plain truth about what has and has not been sent.
+Smart Booking is how time is promised inside the network: a citizen books a time on the Calendar, the booking persists — there after reload, on the day's timeline where it belongs — and the confirmation tells the plain truth about what has and has not been sent.
 
 ## What It's Not
 It is not a form that pretends to have emailed someone when it hasn't. The confirmation here carries an honest sentence — a draft is saved, and it sends when Smart Mail connects — because a booking system that lies about its messages cannot be trusted with anyone's time.
@@ -49,8 +49,7 @@ We treat a booking as a promise. It is written, it persists, and the confirmatio
 The lesson: a booking you can still see tomorrow is a promise the system kept. Book it here and it persists, on the day, where it belongs.
 
 ## Where It Stands Today
-**QUEUED BEHIND THIS SECTION'S COMPLETION** — its own end-to-end is checker-passed on the staged line at 19/30: booking persists after reload, on the right slide and timeline. The release gate stays open on three named proofs — invite delivery (waiting on Smart Mail connecting), cross-citizen booking, and Join-the-Meet — and the gate does not close until all three land.
-
+**QUEUED BEHIND THIS SECTION'S COMPLETION** — its own end-to-end is checker-passed on the staged line at 19/30: booking persists after reload, on the right slide and timeline. The release gate stays open on three named proofs — invite delivery (waiting on Smart Mail connecting), cross-citizen booking, and Join-the-Meet — and the gate does not close until all three land. **RENAMED BY SHAWN, 2026-12-13:** “Appointments and Booking” becomes **Smart Booking**.
 ---
 
 ## Machine Note
@@ -59,11 +58,11 @@ The lesson: a booking you can still see tomorrow is a promise the system kept. B
 {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "Appointments and Booking",
-  "description": "Appointments and Booking is how time is promised inside the network: a citizen books a time on the Calendar, the booking persists — there after reload, on the day's timeline where it belongs — and the confirmation tells the plain truth about what has and has not been sent.",
+  "headline": "Smart Booking",
+  "description": "Smart Booking is how time is promised inside the network: a citizen books a time on the Calendar, the booking persists — there after reload, on the day's timeline where it belongs — and the confirmation tells the plain truth about what has and has not been sent.",
   "datePublished": "2026-12-12T19:37:30Z",
   "articleSection": "NayaNET Library",
-  "keywords": "Appointments and Booking, book a time, calendar bookings, booking confirmation",
+  "keywords": "Smart Booking, book a time, calendar bookings, booking confirmation",
   "topics": [
     "Appointments",
     "Booking",
@@ -72,7 +71,7 @@ The lesson: a booking you can still see tomorrow is a promise the system kept. B
   "about": [
     {
       "@type": "Thing",
-      "name": "Appointments and Booking"
+      "name": "Smart Booking"
     },
     {
       "@type": "WebSite",
@@ -95,7 +94,7 @@ The lesson: a booking you can still see tomorrow is a promise the system kept. B
     },
     {
       "@type": "Thing",
-      "name": "The Dashboard: Points and Stats"
+      "name": "Your Dashboard"
     }
   ],
   "author": {
