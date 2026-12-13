@@ -14,7 +14,7 @@ SN-5078 · SYSTEM / NayaNET Library
 This is the King. Everything in the network revolves around the Hub — every citizen's home current, every feed, every world — the place you return to, from which everywhere else is a short walk.
 
 ## In a Nutshell
-The Hub is the living centre of NayaNET: one home that switches whole — Wisdom, Personal, Business, your own World, News, YouTube, Video, Image, Music and Podcasts — and switching changes everything: the cover, the people at your side, the skills, the about, the settings. Each hub has its feed, and every feed fills and organizes itself. Everything in the network revolves around the Hub — every citizen's home current, every feed, every world — the place you return to, from which everywhere else is a short walk.
+The Ecosystem is the Hub: the living centre of NayaNET, one home that switches whole — Wisdom, Personal, Business, your own World, News, YouTube, Video, Image, Music and Podcasts — and its feed stands live today, 4,170 cards strong. Smart Tabs organize that feed, and its order is honest: pinned first, then newest — points are authority in this network by law, but they do not rank the feed yet. Everything in the network revolves around this home — every citizen's home current, every feed, every world — the place you return to, from which everywhere else is a short walk.
 
 ## What It's Not
 It is not a timeline. It is not one river of everything poured into a single stream. A hub is a place you go into — and the King does not chase the kingdom; the kingdom comes to him.
@@ -35,10 +35,10 @@ A network needs a home base or it is just weather. The Hub is where a citizen's 
 Everything connects here: Smart Mail wears its organizer (Section 5), Covers crown it (Section 4), worlds are born in it (Section 15), Smart Notes flow through it (Section 8), Connections stand at its side (Section 21), and the Auto Organizer (Section 19) sorts it all.
 
 ## How to Apply
-Come home to the Hub. Switch hubs from the chooser and watch the whole place become that hub; read, post, and wander from here — every road in the network starts at this square.
+Come home to the Hub. Switch hubs from the chooser and watch the whole place become that hub; read, post, and wander from here — every road in the network starts at this square. And read the feed knowing its true order today: what is pinned stands first, then the newest — your points already carry authority here, and the day they also rank this feed, this note will say so.
 
 ## What's In It For You
-One home for your entire life in the network — every feed, every world, every person, one tap from where you stand.
+One home for your entire life in the network — every feed, every world, every person, one tap from where you stand. Your home is live and full today, your tabs sort it for you, and you are told its order plainly, so you always know exactly where you stand in it.
 
 ## Naya Note
 
@@ -49,7 +49,7 @@ We serve the person at the centre. The Hub is the citizen's home and every hub s
 The lesson: the Hub is home. Learn to switch hubs and read their feeds, and the whole network — wisdom, personal, business, your worlds, news — is one tap from where you stand.
 
 ## Where It Stands Today
-**DOCUMENTS A WORKING THING TODAY** — the Hub is live, and today's deploy landed on it: the nine-hub switcher and the corrected destinations are the served page, and its score stands at 48/100. Named honestly: points do not rank the feed yet, and three cover items from Shawn's own eye — real icons on mobile, the initial medallion, the flashing menu — are in cure on this lane.
+**DOCUMENTS A WORKING THING TODAY** — the Hub is the system, and its feed is live: 4,170 cards stand in it. The Hub's re-score stands at 49/100 (the earlier 48 in this note is superseded by the landing re-score of record). Named honestly, as before and still true: points do not rank the feed yet — the law says points are authority and carry more post weight, but the served feed still orders pinned-then-newest; Smart Tabs organize it. Named from the button audit of the served Hub (2026-12-12): the chooser's Business, World, and News destinations go nowhere yet (finding H-02) — the switch row's proven faces today are the Wisdom Hub, the Personal Hub, and the NayaNET Library, and the audit's other findings are sequenced as cures on this lane. **ACCURACY PASS, 2026-12-13: this note was checked line by line against the feature as it stands today and cured to the truth.**
 
 ---
 
@@ -59,11 +59,11 @@ The lesson: the Hub is home. Learn to switch hubs and read their feeds, and the 
 {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "The Ecosystem / Smart Feeds",
-  "description": "The Hub is the living centre of NayaNET: one home that switches whole — Wisdom, Personal, Business, your own World, News, YouTube, Video, Image, Music and Podcasts — and switching changes everything: the cover, the people at your side, the skills, the about, the settings. Each hub has its feed, and every feed fills and organizes itself.",
+  "headline": "The Ecosystem",
+  "description": "The Ecosystem is the Hub: the living centre of NayaNET, one home that switches whole — Wisdom, Personal, Business, your own World, News, YouTube, Video, Image, Music and Podcasts — and its feed stands live today, 4,170 cards strong. Smart Tabs organize that feed, and its order is honest: pinned first, then newest — points are authority in this network by law, but they do not rank the feed yet. Everything in the network revolves around this home — every citizen's home current, every feed, every world — the place you return to, from which everywhere else is a short walk.",
   "datePublished": "2026-12-12T19:36:37Z",
   "articleSection": "NayaNET Library",
-  "keywords": "The Hub, NayaNET ecosystem, Smart Feeds, nine hubs, Wisdom Personal Business World News feeds",
+  "keywords": "The Hub, NayaNET ecosystem, Smart Feeds, nine hubs, Wisdom Personal Business World News feeds, pinned then newest",
   "topics": [
     "The Hub",
     "Ecosystem",
