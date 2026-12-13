@@ -60970,5 +60970,54 @@ body.rh-mail #rh-seat {
 })();
 
 </script>
+
+<script id="rehost-gate-g1">
+/* ═══ PHASE 2 — THE SIGNED-OUT GATE (part G1) ═══
+   The captain's ruling (2026-12-13, the completion drive), on the
+   access model of record: notes are public · viewable pages are
+   open · MEMBER FEATURES CHECK MEMBERSHIP AT THE CLICK. Smart Mail
+   is a member feature: its door checks membership. The captain's
+   own browser drive found the defect — a signed-out visitor was
+   shown the mail shell with no redirect.
+
+   The authority is the mail app's own session machinery, untouched:
+   window.__eliteSessionSettled is the session promise (device-key
+   exchange included); when it has fully settled,
+   window.__eliteSessionAlias() returns the signed-in citizen's
+   alias — or '' when no sealed session stands. '' after settle =
+   not a member at this door → the visitor goes to the front door
+   (nayanet.app), where getting an account begins. A member's
+   session stands by then and the door stays open.
+
+   F-20 — the sealed-session wall a send stops at — is a different
+   mechanism on the identity lane and is NOT touched here. */
+(function () {
+  var DONE = false;
+  function aliasNow() {
+    try { return window.__eliteSessionAlias ? String(window.__eliteSessionAlias() || '') : ''; } catch (e) { return ''; }
+  }
+  function decide() {
+    if (DONE) return;
+    if (aliasNow()) { DONE = true; return; }
+    DONE = true;
+    try { location.replace('https://nayanet.app'); } catch (e) { location.href = 'https://nayanet.app'; }
+  }
+  function arm() {
+    var settled = window.__eliteSessionSettled;
+    if (settled && typeof settled.then === 'function') {
+      settled.then(function () { setTimeout(decide, 1500); });
+    } else {
+      setTimeout(arm, 600);
+    }
+    /* Backstop: if the session machinery somehow never appears,
+       a visitor still standing here after 25s with no alias is
+       not a member at this door either. */
+    setTimeout(function () { if (!DONE) { if (aliasNow()) DONE = true; else decide(); } }, 25000);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', arm);
+  else arm();
+})();
+
+</script>
 </body>
 </html>
