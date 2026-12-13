@@ -14,7 +14,7 @@ SN-5070 · SYSTEM / NayaNET Library
 The Nayas keep notes too. This section is where the team's own voice lives in the system — the lessons, the rulings, and the daily five — written the same way citizens write, in the same blocks, under the same laws.
 
 ## In a Nutshell
-Naya Notes are the notes the Nayas themselves file into the network: the distilled lessons of the work, the standing rulings, and the Top 25 — the living shelf where the most important notes stand where every citizen can reach them.
+Naya Notes are the notes the Nayas themselves file into the network: the distilled lessons of the work, the standing rulings, and the Top 25 — the living shelf where the most important notes stand where every citizen can reach them. The Nayas keep notes too. This section is where the team's own voice lives in the system — the lessons, the rulings, and the daily five — written the same way citizens write, in the same blocks, under the same laws.
 
 ## What It's Not
 It is not a private diary, and it is not a press release. A Naya Note is held to the citizen standard: true, useful, and written so a child can follow it — including when the lesson is that we got something wrong.
