@@ -3418,7 +3418,7 @@ img.rp-addedimg{max-width:100%;border-radius:12px;display:block}
 
   <div class="lc-panel" id="panel-notif" role="dialog" aria-label="Notifications">
     <div class="lc-crow"><h2 style="flex:1">Notifications</h2><button class="lc-iconbtn" data-close aria-label="Close — back to the conversation"><span class="orb sym-orb" style="--s:40px"><svg viewBox="0 0 24 24" width="17" height="17" stroke="#fff" stroke-width="2.4" fill="none"><path d="M5 5l14 14M19 5L5 19"/></svg></span></button></div>
-    <div class="scroll2 lc-notif"><p class="sub">Choose what reaches you. Every kind has two doors — email, and right here in NayaNET. Off means off: nothing arrives on that door.</p><div class="nl-kind"><div class="nt-lab">Messages</div><div class="nt-sub">When somebody messages you</div><div class="nl-toggle-row"><div><div class="nt-lab">Email</div><div class="nt-sub">Email me</div></div><label class="nl-switch"><input type="checkbox" data-nt="messages-email" checked><span class="nl-track"></span><span class="nl-knob"></span></label></div><div class="nl-toggle-row"><div><div class="nt-lab">In NayaNET</div><div class="nt-sub">Notify me here, in the system</div></div><label class="nl-switch"><input type="checkbox" data-nt="messages-net" checked><span class="nl-track"></span><span class="nl-knob"></span></label></div></div><div class="nl-kind"><div class="nt-lab">Smart Mail</div><div class="nt-sub">When Smart Mail arrives for you</div><div class="nl-toggle-row"><div><div class="nt-lab">Email</div><div class="nt-sub">Email me</div></div><label class="nl-switch"><input type="checkbox" data-nt="mail-email"><span class="nl-track"></span><span class="nl-knob"></span></label></div><div class="nl-toggle-row"><div><div class="nt-lab">In NayaNET</div><div class="nt-sub">Notify me here, in the system</div></div><label class="nl-switch"><input type="checkbox" data-nt="mail-net" checked><span class="nl-track"></span><span class="nl-knob"></span></label></div></div><div class="nl-kind"><div class="nt-lab">My Smart Lists</div><div class="nt-sub">When someone in one of your lists messages you</div><div class="nl-toggle-row"><div><div class="nt-lab">Email</div><div class="nt-sub">Email me</div></div><label class="nl-switch"><input type="checkbox" data-nt="lists-email"><span class="nl-track"></span><span class="nl-knob"></span></label></div><div class="nl-toggle-row"><div><div class="nt-lab">In NayaNET</div><div class="nt-sub">Notify me here, in the system</div></div><label class="nl-switch"><input type="checkbox" data-nt="lists-net"><span class="nl-track"></span><span class="nl-knob"></span></label></div></div><div class="nl-email-row" id="nl-email-row"><div class="nt-lab">Email my notifications to</div><input class="lc-search" id="nl-email" data-ne="notify" type="email" placeholder="you@example.com" autocomplete="email" aria-label="Email address for notifications"></div>
+    <div class="scroll2 lc-notif"><p class="sub">Choose what reaches you — by email, right here in NayaNET, or not at all. Off means off: nothing arrives.</p><div class="nl-kind"><div class="nt-lab">Messages</div><div class="nt-sub">When somebody messages you</div><div class="nl-toggle-row"><div><div class="nt-lab">Email</div><div class="nt-sub">Email me</div></div><label class="nl-switch"><input type="checkbox" data-nt="messages-email" checked><span class="nl-track"></span><span class="nl-knob"></span></label></div><div class="nl-toggle-row"><div><div class="nt-lab">In NayaNET</div><div class="nt-sub">Notify me here, in the system</div></div><label class="nl-switch"><input type="checkbox" data-nt="messages-net" checked><span class="nl-track"></span><span class="nl-knob"></span></label></div></div><div class="nl-kind"><div class="nt-lab">Smart Mail</div><div class="nt-sub">When Smart Mail arrives for you</div><div class="nl-toggle-row"><div><div class="nt-lab">Email</div><div class="nt-sub">Email me</div></div><label class="nl-switch"><input type="checkbox" data-nt="mail-email"><span class="nl-track"></span><span class="nl-knob"></span></label></div><div class="nl-toggle-row"><div><div class="nt-lab">In NayaNET</div><div class="nt-sub">Notify me here, in the system</div></div><label class="nl-switch"><input type="checkbox" data-nt="mail-net" checked><span class="nl-track"></span><span class="nl-knob"></span></label></div></div><div class="nl-kind"><div class="nt-lab">My Smart Lists</div><div class="nt-sub">When someone in one of your lists messages you</div><div class="nl-toggle-row"><div><div class="nt-lab">Email</div><div class="nt-sub">Email me</div></div><label class="nl-switch"><input type="checkbox" data-nt="lists-email"><span class="nl-track"></span><span class="nl-knob"></span></label></div><div class="nl-toggle-row"><div><div class="nt-lab">In NayaNET</div><div class="nt-sub">Notify me here, in the system</div></div><label class="nl-switch"><input type="checkbox" data-nt="lists-net"><span class="nl-track"></span><span class="nl-knob"></span></label></div></div><div class="nl-email-row" id="nl-email-row"><div class="nt-lab">Email my notifications to</div><input class="lc-search" id="nl-email" data-ne="notify" type="email" placeholder="you@example.com" autocomplete="email" aria-label="Email address for notifications"></div>
     </div>
   </div>
   <script>
@@ -6382,8 +6382,8 @@ function esc(t){ return String(t == null ? '' : t).replace(/&/g,'&amp;').replace
 
 /* ---- the Hub bar's card, from the module's own rendered rail ---- */
 function cardTemplate(){
-  var c = $('#hubPeopleList .person');
-  return c ? c.cloneNode(true) : null;
+  var c = $('#hubPeopleList .person') || document.querySelector('#l7-tpl .person');
+  return c ? c.cloneNode(true) : null; /* CURE (leg-7): fallback mould in #l7-tpl — the list the smt engine wipes no longer starves the people bar. */
 }
 function pctHTML(pct){
   var s = String(pct), h = '<span class="tiles">';
@@ -17433,7 +17433,7 @@ function pcColorFor(name){ var L=String((name||'?').charAt(0)).toUpperCase(); re
 /* ROUND 4 H4 — match % as digit tiles (cap + white digit + own-colour rim, harvested from the points pill). */
 function pcTiles(n){ var s=String(n), h=''; for(var i=0;i<s.length;i++){ var d=s.charCodeAt(i)-48; if(d<0||d>9) continue; h+='<span class="os-mini-tile d'+d+'"><span class="cap"></span><span class="rd">'+d+'</span></span>'; } return h+'<span class="os-mini-tile pct"><span class="cap"></span><span class="rd">%</span></span>'; }
 window.PC_RAIL_LIVE = []; /* CORRECTIONS 2026-11-13: test-alias fixture DELETED — live matches come from the gated Smart Match endpoint only, never from baked rows. */
-window.PC_RAIL_SEED = [{"alias": "sophia", "nut": "LEARN — wisdom. I turn what the hive does into lessons.", "pct": 94}, {"alias": "thora", "nut": "KNOW — she sees. One record, one timeline.", "pct": 91}, {"alias": "terra", "nut": "INFRA — earth. The machines, the deploys, the uptime.", "pct": 88}, {"alias": "zoe", "nut": "ACT — life. Seats out, loops closing, nothing sitting.", "pct": 92}, {"alias": "emesa", "nut": "PRODUCT — beloved. The offer: what you touch, what you pay for.", "pct": 89}, {"alias": "astraea", "nut": "LAW — the scales. The five gates, the Self-Check Law.", "pct": 90}, {"alias": "mira", "nut": "MEMORY — wonder. The Box: what is kept, what is distilled.", "pct": 87}, {"alias": "vera", "nut": "VERIFY — truth. Nothing counts until I see it.", "pct": 93}, {"alias": "aurelia", "nut": "GOVERN — golden. The scorecard, the direction, the decisions.", "pct": 86}, {"alias": "wrena", "nut": "BUILD — the nest-builder. The Factory and the pages.", "pct": 95}, {"alias": "iris", "nut": "WIRE — the rainbow bridge. Box to Ledger to Hub, one system.", "pct": 91}, {"alias": "ruth", "nut": "TEAM — friend. I keep the sisters tuned in, healthy, together.", "pct": 88}, {"alias": "shawn", "nut": "Welcome to my world — post, message, make yourself at home.", "pct": 97}];
+window.PC_RAIL_SEED = []; /* CURE (leg-7 cure round): the seed rows are out of the citizen path — the rail carries live people or the honest empty state. */
 function pcTr(x){ try{ return window.mwTr?window.mwTr(x):x; }catch(e){ return x; } }
 /* r70 MERGE (destination-map defect 4, intent ported from r66s onto the family line .person card): in pcCard below, the NAME is a door too — it carries the orb data-pc-orb attribute, so the existing delegated handler opens the same profile panel from the name. */
 function pcCardBase(p, live){
@@ -18089,6 +18089,7 @@ function inMock(){ var mount = convMount(); if(!mount) return false;
   if(pendingPartner) return false; if(partnerOfConv()) return false;
   return !mount.querySelector('.lc-row:not([data-smt-mock])'); }
 function seatMock(){
+  return; /* CURE (leg-7 cure round): the fabricated preview conversation never seats — the mount carries real conversations or the honest empty state. */
   if(!dmOn()) return;
   var mount = convMount(); if(!mount) return;
   if(mount.querySelector('[data-smt-mock]')) return;
@@ -27705,8 +27706,7 @@ body.l5-typing .l5-showtop{display:flex}
     var on = 0;
     boxes.forEach(function (b) { if (b.checked) on++; });
     /* rev4 cure 2 — point first: the counts ARE digit tiles, first in line. */
-    live.innerHTML = tile(on) + '<span>of</span>' + tile(boxes.length) +
-      '<span>doors open on this device</span>';
+    live.textContent = ''; /* CURE (leg-7 cure round): the doors line is out — the panel carries no count line. */
   }
 
   /* Bell badge — the module's unread-mail signal, or nothing. */
@@ -27980,11 +27980,7 @@ body.l6-rail-open #l6-railx{display:flex !important}
   var JEWEL = {
     personal: '<span class="jewel" style="--jc:#07925f;--jcg:rgba(7,146,95,.72)" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l7 10-7 10L5 12z"/></svg></span>'
   };
-  var HUBS = [
-    { id: 'mail', label: 'Mail', theme: 'theme-purple', jewel: '' },
-    { id: 'messenger', label: 'Messenger', theme: 'theme-white', jewel: '' },
-    { id: 'personal', label: 'Personal', theme: 'theme-green', jewel: JEWEL.personal }
-  ];
+  var HUBS = []; /* CURE (leg-7 cure round): the all-purple switch row is retired — navigation is the Hub system itself plus the one crossing button beside People. */
   function currentHub() {
     var dm = $('#face-dm'), mail = $('#face-mail');
     if (dm && dm.classList.contains('on')) return 'messenger';
@@ -28453,6 +28449,1011 @@ body.l6-rail-open #l6-railx{display:flex !important}
     if ($('#face-dm') && $('#face-dm').__l6hWatched) clearInterval(iv2);
     if (tries > 90) clearInterval(iv2);
   }, 400);
+})();
+
+</script>
+
+<!-- ═══ LEG-7 CURE APPEND (the mail cure round) ═══
+     Transplanted whole from the served Hub (sha 35e83cef…),
+     diff-proven per span in cure/hub-spans.json. The joints are
+     named in cure/build7.cjs and in the round report. -->
+<div id="uhChooser" role="dialog" aria-modal="true" aria-label="Choose your feed"><div id="uhChooserCard"><button type="button" class="uh-x" onclick="window.uhCloseFeedChooser()" aria-label="Close">✕</button><h2>Choose your feed</h2><p>Home, your worlds, and the news — one tap.</p><div class="uh-ch"><button type="button" onclick="window.uhChoose('collective','/hub/feed')"><b>Home / Hub</b><small>Wisdom Feed, Personal, Activity — the Hub hub</small></button><button type="button" onclick="window.uhChoose('personal','/hub/feed-personal')"><b>Personal — Shawn Vibert</b><small>Your personal feed</small></button><button type="button" onclick="window.uhChoose('business')"><b>Business — Your Business</b><small>Your business feed</small></button><button type="button" onclick="window.uhChoose('world')"><b>World — Your World</b><small>Your world, your personal feed, and the collective</small></button><button type="button" onclick="window.uhChoose('news')"><b>News Feed — local, province, global</b><small>Local news · Provincial news · Global news</small></button><button type="button" onclick="window.uhChooseYouTube()"><b>YouTube</b><small>YouTube — yours and the collective's</small></button></div></div></div>
+<style id="l7-hub-css">
+/* ── span css-base.css · served Hub lines 3975–3985 · sha256 56cecd5986d4… ── */
+#uhChooser{position:fixed;inset:0;z-index:9999;display:none;align-items:flex-start;justify-content:center;padding:12vh 16px 16px;background:rgba(0,0,0,.72);}
+#uhChooser.on{display:flex;}
+#uhChooserCard{width:min(560px,94vw);background:linear-gradient(135deg,#1e1e26,#0a0a0f);border:1.5px solid #8e24aa;border-radius:22px;box-shadow:0 24px 64px rgba(0,0,0,.7);padding:20px;}
+#uhChooserCard h2{color:#fff;font-size:25px;margin:0 0 4px;}
+#uhChooserCard p{color:#fff;font-size:17px;margin:0 0 14px;}
+#uhChooserCard .uh-ch{display:flex;flex-direction:column;gap:8px;}
+#uhChooserCard .uh-ch button{font:inherit;font-size:19px;text-align:left;color:#fff;background:#050607;border:1.5px solid rgba(255,255,255,.35);border-radius:14px;padding:12px 16px;cursor:pointer;}
+#uhChooserCard .uh-ch button:hover{border-color:#8e24aa;box-shadow:0 0 18px rgba(142,36,170,.5);}
+#uhChooserCard .uh-ch button b{color:#fff;}
+#uhChooserCard .uh-ch button small{display:block;font-size:17px;color:#fff;opacity:.85;}
+#uhChooserCard .uh-x{float:right;font-size:19px;color:#fff;background:none;border:1.5px solid rgba(255,255,255,.4);border-radius:50%;width:36px;height:36px;cursor:pointer;}
+/* ── span css-r20.css · served Hub lines 18240–18256 · sha256 11562bb904df… ── */
+/* (6) ITEM 23(b)/(c)/(d) — THE FEED CHOOSER IS A DROPDOWN NOW, ICONS ONLY,
+   WITH ENERGY FLOWING AROUND EACH ICON (his words 2026-11-26 ~21:03 MST).
+   The chooser stops being a full-screen dim modal and hangs under the Feed
+   button like the hamburger's #hubMenuChoices (fixed, centred under the
+   button, same obsidian card, same shadow; no dim backdrop, taps outside
+   close it — see the R20 script). The heading and sub-text go; the six
+   chooser buttons lose their <b> labels and <small> sub-texts (icons only)
+   and each shows a jewel from this file's own jewel set, with the slow
+   white-light orbit ring from rule (4) — one energy circle per icon. */
+#uhChooser{inset:auto!important;left:50%!important;top:auto!important;transform:translateX(-50%)!important;background:transparent!important;padding:0!important;pointer-events:none!important;}
+#uhChooserCard{pointer-events:auto!important;max-width:calc(100vw - 32px)!important;box-shadow:0 18px 48px rgba(0,0,0,.8),0 0 36px rgba(15,82,186,.35),inset 0 1px 0 rgba(255,255,255,.25)!important;}
+#uhChooserCard h2,#uhChooserCard>p{display:none!important;}
+#uhChooser .uh-ch{flex-direction:row!important;gap:10px!important;padding:14px!important;}
+#uhChooser .uh-ch button{width:52px!important;height:52px!important;padding:0!important;border-radius:50%!important;display:grid!important;place-items:center!important;position:relative!important;background:transparent!important;border:none!important;}
+#uhChooser .uh-ch button b,#uhChooser .uh-ch button small{display:none!important;}
+#uhChooser .uh-ch button .uh-ch-ico{width:44px!important;height:44px!important;border-radius:50%!important;display:grid!important;place-items:center!important;font-size:20px!important;color:#fff!important;position:relative!important;}
+#uhChooser .uh-ch button .uh-ch-ico::after{content:'';position:absolute;inset:-4px;border-radius:50%;background:conic-gradient(from 0deg,transparent 0deg,transparent 300deg,rgba(255,255,255,.95) 335deg,rgba(255,255,255,.55) 350deg,transparent 360deg);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;padding:1.5px;animation:orb-spin 60s linear infinite;pointer-events:none;}
+/* ── span css-final.css · served Hub lines 19804–19816 · sha256 5467dcc7082a… ── */
+/* (1) The Feed BUTTON is the drop-down: #uhChooser is no longer a modal.
+   It hangs under the live Feed button, in place, no dim, no full-screen
+   inset, no centred card. */
+#uhChooser{position:fixed!important;inset:auto!important;top:auto!important;left:8px!important;right:auto!important;bottom:auto!important;transform:none!important;background:transparent!important;padding:0!important;margin:0!important;display:none!important;z-index:9999!important;pointer-events:none!important;width:auto!important;height:auto!important;align-items:normal!important;justify-content:normal!important;}
+#uhChooser.on{display:block!important;}
+#uhChooserCard{width:min(340px,calc(100vw - 16px))!important;max-width:calc(100vw - 16px)!important;max-height:calc(100vh - 16px)!important;overflow:auto!important;padding:10px!important;margin:0!important;box-sizing:border-box!important;pointer-events:auto!important;}
+#uhChooserCard h2,#uhChooserCard>p{display:none!important;}
+#uhChooser .uh-x{display:none!important;}
+#uhChooser .uh-ch{flex-direction:column!important;gap:6px!important;padding:0!important;}
+#uhChooser .uh-ch button{width:100%!important;height:auto!important;min-height:52px!important;padding:12px 16px!important;border-radius:14px!important;display:block!important;place-items:normal!important;position:static!important;background:#050607!important;text-align:left!important;}
+#uhChooser .uh-ch button b{display:block!important;font-size:19px!important;}
+#uhChooser .uh-ch button small{display:block!important;font-size:17px!important;}
+#uhChooser .uh-ch button .uh-ch-ico{display:none!important;}
+/* ── span css-r2.css · served Hub lines 30707–30830 · sha256 a4a98877f95d… ── */
+/* HUB-MENU-R2 SEAM (ten hubs + graphite + carbon, on the
+   smartfeeds-worlds candidate now live) — Shawn's orders
+   2026-12-11 ~16:05-16:16 MST. Material + menu only: no layout,
+   no geometry, no icon changes inside the sidebar.
+
+   CARBON CONSTRUCTION harvested VERBATIM from the Naya Code Set
+   (.cs7-person background stack): sheen gradient + 45deg/135deg
+   repeating-linear-gradient weave over a graphite base gradient.
+   This build already carries its lane's graphite field on the
+   ground (body) and the boards; this seam gives the FRAME — top
+   bar, bottom bar, both sidebars, cover surround — its own
+   medium-dark carbon layer, one step up from the ground. */
+
+/* (C) FRAME — medium-dark graphite carbon, one layer for the whole
+   frame: top bar, bottom bar, both sidebars and their surrounds */
+aside.rail, header.top, #naya-notif-bar, #uhTop{
+  background:
+   linear-gradient(115deg, rgba(255,255,255,.11) 0%, rgba(255,255,255,.02) 28%, rgba(0,0,0,.17) 55%, rgba(255,255,255,.055) 82%, rgba(0,0,0,.27) 100%),
+   repeating-linear-gradient(45deg, rgba(255,255,255,.04) 0 1px, transparent 1px 5px),
+   repeating-linear-gradient(135deg, rgba(0,0,0,.20) 0 1px, transparent 1px 5px),
+   linear-gradient(160deg,#33333c 0%,#232329 48%,#121216 100%)!important;
+  background-size:auto,10px 10px,10px 10px,auto!important;
+}
+
+/* (B) DROPDOWN / POPUP CHASSIS — the Smart Buttons' graphite
+   material verbatim: graphite gradient + inset top light + the
+   family shadow. Covers the hub chooser card, the three
+   .fc-plusmenu menus (flat rgb(5,6,7) on this build) and the
+   room card. */
+#uhChooserCard, .fc-plusmenu, #uhRoomCard, #hcFeedMenu{
+  background:linear-gradient(160deg,#2e2f36 0%,#26272d 38%,#1b1c21 68%,#121317 100%)!important;
+  box-shadow:0 18px 48px rgba(0,0,0,.8),0 8px 18px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.38)!important;
+}
+
+/* (A) THE TEN-HUB ROWS — the fs-r1 switcher row treatment (graphite
+   chassis, lit at rest, orb in the hub's own deep colour with the
+   family's slow white orbit ring), carried onto this build. */
+#uhChooser .uh-ch{max-height:64vh!important;overflow-y:auto!important;}
+#uhChooser .uh-ch button.hub-r2-row{
+  width:100%!important;height:auto!important;min-height:60px!important;
+  padding:9px 14px!important;border-radius:14px!important;
+  display:flex!important;align-items:center!important;gap:12px!important;flex-wrap:nowrap!important;flex:none!important;
+  background:linear-gradient(160deg,#2e2f36 0%,#26272d 38%,#1b1c21 68%,#121317 100%)!important;
+  border:1.5px solid var(--qc,#8e24aa)!important;
+  box-shadow:0 8px 18px rgba(0,0,0,.6),0 0 12px -2px var(--qc,#8e24aa),inset 0 1px 0 rgba(255,255,255,.38)!important;
+  cursor:pointer!important;text-align:left!important;
+  transition:transform .18s ease, box-shadow .25s ease!important;
+}
+#uhChooser .uh-ch button.hub-r2-row:hover{
+  transform:translateY(-2px)!important;
+  box-shadow:0 12px 24px rgba(0,0,0,.7),0 0 20px -2px var(--qc,#8e24aa),inset 0 1px 0 rgba(255,255,255,.42)!important;
+}
+#uhChooser .uh-ch button.hub-r2-row:active{transform:translateY(1px) scale(.98)!important;}
+.hub-r2-ico{
+  flex:none!important;width:44px!important;height:44px!important;border-radius:50%!important;
+  display:grid!important;place-items:center!important;position:relative!important;
+  background:radial-gradient(circle at 35% 28%,#34353e,#050607 74%)!important;
+  border:1.5px solid var(--qc,#8e24aa)!important;
+  box-shadow:inset 0 -4px 8px rgba(0,0,0,.65),0 0 12px -2px var(--qc,#8e24aa)!important;
+}
+.hub-r2-ico svg{width:22px!important;height:22px!important;}
+.hub-r2-ico::after{
+  content:'';position:absolute;inset:-4px;border-radius:50%;
+  background:conic-gradient(from 0deg,transparent 0deg,transparent 300deg,rgba(255,255,255,.95) 335deg,rgba(255,255,255,.55) 350deg,transparent 360deg);
+  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  mask-composite:exclude;padding:1.5px;animation:hubR2Orbit 60s linear infinite;pointer-events:none;
+}
+@keyframes hubR2Orbit{to{transform:rotate(360deg);}}
+#uhChooser .uh-ch button.hub-r2-row b{display:block!important;color:#fff!important;font-size:19px!important;line-height:1.15!important;}
+#uhChooser .uh-ch button.hub-r2-row small{display:block!important;color:#fff!important;opacity:.85!important;font-size:17px!important;line-height:1.2!important;}
+.hub-r2-tx{display:flex!important;flex-direction:column!important;gap:1px!important;min-width:0!important;flex:1 1 auto!important;}
+/* CURE R3: the base chooser's per-row dressing (hub-restore seam) sets
+   flex:0 0 calc(100% - 48px) on button b and flex:0 0 100% on button
+   small — written for b/small as DIRECT flex children of the button.
+   Inside .hub-r2-tx (a column flex box) those bases corrupt the label
+   block's sizing, so the seam's own b/small take natural flex sizing. */
+#uhChooser .uh-ch button.hub-r2-row b,#uhChooser .uh-ch button.hub-r2-row small{flex:0 1 auto!important;}
+/* media filtering hides by feed-level state (the fs-r1 lesson: the
+   base re-renders feed boards in batches, so the hide state lives
+   on the FEED element, not the cards) */
+.show-feed[data-hub-r2-media] > article:not([data-hub-r2-match="1"]),
+.show-feed[data-hub-r2-media] > .board:not([data-hub-r2-match="1"]){display:none!important;}
+.hub-r2-empty{display:flex!important;flex-direction:column!important;align-items:center!important;gap:10px!important;text-align:center!important;padding:34px 22px!important;}
+.hub-r2-empty h3{color:#fff!important;font-size:25px!important;margin:0!important;}
+.hub-r2-empty p{color:#fff!important;font-size:17px!important;margin:0!important;max-width:44ch!important;}
+
+/* (A2) THE FEED-PILL DROPDOWN (#hcFeedMenu) — the short
+   Personal/Business/Worlds menu from Shawn's screenshot, built by
+   the hub-corr seams and opened by the Feed pill. This seam's JS
+   rebuilds its rows as the same ten-hub list, in the menu's own
+   row language (jewel ball + label, the corr seams' values). */
+#hcFeedMenu[data-hub-r2="1"]{width:230px!important;z-index:1200!important;}
+#hcFeedMenu .hub-r2-fm-row{
+  display:flex!important;align-items:center!important;gap:12px!important;width:100%!important;
+  padding:11px 12px!important;margin:0 0 8px!important;border-radius:13px!important;
+  border:1.5px solid rgba(255,255,255,.16)!important;
+  background:linear-gradient(180deg,#232329 0%,#141419 60%,#0b0b0f 100%)!important;
+  color:#fff!important;font-family:inherit!important;font-size:17px!important;font-weight:700!important;
+  cursor:pointer!important;text-align:left!important;
+}
+#hcFeedMenu .hub-r2-fm-row:last-child{margin-bottom:0!important;}
+#hcFeedMenu .hub-r2-fm-row:hover{border-color:var(--fc,#7d00e6)!important;}
+.hub-r2-fm-ball{
+  flex:none!important;width:30px!important;height:30px!important;border-radius:50%!important;
+  display:grid!important;place-items:center!important;
+  border:2.1px solid var(--fc,#7d00e6)!important;
+  background:radial-gradient(circle at 38% 30%, color-mix(in srgb,var(--fc,#7d00e6) 92%, #000 0%) 0%, color-mix(in srgb,var(--fc,#7d00e6) 76%, #000 24%) 46%, color-mix(in srgb,var(--fc,#7d00e6) 30%, #000 70%) 100%)!important;
+  box-shadow:0 0 12px color-mix(in srgb,var(--fc,#7d00e6) 55%, transparent)!important;
+}
+.hub-r2-fm-ball svg{width:16px!important;height:16px!important;}
+
+/* row colours as CSS tokens (the family's --qc mechanism) */
+#uhChooser .uh-ch button.hub-r2-row[data-hub-r2-key="wisdom"]{--qc:#d4a017}
+#uhChooser .uh-ch button.hub-r2-row[data-hub-r2-key="personal"]{--qc:#8e24aa}
+#uhChooser .uh-ch button.hub-r2-row[data-hub-r2-key="business"]{--qc:#07925f}
+#uhChooser .uh-ch button.hub-r2-row[data-hub-r2-key="world"]{--qc:#0e7490}
+#uhChooser .uh-ch button.hub-r2-row[data-hub-r2-key="news"]{--qc:#c2410c}
+#uhChooser .uh-ch button.hub-r2-row[data-hub-r2-key="youtube"]{--qc:#c62828}
+#uhChooser .uh-ch button.hub-r2-row[data-hub-r2-key="video"]{--qc:#0f52ba}
+#uhChooser .uh-ch button.hub-r2-row[data-hub-r2-key="image"]{--qc:#a21caf}
+#uhChooser .uh-ch button.hub-r2-row[data-hub-r2-key="music"]{--qc:#3f51b5}
+#uhChooser .uh-ch button.hub-r2-row[data-hub-r2-key="podcast"]{--qc:#4a148c}
+
+</style>
+<style id="l7-cure-css">
+/* ═══ LEG-7 CURE — seam7.css ═══
+   The mail cure round (LEG6-REPORT: recipient seat · Hub chooser ·
+   people honesty · §27 carbon boards · navigation + crossing).
+   This sheet carries ONLY the cure's own dress: the To row seat, the
+   §27 boards rebuilt on the mail composer's own carbon construction
+   (the line-4825 #mailApp .mail-board stack, transplanted value for
+   value), the honest empty-state board, and the retired lens row.
+   The Hub chooser's own CSS rides in the transplant sheet above this
+   one (hub-spans, diff-proven). */
+
+/* ── STEP 5 · the seam6 switch row's seat leaves the chrome ── */
+#l5-lens{display:none!important}
+
+/* ── STEP 1 · THE TO ROW — the system's own #lcSendTo organ, seated at
+   the top of the composer block, full block width. The organ's own
+   dress (white pill, its menu) is untouched; only its width opens.
+   The !important answers fix13's old-seat rule
+   (#lcSendTo{display:none!important}, base line 25207) — that rule
+   belonged to the arrangement the recipient verdict superseded (the
+   picker retired beside Send, the wrap hidden); the verdict seats the
+   field itself at the top of the block, standing. ── */
+.l7-torow{display:flex;align-items:stretch;margin:0 0 14px}
+#mailBoard #lcSendTo{display:flex!important;width:100%}
+#mailBoard #lcSendToInput{flex:1 1 auto;width:auto}
+#mailBoard #lcSendToMenu{left:0;right:0;min-width:0}
+/* The people bar of record (#f14PeopleBar) re-seated into the organ's
+   wrap: it drops under the To field like a menu (its own dress stands;
+   only its seat and drop direction are the cure's). */
+#lcSendTo #f14PeopleBar{top:calc(100% + 8px);bottom:auto;right:0;left:auto;z-index:96;max-height:min(72vh,580px);overflow:auto}
+
+/* ── STEP 4 · §27 — the doors line never stands ── */
+#panel-notif .np-live{display:none!important}
+
+/* ── STEP 4 · §27 — the panel and its boards on the mail composer's
+   own carbon construction (multi-layer stack + light border + deep
+   shadow — the #mailApp .mail-board values, transplanted). ── */
+#panel-notif{
+  background:linear-gradient(180deg,#010102 0%,#040405 54px,rgba(4,4,6,.82) 92px,transparent 148px),linear-gradient(135deg,rgba(255,255,255,.045) 0%,rgba(255,255,255,.008) 30%,transparent 54%,rgba(0,0,0,.45) 100%),repeating-linear-gradient(45deg,rgba(255,255,255,.020) 0 1px,transparent 1px 6px),repeating-linear-gradient(135deg,rgba(255,255,255,.016) 0 1px,transparent 1px 6px),repeating-linear-gradient(45deg,rgba(0,0,0,.22) 0 1px,transparent 1px 6px),repeating-linear-gradient(135deg,rgba(0,0,0,.20) 0 1px,transparent 1px 6px),radial-gradient(900px 340px at 18% -40px,rgba(255,255,255,.03),transparent 62%),linear-gradient(145deg,#222329 0%,#17181b 26%,#101114 48%,#0b0b0d 72%,#070708 88%,#040405 100%)!important;
+  background-size:auto,auto,12px 12px,12px 12px,12px 12px,12px 12px,auto,auto!important;
+}
+#panel-notif .lc-notif .nl-kind{
+  background:linear-gradient(180deg,#010102 0%,#040405 54px,rgba(4,4,6,.82) 92px,transparent 148px),linear-gradient(135deg,rgba(255,255,255,.045) 0%,rgba(255,255,255,.008) 30%,transparent 54%,rgba(0,0,0,.45) 100%),repeating-linear-gradient(45deg,rgba(255,255,255,.020) 0 1px,transparent 1px 6px),repeating-linear-gradient(135deg,rgba(255,255,255,.016) 0 1px,transparent 1px 6px),repeating-linear-gradient(45deg,rgba(0,0,0,.22) 0 1px,transparent 1px 6px),repeating-linear-gradient(135deg,rgba(0,0,0,.20) 0 1px,transparent 1px 6px),radial-gradient(900px 340px at 18% -40px,rgba(255,255,255,.03),transparent 62%),linear-gradient(145deg,#222329 0%,#17181b 26%,#101114 48%,#0b0b0d 72%,#070708 88%,#040405 100%)!important;
+  background-size:auto,auto,12px 12px,12px 12px,12px 12px,12px 12px,auto,auto!important;
+  border:1.5px solid rgba(255,255,255,.88)!important;
+  border-radius:18px!important;
+  box-shadow:0 0 0 1px rgba(0,0,0,.90),0 24px 48px rgba(0,0,0,.72),inset 0 2px 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(0,0,0,.88)!important;
+}
+#panel-notif .lc-notif .nl-kind:hover{
+  transform:translateY(-4px)!important;
+  border-color:rgba(255,255,255,.88)!important;
+  box-shadow:0 0 0 1px rgba(0,0,0,.90),0 24px 48px rgba(0,0,0,.72),inset 0 2px 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(0,0,0,.88),0 0 36px var(--nc)!important;
+}
+#panel-notif .nl-toggle-row,#panel-notif .nl-email-row{
+  background:linear-gradient(180deg,#010102 0%,#040405 54px,rgba(4,4,6,.82) 92px,transparent 148px),linear-gradient(135deg,rgba(255,255,255,.045) 0%,rgba(255,255,255,.008) 30%,transparent 54%,rgba(0,0,0,.45) 100%),repeating-linear-gradient(45deg,rgba(255,255,255,.020) 0 1px,transparent 1px 6px),repeating-linear-gradient(135deg,rgba(255,255,255,.016) 0 1px,transparent 1px 6px),repeating-linear-gradient(45deg,rgba(0,0,0,.22) 0 1px,transparent 1px 6px),repeating-linear-gradient(135deg,rgba(0,0,0,.20) 0 1px,transparent 1px 6px),radial-gradient(900px 340px at 18% -40px,rgba(255,255,255,.03),transparent 62%),linear-gradient(145deg,#222329 0%,#17181b 26%,#101114 48%,#0b0b0d 72%,#070708 88%,#040405 100%)!important;
+  background-size:auto,auto,12px 12px,12px 12px,12px 12px,12px 12px,auto,auto!important;
+  border:1px solid rgba(255,255,255,.88)!important;
+  box-shadow:0 0 0 1px rgba(0,0,0,.90),0 12px 24px rgba(0,0,0,.60),inset 0 1px 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(0,0,0,.88)!important;
+}
+
+/* ── STEP 3 · the contacts panel stands on the same carbon ── */
+#panel-contacts{
+  background:linear-gradient(180deg,#010102 0%,#040405 54px,rgba(4,4,6,.82) 92px,transparent 148px),linear-gradient(135deg,rgba(255,255,255,.045) 0%,rgba(255,255,255,.008) 30%,transparent 54%,rgba(0,0,0,.45) 100%),repeating-linear-gradient(45deg,rgba(255,255,255,.020) 0 1px,transparent 1px 6px),repeating-linear-gradient(135deg,rgba(255,255,255,.016) 0 1px,transparent 1px 6px),repeating-linear-gradient(45deg,rgba(0,0,0,.22) 0 1px,transparent 1px 6px),repeating-linear-gradient(135deg,rgba(0,0,0,.20) 0 1px,transparent 1px 6px),radial-gradient(900px 340px at 18% -40px,rgba(255,255,255,.03),transparent 62%),linear-gradient(145deg,#222329 0%,#17181b 26%,#101114 48%,#0b0b0d 72%,#070708 88%,#040405 100%)!important;
+  background-size:auto,auto,12px 12px,12px 12px,12px 12px,12px 12px,auto,auto!important;
+}
+
+/* ── STEP 3 · THE HONEST EMPTY BOARD — plain words on a graphite
+   board, in the composer's construction. A people surface with
+   nobody to show carries this, never a black void. ── */
+.l7-empty-board{
+  background:linear-gradient(180deg,#010102 0%,#040405 54px,rgba(4,4,6,.82) 92px,transparent 148px),linear-gradient(135deg,rgba(255,255,255,.045) 0%,rgba(255,255,255,.008) 30%,transparent 54%,rgba(0,0,0,.45) 100%),repeating-linear-gradient(45deg,rgba(255,255,255,.020) 0 1px,transparent 1px 6px),repeating-linear-gradient(135deg,rgba(255,255,255,.016) 0 1px,transparent 1px 6px),repeating-linear-gradient(45deg,rgba(0,0,0,.22) 0 1px,transparent 1px 6px),repeating-linear-gradient(135deg,rgba(0,0,0,.20) 0 1px,transparent 1px 6px),radial-gradient(900px 340px at 18% -40px,rgba(255,255,255,.03),transparent 62%),linear-gradient(145deg,#222329 0%,#17181b 26%,#101114 48%,#0b0b0d 72%,#070708 88%,#040405 100%);
+  background-size:auto,auto,12px 12px,12px 12px,12px 12px,12px 12px,auto,auto;
+  border:1.5px solid rgba(255,255,255,.88);
+  border-radius:18px;
+  box-shadow:0 0 0 1px rgba(0,0,0,.90),0 24px 48px rgba(0,0,0,.72),inset 0 2px 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(0,0,0,.88);
+  padding:18px;color:#ffffff;font-size:17px;line-height:1.55;
+}
+.l7-empty-board b{display:block;font-size:19px;margin:0 0 6px}
+
+/* ── STEP 3 · the DM people pop's empty state reads as a board ── */
+#rp-rail-dm .rp-rail-empty{
+  background:linear-gradient(180deg,#010102 0%,#040405 54px,rgba(4,4,6,.82) 92px,transparent 148px),linear-gradient(135deg,rgba(255,255,255,.045) 0%,rgba(255,255,255,.008) 30%,transparent 54%,rgba(0,0,0,.45) 100%),repeating-linear-gradient(45deg,rgba(255,255,255,.020) 0 1px,transparent 1px 6px),repeating-linear-gradient(135deg,rgba(255,255,255,.016) 0 1px,transparent 1px 6px),repeating-linear-gradient(45deg,rgba(0,0,0,.22) 0 1px,transparent 1px 6px),repeating-linear-gradient(135deg,rgba(0,0,0,.20) 0 1px,transparent 1px 6px),radial-gradient(900px 340px at 18% -40px,rgba(255,255,255,.03),transparent 62%),linear-gradient(145deg,#222329 0%,#17181b 26%,#101114 48%,#0b0b0d 72%,#070708 88%,#040405 100%);
+  background-size:auto,auto,12px 12px,12px 12px,12px 12px,12px 12px,auto,auto;
+  border:1px solid rgba(255,255,255,.88);
+  border-radius:14px;
+  box-shadow:0 0 0 1px rgba(0,0,0,.90),0 12px 24px rgba(0,0,0,.60),inset 0 1px 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(0,0,0,.88);
+  padding:14px 16px;color:#ffffff;font-size:17px;line-height:1.5;margin:8px;
+}
+
+/* ── STEP 5 · the crossing button sits beside People ── */
+#l7-cross{margin-left:8px}
+
+</style>
+<script id="l7-sink-js">
+/* ═══ LEG-7 CURE — THE NAVIGATION SINK (the transplant's one joint) ═══
+   On the Hub, the chooser's switch (uhChoose / chooseHub) sets the
+   Hub's own view in place (uhSetView) and routes inside the Hub's own
+   page (nav → NayaRouter.navigate). Mail carries no Hub feed and no
+   navigate method — its NayaRouter is render-only — so the transplant
+   lands on these sinks, defined here before any citizen tap can call
+   them:
+   · uhSetView records the chosen view (the Hub applies views in
+     place; there is no cross-page view address in the Hub's own
+     routing to carry it in — named honestly in the round report).
+   · NayaRouter.navigate carries the citizen to the Hub itself,
+     hash-routed exactly where the Hub's own tap lands ('/hub/feed',
+     '/hub/feed-personal').
+   · uhChooseYouTube is the Hub's YouTube entry point; on mail it is
+     the same sink — the tap lands on the Hub, whose own machinery
+     opens the YouTube hub. */
+window.uhSetView = window.uhSetView || function (view) {
+  try { sessionStorage.setItem('l7-hub-view', String(view || '')); } catch (e) {}
+};
+window.uhChooseYouTube = window.uhChooseYouTube || function () {
+  if (window.uhCloseFeedChooser) window.uhCloseFeedChooser();
+  if (window.uhSetView) window.uhSetView('youtube');
+  if (window.NayaRouter && window.NayaRouter.navigate) window.NayaRouter.navigate('/hub/feed');
+  else window.location.href = 'https://nayanet.app/hub#/hub/feed';
+};
+window.__l7SinkNav = function (path) {
+  var dest = 'https://nayanet.app/hub';
+  if (path) dest += '#' + path;
+  window.location.href = dest;
+};
+if (window.NayaRouter && typeof window.NayaRouter.navigate !== 'function') {
+  window.NayaRouter.navigate = window.__l7SinkNav;
+}
+
+</script>
+<script id="l7-hub-base-js">
+/* JOINT (leg-7): the Hub’s base chooser script reads its elements
+   through the Hub’s own $ helper (served Hub line 5243, harvested
+   verbatim below). Mail’s global $ is a querySelector helper, so the
+   verbatim span rides inside this wrapper carrying the Hub’s own $. */
+(function(){
+function $(id){ return document.getElementById(id); }
+window.uhOpenFeedChooser = function(){
+  var c = $('uhChooser'); if(c) c.classList.add('on');
+};
+window.uhCloseFeedChooser = function(){
+  var c = $('uhChooser'); if(c) c.classList.remove('on');
+};
+function nav(path){ if(window.NayaRouter) window.NayaRouter.navigate(path); else location.hash = '#'+path; }
+window.uhChoose = function(view, path){
+  window.uhCloseFeedChooser();
+  window.uhSetView(view);
+  if(path) nav(path);
+};
+})();
+</script>
+<script id="l7-hub-r20-js">
+/* JOINT (leg-7): on the Hub this IIFE runs at parse with #uhFeedBtn
+   and #uhChooser already standing. On mail the button is built by
+   the l5 seam, so the verbatim IIFE is booted by the codebase’s own
+   polling idiom — retried until both elements stand, run once. */
+window.__l7R20Boot = function(){
+  if(window.__l7R20Done) return true;
+  if(!document.getElementById('uhFeedBtn') || !document.getElementById('uhChooser')) return false;
+  window.__l7R20Done = true;
+  __l7R20();
+  return true;
+};
+function __l7R20(){
+  /* R20 item 23(b)/(c)/(d) — THE FEED CHOOSER IS A DROPDOWN (his words
+     2026-11-26 ~21:03 MST: "just like the three lines"). The original opener
+     only adds class 'on' to #uhChooser (a full-screen dim modal); this
+     override hangs the card under the Feed button instead — the hamburger's
+     #hubMenuChoices pattern, harvested: fixed, centred under the button,
+     top = button bottom + 10. Outside tap / Escape / choosing a feed closes
+     it (uhCloseFeedChooser stays the closer). The six chooser buttons are
+     icons only: each gets a jewel from this file's own jewel set
+     (✦ ◉ ▦ ◈ ✉ ⇄ — all harvested from the file's os-jewel spans) in its own
+     deep colour, and the R20 CSS puts the slow white-light orbit ring around
+     each jewel — one energy circle per icon, flowing. The <b>/<small> text
+     stays in the DOM (screen readers, title attributes) and is hidden by CSS. */
+  (function(){
+    var btn = document.getElementById('uhFeedBtn');
+    var chooser = document.getElementById('uhChooser');
+    if(!btn || !chooser) return;
+    var GLYPHS = [
+      {g:'✦', c:'#8e24aa', t:'Home / Hub — the whole network'},
+      {g:'◉', c:'#0f52ba', t:'Personal — your personal feed'},
+      {g:'▦', c:'#d4a017', t:'Business — your business feed'},
+      {g:'◈', c:'#07925f', t:'World — your world feed'},
+      {g:'✉', c:'#c2410c', t:'News — the news feed'},
+      {g:'⇄', c:'#c62828', t:'News Feed — local, province, global'}
+    ];
+    var chBtns = chooser.querySelectorAll('.uh-ch button');
+    chBtns.forEach(function(b, i){
+      var m = GLYPHS[i % GLYPHS.length];
+      var bEl = b.querySelector('b');
+      if(bEl) b.setAttribute('title', bEl.textContent.trim());
+      else b.setAttribute('title', m.t);
+      b.setAttribute('aria-label', m.t);
+      if(!b.querySelector('.uh-ch-ico')){
+        var s = document.createElement('span');
+        s.className = 'uh-ch-ico';
+        s.textContent = m.g;
+        s.style.background = m.c;
+        s.setAttribute('aria-hidden', 'true');
+        b.insertBefore(s, b.firstChild);
+      }
+    });
+    function place(){
+      /* Looked up on EVERY run: mainShow re-renders the middle bar, so the
+         parse-time btn is a DETACHED node after any menu/lens tap — its
+         rect is all zeros and the card lands at top:10px. Proven 2026-11-26:
+         a logging wrapper read the live button bottom 62.84 while place()
+         measured the detached one at 0. The live lookup is the fix. */
+      var live = document.getElementById('uhFeedBtn') || btn;
+      var r = live.getBoundingClientRect();
+      chooser.style.setProperty('top', (r.bottom + 10) + 'px', 'important');
+    }
+    /* The opener override MUST be installed AFTER every inline script has
+       run: the uh-script that defines the original uhOpenFeedChooser sits
+       AFTER this script in the document, so a parse-time assignment gets
+       clobbered by the original (which only adds 'on' — the full-screen
+       modal pose). Install on window load + a 1.5s fallback; the jewel
+       spans above are DOM, so they survive either way. */
+    function installOpener(){
+      window.uhOpenFeedChooser = function(){
+        place();
+        chooser.classList.add('on');
+      };
+    }
+    if (document.readyState === 'complete') installOpener();
+    else window.addEventListener('load', installOpener);
+    setTimeout(installOpener, 1500);
+    setTimeout(installOpener, 4000);
+    document.addEventListener('click', function(ev){
+      if(!chooser.classList.contains('on')) return;
+      if(ev.target.closest && (ev.target.closest('#uhChooser') || ev.target.closest('#uhFeedBtn'))) return;
+      if(window.uhCloseFeedChooser) window.uhCloseFeedChooser();
+    });
+    document.addEventListener('keydown', function(ev){
+      if(ev.key === 'Escape' && chooser.classList.contains('on') && window.uhCloseFeedChooser) window.uhCloseFeedChooser();
+    });
+    window.addEventListener('resize', function(){ if(chooser.classList.contains('on')) place(); });
+  })();
+}
+if(!window.__l7R20Boot()){ var __l7t = setInterval(function(){ if(window.__l7R20Boot()) clearInterval(__l7t); }, 400); setTimeout(function(){ clearInterval(__l7t); }, 60000); }
+</script>
+<script id="l7-hub-r2-js">
+/* ============================================================
+   HUB-MENU-R2 SEAM — ten-hub list on the smartfeeds-worlds build
+   (Shawn's orders 2026-12-11 ~16:05-16:16 MST). Appended after
+   every seam this build already carries; removing this block
+   (HUB-MENU-R2 SEAM START..END) reproduces the served build
+   byte-for-byte.
+
+   This build's #uhChooser is the page's only hub-switching menu
+   (runtime census on the served bytes: its six base buttons are
+   Home/Hub, Personal, Business, World, News, YouTube; the feed
+   lens tab row is the presets seam's tab strip — Shawn's
+   2026-12-09 preset design — not a dropdown menu, and it is not
+   converted). This seam rebuilds the chooser rows as the TEN-hub
+   list and splits audio into Music Hub and Podcast Hub.
+
+   Switching: context hubs through the build's own uhChoose calls
+   (the exact calls the base buttons carry); YouTube through the
+   build's own uhChooseYouTube(); Video / Image / Music / Podcast
+   through a media filter over the Smart Feed with the hub's own
+   empty state. AUDIO CLASSIFIER (strongest real signal in a
+   card's DOM): the audio/media SOURCE first (podcast hosts:
+   anchor.fm, podbean, buzzsprout, simplecast, transistor, libsyn,
+   captivate, podcasts.apple.com, Spotify /episode, 'podcast' in
+   URL/class/data; music hosts: soundcloud, bandcamp, audiomack,
+   music.youtube, music.apple, Spotify /track|album|playlist,
+   deezer, tidal, .mp3), then title/category words. The PowerCast
+   player class is NOT a signal (it plays every board's audio).
+   An audio card with NO distinguishing signal falls back to
+   Podcast Hub — a stated rule, not a discovered distinction.
+   ============================================================ */
+(function(){
+  'use strict';
+  var GLYPHS = {
+    home: "<path d=\"M4 11.5 12 4l8 7.5\"/><path d=\"M6.5 9.8V20h11V9.8\"/><path d=\"M10 20v-5h4v5\"/>",
+    person: "<circle cx=\"12\" cy=\"8\" r=\"3.6\"/><path d=\"M5 20c1.2-3.4 3.8-5 7-5s5.8 1.6 7 5\"/>",
+    work: "<rect x=\"3.5\" y=\"7.5\" width=\"17\" height=\"12\" rx=\"2.5\"/><path d=\"M9 7.5V6a3 3 0 0 1 6 0v1.5M3.5 12.5h17\"/>",
+    globe: "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M3.5 12h17M12 3.5c2.4 2.3 3.6 5.2 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.2-3.6-8.5S9.6 5.8 12 3.5z\"/>",
+    doc: "<path d=\"M6 3.5h8.5L19 8v12.5H6z\"/><path d=\"M14.5 3.5V8H19\"/><path d=\"M9 13h6M9 16.8h4\"/>",
+    play: "<path d=\"M8.5 5.8v12.4L18.5 12z\" fill=\"#fff\" stroke=\"none\"/>",
+    videocam: "<rect x=\"3\" y=\"7\" width=\"12\" height=\"10\" rx=\"2\"/><path d=\"M15 10.5l6-3.2v9.4L15 13.5\"/>",
+    image: "<rect x=\"3.5\" y=\"5\" width=\"17\" height=\"14\" rx=\"2\"/><circle cx=\"9\" cy=\"10\" r=\"1.8\"/><path d=\"M4 17.5l4.5-4 3.5 3 3-2.5 5 4.5\"/>",
+    music: "<path d=\"M9.5 18.5v-12l10-2v11.5\"/><circle cx=\"7\" cy=\"18.5\" r=\"2.5\"/><circle cx=\"17\" cy=\"16\" r=\"2.5\"/>",
+    podcast: "<rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"3\"/><path d=\"M10 9.5v5l4.5-2.5z\"/>"
+  };
+  var GLYPH_FOR = {wisdom:'home', personal:'person', business:'work', world:'globe', news:'doc', youtube:'play', video:'videocam', image:'image', music:'music', podcast:'podcast'};
+  function svgWrap(inner){ return '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + inner + '</svg>'; }
+  function worldName(){
+    try{ var id = window.__nayaWalkthroughIdentity; if(id && id.worldName) return String(id.worldName); }catch(e){}
+    try{ var raw = localStorage.getItem('naya_walkthrough_identity'); if(raw){ var o = JSON.parse(raw); if(o && o.worldName) return String(o.worldName); } }catch(e){}
+    return '';
+  }
+  function worldLabel(){
+    var w = worldName().trim();
+    if(!w || w.toLowerCase() === 'your world') return 'Worlds Hub';
+    return /hub$/i.test(w) ? w : (w + ' Hub');
+  }
+  var HUBS = [
+    {key:'wisdom',   label:'Wisdom Hub',   sub:'The home feed — the wisdom of the network'},
+    {key:'personal', label:'Personal Hub', sub:'Your personal feed'},
+    {key:'business', label:'Business Hub', sub:'Your business feed'},
+    {key:'world',    label:null,           sub:'Your own hub — your world feed'},
+    {key:'news',     label:'News Hub',     sub:'Local, country and global news'},
+    {key:'youtube',  label:'YouTube Hub',  sub:'Straight from YouTube only'},
+    {key:'video',    label:'Video Hub',    sub:'Video, from every source'},
+    {key:'image',    label:'Image Hub',    sub:'Images and covers'},
+    {key:'music',    label:'Music Hub',    sub:'Music — songs, albums and tracks'},
+    {key:'podcast',  label:'Podcast Hub',  sub:'Podcasts — episodes and spoken word'}
+  ];
+  function hubLabel(h){ return h.label || worldLabel(); }
+  window.__hubR2 = {current:'wisdom', media:null, counts:{}, audioSplit:{music:0, podcast:0, fallback:0}, built:false};
+
+  function rebuild(){
+    var ch = document.querySelector('#uhChooser .uh-ch');
+    if(!ch) return false;
+    if(ch.getAttribute('data-hub-r2') === '1' && ch.querySelectorAll('.hub-r2-row').length === 10) return true;
+    ch.innerHTML = '';
+    HUBS.forEach(function(h){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'hub-r2-row';
+      b.setAttribute('data-hub-r2-key', h.key);
+      b.setAttribute('aria-label', hubLabel(h));
+      var orb = document.createElement('span');
+      orb.className = 'hub-r2-ico';
+      orb.setAttribute('aria-hidden','true');
+      orb.innerHTML = svgWrap(GLYPHS[GLYPH_FOR[h.key]] || '');
+      var tx = document.createElement('span');
+      tx.className = 'hub-r2-tx';
+      var bb = document.createElement('b'); bb.textContent = hubLabel(h);
+      var sm = document.createElement('small'); sm.textContent = h.sub;
+      tx.appendChild(bb); tx.appendChild(sm);
+      b.appendChild(orb); b.appendChild(tx);
+      b.addEventListener('click', function(){ chooseHub(h); });
+      ch.appendChild(b);
+    });
+    ch.setAttribute('data-hub-r2','1');
+    var h2 = document.querySelector('#uhChooserCard h2');
+    if(h2) h2.textContent = 'Choose your hub';
+    window.__hubR2.built = true;
+    return true;
+  }
+
+  /* ---------- media filtering over the Smart Feed ---------- */
+  function cardKind(card){
+    if(card.querySelector('audio') || card.querySelector('[class*="audio"],[class*="powercast"],[class*="player"]')) return 'audio';
+    var urls = [];
+    card.querySelectorAll('iframe').forEach(function(f){ urls.push(f.getAttribute('src')||''); });
+    card.querySelectorAll('a[href]').forEach(function(a){ urls.push(a.getAttribute('href')||''); });
+    if(urls.some(function(u){ return /youtube\.com|youtu\.be/.test(u); })) return 'youtube';
+    if(card.querySelector('video') || urls.some(function(u){ return /vimeo\.com|twitch\.tv|dailymotion\.com|archive\.org|\.mp4(\?|#|$)/.test(u); })) return 'video';
+    var big = false;
+    card.querySelectorAll('img').forEach(function(im){ var r = im.getBoundingClientRect(); if(r.width >= 100) big = true; });
+    if(big) return 'image';
+    return 'post';
+  }
+  function audioClass(card){
+    var urls = [];
+    card.querySelectorAll('audio,source,iframe').forEach(function(f){ urls.push(f.getAttribute('src')||''); });
+    card.querySelectorAll('a[href]').forEach(function(a){ urls.push(a.getAttribute('href')||''); });
+    var meta = (String(card.className||'') + ' ' + (card.getAttribute('data-kind')||'') + ' ' + (card.getAttribute('data-category')||'') + ' ' + (card.getAttribute('data-source')||'')).toLowerCase();
+    var hay = (urls.join(' ') + ' ' + meta).toLowerCase();
+    if(/anchor\.fm|podbean|buzzsprout|simplecast|transistor|libsyn|captivate|podcasts\.apple\.com|spotify\.com\/episode|podcast/.test(hay)) return 'podcast';
+    if(/soundcloud|bandcamp|audiomack|music\.youtube|music\.apple\.com|spotify\.com\/(track|album|playlist)|deezer|tidal|\.mp3(\?|#|$)/.test(hay)) return 'music';
+    var head = card.querySelector('h1,h2,h3');
+    var t = ((head ? head.textContent : '') + ' ' + (card.getAttribute('data-category')||'')).toLowerCase();
+    if(/\bpodcast\b|\bepisode\b/.test(t)) return 'podcast';
+    if(/\bmusic\b|\bsong\b|\balbum\b|\btrack\b/.test(t)) return 'music';
+    return 'fallback';
+  }
+  function feedCards(){
+    var feed = document.querySelector('.show-feed');
+    if(!feed) return [];
+    return [...feed.children].filter(function(c){ return c.id !== 'hubR2Empty' && (c.tagName === 'ARTICLE' || c.classList.contains('board') || c.classList.contains('intel-board')); });
+  }
+  function emptyBoard(hub){
+    var feed = document.querySelector('.show-feed');
+    if(!feed) return null;
+    var el = document.getElementById('hubR2Empty');
+    if(!el){
+      el = document.createElement('article');
+      el.id = 'hubR2Empty';
+      el.className = 'intel-board board hub-r2-empty';
+      feed.insertBefore(el, feed.firstChild);
+    }
+    el.setAttribute('data-hub-r2-match', '1');
+    el.innerHTML = '';
+    var orb = document.createElement('span');
+    orb.className = 'hub-r2-ico';
+    var rowEl = document.querySelector('.hub-r2-row[data-hub-r2-key="' + hub.key + '"]');
+    var qc = rowEl ? getComputedStyle(rowEl).getPropertyValue('--qc').trim() : '';
+    orb.style.setProperty('--qc', qc || '#8e24aa');
+    orb.innerHTML = svgWrap(GLYPHS[GLYPH_FOR[hub.key]] || '');
+    var h = document.createElement('h3'); h.textContent = hubLabel(hub);
+    var t = document.createElement('p'); t.textContent = 'Nothing filed here yet. This hub fills itself as matching posts arrive.';
+    el.appendChild(orb); el.appendChild(h); el.appendChild(t);
+    el.style.display = '';
+    return el;
+  }
+  function clearMedia(){
+    /* JOINT (leg-7): on the Hub this undoes the media filter over the
+       Hub’s own feed. That filter is never applied on this surface (the
+       media tail is the navigation sink), so there is nothing to undo —
+       and mail’s own feed boards are never touched. The switch’s own
+       state resets below are the Hub’s, kept. */
+    window.__hubR2.media = null;
+    if(window.__hubR2Guard){ clearInterval(window.__hubR2Guard); window.__hubR2Guard = null; }
+  }
+  function isHit(hub, card){
+    var k = cardKind(card);
+    if(hub.key === 'video') return k === 'video' || k === 'youtube';
+    if(hub.key === 'image') return k === 'image';
+    if(hub.key === 'music') return k === 'audio' && audioClass(card) === 'music';
+    if(hub.key === 'podcast') return k === 'audio' && audioClass(card) !== 'music';
+    return false;
+  }
+  function applyMedia(hub){
+    var cards = feedCards();
+    var shown = 0, counts = {youtube:0, video:0, image:0, audio:0, post:0}, split = {music:0, podcast:0, fallback:0};
+    cards.forEach(function(card){
+      var k = cardKind(card);
+      counts[k] = (counts[k]||0) + 1;
+      if(k === 'audio'){
+        var ac = audioClass(card);
+        if(ac === 'music') split.music++; else if(ac === 'podcast') split.podcast++; else split.fallback++;
+      }
+      if(isHit(hub, card)){ card.removeAttribute('data-hub-r2-hide'); card.setAttribute('data-hub-r2-match', '1'); card.style.display = ''; shown++; }
+      else { card.setAttribute('data-hub-r2-hide', '1'); card.removeAttribute('data-hub-r2-match'); }
+    });
+    window.__hubR2.counts = counts;
+    window.__hubR2.audioSplit = split;
+    window.__hubR2.media = hub.key;
+    var feedEl = document.querySelector('.show-feed');
+    if(feedEl) feedEl.setAttribute('data-hub-r2-media', hub.key);
+    var b = document.getElementById('uhViewBanner');
+    if(shown === 0){
+      emptyBoard(hub);
+      if(b){ b.textContent = hubLabel(hub) + ' — nothing filed here yet.'; b.classList.add('on'); }
+    } else {
+      var el = document.getElementById('hubR2Empty');
+      if(el) el.style.display = 'none';
+      if(b){ b.textContent = hubLabel(hub) + ' — showcasing ' + shown + (shown === 1 ? ' post' : ' posts'); b.classList.add('on'); }
+    }
+    var feed = document.querySelector('.show-feed');
+    if(feed && feed.scrollIntoView) feed.scrollIntoView({block:'start'});
+    startGuard(hub);
+    return shown;
+  }
+  function startGuard(hub){
+    if(window.__hubR2Guard) clearInterval(window.__hubR2Guard);
+    window.__hubR2Guard = setInterval(function(){
+      if(window.__hubR2.media !== hub.key){ clearInterval(window.__hubR2Guard); window.__hubR2Guard = null; return; }
+      var bad = feedCards().some(function(card){
+        return isHit(hub, card) === (card.getAttribute('data-hub-r2-hide') === '1');
+      });
+      if(bad) applyMedia(hub);
+    }, 1200);
+  }
+
+  /* ---------- the switch ---------- */
+  function closeChooser(){
+    var c = document.getElementById('uhChooser');
+    if(c) c.classList.remove('on');
+    if(window.uhCloseFeedChooser) { try{ window.uhCloseFeedChooser(); }catch(e){} }
+  }
+  function chooseHub(hub){
+    rebuild();
+    closeChooser();
+    window.__hubR2.current = hub.key;
+    if(hub.key === 'wisdom'){ clearMedia(); window.uhChoose('collective', '/hub/feed'); return; }
+    if(hub.key === 'personal'){ clearMedia(); window.uhChoose('personal', '/hub/feed-personal'); return; }
+    if(hub.key === 'business'){ clearMedia(); window.uhChoose('business'); return; }
+    if(hub.key === 'world'){ clearMedia(); window.uhChoose('world'); return; }
+    if(hub.key === 'news'){ clearMedia(); window.uhChoose('news'); return; }
+    if(hub.key === 'youtube'){
+      clearMedia();
+      if(typeof window.uhChooseYouTube === 'function'){ window.uhChooseYouTube(); return; }
+      /* fall through to the media filter if the build's own
+         YouTube entry is ever absent */
+    }
+    if(window.NayaRouter && window.NayaRouter.navigate) window.NayaRouter.navigate('/hub/feed'); else location.href = 'https://nayanet.app/hub'; /* JOINT (leg-7): on the Hub this tail filters the Hub’s own feed in place; from mail the tap lands on the Hub, whose own machinery applies the filter. */
+  }
+  window.__hubR2.choose = function(key){
+    var h = HUBS.filter(function(x){ return x.key === key; })[0];
+    if(h) chooseHub(h);
+  };
+
+  /* ---------- the Feed-pill dropdown (#hcFeedMenu) ----------
+     The hub-corr seams build this menu lazily on the first Feed
+     pill tap, with THREE rows (Personal / Business / Worlds —
+     the short list in Shawn's screenshot). Same ten-hub list,
+     in the menu's own row language; a tap runs the same switch
+     as the chooser rows (window.__hubR2.choose) and closes the
+     menu. Rows use a seam class so the corr2 dresser (which maps
+     .hc-fm-row by index onto its three views) never redresses
+     them. */
+  var FM_COLORS = {wisdom:'#8e24aa', personal:'#7d00e6', business:'#0f52ba', world:'#d4a017', news:'#c2410c', youtube:'#c62828', video:'#0d47a1', image:'#a21caf', music:'#3f51b5', podcast:'#4a148c'};
+  function rebuildFeedMenu(){
+    var menu = document.getElementById('hcFeedMenu');
+    if(!menu || menu.getAttribute('data-hub-r2') === '1') return !!menu;
+    /* The corr seams seat this menu inside the top bar; at phone
+       width the bar's own box squeezes it to a 44px strip with the
+       labels cut off (measured on the un-seamed build too — the
+       base three-row menu has the same phone pose). Re-seat the
+       menu on the body so it can take its full width on the phone;
+       the corr open handler positions it from its parent's rect on
+       every open, and the body rect keeps that math exact. */
+    if(menu.parentElement !== document.body){
+      document.body.appendChild(menu);
+      /* the open handler positioned it against the bar's rect;
+         re-place it against the body so the first open already
+         lands under the pill */
+      var pill = document.querySelector('.top .hub-obsidian-btn');
+      if(pill){
+        var br = pill.getBoundingClientRect();
+        menu.style.left = Math.max(8, br.left) + 'px';
+        menu.style.top = (br.bottom + window.scrollY + 8) + 'px';
+      }
+    }
+    menu.innerHTML = '';
+    HUBS.forEach(function(h){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'hub-r2-fm-row';
+      b.setAttribute('data-hub-r2-fm', h.key);
+      b.style.setProperty('--fc', FM_COLORS[h.key] || '#7d00e6');
+      var ball = document.createElement('span');
+      ball.className = 'hub-r2-fm-ball';
+      ball.setAttribute('aria-hidden','true');
+      ball.innerHTML = svgWrap(GLYPHS[GLYPH_FOR[h.key]] || '');
+      b.appendChild(ball);
+      b.appendChild(document.createTextNode(hubLabel(h).replace(/ Hub$/, '')));
+      b.addEventListener('click', function(){
+        menu.hidden = true;
+        chooseHub(h);
+      });
+      menu.appendChild(b);
+    });
+    menu.setAttribute('data-hub-r2','1');
+    menu.style.overflowY = 'auto';
+    clampFeedMenu();
+    if(!menu.getAttribute('data-hub-r2-clamp')){
+      menu.setAttribute('data-hub-r2-clamp','1');
+      new MutationObserver(function(){ clampFeedMenu(); }).observe(menu, {attributes:true, attributeFilter:['hidden']});
+    }
+    return true;
+  }
+  /* ten rows run longer than the three-row menu this replaces:
+     keep the whole menu on screen — cap its height to the space
+     below its own top edge, scrolling inside */
+  function clampFeedMenu(){
+    var m = document.getElementById('hcFeedMenu');
+    if(!m || m.hidden) return;
+    var r = m.getBoundingClientRect();
+    var max = window.innerHeight - r.top - 12;
+    if(max > 160) m.style.maxHeight = max + 'px';
+  }
+
+  /* ---------- install ---------- */
+  function install(){ rebuild(); } /* JOINT (leg-7): #hcFeedMenu is the Hub surface’s own feed-pill menu — not carried; the chooser is the transplant. */
+  if(document.readyState === 'complete') install();
+  else window.addEventListener('load', install);
+  var t = setInterval(install, 1000);
+  setTimeout(function(){ clearInterval(t); }, 90000);
+  document.addEventListener('pointerdown', function(ev){
+    if(ev.target && ev.target.closest && ev.target.closest('#uhFeedBtn')) setTimeout(install, 60);
+  }, true);
+  function watchFeed(){
+    var feed = document.querySelector('.show-feed');
+    if(!feed || feed.getAttribute('data-hub-r2-watch')) return;
+    feed.setAttribute('data-hub-r2-watch','1');
+    new MutationObserver(function(){
+      if(!window.__hubR2.media) return;
+      var hub = HUBS.filter(function(x){ return x.key === window.__hubR2.media; })[0];
+      if(!hub) return;
+      clearTimeout(window.__hubR2MoT);
+      window.__hubR2MoT = setTimeout(function(){
+        if(window.__hubR2.media !== hub.key) return;
+        var bad = feedCards().some(function(card){ return isHit(hub, card) === (card.getAttribute('data-hub-r2-hide') === '1'); });
+        if(bad) applyMedia(hub);
+      }, 400);
+    }).observe(feed, {childList:true});
+  }
+  var wt = setInterval(watchFeed, 1500);
+  setTimeout(function(){ clearInterval(wt); }, 90000);
+  watchFeed();
+  /* the Feed-pill menu is built lazily on its first open — watch
+     for it for the life of the page */
+  if(document.body){
+    new MutationObserver(function(){ rebuildFeedMenu(); }).observe(document.body, {childList:true, subtree:false});
+  }
+})();
+
+</script>
+<script id="l7-cure-js">
+/* ═══ LEG-7 CURE SEAM — seam7.js ═══
+   The mail cure round, in the brief's order:
+   1 · the recipient seat — the system's own #lcSendTo organ re-seated
+       at the TOP of the composer block, above the headline, worded
+       "To — an email address or a username", full block width, its
+       wiring and people-picker untouched (every reader finds the
+       organ by id, so the seat is the only change).
+   2 · the Feed pill re-wired to the Hub's own click line — the
+       transplanted chooser (hub-spans) does the rest.
+   3 · people honesty — the contacts panel never opens on a void: no
+       person cards standing ⇒ the honest empty board stands; the DM
+       rail flags its empty-only state; panels close on face change.
+   5 · the crossing — ONE button beside People, naming the other
+       surface, in the bar's own powercast dress, wearing the Hub's
+       own glyphs (harvested from the served Hub's plus menu).
+   The seam ticks on the codebase's own polling idiom; every job is
+   idempotent and re-runs after any module rebuild. */
+(function () {
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var TO_WORD = 'To — an email address or a username';
+
+  /* the sink's navigate augment, re-asserted until it lands (the
+     router object is the l5 seam's; if it is ever re-created the
+     augment follows it) */
+  function assertSink() {
+    if (window.NayaRouter && typeof window.NayaRouter.navigate !== 'function') {
+      window.NayaRouter.navigate = window.__l7SinkNav;
+    }
+  }
+
+  /* ── 1 · THE RECIPIENT SEAT ── */
+  function seatTo() {
+    var organ = document.getElementById('lcSendTo');
+    var board = document.getElementById('mailBoard');
+    if (!organ || !board) return;
+    var row = document.getElementById('l7-torow');
+    if (!row) {
+      row = document.createElement('div');
+      row.id = 'l7-torow';
+      row.className = 'l7-torow';
+      var top = board.querySelector('.ib-blocktop');
+      if (top && top.nextSibling) board.insertBefore(row, top.nextSibling);
+      else if (top) board.appendChild(row);
+      else board.insertBefore(row, board.firstChild);
+    }
+    if (organ.parentNode !== row) row.appendChild(organ);
+    var inp = document.getElementById('lcSendToInput');
+    if (inp && inp.getAttribute('placeholder') !== TO_WORD) {
+      inp.setAttribute('placeholder', TO_WORD);
+      inp.setAttribute('aria-label', TO_WORD);
+    }
+    /* The organ initializes its field from state.sendTo — whose default
+       is the destination KIND ('one person'). The kind stands in the
+       bar's dropdown, where it belongs; the To row is the recipient and
+       stands empty until the citizen names one (the cure spec's proof
+       leg: the row stands above the headline, EMPTY). Only the field's
+       display is cleared — the kind state itself is untouched, and the
+       organ's own commit re-fills the field the moment a name is
+       committed. Never cleared while the citizen is in the field. */
+    if (inp && document.activeElement !== inp) {
+      var KINDS = ['one person', 'contacts', 'Smart List'];
+      if (KINDS.indexOf((inp.value || '').trim()) > -1) inp.value = '';
+    }
+  }
+
+  /* ── 2 · THE FEED PILL — the Hub's own click line ── */
+  var feedWired = false;
+  function wireFeed() {
+    if (feedWired) return;
+    var btn = document.getElementById('uhFeedBtn');
+    if (!btn || !btn.parentNode) return;
+    var c = btn.cloneNode(true); /* the clone sheds the seam's faceMail-only joint */
+    c.setAttribute('aria-label', 'Feed — choose your feed');
+    c.setAttribute('title', 'Feed — choose your feed');
+    btn.parentNode.replaceChild(c, btn);
+    c.addEventListener('click', function () { if (window.uhOpenFeedChooser) window.uhOpenFeedChooser(); });
+    feedWired = true;
+  }
+
+  /* ── 5 · THE CROSSING ── */
+  var GLYPH_MSG = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg>';
+  var GLYPH_MAIL = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7.5l9 6 9-6"/></svg>';
+  /* The crossing names the OTHER SURFACE — the other address, per the
+     filing ("on Mail it goes to Messenger, on Messenger it goes to
+     Mail"). The surface is the address the citizen is on, not the
+     internal face: this build serves mail.nayanet.app, so the button
+     reads Messenger; the same seam on the Messenger surface (its own
+     address) reads Mail. Keyed on the host, steady across faces. */
+  var CROSS = (location.hostname.indexOf('messenger.') === 0)
+    ? { key: 'mail', label: 'Mail', href: 'https://mail.nayanet.app', c: '#0f52ba', cg: 'rgba(15,82,186,.72)', glyph: GLYPH_MAIL }
+    : { key: 'messenger', label: 'Messenger', href: 'https://messenger.nayanet.app', c: '#ffffff', cg: 'rgba(255,255,255,.72)', glyph: GLYPH_MSG };
+  function faceNow() {
+    var dm = document.getElementById('face-dm');
+    return (dm && dm.classList.contains('on')) ? 'dm' : 'mail';
+  }
+  function seatCross() {
+    var people = null;
+    $$('#l5-bar .powercast-topbtn').forEach(function (b) {
+      if (!people && b.textContent.indexOf('People') >= 0) people = b;
+    });
+    if (!people || !people.parentNode) return;
+    var wrap = people.parentNode;
+    var b = document.getElementById('l7-cross');
+    if (!b) {
+      b = document.createElement('button');
+      b.type = 'button';
+      b.id = 'l7-cross';
+      b.className = 'powercast-topbtn pill';
+      b.addEventListener('click', function () {
+        var h = b.getAttribute('data-href');
+        if (h) window.location.href = h;
+      });
+      wrap.appendChild(b);
+    } else if (b.parentNode !== wrap) wrap.appendChild(b);
+    var d = CROSS;
+    if (b.getAttribute('data-face') !== d.key) {
+      b.setAttribute('data-face', d.key);
+      b.setAttribute('data-href', d.href);
+      b.setAttribute('aria-label', d.label + ' — go to ' + d.label);
+      b.setAttribute('title', d.label);
+      b.style.setProperty('--c', d.c);
+      b.style.setProperty('--cg', d.cg);
+      b.innerHTML = '<span class="orb sym-orb r76-sym" style="--s:26px;--glow:' + d.cg + '" aria-hidden="true">' + d.glyph + '</span>' + d.label;
+    }
+  }
+
+  /* ── 1 · THE PEOPLE BAR'S MOULD + SEAT ──
+     The f14 people bar (the To row's ▾ picker) builds its cards from a
+     template cloned out of #hubPeopleList — a list the smt engine owns
+     and wipes on every render — and the bar itself was seated inside
+     #f13SendRow, which the leg-6 hold retired into the hidden hold, so
+     the bar opened invisibly and, once the seed is out (edit E3), with
+     no template to build from. Two seat cures, no wiring touched:
+     (a) whenever a module-rendered .person card stands in the list, a
+     clone is captured into the hidden #l7-tpl holder — the mould that
+     cardTemplate's fallback (edit E7) reads; the holder is never
+     presented: it is a mould, not a person;
+     (b) the bar element is re-seated into the organ's wrap, where the
+     cure CSS drops it under the To field like a menu. */
+  function captureTemplate() {
+    var holder = document.getElementById('l7-tpl');
+    if (!holder) {
+      holder = document.createElement('div');
+      holder.id = 'l7-tpl';
+      holder.setAttribute('aria-hidden', 'true');
+      holder.style.display = 'none';
+      document.body.appendChild(holder);
+    }
+    if (holder.querySelector('.person')) return;
+    var card = document.querySelector('#hubPeopleList .person');
+    if (card) holder.appendChild(card.cloneNode(true));
+  }
+  function seatPeopleBar() {
+    var bar = document.getElementById('f14PeopleBar');
+    var organ = document.getElementById('lcSendTo');
+    if (!bar || !organ) return;
+    if (bar.parentNode !== organ) organ.appendChild(bar);
+  }
+  /* renderContacts writes the module's cards synchronously on the
+     panel's open click, and the smt wipe lands later — snapshot in the
+     window right after any top-bar click as well as on the ticks */
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (t && t.closest && t.closest('#l5-bar, #btn-contacts')) {
+      setTimeout(captureTemplate, 90);
+      setTimeout(captureTemplate, 450);
+    }
+  }, true);
+
+  /* ── 3 · PEOPLE HONESTY ── */
+  function peopleHonesty() {
+    var panel = document.getElementById('panel-contacts');
+    if (panel && panel.classList.contains('on')) {
+      var list = document.getElementById('hubPeopleList');
+      if (list) {
+        var cards = list.querySelectorAll('[data-pc-alias], .lc-person, .theme-board');
+        var board = document.getElementById('l7-people-empty');
+        if (!cards.length) {
+          if (!board) {
+            board = document.createElement('div');
+            board.id = 'l7-people-empty';
+            board.className = 'l7-empty-board';
+            board.innerHTML = '<b>Your people stand here.</b>Everyone you connect with on NayaNET stands here, ready to message. When you connect with someone, their card stands here.';
+            list.appendChild(board);
+          }
+          $$('#hubPeopleList .pc-rail-note, #hubPeopleList .hub-people-empty').forEach(function (p) { p.style.display = 'none'; });
+        } else if (board) board.remove();
+      }
+    }
+    var rail = document.getElementById('rp-rail-dm');
+    if (rail) rail.classList.toggle('l7-empty-only', !rail.querySelector('.rp-rail-item'));
+  }
+
+  /* ── 3 · THE LEAK DIES — panels close when the face changes ── */
+  var lastFace = null;
+  function leakGuard() {
+    var f = faceNow();
+    if (lastFace === null) { lastFace = f; return; }
+    if (f === lastFace) return;
+    lastFace = f;
+    $$('.lc-panel.on').forEach(function (p) { p.classList.remove('on'); });
+    var rail = document.getElementById('rp-rail-dm');
+    if (rail) rail.classList.remove('l6-open');
+    document.body.classList.remove('l6-rail-open');
+  }
+
+  /* ── 5 · the fabricated preview never stands (seatMock is retired
+     in the build's bytes; this sweep is the belt to its braces) ── */
+  function mockSweep() {
+    $$('[data-smt-mock]').forEach(function (n) { n.remove(); });
+    var note = document.getElementById('smt-mock-note');
+    if (note) note.remove();
+  }
+
+  function tick() {
+    try { assertSink(); } catch (e) {}
+    try { seatTo(); } catch (e) {}
+    try { wireFeed(); } catch (e) {}
+    try { seatCross(); } catch (e) {}
+    try { captureTemplate(); } catch (e) {}
+    try { seatPeopleBar(); } catch (e) {}
+    try { peopleHonesty(); } catch (e) {}
+    try { leakGuard(); } catch (e) {}
+    try { mockSweep(); } catch (e) {}
+  }
+  tick();
+  setInterval(tick, 600);
 })();
 
 </script>
