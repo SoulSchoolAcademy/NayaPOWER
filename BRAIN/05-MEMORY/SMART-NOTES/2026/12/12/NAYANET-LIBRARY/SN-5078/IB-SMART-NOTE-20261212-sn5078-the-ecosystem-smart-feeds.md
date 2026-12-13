@@ -14,7 +14,7 @@ SN-5078 · SYSTEM / NayaNET Library
 This is the King. Everything in the network revolves around the Hub — every citizen's home current, every feed, every world — the place you return to, from which everywhere else is a short walk.
 
 ## In a Nutshell
-The Hub is the living centre of NayaNET: one home that switches whole — Wisdom, Personal, Business, your own World, News, YouTube, Video, Image, Music and Podcasts — and switching changes everything: the cover, the people at your side, the skills, the about, the settings. Each hub has its feed, and every feed fills and organizes itself.
+The Hub is the living centre of NayaNET: one home that switches whole — Wisdom, Personal, Business, your own World, News, YouTube, Video, Image, Music and Podcasts — and switching changes everything: the cover, the people at your side, the skills, the about, the settings. Each hub has its feed, and every feed fills and organizes itself. Everything in the network revolves around the Hub — every citizen's home current, every feed, every world — the place you return to, from which everywhere else is a short walk.
 
 ## What It's Not
 It is not a timeline. It is not one river of everything poured into a single stream. A hub is a place you go into — and the King does not chase the kingdom; the kingdom comes to him.
