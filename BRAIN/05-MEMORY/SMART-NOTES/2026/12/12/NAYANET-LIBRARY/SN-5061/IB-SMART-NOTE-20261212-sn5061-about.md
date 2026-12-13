@@ -14,7 +14,7 @@ SN-5061 · SYSTEM / NayaNET Library
 Your About page is where the network learns who you are — in your own words, at your own pace, told the way a story unfolds rather than the way a form demands.
 
 ## In a Nutshell
-About Us is every citizen's personal page: the story of who they are, presented as an unfolding slideshow of boards — their words, their pictures, their world. It is created for them by the walk, and it belongs to them: they choose, page by page, what is private and what is public.
+About Us is every citizen's personal page: the story of who they are, presented as an unfolding slideshow of boards — their words, their pictures, their world. It is created for them by the walk, and it belongs to them: they choose, page by page, what is private and what is public. Your About page is where the network learns who you are — in your own words, at your own pace, told the way a story unfolds rather than the way a form demands.
 
 ## What It's Not
 It is not a profile form, and it is not a résumé. Nobody fills in cold boxes here. About Us is a presentation — the citizen as they wish to be met.
