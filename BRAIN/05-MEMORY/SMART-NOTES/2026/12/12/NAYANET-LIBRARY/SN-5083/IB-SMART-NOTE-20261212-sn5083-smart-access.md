@@ -14,7 +14,7 @@ SN-5083 · SYSTEM / NayaNET Library
 Some doors in this kingdom open to everyone, and some open to members — and the difference is never a trick. Smart Access is the honest doorkeeper: it knows which door you are at, what it asks, and exactly what stands behind it.
 
 ## In a Nutshell
-Smart Access is the membership door system: one door, walked end to end — what the membership is, what it costs in plain words, the payment step, and the return that seats the citizen inside what they joined. No maze of plans, no fine-print ambush: one name for one thing, everywhere.
+Smart Access is the membership door system: one door, walked end to end — what the membership is, what it costs in plain words, the payment step, and the return that seats the citizen inside what they joined. No maze of plans, no fine-print ambush: one name for one thing, everywhere. Smart Access is the honest doorkeeper: it knows which door you are at, what it asks, and exactly what stands behind it.
 
 ## What It's Not
 It is not a paywall slapped over the network, and it is not a maze designed to confuse anyone into the wrong tier. Where two names have competed for one thing, this section's law is simple: one thing gets one name, ruled once, used everywhere.
