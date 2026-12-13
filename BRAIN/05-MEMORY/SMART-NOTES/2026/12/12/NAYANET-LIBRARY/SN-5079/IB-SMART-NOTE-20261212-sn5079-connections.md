@@ -14,10 +14,10 @@ SN-5079 · SYSTEM / NayaNET Library
 People. That is the whole subject of this section: the real citizens of this network, findable, knowable, and connectable — by choice, on both sides, never by ambush.
 
 ## In a Nutshell
-Connections is the network's people system: the live registry of citizens, their cards, their lists. Search for who you are looking for, open their card — every card shows your match percentage with that person, area by area — and connect: chat, mail, voice note, call, from one place. Connecting is a two-way choice, always: an offer, accepted or not, never a seizure.
+Connections is the network's people system, live today at 28 of 30: the real registry of citizens — 826 rows on record — held in a proven store, with your lists standing live on it. Its design gives every person a card showing your match percentage with them, area by area, so you can see how you fit before you reach out. And connecting is a two-way choice, always: an offer, accepted or not, never a seizure.
 
 ## What It's Not
-It is not a follower count, and it is not a directory scraped from somewhere else. Every person here is a real citizen who joined; every connection here is one both people chose.
+It is not a follower count, and it is not a directory scraped from somewhere else. Every person here is a real citizen who joined; every connection here is one both people chose. And it is not finished jewellery either: the official contact card has never yet been seen working, so this note does not present it as a standing thing.
 
 ## Child Note
 It is the class photo where you can tap any face to say hello — but the other person gets to say yes before you are friends, because that is how real friends work.
@@ -35,21 +35,21 @@ Every other section is furniture without this one. Mail needs people; worlds nee
 Connections feeds the side rails of the Hub (Section 20), the people of Smart Mail and Messenger (Section 5), the members of every World (Section 15), and its lists are Smart Lists — the same lists the Auto Organizer (Section 19) keeps.
 
 ## How to Apply
-Open a person's card and read your match with them, area by area, before you reach out. Then reach out the way you mean to — a message, a mail, a call. Keep your lists the way you keep your life: family with family, business with business, each world with its own.
+Open Connections and look at your people: search the registry for who you are looking for, and keep your lists the way you keep your life — family with family, business with business, each world with its own. Groupings are live and proven: you can create them, add people, and remove them, and the numbers move as they should. The person's card — with your match, area by area — is the design of record for reaching out from one place; until the official contact card is seen working, this note sends you to the standing parts — the registry and your lists — and names the card as the piece still to land.
 
 ## What's In It For You
-Everyone you know in this network — and everyone worth meeting — findable in seconds, reachable in one tap, and connected only ever by mutual choice.
+Your people stand in a real registry you can search in seconds, sorted into your own lists — family, business, each world — so you always know who your people are and how your life with them is organized. You are connected only ever by mutual choice: nobody is forced on you, and nobody is handed to you without two yeses. And you get the honest remainder with it: when the contact card lands and is seen working, your reaching out — chat, mail, voice note — will live on that card, in one place.
 
 ## Naya Note
 
-We connect by mutual choice only. People are findable and reachable in one tap, and no connection in this network is ever made for someone, or forced on them.
+We connect by mutual choice only. People are findable in a real, proven registry, their lists are kept faithfully — and no connection in this network is ever made for someone, or forced on them. What is not yet standing, we do not teach as standing.
 
 ## The Learning
 
-The lesson: everyone worth meeting here is findable in seconds and reachable in one tap — and connection always takes two yeses.
+The lesson: everyone worth meeting here stands in a real registry, findable in seconds and kept in your own lists — and connection always takes two yeses.
 
 ## Where It Stands Today
-**ROUND 2 LANDED LIVE (2026-12-12), CHECKER-PROVEN ON THE SERVED PAGE** — the full contact card stands in the feed and scrolls with it, showing each person's percentages by area from real walkthrough data; the lists are live and proven with proof citizens — groupings created, people added and removed, the numbers moving as they should — and chat, mail, and voice note from the card are proven into the mail room with the right person and mode. What stands between here and the top, named: the lists' table runs an interim privacy rule while the own-rows-only policy waits on Shawn's ruling, and there is no schedule surface yet. The round's honest re-score: 28/30.
+**LIVE, 28/30** — the `connection_lists` store is proven; the registry stands at 826 rows; the render cap of 80 carries an honest line. The lists are live and proven with proof citizens — groupings created, people added and removed, the numbers moving as they should. **CURED CLAIM, named plainly:** the earlier stand in this note — that the full contact card stands in the feed showing percentages by area, with chat, mail, and voice note from the card proven — is retired: the official contact card has never been seen working by Shawn (audit b2), and it is not taught as standing anywhere in this note. What remains between here and the top, named: the own-rows RLS ruling (28b) still waits on Shawn's ruling · there is no schedule surface yet · the 28a live-promotion tap is still owed. **ACCURACY PASS, 2026-12-13: this note was checked line by line against the feature as it stands today and cured to the truth.**
 
 ## Machine Note
 
@@ -58,10 +58,10 @@ The lesson: everyone worth meeting here is findable in seconds and reachable in 
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": "Connections",
-  "description": "Connections is the network's people system: the live registry of citizens, their cards, their lists. Search for who you are looking for, open their card — every card shows your match percentage with that person, area by area — and connect: chat, mail, voice note, call, from one place. Connecting is a two-way choice, always: an offer, accepted or not, never a seizure.",
+  "description": "Connections is the network's people system, live today at 28 of 30: the real registry of citizens — 826 rows on record — held in a proven store, with your lists standing live on it. Its design gives every person a card showing your match percentage with them, area by area, so you can see how you fit before you reach out. And connecting is a two-way choice, always: an offer, accepted or not, never a seizure.",
   "datePublished": "2026-12-12T20:00:00Z",
   "articleSection": "NayaNET Library",
-  "keywords": "Connections, people, match percentage, contact card, Smart Lists, the Auto Organizer",
+  "keywords": "Connections, people, citizen registry, match percentage, Smart Lists, the Auto Organizer",
   "author": {
     "@type": "Organization",
     "name": "NayaNET",
@@ -98,7 +98,7 @@ The lesson: everyone worth meeting here is findable in seconds and reachable in 
     },
     {
       "@type": "Thing",
-      "name": "the contact card"
+      "name": "the citizen registry"
     }
   ],
   "mentions": [
@@ -122,12 +122,12 @@ The lesson: everyone worth meeting here is findable in seconds and reachable in 
 }
 ```
 
-**Entities:** person card · match percentage, area by area · lists and groupings · the contact card.
+**Entities:** person card · match percentage, area by area · lists and groupings · the citizen registry.
 
-**Keywords:** connections · people · match · smart lists · contact card.
+**Keywords:** connections · people · match · smart lists · registry.
 
 **Connects to:** §5 Smart Mail · §19 Smart Tabs / The Auto Organizer · §6 Smart Link · §29 Smart Score.
 
-**Actions it supports:** view a card · open the contact card · chat, mail, or voice-note a person · make a grouping.
+**Actions it supports:** search the registry · keep your lists · make a grouping.
 
 **Filed under (the Auto Organizer):** Connections · People · Smart Lists.
