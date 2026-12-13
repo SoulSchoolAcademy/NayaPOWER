@@ -14,7 +14,7 @@ SN-5082 · SYSTEM / NayaNET Library
 Your numbers, told truthfully and beautifully. The Dashboard is the cockpit of your life in this network: what you have earned, what you have built, and where you stand — at a glance, without a spreadsheet in sight.
 
 ## In a Nutshell
-Your Dashboard is the citizen's instrument panel: their TOTAL score standing tall in big digit tiles, the points and stats boards beneath it, their Smart Link board — every link they share and what it earned — and the Leaderboard, where every citizen's standing can be read. It is reached from the Calendar (Section 7) through Your Stats.
+Your Dashboard is the citizen's instrument panel: their TOTAL score standing tall in big digit tiles, the points and stats boards beneath it, their Smart Link board — every link they share and what it earned — and the Leaderboard, where every citizen's standing can be read. It is reached from the Calendar (Section 7) through Your Stats. The Dashboard is the cockpit of your life in this network: what you have earned, what you have built, and where you stand — at a glance, without a spreadsheet in sight.
 
 ## What It's Not
 It is not a vanity board, and its numbers are never decorative. Every figure here is the same figure the system itself counts by — the points that weigh a post, rank a citizen, and credit a Smart Link are these points.
