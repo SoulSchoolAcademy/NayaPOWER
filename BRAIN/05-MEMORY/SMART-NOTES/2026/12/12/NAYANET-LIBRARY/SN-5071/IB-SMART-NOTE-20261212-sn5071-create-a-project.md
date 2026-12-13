@@ -14,7 +14,7 @@ SN-5071 · SYSTEM / NayaNET Library
 Bring your project. Not as a pile of files and hopes — as a living workspace that asks you the right questions, keeps what you give it, and shows it back to you as intelligence you can use.
 
 ## In a Nutshell
-Create a Project opens Project Intelligence: the workspace where a citizen picks a project, steps through ten questions that draw out what the project truly is, and builds a living record the system can help them grow — their projects, presented properly, in one place that is theirs. Every project stands on one of four pillars — it can be YOU, or something to LEARN, BUILD, or CREATE.
+Create a Project opens Project Intelligence: the workspace where a citizen picks a project, steps through ten questions that draw out what the project truly is, and builds a living record the system can help them grow — their projects, presented properly, in one place that is theirs. Every project stands on one of four pillars — it can be YOU, or something to LEARN, BUILD, or CREATE. Bring your project — not as a pile of files and hopes, but as a living workspace that asks you the right questions, keeps what you give it, and shows it back to you as intelligence you can use.
 
 ## What It's Not
 It is not a folder, and it is not the Smart Vault — the Vault is the engine underneath everything; this is the workshop on top of it, where the citizen actually works. The two are never confused here.
