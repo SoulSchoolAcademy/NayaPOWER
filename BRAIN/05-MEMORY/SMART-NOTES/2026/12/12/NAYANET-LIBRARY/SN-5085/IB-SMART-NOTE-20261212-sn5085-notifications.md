@@ -14,7 +14,7 @@ SN-5085 · SYSTEM / NayaNET Library
 A tap on the shoulder, at the right moment, about the right thing. That is all a notification should ever be — and in this network, it is a promise the system is still learning to keep properly.
 
 ## In a Nutshell
-Smart Notification is the network's way of reaching a citizen when something that matters to them happens: a message, a connection, an event in their worlds. One button, standing on the shared bar of every page, opening a panel that tells them — plainly — what needs their eyes.
+Smart Notification is the network's way of reaching a citizen when something that matters to them happens: a message, a connection, an event in their worlds. One button, standing on the shared bar of every page, opening a panel that tells them — plainly — what needs their eyes. A tap on the shoulder, at the right moment, about the right thing.
 
 ## What It's Not
 It is not a door to somewhere else. A notification button that routes a citizen to an old page instead of showing them their notifications breaks the oldest law in this system: names are promises, and a button must land where its name says.
