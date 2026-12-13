@@ -14,7 +14,7 @@ SN-5068 · SYSTEM / NayaNET Library
 Everything you see in this network is built from one kind of brick — a brick that thinks. Learn the brick, and you understand the whole city.
 
 ## In a Nutshell
-A Smart Block is the intelligent building unit of NayaNET: a board that carries knowledge in a fixed anatomy — a human note, a nutshell, what it is not, a child's view, a grandma's view, what it means, why it matters, how it connects, how to use it, and what's in it for you — plus a defined seat for one Smart Button, off until its owner turns it on.
+A Smart Block is the intelligent building unit of NayaNET: a board that carries knowledge in a fixed anatomy — a human note, a nutshell, what it is not, a child's view, a grandma's view, what it means, why it matters, how it connects, how to use it, and what's in it for you — plus a defined seat for one Smart Button, off until its owner turns it on. Everything you see in this network is built from one kind of brick — a brick that thinks. Learn the brick, and you understand the whole city.
 
 ## What It's Not
 It is not a text box, and it is not a card template. A block is not finished when it looks tidy; it is finished when every section of its anatomy is filled and true — an empty section is a defect, not a style.
