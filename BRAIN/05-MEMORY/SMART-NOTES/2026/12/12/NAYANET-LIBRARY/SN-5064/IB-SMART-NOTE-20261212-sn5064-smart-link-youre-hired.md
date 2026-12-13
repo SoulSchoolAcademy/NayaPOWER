@@ -14,7 +14,7 @@ SN-5064 · SYSTEM / NayaNET Library
 When you share something good and someone joins because of it, you should be thanked — properly, traceably, and with the credit landing exactly where it was earned. That is all this section is.
 
 ## In a Nutshell
-A Smart Link is a citizen's personal door into the network. Every click through it is counted, every join through it is credited to the citizen who shared it, and the certificate that seals the credit is a real document — verified, numbered, and impossible to fake.
+A Smart Link is a citizen's personal door into the network. Every click through it is counted, every join through it is credited to the citizen who shared it, and the certificate that seals the credit is a real document — verified, numbered, and impossible to fake. When you share something good and someone joins because of it, you should be thanked — properly, traceably, and with the credit landing exactly where it was earned.
 
 ## What It's Not
 It is not a referral gimmick, and it never hides its numbers. Money words name three things here — the amount, the thing, and the trigger — or they are not written at all.
