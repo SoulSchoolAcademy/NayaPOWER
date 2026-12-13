@@ -60,11 +60,11 @@ You gain a name for where you are standing, and a story that has already walked 
 
 - **@type:** Article
 - **headline:** The Reactive
-- **description:** Between what the world does to you and what you do to the world lies a moment of extraordinary power. Learning to master that moment can change the course of your…
+- **description:** Between what the world does to you and what you do to the world lies a moment of extraordinary power. Learning to master that moment can change the course of your entire life. That is the chapter "The Reactive", rung [-3] of the Wisdom Ladder. Its teaching, in the story's own closing words: When impulse is in charge, wisdom is not home — the pause between feeling and acting is where a life is decided.
 - **keywords:** Wisdom Ladder, The Reactive, rung −3 of the Wisdom Ladder, the reactive, impulse in charge, the pause between feeling and acting, master the moment, one breath before responding, Smart Note, NayaNET
 - **about:** The Wisdom Ladder (the nineteen-rung story of the Wisdom Ladder) · rung −3 — The Reactive · the chapter's teaching: "When impulse is in charge, wisdom is not home — the pause between feeling and acting is where a life is decided." · connects to [−2] Self-Neglect
 - **rung:** −3
-- **articleSection:** Wisdom
+- **articleSection:** Wisdom Ladder · The Reactive · rung −3
 - **datePublished:** 2026-12-11T20:30:00Z
 - **author:** NayaNET (Organization, https://nayanet.app/)
 - **publisher:** NayaNET (Organization, https://nayanet.app/)
