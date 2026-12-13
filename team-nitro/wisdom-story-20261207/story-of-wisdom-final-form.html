@@ -9796,5 +9796,60 @@ body.page-owner .clone-btn-edit{display:inline-flex}
   window.addEventListener('click', guard, true);
 })();
 </script>
+
+<style id="chapterfix-r7-css">
+/* chapterfix-r7 (D2) — while the boot veil still stands, a live first
+   frame takes clicks: pointer-events are the veil's load-bearing half,
+   and they end at first-frame interactivity (see the script below).
+   The visual half (opacity) stays on the original reveal gate's clock —
+   "THE FIRST PAINT IS THE FINISHED SCREEN" is untouched. */
+html.naya-boot.naya-live body{pointer-events:auto}
+</style>
+<script>
+/* chapterfix-r7 — D2, THE SETTLE WINDOW (captain's ruling, 2026-12-12):
+   LIFT THE VEIL WHEN THE FIRST FRAME IS INTERACTIVE. The boot veil
+   (html.naya-boot) holds body{opacity:0;pointer-events:none} until its
+   reveal gate finishes — cover-image decode races (2.5s timeouts),
+   fonts, double rAF, 9s hard cap. The app underneath is booted and its
+   first frame rendered well before that gate completes, so a reader who
+   enters a chapter in that window (or whose first taps land in it)
+   finds the centre board dead: clicks neither go back nor go IN.
+   This seam splits the gate, as ruled: the moment the first frame can
+   be used — app data live (GROUPS), the step machinery live
+   (__stepForward / renderSlide), a screen standing active, and one
+   frame produced after all three — it adds .naya-live, and the style
+   above releases pointer-events. It does NOT hold-and-apply taps (a
+   stored tap firing later reads as a surprise jump), and it never
+   touches opacity: the visual fade completes on the original gate's
+   own clock, and the original reveal still removes .naya-boot whole. */
+(function(){
+  var html = document.documentElement;
+  var done = false;
+  function interactive(){
+    return typeof GROUPS !== 'undefined'
+        && typeof window.__stepForward === 'function'
+        && typeof window.renderSlide === 'function'
+        && !!document.querySelector('#screen-cover.active, #screen-slide.active');
+  }
+  function release(){
+    if (done) return;
+    done = true;
+    if (html.classList.contains('naya-boot')) html.classList.add('naya-live');
+  }
+  function arm(){
+    if (done || !interactive()) return false;
+    if (window.requestAnimationFrame){
+      requestAnimationFrame(function(){ requestAnimationFrame(release); });
+    } else release();
+    return true;
+  }
+  if (!arm()){
+    var iv = setInterval(function(){
+      if (!html.classList.contains('naya-boot') || arm()) clearInterval(iv);
+    }, 100);
+    setTimeout(function(){ clearInterval(iv); }, 9500);
+  }
+})();
+</script>
 </body>
 </html>
