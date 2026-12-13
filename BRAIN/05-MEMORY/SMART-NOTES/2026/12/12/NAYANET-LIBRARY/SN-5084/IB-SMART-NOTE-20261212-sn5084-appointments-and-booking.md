@@ -14,7 +14,7 @@ SN-5084 · SYSTEM / NayaNET Library
 Time, promised between people. When someone books a moment with you, that promise should be kept by the system the way a good assistant keeps it: written down, confirmed honestly, and never lost.
 
 ## In a Nutshell
-Smart Booking is how time is promised inside the network: a citizen books a time on the Calendar, the booking persists — there after reload, on the day's timeline where it belongs — and the confirmation tells the plain truth about what has and has not been sent.
+Smart Booking is how time is promised inside the network: a citizen books a time on the Calendar, the booking persists — there after reload, on the day's timeline where it belongs — and the confirmation tells the plain truth about what has and has not been sent. Time, promised between people. When someone books a moment with you, that promise should be kept by the system the way a good assistant keeps it: written down, confirmed honestly, and never lost.
 
 ## What It's Not
 It is not a form that pretends to have emailed someone when it hasn't. The confirmation here carries an honest sentence — a draft is saved, and it sends when Smart Mail connects — because a booking system that lies about its messages cannot be trusted with anyone's time.
