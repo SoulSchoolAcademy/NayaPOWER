@@ -60,11 +60,11 @@ You gain a name for where you are standing, and a story that has already walked 
 
 - **@type:** Article
 - **headline:** Wisdom of Oneself
-- **description:** I traveled through the world searching for the highest intelligence in existence. I searched its knowledge, its people and its greatest discoveries. And when I…
+- **description:** I traveled through the world searching for the highest intelligence in existence. I searched its knowledge, its people and its greatest discoveries. And when I finally reached the summit, wisdom handed me a mirror. That is the chapter "Wisdom of Oneself", rung [+9] of the Wisdom Ladder. Its teaching, in the story's own closing words: Wisdom is not a summit you reach and keep — it is something you must continue practising; knowing yourself, you find you are connected to everyone, and the climb becomes the gift you hand on.
 - **keywords:** Wisdom Ladder, Wisdom of Oneself, rung +9 of the Wisdom Ladder, wisdom of oneself, the wise one, knowing yourself, wisdom as a practice, connected to everyone, hand the climb on, Smart Note, NayaNET
 - **about:** The Wisdom Ladder (the nineteen-rung story of the Wisdom Ladder) · rung +9 — Wisdom of Oneself · the chapter's teaching: "Wisdom is not a summit you reach and keep — it is something you must continue practising; knowing yourself, you find you are connected to everyone, and the climb becomes the gift you hand on." · connects to none — the top rung; the climb becomes the gift handed on
 - **rung:** +9
-- **articleSection:** Wisdom
+- **articleSection:** Wisdom Ladder · Wisdom of Oneself — The Wise One · rung +9
 - **datePublished:** 2026-12-11T20:30:00Z
 - **author:** NayaNET (Organization, https://nayanet.app/)
 - **publisher:** NayaNET (Organization, https://nayanet.app/)
