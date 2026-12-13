@@ -14,7 +14,7 @@ SN-5066 · SYSTEM / NayaNET Library
 This note is one. A Smart Note is how knowledge lives in this network: not buried in a folder, not lost in a chat — written once, organized by itself, and shown where it belongs.
 
 ## In a Nutshell
-A Smart Note is a piece of knowledge filed into the system as an intelligent block. The moment it lands, it organizes itself into its category, appears on the feed, surfaces in Intel Today, and rolls into the day's Daily Intelligence Report — one note, working in five places at once, with no extra effort from its author.
+A Smart Note is a piece of knowledge filed into the system as an intelligent block. The moment it lands, it organizes itself into its category, appears on the feed, surfaces in Intel Today, and rolls into the day's Daily Intelligence Report — one note, working in five places at once, with no extra effort from its author. A Smart Note is how knowledge lives in this network: not buried in a folder, not lost in a chat — written once, organized by itself, and shown where it belongs.
 
 ## What It's Not
 It is not a sticky note, and it is not a post that scrolls away and dies. A Smart Note is built to be found again — by its author, by the network, and by the collective intelligence that learns from the day's notes.
