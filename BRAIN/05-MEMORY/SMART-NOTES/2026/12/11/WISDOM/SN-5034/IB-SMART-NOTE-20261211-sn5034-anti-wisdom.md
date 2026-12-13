@@ -60,11 +60,11 @@ You gain a name for where you are standing, and a story that has already walked 
 
 - **@type:** Article
 - **headline:** Anti-Wisdom
-- **description:** Perhaps the saddest thing in the world is not a mistake made in darkness, but a mistake continued after someone has turned on the light. That is the chapter…
+- **description:** Perhaps the saddest thing in the world is not a mistake made in darkness, but a mistake continued after someone has turned on the light. That is the chapter "Anti-Wisdom", rung [-8] of the Wisdom Ladder. Its teaching, in the story's own closing words: When you know the harm and continue anyway, every repetition is a fresh decision — stop participating, bring the evidence, seek verified correction.
 - **keywords:** Wisdom Ladder, Anti-Wisdom, rung −8 of the Wisdom Ladder, anti-wisdom, continuing a known harm, repetition is a fresh decision, stop participating, bring the evidence, seek verified correction, Smart Note, NayaNET
 - **about:** The Wisdom Ladder (the nineteen-rung story of the Wisdom Ladder) · rung −8 — Anti-Wisdom · the chapter's teaching: "When you know the harm and continue anyway, every repetition is a fresh decision — stop participating, bring the evidence, seek verified correction." · connects to [−7] Systemic Harm
 - **rung:** −8
-- **articleSection:** Wisdom
+- **articleSection:** Wisdom Ladder · Anti-Wisdom · rung −8
 - **datePublished:** 2026-12-11T20:30:00Z
 - **author:** NayaNET (Organization, https://nayanet.app/)
 - **publisher:** NayaNET (Organization, https://nayanet.app/)
