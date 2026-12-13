@@ -14,7 +14,7 @@ SN-5074 · SYSTEM / NayaNET Library
 The worlds you have made and joined are yours — they should stand on a shelf you can see, the way your own books stand in your own room, each one a place you can walk back into. And a shelf is for sharing: from here you join the worlds that call you, and share the ones you love with your people.
 
 ## In a Nutshell
-Share Worlds is the citizen's shelf: every world they have founded or joined, standing as a real row in their own place — one tap to enter, its kind and its life visible at a glance — and the place where worlds are joined and shared, because 16 is join and share. The worlds you have made and joined are yours — they should stand on a shelf you can see, the way your own books stand in your own room, each one a place you can walk back into. And a shelf is for sharing: from here you join the worlds that call you, and share the ones you love with your people.
+Share Worlds is the citizen's shelf: every world you have founded or joined, standing as a real row in your own place — one tap to enter, its kind and its life visible at a glance. It is also the place where worlds are joined and shared, because Level 16 is join and share: you join the worlds that call you, and you share the ones you love with your people. And the shelf is kept true — only worlds you have really founded or joined stand on it, never seeded, never guessed, never someone else's.
 
 ## What It's Not
 It is not a list of links, and it is not a graveyard of worlds you half-remember joining. A shelf you cannot trust — seeded, guessed, or showing someone else's worlds — is worse than no shelf at all.
@@ -38,7 +38,7 @@ The shelf is filled by Create a World (Section 15), opens into Smart Sync (Secti
 Open your shelf, pick the world you mean to visit, and step in. Found a new world and it appears here; join one and it takes its place beside the rest; share one and it travels to your people with its door open.
 
 ## What's In It For You
-Every place you belong, on one shelf, always findable — and every place you love, shareable — your whole life in the network, surveyed at a glance and passed on in a tap.
+Every place you belong, on one shelf, always findable — and every place you love, shareable in a tap. Your whole life in the network stands surveyed at a glance, and the worlds that matter to you are never more than one tap from your hand.
 
 ## Naya Note
 
@@ -49,7 +49,7 @@ We keep the shelf true. Only worlds a citizen has really founded or joined stand
 The lesson: belonging should be visible — and shareable. Your shelf shows every place that is yours; if a world matters to you, it stands there, one tap to enter and one tap to share.
 
 ## Where It Stands Today
-**QUEUED BEHIND THIS SECTION'S COMPLETION** — on the staged chain, a created world stands as a real shelf row, checker-proven in the 23/23 walk. The signed-in, own-worlds view — your shelf, with your worlds — is the owed proof, and it rides Section 15's round onto the served Hub. **RENAMED BY SHAWN, 2026-12-13:** "Your Worlds" becomes **Share Worlds** — "16 is join and share" — the shelf's substance stands; joining and sharing are named as the level's living actions, in the cure report of the same day.
+**QUEUED BEHIND THIS SECTION'S COMPLETION** — on the staged chain, a created world stands as a real shelf row, checker-proven in the 23/23 walk. The signed-in, own-worlds view — your shelf, with your worlds — is the owed proof, and it rides Section 15's round onto the served Hub. Section 16 scored 45 in the first Ultimate 100 pass, and the audit names no proof file on record for it — the owed proof above is exactly that gap. **RENAMED BY SHAWN, 2026-12-13:** "Your Worlds" becomes **Share Worlds** — "16 is join and share" — the shelf's substance stands; joining and sharing are named as the level's living actions, in the cure report of the same day. **ACCURACY PASS, 2026-12-13: this note was checked line by line against the feature as it stands today and cured to the truth.**
 
 ---
 
@@ -60,7 +60,7 @@ The lesson: belonging should be visible — and shareable. Your shelf shows ever
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": "Share Worlds",
-  "description": "Share Worlds is the citizen's shelf: every world they have founded or joined, standing as a real row in their own place — one tap to enter, its kind and its life visible at a glance — and the place where worlds are joined and shared, because 16 is join and share.",
+  "description": "Share Worlds is the citizen's shelf: every world you have founded or joined, standing as a real row in your own place — one tap to enter, its kind and its life visible at a glance. It is also the place where worlds are joined and shared, because Level 16 is join and share: you join the worlds that call you, and you share the ones you love with your people. And the shelf is kept true — only worlds you have really founded or joined stand on it, never seeded, never guessed, never someone else's.",
   "datePublished": "2026-12-12T19:36:11Z",
   "articleSection": "NayaNET Library",
   "keywords": "Share Worlds, worlds shelf, worlds founded and joined, join worlds, share worlds, world memberships",
