@@ -30143,3 +30143,1005 @@ document.addEventListener('keydown',function(e){ if(e.key==='Escape'){ closeCard
 })();
 
 </script>
+<style id="msg-b-sfb-css">
+/* smart-feed-block.css — Universal Smart Feed Block styles.
+   PROVENANCE: harvested/adapted from the served Hub intelligent block
+   (evidence/hub-served.html, sha ee3cae39…): .intel-board chrome (2px tone
+   border color-mix 55%/14%, radius 20px, left edge-light bar, .ib-jewel
+   radial coin + jewelBreathe keyframes, tone classes, .ib-nutshell left
+   border seat, .star-rating orb buttons, hover lift), restructured to the
+   fitted seats of SCORECARD-AND-LAWS §3.2. Carbon-fiber backboard: the
+   fixture's proven weave (repeating-linear-gradients at 45/-45deg) layered
+   over the board gradient — the mail-composer standard: weave READS.
+   Colours: Deep Palette only (Design Laws §3.1). Type: 25/19/17 (§2.3). */
+:root{
+  --sfb-purple:#8e24aa; --sfb-blue:#0f52ba; --sfb-green:#07925f;
+  --sfb-gold:#d4a017; --sfb-orange:#c2410c; --sfb-red:#c62828;
+  --sfb-magenta:#a21caf; --sfb-indigo:#3f51b5; --sfb-cyan:#0e7490;
+  --sfb-violet:#6d28d9; --sfb-board:#050607; --sfb-ink:#ffffff;
+}
+.sfb-part{
+  --tone:var(--sfb-purple);
+  position:relative; box-sizing:border-box;
+  height:716px; /* the feed card: Part A's composition fitted to the feed screen F = 844 - 64 - 64 (Spec §2.1) */
+  border:2px solid color-mix(in srgb, var(--tone) 55%, #fff 14%);
+  border-radius:20px; overflow:hidden; padding:16px; margin-bottom:16px;
+  color:var(--sfb-ink);
+  background:
+    repeating-linear-gradient(45deg, rgba(255,255,255,.05) 0 2px, transparent 2px 5px),
+    repeating-linear-gradient(-45deg, rgba(0,0,0,.38) 0 2px, transparent 2px 5px),
+    linear-gradient(145deg,#14141a,#050607);
+  box-shadow:0 28px 64px #000000c0;
+  transition:transform .25s cubic-bezier(.16,.84,.22,1), box-shadow .25s;
+  font-family:Inter,system-ui,sans-serif;
+}
+.sfb-part:hover{ transform:translateY(-3px); }
+.sfb-part::before{ /* harvested edge light */
+  content:""; position:absolute; left:10px; top:18px; bottom:18px; width:4px;
+  border-radius:4px;
+  background:linear-gradient(135deg, var(--tone), color-mix(in srgb, var(--tone) 70%, #fff 12%), var(--tone));
+  box-shadow:0 0 12px color-mix(in srgb, var(--tone) 55%, transparent);
+  pointer-events:none;
+}
+.sfb-part.tone-sapphire{--tone:var(--sfb-blue)} .sfb-part.tone-emerald{--tone:var(--sfb-green)}
+.sfb-part.tone-gold{--tone:var(--sfb-gold)} .sfb-part.tone-indigo{--tone:var(--sfb-indigo)}
+.sfb-part.tone-ruby{--tone:var(--sfb-red)} .sfb-part.tone-magenta{--tone:var(--sfb-magenta)}
+/* Stamp — day jewel + day + digit-tile date + time, ONE line, 28 tall.
+   TOP-SEATS CURE (Shawn 2026-12-12 ~16:09 MST): the stamp sits CENTRED in
+   the middle at the top, beneath the headline in the top corner. */
+.sfb-stamp{display:flex;align-items:center;justify-content:center;gap:8px;height:28px;margin-top:8px;font-size:17px;white-space:nowrap;overflow:hidden}
+.sfb-jewel{width:12px;height:12px;flex:none;border-radius:50%;background:var(--day,#8e24aa);
+  box-shadow:0 0 12px var(--day,#8e24aa);animation:sfbPulse 2s ease-in-out infinite}
+@keyframes sfbPulse{0%,100%{opacity:1}50%{opacity:.45}}
+.sfb-digits{display:inline-flex;gap:2px}
+.sfb-digit{display:inline-grid;place-items:center;min-width:15px;height:22px;padding:0 2px;
+  background:#0a0a0e;border:1.5px solid var(--dc,#fff);border-radius:5px;color:#fff;
+  font-size:17px;font-weight:800;line-height:1}
+.sfb-digit.d0{--dc:#ffffff}.sfb-digit.d1{--dc:#c62828}.sfb-digit.d2{--dc:#c2410c}
+.sfb-digit.d3{--dc:#d4a017}.sfb-digit.d4{--dc:#07925f}.sfb-digit.d5{--dc:#0e7490}
+.sfb-digit.d6{--dc:#3f51b5}.sfb-digit.d7{--dc:#8e24aa}.sfb-digit.d8{--dc:#6d28d9}.sfb-digit.d9{--dc:#a21caf}
+/* STAMP-CLIP CURE (2026-12-12): at phone width the stamp's one line
+   (jewel + weekday + digit-tile date + time, 369px of content) is wider
+   than the board's inner width (338px at 390px), so its centred line
+   clipped at both ends under overflow:hidden — the time read "3:59 P".
+   Inside the stamp only, at phone width only: tighten the stamp's gaps
+   and the date tiles' seats so the WHOLE line fits on its one line.
+   No seat moves (stamp stays 28 tall, tiles 22 tall, type stays 17px),
+   no other component changes (leaderboard tiles keep their seats),
+   and desktop widths are untouched. Measured content after the cure:
+   308px at 390px — see MODULE-STAMP-CLIP-CURE.md. */
+@media (max-width:480px){
+  .sfb-stamp{gap:4px}
+  .sfb-stamp .sfb-digits{gap:1px}
+  .sfb-stamp .sfb-digit{min-width:12px;padding:0 1px}
+}
+/* Seats 4/6 — headline + subheadline */
+.sfb-headrow{display:flex;align-items:flex-start;gap:8px;margin-top:0}
+.sfb-title{font-family:Marcellus,Georgia,serif;font-size:25px;line-height:1.12;font-weight:400;
+  margin:0;flex:1;min-height:28px}
+.sfb-edit{flex:none;width:44px;height:44px;border-radius:50%;cursor:pointer;color:#fff;
+  background:#0a0a0e;border:1.5px solid var(--sfb-purple);font-size:17px}
+.sfb-sub{font-size:19px;line-height:1.4;margin:8px 0 0;text-align:center}
+/* The middle — the only flexible seat */
+.sfb-middle{margin-top:8px;overflow:hidden}
+.sfb-section{border:2px solid color-mix(in srgb, var(--lc,#8e24aa) 42%, #fff 8%);border-radius:18px;
+  padding:12px 16px;margin-bottom:12px;background:linear-gradient(145deg,#101016,#07070b);
+  box-shadow:inset 0 1px #ffffff1c, 0 14px 30px #00000090}
+.sfb-section h4{font-size:17px;letter-spacing:.07em;margin:0 0 8px;color:#fff}
+.sfb-section p{font-size:17px;line-height:1.7;margin:0 0 12px}
+.sfb-section p:last-child{margin-bottom:0}
+.sfb-media{margin-bottom:12px;border-radius:14px;overflow:hidden;border:2px solid rgba(255,255,255,.16)}
+.sfb-media img,.sfb-media video{display:block;width:100%;height:186px;object-fit:contain;background:#000}
+.sfb-media .sfb-audio{height:96px;display:flex;align-items:center;gap:12px;padding:0 16px;background:#0a0a0e;color:#fff;font-size:17px}
+/* Stars — s = floor((R-36)/10); at R=330, s=29; row 44 tall, nowrap */
+.sfb-stars-row{display:flex;align-items:center;gap:8px;margin-top:8px}
+.sfb-stars-label{font-size:17px;font-weight:700;flex:none}
+.sfb-stars{display:flex;gap:4px;flex-wrap:nowrap}
+.sfb-stars button{width:29px;height:44px;flex:none;background:none;border:0;cursor:pointer;
+  color:#d4a01766;font-size:20px;line-height:1;padding:0}
+.sfb-stars button.on{color:var(--sfb-gold)}
+/* Social row (post foot, inside the last part) */
+.sfb-social{display:flex;gap:10px;margin-top:8px;padding-top:10px;border-top:1px solid rgba(255,255,255,.14);scroll-margin-top:64px}
+.sfb-social.flash{animation:sfbFlash 1.2s ease-out}
+@keyframes sfbFlash{0%{box-shadow:0 0 0 3px var(--sfb-blue)}100%{box-shadow:0 0 0 0 transparent}}
+/* Signature (mail foot) */
+.sfb-signature{margin-top:8px;padding-top:10px;border-top:1px solid rgba(255,255,255,.14);font-size:17px;line-height:1.5}
+.sfb-signature b{color:var(--sfb-purple);font-size:19px}
+/* Provenance foot */
+.sfb-prov{font-size:17px;margin-top:8px;color:#fff}
+/* Seat 9 — bottom bar, 56 */
+.sfb-bar{position:absolute;left:16px;right:16px;bottom:16px;height:56px;display:flex;
+  align-items:center;gap:8px}
+.sfb-bar button,.sfb-bar select{height:44px;min-width:44px;border-radius:999px;cursor:pointer;
+  background:#0a0a0e;color:#fff;border:1.5px solid var(--bc,#8e24aa);font-size:17px;padding:0 10px}
+.sfb-bar button:active{transform:scale(.97)}
+.sfb-bar .sfb-step{min-width:56px;margin-left:auto}
+.sfb-bar .sfb-count{font-size:17px;white-space:nowrap}
+.sfb-bar .c-like{--bc:#0f52ba}.sfb-bar .c-share{--bc:#07925f}.sfb-bar .c-send{--bc:#07925f}
+.sfb-bar .c-save{--bc:#0f52ba}.sfb-bar .c-file{--bc:#8e24aa}.sfb-bar .c-prev{--bc:#d4a017}
+.sfb-bar .c-sched{--bc:#3f51b5}
+/* Leaderboard form */
+.sfb-search{width:100%;height:44px;margin-top:8px;border-radius:999px;border:1.5px solid var(--sfb-purple);
+  background:#0a0a0e;color:#fff;font-size:17px;padding:0 16px;box-sizing:border-box}
+.sfb-tabs{display:flex;gap:8px;overflow-x:auto;margin-top:8px;padding-bottom:4px}
+.sfb-tab{flex:none;height:44px;padding:0 14px;border-radius:999px;cursor:pointer;font-size:17px;
+  background:#0a0a0e;color:#fff;border:1.5px solid #ffffff55}
+.sfb-tab.on{border-color:var(--tc,#8e24aa);box-shadow:0 0 12px color-mix(in srgb, var(--tc,#8e24aa) 55%, transparent)}
+.sfb-lb-list{overflow-y:auto;margin-top:8px}
+.sfb-lb-row{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;margin-bottom:8px;
+  border-radius:999px;cursor:pointer;background:linear-gradient(135deg,#12121a,#07070b);color:#fff;
+  border:1.5px solid var(--bc,#8e24aa);font-size:17px;padding:6px 14px;box-sizing:border-box;text-align:left}
+.sfb-lb-row .sfb-digits{margin-left:auto}
+.sfb-lb-row:active{transform:scale(.98)}
+.sfb-scores{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.sfb-score{background:#0a0a0e;border:1.5px solid var(--sc,#8e24aa);border-radius:14px;padding:8px 12px;text-align:center}
+.sfb-score .sfb-lab{font-size:17px;display:block;margin-top:4px}
+/* Smart Viewer — fixed full-viewport layer; all chrome folded */
+.sfb-viewer{position:fixed;inset:0;z-index:90;background:#050607;color:#fff;display:none;
+  font-family:Inter,system-ui,sans-serif}
+.sfb-viewer.open{display:block}
+.sfb-third{box-sizing:border-box;height:100dvh;padding:16px;overflow:hidden;position:relative;
+  background:
+    repeating-linear-gradient(45deg, rgba(255,255,255,.05) 0 2px, transparent 2px 5px),
+    repeating-linear-gradient(-45deg, rgba(0,0,0,.38) 0 2px, transparent 2px 5px),
+    linear-gradient(145deg,#14141a,#050607)}
+.sfb-viewer .sfb-title{transition:opacity .6s ease}
+.sfb-viewer .sfb-title.folded{opacity:0}
+.sfb-vclose{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;
+  background:#0a0a0e;color:#fff;border:1.5px solid #fff;font-size:19px;cursor:pointer;z-index:3}
+.sfb-vnext{position:absolute;right:16px;bottom:16px;min-width:56px;height:44px;border-radius:999px;
+  background:#0a0a0e;color:#fff;border:1.5px solid var(--sfb-purple);font-size:17px;cursor:pointer;padding:0 16px}
+.sfb-viewer .sfb-edit{position:absolute;top:16px;right:72px;z-index:3}
+/* Title popup (creation + edit) */
+.sfb-modal{position:fixed;inset:0;z-index:99;background:rgba(0,0,0,.72);display:none;
+  align-items:center;justify-content:center}
+.sfb-modal.open{display:flex}
+.sfb-modal-card{width:min(362px,92vw);background:linear-gradient(145deg,#14141a,#050607);
+  border:2px solid var(--sfb-purple);border-radius:20px;padding:24px;color:#fff;
+  font-family:Inter,system-ui,sans-serif}
+.sfb-modal-card h3{font-family:Marcellus,Georgia,serif;font-size:25px;margin:0 0 12px}
+.sfb-modal-card input{width:100%;height:52px;box-sizing:border-box;border-radius:12px;
+  border:1.5px solid #fff;background:#0a0a0e;color:#fff;font-size:19px;padding:0 14px}
+.sfb-modal-card .sfb-note{font-size:17px;min-height:24px;margin:8px 0;color:#fff}
+.sfb-modal-card button{height:44px;min-width:56px;border-radius:999px;cursor:pointer;
+  background:#0a0a0e;color:#fff;border:1.5px solid var(--sfb-green);font-size:17px;padding:0 18px}
+.sfb-modal-card.shake{animation:sfbShake .3s}
+@keyframes sfbShake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+.sfb-socialbar{scroll-margin-top:64px;background:linear-gradient(145deg,#14141a,#050607);border:2px solid rgba(255,255,255,.16);border-radius:20px;padding:10px 16px;margin:-8px 0 16px}
+.sfb-socialbar .sfb-social{margin-top:0;padding-top:0;border-top:0}
+
+/* Feed-card foot-zone rating rows (post form): seated in the card with the
+   social, above the bottom bar; their height is reserved in the splitter. */
+.sfb-feedstars{margin-top:0}
+.sfb-feedstars .sfb-stars-row{margin-top:0}
+.sfb-part .sfb-media{margin-bottom:6px} /* feed seat only: the reserved foot zone (stars) needs the room back */
+
+.sfb-count{font-size:17px;margin-top:8px}
+.sfb-vbar{position:absolute;left:16px;right:16px;bottom:72px}
+
+</style>
+<script id="msg-b-sfb-js">
+/* smart-feed-block.js — the Universal Smart Feed Block module.
+   Built to COMPLETE-SPEC.md (the engineering companion to the Master
+   Directive; where the Spec and any earlier brief differ, the Spec wins).
+
+   OBJECT MODEL (Spec Part 1): one content object —
+     { id, form, owner, datetime:{dayName, dateISO, time, dayColor},
+       headline, subheadline, media, sections:[{label,color,paragraphs}],
+       ratings:[{label,value}]|null, signature:{name,title,tagline}|null,
+       leaderboard:{rows, you}|null }
+   form is one of: post · mail · note-yours · note-naya · leaderboard ·
+   message · audio · video (Spec §1.1). Two views only (Spec §1.1):
+   the FEED VIEW (one fitted card = Part A's composition, Spec §2.1/§8) and
+   the SMART VIEWER (the Queen's presentation, Spec Part 4).
+
+   PROVENANCE (Spec §4.2 — provenance by diff; source quoted beside ours in
+   BUILD-REPORT.md):
+   - Feed card anatomy/CSS: harvested from the served Hub intelligent block
+     (evidence/hub-served.html) — see smart-feed-block.css header.
+   - Viewer stepping: cloned from the Queen's board-tap advance —
+     advanceFromTap() guards interactive targets, then calls
+     window.__stepForward() (queen.html).
+   - Headline fade: cloned from the Queen's daybar fold (queen.html):
+       var barTimer = null;
+       function daybarEl(){ return document.querySelector('.daybar'); }
+       function unfoldBar(){ daybarEl().classList.remove('folded'); }
+       function scheduleFold(){ clearTimeout(barTimer);
+         barTimer = setTimeout(function(){
+           daybarEl().classList.add('folded'); }, 5000); }
+       function show(name){ ... unfoldBar(); scheduleFold(); }
+     Show on arrival, fold after 5000ms (Spec §2.2). Ours: scheduleFold()
+     below, same shape, same 5000ms, class 'folded' on the headline.
+   FIT MATH (Spec Part 2 + SCORECARD §3): feed screen F = H - T - B
+   (716 at 390x844, chrome 64+64); Viewer board = W x H exactly.
+   Seats: fixed 196 (no sub) / 258 (first board with sub); body line 29px.
+   SPLITTER (Spec §2.3): whole pieces -> paragraphs -> sentences; seams
+   only; never mid-sentence; no character-count cuts anywhere in this file.
+   STARS (Spec §2.5, verbatim formula): s = min(natural size,
+   (W - side margins - 9 x gap) / 10); natural = 40 (the Hub's harvested
+   .star-rating button); at W=390, margins 28, gap 4: s = min(40, 32.6) = 32. */
+(function (global) {
+  'use strict';
+  var LINE = 29, CHARS = 38, SPECTRUM = ['#8e24aa','#0f52ba','#07925f','#d4a017','#c2410c','#c62828','#a21caf'];
+  var state = { viewer: null };
+
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function lines(text, cpl){ return Math.max(1, Math.ceil(String(text).length / (cpl||CHARS))); }
+  function sentences(text){
+    var out=[], re=/[^.!?]+[.!?]+["']?\s*|[^.!?]+$/g, m;
+    while((m=re.exec(text))!==null){ if(m[0].trim()) out.push(m[0].trim()); }
+    return out.length?out:[String(text)];
+  }
+  function digitTiles(numStr){
+    return '<span class="sfb-digits">' + String(numStr).split('').map(function(ch){
+      return /\d/.test(ch) ? '<span class="sfb-digit d'+ch+'">'+ch+'</span>' : '<span>'+esc(ch)+'</span>';
+    }).join('') + '</span>';
+  }
+  function stampHTML(c){
+    var d = new Date(c.datetime.dateISO + 'T12:00:00');
+    var dateStr = (d.getMonth()+1) + '/' + d.getDate() + '/' + d.getFullYear();
+    return '<div class="sfb-stamp"><span class="sfb-jewel" style="--day:'+esc(c.datetime.dayColor)+'"></span>' +
+      '<span>'+esc(c.datetime.dayName)+'</span>' + digitTiles(dateStr) +
+      '<span>'+esc(c.datetime.time)+'</span></div>';
+  }
+  function storedTitle(c){ try { return localStorage.getItem('sfb-title-' + c.id); } catch(e){ return null; } }
+  function persistTitle(c){ try { localStorage.setItem('sfb-title-' + c.id, c.headline); } catch(e){} }
+  /* Created blocks persist THEMSELVES (checker Item 10.2 cure): the full
+     content object — not only a title-by-id — under one localStorage key,
+     so a citizen-created block is re-rendered on load, with its edits. */
+  var CREATED_KEY = 'sfb-created-blocks';
+  function createdStore(){ try { return JSON.parse(localStorage.getItem(CREATED_KEY) || '[]'); } catch(e){ return []; } }
+  function plainCopy(c){ var o = {}; Object.keys(c).forEach(function(k){ if (k.charAt(0) !== '_') o[k] = c[k]; }); return JSON.parse(JSON.stringify(o)); }
+  function saveCreated(c){
+    try {
+      var list = createdStore().filter(function(x){ return x.id !== c.id; });
+      list.push(plainCopy(c));
+      localStorage.setItem(CREATED_KEY, JSON.stringify(list));
+    } catch(e){}
+  }
+  function updateCreated(c){ /* title edits land in the stored object too */
+    try {
+      var list = createdStore(), hit = false;
+      list.forEach(function(x){ if (x.id === c.id){ x.headline = c.headline; hit = true; } });
+      if (hit) localStorage.setItem(CREATED_KEY, JSON.stringify(list));
+    } catch(e){}
+  }
+  function loadCreated(container){
+    createdStore().forEach(function(obj){
+      var wrap = document.createElement('div');
+      container.appendChild(wrap);
+      render(wrap, JSON.parse(JSON.stringify(obj)));
+    });
+  }
+  function isOwner(c, opts){ if (opts && typeof opts.owner === 'boolean') return opts.owner; return c.owner !== false; }
+  function isNote(c){ return c.form==='note-yours' || c.form==='note-naya'; }
+
+  /* ---- unit stream: media (third 1) -> sections (thirds 2-3) -> ratings -> signature ---- */
+  function buildUnits(c){
+    var units = [];
+    if (c.media) units.push({ type:'media', media:c.media, h: c.media.type==='audio' ? 104 : 198 });
+    (c.sections||[]).forEach(function(sec, i){
+      units.push({ type:'section', label:sec.label, color:sec.color||SPECTRUM[i%SPECTRUM.length],
+        paragraphs:sec.paragraphs||[],
+        h: 40 + (sec.paragraphs||[]).reduce(function(a,p){ return a + lines(p)*LINE + 12; }, 0) });
+    });
+    if (c.ratings) units.push({ type:'stars', ratings:c.ratings, h: c.ratings.length * 52 + 8 });
+    if (c.signature) units.push({ type:'signature', signature:c.signature, h:84 });
+    if (c.form==='leaderboard' && c.leaderboard) units.push({ type:'leaderboard', h:420 });
+    return units;
+  }
+  /* Spec §2.3 + Part 8 worked example ("A carries image + opening text"):
+     fill the current part at the FINEST seam that fits whole — whole pieces
+     first, then whole paragraphs, then whole sentences. A section that does
+     not fit whole in the remaining space contributes its whole paragraphs
+     (then its whole sentences, for a paragraph too tall to move whole) until
+     the part is full; the section continues on the next part. Breaks land
+     only at seams; no mid-sentence cuts, ever. reserveFoot (feed post only)
+     shrinks part A's budget by the height of the rating rows seated in the
+     card's foot zone, so the card still fits exactly. */
+  function splitParts(c, screenH, withSub, reserveFoot){
+    var fixedBase = 196, fixedA = withSub ? 258 : 196;
+    var fullBudget = screenH - fixedBase;
+    var units = buildUnits(c), parts = [], cur = [], budget = screenH - fixedA - (reserveFoot || 0);
+    function flush(){ if (cur.length) parts.push(cur); cur = []; budget = fullBudget; }
+    function paraH(p){ return lines(p) * LINE + 12; }
+    function addPiece(pc){
+      var last = cur[cur.length - 1];
+      if (last && last.type === 'section' && last.label === pc.label && last.color === pc.color){
+        last.paragraphs.push(pc.text); last.h += pc.h; budget -= pc.h; return;
+      }
+      cur.push({ type:'section', label:pc.label, color:pc.color, paragraphs:[pc.text], h:40 + pc.h });
+      budget -= (40 + pc.h);
+    }
+    function fitsIncr(sec, h){ /* height this piece would add to the current part */
+      var last = cur[cur.length - 1];
+      return ((last && last.type === 'section' && last.label === sec.label && last.color === sec.color) ? h : 40 + h) <= budget;
+    }
+    function addText(sec, text, h){
+      if (!fitsIncr(sec, h)) return false;
+      addPiece({ label:sec.label, color:sec.color, text:text, h:h });
+      return true;
+    }
+    units.forEach(function(u){
+      if (u.type !== 'section'){
+        if (u.h <= budget){ cur.push(u); budget -= u.h; return; }
+        flush(); cur.push(u); budget -= u.h; return;
+      }
+      if (u.h <= budget){ cur.push(u); budget -= u.h; return; }
+      /* Finest seam that fits whole: whole paragraphs first; a paragraph
+         that does not fit the remaining space descends to its sentences;
+         what fits goes in, the section continues on the next part. */
+      (u.paragraphs || []).forEach(function(p){
+        if (addText(u, p, paraH(p))) return;
+        var ss = sentences(p);
+        if (ss.length > 1){
+          ss.forEach(function(s){
+            if (!addText(u, s, paraH(s))){ flush(); addPiece({ label:u.label, color:u.color, text:s, h:paraH(s) }); }
+          });
+        } else { flush(); addPiece({ label:u.label, color:u.color, text:p, h:paraH(p) }); }
+      });
+    });
+    if (cur.length || !parts.length) parts.push(cur);
+    return parts;
+  }
+
+  /* ---- unit rendering ---- */
+  function unitHTML(u, c){
+    if (u.type==='media'){
+      if (u.media.type==='audio') return '<div class="sfb-media"><div class="sfb-audio"><span>▶</span><span>Audio · '+esc(u.media.src||'recording')+'</span></div></div>';
+      if (u.media.type==='video') return '<div class="sfb-media"><video src="'+esc(u.media.src||'')+'" controls></video></div>';
+      return '<div class="sfb-media"><img alt="" src="'+esc(u.media.src||'')+'"></div>';
+    }
+    if (u.type==='section'){
+      return '<section class="sfb-section" style="--lc:'+esc(u.color)+'"><h4>'+esc(u.label)+'</h4>' +
+        u.paragraphs.map(function(p){ return '<p>'+esc(p)+'</p>'; }).join('') + '</section>';
+    }
+    if (u.type==='stars'){
+      return u.ratings.map(function(r){
+        /* Spec §2.5: s = min(natural, (W - side margins - 9 x gap) / 10) */
+        var s = Math.min(40, Math.floor((390 - 28 - 9*4) / 10)); /* = 32 at W=390 */
+        var stars = '';
+        for (var i=0;i<10;i++) stars += '<button type="button" data-star aria-label="star '+(i+1)+'" class="'+(i<r.value?'on':'')+'" style="width:'+s+'px">★</button>';
+        return '<div class="sfb-stars-row"><span class="sfb-stars-label">'+esc(r.label)+'</span><span class="sfb-stars">'+stars+'</span></div>';
+      }).join('');
+    }
+    if (u.type==='signature'){
+      var sg = u.signature;
+      return '<div class="sfb-signature"><b>'+esc(sg.name)+'</b><br>'+esc(sg.title)+'<br>'+esc(sg.tagline)+'</div>';
+    }
+    if (u.type==='leaderboard') return leaderboardHTML(c, false);
+    return '';
+  }
+  /* The form's bottom bar (Spec Part 3). In the FEED it stands at the card's
+     foot; in the VIEWER it stands on the FINAL board only (Spec §2.3 rule 3).
+     Post's social does NOT travel into the Viewer (Spec §3.1). */
+  function barHTML(c, inViewer){
+    if (c.form==='mail'){
+      return '<button type="button" class="c-file" data-act="add-file" aria-label="Add file">📎</button>' +
+        '<button type="button" class="c-save" data-act="save">Save</button>' +
+        '<button type="button" class="c-prev" data-act="preview">Preview</button>' +
+        '<button type="button" class="c-sched" data-act="schedule">Schedule</button>' +
+        '<select data-sendto aria-label="Send to"><option>Send to…</option><option>Team</option><option>Shawn</option></select>' +
+        '<button type="button" class="c-send" data-act="send">Send</button>';
+    }
+    if (isNote(c)) return '<button type="button" class="c-save" data-act="save">Save to '+(c.form==='note-naya'?'Naya Notes':'Your Notes')+'</button>';
+    if (c.form==='leaderboard') return '<button type="button" class="c-save" data-act="lb-full">Full board</button>';
+    if (inViewer) return ''; /* post: no social inside the Viewer */
+    return '<button type="button" class="c-like" data-act="like">Like</button>' +
+           '<button type="button" class="c-share" data-act="share">Share</button>';
+  }
+  function socialHTML(c){
+    return '<div class="sfb-social" data-social><button type="button" class="c-like" data-act="like" style="height:44px;min-width:44px;border-radius:999px;background:#0a0a0e;color:#fff;border:1.5px solid #0f52ba;font-size:17px;padding:0 14px">Like</button>' +
+      '<button type="button" class="c-share" data-act="share" style="height:44px;min-width:44px;border-radius:999px;background:#0a0a0e;color:#fff;border:1.5px solid #07925f;font-size:17px;padding:0 14px">Share</button></div>';
+  }
+
+  /* ---- FEED VIEW (Spec §2.1, §8): ONE fitted card per block — Part A's
+     composition, fitted to the feed screen; B, C live in the Viewer. ---- */
+  function render(container, content, opts){
+    opts = opts || {};
+    var c = content;
+    var st = storedTitle(c); if (st) c.headline = st;
+    var feedH = opts.feedHeight || 716;
+    /* Cure (checker Item 3): a post's rating rows stand in the FEED card's
+       foot zone with the social — not only in the Viewer. Their height is
+       reserved out of part A's splitter budget so the card still fits
+       exactly (716). The Viewer's own split is unreserved: its stars stay
+       on the final board, as proven. */
+    var starsUnit = (c.form==='post' && c.ratings) ? { type:'stars', ratings:c.ratings, h: c.ratings.length * 52 + 8 } : null;
+    var parts = c.form==='leaderboard' ? [buildUnits(c)] : splitParts(c, feedH, !!c.subheadline, starsUnit ? starsUnit.h : 0);
+    var firstUnits = parts[0];
+    container.innerHTML = '';
+    var art = document.createElement('article');
+    art.className = 'intel-board sfb-part tone-purple';
+    art.dataset.part = 'A'; art.dataset.blockId = c.id; art.dataset.kind = c.form;
+    /* TOP-SEATS CURE (Shawn 2026-12-12 ~16:09 MST): the post's NAME stands
+       in the TOP CORNER first, the stamp (date/time) CENTRED beneath it,
+       and the subheadline centred under the stamp — see stampHTML order
+       below and .sfb-stamp/.sfb-sub centring in smart-feed-block.css. */
+    var head = '<div class="sfb-headrow"><h3 class="sfb-title">'+esc(c.headline)+'</h3>' +
+      (isOwner(c, opts) ? '<button type="button" class="sfb-edit" data-edit aria-label="Edit title">✎</button>' : '') + '</div>' +
+      stampHTML(c);
+    var sub = c.subheadline ? '<p class="sfb-sub">'+esc(c.subheadline)+'</p>' : '';
+    var mid = firstUnits.map(function(u){ return unitHTML(u, c); }).join('');
+    var prov = starsUnit ? '' : '<div class="sfb-prov">'+esc(c.form==='note-naya' ? 'Naya Note · from Naya' : c.form==='note-yours' ? 'Your Note · yours' : ('Smart '+c.form+' · '+c.id))+'</div>';
+    var footStars = starsUnit ? '<div class="sfb-feedstars">' + unitHTML(starsUnit, c) + '</div>' : '';
+    art.innerHTML = head + sub + '<div class="sfb-middle">' + mid + prov + '</div>' + footStars +
+      '<div class="sfb-bar">' + barHTML(c, false) +
+      '<button type="button" class="sfb-fs" data-fs aria-label="Full screen — open the Smart Viewer">⛶</button></div>';
+    container.appendChild(art);
+    if (c.form==='post'){
+      var bar = document.createElement('div');
+      bar.className = 'sfb-socialbar'; bar.innerHTML = socialHTML(c);
+      container.appendChild(bar);
+    }
+    c._container = container; c._partsCount = parts.length;
+    wire(container, c, opts);
+    return container;
+  }
+
+  /* ---- leaderboard form (Spec §3.5) ---- */
+  var LB = { cut:'Everyone', cat:'Overall' };
+  function lbPoints(row){ return row.points[LB.cat] != null ? row.points[LB.cat] : 0; }
+  function leaderboardHTML(c, full){
+    var lb = c.leaderboard, cuts = ['Top 5','Top 10','Top 25','Everyone'];
+    var cats = ['Overall','Creations','Smart Notes','Saves','Invites','Joins','Clicks','Likes','Comments','Shares'];
+    var rows = lb.rows.slice().sort(function(a,b){ return lbPoints(b)-lbPoints(a); });
+    var n = LB.cut==='Top 5'?5 : LB.cut==='Top 10'?10 : LB.cut==='Top 25'?25 : rows.length;
+    var shown = rows.slice(0, n);
+    var listH = full ? 380 : 300;
+    var h = '<input class="sfb-search" data-lb-search type="search" placeholder="Search the board" aria-label="Search the leaderboard">' +
+      '<div class="sfb-tabs" data-lb-cuts>' + cuts.map(function(x,i){ return '<button type="button" class="sfb-tab'+(x===LB.cut?' on':'')+'" data-cut="'+x+'" style="--tc:'+SPECTRUM[i%7]+'">'+x+'</button>'; }).join('') + '</div>' +
+      '<div class="sfb-tabs" data-lb-cats>' + cats.map(function(x,i){ return '<button type="button" class="sfb-tab'+(x===LB.cat?' on':'')+'" data-cat="'+x+'" style="--tc:'+SPECTRUM[i%7]+'">'+x+'</button>'; }).join('') + '</div>';
+    if (full && lb.you){
+      h += '<div class="sfb-scores" data-your-scores>' + Object.keys(lb.you).map(function(k,i){
+        return '<span class="sfb-score" style="--sc:'+SPECTRUM[i%7]+'">'+digitTiles(lb.you[k])+'<span class="sfb-lab">'+esc(k)+'</span></span>';
+      }).join('') + '</div>';
+    }
+    h += '<div class="sfb-lb-list" data-lb-list style="height:'+listH+'px">' + shown.map(function(r, i){
+      return '<button type="button" class="sfb-lb-row" data-lb-row style="--bc:'+SPECTRUM[i%7]+'"><span>'+(i+1)+'. '+esc(r.name)+'</span>'+digitTiles(lbPoints(r))+'</button>';
+    }).join('') + '</div>';
+    return h;
+  }
+
+  /* ---- title popup: mandatory at adding (Spec §6.1), editable after, owner only (§6.3) ---- */
+  function askTitle(current){
+    return new Promise(function(resolve){
+      /* Checker Item 10.1 cure: while the Viewer is open it holds the
+         browser's fullscreen top layer, so a popup appended to
+         document.body sits UNDER the boards and no finger can reach it.
+         The popup is therefore parented into the fullscreen subtree —
+         the Viewer element itself — with z-order above its boards. In
+         the feed (no fullscreen) it lives on document.body as before. */
+      var host = document.querySelector('.sfb-viewer.open') || document.body;
+      var modal = document.querySelector('.sfb-modal');
+      if (!modal){
+        modal = document.createElement('div'); modal.className = 'sfb-modal';
+        modal.innerHTML = '<div class="sfb-modal-card"><h3>Enter the name of your board / your title</h3>' +
+          '<input type="text" aria-label="Board title" placeholder="Enter the name of your board / your title">' +
+          '<div class="sfb-note"></div><button type="button" data-save>Save</button></div>';
+      }
+      if (modal.parentElement !== host) host.appendChild(modal);
+      var input = modal.querySelector('input'), note = modal.querySelector('.sfb-note'), card = modal.querySelector('.sfb-modal-card');
+      input.value = current || ''; note.textContent = '';
+      modal.classList.add('open'); input.focus();
+      modal.querySelector('[data-save]').onclick = function(){
+        var v = input.value.trim();
+        if (!v){ note.textContent = 'A title is required before you can continue.'; card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake'); input.focus(); return; }
+        modal.classList.remove('open'); resolve(v);
+      };
+    });
+  }
+  function createBlock(container, base){
+    return askTitle('').then(function(title){
+      var c = Object.assign({}, base, { headline: title });
+      persistTitle(c); saveCreated(c); render(container, c); return c;
+    });
+  }
+  function editTitle(c, opts){
+    askTitle(c.headline).then(function(title){
+      c.headline = title; persistTitle(c); updateCreated(c);
+      document.querySelectorAll('[data-block-id="'+c.id+'"] .sfb-title').forEach(function(el){ el.textContent = title; });
+      var vt = document.querySelector('.sfb-viewer .sfb-title'); if (vt) vt.textContent = title;
+    });
+  }
+
+  /* ---- SMART VIEWER (Spec Part 4 — the Queen's presentation).
+     Boards split at the Viewer budget (V = H); T = H/3 is the composition
+     weight (media -> text -> rest, the unit stream's order). First board:
+     stamp + headline (+ sub). Continuation boards: headline + part marker.
+     The form's bottom bar stands on the FINAL board only; Next/X are the
+     Viewer's own chrome (the Queen's step controls pattern). ---- */
+  function openViewer(c, feedEl, opts){
+    closeViewer();
+    var savedScroll = feedEl ? feedEl.scrollTop : 0; /* Spec §2.4: recorded on entry */
+    var boards = c.form==='leaderboard' ? [buildUnits(c)] : splitParts(c, 844, !!c.subheadline);
+    var total = boards.length;
+    var v = document.createElement('div'); v.className = 'sfb-viewer'; v.setAttribute('data-viewer','');
+    document.body.appendChild(v);
+    var idx = 0, foldTimer = null;
+    function scheduleFold(){ /* Queen clone: show, then fold after 5000ms */
+      clearTimeout(foldTimer);
+      var t = v.querySelector('.sfb-title'); if (t) t.classList.remove('folded');
+      foldTimer = setTimeout(function(){ var t2 = v.querySelector('.sfb-title'); if (t2) t2.classList.add('folded'); }, 5000);
+    }
+    function draw(){
+      var modal = v.querySelector('.sfb-modal'); if (modal) modal.remove(); /* the title popup lives in the Viewer (Item 10.1 cure); a redraw must not destroy it */
+      var units = boards[idx], letter = String.fromCharCode(65 + idx), last = idx===total-1;
+      var marker = total > 1 && idx > 0 ? ' · '+letter : '';
+      /* TOP-SEATS CURE (Shawn 2026-12-12 ~16:09 MST): same corrected top
+         as the feed view — name in the top corner, stamp centred beneath,
+         subheadline centred under the stamp (first board only, as before). */
+      v.innerHTML = '<div class="sfb-third">' +
+        '<div class="sfb-headrow"><h3 class="sfb-title">'+esc(c.headline)+marker+'</h3></div>' +
+        stampHTML(c) +
+        (idx===0 && c.subheadline ? '<p class="sfb-sub">'+esc(c.subheadline)+'</p>' : '') +
+        (total > 1 ? '<div class="sfb-count">'+letter+' · '+(idx+1)+' of '+total+'</div>' : '') +
+        '<div class="sfb-middle">' + units.map(function(u){ return c.form==='leaderboard' ? leaderboardHTML(c, true) : unitHTML(u, c); }).join('') + '</div>' +
+        (last && barHTML(c, true) ? '<div class="sfb-bar sfb-vbar">' + barHTML(c, true) + '</div>' : '') +
+        '<button type="button" class="sfb-vclose" data-vclose aria-label="Close the Smart Viewer">✕</button>' +
+        (isOwner(c, opts) ? '<button type="button" class="sfb-edit" data-edit aria-label="Edit title">✎</button>' : '') +
+        '<button type="button" class="sfb-vnext" data-vnext>Next ›</button></div>';
+      wireLeaderboard(v, c, opts, draw);
+      v.querySelector('[data-vclose]').addEventListener('click', function(){ exit(false); });
+      v.querySelector('[data-vnext]').addEventListener('click', step);
+      var ed = v.querySelector('[data-edit]');
+      if (ed) ed.addEventListener('click', function(ev){ ev.stopPropagation(); editTitle(c, opts); });
+      if (modal) v.appendChild(modal);
+      scheduleFold();
+    }
+    function step(){ /* Queen clone: next/tap advances exactly one fitted view (Spec §2.4) */
+      if (idx < total - 1){ idx++; draw(); return; }
+      exit(true);
+    }
+    function exit(finished){
+      clearTimeout(foldTimer); closeViewer();
+      if (document.exitFullscreen && document.fullscreenElement) document.exitFullscreen();
+      if (!feedEl) return;
+      if (finished && c.form==='post' && c._container){
+        var soc = c._container.querySelector('[data-social]');
+        if (soc){ /* Spec §2.4/§3.1: land on the post's foot — its like/share */
+          var top = soc.getBoundingClientRect().top + feedEl.scrollTop - 64;
+          feedEl.scrollTop = top;
+          soc.classList.add('flash');
+          state.lastSocialScroll = { scrollTop: feedEl.scrollTop, target: top };
+          return;
+        }
+      }
+      feedEl.scrollTop = savedScroll; /* X (and non-post endings): restore to the pixel */
+    }
+    v.addEventListener('click', function(e){ /* advanceFromTap clone: tap = next, interactive targets guarded */
+      var t = e.target;
+      if (t && t.closest && t.closest('button, a, input, select, textarea, audio, video')) return;
+      if (t && t.closest && t.closest('.sfb-modal')) return; /* the title popup is not a board tap */
+      step();
+    });
+    draw(); v.classList.add('open');
+    if (v.requestFullscreen) { try { var pr = v.requestFullscreen(); if (pr && pr.catch) pr.catch(function(){}); } catch(e){} }
+    state.viewer = { el: v, content: c, savedScroll: savedScroll, feedEl: feedEl };
+    return state.viewer;
+  }
+  function closeViewer(){ var old = document.querySelector('.sfb-viewer'); if (old) old.remove(); state.viewer = null; }
+  function wireLeaderboard(root, c, opts, redraw){
+    root.querySelectorAll('[data-cut]').forEach(function(b){ b.addEventListener('click', function(){ LB.cut = b.dataset.cut; if (redraw) redraw(); else if (c._container) render(c._container, c, opts); }); });
+    root.querySelectorAll('[data-cat]').forEach(function(b){ b.addEventListener('click', function(){ LB.cat = b.dataset.cat; if (redraw) redraw(); else if (c._container) render(c._container, c, opts); }); });
+    var s = root.querySelector('[data-lb-search]');
+    if (s) s.addEventListener('input', function(){
+      var q = s.value.toLowerCase();
+      root.querySelectorAll('[data-lb-row]').forEach(function(r){ r.style.display = r.textContent.toLowerCase().indexOf(q) >= 0 ? '' : 'none'; });
+    });
+  }
+  function wire(container, c, opts){
+    var art = container.querySelector('[data-block-id="'+c.id+'"]');
+    if (!art) return;
+    var feed = container.closest('[data-feed]') || container.parentElement;
+    art.querySelectorAll('[data-fs]').forEach(function(b){ b.addEventListener('click', function(ev){ ev.stopPropagation(); openViewer(c, feed, opts); }); });
+    var ed = art.querySelector('[data-edit]');
+    if (ed) ed.addEventListener('click', function(ev){ ev.stopPropagation(); editTitle(c, opts); });
+    art.addEventListener('click', function(e){
+      var t = e.target;
+      if (t && t.closest && t.closest('button, a, input, select, textarea, audio, video')) return;
+      openViewer(c, feed, opts);
+    });
+    wireLeaderboard(container, c, opts, null);
+  }
+
+  global.SmartFeedBlock = { render: render, openViewer: openViewer, closeViewer: closeViewer,
+    askTitle: askTitle, createBlock: createBlock, loadCreated: loadCreated, _state: state, _splitParts: splitParts };
+})(window);
+
+</script>
+<style id="msg-b-css">
+/* ═══ MSG-B SEAM CSS — Leg B, blocks as messages ═══
+   Sizing/positioning only, over the module's own construction
+   (msg-b-sfb-css stands verbatim above this seam). The module's
+   fitted feed height at these seats is 480px — the same number is
+   passed to SmartFeedBlock.render as opts.feedHeight, so the
+   splitter's budget and the card's seat agree. */
+/* staged + stream module blocks: fitted to their column */
+.msgb-host{width:100%}
+.msgb-host .sfb-part{height:480px;margin-bottom:0}
+.msgb-host .sfb-socialbar{margin:8px 0 0}
+/* the staged seat (underneath the line, Leg A's #msg-staged) */
+.msgb-staged{position:relative;width:100%}
+.msgb-x{position:absolute;top:8px;right:8px;z-index:6;width:36px;height:36px;border-radius:50%;
+  background:#0a0a0e;color:#fff;border:1.5px solid #c62828;font-size:17px;cursor:pointer}
+.msgb-x:active{transform:scale(.95)}
+.msgb-companion{display:none!important}
+/* a block message in the stream: the module block fitted to the
+   stream column (wider than a text block's 66% — the module's own
+   measures need the column), stamp seat above it unchanged */
+.msg-block.msgb-block{max-width:94%;width:94%;padding:10px}
+.msg-row.mine .msg-block.msgb-block{margin-left:auto}
+.msgb-block .msgb-host .sfb-part{box-shadow:0 14px 30px #000000a0}
+/* the picker sheet — rises from the composer (spec §7) */
+#msgb-picker{position:fixed;left:0;right:0;bottom:0;z-index:300;display:none;padding:12px;box-sizing:border-box}
+#msgb-picker.on{display:block}
+.msgb-pickcard{max-width:560px;margin:0 auto;background:linear-gradient(145deg,#14141a,#050607);
+  border:2px solid #8e24aa;border-radius:20px;padding:16px;box-shadow:0 28px 64px #000000c0}
+.msgb-picktitle{font-family:"Marcellus",Georgia,serif;font-size:19px;color:#fff;margin:0 0 10px}
+.msgb-kind{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:0;
+  border-top:1px solid rgba(255,255,255,.14);padding:10px 4px;color:#fff;font-size:17px;cursor:pointer}
+.msgb-kind b{font-size:17px}
+.msgb-kind small{font-size:17px;color:#fff;opacity:.85}
+.msgb-kind:active{transform:scale(.99)}
+.msgb-kindball{flex:none;width:36px;height:36px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#ffffff55,transparent 42%),var(--mc,#8e24aa);
+  box-shadow:0 0 12px var(--mc,#8e24aa)}
+
+</style>
+<script id="msg-b-seam">
+/* ═══ MSG-B SEAM B2 — Leg B cure round (checker FAIL 6.5/10): the send safety net (CURE-B2 section below) cures the block-only send (item 6) and the reverse-direction send (item 3) ═══
+   ═══ MSG-B SEAM — Leg B, blocks as messages (Messenger surface) ═══
+   Rides Leg A's seam (msg-a-seam) untouched. The universal module
+   (SmartFeedBlock, transplanted verbatim as msg-b-sfb-js/css by
+   build-b.cjs) is the ONLY block construction here: staged blocks,
+   stream blocks and the Viewer are the module's own render/openViewer.
+
+   PICKER OF RECORD — named per the brief's fallback rule: the Hub
+   freeze's plus organ was read first; it is the uhChooser FEED
+   chooser (already transplanted in Leg A for the top-bar plus) and
+   carries no block picker (0 hits for a block-kind picker in
+   hub-served-freeze.html; its SmartFeedBlock span is the module
+   itself, seated for the feed). The block picker therefore follows
+   the module demo's own add path (demo.html: #addBtn →
+   SmartFeedBlock.createBlock(container, base), which asks the title
+   at adding via the module's askTitle). This seam's kind sheet is
+   the presentation of spec §7's kinds over that exact add path:
+   every pick ends in createBlock/render of the module, and the
+   title-at-adding is the module's own askTitle modal.
+
+   PAYLOAD — the store of record is messenger_messages; its row
+   carries (id, thread_id, from_alias, to_alias, body, sent_at,
+   read_at) and nothing else (read from the base's own selects).
+   The existing capacity is the body text column — the same capacity
+   the base's own SMC organs already use for marked segments inside
+   a body. A block message's body is:
+     [plain text, exactly as a plain message would carry it]
+     ⟦SFB1⟧{"v":1,"blocks":[<module content objects>]}⟦/SFB1⟧
+   A message with no staged blocks is sent byte-identically to
+   Leg A (the wrapper passes the body through untouched). */
+(function(){
+'use strict';
+function $(s,r){ return (r||document).querySelector(s); }
+function $$(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); }
+var MARK_O='\u27e6SFB1\u27e7', MARK_C='\u27e6/SFB1\u27e7';
+var WDAYC=['#8e24aa','#c2410c','#d4a017','#0f52ba','#07925f','#c62828','#3f51b5'];
+var staged=[]; /* {content, wrap} — the staged composition, in order */
+window.__msgStagedBlocks=staged;
+function nowStamp(){
+  var d=new Date();
+  var iso=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);
+  var h=d.getHours()%12; if(h===0) h=12;
+  return { dayName:d.toLocaleDateString('en-US',{weekday:'long'}), dateISO:iso,
+    time:h+':'+('0'+d.getMinutes()).slice(-2)+' '+(d.getHours()>=12?'PM':'AM'), dayColor:WDAYC[d.getDay()] };
+}
+function plainCopy(c){ var o={}; Object.keys(c).forEach(function(k){ if(k.charAt(0)!=='_') o[k]=c[k]; }); return JSON.parse(JSON.stringify(o)); }
+function fieldText(){
+  var parts=[];
+  $$('#blocks textarea:not(.msgb-companion), #msg-staged textarea:not(.msgb-companion)').forEach(function(t){ if(t.value && t.value.trim()) parts.push(t.value.trim()); });
+  return parts.join('\n');
+}
+
+/* ── B2 · the picker sheet (spec §7 kinds over the demo add path) ── */
+var KINDS=[
+  ['post','Smart Post','Send one of your blocks whole','#8e24aa'],
+  ['note','Smart Note','A note block, yours','#07925f'],
+  ['image','Image','One image — or three in one third','#c2410c'],
+  ['video','Video','A video block','#0f52ba'],
+  ['audio','Voice / Audio','An audio block','#d4a017'],
+  ['story','Story','A story, sent as a block','#a21caf'],
+  ['file','File','A file, carried as a block','#0e7490']
+];
+function buildPicker(){
+  if($('#msgb-picker')) return;
+  var sh=document.createElement('div'); sh.id='msgb-picker'; sh.setAttribute('role','dialog'); sh.setAttribute('aria-label','Add a block to this message');
+  var h='<div class="msgb-pickcard"><p class="msgb-picktitle">Add a block</p>';
+  KINDS.forEach(function(k){ h+='<button type="button" class="msgb-kind" data-kind="'+k[0]+'" style="--mc:'+k[3]+'"><span class="msgb-kindball"></span><span><b>'+k[1]+'</b><br><small>'+k[2]+'</small></span></button>'; });
+  h+='<button type="button" class="msgb-kind" data-kind="close"><span><b>Close</b></span></button></div>';
+  sh.innerHTML=h;
+  document.body.appendChild(sh);
+  sh.addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('[data-kind]'):null; if(!b) return;
+    var kind=b.getAttribute('data-kind');
+    sh.classList.remove('on');
+    if(kind==='close') return;
+    pickKind(kind);
+  });
+  var fi=document.createElement('input'); fi.type='file'; fi.id='msgb-file'; fi.style.display='none';
+  document.body.appendChild(fi);
+  fi.addEventListener('change',function(){ if(fi.files && fi.files.length) filesPicked(fi._kind, Array.prototype.slice.call(fi.files)); fi.value=''; });
+}
+function openPicker(){ buildPicker(); var sh=$('#msgb-picker'); if(sh) sh.classList.add('on'); }
+/* the composer PLUS: capture-phase, ahead of the base's add-overlay
+   handler — on this surface the plus opens the block picker (B2).
+   The top-bar plus (#msg-plusbtn, the feed chooser) is untouched. */
+document.addEventListener('click',function(e){
+  var b=e.target&&e.target.closest?e.target.closest('#btn-addplus'):null; if(!b) return;
+  e.preventDefault(); e.stopPropagation(); if(e.stopImmediatePropagation) e.stopImmediatePropagation();
+  openPicker();
+}, true);
+
+/* ── B2 · staging: a REAL module block in the staged seat ── */
+function stageWrap(content){
+  var stagedEl=$('#msg-staged'); if(!stagedEl) return null;
+  var wrap=document.createElement('div'); wrap.className='msgb-staged';
+  var host=document.createElement('div'); host.className='msgb-host'; wrap.appendChild(host);
+  var comp=document.createElement('textarea'); comp.className='msgb-companion'; comp.value=content.headline||''; comp.setAttribute('aria-hidden','true'); comp.tabIndex=-1;
+  wrap.appendChild(comp);
+  var x=document.createElement('button'); x.type='button'; x.className='msgb-x'; x.setAttribute('aria-label','Remove this block'); x.textContent='\u2715';
+  wrap.appendChild(x);
+  stagedEl.appendChild(wrap);
+  var rec={content:content, wrap:wrap};
+  x.addEventListener('click',function(){
+    var i=staged.indexOf(rec); if(i>=0) staged.splice(i,1);
+    wrap.remove();
+  });
+  staged.push(rec);
+  return {rec:rec, host:host};
+}
+function baseContent(form, extra){
+  var c={ form:form, id:'msgb-'+Date.now()+'-'+Math.floor(Math.random()*1e6), owner:true,
+    datetime:nowStamp(), headline:'', subheadline:null, media:null, sections:[], ratings:null, signature:null };
+  if(extra) Object.keys(extra).forEach(function(k){ c[k]=extra[k]; });
+  return c;
+}
+function pickKind(kind){
+  if(kind==='image' || kind==='video' || kind==='audio' || kind==='story' || kind==='file'){
+    buildPicker();
+    var fi=$('#msgb-file'); if(!fi) return;
+    fi._kind=kind;
+    fi.accept = kind==='image'||kind==='story' ? 'image/*' : kind==='video' ? 'video/*' : kind==='audio' ? 'audio/*' : '*/*';
+    fi.multiple = (kind==='image');
+    fi.click();
+    return;
+  }
+  /* post / note: the module demo's add path verbatim in shape —
+     createBlock asks the title at adding, then renders. The staged
+     seat is the container; the block's words are the composer's own
+     field text at pick time (or its headline, when the field is
+     empty — the block stands on its name). */
+  var txt=fieldText();
+  var form = kind==='note' ? 'note-yours' : 'post';
+  var seat=stageWrap({headline:''}); if(!seat) return;
+  var base=baseContent(form,{ sections:[{label: kind==='note'?'Your Note':'Message', color:'#8e24aa', paragraphs:[txt||''] }] });
+  window.SmartFeedBlock.createBlock(seat.host, base).then(function(c){
+    if(!c.sections[0].paragraphs[0]) c.sections[0].paragraphs[0]=c.headline;
+    seat.rec.content=c;
+    var comp=seat.rec.wrap.querySelector('.msgb-companion'); if(comp) comp.value=c.headline||'';
+    /* createBlock rendered with the pre-title object; re-render so
+       the seated block carries its headline (the module's own
+       stored-title path would do this on next load). */
+    window.SmartFeedBlock.render(seat.host, c, {feedHeight:480, owner:true});
+  }).catch(function(){ seat.rec.wrap.remove(); var i=staged.indexOf(seat.rec); if(i>=0) staged.splice(i,1); });
+}
+function readFile(f){ return new Promise(function(res){ var r=new FileReader(); r.onload=function(){ res(String(r.result||'')); }; r.onerror=function(){ res(''); }; r.readAsDataURL(f); }); }
+function composite(srcs){
+  /* B6 · the composed third: N images become ONE media unit — a
+     single canvas with the images standing in equal thirds (the
+     module's media unit is one object; the composition is made
+     before the block is built, so staged, stream and Viewer all
+     carry the identical one-third object). */
+  return Promise.all(srcs.map(function(s){ return new Promise(function(res){ var im=new Image(); im.onload=function(){ res(im); }; im.onerror=function(){ res(null); }; im.src=s; }); }))
+    .then(function(imgs){
+      imgs=imgs.filter(Boolean); if(!imgs.length) return srcs[0]||'';
+      if(imgs.length===1) return srcs[0];
+      var W=900, H=600, cw=W/imgs.length, cv=document.createElement('canvas'); cv.width=W; cv.height=H;
+      var g=cv.getContext('2d'); g.fillStyle='#000'; g.fillRect(0,0,W,H);
+      imgs.forEach(function(im,i){
+        var sc=Math.max(cw/im.width, H/im.height), dw=im.width*sc, dh=im.height*sc;
+        g.drawImage(im, i*cw+(cw-dw)/2, (H-dh)/2, dw, dh);
+      });
+      return cv.toDataURL('image/jpeg',0.85);
+    });
+}
+function filesPicked(kind, files){
+  if(!window.SmartFeedBlock) return;
+  var first=files[0];
+  Promise.all(files.map(readFile)).then(function(srcs){
+    return window.SmartFeedBlock.askTitle('').then(function(title){
+      var media=null, extra={};
+      if(kind==='image' || kind==='story'){
+        if(srcs.length>=2){
+          return composite(srcs).then(function(comp){
+            var c=baseContent('message',{ headline:title, media:{type:'image', src:comp}, mediaList:srcs,
+              sections:[{label:'Images', color:'#c2410c', paragraphs:[srcs.length+' images, standing together in one third.']}] });
+            seatFileBlock(c);
+          });
+        }
+        media={type:'image', src:srcs[0]};
+        var c1=baseContent(kind==='story'?'post':'message',{ headline:title, media:media, subheadline: kind==='story'?'Story':null });
+        seatFileBlock(c1); return;
+      }
+      if(kind==='video'){ seatFileBlock(baseContent('message',{ headline:title, media:{type:'video', src:srcs[0]} })); return; }
+      if(kind==='audio'){ seatFileBlock(baseContent('message',{ headline:title, media:{type:'audio', src:first.name||'recording'} })); return; }
+      /* file: the block carries the file's name and size as its
+         section (the row's capacity is text; the file's bytes are a
+         named remainder — see MAKER-REPORT-B). */
+      seatFileBlock(baseContent('message',{ headline:title, sections:[{label:'File', color:'#0e7490', paragraphs:[first.name+' · '+Math.max(1,Math.round(first.size/1024))+' KB']}] }));
+    });
+  }).catch(function(){});
+}
+function seatFileBlock(c){
+  var seat=stageWrap(c); if(!seat) return;
+  seat.rec.content=c;
+  var comp=seat.rec.wrap.querySelector('.msgb-companion'); if(comp) comp.value=c.headline||'';
+  window.SmartFeedBlock.render(seat.host, c, {feedHeight:480, owner:true});
+}
+
+/* ── B3 · SEND: the wrapper on the send organ of record ── */
+function encodeBody(text, blocks){
+  var seg=MARK_O+JSON.stringify({v:1, blocks:blocks.map(plainCopy)})+MARK_C;
+  return text ? text+'\n'+seg : seg;
+}
+function parseBody(body){
+  var s=String(body||'');
+  var i=s.indexOf(MARK_O), j=s.indexOf(MARK_C);
+  if(i<0 || j<i) return null;
+  try{
+    var payload=JSON.parse(s.slice(i+MARK_O.length, j));
+    if(!payload || !Array.isArray(payload.blocks) || !payload.blocks.length) return null;
+    return { text:s.slice(0,i).replace(/\n+$/,''), blocks:payload.blocks };
+  }catch(e){ return null; }
+}
+window.__msgParseBlockBody=parseBody;
+window.__msgbProcessStream=function(){ return processStream(); };
+function wrapSend(){
+  var orig=window.__nmSend;
+  if(!orig || orig.__msgbWrapped) return;
+  var wrapped=function(kind, to, subject, body, from){
+    (window.__msgbSendLog=window.__msgbSendLog||[]).push(Date.now());
+    if(kind!=='dm' || !staged.length) return orig.apply(this, arguments);
+    var heads=staged.map(function(r){ return String(r.content.headline||''); });
+    var txt=String(body||'').split('\n').filter(function(line){
+      var t=line.trim(), k=heads.indexOf(t);
+      if(k>=0 && t){ heads.splice(k,1); return false; }
+      return true;
+    }).join('\n').trim();
+    var blocks=staged.map(function(r){ return r.content; });
+    return orig.call(this, kind, to, subject, encodeBody(txt, blocks), from).then(function(res){
+      if(res && res.ok){
+        staged.slice().forEach(function(r){ if(r.wrap && r.wrap.parentNode) r.wrap.remove(); });
+        staged.length=0;
+        setTimeout(function(){ var p=window.__msgPartner; if(p && window.__msgOpenConversation) window.__msgOpenConversation(p); },1200);
+      }
+      return res;
+    });
+  };
+  wrapped.__msgbWrapped=true;
+  window.__nmSend=wrapped;
+}
+
+/* ── CURE-B2 · THE SEND SAFETY NET (checker FAIL items 6 + 3-reverse) ──
+   Root, proven by drive (CURE-REPORT-B.md): the send organ of record
+   on a #btn-send click is the base RP adapter's document-capture
+   handler, and it aborts BEFORE __nmSend in two cases this leg owns:
+   (K1) it reads the composition from #blocks BEFORE Leg A's rejoin
+   listener (registered later, on the same node) moves the staged
+   wraps into #blocks — a block-only composition therefore reads as
+   empty and the click returns 'Write the message first.' with the
+   wrapped send never invoked (the wrap is seen in #blocks afterwards
+   because the rejoin listener still runs; the registry never clears
+   because no send ever resolves).
+   (K2) it gates on its own closure RP.partner — a variable no other
+   organ can seat (window.RP does not exist; Leg A's
+   syncPartnerOrgans writes to that absent global) — so at any seat
+   where RP's own rail/list organs never seated it, every send in
+   either direction returns 'Pick a conversation first…' with zero
+   network requests. Identical on the Leg A A3 bytes under the
+   identical drive, with the seat token standing fresh: not a Leg B
+   regression and not a session artifact.
+   The net: after a #btn-send click, if the wrapped __nmSend was NOT
+   invoked for that click and a composition (field text and/or staged
+   blocks) and the partner of record (window.__msgPartner) stand,
+   this seam sends the composition itself through the same wrapped
+   __nmSend — one row, the B3 payload shape (the wrapper strips the
+   companion headline lines and encodes the segment). When the organ
+   of record fires — its normal path — the invocation log stands the
+   net down, so no click can ever send twice. */
+var cureNetBusy=false;
+function cureFieldText(){
+  var parts=[];
+  $$('#blocks textarea:not(.msgb-companion), #msg-staged textarea:not(.msgb-companion)').forEach(function(t){ if(t.value && t.value.trim()) parts.push(t.value.trim()); });
+  $$('#blocks [contenteditable]').forEach(function(b){ var t=String(b.innerText||b.textContent||'').trim(); if(t) parts.push(t); });
+  return parts.join('\n');
+}
+document.addEventListener('click',function(e){
+  var b=e.target&&e.target.closest?e.target.closest('#btn-send'):null; if(!b) return;
+  var clickAt=Date.now();
+  setTimeout(function(){
+    if(cureNetBusy) return;
+    var log=window.__msgbSendLog||[];
+    for(var i=0;i<log.length;i++){ if(log[i]>=clickAt-50) return; }
+    var partner=window.__msgPartner?String(window.__msgPartner).toLowerCase():'';
+    if(!partner) return;
+    var txt=cureFieldText();
+    if(!txt && !staged.length) return;
+    var heads=staged.map(function(r){ return String(r.content.headline||''); }).filter(Boolean);
+    var body=[txt].concat(heads).filter(Boolean).join('\n');
+    cureNetBusy=true;
+    var st=$('#dict-status');
+    if(st){ st.style.display=''; st.textContent='Sending\u2026'; }
+    Promise.resolve(window.__nmSend('dm', partner, 'Direct message', body)).then(function(res){
+      cureNetBusy=false;
+      if(res && res.ok){
+        if(st){ st.style.display=''; st.textContent='Sent to '+partner.charAt(0).toUpperCase()+partner.slice(1)+'.'; }
+        $$('#blocks textarea:not(.msgb-companion)').forEach(function(t){ t.value=''; try{ t.dispatchEvent(new Event('input',{bubbles:true})); }catch(err){} });
+      } else if(st){ st.style.display=''; st.textContent='Not sent \u2014 '+((res&&res.error)||'the door did not answer.'); }
+    }).catch(function(){ cureNetBusy=false; });
+  },350);
+}, true);
+
+/* ── B4/B5 · the stream: block messages through the module ── */
+function seatFeedAttr(){
+  /* the module's Viewer restores the scroll seat of the element it
+     takes as the feed: the conversation board (#conv) is this
+     surface's scroller (Leg A R1), so it carries data-feed. */
+  var conv=$('#conv'); if(conv && !conv.hasAttribute('data-feed')) conv.setAttribute('data-feed','');
+}
+var processing=false;
+function processStream(){
+  if(processing) return; processing=true;
+  try{ processStreamInner(); }catch(e){}
+  processing=false;
+}
+function processStreamInner(){
+  seatFeedAttr();
+  if(!window.SmartFeedBlock) return;
+  $$('#rp-live-conv .msg-block').forEach(function(blk){
+    if(blk.getAttribute('data-msgb')) return;
+    var p=blk.querySelector('p'); if(!p) return;
+    var parsed=parseBody(p.textContent||'');
+    if(!parsed) return;
+    blk.setAttribute('data-msgb','1'); blk.classList.add('msgb-block');
+    var stamp=blk.querySelector('.msg-stamp');
+    blk.innerHTML='';
+    if(stamp) blk.appendChild(stamp);
+    if(parsed.text){ var tp=document.createElement('p'); tp.textContent=parsed.text; blk.appendChild(tp); }
+    parsed.blocks.forEach(function(c){
+      var host=document.createElement('div'); host.className='msgb-host';
+      blk.appendChild(host);
+      try{ window.SmartFeedBlock.render(host, JSON.parse(JSON.stringify(c)), {feedHeight:480, owner:false}); }catch(e){}
+    });
+  });
+}
+function watchStream(){
+  var mount=$('#rp-live-conv'); if(!mount || mount.__msgbWatched) return;
+  mount.__msgbWatched=true;
+  /* immediate, synchronous processing (reentrancy-guarded in
+     processStream): the Leg A stream/module render race gives a
+     block message only a brief window standing as a .msg-block
+     before the mount is re-rendered, so a delayed pass misses it;
+     the immediate pass converts it in the same task the render
+     lands, and every later re-render is converted again. */
+  new MutationObserver(function(){ processStream(); }).observe(mount,{childList:true, subtree:true});
+}
+function boot(){
+  buildPicker(); wrapSend(); watchStream(); processStream(); seatFeedAttr();
+}
+document.addEventListener('DOMContentLoaded',boot);
+var bn=0, biv=setInterval(function(){ boot(); if(++bn>20) clearInterval(biv); },700);
+setInterval(function(){ wrapSend(); watchStream(); processStream(); seatFeedAttr(); },1500);
+boot();
+})();
+
+</script>
