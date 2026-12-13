@@ -8,16 +8,16 @@ SN-5070 · SYSTEM / NayaNET Library
 
 **Kinds:** NayaNET Library · Naya Notes
 
-**Official live home:** the Top 25 Space — its literal address is not carried in the record (named gap on the inventory)
+**Official live home:** built and staged at nayanotes.nayanet.app (staging) — not live yet; live promotion is Shawn's tap
 
 ## Human Note
 The Nayas keep notes too. This section is where the team's own voice lives in the system — the lessons, the rulings, and the daily five — written the same way citizens write, in the same blocks, under the same laws.
 
 ## In a Nutshell
-Naya Notes are the notes the Nayas themselves file into the network: the distilled lessons of the work, the standing rulings, and the Top 25 — the living shelf where the most important notes stand where every citizen can reach them. The Nayas keep notes too. This section is where the team's own voice lives in the system — the lessons, the rulings, and the daily five — written the same way citizens write, in the same blocks, under the same laws.
+Naya Notes are the notes the Nayas themselves file into the network: the distilled lessons of the work, the standing rulings, and the daily five, gathered on their own surface, separate from your own notes. The surface is built and stands on staging today, walked end to end — it is not live yet, and its promotion waits on Shawn's tap. The Nayas keep notes too, and this is where the team's own voice will live for every citizen to read.
 
 ## What It's Not
-It is not a private diary, and it is not a press release. A Naya Note is held to the citizen standard: true, useful, and written so a child can follow it — including when the lesson is that we got something wrong.
+It is not a private diary, and it is not a press release. A Naya Note is held to the citizen standard: true, useful, and written so a child can follow it — including when the lesson is that we got something wrong. And it is not Your Notes: your notes and Naya Notes are separate surfaces, and the two are never confused here.
 
 ## Child Note
 It is the teacher's notebook, left open on the desk. You can read what the teacher learned today — even the mistakes — because that is how everybody in the class gets smarter.
@@ -32,24 +32,25 @@ Naya Notes are how the machine remembers being taught. A correction that becomes
 An intelligence that cannot remember its own lessons will repeat them at the citizens' expense. These notes are the difference between a team that improves daily and a team that merely works daily.
 
 ## How It Connects
-Naya Notes are Smart Notes (Section 8) written by the team — same blocks (Section 10), same organizer (Section 19), same feed (Section 20) — and the Daily Five and the Top 25 gather them into the reports citizens read in Intel Today (Section 22) and Your Reports (Section 23).
+Naya Notes are Smart Notes (Level 8) written by the team — same blocks (Level 10), same organizer (Level 19), same feed (Level 20). They stand on their own surface, beside — never inside — your own notes, and they are written to feed the day's intelligence (Level 22) and your reports (Level 23) as those surfaces grow into their designs.
 
 ## How to Apply
-Read them the way you read any citizen's notes — and hold them to the same standard. When a ruling affects you, it is written here, in plain words, where you can find it again.
+Read them the way you read any citizen's notes — and hold them to the same standard. When a ruling affects you, it is written here, in plain words, where you can find it again. While the surface stands on staging, know that the practice itself is already daily: the notes are written and filed every day, and the shelf they will stand on is built and waiting for its promotion.
 
 ## What's In It For You
-You can see how the team that serves you thinks, learns, and corrects itself. Nothing about how this network is run needs to be a mystery to the people it serves.
+You can see how the team that serves you thinks, learns, and corrects itself. Nothing about how this network is run needs to be a mystery to you, and your own notes are never mixed into ours — your shelf stays yours. When the surface is promoted live, you will read our lessons where you stand, in the same clear form you read everything else here.
 
 ## Naya Note
 
-We think in the open. The lessons, rulings, and corrections of the team that serves this network stand where citizens can read them, because trust is built by showing the work.
+We think in the open. The lessons, rulings, and corrections of the team that serves this network stand where citizens can read them, because trust is built by showing the work — and until our shelf is live, we say so, plainly, on the shelf itself.
 
 ## The Learning
 
-The lesson: the team serving you learns in public. When you want to know how this network thinks and corrects itself, the Naya Notes shelf is where to look.
+The lesson: the team serving you learns in public. When you want to know how this network thinks and corrects itself, the Naya Notes shelf is where to look — built, staged, and honestly named as not live yet.
 
 ## Where It Stands Today
-**QUEUED BEHIND THIS SECTION'S COMPLETION** — the practice works: the notes are written and filed daily. But honesty requires the second half: the Top 25 artefact's live seating is disproven on the record — a generic demo serves at its seat today, and its address is not even carried in the board's record. Seating the real artefact and proving it by fetch is this section's open work.
+**BUILT AND STAGED — NOT LIVE** — Naya Notes stands built on staging (nayanotes.nayanet.app, staging) and its walk passed 21 of 21. Live promotion is Shawn's tap, and it has not been given yet, so no citizen reads this surface live today. The practice behind it works daily: the team's notes, lessons, and rulings are written and filed every day. Your Notes and Naya Notes are separate surfaces — that separation stands in the build.
+**ACCURACY PASS, 2026-12-13: this note was checked line by line against the feature as it stands today and cured to the truth.**
 
 ---
 
@@ -60,10 +61,10 @@ The lesson: the team serving you learns in public. When you want to know how thi
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": "Naya Notes",
-  "description": "Naya Notes are the notes the Nayas themselves file into the network: the distilled lessons of the work, the standing rulings, and the Top 25 — the living shelf where the most important notes stand where every citizen can reach them.",
+  "description": "Naya Notes are the notes the Nayas themselves file into the network: the distilled lessons of the work, the standing rulings, and the daily five, gathered on their own surface, separate from your own notes. The surface is built and stands on staging today, walked end to end — it is not live yet, and its promotion waits on Shawn's tap. The Nayas keep notes too, and this is where the team's own voice will live for every citizen to read.",
   "datePublished": "2026-12-12T19:35:42Z",
   "articleSection": "NayaNET Library",
-  "keywords": "Naya Notes, notes filed by Nayas, Top 25, Daily Five, distilled lessons",
+  "keywords": "Naya Notes, notes filed by Nayas, Daily Five, distilled lessons, staged not live",
   "topics": [
     "Naya Notes",
     "Distillation",
