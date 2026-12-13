@@ -14,7 +14,7 @@ SN-5072 · SYSTEM / NayaNET Library
 Everyone carries a story worth telling well. This section exists so a citizen's story is not trapped in their head or flattened into a post — it is given the book treatment: chapters, pictures, and a voice that can read it aloud.
 
 ## In a Nutshell
-Create a Story is how a citizen authors a book inside the network, the way the Wisdom Ladder itself is built: spreads of three boards — picture, word, and sound — chapter by chapter, each board able to carry its own button, its own audio, its own life.
+Create a Story is how a citizen authors a book inside the network, the way the Wisdom Ladder itself is built: spreads of three boards — picture, word, and sound — chapter by chapter, each board able to carry its own button, its own audio, its own life. Everyone carries a story worth telling well. This section exists so a citizen's story is not trapped in their head or flattened into a post — it is given the book treatment: chapters, pictures, and a voice that can read it aloud.
 
 ## What It's Not
 It is not a blog theme, and it is not a slideshow toy. A story here is a book: structured, navigable, listenable — built on the Queen's own template, the strongest frame the network owns.
