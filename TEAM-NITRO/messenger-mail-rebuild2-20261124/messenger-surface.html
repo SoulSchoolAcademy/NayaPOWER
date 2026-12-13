@@ -31145,3 +31145,870 @@ boot();
 })();
 
 </script>
+<style id="msg-c-css">
+/* ═══ MSG-C SEAM CSS — Leg C, voice · calls · reactions · replies ·
+   shared tabs ═══
+   Sizing/positioning only, over the constructions of record (Leg A
+   seam seats · the universal module · the audio block language).
+   Text stands at the 17px floor of the scale; white on obsidian;
+   colour is the deep palette of the parts of record. */
+/* the line steps aside while the recording seat stands */
+#msg-line.msgc-hidden{display:none!important}
+/* ── C-1 · the recording seat, in the composer's place ── */
+.msgc-recseat{display:none;align-items:center;gap:10px;min-height:50px;padding:4px 2px;box-sizing:border-box}
+.msgc-recseat.on{display:flex}
+.msgc-recviz{flex:1 1 auto;min-width:60px;height:44px}
+.msgc-rectime{display:inline-flex;align-items:center;flex:none}
+.msgc-recwords{flex:none;background:#0a0a0e;color:#fff;border:1.5px solid #07925f;border-radius:999px;
+  font-size:17px;padding:8px 12px;cursor:pointer;min-height:44px}
+.msgc-recwords[aria-pressed="true"]{background:#07925f}
+.msgc-recbtn{flex:none;width:44px;height:44px;border-radius:50%;cursor:pointer;color:#fff;font-size:19px;
+  background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.34),transparent 46%),#14141a}
+.msgc-recbtn:active{transform:scale(.95)}
+.msgc-recdiscard{border:1.5px solid #c62828;box-shadow:0 0 10px rgba(198,40,40,.45)}
+.msgc-recsend{border:1.5px solid #07925f;box-shadow:0 0 10px rgba(7,146,95,.45)}
+/* ── C-1 · the audio player inside the module's audio unit ── */
+.msg-block{position:relative}
+.msgc-audio{display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;padding:2px 0}
+.msgc-playbtn{flex:none;width:44px;height:44px;border-radius:50%;cursor:pointer;color:#fff;font-size:17px;
+  border:1.5px solid #07925f;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.34),transparent 46%),#0a0a0e;
+  box-shadow:0 0 10px rgba(7,146,95,.45)}
+.msgc-playbtn:active{transform:scale(.95)}
+.msgc-track{flex:1 1 auto;height:8px;border-radius:99px;background:#22252a;overflow:hidden}
+.msgc-fill{display:block;height:100%;width:0%;background:#07925f;border-radius:99px}
+.msgc-atime{display:inline-flex;align-items:center;flex:none}
+.msgc-anote{font-size:17px;color:#fff}
+.msgc-audio audio{display:none}
+/* ── C-2 · the call block's head ── */
+.msgc-callhead{display:flex;align-items:center;gap:10px;font-size:19px;color:#fff;margin:2px 0 6px}
+.msgc-calldur{display:inline-flex;align-items:center}
+.msgc-callblock{border-color:#3f51b5!important}
+/* ── C-3 · the long-press action row ── */
+.msgc-actions{position:fixed;z-index:400;display:none;gap:8px;padding:8px;border-radius:16px;
+  background:linear-gradient(145deg,#14141a,#050607);border:2px solid #8e24aa;box-shadow:0 24px 48px rgba(0,0,0,.75)}
+.msgc-actions.on{display:flex}
+.msgc-act{min-height:44px;padding:8px 16px;border-radius:999px;cursor:pointer;color:#fff;font-size:17px;
+  background:#0a0a0e;border:1.5px solid #3f51b5}
+.msgc-act:active{transform:scale(.97)}
+.msgc-act-off{opacity:.55;border-style:dashed}
+/* the love badge — one, on the block's own corner, silent */
+.msgc-lovebadge{position:absolute;top:-10px;right:-6px;z-index:5;display:inline-flex;align-items:center;gap:4px;
+  min-height:28px;padding:2px 9px;border-radius:999px;font-size:17px;color:#fff;
+  background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.34),transparent 46%),#8e24aa;
+  border:1.5px solid #c62828;box-shadow:0 6px 14px rgba(0,0,0,.6)}
+/* ── C-3 · reply quote strips (above the line + over the reply) ── */
+.msgc-quoteseat{display:none;align-items:center;gap:10px;padding:8px 4px;box-sizing:border-box}
+.msgc-quoteseat.on{display:flex}
+.msgc-quote-label{flex:none;font-size:17px;color:#d4a017}
+.msgc-quote-txt{flex:1 1 auto;font-size:17px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}
+.msgc-quote-x{flex:none;width:36px;height:36px;border-radius:50%;cursor:pointer;color:#fff;font-size:17px;
+  background:#0a0a0e;border:1.5px solid #c62828}
+.msgc-quote{display:flex;align-items:center;gap:8px;width:100%;box-sizing:border-box;text-align:left;cursor:pointer;
+  background:rgba(255,255,255,.05);border:0;border-left:3px solid #d4a017;border-radius:8px;
+  padding:6px 8px;margin:0 0 8px;font-size:17px;color:#fff}
+.msgc-quote .msgc-quote-txt{white-space:nowrap}
+.msgc-flash{outline:3px solid #d4a017!important;outline-offset:2px}
+/* ── C-4 · shared things on the card ── */
+.msgc-tabcount{display:inline-flex;align-items:center;margin-left:2px}
+.msgc-sharedlist{margin-top:10px;display:flex;flex-direction:column;gap:8px}
+.msgc-shareditem{display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;text-align:left;cursor:pointer;
+  min-height:44px;padding:8px 10px;border-radius:12px;color:#fff;font-size:17px;
+  background:linear-gradient(145deg,#14141a,#050607);border:1.5px solid #3f51b5}
+.msgc-shareditem:active{transform:scale(.99)}
+.msgc-sharedtitle{flex:1 1 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.msgc-sharedmeta{flex:none;font-size:17px;color:#fff;opacity:.85}
+
+</style>
+<script id="msg-c-seam">
+/* ═══ MSG-C SEAM — Leg C, voice · calls · reactions · replies ·
+   shared tabs (Messenger surface) ═══
+   Rides the Leg A seam (msg-a-seam) and the Leg B seam (msg-b-seam)
+   untouched. Organs of record used, nothing invented:
+   · Recording — the base build's own recorder machinery
+     (navigator.mediaDevices.getUserMedia + MediaRecorder, the same
+     construction the base's vnToggle / f7 recorder / in-frame
+     recorder all use) + the universal module's audio block
+     construction (SmartFeedBlock content object, media type audio),
+     sent through the Leg B payload (text + ⟦SFB1⟧ segment in the
+     body column of messenger_messages — the row's only capacity).
+   · Words layer — the base's dictation wiring's own recognizer
+     (window.SpeechRecognition || window.webkitSpeechRecognition),
+     run on the SENDER's side during recording, opt-in only.
+   · Calls — the addressed overlay of record (Leg A #msg-callwrap);
+     its session's real elapsed time becomes a call block in the
+     same payload. Live media transport is Smart Meet's (named
+     remainder — this seam never fakes a connection).
+   · LOVE — rides the target row's own ⟦SFB1⟧ envelope (meta.loves)
+     through a guarded REST PATCH of that row's body (the update
+     shape the card seam's accept() already uses on connections;
+     the token gate is Leg A's A3 gate, copied). If the row's
+     policies refuse the PATCH, the love falls back to a
+     marker row of the lover's own (an insert — the send capacity),
+     which this seam aggregates and hides in the stream. Plain-text
+     rows carry no payload segment: LOVE does not stand for them
+     (named remainder in MAKER-REPORT-C).
+   · Reply — the linkage rides the reply's own payload segment
+     (meta.reply, or replyMeta on the first staged block when the
+     reply carries blocks — Leg B's plainCopy keeps non-underscore
+     keys), so a reply is one row, sent by the send organ of record.
+   · Shared tabs — the card seam's tab seat (Leg A) gains contents
+     from the OPEN conversation's own rows, read through the same
+     guarded REST path Leg A uses; kinds are mechanical (media
+     type / section label / call meta), newest first; a listed
+     block opens through SmartFeedBlock.openViewer.
+   Save to Vault stands NOWHERE in this seam — by the coordinator's
+   ruling it is a named remainder (no real Vault write path exists
+   in the current organs; the base's vault saves are device-local).
+   ═══ CURE-C2 (checker FAIL 8/10, verdict item 4 — Reply) ═══
+   seam-c2.js = seam-c.js + ONE cure, delta-scoped: a meta-only
+   ⟦SFB1⟧ segment (blocks:[], meta present) on a plain row was not
+   consumed by any render path — Leg B's parseBody returns null for
+   empty blocks, and this seam applied the reply quote strip from
+   the store parse WITHOUT removing the segment from the plain
+   row's visible <p>, so the raw segment stood as message text.
+   consumeMetaOnlySegment() below consumes such a segment exactly
+   like a block segment: stripped from the visible text, its meta
+   applied by the existing paths (reply quote strip · love badge ·
+   love-marker hiding). It runs on every .msg-block in
+   #rp-live-conv — the ONE stream render path both seats (mine and
+   them) render through — as a DOM-only pre-pass before the store
+   mapping check (so hygiene never waits on the mapping) and again
+   per mapped row. A segment that is the row's ONLY content leaves
+   no empty <p>: the paragraph is removed and the block renders as
+   its applied form (stamp + quote strip / badge), never raw text,
+   never an empty hole. Block segments (blocks.length > 0) are
+   untouched — they remain Leg B's consumption path. */
+(function(){
+'use strict';
+function $(s,r){ return (r||document).querySelector(s); }
+function $$(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); }
+function esc(t){ var d=document.createElement('div'); d.textContent=String(t==null?'':t); return d.innerHTML; }
+function me(){ try{ return String(window.__eliteMe||'').toLowerCase(); }catch(e){ return ''; } }
+function partner(){ try{ return window.__msgPartner?String(window.__msgPartner).toLowerCase():''; }catch(e){ return ''; } }
+function tiles(txt){ return window.__msgTiles ? window.__msgTiles(txt) : esc(txt); }
+function nameOf(a){ a=String(a||''); return a ? a.charAt(0).toUpperCase()+a.slice(1) : 'Someone'; }
+function status(msg){ var s=$('#dict-status'); if(s){ s.style.display=''; s.textContent=msg; } }
+var MARK_O='\u27e6SFB1\u27e7', MARK_C='\u27e6/SFB1\u27e7';
+var WDAYC=['#8e24aa','#c2410c','#d4a017','#0f52ba','#07925f','#c62828','#3f51b5'];
+function nowStamp(){
+  var d=new Date();
+  var iso=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);
+  var h=d.getHours()%12; if(h===0) h=12;
+  return { dayName:d.toLocaleDateString('en-US',{weekday:'long'}), dateISO:iso,
+    time:h+':'+('0'+d.getMinutes()).slice(-2)+' '+(d.getHours()>=12?'PM':'AM'), dayColor:WDAYC[d.getDay()] };
+}
+function mmss(sec){ sec=Math.max(0,Math.round(sec||0)); return Math.floor(sec/60)+':'+('0'+(sec%60)).slice(-2); }
+
+/* ── the guarded REST path (Leg A A3 gate, copied) + PATCH ── */
+function tokFreshC(t){
+  if(!t) return false;
+  try{
+    var s=String(t).split('.')[1].replace(/-/g,'+').replace(/_/g,'/');
+    while(s.length%4) s+='=';
+    var p=JSON.parse(atob(s));
+    return !p.exp || (p.exp*1000 > Date.now()+5000);
+  }catch(e){ return false; }
+}
+function tokNowC(){ try{ return window.__eliteAuthToken?window.__eliteAuthToken():null; }catch(e){ return null; } }
+function freshTokC(tries){
+  var tok=tokNowC();
+  if(!tok || tokFreshC(tok) || tries>=20) return Promise.resolve(tok);
+  return new Promise(function(res){ setTimeout(res,500); }).then(function(){ return freshTokC(tries+1); });
+}
+function sbReq(method, path, body){
+  var SB=window.__eliteSB||{url:'https://dahisasgpfvziswqvmvm.supabase.co',anon:''};
+  function fire(tok){
+    var opts={cache:'no-store',headers:{apikey:SB.anon,Authorization:'Bearer '+(tok||SB.anon)}};
+    if(method!=='GET'){ opts.method=method; opts.headers['Content-Type']='application/json'; opts.headers.Prefer='return=representation'; opts.body=JSON.stringify(body||{}); }
+    return fetch(SB.url+'/rest/v1/'+path,opts).then(function(r){
+      if(r.status===401) throw {msg401:true};
+      if(!r.ok) throw new Error(method+' '+r.status);
+      return r.status===204 ? [] : r.json().catch(function(){ return []; });
+    });
+  }
+  function attempt(retried){
+    return freshTokC(0).then(function(tok){
+      return fire(tok).catch(function(e){
+        if(e && e.msg401 && !retried) return new Promise(function(res){ setTimeout(res,1200); }).then(function(){ return attempt(true); });
+        throw e;
+      });
+    });
+  }
+  return attempt(false);
+}
+function sbGet(path){ return sbReq('GET', path); }
+function sbPatchMsg(id, newBody){ return sbReq('PATCH', 'messenger_messages?id=eq.'+encodeURIComponent(id), {body:newBody}); }
+
+/* ── payload parse (Leg B shape, extended: meta + empty blocks) ── */
+function parseSeg(body){
+  var s=String(body||'');
+  var i=s.indexOf(MARK_O), j=s.indexOf(MARK_C);
+  if(i<0 || j<i) return null;
+  try{
+    var payload=JSON.parse(s.slice(i+MARK_O.length, j));
+    if(!payload || typeof payload!=='object') return null;
+    return { text:s.slice(0,i).replace(/\n+$/,''), payload:payload,
+      blocks:Array.isArray(payload.blocks)?payload.blocks:[], meta:payload.meta||null, rawSeg:s.slice(i, j+MARK_C.length) };
+  }catch(e){ return null; }
+}
+window.__msgParseMetaBody=parseSeg;
+function segString(payload){ return MARK_O+JSON.stringify(payload)+MARK_C; }
+/* ── CURE-C2 · consume a meta-only segment in the plain-row path ──
+   A segment is meta-only when its payload carries meta and NO
+   blocks. Such a segment is machinery, never message text: the
+   paragraph that carries it is rewritten to the segment's own
+   plain text (the text before the segment), or removed when that
+   text is empty. Returns true when a segment was consumed. */
+function consumeMetaOnlySegment(blk, parsedHint){
+  if(!blk) return false;
+  var consumed=false;
+  var ps=$$('p', blk);
+  for(var i=0;i<ps.length;i++){
+    var p=ps[i];
+    if(p.closest && p.closest('.msgc-quote')) continue;
+    var txt=p.textContent||'';
+    if(txt.indexOf(MARK_O)<0) continue;
+    var own=parseSeg(txt);
+    if(!own || own.blocks.length || !own.meta) continue;
+    var clean=own.text||'';
+    if(clean){ p.textContent=clean; } else { p.remove(); }
+    consumed=true;
+  }
+  return consumed;
+}
+window.__msgConsumeMetaOnlySegment=consumeMetaOnlySegment;
+
+/* ═══ C-1 · VOICE NOTE — the recording seat ═══ */
+var rec=null; /* {mr, stream, chunks, startedAt, timerIv, analyser, raf, sr, words, wordsOn, discard} */
+function fieldIsEmpty(){
+  var parts=[];
+  $$('#blocks textarea:not(.msgb-companion), #msg-staged textarea:not(.msgb-companion)').forEach(function(t){ if(t.value && t.value.trim()) parts.push(t.value.trim()); });
+  $$('#blocks [contenteditable]').forEach(function(b){ var t=String(b.innerText||b.textContent||'').trim(); if(t) parts.push(t); });
+  return !parts.length;
+}
+function buildRecSeat(){
+  if($('#msgc-recseat')) return;
+  var comp=$('#composer'); if(!comp) return;
+  var seat=document.createElement('div'); seat.id='msgc-recseat'; seat.className='msgc-recseat'; seat.setAttribute('role','group'); seat.setAttribute('aria-label','Recording a voice note');
+  seat.innerHTML='<canvas class="msgc-recviz" width="300" height="44" aria-hidden="true"></canvas>'
+    +'<span class="msgc-rectime" id="msgc-rectime" aria-label="Recording time"></span>'
+    +'<button type="button" class="msgc-recwords" id="msgc-recwords" aria-pressed="false">Words off</button>'
+    +'<button type="button" class="msgc-recbtn msgc-recdiscard" id="msgc-recdiscard" aria-label="Discard the recording">\u2715</button>'
+    +'<button type="button" class="msgc-recbtn msgc-recsend" id="msgc-recsend" aria-label="Send the voice note">\u2713</button>';
+  var line=$('#msg-line');
+  if(line) comp.insertBefore(seat, line); else comp.appendChild(seat);
+  $('#msgc-rectime').innerHTML=tiles('0:00');
+  $('#msgc-recdiscard').addEventListener('click',function(){ stopRecording(true); });
+  $('#msgc-recsend').addEventListener('click',function(){ stopRecording(false); });
+  $('#msgc-recwords').addEventListener('click',function(){
+    if(!rec) return;
+    var btn=this;
+    if(rec.wordsOn){ stopWords(); rec.wordsOn=false; btn.setAttribute('aria-pressed','false'); btn.textContent='Words off'; }
+    else{
+      if(!startWords()){ btn.textContent='Words are not available in this browser'; return; }
+      rec.wordsOn=true; btn.setAttribute('aria-pressed','true'); btn.textContent='Words on';
+    }
+  });
+}
+function startWords(){
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR || !rec) return false;
+  try{
+    var r=new SR(); r.lang=(window.__mailLangBCP47?window.__mailLangBCP47():'en-US'); r.interimResults=true; r.continuous=true;
+    r.onresult=function(ev){
+      var fin='';
+      for(var i=ev.resultIndex;i<ev.results.length;i++){ if(ev.results[i].isFinal) fin+=ev.results[i][0].transcript; }
+      if(fin && rec) rec.words=(rec.words+' '+fin).trim();
+    };
+    r.onend=function(){ if(rec && rec.wordsOn && rec.sr===r){ try{ r.start(); }catch(e){} } };
+    r.onerror=function(){};
+    rec.sr=r; r.start(); return true;
+  }catch(e){ return false; }
+}
+function stopWords(){ if(rec && rec.sr){ var r=rec.sr; rec.sr=null; try{ r.onend=null; r.stop(); }catch(e){} } }
+function drawViz(){
+  if(!rec) return;
+  var cv=$('.msgc-recviz'); if(!cv) return;
+  var g=cv.getContext('2d'); if(!g) return;
+  var W=cv.width, H=cv.height;
+  g.clearRect(0,0,W,H);
+  var bars=28, bw=W/bars;
+  var data=null;
+  if(rec.analyser){ data=new Uint8Array(rec.analyser.frequencyBinCount); rec.analyser.getByteFrequencyData(data); }
+  var t=Date.now()/280;
+  for(var i=0;i<bars;i++){
+    var v;
+    if(data) v=data[Math.floor(i*data.length/bars)]/255;
+    else v=0.25+0.2*Math.abs(Math.sin(t+i*0.7));
+    var h=Math.max(3, v*(H-6));
+    g.fillStyle='#07925f';
+    g.fillRect(i*bw+1, (H-h)/2, bw-2, h);
+  }
+  rec.raf=requestAnimationFrame(drawViz);
+}
+function openRecSeat(){
+  var seat=$('#msgc-recseat'); if(seat) seat.classList.add('on');
+  var line=$('#msg-line'); if(line) line.classList.add('msgc-hidden');
+  var comp=$('#composer'); if(comp) comp.classList.add('msgc-recording');
+}
+function closeRecSeat(){
+  var seat=$('#msgc-recseat'); if(seat) seat.classList.remove('on');
+  var line=$('#msg-line'); if(line) line.classList.remove('msgc-hidden');
+  var comp=$('#composer'); if(comp) comp.classList.remove('msgc-recording');
+}
+function startRecording(){
+  if(rec) return;
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder){
+    status('Recording is not available in this browser.'); return;
+  }
+  buildRecSeat();
+  /* the seat stands on the tap itself — it does not wait for the
+     microphone door (a slow getUserMedia must not leave the tap
+     looking dead); a refused door closes the seat with its note. */
+  openRecSeat();
+  navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+    var mr; try{ mr=new MediaRecorder(stream); }catch(e){ stream.getTracks().forEach(function(t){ t.stop(); }); status('Recording could not start in this browser.'); return; }
+    rec={ mr:mr, stream:stream, chunks:[], startedAt:Date.now(), words:'', wordsOn:false, sr:null, discard:false, analyser:null, raf:0, timerIv:0 };
+    mr.ondataavailable=function(e){ if(e.data && e.data.size && rec) rec.chunks.push(e.data); };
+    mr.onstop=onRecStop;
+    try{
+      var AC=window.AudioContext||window.webkitAudioContext;
+      if(AC){ var ac=new AC(); var src=ac.createMediaStreamSource(stream); rec.analyser=ac.createAnalyser(); rec.analyser.fftSize=64; src.connect(rec.analyser); rec.ac=ac; }
+    }catch(e){}
+    mr.start();
+    drawViz();
+    rec.timerIv=setInterval(function(){
+      var el=$('#msgc-rectime'); if(el && rec) el.innerHTML=tiles(mmss((Date.now()-rec.startedAt)/1000));
+    },250);
+  }).catch(function(){ closeRecSeat(); status('The microphone could not be reached.'); });
+}
+function stopRecording(discard){
+  if(!rec) { closeRecSeat(); return; }
+  rec.discard=!!discard;
+  stopWords();
+  try{ rec.mr.stop(); }catch(e){ cleanupRec(); closeRecSeat(); }
+}
+function cleanupRec(){
+  if(!rec) return;
+  if(rec.timerIv) clearInterval(rec.timerIv);
+  if(rec.raf) cancelAnimationFrame(rec.raf);
+  if(rec.stream) rec.stream.getTracks().forEach(function(t){ try{ t.stop(); }catch(e){} });
+  if(rec.ac){ try{ rec.ac.close(); }catch(e){} }
+  rec=null;
+}
+function onRecStop(){
+  var r=rec; if(!r) return;
+  var durSec=Math.max(1, Math.round((Date.now()-r.startedAt)/1000));
+  var words=r.words||'';
+  var blob=new Blob(r.chunks, {type:(r.mr && r.mr.mimeType)||'audio/webm'});
+  cleanupRec(); closeRecSeat();
+  if(r.discard || !blob.size) return;
+  var p=partner(); if(!p){ status('Pick a conversation first \u2014 from Messages, or a person on the rail.'); return; }
+  var rd=new FileReader();
+  rd.onload=function(){ sendVoiceNote(String(rd.result||''), blob, durSec, words); };
+  rd.onerror=function(){ sendVoiceNote('', blob, durSec, words); };
+  rd.readAsDataURL(blob);
+}
+var VOICE_CARRY_MAX=1500000; /* data-URL chars the body column is asked to carry (see report) */
+function sendVoiceNote(dataUrl, blob, durSec, words){
+  var carried=!!dataUrl && dataUrl.length<=VOICE_CARRY_MAX;
+  var content={ form:'message', id:'msgc-'+Date.now()+'-'+Math.floor(Math.random()*1e6), owner:true,
+    datetime:nowStamp(), headline:'Voice note', subheadline:null,
+    media:{type:'audio', src: carried?dataUrl:'Voice note'},
+    sections: words?[{label:'Words', color:'#07925f', paragraphs:[words]}]:[],
+    ratings:null, signature:null,
+    voiceMeta:{ durationSec:durSec, mime:blob.type||'audio/webm', bytes:blob.size, carried:carried } };
+  var stagedArr=window.__msgStagedBlocks;
+  var sendFn=window.__msgcInnerSend||window.__nmSend;
+  if(!stagedArr || !sendFn){ status('The send door is not standing yet.'); return; }
+  var recWrap={content:content, wrap:document.createElement('div')};
+  stagedArr.push(recWrap);
+  status('Sending\u2026');
+  Promise.resolve(sendFn('dm', partner(), 'Direct message', 'Voice note')).then(function(res){
+    var i=stagedArr.indexOf(recWrap); if(i>=0) stagedArr.splice(i,1);
+    if(res && res.ok){
+      status(carried ? 'Voice note sent.' : 'Voice note sent \u2014 its words and its length stand in the conversation; the sound itself was too large for the message row to carry.');
+      setTimeout(function(){ if(window.__msgOpenConversation && partner()) window.__msgOpenConversation(partner()); },1200);
+    } else status('Not sent \u2014 '+((res&&res.error)||'the door did not answer.'));
+  }).catch(function(){ var i=stagedArr.indexOf(recWrap); if(i>=0) stagedArr.splice(i,1); status('Not sent \u2014 the door did not answer.'); });
+}
+/* the mic, with the field EMPTY, starts the recording seat — capture
+   phase, ahead of the base's dictation binding on the same button
+   (the words layer is the seat's own opt-in toggle, not this tap). */
+document.addEventListener('click',function(e){
+  var b=e.target&&e.target.closest?e.target.closest('#btn-mic'):null; if(!b) return;
+  if(rec || !fieldIsEmpty()) return;
+  e.preventDefault(); e.stopPropagation(); if(e.stopImmediatePropagation) e.stopImmediatePropagation();
+  startRecording();
+}, true);
+
+/* ═══ C-2 · CALLS — the overlay session becomes a call block ═══ */
+var callSess=null; /* {startedAt, kind, partner} */
+function callOverlayState(){
+  var w=$('#msg-callwrap'); if(!w) return;
+  var on=w.classList.contains('on');
+  if(on && !callSess){
+    var kd=$('#msg-callkind');
+    callSess={ startedAt:Date.now(), kind:(kd&&/video/i.test(kd.textContent||''))?'video':'voice', partner:partner() };
+  } else if(!on && callSess){
+    var s=callSess; callSess=null;
+    endCallSession(s);
+  }
+}
+function endCallSession(s){
+  var elapsed=Date.now()-s.startedAt;
+  var durSec=Math.round(elapsed/1000);
+  var to=s.partner||partner(); if(!to) return;
+  var answered=elapsed>=2000;
+  var content={ form:'message', id:'msgc-call-'+Date.now()+'-'+Math.floor(Math.random()*1e6), owner:true,
+    datetime:nowStamp(), headline:(s.kind==='video'?'Video call':'Voice call'), subheadline:null,
+    media:{type:'audio', src:'call'},
+    sections:[{label:'Call', color:'#3f51b5', paragraphs:[ answered ? ('Call with '+nameOf(to)+' \u00b7 '+mmss(durSec)) : ('Call to '+nameOf(to)+' \u00b7 no answer') ]}],
+    ratings:null, signature:null,
+    callMeta:{ kind:s.kind, durSec:answered?durSec:0, outcome:answered?'ended':'unanswered', partner:to } };
+  var stagedArr=window.__msgStagedBlocks;
+  var sendFn=window.__msgcInnerSend||window.__nmSend;
+  if(!stagedArr || !sendFn){ status('The call seat closed, but the send door is not standing yet \u2014 the call block was not written.'); return; }
+  var recWrap={content:content, wrap:document.createElement('div')};
+  stagedArr.push(recWrap);
+  Promise.resolve(sendFn('dm', to, 'Direct message', content.headline)).then(function(res){
+    var i=stagedArr.indexOf(recWrap); if(i>=0) stagedArr.splice(i,1);
+    if(res && res.ok){ invalidateRows(); setTimeout(function(){ if(window.__msgOpenConversation && partner()) window.__msgOpenConversation(partner()); },1200); }
+    else status('The call block could not be written just now.');
+  }).catch(function(){ var i=stagedArr.indexOf(recWrap); if(i>=0) stagedArr.splice(i,1); status('The call block could not be written just now.'); });
+}
+setInterval(callOverlayState, 500);
+
+/* ═══ stream data — the thread's own rows, for mapping + tabs ═══ */
+var threadRows=[], rowsPartner='';
+function refreshRows(force){
+  var p=partner(), m=me();
+  if(!p || !m) return Promise.resolve();
+  if(!force && rowsPartner===p && threadRows.length) return Promise.resolve();
+  return sbGet('messenger_messages?select=id,from_alias,to_alias,body,sent_at,read_at&or=(and(from_alias.eq.'+m+',to_alias.eq.'+p+'),and(from_alias.eq.'+p+',to_alias.eq.'+m+'))&order=sent_at.asc&limit=300')
+    .then(function(rows){ threadRows=rows||[]; rowsPartner=p; processStreamC(); })
+    .catch(function(){});
+}
+function invalidateRows(){ rowsPartner=''; threadRows=[]; }
+
+/* ═══ C-3 · LONG-PRESS ACTIONS — LOVE · Reply ═══ */
+var pendingReply=null; /* {id, quote, from} */
+function regularBlocks(){
+  return $$('#rp-live-conv .msg-block').filter(function(b){
+    return !b.closest('.msg-daydiv') && !b.closest('.msg-sysline') && !b.closest('.msg-empty');
+  });
+}
+function rowForBlock(blk){
+  var blocks=regularBlocks();
+  var idx=blocks.indexOf(blk); if(idx<0) return null;
+  var rows=threadRows.filter(function(r){ return !/^(You started a call|The call ended)/.test(String(r.body||'')); });
+  if(rows.length!==blocks.length) return null;
+  return rows[idx]||null;
+}
+function quoteOf(row, parsed){
+  if(parsed && parsed.blocks.length){
+    var b=parsed.blocks[0];
+    if(b.headline) return String(b.headline);
+    if(b.sections && b.sections[0] && b.sections[0].paragraphs && b.sections[0].paragraphs[0]) return String(b.sections[0].paragraphs[0]).split('\n')[0].slice(0,90);
+  }
+  var t=parsed?parsed.text:String(row.body||'');
+  return String(t).split('\n')[0].slice(0,90);
+}
+var actionBlk=null;
+function buildActionRow(){
+  if($('#msgc-actions')) return;
+  var row=document.createElement('div'); row.id='msgc-actions'; row.className='msgc-actions'; row.setAttribute('role','menu'); row.setAttribute('aria-label','Message actions');
+  row.innerHTML='<button type="button" class="msgc-act" id="msgc-act-love" role="menuitem">\u2764 Love</button>'
+    +'<button type="button" class="msgc-act" id="msgc-act-reply" role="menuitem">Reply</button>';
+  document.body.appendChild(row);
+  $('#msgc-act-love').addEventListener('click',function(){ var b=actionBlk; hideActions(); if(b) toggleLove(b); });
+  $('#msgc-act-reply').addEventListener('click',function(){ var b=actionBlk; hideActions(); if(b) seatReply(b); });
+  document.addEventListener('click',function(e){
+    if(row.classList.contains('on') && !row.contains(e.target)) hideActions();
+  }, true);
+}
+function showActions(blk){
+  buildActionRow();
+  actionBlk=blk;
+  var rowEl=rowForBlock(blk), parsed=rowEl?parseSeg(rowEl.body):null;
+  var loveBtn=$('#msgc-act-love');
+  if(loveBtn){
+    var canLove=!!(parsed && parsed.blocks.length);
+    loveBtn.classList.toggle('msgc-act-off', !canLove);
+    loveBtn.setAttribute('aria-disabled', canLove?'false':'true');
+    loveBtn.title=canLove?'Love this message':'Love rides block messages on this surface';
+  }
+  var r=blk.getBoundingClientRect();
+  var row=$('#msgc-actions');
+  row.classList.add('on');
+  row.style.left=Math.max(8, Math.min(window.innerWidth-190, r.left))+'px';
+  row.style.top=Math.max(8, r.top-row.offsetHeight-10)+'px';
+}
+function hideActions(){ var row=$('#msgc-actions'); if(row) row.classList.remove('on'); actionBlk=null; }
+function lovesOf(parsed){
+  var lv=parsed && parsed.meta && parsed.meta.loves;
+  if(!lv || typeof lv!=='object') return {count:0, by:[]};
+  return { count:typeof lv.count==='number'?lv.count:(Array.isArray(lv.by)?lv.by.length:0), by:Array.isArray(lv.by)?lv.by.slice():[] };
+}
+function markerLoves(){
+  /* love-marker rows (the PATCH-refused fallback): segment-only rows
+     whose meta carries loveFor — aggregated, never rendered. */
+  var map={};
+  threadRows.forEach(function(r){
+    var ps=parseSeg(r.body);
+    if(ps && ps.meta && ps.meta.loveFor && !ps.blocks.length && !ps.text){
+      var k=String(ps.meta.loveFor);
+      map[k]=map[k]||{count:0, by:[]};
+      var by=String(r.from_alias||'').toLowerCase();
+      if(map[k].by.indexOf(by)<0){ map[k].by.push(by); map[k].count++; }
+    }
+  });
+  return map;
+}
+function toggleLove(blk){
+  var row=rowForBlock(blk); if(!row) { status('That message could not be read just now.'); return; }
+  var parsed=parseSeg(row.body);
+  if(!parsed || !parsed.blocks.length){ status('Love rides block messages on this surface \u2014 a plain-text row has no payload seat for it yet.'); return; }
+  var m=me(); if(!m) return;
+  var lv=lovesOf(parsed);
+  var mine=lv.by.indexOf(m)>=0;
+  if(mine){ lv.by=lv.by.filter(function(a){ return a!==m; }); } else { lv.by.push(m); }
+  lv.count=lv.by.length;
+  var payload=parsed.payload; payload.meta=payload.meta||{}; payload.meta.loves=lv;
+  var newBody=(parsed.text?parsed.text+'\n':'')+segString(payload);
+  sbPatchMsg(row.id, newBody).then(function(out){
+    if(!out || !out.length) throw new Error('no row returned');
+    row.body=newBody;
+    processStreamC();
+    status(mine?'Love removed.':'Loved \u2014 quietly, on the message itself.');
+  }).catch(function(){
+    /* the row's policies refused the update: the love rides a
+       marker row of my own instead (an insert — the send capacity
+       of record), aggregated by this seam and hidden in the stream. */
+    if(mine){ status('Love could not be saved just now.'); return; }
+    var marker=segString({v:1, blocks:[], meta:{loveFor:String(row.id), at:new Date().toISOString()}});
+    var sendFn=window.__nmSend;
+    if(!sendFn){ status('Love could not be saved just now.'); return; }
+    Promise.resolve(sendFn('dm', partner(), 'Direct message', marker)).then(function(res){
+      if(res && res.ok){ invalidateRows(); refreshRows(); status('Loved \u2014 quietly, on the message itself.'); }
+      else status('Love could not be saved just now.');
+    }).catch(function(){ status('Love could not be saved just now.'); });
+  });
+}
+function seatReply(blk){
+  var row=rowForBlock(blk); if(!row) { status('That message could not be read just now.'); return; }
+  var parsed=parseSeg(row.body);
+  pendingReply={ id:String(row.id), quote:quoteOf(row, parsed), from:String(row.from_alias||'').toLowerCase() };
+  buildQuoteSeat();
+  var seat=$('#msgc-quoteseat'); if(!seat) return;
+  seat.querySelector('.msgc-quote-txt').textContent=pendingReply.quote;
+  seat.classList.add('on');
+  var ta=$('#blocks textarea'); if(ta){ try{ ta.focus(); }catch(e){} }
+}
+function buildQuoteSeat(){
+  if($('#msgc-quoteseat')) return;
+  var comp=$('#composer'); if(!comp) return;
+  var seat=document.createElement('div'); seat.id='msgc-quoteseat'; seat.className='msgc-quoteseat';
+  seat.innerHTML='<span class="msgc-quote-label">Replying to</span><span class="msgc-quote-txt"></span>'
+    +'<button type="button" class="msgc-quote-x" aria-label="Cancel the reply">\u2715</button>';
+  var staged=$('#msg-staged');
+  if(staged && staged.parentNode===comp) comp.insertBefore(seat, staged);
+  else { var line=$('#msg-line'); if(line) comp.insertBefore(seat, line); else comp.appendChild(seat); }
+  seat.querySelector('.msgc-quote-x').addEventListener('click',function(){ clearReply(); });
+}
+function clearReply(){
+  pendingReply=null;
+  var seat=$('#msgc-quoteseat'); if(seat) seat.classList.remove('on');
+}
+/* the reply linkage rides the reply's own payload: with staged
+   blocks it seats as replyMeta on the first block (Leg B's
+   plainCopy keeps it); without, as a meta segment this seam reads
+   back and renders — Leg B's parser passes it by untouched. */
+function wrapSendC(){
+  var cur=window.__nmSend;
+  if(!cur || cur.__msgcWrapped || !cur.__msgbWrapped) return;
+  window.__msgcInnerSend=cur;
+  var wrapped=function(kind, to, subject, body, from){
+    if(kind!=='dm' || !pendingReply) return cur.apply(this, arguments);
+    var reply=pendingReply;
+    var stagedArr=window.__msgStagedBlocks||[];
+    if(stagedArr.length && stagedArr[0].content){
+      stagedArr[0].content.replyMeta={ id:reply.id, quote:reply.quote, from:reply.from };
+      clearReply();
+      return cur.apply(this, arguments);
+    }
+    var newBody=String(body||'')+'\n'+segString({v:1, blocks:[], meta:{reply:{id:reply.id, quote:reply.quote, from:reply.from}}});
+    clearReply();
+    return cur.call(this, kind, to, subject, newBody, from);
+  };
+  wrapped.__msgcWrapped=true;
+  window.__nmSend=wrapped;
+}
+/* long press (held pointer) + right-click open the action row */
+var lpTimer=0, lpBlk=null;
+document.addEventListener('pointerdown',function(e){
+  var blk=e.target&&e.target.closest?e.target.closest('#rp-live-conv .msg-block'):null;
+  if(!blk || blk.closest('.msg-daydiv') || blk.closest('.msg-sysline')) return;
+  lpBlk=blk;
+  clearTimeout(lpTimer);
+  lpTimer=setTimeout(function(){
+    if(!lpBlk) return;
+    /* the row stands on the press itself (the cached mapping seats
+       it); a forced re-read follows in the background so the LOVE
+       seat's state is fresh when the tap lands. */
+    showActions(lpBlk);
+    refreshRows(true).then(function(){ if(actionBlk) showActions(actionBlk); }).catch(function(){});
+  },600);
+}, true);
+['pointerup','pointercancel','pointermove'].forEach(function(ev){
+  document.addEventListener(ev,function(){ clearTimeout(lpTimer); lpBlk=null; }, true);
+});
+document.addEventListener('contextmenu',function(e){
+  var blk=e.target&&e.target.closest?e.target.closest('#rp-live-conv .msg-block'):null;
+  if(!blk || blk.closest('.msg-daydiv') || blk.closest('.msg-sysline')) return;
+  e.preventDefault();
+  showActions(blk);
+  refreshRows(true).then(function(){ if(actionBlk===blk) showActions(blk); }).catch(function(){});
+}, true);
+
+/* ═══ stream rendering — quotes · love badges · audio · calls ═══ */
+var processingC=false;
+function processStreamC(){
+  if(processingC) return; processingC=true;
+  try{ processStreamCInner(); }catch(e){}
+  processingC=false;
+}
+function replyOf(parsed){
+  if(!parsed) return null;
+  if(parsed.meta && parsed.meta.reply) return parsed.meta.reply;
+  if(parsed.blocks.length && parsed.blocks[0].replyMeta) return parsed.blocks[0].replyMeta;
+  return null;
+}
+function processStreamCInner(){
+  var blocks=regularBlocks(); if(!blocks.length) return;
+  /* CURE-C2 pre-pass: segment hygiene is DOM-only and runs BEFORE
+     the store-mapping check below, so a meta-only segment never
+     stands as visible text even while the mapping is re-reading.
+     Both seats render through this same path (.msg-row.mine and
+     .msg-row.them are both .msg-block under #rp-live-conv). */
+  blocks.forEach(function(b){ consumeMetaOnlySegment(b, null); });
+  var rows=threadRows.filter(function(r){ return !/^(You started a call|The call ended)/.test(String(r.body||'')); });
+  if(rows.length!==blocks.length){ refreshRows(true); return; }
+  var markers=markerLoves();
+  blocks.forEach(function(blk, idx){
+    var row=rows[idx]; if(!row) return;
+    blk.setAttribute('data-msgc-id', String(row.id));
+    var parsed=parseSeg(row.body);
+    /* marker rows stand hidden — they are reaction capacity, not messages */
+    if(parsed && !parsed.blocks.length && !parsed.text && parsed.meta && parsed.meta.loveFor){
+      var wrapRow=blk.closest('.msg-row'); if(wrapRow) wrapRow.style.display='none';
+      return;
+    }
+    /* CURE-C2: the mapped row's meta-only segment is consumed here
+       too (idempotent with the pre-pass) — stripped from the visible
+       text BEFORE the reply strip below renders from its meta, so
+       the reply stands as text + quote strip only; a segment-only
+       row loses its empty paragraph and stands as stamp + strip. */
+    if(parsed && !parsed.blocks.length && parsed.meta) consumeMetaOnlySegment(blk, parsed);
+    /* reply quote strip */
+    var reply=replyOf(parsed);
+    var strip=blk.querySelector('.msgc-quote');
+    if(reply && !strip){
+      strip=document.createElement('button'); strip.type='button'; strip.className='msgc-quote';
+      strip.innerHTML='<span class="msgc-quote-label">Replying to '+esc(nameOf(reply.from))+'</span><span class="msgc-quote-txt">'+esc(reply.quote||'')+'</span>';
+      strip.setAttribute('data-msgc-target', String(reply.id));
+      strip.addEventListener('click',function(){
+        var target=blk.ownerDocument.querySelector('[data-msgc-id="'+String(reply.id)+'"]');
+        if(target){ target.scrollIntoView({block:'center'}); target.classList.add('msgc-flash'); setTimeout(function(){ target.classList.remove('msgc-flash'); },1600); }
+      });
+      blk.insertBefore(strip, blk.firstChild);
+    }
+    /* love badge — payload loves + marker loves, one seat */
+    var lv=parsed?lovesOf(parsed):{count:0, by:[]};
+    var mk=markers[String(row.id)];
+    if(mk){ mk.by.forEach(function(a){ if(lv.by.indexOf(a)<0) lv.by.push(a); }); lv.count=lv.by.length; }
+    var badge=blk.querySelector('.msgc-lovebadge');
+    if(lv.count>0){
+      if(!badge){ badge=document.createElement('span'); badge.className='msgc-lovebadge'; blk.appendChild(badge); }
+      badge.innerHTML='\u2764'+(lv.count>1?' '+tiles(lv.count):'');
+      badge.setAttribute('aria-label', lv.count===1?'Loved once':('Loved '+lv.count+' times'));
+    } else if(badge){ badge.remove(); }
+    /* block-level enhancements (audio player · call state) */
+    if(parsed && parsed.blocks.length){
+      parsed.blocks.forEach(function(c){ enhanceBlock(blk, c); });
+    }
+  });
+}
+function enhanceBlock(blk, c){
+  if(!c || typeof c!=='object') return;
+  /* call state */
+  if(c.callMeta && !blk.querySelector('.msgc-callhead')){
+    var head=document.createElement('div'); head.className='msgc-callhead';
+    head.innerHTML='<span>'+esc(c.headline||'Call')+'</span>'
+      +(c.callMeta.outcome==='unanswered'
+        ? '<span class="msgc-calldur">No answer</span>'
+        : '<span class="msgc-calldur">'+tiles(mmss(c.callMeta.durSec))+'</span>');
+    blk.classList.add('msgc-callblock');
+    var stamp=blk.querySelector('.msg-stamp');
+    if(stamp && stamp.nextSibling) blk.insertBefore(head, stamp.nextSibling); else blk.insertBefore(head, blk.firstChild);
+  }
+  /* audio player over the module's audio unit */
+  if(c.media && c.media.type==='audio'){
+    var unit=blk.querySelector('.sfb-audio');
+    if(unit && !unit.querySelector('.msgc-audio')){
+      var src=String(c.media.src||'');
+      var playable=/^(data:audio|blob:|https?:)/.test(src);
+      var vm=c.voiceMeta||null;
+      var dur=vm?vm.durationSec:(c.callMeta?c.callMeta.durSec:0);
+      var player=document.createElement('div'); player.className='msgc-audio';
+      if(playable){
+        player.innerHTML='<button type="button" class="msgc-playbtn" aria-label="Play the voice note">\u25b6</button>'
+          +'<span class="msgc-track"><span class="msgc-fill"></span></span>'
+          +'<span class="msgc-atime">'+tiles(mmss(dur))+'</span>'
+          +'<audio preload="metadata" src="'+esc(src)+'"></audio>';
+        wirePlayer(player, dur);
+      } else {
+        player.innerHTML='<span class="msgc-anote">'+esc(vm?'Voice note':'Audio')+'</span>'
+          +(dur?'<span class="msgc-atime">'+tiles(mmss(dur))+'</span>':'')
+          +(vm && !vm.carried?'<span class="msgc-anote">Its words stand below; the sound itself was too large for the message row to carry.</span>':'');
+      }
+      unit.innerHTML=''; unit.appendChild(player);
+    }
+  }
+}
+function wirePlayer(player, knownDur){
+  var a=player.querySelector('audio'), btn=player.querySelector('.msgc-playbtn'),
+      fill=player.querySelector('.msgc-fill'), time=player.querySelector('.msgc-atime');
+  if(!a || !btn) return;
+  btn.addEventListener('click',function(e){
+    e.stopPropagation();
+    if(a.paused) a.play(); else a.pause();
+  });
+  a.addEventListener('play',function(){ btn.innerHTML='\u275a\u275a'; });
+  a.addEventListener('pause',function(){ btn.innerHTML='\u25b6'; });
+  a.addEventListener('ended',function(){ btn.innerHTML='\u25b6'; if(fill) fill.style.width='0%'; });
+  a.addEventListener('loadedmetadata',function(){ if(time && a.duration && isFinite(a.duration)) time.innerHTML=tiles(mmss(a.duration)); });
+  a.addEventListener('timeupdate',function(){
+    var d=a.duration||knownDur||0;
+    if(fill && d) fill.style.width=Math.min(100,(a.currentTime/d)*100)+'%';
+    if(time) time.innerHTML=tiles(mmss(a.currentTime))+' / '+tiles(mmss(d||knownDur));
+  });
+}
+function watchStreamC(){
+  var mount=$('#rp-live-conv'); if(!mount || mount.__msgcWatched) return;
+  mount.__msgcWatched=true;
+  var pending=false;
+  new MutationObserver(function(){
+    if(pending) return; pending=true;
+    setTimeout(function(){ pending=false; invalidateRowsSoft(); processStreamC(); },450);
+  }).observe(mount,{childList:true, subtree:true});
+}
+var softPartner='';
+function invalidateRowsSoft(){
+  /* a re-render may mean new rows: re-read when the partner changed
+     or the standing row count no longer matches the stream. */
+  if(partner()!==softPartner){ softPartner=partner(); invalidateRows(); refreshRows(); }
+}
+
+/* ═══ C-4 · SHARED TABS — the card's seat gains the thread ═══ */
+var cardAlias='';
+function wrapCardOpen(){
+  var cur=window.__msgOpenCard;
+  if(!cur || cur.__msgcWrapped) return;
+  var wrapped=function(alias){ cardAlias=String(alias||'').toLowerCase(); return cur.apply(this, arguments); };
+  wrapped.__msgcWrapped=true;
+  window.__msgOpenCard=wrapped;
+}
+var TABKINDS=[
+  {key:'images', label:'Images', empty:'No images shared here yet.'},
+  {key:'videos', label:'Videos', empty:'No videos shared here yet.'},
+  {key:'voice', label:'Voice', empty:'No voice notes shared here yet.'},
+  {key:'files', label:'Files', empty:'No files shared here yet.'},
+  {key:'blocks', label:'Blocks', empty:'Nothing shared here yet.'}
+];
+function classifyBlock(c){
+  var kinds=[];
+  if(!c || typeof c!=='object') return kinds;
+  if(c.callMeta) kinds.push('voice');
+  if(c.media && c.media.type==='image') kinds.push('images');
+  if(c.media && c.media.type==='video') kinds.push('videos');
+  if(c.media && c.media.type==='audio' && !c.callMeta) kinds.push('voice');
+  if(c.media && c.media.type==='file') kinds.push('files');
+  (c.sections||[]).forEach(function(s){ if(s && /^file$/i.test(String(s.label||''))) kinds.push('files'); });
+  kinds.push('blocks');
+  return kinds;
+}
+function sharedEntries(rows){
+  var entries=[];
+  (rows||[]).forEach(function(r){
+    var parsed=parseSeg(r.body); if(!parsed) return;
+    parsed.blocks.forEach(function(c){
+      entries.push({ content:c, at:r.sent_at||r.created_at, from:String(r.from_alias||'').toLowerCase(), kinds:classifyBlock(c) });
+    });
+  });
+  entries.sort(function(a,b){ return Date.parse(b.at||'')-Date.parse(a.at||''); });
+  return entries;
+}
+function wireSharedTabs(){
+  var seat=$('.msg-tabseat'); if(!seat || seat.__msgcWired) return;
+  seat.__msgcWired=true;
+  var alias=cardAlias||partner(); if(!alias) return;
+  var m=me(); if(!m) return;
+  var list=document.createElement('div'); list.className='msgc-sharedlist';
+  seat.appendChild(list);
+  var honest=seat.querySelector('.msg-honest'); if(honest) honest.style.display='none';
+  var tabs=$$('.sfb-tab', seat);
+  sbGet('messenger_messages?select=id,from_alias,to_alias,body,sent_at,read_at&or=(and(from_alias.eq.'+m+',to_alias.eq.'+alias+'),and(from_alias.eq.'+alias+',to_alias.eq.'+m+'))&order=sent_at.asc&limit=300')
+    .then(function(rows){
+      var entries=sharedEntries(rows||[]);
+      tabs.forEach(function(tab, ti){
+        var kind=TABKINDS[ti]; if(!kind) return;
+        var mine=entries.filter(function(e){ return e.kinds.indexOf(kind.key)>=0; });
+        if(!tab.querySelector('.msgc-tabcount')){
+          var cnt=document.createElement('span'); cnt.className='msgc-tabcount'; cnt.innerHTML=' '+tiles(mine.length);
+          tab.appendChild(cnt);
+        }
+        tab.addEventListener('click',function(){
+          tabs.forEach(function(t){ t.classList.remove('on'); });
+          tab.classList.add('on');
+          renderSharedList(list, mine, kind);
+        });
+        if(ti===0) renderSharedList(list, mine, kind);
+      });
+    }).catch(function(){ list.innerHTML='<p class="msg-honest">What you have shared could not be read just now.</p>'; });
+}
+function renderSharedList(list, entries, kind){
+  list.innerHTML='';
+  if(!entries.length){ list.innerHTML='<p class="msg-honest">'+esc(kind.empty)+'</p>'; return; }
+  entries.forEach(function(e){
+    var b=document.createElement('button'); b.type='button'; b.className='msgc-shareditem';
+    var title=e.content.headline || (e.content.media?e.content.media.type+' block':'Block');
+    var when=''; try{ var d=new Date(e.at); var h=d.getHours()%12; if(h===0) h=12; when=h+':'+('0'+d.getMinutes()).slice(-2); }catch(err){}
+    b.innerHTML='<span class="msgc-sharedtitle">'+esc(title)+'</span><span class="msgc-sharedmeta">'+esc(nameOf(e.from))+(when?' \u00b7 ':'')+'</span>'+(when?tiles(when):'');
+    b.addEventListener('click',function(){
+      if(window.SmartFeedBlock && window.SmartFeedBlock.openViewer){
+        var conv=$('#conv');
+        window.SmartFeedBlock.openViewer(JSON.parse(JSON.stringify(e.content)), conv||document.body, {});
+      }
+    });
+    list.appendChild(b);
+  });
+}
+function watchCard(){
+  var body=$('#msg-cardbody'); if(!body || body.__msgcWatched) return;
+  body.__msgcWatched=true;
+  new MutationObserver(function(){ setTimeout(wireSharedTabs, 350); }).observe(body,{childList:true, subtree:true});
+}
+
+/* ── boot ── */
+function bootC(){
+  wrapSendC(); wrapCardOpen(); watchStreamC(); watchCard(); wireSharedTabs();
+  if(partner()) refreshRows();
+}
+document.addEventListener('DOMContentLoaded',bootC);
+var cn=0, civ=setInterval(function(){ bootC(); if(++cn>24) clearInterval(civ); },700);
+setInterval(function(){ wrapSendC(); wrapCardOpen(); watchStreamC(); watchCard(); processStreamC(); },1800);
+bootC();
+})();
+
+</script>
