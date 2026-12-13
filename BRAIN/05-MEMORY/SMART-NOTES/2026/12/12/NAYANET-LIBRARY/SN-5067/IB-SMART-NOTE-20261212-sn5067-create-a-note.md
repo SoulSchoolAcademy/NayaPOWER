@@ -14,7 +14,7 @@ SN-5067 · SYSTEM / NayaNET Library
 Every piece of wisdom in this network began as someone deciding to write it down. This section is that moment: the pen, the page, and a door that makes starting effortless.
 
 ## In a Nutshell
-Create a Note is the composer where a citizen writes a Smart Note: a real editor — text, image, video, audio, smart blocks — with one clear Save, whose choices let the note land where it belongs: saved as a note, shared as a post, or sent as mail, from the same writing.
+Create a Note is the composer where a citizen writes a Smart Note: a real editor — text, image, video, audio, smart blocks — with one clear Save, whose choices let the note land where it belongs: saved as a note, shared as a post, or sent as mail, from the same writing. Every piece of wisdom in this network began as someone deciding to write it down. This section is that moment: the pen, the page, and a door that makes starting effortless.
 
 ## What It's Not
 It is not a bare text box, and it is not three different editors pretending to be one system. The composer is the same everywhere it appears — learn it once, use it everywhere.
