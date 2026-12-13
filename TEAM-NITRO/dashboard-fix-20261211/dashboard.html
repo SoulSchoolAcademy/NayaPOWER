@@ -37275,16 +37275,22 @@ body > #f42-pills-lane #os-ld-timepills button{
    is byte-identical to the rebuild's.
    Data: the proven recipe, read live from the shared store
    (creations ×25 · Smart Notes ×35 · saves ×5 · invites ×25 ·
-   joins ×50, clicks the tiebreak; places from the citizens' own
+   joins ×50; places from the citizens' own
    Vault fields) — the same earned points the Dashboard counts.
    ═══════════════════════════════════════════════════════════════ -->
 <style id="lbr-css">
 /* ── the room: the overlay becomes the page ─────────────────── */
 #fix19-lb-overlay{padding:0 !important;overflow:hidden !important;
   background:
-    repeating-linear-gradient(45deg, rgba(255,255,255,.05) 0 2px, transparent 2px 5px),
-    repeating-linear-gradient(-45deg, rgba(0,0,0,.38) 0 2px, transparent 2px 5px),
-    linear-gradient(145deg,#14141a,#050607) !important;}
+      linear-gradient(180deg, #010102 0%, #040405 54px, rgba(4,4,6,.82) 92px, transparent 148px),
+      linear-gradient(135deg, rgba(255,255,255,.045) 0%, rgba(255,255,255,.008) 30%, transparent 54%, rgba(0,0,0,.45) 100%),
+      repeating-linear-gradient(45deg, rgba(255,255,255,.020) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(135deg, rgba(255,255,255,.016) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(45deg, rgba(0,0,0,.22) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(135deg, rgba(0,0,0,.20) 0 1px, transparent 1px 6px),
+      radial-gradient(900px 340px at 18% -40px, rgba(255,255,255,.03), transparent 62%),
+      linear-gradient(145deg,#222329 0%,#17181b 26%,#101114 48%,#0b0b0d 72%,#070708 88%,#040405 100%);
+    background-size:auto,auto,12px 12px,12px 12px,12px 12px,12px 12px,auto,auto; !important;}
 #fix19-lb-overlay .fix19-lb-panel{width:100% !important;max-width:none !important;
   height:100dvh;margin:0 !important;}
 #fix19-lb-overlay #os-lb-card{display:none !important;}
@@ -37292,9 +37298,15 @@ body > #f42-pills-lane #os-ld-timepills button{
 /* ── the board ──────────────────────────────────────────────── */
 .lbr-board{display:flex;flex-direction:column;height:100%;min-height:0;color:#fff;
   background:
-    repeating-linear-gradient(45deg, rgba(255,255,255,.05) 0 2px, transparent 2px 5px),
-    repeating-linear-gradient(-45deg, rgba(0,0,0,.38) 0 2px, transparent 2px 5px),
-    linear-gradient(145deg,#14141a,#050607);}
+      linear-gradient(180deg, #010102 0%, #040405 54px, rgba(4,4,6,.82) 92px, transparent 148px),
+      linear-gradient(135deg, rgba(255,255,255,.045) 0%, rgba(255,255,255,.008) 30%, transparent 54%, rgba(0,0,0,.45) 100%),
+      repeating-linear-gradient(45deg, rgba(255,255,255,.020) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(135deg, rgba(255,255,255,.016) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(45deg, rgba(0,0,0,.22) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(135deg, rgba(0,0,0,.20) 0 1px, transparent 1px 6px),
+      radial-gradient(900px 340px at 18% -40px, rgba(255,255,255,.03), transparent 62%),
+      linear-gradient(145deg,#222329 0%,#17181b 26%,#101114 48%,#0b0b0d 72%,#070708 88%,#040405 100%);
+    background-size:auto,auto,12px 12px,12px 12px,12px 12px,12px 12px,auto,auto;}
 .lbr-head{flex:none;padding:10px 16px 4px 16px;text-align:center}
 .lbrwrap{max-width:920px;margin:0 auto;width:100%;box-sizing:border-box}
 .lbr-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;padding:4px 16px 16px;
@@ -37348,10 +37360,6 @@ body > #f42-pills-lane #os-ld-timepills button{
 .lbr-you-lab{font-size:17px;letter-spacing:.06em}
 .lbr-you-rank{font-size:19px;line-height:1.35}
 .lbr-you-gap{font-size:17px;line-height:1.4}
-.lbr-grid{display:flex;flex-wrap:wrap;gap:8px;margin:8px auto 0;max-width:100%;justify-content:center;padding-bottom:2px}
-.lbr-cell{flex:none;background:#0a0a0e;border:1.5px solid var(--sc,#8e24aa);border-radius:14px;
-  padding:7px 10px;text-align:center}
-.lbr-cell .lbr-lab{display:block;font-size:17px;margin-top:3px}
 /* the standing board — the Project Intelligence block (the long form
    of the DM card), cloned EXACT from the served mail module
    (pres/mail-served.html): .theme-board.peoplescope + .person-top +
@@ -37386,28 +37394,56 @@ body > #f42-pills-lane #os-ld-timepills button{
 #lbr-board .person .nm{display:block;text-align:center;font-size:24px;font-weight:800;color:#fff;letter-spacing:.04em;text-transform:capitalize;text-shadow:0 -1px 0 rgba(255,255,255,.40),0 1px 1px rgba(255,255,255,.13),0 3px 5px rgba(0,0,0,.92)}
 #lbr-board .pct-block{display:flex;align-items:center;gap:6px;flex:none}
 #lbr-board .jewel{--jc:#eda900; --jcg:rgba(237,169,0,.72); position:relative; flex:none; display:flex; align-items:center; justify-content:center; width:26px; height:26px; margin-top:1px; border-radius:50%; overflow:hidden; isolation:isolate; border:2.1px solid var(--jc); background:radial-gradient(circle at 38% 30%, color-mix(in srgb,var(--jc) 92%, #000 0%) 0%, color-mix(in srgb,var(--jc) 76%, #000 24%) 46%, color-mix(in srgb,var(--jc) 30%, #000 70%) 100%); box-shadow:0 6px 12px rgba(0,0,0,.72),0 2px 3px rgba(0,0,0,.5),0 0 0 1px color-mix(in srgb,var(--jc) 55%, transparent),0 0 16px var(--jcg); transition:transform .3s ease,box-shadow .3s ease}
-/* the ratings stars — cloned EXACT from the universal block module
-   (smart-feed-block.css .sfb-stars-row/.sfb-stars/.sfb-stars button),
-   scoped to this board; the star buttons are built by the module's
-   own construction (smart-feed-block.js unitHTML 'stars') */
-#lbr-board .sfb-stars-row{display:flex;align-items:center;gap:8px;margin-top:8px}
-#lbr-board .sfb-stars{display:flex;gap:4px;flex-wrap:nowrap}
-#lbr-board .sfb-stars button{width:29px;height:44px;flex:none;background:none;border:0;cursor:pointer;
-  color:#d4a01766;font-size:20px;line-height:1;padding:0}
-#lbr-board .sfb-stars button.on{color:var(--sfb-gold,#d4a017)}
+/* the ratings stars — the Hub's own VALUE/INTELLIGENCE rating element
+   (.star-rating), cloned EXACT from the served Hub (rebuild-v2/hub-served.html):
+   the base .star-rating / button / ::before / .on rules below carry the
+   source declarations verbatim, scoped to this board. Sizing only: the
+   button size is set inline per row so ten orbs fit the board's width
+   (the Hub's own responsive seat shrinks them the same way). The colour
+   of each orb is the official level flow, set inline — the flow rides
+   the element, the element is the Hub's. */
+#lbr-board .star-rating{
+  display: inline-flex; gap: 4px; align-items: center; padding: 6px;
+  border: 2px solid #d4a01788; border-radius: 14px; background: #0b0a0e;
+  box-shadow: 0 8px 18px #0008;
+}
+#lbr-board .star-rating button{
+  width: 40px; height: 40px; flex: 0 0 auto; min-width: 0; position: relative;
+  border: 2px solid #d4a01788; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.14), #07070b 62%, #050607 100%);
+  color: #d4a01766; font-size: 20px; line-height: 1; cursor: pointer;
+  box-shadow: inset 0 1px rgba(255,255,255,.3), inset 0 -3px 7px rgba(0,0,0,.6), 0 5px 12px rgba(0,0,0,.55);
+  text-shadow: 0 1px 0 rgba(255,255,255,.35), 0 2px 6px rgba(0,0,0,.75);
+  transition: transform .18s cubic-bezier(.16,.84,.22,1), box-shadow .18s, color .18s, border-color .18s;
+}
+#lbr-board .star-rating button::before{ content: ''; position: absolute; inset: 0; border-radius: 50%; background: linear-gradient(135deg, rgba(255,255,255,.32) 0%, rgba(255,255,255,0) 38%); pointer-events: none; }
+#lbr-board .star-rating button.on{
+  color: #d4a017; border-color: #d4a017;
+  background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.16), #07070b 62%, #050607 100%);
+  box-shadow: inset 0 1px rgba(255,255,255,.3), inset 0 -3px 7px rgba(0,0,0,.6), 0 5px 12px rgba(0,0,0,.55), 0 0 12px -2px rgba(212,160,23,.45);
+  text-shadow: 0 1px 2px rgba(0,0,0,.45);
+  animation: orbbreathe 4.4s ease-in-out infinite alternate;
+}
+@keyframes orbbreathe { from { box-shadow: inset 0 1px rgba(255,255,255,.3), inset 0 -3px 7px rgba(0,0,0,.6), 0 5px 12px rgba(0,0,0,.55), 0 0 8px -2px rgba(142,36,170,.3); } to { box-shadow: inset 0 1px rgba(255,255,255,.3), inset 0 -3px 7px rgba(0,0,0,.6), 0 5px 12px rgba(0,0,0,.55), 0 0 14px -2px rgba(142,36,170,.45); } }
 @property --a{syntax:"<angle>";initial-value:0deg;inherits:false}
 @keyframes chase{to{--a:360deg}}
 /* seats inside the standing board — sizing/positioning only */
-.lbr-person{margin:8px auto 0;max-width:560px;cursor:pointer;text-align:center}
-.lbr-person .sfb-stars-row{justify-content:center}
-.lbr-person-score{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:8px}
+.lbr-person{margin:8px auto 0;max-width:560px;cursor:pointer;text-align:left}
+.lbr-rowflex{display:flex;align-items:center;gap:12px}
+.lbr-rowmid{flex:1 1 auto;min-width:0}
+.lbr-rowmid .person-name{text-align:left}
+.lbr-rowmid .person .nm,.lbr-rowmid .nm{text-align:left}
+.lbr-rowmid .star-rating{margin-top:6px}
+.lbr-rankno{font-size:19px;font-weight:800;color:#fff}
+.lbr-starrow{margin-top:8px}
+#lbr-board .lbr-rowmid .nm{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lbr-person-score{display:flex;flex-direction:column;align-items:flex-end;gap:2px;flex:none}
 #lbr-board .theme-board.lbr-person{padding-top:14px}
 #lbr-board .lbr-person .jewel{cursor:pointer;color:#fff;font-size:19px;font-weight:800;width:44px;height:44px}
 #lbr-board .lbr-exp-card .jewel{color:#fff;font-size:19px;font-weight:800;width:44px;height:44px}
 .lbr-person.is-you{box-shadow:0 14px 28px rgba(0,0,0,.82),0 0 24px rgba(212,160,23,.45), inset 0 2px 0 rgba(255,255,255,.50), inset 0 3px 6px rgba(255,255,255,.08), inset 0 -1px 0 rgba(0,0,0,.85)}
 .lbr-exp-card{margin-top:10px}
-.lbr-exp-card .sfb-stars-row{justify-content:center}
-.lbr-exp-card .person-top{margin-bottom:10px}
+.lbr-exp-card .person-top{margin-bottom:2px}
 /* DELTA CURE card corner (2026-12-12): at phone width the opened
    card's corner number (med digit tiles, 54px each) overflowed the
    board's right edge. Sizing only, inside the card's own pct-block
@@ -37437,9 +37473,6 @@ body > #f42-pills-lane #os-ld-timepills button{
 .lbr-divider{height:2px;border-radius:2px;background:color-mix(in srgb, #d4a017 55%, transparent);margin:10px auto;max-width:560px}
 .lbr-exp{display:none;padding:2px 6px 4px;max-width:560px;margin:0 auto}
 .lbr-exp.open{display:block}
-.lbr-exp-grid{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-.lbr-exp-cell{background:#0a0a0e;border:1.5px solid var(--sc,#8e24aa);border-radius:14px;padding:6px 10px;text-align:center}
-.lbr-exp-cell .lbr-lab{display:block;font-size:17px;margin-top:4px}
 /* notes, states */
 .lbr-note{font-size:17px;line-height:1.55;margin:0;text-align:center}
 /* the bottom seat — Save alone, below the scroll region */
@@ -37454,6 +37487,17 @@ body > #f42-pills-lane #os-ld-timepills button{
 .lbr-save[disabled]{opacity:.65;cursor:default}
 .lbr-status{font-size:17px;margin-left:12px}
 .lbr-footrow{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px}
+/* REBUILD V2 row fit (phone): the name seats left at 19px and the
+   row's points tiles scale to their seat (the .lbr-stamp pattern),
+   so initial · name · one star row · points stand in ONE row. */
+#lbr-board .lbr-rowmid .person-name{text-align:left}
+#lbr-board .lbr-rowmid .nm{text-align:left;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:19px}
+@media (max-width:600px){
+#lbr-board .lbr-person .lbr-person-score .os-mini-num.med{gap:3px}
+#lbr-board .lbr-person .lbr-person-score .os-mini-tile{width:22px;height:27px;border-radius:5px;border-width:1.5px}
+#lbr-board .lbr-person .lbr-person-score .os-mini-tile .cap{height:5px}
+#lbr-board .lbr-person .lbr-person-score .os-mini-tile .rd{height:22px;line-height:22px;font-size:20px}
+}
 </style>
 <script id="lbr-js">
 (function(){
@@ -37485,19 +37529,6 @@ body > #f42-pills-lane #os-ld-timepills button{
   var STARFLOW=['#c62828','#c2410c','#d4a017','#07925f','#0e7490','#3f51b5','#8e24aa','#a21caf','#eef0f4','#c62828'];
   /* star counts by cut (Shawn ~14:00 MST): Top 5 → 10 · Top 10 → 7 · Top 25 → 5 */
   var STARCUTS={5:10,10:7,25:5};
-  var SUBJECTS=[
-    {k:'overall', label:'Overall',     c:'#d4a017'},
-    {k:'posts',   label:'Creations',   c:'#c2410c'},
-    {k:'notes',   label:'Smart Notes', c:'#0f52ba'},
-    {k:'saves',   label:'Saves',       c:'#8e24aa'},
-    {k:'invs',    label:'Invites',     c:'#3f51b5'},
-    {k:'joins',   label:'Joins',       c:'#d4a017'},
-    {k:'clicks',  label:'Clicks',      c:'#0e7490'},
-    {k:'likes',   label:'Likes',       c:'#c62828'},
-    {k:'comments',label:'Comments',    c:'#6d28d9'},
-    {k:'shares',  label:'Shares',      c:'#07925f'}
-  ];
-  var NOSTORE={likes:1, comments:1, shares:1};
   var CUTS=[{n:5,label:'Top 5'},{n:10,label:'Top 10'},{n:25,label:'Top 25'},{n:9999,label:'Everyone'}];
   var DAYC=['#8e24aa','#c2410c','#d4a017','#0f52ba','#07925f','#c62828','#3f51b5']; /* laws §3.3, Sun..Sat */
   var DAYN=['SUN','MON','TUE','WED','THU','FRI','SAT'];
@@ -37524,18 +37555,15 @@ body > #f42-pills-lane #os-ld-timepills button{
   board.innerHTML=
     '<div class="lbr-head"><div class="lbrwrap">'
     + '<div class="lbr-stamp" id="lbr-stamp" aria-label="Today on the board"></div>'
-    + '<div class="lbr-headrow"><span class="os-jewel" style="--jc:#d4a017" aria-hidden="true">★</span>'
-    + '<h2 class="lbr-title">Leaderboard</h2></div>'
+    + '<div class="lbr-headrow"><h2 class="lbr-title">Leaderboard</h2></div>'
     + '</div></div>'
     + '<div class="lbr-scroll" id="lbr-scroll"><div class="lbrwrap">'
     +   '<section class="lbr-sec" style="--lc:#d4a017" id="lbr-you" aria-label="Your scores"></section>'
     +   '<div class="lbr-tabs noscroll" id="lbr-cuts" role="group" aria-label="How many to show"></div>'
-    +   '<div class="lbr-tabs" id="lbr-chips" role="group" aria-label="Places and categories"></div>'
-    +   '<div class="lbr-tabs" id="lbr-subjects" role="group" aria-label="Standings by category"></div>'
     +   '<div id="lbr-list" aria-live="polite"></div>'
     + '</div></div>'
     + '<div class="lbr-foot"><div class="lbr-footrow">'
-    + '<input class="lbr-search" id="lbr-q" type="text" placeholder="Search a place or category…" autocomplete="off" aria-label="Search a place or category">'
+    + '<input class="lbr-search" id="lbr-q" type="text" placeholder="Search a name…" autocomplete="off" aria-label="Search a name">'
     + '<button type="button" class="lbr-save" id="lbr-save">Save this list</button>'
     + '<span class="lbr-status" id="lbr-status" aria-live="polite"></span>'
     + '</div></div>';
@@ -37544,8 +37572,6 @@ body > #f42-pills-lane #os-ld-timepills button{
   var stampEl=document.getElementById('lbr-stamp'),
       youEl=document.getElementById('lbr-you'),
       cutsEl=document.getElementById('lbr-cuts'),
-      chipsEl=document.getElementById('lbr-chips'),
-      subjEl=document.getElementById('lbr-subjects'),
       listEl=document.getElementById('lbr-list'),
       scrollEl=document.getElementById('lbr-scroll'),
       qEl=document.getElementById('lbr-q'),
@@ -37597,15 +37623,15 @@ body > #f42-pills-lane #os-ld-timepills button{
     state.loading=Promise.all([
       pageAll('smart_notes?select=owner_alias,content','id'),
       pageAll('invites?select=inviter_alias','id'),
-      pageAll('smart_link_daily_stats?select=owner_alias,clicks,joins','day,link_id'),
+      pageAll('smart_link_daily_stats?select=owner_alias,joins','day,link_id'),
       pageAll('hub_smart_notes?select=ib_id,nutshell&or=(ib_id.like.IB-VAULT-*-F-country,ib_id.like.IB-VAULT-*-F-province,ib_id.like.IB-VAULT-*-F-city,ib_id.like.IB-VAULT-*-F-industry)','id')
     ]).then(function(out){
       var cit={};
-      function C(a){ if(!cit[a]) cit[a]={alias:a,posts:0,notes:0,saves:0,invs:0,joins:0,clicks:0,score:0,place:{}}; return cit[a]; }
+      function C(a){ if(!cit[a]) cit[a]={alias:a,posts:0,notes:0,saves:0,invs:0,joins:0,score:0,place:{}}; return cit[a]; }
       out[0].forEach(function(r){ var c=C(r.owner_alias||''); var k=kindOf(r.content);
         if(k==='wall')c.posts++; else if(k==='note')c.notes++; else if(k==='save')c.saves++; });
       out[1].forEach(function(r){ C(r.inviter_alias||'').invs++; });
-      out[2].forEach(function(r){ var c=C(r.owner_alias||''); c.joins+=Number(r.joins||0); c.clicks+=Number(r.clicks||0); });
+      out[2].forEach(function(r){ var c=C(r.owner_alias||''); c.joins+=Number(r.joins||0); });
       var pat=/^IB-VAULT-(.+)-F-(country|province|city|industry)$/;
       out[3].forEach(function(r){ var m=pat.exec(r.ib_id||''); if(m){ var v=String(r.nutshell||'').trim(); if(v) C(m[1]).place[m[2]]=v; } });
       Object.keys(cit).forEach(function(a){ var c=cit[a];
@@ -37619,7 +37645,6 @@ body > #f42-pills-lane #os-ld-timepills button{
   function ranked(members){
     return members.slice().sort(function(x,y){
       if(y.score!==x.score) return y.score-x.score;
-      if(y.clicks!==x.clicks) return y.clicks-x.clicks;
       return x.alias<y.alias?-1:1; });
   }
   function buildSlices(){
@@ -37645,78 +37670,40 @@ body > #f42-pills-lane #os-ld-timepills button{
     state.order=['Everyone'].concat(mine,others);
     if(!slices[state.slice]) state.slice='Everyone';
   }
-  function valueOf(c,k){
-    if(!c) return 0;
-    if(k==='posts') return c.posts*V.wall;
-    if(k==='notes') return c.notes*V.note;
-    if(k==='saves') return c.saves*V.save;
-    if(k==='invs') return c.invs*V.inv;
-    if(k==='joins') return c.joins*V.join;
-    if(k==='clicks') return c.clicks;
-    return c.score;
-  }
-  function subjDef(k){ for(var i=0;i<SUBJECTS.length;i++) if(SUBJECTS[i].k===k) return SUBJECTS[i]; return SUBJECTS[0]; }
-  /* the current view's ranked rows: [{c, v}] by the subject's value */
+  function valueOf(c){ return c ? c.score : 0; }
+  /* the one view: overall points, ranked. Search narrows to a person. */
   function viewRows(){
     if(state.searchView) return state.searchView;
-    var members=state.slices[state.slice]||[];
-    if(state.subj==='overall') return members.map(function(c){ return {c:c, v:c.score}; });
-    var rows=members.map(function(c){ return {c:c, v:valueOf(c,state.subj)}; })
-      .filter(function(r){ return r.v>0; });
-    rows.sort(function(a,b){
-      if(b.v!==a.v) return b.v-a.v;
-      if(b.c.score!==a.c.score) return b.c.score-a.c.score;
-      if(b.c.clicks!==a.c.clicks) return b.c.clicks-a.c.clicks;
-      return a.c.alias<b.c.alias?-1:1; });
-    return rows;
+    return (state.slices['Everyone']||[]).map(function(c){ return {c:c, v:c.score}; });
   }
   function viewName(){
     if(state.searchView) return state.searchView.name;
-    var base=state.slice;
-    if(state.subj!=='overall') base+=' · '+subjDef(state.subj).label;
-    return base;
+    return 'Overall';
   }
 
   /* ── Your Scores — always the whole board's standing ── */
   function renderYou(){
     var all=state.slices['Everyone']||[];
-    var me=state.cit[REC]||{alias:REC,posts:0,notes:0,saves:0,invs:0,joins:0,clicks:0,score:0};
+    var me=state.cit[REC]||{alias:REC,posts:0,notes:0,saves:0,invs:0,joins:0,score:0};
     var rank=0; for(var i=0;i<all.length;i++){ if(all[i].alias===REC){ rank=i+1; break; } }
-    var gap;
-    if(rank===1 && all.length>1) gap=(me.score-all[1].score)+' points ahead of #2 · '+esc(disp(all[1].alias));
-    else if(rank>1) gap=(all[rank-2].score-me.score)+' points behind #'+(rank-1)+' · '+esc(disp(all[rank-2].alias));
-    else if(rank===1) gap='Top of the board';
-    else gap='Not ranked yet — your first points put you on this board';
-    var cells=[
-      ['Creations', me.posts*V.wall, '#c2410c'],
-      ['Smart Notes', me.notes*V.note, '#0f52ba'],
-      ['Saves', me.saves*V.save, '#8e24aa'],
-      ['Invites', me.invs*V.inv, '#3f51b5'],
-      ['Joins', me.joins*V.join, '#d4a017'],
-      ['Clicks · all links', me.clicks, '#0e7490']
-    ];
-    youEl.innerHTML='<h3 class="lbr-sec-h"><span class="os-jewel" style="--jc:#d4a017" aria-hidden="true">★</span> Your scores</h3>'
+    youEl.innerHTML='<h3 class="lbr-sec-h">Your scores</h3>'
       +'<div class="lbr-you-main"><div class="lbr-you-total">'+tilesMed(me.score)
-      +'<span class="lbr-you-lab">YOUR TOTAL · PTS</span></div>'
-      +'<div><div class="lbr-you-rank">'+(rank?('#'+rank+' of '+all.length+' citizens'):'— of '+all.length+' citizens')+'</div>'
-      +'<div class="lbr-you-gap">'+gap+'</div></div></div>'
-      +'<div class="lbr-grid">'+cells.map(function(x){
-          return '<div class="lbr-cell" style="--sc:'+x[2]+'">'+tiles(x[1])
-            +'<span class="lbr-lab">'+x[0]+'</span></div>'; }).join('')
-      +'</div>';
+      +'<span class="lbr-you-lab">POINTS</span></div>'
+      +'<div><div class="lbr-you-rank">'+(rank?('#'+rank+' of '+all.length+' citizens'):'— of '+all.length+' citizens')+'</div></div></div>';
   }
 
-  /* ── the stars — the ratings' own element (the universal block
-        module's unitHTML 'stars' construction, verbatim), coloured
-        by the official level flow; the count is the cut's count ── */
+  /* ── the stars — ONE row per person board, the Hub's rating
+        element (.star-rating orbs, as on the VALUE/INTELLIGENCE
+        rows), coloured by the official level flow; the count is
+        the cut's count. Nowhere else on the face. ── */
   function starsHtml(n){
     if(!n) return '';
     var W=(listEl.clientWidth||390);
     var s=Math.min(40, Math.floor((W - 28 - (n-1)*4) / n));
-    if(s<8) s=8;
+    if(s<20) s=20;
     var stars='';
-    for(var i=0;i<n;i++) stars+='<button type="button" data-star aria-label="star '+(i+1)+'" class="on" style="width:'+s+'px;color:'+STARFLOW[i]+'">★</button>';
-    return '<div class="sfb-stars-row"><span class="sfb-stars">'+stars+'</span></div>';
+    for(var i=0;i<n;i++) stars+='<button type="button" data-star aria-label="star '+(i+1)+'" class="on" style="width:'+s+'px;height:'+s+'px;font-size:'+(s>=34?20:17)+'px;color:'+STARFLOW[i]+';border-color:'+STARFLOW[i]+'">★</button>';
+    return '<span class="star-rating">'+stars+'</span>';
   }
   function rgba59(hex){ return 'rgba('+parseInt(hex.slice(1,3),16)+','+parseInt(hex.slice(3,5),16)+','+parseInt(hex.slice(5,7),16)+',.59)'; }
 
@@ -37730,19 +37717,18 @@ body > #f42-pills-lane #os-ld-timepills button{
         row; under the stars: the score in Dashboard digit tiles.
         The initial is the contact-card door (data-card). ── */
   function personHtml(r,i){
-    var you=r.c.alias===REC, unit=state.subj==='clicks'?'CLICKS':'PTS';
+    var you=r.c.alias===REC;
     var rank=i+1, col=RANKC[rank]||SPECTRUM[i%SPECTRUM.length];
     var open=state.openExp===r.c.alias;
     var nStars=(!state.searchView && STARCUTS[state.cut] && rank<=state.cut)?STARCUTS[state.cut]:0;
     return '<div class="lbr-rowwrap"><article class="theme-board person peoplescope lbr-person'+(you?' is-you':'')+'" data-exp="'+esc(r.c.alias)+'" aria-expanded="'+open+'" style="--pc:'+col+';--c:'+col+';--cg:'+rgba59(col)+'">'
       +'<span class="rim-light" aria-hidden="true"></span>'
-      +'<div class="person-top"><div class="who"><span class="jewel" data-card="'+esc(r.c.alias)+'" role="button" tabindex="0" aria-label="Open the contact card for '+esc(disp(r.c.alias))+'" style="--jc:'+col+';--jcg:'+rgba59(col)+'">'+esc(disp(r.c.alias).charAt(0).toUpperCase())+'</span></div>'
-      +'<div class="pct-block">'+tilesMed(rank)+'</div></div>'
-      +'<div class="person-name"><span class="nm">'+esc(disp(r.c.alias))+(you?' · you':'')+'</span></div>'
-      +starsHtml(nStars)
-      +'<div class="lbr-person-score">'+tilesMed(r.v)+'<span class="lbr-you-lab">'+unit+'</span></div>'
+      +'<div class="lbr-rowflex"><div class="who"><span class="jewel" data-card="'+esc(r.c.alias)+'" role="button" tabindex="0" aria-label="Open the contact card for '+esc(disp(r.c.alias))+'" style="--jc:'+col+';--jcg:'+rgba59(col)+'">'+esc(disp(r.c.alias).charAt(0).toUpperCase())+'</span></div>'
+      +'<div class="lbr-rowmid"><div class="person-name"><span class="nm">#'+rank+' '+esc(disp(r.c.alias))+(you?' · you':'')+'</span></div></div>'
+      +'<div class="lbr-person-score">'+tilesMed(r.v)+'<span class="lbr-you-lab">PTS</span></div></div>'
+      +(nStars?'<div class="lbr-starrow">'+starsHtml(nStars)+'</div>':'')
       +'</article>'
-      +'<div class="lbr-exp'+(open?' open':'')+'" data-exp-for="'+esc(r.c.alias)+'">'+(open?cardHtml(r.c,nStars):'')+'</div></div>';
+      +'<div class="lbr-exp'+(open?' open':'')+'" data-exp-for="'+esc(r.c.alias)+'">'+(open?cardHtml(r.c):'')+'</div></div>';
   }
   /* ── the person's card — opened by the initial (the contact-card
         door, Shawn ~14:03 MST) in his layout (~14:06 MST): initial
@@ -37753,14 +37739,12 @@ body > #f42-pills-lane #os-ld-timepills button{
         none is invented) · their numbers as elevated boards
         underneath · the star row below the information. Built in
         the same cloned language as the standing board. ── */
-  function cardHtml(c,nStars){
+  function cardHtml(c){
     var col='#d4a017';
     return '<div class="person lbr-exp-card">'
       +'<div class="person-top"><div class="who"><span class="jewel" style="--jc:'+col+';--jcg:rgba(212,160,23,.59)">'+esc(disp(c.alias).charAt(0).toUpperCase())+'</span>'
       +'<span class="nm">'+esc(disp(c.alias))+'</span></div>'
       +'<div class="pct-block">'+tilesMed(c.score)+'</div></div>'
-      +expGrid(c)
-      +starsHtml(nStars)
       +'</div>';
   }
 
@@ -37768,41 +37752,10 @@ body > #f42-pills-lane #os-ld-timepills button{
   function renderTabs(){
     cutsEl.innerHTML=CUTS.map(function(x){
       return '<button type="button" class="lbr-tab'+(state.cut===x.n?' on':'')+'" style="--tc:#d4a017" data-cut="'+x.n+'" aria-pressed="'+(state.cut===x.n)+'">'+x.label+'</button>'; }).join('');
-    var names=state.order;
-    chipsEl.style.display=names.length>1?'':'none';
-    /* the opening face carries the first row of slices only — yours
-       first, then the biggest (state.order's standing order) — with
-       the rest behind one More tab of the same family: the face is
-       not a wall of chips (checker D1). The selected slice always
-       stands in the row. */
-    var shown=names;
-    if(names.length>9 && !state.chipsOpen){
-      shown=names.slice(0,8);
-      if(state.slice!=='Everyone' && shown.indexOf(state.slice)<0) shown.push(state.slice);
-    }
-    chipsEl.innerHTML=shown.map(function(n){
-      return '<button type="button" class="lbr-tab'+(state.slice===n&&!state.searchView?' on':'')+'" style="--tc:#0f52ba" data-slice="'+esc(n)+'" aria-pressed="'+(state.slice===n&&!state.searchView)+'">'+esc(n)+'</button>'; }).join('')
-      +(names.length>9?'<button type="button" class="lbr-tab" style="--tc:#0f52ba" data-more="1" aria-expanded="'+(!!state.chipsOpen)+'">'+(state.chipsOpen?'Less':'More')+'</button>':'');
-    subjEl.innerHTML=SUBJECTS.map(function(x){
-      return '<button type="button" class="lbr-tab'+(state.subj===x.k?' on':'')+'" style="--tc:'+x.c+'" data-subj="'+x.k+'" aria-pressed="'+(state.subj===x.k)+'">'+x.label+'</button>'; }).join('');
   }
 
   /* ── the list ── */
-  function expGrid(c){
-    var cells=[
-      ['Creations', c.posts*V.wall, '#c2410c'],['Smart Notes', c.notes*V.note, '#0f52ba'],
-      ['Saves', c.saves*V.save, '#8e24aa'],['Invites', c.invs*V.inv, '#3f51b5'],
-      ['Joins', c.joins*V.join, '#d4a017'],['Clicks', c.clicks, '#0e7490']];
-    return '<div class="lbr-exp-grid">'+cells.map(function(x){
-      return '<div class="lbr-exp-cell" style="--sc:'+x[2]+'">'+tiles(x[1])+'<span class="lbr-lab">'+x[0]+'</span></div>'; }).join('')+'</div>';
-  }
   function renderList(){
-    var label=subjDef(state.subj).label;
-    if(NOSTORE[state.subj]){
-      listEl.innerHTML='<section class="lbr-sec" style="--lc:'+subjDef(state.subj).c+'"><p class="lbr-note">'
-        +esc(label)+' · not ranked yet</p></section>';
-      return;
-    }
     var rows=viewRows();
     /* no listhead line: the area stands on the selected chip/tab
        itself and the count in Your Scores — the line only repeated
@@ -37816,16 +37769,16 @@ body > #f42-pills-lane #os-ld-timepills button{
       html+='<div class="lbr-divider"></div>'+personHtml(rows[myIdx],myIdx);
     } else if(myIdx<0 && !state.searchView){
       var me=state.cit[REC];
-      if(me) html+='<div class="lbr-divider"></div>'+personHtml({c:me,v:valueOf(me,state.subj)},rows.length);
+      if(me) html+='<div class="lbr-divider"></div>'+personHtml({c:me,v:valueOf(me)},rows.length);
     }
     if(!rows.length) html+='<section class="lbr-sec" style="--lc:#8e24aa"><p class="lbr-note">No citizens here yet.</p></section>';
     listEl.innerHTML=html;
   }
   function renderAll(){ renderYou(); renderTabs(); renderList(); }
   function renderLoading(msg){
-    youEl.innerHTML='<h3 class="lbr-sec-h"><span class="os-jewel" style="--jc:#d4a017" aria-hidden="true">★</span> Your scores</h3><p class="lbr-note">'+esc(msg)+'</p>';
+    youEl.innerHTML='<h3 class="lbr-sec-h">Your scores</h3><p class="lbr-note">'+esc(msg)+'</p>';
     listEl.innerHTML='<p class="lbr-note" style="margin-top:14px">'+esc(msg)+'</p>';
-    cutsEl.innerHTML=''; chipsEl.innerHTML=''; subjEl.innerHTML='';
+    cutsEl.innerHTML='';
   }
 
   /* ── search — FIX37's semantics; clearing restores the view
@@ -37845,18 +37798,12 @@ body > #f42-pills-lane #os-ld-timepills button{
         return;
       }
       if(!state.returnTo) state.returnTo={slice:state.slice,subj:state.subj,cut:state.cut,scrollTop:scrollEl.scrollTop};
-      var ql=q.toLowerCase(), names=Object.keys(state.slices);
-      var exact=names.filter(function(n){ return n.toLowerCase()===ql; });
-      var part=names.filter(function(n){ return n.toLowerCase().indexOf(ql)>=0; });
+      var ql=q.toLowerCase();
       state.openExp=null;
-      if(exact.length){ state.searchView=null; state.slice=exact[0]; renderAll(); return; }
-      if(part.length){ part.sort(function(a,b){ return state.slices[b].length-state.slices[a].length; });
-        state.searchView=null; state.slice=part[0]; renderAll(); return; }
       var hits=(state.slices['Everyone']||[]).filter(function(c){ return disp(c.alias).toLowerCase().indexOf(ql)>=0; });
       if(hits.length){
-        var rows=hits.map(function(c){ return {c:c, v:valueOf(c,state.subj)}; });
-        if(state.subj!=='overall') rows=rows.filter(function(r){ return r.v>0; });
-        rows.sort(function(a,b){ if(b.v!==a.v) return b.v-a.v; if(b.c.clicks!==a.c.clicks) return b.c.clicks-a.c.clicks; return a.c.alias<b.c.alias?-1:1; });
+        var rows=hits.map(function(c){ return {c:c, v:valueOf(c)}; });
+        rows.sort(function(a,b){ if(b.v!==a.v) return b.v-a.v; return a.c.alias<b.c.alias?-1:1; });
         rows.name='Search · '+q;
         state.searchView=rows; renderAll(); return;
       }
@@ -37870,18 +37817,6 @@ body > #f42-pills-lane #os-ld-timepills button{
   cutsEl.addEventListener('click',function(e){
     var b=e.target.closest?e.target.closest('[data-cut]'):null; if(!b) return;
     state.cut=Number(b.getAttribute('data-cut')||5); renderTabs(); renderList();
-  });
-  chipsEl.addEventListener('click',function(e){
-    var m=e.target.closest?e.target.closest('[data-more]'):null;
-    if(m){ state.chipsOpen=!state.chipsOpen; renderTabs(); return; }
-    var b=e.target.closest?e.target.closest('[data-slice]'):null; if(!b) return;
-    state.slice=b.getAttribute('data-slice'); state.searchView=null; state.openExp=null;
-    renderTabs(); renderList();
-  });
-  subjEl.addEventListener('click',function(e){
-    var b=e.target.closest?e.target.closest('[data-subj]'):null; if(!b) return;
-    state.subj=b.getAttribute('data-subj'); state.openExp=null;
-    renderTabs(); renderList();
   });
   function toggleExp(alias){
     state.openExp=state.openExp===alias?null:alias;
@@ -37912,7 +37847,7 @@ body > #f42-pills-lane #os-ld-timepills button{
       var listRow=Array.isArray(created)?created[0]:created;
       if(!listRow||!listRow.id) throw new Error('list was not created');
       var items=rows.map(function(r,i){ return {list_id:listRow.id,owner_alias:REC,item_kind:'person',item_ref:r.c.alias,
-        label:'#'+(i+1)+' '+disp(r.c.alias),text:r.v+' '+(state.subj==='clicks'?'CLICKS':'PTS'),position:i+1}; });
+        label:'#'+(i+1)+' '+disp(r.c.alias),text:r.v+' PTS',position:i+1}; });
       if(!items.length) return listRow;
       return api('smart_list_items',{method:'POST',body:items}).then(function(){ return listRow; });
     }).then(function(){ saveBtn.textContent='Saved ✓'; statusEl.textContent='';
