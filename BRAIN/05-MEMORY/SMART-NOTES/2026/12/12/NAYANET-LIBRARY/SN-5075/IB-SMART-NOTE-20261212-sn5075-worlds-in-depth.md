@@ -14,7 +14,7 @@ SN-5075 · SYSTEM / NayaNET Library
 A world should not wait empty for its owner to feed it by hand. Smart Sync is the world's open door in both directions: everything in the network that belongs in the world flows in by itself, and people who belong in it can find it and sync to it on their own.
 
 ## In a Nutshell
-Smart Sync is how a world fills and grows by itself: all related content comes into your world automatically — set the topic and the kind, video, image, a mix, or all of it, and the world fills — and with its sync settings open, people can automatically find your world and be synced to you, and that is how the world is built.
+Smart Sync is how a world fills and grows by itself: all related content comes into your world automatically — set the topic and the kind, video, image, a mix, or all of it, and the world fills — and with its sync settings open, people can automatically find your world and be synced to you, and that is how the world is built. A world should not wait empty for its owner to feed it by hand. Smart Sync is the world's open door in both directions: everything in the network that belongs in the world flows in by itself, and people who belong in it can find it and sync to it on their own.
 
 ## What It's Not
 It is not the inside of a world. What a world holds once you step in — its cover, its people, its settings, its about — is how a world works once entered; Smart Sync is the living current that fills it and the open door that grows it. And it is not hand-curation: if the owner must fetch every piece herself, nothing is synced at all.
