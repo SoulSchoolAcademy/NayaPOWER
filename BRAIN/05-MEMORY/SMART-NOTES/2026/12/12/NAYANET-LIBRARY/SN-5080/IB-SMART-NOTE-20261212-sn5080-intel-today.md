@@ -14,7 +14,7 @@ SN-5080 · SYSTEM / NayaNET Library
 What did the network learn today? This room answers that question every morning — the day's intelligence, gathered while you slept, waiting in one calm place when you wake.
 
 ## In a Nutshell
-Intel Today is the room where the day's Smart Notes land as intelligence: the distilled best of what the network wrote, learned, and decided in the last day, presented as the Queen's universal block so it reads the same way everything else does.
+Intel Today is the room where the day's Smart Notes land as intelligence: the distilled best of what the network wrote, learned, and decided in the last day, presented as the Queen's universal block so it reads the same way everything else does. What did the network learn today? This room answers that question every morning — the day's intelligence, gathered while you slept, waiting in one calm place when you wake.
 
 ## What It's Not
 It is not a news feed, and it is not a raw dump of everything posted. Intel Today is distilled — the day, understood — not the day, unfiltered.
