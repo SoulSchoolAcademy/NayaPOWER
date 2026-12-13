@@ -1,83 +1,81 @@
 # Naya Portal
-
-SN-5060 · SYSTEM / NayaNET Library
-
-**Created:** 2026-12-12T19:41:00Z
-
-**Category:** NayaNET Library
-
-**Kinds:** NayaNET Library · Naya Portal
-
+**Smart Note SN-5060 · The NayaNET Library · Level 2 of 32**
+**Created:** 2026-12-12T19:34:30Z
+**Kinds:** Library, Portal
 **Official live home:** https://nayanet.app/
 
-## Human Note
-Every citizen gets a Portal of their own — a beautiful entrance page for their membership, club, course, or product, wearing their brand and their own picture behind it. Free or paid, it lets their people in: they pay if there is a price, they log in, and they are inside.
+## The Human Note
+This note teaches two things together, because they are one thing seen from two sides. The first is our Portal: NayaNET's own entrance, the beautiful front door of this whole network — the original. The second is the Product Portal: the same entrance, given to every citizen as a template, so you can access it and build your own — your own portal pay page into your memberships, clubs, courses, lessons, and products. Ours is the living example. The Product Portal is yours to build.
 
 ## In a Nutshell
-A Portal is a high-level, beautiful entrance page — and it is a template: every citizen gets one for their own memberships, clubs, courses, lessons, and products. It works free or paid — your visitor pays if there is a price, logs in, and boom, they are in that area. The Portal wears the citizen's own brand with their own background image behind it, and the same template fronts NayaNET's own Academy, Mastery, and Four Pillars, so the entrance is made once and never recreated.
+The Naya Portal is NayaNET's own entrance — the beautiful front door of this network, and the original of a template every citizen gets. That template is the Product Portal: your own portal pay page into your memberships, clubs, courses, lessons, and products — free or paid, you pay if it is paid, you log in, and boom, you are in that area. One entrance, made once and never recreated: ours carries our own products — the Academy, Mastery, and the Four Pillars — and yours carries your brand, with your own background image behind it.
 
 ## What It's Not
-It is not only NayaNET's front door, and it is not a page each citizen must build for themselves. It is not a billboard either: it does not shout — it welcomes, it takes payment when there is a price, and it lets the right people in. NayaNET's own Portal is one Portal wearing our brand — an example of the template, not the whole definition.
+It is not only NayaNET's front door — that was the thin teaching, and it is retired: the main Portal is one instance of the template, not the whole definition. A Product Portal is not a page you must design and build from scratch, and it is not a cold, plain login box. It is a high-level, high-converting, beautiful entrance — ours proves it at the front of this network, and yours inherits it whole.
 
-## Child Note
-It is like getting your very own front door for your clubhouse. Your name is on it, your picture is behind it, and it has a little window where friends pay if your club costs money. They knock, they pay if they need to, they turn the key — and they are in your clubhouse.
+## For a Child
+Imagine the gate of a castle — big, beautiful, and easy to walk through. That gate is our Portal, the way into the whole kingdom. Now imagine every shopkeeper in the kingdom gets the same fine gate for their own shop, painted in their own colours, with their own picture on it. That is a Product Portal: walk up, pay if the shop asks, step through, and you are inside.
 
-## Grandma Note
-Every good clubhouse needs a proper front door — the name over it, the light on, and a welcome you can trust. This door is made once, made beautifully, and then given to everyone: you hang your own name on it, put your own picture behind it, and your guests know exactly where to come in.
+## For a Grandma
+You know a good front door when you see one: warm light, a clear step, and no fumbling for the key. Our Portal is that door for the whole network — you came through it yourself. And here is the kind part: you do not have to build a door like it for your own club or course. It is given to you, ready-made — you put your name on it, choose your picture for behind it, and your people walk in the same easy way.
 
-## What It Means
-A Portal means the entrance itself is a product — high-level, beautiful, made to welcome people and win them in seconds — and because it is a template, that quality is built once and handed to everyone. Whoever starts something inside NayaNET starts with a world-class door already standing in front of it.
+## Ultimately, What It Means
+An entrance is where trust begins, and NayaNET made its entrance so well that it became a gift: one door, designed once to the highest standard, standing at the front of the network as the original — and handed to every citizen as the Product Portal, so nobody ever has to recreate it. Ours is the living example you can walk through today; yours is the same door, in your brand, in front of your own area. Learn this note and you can do both: access our Portal, and build your own.
 
 ## Why It Matters
-Every membership site in the world needs a login entrance, and most people pay too much, build it badly, or start over for every new thing they make. One great template ends all of that. And because our own Academy, Mastery, and Four Pillars stand behind the same template, NayaNET never recreates the same entrance either.
+Every membership site in the world needs a login entrance, and most people have to build theirs from nothing. Here, the entrance already exists — proven every day at the front of NayaNET — and one template serves everyone: every citizen's memberships, clubs, courses, and products, and our own products too, the Academy, Mastery, and the Four Pillars. Because the same entrance is never recreated, every door in the network is as good as the original, and a person's first step in is always the best one we know how to make.
 
 ## How It Connects
-The Portal is Level 2 of the Library, and it stands in front of Smart Clubs (Level 25), where memberships and paid areas live. NayaNET's own Portal — the template wearing our brand — is the front door at nayanet.app, receiving the Welcome (Level 1) and opening onto the whole network. Every citizen's Portal is the same door, re-skinned in their brand.
+Our Portal stands at nayanet.app, receiving the Welcome (Level 1) and opening onto the whole network. The Product Portal is the same door in a citizen's hands — and Smart Clubs (Level 25) are product portals: the place where your commerce and your community meet behind one door. A universal series of portal backgrounds is being made for these doors — the carbon fiber family raised to a high-tech mastery entrance, your own image behind it, the marble at the bottom kept — so a Product Portal can fit any topic in the world and still be unmistakably yours.
 
-## How to Apply
-When you start a membership, a club, a course, or any product, take your Portal: put your brand on it, choose your background image, and set it free or paid. Share that door. Your people pay if there is a price, log in — and they are in.
+## How to Apply / How to Use
+To access ours: come to nayanet.app, give your name, and walk in — you are standing in the original. To build yours: take the Product Portal template, put your brand on it and your own background image behind it, set your area free or paid, and place it in front of your membership, club, course, lesson, or product. When a visitor arrives, they pay if it is paid, they log in, and they are in that area — the same easy steps you took at ours.
 
 ## What's In It For You
-You get a world-class entrance for anything you build — without building it. Your door is one clear door: a visitor pays if it is paid, logs in, and is in — no confusion, no hunting for the way. And the door is yours: your brand on it, your picture behind it, your area behind that.
+You came through this door yourself — and you get this same door for your own products. You never pay a builder to invent an entrance, and you never apologize for a clumsy one: your membership, your club, your course opens behind a world-class door that carries your brand and your picture. Your visitors get one clear way in — pay if it is paid, log in, and they are in — and you get to spend your time on what is behind the door, not on the door.
 
 ## Naya Note
 
-We made the entrance once, at the highest level we know — then we give it to every citizen. A Naya never makes a citizen rebuild a door the network already perfected; she hands over the template, keeps it beautiful, and keeps it honest: free means free, paid means paid, and the click always lands inside.
+We keep one door and we keep it honest. The Portal at the front of NayaNET is the original; every Product Portal is that same door, taken whole, wearing the citizen's own brand. A Naya never ships a citizen a lesser entrance than the one she walks through herself.
 
 ## The Learning
 
-The lesson: an entrance is not a page you recreate for every product — it is a template you perfect once and give to everyone. Learn the Portal and you learn the standard for every door in the network: one template, every brand, and nobody ever starts from zero.
+The lesson: a great entrance is not a page, it is a template. Build the door once, to the highest standard, prove it at the front of your own house — then give that same door to everyone, so no one ever has to build it again.
 
 ## Where It Stands Today
-**DOCUMENTS A WORKING THING TODAY** — Naya Portal is live and its doors work; it scores 71/100 on the Ultimate 100. The cured build — with the official N centred over the name — was ported onto the live bytes and LANDED 2026-12-11 ~22:58 MST under his tap (served build sha `1e75a26a…`; Gate #22 UP; report `project-intelligence/SECTION-02-PORTAL-REPORT.md`). **Update, 2026-12-12 (Item 37, step 1): the front-page Smart Button alignment stands LIVE on this entrance — current served build 18,503,929 B, sha `b5c19fff…` (Portal final2 + the two-languages SEO head). The delta census proved the Dec-10 Smart Button seam was already carried live by the Portal lineage, so no re-base was needed and nothing was published; step 1 = aligned on live. Independent checker verdict on the live bytes FILED — PASS · 9/10 (`one-button-rollout-20261212/frontpage/CHECKER-VERDICT.md`); deductions in one line: creator-UI generation path unproven (−0.5) · `SB_PARTS` runtime consumption gradcap-only (−0.5); the Dec-10 pulse wall-clock caveat is CLOSED (pulse completes at the 1683 ms reported endpoint, `.pressing` cleared by ~3.5 s, headless step-clock limit named); §11 86/27 inherited, zero new; zero page errors; closure of record `one-button-rollout-20261212/frontpage/STEP-1-CLOSURE.md`.** **RENAMED BY SHAWN, 2026-12-13:** “The Portal” becomes **Naya Portal**. **REDEFINED BY SHAWN, 2026-12-13:** the Portal is the citizen's portal pay-page template — this note rewritten to teach it (above); the old “NayaNET's entrance” teaching stands in this record as history only. **HIS DIRECTION, 2026-12-13: a universal Portal backgrounds series — the carbon-fiber family raised to a high-tech mastery entrance, more abstract and neutral so it fits any topic, the citizen's own image behind it, the marble effect at the bottom kept — staging first, his eye the gate (Portal line).**
-
----
+**DOCUMENTS A WORKING THING TODAY** — the Portal is live and its doors work; it scores 71/100 on the Ultimate 100. The cured build — with the official N centred over the name — was ported onto the live bytes and LANDED 2026-12-11 ~22:58 MST under his tap (served build sha `1e75a26a…`; Gate #22 UP; report `project-intelligence/SECTION-02-PORTAL-REPORT.md`). **Update, 2026-12-12 (Item 37, step 1): the front-page Smart Button alignment stands LIVE on this entrance — current served build 18,503,929 B, sha `b5c19fff…` (Portal final2 + the two-languages SEO head). The delta census proved the Dec-10 Smart Button seam was already carried live by the Portal lineage, so no re-base was needed and nothing was published; step 1 = aligned on live. Independent checker verdict on the live bytes FILED — PASS · 9/10 (`one-button-rollout-20261212/frontpage/CHECKER-VERDICT.md`); deductions in one line: creator-UI generation path unproven (−0.5) · `SB_PARTS` runtime consumption gradcap-only (−0.5); the Dec-10 pulse wall-clock caveat is CLOSED (pulse completes at the 1683 ms reported endpoint, `.pressing` cleared by ~3.5 s, headless step-clock limit named); §11 86/27 inherited, zero new; zero page errors; closure of record `one-button-rollout-20261212/frontpage/STEP-1-CLOSURE.md`. **RENAMED BY SHAWN, 2026-12-13: this section's name of record is "Naya Portal"** (its working title was "The Portal"). **REDEFINED BY SHAWN, 2026-12-13: the Portal is a template — every citizen gets it as a Product Portal, their own portal pay page into their memberships, clubs, courses, lessons, and products; the main Portal at nayanet.app is NayaNET's own instance of it, the original. This note was rewritten the same day to teach both halves together — what our Portal is, and what a Product Portal is, so a reader can access ours and build their own; the earlier teaching (the Portal as only NayaNET's entrance) stands as history only, named here so no seat teaches it again. **NAMED BY SHAWN, 2026-12-13: the citizen's portal pages are called PRODUCT PORTALS — and Smart Clubs (Level 25) are product portals, where your commerce and your community meet behind one door. **HIS DIRECTION, 2026-12-13: a universal series of Portal backgrounds — the carbon fiber family raised to a high-tech mastery entrance, more abstract and neutral so it fits any topic, the citizen's own image behind it, the marble effect at the bottom kept. Staging first; his eye is the gate. (Portal line.)
 
 ## Machine Note
-
 ```json
 {
   "@context": "https://schema.org",
-  "@type": "Article",
+  "@type": "CreativeWork",
+  "name": "Naya Portal",
   "headline": "Naya Portal",
-  "description": "A Portal is a high-level, beautiful entrance page — and it is a template: every citizen gets one for their own memberships, clubs, courses, lessons, and products. It works free or paid — your visitor pays if there is a price, logs in, and boom, they are in that area. The Portal wears the citizen's own brand with their own background image behind it, and the same template fronts NayaNET's own Academy, Mastery, and Four Pillars, so the entrance is made once and never recreated.",
+  "description": "The Naya Portal is NayaNET's own entrance — the beautiful front door of this network, and the original of a template every citizen gets. That template is the Product Portal: your own portal pay page into your memberships, clubs, courses, lessons, and products — free or paid, you pay if it is paid, you log in, and boom, you are in that area. One entrance, made once and never recreated: ours carries our own products — the Academy, Mastery, and the Four Pillars — and yours carries your brand, with your own background image behind it.",
+  "url": "https://nayanet.app/hub#library/sn-5060",
   "datePublished": "2026-12-12T19:34:30Z",
-  "articleSection": "NayaNET Library",
-  "keywords": "Naya Portal, portal template, portal pay page, paywall page, membership login page, citizen branded entrance, Academy, Mastery, Four Pillars",
-  "topics": [
-    "Naya Portal",
-    "Portal Template",
-    "Membership Entrance"
-  ],
+  "author": {
+    "@type": "Organization",
+    "name": "NayaNET Library"
+  },
+  "keywords": "Naya Portal, Product Portal, portal template, portal pay page, paywall page, membership login page, citizen branded entrance, Smart Clubs, Academy, Mastery, Four Pillars",
   "about": [
     {
       "@type": "Thing",
       "name": "Naya Portal"
     },
     {
-      "@type": "WebSite",
-      "name": "NayaNET",
-      "url": "https://nayanet.app/"
+      "@type": "Thing",
+      "name": "Product Portal"
+    },
+    {
+      "@type": "Thing",
+      "name": "Portal Template"
+    },
+    {
+      "@type": "Thing",
+      "name": "Membership Entrance"
     }
   ],
   "mentions": [
@@ -90,29 +88,6 @@ The lesson: an entrance is not a page you recreate for every product — it is a
       "name": "Smart Clubs"
     }
   ],
-  "author": {
-    "@type": "Organization",
-    "name": "NayaNET",
-    "url": "https://nayanet.app/"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "NayaNET",
-    "url": "https://nayanet.app/"
-  },
-  "isPartOf": [
-    {
-      "@type": "CollectionPage",
-      "name": "NayaNET Library",
-      "url": "https://nayanet.app/hub"
-    },
-    {
-      "@type": "WebSite",
-      "name": "NayaNET",
-      "url": "https://nayanet.app/"
-    }
-  ],
-  "url": "https://nayanet.app/hub#/smart-notes/ibsmartnote20261212sn5060portal",
-  "sameAs": "https://github.com/SoulSchoolAcademy/NayaPOWER/blob/main/BRAIN/05-MEMORY/SMART-NOTES/2026/12/12/NAYANET-LIBRARY/SN-5060/IB-SMART-NOTE-20261212-sn5060-portal.md"
+  "sameAs": "https://nayanet.app/"
 }
 ```
