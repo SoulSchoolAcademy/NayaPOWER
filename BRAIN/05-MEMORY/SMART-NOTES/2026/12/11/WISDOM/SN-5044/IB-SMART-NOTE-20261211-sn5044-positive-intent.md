@@ -60,11 +60,11 @@ You gain a name for where you are standing, and a story that has already walked 
 
 - **@type:** Article
 - **headline:** Positive Intent
-- **description:** Something beautiful happens when your first question changes from "What can I get?" to "What good can I create?" Your intelligence has found a direction worth…
+- **description:** Something beautiful happens when your first question changes from "What can I get?" to "What good can I create?" Your intelligence has found a direction worth following. That is the chapter "Positive Intent", rung [+2] of the Wisdom Ladder. Its teaching, in the story's own closing words: Intent becomes real only when it lands as care another person can feel — learn how to care; do not just mean well.
 - **keywords:** Wisdom Ladder, Positive Intent, rung +2 of the Wisdom Ladder, positive intent, what good can I create, intent that lands as care, meaning well is not enough, learn how to care, Smart Note, NayaNET
 - **about:** The Wisdom Ladder (the nineteen-rung story of the Wisdom Ladder) · rung +2 — Positive Intent · the chapter's teaching: "Intent becomes real only when it lands as care another person can feel — learn how to care; do not just mean well." · connects to [+3] Awakening
 - **rung:** +2
-- **articleSection:** Wisdom
+- **articleSection:** Wisdom Ladder · Positive Intent · rung +2
 - **datePublished:** 2026-12-11T20:30:00Z
 - **author:** NayaNET (Organization, https://nayanet.app/)
 - **publisher:** NayaNET (Organization, https://nayanet.app/)
