@@ -60,11 +60,11 @@ You gain a name for where you are standing, and a story that has already walked 
 
 - **@type:** Article
 - **headline:** Conscious Competence
-- **description:** There is a quiet greatness in being someone whose words can be trusted, whose promises can be believed and whose work makes life better for those who depend upon it.…
+- **description:** There is a quiet greatness in being someone whose words can be trusted, whose promises can be believed and whose work makes life better for those who depend upon it. That is the chapter "Conscious Competence", rung [+5] of the Wisdom Ladder. Its teaching, in the story's own closing words: Become someone others can rely on — distinguish a promise from a result, an implementation from a verification, an assumption from a fact; asking for qualified help is not weakness.
 - **keywords:** Wisdom Ladder, Conscious Competence, rung +5 of the Wisdom Ladder, conscious competence, someone others can rely on, promise versus result, implementation versus verification, assumption versus fact, asking for qualified help, Smart Note, NayaNET
 - **about:** The Wisdom Ladder (the nineteen-rung story of the Wisdom Ladder) · rung +5 — Conscious Competence · the chapter's teaching: "Become someone others can rely on — distinguish a promise from a result, an implementation from a verification, an assumption from a fact; asking for qualified help is not weakness." · connects to [+6] Applied Intelligence
 - **rung:** +5
-- **articleSection:** Wisdom
+- **articleSection:** Wisdom Ladder · Conscious Competence — Becoming Someone Others Can Rely On · rung +5
 - **datePublished:** 2026-12-11T20:30:00Z
 - **author:** NayaNET (Organization, https://nayanet.app/)
 - **publisher:** NayaNET (Organization, https://nayanet.app/)
