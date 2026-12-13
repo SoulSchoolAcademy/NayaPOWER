@@ -14,7 +14,7 @@ SN-5076 · SYSTEM / NayaNET Library
 The videos worth your time, brought to where you already are. You should not have to leave your own world and wander a stranger's platform to watch what your network loves.
 
 ## In a Nutshell
-The YouTube Feed is a hub of its own inside the Hub: a feed filled straight from YouTube on the subjects the citizen chooses, presented as living boards in the family frame — watchable, commentable, shareable, and savable like everything else here.
+The YouTube Feed is a hub of its own inside the Hub: a feed filled straight from YouTube on the subjects the citizen chooses, presented as living boards in the family frame — watchable, commentable, shareable, and savable like everything else here. The videos worth your time, brought to where you already are. You should not have to leave your own world and wander a stranger's platform to watch what your network loves.
 
 ## What It's Not
 It is not an embedded afterthought, and it is not a link farm that throws you off the network. The videos live here as citizens of the feed, under the same laws as every other board.
