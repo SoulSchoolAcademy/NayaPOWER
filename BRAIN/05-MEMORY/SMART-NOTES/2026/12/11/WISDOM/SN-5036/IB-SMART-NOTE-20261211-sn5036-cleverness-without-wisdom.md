@@ -60,11 +60,11 @@ You gain a name for where you are standing, and a story that has already walked 
 
 - **@type:** Article
 - **headline:** Cleverness Without Wisdom
-- **description:** You can master the art of winning, accumulate a fortune and outsmart everyone around you — yet never understand that your greatest loss was the person you became…
+- **description:** You can master the art of winning, accumulate a fortune and outsmart everyone around you — yet never understand that your greatest loss was the person you became along the way. That is the chapter "Cleverness Without Wisdom", rung [-6] of the Wisdom Ladder. Its teaching, in the story's own closing words: Being clever enough to take is not being wise enough to deserve — cleverness without wisdom always bills someone else.
 - **keywords:** Wisdom Ladder, Cleverness Without Wisdom, rung −6 of the Wisdom Ladder, cleverness without wisdom, winning at someone else's cost, find the bill for every win, clever enough to take, wise enough to deserve, Smart Note, NayaNET
 - **about:** The Wisdom Ladder (the nineteen-rung story of the Wisdom Ladder) · rung −6 — Cleverness Without Wisdom · the chapter's teaching: "Being clever enough to take is not being wise enough to deserve — cleverness without wisdom always bills someone else." · connects to [−5] The Destructive Pattern
 - **rung:** −6
-- **articleSection:** Wisdom
+- **articleSection:** Wisdom Ladder · Cleverness Without Wisdom — The Exploiter · rung −6
 - **datePublished:** 2026-12-11T20:30:00Z
 - **author:** NayaNET (Organization, https://nayanet.app/)
 - **publisher:** NayaNET (Organization, https://nayanet.app/)
