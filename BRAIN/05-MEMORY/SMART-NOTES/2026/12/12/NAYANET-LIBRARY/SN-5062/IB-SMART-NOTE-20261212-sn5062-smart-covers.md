@@ -14,7 +14,7 @@ SN-5062 · SYSTEM / NayaNET Library
 Every feed in the network wears a face. Smart Covers are how that face is chosen — by the citizen, from real choices, presented like the cover of a book you would be proud to hand someone.
 
 ## In a Nutshell
-A Smart Cover is the living cover at the head of a citizen's hub: a journey through their country and their places, in film. It breathes with their day — morning feels like morning, and if it is snowing where they are, their cover snows.
+A Smart Cover is the living cover at the head of a citizen's hub: a journey through their country and their places, in film. It breathes with their day — morning feels like morning, and if it is snowing where they are, their cover snows. Smart Covers are how that face is chosen — by the citizen, from real choices, presented like the cover of a book you would be proud to hand someone.
 
 ## What It's Not
 It is not a banner ad, and it is not a static photo stretched into place. A cover that cannot change, speak, or carry the citizen's own media is just wallpaper — and wallpaper is exactly what this system refuses to ship.
