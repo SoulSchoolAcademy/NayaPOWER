@@ -14,7 +14,7 @@ SN-5065 · SYSTEM / NayaNET Library
 Your world, laid out in days. The calendar is where your time lives in this network — and because it is yours, it is also the doorway to your numbers: every day on it opens the stats of that day.
 
 ## In a Nutshell
-The Smart Calendar is the citizen's world in time: their days, appointments, notes, and seasons, presented as a living deck. Tap a day and you are inside it — its notes, its bookings, its reports — and one button, Your Stats, carries you from that day straight into your Dashboard for that day.
+The Smart Calendar is the citizen's world in time: their days, appointments, notes, and seasons, presented as a living deck. Tap a day and you are inside it — its notes, its bookings, its reports — and one button, Your Stats, carries you from that day straight into your Dashboard for that day. Your world, laid out in days — the calendar is where your time lives in this network.
 
 ## What It's Not
 It is not a grid of empty boxes borrowed from old software. And it is not a diary the system reads over your shoulder — what you put in your days is yours.
