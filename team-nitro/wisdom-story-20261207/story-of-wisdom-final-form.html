@@ -9838,16 +9838,24 @@ html.naya-boot.naya-live body{pointer-events:auto}
   }
   function arm(){
     if (done || !interactive()) return false;
+    /* one produced frame, proven two ways — the rAF pair, or a short
+       timer if rAF is starved on a slow first paint; first wins,
+       release() is idempotent. */
     if (window.requestAnimationFrame){
       requestAnimationFrame(function(){ requestAnimationFrame(release); });
-    } else release();
+    }
+    setTimeout(release, 300);
     return true;
   }
   if (!arm()){
+    /* watch for as long as the veil stands — a slow boot's long tasks
+       can outlast any fixed watch, and the release matters exactly on
+       those boots. The watch ends when the original gate lifts the
+       veil (nothing left to release) or on a generous 300s bound. */
     var iv = setInterval(function(){
       if (!html.classList.contains('naya-boot') || arm()) clearInterval(iv);
     }, 100);
-    setTimeout(function(){ clearInterval(iv); }, 9500);
+    setTimeout(function(){ clearInterval(iv); }, 300000);
   }
 })();
 </script>
