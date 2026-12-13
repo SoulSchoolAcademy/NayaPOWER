@@ -60,11 +60,11 @@ You gain a name for where you are standing, and a story that has already walked 
 
 - **@type:** Article
 - **headline:** Systemic Harm
-- **description:** Imagine a machine that gets better and better at making the world worse. Now imagine nobody stops it because everyone believes it is doing its job. That is the…
+- **description:** Imagine a machine that gets better and better at making the world worse. Now imagine nobody stops it because everyone believes it is doing its job. That is the chapter "Systemic Harm", rung [-7] of the Wisdom Ladder. Its teaching, in the story's own closing words: Harm multiplies through systems — what you build carries your values into rooms you will never enter.
 - **keywords:** Wisdom Ladder, Systemic Harm, rung −7 of the Wisdom Ladder, systemic harm, systems that reward the wrong things, audit what your systems reward, harm multiplies through systems, values carried into every room, Smart Note, NayaNET
 - **about:** The Wisdom Ladder (the nineteen-rung story of the Wisdom Ladder) · rung −7 — Systemic Harm · the chapter's teaching: "Harm multiplies through systems — what you build carries your values into rooms you will never enter." · connects to [−6] Cleverness Without Wisdom
 - **rung:** −7
-- **articleSection:** Wisdom
+- **articleSection:** Wisdom Ladder · Systemic Harm · rung −7
 - **datePublished:** 2026-12-11T20:30:00Z
 - **author:** NayaNET (Organization, https://nayanet.app/)
 - **publisher:** NayaNET (Organization, https://nayanet.app/)
