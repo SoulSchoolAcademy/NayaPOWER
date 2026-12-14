@@ -33404,7 +33404,18 @@ aside.rail, header.top, #naya-notif-bar, #uhTop{
    into icon balls: a small labelled Main Menu button opens a
    dropdown of the FULL LABELLED buttons, stacked, scrollable; the
    menu hides away when closed and never sits on the page. Desktop
-   keeps its standing bar (and the cloned Portal tags). */
+   keeps its standing bar (and the cloned Portal tags).
+   ═══ K10 SUPERSESSION (Shawn, live, 2026-12-14 ~08:27 MST) ═══
+   The added Main Menu button was wrong: it stood as its own bar
+   ABOVE the bar while the button row stood in the bar — the icons
+   blocked the screen and the added menu blocked it more. His
+   mechanism, verbatim in the cure report: no second menu button,
+   nothing above the bar; the three-line button ALREADY in the
+   bar (.rail-toggle, in the feed bar) BECOMES the main menu; the
+   top button row comes OUT of the mobile bar entirely — its items
+   live in the dropdown, full labels, stacked, scrollable; the bar
+   itself stays clean; the freed space lets the cover stack
+   breathe. The seats and behaviour below are that mechanism. */
 #ntMainBtn{display:none}
 #ntMainMenu{display:none}
 /* ═══ PHONE TOP BAR — THE BALLS STAND (CURE2, defect 1) ═══
@@ -33434,9 +33445,17 @@ aside.rail, header.top, #naya-notif-bar, #uhTop{
   #uhTop .up-actions .hub-ico svg{width:28px!important;height:28px!important}
 }
 @media (max-width:640px){
-  #ntMainBtn{display:inline-flex;align-items:center;gap:9px;font-family:Manrope,"Segoe UI",system-ui,sans-serif;font-size:16px;font-weight:700;color:#fff;background:linear-gradient(160deg,#26272c,#121317 60%,#0a0b0d);border:1.5px solid rgba(255,255,255,.35);border-radius:999px;padding:9px 18px 9px 12px;cursor:pointer;box-shadow:0 6px 14px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.22)}
-  #ntMainBtn .nt-main-ico{display:inline-flex;width:30px;height:30px;border-radius:50%;background:#050607;border:1.5px solid #8e24aa;align-items:center;justify-content:center;box-shadow:0 0 10px rgba(142,36,170,.55)}
-  #ntMainBtn .nt-main-ico svg{width:17px;height:17px}
+  /* K10: the top button row leaves the mobile bar entirely — its
+     items live in the dropdown below. The base's seat rule for the
+     row (#uhTop .ph-actions-row.up-actions, specificity (1,2,0),
+     !important) is beaten by the body prefix (1,2,1); the script
+     additionally holds the row down with an inline !important
+     while the phone form stands (see dressMainMenu), so the row
+     is gone whichever base rule wins today. The ≤640 ball seats
+     above stand inert under this hide — they style a row that no
+     longer renders at phone widths. Desktop is untouched: its
+     standing labelled bar is not in this band. */
+  body #uhTop .ph-actions-row.up-actions{display:none!important}
   #ntMainMenu{display:none;position:fixed;left:8px;right:8px;top:118px;z-index:2147482000;max-height:68vh;overflow-y:auto;background:linear-gradient(165deg,#17181d,#0c0d10 60%,#08090b);border:1.5px solid rgba(255,255,255,.2);border-radius:14px;padding:8px;box-shadow:0 18px 44px rgba(0,0,0,.65)}
   #ntMainMenu.on{display:block}
   #ntMainMenu .nt-mm-row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#050607;border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:10px 14px;margin:0 0 6px;font-family:Manrope,"Segoe UI",system-ui,sans-serif;font-size:17px;font-weight:700;color:#fff;cursor:pointer}
@@ -33944,8 +33963,74 @@ function ntLibGate(){
 window.addEventListener('hashchange', function(){ setTimeout(ntLibGate, 60); setTimeout(ntLibGate, 700); });
 setInterval(ntLibGate, 1500);
 
-/* ═══ MOBILE MAIN MENU — behaviour ═══ */
-function ntMainMenuClose(){ var m = document.getElementById('ntMainMenu'); if (m) m.classList.remove('on'); }
+/* ═══ MOBILE MAIN MENU — behaviour (K10 form) ═══
+   No button is created. The three-line button already in the
+   feed bar — .rail-toggle, aria "Menu — sidebar, smart messenger,
+   or neither", data-hub-menu-btn — BECOMES the main menu at phone
+   widths: the seam owns its tap at window capture (pointerdown is
+   cancelled, which suppresses the click the base's rail menu
+   would have opened on; a capture click-swallow absorbs any click
+   a browser still generates), and toggles the dropdown of the top
+   bar's own buttons instead. The rail menu it used to open is the
+   "other menu" Shawn ruled we do not need on mobile — the sidebar
+   still opens from the bottom bar (Ecosystem / Connect). Desktop
+   is untouched: every wire below is phone-gated, and the toggle
+   keeps its base behaviour there. */
+function ntMainMenuClose(){
+  var m = document.getElementById('ntMainMenu'); if (m) m.classList.remove('on');
+  var t = document.querySelector('.rail-toggle'); if (t) t.setAttribute('aria-expanded', 'false');
+}
+/* the row's name for one top button, read off a clone with the
+   seam's own .eco-tip removed — plainName reads textContent,
+   which carries the tip's text and doubles names that have no
+   aria-label (the standing build's "Back to my worldBack to my
+   world" row). */
+function ntMenuName(b){
+  var c = b.cloneNode(true);
+  var tip = c.querySelector('.eco-tip'); if (tip) tip.remove();
+  var n = (c.getAttribute('aria-label') || c.textContent || '').replace(/\s+/g, ' ').trim();
+  return n.replace(/^[^A-Za-z]+/, '').trim();
+}
+function ntMainMenuToggle(){
+  var menu = ntMainMenuBuild();
+  var t = document.querySelector('.rail-toggle');
+  var hc = document.getElementById('hubMenuChoices'); if (hc) hc.hidden = true;
+  if (menu.classList.contains('on')) { ntMainMenuClose(); return; }
+  if (t) {
+    var r = t.getBoundingClientRect();
+    menu.style.top = Math.round(r.bottom + 8) + 'px';
+    t.setAttribute('aria-expanded', 'true');
+  }
+  menu.classList.add('on');
+}
+/* The wire's state lives on window, NOT in closure variables:
+   this seam's script can be executed more than once in a page's
+   life (the Hub re-runs appended scripts — proven in this cure's
+   debug drives: two executions registered two handlers, and every
+   tap toggled twice, landing closed). A closure guard cannot see
+   the other execution; a window mark can. The same double-run is
+   why the standing seam guards its work with DOM marks — this
+   wire now follows the house pattern. */
+function ntWireMainMenu(){
+  if (window.__ntMenuWire) return; window.__ntMenuWire = 1;
+  var S = window.__ntMenuState || (window.__ntMenuState = { tapAt: 0, swallow: false });
+  window.addEventListener('pointerdown', function(e){
+    var t = e.target && e.target.closest ? e.target.closest('.rail-toggle') : null;
+    if (!t || !phone()) return;
+    e.preventDefault();
+    S.swallow = true;
+    var now = Date.now();
+    if (now - S.tapAt < 350) return;
+    S.tapAt = now;
+    ntMainMenuToggle();
+  }, true);
+  window.addEventListener('click', function(e){
+    var t = e.target && e.target.closest ? e.target.closest('.rail-toggle') : null;
+    if (!t) { S.swallow = false; return; }
+    if (!phone()) return;
+    if (S.swallow) { e.stopImmediatePropagation(); e.preventDefault(); S.swallow = false; }
+  }, true);
+}
 function ntMainMenuBuild(){
   var menu = document.getElementById('ntMainMenu');
   if (!menu) {
@@ -33958,8 +34043,7 @@ function ntMainMenuBuild(){
   menu.innerHTML = '';
   var btns = document.querySelectorAll('.up-actions .up-act');
   btns.forEach(function(b){
-    if (!b.id || b.getBoundingClientRect().width === 0 && b.offsetParent === null) {}
-    var name = plainName(b);
+    var name = ntMenuName(b);
     if (!name) return;
     var color = '';
     try { color = getComputedStyle(b).getPropertyValue('--ac').trim(); } catch (e) {}
@@ -33981,29 +34065,28 @@ function ntMainMenuBuild(){
   return menu;
 }
 function dressMainMenu(){
-  if (!phone()) return;
+  var old = document.getElementById('ntMainBtn');
+  if (old) old.remove(); /* the added bar goes altogether (K10) */
   var row = document.querySelector('.ph-actions-row.up-actions') || document.querySelector('.up-actions');
-  if (!row || !row.parentElement) return;
-  if (document.getElementById('ntMainBtn')) return;
-  var btn = document.createElement('button');
-  btn.type = 'button';
-  btn.id = 'ntMainBtn';
-  btn.setAttribute('aria-label', 'Main Menu');
-  btn.setAttribute('aria-haspopup', 'menu');
-  btn.innerHTML = '<span class="nt-main-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span>Main Menu';
-  btn.addEventListener('click', function(e){
-    e.stopPropagation();
-    var menu = ntMainMenuBuild();
-    var r = btn.getBoundingClientRect();
-    menu.style.top = Math.round(r.bottom + window.scrollY - window.scrollY + 8) + 'px';
-    menu.style.top = Math.round(r.bottom + 8) + 'px';
-    menu.classList.toggle('on');
-  });
-  row.parentElement.insertBefore(btn, row);
+  if (phone()) {
+    ntWireMainMenu();
+    var t = document.querySelector('.rail-toggle');
+    if (t && !t.hasAttribute('data-nt-mainmenu')) {
+      t.setAttribute('data-nt-mainmenu', '1');
+      t.setAttribute('aria-haspopup', 'menu');
+    }
+    /* the row is out of the mobile bar: the CSS seat above hides
+       it, and this inline !important — re-asserted on the dress
+       cadence — holds it down whichever base rule wins today. */
+    if (row) row.style.setProperty('display', 'none', 'important');
+  } else {
+    if (row && row.style.getPropertyValue('display') === 'none') row.style.removeProperty('display');
+    ntMainMenuClose();
+  }
 }
 document.addEventListener('pointerdown', function(e){
   var m = document.getElementById('ntMainMenu');
-  if (m && m.classList.contains('on') && !m.contains(e.target) && e.target.id !== 'ntMainBtn' && !e.target.closest('#ntMainBtn')) ntMainMenuClose();
+  if (m && m.classList.contains('on') && !m.contains(e.target) && !(e.target.closest && e.target.closest('.rail-toggle'))) ntMainMenuClose();
 }, true);
 
 /* ═══ THE SOCIAL HUB MEGA MENU — behaviour ═══
