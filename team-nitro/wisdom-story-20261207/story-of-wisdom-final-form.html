@@ -5287,9 +5287,24 @@ show = function(name){ _show(name); syncChrome(); };
    and the seam's CSS does the showing. No login, no session record,
    no separate address: the owner reaches the editor at the book's own
    address by the path the owner naturally takes — opening it. */
+/* BOOK CURES R10 — THE CLAIM. One page, two modes, decided by who's
+   looking (Shawn, 2026-12-13 18:01 MST). The 2026-12-09 layer below read
+   the editor off store.mode alone; its default is 'owner' and the first
+   save() persists it, so every reader's device carried the editor home.
+   Ownership is now CLAIMED on the device: a ?owner= visit stamps the
+   claim (the system's standing claim-flag path); claim + mode together
+   open the editor. A device that never claimed reads as a viewer,
+   whatever its store carries from before. */
+function cureClaimed(){
+  try{
+    if (/[?&]owner=/.test(location.search)) localStorage.setItem('naya-wisdom-owner-claim','1');
+    return localStorage.getItem('naya-wisdom-owner-claim') === '1';
+  }catch(e){ return false; }
+}
+window.__cureClaimed = cureClaimed;
 var modeOwner = false;
 function applyMode(){
-  modeOwner = (store.mode === 'owner');
+  modeOwner = cureClaimed() && (store.mode === 'owner');
   if (window.NayaMember) NayaMember.setSignedIn(modeOwner);
   document.body.classList.toggle('page-owner', modeOwner);
   document.body.classList.toggle('page-viewer', !modeOwner);
@@ -10206,5 +10221,301 @@ html.naya-boot.naya-live body{pointer-events:auto}
 </script>
 </body>
 </html>
+
+<style id="bookcure-r10-css">
+/* ===== BOOK CURES R10 (Shawn, 2026-12-13) ===== */
+/* the viewer's Back ball — the clone seam's own ball construction
+   (radial obsidian, silver rim), seated exactly where the board's
+   edit pencil stands for the owner: top-left corner, 40px. */
+.cure-back{position:absolute;top:10px;left:10px;z-index:31;width:40px;height:40px;border-radius:50%;
+  border:1px solid rgba(142,36,170,.9);background:radial-gradient(circle at 32% 28%,#3a3f47,#14161a 62%,#0a0b0d);
+  box-shadow:0 10px 22px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.18);
+  display:none;place-items:center;cursor:pointer;padding:0}
+body.page-viewer .cure-back,body.cure-preview .cure-back{display:grid}
+/* the owner's visitor-preview: every building tool hides, exactly as a
+   visitor sees it; the flip pill below is the one tool that remains. */
+body.cure-preview .clone-plus,body.cure-preview .clone-tool,body.cure-preview .clone-btn-edit,
+body.cure-preview .tool-btn,body.cure-preview .add-btn,body.cure-preview .third-tool{display:none !important}
+/* the preview flip pill — the page's own pill language */
+.cure-flip{position:fixed;right:14px;bottom:100px;z-index:2147482000;display:none;align-items:center;gap:8px;
+  min-height:44px;padding:10px 18px;border-radius:999px;border:1.5px solid rgba(255,255,255,.4);
+  background:radial-gradient(circle at 36% 28%,#3a3f4a,#14161a 60%,#0a0b0d);color:#fff;
+  font-family:"Marcellus",serif;font-size:15px;letter-spacing:.04em;cursor:pointer;
+  box-shadow:0 10px 24px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.25)}
+.cure-flip.show{display:inline-flex}
+/* cure 5 — the middle board carries NO N by default (its seat stays in
+   the board's construction for the owner to fill; the default is empty).
+   The double-ID anchor outranks the chapterfix-r5 rule that re-seats the
+   N as block on button-carrying layers (#screen-slide .ib-layer
+   .lbr2-hasbtn .ib-n, specificity 1-3-0). */
+#screen-slide #slideTextCenter .ib-n{display:none !important}
+/* cures 2+5 — the player board is wall-to-wall buttons; its N comes off */
+.cure-n-off{display:none !important}
+#screen-slide .ib-layer:has(.pc-seat) .ib-n{display:none !important}
+/* cure 9 — the install panel's X, the page's own close construction
+   (.clone-x recipe), seated in the card's top-right corner, 44px tap target */
+#installPagePanel .ip-card{position:relative}
+#installPagePanel .ip-x{position:absolute;top:10px;right:10px;z-index:5;width:44px;height:44px;border-radius:50%;
+  border:1.5px solid rgba(255,255,255,.4);background:radial-gradient(circle at 36% 28%,#3a3f4a,#14161a 60%,#0a0b0d);
+  color:#fff;font-size:24px;line-height:1;display:grid;place-items:center;cursor:pointer;
+  box-shadow:0 8px 18px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.25)}
+/* cure 8 — the fullscreen gallery image cross-fades as it steps */
+.cure-gal-img{transition:opacity .15s ease}
+@media (max-width:640px){
+  /* cure 6 — no sticky N on mobile: the day bar (which carries the N)
+     scrolls away with the page like everything else */
+  .daybar{position:static !important}
+  /* cure 7 — the Join button auto-fits its board on the phone: the slot
+     takes the board's full content width, the button may not exceed it,
+     and font inflation is switched off for the button */
+  .chapterfix-midbtn{width:100%;display:flex;justify-content:center}
+  .chapterfix-midbtn .lbr2-btn{max-width:100%;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  /* cure 3 — the player fits WITHIN its board: trimmed side padding,
+     a control row that can wrap instead of spilling, smaller deck
+     buttons, and the voice orb capped to the board's width */
+  #screen-slide .pc-seat .pm-top{padding-right:12px}
+  #screen-slide .pc-seat .pm-main{padding-left:10px;padding-right:10px}
+  #screen-slide .pc-seat .deck-ctl{flex-wrap:wrap;row-gap:6px}
+  #screen-slide .pc-seat .hbtn{width:44px;height:44px;flex-basis:44px}
+  #screen-slide .pc-seat .hero-play{width:64px;height:64px;flex-basis:64px}
+  #screen-slide .pc-seat .orb-wrap{width:min(228px,60vw);height:min(228px,60vw)}
+  /* the deck's status pill must FIT its row, never spill past the
+     board's right edge (it grows when the chapter plays): capped,
+     ellipsised, and the row's title shrinks instead of pushing it out */
+  #screen-slide .pc-seat .pm-top{min-width:0}
+  #screen-slide .pc-seat .np-tag{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #screen-slide .pc-seat .deck-status{max-width:44%;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+}
+@media (max-width:480px){
+  .chapterfix-midbtn .lbr2-btn{font-size:17px;padding-left:18px;padding-right:18px}
+}
+</style>
+<script id="bookcure-r10">
+/* ===== BOOK CURES R10 — behaviour (Shawn, 2026-12-13) =====
+   One page, two modes, decided by who's looking. Viewer mode: the
+   authoring layer (plus, pencils, edit orbs, board tools) is REMOVED
+   from the DOM — not hidden — and a Back ball stands in the top-left
+   seat the pencil held. Editor mode (claimed owner): every tool
+   stands, plus the view-as-visitor preview flip. */
+(function(){
+  'use strict';
+  var AUTH = '.clone-plus,.clone-tool,.clone-btn-edit,.tool-btn,.add-btn,.third-tool';
+  var CHEV = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg>';
+  function claimed(){ try{ return !!window.__cureClaimed && window.__cureClaimed(); }catch(e){ return false; } }
+  function previewing(){ return document.body.classList.contains('cure-preview'); }
+  function viewerFace(){ return document.body.classList.contains('page-viewer') || previewing(); }
+
+  function stripAuth(){
+    if (previewing()) return;              /* preview hides by CSS — reversible */
+    if (!document.body.classList.contains('page-viewer')) return;
+    document.querySelectorAll(AUTH).forEach(function(el){ el.remove(); });
+  }
+  function goBack(){
+    if (typeof window.__stepBack === 'function'){ window.__stepBack(); return; }
+    var fb = document.getElementById('btnBack'); if (fb) fb.click();
+  }
+  function syncBack(){
+    var show = viewerFace();
+    document.querySelectorAll('.ib-layer').forEach(function(layer){
+      var b = layer.querySelector('.cure-back');
+      if (show && !b){
+        b = document.createElement('button');
+        b.type = 'button'; b.className = 'cure-back';
+        b.setAttribute('aria-label', 'Back');
+        b.innerHTML = CHEV;
+        b.addEventListener('click', function(ev){ ev.stopPropagation(); goBack(); });
+        layer.appendChild(b);
+      }
+      if (b) b.style.display = show ? 'grid' : 'none';
+    });
+  }
+  function hidePlayerN(){
+    document.querySelectorAll('.ib-layer').forEach(function(layer){
+      if (layer.querySelector('.pc-seat'))
+        layer.querySelectorAll('.ib-n').forEach(function(n){ n.classList.add('cure-n-off'); });
+    });
+  }
+  /* the preview flip — visible only to a claimed owner, in both faces */
+  var flip = null;
+  function syncFlip(){
+    var c = claimed();
+    if (c && !flip){
+      flip = document.createElement('button');
+      flip.type = 'button'; flip.className = 'cure-flip';
+      flip.setAttribute('aria-label', 'View as visitor');
+      flip.textContent = 'View as visitor';
+      flip.addEventListener('click', function(){
+        var pv = document.body.classList.toggle('cure-preview');
+        if (pv){ if (window.NayaMember) NayaMember.setSignedIn(false); }
+        else if (typeof window.refreshPageMode === 'function'){ window.refreshPageMode(); }
+        flip.textContent = pv ? 'Back to editor' : 'View as visitor';
+        flip.setAttribute('aria-label', pv ? 'Back to editor' : 'View as visitor');
+        sync();
+      });
+      document.body.appendChild(flip);
+    }
+    if (flip) flip.classList.toggle('show', c);
+  }
+  /* cure 9 — the install panel's X */
+  function installX(){
+    var panel = document.getElementById('installPagePanel');
+    if (!panel || panel.querySelector('.ip-x')) return;
+    var card = panel.querySelector('.ip-card'); if (!card) return;
+    var x = document.createElement('button');
+    x.type = 'button'; x.className = 'ip-x';
+    x.setAttribute('aria-label', 'Close');
+    x.innerHTML = '&times;';
+    x.addEventListener('click', function(){ panel.hidden = true; });
+    card.appendChild(x);
+  }
+  /* cure 8 — swipe gallery inside fullscreen. The gallery runs over the
+     current view's standing images in their standing order (the chapter
+     boards' pictures; in the depth view, the depth's pictures). */
+  var GAL = { set: [], idx: 0, img: null };
+  function galSet(){
+    /* the gallery runs over the book's own pictures in their standing
+       order — every chapter's images as they stand in the book's
+       records (GROUPS), duplicates removed. */
+    var srcs = [];
+    try{
+      if (typeof GROUPS !== 'undefined' && GROUPS && GROUPS.length){
+        for (var i = 0; i < GROUPS.length; i++){
+          var g = GROUPS[i]; if (!g) continue;
+          [g.img, g.img2].forEach(function(s){
+            if (s && srcs.indexOf(s) < 0) srcs.push(s);
+          });
+        }
+      }
+    }catch(e){}
+    return srcs;
+  }
+  function galBuild(){
+    GAL.set = []; GAL.img = null;
+    var body = document.getElementById('fsBody'); if (!body) return;
+    var img = body.querySelector('.fs-img') || body.querySelector('.ib-img-el') || body.querySelector('img');
+    if (!img) return;
+    var srcs = galSet();
+    if (srcs.length < 2){
+      var scope = document;
+      var depth = document.getElementById('depthView');
+      if (depth && !depth.hidden) scope = depth;
+      else { var act = document.querySelector('.screen.active'); if (act) scope = act; }
+      srcs = [];
+      scope.querySelectorAll('.ib-img-el').forEach(function(im){
+        var s = im.getAttribute('src'); if (s && srcs.indexOf(s) < 0) srcs.push(s);
+      });
+    }
+    if (!srcs.length) return;
+    GAL.set = srcs;
+    GAL.idx = Math.max(0, srcs.indexOf(img.getAttribute('src')));
+    GAL.img = img;
+    img.classList.add('cure-gal-img');
+  }
+  function galStep(d){
+    if (!GAL.img || GAL.set.length < 2) return false;
+    GAL.idx = (GAL.idx + d + GAL.set.length) % GAL.set.length;
+    var img = GAL.img;
+    img.style.opacity = '0';
+    setTimeout(function(){ img.src = GAL.set[GAL.idx]; img.style.opacity = '1'; }, 150);
+    return true;
+  }
+  /* the image boards' own fs door is dead in the base build: a capture
+     listener on the slide steps the page forward on any tap inside an
+     image board (.ib-img) and swallows the click before the fullscreen
+     handler hears it. This window-capture listener stands in front of
+     it for that one case and opens the page's own fullscreen overlay
+     with the board's picture; every other fs door keeps its own path,
+     and the observer below adds the swipe to all of them. */
+  window.addEventListener('click', function(e){
+    var btn = e.target && e.target.closest ? e.target.closest('.fs-btn') : null;
+    if (!btn || !btn.closest('#screen-slide')) return;
+    var layer = btn.closest('.ib-layer');
+    if (!layer || !layer.classList.contains('ib-img')) return;
+    var img = layer.querySelector('.ib-img-el');
+    if (!img) return;
+    e.stopImmediatePropagation();
+    e.preventDefault();
+    var ov = document.getElementById('fsView');
+    var body = document.getElementById('fsBody');
+    if (!ov || !body) return;
+    var title = document.getElementById('fsTitle');
+    if (title){
+      var head = layer.querySelector('.chapter-head');
+      title.textContent = head ? head.textContent.trim() : 'Full screen';
+    }
+    body.innerHTML = '<img class="fs-img" src="' + img.getAttribute('src') + '" alt="" />';
+    ov.hidden = false;
+    setTimeout(galBuild, 40);
+  }, true);
+  var fsOv = document.getElementById('fsView');
+  if (fsOv){
+    new MutationObserver(function(){
+      if (!fsOv.hidden) setTimeout(galBuild, 40);
+    }).observe(fsOv, { attributes: true, attributeFilter: ['hidden'] });
+    var px = null, py = null, swiped = false;
+    fsOv.addEventListener('pointerdown', function(e){ px = e.clientX; py = e.clientY; swiped = false; }, true);
+    fsOv.addEventListener('pointerup', function(e){
+      if (px === null) return;
+      var dx = e.clientX - px, dy = e.clientY - py; px = null;
+      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4){
+        if (galStep(dx < 0 ? 1 : -1)){ swiped = true; setTimeout(function(){ swiped = false; }, 350); }
+      }
+    }, true);
+    fsOv.addEventListener('click', function(e){ if (swiped){ e.stopPropagation(); e.preventDefault(); } }, true);
+    document.addEventListener('keydown', function(e){
+      if (fsOv.hidden) return;
+      if (e.key === 'ArrowRight') galStep(1);
+      else if (e.key === 'ArrowLeft') galStep(-1);
+    });
+    /* touch swipes are claimed by the overlay (capture, in front of the
+       page's own touch-step, which must never turn the page underneath
+       the fullscreen view) */
+    var tx = null, ty = null;
+    document.addEventListener('touchstart', function(e){
+      if (fsOv.hidden || !e.target.closest || !e.target.closest('#fsView')) return;
+      var t = e.touches[0]; tx = t.clientX; ty = t.clientY;
+      e.stopPropagation();
+    }, true);
+    document.addEventListener('touchmove', function(e){
+      if (fsOv.hidden || tx === null) return;
+      if (e.target.closest && e.target.closest('#fsView')) e.preventDefault();
+    }, { capture: true, passive: false });
+    document.addEventListener('touchend', function(e){
+      if (fsOv.hidden || tx === null) return;
+      var t = e.changedTouches[0];
+      var dx = t.clientX - tx, dy = t.clientY - ty; tx = null;
+      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) galStep(dx < 0 ? 1 : -1);
+    }, true);
+  }
+  /* cure 6 — the day bar stands in a fixed header zone outside the
+     screens' scrollers, so nothing scrolling ever carried it away. On
+     mobile it now folds as the reader scrolls (the page's own fold,
+     the .folded state it already takes when idle) and returns at the
+     top: no N stays fixed on the screen while the page moves. */
+  if (window.matchMedia && window.matchMedia('(max-width: 640px)').matches){
+    document.addEventListener('scroll', function(e){
+      var bar = document.querySelector('.daybar');
+      if (!bar) return;
+      var t = e.target;
+      var top = (t === document) ? (window.scrollY || 0) : (t.scrollTop || 0);
+      if (top > 40) bar.classList.add('folded');
+      else if (top === 0) bar.classList.remove('folded');
+    }, true);
+  }
+  function sync(){ stripAuth(); syncBack(); hidePlayerN(); syncFlip(); installX(); }
+  var pending = null;
+  function syncSoon(){ if (pending) return; pending = setTimeout(function(){ pending = null; sync(); }, 120); }
+  new MutationObserver(syncSoon).observe(document.body, { childList: true, subtree: true });
+  ['show','renderSlide','showEnd'].forEach(function(name){
+    var orig = window[name];
+    if (typeof orig === 'function'){
+      window[name] = function(){ var r = orig.apply(this, arguments); setTimeout(sync, 30); return r; };
+    }
+  });
+  sync();
+  setTimeout(sync, 600);
+  setTimeout(sync, 2000);
+})();
+</script>
 </body>
 </html>
