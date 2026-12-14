@@ -33335,63 +33335,33 @@ aside.rail, header.top, #naya-notif-bar, #uhTop{
 
 /* ═══ THE SOCIAL HUB MEGA MENU (Shawn ~20:22–20:27 MST) ═══
    The website/social entry, opened FULL SCREEN: named services
-   with their icons first, ONE Other last, per-field Save. What is
+   with their icons first, ONE Other last, per-field Save — built
+   from the Smart Button kit (Smart_Button__1.html, sha 8f8621e2…):
+   the .bb-seg graphite button, the .bb-in input and the .bb-libitem
+   row, declarations verbatim, scoped to this surface. What is
    entered becomes the citizen's Social Hub — the hub of hubs —
    and the menu shows it forming. Saves write the standing list
    path (localStorage mw.set.pluslinks, the panel's own shape);
-   the store write-back stays item 26's, and the menu says so.
-   ── CURE2 SOURCING CURE (defect 5): every button/input/row part
-   below is the Smart Button kit's OWN code, taken byte for byte
-   from Smart_Button__1.html (sha256 8f8621e2…) by build-cure2.py
-   — the kit's rules stand unscoped, exactly as the kit wrote
-   them; the only additions are the SEATING overrides after them
-   (sizing/positioning only, in the kit's own scoped idiom — cf.
-   the kit's .sb-page / .sb-linkrow / .sb-pop-x seats). The first
-   build's scoped re-declarations (and its invented .bb-segbtn
-   class and .bb-libitem:hover glow, which are not in the kit)
-   are removed. The .nt-mega-* rules are this surface's own seats
-   (the sheet, the head, the icon ball that hosts the page's own
-   cover-icon output) — not kit parts, and never claimed as such. */
+   the store write-back stays item 26's, and the menu says so. */
 #ntMega{position:fixed;inset:0;z-index:2147483000;background:rgba(3,4,6,.82);display:flex;align-items:stretch;justify-content:center}
 #ntMega[hidden]{display:none}
 .nt-mega-sheet{flex:1;max-width:860px;margin:0 auto;overflow-y:auto;background:linear-gradient(165deg,#17181d,#0c0d10 55%,#08090b);border-left:1.5px solid rgba(255,255,255,.22);border-right:1.5px solid rgba(255,255,255,.22);padding:22px 18px 34px;color:#fff;font-family:Manrope,"Segoe UI",system-ui,sans-serif}
 .nt-mega-head{display:flex;align-items:flex-start;gap:14px;margin-bottom:6px}
 .nt-mega-title{font-family:Marcellus,Georgia,serif;font-size:30px;line-height:1.15;margin:0}
 .nt-mega-sub{font-size:17px;line-height:1.45;color:#e8e8ee;margin:2px 0 18px}
+#ntMega .bb-xbtn{margin-left:auto;flex:none;width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(255,255,255,.35);background:linear-gradient(160deg,#26272c,#121317 60%,#0a0b0d);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.22)}
+#ntMega .bb-xbtn svg{width:20px;height:20px}
 .nt-mega-sec{font-size:14px;font-weight:700;letter-spacing:.14em;color:#cfd2dc;margin:20px 0 10px}
+#ntMega .bb-libitem{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border:1.5px solid rgba(255,255,255,.28);border-radius:14px;padding:12px 16px;background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(0,0,0,.35));margin-bottom:12px}
+#ntMega .bb-libitem:hover{border-color:var(--mc,#fff);box-shadow:0 0 14px var(--mc,transparent)}
 .nt-mega-ball{flex:none;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#0a0a0c;border:1.5px solid var(--mc,rgba(255,255,255,.35));box-shadow:0 0 12px var(--mc,transparent)}
 .nt-mega-ball svg{width:26px;height:26px}
 .nt-mega-ball .nt-mega-ini{font-size:19px;font-weight:800;color:#fff}
-.bb-seg{display:inline-flex;gap:8px;flex-wrap:wrap;justify-content:center}
-.bb-seg button{font-family:Manrope,"Segoe UI",system-ui,sans-serif;font-size:17px;font-weight:700;color:#fff;
-  background:linear-gradient(160deg,#26272c,#121317 60%,#0a0b0d);border:1.5px solid rgba(255,255,255,.35);
-  border-radius:999px;padding:10px 20px;cursor:pointer;box-shadow:0 6px 14px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.22)}
-.bb-seg button[aria-pressed="true"]{border-color:#fff;background:linear-gradient(160deg,#3a3b44,#1a1b20 60%,#101114);
-  box-shadow:0 6px 14px rgba(0,0,0,.6),0 0 14px rgba(109,40,201,.45),inset 0 1px 0 rgba(255,255,255,.3)}
-.bb-seg button:disabled{opacity:.38;cursor:default}
-.bb-in,.bb-sel{font-family:Manrope,"Segoe UI",system-ui,sans-serif;font-size:17px;color:#fff;
-  background:linear-gradient(160deg,#1b1c20,#0e0f11);border:1.5px solid rgba(255,255,255,.4);border-radius:12px;
-  padding:11px 16px;min-width:260px;box-shadow:inset 0 2px 6px rgba(0,0,0,.7)}
-.bb-in:focus,.bb-sel:focus{outline:2px solid rgba(139,92,246,.8);outline-offset:1px}
-.bb-lib{display:flex;flex-direction:column;gap:14px;margin-top:20px}
-.bb-libitem{display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:space-between;
-  border:1.5px solid rgba(255,255,255,.28);border-radius:14px;padding:12px 16px;
-  background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(0,0,0,.35))}
-.bb-libname{font-size:19px;font-weight:700;color:#fff}
-.bb-xbtn{width:50px;height:50px;border-radius:50%;border:2px solid rgba(255,255,255,.35);color:#fff;cursor:pointer;
-  background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.30),transparent 46%),conic-gradient(from 210deg,#33333b,#17171c,#26262d,#141418,#33333b);
-  display:grid;place-items:center}
-.bb-xbtn svg{width:22px;height:22px}
-@media (max-width:760px){
-  .bb-in,.bb-sel{min-width:min(300px,86vw)}
-}
-/* SEATING — sizing/positioning only: the X at the head row's right
-   edge · the input taking the row's free width (the kit's own
-   .sb-linkrow/.sb-page seats do the same in the kit's idiom) ·
-   the name holding its seat width so the rows align. */
-#ntMega .bb-xbtn{margin-left:auto;flex:none}
-#ntMega .bb-in{flex:1 1 200px;min-width:200px}
-#ntMega .bb-libname{min-width:128px}
+#ntMega .bb-libname{font-size:19px;font-weight:700;color:#fff;min-width:128px}
+#ntMega .bb-in{font-family:Manrope,"Segoe UI",system-ui,sans-serif;font-size:17px;color:#fff;background:linear-gradient(160deg,#1b1c20,#0e0f11);border:1.5px solid rgba(255,255,255,.4);border-radius:12px;padding:11px 16px;box-shadow:inset 0 2px 6px rgba(0,0,0,.7);flex:1;min-width:200px}
+#ntMega .bb-in:focus{outline:2px solid rgba(139,92,246,.8);outline-offset:1px}
+#ntMega .bb-segbtn{font-family:Manrope,"Segoe UI",system-ui,sans-serif;font-size:17px;font-weight:700;color:#fff;background:linear-gradient(160deg,#26272c,#121317 60%,#0a0b0d);border:1.5px solid rgba(255,255,255,.35);border-radius:999px;padding:10px 20px;cursor:pointer;box-shadow:0 6px 14px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.22)}
+#ntMega .bb-segbtn[aria-pressed="true"]{border-color:#fff;background:linear-gradient(160deg,#3a3b44,#1a1b20 60%,#101114);box-shadow:0 6px 14px rgba(0,0,0,.6),0 0 14px rgba(109,40,201,.45),inset 0 1px 0 rgba(255,255,255,.3)}
 .nt-mega-preview{display:flex;gap:12px;flex-wrap:wrap;align-items:center;border:1.5px dashed rgba(255,255,255,.3);border-radius:14px;padding:14px 16px;min-height:74px}
 .nt-mega-chip{display:inline-flex;align-items:center;gap:8px;border:1.5px solid rgba(255,255,255,.3);border-radius:999px;padding:6px 14px 6px 8px;font-size:15px;font-weight:700;color:#fff;background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(0,0,0,.3))}
 .nt-mega-chip .nt-mega-ball{width:30px;height:30px}
@@ -33407,33 +33377,8 @@ aside.rail, header.top, #naya-notif-bar, #uhTop{
    keeps its standing bar (and the cloned Portal tags). */
 #ntMainBtn{display:none}
 #ntMainMenu{display:none}
-/* ═══ PHONE TOP BAR — THE BALLS STAND (CURE2, defect 1) ═══
-   The first build hid the bar at phone widths (the Main Menu was
-   to replace it). Two failures rode on that: the hide itself lost
-   — the base's #uhTop seat rule (#uhTop .ph-actions-row.up-actions
-   {display:flex!important}, specificity 1,2,0) beats a lone-class
-   !important — so the row stood anyway; and at ~5s a base
-   conversion pass rebuilds every .up-act button down to a bare
-   text node (its .hub-ico and .eco-tip spans removed), which the
-   <=1023px icons-only band's font-size:0 then shrink-wraps to a
-   10x10 dot. The ruled phone form stands instead: the bar of balls
-   at its ruled size (51x44, the 34px jewel, the glyph grown
-   inside) BESIDE the Main Menu's labelled access — the seats below
-   are #uhTop-scoped so they win the seat, and the script's icon
-   harvest/re-seat (below) keeps every ball's icon standing
-   against the conversion pass. */
 @media (max-width:640px){
-  #uhTop .ph-actions-row.up-actions{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;overflow-x:auto!important;align-items:center!important;gap:6px!important;padding:6px 4px!important}
-  #uhTop .ph-actions-row.up-actions .up-act{flex:0 0 auto!important;width:51px!important;height:44px!important;min-width:0!important;padding:0!important;align-items:center!important;justify-content:center!important}
-  /* the glyph at its ruled size, deterministically: the seam's 82%
-     rule resolves against whatever wrapper the conversion pass
-     seats the svg in (measured 25px once wrapped); 82% of the 34px
-     jewel seat IS 28px — the round candidate's proven glyph — so
-     at phone widths the seat is stated in px. Desktop keeps the
-     seam's standing 82% rule untouched. */
-  #uhTop .up-actions .hub-ico svg{width:28px!important;height:28px!important}
-}
-@media (max-width:640px){
+  .up-actions{display:none!important}
   #ntMainBtn{display:inline-flex;align-items:center;gap:9px;font-family:Manrope,"Segoe UI",system-ui,sans-serif;font-size:16px;font-weight:700;color:#fff;background:linear-gradient(160deg,#26272c,#121317 60%,#0a0b0d);border:1.5px solid rgba(255,255,255,.35);border-radius:999px;padding:9px 18px 9px 12px;cursor:pointer;box-shadow:0 6px 14px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.22)}
   #ntMainBtn .nt-main-ico{display:inline-flex;width:30px;height:30px;border-radius:50%;background:#050607;border:1.5px solid #8e24aa;align-items:center;justify-content:center;box-shadow:0 0 10px rgba(142,36,170,.55)}
   #ntMainBtn .nt-main-ico svg{width:17px;height:17px}
@@ -33455,33 +33400,11 @@ aside.rail, header.top, #naya-notif-bar, #uhTop{
 @media (max-width:640px){
   .ph-head{display:flex!important;flex-direction:column!important;align-items:center!important}
   .ph-head .ph-avwrap{margin-top:10px!important}
-  /* CURE2 (defect 3): the medallion disc paints 144px tall inside a
-     wrap that reserves only 124px of flow height — the disc's visual
-     bottom overhangs the wrap's flow bottom by 20px, so the standing
-     10px gap seated the name 10px INTO the disc. The intro board's
-     top margin grows by the overhang: name's top = flow bottom +
-     30px = disc bottom + 10px of clear air. */
-  .ph-head #phIntroBoard{margin-top:30px!important;text-align:center!important}
+  .ph-head #phIntroBoard{margin-top:10px!important;text-align:center!important}
   .ph-head .ph-intro-motto-row{justify-content:center!important}
   .ph-head .ph-pointsrow{margin-top:12px!important}
   .ph-head>*+*{margin-top:10px}
 }
-
-/* ═══ LIBRARY ALL — THE KEEP READING SEAT STANDS (CURE2, defect 2) ═══
-   The base's R7 continuous-scroll rule hides the feed's own
-   .ib-unfold-next button everywhere (.ib-unfold-next{display:none
-   !important}) on the promise that a companion script loads the
-   next page on scroll. In the Library All view that leaves the
-   citizen at 3 of the 32 level notes with no visible way forward
-   (the button stands in the DOM at 0x0, its handler working —
-   proven by driving it). The cure restores the page's OWN button
-   in the Library view only: the script below seats .nt-lib on the
-   feed element while the library route stands, and this rule —
-   specificity 0,3,0 over R7's 0,1,0 — lets the button render
-   there. Every other stream keeps R7's design untouched; the
-   button's own handler pages the window (3 at a time) to the end
-   of the set and then stops offering itself. */
-.show-feed.nt-lib .ib-unfold-next{display:block!important}
 </style>
 <script id="hub-nametag-20261213-js">
 /* ═══ HUB NAME TAG · SWITCHER SEAT · PLUS-MENU ROOT CURE — 2026-12-13
@@ -33540,36 +33463,6 @@ function dress(b, name, colour){
 function dressBar(){
   var btns = document.querySelectorAll('.up-actions .up-act');
   for (var i = 0; i < btns.length; i++) dress(btns[i]);
-}
-/* — CURE2 (defect 1): the icon harvest + re-seat. A base conversion
-   pass (~5s after navigation, mutation-logged in the cure round's
-   probes) rebuilds every .up-act button down to a bare text node —
-   its .hub-ico and .eco-tip spans removed — leaving the buttons to
-   shrink-wrap to 10x10 dots under the icons-only band's
-   font-size:0. The seam script runs BEFORE that pass, while the
-   buttons still carry their static icons: harvest each button's
-   own .hub-ico markup the first time it is seen, and re-seat it
-   (plus the tag) whenever a later pass strips it. The Settings
-   button, which the pass leaves standing, is a no-op here. — */
-function ntHarvestIco(b){
-  if (!b || b.__ntIco) return;
-  var ico = b.querySelector('.hub-ico');
-  if (ico) b.__ntIco = ico.outerHTML;
-}
-function ntReseatIcons(){
-  var btns = document.querySelectorAll('.up-actions .up-act');
-  for (var i = 0; i < btns.length; i++){
-    var b = btns[i];
-    ntHarvestIco(b);
-    if (b.__ntIco && !b.querySelector('.hub-ico')) b.insertAdjacentHTML('afterbegin', b.__ntIco);
-    if (b.hasAttribute('data-nametag') && !b.querySelector('.eco-tip')){
-      var nm = b.getAttribute('data-nametag');
-      var col = (b.style.getPropertyValue('--eco-c') || '').trim();
-      b.removeAttribute('data-nametag');
-      dress(b, nm, col || undefined);
-      ntHarvestIco(b);
-    }
-  }
 }
 function dressSwitcher(){
   var add = document.querySelector('.lens-tabs .lens-add');
@@ -33650,7 +33543,6 @@ function nameIt(host){
   var ons = document.querySelectorAll('[data-nametag].tip-on');
   for (var i = 0; i < ons.length; i++) if (ons[i] !== host) { ons[i].classList.remove('tip-on'); delete ons[i].dataset.ntSwallow; }
   clampTip(host);
-  delete host.dataset.ntGo;
   host.classList.add('tip-on');
   host.dataset.ntSwallow = '1';
   host.dataset.ntAt = String(Date.now());
@@ -33739,7 +33631,6 @@ window.addEventListener('pointerdown', function(e){
        Messenger in the middle — and the tap is fully owned here, so
        neither the room overlay nor the full-tab route ever fires. */
     if (namedBefore(host) || !coarse()){
-      host.dataset.ntGo = String(Date.now());
       delete host.dataset.ntSwallow;
       forgetName(host);
       host.classList.remove('tip-on');
@@ -33752,7 +33643,7 @@ window.addEventListener('pointerdown', function(e){
     return;
   }
   if (!coarse()) return;
-  if (namedBefore(host)) { host.dataset.ntGo = String(Date.now()); delete host.dataset.ntSwallow; forgetName(host); host.classList.remove('tip-on'); return; } /* a new gesture: it goes */
+  if (namedBefore(host)) { delete host.dataset.ntSwallow; forgetName(host); host.classList.remove('tip-on'); return; } /* a new gesture: it goes */
   nameIt(host);
   e.preventDefault(); e.stopPropagation();
 }, true);
@@ -33769,13 +33660,6 @@ window.addEventListener('pointerdown', function(e){
 window.addEventListener('touchstart', function(e){
   var host = guardHost(e);
   if (!host) return;
-  /* CURE2 (defect 1): pointerdown fires BEFORE touchstart in the
-     same gesture. A GO gesture was already judged and stamped at
-     pointerdown (ntGo); this phase must not re-name it — re-naming
-     here would cancel the click the GO exists to release (and, on
-     the Message seat, would re-show the tag over the stage the GO
-     just opened). The stamp is fresh only within its own gesture. */
-  if (host.dataset.ntGo && Date.now() - Number(host.dataset.ntGo) < 600) return;
   if (namedBefore(host)){
     if (host.id === 'msgbtn') e.preventDefault();
     return;
@@ -33897,7 +33781,7 @@ function fixSidebar(){
 }
 
 /* — dress now, and keep dressing as the page's own seams rebuild — */
-function dressAll(){ dressBar(); ntReseatIcons(); dressMainMenu(); dressSwitcher(); fixSidebar(); dressChooser(); ntLibGate(); }
+function dressAll(){ dressBar(); dressMainMenu(); dressSwitcher(); fixSidebar(); dressChooser(); }
 window.addEventListener('hashchange', function(){ setTimeout(dressAll, 350); });
 window.addEventListener('pointerdown', function(){
   if (!document.querySelector('.lens-tabs .lens-add[data-nt-eco]')) dressSwitcher();
@@ -33921,28 +33805,6 @@ try {
   moTop.observe(document.body, { childList: true, subtree: true });
   setTimeout(function(){ try { moTop.disconnect(); } catch (err) {} }, 120000);
 } catch (err) {}
-/* the bar's own watcher (cure2): the conversion pass can strike at
-   any re-render, not only at boot — the re-seat stands guard on the
-   row for the page's life. It cannot loop: where every icon stands,
-   the re-seat changes nothing and fires no mutation. */
-try {
-  var moBar = new MutationObserver(function(){ ntReseatIcons(); });
-  var barRowEl = document.querySelector('.up-actions');
-  if (barRowEl) moBar.observe(barRowEl, { childList: true, subtree: true });
-} catch (err) {}
-
-/* — CURE2 (defect 2): the Library gate. While the library route
-   stands, the feed element carries .nt-lib and the page's own
-   Keep reading button renders (see the CSS seat above); on every
-   other route the class comes off and R7's design stands. — */
-function ntLibGate(){
-  var feed = document.querySelector('.show-feed');
-  if (!feed) return;
-  var on = /feed-library/.test(location.hash || '');
-  if (feed.classList.contains('nt-lib') !== on) feed.classList.toggle('nt-lib', on);
-}
-window.addEventListener('hashchange', function(){ setTimeout(ntLibGate, 60); setTimeout(ntLibGate, 700); });
-setInterval(ntLibGate, 1500);
 
 /* ═══ MOBILE MAIN MENU — behaviour ═══ */
 function ntMainMenuClose(){ var m = document.getElementById('ntMainMenu'); if (m) m.classList.remove('on'); }
@@ -34029,9 +33891,6 @@ var NT_SOCIAL_SLOTS = [
 ];
 var NT_PLUS_KEY = 'mw.set.pluslinks';
 var ntMegaHost = null;
-/* CURE2 (defect 4): a citizen's dismissal stands until the panel
-   itself closes — see ntMegaWatch. */
-var ntMegaDismissed = false;
 function ntSocialList(){
   try { var raw = localStorage.getItem(NT_PLUS_KEY); if (raw) { var v = JSON.parse(raw); if (Array.isArray(v)) return v; } } catch (e) {}
   return [];
@@ -34067,14 +33926,14 @@ function ntMegaRow(slot, list){
   row.innerHTML = '<span class="nt-mega-ball" style="--mc:' + slot.color + '"></span>' +
     '<span class="bb-libname">' + slot.label + '</span>' +
     '<input class="bb-in" type="url" inputmode="url" autocomplete="off" spellcheck="false">' +
-    '<span class="bb-seg"><button type="button">Save</button></span>';
+    '<button type="button" class="bb-segbtn">Save</button>';
   var ball = row.querySelector('.nt-mega-ball');
   ball.innerHTML = ntSocialBall({ label: slot.preset, url: found ? found.url : ('https://' + slot.ph.split('/')[0]) }, slot.color);
   var input = row.querySelector('.bb-in');
   input.setAttribute('placeholder', slot.ph);
   input.setAttribute('aria-label', slot.label + ' — the address');
   if (found) input.value = found.url;
-  var btn = row.querySelector('.bb-seg button');
+  var btn = row.querySelector('.bb-segbtn');
   if (found && found.url) btn.setAttribute('aria-pressed', 'true');
   btn.addEventListener('click', function(){
     var url = input.value.trim();
@@ -34093,7 +33952,6 @@ function ntMegaRow(slot, list){
 }
 function openMegaMenu(){
   if (document.getElementById('ntMega')) return;
-  ntMegaDismissed = false;
   var list = ntSocialList();
   var mega = document.createElement('div');
   mega.id = 'ntMega';
@@ -34106,7 +33964,7 @@ function openMegaMenu(){
     '<div class="nt-mega-head"><div><h2 class="nt-mega-title">Your Social Hub</h2>' +
     '<p class="nt-mega-sub">Everywhere you are online, in one hub — the hub of hubs. What you enter here stands on your page as your links.</p></div>' +
     '<button type="button" class="bb-xbtn" aria-label="Close the Social Hub menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>' +
-    '<div class="nt-mega-sec">YOUR SITES</div><div class="nt-mega-rows bb-lib"></div>' +
+    '<div class="nt-mega-sec">YOUR SITES</div><div class="nt-mega-rows"></div>' +
     '<div class="nt-mega-sec">STANDING ON YOUR PAGE</div><div class="nt-mega-preview"></div>' +
     '<p class="nt-mega-note">Saving keeps your links on this device and shows them on your cover right away. Writing them back to your NayaNET record is your own decision — that door is item 26, and it stays yours.</p>';
   mega.appendChild(sheet);
@@ -34123,13 +33981,13 @@ function openMegaMenu(){
     '<span class="bb-libname">OTHER</span>' +
     '<input class="bb-in nt-other-name" type="text" autocomplete="off" spellcheck="false" placeholder="Name it — e.g. My podcast" aria-label="Other — name it">' +
     '<input class="bb-in nt-other-url" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="paste the address" aria-label="Other — the address">' +
-    '<span class="bb-seg"><button type="button">Save</button></span>';
+    '<button type="button" class="bb-segbtn">Save</button>';
   if (first) {
     orow.querySelector('.nt-other-name').value = first.label || '';
     orow.querySelector('.nt-other-url').value = first.url || '';
-    orow.querySelector('.bb-seg button').setAttribute('aria-pressed', 'true');
+    orow.querySelector('.bb-segbtn').setAttribute('aria-pressed', 'true');
   }
-  orow.querySelector('.bb-seg button').addEventListener('click', function(){
+  orow.querySelector('.bb-segbtn').addEventListener('click', function(){
     var nm = orow.querySelector('.nt-other-name').value.trim();
     var url = orow.querySelector('.nt-other-url').value.trim();
     var keep = ntSocialList().filter(function(e){
@@ -34141,7 +33999,7 @@ function openMegaMenu(){
     if (url) keep.push({ label: nm || url, url: url });
     ntSocialSave(keep);
     first = url ? { label: nm || url, url: url } : null;
-    var b = orow.querySelector('.bb-seg button');
+    var b = orow.querySelector('.bb-segbtn');
     b.setAttribute('aria-pressed', url ? 'true' : 'false');
     b.textContent = 'Saved';
     setTimeout(function(){ b.textContent = 'Save'; }, 1600);
@@ -34154,11 +34012,6 @@ function openMegaMenu(){
   ntMegaRenderPreview();
 }
 function closeMegaMenu(){
-  /* the dismissal is recorded BEFORE the host panel is restored:
-     the watch below would otherwise see the panel's fields visible
-     again within its 900ms tick and re-open the menu over the
-     citizen's close — the walk's "X did not close it" defect. */
-  ntMegaDismissed = true;
   var mega = document.getElementById('ntMega');
   if (mega) mega.remove();
   if (ntMegaHost) { ntMegaHost.style.display = ''; ntMegaHost = null; }
@@ -34166,17 +34019,6 @@ function closeMegaMenu(){
 /* the trigger: the standing panel's fields appearing in the DOM */
 function ntMegaWatch(){
   if (document.getElementById('ntMega')) return;
-  /* CURE2 (defect 4): after a dismissal the menu stays closed while
-     the panel stands open; the dismissal clears only when the
-     panel itself closes (its field no longer rendered), so the
-     panel's next genuine open raises the menu again. */
-  if (ntMegaDismissed){
-    var f0 = document.querySelector('input[data-f]');
-    if (!f0) { ntMegaDismissed = false; return; }
-    var r0 = f0.getBoundingClientRect();
-    if (r0.width < 40 || r0.height < 10) ntMegaDismissed = false;
-    return;
-  }
   var f = document.querySelector('input[data-f]');
   if (!f) return;
   /* the panel's fields also stand in the DOM while it is closed —
