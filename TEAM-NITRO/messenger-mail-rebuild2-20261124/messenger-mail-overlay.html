@@ -60843,8 +60843,8 @@ body.rh-mail #rh-seat {
 #rh-seat #mailDate { width: 100% !important; }
 
 </style>
-<script id="rehost-seam-v7">
-/* ═══ CURED SEAM seam-rehost-v7.js — THE MESSENGER CURE (2026-12-13) ═══
+<script id="rehost-seam-v8">
+/* ═══ CURED SEAM seam-rehost-v8.js — THE MESSENGER CURE (2026-12-13) ═══
    Shawn's word heads this build: "You need to get that mail and
    Messenger done right… Can you just get it right?" One method
    only: clone the Hub exactly — cover, profile, button rows,
@@ -60863,7 +60863,20 @@ body.rh-mail #rh-seat {
        host's boot canonicalization is not a navigation);
    C-D the seating watch no longer dies at 120 ticks.
    ═══════════════════════════════════════════════════════════ */
-/* ═══ REHOST SEAM v4 — MAIL ON THE HUB CLONE (Leg 1, 2026-12-13) ═══
+/* ═══ REHOST SEAM v6 — MAIL ON THE HUB CLONE (Leg 1 + Phase 3) ═══
+   v6 = v5 + the Phase 3 mail-side cures (2026-12-13):
+   8. The DM face and the face toggle are RETIRED in Mail —
+      chat lives in Messenger now. The facetoggle, #face-dm and
+      the #ft-dm tab are removed at seating and kept removed;
+      the mail face is forced on every tick.
+   9. CHAT RE-POINTS TO MESSENGER: a capture-phase interceptor
+      sends every [data-pc-act="chat"] click to the person's
+      conversation on the Messenger surface
+      (messenger.nayanet.app/?with=<alias> from the card's
+      data-pc-alias, read off the card element); a #ft-dm click,
+      if the tab ever re-stands, goes to the Messenger root.
+      Mail's own openPersonDM never runs.
+   ═══ REHOST SEAM v4 — MAIL ON THE HUB CLONE (Leg 1, 2026-12-13) ═══
    The base is the served Hub, cloned whole (sha256 f33193eb…).
    THE BOTTOM IS A TRANSPLANT, not a rebuild (Shawn 2026-12-13
    ~07:23 MST: "you're going to put on the mail one — you did it
@@ -60891,7 +60904,7 @@ body.rh-mail #rh-seat {
 (function () {
   'use strict';
   if (window.__rehostMail) return;
-  window.__rehostMail = { version: 'rehost-7-cure', seated: false, app: null };
+  window.__rehostMail = { version: 'rehost-8-cure', seated: false, app: null };
   var appEl = document.querySelector('.lc-app');
   window.__rehostMail.appFound = !!appEl;
 
@@ -60938,6 +60951,30 @@ body.rh-mail #rh-seat {
     shell.classList.add('rail-collapsed');
     shell.classList.add('rail-right-collapsed');
     document.body.classList.add('rail-right-collapsed');
+  }
+
+  /* ── Phase 3: DM retirement + CHAT re-pointing ── */
+  function retireDm() {
+    var fd = document.getElementById('face-dm');
+    if (fd) fd.remove();
+    var tog = document.querySelector('.lc-facetoggle');
+    if (tog) tog.remove();
+    var fdm = document.getElementById('ft-dm');
+    if (fdm) fdm.remove();
+  }
+  if (!window.__rhChatRepoint) {
+    window.__rhChatRepoint = true;
+    window.addEventListener('click', function (e) {
+      var t = e.target && e.target.closest ? e.target.closest('[data-pc-act="chat"], #ft-dm') : null;
+      if (!t) return;
+      e.preventDefault(); e.stopPropagation();
+      var alias = '';
+      if (t.id !== 'ft-dm') {
+        var card = t.closest ? t.closest('[data-pc-alias]') : null;
+        alias = (card && card.getAttribute('data-pc-alias')) || t.getAttribute('data-pc-alias') || '';
+      }
+      window.location.href = 'https://messenger.nayanet.app/' + (alias ? '?with=' + encodeURIComponent(String(alias).toLowerCase()) : '');
+    }, true);
   }
 
 
@@ -61012,6 +61049,7 @@ body.rh-mail #rh-seat {
       host.appendChild(appEl);
     } else if (host && host.id !== 'rh-seat') { host.id = 'rh-seat'; }
     openMailFace();
+    retireDm();
     stripSocial(appEl);
     if (document.title !== 'Smart Mail — NayaNET') document.title = 'Smart Mail — NayaNET';
     window.__rehostMail.seated = appEl.parentElement === host;
@@ -61078,6 +61116,75 @@ body.rh-mail #rh-seat {
   else arm();
 })();
 
+</script>
+
+<style id="avatar-initial-cure-20261213">
+/* ═══ AVATAR-INITIAL CURE (2026-12-13, Shawn's order — the gray blob beside
+   his name, asked for daily for a week-plus; plus the points-placement
+   ruling of the same call). Three cures, this block only. ═══ */
+/* 1 · THE NAME MEDALLION'S LETTER READS. The Dec-5 initials fit set the
+   letter's size (0.80) and centre, and both hold — the geometry was never
+   the defect. The PAINT is: proven by bisect on the live page (hiding the
+   glyph layer drops the face median from 93 to 16 — the wash lives in the
+   glyph's paint, not the core, marble, rings, or backdrop). The letter
+   paints in fine brushed-metal stripes (a repeating gradient of faint
+   white/dark scanlines), its ::before twin carries a BLACK text fill,
+   and the layer stack adds a white drop-shadow haze — at the medallion's
+   32px the letter's box is most of the face, so the whole disc reads as
+   one gray mass: the blob. (At the cover orb's 124px the same paint is a
+   small letter on a big dark core, which is why only the small seat
+   blobs.) Cure, scoped to this one family: the letter paints with the
+   bright end of the SAME metal and nothing over it — transparent text
+   fill so the gradient alone is the ink, the white haze off, one deep
+   seat shadow so the bright letter stands on the obsidian core. The
+   rules scope to #pname because the base letter rules out-rank a plain
+   family scope — proven by computed style and by the rendered crop:
+   base = gray disc, gray letter; cured = obsidian disc, bright letter. */
+#pname .ph-intro-orb .n-letter,#pname .ph-intro-orb .glyph::before{
+  background:linear-gradient(165deg,#ffffff 0%,#f7f9fc 30%,#dde3ea 48%,#b9c1cb 62%,#f2f5f8 82%,#ffffff 100%)!important;
+  -webkit-background-clip:text!important;background-clip:text!important;
+  -webkit-text-fill-color:transparent!important;color:transparent!important}
+#pname .ph-intro-orb .glyph{filter:none!important}
+#pname .ph-intro-orb .n-letter{filter:drop-shadow(0 .03em 0 rgba(10,10,14,.9)) drop-shadow(0 .07em .05em rgba(0,0,0,.95))!important}
+/* 2 · POINTS LEAVE THE MOBILE FRONT (Shawn's ruling, same call): on the
+   phone the points pill crashes into the cover's weather plaque; the
+   cover front on mobile is for the weather. Desktop is untouched —
+   points may sit over the name there, as today. */
+@media (max-width:768px){
+  #pointsdisplay{display:none!important}
+}
+</style>
+<script id="avatar-initial-cure-20261213-js">
+/* 3 · THE MEDALLION IS THE DOOR TO YOUR POINTS (Shawn's ruling): tap the
+   initial medallion beside the username → straight into the Dashboard,
+   where the points and stats are (dashboard.nayanet.app). Capture-phase,
+   so the tap never falls through to the name editor the name text opens. */
+(function(){
+  var URL_DASH = 'https://dashboard.nayanet.app';
+  function wire(){
+    var orb = document.querySelector('#pname .ph-intro-orb');
+    if(!orb || orb.getAttribute('data-avcure-dash') === '1') return;
+    orb.setAttribute('data-avcure-dash', '1');
+    orb.setAttribute('title', 'Your Dashboard — your points and stats');
+    orb.setAttribute('role', 'link');
+    orb.setAttribute('tabindex', '0');
+    var go = function(e){
+      if(e){ e.preventDefault(); e.stopPropagation(); }
+      window.location.href = URL_DASH;
+    };
+    orb.addEventListener('click', go, true);
+    orb.addEventListener('keydown', function(e){
+      if(e.key === 'Enter' || e.key === ' '){ go(e); }
+    });
+  }
+  wire();
+  document.addEventListener('DOMContentLoaded', wire);
+  [500, 1500, 3500, 8000, 20000].forEach(function(t){ setTimeout(wire, t); });
+  try{
+    var host = document.getElementById('pname') || document.body;
+    new MutationObserver(function(){ wire(); }).observe(host, { childList:true, subtree:true });
+  }catch(e){}
+})();
 </script>
 </body>
 </html>
