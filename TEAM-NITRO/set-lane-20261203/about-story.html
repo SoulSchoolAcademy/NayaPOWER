@@ -6658,40 +6658,12 @@ window.__cloneReport = function () { return window.__cloneState; };
         var b = self.blockAtDeck(current);
         if (b && b.layout !== 't3') main.classList.add('ub-' + b.layout);
       }
-      self.refreshBar();
     };
   };
   DeckAdapter.prototype.blockAtDeck = function (d) {
     var seen = -1;
     for (var i = 0; i < this.model.blocks.length; i++) { if (!this.model.blocks[i].removed) { seen++; if (seen === d) return this.model.blocks[i]; } }
     return null;
-  };
-  DeckAdapter.prototype.captureCurrent = function () {
-    /* read the live deck back into the model — the native gears
-       write the RUNTIME maps; the model learns from them */
-    var self = this, d = -1;
-    this.model.blocks.forEach(function (b) {
-      if (b.removed) return; d++;
-      var seats = b.layout === 't3' ? SLOT_ORDER : (b.layout === 'full' ? ['C'] : ['A', 'B']);
-      seats.forEach(function (slot, ci) {
-        var key = d + '-' + slot;
-        var prev = b.cells[ci];
-        if (RUNTIME_VID[key]) {
-          var nv = { type: 'video', src: RUNTIME_VID[key] };
-          if (prev && prev.type === 'video' && prev.src === RUNTIME_VID[key] && prev.ar) nv.ar = prev.ar; /* orientation survives the deck round-trip */
-          b.cells[ci] = nv;
-        }
-        else if (RUNTIME_IMG[key]) b.cells[ci] = { type: 'image', src: RUNTIME_IMG[key], ar: '916' };
-        else if (RUNTIME_TXT[key] !== undefined) {
-          /* if the deck still shows exactly the cell's composed
-             words, the cell's FORM survives untouched; words the
-             citizen rewrote in the deck's own editor come back
-             as their raw text — their words are the truth */
-          if (prev && prev.type === 'text' && composedText(normCell(prev)) === RUNTIME_TXT[key]) { /* keep form */ }
-          else b.cells[ci] = { type: 'text', label: b.title, text: RUNTIME_TXT[key] };
-        }
-      });
-    });
   };
   /* THE IN-BOARD SWITCHER, deck seat: the panel mounts inside
      the tapped board's own .ib-layer (absolute inset — the deck
@@ -6804,13 +6776,18 @@ window.__cloneReport = function () { return window.__cloneState; };
   };
   DeckAdapter.prototype.seatUI = function () {
     if (!this.owner) return;
-    var self = this;
+    /* THE TOP BAR IS GONE (Shawn, 2026-12-14): the invented toolbar
+       that stood at the top of this screen — Save & lock, Add a
+       smart block, Pour in words, Remove this block, Save to:
+       List / Vault / Project — was never asked for and is not part
+       of the Queen / universal block. Editing lives on the boards:
+       the edit button on each board, and the smart block button.
+       This seat now only lays the shared style sheet the in-board
+       switcher and the builder panels still use. */
     var style = document.createElement('style'); style.id = 'ub-style';
     style.textContent =
-      '#ubBar{margin:0 0 14px;padding:12px 14px;border:1px solid rgba(255,255,255,.16);border-radius:14px;background:rgba(255,255,255,.04)}'
-      + '.ub-btn{font-size:17px;padding:9px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;cursor:pointer;margin:4px 6px 4px 0;font-family:inherit}'
+      '.ub-btn{font-size:17px;padding:9px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;cursor:pointer;margin:4px 6px 4px 0;font-family:inherit}'
       + '.ub-btn:hover{background:rgba(255,255,255,.16)}'
-      + '.ub-msg{font-size:17px;color:#fff;margin:8px 0 0}'
       + '.ub-in{width:100%;box-sizing:border-box;font-size:17px;padding:10px 12px;margin:0 0 10px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(10,10,14,.85);color:#fff;font-family:inherit}'
       + '.ub-lay{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin:0 0 8px}'
       + '.ub-laybars{display:inline-flex;gap:3px;width:90px;height:16px}.ub-laybars i{display:block;background:rgba(255,255,255,.55);border-radius:2px}'
@@ -6818,221 +6795,8 @@ window.__cloneReport = function () { return window.__cloneState; };
       + '#slideMain.ub-t12 #slideBoardsA{flex:1 1 0}#slideMain.ub-t12 #slideBoardsB{flex:2 1 0}#slideMain.ub-t12 .pm-art{display:none}'
       + '#slideMain.ub-full #slideBoardsA,#slideMain.ub-full #slideBoardsB{display:none}';
     document.head.appendChild(style);
-    var bar = document.createElement('div'); bar.id = 'ubBar';
-    var host = document.querySelector('#screen-slide .panel-body') || document.getElementById('screen-slide');
-    if (host) host.insertBefore(bar, host.firstChild);
-    this.bar = bar; this.refreshBar();
-    bar.addEventListener('click', function (e) {
-      var btn = e.target.closest ? e.target.closest('[data-ub]') : null; if (!btn) return;
-      var act = btn.getAttribute('data-ub');
-      if (act === 'edit') self.enterEdit();
-      else if (act === 'save') self.save();
-      else if (act === 'add') self.toggleChooser();
-      else if (act === 'flow') self.toggleFlow();
-      else if (act === 'flowgo') self.runFlow();
-      else if (act === 'bform') self.setBlockForm(btn.getAttribute('data-form'));
-      else if (act === 'remove') self.removeCurrent(btn);
-      else if (act === 'lay') self.addBlock(btn.getAttribute('data-lay'));
-      else if (act === 'dest') self.setDest(btn.getAttribute('data-dest'));
-    });
-    bar.addEventListener('change', function (e) {
-      if (e.target && e.target.id === 'ubProjSel') self.projId = e.target.value;
-    });
-  };
-  DeckAdapter.prototype.refreshBar = function () {
-    if (!this.bar) return;
-    ensureFmtStyle(); /* the destination row's jewel pills are styled by the fmt sheet — it must exist from the first bar render, not only after a switcher panel opens (caught on the save-frame screenshot, 2026-12-05) */
-    var self = this;
-    var b = (typeof current !== 'undefined') ? this.blockAtDeck(current) : null;
-    if (!this.editing) {
-      this.bar.innerHTML = '<button type="button" class="ub-btn" data-ub="edit">✦ Edit this page</button>'
-        + '<p class="ub-msg">This is your page. Edit it — change pictures, words, videos; add a smart block; take one away. Save, and it stays.</p>';
-    } else {
-      this.bar.innerHTML = '<button type="button" class="ub-btn" data-ub="save">Save &amp; lock</button>'
-        + '<button type="button" class="ub-btn" data-ub="add">+ Add a smart block</button>'
-        + '<button type="button" class="ub-btn" data-ub="flow">Pour in words</button>'
-        + '<button type="button" class="ub-btn" data-ub="remove">Remove this block</button>'
-        + '<span class="ub-msg">Now editing: ' + esc(b ? b.title : '') + (b ? ' · ' + LAYOUTS[b.layout].glyph : '') + ' — the gears on each board change that board.</span>'
-        + (b && blockTextCells(b).length ? '<span class="ub-msg">Form of this block: <button type="button" class="ub-btn" data-ub="bform" data-form="headline">Headline</button><button type="button" class="ub-btn" data-ub="bform" data-form="bullets">Points</button><button type="button" class="ub-btn" data-ub="bform" data-form="raw">Raw text</button></span>' : '')
-        + '<div class="ub-destrow"><span class="ub-msg">Save to:</span>'
-        + [['list', 'List', '#8e24aa', 'rgba(142,36,170,.45)'], ['vault', 'Vault', '#0f52ba', 'rgba(15,82,186,.45)'], ['project', 'Project', '#07925f', 'rgba(7,146,95,.45)']].map(function (d) {
-            return '<button type="button" class="ub-sw-btn' + (self.saveDest === d[0] ? ' ub-sw-on' : '') + '" data-ub="dest" data-dest="' + d[0] + '" style="--c:' + d[2] + ';--cg:' + d[3] + '"><i></i>' + d[1] + '</button>';
-          }).join('')
-        + (self.saveDest === 'project' ? (self.projects && self.projects.length
-            ? '<select class="ub-in ub-projsel" id="ubProjSel">' + self.projects.map(function (p) { return '<option value="' + escA(p.id) + '"' + (self.projId === p.id ? ' selected' : '') + '>' + esc(p.name) + '</option>'; }).join('') + '</select>'
-            : '<span class="ub-msg">' + (self.projects === null ? 'Reading your projects…' : 'You have no projects yet — this save will go to your Vault.') + '</span>') : '')
-        + '</div>'
-        + '<div class="ub-chooser" hidden></div><div class="ub-flowbox" hidden></div><p class="ub-msg ub-note"></p>';
-    }
-  };
-  DeckAdapter.prototype.enterEdit = function () {
-    this.editing = true;
-    if (this.projects === null) this.loadProjects();
-    if (window.NayaMember && NayaMember.setSignedIn) NayaMember.setSignedIn(true);
-    this.refreshBar();
-    if (typeof renderSlide === 'function') renderSlide();
-  };
-  DeckAdapter.prototype.exitEdit = function () {
-    this.editing = false;
-    if (window.NayaMember && NayaMember.setSignedIn) NayaMember.setSignedIn(false);
-    this.refreshBar();
-    if (typeof renderSlide === 'function') renderSlide();
-  };
-  DeckAdapter.prototype.toggleChooser = function () {
-    var ch = this.bar.querySelector('.ub-chooser'); if (!ch) return;
-    if (!ch.hidden) { ch.hidden = true; return; }
-    ch.innerHTML = '<p class="ub-msg">Choose the block — the layout is the shape; every cell then chooses its own content.</p>'
-      + Object.keys(LAYOUTS).map(function (k) {
-          return '<button type="button" class="ub-btn ub-lay" data-ub="lay" data-lay="' + k + '"><span class="ub-laybars">' + LAYOUTS[k].spans.map(function (s) { return '<i style="flex:' + s + '"></i>'; }).join('') + '</span><span>' + LAYOUTS[k].glyph + ' — ' + LAYOUTS[k].name + '</span></button>';
-        }).join('');
-    ch.hidden = false;
-  };
-  DeckAdapter.prototype.toggleFlow = function () {
-    var fb = this.bar.querySelector('.ub-flowbox'); if (!fb) return;
-    if (!fb.hidden) { fb.hidden = true; return; }
-    fb.innerHTML = '<p class="ub-msg">Pour in your words — paste or dictate it all. The page formats it into chapters for you: a headline and the hook, then the points, board after board, as many as it takes.</p>'
-      + '<textarea class="ub-in" rows="6" placeholder="Say it all — the formatting is done for you"></textarea>'
-      + '<button type="button" class="ub-btn" data-ub="flowgo">Format it into chapters</button>';
-    fb.hidden = false;
-    var ta = fb.querySelector('textarea'); if (ta) ta.focus();
-  };
-  DeckAdapter.prototype.runFlow = function () {
-    var fb = this.bar.querySelector('.ub-flowbox'); if (!fb) return;
-    var ta = fb.querySelector('textarea'); if (!ta) return;
-    var blocks = autoFlow(ta.value);
-    if (!blocks.length) { ta.focus(); return; }
-    this.captureCurrentSafe();
-    var cur = this.blockAtDeck(current);
-    var ix = cur ? this.model.blocks.indexOf(cur) : this.model.blocks.length - 1;
-    this.model.blocks.splice.apply(this.model.blocks, [ix + 1, 0].concat(blocks));
-    this.applyModel();
-    current = this.model.blocks.slice(0, this.model.blocks.indexOf(blocks[0])).filter(function (x) { return !x.removed; }).length;
-    if (typeof renderSlide === 'function') renderSlide();
-    if (typeof show === 'function') { try { show('slide'); } catch (e) {} }
-    this.note('Your words are in — ' + blocks.length + (blocks.length === 1 ? ' chapter' : ' chapters') + ', formatted. Save & lock to keep them.');
-  };
-  DeckAdapter.prototype.setBlockForm = function (form) {
-    var b = this.blockAtDeck(current); if (!b) return;
-    this.captureCurrentSafe();
-    flowForm(b, form);
-    this.applyModel();
-    if (typeof renderSlide === 'function') renderSlide();
-    this.note('Same words, new form — nothing was lost. Save & lock to keep it.');
-  };
-  DeckAdapter.prototype.addBlock = function (layout) {
-    var libImg = (typeof EMBED !== 'undefined' && EMBED.slides && EMBED.slides[6]) || '';
-    var nb = newBlock(layout, 'New Block', demoCells(layout, 'New Block', libImg, 'headline'));
-    var cur = this.blockAtDeck(current);
-    var ix = cur ? this.model.blocks.indexOf(cur) : this.model.blocks.length - 1;
-    /* CAPTURE BEFORE SPLICE (the addBlock scramble, named in
-       REGRESSION-FIX-REPORT.md): captureCurrent reads the RUNTIME
-       maps, which are keyed by deck POSITION — capture while the
-       model still sits in pre-insertion order, so every block
-       learns its OWN cells. The splice then moves positions, and
-       applyModel re-seats the maps from the model wholesale, so
-       every later capture reads correctly-keyed seats. runFlow,
-       setBlockForm and removeCurrent already capture first —
-       addBlock was the one that spliced first. */
-    this.captureCurrentSafe();
-    this.model.blocks.splice(ix + 1, 0, nb);
-    this.applyModel();
-    current = this.model.blocks.slice(0, this.model.blocks.indexOf(nb)).filter(function (x) { return !x.removed; }).length;
-    if (typeof renderSlide === 'function') renderSlide();
-    if (typeof show === 'function') { try { show('slide'); } catch (e) {} }
-    this.note('Block added behind this one — it wears the demo for now. Change its boards with their gears, then Save & lock.');
-  };
-  DeckAdapter.prototype.captureCurrentSafe = function () { try { this.captureCurrent(); } catch (e) {} };
-  DeckAdapter.prototype.removeCurrent = function (btn) {
-    var b = this.blockAtDeck(current); if (!b) return;
-    if (!btn.getAttribute('data-armed')) { btn.setAttribute('data-armed', '1'); btn.textContent = 'Tap again to remove “' + b.title + '”'; return; }
-    this.captureCurrentSafe();
-    b.removed = true;
-    this.applyModel();
-    if (typeof renderSlide === 'function') renderSlide();
-    this.note('“' + b.title + '” is out. Save & lock to make it stay out.');
   };
   DeckAdapter.prototype.note = function (t) { var n = this.bar && this.bar.querySelector('.ub-note'); if (n) n.textContent = t; };
-  /* THE SAVE DESTINATIONS' REAL HOMES (Shawn, 2026-12-05
-     ~18:30 MST) — plain REST against the same store the engine
-     already uses, with the fx7 headers. List: smart_lists +
-     smart_list_items. Project: projects + project_intel_items. */
-  function restJSON(path, method, body, extraHeaders) {
-    var hdrs = body ? { 'Content-Type': 'application/json', 'Prefer': 'return=representation' } : {};
-    if (extraHeaders) for (var k in extraHeaders) hdrs[k] = extraHeaders[k];
-    return fetch(CFG.url + '/rest/v1/' + path, {
-      method: method || 'GET',
-      headers: hh(hdrs),
-      body: body ? JSON.stringify(body) : undefined, cache: 'no-store'
-    }).then(function (r) { if (!r.ok) throw new Error((method || 'GET') + ' ' + path.split('?')[0] + ' HTTP ' + r.status); return r.status === 204 ? null : r.json(); });
-  }
-  DeckAdapter.prototype.loadProjects = function () {
-    var self = this;
-    restJSON('projects?owner_alias=eq.' + encodeURIComponent(this.alias) + '&select=id,name&order=created_at').then(function (rows) {
-      self.projects = rows || [];
-      if (self.projects.length && !self.projId) self.projId = self.projects[0].id;
-      if (self.editing) self.refreshBar();
-    }).catch(function (e) { self.projects = []; self.state.errors.push('projects-load: ' + e.message); });
-  };
-  DeckAdapter.prototype.saveToList = function (ibId, title) {
-    var self = this;
-    var find = 'smart_lists?owner_alias=eq.' + encodeURIComponent(this.alias) + '&title=eq.' + encodeURIComponent('Saved Blocks') + '&select=id,title';
-    return restJSON(find).then(function (rows) {
-      if (rows && rows.length) return rows[0];
-      return restJSON('smart_lists', 'POST', { owner_alias: self.alias, title: 'Saved Blocks', category: 'Builder', source: 'citizen' }).then(function (made) { return made && made[0]; });
-    }).then(function (list) {
-      if (!list || !list.id) throw new Error('list home did not answer');
-      return restJSON('smart_list_items', 'POST', { list_id: list.id, owner_alias: self.alias, item_kind: 'smart_note', item_ref: ibId /* the list store's kind for a saved block — its check constraint allows text/person/smart_note (probed 2026-12-05) */, label: title, text: title })
-        .then(function () { return list; });
-    });
-  };
-  DeckAdapter.prototype.saveToProject = function (ibId, title) {
-    var selfP = this;
-    var proj = (this.projects || []).filter(function (p) { return p.id === selfP.projId; })[0];
-    if (!proj) return Promise.reject(new Error('no project chosen'));
-    return restJSON('project_intel_items?on_conflict=project_id,item_key', 'POST', {
-      project_id: proj.id, item_key: 'builder-block:' + ibId, title: title, state: 'queued', /* the PI store's state vocabulary (probed 2026-12-05): in-motion/queued/done-proven/summary/needs-his-hands/blocked — a block filed into a project is queued work */
-      detail: 'Saved from the Universal Builder — ' + this.page + '. The block model itself lives in the Vault as ' + ibId + '.',
-      note_refs: [ibId]
-    }, { Prefer: 'resolution=merge-duplicates,return=representation' }).then(function () { return proj; }); /* saving the same block to the same project twice updates its one PI item — the (project_id, item_key) unique key the PI lane's own upserts use */
-  };
-  DeckAdapter.prototype.setDest = function (d) {
-    this.saveDest = d;
-    if (d === 'project' && this.projects === null) this.loadProjects();
-    this.refreshBar();
-    this.note(d === 'vault' ? 'Saving goes to your Vault — auto-organized.' : (d === 'list' ? 'Saving adds this page to your Saved Blocks list.' : 'Saving files this page into the project you choose.'));
-  };
-  DeckAdapter.prototype.save = function () {
-    /* THE SAVE FRAME (Shawn, 2026-12-05 ~18:21 + ~18:30 MST):
-       one tap on Save — which sits in this bar beside the
-       destination row — and the save is a QUIET in-board state.
-       No dialog, no "add another?" question, ever. The block
-       model always lands in the Vault (its content home); the
-       chosen destination additionally files it where the
-       citizen pointed: their list, or their project. */
-    var self = this;
-    this.captureCurrentSafe();
-    var json = JSON.stringify(this.model);
-    var ibId = this.ibId(), title = 'Universal Builder — ' + this.page;
-    var dest = this.saveDest;
-    this.note('Saving…');
-    writeRow(ibId, title, this.alias, json).then(function () {
-      self.state.savedRow = ibId;
-      if (dest === 'list') return self.saveToList(ibId, title).then(function (list) { return 'your list “' + (list.title || 'Saved Blocks') + '”'; });
-      if (dest === 'project') {
-        if (self.projId) return self.saveToProject(ibId, title).then(function (proj) { return 'your project “' + proj.name + '”'; });
-        return 'your Vault (no project to file into yet)';
-      }
-      return 'your Vault';
-    }).then(function (where) {
-      self.exitEdit();
-      self.note('');
-      var m = self.bar.querySelector('.ub-msg'); if (m) m.textContent = 'Saved — to ' + where + '. Your page is locked; reload and it is still here.';
-    }).catch(function (e) {
-      self.state.errors.push('save: ' + e.message);
-      self.note('That did not save (' + e.message + ') — your edits are still on screen. Try Save again.');
-    });
-  };
-
   /* ---------- public API ---------- */
   window.NayaBuilder = {
     version: 2,
