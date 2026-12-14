@@ -10520,5 +10520,32 @@ body.cure-preview .tool-btn,body.cure-preview .add-btn,body.cure-preview .third-
   setTimeout(sync, 2000);
 })();
 </script>
+
+<style id="playerfit-r12-css">
+/* ===== BOOK PLAYER FIT R12 (Shawn, 2026-12-13 ~19:41 MST) =====
+   His eye on the live book: "the player gets cut right off... you gotta
+   make that PowerCast player fit perfectly in that spot... it's
+   glitching." His method: "It can be the full length out to the bottom.
+   You're not giving it the area that it can use" — and "make the
+   visual slightly smaller... move it over."
+   THE MECHANISM: the lbr2 foot-strip reservation
+   (.ib-layer.lbr2-foot > .pc-seat{bottom:118px}) holds the deck's seat
+   118px off its board's bottom, reserving a strip for a board button.
+   On the chapter screens that strip stands empty — its seat computes
+   display:none there, and on the [−9] board the strip does not exist
+   at all — so the reservation serves nothing and costs the player its
+   bottom: measured at 390px, board 587 tall, seat 465, the deck 532 —
+   its seek row below the seat's visible bottom inside the seat's own
+   scroll, the next button shaved at the clip edge, the deck's rim
+   light sliced mid-orbit, the painting showing through the empty band.
+   THE CURE: on the slide screen the seat takes the board's full
+   length, out to the bottom; the rings visual shrinks slightly
+   (228 -> 204) and stays centred; the freed tail also clears the
+   strip's seat on any board where a button ever stands in it.
+   Nothing else moves: the board, the page around it, the deck's
+   construction and the r10 control-row cure all stand as they were. */
+#screen-slide .ib-layer.lbr2-foot > .pc-seat{bottom:0}
+#screen-slide .pc-seat .pc-block .orb-wrap{width:204px;height:204px}
+</style>
 </body>
 </html>
