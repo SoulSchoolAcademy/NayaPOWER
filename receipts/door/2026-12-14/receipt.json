@@ -1,0 +1,2001 @@
+{
+ "site": "https://nayanet.app/",
+ "run": "first receipt, 2026-12-14, Door",
+ "collection_window_utc": "2026-12-14T22:36:49Z to 2026-12-14T22:39Z",
+ "collection_window_vancouver": "2026-12-14 15:36:49 MST (UTC-7) to about 15:39",
+ "method": "curl, openssl s_client, DNS-over-HTTPS (dns.google). Read-only. No browser.",
+ "network_note": "The box resolver (198.18.0.53) maps nayanet.app to 198.18.128.3 (an egress path). Public DNS (dns.google) gives Cloudflare 104.21.33.87 / 172.67.160.181. Over the box path, port 80 returned an empty reply (curl exit 52); pinned to the public Cloudflare IP with --resolve, port 80 answered. HTTPS answers were identical on both paths.",
+ "dns": {
+  "source": "raw/dns-doh.txt, raw/dns/subdomains-doh.txt",
+  "nayanet.app": {
+   "A": [
+    "172.67.160.181",
+    "104.21.33.87"
+   ],
+   "AAAA": [
+    "2606:4700:3037::ac43:a0b5",
+    "2606:4700:3036::6815:2157"
+   ],
+   "CNAME": "none",
+   "NS": [
+    "aldo.ns.cloudflare.com.",
+    "princess.ns.cloudflare.com."
+   ]
+  },
+  "www.nayanet.app": {
+   "A": [
+    "104.21.33.87",
+    "172.67.160.181"
+   ],
+   "AAAA": [
+    "2606:4700:3037::ac43:a0b5",
+    "2606:4700:3036::6815:2157"
+   ],
+   "CNAME": "none"
+  },
+  "subdomains": "all 16 checked subdomains resolve to the same two Cloudflare A records"
+ },
+ "redirects": [
+  {
+   "url": "https://nayanet.app/",
+   "chain": [
+    "HTTP/2 200"
+   ],
+   "final": "https://nayanet.app/",
+   "evidence": "raw/chain_https___nayanet.app_.hdr"
+  },
+  {
+   "url": "https://www.nayanet.app/",
+   "chain": [
+    "HTTP/2 200"
+   ],
+   "final": "https://www.nayanet.app/ (no redirect to apex; same body sha256 as apex)",
+   "evidence": "raw/chain_https___www.nayanet.app_.hdr"
+  },
+  {
+   "url": "http://nayanet.app/",
+   "box_path": "empty reply, curl exit 52, no status",
+   "direct_cloudflare_ip": "HTTP/1.1 200 OK, no redirect to https; body sha256 identical to https homepage",
+   "evidence": "raw/chain_http___nayanet.app_.hdr, raw/direct_http___nayanet.app_.hdr"
+  },
+  {
+   "url": "http://www.nayanet.app/",
+   "box_path": "empty reply, curl exit 52, no status",
+   "direct_cloudflare_ip": "HTTP/1.1 200 OK, no redirect; body sha256 identical to https homepage",
+   "evidence": "raw/direct_http___www.nayanet.app_.hdr"
+  }
+ ],
+ "tls": {
+  "nayanet.app": {
+   "subject": "CN=nayanet.app",
+   "issuer": "C=US, O=Google Trust Services, CN=WE1",
+   "san": [
+    "nayanet.app",
+    "reports.nayanet.app",
+    "*.reports.nayanet.app"
+   ],
+   "notBefore": "Dec 14 15:15:14 2026 GMT (2026-12-14 08:15:14 Vancouver)",
+   "notAfter": "Feb 12 14:15:12 2027 GMT (2027-02-12 07:15:12 Vancouver)",
+   "sha256": "3C:CD:24:DA:4A:1A:A8:C3:C0:EE:95:F5:06:62:C4:57:6C:42:36:C4:24:3C:49:5C:4B:C7:6E:22:35:11:0A:B4",
+   "protocol": "TLSv1.3, TLS_AES_256_GCM_SHA384, ALPN h2, verify OK",
+   "evidence": "raw/tls_nayanet.app_boxdns.txt"
+  },
+  "www.nayanet.app": {
+   "subject": "CN=nayanet.app",
+   "issuer": "C=US, O=Let's Encrypt, CN=YE2",
+   "san": [
+    "*.nayanet.app",
+    "nayanet.app"
+   ],
+   "notBefore": "Nov 2 16:00:51 2026 GMT",
+   "notAfter": "Jan 31 16:00:50 2027 GMT (2027-01-31 09:00:50 Vancouver)",
+   "sha256": "80:45:E3:61:44:48:F3:63:B7:ED:A3:12:5F:37:B2:92:11:72:C2:70:B7:55:09:B6:3B:A6:31:2D:24:EC:40:7C",
+   "protocol": "TLSv1.3, TLS_AES_256_GCM_SHA384, verify OK",
+   "evidence": "raw/tls_www.nayanet.app_boxdns.txt"
+  },
+  "tls1_2": "accepted (ECDHE-ECDSA-CHACHA20-POLY1305)",
+  "tls1_0_1_1": "unproven: local openssl refused to offer TLS 1.0/1.1 ('no protocols available'), so server support was not tested"
+ },
+ "homepage_headers": {
+  "evidence": "raw/chain_https___nayanet.app_.hdr",
+  "present": {
+   "content-type": "text/html;charset=utf-8",
+   "cache-control": "no-store, no-cache, must-revalidate",
+   "server": "cloudflare",
+   "cf-cache-status": "HIT",
+   "age": "72",
+   "x-front-door": "cache-hit",
+   "alt-svc": "h3=\":443\"; ma=86400",
+   "nel/report-to": "Cloudflare NEL"
+  },
+  "absent_in_all_saved_response_headers": [
+   "strict-transport-security",
+   "content-security-policy",
+   "x-frame-options",
+   "x-content-type-options",
+   "referrer-policy",
+   "permissions-policy"
+  ],
+  "csp_frame_ancestors_meta": "no <meta http-equiv> CSP on homepage",
+  "compression": "With Accept-Encoding: br, gzip the homepage is served content-encoding: br, 231,170 bytes transferred vs 1,012,047 decoded (decoded sha256 equals the plain fetch)."
+ },
+ "homepage_body": {
+  "bytes": 1012047,
+  "sha256": "ed7d65a539a4ba4c1c45e908a40285ecb554088c3a0cbe492782e7f1fbd59e37",
+  "html_tag": [
+   "<html lang=\"en\" data-variant=\"aluminum\">"
+  ],
+  "title": [
+   "NayaNET — The Intelligent Network: Create, Learn and Grow with AI"
+  ],
+  "meta": [
+   "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover\">",
+   "<meta name=\"description\" content=\"NayaNET is the intelligent network where humans and AI create, learn and grow together — your own Naya, smart notes, living pages and a wisdom community in one place.\">",
+   "<meta property=\"og:type\" content=\"website\">",
+   "<meta property=\"og:site_name\" content=\"NayaNET\">",
+   "<meta property=\"og:title\" content=\"NayaNET — The Intelligent Network: Create, Learn and Grow with AI\">",
+   "<meta property=\"og:description\" content=\"NayaNET is the intelligent network where humans and AI create, learn and grow together — your own Naya, smart notes, living pages and a wisdom community in one place.\">",
+   "<meta property=\"og:url\" content=\"https://nayanet.app/\">",
+   "<meta property=\"og:image\" content=\"https://nayanet.app/images/intel-today-cover.png\">",
+   "<meta name=\"twitter:card\" content=\"summary_large_image\">",
+   "<meta name=\"twitter:title\" content=\"NayaNET — The Intelligent Network: Create, Learn and Grow with AI\">",
+   "<meta name=\"twitter:description\" content=\"NayaNET is the intelligent network where humans and AI create, learn and grow together — your own Naya, smart notes, living pages and a wisdom community in one place.\">",
+   "<meta name=\"twitter:image\" content=\"https://nayanet.app/images/intel-today-cover.png\">"
+  ],
+  "canonical": [
+   "<link rel=\"canonical\" href=\"https://nayanet.app/\">"
+  ],
+  "manifest_link": [],
+  "icon_link": [],
+  "robots_meta": [],
+  "noscript_present": true,
+  "script_tags": 19,
+  "external_script_src": [],
+  "rendering": "Not an empty JS shell: content is inline in the served HTML (about 144,634 chars of text outside script/style tags, 170 buttons, 28 inline <style> blocks, 19 inline <script> blocks, 0 external script src). Some behaviour is driven by inline JS, so click results are unproven."
+ },
+ "well_known": [
+  {
+   "file": "_404-test-nonexistent",
+   "fetched_utc": "2026-12-14T22:37:31Z",
+   "statuses": [
+    "302",
+    "200"
+   ],
+   "locations": [
+    "https://nayanet.app/personal"
+   ],
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 10518475,
+   "sha256": "f4a1ff7bd275393dfdaab0e26f24c633029356b6c316cba9bab949578f8e3c81",
+   "same_as_homepage": false,
+   "excerpt": "<!DOCTYPE html> | <html lang=\"en\"><head><meta charset='UTF-8'> | <meta name='viewport' content='width=device-width,initial-scale=1'> | <meta http-equiv='Cache-Control' content='no-cache, no-store, must-revalidate'> | <meta http-",
+   "fetched_vancouver": "2026-12-14 15:37:31 MST (UTC-7)"
+  },
+  {
+   "file": "__well-known_security_txt",
+   "fetched_utc": "2026-12-14T22:37:30Z",
+   "statuses": [
+    "200"
+   ],
+   "locations": [],
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 1012047,
+   "sha256": "ed7d65a539a4ba4c1c45e908a40285ecb554088c3a0cbe492782e7f1fbd59e37",
+   "same_as_homepage": true,
+   "excerpt": "<!doctype html> | <html lang=\"en\" data-variant=\"aluminum\"> | <head> | <meta charset=\"utf-8\"> | <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover\"> | <title>NayaNE",
+   "fetched_vancouver": "2026-12-14 15:37:30 MST (UTC-7)"
+  },
+  {
+   "file": "_favicon_ico",
+   "fetched_utc": "2026-12-14T22:37:30Z",
+   "statuses": [
+    "200"
+   ],
+   "locations": [],
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 1012047,
+   "sha256": "ed7d65a539a4ba4c1c45e908a40285ecb554088c3a0cbe492782e7f1fbd59e37",
+   "same_as_homepage": true,
+   "excerpt": "<!doctype html> | <html lang=\"en\" data-variant=\"aluminum\"> | <head> | <meta charset=\"utf-8\"> | <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover\"> | <title>NayaNE",
+   "fetched_vancouver": "2026-12-14 15:37:30 MST (UTC-7)"
+  },
+  {
+   "file": "_images_intel-today-cover_png",
+   "fetched_utc": "2026-12-14T22:37:31Z",
+   "statuses": [
+    "200"
+   ],
+   "locations": [],
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 1012047,
+   "sha256": "ed7d65a539a4ba4c1c45e908a40285ecb554088c3a0cbe492782e7f1fbd59e37",
+   "same_as_homepage": true,
+   "excerpt": "<!doctype html> | <html lang=\"en\" data-variant=\"aluminum\"> | <head> | <meta charset=\"utf-8\"> | <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover\"> | <title>NayaNE",
+   "fetched_vancouver": "2026-12-14 15:37:31 MST (UTC-7)"
+  },
+  {
+   "file": "_manifest_json",
+   "fetched_utc": "2026-12-14T22:37:30Z",
+   "statuses": [
+    "200"
+   ],
+   "locations": [],
+   "content_type": "application/manifest+json;charset=utf-8",
+   "bytes": 581,
+   "sha256": "b4abd81c41e85f4149be355f740dd8ff9b136f6ea85e8b5874073a0686c67e81",
+   "same_as_homepage": false,
+   "excerpt": "{ |   \"name\": \"NayaNET — Intelligent Sovereign Network\", |   \"short_name\": \"NayaNET\", |   \"description\": \"Humans and AI, becoming more intelligent together.\", |   \"start_url\": \"/index.html\", |   \"display\": \"standalone\", |   \"backg",
+   "fetched_vancouver": "2026-12-14 15:37:30 MST (UTC-7)"
+  },
+  {
+   "file": "_manifest_webmanifest",
+   "fetched_utc": "2026-12-14T22:37:30Z",
+   "statuses": [
+    "200"
+   ],
+   "locations": [],
+   "content_type": "application/manifest+json;charset=utf-8",
+   "bytes": 581,
+   "sha256": "b4abd81c41e85f4149be355f740dd8ff9b136f6ea85e8b5874073a0686c67e81",
+   "same_as_homepage": false,
+   "excerpt": "{ |   \"name\": \"NayaNET — Intelligent Sovereign Network\", |   \"short_name\": \"NayaNET\", |   \"description\": \"Humans and AI, becoming more intelligent together.\", |   \"start_url\": \"/index.html\", |   \"display\": \"standalone\", |   \"backg",
+   "fetched_vancouver": "2026-12-14 15:37:30 MST (UTC-7)"
+  },
+  {
+   "file": "_naya-emblem-cut_png",
+   "fetched_utc": "2026-12-14T22:37:31Z",
+   "statuses": [
+    "200"
+   ],
+   "locations": [],
+   "content_type": "image/png",
+   "bytes": 2592251,
+   "sha256": "a81e4e9d0d6040fc37517c40b2622b2e1d15c579412fdd2385b12fa6b83382d8",
+   "same_as_homepage": false,
+   "excerpt": "�PNG\r | \u001a | \u0000\u0000\u0000\rIHDR\u0000\u0000\u0007\b\u0000\u0000\u0007�\b\u0006\u0000\u0000\u0000��\u000b�\u0000\u0001\u0000\u0000IDATx���ٓm�u�y~���s\"��CΉ�H\u0012 �\u0012�*J*��̺�����~n�n��*k3�T��\u001aLR��\u0004\u000e \u0001\u0010@&r�y��8g��~p����\u001b7\u0001�\u0000�D�>�nF�\u0019��v�t��o-\u0010\u0011\u0011\u0011\u0011\u0011\u0011\u0011\u0011\u0011\u0011\u0011\u0011\u0011\u0011\u0011\u0011\u0011\u0011\u0011\u0011\u0011\u0011\u0011\u0011\u0011\u0011\u0011\u0011\u0011\u0011\u0011\u0011\u0011\u0011\u0011\u0011\u0011\u0011\u0011\u0011\u0011\u0011\u0011\u0011\u0011\u0011\u0011\u0011\u0011\u0011\u0011\u0011\u0011\u0011\u0011\u0011\u0011\u0011\u0011\u0011\u0011\u0011\u0011\u0011\u0011\u0011\u0011\u0011\u0011\u0011\u0011\u0011\u0011",
+   "fetched_vancouver": "2026-12-14 15:37:31 MST (UTC-7)"
+  },
+  {
+   "file": "_robots_txt",
+   "fetched_utc": "2026-12-14T22:37:29Z",
+   "statuses": [
+    "200"
+   ],
+   "locations": [],
+   "content_type": "text/plain;charset=UTF-8",
+   "bytes": 321,
+   "sha256": "8bf998128b6eed5bcdc1712dc86d44540c4fde2b2d4724405e50554cb14100df",
+   "same_as_homepage": false,
+   "excerpt": "User-agent: Googlebot | Allow: / |  | User-agent: Bingbot | Allow: / |  | User-agent: OAI-SearchBot | Allow: / |  | User-agent: Claude-SearchBot | Allow: / |  | User-agent: PerplexityBot | Allow: / |  | User-agent: GPTBot | Disallow: / |  | User-agent: Cla",
+   "fetched_vancouver": "2026-12-14 15:37:29 MST (UTC-7)"
+  },
+  {
+   "file": "_security_txt",
+   "fetched_utc": "2026-12-14T22:37:30Z",
+   "statuses": [
+    "200"
+   ],
+   "locations": [],
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 1012047,
+   "sha256": "ed7d65a539a4ba4c1c45e908a40285ecb554088c3a0cbe492782e7f1fbd59e37",
+   "same_as_homepage": true,
+   "excerpt": "<!doctype html> | <html lang=\"en\" data-variant=\"aluminum\"> | <head> | <meta charset=\"utf-8\"> | <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover\"> | <title>NayaNE",
+   "fetched_vancouver": "2026-12-14 15:37:30 MST (UTC-7)"
+  },
+  {
+   "file": "_site_webmanifest",
+   "fetched_utc": "2026-12-14T22:37:30Z",
+   "statuses": [
+    "200"
+   ],
+   "locations": [],
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 1012047,
+   "sha256": "ed7d65a539a4ba4c1c45e908a40285ecb554088c3a0cbe492782e7f1fbd59e37",
+   "same_as_homepage": true,
+   "excerpt": "<!doctype html> | <html lang=\"en\" data-variant=\"aluminum\"> | <head> | <meta charset=\"utf-8\"> | <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover\"> | <title>NayaNE",
+   "fetched_vancouver": "2026-12-14 15:37:30 MST (UTC-7)"
+  },
+  {
+   "file": "_sitemap_index_xml",
+   "fetched_utc": "2026-12-14T22:37:29Z",
+   "statuses": [
+    "200"
+   ],
+   "locations": [],
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 1012047,
+   "sha256": "ed7d65a539a4ba4c1c45e908a40285ecb554088c3a0cbe492782e7f1fbd59e37",
+   "same_as_homepage": true,
+   "excerpt": "<!doctype html> | <html lang=\"en\" data-variant=\"aluminum\"> | <head> | <meta charset=\"utf-8\"> | <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover\"> | <title>NayaNE",
+   "fetched_vancouver": "2026-12-14 15:37:29 MST (UTC-7)"
+  },
+  {
+   "file": "_sitemap_xml",
+   "fetched_utc": "2026-12-14T22:37:29Z",
+   "statuses": [
+    "200"
+   ],
+   "locations": [],
+   "content_type": "application/xml;charset=UTF-8",
+   "bytes": 346,
+   "sha256": "82a2d40abdfebb7513a85d2c1a6d2199bf4cf5f6686ff0c09b57d64d89a70bcc",
+   "same_as_homepage": false,
+   "excerpt": "<?xml version=\"1.0\" encoding=\"UTF-8\"?> | <urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\"> |   <url><loc>https://nayanet.app/</loc><changefreq>daily</changefreq><priority>1.0</priority></url> |   <url><loc>https://n",
+   "fetched_vancouver": "2026-12-14 15:37:29 MST (UTC-7)"
+  }
+ ],
+ "doors": [
+  {
+   "url": "https://nayanet.app/",
+   "kind": "named door",
+   "fetched_utc": "2026-12-14T22:37:52Z",
+   "fetched_vancouver": "2026-12-14 15:37:52 MST (UTC-7)",
+   "curl_exit": 0,
+   "curl_error": null,
+   "status": 200,
+   "final_url": "https://nayanet.app/",
+   "num_redirects": "0",
+   "content_type": "text/html;charset=utf-8",
+   "ttfb_s": "0.109814",
+   "total_s": "0.123832",
+   "remote_ip": "198.18.128.3",
+   "method": "GET",
+   "headers_file": "raw/doors/nayanet_app_.hdr",
+   "redirect_chain": [
+    "HTTP/2 200"
+   ],
+   "size_download_bytes": 1012047,
+   "sha256": "ed7d65a539a4ba4c1c45e908a40285ecb554088c3a0cbe492782e7f1fbd59e37",
+   "body_saved": true,
+   "body_file": "raw/doors/nayanet_app_.body",
+   "title": "NayaNET — The Intelligent Network: Create, Learn and Grow with AI",
+   "same_as_homepage": true
+  },
+  {
+   "url": "https://about.nayanet.app/",
+   "kind": "named door",
+   "fetched_utc": "2026-12-14T22:37:52Z",
+   "fetched_vancouver": "2026-12-14 15:37:52 MST (UTC-7)",
+   "curl_exit": 0,
+   "curl_error": null,
+   "status": 200,
+   "final_url": "https://about.nayanet.app/",
+   "num_redirects": "0",
+   "content_type": "text/html; charset=utf-8",
+   "ttfb_s": "0.191451",
+   "total_s": "0.191668",
+   "remote_ip": "198.18.128.5",
+   "method": "GET",
+   "headers_file": "raw/doors/about_nayanet_app_.hdr",
+   "redirect_chain": [
+    "HTTP/2 200"
+   ],
+   "size_download_bytes": 1319,
+   "sha256": "afc9e94cd8315008babb7560704969245aa859cd56cb8bb7c59d1a663a58a011",
+   "body_saved": true,
+   "body_file": "raw/doors/about_nayanet_app_.body",
+   "title": "NayaNET — Your About Page",
+   "same_as_homepage": false
+  },
+  {
+   "url": "https://mail.nayanet.app/",
+   "kind": "named door (headers only)",
+   "fetched_utc": "2026-12-14T22:37:52Z",
+   "fetched_vancouver": "2026-12-14 15:37:52 MST (UTC-7)",
+   "curl_exit": 0,
+   "curl_error": null,
+   "status": 200,
+   "final_url": "https://mail.nayanet.app/",
+   "num_redirects": "0",
+   "content_type": "text/html; charset=utf-8",
+   "ttfb_s": "0.767831",
+   "total_s": "0.767972",
+   "remote_ip": "198.18.128.6",
+   "method": "HEAD (curl -I, body discarded)",
+   "headers_file": "raw/doors/mail_nayanet_app_.hdr",
+   "redirect_chain": [
+    "HTTP/2 200"
+   ],
+   "size_download_bytes": null,
+   "sha256": null,
+   "title": null,
+   "body_saved": false,
+   "content_length_header": null
+  },
+  {
+   "url": "https://calendar.nayanet.app/",
+   "kind": "named door",
+   "fetched_utc": "2026-12-14T22:37:53Z",
+   "fetched_vancouver": "2026-12-14 15:37:53 MST (UTC-7)",
+   "curl_exit": 0,
+   "curl_error": null,
+   "status": 200,
+   "final_url": "https://calendar.nayanet.app/",
+   "num_redirects": "0",
+   "content_type": "text/html; charset=utf-8",
+   "ttfb_s": "0.344913",
+   "total_s": "0.355146",
+   "remote_ip": "198.18.128.7",
+   "method": "GET",
+   "headers_file": "raw/doors/calendar_nayanet_app_.hdr",
+   "redirect_chain": [
+    "HTTP/2 200"
+   ],
+   "size_download_bytes": 797832,
+   "sha256": "c09d3a5cea1d3107aca139d6cca07fadf0eab59a62e028f8538c8a8765e916ac",
+   "body_saved": true,
+   "body_file": "raw/doors/calendar_nayanet_app_.body",
+   "title": "Smart Calendar — Your Days, Organized on NayaNET",
+   "same_as_homepage": false
+  },
+  {
+   "url": "https://project.nayanet.app/",
+   "kind": "named door",
+   "fetched_utc": "2026-12-14T22:37:53Z",
+   "fetched_vancouver": "2026-12-14 15:37:53 MST (UTC-7)",
+   "curl_exit": 0,
+   "curl_error": null,
+   "status": 200,
+   "final_url": "https://project.nayanet.app/",
+   "num_redirects": "0",
+   "content_type": "text/html; charset=utf-8",
+   "ttfb_s": "0.241485",
+   "total_s": "0.245451",
+   "remote_ip": "198.18.128.8",
+   "method": "GET",
+   "headers_file": "raw/doors/project_nayanet_app_.hdr",
+   "redirect_chain": [
+    "HTTP/2 200"
+   ],
+   "size_download_bytes": 130750,
+   "sha256": "01a1040ee7ea8fabc47b1f32235404d172c7e63ed85807e57d71975debac642d",
+   "body_saved": true,
+   "body_file": "raw/doors/project_nayanet_app_.body",
+   "title": "Project Intelligence — NayaNET",
+   "same_as_homepage": false
+  },
+  {
+   "url": "https://wisdomladder.nayanet.app/",
+   "kind": "named door",
+   "fetched_utc": "2026-12-14T22:37:54Z",
+   "fetched_vancouver": "2026-12-14 15:37:54 MST (UTC-7)",
+   "curl_exit": 0,
+   "curl_error": null,
+   "status": 200,
+   "final_url": "https://wisdomladder.nayanet.app/",
+   "num_redirects": "0",
+   "content_type": "text/html; charset=utf-8",
+   "ttfb_s": "4.070874",
+   "total_s": "4.901013",
+   "remote_ip": "198.18.128.9",
+   "method": "GET",
+   "headers_file": "raw/doors/wisdomladder_nayanet_app_.hdr",
+   "redirect_chain": [
+    "HTTP/2 200"
+   ],
+   "size_download_bytes": 51224596,
+   "sha256": "fd5f194f9b10697873486e98f06487b59dd10072a8b49e453d58c8fe465847f6",
+   "body_saved": true,
+   "body_file": "raw/doors/wisdomladder_nayanet_app_.body",
+   "title": "The Wisdom Ladder — A Story of Wisdom on NayaNET",
+   "same_as_homepage": false
+  },
+  {
+   "url": "https://nayanet.app/hub",
+   "kind": "named door",
+   "fetched_utc": "2026-12-14T22:37:59Z",
+   "fetched_vancouver": "2026-12-14 15:37:59 MST (UTC-7)",
+   "curl_exit": 0,
+   "curl_error": null,
+   "status": 200,
+   "final_url": "https://nayanet.app/hub",
+   "num_redirects": "0",
+   "content_type": "text/html",
+   "ttfb_s": "0.138919",
+   "total_s": "0.174291",
+   "remote_ip": "198.18.128.3",
+   "method": "GET",
+   "headers_file": "raw/doors/nayanet_app_hub.hdr",
+   "redirect_chain": [
+    "HTTP/2 200"
+   ],
+   "size_download_bytes": 5366225,
+   "sha256": "0375a8d054e68184b29060662b18f3919249bc4965f1ec6b60839368fabebf49",
+   "body_saved": true,
+   "body_file": "raw/doors/nayanet_app_hub.body",
+   "title": "The Hub — NayaNET",
+   "same_as_homepage": false
+  },
+  {
+   "url": "https://connections.nayanet.app/",
+   "kind": "named door",
+   "fetched_utc": "2026-12-14T22:37:59Z",
+   "fetched_vancouver": "2026-12-14 15:37:59 MST (UTC-7)",
+   "curl_exit": 0,
+   "curl_error": null,
+   "status": 200,
+   "final_url": "https://connections.nayanet.app/",
+   "num_redirects": "0",
+   "content_type": "text/html;charset=utf-8",
+   "ttfb_s": "0.088302",
+   "total_s": "0.091598",
+   "remote_ip": "198.18.128.10",
+   "method": "GET",
+   "headers_file": "raw/doors/connections_nayanet_app_.hdr",
+   "redirect_chain": [
+    "HTTP/2 200"
+   ],
+   "size_download_bytes": 83696,
+   "sha256": "d0c92b80580e7042fbe0972170887dea591400346e892ab69c5ef2a74690412b",
+   "body_saved": true,
+   "body_file": "raw/doors/connections_nayanet_app_.body",
+   "title": "Connections — Find Your People on NayaNET",
+   "same_as_homepage": false
+  },
+  {
+   "url": "https://nayanet.app/rooms/today",
+   "kind": "named door",
+   "fetched_utc": "2026-12-14T22:37:59Z",
+   "fetched_vancouver": "2026-12-14 15:37:59 MST (UTC-7)",
+   "curl_exit": 0,
+   "curl_error": null,
+   "status": 200,
+   "final_url": "https://nayanet.app/rooms/today",
+   "num_redirects": "0",
+   "content_type": "text/html;charset=utf-8",
+   "ttfb_s": "0.108287",
+   "total_s": "0.113039",
+   "remote_ip": "198.18.128.3",
+   "method": "GET",
+   "headers_file": "raw/doors/nayanet_app_rooms_today.hdr",
+   "redirect_chain": [
+    "HTTP/2 200"
+   ],
+   "size_download_bytes": 243181,
+   "sha256": "7d1a76a00391f5901d77dc160f7e733c403aeed0b941ce50dea02bf10ca161f6",
+   "body_saved": true,
+   "body_file": "raw/doors/nayanet_app_rooms_today.body",
+   "title": "Intel Today — Today’s Intelligence on NayaNET",
+   "same_as_homepage": false
+  },
+  {
+   "url": "https://nayanet.app/rooms/reports",
+   "kind": "named door",
+   "fetched_utc": "2026-12-14T22:37:59Z",
+   "fetched_vancouver": "2026-12-14 15:37:59 MST (UTC-7)",
+   "curl_exit": 0,
+   "curl_error": null,
+   "status": 200,
+   "final_url": "https://nayanet.app/rooms/reports",
+   "num_redirects": "0",
+   "content_type": "text/html;charset=utf-8",
+   "ttfb_s": "0.112581",
+   "total_s": "0.117559",
+   "remote_ip": "198.18.128.3",
+   "method": "GET",
+   "headers_file": "raw/doors/nayanet_app_rooms_reports.hdr",
+   "redirect_chain": [
+    "HTTP/2 200"
+   ],
+   "size_download_bytes": 370817,
+   "sha256": "d7d262e75711d7cda3e3ce1660e5d0e488c9e0fabceee89e3e257643f9913b83",
+   "body_saved": true,
+   "body_file": "raw/doors/nayanet_app_rooms_reports.body",
+   "title": "Your Reports — NayaNET",
+   "same_as_homepage": false
+  },
+  {
+   "url": "https://dashboard.nayanet.app/",
+   "kind": "named door",
+   "fetched_utc": "2026-12-14T22:37:59Z",
+   "fetched_vancouver": "2026-12-14 15:37:59 MST (UTC-7)",
+   "curl_exit": 0,
+   "curl_error": null,
+   "status": 200,
+   "final_url": "https://dashboard.nayanet.app/",
+   "num_redirects": "0",
+   "content_type": "text/html; charset=utf-8",
+   "ttfb_s": "0.155128",
+   "total_s": "0.155419",
+   "remote_ip": "198.18.128.11",
+   "method": "GET",
+   "headers_file": "raw/doors/dashboard_nayanet_app_.hdr",
+   "redirect_chain": [
+    "HTTP/2 200"
+   ],
+   "size_download_bytes": 1323,
+   "sha256": "a114dc660ffe42f4f0de7d0600c40f91d0ffe139a9e9ef4210d5da880a9029b1",
+   "body_saved": true,
+   "body_file": "raw/doors/dashboard_nayanet_app_.body",
+   "title": "NayaNET — Your Smart Dashboard",
+   "same_as_homepage": false
+  },
+  {
+   "url": "https://settings.nayanet.app/",
+   "kind": "named door",
+   "fetched_utc": "2026-12-14T22:37:59Z",
+   "fetched_vancouver": "2026-12-14 15:37:59 MST (UTC-7)",
+   "curl_exit": 0,
+   "curl_error": null,
+   "status": 200,
+   "final_url": "https://settings.nayanet.app/",
+   "num_redirects": "0",
+   "content_type": "text/html; charset=utf-8",
+   "ttfb_s": "0.045322",
+   "total_s": "0.045502",
+   "remote_ip": "198.18.128.12",
+   "method": "GET",
+   "headers_file": "raw/doors/settings_nayanet_app_.hdr",
+   "redirect_chain": [
+    "HTTP/2 200"
+   ],
+   "size_download_bytes": 566,
+   "sha256": "a03b995c6a5dcd1fc82ffeea4121e76af7c1ebcac96e2bc301b5c0922b7428e0",
+   "body_saved": true,
+   "body_file": "raw/doors/settings_nayanet_app_.body",
+   "title": "Settings - NayaNET",
+   "same_as_homepage": false
+  },
+  {
+   "url": "https://smartscore.nayanet.app/",
+   "kind": "named door",
+   "fetched_utc": "2026-12-14T22:37:59Z",
+   "fetched_vancouver": "2026-12-14 15:37:59 MST (UTC-7)",
+   "curl_exit": 0,
+   "curl_error": null,
+   "status": 200,
+   "final_url": "https://smartscore.nayanet.app/",
+   "num_redirects": "0",
+   "content_type": "text/html; charset=utf-8",
+   "ttfb_s": "0.329377",
+   "total_s": "0.406517",
+   "remote_ip": "198.18.128.13",
+   "method": "GET",
+   "headers_file": "raw/doors/smartscore_nayanet_app_.hdr",
+   "redirect_chain": [
+    "HTTP/2 200"
+   ],
+   "size_download_bytes": 1397329,
+   "sha256": "9b14c260859db074b2d4db01931a2794e8628a1ff3c4b609808cc381773feb21",
+   "body_saved": true,
+   "body_file": "raw/doors/smartscore_nayanet_app_.body",
+   "title": "School of Wisdom — NayaNET",
+   "same_as_homepage": false
+  },
+  {
+   "url": "https://nayanet.app/ainotetaker",
+   "kind": "named door (path)",
+   "fetched_utc": "2026-12-14T22:38:00Z",
+   "fetched_vancouver": "2026-12-14 15:38:00 MST (UTC-7)",
+   "curl_exit": 0,
+   "curl_error": null,
+   "status": 200,
+   "final_url": "https://nayanet.app/personal",
+   "num_redirects": "1",
+   "content_type": "text/html;charset=utf-8",
+   "ttfb_s": "0.159826",
+   "total_s": "0.225451",
+   "remote_ip": "198.18.128.3",
+   "method": "GET",
+   "headers_file": "raw/doors/nayanet_app_ainotetaker.hdr",
+   "redirect_chain": [
+    "HTTP/2 302",
+    "location: https://nayanet.app/personal",
+    "HTTP/2 200"
+   ],
+   "size_download_bytes": 10518475,
+   "sha256": "f4a1ff7bd275393dfdaab0e26f24c633029356b6c316cba9bab949578f8e3c81",
+   "body_saved": true,
+   "body_file": "raw/doors/nayanet_app_ainotetaker.body",
+   "title": "Your Personal Home — NayaNET",
+   "same_as_homepage": false
+  },
+  {
+   "url": "https://nayanet.app/secondbrainapp",
+   "kind": "named door (path)",
+   "fetched_utc": "2026-12-14T22:38:00Z",
+   "fetched_vancouver": "2026-12-14 15:38:00 MST (UTC-7)",
+   "curl_exit": 0,
+   "curl_error": null,
+   "status": 200,
+   "final_url": "https://nayanet.app/personal",
+   "num_redirects": "1",
+   "content_type": "text/html;charset=utf-8",
+   "ttfb_s": "0.133771",
+   "total_s": "0.184560",
+   "remote_ip": "198.18.128.3",
+   "method": "GET",
+   "headers_file": "raw/doors/nayanet_app_secondbrainapp.hdr",
+   "redirect_chain": [
+    "HTTP/2 302",
+    "location: https://nayanet.app/personal",
+    "HTTP/2 200"
+   ],
+   "size_download_bytes": 10518475,
+   "sha256": "f4a1ff7bd275393dfdaab0e26f24c633029356b6c316cba9bab949578f8e3c81",
+   "body_saved": true,
+   "body_file": "raw/doors/nayanet_app_secondbrainapp.body",
+   "title": "Your Personal Home — NayaNET",
+   "same_as_homepage": false
+  },
+  {
+   "url": "https://nayanet.app/buildasecondbrain",
+   "kind": "named door (path)",
+   "fetched_utc": "2026-12-14T22:38:00Z",
+   "fetched_vancouver": "2026-12-14 15:38:00 MST (UTC-7)",
+   "curl_exit": 0,
+   "curl_error": null,
+   "status": 200,
+   "final_url": "https://nayanet.app/personal",
+   "num_redirects": "1",
+   "content_type": "text/html;charset=utf-8",
+   "ttfb_s": "0.718710",
+   "total_s": "0.775785",
+   "remote_ip": "198.18.128.3",
+   "method": "GET",
+   "headers_file": "raw/doors/nayanet_app_buildasecondbrain.hdr",
+   "redirect_chain": [
+    "HTTP/2 302",
+    "location: https://nayanet.app/personal",
+    "HTTP/2 200"
+   ],
+   "size_download_bytes": 10518475,
+   "sha256": "f4a1ff7bd275393dfdaab0e26f24c633029356b6c316cba9bab949578f8e3c81",
+   "body_saved": true,
+   "body_file": "raw/doors/nayanet_app_buildasecondbrain.body",
+   "title": "Your Personal Home — NayaNET",
+   "same_as_homepage": false
+  },
+  {
+   "url": "https://nayanet.app/securedatastorage",
+   "kind": "named door (path)",
+   "fetched_utc": "2026-12-14T22:38:01Z",
+   "fetched_vancouver": "2026-12-14 15:38:01 MST (UTC-7)",
+   "curl_exit": 0,
+   "curl_error": null,
+   "status": 200,
+   "final_url": "https://nayanet.app/personal",
+   "num_redirects": "1",
+   "content_type": "text/html;charset=utf-8",
+   "ttfb_s": "0.120423",
+   "total_s": "0.222402",
+   "remote_ip": "198.18.128.3",
+   "method": "GET",
+   "headers_file": "raw/doors/nayanet_app_securedatastorage.hdr",
+   "redirect_chain": [
+    "HTTP/2 302",
+    "location: https://nayanet.app/personal",
+    "HTTP/2 200"
+   ],
+   "size_download_bytes": 10518475,
+   "sha256": "f4a1ff7bd275393dfdaab0e26f24c633029356b6c316cba9bab949578f8e3c81",
+   "body_saved": true,
+   "body_file": "raw/doors/nayanet_app_securedatastorage.body",
+   "title": "Your Personal Home — NayaNET",
+   "same_as_homepage": false
+  },
+  {
+   "url": "https://nayanet.app/aiforbeginners",
+   "kind": "named door (path)",
+   "fetched_utc": "2026-12-14T22:38:01Z",
+   "fetched_vancouver": "2026-12-14 15:38:01 MST (UTC-7)",
+   "curl_exit": 0,
+   "curl_error": null,
+   "status": 200,
+   "final_url": "https://nayanet.app/personal",
+   "num_redirects": "1",
+   "content_type": "text/html;charset=utf-8",
+   "ttfb_s": "0.637078",
+   "total_s": "0.696000",
+   "remote_ip": "198.18.128.3",
+   "method": "GET",
+   "headers_file": "raw/doors/nayanet_app_aiforbeginners.hdr",
+   "redirect_chain": [
+    "HTTP/2 302",
+    "location: https://nayanet.app/personal",
+    "HTTP/2 200"
+   ],
+   "size_download_bytes": 10518475,
+   "sha256": "f4a1ff7bd275393dfdaab0e26f24c633029356b6c316cba9bab949578f8e3c81",
+   "body_saved": true,
+   "body_file": "raw/doors/nayanet_app_aiforbeginners.body",
+   "title": "Your Personal Home — NayaNET",
+   "same_as_homepage": false
+  },
+  {
+   "url": "https://nayanet.app/aiautomationtools",
+   "kind": "named door (path)",
+   "fetched_utc": "2026-12-14T22:38:02Z",
+   "fetched_vancouver": "2026-12-14 15:38:02 MST (UTC-7)",
+   "curl_exit": 0,
+   "curl_error": null,
+   "status": 200,
+   "final_url": "https://nayanet.app/personal",
+   "num_redirects": "1",
+   "content_type": "text/html;charset=utf-8",
+   "ttfb_s": "0.412277",
+   "total_s": "0.482357",
+   "remote_ip": "198.18.128.3",
+   "method": "GET",
+   "headers_file": "raw/doors/nayanet_app_aiautomationtools.hdr",
+   "redirect_chain": [
+    "HTTP/2 302",
+    "location: https://nayanet.app/personal",
+    "HTTP/2 200"
+   ],
+   "size_download_bytes": 10518475,
+   "sha256": "f4a1ff7bd275393dfdaab0e26f24c633029356b6c316cba9bab949578f8e3c81",
+   "body_saved": true,
+   "body_file": "raw/doors/nayanet_app_aiautomationtools.body",
+   "title": "Your Personal Home — NayaNET",
+   "same_as_homepage": false
+  },
+  {
+   "url": "https://nayanet.app/facebookalternative",
+   "kind": "named door (path)",
+   "fetched_utc": "2026-12-14T22:38:03Z",
+   "fetched_vancouver": "2026-12-14 15:38:03 MST (UTC-7)",
+   "curl_exit": 0,
+   "curl_error": null,
+   "status": 404,
+   "final_url": "https://nayanet.app/facebookalternative",
+   "num_redirects": "0",
+   "content_type": "text/html;charset=utf-8",
+   "ttfb_s": "0.204632",
+   "total_s": "0.204866",
+   "remote_ip": "198.18.128.3",
+   "method": "GET",
+   "headers_file": "raw/doors/nayanet_app_facebookalternative.hdr",
+   "redirect_chain": [
+    "HTTP/2 404"
+   ],
+   "size_download_bytes": 380,
+   "sha256": "6bf59867a2c980998895065675d94addbd842a3b0b45e4bd0d783a3660ed26fa",
+   "body_saved": true,
+   "body_file": "raw/doors/nayanet_app_facebookalternative.body",
+   "title": "Link not found — NayaNET",
+   "same_as_homepage": false
+  },
+  {
+   "url": "https://nayanet.app/makemoneywithai",
+   "kind": "named door (path)",
+   "fetched_utc": "2026-12-14T22:38:03Z",
+   "fetched_vancouver": "2026-12-14 15:38:03 MST (UTC-7)",
+   "curl_exit": 0,
+   "curl_error": null,
+   "status": 200,
+   "final_url": "https://nayanet.app/personal",
+   "num_redirects": "1",
+   "content_type": "text/html;charset=utf-8",
+   "ttfb_s": "0.368881",
+   "total_s": "0.439303",
+   "remote_ip": "198.18.128.3",
+   "method": "GET",
+   "headers_file": "raw/doors/nayanet_app_makemoneywithai.hdr",
+   "redirect_chain": [
+    "HTTP/2 302",
+    "location: https://nayanet.app/personal",
+    "HTTP/2 200"
+   ],
+   "size_download_bytes": 10518475,
+   "sha256": "f4a1ff7bd275393dfdaab0e26f24c633029356b6c316cba9bab949578f8e3c81",
+   "body_saved": true,
+   "body_file": "raw/doors/nayanet_app_makemoneywithai.body",
+   "title": "Your Personal Home — NayaNET",
+   "same_as_homepage": false
+  },
+  {
+   "url": "https://nayanet.app/allinonebusinessplatform",
+   "kind": "named door (path)",
+   "fetched_utc": "2026-12-14T22:38:03Z",
+   "fetched_vancouver": "2026-12-14 15:38:03 MST (UTC-7)",
+   "curl_exit": 0,
+   "curl_error": null,
+   "status": 200,
+   "final_url": "https://nayanet.app/personal",
+   "num_redirects": "1",
+   "content_type": "text/html;charset=utf-8",
+   "ttfb_s": "0.170404",
+   "total_s": "0.230287",
+   "remote_ip": "198.18.128.3",
+   "method": "GET",
+   "headers_file": "raw/doors/nayanet_app_allinonebusinessplatform.hdr",
+   "redirect_chain": [
+    "HTTP/2 302",
+    "location: https://nayanet.app/personal",
+    "HTTP/2 200"
+   ],
+   "size_download_bytes": 10518475,
+   "sha256": "f4a1ff7bd275393dfdaab0e26f24c633029356b6c316cba9bab949578f8e3c81",
+   "body_saved": true,
+   "body_file": "raw/doors/nayanet_app_allinonebusinessplatform.body",
+   "title": "Your Personal Home — NayaNET",
+   "same_as_homepage": false
+  },
+  {
+   "url": "https://nayanet.app/bestonlinecommunityplatform",
+   "kind": "named door (path)",
+   "fetched_utc": "2026-12-14T22:38:03Z",
+   "fetched_vancouver": "2026-12-14 15:38:03 MST (UTC-7)",
+   "curl_exit": 0,
+   "curl_error": null,
+   "status": 200,
+   "final_url": "https://nayanet.app/personal",
+   "num_redirects": "1",
+   "content_type": "text/html;charset=utf-8",
+   "ttfb_s": "0.190713",
+   "total_s": "0.256535",
+   "remote_ip": "198.18.128.3",
+   "method": "GET",
+   "headers_file": "raw/doors/nayanet_app_bestonlinecommunityplatform.hdr",
+   "redirect_chain": [
+    "HTTP/2 302",
+    "location: https://nayanet.app/personal",
+    "HTTP/2 200"
+   ],
+   "size_download_bytes": 10518475,
+   "sha256": "f4a1ff7bd275393dfdaab0e26f24c633029356b6c316cba9bab949578f8e3c81",
+   "body_saved": true,
+   "body_file": "raw/doors/nayanet_app_bestonlinecommunityplatform.body",
+   "title": "Your Personal Home — NayaNET",
+   "same_as_homepage": false
+  },
+  {
+   "url": "https://nayanet.app/buildamembershipwebsite",
+   "kind": "named door (path)",
+   "fetched_utc": "2026-12-14T22:38:04Z",
+   "fetched_vancouver": "2026-12-14 15:38:04 MST (UTC-7)",
+   "curl_exit": 0,
+   "curl_error": null,
+   "status": 200,
+   "final_url": "https://nayanet.app/personal",
+   "num_redirects": "1",
+   "content_type": "text/html;charset=utf-8",
+   "ttfb_s": "0.348189",
+   "total_s": "0.392333",
+   "remote_ip": "198.18.128.3",
+   "method": "GET",
+   "headers_file": "raw/doors/nayanet_app_buildamembershipwebsite.hdr",
+   "redirect_chain": [
+    "HTTP/2 302",
+    "location: https://nayanet.app/personal",
+    "HTTP/2 200"
+   ],
+   "size_download_bytes": 10518475,
+   "sha256": "f4a1ff7bd275393dfdaab0e26f24c633029356b6c316cba9bab949578f8e3c81",
+   "body_saved": true,
+   "body_file": "raw/doors/nayanet_app_buildamembershipwebsite.body",
+   "title": "Your Personal Home — NayaNET",
+   "same_as_homepage": false
+  },
+  {
+   "url": "https://nayanet.app/bestcommunityplatform",
+   "kind": "named door (path)",
+   "fetched_utc": "2026-12-14T22:38:04Z",
+   "fetched_vancouver": "2026-12-14 15:38:04 MST (UTC-7)",
+   "curl_exit": 0,
+   "curl_error": null,
+   "status": 200,
+   "final_url": "https://nayanet.app/personal",
+   "num_redirects": "1",
+   "content_type": "text/html;charset=utf-8",
+   "ttfb_s": "0.426898",
+   "total_s": "0.467226",
+   "remote_ip": "198.18.128.3",
+   "method": "GET",
+   "headers_file": "raw/doors/nayanet_app_bestcommunityplatform.hdr",
+   "redirect_chain": [
+    "HTTP/2 302",
+    "location: https://nayanet.app/personal",
+    "HTTP/2 200"
+   ],
+   "size_download_bytes": 10518475,
+   "sha256": "f4a1ff7bd275393dfdaab0e26f24c633029356b6c316cba9bab949578f8e3c81",
+   "body_saved": true,
+   "body_file": "raw/doors/nayanet_app_bestcommunityplatform.body",
+   "title": "Your Personal Home — NayaNET",
+   "same_as_homepage": false
+  },
+  {
+   "url": "https://nayanet.app/howgoodismywebsite",
+   "kind": "named door (path)",
+   "fetched_utc": "2026-12-14T22:38:05Z",
+   "fetched_vancouver": "2026-12-14 15:38:05 MST (UTC-7)",
+   "curl_exit": 0,
+   "curl_error": null,
+   "status": 200,
+   "final_url": "https://nayanet.app/personal",
+   "num_redirects": "1",
+   "content_type": "text/html;charset=utf-8",
+   "ttfb_s": "0.158510",
+   "total_s": "0.226720",
+   "remote_ip": "198.18.128.3",
+   "method": "GET",
+   "headers_file": "raw/doors/nayanet_app_howgoodismywebsite.hdr",
+   "redirect_chain": [
+    "HTTP/2 302",
+    "location: https://nayanet.app/personal",
+    "HTTP/2 200"
+   ],
+   "size_download_bytes": 10518475,
+   "sha256": "f4a1ff7bd275393dfdaab0e26f24c633029356b6c316cba9bab949578f8e3c81",
+   "body_saved": true,
+   "body_file": "raw/doors/nayanet_app_howgoodismywebsite.body",
+   "title": "Your Personal Home — NayaNET",
+   "same_as_homepage": false
+  },
+  {
+   "url": "https://nayanet.app/makeyouraiwise",
+   "kind": "named door (path)",
+   "fetched_utc": "2026-12-14T22:38:05Z",
+   "fetched_vancouver": "2026-12-14 15:38:05 MST (UTC-7)",
+   "curl_exit": 0,
+   "curl_error": null,
+   "status": 200,
+   "final_url": "https://nayanet.app/personal",
+   "num_redirects": "1",
+   "content_type": "text/html;charset=utf-8",
+   "ttfb_s": "0.114826",
+   "total_s": "0.171061",
+   "remote_ip": "198.18.128.3",
+   "method": "GET",
+   "headers_file": "raw/doors/nayanet_app_makeyouraiwise.hdr",
+   "redirect_chain": [
+    "HTTP/2 302",
+    "location: https://nayanet.app/personal",
+    "HTTP/2 200"
+   ],
+   "size_download_bytes": 10518475,
+   "sha256": "f4a1ff7bd275393dfdaab0e26f24c633029356b6c316cba9bab949578f8e3c81",
+   "body_saved": true,
+   "body_file": "raw/doors/nayanet_app_makeyouraiwise.body",
+   "title": "Your Personal Home — NayaNET",
+   "same_as_homepage": false
+  },
+  {
+   "url": "https://nayanet.app/wisdomtest",
+   "kind": "proposed, not a door",
+   "fetched_utc": "2026-12-14T22:38:05Z",
+   "fetched_vancouver": "2026-12-14 15:38:05 MST (UTC-7)",
+   "curl_exit": 0,
+   "curl_error": null,
+   "status": 200,
+   "final_url": "https://nayanet.app/personal",
+   "num_redirects": "1",
+   "content_type": "text/html;charset=utf-8",
+   "ttfb_s": "0.590945",
+   "total_s": "0.632696",
+   "remote_ip": "198.18.128.3",
+   "method": "GET",
+   "headers_file": "raw/doors/nayanet_app_wisdomtest.hdr",
+   "redirect_chain": [
+    "HTTP/2 302",
+    "location: https://nayanet.app/personal",
+    "HTTP/2 200"
+   ],
+   "size_download_bytes": 10518475,
+   "sha256": "f4a1ff7bd275393dfdaab0e26f24c633029356b6c316cba9bab949578f8e3c81",
+   "body_saved": true,
+   "body_file": "raw/doors/nayanet_app_wisdomtest.body",
+   "title": "Your Personal Home — NayaNET",
+   "same_as_homepage": false
+  },
+  {
+   "url": "https://nayanet.app/agreement",
+   "kind": "linked from homepage",
+   "fetched_utc": "2026-12-14T22:38:06Z",
+   "fetched_vancouver": "2026-12-14 15:38:06 MST (UTC-7)",
+   "curl_exit": 0,
+   "curl_error": null,
+   "status": 200,
+   "final_url": "https://nayanet.app/agreement",
+   "num_redirects": "0",
+   "content_type": "text/html; charset=utf-8",
+   "ttfb_s": "0.208431",
+   "total_s": "0.219274",
+   "remote_ip": "198.18.128.3",
+   "method": "GET",
+   "headers_file": "raw/doors/nayanet_app_agreement.hdr",
+   "redirect_chain": [
+    "HTTP/2 200"
+   ],
+   "size_download_bytes": 207467,
+   "sha256": "52446d9b875e833e61f88af44cba6bada6502030f943cc1cc29484e465a3bfb1",
+   "body_saved": true,
+   "body_file": "raw/doors/nayanet_app_agreement.body",
+   "title": "Collective Agreement — NayaNET",
+   "same_as_homepage": false
+  },
+  {
+   "url": "https://nayanet.app/identity.html",
+   "kind": "linked from homepage",
+   "fetched_utc": "2026-12-14T22:38:06Z",
+   "fetched_vancouver": "2026-12-14 15:38:06 MST (UTC-7)",
+   "curl_exit": 0,
+   "curl_error": null,
+   "status": 200,
+   "final_url": "https://nayanet.app/identity.html",
+   "num_redirects": "0",
+   "content_type": "text/html;charset=utf-8",
+   "ttfb_s": "0.090136",
+   "total_s": "0.097232",
+   "remote_ip": "198.18.128.3",
+   "method": "GET",
+   "headers_file": "raw/doors/nayanet_app_identity_html.hdr",
+   "redirect_chain": [
+    "HTTP/2 200"
+   ],
+   "size_download_bytes": 345316,
+   "sha256": "38180048d760e1e77c7e8f6337e2ea342cec0f6ce3efc925275d8ac22c671b8d",
+   "body_saved": true,
+   "body_file": "raw/doors/nayanet_app_identity_html.body",
+   "title": "NayaNET — Smart Identity Activation",
+   "same_as_homepage": false
+  },
+  {
+   "url": "https://nayanet.app/pricing",
+   "kind": "linked from homepage",
+   "fetched_utc": "2026-12-14T22:38:06Z",
+   "fetched_vancouver": "2026-12-14 15:38:06 MST (UTC-7)",
+   "curl_exit": 0,
+   "curl_error": null,
+   "status": 200,
+   "final_url": "https://nayanet.app/pricing",
+   "num_redirects": "0",
+   "content_type": "text/html;charset=utf-8",
+   "ttfb_s": "0.321851",
+   "total_s": "0.402335",
+   "remote_ip": "198.18.128.3",
+   "method": "GET",
+   "headers_file": "raw/doors/nayanet_app_pricing.hdr",
+   "redirect_chain": [
+    "HTTP/2 200"
+   ],
+   "size_download_bytes": 11293329,
+   "sha256": "1c6c5eacc82d5ad461b6fc60819aa6a4cbc0c3e616cb36e0fb47fb8bf85aef97",
+   "body_saved": true,
+   "body_file": "raw/doors/nayanet_app_pricing.body",
+   "title": "Welcome to Naya World — NayaNET",
+   "same_as_homepage": false
+  },
+  {
+   "url": "https://12elements.nayanet.app/",
+   "kind": "linked from homepage",
+   "fetched_utc": "2026-12-14T22:38:06Z",
+   "fetched_vancouver": "2026-12-14 15:38:06 MST (UTC-7)",
+   "curl_exit": 0,
+   "curl_error": null,
+   "status": 200,
+   "final_url": "https://12elements.nayanet.app/",
+   "num_redirects": "0",
+   "content_type": "text/html; charset=utf-8",
+   "ttfb_s": "0.150077",
+   "total_s": "0.266600",
+   "remote_ip": "198.18.128.14",
+   "method": "GET",
+   "headers_file": "raw/doors/12elements_nayanet_app_.hdr",
+   "redirect_chain": [
+    "HTTP/2 200"
+   ],
+   "size_download_bytes": 22756063,
+   "sha256": "65e2195d604495db380a2381de0aca779b5ea219ee47f63b25e33bd33048518c",
+   "body_saved": true,
+   "body_file": "raw/doors/12elements_nayanet_app_.body",
+   "title": "The Twelve Elements of NayaNET",
+   "same_as_homepage": false
+  },
+  {
+   "url": "https://academy.nayanet.app/",
+   "kind": "linked from homepage",
+   "fetched_utc": "2026-12-14T22:38:07Z",
+   "fetched_vancouver": "2026-12-14 15:38:07 MST (UTC-7)",
+   "curl_exit": 0,
+   "curl_error": null,
+   "status": 200,
+   "final_url": "https://academy.nayanet.app/",
+   "num_redirects": "0",
+   "content_type": "text/html; charset=utf-8",
+   "ttfb_s": "0.115530",
+   "total_s": "0.119262",
+   "remote_ip": "198.18.128.15",
+   "method": "GET",
+   "headers_file": "raw/doors/academy_nayanet_app_.hdr",
+   "redirect_chain": [
+    "HTTP/2 200"
+   ],
+   "size_download_bytes": 99436,
+   "sha256": "78b6d72702f403477a77f63ecb70ed7dcc1d7e7bc823d94a8a487262e5065b51",
+   "body_saved": true,
+   "body_file": "raw/doors/academy_nayanet_app_.body",
+   "title": "Naya Power Academy — NayaNET",
+   "same_as_homepage": false
+  },
+  {
+   "url": "https://anatomy.nayanet.app/",
+   "kind": "linked from homepage",
+   "fetched_utc": "2026-12-14T22:38:07Z",
+   "fetched_vancouver": "2026-12-14 15:38:07 MST (UTC-7)",
+   "curl_exit": 0,
+   "curl_error": null,
+   "status": 200,
+   "final_url": "https://anatomy.nayanet.app/",
+   "num_redirects": "0",
+   "content_type": "text/html; charset=utf-8",
+   "ttfb_s": "0.283745",
+   "total_s": "0.289568",
+   "remote_ip": "198.18.128.16",
+   "method": "GET",
+   "headers_file": "raw/doors/anatomy_nayanet_app_.hdr",
+   "redirect_chain": [
+    "HTTP/2 200"
+   ],
+   "size_download_bytes": 151395,
+   "sha256": "6b3231c49b6cc93e8942a93600d23d1bb46fcb947dbf1aab8096fcce3e00cb5d",
+   "body_saved": true,
+   "body_file": "raw/doors/anatomy_nayanet_app_.body",
+   "title": "The Anatomy of Naya",
+   "same_as_homepage": false
+  },
+  {
+   "url": "https://howitworks.nayanet.app/",
+   "kind": "linked from homepage",
+   "fetched_utc": "2026-12-14T22:38:07Z",
+   "fetched_vancouver": "2026-12-14 15:38:07 MST (UTC-7)",
+   "curl_exit": 0,
+   "curl_error": null,
+   "status": 200,
+   "final_url": "https://howitworks.nayanet.app/",
+   "num_redirects": "0",
+   "content_type": "text/html; charset=utf-8",
+   "ttfb_s": "3.347569",
+   "total_s": "3.450191",
+   "remote_ip": "198.18.128.17",
+   "method": "GET",
+   "headers_file": "raw/doors/howitworks_nayanet_app_.hdr",
+   "redirect_chain": [
+    "HTTP/2 200"
+   ],
+   "size_download_bytes": 23726092,
+   "sha256": "495e3211d3b1c48b39798a780a961f0b136e2def7ce92c3fd3009ba6a2e332e7",
+   "body_saved": true,
+   "body_file": "raw/doors/howitworks_nayanet_app_.body",
+   "title": "The School of Naya — NayaNET",
+   "same_as_homepage": false
+  },
+  {
+   "url": "https://innovations.nayanet.app/",
+   "kind": "linked from homepage",
+   "fetched_utc": "2026-12-14T22:38:11Z",
+   "fetched_vancouver": "2026-12-14 15:38:11 MST (UTC-7)",
+   "curl_exit": 0,
+   "curl_error": null,
+   "status": 200,
+   "final_url": "https://innovations.nayanet.app/",
+   "num_redirects": "0",
+   "content_type": "text/html; charset=utf-8",
+   "ttfb_s": "5.793181",
+   "total_s": "6.219348",
+   "remote_ip": "198.18.128.18",
+   "method": "GET",
+   "headers_file": "raw/doors/innovations_nayanet_app_.hdr",
+   "redirect_chain": [
+    "HTTP/2 200"
+   ],
+   "size_download_bytes": 39387051,
+   "sha256": "144b76580f7eda677b8dee60431bec6540c64af1114b64a23625d533024d952c",
+   "body_saved": true,
+   "body_file": "raw/doors/innovations_nayanet_app_.body",
+   "title": "Top Ten Innovations — NayaNET",
+   "same_as_homepage": false
+  },
+  {
+   "url": "https://storyofnaya.nayanet.app/",
+   "kind": "linked from homepage",
+   "fetched_utc": "2026-12-14T22:38:17Z",
+   "fetched_vancouver": "2026-12-14 15:38:17 MST (UTC-7)",
+   "curl_exit": 0,
+   "curl_error": null,
+   "status": 200,
+   "final_url": "https://storyofnaya.nayanet.app/",
+   "num_redirects": "0",
+   "content_type": "text/html; charset=utf-8",
+   "ttfb_s": "0.291372",
+   "total_s": "0.301029",
+   "remote_ip": "198.18.128.19",
+   "method": "GET",
+   "headers_file": "raw/doors/storyofnaya_nayanet_app_.hdr",
+   "redirect_chain": [
+    "HTTP/2 200"
+   ],
+   "size_download_bytes": 339004,
+   "sha256": "dfa280650aa152a27f091cce210a06df45cb2361380b3f45ebd4c0e9eecf09a9",
+   "body_saved": true,
+   "body_file": "raw/doors/storyofnaya_nayanet_app_.body",
+   "title": "The Story of Naya — NayaNET",
+   "same_as_homepage": false
+  },
+  {
+   "url": "https://nayanet.app/personal",
+   "kind": "redirect target of unknown paths and key paths",
+   "fetched_utc": "2026-12-14T22:38:17Z",
+   "fetched_vancouver": "2026-12-14 15:38:17 MST (UTC-7)",
+   "curl_exit": 0,
+   "curl_error": null,
+   "status": 200,
+   "final_url": "https://nayanet.app/personal",
+   "num_redirects": "0",
+   "content_type": "text/html;charset=utf-8",
+   "ttfb_s": "0.109107",
+   "total_s": "0.166569",
+   "remote_ip": "198.18.128.3",
+   "method": "GET",
+   "headers_file": "raw/doors/nayanet_app_personal.hdr",
+   "redirect_chain": [
+    "HTTP/2 200"
+   ],
+   "size_download_bytes": 10518475,
+   "sha256": "f4a1ff7bd275393dfdaab0e26f24c633029356b6c316cba9bab949578f8e3c81",
+   "body_saved": true,
+   "body_file": "raw/doors/nayanet_app_personal.body",
+   "title": "Your Personal Home — NayaNET",
+   "same_as_homepage": false
+  },
+  {
+   "url": "https://nayanet.app/dashboard",
+   "kind": "linked from homepage",
+   "fetched_utc": "2026-12-14T22:38:17Z",
+   "fetched_vancouver": "2026-12-14 15:38:17 MST (UTC-7)",
+   "curl_exit": 0,
+   "curl_error": null,
+   "status": 200,
+   "final_url": "https://nayanet.app/dashboard",
+   "num_redirects": "0",
+   "content_type": "text/html;charset=utf-8",
+   "ttfb_s": "0.159507",
+   "total_s": "0.177214",
+   "remote_ip": "198.18.128.3",
+   "method": "GET",
+   "headers_file": "raw/doors/nayanet_app_dashboard.hdr",
+   "redirect_chain": [
+    "HTTP/2 200"
+   ],
+   "size_download_bytes": 2246458,
+   "sha256": "6b1ca84cc559771c0205c1f5dcc972579ef0fd3b0f8392a5198ad2082f3ad01c",
+   "body_saved": true,
+   "body_file": "raw/doors/nayanet_app_dashboard.body",
+   "title": "Smart Score Dashboard — NayaNET",
+   "same_as_homepage": false
+  },
+  {
+   "url": "https://nayanet.app/index.html",
+   "kind": "manifest start_url",
+   "fetched_utc": "2026-12-14T22:38:18Z",
+   "fetched_vancouver": "2026-12-14 15:38:18 MST (UTC-7)",
+   "curl_exit": 0,
+   "curl_error": null,
+   "status": 200,
+   "final_url": "https://nayanet.app/index.html",
+   "num_redirects": "0",
+   "content_type": "text/html;charset=utf-8",
+   "ttfb_s": "0.071958",
+   "total_s": "0.085950",
+   "remote_ip": "198.18.128.3",
+   "method": "GET",
+   "headers_file": "raw/doors/nayanet_app_index_html.hdr",
+   "redirect_chain": [
+    "HTTP/2 200"
+   ],
+   "size_download_bytes": 1012047,
+   "sha256": "ed7d65a539a4ba4c1c45e908a40285ecb554088c3a0cbe492782e7f1fbd59e37",
+   "body_saved": true,
+   "body_file": "raw/doors/nayanet_app_index_html.body",
+   "title": "NayaNET — The Intelligent Network: Create, Learn and Grow with AI",
+   "same_as_homepage": true
+  },
+  {
+   "url": "https://nayanet.app/icon-192.png",
+   "kind": "manifest icon",
+   "fetched_utc": "2026-12-14T22:38:18Z",
+   "fetched_vancouver": "2026-12-14 15:38:18 MST (UTC-7)",
+   "curl_exit": 0,
+   "curl_error": null,
+   "status": 200,
+   "final_url": "https://nayanet.app/icon-192.png",
+   "num_redirects": "0",
+   "content_type": "image/png",
+   "ttfb_s": "0.070579",
+   "total_s": "0.072150",
+   "remote_ip": "198.18.128.3",
+   "method": "GET",
+   "headers_file": "raw/doors/nayanet_app_icon_192_png.hdr",
+   "redirect_chain": [
+    "HTTP/2 200"
+   ],
+   "size_download_bytes": 42571,
+   "sha256": "2b033fc494fcaf14c9a42cc4a700ab5233ed7612eaf9e06e8a754ca1347c5c96",
+   "body_saved": true,
+   "body_file": "raw/doors/nayanet_app_icon_192_png.body",
+   "title": null,
+   "same_as_homepage": false
+  },
+  {
+   "url": "https://nayanet.app/icon-512.png",
+   "kind": "manifest icon",
+   "fetched_utc": "2026-12-14T22:38:18Z",
+   "fetched_vancouver": "2026-12-14 15:38:18 MST (UTC-7)",
+   "curl_exit": 0,
+   "curl_error": null,
+   "status": 200,
+   "final_url": "https://nayanet.app/icon-512.png",
+   "num_redirects": "0",
+   "content_type": "image/png",
+   "ttfb_s": "0.086399",
+   "total_s": "0.092468",
+   "remote_ip": "198.18.128.3",
+   "method": "GET",
+   "headers_file": "raw/doors/nayanet_app_icon_512_png.hdr",
+   "redirect_chain": [
+    "HTTP/2 200"
+   ],
+   "size_download_bytes": 252607,
+   "sha256": "e66b77e03c7995b254db34002ca138471c7c238932a847b9a167508b759401ac",
+   "body_saved": true,
+   "body_file": "raw/doors/nayanet_app_icon_512_png.body",
+   "title": null,
+   "same_as_homepage": false
+  },
+  {
+   "url": "https://nayanet.app/sw.js",
+   "kind": "service worker registered by /personal",
+   "fetched_utc": "2026-12-14T22:38:18Z",
+   "fetched_vancouver": "2026-12-14 15:38:18 MST (UTC-7)",
+   "curl_exit": 0,
+   "curl_error": null,
+   "status": 200,
+   "final_url": "https://nayanet.app/sw.js",
+   "num_redirects": "0",
+   "content_type": "text/javascript;charset=UTF-8",
+   "ttfb_s": "0.187713",
+   "total_s": "0.187948",
+   "remote_ip": "198.18.128.3",
+   "method": "GET",
+   "headers_file": "raw/doors/nayanet_app_sw_js.hdr",
+   "redirect_chain": [
+    "HTTP/2 200"
+   ],
+   "size_download_bytes": 567,
+   "sha256": "abac2ab507fc162788d9bdcd60f895049222e125d1445a4870be71342625d6a3",
+   "body_saved": true,
+   "body_file": "raw/doors/nayanet_app_sw_js.body",
+   "title": null,
+   "same_as_homepage": false
+  },
+  {
+   "url": "https://reports.nayanet.app/",
+   "kind": "named in apex TLS certificate SAN",
+   "fetched_utc": "2026-12-14T22:38:18Z",
+   "fetched_vancouver": "2026-12-14 15:38:18 MST (UTC-7)",
+   "curl_exit": 0,
+   "curl_error": null,
+   "status": 200,
+   "final_url": "https://reports.nayanet.app/",
+   "num_redirects": "0",
+   "content_type": "text/html;charset=utf-8",
+   "ttfb_s": "0.141336",
+   "total_s": "0.148090",
+   "remote_ip": "198.18.128.20",
+   "method": "GET",
+   "headers_file": "raw/doors/reports_nayanet_app_.hdr",
+   "redirect_chain": [
+    "HTTP/2 200"
+   ],
+   "size_download_bytes": 376379,
+   "sha256": "e7a1407a644698d2bd0a485e1b0b7d7ac119691887343524c07fb51b4e1e3a2e",
+   "body_saved": true,
+   "body_file": "raw/doors/reports_nayanet_app_.body",
+   "title": "Your Reports — NayaNET",
+   "same_as_homepage": false
+  },
+  {
+   "url": "https://www.nayanet.app/",
+   "kind": "www host",
+   "fetched_utc": "2026-12-14T22:38:18Z",
+   "fetched_vancouver": "2026-12-14 15:38:18 MST (UTC-7)",
+   "curl_exit": 0,
+   "curl_error": null,
+   "status": 200,
+   "final_url": "https://www.nayanet.app/",
+   "num_redirects": "0",
+   "content_type": "text/html;charset=utf-8",
+   "ttfb_s": "0.164635",
+   "total_s": "0.176515",
+   "remote_ip": "198.18.128.4",
+   "method": "GET",
+   "headers_file": "raw/doors/www_nayanet_app_.hdr",
+   "redirect_chain": [
+    "HTTP/2 200"
+   ],
+   "size_download_bytes": 1012047,
+   "sha256": "ed7d65a539a4ba4c1c45e908a40285ecb554088c3a0cbe492782e7f1fbd59e37",
+   "body_saved": true,
+   "body_file": "raw/doors/www_nayanet_app_.body",
+   "title": "NayaNET — The Intelligent Network: Create, Learn and Grow with AI",
+   "same_as_homepage": true
+  },
+  {
+   "url": "https://nayanet.app/s/sn2696",
+   "kind": "listed in sitemap.xml",
+   "fetched_utc": "2026-12-14T22:38:19Z",
+   "fetched_vancouver": "2026-12-14 15:38:19 MST (UTC-7)",
+   "curl_exit": 0,
+   "curl_error": null,
+   "status": 404,
+   "final_url": "https://nayanet.app/s/sn2696",
+   "num_redirects": "0",
+   "content_type": "text/plain;charset=UTF-8",
+   "ttfb_s": "0.599382",
+   "total_s": "0.599617",
+   "remote_ip": "198.18.128.3",
+   "method": "GET",
+   "headers_file": "raw/doors/nayanet_app_s_sn2696.hdr",
+   "redirect_chain": [
+    "HTTP/2 404"
+   ],
+   "size_download_bytes": 14,
+   "sha256": "233e5d18a508749934850c4caceec515902432e70cd54cc87cd0766294b6a79d",
+   "body_saved": true,
+   "body_file": "raw/doors/nayanet_app_s_sn2696.body",
+   "title": null,
+   "same_as_homepage": false
+  },
+  {
+   "url": "https://nayanet.app/space",
+   "kind": "referenced in homepage JS (bare path, GET only)",
+   "fetched_utc": "2026-12-14T22:38:19Z",
+   "fetched_vancouver": "2026-12-14 15:38:19 MST (UTC-7)",
+   "curl_exit": 0,
+   "curl_error": null,
+   "status": 200,
+   "final_url": "https://nayanet.app/space",
+   "num_redirects": "0",
+   "content_type": "text/html;charset=utf-8",
+   "ttfb_s": "0.117859",
+   "total_s": "0.126710",
+   "remote_ip": "198.18.128.3",
+   "method": "GET",
+   "headers_file": "raw/doors/nayanet_app_space.hdr",
+   "redirect_chain": [
+    "HTTP/2 200"
+   ],
+   "size_download_bytes": 851170,
+   "sha256": "7690e30400906b5bef7d08df583f4c18fc77731caaabe0b98470d790621efe41",
+   "body_saved": true,
+   "body_file": "raw/doors/nayanet_app_space.body",
+   "title": "Our Community",
+   "same_as_homepage": false
+  },
+  {
+   "url": "https://nayanet.app/business",
+   "kind": "referenced in homepage JS (bare path, GET only)",
+   "fetched_utc": "2026-12-14T22:38:19Z",
+   "fetched_vancouver": "2026-12-14 15:38:19 MST (UTC-7)",
+   "curl_exit": 0,
+   "curl_error": null,
+   "status": 200,
+   "final_url": "https://nayanet.app/business",
+   "num_redirects": "0",
+   "content_type": "text/html;charset=utf-8",
+   "ttfb_s": "0.376340",
+   "total_s": "0.440001",
+   "remote_ip": "198.18.128.3",
+   "method": "GET",
+   "headers_file": "raw/doors/nayanet_app_business.hdr",
+   "redirect_chain": [
+    "HTTP/2 200"
+   ],
+   "size_download_bytes": 10516673,
+   "sha256": "b6bd3c88704cf5294d1506230cd31833f0cdd5590036a66ea0f369346821c275",
+   "body_saved": true,
+   "body_file": "raw/doors/nayanet_app_business.body",
+   "title": "Acme Corp",
+   "same_as_homepage": false
+  },
+  {
+   "url": "https://nayanet.app/joinus",
+   "kind": "referenced in homepage JS (bare path, GET only)",
+   "fetched_utc": "2026-12-14T22:38:20Z",
+   "fetched_vancouver": "2026-12-14 15:38:20 MST (UTC-7)",
+   "curl_exit": 0,
+   "curl_error": null,
+   "status": 200,
+   "final_url": "https://nayanet.app/welcome",
+   "num_redirects": "1",
+   "content_type": "text/html; charset=utf-8",
+   "ttfb_s": "0.508523",
+   "total_s": "0.508925",
+   "remote_ip": "198.18.128.3",
+   "method": "GET",
+   "headers_file": "raw/doors/nayanet_app_joinus.hdr",
+   "redirect_chain": [
+    "HTTP/2 302",
+    "location: https://nayanet.app/welcome",
+    "HTTP/2 200"
+   ],
+   "size_download_bytes": 3103,
+   "sha256": "2d5a7b7b0de6d050cb81edb2e91a073bc36133f4f2d55821e6630f31354163e3",
+   "body_saved": true,
+   "body_file": "raw/doors/nayanet_app_joinus.body",
+   "title": "Welcome to NayaNET — Your Gift of Wisdom",
+   "same_as_homepage": false
+  }
+ ],
+ "timing_homepage": {
+  "fetched_utc": "2026-12-14T22:38:27Z",
+  "fetched_vancouver": "2026-12-14 15:38:27 MST (UTC-7)",
+  "samples": [
+   "sample 1 dns=0.000535 connect=0.000632 tls=0.037013 ttfb=0.101206 total=0.111663 size=1012047 status=200",
+   "sample 2 dns=0.000679 connect=0.000799 tls=0.022087 ttfb=0.085637 total=0.093472 size=1012047 status=200",
+   "sample 3 dns=0.000790 connect=0.000892 tls=0.024970 ttfb=0.083318 total=0.094615 size=1012047 status=200"
+  ],
+  "note": "measured over the box egress path"
+ },
+ "front_door_measures": {
+  "comments_stripped": "CSS /* */ and HTML <!-- --> comments blanked before counting",
+  "url": "https://nayanet.app/",
+  "status": 200,
+  "bytes": 1012047,
+  "sha256": "ed7d65a539a4ba4c1c45e908a40285ecb554088c3a0cbe492782e7f1fbd59e37",
+  "linked_stylesheets": [
+   "<link href=\"https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=Marcellus&display=swap\" rel=\"stylesheet\" />",
+   "<link href=\"https://fonts.googleapis.com/css2?family=Marcellus&family=Outfit:wght@300;400;600;700;800;900&display=swap\" rel=\"stylesheet\">"
+  ],
+  "external_scripts": [],
+  "inline_style_blocks": 28,
+  "inline_style_bytes": 490634,
+  "inline_script_blocks": 19,
+  "inline_script_bytes": 185880,
+  "style_attributes": 479,
+  "pct99_count": 15,
+  "pct99_contexts": [
+   [
+    193705,
+    "dial-gradient(farthest-side, transparent 90%, #000 94.5%, #000 97%, transparent 99%);                 mask:radial-gradient(farthest-side, trans"
+   ],
+   [
+    193814,
+    "dial-gradient(farthest-side, transparent 90%, #000 94.5%, #000 97%, transparent 99%);         filter:blur(.6px);       }       .orb .ring-outer"
+   ],
+   [
+    254827,
+    "dial-gradient(farthest-side, transparent 90%, #000 94.5%, #000 97%, transparent 99%);                 mask:radial-gradient(farthest-side, trans"
+   ],
+   [
+    254936,
+    "dial-gradient(farthest-side, transparent 90%, #000 94.5%, #000 97%, transparent 99%);         filter:blur(.6px);       } .orb .ring-outer .come"
+   ],
+   [
+    284309,
+    "dial-gradient(farthest-side, transparent 90%, #000 94.5%, #000 97%, transparent 99%);                 mask:radial-gradient(farthest-side, trans"
+   ],
+   [
+    284418,
+    "dial-gradient(farthest-side, transparent 90%, #000 94.5%, #000 97%, transparent 99%);         filter:blur(.6px);       }        .orb .ring-oute"
+   ],
+   [
+    339462,
+    " you. Push-button simple. Create, learn, grow, earn \\u2014 together. Instead of 99% of people failing, you succeed. It makes you money, and it "
+   ],
+   [
+    342719,
+    "h people of like minds \\u2014 people who are into what you are into. Instead of 99% of people failing: you succeed. That's the whole point \\u20"
+   ],
+   [
+    364896,
+    "ernet was a thousand apps, nothing connected, nothing that knew you &mdash; and 99% of people fail on it.</p><p>Your notes, ideas and knowledge"
+   ],
+   [
+    398958,
+    "</div></div></div><div class=\"ib-nutshell\"><p>Nothing that knows you.</p><p>And 99% of people fail on it.</p></div><div class=\"ib-foot\"><img cl"
+   ],
+   [
+    829712,
+    "230,.85) 76%, rgba(255,255,255,.98) 86%, rgba(167,139,250,.85) 92%, transparent 99%);-webkit-mask:linear-gradient(#000 0 0) content-box, linear"
+   ],
+   [
+    925811,
+    "dial-gradient(farthest-side, transparent 90%, #000 94.5%, #000 97%, transparent 99%);                 mask:radial-gradient(farthest-side, trans"
+   ],
+   [
+    925920,
+    "dial-gradient(farthest-side, transparent 90%, #000 94.5%, #000 97%, transparent 99%);         filter:blur(.6px);       } .eb .orb .ring-outer ."
+   ],
+   [
+    996870,
+    " [{\"number\": 1, \"set\": 1, \"name\": \"#1 \\u00b7 set-1\", \"desk\": {\"size\": \"auto 101.99%\", \"pos\": \"49.67% 245.02%\"}, \"phone\": {\"size\": \"1528.1px 699"
+   ],
+   [
+    997223,
+    "96%\", \"pos\": \"49.96% 79.61%\"}, \"phone\": {\"size\": \"1485.9px 753.6px\", \"pos\": \"49.99% -28.2px\"}, \"embedded\": false, \"deskFile\": \"/media/20_PP-des"
+   ]
+  ],
+  "colors": {
+   "#706a77": {
+    "hex_count": 1,
+    "rgb_count": 0,
+    "hex_contexts": [
+     " .ib-state, #fpLegal .ib-state{   margin-left: auto; color: #706a77; font-size: 11px;   letter-sp"
+    ],
+    "rgb_contexts": []
+   },
+   "#817a89": {
+    "hex_count": 1,
+    "rgb_count": 0,
+    "hex_contexts": [
+     "-meta{   display: flex; gap: 8px; flex-wrap: wrap;   color: #817a89; font-size: 11px; font-weight"
+    ],
+    "rgb_contexts": []
+   },
+   "#aab3c2": {
+    "hex_count": 1,
+    "rgb_count": 0,
+    "hex_contexts": [
+     "70,.38);   transition:.35s; }  .input::placeholder{   color:#aab3c2; }  .input:focus, .input.fill"
+    ],
+    "rgb_contexts": []
+   }
+  },
+  "grayish_hex_inventory": {
+   "#c2c6cd": 13,
+   "#b7bbc2": 13,
+   "#b9bcc4": 13,
+   "#767b84": 8,
+   "#a9adb5": 8,
+   "#54585f": 8,
+   "#3b3e44": 7,
+   "#55565e": 6,
+   "#6e7178": 5,
+   "#7c7f8a": 5,
+   "#62666e": 5,
+   "#5c6068": 5,
+   "#6f737b": 5,
+   "#3a3d43": 5,
+   "#a7adb8": 4,
+   "#787e89": 4,
+   "#9ba1ab": 4,
+   "#878c96": 4,
+   "#585c64": 4,
+   "#83888f": 4,
+   "#4c5058": 4,
+   "#3c4048": 4,
+   "#6a6e76": 4,
+   "#8f929b": 4,
+   "#3a3b41": 4,
+   "#9a9da6": 4,
+   "#9aa0ab": 3,
+   "#3a3c44": 3,
+   "#6f727c": 3,
+   "#43444c": 3,
+   "#9a97a8": 2,
+   "#b9b2a4": 2,
+   "#8d867a": 2,
+   "#5d584f": 2,
+   "#83838e": 2,
+   "#4a505c": 2,
+   "#83878f": 2,
+   "#3a3548": 1,
+   "#aab3c2": 1,
+   "#706a77": 1,
+   "#817a89": 1,
+   "#b8b8b8": 1,
+   "#5a5a5a": 1,
+   "#c8cad0": 1,
+   "#7e818a": 1,
+   "#6a6d76": 1,
+   "#83868f": 1,
+   "#4a4a54": 1,
+   "#9a9aa4": 1,
+   "#a8abb4": 1,
+   "#3a3a41": 1,
+   "#585e68": 1
+  },
+  "color_gray_keyword_count": 0,
+  "font_size_declarations_total": 213,
+  "font_size_value_counts": {
+   "17px": 33,
+   "14px": 19,
+   "15px": 15,
+   "13px": 15,
+   "19px": 13,
+   "16px": 13,
+   "20px": 11,
+   "18px": 10,
+   "24px": 7,
+   "12.5px": 7,
+   "calc(var(--s) * .54)": 7,
+   "12px": 6,
+   "11px": 6,
+   "25px": 6,
+   "30px": 4,
+   "calc(var(--s) * .50)": 4,
+   "22px": 3,
+   "16.5px": 3,
+   "clamp(25px,3.6vw,34px)": 2,
+   "21px": 2,
+   "clamp(24px, 2.8vw, 32px)": 2,
+   "80px": 2,
+   "64px": 2,
+   "calc(var(--s) * .68)": 2,
+   "var(--eb-fs)": 2,
+   "clamp(1.18rem,6vw,1.75rem)": 1,
+   "clamp(.76rem,3.4vw,1rem)": 1,
+   "clamp(.58rem,2.6vw,.75rem)": 1,
+   "clamp(.88rem,4vw,1.1rem)": 1,
+   "clamp(.84rem,3.6vw,1rem)": 1,
+   "clamp(1.05rem,5.5vw,1.35rem)": 1,
+   ".72rem": 1,
+   "13.5px": 1,
+   "54px": 1,
+   "14.5px": 1,
+   "15.5px": 1,
+   "clamp(24px, 6.4vw, 32px)": 1,
+   "clamp(24px,3.6vw,34px)": 1,
+   "calc(var(--eb-orb)*.52)": 1,
+   "calc(var(--s) * .58)": 1,
+   "14px (shorthand font:)": 1,
+   "13.5px (shorthand font:)": 1
+  },
+  "font_size_px_count": 183,
+  "font_size_px_min": 11.0,
+  "font_size_px_below_17_count": 89,
+  "font_size_px_below_17_values": {
+   "12.0": 6,
+   "15.0": 15,
+   "14.0": 20,
+   "13.0": 15,
+   "13.5": 2,
+   "11.0": 6,
+   "16.0": 13,
+   "16.5": 3,
+   "14.5": 1,
+   "15.5": 1,
+   "12.5": 7
+  },
+  "font_size_px_not_in_17_19_25": {
+   "12.0": 6,
+   "15.0": 15,
+   "22.0": 3,
+   "20.0": 11,
+   "14.0": 20,
+   "13.0": 15,
+   "13.5": 2,
+   "30.0": 4,
+   "24.0": 7,
+   "11.0": 6,
+   "16.0": 13,
+   "16.5": 3,
+   "54.0": 1,
+   "14.5": 1,
+   "15.5": 1,
+   "21.0": 2,
+   "12.5": 7,
+   "18.0": 10,
+   "80.0": 2,
+   "64.0": 2
+  },
+  "font_size_non_px_values": {
+   "clamp(1.18rem,6vw,1.75rem)": 1,
+   "clamp(.76rem,3.4vw,1rem)": 1,
+   "clamp(.58rem,2.6vw,.75rem)": 1,
+   "clamp(.88rem,4vw,1.1rem)": 1,
+   "clamp(.84rem,3.6vw,1rem)": 1,
+   "clamp(1.05rem,5.5vw,1.35rem)": 1,
+   ".72rem": 1,
+   "clamp(25px,3.6vw,34px)": 2,
+   "clamp(24px, 2.8vw, 32px)": 2,
+   "clamp(24px, 6.4vw, 32px)": 1,
+   "clamp(24px,3.6vw,34px)": 1,
+   "calc(var(--s) * .50)": 4,
+   "calc(var(--s) * .54)": 7,
+   "calc(var(--s) * .68)": 2,
+   "var(--eb-fs)": 2,
+   "calc(var(--eb-orb)*.52)": 1,
+   "calc(var(--s) * .58)": 1
+  },
+  "clamp_min_font_size": [
+   "font-size:clamp(1.18rem,6vw,1.75rem)",
+   "font-size:clamp(.76rem,3.4vw,1rem)",
+   "font-size:clamp(.58rem,2.6vw,.75rem)",
+   "font-size:clamp(.88rem,4vw,1.1rem)",
+   "font-size:clamp(.84rem,3.6vw,1rem)",
+   "font-size:clamp(1.05rem,5.5vw,1.35rem)",
+   "font-size:clamp(25px,3.6vw,34px)",
+   "font-size: clamp(24px, 2.8vw, 32px)",
+   "font-size: clamp(24px, 6.4vw, 32px)",
+   "font-size:clamp(25px,3.6vw,34px)",
+   "font-size: clamp(24px, 2.8vw, 32px)",
+   "font-size:clamp(24px,3.6vw,34px)"
+  ],
+  "media_queries": 93
+ },
+ "gates": [
+  {
+   "gate": 1,
+   "name": "every button lands where its name promises",
+   "result": "unrated (down)",
+   "reason": "Needs a rendered click walk; served bytes cannot show where a button lands. Homepage HTML has 170 <button> elements and 12 <a> elements; no clicks were performed.",
+   "evidence": "raw/body_https___nayanet.app_.html"
+  },
+  {
+   "gate": 2,
+   "name": "no dead taps",
+   "result": "unrated (down)",
+   "reason": "Needs a rendered click walk; not provable from served bytes.",
+   "evidence": "none"
+  },
+  {
+   "gate": 3,
+   "name": "every pop-up has visible exit",
+   "result": "unrated (down)",
+   "reason": "Needs a rendered walk. Byte observation only: homepage has 5 elements with role=\"dialog\"; 4 contain a close-like control in markup (aria-label Close / × / 'Close ◆'), while #fpRemoveModal ('Remove this account?') markup shows only 'Keep it' and 'Yes, remove it' buttons, no close control found in its markup. Whether it can be exited another way (Esc, backdrop) is unproven.",
+   "evidence": "raw/body_https___nayanet.app_.html"
+  },
+  {
+   "gate": 21,
+   "name": "every part harvested from a named source",
+   "result": "unrated (down)",
+   "reason": "No receipt defines a source register to check parts against. Served CSS comments do name some sources (e.g. 'D5 ORB CSS — verbatim from NayaNET-Element-Family-Locked-20261129-N-Numbers-D5.html (sha 57dbab31…)'), but comments are not proof that every part was harvested from a named source.",
+   "evidence": "raw/body_https___nayanet.app_.html (CSS comments)"
+  },
+  {
+   "gate": 22,
+   "name": "the Official N is the only N",
+   "result": "unrated (down)",
+   "reason": "No receipt defines which N is the Official N. Served HTML has 3 standalone text 'N' nodes (class eb-centre, class n-letter, class deal-seal-mark) plus logo images (/agmt-logo.jpg alt=\"NayaNET\" x274, /media/deck-logo.jpg x9) and /naya-emblem-cut.png x4; whether these are one Official N cannot be judged without rendering and a definition.",
+   "evidence": "raw/body_https___nayanet.app_.html"
+  },
+  {
+   "gate": 54,
+   "name": "no gray text",
+   "result": "down",
+   "reason": "Served homepage CSS declares gray text colors: '.ib-state, #fpLegal .ib-state{ ... color: #706a77; font-size: 11px', '...-meta{ ... color: #817a89; font-size: 11px', '.input::placeholder{ color:#aab3c2; }'. Each appears once (hex), rgb() equivalents 0 times. Whether the rules apply to visible text on screen is unproven without rendering, but the declarations are in the served bytes, so a 10 cannot be given.",
+   "evidence": "raw/frontdoor_measures.json"
+  },
+  {
+   "gate": 73,
+   "name": "nothing is faked",
+   "result": "unrated (down)",
+   "reason": "Cannot be proven from served bytes. Observation: the phrase '99%' appears 15 times in the homepage bytes; 4 are visible-copy claims ('99% of people failing/fail'), the rest are CSS gradient stops or image-position values. No source for the 99% claim is in the served bytes.",
+   "evidence": "raw/frontdoor_measures.json"
+  },
+  {
+   "gate": 74,
+   "name": "every number traces to a real read",
+   "result": "unrated (down)",
+   "reason": "The '99% of people fail' copy has no cited source in the served bytes; tracing every number on the page to a real read is not provable here.",
+   "evidence": "raw/frontdoor_measures.json"
+  },
+  {
+   "gate": 83,
+   "name": "mail is never read",
+   "result": "unrated (down)",
+   "reason": "Process gate about behaviour, not provable from site bytes. This run checked https://mail.nayanet.app/ with curl -I only; only response headers were saved (raw/doors/mail_nayanet_app_.hdr), no body saved or read, and no mailbox was accessed. That is a record of this run, not a 10 receipt.",
+   "evidence": "raw/doors/mail_nayanet_app_.hdr"
+  },
+  {
+   "gate": 84,
+   "name": "no protected gate touched without Shawn's hand",
+   "result": "unrated (down)",
+   "reason": "Process gate; not provable from site bytes. This run was read-only GETs/HEADs of public URLs: no logins, forms, writes, payments, or promotion.",
+   "evidence": "none"
+  }
+ ],
+ "score": {
+  "new_total": null,
+  "reason": "No new total computed: not every piece is receipted and no gate has a 10 receipt.",
+  "prior_standing": "35.9/100, 10 of 10 gates down, GOES BACK (from workstream note; not re-measured here)",
+  "gates_down_this_receipt": "10 of 10 (1 down on served-byte evidence, 9 unrated = down)",
+  "verdict": "GOES BACK"
+ }
+}
