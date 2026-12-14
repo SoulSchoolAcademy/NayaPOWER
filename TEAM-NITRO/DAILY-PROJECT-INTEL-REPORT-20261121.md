@@ -1,6 +1,6 @@
 # LIVE PI FEED — CURRENT DAILY PROJECT INTELLIGENCE
 
-Stable path. The filename is not the date. The current edition is REPORTS/NAYAPOWER-Fourteen-Questions-2026-12-14.md on branch report/fourteen-questions-2026-12-14. Main is protected, so this is a pull request. It is not merged.
+Stable path. The filename is not the date. The current edition is REPORTS/NAYAPOWER-Fourteen-Questions-2026-12-14.md on branch report/fourteen-questions-2026-12-14. Main is protected. This is not merged. November's 5.7 is not today's number.
 
 ## Current score — 14 December 2026
 
@@ -10,16 +10,14 @@ Rated: 75 / 100
 Gates not passed: 10 of 10
 Result: GOES BACK
 
-Proof: served bytes, HTTP 200, header checks. Not a phone tap-walk. Not Shawn's eye.
+Re-read 15:28 MST: HTTP 200, about 1,012,047 bytes. 99% still on the page. Gray still served. 74 font sizes below 17px, minimum 11. Not a phone tap-walk. Not Shawn's eye. Not a rescore.
 
-November's 5.7 is not today's number. Do not carry it forward.
+Morning status, same day: the product did not move overnight. Shawn walked Mail and Messenger and found them broken.
 
-The ten gates are down: button landings unclicked, dead taps unproven, pop-up exit unrendered, harvest unproven, the Official N uneyed, gray text served (#706a77, #817a89, #aab3c2), "99% of people fail" unsourced, numbers untraced, mail untested, protected-gate hold unproven.
+## The order
 
-Also measured: 87 font sizes below 17px. About Us is on groovepages. Powercast is on workers.dev. The agreement is said twice.
+Fix type, gray, the 99% line, outside links, and the repeat. Then the world paths (13 redirect to /personal; /facebookalternative is 404). Then the phone walk. Repair Mail and Messenger with a served receipt. Do not open the mail. Do not touch money, credentials, or a live promotion. Shawn's taps stay Shawn's.
 
-## Maps, same day, not a rescore
+nayanet.app was read. It was not overwritten. It changes only when the deploy that owns it ships a build that passes this score.
 
-The Levels of NayaNET (32) and the Key 14 were read. No level test was taken, so every standing stays "No standing yet." Thirteen Key 14 paths redirect to /personal. /facebookalternative is 404. smartscore.nayanet.app titles itself School of Wisdom. About, Calendar, Project Intelligence, Intel Today, Reports, Dashboard, and Settings answer with their names. Mail, Hub, Wisdom Ladder, and Connections answer as HTML; their names were not in the first bytes.
-
-Order: fix type, gray, the 99% line, outside links, and the repeat. Then the world paths. Then walk the phone. Do not touch money, mail contents, or a live promotion. Shawn's taps stay Shawn's. nayanet.app was not overwritten.
+Full answers, the tens, and the execution order are in the REPORTS file named above.
