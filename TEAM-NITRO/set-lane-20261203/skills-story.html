@@ -7296,5 +7296,326 @@ window.__cloneReport = function () { return window.__cloneState; };
   }
 })();
 </script>
+<script>
+/* FIRST-CLICK DOORS — SKILLS SEAM (2026-12-13): door-mechanism.js + skills-door-trigger.js, appended; strip to return the SETFIX6 staged Skills page byte for byte. */
+/* NAYA DOORS — THE FIRST-CLICK MECHANISM (SHARED, ONE BUILD).
+   Shawn's ruling 2026-12-13 ~19:56 MST: the questions removed from the
+   join walk live at their doors as first-click walkthroughs. First click
+   on a door runs that door's questions and fills/creates the thing;
+   every later click just opens it, with free entry/edit. Never a blank
+   page (the open-or-create law). This file is the ONE mechanism: the
+   Skills seam and the sidebar-doors seam embed it byte for byte; only
+   their door configs differ. Never three inventions.
+   STORE CONTRACT: the SETFIX family's fx7 Vault write-back, cloned from
+   the SETFIX5/BIZFIX1 seams verbatim in shape — GET the citizen's
+   vault-citizen-save rows, match a field's row by question title among
+   non-F rows, PATCH it if it stands, else POST
+   IB-VAULT-<alias>-<kind>-<field> with nutshell + human_note carrying
+   the answer, source 'vault-citizen-save', author = alias.
+   CREATION: a door is created when its RECORD row stands
+   (IB-VAULT-<alias>-<kind>-<recordField>). Answers save as the citizen
+   goes (skip writes nothing); a re-run resumes at the first unanswered
+   field, so a half-finished creation is never lost and never traps.
+   The record is written when the walkthrough is passed through AND the
+   door's name source (where the door has one) stands answered — a door
+   whose name is still owed has not been created yet, and its next click
+   resumes the questions. For Skills (no name source) passing through
+   the runner — answering, skipping, or closing it — writes the record:
+   the page itself already exists; the record marks the door as walked,
+   exactly as the create flows' record row alone is the creation. */
+(function () {
+  'use strict';
+  if (window.NayaFirstClick) return;
+  var CFG = window.NayaLiveFeedConfig || { url: 'https://dahisasgpfvziswqvmvm.supabase.co', key: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRhaGlzYXNncGZ2emlzd3F2bXZtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc2MjM3ODgsImV4cCI6MjEwMzE5OTc4OH0.zX2r3T23sKebUMBdNg-4Noxos8JFOHaK2rRwqAVXU_s' };
+  var BASE = CFG.url + '/rest/v1/hub_smart_notes';
+
+  function normTitle(t) { return String(t || '').replace(/\s+/g, ' ').trim().toLowerCase(); }
+  function hh(extra) { var h = { 'apikey': CFG.key, 'Authorization': 'Bearer ' + CFG.key }; if (extra) for (var k in extra) h[k] = extra[k]; return h; }
+  /* every store call carries a 45-second abort: a stalled connection
+     must surface as "did not save — try again", never as a board that
+     sits on "Saving…" forever. */
+  function fetchT(url, opts) {
+    opts = opts || {};
+    if (typeof AbortController !== 'undefined') {
+      var ac = new AbortController();
+      opts.signal = ac.signal;
+      setTimeout(function () { try { ac.abort(); } catch (e) {} }, 45000);
+    }
+    return fetch(url, opts);
+  }
+  function clean(v) { return String(v || '').replace(/\s+/g, ' ').trim(); }
+  function shortName(v) { var s = clean(v).split('\n')[0].trim(); return s.length > 60 ? s.slice(0, 60).trim() : s; }
+
+  function getRows(alias) {
+    return fetchT(BASE + '?author=eq.' + encodeURIComponent(alias) + '&source=eq.vault-citizen-save&select=ib_id,title,nutshell&order=ib_id', { headers: hh(), cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('GET HTTP ' + r.status); return r.json(); });
+  }
+
+  /* door state from rows: filled answers by field (title match, the
+     family's rule, restricted to this door's kind scope), the record,
+     and the door's name where a name source stands answered. */
+  function doorState(cfg, rows) {
+    var filled = {}, record = null, scope = '-' + cfg.kind + '-';
+    (rows || []).forEach(function (r) {
+      var ib = String(r.ib_id || '');
+      if (ib.indexOf(scope) < 0) return;
+      if (ib.slice(-(cfg.recordField.length + 1)) === '-' + cfg.recordField) record = r;
+    });
+    cfg.fields.forEach(function (f) {
+      var qt = normTitle(f.title), val = '';
+      (rows || []).forEach(function (r) {
+        var ib = String(r.ib_id || '');
+        if (ib.indexOf(scope) < 0 || /-F-/.test(ib)) return;
+        if (normTitle(r.title) === qt && clean(r.nutshell)) val = clean(r.nutshell);
+      });
+      if (val) filled[f.key] = val;
+    });
+    var name = '';
+    if (cfg.nameField && filled[cfg.nameField]) name = shortName(filled[cfg.nameField]);
+    return { exists: !!record, filled: filled, name: name, record: record };
+  }
+
+  function saveField(alias, cfg, field, value) {
+    var q = null;
+    cfg.fields.forEach(function (f) { if (f.key === field) q = f.title; });
+    if (field === cfg.recordField) q = cfg.recordTitle(null);
+    return getRows(alias).then(function (rows) {
+      var target = null, qt = normTitle(q);
+      (rows || []).forEach(function (r) {
+        var ib = String(r.ib_id || '');
+        if (!/-F-/.test(ib) && normTitle(r.title) === qt) target = r;
+      });
+      if (target) {
+        return fetchT(BASE + '?ib_id=eq.' + encodeURIComponent(target.ib_id), { method: 'PATCH', headers: hh({ 'Content-Type': 'application/json', 'Prefer': 'return=representation' }), body: JSON.stringify({ nutshell: value, human_note: value }) })
+          .then(function (r) { if (!r.ok) throw new Error('PATCH HTTP ' + r.status); });
+      }
+      var row = { ib_id: 'IB-VAULT-' + alias + '-' + cfg.kind + '-' + field, title: q, nutshell: value, human_note: value, source: 'vault-citizen-save', author: alias, note_created: new Date().toISOString() };
+      return fetchT(BASE, { method: 'POST', headers: hh({ 'Content-Type': 'application/json', 'Prefer': 'return=representation' }), body: JSON.stringify(row) })
+        .then(function (r) { if (!r.ok) throw new Error('POST HTTP ' + r.status); });
+    });
+  }
+
+  function ensureStyle() {
+    if (document.getElementById('naya-door-style')) return;
+    var el = document.createElement('style'); el.id = 'naya-door-style';
+    el.textContent =
+      '.door-walk{position:fixed;inset:0;z-index:99990;background:rgba(5,5,10,.72);display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box}' +
+      '.door-board{width:100%;max-width:520px;max-height:92vh;overflow:auto;box-sizing:border-box;background:#101018;border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:22px 20px;color:#fff}' +
+      '.door-kicker{font-size:17px;color:#fff;margin:0 0 6px;opacity:.85}' +
+      '.door-q{font-size:25px;line-height:1.25;color:#fff;margin:0 0 8px;font-weight:600}' +
+      '.door-step{font-size:17px;color:#fff;margin:0 0 14px;opacity:.85}' +
+      '.door-board .fill-in{width:100%;box-sizing:border-box;font-size:17px;padding:10px 12px;margin:0 0 10px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#fff}' +
+      '.door-board .fill-btn{font-size:17px;padding:9px 20px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;cursor:pointer;margin:0 8px 8px 0}' +
+      '.door-board .fill-msg{font-size:17px;color:#fff;margin:8px 0 0}' +
+      '.door-about{margin:0 0 12px;padding:12px 0 0;border-top:1px solid rgba(255,255,255,.14)}' +
+      '.door-about p{font-size:17px;color:#fff;margin:0 0 10px;line-height:1.45}' +
+      '.door-about b{font-weight:600}';
+    document.head.appendChild(el);
+  }
+
+  /* run(cfg, alias, done): the stepped walkthrough. Resumes at the
+     first unanswered field. done({created, name, filled}) fires once,
+     when the board closes (Open / Not now / finish). */
+  function run(cfg, alias, done) {
+    ensureStyle();
+    var finished = false;
+    function finish(created, st) {
+      if (finished) return; finished = true;
+      try { overlay.remove(); } catch (e) {}
+      done({ created: created, name: st ? st.name : '', filled: st ? st.filled : {} });
+    }
+    var overlay = document.createElement('div'); overlay.className = 'door-walk'; overlay.setAttribute('data-door', cfg.id);
+    var board = document.createElement('div'); board.className = 'door-board';
+    overlay.appendChild(board);
+    document.body.appendChild(overlay);
+
+    getRows(alias).then(function (rows) {
+      var st = doorState(cfg, rows);
+      var queue = cfg.fields.filter(function (f) { return !st.filled[f.key]; });
+      var total = cfg.fields.length;
+      var idx = 0, saving = false;
+
+      function complete() {
+        getRows(alias).then(function (rows2) {
+          var st2 = doorState(cfg, rows2);
+          var nameOk = !cfg.nameField || !!st2.name;
+          var writeRec = function () {
+            var title = cfg.recordTitle(st2.name, alias);
+            var val = cfg.recordValue ? cfg.recordValue(st2) : (st2.name || 'Walked ' + new Date().toISOString());
+            /* record row: matched by its own ib suffix, written directly */
+            return fetchT(BASE + '?author=eq.' + encodeURIComponent(alias) + '&source=eq.vault-citizen-save&select=ib_id,title&order=ib_id', { headers: hh(), cache: 'no-store' })
+              .then(function (r) { return r.ok ? r.json() : []; })
+              .then(function (rs) {
+                var recIb = 'IB-VAULT-' + alias + '-' + cfg.kind + '-' + cfg.recordField, has = false;
+                (rs || []).forEach(function (r) { if (String(r.ib_id || '') === recIb) has = true; });
+                if (has) return null;
+                var row = { ib_id: recIb, title: title, nutshell: val, human_note: val, source: 'vault-citizen-save', author: alias, note_created: new Date().toISOString() };
+                return fetchT(BASE, { method: 'POST', headers: hh({ 'Content-Type': 'application/json', 'Prefer': 'return=representation' }), body: JSON.stringify(row) })
+                  .then(function (r) { if (!r.ok) throw new Error('POST HTTP ' + r.status); });
+              });
+          };
+          var proceed = nameOk ? writeRec() : Promise.resolve();
+          proceed.then(function () {
+            getRows(alias).then(function (rows3) {
+              var st3 = doorState(cfg, rows3);
+              board.innerHTML = '';
+              var kick = document.createElement('p'); kick.className = 'door-kicker';
+              kick.textContent = st3.exists ? cfg.doneKicker : cfg.notYetKicker;
+              var h = document.createElement('h2'); h.className = 'door-q';
+              h.textContent = st3.exists ? cfg.doneTitle(st3.name) : cfg.notYetTitle;
+              board.appendChild(kick); board.appendChild(h);
+              var about = document.createElement('div'); about.className = 'door-about';
+              cfg.fields.forEach(function (f) {
+                var p = document.createElement('p');
+                var b = document.createElement('b'); b.textContent = f.label + ': ';
+                p.appendChild(b);
+                p.appendChild(document.createTextNode(st3.filled[f.key] || 'Not added yet — you can add it any time.'));
+                about.appendChild(p);
+              });
+              board.appendChild(about);
+              var open = document.createElement('button'); open.type = 'button'; open.className = 'fill-btn';
+              open.textContent = st3.exists ? cfg.openLabel(st3.name) : 'Close';
+              open.addEventListener('click', function () { finish(st3.exists, st3); });
+              board.appendChild(open);
+            });
+          }).catch(function () { finish(false, st2); });
+        }).catch(function () { finish(false, st); });
+      }
+
+      function step() {
+        if (idx >= queue.length) { complete(); return; }
+        var f = queue[idx];
+        board.innerHTML = '';
+        var kick = document.createElement('p'); kick.className = 'door-kicker'; kick.textContent = cfg.kicker;
+        var h = document.createElement('h2'); h.className = 'door-q'; h.textContent = f.title;
+        var stp = document.createElement('p'); stp.className = 'door-step';
+        stp.textContent = 'Step ' + (cfg.fields.indexOf(f) + 1) + ' of ' + total + ' — you can skip any of these.';
+        var ta = document.createElement('textarea'); ta.className = 'fill-in'; ta.rows = 3;
+        ta.placeholder = f.label + ' — in your own words';
+        ta.setAttribute('data-door-field', f.key);
+        var save = document.createElement('button'); save.type = 'button'; save.className = 'fill-btn'; save.textContent = 'Save & continue';
+        var skip = document.createElement('button'); skip.type = 'button'; skip.className = 'fill-btn'; skip.textContent = 'Skip';
+        var close = document.createElement('button'); close.type = 'button'; close.className = 'fill-btn'; close.textContent = 'Not now';
+        var msg = document.createElement('p'); msg.className = 'fill-msg';
+        board.appendChild(kick); board.appendChild(h); board.appendChild(stp); board.appendChild(ta);
+        board.appendChild(save); board.appendChild(skip); board.appendChild(close); board.appendChild(msg);
+        try { ta.focus(); } catch (e) {}
+        skip.addEventListener('click', function () { if (saving) return; idx++; step(); });
+        close.addEventListener('click', function () { if (saving) return; complete(); });
+        save.addEventListener('click', function () {
+          var v = clean(ta.value);
+          if (!v) { msg.textContent = 'Write it first — or Skip.'; return; }
+          if (saving) return; saving = true; save.disabled = true; msg.textContent = 'Saving…';
+          saveField(alias, cfg, f.key, v).then(function () {
+            saving = false; idx++; step();
+          }).catch(function () {
+            saving = false; save.disabled = false; msg.textContent = 'That did not save — try again.';
+          });
+        });
+      }
+      step();
+    }).catch(function () { finish(false, null); });
+  }
+
+  window.NayaFirstClick = { getRows: getRows, doorState: doorState, saveField: saveField, run: run, shortName: shortName };
+})();
+
+/* SKILLS DOOR — first-click trigger (companion to door-mechanism.js).
+   Seats on the Skills page (the door's destination surface): when the
+   page opens for a citizen whose Skills stand completely empty — no
+   door record, no Skills answers in the Vault, no walk-era answers in
+   the page's own model — the skills walkthrough runs and fills the
+   page. Every later open: the door record stands, the page just opens,
+   and the SETFIX spots own any field still empty (free entry/edit).
+   The walk-era check reads the page's own FX23 accounting (byWalk
+   numbers of record: do 23 · gift 18 · promise 17 · unique 20 ·
+   education 26 · experience 24 · achievements 25), so a citizen who
+   answered in the join walk meets their filled page, never a repeat
+   walkthrough. Owner convention is the surface's own: the page renders
+   the citizen named in its address, and the SETFIX family seats its
+   fill-in circuit for that citizen — this trigger follows the same
+   convention. */
+(function () {
+  'use strict';
+  var CFG = {
+    id: 'skills', kind: 'S', recordField: 'door', nameField: null,
+    recordTitle: function () { return 'Skills door'; },
+    recordValue: function () { return 'Walked the Skills door walkthrough.'; },
+    kicker: 'Your Skills — first time here',
+    doneKicker: 'Your Skills page is filled in',
+    doneTitle: function () { return 'Your Skills stand on your page.'; },
+    notYetKicker: 'Your Skills page',
+    notYetTitle: 'Your Skills page is waiting.',
+    openLabel: function () { return 'See your Skills page'; },
+    fields: [
+      { key: 'do',           title: 'What do you do?',                            label: 'What you do',      walk: 23 },
+      { key: 'gift',         title: 'What is your gift?',                         label: 'Your gift',        walk: 18 },
+      { key: 'promise',      title: 'Your promise',                               label: 'Your promise',     walk: 17 },
+      { key: 'unique',       title: 'What makes you unique?',                     label: 'What makes you unique', walk: 20 },
+      { key: 'education',    title: 'What is your education?',                    label: 'Your education',   walk: 26 },
+      { key: 'experience',   title: 'What have you done — your experience?',     label: 'Your experience',  walk: 24 },
+      { key: 'achievements', title: 'What are you proud of — your achievements?', label: 'Your achievements', walk: 25 }
+    ]
+  };
+
+  function aliasFromUrl() {
+    var parts = location.pathname.split('/').filter(Boolean);
+    for (var i = parts.length - 1; i >= 0; i--) {
+      var p = decodeURIComponent(parts[i]).toLowerCase();
+      if (/^[a-z0-9][a-z0-9_-]*$/.test(p) && ['about', 'skills', 'settings', 'index', 'index.html'].indexOf(p) < 0) return p;
+    }
+    var q = new URLSearchParams(location.search).get('alias');
+    if (q) return q.toLowerCase();
+    try { return (localStorage.getItem('nayanet_smart_alias') || '').toLowerCase(); } catch (e) { return ''; }
+  }
+
+  var ran = false, kicked = false;
+  function evaluate() {
+    if (ran || !window.NayaFirstClick) return;
+    var alias = aliasFromUrl();
+    if (!alias) return;
+    var settled = false, tries = 0;
+    var iv = setInterval(function () {
+      tries++;
+      var rep = null;
+      try { rep = typeof window.__fx23Report === 'function' ? window.__fx23Report() : null; } catch (e) {}
+      var stage = rep ? rep.stage : '';
+      /* the bridge starts its run on the window load event, which slow
+         subresources can hold back for a long time; its own re-run
+         handle is exposed for exactly this — call it once the document
+         has parsed so the door is not kept waiting on a font. */
+      if (stage === 'init' && !kicked && document.readyState !== 'loading' && typeof window.__fx23Run === 'function') {
+        kicked = true;
+        try { window.__fx23Run(); } catch (e) {}
+      }
+      if (stage === 'applied' || stage === 'empty' || stage === 'unmapped' || stage === 'error' || stage === 'no-alias' || tries > 300) {
+        if (settled) return; settled = true;
+        clearInterval(iv);
+        if (ran) return; ran = true;
+        window.NayaFirstClick.getRows(alias).then(function (rows) {
+          var st = window.NayaFirstClick.doorState(CFG, rows);
+          if (st.exists) { window.__skillsDoorReport = { fired: false, why: 'door record stands' }; return; }
+          var filledCount = Object.keys(st.filled).length;
+          try {
+            var bw = (window.__fx12Data && window.__fx12Data.byWalk) || {};
+            CFG.fields.forEach(function (f) { if (bw[f.walk]) filledCount++; });
+          } catch (e) {}
+          if (filledCount > 0) { window.__skillsDoorReport = { fired: false, why: 'page already stands filled in part', filledCount: filledCount }; return; }
+          window.__skillsDoorReport = { fired: true, why: 'first click — Skills stand empty' };
+          window.NayaFirstClick.run(CFG, alias, function () {
+            try { if (typeof window.__fx23Run === 'function') window.__fx23Run(); } catch (e) {}
+          });
+        }).catch(function () { window.__skillsDoorReport = { fired: false, why: 'store read failed' }; });
+      }
+    }, 500);
+  }
+  window.__skillsDoorReport = { fired: false, why: 'waiting' };
+  /* start at once — this seam is the document's last script, so the
+     page above it is parsed; waiting for the load event would let a
+     slow subresource hold the citizen's door hostage. */
+  setTimeout(evaluate, 300);
+})();
+
+</script>
 </body>
 </html>
