@@ -60843,7 +60843,26 @@ body.rh-mail #rh-seat {
 #rh-seat #mailDate { width: 100% !important; }
 
 </style>
-<script id="rehost-seam-v5">
+<script id="rehost-seam-v7">
+/* ═══ CURED SEAM seam-rehost-v7.js — THE MESSENGER CURE (2026-12-13) ═══
+   Shawn's word heads this build: "You need to get that mail and
+   Messenger done right… Can you just get it right?" One method
+   only: clone the Hub exactly — cover, profile, button rows,
+   bottom bar, Auto Organizer — and change only the cover name
+   and the feed below the bar. This seam = the seam of record
+   with four cures, nothing else touched:
+   C-A the seat no longer wipes the Hub's hero / search / lens
+       bar / lens-quick / smart-tabs (the AUTO ORGANIZER stands,
+       named in the component census);
+   C-B no crossing pill is grafted into the Hub's top bar (the
+       grafted pill was the strip on Shawn's screen, and its
+       click ejected to the other domain);
+   C-C on the Hub's own view routes the app does not seat — the
+       Hub feed stands and scrolls untouched; the app seats on
+       its home routes only and unseats on Hub navigation (the
+       host's boot canonicalization is not a navigation);
+   C-D the seating watch no longer dies at 120 ticks.
+   ═══════════════════════════════════════════════════════════ */
 /* ═══ REHOST SEAM v4 — MAIL ON THE HUB CLONE (Leg 1, 2026-12-13) ═══
    The base is the served Hub, cloned whole (sha256 f33193eb…).
    THE BOTTOM IS A TRANSPLANT, not a rebuild (Shawn 2026-12-13
@@ -60872,7 +60891,7 @@ body.rh-mail #rh-seat {
 (function () {
   'use strict';
   if (window.__rehostMail) return;
-  window.__rehostMail = { version: 'rehost-4-transplant', seated: false, app: null };
+  window.__rehostMail = { version: 'rehost-7-cure', seated: false, app: null };
   var appEl = document.querySelector('.lc-app');
   window.__rehostMail.appFound = !!appEl;
 
@@ -60896,27 +60915,9 @@ body.rh-mail #rh-seat {
     }
   }
 
-  /* ── Crossing: ONE Smart Button beside the top seats → Messenger ── */
-  function seatCrossing() {
-    if (document.getElementById('rh-cross')) return;
-    var bar = document.querySelector('.shell header.top, .shell .top.btnset, header.top.btnset');
-    if (!bar) return;
-    var a = document.createElement('button');
-    a.type = 'button';
-    a.id = 'rh-cross'; a.className = 'eb ebpp eb10 eb101 eb10--c2 eb--board eb10--sm';
-    a.innerHTML = (window.__RH_ORB || '') + '<span class="eb-label">Messenger</span>';
-    a.setAttribute('aria-label', 'Messenger — go to Messenger');
-    if (!window.__rhCrossWired) {
-      window.__rhCrossWired = true;
-      window.addEventListener('click', function (e) {
-        var t = e.target && e.target.closest ? e.target.closest('#rh-cross') : null;
-        if (t) { e.preventDefault(); e.stopPropagation(); window.location.href = 'https://messenger.nayanet.app'; }
-      }, true);
-    }
-    var feedBtn = document.getElementById('uhFeedBtn');
-    if (feedBtn && feedBtn.parentElement === bar) bar.insertBefore(a, feedBtn.nextSibling); else bar.appendChild(a);
-  }
-
+  /* ── Crossing: NONE grafted (Cure C-B). The crossing lives in
+     the app's own bar and the Hub's bottom bar — never a pill
+     inserted into the Hub's top bar. ── */
   /* Sidebars CLOSED on arrival, at every width (Shawn's correction
      2026-12-13 ~07:46 MST): on desktop the Hub shell docks its rails
      in a 264/300px grid; the shell's OWN collapsed classes
@@ -60939,20 +60940,78 @@ body.rh-mail #rh-seat {
     document.body.classList.add('rail-right-collapsed');
   }
 
+
+  /* ── THE CURE (2026-12-13) — C-A the organizer stands · C-B no
+     grafted pill · C-C the Hub face is the Hub's · C-D the watch
+     does not die. See the header of this file. ── */
+  var bootHash = (function () {
+    try {
+      var nav = performance.getEntriesByType('navigation')[0];
+      var u = (nav && nav.name) || location.href;
+      var i = u.indexOf('#');
+      return i >= 0 ? u.slice(i) : '';
+    } catch (e) { return location.hash || ''; }
+  })();
+  var canonDone = false;
+  var citizenNav = false;
+  var heldKids = [];
+  var holdEl = null;
+  function isAppHash(h) { return h === '' || h === '#/' || h === '#/hub/mail'; }
+  function isHubHash(h) { return h.indexOf('#/hub/') === 0 && !isAppHash(h); }
+  function isKeeper(el) {
+    if (!el || el === appEl) return true;
+    var c = el.className;
+    c = ' ' + (c && c.baseVal !== undefined ? c.baseVal : String(c || '')) + ' ';
+    return c.indexOf(' hero ') >= 0 || c.indexOf(' searchWrap ') >= 0 || c.indexOf(' lens-tabs ') >= 0 || c.indexOf(' lens-quick ') >= 0 || c.indexOf(' smart-tabs ') >= 0;
+  }
+  function killCrossing() {
+    var xc = document.getElementById('rh-cross');
+    if (xc) xc.remove();
+  }
+  function unseat() {
+    if (!appEl) return;
+    if (!holdEl) { holdEl = document.createElement('div'); holdEl.id = 'rh-hold'; holdEl.style.display = 'none'; document.body.appendChild(holdEl); }
+    if (appEl.parentElement !== holdEl) holdEl.appendChild(appEl);
+    var host = document.querySelector('.room-outlet .main-show') || document.querySelector('.shell .main-show') || document.querySelector('.room-outlet');
+    if (host && heldKids.length && !host.querySelector(':scope > .show-feed')) {
+      for (var hi = 0; hi < heldKids.length; hi++) host.appendChild(heldKids[hi]);
+    }
+    heldKids = [];
+    var seatEl = document.getElementById('rh-seat');
+    if (seatEl) seatEl.removeAttribute('id');
+    window.__rehostMail.seated = false;
+  }
+  var bootTime = Date.now();
+  window.addEventListener('hashchange', function () {
+    var h = location.hash || '';
+    var inCanon = (bootHash === '' || bootHash === '#/hub') && (h === '#/hub' || h === '#/hub/feed') && (Date.now() - bootTime < 120000);
+    if (!citizenNav && inCanon) { canonDone = true; return; }
+    citizenNav = true;
+    setTimeout(function () { try { seat(); } catch (e) {} }, 60);
+    setTimeout(function () { try { seat(); } catch (e) {} }, 700);
+  });
+  document.addEventListener('click', function (e) {
+    var t = e.target && e.target.closest ? e.target.closest('#uhFeedBtn, .lens-tabs button, .lens-tabs a, .lens-quick button, .smart-tabs button') : null;
+    if (t) { citizenNav = true; setTimeout(function () { try { seat(); } catch (e) {} }, 150); setTimeout(function () { try { seat(); } catch (e) {} }, 800); }
+  }, true);
   function seat() {
     if (!appEl) appEl = document.querySelector('.lc-app');
     if (!appEl) return false;
+    killCrossing();
+    var hNow = location.hash || '';
+    if (isHubHash(hNow) && (citizenNav || isHubHash(bootHash))) { unseat(); return false; }
+    if (!isAppHash(hNow) && !isHubHash(hNow)) return window.__rehostMail.seated;
     window.__rehostMail.app = appEl;
     document.body.classList.add('rh-mail');
     assertRailsClosed();
     var host = document.querySelector('.room-outlet .main-show') || document.querySelector('.shell .main-show') || document.querySelector('.room-outlet');
     if (host && appEl.parentElement !== host) {
-      host.innerHTML = '';
+      var kids = Array.prototype.slice.call(host.children);
+      for (var ki = 0; ki < kids.length; ki++) { if (!isKeeper(kids[ki])) { heldKids.push(kids[ki]); kids[ki].remove(); } }
       host.id = 'rh-seat';
       host.appendChild(appEl);
-    }
+    } else if (host && host.id !== 'rh-seat') { host.id = 'rh-seat'; }
     openMailFace();
-    seatCrossing();
     stripSocial(appEl);
     if (document.title !== 'Smart Mail — NayaNET') document.title = 'Smart Mail — NayaNET';
     window.__rehostMail.seated = appEl.parentElement === host;
@@ -60960,13 +61019,14 @@ body.rh-mail #rh-seat {
   }
 
   var tries = 0;
+  function tick() { try { seat(); } catch (e) { window.__rehostMail.error = String(e).slice(0, 160); } }
   var iv = setInterval(function () {
     tries++;
-    try { seat(); } catch (e) { window.__rehostMail.error = String(e).slice(0, 160); }
-    if (tries > 120) clearInterval(iv);
+    tick();
+    if (tries > 240) { clearInterval(iv); setInterval(tick, 2500); }
   }, 1000);
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { try { seat(); } catch (e) {} });
-  else try { seat(); } catch (e) {}
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tick);
+  else tick();
 })();
 
 </script>
