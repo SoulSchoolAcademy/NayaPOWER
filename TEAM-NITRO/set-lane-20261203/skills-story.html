@@ -7558,6 +7558,57 @@ window.__cloneReport = function () { return window.__cloneState; };
     ]
   };
 
+  /* THE READER MIRROR (cure, 2026-12-14 — the live drive's finding).
+     The page carries two readers of the citizen's Vault rows. The
+     fx23 bridge maps the door's S rows by question title and fills
+     the stations. The Universal Reader — the page's durable rendering
+     layer — indexes only the store's F and Q row shapes
+     (IB-VAULT-<alias>-F-<field> / -Q-<field>) and writes "Not set
+     yet" over every station it cannot read; its apply lands after
+     the bridge's, so a door citizen's page stood filled at +2s and
+     emptied by +10s (proven on the live page and on the local
+     candidate alike; the S row for Promise survives only because
+     SETFIX6's own circuit reads it). The cure is in the write, not
+     in either reader: when the walkthrough completes, the door
+     mirrors every answer it holds into the Reader's shapes — a Q
+     row per answered field (the question-flow shape: same question
+     title, the citizen's same words) — and the "What do you do?"
+     answer also as F-skills, the one key the Reader's Industry &
+     Skills composite reads. Promise is NOT mirrored: its one home
+     is the S row SETFIX6's circuit reads, and the Reader holds no
+     Promise station. The S rows, the door record, and the shared
+     mechanism are untouched; both readers then agree, and the fill
+     is durable at any settle point. */
+  var SC = window.NayaLiveFeedConfig || { url: 'https://dahisasgpfvziswqvmvm.supabase.co', key: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRhaGlzYXNncGZ2emlzd3F2bXZtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc2MjM3ODgsImV4cCI6MjEwMzE5OTc4OH0.zX2r3T23sKebUMBdNg-4Noxos8JFOHaK2rRwqAVXU_s' };
+  var SBASE = SC.url + '/rest/v1/hub_smart_notes';
+  function shh(extra) { var h = { 'apikey': SC.key, 'Authorization': 'Bearer ' + SC.key }; if (extra) for (var k in extra) h[k] = extra[k]; return h; }
+  function upsertRow(alias, ibId, title, value) {
+    return window.NayaFirstClick.getRows(alias).then(function (rows) {
+      var has = (rows || []).some(function (r) { return String(r.ib_id || '') === ibId; });
+      if (has) {
+        return fetch(SBASE + '?ib_id=eq.' + encodeURIComponent(ibId), { method: 'PATCH', headers: shh({ 'Content-Type': 'application/json', 'Prefer': 'return=representation' }), body: JSON.stringify({ nutshell: value, human_note: value }) })
+          .then(function (r) { if (!r.ok) throw new Error('PATCH HTTP ' + r.status); });
+      }
+      var row = { ib_id: ibId, title: title, nutshell: value, human_note: value, source: 'vault-citizen-save', author: alias, note_created: new Date().toISOString() };
+      return fetch(SBASE, { method: 'POST', headers: shh({ 'Content-Type': 'application/json', 'Prefer': 'return=representation' }), body: JSON.stringify(row) })
+        .then(function (r) { if (!r.ok) throw new Error('POST HTTP ' + r.status); });
+    });
+  }
+  var MIRROR_Q = ['do', 'gift', 'unique', 'education', 'experience', 'achievements'];
+  function mirrorAnswers(alias) {
+    return window.NayaFirstClick.getRows(alias).then(function (rows) {
+      var st = window.NayaFirstClick.doorState(CFG, rows);
+      var jobs = [];
+      MIRROR_Q.forEach(function (key) {
+        var f = null;
+        CFG.fields.forEach(function (x) { if (x.key === key) f = x; });
+        if (f && st.filled[key]) jobs.push(upsertRow(alias, 'IB-VAULT-' + alias + '-Q-' + key, f.title, st.filled[key]));
+      });
+      if (st.filled['do']) jobs.push(upsertRow(alias, 'IB-VAULT-' + alias + '-F-skills', 'What do you do?', st.filled['do']));
+      return Promise.all(jobs).then(function () { window.__skillsDoorMirror = { mirrored: jobs.length }; });
+    }).catch(function () { window.__skillsDoorMirror = { mirrored: 0, error: 'mirror failed' }; });
+  }
+
   function aliasFromUrl() {
     var parts = location.pathname.split('/').filter(Boolean);
     for (var i = parts.length - 1; i >= 0; i--) {
@@ -7603,7 +7654,9 @@ window.__cloneReport = function () { return window.__cloneState; };
           if (filledCount > 0) { window.__skillsDoorReport = { fired: false, why: 'page already stands filled in part', filledCount: filledCount }; return; }
           window.__skillsDoorReport = { fired: true, why: 'first click — Skills stand empty' };
           window.NayaFirstClick.run(CFG, alias, function () {
-            try { if (typeof window.__fx23Run === 'function') window.__fx23Run(); } catch (e) {}
+            mirrorAnswers(alias).then(function () {
+              try { if (typeof window.__fx23Run === 'function') window.__fx23Run(); } catch (e) {}
+            });
           });
         }).catch(function () { window.__skillsDoorReport = { fired: false, why: 'store read failed' }; });
       }
