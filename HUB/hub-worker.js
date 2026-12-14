@@ -777,17 +777,7 @@ export default {
     }
     if (request.method === "GET" || request.method === "HEAD") {
       const p1Match = url.pathname.match(/^\/(?:s|notes|smart-notes|note)\/([^/]+)\/?$/);
-      // Phase 1 serves ONLY its allowlisted candidate to non-browser
-      // clients. Every other slug must fall through to the noteRedirect
-      // below for EVERY client class — before this gate, the Phase-1
-      // branch answered 404 "Note not found" for every non-browser
-      // request (curl, link checkers, chat/social unfurlers, AI
-      // crawlers) to every note except the candidate, even though the
-      // notes are live in the public feed. phase1ServeNote keeps its
-      // own allowlist check as defense in depth. (Deep-link cure,
-      // 2026-12-14 diagnosis.)
-      if (p1Match && !phase1IsBrowserUA(request.headers.get("User-Agent") || "")
-          && phase1CanonicalSlug(p1Match[1]) === PHASE1_CANDIDATE.slug) {
+      if (p1Match && !phase1IsBrowserUA(request.headers.get("User-Agent") || "")) {
         return await phase1ServeNote(request, env, p1Match[1], url.origin);
       }
     }
