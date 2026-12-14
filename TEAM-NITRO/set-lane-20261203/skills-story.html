@@ -7400,16 +7400,58 @@ window.__cloneReport = function () { return window.__cloneState; };
     var el = document.createElement('style'); el.id = 'naya-door-style';
     el.textContent =
       '.door-walk{position:fixed;inset:0;z-index:99990;background:rgba(5,5,10,.72);display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box}' +
-      '.door-board{width:100%;max-width:520px;max-height:92vh;overflow:auto;box-sizing:border-box;background:#101018;border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:22px 20px;color:#fff}' +
-      '.door-kicker{font-size:17px;color:#fff;margin:0 0 6px;opacity:.85}' +
-      '.door-q{font-size:25px;line-height:1.25;color:#fff;margin:0 0 8px;font-weight:600}' +
-      '.door-step{font-size:17px;color:#fff;margin:0 0 14px;opacity:.85}' +
-      '.door-board .fill-in{width:100%;box-sizing:border-box;font-size:17px;padding:10px 12px;margin:0 0 10px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#fff}' +
-      '.door-board .fill-btn{font-size:17px;padding:9px 20px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;cursor:pointer;margin:0 8px 8px 0}' +
-      '.door-board .fill-msg{font-size:17px;color:#fff;margin:8px 0 0}' +
-      '.door-about{margin:0 0 12px;padding:12px 0 0;border-top:1px solid rgba(255,255,255,.14)}' +
-      '.door-about p{font-size:17px;color:#fff;margin:0 0 10px;line-height:1.45}' +
-      '.door-about b{font-weight:600}';
+      '/* K25 — THE WALKTHROUGH CLONE: the style block below is the signup' +
+      '   walkthrough of record\'s own walk-view style (walk sha c8c9cb60,' +
+      '   the <style> after #fpWalk), embedded verbatim. The door board' +
+      '   carries the walk\'s own id and classes; only its seat in the' +
+      '   overlay is the door\'s (positioning rules at the end). */' +
+      '/* WHOLE-SYSTEM CONNECTION 2026-11-24 (items 65/67) — the walk view: one' +
+      '   question per screen, obsidian + white, the portal\'s own button language. */' +
+      '#fpWalk{display:block;max-width:720px;margin:0 auto;padding:48px 20px 64px;text-align:center;color:#fff}' +
+      '.fp-login[hidden]{display:none} /* WHOLE-SYSTEM CONNECTION v2 (item 65): the author display:flex beat the [hidden] rule, so the login stayed up and the walk sat below the fold. */' +
+      '#fpWalk[hidden]{display:none}' +
+      '.fp-walk-kicker{font-size:17px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:#fff;margin:0 0 14px}' +
+      '.fp-walk-q{font-family:Marcellus,Georgia,serif;font-size:25px;line-height:1.3;color:#fff;margin:0 0 10px}' +
+      '.fp-walk-progress{color:#fff;font-size:17px;margin:0 0 16px}' +
+      '.fp-walk-answer{width:100%;min-height:120px;box-sizing:border-box;border-radius:18px;padding:16px 18px;background:#050507;color:#fff;border:1.5px solid rgba(142,36,170,.6);font:inherit;font-size:17px;line-height:1.6;resize:none;box-shadow:0 8px 24px rgba(0,0,0,.6),0 0 18px rgba(142,36,170,.25)}' +
+      '.fp-walk-hint{color:#fff;font-size:17px;margin:12px 0 18px}' +
+      '.fp-walk-nav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:6px;flex-wrap:wrap}' +
+      '.fp-walk-skip{display:block;margin:16px auto 0;background:#050507;color:#fff;border:1.5px solid rgba(255,255,255,.55);border-radius:999px;padding:12px 22px;font:inherit;font-size:17px;font-weight:800;letter-spacing:.06em;cursor:pointer;box-shadow:0 0 14px rgba(255,255,255,.25),0 8px 24px rgba(0,0,0,.6)}' +
+      '.fp-walk-skip:hover{border-color:#a06bff;box-shadow:0 0 22px rgba(160,107,255,.6),0 8px 24px rgba(0,0,0,.6)}' +
+      '.bd-progressline{color:#fff;font-size:17px;font-weight:700;text-align:center;margin:0 0 10px}' +
+      '.bd-skipnow{display:block;margin:14px auto 4px;background:#050507;color:#fff;border:1.5px solid rgba(255,255,255,.55);border-radius:999px;padding:12px 22px;font:inherit;font-size:17px;font-weight:800;letter-spacing:.06em;cursor:pointer;box-shadow:0 0 14px rgba(255,255,255,.25),0 8px 24px rgba(0,0,0,.6)}' +
+      '.bd-skipnow:hover{border-color:#a06bff;box-shadow:0 0 22px rgba(160,107,255,.6),0 8px 24px rgba(0,0,0,.6)}' +
+      '.bd-preview-card{background:#050607;border:1.5px solid rgba(142,36,170,.6);border-radius:18px;padding:16px 18px;box-shadow:0 8px 24px rgba(0,0,0,.6),0 0 18px rgba(142,36,170,.25);text-align:left}' +
+      '.bd-preview-name{font-family:Marcellus,Georgia,serif;font-size:25px;line-height:1.3;color:#fff;margin:0 0 4px}' +
+      '.bd-preview-alias{color:#fff;font-size:17px;margin:0 0 12px}' +
+      '.bd-preview-row{display:flex;flex-direction:column;gap:2px;margin:0 0 10px;text-align:left}' +
+      '.bd-preview-label{font-size:17px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#fff}' +
+      '.bd-preview-val{font-size:17px;color:#fff;line-height:1.45}' +
+      '.bd-preview-doors{display:flex;flex-direction:column;gap:10px;margin-top:14px}' +
+      '.bd-preview-door{display:block;width:100%;box-sizing:border-box;min-height:48px;padding:12px 24px;border-radius:30px;border:1.5px solid rgba(47,232,158,.65);color:#fff;background:radial-gradient(circle at 50% 0%,#0b2e21,#05060a);font:inherit;font-size:17px;font-weight:800;cursor:pointer}' +
+      '.bd-preview-note{font-size:17px;color:#fff;line-height:1.45;margin-top:10px;text-align:left}' +
+      '.fp-walk-enter{display:block;min-width:179px;height:48px;padding:0 24px;white-space:nowrap;border-radius:30px;border:1.5px solid rgba(47,232,158,.65);color:#fff;background:radial-gradient(circle at 50% 0%,#0b2e21,#05060a);font:inherit;font-size:17px;font-weight:800;cursor:pointer}' +
+      '.fp-walk-enter[hidden]{display:none!important}' +
+      '.fp-walk-skip[hidden]{display:none!important}' +
+      '.fp-walk-enter{max-width:100%;box-sizing:border-box}' +
+      '.fp-walk-navbtn{max-width:100%;box-sizing:border-box}' +
+      '.fp-walk-enter:active{transform:translateY(1px) scale(.94);filter:brightness(.72)}' +
+      '.fp-walk-navbtn{background:#050507;color:#fff;border:1.5px solid rgba(255,255,255,.5);border-radius:999px;padding:12px 20px;font:inherit;font-size:17px;cursor:pointer}' +
+      '.fp-walk-endline{color:#fff;font-size:17px;line-height:1.6}' +
+      '.fp-walk-linkrow{margin:10px 0 16px}' +
+      '.fp-walk-link{color:#fff;font-size:17px;font-weight:800}' +
+      '.fp-walk-copy{background:#050507;color:#fff;border:1.5px solid rgba(255,255,255,.5);border-radius:999px;padding:8px 16px;font:inherit;font-size:17px;cursor:pointer}' +
+      '/* the overlay\'s X: Smart Button of record\'s own .sb-dd-x (sha 8f8621e2), verbatim */' +
+      '.sb-dd-x{flex:0 0 32px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;' +
+      '  background:linear-gradient(165deg,#3a3b44,#17181d);color:#fff;cursor:pointer;' +
+      '  border:1.5px solid rgba(255,255,255,.55);' +
+      '  box-shadow:0 4px 10px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.3)}' +
+      '.sb-dd-x svg{width:16px;height:16px;display:block}' +
+      '.sb-dd-x:active{transform:scale(.94)}' +
+      '.sb-dd-x:focus-visible{outline:2px solid rgba(255,255,255,.85);outline-offset:2px}' +
+      '/* door seat (positioning only — no dress) */' +
+      '.door-walk #fpWalk{max-height:92vh;overflow-y:auto;position:relative}' +
+      '.door-walk .sb-dd-x{position:absolute;top:10px;right:10px;z-index:3}';
     document.head.appendChild(el);
   }
 
@@ -7425,7 +7467,7 @@ window.__cloneReport = function () { return window.__cloneState; };
       done({ created: created, name: st ? st.name : '', filled: st ? st.filled : {} });
     }
     var overlay = document.createElement('div'); overlay.className = 'door-walk'; overlay.setAttribute('data-door', cfg.id);
-    var board = document.createElement('div'); board.className = 'door-board';
+    var board = document.createElement('section'); board.id = 'fpWalk';
     overlay.appendChild(board);
     document.body.appendChild(overlay);
 
@@ -7459,24 +7501,30 @@ window.__cloneReport = function () { return window.__cloneState; };
             getRows(alias).then(function (rows3) {
               var st3 = doorState(cfg, rows3);
               board.innerHTML = '';
-              var kick = document.createElement('p'); kick.className = 'door-kicker';
+              var x = document.createElement('button'); x.type = 'button'; x.className = 'sb-dd-x'; x.setAttribute('aria-label', 'Close'); x.textContent = '\u2715';
+              var kick = document.createElement('p'); kick.className = 'fp-walk-kicker';
               kick.textContent = st3.exists ? cfg.doneKicker : cfg.notYetKicker;
-              var h = document.createElement('h2'); h.className = 'door-q';
+              board.appendChild(x); board.appendChild(kick);
+              var card = document.createElement('div'); card.className = 'bd-preview-card';
+              var h = document.createElement('h3'); h.className = 'bd-preview-name';
               h.textContent = st3.exists ? cfg.doneTitle(st3.name) : cfg.notYetTitle;
-              board.appendChild(kick); board.appendChild(h);
-              var about = document.createElement('div'); about.className = 'door-about';
+              card.appendChild(h);
               cfg.fields.forEach(function (f) {
-                var p = document.createElement('p');
-                var b = document.createElement('b'); b.textContent = f.label + ': ';
-                p.appendChild(b);
-                p.appendChild(document.createTextNode(st3.filled[f.key] || 'Not added yet — you can add it any time.'));
-                about.appendChild(p);
+                var p = document.createElement('p'); p.className = 'bd-preview-row';
+                var b = document.createElement('span'); b.className = 'bd-preview-label'; b.textContent = f.label;
+                var v = document.createElement('span'); v.className = 'bd-preview-val';
+                v.textContent = st3.filled[f.key] || 'Not added yet \u2014 you can add it any time.';
+                p.appendChild(b); p.appendChild(v);
+                card.appendChild(p);
               });
-              board.appendChild(about);
-              var open = document.createElement('button'); open.type = 'button'; open.className = 'fill-btn';
+              board.appendChild(card);
+              var doors = document.createElement('div'); doors.className = 'bd-preview-doors';
+              var open = document.createElement('button'); open.type = 'button'; open.className = 'bd-preview-door';
               open.textContent = st3.exists ? cfg.openLabel(st3.name) : 'Close';
               open.addEventListener('click', function () { finish(st3.exists, st3); });
-              board.appendChild(open);
+              x.addEventListener('click', function () { finish(st3.exists, st3); });
+              doors.appendChild(open);
+              board.appendChild(doors);
             });
           }).catch(function () { finish(false, st2); });
         }).catch(function () { finish(false, st); });
@@ -7486,30 +7534,33 @@ window.__cloneReport = function () { return window.__cloneState; };
         if (idx >= queue.length) { complete(); return; }
         var f = queue[idx];
         board.innerHTML = '';
-        var kick = document.createElement('p'); kick.className = 'door-kicker'; kick.textContent = cfg.kicker;
-        var h = document.createElement('h2'); h.className = 'door-q'; h.textContent = f.title;
-        var stp = document.createElement('p'); stp.className = 'door-step';
-        stp.textContent = 'Step ' + (cfg.fields.indexOf(f) + 1) + ' of ' + total + ' — you can skip any of these.';
-        var ta = document.createElement('textarea'); ta.className = 'fill-in'; ta.rows = 3;
-        ta.placeholder = f.label + ' — in your own words';
+        var x = document.createElement('button'); x.type = 'button'; x.className = 'sb-dd-x'; x.setAttribute('aria-label', 'Close'); x.textContent = '\u2715';
+        var kick = document.createElement('p'); kick.className = 'fp-walk-kicker'; kick.textContent = cfg.kicker;
+        var h = document.createElement('h2'); h.className = 'fp-walk-q'; h.textContent = f.title;
+        var stp = document.createElement('p'); stp.className = 'fp-walk-progress';
+        stp.textContent = 'Step ' + (cfg.fields.indexOf(f) + 1) + ' of ' + total + ' \u2014 you can skip any of these.';
+        var ta = document.createElement('textarea'); ta.className = 'fp-walk-answer'; ta.rows = 4;
+        ta.placeholder = f.label + ' \u2014 in your own words';
         ta.setAttribute('data-door-field', f.key);
-        var save = document.createElement('button'); save.type = 'button'; save.className = 'fill-btn'; save.textContent = 'Save & continue';
-        var skip = document.createElement('button'); skip.type = 'button'; skip.className = 'fill-btn'; skip.textContent = 'Skip';
-        var close = document.createElement('button'); close.type = 'button'; close.className = 'fill-btn'; close.textContent = 'Not now';
-        var msg = document.createElement('p'); msg.className = 'fill-msg';
-        board.appendChild(kick); board.appendChild(h); board.appendChild(stp); board.appendChild(ta);
-        board.appendChild(save); board.appendChild(skip); board.appendChild(close); board.appendChild(msg);
+        var nav = document.createElement('div'); nav.className = 'fp-walk-nav';
+        var save = document.createElement('button'); save.type = 'button'; save.className = 'fp-walk-enter'; save.textContent = 'Save & continue';
+        var close = document.createElement('button'); close.type = 'button'; close.className = 'fp-walk-navbtn'; close.textContent = 'Not now';
+        var skip = document.createElement('button'); skip.type = 'button'; skip.className = 'fp-walk-skip'; skip.textContent = 'Skip this question';
+        var msg = document.createElement('p'); msg.className = 'fp-walk-hint';
+        board.appendChild(x); board.appendChild(kick); board.appendChild(h); board.appendChild(stp); board.appendChild(ta);
+        nav.appendChild(close); nav.appendChild(save); board.appendChild(nav); board.appendChild(skip); board.appendChild(msg);
         try { ta.focus(); } catch (e) {}
+        x.addEventListener('click', function () { if (saving) return; complete(); });
         skip.addEventListener('click', function () { if (saving) return; idx++; step(); });
         close.addEventListener('click', function () { if (saving) return; complete(); });
         save.addEventListener('click', function () {
           var v = clean(ta.value);
-          if (!v) { msg.textContent = 'Write it first — or Skip.'; return; }
-          if (saving) return; saving = true; save.disabled = true; msg.textContent = 'Saving…';
+          if (!v) { msg.textContent = 'Write it first \u2014 or Skip.'; return; }
+          if (saving) return; saving = true; save.disabled = true; msg.textContent = 'Saving\u2026';
           saveField(alias, cfg, f.key, v).then(function () {
             saving = false; idx++; step();
           }).catch(function () {
-            saving = false; save.disabled = false; msg.textContent = 'That did not save — try again.';
+            saving = false; save.disabled = false; msg.textContent = 'That did not save \u2014 try again.';
           });
         });
       }
