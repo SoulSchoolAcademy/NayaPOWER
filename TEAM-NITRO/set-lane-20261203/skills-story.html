@@ -6856,5 +6856,445 @@ window.__cloneReport = function () { return window.__cloneState; };
 
 </script>
 <script>window.__ubAdapter = window.NayaBuilder && NayaBuilder.attachDeck("skills");</script>
+<script>
+/* SETFIX5 — FILL IT IN WHERE IT LIVES, ON SKILLS (QUESTION SORT,
+   Shawn's rulings 2026-12-13 ~13:35 MST; WALKTHROUGH-QUESTION-MAP-20261213.md
+   governs). SETFIX4 re-pointed at the sort's Skills set; the machinery is
+   SETFIX4's byte for byte except the named literals below. Appended seam, in place: base = the live
+   Skills clone bytes verbatim (with the FX23 bridge, the clone adapter,
+   SETFIX1 and SETFIX3 seams); strip this seam and that base returns
+   byte for byte.
+   WHY: Shawn's design (2026-12-12 call) — the walk shrinks to the core;
+   every page asks its own questions on first click. Leg 1 took education /
+   experience / achievements (and the rest of the Skills set) OUT of
+   signup; this seam re-homes them where they live. About already carries
+   this exact circuit (SETFIX2, live and checker-passed); Skills carried
+   only the readers (FX23 + Universal Reader v2, GET-only) and the honest
+   empty state (SETFIX3, "Not filled in yet.") — a citizen could see the
+   empty station but could not answer it there. This seam is About's
+   SETFIX2 spot circuit cloned and re-pointed at the Skills stations —
+   same classes, same style, same fx7 Vault write-back contract harvested
+   verbatim from About SETFIX2 / the Settings fix7 seam. Nothing invented:
+   no new UI family, no parallel store.
+   HOW: applyCitizen (wrapped here, after SETFIX3's wrap) reports which
+   stations the citizen's record actually fills (the clone adapter's own
+   account, __cloneState.filled — walk numbers 18-26 plus 'connect-lines'
+   and 'industry-skills'). For every Skills station whose answer is
+   missing, an edit spot is seated inside the station's own text panel
+   (.ib-layer-body — the shell's own board body) after each renderSlide:
+   a plain line ("You haven't filled this in yet"), a "Fill it in" button;
+   the spot opens IN PLACE (in frame, no pop-up) into a text box with
+   Save / Cancel. Cancel = skip: nothing is written, the station stays
+   honestly empty, and the spot is simply there again next visit — the
+   question is skippable, never a gate. Save writes through the fx7 row
+   contract: GET the citizen's rows, PATCH the field's row if one exists,
+   else POST — summary fields as IB-VAULT-<alias>-S-<field> titled with
+   the walk question (titles verbatim from the walk's QUESTIONS array),
+   nutshell + human_note carry the answer, source 'vault-citizen-save',
+   author = alias. On success the station itself re-renders with the
+   answer in place and the spot is gone — the page fills itself out as
+   answered, and later clicks just go there.
+   FIELDS after the sort: do · gift · unique · experience · achievements ·
+   education. REMOVED from this door by the sort: benefit (the
+   in-it-for-you question — removed entirely, everywhere) and work
+   ("What is your work?" — moves to Business page creation). The sort homes "What do you
+   do?" at this door, so the Industry & Skills station (index 5) now
+   carries a spot, against SETFIX4's composite exclusion: the spot saves
+   the question's own S-row, and the station fills from it through the
+   FX23 bridge's title map ("what do you do?" -> byWalk[23], the number
+   the clone adapter already reads for this station). The connect station
+   stays boxless (a composite of the citizen's connect lines). PROMISE IS
+   NOT SEATED HERE: the sort names "Your promise" a Skills question, but
+   the Skills page has no promise station (nine stations: My Gift · The
+   Benefit · Unique · My Work · Connect · Industry & Skills · Experience ·
+   Achievements · Education) and this seam seats spots only in stations
+   that exist; seating one would mean authoring a new station. Promise
+   keeps its one working home today — About's live SETFIX2 circuit asks
+   it there — and the delta is named in QUESTION-SORT-REPORT.md for the
+   captain's ruling. Skills' genericize is NOT duplicated: SETFIX3
+   already owns the empty-state rule on this page. */
+(function () {
+  'use strict';
+  var CFG = window.NayaLiveFeedConfig || { url: 'https://dahisasgpfvziswqvmvm.supabase.co', key: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRhaGlzYXNncGZ2emlzd3F2bXZtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc2MjM3ODgsImV4cCI6MjEwMzE5OTc4OH0.zX2r3T23sKebUMBdNg-4Noxos8JFOHaK2rRwqAVXU_s' };
+  var BASE = CFG.url + '/rest/v1/hub_smart_notes';
+  /* field -> [kind ('S' summary), walk question title (verbatim), spot label] */
+  var FIELDS = {
+    gift:         ['S', 'What is your gift?', 'Your gift'],
+    unique:       ['S', 'What makes you unique?', 'What makes you unique'],
+    do:           ['S', 'What do you do?', 'What you do'],
+    experience:   ['S', 'What have you done — your experience?', 'Your experience'],
+    achievements: ['S', 'What are you proud of — your achievements?', 'Your achievements'],
+    education:    ['S', 'What is your education?', 'Your education']
+  };
+  /* GROUPS index -> station field (the clone adapter's own order:
+     WALK [18..26], KEYS [gift, benefit, unique, work, connect, industry,
+     experience, achievements, education]). After the sort: the benefit
+     and work stations keep their readers (walk-era answers still stand)
+     but no longer get spots; index 5 (industry) is the do station — its
+     filled number is 23 = 18 + 5, exactly what computeFilled reads. */
+  var STATIONS = ['gift', null, 'unique', null, null, 'do', 'experience', 'achievements', 'education'];
+  var state = { applied: false, alias: '', filled: {}, saving: false };
+  window.__setfix5Report = function () { return { applied: state.applied, alias: state.alias, filled: state.filled }; };
+
+  function normTitle(t) { return String(t || '').replace(/\s+/g, ' ').trim().toLowerCase(); }
+  function hh(extra) { var h = { 'apikey': CFG.key, 'Authorization': 'Bearer ' + CFG.key }; if (extra) for (var k in extra) h[k] = extra[k]; return h; }
+
+  function computeFilled() {
+    var f = {}, filled = (window.__cloneState && window.__cloneState.filled) || [];
+    STATIONS.forEach(function (field, i) {
+      if (!field) return;
+      f[field] = filled.indexOf(18 + i) >= 0;
+    });
+    return f;
+  }
+
+  function saveField(field, value, done) {
+    var spec = FIELDS[field], kind = spec[0], q = spec[1], alias = state.alias;
+    fetch(BASE + '?author=eq.' + encodeURIComponent(alias) + '&source=eq.vault-citizen-save&select=ib_id,title,nutshell&order=ib_id', { headers: hh(), cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('GET HTTP ' + r.status); return r.json(); })
+      .then(function (rows) {
+        var target = null, qt = normTitle(q);
+        (rows || []).forEach(function (r) {
+          var ib = String(r.ib_id || '');
+          if (!/-F-/.test(ib) && normTitle(r.title) === qt) target = r;
+        });
+        if (target) {
+          return fetch(BASE + '?ib_id=eq.' + encodeURIComponent(target.ib_id), { method: 'PATCH', headers: hh({ 'Content-Type': 'application/json', 'Prefer': 'return=representation' }), body: JSON.stringify({ nutshell: value, human_note: value }) })
+            .then(function (r) { if (!r.ok) throw new Error('PATCH HTTP ' + r.status); });
+        }
+        var row = { ib_id: 'IB-VAULT-' + alias + '-S-' + field, title: q, nutshell: value, human_note: value, source: 'vault-citizen-save', author: alias, note_created: new Date().toISOString() };
+        return fetch(BASE, { method: 'POST', headers: hh({ 'Content-Type': 'application/json', 'Prefer': 'return=representation' }), body: JSON.stringify(row) })
+          .then(function (r) { if (!r.ok) throw new Error('POST HTTP ' + r.status); });
+      })
+      .then(function () { done(true); })
+      .catch(function () { done(false); });
+  }
+
+  function ensureStyle() {
+    if (document.getElementById('setfix2-style')) return;
+    var el = document.createElement('style'); el.id = 'setfix2-style';
+    el.textContent =
+      '.fill-spot{margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.14)}' +
+      '.fill-line{font-size:17px;color:#fff;margin:0 0 10px}' +
+      '.fill-btn{font-size:17px;padding:9px 20px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;cursor:pointer;margin-right:8px}' +
+      '.fill-in{width:100%;box-sizing:border-box;font-size:17px;padding:10px 12px;margin:0 0 10px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#fff}' +
+      '.fill-msg{font-size:17px;color:#fff;margin:8px 0 0}';
+    document.head.appendChild(el);
+  }
+
+  function makeSpot(field, groupIdx) {
+    var spec = FIELDS[field];
+    var spot = document.createElement('div'); spot.className = 'fill-spot'; spot.setAttribute('data-field', field);
+    var line = document.createElement('p'); line.className = 'fill-line';
+    line.textContent = spec[2] + ' — you haven’t filled this in yet.';
+    var open = document.createElement('button'); open.type = 'button'; open.className = 'fill-btn'; open.textContent = 'Fill it in';
+    spot.appendChild(line); spot.appendChild(open);
+    open.addEventListener('click', function () {
+      spot.innerHTML = '';
+      var ta = document.createElement('textarea'); ta.className = 'fill-in'; ta.rows = 3;
+      ta.placeholder = spec[2] + ' — in your own words';
+      var save = document.createElement('button'); save.type = 'button'; save.className = 'fill-btn'; save.textContent = 'Save';
+      var cancel = document.createElement('button'); cancel.type = 'button'; cancel.className = 'fill-btn'; cancel.textContent = 'Cancel';
+      var msg = document.createElement('p'); msg.className = 'fill-msg';
+      spot.appendChild(ta); spot.appendChild(save); spot.appendChild(cancel); spot.appendChild(msg);
+      ta.focus();
+      cancel.addEventListener('click', function () { if (typeof renderSlide === 'function') renderSlide(); });
+      save.addEventListener('click', function () {
+        var v = ta.value.replace(/\s+/g, ' ').trim();
+        if (!v) { msg.textContent = 'Write it first — then Save.'; return; }
+        if (state.saving) return; state.saving = true;
+        save.disabled = true; msg.textContent = 'Saving…';
+        saveField(field, v, function (ok) {
+          state.saving = false;
+          if (!ok) { save.disabled = false; msg.textContent = 'That did not save — try again.'; return; }
+          state.filled[field] = true;
+          try {
+            var g = GROUPS[groupIdx];
+            if (g) { g.a = v; if (g.d && g.d[0]) g.d[0][1] = v; }
+          } catch (e) {}
+          if (typeof renderSlide === 'function') renderSlide();
+          try { if (typeof window.__fx23Run === 'function') window.__fx23Run(); } catch (e) {}
+        });
+      });
+    });
+    return spot;
+  }
+
+  function injectSpots() {
+    try {
+      if (!state.applied || typeof GROUPS === 'undefined' || typeof current === 'undefined') return;
+      var idx = current, host = document.querySelector('#screen-slide .ib-layer-body');
+      if (!host || host.querySelector('.fill-spot')) return;
+      var field = (idx < STATIONS.length) ? STATIONS[idx] : null;
+      if (!field || state.filled[field]) return;
+      ensureStyle();
+      host.appendChild(makeSpot(field, idx));
+    } catch (e) {}
+  }
+
+  var origApply = window.applyCitizen;
+  if (typeof origApply === 'function' && !origApply.__setfix5Wrapped) {
+    var wrappedApply = function (m, alias) {
+      var r = origApply.apply(this, arguments);
+      try {
+        if (m && (m.name || (m.byWalk && Object.keys(m.byWalk).length))) {
+          state.applied = true; state.alias = String(alias || '').toLowerCase(); state.filled = computeFilled();
+        }
+      } catch (e) {}
+      try { injectSpots(); } catch (e) {}
+      return r;
+    };
+    wrappedApply.__setfix5Wrapped = true;
+    window.applyCitizen = wrappedApply;
+  }
+  if (typeof window.renderSlide === 'function' && !window.renderSlide.__setfix5Wrapped) {
+    var origRender = window.renderSlide;
+    var wrappedRender = function () { var r = origRender.apply(this, arguments); try { injectSpots(); } catch (e) {} return r; };
+    wrappedRender.__setfix5Wrapped = true;
+    window.renderSlide = wrappedRender;
+  }
+})();
+</script>
+<script>
+/* SETFIX6 — THE PROMISE STATION (QUESTION SORT FOLLOW-ON, 2026-12-13;
+   closes QUESTION-SORT-REPORT.md item D2). Appended seam, in place:
+   base = the SETFIX5 composed Skills page verbatim; strip this seam and
+   that page returns byte for byte.
+   WHY: Shawn's sort (2026-12-13 ~13:35 MST) homes "Your promise" at
+   SKILLS — asked at the Skills door, the answer filling the Skills page,
+   editable after. The sort build (SETFIX5) seated the other six Skills
+   questions but not this one: the Skills page had no promise station
+   (nine stations), and the SETFIX pattern seats spots only in stations
+   that exist. The captain's ruling on D2: author the tenth station by
+   clone-and-edit and retire promise from About, so it has exactly one
+   home. This seam is that ruling, built.
+   THE STATION — CLONED, NOT INVENTED: the tenth station is the page's
+   own Experience station (GROUPS index 6) cloned whole — same object
+   shape (t · img · a · b · the six d layers · img2), same placeholder
+   sentence pattern the page's later stations carry ("Your experience
+   shows here once you answer it in the walkthrough." -> "Your promise
+   shows here once you answer it in the walkthrough."), the d layers
+   cloned with the station noun swapped (experience -> promise), and
+   the b line harvested verbatim from About's own Promise board
+   ("A promise is the board everything else is judged by. This is hers,
+   in her own words."). Its two pictures are the slide registry's own
+   indices 10 and 14 — the two indices no standing station uses — so
+   the station duplicates no other station's picture. The station is
+   pushed into GROUPS at parse time (index 9, after Education), so the
+   deck adapter's baseline capture, which polls after parse, takes it
+   as a native block like every other station; TOTAL follows GROUPS.
+   The end board's END_TEXT is adjusted in the same pass (nine -> ten,
+   "— My Promise." appended) so the page's own contents list stays
+   true; the replace is exact-match and a no-op if the string differs.
+   FILL: the FX23 bridge already maps the walk title 'your promise'
+   to byWalk[17] (its TITLE_WALK of record); the clone adapter's WALK
+   stops at 26, so this seam's applyCitizen wrap (outermost, after
+   SETFIX5's) fills the station from byWalk[17] (or named promise) and
+   records 17 in __cloneState.filled. The genericize is SETFIX3's own
+   rule applied to the tenth station: filled -> only the citizen's
+   answer stands (a + the nutshell layer); unfilled -> the honest
+   empty state ("Not filled in yet.", no layers) — no example prose
+   ever sits in a real citizen's page. If the deck adapter rebuilds
+   GROUPS from a saved model that predates this station, the render
+   wrap re-seats the same station object (its filled state intact)
+   before the render runs.
+   THE SPOT: SETFIX5's spot machinery cloned for the one field —
+   same classes, same style element, same fx7 Vault write-back
+   contract (GET the citizen's rows, PATCH the field's row if one
+   exists, else POST IB-VAULT-<alias>-S-promise titled 'Your promise',
+   nutshell + human_note carry the answer, source 'vault-citizen-save',
+   author = alias). The spot seats only on the promise station, only
+   when the citizen's record is applied and the station is unfilled;
+   Cancel writes nothing and the spot is simply there again next
+   visit — the question is skippable, never a gate.
+   THE OTHER HALF OF THE RULING rides in the same pass: promise is
+   retired from About's SETFIX2 circuit (a named, counted delta on the
+   live About record — see QUESTION-SORT-REPORT.md's D2 addendum), so
+   after both publish, promise is asked at exactly one door (Skills)
+   and stands on exactly one page (Skills). */
+(function () {
+  'use strict';
+  var CFG = window.NayaLiveFeedConfig || { url: 'https://dahisasgpfvziswqvmvm.supabase.co', key: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRhaGlzYXNncGZ2emlzd3F2bXZtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc2MjM3ODgsImV4cCI6MjEwMzE5OTc4OH0.zX2r3T23sKebUMBdNg-4Noxos8JFOHaK2rRwqAVXU_s' };
+  var BASE = CFG.url + '/rest/v1/hub_smart_notes';
+  /* the one field: [kind ('S' summary), walk question title (verbatim), spot label] */
+  var FIELDS = {
+    promise: ['S', 'Your promise', 'Your promise']
+  };
+  var WALK_NO = 17; /* the FX23 bridge's TITLE_WALK number for 'your promise' */
+  var EMPTY_TEXT = 'Not filled in yet.';
+  var state = { applied: false, alias: '', filled: false, saving: false };
+  window.__setfix6Report = function () { return { applied: state.applied, alias: state.alias, filled: state.filled, stationIndex: stationIndex() }; };
+
+  /* THE STATION — Experience (GROUPS[6]) cloned whole, content swapped
+     to Promise (see the header for the provenance of every part). */
+  var station = {
+    t: 'My Promise',
+    img: 10,
+    a: 'Your promise shows here once you answer it in the walkthrough.',
+    b: 'A promise is the board everything else is judged by. This is hers, in her own words.',
+    d: [
+      ['In a Nutshell', 'Your promise shows here once you answer it in the walkthrough.'],
+      ['What it is', 'This is her promise, in their own words — exactly as they answered in the walkthrough. Nothing added, nothing taken away.'],
+      ['Why it matters', 'Because her promise is one of the first things a like mind looks for. It is how the right people recognise each other.'],
+      ['What it means', 'It means this page is not a template. It is a person — their answers, their words, their world, filled in the moment they finished the walk.'],
+      ['How it connects', 'This answer came straight from the walkthrough, through their Smart Vault, onto this page. Change it in Settings and it changes here — one record, every page.'],
+      ["What's in it for you", 'You are reading the real person, not a brochure. What they said is what you get — and Smart Match reads the same words when it connects like minds.']
+    ],
+    img2: 14
+  };
+
+  function stationIndex() {
+    if (typeof GROUPS === 'undefined') return -1;
+    for (var i = 0; i < GROUPS.length; i++) { if (GROUPS[i] && GROUPS[i].t === 'My Promise') return i; }
+    return -1;
+  }
+
+  function ensureStation() {
+    try {
+      if (typeof GROUPS === 'undefined') return null;
+      var idx = stationIndex();
+      if (idx >= 0) return GROUPS[idx];
+      GROUPS.push(station);
+      try { TOTAL = GROUPS.length; } catch (e) {}
+      return station;
+    } catch (e) { return null; }
+  }
+
+  /* the end board names the stations from END_TEXT — keep it true */
+  try {
+    if (typeof END_TEXT !== 'undefined' && END_TEXT.indexOf('You have the nine') >= 0) {
+      END_TEXT = END_TEXT.replace('You have the nine', 'You have the ten').replace('— Education.', '— Education — My Promise.');
+    }
+  } catch (e) {}
+
+  ensureStation();
+
+  function normTitle(t) { return String(t || '').replace(/\s+/g, ' ').trim().toLowerCase(); }
+  function hh(extra) { var h = { 'apikey': CFG.key, 'Authorization': 'Bearer ' + CFG.key }; if (extra) for (var k in extra) h[k] = extra[k]; return h; }
+
+  function saveField(field, value, done) {
+    var spec = FIELDS[field], kind = spec[0], q = spec[1], alias = state.alias;
+    fetch(BASE + '?author=eq.' + encodeURIComponent(alias) + '&source=eq.vault-citizen-save&select=ib_id,title,nutshell&order=ib_id', { headers: hh(), cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('GET HTTP ' + r.status); return r.json(); })
+      .then(function (rows) {
+        var target = null, qt = normTitle(q);
+        (rows || []).forEach(function (r) {
+          var ib = String(r.ib_id || '');
+          if (!/-F-/.test(ib) && normTitle(r.title) === qt) target = r;
+        });
+        if (target) {
+          return fetch(BASE + '?ib_id=eq.' + encodeURIComponent(target.ib_id), { method: 'PATCH', headers: hh({ 'Content-Type': 'application/json', 'Prefer': 'return=representation' }), body: JSON.stringify({ nutshell: value, human_note: value }) })
+            .then(function (r) { if (!r.ok) throw new Error('PATCH HTTP ' + r.status); });
+        }
+        var row = { ib_id: 'IB-VAULT-' + alias + '-S-' + field, title: q, nutshell: value, human_note: value, source: 'vault-citizen-save', author: alias, note_created: new Date().toISOString() };
+        return fetch(BASE, { method: 'POST', headers: hh({ 'Content-Type': 'application/json', 'Prefer': 'return=representation' }), body: JSON.stringify(row) })
+          .then(function (r) { if (!r.ok) throw new Error('POST HTTP ' + r.status); });
+      })
+      .then(function () { done(true); })
+      .catch(function () { done(false); });
+  }
+
+  function ensureStyle() {
+    if (document.getElementById('setfix2-style')) return;
+    var el = document.createElement('style'); el.id = 'setfix2-style';
+    el.textContent =
+      '.fill-spot{margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.14)}' +
+      '.fill-line{font-size:17px;color:#fff;margin:0 0 10px}' +
+      '.fill-btn{font-size:17px;padding:9px 20px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;cursor:pointer;margin-right:8px}' +
+      '.fill-in{width:100%;box-sizing:border-box;font-size:17px;padding:10px 12px;margin:0 0 10px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#fff}' +
+      '.fill-msg{font-size:17px;color:#fff;margin:8px 0 0}';
+    document.head.appendChild(el);
+  }
+
+  function makeSpot() {
+    var spec = FIELDS.promise;
+    var spot = document.createElement('div'); spot.className = 'fill-spot'; spot.setAttribute('data-field', 'promise');
+    var line = document.createElement('p'); line.className = 'fill-line';
+    line.textContent = spec[2] + ' — you haven’t filled this in yet.';
+    var open = document.createElement('button'); open.type = 'button'; open.className = 'fill-btn'; open.textContent = 'Fill it in';
+    spot.appendChild(line); spot.appendChild(open);
+    open.addEventListener('click', function () {
+      spot.innerHTML = '';
+      var ta = document.createElement('textarea'); ta.className = 'fill-in'; ta.rows = 3;
+      ta.placeholder = spec[2] + ' — in your own words';
+      var save = document.createElement('button'); save.type = 'button'; save.className = 'fill-btn'; save.textContent = 'Save';
+      var cancel = document.createElement('button'); cancel.type = 'button'; cancel.className = 'fill-btn'; cancel.textContent = 'Cancel';
+      var msg = document.createElement('p'); msg.className = 'fill-msg';
+      spot.appendChild(ta); spot.appendChild(save); spot.appendChild(cancel); spot.appendChild(msg);
+      ta.focus();
+      cancel.addEventListener('click', function () { if (typeof renderSlide === 'function') renderSlide(); });
+      save.addEventListener('click', function () {
+        var v = ta.value.replace(/\s+/g, ' ').trim();
+        if (!v) { msg.textContent = 'Write it first — then Save.'; return; }
+        if (state.saving) return; state.saving = true;
+        save.disabled = true; msg.textContent = 'Saving…';
+        saveField('promise', v, function (ok) {
+          state.saving = false;
+          if (!ok) { save.disabled = false; msg.textContent = 'That did not save — try again.'; return; }
+          state.filled = true;
+          try {
+            var g = ensureStation();
+            if (g) { g.a = v; if (g.d && g.d[0]) g.d[0][1] = v; }
+          } catch (e) {}
+          if (typeof renderSlide === 'function') renderSlide();
+          try { if (typeof window.__fx23Run === 'function') window.__fx23Run(); } catch (e) {}
+        });
+      });
+    });
+    return spot;
+  }
+
+  function injectSpot() {
+    try {
+      if (!state.applied || typeof GROUPS === 'undefined' || typeof current === 'undefined') return;
+      var idx = stationIndex();
+      if (idx < 0 || current !== idx) return;
+      var host = document.querySelector('#screen-slide .ib-layer-body');
+      if (!host || host.querySelector('.fill-spot')) return;
+      if (state.filled) return;
+      ensureStyle();
+      host.appendChild(makeSpot());
+    } catch (e) {}
+  }
+
+  var origApply = window.applyCitizen;
+  if (typeof origApply === 'function' && !origApply.__setfix6Wrapped) {
+    var wrappedApply = function (m, alias) {
+      var r = origApply.apply(this, arguments);
+      try {
+        if (m && (m.name || (m.byWalk && Object.keys(m.byWalk).length))) {
+          state.applied = true; state.alias = String(alias || '').toLowerCase();
+          var v = (m.byWalk && m.byWalk[WALK_NO]) || (m.named && m.named.promise) || '';
+          var g = ensureStation();
+          if (g) {
+            if (v) {
+              state.filled = true;
+              g.a = v; if (g.d && g.d[0]) g.d[0][1] = v;
+              g.b = ''; if (g.d) g.d = g.d.slice(0, 1);
+              try {
+                var fl = (window.__cloneState && window.__cloneState.filled) || [];
+                if (fl.indexOf(WALK_NO) < 0) fl.push(WALK_NO);
+              } catch (e) {}
+            } else {
+              state.filled = false;
+              g.a = EMPTY_TEXT; g.b = EMPTY_TEXT; g.d = [];
+            }
+          }
+        }
+      } catch (e) {}
+      try { injectSpot(); } catch (e) {}
+      return r;
+    };
+    wrappedApply.__setfix6Wrapped = true;
+    window.applyCitizen = wrappedApply;
+  }
+  if (typeof window.renderSlide === 'function' && !window.renderSlide.__setfix6Wrapped) {
+    var origRender = window.renderSlide;
+    var wrappedRender = function () { ensureStation(); var r = origRender.apply(this, arguments); try { injectSpot(); } catch (e) {} return r; };
+    wrappedRender.__setfix6Wrapped = true;
+    window.renderSlide = wrappedRender;
+  }
+})();
+</script>
 </body>
 </html>
