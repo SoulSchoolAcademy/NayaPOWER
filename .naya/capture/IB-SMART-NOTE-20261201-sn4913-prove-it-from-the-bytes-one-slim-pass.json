@@ -1,0 +1,35 @@
+{
+ "smart_note_id": "SN-4913",
+ "intelligence": {
+  "title": "Prove It From the Bytes — One Slim Pass",
+  "intelligent_block_id": "IB-SMART-NOTE-20261201-sn4913-prove-it-from-the-bytes-one-slim-pass",
+  "smart_note_id": "SN-4913",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/01/LAW/SN-4913/IB-SMART-NOTE-20261201-sn4913-prove-it-from-the-bytes-one-slim-pass.md",
+  "ingest": "canonical-reconstruction",
+  "ingest_note": "Backfilled intake record. Published as Markdown projection without preserved runtime capture; the door write landed the page with no capture and no registry entry, skipping the door's same-push obligation. Capture generated mechanically from the published page only by tools/check_door_obligation.py --fix on 2026-12-14. No runtime provenance invented.",
+  "ingested_at": "2026-12-14",
+  "essence": "",
+  "human_view": "We needed to know, for every page, whether its pieces were the family's real parts or look-alikes built from scratch. Reading whole pages over and over was too slow and proved nothing. So we counted a few words that only the real parts carry, and made one quick, careful pass comparing the real code itself. That settled every page. And it taught us to check a colour's value before crying pink — one variable is called magenta but holds a deep, proper purple.",
+  "simple_view": "If you want to know whether a page is built from the real pieces, do not read the whole page a hundred times. Count a few special words once, then do one quick careful check — like checking a puzzle by its corner pieces instead of shaking the whole box out forty times. And if a colour's name sounds scary, look at the colour itself before you worry.",
+  "grandma_view": "Slow and heavy is not thorough, dear — it is just slow. One slim, careful look proved more than an afternoon of heavy searching, and it even found a trap hiding in a name: a colour called magenta that is really a deep, proper purple. Names can mislead; the thing itself is what counts.",
+  "naya_view": "",
+  "ai_view": "",
+  "machine_view": {
+   "sn": "SN-4913",
+   "title": "Prove It From the Bytes — One Slim Pass",
+   "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/01/LAW/SN-4913/IB-SMART-NOTE-20261201-sn4913-prove-it-from-the-bytes-one-slim-pass.md",
+   "truth_state": "CANDIDATE",
+   "lifecycle_state": "ACTIVE",
+   "machine_section": ""
+  },
+  "views_note": "Views derived 2026-12-14 from this note's published projection page sections at backfill time; derivation happened from the published page only — this capture remains a canonical reconstruction. The published page carries no WHAT-IT-ALL-MEANS section (six-note format); ai_view is left empty rather than synthesized."
+ },
+ "source": {
+  "ingestion": "canonical-reconstruction",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/01/LAW/SN-4913/IB-SMART-NOTE-20261201-sn4913-prove-it-from-the-bytes-one-slim-pass.md",
+  "provenance_note": "backfilled from published projection by the door-obligation fixer (House-Fire Law cure, 2026-10-21); no runtime provenance invented",
+  "publishing_commit": "85bbfd4a592f4e01162132fc148a5692ea7563b5"
+ },
+ "schema": "naya.smart-note-capture.v2",
+ "lifecycle_state": "ACTIVE"
+}

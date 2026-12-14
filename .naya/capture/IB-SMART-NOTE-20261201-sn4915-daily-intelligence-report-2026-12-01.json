@@ -1,0 +1,35 @@
+{
+ "smart_note_id": "SN-4915",
+ "intelligence": {
+  "title": "Daily Intelligence Report — 2026-12-01",
+  "intelligent_block_id": "IB-SMART-NOTE-20261201-sn4915-daily-intelligence-report-2026-12-01",
+  "smart_note_id": "SN-4915",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/01/REPORT/SN-4915/IB-SMART-NOTE-20261201-sn4915-daily-intelligence-report-2026-12-01.md",
+  "ingest": "canonical-reconstruction",
+  "ingest_note": "Backfilled intake record. Published as Markdown projection without preserved runtime capture; the door write landed the page with no capture and no registry entry, skipping the door's same-push obligation. Capture generated mechanically from the published page only by tools/check_door_obligation.py --fix on 2026-12-14. No runtime provenance invented.",
+  "ingested_at": "2026-12-14",
+  "essence": "",
+  "human_view": "He spent the day walking the system with his own eyes — Portal, Walkthrough, Hub, Dashboard, Calendar, Mail — rejecting what was invented, restoring what was good, and naming the causes plainly: agents rushing without activating, sets mixing ten-star and minus-ten pieces, a screenshot used as a logo, links sent to unfinished work. His fixes were equally plain: replace in place, take real code only, white light first and no pink or magenta, one agent per URL working its full list non-stop, and nothing called done until it is finished completely and he can see it.",
+  "simple_view": "Only one new smart note arrived today, and the sorting machine could not sort it, so we sorted it by hand and said so. The note teaches a fast way to prove a piece is real, and to judge a colour by the colour itself, not its name. The rest of the day, the boss walked every page and told us: use the real pieces, do not invent new ones, make the ball flow, keep everything inside it, and finish the job all the way.",
+  "grandma_view": "A loud day, dear, with one quiet note. The machine stumbled on that note, so we did it carefully by hand and wrote the failure down plainly — that is how a good house behaves. And he told us the same true things all day: do not tear down the house to change the curtains, take the real logo from the real code, never pink, never a test dressed as finished, and when you say a thing is done, it must truly be done.",
+  "naya_view": "When the machine refuses, we do not re-run it and we do not hide it — we hand-distill only the unfiled group, file and verify it, route its essence, and state the failure in the report itself. The day's deeper lesson is the activation gate: the repeated mistakes came from waking and rushing without reading the Kit, the Code and the Language first. Quality before speed is now a gate, not a promise.",
+  "ai_view": "",
+  "machine_view": {
+   "sn": "SN-4915",
+   "title": "Daily Intelligence Report — 2026-12-01",
+   "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/01/REPORT/SN-4915/IB-SMART-NOTE-20261201-sn4915-daily-intelligence-report-2026-12-01.md",
+   "truth_state": "CANDIDATE",
+   "lifecycle_state": "ACTIVE",
+   "machine_section": ""
+  },
+  "views_note": "Views derived 2026-12-14 from this note's published projection page sections at backfill time; derivation happened from the published page only — this capture remains a canonical reconstruction. The published page carries no WHAT-IT-ALL-MEANS section (six-note format); ai_view is left empty rather than synthesized."
+ },
+ "source": {
+  "ingestion": "canonical-reconstruction",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/01/REPORT/SN-4915/IB-SMART-NOTE-20261201-sn4915-daily-intelligence-report-2026-12-01.md",
+  "provenance_note": "backfilled from published projection by the door-obligation fixer (House-Fire Law cure, 2026-10-21); no runtime provenance invented",
+  "publishing_commit": "31c4a6e98ec640c42152b64e192d1ee08518869e"
+ },
+ "schema": "naya.smart-note-capture.v2",
+ "lifecycle_state": "ACTIVE"
+}

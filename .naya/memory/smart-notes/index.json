@@ -84580,6 +84580,106 @@
         "note": "published directly as a BRAIN projection in commit 7537e41b555db8afe0dbc3260ac9e24cf3d0f82c ('SN-4911 Daily Intelligence Report 2026-11-29') with no runtime capture and no registry entry — a door write that skipped the same-push capture + registry obligation; capture and entry backfilled mechanically from the published projection by tools/check_door_obligation.py --fix on 2026-11-30 under the House-Fire Law door-obligation cure (Shawn, 2026-10-21); no runtime provenance invented"
       },
       "page_hash": "df9008708917a99a41397880676ce0049fb8cb8d0e01c32f16406c99ad9a1e9d"
+    },
+    {
+      "smart_note_id": "SN-4912",
+      "intelligent_block_id": "IB-SMART-NOTE-20261130-sn4912-daily-intelligence-report-2026-11-30",
+      "title": "Daily Intelligence Report — 2026-11-30",
+      "content_hash": "cf349ccad632fb291ec101822be0aafda0cf0c5436574a70b3fe53f51c7d9ddc",
+      "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/11/30/REPORT/SN-4912/IB-SMART-NOTE-20261130-sn4912-daily-intelligence-report-2026-11-30.md",
+      "projection_status": "GITHUB_BRAIN_PUBLISHED",
+      "truth_state": "CANDIDATE",
+      "scope": "PRIVATE",
+      "category": "REPORT",
+      "topic": "REPORT",
+      "subtopic": "",
+      "captured_at": "2026-11-30",
+      "lifecycle_state": "ACTIVE",
+      "provenance": {
+        "ingestion": "canonical-reconstruction",
+        "note": "published directly as a BRAIN projection in commit 0d86268ed1a0b3ae526a3016064f0e32e11d1e77 ('SN-4912 Daily Intelligence Report 2026-11-30') with no runtime capture and no registry entry — a door write that skipped the same-push capture + registry obligation; capture and entry backfilled mechanically from the published projection by tools/check_door_obligation.py --fix on 2026-12-14 under the House-Fire Law door-obligation cure (Shawn, 2026-10-21); no runtime provenance invented"
+      },
+      "page_hash": "a87a57698bf938b84fed42dfb2cbae744cf314d91d7ed354a10bd38f974a8810"
+    },
+    {
+      "smart_note_id": "SN-4913",
+      "intelligent_block_id": "IB-SMART-NOTE-20261201-sn4913-prove-it-from-the-bytes-one-slim-pass",
+      "title": "Prove It From the Bytes — One Slim Pass",
+      "content_hash": "a98ddc236f35e32b705c7c42ce42c4b3c20c27acef1718445e668c15bbcf7a78",
+      "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/01/LAW/SN-4913/IB-SMART-NOTE-20261201-sn4913-prove-it-from-the-bytes-one-slim-pass.md",
+      "projection_status": "GITHUB_BRAIN_PUBLISHED",
+      "truth_state": "CANDIDATE",
+      "scope": "PRIVATE",
+      "category": "LAW",
+      "topic": "LAW",
+      "subtopic": "",
+      "captured_at": "2026-12-01",
+      "lifecycle_state": "ACTIVE",
+      "provenance": {
+        "ingestion": "canonical-reconstruction",
+        "note": "published directly as a BRAIN projection in commit 85bbfd4a592f4e01162132fc148a5692ea7563b5 ('SN-4913: Prove It From the Bytes — the scorecard win-note (verbatim-probe method + the --magenta find), filed through PI by the Intel/Reports+PI lane 2026-12-01') with no runtime capture and no registry entry — a door write that skipped the same-push capture + registry obligation; capture and entry backfilled mechanically from the published projection by tools/check_door_obligation.py --fix on 2026-12-14 under the House-Fire Law door-obligation cure (Shawn, 2026-10-21); no runtime provenance invented"
+      },
+      "page_hash": "ee88f176ec6062dd29d4e100dbd5a656578295eb003c8f84eb887fe8f5f624b8"
+    },
+    {
+      "smart_note_id": "SN-4914",
+      "intelligent_block_id": "IB-SMART-NOTE-20261201-sn4914-prove-it-from-the-bytes-one-slim-pass",
+      "title": "Prove It From the Bytes — One Slim Pass",
+      "content_hash": "0e4fe7e488bc0e9b3acf488bba6b875d5e28c5e3922a0c5b47a548351bef6d7e",
+      "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/01/LAW/SN-4914/IB-SMART-NOTE-20261201-sn4914-prove-it-from-the-bytes-one-slim-pass.md",
+      "projection_status": "GITHUB_BRAIN_PUBLISHED",
+      "truth_state": "CANDIDATE",
+      "scope": "PRIVATE",
+      "category": "LAW",
+      "topic": "LAW",
+      "subtopic": "",
+      "captured_at": "2026-12-01",
+      "lifecycle_state": "ACTIVE",
+      "provenance": {
+        "ingestion": "canonical-reconstruction",
+        "note": "published directly as a BRAIN projection in commit 577437c869911f4ecca9c1d66e62badfd669d917 ('SN-4914 Prove It From the Bytes — One Slim Pass (hand-distilled, machine failed group 1)') with no runtime capture and no registry entry — a door write that skipped the same-push capture + registry obligation; capture and entry backfilled mechanically from the published projection by tools/check_door_obligation.py --fix on 2026-12-14 under the House-Fire Law door-obligation cure (Shawn, 2026-10-21); no runtime provenance invented"
+      },
+      "page_hash": "f3988aac3d790b8bed1dbf3204382a8aa68c3115602772a5dc2f7ac49e078dc8"
+    },
+    {
+      "smart_note_id": "SN-4915",
+      "intelligent_block_id": "IB-SMART-NOTE-20261201-sn4915-daily-intelligence-report-2026-12-01",
+      "title": "Daily Intelligence Report — 2026-12-01",
+      "content_hash": "63ce68d9911fd7f5081069bc94a0fd1726f2fbfe5dccd278a45f73926021a1a8",
+      "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/01/REPORT/SN-4915/IB-SMART-NOTE-20261201-sn4915-daily-intelligence-report-2026-12-01.md",
+      "projection_status": "GITHUB_BRAIN_PUBLISHED",
+      "truth_state": "CANDIDATE",
+      "scope": "PRIVATE",
+      "category": "REPORT",
+      "topic": "REPORT",
+      "subtopic": "",
+      "captured_at": "2026-12-01",
+      "lifecycle_state": "ACTIVE",
+      "provenance": {
+        "ingestion": "canonical-reconstruction",
+        "note": "published directly as a BRAIN projection in commit 31c4a6e98ec640c42152b64e192d1ee08518869e ('SN-4915 Daily Intelligence Report 2026-12-01') with no runtime capture and no registry entry — a door write that skipped the same-push capture + registry obligation; capture and entry backfilled mechanically from the published projection by tools/check_door_obligation.py --fix on 2026-12-14 under the House-Fire Law door-obligation cure (Shawn, 2026-10-21); no runtime provenance invented"
+      },
+      "page_hash": "4cb2b1342a4b52b81f8d6556c689b3c1d55797439e549407c0f911854221db32"
+    },
+    {
+      "smart_note_id": "SN-4916",
+      "intelligent_block_id": "IB-SMART-NOTE-20261202-sn4916-finish-the-round-that-is-already-flying",
+      "title": "Finish The Round That Is Already Flying",
+      "content_hash": "a22bf52a7434cef19a38529fdd6ae3dd417b38755487eaca0f469ac9e59ac8e7",
+      "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/02/LAW/SN-4916/IB-SMART-NOTE-20261202-sn4916-finish-the-round-that-is-already-flying.md",
+      "projection_status": "GITHUB_BRAIN_PUBLISHED",
+      "truth_state": "CANDIDATE",
+      "scope": "PRIVATE",
+      "category": "LAW",
+      "topic": "LAW",
+      "subtopic": "",
+      "captured_at": "2026-12-02",
+      "lifecycle_state": "ACTIVE",
+      "provenance": {
+        "ingestion": "canonical-reconstruction",
+        "note": "published directly as a BRAIN projection in commit 4ac8725475ee420b241f2630c4f46341351fdd17 ('SN-4916: Finish The Round That Is Already Flying — PI lane win-note (item 8 practice): fix25 checker-passed, fix26 verified, fix27 built + staged') with no runtime capture and no registry entry — a door write that skipped the same-push capture + registry obligation; capture and entry backfilled mechanically from the published projection by tools/check_door_obligation.py --fix on 2026-12-14 under the House-Fire Law door-obligation cure (Shawn, 2026-10-21); no runtime provenance invented"
+      },
+      "page_hash": "c2b00bd245610bf5f3d19a65cbadbbe2acbd9fffc67d2d8028725837ee42a707"
     }
   ],
   "sequence_policy": {
@@ -84590,5 +84690,5 @@
     "counter_role": "advisory",
     "allocation_authority": "tools/smart_note_v2.py:_allocate_from_registry via tools/sn_claims.py (claim-before-author, anchored on the sn-claims branch); next_sequence is display-only and must never be read as the next number"
   },
-  "corpus_manifest_hash": "7afd77e0b73e09e1330a1a4fb13b5f0cd39cdb34e32b6d49be3d0f002a2c8cea"
+  "corpus_manifest_hash": "28578ae4ec7eba94c6fc7c5a7d49ce639ebeb50d8e3e39d010e28809892e960b"
 }

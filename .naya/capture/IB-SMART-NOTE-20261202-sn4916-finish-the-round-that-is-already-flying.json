@@ -1,0 +1,35 @@
+{
+ "smart_note_id": "SN-4916",
+ "intelligence": {
+  "title": "Finish The Round That Is Already Flying",
+  "intelligent_block_id": "IB-SMART-NOTE-20261202-sn4916-finish-the-round-that-is-already-flying",
+  "smart_note_id": "SN-4916",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/02/LAW/SN-4916/IB-SMART-NOTE-20261202-sn4916-finish-the-round-that-is-already-flying.md",
+  "ingest": "canonical-reconstruction",
+  "ingest_note": "Backfilled intake record. Published as Markdown projection without preserved runtime capture; the door write landed the page with no capture and no registry entry, skipping the door's same-push obligation. Capture generated mechanically from the published page only by tools/check_door_obligation.py --fix on 2026-12-14. No runtime provenance invented.",
+  "ingested_at": "2026-12-14",
+  "essence": "",
+  "human_view": "Rounds rarely die because the work is wrong — they die because the seat stops between making and proving. The fix25 checker had even walked the page and taken its screenshots; only the written verdict was missing, and its results file sat at zero bytes from a known write flake. The lesson is plain: when you inherit a lane, read its record, trust its evidence, finish its checks, and only then build the next thing — in that order.",
+  "simple_view": "If a friend leaves a puzzle half done on the table, you do not throw it away and start a new one. You look at what they already placed, finish the edges they were working on, and then add your own pieces. That is what happened here.",
+  "grandma_view": "Half-finished work is not failed work, dear — it is just waiting for someone careful to pick it up. Check what is already done before you lift a finger to make something new, and the whole house moves faster.",
+  "naya_view": "",
+  "ai_view": "",
+  "machine_view": {
+   "sn": "SN-4916",
+   "title": "Finish The Round That Is Already Flying",
+   "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/02/LAW/SN-4916/IB-SMART-NOTE-20261202-sn4916-finish-the-round-that-is-already-flying.md",
+   "truth_state": "CANDIDATE",
+   "lifecycle_state": "ACTIVE",
+   "machine_section": ""
+  },
+  "views_note": "Views derived 2026-12-14 from this note's published projection page sections at backfill time; derivation happened from the published page only — this capture remains a canonical reconstruction. The published page carries no WHAT-IT-ALL-MEANS section (six-note format); ai_view is left empty rather than synthesized."
+ },
+ "source": {
+  "ingestion": "canonical-reconstruction",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/02/LAW/SN-4916/IB-SMART-NOTE-20261202-sn4916-finish-the-round-that-is-already-flying.md",
+  "provenance_note": "backfilled from published projection by the door-obligation fixer (House-Fire Law cure, 2026-10-21); no runtime provenance invented",
+  "publishing_commit": "4ac8725475ee420b241f2630c4f46341351fdd17"
+ },
+ "schema": "naya.smart-note-capture.v2",
+ "lifecycle_state": "ACTIVE"
+}
