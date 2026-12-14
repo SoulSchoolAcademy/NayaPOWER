@@ -4973,12 +4973,17 @@ window.__cloneReport = function () { return window.__cloneState; };
    '<question> — <field> [<field>]'; nutshell + human_note carry the answer,
    source 'vault-citizen-save', author = alias. On success the board itself
    re-renders with the answer in place and the spot is gone.
-   FIELDS: the ten About chapter boards (motto · vision · goal · mission ·
-   love · don't love · thing · values · stand · promise) + the single-value
+   FIELDS: the nine About chapter boards (motto · vision · goal · mission ·
+   love · don't love · thing · values · stand) + the single-value
    identity lines (country · age group · language · faith · sport · team ·
    gender · ethnicity). Composite identity lines (favourites, connect-with)
    are NOT given a box — one box cannot honestly edit five fields; Settings'
-   question flow remains their editor (named in the lane report). */
+   question flow remains their editor (named in the lane report).
+   RETIRED 2026-12-13 (question sort follow-on — QUESTION-SORT-REPORT.md
+   D2 CLOSED): promise. Shawn's sort homes 'Your promise' at Skills
+   (the SETFIX6 station on the Skills page); this circuit no longer
+   asks it, so the question has exactly one home. The Promise chapter
+   board itself, and every other chapter, are untouched. */
 (function () {
   'use strict';
   var CFG = window.NayaLiveFeedConfig || { url: 'https://dahisasgpfvziswqvmvm.supabase.co', key: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRhaGlzYXNncGZ2emlzd3F2bXZtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc2MjM3ODgsImV4cCI6MjEwMzE5OTc4OH0.zX2r3T23sKebUMBdNg-4Noxos8JFOHaK2rRwqAVXU_s' };
@@ -4994,7 +4999,6 @@ window.__cloneReport = function () { return window.__cloneState; };
     thing:   ['S', "What's your thing?", 'Your thing'],
     values:  ['F', 'What do you value — what do you stand for?', 'What you value'],
     stand:   ['F', 'What do you value — what do you stand for?', 'Where you stand'],
-    promise: ['S', 'Your promise', 'Your promise'],
     country: ['F', 'Where do you live?', 'Where you are from'],
     age:     ['F', 'How old are you — and what language do you dream in?', 'Your age group'],
     language:['F', 'How old are you — and what language do you dream in?', 'The language you dream in'],
@@ -5005,7 +5009,7 @@ window.__cloneReport = function () { return window.__cloneState; };
     ethnicity:['F', 'How do you describe yourself?', 'Your ethnicity']
   };
   /* GROUPS index -> chapter field (About chapters = walk 8..17) */
-  var CHAPTERS = ['motto', 'vision', 'goal', 'mission', 'love', 'dontlove', 'thing', 'values', 'stand', 'promise'];
+  var CHAPTERS = ['motto', 'vision', 'goal', 'mission', 'love', 'dontlove', 'thing', 'values', 'stand'];
   var state = { applied: false, alias: '', filled: {}, saving: false };
   window.__setfix2Report = function () { return { applied: state.applied, alias: state.alias, filled: state.filled }; };
 
@@ -5018,7 +5022,6 @@ window.__cloneReport = function () { return window.__cloneState; };
     f.love = !!bw[12] || !!n['favourites'];
     f.dontlove = !!bw[13]; f.thing = !!bw[14];
     f.values = !!bw[15] || !!n['values']; f.stand = !!bw[16] || !!n['stand-for'];
-    f.promise = !!bw[17];
     f.country = !!n['country']; f.age = !!n['age-group']; f.language = !!n['language'];
     f.faith = !!n['faith'];
     var st = n['sport-team'] || ''; f.sport = !!st; f.team = !!st;
