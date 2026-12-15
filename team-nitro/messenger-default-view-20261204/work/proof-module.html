@@ -18433,11 +18433,19 @@ settle28();
    an unbounded whole-body observer answering divergence with an
    innerHTML write is a feedback loop there. The v2 tail is
    event-driven first, with a bounded, self-disconnecting observer
-   as backstop and a hard swap budget. See VERDICT-GRAFT-V2.md. */
+   as backstop and a hard swap budget. See VERDICT-GRAFT-V2.md.
+   V3 (2026-12-14) adds two micro-fixes, both in the tail only:
+   while the doors stand, the note menu is dressed (a seam class,
+   the seam's one style rule, and a height cap measured against
+   the clipping board) so all five doors stay inside the board
+   and mouse-reachable; and a plain save that has proven its
+   read-back clears the module draft it just filed, so the saved
+   words cannot resurrect as a draft on reload. See
+   VERDICT-GRAFT-V3.md. */
 (function () {
   'use strict';
   if (window.__ntfNoteDoors) return;
-  var REPORT = { version: 'ntf-20261214-m2', stage: 'boot', doors: [], error: '', swaps: 0, budgetTripped: false };
+  var REPORT = { version: 'ntf-20261214-m3', stage: 'boot', doors: [], error: '', swaps: 0, budgetTripped: false };
 
   /* ── the shared store contracts — the CAP seam's REST shape, the
      page's own Supabase config (window.NayaLiveFeedConfig, set by the
@@ -18848,7 +18856,12 @@ settle28();
        rolling 2 s window disconnects the observer PERMANENTLY;
        the seam continues event-driven alone and REPORT.stage says
        so. Event-driven swaps are never budgeted — a citizen's own
-       taps are their own bound. ── */
+       taps are their own bound.
+     · V3 micro-fixes ride the same tail: the note menu is dressed
+       while the doors stand (dressNoteMenu — a seam class, the
+       seam's one style rule, a height cap measured against the
+       clipping board), and a read-back-proven plain save clears
+       the module draft it just filed (clearFiledDraft). ── */
   var swapLog = [];
   var budgetTripped = false;
   var mo = null;
@@ -18893,6 +18906,100 @@ settle28();
     disarmObserver();
     REPORT.stage = 'fallback-event-driven';
   }
+  /* ── DEFECT 1 (v3) — THE NOTE MENU MUST STAND INSIDE THE BOARD.
+     The module's menu opens upward (its own CSS, module line
+     12196: position absolute, bottom calc(100% + 8px) over the
+     Save wrap) with no height cap, and the composer board clips
+     at its own edge — the block is .gboard-rboard.lc-block
+     (addBlock, module line 3011) and .btnset .gboard-rboard
+     carries overflow:hidden (module line ~81); .lc-main clips
+     above it (line 1937). The module's own two-item menu fits
+     that climb; the seam's five doors do not — the closing drive
+     (2026-12-14 18:49 MST) found "Save note" and "Save to a
+     project" painted above the board's top edge, present in the
+     DOM and keyboard-reachable, refused to the mouse as covered.
+     The v3 answer rides ONLY while the doors stand: the menu
+     wears the seam's class, the seam's one style rule gives the
+     menu its own vertical scroll, and every sync measures the
+     climb that actually exists — from the Save wrap's top to the
+     nearest clipping board's top — and caps the menu's height
+     to it, so the menu's box never crosses the board's edge and
+     every door is reachable (the rest by the menu's own scroll).
+     Restoring the module's menu removes the class and the cap
+     together: the DM face's menu renders exactly as the module
+     built it, untouched by any seam style. ── */
+  var NTF_MENU_CLASS = 'ntf-menu';
+  var menuStyleDone = false;
+  function ensureMenuStyle() {
+    if (menuStyleDone) return;
+    menuStyleDone = true;
+    try {
+      var st = document.createElement('style');
+      st.id = 'ntf-menu-css-20261214';
+      st.textContent = '.f20-savemenu.' + NTF_MENU_CLASS + '{overflow-y:auto;}';
+      var host = document.head || document.body || document.documentElement;
+      if (host) host.appendChild(st);
+    } catch (e) {}
+  }
+  function fitNoteMenu(menu) {
+    try {
+      var wrap = menu.closest ? (menu.closest('.f20-savewrap') || menu.parentElement) : menu.parentElement;
+      var board = menu.closest ? menu.closest('.gboard-rboard, .gboard-note, .lc-main') : null;
+      if (!wrap || typeof wrap.getBoundingClientRect !== 'function') return;
+      var limit = 0;
+      if (board && typeof board.getBoundingClientRect === 'function') limit = board.getBoundingClientRect().top;
+      var avail = wrap.getBoundingClientRect().top - limit - 10; /* the module's own 8px climb + 2px of air */
+      if (avail < 96) avail = 96; /* never less than two doors standing + the scroll's promise */
+      var px = avail + 'px';
+      if (menu.style.maxHeight !== px) menu.style.maxHeight = px;
+    } catch (e) {}
+  }
+  function dressNoteMenu(menu) {
+    ensureMenuStyle();
+    if (menu.classList && !menu.classList.contains(NTF_MENU_CLASS)) menu.classList.add(NTF_MENU_CLASS);
+    fitNoteMenu(menu);
+  }
+  function undressNoteMenu(menu) {
+    if (menu.classList && menu.classList.contains(NTF_MENU_CLASS)) menu.classList.remove(NTF_MENU_CLASS);
+    if (menu.style && menu.style.maxHeight) menu.style.maxHeight = '';
+  }
+
+  /* ── DEFECT 2 (v3) — A FILED NOTE MUST NOT RESURRECT AS A DRAFT.
+     The module's draft store has NO per-face entries to delete:
+     localStorage 'lc-draft-v1' is ONE flat blob, {texts, ts},
+     holding the block texts of the single shared #blocks
+     composer (setMode switches faces, never composers — module
+     line 3178). It is written by dmSave (module line 15662 —
+     autosaved on every input, line 15677, and made official by
+     the Save ball) and by saveBlockNow (line 3482), and read
+     back by restoreDmDraft (line 15691), which refills a
+     pristine composer from it on load. doSend's note branch —
+     the plain save's own filing act — never touches it, so the
+     words autosaved while typing outlive their own filing and
+     return as an unsaved draft on reload (drive-observed,
+     2026-12-14 18:49 MST). The surgical clear that cannot take
+     anything else: after the save has PROVEN its read-back, if
+     the draft's own words — normalized exactly as the composer
+     normalizes (trim, drop empties, join) — are the very words
+     just filed, the draft holds the saved note and nothing
+     else, and the key is removed. Any difference at all — one
+     more block, one edited word, a DM text standing in the
+     composer instead — and the draft is left byte-for-byte
+     untouched. Called only from the plain door, only on proof. ── */
+  function clearFiledDraft(filedText) {
+    try {
+      if (!filedText) return false;
+      var raw = localStorage.getItem('lc-draft-v1');
+      if (!raw) return false;
+      var d = JSON.parse(raw);
+      if (!d || !Array.isArray(d.texts)) return false;
+      var draftText = d.texts.map(function (t) { return String(t == null ? '' : t).trim(); }).filter(Boolean).join('\n');
+      if (!draftText || draftText !== filedText) return false;
+      localStorage.removeItem('lc-draft-v1');
+      return true;
+    } catch (e) { return false; }
+  }
+
   function syncMenuCore(noteOn, viaObserver) {
     var menu = document.querySelector('.f20-savemenu');
     if (!menu) return;
@@ -18903,6 +19010,7 @@ settle28();
         REPORT.swaps += 1;
         writeMenu(menu, NOTE_MENU);
       }
+      dressNoteMenu(menu);
     } else {
       if (origMenu === null && menu.innerHTML !== NOTE_MENU) origMenu = menu.innerHTML;
       if (origMenu !== null && menu.innerHTML === NOTE_MENU) {
@@ -18910,6 +19018,7 @@ settle28();
         REPORT.swaps += 1;
         writeMenu(menu, origMenu);
       }
+      undressNoteMenu(menu);
     }
   }
   function syncMenu(viaObserver) {
@@ -18926,7 +19035,17 @@ settle28();
     var menu = t.closest('.f20-savemenu'); if (menu) menu.hidden = true;
     var anchor = t.closest('.f20-savewrap') || t;
     var kind = t.getAttribute('data-ntf');
-    if (kind === 'plain') doorPlain();
+    if (kind === 'plain') {
+      /* v3: the words are captured before the filing act rebuilds
+         the composer; the draft they autosaved into is cleared
+         only when the save has proven its read-back (doorPlain
+         records 'plain:readback-proven' on success, nothing on
+         failure) — see clearFiledDraft */
+      var filedText = composerText();
+      var doorsBefore = REPORT.doors.length;
+      doorPlain();
+      if (REPORT.doors.length > doorsBefore && REPORT.doors[REPORT.doors.length - 1] === 'plain:readback-proven') clearFiledDraft(filedText);
+    }
     else if (kind === 'project') doorProject(anchor);
     else if (kind === 'list') doorList(anchor);
     else if (kind === 'share') doorShare();
@@ -18950,7 +19069,7 @@ settle28();
     mo = new MutationObserver(function () { try { syncMenu(true); } catch (e) {} });
     armObserver();
     syncMenu(false);
-    if (!budgetTripped) REPORT.stage = 'armed-m2';
+    if (!budgetTripped) REPORT.stage = 'armed-m3';
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', arm);
   else arm();
@@ -18960,7 +19079,7 @@ settle28();
     alias: alias, composerText: composerText, buildNoteRow: buildNoteRow,
     publishNote: publishNote, listProjects: listProjects, linkToProject: linkToProject,
     listCategories: listCategories, fileToList: fileToList, shareUrlFor: shareUrlFor,
-    plainReadBack: plainReadBack
+    plainReadBack: plainReadBack, clearFiledDraft: clearFiledDraft
   };
 })();
 
