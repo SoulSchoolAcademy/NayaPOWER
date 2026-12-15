@@ -360,7 +360,7 @@
    confirms it. */
 (function () {
   if (window.__rh2Guard) return;
-  var G = window.__rh2Guard = { seated: false, ticks: 0, held: 0, face: null, heldKids: [] };
+  var G = window.__rh2Guard = { seated: false, ticks: 0, held: 0, face: null, heldKids: [], gaveUp: false, seatMs: 0, elapsedMs: 0 };
   var hn = '';
   try { hn = String(location.hostname || ''); } catch (e) {}
   var isMail = !/^messenger\./.test(hn);
@@ -413,19 +413,46 @@
     if (document.title !== TITLE) document.title = TITLE;
     return app.parentElement === host;
   }
-  var iv = setInterval(function () {
+  /* SEATFIX-3 (B1): the watch is bounded by the CLOCK, not by a
+     tick count. Seatfix-2's 80 ticks spent themselves before the
+     app skeleton had even parsed on a fresh profile under live
+     data weight; the hold then lifted unseated and the kernel's
+     feed became this door's face for the whole visit. The guard
+     now polls until the seat lands - every 250 ms for the first
+     20 s, then once a second - and gives up only at a wall-clock
+     ceiling: 120 s after window load, or 10 minutes after boot,
+     whichever comes first. The outcome is recorded on G (gaveUp /
+     seatMs / elapsedMs) so a walk can read exactly what happened.
+     DOMContentLoaded and load also nudge an immediate try, so in
+     the normal case the seat lands the moment both parts stand. */
+  var T0 = Date.now();
+  var loadAt = 0;
+  var iv = null;
+  function liftHold() { try { document.documentElement.classList.remove('rh2-hold'); } catch (e) {} }
+  function stopWatch() { if (iv) { clearInterval(iv); iv = null; } }
+  function giveUpDue() {
+    if (Date.now() - T0 >= 600000) return true;
+    if (loadAt && Date.now() - loadAt >= 120000) return true;
+    return false;
+  }
+  function tick() {
     G.ticks++;
     var done = false;
     try { done = trySeat(); } catch (e) { G.error = String(e).slice(0, 120); }
     if (done) {
-      G.seated = true;
-      try { document.documentElement.classList.remove('rh2-hold'); } catch (e) {}
-      clearInterval(iv);
-    } else if (G.ticks >= 80) {
-      try { document.documentElement.classList.remove('rh2-hold'); } catch (e) {}
-      clearInterval(iv);
+      G.seated = true; G.seatMs = Date.now() - T0;
+      liftHold(); stopWatch();
+    } else if (giveUpDue()) {
+      G.gaveUp = true; G.elapsedMs = Date.now() - T0;
+      liftHold(); stopWatch();
     }
+  }
+  iv = setInterval(function () {
+    tick();
+    if (iv && Date.now() - T0 >= 20000) { stopWatch(); iv = setInterval(tick, 1000); }
   }, 250);
+  document.addEventListener('DOMContentLoaded', tick);
+  window.addEventListener('load', function () { loadAt = Date.now(); tick(); });
 })();
 
 
@@ -61364,7 +61391,13 @@ body.rh-msg #rh-seat {
     if (!appEl) return false;
     killCrossing();
     var hNow = location.hash || '';
-    if (isHubHash(hNow) && (citizenNav || isHubHash(bootHash))) { unseat(); return false; }
+    /* SEATFIX-3 (B2): a seat the early guard landed is proof the
+       arrival was this door's own (the guard refuses Hub-view boot
+       hashes), so a boot-window hashchange latching citizenNav can
+       no longer unseat it before the seam's first tick confirms it.
+       A genuine Hub-view arrival is untouched: there the guard
+       never seated, and this branch stands the app down as before. */
+    if (isHubHash(hNow) && (citizenNav || isHubHash(bootHash)) && !(window.__rh2Guard && window.__rh2Guard.seated)) { unseat(); return false; }
     if (!isAppHash(hNow) && !isHubHash(hNow)) return window.__msgClone.seated;
     window.__msgClone.app = appEl;
     document.body.classList.add('rh-msg');
