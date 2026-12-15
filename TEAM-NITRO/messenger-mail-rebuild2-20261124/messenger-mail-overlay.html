@@ -36034,7 +36034,12 @@ document.addEventListener('DOMContentLoaded', function(){ early(); try{ __f20bOb
     try { a = String(window.location.pathname.split('/')[1] || '').toLowerCase(); } catch(e){}
     if (!/^[a-z0-9][a-z0-9-]{0,62}$/.test(a)) a = window.__nayaAlias || ls('nayanet_smart_alias') || '';
     a = String(a).toLowerCase().replace(/[^a-z0-9-]/g,'');
-    return a || 'naya4';
+    /* SEATFIX 2026-12-15 (DECISION — identity lane / Shawn's tap):
+       the fallback used to resolve an empty alias to 'naya4' — a
+       stranger's identity, silently. An empty alias now stays
+       empty: the surface runs as its own signed-out state and no
+       read or send is ever made under a wrong citizen's name. */
+    return a || '';
   }
   Object.defineProperty(window, '__eliteMe', { configurable:true, get: me });
   Object.defineProperty(window, '__eliteMeName', { configurable:true, get: function(){
@@ -45813,19 +45818,123 @@ function mailFace(){
   }
 }
 
+/* ── SEATFIX 2026-12-15 · THE SETTLE BUDGET (ROOT-CAUSE-SHAWN-SEAT §3/§5) ──
+   One discipline for the graft's perpetual settles (fix20 / fix20b /
+   fix23), defined here in the first of the three blocks and shared
+   through window.__sbx. The audit proved the stack's idle cost: each
+   settle rescanned the whole document on every mutation batch in the
+   page plus its own interval, forever — near-free on an empty QA DOM,
+   saturating on a phone holding a citizen's real board. The budget:
+   · a settle's scans run ONLY while the app is seated (the surface's
+     own seam report says so) AND its own face is on;
+   · its mutation observer watches the board subtree (.lc-app),
+     never the whole document;
+   · a settle that has made NO change for QUIET_LIMIT consecutive
+     passes retires — interval cleared, observers disconnected;
+   · any later change inside the board (a face switch, a store
+     render, a citizen's edit — anything but the board clock's own
+     per-second write, which no settle dresses) re-arms it.
+   A settle's change is measured, not guessed: a probe observer
+   drains before the pass and counts the records the pass produced. */
+window.__sbx = window.__sbx || (function () {
+  var QUIET_LIMIT = 10; /* consecutive no-change passes → retire
+    (≈6–7 s at the settles' 600–700 ms cadence: longer than any
+    dressing cascade in this stack, short enough to matter) */
+  var settles = [];
+  function appEl() { return document.querySelector('.lc-app'); }
+  function seated() {
+    var R = window.__msgClone || window.__rehostMail;
+    return !!(R && R.seated === true);
+  }
+  function faceOn(id) {
+    var f = document.getElementById(id);
+    return !!(f && f.classList && f.classList.contains('on'));
+  }
+  function isClockNode(n) {
+    while (n && n.nodeType === 1) {
+      if (n.id === 'lc-clock' || n.id === 'lc-dateline') return true;
+      n = n.parentNode;
+    }
+    return false;
+  }
+  var watcher = null;
+  function armWatcher() {
+    if (watcher) return;
+    var app = appEl(); if (!app) return;
+    watcher = new MutationObserver(function (records) {
+      for (var i = 0; i < records.length; i++) {
+        if (!isClockNode(records[i].target)) { wakeAll(); return; }
+      }
+    });
+    watcher.observe(app, { childList: true, subtree: true, attributes: true, characterData: true });
+  }
+  function wakeAll() {
+    for (var i = 0; i < settles.length; i++) { try { settles[i].wake(); } catch (e) {} }
+  }
+  if (window.addEventListener) window.addEventListener('hashchange', wakeAll);
+  if (document.addEventListener) document.addEventListener('click', function (e) {
+    if (e.target && e.target.closest && e.target.closest('.lc-facetoggle, #ft-dm, #ft-mail, #ft-post, #ft-note')) wakeAll();
+  }, true);
+  function make(cfg) {
+    var st = { quiet: 0, retired: false, iv: null, obs: null, fn: null,
+               probe: new MutationObserver(function () {}) };
+    function arm() {
+      var app = appEl(); if (!app) return;
+      if (!st.obs) {
+        st.obs = new MutationObserver(function () { if (st.fn) st.fn(); });
+        st.obs.observe(app, { childList: true, subtree: true });
+      }
+      if (!st.iv && st.fn) st.iv = setInterval(st.fn, cfg.ms);
+      try { st.probe.observe(app, { childList: true, subtree: true, attributes: true, characterData: true }); } catch (e) {}
+      armWatcher();
+    }
+    function retire() {
+      st.retired = true;
+      if (st.iv) { clearInterval(st.iv); st.iv = null; }
+      if (st.obs) { st.obs.disconnect(); st.obs = null; }
+      try { st.probe.disconnect(); } catch (e) {}
+    }
+    st.attach = function (fn) { st.fn = fn; arm(); };
+    st.tryStart = function () {
+      if (st.retired) return false;
+      if (!st.obs && !st.iv) arm();
+      if (!seated() || !cfg.face()) { try { st.probe.takeRecords(); } catch (e) {} return false; }
+      try { st.probe.takeRecords(); } catch (e) {}
+      return true;
+    };
+    st.finish = function () {
+      var changed = 0;
+      try { changed = st.probe.takeRecords().length; } catch (e) {}
+      if (changed > 0) { st.quiet = 0; return; }
+      st.quiet++;
+      if (st.quiet >= QUIET_LIMIT) retire();
+    };
+    st.wake = function () {
+      if (!st.retired) { st.quiet = 0; return; }
+      st.retired = false; st.quiet = 0; arm();
+      if (st.fn) { try { st.fn(); } catch (e) {} }
+    };
+    settles.push(st);
+    return st;
+  }
+  return { make: make, seated: seated, faceOn: faceOn, QUIET_LIMIT: QUIET_LIMIT };
+})();
+var __s20 = window.__sbx.make({ ms: 600, face: function () { return window.__sbx.faceOn('face-dm') || window.__sbx.faceOn('face-mail') || window.__sbx.faceOn('face-post') || window.__sbx.faceOn('face-note'); } });
 var ticking = false;
 function settle20(){
-  if(ticking) return; ticking = true;
+  if(ticking) return;
+  if (!__s20.tryStart()) return;
+  ticking = true;
   requestAnimationFrame(function(){
     ticking = false;
     try{ topBar(); }catch(e){}
     try{ dmBox(); }catch(e){}
     try{ toggleBottom(); }catch(e){}
     try{ mailFace(); }catch(e){}
+    __s20.finish();
   });
 }
-new MutationObserver(settle20).observe(document.documentElement, { childList:true, subtree:true });
-setInterval(settle20, 600);
+__s20.attach(settle20);
 document.addEventListener('DOMContentLoaded', settle20);
 settle20();
 })();
@@ -46287,17 +46396,21 @@ function fixCounts(){
 }
 
 var busy = false;
+var __s20b = (window.__sbx && window.__sbx.make) ? window.__sbx.make({ ms: 700, face: function () { return window.__sbx.faceOn('face-mail'); } }) : null;
 function settle20b(){
-  if(busy) return; busy = true;
+  if(busy) return;
+  if (__s20b && !__s20b.tryStart()) return;
+  busy = true;
   try{ renderDrafts(); }catch(e){}
   try{ renderDraftsInFolder(); }catch(e){}
   try{ seatKits(); }catch(e){}
   try{ wrapLabels(); }catch(e){}
   try{ fixCounts(); }catch(e){}
   busy = false;
+  if (__s20b) __s20b.finish();
 }
-new MutationObserver(settle20b).observe(document.documentElement, { childList:true, subtree:true });
-setInterval(settle20b, 700);
+if (__s20b) __s20b.attach(settle20b);
+else { new MutationObserver(settle20b).observe(document.documentElement, { childList:true, subtree:true }); setInterval(settle20b, 700); }
 document.addEventListener('DOMContentLoaded', settle20b);
 settle20b();
 })();
@@ -46736,8 +46849,11 @@ function guardCats(){
   var dm = /face=msg/.test(location.hash || '');
   if (!dm && cats.style.display === 'none') cats.style.display = '';
 }
+var __s23 = (window.__sbx && window.__sbx.make) ? window.__sbx.make({ ms: 700, face: function () { return window.__sbx.faceOn('face-mail'); } }) : null;
 function settle23(){
-  if (busy23) return; busy23 = true;
+  if (busy23) return;
+  if (__s23 && !__s23.tryStart()) return;
+  busy23 = true;
   try { guardCats(); } catch(e){}
   try { liftFeedBar(); } catch(e){}
   try { purgeVn(); } catch(e){}
@@ -46747,9 +46863,10 @@ function settle23(){
   try { syncCollectiveCount(); } catch(e){}
   try { watchStores(); } catch(e){}
   busy23 = false;
+  if (__s23) __s23.finish();
 }
-new MutationObserver(settle23).observe(document.documentElement, { childList: true, subtree: true });
-setInterval(settle23, 700);
+if (__s23) __s23.attach(settle23);
+else { new MutationObserver(settle23).observe(document.documentElement, { childList: true, subtree: true }); setInterval(settle23, 700); }
 document.addEventListener('DOMContentLoaded', function(){ settle23(); consumeMailto(); });
 setTimeout(consumeMailto, 2500);
 settle23();
@@ -47662,9 +47779,20 @@ function boot(){
        (its header carries one at the top right), ours rests */
     var nm = $('#rp-newmail');
     if (nm){
-      var other = $all('button, a').some(function(b){
-        return b.id !== 'rp-newmail' && !b.closest('#rp-org') && /New Mail/.test(b.textContent || '') && b.getBoundingClientRect().width > 0;
-      });
+      /* SEATFIX 2026-12-15: this standing check used to sweep EVERY
+         button and anchor in the document and read layout
+         (getBoundingClientRect) on the text matches, every 1.5 s —
+         a forced full layout of a 7.6 MB document, forever. The
+         app's own New Mail button is a resident of the board
+         (#mailApp, inside .lc-app — the same scope this seam's
+         refineComposer already searches), so the check now scans
+         the board subtree only, and the standing test is
+         offsetParent on the one text-matched element (null while
+         it or an ancestor is display:none) — no layout read. */
+      var boardEl = document.querySelector('.lc-app');
+      var other = boardEl ? $all('button, a', boardEl).some(function(b){
+        return b.id !== 'rp-newmail' && !b.closest('#rp-org') && /New Mail/.test(b.textContent || '') && b.offsetParent !== null;
+      }) : false;
       nm.style.display = other ? 'none' : '';
     }
     /* if the face re-seated the conversation, put the real one back */
@@ -49220,7 +49348,17 @@ function wireLens(){
     var tx=(t.textContent||'').toUpperCase();
     if(/PERSONAL/.test(tx)) t.classList.add('active');
     t.addEventListener('click', function(){
-      if(/WISDOM/.test(tx)){ window.location.assign('https://nayanet.app/hub'); return; }
+      if(/WISDOM/.test(tx)){
+        /* SEATFIX cure #5: the lens row is this surface's own cover
+           frame, and its WISDOM tab used to carry the citizen
+           off-origin to the Hub (location.assign) — a frame control
+           acting as an exit. The path is closed: the tab stands on
+           the surface and the tap is recorded. (What the WISDOM
+           lens should show on these surfaces is the one-flow line's
+           design call — not a silent exit to another origin.) */
+        try { if (window.__l7BootGuard) window.__l7BootGuard.frame.push('lens-wisdom'); } catch(e) {}
+        return;
+      }
       if(/ACTIVITY/.test(tx)){ setActive(t); showFace('dm'); return; }
       setActive(t); showFace('mail');
       try{ var opt=$('#rp-hubdd-panel [data-rp-box="personal"]'); if(opt) opt.click(); }catch(e){}
@@ -59249,7 +59387,42 @@ window.uhChooseYouTube = window.uhChooseYouTube || function () {
   if (window.NayaRouter && window.NayaRouter.navigate) window.NayaRouter.navigate('/hub/feed');
   else window.location.href = 'https://nayanet.app/hub#/hub/feed';
 };
+/* ── SEATFIX 2026-12-15 · CURE #5 — BOOT AS ITSELF ──
+   This sink is the transplant's one off-origin choke point: every
+   NayaRouter.navigate call on these surfaces lands here, and the
+   sink turned EVERY call into a full hop to nayanet.app/hub. But
+   navigate is also called by machinery with no citizen behind it —
+   the Hub kernel defaults the boot hash to '#/hub', its live-feed
+   poller (nudgeRoom) calls navigate('/hub/feed') on every fetch
+   cycle, boot routers re-point routes — so a session-holding
+   browser that simply OPENED Mail or Messenger was carried to the
+   Hub feed seconds in, untouched. The walk proved it end to end:
+   mail.nayanet.app opened, nayanet.app/hub#/hub/feed landed.
+   The rule from here: a hop off this surface requires a genuine
+   citizen gesture (click / key / touch) within the last 2 seconds.
+   Machine calls are absorbed — recorded on window.__l7BootGuard
+   and answered with the surface's own in-page render — while a
+   real tap on a real Hub destination (the feed chooser's hub
+   switch, the YouTube entry) still lands on the Hub exactly as
+   the leg-7 joint designed. Boot is not a tap. */
+window.__l7BootGuard = window.__l7BootGuard || { armed: false, lastGestureAt: 0, absorbed: [], hops: [], frame: [] };
+(function () {
+  var mark = function () { window.__l7BootGuard.armed = true; window.__l7BootGuard.lastGestureAt = Date.now(); };
+  if (document.addEventListener) {
+    document.addEventListener('click', mark, true);
+    document.addEventListener('keydown', mark, true);
+    document.addEventListener('touchstart', mark, true);
+  }
+})();
 window.__l7SinkNav = function (path) {
+  var G = window.__l7BootGuard;
+  var gestured = !!(G && (Date.now() - (G.lastGestureAt || 0) <= 2000));
+  if (!gestured) {
+    if (G) G.absorbed.push(String(path || ''));
+    try { if (window.NayaRouter && typeof window.NayaRouter.render === 'function') window.NayaRouter.render(); } catch (e) {}
+    return;
+  }
+  if (G) G.hops.push(String(path || ''));
   var dest = 'https://nayanet.app/hub';
   if (path) dest += '#' + path;
   window.location.href = dest;
@@ -61061,7 +61234,13 @@ body.rh-mail #rh-seat {
   var citizenNav = false;
   var heldKids = [];
   var holdEl = null;
-  function isAppHash(h) { return h === '' || h === '#/' || h === '#/hub/mail'; }
+  /* SEATFIX cure #5: '#/hub' is the transplant kernel's own boot
+     default (it writes location.hash = '#/hub' when the boot hash
+     is empty). It used to fall in the gap between the app hashes
+     and the hub hashes, so seat() returned early forever and the
+     surface never stood on its own face. On THIS surface '#/hub'
+     is a boot hash of the surface itself: seat. */
+  function isAppHash(h) { return h === '' || h === '#/' || h === '#/hub/mail' || h === '#/hub'; }
   function isHubHash(h) { return h.indexOf('#/hub/') === 0 && !isAppHash(h); }
   function isKeeper(el) {
     if (!el || el === appEl) return true;
@@ -61090,7 +61269,12 @@ body.rh-mail #rh-seat {
   window.addEventListener('hashchange', function () {
     var h = location.hash || '';
     var inCanon = (bootHash === '' || bootHash === '#/hub') && (h === '#/hub' || h === '#/hub/feed') && (Date.now() - bootTime < 120000);
-    if (!citizenNav && inCanon) { canonDone = true; return; }
+    /* SEATFIX cure #5: the canon courtesy stands down only when the
+       surface is already standing. While unseated it swallowed the
+       boot hashchange and seat() never re-ran — the surface stood
+       down for a Hub boot that, on this surface's own origin, is
+       only the transplant kernel's internal routing. */
+    if (!citizenNav && inCanon && window.__rehostMail.seated) { canonDone = true; return; }
     citizenNav = true;
     setTimeout(function () { try { seat(); } catch (e) {} }, 60);
     setTimeout(function () { try { seat(); } catch (e) {} }, 700);
@@ -61124,14 +61308,75 @@ body.rh-mail #rh-seat {
   }
 
   var tries = 0;
-  function tick() { try { seat(); } catch (e) { window.__rehostMail.error = String(e).slice(0, 160); } }
+  /* SEATFIX cure #5, re-shaped by MASTER-DIRECTIVE §2 (2026-12-15):
+     THE ARRIVAL IS THE TRIGGER. This document IS the Hub — the same
+     Hub as everywhere — and the face it stands on at boot is read
+     from where the citizen arrived: the mail host triggers the
+     MAIL face, the messenger host the MESSENGER face. Never a
+     navigation after the fact, never the transplant skeleton's
+     DM-first default. The face is applied on every boot tick, host
+     or no host, so the document stands on its own face even while
+     the seat itself is still racing. (In the §2 end state the one
+     Hub document is served at all three hosts and reads this same
+     trigger as a boot parameter; here, each served document
+     carries its own seam and reads its own arrival.) */
+  var arrivalFace = (function () {
+    var h = '';
+    try { h = String(location.hostname || ''); } catch (e) {}
+    if (/^messenger\./.test(h)) return 'dm';
+    return 'mail';
+  })();
+  function applyArrivalFace() {
+    try {
+      if (arrivalFace === 'dm') { if (typeof openDmFace === 'function') openDmFace(); }
+      else openMailFace();
+    } catch (e) {}
+  }
+  function tick() { try { seat(); } catch (e) { window.__rehostMail.error = String(e).slice(0, 160); } applyArrivalFace(); }
   /* CURE 2026-12-14 (freeze): the eternal seat watch is REMOVED —
      no 1s interval, no 2.5s successor. seat() runs once (the tick
      below / DOMContentLoaded) and again only on genuine navigation
      or face switches via the hashchange + feed-button handlers
      above. It never re-seats, re-removes or re-clicks on a timer. */
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tick);
-  else tick();
+  /* SEATFIX 2026-12-15 (the seat race, ROOT-CAUSE-SHAWN-SEAT §4):
+     the one-shot tick above races the Hub kernel, which builds the
+     app's host (.room-outlet .main-show) out of live data — if the
+     host is not there yet, the one attempt misses and nothing ever
+     retries: the surface stands unseated under the Hub shell. The
+     guarantee comes back BOUNDED, not eternal (the eternal watch
+     was the condemned shape and stays out): while unseated, tick()
+     re-runs every 250 ms, at most 20 attempts (≈5 s), stopping the
+     moment seated === true. The count stands in the report
+     (seatAttempts / seatRetryDone) so a walk can read the state at
+     a glance. */
+  window.__rehostMail.seatAttempts = 0;
+  var seatRetryIv = null;
+  function bootTick() {
+    window.__rehostMail.seatAttempts++;
+    tick();
+    if (window.__rehostMail.seated) {
+      if (seatRetryIv) { clearInterval(seatRetryIv); seatRetryIv = null; }
+      window.__rehostMail.seatRetryDone = true;
+      return;
+    }
+    if (!seatRetryIv && window.__rehostMail.seatAttempts < 20) {
+      seatRetryIv = setInterval(function () {
+        if (window.__rehostMail.seated || window.__rehostMail.seatAttempts >= 20) {
+          clearInterval(seatRetryIv); seatRetryIv = null;
+          window.__rehostMail.seatRetryDone = true;
+          return;
+        }
+        window.__rehostMail.seatAttempts++;
+        tick();
+        if (window.__rehostMail.seated) {
+          clearInterval(seatRetryIv); seatRetryIv = null;
+          window.__rehostMail.seatRetryDone = true;
+        }
+      }, 250);
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootTick);
+  else bootTick();
 })();
 
 </script>
@@ -66326,7 +66571,15 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
 
   var mo = new MutationObserver(function () { try { syncMenu(); } catch (e) {} });
   function arm() {
-    if (document.body) mo.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+    /* SEATFIX 2026-12-15: the observer used to watch document.body —
+       every mutation batch in the whole page paid a syncMenu() run,
+       forever. The seam only ever reads #face-note and .f20-savemenu,
+       and both live in the composer subtree: the watch narrows to
+       #blocks (the menu's own ancestors), falling back to the board,
+       then the body only if neither stands. */
+    var root = null;
+    try { root = document.getElementById('blocks') || document.querySelector('.lc-app') || document.body; } catch (e) {}
+    if (root) mo.observe(root, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
     syncMenu();
     REPORT.stage = 'armed';
   }
