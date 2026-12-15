@@ -10549,5 +10549,820 @@ body.cure-preview .tool-btn,body.cure-preview .add-btn,body.cure-preview .third-
 #screen-slide .ib-layer.lbr2-foot > .pc-seat{bottom:0}
 #screen-slide .pc-seat .pc-block .orb-wrap{width:204px;height:204px}
 </style>
+<script id="book-chapterblock-js">
+/* CHAPTER BLOCK (Step 2 Round 1, Real Universal Template lane) — one seam,
+   appended to a COPY of the checker-PASS R3 chapter page. Nothing above
+   this block is changed. What it does, in the book's own machinery:
+   - The book HAS an add-a-board plus flow (clone-js): plus -> before /
+     after / replace / delete -> a picker of board types -> createBoard()
+     splices a chapter object into GROUPS, journals it in the clone store
+     (localStorage 'naya-wisdom-prologue-v1', ops replayed at load), and
+     renderSlide() paints it. Its existing "Chapter board" row seats a
+     plain full-board text starter — NOT the corrected chapter board.
+   - This seam adds two rows to that same picker — "Chapter Board" and
+     "Feature Board" (ONE board, two names; the name follows the use) —
+     and, on a tap, seats a DEEP CLONE of a real corrected chapter entry
+     (GROUPS[2], the page the R3 checker measured: image board, centre
+     board, player board, the R3 ends and seats applied by the R1/R2/R3
+     passes, which key off structure, never page numbers). No board is
+     drawn, templated or invented here; the clone carries the source
+     entry's img/img2/a/b/d bytes verbatim. Only t (the headline naming
+     the subject), cbBlock and cbPreset are new fields.
+   - Insertion follows the book's own createBoard contract: splice at
+     before/after/replace index, rekey the index-keyed stores (the book's
+     own rekey algorithm, copied seam-for-seam), journal the op in the
+     same store with the same shape, stand on the new board.
+   - PRESETS are arrangements of the ONE board: a render pass (wrapping
+     renderSlide, as every fix pass in this book does) re-lays the
+     board's three seats using the base renderer's own builders —
+     boardFor / textPanelFor / imgBoardFor / centerTextFor / slideSrc —
+     exactly the builders renderSlide itself calls. Contents stay the
+     board's own; the owner edit layer (per-board toolbar: Add image /
+     Add video / Edit text / Delete this board) is the book's own and
+     stands on the inserted board like on any other. */
+(function(){
+'use strict';
+var KEY = 'naya-wisdom-prologue-v1';
+var GLYPH = '<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h9"/></svg>';
+var PRESETS = {
+  'cb-onethird': { label:'One-third image + text', layout:'thirds', A:'image', C:'text',  B:'text'  },
+  'cb-tit':      { label:'Text \u2013 image \u2013 text', layout:'thirds', A:'text',  C:'image', B:'text'  },
+  'cb-iti':      { label:'Image \u2013 text \u2013 image', layout:'thirds', A:'image', C:'text',  B:'image' },
+  'cb-itt':      { label:'Image \u2013 text \u2013 text', layout:'tt-left', A:'image', C:'text',  B:'text'  },
+  'cb-ttim':     { label:'Two texts, one image in the middle', layout:'tt-left', A:'text', C:'image', B:'text' }
+};
+var addPos = 'after';
+var pendingKind = null;
+function rowHTML(act, color, label){
+  return '<button type="button" class="clone-row" data-act="' + act + '" style="--c:' + color + ';--cg:' + color + '8c"><span class="ball"><span class="marbleflow"></span>' + GLYPH + '</span><span class="lbl">' + label + '</span></button>';
+}
+function panelEl(){ return document.querySelector('.clone-panel'); }
+function openMyPanel(html){
+  var panel = panelEl(); if (!panel) return;
+  panel.innerHTML = '<div class="clone-card">' + html + '</div>';
+  panel.hidden = false;
+  var card = panel.firstElementChild;
+  if (card){ var x = document.createElement('button'); x.type = 'button'; x.className = 'clone-x'; x.setAttribute('aria-label','Close \u2014 change nothing'); x.innerHTML = '&times;';
+    x.addEventListener('click', function(ev){ ev.stopPropagation(); closeMyPanel(); }); card.appendChild(x); }
+}
+function closeMyPanel(){ var panel = panelEl(); if (panel){ panel.hidden = true; panel.innerHTML = ''; } }
+/* track the WHERE choice from the book's own first panel */
+document.addEventListener('click', function(e){
+  var r = e.target && e.target.closest ? e.target.closest('.clone-row[data-act]') : null;
+  if (!r) return;
+  var act = r.getAttribute('data-act');
+  if (act === 'before' || act === 'after' || act === 'replace') addPos = act;
+}, true);
+/* inject the two rows into the book's own picker, beside its Chapter row */
+function injectRows(){
+  var panel = panelEl(); if (!panel || panel.hidden) return;
+  if (panel.querySelector('[data-act="chapter-board"]')) return;
+  var anchor = panel.querySelector('[data-act="chapter"]');
+  if (!anchor) return;
+  var div = document.createElement('div');
+  div.innerHTML = rowHTML('chapter-board', '#8e24aa', 'Chapter Board') + rowHTML('feature-board', '#c2410c', 'Feature Board');
+  while (div.firstChild) anchor.parentNode.insertBefore(div.firstChild, anchor);
+}
+new MutationObserver(injectRows).observe(document.body, { childList:true, subtree:true });
+document.addEventListener('click', function(e){
+  var r = e.target && e.target.closest ? e.target.closest('.clone-row[data-act]') : null;
+  if (!r) return;
+  var act = r.getAttribute('data-act');
+  if (act === 'chapter-board' || act === 'feature-board'){
+    e.preventDefault(); e.stopPropagation();
+    pendingKind = act === 'feature-board' ? 'feature' : 'chapter';
+    var html = '<div class="clone-title">' + (pendingKind === 'feature' ? 'Feature Board' : 'Chapter Board') + '</div>' +
+      '<p class="clone-note">One board, five arrangements. Pick the arrangement \u2014 the board lands ' + (addPos === 'replace' ? 'in this board\u2019s place' : addPos + ' this one') + ', with the corrected chapter page\u2019s own boards, image, player and ends, ready to fill.</p>';
+    Object.keys(PRESETS).forEach(function(k){ html += rowHTML(k, '#0f52ba', PRESETS[k].label); });
+    openMyPanel(html);
+    return;
+  }
+  if (PRESETS[act]){
+    e.preventDefault(); e.stopPropagation();
+    insertChapterBlock(pendingKind || 'chapter', act);
+    return;
+  }
+  if (act === 'cb-rearrange'){
+    e.preventDefault(); e.stopPropagation();
+    var g = GROUPS[current]; if (!g) return;
+    pendingKind = g.cbBlock || 'chapter';
+    var html2 = '<div class="clone-title">Rearrange this board</div>' +
+      '<p class="clone-note">The same board, re-laid. Its words, picture and player stay \u2014 only the arrangement changes.</p>';
+    Object.keys(PRESETS).forEach(function(k){ html2 += rowHTML('cb-re-' + k, '#0f52ba', PRESETS[k].label); });
+    openMyPanel(html2);
+    return;
+  }
+  if (act.indexOf('cb-re-') === 0){
+    e.preventDefault(); e.stopPropagation();
+    var key = act.slice(6), p = PRESETS[key], gg = GROUPS[current];
+    if (p && gg){ gg.cbPreset = key; gg.layout = p.layout === 'thirds' ? undefined : p.layout; persistBoard(gg); closeMyPanel(); renderSlide(); }
+  }
+}, true);
+/* when standing on a chapter/feature block, the plus panel gains Rearrange */
+function injectRearrange(){
+  var panel = panelEl(); if (!panel || panel.hidden) return;
+  if (panel.querySelector('[data-act="cb-rearrange"]')) return;
+  var g = (typeof GROUPS !== 'undefined') ? GROUPS[current] : null;
+  if (!g || !g.cbBlock) return;
+  var del = panel.querySelector('[data-act="delete"]');
+  if (!del || !panel.querySelector('[data-act="before"]')) return;
+  var div = document.createElement('div');
+  div.innerHTML = '<div style="height:8px"></div>' + rowHTML('cb-rearrange', '#07925f', 'Rearrange this board');
+  del.parentNode.insertBefore(div, del);
+}
+new MutationObserver(injectRearrange).observe(document.body, { childList:true, subtree:true });
+/* ---- insertion: the book's createBoard contract, its own rekey ---- */
+function remap(map, mode, idx, numeric){
+  if (!map) return;
+  var parsed = [];
+  Object.keys(map).forEach(function(k){
+    if (numeric){ if (/^\d+$/.test(k)) parsed.push({ k:k, i:parseInt(k,10), s:null }); }
+    else { var m = /^(\d+)-(.+)$/.exec(k); if (m) parsed.push({ k:k, i:parseInt(m[1],10), s:m[2] }); }
+  });
+  function nk(p, ni){ return numeric ? String(ni) : ni + '-' + p.s; }
+  if (mode === 'insert'){
+    parsed.sort(function(a,b){ return b.i - a.i; }).forEach(function(p){ if (p.i >= idx){ map[nk(p, p.i + 1)] = map[p.k]; delete map[p.k]; } });
+  } else if (mode === 'delete'){
+    parsed.forEach(function(p){ if (p.i === idx) delete map[p.k]; });
+    parsed.sort(function(a,b){ return a.i - b.i; }).forEach(function(p){ if (p.i > idx){ map[nk(p, p.i - 1)] = map[p.k]; delete map[p.k]; } });
+  } else if (mode === 'replace'){
+    parsed.forEach(function(p){ if (p.i === idx) delete map[p.k]; });
+  }
+}
+function rekeyAll(mode, idx){
+  if (typeof RUNTIME_TXT !== 'undefined'){ remap(RUNTIME_TXT, mode, idx); remap(RUNTIME_IMG, mode, idx); remap(RUNTIME_VID, mode, idx); if (typeof RUNTIME_AUD !== 'undefined') remap(RUNTIME_AUD, mode, idx); }
+  if (typeof BEHIND !== 'undefined') remap(BEHIND, mode, idx, true);
+  if (typeof DEPTH_SWAP !== 'undefined'){ remap(DEPTH_SWAP, mode, idx); if (typeof DEPTH_FULL !== 'undefined') remap(DEPTH_FULL, mode, idx); if (typeof DEPTH_CONT !== 'undefined') remap(DEPTH_CONT, mode, idx); }
+  if ((typeof RUNTIME_TXT !== 'undefined' || typeof BEHIND !== 'undefined') && typeof saveDepthStore === 'function') saveDepthStore();
+  try {
+    var st = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (st){
+      ['btns','ann'].forEach(function(bucket){
+        if (!st[bucket]) return;
+        var out = {};
+        Object.keys(st[bucket]).forEach(function(k){
+          var i = parseInt(k, 10);
+          if (isNaN(i)){ out[k] = st[bucket][k]; return; }
+          if (mode === 'insert') out[i >= idx ? i + 1 : i] = st[bucket][k];
+          else if (mode === 'delete'){ if (i < idx) out[i] = st[bucket][k]; else if (i > idx) out[i - 1] = st[bucket][k]; }
+          else if (mode === 'replace'){ if (i !== idx) out[i] = st[bucket][k]; }
+        });
+        st[bucket] = out;
+      });
+      localStorage.setItem(KEY, JSON.stringify(st));
+    }
+  } catch(e){}
+}
+var opSeq = 0;
+function insertChapterBlock(kind, presetKey){
+  var p = PRESETS[presetKey]; if (!p) return;
+  var src = null;
+  for (var i = 0; i < GROUPS.length; i++){ if (GROUPS[i] && !GROUPS[i].cbBlock && GROUPS[i].a && GROUPS[i].b && GROUPS[i].d){ src = GROUPS[i]; if (i === 2) break; } }
+  if (!src) src = GROUPS[2] || GROUPS[current];
+  var ch = JSON.parse(JSON.stringify(src));
+  ch.t = kind === 'feature' ? 'New Feature' : 'New Chapter';
+  ch.cbBlock = kind;
+  ch.cbPreset = presetKey;
+  ch.layout = p.layout === 'thirds' ? undefined : p.layout;
+  if (ch.layout === undefined) delete ch.layout;
+  var idx = addPos === 'after' ? Math.min(current + 1, GROUPS.length) : current;
+  rekeyAll(addPos === 'replace' ? 'replace' : 'insert', idx);
+  if (addPos === 'replace') GROUPS.splice(idx, 1, ch); else GROUPS.splice(idx, 0, ch);
+  TOTAL = GROUPS.length;
+  var op = { id:'op' + Date.now().toString(36) + '-cb' + (opSeq++), pos:addPos, at:idx, chapter:ch };
+  ch.__cbOpId = op.id;
+  try {
+    var st = JSON.parse(localStorage.getItem(KEY) || '{}');
+    if (!Array.isArray(st.ops)) st.ops = [];
+    st.ops.push(op);
+    localStorage.setItem(KEY, JSON.stringify(st));
+  } catch(e){}
+  closeMyPanel();
+  current = idx;
+  show('slide');
+  renderSlide();
+}
+function persistBoard(g){
+  try {
+    var st = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (st && Array.isArray(st.ops)){
+      st.ops.forEach(function(o){ if (o && o.id === g.__cbOpId && o.chapter){ o.chapter.cbPreset = g.cbPreset; o.chapter.layout = g.layout; } });
+      localStorage.setItem(KEY, JSON.stringify(st));
+    }
+  } catch(e){}
+}
+/* ---- the preset render pass: the base renderer's own builders ---- */
+function applyPreset(){
+  var g = (typeof GROUPS !== 'undefined') ? GROUPS[current] : null;
+  if (!g || !g.cbPreset) return;
+  var p = PRESETS[g.cbPreset]; if (!p) return;
+  var slide = document.getElementById('screen-slide');
+  if (!slide || !slide.classList.contains('active')) return;
+  var A = document.getElementById('slideBoardsA'), B = document.getElementById('slideBoardsB');
+  var tc = document.getElementById('slideTextCenter'), img = document.getElementById('slideImg'), bg = document.getElementById('slideBg'), sv = document.getElementById('slideVideo');
+  if (!A || !B || !tc) return;
+  /* the owner edit layer seats its tool ball as a direct child of each
+     board host — preserve those nodes across the re-lay (the base
+     renderSlide sets innerHTML before its own tool pass runs; this pass
+     runs after it, so it must hand the tools back). */
+  var toolA = A.querySelector(':scope > .clone-tool'), toolB = B.querySelector(':scope > .clone-tool');
+  if (p.A === 'image') A.innerHTML = imgBoardFor(slideSrc(current, 'A') || ((g.img != null) ? EMBED.slides[g.img] : null), g.t, 'A', current);
+  else A.innerHTML = textPanelFor(g, g.a, 'A');
+  if (p.B === 'image') B.innerHTML = imgBoardFor(slideSrc(current, 'B') || ((g.img2 != null) ? EMBED.slides[g.img2] : ((g.img != null) ? EMBED.slides[g.img] : null)), g.t, 'B', current);
+  else B.innerHTML = textPanelFor(g, g.b, 'B');
+  if (toolA) A.appendChild(toolA);
+  if (toolB) B.appendChild(toolB);
+  if (sv){ sv.hidden = true; sv.innerHTML = ''; }
+  if (p.C === 'image'){
+    var src = slideSrc(current, 'C');
+    if (window.innerWidth <= 900){
+      if (img){ img.style.display = ''; img.alt = g.t; if (src) img.src = src; }
+      if (bg && src) bg.style.backgroundImage = 'url(' + src + ')';
+      tc.innerHTML = imgBoardFor(src, g.t, 'C', current);
+      tc.hidden = false;
+    } else {
+      tc.hidden = true; tc.innerHTML = '';
+      if (img){ img.style.display = ''; img.alt = g.t; if (src) img.src = src; }
+      if (bg && src) bg.style.backgroundImage = 'url(' + src + ')';
+    }
+  } else {
+    if (img){ img.style.display = 'none'; img.removeAttribute('src'); }
+    if (bg) bg.style.backgroundImage = 'none';
+    tc.innerHTML = centerTextFor(g);
+    tc.hidden = false;
+  }
+  var frameSwap = document.querySelector('.slide-frame > .swap-btn[data-slot="C"]');
+  var frameAdd = document.querySelector('.slide-frame > .add-btn[data-slot="C"]');
+  if (frameSwap) frameSwap.style.display = tc.hidden ? '' : 'none';
+  if (frameAdd) frameAdd.style.display = tc.hidden ? '' : 'none';
+  if (typeof fitPanels === 'function'){ fitPanels(); requestAnimationFrame(fitPanels); }
+}
+if (typeof window.renderSlide === 'function' && !window.renderSlide.__chapterblock){
+  var _rs = window.renderSlide;
+  var w = function(){ _rs(); applyPreset(); };
+  w.__chapterblock = true;
+  window.renderSlide = w;
+  renderSlide = w;
+}
+[700, 1800].forEach(function(d){ setTimeout(applyPreset, d); });
+window.__chapterBlock = { insert: insertChapterBlock, presets: PRESETS, apply: applyPreset };
+})();
+</script>
+<style id="book-boardfurniture-css">
+/* R2 BOARDS ALIVE — motion harvested from the family's own bytes:
+   the rotating conic flow uses the book's own @keyframes clone-jewel-flow
+   (48s linear, the jewel/orb flow of the official button anatomy,
+   .obtn-flow) and the breathing glow uses the medallion's own
+   @keyframes nayaDoorPulse timing (2.6s ease-in-out). Nothing invented:
+   the edge runner is a rim-masked rotating conic light, exactly the
+   .obtn-flow construction, laid around the board instead of the orb. */
+#screen-slide .ib-layer.r2-alive{position:relative;transition:transform .3s ease,box-shadow .3s ease,filter .3s ease}
+#screen-slide .ib-layer.r2-alive>.r2-edge{position:absolute;inset:0;border-radius:inherit;overflow:hidden;padding:2px;pointer-events:none;z-index:6;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude}
+#screen-slide .ib-layer.r2-alive>.r2-edge>i{position:absolute;inset:-60%;display:block;pointer-events:none;
+  background:conic-gradient(from 0deg,transparent 0deg,transparent 268deg,rgba(142,36,170,.85) 322deg,#ffffff 348deg,transparent 360deg);
+  animation:clone-jewel-flow 48s linear infinite}
+#screen-slide .ib-layer.r2-alive:hover,#screen-slide .ib-layer.r2-alive.r2-touch{transform:translateY(-4px);filter:brightness(1.07);
+  box-shadow:0 0 0 2px rgba(255,255,255,.38),0 18px 34px rgba(0,0,0,.65),0 0 36px 12px rgba(142,36,170,.55),0 0 88px 24px rgba(142,36,170,.28)}
+#screen-slide .ib-layer.r2-alive:active{transform:translateY(-2px) scale(.99)}
+.r2-btn-wrap{display:flex;justify-content:center;width:100%;margin:12px auto 4px;position:relative;z-index:7;flex:none}
+/* recovery fix (maker R2 round 2, recovery seat): inside a media layer
+   the wrap must not become a full-height flex item with the button
+   floating at the layer's centre (measured on the partial candidate:
+   wrap 824px tall, button at the board's vertical centre, over the
+   media). Seated at the media board's foot instead, in its own
+   board-black strip — below the picture's subject, inside the board's
+   frame, the same foot the book's own seats stand on. The player-page
+   seat (sibling after .pc-block) keeps the static flow above. */
+#screen-slide .ib-layer>.r2-btn-wrap{position:absolute;left:0;right:0;bottom:0;margin:0;padding:10px 0 12px;background:linear-gradient(180deg,rgba(5,6,7,0),#050607 38%)}
+/* recovery fix: the popup's labels — .clone-url is flex:1 furniture
+   built for a row; inside a label it wrapped mid-sentence around the
+   input (seen in the partial candidate's popup screenshot). Block
+   labels, full-width inputs, the family's own field unchanged. */
+.clone-card .ann-lab{display:block;margin:12px 0 0}
+.clone-card .ann-lab .clone-url{display:block;width:100%;margin-top:6px}
+.r2-toggle-state{opacity:.92}
+</style>
+<style id="book-boardfurniture-obtn-css">
+/* RE-BASE ADDITION (2026-12-14) - the official button anatomy CSS,
+   harvested verbatim from the clone line base (its FIX13-family seam),
+   where it stood as the furniture button construction CSS. The live
+   r12 base carries none of it (the live line superseded that Join
+   construction), so it travels with the furniture seams it serves.
+   Nothing here is new CSS. See REBASE-REPORT.md, deviation D-1. */
+/* --- the official button anatomy --- */
+a.clone-board-btn.obtn13, a.join-banner13.obtn13{display:inline-flex;align-items:center;justify-content:center;gap:12px;text-decoration:none}
+.obtn-orb{position:relative;flex:none;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 34% 28%,#2b2f36,#101216 58%,#060708);box-shadow:inset 0 2px 5px rgba(255,255,255,.20),inset 0 -5px 9px rgba(0,0,0,.65),0 0 0 1.5px rgba(255,255,255,.55),0 4px 10px rgba(0,0,0,.55)}
+.obtn-flow{position:absolute;inset:-24%;border-radius:50%;pointer-events:none;background:conic-gradient(from 210deg,#4a1166,transparent 30%,#8e24aa 52%,transparent 74%,#4a1166);animation:clone-jewel-flow 48s linear infinite;opacity:.92}
+.obtn-flow::after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(135deg,rgba(255,255,255,.38),transparent 42%,transparent 62%,rgba(255,255,255,.14))}
+.obtn-centre{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:"Marcellus",serif;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.8);line-height:1}
+.obtn-label{position:relative;z-index:1}
+</style>
+<script id="book-boardfurniture-js">
+/* BOARD FURNITURE (Step 2 Round 2, Real Universal Template lane) — one
+   seam appended to a COPY of the checker-PASS Round-1 book. Nothing above
+   this block is changed.
+   ITEM 1 — THE BUTTON TOGGLE. Every chapter page (native chapter pages
+   and inserted Chapter/Feature Boards alike — one code path, keyed off
+   GROUPS[current], never page numbers) carries a per-board button
+   record in a journal bucket `smartlinks`, keyed by board index,
+   in localStorage under the seam-owned key 'naya-boardfurniture-v1'
+   (local-only, the same journal character Round 1 proved; a bucket
+   inside the clone store's own key does not survive — the clone
+   seam's save() rewrites that key wholesale from its in-memory
+   store, measured in this round):
+     { on, label, url, clicks, kind:'smartlink' }
+   OFF by default (no record = off = no button, media stands full).
+   The toggle seats where a citizen editing the board looks: the
+   board's own owner tool menu (beside its own 'Add button' row) and
+   the book's plus panel (beside Round 1's 'Rearrange this board').
+   ON opens the family's own panel (.clone-panel/.clone-card, the
+   book's .clone-title/.clone-note/.clone-url/.clone-row furniture —
+   the same panel the book's own openBtnEditor uses) asking Label +
+   URL, defaulting to label 'Join NayaNET', url 'https://nayanet.app/'.
+   The button itself is NOT built new: it is the book's official
+   button construction — a.clone-board-btn.obtn13 with .obtn-orb /
+   .obtn-flow / .obtn-centre / .obtn-label, the construction FIX13
+   seats for the book's Join button (the Join seat under the player) —
+   cloned node-for-node from a seated official button when one stands,
+   else assembled from the same harvested classes whose CSS already
+   lives in this book. PLACEMENT: below the media — after the
+   PowerCast player (.pc-block) when one stands on the page, else
+   directly after the image board's layer in its own column, else
+   after the centre image layer; never over media. A tap follows the
+   URL (no interception — the book's FIX12/FIX13 law: a button behaves
+   as a button) and first increments the Smart Link click count in the
+   journal, synchronously, so the count survives the navigation.
+   ITEM 2 — BOARDS ALIVE. The same render pass adds .r2-alive + a
+   rim-masked rotating edge runner (.r2-edge, the .obtn-flow conic
+   construction under the book's own clone-jewel-flow 48s keyframes)
+   to the slide's boards, and the harvested nayaDoorPulse character
+   (2.6s purple breathing glow values) as the hover/touch lift: only
+   the board under the hand responds (:hover on that layer, .r2-touch
+   on touchstart), it lifts 4px, lights and glows; neighbours are
+   untouched. */
+(function(){
+'use strict';
+var KEY = 'naya-boardfurniture-v1'; /* seam-owned journal key: the clone store's own save() rewrites 'naya-wisdom-prologue-v1' wholesale from its in-memory store (measured: a foreign bucket written there is wiped within a second), so this furniture keeps its record in the book's journal character — localStorage, local-only, same as Round 1 — under its own key. */
+var DEF_LABEL = 'Join NayaNET', DEF_URL = 'https://nayanet.app/';
+var GLYPH = '<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h9"/></svg>';
+function store(){ try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e){ return {}; } }
+function saveStore(st){ try { localStorage.setItem(KEY, JSON.stringify(st)); } catch(e){} }
+function entry(idx){
+  var st = store();
+  var e = (st.smartlinks && st.smartlinks[String(idx)]) || null;
+  if (e) return e;
+  var g = (typeof GROUPS !== 'undefined') ? GROUPS[idx] : null;
+  if (g && g.cbBtn) return g.cbBtn;
+  return null;
+}
+function setEntry(idx, e){
+  var st = store(); if (!st.smartlinks) st.smartlinks = {};
+  st.smartlinks[String(idx)] = e; saveStore(st);
+  var g = (typeof GROUPS !== 'undefined') ? GROUPS[idx] : null;
+  if (g && g.cbBlock) g.cbBtn = e;
+}
+function rowHTML(act, color, label){
+  return '<button type="button" class="clone-row" data-act="' + act + '" style="--c:' + color + ';--cg:' + color + '8c"><span class="ball"><span class="marbleflow"></span>' + GLYPH + '</span><span class="lbl">' + label + '</span></button>';
+}
+function panelEl(){ return document.querySelector('.clone-panel'); }
+function openMyPanel(html){
+  var panel = panelEl(); if (!panel) return;
+  panel.innerHTML = '<div class="clone-card">' + html + '</div>';
+  panel.hidden = false;
+  var card = panel.firstElementChild;
+  if (card){ var x = document.createElement('button'); x.type = 'button'; x.className = 'clone-x'; x.setAttribute('aria-label','Close — change nothing'); x.innerHTML = '&times;';
+    x.addEventListener('click', function(ev){ ev.stopPropagation(); closeMyPanel(); }); card.appendChild(x); }
+}
+function closeMyPanel(){ var panel = panelEl(); if (panel){ panel.hidden = true; panel.innerHTML = ''; } }
+function escAttr(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'); }
+/* ---------- the popup ---------- */
+function openTogglePopup(){
+  if (typeof current !== 'number') return;
+  var idx = current;
+  var e = entry(idx) || { on:false, label:DEF_LABEL, url:DEF_URL, clicks:0 };
+  var html = '<div class="clone-title">This board\u2019s button</div>' +
+    '<p class="clone-note">Turn the button on and it stands below this board\u2019s picture or player \u2014 never over it. Its words and its destination are yours; the address stands in the book as a Smart Link, and every tap on the button is counted. Turn it off and the board stands full, with no button.</p>' +
+    '<label class="ann-lab">The button\u2019s words<input class="clone-url r2-f-label" type="text" value="' + escAttr(e.label || DEF_LABEL) + '"></label>' +
+    '<label class="ann-lab">Where it goes<input class="clone-url r2-f-url" type="url" value="' + escAttr(e.url || DEF_URL) + '"></label>' +
+    rowHTML('r2-save', '#07925f', e.on ? 'Save — button stays on' : 'Turn the button on') +
+    (e.on ? rowHTML('r2-off', '#c62828', 'Turn the button off') : '');
+  openMyPanel(html);
+  var panel = panelEl(); if (!panel) return;
+  var save = panel.querySelector('[data-act="r2-save"]');
+  if (save) save.addEventListener('click', function(ev){
+    ev.preventDefault(); ev.stopPropagation();
+    var label = panel.querySelector('.r2-f-label').value.trim() || DEF_LABEL;
+    var url = panel.querySelector('.r2-f-url').value.trim() || DEF_URL;
+    var prev = entry(idx) || {};
+    setEntry(idx, { on:true, label:label, url:url, clicks: prev.clicks || 0, kind:'smartlink' });
+    closeMyPanel(); applyR2();
+  });
+  var off = panel.querySelector('[data-act="r2-off"]');
+  if (off) off.addEventListener('click', function(ev){
+    ev.preventDefault(); ev.stopPropagation();
+    var prev = entry(idx) || { label:DEF_LABEL, url:DEF_URL, clicks:0 };
+    setEntry(idx, { on:false, label:prev.label || DEF_LABEL, url:prev.url || DEF_URL, clicks: prev.clicks || 0, kind:'smartlink' });
+    closeMyPanel(); applyR2();
+  });
+}
+/* toggle seats: the plus panel (panel 1) and every board tool menu */
+function toggleLabel(){ var e = (typeof current === 'number') ? entry(current) : null; return 'Button: ' + (e && e.on ? 'On' : 'Off'); }
+function injectPlusToggle(){
+  var panel = panelEl(); if (!panel || panel.hidden) return;
+  if (panel.querySelector('[data-act="r2-toggle"]')) return;
+  var del = panel.querySelector('[data-act="delete"]');
+  if (!del || !panel.querySelector('[data-act="before"]')) return;
+  var div = document.createElement('div');
+  div.innerHTML = '<div style="height:8px"></div>' + rowHTML('r2-toggle', '#d4a017', toggleLabel());
+  del.parentNode.insertBefore(div, del);
+}
+new MutationObserver(injectPlusToggle).observe(document.body, { childList:true, subtree:true });
+function injectMenuToggle(){
+  document.querySelectorAll('.clone-menu').forEach(function(m){
+    if (m.querySelector('[data-r2="toggle"]')) return;
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'clone-row'; b.setAttribute('data-r2','toggle');
+    b.setAttribute('style','--c:#d4a017;--cg:#d4a0178c');
+    b.innerHTML = '<span class="ball"><span class="marbleflow"></span>' + GLYPH + '</span><span class="lbl">' + toggleLabel() + '</span>';
+    b.addEventListener('click', function(ev){ ev.preventDefault(); ev.stopPropagation();
+      document.querySelectorAll('.clone-menu').forEach(function(n){ n.remove(); });
+      openTogglePopup();
+    });
+    m.appendChild(b);
+  });
+}
+new MutationObserver(injectMenuToggle).observe(document.body, { childList:true, subtree:true });
+document.addEventListener('click', function(e){
+  var r = e.target && e.target.closest ? e.target.closest('.clone-row[data-act="r2-toggle"]') : null;
+  if (!r) return;
+  e.preventDefault(); e.stopPropagation();
+  openTogglePopup();
+}, true);
+/* ---------- the button: the book's official construction ---------- */
+function buildButton(e){
+  var a = document.createElement('a');
+  a.className = 'clone-board-btn obtn13 r2-smart-btn';
+  a.href = e.url; a.setAttribute('data-btn-label', e.label || ''); a.setAttribute('data-btn-url', e.url);
+  var orb = document.createElement('span'); orb.className = 'obtn-orb';
+  orb.style.width = '34px'; orb.style.height = '34px';
+  var f = document.createElement('span'); f.className = 'obtn-flow'; orb.appendChild(f);
+  var c = document.createElement('span'); c.className = 'obtn-centre';
+  c.style.fontSize = '18px'; c.textContent = 'N'; orb.appendChild(c);
+  a.appendChild(orb);
+  var lb = document.createElement('span'); lb.className = 'obtn-label'; lb.textContent = e.label || DEF_LABEL;
+  a.appendChild(lb);
+  a.setAttribute('data-centre','N');
+  return a;
+}
+window.addEventListener('click', function(e){
+  var a = e.target && e.target.closest ? e.target.closest('a.r2-smart-btn') : null;
+  if (!a) return;
+  /* count first, synchronously — then let the button behave as a
+     button (the book's FIX12/FIX13 law: no interception). */
+  var ent = entry(current);
+  if (ent){ ent.clicks = (ent.clicks || 0) + 1; setEntry(current, ent); }
+  /* recovery fix (measured on the partial candidate): a document-level
+     capture stopPropagation did NOT keep the board's click-in from
+     stepping the walk — the tap counted, the walk advanced 2 -> 3, and
+     the button never landed on its URL. The book's own click-in
+     listeners sit on the same document target, where stopPropagation
+     cannot stop them. Listening on window (capture reaches window
+     before document) and stopping propagation there keeps the tap for
+     the button alone — never preventDefault, so the anchor still
+     follows its URL exactly as a button should (FIX12 law). */
+  e.stopPropagation();
+  if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+}, true);
+/* ---------- the render pass: aliveness + the seated button ---------- */
+function applyR2(){
+  var slide = document.getElementById('screen-slide');
+  if (!slide || !slide.classList.contains('active')) return;
+  /* aliveness on the slide's boards */
+  slide.querySelectorAll('.ib-layer').forEach(function(layer){
+    if (!layer.classList.contains('r2-alive')){
+      layer.classList.add('r2-alive');
+      var edge = document.createElement('span'); edge.className = 'r2-edge'; edge.setAttribute('aria-hidden','true');
+      edge.appendChild(document.createElement('i'));
+      layer.appendChild(edge);
+      layer.addEventListener('touchstart', function(){ layer.classList.add('r2-touch'); }, { passive:true });
+      layer.addEventListener('touchend', function(){ setTimeout(function(){ layer.classList.remove('r2-touch'); }, 650); }, { passive:true });
+    }
+  });
+  /* the button, below the media */
+  slide.querySelectorAll('.r2-btn-wrap').forEach(function(n){ n.remove(); });
+  if (typeof current !== 'number') return;
+  var e = entry(current);
+  if (!e || !e.on || !e.url) return;
+  var wrap = document.createElement('div'); wrap.className = 'r2-btn-wrap';
+  wrap.appendChild(buildButton(e));
+  var pc = slide.querySelector('.pc-block');
+  if (pc && pc.parentNode){ pc.parentNode.insertBefore(wrap, pc.nextSibling); return; }
+  /* inside the media board, under its picture: the boards' columns
+     stack their layers over one another, so a sibling seat lands on
+     top of the picture — measured in this round. Inside the layer the
+     picture gives up its bottom strip and the button stands below
+     it, in the board's own frame, never over the media. */
+  var imgLayer = slide.querySelector('#slideBoardsA .ib-layer.ib-img, #slideBoardsB .ib-layer.ib-img');
+  if (imgLayer){ imgLayer.appendChild(wrap); return; }
+  var tc = document.getElementById('slideTextCenter');
+  var cLayer = tc ? tc.querySelector('.ib-layer.ib-img') : null;
+  if (cLayer){ cLayer.appendChild(wrap); return; }
+  var anyLayer = slide.querySelector('.ib-layer');
+  if (anyLayer && anyLayer.parentNode) anyLayer.parentNode.insertBefore(wrap, anyLayer.nextSibling);
+}
+if (typeof window.renderSlide === 'function' && !window.renderSlide.__boardfurniture){
+  var _rs = window.renderSlide;
+  var w = function(){ _rs(); applyR2(); };
+  w.__boardfurniture = true;
+  window.renderSlide = w;
+  renderSlide = w;
+}
+[400, 1100, 2200].forEach(function(d){ setTimeout(applyR2, d); });
+window.__boardFurniture = { apply: applyR2, entry: entry, openToggle: openTogglePopup };
+})();
+</script>
+<!-- ============================================================
+  ITEM 36 · LEG 2 · BOARD FURNITURE R3 — THE TOGGLE ON EVERY BOARD
+  (appended after the R2 furniture seam; the base book, the Chapter
+  Board seam and the R2 seam are never edited.)
+
+  R2 gave every PAGE one button (a record keyed by the page, seated
+  under the player or the first picture). This seam gives every BOARD
+  its own: the universal editable-button toggle stands on each of the
+  slide's three boards — left · middle · right — which is every board
+  type the book renders (Chapter · Feature · Image · Video · Audio ·
+  Thirds · Two-Thirds · Full all stand in those three stations).
+
+  THE RECORD: the same journal (localStorage 'naya-boardfurniture-v1',
+  bucket 'smartlinks'), one entry per board under the key
+  "<page>:<A|C|B>" — {on, label, url, clicks, kind:'smartlink',
+  board:'A|C|B'}. OFF by default: no entry = off = no button, the
+  board stands full. R2's page-level entries ("<page>") are untouched
+  and keep their seat exactly as R2 proved it.
+
+  THE TOGGLE SEAT: the board's own owner tool menu — the row R2
+  injected is re-labelled with THIS board's state and its tap opens
+  this board's popup (this seam listens on window capture, ahead of
+  the row's own handler, the same interception R2 proved for button
+  taps). The plus panel's row opens a small chooser — the three
+  boards with their states — and each board's row opens its popup.
+
+  THE POPUP: the family's own panel (.clone-panel/.clone-card,
+  .clone-title/.clone-note/.clone-url furniture — the same panel R2
+  and the book's own button editor use), Label + URL, defaults
+  'Join NayaNET' / 'https://nayanet.app/'.
+
+  THE BUTTON: the book's official construction, cloned from R2's
+  builder shape — a.clone-board-btn.obtn13 with .obtn-orb/.obtn-flow/
+  .obtn-centre 'N'/.obtn-label. Placement — below the board's media,
+  never over it: after the PowerCast player when the board carries
+  one; at the picture board's own foot inside its frame (the R2
+  in-layer seat); in a text board, in the board's own flow at its
+  foot, below its words and its end. A tap counts the Smart Link
+  click in the journal first, synchronously, then follows the URL —
+  a button behaves as a button (the book's FIX12/FIX13 law).
+
+  SMART LINK / DASHBOARD SEAM (List item 23): the counts live in the
+  journal above, entries kind:'smartlink' with per-board keys; the
+  Dashboard statistics leg reads that journal shape (or supersedes
+  it with server records when item 23 lands). Nothing in this build
+  feeds a Dashboard yet — named, not faked.
+
+  BOARDS ALIVE is R2's, unchanged: every board already carries the
+  slow edge runner and lifts alone under the hand.
+  ============================================================ -->
+<style>
+/* the button wrap inside a media board: R2's in-layer seat, same shape */
+#screen-slide .ib-layer>.r3-btn-wrap{position:absolute;left:0;right:0;bottom:0;z-index:6;
+  margin:0;padding:26px 10px 10px;display:flex;justify-content:center;pointer-events:none;
+  background:linear-gradient(to top,rgba(5,5,8,.88) 55%,rgba(5,5,8,0));}
+#screen-slide .ib-layer>.r3-btn-wrap .r3-smart-btn{pointer-events:auto;}
+#screen-slide .ib-layer:has(>.r2-btn-wrap)>.r3-btn-wrap{bottom:64px;}
+/* in a text board the wrap stands in the board's own flow, at its foot */
+#screen-slide .r3-btn-wrap.r3-inflow{position:static;margin:12px auto 4px;padding:0;background:none;
+  display:flex;justify-content:center;}
+</style>
+<script>
+(function(){
+'use strict';
+var KEY = 'naya-boardfurniture-v1';
+var DEF_LABEL = 'Join NayaNET', DEF_URL = 'https://nayanet.app/';
+var GLYPH = '<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h9"/></svg>';
+var SLOTS = ['A','C','B'];
+var SLOTNAME = { A:'Left board', C:'Middle board', B:'Right board' };
+var HOSTSEL = { A:'#slideBoardsA', C:'#slideTextCenter', B:'#slideBoardsB' };
+function store(){ try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e){ return {}; } }
+function saveStore(st){ try { localStorage.setItem(KEY, JSON.stringify(st)); } catch(e){} }
+function key3(idx, slot){ return String(idx) + ':' + slot; }
+function entry3(idx, slot){
+  var st = store();
+  return (st.smartlinks && st.smartlinks[key3(idx, slot)]) || null;
+}
+function setEntry3(idx, slot, e){
+  var st = store(); if (!st.smartlinks) st.smartlinks = {};
+  st.smartlinks[key3(idx, slot)] = e; saveStore(st);
+}
+function rowHTML(act, color, label){
+  return '<button type="button" class="clone-row" data-act="' + act + '" style="--c:' + color + ';--cg:' + color + '8c"><span class="ball"><span class="marbleflow"></span>' + GLYPH + '</span><span class="lbl">' + label + '</span></button>';
+}
+function panelEl(){ return document.querySelector('.clone-panel'); }
+function openPanel(html){
+  var panel = panelEl(); if (!panel) return;
+  panel.innerHTML = '<div class="clone-card">' + html + '</div>';
+  panel.hidden = false;
+  var card = panel.firstElementChild;
+  if (card){ var x = document.createElement('button'); x.type = 'button'; x.className = 'clone-x'; x.setAttribute('aria-label','Close — change nothing'); x.innerHTML = '&times;';
+    x.addEventListener('click', function(ev){ ev.stopPropagation(); closePanel(); }); card.appendChild(x); }
+}
+function closePanel(){ var panel = panelEl(); if (panel){ panel.hidden = true; panel.innerHTML = ''; } }
+function escAttr(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'); }
+/* ---------- which board does an open tool menu belong to? ---------- */
+function tagTools(){
+  SLOTS.forEach(function(slot){
+    var host = document.querySelector(HOSTSEL[slot]); if (!host) return;
+    host.querySelectorAll('.clone-tool').forEach(function(t){ t.setAttribute('data-r3slot', slot); });
+  });
+}
+function menuSlot(menu){
+  if (!menu) return null;
+  var mr = menu.getBoundingClientRect();
+  var best = null, bestD = 110;
+  document.querySelectorAll('.clone-tool[data-r3slot]').forEach(function(t){
+    var r = t.getBoundingClientRect();
+    var d = Math.hypot(r.left + r.width/2 - mr.left, r.top + r.height/2 - mr.top);
+    if (d < bestD){ bestD = d; best = t.getAttribute('data-r3slot'); }
+  });
+  return best;
+}
+/* ---------- the per-board popup ---------- */
+function openSlotPopup(slot){
+  if (typeof current !== 'number') return;
+  var idx = current;
+  var e = entry3(idx, slot) || { on:false, label:DEF_LABEL, url:DEF_URL, clicks:0 };
+  var html = '<div class="clone-title">The ' + SLOTNAME[slot].toLowerCase() + '\u2019s button</div>' +
+    '<p class="clone-note">Turn the button on and it stands below this board\u2019s picture, player or words \u2014 never over them. Its words and its destination are yours; the address stands in the book as a Smart Link, and every tap on the button is counted. Turn it off and the board stands full, with no button.</p>' +
+    '<label class="ann-lab">The button\u2019s words<input class="clone-url r3-f-label" type="text" value="' + escAttr(e.label || DEF_LABEL) + '"></label>' +
+    '<label class="ann-lab">Where it goes<input class="clone-url r3-f-url" type="url" value="' + escAttr(e.url || DEF_URL) + '"></label>' +
+    rowHTML('r3-save', '#07925f', e.on ? 'Save \u2014 button stays on' : 'Turn the button on') +
+    (e.on ? rowHTML('r3-off', '#c62828', 'Turn the button off') : '');
+  openPanel(html);
+  var panel = panelEl(); if (!panel) return;
+  var save = panel.querySelector('[data-act="r3-save"]');
+  if (save) save.addEventListener('click', function(ev){
+    ev.preventDefault(); ev.stopPropagation();
+    var label = panel.querySelector('.r3-f-label').value.trim() || DEF_LABEL;
+    var url = panel.querySelector('.r3-f-url').value.trim() || DEF_URL;
+    var prev = entry3(idx, slot) || {};
+    setEntry3(idx, slot, { on:true, label:label, url:url, clicks: prev.clicks || 0, kind:'smartlink', board:slot });
+    closePanel(); applyR3();
+  });
+  var off = panel.querySelector('[data-act="r3-off"]');
+  if (off) off.addEventListener('click', function(ev){
+    ev.preventDefault(); ev.stopPropagation();
+    var prev = entry3(idx, slot) || { label:DEF_LABEL, url:DEF_URL, clicks:0 };
+    setEntry3(idx, slot, { on:false, label:prev.label || DEF_LABEL, url:prev.url || DEF_URL, clicks: prev.clicks || 0, kind:'smartlink', board:slot });
+    closePanel(); applyR3();
+  });
+}
+/* ---------- the chooser (from the plus panel's row) ---------- */
+function openChooser(){
+  if (typeof current !== 'number') return;
+  var idx = current;
+  var html = '<div class="clone-title">This page\u2019s buttons</div>' +
+    '<p class="clone-note">Every board on this page carries its own button switch. Pick a board to turn its button on, change its words, or turn it off.</p>';
+  SLOTS.forEach(function(slot){
+    var e = entry3(idx, slot);
+    html += rowHTML('r3-pick-' + slot, '#d4a017', SLOTNAME[slot] + ' \u2014 Button: ' + (e && e.on ? 'On' : 'Off'));
+  });
+  openPanel(html);
+  var panel = panelEl(); if (!panel) return;
+  SLOTS.forEach(function(slot){
+    var r = panel.querySelector('[data-act="r3-pick-' + slot + '"]');
+    if (r) r.addEventListener('click', function(ev){ ev.preventDefault(); ev.stopPropagation(); openSlotPopup(slot); });
+  });
+}
+/* ---------- interception: ahead of R2's handlers (window capture) ---------- */
+window.addEventListener('click', function(e){
+  var t = e.target;
+  if (!t || !t.closest) return;
+  var menuRow = t.closest('[data-r2="toggle"]');
+  if (menuRow){
+    var menu = menuRow.closest('.clone-menu');
+    var slot = menuSlot(menu);
+    if (slot){
+      e.stopPropagation(); if (e.stopImmediatePropagation) e.stopImmediatePropagation(); e.preventDefault();
+      document.querySelectorAll('.clone-menu').forEach(function(n){ n.remove(); });
+      openSlotPopup(slot);
+    }
+    return;
+  }
+  var plusRow = t.closest('.clone-row[data-act="r2-toggle"]');
+  if (plusRow){
+    e.stopPropagation(); if (e.stopImmediatePropagation) e.stopImmediatePropagation(); e.preventDefault();
+    openChooser();
+  }
+}, true);
+/* ---------- re-label R2's rows with the per-board truth ---------- */
+function relabel(){
+  tagTools();
+  document.querySelectorAll('.clone-menu [data-r2="toggle"]').forEach(function(row){
+    var menu = row.closest('.clone-menu');
+    var slot = menuSlot(menu); if (!slot || typeof current !== 'number') return;
+    var lbl = row.querySelector('.lbl'); if (!lbl) return;
+    var e = entry3(current, slot);
+    var want = SLOTNAME[slot] + ' button: ' + (e && e.on ? 'On' : 'Off');
+    if (lbl.textContent !== want) lbl.textContent = want;
+  });
+  document.querySelectorAll('.clone-panel .clone-row[data-act="r2-toggle"] .lbl').forEach(function(lbl){
+    if (lbl.textContent !== 'Buttons on this page') lbl.textContent = 'Buttons on this page';
+  });
+}
+new MutationObserver(relabel).observe(document.body, { childList:true, subtree:true });
+/* ---------- the button: the book's official construction ---------- */
+function buildButton(e, slot){
+  var a = document.createElement('a');
+  a.className = 'clone-board-btn obtn13 r3-smart-btn';
+  a.href = e.url; a.setAttribute('data-btn-label', e.label || ''); a.setAttribute('data-btn-url', e.url);
+  a.setAttribute('data-r3slot', slot);
+  var orb = document.createElement('span'); orb.className = 'obtn-orb';
+  orb.style.width = '34px'; orb.style.height = '34px';
+  var f = document.createElement('span'); f.className = 'obtn-flow'; orb.appendChild(f);
+  var c = document.createElement('span'); c.className = 'obtn-centre';
+  c.style.fontSize = '18px'; c.textContent = 'N'; orb.appendChild(c);
+  a.appendChild(orb);
+  var lb = document.createElement('span'); lb.className = 'obtn-label'; lb.textContent = e.label || DEF_LABEL;
+  a.appendChild(lb);
+  a.setAttribute('data-centre','N');
+  return a;
+}
+window.addEventListener('click', function(e){
+  var a = e.target && e.target.closest ? e.target.closest('a.r3-smart-btn') : null;
+  if (!a) return;
+  var slot = a.getAttribute('data-r3slot');
+  var ent = (typeof current === 'number' && slot) ? entry3(current, slot) : null;
+  if (ent){ ent.clicks = (ent.clicks || 0) + 1; setEntry3(current, slot, ent); }
+  e.stopPropagation();
+  if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+}, true);
+/* ---------- the render pass: seat each board's own button ---------- */
+function applyR3(){
+  var slide = document.getElementById('screen-slide');
+  if (!slide || !slide.classList.contains('active')) return;
+  tagTools();
+  slide.querySelectorAll('.r3-btn-wrap').forEach(function(n){ n.remove(); });
+  if (typeof current !== 'number') return;
+  SLOTS.forEach(function(slot){
+    var e = entry3(current, slot);
+    if (!e || !e.on || !e.url) return;
+    var host = slide.querySelector(HOSTSEL[slot]); if (!host) return;
+    var wrap = document.createElement('div'); wrap.className = 'r3-btn-wrap';
+    wrap.appendChild(buildButton(e, slot));
+    var pc = host.querySelector('.pc-block');
+    if (pc && pc.parentNode){ pc.parentNode.insertBefore(wrap, pc.nextSibling); return; }
+    var layer = host.querySelector('.ib-layer'); if (!layer) return;
+    var isMedia = layer.classList.contains('ib-img') || layer.classList.contains('ib-vid') ||
+      !!layer.querySelector('.ib-img-el, video, iframe');
+    if (isMedia){ layer.appendChild(wrap); return; }
+    wrap.classList.add('r3-inflow');
+    var body = layer.querySelector('.ib-layer-body') || layer;
+    var end = body.querySelector('.ib-n');
+    if (end && end.parentNode === body) body.insertBefore(wrap, end.nextSibling);
+    else body.appendChild(wrap);
+  });
+}
+if (typeof window.renderSlide === 'function' && !window.renderSlide.__r3furniture){
+  var _rs3 = window.renderSlide;
+  var w3 = function(){ _rs3(); applyR3(); };
+  w3.__r3furniture = true;
+  window.renderSlide = w3;
+  renderSlide = w3;
+}
+[400, 1100, 2200].forEach(function(d){ setTimeout(applyR3, d); });
+window.__boardFurniture3 = { apply: applyR3, entry: entry3, openSlot: openSlotPopup, openChooser: openChooser };
+})();
+</script>
+
+
+<style id="book-slimbar-css">
+/* BOOK SLIM BAR — the Wisdom Ladder BOOK player's transport. Shawn's
+   correction, 2026-12-14 ~17:27 MST: the Play/Pause-only simplification
+   was always THIS player's order — "so that it fits right" in its
+   board — never PowerCast's; PowerCast keeps its own full control set
+   (restored on its own line). On the book deck ONE control stands:
+   Play, which becomes Pause. The 15-second and 30-second skips and
+   the Previous and Next buttons come OFF. The seek strip and the time
+   readouts stand exactly as the player-fit cure left them; the rings
+   stand as playerfit-r12 left them (204px, centred, wholly inside the
+   board). Scoped exactly where the fit cure is scoped — the chapter
+   screens' deck seats (#screen-slide .pc-seat). Chapter flow is the
+   book's own navigation (chapter heads, Forward/Back), untouched. */
+#screen-slide .pc-seat .deck-ctl .pc-prev,
+#screen-slide .pc-seat .deck-ctl .pc-back,
+#screen-slide .pc-seat .deck-ctl .pc-fwd,
+#screen-slide .pc-seat .deck-ctl .pc-next{display:none!important}
+#screen-slide .pc-seat .deck-ctl{flex-wrap:nowrap}
+</style>
+
 </body>
 </html>
