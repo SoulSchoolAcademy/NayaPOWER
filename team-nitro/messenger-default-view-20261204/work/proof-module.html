@@ -18441,11 +18441,25 @@ settle28();
    and mouse-reachable; and a plain save that has proven its
    read-back clears the module draft it just filed, so the saved
    words cannot resurrect as a draft on reload. See
-   VERDICT-GRAFT-V3.md. */
+   VERDICT-GRAFT-V3.md.
+   V4 (2026-12-14) hardens the dress itself, after v3's closing
+   drive failed the menu point a second time (the cap never
+   visibly bound in the real page, though v3's arithmetic against
+   the module's code-derived geometry is correct — see
+   VERDICT-GRAFT-V4.md for the proof and the exhausted candidate
+   list). The v4 fit trusts no inferred input: it measures the
+   menu RENDERED (a seam measuring class lifts the hidden menu
+   for one synchronous pass), finds the clipping ancestor from
+   the COMPUTED cascade rather than a class guess, verifies the
+   post-condition on the element itself in a closed loop — and
+   re-fits on the menu's own unhide transition, the one moment
+   that certainly precedes the citizen seeing the menu, so no
+   stale measurement can survive to the open. See
+   VERDICT-GRAFT-V4.md. */
 (function () {
   'use strict';
   if (window.__ntfNoteDoors) return;
-  var REPORT = { version: 'ntf-20261214-m3', stage: 'boot', doors: [], error: '', swaps: 0, budgetTripped: false };
+  var REPORT = { version: 'ntf-20261214-m4', stage: 'boot', doors: [], error: '', swaps: 0, budgetTripped: false };
 
   /* ── the shared store contracts — the CAP seam's REST shape, the
      page's own Supabase config (window.NayaLiveFeedConfig, set by the
@@ -18861,7 +18875,12 @@ settle28();
        while the doors stand (dressNoteMenu — a seam class, the
        seam's one style rule, a height cap measured against the
        clipping board), and a read-back-proven plain save clears
-       the module draft it just filed (clearFiledDraft). ── */
+       the module draft it just filed (clearFiledDraft).
+     · V4 replaces the open-loop cap with a closed-loop fit:
+       measured rendered, clipper taken from the computed cascade,
+       post-condition verified on the element, and a re-fit on
+       the menu's own unhide transition (fitNoteMenu/watchMenu).
+       The draft clear is unchanged. ── */
   var swapLog = [];
   var budgetTripped = false;
   var mo = null;
@@ -18906,29 +18925,65 @@ settle28();
     disarmObserver();
     REPORT.stage = 'fallback-event-driven';
   }
-  /* ── DEFECT 1 (v3) — THE NOTE MENU MUST STAND INSIDE THE BOARD.
-     The module's menu opens upward (its own CSS, module line
-     12196: position absolute, bottom calc(100% + 8px) over the
-     Save wrap) with no height cap, and the composer board clips
-     at its own edge — the block is .gboard-rboard.lc-block
-     (addBlock, module line 3011) and .btnset .gboard-rboard
-     carries overflow:hidden (module line ~81); .lc-main clips
-     above it (line 1937). The module's own two-item menu fits
-     that climb; the seam's five doors do not — the closing drive
-     (2026-12-14 18:49 MST) found "Save note" and "Save to a
-     project" painted above the board's top edge, present in the
-     DOM and keyboard-reachable, refused to the mouse as covered.
-     The v3 answer rides ONLY while the doors stand: the menu
-     wears the seam's class, the seam's one style rule gives the
-     menu its own vertical scroll, and every sync measures the
-     climb that actually exists — from the Save wrap's top to the
-     nearest clipping board's top — and caps the menu's height
-     to it, so the menu's box never crosses the board's edge and
-     every door is reachable (the rest by the menu's own scroll).
-     Restoring the module's menu removes the class and the cap
-     together: the DM face's menu renders exactly as the module
-     built it, untouched by any seam style. ── */
+  /* ── DEFECT 1 (v3, hardened v4) — THE NOTE MENU MUST STAND
+     INSIDE THE BOARD. The module's menu opens upward (its own
+     CSS, module line 12196: position absolute, bottom
+     calc(100% + 8px) over the Save wrap) with no height cap,
+     and the composer board clips at its own edge — the block
+     is .gboard-rboard.lc-block (addBlock, module line 3011),
+     .btnset .gboard-rboard carries overflow:hidden (module
+     line 81), and .lc-composer scrolls above it (max-height
+     36dvh, overflow-y:auto, module lines 14803/1903). The
+     module's own two-item menu (~92px) fits the climb from the
+     Save wrap to the block's top (~133px by the module's own
+     CSS); the seam's five doors (~245px) do not — the closing
+     drives (2026-12-14 18:49 and 19:08 MST) found "Save note"
+     and "Save to a project" painted above the panel's top
+     edge, present in the DOM and keyboard-reachable, refused
+     to the mouse, and the menu scrolling not at all.
+     V3's answer was an open-loop cap: measure the climb once
+     per sync (Save wrap top − clipping board top − 10) and set
+     max-height to it. Its arithmetic against the module's
+     code-derived geometry is CORRECT (VERDICT-GRAFT-V4.md
+     shows the numbers: climb ≈133, cap ≈123, two doors plus
+     the menu's own scroll) — yet the cap never visibly bound
+     in the driven page, twice. Every link in v3's chain was
+     traced in the module's code and holds (one menu, created
+     once by dmBox; the class-closest walk does land on the
+     block; nothing strips the menu's style; the capture sync
+     does precede wireDmSave) — so the failure lives in a
+     runtime input that static reading cannot isolate, and v4
+     is built to trust NONE of the inferred inputs:
+     · the menu's natural height is MEASURED RENDERED — a seam
+       measuring class (specificity (0,3,0), above the module's
+       .f20-savemenu[hidden] rule at (0,2,0)) lifts the hidden
+       menu display:block + visibility:hidden for one
+       synchronous pass inside the handler, so no paint ever
+       shows it and every rect is of the real element;
+     · the clipping ancestor is found from the COMPUTED
+       cascade — the first ancestor whose computed overflow
+       actually clips — never from a class-name guess;
+     · the post-condition (the menu's own top stands at or
+       below the clipper's top + 2px) is VERIFIED on the
+       element after the cap is set, and corrected in a
+       bounded loop — the cap is not trusted until the menu
+       itself proves it stands inside;
+     · and the fit RE-RUNS on the menu's own unhide
+       transition (a narrow MutationObserver on the menu's
+       hidden attribute only), the one moment that certainly
+       precedes the citizen seeing the menu — a measurement
+       taken at dress time, however it went stale (the block's
+       own content moves: seatCrown/clearCrown grow and shrink
+       the block above the Save row, module lines 3007/3010),
+       cannot survive to the open.
+     The dress rides ONLY while the doors stand; restoring the
+     module's menu removes the classes and the cap together:
+     the DM face's menu renders exactly as the module built
+     it, untouched by any seam style. Where measurement is
+     unavailable (no computed-style engine), the fit falls
+     back to v3's arithmetic unchanged. ── */
   var NTF_MENU_CLASS = 'ntf-menu';
+  var NTF_MEASURE_CLASS = 'ntf-measuring';
   var menuStyleDone = false;
   function ensureMenuStyle() {
     if (menuStyleDone) return;
@@ -18936,32 +18991,129 @@ settle28();
     try {
       var st = document.createElement('style');
       st.id = 'ntf-menu-css-20261214';
-      st.textContent = '.f20-savemenu.' + NTF_MENU_CLASS + '{overflow-y:auto;}';
+      st.textContent = '.f20-savemenu.' + NTF_MENU_CLASS + '{overflow-y:auto;}'
+        + '.f20-savemenu.' + NTF_MENU_CLASS + '.' + NTF_MEASURE_CLASS + '{display:block !important;visibility:hidden;}';
       var host = document.head || document.body || document.documentElement;
       if (host) host.appendChild(st);
     } catch (e) {}
   }
-  function fitNoteMenu(menu) {
+  function fitNoteMenuFallback(menu) {
+    /* v3's arithmetic, kept whole for hosts with no computed-
+       style engine: the climb from the Save wrap's top to the
+       class-matched board's top, minus the module's own 8px
+       climb and 2px of air, floored at two doors */
     try {
       var wrap = menu.closest ? (menu.closest('.f20-savewrap') || menu.parentElement) : menu.parentElement;
       var board = menu.closest ? menu.closest('.gboard-rboard, .gboard-note, .lc-main') : null;
       if (!wrap || typeof wrap.getBoundingClientRect !== 'function') return;
       var limit = 0;
       if (board && typeof board.getBoundingClientRect === 'function') limit = board.getBoundingClientRect().top;
-      var avail = wrap.getBoundingClientRect().top - limit - 10; /* the module's own 8px climb + 2px of air */
-      if (avail < 96) avail = 96; /* never less than two doors standing + the scroll's promise */
+      var avail = wrap.getBoundingClientRect().top - limit - 10;
+      if (avail < 96) avail = 96;
       var px = avail + 'px';
       if (menu.style.maxHeight !== px) menu.style.maxHeight = px;
     } catch (e) {}
   }
-  function dressNoteMenu(menu) {
+  function clipperFor(menu) {
+    /* the TRUE clipping ancestor, from the computed cascade:
+       the first ancestor whose computed overflow clips */
+    var n = menu.parentElement;
+    while (n && n !== document.body && n !== document.documentElement) {
+      var oy = '';
+      try { var cs = window.getComputedStyle(n); oy = (cs && (cs.overflowY || cs.overflow)) || ''; } catch (e) {}
+      if (oy === 'hidden' || oy === 'clip' || oy === 'auto' || oy === 'scroll') return n;
+      n = n.parentElement;
+    }
+    return null;
+  }
+  var fitCache = { menu: null, wrap: null, clipper: null, cap: '' };
+  function fitNoteMenu(menu, fresh) {
+    var canMeasure = false;
+    try { canMeasure = !!(window.getComputedStyle && typeof menu.getBoundingClientRect === 'function'); } catch (e) {}
+    if (!canMeasure) { fitNoteMenuFallback(menu); return; }
+    try {
+      var wrap = menu.closest ? (menu.closest('.f20-savewrap') || menu.parentElement) : menu.parentElement;
+      if (!wrap) { fitNoteMenuFallback(menu); return; }
+      if (!fresh && fitCache.menu === menu && fitCache.wrap === wrap && fitCache.cap) {
+        /* observer-driven dress on unchanged geometry: re-apply
+           the verified cap, never re-measure (no reflow storm
+           inside the module's settle churn) */
+        if (menu.style.maxHeight !== fitCache.cap) menu.style.maxHeight = fitCache.cap;
+        return;
+      }
+      menu.classList.add(NTF_MEASURE_CLASS);
+      menu.style.maxHeight = '';
+      void menu.offsetHeight; /* forced reflow — the reads below are of the rendered, uncapped menu */
+      var natural = 0;
+      try { natural = menu.getBoundingClientRect().height || menu.scrollHeight || 0; } catch (e) {}
+      var wrapTop = wrap.getBoundingClientRect().top;
+      var clipper = clipperFor(menu);
+      var limit = clipper ? clipper.getBoundingClientRect().top : 0;
+      var avail = wrapTop - limit - 10; /* the module's own 8px climb + 2px of air */
+      var cap = natural > 0 ? Math.min(natural, avail) : avail;
+      if (cap < 96) cap = 96; /* never less than two doors standing + the scroll's promise */
+      menu.style.maxHeight = Math.round(cap) + 'px';
+      /* closed loop: the cap is not trusted until the menu's own
+         top stands inside the clipper — verify on the element
+         and correct, bounded */
+      for (var i = 0; i < 3; i++) {
+        void menu.offsetHeight;
+        var mt = menu.getBoundingClientRect().top;
+        if (mt >= limit + 2) break;
+        cap -= (limit + 2 - mt);
+        if (cap < 46) { cap = 46; menu.style.maxHeight = '46px'; break; }
+        menu.style.maxHeight = Math.round(cap) + 'px';
+      }
+      menu.classList.remove(NTF_MEASURE_CLASS);
+      fitCache = { menu: menu, wrap: wrap, clipper: clipper, cap: menu.style.maxHeight };
+    } catch (e) {
+      try { menu.classList.remove(NTF_MEASURE_CLASS); } catch (e2) {}
+      fitNoteMenuFallback(menu);
+    }
+  }
+  /* ── FIT ON UNHIDE — the guarantee that survives staleness.
+     wireDmSave (module line 12585) toggles the menu's hidden
+     attribute; that flip is the last event before the citizen
+     can see the menu. A narrow observer on that ONE attribute
+     of that ONE element re-fits, fresh, in the microtask that
+     follows the click — before the paint. It fits only while
+     the seam's doors stand (the menu wears the seam class);
+     the DM face's menu is never touched. Attribute-filtered
+     to 'hidden', it cannot loop on the fit's own class/style
+     writes, and it never writes innerHTML, so the swap budget
+     and the hostile-DOM bound are untouched. ── */
+  var hideWatch = null;
+  var hideWatchedFor = null;
+  function watchMenu(menu) {
+    if (!menu || hideWatchedFor === menu) return;
+    hideWatchedFor = menu;
+    if (hideWatch) { try { hideWatch.disconnect(); } catch (e) {} hideWatch = null; }
+    if (typeof MutationObserver === 'undefined') return;
+    try {
+      hideWatch = new MutationObserver(function (records) {
+        try {
+          for (var i = 0; i < records.length; i++) {
+            if (records[i].attributeName === 'hidden' && !menu.hidden
+              && menu.classList && menu.classList.contains(NTF_MENU_CLASS)) {
+              fitNoteMenu(menu, true);
+            }
+          }
+        } catch (e) {}
+      });
+      hideWatch.observe(menu, { attributes: true, attributeFilter: ['hidden'] });
+    } catch (e) {}
+  }
+  function dressNoteMenu(menu, fresh) {
     ensureMenuStyle();
     if (menu.classList && !menu.classList.contains(NTF_MENU_CLASS)) menu.classList.add(NTF_MENU_CLASS);
-    fitNoteMenu(menu);
+    fitNoteMenu(menu, fresh === true);
+    watchMenu(menu);
   }
   function undressNoteMenu(menu) {
     if (menu.classList && menu.classList.contains(NTF_MENU_CLASS)) menu.classList.remove(NTF_MENU_CLASS);
+    if (menu.classList && menu.classList.contains(NTF_MEASURE_CLASS)) menu.classList.remove(NTF_MEASURE_CLASS);
     if (menu.style && menu.style.maxHeight) menu.style.maxHeight = '';
+    if (fitCache.menu === menu) fitCache = { menu: null, wrap: null, clipper: null, cap: '' };
   }
 
   /* ── DEFECT 2 (v3) — A FILED NOTE MUST NOT RESURRECT AS A DRAFT.
@@ -19010,7 +19162,7 @@ settle28();
         REPORT.swaps += 1;
         writeMenu(menu, NOTE_MENU);
       }
-      dressNoteMenu(menu);
+      dressNoteMenu(menu, !viaObserver);
     } else {
       if (origMenu === null && menu.innerHTML !== NOTE_MENU) origMenu = menu.innerHTML;
       if (origMenu !== null && menu.innerHTML === NOTE_MENU) {
@@ -19069,7 +19221,7 @@ settle28();
     mo = new MutationObserver(function () { try { syncMenu(true); } catch (e) {} });
     armObserver();
     syncMenu(false);
-    if (!budgetTripped) REPORT.stage = 'armed-m3';
+    if (!budgetTripped) REPORT.stage = 'armed-m4';
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', arm);
   else arm();
