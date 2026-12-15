@@ -333,6 +333,101 @@
   if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
   else start();
 })();
+/* === SEATFIX-2 - THE EARLY SEAT GUARD (appended to the tk-seam
+   block - the first script in this document) ===
+   The live walk of 2026-12-15 proved the seat race is worse than
+   seatfix's bounded retry assumed: the seating seam sits at the
+   END of this 7.6 MB document and starts on DOMContentLoaded,
+   and under a real citizen's data weight the Hub kernel's feed
+   renders can hold the main thread so long that the seam's first
+   tick lands a minute or more in - the whole walk the surface
+   stood as the Hub feed, because nothing earlier ever seated it.
+   This guard starts HERE, in the first script the document runs:
+   it polls (250 ms, at most 80 ticks, ~20 s) for the graft app
+   (.lc-app) and the kernel's seat (.room-outlet .main-show) and
+   performs the seam's own seat surgery the moment both stand -
+   keepers kept, the rest held, the app moved in, the arrival
+   face stood BY CLASS (no synthetic click - a click here was
+   half the ejection mechanism), the surface's title set. Until
+   the seat lands, the board seat is held invisible (the rh2-hold
+   class below) so the first face a citizen ever SEES on this
+   door is the door's own - never the Hub feed wearing its name.
+   The hold always lifts: on seating, or at the 20 s bound,
+   whichever comes first. The guard honours the seam's own hash
+   law (a hand-typed Hub view route at boot stands the app down;
+   the kernel's own boot hashes seat). When the seam's own tick
+   later runs it finds the app already in the host and simply
+   confirms it. */
+(function () {
+  if (window.__rh2Guard) return;
+  var G = window.__rh2Guard = { seated: false, ticks: 0, held: 0, face: null, heldKids: [] };
+  var hn = '';
+  try { hn = String(location.hostname || ''); } catch (e) {}
+  var isMail = !/^messenger\./.test(hn);
+  var FACE = isMail ? 'mail' : 'dm';
+  var OTHER = isMail ? 'dm' : 'mail';
+  var TITLE = isMail ? 'Smart Mail \u2014 NayaNET' : 'Smart Messenger \u2014 NayaNET';
+  G.face = FACE;
+  var bootHash = (function () {
+    try {
+      var nav = performance.getEntriesByType('navigation')[0];
+      var u = (nav && nav.name) || location.href;
+      var i = u.indexOf('#');
+      return i >= 0 ? u.slice(i) : '';
+    } catch (e) { return location.hash || ''; }
+  })();
+  try {
+    document.documentElement.classList.add('rh2-hold');
+    var st = document.createElement('style');
+    st.id = 'rh2-hold-style';
+    st.textContent = '.rh2-hold .main-show{visibility:hidden!important}';
+    (document.head || document.documentElement).appendChild(st);
+  } catch (e) {}
+  function isKeeper(el) {
+    if (!el) return true;
+    var c = el.className;
+    c = ' ' + (c && c.baseVal !== undefined ? c.baseVal : String(c || '')) + ' ';
+    return c.indexOf(' hero ') >= 0 || c.indexOf(' searchWrap ') >= 0 || c.indexOf(' lens-tabs ') >= 0 || c.indexOf(' lens-quick ') >= 0 || c.indexOf(' smart-tabs ') >= 0;
+  }
+  var frag = document.createDocumentFragment();
+  function trySeat() {
+    if (bootHash.indexOf('#/hub/') === 0 && bootHash !== '#/hub/mail') return false;
+    if (!document.body) return false;
+    var app = document.querySelector('.lc-app');
+    if (!app) return false;
+    var host = document.querySelector('.room-outlet .main-show') || document.querySelector('.shell .main-show') || document.querySelector('.room-outlet');
+    if (!host) return false;
+    if (app.parentElement !== host) {
+      var kids = Array.prototype.slice.call(host.children);
+      for (var i = 0; i < kids.length; i++) {
+        if (kids[i] !== app && !isKeeper(kids[i])) { G.heldKids.push(kids[i]); frag.appendChild(kids[i]); G.held++; }
+      }
+      host.id = 'rh-seat';
+      host.appendChild(app);
+    } else if (host.id !== 'rh-seat') { host.id = 'rh-seat'; }
+    document.body.classList.add(isMail ? 'rh-mail' : 'rh-msg');
+    var fo = document.getElementById('face-' + OTHER);
+    if (fo) fo.classList.remove('on');
+    var fm = document.getElementById('face-' + FACE);
+    if (fm) fm.classList.add('on');
+    if (document.title !== TITLE) document.title = TITLE;
+    return app.parentElement === host;
+  }
+  var iv = setInterval(function () {
+    G.ticks++;
+    var done = false;
+    try { done = trySeat(); } catch (e) { G.error = String(e).slice(0, 120); }
+    if (done) {
+      G.seated = true;
+      try { document.documentElement.classList.remove('rh2-hold'); } catch (e) {}
+      clearInterval(iv);
+    } else if (G.ticks >= 80) {
+      try { document.documentElement.classList.remove('rh2-hold'); } catch (e) {}
+      clearInterval(iv);
+    }
+  }, 250);
+})();
+
 
 </script><!-- TK-SEAM-END -->
 <script id="hub-boot-kernel">
@@ -7798,6 +7893,12 @@ window.NayaLiveFeedConfig = { url: 'https://dahisasgpfvziswqvmvm.supabase.co', k
          '#/hub/feed'-only test meant the fetch's re-point never
          re-rendered. Returns true only when a re-render fired. */
       var _h = location.hash || '';
+      /* SEATFIX-2: on the mail/messenger doors this nudge has no
+         meaning - the doors' feed freshness is the graft engine's
+         own cycle, and the call only ever re-pointed the door's
+         boot hash at the Hub feed's (and, through the sink's old
+         hop, off the surface entirely). The doors stand down. */
+      if (/^(mail|messenger)\./.test(location.hostname || '')) return false;
       if (window.NayaRouter && (_h === '#/hub' || _h === '#/hub/feed' || _h === '#/hub/feed-personal' || _h === '#/hub/feed-activity')) { window.NayaRouter.navigate('/hub/feed'); return true; }
       return false;
     } catch(e){}
@@ -59385,7 +59486,11 @@ window.uhChooseYouTube = window.uhChooseYouTube || function () {
   if (window.uhCloseFeedChooser) window.uhCloseFeedChooser();
   if (window.uhSetView) window.uhSetView('youtube');
   if (window.NayaRouter && window.NayaRouter.navigate) window.NayaRouter.navigate('/hub/feed');
-  else window.location.href = 'https://nayanet.app/hub#/hub/feed';
+  else if (window.__l7SinkNav) window.__l7SinkNav('/hub/feed');
+  /* SEATFIX-2: the old else wrote the Hub URL directly - a hop
+     that bypassed the guard entirely whenever navigate was not
+     yet installed. It now routes through the sink like every
+     other call, and the sink holds it on this surface. */
 };
 /* ── SEATFIX 2026-12-15 · CURE #5 — BOOT AS ITSELF ──
    This sink is the transplant's one off-origin choke point: every
@@ -59422,10 +59527,20 @@ window.__l7SinkNav = function (path) {
     try { if (window.NayaRouter && typeof window.NayaRouter.render === 'function') window.NayaRouter.render(); } catch (e) {}
     return;
   }
-  if (G) G.hops.push(String(path || ''));
-  var dest = 'https://nayanet.app/hub';
-  if (path) dest += '#' + path;
-  window.location.href = dest;
+  /* SEATFIX-2 - THE HOP IS RETIRED (the captain's ruling on the
+     live walk, 2026-12-15): on these doors the lens, the chooser
+     and every other navigate caller are the surface's OWN
+     controls (MASTER-DIRECTIVE S.2 - the URL is a trigger only;
+     buttons are triggers, the board morphs in place). A navigate
+     call here never leaves the surface, gestured or not: it is
+     recorded (hops keeps the would-have-hopped calls, so the
+     count a walk reads is the count of ejections PREVENTED) and
+     answered with the surface's own in-page render, exactly like
+     a machine call. The timed ejection and the lens-tap ejection
+     were this one hop; both die here. */
+  if (G) { G.hops.push(String(path || '')); G.absorbed.push(String(path || '')); }
+  try { if (window.NayaRouter && typeof window.NayaRouter.render === 'function') window.NayaRouter.render(); } catch (e) {}
+  return;
 };
 if (window.NayaRouter && typeof window.NayaRouter.navigate !== 'function') {
   window.NayaRouter.navigate = window.__l7SinkNav;
@@ -61355,25 +61470,35 @@ body.rh-mail #rh-seat {
     window.__rehostMail.seatAttempts++;
     tick();
     if (window.__rehostMail.seated) {
-      if (seatRetryIv) { clearInterval(seatRetryIv); seatRetryIv = null; }
       window.__rehostMail.seatRetryDone = true;
       return;
     }
-    if (!seatRetryIv && window.__rehostMail.seatAttempts < 20) {
-      seatRetryIv = setInterval(function () {
-        if (window.__rehostMail.seated || window.__rehostMail.seatAttempts >= 20) {
-          clearInterval(seatRetryIv); seatRetryIv = null;
-          window.__rehostMail.seatRetryDone = true;
-          return;
-        }
-        window.__rehostMail.seatAttempts++;
-        tick();
-        if (window.__rehostMail.seated) {
-          clearInterval(seatRetryIv); seatRetryIv = null;
-          window.__rehostMail.seatRetryDone = true;
-        }
-      }, 250);
-    }
+    if (seatRetryIv) return;
+    /* SEATFIX-2 (the walk, 2026-12-15): the 20-attempt burst alone
+       lost the race - under real data weight this seam can execute
+       a minute or more into the page's life, and its
+       DOMContentLoaded start lands later still, so the burst
+       expired before the kernel's host ever stood. After the
+       burst the watch slows to one tick a second and runs
+       BOUNDED to 135 attempts total (~2 min), stopping the
+       moment the seat lands. The early seat guard (tk-seam
+       block) usually seats long before this matters; this watch
+       is the seam's own guarantee when it does not. */
+    var slowTicks = 0;
+    seatRetryIv = setInterval(function () {
+      if (window.__rehostMail.seated || window.__rehostMail.seatAttempts >= 135) {
+        clearInterval(seatRetryIv); seatRetryIv = null;
+        window.__rehostMail.seatRetryDone = true;
+        return;
+      }
+      if (window.__rehostMail.seatAttempts >= 20) { slowTicks++; if (slowTicks % 4 !== 0) return; }
+      window.__rehostMail.seatAttempts++;
+      tick();
+      if (window.__rehostMail.seated) {
+        clearInterval(seatRetryIv); seatRetryIv = null;
+        window.__rehostMail.seatRetryDone = true;
+      }
+    }, 250);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootTick);
   else bootTick();
