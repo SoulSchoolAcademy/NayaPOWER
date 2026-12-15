@@ -18373,3 +18373,596 @@ setInterval(settle28, 700);
 settle28();
 })();
 </script>
+<!-- NTF GRAFT (2026-12-14) — the note composer’s four save doors (B-4 cure), grafted into the proof-module copy the Hub’s Create a Note route serves: the same note-doors seam that stands live on mail.nayanet.app and messenger.nayanet.app, byte-identical. Appended at EOF — this file’s own accretion pattern (its two </body> closings stand mid-file). See VERDICT-GRAFT.md in mail-messenger-rescue-20261214. -->
+<script id="ntf-note-doors-20261214">
+/* ════════════════════════════════════════════════════════════════════
+   NTF — THE NOTE COMPOSER'S FOUR SAVE DOORS (B-4 cure, 2026-12-14)
+   Seats in the note face of the living-conversation board (the graft
+   app both mail.nayanet.app and messenger.nayanet.app carry).
+
+   THE DIAGNOSIS this seam cures (traced end to end in the base):
+   the composer's Save ▾ menu is the FIX20 seam's DM-draft menu —
+   "Save as text" runs dmSaveText → clicks #btn-save-fix5 → dmSave(),
+   which writes the words ONLY to the DM draft store
+   (localStorage 'lc-draft-v1') and flashes "Saved ✓". It never touches
+   the graft store the Manual Notes list reads: the IIFE's
+   store.notes, persisted to localStorage 'lc-store-v1' by its save()
+   and rendered by renderStores() → rb('note-list', store.notes,
+   'No Manual Notes yet.', …). A draft is not a filed note, so the
+   list stood empty forever (feature test Leg 2, FAIL of record).
+   The one mechanism in the graft that FILES a note is doSend()'s
+   note branch (store.notes.unshift + save() + renderStores()) — the
+   branch its own Send button runs when the note face stands.
+
+   THE FOUR DOORS (Shawn's note-saving definition of record):
+   · Save note (plain) — runs the graft's own note-filing mechanism
+     (a click on the real #btn-send while the note face stands), then
+     reads the note back out of 'lc-store-v1' before it says "Saved".
+   · Save to a project — files the note (same mechanism), publishes
+     the citizen note row in the file's own contract (the ADD-doors
+     seam's citizen-your-note row: IB-NOTE-<alias>-<ts>, source
+     'citizen-your-note', POST /hub_smart_notes), then links it into
+     the chosen project through the ONE mechanism the Create-a-
+     Project line proved: POST /object_links {a_kind:'project',
+     b_kind:'note'} + GET read-back before any success is spoken.
+   · Save to a list — files the note, publishes the row, then files
+     a canonical reference into the Smart List store of record
+     (localStorage 'naya.smartlist', the entry shape the Hub's own
+     save action writes: {id, kind:'save', title, topics, category,
+     savedAt}), read back before success is spoken. The chooser's
+     categories are the citizen's own filed categories, the file's
+     own CANON vocabulary (smartCategoryOptions), or a name of their
+     own — all written through the same one store.
+   · Share — publishes the row (a shared note needs its link to
+     resolve), then shares through the surface's own pattern:
+     navigator.share first; without a share sheet, the file's own
+     share dialog (the #naya-share-dialog construction, cloned) with
+     the note's own link.
+   "Save as voice note" keeps FIX20's own item and handler, untouched.
+   Outside the note face the menu is restored byte-for-byte — the DM
+   face's behaviour does not change by one letter.
+   ════════════════════════════════════════════════════════════════════ */
+/* ── MODULE VARIANT (v2, 2026-12-14) ─────────────────────────────
+   This file is the surfaces' seam with ONE region replaced: the
+   menu-sync tail (from "var origMenu = null;" down). Everything
+   above that line — the diagnosis, the four doors, every store
+   contract — is byte-identical to ntf-seam.js. The tail differs
+   because the v1 graft (this seam verbatim) crashed the closing
+   drive's renderer in the proof module: the module's settle stack
+   re-runs the menu's owner on every mutation in the document, so
+   an unbounded whole-body observer answering divergence with an
+   innerHTML write is a feedback loop there. The v2 tail is
+   event-driven first, with a bounded, self-disconnecting observer
+   as backstop and a hard swap budget. See VERDICT-GRAFT-V2.md. */
+(function () {
+  'use strict';
+  if (window.__ntfNoteDoors) return;
+  var REPORT = { version: 'ntf-20261214-m2', stage: 'boot', doors: [], error: '', swaps: 0, budgetTripped: false };
+
+  /* ── the shared store contracts — the CAP seam's REST shape, the
+     page's own Supabase config (window.NayaLiveFeedConfig, set by the
+     page itself; the fallback literal is the CAP seam's own) ── */
+  var CFG = window.NayaLiveFeedConfig || { url: 'https://dahisasgpfvziswqvmvm.supabase.co', key: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRhaGlzYXNncGZ2emlzd3F2bXZtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc2MjM3ODgsImV4cCI6MjEwMzE5OTc4OH0.zX2r3T23sKebUMBdNg-4Noxos8JFOHaK2rRwqAVXU_s' };
+  var SB = (CFG.url || CFG.supabaseUrl || CFG.SUPABASE_URL || 'https://dahisasgpfvziswqvmvm').replace(/\/$/, '') + '/rest/v1';
+  var KEY = CFG.key || CFG.anonKey || CFG.anon_key || '';
+
+  function alias() {
+    var a = '';
+    try { a = (window.__nayaAlias || localStorage.getItem('nayanet_smart_alias') || '').trim().toLowerCase(); } catch (e) {}
+    if (!a && window.PAGE_ALIAS) a = String(window.PAGE_ALIAS).trim().toLowerCase();
+    return a;
+  }
+  function hh(extra) { var h = { 'apikey': KEY, 'Authorization': 'Bearer ' + KEY }; if (extra) for (var k in extra) h[k] = extra[k]; return h; }
+  function fetchT(url, opts) {
+    opts = opts || {};
+    if (typeof AbortController !== 'undefined') {
+      var ac = new AbortController(); opts.signal = ac.signal;
+      setTimeout(function () { try { ac.abort(); } catch (e) {} }, 45000);
+    }
+    return fetch(url, opts);
+  }
+  function req(method, path, body) {
+    var opts = { headers: hh(body ? { 'Content-Type': 'application/json', 'Prefer': 'return=representation' } : null), cache: 'no-store', method: method };
+    if (body) opts.body = JSON.stringify(body);
+    return fetchT(SB + path, opts).then(function (r) {
+      if (!r.ok) throw new Error(method + ' ' + path + ' → ' + r.status);
+      return r.status === 204 ? [] : r.json();
+    });
+  }
+  function get(p) { return req('GET', p); }
+  function post(p, b) { return req('POST', p, b); }
+  function esc(s) { return String(s == null ? '' : s); }
+
+  /* ── the composer, read the graft's own way (composerBlocks /
+     composerText read #blocks textareas, trimmed, non-empty) ── */
+  function composerBlocks() {
+    return Array.prototype.map.call(document.querySelectorAll('#blocks textarea'), function (t) { return t.value.trim(); }).filter(Boolean);
+  }
+  function composerText() { return composerBlocks().join('\n'); }
+  function firstSentence(t) { var c = String(t || '').replace(/\s+/g, ' ').trim(); var m = c.match(/^[^.!?]+[.!?]/); return (m ? m[0] : c.slice(0, 140)).trim(); }
+  function noteTitle(text) { return firstSentence(String(text || '').split('\n')[0]) || 'Untitled note'; }
+
+  /* the status line — #dict-status, the element dmFlash itself uses,
+     with dmFlash's own show/hide behaviour */
+  function flash(msg) {
+    var ds = document.getElementById('dict-status');
+    if (ds) { ds.style.display = ''; ds.textContent = msg; setTimeout(function () { ds.style.display = 'none'; }, 2600); }
+  }
+
+  /* ── PLAIN SAVE — the graft's own note-filing mechanism: while the
+     note face stands, #btn-send runs doSend()'s note branch
+     (store.notes.unshift → save() → 'lc-store-v1' → renderStores()).
+     One mechanism, no second path. Read-back: the note must stand at
+     the head of the reader's own store before "Saved" is spoken. ── */
+  function plainSave() {
+    var send = document.getElementById('btn-send');
+    if (!send) return false;
+    send.click();
+    return true;
+  }
+  function plainReadBack(text) {
+    try {
+      var st = JSON.parse(localStorage.getItem('lc-store-v1') || '{}');
+      return !!(st.notes && st.notes.length && st.notes[0].text === text);
+    } catch (e) { return false; }
+  }
+
+  /* ── the citizen note row — the ADD-doors seam's own contract,
+     verbatim in shape (IB-NOTE-<alias>-<ts36>, source
+     'citizen-your-note'); this row is the note's standing identity
+     the project line's "Link a note" seat reads back ── */
+  function buildNoteRow(text, a) {
+    var marker = { v: 1, kind: 'note', personal: true, world: null, image: '', video: '', embed: '', blocks: [{ label: 'In a Nutshell', body: text }] };
+    return {
+      ib_id: 'IB-NOTE-' + a + '-' + Date.now().toString(36), title: noteTitle(text),
+      nutshell: text.slice(0, 600), human_note: text,
+      machine_note: JSON.stringify(marker), source: 'citizen-your-note', author: a,
+      note_created: new Date().toISOString()
+    };
+  }
+  var published = { sig: '', ibId: '', title: '' };
+  function publishNote(text) {
+    var a = alias();
+    if (!a) return Promise.reject(new Error('no-alias'));
+    if (published.ibId && published.sig === text) return Promise.resolve(published);
+    var row = buildNoteRow(text, a);
+    return post('/hub_smart_notes', row).then(function (rows) {
+      var r = (rows && rows[0]) || row;
+      published = { sig: text, ibId: r.ib_id || row.ib_id, title: r.title || row.title };
+      return published;
+    });
+  }
+
+  /* ── PROJECTS — the CAP seam's own queries and the ONE link
+     mechanism (POST /object_links + GET read-back) ── */
+  function listProjects() {
+    var a = alias();
+    return get('/projects?owner_alias=eq.' + encodeURIComponent(a) + '&select=id,name,motto,created_at&order=created_at.desc')
+      .then(function (rows) { return (rows || []).filter(function (r) { return r.motto !== 'A world'; }); });
+  }
+  function linkToProject(project, pub) {
+    var a = alias();
+    return post('/object_links', { owner_alias: a, a_kind: 'project', a_id: project.id, b_kind: 'note', b_id: pub.ibId, b_label: pub.title })
+      .then(function () {
+        return get('/object_links?a_kind=eq.project&a_id=eq.' + encodeURIComponent(project.id) + '&b_kind=eq.note&b_id=eq.' + encodeURIComponent(pub.ibId) + '&select=id,b_label,created_at');
+      })
+      .then(function (rows) {
+        if (!rows || !rows.length) throw new Error('link read-back failed');
+        return rows[0];
+      });
+  }
+
+  /* ── LISTS — the Smart List store of record ('naya.smartlist');
+     the entry shape is the Hub's own save-action sync shape ── */
+  var SMARTLIST_KEY = 'naya.smartlist';
+  var CANON = ['Start Here', 'The Intelligence', 'Your Tools', 'Smart Connect', 'The Ecosystem'];
+  function smartlistRead() { try { return JSON.parse(localStorage.getItem(SMARTLIST_KEY) || '{}'); } catch (e) { return {}; } }
+  function listCategories() {
+    var sl = smartlistRead(); var seen = [];
+    (sl.saved || []).forEach(function (e) { if (e && e.category && seen.indexOf(e.category) < 0) seen.push(e.category); });
+    CANON.forEach(function (c) { if (seen.indexOf(c) < 0) seen.push(c); });
+    return seen;
+  }
+  function fileToList(pub, category) {
+    var sl = smartlistRead(); if (!sl.saved) sl.saved = [];
+    var found = null;
+    sl.saved.forEach(function (e) { if (e && e.id === pub.ibId && e.kind === 'save') found = e; });
+    if (found) found.category = category || null;
+    else sl.saved.push({ id: pub.ibId, kind: 'save', title: pub.title, topics: [], category: category || null, savedAt: Date.now() });
+    try { localStorage.setItem(SMARTLIST_KEY, JSON.stringify(sl)); } catch (e) { throw new Error('list store write failed'); }
+    var back = smartlistRead();
+    var rb = (back.saved || []).filter(function (e) { return e && e.id === pub.ibId && e.kind === 'save'; })[0];
+    if (!rb) throw new Error('list read-back failed');
+    return rb;
+  }
+
+  /* ── SHARE — the surface's own pattern: navigator.share first;
+     without a sheet, the file's own share dialog construction
+     (#naya-share-dialog, cloned) carrying the note's own link ── */
+  function shareUrlFor(pub) { return location.origin + location.pathname + '#/smart-notes/' + String(pub.ibId || '').toLowerCase(); }
+  function openShareDialog(shareUrl, title) {
+    var old = document.getElementById('naya-share-dialog'); if (old) old.remove();
+    function el(tag, cls) { var e = document.createElement(tag); if (cls) e.className = cls; return e; }
+    var overlay = el('div', 'naya-share-overlay');
+    overlay.id = 'naya-share-dialog';
+    overlay.setAttribute('role', 'dialog'); overlay.setAttribute('aria-modal', 'true'); overlay.setAttribute('aria-label', 'Share this intelligence');
+    overlay.style.cssText = 'position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.72);padding:20px;';
+    var box = el('div', 'naya-share-box');
+    box.style.cssText = 'width:min(520px,94vw);background:#0b0d12;border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:22px;color:#fff;box-shadow:0 28px 64px rgba(0,0,0,.6);';
+    var head = el('div', 'naya-share-head');
+    head.textContent = 'Share this intelligence';
+    head.style.cssText = 'font-size:17px;font-weight:700;margin-bottom:6px;';
+    var sub = el('div', 'naya-share-sub');
+    sub.textContent = title || 'NayaNET Intelligence';
+    sub.style.cssText = 'font-size:17px;color:#fff;margin-bottom:14px;';
+    var field = document.createElement('input');
+    field.type = 'text'; field.readOnly = true; field.value = shareUrl;
+    field.setAttribute('aria-label', 'Share link');
+    field.style.cssText = 'width:100%;box-sizing:border-box;background:#050607;border:1px solid rgba(255,255,255,.22);border-radius:10px;color:#fff;font-size:17px;padding:10px 12px;margin-bottom:14px;';
+    field.addEventListener('click', function () { try { field.select(); } catch (e) {} });
+    var row = el('div', 'naya-share-row');
+    row.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;';
+    function onKey(ev) { if (ev.key === 'Escape') { ev.stopPropagation(); close(); } }
+    function close() { overlay.remove(); document.removeEventListener('keydown', onKey, true); }
+    document.addEventListener('keydown', onKey, true);
+    overlay.addEventListener('click', function (ev) { if (ev.target === overlay) close(); });
+    function mkBtn(label, color) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.textContent = label;
+      b.className = 'naya-dialog-btn';
+      b.style.setProperty('--glow', color);
+      return b;
+    }
+    function copyLink() {
+      function done(ok) {
+        if (ok) { flash('Link copied — paste it anywhere.'); close(); }
+        else { sub.textContent = 'Select the link above and copy it by hand — it is right there.'; try { field.select(); field.focus(); } catch (e) {} }
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(shareUrl).then(function () { done(true); }, function () {
+          var ok = false; try { field.select(); ok = document.execCommand('copy'); } catch (e) {}
+          done(ok);
+        });
+      } else {
+        var ok2 = false; try { field.select(); ok2 = document.execCommand('copy'); } catch (e) {}
+        done(ok2);
+      }
+    }
+    var sysBtn = mkBtn('Share…', '#8e24aa');
+    sysBtn.addEventListener('click', function () {
+      if (navigator.share) {
+        navigator.share({ title: title || 'NayaNET Intelligence', text: (title || 'NayaNET Intelligence') + ' — NayaNET Intelligent Hub', url: shareUrl })
+          .then(function () { close(); })
+          .catch(function (err) { if (err && err.name === 'AbortError') return; });
+        return;
+      }
+      copyLink();
+    });
+    var copyBtn = mkBtn('Copy link', '#0f52ba');
+    copyBtn.addEventListener('click', copyLink);
+    var openBtn = mkBtn('Open link', '#07925f');
+    openBtn.addEventListener('click', function () { window.open(shareUrl, '_blank', 'noopener'); });
+    var closeBtn = mkBtn('Close', '#d4a017');
+    closeBtn.addEventListener('click', close);
+    row.appendChild(sysBtn); row.appendChild(copyBtn); row.appendChild(openBtn); row.appendChild(closeBtn);
+    box.appendChild(head); box.appendChild(sub); box.appendChild(field); box.appendChild(row);
+    overlay.appendChild(box);
+    document.body.appendChild(overlay);
+    try { field.select(); field.focus(); } catch (e) {}
+  }
+  function shareNote(pub, text) {
+    var url = shareUrlFor(pub);
+    if (navigator.share) {
+      return navigator.share({ title: pub.title, text: text, url: url })
+        .then(function () { return 'sheet'; })
+        .catch(function (err) {
+          if (err && err.name === 'AbortError') return 'sheet';
+          openShareDialog(url, pub.title);
+          return 'dialog';
+        });
+    }
+    openShareDialog(url, pub.title);
+    return Promise.resolve('dialog');
+  }
+
+  /* ── the chooser panel — the file's own .tab-menu pattern (the
+     category picker's construction: head item, .mi items, placed
+     near the anchor, dismissed by outside click / Escape) ── */
+  var panel = null;
+  function closePanel() { if (panel) panel.style.display = 'none'; }
+  function panelHead(text) {
+    var head = document.createElement('div');
+    head.className = 'mi'; head.textContent = text;
+    head.style.cssText = 'cursor:default;font-size:17px;letter-spacing:.08em';
+    panel.appendChild(head);
+  }
+  function panelItem(label, fn) {
+    var mi = document.createElement('div');
+    mi.className = 'mi'; mi.textContent = label; mi.setAttribute('role', 'menuitem');
+    mi.addEventListener('click', fn);
+    panel.appendChild(mi);
+    return mi;
+  }
+  function panelStatus(msg) {
+    var s = document.createElement('div');
+    s.className = 'mi'; s.textContent = msg;
+    s.style.cssText = 'cursor:default;font-size:17px';
+    panel.appendChild(s);
+    return s;
+  }
+  function openPanel(anchor, headText) {
+    if (!panel) {
+      panel = document.createElement('div');
+      panel.className = 'tab-menu'; panel.setAttribute('role', 'menu'); panel.id = 'ntf-panel';
+      document.body.appendChild(panel);
+      document.addEventListener('click', function (e) { if (panel.style.display !== 'none' && !panel.contains(e.target)) closePanel(); }, true);
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closePanel(); });
+    }
+    panel.innerHTML = '';
+    panelHead(headText);
+    panel.style.display = 'block';
+    if (anchor && anchor.getBoundingClientRect) {
+      var r = anchor.getBoundingClientRect();
+      var W = panel.offsetWidth || 280, H = panel.offsetHeight || 160;
+      panel.style.left = Math.min(window.innerWidth - W - 8, Math.max(8, r.left)) + 'px';
+      panel.style.top = Math.min(window.innerHeight - H - 8, r.bottom + 6) + 'px';
+    }
+    return panel;
+  }
+
+  /* ── THE DOORS ── */
+  function doorPlain() {
+    var text = composerText();
+    if (!text) { flash('Write your note first.'); return; }
+    if (!plainSave()) { flash('That did not save — the composer is not standing.'); REPORT.error = 'no-send-button'; return; }
+    if (plainReadBack(text)) { flash('Saved ✓ — your note stands in Manual Notes.'); REPORT.doors.push('plain:readback-proven'); }
+    else { flash('That did not save — try again.'); REPORT.error = 'plain read-back failed'; }
+  }
+  function doorProject(anchor) {
+    var text = composerText();
+    if (!text) { flash('Write your note first.'); return; }
+    if (!alias()) { flash('Sign in first — your projects file under your name.'); return; }
+    openPanel(anchor, 'SAVE TO A PROJECT');
+    var st = panelStatus('Loading your projects…');
+    listProjects().then(function (projects) {
+      panel.innerHTML = '';
+      panelHead('SAVE TO A PROJECT');
+      if (!projects.length) { panelStatus('You have no projects yet — make one from the + menu, then save your note to it.'); return; }
+      projects.forEach(function (p) {
+        panelItem(esc(p.name), function () {
+          panel.innerHTML = '';
+          panelHead('SAVE TO A PROJECT');
+          var st2 = panelStatus('Saving…');
+          plainSave();
+          publishNote(text).then(function (pub) { return linkToProject(p, pub); })
+            .then(function () {
+              closePanel();
+              flash('Saved ✓ — your note stands in ' + esc(p.name) + ' and in Manual Notes.');
+              REPORT.doors.push('project:' + p.id);
+            })
+            .catch(function (e) {
+              REPORT.error = String((e && e.message) || e).slice(0, 160);
+              st2.textContent = 'The project save did not land — your note is safe in Manual Notes. Try again.';
+            });
+        });
+      });
+    }).catch(function (e) {
+      REPORT.error = String((e && e.message) || e).slice(0, 160);
+      st.textContent = 'Your projects did not load — try again.';
+    });
+  }
+  function doorList(anchor) {
+    var text = composerText();
+    if (!text) { flash('Write your note first.'); return; }
+    if (!alias()) { flash('Sign in first — your lists file under your name.'); return; }
+    openPanel(anchor, 'SAVE TO A LIST');
+    function choose(cat) {
+      panel.innerHTML = '';
+      panelHead('SAVE TO A LIST');
+      var st = panelStatus('Saving…');
+      plainSave();
+      publishNote(text).then(function (pub) {
+        var entry = fileToList(pub, cat);
+        closePanel();
+        flash('Saved ✓ — filed in Smart Lists under "' + esc(entry.category || 'Smart List') + '", and standing in Manual Notes.');
+        REPORT.doors.push('list:' + (entry.category || ''));
+      }).catch(function (e) {
+        REPORT.error = String((e && e.message) || e).slice(0, 160);
+        st.textContent = 'The list save did not land — your note is safe in Manual Notes. Try again.';
+      });
+    }
+    listCategories().forEach(function (c) { panelItem(c, function () { choose(c); }); });
+    var wrap = document.createElement('div');
+    wrap.className = 'mi'; wrap.style.cssText = 'cursor:default';
+    var inp = document.createElement('input');
+    inp.type = 'text'; inp.placeholder = 'New list name…'; inp.setAttribute('aria-label', 'New list name');
+    inp.style.cssText = 'width:100%;box-sizing:border-box;font-size:17px;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#fff';
+    var go = document.createElement('button');
+    go.type = 'button'; go.textContent = 'Save to this list';
+    go.style.cssText = 'margin-top:8px;font-size:17px;padding:9px 20px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;cursor:pointer';
+    go.addEventListener('click', function () { var v = inp.value.trim(); if (!v) { inp.focus(); return; } choose(v); });
+    wrap.appendChild(inp); wrap.appendChild(go);
+    panel.appendChild(wrap);
+  }
+  function doorShare() {
+    var text = composerText();
+    if (!text) { flash('Write your note first.'); return; }
+    if (!alias()) { flash('Sign in first — a shared note files under your name.'); return; }
+    publishNote(text).then(function (pub) { return shareNote(pub, text); })
+      .then(function (how) {
+        if (how === 'dialog') flash('Your share link stands — copy it or send it on.');
+        REPORT.doors.push('share:' + how);
+      })
+      .catch(function (e) {
+        REPORT.error = String((e && e.message) || e).slice(0, 160);
+        flash('The share did not land — try again.');
+      });
+  }
+
+  /* ── the menu: FIX20's glyphs, verbatim; the voice item is FIX20's
+     own, byte-for-byte, and keeps FIX20's own handler ── */
+  function orb(color, svg) {
+    return '<span class="f20-orb" style="--oc:' + color + ';--ocg:' + color + '8c" aria-hidden="true"><i></i>' + svg + '</span>';
+  }
+  var G_CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/></svg>';
+  var G_MIC = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>';
+  var G_FOLDER = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5h4l2 2.5h7A2.5 2.5 0 0 1 21 10v7.5a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/></svg>';
+  var G_BOARDS = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3.5" width="16" height="4.6" rx="1.6"/><rect x="4" y="9.7" width="16" height="4.6" rx="1.6"/><rect x="4" y="15.9" width="16" height="4.6" rx="1.6"/></svg>';
+  var G_SHARE = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="M8.3 10.7l6.9-3.9M8.3 13.3l6.9 3.9"/></svg>';
+  var NOTE_MENU =
+    '<button type="button" data-ntf="plain">' + orb('#8e24aa', G_CHECK) + 'Save note</button>'
+    + '<button type="button" data-ntf="project">' + orb('#0f52ba', G_FOLDER) + 'Save to a project</button>'
+    + '<button type="button" data-ntf="list">' + orb('#07925f', G_BOARDS) + 'Save to a list</button>'
+    + '<button type="button" data-ntf="share">' + orb('#d4a017', G_SHARE) + 'Share</button>'
+    + '<button type="button" data-f20save="voice">' + orb('#6d28d9', G_MIC) + 'Save as voice note</button>';
+  var origMenu = null;
+
+  /* ── THE MENU SYNC — MODULE VARIANT (v2 hardening).
+     The surfaces' tail observed document.body (childList + subtree
+     + class attributes) and wrote menu.innerHTML on any divergence.
+     In this document that cannot settle: settle20 (module lines
+     12874–12885) re-runs dmBox() — the save menu's owner — on EVERY
+     childList mutation in the document and every 600 ms, inside a
+     stack of whole-document settle observers (module lines 12120,
+     13539, 13994, 18372). Every seam write is a mutation that
+     re-fires the stack; any base re-render that recreates the
+     wrapped save cluster (the send act rebuilds #blocks wholesale —
+     module line 14830's own comment; doSend, module line 3344)
+     hands the seam a fresh original menu to swap again; and the
+     class-attribute watching fired syncMenu on this document's
+     constant class churn (f20-emptied, lc-has-mic, lc-mail-folded…)
+     for no benefit. No bound existed anywhere in that loop.
+     THE V2 SHAPE:
+     · Event-driven first — the swaps that matter happen at the
+       moment of use, in capture, before the module's own handlers:
+       a tap on a .lc-mode face button syncs for the DESTINATION
+       face (its data-mode, read before setMode toggles a class);
+       a tap on the Save button (.f19b-dm-save) syncs for the face
+       that stands, before wireDmSave unhides the menu; hashchange
+       and the boot arm sync once each.
+     · A bounded backstop observer — childList only, on the smallest
+       subtree that holds the menu (the .f20-savewrap, re-resolved
+       at every arm) — disconnected BEFORE any write it could feed
+       on and re-armed after, so the seam never triggers itself.
+     · A swap budget: more than 12 observer-driven swaps in a
+       rolling 2 s window disconnects the observer PERMANENTLY;
+       the seam continues event-driven alone and REPORT.stage says
+       so. Event-driven swaps are never budgeted — a citizen's own
+       taps are their own bound. ── */
+  var swapLog = [];
+  var budgetTripped = false;
+  var mo = null;
+
+  function disarmObserver() { if (mo) { try { mo.disconnect(); } catch (e) {} } }
+  function observeTargetFor() {
+    var menu = document.querySelector('.f20-savemenu');
+    if (menu) {
+      var wrap = menu.closest ? menu.closest('.f20-savewrap') : null;
+      if (wrap) return wrap;
+      if (menu.parentElement) return menu.parentElement;
+    }
+    return document.body;
+  }
+  function armObserver() {
+    if (budgetTripped || !mo) return;
+    var t = observeTargetFor();
+    if (!t) return;
+    disarmObserver();
+    try { mo.observe(t, { childList: true, subtree: true }); } catch (e) {}
+  }
+  function writeMenu(menu, html) {
+    /* every write passes through here: the backstop observer is
+       disconnected before the write and re-armed after, so the
+       seam can never feed on its own mutation */
+    disarmObserver();
+    try { menu.innerHTML = html; } catch (e) {}
+    armObserver();
+  }
+  function swapAllowed(viaObserver) {
+    if (!viaObserver) return true;
+    var now = Date.now();
+    swapLog = swapLog.filter(function (t) { return now - t < 2000; });
+    if (swapLog.length >= 12) { tripBudget(); return false; }
+    swapLog.push(now);
+    return true;
+  }
+  function tripBudget() {
+    if (budgetTripped) return;
+    budgetTripped = true;
+    REPORT.budgetTripped = true;
+    disarmObserver();
+    REPORT.stage = 'fallback-event-driven';
+  }
+  function syncMenuCore(noteOn, viaObserver) {
+    var menu = document.querySelector('.f20-savemenu');
+    if (!menu) return;
+    if (noteOn) {
+      if (menu.innerHTML !== NOTE_MENU) {
+        if (origMenu === null) origMenu = menu.innerHTML; /* captured before the first swap — even when the page boots onto the note face */
+        if (!swapAllowed(viaObserver)) return;
+        REPORT.swaps += 1;
+        writeMenu(menu, NOTE_MENU);
+      }
+    } else {
+      if (origMenu === null && menu.innerHTML !== NOTE_MENU) origMenu = menu.innerHTML;
+      if (origMenu !== null && menu.innerHTML === NOTE_MENU) {
+        if (!swapAllowed(viaObserver)) return;
+        REPORT.swaps += 1;
+        writeMenu(menu, origMenu);
+      }
+    }
+  }
+  function syncMenu(viaObserver) {
+    var fn = document.getElementById('face-note');
+    syncMenuCore(!!(fn && fn.classList.contains('on')), viaObserver === true);
+  }
+
+  /* the doors' taps are owned here, in capture — FIX20's menu handler
+     never sees them; its own items (voice) pass through untouched */
+  document.addEventListener('click', function (e) {
+    var t = e.target && e.target.closest ? e.target.closest('[data-ntf]') : null;
+    if (!t) return;
+    e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+    var menu = t.closest('.f20-savemenu'); if (menu) menu.hidden = true;
+    var anchor = t.closest('.f20-savewrap') || t;
+    var kind = t.getAttribute('data-ntf');
+    if (kind === 'plain') doorPlain();
+    else if (kind === 'project') doorProject(anchor);
+    else if (kind === 'list') doorList(anchor);
+    else if (kind === 'share') doorShare();
+  }, true);
+
+  /* the moment-of-use sync, in capture, ahead of the module's own
+     handlers: a face button carries its destination in data-mode
+     (read before setMode toggles a single class); the Save button
+     syncs for the face that stands, before wireDmSave unhides
+     the menu it is about to show */
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var modeBtn = t.closest('.lc-mode');
+    if (modeBtn) { syncMenuCore(modeBtn.getAttribute('data-mode') === 'note', false); return; }
+    if (t.closest('.f19b-dm-save')) syncMenu(false);
+  }, true);
+  window.addEventListener('hashchange', function () { syncMenu(false); });
+
+  function arm() {
+    mo = new MutationObserver(function () { try { syncMenu(true); } catch (e) {} });
+    armObserver();
+    syncMenu(false);
+    if (!budgetTripped) REPORT.stage = 'armed-m2';
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', arm);
+  else arm();
+
+  window.__ntfNoteDoors = {
+    version: 'ntf-20261214', report: REPORT,
+    alias: alias, composerText: composerText, buildNoteRow: buildNoteRow,
+    publishNote: publishNote, listProjects: listProjects, linkToProject: linkToProject,
+    listCategories: listCategories, fileToList: fileToList, shareUrlFor: shareUrlFor,
+    plainReadBack: plainReadBack
+  };
+})();
+
+
+</script>
