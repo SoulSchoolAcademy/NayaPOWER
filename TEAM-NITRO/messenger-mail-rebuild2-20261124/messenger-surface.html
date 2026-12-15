@@ -5917,7 +5917,7 @@ function mwRenderCover(){
 }
 function wire(){
   var on = function(id, fn){ var e=$(id); if(e && !e.dataset.uhWired){ e.dataset.uhWired='1'; e.addEventListener('click', fn); } };
-  on('msgbtn', function(){ window.uhOpenRoom('mail'); });
+  on('msgbtn', function(){ /* BOARDPASS cure 1: Message stands the board's own DM face in the feed — the ft/mode chain the qbs page-button row already uses — never the room overlay's iframed page. */ var t=document.getElementById('ft-dm'); if(t) t.click(); var m=document.querySelector('.lc-mode[data-mode="dm"]'); if(m) m.click(); });
   on('aboutbtn', function(){ uhOverlay('About — Naya', '<h3>Naya</h3><p>Together we grow</p><p>This is the Hub, your one home: the cover and menu above, the feed below. Naya Academy, AI Masterclass, Four Pillars, and Mastery Club are featured on the cover.</p>'); });
   on('phIntroInfo', function(){ uhOverlay('About — Naya', '<h3>Naya</h3><p>Together we grow</p><p>This is the Hub, your one home: the cover and menu above, the feed below. Naya Academy, AI Masterclass, Four Pillars, and Mastery Club are featured on the cover.</p>'); }); /* R20: the About Me cover pill had no handler — it now opens the same About overlay as the menu About button. */
   // R5 (checker FAIL 1): test getAttribute('src') — f.src is the IDL property and resolves "" to the page URL, so the old !f.src guard never fired and the dialog stayed black. /sean 404s (curl-verified; only the calendar root serves the app), so the dialog loads the live calendar root.
@@ -36834,6 +36834,7 @@ if(!store.received){ store.received=[{from:'wrena',cat:'Personal',blocks:['The n
 if(!store.scheduled){ store.scheduled=[]; }
 if(!store.lastChat){ store.lastChat={}; }
 if(!store.pings){ store.pings=[]; }
+if(!store.dms){ store.dms={}; }
 var dest='dm', addr='wrena', feed='Personal', crown=false, crownSrc=null, crownKind='image', crownRatio='16:9', rimIdx=3;
 var addrName='Wrena', mcat='Personal', mailPost=false, mpAddr='wrena', mpLabel='Wrena', pendingPing=null, curMailCat='inbox', schedItem=null, sheetFor='post', partner='naya';
 
@@ -37057,30 +37058,42 @@ function blocksHTML(m){ return (m.blocks||[m.text]).map(function(b){ return '<p>
       +'</div></article>'; }
   function renderMailView(){ var el=document.getElementById('mail-list'); if(!el) return; var h='';
     if(curMailCat==='inbox'||curMailCat==='unread'){ var items=store.received.filter(function(m){ return curMailCat==='inbox' || !m.read; });
-      h = items.length? items.map(function(m){ var p=PEOPLE[m.from]||{alias:m.from}; return smartMailHTML(m, m.from, 'From '+esc(p.alias)+' · '+esc(m.cat||'Personal')+' mail · Friday, December 4', (m.read?'Read':'Unread — tap to mark read')+' · Friday, December 4', store.received.indexOf(m)); }).join('') : '<p class="lc-empty">'+(curMailCat==='unread'?'Nothing unread — you are caught up.':'Your inbox is empty.')+'</p>'; }
-    else if(curMailCat==='sent'){ h = store.mail.length? store.mail.map(function(m){ var p=PEOPLE[m.to]||{alias:m.toName||'Someone'}; return smartMailHTML(m, m.to, 'To '+esc(p.alias)+' · '+esc(m.cat||'Personal')+' mail · Friday, December 4', 'Delivered · Friday, December 4'); }).join('') : '<p class="lc-empty">No mail sent yet.</p>'; }
+      h = items.length? items.map(function(m){ var p=PEOPLE[m.from]||{alias:m.from}; return smartMailHTML(m, m.from, 'From '+esc(p.alias)+' · '+esc(m.cat||'Personal')+' mail · '+lcDayStamp(m.ts), (m.read?'Read':'Unread — tap to mark read')+' · '+lcDayStamp(m.ts), store.received.indexOf(m)); }).join('') : '<p class="lc-empty">'+(curMailCat==='unread'?'Nothing unread — you are caught up.':'Your inbox is empty.')+'</p>'; }
+    else if(curMailCat==='sent'){ h = store.mail.length? store.mail.map(function(m){ var p=PEOPLE[m.to]||{alias:m.toName||'Someone'}; return smartMailHTML(m, m.to, 'To '+esc(p.alias)+' · '+esc(m.cat||'Personal')+' mail · '+lcDayStamp(m.ts), 'Delivered · '+lcDayStamp(m.ts)); }).join('') : '<p class="lc-empty">No mail sent yet.</p>'; }
     else if(curMailCat==='scheduled'){ h = store.scheduled.length? store.scheduled.map(function(m, i){ return '<div class="lc-readback"><h3>'+(m.kind==='post'?'Post':'Mail')+' · scheduled</h3>'+blocksHTML(m)+'<p class="meta">'+(m.kind==='mail'?('To '+(m.toName||'—')+' · '):'')+'Waiting for you to send it</p><button type="button" class="lc-pill" data-sendnow="'+i+'" style="--pc:#d4a017;--pcg:rgba(212,160,23,.45)">Send now</button></div>'; }).join('') : '<p class="lc-empty">Nothing scheduled — write something, tap the clock in the box, and it waits here.</p>'; }
     else if(curMailCat==='drafts'){ var bs=composerBlocks(); h = bs.length? '<div class="lc-readback"><h3>Draft · in the composer now</h3>'+bs.map(function(b){ return '<p>'+jewelize(b)+'</p>'; }).join('')+'<p class="meta">'+bs.length+(bs.length===1?' block':' blocks')+' · unsent</p><button type="button" class="lc-pill" data-gowrite="1" style="--pc:#c2410c;--pcg:rgba(194,65,12,.45)">Back to writing</button></div>' : '<p class="lc-empty">No draft — what you write in the composer waits here until you send it.</p>'; }
     el.innerHTML=h; wireOrbs(el); wireCards(el); }
+/* BOARDPASS cure 6 — a card's date is the item's OWN day, stamped
+   at render from its ts (records written before ts stamps existed
+   carry none and stamp the day they stand — never a frozen date
+   baked into the render code). */
+function lcDayStamp(ts){ var D=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']; var M=['January','February','March','April','May','June','July','August','September','October','November','December']; var d=new Date(ts||Date.now()); return D[d.getDay()]+', '+M[d.getMonth()]+' '+d.getDate(); }
 function renderStores(){
   rb('post-list', store.posts, 'No posts yet.', function(m, i){ return smartPostHTML(m, i); });
   if(window.__lcSeatRealPostRows) window.__lcSeatRealPostRows(store.posts);
   var pl=document.getElementById('post-list'); wireOrbs(pl); wireCards(pl);
   var pintro=document.querySelector('#face-post .lc-empty'); if(pintro) pintro.style.display = store.posts.length? 'none' : '';
-  rb('note-list', store.notes, 'No Manual Notes yet.', function(m){ return '<div class="lc-readback"><h3>Manual Note · filed under '+m.cat+'</h3>'+((m.img||m.vid)? mediaHTML(m.vid?'video':'image', m.vid||m.img, m.ratio||'16:9') : '')+blocksHTML(m)+'<p class="meta">On this device · Friday, December 4</p></div>'; });
+  rb('note-list', store.notes, 'No Manual Notes yet.', function(m){ return '<div class="lc-readback"><h3>Manual Note · filed under '+m.cat+'</h3>'+((m.img||m.vid)? mediaHTML(m.vid?'video':'image', m.vid||m.img, m.ratio||'16:9') : '')+blocksHTML(m)+'<p class="meta">On this device · '+lcDayStamp(m.ts)+'</p></div>'; });
   renderMailView(); renderRailCounts();
 }
 renderStores();
+/* ---- BOARDPASS cure 5 — the DM store renders back ----
+   Sent DM boards live in store.dms[partner] inside lc-store-v1 —
+   the same store doSend writes and save() persists. renderDmRows
+   re-seats the current partner's boards from that store, so what
+   stands before a reload stands after it: persistence is the
+   store's read-back, never the DOM's memory. */
+function renderDmRows(){ var conv=document.getElementById('conv'); if(!conv) return; conv.querySelectorAll('.lc-dmrow').forEach(function(r){ r.remove(); }); var list=(store.dms && store.dms[partner]) || []; list.slice().sort(function(a,b){ return (a.ts||0)-(b.ts||0); }).forEach(function(rec){ var row = rec.who==='me' ? msgGroup('mine','shawn',rec.blocks||[rec.text],true) : msgGroup('them',partner,rec.blocks||[rec.text],true); row.classList.add('lc-dmrow'); row.setAttribute('data-dmts', String(rec.ts||'')); conv.insertBefore(row, document.getElementById('typing')); wireOrbs(row); wireCards(row); }); }
 /* ---- send ---- */
 function doSend(){
   var blocks, text, img=null, vid=null, ratio='16:9', fromSched=false;
   if(schedItem){ blocks=schedItem.blocks; text=schedItem.text; img=schedItem.img||null; vid=schedItem.vid||null; ratio=schedItem.ratio||'16:9'; fromSched=true; }
   else { blocks=composerBlocks(); if(!blocks.length && !document.querySelector('#blocks .lc-sbblock')) return; text=blocks.join('\n'); img=(crown&&crownSrc&&crownKind==='image')?crownSrc:null; vid=(crown&&crownSrc&&crownKind==='video')?crownSrc:null; ratio=crownRatio; }
   var eff = fromSched? schedItem.kind : dest;
-  if(eff==='dm'){ store.lastChat=store.lastChat||{}; store.lastChat[partner]=Date.now(); var conv=document.getElementById('conv'); var row=lcMsgGroupMine(blocks); conv.insertBefore(row, document.getElementById('typing')); wireOrbs(row); wireCards(row); }
-  if(eff==='mail'){ store.mail.unshift({to:fromSched?schedItem.to:addr, toName:fromSched?schedItem.toName:addrName, cat:mcat, blocks:blocks, text:text, img:img, vid:vid, ratio:ratio}); }
+  if(eff==='dm'){ store.lastChat=store.lastChat||{}; store.lastChat[partner]=Date.now(); var dmRec={who:'me', blocks:blocks.slice(), text:text, ts:Date.now()}; (store.dms=store.dms||{})[partner]=(store.dms[partner]||[]); store.dms[partner].push(dmRec); save(); var dmBack=null; try{ dmBack=JSON.parse(localStorage.getItem('lc-store-v1')||'{}'); }catch(e){} var dmStands=!!(dmBack && dmBack.dms && (dmBack.dms[partner]||[]).some(function(r){ return r.ts===dmRec.ts && r.text===dmRec.text; })); if(dmStands){ var conv=document.getElementById('conv'); var row=lcMsgGroupMine(blocks); row.classList.add('lc-dmrow'); row.setAttribute('data-dmts', String(dmRec.ts)); conv.insertBefore(row, document.getElementById('typing')); wireOrbs(row); wireCards(row); } }
+  if(eff==='mail'){ store.mail.unshift({to:fromSched?schedItem.to:addr, toName:fromSched?schedItem.toName:addrName, cat:mcat, blocks:blocks, text:text, img:img, vid:vid, ratio:ratio, ts:Date.now()}); }
   if(eff==='post'){ store.posts.unshift({feed:feed, blocks:blocks, text:text, img:img, vid:vid, ratio:ratio, ts:Date.now(), rating:0, publicSmartPost:lcPublicFeed(feed), loved:false, liked:false, loveBase:0, likeBase:0, comments:[]}); if(mailPost && !fromSched && mpLabel) pendingPing={post:store.posts[0], label:mpLabel}; }
-  if(eff==='note'){ store.notes.unshift({blocks:blocks,text:text,cat:'Personal',img:img,vid:vid,ratio:ratio}); }
+  if(eff==='note'){ store.notes.unshift({blocks:blocks,text:text,cat:'Personal',img:img,vid:vid,ratio:ratio, ts:Date.now()}); }
   if(fromSched){ var si=store.scheduled.indexOf(schedItem); if(si>=0) store.scheduled.splice(si,1); schedItem=null; }
   save(); renderStores();
   if(pendingPing){ spPing(pendingPing.post, pendingPing.label); pendingPing=null; }
@@ -37088,7 +37101,7 @@ function doSend(){
   if(eff==='mail'){ setMode('mail'); setCat('sent'); } else if(eff==='post'){ setMode('post'); } else if(eff==='note'){ setMode('note'); }
   var sc=document.getElementById('scroll'); if(eff==='dm'){ sc.scrollTop=sc.scrollHeight; }
   if(eff==='dm'){ var ty=document.getElementById('typing'); ty.classList.add('on');
-    setTimeout(function(){ ty.classList.remove('on'); var conv2=document.getElementById('conv'); var r=msgGroup('them',partner,['Received — and it landed as a living board, exactly as you wrote it. That is the whole idea: one object, alive, wherever it goes.'],true); conv2.insertBefore(r, ty); wireOrbs(r); wireCards(r); sc.scrollTop=sc.scrollHeight; },1600); }
+    setTimeout(function(){ ty.classList.remove('on'); var rpText='Received — and it landed as a living board, exactly as you wrote it. That is the whole idea: one object, alive, wherever it goes.'; var rpRec={who:'them', blocks:[rpText], text:rpText, ts:Date.now()}; (store.dms=store.dms||{})[partner]=(store.dms[partner]||[]); store.dms[partner].push(rpRec); save(); var rpBack=null; try{ rpBack=JSON.parse(localStorage.getItem('lc-store-v1')||'{}'); }catch(e){} var rpStands=!!(rpBack && rpBack.dms && (rpBack.dms[partner]||[]).some(function(r){ return r.ts===rpRec.ts && r.text===rpRec.text; })); if(rpStands){ var conv2=document.getElementById('conv'); var r=msgGroup('them',partner,[rpText],true); r.classList.add('lc-dmrow'); r.setAttribute('data-dmts', String(rpRec.ts)); conv2.insertBefore(r, ty); wireOrbs(r); wireCards(r); sc.scrollTop=sc.scrollHeight; } },1600); }
 }
 sendBtn.addEventListener('click',function(){ if(dest==='post'||dest==='mail'){ openDestSheet(dest); } else { doSend(); } });
 /* ---- mode switch ---- */
@@ -37232,7 +37245,7 @@ function openCard(id){ var p=PEOPLE[id]; var el=document.getElementById('card-bo
   openPanel('panel-card'); wireOrbs(el);
   function renderNotes(){ var ns=pnotes(id); document.getElementById('pnote-list').innerHTML = ns.map(function(n){ return '<div class="lc-noteitem"><span class="d">'+n.day+'</span> — '+esc(n.text)+'</div>'; }).join(''); }
   renderNotes();
-  var sv=document.getElementById('pnote-save'); if(sv) sv.addEventListener('click',function(){ var t=document.getElementById('pnote-text').value.trim(); if(!t) return; var ns=pnotes(id); ns.unshift({day:'Friday, December 4',text:t}); try{ localStorage.setItem('lc-pnotes-'+id, JSON.stringify(ns)); }catch(e){} renderNotes(); });
+  var sv=document.getElementById('pnote-save'); if(sv) sv.addEventListener('click',function(){ var t=document.getElementById('pnote-text').value.trim(); if(!t) return; var ns=pnotes(id); ns.unshift({day:lcDayStamp(Date.now()),text:t}); try{ localStorage.setItem('lc-pnotes-'+id, JSON.stringify(ns)); }catch(e){} renderNotes(); });
   var cn=document.getElementById('card-connect'); if(cn) cn.addEventListener('click',function(){ p.connected=true; cn.outerHTML='<p style="font-size:17px;color:#07925f">Connected ✓</p>'; });
   el.querySelectorAll('[data-card-act]').forEach(function(b){ b.addEventListener('click',function(){ var act=b.getAttribute('data-card-act'); if(act==='audio'||act==='video'){ var cs=document.getElementById('card-call-status'); if(cs) cs.textContent = act==='audio' ? "Audio calls aren't here yet \u2014 they arrive with Smart Meet. Message them for now." : "Calls aren't here yet \u2014 they arrive with Smart Meet. Message them for now."; return; } openPanel(null); if(act==='dm'){ setMode('dm'); } if(act==='mail'){ addr=id; addrName=PEOPLE[id].alias; var ai=document.getElementById('addr-in'); if(ai) ai.value=PEOPLE[id].alias; setMode('mail'); } }); });
 }
@@ -37301,7 +37314,7 @@ function openConversation(id){ var p=PEOPLE[id]; if(!p) return; partner=id; stor
   conv.querySelectorAll('.lc-row').forEach(function(r){ r.remove(); });
   var greet = id==='naya' ? 'Good evening, Shawn. This room is alive now — every message a board of graphite and light, handed back and forth between us.' : p.alias+' is here. This room is yours — boards of graphite and light, handed back and forth.';
   var row=msgGroup('them', id, [greet], true); conv.insertBefore(row, document.getElementById('typing')); wireOrbs(row); wireCards(row);
-  openPanel(null); closeRail(); setMode('dm');
+  openPanel(null); closeRail(); setMode('dm'); renderDmRows();
   var sc2=document.getElementById('scroll'); sc2.scrollTop=sc2.scrollHeight;
 }
 wireCards(document);
@@ -37309,6 +37322,7 @@ wireCards(document);
    On the DM face, park the conversation at its newest board, clear of the composer. */
 var __fh=(location.hash||'').match(/face=(post|note|mail)/);
 if(__fh){ setMode(__fh[1]); } else { var __bl=document.getElementById('btn-later'); if(__bl) __bl.style.display='none'; var __sc=document.getElementById('scroll'); if(__sc) __sc.scrollTop=__sc.scrollHeight; }
+renderDmRows();
 /* ═══ EYE-FIX1 item 1 — THE ONE ADD SYSTEM ON EVERY LANDED MESSAGE BOX ═══
    Every .lc-msg board (DM boards, Smart Mail blocks, landed posts) carries
    the composer's own add row — the same markup (extracted verbatim from
@@ -57910,10 +57924,11 @@ aside.rail, header.top, #naya-notif-bar, #uhTop{
    stand-ins, the seconds dateline, the SMT chrome) · #smt-rail (the
    fake people bar; the module's own #panel-contacts is the people bar
    of record) · the stray "Naya" (.who) and its dayline · the visible
-   MESSENGER/MAIL toggle (.lc-switch — its two buttons AND the
-   module's .lc-mode buttons they work through are rescued into a
-   hidden hold first; they stay the module's own face-switch targets,
-   never rendered) · the SMT eco content inside #rp-rail-eco.
+   MESSENGER/MAIL toggle (.lc-switch — BOARDPASS cure 3 REVERSED
+   this removal 2026-12-15: the toggle STANDS at its seat in the
+   board, visible, part of what seating delivers; its buttons are
+   no longer rescued into the hold) · the SMT eco content inside
+   #rp-rail-eco.
    The SMT seam's REAL organs stay untouched: the official contact
    card, the preview conversation, the composer wiring.
 
@@ -58473,18 +58488,19 @@ aside.rail, header.top, #naya-notif-bar, #uhTop{
       hold.setAttribute('aria-hidden', 'true');
       document.body.appendChild(hold);
     }
-    ['btn-contacts', 'btn-notif', 'ft-mail', 'ft-dm'].forEach(function (id) {
+    ['btn-contacts', 'btn-notif'].forEach(function (id) {
       var b = document.getElementById(id);
       if (b && b.parentNode !== hold) hold.appendChild(b);
     });
+    /* BOARDPASS cure 3 — #ft-dm / #ft-mail are NOT rescued into the
+       hold: they are the board's face toggle and they stay in
+       .lc-switch, at their seat, in view. */
     /* The face buttons work through the module's mode buttons: an
        #ft-mail click clicks .lc-mode[data-mode="mail"], whose own
        wiring switches the face. The mode buttons live inside
-       .lc-switch — rescue them into the hold before it is removed,
-       or the faces can never switch. */
-    $$('.lc-mode').forEach(function (b) {
-      if (b.parentNode !== hold) hold.appendChild(b);
-    });
+       .lc-switch — which STANDS at its seat (BOARDPASS cure 3), so
+       the mode buttons stay in it, where the skeleton seats them.
+       They are not rescued into the hold. */
     var org = $('#rp-org'), fm = $('#face-mail'), f21 = $('#f21Bar');
     if (org && fm && org.parentNode !== fm) {
       if (f21 && f21.parentNode === fm) fm.insertBefore(org, f21);
@@ -58506,7 +58522,9 @@ aside.rail, header.top, #naya-notif-bar, #uhTop{
       if (n) n.remove();
     });
     var dl = $('.lc-dayline'); if (dl) dl.remove();
-    var sw = $('.lc-switch'); if (sw) sw.remove();
+    /* BOARDPASS cure 3: .lc-switch is NOT removed — it is the
+       board's face toggle, and it stands at its seat when the
+       board seats, visible without hunting. */
     var eco = $('#rp-rail-eco .smt-eco'); if (eco) eco.remove();
     /* The SMT eco builder re-injects its content on a 60s watch after
        boot; an observer on the rail takes the content back out the
@@ -61187,6 +61205,18 @@ body.rh-msg #rh-seat {
 
 #rh-seat { min-height: 60vh; }
 #rh-seat .lc-app { height: auto; max-height: none; margin: 0 auto; width: 100%; }
+/* BOARDPASS cure 2 — at the seat, the composer's foot clears the Hub's
+   bottom bar: the clearance rides on the bar's own published height
+   (--notif-h, set by NayaNotif.syncStack from the bar row's real
+   height) plus a breath of room. The FIX27 66px composer margin was
+   sized for the toggle alone, in the module's own bottom geometry;
+   under the Hub bar (~82-98px) it left the composer's action row
+   (Send / Add / Dictate / Save) under the bar at max scroll. At the
+   seat the margin retires to 12px and the app carries the clearance
+   on its own foot, so the row stands fully above the bar, phone
+   and desktop, tappable. */
+#rh-seat .lc-app { padding-bottom: calc(var(--notif-h, 98px) + 12px); }
+#rh-seat .lc-composer { margin-bottom: 12px !important; }
 
 </style>
 <script id="msg-seam-v2">
@@ -61504,6 +61534,46 @@ body.rh-msg #rh-seat {
         window.__msgClone.seatRetryDone = true;
       }
     }, 250);
+  }
+  /* ── BOARDPASS cure 4 — the bottom bar morphs THIS board ──
+     The Hub bar's MAIL seg sails to mail.nayanet.app and its
+     CONNECT seg to the Hub's connections route. On this surface,
+     while the board stands seated, both are morphs of the board
+     itself (the morph law: the feed morphs, nothing navigates):
+     MAIL stands the board's mail face in the middle — on the mail
+     surface that is mail only, in place, no reload; CONNECT opens
+     the board's own people list, and a person's tap stands their
+     DM board in the feed (the engine's openConversation). The bar
+     stays. The interception is capture-phase and seated-only:
+     while the board is not seated, the bar is the Hub's and its
+     taps pass through untouched. Every morph is recorded on the
+     report (barMorphs) so the walk can read what the bar did. */
+  window.__msgClone.barMorphs = [];
+  function bpShowFace(which) {
+    var tab = document.getElementById(which === 'dm' ? 'ft-dm' : 'ft-mail');
+    if (tab) tab.click();
+    var mode = document.querySelector('.lc-mode[data-mode="' + which + '"]');
+    if (mode) mode.click();
+    var f = document.getElementById('face-' + which);
+    if (f && !f.classList.contains('on')) {
+      ['dm', 'mail', 'post', 'note'].forEach(function (x) { var e2 = document.getElementById('face-' + x); if (e2) e2.classList.toggle('on', x === which); });
+      var td = document.getElementById('ft-dm'), tm = document.getElementById('ft-mail');
+      if (td) { td.classList.toggle('on', which === 'dm'); td.setAttribute('aria-pressed', which === 'dm' ? 'true' : 'false'); }
+      if (tm) { tm.classList.toggle('on', which === 'mail'); tm.setAttribute('aria-pressed', which === 'mail' ? 'true' : 'false'); }
+    }
+  }
+  if (!window.__bpBarBound) {
+    window.__bpBarBound = true;
+    document.addEventListener('click', function (e) {
+      var seg = (e.target && e.target.closest) ? e.target.closest('#naya-notif-bar [data-notif]') : null;
+      if (!seg) return;
+      var k = seg.getAttribute('data-notif');
+      if (k !== 'mail' && k !== 'plus-connect' && k !== 'plusR') return;
+      if (!window.__msgClone.seated) return;
+      e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+      if (k === 'mail') { bpShowFace('mail'); window.__msgClone.barMorphs.push('mail'); }
+      else { var bc = document.getElementById('btn-contacts'); if (bc) { bc.click(); window.__msgClone.barMorphs.push('connect'); } }
+    }, true);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootTick);
   else bootTick();
@@ -61994,6 +62064,19 @@ function closeInMiddle(){
   var feed = document.querySelector('.show-feed');
   if (feed && feed.style.display === 'none') feed.style.display = '';
 }
+function ntMsgFace(){
+  /* BOARDPASS cure 1 — the Message button stands the board's OWN DM
+     face in the feed. The morph law (BOARD-PASS-SPEC §1): the board
+     that shows in the feed IS this surface itself — nothing
+     navigates anywhere, and no second Messenger is iframed inside
+     the page. The verb is the document's own chain, the same one
+     the qbs page-button row's Message door already uses: the
+     facetoggle's DM button, then the engine's DM mode button. */
+  var t = document.getElementById('ft-dm'); if (t) t.click();
+  var m = document.querySelector('.lc-mode[data-mode="dm"]'); if (m) m.click();
+  var app = document.querySelector('.lc-app');
+  if (app && app.scrollIntoView) { try { app.scrollIntoView({ block: 'start' }); } catch (err) {} }
+}
 function openInMiddle(title, url, colour){
   closeInMiddle();
   var feed = document.querySelector('.show-feed') || document.querySelector('.main-show');
@@ -62047,16 +62130,17 @@ window.addEventListener('pointerdown', function(e){
   var host = guardHost(e);
   if (!host) return;
   if (host.id === 'msgbtn'){
-    /* the Message entry: first touch names it; the GO touch seats
-       Messenger in the middle — and the tap is fully owned here, so
-       neither the room overlay nor the full-tab route ever fires. */
+    /* the Message entry: first touch names it; the GO touch stands
+       the board's own DM face in the feed (BOARDPASS cure 1) — and
+       the tap is fully owned here, so neither the room overlay nor
+       the full-tab route ever fires. */
     if (namedBefore(host) || !coarse()){
       host.dataset.ntGo = String(Date.now());
       delete host.dataset.ntSwallow;
       forgetName(host);
       host.classList.remove('tip-on');
       e.preventDefault(); e.stopPropagation();
-      openInMiddle('Messenger Hub', NT_MSG_URL, '#245bff');
+      ntMsgFace();
     } else {
       nameIt(host);
       e.preventDefault(); e.stopPropagation();
@@ -62285,7 +62369,7 @@ function ntMainMenuBuild(){
     row.querySelector('span:last-child').textContent = name;
     row.addEventListener('click', function(){
       ntMainMenuClose();
-      if (b.id === 'msgbtn') { openInMiddle('Messenger Hub', NT_MSG_URL, '#245bff'); return; }
+      if (b.id === 'msgbtn') { ntMsgFace(); return; }
       b.click();
     });
     menu.appendChild(row);
