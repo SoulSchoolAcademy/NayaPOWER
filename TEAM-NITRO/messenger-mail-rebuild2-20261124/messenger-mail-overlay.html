@@ -61416,7 +61416,16 @@ body.rh-mail #rh-seat {
        boot hashchange and seat() never re-ran — the surface stood
        down for a Hub boot that, on this surface's own origin, is
        only the transplant kernel's internal routing. */
-    if (!citizenNav && inCanon && window.__rehostMail.seated) { canonDone = true; return; }
+    /* SEATFIX-4 (C1): the courtesy trusts the DOM, not the flag.
+       A kernel route re-render inside the canon window can discard
+       the seated board  the node survives, detached, still
+       referenced by this seam  while the seated flag stays true;
+       the courtesy then swallowed the one hashchange whose seat()
+       would have re-appended it, and the visit ended board-less
+       under a Hub face with both instruments claiming seated. The
+       courtesy now stands only when the board is actually in the
+       document; otherwise the handler falls through to seat(). */
+    if (!citizenNav && inCanon && window.__rehostMail.seated && appEl && document.contains(appEl)) { canonDone = true; return; }
     citizenNav = true;
     setTimeout(function () { try { seat(); } catch (e) {} }, 60);
     setTimeout(function () { try { seat(); } catch (e) {} }, 700);
