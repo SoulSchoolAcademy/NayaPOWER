@@ -66,7 +66,14 @@ STANDING = {
     # snapshot's own archive list and the checker picks it up without a
     # code change. Class killed 2026-10-20 (distill-daily brief): hardcoded
     # board numbers rotted 3 generations running.
-    "dead_boards": ("2175", "1354", "2537", "2641", "2721", "2765"),
+    # Floor extended 2026-12-16 (distill-daily brief): #2793 and #3066
+    # both sit at the 2,500-comment cap and #3352 is the archived
+    # predecessor of the current live board, yet none was in the floor
+    # and the snapshot-derived set was empty (STATE-CORE.json absent
+    # from live/mission-state), so boot files naming #3066 as the live
+    # venue passed this gate. Verified via the issues API 2026-12-16.
+    "dead_boards": ("2175", "1354", "2537", "2641", "2721", "2765",
+                    "2793", "3066", "3352"),
     "canonical_snapshot_branch": "live/mission-state",
 }
 

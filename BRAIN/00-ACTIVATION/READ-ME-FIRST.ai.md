@@ -19,7 +19,7 @@ Phase B begins only when §9 says you are active. Before anything else, read §1
 4. **Read the law.** `PROTOCOL.md` (the 17-step operating law across 5 phases), then `AGENTS.md` (the operating contract). No governed work without these.
 5. **Read the activation kit front door.** `NAYA-ACTIVATION/00-MASTER-COLD-NAYA-ACTIVATION.md` and `NAYA-ACTIVATION/README.md`.
 6. **Read the command map.** `BRAIN/CURRENT-MISSION-STATE.md` on branch `naya/mission-state` — the snapshot names the live board; the nine area feeds are #1865–#1873. Board numbers rotate, so read the snapshot first — never a printed number; this is where sign-in/out happens.
-7. **Learn the coordination board.** Issue #3066, the live venue (successor to #2793, archived 2026-10-25) — verify via the mission-state snapshot; board numbers rotate and the snapshot wins if it names a different board. Read-only during Phase A. Sign-in/out happens on your owning area/project feed per step 6, not on the board. Issue #1354 is the capped archive: cite as history, never post there.
+7. **Learn the coordination board.** The live coordination board, resolved via `BRAIN/CURRENT-MISSION-STATE.md` on branch `naya/mission-state` — read the snapshot first; board numbers rotate, no printed number is canonical, and the snapshot names the live board. Read-only during Phase A. Sign-in/out happens on your owning area/project feed per step 6, not on the board. Issue #1354 is the capped archive: cite as history, never post there.
 8. **Answer the 14 questions** (§4) from LIVE evidence only.
 9. **Phase B starts at §9** — only when the readiness bars hold.
 
