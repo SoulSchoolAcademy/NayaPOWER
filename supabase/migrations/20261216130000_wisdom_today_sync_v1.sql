@@ -48,6 +48,18 @@
 --   Canonical home: supabase/migrations/20261216130000_wisdom_today_sync_v1.sql
 --   in SoulSchoolAcademy/NayaPOWER (same bytes).
 --
+-- SAFETY HARDENING (2026-12-16, pre-apply review — verified live, read-only):
+--   hub_daily_intelligence_reports is anon-readable today (policy
+--   "reports are publicly readable", qual=true; 62 public repo-sourced rows).
+--   Without section 5, applying this file would (a) write per-citizen
+--   PRIVATE note bodies into that anon-readable table, and (b) leave the
+--   security-definer compose_daily_reports() callable by PUBLIC (Postgres
+--   default EXECUTE) via PostgREST RPC. Section 5 closes both, scopes the
+--   anon read policy to public/system reports only, and the whole-system
+--   report below aggregates non-PRIVATE rows only. Per-citizen reports stay
+--   service-role/super-admin visible until a private report store exists;
+--   citizens read their own shelf rows via wisdom_today_owner_read.
+--
 -- ROLLBACK (if ever needed, in the SQL Editor):
 --   select cron.unschedule('compose-daily-reports');
 --   drop trigger if exists trg_stage_wisdom_from_event on public.smart_note_events;
@@ -90,6 +102,12 @@ drop policy if exists wisdom_today_owner_read on public.wisdom_today_items;
 create policy wisdom_today_owner_read on public.wisdom_today_items
   for select to authenticated
   using (member_id = auth.uid());
+
+-- Fail closed on grants too (project default privileges may hand anon /
+-- authenticated broad table rights; RLS alone should not be the only wall).
+revoke all on table public.wisdom_today_items from public, anon;
+grant select on table public.wisdom_today_items to authenticated;
+grant all on table public.wisdom_today_items to service_role;
 
 -- ── 2a. Stage from the Smart Note capture door ─────────────────────────────
 create or replace function public.stage_wisdom_from_event()
@@ -278,13 +296,14 @@ begin
 
   -- Whole-system report (super-admin altitude: the intelligence as a whole)
   v_rid := 'DIR-NAYANET-' || to_char(p_date, 'YYYY-MM-DD');
-  if exists (select 1 from public.wisdom_today_items where note_date = p_date)
+  if exists (select 1 from public.wisdom_today_items
+              where note_date = p_date and privacy_state <> 'PRIVATE')
      and not exists (select 1 from public.hub_daily_intelligence_reports where report_id = v_rid) then
     select string_agg('- ' || coalesce(nutshell, subject, '(note)'), E'\n' order by source_created_at),
            (array_agg(coalesce(nutshell, subject) order by source_created_at))[1]
       into v_lessons, v_head
       from public.wisdom_today_items
-     where note_date = p_date;
+     where note_date = p_date and privacy_state <> 'PRIVATE';
     insert into public.hub_daily_intelligence_reports
       (report_date, report_id, headline, lessons_summary, body_md, source_path)
     values (
@@ -311,3 +330,34 @@ select cron.schedule(
   '5 0 * * *',
   $$ select public.compose_daily_reports((now() at time zone 'UTC')::date - 1); $$
 );
+
+-- ── 5. Safety hardening: close the public-execute + public-read holes ─────
+-- Postgres grants EXECUTE on new functions to PUBLIC by default; for a
+-- security-definer composer that means anon could trigger report
+-- composition for any date through PostgREST RPC. Revoke it; pg_cron and
+-- the service role are the only callers. Trigger functions likewise.
+revoke execute on function public.compose_daily_reports(date)
+  from public, anon, authenticated;
+grant execute on function public.compose_daily_reports(date) to service_role;
+revoke execute on function public.stage_wisdom_from_event()
+  from public, anon, authenticated;
+revoke execute on function public.stage_wisdom_from_naya_note()
+  from public, anon, authenticated;
+
+-- The reports table is anon-readable for the public Daily Reports surface.
+-- Scope that read so wisdom-composed per-citizen reports (private note
+-- bodies, source_path marker below) are never anon-visible, while every
+-- pre-existing public row and the DIR-NAYANET system report stay readable.
+-- Anon also loses write-class grants it never needs (TRUNCATE is not
+-- governed by RLS).
+revoke insert, update, delete, truncate, references, trigger
+  on table public.hub_daily_intelligence_reports from anon;
+drop policy if exists "reports are publicly readable"
+  on public.hub_daily_intelligence_reports;
+drop policy if exists reports_public_read
+  on public.hub_daily_intelligence_reports;
+create policy reports_public_read
+  on public.hub_daily_intelligence_reports
+  for select to anon
+  using (coalesce(source_path, '') <> 'supabase:public.wisdom_today_items'
+         or report_id like 'DIR-NAYANET-%');
