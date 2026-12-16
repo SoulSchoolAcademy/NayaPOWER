@@ -139,7 +139,6 @@ create trigger trg_stage_wisdom_from_event
    shelf row without a privacy filter. That contradicted SN-5135. */
 
 -- ── 3. The midnight composition ─────────────────────────────────────────────
--- ── 3. The midnight composition ─────────────────────────────────────────────
 -- Rolls one day's shelf into hub_daily_intelligence_reports:
 --   • one report per citizen  → report_id 'DIR-<ALIAS>-<DATE>'
 --   • one whole-system report → report_id 'DIR-NAYANET-<DATE>'
