@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Reports — NayaNET</title>
+<style>
+/* ═══ THE UNIVERSAL TEMPLATE — cloned for Daily Reports (2026-12-16).
+   Design language: NAYA ACTIVE INTELLIGENCE (NIAS/universal-template.html).
+   REAL OBJECT LAW: every element is a physical object — glass, metal,
+   light with volume. Nothing flat. Text is ALWAYS white. ═══ */
+:root {
+  --naya-bg: #050607;
+  --naya-purple: #a06bff; --naya-blue: #3fb8ff; --naya-green: #2fe89e;
+  --naya-gold: #ffbf3d; --naya-orange: #ff9a5a; --naya-red: #ff5e6c;
+  --naya-magenta: #e84fff; --naya-indigo: #3a5bff;
+  --naya-text: #ffffff;
+  --naya-nutshell: 20px;
+  --soul: #a06bff;
+  --ease: cubic-bezier(.2,.7,.3,1.2);
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { background: var(--naya-bg); }
+body {
+  background: var(--naya-bg); color: var(--naya-text);
+  margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  min-height: 100vh; overflow-x: hidden; position: relative;
+}
+.ambient {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 65% 38% at 50% -2%, rgba(160,107,255,.16), transparent 70%),
+    radial-gradient(ellipse 45% 30% at 50% 108%, rgba(160,107,255,.05), transparent 70%),
+    radial-gradient(ellipse 30% 22% at 12% 40%, rgba(63,184,255,.045), transparent 70%),
+    radial-gradient(ellipse 30% 22% at 88% 60%, rgba(232,79,255,.045), transparent 70%);
+}
+main { position: relative; z-index: 1; max-width: 860px; margin: 0 auto; padding: 28px 20px 90px; }
+.topbar {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+  font-size: 11px; letter-spacing: .22em; text-transform: uppercase; opacity: .85;
+}
+.topbar .brand b { color: var(--soul); font-weight: 700; }
+/* ── Calendar strip — every report is tied to its calendar day ── */
+.calendar { display: flex; gap: 8px; overflow-x: auto; padding: 18px 2px 6px; scrollbar-width: none; }
+.calendar::-webkit-scrollbar { display: none; }
+.day-chip {
+  flex: 0 0 auto; cursor: pointer; border: 1px solid rgba(255,255,255,.16);
+  background: linear-gradient(160deg, rgba(255,255,255,.09), rgba(255,255,255,.02));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 6px 18px rgba(0,0,0,.45);
+  border-radius: 14px; padding: 8px 12px; text-align: center; color: #fff;
+  transition: transform .25s var(--ease), border-color .25s;
+}
+.day-chip:hover { transform: translateY(-2px); }
+.day-chip.active { border-color: var(--soul); box-shadow: 0 0 0 1px var(--soul), 0 8px 22px rgba(160,107,255,.35); }
+.day-chip .dow { display: block; font-size: 9px; letter-spacing: .18em; opacity: .7; text-transform: uppercase; }
+.day-chip .dnum { display: block; font-size: 19px; font-weight: 700; line-height: 1.15; }
+.day-chip .dmon { display: block; font-size: 9px; letter-spacing: .18em; opacity: .7; text-transform: uppercase; }
+/* ── The block — one jewel object you click into ── */
+.stage { margin-top: 22px; }
+.block {
+  cursor: pointer; border-radius: 26px; padding: 34px 30px 30px;
+  background:
+    radial-gradient(ellipse 90% 60% at 50% -10%, rgba(160,107,255,.20), transparent 60%),
+    linear-gradient(165deg, rgba(255,255,255,.10), rgba(255,255,255,.025) 55%, rgba(0,0,0,.25));
+  border: 1px solid rgba(255,255,255,.16);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.22), inset 0 -18px 30px rgba(0,0,0,.35), 0 24px 50px rgba(0,0,0,.55);
+  transition: transform .3s var(--ease), box-shadow .3s;
+}
+.block:hover { transform: translateY(-2px); box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 0 0 1px rgba(160,107,255,.45), 0 28px 56px rgba(0,0,0,.6); }
+.block .kicker { font-size: 10px; letter-spacing: .26em; text-transform: uppercase; color: var(--soul); margin-bottom: 14px; }
+.block h1 { font-size: 34px; line-height: 1.15; margin: 0 0 14px; font-weight: 800; }
+.block h2 { font-size: 25px; line-height: 1.25; margin: 0 0 14px; font-weight: 800; }
+.nutshell { font-size: var(--naya-nutshell); line-height: 1.5; opacity: .94; }
+.block .body { font-size: 16.5px; line-height: 1.65; opacity: .96; }
+.block .body p { margin: 0 0 14px; }
+.block .body ul { margin: 0 0 14px; padding-left: 20px; }
+.block .body li { margin-bottom: 7px; }
+.block .hint { margin-top: 22px; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; opacity: .55; }
+/* ── Controls — click over / click back ── */
+.controls { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 20px; }
+.ctl {
+  cursor: pointer; color: #fff; border: 1px solid rgba(255,255,255,.18); border-radius: 999px;
+  background: linear-gradient(160deg, rgba(255,255,255,.10), rgba(255,255,255,.02));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.2), 0 8px 20px rgba(0,0,0,.45);
+  padding: 11px 18px; font-size: 13px; letter-spacing: .06em;
+  transition: transform .25s var(--ease), border-color .25s;
+}
+.ctl:hover { transform: translateY(-1px); border-color: var(--soul); }
+.ctl:disabled { opacity: .35; cursor: default; transform: none; }
+.progress { text-align: center; font-size: 12px; letter-spacing: .14em; opacity: .75; text-transform: uppercase; }
+.dots { display: flex; gap: 6px; justify-content: center; margin-top: 8px; }
+.dots i { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,.25); display: block; }
+.dots i.on { background: var(--soul); box-shadow: 0 0 10px var(--soul); }
+.foot { margin-top: 34px; text-align: center; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; opacity: .45; }
+.empty { text-align: center; padding: 60px 10px; font-size: 18px; opacity: .8; line-height: 1.6; }
+</style>
+</head>
+<body>
+<div class="ambient"></div>
+<main>
+  <div class="topbar">
+    <div class="brand"><b>DAILY REPORTS</b> — NAYA PRESENTS</div>
+    <div id="todayLabel"></div>
+  </div>
+  <div class="calendar" id="calendar"></div>
+  <div class="stage" id="stage">
+    <div class="empty" id="status">Opening today’s report…</div>
+  </div>
+  <div class="controls" id="controls" style="display:none">
+    <button class="ctl" id="prevDay">‹ Day</button>
+    <button class="ctl" id="prevPart">‹ Back</button>
+    <div>
+      <div class="progress" id="progress"></div>
+      <div class="dots" id="dots"></div>
+    </div>
+    <button class="ctl" id="nextPart">In ›</button>
+    <button class="ctl" id="nextDay">Day ›</button>
+  </div>
+  <div class="foot" id="foot">One report a day — the day, distilled.</div>
+</main>
+<script>
+"use strict";
+/* ── The universal reading law (Shawn, 2026-12-16):
+   the newest report sits right there; clicking it opens at the BEGINNING
+   (the in-a-nutshell); each click-in advances to the next part; clicking
+   over / back moves between DAYS. Both surfaces are synced to the
+   calendar — every report is tied to its calendar day. ── */
+var reports = [], ri = 0, bi = 0; // report index, block index (0 = cover)
+
+function esc(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function md(s){
+  var lines = esc(s).split("\n"), out = [], inList = false;
+  function closeList(){ if(inList){ out.push("</ul>"); inList=false; } }
+  lines.forEach(function(ln){
+    var t = ln.trim();
+    if (/^[-*]\s+/.test(t)) {
+      if(!inList){ out.push("<ul>"); inList=true; }
+      out.push("<li>"+inline(t.replace(/^[-*]\s+/,""))+"</li>");
+    } else if (t === "") { closeList(); }
+    else if (/^#{1,4}\s+/.test(t)) { closeList(); out.push("<p><b>"+inline(t.replace(/^#{1,4}\s+/,""))+"</b></p>"); }
+    else { closeList(); out.push("<p>"+inline(t)+"</p>"); }
+  });
+  closeList();
+  return out.join("");
+  function inline(x){ return x.replace(/\*\*([^*]+)\*\*/g,"<b>$1</b>").replace(/\*([^*]+)\*/g,"<i>$1</i>"); }
+}
+/* Split a report body into parts: part 0 is the opening (title + the
+   in-a-nutshell lead), then one part per ## section. */
+function partsOf(r){
+  var body = r.body_md || "";
+  var chunks = body.split(/^## /m);
+  var parts = [];
+  var lead = (chunks[0] || "").replace(/^#.*$/m, "").trim();
+  parts.push({ title: "IN A NUTSHELL", html: md(lead || r.headline || "") });
+  for (var i = 1; i < chunks.length; i++) {
+    var nl = chunks[i].indexOf("\n");
+    var head = (nl < 0 ? chunks[i] : chunks[i].slice(0, nl)).trim();
+    var rest = nl < 0 ? "" : chunks[i].slice(nl + 1);
+    parts.push({ title: head.replace(/\*\*/g, ""), html: md(rest) });
+  }
+  if (r.lessons_summary && parts.length < 2) parts.push({ title: "WHAT DESERVES TO SURVIVE", html: md(r.lessons_summary) });
+  return parts;
+}
+function fmtDate(iso){
+  var d = new Date(iso + "T12:00:00");
+  return {
+    dow: d.toLocaleDateString(undefined, { weekday: "short" }),
+    num: d.getDate(),
+    mon: d.toLocaleDateString(undefined, { month: "short" }),
+    full: d.toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric", year: "numeric" })
+  };
+}
+function renderCalendar(){
+  var cal = document.getElementById("calendar");
+  cal.innerHTML = reports.map(function(r, i){
+    var f = fmtDate(r.report_date);
+    return '<div class="day-chip' + (i === ri ? " active" : "") + '" data-i="' + i + '">' +
+      '<span class="dow">' + f.dow + '</span><span class="dnum">' + f.num + '</span>' +
+      '<span class="dmon">' + f.mon + '</span></div>';
+  }).join("");
+  Array.prototype.forEach.call(cal.children, function(ch){
+    ch.addEventListener("click", function(){ ri = +ch.getAttribute("data-i"); bi = 0; render(); });
+  });
+}
+function render(){
+  var stage = document.getElementById("stage");
+  var controls = document.getElementById("controls");
+  if (!reports.length) {
+    stage.innerHTML = '<div class="empty">No daily report has been composed yet.<br>When the first one is ready, it will sit right here.</div>';
+    controls.style.display = "none"; return;
+  }
+  var r = reports[ri], f = fmtDate(r.report_date);
+  var parts = partsOf(r);
+  var html;
+  if (bi === 0) {
+    html = '<div class="block" id="blk"><div class="kicker">Daily Intelligence Report · ' + esc(f.full) + '</div>' +
+      '<h1>' + esc(r.headline || "The day, distilled.") + '</h1>' +
+      '<div class="nutshell">This is the report for ' + esc(f.full) + '. It opens at the beginning — click in, and read it part by part.</div>' +
+      '<div class="hint">Click in to begin ›</div></div>';
+  } else {
+    var p = parts[bi - 1];
+    html = '<div class="block" id="blk"><div class="kicker">' + esc(p.title) + ' · ' + esc(f.full) + '</div>' +
+      '<div class="body">' + p.html + '</div>' +
+      '<div class="hint">' + (bi < parts.length ? 'Click in for the next part ›' : 'Last part — click over for another day ›') + '</div></div>';
+  }
+  stage.innerHTML = html;
+  document.getElementById("blk").addEventListener("click", nextPart);
+  controls.style.display = "flex";
+  document.getElementById("progress").textContent =
+    (bi === 0 ? "Cover" : "Part " + bi + " of " + parts.length) + " · " + f.mon + " " + f.num;
+  document.getElementById("dots").innerHTML =
+    parts.map(function(_, i){ return '<i class="' + (i === bi - 1 ? "on" : "") + '"></i>'; }).join("");
+  document.getElementById("prevDay").disabled = ri >= reports.length - 1;
+  document.getElementById("nextDay").disabled = ri <= 0;
+  document.getElementById("prevPart").disabled = bi <= 0;
+  document.getElementById("nextPart").disabled = false;
+  renderCalendar();
+}
+function nextPart(){
+  var parts = partsOf(reports[ri]);
+  if (bi < parts.length) { bi++; }
+  else if (ri > 0) { ri--; bi = 0; }
+  render();
+}
+function prevPart(){
+  if (bi > 0) { bi--; }
+  else if (ri < reports.length - 1) { ri++; bi = 0; }
+  render();
+}
+function nextDay(){ if (ri > 0) { ri--; bi = 0; render(); } }
+function prevDay(){ if (ri < reports.length - 1) { ri++; bi = 0; render(); } }
+document.getElementById("nextPart").addEventListener("click", nextPart);
+document.getElementById("prevPart").addEventListener("click", prevPart);
+document.getElementById("nextDay").addEventListener("click", nextDay);
+document.getElementById("prevDay").addEventListener("click", prevDay);
+document.addEventListener("keydown", function(e){
+  if (e.key === "ArrowRight") nextPart();
+  if (e.key === "ArrowLeft") prevPart();
+});
+document.getElementById("todayLabel").textContent =
+  new Date().toLocaleDateString(undefined, { month: "long", day: "numeric", year: "numeric" });
+fetch("/api/reports").then(function(r){ return r.json(); }).then(function(d){
+  reports = d.reports || [];
+  if (d.source) document.getElementById("foot").textContent =
+    "One report a day — the day, distilled. · Source: " + (d.source === "supabase" ? "live reports table" : "reports archive");
+  ri = 0; bi = 0; render();
+}).catch(function(){
+  document.getElementById("status").textContent = "The reports could not be reached just now. Nothing is hidden — please try again in a moment.";
+});
+</script>
+</body>
+</html>

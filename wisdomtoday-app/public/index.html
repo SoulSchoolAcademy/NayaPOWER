@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wisdom Today — NayaNET</title>
+<style>
+/* ═══ THE UNIVERSAL TEMPLATE — cloned for Wisdom Today (2026-12-16).
+   Design language: NAYA ACTIVE INTELLIGENCE (NIAS/universal-template.html).
+   REAL OBJECT LAW: every element is a physical object — glass, metal,
+   light with volume. Nothing flat. Text is ALWAYS white.
+   Wisdom Today is NOT a feed: the day's notes are blocks. You click in
+   to read one note, or click over to the next note. ═══ */
+:root {
+  --naya-bg: #050607;
+  --naya-purple: #a06bff; --naya-blue: #3fb8ff; --naya-green: #2fe89e;
+  --naya-gold: #ffbf3d; --naya-orange: #ff9a5a; --naya-red: #ff5e6c;
+  --naya-magenta: #e84fff; --naya-indigo: #3a5bff;
+  --naya-text: #ffffff;
+  --naya-nutshell: 20px;
+  --soul: #ffbf3d;
+  --ease: cubic-bezier(.2,.7,.3,1.2);
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { background: var(--naya-bg); }
+body {
+  background: var(--naya-bg); color: var(--naya-text);
+  margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  min-height: 100vh; overflow-x: hidden; position: relative;
+}
+.ambient {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 65% 38% at 50% -2%, rgba(255,191,61,.13), transparent 70%),
+    radial-gradient(ellipse 45% 30% at 50% 108%, rgba(160,107,255,.06), transparent 70%),
+    radial-gradient(ellipse 30% 22% at 12% 40%, rgba(63,184,255,.045), transparent 70%),
+    radial-gradient(ellipse 30% 22% at 88% 60%, rgba(232,79,255,.045), transparent 70%);
+}
+main { position: relative; z-index: 1; max-width: 860px; margin: 0 auto; padding: 28px 20px 90px; }
+.topbar {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+  font-size: 11px; letter-spacing: .22em; text-transform: uppercase; opacity: .85;
+}
+.topbar .brand b { color: var(--soul); font-weight: 700; }
+.calendar { display: flex; gap: 8px; overflow-x: auto; padding: 18px 2px 6px; scrollbar-width: none; }
+.calendar::-webkit-scrollbar { display: none; }
+.day-chip {
+  flex: 0 0 auto; cursor: pointer; border: 1px solid rgba(255,255,255,.16);
+  background: linear-gradient(160deg, rgba(255,255,255,.09), rgba(255,255,255,.02));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 6px 18px rgba(0,0,0,.45);
+  border-radius: 14px; padding: 8px 12px; text-align: center; color: #fff;
+  transition: transform .25s var(--ease), border-color .25s;
+}
+.day-chip:hover { transform: translateY(-2px); }
+.day-chip.active { border-color: var(--soul); box-shadow: 0 0 0 1px var(--soul), 0 8px 22px rgba(255,191,61,.30); }
+.day-chip .dow { display: block; font-size: 9px; letter-spacing: .18em; opacity: .7; text-transform: uppercase; }
+.day-chip .dnum { display: block; font-size: 19px; font-weight: 700; line-height: 1.15; }
+.day-chip .dmon { display: block; font-size: 9px; letter-spacing: .18em; opacity: .7; text-transform: uppercase; }
+.stage { margin-top: 22px; }
+.block {
+  cursor: pointer; border-radius: 26px; padding: 34px 30px 30px;
+  background:
+    radial-gradient(ellipse 90% 60% at 50% -10%, rgba(255,191,61,.16), transparent 60%),
+    linear-gradient(165deg, rgba(255,255,255,.10), rgba(255,255,255,.025) 55%, rgba(0,0,0,.25));
+  border: 1px solid rgba(255,255,255,.16);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.22), inset 0 -18px 30px rgba(0,0,0,.35), 0 24px 50px rgba(0,0,0,.55);
+  transition: transform .3s var(--ease), box-shadow .3s;
+}
+.block:hover { transform: translateY(-2px); box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 0 0 1px rgba(255,191,61,.45), 0 28px 56px rgba(0,0,0,.6); }
+.block .kicker { font-size: 10px; letter-spacing: .26em; text-transform: uppercase; color: var(--soul); margin-bottom: 14px; }
+.block h1 { font-size: 32px; line-height: 1.18; margin: 0 0 14px; font-weight: 800; }
+.nutshell { font-size: var(--naya-nutshell); line-height: 1.5; opacity: .94; }
+.block .body { font-size: 16.5px; line-height: 1.65; opacity: .96; }
+.block .body p { margin: 0 0 14px; }
+.block .body ul { margin: 0 0 14px; padding-left: 20px; }
+.block .body li { margin-bottom: 7px; }
+.block .hint { margin-top: 22px; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; opacity: .55; }
+.controls { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 20px; }
+.ctl {
+  cursor: pointer; color: #fff; border: 1px solid rgba(255,255,255,.18); border-radius: 999px;
+  background: linear-gradient(160deg, rgba(255,255,255,.10), rgba(255,255,255,.02));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.2), 0 8px 20px rgba(0,0,0,.45);
+  padding: 11px 18px; font-size: 13px; letter-spacing: .06em;
+  transition: transform .25s var(--ease), border-color .25s;
+}
+.ctl:hover { transform: translateY(-1px); border-color: var(--soul); }
+.ctl:disabled { opacity: .35; cursor: default; transform: none; }
+.progress { text-align: center; font-size: 12px; letter-spacing: .14em; opacity: .75; text-transform: uppercase; }
+.dots { display: flex; gap: 6px; justify-content: center; margin-top: 8px; flex-wrap: wrap; }
+.dots i { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,.25); display: block; }
+.dots i.on { background: var(--soul); box-shadow: 0 0 10px var(--soul); }
+.foot { margin-top: 34px; text-align: center; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; opacity: .45; }
+.empty { text-align: center; padding: 60px 10px; font-size: 18px; opacity: .8; line-height: 1.6; }
+</style>
+</head>
+<body>
+<div class="ambient"></div>
+<main>
+  <div class="topbar">
+    <div class="brand"><b>WISDOM TODAY</b> — NAYA PRESENTS</div>
+    <div id="todayLabel"></div>
+  </div>
+  <div class="calendar" id="calendar"></div>
+  <div class="stage" id="stage">
+    <div class="empty" id="status">Gathering today’s wisdom…</div>
+  </div>
+  <div class="controls" id="controls" style="display:none">
+    <button class="ctl" id="prevNote">‹ Note</button>
+    <button class="ctl" id="prevPart">‹ Back</button>
+    <div>
+      <div class="progress" id="progress"></div>
+      <div class="dots" id="dots"></div>
+    </div>
+    <button class="ctl" id="nextPart">In ›</button>
+    <button class="ctl" id="nextNote">Note ›</button>
+  </div>
+  <div class="foot" id="foot">The day’s Smart Notes — one after another.</div>
+</main>
+<script>
+"use strict";
+/* ── The universal reading law (Shawn, 2026-12-16): Wisdom Today holds
+   the day's Smart Notes as BLOCKS, never a scrolling feed. Click in to
+   read the one note; click over to see the next note. Synced to the
+   calendar: pick a day, see that day's notes. ── */
+var notes = [], ni = 0, pi = 0; // note index, part index (0 = day cover)
+var curDate = new Date().toISOString().slice(0, 10);
+
+function esc(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function inline(x){ return x.replace(/\*\*([^*]+)\*\*/g,"<b>$1</b>").replace(/\*([^*]+)\*/g,"<i>$1</i>"); }
+function md(s){
+  var lines = esc(s).split("\n"), out = [], inList = false;
+  function closeList(){ if(inList){ out.push("</ul>"); inList=false; } }
+  lines.forEach(function(ln){
+    var t = ln.trim();
+    if (/^[-*]\s+/.test(t)) {
+      if(!inList){ out.push("<ul>"); inList=true; }
+      out.push("<li>"+inline(t.replace(/^[-*]\s+/,""))+"</li>");
+    } else if (t === "") { closeList(); }
+    else if (/^#{1,4}\s+/.test(t)) { closeList(); out.push("<p><b>"+inline(t.replace(/^#{1,4}\s+/,""))+"</b></p>"); }
+    else { closeList(); out.push("<p>"+inline(t)+"</p>"); }
+  });
+  closeList();
+  return out.join("");
+}
+function fmtDate(iso){
+  var d = new Date(iso + "T12:00:00");
+  return {
+    dow: d.toLocaleDateString(undefined, { weekday: "short" }),
+    num: d.getDate(),
+    mon: d.toLocaleDateString(undefined, { month: "short" }),
+    full: d.toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric", year: "numeric" })
+  };
+}
+function renderCalendar(){
+  var cal = document.getElementById("calendar");
+  var days = [];
+  for (var i = 13; i >= 0; i--) {
+    var d = new Date(); d.setUTCDate(d.getUTCDate() - i);
+    days.push(d.toISOString().slice(0, 10));
+  }
+  cal.innerHTML = days.map(function(iso){
+    var f = fmtDate(iso);
+    return '<div class="day-chip' + (iso === curDate ? " active" : "") + '" data-d="' + iso + '">' +
+      '<span class="dow">' + f.dow + '</span><span class="dnum">' + f.num + '</span>' +
+      '<span class="dmon">' + f.mon + '</span></div>';
+  }).join("");
+  Array.prototype.forEach.call(cal.children, function(ch){
+    ch.addEventListener("click", function(){ loadDay(ch.getAttribute("data-d")); });
+  });
+}
+function render(){
+  var stage = document.getElementById("stage");
+  var controls = document.getElementById("controls");
+  var f = fmtDate(curDate);
+  if (!notes.length) {
+    stage.innerHTML = '<div class="empty">No wisdom notes landed on ' + esc(f.full) + ' yet.<br>When a Smart Note enters NayaNET, it appears here — and at midnight it becomes part of the daily report.</div>';
+    controls.style.display = "none"; renderCalendar(); return;
+  }
+  var html;
+  if (pi === 0) {
+    html = '<div class="block" id="blk"><div class="kicker">Wisdom Today · ' + esc(f.full) + '</div>' +
+      '<h1>' + notes.length + (notes.length === 1 ? ' note' : ' notes') + ' of wisdom today.</h1>' +
+      '<div class="nutshell">Every Smart Note that entered NayaNET today, gathered in one place. Click in to read the first note — click over for the next.</div>' +
+      '<div class="hint">Click in to begin ›</div></div>';
+  } else {
+    var n = notes[ni];
+    var part = pi - 1; // 0 = the note's nutshell, 1 = the full note
+    if (part === 0) {
+      html = '<div class="block" id="blk"><div class="kicker">Note ' + (ni + 1) + ' of ' + notes.length + ' · In a nutshell</div>' +
+        '<h1>' + esc(n.title) + '</h1>' +
+        '<div class="nutshell">' + esc(n.nutshell || n.title) + '</div>' +
+        '<div class="hint">Click in to read the whole note ›</div></div>';
+    } else {
+      html = '<div class="block" id="blk"><div class="kicker">Note ' + (ni + 1) + ' of ' + notes.length + ' · The full note</div>' +
+        '<h1>' + esc(n.title) + '</h1>' +
+        '<div class="body">' + md(n.body || n.nutshell || "") + '</div>' +
+        '<div class="hint">' + (ni < notes.length - 1 ? 'Click over for the next note ›' : 'The last note of the day') + '</div></div>';
+    }
+  }
+  stage.innerHTML = html;
+  document.getElementById("blk").addEventListener("click", nextPart);
+  controls.style.display = "flex";
+  document.getElementById("progress").textContent =
+    pi === 0 ? f.mon + " " + f.num + " · Cover"
+             : "Note " + (ni + 1) + " of " + notes.length + " · " + (pi === 1 ? "Nutshell" : "Full note");
+  document.getElementById("dots").innerHTML =
+    notes.map(function(_, i){ return '<i class="' + (pi > 0 && i === ni ? "on" : "") + '"></i>'; }).join("");
+  document.getElementById("prevNote").disabled = ni <= 0 && pi <= 1;
+  document.getElementById("nextNote").disabled = ni >= notes.length - 1;
+  document.getElementById("prevPart").disabled = pi <= 0;
+  renderCalendar();
+}
+function nextPart(){
+  if (pi < 2) { pi++; }
+  else if (ni < notes.length - 1) { ni++; pi = 1; }
+  render();
+}
+function prevPart(){
+  if (pi > 0) { pi--; if (pi === 0) ni = 0; }
+  render();
+}
+function nextNote(){ if (ni < notes.length - 1) { ni++; pi = 1; render(); } }
+function prevNote(){
+  if (pi === 2) { pi = 1; }
+  else if (ni > 0) { ni--; pi = 1; }
+  render();
+}
+document.getElementById("nextPart").addEventListener("click", nextPart);
+document.getElementById("prevPart").addEventListener("click", prevPart);
+document.getElementById("nextNote").addEventListener("click", nextNote);
+document.getElementById("prevNote").addEventListener("click", prevNote);
+document.addEventListener("keydown", function(e){
+  if (e.key === "ArrowRight") nextPart();
+  if (e.key === "ArrowLeft") prevPart();
+});
+document.getElementById("todayLabel").textContent =
+  new Date().toLocaleDateString(undefined, { month: "long", day: "numeric", year: "numeric" });
+function loadDay(iso){
+  curDate = iso; ni = 0; pi = 0;
+  document.getElementById("stage").innerHTML = '<div class="empty">Gathering the day’s wisdom…</div>';
+  document.getElementById("controls").style.display = "none";
+  fetch("/api/today?date=" + iso).then(function(r){ return r.json(); }).then(function(d){
+    notes = d.notes || [];
+    if (d.source) document.getElementById("foot").textContent =
+      "The day’s Smart Notes — one after another. · Source: " + (d.source === "supabase" ? "live wisdom shelf" : "served feed");
+    render();
+  }).catch(function(){
+    document.getElementById("stage").innerHTML = '<div class="empty">Wisdom Today could not be reached just now. Nothing is hidden — please try again in a moment.</div>';
+    renderCalendar();
+  });
+}
+loadDay(curDate);
+</script>
+</body>
+</html>

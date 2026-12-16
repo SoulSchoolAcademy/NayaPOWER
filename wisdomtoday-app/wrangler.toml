@@ -1,0 +1,32 @@
+# Wisdom Today — NayaNET (wisdomtoday.nayanet.app)
+# The universal template, cloned for Wisdom Today (formerly Intel Today):
+# all of the day's Smart Notes / wisdom notes, as blocks — click in to read
+# one note, click over to the next note. NOT a scrolling feed.
+# Deploys ONLY via .github/workflows/deploy-reports-apps.yml (repo route,
+# wrangler in CI) — never from a local/off-repo config.
+# This hostname/worker pair is NEW: after the first deploy, attach the
+# custom domain (Cloudflare API: workers/domains, service
+# "naya-wisdomtoday", hostname wisdomtoday.nayanet.app) — the [[routes]]
+# custom_domain declaration below makes wrangler assert it on every deploy.
+
+name = "naya-wisdomtoday"
+main = "src/worker.js"
+compatibility_date = "2026-11-01"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+
+[[routes]]
+pattern = "wisdomtoday.nayanet.app"
+custom_domain = true
+
+# Optional, set as worker secrets/vars at deploy time to read the living
+# staging shelf directly (public.wisdom_today_items, staged from
+# smart_note_events / naya_notes by the wisdom-today-sync migration).
+# When unset, the worker falls back to the Hub's publicly served feed —
+# real notes either way; the page never invents content.
+# [vars]
+# SUPABASE_URL = "https://dahisasgpfvziswqvmvm.supabase.co"
+# SUPABASE_ANON_KEY = "..."   (public anon key; or set as a secret)

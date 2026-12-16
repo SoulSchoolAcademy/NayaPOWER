@@ -1,0 +1,28 @@
+# Daily Reports — NayaNET (dailyreports.nayanet.app)
+# The universal template, cloned for the Daily Intelligence Reports.
+# Deploys ONLY via .github/workflows/deploy-reports-apps.yml (repo route,
+# wrangler in CI) — never from a local/off-repo config.
+# Worker name matches the live worker already bound to this hostname
+# (Cloudflare workers/domains: dailyreports.nayanet.app -> naya-dailyreports).
+
+name = "naya-dailyreports"
+main = "src/worker.js"
+compatibility_date = "2026-11-01"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+
+[[routes]]
+pattern = "dailyreports.nayanet.app"
+custom_domain = true
+
+# Optional, set as worker secrets/vars at deploy time to read the living
+# table directly (public.hub_daily_intelligence_reports). When unset, the
+# worker falls back to the reports' canonical mirror in the repo
+# (BRAIN/05-MEMORY/INTELLIGENCE-REPORTS/DAILY) — the same reports, so the
+# surface is truthful either way.
+# [vars]
+# SUPABASE_URL = "https://dahisasgpfvziswqvmvm.supabase.co"
+# SUPABASE_ANON_KEY = "..."   (public anon key; or set as a secret)
