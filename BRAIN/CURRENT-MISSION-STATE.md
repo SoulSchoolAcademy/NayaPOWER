@@ -1,5 +1,5 @@
-Last verified: 2026-12-16T18:08:06Z (11:08 MST) — QUIET: tip 76650bcc UNCHANGED, board #3361 615 UNCHANGED. 0 merges, 0 new merge-receipt breaches, governing 422. Ledger sync hash 4fbefebc entries 11824. gh-app-api healthy; PAT 401 standing (carried).
-## DIRECTOR SNAPSHOT 2026-12-16T18:08:06Z
+Last verified: 2026-12-16T18:38:06Z (11:38 MST) — QUIET: tip 76650bcc UNCHANGED, board #3361 615 UNCHANGED. 0 merges, 0 new merge-receipt breaches, governing 422. Ledger sync hash 9003ea05 entries 11824. gh-app-api healthy; PAT 401 standing (carried).
+## DIRECTOR SNAPSHOT 2026-12-16T18:38:06Z
 - TIP: 76650bcc7d2e3721e3acea3bf7ab7228e2588bd9 UNCHANGED (git ls-remote, zero REST).
 - BOARD #3361 (live): 615 comments UNCHANGED, last id 7777425551. No new comments, no [BUILDER] items, no naya2 relay. No cap trigger (615 << 2,300), no successor traffic — live board STAYS #3361.
 - MERGE RECEIPT WATCH: tip unchanged, 0 merges -> 0 new breaches, governing 422 stands.
@@ -10,8 +10,8 @@ Last verified: 2026-12-16T18:08:06Z (11:08 MST) — QUIET: tip 76650bcc UNCHANGE
 - Prior snapshot block preserved below / in branch history.
 
 ---
-Last verified: 2026-12-16T17:38:06Z (10:38 MST) — QUIET: tip 76650bcc UNCHANGED, board #3361 615 UNCHANGED. 0 merges, 0 new merge-receipt breaches, governing 422. Ledger sync hash a37d0f18 entries 11823. gh-app-api healthy; PAT 401 standing (carried).
-## DIRECTOR SNAPSHOT 2026-12-16T17:38:06Z
+Last verified: 2026-12-16T18:08:06Z (11:08 MST) — QUIET: tip 76650bcc UNCHANGED, board #3361 615 UNCHANGED. 0 merges, 0 new merge-receipt breaches, governing 422. Ledger sync hash 4fbefebc entries 11824. gh-app-api healthy; PAT 401 standing (carried).
+## DIRECTOR SNAPSHOT 2026-12-16T18:08:06Z
 - TIP: 76650bcc7d2e3721e3acea3bf7ab7228e2588bd9 UNCHANGED (git ls-remote, zero REST).
 - BOARD #3361 (live): 615 comments UNCHANGED, last id 7777425551. No new comments, no [BUILDER] items, no naya2 relay. No cap trigger (615 << 2,300), no successor traffic — live board STAYS #3361.
 - MERGE RECEIPT WATCH: tip unchanged, 0 merges -> 0 new breaches, governing 422 stands.
