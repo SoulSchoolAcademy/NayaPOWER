@@ -1,0 +1,50 @@
+{
+ "category": "LAW",
+ "created_at": "2026-12-16T20:00:00Z",
+ "directed_by": "Shawn Vibert",
+ "icon": "◆",
+ "intelligence": {
+  "essence": "The books set type in Marcellus at 25 / 19 / 17 — 'and there is no text smaller than this, anywhere, on any page.' The shipped system runs a different measured scale: headline 24, nutshell 20, body 18, sub-headline 14. Both are stated as law; they cannot both be. Resolve's recommendation, filed for Shawn's ruling: the live build scale governs shipped surfaces (it is built, measured, and read by citizens today), the books' scale governs book and print artifacts, and one scale is unified only by Shawn's ruling — no surface is rebuilt and no book reprinted on the other's scale meanwhile.",
+  "human_view": "The books ask for slightly larger type than the pages actually use. The difference sounds tiny — a point here, a point there — until you picture the work: rebuilding every shipped page to a new scale on a book's say-so, or reprinting the books to match the pages, both on a guess about which one Shawn wants. The intelligent move is to freeze each world to its own scale, say so plainly, and let the one ruling unify them. Nothing drifts while we wait, because the freeze is written down.",
+  "child_view": "Your storybook uses big letters and your tablet uses the letters it uses. Nobody tears up the tablet or the book — the grown-up in charge picks one letter size for everything when they are ready, and until then each thing keeps its own.",
+  "grandma_view": "You do not reknit every sweater in the house because a pattern book changed its mind about the stitch size, dear. You note the difference, you keep wearing the sweaters, and when the family decides, then you knit.",
+  "ai_view": "Conflict class: two measured standards for one variable, each with shipped artifacts depending on it. Books: Marcellus 25/19/17, nothing smaller anywhere (orientation §6.5), with an open in-book question whether digit-tile labels under 17 count as text. Standing build scale (MEMORY typography + Hub spec): headline 24 / body 18 / sub-headline 14, nutshell 20. Cost asymmetry decides the interim rule: the build scale is load-bearing in live, citizen-read surfaces; the book scale is load-bearing in the books as artifacts. A silent switch in either direction destroys verified work. Recommendation: dual freeze with named domains, unification reserved to Shawn's ruling. Status: recommendation filed, awaiting Shawn's ruling.",
+  "what_it_means": "1. Shipped surfaces keep 24/20/18/14 — a builder may not 'correct' a page to 25/19/17 on book authority. 2. Book artifacts keep Marcellus 25/19/17 — an editor may not 'correct' a book to the build scale. 3. The digit-tile label question (do labels under 17 count as text?) rides this same ruling. 4. When Shawn rules one scale, the losing domain converts once, as one planned pass — never piecemeal.",
+  "whats_inside": [
+   "Both scales stated exactly: books Marcellus 25/19/17 vs live 24/20/18/14",
+   "Why neither side converts on a guess: both scales carry shipped, verified artifacts",
+   "Resolve's recommendation: dual freeze — build scale governs surfaces, book scale governs books",
+   "The rider: digit-tile labels under 17 — text or not — decided by the same ruling",
+   "The status line: recommendation on record, Shawn's ruling still owed"
+  ],
+  "topics": [
+   "typography",
+   "type-scale",
+   "design-books",
+   "rulings",
+   "governance"
+  ]
+ },
+ "kind": "intelligent-block",
+ "page": {
+  "machine": "~~~\nconflict: type-scale (nutshell-20px vs book scale)\nbook_scale: {font: Marcellus, headline: 25, sub_headline: 19, small_text: 17, rule: 'no text smaller than 17 anywhere'}\nlive_scale: {headline: 24, nutshell: 20, body: 18, sub_headline: 14}\nrecommendation: dual-freeze-until-ruled (build scale governs shipped surfaces; book scale governs book/print artifacts)\nrider: digit-tile labels under 17 — text or not — same ruling\nstatus: RECOMMENDATION FILED — AWAITING SHAWN'S RULING\nfiled_by: naya-resolve · 2026-12-16 · Next Ten item 5 (books' five rulings)\n~~~",
+  "why_it_matters": "Unfrozen conflicts convert themselves — one helpful builder at a time, each 'fixing' a page toward the other scale, until neither scale exists anywhere and the conversion cost has been paid a hundred times with nothing to show. A written freeze makes waiting free and the eventual single conversion cheap.",
+  "how_it_connects": "Sibling rulings filed the same pass: SN-5133, SN-5134, SN-5135, SN-5136. Grounding: orientation report §4 (conflict 4: 'Direct conflict — Shawn rules') and §6.5 (the books' typography in full), plus the standing Hub type scale carried in MEMORY.",
+  "what_is_in_it_for_you": "Pages keep the type sizes your eye already knows, books keep theirs, and when the day comes to unify them it happens once, on purpose, everywhere at the same time.",
+  "the_learning": "From now on, when two measured standards conflict and both carry shipped work, we freeze each to its domain and file the ruling — instead of letting silent one-off conversions dissolve both standards. A conflict you can see is cheap; a conflict that converts itself is not."
+ },
+ "page_subtitle": "RULING REQUEST · DESIGN BOOKS",
+ "registered_by": "naya-resolve",
+ "schema": "naya.smart-note-capture.v2",
+ "slug": "the-live-type-scale-stands-until-one-scale-is-ruled",
+ "smart_note_id": "SN-5137",
+ "title": "The Live Type Scale Stands Until One Scale Is Ruled",
+ "tone": "purple",
+ "topic": "DESIGN-LAW",
+ "file": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/16/DESIGN-LAW/SN-5137/IB-SMART-NOTE-20261216-sn5137-the-live-type-scale-stands-until-one-scale-is-ruled.md",
+ "page_hash": "e4c487767aa4afc2bcb93e38d0df7e86bb32ec45035618f4842f7836817fdebb",
+ "content_hash": "899f617cf710c24d86154cf580719835230594149bd2fc2958fa9132e795186e",
+ "published_via": "publish-note",
+ "door_version": "1",
+ "door_receipt": "b17a7ddffa900efee18dc9827961ea690bcc1387b3131b8c8a8408b3d6d1f087"
+}

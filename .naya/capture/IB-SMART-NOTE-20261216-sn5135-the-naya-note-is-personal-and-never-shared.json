@@ -1,0 +1,50 @@
+{
+ "category": "LAW",
+ "created_at": "2026-12-16T20:00:00Z",
+ "directed_by": "Shawn Vibert",
+ "icon": "◆",
+ "intelligence": {
+  "essence": "The system has exactly three formats and the set is closed: the Smart Note (structured, automatically public, Love/Like/Comment/Share), the Smart Post (made by hand for sharing, public or private by the maker's choice), and the Naya Note (personal, no sharing, lives in Personal, never enters the collective feed). Where a book's wording blurs the Naya Note's privacy, the official definition governs. Resolve's recommendation, filed for Shawn's ruling: the three-format definition stands verbatim, and no fourth shape is ever invented.",
+  "human_view": "A Naya Note is a citizen's private page — their own thinking, in their own Personal world, that nobody else sees unless the whole definition of the thing changes. Some book wording describes the formats loosely enough that a builder could ship a share button on a Naya Note and call it faithful. That one button would break the promise the product makes: private by design. This note pins the definition down where everyone can find it.",
+  "child_view": "A diary with a lock is not the same as a poster on the classroom wall. The diary stays yours. This note is the rule that nobody gets to hang your diary on the wall by accident.",
+  "grandma_view": "Some letters are for the family fridge and some are for your own drawer, dear. A good house never mixes them up, and a good builder never puts a mailbox slot in a drawer.",
+  "ai_view": "Conflict class: definition drift with a privacy consequence (X3 in the harvest register). The canonical three formats are recorded in the orientation report §4 from the Code Set (official): Format One Smart Note — structured, automatically public; Format Two Smart Post — handmade, image/video above the block, the poster's words become the Nutshell exactly as written, public or private by maker's choice; Format Three Naya Note — personal, no sharing, lives in Personal, never enters the collective feed. NayaNET is private by design (no selling data, alias-first identity); a blurred Naya Note definition is therefore a values defect, not a wording nit. Recommendation: the official definition governs wherever book wording differs; the format set is closed. Status: recommendation filed, awaiting Shawn's ruling.",
+  "what_it_means": "1. No share affordance may ever be built on a Naya Note — the absence is the feature. 2. Builders test format questions against this definition, not against the loosest book sentence they can find. 3. If a fourth format is ever wanted, it arrives by Shawn's ruling as a new definition — never by a builder's improvisation.",
+  "whats_inside": [
+   "The three formats stated exactly, with the Naya Note's privacy terms",
+   "Why this conflict is a values defect, not a wording nit: private by design",
+   "Resolve's recommendation: the official three-format definition governs; the set is closed",
+   "The build rule that follows: no share affordance on a Naya Note, ever",
+   "The status line: recommendation on record, Shawn's ruling still owed"
+  ],
+  "topics": [
+   "naya-note",
+   "privacy",
+   "formats",
+   "design-books",
+   "rulings"
+  ]
+ },
+ "kind": "intelligent-block",
+ "page": {
+  "machine": "~~~\nconflict: naya-note-definition (register id X3)\nformats_closed_set: [\"Smart Note — structured, automatically public\", \"Smart Post — handmade, maker's choice public/private\", \"Naya Note — personal, no sharing, lives in Personal, never enters the collective feed\"]\nrecommendation: official-three-format-definition-governs\nbuild_rule: no-share-affordance-on-naya-note\nstatus: RECOMMENDATION FILED — AWAITING SHAWN'S RULING\nfiled_by: naya-resolve · 2026-12-16 · Next Ten item 5 (books' five rulings)\n~~~",
+  "why_it_matters": "Privacy is one of the hard vetoes in the value law — it never averages away against convenience or a book's loose sentence. The cheapest privacy cure is a definition nobody can misread, filed where builders actually look.",
+  "how_it_connects": "Sibling rulings filed the same pass: SN-5133, SN-5134, SN-5136, SN-5137. Grounding: the privacy-by-design canon (alias-first identity, conversations not kept, pages private or public by the citizen's choice) and the orientation report §4's three-formats record.",
+  "what_is_in_it_for_you": "Your private pages stay private — not by a setting you must remember, but by a definition no builder can ship around.",
+  "the_learning": "From now on, format questions are answered from the closed three-format definition — instead of from whichever book sentence a builder happens to remember. When a definition carries a privacy promise, looseness is a defect and we file it, not ship it."
+ },
+ "page_subtitle": "RULING REQUEST · DESIGN BOOKS",
+ "registered_by": "naya-resolve",
+ "schema": "naya.smart-note-capture.v2",
+ "slug": "the-naya-note-is-personal-and-never-shared",
+ "smart_note_id": "SN-5135",
+ "title": "The Naya Note Is Personal and Never Shared",
+ "tone": "purple",
+ "topic": "DESIGN-LAW",
+ "file": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/16/DESIGN-LAW/SN-5135/IB-SMART-NOTE-20261216-sn5135-the-naya-note-is-personal-and-never-shared.md",
+ "page_hash": "54539ba3c5fd4fba3775b9bbe3cddd76a03e5baedef8516f3e565a1e8f1ff113",
+ "content_hash": "6662ffb20b6957dd51d9d0378a8f04a014799e4f8e9915db75081afe9ab84e50",
+ "published_via": "publish-note",
+ "door_version": "1",
+ "door_receipt": "0a4abc32f44c004736c1a6237e8f5920f234b0a760893ca15c402a6ec3c04c2d"
+}

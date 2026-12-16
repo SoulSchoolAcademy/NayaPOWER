@@ -1,0 +1,50 @@
+{
+ "category": "LAW",
+ "created_at": "2026-12-16T20:00:00Z",
+ "directed_by": "Shawn Vibert",
+ "icon": "◆",
+ "intelligence": {
+  "essence": "The books give three different orders for the block's sections: the Code Set's format list puts What It's Not seventh, The Naya Language §16 and the Kit spine put it second, and the Code Set's own worked Anatomy note displays a third order again. Three orders is no order. Resolve's recommendation, filed for Shawn's ruling: the ratified Intelligent Block Rules' order is the one order every build follows; the book orders stand down as orders and keep their craft values.",
+  "human_view": "Ask three books what order the sections go in and you get three answers — even two books from the same shelf disagree, and one book disagrees with itself between its list and its example. A reader learns a rhythm from a block: nutshell first, meaning next, the example at the end. If the middle shuffles from note to note, that rhythm never forms. This note recommends the obvious cure: the order in the ratified Rules is the order, full stop.",
+  "child_view": "It is like three teachers giving you three different ways to line up for lunch. The class picks the one real rule — the one written on the wall — and everybody lines up the same way every day, so nobody has to think about it anymore.",
+  "grandma_view": "A recipe that lists the steps in a different order every time you open the book would ruin a lot of cakes, dear. One order, written down where everyone agreed it, and the cake comes out right.",
+  "ai_view": "Conflict class: internal inconsistency across reference sources (X2 in the harvest register). Evidence: Code Set format list — What It's Not 7th; Language §16 + Kit spine — What It's Not 2nd; Code Set worked Anatomy note — a third displayed order. The ratified Block Rules (SN-2077) carry their own section sequence and outrank all three. Recommendation: ratified order is the sole build order; the discrepancy is recorded, not averaged — averaging three orders would invent a fourth. Status: recommendation filed, awaiting Shawn's ruling.",
+  "what_it_means": "1. Builders stop choosing an order per note; the ratified sequence is the checklist. 2. The books are not edited to force agreement — the conflict stays visible in the record until Shawn rules, per the contradictions-register law (a contradiction is registered, never silently resolved). 3. The reader's learned rhythm — nutshell, meaning, application, example last — becomes reliable across the whole feed.",
+  "whats_inside": [
+   "The three conflicting orders, named with their sources",
+   "Why three orders means no order: the reader's rhythm never forms",
+   "Resolve's recommendation: the ratified Rules' order is the one build order",
+   "The register rule: contradictions are recorded openly, never averaged into a fourth order",
+   "The status line: recommendation on record, Shawn's ruling still owed"
+  ],
+  "topics": [
+   "intelligent-block",
+   "section-order",
+   "design-books",
+   "rulings",
+   "governance"
+  ]
+ },
+ "kind": "intelligent-block",
+ "page": {
+  "machine": "~~~\nconflict: section-order (register id X2)\nparties: [\"Naya Code Set format list (What It's Not 7th)\", \"The Naya Language §16 + Activation Kit spine (What It's Not 2nd)\", \"Code Set worked Anatomy note (third displayed order)\", \"Intelligent Block Rules RATIFIED (governing order)\"]\nrecommendation: ratified-order-governs\nstatus: RECOMMENDATION FILED — AWAITING SHAWN'S RULING\nfiled_by: naya-resolve · 2026-12-16 · Next Ten item 5 (books' five rulings)\n~~~",
+  "why_it_matters": "Order is not decoration — it is the reader's memory scaffold. The orientation audit found the Hub reader already repeats the nutshell in its render; shape inconsistencies upstream become reader defects downstream. One ratified order closes the class of bug, not just the instance.",
+  "how_it_connects": "Sibling rulings filed the same pass: SN-5133 (§16 spine vs ratified layers — the hierarchy this note applies), SN-5135 (Naya Note X3), SN-5136 (palette X1), SN-5137 (type scale). Parent law: SN-2077. Register source: SN-0196's contradictions-register principle — contradictions register, they do not silently rule.",
+  "what_is_in_it_for_you": "Every note you open reads in the same rhythm, so your eye learns where the meaning lives and gets there faster every time.",
+  "the_learning": "From now on, when sources conflict on order we file the conflict and build to the ratified order — instead of averaging sources into an invented compromise. An averaged order is a fourth order nobody ratified."
+ },
+ "page_subtitle": "RULING REQUEST · DESIGN BOOKS",
+ "registered_by": "naya-resolve",
+ "schema": "naya.smart-note-capture.v2",
+ "slug": "one-section-order-the-ratified-order-governs",
+ "smart_note_id": "SN-5134",
+ "title": "One Section Order — The Ratified Order Governs",
+ "tone": "purple",
+ "topic": "DESIGN-LAW",
+ "file": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/16/DESIGN-LAW/SN-5134/IB-SMART-NOTE-20261216-sn5134-one-section-order-the-ratified-order-governs.md",
+ "page_hash": "d63f67cf67f5ed94c067a702e01d60fa875592187b6f3931e34e36a1cf442cf4",
+ "content_hash": "a8b536dabcc10a739e0bd6627b47386b28562162b1e7538feeab7ef833081a3c",
+ "published_via": "publish-note",
+ "door_version": "1",
+ "door_receipt": "ea3c2a031cfe291053af61a16726d6c9d2208150818dcd1076cd446cb2591a8e"
+}
