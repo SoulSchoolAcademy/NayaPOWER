@@ -47,7 +47,7 @@ We report the machine plainly: the distill machine FAILED today at group 1 — "
 13. **"The Levels of NayaNet" Video Series Is Ordered.** A video series for the 32 Levels joins the work list as an ordered build, not a suggestion.
 14. **Scores Remainders Are Named Blockers, Not Quiet Items.** *(status item)* The feedback bake stands at 0/204 baked with packages complete — the bake step is Resolve's, off-box; the reward registry's score_completion action is unregistered, and registering it touches the points function, which is Shawn's schema/ledger gate.
 15. **The Hub Button Walk Is Still Owed.** *(status item)* The static inventory (129 buttons) is done, but no click truth exists yet: two generic seats in a row had no live-browser tooling, and the walk must go to a browser-capable seat. Nothing about Hub buttons is claimed proven until each one is clicked and its destination reported.
-16. **The Sync Guard Is the Open Half of the Sync Cure.** *(status item)* A clean ingest pass was proven on 2026-12-13, but the pattern cure — retry plus a live watchdog — was only recommended, not enacted, and the stall stood overnight into today. Item 40 stays open on the guard, not on the one pass.
+16. **The Sync Guard Is Enacted, and Item 40 Is Closed.** *(status item)* A clean ingest pass was proven on 2026-12-13, and the pattern cure — retry plus a live watchdog — was enacted, not only recommended: the watchdog ran live over the sync through 2026-12-15. Item 40 closed on 2026-12-15 with the feed-carry cure (served == bake proven; CENSUS-72H §E4). Nothing in this item stays open.
 
 ## Why It Matters
 
