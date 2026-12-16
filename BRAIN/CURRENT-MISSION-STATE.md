@@ -1,5 +1,5 @@
-Last verified: 2026-12-16T11:38:48Z (03:38 PST) — QUIET: tip 4a02e75a UNCHANGED, board #3361 611 UNCHANGED (0 merges). 0 new merge-receipt breaches, governing 422. Ledger sync hash f98c7367 entries 11817. gh-app-api healthy; PAT 401 standing (carried).
-## DIRECTOR SNAPSHOT 2026-12-16T11:38:48Z
+Last verified: 2026-12-16T12:08:48Z (04:08 PST) — QUIET: tip 4a02e75a UNCHANGED, board #3361 611 UNCHANGED (0 merges). 0 new merge-receipt breaches, governing 422. Ledger sync hash 2dc3b333 entries 11817. gh-app-api healthy; PAT 401 standing (carried).
+## DIRECTOR SNAPSHOT 2026-12-16T12:08:48Z
 - TIP: 4a02e75a92787a4c793dd991a9df5165d6048371 UNCHANGED since 08:39:21Z.
 - BOARD #3361 (live): 611 comments UNCHANGED, last id 7767061253. No new comments, no [BUILDER] items, no naya2 relay. No cap trigger (611 << 2,300), no successor traffic — live board STAYS #3361.
 - MERGE RECEIPT WATCH: not run (tip unchanged) -> 0 new breaches, governing 422 stands.
@@ -10,8 +10,8 @@ Last verified: 2026-12-16T11:38:48Z (03:38 PST) — QUIET: tip 4a02e75a UNCHANGE
 - Prior snapshot block preserved below / in branch history.
 
 ---
-Last verified: 2026-12-16T11:09:17Z (03:08 PST) — QUIET: tip 4a02e75a UNCHANGED, board #3361 611 UNCHANGED (0 merges). 0 new merge-receipt breaches, governing 422. Ledger sync hash fbcf691c entries 11816. gh-app-api healthy; PAT 401 standing (carried).
-## DIRECTOR SNAPSHOT 2026-12-16T11:09:17Z
+Last verified: 2026-12-16T11:38:48Z (03:38 PST) — QUIET: tip 4a02e75a UNCHANGED, board #3361 611 UNCHANGED (0 merges). 0 new merge-receipt breaches, governing 422. Ledger sync hash f98c7367 entries 11817. gh-app-api healthy; PAT 401 standing (carried).
+## DIRECTOR SNAPSHOT 2026-12-16T11:38:48Z
 - TIP: 4a02e75a92787a4c793dd991a9df5165d6048371 UNCHANGED since 08:39:21Z.
 - BOARD #3361 (live): 611 comments UNCHANGED, last id 7767061253. No new comments, no [BUILDER] items, no naya2 relay. No cap trigger (611 << 2,300), no successor traffic — live board STAYS #3361.
 - MERGE RECEIPT WATCH: not run (tip unchanged) -> 0 new breaches, governing 422 stands.
