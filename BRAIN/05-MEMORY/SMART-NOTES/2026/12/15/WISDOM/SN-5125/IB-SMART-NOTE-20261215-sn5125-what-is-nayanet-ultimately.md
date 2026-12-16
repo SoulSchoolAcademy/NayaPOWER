@@ -6,7 +6,11 @@ Filed 2026-12-15 · Shawn's dictation, live, ~08:45 MST · his words, verbatim (
 
 ---
 
+## In a Nutshell
+
 So what is NayaNET? Ultimately NayaNET is an effective intelligence network. Its goal, its mission, is to give every user, every human, ten-star service.
+
+## Human Note
 
 How is NayaNET different? It is an AI-operated internet. Imagine an internet that was designed in AI language and machine language, where its purpose was to give the user ten-star service. What if the AI — Naya — understood that she's a service, and wanted to give you ten-star service? What does that mean? The highest level of quality of design experience. So what is the ultimate, right? For a user it's the ultimate interface. The one that you interface with. One that feels alive. One that feels full of life. We call it the Naya Design Codex. Everything is an object, everything has components, everything feels like it's a real living object, and feels intelligent. And it's breathtaking to experience. It feels like it's full of life and colour. It's the highest level of design.
 
