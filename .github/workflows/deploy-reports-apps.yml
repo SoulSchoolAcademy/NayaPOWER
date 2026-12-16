@@ -1,0 +1,88 @@
+name: Deploy Reports Apps to Cloudflare
+
+# The repo deploy route both reports surfaces declare in their wrangler.toml
+# (dailyreports-app/, wisdomtoday-app/, landed 7cde6e43): "Deploys ONLY via
+# .github/workflows/deploy-reports-apps.yml (repo route, wrangler in CI) —
+# never from a local/off-repo config." That file did not exist on main, so
+# neither surface could ship through its declared route: wisdomtoday
+# .nayanet.app was not serving (curl exit 52, empty reply, 2026-12-16
+# 21:41Z prod-proof check) while dailyreports.nayanet.app still served the
+# pre-clone worker. This workflow is that missing leg, cloned from the
+# proven deploy-hub-cloudflare.yml pattern (same secrets, same account id
+# convention, same health-check + receipt shape).
+#
+# AUTO-DEPLOY (Shawn, 2026-10-17 — standing law): what lands on main ships.
+# The score/merge gates are the gate; this workflow adds no human approval.
+# workflow_dispatch exists so the first deploy (which asserts the new
+# wisdomtoday.nayanet.app custom domain from wrangler.toml) can be fired
+# once by hand after this file merges, without waiting for an app change.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "dailyreports-app/**"
+      - "wisdomtoday-app/**"
+      - ".github/workflows/deploy-reports-apps.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: Deploy ${{ matrix.app }} worker
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - app: dailyreports-app
+            host: dailyreports.nayanet.app
+          - app: wisdomtoday-app
+            host: wisdomtoday.nayanet.app
+    defaults:
+      run:
+        working-directory: ${{ matrix.app }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Validate worker + wrangler config
+        run: |
+          node --check src/worker.js
+          npx -y wrangler@latest --version
+
+      - name: Deploy to Cloudflare Workers
+        run: npx -y wrangler@latest deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          # Account ID is an identifier, not a secret (visible in dash URL);
+          # same literal deploy-hub-cloudflare.yml carries.
+          CLOUDFLARE_ACCOUNT_ID: b5e2a51b3e883f7722287c5f51b1196b
+
+      - name: Health check the deployment
+        run: |
+          # First wisdomtoday deploy asserts a brand-new custom domain;
+          # allow DNS/edge propagation retries instead of one shot.
+          for attempt in 1 2 3 4 5 6; do
+            if curl -sf -o /dev/null --max-time 20 "https://${{ matrix.host }}/"; then
+              echo "HEALTHY: ${{ matrix.host }} responds (attempt $attempt)"
+              exit 0
+            fi
+            echo "attempt $attempt: ${{ matrix.host }} not yet responding"
+            sleep 15
+          done
+          echo "health check failed for ${{ matrix.host }}"
+          exit 1
+
+      - name: Record deploy receipt
+        run: |
+          echo "Deployed ${{ github.sha }} to ${{ matrix.app }} (${{ matrix.host }}) at $(date -u +%FT%TZ)" \
+            >> "$GITHUB_STEP_SUMMARY"
