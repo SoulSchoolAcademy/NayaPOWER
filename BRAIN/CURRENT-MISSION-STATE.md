@@ -1,5 +1,5 @@
-Last verified: 2026-12-16T09:38:38Z (02:38 MST) — QUIET: tip 4a02e75a UNCHANGED, board #3361 610 UNCHANGED (0 new comments, 0 merges). 0 new merge-receipt breaches, governing 422. Ledger sync hash 79f38505 entries 11815. gh-app-api healthy; PAT 401 standing (carried).
-## DIRECTOR SNAPSHOT 2026-12-16T09:38:38Z
+Last verified: 2026-12-16T10:08:49Z (02:08 PST) — QUIET: tip 4a02e75a UNCHANGED, board #3361 610 UNCHANGED (0 new comments, 0 merges). 0 new merge-receipt breaches, governing 422. Ledger sync hash 63e537d9 entries 11815. gh-app-api healthy; PAT 401 standing (carried).
+## DIRECTOR SNAPSHOT 2026-12-16T10:08:49Z
 - TIP: 4a02e75a92787a4c793dd991a9df5165d6048371 UNCHANGED since 08:39:21Z.
 - BOARD #3361 (live): 610 comments UNCHANGED, last id 7756087312. No [BUILDER]/Naya 4 items, no naya2 relay. No cap trigger (610 << 2,300), no successor traffic — live board STAYS #3361.
 - MERGE RECEIPT WATCH: not run (tip unchanged) -> 0 new breaches, governing 422 stands.
@@ -10,8 +10,8 @@ Last verified: 2026-12-16T09:38:38Z (02:38 MST) — QUIET: tip 4a02e75a UNCHANGE
 - Prior snapshot block preserved below / in branch history.
 
 ---
-Last verified: 2026-12-16T09:08:56Z (02:08 MST) — QUIET: tip 4a02e75a UNCHANGED, board #3361 610 UNCHANGED (0 new comments, 0 merges). 0 new merge-receipt breaches, governing 422. Ledger sync hash a1aaf34b entries 11814. gh-app-api healthy; PAT 401 standing (carried).
-## DIRECTOR SNAPSHOT 2026-12-16T09:08:56Z
+Last verified: 2026-12-16T09:38:38Z (02:38 MST) — QUIET: tip 4a02e75a UNCHANGED, board #3361 610 UNCHANGED (0 new comments, 0 merges). 0 new merge-receipt breaches, governing 422. Ledger sync hash 79f38505 entries 11815. gh-app-api healthy; PAT 401 standing (carried).
+## DIRECTOR SNAPSHOT 2026-12-16T09:38:38Z
 - TIP: 4a02e75a92787a4c793dd991a9df5165d6048371 UNCHANGED since 08:39:21Z.
 - BOARD #3361 (live): 610 comments UNCHANGED, last id 7756087312. No [BUILDER]/Naya 4 items, no naya2 relay. No cap trigger (610 << 2,300), no successor traffic — live board STAYS #3361.
 - MERGE RECEIPT WATCH: not run (tip unchanged) -> 0 new breaches, governing 422 stands.
