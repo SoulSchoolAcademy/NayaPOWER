@@ -52,8 +52,8 @@
 --   select cron.unschedule('compose-daily-reports');
 --   drop trigger if exists trg_stage_wisdom_from_event on public.smart_note_events;
 --   drop function if exists public.stage_wisdom_from_event();
---   drop function if exists public.stage_wisdom_from_naya_note(); -- legacy, if previously installed
 --   drop trigger if exists trg_stage_wisdom_from_naya_note on public.naya_notes; -- legacy, if previously installed
+--   drop function if exists public.stage_wisdom_from_naya_note(); -- legacy, if previously installed
 --   drop function if exists public.compose_daily_reports(date);
 --   drop table if exists public.wisdom_today_items;
 -- ═══════════════════════════════════════════════════════════════════════════
