@@ -1,11 +1,11 @@
 # Smart Stats — Team Naya
 
-_Last updated: 2026-12-17 00:09 UTC_
+_Last updated: 2026-12-17 00:33 UTC_
 
 ## Actions: verified, not claimed
 
-- **Total scored actions:** 11822
-- ✅ Verified (8+): 11259
+- **Total scored actions:** 11823
+- ✅ Verified (8+): 11260
 - 🟡 Partial (5–7): 552
 - 🟠 Weak (<5): 4
 - 🚨 Phantom (claimed, never existed): 7
@@ -1561,6 +1561,7 @@ _Last updated: 2026-12-17 00:09 UTC_
 - **gate-stall-20261216-1359:** 1 actions, avg 9.0/10
 - **gate-stall-20261216-1504:** 1 actions, avg 9.0/10
 - **gate-stall-20261216-1608:** 1 actions, avg 9.0/10
+- **gate-stall-20261216-1717:** 1 actions, avg 9.0/10
 - **scorer-20261014-1820:** 2 actions, avg 9.2/10
 - **scorer-20261014-1935:** 6 actions, avg 9.2/10
 - **scorer-20261014-1940:** 4 actions, avg 8.4/10
