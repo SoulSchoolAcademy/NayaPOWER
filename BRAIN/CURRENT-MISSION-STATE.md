@@ -1,3 +1,17 @@
+Last verified: 2026-12-17T02:38:06Z (19:38 MST) — tip 8c1f1fcf -> 0b419a71 (1 direct push, Living Map state, 0 merges), board #3361 619 UNCHANGED. No new breaches, governing 423. Ledger sync hash 89432669 entries 11832. gh-app-api healthy; PAT 401 standing (carried).
+## DIRECTOR SNAPSHOT 2026-12-17T02:38:06Z
+- TIP: 0b419a716117fc43e50278c30071fbbf68de373d (git ls-remote, zero REST); compare ahead 1/behind 0 — 0b419a71 02:27:06Z single-parent "Living Map state 2026-12-17T02:27Z" (HUB/MAP-STATE.json +9/-9).
+- BOARD #3361 (live): 619 comments UNCHANGED, last id 7787488813. No [BUILDER] items, no naya2 relay. No cap trigger (619 << 2,300), no successor traffic — live board STAYS #3361.
+- MERGE RECEIPT WATCH: 0 merges since 02:08Z (latest merged PR #3558 2026-12-16T19:39:22Z) -> 0 new breaches, governing 423. DIRECT PUSH ALERT: 0b419a71 Living Map state bypassed PR/3-pass gate — dock adjudication, TIPVERIFY/cold-retrieve at 0b419a71 owed. Carried: 8c1f1fcf/b868117a/7245a613, 789c6a78 SURFACE_DOWN (revert guardian/revert-789c6a7820 hand-open owed), b05b0e55 migration adjudication.
+- CONNECT: 8.8 HELD (7787442032). Daily Reports genuinely live; Wisdom Today empty (522); deploy provenance false.
+- PRIVACY: PR #3560 OPEN; do not apply wisdom-today migrations as-is until privacy leg lands [dock/Shawn gate].
+- CARRIED ALERTS: Guardian ESCAPE backlog; breach #423 (#3558); STATE-CORE.json absent; Release Dock provenance; search asset; #3555/#3556; queue-31 stall; LEARN 404; #2601 HAND_EDIT.
+- TOP-10 (re-ranked, TIPVERIFY pin updated): (1) Guardian ESCAPE backlog + hand-open reverts incl. 789c6a7820 [dock]; (2) chain + resolve-current-truth NEW_RED cures; (3) direct-push adjudication incl. 0b419a71/8c1f1fcf/b868117a/7245a613 + b05b0e55 + PR #3560 privacy/migration gate [dock/Shawn]; (4) TIPVERIFY + cold-retrieve at 0b419a71; (5) wisdomtoday 522 + deploy provenance [CONNECT]; (6) STATE-CORE.json restore; (7) stale-state age alarm; (8) Release Dock provenance; (9) #3555/#3556 + queue-31 + LEARN 404; (10) breaches #409-#423 [dock].
+- TEAM STATUS: SELF — ticking, state fresh. LAW — governing 423, privacy gate open. ACT — queue-31 carried. KNOW — cold-retrieve owed at 0b419a71. PROVE — TIPVERIFY owed. CONNECT — 8.8 held, wisdomtoday empty. VERIFY — Guardian ESCAPE backlog. LEARN — 404 carried. EVOLVE — carried.
+- WHERE TO GO: activation guide `BRAIN/00-ACTIVATION/READ-ME-FIRST.md` (§10 THE OATH; companion `THE-CODE-SHE-LIVES-BY.md`) on main; operating manual v2 ULTIMATE https://github.com/SoulSchoolAcademy/NayaPOWER/issues/2537#issuecomment-6171114902; live board https://github.com/SoulSchoolAcademy/NayaPOWER/issues/3361; master directive https://github.com/SoulSchoolAcademy/NayaPOWER/issues/2601.
+- Prior snapshot block preserved below / in branch history.
+
+---
 Last verified: 2026-12-17T02:08:06Z (19:08 MST) — QUIET tick: tip 8c1f1fcf UNCHANGED (0 merges), board #3361 619 UNCHANGED. No new breaches, governing 423. Ledger sync hash ab0cc427 entries 11831. gh-app-api healthy; PAT 401 standing (carried).
 ## DIRECTOR SNAPSHOT 2026-12-17T02:08:06Z
 - TIP: 8c1f1fcf0351c477c8037d418fed8afef491587a (git ls-remote, zero REST) UNCHANGED.
