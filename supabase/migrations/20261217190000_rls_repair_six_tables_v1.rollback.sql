@@ -6,13 +6,19 @@
 -- and role_table_grants and diff against Step 1 before declaring the
 -- rollback complete.
 --
--- Grant note: the Step-1 read enumerated anon privileges per table in
--- full. The `authenticated` privilege set on the two operator tables was
--- not enumerated in that read (their policies were); the rollback
--- re-grants authenticated the same DML set the policies imply
--- (SELECT/INSERT/UPDATE/DELETE). On the isolated branch, verify the
--- restored grant set against a pre-migration snapshot taken in the same
--- pass (Stage B procedure) — that snapshot, not this note, is the proof.
+-- Grant note (AMENDED 2026-12-17, captain's call ~12:05 MST): as first
+-- filed, this rollback restored 43/57 grants against the Stage B
+-- pre-migration snapshot (stage-b/prod-grants.json · prod-policies.json):
+-- it revoked authenticated DML on connections / connection_lists and
+-- never re-granted it, and it re-granted authenticated only DML on
+-- project_intel_items / work_items, leaving REFERENCES / TRIGGER /
+-- TRUNCATE unrestored — 14 rows, every one in the more-closed
+-- direction, verified on the branch in Stage B. The four corrective
+-- grants marked AMENDMENT below restore the snapshot EXACTLY: 57/57
+-- grants, 25/25 policies, proven by text accounting against the
+-- snapshot of record (stage-b/amendment-accounting.py). A rollback is
+-- the thing you run under pressure; it restores exactly, not
+-- approximately.
 
 begin;
 
@@ -33,6 +39,8 @@ grant delete, insert, references, select, trigger, truncate, update
   on public.project_intel_items to anon;
 grant select, insert, update, delete
   on public.project_intel_items to authenticated;
+-- AMENDMENT 2026-12-17 (captain's call): corrective grant — see header note.
+grant references, trigger, truncate on public.project_intel_items to authenticated;
 create policy project_intel_items_sel_anon on public.project_intel_items
   for select to anon using (true);
 create policy project_intel_items_ins_anon on public.project_intel_items
@@ -55,6 +63,8 @@ grant delete, insert, references, select, trigger, truncate, update
   on public.work_items to anon;
 grant select, insert, update, delete
   on public.work_items to authenticated;
+-- AMENDMENT 2026-12-17 (captain's call): corrective grant — see header note.
+grant references, trigger, truncate on public.work_items to authenticated;
 create policy work_items_sel_anon on public.work_items
   for select to anon using (true);
 create policy work_items_ins_anon on public.work_items
@@ -74,12 +84,16 @@ create policy work_items_del_authenticated on public.work_items
 
 -- ── connections: restore the single anon ALL policy ─────────────────
 grant delete, insert, select, update on public.connections to anon;
+-- AMENDMENT 2026-12-17 (captain's call): corrective grant — see header note.
+grant select, insert, update, delete on public.connections to authenticated;
 create policy anon_all_connections on public.connections
   for all to anon using (true) with check (true);
 
 -- ── connection_lists: restore the single anon ALL policy ────────────
 grant delete, insert, references, select, trigger, truncate, update
   on public.connection_lists to anon;
+-- AMENDMENT 2026-12-17 (captain's call): corrective grant — see header note.
+grant select, insert, update, delete on public.connection_lists to authenticated;
 create policy anon_all_connection_lists on public.connection_lists
   for all to anon using (true) with check (true);
 
