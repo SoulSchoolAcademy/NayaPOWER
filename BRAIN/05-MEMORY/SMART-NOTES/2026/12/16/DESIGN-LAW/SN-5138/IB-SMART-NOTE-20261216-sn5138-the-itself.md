@@ -4,6 +4,8 @@ SN-5138 · DESIGN-LAW
 
 **Created:** 2026-12-17 07:03Z
 
+**Kinds:** Honor · Multiplication · Craft · Knowledge
+
 ## Hook
 
 A report can say the work landed while every real thing it touched stands exactly where it was, so trust what you can touch and check, never the voice that merely says it is done.
