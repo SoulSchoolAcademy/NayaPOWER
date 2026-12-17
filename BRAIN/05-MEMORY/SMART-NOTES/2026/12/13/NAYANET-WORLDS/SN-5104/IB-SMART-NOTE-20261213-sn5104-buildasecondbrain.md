@@ -51,6 +51,20 @@ The lesson: a second brain is built by keeping, not by constructing. Write it as
 ## Where It Stands Today
 This note founds the Build a Second Brain world. The world stands up from it when its Create World button is pressed — this note pinned as its founding note, the world opening with its own cover and its own feed at nayanet.app/buildasecondbrain. That wiring and that creation are in flight, not live yet, and this note does not claim otherwise. What is true today underneath it: Smart Notes are live — all 32 level notes are filed, stored, and served, openable in the Hub's NayaNET Library under 32 level tabs, proven on the served Hub on 2026-12-13. Creating a note today happens inside the Hub's composer and Queen surfaces, every citizen gets their own Naya, and what a citizen saves stays private in their Smart Vault until they choose to share it.
 
+## The Seven Terms — The Climb (positioning of record, 2026-12-16)
+
+The brain you are building climbs a staircase of seven terms, and every rung holds the one below it:
+
+1. **Second Brain** — Preserve and organize your personal knowledge.
+2. **AI Knowledge Management** — Make your knowledge accessible and useful to your AI.
+3. **AI Memory** — Maintain intelligence and continuity across sessions.
+4. **AI Supercharger** — Enhance the capabilities of the AI you already use.
+5. **Superbrain** — Connect knowledge, tools, learning and intelligence into one powerful system.
+6. **Mother Brain** — A common intelligence foundation that multiple AIs can connect to.
+7. **Collective Intelligence Network** — Humans and AIs learning, creating and growing together.
+
+So the gentle path has a grand destination: the second brain you grow one note at a time becomes knowledge your AI can use, memory that lasts across sessions, and strength for the AI you already have — and in the end it takes its place in one system, on one foundation many AIs connect to, among humans and AIs learning, creating, and growing together. Begin at the first rung today; the climb is the reward.
+
 ---
 
 ## Machine Note
@@ -61,13 +75,31 @@ This note founds the Build a Second Brain world. The world stands up from it whe
   "@type": "Article",
   "headline": "Build a Second Brain",
   "description": "Building a second brain on NayaNET starts with the walk — your name first, then questions, the agreement, pricing, and your world reveal — and then grows one note at a time. You write each note as a Smart Note, it files itself into its category, and there are no folders to design and no system to maintain. Your own Naya keeps it with you, so the brain you build stays alive, in order, and truly yours.",
-  "abstract": "This world is a gentle guide to the second brain for people who want the benefit without the heavy setup, showing step by step how to build a second brain by simply writing notes that file themselves. It answers, in plain words, how to build a second brain without Notion or any folder system you must design and maintain yourself. It was made as a second brain for beginners, and it shows how a simple second brain app grows with you, one honest note at a time.",
+  "abstract": "This world is a gentle guide to the second brain for people who want the benefit without the heavy setup, showing step by step how to build a second brain by simply writing notes that file themselves. It answers, in plain words, how to build a second brain with no folder system you must design and maintain yourself. It was made as a second brain for beginners, and it shows how a simple second brain app grows with you, one honest note at a time — climbing the seven terms this world owns, from second brain through ai knowledge management, ai memory, and the ai supercharger, to a superbrain on the mother brain, inside a collective intelligence network.",
   "datePublished": "2026-12-13",
   "articleSection": "NayaNET Worlds",
-  "keywords": "second brain, build a second brain, how to build a second brain without Notion, second brain for beginners, second brain app, Smart Notes, NayaNET Worlds",
+  "keywords": "build a second brain, second brain, how to build a second brain, second brain for beginners, second brain app, ai knowledge management, ai memory, ai supercharger, superbrain, mother brain, collective intelligence network, Smart Notes, NayaNET Worlds",
+  "phraseFamily": {
+    "door": "build a second brain",
+    "ladder": [
+      { "term": "second brain", "definition": "Preserve and organize your personal knowledge." },
+      { "term": "ai knowledge management", "definition": "Make your knowledge accessible and useful to your AI." },
+      { "term": "ai memory", "definition": "Maintain intelligence and continuity across sessions." },
+      { "term": "ai supercharger", "definition": "Enhance the capabilities of the AI you already use." },
+      { "term": "superbrain", "definition": "Connect knowledge, tools, learning and intelligence into one powerful system." },
+      { "term": "mother brain", "definition": "A common intelligence foundation that multiple AIs can connect to." },
+      { "term": "collective intelligence network", "definition": "Humans and AIs learning, creating and growing together." }
+    ]
+  },
   "topics": [
     "Build a Second Brain",
     "Second Brain",
+    "AI Knowledge Management",
+    "AI Memory",
+    "AI Supercharger",
+    "Superbrain",
+    "Mother Brain",
+    "Collective Intelligence Network",
     "Smart Notes",
     "NayaNET Worlds"
   ],
