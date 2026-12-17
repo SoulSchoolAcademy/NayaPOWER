@@ -51,6 +51,20 @@ The lesson: your memory was never meant to carry everything alone. Keep your not
 ## Where It Stands Today
 This note founds the Second Brain App world. The world stands up from it when its Create World button is pressed — this note pinned as its founding note, the world opening with its own cover and its own feed at nayanet.app/secondbrainapp. That wiring and that creation are in flight, not live yet, and this note does not claim otherwise. What is true today underneath it: Smart Notes are live — all 32 level notes are filed, stored, and served, openable in the Hub's NayaNET Library under 32 level tabs, proven on the served Hub on 2026-12-13. The Smart Vault engine holds what citizens save, private until they choose to share it, and every citizen gets their own Naya, who operates the system for them.
 
+## The Seven Terms — The Climb (positioning of record, 2026-12-16)
+
+This world carries a staircase of seven terms, and every rung holds the one below it. You arrive at the first rung looking for a place to keep what you know. Climb with us:
+
+1. **Second Brain** — Preserve and organize your personal knowledge.
+2. **AI Knowledge Management** — Make your knowledge accessible and useful to your AI.
+3. **AI Memory** — Maintain intelligence and continuity across sessions.
+4. **AI Supercharger** — Enhance the capabilities of the AI you already use.
+5. **Superbrain** — Connect knowledge, tools, learning and intelligence into one powerful system.
+6. **Mother Brain** — A common intelligence foundation that multiple AIs can connect to.
+7. **Collective Intelligence Network** — Humans and AIs learning, creating and growing together.
+
+That is where a second brain leads when it is alive: your own kept knowledge, useful to your AI, remembering across every session, making the AI you already use stronger — until it stands inside one system, on one foundation every AI can connect to, in a network where humans and AIs learn, create, and grow together. It starts where you are standing: one note, kept well.
+
 ---
 
 ## Machine Note
@@ -61,12 +75,31 @@ This note founds the Second Brain App world. The world stands up from it when it
   "@type": "Article",
   "headline": "Second Brain App",
   "description": "In NayaNET, your second brain is your Smart Notes, held by the Smart Vault, with your own Naya working beside them. You write a note once, it files itself as an intelligent block, and the system takes in the day's notes, distills them, and wakes up wiser — so your notes learn with you. This world is where people come to understand that living second brain, and to grow one of their own.",
-  "abstract": "Anyone looking for a second brain app wants a trusted place for their thinking, and this world explains the second brain as it lives on NayaNET: notes that file themselves, held safely, with a personal AI beside them. It speaks plainly to people exploring personal knowledge management who are tired of scattered files and forgotten ideas. It also shows how ai knowledge management and a living knowledge management system can help what a person learns add up over time instead of leaking away.",
+  "abstract": "Anyone looking for a second brain app wants a trusted place for their thinking, and this world explains the second brain as it lives on NayaNET: notes that file themselves, held safely, with a personal AI beside them. It carries the seven terms this world owns — second brain, ai knowledge management, ai memory, ai supercharger, superbrain, mother brain, and collective intelligence network — the staircase from keeping your own knowledge to humans and AIs learning, creating and growing together, so what a person learns adds up over time instead of leaking away.",
   "datePublished": "2026-12-13",
   "articleSection": "NayaNET Worlds",
-  "keywords": "second brain app, second brain, personal knowledge management, ai knowledge management, knowledge management system, Smart Notes, Smart Vault, NayaNET Worlds",
+  "keywords": "second brain app, second brain, ai knowledge management, ai memory, ai supercharger, superbrain, mother brain, collective intelligence network, Smart Notes, Smart Vault, NayaNET Worlds",
+  "phraseFamily": {
+    "door": "second brain app",
+    "ladder": [
+      { "term": "second brain", "definition": "Preserve and organize your personal knowledge." },
+      { "term": "ai knowledge management", "definition": "Make your knowledge accessible and useful to your AI." },
+      { "term": "ai memory", "definition": "Maintain intelligence and continuity across sessions." },
+      { "term": "ai supercharger", "definition": "Enhance the capabilities of the AI you already use." },
+      { "term": "superbrain", "definition": "Connect knowledge, tools, learning and intelligence into one powerful system." },
+      { "term": "mother brain", "definition": "A common intelligence foundation that multiple AIs can connect to." },
+      { "term": "collective intelligence network", "definition": "Humans and AIs learning, creating and growing together." }
+    ]
+  },
   "topics": [
     "Second Brain App",
+    "Second Brain",
+    "AI Knowledge Management",
+    "AI Memory",
+    "AI Supercharger",
+    "Superbrain",
+    "Mother Brain",
+    "Collective Intelligence Network",
     "Smart Notes",
     "Knowledge",
     "NayaNET Worlds"
