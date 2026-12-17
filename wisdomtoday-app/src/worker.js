@@ -24,7 +24,7 @@ async function fromSupabase(env, dateStr) {
   // Preferred: the wisdom staging shelf for that calendar day.
   let res = await fetch(base + "/rest/v1/wisdom_today_items" +
     "?select=subject,nutshell,body,source_created_at" +
-    "&note_date=eq." + dateStr + "&order=source_created_at.asc&limit=200",
+    "&privacy_state=neq.PRIVATE&note_date=eq." + dateStr + "&order=source_created_at.asc&limit=200",
     { headers, cf: { cacheTtl: 60, cacheEverything: true } });
   if (res.ok) {
     const rows = await res.json();
@@ -39,7 +39,7 @@ async function fromSupabase(env, dateStr) {
   const { start, end } = dayRange(dateStr);
   res = await fetch(base + "/rest/v1/smart_note_events" +
     "?select=subject,source_context,created_at" +
-    "&event_type=eq.SMART_NOTE&created_at=gte." + encodeURIComponent(start) +
+    "&privacy_state=neq.PRIVATE&event_type=eq.SMART_NOTE&created_at=gte." + encodeURIComponent(start) +
     "&created_at=lt." + encodeURIComponent(end) +
     "&order=created_at.asc&limit=200",
     { headers, cf: { cacheTtl: 60, cacheEverything: true } });
