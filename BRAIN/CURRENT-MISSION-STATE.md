@@ -1,5 +1,5 @@
-Last verified: 2026-12-17T20:38:06Z (13:38 MST Dec 17) — QUIET: tip 70e4074f UNCHANGED, board #3361 626 UNCHANGED, 0 merges, 0 new breaches governing 423. Carried DIRECT PUSH adjudications 4be90a7e + 939d3f82 + b738427e [dock]. Ledger sync hash 9e6f913d entries 11850. gh-app-api healthy; PAT 401 standing (carried).
-## DIRECTOR SNAPSHOT 2026-12-17T20:38:06Z
+Last verified: 2026-12-17T21:08:06Z (14:08 MST Dec 17) — QUIET: tip 70e4074f UNCHANGED, board #3361 626 UNCHANGED, 0 merges, 0 new breaches governing 423. Carried DIRECT PUSH adjudications 4be90a7e + 939d3f82 + b738427e [dock]. Ledger sync hash 941d75b3 entries 11850. gh-app-api healthy; PAT 401 standing (carried).
+## DIRECTOR SNAPSHOT 2026-12-17T21:08:06Z
 - TIP: 70e4074fc7610c23fc25341d0422917d3b966574 (git ls-remote, zero REST) UNCHANGED since 18:38Z tick.
 - BOARD #3361 (live): 626 comments UNCHANGED, last id 7816622926. No [BUILDER] items, no naya2 relay. No cap trigger (626 << 2,300), no successor traffic — live board STAYS #3361.
 - MERGE RECEIPT WATCH: tip unmoved, 0 merges, 0 new breaches, governing 423. Carried DIRECT PUSH 4be90a7e + 939d3f82 + b738427e adjudications [dock]; Guardian ESCAPE backlog incl. e5ca0f66/4be90a7e/2d61d128/6db31134.
