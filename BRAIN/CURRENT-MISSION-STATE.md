@@ -1,5 +1,5 @@
-Last verified: 2026-12-17T03:38:06Z (20:38 MST) — QUIET tick: tip 0b419a71 UNCHANGED (0 merges), board #3361 620 UNCHANGED. No new breaches, governing 423. Ledger sync hash 29bb553c entries 11833. gh-app-api healthy; PAT 401 standing (carried).
-## DIRECTOR SNAPSHOT 2026-12-17T03:38:06Z
+Last verified: 2026-12-17T04:08:06Z (21:08 MST) — QUIET tick: tip 0b419a71 UNCHANGED (0 merges), board #3361 620 UNCHANGED. No new breaches, governing 423. Ledger sync hash 2b336aa3 entries 11833. gh-app-api healthy; PAT 401 standing (carried).
+## DIRECTOR SNAPSHOT 2026-12-17T04:08:06Z
 - TIP: 0b419a716117fc43e50278c30071fbbf68de373d (git ls-remote, zero REST) UNCHANGED.
 - BOARD #3361 (live): 620 comments UNCHANGED, last id 7793369438 (Guardian ESCAPE / SURFACE_DOWN on 0b419a71, revert guardian/revert-0b419a7161 hand-open owed). No [BUILDER] items, no naya2 relay. No cap trigger (620 << 2,300), no successor traffic — live board STAYS #3361.
 - MERGE RECEIPT WATCH: tip unchanged, 0 merges -> 0 new breaches, governing 423. Carried DIRECT PUSH alerts: 0b419a71/8c1f1fcf/b868117a/7245a613 adjudication, 789c6a78 + 0b419a71 SURFACE_DOWN reverts hand-open owed, b05b0e55 migration adjudication.
