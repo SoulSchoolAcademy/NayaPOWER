@@ -1,5 +1,5 @@
-Last verified: 2026-12-17T15:38:06Z (08:38 MST Dec 17) — QUIET: tip 939d3f82 UNCHANGED, board #3361 624 UNCHANGED, 0 merges, 0 new breaches governing 423. Carried DIRECT PUSH alerts: 939d3f82 SN-5140 tombstone deletion + b738427e migration, adjudication owed [dock]. Ledger sync hash 34e6f499 entries 11845. gh-app-api healthy; PAT 401 standing (carried).
-## DIRECTOR SNAPSHOT 2026-12-17T15:38:06Z
+Last verified: 2026-12-17T16:08:06Z (09:08 MST Dec 17) — QUIET: tip 939d3f82 UNCHANGED, board #3361 624 UNCHANGED, 0 merges, 0 new breaches governing 423. Carried DIRECT PUSH alerts: 939d3f82 SN-5140 tombstone deletion + b738427e migration, adjudication owed [dock]. Ledger sync hash 609431fb entries 11845. gh-app-api healthy; PAT 401 standing (carried).
+## DIRECTOR SNAPSHOT 2026-12-17T16:08:06Z
 - TIP: 939d3f8250849187ab9ea95538ab45ef64ee82c9 UNCHANGED (git ls-remote, zero REST). No new landing since 15:08Z tick.
 - BOARD #3361 (live): 624 comments UNCHANGED, last id 7802790238. No [BUILDER] items, no naya2 relay. No cap trigger (624 << 2,300), no successor traffic — live board STAYS #3361.
 - MERGE RECEIPT WATCH: tip unchanged, 0 merges, 0 new breaches, governing 423. Carried adjudications + SURFACE_DOWN revert hand-opens owed incl. guardian/revert-2d61d1288a and 6db31134; direct-push 939d3f82 + b738427e adjudications carried.
