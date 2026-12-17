@@ -1,5 +1,5 @@
-Last verified: 2026-12-17T22:38:06Z (14:38 PST) — QUIET: tip ec8410ec UNCHANGED, board #3361 627 UNCHANGED. No new merges/breaches, governing 423. Ledger sync hash 352c6b79 entries 11851. gh-app-api healthy; PAT 401 standing (carried).
-## DIRECTOR SNAPSHOT 2026-12-17T22:38:06Z
+Last verified: 2026-12-17T23:08:06Z (15:08 PST) — QUIET: tip ec8410ec UNCHANGED, board #3361 627 UNCHANGED. No new merges/breaches, governing 423. Ledger sync hash a1297ce5 entries 11852. gh-app-api healthy; PAT 401 standing (carried).
+## DIRECTOR SNAPSHOT 2026-12-17T23:08:06Z
 - TIP: ec8410ec40a8d640f9df3136f4785f639255f43a UNCHANGED (git ls-remote, zero REST).
 - BOARD #3361 (live): 627 comments UNCHANGED, last id 7822006917. No new comments, no [BUILDER] items, no naya2 relay. No cap trigger (627 << 2,300), no successor traffic — live board STAYS #3361.
 - MERGE RECEIPT WATCH: tip unmoved, 0 merges, 0 new breaches, governing 423. Carried: DIRECT PUSH ec8410ec + 4be90a7e + 939d3f82 + b738427e adjudications, Guardian ESCAPE backlog incl. ec8410ec hand-revert (branch guardian/revert-ec8410ec40, hand PR owed [dock]), PR #3560 privacy gate, dailyreports/wisdomtoday regression, SN-5141/5142 contested numbering.
