@@ -1,9 +1,9 @@
-Last verified: 2026-12-17T11:38:56Z (03:38 PST Dec 17) — tip 2d61d128 UNCHANGED, board #3361 624 UNCHANGED, 0 merges, 0 new breaches governing 423. Ledger sync hash 1d3640c5 entries 11840. gh-app-api healthy; PAT 401 standing (carried).
-## DIRECTOR SNAPSHOT 2026-12-17T11:38:56Z
+Last verified: 2026-12-17T12:08:06Z (05:08 MST Dec 17) — tip 2d61d128 UNCHANGED, board #3361 624 UNCHANGED, 0 merges, 0 new breaches governing 423. Ledger sync hash fbf2baea entries 11841. gh-app-api healthy; PAT 401 standing (carried).
+## DIRECTOR SNAPSHOT 2026-12-17T12:08:06Z
 - TIP: 2d61d1288a6403308d554b299d9b1ec46a73ab0a (git ls-remote, zero REST) UNCHANGED since 10:08Z. Last landing Living Map state direct push (ALERT class).
-- BOARD #3361 (live): 624 comments UNCHANGED, last id 7802790238. No new comments, no [BUILDER] items, no naya2 relay. No cap trigger (624 << 2,300), no successor traffic — live board STAYS #3361.
+- BOARD #3361 (live): 624 comments UNCHANGED, last id 7802790238. No [BUILDER] items, no naya2 relay. No cap trigger (624 << 2,300), no successor traffic — live board STAYS #3361.
 - MERGE RECEIPT WATCH: tip unmoved, 0 merges, 0 new breaches, governing 423. Carried adjudications + SURFACE_DOWN revert hand-opens owed incl. guardian/revert-2d61d1288a and 6db31134.
-- PRIVACY: PR #3560 OPEN (carried); do not apply wisdom-today migrations as-is until privacy leg lands [dock/Shawn gate].
+- PRIVACY: PR #3560 OPEN; do not apply wisdom-today migrations as-is until privacy leg lands [dock/Shawn gate].
 - CARRIED ALERTS: Guardian ESCAPE backlog incl. 2d61d128 + 6db31134; breach #423 (#3558); STATE-CORE.json absent; Release Dock provenance; search asset; #3555/#3556; queue-31 stall; LEARN 404; #2601 HAND_EDIT; dailyreports/wisdomtoday wrong-product regression.
 - TOP-10 (carried, re-ranked): (1) Guardian ESCAPE backlog + hand reverts incl. 2d61d128 (branch pushed) + 6db31134 + 0b419a71/789c6a78 [dock]; (2) chain + resolve-current-truth NEW_RED cures; (3) direct-push adjudication incl. 2d61d128 + PR #3560 privacy/migration gate [dock/Shawn]; (4) TIPVERIFY + cold-retrieve at 2d61d128; (5) dailyreports/wisdomtoday wrong-product routes + deploy provenance [CONNECT]; (6) STATE-CORE.json restore; (7) stale-state age alarm; (8) Release Dock provenance; (9) #3555/#3556 + queue-31 + LEARN 404; (10) breaches #409-#423 [dock].
 - TEAM STATUS: SELF — ticking, state fresh. LAW — governing 423, privacy gate open. ACT — queue-31 carried. KNOW — SN-5138/5139 landed, feed-live behind, cold-retrieve owed at 2d61d128. PROVE — TIPVERIFY owed. CONNECT — 8.5 worker figure HELD, two doors regressed. VERIFY — Guardian ESCAPE on 2d61d128, hand revert PR owed. LEARN — 404 carried. EVOLVE — carried.
