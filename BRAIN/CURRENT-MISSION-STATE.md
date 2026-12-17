@@ -1,6 +1,6 @@
-Last verified: 2026-12-17T09:08:06Z (01:08 PST Dec 17) — QUIET: tip f5680682 UNCHANGED, board #3361 622 UNCHANGED, 0 merges, 0 new breaches governing 423. Ledger sync hash 8a5fd7b1 entries 11838. gh-app-api healthy; PAT 401 standing (carried).
-## DIRECTOR SNAPSHOT 2026-12-17T09:08:06Z
-- TIP: f5680682747bc446cb70609c9b6eace561d40908 (git ls-remote, zero REST) UNCHANGED since 07:38Z. Last landing SN-5139 door filing CLEAN.
+Last verified: 2026-12-17T09:38:06Z (01:38 PST Dec 17) — QUIET: tip f5680682 UNCHANGED, board #3361 622 UNCHANGED, 0 merges, 0 new breaches governing 423. Ledger sync hash 24a98f2f entries 11838. gh-app-api healthy; PAT 401 standing (carried).
+## DIRECTOR SNAPSHOT 2026-12-17T09:38:06Z
+- TIP: f5680682747bc446cb70609c9b6eace561d40838 (git ls-remote, zero REST) UNCHANGED since 07:38Z. Last landing SN-5139 door filing CLEAN.
 - BOARD #3361 (live): 622 comments UNCHANGED, last id 7798654830 Guardian ESCAPE on 6db31134 (SN-5138): NEW_RED resolve-current-truth, auto-revert conflicts — hand-prepared revert still owed. No [BUILDER] items, no naya2 relay. No cap trigger (622 << 2,300), no successor traffic — live board STAYS #3361.
 - MERGE RECEIPT WATCH: tip unmoved, 0 merges, 0 new breaches, governing 423. Carried adjudications 0b419a71/8c1f1fcf/b868117a/7245a613 + b05b0e55, SURFACE_DOWN revert hand-opens owed.
 - PRIVACY: PR #3560 OPEN; do not apply wisdom-today migrations as-is until privacy leg lands [dock/Shawn gate].
