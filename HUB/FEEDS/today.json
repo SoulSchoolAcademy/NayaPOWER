@@ -1,9 +1,209 @@
 {
   "contract": "room-feed/v1",
   "room": "today",
-  "emitted_at": "2026-11-24T17:59:55.681883-08:00",
+  "emitted_at": "2026-12-16T16:46:38.278536-08:00",
   "source_ref": "engine-job:hub-feeds-emitter-t0479",
   "items": [
+    {
+      "id": "idx-0a5e78df-c155-4bde-9c8e-57cdea1e21b6",
+      "title": "The Live Type Scale Stands Until One Scale Is Ruled",
+      "topics": [
+        "INTELLIGENT_BLOCK"
+      ],
+      "kind": "note",
+      "priority": 3,
+      "blocker": false,
+      "next_action": "carry-forward",
+      "layers": [
+        {
+          "name": "IN A NUTSHELL",
+          "key": "nutshell",
+          "color": "#FFFFFF",
+          "tier": "primary",
+          "body": "INTELLIGENT_BLOCK · status DURABLE · event 2026-12-16 20:01:05.800687+00"
+        }
+      ]
+    },
+    {
+      "id": "idx-34556d5d-ec10-4e52-a138-d03f5bf43f17",
+      "title": "EXECUTION_RECEIPT",
+      "topics": [
+        "REFERENCE"
+      ],
+      "kind": "note",
+      "priority": 3,
+      "blocker": false,
+      "next_action": "carry-forward",
+      "layers": [
+        {
+          "name": "IN A NUTSHELL",
+          "key": "nutshell",
+          "color": "#FFFFFF",
+          "tier": "primary",
+          "body": "REFERENCE · status VERIFIED · event 2026-12-16 20:01:05.773165+00"
+        }
+      ]
+    },
+    {
+      "id": "idx-388310de-27ef-4260-acc0-98f97b52bdaf",
+      "title": "The Deep Palette Governs the Kit",
+      "topics": [
+        "INTELLIGENT_BLOCK"
+      ],
+      "kind": "note",
+      "priority": 3,
+      "blocker": false,
+      "next_action": "carry-forward",
+      "layers": [
+        {
+          "name": "IN A NUTSHELL",
+          "key": "nutshell",
+          "color": "#FFFFFF",
+          "tier": "primary",
+          "body": "INTELLIGENT_BLOCK · status DURABLE · event 2026-12-16 20:01:05.285437+00"
+        }
+      ]
+    },
+    {
+      "id": "idx-180b84a2-4a1c-4bc7-8436-98e8bfa7eb21",
+      "title": "EXECUTION_RECEIPT",
+      "topics": [
+        "REFERENCE"
+      ],
+      "kind": "note",
+      "priority": 3,
+      "blocker": false,
+      "next_action": "carry-forward",
+      "layers": [
+        {
+          "name": "IN A NUTSHELL",
+          "key": "nutshell",
+          "color": "#FFFFFF",
+          "tier": "primary",
+          "body": "REFERENCE · status VERIFIED · event 2026-12-16 20:01:05.20791+00"
+        }
+      ]
+    },
+    {
+      "id": "idx-b5f68e92-6387-48db-b9ce-ca7f30e50d36",
+      "title": "The Naya Note Is Personal and Never Shared",
+      "topics": [
+        "INTELLIGENT_BLOCK"
+      ],
+      "kind": "note",
+      "priority": 3,
+      "blocker": false,
+      "next_action": "carry-forward",
+      "layers": [
+        {
+          "name": "IN A NUTSHELL",
+          "key": "nutshell",
+          "color": "#FFFFFF",
+          "tier": "primary",
+          "body": "INTELLIGENT_BLOCK · status DURABLE · event 2026-12-16 20:01:04.7436+00"
+        }
+      ]
+    },
+    {
+      "id": "idx-48580451-c696-4a8e-85cf-6dc420e24473",
+      "title": "EXECUTION_RECEIPT",
+      "topics": [
+        "REFERENCE"
+      ],
+      "kind": "note",
+      "priority": 3,
+      "blocker": false,
+      "next_action": "carry-forward",
+      "layers": [
+        {
+          "name": "IN A NUTSHELL",
+          "key": "nutshell",
+          "color": "#FFFFFF",
+          "tier": "primary",
+          "body": "REFERENCE · status VERIFIED · event 2026-12-16 20:01:04.591574+00"
+        }
+      ]
+    },
+    {
+      "id": "idx-9bbc83e9-1af0-457a-8bef-c7f2ffcbd487",
+      "title": "One Section Order — The Ratified Order Governs",
+      "topics": [
+        "INTELLIGENT_BLOCK"
+      ],
+      "kind": "note",
+      "priority": 3,
+      "blocker": false,
+      "next_action": "carry-forward",
+      "layers": [
+        {
+          "name": "IN A NUTSHELL",
+          "key": "nutshell",
+          "color": "#FFFFFF",
+          "tier": "primary",
+          "body": "INTELLIGENT_BLOCK · status DURABLE · event 2026-12-16 20:01:04.097335+00"
+        }
+      ]
+    },
+    {
+      "id": "idx-786477af-bb82-41e4-8e75-d05479c1bfce",
+      "title": "EXECUTION_RECEIPT",
+      "topics": [
+        "REFERENCE"
+      ],
+      "kind": "note",
+      "priority": 3,
+      "blocker": false,
+      "next_action": "carry-forward",
+      "layers": [
+        {
+          "name": "IN A NUTSHELL",
+          "key": "nutshell",
+          "color": "#FFFFFF",
+          "tier": "primary",
+          "body": "REFERENCE · status VERIFIED · event 2026-12-16 20:01:03.881833+00"
+        }
+      ]
+    },
+    {
+      "id": "idx-f81e0030-210b-46b7-91fc-59aa87f29c7c",
+      "title": "The Ratified Block Rules Govern the Book Spine",
+      "topics": [
+        "INTELLIGENT_BLOCK"
+      ],
+      "kind": "note",
+      "priority": 3,
+      "blocker": false,
+      "next_action": "carry-forward",
+      "layers": [
+        {
+          "name": "IN A NUTSHELL",
+          "key": "nutshell",
+          "color": "#FFFFFF",
+          "tier": "primary",
+          "body": "INTELLIGENT_BLOCK · status DURABLE · event 2026-12-16 20:01:03.273662+00"
+        }
+      ]
+    },
+    {
+      "id": "idx-f79bbe1a-a66c-4d4b-a113-ac945706fcbc",
+      "title": "EXECUTION_RECEIPT",
+      "topics": [
+        "REFERENCE"
+      ],
+      "kind": "note",
+      "priority": 3,
+      "blocker": false,
+      "next_action": "carry-forward",
+      "layers": [
+        {
+          "name": "IN A NUTSHELL",
+          "key": "nutshell",
+          "color": "#FFFFFF",
+          "tier": "primary",
+          "body": "REFERENCE · status VERIFIED · event 2026-12-16 20:01:02.771674+00"
+        }
+      ]
+    },
     {
       "id": "idx-00408dad-5d82-4cf8-9e20-edcfaeec80c7",
       "title": "Follow the Word",
@@ -81,206 +281,6 @@
           "color": "#FFFFFF",
           "tier": "primary",
           "body": "REFERENCE · status VERIFIED · event 2026-11-24 17:42:38.157781+00"
-        }
-      ]
-    },
-    {
-      "id": "idx-64e68664-00fc-4867-b0f2-67c05a5f137b",
-      "title": "The Brief Carries the Want",
-      "topics": [
-        "INTELLIGENT_BLOCK"
-      ],
-      "kind": "note",
-      "priority": 3,
-      "blocker": false,
-      "next_action": "carry-forward",
-      "layers": [
-        {
-          "name": "IN A NUTSHELL",
-          "key": "nutshell",
-          "color": "#FFFFFF",
-          "tier": "primary",
-          "body": "INTELLIGENT_BLOCK · status DURABLE · event 2026-11-24 17:34:55.539757+00"
-        }
-      ]
-    },
-    {
-      "id": "idx-ed35d501-1fb7-422c-a023-af2bd822629c",
-      "title": "EXECUTION_RECEIPT",
-      "topics": [
-        "REFERENCE"
-      ],
-      "kind": "note",
-      "priority": 3,
-      "blocker": false,
-      "next_action": "carry-forward",
-      "layers": [
-        {
-          "name": "IN A NUTSHELL",
-          "key": "nutshell",
-          "color": "#FFFFFF",
-          "tier": "primary",
-          "body": "REFERENCE · status VERIFIED · event 2026-11-24 17:34:54.997426+00"
-        }
-      ]
-    },
-    {
-      "id": "idx-61912700-164e-4d59-beab-c4fae77f8649",
-      "title": "One Piece at a Time",
-      "topics": [
-        "INTELLIGENT_BLOCK"
-      ],
-      "kind": "note",
-      "priority": 3,
-      "blocker": false,
-      "next_action": "carry-forward",
-      "layers": [
-        {
-          "name": "IN A NUTSHELL",
-          "key": "nutshell",
-          "color": "#FFFFFF",
-          "tier": "primary",
-          "body": "INTELLIGENT_BLOCK · status DURABLE · event 2026-11-24 17:08:33.077777+00"
-        }
-      ]
-    },
-    {
-      "id": "idx-00386c0f-cdf6-4448-9959-86b097113974",
-      "title": "EXECUTION_RECEIPT",
-      "topics": [
-        "REFERENCE"
-      ],
-      "kind": "note",
-      "priority": 3,
-      "blocker": false,
-      "next_action": "carry-forward",
-      "layers": [
-        {
-          "name": "IN A NUTSHELL",
-          "key": "nutshell",
-          "color": "#FFFFFF",
-          "tier": "primary",
-          "body": "REFERENCE · status VERIFIED · event 2026-11-24 17:08:32.561077+00"
-        }
-      ]
-    },
-    {
-      "id": "idx-691d01a1-8c3e-4fec-b30c-79c72396c869",
-      "title": "A Chain With No Head Verifies Nothing",
-      "topics": [
-        "INTELLIGENT_BLOCK"
-      ],
-      "kind": "note",
-      "priority": 3,
-      "blocker": false,
-      "next_action": "carry-forward",
-      "layers": [
-        {
-          "name": "IN A NUTSHELL",
-          "key": "nutshell",
-          "color": "#FFFFFF",
-          "tier": "primary",
-          "body": "INTELLIGENT_BLOCK · status DURABLE · event 2026-11-24 16:30:05.455848+00"
-        }
-      ]
-    },
-    {
-      "id": "idx-a573cb6b-b008-426d-99b1-516da07f963f",
-      "title": "EXECUTION_RECEIPT",
-      "topics": [
-        "REFERENCE"
-      ],
-      "kind": "note",
-      "priority": 3,
-      "blocker": false,
-      "next_action": "carry-forward",
-      "layers": [
-        {
-          "name": "IN A NUTSHELL",
-          "key": "nutshell",
-          "color": "#FFFFFF",
-          "tier": "primary",
-          "body": "REFERENCE · status VERIFIED · event 2026-11-24 16:30:05.021831+00"
-        }
-      ]
-    },
-    {
-      "id": "idx-aa62f583-e446-4410-800b-a31be96a039e",
-      "title": "The Value Loop — The Whole Point of What We're Doing",
-      "topics": [
-        "INTELLIGENT_BLOCK"
-      ],
-      "kind": "note",
-      "priority": 3,
-      "blocker": false,
-      "next_action": "carry-forward",
-      "layers": [
-        {
-          "name": "IN A NUTSHELL",
-          "key": "nutshell",
-          "color": "#FFFFFF",
-          "tier": "primary",
-          "body": "INTELLIGENT_BLOCK · status DURABLE · event 2026-11-23 22:40:42.524793+00"
-        }
-      ]
-    },
-    {
-      "id": "idx-30018d11-6d87-4f40-ba73-09322aebe340",
-      "title": "EXECUTION_RECEIPT",
-      "topics": [
-        "REFERENCE"
-      ],
-      "kind": "note",
-      "priority": 3,
-      "blocker": false,
-      "next_action": "carry-forward",
-      "layers": [
-        {
-          "name": "IN A NUTSHELL",
-          "key": "nutshell",
-          "color": "#FFFFFF",
-          "tier": "primary",
-          "body": "REFERENCE · status VERIFIED · event 2026-11-23 22:40:41.997893+00"
-        }
-      ]
-    },
-    {
-      "id": "idx-e2fb3f16-3a51-4238-b311-bac497cd74e7",
-      "title": "The Sealed Door: Writer-Side Enforcement for Smart Note Filing",
-      "topics": [
-        "INTELLIGENT_BLOCK"
-      ],
-      "kind": "note",
-      "priority": 3,
-      "blocker": false,
-      "next_action": "carry-forward",
-      "layers": [
-        {
-          "name": "IN A NUTSHELL",
-          "key": "nutshell",
-          "color": "#FFFFFF",
-          "tier": "primary",
-          "body": "INTELLIGENT_BLOCK · status DURABLE · event 2026-11-23 22:27:27.582297+00"
-        }
-      ]
-    },
-    {
-      "id": "idx-7b0436a9-5203-49b4-a3c1-6e050fe50aa3",
-      "title": "EXECUTION_RECEIPT",
-      "topics": [
-        "REFERENCE"
-      ],
-      "kind": "note",
-      "priority": 3,
-      "blocker": false,
-      "next_action": "carry-forward",
-      "layers": [
-        {
-          "name": "IN A NUTSHELL",
-          "key": "nutshell",
-          "color": "#FFFFFF",
-          "tier": "primary",
-          "body": "REFERENCE · status VERIFIED · event 2026-11-23 22:27:27.049467+00"
         }
       ]
     },
