@@ -1,5 +1,5 @@
-Last verified: 2026-12-18T18:08:06Z (11:08 MST) — QUIET tick: tip 4013942c UNCHANGED, board #3361 631 UNCHANGED, 0 merges, governing breaches 427. Ledger sync hash 5fc57c75 entries 11871. gh-app-api healthy; PAT 401 standing (carried).
-## DIRECTOR SNAPSHOT 2026-12-18T18:08:06Z
+Last verified: 2026-12-18T18:38:06Z (10:38 PST) — QUIET tick: tip 4013942c UNCHANGED, board #3361 631 UNCHANGED, 0 merges, governing breaches 427. Ledger sync hash 1f39827e entries 11871. gh-app-api healthy; PAT 401 standing (carried).
+## DIRECTOR SNAPSHOT 2026-12-18T18:38:06Z
 - TIP: 4013942cdae7b6f524e8c9ba2d8ac565ac434c04 (git ls-remote, zero REST), UNCHANGED since 17:08Z. Branches: 1077.
 - BOARD #3361 (live): 631 comments UNCHANGED, last id 7843178056. No new comments, no [BUILDER] items, no naya2 relay. No cap trigger (631 << 2,300), no successor traffic — live board STAYS #3361.
 - CARRIED ALERT (17:08Z): DIRECT PUSH door-incomplete SN-5162..5164 (10b317c1/7f701655/4013942c, page-only, no capture/registry/index) — door cure owed [dock/KNOW]. No new pushes/merges this tick; governing breaches 427.
