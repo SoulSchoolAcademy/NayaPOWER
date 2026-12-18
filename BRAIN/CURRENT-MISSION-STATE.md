@@ -1,5 +1,5 @@
-Last verified: 2026-12-18T04:08:06Z (20:08 PST) — QUIET: tip c1aba429 UNCHANGED, board #3361 629 UNCHANGED, 0 merges, governing breaches 427. Ledger sync hash 2cf91632 entries 11857. gh-app-api healthy; PAT 401 standing (carried).
-## DIRECTOR SNAPSHOT 2026-12-18T04:08:06Z
+Last verified: 2026-12-18T04:38:06Z (20:38 PST) — QUIET: tip c1aba429 UNCHANGED, board #3361 629 UNCHANGED, 0 merges, governing breaches 427. Ledger sync hash 493461c4 entries 11857. gh-app-api healthy; PAT 401 standing (carried).
+## DIRECTOR SNAPSHOT 2026-12-18T04:38:06Z
 - TIP: c1aba429e7846044d4ab77260c7e39b59f28d0be UNCHANGED (git ls-remote, zero REST). Branches: 1075 (carried).
 - BOARD #3361 (live): 629 comments UNCHANGED, last id 7828547480 (Guardian ESCAPE on PR #3560 merge c1aba429: FAITHFULNESS_BLOB_DRIFT wisdom_today migration, hand cure owed [dock] before apply). No new comments, no [BUILDER] items, no naya2 relay. No cap trigger (629 << 2,300), no successor traffic — live board STAYS #3361.
 - MERGE RECEIPT WATCH: tip unchanged, 0 new merges, 0 new breaches, governing 427 (latest burst #424-#427 PRs #3564/#3562/#3561/#3560 merged 2026-12-18 01:58-01:59Z by SoulSchoolAcademy, all without 3-pass receipt). Carried: DIRECT PUSH adjudications, Guardian ESCAPE backlog incl. fb72aa8d hand-revert owed; security migrations on main NOT applied (Shawn protected gate), cure blob drift before apply.
