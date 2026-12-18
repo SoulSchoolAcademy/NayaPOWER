@@ -1,35 +1,35 @@
 {
-  "measured_at": "2026-12-17T21:14:40.281338+00:00",
+  "measured_at": "2026-12-18T00:41:02.680442+00:00",
   "probes": {
     "supabase_tables": {
       "status": "unknown",
       "evidence": "measurement unavailable: no SUPABASE_URL in this environment. Last verified baseline (2026-10-15, Management API): 22 tables, 12,026 rows \u2014 NOT re-measured this run. Row counts require an authenticated key (anon role is RLS-locked, 42501) \u2014 loud unknown, not fake green.",
-      "measured_at": "2026-12-17T21:14:25.141996+00:00"
+      "measured_at": "2026-12-18T00:40:49.144784+00:00"
     },
     "feeds": {
       "status": "amber",
-      "evidence": "live: today (5 items, 20:27:47 old), lists (5 items, 58 days, 4:54:44 old), spaces (5 items, 56 days, 18:11:22 old); missing/invalid: feed, reports, library, connect, ledger, connections, mail, settings, manifest",
-      "measured_at": "2026-12-17T21:14:29.404492+00:00"
+      "evidence": "live: today (5 items, 23:54:11 old), lists (5 items, 58 days, 8:21:08 old), spaces (5 items, 56 days, 21:37:46 old); missing/invalid: feed, reports, library, connect, ledger, connections, mail, settings, manifest",
+      "measured_at": "2026-12-18T00:40:53.148283+00:00"
     },
     "bridge": {
       "status": "red",
       "evidence": "PR #2679 closed (PR state: closed); bridge code in repo: not found at checked paths",
-      "measured_at": "2026-12-17T21:14:30.347156+00:00"
+      "measured_at": "2026-12-18T00:40:54.112630+00:00"
     },
     "rooms": {
       "status": "amber",
       "evidence": "0/9 on seeds, 7/9 loading, 0/9 unknown \u2014 hub/: mixed (seeds: OFFICIAL_NOTES; loaders: NayaPowerRuntime); hub/today: loading; hub/lists: mixed (seeds: SEED_; loaders: NayaPowerRuntime); hub/spaces: loading; hub/mail: loading; hub/reports: loading; hub/ledger: loading; hub/library: loading; hub/connections: loading",
-      "measured_at": "2026-12-17T21:14:34.375296+00:00"
+      "measured_at": "2026-12-18T00:40:56.664652+00:00"
     },
     "capture": {
       "status": "green",
-      "evidence": "latest run completed/success (1:39:01 old, event=schedule); 5/5 recent runs scheduled; recent success: True, recent failure: False",
-      "measured_at": "2026-12-17T21:14:34.826141+00:00"
+      "evidence": "latest run completed/success (1:15:06 old, event=schedule); 5/5 recent runs scheduled; recent success: True, recent failure: False",
+      "measured_at": "2026-12-18T00:40:57.120463+00:00"
     },
     "dock": {
       "status": "red",
       "evidence": "#2676 closed (CI failing); #2678 closed (merged) (CI failing); #2679 closed (CI failing); #2680 closed (merged) (CI failing); #2686 closed (CI failing)",
-      "measured_at": "2026-12-17T21:14:40.281279+00:00"
+      "measured_at": "2026-12-18T00:41:02.680380+00:00"
     }
   },
   "summary": {
