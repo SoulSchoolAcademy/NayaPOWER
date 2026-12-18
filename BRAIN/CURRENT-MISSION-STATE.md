@@ -1,6 +1,6 @@
-Last verified: 2026-12-18T20:38:06Z (12:38 PST) — tip 0e4a1073 UNCHANGED, board #3361 632 UNCHANGED, 0 merges, governing breaches 427. Ledger sync hash ba3fdece entries 11873. gh-app-api healthy (no 403, no stand_down); PAT 401 standing (carried). git ls-remote clean this tick.
-## DIRECTOR SNAPSHOT 2026-12-18T20:38:06Z
-- TIP: 0e4a10736deae0ca66b4cc974ec44c14cf4b9c94 UNCHANGED (git ls-remote, zero REST quota). Branches: 1078 (carried, not rechecked).
+Last verified: 2026-12-18T21:08:06Z (13:08 PST) — tip 0e4a1073 UNCHANGED, board #3361 632 UNCHANGED, 0 merges, governing breaches 427. Ledger sync hash d7b2f6cd entries 11873. gh-app-api healthy (no 403, no stand_down); PAT 401 standing (carried).
+## DIRECTOR SNAPSHOT 2026-12-18T21:08:06Z
+- TIP: 0e4a10736deae0ca66b4cc974ec44c14cf4b9c94 UNCHANGED (git ls-remote clean). Branches: 1078 (git ls-remote heads count this tick).
 - BOARD #3361 (live): 632 comments UNCHANGED, last id 7851029502. No new comments, no [BUILDER] items, no naya2 relay. No cap trigger (632 << 2,300), no successor traffic — live board STAYS #3361.
 - MERGE RECEIPT WATCH: tip unchanged, 0 merges, 0 new breaches, governing 427. Carried: SN-5162..5164 door-incomplete direct pushes (cure owed), breaches #424-#427, Guardian ESCAPE backlog incl. 2199cd26 + 0e4a1073 (branch guardian/revert-0e4a10736d pushed, hand PR/revert owed [dock]).
 - SECURITY STATE: migrations on main NOT applied — Shawn's gate; cure #3560 blob drift before apply.
