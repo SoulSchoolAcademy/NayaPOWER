@@ -1,6 +1,6 @@
-Last verified: 2026-12-18T00:08:06Z (16:08 PST) — QUIET: tip 696c8cbd UNCHANGED, board #3361 627 UNCHANGED. No new merges/breaches, governing 423. Ledger sync hash e9e4abd9 entries 11853. gh-app-api healthy; PAT 401 standing (carried).
-## DIRECTOR SNAPSHOT 2026-12-18T00:08:06Z
-- TIP: 696c8cbd56e49cb421063fbb52c254b5deaa4311 (git ls-remote, zero REST), UNCHANGED.
+Last verified: 2026-12-18T00:38:06Z (16:38 PST) — QUIET: tip 696c8cbd UNCHANGED, board #3361 627 UNCHANGED. No new merges/breaches, governing 423. Ledger sync hash cc5e1ee0 entries 11853. gh-app-api healthy; PAT 401 standing (carried).
+## DIRECTOR SNAPSHOT 2026-12-18T00:38:06Z
+- TIP: 696c8cbd56e49cb421063fbb52c254b5deaa4311 (git ls-remote, zero REST), UNCHANGED. Branches: 1074.
 - BOARD #3361 (live): 627 comments UNCHANGED, last id 7822006917. No new comments, no [BUILDER] items, no naya2 relay. No cap trigger (627 << 2,300), no successor traffic — live board STAYS #3361.
 - MERGE RECEIPT WATCH: tip unmoved, 0 merges, 0 new breaches, governing 423. Carried: DIRECT PUSH ec8410ec + 4be90a7e + 939d3f82 + b738427e adjudications, Guardian ESCAPE backlog incl. ec8410ec hand-revert (branch guardian/revert-ec8410ec40, hand PR owed [dock]), PR #3560 privacy gate, dailyreports/wisdomtoday regression.
 - TOP-10 (carried, re-ranked): (1) DIRECT PUSH 939d3f82 tombstone-deletion adjudication [dock]; (2) DIRECT PUSH b738427e adjudication + migration privacy verify before apply [dock]; (3) Guardian ESCAPE backlog + hand reverts incl. ec8410ec/e5ca0f66/4be90a7e/2d61d128/6db31134 [dock]; (4) resolve-current-truth NEW_RED cure (e5ca0f66) + chain cures; (5) PR #3560 privacy/migration gate [dock/Shawn]; (6) TIPVERIFY + cold-retrieve at 696c8cbd; (7) dailyreports/wisdomtoday wrong-product routes [CONNECT]; (8) STATE-CORE.json restore; (9) stale-state age alarm; (10) #3555/#3556 + queue-31 + LEARN 404 + breaches #409-#423 [dock].
