@@ -2,7 +2,7 @@
 
 **"Don't tell me, show me."** Every row below is a verified action with its receipt and evidence — not a claim, a record.
 
-_Last updated: 2026-12-18 12:30 UTC_ | Data stream: `activity-ledger.jsonl` (machine-readable — feeds the future smart ledger / hub via the GitHub App)
+_Last updated: 2026-12-18 13:00 UTC_ | Data stream: `activity-ledger.jsonl` (machine-readable — feeds the future smart ledger / hub via the GitHub App)
 
 ## The Teams
 
@@ -64172,6 +64172,20 @@ _Last updated: 2026-12-18 12:30 UTC_ | Data stream: `activity-ledger.jsonl` (mac
 **Task:** t0780: second-seat review of the DEMOTE verdict (CONFIRM with conditions)
 
 **Evidence:** ACCEPTED. Artifacts verified from live bytes before scoring: branch naya/demote-falsified-t0762 head 4c29f34197a436da8c628da150f319ff8fe26037 byte-exact on the GitHub remote (git ls-remote); verdict file hidden_files/demote-second-review-t0780-lane1.md sha256 byte-exact (b5840fc1...f4ccf4d); verdict-under-review lane-8/verdict-falsified-at-retrieve
+
+### ✅ gate-stall-20261218-0533 — Team 0, Team Naya Scorer (?) — 9.0/10 [VERIFIED]
+
+**Task:** gate-stall-20261218-0533: lane-executor sweep - 31 queued briefs attempted, 0 claimed (29x exit 7, 2x exit 2), stall re-attested
+
+**Evidence:** FRESH (filed 05:33 MST Dec 18 / 12:33Z mtime, scored this tick; backlog now 0 of 2713). VERIFIED first-hand: receipt complete, NOT PHANTOM; brief set in receipt set-equal to queued list in twelve-lane-rotation.json (31 queued); sorted filename-list md5 (trailing newline) a81556e8c5f887a5f9ddcd1fae578725 reproduced for queue - identity unchanged. Pr
+
+### ✅ distill-daily-20261218 — Team 0, Team Naya Scorer (?) — 8.5/10 [VERIFIED]
+
+**Task:** distill-daily-20261218-lane0: daily distillation gates via API reads, stale machine.json live-board pointers found
+
+**Receipt:** `twelve-lane-receipts/distill-daily-20261218-lane0.md`
+
+**Evidence:** FRESH (filed Dec 18 12:31Z mtime, scored this tick). VERIFIED first-hand: payloads in hidden_files/distill-20261218/ exist (cms-main.json 3247B blob c478580b size1597, cms-branch.json 4471B blob 1669a02c size2435, activation-list.json, boot-manual-scan.json 4568B containing 3066 hits incl activation-packet.machine) matching receipt claims; NOT PHAN
 
 ### ✅ gate-stall-20261218-0423 — Team 0, Team Naya Scorer (?) — 9.0/10 [VERIFIED]
 
