@@ -21,15 +21,15 @@
 --     (report_date, report_id, headline, lessons_summary, body_md,
 --      source_path, created_at, updated_at). Newest live row: 2026-12-14.
 --   The Smart Vault layer (citizen_vaults / vault_items, migration
---   20261130120000) is NOT yet applied in production; the vault leg below is
---   guarded so it switches itself on the day that layer lands, and can never
---   break the note flow before then.
+--   20261130120000) is NOT yet applied in production. This migration makes
+--   NO vault writes. Private Naya Notes are intentionally excluded from
+--   Wisdom Today and collective daily reports under SN-5135.
 --
 -- WHAT THIS FILE DOES
 --   1. Creates public.wisdom_today_items — the staging shelf: one row per
 --      note, per source, stamped with its calendar day.
---   2. AFTER INSERT triggers on smart_note_events and naya_notes stage every
---      new note onto the shelf (and into the vault, once the vault exists).
+--   2. An AFTER INSERT trigger on smart_note_events stages SMART_NOTE events.
+--      Naya Notes are private and never enter this collective surface.
 --   3. public.compose_daily_reports(p_date) rolls one day's shelf into
 --      hub_daily_intelligence_reports: one report per citizen, plus the
 --      whole-system report (report_id DIR-NAYANET-<date>) for the
@@ -63,9 +63,9 @@
 -- ROLLBACK (if ever needed, in the SQL Editor):
 --   select cron.unschedule('compose-daily-reports');
 --   drop trigger if exists trg_stage_wisdom_from_event on public.smart_note_events;
---   drop trigger if exists trg_stage_wisdom_from_naya_note on public.naya_notes;
 --   drop function if exists public.stage_wisdom_from_event();
---   drop function if exists public.stage_wisdom_from_naya_note();
+--   drop trigger if exists trg_stage_wisdom_from_naya_note on public.naya_notes; -- legacy, if previously installed
+--   drop function if exists public.stage_wisdom_from_naya_note(); -- legacy, if previously installed
 --   drop function if exists public.compose_daily_reports(date);
 --   drop table if exists public.wisdom_today_items;
 -- ═══════════════════════════════════════════════════════════════════════════
@@ -145,84 +145,16 @@ create trigger trg_stage_wisdom_from_event
   after insert on public.smart_note_events
   for each row execute function public.stage_wisdom_from_event();
 
--- ── 2b. Stage from citizens' Naya Notes (+ the vault leg) ──────────────────
-create or replace function public.stage_wisdom_from_naya_note()
-returns trigger
-language plpgsql
-security definer
-set search_path = public
-as $$
-declare
-  v_vault_id uuid;
-  v_hash     text;
-begin
-  insert into public.wisdom_today_items (
-    source_table, source_id, member_id, owner_alias, note_date,
-    subject, nutshell, body, privacy_state, status, source_created_at)
-  values (
-    'naya_notes', new.id, new.owner_id, new.owner_alias,
-    (new.created_at at time zone 'UTC')::date,
-    new.title,
-    new.title,
-    new.body,
-    'PRIVATE',
-    new.category,
-    new.created_at)
-  on conflict (source_table, source_id) do nothing;
+-- ── 2b. Naya Notes are deliberately excluded ───────────────────────────────
+-- SN-5135 defines Naya Notes as personal, non-shareable, and never part of
+-- the collective feed. Do not attach a staging trigger or vault side effect
+-- to this private Notes table from the Wisdom Today pipeline. A future
+-- owner-authorized private-vault integration must be a separate, owner-scoped
+-- path and must not feed the collective daily report.
 
-  -- VAULT LEG — "saved into the vault." Engages only when the Smart Vault
-  -- layer (migration 20261130120000) exists; fully exception-guarded so the
-  -- vault can never break note capture. Gets-or-creates the citizen's
-  -- PERSONAL vault by alias and shelves the note as a vault item.
-  if to_regclass('public.vault_items') is not null
-     and to_regclass('public.citizen_vaults') is not null
-     and new.owner_alias is not null then
-    begin
-      select vault_id into v_vault_id
-        from public.citizen_vaults
-       where alias = new.owner_alias and kind = 'PERSONAL'
-       limit 1;
-      if v_vault_id is null then
-        insert into public.citizen_vaults (alias, kind, display_name)
-        values (new.owner_alias, 'PERSONAL', new.owner_alias)
-        returning vault_id into v_vault_id;
-      end if;
-
-      begin
-        v_hash := encode(extensions.digest(coalesce(new.body, ''), 'sha256'), 'hex');
-      exception when others then
-        v_hash := md5(coalesce(new.body, '') || new.id::text);
-      end;
-
-      insert into public.vault_items (
-        vault_id, alias, ib_id, kind, title, nutshell, body_ref,
-        visibility, saved, source)
-      values (
-        v_vault_id, new.owner_alias, new.id::text, 'naya_note',
-        new.title, new.title,
-        jsonb_build_object('content_hash', v_hash, 'source_table', 'naya_notes',
-                           'source_id', new.id::text),
-        'PRIVATE', true, 'wisdom_today_sync')
-      on conflict do nothing;
-
-      update public.citizen_vaults
-         set last_write_at = now()
-       where vault_id = v_vault_id;
-    exception when others then
-      -- The vault leg is best-effort by design; the shelf row above is the
-      -- guarantee. Never raise into the note insert.
-      null;
-    end;
-  end if;
-
-  return new;
-end;
-$$;
-
-drop trigger if exists trg_stage_wisdom_from_naya_note on public.naya_notes;
-create trigger trg_stage_wisdom_from_naya_note
-  after insert on public.naya_notes
-  for each row execute function public.stage_wisdom_from_naya_note();
+/* LEGACY FUNCTION REMOVED: the previous version staged every naya_notes row,
+   including PRIVATE content, then the system-level report aggregated every
+   shelf row without a privacy filter. That contradicted SN-5135. */
 
 -- ── 3. The midnight composition ─────────────────────────────────────────────
 -- Rolls one day's shelf into hub_daily_intelligence_reports:
