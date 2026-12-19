@@ -1,0 +1,955 @@
+{
+  "schema": "naya.node-surface.v1",
+  "status": "DESIGN_ONLY_2026-12-19",
+  "companions": [
+    "node-surface.human.md",
+    "node-surface.ai.md"
+  ],
+  "placement": {
+    "surface_type": "dashboard_module_fullscreen_command_station",
+    "not_a_separate_app": true,
+    "host": "Dashboard (door 1 of 4: Dashboard, Personal, Business, Space)",
+    "entry": {
+      "host_element": "SMART LEDGER Smart Button",
+      "opens": "S1",
+      "deep_link_required": true,
+      "deep_link_note": "Dashboard may open straight into the Node view; same surface, no rebuild."
+    },
+    "framing": "Visual verification centre; the backend of the Dashboard made visible. Centre of gravity: the ledger - everything in the vault and everything happening in it."
+  },
+  "rulings_reflected": [
+    {
+      "ruling": "Universal-Save Law (Shawn, 2026-12-19)",
+      "effect": "Everything for a citizen saves into their Node/Vault by default; nothing saved outside it; Node home is the one home for everything, organized into areas with different permissions. Coverage beyond current machinery = G-16/G-17."
+    },
+    {
+      "ruling": "Saved-message placement (Shawn, 2026-12-19)",
+      "effect": "Saved messages live IN the citizen's vault (kind=saved_message); saving stops the recycling clock; saving is not permission; readable only via a citizen-initiated specific ask through ask->grant->read with a receipt. Production V2 seals saved_message absolutely, so this requires V3 = G-04."
+    },
+    {
+      "ruling": "Placement (Shawn, 2026-12-19) + scorecard decision",
+      "effect": "No separate Node app/station and no fifth citizen-facing hub; full command-station depth inside the Dashboard behind SMART LEDGER."
+    },
+    {
+      "ruling": "Live mail/messages/video",
+      "effect": "Absolutely never-read; no permission exists; unchanged."
+    },
+    {
+      "ruling": "Collective consent",
+      "effect": "Still Shawn's open ruling; machinery fails closed; surface offers no grant path (G-14)."
+    }
+  ],
+  "design_tokens": {
+    "ground": "obsidian/black",
+    "text": "white, high contrast (secondary >= 4.5:1)",
+    "objects": "jewel-like, layered, dimensional; flat cards fail review",
+    "colour_flow": [
+      "purple",
+      "indigo blue",
+      "emerald green",
+      "gold",
+      "orange",
+      "red",
+      "magenta",
+      "purple"
+    ],
+    "colour_rules": "flow orders journeys and state progressions only; never random per item; never doubled; never sole carrier of meaning (icon + word accompany every state)",
+    "button_standard": "Smart Button only, for every action including the Dashboard SMART LEDGER entry",
+    "text_style": "minimal text, mostly visuals"
+  },
+  "global_rules": [
+    "Nothing naked: no UUIDs, ib_id, task_ref, content_hash/item_version values, deny-reason codes, or key material in citizen-facing UI; internal identifiers travel in payloads/router state only.",
+    "Grants display purpose, never task_ref. Versions render as matches-approved / changed-since-approval.",
+    "DENIED vault_reads rows render actor_alias as a CLAIM with the standing honesty line; ALLOWED rows are key-proven.",
+    "vault_events is narrative, not evidence; vault_reads governs on any disagreement.",
+    "No nudging: nothing suggests widening a grant or pre-selects broader scope; the never-grant experience is complete.",
+    "The gate is the only read road: any non-owner substance resolution must call may_read_v2 in the same request and serve only on true.",
+    "No DELETE action exists anywhere (no application role holds DELETE on any vault table).",
+    "Client role is authenticated only; vault_access_keys is never queried (no client access exists)."
+  ],
+  "actors": {
+    "citizen": "identity = vault_session_alias() from JWT smart_alias; all owner reads/writes RLS-scoped to it; NULL alias = Node unavailable state",
+    "grantee_naya": "alias + raw key presented to vault_request_read / may_read_v2; no JWT alias of her own; the surface never holds a raw key",
+    "dashboard_host": "owns navigation, the SMART LEDGER button, deep links, and in-context ask presentation"
+  },
+  "real_functions": {
+    "vault_session_alias": {
+      "signature": "vault_session_alias() -> text",
+      "use": "F-01"
+    },
+    "vault_kind_is_sealed": {
+      "signature": "vault_kind_is_sealed(p_kind text) -> boolean",
+      "use": "F-09",
+      "today": "true only for saved_message"
+    },
+    "vault_request_read": {
+      "signature": "vault_request_read(uuid[], text, text, text, text, text='TASK') -> uuid",
+      "use": "F-02"
+    },
+    "vault_approve_grant": {
+      "signature": "vault_approve_grant(uuid, int=3600) -> boolean",
+      "use": "F-03/F-04",
+      "caps_seconds": {
+        "ONCE": 3600,
+        "TASK": 86400,
+        "min": 60
+      }
+    },
+    "vault_decline_grant": {
+      "signature": "vault_decline_grant(uuid) -> boolean",
+      "use": "F-05"
+    },
+    "vault_revoke_grant": {
+      "signature": "vault_revoke_grant(uuid) -> boolean",
+      "use": "F-06"
+    },
+    "vault_close_grant": {
+      "signature": "vault_close_grant(uuid) -> boolean",
+      "use": "F-07"
+    },
+    "may_read_v2": {
+      "signature": "may_read_v2(uuid, text, text=null, text=null) -> boolean",
+      "use": "F-08",
+      "note": "the gate; writes the receipt row"
+    },
+    "may_read": {
+      "signature": "may_read(uuid, text, text=null) -> boolean",
+      "use": "F-10",
+      "note": "V2 owner-only stub; never for grantees"
+    },
+    "may_share": {
+      "signature": "may_share(uuid, text, text=null) -> boolean",
+      "use": "F-11",
+      "note": "predicate only: owner and PUBLIC"
+    }
+  },
+  "real_tables": {
+    "citizen_vaults": {
+      "client_access": [
+        "SELECT",
+        "INSERT_PERSONAL",
+        "UPDATE_display_name"
+      ],
+      "surface_fields": [
+        "kind",
+        "display_name",
+        "state",
+        "item_count",
+        "last_write_at"
+      ]
+    },
+    "vault_items": {
+      "client_access": [
+        "SELECT",
+        "INSERT",
+        "UPDATE_organized_visibility_saved_lifecycle_state"
+      ],
+      "kinds": [
+        "smart_note",
+        "naya_note",
+        "walkthrough_answer",
+        "saved_message",
+        "file",
+        "save",
+        "connection",
+        "calendar_note",
+        "page_copy"
+      ],
+      "visibilities": [
+        "PRIVATE",
+        "CIRCLE",
+        "PUBLIC"
+      ]
+    },
+    "vault_grants": {
+      "client_access": [
+        "SELECT"
+      ],
+      "statuses": [
+        "PENDING",
+        "ACTIVE",
+        "DECLINED",
+        "REVOKED",
+        "CLOSED"
+      ],
+      "modes": [
+        "ONCE",
+        "TASK"
+      ],
+      "note": "EXPIRED is computed (expires_at<=now), never stored"
+    },
+    "vault_grant_items": {
+      "client_access": [
+        "SELECT"
+      ],
+      "note": "the allowed set; item_version compared in code, never displayed"
+    },
+    "vault_reads": {
+      "client_access": [
+        "SELECT"
+      ],
+      "note": "the evidence ledger; append-only for every caller; DENIED actor_alias is a claim"
+    },
+    "vault_events": {
+      "client_access": [
+        "SELECT",
+        "INSERT"
+      ],
+      "note": "narrative only, not evidence; V2 adds GRANT kind"
+    },
+    "vault_projection_outbox": {
+      "client_access": [
+        "SELECT",
+        "INSERT",
+        "UPDATE_consumed_at"
+      ],
+      "note": "guard trigger: PUBLIC and non-sealed only"
+    },
+    "vault_access_keys": {
+      "client_access": [],
+      "note": "no client access of any kind; hash-only storage; surface cannot list or mutate keys (G-07..G-10)"
+    }
+  },
+  "shelf_model": {
+    "law": "Universal-Save: everything of the citizen's lives in the Node, in areas with different permissions.",
+    "areas": [
+      {
+        "id": "sealed_never_read",
+        "name": "Sealed - Never-Read",
+        "contents": "live mail, messages, video (held outside vault tables; G-03)",
+        "permission": "none exists; held then deleted"
+      },
+      {
+        "id": "saved_conversations",
+        "name": "Saved Conversations",
+        "contents": "vault_items kind=saved_message inside the Node",
+        "permission": "shut by default; citizen-initiated specific ask only; post-V3 (G-04); production today: absolutely sealed"
+      },
+      {
+        "id": "mine",
+        "name": "Mine",
+        "contents": "citizen's vault_items in the PERSONAL vault, grouped into citizen areas",
+        "permission": "shut by default; per-item per-task expiring grants"
+      },
+      {
+        "id": "shared_out",
+        "name": "Shared Out",
+        "contents": "vault_items with visibility=PUBLIC + projection outbox state",
+        "permission": "separate owner-confirmed share act; unpublish is future-facing (G-15)"
+      },
+      {
+        "id": "collectives",
+        "name": "Collectives",
+        "contents": "COLLECTIVE vaults/items where visible",
+        "permission": "awaiting the consent rule; fails closed (G-14)"
+      }
+    ]
+  },
+  "derived_states": {
+    "grant": {
+      "Asking": "status=PENDING",
+      "Live": "status=ACTIVE and expires_at>now()",
+      "Changed since approval": "Live and any covered item current content_hash != pinned item_version (per item)",
+      "Used up": "status=ACTIVE and mode=ONCE and every covered item ALLOWED count >= max_reads_per_item",
+      "Expired": "status=ACTIVE and expires_at<=now() (computed; stored status unchanged)",
+      "Revoked by you": "status=REVOKED",
+      "Job ended": "status=CLOSED",
+      "Declined": "status=DECLINED"
+    },
+    "item_permission": [
+      "Sealed (kind sealed per vault_kind_is_sealed)",
+      "Open for a job (a Live grant covers it)",
+      "Being asked (a PENDING grant covers it)",
+      "Shut (otherwise)"
+    ],
+    "item_share": {
+      "PUBLIC": "Shared out",
+      "CIRCLE": "Shared with your circle (not public)",
+      "PRIVATE": "Not shared"
+    },
+    "note": "permission, share, and lifecycle states are independent labels; never collapsed into one."
+  },
+  "deny_reason_copy": {
+    "BAD_KEY": "The key didn't prove the name that was claimed.",
+    "SEALED_KIND": "Sealed - this can never be opened.",
+    "NO_LIVE_GRANT": "No live permission covered this.",
+    "TASK_MISMATCH": "The permission was for a different job.",
+    "ITEM_NOT_IN_GRANT": "This item wasn't in the permission.",
+    "VERSION_MOVED": "The item changed after approval.",
+    "EXPIRED": "The permission's time ran out.",
+    "REVOKED": "You had already revoked this permission.",
+    "CLOSED": "That job had already been ended.",
+    "READ_LIMIT": "The one-time read had already been used.",
+    "LEGACY_NO_TASK": "An old-style request named no job.",
+    "OWNER_CLAIM_UNPROVEN": "Someone claimed to be you without your session.",
+    "COLLECTIVE_NO_CONSENT": "Shared vaults are waiting for the consent rule."
+  },
+  "defaults": {
+    "resting_state": "shut",
+    "once_ttl_seconds": 3600,
+    "task_ttl_default_seconds": 3600,
+    "task_ttl_max_seconds": 86400,
+    "receipts": "always on; no toggle may be built",
+    "settings_storage": "client-local only; no server preference store exists in the vault package"
+  },
+  "screens": [
+    {
+      "id": "S0",
+      "name": "Dashboard entry",
+      "purpose": "The one door: Dashboard -> SMART LEDGER Smart Button -> Node view.",
+      "elements": [
+        "SMART LEDGER Smart Button (Smart Button standard)",
+        "optional badge: pending asks + new refusals (client-local seen marker)"
+      ],
+      "action_ids": [
+        "T-01"
+      ],
+      "states": [
+        "default",
+        "has_pending_asks",
+        "has_attempt_alerts"
+      ]
+    },
+    {
+      "id": "S1",
+      "name": "Node Home / Visual Verification Centre",
+      "purpose": "Full-screen command station: live ledger centre, areas around it.",
+      "elements": [
+        "Node jewel + state line",
+        "weekly summary line",
+        "attempt alert strip",
+        "ask strip (PENDING grants)",
+        "area entries: Sealed, Mine, Shared Out, Collectives",
+        "live ledger stream (newest reads + grant transitions)",
+        "footer entries: Keys, Prove My Vault, Receipts"
+      ],
+      "action_ids": [
+        "T-01",
+        "T-03",
+        "T-05",
+        "T-06"
+      ],
+      "states": [
+        "loading",
+        "empty_node",
+        "has_alerts",
+        "has_pending_asks",
+        "no_alias_unavailable",
+        "no_vault_row"
+      ]
+    },
+    {
+      "id": "S2",
+      "name": "Sealed (Never-Read)",
+      "purpose": "Live mail/messages/video: held, then deleted; never read; no permission exists.",
+      "elements": [
+        "wall visual",
+        "law statement",
+        "counts and holding-clock state (G-03 dependent)",
+        "Saved Conversations sub-area entry"
+      ],
+      "action_ids": [
+        "T-01"
+      ],
+      "states": [
+        "law_only_until_G-03",
+        "with_counts"
+      ]
+    },
+    {
+      "id": "S2b",
+      "name": "Saved Conversations",
+      "purpose": "Citizen-saved messages inside the Node: shut by default; citizen-initiated specific ask only (post-V3).",
+      "elements": [
+        "saved conversation list (kind=saved_message)",
+        "state label: Saved - shut",
+        "re-pull action (disabled pre-V3 with reason)",
+        "standing copy: saving stopped the recycling clock; saving is not permission"
+      ],
+      "action_ids": [
+        "T-01",
+        "F-09",
+        "G-04"
+      ],
+      "states": [
+        "shut",
+        "v3_pending",
+        "open_for_citizen_ask_post_V3"
+      ]
+    },
+    {
+      "id": "S3",
+      "name": "Mine",
+      "purpose": "Everything the citizen put in, in their areas, metadata-searchable.",
+      "elements": [
+        "area groups (organized labels / kind groups)",
+        "metadata search (title, nutshell, source, organized)",
+        "item jewels with permission/share/lifecycle state labels"
+      ],
+      "action_ids": [
+        "T-01",
+        "T-02",
+        "T-07",
+        "T-08"
+      ],
+      "states": [
+        "default",
+        "empty",
+        "filtered"
+      ]
+    },
+    {
+      "id": "S4",
+      "name": "The Ask (consent sheet)",
+      "purpose": "In-context permission decision for one PENDING grant; renders identically in Node view and host deep-link.",
+      "elements": [
+        "grantee display name (grantee_alias)",
+        "purpose in words",
+        "mode in words",
+        "exact items at current titles + changed-since-ask markers",
+        "Smart Buttons: Allow once / Allow for this job / Change selection / Decline"
+      ],
+      "action_ids": [
+        "F-03",
+        "F-04",
+        "F-05",
+        "G-05",
+        "G-06"
+      ],
+      "states": [
+        "pending",
+        "stale_reload_on_false",
+        "answered"
+      ]
+    },
+    {
+      "id": "S5",
+      "name": "Item Detail",
+      "purpose": "One item fully visible to its owner: state, permissions, receipt slice, share block.",
+      "elements": [
+        "citizen name for item + nutshell",
+        "permission/share/lifecycle state labels",
+        "substance area (G-02 dependent)",
+        "permissions on this item with Revoke",
+        "receipt slice",
+        "share block"
+      ],
+      "action_ids": [
+        "T-02",
+        "T-03",
+        "F-06",
+        "T-09",
+        "T-10",
+        "T-11",
+        "T-12",
+        "F-11",
+        "G-02"
+      ],
+      "states": [
+        "shut",
+        "open_for_job",
+        "shared",
+        "sealed_routes_to_S2b"
+      ]
+    },
+    {
+      "id": "S6",
+      "name": "Live Permissions",
+      "purpose": "Every grant by display state, with one-tap revoke and end-job.",
+      "elements": [
+        "grant jewels grouped by grantee",
+        "purpose, items, mode, time remaining",
+        "Revoke Smart Button",
+        "End job Smart Button",
+        "history segment linking to receipts"
+      ],
+      "action_ids": [
+        "T-01",
+        "F-06",
+        "F-07"
+      ],
+      "states": [
+        "live",
+        "asking",
+        "used_up",
+        "ended_history"
+      ]
+    },
+    {
+      "id": "S7",
+      "name": "Receipts",
+      "purpose": "The citizen's proof: allowed vs actually read, attempts with plain-word reasons, technical record one tap deeper.",
+      "elements": [
+        "views: by grant / by day / attempts",
+        "allowed list (grant_items)",
+        "actually read list (ALLOWED reads)",
+        "denied rows with plain-word reasons",
+        "claimed-actor honesty line",
+        "technical record toggle"
+      ],
+      "action_ids": [
+        "T-03",
+        "T-04",
+        "T-05"
+      ],
+      "states": [
+        "default",
+        "empty",
+        "attempts_filtered"
+      ]
+    },
+    {
+      "id": "S8",
+      "name": "Shared Out",
+      "purpose": "PUBLIC items and their travel state; publish/unpublish flows.",
+      "elements": [
+        "public item list",
+        "outbox state per item (waiting / carried)",
+        "publish preview + confirm (from S5)",
+        "unpublish with no-recall limit copy"
+      ],
+      "action_ids": [
+        "T-01",
+        "T-09",
+        "T-10",
+        "T-11",
+        "T-12",
+        "F-11",
+        "G-15"
+      ],
+      "states": [
+        "default",
+        "empty"
+      ]
+    },
+    {
+      "id": "S9",
+      "name": "Keys & Nayas",
+      "purpose": "Key face: designed experience; machinery mostly gap. Derived permission-history list labelled as such.",
+      "elements": [
+        "derived Nayas-in-permission-history list (labelled: not a key inventory)",
+        "key jewels (designed; disabled with reason)",
+        "Issue / Rotate / Retire (disabled, GAP)",
+        "standing copy: a key proves who is knocking; by itself it opens nothing"
+      ],
+      "action_ids": [
+        "T-01",
+        "T-03",
+        "G-07",
+        "G-08",
+        "G-09",
+        "G-10"
+      ],
+      "states": [
+        "derived_only",
+        "machinery_pending"
+      ]
+    },
+    {
+      "id": "S10",
+      "name": "Collectives",
+      "purpose": "Collective vaults shown as awaiting the consent rule; no grant actions.",
+      "elements": [
+        "collective vault/item list where visible",
+        "standing label: Awaiting the consent rule",
+        "open question in words"
+      ],
+      "action_ids": [
+        "T-14",
+        "G-14"
+      ],
+      "states": [
+        "awaiting_ruling"
+      ]
+    },
+    {
+      "id": "S11",
+      "name": "Prove My Vault",
+      "purpose": "Two-tier self-check: device tier real and non-mutating; server tier named not-yet-provable until G-13.",
+      "elements": [
+        "Tier 1 checks: session, only-mine response, sealed-no-grants, live-grant integrity, receipt reconciliation",
+        "Tier 2 checks rendered 'Not yet provable here'",
+        "button named 'Check my Node' until both tiers run"
+      ],
+      "action_ids": [
+        "F-01",
+        "F-09",
+        "T-01",
+        "T-03",
+        "G-13"
+      ],
+      "states": [
+        "tier1_pass",
+        "tier1_findings",
+        "tier2_unavailable"
+      ]
+    },
+    {
+      "id": "S12",
+      "name": "Defaults & Settings",
+      "purpose": "Client-side defaults only; no server preference store exists in the vault package.",
+      "elements": [
+        "shut by default (resting state, no toggle)",
+        "ONCE ttl default 3600s",
+        "TASK ttl default 3600s, citizen choice to 86400s",
+        "receipts always on (no toggle may be built)"
+      ],
+      "action_ids": [],
+      "states": [
+        "defaults_applied"
+      ]
+    }
+  ],
+  "action_registry": [
+    {
+      "id": "F-01",
+      "name": "Read session alias",
+      "actor": "citizen",
+      "binding_class": "FUNCTION",
+      "binding": "vault_session_alias() -> text",
+      "notes": ""
+    },
+    {
+      "id": "F-02",
+      "name": "Create an ask",
+      "actor": "grantee",
+      "binding_class": "FUNCTION",
+      "binding": "vault_request_read(p_item_ids uuid[], p_who text, p_naya_key text, p_task_ref text, p_purpose text, p_mode text='TASK') -> uuid",
+      "notes": "null return = refused, no reason channel"
+    },
+    {
+      "id": "F-03",
+      "name": "Approve ONCE",
+      "actor": "citizen",
+      "binding_class": "FUNCTION",
+      "binding": "vault_approve_grant(p_grant_id uuid, p_ttl_seconds int=3600) -> boolean",
+      "notes": "grant mode ONCE; ttl<=3600"
+    },
+    {
+      "id": "F-04",
+      "name": "Approve TASK",
+      "actor": "citizen",
+      "binding_class": "FUNCTION",
+      "binding": "vault_approve_grant(p_grant_id uuid, p_ttl_seconds int) -> boolean",
+      "notes": "grant mode TASK; ttl<=86400"
+    },
+    {
+      "id": "F-05",
+      "name": "Decline an ask",
+      "actor": "citizen",
+      "binding_class": "FUNCTION",
+      "binding": "vault_decline_grant(p_grant_id uuid) -> boolean",
+      "notes": ""
+    },
+    {
+      "id": "F-06",
+      "name": "Revoke a grant",
+      "actor": "citizen",
+      "binding_class": "FUNCTION",
+      "binding": "vault_revoke_grant(p_grant_id uuid) -> boolean",
+      "notes": ""
+    },
+    {
+      "id": "F-07",
+      "name": "Close a grant (end job)",
+      "actor": "citizen_or_grantee",
+      "binding_class": "FUNCTION",
+      "binding": "vault_close_grant(p_grant_id uuid) -> boolean",
+      "notes": ""
+    },
+    {
+      "id": "F-08",
+      "name": "Gated read attempt",
+      "actor": "grantee",
+      "binding_class": "FUNCTION",
+      "binding": "may_read_v2(p_item_id uuid, p_who text, p_naya_key text=null, p_task_ref text=null) -> boolean",
+      "notes": "writes exactly one vault_reads row per non-owner call"
+    },
+    {
+      "id": "F-09",
+      "name": "Classify a kind as sealed",
+      "actor": "any",
+      "binding_class": "FUNCTION",
+      "binding": "vault_kind_is_sealed(p_kind text) -> boolean",
+      "notes": "today: true only for saved_message"
+    },
+    {
+      "id": "F-10",
+      "name": "Owner open authorization predicate",
+      "actor": "citizen",
+      "binding_class": "FUNCTION",
+      "binding": "may_read(p_item_id uuid, p_who text, p_naya_key text=null) -> boolean",
+      "notes": "V2 owner-only stub; authorizes, fetches nothing"
+    },
+    {
+      "id": "F-11",
+      "name": "Verify share predicate after publish",
+      "actor": "citizen",
+      "binding_class": "FUNCTION",
+      "binding": "may_share(p_item_id uuid, p_who text, p_naya_key text=null) -> boolean",
+      "notes": "true iff owner and PUBLIC; writes nothing"
+    },
+    {
+      "id": "T-01",
+      "name": "Load Node home / asks / areas",
+      "actor": "citizen",
+      "binding_class": "TABLE",
+      "binding": "SELECT citizen_vaults, vault_items, vault_grants, vault_grant_items, vault_reads (RLS self-scoped)",
+      "notes": ""
+    },
+    {
+      "id": "T-02",
+      "name": "Load an item's full state",
+      "actor": "citizen",
+      "binding_class": "TABLE",
+      "binding": "SELECT vault_items + covering vault_grants/vault_grant_items + vault_reads for item; derive per derived_states",
+      "notes": ""
+    },
+    {
+      "id": "T-03",
+      "name": "Load receipts / live ledger stream",
+      "actor": "citizen",
+      "binding_class": "TABLE",
+      "binding": "SELECT vault_reads + vault_grants + vault_grant_items + vault_items.title",
+      "notes": ""
+    },
+    {
+      "id": "T-04",
+      "name": "Load technical record",
+      "actor": "citizen",
+      "binding_class": "TABLE",
+      "binding": "SELECT same tables as T-03, technical field set",
+      "notes": ""
+    },
+    {
+      "id": "T-05",
+      "name": "Load attempt alerts in-surface",
+      "actor": "citizen",
+      "binding_class": "TABLE",
+      "binding": "SELECT vault_reads WHERE decision='DENIED' (own vaults via RLS)",
+      "notes": ""
+    },
+    {
+      "id": "T-06",
+      "name": "Weekly summary in-surface",
+      "actor": "citizen",
+      "binding_class": "TABLE",
+      "binding": "Aggregate SELECT over own vault_grants + vault_reads (rolling 7 days)",
+      "notes": ""
+    },
+    {
+      "id": "T-07",
+      "name": "Organise / label an item",
+      "actor": "citizen",
+      "binding_class": "TABLE",
+      "binding": "UPDATE vault_items.organized",
+      "notes": ""
+    },
+    {
+      "id": "T-08",
+      "name": "Save / unsave an item",
+      "actor": "citizen",
+      "binding_class": "TABLE",
+      "binding": "UPDATE vault_items.saved",
+      "notes": ""
+    },
+    {
+      "id": "T-09",
+      "name": "Publish (visibility change)",
+      "actor": "citizen",
+      "binding_class": "TABLE",
+      "binding": "UPDATE vault_items.visibility='PUBLIC'",
+      "notes": ""
+    },
+    {
+      "id": "T-10",
+      "name": "Enqueue projection",
+      "actor": "citizen",
+      "binding_class": "TABLE",
+      "binding": "INSERT vault_projection_outbox (item_id, vault_id)",
+      "notes": "guard trigger enforces PUBLIC and non-sealed"
+    },
+    {
+      "id": "T-11",
+      "name": "Unpublish",
+      "actor": "citizen",
+      "binding_class": "TABLE",
+      "binding": "UPDATE vault_items.visibility='PRIVATE'",
+      "notes": "future-facing only; see G-15"
+    },
+    {
+      "id": "T-12",
+      "name": "Record share history",
+      "actor": "citizen",
+      "binding_class": "TABLE",
+      "binding": "INSERT vault_events (event_kind VISIBILITY/PROJECTION, actor_alias=session alias, detail)",
+      "notes": "narrative only, not evidence"
+    },
+    {
+      "id": "T-13",
+      "name": "Create PERSONAL vault row",
+      "actor": "citizen",
+      "binding_class": "TABLE",
+      "binding": "INSERT citizen_vaults (alias, kind='PERSONAL', display_name)",
+      "notes": "row only; provisioning whole is G-01/G-02"
+    },
+    {
+      "id": "T-14",
+      "name": "Load collective status",
+      "actor": "citizen",
+      "binding_class": "TABLE",
+      "binding": "SELECT citizen_vaults/vault_items WHERE visible to session",
+      "notes": ""
+    },
+    {
+      "id": "G-01",
+      "name": "Alias provisioning & account binding",
+      "actor": "citizen",
+      "binding_class": "GAP",
+      "binding": "none",
+      "notes": "closure: identity provisioning setting app_metadata.smart_alias + repair path"
+    },
+    {
+      "id": "G-02",
+      "name": "Body substance: add/open/resolve + atomic hash",
+      "actor": "citizen",
+      "binding_class": "GAP",
+      "binding": "none",
+      "notes": "closure: content service writing body_ref + recomputed content_hash atomically; non-owner reads call may_read_v2 in-request"
+    },
+    {
+      "id": "G-03",
+      "name": "Sealed live inventory + retention clock + deletion proof",
+      "actor": "citizen",
+      "binding_class": "GAP",
+      "binding": "none",
+      "notes": "closure: mail-layer controls S-6/S-7 (+S-8 target) and a displayable read model"
+    },
+    {
+      "id": "G-04",
+      "name": "V3 saved-message citizen-ask gating",
+      "actor": "citizen",
+      "binding_class": "GAP",
+      "binding": "none",
+      "notes": "closure: V3 migration removing saved_message from vault_kind_is_sealed AND citizen-origination enforcement for saved-message asks; live mail/messages/video stay never-read"
+    },
+    {
+      "id": "G-05",
+      "name": "Change selection (grant amendment)",
+      "actor": "citizen",
+      "binding_class": "GAP",
+      "binding": "none",
+      "notes": "interim: decline + new ask; closure: V3 owner-session PENDING-only amendment function or accept interim"
+    },
+    {
+      "id": "G-06",
+      "name": "Approval-time changes (mode switch, extend/renew)",
+      "actor": "citizen",
+      "binding_class": "GAP",
+      "binding": "none",
+      "notes": "interim: decline + re-ask / new ask; closure: V3 amendment/extension functions or accept interim"
+    },
+    {
+      "id": "G-07",
+      "name": "Key list",
+      "actor": "citizen",
+      "binding_class": "GAP",
+      "binding": "none",
+      "notes": "closure: SECURITY DEFINER metadata function returning naya_alias/created_at/revoked_at, never key_hash"
+    },
+    {
+      "id": "G-08",
+      "name": "Key issue",
+      "actor": "citizen",
+      "binding_class": "GAP",
+      "binding": "none",
+      "notes": "closure: server-side issuance returning the raw key exactly once; table stays client-inaccessible"
+    },
+    {
+      "id": "G-09",
+      "name": "Key rotate",
+      "actor": "citizen",
+      "binding_class": "GAP",
+      "binding": "none",
+      "notes": "closure: server-side atomic revoke-old + issue-new built on G-08/G-10"
+    },
+    {
+      "id": "G-10",
+      "name": "Key retire/revoke",
+      "actor": "citizen",
+      "binding_class": "GAP",
+      "binding": "none",
+      "notes": "closure: owner-checked definer revoke function or G-08 server path; existing grants unaffected"
+    },
+    {
+      "id": "G-11",
+      "name": "External ask/attempt delivery + seen state",
+      "actor": "citizen",
+      "binding_class": "GAP",
+      "binding": "none",
+      "notes": "interim: in-surface badges + client-local last-visit marker; closure: host notification integration + per-citizen surface-state store"
+    },
+    {
+      "id": "G-12",
+      "name": "Weekly summary scheduled delivery",
+      "actor": "citizen",
+      "binding_class": "GAP",
+      "binding": "none",
+      "notes": "interim: in-surface T-06; closure: host scheduled job over the same aggregates"
+    },
+    {
+      "id": "G-13",
+      "name": "Prove-My-Vault server attestation",
+      "actor": "citizen",
+      "binding_class": "GAP",
+      "binding": "none",
+      "notes": "closure: read-only server attestation returning signed timestamped Tier-2 results, writing nothing to vault_reads"
+    },
+    {
+      "id": "G-14",
+      "name": "Collective consent machinery",
+      "actor": "citizen",
+      "binding_class": "GAP",
+      "binding": "none",
+      "notes": "closure: Shawn's ruling first, then a V-next collective grant path + decision on the V1 team-alias RLS seam"
+    },
+    {
+      "id": "G-15",
+      "name": "Share recall + evidence-grade share receipt",
+      "actor": "citizen",
+      "binding_class": "GAP",
+      "binding": "none",
+      "notes": "closure: projection consumer recall/ack protocol + definer-written share record, or an accepted-risk ruling"
+    },
+    {
+      "id": "G-16",
+      "name": "Universal-save ingestion coverage",
+      "actor": "citizen",
+      "binding_class": "GAP",
+      "binding": "none",
+      "notes": "closure: per-class writer services honouring the hash rule + kind vocabulary extension + coverage registry"
+    },
+    {
+      "id": "G-17",
+      "name": "Area-level permission policies",
+      "actor": "citizen",
+      "binding_class": "GAP",
+      "binding": "none",
+      "notes": "closure: area-policy model + gate/request integration, or a ruling that per-item is permanent law"
+    }
+  ],
+  "action_registry_counts": {
+    "total": 42,
+    "FUNCTION": 11,
+    "TABLE": 14,
+    "GAP": 17
+  },
+  "prohibitions": [
+    "Never call may_read (legacy stub) for a grantee read.",
+    "Never call may_read_v2 on collective items or for negative testing from the surface (every call writes a receipt row).",
+    "Never present grants-derived grantee lists as a key inventory.",
+    "Never present an area label as a permission (G-17).",
+    "Never show the saved-message re-pull as working before G-04 (V3) lands.",
+    "Never fabricate sealed counts, clocks, or deletion proofs before G-03 lands."
+  ]
+}
