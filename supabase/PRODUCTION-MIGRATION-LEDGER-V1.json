@@ -5,7 +5,7 @@
   "source_project_ref": "dahisasgpfvziswqvmvm",
   "source_table": "supabase_migrations.schema_migrations",
   "authority_note": "Reconciled 2026-10-05 by Team Naya. Production ledger now records 165 applied migrations; EVENT_ID_REPLAY exact-payload reconciliation was applied and independently probed against SN-0357 with no duplicate event/receipt/block/lineage writes.",
-  "production_applied_count": 167,
+  "production_applied_count": 168,
   "production_applied": [
     {
       "version": "20260827011050",
@@ -1528,6 +1528,15 @@
       "statement_count": 51,
       "bytes": 49661,
       "status": "PRODUCTION_APPLIED"
+    },
+    {
+      "version": "20261219190000",
+      "name": "smart_vault_saved_message_ask_gate_v3",
+      "path": "supabase/migrations/20261219190000_smart_vault_saved_message_ask_gate_v3.sql",
+      "sha256": "b89cc92009e23912d034388e48e9b85c9bc831fdb9b9a03ae7953fddb7505c3f",
+      "statement_count": 1,
+      "bytes": 6442,
+      "status": "PRODUCTION_APPLIED"
     }
   ],
   "pending": [
@@ -1826,15 +1835,6 @@
       "sha256": "56860a056be3c817d31f69fa9654ab3958f5d806909ea3634cb04f1ff76a6d70",
       "statement_count": 4,
       "bytes": 21812,
-      "status": "PENDING_REVIEW_NOT_PRODUCTION_APPLIED"
-    },
-    {
-      "version": "20261219190000",
-      "name": "smart_vault_saved_message_ask_gate_v3",
-      "path": "supabase/migrations/20261219190000_smart_vault_saved_message_ask_gate_v3.sql",
-      "sha256": "b89cc92009e23912d034388e48e9b85c9bc831fdb9b9a03ae7953fddb7505c3f",
-      "statement_count": 1,
-      "bytes": 6442,
       "status": "PENDING_REVIEW_NOT_PRODUCTION_APPLIED"
     }
   ],
