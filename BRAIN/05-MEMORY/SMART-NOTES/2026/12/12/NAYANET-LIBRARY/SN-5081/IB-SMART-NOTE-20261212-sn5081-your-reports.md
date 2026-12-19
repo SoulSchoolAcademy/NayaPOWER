@@ -6,7 +6,7 @@ SN-5081 · SYSTEM / NayaNET Library
 
 **Category:** NayaNET Library
 
-**Kinds:** NayaNET Library · Your Reports
+**Kinds:** NayaNET Library · Daily Intelligence Report
 
 **Official live home:** https://nayanet.app/rooms/reports
 
@@ -60,7 +60,7 @@ The lesson: your days here are meant to be kept, and a kept record you cannot ye
 {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "Your Reports",
+  "headline": "Daily Intelligence Report",
   "description": "Your Reports is designed as the room of record: the day's reports, gathered day after day, so you can open a past day and read what your network produced, what you produced, and what it all added up to. It is fed by the same seam as Intel Today, with the day's Smart Notes distilled into the day's report and filed here in the family format. Today the room does not yet serve those reports — at the last live audit it served only install instructions — so this note teaches the design and states that stand plainly.",
   "datePublished": "2026-12-12T19:37:01Z",
   "articleSection": "NayaNET Library",
