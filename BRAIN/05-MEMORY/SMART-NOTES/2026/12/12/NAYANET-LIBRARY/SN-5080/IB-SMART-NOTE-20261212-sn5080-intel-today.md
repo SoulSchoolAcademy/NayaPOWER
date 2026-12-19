@@ -6,7 +6,7 @@ SN-5080 · SYSTEM / NayaNET Library
 
 **Category:** NayaNET Library
 
-**Kinds:** NayaNET Library · Intel Today
+**Kinds:** NayaNET Library · Wisdom Today
 
 **Official live home:** https://nayanet.app/rooms/today
 
@@ -59,7 +59,7 @@ The lesson: a network that learns must show its learning in one calm room, disti
 {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "Intel Today",
+  "headline": "Wisdom Today",
   "description": "Intel Today is the room designed to hold the day's intelligence: a Smart Note viewer where the distilled best of what the network wrote, learned, and decided in the last day stands as highlights, presented in the Queen's universal block so it reads the same way everything else does. That is the design of record — one calm room that answers, every morning, what the network learned today. Today the room does not yet show that intelligence: at the last live audit it served only install instructions, and this note teaches the design while stating that stand plainly.",
   "datePublished": "2026-12-12T19:36:54Z",
   "articleSection": "NayaNET Library",
