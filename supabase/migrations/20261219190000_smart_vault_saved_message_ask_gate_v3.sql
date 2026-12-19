@@ -1,0 +1,111 @@
+-- ═══════════════════════════════════════════════════════════════════
+-- SMART VAULT v3 (2026-12-19) — DRAFT, DESIGN ONLY, NOT APPLIED
+-- Design lane: Naya Resolve (Smart Vault V3 design pass, 2026-12-19).
+-- Design record: v3-design-delta.md (same package). This file is the
+-- saved-message ruling, and nothing else.
+--
+-- THE RULING (Shawn, 2026-12-19):
+--   Saved messages live in the citizen's own vault/Node — everything
+--   for a citizen saves into their Node; nothing is saved outside
+--   it. Saving is the citizen's choice and stops the recycling
+--   clock; saving is NOT permission to read. A saved message may be
+--   read ONLY when the citizen specifically asks for that message
+--   to be read — the specific ask is the permission, exercised
+--   through the normal ask → grant → read cycle, receipted like
+--   every grant. Live mail, live messages, and video remain
+--   ABSOLUTELY sealed — never read, no permission exists — and this
+--   file does not touch that law or the layer where it lives (live
+--   mail never enters vault_items at all; no vault function
+--   references the mail tables, V2 spec §7 S-5).
+--
+-- STATUS: DRAFT FILE ONLY — a design artifact in the workspace.
+-- Applying it (after V1 and V2) is a production database change and
+-- is the Human Director's tap.
+--
+-- PREREQUISITES: 20261130120000_smart_vault_layer_v1.sql and
+-- 20261219180000_smart_vault_grants_v2.sql applied first, in that
+-- order. This file assumes V2's vault_kind_is_sealed(text) exists.
+-- V1 and V2 files are UNTOUCHED by this migration.
+--
+-- WHAT THIS FILE DOES — one statement, by design:
+--   V2's sealed-kind list (S1, NAMED CHOICE 5 there) lives in ONE
+--   function so it can change in exactly one place. Every wall that
+--   enforces the sealed set DERIVES from that function — verified
+--   from V2's SQL, site by site:
+--     · vault_request_read (S7a) calls it per item (ask refusal);
+--     · vault_guard_grant_item_not_sealed (S5b) calls it (seating);
+--     · may_read_v2 (S8) step 4 calls it (the gate's hard-deny);
+--     · vault_guard_outbox_not_sealed (S5c) calls it (projection).
+--   No guard hardcodes the kind list, so replacing the function IS
+--   the whole change: 'saved_message' leaves the sealed set and
+--   becomes an ordinary default-shut vault kind — unreadable without
+--   a grant, grantable through the standard machinery (exact item,
+--   version pin, task, expiry, receipt), exactly like a note.
+--
+-- WHAT DOES NOT CHANGE:
+--   · The sealed set's other member does not exist: 'saved_message'
+--     was the ONLY kind in it. V1's kind CHECK admits nine kinds
+--     (smart_note, naya_note, walkthrough_answer, saved_message,
+--     file, save, connection, calendar_note, page_copy); there are
+--     no separate mail/message kinds inside the vault layer. After
+--     this file, the vault-layer sealed set is EMPTY — the ruling's
+--     content, not a defect. The seal machinery (this function, both
+--     trigger branches, gate step 4) remains fully in place and
+--     refuses any kind this function ever names again.
+--   · The projection outbox's other wall stands: PUBLIC items only.
+--     A PRIVATE saved message still cannot enter the outbox — it
+--     raises VAULT_PROJECTION_NOT_PUBLIC, not the sealed error.
+--   · The S5b/S5c trigger functions' sealed error text becomes
+--     dormant (it fires only for a named kind); those functions are
+--     NOT edited — if a future ruling seals a kind again, their
+--     messages are already correct.
+--   · Everything else in V2 is byte-identical: the grant lifecycle,
+--     the deny-reason ladder (I-22), the receipts ledger and its
+--     append-only guards, the COLLECTIVE fail-closed rule (spec
+--     §10.5, untouched), may_share, the S11 service-path revokes,
+--     RLS, TTL caps, approval re-pinning.
+--
+-- NAMED LIMITS (from the delta, §3 — recorded here so no reader
+-- mistakes this file for more than it is):
+--   · Item-specificity IS enforced: a grant names exact items at
+--     pinned versions, approved by the citizen's own session. A
+--     second saved message is never covered by a grant over the
+--     first.
+--   · Purpose text is caller-supplied; the machinery binds items,
+--     task, and time — it cannot verify the ask's words against the
+--     citizen's out-of-system request. The approval surface showing
+--     the exact items is the control.
+--   · Duration is the citizen's approval choice (ONCE or TASK),
+--     as for every kind. The ruling's "specific ask" maps most
+--     tightly onto ONCE; a saved_message ONCE-only restriction is
+--     an available tightening (one guard in vault_request_read),
+--     named in the delta and deliberately NOT implemented here —
+--     the ruling prescribes the normal cycle.
+--   · The gate cannot distinguish a forged grant from a real one —
+--     for any kind. V2's third wall for saved_message (the gate
+--     hard-deny) existed because no legitimate grant over it could
+--     exist; the ruling creates legitimate grants, so the wall
+--     comes down and a saved message's protection is the standard
+--     two walls: approval-gated seating, and no service-path
+--     seating (S11). The isolated battery proves this inversion
+--     honestly (T-20c-V3) rather than papering over it.
+--
+-- ROLLBACK: re-apply V2's S1 body (select p_kind in
+-- ('saved_message')) as a further forward migration. Rollback
+-- would re-seal saved messages against the Director's ruling; it
+-- is the Director's call, never a routine step.
+-- ═══════════════════════════════════════════════════════════════════
+
+-- ── V3 S1. The sealed-kind list, after the ruling: no vault kind ────
+-- is sealed. The function remains the ONE place a future
+-- conversation-shaped kind would be sealed (V2 NAMED CHOICE 5) —
+-- today, by the Director's ruling, it names none. CREATE OR REPLACE
+-- preserves the function's identity, volatility, and grants (V2 S11
+-- granted EXECUTE on it to authenticated).
+create or replace function public.vault_kind_is_sealed(p_kind text)
+returns boolean
+language sql
+immutable
+as $function$
+  select false;
+$function$;
