@@ -4,6 +4,8 @@ SN-5165 · WISDOM
 
 **Created:** 2026-12-19 06:59Z
 
+**Kinds:** Honor · Multiplication · Craft · Knowledge
+
 ## Hook
 
 A repair nobody can find the proof of is a repair the next person has to doubt, redo, or reopen, so work is only finished when its evidence stands in the place where the work is tracked.
