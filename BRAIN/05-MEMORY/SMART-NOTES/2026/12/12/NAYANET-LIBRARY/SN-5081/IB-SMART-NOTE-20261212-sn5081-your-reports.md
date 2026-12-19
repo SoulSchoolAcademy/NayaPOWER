@@ -1,4 +1,4 @@
-# Your Reports
+# Daily Intelligence Report
 
 SN-5081 · SYSTEM / NayaNET Library
 
