@@ -1,4 +1,4 @@
-# The Write Road Holds — A Fixture Proves It
+# The Write Road Holds — The Edit Rode Through
 
 SYNC FIXTURE · SYSTEM / Pipeline Proof
 
@@ -14,7 +14,7 @@ This note is a pipeline fixture, filed on purpose by the write-road cure seat on
 
 ## In a Nutshell
 
-FIRST STANDING: a fixture note proves the sync's write road by riding it — filed once, edited once, deleted once, in one pass, with the census watching every step.
+EDITED AND STANDING: a fixture note proves the sync's write road by riding it — filed once, edited once, deleted once, in one pass, with the census watching every step.
 
 ## What It's Not
 
@@ -66,7 +66,7 @@ The lesson: a road is only proven on the legs that can fail. Insert worked; upda
 {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "The Write Road Holds — A Fixture Proves It",
+  "headline": "The Write Road Holds — The Edit Rode Through",
   "description": "A labelled pipeline fixture proving the sync's write road end to end: filed, edited, and deleted in one pass, so an edit to a standing note reaches the store and the served feed.",
   "datePublished": "2026-12-19T21:40:00Z",
   "articleSection": "NayaNET Library",
