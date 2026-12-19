@@ -1,4 +1,4 @@
-# Intel Today
+# Wisdom Today
 
 SN-5080 · SYSTEM / NayaNET Library
 
