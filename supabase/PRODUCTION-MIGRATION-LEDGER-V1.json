@@ -1818,6 +1818,15 @@
       "statement_count": 61,
       "bytes": 22723,
       "status": "PENDING_REVIEW_NOT_PRODUCTION_APPLIED"
+    },
+    {
+      "version": "20261219180000",
+      "name": "smart_vault_grants_v2",
+      "path": "supabase/migrations/20261219180000_smart_vault_grants_v2.sql",
+      "sha256": "a22fd82b14a71f7e9c864fd26dc13c592f2e9d63160cee696fdac0ed1794e601",
+      "statement_count": 51,
+      "bytes": 49661,
+      "status": "PENDING_REVIEW_NOT_PRODUCTION_APPLIED"
     }
   ],
   "legacy_repository_snapshot_count": 95,
