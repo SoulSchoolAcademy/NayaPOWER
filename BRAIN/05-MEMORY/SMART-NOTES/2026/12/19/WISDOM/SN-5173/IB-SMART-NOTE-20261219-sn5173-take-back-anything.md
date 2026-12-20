@@ -4,6 +4,8 @@ SN-5173 · WISDOM
 
 **Created:** 2026-12-20 06:59Z
 
+**Kinds:** Honor · Multiplication · Craft · Knowledge
+
 ## Hook
 
 Access to what belongs to another person is never yours by default, by closeness, or by capability; it exists only where the owner has actually given it, for the exact thing they named.
