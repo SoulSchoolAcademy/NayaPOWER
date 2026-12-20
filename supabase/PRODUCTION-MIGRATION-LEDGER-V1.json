@@ -5,7 +5,7 @@
   "source_project_ref": "dahisasgpfvziswqvmvm",
   "source_table": "supabase_migrations.schema_migrations",
   "authority_note": "Reconciled 2026-10-05 by Team Naya. Production ledger now records 165 applied migrations; EVENT_ID_REPLAY exact-payload reconciliation was applied and independently probed against SN-0357 with no duplicate event/receipt/block/lineage writes.",
-  "production_applied_count": 168,
+  "production_applied_count": 171,
   "production_applied": [
     {
       "version": "20260827011050",
@@ -1537,6 +1537,33 @@
       "statement_count": 1,
       "bytes": 6442,
       "status": "PRODUCTION_APPLIED"
+    },
+    {
+      "version": "20261219200000",
+      "name": "smart_vault_keys_identity_v4",
+      "path": "supabase/migrations/20261219200000_smart_vault_keys_identity_v4.sql",
+      "sha256": "7c83645f4895c8bf60c7ecb40b455f7e6e06fc7ba27a3c6dc6a36df2d0d55a79",
+      "statement_count": 38,
+      "bytes": 40107,
+      "status": "PRODUCTION_APPLIED"
+    },
+    {
+      "version": "20261219210000",
+      "name": "smart_vault_collectives_v5",
+      "path": "supabase/migrations/20261219210000_smart_vault_collectives_v5.sql",
+      "sha256": "1544f49e16ca6346463181e0ef2c8514e5ca0bbedc04cdee50b9f8ac5630dd37",
+      "statement_count": 68,
+      "bytes": 59768,
+      "status": "PRODUCTION_APPLIED"
+    },
+    {
+      "version": "20261219220000",
+      "name": "smart_vault_lifecycle_delivery_v6",
+      "path": "supabase/migrations/20261219220000_smart_vault_lifecycle_delivery_v6.sql",
+      "sha256": "b36f52ea2b14c9e49aa84931abfcb0e74910764514edbfaeec1b26ca6932407e",
+      "statement_count": 97,
+      "bytes": 50002,
+      "status": "PRODUCTION_APPLIED"
     }
   ],
   "pending": [
@@ -1835,33 +1862,6 @@
       "sha256": "56860a056be3c817d31f69fa9654ab3958f5d806909ea3634cb04f1ff76a6d70",
       "statement_count": 4,
       "bytes": 21812,
-      "status": "PENDING_REVIEW_NOT_PRODUCTION_APPLIED"
-    },
-    {
-      "version": "20261219200000",
-      "name": "smart_vault_keys_identity_v4",
-      "path": "supabase/migrations/20261219200000_smart_vault_keys_identity_v4.sql",
-      "sha256": "7c83645f4895c8bf60c7ecb40b455f7e6e06fc7ba27a3c6dc6a36df2d0d55a79",
-      "statement_count": 38,
-      "bytes": 40107,
-      "status": "PENDING_REVIEW_NOT_PRODUCTION_APPLIED"
-    },
-    {
-      "version": "20261219210000",
-      "name": "smart_vault_collectives_v5",
-      "path": "supabase/migrations/20261219210000_smart_vault_collectives_v5.sql",
-      "sha256": "1544f49e16ca6346463181e0ef2c8514e5ca0bbedc04cdee50b9f8ac5630dd37",
-      "statement_count": 68,
-      "bytes": 59768,
-      "status": "PENDING_REVIEW_NOT_PRODUCTION_APPLIED"
-    },
-    {
-      "version": "20261219220000",
-      "name": "smart_vault_lifecycle_delivery_v6",
-      "path": "supabase/migrations/20261219220000_smart_vault_lifecycle_delivery_v6.sql",
-      "sha256": "b36f52ea2b14c9e49aa84931abfcb0e74910764514edbfaeec1b26ca6932407e",
-      "statement_count": 97,
-      "bytes": 50002,
       "status": "PENDING_REVIEW_NOT_PRODUCTION_APPLIED"
     }
   ],
