@@ -1836,6 +1836,15 @@
       "statement_count": 4,
       "bytes": 21812,
       "status": "PENDING_REVIEW_NOT_PRODUCTION_APPLIED"
+    },
+    {
+      "version": "20261219200000",
+      "name": "smart_vault_keys_identity_v4",
+      "path": "supabase/migrations/20261219200000_smart_vault_keys_identity_v4.sql",
+      "sha256": "7c83645f4895c8bf60c7ecb40b455f7e6e06fc7ba27a3c6dc6a36df2d0d55a79",
+      "statement_count": 38,
+      "bytes": 40107,
+      "status": "PENDING_REVIEW_NOT_PRODUCTION_APPLIED"
     }
   ],
   "legacy_repository_snapshot_count": 95,
