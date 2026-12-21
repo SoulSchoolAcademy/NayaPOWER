@@ -4,6 +4,8 @@ SN-5180 · WISDOM
 
 **Created:** 2026-12-21 07:00Z
 
+**Kinds:** Honor · Multiplication · Craft · Knowledge
+
 ## Hook
 
 A number can only measure the thing it was pointed at, so a piece of work can pass every check on its list and still be the wrong work entirely.
