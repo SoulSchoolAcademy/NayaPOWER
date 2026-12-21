@@ -11896,6 +11896,10 @@ NF.register(UNIT, {
   (function(){
     var SUPABASE_URL = 'https://dahisasgpfvziswqvmvm.supabase.co';
     var SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRhaGlzYXNncGZ2emlzd3F2bXZtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc2MjM3ODgsImV4cCI6MjEwMzE5OTc4OH0.zX2r3T23sKebUMBdNg-4Noxos8JFOHaK2rRwqAVXU_s';
+    // Key-road cure (2026-12-21): seat the anon key where the Node shell's road can
+    // reach it. It was scoped inside this block; the shell's fallback read a window
+    // name nothing assigned. The key's value does not change — only its reach.
+    window.NV_SUPABASE_ANON = SUPABASE_ANON;
     
     var sb = null;
     try {
