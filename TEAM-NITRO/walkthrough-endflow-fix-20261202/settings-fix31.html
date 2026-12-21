@@ -5906,5 +5906,348 @@ function fx15InitialColour(ch){
 })();
 
 </script>
+
+<style>
+/* FX42 — SETTINGS IN THE PHONE (2026-12-21, the captain's Christmas Charge build).
+   The home view becomes a stepped phone stage: the porch (emblem + the two
+   standing buttons + the way back to the Hub), a visible step indicator with
+   jewel dots, ONE board at a time in a stage that fits the phone, and a
+   Back / Next bar. Every value below is the page's own or the family's:
+   the row grid is FX35's own grid, verbatim; the pills are the page's own
+   .naya-btn dress; the dot colours are the Deep Palette in spectrum order.
+   Nothing above this seam is changed; removing this seam returns the base. */
+.panel-body.fx42-home{overflow:hidden !important}
+#view-home.fx42-on{display:flex !important;flex-direction:column;height:100%;min-height:0}
+#view-home.fx42-on .sr-home-emblem{flex:0 0 auto;max-height:92px;overflow:hidden}
+#view-home.fx42-on .sr-home-btns{flex:0 0 auto}
+#fx42-ind{flex:0 0 auto;text-align:center;padding:2px 18px 0}
+#fx42-ind .fx42-ind-t{font-size:19px;color:#fff;letter-spacing:.04em;line-height:1.15}
+#fx42-dots{display:flex;justify-content:center;gap:8px;padding:6px 0 0}
+.fx42-dot{width:15px;height:15px;min-height:15px;max-height:15px;border-radius:50%;border:2px solid var(--dc,#8e24aa);background:transparent;padding:0;cursor:pointer;box-sizing:border-box;flex:0 0 auto}
+.fx42-dot.on{background:var(--dc);box-shadow:0 3px 8px rgba(0,0,0,.55),inset 0 2px 3px rgba(255,255,255,.45)}
+#fx42-stage{position:relative;flex:1 1 auto;min-height:0;margin:4px 12px 2px}
+.fx42-step{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;padding:2px 2px 16px;box-sizing:border-box}
+.fx42-step[hidden]{display:none !important}
+#fx42-bar{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 14px 12px}
+#fx42-bar .naya-btn{min-width:96px}
+#view-home.fx42-on #fx35-pos{display:none !important}
+#view-home.fx42-on .sr-q-foot{display:none !important}
+/* One grid for every record row — FX35's own values, carried to every step. */
+.fx42-step .fx22-row{display:grid !important;grid-template-columns:minmax(0,1fr) 92px;grid-template-areas:"name btn" "val btn";column-gap:12px;align-items:center}
+.fx42-step .fx22-name{grid-area:name;min-width:0}
+.fx42-step .fx22-val{grid-area:val;min-width:0;white-space:normal;overflow-wrap:break-word;word-break:normal;line-height:1.35}
+.fx42-step .fx22-row > button{grid-area:btn;justify-self:end;width:86px;box-sizing:border-box}
+.fx42-step .fx22-row > .fx31-editor{grid-column:1 / -1;width:100%}
+/* Connect Your AI: no dimmed text — layered white, never gray (Design Laws §2). */
+#fx33-board .fx33-locked{opacity:1 !important}
+/* Install view: the standing button fits its board. */
+#view-install .sr-btn{max-width:100%;box-sizing:border-box;white-space:normal}
+/* The account step's own rows. */
+.fx42-note{font-size:17px;color:#fff;line-height:1.45}
+.fx42-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.fx42-dashrow{padding:2px 0 0}
+</style>
+<script>
+/* FX42 — SETTINGS IN THE PHONE (2026-12-21, the captain's Christmas Charge build).
+   Base: the LIVE Settings build (GitHub NayaPOWER, branch set-lane-universal-20261203,
+   TEAM-NITRO/walkthrough-endflow-fix-20261202/settings-fix31.html, sha256 f73c9aaa…)
+   served by worker naya-settings-universal at settings.nayanet.app/<alias>.
+   THE PHONE: the family's real phone form — the Black Diamond Phone of the walk
+   document (nayanet.app/walk, build 8c96a1f6…) — is already this page's own frame
+   (the walk phone was cloned FROM the Settings phone, per the walk document's own
+   record). FX42 keeps that frame and gives its home the phone's own discipline:
+   one step at a time, a visible step indicator, Back / Next that cycle.
+   WHAT IT DOES, in order:
+   1. The home view becomes a column: the porch (the standing emblem + the two
+      standing home buttons, untouched), the indicator, the stage, and the
+      phone's bar — Back · Your Hub · Next — where "Your Hub" is the real way
+      out (nayanet.app/hub), standing in the bar on every step and again, in
+      full words ("Back to your Hub"), on Step 11.
+   2. ELEVEN steps in the stage: the deck's six boards in the deck's own order,
+      then the four FX36 boards in their standing order, then a new eleventh
+      step, "Your account". (The brief named six — the deck's six. Four more
+      boards stand on the same home in the same dress; stepping only six would
+      leave the ~3,900px stack standing below the phone. All ten standing
+      boards step; nothing is left stacked.)
+   3. A visible indicator — "Step N of 11 · <name>", white, 19px — and eleven
+      jewel dots in Deep Palette spectrum order; every dot is a real button
+      that jumps to its step. Back / Next wrap (the deck's Forward cycling,
+      carried into the phone's bar). FX35's own indicator (#fx35-pos) and its
+      footer hide in this form only — superseded by the phone's indicator and
+      bar, which do their job; the deck's boards and save roads are untouched,
+      and FX42 strips fx35-off inside the stage so the deck can never hide a
+      board the phone is showing.
+   4. One grid for every record row — FX35's own grid values, carried to all
+      steps (FX35 covered two boards; the rest broke letter-by-letter).
+   5. Dead controls: PROFILE SETTINGS — its question view was retired by the
+      director's FIX30 ruling (the questions live in the walkthrough now) and
+      removed from the DOM by the universal reader seam; FIX30's capture-phase
+      guard swallows the tap whole (proven by driven probes 2026-12-21: no
+      document-level listener ever sees it). FX42 hears the tap at window
+      capture, one level before the guard, and goes to Step 1, Your record —
+      FIX30's own intended destination — where the same values are edited in
+      place. Connect Your AI
+      loses its dimmed dress (no gray — Design Laws §2) and gains one real
+      control: the road to the citizen's dashboard card, where FX33's own
+      record puts connection status and revocation. The connection's own
+      controls do NOT stand (the endpoint is not deployed; the package row is
+      the director's open ruling) — named, never faked.
+   6. The board-1 instruction made true: FX31's note said "Tap Edit on any
+      line" — the identity lines carry no Edit control, by design (FX19:
+      "Settings has no name control"). FX42 swaps that one sentence, exact
+      match, for the true one: "Where a line shows Edit, tap it to change it
+      here." Nothing else in the note changes.
+   7. Step 11, Your account, built in the page's own .ib-layer dress: the
+      citizen's Smart Name · Language (kept in Your record — a real button to
+      Step 1) · Notifications and Account & password named in plain words as
+      not built yet, with NO fake control standing in their place · the way
+      back to the Hub · Sign out on this device (clears the alias stamps from
+      this device only, then the front door — the Vault record is untouched).
+   8. The Install view's standing button fits its board (one CSS rule).
+   Saves: nothing in the save road is touched — FX31's editor, FIX6's sync and
+   FIX7's Vault write-through run exactly as they stood; re-proven on this
+   form by a driven change on the fixture citizen capv25walk, read back from
+   the store, and restored (the return carries the proof).
+   Removing this seam returns the base byte-for-byte. */
+(function () {
+  'use strict';
+  var STEPS = [
+    { id: 'fx22-vault',    name: 'Your record' },
+    { id: 'fx35-record2',  name: 'Your record — the rest' },
+    { id: 'fx20-privacy',  name: 'Page privacy' },
+    { id: 'setlinks-board', name: 'Your links' },
+    { id: 'fx32-connect',  name: 'Your Hub' },
+    { id: 'fx33-board',    name: 'Connect your AI' },
+    { id: 'fx36-census',   name: 'Skills, interests & more' },
+    { id: 'fx36-pages',    name: 'Page by page' },
+    { id: 'fx36-discover', name: 'Being found' },
+    { id: 'fx36-story',    name: 'Your story & work' },
+    { id: 'fx42-account',  name: 'Your account' }
+  ];
+  var DOTS = ['#8e24aa', '#0f52ba', '#0e7490', '#07925f', '#d4a017', '#c2410c', '#c62828', '#a21caf', '#3f51b5', '#6d28d9', '#0f52ba'];
+  var cur = 0, stageEl = null, indT = null, dotsEl = null;
+
+  function $(id) { return document.getElementById(id); }
+  function alias() {
+    try { return window.__nayaAlias || localStorage.getItem('nayanet_smart_alias') || (location.pathname.split('/')[1] || ''); }
+    catch (e) { return ''; }
+  }
+  function mk(tag, cls, text) {
+    var d = document.createElement(tag);
+    if (cls) d.className = cls;
+    if (text != null) d.textContent = text;
+    return d;
+  }
+  function pill(text, lc) {
+    var b = mk('button', 'naya-btn', text);
+    b.type = 'button';
+    b.style.setProperty('--lc', lc);
+    return b;
+  }
+  function linkPill(text, lc, href) {
+    var a = mk('a', 'naya-btn', text);
+    a.href = href;
+    a.style.setProperty('--lc', lc);
+    a.style.textDecoration = 'none';
+    return a;
+  }
+
+  /* ---- Step 11: Your account, in the page's own board dress ---- */
+  function buildAccount() {
+    var wrap = mk('div'); wrap.id = 'fx42-account';
+    var a = alias();
+    var rows = '';
+    rows += '<div class="fx22-row"><span class="fx22-name">Your Smart Name</span><span class="fx22-val">' +
+      (a ? a.replace(/[<>&]/g, '') : 'Not stamped on this device') + '</span></div>';
+    rows += '<div class="fx22-row"><span class="fx22-name">Language</span>' +
+      '<span class="fx22-val">Your language is kept with your record — the first step.</span>' +
+      '<button type="button" class="fx36-editbtn" id="fx42-lang-go">Step 1</button></div>';
+    rows += '<div class="fx22-row"><span class="fx22-name">Notifications</span>' +
+      '<span class="fx22-val">Not built yet. There is no switch to stand here until it is — and nothing fake stands in its place.</span></div>';
+    rows += '<div class="fx22-row"><span class="fx22-name">Account &amp; password</span>' +
+      '<span class="fx22-val">Not built yet. Changing a password has no road yet — when it stands, it stands here.</span></div>';
+    wrap.innerHTML = '<div class="ib-layer" style="--lc:#d4a017"><div class="ib-layer-body">' +
+      '<div class="sr-kicker">Your account</div>' + rows +
+      '<div class="fx42-actions" id="fx42-acct-actions"></div>' +
+      '<div class="fx42-note">Sign out clears your name from this device and takes you to the front door. Your record stays safe in your Vault.</div>' +
+      '</div></div>';
+    var acts = wrap.querySelector('#fx42-acct-actions');
+    acts.appendChild(linkPill('Back to your Hub', '#0f52ba', 'https://nayanet.app/hub'));
+    var so = pill('Sign out on this device', '#c62828');
+    so.addEventListener('click', function () {
+      try { localStorage.removeItem('nayanet_smart_alias'); localStorage.removeItem('nayanet_alias'); } catch (e) {}
+      location.href = 'https://nayanet.app/';
+    });
+    acts.appendChild(so);
+    wrap.querySelector('#fx42-lang-go').addEventListener('click', function () { show(0); });
+    return wrap;
+  }
+
+  /* ---- Connect Your AI: one real control — the dashboard road ---- */
+  function buildDashControl() {
+    var board = $('fx33-board');
+    if (!board || $('fx42-dash')) return;
+    var body = board.querySelector('.ib-layer-body') || board;
+    var row = mk('div', 'fx42-dashrow'); row.id = 'fx42-dash';
+    var note = mk('div', 'fx42-note', 'Your AI connection — its status and its off switch — lives on your dashboard card.');
+    var acts = mk('div', 'fx42-actions');
+    acts.appendChild(linkPill('Your dashboard', '#0f52ba', 'https://dashboard.nayanet.app/' + encodeURIComponent(alias())));
+    row.appendChild(note); row.appendChild(acts);
+    body.appendChild(row);
+  }
+
+  /* ---- The phone chrome: exit row, indicator, stage, bar ---- */
+  function buildChrome(home) {
+    var ind = mk('div'); ind.id = 'fx42-ind';
+    indT = mk('div', 'fx42-ind-t', '');
+    dotsEl = mk('div'); dotsEl.id = 'fx42-dots';
+    STEPS.forEach(function (s, i) {
+      var d = mk('button', 'fx42-dot');
+      d.type = 'button';
+      d.style.setProperty('--dc', DOTS[i]);
+      d.setAttribute('aria-label', 'Go to step ' + (i + 1) + ' — ' + s.name);
+      d.addEventListener('click', function () { show(i); });
+      dotsEl.appendChild(d);
+    });
+    ind.appendChild(indT); ind.appendChild(dotsEl);
+    home.appendChild(ind);
+
+    stageEl = mk('div'); stageEl.id = 'fx42-stage';
+    STEPS.forEach(function () {
+      var w = mk('div', 'fx42-step');
+      w.hidden = true;
+      stageEl.appendChild(w);
+    });
+    home.appendChild(stageEl);
+
+    var bar = mk('div'); bar.id = 'fx42-bar';
+    var back = pill('‹ Back', '#0f52ba');
+    back.addEventListener('click', function () { show(cur - 1); });
+    var hub = linkPill('Your Hub', '#07925f', 'https://nayanet.app/hub');
+    var next = pill('Next ›', '#8e24aa');
+    next.addEventListener('click', function () { show(cur + 1); });
+    bar.appendChild(back); bar.appendChild(hub); bar.appendChild(next);
+    home.appendChild(bar);
+  }
+
+  function show(i) {
+    if (!stageEl) return;
+    var n = STEPS.length;
+    cur = ((i % n) + n) % n;
+    for (var k = 0; k < stageEl.children.length; k++) {
+      var w = stageEl.children[k];
+      w.hidden = (k !== cur);
+      if (k === cur) { w.scrollTop = 0; }
+    }
+    var act = stageEl.children[cur];
+    if (act) {
+      var offs = act.querySelectorAll('.fx35-off');
+      for (var j = 0; j < offs.length; j++) offs[j].classList.remove('fx35-off');
+    }
+    if (indT) indT.textContent = 'Step ' + (cur + 1) + ' of ' + n + ' · ' + STEPS[cur].name;
+    if (dotsEl) {
+      for (var d = 0; d < dotsEl.children.length; d++) {
+        dotsEl.children[d].classList.toggle('on', d === cur);
+      }
+    }
+  }
+
+  var profileAt = 0;
+  function organize() {
+    var home = $('view-home');
+    if (!home) return;
+    if (!$('fx42-stage')) {
+      stageEl = null; buildChrome(home);
+      /* If the driver rebuilds the home view under a PROFILE SETTINGS tap,
+         the rebuilt phone lands on Step 1 — that tap's whole job. */
+      show(profileAt && Date.now() - profileAt < 3000 ? 0 : cur);
+    }
+    if (!$('fx42-account')) {
+      var acc = buildAccount();
+      acc.style.display = 'none';
+      home.appendChild(acc);
+    }
+    STEPS.forEach(function (s, i) {
+      var b = $(s.id);
+      var wrap = stageEl.children[i];
+      if (b && wrap && b.parentNode !== wrap) { wrap.appendChild(b); b.style.display = ''; }
+      if (b) b.classList.remove('fx35-off');
+    });
+    buildDashControl();
+    truthInstruct();
+  }
+
+  /* The board-1 instruction, made true (acceptance item 6): FX31's note says
+     "Tap Edit on any line" — but the identity lines (Name first among them)
+     carry no Edit control, by the family's own design (FX19: "Settings has
+     no name control"). The sentence is swapped, word for word, for the true
+     one; nothing else in the note changes. Exact-match only: if FX31's text
+     ever changes, this swap simply does not fire. */
+  function truthInstruct() {
+    var note = document.querySelector('#fx22-vault .fx31-note');
+    if (!note) return;
+    var OLD = 'Tap Edit on any line to change it here.';
+    if (note.textContent.indexOf(OLD) >= 0) {
+      note.textContent = note.textContent.replace(OLD, 'Where a line shows Edit, tap it to change it here.');
+    }
+  }
+
+  function mode() {
+    var home = $('view-home');
+    if (!home) return;
+    var on = !home.hidden && home.style.display !== 'none';
+    home.classList.toggle('fx42-on', on);
+    var panel = document.querySelector('.panel-body');
+    if (panel) panel.classList.toggle('fx42-home', on);
+    var nav = document.querySelector('.floatnav');
+    if (nav) nav.style.display = on ? 'none' : '';
+  }
+
+  /* PROFILE SETTINGS: the profile question view was retired by the director's
+     FIX30 ruling (2026-12-03 — the questions moved to the walkthrough) and the
+     universal reader seam removes #view-profile from the DOM ("one citizen,
+     one record, one surface"). FIX30's own guard hears the tap in document
+     capture phase and stops it dead (stopImmediatePropagation) — in the old
+     stack it scrolled the panel to the record board; in the phone that scroll
+     lands nowhere, so the button read as dead (driven probes, 2026-12-21:
+     the tap produced no document-level event past FIX30's guard at all).
+     FX42 hears the tap one level earlier — window capture, before FIX30's
+     document-capture guard — and takes the citizen to Step 1, Your record:
+     the same destination FIX30 intended, in the phone's form, where the same
+     values are edited in place. Propagation is NOT stopped: FIX30's guard
+     still runs after (it un-hides home and guards the retired view — both
+     harmless here), and nothing else is disturbed. */
+  window.addEventListener('click', function (ev) {
+    var t = ev.target && ev.target.closest ? ev.target.closest('[data-open="profile"]') : null;
+    if (t) { profileAt = Date.now(); show(0); }
+  }, true);
+
+  window.__fx42Report = function () {
+    return {
+      built: !!$('fx42-stage'),
+      step: cur + 1, of: STEPS.length, name: STEPS[cur].name,
+      steps: STEPS.map(function (s) {
+        var b = $(s.id);
+        return { id: s.id, adopted: !!(b && stageEl && b.parentNode === stageEl.children[STEPS.indexOf(s)]), off: b ? b.classList.contains('fx35-off') : null };
+      })
+    };
+  };
+
+  function boot() {
+    organize(); mode(); show(0);
+    var home = $('view-home');
+    if (home && window.MutationObserver) {
+      new MutationObserver(function () { organize(); mode(); }).observe(home, { childList: true, attributes: true, attributeFilter: ['hidden', 'style', 'class'] });
+    }
+    var app = $('sr-app');
+    if (app && window.MutationObserver) {
+      new MutationObserver(function () { organize(); mode(); }).observe(app, { childList: true, subtree: false });
+    }
+    var n = 0;
+    var iv = setInterval(function () { organize(); mode(); if (++n > 90) clearInterval(iv); }, 1500);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();
+</script>
 </body>
 </html>
