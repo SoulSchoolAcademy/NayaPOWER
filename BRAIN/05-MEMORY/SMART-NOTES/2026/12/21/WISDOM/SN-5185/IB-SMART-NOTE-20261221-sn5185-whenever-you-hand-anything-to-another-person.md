@@ -4,6 +4,8 @@ SN-5185 · WISDOM
 
 **Created:** 2026-12-22 06:59Z
 
+**Kinds:** Honor · Craft · Knowledge
+
 ## Hook
 
 Handing someone a bare choice when you already hold the evidence is not kindness, because it gives them your work to do while calling it respect.
