@@ -1507,7 +1507,7 @@ button.ib-n{transition:transform .18s ease,box-shadow .18s ease,filter .18s ease
   #fsView .depth-seal, #fsView .depth-seal img{width:44px;height:44px}
 }
 </style>
-<script>try{var __ua=(location.pathname.split('/').filter(Boolean).pop()||'').toLowerCase();if(__ua&&__ua.indexOf('.')<0&&__ua!=='index'){localStorage.setItem('nayanet_smart_alias',__ua);window.__nayaAlias=__ua;}}catch(e){}</script></head>
+<script>try{var __ua=(location.pathname.split('/').filter(Boolean).pop()||'').toLowerCase();if(__ua&&__ua.indexOf('.')<0&&__ua!=='index'){window.__nayaAlias=__ua;}}catch(e){}</script></head>
 <body>
 <div class="royal-frame" aria-hidden="true"><div class="rf-et top"></div><div class="rf-es left"></div><div class="rf-es right"></div><div class="rf-rim"></div><div class="rf-corner tl"></div><div class="rf-corner tr"></div><div class="rf-corner bl"></div><div class="rf-corner br"></div><div class="rf-n top"></div></div>
 
@@ -4694,6 +4694,59 @@ window.applyCitizen = function (m, alias) {
 window.__cloneReport = function () { return window.__cloneState; };
 </script>
 <script>
+/* STAGE B (S1 companion, 2026-12-19) — the citizen-session provider for the
+   Vault roads. The family's own road, the one the mail composers already
+   travel: alias + this device's key -> POST nayanet.app/api/welcome/
+   mail-session -> Supabase magic-link verify -> the citizen's OWN session.
+   The session is cached in the mail seam's own store ('naya.hub.mailsession'),
+   so whichever seam opens it first, every seam rides the same session.
+   Resolves '' when no session can be opened; callers then travel exactly
+   as they did before this seam stood. */
+(function(){
+  "use strict";
+  if (window.NayaVaultSession) return;
+  var SB='https://dahisasgpfvziswqvmvm.supabase.co';
+  var ANON='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRhaGlzYXNncGZ2emlzd3F2bXZtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc2MjM3ODgsImV4cCI6MjEwMzE5OTc4OH0.zX2r3T23sKebUMBdNg-4Noxos8JFOHaK2rRwqAVXU_s';
+  var INFLIGHT=null;
+  function cfgKey(){ try{ var C=window.NayaLiveFeedConfig||{}; return C.key||C.anonKey||C.anon_key||ANON; }catch(e){ return ANON; } }
+  function myAlias(){ try{ return (localStorage.getItem('nayanet_smart_alias')||'').trim().toLowerCase(); }catch(e){ return ''; } }
+  function myName(){ try{ return (localStorage.getItem('nayanet_smart_name')||'').trim(); }catch(e){ return ''; } }
+  function sessGet(a){ try{ var j=JSON.parse(sessionStorage.getItem('naya.hub.mailsession')||'null'); if(j&&j.alias===a&&j.access_token&&j.expires_at&&(+j.expires_at)>Date.now()/1000+60) return j.access_token; }catch(e){} return ''; }
+  function getKey(a){
+    var k=''; try{ k=localStorage.getItem('nayanet_vault_key')||''; }catch(e){}
+    if(k) return Promise.resolve(k);
+    return fetch(SB+'/rest/v1/nayanet_identities?alias=eq.'+encodeURIComponent(a)+'&select=device_key,name',{headers:{apikey:ANON,Authorization:'Bearer '+ANON},cache:'no-store'})
+      .then(function(r){ return r.json(); })
+      .then(function(rows){
+        if(!rows||!rows.length||!rows[0].device_key) throw new Error('no key registered');
+        var nm=myName();
+        if(rows[0].name&&nm&&String(rows[0].name).toLowerCase()!==nm.toLowerCase()) throw new Error('key under a different name');
+        try{ localStorage.setItem('nayanet_vault_key',rows[0].device_key); }catch(e){}
+        return rows[0].device_key;
+      });
+  }
+  function mint(a){
+    return getKey(a).then(function(k){
+      return fetch('https://nayanet.app/api/welcome/mail-session',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({alias:a,device_key:k})});
+    }).then(function(r){ return r.json(); }).then(function(j){
+      if(!j||!j.token_hash) throw new Error('the mail session could not be opened.');
+      return fetch(SB+'/auth/v1/verify',{method:'POST',headers:{apikey:cfgKey(),'Content-Type':'application/json'},body:JSON.stringify({type:'magiclink',token_hash:j.token_hash})});
+    }).then(function(r){ return r.json(); }).then(function(s2){
+      if(!s2||!s2.access_token) throw new Error('the mail session could not be verified.');
+      try{ sessionStorage.setItem('naya.hub.mailsession',JSON.stringify({alias:a,access_token:s2.access_token,refresh_token:s2.refresh_token||'',expires_at:s2.expires_at||0})); }catch(e){}
+      return s2.access_token;
+    });
+  }
+  window.NayaVaultSession = function(){
+    var a=myAlias(); if(!a) return Promise.resolve('');
+    var t=sessGet(a); if(t) return Promise.resolve(t);
+    if(INFLIGHT) return INFLIGHT;
+    INFLIGHT = mint(a).then(function(tok){ INFLIGHT=null; return tok; }, function(){ INFLIGHT=null; return ''; });
+    return INFLIGHT;
+  };
+})();
+</script>
+<script>
 
 /* --- FX23 — ITEM 8a: THE VAULT BRIDGE. About fix22 could only render
    walk answers already sitting in this origin's local stores
@@ -4726,6 +4779,9 @@ window.__cloneReport = function () { return window.__cloneState; };
   if (!window.NayaLiveFeedConfig) window.NayaLiveFeedConfig = CFG;
   var BOARD_WALK = [8,9,10,11,12,13,14,15,16,17,18,19,20,21,22];
   var st = { alias: '', stage: 'init', rows: 0, mappedWalk: 0, mappedNamed: 0, applied: false, error: '' };
+    var VTOK = '';
+  function vPrime() { if (VTOK) return Promise.resolve(VTOK); if (!window.NayaVaultSession) return Promise.resolve(''); return window.NayaVaultSession().then(function (t) { VTOK = t || ''; return VTOK; }); }
+  var vReady = vPrime();
   function val(v){ if(v==null||typeof v==='boolean') return ''; if(Object.prototype.toString.call(v)==='[object Array]') return v.filter(function(x){return x!=null&&typeof x!=='boolean'&&String(x).trim()!=='';}).join(', '); var s=String(v); return /^(false|true|undefined|null)$/.test(s.trim()) ? '' : s; }
   function clean(s){ return val(s).replace(/,([A-Z])/g, ', $1').replace(/\s+,/g, ',').trim(); }
   function normTitle(t){ return String(t||'').replace(/\u2019/g, "'").replace(/\s+/g, ' ').trim().toLowerCase(); }
@@ -4737,8 +4793,9 @@ window.__cloneReport = function () { return window.__cloneState; };
       if (location.search) grab(location.search.replace(/^\?/, ''));
       if (location.hash) { var h = location.hash.replace(/^#/, ''); var hi = h.indexOf('?'); grab(hi >= 0 ? h.slice(hi + 1) : h); }
       var a = clean(qp['alias'] || qp['smart-name'] || '');
-      if (a) { var al = a.toLowerCase(); try { localStorage.setItem('nayanet_smart_alias', al); } catch(e){} return al; }
+      if (a) { return a.toLowerCase(); }
     } catch(e){}
+    try { var na = clean(window.__nayaAlias || ''); if (na) return na.toLowerCase(); } catch(e){}
     try { var la = clean(localStorage.getItem('nayanet_smart_alias') || ''); if (la) return la.toLowerCase(); } catch(e){}
     try { var w = tryJSON(localStorage.getItem('naya.walk.v1') || 'null'); if (w && w.alias) return String(w.alias).toLowerCase(); } catch(e){}
     try { var s = tryJSON(localStorage.getItem('naya.settings.v1') || 'null'); if (s && s.alias) return String(s.alias).toLowerCase(); } catch(e){}
@@ -4867,7 +4924,7 @@ window.__cloneReport = function () { return window.__cloneState; };
     if (!CFG.url || !CFG.key || typeof fetch !== 'function') { st.stage = 'no-config'; return; }
     st.stage = 'fetching';
     var url = CFG.url + '/rest/v1/hub_smart_notes?select=ib_id,title,nutshell,author&author=eq.' + encodeURIComponent(alias);
-    fetch(url, { headers: { 'apikey': CFG.key, 'Authorization': 'Bearer ' + CFG.key }, cache: 'no-store' }).then(function(r){
+    vReady.then(function () { return fetch(url, { headers: { 'apikey': CFG.key, 'Authorization': 'Bearer ' + (VTOK || CFG.key) }, cache: 'no-store' }); }).then(function(r){
       if (!r.ok) throw new Error('HTTP ' + r.status);
       return r.json();
     }).then(function(rows){
@@ -5626,7 +5683,10 @@ window.__cloneReport = function () { return window.__cloneState; };
     document.head.appendChild(st);
   }
 
-  function hh(extra) { var h = { 'apikey': CFG.key, 'Authorization': 'Bearer ' + CFG.key }; if (extra) for (var k in extra) h[k] = extra[k]; return h; }
+    var VTOK = '';
+  function vPrime() { if (VTOK) return Promise.resolve(VTOK); if (!window.NayaVaultSession) return Promise.resolve(''); return window.NayaVaultSession().then(function (t) { VTOK = t || ''; return VTOK; }); }
+  var vReady = vPrime();
+function hh(extra) { var h = { 'apikey': CFG.key, 'Authorization': 'Bearer ' + (VTOK || CFG.key) }; if (extra) for (var k in extra) h[k] = extra[k]; return h; }
   function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
   function escA(s) { return esc(s).replace(/"/g, '&quot;'); }
   function uid() { return 'b' + Date.now().toString(36) + Math.floor(Math.random() * 1e4).toString(36); }
@@ -5663,6 +5723,7 @@ window.__cloneReport = function () { return window.__cloneState; };
   function viewerAlias() {
     var q = new URLSearchParams(location.search).get('viewer');
     if (q) return q.toLowerCase();
+    try { var sa = (localStorage.getItem('nayanet_smart_alias') || '').trim().toLowerCase(); if (sa) return sa; } catch (e) {}
     try { var w = JSON.parse(localStorage.getItem('naya.walk.v1') || 'null'); if (w && w.alias) return String(w.alias).toLowerCase(); } catch (e) {}
     try { var s = JSON.parse(localStorage.getItem('naya.settings.v1') || 'null'); if (s && s.alias) return String(s.alias).toLowerCase(); } catch (e) {}
     if (window.__viewerAlias) return String(window.__viewerAlias).toLowerCase();
@@ -5671,7 +5732,7 @@ window.__cloneReport = function () { return window.__cloneState; };
 
   /* ---------- the store (fx7 row contract) ---------- */
   function readRow(ibId) {
-    return fetch(BASE + '?ib_id=eq.' + encodeURIComponent(ibId) + '&select=ib_id,title,nutshell', { headers: hh(), cache: 'no-store' })
+    return vReady.then(function () { return fetch(BASE + '?ib_id=eq.' + encodeURIComponent(ibId) + '&select=ib_id,title,nutshell', { headers: hh(), cache: 'no-store' }); })
       .then(function (r) { if (!r.ok) throw new Error('GET HTTP ' + r.status); return r.json(); })
       .then(function (rows) { return (rows && rows[0]) || null; });
   }
@@ -6749,11 +6810,11 @@ window.__cloneReport = function () { return window.__cloneState; };
   function restJSON(path, method, body, extraHeaders) {
     var hdrs = body ? { 'Content-Type': 'application/json', 'Prefer': 'return=representation' } : {};
     if (extraHeaders) for (var k in extraHeaders) hdrs[k] = extraHeaders[k];
-    return fetch(CFG.url + '/rest/v1/' + path, {
+    return vReady.then(function () { return fetch(CFG.url + '/rest/v1/' + path, {
       method: method || 'GET',
       headers: hh(hdrs),
       body: body ? JSON.stringify(body) : undefined, cache: 'no-store'
-    }).then(function (r) { if (!r.ok) throw new Error((method || 'GET') + ' ' + path.split('?')[0] + ' HTTP ' + r.status); return r.status === 204 ? null : r.json(); });
+    }).then(function (r) { if (!r.ok) throw new Error((method || 'GET') + ' ' + path.split('?')[0] + ' HTTP ' + r.status); return r.status === 204 ? null : r.json(); }); });
   }
   DeckAdapter.prototype.loadProjects = function () {
     var self = this;
@@ -6937,7 +6998,10 @@ window.__cloneReport = function () { return window.__cloneState; };
   window.__setfix5Report = function () { return { applied: state.applied, alias: state.alias, filled: state.filled }; };
 
   function normTitle(t) { return String(t || '').replace(/\s+/g, ' ').trim().toLowerCase(); }
-  function hh(extra) { var h = { 'apikey': CFG.key, 'Authorization': 'Bearer ' + CFG.key }; if (extra) for (var k in extra) h[k] = extra[k]; return h; }
+    var VTOK = '';
+  function vPrime() { if (VTOK) return Promise.resolve(VTOK); if (!window.NayaVaultSession) return Promise.resolve(''); return window.NayaVaultSession().then(function (t) { VTOK = t || ''; return VTOK; }); }
+  var vReady = vPrime();
+function hh(extra) { var h = { 'apikey': CFG.key, 'Authorization': 'Bearer ' + (VTOK || CFG.key) }; if (extra) for (var k in extra) h[k] = extra[k]; return h; }
 
   function computeFilled() {
     var f = {}, filled = (window.__cloneState && window.__cloneState.filled) || [];
@@ -6950,7 +7014,7 @@ window.__cloneReport = function () { return window.__cloneState; };
 
   function saveField(field, value, done) {
     var spec = FIELDS[field], kind = spec[0], q = spec[1], alias = state.alias;
-    fetch(BASE + '?author=eq.' + encodeURIComponent(alias) + '&source=eq.vault-citizen-save&select=ib_id,title,nutshell&order=ib_id', { headers: hh(), cache: 'no-store' })
+    vReady.then(function () { return fetch(BASE + '?author=eq.' + encodeURIComponent(alias) + '&source=eq.vault-citizen-save&select=ib_id,title,nutshell&order=ib_id', { headers: hh(), cache: 'no-store' }); })
       .then(function (r) { if (!r.ok) throw new Error('GET HTTP ' + r.status); return r.json(); })
       .then(function (rows) {
         var target = null, qt = normTitle(q);
@@ -7170,11 +7234,14 @@ window.__cloneReport = function () { return window.__cloneState; };
   ensureStation();
 
   function normTitle(t) { return String(t || '').replace(/\s+/g, ' ').trim().toLowerCase(); }
-  function hh(extra) { var h = { 'apikey': CFG.key, 'Authorization': 'Bearer ' + CFG.key }; if (extra) for (var k in extra) h[k] = extra[k]; return h; }
+    var VTOK = '';
+  function vPrime() { if (VTOK) return Promise.resolve(VTOK); if (!window.NayaVaultSession) return Promise.resolve(''); return window.NayaVaultSession().then(function (t) { VTOK = t || ''; return VTOK; }); }
+  var vReady = vPrime();
+function hh(extra) { var h = { 'apikey': CFG.key, 'Authorization': 'Bearer ' + (VTOK || CFG.key) }; if (extra) for (var k in extra) h[k] = extra[k]; return h; }
 
   function saveField(field, value, done) {
     var spec = FIELDS[field], kind = spec[0], q = spec[1], alias = state.alias;
-    fetch(BASE + '?author=eq.' + encodeURIComponent(alias) + '&source=eq.vault-citizen-save&select=ib_id,title,nutshell&order=ib_id', { headers: hh(), cache: 'no-store' })
+    vReady.then(function () { return fetch(BASE + '?author=eq.' + encodeURIComponent(alias) + '&source=eq.vault-citizen-save&select=ib_id,title,nutshell&order=ib_id', { headers: hh(), cache: 'no-store' }); })
       .then(function (r) { if (!r.ok) throw new Error('GET HTTP ' + r.status); return r.json(); })
       .then(function (rows) {
         var target = null, qt = normTitle(q);
@@ -10448,7 +10515,10 @@ window.NAYA_PICS = ['/nayapic-naya-narzan.webp','/nayapic-naya-power.jpg','/naya
   var BASE = CFG.url + '/rest/v1/hub_smart_notes';
 
   function normTitle(t) { return String(t || '').replace(/\s+/g, ' ').trim().toLowerCase(); }
-  function hh(extra) { var h = { 'apikey': CFG.key, 'Authorization': 'Bearer ' + CFG.key }; if (extra) for (var k in extra) h[k] = extra[k]; return h; }
+    var VTOK = '';
+  function vPrime() { if (VTOK) return Promise.resolve(VTOK); if (!window.NayaVaultSession) return Promise.resolve(''); return window.NayaVaultSession().then(function (t) { VTOK = t || ''; return VTOK; }); }
+  var vReady = vPrime();
+function hh(extra) { var h = { 'apikey': CFG.key, 'Authorization': 'Bearer ' + (VTOK || CFG.key) }; if (extra) for (var k in extra) h[k] = extra[k]; return h; }
   /* every store call carries a 45-second abort: a stalled connection
      must surface as "did not save — try again", never as a board that
      sits on "Saving…" forever. */
@@ -10458,6 +10528,12 @@ window.NAYA_PICS = ['/nayapic-naya-narzan.webp','/nayapic-naya-power.jpg','/naya
       var ac = new AbortController();
       opts.signal = ac.signal;
       setTimeout(function () { try { ac.abort(); } catch (e) {} }, 45000);
+    }
+    if (window.NayaVaultSession && String(url).indexOf(BASE) === 0) {
+      return window.NayaVaultSession().then(function (tok) {
+        if (tok && opts.headers) opts.headers.Authorization = 'Bearer ' + tok;
+        return fetch(url, opts);
+      });
     }
     return fetch(url, opts);
   }
@@ -10618,7 +10694,10 @@ window.NAYA_PICS = ['/nayapic-naya-narzan.webp','/nayapic-naya-power.jpg','/naya
      is durable at any settle point. */
   var SC = window.NayaLiveFeedConfig || { url: 'https://dahisasgpfvziswqvmvm.supabase.co', key: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRhaGlzYXNncGZ2emlzd3F2bXZtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc2MjM3ODgsImV4cCI6MjEwMzE5OTc4OH0.zX2r3T23sKebUMBdNg-4Noxos8JFOHaK2rRwqAVXU_s' };
   var SBASE = SC.url + '/rest/v1/hub_smart_notes';
-  function shh(extra) { var h = { 'apikey': SC.key, 'Authorization': 'Bearer ' + SC.key }; if (extra) for (var k in extra) h[k] = extra[k]; return h; }
+    var VTOK = '';
+  function vPrime() { if (VTOK) return Promise.resolve(VTOK); if (!window.NayaVaultSession) return Promise.resolve(''); return window.NayaVaultSession().then(function (t) { VTOK = t || ''; return VTOK; }); }
+  var vReady = vPrime();
+function shh(extra) { var h = { 'apikey': SC.key, 'Authorization': 'Bearer ' + (VTOK || SC.key) }; if (extra) for (var k in extra) h[k] = extra[k]; return h; }
   function upsertRow(alias, ibId, title, value) {
     return window.NayaFirstClick.getRows(alias).then(function (rows) {
       var has = (rows || []).some(function (r) { return String(r.ib_id || '') === ibId; });
