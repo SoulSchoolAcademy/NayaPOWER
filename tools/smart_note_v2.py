@@ -1101,8 +1101,18 @@ def _field_words(text):
 # constant — the two call sites (_nutshell_text, retrieve) must never drift
 # apart again. A page with no nutshell section at all still fails closed
 # (B-49); this only widens the heading, never the fallback.
+# Blank-line widening (2026-12-22, Naya 5 cold-retrieve, tip 174b1d61):
+# 135 ACTIVE notes carry a nutshell heading whose lesson starts on the
+# very next line (no blank line) or whose heading ends in a colon
+# ("## In a nutshell:") — e.g. SN-1772, SN-2210, SN-4639, and RATIFIED
+# SN-0340. The old pattern required "NUTSHELL\n\n", so those lessons were
+# invisible to scoring and a title win failed closed
+# WINNER_EXPLANATION_EMPTY. Census at tip: content-blind ACTIVE notes
+# 658/2691 (24.5%) -> 523/2691 (19.4%) with this widening; the remainder
+# mostly use dictation headings ("## The law") with no nutshell at all.
 NUTSHELL_SECTION_RE = re.compile(
-    r"##(?:\s+[^\n]*)?(?:IN A )?NUTSHELL\n\n(.+?)(?:\n\n##|$)", re.S | re.I)
+    r"##(?:\s+[^\n]*)?(?:IN A )?NUTSHELL:?[ \t]*\n+(.+?)(?:\n##\s|\Z)",
+    re.S | re.I)
 
 def _nutshell_text(projection_path):
     """Return a note's IN A NUTSHELL lesson text for retrieval matching.
