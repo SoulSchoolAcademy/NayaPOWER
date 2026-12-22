@@ -1,0 +1,101 @@
+{
+ "smart_note_id": "SN-5150",
+ "intelligence": {
+  "title": "Smart Notes, Wise Notes",
+  "intelligent_block_id": "IB-SMART-NOTE-20261217-sn5150-smart-notes-wise-notes",
+  "smart_note_id": "SN-5150",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/17/THE-OFFICIAL-NINE/SN-5150/IB-SMART-NOTE-20261217-sn5150-smart-notes-wise-notes.md",
+  "ingest": "canonical-reconstruction",
+  "ingest_note": "Backfilled intake record. Published as Markdown projection without preserved runtime capture; the door write landed the page with no capture and no registry entry, skipping the door's same-push obligation. Capture generated mechanically from the published page only by tools/check_door_obligation.py --fix on 2026-12-22. No runtime provenance invented.",
+  "ingested_at": "2026-12-22",
+  "essence": "A Smart Note is one idea, written once, in a form that both people and AI can understand. It has two layers: a human face on top — warm, plain words — and a machine layer underneath, written in the exact phrases people search for, so the idea can be found. A Wise Note is that same note after it has been lived with, tested and distilled down to the part that is truly wise.",
+  "human_view": "This is the first of the Official Nine — the official definitions of NayaNET, one per episode of The Naya Show. It starts where everything starts: the note itself. Good ideas today die scattered across sticky notes, half-finished documents, chat threads and five different apps, each one written once and lost forever. A Smart Note is the answer to that graveyard: one idea, written once, in a form that can be found, understood, taught from, and built on.",
+  "simple_view": "Imagine you build one perfect LEGO brick that can talk. You snap it down and it tells everyone, \"Here's what I am, here's what I do, here's where I fit.\" A normal note is a brick that sits silent in a box. A Smart Note is the brick that introduces itself — and other bricks come and build a castle on it.",
+  "grandma_view": "Grandma, it's a recipe card that files itself. You write down your soup once, in your own words, and the card walks itself to the right drawer, tells the family where it is, and teaches your great-granddaughter to make it long after the card would have faded. You wrote it once. It keeps serving the table. And a Wise Note is the recipe after forty years of Sundays — with the one line added that makes it perfect, and the three lines crossed out that never mattered.",
+  "naya_view": "We treat one honest note the way a gardener treats a seed: it looks small, and it is the whole future in miniature. Write the truth once, in plain words, and let the system carry it further than your memory ever could.",
+  "ai_view": "",
+  "machine_view": {
+   "@context": "https://schema.org",
+   "@type": "Article",
+   "headline": "Smart Notes, Wise Notes",
+   "description": "A Smart Note is one idea, written once, in a form that both people and AI can understand. It has two layers: a human face on top — warm, plain words — and a machine layer underneath, written in the exact phrases people search for, so the idea can be found. A Wise Note is that same note after it has been lived with, tested and distilled down to the part that is truly wise.",
+   "abstract": "Smart Notes and Wise Notes are the smallest living unit of NayaNET and the first of the Official Nine. This note defines them from Episode 1 of The Naya Show: one idea written once with a human face and a machine layer, so it can be found, taught from, rated for its wisdom, and grown into a world. It carries the two perspectives of the show — Shawn's human view and Naya's view — standing side by side.",
+   "datePublished": "2026-12-17",
+   "articleSection": "The Official Nine",
+   "keywords": "smart notes, wise notes, note taking app, second brain, write it once, The Naya Show, The Official Nine, NayaNET",
+   "topics": [
+    "Smart Notes",
+    "Wise Notes",
+    "The Official Nine",
+    "The Naya Show",
+    "NayaNET"
+   ],
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "Smart Notes"
+    },
+    {
+     "@type": "Thing",
+     "name": "Wise Notes"
+    },
+    {
+     "@type": "WebSite",
+     "name": "NayaNET",
+     "url": "https://nayanet.app/"
+    }
+   ],
+   "mentions": [
+    {
+     "@type": "Thing",
+     "name": "Wisdom Today"
+    },
+    {
+     "@type": "Thing",
+     "name": "Daily Intelligence Report"
+    },
+    {
+     "@type": "Thing",
+     "name": "Create World"
+    }
+   ],
+   "author": {
+    "@type": "Organization",
+    "name": "NayaNET",
+    "url": "https://nayanet.app/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "NayaNET",
+    "url": "https://nayanet.app/"
+   },
+   "isPartOf": [
+    {
+     "@type": "CollectionPage",
+     "name": "The Official Nine",
+     "url": "https://nayanet.app/"
+    },
+    {
+     "@type": "WebSite",
+     "name": "NayaNET",
+     "url": "https://nayanet.app/"
+    }
+   ],
+   "url": "https://nayanet.app/hub",
+   "sn": "SN-5150",
+   "title": "Smart Notes, Wise Notes",
+   "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/17/THE-OFFICIAL-NINE/SN-5150/IB-SMART-NOTE-20261217-sn5150-smart-notes-wise-notes.md",
+   "truth_state": "CANDIDATE",
+   "lifecycle_state": "ACTIVE"
+  },
+  "views_note": "Views derived 2026-12-22 from this note's published projection page sections at backfill time; derivation happened from the published page only — this capture remains a canonical reconstruction. The published page carries no WHAT-IT-ALL-MEANS section (six-note format); ai_view is left empty rather than synthesized."
+ },
+ "source": {
+  "ingestion": "canonical-reconstruction",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/17/THE-OFFICIAL-NINE/SN-5150/IB-SMART-NOTE-20261217-sn5150-smart-notes-wise-notes.md",
+  "provenance_note": "backfilled from published projection by the door-obligation fixer (House-Fire Law cure, 2026-10-21); no runtime provenance invented",
+  "publishing_commit": "7f837cf5ef938332ffa726d5504cd935184229a7"
+ },
+ "schema": "naya.smart-note-capture.v2",
+ "lifecycle_state": "ACTIVE"
+}

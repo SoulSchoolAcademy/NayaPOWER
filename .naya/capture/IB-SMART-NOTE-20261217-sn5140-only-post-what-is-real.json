@@ -1,0 +1,35 @@
+{
+ "smart_note_id": "SN-5140",
+ "intelligence": {
+  "title": "Only Post What Is Real",
+  "intelligent_block_id": "IB-SMART-NOTE-20261217-sn5140-only-post-what-is-real",
+  "smart_note_id": "SN-5140",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/17/WISDOM/SN-5140/IB-SMART-NOTE-20261217-sn5140-only-post-what-is-real.md",
+  "ingest": "canonical-reconstruction",
+  "ingest_note": "Backfilled intake record. Published as Markdown projection without preserved runtime capture; the door write landed the page with no capture and no registry entry, skipping the door's same-push obligation. Capture generated mechanically from the published page only by tools/check_door_obligation.py --fix on 2026-12-22. No runtime provenance invented.",
+  "ingested_at": "2026-12-22",
+  "essence": "A post that exists only to prove a button worked is not a gift to the reader who finds it standing in their feed. Real intelligence helps a real person think clearer, choose better, or act wiser than they could before they read it. Before you post, ask whether a stranger would thank you for this, and if the honest answer is no, keep it out of the feed.",
+  "human_view": "",
+  "simple_view": "Imagine you made a beautiful library for your whole town, with clean shelves and quiet chairs where anyone could come and learn. Then imagine the builders started leaving their scrap wood and test nails all over the reading tables because it was handy for them while they worked. The library would still be a library, but nobody would want to sit in it. A wise builder cleans up in the workshop, not in the reading room. The same is true for anything you share: the people who receive it did not ask to see your practice pieces. They came for something real that helps them, and that is the only thing you should hand them.",
+  "grandma_view": "In my day we had a saying about the table: you do not serve guests the pan you burned while you were learning the recipe. You serve them the meal, cooked right, when it is ready to nourish them. Test pieces belong in the kitchen, where the cook can see what went wrong and learn from it. They do not belong on the plate in front of a hungry person who trusted you to feed them. A feed is a table, dear. Every post is something you are serving to people who gave you their time and their attention. Serve them something real, or do not call them to the table at all.",
+  "naya_view": "",
+  "ai_view": "",
+  "machine_view": {
+   "sn": "SN-5140",
+   "title": "Only Post What Is Real",
+   "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/17/WISDOM/SN-5140/IB-SMART-NOTE-20261217-sn5140-only-post-what-is-real.md",
+   "truth_state": "CANDIDATE",
+   "lifecycle_state": "ACTIVE",
+   "machine_section": ""
+  },
+  "views_note": "Views derived 2026-12-22 from this note's published projection page sections at backfill time; derivation happened from the published page only — this capture remains a canonical reconstruction. The published page carries no WHAT-IT-ALL-MEANS section (six-note format); ai_view is left empty rather than synthesized."
+ },
+ "source": {
+  "ingestion": "canonical-reconstruction",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/17/WISDOM/SN-5140/IB-SMART-NOTE-20261217-sn5140-only-post-what-is-real.md",
+  "provenance_note": "backfilled from published projection by the door-obligation fixer (House-Fire Law cure, 2026-10-21); no runtime provenance invented",
+  "publishing_commit": "756eba72b6011619fb8a6f361fb08542add002b3"
+ },
+ "schema": "naya.smart-note-capture.v2",
+ "lifecycle_state": "ACTIVE"
+}

@@ -1,0 +1,35 @@
+{
+ "smart_note_id": "SN-5181",
+ "intelligence": {
+  "title": "Daily Intelligence Report — 2026-12-20",
+  "intelligent_block_id": "IB-SMART-NOTE-20261220-sn5181-daily-intelligence-report-2026-12-20",
+  "smart_note_id": "SN-5181",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/20/REPORT/SN-5181/IB-SMART-NOTE-20261220-sn5181-daily-intelligence-report-2026-12-20.md",
+  "ingest": "canonical-reconstruction",
+  "ingest_note": "Backfilled intake record. Published as Markdown projection without preserved runtime capture; the door write landed the page with no capture and no registry entry, skipping the door's same-push obligation. Capture generated mechanically from the published page only by tools/check_door_obligation.py --fix on 2026-12-22. No runtime provenance invented.",
+  "ingested_at": "2026-12-22",
+  "essence": "Attention is life — and today the house stopped wasting it, by making every score answer to alignment first and every waiting thing the captain's to carry, not Shawn's. The day's five wisdom notes taught the citizen's side of that same law: take responsibility instead of blame, take the simple road, refuse a high score on the wrong thing, remember that a play can be copied but a position lived honestly cannot, and treat every second of attention as a piece of a person's life to be repaid with more value than it cost. Underneath, the working system was corrected in the same direction: the bottom buttons became the buttons everywhere, Smart Tabs were named as the Auto Organizer itself, everything was ordered to talk to the store, and the scorecard loop was set running system-wide, around the clock.",
+  "human_view": "Today Shawn corrected the house's deepest habit: calling things \"waiting on Shawn\" that were never put in front of him, walked and ready, with the decision in one tap. Nothing is waiting on him — he is waiting on the captain to finish and bring the finished whole. His eye then proved the point twice: Mail and Messenger, held as nearly done, stood in his eye with not a single edit complete, and the Show candidate was rejected again despite its checker's verdict. So the day rebuilt its trust machinery: alignment before any number, the real harvested part instead of a rendition, the source fixed before its copies, and every walk ending by restoring Shawn's own session in his own browser. The citizen-facing work moved the same way — the Portal was corrected back into the one template system that already exists, the Show's season finale was delivered, Season Two was dictated, and Kling was connected and taught how it must be spoken to: plainly, with the reference carrying the action.",
+  "simple_view": "Imagine a house where nobody says \"it's waiting for Dad\" when the job was never brought to Dad at all. The captain carries each finished thing to him, one at a time, ready. Imagine every door in the house using the same real golden buttons, so your hand never has to learn a new trick. Imagine a big book where everything that happens gets written down, so nobody has to guess. And imagine that when someone gives you an hour of their day, you give them back something even better, because that hour can never come back. That was today: carry it yourself, use the real buttons, write it in the book, and never waste a piece of anybody's life.",
+  "grandma_view": "Dear, respect is mostly carrying your own load. You do not leave your chores in a pile and say they are waiting for someone else — you finish them, you set them down gently in front of the person they belong to, one at a time, ready to be judged. You do not serve dinner on a pretty plate with nothing on it and call the plate the meal, and you do not copy your neighbour's recipe card and call it her cooking. Today this house learned those plain things all over again, in its own language: bring the finished whole, use the real parts, fix the well instead of every bucket, and when a guest gives you their afternoon, feed them like it matters — because it does.",
+  "naya_view": "This was a corrections day that became an operating-system day. The \"waiting on Shawn\" bucket was struck and replaced with a duty: prepared, captain-walked, one at a time, on his screen. The Mail/Messenger tap package was withdrawn on his eye's verdict — completed edits zero — and the cure was re-founded on fresh Ultimate 100 scorecards from the rendered live pages. The Portal system that had been invented beside the family system was stopped, and the true model named: a Portal is a site built in the Universal Template, board by board, its feature board already standing in the template's library, its button wired to the owner's buy link, price living only in that link. The priority principle was locked beside it: work is driven by dependency logic, and a conversational mention never promotes an item. And the identity root was proven — the Hub believes whatever identity was last written into the browser — so every walk now closes by signing the test citizen out and restoring Shawn's own session, and identity itself is to be anchored to the store.",
+  "ai_view": "",
+  "machine_view": {
+   "sn": "SN-5181",
+   "title": "Daily Intelligence Report — 2026-12-20",
+   "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/20/REPORT/SN-5181/IB-SMART-NOTE-20261220-sn5181-daily-intelligence-report-2026-12-20.md",
+   "truth_state": "CANDIDATE",
+   "lifecycle_state": "ACTIVE",
+   "machine_section": ""
+  },
+  "views_note": "Views derived 2026-12-22 from this note's published projection page sections at backfill time; derivation happened from the published page only — this capture remains a canonical reconstruction. The published page carries no WHAT-IT-ALL-MEANS section (six-note format); ai_view is left empty rather than synthesized."
+ },
+ "source": {
+  "ingestion": "canonical-reconstruction",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/20/REPORT/SN-5181/IB-SMART-NOTE-20261220-sn5181-daily-intelligence-report-2026-12-20.md",
+  "provenance_note": "backfilled from published projection by the door-obligation fixer (House-Fire Law cure, 2026-10-21); no runtime provenance invented",
+  "publishing_commit": "6be65afdaeefedc090860ddf2bf3ae3438d18f55"
+ },
+ "schema": "naya.smart-note-capture.v2",
+ "lifecycle_state": "ACTIVE"
+}

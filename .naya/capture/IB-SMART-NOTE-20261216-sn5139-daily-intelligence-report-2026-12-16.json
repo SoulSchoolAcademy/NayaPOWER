@@ -1,0 +1,35 @@
+{
+ "smart_note_id": "SN-5139",
+ "intelligence": {
+  "title": "Daily Intelligence Report — 2026-12-16",
+  "intelligent_block_id": "IB-SMART-NOTE-20261216-sn5139-daily-intelligence-report-2026-12-16",
+  "smart_note_id": "SN-5139",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/16/REPORT/SN-5139/IB-SMART-NOTE-20261216-sn5139-daily-intelligence-report-2026-12-16.md",
+  "ingest": "canonical-reconstruction",
+  "ingest_note": "Backfilled intake record. Published as Markdown projection without preserved runtime capture; the door write landed the page with no capture and no registry entry, skipping the door's same-push obligation. Capture generated mechanically from the published page only by tools/check_door_obligation.py --fix on 2026-12-22. No runtime provenance invented.",
+  "ingested_at": "2026-12-22",
+  "essence": "Believe the artifact, not the announcement — that was the day the chain was cured, the unlocking door was named, and every conflict was filed for a ruling instead of being averaged away. The sync-to-served-feed chain was cured at the chain level and proven by a note standing in the served feed, while five design-book conflicts were filed as ruling requests so ratified law, not a builder's guess, decides the shape, the order, the palette, and the scale. Shawn set Law Number One — no work without the Official Naya Tool Set — settled the Daily Intelligence Report name and the one-content, three-outputs model, and made being mentioned by AI the number one goal; the day's stalls, the sync failures that followed the cure and the missed book-audio deadline, were named in the open with their blockers.",
+  "human_view": "A citizen does not care what a run announced; they care whether the note they were promised is standing where they can read it, whether mail and posting actually work at their seat, and whether the pages they learn from keep one rhythm, one palette, and one promise of privacy. Today served that citizen in the honest way: the road to the feed was repaired instead of one note being rescued by hand, private Naya Notes were pinned as never shared, and every unfinished thing was left visible with its owner and its blocker, not smoothed over in a summary.",
+  "simple_view": "Imagine a shop that only opens when every box in a long line has crossed a bridge, and a carrier who keeps forgetting which boxes already crossed. The wise fix is not to push harder: write down each box as it crosses, open the shop first with what is already there, and say out loud when a box falls. And when three storybooks disagree about the rules of a game, you do not invent a fourth rule — you follow the rulebook the family signed, and you ask the grown-up in charge to settle the rest.",
+  "grandma_view": "We always walked out to look at the fence before we told the neighbours it was mended, we kept a ledger by the door because memory drops what the day interrupts, and we knew a diary with a lock is not a poster for the classroom wall. Today the machine was taught those same habits. It was also taught the harder one: when the same try fails the same way all day, the world is not asking for more force — it is asking for a different road, named honestly.",
+  "naya_view": "The machine distillation succeeded today: nine notes (SN-5129–SN-5137) were distilled in one group into SN-5138 \"The Itself\", filed and verified, essence ES-0336, with a Kinds line added in place (Honor · Multiplication · Craft · Knowledge; updated blob 396c0d61440f1923989a9b86e107512cf38292e9) because the machine's content carried all four kinds but carried no Kinds line. This report is machine daily run #33 and remains a watched run — the captain's read is owed before this is routine. No Naya Notes were filed on GitHub for 2026-12-16.",
+  "ai_view": "",
+  "machine_view": {
+   "sn": "SN-5139",
+   "title": "Daily Intelligence Report — 2026-12-16",
+   "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/16/REPORT/SN-5139/IB-SMART-NOTE-20261216-sn5139-daily-intelligence-report-2026-12-16.md",
+   "truth_state": "CANDIDATE",
+   "lifecycle_state": "ACTIVE",
+   "machine_section": ""
+  },
+  "views_note": "Views derived 2026-12-22 from this note's published projection page sections at backfill time; derivation happened from the published page only — this capture remains a canonical reconstruction. The published page carries no WHAT-IT-ALL-MEANS section (six-note format); ai_view is left empty rather than synthesized."
+ },
+ "source": {
+  "ingestion": "canonical-reconstruction",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/16/REPORT/SN-5139/IB-SMART-NOTE-20261216-sn5139-daily-intelligence-report-2026-12-16.md",
+  "provenance_note": "backfilled from published projection by the door-obligation fixer (House-Fire Law cure, 2026-10-21); no runtime provenance invented",
+  "publishing_commit": "f5680682747bc446cb70609c9b6eace561d40838"
+ },
+ "schema": "naya.smart-note-capture.v2",
+ "lifecycle_state": "ACTIVE"
+}

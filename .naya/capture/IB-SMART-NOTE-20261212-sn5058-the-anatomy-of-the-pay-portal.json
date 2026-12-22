@@ -1,0 +1,35 @@
+{
+ "smart_note_id": "SN-5058",
+ "intelligence": {
+  "title": "The Anatomy of the Pay Portal",
+  "intelligent_block_id": "IB-SMART-NOTE-20261212-sn5058-the-anatomy-of-the-pay-portal",
+  "smart_note_id": "SN-5058",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/12/SYSTEM/SN-5058/IB-SMART-NOTE-20261212-sn5058-the-anatomy-of-the-pay-portal.md",
+  "ingest": "canonical-reconstruction",
+  "ingest_note": "Backfilled intake record. Published as Markdown projection without preserved runtime capture; the door write landed the page with no capture and no registry entry, skipping the door's same-push obligation. Capture generated mechanically from the published page only by tools/check_door_obligation.py --fix on 2026-12-22. No runtime provenance invented.",
+  "ingested_at": "2026-12-22",
+  "essence": "A Pay Portal is not a paywall. A paywall is a locked door with a product behind it, and that's all most people offer. Ours is a **private community feed with your products and services connected to it** — commerce and community together in one place.\n\nYou create a membership. You pick your portal page. You put in your buy link — your own PayPal, your own Stripe — and we track that link. When somebody pays, they pay *you*, and you get **100% of it**. We never touch the money. We never take a cut.\n\nThen the door unlocks, and inside is a world. It looks like the Hub. Your cover is on top. Your lessons are first. And there are **two feeds**: one feed is all your products, your services, your lessons, your courses. The other feed is the community feed, where your people post and share and talk about them. The people are on the side the whole time, so you can see who's in the room with you.\n\nYou don't just buy a product here. **You buy a product, and you get a community too.**",
+  "human_view": "Everybody else sells you a product behind a paywall and leaves you alone with it. You pay, you download, you're on your own. If you get stuck, there's nobody to ask. If you finish, there's nowhere to go.\n\nThat is the old way, and it leaves the best part out: the people.\n\nWhen people learn together, they stay together. The person stuck on lesson three is helped by the person who finished it last week. The buyer becomes a member. The member becomes part of the world. And the world keeps growing, because the members themselves add posts and value to it — they don't just consume what the owner made, they build on it.\n\nThat's why this is valuable: **a product is a thing you sell once. A community is a place people live.** We put them in the same place, behind the same door, with the same code.",
+  "simple_view": "Imagine you build a clubhouse. You put a special lock on the door, and only people with the secret code can come in.\n\nInside your clubhouse, there are two rooms. In the first room are all your treasures on shelves — your lessons, your videos, your things people can learn from. In the second room, all your friends are sitting together, talking and showing each other what they made.\n\nYou are the owner of the clubhouse. If somebody pays you to join, the money goes straight into *your* pocket — nobody takes any of it. And every morning, a letter arrives for everybody in the clubhouse, teaching them something new about the treasures.\n\nAny clubhouse can be about anything. A clubhouse for cooking. A clubhouse for guitars. A clubhouse for math. Any subject in the whole world can have a clubhouse.",
+  "grandma_view": "Think of it like a little shop on your street that also has a sitting room in the back.\n\nThe shop window is your page — it shows people what you're offering, maybe with a little video of you explaining it, in your own words. If they like it, they pay you the way they'd pay anyone — through your own PayPal or your own Stripe, and every penny goes to you.\n\nOnce they're in, they're not just customers anymore. They're members. In the front are your lessons and your products, laid out nice and simple, one after another. In the back is the sitting room, where the members talk to each other, ask questions, and share what they're learning.\n\nAnd they don't have to remember to visit, because a letter comes to them every day, teaching them a little more. You don't have to be a computer person. You pick the page, you add your things, and the system does the rest.",
+  "naya_view": "",
+  "ai_view": "",
+  "machine_view": {
+   "sn": "SN-5058",
+   "title": "The Anatomy of the Pay Portal",
+   "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/12/SYSTEM/SN-5058/IB-SMART-NOTE-20261212-sn5058-the-anatomy-of-the-pay-portal.md",
+   "truth_state": "CANDIDATE",
+   "lifecycle_state": "ACTIVE",
+   "machine_section": ""
+  },
+  "views_note": "Views derived 2026-12-22 from this note's published projection page sections at backfill time; derivation happened from the published page only — this capture remains a canonical reconstruction. The published page carries no WHAT-IT-ALL-MEANS section (six-note format); ai_view is left empty rather than synthesized."
+ },
+ "source": {
+  "ingestion": "canonical-reconstruction",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/12/SYSTEM/SN-5058/IB-SMART-NOTE-20261212-sn5058-the-anatomy-of-the-pay-portal.md",
+  "provenance_note": "backfilled from published projection by the door-obligation fixer (House-Fire Law cure, 2026-10-21); no runtime provenance invented",
+  "publishing_commit": "427defc76df8b2b0f9a586cbadb4ae1ed0d9cca5"
+ },
+ "schema": "naya.smart-note-capture.v2",
+ "lifecycle_state": "ACTIVE"
+}

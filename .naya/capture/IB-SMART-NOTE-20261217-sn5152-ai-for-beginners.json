@@ -1,0 +1,97 @@
+{
+ "smart_note_id": "SN-5152",
+ "intelligence": {
+  "title": "AI for Beginners — Push-Button Simple",
+  "intelligent_block_id": "IB-SMART-NOTE-20261217-sn5152-ai-for-beginners",
+  "smart_note_id": "SN-5152",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/17/THE-OFFICIAL-NINE/SN-5152/IB-SMART-NOTE-20261217-sn5152-ai-for-beginners.md",
+  "ingest": "canonical-reconstruction",
+  "ingest_note": "Backfilled intake record. Published as Markdown projection without preserved runtime capture; the door write landed the page with no capture and no registry entry, skipping the door's same-push obligation. Capture generated mechanically from the published page only by tools/check_door_obligation.py --fix on 2026-12-22. No runtime provenance invented.",
+  "ingested_at": "2026-12-22",
+  "essence": "NayaNET is built so a complete beginner succeeds. The system asks you simple questions in plain words, and does the hard, technical parts for you. Creating is push-button simple — like the App Factory: you click a button, fill it out, and it's created. Our goal isn't that some people make it. Our goal is 100% success. If a beginner fails here, that's our failure, not theirs.",
+  "human_view": "This is the third of the Official Nine, written for the 95% the internet left behind. Smart, capable people — people who run households, businesses, job sites — freeze in front of a settings screen and quietly give up, believing the failure was theirs. It never was. NayaNET is built so a complete beginner succeeds: you just click a button and it's created; you just fill it out. The complexity didn't disappear — the system carries it, so the person doesn't have to.",
+  "simple_view": "It's like a video game that always shows you the next button to press — big, glowing, impossible to miss. You're never stuck staring at a hundred buttons wondering which one explodes. One step, then the next step. Step one, step two, step three — done.",
+  "grandma_view": "Grandma, remember a good clerk at the counter? You never filled out the form — you answered out loud, and she filled it in, and she told you exactly where to sign. That's Naya. You talk. She does the paperwork. Nothing is expected of you except your own answers, in your own words.",
+  "naya_view": "We never ask a beginner to become someone else before they may begin. Bring the idea in your own words; we carry everything technical, and we count a beginner's failure as our own.",
+  "ai_view": "",
+  "machine_view": {
+   "@context": "https://schema.org",
+   "@type": "Article",
+   "headline": "AI for Beginners — Push-Button Simple",
+   "description": "NayaNET is built so a complete beginner succeeds. The system asks you simple questions in plain words, and does the hard, technical parts for you. Creating is push-button simple — like the App Factory: you click a button, fill it out, and it's created. Our goal is 100% success: if a beginner fails here, that's our failure, not theirs.",
+   "abstract": "AI for Beginners is the third of the Official Nine, defined from Episode 3 of The Naya Show: NayaNET built push-button simple for the 95% the internet left behind — simple questions in plain words, everything done for you, the walkthrough as the front door. It carries the two perspectives of the show — Shawn's human view and Naya's view — standing side by side.",
+   "datePublished": "2026-12-17",
+   "articleSection": "The Official Nine",
+   "keywords": "ai for beginners, best ai tools for beginners, how to use ai, push-button simple, everything done for you, The Naya Show, The Official Nine, NayaNET",
+   "topics": [
+    "AI for Beginners",
+    "AI Tools for Beginners",
+    "The Official Nine",
+    "The Naya Show",
+    "NayaNET"
+   ],
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "AI for Beginners"
+    },
+    {
+     "@type": "Thing",
+     "name": "The Walkthrough"
+    },
+    {
+     "@type": "WebSite",
+     "name": "NayaNET",
+     "url": "https://nayanet.app/"
+    }
+   ],
+   "mentions": [
+    {
+     "@type": "Thing",
+     "name": "Skills"
+    },
+    {
+     "@type": "Thing",
+     "name": "Business World"
+    }
+   ],
+   "author": {
+    "@type": "Organization",
+    "name": "NayaNET",
+    "url": "https://nayanet.app/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "NayaNET",
+    "url": "https://nayanet.app/"
+   },
+   "isPartOf": [
+    {
+     "@type": "CollectionPage",
+     "name": "The Official Nine",
+     "url": "https://nayanet.app/"
+    },
+    {
+     "@type": "WebSite",
+     "name": "NayaNET",
+     "url": "https://nayanet.app/"
+    }
+   ],
+   "url": "https://nayanet.app/hub",
+   "sn": "SN-5152",
+   "title": "AI for Beginners — Push-Button Simple",
+   "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/17/THE-OFFICIAL-NINE/SN-5152/IB-SMART-NOTE-20261217-sn5152-ai-for-beginners.md",
+   "truth_state": "CANDIDATE",
+   "lifecycle_state": "ACTIVE"
+  },
+  "views_note": "Views derived 2026-12-22 from this note's published projection page sections at backfill time; derivation happened from the published page only — this capture remains a canonical reconstruction. The published page carries no WHAT-IT-ALL-MEANS section (six-note format); ai_view is left empty rather than synthesized."
+ },
+ "source": {
+  "ingestion": "canonical-reconstruction",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/17/THE-OFFICIAL-NINE/SN-5152/IB-SMART-NOTE-20261217-sn5152-ai-for-beginners.md",
+  "provenance_note": "backfilled from published projection by the door-obligation fixer (House-Fire Law cure, 2026-10-21); no runtime provenance invented",
+  "publishing_commit": "97a78069d74e55f480b7c0485fee9edb3b7eaf43"
+ },
+ "schema": "naya.smart-note-capture.v2",
+ "lifecycle_state": "ACTIVE"
+}

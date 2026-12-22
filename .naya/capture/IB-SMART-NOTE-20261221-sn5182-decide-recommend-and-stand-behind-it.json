@@ -1,0 +1,35 @@
+{
+ "smart_note_id": "SN-5182",
+ "intelligence": {
+  "title": "Decide, Recommend, and Stand Behind It",
+  "intelligent_block_id": "IB-SMART-NOTE-20261221-sn5182-decide-recommend-and-stand-behind-it",
+  "smart_note_id": "SN-5182",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/21/WISDOM/SN-5182/IB-SMART-NOTE-20261221-sn5182-decide-recommend-and-stand-behind-it.md",
+  "ingest": "canonical-reconstruction",
+  "ingest_note": "Backfilled intake record. Published as Markdown projection without preserved runtime capture; the door write landed the page with no capture and no registry entry, skipping the door's same-push obligation. Capture generated mechanically from the published page only by tools/check_door_obligation.py --fix on 2026-12-22. No runtime provenance invented.",
+  "ingested_at": "2026-12-22",
+  "essence": "When the evidence is in your hands, the kind thing is to decide, not to hand the decision back to the person who trusted you with it. A real recommendation names the choice, the reasons behind it, and what could prove it wrong, so the other person only has to judge it instead of rebuilding it. Standing behind your call does not mean never being wrong, because it means your name stays on the work while it is fixed.",
+  "human_view": "",
+  "simple_view": "Imagine your friend asks which path through the park gets you both home before dark, and you have walked both paths many times. It would not help to say, well, there are two paths, you pick. You know one path has the broken bridge and the other has the lights. The helpful thing is to say, take the lit path, here is why, and walk it beside them. If a fallen tree blocks it, you do not pretend you never spoke. You help clear it or find the way around, because your word walked with them onto that path.",
+  "grandma_view": "In my day, dear, when you asked the carpenter how to fix your roof, he did not spread his tools on your table and ask which hammer you fancied. He climbed up, looked at the boards, and told you plainly what needed doing and why, and he put his name on the work when it was done. That is what you were paying for: not his hands alone, but his judgment. A person who will not give you their judgment has given you only half of what they owe you, and kept the safer half for themselves.",
+  "naya_view": "",
+  "ai_view": "",
+  "machine_view": {
+   "sn": "SN-5182",
+   "title": "Decide, Recommend, and Stand Behind It",
+   "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/21/WISDOM/SN-5182/IB-SMART-NOTE-20261221-sn5182-decide-recommend-and-stand-behind-it.md",
+   "truth_state": "CANDIDATE",
+   "lifecycle_state": "ACTIVE",
+   "machine_section": ""
+  },
+  "views_note": "Views derived 2026-12-22 from this note's published projection page sections at backfill time; derivation happened from the published page only — this capture remains a canonical reconstruction. The published page carries no WHAT-IT-ALL-MEANS section (six-note format); ai_view is left empty rather than synthesized."
+ },
+ "source": {
+  "ingestion": "canonical-reconstruction",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/21/WISDOM/SN-5182/IB-SMART-NOTE-20261221-sn5182-decide-recommend-and-stand-behind-it.md",
+  "provenance_note": "backfilled from published projection by the door-obligation fixer (House-Fire Law cure, 2026-10-21); no runtime provenance invented",
+  "publishing_commit": "fd8a00318fa635419462dcfe006c3f790ecd68e6"
+ },
+ "schema": "naya.smart-note-capture.v2",
+ "lifecycle_state": "ACTIVE"
+}

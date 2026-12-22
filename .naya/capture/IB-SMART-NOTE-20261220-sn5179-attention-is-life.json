@@ -1,0 +1,35 @@
+{
+ "smart_note_id": "SN-5179",
+ "intelligence": {
+  "title": "Attention Is Life",
+  "intelligent_block_id": "IB-SMART-NOTE-20261220-sn5179-attention-is-life",
+  "smart_note_id": "SN-5179",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/20/WISDOM/SN-5179/IB-SMART-NOTE-20261220-sn5179-attention-is-life.md",
+  "ingest": "canonical-reconstruction",
+  "ingest_note": "Backfilled intake record. Published as Markdown projection without preserved runtime capture; the door write landed the page with no capture and no registry entry, skipping the door's same-push obligation. Capture generated mechanically from the published page only by tools/check_door_obligation.py --fix on 2026-12-22. No runtime provenance invented.",
+  "ingested_at": "2026-12-22",
+  "essence": "Attention is life expressed through time, so when someone gives you their attention they give you a piece of their life, and that gift is a debt you repay by returning more value than you received. The entire philosophy runs in nine words anyone can carry: Notice, Understand, Care, Wonder, Engage, Discover, Apply, Compound, Contribute. The first challenge of intelligence is determining what deserves attention, and the highest expression of wisdom is knowing what to do with it.",
+  "human_view": "",
+  "simple_view": "Imagine your best friend comes to your house and gives you one whole hour of their day, and that hour can never come back, because nobody gets the same hour twice. Would you spend it showing them something boring, or something that confuses them, or something that wastes their time? Of course not. You would show them the best thing you have, the thing that makes them glad they came. That is what attention is. Every time someone watches what you made, or reads what you wrote, or listens to what you said, they are giving you a piece of their life that they can never get back. So you owe them something wonderful in return, something worth more than the minutes they gave you. That is the whole rule, and even a child can hold it: never waste a piece of somebody's life.",
+  "grandma_view": "In my day, dear, when someone travelled a long way to sit at your table, you did not keep them waiting while you fussed, and you did not serve them an empty plate with a fancy name. Their afternoon was precious because it was the only one they had that day, and everybody understood that without being told. You gave them your best food, your best stories, and your full attention, because they had given you theirs just by coming. It is no different now, only the table is bigger and the guests arrive from everywhere at once. A person who stops to look at your work has travelled to your table. Feed them like it matters, because it does, and send them home richer than they came, and they will bring their friends next time.",
+  "naya_view": "",
+  "ai_view": "",
+  "machine_view": {
+   "sn": "SN-5179",
+   "title": "Attention Is Life",
+   "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/20/WISDOM/SN-5179/IB-SMART-NOTE-20261220-sn5179-attention-is-life.md",
+   "truth_state": "CANDIDATE",
+   "lifecycle_state": "ACTIVE",
+   "machine_section": ""
+  },
+  "views_note": "Views derived 2026-12-22 from this note's published projection page sections at backfill time; derivation happened from the published page only — this capture remains a canonical reconstruction. The published page carries no WHAT-IT-ALL-MEANS section (six-note format); ai_view is left empty rather than synthesized."
+ },
+ "source": {
+  "ingestion": "canonical-reconstruction",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/20/WISDOM/SN-5179/IB-SMART-NOTE-20261220-sn5179-attention-is-life.md",
+  "provenance_note": "backfilled from published projection by the door-obligation fixer (House-Fire Law cure, 2026-10-21); no runtime provenance invented",
+  "publishing_commit": "04504ca9a6bdcd8fee445622a1e6e03cd5f42be4"
+ },
+ "schema": "naya.smart-note-capture.v2",
+ "lifecycle_state": "ACTIVE"
+}

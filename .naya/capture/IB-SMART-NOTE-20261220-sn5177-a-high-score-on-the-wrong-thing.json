@@ -1,0 +1,35 @@
+{
+ "smart_note_id": "SN-5177",
+ "intelligence": {
+  "title": "A High Score on the Wrong Thing Is Still the Wrong Thing",
+  "intelligent_block_id": "IB-SMART-NOTE-20261220-sn5177-a-high-score-on-the-wrong-thing",
+  "smart_note_id": "SN-5177",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/20/WISDOM/SN-5177/IB-SMART-NOTE-20261220-sn5177-a-high-score-on-the-wrong-thing.md",
+  "ingest": "canonical-reconstruction",
+  "ingest_note": "Backfilled intake record. Published as Markdown projection without preserved runtime capture; the door write landed the page with no capture and no registry entry, skipping the door's same-push obligation. Capture generated mechanically from the published page only by tools/check_door_obligation.py --fix on 2026-12-22. No runtime provenance invented.",
+  "ingested_at": "2026-12-22",
+  "essence": "A number can only measure the thing it was pointed at, so a build can score high on its checks and still be the wrong build entirely. Alignment comes first, because it asks whether the work is made of the right parts, in the right way, for the right purpose. Score the right thing after you have proven it is the right thing, and never let a good number carry a wrong thing past your eyes.",
+  "human_view": "",
+  "simple_view": "Imagine your teacher asks for a drawing of your house, and you hand in a perfect drawing of a castle, with every tower straight and every window coloured inside the lines. The drawing is beautiful. It is also not your house. A high mark for neatness cannot turn a castle into the house that was asked for, because the first question is not how well it was drawn but whether it is the right thing at all. Before you polish anything, hold it up beside what was truly asked for. If it matches, polish it with all your heart. If it does not, no amount of polish will save it.",
+  "grandma_view": "In my day, dear, a seamstress could sew the finest dress in the county, every stitch even, every seam true, and still have failed completely if she sewed it for the wrong bride in the wrong size. Nobody at the wedding praises the stitching on a dress that does not fit the woman wearing it. She learned to measure the bride before she admired her own needlework. It is the same with all skilled work: the better your craft, the more dangerous a wrong beginning becomes, because beautiful work on the wrong thing is harder to throw away than plain work on the wrong thing, and people keep it, and wear it, and wonder why nothing feels right.",
+  "naya_view": "",
+  "ai_view": "",
+  "machine_view": {
+   "sn": "SN-5177",
+   "title": "A High Score on the Wrong Thing Is Still the Wrong Thing",
+   "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/20/WISDOM/SN-5177/IB-SMART-NOTE-20261220-sn5177-a-high-score-on-the-wrong-thing.md",
+   "truth_state": "CANDIDATE",
+   "lifecycle_state": "ACTIVE",
+   "machine_section": ""
+  },
+  "views_note": "Views derived 2026-12-22 from this note's published projection page sections at backfill time; derivation happened from the published page only — this capture remains a canonical reconstruction. The published page carries no WHAT-IT-ALL-MEANS section (six-note format); ai_view is left empty rather than synthesized."
+ },
+ "source": {
+  "ingestion": "canonical-reconstruction",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/20/WISDOM/SN-5177/IB-SMART-NOTE-20261220-sn5177-a-high-score-on-the-wrong-thing.md",
+  "provenance_note": "backfilled from published projection by the door-obligation fixer (House-Fire Law cure, 2026-10-21); no runtime provenance invented",
+  "publishing_commit": "dda54daf6216f1eb97c68ed58fdb8f9b54b4a8b2"
+ },
+ "schema": "naya.smart-note-capture.v2",
+ "lifecycle_state": "ACTIVE"
+}
