@@ -7195,7 +7195,7 @@ window._osSyncRailCounts = function(part){
 </div>
 <div class="os-sales-orbs" id="os-sales-orbs"></div>
 </div>
-<div class="os-sales-total"><div class="os-sales-total-n" id="os-sales-total-n">—</div><div class="os-sales-total-l">Top link clicks · this window</div><div class="os-sales-total-ref" id="os-sales-total-ref"></div></div><!-- PASS-11 (8): the drill leads with the top link — the grand total is the small reference under it. -->
+<div class="os-sales-total"><div class="os-sales-total-n" id="os-sales-total-n">0</div><div class="os-sales-total-l">Top link clicks · this window</div><div class="os-sales-total-ref" id="os-sales-total-ref"></div></div><!-- PASS-11 (8): the drill leads with the top link — the grand total is the small reference under it. -->
 <div class="os-sales-found" id="os-sales-found" aria-label="Where the clicks came from"></div>
 </div>
 <div class="os-invites-view" id="os-invites-view" role="dialog" aria-label="Invites detail" aria-hidden="true">
@@ -7414,7 +7414,7 @@ window._osSyncRailCounts = function(part){
 </div>
 <div class="os-smartlink-orbs" id="os-smartlink-orbs"></div>
 </div>
-<div class="os-smartlink-total"><div class="os-smartlink-total-n" id="os-smartlink-total-n">—</div><div class="os-smartlink-total-l">Earnings per click — not counted yet</div></div>
+<div class="os-smartlink-total"><div class="os-smartlink-total-n" id="os-smartlink-total-n">0</div><div class="os-smartlink-total-l">Earnings per click — not counted yet</div></div>
 <div class="os-smartlink-list" id="os-smartlink-list"></div>
 </div>
 
@@ -19646,6 +19646,7 @@ function formatNumber(value, format){
 /* Conservative orb formatter: only adds a missing $ or % symbol, never rewrites approved values. */
 function fmtOrb(raw, ftype){
   var s=String(raw==null?'':raw);
+  if(s==='—') s='0'; /* DB-3 2026-12-22: the law — a missing number shows 0, never a dash; the format's own zero follows ($0 / 0% / 0). */
   if(ftype==='money'&&s.indexOf('$')===-1) return formatNumber(s,'money');
   if(ftype==='percent'&&s.indexOf('%')===-1) return formatNumber(s,'percent');
   return s;
@@ -20019,7 +20020,7 @@ function salesViewRender(){
   if(g){
     if(ct==='gauge'){
       g.innerHTML='<div class="tn-mini-mount os-drill-gauge" aria-hidden="true"></div>'
-        +'<div class="os-sales-readout">—</div>';
+        +'<div class="os-sales-readout">0</div>';
       if (window.TnTacho) { try { TnTacho.mountMiniCalc(g.querySelector('.tn-mini-mount'), {value:(Number(d.pct)||0), unit:'%'}) /* PASS-4: the calculator mini */; } catch(e){} } /* HERO FIX 2026-11-09 (j): the canonical gauge, mini-sized — never a second design. */
     }else{
       // Let switchChart handle non-gauge types
@@ -20212,7 +20213,7 @@ function joinsViewRender(){
   if(g){
     if(ct==='gauge'){
       g.innerHTML='<div class="tn-mini-mount os-drill-gauge" aria-hidden="true"></div>'
-        +'<div class="os-joins-readout">—</div>';
+        +'<div class="os-joins-readout">0</div>';
       if (window.TnTacho) { try { TnTacho.mountMiniCalc(g.querySelector('.tn-mini-mount'), {value:(Number(d.pct)||0), unit:'%'}) /* PASS-4: the calculator mini */; } catch(e){} } /* HERO FIX 2026-11-09 (j): the canonical gauge, mini-sized — never a second design. */
     }else{
       // Let switchChart handle non-gauge types
@@ -20332,7 +20333,7 @@ function notesViewRender(){
   if(g){
     if(ct==='gauge'){
       g.innerHTML='<div class="tn-mini-mount os-drill-gauge" aria-hidden="true"></div>'
-        +'<div class="os-notes-readout">—</div>';
+        +'<div class="os-notes-readout">0</div>';
       if (window.TnTacho) { try { TnTacho.mountMiniCalc(g.querySelector('.tn-mini-mount'), {value:(Number(d.pct)||0), unit:'%'}) /* PASS-4: the calculator mini */; } catch(e){} } /* HERO FIX 2026-11-09 (j): the canonical gauge, mini-sized — never a second design. */
     }else{
       // Let switchChart handle non-gauge types
@@ -20452,7 +20453,7 @@ function likesViewRender(){
   if(g){
     if(ct==='gauge'){
       g.innerHTML='<div class="tn-mini-mount os-drill-gauge" aria-hidden="true"></div>'
-        +'<div class="os-likes-readout">—</div>';
+        +'<div class="os-likes-readout">0</div>';
       if (window.TnTacho) { try { TnTacho.mountMiniCalc(g.querySelector('.tn-mini-mount'), {value:(Number(d.pct)||0), unit:'%'}) /* PASS-4: the calculator mini */; } catch(e){} } /* HERO FIX 2026-11-09 (j): the canonical gauge, mini-sized — never a second design. */
     }else{
       // Let switchChart handle non-gauge types
@@ -20572,7 +20573,7 @@ function commentsViewRender(){
   if(g){
     if(ct==='gauge'){
       g.innerHTML='<div class="tn-mini-mount os-drill-gauge" aria-hidden="true"></div>'
-        +'<div class="os-comments-readout">—</div>';
+        +'<div class="os-comments-readout">0</div>';
       if (window.TnTacho) { try { TnTacho.mountMiniCalc(g.querySelector('.tn-mini-mount'), {value:(Number(d.pct)||0), unit:'%'}) /* PASS-4: the calculator mini */; } catch(e){} } /* HERO FIX 2026-11-09 (j): the canonical gauge, mini-sized — never a second design. */
     }else{
       // Let switchChart handle non-gauge types
@@ -20696,7 +20697,7 @@ function sharesViewRender(){
   if(g){
     if(ct==='gauge'){
       g.innerHTML='<div class="tn-mini-mount os-drill-gauge" aria-hidden="true"></div>'
-        +'<div class="os-shares-readout">—</div>';
+        +'<div class="os-shares-readout">0</div>';
       if (window.TnTacho) { try { TnTacho.mountMiniCalc(g.querySelector('.tn-mini-mount'), {value:(Number(d.pct)||0), unit:'%'}) /* PASS-4: the calculator mini */; } catch(e){} } /* HERO FIX 2026-11-09 (j): the canonical gauge, mini-sized — never a second design. */
     }else{
       // Let switchChart handle non-gauge types
@@ -20817,7 +20818,7 @@ function creationsViewRender(){
   if(g){
     if(ct==='gauge'){
       g.innerHTML='<div class="tn-mini-mount os-drill-gauge" aria-hidden="true"></div>'
-        +'<div class="os-creations-readout">—</div>';
+        +'<div class="os-creations-readout">0</div>';
       if (window.TnTacho) { try { TnTacho.mountMiniCalc(g.querySelector('.tn-mini-mount'), {value:(Number(d.pct)||0), unit:'%'}) /* PASS-4: the calculator mini */; } catch(e){} } /* HERO FIX 2026-11-09 (j): the canonical gauge, mini-sized — never a second design. */
     }else{
       // Let switchChart handle non-gauge types
@@ -20935,7 +20936,7 @@ function savesViewRender(){
   if(g){
     if(ct==='gauge'){
       g.innerHTML='<div class="tn-mini-mount os-drill-gauge" aria-hidden="true"></div>'
-        +'<div class="os-saves-readout">—</div>';
+        +'<div class="os-saves-readout">0</div>';
       if (window.TnTacho) { try { TnTacho.mountMiniCalc(g.querySelector('.tn-mini-mount'), {value:(Number(d.pct)||0), unit:'%'}) /* PASS-4: the calculator mini */; } catch(e){} } /* HERO FIX 2026-11-09 (j): the canonical gauge, mini-sized — never a second design. */
     }else{
       // Let switchChart handle non-gauge types
@@ -21330,7 +21331,7 @@ function invitesViewRender(){
   if(g){
     if(ct==='gauge'){
       g.innerHTML='<div class="tn-mini-mount os-drill-gauge" aria-hidden="true"></div>'
-        +'<div class="os-invites-readout">—</div>';
+        +'<div class="os-invites-readout">0</div>';
       if (window.TnTacho) { try { TnTacho.mountMiniCalc(g.querySelector('.tn-mini-mount'), {value:(Number(d.pct)||0), unit:'%'}) /* PASS-4: the calculator mini */; } catch(e){} } /* HERO FIX 2026-11-09 (j): the canonical gauge, mini-sized — never a second design. */
     }else{
       // Let switchChart handle non-gauge types
@@ -23858,7 +23859,7 @@ function loadPointsBoard(_t){
       /* FIX PASS ROUND 6: the spoken label comes from the same display rule
          as the number (_osOrbAria over _osOrbDisplay) — a % orb never again
          announces points, a $ orb never again announces points. */
-      var al = _orbUnanswered ? _lbl+': still loading — open detail.' : ((typeof window._osOrbAria === 'function') ? window._osOrbAria(node.key, _lbl, pts, _isCount, _alAct) : (_isCount ? _lbl+': '+window._osSpc(pts)+' '+_lbl.toLowerCase()+'. '+_alAct : _lbl+': '+window._osSpc(pts)+' points. '+_alAct));
+      var al = _orbUnanswered ? ((typeof window._osOrbAria === 'function') ? window._osOrbAria(node.key, _lbl, 0, _isCount, _alAct) : (_isCount ? _lbl+': 0 '+_lbl.toLowerCase()+'. '+_alAct : _lbl+': 0 points. '+_alAct)) : /* DB-3: the aria speaks the number the face shows (0) — the family's own rule, the aria never names a different state than the orb shows. */ ((typeof window._osOrbAria === 'function') ? window._osOrbAria(node.key, _lbl, pts, _isCount, _alAct) : (_isCount ? _lbl+': '+window._osSpc(pts)+' '+_lbl.toLowerCase()+'. '+_alAct : _lbl+': '+window._osSpc(pts)+' points. '+_alAct));
       if (_invite) al += ' ' + _invite + '.';
       /* 2026-11-01 — Shawn: COMPACT NUMBERS. 1,500→"1.5K", 10,000→"10K",
          100,000→"100K". Always fits the orb, no matter how big you get. */
@@ -23905,7 +23906,8 @@ function loadPointsBoard(_t){
          never convert; CLICKS % is its share of ALL clicks; MONEY
          puts $ on joins revenue only, everything else reads points. */
       var _od = _orbUnanswered ? null : ((typeof window._osOrbDisplay === 'function') ? window._osOrbDisplay(node.key, pts, _isCount) : null);
-      var displayNum = _orbUnanswered ? '—' : (_od ? _od.text : fmtCompact(pts));
+      var _od0 = _orbUnanswered ? ((typeof window._osOrbDisplay === 'function') ? window._osOrbDisplay(node.key, 0, _isCount) : null) : null;
+      var displayNum = _orbUnanswered ? (_od0 ? _od0.text : fmtCompact(0)) : (_od ? _od.text : fmtCompact(pts)); /* DB-3 2026-12-22: the law (Design Laws §4) — a missing number shows 0, never a dash; the zero comes from the same display rule as every answered number, so the mode can never disagree with the face. */
       /* FIX PASS ROUND 6: the sales/% special case above is subsumed by
          _osOrbAria (same words, every orb, every mode) — no second rule. */
       /* 2026-11-02 — THE 12 CHARTS #9: SPARKLINES. Tiny trend on each orb.
@@ -32927,7 +32929,7 @@ html body .os-constellation .os-ld-nodes button.os-ld-node span.os-ld-lbl{
    both bars. No color, no paint change. */
 [data-sl-summary-open]{scroll-margin-top:96px;scroll-margin-bottom:120px;}
 </style>
-<div class="os-v6-stamp">Dashboard fix15 · 2026-12-01</div>
+
 <style id="os-fix4">
 /* ═══ FIX-4 2026-11-17 — the captain's 390px eye (04:18Z) ═══
    (1) THE BAR FOLDS AND RETURNS ONLY AT THE BOTTOM (RETURN-AT-BOTTOM
@@ -33974,6 +33976,7 @@ function fillOrb(el, inner){
   function buildTicks(){
     var ticksSvg = document.getElementById('gaugeTicks');
     if (!ticksSvg) return;
+    while (ticksSvg.firstChild) ticksSvg.removeChild(ticksSvg.firstChild); /* DB-3 2026-12-22: one label set — a rebuild clears before it draws, so the dial can never double. */
     var NS = 'http://www.w3.org/2000/svg';
     function pt(r, v){ var t = (-120 + v * 2.4) * Math.PI / 180; return [50 + r * Math.sin(t), 50 - r * Math.cos(t)]; }
     for (var v = 0; v <= 100; v += 5){
@@ -34033,6 +34036,7 @@ function fillOrb(el, inner){
     if (!window.TnTacho || typeof window.TnTacho.mountMiniCalc !== 'function') return;
     var _origMiniCalc = window.TnTacho.mountMiniCalc;
     function buildDrillTicks(svg){
+      while (svg.firstChild) svg.removeChild(svg.firstChild); /* DB-3 2026-12-22: one label set — same guard as the hero dial. */
       var NS = 'http://www.w3.org/2000/svg';
       function pt(r, v){ var t = (-120 + v * 2.4) * Math.PI / 180; return [50 + r * Math.sin(t), 50 - r * Math.cos(t)]; }
       for (var v = 0; v <= 100; v += 5){
@@ -37880,4 +37884,32 @@ body > #f42-pills-lane #os-ld-timepills button{
 })();
 </script>
 
-</body></body></html>
+</body>
+<style id="os-db3">
+/* DB-3 CURE PASS — 2026-12-22 (the Dashboard cycle seat).
+   (1) THE TYPE FLOOR at phone width, where DB-3 measured it: the orb labels
+   (.os-ld-lbl, standing at 14px), the orb units (.os-ld-unit, 13px) and the
+   gauge plate's word (.gauge-digital small, 13px) rise to the family's
+   floor, 17px — 25/19/17, no text under it (Design Laws §2.3).
+   (2) THE LAYERED GRAPHITE LAW (Shawn, 2026-12-22): the page ground and the
+   card layer step through the welcome-board graphite family #2e2d2d ->
+   #100f13, deepest step the Dashboard shell's own #0b0b10 — no flat black
+   at any level. Object insides (orbs, tiles, buttons) keep board black,
+   as the Real Object Law sets them. */
+@media (max-width:900px){
+  /* the standing fix8-era rule pins the hero labels at 14px and the units at
+     13px under #os-constellation selectors (1,2,0) — these overrides carry
+     the same selectors, later in the cascade. The discs take the family's
+     own phone size (PASS-6: phone orbs 96px) and the labels the drill
+     views' own proven measure (FIX F12: 17px at max-width 84px, wrapping). */
+  #os-constellation .os-ld-node{width:96px !important;height:96px !important;}
+  #os-constellation .os-ld-node .os-ld-lbl{font-size:17px !important;max-width:84px !important;}
+  #os-constellation .os-ld-node .os-ld-unit{font-size:17px !important;max-width:84px !important;}
+  [id$="-view"] .os-ld-node .os-ld-lbl{font-size:17px !important;}
+  [id$="-view"] .os-ld-node .os-ld-unit{font-size:17px !important;}
+  #os-constellation .gauge-digital small,[id$="-view"] .gauge-digital small{font-size:17px !important;}
+}
+body{background:linear-gradient(180deg,#2e2d2d 0%,#100f13 58%,#0b0b10 100%) !important;}
+.ph-card{background:linear-gradient(180deg,#2e2d2d 0%,#100f13 100%) !important;}
+</style>
+</body></html>
