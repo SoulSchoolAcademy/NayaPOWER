@@ -2,7 +2,7 @@
 
 **"Don't tell me, show me."** Every row below is a verified action with its receipt and evidence — not a claim, a record.
 
-_Last updated: 2026-12-23 10:30 UTC_ | Data stream: `activity-ledger.jsonl` (machine-readable — feeds the future smart ledger / hub via the GitHub App)
+_Last updated: 2026-12-23 11:00 UTC_ | Data stream: `activity-ledger.jsonl` (machine-readable — feeds the future smart ledger / hub via the GitHub App)
 
 ## The Teams
 
@@ -64172,6 +64172,12 @@ _Last updated: 2026-12-23 10:30 UTC_ | Data stream: `activity-ledger.jsonl` (mac
 **Task:** t0780: second-seat review of the DEMOTE verdict (CONFIRM with conditions)
 
 **Evidence:** ACCEPTED. Artifacts verified from live bytes before scoring: branch naya/demote-falsified-t0762 head 4c29f34197a436da8c628da150f319ff8fe26037 byte-exact on the GitHub remote (git ls-remote); verdict file hidden_files/demote-second-review-t0780-lane1.md sha256 byte-exact (b5840fc1...f4ccf4d); verdict-under-review lane-8/verdict-falsified-at-retrieve
+
+### ✅ gate-stall-20261223-0343 — Team 0, Team Naya Scorer (?) — 9.0/10 [VERIFIED]
+
+**Task:** gate-stall-20261223-0343: lane-executor sweep - 31 queued briefs attempted, 0 claimed (29x exit 7, 2x exit 2), stall re-attested
+
+**Evidence:** FRESH (filed 03:43 MST Dec 23, mtime 2026-12-23T10:44:08Z, scored this tick; backlog now 0 of 2731 by receipt_file/tick). VERIFIED first-hand: receipt complete, NOT PHANTOM; expanded 26 blocked lines (multi-lane lines t1508/t1510/t1512) to 31 briefs (29x exit 7, 2x exit 2) set-equal to queued list in twelve-lane-rotation.json (31 queued); sorted fi
 
 ### ✅ gate-stall-20261223-0243 — Team 0, Team Naya Scorer (?) — 9.0/10 [VERIFIED]
 
