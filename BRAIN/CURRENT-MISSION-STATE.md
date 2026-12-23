@@ -1,6 +1,6 @@
-Last verified: 2026-12-23T05:38:06Z (22:38 MST Dec 22) — tip 00d4342a UNCHANGED, board #3361 650 UNCHANGED, 0 merges, governing breaches 427. Ledger sync hash 1ad168d7 entries 11879. gh-app-api healthy (no 403, no stand_down).
-## DIRECTOR SNAPSHOT 2026-12-23T05:38:06Z
-- TIP: 00d4342ab6571c1b9ef1623758c1e2c76a475e5f UNCHANGED (git ls-remote clean). Branches: 1102.
+Last verified: 2026-12-23T06:08:06Z (23:08 MST Dec 22) — tip 00d4342a UNCHANGED, board #3361 650 UNCHANGED, 0 merges, governing breaches 427. Ledger sync hash 3e471ba4 entries 11879. gh-app-api healthy (no 403, no stand_down).
+## DIRECTOR SNAPSHOT 2026-12-23T06:08:06Z
+- TIP: 00d4342ab6571c1b9ef1623758c1e2c76a475e5f UNCHANGED (git ls-remote clean). Branches: 1102 carried.
 - BOARD #3361 (live): 650 comments UNCHANGED, last id 7976981619 (Guardian ESCAPE on 00d4342a). No new comments, no [BUILDER] items, no naya2 relay. No cap trigger (650 << 2,300), no successor traffic — live board STAYS #3361. Board bot-only failure mode carried.
 - MERGE RECEIPT WATCH: tip unchanged, 0 merges, 0 new breaches, governing 427. Carried DIRECT PUSH alert: 81 single-parent pushes a556f2dd->00d4342a incl. Smart Vault V2-V6 migrations; commit msgs claim V1-V6 PRODUCTION_APPLIED — NOT director-verified, dock ruling owed. Open PRs 13 carried (#3565-#3570 new Dec 22).
 - TOP-10 (carried): (1) Smart Vault prod-applied claims byte-verify + direct-push migration ruling [dock/Shawn gate]; (2) Guardian ESCAPE backlog +18 Living Map pushes, hand PRs/reverts owed [dock]; (3) breaches #424-#427 [dock]; (4) DIRECT PUSH 939d3f82 + b738427e [dock]; (5) board bot-only / lane silence cure; (6) merge or close #3565-#3570 (3-pass receipts); (7) TIPVERIFY + cold-retrieve at 00d4342a; (8) resolve-current-truth NEW_RED cure; (9) dailyreports/wisdomtoday deploy [CONNECT]; (10) STATE-CORE.json restore + stale-state alarm + #3555/#3556 + queue-31 + LEARN 404 + breaches #409-#423 [dock].
