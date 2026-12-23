@@ -7790,20 +7790,27 @@ body {
              Matters → How It Connects → How to Apply → What's In It
              For You, going IN not down — is the Intel Today (fix20) /
              Daily Intelligence Report (fix14) page the buttons open; the calendar does
-             not re-build it here. No glimpse on the rows: at 390 the
+             not re-build it here. CAL FIX40 (2026-12-22): the rows below are
+             DOORS again — the frame-link anchors left the citizen in a
+             new tab (or nowhere in-app) and the day's other doors lost
+             their only entry when the deck surgery retired the Summary
+             section; the rows are sumRow door buttons, the summary's own
+             calls harvested whole, so every door of the day opens its
+             room in the calendar. The frame pages stand where they are. No glimpse on the rows: at 390 the
              72px chip + 19px label leave ~11px for one (measured —
              the summary rows crush the same way in the live base, a
              pre-existing defect carried separately); the essence line
              above the rows says it instead. */
           var frameInner = '<div class="sum-list">' +
-            '<a class="cat-row sum-row frame-link" style="--c:#3f51b5" href="' + INTEL_TODAY_URL + '&day=' + k + '" target="_blank" rel="noopener">' +
-              '<span class="chip sum-chip">' + ICONS["spark"] + '</span>' +
-              '<span class="lr-l">Intel Today</span>' +
-              '<span class="lr-chev" aria-hidden="true">\u203a</span></a>' +
-            '<a class="cat-row sum-row frame-link" style="--c:#0e7490" href="' + REPORTS_URL + '&day=' + k + '" target="_blank" rel="noopener">' +
-              '<span class="chip sum-chip">' + ICONS["landmark"] + '</span>' +
-              '<span class="lr-l">Daily Intelligence Report</span>' +
-              '<span class="lr-chev" aria-hidden="true">\u203a</span></a>' +
+            sumRow("daily", "#3f51b5", "spark", "Intel Today", "", 0, null) +
+            sumRow("reports", "#0e7490", "landmark", "Your Reports", "", 0, null) +
+            sumRow("appointments", "#8e24aa", "clock", "Appointments", "", dayAppts.length, null) +
+            sumRow("smartnotes", "#07925f", "note", "Smart Notes", "", dayNotes.length, null) +
+            sumRow("journal", "#07925f", "book", "Your Journal", "", dayJournal.length, null) +
+            sumRow("lists", "#c62828", "list", "Smart Lists", "", dayList.length, null) +
+            sumRow("posts", "#c2410c", "post", "Posts", "", 0, null) +
+            sumRow("mail", "#d4a017", "mail", "Smart Mail", "", 0, null) +
+            sumRow("messages", "#c2410c", "chat", "Messages", "", 0, null) +
             '</div>';
           /* FIX31 (2026-12-03 — Shawn promoted fix28 as the newest
              calendar and named the additions himself: daily projects and
@@ -9668,7 +9675,7 @@ function bfMakeOrb(inner, size, extraClass){
        space, parse the known shape, and set the line properly */
     var raw = (head.innerText || "").replace(/\s+/g, "");
     var m = raw.match(/^([A-Za-z]+)(\d{1,2})([A-Za-z]+)(\d{4})(\d{1,2}):(\d{2}):(\d{2})(AM|PM)/);
-    var t = m ? (m[1] + " " + m[2] + " " + m[3] + " " + m[4] + " \u00b7 " + m[5] + ":" + m[6] + " " + m[8])
+    var t = m ? (m[1] + " " + m[2] + " " + m[3] + " " + m[4])
               : (head.innerText || "").replace(/\s+/g, " ").replace(/\s*Your Stats\s*$/, "").trim();
     if (t) foldLine.textContent = t;
   }
@@ -9866,5 +9873,189 @@ function bfMakeOrb(inner, size, extraClass){
   }, true);
 })();
 </script>
+
+<style id="cal-fix40-style">
+/* CAL FIX40 (2026-12-22) — the fold line's belt: even the longest date
+   (September) can never bleed past the bar again. */
+#foldLine{max-width:calc(100% - 110px);overflow:hidden;text-overflow:ellipsis}
+/* The page's own .sb-scroll law is justify-content:safe center — but
+   the FIX39 deck seam forces plain CENTER on the two quiet blocks
+   (#dayScroll .smart-block.f39-quiet .sb-scroll{justify-content:center
+   !important}). A block taller than its scroller then centres its
+   overflow ABOVE the scroll origin: the first rows render under the
+   daybar, unreachable by scroll or tap (measured: the door hall's
+   first row at y=-21 in a scroller whose box starts at 303,
+   scrollTop 0; the same clip the cycle walk framed on the stats
+   panel). This rule restores the page's own safe center inside the
+   quiet blocks at the seam's own specificity: content that fits
+   still centres; overflowing content starts at the top, where a
+   citizen can reach it. */
+#dayScroll .smart-block.f39-quiet .sb-scroll{justify-content:safe center!important}
+/* The month screen's view switch — the monthbar's own pill dress (the
+   daybar pill's gradient + day-colour rim family), Marcellus 17. */
+.f40-switch{display:flex;gap:8px;justify-content:center;padding:2px 8px 8px;flex-wrap:wrap}
+.f40-vbtn{min-height:40px;padding:6px 18px;border-radius:999px;background:linear-gradient(180deg,#17171f,#0a0a11 62%,#060609);border:1.5px solid rgba(212,160,23,.45);color:#fff;font-family:Marcellus,serif;font-size:17px;letter-spacing:.05em;cursor:pointer;box-shadow:0 10px 22px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.14)}
+.f40-vbtn.on{border-color:#d4a017;box-shadow:0 10px 22px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.14),0 0 14px rgba(212,160,23,.35)}
+/* The week strip: the month grid's own cells, one row of seven, taller —
+   the day read at a glance, tap a day to open it. */
+#f40Week{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;padding:2px 2px 12px}
+#f40Week .cell{min-height:168px;height:100%}
+#f40Week[hidden],#f40Agenda[hidden]{display:none!important}
+/* The agenda: the coming days that carry something, in the day's own
+   row dress (.cat-row .sum-row), one row per day. */
+#f40Agenda{padding:4px 10px 14px;overflow-y:auto}
+#f40Agenda .f40-agenda-row{width:100%;text-align:left;cursor:pointer;background:linear-gradient(180deg,#15151f,#08080d)}
+#f40Agenda .f40-none{margin:10px 2px}
+</style>
+<script id="cal-fix40-views-20261222">
+/* CAL FIX40 — WEEK + AGENDA for the month screen. The bytes carried no
+   week view and no agenda ("agenda" x0); both are built here from the
+   page's own parts only: the week is the month grid's OWN rendered cells
+   cloned whole (tiles, dots, jewels — the page built them), and the
+   agenda wears the day's own row dress over the citizen's own on-device
+   stores (nayacal.*.v1 — the same stores the doors read). A tap on a
+   week cell or an agenda row opens that day by pressing the month
+   grid's own cell for it, stepping the month first when the day stands
+   in the next or previous month. Nothing is invented: a day with
+   nothing on it does not stand in the agenda. */
+(function () {
+  "use strict";
+  var monthScreen = document.getElementById("screen-month");
+  var grid = document.getElementById("grid");
+  if (!monthScreen || !grid || document.getElementById("f40Week")) return;
+  var bar = monthScreen.querySelector(".monthbar");
+  var sw = document.createElement("div");
+  sw.className = "f40-switch";
+  sw.setAttribute("role", "tablist");
+  sw.setAttribute("aria-label", "Calendar views");
+  sw.innerHTML = '<button type="button" class="f40-vbtn on" data-f40view="month">Month</button>' +
+    '<button type="button" class="f40-vbtn" data-f40view="week">Week</button>' +
+    '<button type="button" class="f40-vbtn" data-f40view="agenda">Agenda</button>';
+  bar.parentNode.insertBefore(sw, bar.nextSibling);
+  var weekEl = document.createElement("div");
+  weekEl.id = "f40Week"; weekEl.hidden = true;
+  weekEl.setAttribute("aria-label", "Week view");
+  var agendaEl = document.createElement("div");
+  agendaEl.id = "f40Agenda"; agendaEl.hidden = true;
+  agendaEl.setAttribute("aria-label", "Agenda — the coming days");
+  grid.parentNode.insertBefore(weekEl, grid.nextSibling);
+  grid.parentNode.insertBefore(agendaEl, weekEl.nextSibling);
+
+  var view = "month";
+  var weekAnchor = null; /* a Date in the week on show */
+
+  function ls(key) { try { var v = localStorage.getItem(key); return v ? JSON.parse(v) : {}; } catch (e) { return {}; } }
+  function keyOf(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+  function stores() {
+    return { appts: ls("nayacal.appts.v1"), notes: ls("nayacal.notes.v1"), journal: ls("nayacal.journal.v1"), lists: ls("nayacal.lists.v1") };
+  }
+  function dayItems(st, k) {
+    var out = [];
+    (st.appts[k] || []).forEach(function (a) { out.push(((a && a.time) || "") + " " + ((a && a.title) || "Appointment")); });
+    var nj = (st.journal[k] || []).length; if (nj) out.push(nj + (nj === 1 ? " journal entry" : " journal entries"));
+    var nn = (st.notes[k] || []).length; if (nn) out.push(nn + (nn === 1 ? " note" : " notes"));
+    var nl = (st.lists[k] || []).length; if (nl) out.push(nl + (nl === 1 ? " list item" : " list items"));
+    return out;
+  }
+  function renderedCell(y, m, d) {
+    return grid.querySelector('.cell[data-y="' + y + '"][data-m="' + m + '"][data-d="' + d + '"]');
+  }
+  function openDayViaGrid(date) {
+    var cell = renderedCell(date.getFullYear(), date.getMonth(), date.getDate());
+    if (cell) { setView("month"); cell.click(); return; }
+    /* step the browsed month toward the day, then press its cell */
+    var name = document.getElementById("monthName");
+    var tries = 0;
+    (function step() {
+      cell = renderedCell(date.getFullYear(), date.getMonth(), date.getDate());
+      if (cell) { setView("month"); cell.click(); return; }
+      if (tries++ > 14 || !name) return;
+      var parts = name.textContent.trim().split(/\s+/);
+      var cur = new Date(parseInt(parts[parts.length - 1], 10), ["January","February","March","April","May","June","July","August","September","October","November","December"].indexOf(parts.slice(0, -1).join(" ")), 1);
+      var target = new Date(date.getFullYear(), date.getMonth(), 1);
+      var btn = target > cur ? document.getElementById("nextMonth") : document.getElementById("prevMonth");
+      if (!btn) return;
+      btn.click();
+      setTimeout(step, 220);
+    })();
+  }
+  function buildWeek() {
+    weekEl.innerHTML = "";
+    if (!weekAnchor) {
+      var today = new Date();
+      var firstCell = grid.querySelector(".cell[data-y]");
+      weekAnchor = (firstCell && +firstCell.getAttribute("data-y") === today.getFullYear() && +firstCell.getAttribute("data-m") === today.getMonth())
+        ? today : (firstCell ? new Date(+firstCell.getAttribute("data-y"), +firstCell.getAttribute("data-m"), +firstCell.getAttribute("data-d")) : today);
+    }
+    var start = new Date(weekAnchor.getFullYear(), weekAnchor.getMonth(), weekAnchor.getDate() - weekAnchor.getDay());
+    for (var i = 0; i < 7; i++) {
+      (function (day) {
+        var cell = renderedCell(day.getFullYear(), day.getMonth(), day.getDate());
+        if (cell) {
+          var clone = cell.cloneNode(true);
+          clone.removeAttribute("id");
+          clone.addEventListener("click", function () { openDayViaGrid(day); });
+          weekEl.appendChild(clone);
+        } else {
+          var ph = document.createElement("div");
+          ph.className = "cell blank";
+          ph.setAttribute("aria-hidden", "true");
+          weekEl.appendChild(ph);
+        }
+      })(new Date(start.getFullYear(), start.getMonth(), start.getDate() + i));
+    }
+  }
+  function buildAgenda() {
+    var st = stores();
+    var WD = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+    var MN = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+    var html = "";
+    var today = new Date();
+    var found = 0;
+    for (var i = 0; i < 14; i++) {
+      (function (day) {
+        var items = dayItems(st, keyOf(day));
+        if (!items.length) return;
+        found++;
+        html += '<button type="button" class="cat-row sum-row f40-agenda-row" data-f40day="' + day.getTime() + '">' +
+          '<span class="lr-l">' + WD[day.getDay()] + " " + day.getDate() + " " + MN[day.getMonth()] + '</span>' +
+          '<span class="lr-g">' + items.join(" · ").replace(/</g, "") + '</span>' +
+          '<span class="lr-chev" aria-hidden="true">\u203a</span></button>';
+      })(new Date(today.getFullYear(), today.getMonth(), today.getDate() + i));
+    }
+    agendaEl.innerHTML = found ? '<div class="sum-list">' + html + "</div>"
+      : '<p class="none-line f40-none">Nothing booked or written in the next two weeks yet.</p>';
+    agendaEl.querySelectorAll("[data-f40day]").forEach(function (b) {
+      b.addEventListener("click", function () { openDayViaGrid(new Date(+b.getAttribute("data-f40day"))); });
+    });
+  }
+  function setView(v) {
+    view = v;
+    sw.querySelectorAll(".f40-vbtn").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-f40view") === v); });
+    grid.style.display = v === "month" ? "" : "none";
+    var wh = monthScreen.querySelector(".weekhead");
+    if (wh) wh.style.display = v === "agenda" ? "none" : "";
+    weekEl.hidden = v !== "week";
+    agendaEl.hidden = v !== "agenda";
+    if (v === "week") buildWeek();
+    if (v === "agenda") buildAgenda();
+  }
+  sw.addEventListener("click", function (ev) {
+    var b = ev.target.closest ? ev.target.closest("[data-f40view]") : null;
+    if (b) setView(b.getAttribute("data-f40view"));
+  });
+  /* the week follows the browsed month: a month step re-anchors the
+     week to that month's first rendered week when the week is on show */
+  ["prevMonth", "nextMonth"].forEach(function (id) {
+    var b = document.getElementById(id);
+    if (b) b.addEventListener("click", function () {
+      weekAnchor = null;
+      if (view === "week") setTimeout(buildWeek, 120);
+      if (view === "agenda") setTimeout(buildAgenda, 120);
+    });
+  });
+})();
+</script>
+
 </body>
 </html>
