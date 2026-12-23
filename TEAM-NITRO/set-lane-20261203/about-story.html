@@ -1507,7 +1507,56 @@ button.ib-n{transition:transform .18s ease,box-shadow .18s ease,filter .18s ease
   #fsView .depth-seal, #fsView .depth-seal img{width:44px;height:44px}
 }
 </style>
-<script>try{var __ua=(location.pathname.split('/').filter(Boolean).pop()||'').toLowerCase();if(__ua&&__ua.indexOf('.')<0&&__ua!=='index'){localStorage.setItem('nayanet_smart_alias',__ua);window.__nayaAlias=__ua;}}catch(e){}</script><script>try{localStorage.setItem('nayanet_smart_alias','priyanair2026');}catch(e){}window.__nayaAlias='priyanair2026';</script></head>
+<script>try{var __ua=(location.pathname.split('/').filter(Boolean).pop()||'').toLowerCase();if(__ua&&__ua.indexOf('.')<0&&__ua!=='index'){window.__nayaAlias=__ua;}}catch(e){}</script><style>html.naya-about-hold .np-tag,html.naya-about-hold .deck-status,html.naya-about-hold .station,html.naya-about-hold .cover-saying{visibility:hidden!important}</style>
+<script>
+/* THE HOLD — ABOUT IDENTITY (cure, 2026-12-22): this template's baked face is
+   the flagship's — her name and motto stand in the static bytes and the
+   citizen engines repaint them async, so a slow or failed paint presented
+   NAYA NARZAN as the page citizen (the census: 3 of 5 sessions). The hold
+   veils the identity strings from first paint until the PAGE citizen's own
+   paint lands; if no paint lands, it paints the citizen's registry name
+   itself (the SETFIX engine's own road: nayanet_identities by the pathname
+   alias) — never the flagship's strings. Armed only on a citizen path; the
+   root serve is the flagship's own face and is never veiled. */
+(function(){
+  var a = '';
+  try { a = String(window.__nayaAlias || '').toLowerCase(); } catch (e) {}
+  if (!a) return;
+  var root = document.documentElement;
+  root.classList.add('naya-about-hold');
+  var BAKED = 'ABOUT \u2014 NAYA NARZAN';
+  var name = '';
+  function lift(){ root.classList.remove('naya-about-hold'); }
+  function paintFallback(){
+    var up = name ? name.toUpperCase() : '';
+    document.querySelectorAll('.np-tag').forEach(function(el){ el.textContent = up ? ('ABOUT \u2014 ' + up) : ('ABOUT \u2014 @' + a.toUpperCase()); });
+    if (up) {
+      document.querySelectorAll('.deck-status').forEach(function(el){ if (/PRESENTS/i.test(el.textContent)) el.textContent = up + ' PRESENTS'; });
+      document.querySelectorAll('.station').forEach(function(el){ el.textContent = up + ' \u2014 @' + a; });
+    }
+    lift();
+  }
+  var t0 = Date.now();
+  var iv = setInterval(function(){
+    var t = document.querySelector('.np-tag');
+    var tag = t ? t.textContent : '';
+    if (tag && tag !== BAKED) {
+      if (!name) { clearInterval(iv); lift(); return; }
+      if (tag.toUpperCase().indexOf(name.toUpperCase()) >= 0) { clearInterval(iv); lift(); return; }
+    }
+    if (Date.now() - t0 > 12000) { clearInterval(iv); paintFallback(); }
+  }, 250);
+  (function tryFetch(){
+    var C = window.NayaLiveFeedConfig;
+    if (!C || !C.url || !C.key) { setTimeout(tryFetch, 300); return; }
+    fetch(C.url + '/rest/v1/nayanet_identities?alias=eq.' + encodeURIComponent(a) + '&select=name', { headers: { apikey: C.key, Authorization: 'Bearer ' + C.key }, cache: 'no-store' })
+      .then(function(r){ return r.json(); })
+      .then(function(rows){ if (rows && rows[0] && rows[0].name) name = String(rows[0].name); })
+      .catch(function(){});
+  })();
+})();
+</script>
+</head>
 <body>
 <div class="royal-frame" aria-hidden="true"><div class="rf-et top"></div><div class="rf-es left"></div><div class="rf-es right"></div><div class="rf-rim"></div><div class="rf-corner tl"></div><div class="rf-corner tr"></div><div class="rf-corner bl"></div><div class="rf-corner br"></div><div class="rf-n top"></div></div>
 
@@ -4682,6 +4731,91 @@ window.applyCitizen = function (m, alias) {
 window.__cloneReport = function () { return window.__cloneState; };
 </script>
 <script>
+/* STAGE B (S1 companion, 2026-12-19) — the citizen-session provider for the
+   Vault roads. The family's own road, the one the mail composers already
+   travel: alias + this device's key -> POST nayanet.app/api/welcome/
+   mail-session -> Supabase magic-link verify -> the citizen's OWN session.
+   The session is cached in the mail seam's own store ('naya.hub.mailsession'),
+   so whichever seam opens it first, every seam rides the same session.
+   Resolves '' when no session can be opened; callers then travel exactly
+   as they did before this seam stood. */
+(function(){
+  "use strict";
+  if (window.NayaVaultSession) return;
+  var SB='https://dahisasgpfvziswqvmvm.supabase.co';
+  var ANON='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRhaGlzYXNncGZ2emlzd3F2bXZtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc2MjM3ODgsImV4cCI6MjEwMzE5OTc4OH0.zX2r3T23sKebUMBdNg-4Noxos8JFOHaK2rRwqAVXU_s';
+  var INFLIGHT=null;
+  function cfgKey(){ try{ var C=window.NayaLiveFeedConfig||{}; return C.key||C.anonKey||C.anon_key||ANON; }catch(e){ return ANON; } }
+  function myAlias(){ try{ return (localStorage.getItem('nayanet_smart_alias')||'').trim().toLowerCase(); }catch(e){ return ''; } }
+  function myName(){ try{ return (localStorage.getItem('nayanet_smart_name')||'').trim(); }catch(e){ return ''; } }
+  function sessGet(a){ try{ var j=JSON.parse(sessionStorage.getItem('naya.hub.mailsession')||'null'); if(j&&j.alias===a&&j.access_token&&j.expires_at&&(+j.expires_at)>Date.now()/1000+60) return j.access_token; }catch(e){} return ''; }
+  function getKey(a){
+    var k=''; try{ k=localStorage.getItem('nayanet_vault_key')||''; }catch(e){}
+    if(k) return Promise.resolve(k);
+    return fetch(SB+'/rest/v1/nayanet_identities?alias=eq.'+encodeURIComponent(a)+'&select=device_key,name',{headers:{apikey:ANON,Authorization:'Bearer '+ANON},cache:'no-store'})
+      .then(function(r){ return r.json(); })
+      .then(function(rows){
+        if(!rows||!rows.length||!rows[0].device_key) throw new Error('no key registered');
+        var nm=myName();
+        if(rows[0].name&&nm&&String(rows[0].name).toLowerCase()!==nm.toLowerCase()) throw new Error('key under a different name');
+        try{ localStorage.setItem('nayanet_vault_key',rows[0].device_key); }catch(e){}
+        return rows[0].device_key;
+      });
+  }
+  function mint(a){
+    return getKey(a).then(function(k){
+      return fetch('https://nayanet.app/api/welcome/mail-session',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({alias:a,device_key:k})});
+    }).then(function(r){ return r.json(); }).then(function(j){
+      if(!j||!j.token_hash) throw new Error('the mail session could not be opened.');
+      return fetch(SB+'/auth/v1/verify',{method:'POST',headers:{apikey:cfgKey(),'Content-Type':'application/json'},body:JSON.stringify({type:'magiclink',token_hash:j.token_hash})});
+    }).then(function(r){ return r.json(); }).then(function(s2){
+      if(!s2||!s2.access_token) throw new Error('the mail session could not be verified.');
+      try{ sessionStorage.setItem('naya.hub.mailsession',JSON.stringify({alias:a,access_token:s2.access_token,refresh_token:s2.refresh_token||'',expires_at:s2.expires_at||0})); }catch(e){}
+      return s2.access_token;
+    });
+  }
+  window.NayaVaultSession = function(){
+    var a=myAlias(); if(!a) return Promise.resolve('');
+    var t=sessGet(a); if(t) return Promise.resolve(t);
+    if(INFLIGHT) return INFLIGHT;
+    INFLIGHT = mint(a).then(function(tok){ INFLIGHT=null; return tok; }, function(){ INFLIGHT=null; return ''; });
+    return INFLIGHT;
+  };
+})();
+</script>
+<script>
+/* ABOUT DOOR CURE (FACE-13) — the eager citizen session for the face's
+   readers. The face's content engines read the citizen's own Vault rows,
+   and those rows answer only to the citizen's own session (anon reads
+   return none — measured on the live store). The gate (FACE-6) seats the
+   proven owner's own alias in this origin's key; when an alias stands
+   there, open the citizen session once through the family's
+   NayaVaultSession road and hold the token where the readers (FACE-14,
+   FACE-15) and the save road (FACE-10/11) can find it. No alias standing
+   (a viewer, a stranger) -> no session is opened, the promise resolves
+   null, and every reader falls back to the anon key exactly as before. */
+(function () {
+  'use strict';
+  window.__nayaSesReady = new Promise(function (resolve) {
+    var tries = 0;
+    var iv = setInterval(function () {
+      tries++;
+      var a = '';
+      try { a = (localStorage.getItem('nayanet_smart_alias') || '').trim(); } catch (e) {}
+      if (a && typeof window.NayaVaultSession === 'function') {
+        clearInterval(iv);
+        window.NayaVaultSession().then(function (tok) {
+          if (tok) { window.__nayaSesTok = tok; }
+          resolve(tok || null);
+        }, function () { resolve(null); });
+        return;
+      }
+      if (tries >= 80) { clearInterval(iv); resolve(null); }
+    }, 250);
+  });
+})();
+</script>
+<script>
 
 /* --- FX23 — ITEM 8a: THE VAULT BRIDGE. About fix22 could only render
    walk answers already sitting in this origin's local stores
@@ -4724,8 +4858,10 @@ window.__cloneReport = function () { return window.__cloneState; };
       var grab = function(str){ str.split('&').forEach(function(pair){ var eq = pair.indexOf('='); if (eq < 0) return; var k = pair.slice(0, eq), v = pair.slice(eq + 1); try { k = decodeURIComponent(k); v = decodeURIComponent(v); } catch(e){} qp[k.toLowerCase().replace(/_/g, '-')] = v; }); };
       if (location.search) grab(location.search.replace(/^\?/, ''));
       if (location.hash) { var h = location.hash.replace(/^#/, ''); var hi = h.indexOf('?'); grab(hi >= 0 ? h.slice(hi + 1) : h); }
+      var ua = clean(window.__nayaAlias || '');
+      if (ua) return ua.toLowerCase();
       var a = clean(qp['alias'] || qp['smart-name'] || '');
-      if (a) { var al = a.toLowerCase(); try { localStorage.setItem('nayanet_smart_alias', al); } catch(e){} return al; }
+      if (a) { return a.toLowerCase(); }
     } catch(e){}
     try { var la = clean(localStorage.getItem('nayanet_smart_alias') || ''); if (la) return la.toLowerCase(); } catch(e){}
     try { var w = tryJSON(localStorage.getItem('naya.walk.v1') || 'null'); if (w && w.alias) return String(w.alias).toLowerCase(); } catch(e){}
@@ -4855,7 +4991,7 @@ window.__cloneReport = function () { return window.__cloneState; };
     if (!CFG.url || !CFG.key || typeof fetch !== 'function') { st.stage = 'no-config'; return; }
     st.stage = 'fetching';
     var url = CFG.url + '/rest/v1/hub_smart_notes?select=ib_id,title,nutshell,author&author=eq.' + encodeURIComponent(alias);
-    fetch(url, { headers: { 'apikey': CFG.key, 'Authorization': 'Bearer ' + CFG.key }, cache: 'no-store' }).then(function(r){
+    Promise.race([window.__nayaSesReady || Promise.resolve(null), new Promise(function (r) { setTimeout(function () { r(null); }, 14000); })]).then(function (__tok) { return fetch(url, { headers: { 'apikey': CFG.key, 'Authorization': 'Bearer ' + (__tok || CFG.key) }, cache: 'no-store' }); }).then(function(r){
       if (!r.ok) throw new Error('HTTP ' + r.status);
       return r.json();
     }).then(function(rows){
@@ -5014,7 +5150,7 @@ window.__cloneReport = function () { return window.__cloneState; };
   window.__setfix2Report = function () { return { applied: state.applied, alias: state.alias, filled: state.filled }; };
 
   function normTitle(t) { return String(t || '').replace(/\s+/g, ' ').trim().toLowerCase(); }
-  function hh(extra) { var h = { 'apikey': CFG.key, 'Authorization': 'Bearer ' + CFG.key }; if (extra) for (var k in extra) h[k] = extra[k]; return h; }
+  function hh(extra) { var h = { 'apikey': CFG.key, 'Authorization': 'Bearer ' + (window.__nayaSesTok || CFG.key) }; if (extra) for (var k in extra) h[k] = extra[k]; return h; }
 
   function computeFilled(m) {
     var f = {}, bw = m.byWalk || {}, n = m.named || {};
@@ -5031,6 +5167,7 @@ window.__cloneReport = function () { return window.__cloneState; };
 
   function saveField(field, value, done) {
     var spec = FIELDS[field], kind = spec[0], q = spec[1], alias = state.alias;
+    if (window.NayaVaultSession && !window.__nayaSesTok && !window.__nayaSesTried) { window.__nayaSesTried = 1; return window.NayaVaultSession().then(function(tok){ if (tok) window.__nayaSesTok = tok; return saveField(field, value, done); }); }
     fetch(BASE + '?author=eq.' + encodeURIComponent(alias) + '&source=eq.vault-citizen-save&select=ib_id,title,nutshell&order=ib_id', { headers: hh(), cache: 'no-store' })
       .then(function (r) { if (!r.ok) throw new Error('GET HTTP ' + r.status); return r.json(); })
       .then(function (rows) {
@@ -5408,10 +5545,10 @@ window.__cloneReport = function () { return window.__cloneState; };
     if (!alias) { st.errors.push('no-alias'); return; }
     var regUrl = CFG.url + '/rest/v1/nayanet_identities?alias=eq.' + encodeURIComponent(alias) + '&select=name,alias,cert_no';
     var rowsUrl = CFG.url + '/rest/v1/hub_smart_notes?author=eq.' + encodeURIComponent(alias) + '&source=eq.vault-citizen-save&select=ib_id,title,nutshell&limit=500';
-    Promise.all([
+    Promise.race([window.__nayaSesReady || Promise.resolve(null), new Promise(function (r) { setTimeout(function () { r(null); }, 14000); })]).then(function (__tok) { if (__tok) { H = { 'apikey': CFG.key, 'Authorization': 'Bearer ' + __tok }; } return Promise.all([
       getJSON(regUrl).catch(function (e) { st.errors.push('registry: ' + e.message); return []; }),
       getJSON(rowsUrl).catch(function (e) { st.errors.push('rows: ' + e.message); return []; })
-    ]).then(function (res) {
+    ]); }).then(function (res) {
       var reg = (res[0] && res[0][0]) || null;
       var rows = res[1] || [];
       st.rows = rows.length;
@@ -9060,9 +9197,39 @@ show = function(name){ _show(name); syncChrome(); };
    and the seam's CSS does the showing. No login, no session record,
    no separate address: the owner reaches the editor at the book's own
    address by the path the owner naturally takes — opening it. */
+/* ---- ABOUT OWNER GATE — CURE (2026-12-22) ----
+   The layer below gated the editor on store.mode, a flag in this page's OWN
+   local store whose default is 'owner' — so every arrival, the page
+   citizen's included and every stranger's, landed IN the editor, and the
+   arrival-state door let any viewer flip the rest open by hand. The gate is
+   now identity, by the Template's own roads: the page citizen is
+   window.__nayaAlias (the pathname, seated in the head); the visitor is
+   viewerAlias()'s own resolution (?viewer= — which the Hub's cured About
+   door now carries — then this origin's walk/settings records). Owner is
+   visitor === page citizen, both proven non-empty; everyone else is a
+   viewer, and the sweep seam at the tail removes the edit furniture from
+   their DOM entirely. When the visitor IS the page citizen, their own alias
+   is seated in this origin's identity key — their record, on their device —
+   so the family's session road can mint THEIR session for the save road.
+   A bare arrival with no visitor record reads as a viewer: the owner's
+   natural road is their Hub door, which carries them. */
+window.__nayaAboutOwner = function(){
+  try {
+    var page = String(window.__nayaAlias || '').toLowerCase();
+    if (!page) return false;
+    var v = '';
+    try { var q = new URLSearchParams(location.search).get('viewer'); if (q) v = String(q).toLowerCase(); } catch (e) {}
+    if (!v) { try { var w = JSON.parse(localStorage.getItem('naya.walk.v1') || 'null'); if (w && w.alias) v = String(w.alias).toLowerCase(); } catch (e) {} }
+    if (!v) { try { var s2 = JSON.parse(localStorage.getItem('naya.settings.v1') || 'null'); if (s2 && s2.alias) v = String(s2.alias).toLowerCase(); } catch (e) {} }
+    if (!v && window.__viewerAlias) { try { v = String(window.__viewerAlias).toLowerCase(); } catch (e) {} }
+    if (!v || v !== page) return false;
+    try { if ((localStorage.getItem('nayanet_smart_alias') || '').toLowerCase() !== v) localStorage.setItem('nayanet_smart_alias', v); } catch (e) {}
+    return true;
+  } catch (e) { return false; }
+};
 var modeOwner = false;
 function applyMode(){
-  modeOwner = (store.mode === 'owner');
+  modeOwner = (window.__nayaAboutOwner ? window.__nayaAboutOwner() : false);
   if (window.NayaMember) NayaMember.setSignedIn(modeOwner);
   document.body.classList.toggle('page-owner', modeOwner);
   document.body.classList.toggle('page-viewer', !modeOwner);
@@ -11864,7 +12031,7 @@ function seatOwnerDoor(){
 }
 function syncOwnerDoor(){
   if (document.body.classList.contains('member-signed-in')){ var d = document.querySelector('.queen-owner-door'); if (d) d.remove(); }
-  else seatOwnerDoor();
+  else { var d = document.querySelector('.queen-owner-door'); if (d) d.remove(); }
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', syncOwnerDoor); else syncOwnerDoor();
 setTimeout(syncOwnerDoor, 1500); setTimeout(syncOwnerDoor, 4000);
@@ -12452,6 +12619,30 @@ try {
     });
   }
 } catch (e) {}
+</script>
+<script>
+/* ABOUT VIEWER SWEEP — CURE (2026-12-22): one page, two modes. For anyone
+   the owner gate did not prove, the edit furniture (board tool balls, the
+   plus, the gears, the board file inputs, the retired owner door) is REMOVED
+   from the DOM — never merely hidden or disabled (the Cure A guest-pass
+   pattern). The sweep re-runs as the engines re-render; the moment the gate
+   proves the owner (body.member-signed-in), it stands down for good. */
+(function(){
+  'use strict';
+  var SEL = '.clone-tool,.clone-plus,.tool-btn,.add-btn,.third-tool,.clone-filehide,.queen-owner-door';
+  var busy = false;
+  function sweep(){
+    if (busy) return; busy = true;
+    try {
+      if (document.body && document.body.classList.contains('member-signed-in')) return;
+      document.querySelectorAll(SEL).forEach(function(el){ el.remove(); });
+    } catch (e) {} finally { busy = false; }
+  }
+  var n = 0;
+  var iv = setInterval(function(){ sweep(); if (++n > 48) clearInterval(iv); }, 500);
+  try { new MutationObserver(function(){ sweep(); }).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) {}
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', sweep); else sweep();
+})();
 </script>
 </body>
 </html>
