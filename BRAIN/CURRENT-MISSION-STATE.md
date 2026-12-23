@@ -1,5 +1,5 @@
-Last verified: 2026-12-23T15:38:06Z (08:38 MST Dec 23) — QUIET: tip 7684cf1b UNCHANGED, board #3361 654 UNCHANGED, 0 merges, governing breaches 427. Ledger entries 11888. gh-app-api healthy (no 403, no stand_down).
-## DIRECTOR SNAPSHOT 2026-12-23T15:38:06Z
+Last verified: 2026-12-23T16:08:06Z (09:08 MST Dec 23) — QUIET: tip 7684cf1b UNCHANGED, board #3361 654 UNCHANGED, 0 merges, governing breaches 427. Ledger entries 11888. gh-app-api healthy (no 403, no stand_down).
+## DIRECTOR SNAPSHOT 2026-12-23T16:08:06Z
 - TIP: 7684cf1b571460fb8ec75a5e15ea4326787423d9 UNCHANGED (git ls-remote). Branches: 1104 carried.
 - BOARD #3361 (live): 654 comments UNCHANGED, last id 7995958958. No [BUILDER] items, no naya2 relay. No cap trigger (654 << 2,300), no successor traffic — live board STAYS #3361.
 - MERGE RECEIPT WATCH: tip unchanged, 0 merges, 0 new breaches, governing 427. Carried DIRECT PUSH alerts: 7684cf1b Living Map (Guardian ESCAPE verified, hand revert PR owed); 81 single-parent pushes incl. Smart Vault PRODUCTION_APPLIED claims NOT director-verified, dock ruling owed. Open PRs carried (morning brief: 14 open, #3565-#3571 red).
