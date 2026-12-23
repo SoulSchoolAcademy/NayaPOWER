@@ -7378,7 +7378,7 @@ function hh(extra) { var h = { 'apikey': CFG.key, 'Authorization': 'Bearer ' + (
 .fp-walk-nav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:6px;flex-wrap:wrap}
 .fp-walk-skip{display:block;margin:16px auto 0;background:#050507;color:#fff;border:1.5px solid rgba(255,255,255,.55);border-radius:999px;padding:12px 22px;font:inherit;font-size:17px;font-weight:800;letter-spacing:.06em;cursor:pointer;box-shadow:0 0 14px rgba(255,255,255,.25),0 8px 24px rgba(0,0,0,.6)}
 .fp-walk-skip:hover{border-color:#a06bff;box-shadow:0 0 22px rgba(160,107,255,.6),0 8px 24px rgba(0,0,0,.6)}
-.bd-progressline{color:#fff;font-size:17px;font-weight:700;text-align:center;margin:0 0 10px}
+.bd-progressline{color:#fff;font-size:17px;font-weight:700;text-align:center;margin:0 0 10px}.bd-saveline{color:#fff;font-size:17px;text-align:center;margin:0 0 10px}.bd-saveline.bd-saved{color:#07925f;font-weight:700}
 .bd-skipnow{display:block;margin:14px auto 4px;background:#050507;color:#fff;border:1.5px solid rgba(255,255,255,.55);border-radius:999px;padding:12px 22px;font:inherit;font-size:17px;font-weight:800;letter-spacing:.06em;cursor:pointer;box-shadow:0 0 14px rgba(255,255,255,.25),0 8px 24px rgba(0,0,0,.6)}
 .bd-skipnow:hover{border-color:#a06bff;box-shadow:0 0 22px rgba(160,107,255,.6),0 8px 24px rgba(0,0,0,.6)}
 .bd-preview-card{background:#050607;border:1.5px solid rgba(142,36,170,.6);border-radius:18px;padding:16px 18px;box-shadow:0 8px 24px rgba(0,0,0,.6),0 0 18px rgba(142,36,170,.25);text-align:left}
@@ -8318,7 +8318,7 @@ button.orb, .orb-btn{ cursor:pointer; border:none; background:none; padding:0; f
         <div class="bd-stage bd-stage-end">
           <div id="fpWalkEnd" hidden>
             <!-- FIX18T3 END-PHOTO — her picture BIG, dead centre at the top of the hired screen: the confirmed Naya portrait, pinned (showEnd no longer rotates), filling the circle edge to edge, marble ring flowing around her with a counter-rotating white-flow arc, one tall black diamond pillar each side, no corner icon, white light only. -->
-            <div class="bd-face-wrap bd-end-face-wrap"><span class="bd-face-pillar" aria-hidden="true"></span><span class="bd-face-disc"><span class="bd-face-ring" aria-hidden="true"></span><span class="bd-face-flow" aria-hidden="true"></span><img loading="lazy" decoding="async" class="bd-end-face" id="fpWalkEndPic" src="/nayapic-naya-narzan.webp" alt="Naya"></span><span class="bd-face-pillar" aria-hidden="true"></span></div>
+            <div class="bd-face-wrap bd-end-face-wrap"><span class="bd-face-pillar" aria-hidden="true"></span><span class="bd-face-disc"><span class="bd-face-ring" aria-hidden="true"></span><span class="bd-face-flow" aria-hidden="true"></span><img loading="lazy" decoding="async" class="bd-end-face" id="fpWalkEndPic" src="https://nayanet.app/nayapic-naya-narzan.webp" alt="Naya"></span><span class="bd-face-pillar" aria-hidden="true"></span></div>
             <!-- FLOW 2026-12-01 — the end screen in Shawn's order (voice call 2026-12-01): TOP the "You're hired" sentence, then
                  "Congratulations, welcome to Naya — welcome to your world", then "keep her even if you don't love her" on its own line,
                  then the synced-to-your-profile line, then at the very BOTTOM See my world / Choose your package. Her picture stays first
@@ -8796,7 +8796,7 @@ window.NAYA_PICS = ['/nayapic-naya-narzan.webp','/nayapic-naya-power.jpg','/naya
     d.setAttribute('data-key', step.key);
     var picSrc = (step.pic && window.BD_PICS && window.BD_PICS[step.pic]) ? window.BD_PICS[step.pic] : '';
     /* FIX18T3 END-PHOTO — every step shows her: the confirmed Naya portrait in the centre circle on every screen, never rotated. FIX10 D14 — the Q7 Smart Match poster is stock (Sofia/Beirut) and goes: no poster, the match example is built from the citizen's own answers instead (see engine.js). */
-    var faceSrc = '/nayapic-naya-narzan.webp';
+    var faceSrc = 'https://nayanet.app/nayapic-naya-narzan.webp'; /* her portrait lives on the nayanet.app origin (the BD_PICS pattern, same script) — the root-relative path 404s on this subdomain */
     if (step.key === 'connect') picSrc = '';
     var bg = picSrc ? '<div class="bd-bgpic"><img alt="" src="' + picSrc + '"></div>' : '<div class="bd-bgpic"></div>';
     var body = '<div class="bd-card"><h1 class="fp-walk-q">\u201C' + esc(step.q) + '\u201D</h1><div class="bd-info-text" hidden></div><textarea class="fp-walk-answer bd-answer" rows="4"></textarea><div class="bd-fields" hidden></div></div>';
@@ -8851,6 +8851,22 @@ window.NAYA_PICS = ['/nayapic-naya-narzan.webp','/nayapic-naya-power.jpg','/naya
       var _orb = d.querySelector('.bd-ball .orb');
       if (_orb && ball) window.NayaOrb.bindTilt(ball, _orb);
     }
+    /* HER PORTRAIT'S BELT: if the picture cannot load, the slot wears
+       the family's Official N orb (the WALKHEAD-N form) — her face
+       never stands as a broken image, on any origin. */
+    var _faceImg = d.querySelector('.bd-stage-face');
+    if (_faceImg) {
+      var _faceSwap = function () {
+        if (!_faceImg.parentNode) return;
+        var _fo = document.createElement('span');
+        _fo.className = 'orb nb-official';
+        _fo.setAttribute('data-orb', 'n');
+        _faceImg.parentNode.replaceChild(_fo, _faceImg);
+        if (window.NayaOrb) window.NayaOrb.buildOrbs(d);
+      };
+      _faceImg.addEventListener('error', _faceSwap);
+      if (_faceImg.complete && !_faceImg.naturalWidth) _faceSwap();
+    }
     return d;
   }
   function reveal(phone, q, answer, def, note, key){
@@ -8881,7 +8897,7 @@ window.NAYA_PICS = ['/nayapic-naya-narzan.webp','/nayapic-naya-power.jpg','/naya
     var w = $('bdSingle'); if (w) w.hidden = true;
     var e = $('bdEndPhone'); if (e) e.hidden = false;
     /* FIX18T3 END-PHOTO — the end screen shows her BIG, dead centre: the confirmed Naya portrait, pinned, never rotated; the clock paints live now. */
-    var _ep = $('fpWalkEndPic'); if (_ep) _ep.src = '/nayapic-naya-narzan.webp';
+    var _ep = $('fpWalkEndPic'); if (_ep) _ep.src = 'https://nayanet.app/nayapic-naya-narzan.webp';
     tick();
     /* The ball stays on the end screen — the foot is never hollow. */
   }
@@ -9785,7 +9801,7 @@ window.NAYA_PICS = ['/nayapic-naya-narzan.webp','/nayapic-naya-power.jpg','/naya
     (function(){
       var NAMES = {intro1:'Welcome',intro2:'Welcome',intro3:'Welcome',intro4:'Welcome',live:'Where you live',sports:'Your favourite team',thing:'Your thing',connect:'Who you want to meet',preview:'Your profile preview',motto:'Your motto',love:'What you love',dontlove:'What you don\'t love',values_stand:'What you value'};
       var card = phone.querySelector('.bd-card');
-      if (card && !card.querySelector('.bd-progressline')) { var pl = document.createElement('p'); pl.className = 'bd-progressline'; pl.textContent = 'Step ' + n + ' of ' + QUESTIONS.length + ' \u2014 ' + (NAMES[step.key] || 'Your profile'); card.insertBefore(pl, card.firstChild); }
+      if (card && !card.querySelector('.bd-progressline')) { var pl = document.createElement('p'); pl.className = 'bd-progressline'; pl.textContent = 'Step ' + n + ' of ' + QUESTIONS.length + ' \u2014 ' + (NAMES[step.key] || 'Your profile'); card.insertBefore(pl, card.firstChild); if (bdSaveNotePending) { var bdFresh = (Date.now() - bdSaveNoteAt) < 30000; bdSaveNotePending = false; if (bdFresh) { var sl = document.createElement('p'); sl.className = 'bd-saveline'; sl.setAttribute('role', 'status'); sl.textContent = bdSaveText(); card.insertBefore(sl, pl.nextSibling); } } }
       if (step.key === 'preview') buildPreview(phone);
       if (!step.spx && step.key !== 'preview' && String(step.key).indexOf('intro') !== 0 && card && !card.querySelector('.bd-skipnow')) {
         var sk = document.createElement('button'); sk.type = 'button'; sk.className = 'bd-skipnow'; sk.textContent = 'Skip for now';
@@ -10395,10 +10411,30 @@ window.NAYA_PICS = ['/nayapic-naya-narzan.webp','/nayapic-naya-power.jpg','/naya
   var cfg = null, ALIAS = '', API = null, DONE = null;
   var doorFinished = true, pendingSaves = 0, saveWaiters = [];
   function fieldForStep(key) { var d = DOOR_SETS[cfg.id]; return d ? d.fieldForStep[key] : null; }
+  /* THE SAVE SPEAKS (captain's walk, 2026-12-22 — the Save-Tells-Nothing
+     cure): every save the walk fires names its landing on the phone the
+     citizen lands on — Saving, then Saved, then the honest word when a
+     write fails. A failed answer is not lost: the walk's own seed keeps
+     it on this device, and the resume road fires the save again, so the
+     failed line is a true one. trackSave's settle accounting is
+     untouched — the note rides it, it never changes it. */
+  var bdSaveNotePending = false, bdSaveNoteState = '', bdSaveNoteAt = 0;
+  function bdSaveText() {
+    if (bdSaveNoteState === 'saved') return 'Saved \u2713';
+    if (bdSaveNoteState === 'failed') return 'That answer didn\u2019t save \u2014 it\u2019s kept here, and the walk will try again.';
+    return 'Saving your answer\u2026';
+  }
+  function bdPaintSaveLine() {
+    var sl = singleEl ? singleEl.querySelector('.bd-saveline') : null;
+    if (!sl) return;
+    sl.textContent = bdSaveText();
+    if (bdSaveNoteState === 'saved') sl.classList.add('bd-saved'); else sl.classList.remove('bd-saved');
+  }
   function trackSave(field, value) {
     pendingSaves++;
+    bdSaveNotePending = true; bdSaveNoteState = 'saving'; bdSaveNoteAt = Date.now(); bdPaintSaveLine();
     var settle = function () { pendingSaves--; if (pendingSaves <= 0) { var w = saveWaiters; saveWaiters = []; w.forEach(function (f) { try { f(); } catch (e) {} }); } };
-    try { API.saveField(ALIAS, cfg, field, value).then(settle, settle); } catch (e) { settle(); }
+    try { API.saveField(ALIAS, cfg, field, value).then(function () { bdSaveNoteState = 'saved'; bdPaintSaveLine(); settle(); }, function () { bdSaveNoteState = 'failed'; bdPaintSaveLine(); settle(); }); } catch (e) { bdSaveNoteState = 'failed'; bdPaintSaveLine(); settle(); }
   }
   function whenSavesSettle(fn) { if (pendingSaves <= 0) { fn(); return; } saveWaiters.push(fn); }
   function saveStepToVault(step) {
@@ -10476,8 +10512,15 @@ window.NAYA_PICS = ['/nayapic-naya-narzan.webp','/nayapic-naya-power.jpg','/naya
       render(false);
     }).catch(function () { doorFinished = true; if (DONE) DONE({ created: false, name: '', filled: {} }); });
   }
+  /* THE X CLOSES AT ONCE (captain's walk, 2026-12-22): the close is the
+     citizen's act — the overlay hides in the click itself, and
+     doorFinish's settle/record bookkeeping finishes behind it. The
+     bookkeeping never gates the close: its chain runs three store
+     round-trips deep, and a stalled one left this X standing dead with
+     the phone still up. Escape takes the same road. */
   var xBtn = document.getElementById('nayaDoorX');
-  if (xBtn) xBtn.addEventListener('click', function () { doorFinish(); });
+  if (xBtn) xBtn.addEventListener('click', function () { closeOverlay(); doorFinish(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { var ov = document.getElementById('nayaDoorWalk'); if (ov && !ov.hidden) { closeOverlay(); doorFinish(); } } });
   window.__nayaDoorClone = { boot: boot, version: 'clone-cure-20261214' };
 })();
 </script>
