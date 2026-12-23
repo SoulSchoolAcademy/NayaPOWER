@@ -4,6 +4,8 @@ SN-5190 · WISDOM
 
 **Created:** 2026-12-23 06:59Z
 
+**Kinds:** Honor · Craft · Knowledge
+
 ## Hook
 
 A crowd will stop for a beautiful show, but they can only stay where there is a real place to walk in and live.
