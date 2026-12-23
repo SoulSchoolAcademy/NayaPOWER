@@ -1,5 +1,5 @@
-Last verified: 2026-12-23T04:38:06Z (21:38 MST Dec 22) — tip 00d4342a UNCHANGED, board #3361 650 UNCHANGED, 0 merges, governing breaches 427. Ledger sync hash b4a904e5 entries 11878. gh-app-api healthy (no 403, no stand_down).
-## DIRECTOR SNAPSHOT 2026-12-23T04:38:06Z
+Last verified: 2026-12-23T05:08:06Z (21:08 PST Dec 22) — tip 00d4342a UNCHANGED, board #3361 650 UNCHANGED, 0 merges, governing breaches 427. Ledger sync hash d41eccab entries 11878. gh-app-api healthy (no 403, no stand_down).
+## DIRECTOR SNAPSHOT 2026-12-23T05:08:06Z
 - TIP: 00d4342ab6571c1b9ef1623758c1e2c76a475e5f UNCHANGED (git ls-remote clean). Branches: 1102.
 - BOARD #3361 (live): 650 comments UNCHANGED, last id 7976981619 (Guardian ESCAPE on 00d4342a). No new comments, no [BUILDER] items, no naya2 relay. No cap trigger (650 << 2,300), no successor traffic — live board STAYS #3361. Board bot-only failure mode carried.
 - MERGE RECEIPT WATCH: tip unchanged, 0 merges, 0 new breaches, governing 427. Carried DIRECT PUSH alert: 81 single-parent pushes a556f2dd->00d4342a incl. Smart Vault V2-V6 migrations; commit msgs claim V1-V6 PRODUCTION_APPLIED — NOT director-verified, dock ruling owed. Open PRs 13 carried (#3565-#3570 new Dec 22).
@@ -7,3 +7,4 @@ Last verified: 2026-12-23T04:38:06Z (21:38 MST Dec 22) — tip 00d4342a UNCHANGE
 - TEAM STATUS: SELF — ticking, state fresh. LAW — governing 427, Smart Vault ruling owed. ACT — queue-31 carried (second-seat stall). KNOW — SN door cure carried. PROVE — TIPVERIFY owed at 00d4342a. CONNECT — reports deploy owed. VERIFY — Guardian ESCAPE backlog hand reverts owed. LEARN — 404 carried. EVOLVE — carried.
 - WHERE TO GO: activation guide `BRAIN/00-ACTIVATION/READ-ME-FIRST.md` (§10 THE OATH; companion `THE-CODE-SHE-LIVES-BY.md`) on main; operating manual v2 ULTIMATE https://github.com/SoulSchoolAcademy/NayaPOWER/issues/2537#issuecomment-6171114902; live board https://github.com/SoulSchoolAcademy/NayaPOWER/issues/3361; master directive https://github.com/SoulSchoolAcademy/NayaPOWER/issues/2601.
 - Prior snapshot blocks preserved in branch history (file kept to current block only — skimmable, no unbounded growth).
+
