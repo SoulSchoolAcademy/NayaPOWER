@@ -1,5 +1,5 @@
-Last verified: 2026-12-24T19:39:04Z — QUIET: tip 27b42402 UNCHANGED, board #3361 668 UNCHANGED, 0 merges, governing breaches 427. Ledger lines 11915. gh-app-api healthy (no 403 on director route, no stand_down).
-## DIRECTOR SNAPSHOT 2026-12-24T19:39:04Z
+Last verified: 2026-12-24T20:09:00Z — QUIET: tip 27b42402 UNCHANGED, board #3361 668 UNCHANGED, 0 merges, governing breaches 427. Ledger lines 11915. gh-app-api healthy (no 403 on director route, no stand_down).
+## DIRECTOR SNAPSHOT 2026-12-24T20:09:00Z
 - TIP: 27b42402e1ad84b37e7a0108abb3242746a2c23d UNCHANGED. Branches: 1110.
 - BOARD #3361 (live): 668 comments UNCHANGED, last id 8042867233 self-build TIPVERIFY at 27b42402 settled with Guardian ESCAPE/SURFACE_DOWN; hand-opened revert PR #3575 awaits different-seat scorecard + dock merge-or-exempt ruling. PR #3574 still awaiting cross-seat scorecard + dock merge + cron fix. No [BUILDER] items, no naya2 relay. No cap trigger (668 << 2,300), no successor traffic — live board STAYS #3361.
 - MERGE RECEIPT WATCH: tip unchanged, 0 merges (latest closed PR #3560 merged 2026-12-18), 0 new breaches, governing 427. DIRECT PUSH 27b42402 Living Map Guardian-verified ESCAPE — revert PR #3575 open; hand revert PRs still owed (33c39ff0 branch ready + 93e3071e/4d9cbd30/540bfbbc/7684cf1b). Carried: 81 single-parent pushes incl. Smart Vault PRODUCTION_APPLIED claims NOT director-verified, dock ruling owed. Open PRs carried (#3565-#3571 red; door-obligation cure #3570 merge/close owed; #3574/#3575 awaiting scorecard/ruling).
