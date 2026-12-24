@@ -1,5 +1,5 @@
-Last verified: 2026-12-24T08:08:06Z (01:08 MST Dec 24) — tip 1e89328b UNCHANGED, board #3361 661 (+1 TIPVERIFY SETTLED at 1e89328b), 0 merges, governing breaches 427. Ledger lines 11903. gh-app-api healthy (no 403, no stand_down).
-## DIRECTOR SNAPSHOT 2026-12-24T08:08:06Z
+Last verified: 2026-12-24T08:38:50Z (01:08 MST Dec 24) — tip 1e89328b UNCHANGED, board #3361 661 (+1 TIPVERIFY SETTLED at 1e89328b), 0 merges, governing breaches 427. Ledger lines 11903. gh-app-api healthy (no 403, no stand_down).
+## DIRECTOR SNAPSHOT 2026-12-24T08:38:50Z
 - TIP: 1e89328bc75d4ce853da56ffabd95a4cfbfbaaa6 UNCHANGED (git ls-remote). Branches: 1107.
 - BOARD #3361 (live): 661 comments (+1), last id 8025288328 TIPVERIFY SETTLED at 1e89328b (tip CI 11 success/6 skipped/5 failure; door-obligation back FAILING, cure #3570 owed; verify-landings succeeded; no Guardian verdict yet). No [BUILDER] items, no naya2 relay. No cap trigger (661 << 2,300), no successor traffic — live board STAYS #3361.
 - MERGE RECEIPT WATCH: tip unchanged, 0 merges, 0 new breaches, governing 427. DIRECT PUSH carried: 1e89328b SN-5192 Daily Intelligence Report single-parent page-only — Intelligence-Door CLEAN (07:08 tick); 93e3071e + 4d9cbd30 + 540bfbbc + 7684cf1b Living Map hand revert PRs owed; 81 single-parent pushes incl. Smart Vault PRODUCTION_APPLIED claims NOT director-verified, dock ruling owed. Open PRs carried (#3565-#3571 red; door-obligation cure #3570 merge/close owed).
