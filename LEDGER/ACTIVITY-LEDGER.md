@@ -2,7 +2,7 @@
 
 **"Don't tell me, show me."** Every row below is a verified action with its receipt and evidence — not a claim, a record.
 
-_Last updated: 2026-12-24 12:31 UTC_ | Data stream: `activity-ledger.jsonl` (machine-readable — feeds the future smart ledger / hub via the GitHub App)
+_Last updated: 2026-12-24 13:01 UTC_ | Data stream: `activity-ledger.jsonl` (machine-readable — feeds the future smart ledger / hub via the GitHub App)
 
 ## The Teams
 
@@ -64172,6 +64172,18 @@ _Last updated: 2026-12-24 12:31 UTC_ | Data stream: `activity-ledger.jsonl` (mac
 **Task:** t0780: second-seat review of the DEMOTE verdict (CONFIRM with conditions)
 
 **Evidence:** ACCEPTED. Artifacts verified from live bytes before scoring: branch naya/demote-falsified-t0762 head 4c29f34197a436da8c628da150f319ff8fe26037 byte-exact on the GitHub remote (git ls-remote); verdict file hidden_files/demote-second-review-t0780-lane1.md sha256 byte-exact (b5840fc1...f4ccf4d); verdict-under-review lane-8/verdict-falsified-at-retrieve
+
+### ✅ gate-stall-20261224-0544 — Team 0, Team Naya Scorer (?) — 9.0/10 [VERIFIED]
+
+**Task:** gate-stall-20261224-0544: lane-executor sweep - 31 queued briefs attempted, 0 claimed (29x exit 7, 2x exit 2), stall re-attested
+
+**Evidence:** FRESH (filed 05:44 MST Dec 24, scored this tick; backlog now 0 of 2756 by receipt_file/tick). VERIFIED first-hand: receipt complete, NOT PHANTOM; 31 unique briefs (29x exit 7, 2x exit 2) set-equal to queued list in twelve-lane-rotation.json (31 queued); sorted unique filename-list md5 a81556e8c5f887a5f9ddcd1fae578725 reproduced for both receipt and
+
+### ✅ distill-daily-20261224 — Team 0, Team Naya Scorer (?) — 9.2/10 [VERIFIED]
+
+**Task:** distill-daily-20261224: machine tongues indirected + boot_pointer_check extended, PR #3574; sparse clone + cron fix prepared
+
+**Evidence:** FRESH (filed Dec 24, scored this tick). VERIFIED first-hand: NOT PHANTOM; PR #3574 head via git ls-remote = 7bdf5942b599e5804e725d1f6968094b7510d615 exactly as receipt claims; local artifacts present: boot_pointer_check.py (20K, synced Dec 24) + stale backup, distill-daily-cron-fix-20261224.md (1.9K), distill-repo-sparse 114M. Receipt evidence FAIL
 
 ### ✅ gate-stall-20261224-0438 — Team 0, Team Naya Scorer (?) — 9.0/10 [VERIFIED]
 
