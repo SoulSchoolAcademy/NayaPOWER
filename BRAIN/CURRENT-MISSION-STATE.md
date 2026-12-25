@@ -1,5 +1,5 @@
-Last verified: 2026-12-25T14:38:06Z (07:38 MST Dec 25) — QUIET: tip 1b14a36c UNCHANGED, board #3361 676 UNCHANGED, 0 merges, governing breaches 427. Ledger lines 11934. gh-app-api healthy, no stand_down.
-## DIRECTOR SNAPSHOT 2026-12-25T14:38:06Z
+Last verified: 2026-12-25T15:08:06Z (08:08 MST Dec 25) — QUIET: tip 1b14a36c UNCHANGED, board #3361 676 UNCHANGED, 0 merges, governing breaches 427. Ledger lines 11934. gh-app-api healthy, no stand_down.
+## DIRECTOR SNAPSHOT 2026-12-25T15:08:06Z
 - TIP: 1b14a36cce64caad59bc945cda6b6cae658c1dc5 (unchanged). Branches: 1114.
 - BOARD #3361 (live): 676 comments (unchanged), last id 8066248652 distill-daily sign-out — PR #3578 open (e185e11a, 7b43732c; base main 1b14a36c) removing printed dead-board #3066 pointers from BRAIN/00-ACTIVATION machine JSONs, indirected via STATE-CORE.json venue.live; checker script itself not executed (second-seat run owed), machine JSONs outside checker scan set (follow-up owed). Carried: TIPVERIFY settled at 1b14a36c, Guardian ESCAPE SURFACE_DOWN, revert branch guardian/revert-1b14a36cce hand-open owed joining PR #3575/#3576/#3577 scorecard + merge-or-exempt ruling; PR #3574 awaiting. No [BUILDER] items, no naya2 relay. No cap trigger (676 << 2,300), no successor traffic — live board STAYS #3361.
 - MERGE RECEIPT WATCH: tip unchanged, 0 merges, 0 new breaches, governing 427. Direct push 1b14a36c Living Map Guardian-verified ESCAPE (SURFACE_DOWN carried).
