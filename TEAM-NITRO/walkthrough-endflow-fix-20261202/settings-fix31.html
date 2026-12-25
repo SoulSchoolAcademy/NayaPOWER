@@ -5907,6 +5907,151 @@ function fx15InitialColour(ch){
 
 </script>
 
+<!-- SETTINGS FX39 - THE SESSION ROAD (2026-12-19, K13 drive). WHY THIS SEAM
+     EXISTS, from the bytes: on 2026-12-19 the S1 cure closed the store's
+     anon road to citizens' Vault rows (anon SELECT now returns zero
+     IB-VAULT rows; anon INSERT of a vault-shaped row is refused 401/42501).
+     Every Vault road on this page still travels the anon key, so the FX22
+     Vault read lands empty (its own report reads stage "empty", rows 0),
+     its board never seats, FX35's record board never seats, and the FX38
+     deck's apply() gate ("waiting on boards: fx22-vault, fx35-record2")
+     never opens - the citizen meets the pre-deck page, whose own profile
+     door was already demolished by FIX34. THE CURE IS THE FAMILY'S OWN
+     ROAD, transplanted: the Hub's CORE-FIX mail seam (2026-12-05) and the
+     S1 Stage B provider both run device key (this device's store, else
+     the nayanet_identities registry row - the same read the walk itself
+     performs) -> POST nayanet.app/api/welcome/mail-session -> Supabase
+     magic-link verify -> the citizen's OWN session, cached at
+     sessionStorage 'naya.hub.mailsession'. This seam publishes that road
+     as window.NayaVaultSession() (Stage B's shape) and dispatches this
+     page's store traffic by row shape, exactly as Stage B dispatched the
+     Hub's: a hub_smart_notes request that names the page citizen's own
+     rows (author=eq.<alias>) or any IB-VAULT row (URL filter or body)
+     rides the citizen's session; every other request travels untouched
+     on the public key, byte for byte as before. When no session can be
+     opened the request falls back to the untouched road - never worse
+     than today. No policy, grant or store object is touched by this
+     seam; the store's owner policies (S1) decide what the session may
+     see. Probe: window.__fx39Report(). -->
+<script>
+(function () {
+  'use strict';
+  var SB = 'https://dahisasgpfvziswqvmvm.supabase.co';
+  var ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRhaGlzYXNncGZ2emlzd3F2bXZtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc2MjM3ODgsImV4cCI6MjEwMzE5OTc4OH0.zX2r3T23sKebUMBdNg-4Noxos8JFOHaK2rRwqAVXU_s';
+  var st = { alias: '', state: 'boot', wrapped: 0, sessionCalls: 0, error: '' };
+  function pageAlias() {
+    var a = '';
+    try { a = String(window.__nayaAlias || '').trim().toLowerCase(); } catch (e) {}
+    if (!a) { try { a = String(localStorage.getItem('nayanet_smart_alias') || '').trim().toLowerCase(); } catch (e) {} }
+    if (!a) { a = String((location.pathname || '').replace(/^\//, '').split('/')[0] || '').trim().toLowerCase(); }
+    return a;
+  }
+  st.alias = pageAlias();
+  /* the arrival forwarding (FIX5's own pattern): the Hub's Settings
+     opener forwards the carried set to this door in the URL; the
+     citizen's current device key rides the fragment the same way
+     (#dk=...), is stored in this origin's device store, and the
+     fragment is cleared at once. This is the road for a citizen whose
+     device holds a newer key than the registry copy - the registry
+     read below remains the standing fallback, exactly as the family's
+     road orders it (device store first, registry second). */
+  try {
+    var h = String(location.hash || '');
+    var dm = h.match(/[#&]dk=([A-Za-z0-9\-_%.]+)/);
+    if (dm && dm[1]) {
+      try { localStorage.setItem('nayanet_vault_key', decodeURIComponent(dm[1])); } catch (e) {}
+      try { sessionStorage.removeItem('naya.hub.mailsession'); } catch (e) {}
+      try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+    }
+  } catch (e) {}
+  var rawFetch = window.fetch.bind(window);
+  function myName() { try { return (localStorage.getItem('nayanet_smart_name') || '').trim(); } catch (e) { return ''; } }
+  function sessGet() {
+    try {
+      var j = JSON.parse(sessionStorage.getItem('naya.hub.mailsession') || 'null');
+      if (j && j.alias === st.alias && j.access_token && j.expires_at && (+j.expires_at) > Date.now() / 1000 + 60) return j.access_token;
+    } catch (e) {}
+    return '';
+  }
+  function getKey() {
+    var k = '';
+    try { k = localStorage.getItem('nayanet_vault_key') || ''; } catch (e) {}
+    if (k) return Promise.resolve(k);
+    var a = st.alias;
+    return rawFetch(SB + '/rest/v1/nayanet_identities?alias=eq.' + encodeURIComponent(a) + '&select=device_key,name', { headers: { apikey: ANON, Authorization: 'Bearer ' + ANON }, cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (rows) {
+        if (!rows || !rows.length || !rows[0].device_key) throw new Error('no key is registered for this citizen yet');
+        var nm = myName();
+        if (rows[0].name && nm && String(rows[0].name).toLowerCase() !== nm.toLowerCase()) throw new Error('the key on record is under a different name');
+        try { localStorage.setItem('nayanet_vault_key', rows[0].device_key); } catch (e) {}
+        return rows[0].device_key;
+      });
+  }
+  var sessionPromise = null;
+  function openSession() {
+    var t = sessGet();
+    if (t) { st.state = 'session-cached'; return Promise.resolve(t); }
+    if (sessionPromise) return sessionPromise;
+    st.sessionCalls++;
+    var a = st.alias;
+    if (!a) { st.state = 'no-alias'; return Promise.resolve(''); }
+    sessionPromise = getKey().then(function (k) {
+      return rawFetch('https://nayanet.app/api/welcome/mail-session', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ alias: a, device_key: k }) });
+    }).then(function (r) { return r.json(); }).then(function (j) {
+      if (!j || !j.token_hash) throw new Error('the session door did not answer');
+      return rawFetch(SB + '/auth/v1/verify', { method: 'POST', headers: { apikey: ANON, 'Content-Type': 'application/json' }, body: JSON.stringify({ type: 'magiclink', token_hash: j.token_hash }) });
+    }).then(function (r) { return r.json(); }).then(function (s2) {
+      if (!s2 || !s2.access_token) throw new Error('the session could not be verified');
+      try { sessionStorage.setItem('naya.hub.mailsession', JSON.stringify({ alias: a, access_token: s2.access_token, refresh_token: s2.refresh_token || '', expires_at: s2.expires_at || 0 })); } catch (e) {}
+      st.state = 'session-open';
+      return s2.access_token;
+    }).catch(function (e) {
+      st.state = 'session-failed';
+      st.error = String((e && e.message) || e).slice(0, 160);
+      sessionPromise = null;
+      return '';
+    });
+    return sessionPromise;
+  }
+  window.NayaVaultSession = function () { return openSession(); };
+  function isVaultTraffic(url, opts) {
+    if (!url || url.indexOf(SB + '/rest/v1/hub_smart_notes') !== 0) return false;
+    if (url.indexOf('IB-VAULT-') !== -1) return true;
+    if (st.alias && url.indexOf('author=eq.' + encodeURIComponent(st.alias)) !== -1) return true;
+    if (opts && typeof opts.body === 'string' && opts.body.indexOf('IB-VAULT-') !== -1) return true;
+    return false;
+  }
+  window.fetch = function (input, opts) {
+    var url = '';
+    var o = opts;
+    if (typeof input === 'string') { url = input; }
+    else if (input && input.url) { url = input.url; if (!o) o = { method: input.method, headers: input.headers }; }
+    if (!st.alias || !isVaultTraffic(url, o)) return rawFetch(input, opts);
+    return openSession().then(function (token) {
+      if (!token) return rawFetch(input, opts);
+      st.wrapped++;
+      var headers = new Headers((o && o.headers) || (typeof input !== 'string' ? input.headers : undefined) || {});
+      headers.set('Authorization', 'Bearer ' + token);
+      if (typeof input === 'string') {
+        var o2 = {};
+        if (o) { for (var k in o) o2[k] = o[k]; }
+        o2.headers = headers;
+        return rawFetch(input, o2);
+      }
+      return rawFetch(new Request(input, { headers: headers }));
+    });
+  };
+  window.__fx39Report = function () {
+    return { alias: st.alias, state: st.state, wrapped: st.wrapped, sessionCalls: st.sessionCalls, error: st.error };
+  };
+  /* open the citizen's session as the page seats, so the boards' first
+     reads already ride it (the wrapper also opens it lazily on the
+     first vault-shaped request) */
+  if (st.alias) { try { openSession(); } catch (e) {} }
+})();
+</script>
+
 <style>
 /* FX42 — SETTINGS IN THE PHONE (2026-12-21, the captain's Christmas Charge build).
    The home view becomes a stepped phone stage: the porch (emblem + the two
@@ -5946,6 +6091,16 @@ function fx15InitialColour(ch){
 .fx42-note{font-size:17px;color:#fff;line-height:1.45}
 .fx42-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .fx42-dashrow{padding:2px 0 0}
+/* ML-27 — Your mail, both ways (FX43): the card's own dress, in the
+   family's measures — the toggle is FX32's toggle dress with the mail
+   board's sapphire; the sub-heads are 19px white; the text lines ride
+   FX42's own .fx42-note (17px, white, 1.45). No gray, nothing below
+   17px, one light. */
+.ml27-h{font-size:19px;color:#fff;line-height:1.25}
+.ml27-toggle{flex:0 0 auto;background:#050607;border:1px solid #0f52ba;border-radius:999px;color:#fff;font-size:17px;padding:6px 16px;cursor:pointer}
+.ml27-status{font-size:17px;color:#fff}
+.ml27-pick{display:flex;flex-wrap:wrap;gap:8px}
+.ml27-panel{display:flex;flex-direction:column;gap:10px}
 </style>
 <script>
 /* FX42 — SETTINGS IN THE PHONE (2026-12-21, the captain's Christmas Charge build).
@@ -6009,6 +6164,24 @@ function fx15InitialColour(ch){
    form by a driven change on the fixture citizen capv25walk, read back from
    the store, and restored (the return carries the proof).
    Removing this seam returns the base byte-for-byte. */
+/* FX43 — ML-27 "YOUR MAIL, BOTH WAYS" (2026-12-24, Team 3's Settings seat,
+   on the captain's build charge, from RETURN-ML27-BUILD-PACKET.md, 8.4
+   ALIGNED). FX43 is FX42's seam extended in place by exactly the ML-27
+   insertions, each one named in RETURN-ML27-BUILD.md: a twelfth step,
+   "Your mail", holding the packet's card — direction one a real toggle
+   on the F-mailforward contract the gate reads strictly (row
+   IB-VAULT-<alias>-F-mailforward, human_note exactly 'on' | 'off',
+   title 'Mail forwarding', source 'vault-citizen-save'), built on
+   FX32's standing toggle pattern whole; direction two an instruction
+   with the design's per-service seats and differences, never a switch.
+   The packet's silences stand empty in the build (S1 the no-email
+   state carries no invented words — the address seat simply stands
+   unfilled · S2 the email is shown, never edited here · S3 no step
+   lists beyond the design's seats and differences · S4 no Proton
+   encryption line · S5 no post-open state · S6 no loop-guard words ·
+   S7 the save act is FX32's · S8 the card governs /forward only and
+   touches nothing in /series). Removing the ML-27 insertions returns
+   FX42's seam byte-for-byte. */
 (function () {
   'use strict';
   var STEPS = [
@@ -6022,10 +6195,12 @@ function fx15InitialColour(ch){
     { id: 'fx36-pages',    name: 'Page by page' },
     { id: 'fx36-discover', name: 'Being found' },
     { id: 'fx36-story',    name: 'Your story & work' },
-    { id: 'fx42-account',  name: 'Your account' }
+    { id: 'fx42-account',  name: 'Your account' },
+    { id: 'ml27-mail',     name: 'Your mail' }
   ];
-  var DOTS = ['#8e24aa', '#0f52ba', '#0e7490', '#07925f', '#d4a017', '#c2410c', '#c62828', '#a21caf', '#3f51b5', '#6d28d9', '#0f52ba'];
+  var DOTS = ['#8e24aa', '#0f52ba', '#0e7490', '#07925f', '#d4a017', '#c2410c', '#c62828', '#a21caf', '#3f51b5', '#6d28d9', '#0f52ba', '#8e24aa'];
   var cur = 0, stageEl = null, indT = null, dotsEl = null;
+  var ml27st = { alias: '', email: '', value: '', service: '' };
 
   function $(id) { return document.getElementById(id); }
   function alias() {
@@ -6080,6 +6255,197 @@ function fx15InitialColour(ch){
     });
     acts.appendChild(so);
     wrap.querySelector('#fx42-lang-go').addEventListener('click', function () { show(0); });
+    return wrap;
+  }
+
+  /* ---- Step 12: Your mail, both ways — ML-27 ----
+     The toggle road is FX32's standing pattern, followed whole: one
+     Vault row in hub_smart_notes, PATCH when the row stands, POST when
+     it does not, and a save counts only on read-back verification. The
+     row is the gate's contract (VERDICT-FORWARDING.md): ib_id
+     IB-VAULT-<alias>-F-mailforward, human_note exactly 'on' | 'off',
+     title 'Mail forwarding', source 'vault-citizen-save'. The face
+     reads human_note exactly as the gate reads it (the gate's Step A:
+     the bare token, trimmed, lowercased, 'on' and only 'on' proceeds)
+     — what the face shows is what the gate will do. The citizen's
+     joined email is read from IB-VAULT-<alias>-F-email's human_note,
+     the same field the gate reads. The words are the packet's §1 (the
+     design's, verbatim), the general pattern is the design's §2
+     verbatim, and each service panel carries only what the design
+     §3 / DESIGN-GMAIL-IN.md actually wrote — seats and differences,
+     no invented step lists (S3). */
+  function ml27Cfg() { return window.NayaLiveFeedConfig || { url: 'https://dahisasgpfvziswqvmvm.supabase.co', key: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRhaGlzYXNncGZ2emlzd3F2bXZtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc2MjM3ODgsImV4cCI6MjEwMzE5OTc4OH0.zX2r3T23sKebUMBdNg-4Noxos8JFOHaK2rRwqAVXU_s' }; }
+  function ml27IB(field) { return 'IB-VAULT-' + ml27st.alias + '-F-' + field; }
+  function ml27HH(extra) { var c = ml27Cfg(); var h = { 'apikey': c.key, 'Authorization': 'Bearer ' + c.key }; if (extra) Object.keys(extra).forEach(function (k) { h[k] = extra[k]; }); return h; }
+  function ml27Rows() {
+    var c = ml27Cfg();
+    return fetch(c.url + '/rest/v1/hub_smart_notes?select=ib_id,title,nutshell,human_note,source&author=eq.' + encodeURIComponent(ml27st.alias), { headers: ml27HH(), cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('GET HTTP ' + r.status); return r.json(); });
+  }
+  function ml27ValueIn(rows) {
+    var v = '';
+    (rows || []).forEach(function (r) { if (String(r.ib_id || '') === ml27IB('mailforward')) v = String(r.human_note || '').trim().toLowerCase(); });
+    return v === 'on' ? 'on' : 'off';
+  }
+  function ml27EmailIn(rows) {
+    var v = '';
+    (rows || []).forEach(function (r) { if (String(r.ib_id || '') === ml27IB('email')) v = String(r.human_note || '').trim(); });
+    return v;
+  }
+  function ml27Write(value) {
+    return ml27Rows().then(function (rows) {
+      var exists = (rows || []).some(function (r) { return String(r.ib_id || '') === ml27IB('mailforward'); });
+      var c = ml27Cfg();
+      if (exists) {
+        return fetch(c.url + '/rest/v1/hub_smart_notes?ib_id=eq.' + encodeURIComponent(ml27IB('mailforward')), { method: 'PATCH', headers: ml27HH({ 'Content-Type': 'application/json', 'Prefer': 'return=representation' }), body: JSON.stringify({ nutshell: value, human_note: value }) })
+          .then(function (r) { if (!r.ok) throw new Error('PATCH HTTP ' + r.status); });
+      }
+      var row = { ib_id: ml27IB('mailforward'), title: 'Mail forwarding', nutshell: value, human_note: value, source: 'vault-citizen-save', author: ml27st.alias, note_created: new Date().toISOString() };
+      return fetch(c.url + '/rest/v1/hub_smart_notes', { method: 'POST', headers: ml27HH({ 'Content-Type': 'application/json', 'Prefer': 'return=representation' }), body: JSON.stringify(row) })
+        .then(function (r) { if (!r.ok && r.status !== 409) throw new Error('POST HTTP ' + r.status); });
+    });
+  }
+  function ml27Verify(value, tries) {
+    return ml27Rows().then(function (rows) {
+      if (ml27ValueIn(rows) === value) return true;
+      if (tries > 0) return new Promise(function (res) { setTimeout(function () { res(ml27Verify(value, tries - 1)); }, 1000); });
+      return false;
+    }).catch(function () { return false; });
+  }
+
+  var ML27_SERVICES = [
+    ['gmail', 'Gmail'], ['outlook', 'Outlook'], ['yahoo', 'Yahoo'],
+    ['proton', 'Proton'], ['icloud', 'iCloud'], ['work', 'Work or another service']
+  ];
+  /* The design's §2 general pattern, verbatim — the panel before a
+     service is picked. {addr} is the citizen's own address, filled in. */
+  var ML27_DEFAULT_LINES = [
+    'Tell your email service to forward copies of your new mail to your Smart Mail address: {addr}. Every service keeps this setting in its own house, under its own name — pick yours above and follow its steps. Most services ask the new address to say yes first: they send one confirmation mail here, to your Smart Mail, and nothing moves until you open it and agree. That mail seats here exactly like any other mail — you will find it in Smart Mail, and you carry its link or code back to your service yourself. We never speak to your service, and we never confirm anything for you.'
+  ];
+  /* Per service: only the seat and what genuinely differs (design §3);
+     Gmail's panel is DESIGN-GMAIL-IN.md §5's own standing words plus
+     its §2/§3/§6 differences. S4: Proton's panel carries NO encryption
+     line — the design names the fact but not the line's words, and the
+     seat stands empty rather than invented. */
+  var ML27_PANELS = {
+    gmail: { head: 'Show my Gmail in Smart Mail', lines: [
+      'Tell Gmail to send a copy of your new mail here. In Gmail, open Settings → See all settings → Forwarding and POP/IMAP → Add a forwarding address, and enter your Smart Mail address:',
+      '{addr}',
+      'Gmail will send one confirmation mail to your Smart Mail. Open it here and tap its link — or copy its code back into Gmail. That is the whole setup.',
+      'Gmail does not forward spam, so what Gmail files as spam never arrives here.',
+      "Gmail's filters can forward only matching mail (from a person, carrying a word, to a list, and so on) instead of everything.",
+      'When you turn forwarding on, Gmail asks what happens to its copy: keep it in the Inbox, mark it read, archive it, or delete it. That choice is made in Gmail and kept by Gmail; our copy seats regardless.'
+    ] },
+    outlook: { head: '', lines: [
+      'Outlook.com → Settings → Mail → Forwarding → Enable forwarding — enter your Smart Mail address above, then Save.',
+      '"Keep a copy of forwarded messages" is Outlook\u2019s own choice beside it.',
+      'Microsoft may ask you to re-prove it is you (their two-step check) inside Outlook before the setting saves.',
+      'No confirmation mail comes to Smart Mail — the proof it worked is the first forwarded mail itself standing in Smart Mail.',
+      'An inbox rule can Redirect instead of Forward — the original sender stands as the sender.',
+      'A work or school Outlook is a different house — see Work or another service, below.'
+    ] },
+    yahoo: { head: '', lines: [
+      'Yahoo Mail on a computer → Settings → Mailboxes → the primary mailbox → Auto-forwarding — enter your Smart Mail address above, then Verify.',
+      'Yahoo sends verification instructions to your Smart Mail address; you follow them there.',
+      'Yahoo only forwards on its paid plan. On a free Yahoo account there is no forwarding switch to turn on — mail you want here, you can still forward one message at a time by hand from Yahoo.'
+    ] },
+    proton: { head: '', lines: [
+      'Forwarding exists on paid plans only; the free plan has no automatic forwarding.',
+      'Proton Mail → Settings → All settings → Forward and auto-reply → Add forwarding rule; with no conditions, it forwards everything new.',
+      'Proton sends a confirmation email to your Smart Mail address; forwarding starts only when you click Accept forwarding in that mail, with your own hand.'
+    ] },
+    icloud: { head: '', lines: [
+      'iCloud Mail on the web — icloud.com/mail → Settings → Mail Forwarding → Forward my email to — enter your Smart Mail address above.',
+      'The setting lives only on icloud.com; the phone and Mac apps do not hold it. Per-rule forwarding stands under Settings → Rules.',
+      'iCloud asks for no confirmation at all: enter the address and forwarding simply starts. The proof is the first forwarded mail standing here.'
+    ] },
+    work: { head: '', lines: [
+      'If your service offers forwarding, point copies at your Smart Mail address above — and any confirmation mail seats here like any other.',
+      "Google Workspace follows Gmail's road and seat, unless the workplace has switched forwarding off for its people.",
+      "If your work email will not forward, that is your workplace's rule, not a fault here — your IT can allow it, or you can forward single messages by hand.",
+      'Any other host: if it can forward, it can forward here.',
+      'If a service offers no forwarding at all, then it offers no road. Hand-forwarding single messages remains, for every service, always.'
+    ] }
+  };
+  /* The honest edges (design §5), standing on the card in the design's
+     own words, at the card's foot. */
+  var ML27_EDGES = [
+    'New mail only. Forwarding brings mail that arrives after it is turned on. Nothing already sitting in the other service comes with it.',
+    'No archive import. There is no import, in either direction, and none is designed. Old mail moves only if you forward single messages by hand; each seats here as an ordinary inbound mail.',
+    "Attachments stay at the door. The gate seats a mail's text; attachment files do not ride into Smart Mail. The 25 MB door governs size: up to it a mail seats cleanly; above it the door refuses it whole — rejected, never truncated.",
+    "Direction two's off-switch lives at your provider — its forwarding setting or filter. Our side has no off switch for inbound forwarding and cannot stop a provider sending. Direction one's off-switch lives here: the toggle on this card.",
+    "The original sender stands as the sender. Forwarded mail preserves the writer's address, and the inbound design seats it verbatim.",
+    'No read path is ever built. NayaNET never reads, connects into, or holds any key to your outside account — no Gmail connector, no Outlook connector, no provider API, no password ever asked — in either direction, ever.'
+  ];
+
+  function buildMail() {
+    var wrap = mk('div'); wrap.id = 'ml27-mail';
+    ml27st.alias = alias();
+    var html =
+      '<div class="ib-layer" style="--lc:#0f52ba"><div class="ib-layer-body">' +
+      '<div class="sr-kicker">Your mail, both ways</div>' +
+      '<div class="fx42-note">Your Smart Mail address is <b class="ml27-a"></b></div>' +
+      '<div class="ml27-h">Send my Smart Mail to my email</div>' +
+      '<div class="fx42-note">When mail arrives at your Smart Mail address, send a copy on to the email you gave us when you joined: <b id="ml27-email"></b>.</div>' +
+      '<div class="fx42-actions"><button type="button" class="ml27-toggle" id="ml27-toggle">…</button><span class="ml27-status" id="ml27-status"></span></div>' +
+      '<div class="ml27-h">Show my other email in Smart Mail</div>' +
+      '<div class="fx42-note">Want Smart Mail to be the one place you read everything? Tell your other email service to send a copy of your new mail to your Smart Mail address above. You set it once, there — it takes a few minutes — and from then on your mail arrives here too.</div>' +
+      '<div class="fx42-note">Your service:</div>' +
+      '<div class="ml27-pick" id="ml27-pick"></div>' +
+      '<div class="ml27-panel" id="ml27-panel"></div>' +
+      '<div class="fx42-note"><b>How you know it worked:</b> most services first send one confirmation mail to your Smart Mail. It lands right here — open it and tap its link, or copy its code back into your service. That confirmation standing in your Smart Mail is the proof the road is open. After it, your new mail starts arriving here.</div>';
+    ML27_EDGES.forEach(function (line) { html += '<div class="fx42-note">' + line + '</div>'; });
+    html += '</div></div>';
+    wrap.innerHTML = html;
+
+    var tgl = wrap.querySelector('#ml27-toggle');
+    var status = wrap.querySelector('#ml27-status');
+    var pick = wrap.querySelector('#ml27-pick');
+    ML27_SERVICES.forEach(function (sv) {
+      var b = pill(sv[1], '#0f52ba');
+      b.setAttribute('aria-pressed', 'false');
+      b.addEventListener('click', function () {
+        ml27st.service = sv[0];
+        var kids = pick.children;
+        for (var i = 0; i < kids.length; i++) kids[i].setAttribute('aria-pressed', kids[i] === b ? 'true' : 'false');
+        paintPanel();
+      });
+      pick.appendChild(b);
+    });
+    function addr() { return ml27st.alias ? ml27st.alias.replace(/[<>&]/g, '') + '@nayanet.app' : ''; }
+    function paintPanel() {
+      var p = wrap.querySelector('#ml27-panel');
+      p.innerHTML = '';
+      var spec = ML27_PANELS[ml27st.service] || null;
+      if (spec && spec.head) p.appendChild(mk('div', 'ml27-h', spec.head));
+      var lines = spec ? spec.lines : ML27_DEFAULT_LINES;
+      lines.forEach(function (ln) { p.appendChild(mk('div', 'fx42-note', ln.split('{addr}').join(addr()))); });
+    }
+    function paintFace() {
+      var spans = wrap.querySelectorAll('.ml27-a');
+      for (var i = 0; i < spans.length; i++) spans[i].textContent = addr();
+      var em = wrap.querySelector('#ml27-email');
+      if (em) em.textContent = ml27st.email;
+      tgl.textContent = 'Mail forwarding: ' + (ml27st.value === 'on' ? 'On' : 'Off');
+      paintPanel();
+    }
+    tgl.addEventListener('click', function () {
+      var next = ml27st.value === 'on' ? 'off' : 'on';
+      tgl.disabled = true; status.textContent = 'Saving…';
+      ml27Write(next).then(function () { return ml27Verify(next, 8); }).then(function (ok) {
+        tgl.disabled = false;
+        if (!ok) { status.textContent = 'That did not save — try once more.'; return; }
+        ml27st.value = next; status.textContent = '';
+        tgl.textContent = 'Mail forwarding: ' + (next === 'on' ? 'On' : 'Off');
+      }).catch(function () { tgl.disabled = false; status.textContent = 'That did not save — try once more.'; });
+    });
+    if (ml27st.alias) {
+      ml27Rows().then(function (rows) {
+        ml27st.value = ml27ValueIn(rows);
+        ml27st.email = ml27EmailIn(rows);
+        paintFace();
+      }).catch(function () { ml27st.value = 'off'; paintFace(); });
+    } else { ml27st.value = 'off'; paintFace(); }
     return wrap;
   }
 
@@ -6167,6 +6533,11 @@ function fx15InitialColour(ch){
       acc.style.display = 'none';
       home.appendChild(acc);
     }
+    if (!$('ml27-mail')) {
+      var mlb = buildMail();
+      mlb.style.display = 'none';
+      home.appendChild(mlb);
+    }
     STEPS.forEach(function (s, i) {
       var b = $(s.id);
       var wrap = stageEl.children[i];
@@ -6230,6 +6601,18 @@ function fx15InitialColour(ch){
         var b = $(s.id);
         return { id: s.id, adopted: !!(b && stageEl && b.parentNode === stageEl.children[STEPS.indexOf(s)]), off: b ? b.classList.contains('fx35-off') : null };
       })
+    };
+  };
+
+  window.__ml27Report = function () {
+    var b = $('ml27-mail');
+    var t = b ? b.querySelector('#ml27-toggle') : null;
+    var em = b ? b.querySelector('#ml27-email') : null;
+    return {
+      built: !!b, step: 12, of: STEPS.length,
+      alias: ml27st.alias, email: ml27st.email, value: ml27st.value, service: ml27st.service,
+      toggleFace: t ? t.textContent : null,
+      emailFace: em ? em.textContent : null
     };
   };
 
