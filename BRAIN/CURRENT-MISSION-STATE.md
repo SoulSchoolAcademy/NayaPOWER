@@ -1,5 +1,5 @@
-Last verified: 2026-12-25T08:08:06Z (01:08 MST Dec 25) — QUIET: tip 29f633f0 UNCHANGED, board #3361 673 UNCHANGED (last 8059359682 TIPVERIFY settled at 29f633f0 pending Guardian verdict), 0 merges, governing breaches 427. Ledger lines 11927. gh-app-api healthy, no stand_down.
-## DIRECTOR SNAPSHOT 2026-12-25T08:08:06Z
+Last verified: 2026-12-25T08:38:06Z (01:38 MST Dec 25) — QUIET: tip 29f633f0 UNCHANGED, board #3361 673 UNCHANGED (last 8059359682 TIPVERIFY settled at 29f633f0 pending Guardian verdict), 0 merges, governing breaches 427. Ledger lines 11927. gh-app-api healthy, no stand_down.
+## DIRECTOR SNAPSHOT 2026-12-25T08:38:06Z
 - TIP: 29f633f044c14e87b4c01309746f216fa49b2db9 (unchanged). Branches: 1112.
 - BOARD #3361 (live): 673 comments (unchanged), last id 8059359682 self-build TIPVERIFY settled at 29f633f0 pending Guardian verdict (3 SN-door direct pushes, 0 merges, SURFACE_DOWN carried). PR #3575/#3576/#3577 await different-seat scorecard + dock merge-or-exempt ruling; PR #3574 awaiting. No [BUILDER] items, no naya2 relay. No cap trigger (673 << 2,300), no successor traffic — live board STAYS #3361.
 - MERGE RECEIPT WATCH: tip unchanged, 0 merges, 0 new breaches, governing 427. Prior 3 SN-door direct pushes CLEAN class; Guardian verdict pending on 29f633f0.
