@@ -1,5 +1,5 @@
-Last verified: 2026-12-25T06:08:06Z (23:08 MST Dec 24) — tip 99f68b85 UNCHANGED, board #3361 672 UNCHANGED (last 8055545889 TIPVERIFY settled at 99f68b85, Guardian revert PR #3577 hand-opened), 0 merges, governing breaches 427. Ledger lines 11925. gh-app-api healthy, no stand_down.
-## DIRECTOR SNAPSHOT 2026-12-25T06:08:06Z
+Last verified: 2026-12-25T06:39:34Z (23:38 MST Dec 24) — tip 99f68b85 UNCHANGED, board #3361 672 UNCHANGED (last 8055545889 TIPVERIFY settled at 99f68b85, Guardian revert PR #3577 hand-opened), 0 merges, governing breaches 427. gh-app-api healthy, no stand_down.
+## DIRECTOR SNAPSHOT 2026-12-25T06:39:34Z
 - TIP: 99f68b8535e9b473b3f55d91ce6e14bc6767b1c8 (unchanged). Branches: 1112.
 - BOARD #3361 (live): 672 comments (unchanged), last id 8055545889 self-build TIPVERIFY settled at 99f68b85, Guardian revert PR #3577 hand-opened. PR #3575/#3576/#3577 await different-seat scorecard + dock merge-or-exempt ruling; PR #3574 awaiting. No [BUILDER] items, no naya2 relay. No cap trigger (672 << 2,300), no successor traffic — live board STAYS #3361.
 - MERGE RECEIPT WATCH: tip unchanged, 0 merges, 0 new breaches, governing 427. Prior DIRECT PUSH 99f68b85 Guardian-verified ESCAPE carried (revert PR #3577 open).
