@@ -4,6 +4,8 @@ SN-5196 · WISDOM
 
 **Created:** 2026-12-25 06:59Z
 
+**Kinds:** Honor · Multiplication · Craft · Knowledge
+
 ## Hook
 
 A person does not need a wall of choices to feel free, because the kindest gift is the one choice someone wise already tested and knows is best.
