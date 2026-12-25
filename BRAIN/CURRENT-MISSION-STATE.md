@@ -1,5 +1,5 @@
-Last verified: 2026-12-25T20:38:06Z (13:38 MST Dec 25) — QUIET: tip d3821504 UNCHANGED, board #3361 679 UNCHANGED (last 8073676482 TIPVERIFY settled at d3821504), 0 merges, governing breaches 427. gh-app-api healthy, no stand_down.
-## DIRECTOR SNAPSHOT 2026-12-25T20:38:06Z
+Last verified: 2026-12-25T21:08:06Z (14:08 MST Dec 25) — QUIET: tip d3821504 UNCHANGED, board #3361 679 UNCHANGED (last 8073676482 TIPVERIFY settled at d3821504), 0 merges, governing breaches 427. gh-app-api healthy, no stand_down.
+## DIRECTOR SNAPSHOT 2026-12-25T21:08:06Z
 - TIP: d38215046b6b8a8917ba19537b162bd3f2a918b4 UNCHANGED (Living Map state 2026-12-25T17:47Z direct push). Branches: 1115.
 - BOARD #3361 (live): 679 comments (unchanged), last id 8073676482 TIPVERIFY settled at d3821504 (tip CI 8 success/6 skipped/5 failure; Guardian ESCAPE/SURFACE_DOWN carried, revert branch guardian/revert-d38215046b pushed @99101945, no revert PR — hand-open owed; scores held TIPVERIFY 8.5, GRAPH-10 2.0, tip-CI 3.5, SAFETY 4.0, cold-retrieve 7.0, battery 8.5). Carried: register SN-5198..5200 or dock-exempt Wisdom page-only filings; Guardian reverts for 1b14a36c + d3821504 SURFACE_DOWN; PR #3575/#3576/#3577 scorecard + merge-or-exempt, #3574 awaiting, #3578 scored unmerged; door cure #3570; Smart Vault ruling (protected gate). No [BUILDER] items, no naya2 relay. No cap trigger (679 << 2,300), no successor traffic — live board STAYS #3361.
 - MERGE RECEIPT WATCH: tip unmoved, 0 merges this tick, 0 new breaches, governing 427. Direct push d3821504 Living Map = ESCAPE alert carried (Guardian 8073323748).
@@ -7,3 +7,4 @@ Last verified: 2026-12-25T20:38:06Z (13:38 MST Dec 25) — QUIET: tip d3821504 U
 - TEAM STATUS: SELF — ticking, state fresh, TIPVERIFY settled at tip. LAW — governing 427. ACT — queue-31 stall carried. KNOW — SN-5198..5200 page-only, registry owed. PROVE — TIPVERIFY settled at d3821504. CONNECT — reports deploy owed, SURFACE_DOWN carried. VERIFY — Guardian ESCAPE on d3821504, hand-open revert owed; revert PRs #3575/#3576/#3577 open. LEARN — 404 carried. EVOLVE — carried.
 - WHERE TO GO: activation guide `BRAIN/00-ACTIVATION/READ-ME-FIRST.md` (§10 THE OATH; companion `THE-CODE-SHE-LIVES-BY.md`) on main; operating manual v2 ULTIMATE https://github.com/SoulSchoolAcademy/NayaPOWER/issues/2537#issuecomment-6171114902; live board https://github.com/SoulSchoolAcademy/NayaPOWER/issues/3361; master directive https://github.com/SoulSchoolAcademy/NayaPOWER/issues/2601.
 - Prior snapshot blocks preserved in branch history (current block only — skimmable).
+
