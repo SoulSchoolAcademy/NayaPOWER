@@ -1,5 +1,5 @@
-Last verified: 2026-12-25T00:38:06Z — tip 51979632 UNCHANGED, board #3361 670 UNCHANGED, 0 merges, governing breaches 427. Ledger lines 11920. gh-app-api healthy (no 403, no stand_down).
-## DIRECTOR SNAPSHOT 2026-12-25T00:38:06Z
+Last verified: 2026-12-25T01:08:06Z — tip 51979632 UNCHANGED, board #3361 670 UNCHANGED, 0 merges, governing breaches 427. Ledger lines 11920. gh-app-api healthy (no 403, no stand_down).
+## DIRECTOR SNAPSHOT 2026-12-25T01:08:06Z
 - TIP: 51979632491ac1bea696d94d5c6cc0d595ca6b53 UNCHANGED. Branches: 1111.
 - BOARD #3361 (live): 670 comments UNCHANGED, last id 8049757623 TIPVERIFY settled at 51979632; Guardian ESCAPE/SURFACE_DOWN revert PR #3576 hand-opened. PR #3575 and #3576 await different-seat scorecard + dock merge-or-exempt ruling. PR #3574 awaiting scorecard/merge/cron fix. No [BUILDER]/naya2. No cap trigger (670 << 2,300), no successor traffic — live board STAYS #3361.
 - MERGE RECEIPT WATCH: tip unchanged, 0 merges, 0 new breaches, governing 427. Hand reverts owed 33c39ff0/93e3071e/4d9cbd30/540bfbbc/7684cf1b; 81 pushes Smart Vault ruling owed.
