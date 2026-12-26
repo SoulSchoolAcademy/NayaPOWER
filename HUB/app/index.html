@@ -5745,20 +5745,6 @@ body:not(.curea-owner) #avedit{display:none!important}
       .then(function(v){ return (typeof v==='string'&&v)?v.trim().toLowerCase():''; })
       .catch(function(){ return ''; });
   }
-  /* THE RESOLVE, GIVEN THE MINT'S OWN PERSISTENCE (identity/session
-     cure, 2026-12-26): one fetch used to decide the citizen — a slow
-     or lost answer parked the anchor at 'resolving' past every
-     patience on the surface (a 284 s confirm stood measured against
-     this chain) or read as no citizen at all. The resolve now takes
-     the bounded second look the mint already takes: up to three
-     answers, seconds apart, before the anchor accepts a terminal
-     word. The words themselves are unchanged. */
-  function resolveAlias(tok,left){
-    return rpcAlias(tok).then(function(R){
-      if(R||left<=0) return R;
-      return new Promise(function(res){ setTimeout(res,3000); }).then(function(){ return resolveAlias(tok,left-1); });
-    });
-  }
   function mintOnce(a){
     var k=ls('nayanet_vault_key'); if(!a||!k) return Promise.resolve('');
     return fetch('https://nayanet.app/api/welcome/mail-session',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({alias:a,device_key:k})})
@@ -5816,40 +5802,24 @@ body:not(.curea-owner) #avedit{display:none!important}
   function toDoor(a){
     clearIdentity(); OUT.state='door'; OUT.corrected=true; repaint('door|'+a);
   }
-  function mintRoad(){
+  function run(){
+    var tok=standingSession();
+    if(tok){
+      rpcAlias(tok).then(function(R){
+        if(R){ confirm(R,'standing-session'); }
+        else { OUT.state='session-unresolved'; }
+      });
+      return;
+    }
     var a=storedAlias();
     if(!a){ OUT.state='door'; return; }
     mintLocal(a).then(function(t2){
       if(!t2){ toDoor(a); return; }
-      resolveAlias(t2,2).then(function(R){
+      rpcAlias(t2).then(function(R){
         if(R){ confirm(R,'device-mint'); }
         else { toDoor(a); }
       });
     });
-  }
-  function run(){
-    var tok=standingSession();
-    if(tok){
-      resolveAlias(tok,2).then(function(R){
-        if(R){ confirm(R,'standing-session'); }
-        else {
-          /* A standing session the store cannot resolve is no session
-             standing (identity/session cure, 2026-12-26): drop it and
-             take the device-mint road (rule 2). The mint re-proves
-             this device's alias + key, and the session it opens is
-             sealed at the door — so a citizen whose cached session
-             predates the seal completes the chain on this arrival
-             instead of parking at 'session-unresolved'. If the mint
-             road cannot stand either, rule 3 ends it at the door,
-             exactly as before. */
-          try{ sessionStorage.removeItem('naya.hub.mailsession'); }catch(e){}
-          OUT.state='resolving';
-          mintRoad();
-        }
-      });
-      return;
-    }
-    mintRoad();
   }
   if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded',run); } else { run(); }
 })();
@@ -49229,27 +49199,19 @@ try{new MutationObserver(function(){seat();}).observe(document.documentElement,{
    session it never stands — there is no confirmed citizen to write
    as. It knocks at most three times while the surface settles, and
    never again after: if the citizen closes the draft, it stays
-   closed for that visit; it stands again on the next arrival.
-   THE PATIENCE, RE-CLOCKED (identity/session cure, 2026-12-26): the
-   try budget used to run from this script's execution — an anchor
-   slower than 120 s spent all 300 tries while 'resolving', and the
-   poster never stood though the citizen confirmed moments later
-   (the seam dead at 120 s against a 284.4 s anchor, probe-proven).
-   The budget now starts at the anchor's word: while the anchor
-   resolves, this seam waits on the anchor's clock; the 300 tries
-   and the three knocks govern only the settle after confirmation. ═══ */
+   closed for that visit; it stands again on the next arrival. ═══ */
 (function(){
   'use strict';
   if (window.__hubPosterStanding) return; window.__hubPosterStanding = 1;
   function ls(k){ try{ return localStorage.getItem(k)||''; }catch(e){ return ''; } }
   var clicks = 0, tries = 0;
   var iv = setInterval(function(){
-    if (document.getElementById('hubComposerInFeed')){ clearInterval(iv); return; }
-    var A = window.__nayaIdentityAnchor;
-    if (!A || A.state === 'resolving') return;                 /* identity still resolving — wait for its word; the try budget below has not started: it runs from the anchor's word, not from this script's execution, so a slow anchor can never spend it while it resolves (the 120 s / 284 s race, cured) */
-    if (A.state !== 'confirmed' && A.state !== 'corrected'){ clearInterval(iv); return; }  /* door / unresolved: no composer stands */
     tries++;
+    if (document.getElementById('hubComposerInFeed')){ clearInterval(iv); return; }
     if (tries > 300 || clicks >= 3){ clearInterval(iv); return; }
+    var A = window.__nayaIdentityAnchor;
+    if (!A || A.state === 'resolving') return;                 /* identity still resolving — wait for its word */
+    if (A.state !== 'confirmed' && A.state !== 'corrected'){ clearInterval(iv); return; }  /* door / unresolved: no composer stands */
     var a = (A.alias || ls('nayanet_smart_alias') || '').trim().toLowerCase();
     if (!a) return;
     try{ if (window.PAGE_ALIAS && String(window.PAGE_ALIAS).trim().toLowerCase() !== a) return; }catch(e){}  /* another citizen's page: viewer, no composer */
