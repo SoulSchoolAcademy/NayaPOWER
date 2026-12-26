@@ -39,8 +39,10 @@ jobs:
         include:
           - app: dailyreports-app
             host: dailyreports.nayanet.app
+            title: "Daily Reports — NayaNET"
           - app: wisdomtoday-app
             host: wisdomtoday.nayanet.app
+            title: "Wisdom Today — NayaNET"
     defaults:
       run:
         working-directory: ${{ matrix.app }}
@@ -67,19 +69,32 @@ jobs:
           # same literal deploy-hub-cloudflare.yml carries.
           CLOUDFLARE_ACCOUNT_ID: b5e2a51b3e883f7722287c5f51b1196b
 
-      - name: Health check the deployment
+      - name: Health check the deployment (content, not just status)
+        env:
+          EXPECTED_TITLE: ${{ matrix.title }}
         run: |
-          # First wisdomtoday deploy asserts a brand-new custom domain;
-          # allow DNS/edge propagation retries instead of one shot.
+          # A bare HTTP 200 is not proof: on 2026-12-17 both hosts answered
+          # 200 while serving a ~100MB wrong page ("The Queen — NayaNET").
+          # Assert the body is this app: expected <title> and a sane size
+          # (live bodies are ~13KB; 1MB ceiling leaves generous headroom
+          # while still failing the wrong-page class by two orders).
+          # Retries allow DNS/edge propagation on a new custom domain.
+          body="$(mktemp)"
           for attempt in 1 2 3 4 5 6; do
-            if curl -sf -o /dev/null --max-time 20 "https://${{ matrix.host }}/"; then
-              echo "HEALTHY: ${{ matrix.host }} responds (attempt $attempt)"
-              exit 0
+            if curl -sf --max-time 20 -o "$body" "https://${{ matrix.host }}/"; then
+              bytes="$(wc -c < "$body" | tr -d ' ')"
+              if [ "$bytes" -ge 1024 ] && [ "$bytes" -le 1048576 ] \
+                 && grep -qF "<title>${EXPECTED_TITLE}</title>" "$body"; then
+                echo "HEALTHY: ${{ matrix.host }} serves '${EXPECTED_TITLE}' (${bytes} bytes, attempt $attempt)"
+                exit 0
+              fi
+              echo "attempt $attempt: ${{ matrix.host }} answered but content mismatch (${bytes} bytes, title: $(grep -o '<title>[^<]*</title>' "$body" | head -1))"
+            else
+              echo "attempt $attempt: ${{ matrix.host }} not yet responding"
             fi
-            echo "attempt $attempt: ${{ matrix.host }} not yet responding"
             sleep 15
           done
-          echo "health check failed for ${{ matrix.host }}"
+          echo "health check failed for ${{ matrix.host }}: never served '${EXPECTED_TITLE}' at a sane size"
           exit 1
 
       - name: Record deploy receipt
