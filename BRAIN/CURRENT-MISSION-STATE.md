@@ -1,5 +1,5 @@
-Last verified: 2026-12-26T01:38:06Z (18:38 MST Dec 25) — QUIET: tip 6349a276 UNCHANGED, board #3361 681 UNCHANGED, 0 merges, governing breaches 427. gh-app-api healthy, no stand_down.
-## DIRECTOR SNAPSHOT 2026-12-26T01:38:06Z
+Last verified: 2026-12-26T02:08:06Z (19:08 MST Dec 25) — QUIET: tip 6349a276 UNCHANGED, board #3361 681 UNCHANGED, 0 merges, governing breaches 427. gh-app-api healthy, no stand_down.
+## DIRECTOR SNAPSHOT 2026-12-26T02:08:06Z
 - TIP: 6349a2761a8cecb1fbb7e999d5eb0415cb3fd715 UNCHANGED. Branches: 1116. Carried: 6349a276 Living Map direct push, Guardian ESCAPE/SURFACE_DOWN, TIPVERIFY settled at 6349a276, revert branch guardian/revert-6349a2761a @11b05d0b, no revert PR — hand-open owed.
 - BOARD #3361 (live): 681 comments (unchanged), last id 8079234278 TIPVERIFY settled at 6349a276. Carried: register SN-5198..5200 or dock-exempt Wisdom page-only filings; Guardian reverts 1b14a36c + d3821504 + 6349a276; PR #3575/#3576/#3577 scorecard + merge-or-exempt, #3574 awaiting, #3578 scored unmerged; door cure #3570; Smart Vault ruling (protected gate); queue-31 stall. No [BUILDER] items, no naya2 relay. No cap trigger (681 << 2,300), no successor traffic — live board STAYS #3361.
 - MERGE RECEIPT WATCH: tip unmoved, 0 merges, 0 new breaches, governing 427. DIRECT PUSH/ESCAPE 6349a276 carried (surfaced prior ticks).
