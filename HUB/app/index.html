@@ -49227,5 +49227,431 @@ try{new MutationObserver(function(){seat();}).observe(document.documentElement,{
   }, 400);
 })();
 </script>
-</body>
+style id="hub-bar-cure-20261226-css">
+/* ═══ HUB BAR CURE · 2026-12-26 — SHAWN'S BAR STANDARD (live call ~08:43 MST):
+   "the bar does not need the words standing on it… when you hover over it,
+   it just tells you what it is… this really beautiful button-like thing,
+   this object-type thing, tells you what it is."
+   (1) THE WORDS STAND UNDERNEATH ONLY WHERE THE WIDTH HONESTLY CARRIES
+   THEM. The defect, measured on the base itself: .notif-lbl's layout
+   box is sized by its word at 17px (ECOSYSTEM's seg measures 123px)
+   and the ≤640px cascades only transform:scale(.62) it — a transform
+   never shrinks a layout box — so at phone widths the six segs
+   measured ~500px+ and the row ran off the page, while the balls
+   alone measure ~312px. Below 641px the standing words come off BY
+   DESIGN; the balls carry the bar and the name lives in the tag (2).
+   At desktop the words stand — but the row's own cap lied too: the
+   labelled row measures 659px inside a 640px max-width, a 19px spill
+   inside the row box at every desktop width. The cap below widens to
+   700px so the row honestly contains its words (659 measured + air);
+   the balls, their gaps and their order do not move — at 641–760px
+   the standing 9px gap cascade already fits the words inside 640.
+   (2) THE NAME LIVES IN THE PORTAL TAG. The plate is .eco-tip — the
+   Portal entrance's own construction, standing verbatim in this page
+   at hub-nametag-20261213-css ("THE TAG IS THE PORTAL'S, CLONED… the
+   .eco-tip declarations below are harvested VERBATIM from the live
+   Portal entrance (served sha 66695f2c…), where the top icons (Home ·
+   How It Works · Innovations…) carry them"). Its declarations are NOT
+   restated here. Only the host seat changes, as that seam itself
+   sanctions ("Only the host changes: .eco-item -> [data-nametag]"):
+   the bar stands at the screen's foot, so its tag rises ABOVE the seg
+   instead of below it; the colour seat --eco-c is fed from each seg's
+   own --nc, exactly as each Portal tag wears its own item's colour.
+   The dressing script (hub-bar-cure-20261226-js) seats data-nametag +
+   the .eco-tip span on each seg, clamps the tag on screen with the
+   nametag seam's own clampTip math, removes the browser title tooltip
+   (the plate is the name now — a browser tooltip is the generic
+   tooltip Shawn refused), and runs the Portal's tap rule on coarse
+   pointers: first tap names, second tap goes (TIP_MS 2600, the
+   nametag seam's own constant).
+   (3) THE BALLS LIGHT ON HOVER. In the base, every .notif-seg:hover
+   rule targets .notif-tile — an element the segs do not carry — so
+   the ball a citizen actually hovers had NO hover response, only the
+   :active press. The hover shadow below is the page's own jewel-hover
+   language (the .ph-connect:hover stack standing at the head of this
+   file) seated on the seg's jewel in the seg's own colour (--nc). */
+@media (max-width:640px){
+  .notif-bar .notif-lbl{display:none!important}
+}
+@media (min-width:641px){
+  .notif-bar .notif-row{max-width:700px}
+}
+.notif-bar .notif-seg .eco-tip{top:auto;bottom:calc(100% + 10px);transform:translateX(calc(-50% + var(--tip-x,0px))) translateY(4px)}
+.notif-bar .notif-seg:hover .eco-tip,.notif-bar .notif-seg:focus-visible .eco-tip,.notif-bar .notif-seg.tip-on .eco-tip{opacity:1;transform:translateX(calc(-50% + var(--tip-x,0px))) translateY(0)}
+.notif-bar .notif-seg .jewel{transition:box-shadow .25s ease}
+.notif-bar .notif-seg:hover .jewel,.notif-bar .notif-seg:focus-visible .jewel,.notif-bar .notif-seg.tip-on .jewel{box-shadow:0 5px 7px rgba(0,0,0,.5),0 20px 36px rgba(0,0,0,.6),0 0 20px color-mix(in srgb,var(--nc) 65%,transparent),0 0 46px color-mix(in srgb,var(--nc) 26%,transparent),inset 0 1px 0 rgba(255,255,255,.42)!important}
+</style>
+<script id="hub-bar-cure-20261226-js">
+/* ═══ HUB BAR CURE · THE DRESSING — 2026-12-26 (see hub-bar-cure-20261226-css).
+   Seats the Portal's name tag (.eco-tip, hub-nametag-20261213-css) on the
+   bottom bar's six segs: data-nametag + the tag span, --eco-c fed from the
+   seg's own --nc, the browser title tooltip removed (the plate is the
+   name), the tag clamped on screen with the nametag seam's own clampTip
+   math, and the Portal's tap rule on coarse pointers — first tap names,
+   second tap goes. The bar's acts, destinations and colours do not move. */
+(function(){
+'use strict';
+var TIP_MS = 2600; /* the nametag seam's own constant */
+function clampTip(host){
+  var tip = host.querySelector('.eco-tip'); if (!tip) return;
+  var dr = host.getBoundingClientRect();
+  var cx = dr.left + dr.width / 2;
+  var half = tip.offsetWidth / 2;
+  var m = 8, shift = 0;
+  if (cx + half > window.innerWidth - m) shift = (window.innerWidth - m - (cx + half));
+  else if (cx - half < m) shift = (m - (cx - half));
+  host.style.setProperty('--tip-x', shift ? Math.round(shift) + 'px' : '0px');
+}
+function dressSeg(seg){
+  if (!seg) return;
+  /* the title stays off on every wire: the page's own runtime re-sets
+     title attributes (the same pass that rewrites the aria-labels), and
+     a browser tooltip standing next to the plate is the generic tooltip
+     Shawn refused — the observer below strips a re-set in the same pass. */
+  if (seg.hasAttribute('title')) seg.removeAttribute('title');
+  if (seg.hasAttribute('data-nametag')) return;
+  /* the name is the seg's STANDING WORD (its .notif-lbl) — the page's
+     own runtime rewrites aria-labels into action phrases ("ADD — open",
+     "SPACES — open"), and the tag names the thing, not the phrase; the
+     standing word is also the name of record (WORLDS, not SPACES). */
+  var lbl = seg.querySelector('.notif-lbl');
+  var name = lbl ? (lbl.textContent || '').replace(/\s+/g, ' ').trim() : '';
+  if (!name) name = (seg.getAttribute('aria-label') || '').replace(/\s+/g, ' ').trim().split(' — ')[0];
+  if (!name) return;
+  seg.setAttribute('data-nametag', name);
+  var nc = (seg.style.getPropertyValue('--nc') || '').trim();
+  if (nc) seg.style.setProperty('--eco-c', nc);
+  var tip = document.createElement('span');
+  tip.className = 'eco-tip'; tip.setAttribute('aria-hidden', 'true'); tip.textContent = name;
+  seg.appendChild(tip);
+  seg.addEventListener('mouseenter', function(){ if (seg.hasAttribute('title')) seg.removeAttribute('title'); clampTip(seg); });
+  seg.addEventListener('focusin', function(){ if (seg.hasAttribute('title')) seg.removeAttribute('title'); clampTip(seg); });
+}
+function dressBar(){
+  var segs = document.querySelectorAll('.notif-bar .notif-seg');
+  for (var i = 0; i < segs.length; i++) dressSeg(segs[i]);
+}
+/* — the tap rule (coarse pointers): first tap names, second tap goes —
+   the Portal's rule, as the nametag seam runs it: naming happens at
+   POINTERDOWN (window capture) and cancels it, which suppresses the
+   click itself; a per-seg swallow flag absorbs any click a browser
+   still generates from the naming gesture; the name stands TIP_MS. — */
+function coarse(){ return !!(window.matchMedia && window.matchMedia('(pointer:coarse)').matches); }
+var namedAt = {};
+function segKey(seg){ return seg.getAttribute('data-notif') || ''; }
+function nameIt(seg){
+  if (!seg.querySelector('.eco-tip')) dressSeg(seg);
+  if (!seg.querySelector('.eco-tip')) return;
+  var ons = document.querySelectorAll('.notif-seg.tip-on');
+  for (var i = 0; i < ons.length; i++) if (ons[i] !== seg) ons[i].classList.remove('tip-on');
+  clampTip(seg);
+  seg.classList.add('tip-on');
+  seg.dataset.bcSwallow = '1';
+  namedAt[segKey(seg)] = Date.now();
+  clearTimeout(seg._bcT);
+  seg._bcT = setTimeout(function(){ seg.classList.remove('tip-on'); delete seg.dataset.bcSwallow; }, TIP_MS);
+}
+document.addEventListener('pointerdown', function(e){
+  if (!coarse()) return;
+  var seg = e.target && e.target.closest ? e.target.closest('.notif-bar .notif-seg') : null;
+  if (!seg) return;
+  var at = namedAt[segKey(seg)] || 0;
+  if (seg.classList.contains('tip-on') && Date.now() - at > 120) return; /* named before this gesture — the tap goes */
+  nameIt(seg);
+  e.preventDefault();
+}, true);
+document.addEventListener('click', function(e){
+  var seg = e.target && e.target.closest ? e.target.closest('.notif-bar .notif-seg') : null;
+  if (!seg) return;
+  if (seg.dataset.bcSwallow){ delete seg.dataset.bcSwallow; e.preventDefault(); e.stopImmediatePropagation(); }
+}, true);
+function wire(){ dressBar(); }
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wire); else wire();
+[500, 1500, 3500].forEach(function(t){ setTimeout(wire, t); });
+/* — the standing watch, in the nametag seam's own form: the bar
+   re-renders in bursts and its node can be swapped whole, so the
+   observer rides a persistent ancestor (the body), not the bar; and a
+   slow re-wire interval heals attribute-only restores (the runtime's
+   title/aria naming pass) that no childList ever reports. A hover
+   strips a restored title again before any tooltip timer can fire
+   (the mouseenter/focusin listeners above). — */
+var bcDeb = null;
+function wireSoon(){ if (bcDeb) return; bcDeb = setTimeout(function(){ bcDeb = null; wire(); }, 250); }
+try{
+  new MutationObserver(wireSoon).observe(document.body, { childList: true, subtree: true });
+}catch(e){}
+setInterval(wire, 2500);
+})();
+</script>
+<script id="hub-points-spine-20261226">
+/* ════════════════════════════════════════════════════════════════════
+   THE POINTS, ONE SOURCE — THE HUB HEADER CURE (2026-12-26)
+   The founding exhibit (Phase 0 drive, 2026-12-26): for the SAME
+   citizen (caseycertqa) the Hub header showed 0 pts while the
+   Dashboard showed 25. The mechanism, read from the bytes: the two
+   surfaces did not read the same seat.
+   · THE DASHBOARD reads the spine: window.NAYA_POINTS.score(counts)
+     over countsLive() — the ledger module standing in the Dashboard
+     page of record (candidate b5a3220d36d46aee4…, served by worker
+     naya-colorflow-dash): VALUES (its line 15381) · score (15426) ·
+     birthState (15439) · countsLive (15512) · ledgerEvents reading
+     naya_action_events. Its ldScore delegates to NAYA_POINTS.score
+     and its own header comment states the law: "ONE formula — the
+     board, the hero gauge and the derivation all read
+     NAYA_POINTS.score (gate check #10 reconciles this exact math,
+     tolerance 0)."
+   · THE HUB carried a FORK: the hub-points-engine seam's harvested
+     copy (LD_VALUES + ldScore, base lines 46764–46788) — comments
+     at 5 where the spine has 3 · the 2X applied UNCONDITIONALLY
+     where the spine gates it on the birth window · clicks added at
+     1 pt outside the 2X where the spine's score has no clicks term ·
+     member never set, so the memberBonus could never land · counts
+     from only 3 of the spine's seats (no naya_action_events, no
+     lists/items/scheduled) · and the header write gated total > 0,
+     so a fork-computed 0 wrote nothing and the header stood on
+     seatPoints' no-read tile — a "0" that meant NO READ LANDED,
+     read by the drive as the citizen's value.
+   THE CURE: the header is re-seated from the spine itself. VALUES,
+   score and birthState below are harvested VERBATIM from the
+   Dashboard page of record (its lines 15381 + 15426–15441); the
+   counts are assembled over the same store seats countsLive reads
+   (smart_notes kinds · invites · smart_link_daily_stats ·
+   smart_lists · smart_list_items · scheduled_messages ·
+   naya_action_events), through this page's own REST road (the
+   engine seam's transport, harvested verbatim — this document has
+   no supabase-js client). Birth is the spine's own definition: the
+   earliest record across smart_notes / smart_links / invites,
+   cached under the spine's own key (naya_ledger_birth_v1).
+   THE RULED VALUE the surfaces must agree on (Shawn, from the
+   record, 2026-12-26): 150 standing at arrival — BIRTH 75
+   (Personal 25 + Space 25 + Business 25) · JOIN 50 · INVITE SENT
+   25 — and 175 the moment the citizen creates their first page.
+   The agreement is measured by the doors desk's journey drive
+   (arrival balance read back from the store · the same value on
+   the Hub header, the Dashboard, and the profile's Power button);
+   this seam publishes its outcome on
+   window.__hubPointsSpineReport for that drive to read.
+   HONESTY (F3 stands): a landed read seats its value — including a
+   true 0, written as a value, not the empty tile. A FAILED read
+   seats nothing and caches nothing: no fabricated number, ever.
+   The fork is NOT deleted by this seam: the Hub's internal ledger
+   boards still read their LD_VALUES copy. The header — the
+   citizen's number — reads the spine. The fork's retirement is a
+   named item for the Hub line, not silently done here.
+   NAMED GAP, BY NAME: the memberBonus input. The Dashboard takes
+   counts.member from its ldData().member on the 'all' window; the
+   Hub has no equivalent seated read yet, so this seam's counts
+   carry member: 0 — if a citizen holds the one-time membership
+   credit, the surfaces differ by exactly 40 until the Hub's
+   membership seat is wired. Named, not hidden.
+   The one assembly difference from countsLive: the spine adds its
+   local outbox counts (likes/comments/shares queued on the
+   Dashboard itself). The Hub keeps no outbox; its counts are the
+   store rows alone — the same source, with no local addition
+   standing on this surface.
+   ERROR SHAPE (measured 2026-12-26): countsLive resolves a failed
+   seat to [] and counts on. This seam does the same for the
+   DISPLAY-ONLY seats (smart_lists · smart_list_items ·
+   scheduled_messages — none of them feeds score()) and names every
+   failed seat in the report's seatsDown; scheduled_messages in
+   fact denies the anon key today (HTTP 401, measured seat by seat)
+   and stands in seatsDown until its policy opens. A failed
+   SCORE-BEARING seat (smart_notes · invites ·
+   smart_link_daily_stats · naya_action_events) stands the whole
+   read down — a partial total is a fabricated number (the fork
+   engine's own honesty rule, kept). A failed birth seat leaves
+   birth unknown — the spine's own shape when fetchBirth finds
+   nothing: no 2X, and birthState in the report says so.
+   ════════════════════════════════════════════════════════════════════ */
+(function(){
+"use strict";
+if (window.__hubPointsSpine) return;
+window.__hubPointsSpine = true;
+var SB = 'https://dahisasgpfvziswqvmvm.supabase.co';
+var ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRhaGlzYXNncGZ2emlzd3F2bXZtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc2MjM3ODgsImV4cCI6MjEwMzE5OTc4OH0.zX2r3T23sKebUMBdNg-4Noxos8JFOHaK2rRwqAVXU_s';
+function cfgKey(){ try{ var C = window.NayaLiveFeedConfig || {}; return C.key || C.anonKey || C.anon_key || ANON; }catch(e){ return ANON; } }
+function rest(path){
+  var k = cfgKey();
+  return fetch(SB + '/rest/v1/' + path, { headers: { apikey: k, Authorization: 'Bearer ' + k }, cache: 'no-store' })
+    .then(function(r){ if (!r.ok) throw new Error('points spine read HTTP ' + r.status); return r.json(); });
+}
+/* — the spine, harvested verbatim from the Dashboard page of record
+     (b5a3220d…): VALUES (line 15381), score + birthState (15426–15441).
+     birthAtSync is the spine's own, its BIRTH_KEY the spine's own;
+     the only adaptation is fetchBirth's transport (REST for the
+     supabase-js calls, same three seats, same earliest rule). — */
+var BIRTH_KEY='naya_ledger_birth_v1';
+var VALUES={posts:25,notes:35,saves:5,invites:25,joins:50,memberBonus:40,sales:100,likes:1,comments:3,shares:5,externalShares:10};
+function ls(k){ try{ return window.localStorage.getItem(k); }catch(e){ return null; } }
+function lsSet(k,v){ try{ window.localStorage.setItem(k,v); }catch(e){} }
+var birthCache=null;
+function birthAtSync(){
+  if (birthCache!==undefined && birthCache!==null) return birthCache;
+  var raw=ls(BIRTH_KEY); if (raw){ try{ birthCache=new Date(raw).getTime(); return birthCache; }catch(e){} }
+  return null;
+}
+function score(counts){
+  var c=counts||{};
+  var base=0
+    + (c.posts||0)*VALUES.posts + (c.notes||0)*VALUES.notes + (c.saves||0)*VALUES.saves
+    + ((c.invs!=null?c.invs:c.invitesSent)||0)*VALUES.invites
+    + ((c.joins!=null?c.joins:c.inviteJoins)||0)*VALUES.joins
+    + (((c.member!=null?c.member:c.memberBonus)||0)>0 ? VALUES.memberBonus : 0)
+    + (c.sales||0)*VALUES.sales + (c.likes||0)*VALUES.likes + (c.comments||0)*VALUES.comments
+    + (c.shares||0)*VALUES.shares + (c.extShares||0)*VALUES.externalShares;
+  var b=birthAtSync();
+  var active=!!(b && (Date.now()-b)<86400000);
+  return active ? base*2 : base;
+}
+function birthState(){
+  var b=birthAtSync();
+  return { birthAt: b?new Date(b).toISOString():null, active: !!(b && (Date.now()-b)<86400000) };
+}
+/* — the seated alias: the Hub's own identity seats of record (the
+     fork engine's seatedAlias, same two sources). — */
+function seatedAlias(){
+  var rep = window.__hubCureAReport;
+  if (rep && rep.seated === 'citizen' && rep.alias) return String(rep.alias).toLowerCase();
+  var a = window.__nayaIdentityAnchor;
+  if (a && (a.state === 'confirmed' || a.state === 'corrected') && a.alias) return String(a.alias).toLowerCase();
+  return '';
+}
+var doneFor = '', running = false;
+function compute(alias, attempt){
+  running = true;
+  var a = encodeURIComponent(alias);
+  var seatsDown = [];
+  /* seat(): a failed seat resolves null and is named; core seats are
+     re-checked below — a null core seat stands the read down. */
+  function seat(name, p){ return p.then(function(r){ return r; }, function(e){ seatsDown.push(name + ': ' + String((e && e.message) || e)); return null; }); }
+  Promise.all([
+    seat('smart_notes', rest('smart_notes?select=id,content,created_at&owner_alias=eq.' + a + '&limit=500')),
+    seat('invites', rest('invites?select=id,created_at&inviter_alias=eq.' + a + '&limit=200')),
+    seat('smart_link_daily_stats', rest('smart_link_daily_stats?select=clicks,joins&owner_alias=eq.' + a + '&limit=1000')),
+    seat('smart_lists', rest('smart_lists?select=id&owner_alias=eq.' + a + '&limit=200')),
+    seat('smart_list_items', rest('smart_list_items?select=id&owner_alias=eq.' + a + '&limit=500')),
+    seat('scheduled_messages', rest('scheduled_messages?select=id&owner_alias=eq.' + a + '&limit=200')),
+    seat('naya_action_events', rest('naya_action_events?select=id,event_type,source_id&owner_alias=eq.' + a + '&limit=500')),
+    seat('birth:smart_notes', rest('smart_notes?select=created_at&owner_alias=eq.' + a + '&order=created_at.asc&limit=1')),
+    seat('birth:smart_links', rest('smart_links?select=created_at&owner_alias=eq.' + a + '&order=created_at.asc&limit=1')),
+    seat('birth:invites', rest('invites?select=created_at&inviter_alias=eq.' + a + '&order=created_at.asc&limit=1'))
+  ]).then(function(rs){
+    running = false;
+    if (seatedAlias() !== alias) return; /* the citizen changed mid-read */
+    if (!rs[0] || !rs[1] || !rs[2] || !rs[6]){
+      /* a score-bearing seat failed — stand down, nothing fabricated */
+      window.__hubPointsSpineReport = { alias: alias, error: 'score-bearing seat down', seatsDown: seatsDown, at: new Date().toISOString(), source: 'NAYA_POINTS-spine' };
+      doneFor = alias;
+      return;
+    }
+    /* birth: the spine's earliest-record rule over its three seats */
+    var best = null;
+    [rs[7], rs[8], rs[9]].forEach(function(r){
+      if (r && r[0] && r[0].created_at){ var t = new Date(r[0].created_at).getTime(); if (t && (!best || t < best)) best = t; }
+    });
+    if (best){ birthCache = best; lsSet(BIRTH_KEY, new Date(best).toISOString()); }
+    /* counts in countsLive's shape */
+    var kinds = { wall:0, note:0, save:0, comment:0 };
+    (rs[0] || []).forEach(function(n){ try{ var c = JSON.parse(n.content || '{}'); if (kinds[c.k] != null) kinds[c.k]++; }catch(e){} });
+    var lev = rs[6] || [];
+    var levCount = function(t){ var n = 0; lev.forEach(function(e){ if (e.event_type === t) n++; }); return n; };
+    var counts = { posts: kinds.wall, notes: kinds.note, saves: kinds.save, invs: (rs[1] || []).length,
+      joins: (rs[2] || []).reduce(function(x, s){ return x + Number(s.joins || 0); }, 0),
+      clicks: (rs[2] || []).reduce(function(x, s){ return x + Number(s.clicks || 0); }, 0),
+      member: 0, sales: 0, likes: levCount('like'), comments: kinds.comment + levCount('comment'),
+      shares: levCount('share'), extShares: 0,
+      lists: (rs[3] || []).length, items: (rs[4] || []).length, scheduled: (rs[5] || []).length };
+    var total = score(counts);
+    window.__hubPointsSpineReport = { alias: alias, total: total, counts: counts, birth: birthState(), seatsDown: seatsDown, at: new Date().toISOString(), source: 'NAYA_POINTS-spine' };
+    /* the landed read seats its value — a true 0 included — and
+       refreshes the shared cache seatPoints reads, in its own shape */
+    try{ localStorage.setItem('naya.points.total.v1', JSON.stringify({ total: total, at: Date.now() })); }catch(e){}
+    var el = document.getElementById('pointscount');
+    if (el) el.textContent = total.toLocaleString('en-US'); /* the standing tiler tiles it */
+    doneFor = alias;
+  }).catch(function(err){
+    running = false;
+    if (attempt < 1){ setTimeout(function(){ compute(alias, attempt + 1); }, 3000); return; }
+    window.__hubPointsSpineReport = { alias: alias, error: String((err && err.message) || err), at: new Date().toISOString(), source: 'NAYA_POINTS-spine' };
+    doneFor = alias; /* stood down — nothing fabricated */
+  });
+}
+var watch = setInterval(function(){
+  var alias = seatedAlias();
+  if (!alias || running || alias === doneFor) return;
+  compute(alias, 0);
+}, 1000);
+setTimeout(function(){ clearInterval(watch); }, 600000);
+setInterval(function(){ var alias = seatedAlias(); if (alias && !running) compute(alias, 0); }, 30000);
+})();
+</script>
+<script id="hub-points-spine-guard-20261226">
+/* ════════════════════════════════════════════════════════════════════
+   THE POINTS SPINE GUARD — THE DIAGNOSIS CURE (2026-12-26)
+   The discrepancy (the captain's walk of candidate 40ae7ea7…, the
+   owner's own browser, his seated identity): the Hub header read
+   "0 pts" for shawnwise, whose store value the spine computes as 25.
+   The diagnosis (RETURN-HUB-BAR-POINTS-DIAGNOSIS.md) proved the chain
+   in bound sessions on this candidate, at the value level:
+   · seatCitizen → seatPoints seats the F3 empty tile ("0") whenever
+     no cache stands for the citizen — the tile is a NO-READ face,
+     and it stands until a landed read replaces it.
+   · The spine (hub-points-spine-20261226) is the only writer of the
+     true value; on any score-bearing read failure it stands down
+     and seats NOTHING (its honesty rule — kept, never cured away).
+   · The fork engine (personal-ldScore-harvest) writes the header
+     and the shared cache whenever its total > 0 — for shawnwise
+     its total is 20 (clicks at 1 pt, the welcome post filtered),
+     so on a landed fork read the header stands at the FORK's 20
+     against the Dashboard's spine-read 25 (drive 5, in-browser:
+     header "20", cache {"total":20}, fork report total 20).
+   THE CURE (this seam, and nothing else): the spine's landed word
+   is final for the header. Every 2 s this guard reads the spine's
+   published report; when the report holds a LANDED total for the
+   citizen seated now, and the header or the shared cache disagrees
+   with it, the guard re-seats both — with the spine seam's own two
+   write lines, verbatim (the cache in seatPoints' shape, the seat
+   in the spine's own write). A stand-down report seats nothing:
+   the guard never fabricates, never writes on an error, and never
+   touches the seat for a different citizen than the report's own.
+   Provenance (TAKE): every working line below is the spine seam's
+   own code, harvested from hub-points-spine-20261226 in this same
+   document — seatedAlias (its two sources, unchanged) · the cache
+   write · the seat write. No part is invented; no other source is
+   used. The fork is not edited and not deleted (its retirement is
+   ITEM P-3, the Hub line's) — its transient write simply no longer
+   stands against a landed spine read.
+   ════════════════════════════════════════════════════════════════════ */
+(function(){
+"use strict";
+if (window.__hubPointsSpineGuard) return;
+window.__hubPointsSpineGuard = true;
+/* — the seated alias: the spine seam's own, its two sources — */
+function seatedAlias(){
+  var rep = window.__hubCureAReport;
+  if (rep && rep.seated === 'citizen' && rep.alias) return String(rep.alias).toLowerCase();
+  var a = window.__nayaIdentityAnchor;
+  if (a && (a.state === 'confirmed' || a.state === 'corrected') && a.alias) return String(a.alias).toLowerCase();
+  return '';
+}
+setInterval(function(){
+  var rep = window.__hubPointsSpineReport;
+  if (!rep || typeof rep.total !== 'number' || !isFinite(rep.total)) return; /* no landed read — nothing seated */
+  var alias = seatedAlias();
+  if (!alias || String(rep.alias || '').toLowerCase() !== alias) return; /* a different citizen — not this seat */
+  var total = rep.total;
+  var want = total.toLocaleString('en-US');
+  var el = document.getElementById('pointscount');
+  var cache = null;
+  try{ cache = JSON.parse(localStorage.getItem('naya.points.total.v1') || 'null'); }catch(e){}
+  var cacheOk = !!(cache && cache.total === total);
+  var seatOk = !!(el && (el.textContent || '').replace(/[^0-9]/g, '') === String(total));
+  if (cacheOk && seatOk) return;
+  /* the spine seam's own two writes, verbatim */
+  try{ localStorage.setItem('naya.points.total.v1', JSON.stringify({ total: total, at: Date.now() })); }catch(e){}
+  if (el) el.textContent = want; /* the standing tiler tiles it */
+}, 2000);
+})();
+</script>
+<</body>
 </html>
