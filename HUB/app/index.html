@@ -48941,5 +48941,63 @@ try{new MutationObserver(function(){seat();}).observe(document.documentElement,{
 .hcb-schedrow .hcb-schnum{flex:0 1 90px}
 .hcb-libpanel{margin-top:10px}
 </style>
+<script id="hub-poster-standing-20261225">
+/* ═══ THE POSTER STANDS (2026-12-25) — Shawn's word, 20:51 MST:
+   "It's not there because you need to create it you need to make it
+   you need to make sure it's the best in the world."
+   THE DEFECT THIS SEAM CURES: the poster (openPost — the intelligent
+   block itself, in draft) existed only behind ADD -> Create a post.
+   On arrival the feed's head stood empty of it for EVERY citizen —
+   the owner included — so the captain's walk and Shawn's own eye
+   found cover, banner, search, tabs, and then the first published
+   block, with no poster anywhere. A composer a citizen must dig out
+   of a menu is not standing.
+   THE CURE: on arrival, once the surface has settled, this seam
+   takes the family's own road — the Create menu's post item click,
+   the very tap the citizen would make, claimed by the doors unit's
+   own interception — and the draft STANDS at the head of the feed,
+   the way a composer's box stands: the day at the top, "Share your
+   mind…" with the caret blinking in the empty field, the bare plus,
+   the small Save, the (i), Post. Nothing is reached into the doors
+   unit (its doors are closure-kept by the family's design; no
+   window.openPost exists to call) and nothing is re-composed: the
+   block that stands is the unit's own render, seated by its own
+   openFeedDoor at the top of #show-feed.
+   THE SEATING RULE, BY DESIGN: the poster stands for the signed-in
+   citizen on their OWN Hub — the identity anchor has confirmed the
+   citizen against the store (state confirmed/corrected) and the
+   page is theirs (a foreign PAGE_ALIAS seats nothing: a viewer gets
+   no composer). At the door (signed out) and on an unresolved
+   session it never stands — there is no confirmed citizen to write
+   as. It knocks at most three times while the surface settles, and
+   never again after: if the citizen closes the draft, it stays
+   closed for that visit; it stands again on the next arrival. ═══ */
+(function(){
+  'use strict';
+  if (window.__hubPosterStanding) return; window.__hubPosterStanding = 1;
+  function ls(k){ try{ return localStorage.getItem(k)||''; }catch(e){ return ''; } }
+  var clicks = 0, tries = 0;
+  var iv = setInterval(function(){
+    tries++;
+    if (document.getElementById('hubComposerInFeed')){ clearInterval(iv); return; }
+    if (tries > 300 || clicks >= 3){ clearInterval(iv); return; }
+    var A = window.__nayaIdentityAnchor;
+    if (!A || A.state === 'resolving') return;                 /* identity still resolving — wait for its word */
+    if (A.state !== 'confirmed' && A.state !== 'corrected'){ clearInterval(iv); return; }  /* door / unresolved: no composer stands */
+    var a = (A.alias || ls('nayanet_smart_alias') || '').trim().toLowerCase();
+    if (!a) return;
+    try{ if (window.PAGE_ALIAS && String(window.PAGE_ALIAS).trim().toLowerCase() !== a) return; }catch(e){}  /* another citizen's page: viewer, no composer */
+    var rep = window.__bootSeqReport;
+    var doorsRan = !!(rep && ((rep.done) || (rep.ran || []).some(function(r){ return r.id === 'amd-doors-20261204'; })));
+    if (!doorsRan) return;                                     /* the doors unit (boot phase 4) has not run — its interception is not live yet */
+    var feed = document.getElementById('show-feed') || document.querySelector('.show-feed');
+    if (!feed) return;                                         /* the feed is not standing yet */
+    var item = document.querySelector('#hubPlusCreate [data-hub-plus="post"]');
+    if (!item) return;
+    clicks++;
+    try{ item.click(); }catch(e){}
+  }, 400);
+})();
+</script>
 </body>
 </html>
