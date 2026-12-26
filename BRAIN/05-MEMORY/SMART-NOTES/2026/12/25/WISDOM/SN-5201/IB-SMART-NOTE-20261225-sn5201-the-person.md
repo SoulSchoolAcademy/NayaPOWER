@@ -4,6 +4,8 @@ SN-5201 · WISDOM
 
 **Created:** 2026-12-26 06:59Z
 
+**Kinds:** Honor · Multiplication · Craft · Knowledge
+
 ## Hook
 
 Every time you rebuild a good thing that already exists, you pay its full price again for something you already own.
