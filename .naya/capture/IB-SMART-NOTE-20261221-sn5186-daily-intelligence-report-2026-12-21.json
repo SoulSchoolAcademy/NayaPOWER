@@ -1,0 +1,35 @@
+{
+ "smart_note_id": "SN-5186",
+ "intelligence": {
+  "title": "Daily Intelligence Report — 2026-12-21",
+  "intelligent_block_id": "IB-SMART-NOTE-20261221-sn5186-daily-intelligence-report-2026-12-21",
+  "smart_note_id": "SN-5186",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/21/REPORT/SN-5186/IB-SMART-NOTE-20261221-sn5186-daily-intelligence-report-2026-12-21.md",
+  "ingest": "canonical-reconstruction",
+  "ingest_note": "Backfilled intake record. Published as Markdown projection without preserved runtime capture; the door write landed the page with no capture and no registry entry, skipping the door's same-push obligation. Capture generated mechanically from the published page only by tools/check_door_obligation.py --fix on 2026-12-22. No runtime provenance invented.",
+  "ingested_at": "2026-12-22",
+  "essence": "The captain stopped handing Shawn pointers and bare choices, and started carrying the whole picture herself — decided, walked, and scored before his eye ever had to discover it. The day's three wisdom notes taught exactly that in three parts: decide and recommend instead of handing back a menu, give the whole picture instead of a bare link, and check your own work like a stranger before anyone else is asked to check it. Underneath, the working day proved the same law again and again — the captain's own walks overruled maker scores on the Hub and on Mail and Messenger, a stale-offset splice was caught and rebuilt, the retention clock was held with no deletion, and Shawn recalibrated the bar itself: go for his ten, because the captain's 9.5 is often his eight.",
+  "human_view": "Today Shawn woke to review links and praised the effort, then corrected the form: a link with no data is not a delivery. From that correction came the Report Card Law — every delivery now carries its score, the categories scored, the issues the captain found first, what she thinks, what she recommends, and the upgrades she is going to do. He restated ownership in the same spirit: getting the work done is the captain's responsibility, not his; she makes the most intelligent decision and builds what is unbuilt, and his part is only to check. The rest of the day lived inside those two laws — whole walks, honest scorecards, named gaps, and, at the end of it, Mail and Messenger walked to 9.7 and 9.8 under his recalibrated standard and given his tap to seat live.",
+  "simple_view": "Imagine you build something and, instead of shouting \"come and look!\" from the other room, you walk it yourself first, find the wobbly parts, fix what you can, and then bring your friend the whole story: here it is, this part is strong, this part still leans, and here is what I will do about it. And when your friend asks which way to go, you do not hand them a list of roads — you tell them the road you would take, and why, and you walk it with them. That was today: carry the whole picture, decide out loud, and sit in every chair before you call anyone to dinner.",
+  "grandma_view": "Dear, nobody was ever served by a basket handed over with a note that only said \"apples.\" You lift the cloth, you show the good ones, you say plainly if a few are bruised, and you say what they are for. And a good carpenter never spread his tools on your table and asked which hammer you fancied — he climbed up, looked, told you what needed doing and why, and put his name on the work. Today this house wrote those old manners down as law for everything it delivers, and then practised them all day: tasting its own bread before it left the kitchen, every single time.",
+  "naya_view": "This was the day the delivery form itself became law. The three wisdom notes filed today — decide and recommend, give the whole picture, check it yourself first — are one law in three voices, and Shawn's two rulings the same morning, the Report Card Law and the ownership restatement, are that law applied to the captain. The day then tested it: the captain's cold walk of the live Hub scored it 6.5 and NOT ALIGNED with four named gaps, against the work's own standing; her whole walks of the staged Mail and Messenger doors first refused the maker's 9.6 and 9.5, then, after every charged cure stood by her eye, scored them 9.7 and 9.8 under the recalibrated standard — and Shawn gave the tap to seat both live and delete the one test row in the same pass. Proof, not announcement, carried the day.",
+  "ai_view": "",
+  "machine_view": {
+   "sn": "SN-5186",
+   "title": "Daily Intelligence Report — 2026-12-21",
+   "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/21/REPORT/SN-5186/IB-SMART-NOTE-20261221-sn5186-daily-intelligence-report-2026-12-21.md",
+   "truth_state": "CANDIDATE",
+   "lifecycle_state": "ACTIVE",
+   "machine_section": ""
+  },
+  "views_note": "Views derived 2026-12-22 from this note's published projection page sections at backfill time; derivation happened from the published page only — this capture remains a canonical reconstruction. The published page carries no WHAT-IT-ALL-MEANS section (six-note format); ai_view is left empty rather than synthesized."
+ },
+ "source": {
+  "ingestion": "canonical-reconstruction",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/21/REPORT/SN-5186/IB-SMART-NOTE-20261221-sn5186-daily-intelligence-report-2026-12-21.md",
+  "provenance_note": "backfilled from published projection by the door-obligation fixer (House-Fire Law cure, 2026-10-21); no runtime provenance invented",
+  "publishing_commit": "86a328c6a6c3c6e7bc01731e6cbc9f615d2e3265"
+ },
+ "schema": "naya.smart-note-capture.v2",
+ "lifecycle_state": "ACTIVE"
+}

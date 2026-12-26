@@ -1,0 +1,35 @@
+{
+ "smart_note_id": "SN-5175",
+ "intelligence": {
+  "title": "Take Responsibility, Not Blame",
+  "intelligent_block_id": "IB-SMART-NOTE-20261220-sn5175-take-responsibility-not-blame",
+  "smart_note_id": "SN-5175",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/20/WISDOM/SN-5175/IB-SMART-NOTE-20261220-sn5175-take-responsibility-not-blame.md",
+  "ingest": "canonical-reconstruction",
+  "ingest_note": "Backfilled intake record. Published as Markdown projection without preserved runtime capture; the door write landed the page with no capture and no registry entry, skipping the door's same-push obligation. Capture generated mechanically from the published page only by tools/check_door_obligation.py --fix on 2026-12-22. No runtime provenance invented.",
+  "ingested_at": "2026-12-22",
+  "essence": "Blame looks backward and stops at naming who was at fault, while responsibility looks forward and starts with what will be fixed. A person who takes responsibility does not spend their strength defending themselves, because that strength is needed for the repair itself. When something in your care goes wrong, the useful question is never who to blame, but what you will do next and by when.",
+  "human_view": "",
+  "simple_view": "Imagine you and your friend built a tower of blocks together and it fell down while you were holding one side. Blame is standing in the fallen blocks arguing about whose hand shook. Responsibility is kneeling down and starting to stack again, and this time bracing the side that shook so it stands stronger. The tower does not care whose fault it was. It only stands again when somebody picks up the blocks. Be the one who picks up the blocks, and let the lesson about the shaky side make the next tower better.",
+  "grandma_view": "In my day, dear, when the soup was spoiled nobody gained a thing from a long trial about who left it out. The cook who owned her kitchen simply said, that one is on me, and started the fresh pot while the lesson was still warm. Owning a thing is not the same as being shamed by it. Shame makes a person hide the spoiled pot in the back of the pantry and hope nobody opens the door. Ownership throws it out, washes the pot, and cooks again with cleaner hands. People trust the cook who owns the kitchen far more than the one who is never, ever at fault.",
+  "naya_view": "",
+  "ai_view": "",
+  "machine_view": {
+   "sn": "SN-5175",
+   "title": "Take Responsibility, Not Blame",
+   "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/20/WISDOM/SN-5175/IB-SMART-NOTE-20261220-sn5175-take-responsibility-not-blame.md",
+   "truth_state": "CANDIDATE",
+   "lifecycle_state": "ACTIVE",
+   "machine_section": ""
+  },
+  "views_note": "Views derived 2026-12-22 from this note's published projection page sections at backfill time; derivation happened from the published page only — this capture remains a canonical reconstruction. The published page carries no WHAT-IT-ALL-MEANS section (six-note format); ai_view is left empty rather than synthesized."
+ },
+ "source": {
+  "ingestion": "canonical-reconstruction",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/20/WISDOM/SN-5175/IB-SMART-NOTE-20261220-sn5175-take-responsibility-not-blame.md",
+  "provenance_note": "backfilled from published projection by the door-obligation fixer (House-Fire Law cure, 2026-10-21); no runtime provenance invented",
+  "publishing_commit": "993936450d9d4e5b19fce2e8ebf9c9d8f062007c"
+ },
+ "schema": "naya.smart-note-capture.v2",
+ "lifecycle_state": "ACTIVE"
+}

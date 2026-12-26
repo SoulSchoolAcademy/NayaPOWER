@@ -1,0 +1,35 @@
+{
+ "smart_note_id": "SN-5170",
+ "intelligence": {
+  "title": "Permission Is Given, Never Assumed",
+  "intelligent_block_id": "IB-SMART-NOTE-20261219-sn5170-permission-is-given-never-assumed",
+  "smart_note_id": "SN-5170",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/19/WISDOM/SN-5170/IB-SMART-NOTE-20261219-sn5170-permission-is-given-never-assumed.md",
+  "ingest": "canonical-reconstruction",
+  "ingest_note": "Backfilled intake record. Published as Markdown projection without preserved runtime capture; the door write landed the page with no capture and no registry entry, skipping the door's same-push obligation. Capture generated mechanically from the published page only by tools/check_door_obligation.py --fix on 2026-12-22. No runtime provenance invented.",
+  "ingested_at": "2026-12-22",
+  "essence": "Being able to open a door is not the same as being allowed to open it, and the difference is the whole of trust. Some things are absolute and never open at all, no matter who asks or why. Everything else opens item by item, only when the owner says so, and only for what they said.",
+  "human_view": "",
+  "simple_view": "Imagine your friend gives you a key to their house so you can water the plants while they are away. The key fits every door in the house. But your friend only asked you to water the plants, so the kitchen and the hallway are yours to walk, and their bedroom drawer is not, even though the key would open it. And imagine another drawer in that house is locked for everyone, always, even for the friend who owns the house keys themselves, because some things are private in a way that never changes. A good key holder never confuses what the key can do with what they were asked to do. That is how friends keep trusting each other with keys.",
+  "grandma_view": "When I was young, dear, the postman carried everyone's letters, and he could have steamed any one of them open over his kettle. Nobody would have known. But a postman who read the mail would have destroyed the whole village's trust in a single winter, because letters only work when the carrier's hands are sealed by honour, not by locks. It was never about whether he could. It was about the promise that he would not. That promise is the real lock on every private thing. Locks can be picked. A kept promise cannot. So hold other people's private things the way that postman held the letters: carried with care, never opened, and handed over only to the one they belong to.",
+  "naya_view": "",
+  "ai_view": "",
+  "machine_view": {
+   "sn": "SN-5170",
+   "title": "Permission Is Given, Never Assumed",
+   "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/19/WISDOM/SN-5170/IB-SMART-NOTE-20261219-sn5170-permission-is-given-never-assumed.md",
+   "truth_state": "CANDIDATE",
+   "lifecycle_state": "ACTIVE",
+   "machine_section": ""
+  },
+  "views_note": "Views derived 2026-12-22 from this note's published projection page sections at backfill time; derivation happened from the published page only — this capture remains a canonical reconstruction. The published page carries no WHAT-IT-ALL-MEANS section (six-note format); ai_view is left empty rather than synthesized."
+ },
+ "source": {
+  "ingestion": "canonical-reconstruction",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/19/WISDOM/SN-5170/IB-SMART-NOTE-20261219-sn5170-permission-is-given-never-assumed.md",
+  "provenance_note": "backfilled from published projection by the door-obligation fixer (House-Fire Law cure, 2026-10-21); no runtime provenance invented",
+  "publishing_commit": "1e9dc6345740f65491ded7edfc29c88fc1770f97"
+ },
+ "schema": "naya.smart-note-capture.v2",
+ "lifecycle_state": "ACTIVE"
+}

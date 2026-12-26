@@ -1,0 +1,35 @@
+{
+ "smart_note_id": "SN-5163",
+ "intelligence": {
+  "title": "Hold the Link Back Until the Thing Behind It Is True",
+  "intelligent_block_id": "IB-SMART-NOTE-20261218-sn5163-hold-the-link-back",
+  "smart_note_id": "SN-5163",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/18/WISDOM/SN-5163/IB-SMART-NOTE-20261218-sn5163-hold-the-link-back.md",
+  "ingest": "canonical-reconstruction",
+  "ingest_note": "Backfilled intake record. Published as Markdown projection without preserved runtime capture; the door write landed the page with no capture and no registry entry, skipping the door's same-push obligation. Capture generated mechanically from the published page only by tools/check_door_obligation.py --fix on 2026-12-22. No runtime provenance invented.",
+  "ingested_at": "2026-12-22",
+  "essence": "A link is a promise you make to a stranger, and a broken promise costs more trust than a missing link ever will. When the thing behind the link is unconfirmed, unfinished, or stuck, keeping the link out of public places is not hiding value but protecting it. Publish the doorway only when you have walked through it yourself and found the room real, furnished, and ready for guests.",
+  "human_view": "",
+  "simple_view": "Imagine you made beautiful invitations to your treehouse and handed them out at school before you finished building it. Your friends climb up the hill, excited, and find a ladder that leads to a platform with no floor. They are not angry that the treehouse is unfinished. They are disappointed that you invited them before it was ready, and next time your invitation means less. A wise builder finishes the floor, stands on it, jumps on it once to be sure, and only then hands out the invitations. Waiting to invite is not being slow. It is keeping your word before you give it.",
+  "grandma_view": "In my day, you never sent a guest to a shop on your recommendation until you had been there yourself and been served well. Your name travels with your directions, dear. Send people to a door that does not open and they will remember who sent them long after they forget the door. There is no shame in saying not yet. The shame is in pointing eagerly at something you have not checked because you wanted to look generous or quick. Hold your recommendation until it is true, and then give it with your whole heart.",
+  "naya_view": "",
+  "ai_view": "",
+  "machine_view": {
+   "sn": "SN-5163",
+   "title": "Hold the Link Back Until the Thing Behind It Is True",
+   "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/18/WISDOM/SN-5163/IB-SMART-NOTE-20261218-sn5163-hold-the-link-back.md",
+   "truth_state": "CANDIDATE",
+   "lifecycle_state": "ACTIVE",
+   "machine_section": ""
+  },
+  "views_note": "Views derived 2026-12-22 from this note's published projection page sections at backfill time; derivation happened from the published page only — this capture remains a canonical reconstruction. The published page carries no WHAT-IT-ALL-MEANS section (six-note format); ai_view is left empty rather than synthesized."
+ },
+ "source": {
+  "ingestion": "canonical-reconstruction",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/18/WISDOM/SN-5163/IB-SMART-NOTE-20261218-sn5163-hold-the-link-back.md",
+  "provenance_note": "backfilled from published projection by the door-obligation fixer (House-Fire Law cure, 2026-10-21); no runtime provenance invented",
+  "publishing_commit": "7f701655d590d5eab531d7ecee0594282fb3ea8d"
+ },
+ "schema": "naya.smart-note-capture.v2",
+ "lifecycle_state": "ACTIVE"
+}

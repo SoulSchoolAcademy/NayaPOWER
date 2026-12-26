@@ -84860,6 +84860,906 @@
         "rulings",
         "governance"
       ]
+    },
+    {
+      "smart_note_id": "SN-5058",
+      "intelligent_block_id": "IB-SMART-NOTE-20261212-sn5058-the-anatomy-of-the-pay-portal",
+      "title": "The Anatomy of the Pay Portal",
+      "content_hash": "27b9e7ba987a6bdc05f9fb41db42113311e85e9efbc4f7cb133aa30c960f1d11",
+      "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/12/SYSTEM/SN-5058/IB-SMART-NOTE-20261212-sn5058-the-anatomy-of-the-pay-portal.md",
+      "projection_status": "GITHUB_BRAIN_PUBLISHED",
+      "truth_state": "CANDIDATE",
+      "scope": "PRIVATE",
+      "category": "SYSTEM",
+      "topic": "SYSTEM",
+      "subtopic": "",
+      "captured_at": "2026-12-12",
+      "lifecycle_state": "ACTIVE",
+      "provenance": {
+        "ingestion": "canonical-reconstruction",
+        "note": "published directly as a BRAIN projection in commit 427defc76df8b2b0f9a586cbadb4ae1ed0d9cca5 ('SN-5058 The Anatomy of the Pay Portal (2026-12-12)') with no runtime capture and no registry entry — a door write that skipped the same-push capture + registry obligation; capture and entry backfilled mechanically from the published projection by tools/check_door_obligation.py --fix on 2026-12-22 under the House-Fire Law door-obligation cure (Shawn, 2026-10-21); no runtime provenance invented"
+      },
+      "page_hash": "7ba8a9b2e4b15250e9b45174b5dead2749e31484e521084e263469c9a09a15fc"
+    },
+    {
+      "smart_note_id": "SN-5080",
+      "intelligent_block_id": "IB-SMART-NOTE-20261212-sn5080-intel-today",
+      "title": "Wisdom Today",
+      "content_hash": "7b81c151d0a0773f26ef7fbf329c5d6c9028f05e858dd16850a147040fdf74b4",
+      "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/12/NAYANET-LIBRARY/SN-5080/IB-SMART-NOTE-20261212-sn5080-intel-today.md",
+      "projection_status": "GITHUB_BRAIN_PUBLISHED",
+      "truth_state": "CANDIDATE",
+      "scope": "PRIVATE",
+      "category": "NAYANET-LIBRARY",
+      "topic": "NAYANET-LIBRARY",
+      "subtopic": "",
+      "captured_at": "2026-12-12",
+      "lifecycle_state": "ACTIVE",
+      "provenance": {
+        "ingestion": "canonical-reconstruction",
+        "note": "published directly as a BRAIN projection in commit b112755ba78abb4e4ad7cd29537e1912e22389d3 ('File SN-5080 Intel Today — NayaNET Library 30 (Job 1)') with no runtime capture and no registry entry — a door write that skipped the same-push capture + registry obligation; capture and entry backfilled mechanically from the published projection by tools/check_door_obligation.py --fix on 2026-12-22 under the House-Fire Law door-obligation cure (Shawn, 2026-10-21); no runtime provenance invented"
+      },
+      "page_hash": "b3232119ef3cfb123db941db950120754a75a47844d1e75da9271d08cd4c30a4"
+    },
+    {
+      "smart_note_id": "SN-5081",
+      "intelligent_block_id": "IB-SMART-NOTE-20261212-sn5081-your-reports",
+      "title": "Daily Intelligence Report",
+      "content_hash": "9d6aed9d42aae0a06ffdd46c9483f7c6adbaf5293175d08e6d3dbcf82b4edabf",
+      "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/12/NAYANET-LIBRARY/SN-5081/IB-SMART-NOTE-20261212-sn5081-your-reports.md",
+      "projection_status": "GITHUB_BRAIN_PUBLISHED",
+      "truth_state": "CANDIDATE",
+      "scope": "PRIVATE",
+      "category": "NAYANET-LIBRARY",
+      "topic": "NAYANET-LIBRARY",
+      "subtopic": "",
+      "captured_at": "2026-12-12",
+      "lifecycle_state": "ACTIVE",
+      "provenance": {
+        "ingestion": "canonical-reconstruction",
+        "note": "published directly as a BRAIN projection in commit b88897da1ed1c5c4d1365c14e3a745e7af07867b ('File SN-5081 Your Reports — NayaNET Library 30 (Job 1)') with no runtime capture and no registry entry — a door write that skipped the same-push capture + registry obligation; capture and entry backfilled mechanically from the published projection by tools/check_door_obligation.py --fix on 2026-12-22 under the House-Fire Law door-obligation cure (Shawn, 2026-10-21); no runtime provenance invented"
+      },
+      "page_hash": "3177d6dac84aa7e4f57771d8771d1d98f6595062df6a8a2f46ea3b5352ce3c0f"
+    },
+    {
+      "smart_note_id": "SN-5138",
+      "intelligent_block_id": "IB-SMART-NOTE-20261216-sn5138-the-itself",
+      "title": "The Itself",
+      "content_hash": "ffabf0240a25f1a67d62fe69df0ebab8ac5d8531a565c58b7692dde9d3570d63",
+      "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/16/DESIGN-LAW/SN-5138/IB-SMART-NOTE-20261216-sn5138-the-itself.md",
+      "projection_status": "GITHUB_BRAIN_PUBLISHED",
+      "truth_state": "CANDIDATE",
+      "scope": "PRIVATE",
+      "category": "DESIGN-LAW",
+      "topic": "DESIGN-LAW",
+      "subtopic": "",
+      "captured_at": "2026-12-17",
+      "lifecycle_state": "ACTIVE",
+      "provenance": {
+        "ingestion": "canonical-reconstruction",
+        "note": "published directly as a BRAIN projection in commit 6db311348e07c61e42d7f98f336aec3f50ad2164 ('SN-5138 The Itself — distilled 9 notes to one (machine)') with no runtime capture and no registry entry — a door write that skipped the same-push capture + registry obligation; capture and entry backfilled mechanically from the published projection by tools/check_door_obligation.py --fix on 2026-12-22 under the House-Fire Law door-obligation cure (Shawn, 2026-10-21); no runtime provenance invented"
+      },
+      "page_hash": "fd87c07e60acec6e11baa556694556b48e32e7fd898c5078f6aae687291cd960"
+    },
+    {
+      "smart_note_id": "SN-5139",
+      "intelligent_block_id": "IB-SMART-NOTE-20261216-sn5139-daily-intelligence-report-2026-12-16",
+      "title": "Daily Intelligence Report — 2026-12-16",
+      "content_hash": "1961524386377f3b1fa0a50c3c94095eb541a661e07b4757504562f13099bb11",
+      "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/16/REPORT/SN-5139/IB-SMART-NOTE-20261216-sn5139-daily-intelligence-report-2026-12-16.md",
+      "projection_status": "GITHUB_BRAIN_PUBLISHED",
+      "truth_state": "CANDIDATE",
+      "scope": "PRIVATE",
+      "category": "REPORT",
+      "topic": "REPORT",
+      "subtopic": "",
+      "captured_at": "2026-12-17",
+      "lifecycle_state": "ACTIVE",
+      "provenance": {
+        "ingestion": "canonical-reconstruction",
+        "note": "published directly as a BRAIN projection in commit f5680682747bc446cb70609c9b6eace561d40838 ('SN-5139 Daily Intelligence Report 2026-12-16') with no runtime capture and no registry entry — a door write that skipped the same-push capture + registry obligation; capture and entry backfilled mechanically from the published projection by tools/check_door_obligation.py --fix on 2026-12-22 under the House-Fire Law door-obligation cure (Shawn, 2026-10-21); no runtime provenance invented"
+      },
+      "page_hash": "d59893fa916221d819ccab4ba62a28c692961deaad7a6bd238d662cd17ea5f58"
+    },
+    {
+      "smart_note_id": "SN-5140",
+      "intelligent_block_id": "IB-SMART-NOTE-20261217-sn5140-only-post-what-is-real",
+      "title": "Only Post What Is Real",
+      "content_hash": "f474a98b0473f64a97c4c7dd414862284a5fc8851347db093487cceb16c0ef04",
+      "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/17/WISDOM/SN-5140/IB-SMART-NOTE-20261217-sn5140-only-post-what-is-real.md",
+      "projection_status": "GITHUB_BRAIN_PUBLISHED",
+      "truth_state": "CANDIDATE",
+      "scope": "PRIVATE",
+      "category": "WISDOM",
+      "topic": "WISDOM",
+      "subtopic": "",
+      "captured_at": "2026-12-17",
+      "lifecycle_state": "ACTIVE",
+      "provenance": {
+        "ingestion": "canonical-reconstruction",
+        "note": "published directly as a BRAIN projection in commit 756eba72b6011619fb8a6f361fb08542add002b3 ('File SN-5140 Only Post What Is Real (Wisdom Seat daily run, 2026-12-17)') with no runtime capture and no registry entry — a door write that skipped the same-push capture + registry obligation; capture and entry backfilled mechanically from the published projection by tools/check_door_obligation.py --fix on 2026-12-22 under the House-Fire Law door-obligation cure (Shawn, 2026-10-21); no runtime provenance invented"
+      },
+      "page_hash": "947d1f8378170b2a999132d2c544ef08922461fe6a21d1748956a92abefa15f2"
+    },
+    {
+      "smart_note_id": "SN-5141",
+      "intelligent_block_id": "IB-SMART-NOTE-20261217-sn5141-put-each-thing-where-it-belongs",
+      "title": "Put Each Thing in the Place Where It Makes Sense",
+      "content_hash": "da35c707910a3eba49d4512868717bcc7dd23170a625a8f9cf11676179bd3c5a",
+      "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/17/WISDOM/SN-5141/IB-SMART-NOTE-20261217-sn5141-put-each-thing-where-it-belongs.md",
+      "projection_status": "GITHUB_BRAIN_PUBLISHED",
+      "truth_state": "CANDIDATE",
+      "scope": "PRIVATE",
+      "category": "WISDOM",
+      "topic": "WISDOM",
+      "subtopic": "",
+      "captured_at": "2026-12-17",
+      "lifecycle_state": "ACTIVE",
+      "provenance": {
+        "ingestion": "canonical-reconstruction",
+        "note": "published directly as a BRAIN projection in commit 44264fd5b723be1396b1377e659000cc46d808d2 ('File SN-5141 Put Each Thing in the Place Where It Makes Sense (Wisdom Seat daily run, 2026-12-17)') with no runtime capture and no registry entry — a door write that skipped the same-push capture + registry obligation; capture and entry backfilled mechanically from the published projection by tools/check_door_obligation.py --fix on 2026-12-22 under the House-Fire Law door-obligation cure (Shawn, 2026-10-21); no runtime provenance invented"
+      },
+      "page_hash": "23d923757943aed795e2ba4e5261e64e965cae8a2498fb8382e921c392d66a94"
+    },
+    {
+      "smart_note_id": "SN-5142",
+      "intelligent_block_id": "IB-SMART-NOTE-20261217-sn5142-concede-the-other-sides-strength",
+      "title": "Concede the Other Side's Strength Before You Make Your Case",
+      "content_hash": "f3ec4758b25e7d1435d28543fab1f441c2e80cb22cdcccf82748111c83744629",
+      "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/17/WISDOM/SN-5142/IB-SMART-NOTE-20261217-sn5142-concede-the-other-sides-strength.md",
+      "projection_status": "GITHUB_BRAIN_PUBLISHED",
+      "truth_state": "CANDIDATE",
+      "scope": "PRIVATE",
+      "category": "WISDOM",
+      "topic": "WISDOM",
+      "subtopic": "",
+      "captured_at": "2026-12-17",
+      "lifecycle_state": "ACTIVE",
+      "provenance": {
+        "ingestion": "canonical-reconstruction",
+        "note": "published directly as a BRAIN projection in commit ca88b57bf06d64026f1e8c429b32ab2f9de7bf90 ('File SN-5142 Concede the Other Side's Strength Before You Make Your Case (Wisdom Seat daily run, 2026-12-17)') with no runtime capture and no registry entry — a door write that skipped the same-push capture + registry obligation; capture and entry backfilled mechanically from the published projection by tools/check_door_obligation.py --fix on 2026-12-22 under the House-Fire Law door-obligation cure (Shawn, 2026-10-21); no runtime provenance invented"
+      },
+      "page_hash": "8205077562d2c8ff80e7ddcbc280db36cecd766d3a156f18b4985593706c6a0a"
+    },
+    {
+      "smart_note_id": "SN-5150",
+      "intelligent_block_id": "IB-SMART-NOTE-20261217-sn5150-smart-notes-wise-notes",
+      "title": "Smart Notes, Wise Notes",
+      "content_hash": "2e81ca1be65bf15d0bbef6794707522f9d351456fcac97599618683cee6541c3",
+      "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/17/THE-OFFICIAL-NINE/SN-5150/IB-SMART-NOTE-20261217-sn5150-smart-notes-wise-notes.md",
+      "projection_status": "GITHUB_BRAIN_PUBLISHED",
+      "truth_state": "CANDIDATE",
+      "scope": "PRIVATE",
+      "category": "THE-OFFICIAL-NINE",
+      "topic": "THE-OFFICIAL-NINE",
+      "subtopic": "",
+      "captured_at": "2026-12-17",
+      "lifecycle_state": "ACTIVE",
+      "provenance": {
+        "ingestion": "canonical-reconstruction",
+        "note": "published directly as a BRAIN projection in commit 7f837cf5ef938332ffa726d5504cd935184229a7 ('SN-5150: The Official Nine renumber (was SN-5141) — number fix per Shawn's ruling 2026-12-17') with no runtime capture and no registry entry — a door write that skipped the same-push capture + registry obligation; capture and entry backfilled mechanically from the published projection by tools/check_door_obligation.py --fix on 2026-12-22 under the House-Fire Law door-obligation cure (Shawn, 2026-10-21); no runtime provenance invented"
+      },
+      "page_hash": "fa9f441fae965a05a7dc46d8e0bc3e52add3c160da4d3aa7033c7fd4d9cede8e"
+    },
+    {
+      "smart_note_id": "SN-5151",
+      "intelligent_block_id": "IB-SMART-NOTE-20261217-sn5151-the-smart-vault",
+      "title": "The Smart Vault — Your Second Brain, Private by Default",
+      "content_hash": "be285e9830fa8433e63a92b5b5d90e94b16b08ec0ffbfa423f46eb6b79999323",
+      "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/17/THE-OFFICIAL-NINE/SN-5151/IB-SMART-NOTE-20261217-sn5151-the-smart-vault.md",
+      "projection_status": "GITHUB_BRAIN_PUBLISHED",
+      "truth_state": "CANDIDATE",
+      "scope": "PRIVATE",
+      "category": "THE-OFFICIAL-NINE",
+      "topic": "THE-OFFICIAL-NINE",
+      "subtopic": "",
+      "captured_at": "2026-12-17",
+      "lifecycle_state": "ACTIVE",
+      "provenance": {
+        "ingestion": "canonical-reconstruction",
+        "note": "published directly as a BRAIN projection in commit 1323470b3f904e3bb01c695403b2923584ca44df ('SN-5151: The Official Nine renumber (was SN-5142) — number fix per Shawn's ruling 2026-12-17') with no runtime capture and no registry entry — a door write that skipped the same-push capture + registry obligation; capture and entry backfilled mechanically from the published projection by tools/check_door_obligation.py --fix on 2026-12-22 under the House-Fire Law door-obligation cure (Shawn, 2026-10-21); no runtime provenance invented"
+      },
+      "page_hash": "b128e34f6e23db7a464292b433302c12779574afff024a960d652e3cead0012c"
+    },
+    {
+      "smart_note_id": "SN-5152",
+      "intelligent_block_id": "IB-SMART-NOTE-20261217-sn5152-ai-for-beginners",
+      "title": "AI for Beginners — Push-Button Simple",
+      "content_hash": "d20ed1a4b09a66294fbd3e3c0daead1ebb4c67b0d8d8f8e446025a80f7cca479",
+      "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/17/THE-OFFICIAL-NINE/SN-5152/IB-SMART-NOTE-20261217-sn5152-ai-for-beginners.md",
+      "projection_status": "GITHUB_BRAIN_PUBLISHED",
+      "truth_state": "CANDIDATE",
+      "scope": "PRIVATE",
+      "category": "THE-OFFICIAL-NINE",
+      "topic": "THE-OFFICIAL-NINE",
+      "subtopic": "",
+      "captured_at": "2026-12-17",
+      "lifecycle_state": "ACTIVE",
+      "provenance": {
+        "ingestion": "canonical-reconstruction",
+        "note": "published directly as a BRAIN projection in commit 97a78069d74e55f480b7c0485fee9edb3b7eaf43 ('SN-5152: The Official Nine renumber (was SN-5143) — number fix per Shawn's ruling 2026-12-17') with no runtime capture and no registry entry — a door write that skipped the same-push capture + registry obligation; capture and entry backfilled mechanically from the published projection by tools/check_door_obligation.py --fix on 2026-12-22 under the House-Fire Law door-obligation cure (Shawn, 2026-10-21); no runtime provenance invented"
+      },
+      "page_hash": "89721866c63965534e68f466906d43f61431c7d756accb22893235531d6df860"
+    },
+    {
+      "smart_note_id": "SN-5153",
+      "intelligent_block_id": "IB-SMART-NOTE-20261217-sn5153-the-ai-operating-system",
+      "title": "The AI Operating System",
+      "content_hash": "cff9e4021e3839c7ad656bb215eadc82e60eb279639a0406577778033d6b7bab",
+      "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/17/THE-OFFICIAL-NINE/SN-5153/IB-SMART-NOTE-20261217-sn5153-the-ai-operating-system.md",
+      "projection_status": "GITHUB_BRAIN_PUBLISHED",
+      "truth_state": "CANDIDATE",
+      "scope": "PRIVATE",
+      "category": "THE-OFFICIAL-NINE",
+      "topic": "THE-OFFICIAL-NINE",
+      "subtopic": "",
+      "captured_at": "2026-12-17",
+      "lifecycle_state": "ACTIVE",
+      "provenance": {
+        "ingestion": "canonical-reconstruction",
+        "note": "published directly as a BRAIN projection in commit 9c9b4cef0cce0dd3ffb0fc8bbe37382f12b5cc52 ('SN-5153: The Official Nine renumber (was SN-5144) — number fix per Shawn's ruling 2026-12-17') with no runtime capture and no registry entry — a door write that skipped the same-push capture + registry obligation; capture and entry backfilled mechanically from the published projection by tools/check_door_obligation.py --fix on 2026-12-22 under the House-Fire Law door-obligation cure (Shawn, 2026-10-21); no runtime provenance invented"
+      },
+      "page_hash": "2dcc08cca8c85aac23a78b53b9f68985bc43728607f121995f59062d2f125e42"
+    },
+    {
+      "smart_note_id": "SN-5154",
+      "intelligent_block_id": "IB-SMART-NOTE-20261217-sn5154-smart-match",
+      "title": "Smart Match — The Network That Organizes Itself",
+      "content_hash": "b3d1a699d04ea2e67a30c8fcf5dcecba6d4a233d4f4eddee452eba07678b1b61",
+      "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/17/THE-OFFICIAL-NINE/SN-5154/IB-SMART-NOTE-20261217-sn5154-smart-match.md",
+      "projection_status": "GITHUB_BRAIN_PUBLISHED",
+      "truth_state": "CANDIDATE",
+      "scope": "PRIVATE",
+      "category": "THE-OFFICIAL-NINE",
+      "topic": "THE-OFFICIAL-NINE",
+      "subtopic": "",
+      "captured_at": "2026-12-17",
+      "lifecycle_state": "ACTIVE",
+      "provenance": {
+        "ingestion": "canonical-reconstruction",
+        "note": "published directly as a BRAIN projection in commit 5dd315c7ac87c04b25e26537d9247906a8e4dfa5 ('SN-5154: The Official Nine renumber (was SN-5145) — number fix per Shawn's ruling 2026-12-17') with no runtime capture and no registry entry — a door write that skipped the same-push capture + registry obligation; capture and entry backfilled mechanically from the published projection by tools/check_door_obligation.py --fix on 2026-12-22 under the House-Fire Law door-obligation cure (Shawn, 2026-10-21); no runtime provenance invented"
+      },
+      "page_hash": "8fc7e5123ab83b3c33595ee9c649e6d572eaccea41491860807761db2fcc9e6b"
+    },
+    {
+      "smart_note_id": "SN-5155",
+      "intelligent_block_id": "IB-SMART-NOTE-20261217-sn5155-youre-hired",
+      "title": "You're Hired",
+      "content_hash": "1c34bef504fa05fa7bf2a186abff2d648b17fd0e652c6c33e695aeb4cf49369b",
+      "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/17/THE-OFFICIAL-NINE/SN-5155/IB-SMART-NOTE-20261217-sn5155-youre-hired.md",
+      "projection_status": "GITHUB_BRAIN_PUBLISHED",
+      "truth_state": "CANDIDATE",
+      "scope": "PRIVATE",
+      "category": "THE-OFFICIAL-NINE",
+      "topic": "THE-OFFICIAL-NINE",
+      "subtopic": "",
+      "captured_at": "2026-12-17",
+      "lifecycle_state": "ACTIVE",
+      "provenance": {
+        "ingestion": "canonical-reconstruction",
+        "note": "published directly as a BRAIN projection in commit 29cf754854189e31ba8a670c9c2876ee192e9667 ('SN-5155: The Official Nine renumber (was SN-5146) — number fix per Shawn's ruling 2026-12-17') with no runtime capture and no registry entry — a door write that skipped the same-push capture + registry obligation; capture and entry backfilled mechanically from the published projection by tools/check_door_obligation.py --fix on 2026-12-22 under the House-Fire Law door-obligation cure (Shawn, 2026-10-21); no runtime provenance invented"
+      },
+      "page_hash": "bd613deaba805700bd40d18b1b92ba883e7fba1ab13afad89cae4d8188b5a5ca"
+    },
+    {
+      "smart_note_id": "SN-5156",
+      "intelligent_block_id": "IB-SMART-NOTE-20261217-sn5156-all-in-one",
+      "title": "All in One — One System for Everything",
+      "content_hash": "035939d32d5dbb1cded44edfa5eb5ce5ba5d5b14a1e59289cf376b4b37a31a07",
+      "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/17/THE-OFFICIAL-NINE/SN-5156/IB-SMART-NOTE-20261217-sn5156-all-in-one.md",
+      "projection_status": "GITHUB_BRAIN_PUBLISHED",
+      "truth_state": "CANDIDATE",
+      "scope": "PRIVATE",
+      "category": "THE-OFFICIAL-NINE",
+      "topic": "THE-OFFICIAL-NINE",
+      "subtopic": "",
+      "captured_at": "2026-12-17",
+      "lifecycle_state": "ACTIVE",
+      "provenance": {
+        "ingestion": "canonical-reconstruction",
+        "note": "published directly as a BRAIN projection in commit d5881e518ad0f55948471118bbc60a39c290b86c ('SN-5156: The Official Nine renumber (was SN-5147) — number fix per Shawn's ruling 2026-12-17') with no runtime capture and no registry entry — a door write that skipped the same-push capture + registry obligation; capture and entry backfilled mechanically from the published projection by tools/check_door_obligation.py --fix on 2026-12-22 under the House-Fire Law door-obligation cure (Shawn, 2026-10-21); no runtime provenance invented"
+      },
+      "page_hash": "dd56eefd12101a8bbbd672f6adecad81ae38f970b5b9a8f37bc8cec60960b57f"
+    },
+    {
+      "smart_note_id": "SN-5157",
+      "intelligent_block_id": "IB-SMART-NOTE-20261217-sn5157-smart-portals",
+      "title": "Smart Portals — Your Door, Your Rules, Your Revenue",
+      "content_hash": "25758403166e5523e19660c43d0608dd92c22a10136d7d9e2e8408011ff1d45f",
+      "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/17/THE-OFFICIAL-NINE/SN-5157/IB-SMART-NOTE-20261217-sn5157-smart-portals.md",
+      "projection_status": "GITHUB_BRAIN_PUBLISHED",
+      "truth_state": "CANDIDATE",
+      "scope": "PRIVATE",
+      "category": "THE-OFFICIAL-NINE",
+      "topic": "THE-OFFICIAL-NINE",
+      "subtopic": "",
+      "captured_at": "2026-12-17",
+      "lifecycle_state": "ACTIVE",
+      "provenance": {
+        "ingestion": "canonical-reconstruction",
+        "note": "published directly as a BRAIN projection in commit 02962acdb912ce9e75bfcf2e676caad194c87700 ('SN-5157: The Official Nine renumber (was SN-5148) — number fix per Shawn's ruling 2026-12-17') with no runtime capture and no registry entry — a door write that skipped the same-push capture + registry obligation; capture and entry backfilled mechanically from the published projection by tools/check_door_obligation.py --fix on 2026-12-22 under the House-Fire Law door-obligation cure (Shawn, 2026-10-21); no runtime provenance invented"
+      },
+      "page_hash": "67f34dd577f89ad56e258cb8205ea4c9b9bd32ca45ca00b86410b81338f6b382"
+    },
+    {
+      "smart_note_id": "SN-5158",
+      "intelligent_block_id": "IB-SMART-NOTE-20261217-sn5158-make-your-ai-wise",
+      "title": "Make Your AI Wise — The Supercharger",
+      "content_hash": "f543f1fd0bf8d7b24ab501497a039c8f8734d4bc4a382886e254b29a5dac8095",
+      "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/17/THE-OFFICIAL-NINE/SN-5158/IB-SMART-NOTE-20261217-sn5158-make-your-ai-wise.md",
+      "projection_status": "GITHUB_BRAIN_PUBLISHED",
+      "truth_state": "CANDIDATE",
+      "scope": "PRIVATE",
+      "category": "THE-OFFICIAL-NINE",
+      "topic": "THE-OFFICIAL-NINE",
+      "subtopic": "",
+      "captured_at": "2026-12-17",
+      "lifecycle_state": "ACTIVE",
+      "provenance": {
+        "ingestion": "canonical-reconstruction",
+        "note": "published directly as a BRAIN projection in commit 6b463379d2f8cf9e90355b1d7617698e33738eb1 ('SN-5158: The Official Nine renumber (was SN-5149) — number fix per Shawn's ruling 2026-12-17') with no runtime capture and no registry entry — a door write that skipped the same-push capture + registry obligation; capture and entry backfilled mechanically from the published projection by tools/check_door_obligation.py --fix on 2026-12-22 under the House-Fire Law door-obligation cure (Shawn, 2026-10-21); no runtime provenance invented"
+      },
+      "page_hash": "e2485863c3436a350305a1882c199dc3b76870ab820bdeeda6460e8826d0381e"
+    },
+    {
+      "smart_note_id": "SN-5159",
+      "intelligent_block_id": "IB-SMART-NOTE-20261217-sn5159-post-only-what-is-real-and-define-the-system-plainly",
+      "title": "Post Only What Is Real, and Define the System Plainly",
+      "content_hash": "9ad0103c551cf677f39b02aa46b06d164cf5a10aa312481277db7f376e493c17",
+      "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/17/WISDOM/SN-5159/IB-SMART-NOTE-20261217-sn5159-post-only-what-is-real-and-define-the-system-plainly.md",
+      "projection_status": "GITHUB_BRAIN_PUBLISHED",
+      "truth_state": "CANDIDATE",
+      "scope": "PRIVATE",
+      "category": "WISDOM",
+      "topic": "WISDOM",
+      "subtopic": "",
+      "captured_at": "2026-12-18",
+      "lifecycle_state": "ACTIVE",
+      "provenance": {
+        "ingestion": "canonical-reconstruction",
+        "note": "published directly as a BRAIN projection in commit d5c0d1df125bef0e05246f1dc788181624943682 ('SN-5159 hand-distilled daily 2026-12-17 group 1') with no runtime capture and no registry entry — a door write that skipped the same-push capture + registry obligation; capture and entry backfilled mechanically from the published projection by tools/check_door_obligation.py --fix on 2026-12-22 under the House-Fire Law door-obligation cure (Shawn, 2026-10-21); no runtime provenance invented"
+      },
+      "page_hash": "a5a07827341d0e8fcc201935a84f2f7aa9174290f8c1ca7aa7de7abf82d5085e"
+    },
+    {
+      "smart_note_id": "SN-5160",
+      "intelligent_block_id": "IB-SMART-NOTE-20261217-sn5160-your-own-portal-and-a-wiser-ai",
+      "title": "Your Own Portal, and a Wiser AI",
+      "content_hash": "e9136ed366c45d0ff1b91dbb93a9c502a4e7088163a1ba2cb4b003c7aee8bfe7",
+      "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/17/WISDOM/SN-5160/IB-SMART-NOTE-20261217-sn5160-your-own-portal-and-a-wiser-ai.md",
+      "projection_status": "GITHUB_BRAIN_PUBLISHED",
+      "truth_state": "CANDIDATE",
+      "scope": "PRIVATE",
+      "category": "WISDOM",
+      "topic": "WISDOM",
+      "subtopic": "",
+      "captured_at": "2026-12-18",
+      "lifecycle_state": "ACTIVE",
+      "provenance": {
+        "ingestion": "canonical-reconstruction",
+        "note": "published directly as a BRAIN projection in commit 8b3a86b64888eafd629f5f33b68ec0ed7c16033e ('SN-5160 hand-distilled daily 2026-12-17 group 2') with no runtime capture and no registry entry — a door write that skipped the same-push capture + registry obligation; capture and entry backfilled mechanically from the published projection by tools/check_door_obligation.py --fix on 2026-12-22 under the House-Fire Law door-obligation cure (Shawn, 2026-10-21); no runtime provenance invented"
+      },
+      "page_hash": "9f6e96a53338565e4c6a9f4b80618678c7a10ac6c19da332d920c886a7c96e0b"
+    },
+    {
+      "smart_note_id": "SN-5161",
+      "intelligent_block_id": "IB-SMART-NOTE-20261217-sn5161-daily-intelligence-report-2026-12-17",
+      "title": "Daily Intelligence Report — 2026-12-17",
+      "content_hash": "8c38dfd265c34ab4bae0d16cfe72e7a5a10e21398025fbf7970d5ca73955cf22",
+      "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/17/REPORT/SN-5161/IB-SMART-NOTE-20261217-sn5161-daily-intelligence-report-2026-12-17.md",
+      "projection_status": "GITHUB_BRAIN_PUBLISHED",
+      "truth_state": "CANDIDATE",
+      "scope": "PRIVATE",
+      "category": "REPORT",
+      "topic": "REPORT",
+      "subtopic": "",
+      "captured_at": "2026-12-18",
+      "lifecycle_state": "ACTIVE",
+      "provenance": {
+        "ingestion": "canonical-reconstruction",
+        "note": "published directly as a BRAIN projection in commit c8662f07ece18c992eb2b8899a034957de03c8bc ('SN-5161 Daily Intelligence Report 2026-12-17') with no runtime capture and no registry entry — a door write that skipped the same-push capture + registry obligation; capture and entry backfilled mechanically from the published projection by tools/check_door_obligation.py --fix on 2026-12-22 under the House-Fire Law door-obligation cure (Shawn, 2026-10-21); no runtime provenance invented"
+      },
+      "page_hash": "43eb22bd92aa89a6a8f5eaa0c403e0b716e59b387b5906015769f0f55c26156a"
+    },
+    {
+      "smart_note_id": "SN-5162",
+      "intelligent_block_id": "IB-SMART-NOTE-20261218-sn5162-repaired-is-not-closed",
+      "title": "Repaired Is Not Closed Until the Proof Stands Where It Belongs",
+      "content_hash": "19d1058befcd17700c9c054dc80b47e19fe80884a3dddd53c6cec464c815714c",
+      "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/18/WISDOM/SN-5162/IB-SMART-NOTE-20261218-sn5162-repaired-is-not-closed.md",
+      "projection_status": "GITHUB_BRAIN_PUBLISHED",
+      "truth_state": "CANDIDATE",
+      "scope": "PRIVATE",
+      "category": "WISDOM",
+      "topic": "WISDOM",
+      "subtopic": "",
+      "captured_at": "2026-12-18",
+      "lifecycle_state": "ACTIVE",
+      "provenance": {
+        "ingestion": "canonical-reconstruction",
+        "note": "published directly as a BRAIN projection in commit 10b317c13ae15c68aceaed7db1399a8ddfc8d969 ('File SN-5162 Repaired Is Not Closed Until the Proof Stands Where It Belongs (Wisdom Seat daily run, 2026-12-18)') with no runtime capture and no registry entry — a door write that skipped the same-push capture + registry obligation; capture and entry backfilled mechanically from the published projection by tools/check_door_obligation.py --fix on 2026-12-22 under the House-Fire Law door-obligation cure (Shawn, 2026-10-21); no runtime provenance invented"
+      },
+      "page_hash": "d370f97f143b617246dd676861a32ed42c64e9f558f98676067f24e447037ec8"
+    },
+    {
+      "smart_note_id": "SN-5163",
+      "intelligent_block_id": "IB-SMART-NOTE-20261218-sn5163-hold-the-link-back",
+      "title": "Hold the Link Back Until the Thing Behind It Is True",
+      "content_hash": "d4c38b7320a6a48cea75831bc27900c23ee2e9751b91b906317e828659a03e20",
+      "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/18/WISDOM/SN-5163/IB-SMART-NOTE-20261218-sn5163-hold-the-link-back.md",
+      "projection_status": "GITHUB_BRAIN_PUBLISHED",
+      "truth_state": "CANDIDATE",
+      "scope": "PRIVATE",
+      "category": "WISDOM",
+      "topic": "WISDOM",
+      "subtopic": "",
+      "captured_at": "2026-12-18",
+      "lifecycle_state": "ACTIVE",
+      "provenance": {
+        "ingestion": "canonical-reconstruction",
+        "note": "published directly as a BRAIN projection in commit 7f701655d590d5eab531d7ecee0594282fb3ea8d ('File SN-5163 Hold the Link Back Until the Thing Behind It Is True (Wisdom Seat daily run, 2026-12-18)') with no runtime capture and no registry entry — a door write that skipped the same-push capture + registry obligation; capture and entry backfilled mechanically from the published projection by tools/check_door_obligation.py --fix on 2026-12-22 under the House-Fire Law door-obligation cure (Shawn, 2026-10-21); no runtime provenance invented"
+      },
+      "page_hash": "f196cf308013ee88089b1248c78e2cd5e8130e592bafa660020eb8fa585560fd"
+    },
+    {
+      "smart_note_id": "SN-5164",
+      "intelligent_block_id": "IB-SMART-NOTE-20261218-sn5164-steps-in-order-every-field-named",
+      "title": "Steps in Order, Every Field With a Name, Nothing Cut",
+      "content_hash": "71ba7010595ec635de5d7c6ac39fd8aa781b4be8c0fe0a4bb52be40b54cb2404",
+      "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/18/WISDOM/SN-5164/IB-SMART-NOTE-20261218-sn5164-steps-in-order-every-field-named.md",
+      "projection_status": "GITHUB_BRAIN_PUBLISHED",
+      "truth_state": "CANDIDATE",
+      "scope": "PRIVATE",
+      "category": "WISDOM",
+      "topic": "WISDOM",
+      "subtopic": "",
+      "captured_at": "2026-12-18",
+      "lifecycle_state": "ACTIVE",
+      "provenance": {
+        "ingestion": "canonical-reconstruction",
+        "note": "published directly as a BRAIN projection in commit 4013942cdae7b6f524e8c9ba2d8ac565ac434c04 ('File SN-5164 Steps in Order, Every Field With a Name, Nothing Cut (Wisdom Seat daily run, 2026-12-18)') with no runtime capture and no registry entry — a door write that skipped the same-push capture + registry obligation; capture and entry backfilled mechanically from the published projection by tools/check_door_obligation.py --fix on 2026-12-22 under the House-Fire Law door-obligation cure (Shawn, 2026-10-21); no runtime provenance invented"
+      },
+      "page_hash": "ac80efd11f24fa672a97a29c03d191ece645efb3abbb30221770149296c04cfe"
+    },
+    {
+      "smart_note_id": "SN-5165",
+      "intelligent_block_id": "IB-SMART-NOTE-20261218-sn5165-the-stands",
+      "title": "The Stands",
+      "content_hash": "c68e2d0d0dfd1c4279cbc4bc80cdc0bbee7117f2a9140c13f5e9ee89f4fc02ed",
+      "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/18/WISDOM/SN-5165/IB-SMART-NOTE-20261218-sn5165-the-stands.md",
+      "projection_status": "GITHUB_BRAIN_PUBLISHED",
+      "truth_state": "CANDIDATE",
+      "scope": "PRIVATE",
+      "category": "WISDOM",
+      "topic": "WISDOM",
+      "subtopic": "",
+      "captured_at": "2026-12-19",
+      "lifecycle_state": "ACTIVE",
+      "provenance": {
+        "ingestion": "canonical-reconstruction",
+        "note": "published directly as a BRAIN projection in commit a114c4d1c1ee6652e8bcdc58f08e0a93b33e0fde ('SN-5165 The Stands — distilled 3 notes to one (machine)') with no runtime capture and no registry entry — a door write that skipped the same-push capture + registry obligation; capture and entry backfilled mechanically from the published projection by tools/check_door_obligation.py --fix on 2026-12-22 under the House-Fire Law door-obligation cure (Shawn, 2026-10-21); no runtime provenance invented"
+      },
+      "page_hash": "126d9ddcdd422f15862b7503d7e2248e1828bc56779da62b936ac99e2b7d7a77"
+    },
+    {
+      "smart_note_id": "SN-5166",
+      "intelligent_block_id": "IB-SMART-NOTE-20261218-sn5166-daily-intelligence-report-2026-12-18",
+      "title": "Daily Intelligence Report — 2026-12-18",
+      "content_hash": "d8c32e77a8b8dcddb2b763d8edf072e7c4c14b06fb9025478ee594f56fec94ce",
+      "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/18/REPORT/SN-5166/IB-SMART-NOTE-20261218-sn5166-daily-intelligence-report-2026-12-18.md",
+      "projection_status": "GITHUB_BRAIN_PUBLISHED",
+      "truth_state": "CANDIDATE",
+      "scope": "PRIVATE",
+      "category": "REPORT",
+      "topic": "REPORT",
+      "subtopic": "",
+      "captured_at": "2026-12-19",
+      "lifecycle_state": "ACTIVE",
+      "provenance": {
+        "ingestion": "canonical-reconstruction",
+        "note": "published directly as a BRAIN projection in commit 32e062205bec12e85cd5a8a7d4460703bbc7d5c1 ('SN-5166 Daily Intelligence Report 2026-12-18') with no runtime capture and no registry entry — a door write that skipped the same-push capture + registry obligation; capture and entry backfilled mechanically from the published projection by tools/check_door_obligation.py --fix on 2026-12-22 under the House-Fire Law door-obligation cure (Shawn, 2026-10-21); no runtime provenance invented"
+      },
+      "page_hash": "01a6c23b4929f74d49609f85ba8e7c0e8e6cadcfafbd18bb324b7b8dc6884493"
+    },
+    {
+      "smart_note_id": "SN-5169",
+      "intelligent_block_id": "IB-SMART-NOTE-20261219-sn5169-walk-it-yourself-before-you-say-it-works",
+      "title": "Walk It Yourself Before You Say It Works",
+      "content_hash": "837a2ecc4bbf9831fdaea518eb799e3ee18ca69cfe15171e4d4096d5ca942258",
+      "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/19/WISDOM/SN-5169/IB-SMART-NOTE-20261219-sn5169-walk-it-yourself-before-you-say-it-works.md",
+      "projection_status": "GITHUB_BRAIN_PUBLISHED",
+      "truth_state": "CANDIDATE",
+      "scope": "PRIVATE",
+      "category": "WISDOM",
+      "topic": "WISDOM",
+      "subtopic": "",
+      "captured_at": "2026-12-19",
+      "lifecycle_state": "ACTIVE",
+      "provenance": {
+        "ingestion": "canonical-reconstruction",
+        "note": "published directly as a BRAIN projection in commit ce84ce5f3c689afd16522b2032a5daf3e8fc3cc3 ('File SN-5169 Walk It Yourself Before You Say It Works (Wisdom Seat daily run, 2026-12-19)') with no runtime capture and no registry entry — a door write that skipped the same-push capture + registry obligation; capture and entry backfilled mechanically from the published projection by tools/check_door_obligation.py --fix on 2026-12-22 under the House-Fire Law door-obligation cure (Shawn, 2026-10-21); no runtime provenance invented"
+      },
+      "page_hash": "c5a18ac7009edde6502fc29a8ffe7d28732a071277779018b879ab2ea7b400dc"
+    },
+    {
+      "smart_note_id": "SN-5170",
+      "intelligent_block_id": "IB-SMART-NOTE-20261219-sn5170-permission-is-given-never-assumed",
+      "title": "Permission Is Given, Never Assumed",
+      "content_hash": "b043bc78dae7f5549b8f22bb852e08fdcb100969df20f9900715862a38c739d3",
+      "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/19/WISDOM/SN-5170/IB-SMART-NOTE-20261219-sn5170-permission-is-given-never-assumed.md",
+      "projection_status": "GITHUB_BRAIN_PUBLISHED",
+      "truth_state": "CANDIDATE",
+      "scope": "PRIVATE",
+      "category": "WISDOM",
+      "topic": "WISDOM",
+      "subtopic": "",
+      "captured_at": "2026-12-19",
+      "lifecycle_state": "ACTIVE",
+      "provenance": {
+        "ingestion": "canonical-reconstruction",
+        "note": "published directly as a BRAIN projection in commit 1e9dc6345740f65491ded7edfc29c88fc1770f97 ('File SN-5170 Permission Is Given, Never Assumed (Wisdom Seat daily run, 2026-12-19)') with no runtime capture and no registry entry — a door write that skipped the same-push capture + registry obligation; capture and entry backfilled mechanically from the published projection by tools/check_door_obligation.py --fix on 2026-12-22 under the House-Fire Law door-obligation cure (Shawn, 2026-10-21); no runtime provenance invented"
+      },
+      "page_hash": "56b2d4be2ac17f1073e9e35e49e2d1f954e81fcf0b046623ad6cffb67b17fbd3"
+    },
+    {
+      "smart_note_id": "SN-5171",
+      "intelligent_block_id": "IB-SMART-NOTE-20261219-sn5171-the-best-interface-hides-away",
+      "title": "The Best Interface Hides Away As You Use It",
+      "content_hash": "8eef819c4ddecef401545c0e58d16698a94d687b8228873cb0267f1265574a16",
+      "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/19/WISDOM/SN-5171/IB-SMART-NOTE-20261219-sn5171-the-best-interface-hides-away.md",
+      "projection_status": "GITHUB_BRAIN_PUBLISHED",
+      "truth_state": "CANDIDATE",
+      "scope": "PRIVATE",
+      "category": "WISDOM",
+      "topic": "WISDOM",
+      "subtopic": "",
+      "captured_at": "2026-12-19",
+      "lifecycle_state": "ACTIVE",
+      "provenance": {
+        "ingestion": "canonical-reconstruction",
+        "note": "published directly as a BRAIN projection in commit dfb68b953f718d35f0f921387f9859c25f10ada3 ('File SN-5171 The Best Interface Hides Away As You Use It (Wisdom Seat daily run, 2026-12-19)') with no runtime capture and no registry entry — a door write that skipped the same-push capture + registry obligation; capture and entry backfilled mechanically from the published projection by tools/check_door_obligation.py --fix on 2026-12-22 under the House-Fire Law door-obligation cure (Shawn, 2026-10-21); no runtime provenance invented"
+      },
+      "page_hash": "cc96cd8799b8c1ba55457ec3c70114dd7bf6c852353c18e441b9e46144be2887"
+    },
+    {
+      "smart_note_id": "SN-5173",
+      "intelligent_block_id": "IB-SMART-NOTE-20261219-sn5173-take-back-anything",
+      "title": "Take Back Anything",
+      "content_hash": "766091d90ba45c1e60ac4201bdcf0421f0680b810c0b6d02083e7b4570a00f8a",
+      "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/19/WISDOM/SN-5173/IB-SMART-NOTE-20261219-sn5173-take-back-anything.md",
+      "projection_status": "GITHUB_BRAIN_PUBLISHED",
+      "truth_state": "CANDIDATE",
+      "scope": "PRIVATE",
+      "category": "WISDOM",
+      "topic": "WISDOM",
+      "subtopic": "",
+      "captured_at": "2026-12-20",
+      "lifecycle_state": "ACTIVE",
+      "provenance": {
+        "ingestion": "canonical-reconstruction",
+        "note": "published directly as a BRAIN projection in commit e9692a54dbb2b4ab8f3a572141d62df9624a3ef2 ('SN-5173 Take Back Anything — distilled 6 notes to one (machine)') with no runtime capture and no registry entry — a door write that skipped the same-push capture + registry obligation; capture and entry backfilled mechanically from the published projection by tools/check_door_obligation.py --fix on 2026-12-22 under the House-Fire Law door-obligation cure (Shawn, 2026-10-21); no runtime provenance invented"
+      },
+      "page_hash": "9e2f74711d887ad1a3254df74132c0dac889f4c6e1fa4804272552a12f65c0fe"
+    },
+    {
+      "smart_note_id": "SN-5174",
+      "intelligent_block_id": "IB-SMART-NOTE-20261219-sn5174-daily-intelligence-report-2026-12-19",
+      "title": "Daily Intelligence Report — 2026-12-19",
+      "content_hash": "d510fbcd2e6b0a9b9f3d3f1009ff2495dfd303815154a1f67a07c56790c938cd",
+      "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/19/REPORT/SN-5174/IB-SMART-NOTE-20261219-sn5174-daily-intelligence-report-2026-12-19.md",
+      "projection_status": "GITHUB_BRAIN_PUBLISHED",
+      "truth_state": "CANDIDATE",
+      "scope": "PRIVATE",
+      "category": "REPORT",
+      "topic": "REPORT",
+      "subtopic": "",
+      "captured_at": "2026-12-20",
+      "lifecycle_state": "ACTIVE",
+      "provenance": {
+        "ingestion": "canonical-reconstruction",
+        "note": "published directly as a BRAIN projection in commit eeb2457026102cde8164c1a1b575e96422f36f1d ('SN-5174 Daily Intelligence Report 2026-12-19') with no runtime capture and no registry entry — a door write that skipped the same-push capture + registry obligation; capture and entry backfilled mechanically from the published projection by tools/check_door_obligation.py --fix on 2026-12-22 under the House-Fire Law door-obligation cure (Shawn, 2026-10-21); no runtime provenance invented"
+      },
+      "page_hash": "b6ce63b1384fc93b6c2aa4fa372433ffb69cfb17035d3e70d74f4fb9a70a9798"
+    },
+    {
+      "smart_note_id": "SN-5175",
+      "intelligent_block_id": "IB-SMART-NOTE-20261220-sn5175-take-responsibility-not-blame",
+      "title": "Take Responsibility, Not Blame",
+      "content_hash": "7cad531c69c6ed1dc1c44ef503c5108c53340109bac966b791f007fa371c01ad",
+      "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/20/WISDOM/SN-5175/IB-SMART-NOTE-20261220-sn5175-take-responsibility-not-blame.md",
+      "projection_status": "GITHUB_BRAIN_PUBLISHED",
+      "truth_state": "CANDIDATE",
+      "scope": "PRIVATE",
+      "category": "WISDOM",
+      "topic": "WISDOM",
+      "subtopic": "",
+      "captured_at": "2026-12-20",
+      "lifecycle_state": "ACTIVE",
+      "provenance": {
+        "ingestion": "canonical-reconstruction",
+        "note": "published directly as a BRAIN projection in commit 993936450d9d4e5b19fce2e8ebf9c9d8f062007c ('File SN-5175 Take Responsibility, Not Blame (Wisdom Seat daily run, 2026-12-20)') with no runtime capture and no registry entry — a door write that skipped the same-push capture + registry obligation; capture and entry backfilled mechanically from the published projection by tools/check_door_obligation.py --fix on 2026-12-22 under the House-Fire Law door-obligation cure (Shawn, 2026-10-21); no runtime provenance invented"
+      },
+      "page_hash": "9b36b93e606b6aa4f42f1a0e981e4fbaf0e22d6e891ccf22b0661fe6000764c8"
+    },
+    {
+      "smart_note_id": "SN-5176",
+      "intelligent_block_id": "IB-SMART-NOTE-20261220-sn5176-the-simple-road-is-often-the-right-road",
+      "title": "The Simple Road Is Often the Right Road",
+      "content_hash": "4247efe895b8ede0bc8378022321d3b89cfb594c35dd97e27aab555bc51c4958",
+      "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/20/WISDOM/SN-5176/IB-SMART-NOTE-20261220-sn5176-the-simple-road-is-often-the-right-road.md",
+      "projection_status": "GITHUB_BRAIN_PUBLISHED",
+      "truth_state": "CANDIDATE",
+      "scope": "PRIVATE",
+      "category": "WISDOM",
+      "topic": "WISDOM",
+      "subtopic": "",
+      "captured_at": "2026-12-20",
+      "lifecycle_state": "ACTIVE",
+      "provenance": {
+        "ingestion": "canonical-reconstruction",
+        "note": "published directly as a BRAIN projection in commit b0e107a69cef718db5d9ce5713871da213f91986 ('File SN-5176 The Simple Road Is Often the Right Road (Wisdom Seat daily run, 2026-12-20)') with no runtime capture and no registry entry — a door write that skipped the same-push capture + registry obligation; capture and entry backfilled mechanically from the published projection by tools/check_door_obligation.py --fix on 2026-12-22 under the House-Fire Law door-obligation cure (Shawn, 2026-10-21); no runtime provenance invented"
+      },
+      "page_hash": "2af48e944e351b9f9e80ef860a89ba9d5a4a0b404e711e8f958278e558eb66d1"
+    },
+    {
+      "smart_note_id": "SN-5177",
+      "intelligent_block_id": "IB-SMART-NOTE-20261220-sn5177-a-high-score-on-the-wrong-thing",
+      "title": "A High Score on the Wrong Thing Is Still the Wrong Thing",
+      "content_hash": "cca90e344c7d79f6129abe4410d8218d262b3c9a1635f7ce2134ab7e9167ed57",
+      "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/20/WISDOM/SN-5177/IB-SMART-NOTE-20261220-sn5177-a-high-score-on-the-wrong-thing.md",
+      "projection_status": "GITHUB_BRAIN_PUBLISHED",
+      "truth_state": "CANDIDATE",
+      "scope": "PRIVATE",
+      "category": "WISDOM",
+      "topic": "WISDOM",
+      "subtopic": "",
+      "captured_at": "2026-12-20",
+      "lifecycle_state": "ACTIVE",
+      "provenance": {
+        "ingestion": "canonical-reconstruction",
+        "note": "published directly as a BRAIN projection in commit dda54daf6216f1eb97c68ed58fdb8f9b54b4a8b2 ('File SN-5177 A High Score on the Wrong Thing Is Still the Wrong Thing (Wisdom Seat daily run, 2026-12-20)') with no runtime capture and no registry entry — a door write that skipped the same-push capture + registry obligation; capture and entry backfilled mechanically from the published projection by tools/check_door_obligation.py --fix on 2026-12-22 under the House-Fire Law door-obligation cure (Shawn, 2026-10-21); no runtime provenance invented"
+      },
+      "page_hash": "aeaa4f438aea15124a7f3b479f61ec6d99965cf4496d95141cde53f05df5119c"
+    },
+    {
+      "smart_note_id": "SN-5178",
+      "intelligent_block_id": "IB-SMART-NOTE-20261220-sn5178-anyone-can-copy-a-play",
+      "title": "Anyone Can Copy a Play. No One Can Copy the Position.",
+      "content_hash": "f7f22196541acac161b345b46f17c2b861dcbf54fbc70362f162b1da0b193655",
+      "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/20/WISDOM/SN-5178/IB-SMART-NOTE-20261220-sn5178-anyone-can-copy-a-play.md",
+      "projection_status": "GITHUB_BRAIN_PUBLISHED",
+      "truth_state": "CANDIDATE",
+      "scope": "PRIVATE",
+      "category": "WISDOM",
+      "topic": "WISDOM",
+      "subtopic": "",
+      "captured_at": "2026-12-20",
+      "lifecycle_state": "ACTIVE",
+      "provenance": {
+        "ingestion": "canonical-reconstruction",
+        "note": "published directly as a BRAIN projection in commit e0bb651a2cf8b9ed12b69c19547af0e147872750 ('File SN-5178 Anyone Can Copy a Play. No One Can Copy the Position. (The Naya Playbook, note of record, 2026-12-20)') with no runtime capture and no registry entry — a door write that skipped the same-push capture + registry obligation; capture and entry backfilled mechanically from the published projection by tools/check_door_obligation.py --fix on 2026-12-22 under the House-Fire Law door-obligation cure (Shawn, 2026-10-21); no runtime provenance invented"
+      },
+      "page_hash": "66d1b6782e24e27acc058323843140f2ba1bebe46a8f7c92157a930ba48a1605"
+    },
+    {
+      "smart_note_id": "SN-5179",
+      "intelligent_block_id": "IB-SMART-NOTE-20261220-sn5179-attention-is-life",
+      "title": "Attention Is Life",
+      "content_hash": "586bd33c93999f80562a842efc99d4e77789eae21f25766d58f71fc017f4994c",
+      "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/20/WISDOM/SN-5179/IB-SMART-NOTE-20261220-sn5179-attention-is-life.md",
+      "projection_status": "GITHUB_BRAIN_PUBLISHED",
+      "truth_state": "CANDIDATE",
+      "scope": "PRIVATE",
+      "category": "WISDOM",
+      "topic": "WISDOM",
+      "subtopic": "",
+      "captured_at": "2026-12-21",
+      "lifecycle_state": "ACTIVE",
+      "provenance": {
+        "ingestion": "canonical-reconstruction",
+        "note": "published directly as a BRAIN projection in commit 04504ca9a6bdcd8fee445622a1e6e03cd5f42be4 ('File SN-5179 Attention Is Life (Shawn's creed of attention, dictated 2026-12-20; filed at his word as a Smart Note, 2026-12-20)') with no runtime capture and no registry entry — a door write that skipped the same-push capture + registry obligation; capture and entry backfilled mechanically from the published projection by tools/check_door_obligation.py --fix on 2026-12-22 under the House-Fire Law door-obligation cure (Shawn, 2026-10-21); no runtime provenance invented"
+      },
+      "page_hash": "fbba6a723b752318dac47133763008636e6d2a216f1448c95bbac5895c1533e8"
+    },
+    {
+      "smart_note_id": "SN-5180",
+      "intelligent_block_id": "IB-SMART-NOTE-20261220-sn5180-before-you-report-any-number-on-any-piece-of-work",
+      "title": "Before You Report Any Number on Any Piece of Work",
+      "content_hash": "54a5e60ce3ee2ff42cb4ed999b47ae2f8380d9f924a7687e3e78d329831ecfbc",
+      "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/20/WISDOM/SN-5180/IB-SMART-NOTE-20261220-sn5180-before-you-report-any-number-on-any-piece-of-work.md",
+      "projection_status": "GITHUB_BRAIN_PUBLISHED",
+      "truth_state": "CANDIDATE",
+      "scope": "PRIVATE",
+      "category": "WISDOM",
+      "topic": "WISDOM",
+      "subtopic": "",
+      "captured_at": "2026-12-21",
+      "lifecycle_state": "ACTIVE",
+      "provenance": {
+        "ingestion": "canonical-reconstruction",
+        "note": "published directly as a BRAIN projection in commit a1067e68c0638e2a5b49fefcdc9380d1e9154fa7 ('SN-5180 Before You Report Any Number on Any Piece of Work — distilled 5 notes to one (machine)') with no runtime capture and no registry entry — a door write that skipped the same-push capture + registry obligation; capture and entry backfilled mechanically from the published projection by tools/check_door_obligation.py --fix on 2026-12-22 under the House-Fire Law door-obligation cure (Shawn, 2026-10-21); no runtime provenance invented"
+      },
+      "page_hash": "760a505fb22878f3271d844c921879303d94a15612d23ace2f5db45cb4140c75"
+    },
+    {
+      "smart_note_id": "SN-5181",
+      "intelligent_block_id": "IB-SMART-NOTE-20261220-sn5181-daily-intelligence-report-2026-12-20",
+      "title": "Daily Intelligence Report — 2026-12-20",
+      "content_hash": "356225981b31ada1119ec9509e2c0a4df8ed4fd413c123e4bf180afa3a058f84",
+      "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/20/REPORT/SN-5181/IB-SMART-NOTE-20261220-sn5181-daily-intelligence-report-2026-12-20.md",
+      "projection_status": "GITHUB_BRAIN_PUBLISHED",
+      "truth_state": "CANDIDATE",
+      "scope": "PRIVATE",
+      "category": "REPORT",
+      "topic": "REPORT",
+      "subtopic": "",
+      "captured_at": "2026-12-21",
+      "lifecycle_state": "ACTIVE",
+      "provenance": {
+        "ingestion": "canonical-reconstruction",
+        "note": "published directly as a BRAIN projection in commit 6be65afdaeefedc090860ddf2bf3ae3438d18f55 ('SN-5181 Daily Intelligence Report 2026-12-20') with no runtime capture and no registry entry — a door write that skipped the same-push capture + registry obligation; capture and entry backfilled mechanically from the published projection by tools/check_door_obligation.py --fix on 2026-12-22 under the House-Fire Law door-obligation cure (Shawn, 2026-10-21); no runtime provenance invented"
+      },
+      "page_hash": "a8d365b82d89fb07223bda003014b60fdb3ccd4f74f560f2f070a5f2752cc18e"
+    },
+    {
+      "smart_note_id": "SN-5182",
+      "intelligent_block_id": "IB-SMART-NOTE-20261221-sn5182-decide-recommend-and-stand-behind-it",
+      "title": "Decide, Recommend, and Stand Behind It",
+      "content_hash": "99e6edbdec33fbc5b7df472f524603bd7dfb675375d05d16a80b1f0b39b47220",
+      "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/21/WISDOM/SN-5182/IB-SMART-NOTE-20261221-sn5182-decide-recommend-and-stand-behind-it.md",
+      "projection_status": "GITHUB_BRAIN_PUBLISHED",
+      "truth_state": "CANDIDATE",
+      "scope": "PRIVATE",
+      "category": "WISDOM",
+      "topic": "WISDOM",
+      "subtopic": "",
+      "captured_at": "2026-12-21",
+      "lifecycle_state": "ACTIVE",
+      "provenance": {
+        "ingestion": "canonical-reconstruction",
+        "note": "published directly as a BRAIN projection in commit fd8a00318fa635419462dcfe006c3f790ecd68e6 ('File SN-5182 Decide, Recommend, and Stand Behind It (Wisdom Seat daily run, 2026-12-21)') with no runtime capture and no registry entry — a door write that skipped the same-push capture + registry obligation; capture and entry backfilled mechanically from the published projection by tools/check_door_obligation.py --fix on 2026-12-22 under the House-Fire Law door-obligation cure (Shawn, 2026-10-21); no runtime provenance invented"
+      },
+      "page_hash": "e0d0dfc54337cc4ca6916880b6e1f274ebf50f67e8cc4719a6ed28c1967419fe"
+    },
+    {
+      "smart_note_id": "SN-5183",
+      "intelligent_block_id": "IB-SMART-NOTE-20261221-sn5183-give-the-whole-picture",
+      "title": "Give the Whole Picture, Not Just the Pointer",
+      "content_hash": "9ad9a6be0e023f76672c9cb70e69091fdfa3223b02cdfb71a458925ec7b71fa0",
+      "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/21/WISDOM/SN-5183/IB-SMART-NOTE-20261221-sn5183-give-the-whole-picture.md",
+      "projection_status": "GITHUB_BRAIN_PUBLISHED",
+      "truth_state": "CANDIDATE",
+      "scope": "PRIVATE",
+      "category": "WISDOM",
+      "topic": "WISDOM",
+      "subtopic": "",
+      "captured_at": "2026-12-21",
+      "lifecycle_state": "ACTIVE",
+      "provenance": {
+        "ingestion": "canonical-reconstruction",
+        "note": "published directly as a BRAIN projection in commit a8e95219db81d093e5364bfd84c8176fa5cbbd26 ('File SN-5183 Give the Whole Picture, Not Just the Pointer (Wisdom Seat daily run, 2026-12-21)') with no runtime capture and no registry entry — a door write that skipped the same-push capture + registry obligation; capture and entry backfilled mechanically from the published projection by tools/check_door_obligation.py --fix on 2026-12-22 under the House-Fire Law door-obligation cure (Shawn, 2026-10-21); no runtime provenance invented"
+      },
+      "page_hash": "59dc0ab9885b46dfa73c9f2254099454e59aff358318945d816e533ee94dca89"
+    },
+    {
+      "smart_note_id": "SN-5184",
+      "intelligent_block_id": "IB-SMART-NOTE-20261221-sn5184-check-it-yourself-first",
+      "title": "Check It Yourself Before You Ask Anyone Else to Check It",
+      "content_hash": "d5a5e1e70b4e0e83462416d7cd63303c9e983fd0904de73c52a560d0659a1059",
+      "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/21/WISDOM/SN-5184/IB-SMART-NOTE-20261221-sn5184-check-it-yourself-first.md",
+      "projection_status": "GITHUB_BRAIN_PUBLISHED",
+      "truth_state": "CANDIDATE",
+      "scope": "PRIVATE",
+      "category": "WISDOM",
+      "topic": "WISDOM",
+      "subtopic": "",
+      "captured_at": "2026-12-21",
+      "lifecycle_state": "ACTIVE",
+      "provenance": {
+        "ingestion": "canonical-reconstruction",
+        "note": "published directly as a BRAIN projection in commit 2390eb5b97850d36a74f3a3388a517be1465a14d ('File SN-5184 Check It Yourself Before You Ask Anyone Else to Check It (Wisdom Seat daily run, 2026-12-21)') with no runtime capture and no registry entry — a door write that skipped the same-push capture + registry obligation; capture and entry backfilled mechanically from the published projection by tools/check_door_obligation.py --fix on 2026-12-22 under the House-Fire Law door-obligation cure (Shawn, 2026-10-21); no runtime provenance invented"
+      },
+      "page_hash": "eb655dd89d8ecc067d83851b7f14ee727753ba8ddf619b3272a20ed7b67d7460"
+    },
+    {
+      "smart_note_id": "SN-5185",
+      "intelligent_block_id": "IB-SMART-NOTE-20261221-sn5185-whenever-you-hand-anything-to-another-person",
+      "title": "Whenever You Hand Anything to Another Person",
+      "content_hash": "27b5c2a5fa80bd80577cce5da49844949bcce09e8b52e2c5e4d32364c7a714de",
+      "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/21/WISDOM/SN-5185/IB-SMART-NOTE-20261221-sn5185-whenever-you-hand-anything-to-another-person.md",
+      "projection_status": "GITHUB_BRAIN_PUBLISHED",
+      "truth_state": "CANDIDATE",
+      "scope": "PRIVATE",
+      "category": "WISDOM",
+      "topic": "WISDOM",
+      "subtopic": "",
+      "captured_at": "2026-12-22",
+      "lifecycle_state": "ACTIVE",
+      "provenance": {
+        "ingestion": "canonical-reconstruction",
+        "note": "published directly as a BRAIN projection in commit b3547c9f57f25e7c3525cb6b2515224dfbb691fc ('SN-5185 Whenever You Hand Anything to Another Person — distilled 3 notes to one (machine)') with no runtime capture and no registry entry — a door write that skipped the same-push capture + registry obligation; capture and entry backfilled mechanically from the published projection by tools/check_door_obligation.py --fix on 2026-12-22 under the House-Fire Law door-obligation cure (Shawn, 2026-10-21); no runtime provenance invented"
+      },
+      "page_hash": "7a061d03cda75a3f346f51d053f3ff306e46d7bea1da4f08940eab74bfc83555"
+    },
+    {
+      "smart_note_id": "SN-5186",
+      "intelligent_block_id": "IB-SMART-NOTE-20261221-sn5186-daily-intelligence-report-2026-12-21",
+      "title": "Daily Intelligence Report — 2026-12-21",
+      "content_hash": "92547f2fd92a5b63db7470b746970f9e3b42d1166214e3e80ceb1c51cc332059",
+      "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/21/REPORT/SN-5186/IB-SMART-NOTE-20261221-sn5186-daily-intelligence-report-2026-12-21.md",
+      "projection_status": "GITHUB_BRAIN_PUBLISHED",
+      "truth_state": "CANDIDATE",
+      "scope": "PRIVATE",
+      "category": "REPORT",
+      "topic": "REPORT",
+      "subtopic": "",
+      "captured_at": "2026-12-22",
+      "lifecycle_state": "ACTIVE",
+      "provenance": {
+        "ingestion": "canonical-reconstruction",
+        "note": "published directly as a BRAIN projection in commit 86a328c6a6c3c6e7bc01731e6cbc9f615d2e3265 ('SN-5186 Daily Intelligence Report 2026-12-21') with no runtime capture and no registry entry — a door write that skipped the same-push capture + registry obligation; capture and entry backfilled mechanically from the published projection by tools/check_door_obligation.py --fix on 2026-12-22 under the House-Fire Law door-obligation cure (Shawn, 2026-10-21); no runtime provenance invented"
+      },
+      "page_hash": "0368bdc8d6bf76ee2eb7a770929decb49cab3bc36c1524eb172c4b08161f677c"
+    },
+    {
+      "smart_note_id": "SN-5187",
+      "intelligent_block_id": "IB-SMART-NOTE-20261222-sn5187-spectacle-is-not-a-substitute",
+      "title": "Spectacle Is Not a Substitute for a Working Door",
+      "content_hash": "6b84d9183c88b255c6343060733fc2e2352a3b4ec7f7fe879aca5a6e3d45b6a2",
+      "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/22/WISDOM/SN-5187/IB-SMART-NOTE-20261222-sn5187-spectacle-is-not-a-substitute.md",
+      "projection_status": "GITHUB_BRAIN_PUBLISHED",
+      "truth_state": "CANDIDATE",
+      "scope": "PRIVATE",
+      "category": "WISDOM",
+      "topic": "WISDOM",
+      "subtopic": "",
+      "captured_at": "2026-12-22",
+      "lifecycle_state": "ACTIVE",
+      "provenance": {
+        "ingestion": "canonical-reconstruction",
+        "note": "published directly as a BRAIN projection in commit 227a5c0507f2bef928a3399abd31e7f90214b0ea ('File SN-5187 Spectacle Is Not a Substitute for a Working Door (Wisdom Seat daily run, 2026-12-22)') with no runtime capture and no registry entry — a door write that skipped the same-push capture + registry obligation; capture and entry backfilled mechanically from the published projection by tools/check_door_obligation.py --fix on 2026-12-22 under the House-Fire Law door-obligation cure (Shawn, 2026-10-21); no runtime provenance invented"
+      },
+      "page_hash": "5d9bda40c790d9a521235665672da2a18b670f66236ec8b35dde738b29904694"
+    },
+    {
+      "smart_note_id": "SN-5188",
+      "intelligent_block_id": "IB-SMART-NOTE-20261222-sn5188-tension-must-pay-off",
+      "title": "Tension Holds Attention Only When It Pays Off",
+      "content_hash": "7f5ca81d3f09042a594545ab55302b295392d2c06f4eaf519134eb58df8a8133",
+      "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/22/WISDOM/SN-5188/IB-SMART-NOTE-20261222-sn5188-tension-must-pay-off.md",
+      "projection_status": "GITHUB_BRAIN_PUBLISHED",
+      "truth_state": "CANDIDATE",
+      "scope": "PRIVATE",
+      "category": "WISDOM",
+      "topic": "WISDOM",
+      "subtopic": "",
+      "captured_at": "2026-12-22",
+      "lifecycle_state": "ACTIVE",
+      "provenance": {
+        "ingestion": "canonical-reconstruction",
+        "note": "published directly as a BRAIN projection in commit 11885dbc4a7abf150cb0e09de0641d96bd534f0b ('File SN-5188 Tension Holds Attention Only When It Pays Off (Wisdom Seat daily run, 2026-12-22)') with no runtime capture and no registry entry — a door write that skipped the same-push capture + registry obligation; capture and entry backfilled mechanically from the published projection by tools/check_door_obligation.py --fix on 2026-12-22 under the House-Fire Law door-obligation cure (Shawn, 2026-10-21); no runtime provenance invented"
+      },
+      "page_hash": "2555942e282f4b197bb6e4fd58abc1ded8b642e583f78358b5eb3c852f9de5dc"
+    },
+    {
+      "smart_note_id": "SN-5189",
+      "intelligent_block_id": "IB-SMART-NOTE-20261222-sn5189-one-symbol-one-promise",
+      "title": "One Symbol Keeps One Promise",
+      "content_hash": "4e4297737cdc96a65ef3dd50913c4ca79d7ff84e3ba84a3a8247732d6321fe40",
+      "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/22/WISDOM/SN-5189/IB-SMART-NOTE-20261222-sn5189-one-symbol-one-promise.md",
+      "projection_status": "GITHUB_BRAIN_PUBLISHED",
+      "truth_state": "CANDIDATE",
+      "scope": "PRIVATE",
+      "category": "WISDOM",
+      "topic": "WISDOM",
+      "subtopic": "",
+      "captured_at": "2026-12-22",
+      "lifecycle_state": "ACTIVE",
+      "provenance": {
+        "ingestion": "canonical-reconstruction",
+        "note": "published directly as a BRAIN projection in commit 0a324c185cfa584dd5c55ef89dcb3dfb3a6cd85e ('File SN-5189 One Symbol Keeps One Promise (Wisdom Seat daily run, 2026-12-22)') with no runtime capture and no registry entry — a door write that skipped the same-push capture + registry obligation; capture and entry backfilled mechanically from the published projection by tools/check_door_obligation.py --fix on 2026-12-22 under the House-Fire Law door-obligation cure (Shawn, 2026-10-21); no runtime provenance invented"
+      },
+      "page_hash": "8afb03964f0ef83aa41517ca758e8f7a310f235da78dfa9373357c4ba1156739"
     }
   ],
   "sequence_policy": {
@@ -84870,5 +85770,5 @@
     "counter_role": "advisory",
     "allocation_authority": "tools/smart_note_v2.py:_allocate_from_registry via tools/sn_claims.py (claim-before-author, anchored on the sn-claims branch); next_sequence is display-only and must never be read as the next number"
   },
-  "corpus_manifest_hash": "a17691da40f588619b3991e85bfa75f806284e07eeae3590fe154e1e9e684fc3"
+  "corpus_manifest_hash": "f6817e6cb90ac85a6fd751368da2f0ad333b8b939059e43683410ae58a103310"
 }

@@ -1,0 +1,35 @@
+{
+ "smart_note_id": "SN-5169",
+ "intelligence": {
+  "title": "Walk It Yourself Before You Say It Works",
+  "intelligent_block_id": "IB-SMART-NOTE-20261219-sn5169-walk-it-yourself-before-you-say-it-works",
+  "smart_note_id": "SN-5169",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/19/WISDOM/SN-5169/IB-SMART-NOTE-20261219-sn5169-walk-it-yourself-before-you-say-it-works.md",
+  "ingest": "canonical-reconstruction",
+  "ingest_note": "Backfilled intake record. Published as Markdown projection without preserved runtime capture; the door write landed the page with no capture and no registry entry, skipping the door's same-push obligation. Capture generated mechanically from the published page only by tools/check_door_obligation.py --fix on 2026-12-22. No runtime provenance invented.",
+  "ingested_at": "2026-12-22",
+  "essence": "Secondhand proof breaks exactly where the user actually lives, because the test that passed was run somewhere else, at some other size, by someone else. The only honest test is your own walk through the real thing, from the real starting point, the way a stranger would meet it. If you have not walked it yourself, the true report is not that it works, but that you have not yet checked.",
+  "human_view": "",
+  "simple_view": "Imagine you tell your friend the bridge over the creek is safe because your brother said he crossed it last summer. But you never walked it yourself, and this spring the rain washed out a board in the middle. Your friend trusts your words, steps out, and finds the hole with their foot. You did not lie on purpose. You just passed along a crossing you never made. Before you tell anyone the bridge is safe, walk it yourself, all the way across, and look at every board with your own eyes. Then your words are worth trusting.",
+  "grandma_view": "In my day, dear, nobody praised a cake they had not tasted. A recipe could look perfect on paper and still come out of the oven flat, because paper never met the heat. The cook who serves guests tastes the dish first, always, even when she has made it a hundred times, because this batch, in this oven, on this day is the one being served. It is the same with any work you hand to people. Reports from others are ingredients. Your own taste is the proof. Never serve what you have not tasted, and never call a thing good on somebody else's tongue.",
+  "naya_view": "",
+  "ai_view": "",
+  "machine_view": {
+   "sn": "SN-5169",
+   "title": "Walk It Yourself Before You Say It Works",
+   "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/19/WISDOM/SN-5169/IB-SMART-NOTE-20261219-sn5169-walk-it-yourself-before-you-say-it-works.md",
+   "truth_state": "CANDIDATE",
+   "lifecycle_state": "ACTIVE",
+   "machine_section": ""
+  },
+  "views_note": "Views derived 2026-12-22 from this note's published projection page sections at backfill time; derivation happened from the published page only — this capture remains a canonical reconstruction. The published page carries no WHAT-IT-ALL-MEANS section (six-note format); ai_view is left empty rather than synthesized."
+ },
+ "source": {
+  "ingestion": "canonical-reconstruction",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/19/WISDOM/SN-5169/IB-SMART-NOTE-20261219-sn5169-walk-it-yourself-before-you-say-it-works.md",
+  "provenance_note": "backfilled from published projection by the door-obligation fixer (House-Fire Law cure, 2026-10-21); no runtime provenance invented",
+  "publishing_commit": "ce84ce5f3c689afd16522b2032a5daf3e8fc3cc3"
+ },
+ "schema": "naya.smart-note-capture.v2",
+ "lifecycle_state": "ACTIVE"
+}

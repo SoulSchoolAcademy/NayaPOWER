@@ -1,0 +1,35 @@
+{
+ "smart_note_id": "SN-5165",
+ "intelligence": {
+  "title": "The Stands",
+  "intelligent_block_id": "IB-SMART-NOTE-20261218-sn5165-the-stands",
+  "smart_note_id": "SN-5165",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/18/WISDOM/SN-5165/IB-SMART-NOTE-20261218-sn5165-the-stands.md",
+  "ingest": "canonical-reconstruction",
+  "ingest_note": "Backfilled intake record. Published as Markdown projection without preserved runtime capture; the door write landed the page with no capture and no registry entry, skipping the door's same-push obligation. Capture generated mechanically from the published page only by tools/check_door_obligation.py --fix on 2026-12-22. No runtime provenance invented.",
+  "ingested_at": "2026-12-22",
+  "essence": "",
+  "human_view": "Fixing a thing and closing a thing are two different acts, and the second one is the one most people skip. A job is closed only when the proof of the fix is posted where the job lives, so anyone who arrives later can see what was done and who confirmed it. Until that proof stands in its place, the work is still open, no matter how finished it feels to the person who did it.",
+  "simple_view": "Imagine you fixed your friend's broken bike in your garage, and it rides perfectly now. But you never told your friend, and the note on the fridge still says the bike is broken. Your friend keeps walking everywhere, and another friend starts taking the bike apart again to fix what is already fixed. The repair was real, but it did nobody any good, because the news of the repair never reached the place where people look. Finishing a job means two things: do the work, and put the proof where everyone can find it. The second part is not extra. It is half the job.",
+  "grandma_view": "When I teach a recipe, I write the steps in the order your hands will do them, and I name every bowl and every pan, because I know what happens otherwise. A step out of order means the sauce is started before the pot exists. A tool with no name means a young cook stands in the kitchen guessing while the butter burns. And I never leave out an ingredient to make the recipe look shorter, dear. Shorter is not kinder when the cake fails. A path that respects people gives the true order, a name for everything, and the whole of what is needed.",
+  "naya_view": "This teaching stands beside the Proof law and gives it an address. Proof before the claim is the rule; this note adds that the proof must stand in the record of the claim itself, not in a side conversation, a private log, or the maker's memory. It connects to the Ladder Mirror, because leaving a job unclosed while calling it done is a pattern that bills other people for your unfinished half. It also connects to Only Post What Is Real from the other side: just as filler must stay out of the feed, real proof must go into the record, each thing in the place where it makes sense.",
+  "ai_view": "",
+  "machine_view": {
+   "sn": "SN-5165",
+   "title": "The Stands",
+   "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/18/WISDOM/SN-5165/IB-SMART-NOTE-20261218-sn5165-the-stands.md",
+   "truth_state": "CANDIDATE",
+   "lifecycle_state": "ACTIVE",
+   "machine_section": ""
+  },
+  "views_note": "Views derived 2026-12-22 from this note's published projection page sections at backfill time; derivation happened from the published page only — this capture remains a canonical reconstruction. The published page carries no WHAT-IT-ALL-MEANS section (six-note format); ai_view is left empty rather than synthesized."
+ },
+ "source": {
+  "ingestion": "canonical-reconstruction",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/18/WISDOM/SN-5165/IB-SMART-NOTE-20261218-sn5165-the-stands.md",
+  "provenance_note": "backfilled from published projection by the door-obligation fixer (House-Fire Law cure, 2026-10-21); no runtime provenance invented",
+  "publishing_commit": "a114c4d1c1ee6652e8bcdc58f08e0a93b33e0fde"
+ },
+ "schema": "naya.smart-note-capture.v2",
+ "lifecycle_state": "ACTIVE"
+}

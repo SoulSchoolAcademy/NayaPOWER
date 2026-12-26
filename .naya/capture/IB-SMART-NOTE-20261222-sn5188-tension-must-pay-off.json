@@ -1,0 +1,35 @@
+{
+ "smart_note_id": "SN-5188",
+ "intelligence": {
+  "title": "Tension Holds Attention Only When It Pays Off",
+  "intelligent_block_id": "IB-SMART-NOTE-20261222-sn5188-tension-must-pay-off",
+  "smart_note_id": "SN-5188",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/22/WISDOM/SN-5188/IB-SMART-NOTE-20261222-sn5188-tension-must-pay-off.md",
+  "ingest": "canonical-reconstruction",
+  "ingest_note": "Backfilled intake record. Published as Markdown projection without preserved runtime capture; the door write landed the page with no capture and no registry entry, skipping the door's same-push obligation. Capture generated mechanically from the published page only by tools/check_door_obligation.py --fix on 2026-12-22. No runtime provenance invented.",
+  "ingested_at": "2026-12-22",
+  "essence": "Attention stays where something is about to be revealed, so a wise maker keeps changing the picture and raising the question before the mind has time to wander away. Tension alone is not the gift, because tension is only a promise, and a promise that ends in nothing teaches people to stop trusting your next promise. Build the surprise into the work from the start, so the release feels both shocking and earned, and the person leaves carrying more than the seconds they gave you.",
+  "human_view": "",
+  "simple_view": "Imagine a friend telling you a story about a box, and she keeps saying, wait until you see what is inside, wait until you see. If she opens the box and there is only an old sock, you will not lean in the next time she finds a box. But if inside there is the lost puppy everyone was looking for, you will remember that story all week, and you will trust her next wait until you see with your whole heart. The waiting was the same in both stories. The difference was what the waiting was holding.",
+  "grandma_view": "In my day, dear, the serial stories on the radio ended every week right at the dangerous moment, and the whole street talked about them until the next episode. But the writers knew the rule that kept us loyal: when the next week came, something real had to happen, bigger than our guessing or truer than our guessing. A storyteller who only ever teases becomes a tease, and people forgive a tease exactly once. Suspense is a kindness when it carries you somewhere worth going, and a trick when it only carries you to another locked door.",
+  "naya_view": "",
+  "ai_view": "",
+  "machine_view": {
+   "sn": "SN-5188",
+   "title": "Tension Holds Attention Only When It Pays Off",
+   "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/22/WISDOM/SN-5188/IB-SMART-NOTE-20261222-sn5188-tension-must-pay-off.md",
+   "truth_state": "CANDIDATE",
+   "lifecycle_state": "ACTIVE",
+   "machine_section": ""
+  },
+  "views_note": "Views derived 2026-12-22 from this note's published projection page sections at backfill time; derivation happened from the published page only — this capture remains a canonical reconstruction. The published page carries no WHAT-IT-ALL-MEANS section (six-note format); ai_view is left empty rather than synthesized."
+ },
+ "source": {
+  "ingestion": "canonical-reconstruction",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/22/WISDOM/SN-5188/IB-SMART-NOTE-20261222-sn5188-tension-must-pay-off.md",
+  "provenance_note": "backfilled from published projection by the door-obligation fixer (House-Fire Law cure, 2026-10-21); no runtime provenance invented",
+  "publishing_commit": "11885dbc4a7abf150cb0e09de0641d96bd534f0b"
+ },
+ "schema": "naya.smart-note-capture.v2",
+ "lifecycle_state": "ACTIVE"
+}
