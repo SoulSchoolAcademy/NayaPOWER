@@ -17837,7 +17837,7 @@ window.NayaRooms=window.NayaRooms||{};window.NayaRooms.settings=SettingsRoom;
       while (rest.length > max) {
         let cut = rest.lastIndexOf('. ', max);
         if (cut < max * 0.4) cut = rest.lastIndexOf(' ', max);
-        if (cut <= 0) cut = max;
+        if (cut <= 0) cut = max - 1; // hard cut: slice(0, cut + 1) stays within max
         out.push(rest.slice(0, cut + 1).trim());
         rest = rest.slice(cut + 1).trim();
       }
@@ -17976,7 +17976,9 @@ window.NayaRooms=window.NayaRooms||{};window.NayaRooms.settings=SettingsRoom;
      */
     async _awaitStream(text, cacheId, cacheUrl, session) {
       const STREAMED = '__streamed';
-      const failToBake = () => this._awaitSynthesis(text, cacheId, cacheUrl, session);
+      const failToBake = () => this._sessionLive(session)
+        ? this._awaitSynthesis(text, cacheId, cacheUrl, session)
+        : null; // stop() already superseded this session — never resurrect it
       let view;
       try {
         const resp = await fetch('https://naya-voice.nayapower.workers.dev/stream', {
@@ -18131,7 +18133,7 @@ window.NayaRooms=window.NayaRooms||{};window.NayaRooms.settings=SettingsRoom;
      */
     _voiceNotReady(options) {
       this._updateButtonStates(options && options.button, false);
-      if (options && options.onEnd) options.onEnd();
+      // onEnd is NOT fired here: _finishSession owns it, exactly once per play().
       if (typeof toast === 'function') toast('VOICE NOT READY', "Naya's natural voice for this note is still baking — her voice is being made, never a robot's.", '#8e24aa');
     },
 
