@@ -83,6 +83,21 @@ DEAD_WORDS = re.compile(
 BOARD_RE = re.compile(r"#(\d{3,5})")
 BOOT_FILES = ("READ-ME-FIRST.md", "THE-CODE-SHE-LIVES-BY.md",
               "THE-14-QUESTIONS.md", "CURRENT-MISSION-STATE.md")
+# PRINTED_LIVE_RES: a machine tongue presenting a printed board number as
+# the live board/venue. Machine tongues must indirect exactly like the
+# human tongues (resolve via the mission-state snapshot) — a printed
+# number rots at the next board rotation even when correct today
+# (distill-daily 2026-12-23/24: #3066 printed as live in both machine
+# tongues while this gate, scanning only *.md, PASSed).
+# Neither pattern may cross a sentence/clause boundary: "...names the
+# live board; read-only in Phase A; #1354 is archive-only" names an
+# archive, not a printed live pointer (false positive caught 2026-12-24
+# on the fixed tongue itself).
+PRINTED_LIVE_RES = (
+    re.compile(r"live\s+(?:coordination\s+)?(?:board|venue)[^#;.]{0,40}"
+               r"#(\d{3,5})", re.I),
+    re.compile(r"#(\d{3,5})[^.;]{0,30}\blive\s+(?:board|venue)\b", re.I),
+)
 
 
 def find_repo_root(start):
@@ -236,6 +251,73 @@ def check_line(line, dead_boards):
     return hits
 
 
+def check_machine_data(data, dead_boards, live_board):
+    """Violations in a parsed machine tongue (pure — scanner + self-test).
+
+    Machine tongues are single-line JSON: a line-wise scan would let one
+    'archived' anywhere on the line mask a dead board printed as live
+    elsewhere on it (exactly how #3066 survived). Check per string value
+    with the number-scoped check_line, and enforce indirection: no
+    printed live-board number at all — resolve via the snapshot."""
+    hits = []
+
+    def walk(node, key_path):
+        if isinstance(node, dict):
+            for k, v in node.items():
+                walk(v, f"{key_path}.{k}" if key_path else k)
+        elif isinstance(node, list):
+            for i, v in enumerate(node):
+                walk(v, f"{key_path}[{i}]")
+        elif isinstance(node, str):
+            for hit in check_line(node, dead_boards):
+                hits.append(f"{key_path}: {hit}")
+            for rx in PRINTED_LIVE_RES:
+                for m in rx.finditer(node):
+                    num = m.group(1)
+                    note = ("" if not live_board or num == live_board else
+                            f" (snapshot live board is #{live_board})")
+                    hits.append(
+                        f"{key_path}: printed live-board pointer #{num}"
+                        f"{note} — indirect via the mission-state "
+                        f"snapshot: {node.strip()[:100]}")
+        elif isinstance(node, (int, float)) and not isinstance(node, bool):
+            leaf = key_path.rsplit(".", 1)[-1]
+            if "board" in leaf and 100 <= node <= 99999:
+                hits.append(
+                    f"{key_path}: printed live-board number {int(node)} "
+                    f"— delete the field and indirect via the "
+                    f"mission-state snapshot")
+
+    walk(data, "")
+    return hits
+
+
+# Machine-tongue regression seeds (distill-daily 2026-12-24): the exact
+# shapes that printed retired #3066 as live while the *.md-only gate
+# PASSed. The 'archived' in the same string must not mask #3066.
+MACHINE_SEED = {"mission": {"live_board_issue": 3066,
+                            "board_ratified": "live venue #3066; successor "
+                                              "to #2793 (archived "
+                                              "2026-10-25)"},
+                "phase_a_steps": ["7. Learn the coordination board: issue "
+                                  "#3066 (live venue; snapshot wins if it "
+                                  "names a different board); #1354 is "
+                                  "archive-only"]}
+MACHINE_FIXED = {"mission": {"board_resolution": "live venue: resolve "
+                                                 "via the mission-state "
+                                                 "snapshot — read the "
+                                                 "snapshot first; board "
+                                                 "numbers rotate, no "
+                                                 "printed number is "
+                                                 "canonical"},
+                 "phase_a_steps": ["7. Learn the coordination board: the "
+                                   "live coordination board, resolved via "
+                                   "the mission-state snapshot — the "
+                                   "snapshot names the live board; "
+                                   "read-only in Phase A; #1354 is "
+                                   "archive-only"]}
+
+
 def self_test():
     """Pin the regression seeds: both adversarial phrasings must be
     flagged, both fixed phrasings must pass, the dead-word allowance
@@ -254,6 +336,13 @@ def self_test():
     if check_line(ALLOWED_CONTROL_BACKWARD, dead):
         failures.append("backward allowance control WRONGLY FLAGGED: "
                         + ALLOWED_CONTROL_BACKWARD[:80])
+    if not check_machine_data(MACHINE_SEED, dead, None):
+        failures.append("machine-tongue seed NOT FLAGGED: printed #3066 "
+                        "as live board/venue")
+    if check_machine_data(MACHINE_FIXED, dead, None):
+        failures.append("machine-tongue fixed form WRONGLY FLAGGED: "
+                        + "; ".join(check_machine_data(MACHINE_FIXED,
+                                                       dead, None))[:120])
     for f in failures:
         print(f"SELF-TEST FAIL: {f}")
     if failures:
@@ -262,7 +351,8 @@ def self_test():
         return 1
     print(f"SELF-TEST PASS: {len(REGRESSION_SEEDS)} seeds flagged, "
           f"{len(FIXED_LINES)} fixed lines clean, "
-          f"allowance controls clean (forward + backward).")
+          f"allowance controls clean (forward + backward), "
+          f"machine-tongue seed flagged, fixed form clean.")
     return 0
 
 
@@ -276,6 +366,15 @@ def check_file(path, dead_boards):
         for hit in check_line(line, dead_boards):
             violations.append(f"{path}:{i}: {hit}")
     return violations
+
+
+def check_machine_json(path, dead_boards, live_board):
+    try:
+        data = json.load(open(path, errors="replace"))
+    except (OSError, ValueError) as e:
+        return [f"{path}: unreadable machine tongue ({e})"]
+    return [f"{path}:{hit}"
+            for hit in check_machine_data(data, dead_boards, live_board)]
 
 
 def main():
@@ -308,6 +407,10 @@ def main():
                     scanned += 1
                     violations += check_file(os.path.join(dirpath, f),
                                              dead_boards)
+                elif f.endswith(".machine.json") and "ACTIVATION" in dirpath:
+                    scanned += 1
+                    violations += check_machine_json(
+                        os.path.join(dirpath, f), dead_boards, live_board)
     for v in violations:
         print(f"FAIL: {v}")
     if violations:
