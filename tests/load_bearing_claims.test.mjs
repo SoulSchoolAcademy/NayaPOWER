@@ -273,6 +273,30 @@ test("CLAIM 2 -- every runtime site hardcoding independent_verification has a re
       `${site} must record WHY it is safe or what is wrong with it`
     );
   }
+
+  // Reverse direction (CLAIM 4's law applied to site verdicts): a CV verdict is
+  // a claim that the literal is PRESENT and lying. If the literal is gone --
+  // repaired to a computed form -- the verdict must say REVIEWED_OK, or the
+  // record keeps condemning code that no longer lies (CV-04/CV-05 sat as
+  // "LIES" after both were computed). A stale false verdict behind a green
+  // build is citogenesis with a gate's blessing.
+  for (const [site, verdict] of sites) {
+    if (verdict.verdict !== "REVIEWED_OK") {
+      assert.ok(
+        offenders.has(site),
+        `${site} carries verdict ${verdict.verdict} but no longer contains an ` +
+        `independent_verification literal -- update the verdict to REVIEWED_OK ` +
+        `with the computed form, or restore the defect record honestly`
+      );
+    }
+    if (!offenders.has(site)) {
+      assert.doesNotMatch(
+        String(verdict.reason),
+        /\bLIES\b/,
+        `${site} has no literal left, so its reason must not still claim it LIES`
+      );
+    }
+  }
 });
 
 test("CLAIM 2 -- REVIEWED_OK literals cannot be moved above their guards", () => {
