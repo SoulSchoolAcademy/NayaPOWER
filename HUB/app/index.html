@@ -49991,17 +49991,11 @@ function compute(alias, attempt){
        failing stands the whole read down; the base is never guessed
        and the member seat never invented. */
     seat('points_balance', restRpc('naya_points_balance_by_alias', { p_alias: alias })),
-    seat('citizen_tier', restRpc('citizen_tier', { p_alias: alias })),
-    /* LEDGER WRITE SEAM 2026-12-27 (the points line): the paid-
-       activity read — the base seat below is the ARRIVAL base (the
-       balance minus the activity already paid into the ledger), so
-       a paid act is counted once. Score-bearing, like its two
-       siblings: failing stands the whole read down. */
-    seat('points_activity_paid', restRpc('naya_points_activity_paid_by_alias', { p_alias: alias }))
+    seat('citizen_tier', restRpc('citizen_tier', { p_alias: alias }))
   ]).then(function(rs){
     running = false;
     if (seatedAlias() !== alias) return; /* the citizen changed mid-read */
-    if (!rs[0] || !rs[1] || !rs[2] || !rs[6] || rs[10] == null || rs[11] == null || rs[12] == null){
+    if (!rs[0] || !rs[1] || !rs[2] || !rs[6] || rs[10] == null || rs[11] == null){
       /* a score-bearing seat failed — stand down, nothing fabricated */
       window.__hubPointsSpineReport = { alias: alias, error: 'score-bearing seat down', seatsDown: seatsDown, at: new Date().toISOString(), source: 'NAYA_POINTS-spine' };
       doneFor = alias;
@@ -50021,7 +50015,7 @@ function compute(alias, attempt){
     var counts = { posts: kinds.wall, notes: kinds.note, saves: kinds.save, invs: (rs[1] || []).length,
       joins: (rs[2] || []).reduce(function(x, s){ return x + Number(s.joins || 0); }, 0),
       clicks: (rs[2] || []).reduce(function(x, s){ return x + Number(s.clicks || 0); }, 0),
-      member: (rs[11] && rs[11] !== 'free') ? 1 : 0, sales: 0, base: (Number(rs[10]) || 0) - (Number(rs[12]) || 0), likes: levCount('like'), comments: kinds.comment + levCount('comment'),
+      member: (rs[11] && rs[11] !== 'free') ? 1 : 0, sales: 0, base: Number(rs[10]) || 0, likes: levCount('like'), comments: kinds.comment + levCount('comment'),
       shares: levCount('share'), extShares: 0,
       lists: (rs[3] || []).length, items: (rs[4] || []).length, scheduled: (rs[5] || []).length };
     var total = score(counts);
