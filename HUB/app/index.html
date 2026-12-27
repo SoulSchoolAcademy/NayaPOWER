@@ -12092,16 +12092,7 @@ window.NayaNotif = window.NayaNotif || {
         var plusKey = it.getAttribute('data-hub-plus');
         window.hubClosePlusMenus();
         if (plusKey === 'message') { if (typeof openMsgPanel === 'function') openMsgPanel(); return; }
-        /* F1 (2026-12-27 — RETURN-HUB-F1-MAILDOOR): the door's own act
-           was the one bare road in the family — every other mail act on
-           this page presents the citizen's identity. The door now
-           travels by the bar seg's own mail construction (the seg's
-           k === 'mail' branch, this same block, verbatim): the alias
-           and the vault key read from the citizen's own store, the
-           pair presented to the mail origin exactly as the bar's
-           road presents it. With no alias standing, the composed URL
-           is the bare origin — the same answer mailURL() gives. */
-        if (plusKey === 'mail') { var _ma = ''; var _mk = ''; try { _ma = localStorage.getItem('nayanet_smart_alias') || ''; } catch (e) {} try { _mk = localStorage.getItem('nayanet_vault_key') || ''; } catch (e) {} window.location.href = 'https://mail.nayanet.app/' + encodeURIComponent(_ma) + (_mk ? ('#k=' + encodeURIComponent(_mk)) : ''); return; }
+        if (plusKey === 'mail') { window.location.href = 'https://mail.nayanet.app/'; return; }
         if (plusKey === 'world') { if (window.NayaRouter) window.NayaRouter.navigate('/hub/spaces'); else location.hash = '#/hub/spaces'; return; }
         if (plusKey === 'create-world') { if(window.__nayaOpenWorldWalk) window.__nayaOpenWorldWalk(); return; }
         if (plusKey === 'home') { if (window.NayaRouter) window.NayaRouter.navigate('/hub/feed'); else location.hash = '#/hub/feed'; return; }
