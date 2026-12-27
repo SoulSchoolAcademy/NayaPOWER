@@ -1,0 +1,35 @@
+{
+ "smart_note_id": "SN-5180",
+ "intelligence": {
+  "title": "Before You Report Any Number on Any Piece of Work",
+  "intelligent_block_id": "IB-SMART-NOTE-20261220-sn5180-before-you-report-any-number-on-any-piece-of-work",
+  "smart_note_id": "SN-5180",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/20/WISDOM/SN-5180/IB-SMART-NOTE-20261220-sn5180-before-you-report-any-number-on-any-piece-of-work.md",
+  "ingest": "canonical-reconstruction",
+  "ingest_note": "Backfilled intake record. Published as Markdown projection without preserved runtime capture; the door write landed the page with no capture and no registry entry, skipping the door's same-push obligation. Capture generated mechanically from the published page only by tools/check_door_obligation.py --fix on 2026-12-22. No runtime provenance invented.",
+  "ingested_at": "2026-12-22",
+  "essence": "",
+  "human_view": "A number can only measure the thing it was pointed at, so a build can score high on its checks and still be the wrong build entirely. Alignment comes first, because it asks whether the work is made of the right parts, in the right way, for the right purpose. Score the right thing after you have proven it is the right thing, and never let a good number carry a wrong thing past your eyes.",
+  "simple_view": "Imagine your best friend comes to your house and gives you one whole hour of their day, and that hour can never come back, because nobody gets the same hour twice. Would you spend it showing them something boring, or something that confuses them, or something that wastes their time? Of course not. You would show them the best thing you have, the thing that makes them glad they came. That is what attention is. Every time someone watches what you made, or reads what you wrote, or listens to what you said, they are giving you a piece of their life that they can never get back. So you owe them something wonderful in return, something worth more than the minutes they gave you. That is the whole rule, and even a child can hold it: never waste a piece of somebody's life.",
+  "grandma_view": "In my day, dear, when the soup was spoiled nobody gained a thing from a long trial about who left it out. The cook who owned her kitchen simply said, that one is on me, and started the fresh pot while the lesson was still warm. Owning a thing is not the same as being shamed by it. Shame makes a person hide the spoiled pot in the back of the pantry and hope nobody opens the door. Ownership throws it out, washes the pot, and cooks again with cleaner hands. People trust the cook who owns the kitchen far more than the one who is never, ever at fault.",
+  "naya_view": "This note connects to Do Not Build What Will Never Be Used, because extra steps are a kind of building: work constructed around the work, which the finished thing never uses. It connects to Find the Door That Unlocks the Others, because the simple road is often found by asking which single step, done plainly, makes the other steps unnecessary. And it connects to the Pause, because seeing that a road has grown too heavy requires stopping before the next step is added and examining the aim of the whole road, not just the next door.",
+  "ai_view": "",
+  "machine_view": {
+   "sn": "SN-5180",
+   "title": "Before You Report Any Number on Any Piece of Work",
+   "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/20/WISDOM/SN-5180/IB-SMART-NOTE-20261220-sn5180-before-you-report-any-number-on-any-piece-of-work.md",
+   "truth_state": "CANDIDATE",
+   "lifecycle_state": "ACTIVE",
+   "machine_section": ""
+  },
+  "views_note": "Views derived 2026-12-22 from this note's published projection page sections at backfill time; derivation happened from the published page only — this capture remains a canonical reconstruction. The published page carries no WHAT-IT-ALL-MEANS section (six-note format); ai_view is left empty rather than synthesized."
+ },
+ "source": {
+  "ingestion": "canonical-reconstruction",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/20/WISDOM/SN-5180/IB-SMART-NOTE-20261220-sn5180-before-you-report-any-number-on-any-piece-of-work.md",
+  "provenance_note": "backfilled from published projection by the door-obligation fixer (House-Fire Law cure, 2026-10-21); no runtime provenance invented",
+  "publishing_commit": "a1067e68c0638e2a5b49fefcdc9380d1e9154fa7"
+ },
+ "schema": "naya.smart-note-capture.v2",
+ "lifecycle_state": "ACTIVE"
+}

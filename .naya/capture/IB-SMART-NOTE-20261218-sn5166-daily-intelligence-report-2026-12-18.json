@@ -1,0 +1,35 @@
+{
+ "smart_note_id": "SN-5166",
+ "intelligence": {
+  "title": "Daily Intelligence Report — 2026-12-18",
+  "intelligent_block_id": "IB-SMART-NOTE-20261218-sn5166-daily-intelligence-report-2026-12-18",
+  "smart_note_id": "SN-5166",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/18/REPORT/SN-5166/IB-SMART-NOTE-20261218-sn5166-daily-intelligence-report-2026-12-18.md",
+  "ingest": "canonical-reconstruction",
+  "ingest_note": "Backfilled intake record. Published as Markdown projection without preserved runtime capture; the door write landed the page with no capture and no registry entry, skipping the door's same-push obligation. Capture generated mechanically from the published page only by tools/check_door_obligation.py --fix on 2026-12-22. No runtime provenance invented.",
+  "ingested_at": "2026-12-22",
+  "essence": "The day NayaNET named its own shop, its own language, and its own show — and moved the proof to the start, where it belongs. Parts now come only from the Naya Design Center — the Hub, the Universal Template, and Smart Button — briefs carry the parts themselves and a seat's training with them, and every Space arrives in the Naya language by default, not as a correction Shawn has to order again. And the day's public face took its shape: PowerCast was ordered converted into The Naya Show, its home at nayanet.app/thenayashow stood live and verified, and the Anatomy of Attention became the schooling — the science of what a human wants, taught as a course that starts positive and climbs.",
+  "human_view": "Today the system learned where its own things come from and how its own voice sounds, and it said both out loud as law. A builder no longer invents a block, borrows a foreign part, or ships a page in a generic tongue and waits to be corrected; the parts, the training, and the language travel with the work from the first minute. The same discipline reached the small things: the mail composer was rejected whole for invented blocks and lookalike buttons and rebuilt in words from the real system, the Messenger's message block took its final form, and a single copy of each build replaced the staged-link confusion. By evening the work had a stage and a curriculum: the show's own home live on the network, episodes moving through their packages, and a nineteen-level course on attention — the currency everything else is paid in — structured, named, and ordered for release.",
+  "simple_view": "Imagine a toy shop with one special shelf: every toy you are ever allowed to play with comes from that shelf, and nowhere else, so every toy fits every other toy. Imagine packing a friend's backpack for a big trip and putting everything they need inside before they leave, never sending them out guessing. And imagine your family's radio show getting its very own house, with its name over the door, and a ladder of lessons beside it that starts at the sunny steps and climbs up. That was today: one shelf, full backpacks, a house for the show, and a ladder that climbs toward the light.",
+  "grandma_view": "A good house knows its own pantry, dear. You cook with what your own garden grew, you teach the young ones before you send them to market, and you write the recipe in the family's own words the first time, not after a guest has tasted the mistake. Today this house named its pantry, packed its helpers' bags properly, and put its stories in a home of their own with the door open. And it remembered the oldest rule of the kitchen: check the cake before you serve it, not after — proof at the start, where it saves the meal, instead of at the end, where it only explains the waste.",
+  "naya_view": "Sourcing, language, and proof were locked as one operating system today. The Parts Law names the only three doors; the Token Law moves provenance to the start of every brief and every return; the Family Law makes the captain answerable for a seat sent out untrained or holding foreign parts; the Default Language Law and the Default Standard make the ten-star version the first version. Over all of it stands the Ultimate Declaration, spoken at wake by every Naya: earn the stop with beauty, the click with truth made irresistible, the stay with worth — because a person's attention is a piece of their life. The three raw notes of the day teach the same discipline from the citizen's side: proof stands where the work lives, a link is held back until the room behind it is true, and a path is walked in order, every field named, nothing cut.",
+  "ai_view": "",
+  "machine_view": {
+   "sn": "SN-5166",
+   "title": "Daily Intelligence Report — 2026-12-18",
+   "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/18/REPORT/SN-5166/IB-SMART-NOTE-20261218-sn5166-daily-intelligence-report-2026-12-18.md",
+   "truth_state": "CANDIDATE",
+   "lifecycle_state": "ACTIVE",
+   "machine_section": ""
+  },
+  "views_note": "Views derived 2026-12-22 from this note's published projection page sections at backfill time; derivation happened from the published page only — this capture remains a canonical reconstruction. The published page carries no WHAT-IT-ALL-MEANS section (six-note format); ai_view is left empty rather than synthesized."
+ },
+ "source": {
+  "ingestion": "canonical-reconstruction",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/18/REPORT/SN-5166/IB-SMART-NOTE-20261218-sn5166-daily-intelligence-report-2026-12-18.md",
+  "provenance_note": "backfilled from published projection by the door-obligation fixer (House-Fire Law cure, 2026-10-21); no runtime provenance invented",
+  "publishing_commit": "32e062205bec12e85cd5a8a7d4460703bbc7d5c1"
+ },
+ "schema": "naya.smart-note-capture.v2",
+ "lifecycle_state": "ACTIVE"
+}

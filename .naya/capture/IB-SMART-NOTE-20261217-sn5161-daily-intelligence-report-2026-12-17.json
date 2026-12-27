@@ -1,0 +1,35 @@
+{
+ "smart_note_id": "SN-5161",
+ "intelligence": {
+  "title": "Daily Intelligence Report — 2026-12-17",
+  "intelligent_block_id": "IB-SMART-NOTE-20261217-sn5161-daily-intelligence-report-2026-12-17",
+  "smart_note_id": "SN-5161",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/17/REPORT/SN-5161/IB-SMART-NOTE-20261217-sn5161-daily-intelligence-report-2026-12-17.md",
+  "ingest": "canonical-reconstruction",
+  "ingest_note": "Backfilled intake record. Published as Markdown projection without preserved runtime capture; the door write landed the page with no capture and no registry entry, skipping the door's same-push obligation. Capture generated mechanically from the published page only by tools/check_door_obligation.py --fix on 2026-12-22. No runtime provenance invented.",
+  "ingested_at": "2026-12-22",
+  "essence": "The day NayaNET defined itself in nine plain definitions — and bound itself to post only what is real. The Official Nine now stand complete, from the Smart Note itself to the Portal every citizen earns through and the wise AI every citizen already owns, plugged in and supercharged. And the conduct that carries those definitions was set as law the same day: no test or proof post ever reaches a real feed, no pop-ups — a click changes the feed, opens a full page, or starts the phone walkthrough — and every proof is deleted in the same pass that finishes using it.",
+  "human_view": "Today a stranger can be told what NayaNET is in plain words, start to finish, from the system's own official definitions — and the people building it were given sharper rules for keeping it worthy of those words. The day also moved real work: the note sync recovered after a long stall and ran healthy, mail and message-board cures passed captain's cold opens, a Super Admin seat was created and assigned, and The Naya Show — the podcast that will lead people to NayaNET — went live on Spotify with its first episodes standing. The evening named the person all of it is for: founders, builders and entrepreneurs, in tech and into AI, and beginners who want to use AI to earn — spoken to directly, targeted as a science, with the podcast as the lead.",
+  "simple_view": "Imagine a whole friendly town explained in nine picture cards, so a new kid can learn every street in one walk. Imagine a rule that nobody ever puts a pretend cake on the real dinner table, and a helper who tidies up every toy the moment the game is done. And imagine a radio show that tells the town's stories so well that new friends come to visit. That was today: nine cards, honest tables, tidy helpers, and a show on the air.",
+  "grandma_view": "A house earns its name by what it serves and how it behaves, dear. Today this house wrote down, in words anyone can repeat, what every room is for — and then set the table rules: nothing fake served to guests, everything put where hands reach for it, and the washing-up done in the same hour as the meal. Then it put its stories on the radio, because a good house is known by the stories told about it, told honestly.",
+  "naya_view": "Definitions and discipline landed together, and each protects the other. The Official Nine are the definition set of record — builders quote them, they do not improvise looser ones. The Real-Only law, the No Pop-Ups law (feed changes, full page, or phone walkthrough — no fourth way), the Hub-to-World rename, the Placement Standard and the Delete-the-Proof rule are standing conduct for every seat. The standard over all of it, in Shawn's words over the mail composer: whatever the best is doing, do it ten times better — if not a hundred; be so far ahead that catching you is an impossibility.",
+  "ai_view": "",
+  "machine_view": {
+   "sn": "SN-5161",
+   "title": "Daily Intelligence Report — 2026-12-17",
+   "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/17/REPORT/SN-5161/IB-SMART-NOTE-20261217-sn5161-daily-intelligence-report-2026-12-17.md",
+   "truth_state": "CANDIDATE",
+   "lifecycle_state": "ACTIVE",
+   "machine_section": ""
+  },
+  "views_note": "Views derived 2026-12-22 from this note's published projection page sections at backfill time; derivation happened from the published page only — this capture remains a canonical reconstruction. The published page carries no WHAT-IT-ALL-MEANS section (six-note format); ai_view is left empty rather than synthesized."
+ },
+ "source": {
+  "ingestion": "canonical-reconstruction",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/17/REPORT/SN-5161/IB-SMART-NOTE-20261217-sn5161-daily-intelligence-report-2026-12-17.md",
+  "provenance_note": "backfilled from published projection by the door-obligation fixer (House-Fire Law cure, 2026-10-21); no runtime provenance invented",
+  "publishing_commit": "c8662f07ece18c992eb2b8899a034957de03c8bc"
+ },
+ "schema": "naya.smart-note-capture.v2",
+ "lifecycle_state": "ACTIVE"
+}

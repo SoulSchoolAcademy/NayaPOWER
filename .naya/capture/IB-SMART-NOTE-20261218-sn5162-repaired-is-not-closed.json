@@ -1,0 +1,35 @@
+{
+ "smart_note_id": "SN-5162",
+ "intelligence": {
+  "title": "Repaired Is Not Closed Until the Proof Stands Where It Belongs",
+  "intelligent_block_id": "IB-SMART-NOTE-20261218-sn5162-repaired-is-not-closed",
+  "smart_note_id": "SN-5162",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/18/WISDOM/SN-5162/IB-SMART-NOTE-20261218-sn5162-repaired-is-not-closed.md",
+  "ingest": "canonical-reconstruction",
+  "ingest_note": "Backfilled intake record. Published as Markdown projection without preserved runtime capture; the door write landed the page with no capture and no registry entry, skipping the door's same-push obligation. Capture generated mechanically from the published page only by tools/check_door_obligation.py --fix on 2026-12-22. No runtime provenance invented.",
+  "ingested_at": "2026-12-22",
+  "essence": "Fixing a thing and closing a thing are two different acts, and the second one is the one most people skip. A job is closed only when the proof of the fix is posted where the job lives, so anyone who arrives later can see what was done and who confirmed it. Until that proof stands in its place, the work is still open, no matter how finished it feels to the person who did it.",
+  "human_view": "",
+  "simple_view": "Imagine you fixed your friend's broken bike in your garage, and it rides perfectly now. But you never told your friend, and the note on the fridge still says the bike is broken. Your friend keeps walking everywhere, and another friend starts taking the bike apart again to fix what is already fixed. The repair was real, but it did nobody any good, because the news of the repair never reached the place where people look. Finishing a job means two things: do the work, and put the proof where everyone can find it. The second part is not extra. It is half the job.",
+  "grandma_view": "In my day, when the roof was mended, you wrote it in the house book: the date, who climbed up, and who stood below and checked the shingles held in the rain. Not because the mender was doubted, dear, but because houses outlive memories. Ten years later, when a drip appears, the book tells you whether you are looking at an old wound or a new one. Work that is done but not written down where it belongs leaves the next person guessing, and guessing is expensive. Close the job in the book, or the job is not closed at all.",
+  "naya_view": "",
+  "ai_view": "",
+  "machine_view": {
+   "sn": "SN-5162",
+   "title": "Repaired Is Not Closed Until the Proof Stands Where It Belongs",
+   "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/18/WISDOM/SN-5162/IB-SMART-NOTE-20261218-sn5162-repaired-is-not-closed.md",
+   "truth_state": "CANDIDATE",
+   "lifecycle_state": "ACTIVE",
+   "machine_section": ""
+  },
+  "views_note": "Views derived 2026-12-22 from this note's published projection page sections at backfill time; derivation happened from the published page only — this capture remains a canonical reconstruction. The published page carries no WHAT-IT-ALL-MEANS section (six-note format); ai_view is left empty rather than synthesized."
+ },
+ "source": {
+  "ingestion": "canonical-reconstruction",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/18/WISDOM/SN-5162/IB-SMART-NOTE-20261218-sn5162-repaired-is-not-closed.md",
+  "provenance_note": "backfilled from published projection by the door-obligation fixer (House-Fire Law cure, 2026-10-21); no runtime provenance invented",
+  "publishing_commit": "10b317c13ae15c68aceaed7db1399a8ddfc8d969"
+ },
+ "schema": "naya.smart-note-capture.v2",
+ "lifecycle_state": "ACTIVE"
+}

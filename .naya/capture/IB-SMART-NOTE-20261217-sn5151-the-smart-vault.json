@@ -1,0 +1,99 @@
+{
+ "smart_note_id": "SN-5151",
+ "intelligence": {
+  "title": "The Smart Vault — Your Second Brain, Private by Default",
+  "intelligent_block_id": "IB-SMART-NOTE-20261217-sn5151-the-smart-vault",
+  "smart_note_id": "SN-5151",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/17/THE-OFFICIAL-NINE/SN-5151/IB-SMART-NOTE-20261217-sn5151-the-smart-vault.md",
+  "ingest": "canonical-reconstruction",
+  "ingest_note": "Backfilled intake record. Published as Markdown projection without preserved runtime capture; the door write landed the page with no capture and no registry entry, skipping the door's same-push obligation. Capture generated mechanically from the published page only by tools/check_door_obligation.py --fix on 2026-12-22. No runtime provenance invented.",
+  "ingested_at": "2026-12-22",
+  "essence": "The Smart Vault is your second brain: the locked place where your notes, your mail, your files and your memory live, so your AI can know your world and work in it. And it is private by default — nobody is reading your mail, nobody is listening to your messages. Not advertisers. Not strangers. Not even us. Private by default means you don't have to find a setting. There is no setting. It starts private, and it stays private.",
+  "human_view": "This is the second of the Official Nine. Every day you open your AI and it has forgotten you again — who you are, what you're building, what you told it yesterday. And on most platforms, the price of being remembered is being read. The Smart Vault refuses that trade: a second brain that remembers everything, behind a lock only you hold.",
+  "simple_view": "It's a treasure chest that only opens for you — and it's a smart chest. It remembers where everything is. You say, \"Where's the thing I wrote about my dog?\" and it hands it to you. Nobody else has the key. Not the teacher, not the neighbours, nobody.",
+  "grandma_view": "Think of a safety-deposit box, Grandma — but the bank clerk never, ever peeks inside. Now give that box a perfect memory: it's also the filing cabinet that knows your handwriting, finds any letter in seconds, and reminds you what's in it when you need it. Your letters stay your letters.",
+  "naya_view": "We hold what a citizen saves the way a good bank holds a deposit box: carefully, in order, and never, ever peeked into. Being known by your AI and being watched by a company are two different things, and we keep them apart on purpose.",
+  "ai_view": "",
+  "machine_view": {
+   "@context": "https://schema.org",
+   "@type": "Article",
+   "headline": "The Smart Vault — Your Second Brain, Private by Default",
+   "description": "The Smart Vault is your second brain: the locked place where your notes, your mail, your files and your memory live, so your AI can know your world and work in it. And it is private by default — nobody is reading your mail, nobody is listening to your messages. Not advertisers. Not strangers. Not even us.",
+   "abstract": "The Smart Vault is the second of the Official Nine, defined from Episode 2 of The Naya Show: a second brain and secure storage as one story — the locked memory where a citizen's notes, mail, files and world live, private by default, so an AI can know them deeply without anyone reading their private life. It carries the two perspectives of the show — Shawn's human view and Naya's view — standing side by side.",
+   "datePublished": "2026-12-17",
+   "articleSection": "The Official Nine",
+   "keywords": "smart vault, second brain, secure storage, private by default, ai memory, second brain app, The Naya Show, The Official Nine, NayaNET",
+   "topics": [
+    "Smart Vault",
+    "Second Brain",
+    "Secure Storage",
+    "AI Memory",
+    "The Official Nine",
+    "The Naya Show",
+    "NayaNET"
+   ],
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "Smart Vault"
+    },
+    {
+     "@type": "Thing",
+     "name": "Second Brain"
+    },
+    {
+     "@type": "WebSite",
+     "name": "NayaNET",
+     "url": "https://nayanet.app/"
+    }
+   ],
+   "mentions": [
+    {
+     "@type": "Thing",
+     "name": "Smart Notes"
+    },
+    {
+     "@type": "Thing",
+     "name": "Smart Mail"
+    }
+   ],
+   "author": {
+    "@type": "Organization",
+    "name": "NayaNET",
+    "url": "https://nayanet.app/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "NayaNET",
+    "url": "https://nayanet.app/"
+   },
+   "isPartOf": [
+    {
+     "@type": "CollectionPage",
+     "name": "The Official Nine",
+     "url": "https://nayanet.app/"
+    },
+    {
+     "@type": "WebSite",
+     "name": "NayaNET",
+     "url": "https://nayanet.app/"
+    }
+   ],
+   "url": "https://nayanet.app/hub",
+   "sn": "SN-5151",
+   "title": "The Smart Vault — Your Second Brain, Private by Default",
+   "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/17/THE-OFFICIAL-NINE/SN-5151/IB-SMART-NOTE-20261217-sn5151-the-smart-vault.md",
+   "truth_state": "CANDIDATE",
+   "lifecycle_state": "ACTIVE"
+  },
+  "views_note": "Views derived 2026-12-22 from this note's published projection page sections at backfill time; derivation happened from the published page only — this capture remains a canonical reconstruction. The published page carries no WHAT-IT-ALL-MEANS section (six-note format); ai_view is left empty rather than synthesized."
+ },
+ "source": {
+  "ingestion": "canonical-reconstruction",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/17/THE-OFFICIAL-NINE/SN-5151/IB-SMART-NOTE-20261217-sn5151-the-smart-vault.md",
+  "provenance_note": "backfilled from published projection by the door-obligation fixer (House-Fire Law cure, 2026-10-21); no runtime provenance invented",
+  "publishing_commit": "1323470b3f904e3bb01c695403b2923584ca44df"
+ },
+ "schema": "naya.smart-note-capture.v2",
+ "lifecycle_state": "ACTIVE"
+}

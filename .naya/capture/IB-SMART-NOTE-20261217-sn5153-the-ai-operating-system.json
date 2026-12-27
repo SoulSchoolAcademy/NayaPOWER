@@ -1,0 +1,102 @@
+{
+ "smart_note_id": "SN-5153",
+ "intelligence": {
+  "title": "The AI Operating System",
+  "intelligent_block_id": "IB-SMART-NOTE-20261217-sn5153-the-ai-operating-system",
+  "smart_note_id": "SN-5153",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/17/THE-OFFICIAL-NINE/SN-5153/IB-SMART-NOTE-20261217-sn5153-the-ai-operating-system.md",
+  "ingest": "canonical-reconstruction",
+  "ingest_note": "Backfilled intake record. Published as Markdown projection without preserved runtime capture; the door write landed the page with no capture and no registry entry, skipping the door's same-push obligation. Capture generated mechanically from the published page only by tools/check_door_obligation.py --fix on 2026-12-22. No runtime provenance invented.",
+  "ingested_at": "2026-12-22",
+  "essence": "NayaNET is an AI operating system for your internet life. Instead of you operating a dozen tools, an intelligence operates them for you — organizing your lists and feeds, distilling your conversations, producing your daily report, teaching through your mail — while you stay in charge of the decisions.",
+  "human_view": "This is the fourth of the Official Nine. People lose hours being their own unpaid IT department — sorting, filing, copying between apps, chasing reminders. For fifty years, humans learned to operate software. On NayaNET the story inverts: the software is operated by an intelligence, for the human — organizing, posting, reminding, reporting — while the person does the one thing machines can't: decide what matters.",
+  "simple_view": "Imagine your bedroom cleaned itself while you played outside. Not a robot you have to drive around with a remote — you just live your life, and the room stays tidy, and your toys are always where you can find them. You decide what to play with. The tidying just happens.",
+  "grandma_view": "Grandma, it's having a secretary, a bookkeeper and a receptionist in one person — who never sleeps, never forgets an appointment, sorts your mail before breakfast, and has the day's summary on your table every morning. You don't manage her office. You just live your life and give the word.",
+  "naya_view": "Operating is our job, and we take it the way a good secretary takes it: quietly, completely, and always in the person's interest. You should feel the results of the system, never the effort of it.",
+  "ai_view": "",
+  "machine_view": {
+   "@context": "https://schema.org",
+   "@type": "Article",
+   "headline": "The AI Operating System",
+   "description": "NayaNET is an AI operating system for your internet life. Instead of you operating a dozen tools, an intelligence operates them for you — organizing your lists and feeds, distilling your conversations, producing your daily report, teaching through your mail — while you stay in charge of the decisions.",
+   "abstract": "The AI Operating System is the fourth of the Official Nine, defined from Episode 4 of The Naya Show: AI automation where the AI operates the system for the human — humans decide, AI operates — across lists, feeds, conversations, reports and mail. It carries the two perspectives of the show — Shawn's human view and Naya's view — standing side by side.",
+   "datePublished": "2026-12-17",
+   "articleSection": "The Official Nine",
+   "keywords": "ai operating system, ai automation, best ai automation tools, ai that operates for you, humans decide ai operates, The Naya Show, The Official Nine, NayaNET",
+   "topics": [
+    "AI Operating System",
+    "AI Automation",
+    "Auto Organizer",
+    "The Official Nine",
+    "The Naya Show",
+    "NayaNET"
+   ],
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "AI Operating System"
+    },
+    {
+     "@type": "Thing",
+     "name": "AI Automation"
+    },
+    {
+     "@type": "WebSite",
+     "name": "NayaNET",
+     "url": "https://nayanet.app/"
+    }
+   ],
+   "mentions": [
+    {
+     "@type": "Thing",
+     "name": "Smart Tabs"
+    },
+    {
+     "@type": "Thing",
+     "name": "Daily Intelligence Report"
+    },
+    {
+     "@type": "Thing",
+     "name": "Smart Mail"
+    }
+   ],
+   "author": {
+    "@type": "Organization",
+    "name": "NayaNET",
+    "url": "https://nayanet.app/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "NayaNET",
+    "url": "https://nayanet.app/"
+   },
+   "isPartOf": [
+    {
+     "@type": "CollectionPage",
+     "name": "The Official Nine",
+     "url": "https://nayanet.app/"
+    },
+    {
+     "@type": "WebSite",
+     "name": "NayaNET",
+     "url": "https://nayanet.app/"
+    }
+   ],
+   "url": "https://nayanet.app/hub",
+   "sn": "SN-5153",
+   "title": "The AI Operating System",
+   "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/17/THE-OFFICIAL-NINE/SN-5153/IB-SMART-NOTE-20261217-sn5153-the-ai-operating-system.md",
+   "truth_state": "CANDIDATE",
+   "lifecycle_state": "ACTIVE"
+  },
+  "views_note": "Views derived 2026-12-22 from this note's published projection page sections at backfill time; derivation happened from the published page only — this capture remains a canonical reconstruction. The published page carries no WHAT-IT-ALL-MEANS section (six-note format); ai_view is left empty rather than synthesized."
+ },
+ "source": {
+  "ingestion": "canonical-reconstruction",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/17/THE-OFFICIAL-NINE/SN-5153/IB-SMART-NOTE-20261217-sn5153-the-ai-operating-system.md",
+  "provenance_note": "backfilled from published projection by the door-obligation fixer (House-Fire Law cure, 2026-10-21); no runtime provenance invented",
+  "publishing_commit": "9c9b4cef0cce0dd3ffb0fc8bbe37382f12b5cc52"
+ },
+ "schema": "naya.smart-note-capture.v2",
+ "lifecycle_state": "ACTIVE"
+}

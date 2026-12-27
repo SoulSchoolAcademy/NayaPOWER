@@ -1,0 +1,35 @@
+{
+ "smart_note_id": "SN-5160",
+ "intelligence": {
+  "title": "Your Own Portal, and a Wiser AI",
+  "intelligent_block_id": "IB-SMART-NOTE-20261217-sn5160-your-own-portal-and-a-wiser-ai",
+  "smart_note_id": "SN-5160",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/17/WISDOM/SN-5160/IB-SMART-NOTE-20261217-sn5160-your-own-portal-and-a-wiser-ai.md",
+  "ingest": "canonical-reconstruction",
+  "ingest_note": "Backfilled intake record. Published as Markdown projection without preserved runtime capture; the door write landed the page with no capture and no registry entry, skipping the door's same-push obligation. Capture generated mechanically from the published page only by tools/check_door_obligation.py --fix on 2026-12-22. No runtime provenance invented.",
+  "ingested_at": "2026-12-22",
+  "essence": "Give every citizen their own door to earn from what they make, and make the AI they already have wise by plugging it into a network that remembers. The last two of the Official Nine complete the set: a Smart Portal is your own entrance — a membership, club, course or lessons behind your own paywall, where you earn on the back end — and Make Your AI Wise states the copy rule of the whole network: people already have their AI; NayaNET is the supercharger, the superbrain it plugs into.",
+  "human_view": "A person does not need to buy a smarter AI or learn a new trade to belong here. They bring the AI they already use, plug it into their Vault, their Smart Notes and their lessons, and it stops being a clever stranger and becomes a wise Naya that knows their context. And what they make — a course, a club, a membership — gets its own Portal: some content free to welcome people in, the exclusive content behind their door, and the earnings theirs.",
+  "simple_view": "Imagine your own little shop door on a friendly street: some treats on the counter for everyone who passes, and the special treasures in the back room for the friends who joined your club. And imagine your robot friend plugging into a big library of everything you have learned, so tomorrow it remembers you and answers wisely instead of guessing. That is a Portal, and that is a wise AI.",
+  "grandma_view": "Every family I knew had something they made well enough to sell at the market, dear — jam, knitting, lessons on the piano. What they never had was their own stall, their own sign, and a fair share of every sale. And a good helper was never the one who knew the most facts; it was the one who had lived in the house long enough to know the family. Today both of those old truths got their modern shape.",
+  "naya_view": "Two rules ride with these definitions. First, a Portal is a template every citizen gets — an entrance into their own memberships, clubs, courses and digital products — never merely NayaNET's own front end. Second, never write as if NayaNET gives people an AI: people already have their AI; NayaNET gives that AI a supercharger, a superbrain it plugs into. Every page, pitch and note states it that way.",
+  "ai_view": "",
+  "machine_view": {
+   "sn": "SN-5160",
+   "title": "Your Own Portal, and a Wiser AI",
+   "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/17/WISDOM/SN-5160/IB-SMART-NOTE-20261217-sn5160-your-own-portal-and-a-wiser-ai.md",
+   "truth_state": "CANDIDATE",
+   "lifecycle_state": "ACTIVE",
+   "machine_section": ""
+  },
+  "views_note": "Views derived 2026-12-22 from this note's published projection page sections at backfill time; derivation happened from the published page only — this capture remains a canonical reconstruction. The published page carries no WHAT-IT-ALL-MEANS section (six-note format); ai_view is left empty rather than synthesized."
+ },
+ "source": {
+  "ingestion": "canonical-reconstruction",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/17/WISDOM/SN-5160/IB-SMART-NOTE-20261217-sn5160-your-own-portal-and-a-wiser-ai.md",
+  "provenance_note": "backfilled from published projection by the door-obligation fixer (House-Fire Law cure, 2026-10-21); no runtime provenance invented",
+  "publishing_commit": "8b3a86b64888eafd629f5f33b68ec0ed7c16033e"
+ },
+ "schema": "naya.smart-note-capture.v2",
+ "lifecycle_state": "ACTIVE"
+}

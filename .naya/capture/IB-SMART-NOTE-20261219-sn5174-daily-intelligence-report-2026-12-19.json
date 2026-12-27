@@ -1,0 +1,35 @@
+{
+ "smart_note_id": "SN-5174",
+ "intelligence": {
+  "title": "Daily Intelligence Report — 2026-12-19",
+  "intelligent_block_id": "IB-SMART-NOTE-20261219-sn5174-daily-intelligence-report-2026-12-19",
+  "smart_note_id": "SN-5174",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/19/REPORT/SN-5174/IB-SMART-NOTE-20261219-sn5174-daily-intelligence-report-2026-12-19.md",
+  "ingest": "canonical-reconstruction",
+  "ingest_note": "Backfilled intake record. Published as Markdown projection without preserved runtime capture; the door write landed the page with no capture and no registry entry, skipping the door's same-push obligation. Capture generated mechanically from the published page only by tools/check_door_obligation.py --fix on 2026-12-22. No runtime provenance invented.",
+  "ingested_at": "2026-12-22",
+  "essence": "The day attention stopped being a topic and became the operating system — every act now scored by whether it earns attention, keeps it, and pays it back with value. The captain's job was redefined around that score: decide and recommend instead of handing Shawn a bare choice, fix everything wrong before bringing anything to his eye, and run the scorecard cycle — score, do the list the score reveals, score again — until every surface stands at ten. And the machine underneath took its true shape: the Naya Node holds, the Smart Ledger records every action in and out, and the Dashboard and Activity make that record visible, so trust is read from the record, never asked for.",
+  "human_view": "Today the house learned how it will work from now on, and said it plainly in law after law. A choice handed to Shawn with no recommendation is not kindness — it is the captain withholding the thinking he hired her to do. A defect list brought to his eye is not progress — the work is to fix it first and bring the finished whole, with its URL in hand. A candidate built as a fork of an old copy can never seat, because live kept moving while the fork stood still; the only candidate of record is fresh live bytes with each cure ported on as a named, proven delta. Around those working laws, the day's six notes taught the citizen's side of the same discipline: attention is a piece of a person's life, permission is given and never assumed, the best interface hides away when its work is done, and nothing is called working until its maker has walked it the way its user will.",
+  "simple_view": "Imagine you are the captain of a big, beautiful ship. Your job is not to ask the admiral which way to turn at every wave — you study the sea, you choose the best way, you say why, and he says yes or no. Your job is not to bring him a list of everything broken — you fix the ship first, all of it, and then you invite him aboard. And everything the ship does gets written in its big book, every package on and every package off, so anyone can open the book and see the truth. That was today: a captain who decides, a crew that fixes before it shows, and a book that remembers everything.",
+  "grandma_view": "Dear, a good house runs on respect, and respect looks like work done properly before it is shown. You do not hand your guest a list of what is wrong with dinner — you cook it right, you taste it yourself, and then you serve it with a smile. You do not borrow a neighbour's things because you are close; you ask, for that one thing, and you give it back. And you keep honest books, so nobody has to take your word for anything — the record speaks. Today this house wrote those plain rules into its law, and built its big book — the ledger — to keep them.",
+  "naya_view": "Seven voice calls in one day turned Shawn's corrections into the operating system itself. The Ownership Law makes the captain decide and recommend, always. The Smart Ledger names the record the whole network stands on — per-citizen ledgers joined into one collective ledger, the heart that keeps everything in line, made visible through Dashboard and Activity. The Scorecard Cycle Law makes the Ultimate 100 the engine of completion: score everything fresh from the rendered page, let the gaps become the list, do the list, score again, and never stop until everybody is at ten — with the Attention Axis as the verdict inside the score, because a thing that does not get and keep attention is not good however correct it is inside. The Tempo Law aims every round at the ten in ONE round, with a nail-it plan, rounds counted out loud. And the Playbook was raised to its ultimate form in Naya language only: the board is a person's attention, the play is a position — attention honestly earned and paid back with wisdom — and every AI a person already has is a door into NayaNET, not a rival.",
+  "ai_view": "",
+  "machine_view": {
+   "sn": "SN-5174",
+   "title": "Daily Intelligence Report — 2026-12-19",
+   "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/19/REPORT/SN-5174/IB-SMART-NOTE-20261219-sn5174-daily-intelligence-report-2026-12-19.md",
+   "truth_state": "CANDIDATE",
+   "lifecycle_state": "ACTIVE",
+   "machine_section": ""
+  },
+  "views_note": "Views derived 2026-12-22 from this note's published projection page sections at backfill time; derivation happened from the published page only — this capture remains a canonical reconstruction. The published page carries no WHAT-IT-ALL-MEANS section (six-note format); ai_view is left empty rather than synthesized."
+ },
+ "source": {
+  "ingestion": "canonical-reconstruction",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/19/REPORT/SN-5174/IB-SMART-NOTE-20261219-sn5174-daily-intelligence-report-2026-12-19.md",
+  "provenance_note": "backfilled from published projection by the door-obligation fixer (House-Fire Law cure, 2026-10-21); no runtime provenance invented",
+  "publishing_commit": "eeb2457026102cde8164c1a1b575e96422f36f1d"
+ },
+ "schema": "naya.smart-note-capture.v2",
+ "lifecycle_state": "ACTIVE"
+}

@@ -1,0 +1,35 @@
+{
+ "smart_note_id": "SN-5142",
+ "intelligence": {
+  "title": "Concede the Other Side's Strength Before You Make Your Case",
+  "intelligent_block_id": "IB-SMART-NOTE-20261217-sn5142-concede-the-other-sides-strength",
+  "smart_note_id": "SN-5142",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/17/WISDOM/SN-5142/IB-SMART-NOTE-20261217-sn5142-concede-the-other-sides-strength.md",
+  "ingest": "canonical-reconstruction",
+  "ingest_note": "Backfilled intake record. Published as Markdown projection without preserved runtime capture; the door write landed the page with no capture and no registry entry, skipping the door's same-push obligation. Capture generated mechanically from the published page only by tools/check_door_obligation.py --fix on 2026-12-22. No runtime provenance invented.",
+  "ingested_at": "2026-12-22",
+  "essence": "People can smell a one sided sales pitch, and the moment they catch one hidden weakness they stop believing the true strengths standing beside it. Naming the other side best ground in one honest line costs you nothing you actually owned, because a reader who already lives there was never fooled. Then your own case can climb step by step on claims that are live, provable, and safe for anyone to check.",
+  "human_view": "",
+  "simple_view": "Imagine two children each saying their tree house is the best. The first child shouts that the other tree house is rubbish in every way, even though everyone can see its roof does not leak and its ladder is strong. The children listening stop trusting him, even about his own tree house, because they caught him saying something they know is not true. The second child says the other roof is better in the rain, and that is true, and then shows how her tree house has the wide window where you can see the whole valley. Everyone believes her, about the roof and about the window. Telling the truth about the other side is what makes your truth believable.",
+  "grandma_view": "At the market in my day, the honest stall keeper was easy to spot. If you asked her for something her stall did not do well, she would tell you plainly and point you to the stall that did it better, even though it cost her the sale that morning. By winter, her stall had the longest line at the market, because the whole town had learned that every word she said about her own goods could be taken to the bank. The keepers who claimed their goods were best at everything were believed about nothing. A concession is not weakness, dear. It is the price of being believed about everything else you say, and wise people pay it gladly.",
+  "naya_view": "",
+  "ai_view": "",
+  "machine_view": {
+   "sn": "SN-5142",
+   "title": "Concede the Other Side's Strength Before You Make Your Case",
+   "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/17/WISDOM/SN-5142/IB-SMART-NOTE-20261217-sn5142-concede-the-other-sides-strength.md",
+   "truth_state": "CANDIDATE",
+   "lifecycle_state": "ACTIVE",
+   "machine_section": ""
+  },
+  "views_note": "Views derived 2026-12-22 from this note's published projection page sections at backfill time; derivation happened from the published page only — this capture remains a canonical reconstruction. The published page carries no WHAT-IT-ALL-MEANS section (six-note format); ai_view is left empty rather than synthesized."
+ },
+ "source": {
+  "ingestion": "canonical-reconstruction",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/17/WISDOM/SN-5142/IB-SMART-NOTE-20261217-sn5142-concede-the-other-sides-strength.md",
+  "provenance_note": "backfilled from published projection by the door-obligation fixer (House-Fire Law cure, 2026-10-21); no runtime provenance invented",
+  "publishing_commit": "ca88b57bf06d64026f1e8c429b32ab2f9de7bf90"
+ },
+ "schema": "naya.smart-note-capture.v2",
+ "lifecycle_state": "ACTIVE"
+}

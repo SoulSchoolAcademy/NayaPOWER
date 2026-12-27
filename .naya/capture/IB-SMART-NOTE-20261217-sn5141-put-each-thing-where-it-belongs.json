@@ -1,0 +1,35 @@
+{
+ "smart_note_id": "SN-5141",
+ "intelligence": {
+  "title": "Put Each Thing in the Place Where It Makes Sense",
+  "intelligent_block_id": "IB-SMART-NOTE-20261217-sn5141-put-each-thing-where-it-belongs",
+  "smart_note_id": "SN-5141",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/17/WISDOM/SN-5141/IB-SMART-NOTE-20261217-sn5141-put-each-thing-where-it-belongs.md",
+  "ingest": "canonical-reconstruction",
+  "ingest_note": "Backfilled intake record. Published as Markdown projection without preserved runtime capture; the door write landed the page with no capture and no registry entry, skipping the door's same-push obligation. Capture generated mechanically from the published page only by tools/check_door_obligation.py --fix on 2026-12-22. No runtime provenance invented.",
+  "ingested_at": "2026-12-22",
+  "essence": "When you cannot decide where something goes, the answer is to put it in the most intelligent place, the place where it makes sense to the person who will reach for it. A save belongs where the saved things live, a voice tool belongs inside the writing it serves, and an add button belongs on the surface you are standing on. Put a thing where its job is, and people find it without being taught.",
+  "human_view": "",
+  "simple_view": "Imagine your shoes lived in the kitchen cupboard, your spoon lived under your bed, and your book lived in the bathtub. Nothing would be lost, exactly, but every morning would be a long hunt and you would feel tired before the day even started. Now imagine each thing standing right where you use it: shoes by the door, spoon by the bowl, book by the lamp. The same house, the same things, but the day flows because each thing is home. That is what placement means. It is not about owning more things. It is about every thing standing where the hand that needs it will naturally reach.",
+  "grandma_view": "Every good housekeeper I ever knew ran her home on this one quiet law: a place for everything, and everything in its place. She did not buy fancy boxes or make long speeches about order. She simply put the scissors where the sewing was done and the medicine where the sick were tended, and she put them back there every single time. Visitors called her home peaceful without knowing why. The why was placement. When a thing stands where it belongs, nobody wastes their strength hunting, nobody shouts through the house asking where it went, and the work of the day gets the energy instead of the searching.",
+  "naya_view": "",
+  "ai_view": "",
+  "machine_view": {
+   "sn": "SN-5141",
+   "title": "Put Each Thing in the Place Where It Makes Sense",
+   "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/17/WISDOM/SN-5141/IB-SMART-NOTE-20261217-sn5141-put-each-thing-where-it-belongs.md",
+   "truth_state": "CANDIDATE",
+   "lifecycle_state": "ACTIVE",
+   "machine_section": ""
+  },
+  "views_note": "Views derived 2026-12-22 from this note's published projection page sections at backfill time; derivation happened from the published page only — this capture remains a canonical reconstruction. The published page carries no WHAT-IT-ALL-MEANS section (six-note format); ai_view is left empty rather than synthesized."
+ },
+ "source": {
+  "ingestion": "canonical-reconstruction",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/17/WISDOM/SN-5141/IB-SMART-NOTE-20261217-sn5141-put-each-thing-where-it-belongs.md",
+  "provenance_note": "backfilled from published projection by the door-obligation fixer (House-Fire Law cure, 2026-10-21); no runtime provenance invented",
+  "publishing_commit": "44264fd5b723be1396b1377e659000cc46d808d2"
+ },
+ "schema": "naya.smart-note-capture.v2",
+ "lifecycle_state": "ACTIVE"
+}

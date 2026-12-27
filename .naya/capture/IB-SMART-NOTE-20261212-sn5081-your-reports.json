@@ -1,0 +1,91 @@
+{
+ "smart_note_id": "SN-5081",
+ "intelligence": {
+  "title": "Daily Intelligence Report",
+  "intelligent_block_id": "IB-SMART-NOTE-20261212-sn5081-your-reports",
+  "smart_note_id": "SN-5081",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/12/NAYANET-LIBRARY/SN-5081/IB-SMART-NOTE-20261212-sn5081-your-reports.md",
+  "ingest": "canonical-reconstruction",
+  "ingest_note": "Backfilled intake record. Published as Markdown projection without preserved runtime capture; the door write landed the page with no capture and no registry entry, skipping the door's same-push obligation. Capture generated mechanically from the published page only by tools/check_door_obligation.py --fix on 2026-12-22. No runtime provenance invented.",
+  "ingested_at": "2026-12-22",
+  "essence": "Your Reports is designed as the room of record: the day's reports, gathered day after day, so you can open a past day and read what your network produced, what you produced, and what it all added up to. It is fed by the same seam as Intel Today, with the day's Smart Notes distilled into the day's report and filed here in the family format. Today the room does not yet serve those reports — at the last live audit it served only install instructions — so this note teaches the design and states that stand plainly.",
+  "human_view": "Your days, written back to you. Not surveillance — a mirror: the reports of what your network produced, what you produced, and what it all added up to, kept so any day can be revisited. That is the design of this room — and this note teaches it honestly, including the plain truth that the room does not yet show you those reports today.",
+  "simple_view": "It is meant to be your school report that you actually get to read — every day's work kept in a neat book, so you can flip back and see how far you have come. The book is designed and the shelf is named; the reports are not standing on it yet.",
+  "grandma_view": "It is meant to be the family ledger and the diary in one: what happened, what was learned, what it meant — kept faithfully, so nothing the family did together is ever lost to forgetting. We will not pretend the ledger is open on the table before it is.",
+  "naya_view": "We keep the record — and we keep our word about the record. The reports room is designed, its seam is named, and its stand today is stated in this note without dressing: not yet served.",
+  "ai_view": "",
+  "machine_view": {
+   "@context": "https://schema.org",
+   "@type": "Article",
+   "headline": "Daily Intelligence Report",
+   "description": "Your Reports is designed as the room of record: the day's reports, gathered day after day, so you can open a past day and read what your network produced, what you produced, and what it all added up to. It is fed by the same seam as Intel Today, with the day's Smart Notes distilled into the day's report and filed here in the family format. Today the room does not yet serve those reports — at the last live audit it served only install instructions — so this note teaches the design and states that stand plainly.",
+   "datePublished": "2026-12-12T19:37:01Z",
+   "articleSection": "NayaNET Library",
+   "keywords": "Your Reports, Daily Intelligence Reports, room of record, citizen reports, reports room design",
+   "topics": [
+    "Your Reports",
+    "Daily Intelligence",
+    "The Record"
+   ],
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "Your Reports"
+    },
+    {
+     "@type": "WebSite",
+     "name": "NayaNET",
+     "url": "https://nayanet.app/"
+    }
+   ],
+   "mentions": [
+    {
+     "@type": "Thing",
+     "name": "Smart Notes — Knowledge That Organizes Itself"
+    },
+    {
+     "@type": "Thing",
+     "name": "Intel Today"
+    }
+   ],
+   "author": {
+    "@type": "Organization",
+    "name": "NayaNET",
+    "url": "https://nayanet.app/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "NayaNET",
+    "url": "https://nayanet.app/"
+   },
+   "isPartOf": [
+    {
+     "@type": "CollectionPage",
+     "name": "NayaNET Library",
+     "url": "https://nayanet.app/hub"
+    },
+    {
+     "@type": "WebSite",
+     "name": "NayaNET",
+     "url": "https://nayanet.app/"
+    }
+   ],
+   "url": "https://nayanet.app/hub#/smart-notes/ibsmartnote20261212sn5081yourreports",
+   "sameAs": "https://github.com/SoulSchoolAcademy/NayaPOWER/blob/main/BRAIN/05-MEMORY/SMART-NOTES/2026/12/12/NAYANET-LIBRARY/SN-5081/IB-SMART-NOTE-20261212-sn5081-your-reports.md",
+   "sn": "SN-5081",
+   "title": "Daily Intelligence Report",
+   "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/12/NAYANET-LIBRARY/SN-5081/IB-SMART-NOTE-20261212-sn5081-your-reports.md",
+   "truth_state": "CANDIDATE",
+   "lifecycle_state": "ACTIVE"
+  },
+  "views_note": "Views derived 2026-12-22 from this note's published projection page sections at backfill time; derivation happened from the published page only — this capture remains a canonical reconstruction. The published page carries no WHAT-IT-ALL-MEANS section (six-note format); ai_view is left empty rather than synthesized."
+ },
+ "source": {
+  "ingestion": "canonical-reconstruction",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/12/NAYANET-LIBRARY/SN-5081/IB-SMART-NOTE-20261212-sn5081-your-reports.md",
+  "provenance_note": "backfilled from published projection by the door-obligation fixer (House-Fire Law cure, 2026-10-21); no runtime provenance invented",
+  "publishing_commit": "b88897da1ed1c5c4d1365c14e3a745e7af07867b"
+ },
+ "schema": "naya.smart-note-capture.v2",
+ "lifecycle_state": "ACTIVE"
+}

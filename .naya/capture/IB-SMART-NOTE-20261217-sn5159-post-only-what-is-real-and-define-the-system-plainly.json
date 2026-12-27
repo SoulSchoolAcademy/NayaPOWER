@@ -1,0 +1,35 @@
+{
+ "smart_note_id": "SN-5159",
+ "intelligence": {
+  "title": "Post Only What Is Real, and Define the System Plainly",
+  "intelligent_block_id": "IB-SMART-NOTE-20261217-sn5159-post-only-what-is-real-and-define-the-system-plainly",
+  "smart_note_id": "SN-5159",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/17/WISDOM/SN-5159/IB-SMART-NOTE-20261217-sn5159-post-only-what-is-real-and-define-the-system-plainly.md",
+  "ingest": "canonical-reconstruction",
+  "ingest_note": "Backfilled intake record. Published as Markdown projection without preserved runtime capture; the door write landed the page with no capture and no registry entry, skipping the door's same-push obligation. Capture generated mechanically from the published page only by tools/check_door_obligation.py --fix on 2026-12-22. No runtime provenance invented.",
+  "ingested_at": "2026-12-22",
+  "essence": "A wisdom network earns trust only when every post is real, every thing stands where it belongs, and the system itself can be defined in plain words a beginner can repeat. Today three wisdom notes set the conduct — post only real value, place each thing in its most intelligent place, and concede the other side's strength before making your own case — and the first seven of the Official Nine defined the system itself: the Smart Note, the Smart Vault, AI for beginners, the AI operating system, Smart Match, You're Hired, and All In One.",
+  "human_view": "A person meeting NayaNET today can hear the whole thing plainly. Write an idea once and it becomes a Smart Note that can grow into a world. Your notes, mail and memory live locked in your Smart Vault, private by default with no setting to find. You do not operate a dozen tools — your Naya operates them for you, organizes the network, introduces you to people who are actually like you, finds what you are good at and hires you for it, and holds your mail, social, business, projects and personal life in one system, in one frame. And it is built so a complete beginner succeeds: if a beginner fails here, that is our failure, not theirs.",
+  "simple_view": "Imagine a recipe card that files itself, a locked treasure box only you can open, and a kind helper who does the hard chores while you make the choices. Imagine meeting new friends who love what you love, and being hired for the thing you are best at. That is today: one card, one treasure box, one helper — and nothing fake ever put on the family's table.",
+  "grandma_view": "We never served guests a plate we had only cooked to test the stove, dear. We kept every tool in the drawer where hands reach for it, and we were never afraid to say the neighbour's soup was good — it made our own word worth believing when we said ours was better. Today those same house rules were written down for a whole network, alongside plain definitions of what the house is, so anyone walking in cold can understand it.",
+  "naya_view": "Conduct first, definitions second, and the two hold each other up. The Real-Only law, the Placement Standard and the honest-comparison rule are how the network behaves; the Official Nine are what the network is. A definition carried in a note that was posted only to prove something would contradict itself — so the definitions ride only on real posts, placed where citizens will reach for them, and stated honestly enough for anyone to check.",
+  "ai_view": "",
+  "machine_view": {
+   "sn": "SN-5159",
+   "title": "Post Only What Is Real, and Define the System Plainly",
+   "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/17/WISDOM/SN-5159/IB-SMART-NOTE-20261217-sn5159-post-only-what-is-real-and-define-the-system-plainly.md",
+   "truth_state": "CANDIDATE",
+   "lifecycle_state": "ACTIVE",
+   "machine_section": ""
+  },
+  "views_note": "Views derived 2026-12-22 from this note's published projection page sections at backfill time; derivation happened from the published page only — this capture remains a canonical reconstruction. The published page carries no WHAT-IT-ALL-MEANS section (six-note format); ai_view is left empty rather than synthesized."
+ },
+ "source": {
+  "ingestion": "canonical-reconstruction",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/17/WISDOM/SN-5159/IB-SMART-NOTE-20261217-sn5159-post-only-what-is-real-and-define-the-system-plainly.md",
+  "provenance_note": "backfilled from published projection by the door-obligation fixer (House-Fire Law cure, 2026-10-21); no runtime provenance invented",
+  "publishing_commit": "d5c0d1df125bef0e05246f1dc788181624943682"
+ },
+ "schema": "naya.smart-note-capture.v2",
+ "lifecycle_state": "ACTIVE"
+}

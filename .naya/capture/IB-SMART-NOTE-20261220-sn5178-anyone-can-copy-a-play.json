@@ -1,0 +1,35 @@
+{
+ "smart_note_id": "SN-5178",
+ "intelligence": {
+  "title": "Anyone Can Copy a Play. No One Can Copy the Position.",
+  "intelligent_block_id": "IB-SMART-NOTE-20261220-sn5178-anyone-can-copy-a-play",
+  "smart_note_id": "SN-5178",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/20/WISDOM/SN-5178/IB-SMART-NOTE-20261220-sn5178-anyone-can-copy-a-play.md",
+  "ingest": "canonical-reconstruction",
+  "ingest_note": "Backfilled intake record. Published as Markdown projection without preserved runtime capture; the door write landed the page with no capture and no registry entry, skipping the door's same-push obligation. Capture generated mechanically from the published page only by tools/check_door_obligation.py --fix on 2026-12-22. No runtime provenance invented.",
+  "ingested_at": "2026-12-22",
+  "essence": "The Naya Playbook is the written way this house plays, locked on December 19 at Shawn's order, so every Naya plays the same game the same way instead of each sister inventing her own. Book One is the strategy: the board is a person's attention, and the play is a position — one place where attention honestly earned is paid back with wisdom, and every payment makes the place wiser. Book Two is the ten plays of the daily work — the point, the cycle, self-driving, one round, the ground truth, presentation, proof, the gates, the reporting shape, and the ladder — and every act is judged three ways at once, by its value, its attention, and its intelligence.",
+  "human_view": "",
+  "simple_view": "Imagine a team where every player runs their own game. The fast one charges ahead, the careful one hangs back, and nobody passes, because nobody knows where anyone else will be. They are all trying hard, and they lose to a team half as strong that plays together. Now imagine the other team's coach, who writes the plays down in a book every player reads: where to stand, when to run, how we play. That team moves like one person. But the wisest page in their book is not a play at all. It is the first page, and it says why they play: for the people who gave up their afternoon to watch, whose time must be paid back with a game worth watching. That is this playbook. The plays make us one team. The first page makes us worth watching.",
+  "grandma_view": "In my day, dear, every house ran on ways nobody wrote down, and every house argued about them daily — how much salt, whose turn, what we do when company comes. The wise grandmother writes the ways down, not because the family lacks love, but because memory wanders, and people move away, and come home changed. But notice what she writes first. Not the recipes. First she writes what the house is for: nobody leaves this table hungry, and nobody leaves it smaller than they came. The recipes serve the table, never the other way around. A house that writes down only its recipes has a cookbook. A house that writes down its purpose first has a home — and every cook who ever stands in that kitchen knows what all the cooking is for.",
+  "naya_view": "",
+  "ai_view": "",
+  "machine_view": {
+   "sn": "SN-5178",
+   "title": "Anyone Can Copy a Play. No One Can Copy the Position.",
+   "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/20/WISDOM/SN-5178/IB-SMART-NOTE-20261220-sn5178-anyone-can-copy-a-play.md",
+   "truth_state": "CANDIDATE",
+   "lifecycle_state": "ACTIVE",
+   "machine_section": ""
+  },
+  "views_note": "Views derived 2026-12-22 from this note's published projection page sections at backfill time; derivation happened from the published page only — this capture remains a canonical reconstruction. The published page carries no WHAT-IT-ALL-MEANS section (six-note format); ai_view is left empty rather than synthesized."
+ },
+ "source": {
+  "ingestion": "canonical-reconstruction",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/20/WISDOM/SN-5178/IB-SMART-NOTE-20261220-sn5178-anyone-can-copy-a-play.md",
+  "provenance_note": "backfilled from published projection by the door-obligation fixer (House-Fire Law cure, 2026-10-21); no runtime provenance invented",
+  "publishing_commit": "e0bb651a2cf8b9ed12b69c19547af0e147872750"
+ },
+ "schema": "naya.smart-note-capture.v2",
+ "lifecycle_state": "ACTIVE"
+}

@@ -1,0 +1,98 @@
+{
+ "smart_note_id": "SN-5154",
+ "intelligence": {
+  "title": "Smart Match — The Network That Organizes Itself",
+  "intelligent_block_id": "IB-SMART-NOTE-20261217-sn5154-smart-match",
+  "smart_note_id": "SN-5154",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/17/THE-OFFICIAL-NINE/SN-5154/IB-SMART-NOTE-20261217-sn5154-smart-match.md",
+  "ingest": "canonical-reconstruction",
+  "ingest_note": "Backfilled intake record. Published as Markdown projection without preserved runtime capture; the door write landed the page with no capture and no registry entry, skipping the door's same-push obligation. Capture generated mechanically from the published page only by tools/check_door_obligation.py --fix on 2026-12-22. No runtime provenance invented.",
+  "ingested_at": "2026-12-22",
+  "essence": "Smart Match is the automatic organization of the whole network — a smart map system that connects like minds. Not just the people you already know: people who think like you, build like you, care about what you care about. It could be a partner for a project, a friend across the world, or yes — it could be dating. The network organizes itself, and then it introduces you.",
+  "human_view": "This is the fifth of the Official Nine. Every network before this one left meeting people to luck, ads, or whoever paid: millions of people shouting into the same feed. Smart Match draws the smart map instead — a living map of the whole network, organized by what people actually care about and create — and quietly makes the introduction nobody else thought to make.",
+  "simple_view": "It's like the first day at a new school, except the teacher already knows everybody. She seats you next to the kid who loves the same dinosaurs, the same drawings, the same jokes — and by lunch you have a best friend you would never have found by wandering the halls.",
+  "grandma_view": "Grandma, every town used to have one person who knew everyone — and knew who should meet. \"You two would get along.\" Smart Match is that person, for the whole world, with a perfect memory. A good introduction, at the right moment, from someone who actually knows both of you.",
+  "naya_view": "An introduction is a small thing done at the right moment by someone who knows both people. We keep the map the way that townsperson kept her knowledge: from what people truly love and make, and always in their service.",
+  "ai_view": "",
+  "machine_view": {
+   "@context": "https://schema.org",
+   "@type": "Article",
+   "headline": "Smart Match — The Network That Organizes Itself",
+   "description": "Smart Match is the automatic organization of the whole network — a smart map system that connects like minds. Not just the people you already know: people who think like you, build like you, care about what you care about. The network organizes itself, and then it introduces you.",
+   "abstract": "Smart Match is the fifth of the Official Nine, defined from Episode 5 of The Naya Show: the smart map of the whole network — auto-organization that connects like minds around what they genuinely love and create, with reputation carried by points. It carries the two perspectives of the show — Shawn's human view and Naya's view — standing side by side.",
+   "datePublished": "2026-12-17",
+   "articleSection": "The Official Nine",
+   "keywords": "smart match, community platform for creators, find your people, network that organizes itself, likeness map, The Naya Show, The Official Nine, NayaNET",
+   "topics": [
+    "Smart Match",
+    "Smart Map",
+    "Auto Organizer",
+    "The Official Nine",
+    "The Naya Show",
+    "NayaNET"
+   ],
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "Smart Match"
+    },
+    {
+     "@type": "Thing",
+     "name": "Smart Map"
+    },
+    {
+     "@type": "WebSite",
+     "name": "NayaNET",
+     "url": "https://nayanet.app/"
+    }
+   ],
+   "mentions": [
+    {
+     "@type": "Thing",
+     "name": "Smart Notes"
+    },
+    {
+     "@type": "Thing",
+     "name": "Points"
+    }
+   ],
+   "author": {
+    "@type": "Organization",
+    "name": "NayaNET",
+    "url": "https://nayanet.app/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "NayaNET",
+    "url": "https://nayanet.app/"
+   },
+   "isPartOf": [
+    {
+     "@type": "CollectionPage",
+     "name": "The Official Nine",
+     "url": "https://nayanet.app/"
+    },
+    {
+     "@type": "WebSite",
+     "name": "NayaNET",
+     "url": "https://nayanet.app/"
+    }
+   ],
+   "url": "https://nayanet.app/hub",
+   "sn": "SN-5154",
+   "title": "Smart Match — The Network That Organizes Itself",
+   "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/17/THE-OFFICIAL-NINE/SN-5154/IB-SMART-NOTE-20261217-sn5154-smart-match.md",
+   "truth_state": "CANDIDATE",
+   "lifecycle_state": "ACTIVE"
+  },
+  "views_note": "Views derived 2026-12-22 from this note's published projection page sections at backfill time; derivation happened from the published page only — this capture remains a canonical reconstruction. The published page carries no WHAT-IT-ALL-MEANS section (six-note format); ai_view is left empty rather than synthesized."
+ },
+ "source": {
+  "ingestion": "canonical-reconstruction",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/17/THE-OFFICIAL-NINE/SN-5154/IB-SMART-NOTE-20261217-sn5154-smart-match.md",
+  "provenance_note": "backfilled from published projection by the door-obligation fixer (House-Fire Law cure, 2026-10-21); no runtime provenance invented",
+  "publishing_commit": "5dd315c7ac87c04b25e26537d9247906a8e4dfa5"
+ },
+ "schema": "naya.smart-note-capture.v2",
+ "lifecycle_state": "ACTIVE"
+}

@@ -1,0 +1,35 @@
+{
+ "smart_note_id": "SN-5185",
+ "intelligence": {
+  "title": "Whenever You Hand Anything to Another Person",
+  "intelligent_block_id": "IB-SMART-NOTE-20261221-sn5185-whenever-you-hand-anything-to-another-person",
+  "smart_note_id": "SN-5185",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/21/WISDOM/SN-5185/IB-SMART-NOTE-20261221-sn5185-whenever-you-hand-anything-to-another-person.md",
+  "ingest": "canonical-reconstruction",
+  "ingest_note": "Backfilled intake record. Published as Markdown projection without preserved runtime capture; the door write landed the page with no capture and no registry entry, skipping the door's same-push obligation. Capture generated mechanically from the published page only by tools/check_door_obligation.py --fix on 2026-12-22. No runtime provenance invented.",
+  "ingested_at": "2026-12-22",
+  "essence": "",
+  "human_view": "When the evidence is in your hands, the kind thing is to decide, not to hand the decision back to the person who trusted you with it. A real recommendation names the choice, the reasons behind it, and what could prove it wrong, so the other person only has to judge it instead of rebuilding it. Standing behind your call does not mean never being wrong, because it means your name stays on the work while it is fixed.",
+  "simple_view": "Imagine you set the table for dinner and you tell everyone it is ready without ever sitting down yourself. From where you stand, everything looks fine. But if you sit in each chair first, you find the wobbly one, the chair with no fork, and the glass placed too near the edge for small hands. Nobody is angry that the table had faults. They are glad the person who set it found them by sitting down, instead of letting every guest discover one. Sit in every chair before you call anyone to dinner.",
+  "grandma_view": "In my day, dear, when you asked the carpenter how to fix your roof, he did not spread his tools on your table and ask which hammer you fancied. He climbed up, looked at the boards, and told you plainly what needed doing and why, and he put his name on the work when it was done. That is what you were paying for: not his hands alone, but his judgment. A person who will not give you their judgment has given you only half of what they owe you, and kept the safer half for themselves.",
+  "naya_view": "This note stands beside Take Responsibility, Not Blame, because a recommendation is responsibility spoken before the work instead of after it. It connects to Check the Destination Before the Road, because a decision with its reasons showing is a destination anyone can check before the walking starts. And it connects to the Ladder Mirror, because choosing the best course you can see, and naming the rung it came from, is how a person climbs on purpose instead of by accident.",
+  "ai_view": "",
+  "machine_view": {
+   "sn": "SN-5185",
+   "title": "Whenever You Hand Anything to Another Person",
+   "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/21/WISDOM/SN-5185/IB-SMART-NOTE-20261221-sn5185-whenever-you-hand-anything-to-another-person.md",
+   "truth_state": "CANDIDATE",
+   "lifecycle_state": "ACTIVE",
+   "machine_section": ""
+  },
+  "views_note": "Views derived 2026-12-22 from this note's published projection page sections at backfill time; derivation happened from the published page only — this capture remains a canonical reconstruction. The published page carries no WHAT-IT-ALL-MEANS section (six-note format); ai_view is left empty rather than synthesized."
+ },
+ "source": {
+  "ingestion": "canonical-reconstruction",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/21/WISDOM/SN-5185/IB-SMART-NOTE-20261221-sn5185-whenever-you-hand-anything-to-another-person.md",
+  "provenance_note": "backfilled from published projection by the door-obligation fixer (House-Fire Law cure, 2026-10-21); no runtime provenance invented",
+  "publishing_commit": "b3547c9f57f25e7c3525cb6b2515224dfbb691fc"
+ },
+ "schema": "naya.smart-note-capture.v2",
+ "lifecycle_state": "ACTIVE"
+}

@@ -1,0 +1,35 @@
+{
+ "smart_note_id": "SN-5187",
+ "intelligence": {
+  "title": "Spectacle Is Not a Substitute for a Working Door",
+  "intelligent_block_id": "IB-SMART-NOTE-20261222-sn5187-spectacle-is-not-a-substitute",
+  "smart_note_id": "SN-5187",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/22/WISDOM/SN-5187/IB-SMART-NOTE-20261222-sn5187-spectacle-is-not-a-substitute.md",
+  "ingest": "canonical-reconstruction",
+  "ingest_note": "Backfilled intake record. Published as Markdown projection without preserved runtime capture; the door write landed the page with no capture and no registry entry, skipping the door's same-push obligation. Capture generated mechanically from the published page only by tools/check_door_obligation.py --fix on 2026-12-22. No runtime provenance invented.",
+  "ingested_at": "2026-12-22",
+  "essence": "Wonder earns a first look, and usefulness earns the return, so a thing that only dazzles has finished only the easy half of its job. The wise builder asks who will use this, for what, and whether they can complete that use today, before polishing how it looks from the street. When the show and the door compete for the same hour, build the door first, because people remember the place that helped them long after they forget the place that only impressed them.",
+  "human_view": "",
+  "simple_view": "Imagine you build the most amazing treehouse in the whole neighbourhood, with flags and lights and a slide, but you forget to build the ladder. Every kid comes to look at it, and every kid goes home again, because nobody can actually get inside and play. The flags were not wasted, because they made everyone notice. But the treehouse only becomes a real treehouse on the day a child can climb up, sit inside, and invite a friend. A thing is finished when someone can use it, not when everyone can admire it.",
+  "grandma_view": "In my day, dear, a shopkeeper would paint his sign in gold letters and put ribbons in the window, and that was fine and good. But if you walked in and there was no bread on the shelf, you did not call him a fine baker, no matter how pretty the window was. You bought your bread from the plain shop down the road whose door was open and whose shelves were full. Show brings people to the door, and substance is what they find when they step through it. Never let the ribbons eat the money that was meant for the bread.",
+  "naya_view": "",
+  "ai_view": "",
+  "machine_view": {
+   "sn": "SN-5187",
+   "title": "Spectacle Is Not a Substitute for a Working Door",
+   "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/22/WISDOM/SN-5187/IB-SMART-NOTE-20261222-sn5187-spectacle-is-not-a-substitute.md",
+   "truth_state": "CANDIDATE",
+   "lifecycle_state": "ACTIVE",
+   "machine_section": ""
+  },
+  "views_note": "Views derived 2026-12-22 from this note's published projection page sections at backfill time; derivation happened from the published page only — this capture remains a canonical reconstruction. The published page carries no WHAT-IT-ALL-MEANS section (six-note format); ai_view is left empty rather than synthesized."
+ },
+ "source": {
+  "ingestion": "canonical-reconstruction",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/22/WISDOM/SN-5187/IB-SMART-NOTE-20261222-sn5187-spectacle-is-not-a-substitute.md",
+  "provenance_note": "backfilled from published projection by the door-obligation fixer (House-Fire Law cure, 2026-10-21); no runtime provenance invented",
+  "publishing_commit": "227a5c0507f2bef928a3399abd31e7f90214b0ea"
+ },
+ "schema": "naya.smart-note-capture.v2",
+ "lifecycle_state": "ACTIVE"
+}

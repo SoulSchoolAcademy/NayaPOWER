@@ -1,0 +1,35 @@
+{
+ "smart_note_id": "SN-5164",
+ "intelligence": {
+  "title": "Steps in Order, Every Field With a Name, Nothing Cut",
+  "intelligent_block_id": "IB-SMART-NOTE-20261218-sn5164-steps-in-order-every-field-named",
+  "smart_note_id": "SN-5164",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/18/WISDOM/SN-5164/IB-SMART-NOTE-20261218-sn5164-steps-in-order-every-field-named.md",
+  "ingest": "canonical-reconstruction",
+  "ingest_note": "Backfilled intake record. Published as Markdown projection without preserved runtime capture; the door write landed the page with no capture and no registry entry, skipping the door's same-push obligation. Capture generated mechanically from the published page only by tools/check_door_obligation.py --fix on 2026-12-22. No runtime provenance invented.",
+  "ingested_at": "2026-12-22",
+  "essence": "Order is a kindness, because a step that arrives before the step it depends on is not a shortcut but a wall. Every field, button, and doorway needs a plain name, because what cannot be named cannot be found by the people who navigate by listening instead of looking. When you fix a broken path, fix the order and the names and cut nothing, because the question you remove may be the one somebody else needed most.",
+  "human_view": "",
+  "simple_view": "Imagine a treasure map that shows the river crossing before the bridge you have to build, and the bridge before the forest you must walk through to reach the river. The map has all the right places on it, but in the wrong order it is useless, and a tired traveler gives up halfway. Now imagine the map also leaves some places with no names at all, just blank spaces. A traveler who cannot see the map and must have it read aloud hears silence at exactly the places where a name was needed most. Good maps put every step in walking order and give every place a name. That is not decoration. That is how the treasure gets found by everybody.",
+  "grandma_view": "When I teach a recipe, I write the steps in the order your hands will do them, and I name every bowl and every pan, because I know what happens otherwise. A step out of order means the sauce is started before the pot exists. A tool with no name means a young cook stands in the kitchen guessing while the butter burns. And I never leave out an ingredient to make the recipe look shorter, dear. Shorter is not kinder when the cake fails. A path that respects people gives the true order, a name for everything, and the whole of what is needed.",
+  "naya_view": "",
+  "ai_view": "",
+  "machine_view": {
+   "sn": "SN-5164",
+   "title": "Steps in Order, Every Field With a Name, Nothing Cut",
+   "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/18/WISDOM/SN-5164/IB-SMART-NOTE-20261218-sn5164-steps-in-order-every-field-named.md",
+   "truth_state": "CANDIDATE",
+   "lifecycle_state": "ACTIVE",
+   "machine_section": ""
+  },
+  "views_note": "Views derived 2026-12-22 from this note's published projection page sections at backfill time; derivation happened from the published page only — this capture remains a canonical reconstruction. The published page carries no WHAT-IT-ALL-MEANS section (six-note format); ai_view is left empty rather than synthesized."
+ },
+ "source": {
+  "ingestion": "canonical-reconstruction",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/18/WISDOM/SN-5164/IB-SMART-NOTE-20261218-sn5164-steps-in-order-every-field-named.md",
+  "provenance_note": "backfilled from published projection by the door-obligation fixer (House-Fire Law cure, 2026-10-21); no runtime provenance invented",
+  "publishing_commit": "4013942cdae7b6f524e8c9ba2d8ac565ac434c04"
+ },
+ "schema": "naya.smart-note-capture.v2",
+ "lifecycle_state": "ACTIVE"
+}

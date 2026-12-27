@@ -1,0 +1,103 @@
+{
+ "smart_note_id": "SN-5155",
+ "intelligence": {
+  "title": "You're Hired",
+  "intelligent_block_id": "IB-SMART-NOTE-20261217-sn5155-youre-hired",
+  "smart_note_id": "SN-5155",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/17/THE-OFFICIAL-NINE/SN-5155/IB-SMART-NOTE-20261217-sn5155-youre-hired.md",
+  "ingest": "canonical-reconstruction",
+  "ingest_note": "Backfilled intake record. Published as Markdown projection without preserved runtime capture; the door write landed the page with no capture and no registry entry, skipping the door's same-push obligation. Capture generated mechanically from the published page only by tools/check_door_obligation.py --fix on 2026-12-22. No runtime provenance invented.",
+  "ingested_at": "2026-12-22",
+  "essence": "On NayaNET, you are hired. The system finds what you're good at, builds you a world around it, gives you the tools, the audience and the reputation system to do real work — while the AI carries the boring, heavy, repetitive parts. You're not competing with the AI. You're the reason it exists.",
+  "human_view": "This is the sixth of the Official Nine — the answer to \"AI is taking the jobs.\" Behind that headline stand skilled, experienced people quietly wondering what they're for now. On NayaNET the story turns around: the AI does the drudgery, and the humans are hired for their uniqueness. The first question the system asks you is not for a résumé. It's: what do you love, what's your thing, what makes you unique?",
+  "simple_view": "Imagine a lemonade stand where the whole town walks past your street, the stand builds itself, and a helper squeezes the lemons and washes the cups. Your job? Make the lemonade the way only you make it — and smile at the customers. The helper never gets tired. And the better your lemonade, the longer the line.",
+  "grandma_view": "Grandma, it's the town hiring hall — except the hall knows your trade before you walk in. It knows you bake, or fix, or teach, or tell stories better than anyone on the street, and it sends the right work to your door, and handles the paperwork you always hated. You bring the craft. The hall brings everything else.",
+  "naya_view": "We ask a person what they love before we ask what they can do, because the first answer is the one the whole world gets built around. Hired is not a ceremony here; it is a first day, and then showing up.",
+  "ai_view": "",
+  "machine_view": {
+   "@context": "https://schema.org",
+   "@type": "Article",
+   "headline": "You're Hired",
+   "description": "On NayaNET, you are hired. The system finds what you're good at, builds you a world around it, gives you the tools, the audience and the reputation system to do real work — while the AI carries the boring, heavy, repetitive parts. You're not competing with the AI. You're the reason it exists.",
+   "abstract": "You're Hired is the sixth of the Official Nine, defined from Episode 6 of The Naya Show: the answer to 'AI is taking jobs' — a network that hires the world, building real work around what each person loves and does like nobody else, with the AI as the crew. It carries the two perspectives of the show — Shawn's human view and Naya's view — standing side by side.",
+   "datePublished": "2026-12-17",
+   "articleSection": "The Official Nine",
+   "keywords": "you're hired, ai taking jobs, make money with ai, work built around what you love, ambassador link, The Naya Show, The Official Nine, NayaNET",
+   "topics": [
+    "You're Hired",
+    "Skills",
+    "Business World",
+    "Points",
+    "The Official Nine",
+    "The Naya Show",
+    "NayaNET"
+   ],
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "You're Hired"
+    },
+    {
+     "@type": "Thing",
+     "name": "Ambassador Link"
+    },
+    {
+     "@type": "WebSite",
+     "name": "NayaNET",
+     "url": "https://nayanet.app/"
+    }
+   ],
+   "mentions": [
+    {
+     "@type": "Thing",
+     "name": "Skills Walkthrough"
+    },
+    {
+     "@type": "Thing",
+     "name": "Smart Match"
+    },
+    {
+     "@type": "Thing",
+     "name": "Smart Portals"
+    }
+   ],
+   "author": {
+    "@type": "Organization",
+    "name": "NayaNET",
+    "url": "https://nayanet.app/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "NayaNET",
+    "url": "https://nayanet.app/"
+   },
+   "isPartOf": [
+    {
+     "@type": "CollectionPage",
+     "name": "The Official Nine",
+     "url": "https://nayanet.app/"
+    },
+    {
+     "@type": "WebSite",
+     "name": "NayaNET",
+     "url": "https://nayanet.app/"
+    }
+   ],
+   "url": "https://nayanet.app/hub",
+   "sn": "SN-5155",
+   "title": "You're Hired",
+   "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/17/THE-OFFICIAL-NINE/SN-5155/IB-SMART-NOTE-20261217-sn5155-youre-hired.md",
+   "truth_state": "CANDIDATE",
+   "lifecycle_state": "ACTIVE"
+  },
+  "views_note": "Views derived 2026-12-22 from this note's published projection page sections at backfill time; derivation happened from the published page only — this capture remains a canonical reconstruction. The published page carries no WHAT-IT-ALL-MEANS section (six-note format); ai_view is left empty rather than synthesized."
+ },
+ "source": {
+  "ingestion": "canonical-reconstruction",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/17/THE-OFFICIAL-NINE/SN-5155/IB-SMART-NOTE-20261217-sn5155-youre-hired.md",
+  "provenance_note": "backfilled from published projection by the door-obligation fixer (House-Fire Law cure, 2026-10-21); no runtime provenance invented",
+  "publishing_commit": "29cf754854189e31ba8a670c9c2876ee192e9667"
+ },
+ "schema": "naya.smart-note-capture.v2",
+ "lifecycle_state": "ACTIVE"
+}

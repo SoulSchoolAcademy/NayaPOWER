@@ -1,0 +1,35 @@
+{
+ "smart_note_id": "SN-5183",
+ "intelligence": {
+  "title": "Give the Whole Picture, Not Just the Pointer",
+  "intelligent_block_id": "IB-SMART-NOTE-20261221-sn5183-give-the-whole-picture",
+  "smart_note_id": "SN-5183",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/21/WISDOM/SN-5183/IB-SMART-NOTE-20261221-sn5183-give-the-whole-picture.md",
+  "ingest": "canonical-reconstruction",
+  "ingest_note": "Backfilled intake record. Published as Markdown projection without preserved runtime capture; the door write landed the page with no capture and no registry entry, skipping the door's same-push obligation. Capture generated mechanically from the published page only by tools/check_door_obligation.py --fix on 2026-12-22. No runtime provenance invented.",
+  "ingested_at": "2026-12-22",
+  "essence": "A pointer tells a person where a thing is, while a whole picture tells them what it is, how good it is, and what still needs work. The sender has already seen the thing up close, so the sender is the one who can honestly name its strengths and its faults. Giving the whole picture respects the other person's time, because their part becomes judging your account instead of repeating your walk.",
+  "human_view": "",
+  "simple_view": "Imagine you built a tall tower and you run to tell your friend it is ready. Just shouting, it is in the garden, come and see, makes your friend do all the discovering alone. Maybe one side leans and you already know it leans. The kind way is to walk over together and say, here it stands, this side is strong, this side leans a little, and here is how I will brace it. Now your friend can enjoy the tower and trust your words at the same time. A friend who hides the leaning side teaches you to check everything they ever show you twice.",
+  "grandma_view": "In my day, dear, nobody handed over a basket of apples with a note that only said, apples. You lifted the cloth, you showed the good ones on top and you said plainly if a few at the bottom were bruised, and you told them what the apples were for. That was not poor selling, that was good manners. People came back to the stall that told them the truth in advance, because buying there cost them no surprises. The stall that only pointed at the basket saved itself a minute and spent its customers an hour.",
+  "naya_view": "",
+  "ai_view": "",
+  "machine_view": {
+   "sn": "SN-5183",
+   "title": "Give the Whole Picture, Not Just the Pointer",
+   "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/21/WISDOM/SN-5183/IB-SMART-NOTE-20261221-sn5183-give-the-whole-picture.md",
+   "truth_state": "CANDIDATE",
+   "lifecycle_state": "ACTIVE",
+   "machine_section": ""
+  },
+  "views_note": "Views derived 2026-12-22 from this note's published projection page sections at backfill time; derivation happened from the published page only — this capture remains a canonical reconstruction. The published page carries no WHAT-IT-ALL-MEANS section (six-note format); ai_view is left empty rather than synthesized."
+ },
+ "source": {
+  "ingestion": "canonical-reconstruction",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/21/WISDOM/SN-5183/IB-SMART-NOTE-20261221-sn5183-give-the-whole-picture.md",
+  "provenance_note": "backfilled from published projection by the door-obligation fixer (House-Fire Law cure, 2026-10-21); no runtime provenance invented",
+  "publishing_commit": "a8e95219db81d093e5364bfd84c8176fa5cbbd26"
+ },
+ "schema": "naya.smart-note-capture.v2",
+ "lifecycle_state": "ACTIVE"
+}

@@ -1,0 +1,102 @@
+{
+ "smart_note_id": "SN-5157",
+ "intelligence": {
+  "title": "Smart Portals — Your Door, Your Rules, Your Revenue",
+  "intelligent_block_id": "IB-SMART-NOTE-20261217-sn5157-smart-portals",
+  "smart_note_id": "SN-5157",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/17/THE-OFFICIAL-NINE/SN-5157/IB-SMART-NOTE-20261217-sn5157-smart-portals.md",
+  "ingest": "canonical-reconstruction",
+  "ingest_note": "Backfilled intake record. Published as Markdown projection without preserved runtime capture; the door write landed the page with no capture and no registry entry, skipping the door's same-push obligation. Capture generated mechanically from the published page only by tools/check_door_obligation.py --fix on 2026-12-22. No runtime provenance invented.",
+  "ingested_at": "2026-12-22",
+  "essence": "A Smart Portal is your own entrance on NayaNET: a page for your membership, your club, your course, your lessons — any digital product or service. It can be free, or paid behind a paywall. Some content you give away to welcome people in; the exclusive content lives behind your door — and you make money on the back end.",
+  "human_view": "This is the eighth of the Official Nine. Every creator and teacher knows the story: you build an audience on somebody else's land — and watch the rent go up, the rules change, or the door close. A Smart Portal is the opposite of that story: your own door, built live from a template — the feature page, the buy button, the purchase, the code arriving by email, and the member walking through their own door with it.",
+  "simple_view": "It's a clubhouse you own. On open days, everybody can come in and play. On members' nights, you need the secret code — and the code arrives in your mailbox, like a golden ticket. You decide who gets a ticket, what it costs, and what's inside. It's your clubhouse.",
+  "grandma_view": "Grandma, it's like renting the community hall — except you keep the guest list, you run the ticket box, and nobody can change the locks on you. People pay at the door, or you wave your friends in free, and at the end of the night the takings are shared fair and square.",
+  "naya_view": "A door is a promise: who is welcomed, who is charged, and who decides. We put that promise in the citizen's hands — their guest list, their ticket box, their locks — and nobody changes them.",
+  "ai_view": "",
+  "machine_view": {
+   "@context": "https://schema.org",
+   "@type": "Article",
+   "headline": "Smart Portals — Your Door, Your Rules, Your Revenue",
+   "description": "A Smart Portal is your own entrance on NayaNET: a page for your membership, your club, your course, your lessons — any digital product or service. It can be free, or paid behind a paywall. Some content you give away to welcome people in; the exclusive content lives behind your door — and you make money on the back end.",
+   "abstract": "Smart Portals are the eighth of the Official Nine, defined from Episode 8 of The Naya Show: every citizen's own high-converting entrance — memberships, clubs, courses and lessons behind their own door and paywall, with the access code delivered by mail. It carries the two perspectives of the show — Shawn's human view and Naya's view — standing side by side.",
+   "datePublished": "2026-12-17",
+   "articleSection": "The Official Nine",
+   "keywords": "smart portals, best online course platform, how to create a membership site, membership site, paywall, online community platform, The Naya Show, The Official Nine, NayaNET",
+   "topics": [
+    "Smart Portals",
+    "Membership Website",
+    "Online Course Platform",
+    "The Official Nine",
+    "The Naya Show",
+    "NayaNET"
+   ],
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "Smart Portals"
+    },
+    {
+     "@type": "Thing",
+     "name": "Portal"
+    },
+    {
+     "@type": "WebSite",
+     "name": "NayaNET",
+     "url": "https://nayanet.app/"
+    }
+   ],
+   "mentions": [
+    {
+     "@type": "Thing",
+     "name": "Smart Mail"
+    },
+    {
+     "@type": "Thing",
+     "name": "Smart Match"
+    },
+    {
+     "@type": "Thing",
+     "name": "Universal Template"
+    }
+   ],
+   "author": {
+    "@type": "Organization",
+    "name": "NayaNET",
+    "url": "https://nayanet.app/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "NayaNET",
+    "url": "https://nayanet.app/"
+   },
+   "isPartOf": [
+    {
+     "@type": "CollectionPage",
+     "name": "The Official Nine",
+     "url": "https://nayanet.app/"
+    },
+    {
+     "@type": "WebSite",
+     "name": "NayaNET",
+     "url": "https://nayanet.app/"
+    }
+   ],
+   "url": "https://nayanet.app/hub",
+   "sn": "SN-5157",
+   "title": "Smart Portals — Your Door, Your Rules, Your Revenue",
+   "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/17/THE-OFFICIAL-NINE/SN-5157/IB-SMART-NOTE-20261217-sn5157-smart-portals.md",
+   "truth_state": "CANDIDATE",
+   "lifecycle_state": "ACTIVE"
+  },
+  "views_note": "Views derived 2026-12-22 from this note's published projection page sections at backfill time; derivation happened from the published page only — this capture remains a canonical reconstruction. The published page carries no WHAT-IT-ALL-MEANS section (six-note format); ai_view is left empty rather than synthesized."
+ },
+ "source": {
+  "ingestion": "canonical-reconstruction",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/17/THE-OFFICIAL-NINE/SN-5157/IB-SMART-NOTE-20261217-sn5157-smart-portals.md",
+  "provenance_note": "backfilled from published projection by the door-obligation fixer (House-Fire Law cure, 2026-10-21); no runtime provenance invented",
+  "publishing_commit": "02962acdb912ce9e75bfcf2e676caad194c87700"
+ },
+ "schema": "naya.smart-note-capture.v2",
+ "lifecycle_state": "ACTIVE"
+}

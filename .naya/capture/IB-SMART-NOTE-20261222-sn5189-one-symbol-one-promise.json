@@ -1,0 +1,35 @@
+{
+ "smart_note_id": "SN-5189",
+ "intelligence": {
+  "title": "One Symbol Keeps One Promise",
+  "intelligent_block_id": "IB-SMART-NOTE-20261222-sn5189-one-symbol-one-promise",
+  "smart_note_id": "SN-5189",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/22/WISDOM/SN-5189/IB-SMART-NOTE-20261222-sn5189-one-symbol-one-promise.md",
+  "ingest": "canonical-reconstruction",
+  "ingest_note": "Backfilled intake record. Published as Markdown projection without preserved runtime capture; the door write landed the page with no capture and no registry entry, skipping the door's same-push obligation. Capture generated mechanically from the published page only by tools/check_door_obligation.py --fix on 2026-12-22. No runtime provenance invented.",
+  "ingested_at": "2026-12-22",
+  "essence": "A symbol earns trust by doing the same thing every time, so the person seeing it can act without stopping to wonder what it means today. Giving a trusted sign a second job feels efficient to the maker, because the sign is already there and already easy to reach. But the saving is an illusion, since every user pays the guessing cost again and again, while a new sign with its own clear job costs the maker only once.",
+  "human_view": "",
+  "simple_view": "Imagine the red octagon at the corner suddenly meant slow down on Mondays and stop on Tuesdays. Drivers would creep up to it every single day, squinting and wondering which day it was, and the sign that was supposed to keep everyone safe would start causing the very confusion it was built to prevent. That is why the stop sign only ever says one thing. When you need a new instruction on the road, you make a new sign, in its own shape, with its own clear job. One sign, one promise, and everybody can move with confidence.",
+  "grandma_view": "In my day, dear, the bell on the shop door rang when a customer came in, and only for that, and the shopkeeper never had to look up and wonder whether it was a customer or the cat. If he had also tied that bell to the oven timer and the telephone, he would have spent his whole day guessing at his own bell. Tools and signs in a house work the same way: the kettle whistles for water, the clock chimes for the hour, and nobody stands in the kitchen decoding. Keep each signal to its one meaning and the whole house runs calm.",
+  "naya_view": "",
+  "ai_view": "",
+  "machine_view": {
+   "sn": "SN-5189",
+   "title": "One Symbol Keeps One Promise",
+   "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/22/WISDOM/SN-5189/IB-SMART-NOTE-20261222-sn5189-one-symbol-one-promise.md",
+   "truth_state": "CANDIDATE",
+   "lifecycle_state": "ACTIVE",
+   "machine_section": ""
+  },
+  "views_note": "Views derived 2026-12-22 from this note's published projection page sections at backfill time; derivation happened from the published page only — this capture remains a canonical reconstruction. The published page carries no WHAT-IT-ALL-MEANS section (six-note format); ai_view is left empty rather than synthesized."
+ },
+ "source": {
+  "ingestion": "canonical-reconstruction",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/22/WISDOM/SN-5189/IB-SMART-NOTE-20261222-sn5189-one-symbol-one-promise.md",
+  "provenance_note": "backfilled from published projection by the door-obligation fixer (House-Fire Law cure, 2026-10-21); no runtime provenance invented",
+  "publishing_commit": "0a324c185cfa584dd5c55ef89dcb3dfb3a6cd85e"
+ },
+ "schema": "naya.smart-note-capture.v2",
+ "lifecycle_state": "ACTIVE"
+}

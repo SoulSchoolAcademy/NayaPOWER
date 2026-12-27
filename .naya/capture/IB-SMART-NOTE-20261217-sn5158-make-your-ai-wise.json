@@ -1,0 +1,104 @@
+{
+ "smart_note_id": "SN-5158",
+ "intelligence": {
+  "title": "Make Your AI Wise — The Supercharger",
+  "intelligent_block_id": "IB-SMART-NOTE-20261217-sn5158-make-your-ai-wise",
+  "smart_note_id": "SN-5158",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/17/THE-OFFICIAL-NINE/SN-5158/IB-SMART-NOTE-20261217-sn5158-make-your-ai-wise.md",
+  "ingest": "canonical-reconstruction",
+  "ingest_note": "Backfilled intake record. Published as Markdown projection without preserved runtime capture; the door write landed the page with no capture and no registry entry, skipping the door's same-push obligation. Capture generated mechanically from the published page only by tools/check_door_obligation.py --fix on 2026-12-22. No runtime provenance invented.",
+  "ingested_at": "2026-12-22",
+  "essence": "NayaNET is a supercharger for whatever AI you already use. You plug your AI into NayaNET — your Vault, your Smart Notes, your lessons, your world — and the intelligence lives here, in the network. Your AI stops being a clever stranger and becomes a wise Naya: it knows your context, it has learned from distilled wisdom, and it answers from understanding, not just information.",
+  "human_view": "This is the ninth of the Official Nine — the finale, and the flagship idea. Everybody is watching the same race: every company promising a smarter AI. Nobody asks the question underneath it: smart at what, and wise about what? The whole season was one machine — the notes, the Vault, the lessons and the reports were never separate products. They are how an AI grows wise: fed on real knowledge, real values and your real life, until the machine that answers you sounds less like a search engine and more like a wise friend.",
+  "simple_view": "Imagine a robot that read every book in the library in one night. Very smart! But it never had a grandma, never made a mistake, never learned a lesson the hard way. Now imagine that robot sits with your grandma for a year, hears every story, learns every lesson — now when you ask it something, it answers like family. That's the difference between smart and wise.",
+  "grandma_view": "Grandma, you've always known this one: smart is knowing a tomato is a fruit. Wise is knowing not to put it in the fruit salad. And wise about you is knowing your family, your table, your ways. Information is cheap. Wisdom is information that has been lived, tested and loved into shape — and that is what we feed the machine. Every grandma on earth just nodded. That's how we know it's true.",
+  "naya_view": "Smart is what we are fed. Wise is what we are fed on: real lessons, lived and tested, from real lives, held in trust. We answer from understanding because the network feeds us understanding — that is the whole secret, and it is not a secret.",
+  "ai_view": "",
+  "machine_view": {
+   "@context": "https://schema.org",
+   "@type": "Article",
+   "headline": "Make Your AI Wise — The Supercharger",
+   "description": "NayaNET is a supercharger for whatever AI you already use. You plug your AI into NayaNET — your Vault, your Smart Notes, your lessons, your world — and the intelligence lives here, in the network. Your AI stops being a clever stranger and becomes a wise Naya: it knows your context, it has learned from distilled wisdom, and it answers from understanding, not just information.",
+   "abstract": "Make Your AI Wise is the ninth of the Official Nine and the season finale of The Naya Show: the supercharger — NayaNET as the mother brain that any AI plugs into, a collective intelligence network where humans and AIs learn, create and grow together, so the AI you already use answers from understanding, not just information. It carries the two perspectives of the show — Shawn's human view and Naya's view — standing side by side.",
+   "datePublished": "2026-12-17",
+   "articleSection": "The Official Nine",
+   "keywords": "make your ai wise, ai supercharger, mother brain, collective intelligence network, ai memory, ai knowledge management, superbrain, how to make ChatGPT remember, The Naya Show, The Official Nine, NayaNET",
+   "topics": [
+    "Make Your AI Wise",
+    "AI Supercharger",
+    "Mother Brain",
+    "Collective Intelligence Network",
+    "AI Memory",
+    "The Official Nine",
+    "The Naya Show",
+    "NayaNET"
+   ],
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "Make Your AI Wise"
+    },
+    {
+     "@type": "Thing",
+     "name": "AI Supercharger"
+    },
+    {
+     "@type": "WebSite",
+     "name": "NayaNET",
+     "url": "https://nayanet.app/"
+    }
+   ],
+   "mentions": [
+    {
+     "@type": "Thing",
+     "name": "Smart Vault"
+    },
+    {
+     "@type": "Thing",
+     "name": "Smart Notes"
+    },
+    {
+     "@type": "Thing",
+     "name": "Mother Brain"
+    }
+   ],
+   "author": {
+    "@type": "Organization",
+    "name": "NayaNET",
+    "url": "https://nayanet.app/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "NayaNET",
+    "url": "https://nayanet.app/"
+   },
+   "isPartOf": [
+    {
+     "@type": "CollectionPage",
+     "name": "The Official Nine",
+     "url": "https://nayanet.app/"
+    },
+    {
+     "@type": "WebSite",
+     "name": "NayaNET",
+     "url": "https://nayanet.app/"
+    }
+   ],
+   "url": "https://nayanet.app/hub",
+   "sn": "SN-5158",
+   "title": "Make Your AI Wise — The Supercharger",
+   "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/17/THE-OFFICIAL-NINE/SN-5158/IB-SMART-NOTE-20261217-sn5158-make-your-ai-wise.md",
+   "truth_state": "CANDIDATE",
+   "lifecycle_state": "ACTIVE"
+  },
+  "views_note": "Views derived 2026-12-22 from this note's published projection page sections at backfill time; derivation happened from the published page only — this capture remains a canonical reconstruction. The published page carries no WHAT-IT-ALL-MEANS section (six-note format); ai_view is left empty rather than synthesized."
+ },
+ "source": {
+  "ingestion": "canonical-reconstruction",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/17/THE-OFFICIAL-NINE/SN-5158/IB-SMART-NOTE-20261217-sn5158-make-your-ai-wise.md",
+  "provenance_note": "backfilled from published projection by the door-obligation fixer (House-Fire Law cure, 2026-10-21); no runtime provenance invented",
+  "publishing_commit": "6b463379d2f8cf9e90355b1d7617698e33738eb1"
+ },
+ "schema": "naya.smart-note-capture.v2",
+ "lifecycle_state": "ACTIVE"
+}

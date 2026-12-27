@@ -1,0 +1,35 @@
+{
+ "smart_note_id": "SN-5176",
+ "intelligence": {
+  "title": "The Simple Road Is Often the Right Road",
+  "intelligent_block_id": "IB-SMART-NOTE-20261220-sn5176-the-simple-road-is-often-the-right-road",
+  "smart_note_id": "SN-5176",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/20/WISDOM/SN-5176/IB-SMART-NOTE-20261220-sn5176-the-simple-road-is-often-the-right-road.md",
+  "ingest": "canonical-reconstruction",
+  "ingest_note": "Backfilled intake record. Published as Markdown projection without preserved runtime capture; the door write landed the page with no capture and no registry entry, skipping the door's same-push obligation. Capture generated mechanically from the published page only by tools/check_door_obligation.py --fix on 2026-12-22. No runtime provenance invented.",
+  "ingested_at": "2026-12-22",
+  "essence": "When a job has grown three detours and a waiting line, the hard part is often not the job but the road built around it. A simple road names the few real steps in order and removes every step that does not move the thing itself. Before adding another step to a stuck job, ask what the job would look like if you started from the plain need and built nothing extra.",
+  "human_view": "",
+  "simple_view": "Imagine you need to carry a cup of water from the kitchen to the garden, and someone has built a rule that the cup must first be carried upstairs, shown to three people, carried back down, and only then taken outside. The water does not need any of that. The garden is through one door. A wise carrier looks at the long road, looks at the garden, and walks through the door with the cup held steady. Simple does not mean careless: you still hold the cup with both hands so nothing spills. It means refusing to visit rooms the water never asked to see.",
+  "grandma_view": "In my day, dear, we had a saying in the kitchen: too many cooks stirring one pot means dinner at midnight. Every extra hand added a step, and every step added a wait, until a meal that should have taken an hour took the whole evening. The good cook knows her recipe has four steps and guards those four, because she has learned that most delays in a house are not slow cooking but extra doors. When a job in your life feels stuck for days, do not first ask who is slow. Ask how many doors were built between the start and the finish, and how many of them the job ever truly needed.",
+  "naya_view": "",
+  "ai_view": "",
+  "machine_view": {
+   "sn": "SN-5176",
+   "title": "The Simple Road Is Often the Right Road",
+   "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/20/WISDOM/SN-5176/IB-SMART-NOTE-20261220-sn5176-the-simple-road-is-often-the-right-road.md",
+   "truth_state": "CANDIDATE",
+   "lifecycle_state": "ACTIVE",
+   "machine_section": ""
+  },
+  "views_note": "Views derived 2026-12-22 from this note's published projection page sections at backfill time; derivation happened from the published page only — this capture remains a canonical reconstruction. The published page carries no WHAT-IT-ALL-MEANS section (six-note format); ai_view is left empty rather than synthesized."
+ },
+ "source": {
+  "ingestion": "canonical-reconstruction",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/20/WISDOM/SN-5176/IB-SMART-NOTE-20261220-sn5176-the-simple-road-is-often-the-right-road.md",
+  "provenance_note": "backfilled from published projection by the door-obligation fixer (House-Fire Law cure, 2026-10-21); no runtime provenance invented",
+  "publishing_commit": "b0e107a69cef718db5d9ce5713871da213f91986"
+ },
+ "schema": "naya.smart-note-capture.v2",
+ "lifecycle_state": "ACTIVE"
+}

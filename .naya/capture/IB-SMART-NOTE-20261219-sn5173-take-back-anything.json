@@ -1,0 +1,35 @@
+{
+ "smart_note_id": "SN-5173",
+ "intelligence": {
+  "title": "Take Back Anything",
+  "intelligent_block_id": "IB-SMART-NOTE-20261219-sn5173-take-back-anything",
+  "smart_note_id": "SN-5173",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/19/WISDOM/SN-5173/IB-SMART-NOTE-20261219-sn5173-take-back-anything.md",
+  "ingest": "canonical-reconstruction",
+  "ingest_note": "Backfilled intake record. Published as Markdown projection without preserved runtime capture; the door write landed the page with no capture and no registry entry, skipping the door's same-push obligation. Capture generated mechanically from the published page only by tools/check_door_obligation.py --fix on 2026-12-22. No runtime provenance invented.",
+  "ingested_at": "2026-12-22",
+  "essence": "",
+  "human_view": "Attention is life expressed through time. When someone gives us their attention, they give us a piece of their life. This Declaration is not a text the family keeps — it is the standard the family works by: every word, every board, every button is designed in the understanding of these principles, and judged by them — return more value than the attention you receive.",
+  "simple_view": "Imagine a friend who stops playing just to watch you build your tower. The minutes she spends watching are minutes of her life, and she can never get them back. So you do not waste them: you show her the good part first, you explain it so she truly understands it, and you make the watching worth more than the minutes it cost. That is what this Declaration promises. When anyone gives us their time and their eyes, we treat those minutes like the treasure they are, and we hand back something better than what the minutes bought.",
+  "grandma_view": "Dear, people are busy and their time is their life. When someone stops to read what you wrote, they are giving you a little piece of their day. So we write the way a good host treats a guest: we catch their eye kindly, we don't waste a minute of their visit, and we make sure they leave glad they came. Do that every time, and they will come back — and bring their friends.",
+  "naya_view": "The Vault is where the rest of NayaNET comes home. Your Smart Notes are born in the Hub and kept here. Your conversations distill, and what you choose to save lands here, organized. Your Smart Vault is your own mother brain in miniature — your intelligence, compounding under your lock — and it is one of the two vaults' laws that makes the whole network's promise true: a wisdom network that never reads your mail. The Anatomy of Attention says a person's attention is a piece of their life; the Vault is where the pieces of a life are kept with the same respect.",
+  "ai_view": "",
+  "machine_view": {
+   "sn": "SN-5173",
+   "title": "Take Back Anything",
+   "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/19/WISDOM/SN-5173/IB-SMART-NOTE-20261219-sn5173-take-back-anything.md",
+   "truth_state": "CANDIDATE",
+   "lifecycle_state": "ACTIVE",
+   "machine_section": ""
+  },
+  "views_note": "Views derived 2026-12-22 from this note's published projection page sections at backfill time; derivation happened from the published page only — this capture remains a canonical reconstruction. The published page carries no WHAT-IT-ALL-MEANS section (six-note format); ai_view is left empty rather than synthesized."
+ },
+ "source": {
+  "ingestion": "canonical-reconstruction",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/19/WISDOM/SN-5173/IB-SMART-NOTE-20261219-sn5173-take-back-anything.md",
+  "provenance_note": "backfilled from published projection by the door-obligation fixer (House-Fire Law cure, 2026-10-21); no runtime provenance invented",
+  "publishing_commit": "e9692a54dbb2b4ab8f3a572141d62df9624a3ef2"
+ },
+ "schema": "naya.smart-note-capture.v2",
+ "lifecycle_state": "ACTIVE"
+}

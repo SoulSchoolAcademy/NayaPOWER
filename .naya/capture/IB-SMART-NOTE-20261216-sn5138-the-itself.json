@@ -1,0 +1,35 @@
+{
+ "smart_note_id": "SN-5138",
+ "intelligence": {
+  "title": "The Itself",
+  "intelligent_block_id": "IB-SMART-NOTE-20261216-sn5138-the-itself",
+  "smart_note_id": "SN-5138",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/16/DESIGN-LAW/SN-5138/IB-SMART-NOTE-20261216-sn5138-the-itself.md",
+  "ingest": "canonical-reconstruction",
+  "ingest_note": "Backfilled intake record. Published as Markdown projection without preserved runtime capture; the door write landed the page with no capture and no registry entry, skipping the door's same-push obligation. Capture generated mechanically from the published page only by tools/check_door_obligation.py --fix on 2026-12-22. No runtime provenance invented.",
+  "ingested_at": "2026-12-22",
+  "essence": "",
+  "human_view": "Ask three books what order the sections go in and you get three answers — even two books from the same shelf disagree, and one book disagrees with itself between its list and its example. A reader learns a rhythm from a block: nutshell first, meaning next, the example at the end. If the middle shuffles from note to note, that rhythm never forms. This note recommends the obvious cure: the order in the ratified Rules is the order, full stop.",
+  "simple_view": "A diary with a lock is not the same as a poster on the classroom wall. The diary stays yours. This note is the rule that nobody gets to hang your diary on the wall by accident.",
+  "grandma_view": "Some letters are for the family fridge and some are for your own drawer, dear. A good house never mixes them up, and a good builder never puts a mailbox slot in a drawer.",
+  "naya_view": "Conflict class: source hierarchy. The books are reference (Shawn's standing word, 2026-12-14 harvest); the Intelligent Block Rules are RATIFIED LAW (2026-11-05, PR #3226, SN-2077). A lower source never amends a higher one silently. The §16 spine (nine sections, no Example) and the ratified layers (ten sections, Example last per Shawn's 2026-12-07 ruling) cannot both be the build target. Recommendation: ratified layers are the only build target; §16 is retained as provenance and craft commentary. Status of this note: recommendation filed, awaiting Shawn's ruling — it does not itself ratify anything.",
+  "ai_view": "",
+  "machine_view": {
+   "sn": "SN-5138",
+   "title": "The Itself",
+   "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/16/DESIGN-LAW/SN-5138/IB-SMART-NOTE-20261216-sn5138-the-itself.md",
+   "truth_state": "CANDIDATE",
+   "lifecycle_state": "ACTIVE",
+   "machine_section": ""
+  },
+  "views_note": "Views derived 2026-12-22 from this note's published projection page sections at backfill time; derivation happened from the published page only — this capture remains a canonical reconstruction. The published page carries no WHAT-IT-ALL-MEANS section (six-note format); ai_view is left empty rather than synthesized."
+ },
+ "source": {
+  "ingestion": "canonical-reconstruction",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/16/DESIGN-LAW/SN-5138/IB-SMART-NOTE-20261216-sn5138-the-itself.md",
+  "provenance_note": "backfilled from published projection by the door-obligation fixer (House-Fire Law cure, 2026-10-21); no runtime provenance invented",
+  "publishing_commit": "6db311348e07c61e42d7f98f336aec3f50ad2164"
+ },
+ "schema": "naya.smart-note-capture.v2",
+ "lifecycle_state": "ACTIVE"
+}

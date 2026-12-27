@@ -1,0 +1,102 @@
+{
+ "smart_note_id": "SN-5156",
+ "intelligence": {
+  "title": "All in One — One System for Everything",
+  "intelligent_block_id": "IB-SMART-NOTE-20261217-sn5156-all-in-one",
+  "smart_note_id": "SN-5156",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/17/THE-OFFICIAL-NINE/SN-5156/IB-SMART-NOTE-20261217-sn5156-all-in-one.md",
+  "ingest": "canonical-reconstruction",
+  "ingest_note": "Backfilled intake record. Published as Markdown projection without preserved runtime capture; the door write landed the page with no capture and no registry entry, skipping the door's same-push obligation. Capture generated mechanically from the published page only by tools/check_door_obligation.py --fix on 2026-12-22. No runtime provenance invented.",
+  "ingested_at": "2026-12-22",
+  "essence": "NayaNET is one system for your whole life online: your mail, your messages, your social feed, your content, your business, your projects and your personal world — all in one place, in one frame. Wherever you go in it, the frame stays the same; only the board in the middle changes.",
+  "human_view": "This is the seventh of the Official Nine. Count your apps, count your passwords, count the places a single project is scattered across: a client in the mail app, the files in another, the conversation in a third, the money in a fourth. NayaNET ends the carrying: one ordinary day lived inside one frame, where the DM bar turns the middle of the page into Messenger, Mail turns it into your mailbox, and nothing ever has to be carried across town again.",
+  "simple_view": "It's the difference between carrying everything in your arms — books slipping, pencils rolling away — and having one perfect backpack with a pocket for everything. Same stuff. Nothing dropped. And you always know which pocket it's in.",
+  "grandma_view": "Grandma, remember when everything was a different shop across town — the baker, the butcher, the post office, the bank — and Saturday took all day? Now imagine one good general store, run by someone who knows your name, where all of it is under one roof and the counter is always in the same place. That's the feeling. One roof, one counter, everything you need.",
+  "naya_view": "We keep one frame the way a good house keeps one floor plan: you should never have to re-learn the house to enter a new room. The board changes; the home doesn't.",
+  "ai_view": "",
+  "machine_view": {
+   "@context": "https://schema.org",
+   "@type": "Article",
+   "headline": "All in One — One System for Everything",
+   "description": "NayaNET is one system for your whole life online: your mail, your messages, your social feed, your content, your business, your projects and your personal world — all in one place, in one frame. Wherever you go in it, the frame stays the same; only the board in the middle changes.",
+   "abstract": "All in One is the seventh of the Official Nine, defined from Episode 7 of The Naya Show: mail, social, business, projects and personal in one system — one frame, many boards — ending the fragmentation tax of twelve apps. It carries the two perspectives of the show — Shawn's human view and Naya's view — standing side by side.",
+   "datePublished": "2026-12-17",
+   "articleSection": "The Official Nine",
+   "keywords": "all in one, best all in one business platform, one system, all-in-one platform, mail social business personal projects, The Naya Show, The Official Nine, NayaNET",
+   "topics": [
+    "All in One",
+    "One System",
+    "The Hub",
+    "The Official Nine",
+    "The Naya Show",
+    "NayaNET"
+   ],
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "All in One"
+    },
+    {
+     "@type": "Thing",
+     "name": "One System"
+    },
+    {
+     "@type": "WebSite",
+     "name": "NayaNET",
+     "url": "https://nayanet.app/"
+    }
+   ],
+   "mentions": [
+    {
+     "@type": "Thing",
+     "name": "Mail World"
+    },
+    {
+     "@type": "Thing",
+     "name": "Message World"
+    },
+    {
+     "@type": "Thing",
+     "name": "Dashboard"
+    }
+   ],
+   "author": {
+    "@type": "Organization",
+    "name": "NayaNET",
+    "url": "https://nayanet.app/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "NayaNET",
+    "url": "https://nayanet.app/"
+   },
+   "isPartOf": [
+    {
+     "@type": "CollectionPage",
+     "name": "The Official Nine",
+     "url": "https://nayanet.app/"
+    },
+    {
+     "@type": "WebSite",
+     "name": "NayaNET",
+     "url": "https://nayanet.app/"
+    }
+   ],
+   "url": "https://nayanet.app/hub",
+   "sn": "SN-5156",
+   "title": "All in One — One System for Everything",
+   "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/17/THE-OFFICIAL-NINE/SN-5156/IB-SMART-NOTE-20261217-sn5156-all-in-one.md",
+   "truth_state": "CANDIDATE",
+   "lifecycle_state": "ACTIVE"
+  },
+  "views_note": "Views derived 2026-12-22 from this note's published projection page sections at backfill time; derivation happened from the published page only — this capture remains a canonical reconstruction. The published page carries no WHAT-IT-ALL-MEANS section (six-note format); ai_view is left empty rather than synthesized."
+ },
+ "source": {
+  "ingestion": "canonical-reconstruction",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/17/THE-OFFICIAL-NINE/SN-5156/IB-SMART-NOTE-20261217-sn5156-all-in-one.md",
+  "provenance_note": "backfilled from published projection by the door-obligation fixer (House-Fire Law cure, 2026-10-21); no runtime provenance invented",
+  "publishing_commit": "d5881e518ad0f55948471118bbc60a39c290b86c"
+ },
+ "schema": "naya.smart-note-capture.v2",
+ "lifecycle_state": "ACTIVE"
+}

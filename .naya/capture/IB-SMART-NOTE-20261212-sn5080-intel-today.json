@@ -1,0 +1,94 @@
+{
+ "smart_note_id": "SN-5080",
+ "intelligence": {
+  "title": "Wisdom Today",
+  "intelligent_block_id": "IB-SMART-NOTE-20261212-sn5080-intel-today",
+  "smart_note_id": "SN-5080",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/12/NAYANET-LIBRARY/SN-5080/IB-SMART-NOTE-20261212-sn5080-intel-today.md",
+  "ingest": "canonical-reconstruction",
+  "ingest_note": "Backfilled intake record. Published as Markdown projection without preserved runtime capture; the door write landed the page with no capture and no registry entry, skipping the door's same-push obligation. Capture generated mechanically from the published page only by tools/check_door_obligation.py --fix on 2026-12-22. No runtime provenance invented.",
+  "ingested_at": "2026-12-22",
+  "essence": "Intel Today is the room designed to hold the day's intelligence: a Smart Note viewer where the distilled best of what the network wrote, learned, and decided in the last day stands as highlights, presented in the Queen's universal block so it reads the same way everything else does. That is the design of record — one calm room that answers, every morning, what the network learned today. Today the room does not yet show that intelligence: at the last live audit it served only install instructions, and this note teaches the design while stating that stand plainly.",
+  "human_view": "What did the network learn today? This room is designed to answer that question every morning — the day's intelligence, gathered while you slept, waiting in one calm place when you wake.",
+  "simple_view": "It is the morning report from your whole class: who learned what, who built what, what matters today — read out in a few clear pages before the day begins. That report is being prepared; the classroom door is not open yet.",
+  "grandma_view": "It is the letter from the family that is meant to arrive each morning with all the news that matters, already read and summarized by someone who loves you and knows what you care about. The letter is the design; it has not started arriving yet, and we will not pretend a posted notice is the letter.",
+  "naya_view": "We distill the day honestly — that is the design, and the standard. Intel Today will be the best of what the network actually wrote, learned, and decided, presented whole, in the same block, every day; until the room shows it, we say exactly that, and no more.",
+  "ai_view": "",
+  "machine_view": {
+   "@context": "https://schema.org",
+   "@type": "Article",
+   "headline": "Wisdom Today",
+   "description": "Intel Today is the room designed to hold the day's intelligence: a Smart Note viewer where the distilled best of what the network wrote, learned, and decided in the last day stands as highlights, presented in the Queen's universal block so it reads the same way everything else does. That is the design of record — one calm room that answers, every morning, what the network learned today. Today the room does not yet show that intelligence: at the last live audit it served only install instructions, and this note teaches the design while stating that stand plainly.",
+   "datePublished": "2026-12-12T19:36:54Z",
+   "articleSection": "NayaNET Library",
+   "keywords": "Intel Today, today's intelligence, daily Smart Notes highlights, intelligence room, design of record",
+   "topics": [
+    "Intel Today",
+    "Daily Intelligence"
+   ],
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "Intel Today"
+    },
+    {
+     "@type": "WebSite",
+     "name": "NayaNET",
+     "url": "https://nayanet.app/"
+    }
+   ],
+   "mentions": [
+    {
+     "@type": "Thing",
+     "name": "Smart Notes — Knowledge That Organizes Itself"
+    },
+    {
+     "@type": "Thing",
+     "name": "The Ecosystem / Smart Feeds"
+    },
+    {
+     "@type": "Thing",
+     "name": "Your Reports"
+    }
+   ],
+   "author": {
+    "@type": "Organization",
+    "name": "NayaNET",
+    "url": "https://nayanet.app/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "NayaNET",
+    "url": "https://nayanet.app/"
+   },
+   "isPartOf": [
+    {
+     "@type": "CollectionPage",
+     "name": "NayaNET Library",
+     "url": "https://nayanet.app/hub"
+    },
+    {
+     "@type": "WebSite",
+     "name": "NayaNET",
+     "url": "https://nayanet.app/"
+    }
+   ],
+   "url": "https://nayanet.app/hub#/smart-notes/ibsmartnote20261212sn5080inteltoday",
+   "sameAs": "https://github.com/SoulSchoolAcademy/NayaPOWER/blob/main/BRAIN/05-MEMORY/SMART-NOTES/2026/12/12/NAYANET-LIBRARY/SN-5080/IB-SMART-NOTE-20261212-sn5080-intel-today.md",
+   "sn": "SN-5080",
+   "title": "Wisdom Today",
+   "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/12/NAYANET-LIBRARY/SN-5080/IB-SMART-NOTE-20261212-sn5080-intel-today.md",
+   "truth_state": "CANDIDATE",
+   "lifecycle_state": "ACTIVE"
+  },
+  "views_note": "Views derived 2026-12-22 from this note's published projection page sections at backfill time; derivation happened from the published page only — this capture remains a canonical reconstruction. The published page carries no WHAT-IT-ALL-MEANS section (six-note format); ai_view is left empty rather than synthesized."
+ },
+ "source": {
+  "ingestion": "canonical-reconstruction",
+  "projection_path": "BRAIN/05-MEMORY/SMART-NOTES/2026/12/12/NAYANET-LIBRARY/SN-5080/IB-SMART-NOTE-20261212-sn5080-intel-today.md",
+  "provenance_note": "backfilled from published projection by the door-obligation fixer (House-Fire Law cure, 2026-10-21); no runtime provenance invented",
+  "publishing_commit": "b112755ba78abb4e4ad7cd29537e1912e22389d3"
+ },
+ "schema": "naya.smart-note-capture.v2",
+ "lifecycle_state": "ACTIVE"
+}
