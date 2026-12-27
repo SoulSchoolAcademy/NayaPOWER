@@ -15420,7 +15420,13 @@ function score(counts){
     + (c.shares||0)*VALUES.shares + (c.extShares||0)*VALUES.externalShares;
   var b=birthAtSync();
   var active=!!(b && (Date.now()-b)<86400000);
-  return active ? base*2 : base;
+  /* SURFACES SEAT 2026-12-27 (Act 1): the arrival base — the citizen's
+     standing balance in the ledger (naya_points_balance_by_alias:
+     birth, join and first-page parts), carried on counts.base by the
+     readers. It stands OUTSIDE the activity sum and OUTSIDE the birth
+     2X: a standing balance is never doubled. Displayed = base +
+     activity; the two components stay separable everywhere. */
+  return (c.base||0) + (active ? base*2 : base);
 }
 function birthState(){
   var b=birthAtSync();
@@ -15498,7 +15504,7 @@ function ledgerEvents(){
 function countsLive(){
   var sb=SB();
   var alias=ALIAS();
-  var out={ posts:0, notes:0, saves:0, invs:0, joins:0, member:0, sales:0, likes:0, comments:0, shares:0, extShares:0, lists:0, items:0, scheduled:0, pending:0 };
+  var out={ posts:0, notes:0, saves:0, invs:0, joins:0, member:0, sales:0, likes:0, comments:0, shares:0, extShares:0, lists:0, items:0, scheduled:0, pending:0, base:0 };
   if (!sb) return Promise.resolve(out);
   function rows(table, col, val, limit){
     return sb.from(table).select('id,created_at').eq(col, val).limit(limit||500).then(function(r){ return (r && !r.error && r.data)?r.data:[]; }, function(){ return []; });
@@ -15510,7 +15516,9 @@ function countsLive(){
     rows('smart_lists','owner_alias',alias,200),
     rows('smart_list_items','owner_alias',alias,500),
     rows('scheduled_messages','owner_alias',alias,200),
-    ledgerEvents()
+    ledgerEvents(),
+    sb.rpc('naya_points_balance_by_alias', { p_alias: alias }).then(function(r){ return (r && !r.error && r.data!=null) ? Number(r.data)||0 : null; }, function(){ return null; }),
+    sb.rpc('citizen_tier', { p_alias: alias }).then(function(r){ return (r && !r.error && typeof r.data==='string') ? r.data : null; }, function(){ return null; })
   ]).then(function(rs){
     var notes=rs[0], invs=rs[1], stats=rs[2], lists=rs[3], items=rs[4], sched=rs[5], lev=rs[6];
     var kinds={ wall:0, note:0, save:0, comment:0 };
@@ -15526,6 +15534,15 @@ function countsLive(){
     out.likes=Math.max(levCount('like'), 0)+outboxCount('like');
     out.comments=kinds.comment+Math.max(levCount('comment'),0)+outboxCount('comment');
     out.shares=Math.max(levCount('share'),0)+outboxCount('share');
+    /* SURFACES SEAT 2026-12-27 (Acts 1+2): the arrival base + the
+       membership standing, read from the store by this page's own
+       roads. base null (the read failed) -> baseDown flags the total
+       as partial; verifyScore's disagreement is the flag, never a
+       silent 0 presented as the whole. member: a tier above free
+       standing in citizen_tiers is a standing held — the +40 fires
+       in score() from this seat, the P-2 ruling's wire. */
+    out.base=(rs[7]==null ? 0 : rs[7]); if (rs[7]==null) out.baseDown=true;
+    out.member=(rs[8] && rs[8]!=='free') ? 1 : 0;
     out.pending=outbox().length;
     out._times={ posts:notes.filter(function(n){ try{return JSON.parse(n.content||'{}').k==='wall';}catch(e){return false;} }).map(function(n){return n.created_at;}), invs:invs.map(function(r){return r.created_at;}), lists:lists.map(function(r){return r.created_at;}) };
     return out;
@@ -17159,7 +17176,14 @@ init();
     var linkP=sb.from('smart_links').select('id,name,target_url,created_at').eq('owner_alias', PAGE_ALIAS).eq('active', true).order('created_at',{ascending:true}).limit(100).then(function(r){ if (r.error) linkErr.v=true; return (r&&r.data)||[]; }, function(){ linkErr.v=true; return []; });
     var statsP=rowsOf(sb.from('smart_link_daily_stats').select('link_id,day,clicks,joins').eq('owner_alias', PAGE_ALIAS).limit(1000));
     var dimsP=rowsOf(sb.from('smart_link_dimension_stats').select('link_id,name,day,referrer_class,user_agent_class,country,clicks').eq('owner_alias', PAGE_ALIAS).limit(1000));
-    Promise.all([wallP, thrP, invP, linkP, statsP, dimsP]).then(function(out){
+    /* SURFACES SEAT 2026-12-27 (Acts 1+2): the arrival base + the
+       membership standing for this page's citizen, by the store's own
+       functions. baseP resolves {v} or {err}: an errored balance read
+       stands the spine STALE below (the FIXB shape) — a base-less
+       total is never fabricated. tierP resolves the tier string. */
+    var baseP=sb.rpc('naya_points_balance_by_alias', { p_alias: PAGE_ALIAS }).then(function(r){ return (r && !r.error && r.data!=null) ? { v: Number(r.data)||0 } : { err: (r && r.error && r.error.message) || 'balance read empty' }; }, function(e){ return { err: String((e&&e.message)||e) }; });
+    var tierP=sb.rpc('citizen_tier', { p_alias: PAGE_ALIAS }).then(function(r){ return (r && !r.error && typeof r.data==='string') ? r.data : 'free'; }, function(){ return 'free'; });
+    Promise.all([wallP, thrP, invP, linkP, statsP, dimsP, baseP, tierP]).then(function(out){
       /* the loader KEEPS the note rows now (step 4): one fetch of this
          app's smart_notes carries wall posts (the Posts series), notes
          (the Notes series) and save records (the best-content rule) —
@@ -17256,6 +17280,16 @@ init();
         osGuard('heat',function(){renderHeat(d);});
         osGuard('links',function(){renderLinks(out[3], out[4], linkErr.v, out[5]);});
         /* v5 T1.1: ONE LEDGER SPINE — every section reads one computed state */
+        /* SURFACES SEAT 2026-12-27: the balance gate — if the arrival
+           base read errored, the spine stands STALE (the FIXB shape)
+           and no total is published: a base-less number would read as
+           the citizen's whole balance, and it is not. */
+        if (out[6] && out[6].err){
+          window._osSpine={ score: null, clicks: 0, joins: 0, updatedAt: Date.now(), stale: true, error: 'Points balance read failed: '+out[6].err };
+          try{ var _ldf2=document.getElementById('os-ld-loading'); if (_ldf2) _ldf2.remove(); }catch(e){}
+          return;
+        }
+        d.basePts=out[6].v; d.memberTier=out[7];
         window._osSpine=osBuildSpine(d);
         /* FIX-1 2026-11-24: persist the settled spine for the next load's hero. */
         try{ var _sp = window._osSpine; if (_sp && typeof _sp.score === 'number' && isFinite(_sp.score)) { localStorage.setItem('naya_dash_spine_v1', JSON.stringify({ rec: PAGE_ALIAS, score: _sp.score, clicks: _sp.clicks || 0, joins: _sp.joins || 0, deltas: _sp.deltas || {}, updatedAt: _sp.updatedAt || null, savedAt: Date.now() })); } }catch(e){}
@@ -18466,7 +18500,7 @@ function ldData(){
            noteTimes: d.noteTimes||[], postTimes: d.postTimes||[],
            msgTimes: d.msgTimes||[], invTimes: d.invTimes||[],
            saveTimes: d.saveTimes||[],
-           clicks: lt.c, joins: lt.j, member: 0,
+           clicks: lt.c, joins: lt.j, member: (d.memberTier && d.memberTier!=='free') ? 1 : 0, base: Number(d.basePts||0),
            clickDayMap: window._dashClickDayMap||{} };
 }
 /* PASS 1 v6 follow-up (2026-11-05) — ldData is IIFE-scoped, not a
@@ -24404,13 +24438,15 @@ function loadPointsBoard(_t){
   setTimeout(function(){ try{ if (typeof window._osFitHero === 'function') window._osFitHero(); }catch(e){} }, 120);
 }
 function ldWindowCounts(PD, w){
-  var counts = { notes:0, posts:0, msgs:0, invs:0, clicks:0, joins:0, saves:0, member:0 };
+  var counts = { notes:0, posts:0, msgs:0, invs:0, clicks:0, joins:0, saves:0, member:0, base:0 };
   ['notes','posts','msgs','invs','saves'].forEach(function(k, ix){
     var tkey = ['noteTimes','postTimes','msgTimes','invTimes','saveTimes'][ix];
     counts[k] = ldInWindow(PD[tkey]||[], w).length;
   });
-  /* membership is a one-time credit — it lives on the total, never in a window */
-  if (w === 'all') counts.member = PD.member || 0;
+  /* membership is a one-time credit — it lives on the total, never in a window.
+     SURFACES SEAT 2026-12-27: the arrival base stands under the same law —
+     a standing balance, not an activity; it lives on the total ('all') only. */
+  if (w === 'all'){ counts.member = PD.member || 0; counts.base = PD.base || 0; }
   // clicks/joins windowed from the day map
   var cfg = LD_WINDOWS[w];
   if (w === 'all'){ counts.clicks = PD.clicks; counts.joins = PD.joins; }
@@ -24827,7 +24863,19 @@ function osBuildSpine(d){
   s.inviteJoins=s.joins;
   s.sales=0; /* LEDGER MECHANICS 2026-11-21: likes/comments/shares now read the Ledger + outbox (NAYA_LEDGER.countFor) instead of hardcoded 0. A count the Ledger cannot yet return is its outbox queue, labelled pending — never invented. Sales stay 0 (no sales ledger yet); external shares stay 0 (no source yet). */
   s.likes=(window.NAYA_LEDGER?window.NAYA_LEDGER.countFor('like'):0); s.comments=(window.NAYA_LEDGER?window.NAYA_LEDGER.countFor('comment'):0); s.shares=(window.NAYA_LEDGER?window.NAYA_LEDGER.countFor('share'):0); s.extShares=0;
-  s.memberBonus=0; /* no membership ledger on this front yet — honest 0, never invented */
+  /* SURFACES SEAT 2026-12-27 (Acts 1+2): the arrival base + the
+       membership standing. s.base is the citizen's standing balance in
+       the ledger (naya_points_balance_by_alias — birth, join and
+       first-page parts), read by loadDashboard into d.basePts; score()
+       adds it outside the activity sum and outside the birth 2X, so
+       the total is base + activity and the components stay separable.
+       memberBonus is the P-2 ruling's wire: the membership standing in
+       the store, read through citizen_tier(PAGE_ALIAS) into d.memberTier;
+       a tier above free is a standing held. No standing — honest 0,
+       never invented. (Was: hardcoded 0 — "no membership ledger on
+       this front yet.") */
+    s.base=Number(d.basePts||0);
+    s.memberBonus=(d.memberTier && d.memberTier!=='free') ? 1 : 0;
   /* 2026-11-01 — Shawn LOCKED: Birth is NOT a flat 75. It's a one-time 2X
      multiplier on everything earned in the first 24h. Base score = 0,
      then add actual earned points, then DOUBLE (birth bonus).
@@ -26649,8 +26697,14 @@ function derivationFor(key, holder){
     if((s.memberBonus||0)>0) _parts.push(R("Membership", V.memberBonus+" — one time, never monthly. The leaderboard can't be bought."));
     rows=_parts.slice();
     rows.push(R("Earned", _sum+" — everything you did, added up."));
-    if(_sum*2===s.score) rows.push(R("Birth ×2", "× 2 — your first-day bonus doubles it all."));
-    else if(s.score>_sum) rows.push(R("Ledger", (s.score-_sum)+" more on the ledger — membership and sales live there."));
+    /* SURFACES SEAT 2026-12-27: the arrival base — the standing balance
+       in the ledger (birth · join · first page), added after the birth
+       2X, never doubled by it. The total traces exactly: earned (x2
+       inside the birth window) + arrival = total. */
+    var _base=(s.base||0);
+    if(_base>0) rows.push(R("Arrival", _base+" — your starting points, standing in the ledger: birth, join and your first page."));
+    if(_sum*2+_base===s.score && (_sum>0 || _base===0)) rows.push(R("Birth ×2", "× 2 — your first-day bonus doubles it all."));
+    else if(s.score>_base+_sum) rows.push(R("Ledger", (s.score-_base-_sum)+" more on the ledger — membership and sales live there."));
     rows.push(R("Total", String(s.score)+" — every single point traces to something you did.", true));
 
   } else if(key==="funnel-recorded"||key==="funnel-opened"||key==="funnel-joined"){
