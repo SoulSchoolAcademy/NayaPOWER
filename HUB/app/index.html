@@ -1149,13 +1149,7 @@ aside.rail.right::-webkit-scrollbar{width:0;height:0;display:none;}
    transform attribute (origin 0 0; translate 4px centers the 0.66 glyph).
    Sub-tab icons carry glyph-xl now too (Amendment #4(c) — at 0.283 they
    were ~5px on screen, the softest middle on the page). */
-.nav-btn .ico svg.jewel.glyph-xl g, .nav-sub .ico svg.jewel.glyph-xl g { transform: translate(4px, 4px) scale(.66); }
-/* ICON RANKING CURE 2026-12-27 — span hub-icon-ball-glyphxl-20261227: the D2 amendment's
-   glyph-xl scale was scoped to the .ico seats only. The .ball seats carry the same jewel
-   renderer (Icons.icon(name, 'glyph-xl')) and were never brought under it, so their glyphs
-   render at the renderer's native 0.283 scale — a ~10px badge inside the 64px ball,
-   unreadable on sight. The family's own values, verbatim, extended to the ball seats. */
-.rail .nav-btn .ball svg.jewel.glyph-xl g, .rail .nav-sub .ball svg.jewel.glyph-xl g, .rail .nav-row .ball svg.jewel.glyph-xl g { transform: translate(4px, 4px) scale(.66); } /* AMENDMENT #4(c): 0.5 -> 0.66 — the middle icon must be sharp; the sub-tab selector is new (sub-tabs carry glyph-xl now) */
+.nav-btn .ico svg.jewel.glyph-xl g, .nav-sub .ico svg.jewel.glyph-xl g { transform: translate(4px, 4px) scale(.66); } /* AMENDMENT #4(c): 0.5 -> 0.66 — the middle icon must be sharp; the sub-tab selector is new (sub-tabs carry glyph-xl now) */
 .nav-btn .lbl { overflow: visible; text-overflow: clip; white-space: normal; font-weight: 550; } /* EYE (f): full labels at desktop — the rail rows grow, the words stay whole. */
 /* Hover: white light + spectrum color ignite */
 .nav-btn:hover, .nav-btn:focus-visible {
