@@ -221,12 +221,28 @@ def test_module_and_hub_wiring_exist_and_stay_in_their_lane():
                    "mountPalette", "installHotkey", "NayaSearch"):
         assert symbol in module, f"module is missing {symbol}"
     index = INDEX.read_text(encoding="utf-8")
-    assert '<script src="js/naya-search.js"></script>' in index
+    # The current shell fetches the root-relative module asynchronously.
+    # The Node wiring suite exercises the actual loader and mount behavior.
+    assert re.search(
+        r"""fetch\(\s*['"]/js/naya-search\.js['"]\s*,\s*
+            \{\s*credentials\s*:\s*['"]same-origin['"]\s*\}""",
+        index,
+        re.X,
+    ), "the shell must request the existing search module from its own origin"
+    assert "window.__uhMountSearch" in index
     assert "NayaSearch.mountPalette" in index
     assert "NayaSearch.installHotkey" in index
-    # The chassis Ask-Naya box (R.search) is a different surface and is
-    # NOT rewired by this build — its call site must still be intact.
-    assert "R.search(searchInput.value.trim()" in index
+    # Keep the chassis search separate from the universal palette. It
+    # now trims the query in its shared runner before the room-scoped call.
+    runner = re.search(
+        r"async function runChassisSearch\(\)\s*\{(.*?)"
+        r"^\s*searchInput\.addEventListener",
+        index,
+        re.S | re.M,
+    )
+    assert runner, "the separate chassis search runner must remain wired"
+    assert re.search(r"const\s+q\s*=\s*searchInput\.value\.trim\(\)", runner[1])
+    assert re.search(r"R\.search\(\s*q\s*,\s*\{\s*room\s*:\s*room\.id\s*\}", runner[1])
 
 
 # ————— Cure round 4: the binding itself —————
