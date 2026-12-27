@@ -5855,6 +5855,158 @@ body:not(.curea-owner) #avedit{display:none!important}
   if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded',run); } else { run(); }
 })();
 </script>
+<script id="hub-vault-flush-20261227">
+/* ═══ THE HUB-SIDE BEARER FLUSH (2026-12-27) ═══
+   The walk's deferred Bearer flush (W5b, RETURN-WALK-EMAIL-STEP §7),
+   seated on the Hub's arrival road. The walk's completion save writes
+   under the anon key, and the store's owner policies refuse IB-VAULT
+   rows to anon by design — so a citizen whose walk tab closed before
+   the flush fired carries her answers HELD on this device, in the
+   persisted record localStorage 'naya_vault_save_fix17', on this
+   origin. The Hub is where her session cache stands
+   ('naya.hub.mailsession', seated by the Identity Anchor above), so
+   the flush fires here too: the walk's own function, transplanted
+   whole below in its own construction — the held-rows read, the
+   session seat, the Bearer writes, the read-back, the record's
+   marking, the save's log row (via 'bearer-flush'). ONE ADAPTATION,
+   NAMED: the walk's notifySaveSettled() call does not ride — the Hub
+   carries a namesake of its own (the embedded walk seam's save gate),
+   and this flush is silent by law: no face hears about a save, and
+   no gate is drained. ONE ADDITION, NAMED: the arrival-settle watch
+   after the walk's own two firings — on the Hub the session this
+   flush needs is seated by the Anchor's mint, which can land after
+   the boot firing, so the flush is offered again while the Anchor
+   settles; the function's own guards (the record's citizen only, her
+   own Bearer only, a saved record never re-fired) decide every
+   offering. */
+    /* EMAIL-STEP PASS 2026-12-26 — THE DEFERRED BEARER FLUSH (the Vault
+       save cure, the walk's half). The completion save writes under the
+       anon key, and the store's standing owner policies refuse IB-VAULT
+       rows to anon by design (vaultcure_anon_insert admits only non-Vault
+       rows) — so a real arriving citizen's answers stand HELD in the
+       persisted record until her own session stands on this origin. Her
+       creation act seals app_metadata.smart_alias into that session, and
+       vaultcure_owner_insert admits her rows under her own Bearer. When a
+       session stands for the record's citizen, this flush writes the held
+       rows under her Bearer, reads them back under her Bearer, marks the
+       record saved, and posts the save's log row. Silent, always: no face
+       ever hears about a save again — the machine retries on boot, on
+       pageshow, on hide, and when the end face paints. */
+    window.__vaultBearerFlush = function(){
+      try {
+        if (window.__vaultFlushBusy) return;
+        var rec = null;
+        try { rec = JSON.parse(localStorage.getItem('naya_vault_save_fix17') || 'null'); } catch(e){}
+        if (!rec || rec.saved || !rec.alias || !rec.ib_ids || !rec.ib_ids.length) return;
+        var landedSet = {}; (rec.landed_ib_ids || []).forEach(function(x){ landedSet[x] = true; });
+        var heldRows = (rec.rows || []).filter(function(r){ return r && r.ib && !landedSet[r.ib]; });
+        var idIb = 'IB-VAULT-' + rec.alias + '-F-identity';
+        if (!rec.identity_landed && !landedSet[idIb] && !heldRows.some(function(r){ return r.ib === idIb; })) {
+          var nm2 = ''; try { nm2 = localStorage.getItem('nayanet_smart_name') || ''; } catch(e){}
+          heldRows.push({ib: idIb, question: 'Citizen identity [name/alias]', answer: JSON.stringify({name: nm2, alias: rec.alias})});
+        }
+        if (!heldRows.length) return;
+        /* THE SESSION'S TRUE SEAT (measured 2026-12-26 on the live road,
+           the diag passage's storage census): no sb-*-auth-token stands
+           anywhere on this origin. The citizen's session stands in
+           sessionStorage as the Hub's own mail-session cache —
+           naya.hub.mailsession {alias, access_token, refresh_token,
+           expires_at} — cached by the Hub/mail road in this tab when her
+           session mints, its access_token a full auth session whose seal
+           (app_metadata.smart_alias) the store's owner policies read.
+           The flush takes the token from that seat, for the record's own
+           citizen only; any sessionStorage value of the same shape is
+           accepted as the same road. A different citizen's cached session
+           never fires this record's rows. */
+        var token = '', sessAlias = '';
+        try {
+          var scanStore = function(store) {
+            for (var ki = 0; ki < store.length; ki++) {
+              var kk = store.key(ki);
+              if (!kk) continue;
+              var sv = null;
+              try { sv = JSON.parse(store.getItem(kk) || 'null'); } catch(e){}
+              if (sv && sv.access_token && sv.alias) {
+                return {token: sv.access_token, alias: String(sv.alias)};
+              }
+            }
+            return null;
+          };
+          var foundSess = null;
+          try { var msRaw = sessionStorage.getItem('naya.hub.mailsession');
+            if (msRaw) { var mo = JSON.parse(msRaw);
+              if (mo && mo.access_token && mo.alias) foundSess = {token: mo.access_token, alias: String(mo.alias)}; } } catch(e){}
+          if (!foundSess) { try { foundSess = scanStore(sessionStorage); } catch(e){} }
+          if (foundSess) { token = foundSess.token; sessAlias = foundSess.alias; }
+        } catch(e){}
+        if (!token || sessAlias !== rec.alias) return;
+        window.__vaultFlushBusy = true;
+        var citizen = rec.alias;
+        var sbUrl = 'https://dahisasgpfvziswqvmvm.supabase.co/rest/v1/hub_smart_notes';
+        var getAnon = window.__vaultKey ? Promise.resolve(window.__vaultKey) : fetch('/identity.html', {cache: 'no-store'}).then(function(r){ return r.text(); }).then(function(t){
+          var i2 = t.indexOf('SB_ANON_KEY'); var eq = t.indexOf('=', i2); var q1 = -1, qc = '';
+          for (var i3 = eq + 1; i3 < eq + 40 && i3 < t.length; i3++) { if (t[i3] === "'" || t[i3] === '"') { q1 = i3; qc = t[i3]; break; } }
+          var q2 = t.indexOf(qc, q1 + 1); var k2 = t.slice(q1 + 1, q2);
+          if (!k2 || k2.split('.').length !== 3) throw new Error('key');
+          window.__vaultKey = k2; return k2;
+        });
+        getAnon.then(function(anonK){
+          var hhB = {'apikey': anonK, 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json', 'Prefer': 'return=representation'};
+          var now = new Date().toISOString();
+          return Promise.all(heldRows.map(function(r){
+            return fetch(sbUrl, {method: 'POST', headers: hhB, keepalive: true, body: JSON.stringify({ib_id: r.ib, title: r.question, nutshell: r.answer, human_note: r.answer, source: 'vault-citizen-save', author: citizen, note_created: now})})
+              .then(function(res){ return (res.ok || res.status === 409) ? r.ib : null; })
+              .catch(function(){ return null; });
+          })).then(function(){
+            return fetch(sbUrl + '?author=eq.' + encodeURIComponent(citizen) + '&source=eq.vault-citizen-save&select=ib_id&limit=500', {headers: {'apikey': anonK, 'Authorization': 'Bearer ' + token}, cache: 'no-store'})
+              .then(function(r){ return r.ok ? r.json() : []; }).catch(function(){ return []; });
+          }).then(function(found){
+            var have = {}; (found || []).forEach(function(x){ have[x.ib_id] = true; });
+            var n = 0; rec.ib_ids.forEach(function(ib){ if (have[ib]) n++; });
+            rec.landed = n;
+            rec.landed_ib_ids = rec.ib_ids.filter(function(ib){ return have[ib]; });
+            if (have[idIb]) rec.identity_landed = 1;
+            rec.verified = true;
+            rec.saved = (n === rec.attempted);
+            rec.status = rec.saved ? 'saved' : (n > 0 ? 'partial' : 'failed');
+            if (rec.saved) rec.savedAt = new Date().toISOString();
+            rec.rows = heldRows.filter(function(r){ return !have[r.ib]; });
+            window.__vaultSave = rec;
+            try { localStorage.setItem('naya_vault_save_fix17', JSON.stringify(rec)); } catch(e){}
+            try {
+              var summary = {status: rec.status, landed: rec.landed, attempted: rec.attempted, answered: rec.answered, visited: rec.visited, identity_attempted: rec.identity_attempted, identity_landed: rec.identity_landed, verified: true, errors: rec.errors || [], at: new Date().toISOString(), ua: String(navigator.userAgent || '').slice(0, 120), via: 'bearer-flush'};
+              var stamp = new Date().toISOString().replace(/[^0-9]/g, '').slice(0, 14);
+              fetch(sbUrl, {method: 'POST', headers: {'apikey': anonK, 'Authorization': 'Bearer ' + anonK, 'Content-Type': 'application/json', 'Prefer': 'return=representation'}, keepalive: true, body: JSON.stringify({ib_id: 'IB-VAULTLOG-' + citizen + '-' + stamp, title: 'Vault save ' + summary.status + ' — ' + summary.landed + '/' + summary.attempted + ' rows', nutshell: JSON.stringify(summary).slice(0, 900), human_note: JSON.stringify(summary).slice(0, 900), source: 'vault-save-log', author: citizen, note_created: new Date().toISOString()})}).catch(function(){});
+            } catch(e){}
+          });
+        }).catch(function(){}).then(function(){ window.__vaultFlushBusy = false; });
+      } catch(e){ window.__vaultFlushBusy = false; }
+    };
+    try { window.addEventListener('pageshow', function(){ window.__vaultBearerFlush(); }); } catch(e){}
+    try { setTimeout(function(){ window.__vaultBearerFlush(); }, 1500); } catch(e){}
+    /* THE ARRIVAL-SETTLE WATCH (the addition named above): offer the
+       flush while the Anchor settles — every 5 s, firing the moment
+       the Anchor first publishes a settled citizen, and at every
+       sixth watch besides, until the record reads saved, no record
+       stands, or 72 watches pass. The watch re-reads the record each
+       time, so a record seated by the walk in another tab of this
+       browser while the Hub stands open is taken up too. The flush
+       itself refuses every offering it cannot honour, so an offering
+       costs one record read and one session read. */
+    try {
+      var __hubFlushWatches = 0;
+      var __hubFlushTimer = setInterval(function(){
+        __hubFlushWatches++;
+        var recW = null;
+        try { recW = JSON.parse(localStorage.getItem('naya_vault_save_fix17') || 'null'); } catch(e){}
+        if (!recW || recW.saved || __hubFlushWatches > 72) { clearInterval(__hubFlushTimer); return; }
+        var stA = '';
+        try { stA = (window.__nayaIdentityAnchor && window.__nayaIdentityAnchor.state) || ''; } catch(e){}
+        if (stA === 'confirmed' || stA === 'corrected') { try { window.__vaultBearerFlush(); } catch(e){} clearInterval(__hubFlushTimer); return; }
+        if (__hubFlushWatches % 6 === 0) { try { window.__vaultBearerFlush(); } catch(e){} }
+      }, 5000);
+    } catch(e){}
+</script>
 <style id="hub-cure-a-css">
 /* ═══ HUB CURE A (2026-12-22) · THE ROOM VEIL + THE 390 COVER BAND ═══ */
 /* F18: the Skills door opens the Hub's room; until the door page's
