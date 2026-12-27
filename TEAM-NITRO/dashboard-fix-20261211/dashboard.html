@@ -17169,6 +17169,13 @@ init();
       try{ wireViewToggle(); }catch(e){}
       return;
     }
+    /* SURFACES SEAT 2026-12-27: publish this module's client at the
+       seat the Ledger module reads — its SB() reads window.sb, a seat
+       no module in these bytes filled, so countsLive resolved its
+       empty seed and the ledger counts (likes · comments · shares)
+       never landed anywhere. The same client this loader reads
+       through, the same anon posture; filled once, only when empty. */
+    try{ if (sb && !window.sb) window.sb = sb; }catch(e){}
     var wallP=(window.osNotesRows ? window.osNotesRows() : rowsOf(sb.from('smart_notes').select('id,content,created_at').eq('owner_alias', PAGE_ALIAS).order('created_at',{ascending:false}).limit(500)));
     var thrP=rowsOf(sb.from('smart_mail_threads').select('id,subject,from_alias,preview,created_at').eq('to_alias', PAGE_ALIAS).order('created_at',{ascending:false}).limit(30));
     var invP=rowsOf(sb.from('invites').select('invitee_name,status,dry_run,created_at').eq('inviter_alias', PAGE_ALIAS).order('created_at',{ascending:false}).limit(200));
