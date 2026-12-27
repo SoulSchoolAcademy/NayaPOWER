@@ -49843,14 +49843,6 @@ setInterval(wire, 2500);
    no supabase-js client). Birth is the spine's own definition: the
    earliest record across smart_notes / smart_links / invites,
    cached under the spine's own key (naya_ledger_birth_v1).
-   AMENDED (POINTS LINE, 2026-12-27 — the birth-window cure): the
-   birth seat is the store's identity row — nayanet_identities
-   .created_at for her alias — read by both surfaces; the
-   earliest-record derivation is retired as a birth source (its
-   rows remain activity seats, counted below). The Dashboard's
-   one-shot derivation through its then-unpublished client handle
-   was the disagreement's dead hop (Hub 273 vs Dashboard 224 for
-   one citizen); the identity row is the fact both origins read.
    THE RULED VALUE the surfaces must agree on (Shawn, from the
    record, 2026-12-26): 150 standing at arrival — BIRTH 75
    (Personal 25 + Space 25 + Business 25) · JOIN 50 · INVITE SENT
@@ -49990,7 +49982,9 @@ function compute(alias, attempt){
     seat('smart_list_items', rest('smart_list_items?select=id&owner_alias=eq.' + a + '&limit=500')),
     seat('scheduled_messages', rest('scheduled_messages?select=id&owner_alias=eq.' + a + '&limit=200')),
     seat('naya_action_events', rest('naya_action_events?select=id,event_type,source_id&owner_alias=eq.' + a + '&limit=500')),
-    seat('birth:identity', rest('nayanet_identities?select=created_at&alias=eq.' + a + '&limit=1')),
+    seat('birth:smart_notes', rest('smart_notes?select=created_at&owner_alias=eq.' + a + '&order=created_at.asc&limit=1')),
+    seat('birth:smart_links', rest('smart_links?select=created_at&owner_alias=eq.' + a + '&order=created_at.asc&limit=1')),
+    seat('birth:invites', rest('invites?select=created_at&inviter_alias=eq.' + a + '&order=created_at.asc&limit=1')),
     /* SURFACES SEAT 2026-12-27 (Acts 1+2): the arrival base + the
        membership standing, through the store's own functions — the
        same two reads the Dashboard makes. Score-bearing: either
@@ -50007,19 +50001,17 @@ function compute(alias, attempt){
   ]).then(function(rs){
     running = false;
     if (seatedAlias() !== alias) return; /* the citizen changed mid-read */
-    if (!rs[0] || !rs[1] || !rs[2] || !rs[6] || rs[8] == null || rs[9] == null || rs[10] == null){
+    if (!rs[0] || !rs[1] || !rs[2] || !rs[6] || rs[10] == null || rs[11] == null || rs[12] == null){
       /* a score-bearing seat failed — stand down, nothing fabricated */
       window.__hubPointsSpineReport = { alias: alias, error: 'score-bearing seat down', seatsDown: seatsDown, at: new Date().toISOString(), source: 'NAYA_POINTS-spine' };
       doneFor = alias;
       return;
     }
-    /* birth: the store's identity row (POINTS LINE, 2026-12-27) —
-       nayanet_identities.created_at for her alias, the same seat the
-       Dashboard reads; the window is a store fact on both origins.
-       A failed identity seat leaves birth unknown: no 2X, and the
-       seat is named in seatsDown — the standing honesty rule. */
+    /* birth: the spine's earliest-record rule over its three seats */
     var best = null;
-    if (rs[7] && rs[7][0] && rs[7][0].created_at){ var bt = new Date(rs[7][0].created_at).getTime(); if (bt) best = bt; }
+    [rs[7], rs[8], rs[9]].forEach(function(r){
+      if (r && r[0] && r[0].created_at){ var t = new Date(r[0].created_at).getTime(); if (t && (!best || t < best)) best = t; }
+    });
     if (best){ birthCache = best; lsSet(BIRTH_KEY, new Date(best).toISOString()); }
     /* counts in countsLive's shape */
     var kinds = { wall:0, note:0, save:0, comment:0 };
@@ -50029,7 +50021,7 @@ function compute(alias, attempt){
     var counts = { posts: kinds.wall, notes: kinds.note, saves: kinds.save, invs: (rs[1] || []).length,
       joins: (rs[2] || []).reduce(function(x, s){ return x + Number(s.joins || 0); }, 0),
       clicks: (rs[2] || []).reduce(function(x, s){ return x + Number(s.clicks || 0); }, 0),
-      member: (rs[9] && rs[9] !== 'free') ? 1 : 0, sales: 0, base: (Number(rs[8]) || 0) - (Number(rs[10]) || 0), likes: levCount('like'), comments: kinds.comment + levCount('comment'),
+      member: (rs[11] && rs[11] !== 'free') ? 1 : 0, sales: 0, base: (Number(rs[10]) || 0) - (Number(rs[12]) || 0), likes: levCount('like'), comments: kinds.comment + levCount('comment'),
       shares: levCount('share'), extShares: 0,
       lists: (rs[3] || []).length, items: (rs[4] || []).length, scheduled: (rs[5] || []).length };
     var total = score(counts);
