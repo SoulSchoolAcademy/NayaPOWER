@@ -29590,12 +29590,12 @@ load(); wrapView(); watchOrb();
 .amd-in:focus{outline:none;border-color:#ffffff;box-shadow:0 0 14px rgba(255,255,255,.5);}
 textarea.amd-in{min-height:110px;resize:vertical;}
 select.amd-in{appearance:none;}
-.amd-btn{display:inline-block;background:linear-gradient(160deg,#2b2c34,#141519 58%,#0a0b0d);color:#fff;border:1.5px solid rgba(255,255,255,.42);border-radius:999px;padding:12px 22px;font-family:Marcellus,serif;font-size:19px;cursor:pointer;box-shadow:0 6px 14px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.24),inset 0 -3px 7px rgba(0,0,0,.5);transition:transform .25s ease,box-shadow .25s ease;text-decoration:none;}
-.amd-btn:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(0,0,0,.6),0 0 14px rgba(255,255,255,.38),inset 0 1px 0 rgba(255,255,255,.34),inset 0 -3px 7px rgba(0,0,0,.5);}
+.amd-btn{display:inline-block;background:#050607;color:#fff;border:2px solid #8e24aa;border-radius:999px;padding:12px 22px;font-family:Marcellus,serif;font-size:19px;cursor:pointer;box-shadow:0 0 14px rgba(142,36,170,.45),0 6px 16px rgba(0,0,0,.55);transition:transform .25s ease,box-shadow .25s ease;text-decoration:none;}
+.amd-btn:hover{transform:translateY(-2px);box-shadow:0 0 22px rgba(142,36,170,.7),0 8px 20px rgba(0,0,0,.6);}
 .amd-btn:active{transform:scale(.97);}
-.amd-btn.blue{border-color:rgba(255,255,255,.42);box-shadow:none}
-.amd-btn.green{border-color:rgba(255,255,255,.42);box-shadow:none}
-.amd-btn.gold{border-color:rgba(255,255,255,.42);box-shadow:none}
+.amd-btn.blue{border-color:#0f52ba;box-shadow:0 0 14px rgba(15,82,186,.45),0 6px 16px rgba(0,0,0,.55);}
+.amd-btn.green{border-color:#07925f;box-shadow:0 0 14px rgba(7,146,95,.45),0 6px 16px rgba(0,0,0,.55);}
+.amd-btn.gold{border-color:#d4a017;box-shadow:0 0 14px rgba(212,160,23,.45),0 6px 16px rgba(0,0,0,.55);}
 .amd-btnrow{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px;}
 .amd-mode{display:flex;gap:12px;flex-wrap:wrap;margin:8px 0 4px;}
 .amd-mode button{flex:1 1 150px;background:#050607;color:#fff;border:2px solid rgba(255,255,255,.4);border-radius:14px;padding:14px;font:inherit;font-size:17px;cursor:pointer;}
@@ -29613,7 +29613,7 @@ select.amd-in{appearance:none;}
 .amd-covers button.on{border-color:#d4a017;box-shadow:0 0 16px rgba(212,160,23,.6);}
 .amd-covers img{width:100%;height:64px;object-fit:cover;display:block;}
 .amd-check{display:flex;gap:10px;align-items:center;color:#fff;font-size:17px;margin-top:14px;cursor:pointer;}
-.amd-check input{width:22px;height:22px;accent-color:#6a1b9a;}
+.amd-check input{width:22px;height:22px;accent-color:#8e24aa;}
 .ib-video{margin:0 0 14px;}
 .ib-video iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:14px;display:block;background:#000;box-shadow:0 10px 24px rgba(0,0,0,.6);}
 .ib-video.tall{max-width:360px;margin-left:auto;margin-right:auto;}
@@ -30035,7 +30035,7 @@ function openPost(){
     return 'collective';
   }
   var D = { title:'', dest:lensDest(), to:'', image:'', video:'', embed:'', short:0, audio:'', button:null,
-            keywords:[], kwTouched:false, tags:[], added:[], autoTags:true, sections:{}, restored:false, savedOnce:false,
+            keywords:[], kwTouched:false, tags:[], added:[], sections:{}, restored:false, savedOnce:false,
             ts:Date.now().toString(36), when:0, repeat:null, series:null };
   SECTIONS.forEach(function(s){ D.sections[s.key] = ''; });
   var lastHash = '';
@@ -30056,14 +30056,11 @@ function openPost(){
   acts.innerHTML = ''
     + '<div class="hcb-finish">'
     + '<span class="hcb-quiet" data-hcb="quiet" aria-live="polite"></span>'
-    + '<label class="amd-check hcb-autotag"><input type="checkbox" data-hcb-autotag checked><span>Auto-tags</span></label>'
-    + '<button type="button" class="amd-btn" data-hcb-save data-hcb="save"><span class="hub-ico" style="--s:26px"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h12V21l-6-4.2L6 21z"/></svg></span>Save</button>'
-    + '<button type="button" class="amd-btn" data-hcb="sched-open"><span class="hub-ico" style="--s:26px"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5.2l3.4 2"/></svg></span>Schedule</button>'
-    + '<button type="button" class="amd-btn green hcb-postbtn" data-hcb-publish data-hcb="publish"><span class="hub-ico" style="--s:26px">' + SVG.go + '</span>Post</button>'
+    + '<button type="button" class="amd-btn" data-hcb-save data-hcb="save">Save</button>'
+    + '<button type="button" class="amd-btn" data-hcb="sched-open">Schedule</button>'
+    + '<button type="button" class="amd-btn green hcb-postbtn" data-hcb-publish data-hcb="publish">Post</button>'
     + '</div>';
   body.appendChild(acts);
-  var atIn = acts.querySelector('[data-hcb-autotag]');
-  if(atIn){ atIn.checked = (D.autoTags !== false); atIn.addEventListener('change', function(){ D.autoTags = !!atIn.checked; if(!D.autoTags){ D.tags = []; } else if(!D.kwTouched){ try{ D.tags = analyze(); }catch(e){} } queueSave(); }); }
 
   /* — the hidden file inputs: the family's own upload roads, never a
        naked control standing in the open — */
@@ -30225,27 +30222,27 @@ function openPost(){
        the anatomy's internal name belongs to the published block's
        reading face, never the writing face. — */
     (function(){
-      var host = b.querySelector('.ib-frame-body') || b;
-      var row = document.createElement('div');
-      row.className = 'hcb-idrow';
-      var seat = document.createElement('span');
-      seat.className = 'hcb-idseat';
-      var ini = (a || '?').charAt(0).toUpperCase();
-      var nm = a ? (a.charAt(0).toUpperCase() + a.slice(1)) : 'You';
-      seat.innerHTML = '<span class="ball hcb-idball"><span class="marbleflow"></span><span class="hcb-idletter">' + esc(ini) + '</span></span><span class="hcb-alias">' + esc(nm) + '</span>';
-      row.appendChild(seat);
-      var sseat = document.createElement('span');
-      sseat.className = 'hcb-stampseat';
-      sseat.setAttribute('data-winner-face', '');
-      sseat.innerHTML = window.__nayaWinnerFace ? window.__nayaWinnerFace(new Date()) : '';
-      row.appendChild(sseat);
-      if(host.firstChild) host.insertBefore(row, host.firstChild); else host.appendChild(row);
+      var top = b.querySelector('.ib-blocktop');
+      if(top){
+        top.innerHTML = '';
+        var seat = document.createElement('span');
+        seat.className = 'hcb-idseat';
+        var ini = (a || '?').charAt(0).toUpperCase();
+        var nm = a ? (a.charAt(0).toUpperCase() + a.slice(1)) : 'You';
+        seat.innerHTML = '<span class="ball hcb-idball"><span class="marbleflow"></span><span class="hcb-idletter">' + esc(ini) + '</span></span><span class="hcb-alias">' + esc(nm) + '</span>';
+        top.appendChild(seat);
+        var sseat = document.createElement('span');
+        sseat.className = 'hcb-stampseat';
+        sseat.setAttribute('data-winner-face', '');
+        sseat.innerHTML = window.__nayaWinnerFace ? window.__nayaWinnerFace(new Date()) : '';
+        top.appendChild(sseat);
+      }
       var nh = b.querySelector('.nutshell-head');
       if(nh) nh.remove();
     })();
     seatEditors(b);
     seatMedia(b);
-    /* seatKeywords retired (2026-12-27): the hashtag line is out whole; auto-tagging rides the toggle. */
+    seatKeywords(b);
     if(boardEl && boardEl.parentNode) boardEl.parentNode.replaceChild(b, boardEl);
     else boardHost.appendChild(b);
     boardEl = b;
@@ -30430,7 +30427,7 @@ function openPost(){
     if(analyzeTimer) clearTimeout(analyzeTimer);
     analyzeTimer = setTimeout(function(){
       if(!document.body.contains(body)) return;
-      if(!D.kwTouched) D.keywords = analyze(); if(D.autoTags !== false && !D.kwTouched) D.tags = D.keywords.slice();
+      if(!D.kwTouched) D.keywords = analyze();
       paintKeywords();
     }, 900);
   }
@@ -30526,10 +30523,10 @@ function openPost(){
     plus.setAttribute('data-hcb', 'plus-open');
     plus.setAttribute('aria-label', 'Add to your post');
     plus.innerHTML = '<span class="ball"><span class="marbleflow"></span>' + SVG.plus + '</span>';
+    seat.appendChild(plus);
     var panelHost = document.createElement('div');
     panelHost.className = 'hcb-panelhost';
     seat.appendChild(panelHost);
-    seat.appendChild(plus);
     if(panel) seatPanel(panelHost);
     /* THE PLUS IN THE BOX'S OWN BOTTOM CORNER (Shawn, 2026-12-26): the
        foot seat stands inside the writing box's frame — the nutshell
@@ -30780,7 +30777,7 @@ function openPost(){
   }
   function draftPayload(){
     return { title:D.title, dest:D.dest, to:D.to, image:D.image, video:D.video, embed:D.embed, short:D.short,
-             audio:D.audio, button:D.button, keywords:D.tags, kwTouched:D.kwTouched, autoTags:(D.autoTags !== false), added:D.added,
+             audio:D.audio, button:D.button, keywords:D.tags, kwTouched:D.kwTouched, added:D.added,
              sections:D.sections, when:D.when, repeat:D.repeat, series:D.series };
   }
   function draftMarker(cleared){
@@ -30865,7 +30862,7 @@ function openPost(){
     D.audio = p.audio || '';
     D.button = p.button || null;
     D.tags = (p.keywords && p.keywords.length) ? p.keywords.slice() : []; D.keywords = [];
-    D.kwTouched = !!p.kwTouched; D.autoTags = (p.autoTags !== false); var ati = boardEl ? boardEl.querySelector('[data-hcb-autotag]') : null; if(ati) ati.checked = D.autoTags;
+    D.kwTouched = !!p.kwTouched;
     D.added = (p.added && p.added.length) ? p.added.slice() : [];
     SECTIONS.forEach(function(s){ D.sections[s.key] = (p.sections && p.sections[s.key]) || ''; });
     D.when = p.when || 0;
@@ -30949,15 +30946,11 @@ function openPost(){
     blocks.forEach(function(b){ var c = COLS[b.key]; if(c && !row[c]) row[c] = b.body; });
     return postRow(row).then(function(){ return { row:row, marker:marker, personal:personal, world:world, via:via }; });
   }
-  function payloadTags(){
-    if(D.autoTags !== false && !D.kwTouched){ try{ D.tags = analyze(); }catch(e){} }
-    return D.tags.slice();
-  }
   function currentPayload(){
     var blocks = collectBlocks();
     var title = D.title.trim() || (blocks.length ? firstSentence(blocks[0].body) : '') || (D.video || D.embed ? 'A film' : D.audio ? 'A voice' : D.image ? 'A picture' : '');
     return { blocks:blocks, title:title, to:D.to, image:D.image, video:D.video, embed:D.embed, short:D.short,
-             audio:D.audio, button:D.button, keywords:payloadTags(), mentions:mentionsOf(blocks), series:D.series };
+             audio:D.audio, button:D.button, keywords:D.tags.slice(), mentions:mentionsOf(blocks), series:D.series };
   }
   function writeScheduled(payload, destOverride){
     var mk = { v:1, kind:'scheduled-post', due:D.when, repeat:D.repeat, payload:{ dest: destOverride || D.dest, to:payload.to, title:payload.title,
@@ -31188,7 +31181,7 @@ function openPost(){
     } else {
       h = '<div class="hcb-destgroup">No Smart Tabs yet — make one in the tab bar first.</div>';
     }
-    h += '<div class="hcb-popbtns"><button type="button" class="amd-btn" data-hcb="pop-cancel"><span class="hub-ico" style="--s:26px"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span>Not yet</button><button type="button" class="amd-btn green" data-hcb="pop-go"><span class="hub-ico" style="--s:26px"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>Post</button></div>';
+    h += '<div class="hcb-popbtns"><button type="button" class="amd-btn" data-hcb="pop-cancel">Not yet</button><button type="button" class="amd-btn green" data-hcb="pop-go">Post</button></div>';
     h += '<div class="hcb-popstatus" role="status"></div>';
     wrap.innerHTML = h;
     card.appendChild(wrap);
@@ -46008,11 +46001,11 @@ window.NAYA_PICS = ['https://nayanet.app/nayapic-naya-narzan.webp','/nayapic-nay
 .hcb-acts .amd-lbl{font-family:Marcellus,serif;font-size:17px;color:#fff}
 .hcb-acts select.amd-in{background:#0a0b0d;color:#fff;border:1.5px solid rgba(255,255,255,.3);border-radius:12px;padding:10px 14px;font-family:Marcellus,serif;font-size:17px;box-shadow:inset 0 2px 8px rgba(0,0,0,.75),inset 0 -1px 0 rgba(255,255,255,.08)}
 .hcb-acts [data-hcb-publish],.hcb-acts [data-hcb-save],.hcb-acts [data-hcb-cancel]{background:linear-gradient(145deg,#2e3038,#101216 58%,#060708)!important;color:#fff!important;font-family:Marcellus,serif;font-size:19px;padding:12px 22px;border-radius:999px;cursor:pointer;transition:transform .25s ease,box-shadow .25s ease}
-.hcb-acts [data-hcb-publish]{border:1.5px solid rgba(255,255,255,.42)!important;box-shadow:0 6px 16px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.35),inset 0 -10px 16px rgba(0,0,0,.5)}
-.hcb-acts [data-hcb-save]{border:1.5px solid rgba(255,255,255,.42)!important;box-shadow:0 6px 16px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.35),inset 0 -10px 16px rgba(0,0,0,.5)}
+.hcb-acts [data-hcb-publish]{border:2px solid #07925f!important;box-shadow:0 0 16px rgba(7,146,95,.55),0 0 36px rgba(7,146,95,.2),0 6px 16px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.35),inset 0 -10px 16px rgba(0,0,0,.5)}
+.hcb-acts [data-hcb-save]{border:2px solid #0f52ba!important;box-shadow:0 0 16px rgba(15,82,186,.55),0 0 36px rgba(15,82,186,.2),0 6px 16px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.35),inset 0 -10px 16px rgba(0,0,0,.5)}
 .hcb-acts [data-hcb-cancel]{border:2px solid rgba(255,255,255,.5)!important;box-shadow:0 0 12px rgba(255,255,255,.18),0 6px 16px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.3),inset 0 -10px 16px rgba(0,0,0,.5)}
-.hcb-acts [data-hcb-publish]:hover{box-shadow:0 0 20px rgba(212,160,23,.65),0 0 46px rgba(212,160,23,.26),0 8px 20px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.4),inset 0 -10px 16px rgba(0,0,0,.5)!important;transform:translateY(-2px)}
-.hcb-acts [data-hcb-save]:hover{box-shadow:0 6px 16px rgba(0,0,0,.55),0 0 14px rgba(198,40,40,.38),inset 0 1px 0 rgba(255,255,255,.4),inset 0 -10px 16px rgba(0,0,0,.5)!important;transform:translateY(-2px)}
+.hcb-acts [data-hcb-publish]:hover{box-shadow:0 0 20px rgba(7,146,95,.65),0 0 46px rgba(7,146,95,.26),0 8px 20px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.4),inset 0 -10px 16px rgba(0,0,0,.5);transform:translateY(-2px)}
+.hcb-acts [data-hcb-save]:hover{box-shadow:0 0 20px rgba(15,82,186,.65),0 0 46px rgba(15,82,186,.26),0 8px 20px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.4),inset 0 -10px 16px rgba(0,0,0,.5);transform:translateY(-2px)}
 .hcb-acts [data-hcb-cancel]:hover{transform:translateY(-2px)}
 .hcb-acts [data-hcb-publish]:active,.hcb-acts [data-hcb-save]:active,.hcb-acts [data-hcb-cancel]:active{transform:scale(.97)}
 .hcb-acts [data-hcb-publish].hcb-ready{box-shadow:0 0 22px rgba(7,146,95,.8),0 0 52px rgba(7,146,95,.32),0 8px 20px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -10px 16px rgba(0,0,0,.5);transform:translateY(-1px)}
@@ -49407,7 +49400,7 @@ try{new MutationObserver(function(){seat();}).observe(document.documentElement,{
 @keyframes hcb-clone-shimmer{0%,72%{left:-90%}100%{left:170%}}
 @keyframes hcb-blink{0%,49%{opacity:1}50%,100%{opacity:0}}
 .hcb-poster .clone-menu{position:relative;width:min(252px,100%);box-sizing:border-box;padding:8px;border-radius:18px;border:1px solid #252B39;background:linear-gradient(180deg,#171B25,#0B0D12 72%);box-shadow:0 26px 54px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.16),inset 0 -10px 20px rgba(0,0,0,.55)}
-.hcb-poster .clone-row{--c:#2b2c34;--cg:rgba(43,44,52,.55);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:flex-start;gap:10px;width:100%;box-sizing:border-box;min-height:52px;padding:6px 14px 6px 6px;border-radius:16px;border:1.5px solid var(--c);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 26%,#0a0a0e 74%) 0%,#0c0c10 55%,#050607 100%);color:#fff;font-family:Marcellus,serif;font-size:17px;letter-spacing:.04em;text-align:left;cursor:pointer;box-shadow:0 10px 20px rgba(0,0,0,.84),0 14px 20px -10px var(--cg),inset 0 1px 0 rgba(255,255,255,.20),inset 0 -6px 12px rgba(0,0,0,.55);text-shadow:0 2px 0 rgba(0,0,0,.85);transition:transform .25s cubic-bezier(.34,1.56,.64,1),box-shadow .25s ease}
+.hcb-poster .clone-row{--c:#8e24aa;--cg:rgba(142,36,170,.55);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:flex-start;gap:10px;width:100%;box-sizing:border-box;min-height:52px;padding:6px 14px 6px 6px;border-radius:16px;border:1.5px solid var(--c);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 26%,#0a0a0e 74%) 0%,#0c0c10 55%,#050607 100%);color:#fff;font-family:Marcellus,serif;font-size:17px;letter-spacing:.04em;text-align:left;cursor:pointer;box-shadow:0 10px 20px rgba(0,0,0,.84),0 14px 20px -10px var(--cg),inset 0 1px 0 rgba(255,255,255,.20),inset 0 -6px 12px rgba(0,0,0,.55);text-shadow:0 2px 0 rgba(0,0,0,.85);transition:transform .25s cubic-bezier(.34,1.56,.64,1),box-shadow .25s ease}
 .hcb-poster .clone-row + .clone-row{margin-top:8px}
 .hcb-poster .clone-row::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;background:conic-gradient(from var(--a),transparent 0deg,var(--c) 34deg,rgba(255,255,255,.95) 58deg,var(--c) 82deg,transparent 124deg,transparent 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;animation:hcb-clone-chase 7s linear infinite;opacity:.95;pointer-events:none}
 .hcb-poster .clone-row::after{content:"";position:absolute;top:0;bottom:0;width:42%;left:-90%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.13),transparent);animation:hcb-clone-shimmer 5.2s ease-in-out infinite;pointer-events:none}
@@ -49422,7 +49415,7 @@ try{new MutationObserver(function(){seat();}).observe(document.documentElement,{
 .hcb-poster .hcb-menuempty{color:#fff;font-family:Marcellus,serif;font-size:17px;padding:10px 6px}
 .hcb-poster .hcb-menulinks{display:flex;flex-direction:column;gap:2px;margin-top:8px}
 /* THE BARE PLUS — no text on it: the Template ball at the block's foot. */
-.hcb-poster .hcb-plusbtn{--c:#2b2c34;--cg:rgba(43,44,52,.55);background:none;border:0;padding:0;cursor:pointer;border-radius:50%}
+.hcb-poster .hcb-plusbtn{--c:#8e24aa;--cg:rgba(142,36,170,.55);background:none;border:0;padding:0;cursor:pointer;border-radius:50%}
 .hcb-poster .hcb-plusbtn .ball{--s:52px;position:relative;width:var(--s);height:var(--s);flex:none;border-radius:50%;display:grid;place-items:center;isolation:isolate;color:#fff;background:radial-gradient(circle at 36% 28%,color-mix(in srgb,var(--c) 88%,#fff 18%) 0%,color-mix(in srgb,var(--c) 72%,#000 12%) 38%,color-mix(in srgb,var(--c) 30%,#000 70%) 78%,color-mix(in srgb,var(--c) 14%,#000 86%) 100%);box-shadow:inset -8px -10px 20px rgba(0,0,0,.66),inset 5px 6px 14px color-mix(in srgb,var(--c) 42%,transparent),0 0 0 1.7px var(--c),0 0 24px var(--cg),0 10px 18px rgba(0,0,0,.6);overflow:hidden}
 .hcb-poster .hcb-plusbtn .ball .marbleflow{position:absolute;inset:-22%;z-index:1;border-radius:50%;pointer-events:none;background:conic-gradient(from 210deg,color-mix(in srgb,var(--c) 62%,#000 38%),transparent 30%,color-mix(in srgb,var(--c) 88%,#000 12%) 52%,transparent 74%,color-mix(in srgb,var(--c) 62%,#000 38%));animation:hcb-clone-jewel-flow 240s linear infinite}
 .hcb-poster .hcb-plusbtn .ball svg{position:relative;z-index:2;width:58%;height:58%;display:block;filter:drop-shadow(0 1px 2px rgba(0,0,0,.8))}
@@ -49466,12 +49459,12 @@ try{new MutationObserver(function(){seat();}).observe(document.documentElement,{
    by order over the standing ones they refine. — */
 .hcb-poster .hcb-finish{justify-content:flex-end}
 .hcb-poster .hcb-quiet{margin-right:auto}
-.hcb-acts [data-hcb="sched-open"]{background:linear-gradient(145deg,#2e3038,#101216 58%,#060708)!important;color:#fff!important;font-family:Marcellus,serif;font-size:19px;padding:12px 22px;border-radius:999px;cursor:pointer;border:1.5px solid rgba(255,255,255,.42)!important;box-shadow:0 6px 16px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.35),inset 0 -10px 16px rgba(0,0,0,.5);transition:transform .25s ease,box-shadow .25s ease}
-.hcb-acts [data-hcb="sched-open"]:hover{box-shadow:0 6px 16px rgba(0,0,0,.55),0 0 14px rgba(194,65,12,.38),inset 0 1px 0 rgba(255,255,255,.4),inset 0 -10px 16px rgba(0,0,0,.5)!important;transform:translateY(-2px)}
+.hcb-acts [data-hcb="sched-open"]{background:linear-gradient(145deg,#2e3038,#101216 58%,#060708)!important;color:#fff!important;font-family:Marcellus,serif;font-size:19px;padding:12px 22px;border-radius:999px;cursor:pointer;border:2px solid #d4a017!important;box-shadow:0 0 16px rgba(212,160,23,.55),0 0 36px rgba(212,160,23,.2),0 6px 16px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.35),inset 0 -10px 16px rgba(0,0,0,.5);transition:transform .25s ease,box-shadow .25s ease}
+.hcb-acts [data-hcb="sched-open"]:hover{box-shadow:0 0 20px rgba(212,160,23,.65),0 0 46px rgba(212,160,23,.28),0 8px 18px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.4),inset 0 -10px 16px rgba(0,0,0,.5);transform:translateY(-2px)}
 .hcb-acts [data-hcb="sched-open"]:active{transform:scale(.97)}
 .hcb-idseat{display:flex;align-items:center;gap:10px;flex:none}
-.hcb-idball{--c:#fff;--cg:rgba(255,255,255,.45);--s:40px;position:relative;width:var(--s);height:var(--s);flex:none;border-radius:50%;display:grid;place-items:center;isolation:isolate;color:#fff;background:radial-gradient(120% 120% at 30% 20%,#3a3b42 0%,#17181d 48%,#050607 100%);box-shadow:0 0 0 1.5px color-mix(in srgb,var(--c) 68%,#ffffff),0 0 14px var(--cg),0 0 30px color-mix(in srgb,var(--cg) 55%,transparent),0 7px 14px rgba(0,0,0,.62),inset 0 2px 3px rgba(255,255,255,.34),inset 0 -8px 13px rgba(0,0,0,.72);overflow:hidden}
-.hcb-idball .marbleflow{position:absolute;inset:3px;border-radius:50%;z-index:0;background:radial-gradient(90% 90% at 32% 26%,rgba(255,255,255,.38),rgba(255,255,255,0) 46%),conic-gradient(from 210deg at 50% 50%,#050607,#23242a 18%,#6a1b9a 32%,#050607 48%,#1d1e24 63%,#0f52ba 78%,#050607);animation:nsbMarbleSpin 14s linear infinite}
+.hcb-idball{--c:#8e24aa;--cg:rgba(142,36,170,.55);--s:40px;position:relative;width:var(--s);height:var(--s);flex:none;border-radius:50%;display:grid;place-items:center;isolation:isolate;color:#fff;background:radial-gradient(120% 120% at 30% 20%,#3a3b42 0%,#17181d 48%,#050607 100%);box-shadow:0 0 0 1.5px color-mix(in srgb,var(--c) 68%,#ffffff),0 0 14px var(--cg),0 0 30px color-mix(in srgb,var(--cg) 55%,transparent),0 7px 14px rgba(0,0,0,.62),inset 0 2px 3px rgba(255,255,255,.34),inset 0 -8px 13px rgba(0,0,0,.72);overflow:hidden}
+.hcb-idball .marbleflow{position:absolute;inset:3px;border-radius:50%;z-index:0;background:radial-gradient(90% 90% at 32% 26%,rgba(255,255,255,.38),rgba(255,255,255,0) 46%),conic-gradient(from 210deg at 50% 50%,#050607,#23242a 18%,#8e24aa 32%,#050607 48%,#1d1e24 63%,#0f52ba 78%,#050607);animation:nsbMarbleSpin 14s linear infinite}
 .hcb-idball::after{content:"";position:absolute;left:16%;top:9%;width:36%;height:24%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.8),rgba(255,255,255,0));transform:rotate(-18deg);z-index:1;pointer-events:none}
 .hcb-idletter{position:relative;z-index:2;font-family:Marcellus,serif;font-size:19px;line-height:1;text-shadow:0 2px 0 rgba(0,0,0,.85)}
 .hcb-alias{font-family:Marcellus,serif;font-size:19px;color:#fff;letter-spacing:.03em;text-shadow:0 2px 0 rgba(0,0,0,.85)}
@@ -49492,18 +49485,6 @@ try{new MutationObserver(function(){seat();}).observe(document.documentElement,{
 /* .hcb-destgroup stood for the fixed list's group heads — out with the list (2026-12-26); the picker's one standing use is the empty-list note, which takes the rule back below. */
 .hcb-destgroup{font-size:15px;letter-spacing:.06em;opacity:.85;margin:10px 6px 2px}
 .hcb-popbtns{display:flex;gap:10px;justify-content:flex-end;margin-top:14px}
-/* THE DECK CURE + COMPOSITION CURE (2026-12-27): the composed finish row; the pop pair's hover light by position from behind; the deck buttons' ball seat; the identity row at the writing surface's top; the auto-tags toggle's dress; the plus ball's hover light. */
-.hcb-finish{justify-content:space-between}
-.hcb-quiet{margin-right:0}
-.hcb-finish .hcb-postbtn{margin-left:0}
-.hcb-acts .amd-btn,.hcb-popbtns .amd-btn{display:inline-flex;align-items:center;gap:9px}
-.hcb-poster .hcb-acts{margin:10px 0 0}
-.hcb-idrow{display:flex;align-items:center;gap:12px;margin-bottom:10px}
-.hcb-idrow .hcb-stampseat{margin:0}
-.hcb-finish .hcb-autotag{margin-top:0;font-size:15px;flex:none}
-.hcb-popbtns [data-hcb="pop-cancel"]:hover{box-shadow:0 6px 16px rgba(0,0,0,.55),0 0 14px rgba(198,40,40,.38),inset 0 1px 0 rgba(255,255,255,.4),inset 0 -10px 16px rgba(0,0,0,.5)!important;transform:translateY(-2px)}
-.hcb-popbtns [data-hcb="pop-go"]:hover{box-shadow:0 0 20px rgba(194,65,12,.65),0 0 46px rgba(194,65,12,.26),0 8px 20px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.4),inset 0 -10px 16px rgba(0,0,0,.5)!important;transform:translateY(-2px)}
-.hcb-poster .hcb-plusbtn:hover .ball{box-shadow:inset -8px -10px 20px rgba(0,0,0,.66),inset 5px 6px 14px color-mix(in srgb,var(--c) 42%,transparent),0 0 0 1.7px var(--c),0 0 24px rgba(198,40,40,.55),0 10px 18px rgba(0,0,0,.6)}
 .hcb-popstatus{font-size:17px;line-height:1.45;margin-top:12px;min-height:24px}
 </style>
 <script id="hub-poster-standing-20261225">
