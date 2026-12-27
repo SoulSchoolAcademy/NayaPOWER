@@ -17228,7 +17228,19 @@ init();
        functions. baseP resolves {v} or {err}: an errored balance read
        stands the spine STALE below (the FIXB shape) — a base-less
        total is never fabricated. tierP resolves the tier string. */
-    var baseP=sb.rpc('naya_points_balance_by_alias', { p_alias: PAGE_ALIAS }).then(function(r){ return (r && !r.error && r.data!=null) ? { v: Number(r.data)||0 } : { err: (r && r.error && r.error.message) || 'balance read empty' }; }, function(e){ return { err: String((e&&e.message)||e) }; });
+    var baseP=sb.rpc('naya_points_balance_by_alias', { p_alias: PAGE_ALIAS }).then(function(r){ return (r && !r.error && r.data!=null) ? { v: Number(r.data)||0 } : { err: (r && r.error && r.error.message) || 'balance read empty' }; }, function(e){ return { err: String((e&&e.message)||e) }; }).then(function(b){
+      /* LEDGER WRITE SEAM 2026-12-27 (the points line): the balance
+         now carries the citizen's PAID activity (the write lands
+         with the act — the store's payment triggers on the act
+         seats), so the base this loader seats is the ARRIVAL base:
+         the balance minus the activity already paid into the
+         ledger. A paid act is counted once: in the ledger, and in
+         the counted activity osBuildSpine reads, never twice. A
+         failed paid read errs like a failed balance read — the
+         spine stands stale; a base-less total is never fabricated. */
+      if (!b || b.err) return b;
+      return sb.rpc('naya_points_activity_paid_by_alias', { p_alias: PAGE_ALIAS }).then(function(r){ return (r && !r.error && r.data!=null) ? { v: b.v - (Number(r.data)||0) } : { err: (r && r.error && r.error.message) || 'paid-activity read empty' }; }, function(e){ return { err: String((e&&e.message)||e) }; });
+    });
     var tierP=sb.rpc('citizen_tier', { p_alias: PAGE_ALIAS }).then(function(r){ return (r && !r.error && typeof r.data==='string') ? r.data : 'free'; }, function(){ return 'free'; });
     /* SPINE CURE 2026-12-27 (§6.1): the counting road's seats, read in
        the loader's own assembly — countsLive is the one computation
