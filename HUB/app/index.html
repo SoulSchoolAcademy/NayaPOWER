@@ -8323,7 +8323,7 @@ function hubRowToNote(r){
       id: r.ib_id, title: r.title || '', subtitle: firstSentence(r.nutshell),
       created: r.created_at || r.note_created || '', created_at: r.created_at || r.note_created || '',
       topics: (function(){ var t = []; if (r.topic) t.push(r.topic); try { var mn = JSON.parse(r.machine_note || ''); if (mn && Array.isArray(mn.topics)) mn.topics.forEach(function(x){ if (typeof x === 'string' && x && t.indexOf(x) === -1) t.push(x); }); } catch (e) {} if (t.indexOf('Smart Notes') === -1) t.push('Smart Notes'); return t; })(), topic: r.topic || 'Smart Notes', category: 'Smart Note',
-      tone: 'purple' /* r65 item 6: tone by KIND — Smart Note is purple; the id hash is retired */, icon: 'note', kind: mnKind === 'post' ? 'smart-post' : 'smart-note', personal: false,
+      tone: 'purple' /* r65 item 6: tone by KIND — Smart Note is purple; the id hash is retired */, icon: 'note', kind: mnKind === 'post' ? 'smart-post' : 'smart-note', personal: (function(){ try { var mp = JSON.parse(r.machine_note || ''); return !!(mp && mp.personal); } catch(e){ return false; } })(), world: (function(){ try { var mw = JSON.parse(r.machine_note || ''); return (mw && mw.world) ? String(mw.world) : null; } catch(e){ return null; } })(),
       machine: r.machine_note || '', points: (typeof r.points === 'number' && isFinite(r.points)) ? r.points : undefined, images: postMedia.images, imageLayout: postMedia.imageLayout, video: postMedia.video, embed: postMedia.embed, short: postMedia.short,
       author: r.author || '', authorName: r.author_name || '', github_path: r.github_path || '', layers: layers
     };
@@ -13690,7 +13690,7 @@ window.NayaJewels = (() => {
         id: idStr, title: nutshell, subtitle: String(c.summary || ''),
         created: c.created_at || '', created_at: c.created_at || '',
         tone: 'purple' /* r65 item 6: tone by KIND — this converter's kind is always smart-note (purple) */, icon: 'note', kind: 'smart-note',
-        personal: false, topics: topics, topic: topics[0] || '',
+        personal: !!c.personal || (function(){ try { var mp2 = JSON.parse(machineText || ''); return !!(mp2 && mp2.personal); } catch(e){ return false; } })(), world: c.world ? String(c.world) : (function(){ try { var mw2 = JSON.parse(machineText || ''); return (mw2 && mw2.world) ? String(mw2.world) : null; } catch(e){ return null; } })(), topics: topics, topic: topics[0] || '',
         machine: machineText, images: Array.isArray(c.images) ? c.images : [], imageLayout: c.imageLayout || 'bottom',
         truth_state: String(c.truth_state || ''), layers: layers
       };
@@ -13716,7 +13716,7 @@ window.NayaJewels = (() => {
       const lensNotes = stream === 'library' ? notes.filter(isLibraryNote).sort((a, b) => snNumOf(b) - snNumOf(a)) /* Library All: newest first (2026-12-13) */
         : stream === 'personal' ? notes.filter(n => n.personal)
         : stream === 'activity' ? notes
-        : notes.filter(n => !n.personal); /* r71 item 19: the collective lens excludes personal notes (the Three Formats law). HUB GO-LIVE ROUND 3 2026-11-24: three lenses — Collective / Personal / Activity. The business/thing branches are removed with the routes; old links land on Collective; nothing is classified by hand. */
+        : notes.filter(n => !n.personal && !n.world); /* P0 CURE: a world-scoped note stands in its world, not the collective lens — audience follows destination on the read side too. r71 item 19: the collective lens excludes personal notes (the Three Formats law). HUB GO-LIVE ROUND 3 2026-11-24: three lenses — Collective / Personal / Activity. The business/thing branches are removed with the routes; old links land on Collective; nothing is classified by hand. */
       if (stream === 'library' && !lensNotes.length) {
         feedEl.appendChild(el('div', 'empty-instrument',
           '<strong>The NayaNET Library is not connected.</strong><p>The Library notes are unavailable ' +
@@ -30651,13 +30651,9 @@ function openPost(){
           var payload = { blocks:p.blocks || [], title:p.title || '', to:p.to || '', image:p.image || '', video:p.video || '',
             embed:p.embed || '', short:p.short || 0, audio:p.audio || '', button:p.button || null,
             keywords:p.keywords || [], mentions:p.mentions || [], series:p.series || null };
-          /* P0 PAUSE (2026-12-26): a 'tab:' destination's promotion is the
-             picker path's deferred half — it published to the collective
-             feed first, then filed. Paused with the picker's confirm act:
-             the scheduled row stands in the Vault, unpromoted and undeleted,
-             until the cure. Non-tab destinations promote as chosen. */
-          if(p.dest && p.dest.indexOf('tab:') === 0) return;
-          return publishRow(p.dest && p.dest.indexOf('tab:') === 0 ? 'collective' : (p.dest || 'collective'), payload).then(function(res){ if(p.dest && p.dest.indexOf('tab:') === 0 && res && res.row) return filePostUnderTabs(res.row.ib_id, [p.dest.slice(4)]); }).then(function(){
+          var pd = p.dest && p.dest.indexOf('tab:') === 0 ? pickerDestForTab(p.dest.slice(4)) : (p.dest || 'collective');
+          if(!pd) return; /* P0 CURE: the tab no longer stands anywhere — the row stays in the Vault unpromoted; never a guessed audience. */
+          return publishRow(pd, payload).then(function(res){ if(p.dest && p.dest.indexOf('tab:') === 0 && res && res.row) return filePostUnderTabs(res.row.ib_id, [p.dest.slice(4)]); }).then(function(){
             var tomb = { v:1, kind:'scheduled-post-done', doneFor:item.id };
             var trow = { ib_id:'IB-VAULT-' + a + '-SCHEDDONE-' + Date.now().toString(36),
               title:'Scheduled post — posted', nutshell:'posted',
@@ -30890,16 +30886,51 @@ function openPost(){
     } catch(e){ seated = false; }
     if(!seated){ closeComposer(); if(window.uhSetView) window.uhSetView('collective'); }
   }
+  function pickerTabRecord(tid){
+    /* P0 CURE — AUDIENCE FOLLOWS DESTINATION: a tab's audience is the
+       stream its list stands in. Personal stream = personal; a tab that
+       names a world = that world; anything else = the collective feed. */
+    var streams = ['personal','collective','activity','library'];
+    for (var i = 0; i < streams.length; i++){
+      var list = [];
+      try { list = JSON.parse(localStorage.getItem(pickerKey(streams[i])) || '[]'); } catch(e){}
+      if (!Array.isArray(list)) continue;
+      for (var j = 0; j < list.length; j++){
+        var t = list[j];
+        if (t && t.id === tid) return { tab:t, stream:streams[i] };
+      }
+    }
+    var cur = [];
+    try { cur = pickerTabs(); } catch(e){}
+    for (var k = 0; k < cur.length; k++){ if (cur[k] && cur[k].id === tid) return { tab:cur[k], stream:pickerStream() }; }
+    return null;
+  }
+  function pickerDestForTab(tid){
+    var rec = pickerTabRecord(tid);
+    if (!rec) return null;
+    if (rec.tab && rec.tab.world) return 'world:' + String(rec.tab.world);
+    if (rec.stream === 'personal') return 'personal';
+    return 'collective';
+  }
+  function pickerAudience(tabIds){
+    /* a mixed selection takes the MOST PRIVATE audience among its tabs.
+       The 'all' row is the stream's own aggregate — it carries no filing
+       and no audience of its own; a selection of only 'all' (or one that
+       no longer resolves) takes the audience of the view the citizen
+       stands in, which is the destination context the picker opened from. */
+    var best = null, bestRank = 99;
+    (tabIds || []).forEach(function(tid){
+      if (tid === 'all') return;
+      var d = pickerDestForTab(tid);
+      if (!d) return;
+      var r = d === 'personal' ? 0 : (d.indexOf('world:') === 0 ? 1 : 2);
+      if (r < bestRank){ bestRank = r; best = d; }
+    });
+    if (best) return best;
+    return pickerStream() === 'personal' ? 'personal' : 'collective';
+  }
   function popConfirm(wrap){
     var st = wrap.querySelector('.hcb-popstatus');
-    /* P0 PAUSE (2026-12-26 — the picker-audience verdict, RETURN-HUB-P0-PICKER-AUDIENCE):
-       the picker's confirm act is paused. Its only road published every post
-       to the collective Wisdom Feed FIRST and filed it under the picked tabs
-       SECOND — a tab is organization, never an audience. Until the cure seats
-       a real audience choice, this act writes nothing and says so honestly.
-       The draft stands untouched; the pop stays open. */
-    st.textContent = 'Posting from here is paused — this picker sent every post to the Wisdom Feed first, whatever tab you picked, and filed it under your tab after. Your words stay in your draft. Nothing was posted.';
-    return;
     var checked = [];
     wrap.querySelectorAll('[data-hcb-dest]:checked').forEach(function(c){ checked.push(c.getAttribute('data-hcb-dest')); });
     if(!checked.length){ st.textContent = 'Choose where it goes first.'; return; }
@@ -30915,9 +30946,10 @@ function openPost(){
       });
     } else {
       step(function(){
-        return publishRow('collective', payload).then(function(res){
-          firstFeed = { dest:'collective', res:res };
-          landed.push('posted to the Wisdom Feed');
+        var aud = pickerAudience(tabIds);
+        return publishRow(aud, payload).then(function(res){
+          firstFeed = { dest:aud, res:res };
+          landed.push('posted to ' + destName(aud));
           return filePostUnderTabs(res.row.ib_id, tabIds);
         }).then(function(filed){
           (filed || []).forEach(function(tid){ landed.push('filed under ' + destName('tab:' + tid)); });
