@@ -30035,7 +30035,7 @@ function openPost(){
     return 'collective';
   }
   var D = { title:'', dest:lensDest(), to:'', image:'', video:'', embed:'', short:0, audio:'', button:null,
-            keywords:[], kwTouched:false, tags:[], added:[], autoTags:true, sections:{}, restored:false, savedOnce:false,
+            keywords:[], kwTouched:false, tags:[], added:[], autoTags:true, shareTabs:[], sections:{}, restored:false, savedOnce:false,
             ts:Date.now().toString(36), when:0, repeat:null, series:null };
   SECTIONS.forEach(function(s){ D.sections[s.key] = ''; });
   var lastHash = '';
@@ -30056,10 +30056,11 @@ function openPost(){
   acts.innerHTML = ''
     + '<div class="hcb-finish">'
     + '<span class="hcb-quiet" data-hcb="quiet" aria-live="polite"></span>'
-    + '<label class="amd-check hcb-autotag"><input type="checkbox" data-hcb-autotag checked><span>Auto-tags</span></label>'
-    + '<button type="button" class="amd-btn" data-hcb-save data-hcb="save"><span class="hub-ico" style="--s:26px"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h12V21l-6-4.2L6 21z"/></svg></span>Save</button>'
-    + '<button type="button" class="amd-btn" data-hcb="sched-open"><span class="hub-ico" style="--s:26px"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5.2l3.4 2"/></svg></span>Schedule</button>'
-    + '<button type="button" class="amd-btn green hcb-postbtn" data-hcb-publish data-hcb="publish"><span class="hub-ico" style="--s:26px">' + SVG.go + '</span>Post</button>'
+    + '<label class="hcb-destopt hcb-autotag"><input type="checkbox" data-hcb-autotag checked><span class="hcb-destbox" aria-hidden="true"></span><span class="hcb-destlbl">Auto-tags</span></label>'
+    + '<button type="button" class="amd-btn" data-hcb-save data-hcb="save"><span class="hub-ico" style="--s:30px;--ic:#c62828;--icg:rgba(198,40,40,.45)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h12V21l-6-4.2L6 21z"/></svg></span><span class="hcb-btnlbl">Save</span></button>'
+    + '<button type="button" class="amd-btn" data-hcb="sched-open"><span class="hub-ico" style="--s:30px;--ic:#c2410c;--icg:rgba(194,65,12,.45)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5.2l3.4 2"/></svg></span><span class="hcb-btnlbl">Schedule</span></button>'
+    + '<button type="button" class="amd-btn green hcb-postbtn" data-hcb-publish data-hcb="publish"><span class="hub-ico" style="--s:30px;--ic:#d4a017;--icg:rgba(212,160,23,.45)">' + SVG.go + '</span><span class="hcb-btnlbl">Post</span></button>'
+    + '<button type="button" class="amd-btn" data-hcb="share-open"><span class="hub-ico" style="--s:30px;--ic:#07925f;--icg:rgba(7,146,95,.45)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h11.5M12 4.5L15.5 8 12 11.5M20 16H8.5M12 12.5L8.5 16l3.5 3.5"/></svg></span><span class="hcb-btnlbl">Share</span></button>'
     + '</div>';
   body.appendChild(acts);
   var atIn = acts.querySelector('[data-hcb-autotag]');
@@ -30232,12 +30233,14 @@ function openPost(){
       seat.className = 'hcb-idseat';
       var ini = (a || '?').charAt(0).toUpperCase();
       var nm = a ? (a.charAt(0).toUpperCase() + a.slice(1)) : 'You';
-      seat.innerHTML = '<span class="ball hcb-idball"><span class="marbleflow"></span><span class="hcb-idletter">' + esc(ini) + '</span></span><span class="hcb-alias">' + esc(nm) + '</span>';
+      seat.innerHTML = '<span class="orb nb-official" style="--s:40px" data-letter="' + esc(ini) + '" role="img" aria-label="' + esc(nm) + '"><span class="n-letter">' + esc(ini) + '</span></span><span class="hcb-alias">' + esc(nm) + '</span>';
       row.appendChild(seat);
       var sseat = document.createElement('span');
       sseat.className = 'hcb-stampseat';
-      sseat.setAttribute('data-winner-face', '');
-      sseat.innerHTML = window.__nayaWinnerFace ? window.__nayaWinnerFace(new Date()) : '';
+      sseat.innerHTML = '<span class="hero-date-str"></span> · <span class="hero-time"></span>';
+      var dn0 = new Date();
+      var dEl = sseat.querySelector('.hero-date-str'); if(dEl) dEl.textContent = dn0.toLocaleDateString('en-US', { weekday:'long', year:'numeric', month:'long', day:'numeric' });
+      var tEl = sseat.querySelector('.hero-time'); if(tEl) tEl.textContent = dn0.toLocaleTimeString('en-US', { hour:'numeric', minute:'2-digit', second:'2-digit' });
       row.appendChild(sseat);
       if(host.firstChild) host.insertBefore(row, host.firstChild); else host.appendChild(row);
       var nh = b.querySelector('.nutshell-head');
@@ -30702,6 +30705,7 @@ function openPost(){
       if(lf){ if(lf.embed){ D.embed = lf.embed; D.short = lf.short ? 1 : 0; D.video = ''; } else { D.video = lf.video; D.embed = ''; D.short = 0; } panel = null; status(body, 'Your film is in -- from your library.'); queueSave(); render(); }
     }
     else if(k === 'sched-open'){ openPop('sched'); }
+    else if(k === 'share-open'){ openPop('share'); }
     else if(k === 'title-clear'){ D.title = ''; panel = 'sections'; queueSave(); render(); }
     else if(k === 'to-set'){ panel = null; render(); }
     else if(k === 'btn-edit'){ panel = 'button'; render(); }
@@ -30780,7 +30784,7 @@ function openPost(){
   }
   function draftPayload(){
     return { title:D.title, dest:D.dest, to:D.to, image:D.image, video:D.video, embed:D.embed, short:D.short,
-             audio:D.audio, button:D.button, keywords:D.tags, kwTouched:D.kwTouched, autoTags:(D.autoTags !== false), added:D.added,
+             audio:D.audio, button:D.button, keywords:D.tags, kwTouched:D.kwTouched, autoTags:(D.autoTags !== false), shareTabs:(D.shareTabs || []).slice(), added:D.added,
              sections:D.sections, when:D.when, repeat:D.repeat, series:D.series };
   }
   function draftMarker(cleared){
@@ -30803,14 +30807,14 @@ function openPost(){
       nutshell:String(D.title || firstSentence(firstBody) || 'Composer draft').slice(0, 600),
       human_note:JSON.stringify(mk), machine_note:JSON.stringify(mk),
       source:'vault-citizen-save', author:a, note_created:new Date().toISOString() };
-    return postSoft(row).then(function(){ if(!cleared) D.savedOnce = true; return true; }, function(){ return false; });
+    return postSoft(row).then(function(){ if(!cleared){ D.savedOnce = true; lastSaveId = row.ib_id; } return true; }, function(){ return false; });
   }
   var saveTimer = null;
   function setSavedVisual(on){
     if(!acts) return;
     acts.classList.toggle('hcb-saved', !!on);
     var sv = acts.querySelector('[data-hcb-save]');
-    if(sv) sv.textContent = on ? 'Saved ✓' : 'Save';
+    if(sv){ var sl2 = sv.querySelector('.hcb-btnlbl'); if(sl2) sl2.textContent = on ? 'Saved ✓' : 'Save'; else sv.textContent = on ? 'Saved ✓' : 'Save'; }
     var pb = acts.querySelector('[data-hcb-publish]');
     if(pb) pb.classList.toggle('hcb-ready', !!on);
   }
@@ -30865,7 +30869,7 @@ function openPost(){
     D.audio = p.audio || '';
     D.button = p.button || null;
     D.tags = (p.keywords && p.keywords.length) ? p.keywords.slice() : []; D.keywords = [];
-    D.kwTouched = !!p.kwTouched; D.autoTags = (p.autoTags !== false); var ati = boardEl ? boardEl.querySelector('[data-hcb-autotag]') : null; if(ati) ati.checked = D.autoTags;
+    D.kwTouched = !!p.kwTouched; D.autoTags = (p.autoTags !== false); if(Array.isArray(p.shareTabs)) D.shareTabs = p.shareTabs.slice(); var ati = boardEl ? boardEl.querySelector('[data-hcb-autotag]') : null; if(ati) ati.checked = D.autoTags;
     D.added = (p.added && p.added.length) ? p.added.slice() : [];
     SECTIONS.forEach(function(s){ D.sections[s.key] = (p.sections && p.sections[s.key]) || ''; });
     D.when = p.when || 0;
@@ -30910,12 +30914,7 @@ function openPost(){
   acts.querySelector('[data-hcb-save]').addEventListener('click', function(){
     if(!a){ status(body, 'Your identity is not on this device yet — finish entering your name first, then save.'); return; }
     if(!hasContent()){ status(body, 'Nothing to save yet — write a little first.'); return; }
-    var h = JSON.stringify(draftMarker(false));
-    if(h === lastHash){ setSavedVisual(true); status(body, 'Your draft is already saved — as it stands, in your Vault.'); return; }
-    writeDraftSave(false).then(function(ok){
-      if(ok){ lastHash = h; setSavedVisual(true); status(body, 'Saved — your draft is in your Vault.'); }
-      else { setSavedVisual(false); status(body, 'The draft did not save — try again.'); }
-    });
+    openPop('save');
   });
   /* the (i) listener stood here, chained unguarded off the (i) button's
      querySelector — it is out with the button and its guide (2026-12-26). */
@@ -31047,6 +31046,8 @@ function openPost(){
     popEl.addEventListener('click', function(ev){ if(ev.target === popEl) closePop(); });
     body.appendChild(popEl);
     if(kind === 'sched') popSched(card);
+    else if(kind === 'save') popSave(card);
+    else if(kind === 'share') popShare(card);
     else popDest(card);
   }
   function popHead(card, title){
@@ -31177,6 +31178,58 @@ function openPost(){
   function destRow(key, label){
     return '<label class="hcb-destopt"><input type="checkbox" data-hcb-dest="' + key + '"><span class="hcb-destbox" aria-hidden="true"></span><span class="hcb-destlbl">' + label + '</span></label>';
   }
+  var lastSaveId = '';
+  function doSaveDraft(done){
+    var h = JSON.stringify(draftMarker(false));
+    if(h === lastHash){ setSavedVisual(true); status(body, 'Your draft is already saved — as it stands, in your Vault.'); if(done) done(lastSaveId || null, true); return; }
+    writeDraftSave(false).then(function(ok){
+      if(ok){ lastHash = h; setSavedVisual(true); status(body, 'Saved — your draft is in your Vault.'); if(done) done(lastSaveId || null, false); }
+      else { setSavedVisual(false); status(body, 'The draft did not save — try again.'); if(done) done(null, false); }
+    });
+  }
+  function popSave(card){
+    popHead(card, 'Save to where?');
+    var wrap = document.createElement('div'); wrap.className = 'hcb-destwrap';
+    var tabs = pickerTabs();
+    var h = '';
+    if(tabs.length){ h = tabs.map(function(t){ return destRow('tab:' + t.id, esc(tabLabel(t))); }).join(''); }
+    else { h = '<div class="hcb-destgroup">No Smart Tabs yet — the draft saves to your Vault.</div>'; }
+    h += '<div class="hcb-popbtns"><button type="button" class="amd-btn" data-hcb="pop-cancel"><span class="hub-ico" style="--s:26px"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span><span class="hcb-btnlbl">Not yet</span></button><button type="button" class="amd-btn green" data-hcb="pop-go"><span class="hub-ico" style="--s:26px"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10a1 1 0 0 1 1 1v14l-6-4.2L6 19V5a1 1 0 0 1 1-1Z"/><path d="M9.5 4v5h5V4"/></svg></span><span class="hcb-btnlbl">Save as draft</span></button></div>';
+    h += '<div class="hcb-popstatus" role="status"></div>';
+    wrap.innerHTML = h; card.appendChild(wrap);
+    var goS = wrap.querySelector('[data-hcb="pop-go"]');
+    wrap.addEventListener('change', function(){ var n = wrap.querySelectorAll('[data-hcb-dest]:checked').length; var gl = goS.querySelector('.hcb-btnlbl'); if(gl) gl.textContent = n > 1 ? 'Save to ' + n + ' areas' : (n === 1 ? 'Save to 1 area' : 'Save as draft'); });
+    wrap.querySelector('[data-hcb="pop-cancel"]').addEventListener('click', closePop);
+    goS.addEventListener('click', function(){
+      var checked = []; wrap.querySelectorAll('[data-hcb-dest]:checked').forEach(function(c){ checked.push(c.getAttribute('data-hcb-dest').slice(4)); });
+      var st = wrap.querySelector('.hcb-popstatus');
+      doSaveDraft(function(ibId, already){
+        if(!ibId){ if(st) st.textContent = already ? 'Already saved as it stands — write a change and Save files it into your areas.' : 'The draft did not save — try again.'; return; }
+        if(checked.length){ filePostUnderTabs(ibId, checked).then(function(){ if(st) st.textContent = 'Saved — in your Vault, and standing in ' + checked.length + (checked.length > 1 ? ' areas.' : ' area.'); setTimeout(closePop, 1100); }); }
+        else closePop();
+      });
+    });
+  }
+  function popShare(card){
+    popHead(card, 'Share to where?');
+    var wrap = document.createElement('div'); wrap.className = 'hcb-destwrap';
+    var tabs = pickerTabs();
+    var h = '';
+    if(tabs.length){ h = tabs.map(function(t){ return destRow('tab:' + t.id, esc(tabLabel(t))); }).join(''); }
+    else { h = '<div class="hcb-destgroup">No Smart Tabs yet — make one in the tab bar first.</div>'; }
+    h += '<div class="hcb-popbtns"><button type="button" class="amd-btn" data-hcb="pop-cancel"><span class="hub-ico" style="--s:26px"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span><span class="hcb-btnlbl">Not yet</span></button><button type="button" class="amd-btn green" data-hcb="pop-go"><span class="hub-ico" style="--s:26px"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h11.5M12 4.5L15.5 8 12 11.5M20 16H8.5M12 12.5L8.5 16l3.5 3.5"/></svg></span><span class="hcb-btnlbl">Set sharing</span></button></div>';
+    h += '<div class="hcb-popstatus" role="status"></div>';
+    wrap.innerHTML = h; card.appendChild(wrap);
+    if(D.shareTabs && D.shareTabs.length){ wrap.querySelectorAll('[data-hcb-dest]').forEach(function(c){ if(D.shareTabs.indexOf(c.getAttribute('data-hcb-dest').slice(4)) >= 0) c.checked = true; }); }
+    wrap.querySelector('[data-hcb="pop-cancel"]').addEventListener('click', closePop);
+    wrap.querySelector('[data-hcb="pop-go"]').addEventListener('click', function(){
+      var checked = []; wrap.querySelectorAll('[data-hcb-dest]:checked').forEach(function(c){ checked.push(c.getAttribute('data-hcb-dest').slice(4)); });
+      D.shareTabs = checked; queueSave();
+      var st = wrap.querySelector('.hcb-popstatus');
+      if(st) st.textContent = checked.length ? ('Sharing set — this post goes to ' + checked.length + (checked.length > 1 ? ' places' : ' place') + ' when you post it.') : 'Sharing cleared — Post will ask where it goes.';
+      setTimeout(closePop, 1100);
+    });
+  }
   function popDest(card){
     popHead(card, 'Where does it go?');
     var wrap = document.createElement('div');
@@ -31188,13 +31241,14 @@ function openPost(){
     } else {
       h = '<div class="hcb-destgroup">No Smart Tabs yet — make one in the tab bar first.</div>';
     }
-    h += '<div class="hcb-popbtns"><button type="button" class="amd-btn" data-hcb="pop-cancel"><span class="hub-ico" style="--s:26px"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span>Not yet</button><button type="button" class="amd-btn green" data-hcb="pop-go"><span class="hub-ico" style="--s:26px"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>Post</button></div>';
+    h += '<div class="hcb-popbtns"><button type="button" class="amd-btn" data-hcb="pop-cancel"><span class="hub-ico" style="--s:26px"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span><span class="hcb-btnlbl">Not yet</span></button><button type="button" class="amd-btn green" data-hcb="pop-go"><span class="hub-ico" style="--s:26px"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span><span class="hcb-btnlbl">Post</span></button></div>';
     h += '<div class="hcb-popstatus" role="status"></div>';
     wrap.innerHTML = h;
     card.appendChild(wrap);
+    if(D.shareTabs && D.shareTabs.length){ wrap.querySelectorAll('[data-hcb-dest]').forEach(function(c){ if(D.shareTabs.indexOf(c.getAttribute('data-hcb-dest').slice(4)) >= 0) c.checked = true; }); }
     wrap.addEventListener('change', function(){
       var n = wrap.querySelectorAll('[data-hcb-dest]:checked').length;
-      wrap.querySelector('[data-hcb="pop-go"]').textContent = n > 1 ? 'Post to ' + n + ' places' : 'Post';
+      var pgl = wrap.querySelector('[data-hcb="pop-go"] .hcb-btnlbl'); if(pgl) pgl.textContent = n > 1 ? 'Post to ' + n + ' places' : 'Post';
     });
     wrap.querySelector('[data-hcb="pop-cancel"]').addEventListener('click', closePop);
     wrap.querySelector('[data-hcb="pop-go"]').addEventListener('click', function(){ popConfirm(wrap); });
@@ -31313,7 +31367,7 @@ function openPost(){
       st.textContent = msg.join(' ');
       var go = wrap.querySelector('[data-hcb="pop-go"]');
       if(landed.length){
-        go.textContent = 'See it standing →';
+        var gll = go.querySelector('.hcb-btnlbl'); if(gll) gll.textContent = 'See it standing →'; else go.textContent = 'See it standing →';
         go.onclick = function(){
           closePop();
           if(firstFeed && !scheduled){ seatPublished(firstFeed, payload); return; }
@@ -49422,7 +49476,7 @@ try{new MutationObserver(function(){seat();}).observe(document.documentElement,{
 .hcb-poster .hcb-menuempty{color:#fff;font-family:Marcellus,serif;font-size:17px;padding:10px 6px}
 .hcb-poster .hcb-menulinks{display:flex;flex-direction:column;gap:2px;margin-top:8px}
 /* THE BARE PLUS — no text on it: the Template ball at the block's foot. */
-.hcb-poster .hcb-plusbtn{--c:#2b2c34;--cg:rgba(43,44,52,.55);background:none;border:0;padding:0;cursor:pointer;border-radius:50%}
+.hcb-poster .hcb-plusbtn{--c:#6a1b9a;--cg:rgba(106,27,154,.55);background:none;border:0;padding:0;cursor:pointer;border-radius:50%}
 .hcb-poster .hcb-plusbtn .ball{--s:52px;position:relative;width:var(--s);height:var(--s);flex:none;border-radius:50%;display:grid;place-items:center;isolation:isolate;color:#fff;background:radial-gradient(circle at 36% 28%,color-mix(in srgb,var(--c) 88%,#fff 18%) 0%,color-mix(in srgb,var(--c) 72%,#000 12%) 38%,color-mix(in srgb,var(--c) 30%,#000 70%) 78%,color-mix(in srgb,var(--c) 14%,#000 86%) 100%);box-shadow:inset -8px -10px 20px rgba(0,0,0,.66),inset 5px 6px 14px color-mix(in srgb,var(--c) 42%,transparent),0 0 0 1.7px var(--c),0 0 24px var(--cg),0 10px 18px rgba(0,0,0,.6);overflow:hidden}
 .hcb-poster .hcb-plusbtn .ball .marbleflow{position:absolute;inset:-22%;z-index:1;border-radius:50%;pointer-events:none;background:conic-gradient(from 210deg,color-mix(in srgb,var(--c) 62%,#000 38%),transparent 30%,color-mix(in srgb,var(--c) 88%,#000 12%) 52%,transparent 74%,color-mix(in srgb,var(--c) 62%,#000 38%));animation:hcb-clone-jewel-flow 240s linear infinite}
 .hcb-poster .hcb-plusbtn .ball svg{position:relative;z-index:2;width:58%;height:58%;display:block;filter:drop-shadow(0 1px 2px rgba(0,0,0,.8))}
@@ -49488,7 +49542,7 @@ try{new MutationObserver(function(){seat();}).observe(document.documentElement,{
 .hcb-destopt{position:relative;display:flex;align-items:center;gap:10px;padding:9px 6px;cursor:pointer;font-size:17px}
 .hcb-destopt input{position:absolute;opacity:0;pointer-events:none}
 .hcb-destbox{width:26px;height:26px;flex:none;border-radius:50%;border:1.5px solid rgba(255,255,255,.55);background:radial-gradient(circle at 36% 28%,#3a3b42 0%,#17181d 55%,#050607 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 4px 10px rgba(0,0,0,.6)}
-.hcb-destopt input:checked + .hcb-destbox{background:radial-gradient(circle at 36% 28%,#e9d5ff 0%,#8e24aa 45%,#4d0f5e 100%);border-color:#8e24aa;box-shadow:0 0 14px rgba(142,36,170,.55),0 4px 10px rgba(0,0,0,.6)}
+.hcb-destopt input:checked + .hcb-destbox{background:radial-gradient(circle at 36% 28%,#e9d5ff 0%,#6a1b9a 45%,#4d0f5e 100%);border-color:#6a1b9a;box-shadow:0 0 14px rgba(106,27,154,.55),0 4px 10px rgba(0,0,0,.6)}
 /* .hcb-destgroup stood for the fixed list's group heads — out with the list (2026-12-26); the picker's one standing use is the empty-list note, which takes the rule back below. */
 .hcb-destgroup{font-size:15px;letter-spacing:.06em;opacity:.85;margin:10px 6px 2px}
 .hcb-popbtns{display:flex;gap:10px;justify-content:flex-end;margin-top:14px}
@@ -49503,8 +49557,16 @@ try{new MutationObserver(function(){seat();}).observe(document.documentElement,{
 .hcb-finish .hcb-autotag{margin-top:0;font-size:15px;flex:none}
 .hcb-popbtns [data-hcb="pop-cancel"]:hover{box-shadow:0 6px 16px rgba(0,0,0,.55),0 0 14px rgba(198,40,40,.38),inset 0 1px 0 rgba(255,255,255,.4),inset 0 -10px 16px rgba(0,0,0,.5)!important;transform:translateY(-2px)}
 .hcb-popbtns [data-hcb="pop-go"]:hover{box-shadow:0 0 20px rgba(194,65,12,.65),0 0 46px rgba(194,65,12,.26),0 8px 20px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.4),inset 0 -10px 16px rgba(0,0,0,.5)!important;transform:translateY(-2px)}
-.hcb-poster .hcb-plusbtn:hover .ball{box-shadow:inset -8px -10px 20px rgba(0,0,0,.66),inset 5px 6px 14px color-mix(in srgb,var(--c) 42%,transparent),0 0 0 1.7px var(--c),0 0 24px rgba(198,40,40,.55),0 10px 18px rgba(0,0,0,.6)}
+.hcb-poster .hcb-plusbtn:hover .ball{box-shadow:inset -8px -10px 20px rgba(0,0,0,.66),inset 5px 6px 14px color-mix(in srgb,var(--c) 42%,transparent),0 0 0 1.7px var(--c),0 0 24px rgba(106,27,154,.8),0 10px 18px rgba(0,0,0,.6)}
 .hcb-popstatus{font-size:17px;line-height:1.45;margin-top:12px;min-height:24px}
+[data-hcb-draft="1"] .board-top-actions,[data-hcb-draft="1"] .board-actions,[data-hcb-draft="1"] .add-intel,[data-hcb-draft="1"] .board-bottom-actions,[data-hcb-draft="1"] .ib-stamp{display:none!important}
+.hcb-poster .hcb-finish{justify-content:space-between}
+.hcb-finish .hcb-quiet{margin-right:0}
+.hcb-finish .hcb-autotag{padding:0;flex:none}
+.hcb-finish .hcb-autotag .hcb-destlbl{font-family:Marcellus,serif;font-size:15px}
+.hcb-stampseat{font-family:Marcellus,serif;font-size:17px;color:#fff}
+.hcb-acts [data-hcb="share-open"]{background:linear-gradient(145deg,#2e3038,#101216 58%,#060708)!important;color:#fff!important;font-family:Marcellus,serif;font-size:19px;padding:12px 22px;border-radius:999px;cursor:pointer;transition:transform .25s ease,box-shadow .25s ease;border:1px solid rgba(255,255,255,.42)!important;box-shadow:0 6px 14px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.35),inset 0 -8px 14px rgba(0,0,0,.55)}
+.hcb-acts [data-hcb="share-open"]:hover{box-shadow:0 6px 16px rgba(0,0,0,.55),0 0 14px rgba(7,146,95,.38),inset 0 1px 0 rgba(255,255,255,.4),inset 0 -10px 16px rgba(0,0,0,.5)!important;transform:translateY(-2px)}
 </style>
 <script id="hub-poster-standing-20261225">
 /* ═══ THE POSTER STANDS (2026-12-25) — Shawn's word, 20:51 MST:
