@@ -14498,14 +14498,26 @@ window.NayaJewels = (() => {
     if (!w) return null;
     const d = new Date(w.ms);
     const wrap = el('div', 'ib-stamp');
+    /* THE STAMP, IN SHAWN'S FINAL COMPOSITION (2026-12-27): one line,
+       centred at the top of the board — the day number in the digit
+       tiles (the digits keep their number seat for the day-of-month),
+       then the plain words in the dress's green, the time PLAIN in
+       the dress's gold (hour:minute + AM/PM — the time never stands in
+       the blocks; you can't read it), the relative in white. */
     let html = '<span class="live-dot" aria-hidden="true"></span>' +
-      '<span class="ib-stamp-date">' + nayaWinnerDate(d) + '</span>';
-    if (!w.dateOnly) html += '<span class="ib-stamp-time">' + wfClockTiles(d) + '</span>';
+      '<span class="ib-stamp-date">' + wfDigitsHTML(d.getDate()) + ' ' +
+      d.toLocaleDateString('en-US', { weekday: 'long' }) + ' ' +
+      d.toLocaleDateString('en-US', { month: 'long' }) + ' ' + d.getFullYear() + '</span>';
+    if (!w.dateOnly) html += '<span class="ib-stamp-time">' + plainTimeOf(d) + '</span>';
     const rel = stampRel(w.ms, w.dateOnly);
     html += '<span class="ib-stamp-rel" data-stamp-ms="' + w.ms + '" data-stamp-dateonly="' + (w.dateOnly ? '1' : '0') + '">' + (rel ? '· ' + esc(rel) : '') + '</span>';
     wrap.innerHTML = html;
     armStampTick();
     return wrap;
+  }
+  function plainTimeOf(d) {
+    let hh = d.getHours(); const ap = hh >= 12 ? 'PM' : 'AM'; hh = hh % 12; if (!hh) hh = 12;
+    return hh + ':' + String(d.getMinutes()).padStart(2, '0') + ' ' + ap;
   }
   /* The stamp stays alive while the feed is open: one global tick
      recomputes every relative label (hero clock pattern). Armed from
@@ -14552,6 +14564,18 @@ window.NayaJewels = (() => {
     const img = document.createElement('img');
     img.src = im.src; img.alt = String(note.title || 'Smart Note image');
     img.loading = 'lazy'; img.decoding = 'async';
+    img.addEventListener('error', function () {
+      /* A LINK THAT CANNOT LOAD NEVER LEAVES A VOID (Shawn, 2026-12-27):
+         the board sizes to its job — the failed picture says so plainly
+         and the board's own acts stand as the way out. */
+      wrap.classList.add('ib-feature-fail');
+      if (img.parentNode === wrap) wrap.removeChild(img);
+      if (!wrap.querySelector('.ib-feature-failmsg')) {
+        const m = el('div', 'ib-feature-failmsg');
+        m.textContent = 'This picture could not be loaded.';
+        wrap.insertBefore(m, wrap.firstChild);
+      }
+    });
     wrap.appendChild(img);
     return wrap;
   }
@@ -30023,7 +30047,7 @@ function openPost(){
      the sections cycle made ('#4e98da' / '#8e24aa') are seated
      as the literal family values the mail set itself uses: '#4e98da'
      for the video seat, '#8e24aa' for the cycle's last seat. */
-  var FLOW = { purple:'#8e24aa', sapphire:'#0f52ba', emerald:'#07925f', gold:'#d4a017', orange:'#c2410c', red:'#c62828', /* magenta OUT of the palette (Shawn) */ cyan:'#0e7490' };
+  var FLOW = { purple:'#6a1b9a', sapphire:'#0f52ba', emerald:'#07925f', gold:'#d4a017', orange:'#c2410c', red:'#c62828', /* magenta OUT of the palette (Shawn) */ cyan:'#0e7490' };
   var SVG = {
     plus: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
     img: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.8" fill="#fff" stroke="none"/><path d="M4 18l5.2-5.2a1.8 1.8 0 0 1 2.5 0L17 18.1"/></svg>',
@@ -30039,7 +30063,7 @@ function openPost(){
   };
   function rowHTML(act, color, glyph, label){
     /* the mail candidate's row, verbatim (its act attribute is data-act) */
-    return '<button type="button" class="clone-row" data-act="' + act + '" style="--c:' + color + ';--cg:' + color + '8c"><span class="ball"><span class="marbleflow"></span>' + glyph + '</span><span class="lbl">' + label + '</span></button>';
+    return '<button type="button" class="clone-row" data-act="' + act + '" style="--hc:' + color + ';--hcg:' + color + '8c"><span class="ball"><span class="marbleflow"></span>' + glyph + '</span><span class="lbl">' + label + '</span></button>';
   }
   function lensDest(){
     try{
@@ -30249,13 +30273,7 @@ function openPost(){
       var nm = a ? (a.charAt(0).toUpperCase() + a.slice(1)) : 'You';
       seat.innerHTML = '<span class="orb nb-official" style="--s:40px" data-letter="' + esc(ini) + '" role="img" aria-label="' + esc(nm) + '"><span class="cast"></span><span class="back"></span><span class="under"></span><span class="halo"></span><span class="ring ring-outer"><span class="comet-spill"></span><span class="comet-tail"></span><span class="comet-filament"></span><span class="comet-head head-a"></span><span class="comet-head head-b"></span></span><span class="rim"></span><span class="segs"></span><span class="core"><span class="marble"></span><span class="core-shade"></span></span><span class="ring ring-inner"></span><span class="glyph"><span class="n-letter">' + esc(ini) + '</span></span><span class="sheen"></span><span class="ripple"></span></span><span class="hcb-alias">' + esc(nm) + '</span>';
       row.appendChild(seat);
-      var sseat = document.createElement('span');
-      sseat.className = 'hcb-stampseat';
-      sseat.innerHTML = '<span class="hero-date-str"></span> · <span class="hero-time"></span>';
-      var dn0 = new Date();
-      var dEl = sseat.querySelector('.hero-date-str'); if(dEl) dEl.textContent = dn0.toLocaleDateString('en-US', { weekday:'long', year:'numeric', month:'long', day:'numeric' });
-      var tEl = sseat.querySelector('.hero-time'); if(tEl) tEl.textContent = dn0.toLocaleTimeString('en-US', { hour:'numeric', minute:'2-digit', second:'2-digit' });
-      row.appendChild(sseat);
+
       if(host.firstChild) host.insertBefore(row, host.firstChild); else host.appendChild(row);
       var nh = b.querySelector('.nutshell-head');
       if(nh) nh.remove();
@@ -30565,29 +30583,23 @@ function openPost(){
          its acts, its dress. Post to… and Schedule leave the menu:
          destinations live behind Post now, Schedule stands in the deck. */
       m.innerHTML =
-        rowHTML('edit-text', FLOW.purple, SVG.txt, 'Edit text') +
-        rowHTML('add-image', FLOW.sapphire, SVG.img, 'Add image') +
-        rowHTML('add-video', '#4e98da', SVG.vid, 'Add video') +
-        rowHTML('add-audio', FLOW.emerald, SVG.aud, 'Add audio') +
-        rowHTML('add-smart', FLOW.gold, SVG.plus, 'Add Smart Block') +
-        rowHTML('board-button', FLOW.orange, SVG.go, 'Board button') +
-        rowHTML('delete-board', FLOW.red, SVG.del, 'Delete this board');
+        rowHTML('edit-text', '#c62828', SVG.txt, 'Edit text') +
+        rowHTML('add-image', '#c2410c', SVG.img, 'Add image') +
+        rowHTML('add-video', '#d4a017', SVG.vid, 'Add video') +
+        rowHTML('add-audio', '#07925f', SVG.aud, 'Add audio') +
+        rowHTML('add-smart', '#4e98da', SVG.plus, 'Add Smart Block') +
+        rowHTML('board-button', '#263882', SVG.go, 'Board button') +
+        rowHTML('delete-board', '#9b7ede', SVG.del, 'Delete this board');
       host.appendChild(m);
-      var lk = document.createElement('div');
-      lk.className = 'hcb-menulinks';
-      lk.innerHTML = '<button type="button" class="hcb-linkact" data-hcb="img-link">or paste a picture link</button>'
-        + '<input type="text" class="hcb-linkin" data-hcb="img-url" placeholder="https://…" style="display:none" aria-label="Image link">'
-        + '<button type="button" class="hcb-linkact" data-hcb="vid-link">or paste the film\u2019s link</button>'
-        + '<input type="text" class="hcb-linkin" data-hcb="vid-url" placeholder="Paste the video link" style="display:none" aria-label="Video link">';
-      host.appendChild(lk);
+
     }
     else if(panel === 'video'){
       var v = document.createElement('div');
       v.className = 'clone-menu'; v.setAttribute('role', 'menu');
       v.innerHTML =
-        rowHTML('vid-upload', '#4e98da', SVG.vid, 'Upload a film') +
-        rowHTML('vid-paste', FLOW.purple, SVG.txt, 'Paste the film\u2019s link') +
-        rowHTML('vid-library', FLOW.gold, SVG.chapter, 'From your library') +
+        rowHTML('vid-upload', '#c62828', SVG.vid, 'Upload a film') +
+        rowHTML('vid-paste', '#c2410c', SVG.txt, 'Paste the film\u2019s link') +
+        rowHTML('vid-library', '#d4a017', SVG.chapter, 'From your library') +
         '<input type="text" class="hcb-linkin" data-hcb="vid-url" placeholder="Paste the video link" style="display:none" aria-label="Video link">';
       host.appendChild(v);
     }
@@ -30622,7 +30634,7 @@ function openPost(){
     else if(panel === 'sections'){
       var s = document.createElement('div');
       s.className = 'clone-menu'; s.setAttribute('role', 'menu');
-      var cyc = [FLOW.purple, FLOW.sapphire, '#4e98da', FLOW.emerald, FLOW.gold, FLOW.orange, FLOW.red, '#8e24aa', FLOW.cyan];
+      var cyc = [FLOW.purple, FLOW.sapphire, '#4e98da', FLOW.emerald, FLOW.gold, FLOW.orange, FLOW.red, '#6a1b9a', FLOW.cyan];
       var h = rowHTML('headline', FLOW.purple, SVG.txt, D.title ? 'Headline — standing' : 'Add a headline');
       var rem = SECTIONS.filter(function(x){ return x.key !== 'nutshell' && (D.added || []).indexOf(x.key) === -1 && !String(D.sections[x.key] || '').trim(); });
       h += rem.map(function(x, i){
@@ -30732,18 +30744,15 @@ function openPost(){
       else status(body, 'The button needs its words and where it goes.');
     }
     else if(k === 'sch-set'){
-      var wIn = body.querySelector('[data-hcb="sch-when"]');
-      var rIn = body.querySelector('[data-hcb="sch-repeat"]');
-      var tIn = body.querySelector('[data-hcb="sch-times"]');
-      var sIn = body.querySelector('[data-hcb="sch-series"]');
-      var pIn = body.querySelector('[data-hcb="sch-part"]');
-      var wv = wIn && wIn.value ? new Date(wIn.value).getTime() : 0;
+      if(!schedState || !schedState.when){ status(body, 'Give it a day and a time first.'); return; }
+      var wv = schedState.when.getTime();
       if(!wv || isNaN(wv)){ status(body, 'Give it a day and a time first.'); return; }
       D.when = wv;
-      D.repeat = (rIn && rIn.value) ? { every:rIn.value, times:Math.max(1, Math.min(52, parseInt(tIn && tIn.value, 10) || 1)), done:0 } : null;
-      var sn = sIn ? sIn.value.trim() : '';
-      D.series = sn ? { name:sn, part:Math.max(0, parseInt(pIn && pIn.value, 10) || 0) } : null;
+      D.repeat = schedState.repeat ? { every:schedState.repeat, times:Math.max(1, Math.min(52, schedState.times || 1)), done:0 } : null;
+      var sn = (schedState.series || '').trim();
+      D.series = sn ? { name:sn, part:Math.max(0, schedState.part || 0) } : null;
       if(D.series && !D.series.part) suggestSeriesPart(sn);
+      schedState = null;
       panel = null; closePop(); queueSave(); render();
       status(body, 'It is set — Post will stand it in your Vault until its time, and then it posts.');
     }
@@ -30773,7 +30782,7 @@ function openPost(){
     var dk = el.getAttribute('data-hcb');
     if(dk === 'img-url'){
       var v = String(el.value || '').trim();
-      if(v){ D.image = v; panel = null; queueSave(); render(); }
+      if(v){ if(/\.(mp4|webm|mov|m4v)(\?|#|$)/i.test(v) || (videoEmbed(v) || {}).embed){ commitFilmLink(v); } else { D.image = v; panel = null; queueSave(); render(); } }
     }
     if(dk === 'vid-url'){ commitFilmLink(el.value); }
   });
@@ -30828,7 +30837,11 @@ function openPost(){
     if(!acts) return;
     acts.classList.toggle('hcb-saved', !!on);
     var sv = acts.querySelector('[data-hcb-save]');
-    if(sv){ var sl2 = sv.querySelector('.hcb-btnlbl'); if(sl2) sl2.textContent = on ? 'Saved ✓' : 'Save'; else sv.textContent = on ? 'Saved ✓' : 'Save'; }
+    /* SAVE IS A STEP, NOT AN EXIT (Shawn, amendment 5, 2026-12-27):
+       the saved state is a state of the deck — the .hcb-saved dress
+       carries it and the button keeps its name; the composer stands
+       open on the saved draft and every control still acts on it. */
+    if(sv){ sv.setAttribute('aria-pressed', on ? 'true' : 'false'); }
     var pb = acts.querySelector('[data-hcb-publish]');
     if(pb) pb.classList.toggle('hcb-ready', !!on);
   }
@@ -31049,6 +31062,7 @@ function openPost(){
      scheduler and the destination picker. No pop-up inside the
      pop-up; closing loses nothing (the draft stands as it stood). — */
   var popEl = null;
+  var schedState = null;
   function closePop(){ if(popEl){ popEl.remove(); popEl = null; } }
   function openPop(kind){
     closePop();
@@ -31072,21 +31086,86 @@ function openPost(){
     popHead(card, 'When does it post?');
     var sc = document.createElement('div');
     sc.className = 'hcb-schedpanel';
-    /* the elite scheduler's own fields, carried whole from the
-       standing panel's construction — same keys, same words */
-    sc.innerHTML = '<div class="hcb-schedrow"><label class="amd-lbl">Day and time</label><input type="datetime-local" class="amd-in" data-hcb="sch-when"></div>'
-      + '<div class="hcb-schedrow"><label class="amd-lbl">Again</label><select class="amd-in" data-hcb="sch-repeat"><option value="">Just once</option><option value="daily">Every day</option><option value="weekly">Every week</option><option value="monthly">Every month</option></select><input type="number" class="amd-in hcb-schnum" data-hcb="sch-cycle" min="2" max="52" placeholder="×" aria-label="How many times"></div>'
-      + '<div class="hcb-schedrow"><label class="amd-lbl">Series</label><input type="text" class="amd-in" data-hcb="sch-series" placeholder="A series name — if it joins one"><input type="number" class="amd-in hcb-schnum" data-hcb="sch-part" min="1" max="999" placeholder="Part" aria-label="Part number"></div>'
-      + '<div class="hcb-schedrow"><button type="button" class="ib-source-btn" data-hcb="sch-set">Set the time</button><button type="button" class="ib-source-btn" data-hcb="sch-clear">Post it now instead</button></div>'
+    /* THE SCHEDULER IN THE FAMILY'S PARTS (Shawn, amendment 6,
+       2026-12-27): the Schedule step stands inside the phone form,
+       built from family parts only — no native datetime field, no raw
+       inputs, no radio dots. The day and time are set on the DIGITS,
+       the family's number instrument, with family steppers; the
+       chosen moment stands in the stamp's dress (day tiles · green
+       plain words · gold plain time). Again stands as the bar's own
+       pills; the counts are digits with steppers; the series name
+       stands in the family's field; the two acts are the deck's own
+       buttons. The state rides schedState; sch-set reads it. */
+    var st = { when: (D.when ? new Date(D.when) : new Date(Date.now() + 3600000)),
+      repeat: (D.repeat && D.repeat.every) || '', times: (D.repeat && D.repeat.times) || 2,
+      series: (D.series && D.series.name) || '', part: (D.series && D.series.part) || 0 };
+    if(!D.when) st.when.setSeconds(0, 0);
+    schedState = st;
+    function tiles(num){ var h = '<span class="wf-num">'; String(num).split('').forEach(function(ch){ var d = parseInt(ch, 10); if(isFinite(d)) h += '<span class="wf-tile d' + d + '"><span class="wf-cap"></span><span class="wf-rd">' + d + '</span></span>'; }); return h + '</span>'; }
+    function showLine(){
+      var d = st.when;
+      var hh = d.getHours(); var ap = hh >= 12 ? 'PM' : 'AM'; hh = hh % 12; if(!hh) hh = 12;
+      return tiles(d.getDate()) + ' <span class="hcb-scheddate">' + d.toLocaleDateString('en-US', { weekday:'long' }) + ' ' + d.toLocaleDateString('en-US', { month:'long' }) + ' ' + d.getFullYear() + '</span> · <span class="hcb-schedtime">' + hh + ':' + String(d.getMinutes()).padStart(2, '0') + ' ' + ap + '</span>';
+    }
+    function stepBtn(key, lbl){ return '<button type="button" class="amd-btn hcb-stepbtn" data-hcb="' + key + '"><span class="hcb-btnlbl">' + lbl + '</span></button>'; }
+    sc.innerHTML =
+      '<div class="hcb-schedrow"><label class="amd-lbl">Day and time</label></div>'
+      + '<div class="hcb-schedshow" data-hcb="sch-show"></div>'
+      + '<div class="hcb-schedsteps">'
+      + stepBtn('sch-dprev', '\u2039 Day') + stepBtn('sch-dnext', 'Day \u203a')
+      + stepBtn('sch-hprev', '\u2039 Hour') + stepBtn('sch-hnext', 'Hour \u203a')
+      + stepBtn('sch-mprev', '\u2039 Min') + stepBtn('sch-mnext', 'Min \u203a')
+      + stepBtn('sch-ampm', 'AM / PM')
+      + '</div>'
+      + '<div class="hcb-schedrow"><label class="amd-lbl">Again</label></div>'
+      + '<div class="hcb-schedpills" data-hcb="sch-pills"></div>'
+      + '<div class="hcb-schedrow" data-hcb="sch-timesrow" style="display:none"><label class="amd-lbl">How many times</label><span class="hcb-schednum" data-hcb="sch-timesnum"></span>' + stepBtn('sch-tprev', '\u2039') + stepBtn('sch-tnext', '\u203a') + '</div>'
+      + '<div class="hcb-schedrow"><label class="amd-lbl">Series</label><input type="text" class="amd-in" data-hcb="sch-series" placeholder="A series name — if it joins one"></div>'
+      + '<div class="hcb-schedrow"><label class="amd-lbl">Part</label><span class="hcb-schednum" data-hcb="sch-partnum"></span>' + stepBtn('sch-pprev', '\u2039') + stepBtn('sch-pnext', '\u203a') + '</div>'
+      + '<div class="hcb-schedrow hcb-schedacts"><button type="button" class="amd-btn green" data-hcb="sch-set"><span class="hcb-btnlbl">Set the time</span></button><button type="button" class="amd-btn" data-hcb="sch-clear"><span class="hcb-btnlbl">Post it now instead</span></button></div>'
       + '<p class="hcb-schednote">It posts itself when its time comes — the note stands in your Vault until then, and nothing is lost by closing this.</p>';
     card.appendChild(sc);
-    var wIn = sc.querySelector('[data-hcb="sch-when"]');
-    if(D.when){ var loc = new Date(D.when - (new Date().getTimezoneOffset() * 60000)); wIn.value = loc.toISOString().slice(0, 16); }
-    var rp = sc.querySelector('[data-hcb="sch-repeat"]'); if(D.repeat) rp.value = D.repeat.kind || '';
-    var cy = sc.querySelector('[data-hcb="sch-cycle"]'); if(D.repeat && D.repeat.times) cy.value = D.repeat.times;
-    var se = sc.querySelector('[data-hcb="sch-series"]'); if(D.series) se.value = D.series;
-    var pa = sc.querySelector('[data-hcb="sch-part"]'); if(D.part) pa.value = D.part;
-    se.addEventListener('change', function(){ suggestSeriesPart(se.value.trim(), pa); });
+    var show = sc.querySelector('[data-hcb="sch-show"]');
+    var tnum = sc.querySelector('[data-hcb="sch-timesnum"]');
+    var pnum = sc.querySelector('[data-hcb="sch-partnum"]');
+    var trow = sc.querySelector('[data-hcb="sch-timesrow"]');
+    var seIn = sc.querySelector('[data-hcb="sch-series"]');
+    if(seIn) seIn.value = st.series;
+    function paint(){
+      show.innerHTML = showLine();
+      tnum.innerHTML = tiles(st.times);
+      pnum.innerHTML = tiles(st.part || 0);
+      trow.style.display = st.repeat ? '' : 'none';
+      sc.querySelectorAll('[data-hcb-rep]').forEach(function(p){
+        var on = p.getAttribute('data-hcb-rep') === st.repeat;
+        p.classList.toggle('active', on); p.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    }
+    var reps = [['', 'Just once'], ['daily', 'Every day'], ['weekly', 'Every week'], ['monthly', 'Every month']];
+    var pills = sc.querySelector('[data-hcb="sch-pills"]');
+    reps.forEach(function(r, i){
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'nsb-tab hcb-picktab';
+      b.style.setProperty('--tc', FLOWC[i % FLOWC.length]);
+      b.setAttribute('data-hcb-rep', r[0]);
+      var lab = document.createElement('span'); lab.textContent = r[1]; b.appendChild(lab);
+      b.addEventListener('click', function(){ st.repeat = r[0]; paint(); });
+      pills.appendChild(b);
+    });
+    function bump(key, fn){ var b = sc.querySelector('[data-hcb="' + key + '"]'); if(b) b.addEventListener('click', function(){ fn(); paint(); }); }
+    bump('sch-dprev', function(){ st.when.setDate(st.when.getDate() - 1); });
+    bump('sch-dnext', function(){ st.when.setDate(st.when.getDate() + 1); });
+    bump('sch-hprev', function(){ st.when.setHours(st.when.getHours() - 1); });
+    bump('sch-hnext', function(){ st.when.setHours(st.when.getHours() + 1); });
+    bump('sch-mprev', function(){ st.when.setMinutes(st.when.getMinutes() - 5); });
+    bump('sch-mnext', function(){ st.when.setMinutes(st.when.getMinutes() + 5); });
+    bump('sch-ampm', function(){ st.when.setHours((st.when.getHours() + 12) % 24); });
+    bump('sch-tprev', function(){ st.times = Math.max(1, st.times - 1); });
+    bump('sch-tnext', function(){ st.times = Math.min(52, st.times + 1); });
+    bump('sch-pprev', function(){ st.part = Math.max(0, st.part - 1); });
+    bump('sch-pnext', function(){ st.part = Math.min(999, st.part + 1); });
+    if(seIn) seIn.addEventListener('change', function(){ st.series = seIn.value; if(st.series && !st.part) suggestSeriesPart(st.series); });
+    paint();
   }
   /* — THE PICKER IS THE CITIZEN'S OWN SMART TABS LIST (the captain's
      ruling on the Smart Post return, 2026-12-26 — the composer law is
@@ -31189,8 +31268,38 @@ function openPost(){
     if(dest.indexOf('tab:') === 0){ var t = pickerTab(dest.slice(4)); return t ? 'the ' + String(t.label || t.id) + ' tab' : 'that tab'; }
     return dest;
   }
-  function destRow(key, label){
-    return '<label class="hcb-destopt"><input type="checkbox" data-hcb-dest="' + key + '"><span class="hcb-destbox" aria-hidden="true"></span><span class="hcb-destlbl">' + label + '</span></label>';
+  var FLOWC = ['#c62828', '#c2410c', '#d4a017', '#07925f', '#4e98da', '#263882', '#9b7ede', '#6a1b9a', '#a21caf'];
+  function pickerRow(t, i){
+    /* THE PICKER IS THE SMART TABS LIST ITSELF (Shawn, 2026-12-27):
+       the row is the bar's own tab construction — the bar unit's
+       pill() build taken whole: a button.nsb-tab carrying the tab's
+       own colour at --tc, the jewel chip, the label, the heart/star
+       marks. One or multiple stand chosen in the bar's own selected
+       dress (.active). No checkbox, no radio circle, no foreign row. */
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'nsb-tab hcb-picktab' + ((t.state === 'heart' || t.heart) ? ' loved' : '') + ((t.state === 'star' || t.star) ? ' starred' : '');
+    var col = t.color || FLOWC[i % FLOWC.length];
+    b.style.setProperty('--tc', col);
+    b.setAttribute('data-hcb-dest', 'tab:' + t.id);
+    b.setAttribute('aria-pressed', 'false');
+    b.setAttribute('aria-label', String(t.label || t.id));
+    if (t.icon){
+      var jw = document.createElement('span');
+      jw.className = 'nsb-jewel'; jw.style.setProperty('--tc', col);
+      jw.textContent = t.icon; jw.setAttribute('aria-hidden', 'true');
+      b.appendChild(jw);
+    }
+    var lab = document.createElement('span'); lab.textContent = String(t.label || t.id);
+    b.appendChild(lab);
+    if (t.state === 'heart' || t.heart){ var hm = document.createElement('span'); hm.textContent = '\u2665'; hm.style.fontSize = '17px'; b.appendChild(hm); }
+    if (t.state === 'star' || t.star){ var sm = document.createElement('span'); sm.textContent = '\u2605'; sm.style.fontSize = '17px'; b.appendChild(sm); }
+    b.addEventListener('click', function(){
+      b.classList.toggle('active');
+      b.setAttribute('aria-pressed', b.classList.contains('active') ? 'true' : 'false');
+      b.dispatchEvent(new Event('change', { bubbles:true }));
+    });
+    return b;
   }
   var lastSaveId = '';
   function doSaveDraft(done){
@@ -31206,16 +31315,18 @@ function openPost(){
     var wrap = document.createElement('div'); wrap.className = 'hcb-destwrap';
     var tabs = pickerTabs();
     var h = '';
-    if(tabs.length){ h = tabs.map(function(t){ return destRow('tab:' + t.id, esc(tabLabel(t))); }).join(''); }
+    if(tabs.length){ h = '<div class="hcb-picklist"></div>'; }
     else { h = '<div class="hcb-destgroup">No Smart Tabs yet — the draft saves to your Vault.</div>'; }
     h += '<div class="hcb-popbtns"><button type="button" class="amd-btn" data-hcb="pop-cancel"><span class="hub-ico" style="--s:26px"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span><span class="hcb-btnlbl">Not yet</span></button><button type="button" class="amd-btn green" data-hcb="pop-go"><span class="hub-ico" style="--s:26px"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10a1 1 0 0 1 1 1v14l-6-4.2L6 19V5a1 1 0 0 1 1-1Z"/><path d="M9.5 4v5h5V4"/></svg></span><span class="hcb-btnlbl">Save as draft</span></button></div>';
     h += '<div class="hcb-popstatus" role="status"></div>';
     wrap.innerHTML = h; card.appendChild(wrap);
+    var pl = wrap.querySelector('.hcb-picklist');
+    if(pl) tabs.forEach(function(t, ti){ pl.appendChild(pickerRow(t, ti)); });
     var goS = wrap.querySelector('[data-hcb="pop-go"]');
-    wrap.addEventListener('change', function(){ var n = wrap.querySelectorAll('[data-hcb-dest]:checked').length; var gl = goS.querySelector('.hcb-btnlbl'); if(gl) gl.textContent = n > 1 ? 'Save to ' + n + ' areas' : (n === 1 ? 'Save to 1 area' : 'Save as draft'); });
+    wrap.addEventListener('change', function(){ var n = wrap.querySelectorAll('[data-hcb-dest].active').length; var gl = goS.querySelector('.hcb-btnlbl'); if(gl) gl.textContent = n > 1 ? 'Save to ' + n + ' areas' : (n === 1 ? 'Save to 1 area' : 'Save as draft'); });
     wrap.querySelector('[data-hcb="pop-cancel"]').addEventListener('click', closePop);
     goS.addEventListener('click', function(){
-      var checked = []; wrap.querySelectorAll('[data-hcb-dest]:checked').forEach(function(c){ checked.push(c.getAttribute('data-hcb-dest').slice(4)); });
+      var checked = []; wrap.querySelectorAll('[data-hcb-dest].active').forEach(function(c){ checked.push(c.getAttribute('data-hcb-dest').slice(4)); });
       var st = wrap.querySelector('.hcb-popstatus');
       doSaveDraft(function(ibId, already){
         if(!ibId){ if(st) st.textContent = already ? 'Already saved as it stands — write a change and Save files it into your areas.' : 'The draft did not save — try again.'; return; }
@@ -31229,15 +31340,17 @@ function openPost(){
     var wrap = document.createElement('div'); wrap.className = 'hcb-destwrap';
     var tabs = pickerTabs();
     var h = '';
-    if(tabs.length){ h = tabs.map(function(t){ return destRow('tab:' + t.id, esc(tabLabel(t))); }).join(''); }
+    if(tabs.length){ h = '<div class="hcb-picklist"></div>'; }
     else { h = '<div class="hcb-destgroup">No Smart Tabs yet — make one in the tab bar first.</div>'; }
     h += '<div class="hcb-popbtns"><button type="button" class="amd-btn" data-hcb="pop-cancel"><span class="hub-ico" style="--s:26px"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span><span class="hcb-btnlbl">Not yet</span></button><button type="button" class="amd-btn green" data-hcb="pop-go"><span class="hub-ico" style="--s:26px"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h11.5M12 4.5L15.5 8 12 11.5M20 16H8.5M12 12.5L8.5 16l3.5 3.5"/></svg></span><span class="hcb-btnlbl">Set sharing</span></button></div>';
     h += '<div class="hcb-popstatus" role="status"></div>';
     wrap.innerHTML = h; card.appendChild(wrap);
-    if(D.shareTabs && D.shareTabs.length){ wrap.querySelectorAll('[data-hcb-dest]').forEach(function(c){ if(D.shareTabs.indexOf(c.getAttribute('data-hcb-dest').slice(4)) >= 0) c.checked = true; }); }
+    var pl = wrap.querySelector('.hcb-picklist');
+    if(pl) tabs.forEach(function(t, ti){ pl.appendChild(pickerRow(t, ti)); });
+    if(D.shareTabs && D.shareTabs.length){ wrap.querySelectorAll('[data-hcb-dest]').forEach(function(c){ if(D.shareTabs.indexOf(c.getAttribute('data-hcb-dest').slice(4)) >= 0){ c.classList.add('active'); c.setAttribute('aria-pressed', 'true'); } }); }
     wrap.querySelector('[data-hcb="pop-cancel"]').addEventListener('click', closePop);
     wrap.querySelector('[data-hcb="pop-go"]').addEventListener('click', function(){
-      var checked = []; wrap.querySelectorAll('[data-hcb-dest]:checked').forEach(function(c){ checked.push(c.getAttribute('data-hcb-dest').slice(4)); });
+      var checked = []; wrap.querySelectorAll('[data-hcb-dest].active').forEach(function(c){ checked.push(c.getAttribute('data-hcb-dest').slice(4)); });
       D.shareTabs = checked; queueSave();
       var st = wrap.querySelector('.hcb-popstatus');
       if(st) st.textContent = checked.length ? ('Sharing set — this post goes to ' + checked.length + (checked.length > 1 ? ' places' : ' place') + ' when you post it.') : 'Sharing cleared — Post will ask where it goes.';
@@ -31251,7 +31364,7 @@ function openPost(){
     var tabs = pickerTabs();
     var h = '';
     if(tabs.length){
-      h = tabs.map(function(t){ return destRow('tab:' + t.id, esc(tabLabel(t))); }).join('');
+      h = '<div class="hcb-picklist"></div>';
     } else {
       h = '<div class="hcb-destgroup">No Smart Tabs yet — make one in the tab bar first.</div>';
     }
@@ -31259,9 +31372,11 @@ function openPost(){
     h += '<div class="hcb-popstatus" role="status"></div>';
     wrap.innerHTML = h;
     card.appendChild(wrap);
-    if(D.shareTabs && D.shareTabs.length){ wrap.querySelectorAll('[data-hcb-dest]').forEach(function(c){ if(D.shareTabs.indexOf(c.getAttribute('data-hcb-dest').slice(4)) >= 0) c.checked = true; }); }
+    var pl = wrap.querySelector('.hcb-picklist');
+    if(pl) tabs.forEach(function(t, ti){ pl.appendChild(pickerRow(t, ti)); });
+    if(D.shareTabs && D.shareTabs.length){ wrap.querySelectorAll('[data-hcb-dest]').forEach(function(c){ if(D.shareTabs.indexOf(c.getAttribute('data-hcb-dest').slice(4)) >= 0){ c.classList.add('active'); c.setAttribute('aria-pressed', 'true'); } }); }
     wrap.addEventListener('change', function(){
-      var n = wrap.querySelectorAll('[data-hcb-dest]:checked').length;
+      var n = wrap.querySelectorAll('[data-hcb-dest].active').length;
       var pgl = wrap.querySelector('[data-hcb="pop-go"] .hcb-btnlbl'); if(pgl) pgl.textContent = n > 1 ? 'Post to ' + n + ' places' : 'Post';
     });
     wrap.querySelector('[data-hcb="pop-cancel"]').addEventListener('click', closePop);
@@ -31349,7 +31464,7 @@ function openPost(){
   function popConfirm(wrap){
     var st = wrap.querySelector('.hcb-popstatus');
     var checked = [];
-    wrap.querySelectorAll('[data-hcb-dest]:checked').forEach(function(c){ checked.push(c.getAttribute('data-hcb-dest')); });
+    wrap.querySelectorAll('[data-hcb-dest].active').forEach(function(c){ checked.push(c.getAttribute('data-hcb-dest')); });
     if(!checked.length){ st.textContent = 'Choose where it goes first.'; return; }
     var payload = currentPayload();
     var scheduled = !!(D.when && D.when > Date.now());
@@ -49584,6 +49699,49 @@ try{new MutationObserver(function(){seat();}).observe(document.documentElement,{
 [data-hcb-draft="1"] .hc-back > .ib-stamp.t1-stamp{display:none!important}
 .hcb-poster .hub-ico{--ic:#fff;--icg:rgba(255,255,255,.45);width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:50%;background:linear-gradient(180deg,#1d1d26 0%,#0b0b10 60%,#050607 100%);border:1.5px solid var(--ic);box-shadow:0 5px 10px rgba(0,0,0,.7),0 0 12px var(--icg),inset 0 1px 0 rgba(255,255,255,.4),inset 0 -4px 8px rgba(0,0,0,.65)}
 .hcb-poster .hub-ico svg{width:64%;height:64%;display:block;filter:drop-shadow(0 1px 2px rgba(0,0,0,.85))}
+/* — THE STAMP-AND-DECK CURE (Zoe, 2026-12-27) — */
+/* the stamp: ONE line, centred at the top of the board; the dress of
+   record against every standing override — date GREEN, time GOLD,
+   relative WHITE */
+.intel-board .ib-stamp{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;text-align:center}
+.intel-board .ib-stamp .ib-stamp-date{color:#07925f!important}
+.intel-board .ib-stamp .ib-stamp-time{color:#d4a017!important}
+.intel-board .ib-stamp .ib-stamp-rel{color:#ffffff!important}
+/* the deck composed as ONE line: the quiet status keeps the left
+   end; the five controls stand together at the right — nothing
+   stranded, nothing spread */
+.hcb-poster .hcb-finish{justify-content:flex-start!important}
+.hcb-poster .hcb-quiet{margin-right:auto}
+.hcb-acts [data-hcb="save"]:hover{box-shadow:0 6px 16px rgba(0,0,0,.55),0 0 14px rgba(198,40,40,.38),inset 0 1px 0 rgba(255,255,255,.4),inset 0 -10px 16px rgba(0,0,0,.5)!important;transform:translateY(-2px)}
+.hcb-acts [data-hcb="sched-open"]:hover{box-shadow:0 6px 16px rgba(0,0,0,.55),0 0 14px rgba(194,65,12,.38),inset 0 1px 0 rgba(255,255,255,.4),inset 0 -10px 16px rgba(0,0,0,.5)!important;transform:translateY(-2px)}
+.hcb-acts .hcb-postbtn:hover{box-shadow:0 6px 16px rgba(0,0,0,.55),0 0 14px rgba(212,160,23,.38),inset 0 1px 0 rgba(255,255,255,.4),inset 0 -10px 16px rgba(0,0,0,.5)!important;transform:translateY(-2px)}
+/* the saved state as a state of the deck: Save stands lit in its
+   position colour while the draft stands saved — and still acts */
+.hcb-acts.hcb-saved [data-hcb="save"]{box-shadow:0 6px 16px rgba(0,0,0,.55),0 0 14px rgba(198,40,40,.38),inset 0 1px 0 rgba(255,255,255,.4),inset 0 -10px 16px rgba(0,0,0,.5)!important}
+/* the plus menu anchored beside its summoner: the menu takes the
+   right end of the host, immediately beside the plus */
+.hcb-poster .hcb-panelhost>.clone-menu{margin-left:auto}
+/* menu rows: graphite at rest; the light comes on hover, by
+   position, from behind (the row's --hc), never a standing face */
+.hcb-poster .clone-row:hover{--c:var(--hc,#2b2c34);--cg:var(--hcg,rgba(43,44,52,.55))}
+/* the picker: the citizen's Smart Tabs standing as the bar's own
+   pills, one listed line each, inside the phone form */
+.hcb-picklist{display:flex;flex-direction:column;gap:8px;margin:2px 0 4px}
+.hcb-picktab{width:100%;justify-content:flex-start}
+/* a picture that cannot load: the board sizes to its job */
+.ib-feature-fail{aspect-ratio:auto}
+.ib-feature-failmsg{padding:14px 16px;color:#fff;font-size:17px;text-align:center}
+/* the scheduler's family dress: the chosen moment in the stamp's
+   colours, the steppers and pills in the family's constructions */
+.hcb-schedshow{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:4px 0 10px;font-size:17px}
+.hcb-scheddate{color:#07925f}
+.hcb-schedtime{color:#d4a017}
+.hcb-schedsteps{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.hcb-stepbtn{min-height:40px;padding:6px 12px}
+.hcb-schedpills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.hcb-schedpills .hcb-picktab{width:auto}
+.hcb-schednum{display:inline-flex;align-items:center;margin-right:8px}
+.hcb-schedacts{gap:10px}
 </style>
 <script id="hub-poster-standing-20261225">
 /* ═══ THE POSTER STANDS (2026-12-25) — Shawn's word, 20:51 MST:
