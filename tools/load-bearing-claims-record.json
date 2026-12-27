@@ -113,18 +113,16 @@
   "hardcoded_independent_verification_sites": {
     "//": "Every runtime surface where `independent_verification: true` is a LITERAL rather than computed. Discovered by the scanner in tests/load_bearing_claims.test.mjs, which found CV-04 and CV-05 that reading by hand had missed. Each site carries a verdict: a CV id if it lies, REVIEWED_OK with a reason if it does not. A bare allowlist would let a real regression hide beside a false positive.",
     "supabase/functions/nayanet-intelligence-commit-runtime/index.ts": {
-      "verdict": "REVIEWED_OK_PLUS_CV-04",
-      "cv": "CV-04",
-      "reason": "LIES on the verify path: returns independent_verification: true alongside ok:false / status:LINEAGE_BROKEN. Also literal on verify_block, which is always gated by a preceding 404 return."
+      "verdict": "REVIEWED_OK",
+      "reason": "SAFE -- COMPUTED, NOT LITERAL (formerly CV-04, repaired). The verify path returns independent_verification: pass and verify_block returns independent_verification: Boolean(block), so a broken lineage or missing block attests false. No literal remains in this file; the scanner test now fails if a CV verdict outlives the literal it condemns."
     },
     "supabase/functions/nayanet-law-runtime/index.ts": {
-      "verdict": "CV-05",
-      "cv": "CV-05",
-      "reason": "LIES. `{ok:same, status: same?'LAW_DECISION_VERIFIED':'LAW_DECISION_MISMATCH', independent_verification:true}` -- the flag is unconditional, so a LAW decision MISMATCH attests independent verification. LAW is the authority node, so this is the most consequential instance of the class."
+      "verdict": "REVIEWED_OK",
+      "reason": "SAFE -- COMPUTED, NOT LITERAL (formerly CV-05, repaired). The verify path returns independent_verification: same alongside ok: same, so a LAW_DECISION_MISMATCH attests false on the authority node. No literal remains in this file; the scanner test now fails if a CV verdict outlives the literal it condemns."
     },
     "supabase/functions/nayanet-verified-ai-action/index.ts": {
       "verdict": "REVIEWED_OK",
-      "reason": "SAFE. The literal sits on the success path only: line 562 computes authorizedOk, and lines 566-582 already returned 409 with independent_verification:false when any check fails. Flagged by the scanner as a false positive, recorded here so the scanner is not silenced and so a future edit that moves the literal above the guard fails this file."
+      "reason": "SAFE. The literal sits on the success path only: authorizedOk and refusalChecksPass compute passed, and the !passed branch already returned 409 with independent_verification:false when any check fails. Flagged by the scanner as a false positive, recorded here so the scanner is not silenced and so a future edit that moves the literal above the guard fails this file."
     },
     ".github/workflows/live-act-proof.yml": {
       "verdict": "REVIEWED_OK",
