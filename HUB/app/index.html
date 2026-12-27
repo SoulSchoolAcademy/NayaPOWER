@@ -868,11 +868,11 @@ aside.rail.right::-webkit-scrollbar{width:0;height:0;display:none;}
 /* SWEEP-3 F6: menu labels stay on their harvested scale — tile furniture under the open C5 question (see the count-bubble note above). Not resized on a guess. */
 .fc-plusitem{display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:10px;color:#fff;font-size:17px;font-weight:700;cursor:pointer;background:#050607;border:1px solid rgba(255,255,255,.12);box-shadow:inset 0 -3px 6px rgba(0,0,0,.5),0 3px 8px rgba(0,0,0,.4),0 8px 18px rgba(0,0,0,.55);transition:all .18s ease;}
 .fc-plusitem:hover{background:#050607;border-color:var(--mc,#8e24aa);box-shadow:0 0 18px -4px var(--mc,#8e24aa),0 6px 16px rgba(0,0,0,.5),0 10px 22px rgba(0,0,0,.55);transform:translateY(-2px);}
-.fc-plusitem:hover .fc-pi-ico{border-color:var(--mc,#8e24aa);box-shadow:inset 0 2px 3px rgba(255,255,255,.28),inset 0 -3px 6px rgba(0,0,0,.6),0 0 12px -2px color-mix(in srgb,var(--mc,#8e24aa) 55%,transparent),0 6px 14px rgba(0,0,0,.5);transform:translateY(-2px);} /* 22:48Z hover law: lift + rim, never glow over the icon. */
-.fc-plusitem .fc-pi-ico{color:#fff;flex:none;width:34px;height:34px;display:grid;place-items:center;position:relative;z-index:0;border-radius:10px;background:radial-gradient(130% 140% at 30% 18%, color-mix(in srgb, var(--mc,#8e24aa) 30%, #12121a), #07070b 78%);border:1.5px solid color-mix(in srgb,var(--mc,#8e24aa) 65%,rgba(255,255,255,.25));box-shadow:inset 0 2px 3px rgba(255,255,255,.28),inset 0 -3px 6px rgba(0,0,0,.6),0 0 12px -2px color-mix(in srgb,var(--mc,#8e24aa) 55%,transparent),0 6px 14px rgba(0,0,0,.5),0 10px 22px rgba(0,0,0,.55);} /* 3D LAW: the ball face. */
-.fc-plusitem .fc-pi-ico svg{width:19px;height:19px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.7));} /* MODEL: dark-only — the white glow in the middle is gone (22:48Z). */
+.fc-plusitem:hover .fc-pi-ico{border-color:var(--mc,#6a1b9a);box-shadow:0 5px 10px rgba(0,0,0,.7),0 0 12px color-mix(in srgb,var(--mc,#6a1b9a) 45%,transparent),inset 0 1px 0 rgba(255,255,255,.4),inset 0 -4px 8px rgba(0,0,0,.65);transform:translateY(-2px);} /* POSTER PASS M1: the hover keeps the ball's own shadow set — lift + rim, never glow over the icon (the 22:48Z law, carried). */
+.fc-plusitem .fc-pi-ico{color:#fff;flex:none;width:34px;height:34px;display:grid;place-items:center;position:relative;z-index:0;border-radius:50%;background:linear-gradient(180deg,#1d1d26 0%,#0b0b10 60%,#050607 100%);border:1.5px solid var(--mc,#6a1b9a);box-shadow:0 5px 10px rgba(0,0,0,.7),0 0 12px color-mix(in srgb,var(--mc,#6a1b9a) 45%,transparent),inset 0 1px 0 rgba(255,255,255,.4),inset 0 -4px 8px rgba(0,0,0,.65);} /* POSTER PASS M1 (2026-12-27): the flat disc re-seated on the family's ball — the .hub-ico construction verbatim (the Hub's own aligned 34px ball), the seat colour riding --mc. */
+.fc-plusitem .fc-pi-ico svg{width:64%;height:64%;display:block;filter:drop-shadow(0 1px 2px rgba(0,0,0,.85));} /* POSTER PASS M1: the ball's glyph at the family size (64%, the .hub-ico value). */
 /* BLACK DIAMOND: clone layer behind every + menu icon chip. */
-.fc-plusitem .fc-pi-ico::before{content:'';position:absolute;inset:0;z-index:-1;border-radius:inherit;background:#050607;border:1.5px solid color-mix(in srgb, var(--mc, #8e24aa) 45%, transparent);transform:translate(1px,1px);box-shadow:0 6px 14px rgba(0,0,0,.5);}
+.fc-plusitem .fc-pi-ico::before{content:'';position:absolute;inset:0;z-index:-1;border-radius:inherit;background:#050607;border:1.5px solid color-mix(in srgb, var(--mc, #6a1b9a) 45%, transparent);transform:translate(1px,1px);box-shadow:0 6px 14px rgba(0,0,0,.5);}
 .toast-stack { bottom: calc(102px + env(safe-area-inset-bottom, 0px)); }
 .main { padding-bottom: 150px; }
 @media (max-width: 640px) {
@@ -9838,8 +9838,35 @@ t.scrollIntoView({behavior:'smooth'}); },
         if (s.busy) { s.again = true; return; }
         s.busy = true; s.again = false;
         var tabs = inst.list();
-        note(key, 'writing', tabs);
-        writeStore(key, tabs).then(function (ok) {
+        /* POSTER PASS W1 (2026-12-27): the filing-window cure. This wire's
+           push was the row's ungoverned writer: it wrote inst.list() WHOLE
+           with no read of the row, so a fresh arrival — whose kit list is
+           the seat's seed, and seed tab objects carry NO saved field —
+           erased every tab's saved arrays the first time any change fired
+           before hydration landed (the union wire's arbitration cannot
+           restore versions it never read; Vera's seam score of the
+           composed seating caught the row's updated_at inside a fresh
+           arrival's window, the filing gone). The cure is the family's own
+           read-modify-write shape (hub-one-act-v1's save leg): read the
+           row first; a local tab whose entry carries NO saved array
+           inherits the row's saved for that tab; a tab carrying a saved
+           array — even an empty one — is a deliberate act (a filing, an
+           un-save toggle) and stands exactly as written. The row read
+           failing or absent writes as before. */
+        readStore(key).then(function (rowTabs) {
+          if (rowTabs && rowTabs.length) {
+            var byId = {};
+            rowTabs.forEach(function (rt) { if (rt && rt.id) byId[rt.id] = rt; });
+            tabs = tabs.map(function (t) {
+              if (!t || !t.id || Array.isArray(t.saved)) return t;
+              var rt = byId[t.id];
+              if (rt && Array.isArray(rt.saved)) { var c = {}; for (var k in t) c[k] = t[k]; c.saved = rt.saved.slice(); return c; }
+              return t;
+            });
+          }
+          note(key, 'writing', tabs);
+          return writeStore(key, tabs);
+        }).then(function (ok) {
           s.busy = false;
           note(key, ok ? 'stored' : 'store-refused', tabs);
           if (s.again) push(key, inst);
@@ -10271,6 +10298,78 @@ window.BoardActions = (() => {
   const read = () => { try { return JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); } catch { return {}; } };
   const write = s => { try { localStorage.setItem(STORE_KEY, JSON.stringify(s)); } catch {} };
 
+  /* POSTER PASS R1 (2026-12-27): the per-citizen reactions road. LOVE /
+     LIKE / COMMENT / SHARE INTEL state lived only in this device store
+     (nayanet-board-actions-v1) — the toast itself said "on this device."
+     The citizen's acts now also stand in the store, in the citizen's own
+     reactions row (IB-VAULT-<alias>-REACT-hub-reactions in hub_smart_notes),
+     written read-modify-write in the family's shape (the tabs wires'
+     heads(): the standing session token + the live feed config), and a
+     board's standing is hydrated from that row when the board is built —
+     so the citizen's reactions stand on every arrival, not only this
+     device. The device store remains the instant local face; the row is
+     the record. A missing session or a failed read changes nothing
+     locally, and the kit's objects are never mutated by the road. */
+  const REACT_KEY = 'reactions-hub';
+  function reactHeads() {
+    const c = window.NayaLiveFeedConfig || {};
+    if (!c.url || !c.key) return Promise.resolve(null);
+    const tokP = window.NayaVaultSession ? window.NayaVaultSession() : Promise.resolve('');
+    return Promise.resolve(tokP).then(t => {
+      if (!t) return null;
+      return { url: c.url, h: { apikey: c.key, Authorization: 'Bearer ' + t, 'Content-Type': 'application/json' } };
+    }).catch(() => null);
+  }
+  function reactAlias() { try { return localStorage.getItem('nayanet_smart_alias') || ''; } catch { return ''; } }
+  function reactIbid() { const a = reactAlias(); return a ? ('IB-VAULT-' + a + '-REACT-hub-reactions') : ''; }
+  function reactReadRow() {
+    return reactHeads().then(a => {
+      if (!a || !reactIbid()) return null;
+      return fetch(a.url + '/rest/v1/hub_smart_notes?ib_id=eq.' + encodeURIComponent(reactIbid()) + '&select=ib_id,machine_note', { headers: a.h, cache: 'no-store' })
+        .then(r => r.ok ? r.json() : null)
+        .then(rows => {
+          if (!rows || !rows.length) return {};
+          const mn = rows[0].machine_note;
+          return (mn && mn.storage_key === REACT_KEY && mn.boards) ? mn.boards : {};
+        }).catch(() => null);
+    });
+  }
+  function reactWriteBoards(boards) {
+    return reactHeads().then(a => {
+      if (!a || !reactIbid()) return false;
+      const body = {
+        ib_id: reactIbid(), source: 'hub-reactions-v1', author: reactAlias(),
+        title: 'Your reactions on the Hub, kept in your Vault store so they stand on every device.',
+        nutshell: 'Your reactions on the Hub, kept in your Vault store so they stand on every device.',
+        machine_note: { v: 1, storage_key: REACT_KEY, alias: reactAlias(), boards: boards, updated_at: new Date().toISOString() }
+      };
+      return fetch(a.url + '/rest/v1/hub_smart_notes?ib_id=eq.' + encodeURIComponent(reactIbid()) + '&select=ib_id', { headers: a.h, cache: 'no-store' })
+        .then(r => r.ok ? r.json() : null)
+        .then(rows => {
+          const req = (rows && rows.length)
+            ? fetch(a.url + '/rest/v1/hub_smart_notes?ib_id=eq.' + encodeURIComponent(reactIbid()), { method: 'PATCH', headers: a.h, body: JSON.stringify(body) })
+            : fetch(a.url + '/rest/v1/hub_smart_notes', { method: 'POST', headers: a.h, body: JSON.stringify(body) });
+          return req.then(r => !!r.ok).catch(() => false);
+        }).catch(() => false);
+    });
+  }
+  function reactAct(boardId, apply) {
+    if (!boardId || !reactAlias()) return;
+    reactReadRow().then(boards => {
+      if (!boards) return;
+      boards[boardId] = apply(Object.assign({}, boards[boardId] || {}));
+      return reactWriteBoards(boards);
+    }).catch(() => {});
+  }
+  function reactHydrate(boardId, apply) {
+    if (!boardId || !reactAlias()) return;
+    reactReadRow().then(boards => {
+      if (!boards) return;
+      const mine = boards[boardId];
+      if (mine) apply(mine);
+    }).catch(() => {});
+  }
+
   function btn(label, kind, ariaLabel) {
     const b = document.createElement('button');
     /* Board action buttons ARE NAYA-BTN-005 "Primo Purple" (Shawn 2026-10-20) */
@@ -10668,7 +10767,7 @@ window.BoardActions = (() => {
       if (kind === 'like') {
         b.innerHTML = '<span class="love-heart"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="' + loveGradId + '" cx="35%" cy="30%" r="75%"><stop offset="0%" stop-color="#ffffff"/><stop offset="35%" stop-color="#5b8def"/><stop offset="75%" stop-color="#0f52ba"/><stop offset="100%" stop-color="#0a2f6b"/></radialGradient></defs><path fill="url(#' + loveGradId + ')" d="M2 21h4V9H2v12zM23 10c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z"/></svg></span><span> LIKE</span>';
       } else {
-        b.innerHTML = '<span class="love-heart"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="' + loveGradId + '" cx="35%" cy="30%" r="75%"><stop offset="0%" stop-color="#ffffff"/><stop offset="35%" stop-color="#d8b4fe"/><stop offset="75%" stop-color="#8e24aa"/><stop offset="100%" stop-color="#4a0a5e"/></radialGradient></defs><path fill="url(#' + loveGradId + ')" d="M12 20s-7-4.5-9-9c-1.2-2.7.5-6 3.5-6 2 0 3.5 1.5 5.5 4 2-2.5 3.5-4 5.5-4 3 0 4.7 3.3 3.5 6-2 4.5-9 9-9 9z"/></svg></span><span> LOVE</span>';
+        b.innerHTML = '<span class="love-heart"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="' + loveGradId + '" cx="35%" cy="30%" r="75%"><stop offset="0%" stop-color="#ffffff"/><stop offset="35%" stop-color="#d8b4fe"/><stop offset="75%" stop-color="#6a1b9a"/><stop offset="100%" stop-color="#4a0a5e"/></radialGradient></defs><path fill="url(#' + loveGradId + ')" d="M12 20s-7-4.5-9-9c-1.2-2.7.5-6 3.5-6 2 0 3.5 1.5 5.5 4 2-2.5 3.5-4 5.5-4 3 0 4.7 3.3 3.5 6-2 4.5-9 9-9 9z"/></svg></span><span> LOVE</span>';
       }
       const key = boardId + ':' + kind;
       const countKey = boardId + ':' + kind + ':count';
@@ -10686,6 +10785,7 @@ window.BoardActions = (() => {
       b.addEventListener('click', e => {
         e.stopPropagation();
         const s = read(); const next = !s[key]; s[key] = next; write(s);
+        reactAct(boardId, cur => { const n = Object.assign({}, cur); n[kind] = next; return n; }); /* POSTER PASS R1: the act stands in the citizen's reactions row too */
         b.classList.toggle('on', next); b.setAttribute('aria-pressed', String(next));
         updateCount(next ? 1 : -1);
         if (typeof ActivityLog !== 'undefined' && next) {
@@ -10789,9 +10889,15 @@ window.BoardActions = (() => {
 
     /* Share only on collective feed — not personal/activity (Shawn 2026-10-03) */
     const showShare = !lens || lens === 'collective';
-    const share = showShare ? btn('\uFF0B SHARE INTEL', 'share-intel', 'Share this intelligence') : null;
+    const share = showShare ? btn('SHARE INTEL', 'share-intel', 'Share this intelligence') : null;
+    /* POSTER PASS R2 (2026-12-27): the \uFF0B text glyph is retired —
+       SHARE INTEL takes a jewel glyph in the LOVE/LIKE construction:
+       three balls and their links under a radial gradient (white
+       top-light, the official green #07925f at its heart), per-card id. */
+    if (share) share.innerHTML = '<span class="love-heart"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="shareJewel-' + String(boardId || 'x').replace(/[^a-z0-9]+/gi, '-') + '" cx="35%" cy="30%" r="75%"><stop offset="0%" stop-color="#ffffff"/><stop offset="35%" stop-color="#35c48d"/><stop offset="75%" stop-color="#07925f"/><stop offset="100%" stop-color="#04503a"/></radialGradient></defs><path fill="none" stroke="url(#shareJewel-' + String(boardId || 'x').replace(/[^a-z0-9]+/gi, '-') + ')" stroke-width="2.4" stroke-linecap="round" d="M8.6 10.8 15.4 6.9M8.6 13.2l6.8 3.9"/><circle cx="18" cy="5" r="3.1" fill="url(#shareJewel-' + String(boardId || 'x').replace(/[^a-z0-9]+/gi, '-') + ')"/><circle cx="6" cy="12" r="3.1" fill="url(#shareJewel-' + String(boardId || 'x').replace(/[^a-z0-9]+/gi, '-') + ')"/><circle cx="18" cy="19" r="3.1" fill="url(#shareJewel-' + String(boardId || 'x').replace(/[^a-z0-9]+/gi, '-') + ')"/></svg></span><span> SHARE INTEL</span>';
     if (share) share.addEventListener('click', e => {
       e.stopPropagation();
+      reactAct(boardId, cur => { const n = Object.assign({}, cur); n.shares = (n.shares || 0) + 1; return n; }); /* POSTER PASS R1: the share stands in the citizen's reactions row */
       // Use note-specific share URL for beautiful OG preview (not generic Hub URL)
       let shareUrl = null;
       const snMatch = String(boardId || '').match(/sn(\d+)/i);
@@ -10821,7 +10927,12 @@ window.BoardActions = (() => {
        button; it opens and closes the panel that already lives under
        this row (addIntel) — nothing new is invented, the fold is the
        experience. */
-    const commentBtn = btn('\uD83D\uDCAC COMMENT', 'comment', 'Show or hide the comment box');
+    const commentBtn = btn('COMMENT', 'comment', 'Show or hide the comment box');
+    /* POSTER PASS R2 (2026-12-27): the \uD83D\uDCAC text glyph is retired —
+       COMMENT takes a jewel glyph in the LOVE/LIKE construction: a speech
+       ball with a radial gradient (white top-light at 35%/30%, the
+       official light blue #4e98da at its heart), per-card gradient id. */
+    commentBtn.innerHTML = '<span class="love-heart"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="commentBall-' + String(boardId || 'x').replace(/[^a-z0-9]+/gi, '-') + '" cx="35%" cy="30%" r="75%"><stop offset="0%" stop-color="#ffffff"/><stop offset="35%" stop-color="#9ec7ee"/><stop offset="75%" stop-color="#4e98da"/><stop offset="100%" stop-color="#1c4e80"/></radialGradient></defs><path fill="url(#commentBall-' + String(boardId || 'x').replace(/[^a-z0-9]+/gi, '-') + ')" d="M12 3C6.5 3 2 6.9 2 11.7c0 2.7 1.5 5.1 3.8 6.6-.1 1.2-.6 2.8-1.7 4.1 2.3-.2 4.3-1.1 5.7-2.1.7.1 1.4.2 2.2.2 5.5 0 10-3.9 10-8.7S17.5 3 12 3z"/></svg></span><span> COMMENT</span>';
     commentBtn.setAttribute('aria-expanded', 'false');
     commentBtn.addEventListener('click', e => {
       e.stopPropagation();
@@ -10838,6 +10949,20 @@ window.BoardActions = (() => {
 
     wrap.append(left, center, right);
     if (rateSec) wrap.appendChild(rateSec);
+    /* POSTER PASS R1: the citizen's standing on this board hydrates from
+       her reactions row — her LOVE/LIKE stand on this arrival as they
+       stand in her store, not only as this device remembers. */
+    reactHydrate(boardId, mine => {
+      const s = read(); let changed = false;
+      ['love', 'like'].forEach(kind => {
+        if (typeof mine[kind] !== 'boolean') return;
+        const key = boardId + ':' + kind;
+        if (!!s[key] !== mine[kind]) { s[key] = mine[kind]; changed = true; }
+        const btn = wrap.querySelector('button[data-kind="' + kind + '"]');
+        if (btn) { btn.classList.toggle('on', mine[kind]); btn.setAttribute('aria-pressed', String(mine[kind])); }
+      });
+      if (changed) write(s);
+    });
     return wrap;
   }
 
@@ -10937,6 +11062,7 @@ window.BoardActions = (() => {
       const userName = userNameNow;
       const list = s[key] || []; list.push({ text: v, at: new Date().toISOString(), name: userName });
       s[key] = list; write(s);
+      reactAct(boardId, cur => { const n = Object.assign({}, cur); const mine = read()[key] || []; const entry = mine[mine.length - 1]; if (entry) n.comments = (n.comments || []).concat([entry]); return n; }); /* POSTER PASS R1: the contribution stands in the citizen's reactions row too */
       input.value = '';
       renderList();
       toast('INTEL ADDED', 'Your contribution was recorded on this device.', '#07925f');
@@ -10945,6 +11071,18 @@ window.BoardActions = (() => {
     row.append(input, micBtn, addBtn);
     wrap.append(row, listWrap); /* HUB GO-LIVE 2026-11-24: input FIRST (top, nothing above it), then the list. The four type buttons are removed (Shawn ~08:01 MST). No instructional text. */
     renderList();
+    /* POSTER PASS R1: contributions the citizen left from another
+       arrival stand in her reactions row; they join this board's list
+       here, merged by at|text so nothing ever stands twice. */
+    reactHydrate(boardId, mine => {
+      if (!Array.isArray(mine.comments) || !mine.comments.length) return;
+      const s = read(); const key = boardId + ':contributions';
+      const local = s[key] || [];
+      const seen = new Set(local.map(x => (x.at || '') + '|' + (x.text || '')));
+      const merged = local.slice();
+      mine.comments.forEach(cm => { if (cm && !seen.has((cm.at || '') + '|' + (cm.text || ''))) merged.push(cm); });
+      if (merged.length !== local.length) { s[key] = merged; write(s); renderList(); }
+    });
     return wrap;
   }
 
@@ -20468,8 +20606,8 @@ window.NayaSmartBar = {
      a deep spectrum color. -->
 <div id="hubPlusCreate" class="fc-plusmenu hub-plusmenu" hidden role="menu" aria-label="Create">
 <div class="fc-plusitem" role="menuitem" data-hub-plus="post" data-hub-href="#/hub/feed-personal#home/post" style="--mc:#0f52ba"><span class="fc-pi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg></span><span data-mw-tr="pm">Create post</span></div>
-<div class="fc-plusitem" role="menuitem" data-hub-plus="project" style="--mc:#c62828"><span class="fc-pi-ico"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><path d="M12 2l7 9-7 9-7-9z"/></svg></span><span data-mw-tr="pm">Create project</span></div>
-<div class="fc-plusitem" role="menuitem" data-hub-plus="create-world" data-hub-href="https://nayanet.app/" style="--mc:#8e24aa"><span class="fc-pi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.6 4 5.7 4 9s-1.4 6.4-4 9c-2.6-2.6-4-5.7-4-9s1.4-6.4 4-9z"/></svg></span><span data-mw-tr="pm">Create world</span></div> <div class="fc-plusitem" role="menuitem" data-hub-plus="story" style="--mc:#07925f"><span class="fc-pi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span><span data-mw-tr="pm">Create a Story</span></div> <div class="fc-plusitem" role="menuitem" data-hub-plus="page" style="--mc:#c2410c"><span class="fc-pi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="M9 15h6"/></svg></span><span data-mw-tr="pm">Add a Page</span></div><div class="fc-plusitem" role="menuitem" data-hub-plus="portal" style="--mc:#7d00e6"><span class="fc-pi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V8.5L12 3l8 5.5V21"/><path d="M9.5 21v-6h5v6"/><path d="M2.5 21h19"/></svg></span><span data-mw-tr="pm">Create a Portal</span></div> <div class="fc-plusitem" role="menuitem" data-hub-plus="ytfeed" style="--mc:#d4a017"><span class="fc-pi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg></span><span data-mw-tr="pm">YouTube Feed</span></div>
+<div class="fc-plusitem" role="menuitem" data-hub-plus="project" style="--mc:#c62828"><span class="fc-pi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l7 9-7 9-7-9z"/></svg></span><span data-mw-tr="pm">Create project</span></div>
+<div class="fc-plusitem" role="menuitem" data-hub-plus="create-world" data-hub-href="https://nayanet.app/" style="--mc:#6a1b9a"><span class="fc-pi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.6 4 5.7 4 9s-1.4 6.4-4 9c-2.6-2.6-4-5.7-4-9s1.4-6.4 4-9z"/></svg></span><span data-mw-tr="pm">Create world</span></div> <div class="fc-plusitem" role="menuitem" data-hub-plus="story" style="--mc:#07925f"><span class="fc-pi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span><span data-mw-tr="pm">Create a Story</span></div> <div class="fc-plusitem" role="menuitem" data-hub-plus="page" style="--mc:#c2410c"><span class="fc-pi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="M9 15h6"/></svg></span><span data-mw-tr="pm">Add a Page</span></div><div class="fc-plusitem" role="menuitem" data-hub-plus="portal" style="--mc:#263882"><span class="fc-pi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V8.5L12 3l8 5.5V21"/><path d="M9.5 21v-6h5v6"/><path d="M2.5 21h19"/></svg></span><span data-mw-tr="pm">Create a Portal</span></div> <div class="fc-plusitem" role="menuitem" data-hub-plus="ytfeed" style="--mc:#d4a017"><span class="fc-pi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg></span><span data-mw-tr="pm">YouTube Feed</span></div>
 </div>
 <script id="k6-early">
 /* ═══ K6 EARLY WIRING — seated directly after the static ADD menu.
