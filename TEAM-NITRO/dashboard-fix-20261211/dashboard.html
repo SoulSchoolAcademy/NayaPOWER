@@ -5630,8 +5630,8 @@ body.viewport-focus #os-rooms-plus{top:182px!important;}
 .os-input:focus,.os-textarea:focus{outline:none;border-color:#d9a521;box-shadow:0 0 18px -4px #d9a521}
 /* — Block pieces in the page's own grammar — */
 .os-stamp{font-size:17px;margin-top:10px;color:#E8E8EC}
-.os-date{color:#2fe89e;font-weight:800}
-.os-time{color:#ffbf3d;font-weight:800}
+.os-date{color:#07925f;font-weight:800}
+.os-time{color:#d4a017;font-weight:800}
 .os-status{font-size:17px;color:#E8E8EC;min-height:18px;margin-top:8px}
 #os-sl-verdict{font-size:17px;color:#fff;line-height:1.5}
 #os-sl-status{font-size:17px;color:#fff;line-height:1.5}
@@ -12085,7 +12085,7 @@ NF.register(UNIT, {
   function $(id){ return document.getElementById(id); }
   function esc(s){ var d=document.createElement('div'); d.textContent=String(s==null?'':s); return d.innerHTML; }
   function relLabel(iso){ var ms=Date.now()-new Date(iso).getTime(); if(ms<60000) return 'just now'; var m=Math.floor(ms/60000); if(m<60) return m+'m ago'; var h=Math.floor(m/60); if(h<24) return h+'h ago'; var d=Math.floor(h/24); return d+'d ago'; }
-  function stamp(iso){ var d=new Date(iso); var date=d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}); var time=d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}); return '<span class="os-date">'+esc(date)+'</span> &middot; <span class="os-time">'+esc(time)+'</span> &middot; <span class="os-rel" data-at="'+esc(iso)+'">'+esc(relLabel(iso))+'</span>'; }
+  function stamp(iso){ var d=new Date(iso); var date=d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'}); var time=d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}); return '<span class="os-date">'+esc(date)+'</span> &middot; <span class="os-time">'+esc(time)+'</span> &middot; <span class="os-rel" data-at="'+esc(iso)+'">'+esc(relLabel(iso))+'</span>'; }
   function parseRow(r){ try { var j=JSON.parse(r.content); if(j && j.k) return j; } catch(e){} return {k:'wall', a:'', b:r.content}; }
   /* — Batch 2 helpers: a person gets a spectrum color of their own (stable
        hash of the name), an initial avatar, and a "hot" glow when they
@@ -13003,7 +13003,7 @@ window._dashIsDesktop=_dashIsDesktop; window._dashSyncPlus=_dashSyncPlus; window
   var osMsgById = {};
   function msgWhen(iso){
     var d = new Date(iso);
-    return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) + ', ' + d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+    return d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }) + ', ' + d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
   }
   function msgRowHTML(m, t){
     osMsgById[m.id] = { body: m.body || '', from: m.from_alias || '', at: m.created_at, subject: (t && t.subject) || '' };
@@ -16498,8 +16498,8 @@ init();
   function plugWhenLabel(iso){
     try {
       var d = new Date(iso);
-      return d.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' }) +
-        ' \u00b7 ' + d.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
+      return d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }) +
+        ' \u00b7 ' + d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
     } catch(e) { return ''; }
   }
   function renderPluginsBooking(){
