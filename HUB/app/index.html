@@ -4750,12 +4750,10 @@ aside.rail .nav-btn{border-width:1.5px!important;}
    no Hub surface to land on — not invented here. */
 .ib-media-feature{position:relative!important;background:#000!important;border-radius:16px;overflow:hidden;}
 .ib-media-feature img{border:0!important;border-radius:0!important;box-shadow:none!important;}
-.ib-media-feature::after{
- content:'Image · 16:9 · Cover';position:absolute;left:14px;bottom:12px;z-index:3;
- font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:17px;letter-spacing:.1em;text-transform:uppercase;
- background:rgba(0,0,0,.86);color:#fff;padding:7px 12px;border-radius:999px;
- border:1.5px solid #001e8a;box-shadow:0 0 16px rgba(36,91,255,.78);
-}
+/* THE TAG IS OFF THE FACE (Shawn's live test, 2026-12-26): the editor's
+   'Image · 16:9 · Cover' label is system-speak — it never stands on a
+   citizen's face, writing or published. The ::after rule is removed
+   whole; the feature's dress is untouched. */
 </style>
 <script id="r53-script">
 /* r53-settings-link: clicks on the folded in-Hub settings route
@@ -4833,6 +4831,32 @@ setInterval(function(){var bar=document.querySelector('.notif-bar');if(!bar)retu
 .ib-dtile .ib-dcap{display:block;height:5px;background:linear-gradient(180deg,#fff,var(--dc) 55%,var(--dc));}
 .ib-dtile .ib-dnum{display:block;height:29px;line-height:29px;text-align:center;font-size:17px;font-weight:800;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.9);}
 .ib-dtile.d0{--dc:#ffffff}.ib-dtile.d1{--dc:#c62828}.ib-dtile.d2{--dc:#c2410c}.ib-dtile.d3{--dc:#d4a017}.ib-dtile.d4{--dc:#07925f}.ib-dtile.d5{--dc:#0e7490}.ib-dtile.d6{--dc:#3f51b5}.ib-dtile.d7{--dc:#8e24aa}.ib-dtile.d8{--dc:#6d28d9}.ib-dtile.d9{--dc:#8e24aa}
+/* THE WINNER'S DRESS — the Calendar clock's tile anatomy (calendar.nayanet.app,
+   3d1d54e9…), values in the digit law's official hues; seated under wf-
+   so the people rows' own tile rules are never touched. */
+.wf-num{display:inline-flex;gap:4px;vertical-align:middle;align-items:center}
+.wf-tile{display:inline-block;width:25px;border:1.5px solid #fff;border-radius:7px;overflow:hidden;background:linear-gradient(180deg,#171720,#0f0f15 55%,#020203);box-shadow:0 5px 10px rgba(0,0,0,.8),0 0 12px rgba(255,255,255,.45),inset 0 1px 0 rgba(255,255,255,.35)}
+.wf-tile .wf-cap{display:block;height:5px;background:linear-gradient(180deg,#fff,#d9d9de 55%,#9a9aa0)}
+.wf-tile .wf-rd{display:block;height:29px;line-height:29px;text-align:center;font-size:17px;font-weight:800;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.9)}
+.wf-tile.d1{border-color:#c62828;box-shadow:0 5px 10px rgba(0,0,0,.8),0 0 12px rgba(198,40,40,.5),inset 0 1px 0 rgba(255,255,255,.35)}.wf-tile.d1 .wf-cap{background:linear-gradient(180deg,#ff8a8a,#c62828 55%,#8f0000)}
+.wf-tile.d2{border-color:#c2410c;box-shadow:0 5px 10px rgba(0,0,0,.8),0 0 12px rgba(194,65,12,.5),inset 0 1px 0 rgba(255,255,255,.35)}.wf-tile.d2 .wf-cap{background:linear-gradient(180deg,#ffc27a,#c2410c 55%,#994d00)}
+.wf-tile.d3{border-color:#d4a017;box-shadow:0 5px 10px rgba(0,0,0,.8),0 0 12px rgba(212,160,23,.5),inset 0 1px 0 rgba(255,255,255,.35)}.wf-tile.d3 .wf-cap{background:linear-gradient(180deg,#fff3a0,#f5d76e 55%,#c9930a)}
+.wf-tile.d4{border-color:#07925f;box-shadow:0 5px 10px rgba(0,0,0,.8),0 0 12px rgba(7,146,95,.5),inset 0 1px 0 rgba(255,255,255,.35)}.wf-tile.d4 .wf-cap{background:linear-gradient(180deg,#6ee7a0,#07925f 55%,#005c3a)}
+.wf-tile.d5{border-color:#0e7490;box-shadow:0 5px 10px rgba(0,0,0,.8),0 0 12px rgba(14,116,144,.5),inset 0 1px 0 rgba(255,255,255,.35)}.wf-tile.d5 .wf-cap{background:linear-gradient(180deg,#a5e3ff,#29b6f6 55%,#0e6b9e)}
+.wf-tile.d6{border-color:#3f51b5;box-shadow:0 5px 10px rgba(0,0,0,.8),0 0 12px rgba(63,81,181,.5),inset 0 1px 0 rgba(255,255,255,.35)}.wf-tile.d6 .wf-cap{background:linear-gradient(180deg,#9aa5ff,#3f51b5 55%,#232a6b)}
+.wf-tile.d7{border-color:#8e24aa;box-shadow:0 5px 10px rgba(0,0,0,.8),0 0 12px rgba(142,36,170,.5),inset 0 1px 0 rgba(255,255,255,.35)}.wf-tile.d7 .wf-cap{background:linear-gradient(180deg,#d8a0ff,#8e24aa 55%,#4d0f5e)}
+.wf-tile.d8{border-color:#6d28d9;box-shadow:0 5px 10px rgba(0,0,0,.8),0 0 12px rgba(109,40,217,.5),inset 0 1px 0 rgba(255,255,255,.35)}.wf-tile.d8 .wf-cap{background:linear-gradient(180deg,#e9d5ff,#b388ff 55%,#6d4bb0)}
+.wf-tile.d9{border-color:#a21caf;box-shadow:0 5px 10px rgba(0,0,0,.8),0 0 12px rgba(162,28,175,.5),inset 0 1px 0 rgba(255,255,255,.35)}.wf-tile.d9 .wf-cap{background:linear-gradient(180deg,#e9d5ff,#a21caf 55%,#6d1b8f)}
+.wf-gap{flex:none;width:10px}
+.wf-colon{color:#fff;font-weight:900;font-size:19px;line-height:1;text-shadow:0 0 8px rgba(255,255,255,.35)}
+.wf-tile.wf-letter{border-color:var(--hc,#fff);box-shadow:0 5px 10px rgba(0,0,0,.8),0 0 12px var(--hc,#fff),inset 0 1px 0 rgba(255,255,255,.35)}
+.wf-tile.wf-letter .wf-rd{font-size:14px}
+.hero-winner{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap}
+.hero-winner .wf-tile{width:34px}
+.hero-winner .wf-tile .wf-rd{height:34px;line-height:34px;font-size:24px;font-weight:900}
+.hero-winner .wf-tile.wf-letter .wf-rd{font-size:19px}
+.hero-winner .wf-colon{font-size:26px}
+@media (max-width:768px){.wf-tile{width:20px;border-radius:4px}.wf-tile .wf-cap{height:4px}.wf-tile .wf-rd{height:22px;line-height:22px;font-size:15px}.hero-winner .wf-tile{width:26px}.hero-winner .wf-tile .wf-rd{height:27px;line-height:27px;font-size:19px}.hero-winner .wf-tile.wf-letter .wf-rd{font-size:15px}}
 /* PEOPLE ROWS — set .pct-block: digit tiles + % sign; the four
    contact balls at the set's 42px, tight (set: almost no spacing). */
 .pc-pct-block{display:inline-flex;align-items:center;gap:6px;flex:none;}
@@ -5721,6 +5745,20 @@ body:not(.curea-owner) #avedit{display:none!important}
       .then(function(v){ return (typeof v==='string'&&v)?v.trim().toLowerCase():''; })
       .catch(function(){ return ''; });
   }
+  /* THE RESOLVE, GIVEN THE MINT'S OWN PERSISTENCE (identity/session
+     cure, 2026-12-26): one fetch used to decide the citizen — a slow
+     or lost answer parked the anchor at 'resolving' past every
+     patience on the surface (a 284 s confirm stood measured against
+     this chain) or read as no citizen at all. The resolve now takes
+     the bounded second look the mint already takes: up to three
+     answers, seconds apart, before the anchor accepts a terminal
+     word. The words themselves are unchanged. */
+  function resolveAlias(tok,left){
+    return rpcAlias(tok).then(function(R){
+      if(R||left<=0) return R;
+      return new Promise(function(res){ setTimeout(res,3000); }).then(function(){ return resolveAlias(tok,left-1); });
+    });
+  }
   function mintOnce(a){
     var k=ls('nayanet_vault_key'); if(!a||!k) return Promise.resolve('');
     return fetch('https://nayanet.app/api/welcome/mail-session',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({alias:a,device_key:k})})
@@ -5778,24 +5816,40 @@ body:not(.curea-owner) #avedit{display:none!important}
   function toDoor(a){
     clearIdentity(); OUT.state='door'; OUT.corrected=true; repaint('door|'+a);
   }
-  function run(){
-    var tok=standingSession();
-    if(tok){
-      rpcAlias(tok).then(function(R){
-        if(R){ confirm(R,'standing-session'); }
-        else { OUT.state='session-unresolved'; }
-      });
-      return;
-    }
+  function mintRoad(){
     var a=storedAlias();
     if(!a){ OUT.state='door'; return; }
     mintLocal(a).then(function(t2){
       if(!t2){ toDoor(a); return; }
-      rpcAlias(t2).then(function(R){
+      resolveAlias(t2,2).then(function(R){
         if(R){ confirm(R,'device-mint'); }
         else { toDoor(a); }
       });
     });
+  }
+  function run(){
+    var tok=standingSession();
+    if(tok){
+      resolveAlias(tok,2).then(function(R){
+        if(R){ confirm(R,'standing-session'); }
+        else {
+          /* A standing session the store cannot resolve is no session
+             standing (identity/session cure, 2026-12-26): drop it and
+             take the device-mint road (rule 2). The mint re-proves
+             this device's alias + key, and the session it opens is
+             sealed at the door — so a citizen whose cached session
+             predates the seal completes the chain on this arrival
+             instead of parking at 'session-unresolved'. If the mint
+             road cannot stand either, rule 3 ends it at the door,
+             exactly as before. */
+          try{ sessionStorage.removeItem('naya.hub.mailsession'); }catch(e){}
+          OUT.state='resolving';
+          mintRoad();
+        }
+      });
+      return;
+    }
+    mintRoad();
   }
   if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded',run); } else { run(); }
 })();
@@ -6753,7 +6807,7 @@ if(window.MutationObserver){
      still navigates (plain links to the same destinations tap() uses).
      When the script runs, NayaNotif.init() removes this node and builds
      the live bar (counts, menus, fold) in its place — no visual change. -->
-<nav id="naya-notif-bar" class="notif-bar" data-static="1" aria-label="Notifications"><div class="notif-row"><a class="notif-seg" data-notif="plus" style="--nc:#8e24aa" href="#/hub/feed" aria-label="ADD" title="ADD"><span class="jwrap"><span class="jscale"><span class="jewel"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 4.5v11M4 10h11"/></svg></span></span><span class="notif-count">0</span></span><span class="notif-lbl">ADD</span></a><a class="notif-seg" data-notif="mail" style="--nc:#0f52ba" href="https://mail.nayanet.app/" aria-label="MAIL" title="MAIL"><span class="jwrap"><span class="jscale"><span class="jewel"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="M3.5 8l8.5 6 8.5-6"/></svg></span></span><span class="notif-count">0</span></span><span class="notif-lbl">MAIL</span></a><a class="notif-seg" data-notif="activity" style="--nc:#07925f" href="#/hub/feed-activity" aria-label="ACTIVITY" title="ACTIVITY"><span class="jwrap"><span class="jscale"><span class="jewel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2.5-6 4 12 2.5-6H21"/></svg></span></span><span class="notif-count">0</span></span><span class="notif-lbl">ACTIVITY</span></a><a class="notif-seg" data-notif="spaces" style="--nc:#d4a017" href="#/hub/spaces" aria-label="WORLDS" title="WORLDS"><span class="jwrap"><span class="jscale"><span class="jewel"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.2 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.2-3.6-8.5S9.6 5.8 12 3.5z"/></svg></span></span><span class="notif-count">0</span></span><span class="notif-lbl">WORLDS</span></a><a class="notif-seg" data-notif="eco" style="--nc:#c2410c" href="#/hub/feed" aria-label="ECOSYSTEM" title="ECOSYSTEM"><span class="jwrap"><span class="jscale"><span class="jewel"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="M8.3 10.8l6.9-4M8.3 13.2l6.9 4"/></svg></span></span><span class="notif-count">0</span></span><span class="notif-lbl">ECOSYSTEM</span></a><a class="notif-seg" data-notif="plusR" style="--nc:#c62828" href="#/hub/connections" aria-label="CONNECT" title="CONNECT"><span class="jwrap"><span class="jscale"><span class="jewel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.4"/><path d="M3.5 19.5c.7-3.4 2.9-5.2 5.5-5.2s4.8 1.8 5.5 5.2"/><circle cx="17" cy="9" r="2.7"/><path d="M16.2 14.6c2.5-.2 4.1 1.4 4.6 3.9"/></svg></span></span><span class="notif-count">0</span></span><span class="notif-lbl">CONNECT</span></a></div></nav>
+<nav id="naya-notif-bar" class="notif-bar" data-static="1" aria-label="Notifications"><div class="notif-row"><a class="notif-seg" data-notif="eco" style="--nc:#6a1b9a" href="#/hub/feed" aria-label="ECOSYSTEM" title="ECOSYSTEM"><span class="jwrap"><span class="jscale"><span class="jewel"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="M8.3 10.8l6.9-4M8.3 13.2l6.9 4"/></svg></span></span><span class="notif-count">0</span></span><span class="notif-lbl">ECOSYSTEM</span></a><a class="notif-seg" data-notif="plus" style="--nc:#0f52ba" href="#/hub/feed" aria-label="ADD" title="ADD"><span class="jwrap"><span class="jscale"><span class="jewel"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 4.5v11M4 10h11"/></svg></span></span><span class="notif-count">0</span></span><span class="notif-lbl">ADD</span></a><a class="notif-seg" data-notif="mail" style="--nc:#07925f" href="https://mail.nayanet.app/" aria-label="MAIL" title="MAIL"><span class="jwrap"><span class="jscale"><span class="jewel"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="M3.5 8l8.5 6 8.5-6"/></svg></span></span><span class="notif-count">0</span></span><span class="notif-lbl">MAIL</span></a><a class="notif-seg" data-notif="activity" style="--nc:#d4a017" href="#/hub/feed-activity" aria-label="ACTIVITY" title="ACTIVITY"><span class="jwrap"><span class="jscale"><span class="jewel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2.5-6 4 12 2.5-6H21"/></svg></span></span><span class="notif-count">0</span></span><span class="notif-lbl">ACTIVITY</span></a><a class="notif-seg" data-notif="spaces" style="--nc:#c2410c" href="#/hub/spaces" aria-label="WORLDS" title="WORLDS"><span class="jwrap"><span class="jscale"><span class="jewel"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.2 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.2-3.6-8.5S9.6 5.8 12 3.5z"/></svg></span></span><span class="notif-count">0</span></span><span class="notif-lbl">WORLDS</span></a><a class="notif-seg" data-notif="plusR" style="--nc:#c62828" href="#/hub/connections" aria-label="CONNECT" title="CONNECT"><span class="jwrap"><span class="jscale"><span class="jewel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.4"/><path d="M3.5 19.5c.7-3.4 2.9-5.2 5.5-5.2s4.8 1.8 5.5 5.2"/><circle cx="17" cy="9" r="2.7"/><path d="M16.2 14.6c2.5-.2 4.1 1.4 4.6 3.9"/></svg></span></span><span class="notif-count">0</span></span><span class="notif-lbl">CONNECT</span></a></div></nav>
 <style id="basepass-osb3-css">
 /* BASE PASS 2026-12-22 · charge 5: the frame's bottom-bar chevron (#os-b3-hide, the bar's
    door) measured on the base bytes: 44x38 seat, z 1005 — and elementFromPoint returned
@@ -11846,7 +11900,7 @@ function HubView(params) {
      names live in aria-label + title. */
 window.NayaNotif = window.NayaNotif || {
     get(k) { try { return parseInt(localStorage.getItem('nayanet.notif.' + k) || '0', 10) || 0; } catch (e) { return 0; } },
-    set(k, n) { var prev = this.get(k); try { localStorage.setItem('nayanet.notif.' + k, String(n)); } catch (e) {} if ((k === 'mail' || k === 'activity' || k === 'spaces') && n > prev) { this.playSound(); if (k === 'mail' && n > 0) { if (window.NayaUI && window.NayaUI.toast) { window.NayaUI.toast('New mail — ' + n + ' waiting.', '#0f52ba'); } else if (window.toast) { window.toast('New mail — ' + n + ' waiting.'); } } }  this.refresh(); },
+    set(k, n) { var prev = this.get(k); try { localStorage.setItem('nayanet.notif.' + k, String(n)); } catch (e) {} if ((k === 'mail' || k === 'activity' || k === 'spaces') && n > prev) { this.playSound(); if (k === 'mail' && n > 0) { if (window.NayaUI && window.NayaUI.toast) { window.NayaUI.toast('New mail — ' + n + ' waiting.', '#07925f'); } else if (window.toast) { window.toast('New mail — ' + n + ' waiting.'); } } }  this.refresh(); },
     bump(k) { this.set(k, this.get(k) + 1); this.refresh(); },
     soundOn() { try { return localStorage.getItem('nayanet.notif.sound') === '1'; } catch (e) { return false; } },
     playSound() {
@@ -11909,7 +11963,7 @@ window.NayaNotif = window.NayaNotif || {
          "Your Worlds & NayaNET" (openRightRail, the panel the followup15
          eye saw from ECOSYSTEM). It never points at Home again. The
          router fallback is only for a build with no Chassis. */
-      else if (k === 'eco') { var _ecoY = window.scrollY || 0; if (window.NayaChassis && window.NayaChassis.openDrawer) window.NayaChassis.openDrawer(); else if (window.NayaRouter) window.NayaRouter.navigate('/hub/feed'); else location.hash = '#/hub/feed'; try{ var _rr=document.querySelector('.rail.left'); if(_rr){ _rr.classList.add('uh-eco-flash'); setTimeout(function(){ _rr.classList.remove('uh-eco-flash'); },1800); } if(typeof toast==='function'){ toast('ECOSYSTEM','Your Worlds & NayaNET is open in the right panel','#c2410c'); } }catch(e){} /* R10: belt-and-braces — if opening the rail moved the page at all (async smooth-scroll inertia), put it back instantly and keep the bottom bar showing. */ if ((window.scrollY||0) !== _ecoY) { try{ window.scrollTo({top:_ecoY,behavior:'instant'}); }catch(e2){ window.scrollTo(0,_ecoY); } document.body.classList.remove('os-bottom-hidden'); } setTimeout(function(){ if ((window.scrollY||0) !== _ecoY) { try{ window.scrollTo({top:_ecoY,behavior:'instant'}); }catch(e2){ window.scrollTo(0,_ecoY); } document.body.classList.remove('os-bottom-hidden'); } }, 250); }
+      else if (k === 'eco') { var _ecoY = window.scrollY || 0; if (window.NayaChassis && window.NayaChassis.openDrawer) window.NayaChassis.openDrawer(); else if (window.NayaRouter) window.NayaRouter.navigate('/hub/feed'); else location.hash = '#/hub/feed'; try{ var _rr=document.querySelector('.rail.left'); if(_rr){ _rr.classList.add('uh-eco-flash'); setTimeout(function(){ _rr.classList.remove('uh-eco-flash'); },1800); } if(typeof toast==='function'){ toast('ECOSYSTEM','Your Worlds & NayaNET is open in the right panel','#8e24aa'); } }catch(e){} /* R10: belt-and-braces — if opening the rail moved the page at all (async smooth-scroll inertia), put it back instantly and keep the bottom bar showing. */ if ((window.scrollY||0) !== _ecoY) { try{ window.scrollTo({top:_ecoY,behavior:'instant'}); }catch(e2){ window.scrollTo(0,_ecoY); } document.body.classList.remove('os-bottom-hidden'); } setTimeout(function(){ if ((window.scrollY||0) !== _ecoY) { try{ window.scrollTo({top:_ecoY,behavior:'instant'}); }catch(e2){ window.scrollTo(0,_ecoY); } document.body.classList.remove('os-bottom-hidden'); } }, 250); }
       this.refresh();
     },
     syncStack() {
@@ -11941,9 +11995,12 @@ window.NayaNotif = window.NayaNotif || {
      now — the same globe geometry the Create-world menu item already
      carries — never the house again (a house means HOME).
      FIX-4 (Deep Palette, DNA §1): rims run the spectrum, one color each —
-     left + royal purple, mail sapphire, activity emerald, worlds deep gold,
-     grid burnt orange, right + ruby. Never the same twice in a row. */
-  var SEGS = [['plus', 'ADD', '#8e24aa'], ['mail', 'MAIL', '#0f52ba'], ['activity', 'ACTIVITY', '#07925f'], ['spaces', 'WORLDS', '#d4a017'], ['eco', 'ECOSYSTEM', '#c2410c'], ['plus-connect', 'CONNECT', '#c62828']]; /* EYE-NOTES-FIX §3.3(e): one set with Personal — same key, same + object */
+     THE FUNCTION ORDER (Shawn, 2026-12-24; cured on this candidate
+     2026-12-26): ECOSYSTEM far left, CONNECT far right, MAIL/ACTIVITY
+     in the middle — colours belong to POSITION and never move
+     (seat 1 royal purple, 2 sapphire, 3 emerald, 4 deep gold,
+     5 burnt orange, 6 ruby); functions take their seat's colour. */
+  var SEGS = [['eco', 'ECOSYSTEM', '#6a1b9a'], ['plus', 'ADD', '#0f52ba'], ['mail', 'MAIL', '#07925f'], ['activity', 'ACTIVITY', '#d4a017'], ['spaces', 'WORLDS', '#c2410c'], ['plus-connect', 'CONNECT', '#c62828']]; /* EYE-NOTES-FIX §3.3(e): one set with Personal — same key, same + object */
       bar = document.createElement('nav'); bar.id = 'naya-notif-bar'; bar.className = 'notif-bar';
       bar.setAttribute('aria-label', 'Notifications');
       var row = document.createElement('div'); row.className = 'notif-row';
@@ -13304,13 +13361,14 @@ window.NayaJewels = (() => {
          Day block and the public-feed pill are OUT; the share-value line
          replaces the pill. The points pill (FIX C3) stays, beside the
          greeting, where Personal places it beside the name. */
-      '<p class="hero-sub hero-date"><span class="live-dot" aria-hidden="true"></span><span class="hero-date-str">' + dateStr + '</span> <span class="hero-time">' + now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', second: '2-digit' }) + '</span></p>' +
+      '<p class="hero-sub hero-date"><span class="live-dot" aria-hidden="true"></span><span class="hero-winner" data-winner-face>' + (window.__nayaWinnerFace ? window.__nayaWinnerFace(now) : esc(dateStr)) + '</span></p>' +
       '<p class="hero-sub">We share value and intelligence and connect you with like minds.</p>';
     /* The clock is alive (Shawn 2026-10-20): ticking seconds + breathing dot —
        the whole app feels like active intelligence. One global interval. */
     if (!window._nayaClock) {
       window._nayaClock = setInterval(() => {
         const n = new Date();
+        document.querySelectorAll('[data-winner-face]').forEach(t => { if (window.__nayaWinnerFace) t.innerHTML = window.__nayaWinnerFace(n); });
         document.querySelectorAll('.hero-time').forEach(t => { t.textContent = n.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', second: '2-digit' }); });
         document.querySelectorAll('.hero-date-str').forEach(d => { d.textContent = n.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }); });
       }, 1000);
@@ -14067,15 +14125,66 @@ window.NayaJewels = (() => {
     if (dd === 1) return ''; /* SNB-FIX1E item 3: 'yesterday' makes no sense — show the real date (the absolute stamp beside it already carries it). */
     return dateOnly ? '' : dd + 'd ago'; /* r45-stamprel: a note WITH a time older than 24h still carries its relative tag, so it matches its younger siblings; date-only notes keep SNB-FIX1E (date and nothing else). */
   }
-  function r54StampTiles(txt){ var out='<span class="ib-dtiles" aria-hidden="true">'; out+='<span class="ib-dtile d'+String(txt).charAt(0)+'" style="width:auto"><span class="ib-dcap"></span><span class="ib-dnum" style="padding:0 7px">'+txt+'</span></span>'; return out+'</span>'; }
+  /* ——— THE WINNER (the captain's decision, at Shawn's pressing, 2026-12-26):
+     ONE set date/time instrument for the whole system — THE CALENDAR'S
+     CLOCK. Its construction is transplanted from the Calendar build of
+     record (calendar.nayanet.app, served sha 3d1d54e9…): miniTileHTML /
+     digitsHTML / clockTilesHTML, verbatim in construction — the tile
+     anatomy, the hour-colour law, seconds standing, AM/PM in tiles —
+     seated here under wf- names so the leaderboard's own digitsHTML in
+     this page is never shadowed, and coloured by the digit law in the
+     official hues (the Calendar's literal d1/d2/d9 CSS carries pre-code
+     Dashboard brights — #ff1493 among them, a pink, which is out
+     everywhere forever; the hues here are the Hub's own standing tile
+     palette, the digit law's set). The Calendar's world-clock zone menu
+     is the Calendar room's own furniture and does not ride: the
+     instrument's FACE is what travels. ——— */
+  var WF_HOUR_COLORS = { 1: "#c62828", 2: "#c2410c", 3: "#d4a017", 4: "#07925f", 5: "#0e7490", 6: "#3f51b5", 7: "#8e24aa", 8: "#6d28d9", 9: "#a21caf", 10: "#c62828", 11: "#c62828", 12: "#c62828" };
+  function wfMiniTileHTML(ch) {
+    if (ch === ' ' || ch === ',') return '<span class="wf-gap"></span>';
+    if (ch === '$') return '<span class="wf-tile dollar"><span class="wf-cap"></span><span class="wf-rd">$</span></span>';
+    if (ch === '.') return '<span class="wf-tile dot"><span class="wf-cap"></span><span class="wf-rd">.</span></span>';
+    if (ch === '%') return '<span class="wf-tile pct"><span class="wf-cap"></span><span class="wf-rd">%</span></span>';
+    var d = parseInt(ch, 10);
+    if (!isFinite(d)) return '';
+    return '<span class="wf-tile d' + d + '"><span class="wf-cap"></span><span class="wf-rd">' + d + '</span></span>';
+  }
+  function wfDigitsHTML(num) {
+    var html = '<span class="wf-num">';
+    String(num).split("").forEach(function (ch) { html += wfMiniTileHTML(ch); });
+    return html + "</span>";
+  }
+  function wfClockTiles(d) {
+    var h24 = d.getHours(), m = d.getMinutes(), s = d.getSeconds();
+    var ap = h24 >= 12 ? "PM" : "AM";
+    var h12 = h24 % 12; if (h12 === 0) h12 = 12;
+    var hc = WF_HOUR_COLORS[h12];
+    var t = '<span class="wf-num wf-clocknum" style="--hc:' + hc + '">';
+    t += wfDigitsHTML(h12);
+    t += '<span class="wf-colon" aria-hidden="true">:</span>';
+    t += wfDigitsHTML(String(m).padStart(2, "0"));
+    t += '<span class="wf-colon" aria-hidden="true">:</span>';
+    t += wfDigitsHTML(String(s).padStart(2, "0"));
+    t += '<span class="wf-gap"></span>';
+    t += '<span class="wf-tile wf-letter"><span class="wf-cap"></span><span class="wf-rd">' + ap.charAt(0) + '</span></span>';
+    t += '<span class="wf-tile wf-letter"><span class="wf-cap"></span><span class="wf-rd">' + ap.charAt(1) + '</span></span>';
+    return t + "</span>";
+  }
+  function nayaWinnerDate(d) {
+    return d.toLocaleDateString('en-US', { weekday: 'long' }) + ', ' + d.toLocaleDateString('en-US', { month: 'long' }) + ' ' + wfDigitsHTML(d.getDate()) + ', ' + wfDigitsHTML(d.getFullYear());
+  }
+  function nayaWinnerFace(d) {
+    return '<span class="wf-date">' + nayaWinnerDate(d) + '</span><span class="wf-sep"> · </span><span class="wf-time">' + wfClockTiles(d) + '</span>';
+  }
+  window.__nayaWinnerFace = nayaWinnerFace;
   function noteStamp(note) {
     const w = noteStampWhen(note);
     if (!w) return null;
     const d = new Date(w.ms);
     const wrap = el('div', 'ib-stamp');
     let html = '<span class="live-dot" aria-hidden="true"></span>' +
-      '<span class="ib-stamp-date">' + d.toLocaleDateString('en-US', { weekday: 'long' }) + ', ' + d.toLocaleDateString('en-US', { month: 'long' }) + ' ' + r54StampTiles(d.getDate()) + ', ' + r54StampTiles(d.getFullYear()) + '</span>';
-    if (!w.dateOnly) html += '<span class="ib-stamp-time">' + d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) + '</span>';
+      '<span class="ib-stamp-date">' + nayaWinnerDate(d) + '</span>';
+    if (!w.dateOnly) html += '<span class="ib-stamp-time">' + wfClockTiles(d) + '</span>';
     const rel = stampRel(w.ms, w.dateOnly);
     html += '<span class="ib-stamp-rel" data-stamp-ms="' + w.ms + '" data-stamp-dateonly="' + (w.dateOnly ? '1' : '0') + '">' + (rel ? '· ' + esc(rel) : '') + '</span>';
     wrap.innerHTML = html;
@@ -14676,10 +14785,18 @@ window.NayaJewels = (() => {
        aligned. Defensive: only when the note carries images. — */
     (function () {
       var bottom = [];
-      if (Array.isArray(note.images)) bottom = note.images.slice();
+      /* IMAGE-TWIN CURE (Shawn's live test, 2026-12-26): the §3.5 renderer
+         above owns note.images whole (feature + grid). This seat renders
+         only the shapes §3.5 does not carry — a lone note.image /
+         note.cover — and resolves an entry the way noteImages does
+         (an {src} object by its src). The old line fed note.images in
+         again AND stringified its {src} objects to "[object Object]",
+         so one added picture stood twice: the real one on top and a
+         broken twin below it. One image in → exactly one block. */
+      if (Array.isArray(note.images) && note.images.length) bottom = [];
       else if (note.image) bottom = [note.image];
       else if (note.cover) bottom = [note.cover];
-      bottom = bottom.map(function (u) { return String(u || '').trim(); }).filter(Boolean);
+      bottom = bottom.map(function (u) { return String((u && u.src) || u || '').trim(); }).filter(Boolean);
       if (note.feature) {
         var featTop = el('div', 'ib-media ib-media-top');
         var fimg = document.createElement('img');
@@ -29527,19 +29644,30 @@ function openPost(){
   var COLS = { child:'child_note', grandma:'grandma_note', means:'what_it_means', why:'why_it_matters',
                connects:'how_it_connects', not:'what_its_not', apply:'how_it_applies', wiify:'whats_in_it_for_you' };
   /* — the Template's own construction, lifted (see the header) — */
-  var FLOW = { purple:'#8e24aa', sapphire:'#0f52ba', lightblue:'#4e98da', emerald:'#07925f', gold:'#d4a017', orange:'#c2410c', red:'#c62828', magenta:'#8e24aa', cyan:'#0e7490' };
+  /* FLOW — transplanted verbatim from the Smart Mail candidate's proven
+     construction (naya-wave-mail-preview, served document sha d0d3de11…
+     at census 2026-12-26; its set carries no lightblue and no magenta —
+     magenta is out of the palette (Shawn)). The two Hub-only references
+     the sections cycle made ('#4e98da' / '#8e24aa') are seated
+     as the literal family values the mail set itself uses: '#4e98da'
+     for the video seat, '#8e24aa' for the cycle's last seat. */
+  var FLOW = { purple:'#8e24aa', sapphire:'#0f52ba', emerald:'#07925f', gold:'#d4a017', orange:'#c2410c', red:'#c62828', /* magenta OUT of the palette (Shawn) */ cyan:'#0e7490' };
   var SVG = {
-    txt:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5.5h14M12 5.5V19"/></svg>',
-    img:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16.5l-4.8-4.8a1.8 1.8 0 0 0-2.5 0L6 19.4"/></svg>',
-    vid:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="13" height="13" rx="2.5"/><path d="M16 10.2l5-2.7v9l-5-2.7"/></svg>',
-    audio:'<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6"/><path d="M18 6.8a7.4 7.4 0 0 1 0 10.4"/></svg>',
-    plus:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>',
-    go:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg>',
-    del:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5h16M9.5 6V4.8A.8.8 0 0 1 10.3 4h3.4a.8.8 0 0 1 .8.8V6M6.5 6.5l.8 12A2 2 0 0 0 9.3 20.4h5.4a2 2 0 0 0 2-1.9l.8-12M10 10.5v6M14 10.5v6"/></svg>',
-    chapter:'<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h9"/></svg>'
+    plus: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
+    img: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.8" fill="#fff" stroke="none"/><path d="M4 18l5.2-5.2a1.8 1.8 0 0 1 2.5 0L17 18.1"/></svg>',
+    vid: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="M16 10.2l5-2.7v9l-5-2.7"/></svg>',
+    txt: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 6V4.5h14V6M12 4.5V19M9 19h6"/></svg>',
+    chapter: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h9L19 7.5V20a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 20V5A1.5 1.5 0 0 1 6 3.5z"/><path d="M14.5 3.5v4.5H19"/></svg>',
+    del: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5h16M9.5 6V4.8A.8.8 0 0 1 10.3 4h3.4a.8.8 0 0 1 .8.8V6M6.5 6.5l1 12A1.5 1.5 0 0 0 9 20h6a1.5 1.5 0 0 0 1.5-1.5l1-12"/></svg>',
+    before: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>',
+    after: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>',
+    replace: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v4h-4"/></svg>',
+    aud: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18.5V6l10-2v11.5"/><circle cx="6.5" cy="18.5" r="2.5"/><circle cx="16.5" cy="15.5" r="2.5"/></svg>',
+    go: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>'
   };
   function rowHTML(act, color, glyph, label){
-    return '<button type="button" class="clone-row" data-hcb-act="' + act + '" style="--c:' + color + ';--cg:' + color + '8c"><span class="ball"><span class="marbleflow"></span>' + glyph + '</span><span class="lbl">' + label + '</span></button>';
+    /* the mail candidate's row, verbatim (its act attribute is data-act) */
+    return '<button type="button" class="clone-row" data-act="' + act + '" style="--c:' + color + ';--cg:' + color + '8c"><span class="ball"><span class="marbleflow"></span>' + glyph + '</span><span class="lbl">' + label + '</span></button>';
   }
   function lensDest(){
     try{
@@ -29549,7 +29677,7 @@ function openPost(){
     return 'collective';
   }
   var D = { title:'', dest:lensDest(), to:'', image:'', video:'', embed:'', short:0, audio:'', button:null,
-            keywords:[], kwTouched:false, added:[], sections:{}, restored:false, savedOnce:false,
+            keywords:[], kwTouched:false, tags:[], added:[], sections:{}, restored:false, savedOnce:false,
             ts:Date.now().toString(36), when:0, repeat:null, series:null };
   SECTIONS.forEach(function(s){ D.sections[s.key] = ''; });
   var lastHash = '';
@@ -29560,19 +29688,20 @@ function openPost(){
   body.appendChild(boardHost);
   var acts = document.createElement('div');
   acts.className = 'hcb-acts';
+  /* ONE ACTION DECK (Shawn, 2026-12-26): Save · Schedule · Post,
+     standing together at the bottom right, Post primary at the far
+     right — the poster's only acts row. The (i) is off the poster
+     whole ("It's not an instruction field, it's a posting field"),
+     its guide with it; the scattered bottom-left Save is out; the
+     quiet line keeps the deck's left end — schedule and series state
+     only, no destination (destinations live behind Post now). */
   acts.innerHTML = ''
     + '<div class="hcb-finish">'
-    + '<button type="button" class="amd-btn blue hcb-savebtn" data-hcb-save data-hcb="save">Save</button>'
-    + '<button type="button" class="amd-btn hcb-infobtn" data-hcb="info" aria-label="How saving and posting work">i</button>'
-    + '<span class="hcb-quiet" data-hcb="quiet"></span>'
+    + '<span class="hcb-quiet" data-hcb="quiet" aria-live="polite"></span>'
+    + '<button type="button" class="amd-btn" data-hcb-save data-hcb="save">Save</button>'
+    + '<button type="button" class="amd-btn" data-hcb="sched-open">Schedule</button>'
     + '<button type="button" class="amd-btn green hcb-postbtn" data-hcb-publish data-hcb="publish">Post</button>'
-    + '</div>'
-    + '<div class="hcb-guide" hidden>'
-    + '<p>It saves to your Vault as you write — and stands there when you come back.</p>'
-    + '<p>Your post optimizes itself as you write: the words it can be found by stand under your words, and you can change them.</p>'
-    + '<p>The plus carries everything else — picture, film, audio, a Smart Block, where it goes, and when.</p>'
-    + '</div>'
-    + '<div class="amd-status" role="status"></div>';
+    + '</div>';
   body.appendChild(acts);
 
   /* — the hidden file inputs: the family's own upload roads, never a
@@ -29722,6 +29851,37 @@ function openPost(){
        they never stand on the draft while writing. The published
        block keeps every one of them by the same render. */
     b.querySelectorAll('.board-top-actions, .board-actions, .add-intel, .board-bottom-actions').forEach(function(x){ x.remove(); });
+    /* — THE POSTER'S HEAD (Shawn, 2026-12-26): the identity seat stands
+       top-left and nothing else up there — the arriving citizen's
+       initial in its ball, their alias beside it, read from their
+       standing session (the family's identity seat: the orb with its
+       letter + the name beside it, pcPersonPanelHtml's construction,
+       dressed in the poster's own clone ball). The date stands quiet
+       in the winner's form beside it. The block's own title, subtitle
+       and kind orb come off the draft — the writing face is the post
+       as it will look, and a draft carries no headline standing over
+       the writing. The "IN A NUTSHELL" headline comes off with them:
+       the anatomy's internal name belongs to the published block's
+       reading face, never the writing face. — */
+    (function(){
+      var top = b.querySelector('.ib-blocktop');
+      if(top){
+        top.innerHTML = '';
+        var seat = document.createElement('span');
+        seat.className = 'hcb-idseat';
+        var ini = (a || '?').charAt(0).toUpperCase();
+        var nm = a ? (a.charAt(0).toUpperCase() + a.slice(1)) : 'You';
+        seat.innerHTML = '<span class="ball hcb-idball"><span class="marbleflow"></span><span class="hcb-idletter">' + esc(ini) + '</span></span><span class="hcb-alias">' + esc(nm) + '</span>';
+        top.appendChild(seat);
+        var sseat = document.createElement('span');
+        sseat.className = 'hcb-stampseat';
+        sseat.setAttribute('data-winner-face', '');
+        sseat.innerHTML = window.__nayaWinnerFace ? window.__nayaWinnerFace(new Date()) : '';
+        top.appendChild(sseat);
+      }
+      var nh = b.querySelector('.nutshell-head');
+      if(nh) nh.remove();
+    })();
     seatEditors(b);
     seatMedia(b);
     seatKeywords(b);
@@ -29782,7 +29942,7 @@ function openPost(){
     ta.setAttribute('data-hcb', 'sec');
     ta.setAttribute('data-hcb-sec', key);
     ta.setAttribute('aria-label', isMind ? 'Your post' : (sec ? sec.label : key));
-    ta.placeholder = isMind ? 'Share your mind…' : (sec ? sec.ph : '');
+    ta.placeholder = isMind ? "What's on your mind?" : (sec ? sec.ph : '');
     ta.rows = isMind ? 4 : 3;
     ta.value = D.sections[key] || '';
     ta.addEventListener('input', function(){ D.sections[key] = ta.value; queueSave(); queueAnalyze(); paintCaret(); });
@@ -29916,8 +30076,8 @@ function openPost(){
   function seatKeywords(b){
     var row = document.createElement('div');
     row.className = 'hcb-kw';
-    row.innerHTML = '<span class="hcb-kw-lbl">Found by</span><span class="hcb-kw-chips"></span>'
-      + '<input type="text" class="hcb-kw-in" placeholder="Add a word…" aria-label="Add a keyword">';
+    row.innerHTML = '<span class="hcb-kw-chips"></span>'
+      + '<input type="text" class="hcb-kw-in" placeholder="Add a hashtag…" aria-label="Add a hashtag">';
     var fb = b.querySelector('.ib-frame-body') || b;
     fb.appendChild(row);
     var inp = row.querySelector('.hcb-kw-in');
@@ -29925,14 +30085,14 @@ function openPost(){
       if(ev.key === 'Enter' || ev.key === ','){
         ev.preventDefault();
         var v = inp.value.trim().toLowerCase();
-        if(v && D.keywords.indexOf(v) === -1){ D.keywords.push(v); D.kwTouched = true; queueSave(); }
+        if(v && D.keywords.indexOf(v) === -1){ D.keywords.push(v); if(D.tags.indexOf(v) === -1) D.tags.push(v); D.kwTouched = true; queueSave(); }
         inp.value = '';
         paintKeywords();
       }
     });
     inp.addEventListener('change', function(){
       var v = inp.value.trim().toLowerCase();
-      if(v && D.keywords.indexOf(v) === -1){ D.keywords.push(v); D.kwTouched = true; queueSave(); }
+      if(v && D.keywords.indexOf(v) === -1){ D.keywords.push(v); if(D.tags.indexOf(v) === -1) D.tags.push(v); D.kwTouched = true; queueSave(); }
       inp.value = '';
       paintKeywords();
     });
@@ -29943,15 +30103,31 @@ function openPost(){
     var chips = boardEl.querySelector('.hcb-kw-chips');
     if(!chips) return;
     chips.innerHTML = '';
+    /* HASHTAGS (Shawn, 2026-12-26): the analyzer's suggestions stand as
+       hashtag chips under the box. A tap CHOOSES the tag for the post;
+       the ✕ takes the word away whole. Nothing rides the post the
+       citizen did not choose — D.tags is the post's set; D.keywords is
+       only the suggestion pool. "Found by" as a label is out. */
     D.keywords.forEach(function(kw){
+      var chosen = D.tags.indexOf(kw) !== -1;
       var chip = document.createElement('span');
-      chip.className = 'hcb-kw-chip';
-      var t = document.createElement('span'); t.textContent = kw;
+      chip.className = 'hcb-kw-chip' + (chosen ? ' on' : '');
+      chip.setAttribute('role', 'button');
+      chip.setAttribute('aria-pressed', chosen ? 'true' : 'false');
+      chip.title = chosen ? 'Standing in the post — tap to take it out' : 'Tap to stand it in the post';
+      var t = document.createElement('span'); t.textContent = '#' + kw;
       var x = document.createElement('button');
       x.type = 'button'; x.className = 'hcb-kw-x'; x.textContent = '✕';
       x.setAttribute('aria-label', 'Remove ' + kw);
-      x.addEventListener('click', function(){
+      x.addEventListener('click', function(ev){
+        ev.stopPropagation();
         D.keywords = D.keywords.filter(function(k){ return k !== kw; });
+        D.tags = D.tags.filter(function(k){ return k !== kw; });
+        D.kwTouched = true; queueSave(); paintKeywords();
+      });
+      chip.addEventListener('click', function(){
+        var i = D.tags.indexOf(kw);
+        if(i === -1) D.tags.push(kw); else D.tags.splice(i, 1);
         D.kwTouched = true; queueSave(); paintKeywords();
       });
       chip.appendChild(t); chip.appendChild(x);
@@ -29970,7 +30146,7 @@ function openPost(){
   function paintQuiet(){
     var q = acts ? acts.querySelector('[data-hcb="quiet"]') : null;
     if(!q) return;
-    var parts = ['→ ' + destLabel()];
+    var parts = [];
     if(D.when && D.when > Date.now()){
       var dw = new Date(D.when);
       parts.push('· ' + dw.toLocaleDateString(undefined, { weekday:'short', month:'short', day:'numeric' }) + ' ' + dw.toLocaleTimeString(undefined, { hour:'numeric', minute:'2-digit' }));
@@ -29994,24 +30170,30 @@ function openPost(){
     panelHost.className = 'hcb-panelhost';
     seat.appendChild(panelHost);
     if(panel) seatPanel(panelHost);
-    b.appendChild(seat);
+    /* THE PLUS IN THE BOX'S OWN BOTTOM CORNER (Shawn, 2026-12-26): the
+       foot seat stands inside the writing box's frame — the nutshell
+       board's body, under the editor — not at the board's foot,
+       outside the box. */
+    var nutBody = b.querySelector('.nutshell-board .gboard-body');
+    if(nutBody) nutBody.appendChild(seat); else b.appendChild(seat);
   }
   function seatPanel(host){
     host.innerHTML = '';
     if(panel === 'menu'){
       var m = document.createElement('div');
       m.className = 'clone-menu'; m.setAttribute('role', 'menu');
+      /* THE TEMPLATE MENU (Shawn, 2026-12-26): the actual posting menu
+         from the Smart Mail candidate, transplanted — its seven rows,
+         its acts, its dress. Post to… and Schedule leave the menu:
+         destinations live behind Post now, Schedule stands in the deck. */
       m.innerHTML =
-        rowHTML('text', FLOW.purple, SVG.txt, 'Edit text') +
-        rowHTML('image', FLOW.sapphire, SVG.img, 'Add image') +
-        rowHTML('video', FLOW.lightblue, SVG.vid, 'Add video') +
-        rowHTML('audio', FLOW.emerald, SVG.audio, 'Add audio') +
-        rowHTML('smartblock', FLOW.gold, SVG.plus, 'Add Smart Block') +
-        rowHTML('btntog', FLOW.orange, SVG.go, 'Board button') +
-        rowHTML('delete', FLOW.red, SVG.del, 'Delete this board') +
-        '<div class="hcb-menudiv"></div>' +
-        rowHTML('dest', FLOW.purple, SVG.go, 'Post to…') +
-        rowHTML('sched', FLOW.sapphire, SVG.chapter, 'Schedule');
+        rowHTML('edit-text', FLOW.purple, SVG.txt, 'Edit text') +
+        rowHTML('add-image', FLOW.sapphire, SVG.img, 'Add image') +
+        rowHTML('add-video', '#4e98da', SVG.vid, 'Add video') +
+        rowHTML('add-audio', FLOW.emerald, SVG.aud, 'Add audio') +
+        rowHTML('add-smart', FLOW.gold, SVG.plus, 'Add Smart Block') +
+        rowHTML('board-button', FLOW.orange, SVG.go, 'Board button') +
+        rowHTML('delete-board', FLOW.red, SVG.del, 'Delete this board');
       host.appendChild(m);
       var lk = document.createElement('div');
       lk.className = 'hcb-menulinks';
@@ -30025,7 +30207,7 @@ function openPost(){
       var v = document.createElement('div');
       v.className = 'clone-menu'; v.setAttribute('role', 'menu');
       v.innerHTML =
-        rowHTML('vid-upload', FLOW.lightblue, SVG.vid, 'Upload a film') +
+        rowHTML('vid-upload', '#4e98da', SVG.vid, 'Upload a film') +
         rowHTML('vid-paste', FLOW.purple, SVG.txt, 'Paste the film\u2019s link') +
         rowHTML('vid-library', FLOW.gold, SVG.chapter, 'From your library') +
         '<input type="text" class="hcb-linkin" data-hcb="vid-url" placeholder="Paste the video link" style="display:none" aria-label="Video link">';
@@ -30062,7 +30244,7 @@ function openPost(){
     else if(panel === 'sections'){
       var s = document.createElement('div');
       s.className = 'clone-menu'; s.setAttribute('role', 'menu');
-      var cyc = [FLOW.purple, FLOW.sapphire, FLOW.lightblue, FLOW.emerald, FLOW.gold, FLOW.orange, FLOW.red, FLOW.magenta, FLOW.cyan];
+      var cyc = [FLOW.purple, FLOW.sapphire, '#4e98da', FLOW.emerald, FLOW.gold, FLOW.orange, FLOW.red, '#8e24aa', FLOW.cyan];
       var h = rowHTML('headline', FLOW.purple, SVG.txt, D.title ? 'Headline — standing' : 'Add a headline');
       var rem = SECTIONS.filter(function(x){ return x.key !== 'nutshell' && (D.added || []).indexOf(x.key) === -1 && !String(D.sections[x.key] || '').trim(); });
       h += rem.map(function(x, i){
@@ -30082,62 +30264,9 @@ function openPost(){
         host.appendChild(hl);
       }
     }
-    else if(panel === 'dest'){
-      var d = document.createElement('div');
-      d.className = 'clone-menu'; d.setAttribute('role', 'menu');
-      d.innerHTML =
-        rowHTML('dest:collective', FLOW.purple, SVG.go, 'Post here — the Wisdom Feed') +
-        rowHTML('dest:personal', FLOW.sapphire, SVG.go, 'Just for me — Personal') +
-        rowHTML('dest:worlds', FLOW.lightblue, SVG.go, 'Post to another hub or world…') +
-        rowHTML('dest:mail', FLOW.emerald, SVG.txt, 'Send as mail…') +
-        rowHTML('dest:user', FLOW.gold, SVG.txt, 'Send to a user…');
-      host.appendChild(d);
-      if(D.dest === 'mail' || D.dest === 'user'){
-        var fr = document.createElement('div');
-        fr.className = 'hcb-flowrow';
-        fr.innerHTML = '<input type="text" class="amd-in" data-hcb="to-flow" placeholder="' + (D.dest === 'mail' ? 'Their name or address' : 'Their name') + '" aria-label="Recipient">'
-          + '<button type="button" class="ib-source-btn" data-hcb="to-set">Set</button>';
-        var tinp = fr.querySelector('[data-hcb="to-flow"]');
-        tinp.value = D.to || '';
-        tinp.addEventListener('input', function(){ D.to = tinp.value.trim(); paintQuiet(); });
-        host.appendChild(fr);
-      }
-    }
-    else if(panel === 'worlds'){
-      var w = document.createElement('div');
-      w.className = 'clone-menu'; w.setAttribute('role', 'menu');
-      var wh = (state.worlds || []).map(function(x, i){
-        var cyc = [FLOW.purple, FLOW.sapphire, FLOW.lightblue, FLOW.emerald, FLOW.gold, FLOW.orange, FLOW.red];
-        return rowHTML('world:' + x.name, cyc[i % cyc.length], SVG.go, 'The ' + x.name + ' world');
-      }).join('');
-      if(!wh) wh = '<div class="hcb-menuempty">No worlds yet — a post can be born a world from the plus at the Hub\u2019s foot.</div>';
-      w.innerHTML = wh;
-      host.appendChild(w);
-    }
-    else if(panel === 'sched'){
-      var sc = document.createElement('div');
-      sc.className = 'hcb-schedpanel';
-      sc.innerHTML = '<div class="hcb-libhead"><span class="amd-lbl">When does it post?</span></div>'
-        + '<div class="hcb-schedrow"><label class="amd-lbl">Day and time</label><input type="datetime-local" class="amd-in" data-hcb="sch-when"></div>'
-        + '<div class="hcb-schedrow"><label class="amd-lbl">Repeat</label><select class="amd-in" data-hcb="sch-repeat"><option value="">Once</option><option value="day">Every day</option><option value="week">Every week</option></select>'
-        + '<input type="number" class="amd-in hcb-schnum" data-hcb="sch-times" min="1" max="52" value="2" aria-label="How many times"></div>'
-        + '<div class="hcb-schedrow"><label class="amd-lbl">Series</label><input type="text" class="amd-in" data-hcb="sch-series" placeholder="A series name — if it joins one">'
-        + '<input type="number" class="amd-in hcb-schnum" data-hcb="sch-part" min="1" max="999" placeholder="Part" aria-label="Part number"></div>'
-        + '<div class="hcb-schedrow"><button type="button" class="ib-source-btn" data-hcb="sch-set">Set the schedule</button>'
-        + '<button type="button" class="ib-source-btn" data-hcb="sch-clear">Post it now instead</button></div>';
-      host.appendChild(sc);
-      var when = sc.querySelector('[data-hcb="sch-when"]');
-      if(D.when){ try{ when.value = new Date(D.when - (new Date().getTimezoneOffset() * 60000)).toISOString().slice(0, 16); }catch(e){} }
-      var rep = sc.querySelector('[data-hcb="sch-repeat"]');
-      if(D.repeat) rep.value = D.repeat.every;
-      var tim = sc.querySelector('[data-hcb="sch-times"]');
-      if(D.repeat) tim.value = D.repeat.times;
-      var ser = sc.querySelector('[data-hcb="sch-series"]');
-      if(D.series) ser.value = D.series.name;
-      var prt = sc.querySelector('[data-hcb="sch-part"]');
-      if(D.series && D.series.part) prt.value = D.series.part;
-      ser.addEventListener('change', function(){ suggestSeriesPart(ser.value.trim()); });
-    }
+    /* the in-board dest / worlds / sched panels are OUT (2026-12-26):
+       destinations live behind Post in the pop; the scheduler stands
+       in the pop. No panel state names them any more. */
     else if(panel === 'button'){
       var bp = document.createElement('div');
       bp.className = 'hcb-schedpanel';
@@ -30164,7 +30293,7 @@ function openPost(){
       });
       if(!D.series || D.series.name !== name) D.series = { name:name, part:0 };
       if(!D.series.part) D.series.part = n + 1;
-      var prt = boardEl ? boardEl.querySelector('[data-hcb="sch-part"]') : null;
+      var prt = boardEl ? body.querySelector('[data-hcb="sch-part"]') : null;
       if(prt && !prt.value) prt.value = D.series.part;
       paintQuiet();
     }).catch(function(){});
@@ -30176,7 +30305,7 @@ function openPost(){
     if(!boardEl || !boardEl.contains(ev.target)) return;
     var t = ev.target;
     if(t.closest && t.closest('[data-hcb]')) return;
-    if(t.closest && t.closest('[data-hcb-act]')) return;
+    if(t.closest && t.closest('[data-act]')) return;
     if(t.closest && t.closest('.ib-layer-head')) return;
     if(t.closest && t.closest('.ib-video')) return; /* the film's own controls play, even in draft */
     if(t.closest && t.closest('.hcb-kw')) return;
@@ -30185,9 +30314,9 @@ function openPost(){
     ev.stopPropagation();
   }, true);
   body.addEventListener('click', function(ev){
-    var mEl = ev.target.closest ? ev.target.closest('[data-hcb-act]') : null;
+    var mEl = ev.target.closest ? ev.target.closest('[data-act]') : null;
     if(mEl && body.contains(mEl)){
-      var act = mEl.getAttribute('data-hcb-act');
+      var act = mEl.getAttribute('data-act');
       menuAct(act);
       return;
     }
@@ -30211,7 +30340,7 @@ function openPost(){
       var lf = (libFilms || [])[parseInt(el.getAttribute('data-hcb-lib') || '-1', 10)];
       if(lf){ if(lf.embed){ D.embed = lf.embed; D.short = lf.short ? 1 : 0; D.video = ''; } else { D.video = lf.video; D.embed = ''; D.short = 0; } panel = null; status(body, 'Your film is in -- from your library.'); queueSave(); render(); }
     }
-    else if(k === 'info'){ var gd = acts.querySelector('.hcb-guide'); if(gd) gd.hidden = !gd.hidden; }
+    else if(k === 'sched-open'){ openPop('sched'); }
     else if(k === 'title-clear'){ D.title = ''; panel = 'sections'; queueSave(); render(); }
     else if(k === 'to-set'){ panel = null; render(); }
     else if(k === 'btn-edit'){ panel = 'button'; render(); }
@@ -30224,11 +30353,11 @@ function openPost(){
       else status(body, 'The button needs its words and where it goes.');
     }
     else if(k === 'sch-set'){
-      var wIn = boardEl.querySelector('[data-hcb="sch-when"]');
-      var rIn = boardEl.querySelector('[data-hcb="sch-repeat"]');
-      var tIn = boardEl.querySelector('[data-hcb="sch-times"]');
-      var sIn = boardEl.querySelector('[data-hcb="sch-series"]');
-      var pIn = boardEl.querySelector('[data-hcb="sch-part"]');
+      var wIn = body.querySelector('[data-hcb="sch-when"]');
+      var rIn = body.querySelector('[data-hcb="sch-repeat"]');
+      var tIn = body.querySelector('[data-hcb="sch-times"]');
+      var sIn = body.querySelector('[data-hcb="sch-series"]');
+      var pIn = body.querySelector('[data-hcb="sch-part"]');
       var wv = wIn && wIn.value ? new Date(wIn.value).getTime() : 0;
       if(!wv || isNaN(wv)){ status(body, 'Give it a day and a time first.'); return; }
       D.when = wv;
@@ -30236,48 +30365,28 @@ function openPost(){
       var sn = sIn ? sIn.value.trim() : '';
       D.series = sn ? { name:sn, part:Math.max(0, parseInt(pIn && pIn.value, 10) || 0) } : null;
       if(D.series && !D.series.part) suggestSeriesPart(sn);
-      panel = null; queueSave(); render();
+      panel = null; closePop(); queueSave(); render();
       status(body, 'It is set — Post will stand it in your Vault until its time, and then it posts.');
     }
     else if(k === 'sch-clear'){
-      D.when = 0; D.repeat = null; panel = null; queueSave(); render();
+      D.when = 0; D.repeat = null; panel = null; closePop(); queueSave(); render();
     }
   });
   function menuAct(act){
-    if(act === 'text'){
-      panel = null; render();
-      setTimeout(function(){ var ta = boardEl ? boardEl.querySelector('textarea[data-hcb-sec="nutshell"]') : null; if(ta) ta.focus(); }, 40);
-    }
-    else if(act === 'image'){ fileIn.click(); }
-    else if(act === 'video'){ panel = 'video'; render(); }
-    else if(act === 'audio'){ audIn.click(); }
-    else if(act === 'smartblock'){ panel = 'sections'; render(); }
-    else if(act === 'btntog'){ panel = 'button'; render(); }
-    else if(act === 'delete'){ discardDraft(); }
-    else if(act === 'dest'){ panel = 'dest'; render(); }
-    else if(act === 'sched'){ panel = 'sched'; render(); }
-    else if(act === 'headline'){ panel = 'sections'; render(); setTimeout(function(){ var ti = boardEl ? boardEl.querySelector('[data-hcb="title-flow"]') : null; if(ti) ti.focus(); }, 40); }
-    else if(act.indexOf('sec:') === 0){
-      var skey = act.slice(4);
-      if((D.added || []).indexOf(skey) === -1) D.added.push(skey);
-      panel = null; queueSave(); render();
-      setTimeout(function(){ var ta2 = boardEl ? boardEl.querySelector('textarea[data-hcb-sec="' + skey + '"]') : null; if(ta2) ta2.focus(); }, 40);
-    }
+    /* THE TEMPLATE MENU'S ACTS (the mail candidate's act names, riding
+       the transplant) — every row acts in the poster, here. */
+    if(act === 'edit-text'){ panel = null; render(); var ed = boardEl.querySelector('.ib-nutshell .rich-edit'); if(ed){ ed.focus(); try{ document.execCommand('selectAll', false, null); }catch(e){} } }
+    else if(act === 'add-image'){ fileIn.click(); }
+    else if(act === 'add-video'){ panel = 'video'; render(); }
+    else if(act === 'add-audio'){ audIn.click(); }
+    else if(act === 'add-smart'){ panel = 'sections'; render(); }
+    else if(act === 'board-button'){ panel = 'button'; render(); }
+    else if(act === 'delete-board'){ if(confirm('Take this draft out? Its saved copy goes too.')){ clearDraftSave(); closeComposer(); } }
     else if(act === 'vid-upload'){ vidIn.click(); }
-    else if(act === 'vid-paste'){
-      var vin = boardEl ? boardEl.querySelector('[data-hcb="vid-url"]') : null;
-      if(vin){ vin.style.display = ''; vin.focus(); }
-    }
-    else if(act === 'vid-library'){ panel = 'library'; loadLibrary(); render(); }
-    else if(act.indexOf('dest:') === 0){
-      var dv = act.slice(5);
-      if(dv === 'worlds'){ panel = 'worlds'; render(); return; }
-      D.dest = dv; panel = (dv === 'mail' || dv === 'user') ? 'dest' : null;
-      queueSave(); render();
-    }
-    else if(act.indexOf('world:') === 0){
-      D.dest = act; panel = null; queueSave(); render();
-    }
+    else if(act === 'vid-paste'){ var vi = boardEl.querySelector('[data-hcb="vid-url"]'); if(vi){ var u = (vi.value || '').trim(); if(u) commitFilmLink(u); } }
+    else if(act === 'vid-library'){ panel = 'library'; render(); }
+    else if(act === 'headline'){ D.showHeadline = !D.showHeadline; queueSave(); render(); }
+    else if(act.indexOf('sec:') === 0){ toggleSection(act.slice(4)); }
   }
   body.addEventListener('change', function(ev){
     var el = ev.target;
@@ -30310,7 +30419,7 @@ function openPost(){
   }
   function draftPayload(){
     return { title:D.title, dest:D.dest, to:D.to, image:D.image, video:D.video, embed:D.embed, short:D.short,
-             audio:D.audio, button:D.button, keywords:D.keywords, kwTouched:D.kwTouched, added:D.added,
+             audio:D.audio, button:D.button, keywords:D.tags, kwTouched:D.kwTouched, added:D.added,
              sections:D.sections, when:D.when, repeat:D.repeat, series:D.series };
   }
   function draftMarker(cleared){
@@ -30394,7 +30503,7 @@ function openPost(){
     D.short = p.short ? 1 : 0;
     D.audio = p.audio || '';
     D.button = p.button || null;
-    D.keywords = (p.keywords && p.keywords.length) ? p.keywords.slice() : [];
+    D.tags = (p.keywords && p.keywords.length) ? p.keywords.slice() : []; D.keywords = [];
     D.kwTouched = !!p.kwTouched;
     D.added = (p.added && p.added.length) ? p.added.slice() : [];
     SECTIONS.forEach(function(s){ D.sections[s.key] = (p.sections && p.sections[s.key]) || ''; });
@@ -30447,9 +30556,8 @@ function openPost(){
       else { setSavedVisual(false); status(body, 'The draft did not save — try again.'); }
     });
   });
-  acts.querySelector('[data-hcb="info"]').addEventListener('click', function(){
-    var gd = acts.querySelector('.hcb-guide'); if(gd) gd.hidden = !gd.hidden;
-  });
+  /* the (i) listener stood here, chained unguarded off the (i) button's
+     querySelector — it is out with the button and its guide (2026-12-26). */
   body.addEventListener('click', function(ev){
     var el = ev.target.closest ? ev.target.closest('[data-hcb="draft-back"]') : null;
     if(el && body.contains(el)){ var dbr = acts.querySelector('.hcb-draftback'); if(dbr) dbr.remove(); restoreDraft(); }
@@ -30484,10 +30592,10 @@ function openPost(){
     var blocks = collectBlocks();
     var title = D.title.trim() || (blocks.length ? firstSentence(blocks[0].body) : '') || (D.video || D.embed ? 'A film' : D.audio ? 'A voice' : D.image ? 'A picture' : '');
     return { blocks:blocks, title:title, to:D.to, image:D.image, video:D.video, embed:D.embed, short:D.short,
-             audio:D.audio, button:D.button, keywords:D.keywords.slice(), mentions:mentionsOf(blocks), series:D.series };
+             audio:D.audio, button:D.button, keywords:D.tags.slice(), mentions:mentionsOf(blocks), series:D.series };
   }
-  function writeScheduled(payload){
-    var mk = { v:1, kind:'scheduled-post', due:D.when, repeat:D.repeat, payload:{ dest:D.dest, to:payload.to, title:payload.title,
+  function writeScheduled(payload, destOverride){
+    var mk = { v:1, kind:'scheduled-post', due:D.when, repeat:D.repeat, payload:{ dest: destOverride || D.dest, to:payload.to, title:payload.title,
       image:payload.image, video:payload.video, embed:payload.embed, short:payload.short, audio:payload.audio,
       button:payload.button, keywords:payload.keywords, mentions:payload.mentions, series:payload.series,
       blocks:payload.blocks } };
@@ -30554,82 +30662,201 @@ function openPost(){
       return chain;
     }).catch(function(){});
   }
+  /* — THE POP (Shawn, 2026-12-26): the family's pop form, the
+     Template's panel construction transplanted with the menu — a
+     phone-form card on desktop, the whole screen on a citizen's
+     phone, under the 20-for-the-pop-up standard. It carries the
+     scheduler and the destination picker. No pop-up inside the
+     pop-up; closing loses nothing (the draft stands as it stood). — */
+  var popEl = null;
+  function closePop(){ if(popEl){ popEl.remove(); popEl = null; } }
+  function openPop(kind){
+    closePop();
+    popEl = document.createElement('div');
+    popEl.className = 'hcb-pop';
+    var card = document.createElement('div');
+    card.className = 'hcb-popcard';
+    popEl.appendChild(card);
+    popEl.addEventListener('click', function(ev){ if(ev.target === popEl) closePop(); });
+    body.appendChild(popEl);
+    if(kind === 'sched') popSched(card);
+    else popDest(card);
+  }
+  function popHead(card, title){
+    card.innerHTML = '<div class="hcb-pophead"><span class="hcb-poptitle">' + title + '</span><button type="button" class="hcb-popx" aria-label="Close — change nothing">✕</button></div>';
+    card.querySelector('.hcb-popx').addEventListener('click', closePop);
+  }
+  function popSched(card){
+    popHead(card, 'When does it post?');
+    var sc = document.createElement('div');
+    sc.className = 'hcb-schedpanel';
+    /* the elite scheduler's own fields, carried whole from the
+       standing panel's construction — same keys, same words */
+    sc.innerHTML = '<div class="hcb-schedrow"><label class="amd-lbl">Day and time</label><input type="datetime-local" class="amd-in" data-hcb="sch-when"></div>'
+      + '<div class="hcb-schedrow"><label class="amd-lbl">Again</label><select class="amd-in" data-hcb="sch-repeat"><option value="">Just once</option><option value="daily">Every day</option><option value="weekly">Every week</option><option value="monthly">Every month</option></select><input type="number" class="amd-in hcb-schnum" data-hcb="sch-cycle" min="2" max="52" placeholder="×" aria-label="How many times"></div>'
+      + '<div class="hcb-schedrow"><label class="amd-lbl">Series</label><input type="text" class="amd-in" data-hcb="sch-series" placeholder="A series name — if it joins one"><input type="number" class="amd-in hcb-schnum" data-hcb="sch-part" min="1" max="999" placeholder="Part" aria-label="Part number"></div>'
+      + '<div class="hcb-schedrow"><button type="button" class="ib-source-btn" data-hcb="sch-set">Set the time</button><button type="button" class="ib-source-btn" data-hcb="sch-clear">Post it now instead</button></div>'
+      + '<p class="hcb-schednote">It posts itself when its time comes — the note stands in your Vault until then, and nothing is lost by closing this.</p>';
+    card.appendChild(sc);
+    var wIn = sc.querySelector('[data-hcb="sch-when"]');
+    if(D.when){ var loc = new Date(D.when - (new Date().getTimezoneOffset() * 60000)); wIn.value = loc.toISOString().slice(0, 16); }
+    var rp = sc.querySelector('[data-hcb="sch-repeat"]'); if(D.repeat) rp.value = D.repeat.kind || '';
+    var cy = sc.querySelector('[data-hcb="sch-cycle"]'); if(D.repeat && D.repeat.times) cy.value = D.repeat.times;
+    var se = sc.querySelector('[data-hcb="sch-series"]'); if(D.series) se.value = D.series;
+    var pa = sc.querySelector('[data-hcb="sch-part"]'); if(D.part) pa.value = D.part;
+    se.addEventListener('change', function(){ suggestSeriesPart(se.value.trim(), pa); });
+  }
+  function destName(dest){
+    if(dest === 'collective') return 'the Wisdom Feed';
+    if(dest === 'personal') return 'your Personal hub';
+    if(dest.indexOf('world:') === 0) return 'the ' + dest.slice(6) + ' world';
+    return dest;
+  }
+  function destRow(key, label){
+    return '<label class="hcb-destopt"><input type="checkbox" data-hcb-dest="' + key + '"><span class="hcb-destbox" aria-hidden="true"></span><span class="hcb-destlbl">' + label + '</span></label>';
+  }
+  function popDest(card){
+    popHead(card, 'Where does it go?');
+    var wrap = document.createElement('div');
+    wrap.className = 'hcb-destwrap';
+    var h = destRow('collective', 'Post here — the Wisdom Feed');
+    h += '<div class="hcb-destgroup">Other hubs</div>' + destRow('personal', 'Personal hub — only you');
+    var ws = (state.worlds || []);
+    if(ws.length){ h += '<div class="hcb-destgroup">Worlds</div>' + ws.map(function(w){ return destRow('world:' + w.name, 'The ' + esc(w.name) + ' world'); }).join(''); }
+    h += '<div class="hcb-destgroup">Keep it / send it</div>'
+      + destRow('mail', 'Save as a mail')
+      + destRow('note', 'Save as a note')
+      + destRow('projects', 'To your projects')
+      + destRow('user', 'Send direct to a user')
+      + destRow('email', 'Send as an email')
+      + destRow('link', 'Get the link to the post');
+    h += '<div class="hcb-torow" hidden><input type="text" class="amd-in" data-hcb="pop-to" placeholder="Their name" aria-label="Recipient"></div>';
+    h += '<div class="hcb-popbtns"><button type="button" class="amd-btn" data-hcb="pop-cancel">Not yet</button><button type="button" class="amd-btn green" data-hcb="pop-go">Post</button></div>';
+    h += '<div class="hcb-popstatus" role="status"></div>';
+    wrap.innerHTML = h;
+    card.appendChild(wrap);
+    var toRow = wrap.querySelector('.hcb-torow');
+    var toIn = wrap.querySelector('[data-hcb="pop-to"]');
+    if(D.to) toIn.value = D.to;
+    wrap.addEventListener('change', function(){
+      var needTo = wrap.querySelector('[data-hcb-dest="mail"]').checked || wrap.querySelector('[data-hcb-dest="user"]').checked;
+      toRow.hidden = !needTo;
+      var n = wrap.querySelectorAll('[data-hcb-dest]:checked').length;
+      wrap.querySelector('[data-hcb="pop-go"]').textContent = n > 1 ? 'Post to ' + n + ' places' : 'Post';
+    });
+    wrap.querySelector('[data-hcb="pop-cancel"]').addEventListener('click', closePop);
+    wrap.querySelector('[data-hcb="pop-go"]').addEventListener('click', function(){ popConfirm(wrap); });
+  }
+  function noteRowForPost(payload){
+    /* SAVE AS A NOTE — the citizen's own note row, the shape the
+       "Your note" door writes (openNote's row), carrying the post's
+       blocks whole. */
+    var txt = payload.blocks.map(function(b){ return b.body; }).join('\n\n') || payload.title;
+    var marker = { v:1, kind:'note', personal:true, world:null, image:payload.image || '', video:payload.video || '', embed:payload.embed || '', short:payload.short ? 1 : 0, blocks:payload.blocks.map(function(b){ return { label:b.label, body:b.body }; }) };
+    var row = { ib_id:'IB-NOTE-' + a + '-' + Date.now().toString(36), title:payload.title, nutshell:String(txt).slice(0, 600), human_note:txt,
+      machine_note:JSON.stringify(marker), source:'citizen-your-note', author:a, note_created:new Date().toISOString() };
+    return postRow(row);
+  }
+  function seatPublished(firstFeed, payload){
+    /* the standing arc, kept: the post he just made stands at the
+       feed's head — the family's own renderer, the same block, now
+       standing (Pin · Save stand on it; no editing furniture does). */
+    var dest = firstFeed.dest, res = firstFeed.res;
+    if(dest.indexOf('world:') === 0){ var w = (state.worlds || []).find(function(x){ return x.name === dest.slice(6); }); closeComposer(); if(w) enterWorld(w); return; }
+    if(dest === 'personal'){ closeComposer(); try{ location.hash = '#/hub/feed-personal'; }catch(e){} if(window.uhSetView) window.uhSetView('personal'); return; }
+    loadWorldPosts().then(function(){ renderCreations(); });
+    var seated = false;
+    try {
+      var pnote = { id: res.row.ib_id, kind:'smart-post', tone:'purple', title: res.row.title,
+        subtitle: payload.blocks.length ? firstSentence(payload.blocks[0].body) : '',
+        created: res.row.note_created, created_at: res.row.note_created,
+        layers: payload.blocks.map(function(b){ return { name: b.label, key: b.label.toUpperCase(), body: b.body }; }),
+        images: D.image ? [{ src: D.image }] : [], imageLayout: D.image ? 'top' : 'bottom',
+        video: D.video || '', embed: D.embed || '', short: D.short ? 1 : 0 };
+      var blk = window.__hubBoard ? window.__hubBoard(pnote, 'collective') : null;
+      var feed = document.querySelector('.show-feed');
+      if(blk && feed){
+        blk.setAttribute('data-hcb-published', '1');
+        if(D.audio){
+          var aSeat = document.createElement('div'); aSeat.className = 'hcb-audioseat';
+          var au = document.createElement('audio'); au.controls = true; au.src = D.audio; au.preload = 'metadata';
+          aSeat.appendChild(au); blk.appendChild(aSeat);
+        }
+        if(body.parentNode === feed) feed.insertBefore(blk, body); else feed.insertBefore(blk, feed.firstChild);
+        closeComposer();
+        blk.style.scrollMarginTop = '170px';
+        blk.scrollIntoView({ behavior:'smooth', block:'start' });
+        seated = true;
+      }
+    } catch(e){ seated = false; }
+    if(!seated){ closeComposer(); if(window.uhSetView) window.uhSetView('collective'); }
+  }
+  function popConfirm(wrap){
+    var st = wrap.querySelector('.hcb-popstatus');
+    var checked = [];
+    wrap.querySelectorAll('[data-hcb-dest]:checked').forEach(function(c){ checked.push(c.getAttribute('data-hcb-dest')); });
+    if(!checked.length){ st.textContent = 'Choose where it goes first.'; return; }
+    var to = (wrap.querySelector('[data-hcb="pop-to"]').value || '').trim();
+    if((checked.indexOf('mail') !== -1 || checked.indexOf('user') !== -1) && !to){ st.textContent = 'Who is it for? Name them — then Post.'; return; }
+    D.to = to;
+    var payload = currentPayload();
+    var scheduled = !!(D.when && D.when > Date.now());
+    var landed = [], named = [], firstFeed = null, handoff = null;
+    var chain = Promise.resolve();
+    function step(fn){ chain = chain.then(fn); }
+    checked.forEach(function(dest){
+      if(dest === 'projects'){ named.push('your projects — that road is not standing yet'); return; }
+      if(dest === 'email'){ named.push('email — that road is not standing yet'); return; }
+      if(dest === 'link'){ return; }
+      if(dest === 'note'){ step(function(){ return noteRowForPost(payload).then(function(){ landed.push('saved as a note'); }); }); return; }
+      if(dest === 'mail' || dest === 'user'){
+        step(function(){ return publishRow(dest, payload).then(function(){ landed.push(dest === 'mail' ? 'saved as a mail' : 'sent direct'); handoff = dest; }); });
+        return;
+      }
+      step(function(){
+        if(scheduled) return writeScheduled(payload, dest).then(function(){ landed.push('scheduled for ' + destName(dest)); });
+        return publishRow(dest, payload).then(function(res){ landed.push('posted to ' + destName(dest)); if(!firstFeed) firstFeed = { dest:dest, res:res }; });
+      });
+    });
+    step(function(){
+      if(saveTimer) clearTimeout(saveTimer);
+      if(landed.length) clearDraftSave();
+      var msg = [];
+      if(landed.length) msg.push('Done — ' + landed.join(' · ') + '.');
+      if(checked.indexOf('link') !== -1){
+        if(firstFeed) msg.push('Its link stands below.');
+        else if(scheduled) msg.push('The link stands when its time comes and it posts.');
+        else msg.push('The link stands once it posts.');
+      }
+      named.forEach(function(n){ msg.push('Not yet: ' + n + '.'); });
+      st.textContent = msg.join(' ');
+      if(firstFeed && checked.indexOf('link') !== -1){
+        var li = document.createElement('input');
+        li.type = 'text'; li.readOnly = true; li.className = 'amd-in hcb-linkout';
+        li.value = location.origin + '/hub#/smart-notes/' + String(firstFeed.res.row.ib_id).toLowerCase();
+        li.setAttribute('aria-label', 'The link to the post');
+        wrap.appendChild(li);
+      }
+      var go = wrap.querySelector('[data-hcb="pop-go"]');
+      if(landed.length){
+        go.textContent = 'See it standing →';
+        go.onclick = function(){
+          closePop();
+          if(handoff){ try{ if(typeof openMsgPanel === 'function') openMsgPanel(D.to, handoff === 'mail' ? 'mail' : 'dm'); }catch(e){} setTimeout(closeComposer, 900); return; }
+          if(firstFeed && !scheduled){ seatPublished(firstFeed, payload); return; }
+          closeComposer();
+        };
+      }
+    });
+    chain.catch(function(e){ st.textContent = 'It did not land (' + String((e && e.message) || e) + '). Nothing is claimed — try again.'; });
+  }
   acts.querySelector('[data-hcb-publish]').addEventListener('click', function(){
     if(!a){ status(body, 'Your identity is not on this device yet — finish entering your name first, then post.'); return; }
     var payload = currentPayload();
     if(!payload.blocks.length && !D.video && !D.embed && !D.audio){ status(body, 'Write something first — a post needs words, or a film.'); return; }
     if(!payload.title){ status(body, 'Write a first line first — then Post.'); return; }
-    if((D.dest === 'mail' || D.dest === 'user') && !D.to){ panel = 'dest'; render(); status(body, 'Who is it for? Name them — then Post.'); return; }
-    if(D.when && D.when > Date.now()){
-      status(body, 'Standing it in your Vault until its time…');
-      writeScheduled(payload).then(function(){
-        if(saveTimer) clearTimeout(saveTimer);
-        clearDraftSave();
-        status(body, 'Scheduled — it posts ' + new Date(D.when).toLocaleString(undefined, { weekday:'short', month:'short', day:'numeric', hour:'numeric', minute:'2-digit' }) + (D.repeat ? ', and repeats ' + (D.repeat.every === 'week' ? 'weekly' : 'daily') + ' ×' + D.repeat.times : '') + '.');
-        setTimeout(closeComposer, 1800);
-      }).catch(function(e){ status(body, 'The schedule did not save (' + String(e.message || e) + '). Nothing was scheduled — try again.'); });
-      return;
-    }
-    status(body, 'Posting…');
-    publishRow(D.dest, payload).then(function(res){
-      if(saveTimer) clearTimeout(saveTimer);
-      clearDraftSave();
-      var world = res.world, personal = res.personal, via = res.via;
-      if(via){
-        status(body, via === 'mail' ? 'Your post stands — taking you to Mail to send it.' : 'Your post stands — taking you to them.');
-        try{ if(typeof openMsgPanel === 'function') openMsgPanel(D.to, via === 'mail' ? 'mail' : 'dm'); }catch(e){}
-        setTimeout(closeComposer, 900);
-        return;
-      }
-      status(body, 'Posted — your post stands in ' + (world ? ('the ' + world + ' world feed') : personal ? 'your Personal feed' : 'the Wisdom Feed') + '.');
-      loadWorldPosts().then(function(){ renderCreations(); });
-      /* THE ARC ENDS IN FRONT OF HIM (Shawn, 2026-12-22): on the
-         Wisdom Feed road the composer closes and the block he just
-         posted stands at the feed's head — built by the family's own
-         renderer from the post's own record, the same block, now
-         standing: with its social row underneath it. */
-      var seated = false;
-      if(!personal && !world){
-        try {
-          var pnote = { id: res.row.ib_id, kind:'smart-post', tone:'purple', title: res.row.title,
-            subtitle: payload.blocks.length ? firstSentence(payload.blocks[0].body) : '',
-            created: res.row.note_created, created_at: res.row.note_created,
-            layers: payload.blocks.map(function(b){ return { name: b.label, key: b.label.toUpperCase(), body: b.body }; }),
-            images: D.image ? [{ src: D.image }] : [], imageLayout: D.image ? 'top' : 'bottom',
-            video: D.video || '', embed: D.embed || '', short: D.short ? 1 : 0 };
-          var blk = window.__hubBoard ? window.__hubBoard(pnote, 'collective') : null;
-          var feed = document.querySelector('.show-feed');
-          if(blk && feed){
-            blk.setAttribute('data-hcb-published', '1');
-            if(D.audio){
-              var aSeat = document.createElement('div');
-              aSeat.className = 'hcb-audioseat';
-              var au = document.createElement('audio');
-              au.controls = true; au.src = D.audio; au.preload = 'metadata';
-              aSeat.appendChild(au);
-              blk.appendChild(aSeat);
-            }
-            if(body.parentNode === feed) feed.insertBefore(blk, body); else feed.insertBefore(blk, feed.firstChild);
-            closeComposer();
-            blk.style.scrollMarginTop = '170px';
-            blk.scrollIntoView({ behavior:'smooth', block:'start' });
-            seated = true;
-          }
-        } catch(e){ seated = false; }
-      }
-      if(!seated){
-        var btn = acts.querySelector('[data-hcb-publish]');
-        btn.textContent = 'See it in the feed →';
-        btn.onclick = function(){
-          closeComposer();
-          if(world){ var w = state.worlds.find(function(x){ return x.name === world; }); if(w){ enterWorld(w); return; } }
-          if(personal){ try{ location.hash = '#/hub/feed-personal'; }catch(e){} if(window.uhSetView) window.uhSetView('personal'); }
-          else { try{ location.hash = '#/hub/feed'; }catch(e){} if(window.uhSetView) window.uhSetView('collective'); }
-        };
-      }
-    }).catch(function(e){ status(body, 'The post did not save (' + String(e.message || e) + '). Nothing was posted — try again.'); });
+    openPop('dest');
   });
-
   render();
   /* the draft stands in view at the feed's head */
   setTimeout(function(){
@@ -33322,20 +33549,16 @@ document.addEventListener('keydown', function(ev){
      banner is a live clock, not a posted note — its "ago" is always
      zero, and the stamp tick would write a growing "· N min ago"
      onto a greeting that is happening now. */
-  function tiles(txt) {
-    /* R3 CURE 3 \u2014 one tile per number: the stamp hands this writer a
-       whole number (the day, the year); it stands whole in ONE tile,
-       content-sized as the family sizes its run tiles. */
-    var out = '<span class="ib-dtiles" aria-hidden="true">';
-    out += '<span class="ib-dtile d' + String(txt).charAt(0) + '" style="width:auto"><span class="ib-dcap"></span><span class="ib-dnum" style="padding:0 7px">' + txt + '</span></span>';
-    return out + '</span>';
-  }
   function stampHTML() {
+    /* THE WINNER RIDES HERE TOO (2026-12-26): this banner's date line was
+       a hand-clone of the old stamp — wide tiles and a flat text time.
+       The one instrument serves it now: the winner's full face, the date
+       and the whole time in tiles, seconds standing. The banner is a
+       live clock, not a posted note, so it still carries no "ago" —
+       the winner's face has none. */
     var d = new Date();
-    return '<span class="live-dot" aria-hidden="true"></span>' +
-      '<span class="ib-stamp-date">' + d.toLocaleDateString('en-US', { weekday: 'long' }) + ', ' +
-      d.toLocaleDateString('en-US', { month: 'long' }) + ' ' + tiles(d.getDate()) + ', ' + tiles(d.getFullYear()) + '</span>' +
-      '<span class="ib-stamp-time">' + d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) + '</span>';
+    if (window.__nayaWinnerFace) return '<span class="live-dot" aria-hidden="true"></span>' + window.__nayaWinnerFace(d);
+    return '<span class="live-dot" aria-hidden="true"></span><span class="ib-stamp-date">' + d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }) + '</span>';
   }
   function armStampTick() {
     if (window._gbStampTick) return;
@@ -33343,10 +33566,10 @@ document.addEventListener('keydown', function(ev){
       document.querySelectorAll('.gb-stamp').forEach(function (s) {
         /* Re-render only when the minute turns — comparing serialized
            HTML would churn against the R5 script's own dot colouring. */
-        var m = new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+        var m = new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', second: '2-digit' });
         if (s._gbMin === m) return;
         s._gbMin = m;
-        s.innerHTML = stampHTML(); /* the board standard carries no seconds */
+        s.innerHTML = stampHTML(); /* the winner carries seconds — the tick re-renders each second */
       });
     }, 1000);
   }
@@ -34122,17 +34345,17 @@ else arm();
 
 /* — ECOSYSTEM (bottom black bar): dark rich centre, black swirl around — */
 .notif-bar .notif-seg[data-notif="eco"] .jewel{
-  background:radial-gradient(circle at 38% 30%, #180c06 0%, #050607 58%, #050607 100%)!important;
+  background:radial-gradient(circle at 38% 30%, #1c0730 0%, #0d0419 58%, #0d0419 100%)!important;
 }
 .notif-bar .notif-seg[data-notif="eco"] .jewel::before{
   /* the bullet orbs' own marbleflow recipe (.ball .marbleflow): the seg's own
      burnt orange, darkened with black, transparent between — swirling AROUND */
-  background:conic-gradient(from 210deg, color-mix(in srgb,#c2410c 62%, #000 38%), transparent 30%, color-mix(in srgb,#c2410c 88%, #000 12%) 52%, transparent 74%, color-mix(in srgb,#c2410c 62%, #000 38%))!important;
+  background:conic-gradient(from 210deg, color-mix(in srgb,#6a1b9a 62%, #000 38%), transparent 30%, color-mix(in srgb,#6a1b9a 82%, #c9a7eb 18%) 52%, transparent 74%, color-mix(in srgb,#6a1b9a 62%, #000 38%))!important;
   animation:jewel-flow 240s linear infinite!important;
 }
 .notif-bar .notif-seg[data-notif="eco"] .jewel::after{
   /* no white wash across the middle — edge light only, top-left (§4) */
-  background:linear-gradient(135deg, color-mix(in srgb,#c2410c 30%, transparent) 0%, transparent 42%), radial-gradient(circle at 72% 84%, rgba(0,0,0,.52) 0%, transparent 56%)!important;
+  background:linear-gradient(135deg, color-mix(in srgb,#9b7ede 34%, transparent) 0%, transparent 42%), radial-gradient(circle at 72% 84%, rgba(0,0,0,.52) 0%, transparent 56%)!important;
   box-shadow:inset -4px -5px 9px rgba(0,0,0,.68), inset 2px 3px 7px rgba(0,0,0,.35)!important;
 }
 .notif-bar .notif-seg[data-notif="eco"] .jewel svg{
@@ -45301,7 +45524,7 @@ window.NAYA_PICS = ['https://nayanet.app/nayapic-naya-narzan.webp','/nayapic-nay
 .hcb-mediaseat{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0 4px}
 .hcb-linkact{background:none;border:0;color:#fff;font-size:17px;cursor:pointer;text-decoration:underline;padding:8px 4px;font-family:inherit}
 .hcb-linkin{flex:1 1 220px;background:#050607;color:#fff;border:1.5px solid rgba(255,255,255,.45);border-radius:12px;padding:10px 12px;font-size:17px;font-family:inherit}
-.hcb-media-acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.hcb-media-acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;justify-content:flex-end}
 .hcb-acts{margin:14px 0}
 .hcb-destrow{display:flex;align-items:center;gap:12px;margin-bottom:6px}
 .hcb-destrow .amd-lbl{margin:0}
@@ -48940,6 +49163,41 @@ try{new MutationObserver(function(){seat();}).observe(document.documentElement,{
 .hcb-schedrow .amd-in{flex:1 1 180px}
 .hcb-schedrow .hcb-schnum{flex:0 1 90px}
 .hcb-libpanel{margin-top:10px}
+/* — THE POSTER BUILD'S DRESS (2026-12-26): the deck right, the identity
+   seat, the quiet winner stamp seat, the hashtag choice state, the pop.
+   Appended in the poster's own style block; equal-specificity rules win
+   by order over the standing ones they refine. — */
+.hcb-poster .hcb-finish{justify-content:flex-end}
+.hcb-poster .hcb-quiet{margin-right:auto}
+.hcb-acts [data-hcb="sched-open"]{background:linear-gradient(145deg,#2e3038,#101216 58%,#060708)!important;color:#fff!important;font-family:Marcellus,serif;font-size:19px;padding:12px 22px;border-radius:999px;cursor:pointer;border:2px solid #d4a017!important;box-shadow:0 0 16px rgba(212,160,23,.55),0 0 36px rgba(212,160,23,.2),0 6px 16px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.35),inset 0 -10px 16px rgba(0,0,0,.5);transition:transform .25s ease,box-shadow .25s ease}
+.hcb-acts [data-hcb="sched-open"]:hover{box-shadow:0 0 20px rgba(212,160,23,.65),0 0 46px rgba(212,160,23,.28),0 8px 18px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.4),inset 0 -10px 16px rgba(0,0,0,.5);transform:translateY(-2px)}
+.hcb-acts [data-hcb="sched-open"]:active{transform:scale(.97)}
+.hcb-idseat{display:flex;align-items:center;gap:10px;flex:none}
+.hcb-idball{--c:#8e24aa;--cg:rgba(142,36,170,.55);--s:40px;position:relative;width:var(--s);height:var(--s);flex:none;border-radius:50%;display:grid;place-items:center;isolation:isolate;color:#fff;background:radial-gradient(120% 120% at 30% 20%,#3a3b42 0%,#17181d 48%,#050607 100%);box-shadow:0 0 0 1.5px color-mix(in srgb,var(--c) 68%,#ffffff),0 0 14px var(--cg),0 0 30px color-mix(in srgb,var(--cg) 55%,transparent),0 7px 14px rgba(0,0,0,.62),inset 0 2px 3px rgba(255,255,255,.34),inset 0 -8px 13px rgba(0,0,0,.72);overflow:hidden}
+.hcb-idball .marbleflow{position:absolute;inset:3px;border-radius:50%;z-index:0;background:radial-gradient(90% 90% at 32% 26%,rgba(255,255,255,.38),rgba(255,255,255,0) 46%),conic-gradient(from 210deg at 50% 50%,#050607,#23242a 18%,#8e24aa 32%,#050607 48%,#1d1e24 63%,#0f52ba 78%,#050607);animation:nsbMarbleSpin 14s linear infinite}
+.hcb-idball::after{content:"";position:absolute;left:16%;top:9%;width:36%;height:24%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.8),rgba(255,255,255,0));transform:rotate(-18deg);z-index:1;pointer-events:none}
+.hcb-idletter{position:relative;z-index:2;font-family:Marcellus,serif;font-size:19px;line-height:1;text-shadow:0 2px 0 rgba(0,0,0,.85)}
+.hcb-alias{font-family:Marcellus,serif;font-size:19px;color:#fff;letter-spacing:.03em;text-shadow:0 2px 0 rgba(0,0,0,.85)}
+.hcb-stampseat{margin:0 auto;display:flex;justify-content:center;align-items:center}
+.hcb-poster .nutshell-board .hcb-mediaseat{justify-content:flex-end}
+.hcb-kw-chip{cursor:pointer}
+.hcb-kw-chip.on{border-color:#d4a017;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 4px 10px rgba(0,0,0,.5),0 0 14px rgba(212,160,23,.45)}
+.hcb-pop{position:fixed;inset:0;z-index:1400;display:flex;align-items:center;justify-content:center;background:rgba(3,4,6,.68)}
+.hcb-popcard{position:relative;width:min(430px,94vw);max-height:88vh;overflow:auto;box-sizing:border-box;padding:16px;border-radius:18px;border:1px solid #252B39;background:linear-gradient(180deg,#171B25,#0B0D12 72%);box-shadow:0 26px 54px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.16),inset 0 -10px 20px rgba(0,0,0,.55);color:#fff;font-family:Marcellus,serif}
+@media (max-width:640px){.hcb-popcard{width:100%;height:100%;max-height:none;border-radius:0}}
+.hcb-pophead{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.hcb-poptitle{font-size:19px;letter-spacing:.03em}
+.hcb-popx{background:none;border:0;color:#fff;font-size:19px;cursor:pointer;padding:6px 10px}
+.hcb-destopt{position:relative;display:flex;align-items:center;gap:10px;padding:9px 6px;cursor:pointer;font-size:17px}
+.hcb-destopt input{position:absolute;opacity:0;pointer-events:none}
+.hcb-destbox{width:26px;height:26px;flex:none;border-radius:50%;border:1.5px solid rgba(255,255,255,.55);background:radial-gradient(circle at 36% 28%,#3a3b42 0%,#17181d 55%,#050607 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 4px 10px rgba(0,0,0,.6)}
+.hcb-destopt input:checked + .hcb-destbox{background:radial-gradient(circle at 36% 28%,#e9d5ff 0%,#8e24aa 45%,#4d0f5e 100%);border-color:#8e24aa;box-shadow:0 0 14px rgba(142,36,170,.55),0 4px 10px rgba(0,0,0,.6)}
+.hcb-destgroup{font-size:15px;letter-spacing:.06em;opacity:.85;margin:10px 6px 2px}
+.hcb-torow{margin:8px 6px}
+.hcb-torow .amd-in{width:100%;box-sizing:border-box}
+.hcb-popbtns{display:flex;gap:10px;justify-content:flex-end;margin-top:14px}
+.hcb-popstatus{font-size:17px;line-height:1.45;margin-top:12px;min-height:24px}
+.hcb-linkout{width:100%;box-sizing:border-box;margin-top:10px}
 </style>
 <script id="hub-poster-standing-20261225">
 /* ═══ THE POSTER STANDS (2026-12-25) — Shawn's word, 20:51 MST:
@@ -48971,19 +49229,27 @@ try{new MutationObserver(function(){seat();}).observe(document.documentElement,{
    session it never stands — there is no confirmed citizen to write
    as. It knocks at most three times while the surface settles, and
    never again after: if the citizen closes the draft, it stays
-   closed for that visit; it stands again on the next arrival. ═══ */
+   closed for that visit; it stands again on the next arrival.
+   THE PATIENCE, RE-CLOCKED (identity/session cure, 2026-12-26): the
+   try budget used to run from this script's execution — an anchor
+   slower than 120 s spent all 300 tries while 'resolving', and the
+   poster never stood though the citizen confirmed moments later
+   (the seam dead at 120 s against a 284.4 s anchor, probe-proven).
+   The budget now starts at the anchor's word: while the anchor
+   resolves, this seam waits on the anchor's clock; the 300 tries
+   and the three knocks govern only the settle after confirmation. ═══ */
 (function(){
   'use strict';
   if (window.__hubPosterStanding) return; window.__hubPosterStanding = 1;
   function ls(k){ try{ return localStorage.getItem(k)||''; }catch(e){ return ''; } }
   var clicks = 0, tries = 0;
   var iv = setInterval(function(){
-    tries++;
     if (document.getElementById('hubComposerInFeed')){ clearInterval(iv); return; }
-    if (tries > 300 || clicks >= 3){ clearInterval(iv); return; }
     var A = window.__nayaIdentityAnchor;
-    if (!A || A.state === 'resolving') return;                 /* identity still resolving — wait for its word */
+    if (!A || A.state === 'resolving') return;                 /* identity still resolving — wait for its word; the try budget below has not started: it runs from the anchor's word, not from this script's execution, so a slow anchor can never spend it while it resolves (the 120 s / 284 s race, cured) */
     if (A.state !== 'confirmed' && A.state !== 'corrected'){ clearInterval(iv); return; }  /* door / unresolved: no composer stands */
+    tries++;
+    if (tries > 300 || clicks >= 3){ clearInterval(iv); return; }
     var a = (A.alias || ls('nayanet_smart_alias') || '').trim().toLowerCase();
     if (!a) return;
     try{ if (window.PAGE_ALIAS && String(window.PAGE_ALIAS).trim().toLowerCase() !== a) return; }catch(e){}  /* another citizen's page: viewer, no composer */
@@ -48997,6 +49263,432 @@ try{new MutationObserver(function(){seat();}).observe(document.documentElement,{
     clicks++;
     try{ item.click(); }catch(e){}
   }, 400);
+})();
+</script>
+<style id="hub-bar-cure-20261226-css">
+/* ═══ HUB BAR CURE · 2026-12-26 — SHAWN'S BAR STANDARD (live call ~08:43 MST):
+   "the bar does not need the words standing on it… when you hover over it,
+   it just tells you what it is… this really beautiful button-like thing,
+   this object-type thing, tells you what it is."
+   (1) THE WORDS STAND UNDERNEATH ONLY WHERE THE WIDTH HONESTLY CARRIES
+   THEM. The defect, measured on the base itself: .notif-lbl's layout
+   box is sized by its word at 17px (ECOSYSTEM's seg measures 123px)
+   and the ≤640px cascades only transform:scale(.62) it — a transform
+   never shrinks a layout box — so at phone widths the six segs
+   measured ~500px+ and the row ran off the page, while the balls
+   alone measure ~312px. Below 641px the standing words come off BY
+   DESIGN; the balls carry the bar and the name lives in the tag (2).
+   At desktop the words stand — but the row's own cap lied too: the
+   labelled row measures 659px inside a 640px max-width, a 19px spill
+   inside the row box at every desktop width. The cap below widens to
+   700px so the row honestly contains its words (659 measured + air);
+   the balls, their gaps and their order do not move — at 641–760px
+   the standing 9px gap cascade already fits the words inside 640.
+   (2) THE NAME LIVES IN THE PORTAL TAG. The plate is .eco-tip — the
+   Portal entrance's own construction, standing verbatim in this page
+   at hub-nametag-20261213-css ("THE TAG IS THE PORTAL'S, CLONED… the
+   .eco-tip declarations below are harvested VERBATIM from the live
+   Portal entrance (served sha 66695f2c…), where the top icons (Home ·
+   How It Works · Innovations…) carry them"). Its declarations are NOT
+   restated here. Only the host seat changes, as that seam itself
+   sanctions ("Only the host changes: .eco-item -> [data-nametag]"):
+   the bar stands at the screen's foot, so its tag rises ABOVE the seg
+   instead of below it; the colour seat --eco-c is fed from each seg's
+   own --nc, exactly as each Portal tag wears its own item's colour.
+   The dressing script (hub-bar-cure-20261226-js) seats data-nametag +
+   the .eco-tip span on each seg, clamps the tag on screen with the
+   nametag seam's own clampTip math, removes the browser title tooltip
+   (the plate is the name now — a browser tooltip is the generic
+   tooltip Shawn refused), and runs the Portal's tap rule on coarse
+   pointers: first tap names, second tap goes (TIP_MS 2600, the
+   nametag seam's own constant).
+   (3) THE BALLS LIGHT ON HOVER. In the base, every .notif-seg:hover
+   rule targets .notif-tile — an element the segs do not carry — so
+   the ball a citizen actually hovers had NO hover response, only the
+   :active press. The hover shadow below is the page's own jewel-hover
+   language (the .ph-connect:hover stack standing at the head of this
+   file) seated on the seg's jewel in the seg's own colour (--nc). */
+@media (max-width:640px){
+  .notif-bar .notif-lbl{display:none!important}
+}
+@media (min-width:641px){
+  .notif-bar .notif-row{max-width:700px}
+}
+.notif-bar .notif-seg .eco-tip{top:auto;bottom:calc(100% + 10px);transform:translateX(calc(-50% + var(--tip-x,0px))) translateY(4px)}
+.notif-bar .notif-seg:hover .eco-tip,.notif-bar .notif-seg:focus-visible .eco-tip,.notif-bar .notif-seg.tip-on .eco-tip{opacity:1;transform:translateX(calc(-50% + var(--tip-x,0px))) translateY(0)}
+.notif-bar .notif-seg .jewel{transition:box-shadow .25s ease}
+.notif-bar .notif-seg:hover .jewel,.notif-bar .notif-seg:focus-visible .jewel,.notif-bar .notif-seg.tip-on .jewel{box-shadow:0 5px 7px rgba(0,0,0,.5),0 20px 36px rgba(0,0,0,.6),0 0 20px color-mix(in srgb,var(--nc) 65%,transparent),0 0 46px color-mix(in srgb,var(--nc) 26%,transparent),inset 0 1px 0 rgba(255,255,255,.42)!important}
+</style>
+<script id="hub-bar-cure-20261226-js">
+/* ═══ HUB BAR CURE · THE DRESSING — 2026-12-26 (see hub-bar-cure-20261226-css).
+   Seats the Portal's name tag (.eco-tip, hub-nametag-20261213-css) on the
+   bottom bar's six segs: data-nametag + the tag span, --eco-c fed from the
+   seg's own --nc, the browser title tooltip removed (the plate is the
+   name), the tag clamped on screen with the nametag seam's own clampTip
+   math, and the Portal's tap rule on coarse pointers — first tap names,
+   second tap goes. The bar's acts, destinations and colours do not move. */
+(function(){
+'use strict';
+var TIP_MS = 2600; /* the nametag seam's own constant */
+function clampTip(host){
+  var tip = host.querySelector('.eco-tip'); if (!tip) return;
+  var dr = host.getBoundingClientRect();
+  var cx = dr.left + dr.width / 2;
+  var half = tip.offsetWidth / 2;
+  var m = 8, shift = 0;
+  if (cx + half > window.innerWidth - m) shift = (window.innerWidth - m - (cx + half));
+  else if (cx - half < m) shift = (m - (cx - half));
+  host.style.setProperty('--tip-x', shift ? Math.round(shift) + 'px' : '0px');
+}
+function dressSeg(seg){
+  if (!seg) return;
+  /* the title stays off on every wire: the page's own runtime re-sets
+     title attributes (the same pass that rewrites the aria-labels), and
+     a browser tooltip standing next to the plate is the generic tooltip
+     Shawn refused — the observer below strips a re-set in the same pass. */
+  if (seg.hasAttribute('title')) seg.removeAttribute('title');
+  if (seg.hasAttribute('data-nametag')) return;
+  /* the name is the seg's STANDING WORD (its .notif-lbl) — the page's
+     own runtime rewrites aria-labels into action phrases ("ADD — open",
+     "SPACES — open"), and the tag names the thing, not the phrase; the
+     standing word is also the name of record (WORLDS, not SPACES). */
+  var lbl = seg.querySelector('.notif-lbl');
+  var name = lbl ? (lbl.textContent || '').replace(/\s+/g, ' ').trim() : '';
+  if (!name) name = (seg.getAttribute('aria-label') || '').replace(/\s+/g, ' ').trim().split(' — ')[0];
+  if (!name) return;
+  seg.setAttribute('data-nametag', name);
+  var nc = (seg.style.getPropertyValue('--nc') || '').trim();
+  if (nc) seg.style.setProperty('--eco-c', nc);
+  var tip = document.createElement('span');
+  tip.className = 'eco-tip'; tip.setAttribute('aria-hidden', 'true'); tip.textContent = name;
+  seg.appendChild(tip);
+  seg.addEventListener('mouseenter', function(){ if (seg.hasAttribute('title')) seg.removeAttribute('title'); clampTip(seg); });
+  seg.addEventListener('focusin', function(){ if (seg.hasAttribute('title')) seg.removeAttribute('title'); clampTip(seg); });
+}
+function dressBar(){
+  var segs = document.querySelectorAll('.notif-bar .notif-seg');
+  for (var i = 0; i < segs.length; i++) dressSeg(segs[i]);
+}
+/* — the tap rule (coarse pointers): first tap names, second tap goes —
+   the Portal's rule, as the nametag seam runs it: naming happens at
+   POINTERDOWN (window capture) and cancels it, which suppresses the
+   click itself; a per-seg swallow flag absorbs any click a browser
+   still generates from the naming gesture; the name stands TIP_MS. — */
+function coarse(){ return !!(window.matchMedia && window.matchMedia('(pointer:coarse)').matches); }
+var namedAt = {};
+function segKey(seg){ return seg.getAttribute('data-notif') || ''; }
+function nameIt(seg){
+  if (!seg.querySelector('.eco-tip')) dressSeg(seg);
+  if (!seg.querySelector('.eco-tip')) return;
+  var ons = document.querySelectorAll('.notif-seg.tip-on');
+  for (var i = 0; i < ons.length; i++) if (ons[i] !== seg) ons[i].classList.remove('tip-on');
+  clampTip(seg);
+  seg.classList.add('tip-on');
+  seg.dataset.bcSwallow = '1';
+  namedAt[segKey(seg)] = Date.now();
+  clearTimeout(seg._bcT);
+  seg._bcT = setTimeout(function(){ seg.classList.remove('tip-on'); delete seg.dataset.bcSwallow; }, TIP_MS);
+}
+document.addEventListener('pointerdown', function(e){
+  if (!coarse()) return;
+  var seg = e.target && e.target.closest ? e.target.closest('.notif-bar .notif-seg') : null;
+  if (!seg) return;
+  var at = namedAt[segKey(seg)] || 0;
+  if (seg.classList.contains('tip-on') && Date.now() - at > 120) return; /* named before this gesture — the tap goes */
+  nameIt(seg);
+  e.preventDefault();
+}, true);
+document.addEventListener('click', function(e){
+  var seg = e.target && e.target.closest ? e.target.closest('.notif-bar .notif-seg') : null;
+  if (!seg) return;
+  if (seg.dataset.bcSwallow){ delete seg.dataset.bcSwallow; e.preventDefault(); e.stopImmediatePropagation(); }
+}, true);
+function wire(){ dressBar(); }
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wire); else wire();
+[500, 1500, 3500].forEach(function(t){ setTimeout(wire, t); });
+/* — the standing watch, in the nametag seam's own form: the bar
+   re-renders in bursts and its node can be swapped whole, so the
+   observer rides a persistent ancestor (the body), not the bar; and a
+   slow re-wire interval heals attribute-only restores (the runtime's
+   title/aria naming pass) that no childList ever reports. A hover
+   strips a restored title again before any tooltip timer can fire
+   (the mouseenter/focusin listeners above). — */
+var bcDeb = null;
+function wireSoon(){ if (bcDeb) return; bcDeb = setTimeout(function(){ bcDeb = null; wire(); }, 250); }
+try{
+  new MutationObserver(wireSoon).observe(document.body, { childList: true, subtree: true });
+}catch(e){}
+setInterval(wire, 2500);
+})();
+</script>
+<script id="hub-points-spine-20261226">
+/* ════════════════════════════════════════════════════════════════════
+   THE POINTS, ONE SOURCE — THE HUB HEADER CURE (2026-12-26)
+   The founding exhibit (Phase 0 drive, 2026-12-26): for the SAME
+   citizen (caseycertqa) the Hub header showed 0 pts while the
+   Dashboard showed 25. The mechanism, read from the bytes: the two
+   surfaces did not read the same seat.
+   · THE DASHBOARD reads the spine: window.NAYA_POINTS.score(counts)
+     over countsLive() — the ledger module standing in the Dashboard
+     page of record (candidate b5a3220d36d46aee4…, served by worker
+     naya-colorflow-dash): VALUES (its line 15381) · score (15426) ·
+     birthState (15439) · countsLive (15512) · ledgerEvents reading
+     naya_action_events. Its ldScore delegates to NAYA_POINTS.score
+     and its own header comment states the law: "ONE formula — the
+     board, the hero gauge and the derivation all read
+     NAYA_POINTS.score (gate check #10 reconciles this exact math,
+     tolerance 0)."
+   · THE HUB carried a FORK: the hub-points-engine seam's harvested
+     copy (LD_VALUES + ldScore, base lines 46764–46788) — comments
+     at 5 where the spine has 3 · the 2X applied UNCONDITIONALLY
+     where the spine gates it on the birth window · clicks added at
+     1 pt outside the 2X where the spine's score has no clicks term ·
+     member never set, so the memberBonus could never land · counts
+     from only 3 of the spine's seats (no naya_action_events, no
+     lists/items/scheduled) · and the header write gated total > 0,
+     so a fork-computed 0 wrote nothing and the header stood on
+     seatPoints' no-read tile — a "0" that meant NO READ LANDED,
+     read by the drive as the citizen's value.
+   THE CURE: the header is re-seated from the spine itself. VALUES,
+   score and birthState below are harvested VERBATIM from the
+   Dashboard page of record (its lines 15381 + 15426–15441); the
+   counts are assembled over the same store seats countsLive reads
+   (smart_notes kinds · invites · smart_link_daily_stats ·
+   smart_lists · smart_list_items · scheduled_messages ·
+   naya_action_events), through this page's own REST road (the
+   engine seam's transport, harvested verbatim — this document has
+   no supabase-js client). Birth is the spine's own definition: the
+   earliest record across smart_notes / smart_links / invites,
+   cached under the spine's own key (naya_ledger_birth_v1).
+   THE RULED VALUE the surfaces must agree on (Shawn, from the
+   record, 2026-12-26): 150 standing at arrival — BIRTH 75
+   (Personal 25 + Space 25 + Business 25) · JOIN 50 · INVITE SENT
+   25 — and 175 the moment the citizen creates their first page.
+   The agreement is measured by the doors desk's journey drive
+   (arrival balance read back from the store · the same value on
+   the Hub header, the Dashboard, and the profile's Power button);
+   this seam publishes its outcome on
+   window.__hubPointsSpineReport for that drive to read.
+   HONESTY (F3 stands): a landed read seats its value — including a
+   true 0, written as a value, not the empty tile. A FAILED read
+   seats nothing and caches nothing: no fabricated number, ever.
+   The fork is NOT deleted by this seam: the Hub's internal ledger
+   boards still read their LD_VALUES copy. The header — the
+   citizen's number — reads the spine. The fork's retirement is a
+   named item for the Hub line, not silently done here.
+   NAMED GAP, BY NAME: the memberBonus input. The Dashboard takes
+   counts.member from its ldData().member on the 'all' window; the
+   Hub has no equivalent seated read yet, so this seam's counts
+   carry member: 0 — if a citizen holds the one-time membership
+   credit, the surfaces differ by exactly 40 until the Hub's
+   membership seat is wired. Named, not hidden.
+   The one assembly difference from countsLive: the spine adds its
+   local outbox counts (likes/comments/shares queued on the
+   Dashboard itself). The Hub keeps no outbox; its counts are the
+   store rows alone — the same source, with no local addition
+   standing on this surface.
+   ERROR SHAPE (measured 2026-12-26): countsLive resolves a failed
+   seat to [] and counts on. This seam does the same for the
+   DISPLAY-ONLY seats (smart_lists · smart_list_items ·
+   scheduled_messages — none of them feeds score()) and names every
+   failed seat in the report's seatsDown; scheduled_messages in
+   fact denies the anon key today (HTTP 401, measured seat by seat)
+   and stands in seatsDown until its policy opens. A failed
+   SCORE-BEARING seat (smart_notes · invites ·
+   smart_link_daily_stats · naya_action_events) stands the whole
+   read down — a partial total is a fabricated number (the fork
+   engine's own honesty rule, kept). A failed birth seat leaves
+   birth unknown — the spine's own shape when fetchBirth finds
+   nothing: no 2X, and birthState in the report says so.
+   ════════════════════════════════════════════════════════════════════ */
+(function(){
+"use strict";
+if (window.__hubPointsSpine) return;
+window.__hubPointsSpine = true;
+var SB = 'https://dahisasgpfvziswqvmvm.supabase.co';
+var ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRhaGlzYXNncGZ2emlzd3F2bXZtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc2MjM3ODgsImV4cCI6MjEwMzE5OTc4OH0.zX2r3T23sKebUMBdNg-4Noxos8JFOHaK2rRwqAVXU_s';
+function cfgKey(){ try{ var C = window.NayaLiveFeedConfig || {}; return C.key || C.anonKey || C.anon_key || ANON; }catch(e){ return ANON; } }
+function rest(path){
+  var k = cfgKey();
+  return fetch(SB + '/rest/v1/' + path, { headers: { apikey: k, Authorization: 'Bearer ' + k }, cache: 'no-store' })
+    .then(function(r){ if (!r.ok) throw new Error('points spine read HTTP ' + r.status); return r.json(); });
+}
+/* — the spine, harvested verbatim from the Dashboard page of record
+     (b5a3220d…): VALUES (line 15381), score + birthState (15426–15441).
+     birthAtSync is the spine's own, its BIRTH_KEY the spine's own;
+     the only adaptation is fetchBirth's transport (REST for the
+     supabase-js calls, same three seats, same earliest rule). — */
+var BIRTH_KEY='naya_ledger_birth_v1';
+var VALUES={posts:25,notes:35,saves:5,invites:25,joins:50,memberBonus:40,sales:100,likes:1,comments:3,shares:5,externalShares:10};
+function ls(k){ try{ return window.localStorage.getItem(k); }catch(e){ return null; } }
+function lsSet(k,v){ try{ window.localStorage.setItem(k,v); }catch(e){} }
+var birthCache=null;
+function birthAtSync(){
+  if (birthCache!==undefined && birthCache!==null) return birthCache;
+  var raw=ls(BIRTH_KEY); if (raw){ try{ birthCache=new Date(raw).getTime(); return birthCache; }catch(e){} }
+  return null;
+}
+function score(counts){
+  var c=counts||{};
+  var base=0
+    + (c.posts||0)*VALUES.posts + (c.notes||0)*VALUES.notes + (c.saves||0)*VALUES.saves
+    + ((c.invs!=null?c.invs:c.invitesSent)||0)*VALUES.invites
+    + ((c.joins!=null?c.joins:c.inviteJoins)||0)*VALUES.joins
+    + (((c.member!=null?c.member:c.memberBonus)||0)>0 ? VALUES.memberBonus : 0)
+    + (c.sales||0)*VALUES.sales + (c.likes||0)*VALUES.likes + (c.comments||0)*VALUES.comments
+    + (c.shares||0)*VALUES.shares + (c.extShares||0)*VALUES.externalShares;
+  var b=birthAtSync();
+  var active=!!(b && (Date.now()-b)<86400000);
+  return active ? base*2 : base;
+}
+function birthState(){
+  var b=birthAtSync();
+  return { birthAt: b?new Date(b).toISOString():null, active: !!(b && (Date.now()-b)<86400000) };
+}
+/* — the seated alias: the Hub's own identity seats of record (the
+     fork engine's seatedAlias, same two sources). — */
+function seatedAlias(){
+  var rep = window.__hubCureAReport;
+  if (rep && rep.seated === 'citizen' && rep.alias) return String(rep.alias).toLowerCase();
+  var a = window.__nayaIdentityAnchor;
+  if (a && (a.state === 'confirmed' || a.state === 'corrected') && a.alias) return String(a.alias).toLowerCase();
+  return '';
+}
+var doneFor = '', running = false;
+function compute(alias, attempt){
+  running = true;
+  var a = encodeURIComponent(alias);
+  var seatsDown = [];
+  /* seat(): a failed seat resolves null and is named; core seats are
+     re-checked below — a null core seat stands the read down. */
+  function seat(name, p){ return p.then(function(r){ return r; }, function(e){ seatsDown.push(name + ': ' + String((e && e.message) || e)); return null; }); }
+  Promise.all([
+    seat('smart_notes', rest('smart_notes?select=id,content,created_at&owner_alias=eq.' + a + '&limit=500')),
+    seat('invites', rest('invites?select=id,created_at&inviter_alias=eq.' + a + '&limit=200')),
+    seat('smart_link_daily_stats', rest('smart_link_daily_stats?select=clicks,joins&owner_alias=eq.' + a + '&limit=1000')),
+    seat('smart_lists', rest('smart_lists?select=id&owner_alias=eq.' + a + '&limit=200')),
+    seat('smart_list_items', rest('smart_list_items?select=id&owner_alias=eq.' + a + '&limit=500')),
+    seat('scheduled_messages', rest('scheduled_messages?select=id&owner_alias=eq.' + a + '&limit=200')),
+    seat('naya_action_events', rest('naya_action_events?select=id,event_type,source_id&owner_alias=eq.' + a + '&limit=500')),
+    seat('birth:smart_notes', rest('smart_notes?select=created_at&owner_alias=eq.' + a + '&order=created_at.asc&limit=1')),
+    seat('birth:smart_links', rest('smart_links?select=created_at&owner_alias=eq.' + a + '&order=created_at.asc&limit=1')),
+    seat('birth:invites', rest('invites?select=created_at&inviter_alias=eq.' + a + '&order=created_at.asc&limit=1'))
+  ]).then(function(rs){
+    running = false;
+    if (seatedAlias() !== alias) return; /* the citizen changed mid-read */
+    if (!rs[0] || !rs[1] || !rs[2] || !rs[6]){
+      /* a score-bearing seat failed — stand down, nothing fabricated */
+      window.__hubPointsSpineReport = { alias: alias, error: 'score-bearing seat down', seatsDown: seatsDown, at: new Date().toISOString(), source: 'NAYA_POINTS-spine' };
+      doneFor = alias;
+      return;
+    }
+    /* birth: the spine's earliest-record rule over its three seats */
+    var best = null;
+    [rs[7], rs[8], rs[9]].forEach(function(r){
+      if (r && r[0] && r[0].created_at){ var t = new Date(r[0].created_at).getTime(); if (t && (!best || t < best)) best = t; }
+    });
+    if (best){ birthCache = best; lsSet(BIRTH_KEY, new Date(best).toISOString()); }
+    /* counts in countsLive's shape */
+    var kinds = { wall:0, note:0, save:0, comment:0 };
+    (rs[0] || []).forEach(function(n){ try{ var c = JSON.parse(n.content || '{}'); if (kinds[c.k] != null) kinds[c.k]++; }catch(e){} });
+    var lev = rs[6] || [];
+    var levCount = function(t){ var n = 0; lev.forEach(function(e){ if (e.event_type === t) n++; }); return n; };
+    var counts = { posts: kinds.wall, notes: kinds.note, saves: kinds.save, invs: (rs[1] || []).length,
+      joins: (rs[2] || []).reduce(function(x, s){ return x + Number(s.joins || 0); }, 0),
+      clicks: (rs[2] || []).reduce(function(x, s){ return x + Number(s.clicks || 0); }, 0),
+      member: 0, sales: 0, likes: levCount('like'), comments: kinds.comment + levCount('comment'),
+      shares: levCount('share'), extShares: 0,
+      lists: (rs[3] || []).length, items: (rs[4] || []).length, scheduled: (rs[5] || []).length };
+    var total = score(counts);
+    window.__hubPointsSpineReport = { alias: alias, total: total, counts: counts, birth: birthState(), seatsDown: seatsDown, at: new Date().toISOString(), source: 'NAYA_POINTS-spine' };
+    /* the landed read seats its value — a true 0 included — and
+       refreshes the shared cache seatPoints reads, in its own shape */
+    try{ localStorage.setItem('naya.points.total.v1', JSON.stringify({ total: total, at: Date.now() })); }catch(e){}
+    var el = document.getElementById('pointscount');
+    if (el) el.textContent = total.toLocaleString('en-US'); /* the standing tiler tiles it */
+    doneFor = alias;
+  }).catch(function(err){
+    running = false;
+    if (attempt < 1){ setTimeout(function(){ compute(alias, attempt + 1); }, 3000); return; }
+    window.__hubPointsSpineReport = { alias: alias, error: String((err && err.message) || err), at: new Date().toISOString(), source: 'NAYA_POINTS-spine' };
+    doneFor = alias; /* stood down — nothing fabricated */
+  });
+}
+var watch = setInterval(function(){
+  var alias = seatedAlias();
+  if (!alias || running || alias === doneFor) return;
+  compute(alias, 0);
+}, 1000);
+setTimeout(function(){ clearInterval(watch); }, 600000);
+setInterval(function(){ var alias = seatedAlias(); if (alias && !running) compute(alias, 0); }, 30000);
+})();
+</script>
+<script id="hub-points-spine-guard-20261226">
+/* ════════════════════════════════════════════════════════════════════
+   THE POINTS SPINE GUARD — THE DIAGNOSIS CURE (2026-12-26)
+   The discrepancy (the captain's walk of candidate 40ae7ea7…, the
+   owner's own browser, his seated identity): the Hub header read
+   "0 pts" for shawnwise, whose store value the spine computes as 25.
+   The diagnosis (RETURN-HUB-BAR-POINTS-DIAGNOSIS.md) proved the chain
+   in bound sessions on this candidate, at the value level:
+   · seatCitizen → seatPoints seats the F3 empty tile ("0") whenever
+     no cache stands for the citizen — the tile is a NO-READ face,
+     and it stands until a landed read replaces it.
+   · The spine (hub-points-spine-20261226) is the only writer of the
+     true value; on any score-bearing read failure it stands down
+     and seats NOTHING (its honesty rule — kept, never cured away).
+   · The fork engine (personal-ldScore-harvest) writes the header
+     and the shared cache whenever its total > 0 — for shawnwise
+     its total is 20 (clicks at 1 pt, the welcome post filtered),
+     so on a landed fork read the header stands at the FORK's 20
+     against the Dashboard's spine-read 25 (drive 5, in-browser:
+     header "20", cache {"total":20}, fork report total 20).
+   THE CURE (this seam, and nothing else): the spine's landed word
+   is final for the header. Every 2 s this guard reads the spine's
+   published report; when the report holds a LANDED total for the
+   citizen seated now, and the header or the shared cache disagrees
+   with it, the guard re-seats both — with the spine seam's own two
+   write lines, verbatim (the cache in seatPoints' shape, the seat
+   in the spine's own write). A stand-down report seats nothing:
+   the guard never fabricates, never writes on an error, and never
+   touches the seat for a different citizen than the report's own.
+   Provenance (TAKE): every working line below is the spine seam's
+   own code, harvested from hub-points-spine-20261226 in this same
+   document — seatedAlias (its two sources, unchanged) · the cache
+   write · the seat write. No part is invented; no other source is
+   used. The fork is not edited and not deleted (its retirement is
+   ITEM P-3, the Hub line's) — its transient write simply no longer
+   stands against a landed spine read.
+   ════════════════════════════════════════════════════════════════════ */
+(function(){
+"use strict";
+if (window.__hubPointsSpineGuard) return;
+window.__hubPointsSpineGuard = true;
+/* — the seated alias: the spine seam's own, its two sources — */
+function seatedAlias(){
+  var rep = window.__hubCureAReport;
+  if (rep && rep.seated === 'citizen' && rep.alias) return String(rep.alias).toLowerCase();
+  var a = window.__nayaIdentityAnchor;
+  if (a && (a.state === 'confirmed' || a.state === 'corrected') && a.alias) return String(a.alias).toLowerCase();
+  return '';
+}
+setInterval(function(){
+  var rep = window.__hubPointsSpineReport;
+  if (!rep || typeof rep.total !== 'number' || !isFinite(rep.total)) return; /* no landed read — nothing seated */
+  var alias = seatedAlias();
+  if (!alias || String(rep.alias || '').toLowerCase() !== alias) return; /* a different citizen — not this seat */
+  var total = rep.total;
+  var want = total.toLocaleString('en-US');
+  var el = document.getElementById('pointscount');
+  var cache = null;
+  try{ cache = JSON.parse(localStorage.getItem('naya.points.total.v1') || 'null'); }catch(e){}
+  var cacheOk = !!(cache && cache.total === total);
+  var seatOk = !!(el && (el.textContent || '').replace(/[^0-9]/g, '') === String(total));
+  if (cacheOk && seatOk) return;
+  /* the spine seam's own two writes, verbatim */
+  try{ localStorage.setItem('naya.points.total.v1', JSON.stringify({ total: total, at: Date.now() })); }catch(e){}
+  if (el) el.textContent = want; /* the standing tiler tiles it */
+}, 2000);
 })();
 </script>
 </body>
