@@ -15547,7 +15547,8 @@ function countsLive(){
     rows('scheduled_messages','owner_alias',alias,200),
     ledgerEvents(),
     sb.rpc('naya_points_balance_by_alias', { p_alias: alias }).then(function(r){ return (r && !r.error && r.data!=null) ? Number(r.data)||0 : null; }, function(){ return null; }),
-    sb.rpc('citizen_tier', { p_alias: alias }).then(function(r){ return (r && !r.error && typeof r.data==='string') ? r.data : null; }, function(){ return null; })
+    sb.rpc('citizen_tier', { p_alias: alias }).then(function(r){ return (r && !r.error && typeof r.data==='string') ? r.data : null; }, function(){ return null; }),
+    sb.rpc('naya_points_activity_paid_by_alias', { p_alias: alias }).then(function(r){ return (r && !r.error && r.data!=null) ? Number(r.data)||0 : null; }, function(){ return null; })
   ]).then(function(rs){
     var notes=rs[0], invs=rs[1], stats=rs[2], lists=rs[3], items=rs[4], sched=rs[5], lev=rs[6];
     var kinds={ wall:0, note:0, save:0, comment:0 };
@@ -15570,7 +15571,16 @@ function countsLive(){
        silent 0 presented as the whole. member: a tier above free
        standing in citizen_tiers is a standing held — the +40 fires
        in score() from this seat, the P-2 ruling's wire. */
-    out.base=(rs[7]==null ? 0 : rs[7]); if (rs[7]==null) out.baseDown=true;
+    /* LEDGER WRITE SEAM 2026-12-27 (the points line): the ledger's
+       balance now carries the citizen's PAID activity — the write
+       lands with the act (the store's payment triggers on the act
+       seats) — so the base seat is the ARRIVAL base: the balance
+       minus the activity already paid into the ledger (rs[9]). A
+       paid act is counted once: in the ledger, and in this page's
+       counted activity, never twice. A failed paid read flags
+       baseDown — the standing honesty shape, never a silent
+       double-count presented as the whole. */
+    out.base=(rs[7]==null ? 0 : rs[7]) - (rs[9]==null ? 0 : (Number(rs[9])||0)); if (rs[7]==null || rs[9]==null) out.baseDown=true;
     out.member=(rs[8] && rs[8]!=='free') ? 1 : 0;
     out.pending=outbox().length;
     out._times={ posts:notes.filter(function(n){ try{return JSON.parse(n.content||'{}').k==='wall';}catch(e){return false;} }).map(function(n){return n.created_at;}), invs:invs.map(function(r){return r.created_at;}), lists:lists.map(function(r){return r.created_at;}) };
