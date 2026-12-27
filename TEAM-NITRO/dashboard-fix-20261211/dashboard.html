@@ -17208,7 +17208,47 @@ init();
        total is never fabricated. tierP resolves the tier string. */
     var baseP=sb.rpc('naya_points_balance_by_alias', { p_alias: PAGE_ALIAS }).then(function(r){ return (r && !r.error && r.data!=null) ? { v: Number(r.data)||0 } : { err: (r && r.error && r.error.message) || 'balance read empty' }; }, function(e){ return { err: String((e&&e.message)||e) }; });
     var tierP=sb.rpc('citizen_tier', { p_alias: PAGE_ALIAS }).then(function(r){ return (r && !r.error && typeof r.data==='string') ? r.data : 'free'; }, function(){ return 'free'; });
-    Promise.all([wallP, thrP, invP, linkP, statsP, dimsP, baseP, tierP]).then(function(out){
+    /* SPINE CURE 2026-12-27 (§6.1): the counting road's seats, read in
+       the loader's own assembly — countsLive is the one computation
+       the Ledger publishes; the spine settles from it (osBuildSpine
+       reads d.counts), so the counting road, the spine, the drill and
+       the card are one number. A counting road that does not stand
+       resolves null and the spine keeps its standing fallback. */
+    var countsP=(window.NAYA_LEDGER && window.NAYA_LEDGER.countsLive) ? window.NAYA_LEDGER.countsLive() : Promise.resolve(null);
+    var spineFull=false;
+    /* SPINE CURE 2026-12-27 (§6.2, POWER — the Front of the House):
+       THE FACE STANDS AT LOAD. The spine settles from its own seats
+       the moment THEY land — the note rows, the invites, the link
+       stats, the base, the tier and the counting road — in the
+       loader's first pass. It no longer waits on the board's full
+       assembly (the thread read, the dimension stats, the dependent
+       message chain, the board renders) while the gauge stands
+       withheld. The full build below re-settles the same spine with
+       the board's complete seats (messages, people, the board's own
+       link aggregation) in the same pass; a base read that failed
+       stands nothing here — the full build's stale shape governs. */
+    Promise.all([wallP, invP, statsP, baseP, tierP, countsP]).then(function(sp){
+      try{
+        if (spineFull) return;
+        var b0=sp[3];
+        if (!b0 || b0.err) return;
+        var nRows=sp[0].map(function(r){ return {id:r.id, j:parseRow(r), at:r.created_at}; });
+        var d0={
+          postTimes:nRows.filter(function(x){ return x.j.k==='wall'; }).map(function(x){ return x.at; }),
+          noteTimes:nRows.filter(function(x){ return x.j.k==='note'; }).map(function(x){ return x.at; }),
+          saveTimes:nRows.filter(function(x){ return x.j.k==='save'; }).map(function(x){ return x.at; }),
+          invTimes:sp[1].map(function(r){ return r.created_at; }),
+          invRows:sp[1],
+          msgTimes:[],
+          peopleAround:[],
+          basePts:b0.v, memberTier:sp[4], counts:sp[5]
+        };
+        window._osSpine=osBuildSpine(d0);
+        try{ osRenderSpine(); }catch(e){}
+        try{ var _sp0=window._osSpine; if (_sp0 && typeof _sp0.score==='number' && isFinite(_sp0.score)) { localStorage.setItem('naya_dash_spine_v1', JSON.stringify({ rec: PAGE_ALIAS, score: _sp0.score, clicks: _sp0.clicks||0, joins: _sp0.joins||0, deltas: _sp0.deltas||{}, updatedAt: _sp0.updatedAt||null, savedAt: Date.now() })); } }catch(e){}
+      }catch(e){}
+    });
+    Promise.all([wallP, thrP, invP, linkP, statsP, dimsP, baseP, tierP, countsP]).then(function(out){
       /* the loader KEEPS the note rows now (step 4): one fetch of this
          app's smart_notes carries wall posts (the Posts series), notes
          (the Notes series) and save records (the best-content rule) —
@@ -17310,11 +17350,13 @@ init();
            and no total is published: a base-less number would read as
            the citizen's whole balance, and it is not. */
         if (out[6] && out[6].err){
+          spineFull=true;
           window._osSpine={ score: null, clicks: 0, joins: 0, updatedAt: Date.now(), stale: true, error: 'Points balance read failed: '+out[6].err };
           try{ var _ldf2=document.getElementById('os-ld-loading'); if (_ldf2) _ldf2.remove(); }catch(e){}
           return;
         }
-        d.basePts=out[6].v; d.memberTier=out[7];
+        d.basePts=out[6].v; d.memberTier=out[7]; d.counts=out[8];
+        spineFull=true;
         window._osSpine=osBuildSpine(d);
         /* FIX-1 2026-11-24: persist the settled spine for the next load's hero. */
         try{ var _sp = window._osSpine; if (_sp && typeof _sp.score === 'number' && isFinite(_sp.score)) { localStorage.setItem('naya_dash_spine_v1', JSON.stringify({ rec: PAGE_ALIAS, score: _sp.score, clicks: _sp.clicks || 0, joins: _sp.joins || 0, deltas: _sp.deltas || {}, updatedAt: _sp.updatedAt || null, savedAt: Date.now() })); } }catch(e){}
@@ -24887,7 +24929,25 @@ function osBuildSpine(d){
   s.invitesSent=s.invs;
   s.inviteJoins=s.joins;
   s.sales=0; /* LEDGER MECHANICS 2026-11-21: likes/comments/shares now read the Ledger + outbox (NAYA_LEDGER.countFor) instead of hardcoded 0. A count the Ledger cannot yet return is its outbox queue, labelled pending — never invented. Sales stay 0 (no sales ledger yet); external shares stay 0 (no source yet). */
-  s.likes=(window.NAYA_LEDGER?window.NAYA_LEDGER.countFor('like'):0); s.comments=(window.NAYA_LEDGER?window.NAYA_LEDGER.countFor('comment'):0); s.shares=(window.NAYA_LEDGER?window.NAYA_LEDGER.countFor('share'):0); s.extShares=0;
+  /* SPINE CURE 2026-12-27 (§6.1, the points line): ONE computation —
+     when loadDashboard read the counting road (d.counts, the Ledger's
+     countsLive seats), the spine's activity seats ARE those seats:
+     the same posts/notes/saves/invites the road counted, the same
+     likes/comments/shares it published (its smart_notes comment seat
+     included — a seat countFor never had), the same joins sum. The
+     displayed number is then the counting road's number by
+     construction, on the first settle, not after a refresh cycle.
+     countFor (the ledger cache + the outbox) remains only as the
+     fallback for a build where the counting road did not stand. */
+  if (d.counts){
+    s.posts=d.counts.posts||0; s.notes=d.counts.notes||0; s.saves=d.counts.saves||0;
+    s.invs=d.counts.invs||0; s.invitesSent=s.invs;
+    if (d.counts.joins!=null) s.inviteJoins=d.counts.joins;
+    s.likes=d.counts.likes||0; s.comments=d.counts.comments||0;
+    s.shares=d.counts.shares||0; s.extShares=d.counts.extShares||0;
+  } else {
+    s.likes=(window.NAYA_LEDGER?window.NAYA_LEDGER.countFor('like'):0); s.comments=(window.NAYA_LEDGER?window.NAYA_LEDGER.countFor('comment'):0); s.shares=(window.NAYA_LEDGER?window.NAYA_LEDGER.countFor('share'):0); s.extShares=0;
+  }
   /* SURFACES SEAT 2026-12-27 (Acts 1+2): the arrival base + the
        membership standing. s.base is the citizen's standing balance in
        the ledger (naya_points_balance_by_alias — birth, join and
