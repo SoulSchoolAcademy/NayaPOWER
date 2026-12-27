@@ -5778,24 +5778,10 @@ body:not(.curea-owner) #avedit{display:none!important}
         return s.access_token; })
       .catch(function(){ return ''; });
   }
-  function mintTravel(a){
-    /* THE ONE-MINT TRAVEL (the chassis hand-back, 2026-12-27 — the
-       captain's ruling on the chassis read's S3: the one-mint shape
-       holds for every arrival class). When the family's session
-       provider stands in this document, the anchor's mint travels it:
-       window.NayaVaultSession() is the one shared INFLIGHT every
-       chassis mint rides, so this load-time mint and a provider
-       caller's ask can never race two mints at the seat. The provider
-       reads the same stored alias this device already holds; `a` is
-       that alias, kept for the fallback. Where no provider stands,
-       the anchor's own mintOnce is the road, exactly as before. */
-    if(typeof window.NayaVaultSession==='function') return window.NayaVaultSession();
-    return mintOnce(a);
-  }
   function mintLocal(a){
-    return mintTravel(a).then(function(t){
+    return mintOnce(a).then(function(t){
       if(t) return t;
-      return new Promise(function(res){ setTimeout(res,1500); }).then(function(){ return mintTravel(a); });
+      return new Promise(function(res){ setTimeout(res,1500); }).then(function(){ return mintOnce(a); });
     });
   }
   function recordFor(a){
