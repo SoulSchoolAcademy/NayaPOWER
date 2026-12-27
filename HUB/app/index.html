@@ -30651,6 +30651,12 @@ function openPost(){
           var payload = { blocks:p.blocks || [], title:p.title || '', to:p.to || '', image:p.image || '', video:p.video || '',
             embed:p.embed || '', short:p.short || 0, audio:p.audio || '', button:p.button || null,
             keywords:p.keywords || [], mentions:p.mentions || [], series:p.series || null };
+          /* P0 PAUSE (2026-12-26): a 'tab:' destination's promotion is the
+             picker path's deferred half — it published to the collective
+             feed first, then filed. Paused with the picker's confirm act:
+             the scheduled row stands in the Vault, unpromoted and undeleted,
+             until the cure. Non-tab destinations promote as chosen. */
+          if(p.dest && p.dest.indexOf('tab:') === 0) return;
           return publishRow(p.dest && p.dest.indexOf('tab:') === 0 ? 'collective' : (p.dest || 'collective'), payload).then(function(res){ if(p.dest && p.dest.indexOf('tab:') === 0 && res && res.row) return filePostUnderTabs(res.row.ib_id, [p.dest.slice(4)]); }).then(function(){
             var tomb = { v:1, kind:'scheduled-post-done', doneFor:item.id };
             var trow = { ib_id:'IB-VAULT-' + a + '-SCHEDDONE-' + Date.now().toString(36),
@@ -30886,6 +30892,14 @@ function openPost(){
   }
   function popConfirm(wrap){
     var st = wrap.querySelector('.hcb-popstatus');
+    /* P0 PAUSE (2026-12-26 — the picker-audience verdict, RETURN-HUB-P0-PICKER-AUDIENCE):
+       the picker's confirm act is paused. Its only road published every post
+       to the collective Wisdom Feed FIRST and filed it under the picked tabs
+       SECOND — a tab is organization, never an audience. Until the cure seats
+       a real audience choice, this act writes nothing and says so honestly.
+       The draft stands untouched; the pop stays open. */
+    st.textContent = 'Posting from here is paused — this picker sent every post to the Wisdom Feed first, whatever tab you picked, and filed it under your tab after. Your words stay in your draft. Nothing was posted.';
+    return;
     var checked = [];
     wrap.querySelectorAll('[data-hcb-dest]:checked').forEach(function(c){ checked.push(c.getAttribute('data-hcb-dest')); });
     if(!checked.length){ st.textContent = 'Choose where it goes first.'; return; }
