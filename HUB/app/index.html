@@ -28348,6 +28348,27 @@ try{
          The hub-t1-settled unit then orders it beneath the stamp, and
          drops it when a .hc-sub stands (the composition's own
          subheadline governs; no duplicate hook). */
+      /* AUTHOR-WASH CURE (2026-12-26 — the author-name wash, RETURN-HUB-
+         AUTHOR-WASH): Finding 2 seats .ib-author in titleWrap inside
+         .ib-blocktop — the header this rework deletes. The rescue list
+         above (sources · stamp · subtitle) predates Finding 2, so the
+         author's name was discarded with the blocktop at the first
+         settled pass: the name stood on fresh arrival and washed off
+         at the settle, while the note in the feed's data carried it
+         the whole time. Rescue the board's own author element, moved
+         never rebuilt, in the subtitle rescue's own shape: into the
+         settled header (.hc-head, directly under the title link — the
+         name's settled seat, above the stamp) when the header stands,
+         or directly above the nutshell beside the rescued subtitle
+         when it has not formed yet. */
+      var t1Auth = top.querySelector('.ib-author');
+      if (t1Auth){
+        var t1Head = board.querySelector('.hc-head');
+        var t1Link = t1Head ? t1Head.querySelector('.ib-title-link') : null;
+        if (t1Link && t1Link.parentNode === t1Head) t1Head.insertBefore(t1Auth, t1Link.nextSibling);
+        else if (t1Head) t1Head.appendChild(t1Auth);
+        else if (nut.parentNode) nut.parentNode.insertBefore(t1Auth, nut);
+      }
       var t1Sub = top.querySelector('.ib-subtitle');
       if (t1Sub){
         var t1Back = board.querySelector('.hc-back');
