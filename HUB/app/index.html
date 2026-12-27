@@ -47256,178 +47256,7 @@ header.top .powercast-topbtn:active{
   } catch (e) {}
 })();
 </script>
-<script id="hub-points-engine-20261223-js">
-/* ═══ BC-8 — THE POINTS ENGINE'S HUB SEAT (2026-12-23) ═══
-   The root (Full Hub Audit, Finding 3): NO writer of the cache
-   'naya.points.total.v1' existed anywhere in the Hub. The Hub's
-   readers — the first-paint script at the points seat and Cure A's
-   seatPoints() — read only the cache PERSONAL writes on an earlier
-   visit, so a citizen whose road arrives at the Hub first never got
-   a number: the empty tile stood forever.
-   This seam is that writer, and it is a HARVEST, not a second
-   computation: the value table, the formula (ldScore), the row
-   parse and the verification filter below are Personal's own,
-   byte-for-byte from personal-live.html f4a1ff7b… (LD_VALUES
-   L34812–34814 · ldScore L34833–34856 · parseRow L23663 ·
-   upIsVerificationPost L24072–24094), and the reads are Personal's
-   loader's own (loadDashboard/osNotesRows: smart_notes
-   id,content,created_at where owner_alias = the citizen, newest
-   first, limit 500 · invites where inviter_alias = the citizen,
-   limit 200 · smart_link_daily_stats where owner_alias = the
-   citizen, limit 1000, summed whole — the pulse bridge's own
-   summation, L19668–19676). The counts assembly mirrors
-   ldWindowCounts(PD,'all') over ldData()'s shape (member: 0, as
-   ldData hardcodes it). One number of record: the total this seam
-   writes is the total Personal writes, from the same store, by the
-   same formula — never a fork.
-   FRESHNESS: computed AT ARRIVAL — once the identity anchor's
-   outcome seats the citizen (the standing __hubCureAReport), the
-   engine reads the store fresh, rewrites the cache and re-seats
-   the number through seatPoints' own write (the standing tiler
-   tiles it). A store change is reflected on the citizen's next
-   Hub arrival — the same road Personal's own number travels.
-   HONESTY: Personal's writer gates on total > 0; so does this
-   seam (a computed 0 writes nothing — the audit candidate's true-0
-   tile stands). On a FAILED read the seam stands down and writes
-   nothing: the one place it deliberately does not mirror Personal
-   (whose osNotesRows resolves [] on error) — a partial count
-   cached as a total would be a fabricated number, and F3's law
-   forbids it. The engine publishes its outcome on
-   window.__hubPointsEngineReport, the family's report idiom. */
-(function(){
-"use strict";
-if (window.__hubPointsEngine) return;
-window.__hubPointsEngine = true;
-var SB = 'https://dahisasgpfvziswqvmvm.supabase.co';
-var ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRhaGlzYXNncGZ2emlzd3F2bXZtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc2MjM3ODgsImV4cCI6MjEwMzE5OTc4OH0.zX2r3T23sKebUMBdNg-4Noxos8JFOHaK2rRwqAVXU_s';
-function cfgKey(){ try{ var C = window.NayaLiveFeedConfig || {}; return C.key || C.anonKey || C.anon_key || ANON; }catch(e){ return ANON; } }
-function rest(path){
-  var k = cfgKey();
-  return fetch(SB + '/rest/v1/' + path, { headers: { apikey: k, Authorization: 'Bearer ' + k }, cache: 'no-store' })
-    .then(function(r){ if (!r.ok) throw new Error('points read HTTP ' + r.status); return r.json(); });
-}
-/* — the value table, Personal's own (harvested verbatim) — */
-var LD_VALUES = { birth:75, posts:25, notes:35, saves:5, invites:25, joins:50,
-  memberBonus:40, sales:100, likes:1, comments:5, shares:5, externalShares:10,
-  connections:10, spaceJoins:15, matches:20, blocks:15, lessons:20, negatives:1 };
-/* — the formula, Personal's own (harvested verbatim) — */
-function ldScore(counts){
-  /* CANON (P2) — ONE score, ONE source: the live spine's formula
-     (osBuildSpine, same file, same value table). Birth is NOT a flat 75 —
-     it is Shawn's locked 2026-11-01 one-time 2X multiplier on everything
-     earned (his example: (4 creating x25 + join 50) = 150 x 2 = 300).
-     Score = 2x the value table over displayed counts. Unwired counts are 0
-     with honest labels; the formula never invents. Windowed counts give
-     the windowed score by the same rule. */
-  var v = LD_VALUES, c = counts || {};
-  return 2 * (
-      (c.posts||0)*v.posts + (c.notes||0)*v.notes + (c.saves||0)*v.saves
-    + (c.invs||0)*v.invites + (c.joins||0)*v.joins
-    + ((c.member||0) > 0 ? v.memberBonus : 0)
-    + (c.sales||0)*v.sales + (c.likes||0)*v.likes + (c.comments||0)*v.comments
-    + (c.shares||0)*v.shares + (c.extShares||0)*v.externalShares)
-    /* ICONS-PLUS-FIX 2026-11-14 (item 1): + clicks at 1 pt each, OUTSIDE
-       the 2X — clicks stand in for sales in the Sales slot (PASS-1 view
-       rule) and the % view already counts them in the breakdown total;
-       they are not in the value table, so the 2X does not apply to them.
-       Without this the gauge/spine (ldScore) and the breakdown orbs
-       (clicks in) could never agree: pill 75 vs gauge 150 vs breakdown
-       5,250 on the same live data. */
-    + (c.clicks||0);
-}
-/* — the row parse + the verification filter, Personal's own (harvested verbatim) — */
-function parseRow(r){ try { var j=JSON.parse(r.content); if(j && j.k) return j; } catch(e){} return {k:'wall', a:'', b:r.content}; }
-function upIsVerificationPost(j){
-  var b=(j && j.b) || '';
-  var raw=(j && j.raw) || '';
-  var txt=b+'\n'+raw;
-  if(txt.indexOf('[[fm-auto]]')>=0) return true;
-  if(txt.indexOf('CHI-VERIFY-WALL')>=0) return true;
-  /* R5 (item 3): the round-test insert and the DV-SPC verification
-     wall post are the same family — machine rows, never citizen
-     notes. Render-only filter, rows are never deleted. */
-  if(txt.indexOf('STORY-ROUND-TEST')>=0) return true;
-  if(txt.indexOf('naya_notes insert')>=0) return true;
-  if(txt.indexOf('Verification wall post')>=0) return true;
-  if(/CHI-[A-Z]+-WALL-\d{8}-\d{4}/.test(txt)) return true;
-  if(txt.indexOf('PostgREST proof post')>=0) return true;
-  /* FIX-8b: the Oct 21 row's actual wording is "Proof post from the
-     flagship verification run" — it never contained the old phrase
-     above, so it rendered. The Oct 31 row is the pasted Smart Score
-     ladder; its marker is the full pasted signature, not a bare
-     mention of the ladder. */
-  if(txt.indexOf('Proof post from the flagship verification run')>=0) return true;
-  if(txt.indexOf('The Smart Score ladder: Emerging 0, Stirring 1000')>=0) return true;
-  return false;
-}
-/* — the counts assembly: loadDashboard's split of the note rows
-   (wall minus verification posts minus future-scheduled, notes,
-   saves), the invites count, and the pulse bridge's whole-sum of
-   the daily link stats — assembled in ldWindowCounts('all')'s own
-   shape over ldData()'s fields. — */
-function countsFrom(noteRows, invRows, statRows){
-  var counts = { notes: 0, posts: 0, msgs: 0, invs: 0, clicks: 0, joins: 0, saves: 0, member: 0 };
-  var now = Date.now();
-  (noteRows || []).forEach(function(r){
-    var j = parseRow(r);
-    if (j.k === 'wall'){
-      if (upIsVerificationPost(j)) return;
-      if (j.schedFor && Date.parse(j.schedFor) > now) return;
-      if (j.scheduled && j.scheduled.ts && j.scheduled.ts > now) return;
-      counts.posts++;
-    } else if (j.k === 'note'){ counts.notes++; }
-    else if (j.k === 'save'){ counts.saves++; }
-  });
-  counts.invs = (invRows || []).length;
-  (statRows || []).forEach(function(s){
-    counts.clicks += Number(s.clicks || 0);
-    counts.joins += Number(s.joins || 0);
-  });
-  return counts;
-}
-function seatedAlias(){
-  var rep = window.__hubCureAReport;
-  if (rep && rep.seated === 'citizen' && rep.alias) return String(rep.alias).toLowerCase();
-  var a = window.__nayaIdentityAnchor;
-  if (a && (a.state === 'confirmed' || a.state === 'corrected') && a.alias) return String(a.alias).toLowerCase();
-  return '';
-}
-var doneFor = '', running = false;
-function compute(alias, attempt){
-  running = true;
-  var a = encodeURIComponent(alias);
-  Promise.all([
-    rest('smart_notes?select=id,content,created_at&owner_alias=eq.' + a + '&order=created_at.desc&limit=500'),
-    rest('invites?select=invitee_name,status,dry_run,created_at&inviter_alias=eq.' + a + '&order=created_at.desc&limit=200'),
-    rest('smart_link_daily_stats?select=link_id,day,clicks,joins&owner_alias=eq.' + a + '&limit=1000')
-  ]).then(function(out){
-    running = false;
-    if (seatedAlias() !== alias) return; /* the citizen changed mid-read — the new sign-in governs */
-    var counts = countsFrom(out[0], out[1], out[2]);
-    var total = ldScore(counts);
-    window.__hubPointsEngineReport = { alias: alias, total: total, counts: counts, at: new Date().toISOString(), source: 'personal-ldScore-harvest' };
-    if (typeof total === 'number' && isFinite(total) && total > 0){
-      /* Personal's writer's own shape and gate (personal-live L35630) */
-      try{ localStorage.setItem('naya.points.total.v1', JSON.stringify({ total: total, at: Date.now() })); }catch(e){}
-      var el = document.getElementById('pointscount');
-      if (el) el.textContent = total.toLocaleString('en-US'); /* seatPoints' own write — the standing tiler tiles it */
-    }
-    doneFor = alias;
-  }).catch(function(err){
-    running = false;
-    if (attempt < 1){ setTimeout(function(){ compute(alias, attempt + 1); }, 3000); return; }
-    window.__hubPointsEngineReport = { alias: alias, error: String((err && err.message) || err), at: new Date().toISOString() };
-    doneFor = alias; /* stood down for this citizen — nothing fabricated */
-  });
-}
-var watch = setInterval(function(){
-  var alias = seatedAlias();
-  if (!alias || running || alias === doneFor) return;
-  compute(alias, 0);
-}, 1000);
-setTimeout(function(){ clearInterval(watch); }, 600000);
-})();
-</script>
+
 <script id="vf-form-20261222">
 /* ════════════════════════════════════════════════════════════════════
    THE VIDEO FEED FORM — Shawn's design, 2026-12-22 ~18:31 MST.
@@ -49803,6 +49632,22 @@ setInterval(wire, 2500);
    carry member: 0 — if a citizen holds the one-time membership
    credit, the surfaces differ by exactly 40 until the Hub's
    membership seat is wired. Named, not hidden.
+   THE SURFACES SEAT (2026-12-27) — THE TWO NAMED INPUTS LAND:
+   The memberBonus gap named above is CLOSED on this surface:
+   counts.member is read from the store's citizen_tier(alias) (the
+   P-2 ruling's wire — a tier above free standing in citizen_tiers
+   is a standing held; the +40 fires in score()'s standing member
+   term), and counts.base carries the ARRIVAL BASE —
+   naya_points_balance_by_alias(alias), the assembled parts
+   standing in the ledger (birth · join · first page). Both reads
+   are score-bearing seats: either failing stands the whole read
+   down. score() adds the base OUTSIDE the activity sum and OUTSIDE
+   the birth 2X (the Dashboard's term, mirrored): displayed = base
+   + activity, and the report publishes base and activity as
+   separate fields beside the total. THE FORK IS RETIRED (Act 3):
+   the Dec-23 engine block (hub-points-engine-20261223-js) is
+   deleted whole from these bytes — this spine and the guard below
+   are the header's only road.
    The one assembly difference from countsLive: the spine adds its
    local outbox counts (likes/comments/shares queued on the
    Dashboard itself). The Hub keeps no outbox; its counts are the
@@ -49834,6 +49679,14 @@ function rest(path){
   return fetch(SB + '/rest/v1/' + path, { headers: { apikey: k, Authorization: 'Bearer ' + k }, cache: 'no-store' })
     .then(function(r){ if (!r.ok) throw new Error('points spine read HTTP ' + r.status); return r.json(); });
 }
+/* SURFACES SEAT 2026-12-27: restRpc — the same read in the POST shape
+   the store's functions answer to (rpc reads are POSTs; the seam's
+   rest() above is the GET twin for tables). */
+function restRpc(fn, body){
+  var k = cfgKey();
+  return fetch(SB + '/rest/v1/rpc/' + fn, { method: 'POST', headers: { apikey: k, Authorization: 'Bearer ' + k, 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}), cache: 'no-store' })
+    .then(function(r){ if (!r.ok) throw new Error('points spine rpc HTTP ' + r.status); return r.json(); });
+}
 /* — the spine, harvested verbatim from the Dashboard page of record
      (b5a3220d…): VALUES (line 15381), score + birthState (15426–15441).
      birthAtSync is the spine's own, its BIRTH_KEY the spine's own;
@@ -49860,7 +49713,12 @@ function score(counts){
     + (c.shares||0)*VALUES.shares + (c.extShares||0)*VALUES.externalShares;
   var b=birthAtSync();
   var active=!!(b && (Date.now()-b)<86400000);
-  return active ? base*2 : base;
+  /* SURFACES SEAT 2026-12-27 (Act 1): the arrival base rides the same
+     term as the Dashboard's score — (c.base||0) added OUTSIDE the
+     activity sum and OUTSIDE the birth 2X; a standing balance is
+     never doubled. Named here as the seam's own header names its
+     adaptations: this term is the surfaces seat's, mirrored. */
+  return (c.base||0) + (active ? base*2 : base);
 }
 function birthState(){
   var b=birthAtSync();
@@ -49893,11 +49751,18 @@ function compute(alias, attempt){
     seat('naya_action_events', rest('naya_action_events?select=id,event_type,source_id&owner_alias=eq.' + a + '&limit=500')),
     seat('birth:smart_notes', rest('smart_notes?select=created_at&owner_alias=eq.' + a + '&order=created_at.asc&limit=1')),
     seat('birth:smart_links', rest('smart_links?select=created_at&owner_alias=eq.' + a + '&order=created_at.asc&limit=1')),
-    seat('birth:invites', rest('invites?select=created_at&inviter_alias=eq.' + a + '&order=created_at.asc&limit=1'))
+    seat('birth:invites', rest('invites?select=created_at&inviter_alias=eq.' + a + '&order=created_at.asc&limit=1')),
+    /* SURFACES SEAT 2026-12-27 (Acts 1+2): the arrival base + the
+       membership standing, through the store's own functions — the
+       same two reads the Dashboard makes. Score-bearing: either
+       failing stands the whole read down; the base is never guessed
+       and the member seat never invented. */
+    seat('points_balance', restRpc('naya_points_balance_by_alias', { p_alias: alias })),
+    seat('citizen_tier', restRpc('citizen_tier', { p_alias: alias }))
   ]).then(function(rs){
     running = false;
     if (seatedAlias() !== alias) return; /* the citizen changed mid-read */
-    if (!rs[0] || !rs[1] || !rs[2] || !rs[6]){
+    if (!rs[0] || !rs[1] || !rs[2] || !rs[6] || rs[10] == null || rs[11] == null){
       /* a score-bearing seat failed — stand down, nothing fabricated */
       window.__hubPointsSpineReport = { alias: alias, error: 'score-bearing seat down', seatsDown: seatsDown, at: new Date().toISOString(), source: 'NAYA_POINTS-spine' };
       doneFor = alias;
@@ -49917,11 +49782,11 @@ function compute(alias, attempt){
     var counts = { posts: kinds.wall, notes: kinds.note, saves: kinds.save, invs: (rs[1] || []).length,
       joins: (rs[2] || []).reduce(function(x, s){ return x + Number(s.joins || 0); }, 0),
       clicks: (rs[2] || []).reduce(function(x, s){ return x + Number(s.clicks || 0); }, 0),
-      member: 0, sales: 0, likes: levCount('like'), comments: kinds.comment + levCount('comment'),
+      member: (rs[11] && rs[11] !== 'free') ? 1 : 0, sales: 0, base: Number(rs[10]) || 0, likes: levCount('like'), comments: kinds.comment + levCount('comment'),
       shares: levCount('share'), extShares: 0,
       lists: (rs[3] || []).length, items: (rs[4] || []).length, scheduled: (rs[5] || []).length };
     var total = score(counts);
-    window.__hubPointsSpineReport = { alias: alias, total: total, counts: counts, birth: birthState(), seatsDown: seatsDown, at: new Date().toISOString(), source: 'NAYA_POINTS-spine' };
+    window.__hubPointsSpineReport = { alias: alias, total: total, base: counts.base, activity: total - counts.base, counts: counts, birth: birthState(), seatsDown: seatsDown, at: new Date().toISOString(), source: 'NAYA_POINTS-spine' };
     /* the landed read seats its value — a true 0 included — and
        refreshes the shared cache seatPoints reads, in its own shape */
     try{ localStorage.setItem('naya.points.total.v1', JSON.stringify({ total: total, at: Date.now() })); }catch(e){}
