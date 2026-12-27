@@ -2606,6 +2606,7 @@ body.msg-open{overflow:hidden;}
 .ib-stamp-date { color: #07925f; text-shadow: 0 0 14px rgba(7,146,95,.45); } /* SNB-FIX1E item 2: the board date line is GREEN like before (common-language report §1 image 16: date green, time gold) — it was white; the time stays gold #d4a017. */
 .ib-stamp-time { color: #d4a017; text-shadow: 0 0 14px rgba(212,160,23,.45); }
 .ib-stamp-rel { color: #ffffff; text-shadow: 0 0 10px rgba(255,255,255,.28); }
+.ib-author { font-size: 13px; letter-spacing: .03em; color: #ffffff; text-shadow: 0 0 10px rgba(255,255,255,.28); }
 @media (prefers-reduced-motion: reduce) {
   .ib-stamp .live-dot { animation: none; }
 }
@@ -8324,7 +8325,7 @@ function hubRowToNote(r){
       topics: (function(){ var t = []; if (r.topic) t.push(r.topic); try { var mn = JSON.parse(r.machine_note || ''); if (mn && Array.isArray(mn.topics)) mn.topics.forEach(function(x){ if (typeof x === 'string' && x && t.indexOf(x) === -1) t.push(x); }); } catch (e) {} if (t.indexOf('Smart Notes') === -1) t.push('Smart Notes'); return t; })(), topic: r.topic || 'Smart Notes', category: 'Smart Note',
       tone: 'purple' /* r65 item 6: tone by KIND — Smart Note is purple; the id hash is retired */, icon: 'note', kind: mnKind === 'post' ? 'smart-post' : 'smart-note', personal: false,
       machine: r.machine_note || '', points: (typeof r.points === 'number' && isFinite(r.points)) ? r.points : undefined, images: postMedia.images, imageLayout: postMedia.imageLayout, video: postMedia.video, embed: postMedia.embed, short: postMedia.short,
-      github_path: r.github_path || '', layers: layers
+      author: r.author || '', authorName: r.author_name || '', github_path: r.github_path || '', layers: layers
     };
   }
   /* FOLLOW-UP 13 (item 1): the solo-note fetch. The solo route used to read only
@@ -12905,6 +12906,15 @@ document.addEventListener('click', function(e){
      moved, not remade. */
   var PC_GEM_NUM_17={A:1,B:2,C:3,D:4,E:5,F:6,G:7,H:6,I:5,J:4,K:3,L:2,M:1,N:1,O:2,P:3,Q:4,R:5,S:6,T:7,U:6,V:5,W:4,X:3,Y:2,Z:1};
   var PC_GEM_COL_17={1:'#c62828',2:'#c2410c',3:'#d4a017',4:'#07925f',5:'#0e7490',6:'#3f51b5',7:'#8e24aa'};
+  /* hub-feed-finding10-20261226: THE WINNER'S two initializers stood
+     AFTER this return, down at the stamp seat — declarations hoist past
+     a return, initializers do not, so WF_HOUR_COLORS stood undefined and
+     every stamped board threw at wfClockTiles (Finding 10) while
+     window.__nayaWinnerFace never published. They live here now, before
+     the return, beside the FOLLOW-UP 18 maps cured of the same trap.
+     Same literals, same names — moved, not remade. */
+  var WF_HOUR_COLORS = { 1: "#c62828", 2: "#c2410c", 3: "#d4a017", 4: "#07925f", 5: "#0e7490", 6: "#3f51b5", 7: "#8e24aa", 8: "#6d28d9", 9: "#a21caf", 10: "#c62828", 11: "#c62828", 12: "#c62828" };
+  window.__nayaWinnerFace = nayaWinnerFace;
   ensureGlobalKeys();
   return shell;
 
@@ -14139,7 +14149,6 @@ window.NayaJewels = (() => {
      palette, the digit law's set). The Calendar's world-clock zone menu
      is the Calendar room's own furniture and does not ride: the
      instrument's FACE is what travels. ——— */
-  var WF_HOUR_COLORS = { 1: "#c62828", 2: "#c2410c", 3: "#d4a017", 4: "#07925f", 5: "#0e7490", 6: "#3f51b5", 7: "#8e24aa", 8: "#6d28d9", 9: "#a21caf", 10: "#c62828", 11: "#c62828", 12: "#c62828" };
   function wfMiniTileHTML(ch) {
     if (ch === ' ' || ch === ',') return '<span class="wf-gap"></span>';
     if (ch === '$') return '<span class="wf-tile dollar"><span class="wf-cap"></span><span class="wf-rd">$</span></span>';
@@ -14176,7 +14185,6 @@ window.NayaJewels = (() => {
   function nayaWinnerFace(d) {
     return '<span class="wf-date">' + nayaWinnerDate(d) + '</span><span class="wf-sep"> · </span><span class="wf-time">' + wfClockTiles(d) + '</span>';
   }
-  window.__nayaWinnerFace = nayaWinnerFace;
   function noteStamp(note) {
     const w = noteStampWhen(note);
     if (!w) return null;
@@ -14410,6 +14418,12 @@ window.NayaJewels = (() => {
        in the middle at the top, the SUBHEADLINE centred just underneath —
        so the stamp seats second, directly under the headline, and the
        subheadline third, beneath the stamp. */
+    /* hub-feed-finding2-20261226: the author's name seats in the header,
+       above the stamp — the settled top grammar (the NAME in the top
+       corner, the stamp centred beneath it). A board whose note carries
+       its author names them; a note carrying none seats nothing. */
+    const authorName = String(note.authorName || note.author || '').trim();
+    if (authorName) titleWrap.appendChild(el('div', 'ib-author', esc(authorName)));
     const stampEl = noteStamp(note);
     if (stampEl) titleWrap.appendChild(stampEl);
     /* — Headline + hook compose as ONE unit (Shawn 2026-10-20): the
@@ -30383,7 +30397,7 @@ function openPost(){
     else if(act === 'board-button'){ panel = 'button'; render(); }
     else if(act === 'delete-board'){ if(confirm('Take this draft out? Its saved copy goes too.')){ clearDraftSave(); closeComposer(); } }
     else if(act === 'vid-upload'){ vidIn.click(); }
-    else if(act === 'vid-paste'){ var vi = boardEl.querySelector('[data-hcb="vid-url"]'); if(vi){ var u = (vi.value || '').trim(); if(u) commitFilmLink(u); } }
+    else if(act === 'vid-paste'){ var vi = boardEl ? boardEl.querySelector('.hcb-panelhost [data-hcb="vid-url"]') : null; if(vi){ var u = (vi.value || '').trim(); if(u) commitFilmLink(u); else { vi.style.display = ''; vi.focus(); } } }
     else if(act === 'vid-library'){ panel = 'library'; render(); }
     else if(act === 'headline'){ D.showHeadline = !D.showHeadline; queueSave(); render(); }
     else if(act.indexOf('sec:') === 0){ toggleSection(act.slice(4)); }
@@ -30635,7 +30649,7 @@ function openPost(){
           var payload = { blocks:p.blocks || [], title:p.title || '', to:p.to || '', image:p.image || '', video:p.video || '',
             embed:p.embed || '', short:p.short || 0, audio:p.audio || '', button:p.button || null,
             keywords:p.keywords || [], mentions:p.mentions || [], series:p.series || null };
-          return publishRow(p.dest || 'collective', payload).then(function(){
+          return publishRow(p.dest && p.dest.indexOf('tab:') === 0 ? 'collective' : (p.dest || 'collective'), payload).then(function(res){ if(p.dest && p.dest.indexOf('tab:') === 0 && res && res.row) return filePostUnderTabs(res.row.ib_id, [p.dest.slice(4)]); }).then(function(){
             var tomb = { v:1, kind:'scheduled-post-done', doneFor:item.id };
             var trow = { ib_id:'IB-VAULT-' + a + '-SCHEDDONE-' + Date.now().toString(36),
               title:'Scheduled post — posted', nutshell:'posted',
@@ -30706,10 +30720,105 @@ function openPost(){
     var pa = sc.querySelector('[data-hcb="sch-part"]'); if(D.part) pa.value = D.part;
     se.addEventListener('change', function(){ suggestSeriesPart(se.value.trim(), pa); });
   }
+  /* — THE PICKER IS THE CITIZEN'S OWN SMART TABS LIST (the captain's
+     ruling on the Smart Post return, 2026-12-26 — the composer law is
+     locked: the destination picker IS the Smart Tabs list; the fixed
+     list is not the standard). The rows are the bar's own list, read
+     AS VALUES through the family's own roads: the kit's persisted
+     state at the standing view's key first (the kit saves its whole
+     list there on every change, and the store wire hydrates it the
+     same way), the mounted kit's list() second — SEAM 2's own read
+     pattern, with the seam's own default world. The stream is the
+     view the citizen stands in (window.uhView); the collective face
+     is the default, as the seam's curWorld defaults. — */
+  function pickerStream(){
+    var v = 'collective';
+    try { var u = window.uhView || ''; if(u === 'personal' || u === 'activity' || u === 'library') v = u; } catch(e){}
+    return v;
+  }
+  function pickerKey(w){
+    if(window.__snKeys && window.__snKeys.hubFor) return window.__snKeys.hubFor(w);
+    return 'naya.smarttabs.hub.' + w + '.' + (a || 'citizen');
+  }
+  function pickerTabs(){
+    try { var s = JSON.parse(localStorage.getItem(pickerKey(pickerStream())) || '[]'); if(Array.isArray(s) && s.length) return s; } catch(e){}
+    try { if(window.__snHubApi && window.__snHubApi.list){ var l = window.__snHubApi.list(); if(Array.isArray(l)) return l; } } catch(e){}
+    return [];
+  }
+  function pickerTab(id){
+    var ts = pickerTabs();
+    for(var i = 0; i < ts.length; i++) if(ts[i].id === id) return ts[i];
+    return null;
+  }
+  function tabLabel(t){
+    return String(t.label || t.id) + (t.heart ? ' 💜' : (t.star ? ' ⭐' : ''));
+  }
+  /* THE FILING — the family's own record road (SEAM 2's shape, the
+     __snConnect toggle's shape): the post's id is written into each
+     picked tab's own `saved` field through the kit's update() — the
+     kit's save rides the store wire to the citizen's tabs row and
+     reads back — and into the local read index at <key>:saved, the
+     feed union's read path, so the post stands under the tab in this
+     session too. 'all' takes no filing: everything stands under All
+     by definition — the post's feed home is its standing there. When
+     the standing mount does not hold a picked tab, the tab's saved
+     field is written into the kit's persisted state at the standing
+     view's key — the same record in the kit's own shape. */
+  function filePostUnderTabs(ibId, tabIds){
+    var id = String(ibId);
+    var key = pickerKey(pickerStream());
+    var targets = (tabIds || []).filter(function(t){ return t && t !== 'all'; });
+    if(!targets.length) return Promise.resolve([]);
+    try {
+      var s = {};
+      try { s = JSON.parse(localStorage.getItem(key + ':saved') || '{}'); } catch(e){ s = {}; }
+      if(!s || typeof s !== 'object' || Array.isArray(s)) s = {};
+      targets.forEach(function(tid){
+        var arr = Array.isArray(s[tid]) ? s[tid].map(String) : [];
+        if(arr.indexOf(id) < 0) arr.push(id);
+        s[tid] = arr;
+      });
+      localStorage.setItem(key + ':saved', JSON.stringify(s));
+    } catch(e){}
+    var filed = [], held = {};
+    try {
+      var api = window.__snHubApi;
+      if(api && api.list && api.update){
+        var cur = api.list() || [];
+        targets.forEach(function(tid){
+          var t = null;
+          cur.forEach(function(x){ if(x.id === tid) t = x; });
+          if(!t) return;
+          held[tid] = 1;
+          var sv = Array.isArray(t.saved) ? t.saved.map(String) : [];
+          if(sv.indexOf(id) < 0) sv.push(id);
+          api.update(tid, { saved: sv });
+          filed.push(tid);
+        });
+      }
+    } catch(e){}
+    var missed = targets.filter(function(t){ return !held[t]; });
+    if(missed.length){
+      try {
+        var stored = JSON.parse(localStorage.getItem(key) || '[]');
+        if(Array.isArray(stored)){
+          var changed = false;
+          stored.forEach(function(t){
+            if(missed.indexOf(t.id) < 0) return;
+            var sv = Array.isArray(t.saved) ? t.saved.map(String) : [];
+            if(sv.indexOf(id) < 0){ sv.push(id); t.saved = sv; changed = true; filed.push(t.id); }
+          });
+          if(changed) localStorage.setItem(key, JSON.stringify(stored));
+        }
+      } catch(e){}
+    }
+    return Promise.resolve(filed);
+  }
   function destName(dest){
     if(dest === 'collective') return 'the Wisdom Feed';
     if(dest === 'personal') return 'your Personal hub';
     if(dest.indexOf('world:') === 0) return 'the ' + dest.slice(6) + ' world';
+    if(dest.indexOf('tab:') === 0){ var t = pickerTab(dest.slice(4)); return t ? 'the ' + String(t.label || t.id) + ' tab' : 'that tab'; }
     return dest;
   }
   function destRow(key, label){
@@ -30719,43 +30828,23 @@ function openPost(){
     popHead(card, 'Where does it go?');
     var wrap = document.createElement('div');
     wrap.className = 'hcb-destwrap';
-    var h = destRow('collective', 'Post here — the Wisdom Feed');
-    h += '<div class="hcb-destgroup">Other hubs</div>' + destRow('personal', 'Personal hub — only you');
-    var ws = (state.worlds || []);
-    if(ws.length){ h += '<div class="hcb-destgroup">Worlds</div>' + ws.map(function(w){ return destRow('world:' + w.name, 'The ' + esc(w.name) + ' world'); }).join(''); }
-    h += '<div class="hcb-destgroup">Keep it / send it</div>'
-      + destRow('mail', 'Save as a mail')
-      + destRow('note', 'Save as a note')
-      + destRow('projects', 'To your projects')
-      + destRow('user', 'Send direct to a user')
-      + destRow('email', 'Send as an email')
-      + destRow('link', 'Get the link to the post');
-    h += '<div class="hcb-torow" hidden><input type="text" class="amd-in" data-hcb="pop-to" placeholder="Their name" aria-label="Recipient"></div>';
+    var tabs = pickerTabs();
+    var h = '';
+    if(tabs.length){
+      h = tabs.map(function(t){ return destRow('tab:' + t.id, esc(tabLabel(t))); }).join('');
+    } else {
+      h = '<div class="hcb-destgroup">No Smart Tabs yet — make one in the tab bar first.</div>';
+    }
     h += '<div class="hcb-popbtns"><button type="button" class="amd-btn" data-hcb="pop-cancel">Not yet</button><button type="button" class="amd-btn green" data-hcb="pop-go">Post</button></div>';
     h += '<div class="hcb-popstatus" role="status"></div>';
     wrap.innerHTML = h;
     card.appendChild(wrap);
-    var toRow = wrap.querySelector('.hcb-torow');
-    var toIn = wrap.querySelector('[data-hcb="pop-to"]');
-    if(D.to) toIn.value = D.to;
     wrap.addEventListener('change', function(){
-      var needTo = wrap.querySelector('[data-hcb-dest="mail"]').checked || wrap.querySelector('[data-hcb-dest="user"]').checked;
-      toRow.hidden = !needTo;
       var n = wrap.querySelectorAll('[data-hcb-dest]:checked').length;
       wrap.querySelector('[data-hcb="pop-go"]').textContent = n > 1 ? 'Post to ' + n + ' places' : 'Post';
     });
     wrap.querySelector('[data-hcb="pop-cancel"]').addEventListener('click', closePop);
     wrap.querySelector('[data-hcb="pop-go"]').addEventListener('click', function(){ popConfirm(wrap); });
-  }
-  function noteRowForPost(payload){
-    /* SAVE AS A NOTE — the citizen's own note row, the shape the
-       "Your note" door writes (openNote's row), carrying the post's
-       blocks whole. */
-    var txt = payload.blocks.map(function(b){ return b.body; }).join('\n\n') || payload.title;
-    var marker = { v:1, kind:'note', personal:true, world:null, image:payload.image || '', video:payload.video || '', embed:payload.embed || '', short:payload.short ? 1 : 0, blocks:payload.blocks.map(function(b){ return { label:b.label, body:b.body }; }) };
-    var row = { ib_id:'IB-NOTE-' + a + '-' + Date.now().toString(36), title:payload.title, nutshell:String(txt).slice(0, 600), human_note:txt,
-      machine_note:JSON.stringify(marker), source:'citizen-your-note', author:a, note_created:new Date().toISOString() };
-    return postRow(row);
   }
   function seatPublished(firstFeed, payload){
     /* the standing arc, kept: the post he just made stands at the
@@ -30767,12 +30856,14 @@ function openPost(){
     loadWorldPosts().then(function(){ renderCreations(); });
     var seated = false;
     try {
+      var auName = ''; try { auName = localStorage.getItem('nayanet_smart_name') || ''; } catch (e) {}
       var pnote = { id: res.row.ib_id, kind:'smart-post', tone:'purple', title: res.row.title,
         subtitle: payload.blocks.length ? firstSentence(payload.blocks[0].body) : '',
         created: res.row.note_created, created_at: res.row.note_created,
         layers: payload.blocks.map(function(b){ return { name: b.label, key: b.label.toUpperCase(), body: b.body }; }),
         images: D.image ? [{ src: D.image }] : [], imageLayout: D.image ? 'top' : 'bottom',
-        video: D.video || '', embed: D.embed || '', short: D.short ? 1 : 0 };
+        video: D.video || '', embed: D.embed || '', short: D.short ? 1 : 0,
+        author: (res.row && res.row.author) || a || '', authorName: auName };
       var blk = window.__hubBoard ? window.__hubBoard(pnote, 'collective') : null;
       var feed = document.querySelector('.show-feed');
       if(blk && feed){
@@ -30796,53 +30887,38 @@ function openPost(){
     var checked = [];
     wrap.querySelectorAll('[data-hcb-dest]:checked').forEach(function(c){ checked.push(c.getAttribute('data-hcb-dest')); });
     if(!checked.length){ st.textContent = 'Choose where it goes first.'; return; }
-    var to = (wrap.querySelector('[data-hcb="pop-to"]').value || '').trim();
-    if((checked.indexOf('mail') !== -1 || checked.indexOf('user') !== -1) && !to){ st.textContent = 'Who is it for? Name them — then Post.'; return; }
-    D.to = to;
     var payload = currentPayload();
     var scheduled = !!(D.when && D.when > Date.now());
-    var landed = [], named = [], firstFeed = null, handoff = null;
+    var tabIds = checked.map(function(k){ return k.slice(4); });
+    var landed = [], firstFeed = null;
     var chain = Promise.resolve();
     function step(fn){ chain = chain.then(fn); }
-    checked.forEach(function(dest){
-      if(dest === 'projects'){ named.push('your projects — that road is not standing yet'); return; }
-      if(dest === 'email'){ named.push('email — that road is not standing yet'); return; }
-      if(dest === 'link'){ return; }
-      if(dest === 'note'){ step(function(){ return noteRowForPost(payload).then(function(){ landed.push('saved as a note'); }); }); return; }
-      if(dest === 'mail' || dest === 'user'){
-        step(function(){ return publishRow(dest, payload).then(function(){ landed.push(dest === 'mail' ? 'saved as a mail' : 'sent direct'); handoff = dest; }); });
-        return;
-      }
-      step(function(){
-        if(scheduled) return writeScheduled(payload, dest).then(function(){ landed.push('scheduled for ' + destName(dest)); });
-        return publishRow(dest, payload).then(function(res){ landed.push('posted to ' + destName(dest)); if(!firstFeed) firstFeed = { dest:dest, res:res }; });
+    if(scheduled){
+      tabIds.forEach(function(tid){
+        step(function(){ return writeScheduled(payload, 'tab:' + tid).then(function(){ landed.push('scheduled for ' + destName('tab:' + tid)); }); });
       });
-    });
+    } else {
+      step(function(){
+        return publishRow('collective', payload).then(function(res){
+          firstFeed = { dest:'collective', res:res };
+          landed.push('posted to the Wisdom Feed');
+          return filePostUnderTabs(res.row.ib_id, tabIds);
+        }).then(function(filed){
+          (filed || []).forEach(function(tid){ landed.push('filed under ' + destName('tab:' + tid)); });
+        });
+      });
+    }
     step(function(){
       if(saveTimer) clearTimeout(saveTimer);
       if(landed.length) clearDraftSave();
       var msg = [];
       if(landed.length) msg.push('Done — ' + landed.join(' · ') + '.');
-      if(checked.indexOf('link') !== -1){
-        if(firstFeed) msg.push('Its link stands below.');
-        else if(scheduled) msg.push('The link stands when its time comes and it posts.');
-        else msg.push('The link stands once it posts.');
-      }
-      named.forEach(function(n){ msg.push('Not yet: ' + n + '.'); });
       st.textContent = msg.join(' ');
-      if(firstFeed && checked.indexOf('link') !== -1){
-        var li = document.createElement('input');
-        li.type = 'text'; li.readOnly = true; li.className = 'amd-in hcb-linkout';
-        li.value = location.origin + '/hub#/smart-notes/' + String(firstFeed.res.row.ib_id).toLowerCase();
-        li.setAttribute('aria-label', 'The link to the post');
-        wrap.appendChild(li);
-      }
       var go = wrap.querySelector('[data-hcb="pop-go"]');
       if(landed.length){
         go.textContent = 'See it standing →';
         go.onclick = function(){
           closePop();
-          if(handoff){ try{ if(typeof openMsgPanel === 'function') openMsgPanel(D.to, handoff === 'mail' ? 'mail' : 'dm'); }catch(e){} setTimeout(closeComposer, 900); return; }
           if(firstFeed && !scheduled){ seatPublished(firstFeed, payload); return; }
           closeComposer();
         };
@@ -49192,12 +49268,10 @@ try{new MutationObserver(function(){seat();}).observe(document.documentElement,{
 .hcb-destopt input{position:absolute;opacity:0;pointer-events:none}
 .hcb-destbox{width:26px;height:26px;flex:none;border-radius:50%;border:1.5px solid rgba(255,255,255,.55);background:radial-gradient(circle at 36% 28%,#3a3b42 0%,#17181d 55%,#050607 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 4px 10px rgba(0,0,0,.6)}
 .hcb-destopt input:checked + .hcb-destbox{background:radial-gradient(circle at 36% 28%,#e9d5ff 0%,#8e24aa 45%,#4d0f5e 100%);border-color:#8e24aa;box-shadow:0 0 14px rgba(142,36,170,.55),0 4px 10px rgba(0,0,0,.6)}
+/* .hcb-destgroup stood for the fixed list's group heads — out with the list (2026-12-26); the picker's one standing use is the empty-list note, which takes the rule back below. */
 .hcb-destgroup{font-size:15px;letter-spacing:.06em;opacity:.85;margin:10px 6px 2px}
-.hcb-torow{margin:8px 6px}
-.hcb-torow .amd-in{width:100%;box-sizing:border-box}
 .hcb-popbtns{display:flex;gap:10px;justify-content:flex-end;margin-top:14px}
 .hcb-popstatus{font-size:17px;line-height:1.45;margin-top:12px;min-height:24px}
-.hcb-linkout{width:100%;box-sizing:border-box;margin-top:10px}
 </style>
 <script id="hub-poster-standing-20261225">
 /* ═══ THE POSTER STANDS (2026-12-25) — Shawn's word, 20:51 MST:
