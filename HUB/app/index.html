@@ -30247,7 +30247,7 @@ function openPost(){
       seat.className = 'hcb-idseat';
       var ini = (a || '?').charAt(0).toUpperCase();
       var nm = a ? (a.charAt(0).toUpperCase() + a.slice(1)) : 'You';
-      seat.innerHTML = '<span class="orb nb-official" style="--s:40px" data-letter="' + esc(ini) + '" role="img" aria-label="' + esc(nm) + '"><span class="n-letter">' + esc(ini) + '</span></span><span class="hcb-alias">' + esc(nm) + '</span>';
+      seat.innerHTML = '<span class="orb nb-official" style="--s:40px" data-letter="' + esc(ini) + '" role="img" aria-label="' + esc(nm) + '"><span class="cast"></span><span class="back"></span><span class="under"></span><span class="halo"></span><span class="ring ring-outer"><span class="comet-spill"></span><span class="comet-tail"></span><span class="comet-filament"></span><span class="comet-head head-a"></span><span class="comet-head head-b"></span></span><span class="rim"></span><span class="segs"></span><span class="core"><span class="marble"></span><span class="core-shade"></span></span><span class="ring ring-inner"></span><span class="glyph"><span class="n-letter">' + esc(ini) + '</span></span><span class="sheen"></span><span class="ripple"></span></span><span class="hcb-alias">' + esc(nm) + '</span>';
       row.appendChild(seat);
       var sseat = document.createElement('span');
       sseat.className = 'hcb-stampseat';
@@ -49581,6 +49581,9 @@ try{new MutationObserver(function(){seat();}).observe(document.documentElement,{
 .hcb-stampseat{font-family:Marcellus,serif;font-size:17px;color:#fff}
 .hcb-acts [data-hcb="share-open"]{background:linear-gradient(145deg,#2e3038,#101216 58%,#060708)!important;color:#fff!important;font-family:Marcellus,serif;font-size:19px;padding:12px 22px;border-radius:999px;cursor:pointer;transition:transform .25s ease,box-shadow .25s ease;border:1px solid rgba(255,255,255,.42)!important;box-shadow:0 6px 14px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.35),inset 0 -8px 14px rgba(0,0,0,.55)}
 .hcb-acts [data-hcb="share-open"]:hover{box-shadow:0 6px 16px rgba(0,0,0,.55),0 0 14px rgba(7,146,95,.38),inset 0 1px 0 rgba(255,255,255,.4),inset 0 -10px 16px rgba(0,0,0,.5)!important;transform:translateY(-2px)}
+[data-hcb-draft="1"] .hc-back > .ib-stamp.t1-stamp{display:none!important}
+.hcb-poster .hub-ico{--ic:#fff;--icg:rgba(255,255,255,.45);width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:50%;background:linear-gradient(180deg,#1d1d26 0%,#0b0b10 60%,#050607 100%);border:1.5px solid var(--ic);box-shadow:0 5px 10px rgba(0,0,0,.7),0 0 12px var(--icg),inset 0 1px 0 rgba(255,255,255,.4),inset 0 -4px 8px rgba(0,0,0,.65)}
+.hcb-poster .hub-ico svg{width:64%;height:64%;display:block;filter:drop-shadow(0 1px 2px rgba(0,0,0,.85))}
 </style>
 <script id="hub-poster-standing-20261225">
 /* ═══ THE POSTER STANDS (2026-12-25) — Shawn's word, 20:51 MST:
