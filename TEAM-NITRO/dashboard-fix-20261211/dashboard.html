@@ -15386,7 +15386,12 @@ function outboxCount(action, ref){
   return n;
 }
 
-/* ---- birth: earliest record of this alias; the 2X lives only inside 24h ---- */
+/* ---- birth: the store's identity row (nayanet_identities.created_at
+   for this alias); the 2X lives only inside 24h of it. THE BIRTH
+   SEAT (points line, 2026-12-27): the earliest-record derivation
+   across smart_notes / smart_links / invites is retired as a birth
+   source — those rows remain activity seats. Both surfaces read
+   the identity row, so the window is a store fact on both origins. ---- */
 var birthCache=null;
 function birthAtSync(){
   if (birthCache!==undefined && birthCache!==null) return birthCache;
@@ -15394,18 +15399,30 @@ function birthAtSync(){
   return null;
 }
 function fetchBirth(){
-  var sb=SB(); if (!sb) return;
+  /* THE BIRTH SEAT (points line, 2026-12-27): a citizen's birth
+     moment is the store's identity row — nayanet_identities.created_at
+     for her alias, standing from her arrival. Both surfaces read that
+     row and open the 24h window at that moment only.
+     The delivery cures the dead hop this seat stood on: fetchBirth
+     was called once, at this module's init, through SB() — the
+     loader publishes window.sb only after its client stands, so the
+     one shot no-opped and never retried, and birthAtSync read an
+     empty cache for the whole session (the birth-window
+     disagreement: Hub 273 vs Dashboard 224 for one citizen). While
+     no client stands, fetchBirth re-arms on a bounded timer; once
+     the client stands it reads the identity row and seats the
+     cache; refresh() re-calls it on the standing 30 s cycle, so a
+     failed or stale read corrects itself. A failed read seats
+     nothing — birth unknown, no 2X, the standing honesty rule. */
+  var sb=SB();
+  if (!sb){
+    if ((fetchBirth._tries||0) < 80){ fetchBirth._tries=(fetchBirth._tries||0)+1; setTimeout(fetchBirth, 1500); }
+    return;
+  }
   var alias=ALIAS();
-  var jobs=[
-    sb.from('smart_notes').select('created_at').eq('owner_alias', alias).order('created_at',{ascending:true}).limit(1),
-    sb.from('smart_links').select('created_at').eq('owner_alias', alias).order('created_at',{ascending:true}).limit(1),
-    sb.from('invites').select('created_at').eq('inviter_alias', alias).order('created_at',{ascending:true}).limit(1)
-  ];
-  Promise.all(jobs.map(function(p){ return p.then(function(r){ return r; }, function(){ return null; }); })).then(function(rs){
-    var best=null;
-    rs.forEach(function(r){ if (r && !r.error && r.data && r.data[0] && r.data[0].created_at){ var t=new Date(r.data[0].created_at).getTime(); if (t && (!best || t<best)) best=t; } });
-    if (best){ birthCache=best; lsSet(BIRTH_KEY, new Date(best).toISOString()); }
-  });
+  sb.from('nayanet_identities').select('created_at').eq('alias', alias).limit(1).then(function(r){
+    if (r && !r.error && r.data && r.data[0] && r.data[0].created_at){ var t=new Date(r.data[0].created_at).getTime(); if (t){ birthCache=t; lsSet(BIRTH_KEY, new Date(t).toISOString()); } }
+  }, function(){});
 }
 
 /* ---- ONE points truth ---- */
@@ -15667,6 +15684,7 @@ function attachRealtime(){
   }catch(e){}
 }
 function refresh(){
+  fetchBirth();
   replayOutbox();
   refreshLiveness();
   renderComments();
