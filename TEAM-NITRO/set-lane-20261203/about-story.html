@@ -217,15 +217,19 @@
   function getKey(a){
     var k=''; try{ k=localStorage.getItem('nayanet_vault_key')||''; }catch(e){}
     if(k) return Promise.resolve(k);
-    return fetch(SB+'/rest/v1/nayanet_identities?alias=eq.'+encodeURIComponent(a)+'&select=device_key,name',{headers:{apikey:ANON,Authorization:'Bearer '+ANON},cache:'no-store'})
-      .then(function(r){ return r.json(); })
-      .then(function(rows){
-        if(!rows||!rows.length||!rows[0].device_key) throw new Error('no key registered');
-        var nm=myName();
-        if(rows[0].name&&nm&&String(rows[0].name).toLowerCase()!==nm.toLowerCase()) throw new Error('key under a different name');
-        try{ localStorage.setItem('nayanet_vault_key',rows[0].device_key); }catch(e){}
-        return rows[0].device_key;
-      });
+    /* KEY-HARVEST CURE (identity line, 2026-12-28): an alias-only read
+       never seats a key. This seam used to fetch the page citizen's
+       device key from the identity row by alias alone and seat it in
+       this device's store; its one guard (the row's name against this
+       device's name) was disarmed by the anchor cleanup deleting the
+       device name on alias mismatch before the read ran, so any visitor
+       opening a citizen's About page harvested that citizen's key and
+       could mint a session as her. The fetch-and-seat road is out. A
+       key is used only when this device itself presents it — standing
+       in this device's own store, seated by a road where the device
+       presented it (the join, the presented-key road, the recovery
+       reseat). No key on this device: no mint from an alias alone. */
+    return Promise.reject(new Error('no key on this device'));
   }
   function mint(a){
     return getKey(a).then(function(k){
@@ -5023,15 +5027,19 @@ window.__cloneReport = function () { return window.__cloneState; };
   function getKey(a){
     var k=''; try{ k=localStorage.getItem('nayanet_vault_key')||''; }catch(e){}
     if(k) return Promise.resolve(k);
-    return fetch(SB+'/rest/v1/nayanet_identities?alias=eq.'+encodeURIComponent(a)+'&select=device_key,name',{headers:{apikey:ANON,Authorization:'Bearer '+ANON},cache:'no-store'})
-      .then(function(r){ return r.json(); })
-      .then(function(rows){
-        if(!rows||!rows.length||!rows[0].device_key) throw new Error('no key registered');
-        var nm=myName();
-        if(rows[0].name&&nm&&String(rows[0].name).toLowerCase()!==nm.toLowerCase()) throw new Error('key under a different name');
-        try{ localStorage.setItem('nayanet_vault_key',rows[0].device_key); }catch(e){}
-        return rows[0].device_key;
-      });
+    /* KEY-HARVEST CURE (identity line, 2026-12-28): an alias-only read
+       never seats a key. This seam used to fetch the page citizen's
+       device key from the identity row by alias alone and seat it in
+       this device's store; its one guard (the row's name against this
+       device's name) was disarmed by the anchor cleanup deleting the
+       device name on alias mismatch before the read ran, so any visitor
+       opening a citizen's About page harvested that citizen's key and
+       could mint a session as her. The fetch-and-seat road is out. A
+       key is used only when this device itself presents it — standing
+       in this device's own store, seated by a road where the device
+       presented it (the join, the presented-key road, the recovery
+       reseat). No key on this device: no mint from an alias alone. */
+    return Promise.reject(new Error('no key on this device'));
   }
   function mint(a){
     return getKey(a).then(function(k){
