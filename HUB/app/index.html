@@ -10373,7 +10373,7 @@ t.scrollIntoView({behavior:'smooth'}); },
         body: JSON.stringify(row)
       });
     };
-    return apiSend('/rest/v1/hub_smart_notes?ib_id=eq.' + encodeURIComponent(row.ib_id) + '&select=ib_id')
+    return apiSend('/rest/v1/hub_smart_notes?ib_id=eq.' + encodeURIComponent(row.ib_id) + '&select=ib_id', {})
       .then(function (rows) {
         if (rows && rows.length) return patch();
         return apiSend('/rest/v1/hub_smart_notes', {
