@@ -10530,7 +10530,7 @@ t.scrollIntoView({behavior:'smooth'}); },
           nameIn.value = m.name || '';
           codeIn.value = m.code || '';
           drawAddr();
-          status.textContent = 'That is your standing Portal — Build opens it in the Template, and closing the builder posts your changes to its address.';
+          status.textContent = 'That is your standing Portal — Build opens it in the Template, and closing the builder publishes your changes to its address.';
         });
         host.appendChild(chip);
       });
@@ -32499,44 +32499,8 @@ setTimeout(boot, 2000);
   if (window.__bootSeq) return; window.__bootSeq = 1;
   var B = window.__hubBoot;
   var rep = window.__bootSeqReport = { started:null, ran:[], done:null };
-
-  /* ═══ DOORS-PRESS MEMORY — the AMD first-press cure (2026-12-28) ═══
-     The doors unit (amd-doors-20261204) runs in phase 4, one task per
-     unit behind every earlier phase; until it runs, no interception
-     stands. A story/page press in that window, on a pair face, is
-     spent by the core plus handler closing the menu — nothing
-     remembers it, and the citizen's first press opens nothing. This
-     memory is the sequencer's own remember-and-replay, the k6
-     doctrine at the engine's seat: a capture listener registered
-     here, at sequencer parse — after k6's claim, which stands
-     earlier in the document and stops the Hub's story/page presses
-     with stopImmediatePropagation, so this memory can never be set
-     on the Hub — remembers the latest unstopped story/page press
-     while the doors unit has not run; runOne replays it the moment
-     that unit executes, unless a room already stands. The
-     initialization is not skipped; the press's consumption is what
-     is cured. */
-  var doorsPress = null; /* { el, kind } — the latest remembered press */
-  var doorsRan = false;
-  document.addEventListener('click', function(ev){
-    if (doorsRan) return;
-    var t = ev.target && ev.target.closest ? ev.target.closest('#hubPlusCreate [data-hub-plus]') : null;
-    if (!t) return;
-    var k = t.getAttribute('data-hub-plus');
-    if (k !== 'story' && k !== 'page') return;
-    doorsPress = { el:t, kind:k };
-  }, true);
-  function replayDoorsPress(){
-    var p = doorsPress; doorsPress = null;
-    if (!p) return;
-    var room = document.getElementById('uhRoom');
-    if (room && room.classList.contains('on')) return; /* a room already stands */
-    var el = (p.el && p.el.isConnected) ? p.el : document.querySelector('#hubPlusCreate [data-hub-plus="' + p.kind + '"]');
-    if (el) el.click();
-  }
   function runOne(el){
     var id = el.getAttribute('data-boot-unit') || el.id || '(anon)';
-    var ranOk = false;
     try {
       var sc = document.createElement('script');
       sc.setAttribute('data-boot-ran', id);
@@ -32544,12 +32508,10 @@ setTimeout(boot, 2000);
       document.body.appendChild(sc);
       rep.ran.push({ id:id, t:Date.now() });
       if (B) B.phases[id] = 'ran';
-      ranOk = true;
     } catch(e) {
       rep.ran.push({ id:id, error:String(e), t:Date.now() });
       if (B){ B.phases[id] = 'error'; B.errors.push('unit ' + id + ': ' + String((e && e.message) || e).slice(0,80)); }
     }
-    if (id === 'amd-doors-20261204'){ doorsRan = true; if (ranOk) replayDoorsPress(); }
   }
   function runPhase(list, done){
     var i = 0;
