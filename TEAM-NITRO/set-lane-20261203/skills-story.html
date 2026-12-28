@@ -1564,7 +1564,7 @@ button.ib-n{transition:transform .18s ease,box-shadow .18s ease,filter .18s ease
                   <img id="slideImg" alt="" />
                   <div id="slideTextCenter" hidden></div>
                   <div id="slideVideo" hidden></div>
-                  <span class="v1-tag" id="slideV1Tag" hidden>v1 PLACEHOLDER</span>
+                  
                   <button class="swap-btn tool-btn" type="button" data-slot="C" aria-label="Member tools — change this slot"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5 5l1.8 1.8M17.2 17.2L19 19M19 5l-1.8 1.8M6.8 17.2L5 19"/></svg></button>
                   <button class="add-btn" type="button" data-slot="C">+ Behind</button>
                   <button class="fs-btn" type="button" aria-label="View full screen"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
@@ -1750,7 +1750,7 @@ function imgBoardFor(src, alt, slot, boardIdx){
     + '<button class="swap-btn tool-btn" type="button" data-slot="' + slot + '" aria-label="Member tools — change this slot"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5 5l1.8 1.8M17.2 17.2L19 19M19 5l-1.8 1.8M6.8 17.2L5 19"/></svg></button>'
     + '<button class="add-btn" type="button" data-slot="' + slot + '">+ Behind</button>'
     + '<button class="fs-btn" type="button" aria-label="View full screen"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>'
-    + (isV1Img ? '<span class="v1-tag">v1 PLACEHOLDER</span>' : '')
+    + ''
     + media
     + '<button type="button" class="ib-n ib-n--small" aria-label="Go in — the full presentation behind this board"><img src="' + EMBED.ball + '" alt="The red N" /></button>'
     + '</div></div>';
@@ -5737,14 +5737,14 @@ function hh(extra) { var h = { 'apikey': CFG.key, 'Authorization': 'Bearer ' + (
       .then(function (rows) { return (rows && rows[0]) || null; });
   }
   function writeRow(ibId, title, alias, jsonText) {
-    return readRow(ibId).then(function (existing) {
+    return readRow(ibId).catch(function () { return null; }).then(function (existing) {
       if (existing) {
         return fetch(BASE + '?ib_id=eq.' + encodeURIComponent(ibId), { method: 'PATCH', headers: hh({ 'Content-Type': 'application/json', 'Prefer': 'return=representation' }), body: JSON.stringify({ nutshell: jsonText, human_note: jsonText }) })
           .then(function (r) { if (!r.ok) throw new Error('PATCH HTTP ' + r.status); });
       }
       var row = { ib_id: ibId, title: title, nutshell: jsonText, human_note: jsonText, source: 'vault-citizen-save', author: alias, note_created: new Date().toISOString() };
       return fetch(BASE, { method: 'POST', headers: hh({ 'Content-Type': 'application/json', 'Prefer': 'return=representation' }), body: JSON.stringify(row) })
-        .then(function (r) { if (!r.ok) throw new Error('POST HTTP ' + r.status); });
+        .then(function (r) { if (r.ok) return; if (r.status !== 409) throw new Error('POST HTTP ' + r.status); return fetch(BASE + '?ib_id=eq.' + encodeURIComponent(ibId), { method: 'PATCH', headers: hh({ 'Content-Type': 'application/json', 'Prefer': 'return=representation' }), body: JSON.stringify({ nutshell: jsonText, human_note: jsonText }) }).then(function (r2) { if (!r2.ok) throw new Error('PATCH HTTP ' + r2.status); }); });
     });
   }
   function listRows(alias, ibPrefix) {
