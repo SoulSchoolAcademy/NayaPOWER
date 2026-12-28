@@ -1,5 +1,302 @@
 <!DOCTYPE html>
 <html><head>
+<script id="naya-door-seam-v1">
+/* ── THE HANDOVER ARTEFACT, CONSUMED AT THIS DOOR (R3,
+     2026-12-18) ─────────────────────────────────────────────
+     The document's own mailURL() builds the citizen's mail
+     address as this door's URL carrying the identity in its
+     own shape: the alias as the path, the device key as the
+     #k= fragment. The query half of the walk link (?alias=) is
+     seated by the document's own boot; the path-and-fragment
+     half was read by nothing, so a citizen arriving on that
+     address stood at this door a stranger. This seam — the
+     door's own first breath, at the document's byte 2768,
+     before any boot unit reads an identity — seats it, with
+     the document boot's own hygiene: a different citizen's
+     arrival clears the previous citizen's seats first. The
+     fragment is scrubbed from the address once seated (the
+     boot's own scrub pattern for identity parameters); the
+     key itself never leaves this device — it seats in the
+     same local seat the document's getKey writes. Reserved
+     paths and anything outside the alias charset are never
+     read as an alias. */
+  try {
+    var seg = (location.pathname || '').replace(/^\/+|\/+$/g, '');
+    var hashParts = (location.hash || '').replace(/^#/, '').split('&').filter(Boolean);
+    var keyPart = '';
+    var keptHash = [];
+    for (var hp = 0; hp < hashParts.length; hp++) {
+      if (hashParts[hp].indexOf('k=') === 0) keyPart = hashParts[hp].slice(2);
+      else keptHash.push(hashParts[hp]);
+    }
+    var pathAlias = /^[a-z0-9][a-z0-9_-]{2,63}$/.test(seg) && ['hub', 'mail', 'messenger', 'sw.js'].indexOf(seg) < 0 ? seg : '';
+    if (pathAlias || keyPart) {
+      var prevA = (localStorage.getItem('nayanet_smart_alias') || '').trim().toLowerCase();
+      if (pathAlias && prevA && prevA !== pathAlias) {
+        ['naya.points.total.v1', 'naya.photo.v1', 'nayanet_vault_key', 'mw.set.coverslots', 'naya.smartlist'].forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} });
+        try { sessionStorage.removeItem('naya.hub.mailsession'); } catch (e) {}
+        try { localStorage.removeItem('nayanet_smart_name'); } catch (e) {}
+      }
+      if (pathAlias) { try { localStorage.setItem('nayanet_smart_alias', pathAlias); } catch (e) {} }
+      if (keyPart) { try { localStorage.setItem('nayanet_vault_key', decodeURIComponent(keyPart)); } catch (e) {} }
+      try { history.replaceState(null, '', location.pathname + location.search + (keptHash.length ? '#' + keptHash.join('&') : '')); } catch (e) {}
+    }
+  } catch (e) {}
+</script>
+<script>
+/* STAGE B (S1 companion, 2026-12-19) — the citizen-session provider for the
+   Vault roads. The family's own road, the one the mail composers already
+   travel: alias + this device's key -> POST nayanet.app/api/welcome/
+   mail-session -> Supabase magic-link verify -> the citizen's OWN session.
+   The session is cached in the mail seam's own store ('naya.hub.mailsession'),
+   so whichever seam opens it first, every seam rides the same session.
+   Resolves '' when no session can be opened; callers then travel exactly
+   as they did before this seam stood. */
+(function(){
+  "use strict";
+  if (window.NayaVaultSession) return;
+  var SB='https://dahisasgpfvziswqvmvm.supabase.co';
+  var ANON='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRhaGlzYXNncGZ2emlzd3F2bXZtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc2MjM3ODgsImV4cCI6MjEwMzE5OTc4OH0.zX2r3T23sKebUMBdNg-4Noxos8JFOHaK2rRwqAVXU_s';
+  var INFLIGHT=null;
+  function cfgKey(){ try{ var C=window.NayaLiveFeedConfig||{}; return C.key||C.anonKey||C.anon_key||ANON; }catch(e){ return ANON; } }
+  function myAlias(){ try{ return (localStorage.getItem('nayanet_smart_alias')||'').trim().toLowerCase(); }catch(e){ return ''; } }
+  function myName(){ try{ return (localStorage.getItem('nayanet_smart_name')||'').trim(); }catch(e){ return ''; } }
+  function sessGet(a){ try{ var j=JSON.parse(sessionStorage.getItem('naya.hub.mailsession')||'null'); if(j&&j.alias===a&&j.access_token&&j.expires_at&&(+j.expires_at)>Date.now()/1000+60) return j.access_token; }catch(e){} return ''; }
+  function getKey(a){
+    var k=''; try{ k=localStorage.getItem('nayanet_vault_key')||''; }catch(e){}
+    if(k) return Promise.resolve(k);
+    return fetch(SB+'/rest/v1/nayanet_identities?alias=eq.'+encodeURIComponent(a)+'&select=device_key,name',{headers:{apikey:ANON,Authorization:'Bearer '+ANON},cache:'no-store'})
+      .then(function(r){ return r.json(); })
+      .then(function(rows){
+        if(!rows||!rows.length||!rows[0].device_key) throw new Error('no key registered');
+        var nm=myName();
+        if(rows[0].name&&nm&&String(rows[0].name).toLowerCase()!==nm.toLowerCase()) throw new Error('key under a different name');
+        try{ localStorage.setItem('nayanet_vault_key',rows[0].device_key); }catch(e){}
+        return rows[0].device_key;
+      });
+  }
+  function mint(a){
+    return getKey(a).then(function(k){
+      return fetch('https://nayanet.app/api/welcome/mail-session',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({alias:a,device_key:k})});
+    }).then(function(r){ return r.json(); }).then(function(j){
+      if(!j||!j.token_hash) throw new Error('the mail session could not be opened.');
+      return fetch(SB+'/auth/v1/verify',{method:'POST',headers:{apikey:cfgKey(),'Content-Type':'application/json'},body:JSON.stringify({type:'magiclink',token_hash:j.token_hash})});
+    }).then(function(r){ return r.json(); }).then(function(s2){
+      if(!s2||!s2.access_token) throw new Error('the mail session could not be verified.');
+      try{ sessionStorage.setItem('naya.hub.mailsession',JSON.stringify({alias:a,access_token:s2.access_token,refresh_token:s2.refresh_token||'',expires_at:s2.expires_at||0})); }catch(e){}
+      return s2.access_token;
+    });
+  }
+  window.NayaVaultSession = function(){
+    var a=myAlias(); if(!a) return Promise.resolve('');
+    var t=sessGet(a); if(t) return Promise.resolve(t);
+    if(INFLIGHT) return INFLIGHT;
+    INFLIGHT = mint(a).then(function(tok){ INFLIGHT=null; return tok; }, function(){ INFLIGHT=null; return ''; });
+    return INFLIGHT;
+  };
+})();
+</script>
+<script id="naya-identity-anchor-v1">
+/* ═══ THE IDENTITY ANCHOR (2026-12-20) — THE STORE GOVERNS IDENTITY.
+   The cure for the capv25walk mechanism (identity-sync-20261220/
+   RETURN-CAPV25WALK-MECHANISM): this surface used to believe whatever
+   identity was last written into the browser — a landing carrying a
+   name/alias wrote the citizen into localStorage with no check of any
+   kind, and every return visit painted that citizen from residue.
+   From this seam forward:
+   1 · A STANDING SESSION GOVERNS. The session cached at
+       'naya.hub.mailsession' (the family's own store) is resolved
+       against the store — vault_session_alias(), the G-01 road — and
+       the alias it answers is the citizen of this surface.
+   2 · NO STANDING SESSION: the surface may mint ONLY from credentials
+       already standing on this device — the stored alias + the device
+       key standing in localStorage (the key this device registered).
+       The anchor NEVER fetches a key by alias. The mint travels the
+       family's own mail-session road, then resolves as in 1.
+   3 · NO SESSION CAN STAND: no citizen is painted from storage
+       residue. The identity pair is cleared and the surface stands
+       at its door.
+   A resolved citizen is confirmed against their record
+   (nayanet_identities — the anon read these surfaces already use):
+   the stored alias and name are rewritten FROM THE READ, and one
+   guarded reload re-paints the surface from the corrected store.
+   In the steady state — the citizen's own browser, their own
+   session — the read confirms what stands and nothing reloads.
+   The outcome stands at window.__nayaIdentityAnchor for the drives. */
+(function(){
+  "use strict";
+  var SB='https://dahisasgpfvziswqvmvm.supabase.co';
+  var ANON='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRhaGlzYXNncGZ2emlzd3F2bXZtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc2MjM3ODgsImV4cCI6MjEwMzE5OTc4OH0.zX2r3T23sKebUMBdNg-4Noxos8JFOHaK2rRwqAVXU_s';
+  var OUT={state:'resolving',alias:'',name:'',via:'',corrected:false,uncorrectable:false};
+  window.__nayaIdentityAnchor=OUT;
+  function ls(k){ try{ return localStorage.getItem(k)||''; }catch(e){ return ''; } }
+  function ss(k){ try{ return sessionStorage.getItem(k)||''; }catch(e){ return ''; } }
+  function setLS(k,v){ try{ if(v) localStorage.setItem(k,v); else localStorage.removeItem(k); }catch(e){} }
+  function storedAlias(){ return (ls('nayanet_smart_alias')||'').trim().toLowerCase(); }
+  function storedName(){ return (ls('nayanet_smart_name')||'').trim(); }
+  function standingSession(){
+    try{ var j=JSON.parse(ss('naya.hub.mailsession')||'null');
+      if(j&&j.access_token&&j.expires_at&&(+j.expires_at)>Date.now()/1000+30) return j.access_token;
+    }catch(e){}
+    return '';
+  }
+  function rpcAlias(tok){
+    return fetch(SB+'/rest/v1/rpc/vault_session_alias',{method:'POST',
+      headers:{apikey:ANON,Authorization:'Bearer '+tok,'Content-Type':'application/json'},body:'{}'})
+      .then(function(r){ return r.ok?r.json():null; })
+      .then(function(v){ return (typeof v==='string'&&v)?v.trim().toLowerCase():''; })
+      .catch(function(){ return ''; });
+  }
+  /* THE RESOLVE, GIVEN THE MINT'S OWN PERSISTENCE (identity/session
+     cure, 2026-12-26): one fetch used to decide the citizen — a slow
+     or lost answer parked the anchor at 'resolving' past every
+     patience on the surface (a 284 s confirm stood measured against
+     this chain) or read as no citizen at all. The resolve now takes
+     the bounded second look the mint already takes: up to three
+     answers, seconds apart, before the anchor accepts a terminal
+     word. The words themselves are unchanged. */
+  function resolveAlias(tok,left){
+    return rpcAlias(tok).then(function(R){
+      if(R||left<=0) return R;
+      return new Promise(function(res){ setTimeout(res,3000); }).then(function(){ return resolveAlias(tok,left-1); });
+    });
+  }
+  function mintOnce(a){
+    var k=ls('nayanet_vault_key'); if(!a||!k) return Promise.resolve('');
+    return fetch('https://nayanet.app/api/welcome/mail-session',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({alias:a,device_key:k})})
+      .then(function(r){ return r.json(); })
+      .then(function(j){ if(!j||!j.token_hash) throw new Error('no mint');
+        return fetch(SB+'/auth/v1/verify',{method:'POST',headers:{apikey:ANON,'Content-Type':'application/json'},body:JSON.stringify({type:'magiclink',token_hash:j.token_hash})}); })
+      .then(function(r){ return r.json(); })
+      .then(function(s){ if(!s||!s.access_token) return '';
+        try{ sessionStorage.setItem('naya.hub.mailsession',JSON.stringify({alias:a,access_token:s.access_token,refresh_token:s.refresh_token||'',expires_at:s.expires_at||0})); }catch(e){}
+        return s.access_token; })
+      .catch(function(){ return ''; });
+  }
+  function mintTravel(a){
+    /* THE ONE-MINT TRAVEL (the chassis hand-back, 2026-12-27 — the
+       captain's ruling on the chassis read's S3: the one-mint shape
+       holds for every arrival class). When the family's session
+       provider stands in this document, the anchor's mint travels it:
+       window.NayaVaultSession() is the one shared INFLIGHT every
+       chassis mint rides, so this load-time mint and a provider
+       caller's ask can never race two mints at the seat. The provider
+       reads the same stored alias this device already holds; `a` is
+       that alias, kept for the fallback. Where no provider stands,
+       the anchor's own mintOnce is the road, exactly as before. */
+    if(typeof window.NayaVaultSession==='function') return window.NayaVaultSession();
+    return mintOnce(a);
+  }
+  function mintLocal(a){
+    return mintTravel(a).then(function(t){
+      if(t) return t;
+      return new Promise(function(res){ setTimeout(res,1500); }).then(function(){ return mintTravel(a); });
+    });
+  }
+  function recordFor(a){
+    return fetch(SB+'/rest/v1/nayanet_identities?alias=eq.'+encodeURIComponent(a)+'&select=alias,name',{headers:{apikey:ANON,Authorization:'Bearer '+ANON},cache:'no-store'})
+      .then(function(r){ return r.ok?r.json():[]; })
+      .then(function(rows){ return (rows&&rows.length)?rows[0]:null; })
+      .catch(function(){ return null; });
+  }
+  function clearIdentity(){
+    ['nayanet_smart_alias','nayanet_smart_name','naya.points.total.v1','naya.photo.v1','nayanet_vault_key','mw.set.coverslots','naya.smartlist'].forEach(function(k){ setLS(k,''); });
+    try{ sessionStorage.removeItem('naya.hub.mailsession'); }catch(e){}
+    try{ window.__nayaAlias=''; }catch(e){}
+    try{ window.__nayaRecordAlias=''; }catch(e){}
+  }
+  function repaint(stateKey){
+    var g=''; try{ g=sessionStorage.getItem('naya.idanchor.guard')||''; }catch(e){}
+    if(g===stateKey){ OUT.uncorrectable=true; return; }
+    try{ sessionStorage.setItem('naya.idanchor.guard',stateKey); }catch(e){}
+    try{ location.reload(); }catch(e){}
+  }
+  function confirm(R,via){
+    return recordFor(R).then(function(rec){
+      var N=rec?((rec.name||'').trim()):'';
+      var a0=storedAlias(), n0=storedName();
+      OUT.alias=R; OUT.name=N; OUT.via=via;
+      if(a0!==R||(N&&n0!==N)){
+        setLS('nayanet_smart_alias',R); if(N) setLS('nayanet_smart_name',N);
+        try{ window.__nayaAlias=R; }catch(e){}
+        try{ window.__nayaRecordAlias=R; }catch(e){}
+        try{ document.cookie='nayanet_returning=1; path=/; max-age=31536000; SameSite=Lax'; }catch(e){}
+        OUT.corrected=true; OUT.state='corrected';
+        repaint(R+'|'+N);
+      } else {
+        OUT.state='confirmed';
+        try{ sessionStorage.removeItem('naya.idanchor.guard'); }catch(e){}
+      }
+    });
+  }
+  function toDoor(a){
+    clearIdentity(); OUT.state='door'; OUT.corrected=true; repaint('door|'+a);
+  }
+  function mintRoad(){
+    var a=storedAlias();
+    if(!a){ OUT.state='door'; return; }
+    mintLocal(a).then(function(t2){
+      if(!t2){ toDoor(a); return; }
+      resolveAlias(t2,2).then(function(R){
+        if(R){ confirm(R,'device-mint'); }
+        else { toDoor(a); }
+      });
+    });
+  }
+  function run(){
+    var tok=standingSession();
+    if(tok){
+      resolveAlias(tok,2).then(function(R){
+        if(R){ confirm(R,'standing-session'); }
+        else {
+          /* A standing session the store cannot resolve is no session
+             standing (identity/session cure, 2026-12-26): drop it and
+             take the device-mint road (rule 2). The mint re-proves
+             this device's alias + key, and the session it opens is
+             sealed at the door — so a citizen whose cached session
+             predates the seal completes the chain on this arrival
+             instead of parking at 'session-unresolved'. If the mint
+             road cannot stand either, rule 3 ends it at the door,
+             exactly as before. */
+          try{ sessionStorage.removeItem('naya.hub.mailsession'); }catch(e){}
+          OUT.state='resolving';
+          mintRoad();
+        }
+      });
+      return;
+    }
+    mintRoad();
+  }
+  if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded',run); } else { run(); }
+})();
+</script>
+<script id="naya-identity-path-guard-v1">
+/* THE PATH GUARD (identity split cure, 2026-12-28): this page is the
+   owner's own dashboard — the path names whose record stands here.
+   The identity anchor above resolves the DEVICE citizen from the
+   store; when that citizen is not the path citizen, the device is
+   taken to its own dashboard. When no citizen can stand, the device
+   goes to this origin's root, whose resolve-gated shell takes it to
+   the one entrance. The path citizen is never painted as the device
+   citizen from residue. */
+(function(){
+  "use strict";
+  var path=(location.pathname.split('/')[1]||'').trim().toLowerCase();
+  if(!path) return;
+  var t0=Date.now();
+  (function poll(){
+    var O=window.__nayaIdentityAnchor;
+    if(O&&O.state&&O.state!=='resolving'){
+      if(O.state==='door'||!O.alias){ try{ location.replace('/'); }catch(e){ location.href='/'; } return; }
+      if(O.alias!==path){ try{ location.replace('/'+O.alias); }catch(e){ location.href='/'+O.alias; } }
+      return;
+    }
+    if(Date.now()-t0>60000){ try{ location.replace('/'); }catch(e){ location.href='/'; } return; }
+    setTimeout(poll,600);
+  })();
+})();
+</script>
+
 <script>
 /* 2026-11-05 — ORB RENDER FIX (Shawn: orbs must show, keep going till they do).
    TWO root causes fixed:
