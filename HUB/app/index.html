@@ -13739,7 +13739,7 @@ window.NayaJewels = (() => {
          Day block and the public-feed pill are OUT; the share-value line
          replaces the pill. The points pill (FIX C3) stays, beside the
          greeting, where Personal places it beside the name. */
-      '<p class="hero-sub hero-date"><span class="live-dot" aria-hidden="true"></span><span class="hero-winner" data-winner-face>' + (window.__nayaWinnerFace ? window.__nayaWinnerFace(now) : esc(dateStr)) + '</span></p>' +
+      '<p class="hero-sub hero-date"><span class="live-dot" aria-hidden="true"></span><span class="hero-date-str">' + esc(dateStr) + '</span> · <span class="hero-time">' + esc(timeStr) + '</span></p>' +
       '<p class="hero-sub">We share value and intelligence and connect you with like minds.</p>';
     /* The clock is alive (Shawn 2026-10-20): ticking seconds + breathing dot —
        the whole app feels like active intelligence. One global interval. */
@@ -13747,7 +13747,7 @@ window.NayaJewels = (() => {
       window._nayaClock = setInterval(() => {
         const n = new Date();
         document.querySelectorAll('[data-winner-face]').forEach(t => { if (window.__nayaWinnerFace) t.innerHTML = window.__nayaWinnerFace(n); });
-        document.querySelectorAll('.hero-time').forEach(t => { t.textContent = n.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', second: '2-digit' }); });
+        document.querySelectorAll('.hero-time').forEach(t => { t.textContent = n.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }); });
         document.querySelectorAll('.hero-date-str').forEach(d => { d.textContent = n.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }); });
       }, 1000);
     }
@@ -23279,16 +23279,12 @@ try{
     }catch(e){}
   }
   function tileDateTime(){
-    try{
-      var ds=document.querySelectorAll('.hero-date-str');
-      for(var i=0;i<ds.length;i++) tileifyText(ds[i]);
-      var ts=document.querySelectorAll('.hero-time');
-      for(var j=0;j<ts.length;j++) tileifyText(ts[j]);
-      var hd=document.querySelector('.hero-date');
-      if(hd){ var dc=DAY[new Date().getDay()]; hd.style.setProperty('--r37-day', dc); hd.style.setProperty('--r37-day-glow', dc+'59'); }
-      var ts2=document.querySelectorAll('.hero-time');
-      for(var k=0;k<ts2.length;k++){ var dc2=DAY[new Date().getDay()]; ts2[k].style.setProperty('--r37-day', dc2); ts2[k].style.setProperty('--r37-day-glow', dc2+'59'); }
-    }catch(e){}
+    /* RETIRED from the hero date/time pair (hero stamp cure, 2026-12-27):
+       the R37 tileifier no longer stands over .hero-date-str / .hero-time
+       and no longer seats the day colour on them — the hero date line
+       stands plain, in the dress (date GREEN #07925f, time GOLD #d4a017,
+       no seconds, no tiles). The function name stands so its standing
+       callers land on the retirement, not on an error. */
   }
   /* ============ (5) LENSES ROW — the + and i buttons go ============ */
   /* Shawn 2026-11-29 ~19:53-20:03: remove the + (quick-link chooser) and
@@ -24576,9 +24572,6 @@ window.R42 = {version:'r42', glideBlocked:function(){ return window.__r42GlideBl
 .hero-date .hero-date-str .os-mini-tile .rd{color:var(--r37-day,#c2410c)!important;text-shadow:0 0 12px var(--r37-day-glow,rgba(194,65,12,.55)),0 0 20px rgba(255,255,255,.15)!important}
 .hero-date .hero-time .os-mini-tile{border-color:rgba(255,255,255,.95)!important;box-shadow:0 4px 10px rgba(0,0,0,.7),0 0 14px rgba(255,255,255,.45),inset 0 1px 0 rgba(255,255,255,.4)!important}
 .hero-date .hero-time .os-mini-tile .rd{color:#fff!important;text-shadow:0 0 12px rgba(255,255,255,.65),0 0 22px rgba(255,255,255,.3)!important}
-.hero-date .hero-date-str{color:var(--r37-day,#c2410c)!important;font-weight:700!important;text-shadow:0 0 18px var(--r37-day-glow,rgba(194,65,12,.5))!important}
-.hero-date .hero-time{color:#fff!important;font-weight:700!important;text-shadow:0 0 18px rgba(255,255,255,.6),0 0 32px rgba(255,255,255,.28)!important}
-.hero-date .live-dot{display:none!important}
 .r44-dayicon{display:inline-grid!important;place-items:center!important;width:30px!important;height:30px!important;flex:none!important;border-radius:50%!important;background:#050607!important;border:1.5px solid var(--r37-day,#c2410c)!important;box-shadow:0 0 14px var(--r37-day-glow,rgba(194,65,12,.5)),inset 0 1px 0 rgba(255,255,255,.35)!important;vertical-align:middle!important;margin-right:8px!important}
 .r44-dayicon svg{width:20px!important;height:20px!important;display:block!important}
 .lens-tab b{font-size:17px!important; /* r47-lens: R44 raised this to 19px last-in-file, but 19px measures 116px in a 110px overflow:hidden tab — the final letter is cut. 17px measures ~104px and reads whole; it is the file's 17px floor, so readability stands. */}
@@ -34301,8 +34294,8 @@ document.addEventListener('keydown', function(ev){
    (this file's own transplant pattern, cf. the R82 hero-tiles note).
    The .ib-dtile family itself is the page's global rule, untouched. */
 .main-show .hero .ib-stamp{ align-items:center!important; justify-content:center; width:fit-content; max-width:100%; margin:2px auto 10px; }
-.main-show .hero .ib-stamp-date{ display:inline-flex; align-items:center; line-height:1; color:#fff!important; text-shadow:0 0 14px rgba(255,255,255,.35),0 2px 0 rgba(0,0,0,.9)!important; }
-.main-show .hero .ib-stamp-time{ color:#2fe89a!important; text-shadow:0 0 10px rgba(31,191,143,.95),0 0 24px rgba(31,191,143,.55),0 2px 0 rgba(0,0,0,.9)!important; }
+.main-show .hero .ib-stamp-date{ display:inline-flex; align-items:center; line-height:1; color:#07925f!important; text-shadow:0 0 14px rgba(255,255,255,.35),0 2px 0 rgba(0,0,0,.9)!important; }
+.main-show .hero .ib-stamp-time{ color:#d4a017!important; text-shadow:0 0 10px rgba(31,191,143,.95),0 0 24px rgba(31,191,143,.55),0 2px 0 rgba(0,0,0,.9)!important; }
 .main-show .hero .ib-dtiles{ display:inline-flex; align-items:center; vertical-align:middle; }
 .main-show .hero .ib-stamp .live-dot{ width:15px!important; height:15px!important; flex:0 0 15px!important; border-radius:50%!important; position:relative; overflow:hidden;
   border:1.6px solid var(--dc,#07925f);
@@ -34332,15 +34325,15 @@ document.addEventListener('keydown', function(ev){
      zero, and the stamp tick would write a growing "· N min ago"
      onto a greeting that is happening now. */
   function stampHTML() {
-    /* THE WINNER RIDES HERE TOO (2026-12-26): this banner's date line was
-       a hand-clone of the old stamp — wide tiles and a flat text time.
-       The one instrument serves it now: the winner's full face, the date
-       and the whole time in tiles, seconds standing. The banner is a
-       live clock, not a posted note, so it still carries no "ago" —
-       the winner's face has none. */
+    /* THE PLAIN LINE RESTORED (hero stamp cure, 2026-12-27): the winner
+       branch is retired — the stamp seats its own fallback's plain form
+       whole: the live dot and the plain date in the dress's green. The
+       plain time stands beside it in the dress's gold — the banner
+       carried a time before the winner rode in, and the hero keeps its
+       time: plain, hour:minute + AM/PM, no seconds. The banner is a
+       live clock, not a posted note, so it carries no "ago". */
     var d = new Date();
-    if (window.__nayaWinnerFace) return '<span class="live-dot" aria-hidden="true"></span>' + window.__nayaWinnerFace(d);
-    return '<span class="live-dot" aria-hidden="true"></span><span class="ib-stamp-date">' + d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }) + '</span>';
+    return '<span class="live-dot" aria-hidden="true"></span><span class="ib-stamp-date">' + d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }) + '</span><span class="ib-stamp-time">' + d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) + '</span>';
   }
   function armStampTick() {
     if (window._gbStampTick) return;
@@ -34348,10 +34341,10 @@ document.addEventListener('keydown', function(ev){
       document.querySelectorAll('.gb-stamp').forEach(function (s) {
         /* Re-render only when the minute turns — comparing serialized
            HTML would churn against the R5 script's own dot colouring. */
-        var m = new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', second: '2-digit' });
+        var m = new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
         if (s._gbMin === m) return;
         s._gbMin = m;
-        s.innerHTML = stampHTML(); /* the winner carries seconds — the tick re-renders each second */
+        s.innerHTML = stampHTML(); /* the plain line turns on the minute */
       });
     }, 1000);
   }
