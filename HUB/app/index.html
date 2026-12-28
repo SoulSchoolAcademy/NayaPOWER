@@ -20759,6 +20759,8 @@ window.NayaSmartBar = {
       if (it) it.click();
       return;
     }
+    if (pairBoardStands()) return;   /* a pair board has since stood: the remembered click
+       belongs to that surface, whose own doors own it from the standing menu */
     if (window.__HubStoryPage) window.__HubStoryPage.open(kind);
   }
   function arm(kind){
@@ -20787,6 +20789,18 @@ window.NayaSmartBar = {
       return;
     }
   });
+  /* THE SURFACE RULE (the captain's ruling, road 2b): the click
+     belongs to the surface the citizen is standing on. A pair board
+     standing in the document — [data-naya-mailboard] on the Mail
+     face, [data-naya-msg] on the Message face — means she stands on
+     that surface, whose own doors (the amd seam's interception) own
+     story/page there. The deck room is the Hub surface's room: the
+     claim below serves the Hub surface only, where no pair board
+     can stand (the Hub's bytes carry neither board). The read is
+     the same standing-state read this desk makes for #ytfBoard. */
+  function pairBoardStands(){
+    return !!document.querySelector('[data-naya-mailboard],[data-naya-msg]');
+  }
   /* Story + Page are claimed in the CAPTURE phase: the amd-doors seam
      (cure10, staged text/plain at ~4.67M, activated during boot) holds
      a capture-phase document listener that takes story/page clicks
@@ -20806,6 +20820,9 @@ window.NayaSmartBar = {
     var sp = t.closest('[data-hub-plus="story"], [data-hub-plus="page"]');
     if (!sp) return;
     var kind = sp.getAttribute('data-hub-plus');
+    if (pairBoardStands()) return;   /* not this desk's click: she stands on the pair
+       surface, and its own doors (the amd seam's interception, registered later
+       on this same node) take the click from here, unstopped */
     e.preventDefault();
     e.stopPropagation();
     /* stopImmediatePropagation, not just stopPropagation: the amd
