@@ -10251,36 +10251,233 @@ t.scrollIntoView({behavior:'smooth'}); },
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', schedule); else schedule();
 })();
 </script>
-<script id="hub-portal-door-v1">
-/* ═══ CREATE A PORTAL — THE DOOR (Addendum 8, 2026-12-21: "Create a
-   Portal is not an option in this" — the ADD menu carried no Portal;
-   census on the live bytes: the string stood 0 times). The door now
-   stands in the ADD options in the menu's own family form. Its act
-   opens the PHONE, centred — a fill/create act under the pop-up
-   law's final form, in the family's standing phone furniture (the
-   .door-walk overlay + the .sn-walk-phone column the tabs seam
-   seats) — presenting THE ROAD'S FIRST STEP under the corrected
-   Portal model of record (2026-12-20):
-     1 · the Feature Board — it already stands in the Template
-         library; nothing is created; its button is wired to the
-         owner's buy link; NO PRICE FIELD anywhere (a free portal
-         carries no buy link);
-     2 · the existing code gate — the citizen's code is the
-         universal key;
-     3 · ordinary boards behind it, built board by board in the
-         Universal Template.
-   The full Portal build-out is the Portals programme's own work
-   and is named remaining there; this door is the commission's —
-   the item, the phone, and the road's first step, truthfully
-   presented, with no act faked and no destination guessed (no live
-   Template address stands in the record; the phone carries none). ═══ */
+<script id="hub-portal-road-v2">
+/* ═══ CREATE A PORTAL — THE ROAD (Shawn's ruling, live call 2026-12-28
+   ~08:17 MST: Create a Portal pulling up a text page is CONVICTED —
+   the CREATE A PORTAL overlay stood as a wall of text describing the
+   road instead of opening it. Create a Portal must work like Add a
+   Page / Create a Story — the Universal Template creation road
+   itself. Add a Page: clicking forward goes to the next page. Create
+   a Story: clicking in goes into the story, clicking over goes to
+   the next chapter. The Portal is the same template; its only
+   differences are (a) the entrance page — the portal page the
+   visitor lands on — and (b) a lock on it: a password/code they
+   enter to get into the content area. Behind the gate, the content
+   area is ordinary Universal Template boards.)
+   This seam REPLACES hub-portal-door-v1 whole — the text wall is
+   out, and the act opens the road:
+   · the phone (the family's standing furniture — the .door-walk
+     overlay + the .sn-walk-phone column, dressed by
+     hub-portal-phone-cure-v1, fields in the doors' .amd-in
+     construction) carries the working form: the Portal's name with
+     its address standing live under the field, the code — its lock —
+     and the citizen's standing Portals, one press to re-open;
+   · Build hands the citizen to the Template itself — the k6
+     engine's third kind ('portal': the entrance board first,
+     ordinary boards behind it), standing in the Hub room in owner
+     mode, exactly as Story and Page stand;
+   · closing the builder PUBLISHES: this seam reads the deck's
+     boards out of the frame and writes the Portal's row to the
+     store (IB-VAULT-<alias>-PT-<slug> — the world rows' own shape,
+     through the seams' standing store road) AND its public face
+     (IB-POST-<alias>-PT-<slug> — writeWorld's founding-post
+     pattern; the store's policy keeps vault rows invisible to the
+     anonymous read, proven 2026-12-28, so the visitor's arrival
+     reads the public row), so the Portal stands at its address,
+     nayanet.app/<slug>, whose claim target is this Hub with
+     ?portal=<slug>;
+   · a visitor arriving with ?portal=<slug> is handed the same
+     document in visitor mode: the entrance page stands, the lock
+     stands on it, and the gate inside the document (the k6 engine's
+     PORTAL_GATE chunk) keeps the content boards behind the code
+     until the code is entered.
+   NO PRICE FIELD stands anywhere on this road — a free Portal
+   carries no buy link (the Portal record of 2026-12-20). ═══ */
 (function () {
   'use strict';
-  if (window.__hubPortalDoor) return;
-  window.__hubPortalDoor = true;
-  function openPortalPhone() {
+  if (window.__hubPortalRoad) return;
+  window.__hubPortalRoad = 'portal-road-20261228-v2';
+  var CFG = window.NayaLiveFeedConfig || {};
+  var SB = CFG.url || 'https://dahisasgpfvziswqvmvm.supabase.co';
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function alias() {
+    try { var a = (localStorage.getItem('nayanet_smart_alias') || '').trim().toLowerCase(); if (a) return a; } catch (e) {}
+    try { if (window.PAGE_ALIAS) return String(window.PAGE_ALIAS).trim().toLowerCase(); } catch (e) {}
+    return '';
+  }
+  function pathSlug(s) {
+    return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '').slice(0, 48);
+  }
+  /* the seams' standing store road — the nw-seam's shape, verbatim in
+     contract: IB-VAULT rows ride the vault session, the rest the
+     page's own anon key */
+  function api(path, opts) {
+    opts = opts || {};
+    var isV = String(path).indexOf('IB-VAULT') > -1 || /"ib_id"\s*:\s*"IB-VAULT-/.test(String(opts.body || ''));
+    if (isV && window.NayaVaultSession) return window.NayaVaultSession().then(function (tok) { return apiSend(path, opts, tok || ''); });
+    return apiSend(path, opts, '');
+  }
+  function apiSend(path, opts, tok) {
+    var h = { 'apikey': CFG.key, 'Authorization': 'Bearer ' + (tok || CFG.key) };
+    Object.keys(opts.headers || {}).forEach(function (k) { h[k] = opts.headers[k]; });
+    return fetch(SB + path, { method: opts.method || 'GET', headers: h, body: opts.body })
+      .then(function (r) {
+        if (!r.ok) return r.text().then(function (t) { var e = new Error('store ' + r.status + ' ' + t.slice(0, 120)); e.status = r.status; throw e; });
+        return r.status === 204 ? null : r.json().catch(function () { return null; });
+      });
+  }
+  function rowId(a, slug) { return 'IB-VAULT-' + a + '-PT-' + slug; }
+  function parseMeta(row) {
+    try { return JSON.parse((row && (row.machine_note || row.human_note)) || '{}'); } catch (e) { return {}; }
+  }
+  function readRowById(id) {
+    return api('/rest/v1/hub_smart_notes?ib_id=eq.' + encodeURIComponent(id) + '&select=ib_id,author,title,human_note,machine_note,note_created')
+      .then(function (rows) { return (rows && rows.length) ? rows[0] : null; });
+  }
+  /* the visitor's read rides the Portal's PUBLIC row: the store's
+     standing policy keeps IB-VAULT rows invisible to the anonymous
+     read (proven 2026-12-28: the vault world rows and the vault
+     portal row both read [] anon, while IB-POST rows read) — the
+     same reason writeWorld gives every world a founding POST row
+     as its public face. The publish writes that face for the
+     Portal (below); the visitor reads it here, no session needed. */
+  function publicRowId(a, slug) { return 'IB-POST-' + a + '-PT-' + slug; }
+  function readPortalBySlug(slug) {
+    return fetch(SB + '/rest/v1/hub_smart_notes?ib_id=like.*-PT-' + slug + '&select=ib_id,author,title,human_note,machine_note,note_created',
+      { headers: { 'apikey': CFG.key, 'Authorization': 'Bearer ' + CFG.key }, cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (rows) {
+        if (!rows) return null;
+        for (var i = 0; i < rows.length; i++) {
+          if (String(rows[i].ib_id).indexOf('IB-POST-') === 0) return rows[i];
+        }
+        return null;
+      })
+      .catch(function () { return null; });
+  }
+  function writePublicRow(a, meta) {
+    var row = {
+      ib_id: publicRowId(a, meta.slug), title: 'Portal — ' + meta.name + ' [portal]',
+      nutshell: 'The entrance to ' + meta.name + ' — its page, its lock, and the boards behind it.',
+      human_note: JSON.stringify(meta), machine_note: JSON.stringify(meta),
+      source: 'citizen-smart-note', author: a, note_created: meta.created
+    };
+    var patch = function () {
+      return apiSend('/rest/v1/hub_smart_notes?ib_id=eq.' + encodeURIComponent(row.ib_id), {
+        method: 'PATCH', headers: { 'Content-Type': 'application/json', 'Prefer': 'return=representation' },
+        body: JSON.stringify(row)
+      });
+    };
+    return apiSend('/rest/v1/hub_smart_notes?ib_id=eq.' + encodeURIComponent(row.ib_id) + '&select=ib_id')
+      .then(function (rows) {
+        if (rows && rows.length) return patch();
+        return apiSend('/rest/v1/hub_smart_notes', {
+          method: 'POST', headers: { 'Content-Type': 'application/json', 'Prefer': 'return=representation' },
+          body: JSON.stringify(row)
+        }).catch(function (e) { if (e && e.status === 409) return patch(); throw e; });
+      });
+  }
+  function readMyPortals(a) {
+    return api('/rest/v1/hub_smart_notes?ib_id=like.IB-VAULT-' + a + '-PT-*&select=ib_id,author,title,human_note,machine_note,note_created&order=note_created.asc')
+      .then(function (rows) { return rows || []; })
+      .catch(function () { return []; });
+  }
+  function writePortalRow(row) {
+    var patch = function () {
+      return api('/rest/v1/hub_smart_notes?ib_id=eq.' + encodeURIComponent(row.ib_id), {
+        method: 'PATCH', headers: { 'Content-Type': 'application/json', 'Prefer': 'return=representation' },
+        body: JSON.stringify(row)
+      });
+    };
+    return readRowById(row.ib_id).then(function (old) {
+      if (old) return patch();
+      return api('/rest/v1/hub_smart_notes', {
+        method: 'POST', headers: { 'Content-Type': 'application/json', 'Prefer': 'return=representation' },
+        body: JSON.stringify(row)
+      }).catch(function (e) { if (e && e.status === 409) return patch(); throw e; });
+    });
+  }
+
+  /* ---------- publish on close: the builder's boards become the
+     Portal's standing boards at its address ---------- */
+  var building = null;      /* {name, slug, code, created} while the builder stands */
+  var closeWrapped = false;
+  function publishPortal(b, groups) {
+    var a = alias(); if (!a) return Promise.resolve(false);
+    var id = rowId(a, b.slug);
+    return readRowById(id).then(function (old) {
+      var oldMeta = old ? parseMeta(old) : {};
+      var meta = {
+        portal: 1, name: b.name, title: b.name, slug: b.slug, code: b.code,
+        path: 'https://nayanet.app/' + b.slug,
+        groups: groups || oldMeta.groups || null,
+        created: oldMeta.created || b.created || new Date().toISOString(),
+        updated: new Date().toISOString()
+      };
+      var row = {
+        ib_id: id, title: 'Portal — ' + b.name + ' [portal]',
+        nutshell: 'The entrance to ' + b.name + ' — its page, its lock, and the boards behind it.',
+        human_note: JSON.stringify(meta), machine_note: JSON.stringify(meta),
+        source: 'vault-citizen-save', author: a, note_created: meta.created
+      };
+      return writePortalRow(row).then(function () {
+        /* the public face rides with the record — the founding-post
+           pattern: without it the visitor's anonymous read cannot
+           see the Portal at its address (the vault row is private) */
+        var pub = Object.assign({}, meta, { public: 1 });
+        return writePublicRow(a, pub).then(function () {
+          try { if (window.ActivityLog) ActivityLog.log('portal', 'Your Portal ' + b.name + ' stands at nayanet.app/' + b.slug, 'spark', '#263882'); } catch (e) {}
+          return true;
+        });
+      });
+    }).catch(function () { return false; });
+  }
+  function ensureCloseWrap() {
+    if (closeWrapped) return;
+    var orig = window.uhCloseRoom;
+    if (typeof orig !== 'function' || orig.__portalWrapped) { closeWrapped = !!orig; return; }
+    var wrapped = function () {
+      var b = building; building = null;
+      if (!b) return orig.apply(this, arguments);
+      var groups = null;
+      try {
+        var f = document.getElementById('uhRoomFrame');
+        var w = f && f.contentWindow;
+        if (w && w.GROUPS) groups = JSON.parse(JSON.stringify(w.GROUPS));
+      } catch (e) {}
+      var self = this, args = arguments;
+      return publishPortal(b, groups).then(
+        function () { return orig.apply(self, args); },
+        function () { return orig.apply(self, args); });
+    };
+    wrapped.__portalWrapped = true;
+    window.uhCloseRoom = wrapped;
+    closeWrapped = true;
+  }
+
+  /* ---------- the creation road itself: the engine, waited for the
+     way the k6-early desk waits ---------- */
+  function openWhenReady(kind, override) {
+    var n = 0;
+    var iv = setInterval(function () {
+      n++;
+      if (window.__HubStoryPage) {
+        clearInterval(iv);
+        window.__HubStoryPage.open(kind, override);
+      } else if (n > 240) clearInterval(iv);
+    }, 500);
+  }
+
+  /* ---------- the form — the phone, carrying the working road ---------- */
+  function openPortalForm() {
     var old = document.getElementById('snPortalWalk');
     if (old) old.remove();
+    var a = alias();
     var ov = document.createElement('div');
     ov.className = 'door-walk';
     ov.id = 'snPortalWalk';
@@ -10292,29 +10489,115 @@ t.scrollIntoView({behavior:'smooth'}); },
     sec.setAttribute('aria-label', 'Create a Portal');
     sec.innerHTML =
       '<h3>Create a Portal</h3>' +
-      '<p>A Portal is your own entrance — the page your people land on for your memberships, clubs, courses and lessons. It is built in the Universal Template, board by board. Here is the road:</p>' +
-      '<p><strong>Step 1 — the Feature Board.</strong> Your Portal opens with the Feature Board. It already stands in the Template library — there is nothing to create. Its button is wired to your buy link, and there is no price field anywhere. A free Portal carries no buy link.</p>' +
-      '<p><strong>Step 2 — the code gate.</strong> Your existing code is the key. The people who hold it walk straight in.</p>' +
-      '<p><strong>Step 3 — your boards.</strong> Behind the gate, your Portal is ordinary boards — built one by one, in the Template, in your own words.</p>' +
-      '<p>The building itself is done in the Template, board by board — that is where this road leads, and every Portal on NayaNET is built exactly this way.</p>';
+      '<p>Your Portal is your own entrance — the page your people land on, a code they enter, and your boards behind it, built in the Template, board by board.</p>' +
+      '<div id="ptMine"></div>' +
+      '<label class="amd-lbl" for="ptName">What do you call your Portal?</label>' +
+      '<input class="amd-in" id="ptName" type="text" autocomplete="off" placeholder="Name your Portal">' +
+      '<p id="ptAddr"></p>' +
+      '<label class="amd-lbl" for="ptCode">Set the code — the lock on your Portal</label>' +
+      '<input class="amd-in" id="ptCode" type="text" autocomplete="off" placeholder="The code your people enter">' +
+      '<p id="ptStatus"></p>';
     var b = document.createElement('button');
-    b.type = 'button'; b.className = 'sn-walk-tab'; b.textContent = "That's the road";
-    function close() { ov.remove(); }
-    b.addEventListener('click', close);
-    x.addEventListener('click', close);
-    ov.addEventListener('click', function (e) { if (e.target === ov) close(); });
+    b.type = 'button'; b.className = 'sn-walk-tab'; b.textContent = 'Build your Portal';
     sec.appendChild(b);
     ov.appendChild(sec);
     document.body.appendChild(ov);
+    function close() { ov.remove(); }
+    x.addEventListener('click', close);
+    ov.addEventListener('click', function (e) { if (e.target === ov) close(); });
+    var nameIn = sec.querySelector('#ptName'), codeIn = sec.querySelector('#ptCode'),
+        addr = sec.querySelector('#ptAddr'), status = sec.querySelector('#ptStatus');
+    var picked = null;
+    function drawAddr() {
+      var s = pathSlug(nameIn.value);
+      addr.textContent = s ? ('Your Portal lives at nayanet.app/' + s) : '';
+    }
+    nameIn.addEventListener('input', function () { picked = null; drawAddr(); });
+    if (a) readMyPortals(a).then(function (rows) {
+      var host = sec.querySelector('#ptMine');
+      if (!host || !rows || !rows.length) return;
+      var head = document.createElement('p');
+      head.innerHTML = '<strong>Your Portals</strong> — one press opens it in the Template, ready to build on.';
+      host.appendChild(head);
+      rows.forEach(function (row) {
+        var m = parseMeta(row);
+        if (!m || !m.slug) return;
+        var chip = document.createElement('button');
+        chip.type = 'button'; chip.className = 'sn-walk-tab';
+        chip.textContent = (m.name || m.slug) + ' — nayanet.app/' + m.slug;
+        chip.addEventListener('click', function () {
+          picked = m;
+          nameIn.value = m.name || '';
+          codeIn.value = m.code || '';
+          drawAddr();
+          status.textContent = 'That is your standing Portal — Build opens it in the Template, and closing the builder publishes your changes to its address.';
+        });
+        host.appendChild(chip);
+      });
+    });
+    b.addEventListener('click', function () {
+      var name = (nameIn.value || '').replace(/\s+/g, ' ').trim();
+      var code = (codeIn.value || '').trim();
+      var slug = pathSlug(name);
+      if (!a) { status.textContent = 'Your name is not claimed on this device yet — claim it first, then create. A Portal needs its creator.'; return; }
+      if (!name || !slug) { status.textContent = 'Name your Portal first — its name is its address.'; try { nameIn.focus(); } catch (e) {} return; }
+      if (!code) { status.textContent = 'Set the code first — the lock is half of what a Portal is. Your people enter it to walk in.'; try { codeIn.focus(); } catch (e) {} return; }
+      status.textContent = 'Opening the Template…';
+      var meta = { name: name, slug: slug, code: code };
+      var go = function (groups, created) {
+        building = { name: name, slug: slug, code: code, created: created || null };
+        ensureCloseWrap();
+        close();
+        openWhenReady('portal', { meta: meta, groups: groups || null, alias: a });
+      };
+      if (picked && picked.slug === slug && picked.groups) { go(picked.groups, picked.created); return; }
+      readRowById(rowId(a, slug)).then(function (row) {
+        var m = row ? parseMeta(row) : null;
+        go(m && m.groups ? m.groups : null, m ? m.created : null);
+      }).catch(function () { go(null, null); });
+    });
+    try { nameIn.focus(); } catch (e) {}
   }
+
+  /* ---------- the visitor's arrival: ?portal=<slug> on the Hub ---------- */
+  function portalParam() {
+    try { var s = new URLSearchParams(location.search).get('portal'); if (s) return pathSlug(s); } catch (e) {}
+    return '';
+  }
+  function arrive() {
+    var slug = portalParam();
+    if (!slug) return;
+    var n = 0;
+    var iv = setInterval(function () {
+      n++;
+      if (window.__HubStoryPage) {
+        clearInterval(iv);
+        readPortalBySlug(slug).then(function (row) {
+          if (!row) return;
+          var m = parseMeta(row);
+          if (!m || !m.portal) return;
+          window.__HubStoryPage.open('portal', {
+            visitor: true, title: m.name || 'Portal', alias: row.author || '',
+            meta: { name: m.name || '', slug: m.slug || slug, code: m.code || '' },
+            groups: m.groups || null
+          });
+        });
+      } else if (n > 240) clearInterval(iv);
+    }, 500);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', arrive); else arrive();
+
+  /* ---------- the act's seat: the ADD menu's Portal row, the
+     convicted door's own capture seat ---------- */
   document.addEventListener('click', function (e) {
     var t = e.target && e.target.closest ? e.target.closest('[data-hub-plus="portal"]') : null;
     if (!t) return;
     e.preventDefault(); e.stopPropagation();
     if (window.hubClosePlusMenus) window.hubClosePlusMenus();
-    openPortalPhone();
+    openPortalForm();
   }, true);
 })();
+
 </script>
 
 
@@ -45385,7 +45668,8 @@ window.NAYA_PICS = ['https://nayanet.app/nayapic-naya-narzan.webp','/nayapic-nay
 };
   var GROUPS = {"story": [{"t": "New Chapter", "img": 13, "layout": "full", "serves": "Add a Story, Add a Page, Intel Today, Daily Intelligence Reports, Skills, About", "announce": {"level": "[ A NEW CHAPTER ]", "hook": "The hook for this chapter — the one line that makes a reader want to walk in.", "name": "NEW CHAPTER", "nutshell": "In a nutshell: a little preview of what this chapter is about — write yours here, in one or two plain sentences."}, "a": "A new chapter starts here — a titled part of the whole, holding the blocks that belong to it. Tap the little toolbar on the board and write it into yours: every change is kept the moment you make it.", "b": "Chapters are how the walk stays a journey: the reader always knows where they are, what this part is, and that the next part opens exactly where this one closes.", "d": ["The Chapter Board: a titled part of the whole, standing on its own screen, holding the blocks that belong to it.", "A page without chapters is one long drop. A reader who cannot say where they are is a reader about to leave.", "It means the page reads like a book, not a pile — every part named, and the name a promise the boards after it keep.", "Write the chapter’s name into its words, then add its boards after it, one at a time, until the part is whole. Then open the next chapter.", "You get a page that can grow forever without ever getting lost — and readers who always know where they stand.", "The Story of the Wisdom Ladder itself: chapter after chapter, each opening on a board like this one, each holding the boards that belong to it."]}, {"t": "New Board", "img": 13, "layout": "thirds", "a": "A new board, added to your page. It stands here ready — tap the little toolbar on the board and make it yours: an image, a video, or your own words.", "b": "Boards are added one at a time, right where you stand in the walk, in any of the four arrangements. There is no limit — a page grows the way a document grows, board after board.", "d": ["A board added by the plus, in the arrangement you chose, at the place you chose.", "A page that can grow is a page that stays alive — new boards arrive the moment their content does.", "It means the page is yours to continue, not a finished thing you merely visit.", "Tap the little toolbar on the board and choose: image, video, or text. It changes in place and stays changed.", "You get room — exactly when you need it, exactly where you are standing.", "This board itself: added by a tap on the plus, like every board you will add after it."]}], "page": [{"t": "New Board", "img": 13, "layout": "thirds", "a": "A new board, added to your page. It stands here ready — tap the little toolbar on the board and make it yours: an image, a video, or your own words.", "b": "Boards are added one at a time, right where you stand in the walk, in any of the four arrangements. There is no limit — a page grows the way a document grows, board after board.", "d": ["A board added by the plus, in the arrangement you chose, at the place you chose.", "A page that can grow is a page that stays alive — new boards arrive the moment their content does.", "It means the page is yours to continue, not a finished thing you merely visit.", "Tap the little toolbar on the board and choose: image, video, or text. It changes in place and stays changed.", "You get room — exactly when you need it, exactly where you are standing.", "This board itself: added by a tap on the plus, like every board you will add after it."]}, {"t": "New Board", "img": 13, "layout": "full", "a": "A new board, added to your page. It stands here ready — tap the little toolbar on the board and make it yours: an image, a video, or your own words.", "b": "Boards are added one at a time, right where you stand in the walk, in any of the four arrangements. There is no limit — a page grows the way a document grows, board after board.", "d": ["A board added by the plus, in the arrangement you chose, at the place you chose.", "A page that can grow is a page that stays alive — new boards arrive the moment their content does.", "It means the page is yours to continue, not a finished thing you merely visit.", "Tap the little toolbar on the board and choose: image, video, or text. It changes in place and stays changed.", "You get room — exactly when you need it, exactly where you are standing.", "This board itself: added by a tap on the plus, like every board you will add after it."]}]};
   var KEYS = ['naya-queen-v1', 'naya-queen-depth-v1', 'naya-queen-audio-v1'];
-  var STASH = { story: 'nayanet.hub.k6.story', page: 'nayanet.hub.k6.page' };
+  var STASH = { story: 'nayanet.hub.k6.story', page: 'nayanet.hub.k6.page', portal: 'nayanet.hub.k6.portal' };
+  var portalSlug = null, portalMeta = null;   /* the standing Portal's slug + lock, while its kind stands open */
   var owner = null;      /* which kind's store the live keys currently hold */
   var openKind = null;
   var snapTimer = null;
@@ -45394,24 +45678,31 @@ window.NAYA_PICS = ['https://nayanet.app/nayapic-naya-narzan.webp','/nayapic-nay
   function alias(){
     try { return (window.__nayaAlias || localStorage.getItem('nayanet_smart_alias') || '').trim(); } catch(e){ return ''; }
   }
+  function stashKey(kind){
+    return (kind === 'portal' && portalSlug) ? STASH.portal + '.' + portalSlug : STASH[kind];
+  }
   function stash(kind){
     if (!kind) return;
     var bag = {};
     KEYS.forEach(function(k){ var v = lsGet(k); if (v !== null) bag[k] = v; });
-    lsSet(STASH[kind], JSON.stringify(bag));
+    lsSet(stashKey(kind), JSON.stringify(bag));
   }
   function restore(kind){
-    var raw = lsGet(STASH[kind]); var bag = {};
+    var raw = lsGet(stashKey(kind)); var bag = {};
     try { bag = JSON.parse(raw || '{}') || {}; } catch(e){}
     KEYS.forEach(function(k){ lsSet(k, (k in bag) ? bag[k] : null); });
   }
-  function seedFor(kind){
-    var store = { alias: alias() || 'NAYA', mode: 'owner', mark: 'logo', markImg: '',
+  function seedFor(kind, override){
+    var store = { alias: (override && override.alias) || alias() || 'NAYA',
+      mode: (override && override.visitor) ? 'visitor' : 'owner', mark: 'logo', markImg: '',
       added: [], seeded: true, deleted: {}, coverHidden: [], btns: {}, ops: [] };
     var depth = { depth: {}, img: {}, vid: {}, txt: {}, aud: {}, behind: {} };
-    return JSON.stringify({ v: 1, baked: new Date().toISOString(), stores: {
+    var stores = {
       'naya-queen-v1': JSON.stringify(store),
-      'naya-queen-depth-v1': JSON.stringify(depth) } });
+      'naya-queen-depth-v1': JSON.stringify(depth) };
+    if (kind === 'portal' && portalMeta)
+      stores['naya-portal-v1'] = JSON.stringify({ name: portalMeta.name || '', slug: portalMeta.slug || '', code: portalMeta.code || '' });
+    return JSON.stringify({ v: 1, baked: new Date().toISOString(), stores: stores });
   }
   var PAGE_NO_CHAPTERS = '<script>\n'
     + '/* K6 PAGE KIND — a page has no chapters: the Chapter row is taken\n'
@@ -45425,31 +45716,66 @@ window.NAYA_PICS = ['https://nayanet.app/nayapic-naya-narzan.webp','/nayapic-nay
     + '  strip();\n'
     + '})();\n'
     + '<\/script>\n';
-  function buildDoc(kind){
+  /* PORTAL STARTERS — the entrance board first (the portal page the
+     visitor lands on, titled with the Portal's own name), then the
+     Template's own board starters as the content boards. The entrance
+     takes the story chapter starter's shape; the content boards ARE
+     the page starters (GROUPS.page), taken in place. */
+  function portalStarters(){
+    var name = (portalMeta && portalMeta.name) || 'New Portal';
+    var entrance = {
+      t: name, img: 13, layout: 'full',
+      serves: 'Create a Portal',
+      announce: { level: '[ YOUR PORTAL ]',
+        hook: 'The page your people land on — make it worth their stop.',
+        name: name.toUpperCase(),
+        nutshell: 'In a nutshell: this is your entrance — the first thing a visitor sees when they arrive at your Portal. Write yours here, in one or two plain sentences.' },
+      a: 'This is your entrance page — the page a visitor lands on when they come to your Portal. It stands in front of your boards, and your lock stands on it: a visitor reads this page, enters your code, and walks in.',
+      b: 'Behind this page stand your boards — ordinary Template boards, any content you like. Build them the way you build any page: one board at a time, right where you stand.',
+      d: ['The Entrance Board: the portal page itself, standing first, carrying the lock.',
+        'An entrance is a promise. The boards behind it keep it.',
+        'It means a visitor always knows whose door they are at — and the door only opens with the code.',
+        'Write this page into yours: its title, its words, its picture. Then add your boards behind it, one at a time.',
+        'You get your own gated entrance on NayaNET — your page, your code, your boards behind it.',
+        'This Portal itself: an entrance page and its boards, made in the Template like every page and story.']
+    };
+    return [entrance, GROUPS.page[0], GROUPS.page[1]];
+  }
+  var PORTAL_GATE = '<script id="portal-gate-v1">\n' + "(function(){\n  /* PORTAL GATE - the lock on the entrance page. This chunk rides\n     only a Portal document (the k6 engine seats it for kind\n     'portal', beside PAGE_NO_CHAPTERS' seat for kind 'page'). It\n     reads the Portal's name and code out of the baked seed's own\n     naya-portal-v1 store. In owner mode it never stands - the\n     builder builds freely. For a visitor it seats the lock panel on\n     the entrance page and holds the deck's own step roads (the\n     forward step, the over step, and the depth) at the entrance\n     board until the code is entered; the right code lifts the lock\n     for the visit (sessionStorage), the wrong code leaves it\n     standing. The panel is dressed by the document's own\n     constructions: the clone-url field, the clone-row act with its\n     ball, and the indigo of the Portal's own menu seat. */\n  var meta = null;\n  try {\n    var el = document.getElementById('naya-baked-seed');\n    var o = JSON.parse((el && el.textContent) || '{}');\n    var s = o && o.stores && o.stores['naya-portal-v1'];\n    if (s) meta = JSON.parse(s);\n  } catch (e) {}\n  if (!meta || !meta.code) return;\n  var isOwner = false;\n  try { isOwner = !!(window.store && window.store.mode === 'owner'); } catch (e) {}\n  if (isOwner) return;\n  var KEY = 'naya-portal-unlocked-' + (meta.slug || '');\n  function unlocked(){ try { return sessionStorage.getItem(KEY) === '1'; } catch (e) { return false; } }\n  if (unlocked()) return;\n  var locked = true;\n  function wrap(name){\n    var orig = window[name];\n    if (typeof orig !== 'function' || orig.__portalGate) return;\n    var w = function(){ if (locked) return; return orig.apply(this, arguments); };\n    w.__portalGate = true; w.__portalOrig = orig;\n    window[name] = w;\n  }\n  function unwrap(name){\n    var w = window[name];\n    if (w && w.__portalGate && w.__portalOrig) window[name] = w.__portalOrig;\n  }\n  wrap('__stepForward'); wrap('__overForward'); wrap('openDepth');\n  var style = document.createElement('style');\n  style.textContent = '.portal-gate{position:fixed;left:50%;transform:translateX(-50%);bottom:92px;width:min(520px,92vw);z-index:9990;box-sizing:border-box;background:linear-gradient(180deg,#17181d,#0b0b0e);border:1px solid rgba(255,255,255,.22);border-radius:18px;padding:18px;color:#fff;box-shadow:0 24px 60px rgba(0,0,0,.55)}'\n    + '.portal-gate h3{margin:0 0 6px;font-family:Marcellus,serif;font-size:25px;font-weight:400;color:#fff}'\n    + '.portal-gate p{margin:0 0 12px;font-size:17px;line-height:1.45;color:#fff}'\n    + '.portal-gate .pg-note{margin:10px 0 0;min-height:24px}'\n    + '.portal-gate .pg-code{width:100%;box-sizing:border-box;margin:0 0 10px;display:block}';\n  document.head.appendChild(style);\n  function build(){\n    if (document.querySelector('.portal-gate')) return;\n    var p = document.createElement('div');\n    p.className = 'portal-gate';\n    var h = document.createElement('h3'); h.textContent = meta.name || 'Portal';\n    var t = document.createElement('p'); t.textContent = 'This Portal is locked. Enter its code to walk in - the boards behind this page are its content.';\n    var inp = document.createElement('input');\n    inp.type = 'text'; inp.className = 'clone-url pg-code'; inp.setAttribute('placeholder', 'Enter the code'); inp.setAttribute('autocomplete', 'off');\n    var row = document.createElement('button');\n    row.type = 'button'; row.className = 'clone-row'; row.setAttribute('data-act', 'portal-enter');\n    row.setAttribute('style', '--c:#263882;--cg:#2638828c');\n    row.innerHTML = '<span class=\"ball\"><span class=\"marbleflow\"></span></span><span class=\"lbl\">Enter</span>';\n    var note = document.createElement('p'); note.className = 'pg-note';\n    function enter(){\n      var v = (inp.value || '').trim();\n      if (v && v === meta.code) {\n        locked = false;\n        try { sessionStorage.setItem(KEY, '1'); } catch (e) {}\n        unwrap('__stepForward'); unwrap('__overForward'); unwrap('openDepth');\n        if (p.parentNode) p.parentNode.removeChild(p);\n      } else {\n        note.textContent = 'That code did not open this Portal - check it and try again.';\n        inp.value = ''; try { inp.focus(); } catch (e) {}\n      }\n    }\n    row.addEventListener('click', enter);\n    inp.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') enter(); });\n    p.appendChild(h); p.appendChild(t); p.appendChild(inp); p.appendChild(row); p.appendChild(note);\n    document.body.appendChild(p);\n    try { inp.focus(); } catch (e) {}\n  }\n  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();\n})();\n" + '\n<\/script>\n';
+  function buildDoc(kind, override){
+    if (kind === 'portal' && override && override.meta) portalMeta = override.meta;
+    var groups = (override && override.groups) || (kind === 'portal' ? portalStarters() : GROUPS[kind]);
     return CH.head
-      + CH.bodyA + seedFor(kind) + '</' + 'script>'
+      + CH.bodyA + seedFor(kind, override) + '</' + 'script>'
       + CH.bodyB
       + CH.bigPre + CH.pimg0 + ',' + CH.pimg1 + ']' + CH.mid1
       + CH.pface + CH.mid2 + CH.pball + CH.mid3 + CH.plogo + CH.mid4
       + 'var BIMG = [];'
       + CH.mid5
-      + CH.engA + JSON.stringify(GROUPS[kind]) + CH.engB
+      + CH.engA + JSON.stringify(groups) + CH.engB
       + '</' + 'script>'
       + CH.tail
       + (kind === 'page' ? PAGE_NO_CHAPTERS : '')
+      + (kind === 'portal' ? PORTAL_GATE : '')
       + CH.docTail;
   }
-  function open(kind){
+  function open(kind, override){
     var room = document.getElementById('uhRoom'), frame = document.getElementById('uhRoomFrame'),
         body = document.getElementById('uhRoomBody'), title = document.getElementById('uhRoomTitle');
     if (!room || !frame) return;
+    if (kind === 'portal'){
+      var nslug = (override && override.meta && override.meta.slug) || null;
+      if (owner === 'portal' && portalSlug && nslug && portalSlug !== nslug){ stash('portal'); owner = null; }
+      portalSlug = nslug; portalMeta = (override && override.meta) || null;
+    }
     if (owner && owner !== kind) stash(owner);
     if (owner !== kind){ restore(kind); owner = kind; }
     openKind = kind;
-    if (title) title.textContent = (kind === 'story') ? 'Create a Story' : 'Add a Page';
+    if (title) title.textContent = (kind === 'story') ? 'Create a Story'
+      : (kind === 'portal') ? ((override && override.title) || 'Create a Portal') : 'Add a Page';
     if (body) body.style.display = 'none';
     frame.style.display = '';
-    frame.srcdoc = buildDoc(kind);
+    frame.srcdoc = buildDoc(kind, override);
     room.classList.add('on');
     if (window.hubClosePlusMenus) window.hubClosePlusMenus();
     if (snapTimer) clearInterval(snapTimer);
@@ -45457,6 +45783,7 @@ window.NAYA_PICS = ['https://nayanet.app/nayapic-naya-narzan.webp','/nayapic-nay
   }
   function onClose(){
     if (openKind){ stash(openKind); owner = null; openKind = null; }
+    portalSlug = null; portalMeta = null;
     if (snapTimer){ clearInterval(snapTimer); snapTimer = null; }
     var frame = document.getElementById('uhRoomFrame');
     if (frame) frame.removeAttribute('srcdoc');
@@ -46020,79 +46347,7 @@ window.NAYA_PICS = ['https://nayanet.app/nayapic-naya-narzan.webp','/nayapic-nay
 #snPortalWalk .bd-guide-steps{font-size:19px;line-height:1.6;color:#fff;margin:0 0 12px;padding-left:24px;text-align:left;font-family:Marcellus,Georgia,serif}
 #snPortalWalk .bd-guide-ex{font-size:17px;line-height:1.6;color:#fff;margin:0;text-align:left}
 </style>
-<script id="hub-r2-portal-phone-v1">
-/* ROUND 2 CURE 4 \u2014 THE FIRST TAP STANDS THE PHONE (PC-15 at its
-   root; the captain's re-walk LEG 3, 2026-12-21: ADD \u2192 Create a
-   Portal opened a centred ~480px text column \u2014 the
-   .sn-walk-phone text box Cure C dressed \u2014 not the walkthrough
-   phone). THE DECISION, with its reason: the explainer card becomes
-   the phone's own first screen in the phone's own dress \u2014 the
-   walk's guide card (.bd-guide-card, the furniture the walk itself
-   explains with) standing inside the walk's phone frame
-   (.bd-phone/.bd-inner/status bar, harvested in the companion
-   style seam from the official walk build, sha256 8c96a1f6\u2026).
-   The words are the standing door's own, verbatim; the road they
-   carry is the corrected Portal model of record (the Feature
-   Board flow \u00b7 the existing code gate \u00b7 ordinary boards \u2014
-   NO PRICE FIELD anywhere). The card's "That's the road" button
-   does not survive: the phone's own closes (the guide \u00d7, the
-   overlay \u00d7, the backdrop, Escape \u2014 Cure C's standing handler)
-   are its closes, as on the walk itself. This listener sits on
-   the WINDOW in capture, ahead of the standing door's document
-   listener, and stops the tap there: hub-portal-door-v1's bytes
-   stand unedited and simply never fire for this click again. */
-(function () {
-  'use strict';
-  if (window.__hubR2PortalPhone) return;
-  window.__hubR2PortalPhone = true;
-  var WIFI = '<svg class="bd-wifi" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#fff" d="M12 18.5c.8 0 1.5.7 1.5 1.5s-.7 1.5-1.5 1.5-1.5-.7-1.5-1.5.7-1.5 1.5-1.5zm0-4.2c1.9 0 3.6.8 4.9 2l-1.5 1.6c-.9-.9-2.1-1.4-3.4-1.4s-2.5.5-3.4 1.4L7.1 16.3c1.3-1.2 3-2 4.9-2zm0-4.3c3 0 5.8 1.2 7.8 3.2l-1.5 1.6c-1.6-1.6-3.8-2.6-6.3-2.6s-4.7 1-6.3 2.6L4.2 13.2C6.2 11.2 9 10 12 10z"/></svg>';
-  function clockText() {
-    var d = new Date();
-    var h = d.getHours() % 12 || 12;
-    var m = ('0' + d.getMinutes()).slice(-2);
-    return h + ':' + m;
-  }
-  function openPortalPhone() {
-    var old = document.getElementById('snPortalWalk');
-    if (old) old.remove();
-    var ov = document.createElement('div');
-    ov.className = 'door-walk';
-    ov.id = 'snPortalWalk';
-    ov.innerHTML =
-      '<button type="button" class="door-x" aria-label="Close">\u2715</button>' +
-      '<div class="bd-phone"><div class="bd-inner">' +
-        '<div class="bd-statusbar"><span class="bd-clock">' + clockText() + '</span>' +
-        '<span class="bd-status-right"><span class="bd-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>' +
-        '<span class="bd-5g">5G</span>' + WIFI +
-        '<span class="bd-batt" aria-hidden="true"><i class="bd-batt-fill"></i></span></span></div>' +
-        '<div class="bd-guide"><div class="bd-guide-card">' +
-          '<button type="button" class="bd-guide-x" aria-label="Close">\u2715</button>' +
-          '<p class="bd-guide-kicker">Create a Portal</p>' +
-          '<h3 class="bd-guide-q">A Portal is your own entrance \u2014 the page your people land on for your memberships, clubs, courses and lessons. It is built in the Universal Template, board by board. Here is the road:</h3>' +
-          '<ol class="bd-guide-steps">' +
-            '<li><strong>The Feature Board.</strong> Your Portal opens with the Feature Board. It already stands in the Template library \u2014 there is nothing to create. Its button is wired to your buy link, and there is no price field anywhere. A free Portal carries no buy link.</li>' +
-            '<li><strong>The code gate.</strong> Your existing code is the key. The people who hold it walk straight in.</li>' +
-            '<li><strong>Your boards.</strong> Behind the gate, your Portal is ordinary boards \u2014 built one by one, in the Template, in your own words.</li>' +
-          '</ol>' +
-          '<p class="bd-guide-ex">The building itself is done in the Template, board by board \u2014 that is where this road leads, and every Portal on NayaNET is built exactly this way.</p>' +
-        '</div></div>' +
-      '</div></div>';
-    function close() { ov.remove(); }
-    ov.querySelector('.door-x').addEventListener('click', close);
-    ov.querySelector('.bd-guide-x').addEventListener('click', close);
-    ov.addEventListener('click', function (e) { if (e.target === ov) close(); });
-    document.body.appendChild(ov);
-  }
-  window.addEventListener('click', function (e) {
-    var t = e.target && e.target.closest ? e.target.closest('[data-hub-plus="portal"]') : null;
-    if (!t) return;
-    e.preventDefault();
-    e.stopPropagation();
-    if (window.hubClosePlusMenus) window.hubClosePlusMenus();
-    openPortalPhone();
-  }, true);
-})();
-</script>
+
 <style id="hub-r3-toprow-v1">
 /* ROUND 3 \u00b7 CURE 1 \u2014 THE BALL IS THE SEAT'S BODY IN EVERY
    STATE. GAP 1's .hub-ico construction (values verbatim from
