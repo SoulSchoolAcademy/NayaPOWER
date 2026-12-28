@@ -3217,6 +3217,55 @@ button, .btn, .tab, .eco-btn, .activity-card {
   .ib-layer-body p { font-size: 17px; }
 }
 
+/* ═══ FEED-CARD CURE 2026-12-27 (Betty, the Feed) — the reaction row and
+   the head acts in the family's board-button construction (the library's
+   board row: jewel ball at the left shoulder, Marcellus word beside it,
+   layered graphite rectangle seated on the board).
+   REST: layered graphite, no glow, no standing light — the primo flat
+   #050607 face, the love/like standing tint + 0 0 22px glow, and the
+   head pills' standing halo are cured at this governing seat.
+   HOVER: light from BEHIND by position in the flow — an outer halo only,
+   the face never lights (LOVE 1 #c62828 · LIKE 2 #c2410c · COMMENT 3
+   #d4a017 · SHARE 4 #07925f; the head row 1 · 2 · 3 in the same flow).
+   PRESSED (.on): the seat dips, the jewel lights, the count stands —
+   no standing halo. The count badge stands in the button's CORNER in
+   the digit-tile dress (graphite tile, rim in the kind's own colour,
+   white digit); the convicted #8e24aa fallback is out of its dress.
+   PHONE: the row stays ONE row — the named .action-word spans come off
+   and the icon stands alone on the button's standing aria-label.
+   The acts are untouched; this block dresses only. ═══ */
+.intel-board .board-actions{display:grid!important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;align-items:center!important;gap:12px!important}
+.intel-board .board-actions-left,.intel-board .board-actions-right{display:flex!important;gap:10px!important;min-width:0!important}
+.intel-board .board-actions-center{display:flex!important;min-width:0!important}
+.intel-board .board-actions-right{justify-content:flex-end!important}
+.intel-board .board-actions .action{--fc-pos:#ffffff;--fc-kind:#ffffff;position:relative!important;overflow:visible!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;min-height:56px!important;padding:8px 18px 8px 10px!important;border-radius:15px!important;border:1px solid rgba(255,255,255,.22)!important;background:radial-gradient(120% 150% at 50% -40%,rgba(255,255,255,.10),transparent 62%),linear-gradient(165deg,#3a3b42,#232429 42%,#15161a 78%,#0c0c0e)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.20),inset 0 0 0 1px rgba(255,255,255,.07),inset 0 -8px 12px -8px rgba(0,0,0,.75),0 7px 14px rgba(0,0,0,.5)!important;color:#fff!important}
+.intel-board .board-actions .action[data-kind="love"]{--fc-pos:#c62828;--fc-kind:#c62828}
+.intel-board .board-actions .action[data-kind="like"]{--fc-pos:#c2410c;--fc-kind:#0f52ba}
+.intel-board .board-actions .action[data-kind="comment"]{--fc-pos:#d4a017;--fc-kind:#07925f}
+.intel-board .board-actions .action[data-kind="share-intel"]{--fc-pos:#07925f;--fc-kind:#07925f}
+.intel-board .board-actions .action .love-heart{width:40px!important;height:40px!important;flex:0 0 40px!important;display:grid!important;place-items:center!important;border-radius:50%!important;background:linear-gradient(180deg,#1d1d26 0%,#0b0b10 60%,#050607 100%)!important;border:1.5px solid var(--fc-kind)!important;box-shadow:0 5px 10px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.4),inset 0 -4px 8px rgba(0,0,0,.65)!important}
+.intel-board .board-actions .action .love-heart svg{width:64%!important;height:64%!important}
+.intel-board .board-actions .action .action-word{font-family:Marcellus,serif;white-space:nowrap}
+.intel-board .board-actions .action:hover,.intel-board .board-actions .action:focus-visible{transform:translateY(-2px)!important;border-color:var(--fc-pos)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.20),inset 0 0 0 1px rgba(255,255,255,.07),inset 0 -8px 12px -8px rgba(0,0,0,.75),0 0 18px -2px var(--fc-pos),0 0 44px -8px var(--fc-pos),0 14px 36px rgba(0,0,0,.65)!important}
+.intel-board .board-actions .action:active{transform:translateY(1px) scale(.985)!important}
+.intel-board .board-actions .action.on{transform:translateY(1px)!important;border-color:var(--fc-pos)!important;background:radial-gradient(120% 150% at 50% -40%,rgba(255,255,255,.05),transparent 62%),linear-gradient(165deg,#232429,#15161a 55%,#0c0c0e)!important;box-shadow:inset 0 2px 6px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.10),inset 0 -4px 8px rgba(0,0,0,.6),0 4px 10px rgba(0,0,0,.55)!important}
+.intel-board .board-actions .action.on .love-heart{filter:brightness(1.22) saturate(1.12)}
+.intel-board .board-actions .action-count{position:absolute!important;top:-9px!important;right:-9px!important;margin:0!important;z-index:3;min-width:24px!important;height:24px!important;padding:0 6px!important;border-radius:8px!important;background:#050607!important;border:2px solid var(--fc-kind)!important;box-shadow:0 4px 10px rgba(0,0,0,.6)!important;color:#fff!important}
+.intel-board .board-top-actions .action,.intel-board .board-top-actions .pill.act{position:relative!important;background:linear-gradient(160deg,#2e2f36,#26272d 38%,#1b1c21 68%,#121317)!important;box-shadow:0 10px 20px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.30),inset 0 -8px 14px rgba(0,0,0,.55)!important}
+.intel-board .board-top-actions>button:nth-of-type(1){--fc-pos:#c62828}
+.intel-board .board-top-actions>button:nth-of-type(2){--fc-pos:#c2410c}
+.intel-board .board-top-actions>button:nth-of-type(3){--fc-pos:#d4a017}
+.intel-board .board-top-actions .action:hover,.intel-board .board-top-actions .pill.act:hover,.intel-board .board-top-actions .action:focus-visible,.intel-board .board-top-actions .pill.act:focus-visible{transform:translateY(-2px)!important;border-color:var(--fc-pos,#ffffff)!important;box-shadow:0 14px 26px rgba(0,0,0,.8),0 0 18px -2px var(--fc-pos,#ffffff),0 0 40px -8px var(--fc-pos,#ffffff),inset 0 1px 0 rgba(255,255,255,.30),inset 0 -8px 14px rgba(0,0,0,.55)!important}
+.intel-board .board-top-actions .action.on,.intel-board .board-top-actions .pill.act.on{transform:translateY(1px)!important;box-shadow:inset 0 2px 6px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.10),0 4px 10px rgba(0,0,0,.55)!important}
+@media (max-width:640px){
+.intel-board .board-actions{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;gap:8px!important;justify-content:space-between!important}
+.intel-board .board-actions-left,.intel-board .board-actions-center,.intel-board .board-actions-right{display:flex!important;gap:8px!important;flex:0 0 auto!important}
+.intel-board .board-actions .action{flex:0 0 auto!important;min-width:54px!important;width:54px!important;height:54px!important;min-height:54px!important;padding:0!important;gap:0!important}
+.intel-board .board-actions .action .love-heart{width:34px!important;height:34px!important;flex-basis:34px!important}
+.intel-board .board-actions .action .action-word{display:none!important}
+.intel-board .board-actions .rate-section{flex:1 1 100%!important}
+}
+
 </style>
 <style>/* css/components.css @ baf1221d9 */
 /* ═══════════════════════════════════════════════════════════════════
@@ -10529,6 +10578,16 @@ window.BoardActions = (() => {
       : defs;
     for (const [label, kind, aria] of defsFor) {
       const b = btn(label, kind, aria);
+      /* FEED-CARD CURE F6 (2026-12-27): the \uFF0B text glyph is out of
+         Create World — the poster pass's seated Create-menu construction
+         stands in its place, taken byte-for-byte (the .fc-pi-ico ball
+         seat, the menu item's own --mc, its globe glyph verbatim); the
+         head words stand in named .action-word spans, as the row's do. */
+      if (kind === 'create-world') {
+        b.innerHTML = '<span class="fc-pi-ico" style="--mc:#6a1b9a" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.6 4 5.7 4 9s-1.4 6.4-4 9c-2.6-2.6-4-5.7-4-9s1.4-6.4 4-9z"/></svg></span><span class="action-word">CREATE WORLD</span>';
+      } else {
+        b.innerHTML = '<span class="action-word">' + label + '</span>';
+      }
       const key = boardId + ':' + kind;
       if (store[key]) { b.classList.add('on'); b.setAttribute('aria-pressed', 'true'); }
       b.addEventListener('click', e => {
@@ -10779,9 +10838,9 @@ window.BoardActions = (() => {
          badge (digit tile) is appended after, untouched. */
       var loveGradId = (kind === 'like' ? 'likeThumb-' : 'loveHeart-') + String(boardId || 'x').replace(/[^a-z0-9]+/gi, '-');
       if (kind === 'like') {
-        b.innerHTML = '<span class="love-heart"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="' + loveGradId + '" cx="35%" cy="30%" r="75%"><stop offset="0%" stop-color="#ffffff"/><stop offset="35%" stop-color="#5b8def"/><stop offset="75%" stop-color="#0f52ba"/><stop offset="100%" stop-color="#0a2f6b"/></radialGradient></defs><path fill="url(#' + loveGradId + ')" d="M2 21h4V9H2v12zM23 10c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z"/></svg></span><span> LIKE</span>';
+        b.innerHTML = '<span class="love-heart"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="' + loveGradId + '" cx="35%" cy="30%" r="75%"><stop offset="0%" stop-color="#ffffff"/><stop offset="35%" stop-color="#5b8def"/><stop offset="75%" stop-color="#0f52ba"/><stop offset="100%" stop-color="#0a2f6b"/></radialGradient></defs><path fill="url(#' + loveGradId + ')" d="M2 21h4V9H2v12zM23 10c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z"/></svg></span><span class="action-word"> LIKE</span>';
       } else {
-        b.innerHTML = '<span class="love-heart"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="' + loveGradId + '" cx="35%" cy="30%" r="75%"><stop offset="0%" stop-color="#ffffff"/><stop offset="35%" stop-color="#d8b4fe"/><stop offset="75%" stop-color="#6a1b9a"/><stop offset="100%" stop-color="#4a0a5e"/></radialGradient></defs><path fill="url(#' + loveGradId + ')" d="M12 20s-7-4.5-9-9c-1.2-2.7.5-6 3.5-6 2 0 3.5 1.5 5.5 4 2-2.5 3.5-4 5.5-4 3 0 4.7 3.3 3.5 6-2 4.5-9 9-9 9z"/></svg></span><span> LOVE</span>';
+        b.innerHTML = '<span class="love-heart"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="' + loveGradId + '" cx="35%" cy="30%" r="75%"><stop offset="0%" stop-color="#ffffff"/><stop offset="35%" stop-color="#c62828"/><stop offset="75%" stop-color="#7a0e18"/><stop offset="100%" stop-color="#7a0e18"/></radialGradient></defs><path fill="url(#' + loveGradId + ')" d="M12 20s-7-4.5-9-9c-1.2-2.7.5-6 3.5-6 2 0 3.5 1.5 5.5 4 2-2.5 3.5-4 5.5-4 3 0 4.7 3.3 3.5 6-2 4.5-9 9-9 9z"/></svg></span><span class="action-word"> LOVE</span>';
       }
       const key = boardId + ':' + kind;
       const countKey = boardId + ':' + kind + ':count';
@@ -10908,7 +10967,7 @@ window.BoardActions = (() => {
        SHARE INTEL takes a jewel glyph in the LOVE/LIKE construction:
        three balls and their links under a radial gradient (white
        top-light, the official green #07925f at its heart), per-card id. */
-    if (share) share.innerHTML = '<span class="love-heart"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="shareJewel-' + String(boardId || 'x').replace(/[^a-z0-9]+/gi, '-') + '" cx="35%" cy="30%" r="75%"><stop offset="0%" stop-color="#ffffff"/><stop offset="35%" stop-color="#35c48d"/><stop offset="75%" stop-color="#07925f"/><stop offset="100%" stop-color="#04503a"/></radialGradient></defs><path fill="none" stroke="url(#shareJewel-' + String(boardId || 'x').replace(/[^a-z0-9]+/gi, '-') + ')" stroke-width="2.4" stroke-linecap="round" d="M8.6 10.8 15.4 6.9M8.6 13.2l6.8 3.9"/><circle cx="18" cy="5" r="3.1" fill="url(#shareJewel-' + String(boardId || 'x').replace(/[^a-z0-9]+/gi, '-') + ')"/><circle cx="6" cy="12" r="3.1" fill="url(#shareJewel-' + String(boardId || 'x').replace(/[^a-z0-9]+/gi, '-') + ')"/><circle cx="18" cy="19" r="3.1" fill="url(#shareJewel-' + String(boardId || 'x').replace(/[^a-z0-9]+/gi, '-') + ')"/></svg></span><span> SHARE INTEL</span>';
+    if (share) share.innerHTML = '<span class="love-heart"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="shareJewel-' + String(boardId || 'x').replace(/[^a-z0-9]+/gi, '-') + '" cx="35%" cy="30%" r="75%"><stop offset="0%" stop-color="#ffffff"/><stop offset="35%" stop-color="#35c48d"/><stop offset="75%" stop-color="#07925f"/><stop offset="100%" stop-color="#04503a"/></radialGradient></defs><path fill="none" stroke="url(#shareJewel-' + String(boardId || 'x').replace(/[^a-z0-9]+/gi, '-') + ')" stroke-width="2.4" stroke-linecap="round" d="M8.6 10.8 15.4 6.9M8.6 13.2l6.8 3.9"/><circle cx="18" cy="5" r="3.1" fill="url(#shareJewel-' + String(boardId || 'x').replace(/[^a-z0-9]+/gi, '-') + ')"/><circle cx="6" cy="12" r="3.1" fill="url(#shareJewel-' + String(boardId || 'x').replace(/[^a-z0-9]+/gi, '-') + ')"/><circle cx="18" cy="19" r="3.1" fill="url(#shareJewel-' + String(boardId || 'x').replace(/[^a-z0-9]+/gi, '-') + ')"/></svg></span><span class="action-word"> SHARE INTEL</span>';
     if (share) share.addEventListener('click', e => {
       e.stopPropagation();
       reactAct(boardId, cur => { const n = Object.assign({}, cur); n.shares = (n.shares || 0) + 1; return n; }); /* POSTER PASS R1: the share stands in the citizen's reactions row */
@@ -10946,7 +11005,7 @@ window.BoardActions = (() => {
        COMMENT takes a jewel glyph in the LOVE/LIKE construction: a speech
        ball with a radial gradient (white top-light at 35%/30%, the
        official light blue #4e98da at its heart), per-card gradient id. */
-    commentBtn.innerHTML = '<span class="love-heart"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="commentBall-' + String(boardId || 'x').replace(/[^a-z0-9]+/gi, '-') + '" cx="35%" cy="30%" r="75%"><stop offset="0%" stop-color="#ffffff"/><stop offset="35%" stop-color="#9ec7ee"/><stop offset="75%" stop-color="#4e98da"/><stop offset="100%" stop-color="#1c4e80"/></radialGradient></defs><path fill="url(#commentBall-' + String(boardId || 'x').replace(/[^a-z0-9]+/gi, '-') + ')" d="M12 3C6.5 3 2 6.9 2 11.7c0 2.7 1.5 5.1 3.8 6.6-.1 1.2-.6 2.8-1.7 4.1 2.3-.2 4.3-1.1 5.7-2.1.7.1 1.4.2 2.2.2 5.5 0 10-3.9 10-8.7S17.5 3 12 3z"/></svg></span><span> COMMENT</span>';
+    commentBtn.innerHTML = '<span class="love-heart"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="commentBall-' + String(boardId || 'x').replace(/[^a-z0-9]+/gi, '-') + '" cx="35%" cy="30%" r="75%"><stop offset="0%" stop-color="#ffffff"/><stop offset="35%" stop-color="#9ec7ee"/><stop offset="75%" stop-color="#4e98da"/><stop offset="100%" stop-color="#1c4e80"/></radialGradient></defs><path fill="url(#commentBall-' + String(boardId || 'x').replace(/[^a-z0-9]+/gi, '-') + ')" d="M12 3C6.5 3 2 6.9 2 11.7c0 2.7 1.5 5.1 3.8 6.6-.1 1.2-.6 2.8-1.7 4.1 2.3-.2 4.3-1.1 5.7-2.1.7.1 1.4.2 2.2.2 5.5 0 10-3.9 10-8.7S17.5 3 12 3z"/></svg></span><span class="action-word"> COMMENT</span>';
     commentBtn.setAttribute('aria-expanded', 'false');
     commentBtn.addEventListener('click', e => {
       e.stopPropagation();
@@ -13223,6 +13282,7 @@ document.addEventListener('click', function(e){
      Same literals, same names — moved, not remade. */
   var WF_HOUR_COLORS = { 1: "#c62828", 2: "#c2410c", 3: "#d4a017", 4: "#07925f", 5: "#0e7490", 6: "#3f51b5", 7: "#8e24aa", 8: "#6d28d9", 9: "#a21caf", 10: "#c62828", 11: "#c62828", 12: "#c62828" };
   window.__nayaWinnerFace = nayaWinnerFace;
+  window.__composerStamp = composerStamp;
   ensureGlobalKeys();
   return shell;
 
@@ -14494,6 +14554,36 @@ window.NayaJewels = (() => {
     return '<span class="wf-date">' + nayaWinnerDate(d) + '</span><span class="wf-sep"> · </span><span class="wf-time">' + wfClockTiles(d) + '</span>';
   }
   function noteStamp(note) {
+    const w = noteStampWhen(note);
+    if (!w) return null;
+    const d = new Date(w.ms);
+    const wrap = el('div', 'ib-stamp');
+    /* THE STAMP, IN THE PLAIN DATE LINE (the restored dress — Shawn's
+       ruling 2026-12-27: the digit-tile date/time dress is out
+       everywhere; his ONE exception, the final composition with the
+       day-of-month in digit tiles, stands only in the composer, in
+       composerStamp beside this body — the desk's ruling (b)). Here:
+       one plain line — the live dot · the date PLAIN in the dress's
+       green ("Weekday, Month D, YYYY", the family's own plain shape,
+       as the gb fallback builds it) · the time PLAIN in the dress's
+       gold (hour:minute + AM/PM — never seconds) · the relative in
+       white. */
+    let html = '<span class="live-dot" aria-hidden="true"></span>' +
+      '<span class="ib-stamp-date">' + d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }) + '</span>';
+    if (!w.dateOnly) html += ' \u00b7 <span class="ib-stamp-time">' + plainTimeOf(d) + '</span>';
+    const rel = stampRel(w.ms, w.dateOnly);
+    html += '<span class="ib-stamp-rel" data-stamp-ms="' + w.ms + '" data-stamp-dateonly="' + (w.dateOnly ? '1' : '0') + '">' + (rel ? '· ' + esc(rel) : '') + '</span>';
+    wrap.innerHTML = html;
+    armStampTick();
+    return wrap;
+  }
+  /* ——— THE COMPOSER'S OWN STAMP (the desk's ruling (b), 2026-12-27) ———
+     the final composition's body, taken byte-for-byte from noteStamp
+     above (its slice of record, sha256 24d721d4…), under its own name,
+     for the composer's own seat only (the poster's .hcb-stampseat).
+     noteStamp stands untouched — the plain-dress cure is the feed
+     line's span, cut against this candidate. */
+  function composerStamp(note) {
     const w = noteStampWhen(note);
     if (!w) return null;
     const d = new Date(w.ms);
@@ -28819,6 +28909,10 @@ try{
   function seat(board){
     var stamp = board.querySelector('.ib-stamp');
     if (!stamp) return;
+    /* the composer's own stamp seat (the poster's idrow) is not this
+       settler's passenger — the composition stands there by the desk's
+       ruling (b) (2026-12-27), in the composer's own construction. */
+    if (stamp.closest && stamp.closest('.hcb-idrow')) return;
     var back = board.querySelector('.hc-back');
     var head = board.querySelector('.hc-head');
     if (!back && !head) return; /* header not composed yet — retry on mutation */
@@ -30240,8 +30334,9 @@ function openPost(){
   function render(){
     var stream = D.dest === 'personal' ? 'personal' : 'collective';
     var b = null;
-    if(window.__hubBoard) b = window.__hubBoard(noteFromDraft(), stream);
-    else if(window.__r75NewsBoard) b = window.__r75NewsBoard(noteFromDraft());
+    var draftNote = noteFromDraft();
+    if(window.__hubBoard) b = window.__hubBoard(draftNote, stream);
+    else if(window.__r75NewsBoard) b = window.__r75NewsBoard(draftNote);
     if(!b){ status(body, 'The block builder is not standing on this page — nothing was built.'); return; }
     b.setAttribute('data-hcb-draft', '1');
     b.classList.add('hcb-poster');
@@ -30273,6 +30368,19 @@ function openPost(){
       var nm = a ? (a.charAt(0).toUpperCase() + a.slice(1)) : 'You';
       seat.innerHTML = '<span class="orb nb-official" style="--s:40px" data-letter="' + esc(ini) + '" role="img" aria-label="' + esc(nm) + '"><span class="cast"></span><span class="back"></span><span class="under"></span><span class="halo"></span><span class="ring ring-outer"><span class="comet-spill"></span><span class="comet-tail"></span><span class="comet-filament"></span><span class="comet-head head-a"></span><span class="comet-head head-b"></span></span><span class="rim"></span><span class="segs"></span><span class="core"><span class="marble"></span><span class="core-shade"></span></span><span class="ring ring-inner"></span><span class="glyph"><span class="n-letter">' + esc(ini) + '</span></span><span class="sheen"></span><span class="ripple"></span></span><span class="hcb-alias">' + esc(nm) + '</span>';
       row.appendChild(seat);
+      /* THE COMPOSER'S OWN STAMP (ruling (b), 2026-12-27): the final
+         composition stands in the poster's own stamp seat beside the
+         identity — the date in the winner's form beside it, as this
+         head's own record has always said — built by the board unit's
+         own take (window.__composerStamp: noteStamp's body taken
+         byte-for-byte). The board's shared stamp is not this seat's;
+         it takes the plain dress on the feed line's span. The draft's
+         furniture copy of the stamp stays hidden, as it stands. If the
+         take is not standing, the seat stands empty — never a rendition. */
+      var stampSeat = document.createElement('span');
+      stampSeat.className = 'hcb-stampseat';
+      if(window.__composerStamp){ var csEl = window.__composerStamp(draftNote); if(csEl) stampSeat.appendChild(csEl); }
+      row.appendChild(stampSeat);
 
       if(host.firstChild) host.insertBefore(row, host.firstChild); else host.appendChild(row);
       var nh = b.querySelector('.nutshell-head');
@@ -49712,6 +49820,20 @@ try{new MutationObserver(function(){seat();}).observe(document.documentElement,{
 .hcb-finish .hcb-autotag{padding:0;flex:none}
 .hcb-finish .hcb-autotag .hcb-destlbl{font-family:Marcellus,serif;font-size:15px}
 .hcb-stampseat{font-family:Marcellus,serif;font-size:17px;color:#fff}
+/* the composer's own stamp STANDS (ruling (b), 2026-12-27): the draft
+   rule hides the POST's furniture stamp on the writing face; the
+   composition in the poster's own seat is the head's date, not furniture. */
+[data-hcb-draft="1"] .hcb-stampseat>.ib-stamp{display:flex!important}
+/* §9-1 THE UNWRAP (the captain's §9 ruling, 2026-12-27): the composer's
+   stamp line stands UNWRAPPED at phone width — one line, as the dress
+   stands everywhere else. On narrow widths the idrow takes two rows:
+   the identity keeps its row, the stamp seat takes the full second
+   row, and the stamp itself does not wrap inside its seat. */
+@media (max-width:640px){
+.hcb-idrow{flex-wrap:wrap}
+.hcb-idrow .hcb-stampseat{flex:1 0 100%;order:2}
+.hcb-stampseat>.ib-stamp{flex-wrap:nowrap}
+}
 .hcb-acts [data-hcb="share-open"]{background:linear-gradient(145deg,#2e3038,#101216 58%,#060708)!important;color:#fff!important;font-family:Marcellus,serif;font-size:19px;padding:12px 22px;border-radius:999px;cursor:pointer;transition:transform .25s ease,box-shadow .25s ease;border:1px solid rgba(255,255,255,.42)!important;box-shadow:0 6px 14px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.35),inset 0 -8px 14px rgba(0,0,0,.55)}
 .hcb-acts [data-hcb="share-open"]:hover{box-shadow:0 6px 16px rgba(0,0,0,.55),0 0 14px rgba(7,146,95,.38),inset 0 1px 0 rgba(255,255,255,.4),inset 0 -10px 16px rgba(0,0,0,.5)!important;transform:translateY(-2px)}
 [data-hcb-draft="1"] .hc-back > .ib-stamp.t1-stamp{display:none!important}
