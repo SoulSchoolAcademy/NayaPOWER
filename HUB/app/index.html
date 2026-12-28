@@ -14508,7 +14508,7 @@ window.NayaJewels = (() => {
       '<span class="ib-stamp-date">' + wfDigitsHTML(d.getDate()) + ' ' +
       d.toLocaleDateString('en-US', { weekday: 'long' }) + ' ' +
       d.toLocaleDateString('en-US', { month: 'long' }) + ' ' + d.getFullYear() + '</span>';
-    if (!w.dateOnly) html += ' \u00b7 <span class="ib-stamp-time">' + plainTimeOf(d) + '</span>';
+    if (!w.dateOnly) html += '<span class="ib-stamp-time">' + plainTimeOf(d) + '</span>';
     const rel = stampRel(w.ms, w.dateOnly);
     html += '<span class="ib-stamp-rel" data-stamp-ms="' + w.ms + '" data-stamp-dateonly="' + (w.dateOnly ? '1' : '0') + '">' + (rel ? '· ' + esc(rel) : '') + '</span>';
     wrap.innerHTML = html;
@@ -30593,22 +30593,6 @@ function openPost(){
       host.appendChild(m);
 
     }
-    else if(panel === 'image'){
-      var im = document.createElement('div');
-      im.className = 'clone-menu'; im.setAttribute('role', 'menu');
-      /* ADD IMAGE'S OWN PANEL — the video panel's construction taken
-         for the picture act (Shawn, amendments 1+2, 2026-12-27): the
-         paste road lives inside its act. Upload a picture is the file
-         road; Paste a picture link reveals the panel's own img-url
-         input, whose standing change handler seats the link BY KIND
-         (a film seats a video; a picture seats a picture). No paste
-         line stands on the board. */
-      im.innerHTML =
-        rowHTML('img-upload', '#c62828', SVG.img, 'Upload a picture') +
-        rowHTML('img-paste', '#c2410c', SVG.txt, 'Paste a picture link') +
-        '<input type="text" class="hcb-linkin" data-hcb="img-url" placeholder="Paste the picture link" style="display:none" aria-label="Picture link">';
-      host.appendChild(im);
-    }
     else if(panel === 'video'){
       var v = document.createElement('div');
       v.className = 'clone-menu'; v.setAttribute('role', 'menu');
@@ -30780,15 +30764,13 @@ function openPost(){
     /* THE TEMPLATE MENU'S ACTS (the mail candidate's act names, riding
        the transplant) — every row acts in the poster, here. */
     if(act === 'edit-text'){ panel = null; render(); var ed = boardEl.querySelector('.ib-nutshell .rich-edit'); if(ed){ ed.focus(); try{ document.execCommand('selectAll', false, null); }catch(e){} } }
-    else if(act === 'add-image'){ panel = 'image'; render(); }
+    else if(act === 'add-image'){ fileIn.click(); }
     else if(act === 'add-video'){ panel = 'video'; render(); }
     else if(act === 'add-audio'){ audIn.click(); }
     else if(act === 'add-smart'){ panel = 'sections'; render(); }
     else if(act === 'board-button'){ panel = 'button'; render(); }
     else if(act === 'delete-board'){ if(confirm('Take this draft out? Its saved copy goes too.')){ clearDraftSave(); closeComposer(); } }
     else if(act === 'vid-upload'){ vidIn.click(); }
-    else if(act === 'img-upload'){ fileIn.click(); }
-    else if(act === 'img-paste'){ var ii = boardEl ? boardEl.querySelector('.hcb-panelhost [data-hcb="img-url"]') : null; if(ii){ var u2 = (ii.value || '').trim(); if(u2) ii.dispatchEvent(new Event('change', { bubbles:true })); else { ii.style.display = ''; ii.focus(); } } }
     else if(act === 'vid-paste'){ var vi = boardEl ? boardEl.querySelector('.hcb-panelhost [data-hcb="vid-url"]') : null; if(vi){ var u = (vi.value || '').trim(); if(u) commitFilmLink(u); else { vi.style.display = ''; vi.focus(); } } }
     else if(act === 'vid-library'){ panel = 'library'; render(); }
     else if(act === 'headline'){ D.showHeadline = !D.showHeadline; queueSave(); render(); }
