@@ -6109,12 +6109,6 @@ body:not(.curea-owner) #avedit{display:none!important}
 @media (max-width:480px){
   body #uhTop #phIntroBoard{margin-top:86px!important;background:linear-gradient(180deg,#0a0a0e,#050508)!important}
 }
-/* FRAME CURE 2026-12-28 (Terra, Drive Item 4.1): until the citizen seats,
-   the intro board stands down entirely - in its arrival posture it sat on
-   the cover's place/weather band (board 119,272 153x70 over the pin's left
-   half and the place pill's head, hit-test proven). The hold's own rule,
-   seated in the style that governs. Once seated, F2's in-flow posture rules. */
-@media (max-width:480px){body:not(.curea-seated) #uhTop #phIntroBoard{display:none!important}}
 </style>
 <script id="hub-cure-a-20261222">
 /* ═══ HUB CURE A — THE ARRIVAL FACE (2026-12-22) ═══
@@ -12348,7 +12342,7 @@ window.NayaNotif = window.NayaNotif || {
          "Your Worlds & NayaNET" (openRightRail, the panel the followup15
          eye saw from ECOSYSTEM). It never points at Home again. The
          router fallback is only for a build with no Chassis. */
-      else if (k === 'eco') { var _ecoY = window.scrollY || 0; if (window.NayaChassis && window.NayaChassis.openRightRail) window.NayaChassis.openRightRail(); else if (window.NayaChassis && window.NayaChassis.openDrawer) window.NayaChassis.openDrawer(); else if (window.NayaRouter) window.NayaRouter.navigate('/hub/feed'); else location.hash = '#/hub/feed'; try{ var _rr=document.querySelector('.rail.right'); if(_rr){ _rr.classList.add('uh-eco-flash'); setTimeout(function(){ _rr.classList.remove('uh-eco-flash'); },1800); } if(typeof toast==='function'){ toast('ECOSYSTEM','Your Worlds & NayaNET is open in the right panel','#8e24aa'); } }catch(e){} /* R10: belt-and-braces — if opening the rail moved the page at all (async smooth-scroll inertia), put it back instantly and keep the bottom bar showing. */ if ((window.scrollY||0) !== _ecoY) { try{ window.scrollTo({top:_ecoY,behavior:'instant'}); }catch(e2){ window.scrollTo(0,_ecoY); } document.body.classList.remove('os-bottom-hidden'); } setTimeout(function(){ if ((window.scrollY||0) !== _ecoY) { try{ window.scrollTo({top:_ecoY,behavior:'instant'}); }catch(e2){ window.scrollTo(0,_ecoY); } document.body.classList.remove('os-bottom-hidden'); } }, 250); }
+      else if (k === 'eco') { var _ecoY = window.scrollY || 0; if (window.NayaChassis && window.NayaChassis.openDrawer) window.NayaChassis.openDrawer(); else if (window.NayaRouter) window.NayaRouter.navigate('/hub/feed'); else location.hash = '#/hub/feed'; try{ var _rr=document.querySelector('.rail.left'); if(_rr){ _rr.classList.add('uh-eco-flash'); setTimeout(function(){ _rr.classList.remove('uh-eco-flash'); },1800); } if(typeof toast==='function'){ toast('ECOSYSTEM','Your Worlds & NayaNET is open in the right panel','#8e24aa'); } }catch(e){} /* R10: belt-and-braces — if opening the rail moved the page at all (async smooth-scroll inertia), put it back instantly and keep the bottom bar showing. */ if ((window.scrollY||0) !== _ecoY) { try{ window.scrollTo({top:_ecoY,behavior:'instant'}); }catch(e2){ window.scrollTo(0,_ecoY); } document.body.classList.remove('os-bottom-hidden'); } setTimeout(function(){ if ((window.scrollY||0) !== _ecoY) { try{ window.scrollTo({top:_ecoY,behavior:'instant'}); }catch(e2){ window.scrollTo(0,_ecoY); } document.body.classList.remove('os-bottom-hidden'); } }, 250); }
       this.refresh();
     },
     syncStack() {
@@ -15636,10 +15630,7 @@ window.NayaJewels = (() => {
     dismiss.style.setProperty('--btn-accent', room.accent);
     dismiss.addEventListener('click', () => panel.remove());
     pb.appendChild(dismiss);
-    const _si = document.getElementById('chassisSearch');
-    const _sw = _si ? _si.closest('.searchWrap') : null;
-    if (_sw && _sw.parentElement) _sw.parentElement.insertBefore(panel, _sw.nextSibling);
-    else outlet.insertBefore(panel, body);
+    outlet.insertBefore(panel, body);
     panel.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   }
 
