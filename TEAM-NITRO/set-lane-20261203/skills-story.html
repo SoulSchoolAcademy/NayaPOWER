@@ -804,6 +804,25 @@
 #slideVideo iframe,#slideVideo video{width:100%;height:100%;border:0;border-radius:14px;display:block}
 .slide-boards .ib-layer.ib-img .ib-layer-body{padding:12px 12px 16px}
 .ib-img-el{flex:1;min-height:0;width:100%;object-fit:contain;background:#07070a;border-radius:14px;display:block}
+/* DRESSED LOADING SEATS (2026-12-28, drive item 9): the page ground and every
+   picture seat stand in the family's own layered graphite (the .door-walk stack,
+   taken from this build) from first paint — never a black or blank face while a
+   picture travels. A loaded picture covers its seat as it always has. */
+:root{--graphite:linear-gradient(112deg, transparent 30%, rgba(214,220,235,.06) 43%, rgba(255,255,255,.09) 50%, rgba(214,220,235,.05) 58%, transparent 72%),
+          radial-gradient(circle at 18% 30%, rgba(235,240,250,.16) 0 1px, transparent 1.8px),
+          radial-gradient(circle at 64% 12%, rgba(200,208,224,.14) 0 1px, transparent 1.8px),
+          radial-gradient(circle at 82% 58%, rgba(255,255,255,.18) 0 1.2px, transparent 2.1px),
+          radial-gradient(circle at 38% 78%, rgba(190,198,214,.13) 0 1px, transparent 1.8px),
+          radial-gradient(circle at 52% 44%, rgba(255,255,255,.07) 0 2px, transparent 3.2px),
+          url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23g)' opacity='0.5'/%3E%3C/svg%3E"),
+          repeating-linear-gradient(45deg, rgba(255,255,255,.03) 0 2px, transparent 2px 15px),
+          repeating-linear-gradient(-45deg, rgba(255,255,255,.03) 0 2px, transparent 2px 15px),
+          radial-gradient(130% 100% at 50% 0%, #26262d 0%, #1a1a20 48%, #101013 100%);--graphite-size:auto,190px 190px,190px 190px,190px 190px,190px 190px,190px 190px,260px 260px,auto,auto,auto;--graphite-blend:normal,normal,normal,normal,normal,normal,soft-light,normal,normal,normal}
+body{background-color:#101013;background-image:var(--graphite);background-size:var(--graphite-size);background-blend-mode:var(--graphite-blend)}
+.pm-art-frame,.pm-cover-photo,.ib-img-el,#slideImg{background-color:#101013;background-image:var(--graphite);background-size:var(--graphite-size);background-blend-mode:var(--graphite-blend)}
+/* RULED TEXT (2026-12-28, drive item 9): a board's text stands in the lines its
+   owner poured — the family's board paragraph keeps the line breaks. */
+.ib-layer-body p{white-space:pre-line}
 .ib-vid{flex:1;min-height:0;width:100%}
 .ib-vid iframe,.ib-vid video{width:100%;height:100%;border:0;border-radius:14px;display:block}
 button.ib-n{background:none;border:0;padding:0;cursor:pointer}
@@ -2492,6 +2511,57 @@ function fitPanels(){
         BEHIND[current] = (BEHIND[current] || []).filter(function(L){ return L.cont !== slot; });
       }
       return;
+    }
+
+    /* LINE-RULED FIT (2026-12-28, drive item 9): a text the citizen poured
+       in lines is sectioned by those lines, never collapsed into one
+       running block. Whole lines stand on the front board; the rest
+       continues behind the N in its own lines. Line-less prose keeps the
+       standing phrase/word fit below, untouched. */
+    var __lines = String(full).split(/\n+/).map(function(s){ return s.replace(/^\s+|\s+$/g, ''); }).filter(function(s){ return !!s; });
+    if (__lines.length > 1){
+      var __lineH = parseFloat(window.getComputedStyle(p).lineHeight) || 26;
+      var __fitsNow = function(){
+        if (phone){
+          var __pl = Math.max(1, Math.round(p.getBoundingClientRect().height / __lineH));
+          return __pl <= FIX6_MAX_LINES && body.scrollHeight <= body.clientHeight + 1;
+        }
+        return body.scrollHeight <= body.clientHeight + 1;
+      };
+      var __clearCont = function(){
+        if (CONTINUED[key] !== undefined){
+          delete CONTINUED[key];
+          BEHIND[current] = (BEHIND[current] || []).filter(function(L){ return L.cont !== slot; });
+        }
+      };
+      if (__fitsNow()){ __clearCont(); return; }
+      var __mk = document.createElement('button');
+      __mk.type = 'button'; __mk.className = 'more-behind';
+      __mk.textContent = '\u2026 more behind the N \u2192';
+      body.appendChild(__mk);
+      var __best = 0;
+      for (var __n = __lines.length - 1; __n >= 1; __n--){
+        p.textContent = __lines.slice(0, __n).join('\n');
+        if (__fitsNow()){ __best = __n; break; }
+      }
+      if (__best >= 1){
+        var __shown = __lines.slice(0, __best).join('\n');
+        var __rest = __lines.slice(__best).join('\n');
+        if (phone){
+          var __t = __shown.replace(/\s+$/, '');
+          if (/[\u2014]$/.test(__t)) __shown = __t.slice(0, -1).replace(/\s+$/, '') + '\u2026';
+          else if (/[,:;]$/.test(__t)) __shown = __t.slice(0, -1).replace(/\s+$/, '') + '\u2026';
+          else if (!/[.!?]$/.test(__t)) __shown = __t + '\u2026';
+        }
+        p.textContent = __shown;
+        CONTINUED[key] = __rest;
+        BEHIND[current] = (BEHIND[current] || []).filter(function(L){ return L.cont !== slot; });
+        BEHIND[current].push({ kind: 'text', text: __rest, cont: slot });
+        __mk.setAttribute('data-layer', String(depthSteps(current).length + BEHIND[current].length - 1));
+        return;
+      }
+      __mk.remove();
+      p.textContent = full;
     }
     if (phone){ fitPhonePanel(body, p, key, full, slot); return; }
     if (body.scrollHeight <= body.clientHeight + 1){
