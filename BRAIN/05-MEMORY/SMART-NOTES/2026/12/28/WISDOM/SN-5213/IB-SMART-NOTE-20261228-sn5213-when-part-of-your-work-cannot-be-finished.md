@@ -4,6 +4,8 @@ SN-5213 · WISDOM
 
 **Created:** 2026-12-29 06:59Z
 
+**Kinds:** Honor · Multiplication · Knowledge
+
 ## Hook
 
 A hundred started houses shelter nobody, while one finished house changes the life of everyone who moves into it.
