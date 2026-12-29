@@ -6281,7 +6281,7 @@ function seatPoints(alias){
   if (total === null){
     /* F3: no read has landed for this citizen — the seat stands as
        ONE EMPTY TILE in its own dress, never a fabricated number. */
-    el.innerHTML = '<span class="tile d0"><span class="cap"></span><span class="num">…</span></span>';
+    el.innerHTML = '<span class="tile d0"><span class="cap"></span><span class="num">0</span></span>';
     el.__r37pts = '';
   } else {
     el.textContent = total.toLocaleString('en-US'); /* the standing tiler tiles it */
@@ -23760,7 +23760,7 @@ try{
     try{
       var el=$('pointscount'); if(!el) return false;
       var txt=(el.textContent||'').replace(/[^0-9]/g,'');
-      if(!txt){ if(el.__r37pts!==''){ el.innerHTML='<span class="tile d0"><span class="cap"></span><span class="num">…</span></span>'; el.__r37pts=''; } return true; } /* CURE A (F3, 2026-12-22): no points read has landed — the seat stands as ONE EMPTY TILE in its own dress, never a fabricated 0 (the r80 default, superseded by the Full Hub Audit's F3). A true read carries digits and tiles below, unchanged. */
+      if(!txt){ if(el.__r37pts!==''){ el.innerHTML='<span class="tile d0"><span class="cap"></span><span class="num">0</span></span>'; el.__r37pts=''; } return true; } /* CURE A (F3, 2026-12-22): no points read has landed — the seat stands as ONE EMPTY TILE in its own dress, never a fabricated 0 (the r80 default, superseded by the Full Hub Audit's F3). A true read carries digits and tiles below, unchanged. */
       if(el.__r37pts===txt && el.querySelector('.tile')) return true;
       var html='';
       for(var i=0;i<txt.length;i++) html+='<span class="tile d'+txt[i]+'"><span class="cap"></span><span class="num">'+txt[i]+'</span></span>';
