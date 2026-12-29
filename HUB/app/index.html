@@ -6734,7 +6734,7 @@ function mwRenderCover(){
 }
 function wire(){
   var on = function(id, fn){ var e=$(id); if(e && !e.dataset.uhWired){ e.dataset.uhWired='1'; e.addEventListener('click', fn); } };
-  on('msgbtn', function(){ var a=''; var k=''; try{ a=localStorage.getItem('nayanet_smart_alias')||''; }catch(e){} try{ k=localStorage.getItem('nayanet_vault_key')||''; }catch(e){} window.location.href='https://messenger.nayanet.app/'+encodeURIComponent(a)+(k?('#k='+encodeURIComponent(k)):''); });
+  on('msgbtn', function(){ window.uhOpenRoom('mail'); });
   on('aboutbtn', function(){ uhOverlay('About — Naya', '<h3>Naya</h3><p>Together we grow</p><p>This is the Hub, your one home: the cover and menu above, the feed below. Naya Academy, AI Masterclass, Four Pillars, and Mastery Club are featured on the cover.</p>'); });
   on('phIntroInfo', function(){ uhOverlay('About — Naya', '<h3>Naya</h3><p>Together we grow</p><p>This is the Hub, your one home: the cover and menu above, the feed below. Naya Academy, AI Masterclass, Four Pillars, and Mastery Club are featured on the cover.</p>'); }); /* R20: the About Me cover pill had no handler — it now opens the same About overlay as the menu About button. */
   // R5 (checker FAIL 1): test getAttribute('src') — f.src is the IDL property and resolves "" to the page URL, so the old !f.src guard never fired and the dialog stayed black. /sean 404s (curl-verified; only the calendar root serves the app), so the dialog loads the live calendar root.
@@ -28265,9 +28265,6 @@ function alias(){ return ls('nayanet_smart_alias'); }
 function mailURL(){ var a=alias(), k=ls('nayanet_vault_key');
   if(!a) return 'https://mail.nayanet.app/';
   return 'https://mail.nayanet.app/'+encodeURIComponent(a)+(k?('#k='+encodeURIComponent(k)):''); }
-function msgURL(){ var a=alias(), k=ls('nayanet_vault_key');
-  if(!a) return 'https://messenger.nayanet.app/';
-  return 'https://messenger.nayanet.app/'+encodeURIComponent(a)+(k?('#k='+encodeURIComponent(k)):''); }
 function named(base){ var a=alias(); return a? base+encodeURIComponent(a) : base.replace(/\/$/,''); }
 function namedPage(base){ var a=''; try{ a=(window.PAGE_ALIAS||'').trim().toLowerCase(); }catch(e){} if(!a) a=alias(); if(!a) return base.replace(/\/$/,''); var s=''; try{ s=alias(); }catch(e){} return base+encodeURIComponent(a)+(s? '?viewer='+encodeURIComponent(s) : ''); }
 
@@ -28278,7 +28275,7 @@ function namedPage(base){ var a=''; try{ a=(window.PAGE_ALIAS||'').trim().toLowe
 function routeFor(el){
   if(el.closest('.notif-seg[data-notif="mail"]')) return mailURL();
   /* COMPOSITION PASS 2026-12-27: the plus-item mail/message branch retired with the Connect menu — its only matches in the document were that menu's items. */
-  if(el.closest('#msgbtn')) return msgURL();
+  if(el.closest('#msgbtn')) return mailURL();
   if(el.closest('#aboutbtn')) return namedPage('https://about.nayanet.app/');
   if(el.closest('#myworldbtn')) return 'https://calendar.nayanet.app';
   return null;
@@ -35707,14 +35704,13 @@ var PROOF='https://naya-proof-host.nayapower.workers.dev/idproof-owner-20261203?
 function alias(){ try{ return localStorage.getItem('nayanet_smart_alias')||''; }catch(e){ return ''; } }
 function nav(url){ window.location.href=url; }
 function mailDest(){ var a=''; var k=''; try{ a=localStorage.getItem('nayanet_smart_alias')||''; }catch(e){} try{ k=localStorage.getItem('nayanet_vault_key')||''; }catch(e){} return 'https://mail.nayanet.app/'+encodeURIComponent(a)+(k?('#k='+encodeURIComponent(k)):''); }
-function msgDest(){ var a=''; var k=''; try{ a=localStorage.getItem('nayanet_smart_alias')||''; }catch(e){} try{ k=localStorage.getItem('nayanet_vault_key')||''; }catch(e){} return MSG+'/'+encodeURIComponent(a)+(k?('#k='+encodeURIComponent(k)):''); }
 
 /* ---------- A. MAIL ROUTES — everything to the NEWEST mail ---------- */
 window.addEventListener('click', function(e){
   var t=e.target; if(!t||!t.closest) return;
   var dest=null;
   if(t.closest('.notif-seg[data-notif="mail"]')) dest=mailDest();
-  else if(t.closest('#msgbtn')) dest=msgDest();
+  else if(t.closest('#msgbtn')) dest=MSG;
   /* COMPOSITION PASS 2026-12-27: the [data-hub-plus] mapping retired with the Connect menu — its mail/message keys were that menu's items alone; the Create menu's items were never acted on here. */
   if(dest){ e.preventDefault(); e.stopImmediatePropagation(); e.stopPropagation(); nav(dest); }
 }, true);
@@ -38472,7 +38468,6 @@ function guardHost(e){
    nearest standing mechanism the live build honestly supports. — */
 var NT_MAIL_URL = 'https://mail.nayanet.app';
 var NT_MSG_URL = 'https://messenger.nayanet.app';
-function ntMsgDest(){ var a=''; var k=''; try{ a=localStorage.getItem('nayanet_smart_alias')||''; }catch(e){} try{ k=localStorage.getItem('nayanet_vault_key')||''; }catch(e){} return 'https://messenger.nayanet.app/'+encodeURIComponent(a)+(k?('#k='+encodeURIComponent(k)):''); }
 var NT_STAGE_AT = 0;
 function closeInMiddle(){
   var p = document.getElementById('ntStage');
@@ -38533,18 +38528,16 @@ window.addEventListener('pointerdown', function(e){
   var host = guardHost(e);
   if (!host) return;
   if (host.id === 'msgbtn'){
-    /* the Message entry: first touch names it; the GO touch lands
-       on the Messenger face itself, in the same frame as Mail
-       (PEN 9, 2026-12-29 — Shawn's press: the middle stage read
-       as neither Messenger nor Mail). The tap is fully owned
-       here, so no other route fires first. */
+    /* the Message entry: first touch names it; the GO touch seats
+       Messenger in the middle — and the tap is fully owned here, so
+       neither the room overlay nor the full-tab route ever fires. */
     if (namedBefore(host) || !coarse()){
       host.dataset.ntGo = String(Date.now());
       delete host.dataset.ntSwallow;
       forgetName(host);
       host.classList.remove('tip-on');
       e.preventDefault(); e.stopPropagation();
-      window.location.href = ntMsgDest();
+      openInMiddle('Messenger Hub', NT_MSG_URL, '#c62828');
     } else {
       nameIt(host);
       e.preventDefault(); e.stopPropagation();
@@ -38560,7 +38553,7 @@ window.addEventListener('pointerdown', function(e){
    duties: a NAMING touch names here and cancels the touch, so the
    click is never generated and no earlier-registered window seam
    can hijack it; a GO touch on the Message seat cancels too (the
-   pointerdown lands it on the Messenger face). Other GO touches
+   pointerdown stages Messenger in the middle). Other GO touches
    pass through untouched — their clicks belong to the click guard
    and the buttons' own wiring. namedBefore() keeps the two phases
    from fighting: a name set by this gesture's touchstart is younger
