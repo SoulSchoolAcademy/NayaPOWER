@@ -13174,8 +13174,17 @@ function pcCardBase(p, live){
 var PC_TAB_SETS={personal:null,public:['sophia','thora','terra','zoe','wrena','iris','ruth'],naya:['emesa','astraea','mira','vera','aurelia','shawn']};
 window.PC_RAIL_TAB='personal';
 window.PC_RAIL_Q='';
+/* SMART MATCH CURE 2026-12-28 (drive item 10): a citizen never matches
+   herself. The seed is standing data, identical for every viewer; the
+   exclusion lives at this read, keyed on the citizen's own identity of
+   record (nayanet_smart_alias — the key this page's identity reads
+   everywhere), never on a name. The family's !p.you filter below stood
+   unfed — no seat in the document ever set the mark; this read now feeds
+   the same seat from the identity of record. */
+function pcOwnAlias(){ try{ return (localStorage.getItem('nayanet_smart_alias')||'').trim().toLowerCase(); }catch(e){ return ''; } }
+function pcIsSelf(p){ var a=pcOwnAlias(); return !!a && !!p && String(p.alias||'').trim().toLowerCase()===a; }
 function pcRailPeopleFor(tab){
-  var seed=(window.PC_RAIL_SEED||[]).filter(function(p){ return !p.you; });
+  var seed=(window.PC_RAIL_SEED||[]).filter(function(p){ return !p.you && !pcIsSelf(p); });
   var set=PC_TAB_SETS[tab];
   if(!set) return seed;
   var byAlias={}; seed.forEach(function(p){ byAlias[p.alias]=p; });
@@ -13185,10 +13194,13 @@ function pcConnectRequested(alias){
   try{ return localStorage.getItem('pc-connect-'+alias)==='requested'; }catch(e){ return false; }
 }
 function pcPctBlock(pct){
-  /* r66: the Code Set .pct-block (gov demo L2376): digit .tiles + .pct-sign — just the percentage, no "match" word, never plain text. */
-  var s=String(pct), h='<span class="tiles">';
-  for(var i=0;i<s.length;i++){ var d=s.charCodeAt(i)-48; if(d<0||d>9) continue; h+='<span class="tile d'+d+'"><span class="cap"></span><span class="num">'+d+'</span></span>'; }
-  return h+'</span><span class="pct-sign">%</span>';
+  /* r66: the Code Set .pct-block (gov demo L2376) — just the percentage, no "match" word.
+     CURE 2026-12-28 (Shawn's frame, the 10/10 drive): a match % is a VALUE READ, not a
+     digit-tile display — the per-digit tile writer is retired at this seat and the whole
+     value stands as one plain value in the block's own standing plain dress (.pct-sign:
+     24px, 800, white). The DIGITS stand as number displays only where the family's four
+     approved icon styles put them; a split tile read is not that seat. */
+  return '<span class="pct-sign">'+String(pct)+'%</span>';
 }
 function pcCardWithConnect(p, live){
   var base=pcCardBase(p, live);
@@ -13235,7 +13247,7 @@ window.pcRenderRailForTab=function(tab){
   var list=document.getElementById('hubPeopleList'); if(!list) return;
   if(typeof pcHideRailPop==='function'){ try{ pcHideRailPop(); }catch(e){} }
   window.PC_RAIL_TAB=tab||'personal';
-  var live=window.PC_RAIL_LIVE||[];
+  var live=(window.PC_RAIL_LIVE||[]).filter(function(p){ return !pcIsSelf(p); });
   var standing=pcRailPeopleFor(window.PC_RAIL_TAB);
   /* FOLLOW-UP 16: the match is the alias, or a WORD of the nutshell
      starting with the query. The old match ran the query across the whole
@@ -13670,7 +13682,7 @@ document.addEventListener('click', function(e){
      pcEsc17 above): pcTiles itself is IIFE-local, so the profile panel —
      which lives outside that IIFE — could never call it; that scope wall,
      not the markup, is why the panel kept its one-tile %. */
-  function pcPctBlock17(pct){ var s=String(pct), h='<span class="tiles">'; for(var i=0;i<s.length;i++){ var d=s.charCodeAt(i)-48; if(d<0||d>9) continue; h+='<span class="tile d'+d+'"><span class="cap"></span><span class="num">'+d+'</span></span>'; } return h+'</span><span class="pct-sign">%</span>'; } /* r66: the Code Set .pct-block at HubView level (the pcTiles17 pattern — the rail's pcPctBlock is IIFE-local) */
+  function pcPctBlock17(pct){ /* CURE 2026-12-28: one plain whole value, as pcPctBlock — the tile writer retired at this seat too, so the pair's % reads one way on card and panel. */ return '<span class="pct-sign">'+String(pct)+'%</span>'; } /* r66: the Code Set .pct-block at HubView level (the pcTiles17 pattern — the rail's pcPctBlock is IIFE-local) */
 function pcTiles17(n){
     /* BASE PASS 2026-12-22 · charges 2+3: retired with pcTiles (above) — the
        17px-line writer delegates to pcPctBlock17, Exhibit A's form. */
