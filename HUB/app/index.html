@@ -10750,8 +10750,10 @@ const ActivityLog = (() => {
   function grouped() {
     const groups = { 'Today': [], 'Yesterday': [], 'This Week': [], 'Earlier': [] };
     read().forEach(a => {
-      const g = timeGroup(a.ts);
-      groups[g].push(a);
+      try {
+        const g = timeGroup(a.ts);
+        if (groups[g]) groups[g].push(a);
+      } catch (e) { /* one ungroupable entry is skipped — it never zeroes the rest */ }
     });
     return groups;
   }
@@ -45221,12 +45223,10 @@ window.NAYA_PICS = ['https://nayanet.app/nayapic-naya-narzan.webp','/nayapic-nay
         running = false;
         known[door.area] = null; /* re-read on next sight */
         refreshDoor(door).catch(function () {});
-        if (res.created) {
-          if (res.name) rename(door, res.name);
-          el.__doorBypass = true; el.click(); el.__doorBypass = false;
-        }
+        if (res.created && res.name) rename(door, res.name);
+        el.__doorBypass = true; el.click(); el.__doorBypass = false;
       });
-    }).catch(function () { running = false; });
+    }).catch(function () { running = false; el.__doorBypass = true; el.click(); el.__doorBypass = false; });
   }, true);
 })();
 
