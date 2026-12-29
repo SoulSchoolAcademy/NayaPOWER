@@ -1,5 +1,5 @@
 {
- "_note": "Applicability rules (Naya Beta, KNOW lane, 2026-10-11). Area codes are the 12 Team Naya areas. Keys are matched verbatim against entry topic/subtopic; keyword rules are lowercase substring matches over the entry's keyword haystack and are ADDITIVE to taxonomy rules. Thumb rule: subtopic > topic > keywords. 2026-11-17 taxonomy completion (Resolve, corpus-gate pass): topic rules added for the filing-era taxonomy (DESIGN/LESSON/VISION/DISTILLATION/LAW/DOCTRINE/TEAM/SMART_NOTE/LEARNING/VERIFICATION/WISDOM/ESSENCE/ONBOARDING/REPORT + spelling-variant mirrors), each derived from the entries' own declared topics. The generic SYSTEM topic is deliberately left unmapped: it is the filing loop's default bucket and carries no area signal — its entries stay needs_review for the KNOW/SN judgment-tagging pass rather than being blanket-tagged.",
+ "_note": "Applicability rules (Naya Beta, KNOW lane, 2026-10-11). Area codes are the 12 Team Naya areas. Keys are matched verbatim against entry topic/subtopic; keyword rules are lowercase substring matches over the entry's keyword haystack and are ADDITIVE to taxonomy rules. Thumb rule: subtopic > topic > keywords. 2026-11-17 taxonomy completion (Resolve, corpus-gate pass): topic rules added for the filing-era taxonomy (DESIGN/LESSON/VISION/DISTILLATION/LAW/DOCTRINE/TEAM/SMART_NOTE/LEARNING/VERIFICATION/WISDOM/ESSENCE/ONBOARDING/REPORT + spelling-variant mirrors), each derived from the entries' own declared topics. The generic SYSTEM topic is deliberately left unmapped: it is the filing loop's default bucket and carries no area signal — its entries stay needs_review for the KNOW/SN judgment-tagging pass rather than being blanket-tagged. 2026-12-29 cold-retrieve pass (Naya 5): all 10 RETRIEVAL-tagged entries had gone RETIRED/SUPERSEDED, so area-scoped retrieval returned an empty pool; keyword rules added for cold-drill/cold drill/cold-retrieve/cold retrieve (the drill vocabulary newer filings actually use), plus mirror topic rules DECISION/DECISIONS/OPERATIONS/ARCHITECTURE/SYSTEM-ARCHITECTURE/SYSTEM-DESIGN/INTELLIGENCE/PROOF copied from the existing subtopic rules of the same name. SYSTEM remains deliberately unmapped; subtopic mirrors DESIGN/PROOF/IDENTITY_AND_DECISION/BUILD added from the SKILLS-era filings' own subtopics. needs_review stays above the 10% floor until the judgment-tagging pass.",
  "area_contexts": {
   "ACT": [
    "dispatch"
@@ -54,6 +54,30 @@
     "RETRIEVAL"
    ],
    "match": "retriev"
+  },
+  {
+   "areas": [
+    "RETRIEVAL"
+   ],
+   "match": "cold-drill"
+  },
+  {
+   "areas": [
+    "RETRIEVAL"
+   ],
+   "match": "cold drill"
+  },
+  {
+   "areas": [
+    "RETRIEVAL"
+   ],
+   "match": "cold-retrieve"
+  },
+  {
+   "areas": [
+    "RETRIEVAL"
+   ],
+   "match": "cold retrieve"
   },
   {
    "areas": [
@@ -351,6 +375,19 @@
   ],
   "VERIFICATION": [
    "VERIFY"
+  ],
+  "DESIGN": [
+   "BLOCKS"
+  ],
+  "PROOF": [
+   "VERIFY"
+  ],
+  "IDENTITY_AND_DECISION": [
+   "DECISION",
+   "LAW"
+  ],
+  "BUILD": [
+   "ACT"
   ]
  },
  "topic_rules": {
@@ -563,6 +600,34 @@
   ],
   "REPORT": [
    "KNOW"
+  ],
+  "DECISION": [
+   "DECISION"
+  ],
+  "DECISIONS": [
+   "DECISION"
+  ],
+  "OPERATIONS": [
+   "TEAM",
+   "INFRA"
+  ],
+  "ARCHITECTURE": [
+   "KNOW",
+   "DECISION"
+  ],
+  "SYSTEM-ARCHITECTURE": [
+   "KNOW",
+   "DECISION"
+  ],
+  "SYSTEM-DESIGN": [
+   "KNOW",
+   "DECISION"
+  ],
+  "INTELLIGENCE": [
+   "KNOW"
+  ],
+  "PROOF": [
+   "VERIFY"
   ]
  }
 }
