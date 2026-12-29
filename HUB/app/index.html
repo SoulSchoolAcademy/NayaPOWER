@@ -31377,6 +31377,23 @@ function openPost(){
       D.when = 0; D.repeat = null; panel = null; closePop(); queueSave(); render();
     }
   });
+  function toggleSection(key){
+    /* THE SECTIONS PANEL'S ACT (the Smart Post cure, 2026-12-29):
+       menuAct routes every 'sec:' row here — the panel was built
+       against this function and the document never carried it, so the
+       press threw and no section could be added to a draft. Built
+       from the composer's own standing machinery, nothing invented:
+       D.added is the list seatEditors keeps a section's layer for,
+       draftPayload carries it into the draft row, queueSave persists
+       the draft, render() re-seats the board and this panel together
+       (seatFoot re-seats the panel host on every render), so the
+       added section's editor card stands in the board and the panel
+       lists what remains. Pressing a standing section's row takes it
+       back out — the toggle the name promises. */
+    var i = (D.added || []).indexOf(key);
+    if(i === -1) D.added.push(key); else D.added.splice(i, 1);
+    queueSave(); render();
+  }
   function menuAct(act){
     /* THE TEMPLATE MENU'S ACTS (the mail candidate's act names, riding
        the transplant) — every row acts in the poster, here. */
