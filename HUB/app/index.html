@@ -15370,13 +15370,26 @@ window.NayaJewels = (() => {
       return s;
     };
     let nutBoardEl = null; /* r61: the nutshell's gboard-rboard — seated first inside the gboard-stack at the end of this render */
-    if (nutshellLayer && note.kind !== 'smart-post') {
+    /* THE DRAFT EXCEPTION (the gate cure, 2026-12-28): the kind gates in
+       this render are Shawn's word for the PUBLISHED plain post, and they
+       stand for it. But the composer's draft render passes through this
+       same builder carrying the same kind — noteFromDraft() builds the
+       draft note with kind 'smart-post' and NO author, because a draft
+       stands behind no store row. Every published construction seats the
+       author from its row (seatPublished's pnote · the store-row
+       converter), so a 'smart-post' note with no author standing is the
+       composer's own draft — the writing face, not a published board —
+       and it alone takes the exception at the three seats below: its
+       nutshell board and its layers stand again, for seatEditors to
+       fill. A published plain post always carries its author, so no
+       published post can take this road; its ruled form is untouched. */
+    if (nutshellLayer && (note.kind !== 'smart-post' || !note.author)) {
       const ns = el('article', 'gboard-rboard nutshell-board');
       ns.style.setProperty('--c', '#e8e6df'); /* r61: the Code Set demo's own nutshell-board --c assignment */
       ns.innerHTML = '<div class="gboard-head nutshell-head"><h3>IN A NUTSHELL</h3></div><div class="gboard-body"><div class="ib-nutshell elevated-stack">' + elevatedHTML(snCapSentences(nutshellLayer.body, 4), '#e8e6df') + '</div></div>'; /* r61: the title moves into the source-pattern head (h3); the Hub's ib-nutshell body rides inside the gboard-body, content unchanged. NUTSHELL-CLIP FIX (2026-11-17): the full text — the 600-char slice cut every long nutshell mid-sentence with no ellipsis and no way to expand it. */
       b.appendChild(ns);
       nutBoardEl = ns;
-    } else if (nutSourceLayer && note.kind !== 'smart-post') {
+    } else if (nutSourceLayer && (note.kind !== 'smart-post' || !note.author)) {
       const ns = el('article', 'gboard-rboard nutshell-board');
       ns.style.setProperty('--c', '#e8e6df'); /* r61: the Code Set demo's own nutshell-board --c assignment */
       ns.innerHTML = '<div class="gboard-head nutshell-head"><h3>IN A NUTSHELL</h3></div><div class="gboard-body"><div class="ib-nutshell elevated-stack">' + elevatedHTML(snCapSentences(nutSourceLayer.body, 4), '#e8e6df') + '</div></div>'; /* r61: same conversion as the nutshell-layer branch above. NUTSHELL-CLIP FIX (2026-11-17): the full text — same cut, same fix. */
@@ -15662,7 +15675,7 @@ window.NayaJewels = (() => {
         featTop.appendChild(fimg);
         b.insertBefore(featTop, layers);
       }
-      if (note.kind !== 'smart-post') b.appendChild(layers); /* a plain post carries no anatomy layers (Shawn 2026-12-28) */
+      if (note.kind !== 'smart-post' || !note.author) b.appendChild(layers); /* a plain post carries no anatomy layers (Shawn 2026-12-28) — the draft exception (at the nutshell seat above) rides here too: the composer's draft is no published post */
       if (!bottom.length) return;
       var media = el('div', 'ib-media');
       var feat = el('div', 'ib-media-feature');
