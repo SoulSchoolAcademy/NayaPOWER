@@ -5932,6 +5932,88 @@ body:not(.curea-owner) #avedit{display:none!important}
   if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded',run); } else { run(); }
 })();
 </script>
+<script id="naya-logout-road-v1">
+/* ═══ THE LOGOUT ROAD (identity split cure — the logout leg,
+   2026-12-28). The defect, by its byte seat: the only logout in
+   these bytes stood buried in the Settings page's §2 board ("Your
+   identity on this device" — "Log out only here, only when a name
+   is claimed"), a two-tap armed button clearing eight local seats
+   and redirecting to a staging host (nayanet.nayapower.workers.dev).
+   It never removed the cached store session
+   (sessionStorage 'naya.hub.mailsession') and never signed the
+   session out at the store — so on the next Hub load the identity
+   anchor resolved the surviving session and re-seated the citizen:
+   the session never ended, and the owner could not get out of an
+   account that was not his. This road ends BOTH halves, one press:
+   the store session is signed out at the store (auth logout on the
+   standing token) and the cached session removed; every device
+   seat the anchor's own clearIdentity clears is cleared, with the
+   seats the old button cleared and the returning cookie; the
+   citizen lands at the one entrance, nayanet.app. The road stands
+   as window.NayaLogout for every surface in this document; a
+   one-press Log out control is seated at the head of the §2
+   identity board, and a press on the buried two-tap button is
+   taken over by this same road — one press, session ended. */
+(function(){
+  "use strict";
+  var SB='https://dahisasgpfvziswqvmvm.supabase.co';
+  var ANON='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRhaGlzYXNncGZ2emlzd3F2bXZtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc2MjM3ODgsImV4cCI6MjEwMzE5OTc4OH0.zX2r3T23sKebUMBdNg-4Noxos8JFOHaK2rRwqAVXU_s';
+  function ss(k){ try{ return sessionStorage.getItem(k)||''; }catch(e){ return ''; } }
+  function clearDevice(){
+    ['nayanet_smart_alias','nayanet_smart_name','naya.points.total.v1','naya.photo.v1','nayanet_vault_key','mw.set.coverslots','naya.smartlist','nayanet.github.installation','naya.activity','nayanet.notif.mail','nayanet.notif.spaces','nayanet.notif.seen.activity'].forEach(function(k){ try{ localStorage.removeItem(k); }catch(e){} });
+    try{ if(window.NayaPersonalApp&&window.NayaPersonalApp.KEY) localStorage.removeItem(window.NayaPersonalApp.KEY); }catch(e){}
+    try{ sessionStorage.removeItem('naya.hub.mailsession'); }catch(e){}
+    try{ sessionStorage.removeItem('naya.idanchor.guard'); }catch(e){}
+    try{ window.__nayaAlias=''; }catch(e){}
+    try{ window.__nayaRecordAlias=''; }catch(e){}
+    try{ document.cookie='nayanet_returning=; path=/; max-age=0; SameSite=Lax'; }catch(e){}
+  }
+  window.NayaLogout=function(){
+    var tok='';
+    try{ var j=JSON.parse(ss('naya.hub.mailsession')||'null'); if(j&&j.access_token) tok=j.access_token; }catch(e){}
+    var fin=false;
+    var done=function(){ if(fin) return; fin=true; clearDevice(); try{ location.href='https://nayanet.app/'; }catch(e){} };
+    if(!tok){ done(); return; }
+    setTimeout(done,2500);
+    try{
+      fetch(SB+'/auth/v1/logout',{method:'POST',headers:{apikey:ANON,Authorization:'Bearer '+tok,'Content-Type':'application/json'},body:'{}'}).then(done).catch(done);
+    }catch(e){ done(); }
+  };
+  /* the buried button's takeover: its press runs this road, one press */
+  document.addEventListener('click',function(ev){
+    var t=ev.target;
+    var tx=(t&&t.textContent)||'';
+    if(tx.indexOf('Log out of this device')===0||tx.indexOf('Tap again to log out')===0){
+      ev.preventDefault(); ev.stopImmediatePropagation();
+      window.NayaLogout();
+    }
+  },true);
+  /* the standing control, seated at the head of the §2 identity board */
+  function seatControl(){
+    var titles=document.querySelectorAll('h1,h2,h3,h4,div,span');
+    for(var i=0;i<titles.length;i++){
+      var el=titles[i];
+      if(el.childElementCount===0&&el.textContent==='Your identity on this device'){
+        var board=el;
+        for(var up=0;up<6&&board;up++){ board=board.parentElement; if(board&&board.querySelector&&board.querySelector('p')) break; }
+        if(!board||board.querySelector('.naya-logout-standing')) return true;
+        var b=document.createElement('button');
+        b.className='naya-logout-standing';
+        b.textContent='Log out';
+        b.style.cssText='display:block;margin:14px 0 4px;background:none;border:1.5px solid rgba(198,40,40,.55);color:#fff;font-size:17px;font-weight:600;padding:11px 22px;border-radius:999px;cursor:pointer';
+        b.addEventListener('click',function(){ window.NayaLogout(); });
+        var body=board.querySelector('p')?board.querySelector('p').parentElement:board;
+        body.insertBefore(b,body.firstChild);
+        return true;
+      }
+    }
+    return false;
+  }
+  var tries=0;
+  var iv=setInterval(function(){ tries++; if(seatControl()||tries>40) clearInterval(iv); },500);
+})();
+</script>
+
 <script id="hub-vault-flush-20261227">
 /* ═══ THE HUB-SIDE BEARER FLUSH (2026-12-27) ═══
    The walk's deferred Bearer flush (W5b, RETURN-WALK-EMAIL-STEP §7),
@@ -6664,6 +6746,8 @@ function wire(){
     var u='https://skills.nayanet.app/';
     var a=''; try{ a=(localStorage.getItem('nayanet_smart_alias')||'').trim(); }catch(e){}
     if(a) u+=encodeURIComponent(a);
+    var _mk=''; try{ _mk=localStorage.getItem('nayanet_vault_key')||''; }catch(e){}
+    if(_mk) u+=('#k='+encodeURIComponent(_mk));
     frame.style.display=''; frame.src=u;
     if(body) body.style.display='none';
     room.classList.add('on');
@@ -6912,10 +6996,34 @@ if(window.MutationObserver){
     var a = pageA(); if(!a) return;
     ev.preventDefault(); ev.stopImmediatePropagation();
     var s = sesA();
-    location.href = 'https://about.nayanet.app/' + encodeURIComponent(a) + (s ? '?viewer=' + encodeURIComponent(s) : '');
+    var _mk = ''; try { _mk = localStorage.getItem('nayanet_vault_key') || ''; } catch (e) {}
+    location.href = 'https://about.nayanet.app/' + encodeURIComponent(a) + (s ? '?viewer=' + encodeURIComponent(s) : '') + (_mk ? ('#k=' + encodeURIComponent(_mk)) : '');
   }, true);
 })();
 </script>
+<script>
+/* THE DASHBOARD TRAVEL (identity split cure, pen 8, 2026-12-28): the
+   sidebar's Dashboard item is a bare root href — the citizen arrived
+   at the dashboard origin a stranger, and the root shell routed by
+   whatever residue that origin last held. The tap now travels the
+   family's own door shape (the mail builder's form): the citizen's
+   alias as the path, her device key as the #k= fragment, seated at
+   the dashboard door by its seam and resolved there by its anchor. */
+(function(){
+  'use strict';
+  document.addEventListener('click', function(ev){
+    var t = ev.target;
+    if(!t || !t.closest || !t.closest('[data-area="dashboard"]')) return;
+    var _ma = ''; var _mk = '';
+    try { _ma = localStorage.getItem('nayanet_smart_alias') || ''; } catch (e) {}
+    try { _mk = localStorage.getItem('nayanet_vault_key') || ''; } catch (e) {}
+    if(!_ma) return;
+    ev.preventDefault(); ev.stopImmediatePropagation();
+    location.href = 'https://dashboard.nayanet.app/' + encodeURIComponent(_ma) + (_mk ? ('#k=' + encodeURIComponent(_mk)) : '');
+  }, true);
+})();
+</script>
+
 <script id="uh-r12">
 /* R12 — Settings = the FRAMED v9 page settings, harvested verbatim (not rebuilt):
    staged business-settings2.html, commit a35a8e40, blob d400e8fd, CHECKER PASS.
@@ -46656,7 +46764,8 @@ window.NAYA_PICS = ['https://nayanet.app/nayapic-naya-narzan.webp','/nayapic-nay
     catch (e) { return ''; }
   }
   function openSkills(a) {
-    location.href = 'https://skills.nayanet.app/' + (a ? encodeURIComponent(a) : '');
+    var _mk = ''; try { _mk = localStorage.getItem('nayanet_vault_key') || ''; } catch (e) {}
+    location.href = 'https://skills.nayanet.app/' + (a ? encodeURIComponent(a) : '') + (_mk ? ('#k=' + encodeURIComponent(_mk)) : '');
   }
   function openSettings(a) {
     location.href = 'https://settings.nayanet.app/' + (a ? encodeURIComponent(a) : '');
@@ -47927,7 +48036,8 @@ window.NAYA_PICS = ['https://nayanet.app/nayapic-naya-narzan.webp','/nayapic-nay
     var a = pageA(); if(!a) return;
     ev.preventDefault(); ev.stopImmediatePropagation();
     var s = sesA();
-    location.href = 'https://about.nayanet.app/' + encodeURIComponent(a) + (s ? '?viewer=' + encodeURIComponent(s) : '');
+    var _mk = ''; try { _mk = localStorage.getItem('nayanet_vault_key') || ''; } catch (e) {}
+    location.href = 'https://about.nayanet.app/' + encodeURIComponent(a) + (s ? '?viewer=' + encodeURIComponent(s) : '') + (_mk ? ('#k=' + encodeURIComponent(_mk)) : '');
   }, true);
 })();
 </script>
