@@ -44904,6 +44904,12 @@ window.NAYA_PICS = ['https://nayanet.app/nayapic-naya-narzan.webp','/nayapic-nay
       save();
       var ov = document.getElementById('nayaDoorWalk'); if (ov) { ov.hidden = false; ov.setAttribute('data-door', cfg.id); }
       var w = document.getElementById('fpWalk'); if (w) w.hidden = false;
+      /* re-entry cure (Hub audit cures, 2026-12-29): showEnd() hid #bdSingle when the
+         walk last ended and nothing stood it again — boot re-renders the step phone into
+         that hidden box, the citizen sees no walk, DONE never fires, and the held press
+         (the expander's re-press, every menu row) dies in silence. Stand it again here,
+         beside the two unhides boot already makes. */
+      var sg = document.getElementById('bdSingle'); if (sg) sg.hidden = false;
       render(false);
     }).catch(function () { doorFinished = true; if (DONE) DONE({ created: false, name: '', filled: {} }); });
   }
