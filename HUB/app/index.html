@@ -15617,7 +15617,7 @@ window.NayaJewels = (() => {
     });
     orderedLayers.sort(function (a, b) { return rankOf(a) - rankOf(b); });
     orderedLayers.forEach(L => {
-      if (!String(L.body || '').trim()) return; /* no writing, no section — an empty seat never stands (Shawn 2026-12-28) */
+      if (!String(L.body || '').trim() && (note.kind !== 'smart-post' || note.author)) return; /* no writing, no section — an empty seat never stands on a published board (Shawn 2026-12-28). The draft exception (the gate cure's provenance rule) rides at this seat too (Smart Post cure, 2026-12-29): the composer's draft note — kind 'smart-post', no author standing behind it — keeps its empty sections in the render, so seatEditors can seat the added section's editor; a published post always carries its author, so no published board can take this road. */
       const layer = el('div', 'ib-layer gboard-rboard closed layer-' + layerClassFor(L.name) + (L.tier === 'deeper' ? ' is-deeper' : ''));
       layer.style.setProperty('--lc', layerColorFor(L.name)); // v5: layer light = its jewel colour
       layer.style.setProperty('--c', layerColorFor(L.name)); /* r61: the section board's gboard --c = the Hub's existing per-section tone for that seat (layerColorFor, deep palette) */
@@ -32224,6 +32224,15 @@ function openPost(){
       wrap.querySelectorAll('[data-hcb-dest][aria-selected="true"]').forEach(function(c){ checked.push(c.getAttribute('data-hcb-dest')); });
     }
     if(!checked.length){ st.textContent = 'Choose where it goes first.'; return; }
+    /* ONE POST PER POP (the Smart Post cure, 2026-12-29): this confirm listener stays bound to the go
+       button after the post lands — the button re-labels to 'See it standing \u2192' and step() seats
+       the seatPublished road on its onclick, but a second press ran this confirm again beside it
+       and wrote the post a second time (two presses, two store rows, proven at the drive). The
+       confirm road now runs once per pop: the guard seats here, after the destination check (a
+       no-destination press stays retryable), and clears in the chain's catch below (a failed
+       landing stays retryable). The second press takes only the standing road its label names. */
+    if(wrap.__hcbConfirming) return;
+    wrap.__hcbConfirming = true;
     var payload = currentPayload();
     var scheduled = !!(D.when && D.when > Date.now());
     var landed = [], firstFeed = null;
@@ -32252,7 +32261,7 @@ function openPost(){
         };
       }
     });
-    chain.catch(function(e){ st.textContent = 'It did not land (' + String((e && e.message) || e) + '). Nothing is claimed \u2014 try again.'; });
+    chain.catch(function(e){ wrap.__hcbConfirming = false; st.textContent = 'It did not land (' + String((e && e.message) || e) + '). Nothing is claimed \u2014 try again.'; });
   }
   acts.querySelector('[data-hcb-publish]').addEventListener('click', function(){
     if(!a){ status(body, 'Your identity is not on this device yet — finish entering your name first, then post.'); return; }
