@@ -9,6 +9,10 @@
  * Contract under test (Shawn 2026-10-20 playback contract + stop()):
  * stop() supersedes the live session — nothing from that session may
  * resurrect afterwards: no toast, no /synthesize request, no second onEnd.
+ * Pressed-state: the voice button is a toggle — aria-pressed must track
+ * playing on every path (play, stop, natural end, not-ready), for the
+ * native NAYA VOICE action button and the injected play button alike,
+ * and stop() must reset the native button too, not only .naya-voice-btn.
  */
 "use strict";
 
@@ -58,7 +62,46 @@ function extractBraced(src, from) {
   throw new Error("unbalanced braces extracting NayaVoice");
 }
 
-function loadVoice({ fetchImpl, cryptoImpl } = {}) {
+class FakeButton {
+  constructor() {
+    this._classes = new Set();
+    this._attrs = {};
+    this.dataset = {};
+    this.style = {};
+    this.innerHTML = "";
+    const self = this;
+    this.classList = {
+      add: (...cs) => cs.forEach((c) => self._classes.add(c)),
+      remove: (...cs) => cs.forEach((c) => self._classes.delete(c)),
+      contains: (c) => self._classes.has(c),
+      toggle: (c, force) => {
+        if (force === undefined) force = !self._classes.has(c);
+        if (force) self._classes.add(c); else self._classes.delete(c);
+        return force;
+      },
+    };
+  }
+  set className(v) { this._classes = new Set(String(v).split(/\s+/).filter(Boolean)); }
+  get className() { return [...this._classes].join(" "); }
+  setAttribute(k, v) { this._attrs[k] = String(v); }
+  getAttribute(k) { return k in this._attrs ? this._attrs[k] : null; }
+  addEventListener() {}
+  querySelector() { return null; }
+  closest() { return null; }
+}
+
+/* Match the selector shapes NayaVoice itself queries: comma lists of
+   .class chains with an optional [data-kind="..."] term. */
+function matchesSelector(el, selector) {
+  return selector.split(",").some((term) => {
+    const kind = term.match(/\[data-kind="([^"]+)"\]/);
+    if (kind && el.dataset.kind !== kind[1]) return false;
+    const classes = [...term.matchAll(/\.([\w-]+)/g)].map((m) => m[1]);
+    return classes.length > 0 && classes.every((c) => el.classList.contains(c));
+  });
+}
+
+function loadVoice({ fetchImpl, cryptoImpl, buttons = [] } = {}) {
   const src = fs.readFileSync(INDEX_HTML, "utf8");
   const at = src.indexOf("const NayaVoice = {");
   assert.notEqual(at, -1, "inline NayaVoice not found in index.html");
@@ -90,8 +133,8 @@ function loadVoice({ fetchImpl, cryptoImpl } = {}) {
     document: {
       hidden: false,
       addEventListener: () => {},
-      querySelectorAll: () => [],
-      createElement: () => ({ style: {}, classList: { add() {}, remove() {}, toggle() {} } }),
+      querySelectorAll: (sel) => buttons.filter((b) => matchesSelector(b, sel)),
+      createElement: () => new FakeButton(),
       head: { appendChild: () => {} },
     },
     toast: (...args) => calls.toast.push(args),
@@ -157,4 +200,41 @@ test("_chunkText never emits a chunk longer than the max", () => {
   assert.ok(chunks.length >= 3);
   for (const c of chunks) assert.ok(c.length <= 600, `chunk of ${c.length} > 600`);
   assert.equal(chunks.join(""), "x".repeat(1500), "no characters lost or duplicated");
+});
+
+test("pressed-state tracks playing: _updateButtonStates flips aria-pressed", () => {
+  const { voice } = loadVoice({ fetchImpl: async () => ({}) });
+  const btn = new FakeButton();
+  btn.className = "action primo theme-purple";
+  btn.dataset.kind = "naya-voice";
+  btn.setAttribute("aria-pressed", "false"); // btn() seats it false at birth
+  voice._updateButtonStates(btn, true);
+  assert.equal(btn.getAttribute("aria-pressed"), "true",
+    "a playing voice button must report pressed");
+  assert.ok(btn.classList.contains("playing"));
+  voice._updateButtonStates(btn, false);
+  assert.equal(btn.getAttribute("aria-pressed"), "false",
+    "a stopped voice button must report unpressed");
+  assert.ok(!btn.classList.contains("playing"));
+});
+
+test("stop() resets the native NAYA VOICE action button, not only .naya-voice-btn", () => {
+  const native = new FakeButton();
+  native.className = "action primo theme-purple playing";
+  native.dataset.kind = "naya-voice";
+  native.setAttribute("aria-pressed", "true");
+  native.setAttribute("aria-label", "Stop Naya voice");
+  const { voice } = loadVoice({ fetchImpl: async () => ({}), buttons: [native] });
+  voice.stop();
+  assert.ok(!native.classList.contains("playing"),
+    "stop() must clear the native button's playing state");
+  assert.equal(native.getAttribute("aria-pressed"), "false");
+  assert.equal(native.getAttribute("aria-label"), "Play in Naya's voice");
+});
+
+test("injected play button is born unpressed", () => {
+  const { voice } = loadVoice({ fetchImpl: async () => ({}) });
+  const btn = voice.createButton("Some note text.", "sn1");
+  assert.equal(btn.getAttribute("aria-pressed"), "false",
+    "the toggle semantics exist from birth, not only after first play");
 });
