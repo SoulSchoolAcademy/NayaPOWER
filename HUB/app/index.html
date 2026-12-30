@@ -20479,7 +20479,7 @@ window.uhR23Overlay = function(title, html){
     if(!t) return;
     ev.preventDefault(); ev.stopPropagation();
     var menu = document.getElementById('hubPlusCreate'); if(menu) menu.hidden = true;
-    window.location.href=projURL(); return;
+    window.location.href='https://project.nayanet.app/'; return;
     window.uhR23Overlay('Create a project', '<h3>Create a project</h3><p>A project lives in Project Intelligence — this drafts it here, on this device, saved by day. Filing it into Project Intelligence rides the PI lane.</p><p><label style="font-size:17px">Project title<br><input id="uhProjTitle" type="text" placeholder="What are we building?" style="font:inherit;font-size:17px;padding:10px;border-radius:10px;width:min(420px,90%);margin-top:6px"></label></p><p><button onclick="var e=document.getElementById(\'uhProjTitle\');var v=e?e.value.trim():\'\';if(!v){e.focus();e.style.borderColor=\'#fff\';e.style.boxShadow=\'0 0 0 2px rgba(255,255,255,.6)\';e.placeholder=\'Give the project a title first.\';return;}try{var d=JSON.parse(localStorage.getItem(\'nayanet.hub.project.drafts.v1\')||\'[]\');d.push({title:v,day:new Date().toISOString().slice(0,10)});localStorage.setItem(\'nayanet.hub.project.drafts.v1\',JSON.stringify(d));}catch(x){}window.uhCloseRoom&&window.uhCloseRoom();">Save the draft</button></p>');
   });
   document.addEventListener('click', function(ev){
@@ -27362,9 +27362,6 @@ function mailURL(){ var a=alias(), k=ls('nayanet_vault_key');
 function msgURL(){ var a=alias(), k=ls('nayanet_vault_key');
   if(!a) return 'https://messenger.nayanet.app/';
   return 'https://messenger.nayanet.app/'+encodeURIComponent(a)+(k?('#k='+encodeURIComponent(k)):''); }
-function projURL(){ var a=alias(), k=ls('nayanet_vault_key');
-  if(!a) return 'https://project.nayanet.app/';
-  return 'https://project.nayanet.app/'+encodeURIComponent(a)+(k?('#k='+encodeURIComponent(k)):''); }
 function named(base){ var a=alias(); return a? base+encodeURIComponent(a) : base.replace(/\/$/,''); }
 function namedPage(base){ var a=''; try{ a=(window.PAGE_ALIAS||'').trim().toLowerCase(); }catch(e){} if(!a) a=alias(); if(!a) return base.replace(/\/$/,''); var s=''; try{ s=alias(); }catch(e){} return base+encodeURIComponent(a)+(s? '?viewer='+encodeURIComponent(s) : ''); }
 
@@ -31834,7 +31831,7 @@ document.addEventListener('click', function(ev){
   if(window.hubClosePlusMenus) window.hubClosePlusMenus();
   if(k==='post'){ openPost(); scopePostDest(); }
   else if(k==='note-cal'){ openNote(); }
-  else if(k==='project'){ window.location.href=projURL(); }
+  else if(k==='project'){ window.location.href='https://project.nayanet.app/'; }
   else if(k==='create-world'){ if(typeof openWalkthrough==='function') openWalkthrough({ note: { id: '', title: '', sections: {} } }); else openWorld(); }
   else if(k==='story') openStory();
   else if(k==='page') openPage();
@@ -45119,41 +45116,7 @@ window.NAYA_PICS = ['https://nayanet.app/nayapic-naya-narzan.webp','/nayapic-nay
       stores['naya-portal-v1'] = JSON.stringify({ name: portalMeta.name || '', slug: portalMeta.slug || '', code: portalMeta.code || '' });
     return JSON.stringify({ v: 1, baked: new Date().toISOString(), stores: stores });
   }
-  function creationCover(kind){
-  var title = kind === 'story' ? 'Create a Story' : 'Add a Page';
-  var head = kind === 'story' ? '[ A NEW CHAPTER ]' : '';
-  var saying = kind === 'story'
-    ? 'The hook for this chapter \u2014 the one line that makes a reader want to walk in.'
-    : 'A new board, added to your page.';
-  return '<script>\n'
-    + '/* K6 CREATION COVER (2026-12-30) \u2014 a story or a page the citizen\n'
-    + '   is creating opens as their own new book, never as the template\u2019s\n'
-    + '   own book: the cover names the creation, the cover bar names it,\n'
-    + '   the first chapter announces itself, and the cover saying is the\n'
-    + '   creation\u2019s own first words. The template\u2019s book keeps its cover\n'
-    + '   on its own road; the portal kind keeps its own gate. Words are\n'
-    + '   the seam\u2019s own: the room titles from open(), the chapter\n'
-    + '   starter\u2019s announce and hook, the board starter\u2019s first line. */\n'
-    + '(function(){\n'
-    + '  var TITLE = ' + JSON.stringify(title) + ';\n'
-    + '  var HEAD = ' + JSON.stringify(head) + ';\n'
-    + '  var SAYING = ' + JSON.stringify(saying) + ';\n'
-    + '  try { barForCover = function(){ setBar(TITLE, profileHTML(), markHTML()); }; } catch (e) {}\n'
-    + '  try { if (window.HEADS) { if (HEAD) window.HEADS[0] = HEAD; else delete window.HEADS[0]; } } catch (e) {}\n'
-    + '  function dress(){\n'
-    + '    try {\n'
-    + '      var tag = document.querySelector(\'.np-tag\'); if (tag) tag.textContent = TITLE.toUpperCase();\n'
-    + '      var st = document.querySelector(\'#deck .station\'); if (st) st.textContent = TITLE.toUpperCase();\n'
-    + '      var deck = document.getElementById(\'deck\'); if (deck) deck.setAttribute(\'aria-label\', TITLE);\n'
-    + '      var say = document.querySelector(\'#screen-cover .cover-saying\'); if (say) say.textContent = \'“\' + SAYING + \'”\';\n'
-    + '    } catch (e) {}\n'
-    + '  }\n'
-    + '  dress();\n'
-    + '  document.addEventListener(\'DOMContentLoaded\', dress);\n'
-    + '})();\n'
-    + '<\/script>';
-}
-var PAGE_NO_CHAPTERS = '<script>\n'
+  var PAGE_NO_CHAPTERS = '<script>\n'
     + '/* K6 PAGE KIND — a page has no chapters: the Chapter row is taken\n'
     + '   out of the board library wherever the panel seats it. */\n'
     + '(function(){\n'
@@ -45206,7 +45169,6 @@ var PAGE_NO_CHAPTERS = '<script>\n'
       + CH.tail
       + (kind === 'page' ? PAGE_NO_CHAPTERS : '')
       + (kind === 'portal' ? PORTAL_GATE : '')
-      + ((kind === 'story' || kind === 'page') ? creationCover(kind) : '')
       + CH.docTail;
   }
   function open(kind, override){
