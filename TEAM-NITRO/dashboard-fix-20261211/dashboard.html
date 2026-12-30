@@ -34463,6 +34463,36 @@ function fillOrb(el, inner){
         /* FIX13 — D2/D3: the big number IS the needle's percent, so needle and
    readout can never disagree again; the small line carries the mode's
    own value (200 Points / $1,240 Money / Percent). */
+        /* ONE VALUE 2026-12-30 (POWER — RETURN-DASHBOARD-ONE-VALUE): in
+           MONEY mode the dial's value is the ledger revenue, by the page's
+           own law (FIX 6: the world hero IS the total money —
+           _featuredDisplay seats the featured dial to the revenue and the
+           tacho paints THAT). This plate used to keep the POINTS fraction
+           in money mode and print frac*500 with a $ — Sophia's 25 points
+           reading "$25 Money" / 5% / needle at 5 while the card, the
+           centre and the tacho all read $0. Money mode now takes the
+           same value the tacho paints: the featured dial's score
+           (readSpine's own precedence), falling back to the ledger
+           revenue dollars. Points and % modes keep the spine — the
+           2026-12-04 correction above stands untouched. */
+        if (mode === 'money') {
+          var _smv = false; try { _smv = (typeof window._osHeroShowsMoney === 'function') && window._osHeroShowsMoney(); } catch (e) {}
+          if (_smv) {
+            var _mv = null;
+            var _fd = window._featuredDial;
+            if (_fd && typeof _fd.score === 'number' && isFinite(_fd.score)) _mv = _fd.score;
+            else if (typeof window._osJoinsRevenueDollars === 'function') _mv = window._osJoinsRevenueDollars();
+            if (typeof _mv === 'number' && isFinite(_mv)) {
+              var _mr = Math.round(_mv);
+              frac = (_mr <= 0 ? 0 : ((_mr - 1) % 500) + 1) / 500;
+              pct = Math.round(frac * 100);
+              if (needle) needle.style.transform = 'translateY(-100%) rotate(' + (-120 + pct * 2.4) + 'deg)';
+              if (dig) dig.textContent = pct + '%';
+              if (lab) lab.textContent = '$' + _grp(Math.round(frac * 500)) + ' Money';
+              return;
+            }
+          }
+        }
         if (dig) { dig.textContent = pct + '%'; }
         if (lab) {
           if (mode === 'money') { var _sm2 = false; try { _sm2 = (typeof window._osHeroShowsMoney === 'function') && window._osHeroShowsMoney(); } catch (e) {} lab.textContent = ((_sm2 ? '$' : '') + _grp(Math.round(frac * 500))) + ' Money'; }
