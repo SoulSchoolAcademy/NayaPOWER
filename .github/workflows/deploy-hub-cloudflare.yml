@@ -33,6 +33,21 @@ jobs:
         with:
           node-version: "22"
 
+      # FEED FRESHNESS GUARD (2026-12-30): wrangler ships HUB/app/ whole,
+      # including the repo copy of feed-live.json. That copy was last
+      # rebuilt 2026-11-28 (2,521 cards, newest 2026-11-24), while the live
+      # feed had grown to 4,257 cards (newest 2026-12-29) off-repo. The
+      # 2026-12-30 Hub index.html pushes triggered this workflow and the
+      # deploy silently overwrote the live feed with the stale repo copy
+      # (live bytes verified identical to the repo blob). Regenerate the
+      # feed from the registry in this checkout before shipping, so a
+      # stale repo file can never overwrite a fresher live feed again.
+      # Fail-closed: if the feed cannot be rebuilt truthfully, do not
+      # deploy a Hub whose wall silently goes backwards.
+      - name: Regenerate feed-live.json from the registry (freshness guard)
+        working-directory: ${{ github.workspace }}
+        run: python3 tools/regenerate_feed_live.py --rebuild-set
+
       - name: Validate wrangler config
         run: |
           node --check hub-worker.js
