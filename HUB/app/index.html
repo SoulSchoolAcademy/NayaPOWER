@@ -30500,7 +30500,7 @@ function openPost(){
     else if(act === 'add-audio'){ audIn.click(); }
     else if(act === 'add-smart'){ panel = 'sections'; render(); }
     else if(act === 'board-button'){ panel = 'button'; render(); }
-    else if(act === 'delete-board'){ if(confirm('Take this draft out? Its saved copy goes too.')){ clearDraftSave(); closeComposer(); } }
+    else if(act === 'delete-board'){ discardDraft(); }
     else if(act === 'vid-upload'){ vidIn.click(); }
     else if(act === 'img-upload'){ fileIn.click(); }
     else if(act === 'img-paste'){ var ii = boardEl ? boardEl.querySelector('.hcb-panelhost [data-hcb="img-url"]') : null; if(ii){ var u2 = (ii.value || '').trim(); if(u2) ii.dispatchEvent(new Event('change', { bubbles:true })); else { ii.style.display = ''; ii.focus(); } } }
