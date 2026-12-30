@@ -1,10 +1,14 @@
 // Daily Reports — thin worker: static assets + /api/reports.
 // Data: public.hub_daily_intelligence_reports via PostgREST when the
 // SUPABASE_URL / SUPABASE_ANON_KEY vars are set; otherwise the reports'
-// canonical mirror in the public repo (BRAIN/05-MEMORY/INTELLIGENCE-REPORTS/
-// DAILY/<yyyy>/<mm>/<dd>/IB-DIR-*.md — the very files whose rows carry
-// source_path pointing back at them). No invented data, ever: when neither
-// source answers, the API says so and the page shows an honest empty state.
+// canonical mirror in the public repo, which carries TWO layouts:
+// DAILY/<yyyy>-<mm>-<dd>-*.md (flat, where reports have landed since
+// 2026-10-03) and DAILY/<yyyy>/<mm>/<dd>/IB-DIR-*.md (nested, the older
+// rows whose source_path points back at them). Reading only the nested
+// layout hid every flat report: live /api/reports served 10 reports with
+// newest 2026-10-06 while 84 flat reports through 2026-12-02 sat unread
+// (measured 2026-12-30). No invented data, ever: when neither source
+// answers, the API says so and the page shows an honest empty state.
 
 const REPO = "SoulSchoolAcademy/NayaPOWER";
 const DAILY_DIR = "BRAIN/05-MEMORY/INTELLIGENCE-REPORTS/DAILY";
@@ -59,9 +63,18 @@ function headlineOf(md) {
 }
 
 async function fromRepoMirror() {
-  const years = (await ghList(DAILY_DIR)).filter((e) => e.type === "dir")
+  const top = await ghList(DAILY_DIR);
+  const candidates = [];
+  // Flat layout: DAILY/<yyyy>-<mm>-<dd>-*.md — date is the filename prefix.
+  for (const e of top) {
+    if (e.type !== "file" || !e.name.endsWith(".md")) continue;
+    const m = e.name.match(/^(\d{4}-\d{2}-\d{2})-/);
+    if (!m) continue;
+    candidates.push({ report_date: m[1], report_id: e.name.replace(/\.md$/, ""), path: e.path });
+  }
+  // Nested layout: DAILY/<yyyy>/<mm>/<dd>/*.md — date is the directory path.
+  const years = top.filter((e) => e.type === "dir")
     .map((e) => e.name).sort().reverse();
-  const reports = [];
   for (const y of years.slice(0, 1)) {
     const months = (await ghList(DAILY_DIR + "/" + y)).filter((e) => e.type === "dir")
       .map((e) => e.name).sort().reverse();
@@ -69,24 +82,35 @@ async function fromRepoMirror() {
       const days = (await ghList(DAILY_DIR + "/" + y + "/" + m)).filter((e) => e.type === "dir")
         .map((e) => e.name).sort().reverse();
       for (const d of days) {
-        if (reports.length >= 31) break;
         const files = (await ghList(DAILY_DIR + "/" + y + "/" + m + "/" + d))
           .filter((e) => e.type === "file" && e.name.endsWith(".md"));
         for (const f of files) {
-          const md = await ghRaw(f.path);
-          reports.push({
+          candidates.push({
             report_date: y + "-" + m + "-" + d,
             report_id: f.name.replace(/\.md$/, ""),
-            headline: headlineOf(md),
-            lessons_summary: "",
-            body_md: md,
+            path: f.path,
           });
         }
       }
     }
   }
-  reports.sort((a, b) => (a.report_date < b.report_date ? 1 : -1));
-  return reports;
+  // Newest first; same day, the intelligence report before its companions.
+  const rank = (id) => (id.includes("DAILY-INTELLIGENCE") ? 0 : 1);
+  candidates.sort((a, b) =>
+    a.report_date !== b.report_date
+      ? (a.report_date < b.report_date ? 1 : -1)
+      : rank(a.report_id) - rank(b.report_id) || a.report_id.localeCompare(b.report_id));
+  // Bodies only for the newest 31 — listing is cheap, bodies are not.
+  return Promise.all(candidates.slice(0, 31).map(async (c) => {
+    const md = await ghRaw(c.path);
+    return {
+      report_date: c.report_date,
+      report_id: c.report_id,
+      headline: headlineOf(md),
+      lessons_summary: "",
+      body_md: md,
+    };
+  }));
 }
 
 export default {
@@ -95,12 +119,19 @@ export default {
     if (url.pathname === "/api/reports") {
       let reports = null, source = null, error = null;
       if (env.SUPABASE_URL && env.SUPABASE_ANON_KEY) {
-        try { reports = await fromSupabase(env); source = "supabase"; }
-        catch (e) { error = String(e); }
+        try {
+          const rows = await fromSupabase(env);
+          // An empty table is not an answer: [] is truthy, so it used to
+          // suppress the mirror fallback and serve an empty door.
+          if (rows.length) { reports = rows; source = "supabase"; }
+        } catch (e) { error = String(e); }
       }
       if (!reports) {
-        try { reports = await fromRepoMirror(); source = "repo-mirror"; }
-        catch (e) { error = (error ? error + "; " : "") + String(e); }
+        try {
+          const rows = await fromRepoMirror();
+          if (rows.length) { reports = rows; source = "repo-mirror"; }
+          else error = (error ? error + "; " : "") + "repo mirror has no reports";
+        } catch (e) { error = (error ? error + "; " : "") + String(e); }
       }
       return new Response(JSON.stringify({ reports: reports || [], source, error }),
         { headers: { "Content-Type": "application/json", "Cache-Control": "public, max-age=120" } });
