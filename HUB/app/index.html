@@ -782,7 +782,6 @@ aside.rail.right::-webkit-scrollbar{width:0;height:0;display:none;}
   animation: notifUp .55s cubic-bezier(.16,.84,.22,1) backwards;
   transition: opacity .45s ease;
 }
-.notif-bar.nsb-trio-faded{opacity:0;pointer-events:none;}
 @keyframes notifUp { from { transform: translateY(100%); opacity: 0; } to { transform: none; opacity: 1; } }
 .notif-row { display: flex; gap: 40px /* A9 (2026-11-17): depth + separation — 6×54px + 5×40px = 524px, inside 640px. */; width: 100%; max-width: 640px; padding: 3px 14px 3px; /* r71 item 32 split (b): row padding 12/10 -> 3/3 — with S4 the desktop container lands at 98.4px, inside the size table's 98-99px; balls and caps untouched; the <=760px and <=640px cascades keep their own row padding, so phone geometry is untouched */ justify-content: center; }
 .notif-seg {
@@ -2523,9 +2522,7 @@ body.msg-open{overflow:hidden;}
  /* ROUND 2f (item 7): rim light only — the coloured wash fill goes; the type's colour lives only in the thin rim + the jewel dot. */
 .add-intel-mic { flex: none; width: 48px; height: 48px; border-radius: 50%; cursor: pointer; display: grid; place-items: center; color: #fff; background: linear-gradient(135deg, rgba(255,255,255,.14) 0%, rgba(255,255,255,0) 38%), #050607; /* 23:32Z emblem law: a facet of light across the top-left. */ border: 1.5px solid color-mix(in srgb, #8e24aa 62%, rgba(255,255,255,.12)); box-shadow: inset 0 2px 3px rgba(255,255,255,.28), inset 0 -4px 8px rgba(0,0,0,.7), 0 6px 14px rgba(0,0,0,.55), 0 0 12px -2px rgba(142,36,170,.4); transition: transform .2s cubic-bezier(.16,.84,.22,1), box-shadow .2s; }
 .add-intel-mic svg { width: 22px; height: 22px; }
-.add-intel-mic .nsb-mic-dot { position: absolute; width: 8px; height: 8px; border-radius: 50%; background: #c62828; opacity: 0; }
 .add-intel-mic.listening { border-color: #c62828; box-shadow: inset 0 2px 3px rgba(255,255,255,.28), inset 0 -4px 8px rgba(0,0,0,.7), 0 6px 14px rgba(0,0,0,.55), 0 0 16px -2px rgba(198,40,40,.6); }
-.add-intel-mic.listening .nsb-mic-dot { opacity: 1; }
 .add-intel-mic:active { transform: translateY(2px) scale(.96); box-shadow: inset 0 1px 0 rgba(255,255,255,.18), inset 0 -2px 4px rgba(0,0,0,.75), 0 3px 8px rgba(0,0,0,.6); }
 .add-intel-source { font-size: 17px; color: #fff; margin-top: 12px; }
 @media (max-width: 700px) { .add-intel-row { flex-direction: column; } .add-intel-mic { align-self: flex-end; } .rank-label { min-width: 0; } }
@@ -3957,7 +3954,6 @@ button, .btn, .tab, .eco-btn, .activity-card {
 <style>
 /* ASK STACK CURE (2026-10-22): jewel 71 + notif 98 + dock, composed */
 body:has(.naya-ask-room) .notif-bar{bottom:calc(71px + env(safe-area-inset-bottom,0px)) /* r47-bottom: dead smartbar-h term out, same 71px ask-room lift */}
-body:has(.naya-ask-room) #nsbBottom{bottom:calc(71px + env(safe-area-inset-bottom,0px))}
 @media (max-width:760px){
   body:has(.naya-ask-room) .side-topics.side-right{bottom:calc(312px + env(safe-area-inset-bottom,0px))}
   body:has(.naya-ask-room) .side-topics.side-left{bottom:calc(382px + env(safe-area-inset-bottom,0px))}
@@ -3967,11 +3963,9 @@ body:has(.naya-ask-room) #nsbBottom{bottom:calc(71px + env(safe-area-inset-botto
 <style>
 /* ASK READING CURE (2026-10-22 round 4): the shell's bottom bars yield to her answer */
 body:has(.naya-ask-room) .notif-bar{transition:transform .26s cubic-bezier(.16,.84,.22,1),opacity .26s cubic-bezier(.16,.84,.22,1),visibility 0s}
-body:has(.naya-ask-room) #nsbBottom{transition:transform .26s cubic-bezier(.16,.84,.22,1),opacity .26s cubic-bezier(.16,.84,.22,1),visibility 0s}
 body.ask-reading:has(.naya-ask-room) .notif-bar{transform:translateY(calc(100% + 90px))!important;opacity:0!important;visibility:hidden;pointer-events:none;transition:transform .26s cubic-bezier(.16,.84,.22,1),opacity .26s cubic-bezier(.16,.84,.22,1),visibility 0s linear .26s}
-body.ask-reading:has(.naya-ask-room) #nsbBottom{transform:translateY(calc(100% + 200px))!important;opacity:0!important;visibility:hidden;pointer-events:none;transition:transform .26s cubic-bezier(.16,.84,.22,1),opacity .26s cubic-bezier(.16,.84,.22,1),visibility 0s linear .26s}
 @media (prefers-reduced-motion: reduce){
-  body:has(.naya-ask-room) .notif-bar,body:has(.naya-ask-room) #nsbBottom{transition:none}
+  body:has(.naya-ask-room) .notif-bar{transition:none}
 }
 </style>
 <style id="uh-harvest">
@@ -4189,8 +4183,7 @@ div[data-block="cover"] > .ph-actions-row{padding:0 24px;box-sizing:border-box;}
 .handle-input::placeholder,.visionin::placeholder,.search-input::placeholder,
 .naya-palette-input::placeholder,.searchRow input::placeholder,
 .tn-search-row input::placeholder,.add-intel input::placeholder,
-.mw-cover-slot input[type=text]::placeholder,.nsb-searchfield input::placeholder,
-.sa-input::placeholder,.alias-field-input::placeholder,
+.mw-cover-slot input[type=text]::placeholder,.sa-input::placeholder,.alias-field-input::placeholder,
 .naya-login-mount .input::placeholder,.naya-login-mount .input[data-hook="code"]::placeholder,
 #pcHubSearch .searchRow input::placeholder,.pc-rail-tools input::placeholder,
 #pcRailPop .pc-pop-label-input::placeholder,
@@ -11701,8 +11694,8 @@ function HubView(params) {
     { id: 'dashboard', label: 'Dashboard',     icon: 'report', color: '#6d28d9', href: 'https://dashboard.nayanet.app/', countKey: null, glyphCls: 'glyph-xl' }, /* HUB GO-LIVE 2026-11-24 (Shawn ~08:08 MST): Dashboard is DEEP VIOLET #6d28d9 — was royal purple #8e24aa, which read as the same magenta as Hub #8e24aa on his screen (the file itself records the same failure twice before). Verify by RENDER; if it still reads magenta next to Hub, move further toward blue and name the new hex. */
     { id: 'personal',  label: 'Personal',      icon: 'heart', color: '#d4a017', href: '#/hub/feed-personal',  countKey: null, subtab: true, subs: PERSONAL_SUBS, glyphCls: 'glyph-xl' },
     { id: 'business',  label: 'Business / Work', icon: 'brief', color: '#07925f', href: '#/hub/feed-business',  countKey: null, subtab: true, subs: WORK_SUBS, glyphCls: 'glyph-xl' }, /* HUB FEED 2026-11-17 (A4 eye): green per Shawn's chakra order 2026-11-20 (supersedes the A4 eye's gold, chosen then because blue sat next to Personal blue and read as the same color) */
-    { id: 'space',     label: 'Your World',    icon: 'spaces', color: '#4e98da', href: '#/hub/feed-world',     countKey: 'spaces', subtab: true, subs: WORLD_SUBS, glyphCls: 'glyph-xl' }, /* EYE-NOTES-FIX §3.5: glyph-xl — the cube read as a globe at 0.283 scale */
-    { id: 'smartworlds', label: 'Smart Worlds', icon: 'doors', color: '#c2410c', href: 'https://nayanet.app/#/hub/spaces', countKey: null, glyphCls: 'glyph-xl' } /* EYE-NOTES §3.8: orange per Shawn's chakra order 2026-11-20, flow step 6 (supersedes gold; was magenta — broke the consecutive flow; base value, not a recolor) — EYE-NOTES-FIX §3.5: glyph-xl, the door read as a globe at 0.283 scale */
+    { id: 'space',     label: 'Your Thing',    icon: 'spaces', color: '#4e98da', href: '#/hub/feed-world',     countKey: 'spaces', subtab: true, subs: WORLD_SUBS, glyphCls: 'glyph-xl' }, /* EYE-NOTES-FIX §3.5: glyph-xl — the cube read as a globe at 0.283 scale */
+    { id: 'smartworlds', label: 'Worlds', icon: 'doors', color: '#c2410c', href: 'https://nayanet.app/#/hub/spaces', countKey: null, glyphCls: 'glyph-xl' } /* EYE-NOTES §3.8: orange per Shawn's chakra order 2026-11-20, flow step 6 (supersedes gold; was magenta — broke the consecutive flow; base value, not a recolor) — EYE-NOTES-FIX §3.5: glyph-xl, the door read as a globe at 0.283 scale */
   ];
   /* A world with sub-tabs (v4 Personal; AMENDMENT #1 2026-11-17: Business / Work
      and Your World too): it expands into its Page · Mail · DMs · Connections —
@@ -12741,7 +12734,7 @@ window.NayaNotif = window.NayaNotif || {
          "Your Worlds & NayaNET" (openRightRail, the panel the followup15
          eye saw from ECOSYSTEM). It never points at Home again. The
          router fallback is only for a build with no Chassis. */
-      else if (k === 'eco') { var _ecoY = window.scrollY || 0; if (window.NayaChassis && window.NayaChassis.openDrawer) window.NayaChassis.openDrawer(); else if (window.NayaRouter) window.NayaRouter.navigate('/hub/feed'); else location.hash = '#/hub/feed'; try{ var _rr=document.querySelector('.rail.left'); if(_rr){ _rr.classList.add('uh-eco-flash'); setTimeout(function(){ _rr.classList.remove('uh-eco-flash'); },1800); } if(typeof toast==='function'){ toast('ECOSYSTEM','Your Worlds & NayaNET is open in the right panel','#8e24aa'); } }catch(e){} /* R10: belt-and-braces — if opening the rail moved the page at all (async smooth-scroll inertia), put it back instantly and keep the bottom bar showing. */ if ((window.scrollY||0) !== _ecoY) { try{ window.scrollTo({top:_ecoY,behavior:'instant'}); }catch(e2){ window.scrollTo(0,_ecoY); } document.body.classList.remove('os-bottom-hidden'); } setTimeout(function(){ if ((window.scrollY||0) !== _ecoY) { try{ window.scrollTo({top:_ecoY,behavior:'instant'}); }catch(e2){ window.scrollTo(0,_ecoY); } document.body.classList.remove('os-bottom-hidden'); } }, 250); }
+      else if (k === 'eco') { var _ecoY = window.scrollY || 0; if (window.NayaChassis && window.NayaChassis.openDrawer) window.NayaChassis.openDrawer(); else if (window.NayaRouter) window.NayaRouter.navigate('/hub/feed'); else location.hash = '#/hub/feed'; try{ var _rr=document.querySelector('.rail.left'); if(_rr){ _rr.classList.add('uh-eco-flash'); setTimeout(function(){ _rr.classList.remove('uh-eco-flash'); },1800); } }catch(e){} /* R10: belt-and-braces — if opening the rail moved the page at all (async smooth-scroll inertia), put it back instantly and keep the bottom bar showing. */ if ((window.scrollY||0) !== _ecoY) { try{ window.scrollTo({top:_ecoY,behavior:'instant'}); }catch(e2){ window.scrollTo(0,_ecoY); } document.body.classList.remove('os-bottom-hidden'); } setTimeout(function(){ if ((window.scrollY||0) !== _ecoY) { try{ window.scrollTo({top:_ecoY,behavior:'instant'}); }catch(e2){ window.scrollTo(0,_ecoY); } document.body.classList.remove('os-bottom-hidden'); } }, 250); }
       this.refresh();
     },
     syncStack() {
@@ -12795,7 +12788,6 @@ window.NayaNotif = window.NayaNotif || {
       /* HUB SIDEBARS+PLUS: the saved bottom-bar setting (off) is honored
          from the first paint — the mount's applyBottomBar runs before
          this bar exists, so it cannot hide it. */
-      try { var _sb = JSON.parse(localStorage.getItem('naya.smartbar.settings.v1') || 'null'); if (_sb && _sb.bottomBar === false) bar.style.display = 'none'; } catch (e) {}
       document.body.classList.add('has-notif');
       window.addEventListener('storage', function () { self.refresh(); });
       this.refresh();
@@ -13177,7 +13169,7 @@ window.NayaNotif = window.NayaNotif || {
      is the one open item. ——— */
   const peopleSec = el('section', 'rail-people');
   peopleSec.setAttribute('aria-label', 'Connect with Like Minds');
-  peopleSec.innerHTML = '<p class="group-label">Your worlds &amp; NayaNET — connect with like minds</p><div class="rail-people-head"><b>Connect with Like Minds</b></div><label class="pill search" style="--c:#0f52ba;--cg:rgba(15,82,186,.72)"><span class="jwrap s36"><span class="jscale"><span class="jewel" style="--jc:#0f52ba;--jcg:rgba(15,82,186,.72)" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></span></span></span><input type="search" id="pcRailSearch" class="pc-rail-search" placeholder="Search people…" aria-label="Search people" autocomplete="off"></label><div class="hub-people-list" id="hubPeopleList"><p class="hub-people-empty">Your people show here once the Personal sidebar lands — the people from your Personal page, with their match, ready to message.</p></div><p class="hub-people-status" data-pc-profile-call-status></p>';
+  peopleSec.innerHTML = '<p class="group-label">The Ecosystem — connect with like minds</p><div class="rail-people-head"><b>Connect with Like Minds</b></div><label class="pill search" style="--c:#0f52ba;--cg:rgba(15,82,186,.72)"><span class="jwrap s36"><span class="jscale"><span class="jewel" style="--jc:#0f52ba;--jcg:rgba(15,82,186,.72)" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></span></span></span><input type="search" id="pcRailSearch" class="pc-rail-search" placeholder="Search people…" aria-label="Search people" autocomplete="off"></label><div class="hub-people-list" id="hubPeopleList"><p class="hub-people-empty">Your people show here once the Personal sidebar lands — the people from your Personal page, with their match, ready to message.</p></div><p class="hub-people-status" data-pc-profile-call-status></p>';
   /* Feed-following: the people shown are the feed's people. The lens is read
      live from the active tab — the same three-way read the menu control uses
      (Personal / Activity / Collective) — and the section re-renders whenever
@@ -18270,7 +18262,7 @@ function SettingsRoom(){
       const sbHead=document.createElement('div');
       sbHead.style.cssText='display:flex;justify-content:space-between;align-items:center;gap:16px';
       sbHead.innerHTML='<span style="'+LBL_STYLE+'">Smart Bar</span>';
-      sbHead.appendChild(seg([{label:'On',value:'1'},{label:'Off',value:'0'}],(window.NayaSmartBar&&typeof window.NayaSmartBar.bottomBarOn==='function'?window.NayaSmartBar.bottomBarOn():true)?'1':'0',function(v){if(window.NayaSmartBar&&typeof window.NayaSmartBar.setBottomBar==='function'){window.NayaSmartBar.setBottomBar(v==='1');}}));
+      sbHead.appendChild(seg([{label:'On',value:'1'},{label:'Off',value:'0'}],(function(){try{var _sb=JSON.parse(localStorage.getItem('naya.smartbar.settings.v1')||'{}');return _sb.bottomBar!==false;}catch(e){return true;}})()?'1':'0',function(v){try{var _sb=JSON.parse(localStorage.getItem('naya.smartbar.settings.v1')||'{}');_sb.bottomBar=(v==='1');if(typeof _sb.speed!=='number')_sb.speed=1;localStorage.setItem('naya.smartbar.settings.v1',JSON.stringify({speed:_sb.speed,bottomBar:_sb.bottomBar}));document.dispatchEvent(new CustomEvent('smartbar-settings',{detail:{speed:_sb.speed,bottomBar:_sb.bottomBar}}));}catch(e){}}));
       sbRow.appendChild(sbHead);
       const sbSub=document.createElement('p');
       sbSub.style.cssText=MUTED_STYLE+';margin-top:8px';
@@ -19752,26 +19744,10 @@ window.__uhMountSearch = function(){
    Panel chrome blue→purple; panel outer edge ignites purple on hover (nothing static).
    every control reads as a physical object lifting off the page.
    REST raised · HOVER rises toward the finger · ACTIVE pressed INTO the page. ============ */
-.nsb{font-family:Inter,system-ui,sans-serif;}
 /* TOP: sticky very-top, outermost */
-.nsb-top-inner{display:flex;align-items:center;gap:10px;padding:10px 72px 10px;}
 /* app anchor: name + honesty dot */
-.nsb-app{display:flex;align-items:center;gap:9px;flex:0 0 auto;padding-right:6px;}
-.nsb-app-name{font-size:17px;font-weight:800;color:#fff;white-space:nowrap;letter-spacing:.02em;}
-.nsb-honesty{width:9px;height:9px;border-radius:50%;flex:0 0 auto;
-  box-shadow:0 0 10px 1px currentColor;background:currentColor;}
-.nsb-honesty.proven{color:var(--green);} .nsb-honesty.stated{color:var(--blue);}
-.nsb-honesty.unknown{color:#ffffff;background:transparent;border:1.5px solid #ffffff;box-shadow:none;}
-/* the scrolling pill row */
-.nsb-row{flex:1 1 auto;display:flex;gap:10px;overflow-x:auto;overflow-y:hidden;
-  padding:10px 28px 18px;scrollbar-width:none;-webkit-overflow-scrolling:touch;
-  -webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);
-  mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);}
-.nsb-row::-webkit-scrollbar{display:none;}
+ /* the scrolling pill row */
 /* compact mode: sticky top collapses to pill row only */
-.nsb-topstack.nsb-compact .nsb-app-name{display:none;}
-.nsb-topstack.nsb-compact .nsb-top-inner{padding:6px 12px;}
-.nsb-topstack.nsb-compact .nsb-top .nsb-row{padding:8px 24px 14px;}
 /* ============ PILL DNA (harvested v1.1.4, elevated) ============ */
 .nsb-tab{flex:0 0 auto;display:inline-flex;align-items:center;gap:10px;
   padding:12px 20px;border-radius:999px;cursor:pointer;user-select:none;-webkit-user-select:none;
@@ -19814,20 +19790,6 @@ window.__uhMountSearch = function(){
   0 2px 5px rgba(0,0,0,.7), 0 12px 28px rgba(0,0,0,.55),
   0 10px 26px -6px rgba(212,160,23,.55);}
 /* honesty states on tabs */
-.nsb-tab.is-working{border-style:dashed;}
-.nsb-tab.is-locked{opacity:.85;}
-.nsb-tab.is-locked .nsb-lock{font-size:17px;opacity:.8;}
-.nsb-tab.is-dead{opacity:.55;cursor:not-allowed;}
-.nsb-tab .nsb-more{/* FIX-5a 2026-11-17 (amendment 3): no dot-only buttons — the ⋯
-  is a real icon-object: obsidian circle, rim + glow in the tab's own --tc. */
-  border:1.5px solid color-mix(in srgb, var(--tc) 70%, rgba(255,255,255,.3));color:#fff;border-radius:50%;
-  background:linear-gradient(135deg,#17171f,#050607);
-  width:28px;height:28px;min-width:28px;min-height:28px;padding:0;display:inline-grid;place-items:center;cursor:pointer;font-size:17px;line-height:1;font-family:inherit;
-  transition:border-color .2s, box-shadow .2s, transform .15s;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.28), inset 0 -3px 6px rgba(0,0,0,.6), 0 4px 10px rgba(0,0,0,.5), 0 0 12px color-mix(in srgb, var(--tc) 40%, transparent);}
-.nsb-tab .nsb-more:hover{background:linear-gradient(135deg,#1f1f2a,#08080d);border-color:color-mix(in srgb, var(--tc) 90%, #fff);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.35), inset 0 -3px 6px rgba(0,0,0,.6), 0 0 18px color-mix(in srgb, var(--tc) 55%, transparent), 0 4px 10px rgba(0,0,0,.45);}
-.nsb-tab.add{border-style:dashed;color:#fff;}
 /* jewel icon per tab — the signature chip: colored glass, per-tab glow */
 .nsb-jewel{width:29px;height:29px;border-radius:9px;flex:0 0 auto;
   display:inline-flex;align-items:center;justify-content:center;font-size:17px;color:#fff;
@@ -19841,169 +19803,21 @@ window.__uhMountSearch = function(){
   text-shadow:0 0 8px color-mix(in srgb, var(--tc) 75%, #fff), 0 1px 2px rgba(0,0,0,.7);}
 
 /* ============ BOTTOM BAR: fixed very-bottom, outermost ============ */
-.nsb-bottom{position:fixed;left:0;right:0;bottom:0;z-index:900;
-  padding-bottom:env(safe-area-inset-bottom);
-  background:rgba(3,3,5,.97);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
-  border-top:1px solid rgba(255,255,255,.08);
-  box-shadow:inset 0 2px 10px rgba(0,0,0,.85), inset 0 1px 0 rgba(0,0,0,.9),
-    0 -16px 44px rgba(0,0,0,.68);}
-.nsb-bottom.nsb-kb-hidden{transform:translateY(110%);transition:transform .3s;}
-.nsb-bottom{transition:transform .3s;}
-.nsb-bottom-inner{display:flex;align-items:center;justify-content:flex-end;gap:10px;padding:10px 16px 12px;}
 /* network anchor: the persistent connection, one touch away */
-.nsb-net{display:flex;align-items:center;gap:7px;flex:0 0 auto;padding-right:4px;
-  color:#fff;font-size:17px;font-weight:800;white-space:nowrap;opacity:1;}
-.nsb-net .nsb-net-glyph{width:24px;height:24px;border-radius:8px;flex:0 0 auto;
-  display:inline-flex;align-items:center;justify-content:center;font-size:17px;
-  background:#050607;
-  border:1px solid rgba(255,255,255,.2);
-  box-shadow:inset 0 -1px 0 rgba(0,0,0,.5),
-    0 2px 5px rgba(0,0,0,.6), 0 0 14px -4px var(--blue);}
-.nsb-net small{font-weight:600;opacity:1;}
 /* settings gear */
-.nsb-gear{flex:0 0 auto;border:1px solid rgba(255,255,255,.3);color:#fff;
-  background:linear-gradient(135deg, #17171e, #0a0a0f 70%, #050507);
-  border-radius:50%;width:40px;height:40px;font-size:17px;cursor:pointer;
-  display:inline-flex;align-items:center;justify-content:center;font-family:inherit;
-  box-shadow:inset 0 -1px 0 rgba(0,0,0,.5),
-    0 2px 5px rgba(0,0,0,.65), 0 10px 22px rgba(0,0,0,.55);
-  transition:transform .2s cubic-bezier(.2,1.25,.35,1), box-shadow .2s ease-out, border-color .2s;}
-.nsb-gear:hover{border-color:var(--blue);transform:rotate(30deg) translateY(-2px);
-  box-shadow:inset 0 -1px 0 rgba(0,0,0,.45),
-    0 0 20px -2px var(--blue), 0 4px 8px rgba(0,0,0,.6), 0 14px 28px rgba(0,0,0,.6);}
-.nsb-gear:active{transform:rotate(30deg) translateY(1px);
-  box-shadow:inset 0 3px 10px rgba(0,0,0,.55), 0 1px 3px rgba(0,0,0,.6);}
 /* settings popover */
-.nsb-settings{position:fixed;z-index:1000;display:none;
-  background:linear-gradient(135deg,#171e33,#0b0f1d 60%,#070a14);
-  border:1px solid rgba(255,255,255,.24);border-radius:16px;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.18), inset 0 -10px 28px rgba(0,0,0,.4),
-    0 0 0 1px rgba(0,0,0,.55),
-    0 34px 80px rgba(0,0,0,.78), 0 10px 28px rgba(0,0,0,.55);
-  min-width:270px;max-width:88vw;padding:18px;}
-.nsb-settings.open{display:block;}
-.nsb-settings h4{margin:0 0 4px;font-size:17px;color:#fff;letter-spacing:.02em;
-  text-shadow:0 2px 8px rgba(0,0,0,.7);}
-.nsb-settings p{margin:0 0 12px;font-size:17px;color:#E8E8EC;line-height:1.5;}
-.nsb-settings .nsb-speed-labels{display:flex;justify-content:space-between;
-  font-size:17px;color:#E8E8EC;margin:6px 2px 0;opacity:.8;}
-.nsb-settings input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:30px;
-  background:transparent;margin:8px 0 2px;cursor:pointer;}
-.nsb-settings input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:999px;
-  background:linear-gradient(135deg,#040407,#0c0c12);
-  box-shadow:inset 0 2px 6px rgba(0,0,0,.75), inset 0 -1px 0 rgba(255,255,255,.08),
-    0 1px 0 rgba(255,255,255,.07);}
-.nsb-settings input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;
-  width:26px;height:26px;border-radius:50%;margin-top:-8px;
-  background:radial-gradient(circle at 35% 30%, #0f52ba, var(--blue) 55%, #0f52ba);
-  border:2px solid rgba(255,255,255,.55);
-  box-shadow:inset 0 1px 1px rgba(255,255,255,.7), inset 0 -3px 6px rgba(0,0,0,.35),
-    0 4px 0 rgba(0,0,0,.3), 0 8px 18px rgba(0,0,0,.55), 0 0 16px -2px var(--blue);}
-.nsb-settings input[type=range]::-moz-range-track{height:10px;border-radius:999px;
-  background:linear-gradient(135deg,#040407,#0c0c12);
-  box-shadow:inset 0 2px 6px rgba(0,0,0,.75), inset 0 -1px 0 rgba(255,255,255,.08);}
-.nsb-settings input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;
-  background:radial-gradient(circle at 35% 30%, #0f52ba, var(--blue) 55%, #0f52ba);
-  border:2px solid rgba(255,255,255,.55);
-  box-shadow:inset 0 1px 1px rgba(255,255,255,.7), inset 0 -3px 6px rgba(0,0,0,.35),
-    0 4px 0 rgba(0,0,0,.3), 0 8px 18px rgba(0,0,0,.55), 0 0 16px -2px var(--blue);}
-.nsb-settings .nsb-speed-val{font-size:17px;font-weight:800;color:#fff;text-align:center;margin-top:6px;}
-.nsb-settings .nsb-speed-val span{color:var(--blue);}
 /* signature: the active tab breathes, gently — alive, never a flood */
 @keyframes nsbBreathe{0%,100%{filter:brightness(1);}50%{filter:brightness(1.14);}}
 .nsb-tab.active{animation:nsbBreathe 4s ease-in-out infinite;}
 /* signature: touch ripple — the network feels your touch.
    Neighbors lift briefly, outward from the tap, like a pebble in water. */
-@keyframes nsbRipple{0%{filter:brightness(1);}35%{filter:brightness(1.28);}100%{filter:brightness(1);}}
-.nsb-tab.nsb-ripple{animation:nsbRipple .55s ease-out;animation-delay:var(--rd,0s);}
-@media (prefers-reduced-motion: reduce){ .nsb-tab.active{animation:none;} .nsb-tab.nsb-ripple{animation:none;} }
-html.nsb-calm .nsb-tab.active{animation:none;}
-html.nsb-calm .nsb-tab.nsb-ripple{animation:none;}
-.nsb-bottom .nsb-row{padding:10px 24px 18px;
-  -webkit-mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);
-  mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);}
+@media (prefers-reduced-motion: reduce){ .nsb-tab.active{animation:none;} }
 /* ============ ⋯ MENU (bottom bar tabs) ============ */
-.nsb-menu{position:fixed;z-index:1000;display:none;
-  background:linear-gradient(135deg,#171e33,#0b0f1d 60%,#070a14);
-  border:1px solid rgba(255,255,255,.24);border-radius:14px;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.18), inset 0 -8px 22px rgba(0,0,0,.4),
-    0 0 0 1px rgba(0,0,0,.55),
-    0 28px 64px rgba(0,0,0,.75), 0 8px 22px rgba(0,0,0,.5);
-  min-width:220px;padding:6px;}
-.nsb-menu .mi{padding:11px 14px;border-radius:10px;cursor:pointer;color:#fff;
-  font-weight:800;font-size:17px;font-family:inherit;border:1px solid transparent;background:none;
-  width:100%;text-align:left;display:block;transition:all .15s;}
-.nsb-menu .mi:hover{background:#050607;
-  border-color:rgba(255,255,255,.14);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.14), 0 4px 12px rgba(0,0,0,.4);
-  transform:translateY(-1px);}
-.nsb-menu .mi:active{transform:translateY(1px);
-  box-shadow:inset 0 2px 8px rgba(0,0,0,.5);}
 /* v1.6 COLOR LANGUAGE: rest = beautiful black; hover ignites EACH in its own color. Never all the same. */
-.nsb-menu .mi-ico{font-style:normal;}
-.nsb-menu .mi-heart .mi-ico{color:var(--purple);text-shadow:0 0 10px rgba(142,36,170,.85);}
-.nsb-menu .mi-star .mi-ico{color:var(--gold);text-shadow:0 0 10px rgba(212,160,23,.85);}
-.nsb-menu .mi-edit:hover{border-color:var(--green);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.14), 0 4px 12px rgba(0,0,0,.4), 0 0 16px -4px var(--green);}
-.nsb-menu .mi-heart:hover{border-color:var(--purple);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.14), 0 4px 12px rgba(0,0,0,.4), 0 0 16px -4px var(--purple);}
-.nsb-menu .mi-star:hover{border-color:var(--gold);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.14), 0 4px 12px rgba(0,0,0,.4), 0 0 16px -4px var(--gold);}
-.nsb-menu .mi-remove:hover{border-color:var(--red);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.14), 0 4px 12px rgba(0,0,0,.4), 0 0 16px -4px var(--red);}
 /* suggestion highlight (keyboard) + suggestion URL line — new elements, v1.4 values untouched */
-.nsb-menu .mi.sel{background:#050607;border-color:rgba(255,255,255,.14);}
-.nsb-sug-url{display:block;font-size:17px;opacity:1;font-weight:400;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 /* ============ EDITOR ============ */
-.nsb-ed{display:none;margin:0 16px 12px;border:1px solid rgba(255,255,255,.22);
-  border-radius:14px;padding:16px;background:linear-gradient(135deg,#141a2e,#0b0e18 65%,#070a12);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.14), inset 0 -8px 22px rgba(0,0,0,.35),
-    0 18px 44px rgba(0,0,0,.6);
-  transition:border-color .25s ease-out, box-shadow .25s ease-out;}
-.nsb-ed.open{display:block;}
 /* v1.6: nothing static — the panel's outer edge ignites purple on hover (Aliveness law). */
-.nsb-ed:hover{border-color:rgba(142,36,170,.65);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.14), inset 0 -8px 22px rgba(0,0,0,.35),
-    0 18px 44px rgba(0,0,0,.6), 0 0 26px -4px rgba(142,36,170,.5);}
-.nsb-ed p{margin:0 0 4px;font-size:17px;font-weight:700;color:#fff;}
-.nsb-ed label{display:block;font-size:17px;color:#fff;margin:10px 0 4px;opacity:1;}
-.nsb-ed input,.nsb-ed select{width:100%;box-sizing:border-box;color:#fff;
-  background:linear-gradient(135deg,#060609,#0f0f16);
-  border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:11px 12px;
-  font-size:17px;font-family:inherit;
-  box-shadow:inset 0 3px 10px rgba(0,0,0,.68), inset 0 1px 3px rgba(0,0,0,.5),
-    0 1px 0 rgba(255,255,255,.06);}
-.nsb-ed input:focus,.nsb-ed select:focus{outline:none;border-color:#ffffff;
-  box-shadow:inset 0 3px 10px rgba(0,0,0,.68), 0 0 18px -4px rgba(255,255,255,.55);}
-.nsb-ed-row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;}
-.nsb-btn{color:#fff;border:1.5px solid rgba(255,255,255,.4);
-  background:#050607;
-  border-radius:10px;padding:10px 16px;font-size:17px;font-weight:700;min-height:44px;
-  cursor:pointer;font-family:inherit;transition:all .2s;
-  box-shadow:inset 0 -3px 8px rgba(0,0,0,.4),
-    0 5px 0 rgba(0,0,0,.3), 0 10px 22px rgba(0,0,0,.5);}
 /* v1.6 COLOR LANGUAGE: rest = beautiful black for ALL; hover ignites each in its OWN color. Never all the same. */
-.nsb-btn.save:hover,.nsb-btn.primary:hover{border-color:var(--blue);transform:translateY(-2px);
-  box-shadow:inset 0 -3px 8px rgba(0,0,0,.35),
-    0 7px 0 rgba(0,0,0,.28), 0 14px 28px rgba(0,0,0,.55), 0 0 18px -4px var(--blue);}
-.nsb-btn.move-left:hover{border-color:var(--green);transform:translateY(-2px);
-  box-shadow:inset 0 -3px 8px rgba(0,0,0,.35),
-    0 7px 0 rgba(0,0,0,.28), 0 14px 28px rgba(0,0,0,.55), 0 0 18px -4px var(--green);}
-.nsb-btn.move-right:hover{border-color:var(--purple);transform:translateY(-2px);
-  box-shadow:inset 0 -3px 8px rgba(0,0,0,.35),
-    0 7px 0 rgba(0,0,0,.28), 0 14px 28px rgba(0,0,0,.55), 0 0 18px -4px var(--purple);}
-.nsb-btn.close:hover{border-color:rgba(255,255,255,.9);transform:translateY(-2px);
-  box-shadow:inset 0 -3px 8px rgba(0,0,0,.35),
-    0 7px 0 rgba(0,0,0,.28), 0 14px 28px rgba(0,0,0,.55), 0 0 18px -4px rgba(255,255,255,.5);}
-.nsb-btn:active{transform:translateY(2px);
-  box-shadow:inset 0 3px 10px rgba(0,0,0,.55), 0 2px 6px rgba(0,0,0,.5);}
-.nsb-btn.primary{border-color:rgba(255,255,255,.4);
-  box-shadow:inset 0 -3px 8px rgba(0,0,0,.4),
-    0 5px 0 rgba(0,0,0,.3), 0 10px 22px rgba(0,0,0,.5);}
-.nsb-btn.danger:hover{border-color:var(--red);
-  box-shadow:inset 0 -3px 8px rgba(0,0,0,.35),
-    0 7px 0 rgba(0,0,0,.28), 0 14px 28px rgba(0,0,0,.55), 0 0 18px -4px var(--red);}
-.nsb-status{font-size:17px;color:#fff;opacity:1;margin:8px 16px 10px;min-height:18px;}
 /* FIX 2026-11-16 (F2): the status line leaves the flow at ALL heights, not
    only max-height:500px — the slice's own short-height law as written in the Personal file: a say()
    message persists until the next say(), so an in-flow status re-grows the
@@ -20011,25 +19825,16 @@ html.nsb-calm .nsb-tab.nsb-ripple{animation:none;}
    height (Personal gear ON read 142px instead of 106px). As a toast the bar
    height is constant in every state and the message is still shown.
    Declarations verbatim the slice's own short-height toast. */
-.nsb-bottom .nsb-status{position:absolute;left:16px;right:16px;bottom:calc(100% + 6px);margin:0;padding:6px 10px;min-height:0;background:rgba(3,3,5,.94);border:1px solid rgba(255,255,255,.14);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.6);}
 /* FIX 2026-11-16 (FIX PASS 2): empty status stays hidden — the Personal global rule, verbatim
    (work-fix.html L13732, "Empty means hidden, at every height"). Without it the empty
    .nsb-status renders as a full-width pill floating above the Smart Bar at rest. */
-.nsb-bottom .nsb-status:empty{display:none;}
 /* ============ MOTION ============ */
 @media (prefers-reduced-motion: reduce){
-  .nsb-tab,.nsb-search-btn{transition:none;}
+  .nsb-tab{transition:none;}
 }
-html.nsb-calm .nsb-tab{transition:none;}
 /* phone tuning */
 @media (max-width:480px){
-  .nsb-top-inner{padding-left:64px;padding-right:64px;}
-  .nsb-bottom-inner{padding-left:10px;padding-right:10px;}
   .nsb-tab{padding:11px 16px;font-size:17px;min-height:42px;}
-  .nsb-app-name{font-size:17px;}
-  .nsb-search-box{min-width:0;flex:1;}
-  .nsb-search{flex:1;justify-content:flex-end;}
-  .nsb-search.open{flex:1;}
 }
 /* ——— The bottom bar — one bar (HUB SIDEBARS+PLUS 2026-11-16) ——— */
 /* Fold on scroll (Amendment #3, 2026-11-17 20:29Z — tightens the 19:24Z rule):
@@ -20052,8 +19857,6 @@ html.nsb-nonav #naya-notif-bar{display:none}
 /* The content clears the bar. Base 150px = the six (76px) + ~74 margin.
    When the bar is off, less is needed. */
 html.nsb-nonav .main{padding-bottom:74px}
-html.nsb-nobottom .main{padding-bottom:150px}
-html.nsb-nonav.nsb-nobottom .main{padding-bottom:74px}
 /* An open drawer sits above the bottom bars, so its bottom content (e.g.
    the Custom URLs Add button) is reachable, not covered by bar 1 / bar 3. */
 .shell.drawer-open .rail.left, .shell.rail-right-open .rail.right { z-index: 1000; }
@@ -20281,705 +20084,6 @@ html.nsb-nonav.nsb-nobottom .main{padding-bottom:74px}
 }
 </style>
 <script>
-/* ================= SMART BAR SYSTEM v1.0 ================= */
-(function(){
-'use strict';
-var SPECTRUM = ['#8e24aa','#0f52ba','#07925f','#d4a017','#c2410c','#c62828','#8e24aa']; /* harvested v1.1.4 */
-var TOP_SPEED = 16, BOTTOM_SPEED = 24; /* px/s at 1x, decided */
-var STORE_KEY = 'naya.smarttabs.v1';
-var SETTINGS_KEY = 'naya.smartbar.settings.v1';
-var USAGE_KEY = 'naya.smartbar.usage.v1';
-/* speed: 0 = still, 0.5 = slow, 1 = cruise, 2 = swift. Theirs to tune.
-   bottomBar: true = the network bar shows; false = their choice, it stays off. */
-function getSettings(){
-  var s = storeGet(SETTINGS_KEY, null);
-  if (!s || typeof s.speed !== 'number') s = {speed: 1, bottomBar: true};
-  s.speed = Math.max(0, Math.min(2, s.speed));
-  if (typeof s.bottomBar !== 'boolean') s.bottomBar = true;
-  return s;
-}
-function saveSettings(s){
-  storeSet(SETTINGS_KEY, {speed: s.speed, bottomBar: s.bottomBar});
-  try { document.dispatchEvent(new CustomEvent('smartbar-settings', {detail:{speed:s.speed, bottomBar:s.bottomBar}})); } catch(e){}
-}
-function setSpeed(v){
-  var s = getSettings();
-  s.speed = Math.max(0, Math.min(2, +v || 0));
-  saveSettings(s);
-  try { document.dispatchEvent(new CustomEvent('smartbar-speed', {detail:{speed:s.speed}})); } catch(e){}
-  return s.speed;
-}
-function setBottomBar(on){
-  var s = getSettings();
-  s.bottomBar = !!on;
-  /* FIX 2026-11-16 (F2): apply the display change BEFORE saveSettings
-     dispatches 'smartbar-settings' — syncSmartbarH must measure the NEW
-     state. Before, the event fired first and booked the stale height:
-     Hub OFF left 142px, Hub ON set 0px. The new value is passed in:
-     applyBottomBar() re-reads the SAVED setting, so a bare call here
-     would apply the OLD value (first attempt proved it — OFF left the
-     bar shown, ON hid it). */
-  applyBottomBar(!!on);
-  saveSettings(s);
-  return s.bottomBar;
-}
-function applyBottomBar(on){
-  if (typeof on !== 'boolean') on = getSettings().bottomBar;
-  var b = document.getElementById('nsbBottom');
-  if (b) b.style.display = on ? '' : 'none';
-  /* HUB SIDEBARS+PLUS 2026-11-16: on the Hub the bottom bar IS the six. */
-  var f = document.getElementById('naya-notif-bar');
-  if (f) f.style.display = on ? '' : 'none';
-  document.documentElement.classList.toggle('nsb-nobottom', !on);
-}
-function slug(s){ return String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'') || 'tab'; }
-/* usage: {seedId: {taps, last}} — the bar learns their logic, then they shape it */
-function getUsage(){ return storeGet(USAGE_KEY, {}) || {}; }
-function tapUsage(id){
-  var u = getUsage();
-  var r = u[id] || {taps:0, last:0};
-  r.taps++; r.last = Date.now();
-  u[id] = r;
-  storeSet(USAGE_KEY, u);
-}
-function usageScore(id){
-  var u = getUsage()[id];
-  if (!u) return 0;
-  var ageDays = (Date.now() - (u.last||0)) / 864e5;
-  var recency = Math.max(0.15, 1 - ageDays / 30); /* fades over 30 days, never zero */
-  return u.taps * recency;
-}
-
-function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){
-  return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
-function storeGet(k,f){ try{ var r=localStorage.getItem(k); return r==null?f:JSON.parse(r);}catch(e){return f;} }
-function storeSet(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); return true;}catch(e){return false;} }
-function uid(p){ return p+'-'+Date.now().toString(36)+'-'+Math.floor(Math.random()*1e6).toString(36); }
-function reduced(){ try{ return matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){ return false; } }
-
-/* ---------- pill ---------- */
-function pill(t, opts){
-  opts = opts || {};
-  var b = document.createElement('button');
-  b.type = 'button';
-  b.className = 'nsb-tab' + (t.active?' active':'') + (t.state==='heart'?' loved':'') + (t.state==='star'?' starred':'')
-    + (t.working?' is-working':'') + (t.locked?' is-locked':'') + (!t.url&&!t.target?' is-dead':'');
-  b.style.setProperty('--tc', t.color || SPECTRUM[0]);
-  b.setAttribute('aria-label', t.label + (t.url||t.target ? '' : ' (no destination yet)'));
-  if (t.icon){
-    var jw = document.createElement('span');
-    jw.className = 'nsb-jewel'; jw.style.setProperty('--tc', t.color || SPECTRUM[0]);
-    jw.textContent = t.icon; jw.setAttribute('aria-hidden','true');
-    b.appendChild(jw);
-  }
-  var lab = document.createElement('span'); lab.textContent = t.label;
-  b.appendChild(lab);
-  if (t.state==='heart'){ var h=document.createElement('span'); h.textContent='♥'; h.style.fontSize='17px'; b.appendChild(h); }
-  if (t.state==='star'){ var s=document.createElement('span'); s.textContent='★'; s.style.fontSize='17px'; b.appendChild(s); }
-  if (t.locked){ var l=document.createElement('span'); l.className='nsb-lock'; l.textContent='🔒'; b.appendChild(l); }
-  if (opts.menu){ var m=document.createElement('button'); m.type='button'; m.className='nsb-more';
-    m.textContent='⋯'; m.setAttribute('aria-label','Tab options'); m.title='Edit, heart, star or remove';
-    m.addEventListener('click', function(e){ e.stopPropagation(); opts.menu(t,b); });
-    b.appendChild(m); }
-  if (!opts.noGo){
-    b.addEventListener('click', function(){
-      var dest = t.url || t.target;
-      document.querySelectorAll('.nsb-tab.active').forEach(function(x){x.classList.remove('active');});
-      b.classList.add('active');
-      if (t.trackId) tapUsage(t.trackId); /* the bar learns their logic */
-      /* ripple: the network feels the touch — neighbors lift outward, gently */
-      try {
-        var sibs = Array.prototype.slice.call(b.parentNode.querySelectorAll('.nsb-tab'));
-        var bi = sibs.indexOf(b);
-        sibs.forEach(function(s, i){
-          if (s === b || s.classList.contains('add')) return;
-          var d = Math.abs(i - bi);
-          if (d > 6) return;
-          s.classList.remove('nsb-ripple');
-          s.style.setProperty('--rd', (d * 0.07) + 's');
-          void s.offsetWidth; /* restart the animation */
-          s.classList.add('nsb-ripple');
-          setTimeout(function(){ s.classList.remove('nsb-ripple'); }, 900 + d * 70);
-        });
-      } catch(e){}
-      if (dest){
-        if (/^https?:\/\//i.test(dest)){ window.open(dest,'_blank','noopener'); }
-        else if (dest.charAt(0)==='#'){ var el=document.querySelector(dest); if(el) el.scrollIntoView({behavior:reduced()?'auto':'smooth'}); }
-        else { window.location.href = dest; }
-      } else {
-        say('bottom', '"'+t.label+'" has no destination yet — open ⋯ and give it one.');
-      }
-    });
-  }
-  return b;
-}
-
-/* ---------- status line ---------- */
-var statusEls = {};
-function say(which, msg){ var el = statusEls[which]; if (el) el.textContent = msg; }
-
-/* ---------- drift engine: one-way wrap, invisible via duplicated set ----------
-   Speed-aware: reads naya.smartbar.settings.v1 live; 0 = still. */
-function drift(row, dir, basePxPerSec){
-  if (reduced()) return function(){};
-  var poke = 0, timer = null, max = 0, speed = getSettings().speed, d = dir || 1;
-  function onSpeed(e){ if (e && e.detail && typeof e.detail.speed === 'number') speed = e.detail.speed; }
-  document.addEventListener('smartbar-speed', onSpeed);
-  function measure(){ max = row.scrollWidth - row.clientWidth; }
-  function tick(){
-    if (document.hidden) return;
-    if (speed <= 0) return; /* still — theirs to stop */
-    if (Date.now() - poke < 5000) return;
-    measure();
-    if (max <= 4) return; /* fits — nothing to reveal, no motion needed */
-    var step = (basePxPerSec * speed) / 25; /* 25fps tick */
-    var n = row.scrollLeft + d * step;
-    if (n >= max){ n = max; d = -1; }
-    else if (n <= 0){ n = 0; d = 1; }
-    row.scrollLeft = n;
-  }
-  timer = setInterval(tick, 40);
-  ['pointerenter','pointerdown','focusin','touchstart','wheel'].forEach(function(ev){
-    row.addEventListener(ev, function(){ poke = Date.now(); }, {passive:true});
-  });
-  return function(){ if (timer) clearInterval(timer); document.removeEventListener('smartbar-speed', onSpeed); };
-}
-
-/* ---------- ⋯ menu ---------- */
-var openMenu = null;
-function closeMenu(){ if (openMenu && openMenu.parentNode) openMenu.parentNode.removeChild(openMenu); openMenu = null; }
-function placeNear(anchor, pop){
-  pop.style.visibility='hidden'; pop.style.display='block';
-  var r = anchor.getBoundingClientRect();
-  var pw = pop.offsetWidth||220, ph = pop.offsetHeight||190, pad = 8;
-  var x = Math.min(Math.max(r.left, pad), window.innerWidth - pw - pad);
-  var y = r.bottom + 8;
-  if (y + ph > window.innerHeight - pad) y = r.top - ph - 8;
-  if (y < pad) y = pad;
-  pop.style.left = x+'px'; pop.style.top = y+'px'; pop.style.visibility='';
-}
-document.addEventListener('click', function(e){
-  if (!openMenu) return;
-  var n = e.target; while (n){ if (n===openMenu) return; n = n.parentNode; }
-  closeMenu();
-});
-document.addEventListener('keydown', function(e){
-  if ((e.key==='Escape'||e.keyCode===27) && openMenu) closeMenu();
-});
-
-/* ================= PUBLIC API ================= */
-window.NayaSmartBar = {
-  version: '1.0',
-  onSearch: null, /* host hook: function(query, done) — done(results:[{label, sub, url}]) */
-  mount: function(cfg){
-    cfg = cfg || {};
-    var app = cfg.app || {};
-    var sections = cfg.sections || [];
-    var network = cfg.network || [];
-    var honesty = app.honesty || 'unknown';
-
-    /* ----- TOP BAR ----- */
-    /* 2026-11-07: top is OPTIONAL — PI mounts bottom-only (mount-nine "pi",
-       topstack off) and the face bar is its single top bar. Guarded so a
-       missing #nsbTop skips this block instead of throwing. */
-    var top = document.getElementById('nsbTop');
-    if (top) {
-    top.innerHTML = '';
-    var tInner = document.createElement('div'); tInner.className = 'nsb-top-inner';
-    var anchor = document.createElement('div'); anchor.className = 'nsb-app';
-    var dot = document.createElement('span');
-    dot.className = 'nsb-honesty ' + honesty;
-    dot.title = honesty==='proven' ? 'Proven live' : honesty==='stated' ? 'Stated' : 'Unverified';
-    anchor.appendChild(dot);
-    var nm = document.createElement('span'); nm.className = 'nsb-app-name'; nm.textContent = app.name || 'App';
-    anchor.appendChild(nm);
-    tInner.appendChild(anchor);
-    var tRow = document.createElement('div'); tRow.className = 'nsb-row';
-    tRow.setAttribute('role','tablist'); tRow.setAttribute('aria-label',(app.name||'App')+' sections');
-    /* ONE set — one tab per section, period. Duplicated tabs are a defect
-       (a tab is a promise); the drift below ping-pongs gently on a single set. */
-    var tabs = sections.length ? sections : [{label: app.name||'App', target:'#top'}];
-    function renderTopSet(){
-      tRow.innerHTML = '';
-      tabs.forEach(function(s, i){
-        tRow.appendChild(pill({
-          label: s.label, target: s.target, url: s.url, icon: s.icon,
-          color: s.color || SPECTRUM[i % SPECTRUM.length]
-        }, {noGo:false}));
-      });
-    }
-    renderTopSet();
-    tInner.appendChild(tRow);
-    top.appendChild(tInner);
-    /* SEARCH LEVEL — the next level down from the bar, not in it.
-       Search the whole network from every page. */
-    var sLevel = document.getElementById('nsbSearchLevel');
-    if (sLevel && top) {
-    sLevel.innerHTML = '';
-    var sField = document.createElement('div'); sField.className = 'nsb-searchfield';
-    sField.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>'
-      + '<input type="search" placeholder="Search the network…" aria-label="Search the whole network">'
-      + '<button type="button" class="nsb-search-mic" aria-label="Dictate search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg><span class="nsb-mic-dot" aria-hidden="true"></span></button>'
-      + '<button type="button" class="nsb-search-go" aria-label="Search">➤</button>';
-    sLevel.appendChild(sField);
-    var sTag = document.createElement('div'); sTag.className = 'nsb-search-tag';
-    sTag.textContent = 'Search the network — get intelligence, learn, grow, connect.';
-    sLevel.appendChild(sTag);
-    var results = document.createElement('div'); results.className = 'nsb-search-results';
-    results.setAttribute('role','listbox'); document.body.appendChild(results);
-    var sInput = sField.querySelector('input');
-    var sGo = sField.querySelector('.nsb-search-go');
-    /* DICTATION (directive #33): every search field carries voice. Browser-native
-       speech recognition — interim results dictate live into the input, the final
-       result submits exactly like typed text. No speech API → the mic hides itself
-       and typing works exactly as before. No server, no dependencies, no fakes. */
-    var sMic = sField.querySelector('.nsb-search-mic');
-    var NSR = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (sMic && !NSR){ sMic.style.display = 'none'; }
-    else if (sMic){
-      var nRec = new NSR();
-      nRec.lang = navigator.language || 'en-US';
-      nRec.interimResults = true;
-      nRec.maxAlternatives = 1;
-      var nListening = false;
-      function nSetListening(on){
-        nListening = on;
-        sMic.classList.toggle('listening', on);
-        sMic.setAttribute('aria-label', on ? 'Stop dictation' : 'Dictate search');
-      }
-      nRec.onresult = function(e){
-        var txt = '';
-        for (var i = e.resultIndex; i < e.results.length; i++){ txt += e.results[i][0].transcript; }
-        sInput.value = txt;
-        sInput.dispatchEvent(new Event('input', {bubbles:true}));
-        if (e.results[e.results.length-1].isFinal){ runSearch(); }
-      };
-      nRec.onend = function(){ nSetListening(false); };
-      nRec.onerror = function(){ nSetListening(false); };
-      sMic.addEventListener('click', function(){
-        if (nListening){ try{ nRec.stop(); }catch(_){} return; }
-        try{ nRec.start(); nSetListening(true); }catch(_){ nSetListening(false); }
-      });
-    }
-    function runSearch(){
-      var q = sInput.value.trim();
-      if (!q){ results.classList.remove('open'); return; }
-      var r = sField.getBoundingClientRect();
-      results.style.top = (r.bottom + 8)+'px';
-      results.style.left = Math.max(8, r.left)+'px';
-      results.style.right = 'auto';
-      results.style.minWidth = Math.min(420, Math.max(260, r.width))+'px';
-      function show(list){
-        results.innerHTML = '';
-        if (!list.length){ results.innerHTML = '<div class="nsb-sr-none">Nothing found for "'+esc(q)+'" — yet.</div>'; }
-        list.slice(0,12).forEach(function(it){
-          var a = document.createElement('a'); a.className='nsb-sr-item'; a.href = it.url||'#';
-          a.innerHTML = esc(it.label) + (it.sub ? '<small>'+esc(it.sub)+'</small>' : '');
-          results.appendChild(a);
-        });
-        results.classList.add('open');
-      }
-      if (typeof NayaSmartBar.onSearch === 'function'){ NayaSmartBar.onSearch(q, show); }
-      else {
-        /* built-in index: this app's sections + the network */
-        var ql = q.toLowerCase(), out = [];
-        tabs.concat(network).forEach(function(t){
-          if ((t.label||'').toLowerCase().indexOf(ql) > -1)
-            out.push({label:t.label, sub:t.url||t.target||'', url:t.url||t.target||'#'});
-        });
-        show(out);
-      }
-    }
-    sGo.addEventListener('click', runSearch);
-    sInput.addEventListener('input', runSearch);
-    sInput.addEventListener('keydown', function(e){
-      if (e.key==='Enter'){ e.preventDefault(); runSearch(); }
-      else if (e.key==='Escape'){ sInput.value=''; results.classList.remove('open'); }
-    });
-    document.addEventListener('click', function(e){
-      if (!results.classList.contains('open')) return;
-      var n = e.target, inside = false;
-      while (n){ if (n===results || n===sLevel){ inside = true; break; } n = n.parentNode; }
-      if (!inside){ results.classList.remove('open'); }
-    });
-    } /* end if(sLevel) */
-    /* compact on scroll — the stack slims, both levels stay */
-    var compactAt = 120;
-    var topstack = document.getElementById('nsbTopstack');
-    if (topstack) window.addEventListener('scroll', function(){
-      topstack.classList.toggle('nsb-compact', window.scrollY > compactAt);
-    }, {passive:true});
-    drift(tRow, +1, TOP_SPEED);
-    } /* end if(top) — PI mounts bottom-only */
-
-    /* ----- BOTTOM BAR ----- */
-    var bottom = document.getElementById('nsbBottom');
-    /* HUB SIDEBARS+PLUS 2026-11-16: the network row (#nsbBottom) is gone —
-       the bottom is THE SIX now. Guard the whole bottom build on the
-       mount point existing; the settings popover below must still run. */
-    if (bottom) {
-    bottom.innerHTML = '';
-    var bInner = document.createElement('div'); bInner.className = 'nsb-bottom-inner';
-    var bRow = document.createElement('div'); bRow.className = 'nsb-row';
-    bRow.setAttribute('role','tablist'); bRow.setAttribute('aria-label','Network');
-    var tabsNet = storeGet(STORE_KEY, null);
-    var seeded = false;
-    if (!Array.isArray(tabsNet)){
-      seeded = true;
-      tabsNet = network.map(function(n,i){ return {id: 'seed-'+slug(n.label), label:n.label, url:n.url, icon:n.icon, state:null, color:n.color||SPECTRUM[i%SPECTRUM.length]}; });
-      storeSet(STORE_KEY, tabsNet); /* seed is real state from the first paint */
-    }
-    /* Personalized by default: until the citizen shapes it (heart/star/add/remove),
-       the bar auto-organizes by their own logic — frequency × recency. Manual wins. */
-    function customized(){
-      if (storeGet('naya.smarttabs.manual.v1', false)) return true; /* explicit arrangement: manual order wins */
-      return tabsNet.some(function(t){ return t.state || t.id.indexOf('seed-') !== 0; });
-    }
-    function sortedNet(){
-      var list = tabsNet.slice();
-      if (!customized()){
-        list.sort(function(a,b){ return usageScore(b.id) - usageScore(a.id); });
-      }
-      /* hearts first, then stars — the citizen's explicit curation always wins */
-      var hw = function(t){ return (t.state==='heart'?2:0)+(t.state==='star'?1:0); };
-      list.sort(function(a,b){ return hw(b) - hw(a); });
-      return list;
-    }
-    function persistNet(){
-      storeSet(STORE_KEY, tabsNet);
-      try{ bottom.dispatchEvent(new CustomEvent('smarttabs-change',{detail:tabsNet.slice(),bubbles:true})); }catch(e){}
-    }
-    var ed = document.createElement('div'); ed.className = 'nsb-ed';
-    function renderNet(){
-      bRow.innerHTML = ''; closeMenu();
-      /* ONE set — the count ("N apps") is honest because the tabs are. */
-      sortedNet().forEach(function(t){
-        t.trackId = t.id;
-        bRow.appendChild(pill(t, {menu: openNetMenu}));
-      });
-      var add = document.createElement('button'); add.type='button';
-      add.className = 'nsb-tab add'; add.style.setProperty('--tc', SPECTRUM[1]);
-      add.textContent = '＋ Add';
-      add.addEventListener('click', function(){ openNetEditor(null); });
-      bRow.appendChild(add);
-    }
-    /* ---------- explicit reorder: move buttons (not drag — the bar drifts) ---------- */
-    function moveTab(id, dir){
-      var i = -1, k;
-      for (k = 0; k < tabsNet.length; k++){ if (tabsNet[k].id === id){ i = k; break; } }
-      if (i < 0) return;
-      var j = i + dir;
-      if (j < 0 || j >= tabsNet.length){ say('bottom','"'+tabsNet[i].label+'" is already at the '+(dir<0?'front':'end')+'.'); return; }
-      var tmp = tabsNet[i]; tabsNet[i] = tabsNet[j]; tabsNet[j] = tmp;
-      storeSet('naya.smarttabs.manual.v1', true); /* explicit arrangement: manual order wins */
-      persistNet(); renderNet();
-      say('bottom','Moved "'+tabsNet[j].label+'" '+(dir<0?'left':'right')+'.');
-    }
-    /* ---------- keyword→URL autocomplete: the label promises "word" — make it real ----------
-       Registry = the citizen's own live tab set (labels+urls they carry) + the canonical
-       network sections (from the bar's deployed seed config). No match → the raw word
-       stays allowed; click-time behavior unchanged. */
-    var SECTION_FALLBACK = [
-      ['Home','https://nayanet.app/'],
-      ['Dashboard','https://dashboard.nayanet.app/'],
-      ['Personal','#/hub/feed-personal'],
-      ['Business','#/hub/feed-business'],
-      ['Space','#/hub/feed-world'],
-      ['Wisdom Today','https://nayanet.app/rooms/today'],
-      ['Smart Mail','#/hub/mail'],
-      ['Smart Lists','https://nayanet.app/lists'],
-      ['Library','https://nayanet.app/rooms/library'],
-      ['Project Intel','https://nayanet.app/pi'],
-      ['Pricing','https://nayanet.app/pricing'],
-      ['Growth','https://nayanet.app/rooms/growth'],
-      ['Connections','#/hub/connections']
-    ];
-    function sectionRegistry(){
-      var seen = {}, out = [];
-      function add(label, url){
-        if (!label || !url) return;
-        var k = String(label).toLowerCase();
-        if (seen[k]) return; seen[k] = 1;
-        out.push({label:String(label), url:String(url)});
-      }
-      tabsNet.forEach(function(t){ add(t.label, t.url); });
-      SECTION_FALLBACK.forEach(function(p){ add(p[0], p[1]); });
-      return out;
-    }
-    function attachAutocomplete(input){
-      var box = null, items = [], hi = -1;
-      function close(){
-        if (box && box.parentNode) box.parentNode.removeChild(box);
-        box = null; items = []; hi = -1;
-        input.setAttribute('aria-expanded','false');
-      }
-      function paintHi(){
-        if (!box) return;
-        var mis = box.querySelectorAll('.mi'), k;
-        for (k = 0; k < mis.length; k++){
-          if (k === hi) mis[k].classList.add('sel'); else mis[k].classList.remove('sel');
-        }
-      }
-      function pick(i){
-        var s = items[i];
-        if (!s) return;
-        input.value = s.url;
-        close();
-        input.focus();
-      }
-      function render(){
-        close();
-        var q = input.value.trim();
-        if (!q || /^https?:\/\//i.test(q) || q.charAt(0) === '#') return;
-        var ql = q.toLowerCase(), ms = [];
-        sectionRegistry().forEach(function(s){
-          if (s.label.toLowerCase().indexOf(ql) !== -1 || s.url.toLowerCase().indexOf(ql) !== -1) ms.push(s);
-        });
-        ms = ms.slice(0, 6);
-        if (!ms.length) return;
-        box = document.createElement('div');
-        box.className = 'nsb-menu'; box.setAttribute('role','listbox');
-        ms.forEach(function(s, i){
-          var mi = document.createElement('button');
-          mi.type = 'button'; mi.className = 'mi'; mi.setAttribute('role','option');
-          mi.innerHTML = '<b>'+esc(s.label)+'</b><span class="nsb-sug-url">'+esc(s.url)+'</span>';
-          mi.addEventListener('mousedown', function(e){ e.preventDefault(); pick(i); });
-          box.appendChild(mi);
-        });
-        document.body.appendChild(box);
-        placeNear(input, box);
-        items = ms; hi = 0; paintHi();
-        input.setAttribute('aria-expanded','true');
-      }
-      input.setAttribute('autocomplete','off');
-      input.setAttribute('role','combobox');
-      input.setAttribute('aria-expanded','false');
-      input.addEventListener('input', render);
-      input.addEventListener('keydown', function(e){
-        if (!box) return;
-        if (e.key === 'ArrowDown'){ e.preventDefault(); hi = (hi+1)%items.length; paintHi(); }
-        else if (e.key === 'ArrowUp'){ e.preventDefault(); hi = (hi-1+items.length)%items.length; paintHi(); }
-        else if (e.key === 'Enter'){ e.preventDefault(); pick(hi<0?0:hi); }
-        else if (e.key === 'Escape'){ close(); }
-      });
-      input.addEventListener('blur', function(){ setTimeout(close, 180); });
-      return close;
-    }
-    function openNetMenu(t, anchorEl){
-      closeMenu();
-      var m = document.createElement('div'); m.className = 'nsb-menu'; m.setAttribute('role','menu');
-      [['edit','✎ Edit'],['heart','♥ Set Purple Heart'],['star','★ Set Gold Star'],['remove','✕ Remove']]
-      .forEach(function(pair){
-        var mi = document.createElement('button'); mi.type='button'; mi.className='mi mi-'+pair[0];
-        mi.setAttribute('aria-label', pair[1]);
-        mi.innerHTML = '<span class="mi-ico" aria-hidden="true">'+pair[1].charAt(0)+'</span>'+pair[1].slice(1);
-        mi.addEventListener('click', function(){
-          closeMenu();
-          if (pair[0]==='edit') openNetEditor(t.id);
-          else if (pair[0]==='heart'||pair[0]==='star'){
-            t.state = (t.state===pair[0]) ? null : pair[0];
-            persistNet(); renderNet();
-            if (t.state==='heart'){
-              /* keep the promise visibly: the heart just rose to the front — show the front.
-                 pause drift via its own poke so the rise is seen, not scrolled past. */
-              bRow.scrollLeft = 0;
-              try { bRow.dispatchEvent(new Event('pointerdown')); } catch(e){}
-            }
-            say('bottom', '"'+t.label+'" '+(t.state==='heart'?'has the ♥ purple heart — it rises to the front.'
-              : t.state==='star'?'has the ★ gold star.' : 'is a plain tab again.'));
-          } else if (pair[0]==='remove'){
-            tabsNet = tabsNet.filter(function(x){return x.id!==t.id;});
-            persistNet(); renderNet();
-            say('bottom', 'Removed "'+t.label+'".');
-          }
-        });
-        m.appendChild(mi);
-      });
-      document.body.appendChild(m); openMenu = m;
-      placeNear(anchorEl, m);
-    }
-    function openNetEditor(id){
-      var t = null;
-      if (id) tabsNet.forEach(function(x){ if (x.id===id) t = x; });
-      ed.classList.add('open'); ed.innerHTML = '';
-      var ttl = document.createElement('p'); ttl.textContent = t ? 'Edit tab' : 'Add a tab';
-      ed.appendChild(ttl);
-      function field(lbl, val, ph){
-        var l = document.createElement('label'); l.textContent = lbl; ed.appendChild(l);
-        var i = document.createElement('input'); i.value = val||''; i.placeholder = ph||'';
-        ed.appendChild(i); return i;
-      }
-      var nameIn = field('Name', t?t.label:'', 'e.g. Smart Mail');
-      var urlIn = field('Destination — URL or word', t?(t.url||''):'', 'https://… or just a word');
-      var closeSug = attachAutocomplete(urlIn);
-      if (!t){
-        /* quick-add chips: "add it again" is literally one tap — main apps not already on the bar */
-        var have = {};
-        tabsNet.forEach(function(x){ if (x.url) have[String(x.url).toLowerCase()] = 1; });
-        var missing = sectionRegistry().filter(function(s){ return !have[String(s.url).toLowerCase()]; });
-        if (missing.length){
-          var ql = document.createElement('label'); ql.textContent = 'Quick add'; ed.appendChild(ql);
-          var qw = document.createElement('div');
-          qw.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;margin-top:4px;';
-          missing.forEach(function(s){
-            var c = document.createElement('button');
-            c.type = 'button'; c.textContent = s.label;
-            c.setAttribute('aria-label','Add '+s.label+' tab');
-            c.style.cssText = 'background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.25);border-radius:20px;color:#fff;padding:6px 14px;font-size:17px;font-weight:600;cursor:pointer;font-family:inherit;';
-            c.addEventListener('click', function(){
-              closeSug();
-              tabsNet.push({id:uid('tab'), label:s.label, url:s.url, state:null});
-              persistNet(); renderNet(); ed.classList.remove('open');
-              say('bottom','Added "'+s.label+'" — it now rides this bar everywhere.');
-            });
-            qw.appendChild(c);
-          });
-          ed.appendChild(qw);
-        }
-      }
-      var rowB = document.createElement('div'); rowB.className = 'nsb-ed-row';
-      function btn(txt, cls, fn){
-        var b = document.createElement('button'); b.type='button';
-        b.className = 'nsb-btn '+(cls||''); b.textContent = txt;
-        b.addEventListener('click', fn); rowB.appendChild(b);
-      }
-      btn(t?'Save':'Add tab','primary save', function(){
-        closeSug();
-        var nm = nameIn.value.trim(), ur = urlIn.value.trim();
-        if (!nm){ say('bottom','Give the tab a name first.'); nameIn.focus(); return; }
-        if (t){ t.label = nm; t.url = ur; say('bottom','Saved "'+nm+'".'); }
-        else { tabsNet.push({id:uid('tab'), label:nm, url:ur, state:null}); say('bottom','Added "'+nm+'" — it now rides this bar everywhere.'); }
-        persistNet(); renderNet(); ed.classList.remove('open');
-      });
-      if (t){
-        btn('← Move left','move-left', function(){ moveTab(t.id, -1); });
-        btn('Move right →','move-right', function(){ moveTab(t.id, 1); });
-        btn('Remove','danger', function(){
-          closeSug();
-          tabsNet = tabsNet.filter(function(x){return x.id!==t.id;});
-          persistNet(); renderNet(); ed.classList.remove('open');
-          say('bottom','Removed "'+t.label+'".');
-        });
-      }
-      btn('Close','close', function(){ closeSug(); ed.classList.remove('open'); });
-      ed.appendChild(rowB);
-      setTimeout(function(){ nameIn.focus(); }, 60);
-    }
-    bInner.appendChild(bRow);
-    /* settings gear: bar motion is theirs to tune */
-    var gear = document.createElement('button'); gear.type = 'button'; gear.className = 'nsb-gear';
-    gear.textContent = '⚙'; gear.setAttribute('aria-label','Bar settings — motion speed');
-    gear.title = 'Bar settings — motion speed';
-    bInner.appendChild(gear);
-    bottom.appendChild(bInner);
-    bottom.appendChild(ed);
-    var st = document.createElement('p'); st.className = 'nsb-status';
-    bottom.appendChild(st); statusEls.bottom = st;
-    renderNet();
-    drift(bRow, -1, BOTTOM_SPEED);
-    /* keyboard-open: hide bottom bar when the keyboard takes the screen */
-    if (window.visualViewport){
-      var baseH = window.visualViewport.height;
-      window.visualViewport.addEventListener('resize', function(){
-        var shrunk = window.visualViewport.height < baseH * 0.7;
-        bottom.classList.toggle('nsb-kb-hidden', shrunk);
-      });
-    }
-    }
-    /* settings popover: speed control, real and working */
-    var setPop = document.createElement('div'); setPop.className = 'nsb-settings';
-    setPop.setAttribute('role','dialog'); setPop.setAttribute('aria-label','Bar settings');
-    var SPEED_NAMES = [[0,'Still'],[0.5,'Slow'],[1,'Cruise'],[1.5,'Brisk'],[2,'Swift']];
-    function speedName(v){
-      var best = SPEED_NAMES[0];
-      SPEED_NAMES.forEach(function(p){ if (Math.abs(p[0]-v) < Math.abs(best[0]-v)) best = p; });
-      return best[1];
-    }
-    function renderSettings(){
-      var s = getSettings();
-      setPop.innerHTML = '';
-      var h = document.createElement('h4'); h.textContent = 'Bar settings'; setPop.appendChild(h);
-      var p = document.createElement('p');
-      p.textContent = 'The bars are yours. Tune the motion, or turn the network bar off entirely — most keep it on.';
-      setPop.appendChild(p);
-      /* motion speed */
-      var sh = document.createElement('h4'); sh.textContent = 'Motion speed'; sh.style.fontSize = '17px';
-      sh.style.margin = '12px 0 4px'; setPop.appendChild(sh);
-      var rng = document.createElement('input');
-      rng.type = 'range'; rng.min = '0'; rng.max = '2'; rng.step = '0.5'; rng.value = String(s.speed);
-      rng.setAttribute('aria-label','Bar motion speed');
-      var val = document.createElement('div'); val.className = 'nsb-speed-val';
-      function showVal(){ val.innerHTML = 'Speed: <span>' + speedName(+rng.value) + '</span>'; }
-      showVal();
-      rng.addEventListener('input', function(){
-        var v = setSpeed(+rng.value); showVal();
-        say('bottom', 'Bar motion: ' + speedName(v) + '.');
-      });
-      setPop.appendChild(rng);
-      var labs = document.createElement('div'); labs.className = 'nsb-speed-labels';
-      labs.innerHTML = '<span>Still</span><span>Cruise</span><span>Swift</span>';
-      setPop.appendChild(labs);
-      setPop.appendChild(val);
-      /* bottom bar on/off */
-      var bh = document.createElement('h4'); bh.textContent = 'Bottom bar'; bh.style.fontSize = '17px';
-      bh.style.margin = '14px 0 4px'; setPop.appendChild(bh);
-      var tog = document.createElement('button'); tog.type = 'button'; tog.className = 'nsb-btn';
-      tog.style.width = '100%';
-      function showTog(){ tog.textContent = getSettings().bottomBar ? '✓ Bottom bar is ON — tap to turn off' : 'Bottom bar is OFF — tap to turn on'; }
-      showTog();
-      tog.addEventListener('click', function(){
-        var on = setBottomBar(!getSettings().bottomBar);
-        showTog();
-        say('bottom', on ? 'Bottom bar is back on.' : 'Bottom bar off — your choice. Turn it back on here any time.');
-      });
-      setPop.appendChild(tog);
-    }
-    document.body.appendChild(setPop);
-    function closeSettings(){
-      /* every close path must FULLY hide the panel: class off AND all inline
-         styles cleared — a stale inline display keeps it painted after close */
-      setPop.classList.remove('open');
-      setPop.removeAttribute('style');
-    }
-    if (gear) gear.addEventListener('click', function(e){
-      e.stopPropagation();
-      if (setPop.classList.contains('open')){ closeSettings(); return; }
-      renderSettings();
-      setPop.classList.add('open');
-      placeNear(gear, setPop);
-      /* placeNear leaves inline display:block for measurement; .open drives
-         visibility from here — clear it so a later close can't stick */
-      setPop.style.display = '';
-    });
-    document.addEventListener('click', function(e){
-      if (!setPop.classList.contains('open')) return;
-      var n = e.target, inside = false;
-      while (n){ if (n===setPop || n===gear){ inside = true; break; } n = n.parentNode; }
-      if (!inside) closeSettings();
-    });
-    document.addEventListener('keydown', function(e){
-      if ((e.key==='Escape'||e.keyCode===27) && setPop.classList.contains('open')) closeSettings();
-    });
-    /* public: apps surface this in their Settings page too */
-    NayaSmartBar.openSettings = function(){
-      renderSettings(); setPop.classList.add('open');
-      setPop.style.left = '50%'; setPop.style.top = '40%';
-      setPop.style.transform = 'translate(-50%,-50%)'; setPop.style.position = 'fixed';
-    };
-    NayaSmartBar.setSpeed = setSpeed;
-    NayaSmartBar.getSpeed = function(){ return getSettings().speed; };
-    NayaSmartBar.setBottomBar = setBottomBar;
-    NayaSmartBar.bottomBarOn = function(){ return getSettings().bottomBar; };
-    applyBottomBar(); /* their choice, honored from the first paint */
-    return {
-      top: top, bottom: bottom,
-      destroy: function(){ if(top) top.innerHTML=''; if(bottom) bottom.innerHTML=''; }
-    };
-  }
-};
-})();
-</script>
-<script>
 /* ——— Bar 3 mount — REMOVED (v4, Shawn 20:26Z): REMOVE the Smart Bars
    flowing at the top and bottom. The Hub's bottom bar is the Personal
    six-tile bar and its top bar is the Hub's own .top header; no Smart
@@ -21123,17 +20227,6 @@ window.NayaSmartBar = {
 (function(){
   /* The six honour the citizen's Settings choice on every load. */
   try { if (localStorage.getItem('nayanet.pref.bottom_nav') === 'off') { document.documentElement.classList.add('nsb-nonav'); } } catch (e) {}
-  /* Bar 2 rides on bar 3: measure the Smart Bar's height into --smartbar-h
-     (0 while the Smart Bar is off). Re-measured on load, resize, and
-     whenever the Smart Bar's settings change. */
-  function syncSmartbarH(){
-    var b = document.getElementById('nsbBottom');
-    var h = b ? b.offsetHeight : 0;
-    document.documentElement.style.setProperty('--smartbar-h', h + 'px');
-  }
-  window.addEventListener('load', syncSmartbarH);
-  window.addEventListener('resize', syncSmartbarH);
-  document.addEventListener('smartbar-settings', syncSmartbarH);
   /* Fold on scroll — AMENDMENT #3 (Shawn 2026-11-17 20:29Z, tightens the
      19:24Z rule, which folded the bar back ~1s after scrolling stopped):
      the bar folds away as soon as you scroll down, and it ONLY folds back
@@ -21206,7 +20299,6 @@ window.NayaSmartBar = {
   _hubSyncB3Hide();
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
-  syncSmartbarH();
 })();
 </script>
 
@@ -45249,12 +44341,12 @@ window.NAYA_PICS = ['https://nayanet.app/nayapic-naya-narzan.webp','/nayapic-nay
    The invented flat dress (#050607) and the 50px/118px + 64px/152px
    glow stacks are overridden here, last in the document. */
 /* panels — the .sb-dd-panel body */
-#hubPlusCreate, #hubMenuChoices, .fc-plusmenu.fc-plusmenu, #hcFeedMenu, .nsb-menu.nsb-menu, .tab-menu.tab-menu{
+#hubPlusCreate, #hubMenuChoices, .fc-plusmenu.fc-plusmenu, #hcFeedMenu, .tab-menu.tab-menu{
   background:linear-gradient(165deg,#2e2f38,#15161b 62%,#0b0c0f)!important;
   border:1.5px solid rgba(255,255,255,.5)!important;border-radius:14px!important;
   box-shadow:0 20px 44px rgba(0,0,0,.8),0 4px 12px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.26)!important;}
 /* menu rows — the .sb-dd-opt body (each row rests lit in its own colour) */
-.fc-plusitem, #hcFeedMenu .hc-fm-row, #hcFeedMenu .hub-r2-fm-row, .tab-menu .mi, .nsb-menu .mi, .ntf-row, #uhChooser .uh-ch button, .amd-mode button{
+.fc-plusitem, #hcFeedMenu .hc-fm-row, #hcFeedMenu .hub-r2-fm-row, .tab-menu .mi, .ntf-row, #uhChooser .uh-ch button, .amd-mode button{
   background:linear-gradient(160deg,#2b2c34,#141519 58%,#0a0b0d)!important;
   border:1.5px solid color-mix(in srgb, var(--oc, rgba(255,255,255,.42)) 45%, rgba(255,255,255,.30))!important;
   border-radius:12px!important;
@@ -45262,11 +44354,11 @@ window.NAYA_PICS = ['https://nayanet.app/nayapic-naya-narzan.webp','/nayapic-nay
     inset 4px 0 10px -2px var(--oc, rgba(255,255,255,.30)),0 0 9px -1px var(--oc, rgba(255,255,255,.20))!important;}
 .fc-plusitem{--oc:var(--mc,#8e24aa)}
 #hcFeedMenu .hc-fm-row, #hcFeedMenu .hub-r2-fm-row{--oc:var(--fc,#7d00e6)}
-.tab-menu .mi, .nsb-menu .mi{--oc:var(--tc,#8e24aa)}
+.tab-menu .mi{--oc:var(--tc,#8e24aa)}
 .ntf-row{--oc:var(--ntf,#8e24aa)}
 #uhChooser .uh-ch button{--oc:var(--qc,#8e24aa)}
 /* the pass light — the .sb-dd-opt.on body, on hover */
-.fc-plusitem:hover, #hcFeedMenu .hc-fm-row:hover, .tab-menu .mi:hover, .nsb-menu .mi:hover, .ntf-row:hover, #uhChooser .uh-ch button:hover, .amd-mode button:hover{
+.fc-plusitem:hover, #hcFeedMenu .hc-fm-row:hover, .tab-menu .mi:hover, .ntf-row:hover, #uhChooser .uh-ch button:hover, .amd-mode button:hover{
   background:linear-gradient(160deg,#3d3e48,#1e1f26 62%,#121317)!important;
   border-color:var(--oc,rgba(109,40,201,.5))!important;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 0 0 1.5px var(--oc,rgba(109,40,201,.5)),0 0 14px var(--oc,rgba(109,40,201,.5)),0 6px 14px rgba(0,0,0,.6)!important;}
@@ -47343,16 +46435,6 @@ window.NAYA_PICS = ['https://nayanet.app/nayapic-naya-narzan.webp','/nayapic-nay
     if (!t || !t.closest) return;
     var seg = t.closest('.notif-seg[data-notif="eco"]');
     var tile = null;
-    if (!seg) {
-      var bar = t.closest('#nsbBottom');
-      if (bar) {
-        var cand = t.closest('button, a, [role="button"]');
-        if (cand) {
-          var lbl = (cand.getAttribute('aria-label') || cand.getAttribute('title') || cand.textContent || '').trim().toUpperCase();
-          if (lbl.indexOf('ECOSYSTEM') === 0) tile = cand;
-        }
-      }
-    }
     if (!seg && !tile) return;
     try {
       if (window.NayaChassis && typeof window.NayaChassis.openDrawer === 'function') {
