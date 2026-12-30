@@ -30553,17 +30553,50 @@ function openPost(){
       throw e;
     });
   }
-  function writeDraftSave(cleared){
-    if(!a) return Promise.resolve(false);
+  /* THE SAVE CONTRACT (2026-12-30): one draft, one row. Every save
+     writes the draft's ONE seat — the row lastSaveId names (a save of
+     this session, or the row restoreDraft took back, S10), else the
+     citizen's standing SAVE seat — and updates it in place, in the
+     family's check-then-write shape (the cover and motto seats'
+     construction): read the seat, PATCH it if it stands, POST it if
+     it does not. All writes ride ONE chain, in the order they were
+     asked for, so the last word lands last — above all the tombstone:
+     a save already on the road when the discard lands settles first,
+     and the discard's cleared marker is the final write to the seat.
+     The discard wins by construction, not by timing. */
+  var saveChain = Promise.resolve();
+  var saveJobs = 0;
+  function draftSaveSeat(){ return lastSaveId || ('IB-VAULT-' + a + '-SAVE-DRAFT'); }
+  function writeDraftSaveNow(cleared){
     var mk = draftMarker(cleared);
     var firstBody = '';
     SECTIONS.forEach(function(s){ if(!firstBody && D.sections[s.key]) firstBody = D.sections[s.key]; });
-    var row = { ib_id:'IB-VAULT-' + a + '-SAVE-' + Date.now().toString(36),
-      title:'Composer draft — Smart Post [draft]',
-      nutshell:String(D.title || firstSentence(firstBody) || 'Composer draft').slice(0, 600),
-      human_note:JSON.stringify(mk), machine_note:JSON.stringify(mk),
-      source:'vault-citizen-save', author:a, note_created:new Date().toISOString() };
-    return postSoft(row).then(function(){ if(!cleared){ D.savedOnce = true; lastSaveId = row.ib_id; } return true; }, function(){ return false; });
+    var seat = draftSaveSeat();
+    var fields = { nutshell:String(D.title || firstSentence(firstBody) || 'Composer draft').slice(0, 600),
+      human_note:JSON.stringify(mk), machine_note:JSON.stringify(mk) };
+    var done = function(){ if(!cleared){ D.savedOnce = true; lastSaveId = seat; } return true; };
+    var patchSeat = function(){
+      return api('/rest/v1/hub_smart_notes?ib_id=eq.' + encodeURIComponent(seat),
+        { method:'PATCH', headers:{ 'Content-Type':'application/json', 'Prefer':'return=representation' },
+          body:JSON.stringify(fields) }).then(done, function(){ return false; });
+    };
+    if(lastSaveId) return patchSeat();
+    return api('/rest/v1/hub_smart_notes?select=ib_id&ib_id=eq.' + encodeURIComponent(seat)).then(function(rows){
+      if(rows && rows.length) return patchSeat();
+      var row = { ib_id:seat, title:'Composer draft — Smart Post [draft]',
+        nutshell:fields.nutshell, human_note:fields.human_note, machine_note:fields.machine_note,
+        source:'vault-citizen-save', author:a, note_created:new Date().toISOString() };
+      return postSoft(row).then(done, function(){ return false; });
+    }, function(){ return false; });
+  }
+  function writeDraftSave(cleared){
+    if(!a) return Promise.resolve(false);
+    if(D.discarded && !cleared) return Promise.resolve(false);
+    saveJobs++;
+    var job = saveChain.then(function(){ return writeDraftSaveNow(cleared); })
+      .then(function(ok){ return !!ok; }, function(){ return false; });
+    saveChain = job.then(function(){ saveJobs--; }, function(){ saveJobs--; });
+    return job;
   }
   var saveTimer = null;
   function setSavedVisual(on){
@@ -30592,7 +30625,13 @@ function openPost(){
     }, 2500);
   }
   function clearDraftSave(){
-    if(!a || (!D.savedOnce && !D.restored)) return;
+    if(!a) return;
+    /* the tombstone covers whatever stands or is on its way: a save
+       landed (savedOnce), a draft taken back (restored), or a save
+       still in flight on the chain (saveJobs) — the chain seats this
+       write after it, so the cleared marker lands last. A poster with
+       nothing saved and nothing in flight files nothing. */
+    if(!D.savedOnce && !D.restored && !saveJobs) return;
     writeDraftSave(true);
   }
   function offerDraftBack(){
@@ -30663,6 +30702,7 @@ function openPost(){
   function discardDraft(){
     if(saveTimer) clearTimeout(saveTimer);
     if(analyzeTimer) clearTimeout(analyzeTimer);
+    D.discarded = true;
     clearDraftSave();
     if(body.id === 'hubComposerInFeed') body.remove();
     else closeDoor();
