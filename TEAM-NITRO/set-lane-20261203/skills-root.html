@@ -1798,8 +1798,62 @@ button.ib-n{transition:transform .18s ease,box-shadow .18s ease,filter .18s ease
   #fsView .depth-seal, #fsView .depth-seal img{width:44px;height:44px}
 }
 </style>
-<script>try{var __ua=(location.pathname.split('/').filter(Boolean).pop()||'').toLowerCase();if(__ua&&__ua.indexOf('.')<0&&__ua!=='index'){window.__nayaAlias=__ua;}}catch(e){}</script><script>/* SKILLS-CURE-20261227 - THE ROOT ROAD (G1, ruled from the captain's desk 2026-12-27: the root address is the citizen's own Skills surface). At the root there is no alias in the path; the surface resolves the arriving citizen from the family's standing session roads - the very keys this document's own viewerAlias() reads (nayanet_smart_alias - naya.walk.v1 - naya.settings.v1) - and takes her to her own road, /<alias>, the road this surface already serves. A signed-out or unknown arrival goes to the family's front door (https://nayanet.app/ - this document's own goToLogin() destination), never to a demo. */
-try{var __rp=(location.pathname||'/').split('/').filter(Boolean);var __last=__rp.length?__rp[__rp.length-1]:'';var __has=!!__last&&__last.indexOf('.')<0&&__last!=='index'&&__last!=='index.html';if(!__has){var __a='';try{__a=(localStorage.getItem('nayanet_smart_alias')||'').trim().toLowerCase();}catch(e){}if(!__a){try{var __w=JSON.parse(localStorage.getItem('naya.walk.v1')||'null');if(__w&&__w.alias)__a=String(__w.alias).toLowerCase();}catch(e){}}if(!__a){try{var __s=JSON.parse(localStorage.getItem('naya.settings.v1')||'null');if(__s&&__s.alias)__a=String(__s.alias).toLowerCase();}catch(e){}}if(__a&&/^[a-z0-9][a-z0-9_-]*$/.test(__a)){location.replace('/'+encodeURIComponent(__a));}else{location.replace('https://nayanet.app/');}}}catch(e){}</script></head>
+<script>try{var __ua=(location.pathname.split('/').filter(Boolean).pop()||'').toLowerCase();if(__ua&&__ua.indexOf('.')<0&&__ua!=='index'){window.__nayaAlias=__ua;}}catch(e){}</script><script>/* THE ROOT ROAD (identity travel cure, 2026-12-30): the G1 residue
+   router stood here (SKILLS-CURE-20261227) - it read this origin's own
+   localStorage (the pair, then naya.walk.v1, then naya.settings.v1) and
+   served the last citizen seated on this origin as the arriving citizen,
+   unverified. The last citizen seated here in the captain's browser was a
+   test citizen of the 2026-12-13 arrival tests, so every root arrival wore
+   her (the 2026-12-30 walk: Skills and About wore 'Arrival Tester' while
+   Hub, Dashboard and Settings wore the signed-in citizen), and the landing
+   re-seated the same residue. STRUCK. This root now runs the About root's
+   resolve-gated construction, taken whole: a standing session on this
+   origin, resolved through vault_session_alias, takes the citizen to her
+   own road, /<alias>; no session can stand -> the residue pair is cleared
+   and the visitor goes to the one entrance (https://nayanet.app/), where
+   the name is entered and the pair is kept honest. Residue never routes. */
+try{var __rp=(location.pathname||'/').split('/').filter(Boolean);var __last=__rp.length?__rp[__rp.length-1]:'';var __has=!!__last&&__last.indexOf('.')<0&&__last!=='index'&&__last!=='index.html';if(!__has){
+var SB='https://dahisasgpfvziswqvmvm.supabase.co';
+var ANON='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRhaGlzYXNncGZ2emlzd3F2bXZtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc2MjM3ODgsImV4cCI6MjEwMzE5OTc4OH0.zX2r3T23sKebUMBdNg-4Noxos8JFOHaK2rRwqAVXU_s';
+function ss(k){ try{ return sessionStorage.getItem(k)||''; }catch(e){ return ''; } }
+function setLS(k,v){ try{ if(v) localStorage.setItem(k,v); else localStorage.removeItem(k); }catch(e){} }
+function standingSession(){
+  try{ var j=JSON.parse(ss('naya.hub.mailsession')||'null');
+    if(j&&j.access_token&&j.expires_at&&(+j.expires_at)>Date.now()/1000+30) return j.access_token;
+  }catch(e){}
+  return '';
+}
+function rpcAlias(tok){
+  return fetch(SB+'/rest/v1/rpc/vault_session_alias',{method:'POST',
+    headers:{apikey:ANON,Authorization:'Bearer '+tok,'Content-Type':'application/json'},body:'{}'})
+    .then(function(r){ return r.ok?r.json():null; })
+    .then(function(v){ return (typeof v==='string'&&v)?v.trim().toLowerCase():''; })
+    .catch(function(){ return ''; });
+}
+function resolveAlias(tok,left){
+  return rpcAlias(tok).then(function(R){
+    if(R||left<=0) return R;
+    return new Promise(function(res){ setTimeout(res,3000); }).then(function(){ return resolveAlias(tok,left-1); });
+  });
+}
+var done=false;
+function go(p){ try{ location.replace(p); }catch(e){ location.href=p; } }
+function finish(R){
+  if(done) return; done=true;
+  if(R){ go('/'+R); return; }
+  setLS('nayanet_smart_alias',''); setLS('nayanet_smart_name','');
+  go('https://nayanet.app/');
+}
+setTimeout(function(){ finish(''); },20000);
+var tok=standingSession();
+if(tok){
+  resolveAlias(tok,2).then(function(R){
+    if(R){ finish(R); return; }
+    try{ sessionStorage.removeItem('naya.hub.mailsession'); }catch(e){}
+    finish('');
+  });
+} else { finish(''); }
+}}catch(e){}</script></head>
 <body>
 <div class="royal-frame" aria-hidden="true"><div class="rf-et top"></div><div class="rf-es left"></div><div class="rf-es right"></div><div class="rf-rim"></div><div class="rf-corner tl"></div><div class="rf-corner tr"></div><div class="rf-corner bl"></div><div class="rf-corner br"></div><div class="rf-n top"></div></div>
 
