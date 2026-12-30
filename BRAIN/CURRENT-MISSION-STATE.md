@@ -1,5 +1,5 @@
-Last verified: 2026-12-30T20:38:06Z (13:38 MST Dec 30) — tip 7b8a5ea2 UNCHANGED, board #3361 760 UNCHANGED, 0 merges, governing 432, gh-app-api healthy, no stand_down.
-## DIRECTOR SNAPSHOT 2026-12-30T20:38:06Z
+Last verified: 2026-12-30T21:08:06Z (14:08 MST Dec 30) — tip 7b8a5ea2 UNCHANGED, board #3361 760 UNCHANGED, 0 merges, governing 432, gh-app-api healthy, no stand_down.
+## DIRECTOR SNAPSHOT 2026-12-30T21:08:06Z
 - TIP: 7b8a5ea28d6f4846d98e3512513c3b86e24e7eaa UNCHANGED. Branches: 1186. TIPVERIFY SETTLED at 7b8a5ea2 (8232472611).
 - BOARD #3361 (live): 760 comments UNCHANGED (last: 8232472611 self-build TIPVERIFY sign-out at pin 7b8a5ea2 — Guardian ESCAPE/SURFACE_DOWN verdicts landed for 7b8a5ea2 + 24bfc168, revert branches guardian/revert-7b8a5ea28d @76fa9347 + guardian/revert-24bfc1683c @9c502e3d pushed, PR hand-open owed (403), c19b6ca0 verdict still owed; tip CI 10 success / 6 skipped / 5 failure, 4 reds inherited, Deploy Hub worker SUCCESS; scores held TIPVERIFY 8.5/GRAPH-10 2.0/tip-CI 3.5/SAFETY 4.0, open PRs 17, governing 432). No [BUILDER] items, no naya2 relay (20 capped). No cap trigger (760 << 2,300), no successor traffic — live board STAYS #3361.
 - MERGE RECEIPT WATCH: tip unmoved, 0 merges, 0 new receipt breaches, governing 432. No new direct-push alert this tick.
