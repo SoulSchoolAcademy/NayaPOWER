@@ -27362,9 +27362,9 @@ function mailURL(){ var a=alias(), k=ls('nayanet_vault_key');
 function msgURL(){ var a=alias(), k=ls('nayanet_vault_key');
   if(!a) return 'https://messenger.nayanet.app/';
   return 'https://messenger.nayanet.app/'+encodeURIComponent(a)+(k?('#k='+encodeURIComponent(k)):''); }
-function projURL(){ var a=alias(), k=ls('nayanet_vault_key');
+window.projURL = function(){ var a=alias(), k=ls('nayanet_vault_key');
   if(!a) return 'https://project.nayanet.app/';
-  return 'https://project.nayanet.app/'+encodeURIComponent(a)+(k?('#k='+encodeURIComponent(k)):''); }
+  return 'https://project.nayanet.app/'+encodeURIComponent(a)+(k?('#k='+encodeURIComponent(k)):''); };
 function named(base){ var a=alias(); return a? base+encodeURIComponent(a) : base.replace(/\/$/,''); }
 function namedPage(base){ var a=''; try{ a=(window.PAGE_ALIAS||'').trim().toLowerCase(); }catch(e){} if(!a) a=alias(); if(!a) return base.replace(/\/$/,''); var s=''; try{ s=alias(); }catch(e){} return base+encodeURIComponent(a)+(s? '?viewer='+encodeURIComponent(s) : ''); }
 
