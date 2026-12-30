@@ -1,5 +1,5 @@
-Last verified: 2026-12-30T05:38:06Z (22:38 MST Dec 29) — tip 81223c8d UNCHANGED, board #3361 743 UNCHANGED, 0 merges, governing 432, gh-app-api healthy, no stand_down.
-## DIRECTOR SNAPSHOT 2026-12-30T05:38:06Z
+Last verified: 2026-12-30T06:08:06Z (23:08 MST Dec 29) — tip 81223c8d UNCHANGED, board #3361 743 UNCHANGED, 0 merges, governing 432, gh-app-api healthy, no stand_down.
+## DIRECTOR SNAPSHOT 2026-12-30T06:08:06Z
 - TIP: 81223c8dd9ac75d748b3eacb2169a839051f8304 UNCHANGED. Branches: 1177. TIPVERIFY SETTLED at 81223c8d (board 8210114074): tip CI 23 runs 12 success / 6 skipped / 5 failure, same five inherited, 0 new reds; Guardian ESCAPE/SURFACE_DOWN on tip, revert branch guardian/revert-81223c8dd9 @e6389e26, no revert PR in 15 open PRs.
 - BOARD #3361 (live): 743 comments UNCHANGED, last id 8210114074 TIPVERIFY settled at live pin. No [BUILDER] items, no naya2 relay (20 capped). No cap trigger (743 << 2,300), no successor traffic — live board STAYS #3361. Carried: CONNECT routes restored, Wisdom /api/today empty (feed-live 522 via worker), Daily Reports stale 2026-10-06.
 - MERGE RECEIPT WATCH: tip unmoved, 0 merges, 0 new breaches, governing 432 (breaches #3556/#3566/#3567/#3570/#3571 dock-owned). No new direct pushes. SURFACE_DOWN escape loop carried: hand-open reverts 1b14a36c + d3821504 + 6349a276 + a7022ea9 + a5e10a08 + 81223c8d or dock exemption/surface cure.
