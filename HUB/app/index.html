@@ -37171,10 +37171,19 @@ aside.rail, header.top, #naya-notif-bar, #uhTop{
 /* 2 · POINTS LEAVE THE MOBILE FRONT (Shawn's ruling, same call): on the
    phone the points pill crashes into the cover's weather plaque; the
    cover front on mobile is for the weather. Desktop is untouched —
-   points may sit over the name there, as today. */
-@media (max-width:768px){
-  #pointsdisplay{display:none!important}
-}
+   points may sit over the name there, as today.
+   ── CURED 2026-12-30 (Sophia, cover/presence — the Hub name-menu /
+   points-pill pass, GO 1): the hiding rule that stood here is
+   STRUCK. Its premise died with the old head: the cover head was
+   re-stacked under Shawn's stack ruling (.ph-avwrap ·
+   #phIntroBoard · .ph-pointsrow stand as separate rows with clear
+   air — the stack never crashes), so the pill's row cannot meet
+   the weather plaque; and the 2026-12-30 morning walk convicted
+   the hidden pill from the citizen's seat (See your points on
+   mobile: NOT USABLE). The pill stands at phone width in its own
+   row, wearing the ledger's number from the points spine, as it
+   does at desktop. The rule is removed, not overridden, so no
+   later seat inherits a hidden contradiction. */
 </style>
 <script id="avatar-initial-cure-20261213-js">
 /* 3 · THE MEDALLION IS THE DOOR TO YOUR POINTS (Shawn's ruling): tap the
@@ -37206,6 +37215,81 @@ aside.rail, header.top, #naya-notif-bar, #uhTop{
     var host = document.getElementById('pname') || document.body;
     new MutationObserver(function(){ wire(); }).observe(host, { childList:true, subtree:true });
   }catch(e){}
+})();
+</script>
+<style id="hub-name-menu-cure-20261230-css">
+/* ═══ HUB NAME MENU CURE — 2026-12-30 (Sophia, cover/presence) ═══
+   The cover head is click-through by design (#uhTop .ph-head
+   {pointer-events:none!important} — cover taps reach the frame),
+   and its interactive children opt back in: links, buttons,
+   [role="button"], inputs, [tabindex] — and the medallion by its
+   own rule in the P2 unit. The name plate #pname and its motto
+   twin #ptag are plain divs: they never opted in, so every press
+   on the name fell through to the cover frame beneath and the
+   plate's wired act never fired — the dead name menu of the
+   2026-12-30 morning walk, convicted again by the every-button
+   audit. The plates opt back in here, in the medallion's own
+   form, at the same seat family. */
+#uhTop .ph-head #pname, #uhTop .ph-head #ptag{pointer-events:auto!important}
+</style>
+<script id="hub-name-menu-cure-20261230-js">
+/* ═══ HUB NAME MENU CURE — behaviour — 2026-12-30 (Sophia) ═══
+   At phone widths the cover's act row leaves the bar, and the
+   family's main menu (#ntMainMenu — built by the nametag unit
+   from the row's own buttons, its rows pressing the real
+   buttons) is the menu's phone form; today only the feed bar's
+   rail toggle opens it, through the nametag unit's own wire.
+   The name plate is the cover's identity seat: its press now
+   takes that same road — the toggle's pointerdown is dispatched
+   to the family's wire (the toggle functions live in the
+   nametag unit's closure; the dispatch is its standing input,
+   exactly the press a finger on the toggle makes), and the
+   opened menu is seated under the plate. Taken in the avatar
+   cure's own capture idiom (document capture, the press
+   consumed) so the press opens one thing. The medallion inside
+   the plate keeps its own doors (the Dashboard door for the
+   owner, the About door for a viewer) — its presses are never
+   taken here. Above phone widths the press is left to the
+   plate's standing act, the name editor (the R12 wireEdit),
+   which the style cure above makes reachable at every width.
+   A press while the menu stands open closes it (the nametag
+   unit's outside-press closer reads the state this wire
+   records at window capture, before that closer runs). If no
+   rail toggle stands, the press is left unconsumed to the
+   plate's own act. */
+(function(){
+  if (window.__hubNameMenuCure) return; window.__hubNameMenuCure = 1;
+  var S = { wasOn: false };
+  function phone(){ return !!(window.matchMedia && window.matchMedia('(max-width: 640px)').matches); }
+  window.addEventListener('pointerdown', function(){
+    var m = document.getElementById('ntMainMenu');
+    S.wasOn = !!(m && m.classList.contains('on'));
+  }, true);
+  document.addEventListener('click', function(e){
+    if (!phone()) return;
+    var t = e.target;
+    if (!t || !t.closest) return;
+    if (t.closest('.ph-intro-orb')) return;
+    var pn = t.closest('#pname');
+    if (!pn) return;
+    if (S.wasOn) {
+      S.wasOn = false;
+      e.preventDefault(); e.stopPropagation();
+      return;
+    }
+    var tg = document.querySelector('.rail-toggle');
+    if (!tg) return;
+    e.preventDefault(); e.stopPropagation();
+    tg.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, cancelable: true }));
+    var m = document.getElementById('ntMainMenu');
+    if (m && m.classList.contains('on')) {
+      var r = pn.getBoundingClientRect();
+      var top = Math.round(r.bottom + 8);
+      var mh = m.offsetHeight || 0;
+      if (mh && top + mh > window.innerHeight - 8) top = Math.max(8, window.innerHeight - mh - 8);
+      m.style.top = top + 'px';
+    }
+  }, true);
 })();
 </script>
 <style id="hub-nametag-20261213-css">
