@@ -1,5 +1,5 @@
-Last verified: 2026-12-31T01:08:06Z (18:08 MST Dec 30) — QUIET, tip 6ffbebde UNCHANGED, board #3361 765 UNCHANGED, 0 merges, governing 432, gh-app-api healthy, no stand_down.
-## DIRECTOR SNAPSHOT 2026-12-31T01:08:06Z
+Last verified: 2026-12-31T01:38:06Z (18:38 MST Dec 30) — QUIET, tip 6ffbebde UNCHANGED, board #3361 765 UNCHANGED, 0 merges, governing 432, gh-app-api healthy, no stand_down.
+## DIRECTOR SNAPSHOT 2026-12-31T01:38:06Z
 - TIP: 6ffbebde220ad4e25e24f27b19b5b222135aade6 UNCHANGED. Branches: 1189. TIPVERIFY SETTLED at 6ffbebde (8236903427, CI 9/6/5 inherited).
 - BOARD #3361 (live): 765 comments UNCHANGED (last 8236903427). Guardian ESCAPE/SURFACE_DOWN on 6ffbebde carried, revert branch guardian/revert-6ffbebde22 hand-open owed. No [BUILDER] items, no naya2 relay (20 capped). No cap trigger (765 << 2,300), no successor traffic — live board STAYS #3361.
 - MERGE RECEIPT WATCH: tip unmoved, 0 merges, 0 new receipt breaches, governing 432. No new direct push this tick.
