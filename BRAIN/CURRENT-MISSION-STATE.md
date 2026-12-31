@@ -1,5 +1,5 @@
-Last verified: 2026-12-31T05:38:06Z (22:38 MST Dec 30) — QUIET tick, tip 17b59cb4 UNCHANGED, board #3361 768 UNCHANGED, 0 merges, governing 432, gh-app-api healthy, no stand_down.
-## DIRECTOR SNAPSHOT 2026-12-31T05:38:06Z
+Last verified: 2026-12-31T06:38:06Z (23:38 MST Dec 30) — QUIET tick, tip 17b59cb4 UNCHANGED, board #3361 768 UNCHANGED, 0 merges, governing 432, gh-app-api healthy, no stand_down.
+## DIRECTOR SNAPSHOT 2026-12-31T06:38:06Z
 - TIP: 17b59cb4344e97fc118df417105400a750334746 UNCHANGED. Branches: 1190. TIPVERIFY SETTLED at 17b59cb4 (8243262191, CI 8/6/5 inherited, no new reds).
 - BOARD #3361 (live): 768 comments UNCHANGED (last 8243892117). CONNECT: live wall restored 4,150 cards newest SN-5220..5222; guard commit 9659e2f5 on PR #3583 prevents registry-rebuild regression (2,736) on merge; CONNECT 8.6 worker figure. Guardian ESCAPE/SURFACE_DOWN on 17b59cb4 + 6ffbebde carried, revert branches guardian/revert-17b59cb434 + guardian/revert-6ffbebde22 hand-open owed. No [BUILDER] items, no naya2 relay (20 capped). No cap trigger (768 << 2,300), no successor traffic — live board STAYS #3361.
 - MERGE RECEIPT WATCH: tip unmoved, 0 merges, 0 new receipt breaches, governing 432. No new direct push this tick.
