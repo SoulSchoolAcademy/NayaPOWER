@@ -1,5 +1,5 @@
-Last verified: 2026-12-31T09:08:06Z (02:08 MST Dec 31) — tip bd8aed63 UNCHANGED, board #3361 769 UNCHANGED, 0 merges, governing 432, gh-app-api healthy, no stand_down.
-## DIRECTOR SNAPSHOT 2026-12-31T09:08:06Z
+Last verified: 2026-12-31T09:38:06Z (02:38 MST Dec 31) — tip bd8aed63 UNCHANGED, board #3361 769 UNCHANGED, 0 merges, governing 432, gh-app-api healthy, no stand_down.
+## DIRECTOR SNAPSHOT 2026-12-31T09:38:06Z
 - TIP: bd8aed6356a2712809fd7050a369721e01a3b952 UNCHANGED. Branches: 1190. TIPVERIFY SETTLED at bd8aed63 (8248488095): two Intelligence-Door pushes SN-5223/SN-5224, Guardian SUCCESS at tip, tip CI 11/6/5 with door-obligation NEW red (pages must carry records; SN-5190..5224 registration owed or dock-exempt).
 - BOARD #3361 (live): 769 comments (last 8248488095 TIPVERIFY sign-out). CONNECT: live wall restored 4,150 cards; guard 9659e2f5 on PR #3583 scorecard owed, #3581/#3582 owed. Guardian ESCAPE/SURFACE_DOWN on 17b59cb4 + 6ffbebde carried, revert hand-opens owed (guardian/revert-17b59cb434, guardian/revert-6ffbebde22). Open PRs 18. No [BUILDER] items, no naya2 relay (20 capped). No cap trigger (769 << 2,300), no successor traffic — live board STAYS #3361.
 - MERGE RECEIPT WATCH: tip unmoved, 0 merges, 0 new receipt breaches, governing 432. No new direct push this tick.
