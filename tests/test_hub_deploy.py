@@ -116,6 +116,19 @@ def test_smoke_check_forms(tmp_path: Path):
     assert not ok
 
 
+def test_default_smoke_url_is_the_hub_door_not_the_apex():
+    # The Hub's address is /hub (HUB/wrangler.toml declares nayanet.app/hub*
+    # for the hub worker, no apex route); the feed-array markers the smoke
+    # check requires live in the Hub page. Probing the apex fails every
+    # deploy's smoke check and auto-rolls-back a good deploy — measured
+    # live 2026-12-31: apex marker count 0 / smoke False, /hub smoke True.
+    assert hd.DEFAULT_SMOKE_URL == "https://nayanet.app/hub"
+    wrangler = (REPO_ROOT / "HUB" / "wrangler.toml").read_text(encoding="utf-8")
+    assert 'pattern = "nayanet.app/hub*"' in wrangler
+    assert 'pattern = "nayanet.app/"' not in wrangler
+    assert 'pattern = "nayanet.app/*"' not in wrangler
+
+
 # -------------------------------------------------------------- deploy -----
 
 def test_deploy_fails_closed_when_no_transport(hub_repo, tmp_path: Path, monkeypatch):
