@@ -3,6 +3,8 @@ import re
 import importlib.util
 from pathlib import Path
 
+import pytest
+
 ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location("smart_note_v2", ROOT / "tools" / "smart_note_v2.py")
 mod = importlib.util.module_from_spec(spec)
@@ -1725,6 +1727,36 @@ def test_retrieve_accepts_bare_nutshell_heading(tmp_path, monkeypatch):
     )
     rp = _winner_read_registry(
         tmp_path, _winner_read_entry("BRAIN/05-MEMORY/SMART-NOTES/newfmt.md"))
+    monkeypatch.setattr(mod, "ROOT", tmp_path)
+    monkeypatch.setattr(mod, "REGISTRY", rp)
+    monkeypatch.setattr(mod, "RETRIEVAL_RELEVANCE_FLOOR", 0)  # ranking pin: the floor is live-corpus calibrated, not for synthetic corpora
+    result = mod.retrieve("deep tunnel maintenance protocol")
+    assert result["retrieved"]["smart_note_id"] == "SN-W"
+    assert result["explanation"] == "tunnel lining is inspected before every shift"
+
+
+@pytest.mark.parametrize("heading", [
+    "## IN A NUTSHELL\n",      # lesson on the next line, no blank line (SN-1772)
+    "## Nutshell\n",           # bare heading, no blank line (SN-2210)
+    "## In a nutshell:\n\n",   # colon heading (SN-4639)
+])
+def test_retrieve_accepts_nutshell_heading_variants(tmp_path, monkeypatch, heading):
+    """2026-12-22 census at tip 174b1d61: 135 ACTIVE notes (incl. RATIFIED
+    SN-0340) carry a nutshell heading the old pattern missed because it
+    required a blank line after "NUTSHELL" and no colon. Their lessons were
+    invisible to scoring; a title win failed closed WINNER_EXPLANATION_EMPTY.
+    Heading widening only — a page with no nutshell still fails closed
+    (B-49 test above), and the capture must stop at the next heading."""
+    brain = tmp_path / "BRAIN" / "05-MEMORY" / "SMART-NOTES"
+    brain.mkdir(parents=True, exist_ok=True)
+    (brain / "variant.md").write_text(
+        "# Deep tunnel maintenance protocol\n\n" + heading
+        + "tunnel lining is inspected before every shift\n\n"
+        + "## Human\n\nplain words that must not leak into the explanation\n",
+        encoding="utf-8",
+    )
+    rp = _winner_read_registry(
+        tmp_path, _winner_read_entry("BRAIN/05-MEMORY/SMART-NOTES/variant.md"))
     monkeypatch.setattr(mod, "ROOT", tmp_path)
     monkeypatch.setattr(mod, "REGISTRY", rp)
     monkeypatch.setattr(mod, "RETRIEVAL_RELEVANCE_FLOOR", 0)  # ranking pin: the floor is live-corpus calibrated, not for synthetic corpora
