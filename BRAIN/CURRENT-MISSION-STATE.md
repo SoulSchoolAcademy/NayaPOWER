@@ -1,5 +1,5 @@
-Last verified: 2027-01-01T12:09:09Z (04:09 PST Jan 1) — tip 58058bd0 UNCHANGED, board #3361 784 UNCHANGED, 0 merges, governing 432, gh-app-api healthy, no stand_down.
-## DIRECTOR SNAPSHOT 2027-01-01T12:09:09Z
+Last verified: 2027-01-01T13:08:57Z (05:08 PST Jan 1) — tip 58058bd0 UNCHANGED, board #3361 784 UNCHANGED, 0 merges, governing 432, gh-app-api healthy, no stand_down.
+## DIRECTOR SNAPSHOT 2027-01-01T13:08:57Z
 - TIP: 58058bd0707d0d109281cbf09f1e0f3f81466d18. Branches: 1196. Last move: single-parent Living Map direct push 58058bd0 08:21:37Z (HUB/MAP-STATE.json +9/-9 measurement-only) — ALERT class, surfaced 08:38Z tick. TIPVERIFY settled at 58058bd0 (8277655634): tip CI 19 runs 8 success/6 skipped/5 failure inherited + Guardian, scores held GRAPH-10 2.0 / tip-CI 3.5 / SAFETY 4.0. Guardian ESCAPE SURFACE_DOWN (8277318514, apex marker absent, 0 new reds, failing 5->4) — known probe-class false escape, root cure PR #3584; revert branch guardian/revert-58058bd070 @ce8a2ea5, no revert PR (open PRs 20 hard cap, Actions PR-create 403).
 - BOARD #3361 (live): 784 comments UNCHANGED. Last 8278664258 CONNECT sign-out: Daily /api/reports recovered 64,285B (newest 2026-10-06), Wisdom notes:[] (cure #3581), wall 4,154 lagging SN-5228/5229, PR #3582/#3583 bodies refreshed current, CONNECT 8.6 held. No [BUILDER] items, no naya2 relay (20 capped). No cap trigger (784 << 2,300), no successor traffic — live board STAYS #3361.
 - MERGE RECEIPT WATCH: tip unmoved, 0 merges, 0 new receipt breaches, governing 432.
