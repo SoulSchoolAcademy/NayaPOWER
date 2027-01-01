@@ -677,3 +677,29 @@ def test_alarm_post_failure_keeps_record(tmp_path):
     assert "403" in rec.get("alarm_error", "")
     assert len(sink.records) == 1 and sink.records[0] is rec
     assert fake.comments == []
+
+
+def test_surface_probe_targets_hub_door_not_apex():
+    """Regression (measured 2026-12-31): the Hub's address is /hub —
+    HUB/wrangler.toml declares nayanet.app/hub* for the hub worker and
+    no apex route. The apex is a different surface and carries no
+    OFFICIAL_NOTES marker, so probing it made every HUB/** landing a
+    false SURFACE_DOWN escape (e.g. Living Map push 0a7a5fc7, board
+    comment 8252623089) with a revert branch. The probe must fetch the
+    Hub door, pass when the marker is there, and still trip when the
+    Hub door itself loses the marker."""
+    assert g.SURFACE_URL == "https://nayanet.app/hub"
+    landing = {"files": [{"path": "HUB/MAP-STATE.json"}]}
+    fetched = []
+
+    def hub_ok(url):
+        fetched.append(url)
+        return 200, "<html>feed OFFICIAL_NOTES</html>"
+
+    assert g.verify_surface(landing, hub_ok) is None
+    assert fetched == ["https://nayanet.app/hub"]
+    defect = g.verify_surface(landing, lambda url: (200, "<html>no feed</html>"))
+    assert defect["class"] == "SURFACE_DOWN"
+    assert "https://nayanet.app/hub" in defect["detail"]
+    # Non-Hub landings never probe the surface.
+    assert g.verify_surface({"files": [{"path": "a.txt"}]}, hub_ok) is None

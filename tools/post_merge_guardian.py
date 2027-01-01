@@ -104,7 +104,13 @@ REVERT_LABEL = "GUARDIAN-REVERT"
 # no global or repo config is written, and no other git call is affected.
 GUARDIAN_COMMIT_NAME = "Post-Merge Guardian"
 GUARDIAN_COMMIT_EMAIL = "guardian@nayanet.local"
-SURFACE_URL = "https://nayanet.app/"
+# The Hub's address is /hub, not the apex: HUB/wrangler.toml declares
+# nayanet.app/hub* for the hub worker (2026-11-23 routing repair) and no
+# apex route, and the feed marker lives in the Hub page. Probing the apex
+# (a different surface, no OFFICIAL_NOTES — measured 2026-12-31: apex 200
+# 13,899,171 B marker count 0; /hub 200 10,815,682 B marker count 2) made
+# every HUB/** landing a false SURFACE_DOWN escape with a revert branch.
+SURFACE_URL = "https://nayanet.app/hub"
 SURFACE_MARKER = "OFFICIAL_NOTES"
 HUB_PREFIXES = ("HUB/",)
 FAILING_CONCLUSIONS = {
