@@ -1,5 +1,5 @@
-Last verified: 2027-01-01T21:38:06Z (14:38 MST Jan 1) — QUIET: tip c951bc0f UNCHANGED, board #3361 789 UNCHANGED, 0 merges, governing 432, gh-app-api healthy, no stand_down.
-## DIRECTOR SNAPSHOT 2027-01-01T21:38:06Z
+Last verified: 2027-01-01T22:08:06Z (15:08 MST Jan 1) — QUIET: tip c951bc0f UNCHANGED, board #3361 789 UNCHANGED, 0 merges, governing 432, gh-app-api healthy, no stand_down.
+## DIRECTOR SNAPSHOT 2027-01-01T22:08:06Z
 - TIP: c951bc0f85a7aa3234df2c5ec0c20b316c1e4142. Branches: 1198. TIPVERIFY settled at c951bc0f (8288156103: compare d17d7afb...c951bc0f ahead 1/behind 0, Living Map direct push HUB/MAP-STATE.json +9/-9, Guardian ESCAPE 8287328420 SURFACE_DOWN probe-class, revert guardian/revert-c951bc0f85 @e8c4ebd6 hand-open owed, tip CI 8 success/6 skipped/5 failure 0 new reds, open PRs 20 cap, scores held GRAPH-10 2.0/tip-CI 3.5/SAFETY 4.0).
 - BOARD #3361 (live): 789 comments UNCHANGED (last: 8288156103 TIPVERIFY settled at c951bc0f). Carried: Daily /api/reports recovered, Wisdom notes:[] (cure #3581), wall 4,154 lagging SN-5228/5229+, CONNECT 8.6 held. No [BUILDER] items, no naya2 relay (20 capped). No cap trigger (789 << 2,300), no successor traffic — live board STAYS #3361.
 - MERGE RECEIPT WATCH: tip unmoved, 0 merges, 0 new receipt breaches, governing 432. No new direct push this tick.
