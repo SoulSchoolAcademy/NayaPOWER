@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><!-- TK-SEAM-START item37-step2 --><style id="tk-seam-style">
+<head>
+<script id="hub-posting-cure-20261231-earlytap">
+/* THE FIRST-SECONDS TAP (2026-12-31): see build_candidate.py span S0. */
+window.__hcbEarlyPost = 0;
+document.addEventListener('click', function(ev){
+  var t = ev.target && ev.target.closest ? ev.target.closest('#hubPlusCreate [data-hub-plus="post"]') : null;
+  if (t) window.__hcbEarlyPost = 1;
+}, true);
+</script><!-- TK-SEAM-START item37-step2 --><style id="tk-seam-style">
 /* BASE PASS 2026-12-22 · charge 1: this seam's fixed-grape glow stacks (50px/.63 + 118px/.43 rest · 64px/.80 + 152px/.55 hover) are re-dressed to the Smart Button library's CURED BAND as served (smartbutton.nayanet.app, sha 5299155b): rest 16px/.55 + 36px/.20 · hover 20px/.65 + 46px/.26 · (press peak in tkGlow takes the hover band), each layer in the seat's own colour (var(--sb-c) chassis conduit; --mc on the plus-menu seats, --fc in the cover panel, --c on the settings pills). The board hover wash (.50/.34) stands uncured by name: a board's dress, not a button's. */
 /* ═══ TK-SEAM · ITEM 37 STEP 2 · HUB TAKEOVER (STAGED ONLY) ═══
    Source of record: elite-button-20261209/elite-button-glowmedium-single.html
@@ -8595,11 +8603,11 @@ window.NayaLiveFeedConfig = { url: 'https://dahisasgpfvziswqvmvm.supabase.co', k
        exactly as before. */
     try {
       var mn = JSON.parse(r.machine_note || '');
-      if (mn && mn.kind === 'post' && (mn.image || mn.video || mn.embed)) {
-        return { images: mn.image ? [{ src: String(mn.image) }] : [], imageLayout: (mn.imageLayout === 'top' || mn.imageLayout === 'both') ? mn.imageLayout : 'bottom', video: mn.video ? String(mn.video) : '', embed: mn.embed ? String(mn.embed) : '', short: mn.short ? 1 : 0 };
+      if (mn && mn.kind === 'post' && (mn.image || mn.video || mn.embed || mn.audio)) {
+        return { images: mn.image ? [{ src: String(mn.image) }] : [], imageLayout: (mn.imageLayout === 'top' || mn.imageLayout === 'both') ? mn.imageLayout : 'bottom', video: mn.video ? String(mn.video) : '', embed: mn.embed ? String(mn.embed) : '', short: mn.short ? 1 : 0, audio: mn.audio ? String(mn.audio) : '' };
       }
     } catch (e) {}
-    return { images: [], imageLayout: 'bottom', video: '', embed: '', short: 0 };
+    return { images: [], imageLayout: 'bottom', video: '', embed: '', short: 0, audio: '' };
   }
 function hubRowToNote(r){
     var layers = [];
@@ -8660,7 +8668,7 @@ function hubRowToNote(r){
       created: r.created_at || r.note_created || '', created_at: r.created_at || r.note_created || '',
       topics: (function(){ var t = []; if (r.topic) t.push(r.topic); try { var mn = JSON.parse(r.machine_note || ''); if (mn && Array.isArray(mn.topics)) mn.topics.forEach(function(x){ if (typeof x === 'string' && x && t.indexOf(x) === -1) t.push(x); }); } catch (e) {} if (t.indexOf('Smart Notes') === -1) t.push('Smart Notes'); return t; })(), topic: r.topic || 'Smart Notes', category: 'Smart Note',
       tone: 'purple' /* r65 item 6: tone by KIND — Smart Note is purple; the id hash is retired */, icon: 'note', kind: mnKind === 'post' ? 'smart-post' : 'smart-note', personal: (function(){ try { var mp = JSON.parse(r.machine_note || ''); return !!(mp && mp.personal); } catch(e){ return false; } })(), world: (function(){ try { var mw = JSON.parse(r.machine_note || ''); return (mw && mw.world) ? String(mw.world) : null; } catch(e){ return null; } })(),
-      machine: r.machine_note || '', points: (typeof r.points === 'number' && isFinite(r.points)) ? r.points : undefined, images: postMedia.images, imageLayout: postMedia.imageLayout, video: postMedia.video, embed: postMedia.embed, short: postMedia.short,
+      machine: r.machine_note || '', points: (typeof r.points === 'number' && isFinite(r.points)) ? r.points : undefined, images: postMedia.images, imageLayout: postMedia.imageLayout, video: postMedia.video, embed: postMedia.embed, short: postMedia.short, audio: postMedia.audio,
       author: r.author || '', authorName: r.author_name || '', github_path: r.github_path || '', layers: layers
     };
   }
@@ -8835,14 +8843,14 @@ function hubRowToNote(r){
     return false;
   }
   function fetchLive(){
-    var hubQ = '/rest/v1/hub_smart_notes?select=id,ib_id,title,nutshell,human_note,child_note,grandma_note,naya_note,machine_note,what_it_means,why_it_matters,how_it_connects,what_its_not,whats_in_it_for_you,how_it_applies,source,author,github_path,created_at,note_created,topic&ib_id=not.like.IB-VAULT-*&ib_id=not.like.IB-VAULTLOG-*&order=created_at.desc&limit=200';
+    var hubQ = '/rest/v1/hub_smart_notes?select=id,ib_id,title,nutshell,human_note,child_note,grandma_note,naya_note,machine_note,what_it_means,why_it_matters,how_it_connects,what_its_not,whats_in_it_for_you,how_it_applies,source,author,github_path,created_at,note_created,topic&ib_id=not.like.IB-VAULT-*&ib_id=not.like.IB-VAULTLOG-*&ib_id=not.like.IB-SMART-NOTE-*&order=created_at.desc&limit=200';
     var nnQ = '/rest/v1/naya_notes?select=id,title,body,category,created_at&owner_alias=eq.flagship-personal&category=eq.Smart%20Note&order=created_at.desc&limit=100';
     return Promise.all([
       fetch(CFG.url + hubQ, { cache:'no-store', headers: headers() }).then(function(r){ if(!r.ok) throw new Error('hub_smart_notes '+r.status); return r.json(); }),
       fetch(CFG.url + nnQ, { cache:'no-store', headers: headers() }).then(function(r){ if(!r.ok) throw new Error('naya_notes '+r.status); return r.json(); })
     ]).then(function(parts){
       var notes = [];
-      (parts[0]||[]).forEach(function(r){ if (r && r.ib_id && r.source !== 'yt-feed' && !/^IB-VAULTLOG-/i.test(r.ib_id) && !/^Vault save/i.test(r.title||'') && !/^Daily Intelligence Report — \d{4}-\d{2}-\d{2}$/.test(r.title||'')) { if (isMachineRow(r)) return; notes.push(hubRowToNote(r)); } }); /* COLD-LAND 2026-12-06: yt-feed rows are YTF payload records (JSON in nutshell, contract at ytf-world) — their homes are the YouTube feed view and the Worlds room, never a main-feed board; as boards they rendered raw JSON to citizens. */
+      (parts[0]||[]).forEach(function(r){ if (r && r.ib_id && r.source !== 'yt-feed' && !/^IB-VAULTLOG-/i.test(r.ib_id) && !/^IB-SMART-NOTE-/i.test(r.ib_id) && !/^Vault save/i.test(r.title||'') && !/^Daily Intelligence Report — \d{4}-\d{2}-\d{2}$/.test(r.title||'')) { if (isMachineRow(r)) return; notes.push(hubRowToNote(r)); } }); /* COLD-LAND 2026-12-06: yt-feed rows are YTF payload records (JSON in nutshell, contract at ytf-world) — their homes are the YouTube feed view and the Worlds room, never a main-feed board; as boards they rendered raw JSON to citizens. */
       (parts[1]||[]).forEach(function(r){ if (r && r.id) notes.push(nnRowToNote(r)); });
       var seen = {};
       notes = notes.filter(function(n){ if (seen[n.id]) return false; seen[n.id]=1; return true; });
@@ -11708,7 +11716,7 @@ function HubView(params) {
     btn.style.setProperty('--nav', a.color);
     btn.setAttribute('aria-label', a.label + ' — expand for its page, mail, DMs and connections');
     btn.setAttribute('aria-expanded', 'false');
-    btn.innerHTML = '<span class="ball"><span class="marbleflow"></span>' + Icons.icon(a.icon, a.glyphCls || '') + '</span><span class="lbl">' + a.label + '</span><span class="chev">\u25be</span>';
+    btn.innerHTML = '<span class="ball"><span class="marbleflow"></span>' + Icons.icon(a.icon, a.glyphCls || '') + '</span><span class="lbl">' + a.label + '</span><span class="chev"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>';
     var wrap = document.createElement('div'); wrap.className = 'nav-subwrap'; wrap.hidden = true;
     var subs = a.subs || [];
     subs.forEach(function (s) {
@@ -12448,6 +12456,15 @@ function HubView(params) {
       tabPop.innerHTML = '';
       const h3 = el('h3', '', isCreate ? 'Add Tab' : 'Edit Tab');
       tabPop.appendChild(h3);
+      /* THE VISIBLE CLOSE (2027-01-01): the editor's footer carried Cancel
+         all along, but its head had no close control a citizen could see —
+         the composer's contract (a head ×, Escape, Cancel) now stands here
+         whole. */
+      const popX = el('button', 'btn tab-pop-x', '\u00d7');
+      popX.setAttribute('aria-label', 'Close editor');
+      popX.style.cssText = 'position:absolute;top:8px;right:10px;min-width:38px;padding:3px 10px;font-size:19px;line-height:1.1;';
+      popX.addEventListener('click', closeTabPanels);
+      tabPop.appendChild(popX);
       const row1 = el('div', 'row');
       const lab1 = document.createElement('label');
       lab1.innerHTML = 'Label ';
@@ -12734,7 +12751,7 @@ window.NayaNotif = window.NayaNotif || {
          "Your Worlds & NayaNET" (openRightRail, the panel the followup15
          eye saw from ECOSYSTEM). It never points at Home again. The
          router fallback is only for a build with no Chassis. */
-      else if (k === 'eco') { var _ecoY = window.scrollY || 0; if (window.NayaChassis && window.NayaChassis.openDrawer) window.NayaChassis.openDrawer(); else if (window.NayaRouter) window.NayaRouter.navigate('/hub/feed'); else location.hash = '#/hub/feed'; try{ var _rr=document.querySelector('.rail.left'); if(_rr){ _rr.classList.add('uh-eco-flash'); setTimeout(function(){ _rr.classList.remove('uh-eco-flash'); },1800); } }catch(e){} /* R10: belt-and-braces — if opening the rail moved the page at all (async smooth-scroll inertia), put it back instantly and keep the bottom bar showing. */ if ((window.scrollY||0) !== _ecoY) { try{ window.scrollTo({top:_ecoY,behavior:'instant'}); }catch(e2){ window.scrollTo(0,_ecoY); } document.body.classList.remove('os-bottom-hidden'); } setTimeout(function(){ if ((window.scrollY||0) !== _ecoY) { try{ window.scrollTo({top:_ecoY,behavior:'instant'}); }catch(e2){ window.scrollTo(0,_ecoY); } document.body.classList.remove('os-bottom-hidden'); } }, 250); }
+      else if (k === 'eco') { var _ecoY = window.scrollY || 0; if (window.NayaChassis && window.NayaChassis.openRightRail) window.NayaChassis.openRightRail(); else if (window.NayaRouter) window.NayaRouter.navigate('/hub/feed'); else location.hash = '#/hub/feed'; try{ var _rr=document.querySelector('.rail.right'); if(_rr){ _rr.classList.add('uh-eco-flash'); setTimeout(function(){ _rr.classList.remove('uh-eco-flash'); },1800); } }catch(e){} /* R10: belt-and-braces — if opening the rail moved the page at all (async smooth-scroll inertia), put it back instantly and keep the bottom bar showing. */ if ((window.scrollY||0) !== _ecoY) { try{ window.scrollTo({top:_ecoY,behavior:'instant'}); }catch(e2){ window.scrollTo(0,_ecoY); } document.body.classList.remove('os-bottom-hidden'); } setTimeout(function(){ if ((window.scrollY||0) !== _ecoY) { try{ window.scrollTo({top:_ecoY,behavior:'instant'}); }catch(e2){ window.scrollTo(0,_ecoY); } document.body.classList.remove('os-bottom-hidden'); } }, 250); }
       this.refresh();
     },
     syncStack() {
@@ -15329,13 +15346,35 @@ window.NayaJewels = (() => {
        renderer's own iframe dress — the .ib-video iframe styles
        have stood in this page all along. */
     if (note.embed) {
+      /* THE FACADE (2026-12-31): a linked film stands first as a real
+         object \u2014 its poster frame, its title, its play jewel, in its
+         true aspect (the tall seat keeps a Short 9:16) \u2014 and plays IN
+         PLACE on tap: the cure unit swaps the player into this same
+         seat. The bare iframe that stood here loaded heavy and flat;
+         the family's own vidPosterHTML pattern is the precedent. */
       var ibEmbSeat = el('div', 'ib-feature ib-video' + (note.short ? ' tall' : ''));
-      var ibEmbEl = document.createElement('iframe');
-      ibEmbEl.src = String(note.embed); ibEmbEl.title = 'Video'; ibEmbEl.loading = 'lazy';
-      ibEmbEl.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
-      ibEmbEl.allowFullscreen = true;
-      ibEmbSeat.appendChild(ibEmbEl);
+      var ibEmbSrc = String(note.embed);
+      var ibYt = ibEmbSrc.match(/youtube(?:-nocookie)?\.com\/embed\/([\w-]{6,})/);
+      var ibFac = document.createElement('button');
+      ibFac.type = 'button'; ibFac.className = 'hcb-ytfacade';
+      ibFac.setAttribute('data-embed', ibEmbSrc);
+      ibFac.setAttribute('aria-label', 'Play video');
+      ibFac.innerHTML = (ibYt ? '<img src="https://i.ytimg.com/vi/' + ibYt[1] + '/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()" />' : '')
+        + '<span class="hcb-ytplay" aria-hidden="true">\u25b6</span>'
+        + '<span class="hcb-yttitle">' + (ibYt ? 'YouTube video \u2014 tap to play' : 'Video \u2014 tap to play') + '</span>';
+      ibEmbSeat.appendChild(ibFac);
       b.appendChild(ibEmbSeat);
+    }
+    if (note.audio) {
+      /* THE AUDIO SEAT (2026-12-31): a podcast or voice post carries
+         its player on the board itself \u2014 the same construction
+         seatPublished seats by hand, now in the renderer, so the card
+         stands on every render: draft, publish, and reload alike. */
+      var ibAudSeat = el('div', 'hcb-audioseat');
+      var ibAudEl = document.createElement('audio');
+      ibAudEl.controls = true; ibAudEl.src = String(note.audio); ibAudEl.preload = 'metadata';
+      ibAudSeat.appendChild(ibAudEl);
+      b.appendChild(ibAudSeat);
     }
 
     /* — Nutshell: extracted from the "In A Nutshell" layer — */
@@ -15622,7 +15661,7 @@ window.NayaJewels = (() => {
       lh.setAttribute('aria-expanded', fmtOpen ? 'true' : 'false');
       lh.innerHTML =
         setHeadJewel(L.name, layerColorFor(L.name)) +
-        '<h3>' + esc(L.name) + '</h3><span class="chev" aria-hidden="true">&#9662;</span>'; /* r61: the Code Set head carries the section name in an h3 (source demo pattern); the voice selector seam below follows it */
+        '<h3>' + esc(L.name) + '</h3><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>'; /* r61: the Code Set head carries the section name in an h3 (source demo pattern); the voice selector seam below follows it */
       const lb = el('div', 'ib-layer-body gboard-body');
       lb.innerHTML = '<div class="elevated-stack">' + elevatedHTML(L.body, layerColorFor(L.name)) + '</div>';
       if (!fmtOpen) lb.hidden = true;
@@ -15716,7 +15755,7 @@ window.NayaJewels = (() => {
           postFold.style.setProperty('--lc', '#07925f'); postFold.style.setProperty('--c', '#07925f');
           var postFoldHead = el('button', 'ib-layer-head gboard-head');
           postFoldHead.setAttribute('aria-expanded', 'false');
-          postFoldHead.innerHTML = '<h3>Description</h3><span class="chev" aria-hidden="true">&#9662;</span>';
+          postFoldHead.innerHTML = '<h3>Description</h3><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>';
           var postFoldBody = el('div', 'ib-layer-body gboard-body');
           postFoldBody.innerHTML = '<div class="ib-post-desc">' + md(postDesc) + '</div>';
           postFoldBody.hidden = true;
@@ -20290,7 +20329,7 @@ html.nsb-nonav .main{padding-bottom:74px}
      summoned bar holds on scroll (that was their tap); hiding through the
      control re-arms the bottom pop. */
   var _b3hide = document.getElementById('os-b3-hide');
-  function _hubSyncB3Hide(){ if (!_b3hide) return; var hidden = document.body.classList.contains('os-bottom-hidden'); _b3hide.textContent = hidden ? '\u25b4' : '\u25be'; _b3hide.setAttribute('aria-label', hidden ? 'Show the bottom bar' : 'Hide the bottom bar'); _b3hide.title = hidden ? 'Show the bottom bar' : 'Hide the bottom bar'; }
+  function _hubSyncB3Hide(){ if (!_b3hide) return; var hidden = document.body.classList.contains('os-bottom-hidden'); _b3hide.innerHTML = hidden ? '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>' : '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>'; _b3hide.setAttribute('aria-label', hidden ? 'Show the bottom bar' : 'Hide the bottom bar'); _b3hide.title = hidden ? 'Show the bottom bar' : 'Hide the bottom bar'; }
   if (_b3hide) _b3hide.addEventListener('click', function(){
     if (document.body.classList.contains('os-bottom-hidden')) { document.body.classList.remove('os-bottom-hidden'); _hubBarShownOnce = true; _hubBarAutoShown = false; _hubBarUserShown = true; _hubBarTopArmed = false; _hubBarUserHidden = false; }
     else { document.body.classList.add('os-bottom-hidden'); _hubBarShownOnce = false; _hubBarAutoShown = false; _hubBarUserShown = false; _hubBarTopArmed = false; _hubBarUserHidden = true; }
@@ -29913,7 +29952,7 @@ function openPost(){
       kind: 'smart-post', tone: 'purple',
       title: D.title || '',
       subtitle: firstSentence(String(D.sections.nutshell || '')),
-      created: new Date().toISOString(), created_at: new Date().toISOString(),
+      created: D.createdStamp || '', created_at: D.createdStamp || '',
       layers: layers,
       images: D.image ? [{ src:D.image }] : [],
       imageLayout: D.image ? 'top' : 'bottom',
@@ -30041,7 +30080,38 @@ function openPost(){
     ta.placeholder = isMind ? "What's on your mind?" : (sec ? sec.ph : '');
     ta.rows = isMind ? 4 : 3;
     ta.value = D.sections[key] || '';
-    ta.addEventListener('input', function(){ D.sections[key] = ta.value; queueSave(); queueAnalyze(); paintCaret(); });
+    var hcbLinkTimer = null;
+ta.addEventListener('input', function(){ D.sections[key] = ta.value; queueSave(); queueAnalyze(); paintCaret();
+      /* THE LINK IN THE WORDS (2026-12-31): a video or audio link pasted
+         or typed straight into the post converts through the family's
+         own intake \u2014 the same commitFilmLink the menu's link row
+         runs \u2014 so the film stands in the post and the words stay
+         words. The bare link line leaves the text; it lives in the
+         film now. An audio file link seats the audio the same way.
+         THE DEBOUNCE (continuation fix, 2026-12-31): conversion waits
+         until the typing settles (1100 ms quiet). Firing on every
+         keystroke converted a half-typed link the moment its id
+         reached the embed parser's 6-char minimum \u2014 a typed
+         youtube.com/watch?v=dQw4w9WgXcQ became an embed of the
+         truncated id dQw4w9 and the rest of the link was lost.
+         A paste arrives whole in one event and converts after the
+         same quiet beat, complete. */
+      if(key === 'nutshell'){
+        if(hcbLinkTimer) clearTimeout(hcbLinkTimer);
+        hcbLinkTimer = setTimeout(function(){
+          var lm = ta.value.match(/https?:\/\/[^\s]+/);
+          if(!lm) return;
+          var lu = lm[0];
+          if(/\.(mp3|m4a|wav|ogg)(\?|#|$)/i.test(lu) && !D.audio){
+            D.audio = lu; ta.value = ta.value.replace(lu, '').replace(/\n{3,}/g, '\n\n'); D.sections[key] = ta.value;
+            panel = null; status(body, 'Your audio is in \u2014 it stands in your post.'); queueSave(); render(); return;
+          }
+          if(!D.video && !D.embed && (/(mp4|webm|mov|m4v)(\?|#|$)/i.test(lu) || (function(){ try{ var e = videoEmbed(lu); return !!(e && e.embed); }catch(err){ return false; } })())){
+            ta.value = ta.value.replace(lu, '').replace(/\n{3,}/g, '\n\n'); D.sections[key] = ta.value;
+            commitFilmLink(lu); return;
+          }
+        }, 1100);
+      } });
     card.appendChild(ta);
     if(isMind){
       var caret = document.createElement('span');
@@ -30679,15 +30749,16 @@ function openPost(){
     if(!a) return;
     var q = '/rest/v1/hub_smart_notes?select=ib_id,human_note,created_at&order=created_at.desc&limit=20&ib_id=like.IB-VAULT-' + encodeURIComponent(a) + '-SAVE-*';
     api(q).then(function(rows){
-      var found = null, foundId = '';
+      var found = null, foundId = '', foundCreated = '';
       (rows || []).forEach(function(r){
         if(found) return;
         var mk = null;
         try{ mk = JSON.parse(r.human_note || ''); }catch(e){}
-        if(mk && mk.kind === 'composer-draft'){ found = mk; foundId = r.ib_id; }
+        if(mk && mk.kind === 'composer-draft'){ found = mk; foundId = r.ib_id; foundCreated = r.created_at || ''; }
       });
       if(!found || found.cleared || !found.payload) return;
       applyPayload(found.payload);
+      D.createdStamp = foundCreated || '';
       D.restored = true;
       D.savedOnce = true;
       lastSaveId = foundId;
@@ -30918,7 +30989,7 @@ function openPost(){
     var WDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
     sc.innerHTML =
       '<div class="hcb-cal">'
-      + '<div class="hcb-calhead"><button type="button" class="amd-btn hcb-calnav" data-hcb="cal-prev" aria-label="Previous month"><span class="hcb-btnlbl">\u2039</span></button><span class="hcb-calmonth" data-hcb="cal-month"></span><button type="button" class="amd-btn hcb-calnav" data-hcb="cal-next" aria-label="Next month"><span class="hcb-btnlbl">\u203a</span></button></div>'
+      + '<div class="hcb-calhead"><button type="button" class="amd-btn hcb-calnav" data-hcb="cal-prev" aria-label="Previous month"><span class="hcb-btnlbl"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span></button><span class="hcb-calmonth" data-hcb="cal-month"></span><button type="button" class="amd-btn hcb-calnav" data-hcb="cal-next" aria-label="Next month"><span class="hcb-btnlbl"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></button></div>'
       + '<div class="hcb-calweek">' + WDAYS.map(function(w){ return '<span>' + w + '</span>'; }).join('') + '</div>'
       + '<div class="hcb-calgrid" data-hcb="cal-grid" role="grid" aria-label="Pick the day"></div>'
       + '</div>'
@@ -31231,10 +31302,10 @@ function openPost(){
     wrap.querySelector('[data-hcb="pop-cancel"]').addEventListener('click', closePop);
   }
   function popDest(card){
-    popHead(card, 'Where does it go?');
+    popHead(card, 'Which feed?');
     var wrap = document.createElement('div');
     wrap.className = 'hcb-destwrap';
-    wrap.innerHTML = '<div class="sb-dd hcb-dd"><div class="sb-dd-panel hcb-ddpanel" role="listbox" aria-label="Where does it go?"></div></div>'
+    wrap.innerHTML = '<div class="sb-dd hcb-dd"><div class="sb-dd-panel hcb-ddpanel" role="listbox" aria-label="Which feed?"></div></div>'
       + '<div class="hcb-popbtns"><button type="button" class="amd-btn" data-hcb="pop-cancel"><span class="hub-ico" style="--s:26px"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span><span class="hcb-btnlbl">Not yet</span></button><button type="button" class="amd-btn green" data-hcb="pop-go"><span class="hub-ico" style="--s:26px"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span><span class="hcb-btnlbl">Post</span></button></div>'
       + '<div class="hcb-popstatus" role="status"></div>';
     card.appendChild(wrap);
@@ -31244,7 +31315,20 @@ function openPost(){
        list that stood under Share's name stands here now, in the
        family's dropdown construction, and nowhere else. */
     var panel = wrap.querySelector('.hcb-ddpanel');
-    var dests = [{ v:'collective', t:'The Wisdom Feed \u2014 everyone' }, { v:'personal', t:'Personal \u2014 only you' }];
+    /* WHICH FEED? (Eleven Laws #4, carried to the letter 2026-12-31):
+       Personal \u00b7 Business \u00b7 Space \u00b7 Hub \u2014 the four feeds, named as
+       he named them, then the citizen's own worlds. Business and Space
+       ride the world road when a world of that kind stands; before it
+       stands, the row teaches the road instead of selecting (the
+       popDest click span below) \u2014 never a dead row, never a post
+       filed where it cannot stand. */
+    var dests = [{ v:'collective', t:'Hub \u2014 everyone' }, { v:'personal', t:'Personal \u2014 only you' }];
+    var kindWorld = {};
+    (state.worlds || []).forEach(function(w){ if(w && w.kind && !kindWorld[w.kind]) kindWorld[w.kind] = w.name; });
+    ['Business', 'Space'].forEach(function(k){
+      if(kindWorld[k]) dests.push({ v:'world:' + kindWorld[k], t:k + ' \u2014 ' + kindWorld[k] });
+      else dests.push({ v:'kind:' + k, t:k + ' \u2014 create the world first' });
+    });
     (state.worlds || []).forEach(function(w){ dests.push({ v:'world:' + w.name, t:'World \u2014 ' + w.name }); });
     function paintGo(){
       var n = panel.querySelectorAll('[aria-selected="true"]').length;
@@ -31262,6 +31346,11 @@ function openPost(){
       var b = ddOptRow({ label: d.t, color: FLOWC[i % FLOWC.length], dest: d.v });
       if(d.v === (D.dest || 'collective')) b.setAttribute('aria-selected', 'true');
       b.addEventListener('click', function(){
+        if(d.v.indexOf('kind:') === 0){
+          var pst = wrap.querySelector('.hcb-popstatus');
+          if(pst) pst.textContent = 'Your ' + d.v.slice(5) + ' feed is a world of its own \u2014 create it first from + \u00b7 Create World, and your posts stand there. Nothing was posted.';
+          return;
+        }
         b.setAttribute('aria-selected', b.getAttribute('aria-selected') === 'true' ? 'false' : 'true');
         if(b.getAttribute('aria-selected') !== 'true') allRow.setAttribute('aria-selected', 'false');
         paintGo();
@@ -32329,7 +32418,10 @@ header.top .powercast-topbtn svg{width:24px!important;height:24px!important}
          a tap that visibly did nothing. Now it opens the left rail
          through the live Chassis, the same opener the menu uses.
          CONNECT (plus-connect, above) opens the RIGHT rail. */
-      if (window.NayaChassis && window.NayaChassis.openDrawer) window.NayaChassis.openDrawer();
+      /* CURE 2027-01-01: FOLLOW-UP 17 governs — ECOSYSTEM opens the right
+         rail, "Your Worlds & NayaNET"; the left drawer this seam used to
+         force already stands docked at desktop, so the tap read as dead. */
+      if (window.NayaChassis && window.NayaChassis.openRightRail) window.NayaChassis.openRightRail();
       return; }
   }, true);
 
@@ -46600,8 +46692,11 @@ var PAGE_NO_CHAPTERS = '<script>\n'
     var tile = null;
     if (!seg && !tile) return;
     try {
-      if (window.NayaChassis && typeof window.NayaChassis.openDrawer === 'function') {
-        window.NayaChassis.openDrawer();
+      /* CURE 2027-01-01: this seam forced the left drawer in capture,
+         ahead of the bar's own FOLLOW-UP 17 road (openRightRail —
+         "Your Worlds & NayaNET"). The name's promise governs now. */
+      if (window.NayaChassis && typeof window.NayaChassis.openRightRail === 'function') {
+        window.NayaChassis.openRightRail();
         e.preventDefault();
         e.stopPropagation();
       }
@@ -50004,6 +50099,16 @@ button.sb-dd-opt{background:none;border:0;color:inherit;font-size:inherit}
 .hcb-panelhost{position:absolute;right:0;bottom:calc(100% + 10px);flex:none;width:min(360px,94vw);z-index:90}
 .hcb-panelhost:empty{display:none}
 </style>
+<script id="hub-posting-cure-20261231-guard">
+/* ═══ THE FEED ARRIVES CLOSED (Shawn's charge, 2026-12-31) ═══
+   The standing-poster unit below auto-clicked Post on every arrival
+   and stood the composer open in the feed, draft pill and all. That
+   standing is cured here, by the unit's own off-switch: its first
+   line returns when window.__hubPosterStanding is already set. The
+   composer now opens on the citizen's own tap — the + · Post road,
+   with the cure unit's remembered-tap replay covering the boot. */
+window.__hubPosterStanding = 1;
+</script>
 <script id="hub-poster-standing-20261225">
 /* ═══ THE POSTER STANDS (2026-12-25) — Shawn's word, 20:51 MST:
    "It's not there because you need to create it you need to make it
@@ -50432,6 +50537,18 @@ function compute(alias, attempt){
     if (!rs[0] || !rs[1] || !rs[2] || !rs[6] || rs[8] == null || rs[9] == null || rs[10] == null){
       /* a score-bearing seat failed — stand down, nothing fabricated */
       window.__hubPointsSpineReport = { alias: alias, error: 'score-bearing seat down', seatsDown: seatsDown, at: new Date().toISOString(), source: 'NAYA_POINTS-spine' };
+      /* THE LAST LANDED TOTAL (2027-01-01): a failed read seats no NEW
+         number — the honesty fork stands — but the pill no longer sits
+         blank while a true, store-landed total for THIS citizen stands
+         in the family's own cache (the seat-time painter's pattern,
+         alias-checked the same way). The standing 30 s re-read replaces
+         it the moment the seats recover. */
+      try { var _sdStored = (localStorage.getItem('nayanet_smart_alias') || '').trim().toLowerCase();
+        var _sdCache = JSON.parse(localStorage.getItem('naya.points.total.v1') || 'null');
+        if (_sdCache && typeof _sdCache.total === 'number' && isFinite(_sdCache.total) && (!_sdStored || _sdStored === alias)) {
+          var _sdEl = document.getElementById('pointscount');
+          if (_sdEl && !(_sdEl.textContent || '').replace(/[^0-9]/g, '')) _sdEl.textContent = _sdCache.total.toLocaleString('en-US');
+        } } catch (e) {}
       doneFor = alias;
       return;
     }
@@ -50545,6 +50662,311 @@ setInterval(function(){
   if (el) el.textContent = want; /* the standing tiler tiles it */
 }, 2000);
 })();
+</script>
+<style id="hub-posting-cure-20261231-css">
+/* ═══ HUB POSTING CURE — 2026-12-31 · the facade + the audio seat ═══
+   Real objects per the laws: board black inside, the white object in
+   the middle, the light outside in the film's own colour, one light
+   top-left, alive on hover, depress on touch. Text white 25/19/17. */
+.hcb-ytfacade{position:relative;display:block;width:100%;aspect-ratio:16/9;border:1.5px solid rgba(78,152,218,.85);border-radius:18px;background:#050607;overflow:hidden;cursor:pointer;padding:0;box-shadow:0 10px 24px rgba(0,0,0,.72),0 2px 6px rgba(0,0,0,.6),0 0 18px rgba(78,152,218,.28);transition:transform .3s ease,box-shadow .3s ease}
+.ib-video.tall .hcb-ytfacade{aspect-ratio:9/16}
+.hcb-ytfacade:hover{transform:translateY(-2px);box-shadow:0 16px 32px rgba(0,0,0,.78),0 3px 8px rgba(0,0,0,.6),0 0 26px rgba(78,152,218,.5)}
+.hcb-ytfacade:active{transform:scale(.97)}
+.hcb-ytfacade img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.hcb-ytfacade::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.14),rgba(0,0,0,0) 42%,rgba(0,0,0,.55));pointer-events:none}
+.hcb-ytplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-58%);width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 38% 30%,#2b2c31,#101114 58%,#050607);border:1.5px solid rgba(255,255,255,.85);box-shadow:0 8px 18px rgba(0,0,0,.8),0 0 22px rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;color:#fff;font-size:25px;line-height:1;text-indent:3px;z-index:2}
+.hcb-yttitle{position:absolute;left:16px;right:16px;bottom:12px;z-index:2;color:#fff;font-family:"Marcellus",Georgia,serif;font-size:19px;line-height:1.25;text-align:left;text-shadow:0 2px 0 rgba(0,0,0,.9),0 0 12px rgba(0,0,0,.8);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ib-video iframe{width:100%;height:100%;border:0;display:block}
+.hcb-audioseat audio{width:100%;display:block}
+
+</style>
+<script id="hub-posting-cure-20261231-js">
+/* ═══ HUB POSTING CURE — 2026-12-31 (the Hub posting system, end to end)
+   A self-contained unit in the family's tail-unit form. It seats in the
+   Hub today and in Mail unchanged: Mail's page carries the same composer
+   machinery (hub-composer-block-v1), and everything here speaks only to
+   the shared composer's DOM, never to Hub-only furniture.
+   JOBS:
+   1 · THE CITIZEN'S TAP IS NEVER LOST — a tap on + · Post that lands
+       before the boot sequencer has run the doors unit is remembered
+       here and replayed the moment the doors stand, so the composer
+       opens on the citizen's own tap at any boot stage. (Before this
+       unit the early tap only navigated — the dead Post.)
+   2 · ESCAPE CLOSES — Escape closes the pop first, then the composer,
+       through the composer's own close roads; the draft guard's
+       save/discard contract is untouched.
+   3 · THE FACADE PLAYS — a tap on a video facade (built by the board
+       renderer's cure span) swaps in the real player, in place,
+       autoplay on; YouTube facades earn their true title from
+       YouTube's own oEmbed read. */
+(function(){
+  'use strict';
+  if (window.__hubPostingCure) return; window.__hubPostingCure = 1;
+
+  /* — 1 · the remembered tap — */
+  /* CONTINUATION (2026-12-31): the memory may already be written by
+     the head early-tap script (span S0) — a tap that landed before
+     this tail unit was even parsed. Take it up as our own. */
+  var postWanted = !!window.__hcbEarlyPost;
+  document.addEventListener('click', function(ev){
+    var t = ev.target && ev.target.closest ? ev.target.closest('#hubPlusCreate [data-hub-plus="post"]') : null;
+    if (!t) return;
+    if (document.querySelector('[data-hcb-publish]')) return; /* the doors road is live — it serves the tap itself */
+    postWanted = true;
+  }, true);
+  var tries = 0;
+  var iv = setInterval(function(){
+    tries++;
+    if (tries > 400) { clearInterval(iv); return; }
+    if (document.getElementById('hubComposerInFeed')) { clearInterval(iv); return; }
+    if (!postWanted) return;
+    var rep = window.__bootSeqReport;
+    if (!(rep && rep.done)) return;                 /* doors stand only when the sequence completes */
+    postWanted = false;
+    var item = document.querySelector('#hubPlusCreate [data-hub-plus="post"]');
+    if (item) { try { item.click(); } catch (e) {} }
+    clearInterval(iv);
+  }, 500);
+
+  /* — 2 · Escape — */
+  document.addEventListener('keydown', function(ev){
+    if (ev.key !== 'Escape' && ev.keyCode !== 27) return;
+    var cancel = document.querySelector('.hcb-pop [data-hcb="pop-cancel"]');
+    if (cancel) { cancel.click(); return; }
+    var inFeed = document.getElementById('hubComposerInFeed');
+    if (inFeed) {
+      var c = document.getElementById('hubComposerCancel');
+      if (c) { c.click(); return; }
+    }
+    if (document.querySelector('[data-hcb-publish]') && window.uhCloseRoom) {
+      try { window.uhCloseRoom(); } catch (e) {}
+    }
+  }, true);
+
+  /* — 3 · the facade — */
+  function ytId(embed){
+    var m = String(embed || '').match(/youtube(?:-nocookie)?\.com\/embed\/([\w-]{6,})/);
+    return m ? m[1] : null;
+  }
+  function fillTitle(f){
+    var id = ytId(f.getAttribute('data-embed'));
+    if (!id) return;
+    fetch('https://www.youtube.com/oembed?url=' + encodeURIComponent('https://www.youtube.com/watch?v=' + id) + '&format=json')
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(j){
+        if (!j || !j.title) return;
+        var t = f.querySelector('.hcb-yttitle');
+        if (t) t.textContent = j.title;
+        f.setAttribute('aria-label', 'Play video — ' + j.title);
+      })
+      .catch(function(){});
+  }
+  if (window.MutationObserver) {
+    var mo = new MutationObserver(function(muts){
+      muts.forEach(function(mu){
+        mu.addedNodes && mu.addedNodes.forEach(function(n){
+          if (n.nodeType !== 1) return;
+          if (n.classList && n.classList.contains('hcb-ytfacade')) fillTitle(n);
+          if (n.querySelectorAll) n.querySelectorAll('.hcb-ytfacade').forEach(fillTitle);
+        });
+      });
+    });
+    mo.observe(document.documentElement, { childList: true, subtree: true });
+  }
+  document.querySelectorAll('.hcb-ytfacade').forEach(fillTitle);
+  document.addEventListener('click', function(ev){
+    var f = ev.target && ev.target.closest ? ev.target.closest('.hcb-ytfacade') : null;
+    if (!f) return;
+    var src = f.getAttribute('data-embed');
+    if (!src) return;
+    var seat = f.parentNode;
+    if (!seat) return;
+    var fr = document.createElement('iframe');
+    fr.src = src + (src.indexOf('?') >= 0 ? '&autoplay=1' : '?autoplay=1');
+    fr.title = 'Video';
+    fr.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+    fr.allowFullscreen = true;
+    fr.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+    seat.innerHTML = '';
+    seat.appendChild(fr);
+  }, true);
+})();
+
+</script>
+<style id="hub-cure-20270101-css">
+/* ═══ HUB CURE 2027-01-01 — tail style ═══
+   C5b: the bottom bar's labels can never clip — CONNECT stands whole at
+   every width (the bar group once measured 510px on a 390px viewport
+   and the label was cut). C4: the name menu, in the family's own dress
+   (the tab-menu pattern: dark glass, one rim of light, 17px words). */
+#naya-notif-bar .notif-lbl{white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important;max-width:none!important}
+.hub-cure-namemenu{position:fixed;z-index:1400;min-width:230px;padding:8px;border-radius:16px;
+  background:linear-gradient(135deg,#12121c,#0a0a12);color:#fff;
+  border:1px solid rgba(255,255,255,.18);
+  box-shadow:0 18px 44px rgba(0,0,0,.65),0 0 18px -4px #8e24aa,inset 0 1px 0 rgba(255,255,255,.22)}
+.hub-cure-namemenu [role="menuitem"]{display:flex;align-items:center;gap:10px;width:100%;text-align:left;
+  background:none;border:0;border-radius:11px;padding:12px 14px;font-size:17px;font-weight:600;color:#fff;cursor:pointer}
+.hub-cure-namemenu [role="menuitem"]:hover,.hub-cure-namemenu [role="menuitem"]:focus-visible{
+  background:rgba(142,36,170,.16);box-shadow:inset 0 0 0 1px rgba(142,36,170,.65);outline:none}
+.hub-cure-namemenu .hcm-sep{height:1px;margin:5px 8px;background:rgba(255,255,255,.14)}
+#pname{cursor:pointer}
+
+</style>
+<script id="hub-cure-20270101-js">
+/* ═══ HUB CURE 2027-01-01 — tail unit ═══
+   Two jobs, both harvested from the family's own patterns:
+   (C4) THE NAME MENU — the cover name (#pname) carried only an inline
+        edit; every other surface gives the citizen an account menu.
+        The roads are the standing ones: Your account rides the page's
+        own Settings control; Edit name rides the standing inline edit
+        (a bypassed re-click, so the original handler runs untouched);
+        Log out calls window.NayaLogout (naya-logout-road-v1, the road
+        that "stands for every surface in this document").
+   (C5a) THE BAR'S SPACE — the fixed bottom bar is 98px at desktop and
+        taller when it wraps at narrow widths, while the body's bottom
+        padding stood fixed at 124px. The padding now tracks the bar's
+        measured height at every width, so the bar can never cover the
+        tail of the cover or the feed. */
+(function(){
+  'use strict';
+  if (window.__hubCure20270101) return;
+  window.__hubCure20270101 = 1;
+
+  /* ── C5a · the bar's space ─────────────────────────────────────── */
+  function barSpace(){
+    var bar = document.getElementById('naya-notif-bar');
+    var body = document.body;
+    if (!bar || !body || !body.classList.contains('has-notif')) return;
+    if (body.classList.contains('os-bottom-hidden')) {
+      body.style.removeProperty('padding-bottom');
+      document.documentElement.style.removeProperty('scroll-padding-bottom');
+      return;
+    }
+    var h = Math.ceil(bar.getBoundingClientRect().height) || 98;
+    var pad = (h + 44) + 'px';
+    /* the page's own sheets carry the 124px rule with !important in
+       places — the tracked padding must win the same way */
+    if (body.style.getPropertyValue('padding-bottom') !== pad)
+      body.style.setProperty('padding-bottom', pad, 'important');
+    document.documentElement.style.setProperty('scroll-padding-bottom', pad, 'important');
+  }
+  var bsT = 0;
+  function barSpaceSoon(){ if (bsT) return; bsT = setTimeout(function(){ bsT = 0; barSpace(); }, 120); }
+  window.addEventListener('resize', barSpaceSoon);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', barSpaceSoon);
+  var bsN = 0, bsIv = setInterval(function(){ barSpace(); if (++bsN > 40) clearInterval(bsIv); }, 500);
+  try {
+    new MutationObserver(barSpaceSoon).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  } catch (e) {}
+
+  /* ── C4 · the name menu ────────────────────────────────────────── */
+  var menu = null;
+  function closeMenu(){
+    if (menu) { menu.remove(); menu = null; }
+    var pn = document.getElementById('pname');
+    if (pn) pn.setAttribute('aria-expanded', 'false');
+  }
+  function findSettingsControl(){
+    var sels = ['[data-nav="settings"]', 'a[href="#/hub/settings"]', 'a[href*="/settings"]'];
+    for (var i = 0; i < sels.length; i++) {
+      var el = document.querySelector(sels[i]);
+      if (el) return el;
+    }
+    var all = document.querySelectorAll('button, a, [role="button"]');
+    for (var j = 0; j < all.length; j++) {
+      var n = all[j];
+      if (menu && menu.contains(n)) continue;
+      var t = (n.textContent || '').trim();
+      var al = n.getAttribute && (n.getAttribute('aria-label') || '');
+      if (t === 'Settings' || /settings/i.test(al)) {
+        var r = n.getBoundingClientRect();
+        if (r.width > 0 && r.height > 0) return n;
+      }
+    }
+    return null;
+  }
+  function openAccount(){
+    var ctl = findSettingsControl();
+    if (ctl) { ctl.click(); return; }
+    /* the Settings control may live behind the left drawer */
+    if (window.NayaChassis && window.NayaChassis.openDrawer) {
+      window.NayaChassis.openDrawer();
+      setTimeout(function(){ var c2 = findSettingsControl(); if (c2) c2.click(); }, 500);
+    }
+  }
+  function item(label, fn){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('role', 'menuitem');
+    b.textContent = label;
+    b.addEventListener('click', function(){ closeMenu(); fn(); });
+    return b;
+  }
+  function openMenu(anchor){
+    closeMenu();
+    menu = document.createElement('div');
+    menu.className = 'hub-cure-namemenu';
+    menu.setAttribute('role', 'menu');
+    menu.setAttribute('aria-label', 'Your account');
+    menu.appendChild(item('Your account', openAccount));
+    menu.appendChild(item('Edit name', function(){
+      window.__hubCureNameBypass = 1;
+      var pn = document.getElementById('pname');
+      if (pn) pn.click();
+    }));
+    var sep = document.createElement('div');
+    sep.className = 'hcm-sep';
+    menu.appendChild(sep);
+    menu.appendChild(item('Log out', function(){
+      if (window.NayaLogout) window.NayaLogout();
+    }));
+    document.body.appendChild(menu);
+    var r = anchor.getBoundingClientRect();
+    var mw = menu.offsetWidth || 230, mh = menu.offsetHeight || 190;
+    var x = Math.min(window.innerWidth - mw - 10, Math.max(10, r.left));
+    var y = r.bottom + 8;
+    if (y + mh > window.innerHeight - 110) y = Math.max(10, r.top - mh - 8);
+    menu.style.left = x + 'px';
+    menu.style.top = y + 'px';
+    anchor.setAttribute('aria-expanded', 'true');
+    var first = menu.querySelector('[role="menuitem"]');
+    if (first) first.focus();
+  }
+  function bindName(){
+    var pn = document.getElementById('pname');
+    if (!pn || pn.__hubCureNameBound) return !!pn;
+    pn.__hubCureNameBound = 1;
+    pn.setAttribute('aria-haspopup', 'menu');
+    pn.setAttribute('aria-expanded', 'false');
+    pn.setAttribute('title', 'Your account — tap for your menu');
+    pn.addEventListener('click', function(ev){
+      if (window.__hubCureNameBypass) { window.__hubCureNameBypass = 0; return; }
+      ev.preventDefault();
+      ev.stopPropagation();
+      if (ev.stopImmediatePropagation) ev.stopImmediatePropagation();
+      if (menu) closeMenu(); else openMenu(pn);
+    }, true);
+    return true;
+  }
+  document.addEventListener('click', function(ev){
+    if (!menu) return;
+    if (menu.contains(ev.target)) return;
+    var pn = document.getElementById('pname');
+    if (pn && pn.contains(ev.target)) return;
+    closeMenu();
+  }, true);
+  document.addEventListener('keydown', function(ev){
+    if (ev.key === 'Escape' || ev.keyCode === 27) closeMenu();
+  }, true);
+  window.addEventListener('scroll', function(){ if (menu) closeMenu(); }, { passive: true });
+  if (!bindName()) {
+    var nN = 0, nIv = setInterval(function(){ if (bindName() || ++nN > 60) clearInterval(nIv); }, 500);
+    try {
+      new MutationObserver(function(){ bindName(); }).observe(document.body, { childList: true, subtree: true });
+    } catch (e) {}
+  }
+})();
+
 </script>
 </body>
 </html>
