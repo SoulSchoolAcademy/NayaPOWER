@@ -9,6 +9,16 @@
 // newest 2026-10-06 while 84 flat reports through 2026-12-02 sat unread
 // (measured 2026-12-30). No invented data, ever: when neither source
 // answers, the API says so and the page shows an honest empty state.
+//
+// GitHub API budget (measured 2026-12-31): the mirror read is
+// unauthenticated, so it shares the 60-requests/hour/IP limit with
+// every other tenant of Cloudflare's egress IPs. Walking the nested
+// layout directory-by-directory cost ~15 list calls per request and
+// the door intermittently served {"reports":[],"error":"github list
+// 403"} — empty even though the reports exist. So the whole mirror
+// read is two API calls (top listing + one recursive tree per year
+// dir) with an hour of edge cache: reports land daily, an hour of
+// listing lag is honest, an empty door is not.
 
 const REPO = "SoulSchoolAcademy/NayaPOWER";
 const DAILY_DIR = "BRAIN/05-MEMORY/INTELLIGENCE-REPORTS/DAILY";
@@ -41,15 +51,25 @@ async function ghList(path) {
   const res = await fetch(
     "https://api.github.com/repos/" + REPO + "/contents/" + path + "?ref=main",
     { headers: { "User-Agent": "naya-dailyreports", Accept: "application/vnd.github+json" },
-      cf: { cacheTtl: 300, cacheEverything: true } });
+      cf: { cacheTtl: 3600, cacheEverything: true } });
   if (!res.ok) throw new Error("github list " + res.status);
+  return res.json();
+}
+
+// One recursive tree call replaces the month/day directory walk.
+async function ghTree(sha) {
+  const res = await fetch(
+    "https://api.github.com/repos/" + REPO + "/git/trees/" + sha + "?recursive=1",
+    { headers: { "User-Agent": "naya-dailyreports", Accept: "application/vnd.github+json" },
+      cf: { cacheTtl: 3600, cacheEverything: true } });
+  if (!res.ok) throw new Error("github tree " + res.status);
   return res.json();
 }
 
 async function ghRaw(path) {
   const res = await fetch(
     "https://raw.githubusercontent.com/" + REPO + "/main/" + path,
-    { cf: { cacheTtl: 300, cacheEverything: true } });
+    { cf: { cacheTtl: 1800, cacheEverything: true } });
   if (!res.ok) throw new Error("github raw " + res.status);
   return res.text();
 }
@@ -72,26 +92,23 @@ async function fromRepoMirror() {
     if (!m) continue;
     candidates.push({ report_date: m[1], report_id: e.name.replace(/\.md$/, ""), path: e.path });
   }
-  // Nested layout: DAILY/<yyyy>/<mm>/<dd>/*.md — date is the directory path.
-  const years = top.filter((e) => e.type === "dir")
-    .map((e) => e.name).sort().reverse();
-  for (const y of years.slice(0, 1)) {
-    const months = (await ghList(DAILY_DIR + "/" + y)).filter((e) => e.type === "dir")
-      .map((e) => e.name).sort().reverse();
-    for (const m of months.slice(0, 3)) {
-      const days = (await ghList(DAILY_DIR + "/" + y + "/" + m)).filter((e) => e.type === "dir")
-        .map((e) => e.name).sort().reverse();
-      for (const d of days) {
-        const files = (await ghList(DAILY_DIR + "/" + y + "/" + m + "/" + d))
-          .filter((e) => e.type === "file" && e.name.endsWith(".md"));
-        for (const f of files) {
-          candidates.push({
-            report_date: y + "-" + m + "-" + d,
-            report_id: f.name.replace(/\.md$/, ""),
-            path: f.path,
-          });
-        }
-      }
+  // Nested layout: DAILY/<yyyy>/<mm>/<dd>/*.md — date is the directory
+  // path. One recursive tree call per year dir (the top listing carries
+  // each dir's tree sha); paths come back relative to the year dir.
+  // A truncated tree still yields its returned entries — the nested
+  // reports are the oldest, so truncation can only thin the tail,
+  // never hide a newest report behind an error.
+  for (const dir of top.filter((e) => e.type === "dir" && /^\d{4}$/.test(e.name))) {
+    const tree = await ghTree(dir.sha);
+    for (const e of tree.tree || []) {
+      if (e.type !== "blob") continue;
+      const m = e.path.match(/^(\d{2})\/(\d{2})\/([^/]+)\.md$/);
+      if (!m) continue;
+      candidates.push({
+        report_date: dir.name + "-" + m[1] + "-" + m[2],
+        report_id: m[3],
+        path: DAILY_DIR + "/" + dir.name + "/" + e.path,
+      });
     }
   }
   // Newest first; same day, the intelligence report before its companions.
