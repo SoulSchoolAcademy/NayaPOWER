@@ -271,6 +271,127 @@ def record_outcome(application_receipt, measured_effect, observed_at=None,
                            "persist_errors": [] if ok else [err]}
 
 
+LEDGER_KINDS = ("retrieval", "application", "outcome")
+
+
+def load_ledger(ledger_dir=None) -> dict:
+    """Read the persisted receipt ledger back: {kind: [records]} + errors.
+
+    Blank lines are skipped; unparseable lines are counted, never silently
+    dropped -- a corrupt line is evidence about the ledger's health.
+    Missing kind files read as empty (the pre-2026-12-22 live state:
+    retrieval.jsonl only, so no application/outcome could ever be found).
+    """
+    base = Path(ledger_dir) if ledger_dir else default_ledger_dir()
+    out = {kind: [] for kind in LEDGER_KINDS}
+    errors = []
+    for kind in LEDGER_KINDS:
+        path = base / ("%s.jsonl" % kind)
+        if not path.exists():
+            continue
+        for lineno, line in enumerate(
+                path.read_text(encoding="utf-8").splitlines(), 1):
+            if not line.strip():
+                continue
+            try:
+                out[kind].append(json.loads(line))
+            except ValueError as exc:
+                errors.append("%s:%d: %s" % (path.name, lineno, exc))
+    out["parse_errors"] = errors
+    return out
+
+
+def find_receipt(kind, receipt_id, ledger_dir=None):
+    """Latest persisted receipt of `kind` with this id, or None."""
+    if kind not in LEDGER_KINDS:
+        raise ValueError("unknown ledger kind: %r" % (kind,))
+    found = None
+    for record in load_ledger(ledger_dir)[kind]:
+        if record.get("receipt_id") == receipt_id:
+            found = record
+    return found
+
+
+def record_application_by_id(retrieval_receipt_id, task_ref, applier,
+                             applied_at=None, applicability=None,
+                             ledger_dir=None):
+    """E2 from the shell: close retrieval -> application by receipt id.
+
+    The live read path (smart_note_v2.retrieve) discards the retrieval
+    receipt dict, so record_application() was uncallable after the fact
+    and the live ledger held retrieval receipts only. This looks the
+    persisted receipt up by id; an unknown id is fail-closed.
+    """
+    retrieval = find_receipt("retrieval", retrieval_receipt_id, ledger_dir)
+    if retrieval is None:
+        raise ValueError("no persisted retrieval receipt %r in %s"
+                         % (retrieval_receipt_id,
+                            ledger_dir or default_ledger_dir()))
+    return record_application(retrieval, task_ref=task_ref, applier=applier,
+                              applied_at=applied_at,
+                              applicability=applicability,
+                              ledger_dir=ledger_dir)
+
+
+def record_outcome_by_id(application_receipt_id, measured_effect,
+                         observed_at=None, verifier=None, verified_at=None,
+                         outcome_ref=None, ledger_dir=None):
+    """E3 witness from the shell: outcome by application receipt id."""
+    application = find_receipt("application", application_receipt_id,
+                               ledger_dir)
+    if application is None:
+        raise ValueError("no persisted application receipt %r in %s"
+                         % (application_receipt_id,
+                            ledger_dir or default_ledger_dir()))
+    return record_outcome(application, measured_effect=measured_effect,
+                          observed_at=observed_at, verifier=verifier,
+                          verified_at=verified_at, outcome_ref=outcome_ref,
+                          ledger_dir=ledger_dir)
+
+
+def chain_status(ledger_dir=None) -> dict:
+    """Where the live D chain actually stops, counted from the ledger.
+
+    Retrieval-only lessons have no E2 evidence; applications without an
+    outcome and outcomes without a verifier distinct from the applier
+    have no E3 evidence. unknown-seat retrievals can never prove
+    verifier distinctness, so their share is reported, not hidden.
+    """
+    ledger = load_ledger(ledger_dir)
+    retrieval, application, outcome = (ledger[k] for k in LEDGER_KINDS)
+    applied_lessons = {r.get("lesson_id") for r in application}
+    outcome_app_ids = {r.get("application_receipt_id") for r in outcome}
+    applier_by_app = {r.get("receipt_id"): r.get("applier")
+                      for r in application}
+    independently_verified = 0
+    self_attested = 0
+    for record in outcome:
+        iv = record.get("independent_verification") or {}
+        verifier = iv.get("verifier")
+        if verifier and verifier != applier_by_app.get(
+                record.get("application_receipt_id")):
+            independently_verified += 1
+        elif verifier:
+            self_attested += 1
+    return {
+        "retrieval_receipts": len(retrieval),
+        "application_receipts": len(application),
+        "outcome_records": len(outcome),
+        "unique_lessons_retrieved": len({r.get("lesson_id")
+                                         for r in retrieval}),
+        "unknown_seat_retrievals": sum(
+            1 for r in retrieval if r.get("retriever") == "unknown-seat"),
+        "lessons_retrieval_only": len(
+            {r.get("lesson_id") for r in retrieval} - applied_lessons),
+        "applications_without_outcome": sum(
+            1 for r in application
+            if r.get("receipt_id") not in outcome_app_ids),
+        "outcomes_independently_verified": independently_verified,
+        "outcomes_self_attested": self_attested,
+        "parse_errors": ledger["parse_errors"],
+    }
+
+
 def self_test() -> bool:
     """Machine-falsifiable end-to-end: retrieve -> apply -> outcome -> ladder.
 
@@ -350,9 +471,55 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--self-test", action="store_true",
                     help="run the machine-falsifiable end-to-end check")
+    ap.add_argument("--ledger-dir", default=None,
+                    help="receipt ledger directory (default ~/.naya/"
+                         "learning-receipts or $NAYA_RECEIPT_LEDGER_DIR)")
+    sub = ap.add_subparsers(dest="command")
+    sub.add_parser("status", help="count where the live D chain stops")
+    p_apply = sub.add_parser(
+        "apply", help="E2: record application of a persisted retrieval")
+    p_apply.add_argument("--retrieval-id", required=True)
+    p_apply.add_argument("--task-ref", required=True)
+    p_apply.add_argument("--applier", required=True)
+    p_apply.add_argument("--rationale", default=None)
+    p_outcome = sub.add_parser(
+        "outcome", help="E3: record measured outcome of an application")
+    p_outcome.add_argument("--application-id", required=True)
+    p_outcome.add_argument("--measured-effect", required=True)
+    p_outcome.add_argument("--verifier", default=None,
+                           help="independent verifier (must differ from "
+                                "the applier to earn E3)")
+    p_outcome.add_argument("--outcome-ref", default=None)
     args = ap.parse_args(argv)
+    ledger_dir = Path(args.ledger_dir) if args.ledger_dir else None
+    if args.command == "status":
+        print(json.dumps(chain_status(ledger_dir), indent=2,
+                         sort_keys=True))
+        return 0
+    if args.command in ("apply", "outcome"):
+        try:
+            if args.command == "apply":
+                receipt, report = record_application_by_id(
+                    args.retrieval_id, task_ref=args.task_ref,
+                    applier=args.applier,
+                    applicability=({"relevance_rationale": args.rationale}
+                                   if args.rationale else None),
+                    ledger_dir=ledger_dir)
+            else:
+                receipt, _linked, report = record_outcome_by_id(
+                    args.application_id,
+                    measured_effect=args.measured_effect,
+                    verifier=args.verifier, outcome_ref=args.outcome_ref,
+                    ledger_dir=ledger_dir)
+        except ValueError as exc:
+            print("REFUSED: %s" % exc)
+            return 1
+        print(json.dumps({"receipt": receipt, "persist": report},
+                         indent=2, sort_keys=True))
+        return 0 if report["persisted"] else 1
     if not args.self_test:
-        ap.error("--self-test is the only mode")
+        ap.error("--self-test or a subcommand (status|apply|outcome) "
+                 "is required")
         return 2
     try:
         ok = self_test()

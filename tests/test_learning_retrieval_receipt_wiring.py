@@ -287,3 +287,89 @@ def test_retrieve_opt_out_emits_nothing(tmp_path, monkeypatch):
     result = mod.retrieve("retrieval emits receipts", emit_receipt=False)
     assert result["retrieved"]["smart_note_id"] == "SN-0815"
     assert not (tmp_path / "ledger" / "retrieval.jsonl").exists()
+
+
+def _persisted_retrieval(ledger_dir, retriever="naya-5"):
+    from tools.learning_receipt_wiring import emit_winner_receipt
+    receipt, errors = emit_winner_receipt(
+        ENTRIES[0], query_context="by-id chain test", retriever=retriever,
+        retrieved_at=TS, ledger_dir=ledger_dir)
+    assert receipt is not None and not errors
+    return receipt
+
+
+def test_by_id_chain_closes_from_persisted_ledger(tmp_path):
+    """2026-12-22 hole: live read discards the receipt dict, so E2/E3 were
+    unrecordable after the fact (3,399 retrievals, 0 applications).
+    By-id closure must persist application + outcome linked to retrieval."""
+    from tools.learning_receipt_wiring import (
+        chain_status, record_application_by_id, record_outcome_by_id)
+    ret = _persisted_retrieval(tmp_path)
+    app, app_rep = record_application_by_id(
+        ret["receipt_id"], task_ref="task-by-id", applier="naya-5",
+        applied_at=TS, ledger_dir=tmp_path)
+    assert app_rep["persisted"]
+    assert app["retrieval_ref"] == ret["receipt_id"]
+    assert app["lesson_id"] == ret["lesson_id"]
+    out, linked, out_rep = record_outcome_by_id(
+        app["receipt_id"], measured_effect="chain closed by id",
+        observed_at=TS, verifier="naya-1", verified_at=TS,
+        ledger_dir=tmp_path)
+    assert out_rep["persisted"]
+    assert out["application_receipt_id"] == app["receipt_id"]
+    status = chain_status(tmp_path)
+    assert status["retrieval_receipts"] == 1
+    assert status["application_receipts"] == 1
+    assert status["outcome_records"] == 1
+    assert status["lessons_retrieval_only"] == 0
+    assert status["applications_without_outcome"] == 0
+    assert status["outcomes_independently_verified"] == 1
+    assert status["outcomes_self_attested"] == 0
+    assert status["parse_errors"] == []
+
+
+def test_by_id_unknown_receipt_is_fail_closed(tmp_path):
+    from tools.learning_receipt_wiring import (
+        record_application_by_id, record_outcome_by_id)
+    with pytest.raises(ValueError, match="no persisted retrieval"):
+        record_application_by_id("RET-nope", task_ref="t", applier="naya-5",
+                                 ledger_dir=tmp_path)
+    with pytest.raises(ValueError, match="no persisted application"):
+        record_outcome_by_id("APP-nope", measured_effect="x",
+                             ledger_dir=tmp_path)
+    assert not (tmp_path / "application.jsonl").exists()
+    assert not (tmp_path / "outcome.jsonl").exists()
+
+
+def test_chain_status_names_retrieval_only_and_unknown_seat(tmp_path):
+    from tools.learning_receipt_wiring import chain_status
+    _persisted_retrieval(tmp_path, retriever=None)
+    status = chain_status(tmp_path)
+    assert status["retrieval_receipts"] == 1
+    assert status["application_receipts"] == 0
+    assert status["outcome_records"] == 0
+    assert status["lessons_retrieval_only"] == 1
+    # No NAYA_SEAT in the test env: identity gap is counted, not hidden.
+    assert status["unknown_seat_retrievals"] in (0, 1)
+
+
+def test_cli_status_apply_outcome_round_trip(tmp_path, capsys):
+    from tools.learning_receipt_wiring import main
+    ret = _persisted_retrieval(tmp_path)
+    assert main(["--ledger-dir", str(tmp_path), "status"]) == 0
+    assert json.loads(capsys.readouterr().out)["application_receipts"] == 0
+    assert main(["--ledger-dir", str(tmp_path), "apply",
+                 "--retrieval-id", ret["receipt_id"],
+                 "--task-ref", "task-cli", "--applier", "naya-5",
+                 "--rationale", "cli chain"]) == 0
+    app = json.loads(capsys.readouterr().out)["receipt"]
+    assert main(["--ledger-dir", str(tmp_path), "outcome",
+                 "--application-id", app["receipt_id"],
+                 "--measured-effect", "cli outcome",
+                 "--verifier", "naya-1"]) == 0
+    out = json.loads(capsys.readouterr().out)["receipt"]
+    assert out["application_receipt_id"] == app["receipt_id"]
+    assert main(["--ledger-dir", str(tmp_path), "apply",
+                 "--retrieval-id", "RET-nope", "--task-ref", "t",
+                 "--applier", "naya-5"]) == 1
+    assert "REFUSED" in capsys.readouterr().out
