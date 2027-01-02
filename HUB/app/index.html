@@ -19276,7 +19276,7 @@ window.NayaRooms=window.NayaRooms||{};window.NayaRooms.settings=SettingsRoom;
       this._speaking = false;
       this._currentUtterance = null;
       // Reset all buttons + orbs
-      document.querySelectorAll('.naya-voice-btn.playing').forEach(btn => {
+      document.querySelectorAll('.naya-voice-btn.playing, .action[data-kind="naya-voice"].playing').forEach(btn => {
         this._updateButtonStates(btn, false);
       });
       document.querySelectorAll('.ib-card-orb.playing, .ib-card-orb.reading').forEach(o => o.classList.remove('playing', 'reading'));
@@ -19295,6 +19295,10 @@ window.NayaRooms=window.NayaRooms||{};window.NayaRooms.settings=SettingsRoom;
      */
     _updateButtonStates(button, playing) {
       if (!button) return;
+      /* The voice button is a toggle: pressed-state tracks playing on
+         every path through this seat (play / stop / end / not-ready),
+         for the native NAYA VOICE action and the injected button alike. */
+      button.setAttribute('aria-pressed', playing ? 'true' : 'false');
       if (playing) {
         button.classList.add('playing');
         button.setAttribute('aria-label', 'Stop Naya voice');
@@ -19314,6 +19318,7 @@ window.NayaRooms=window.NayaRooms||{};window.NayaRooms.settings=SettingsRoom;
     createButton(text, blockId) {
       const btn = document.createElement('button');
       btn.className = 'naya-voice-btn';
+      btn.setAttribute('aria-pressed', 'false');
       btn.setAttribute('aria-label', 'Play in Naya\'s voice');
       btn.setAttribute('title', 'Hear Naya read this');
       btn.innerHTML = '<span class="nv-icon">▶</span><span class="nv-label">Naya</span>';
