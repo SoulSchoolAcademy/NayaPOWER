@@ -22,6 +22,15 @@ not_found_handling = "single-page-application"
 pattern = "wisdomtoday.nayanet.app"
 custom_domain = true
 
+# Service binding to the Hub worker (HUB/wrangler.toml: name = "hub",
+# owns nayanet.app/feed-live.json). The feed fallback must read through
+# this binding: a plain fetch() to nayanet.app from this worker is a
+# same-zone subrequest that bypasses the Hub worker and hits the
+# origin, which answers 522 (live /api/today, 2026-12-29/30).
+[[services]]
+binding = "HUB"
+service = "hub"
+
 # Optional, set as worker secrets/vars at deploy time to read the living
 # staging shelf directly (public.wisdom_today_items, staged from
 # smart_note_events / naya_notes by the wisdom-today-sync migration).

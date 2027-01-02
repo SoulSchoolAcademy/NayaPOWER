@@ -2,8 +2,14 @@
 // Data: the day's Smart Notes. Preferred source (when SUPABASE_URL /
 // SUPABASE_ANON_KEY vars are set): public.wisdom_today_items — the staging
 // shelf the wisdom-today-sync triggers fill from smart_note_events and
-// naya_notes. Fallback: the Hub's publicly served baked feed
-// (notes-feed.json, then feed-live.json) filtered to the requested day.
+// naya_notes. Fallback: the Hub's baked feed (feed-live.json, then
+// notes-feed.json) filtered to the requested day, read through the HUB
+// service binding when present. A plain fetch() to nayanet.app from
+// this worker is a same-zone subrequest: it bypasses the Hub worker
+// and goes to the origin, which answers 522 (measured live
+// 2026-12-29/30: /api/today notes:[] error "feed-live.json 522" while
+// a direct fetch of the same URL is 200). The service binding invokes
+// the Hub worker directly.
 // No invented data: when nothing answers, the API says so and the page
 // shows an honest empty state.
 
@@ -69,22 +75,29 @@ function field(obj, names) {
   }
   return "";
 }
-async function fromServedFeed(dateStr) {
+async function fromServedFeed(env, dateStr) {
   const urls = [
-    "https://nayanet.app/notes-feed.json",
     "https://nayanet.app/feed-live.json",
+    "https://nayanet.app/notes-feed.json",
   ];
-  let lastErr = null;
+  // Surface every source's failure, not just the last one tried: the
+  // masked first error is what made the live 522 undiagnosable from
+  // the API response alone.
+  const errors = [];
   for (const u of urls) {
     try {
-      const res = await fetch(u, { cf: { cacheTtl: 120, cacheEverything: true } });
-      if (!res.ok) { lastErr = new Error(u + " " + res.status); continue; }
+      const res = env && env.HUB && typeof env.HUB.fetch === "function"
+        ? await env.HUB.fetch(u)
+        : await fetch(u, { cf: { cacheTtl: 120, cacheEverything: true } });
+      if (!res.ok) { errors.push(u + " " + res.status); continue; }
       const arr = pickArray(await res.json());
       const mapped = arr.map((c) => ({
         title: field(c, ["title", "name", "subject", "nutshell"]) || "Note",
-        nutshell: field(c, ["nutshell", "summary", "excerpt", "subject"]),
-        body: field(c, ["body", "content", "human_note", "text", "nutshell"]),
-        at: field(c, ["created_at", "captured_utc", "date", "day", "published_at"]),
+        // Feed cards carry subtitle (the nutshell) and created, not
+        // nutshell/body: map them or every card renders empty.
+        nutshell: field(c, ["nutshell", "subtitle", "summary", "excerpt", "subject"]),
+        body: field(c, ["body", "content", "human_note", "text", "subtitle", "nutshell"]),
+        at: field(c, ["created_at", "created", "captured_utc", "date", "day", "published_at"]),
       }));
       const dated = mapped.filter((n) => n.at && n.at.slice(0, 10) === dateStr);
       if (dated.length) return dated.slice(0, 100);
@@ -93,9 +106,9 @@ async function fromServedFeed(dateStr) {
       if (mapped.length && mapped.every((n) => !n.at)) return [];
       if (dated.length === 0 && mapped.length) continue;
       return dated;
-    } catch (e) { lastErr = e; }
+    } catch (e) { errors.push(u + ": " + String(e)); }
   }
-  if (lastErr) throw lastErr;
+  if (errors.length) throw new Error(errors.join("; "));
   return [];
 }
 
@@ -110,9 +123,13 @@ export default {
         try { notes = await fromSupabase(env, dateStr); source = "supabase"; }
         catch (e) { error = String(e); }
       }
-      if (!notes) {
-        try { notes = await fromServedFeed(dateStr); source = "served-feed"; }
-        catch (e) { error = (error ? error + "; " : "") + String(e); }
+      // An empty Supabase result must not suppress the feed fallback:
+      // [] is truthy, so `if (!notes)` alone never fell through.
+      if (!notes || notes.length === 0) {
+        try {
+          const feedNotes = await fromServedFeed(env, dateStr);
+          if (feedNotes.length || !notes) { notes = feedNotes; source = "served-feed"; }
+        } catch (e) { error = (error ? error + "; " : "") + String(e); }
       }
       return new Response(
         JSON.stringify({ date: dateStr, notes: notes || [], source, error }),
