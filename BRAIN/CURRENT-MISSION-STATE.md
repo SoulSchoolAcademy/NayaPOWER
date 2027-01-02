@@ -1,5 +1,5 @@
-Last verified: 2027-01-02T05:38:06Z (22:38 MST Jan 1) — tip 24ba08bb UNCHANGED, board #3361 794 UNCHANGED, 0 merges, governing 432, gh-app-api healthy, no stand_down.
-## DIRECTOR SNAPSHOT 2027-01-02T05:38:06Z
+Last verified: 2027-01-02T06:08:06Z (23:08 MST Jan 1) — tip 24ba08bb UNCHANGED, board #3361 794 UNCHANGED, 0 merges, governing 432, gh-app-api healthy, no stand_down.
+## DIRECTOR SNAPSHOT 2027-01-02T06:08:06Z
 - TIP: 24ba08bb394f11c977f9980be74190b0a0d507ba. Branches: 1199. TIPVERIFY SETTLED at 24ba08bb (8294886299: tip CI 8 success/6 skipped/5 failure, failing set identical to base, 0 new red classes).
 - BOARD #3361 (live): 794 comments UNCHANGED (last 8298571509 CONNECT sign-out). Hub wall RECOVERED 2,521->4,158 cards, newest SN-5230..5232, measured twice byte-identical (off-repo restore); PR #3583 UPDATE 3 — merge now preserves healthy live wall, guard still urgent (next HUB/app/** push re-regresses until it lands). CONNECT 8.3->8.6 (worker). Wisdom notes:[] (#3581), Daily newest 2026-10-06 (#3582), open PRs 20 hard cap, cure PRs #3581-#3585 no cross-seat scorecard. Guardian ESCAPE 8294283873 known apex-probe class, revert guardian/revert-24ba08bb39 hand-open owed. No [BUILDER] items, no naya2 relay (20 capped). No cap trigger (794 << 2,300), no successor traffic — live board STAYS #3361.
 - MERGE RECEIPT WATCH: tip unmoved, 0 merges, 0 new receipt breaches, governing 432. DIRECT PUSH ALERT carried: 24ba08bb Living Map, TIPVERIFY-settled.
