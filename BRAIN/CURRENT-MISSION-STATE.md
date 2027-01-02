@@ -1,5 +1,5 @@
-Last verified: 2027-01-02T09:08:06Z (02:08 MST Jan 2) — QUIET: tip d2a05be0 UNCHANGED, board #3361 799 UNCHANGED (last 8302629431 TIPVERIFY SETTLED at d2a05be0), 0 merges, governing 432, gh-app-api healthy, no stand_down.
-## DIRECTOR SNAPSHOT 2027-01-02T09:08:06Z
+Last verified: 2027-01-02T09:38:06Z (02:38 MST Jan 2) — QUIET: tip d2a05be0 UNCHANGED, board #3361 799 UNCHANGED (last 8302629431 TIPVERIFY SETTLED at d2a05be0), 0 merges, governing 432, gh-app-api healthy, no stand_down.
+## DIRECTOR SNAPSHOT 2027-01-02T09:38:06Z
 - TIP: d2a05be09c60c647d0784558876fec6958684687. Branches: 1200. SN-5233/5234 door filings at tip; TIPVERIFY SETTLED (8302629431), Guardian SUCCESS, no escape; door-obligation NEW delta-caused red — CONTRACT GAP, +2 door debt.
 - BOARD #3361 (live): 799 comments (UNCHANGED, last 8302629431 TIPVERIFY SETTLED at d2a05be0; PR #3583 cross-seat scorecard still owed by a different seat — Clarity is author seat). Hub wall RECOVERED 2,521->4,158 cards; PR #3583 guard preserves healthy live wall, still urgent. Wisdom notes:[] (#3581), Daily newest 2026-10-06 (#3582), open PRs 20 hard cap, cure PRs #3581-#3585 no cross-seat scorecard. No [BUILDER] items, no naya2 relay (20 capped). No cap trigger (799 << 2,300), no successor traffic — live board STAYS #3361.
 - MERGE RECEIPT WATCH: tip unmoved, 0 merges, 0 new receipt breaches, governing 432.
