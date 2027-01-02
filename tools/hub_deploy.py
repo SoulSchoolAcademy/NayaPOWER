@@ -66,7 +66,14 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parents[1]
 HUB_SOURCE_DIR = REPO_ROOT / "HUB" / "app"
 STATE_PATH = REPO_ROOT / "HUB" / ".hub-deploy-state.json"
-DEFAULT_SMOKE_URL = "https://nayanet.app/"
+# The Hub's address is /hub: HUB/wrangler.toml declares nayanet.app/hub*
+# for the hub worker and no apex route; the feed-array markers this smoke
+# check requires live in the Hub page, not the apex surface. Probing the
+# apex fails every deploy's smoke check and auto-rolls-back a good deploy
+# (measured live 2026-12-31: apex 200, marker count 0, smoke False;
+# /hub 200, smoke True). Same wrong-door class as the guardian probe
+# cured in PR #3584.
+DEFAULT_SMOKE_URL = "https://nayanet.app/hub"
 
 EXIT_OK = 0
 EXIT_GATE = 2
@@ -401,7 +408,7 @@ def main(argv: list[str] | None = None) -> int:
     p_deploy.add_argument("--dry-run", action="store_true",
                           help="dry run: requires --target; smoke checks the target copy")
     p_deploy.add_argument("--smoke-url", default=None,
-                          help="default: the --target copy (dry-run) or https://nayanet.app/")
+                          help="default: the --target copy (dry-run) or https://nayanet.app/hub")
     p_deploy.add_argument("--receipt", default=None, help="write a JSON receipt to this path")
 
     p_rb = sub.add_parser("rollback", help="re-publish the previously deployed commit")
